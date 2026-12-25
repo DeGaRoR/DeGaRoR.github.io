@@ -41,6 +41,9 @@ WATERDAMP      | SKIPPED-TIMING                               | SKIPPED-TIMING
   [ENGHEADS]   FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
   [ENGHEADS]   FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
   [ENGHEADS]   FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  [ENGUNITS] FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+  [ENGUNITS] FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 654 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+  [ENGUNITS] FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
   [ENGCONFIG]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
   [ENGCONFIG]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
 
@@ -57,15 +60,24 @@ WATERDAMP      | SKIPPED-TIMING                               | SKIPPED-TIMING
   [ENGHEADS]   FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
   [ENGHEADS]   FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
   [ENGHEADS]   FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  [ENGUNITS] FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+  [ENGUNITS] FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 736 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
+  [ENGUNITS] FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
   [ENGCONFIG]   FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
   [ENGCONFIG]   FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
 
 === red rows that differ between the sides (timings stripped):
   P only: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+  P only: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 654 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
   M only: FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: the saved file is the bake
+  M only: FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), 736 s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike
 
 RED ROWS, tagged (P vs M):
-- ENGUNITS FAIL (3) on BOTH: every "selftest generic cover ... 2 a sourced plate is drawn (style 0)" and "selftest off axis ... A every plate is on its cylinder's axis (1 mm)" row is the same word for word on P and M -> same.
+- ENGUNITS FAIL (3) on BOTH, the same 3 rows word for word (only the timing in row 2 differs: 654 s on P, 736 s on M) -> same:
+    FAIL 4d ...and the aeroplane is built bit for bit as before (no per-engine propeller in the params)
+    FAIL 5 THE OFFICIAL CARDS: the spec the game flies is byte-identical to the base, 0 of 53 (40 official planes + 13 engine layouts), <t> s  <- #1 Piper Cub, #2 Jodel D112, #8 Chinook, #9 Stearman-alike, #10 Tiger Moth-alike, #12 DC-3-alike ... (whole line in the step logs)
+    FAIL 5 E1m: the fuselage pylon and the rear stubs differ by engines[].mountX and nothing else  <- found: none
+  (CORRECTION: the first version of this summary missed these 3 rows - my filter took only indented FAIL lines - and quoted the indented "selftest generic cover / off axis" lines instead; those too are the same on P and M.)
 - ENGCONFIG FAIL on BOTH:
   - "FAIL  pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)" -> same.
   - "FAIL  the cards: ..." -> same for pushpull and trimotor ("DIFFERS from the saved file"); for four it is NEW on P: "four: DIFFERS from the saved file (run --write after a deliberate change)", where M says "four: the saved file is the bake" (four's card matches on M, differs on P).
