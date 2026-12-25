@@ -1,0 +1,5 @@
+nproc 4; job relrules-1 (* Garage · phone UI, A0's order); WORKER-7 alone, no helper; built in each fresh worktree, never committed
+red start 2026-12-25T13:12:35Z HEAD 05f77b3827361f9191da349cb67cbb5d0f96e1b9 (want 05f77b3827361f9191da349cb67cbb5d0f96e1b9) kills 0
+red build rc=0 HEAD after build 05f77b3827361f9191da349cb67cbb5d0f96e1b9 2026-12-25T13:12:39Z
+red: (flyDiy/) node --max-old-space-size=8192 tools/_instant_check.js --gate INSTANTREL --builds dc3,petrel --only wgSpan --specdiff > red_c3.log  start 2026-12-25T13:12:39Z
+red: red_c3.log rc=1 end 2026-12-25T13:24:55Z OOM kills during 0
