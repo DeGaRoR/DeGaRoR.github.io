@@ -1,0 +1,73 @@
+===== LINE 9/11 2026-12-25T00:19:34Z: for n in 54 23 105 58; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 4 of 46; a row per aeroplane in summary.txt
+## DERIVED list:54
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 515/515  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (266 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:23
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:23 B-ITES  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 714/714  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (288 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:23 B-ITES: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:105
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:105 Mini-Max  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 334/334  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (250 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:105 Mini-Max: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:58
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 868/868  DIFFER 14  (noise 19)  (spec noise)  layers that read every row: on [], off []
+       @705 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 30:156:-29.23058:-99.23981:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"STANDA
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 30:156:-29.23058:-99.2398:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"STANDAR
+       @707 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@85: 1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 36:192:11.01316:45.38016:24262:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDARD
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@85: 1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 36:192:11.01316:45.38017:24262:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDARD
+       @710 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@81: 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 560:2880:-1306.75232:-5227.23696:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@81: 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 560:2880:-1306.75231:-5227.23692:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (489 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 0
+  FAIL list:58 PC-6 on Wiplines
+  1 aeroplanes here: 0 the same in both modes, 1 differ (list:58), 0 without a verdict
+GATE DERIVED: FAIL
+## exit 1
+===== EXIT 0 2026-12-25T00:41:08Z
