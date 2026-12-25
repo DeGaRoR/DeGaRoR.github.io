@@ -1,4 +1,4 @@
-RUNNING beacontie-g3 (WORKER-3 helper 2, partial at 07:10Z): 11 of 37 cards done
+RUNNING beacontie-g3 (WORKER-3 helper 2, partial at 07:58Z): 20 of 37 cards done
 beacontie-g3: tree 5bbb02dbb21c79c60a3848526d58e58d4d189477; HEAD 5bbb02dbb21c79c60a3848526d58e58d4d189477 checked (= the tree); alone; build exit 0 (uncommitted)
 
 == pre-check (before the run): all 37 --only paths exist in the tree (test -f each: 0 missing).
@@ -54,6 +54,15 @@ same   list:22 twinBoomFail  (builds/candidates/flydiy-build (4).json)  slices 6
 same   list:23 B-ITES  (builds/candidates/B-ITES.json)  slices 3  lamps 27  300 s
 same   list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)  slices 3  lamps 23  323 s
 same   list:24 Pawnee  (builds/candidates/pawnee (1).json)  slices 3  lamps 19  301 s
+same   list:58 PC-6 on Wiplines  (builds/candidates/pc6_floats_2026-11-13.json)  slices 3  lamps 51  394 s
+same   list:97 LS4-alike  (builds/candidates/ls4_2026-11.json)  slices 3  lamps 19  326 s
+same   list:102 Beaver  (builds/player/beaver_2026-12-04.json)  slices 3  lamps 43  312 s
+same   list:103 Christen Eagle  (builds/player/christen_eagle_2026-12-04.json)  slices 0  lamps 0  326 s
+same   list:104 Lazair  (builds/player/lazair_2026-12-04.json)  slices 0  lamps 0  352 s
+same   list:105 Mini-Max  (builds/player/minimax_2026-12-04.json)  slices 0  lamps 0  279 s
+same   list:106 Spitfire (WIP)  (builds/player/spitfire_wip_2026-12-04.json)  slices 3  lamps 23  330 s
+same   list:107 Chinook STOL  (builds/player/chinook_stol_2026-12-04.json)  slices 0  lamps 0  332 s
+same   list:108 Garage Touring Prototype  (builds/player/garage_touring_prototype_2026-12-04.json)  slices 3  lamps 27  327 s
 
 == TIEFLEET
 (no TIEFLEET line yet)
