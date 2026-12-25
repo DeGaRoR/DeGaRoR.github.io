@@ -1,0 +1,77 @@
+===== LINE 11/11 2026-12-25T04:59:43Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+=== SOFTGPU ===
+[0.8s] nav http://127.0.0.1:35815/flyDiy/index.html?day=afternoon
+[4.9s] warn handbook: more than three pictures cost loading time
+[7.4s] warn flyDiy: the loader fetched the town raster cells, the page composes default - those cells bake lazily
+[25s] warn THREE.Source: "Source" has been renamed to "TextureSource". Please update your code to use "THREE.TextureSource" instead.
+[74.5s] garage ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) tier software
+[75.5s] roll out
+[78.8s] warn handbook: more than three pictures cost loading time
+[154.5s] warn matlib: the layer media/tex/ktx2/animals/elk_2.66e40fad.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[154.6s] warn matlib: the layer media/tex/ktx2/animals/bear_3_normal.42548022.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[154.6s] warn matlib: the layer media/tex/ktx2/animals/elk_5.e4970ae8.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[154.6s] warn matlib: the layer media/tex/ktx2/animals/doe_2.d80dd4eb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[154.6s] warn matlib: the layer media/tex/ktx2/animals/orca_0.93f4890f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[161.8s] warn matlib: the layer media/tex/ktx2/animals/bear_1_normal.57a75664.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[161.8s] warn matlib: the layer media/tex/ktx2/animals/elk_6_normal.9028591d.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[161.9s] warn matlib: the layer media/tex/ktx2/animals/bear_4.ef370a4e.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[161.9s] warn matlib: the layer media/tex/ktx2/animals/orca_1_normal.00400f28.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[161.9s] warn matlib: the layer media/tex/ktx2/animals/elk_1_normal.cdabcd43.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162s] warn matlib: the layer media/tex/ktx2/animals/bear_0.88cd511e.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162s] warn matlib: the layer media/tex/ktx2/animals/elk_4_normal.06ba2902.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162s] warn matlib: the layer media/tex/ktx2/animals/bear_2.f57b5265.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162s] warn matlib: the layer media/tex/ktx2/animals/whale_0.e97829eb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162s] warn matlib: the layer media/tex/ktx2/animals/doe_0.2f57602c.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162s] warn matlib: the layer media/tex/ktx2/animals/whale_2_normal.bd8ee5c3.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[162.1s] warn matlib: the layer media/tex/ktx2/animals/elk_0.287ebb7b.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[163.6s] warn matlib: the layer media/tex/ktx2/animals/doe_1.0acf2fbf.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[163.6s] warn matlib: the layer media/tex/ktx2/animals/elk_3.13f9d0eb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[163.6s] warn matlib: the layer media/tex/ktx2/animals/whale_1_data.cd7f95e5.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.3s] warn matlib: the layer media/tex/ktx2/pier/a61ce8152e60.17f8fe47.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.3s] warn matlib: the layer media/tex/ktx2/pier/c971cb971ba7_normal.c5dcc54d.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.5s] warn matlib: the layer media/tex/ktx2/pier/c7e4405256d7_normal.b7106ea2.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.5s] warn matlib: the layer media/tex/ktx2/pier/745c0a9f765d_normal.b6b3877f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.5s] warn matlib: the layer media/tex/ktx2/pier/c6bb94b944df_normal.2b2558bb.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.6s] warn matlib: the layer media/tex/ktx2/pier/753be23ea2db_normal.1815cc69.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.6s] warn matlib: the layer media/tex/ktx2/pier/c32ff6faf04b.6f7eafa0.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.7s] warn matlib: the layer media/tex/ktx2/pier/6d0f4bdc9a55.7331f665.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.7s] warn matlib: the layer media/tex/ktx2/pier/162c373c08ce.0974ae2d.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.7s] warn matlib: the layer media/tex/ktx2/pier/820e5cb770fc_normal.8aa12b03.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.7s] warn matlib: the layer media/tex/ktx2/pier/e8c84bf31abc_normal.01ee77f4.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.8s] warn matlib: the layer media/tex/ktx2/pier/140e0c6bf1ee_normal.f1a7f66f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.8s] warn matlib: the layer media/tex/ktx2/pier/51e667315afc_normal.adbc72d5.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.9s] warn matlib: the layer media/tex/ktx2/pier/af1e92ac3d91.f70470f0.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[179.9s] warn matlib: the layer media/tex/ktx2/pier/4abf807d14a5_normal.4f6650f2.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180s] warn matlib: the layer media/tex/ktx2/pier/73e64c970d58.e05d841f.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180s] warn matlib: the layer media/tex/ktx2/pier/7ed0f373a7bf.54c55a42.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180s] warn matlib: the layer media/tex/ktx2/pier/442e3a96b599.6451c469.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180s] warn matlib: the layer media/tex/ktx2/pier/6c42dee89132_normal.c57bd4e4.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180.2s] warn matlib: the layer media/tex/ktx2/pier/24691a997805_normal.d2ea6292.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180.2s] warn matlib: the layer media/tex/ktx2/pier/aa0c58b5e637.5b8a1df4.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180.3s] warn matlib: the layer media/tex/ktx2/pier/4b966d2737e8_normal.c39e804c.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180.3s] warn matlib: the layer media/tex/ktx2/pier/291859e6963a_normal.01ccf1e2.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[180.4s] warn matlib: the layer media/tex/ktx2/pier/4c8d8c21ec74_normal.871360f5.ktx2 did not land (another format, size or mip count than its page): its rows fall back
+[275.4s] warn audio voice: playing past the 6 MB budget
+[312.5s] stand {"kind":"rollout","anim":"timeout","ms":31269}
+[335.5s] still /tmp/softgpu_stand.jpg {"w":960,"h":540,"clearShare":0.012783564814814815,"topShare":0.07811535493827161,"colours":1144,"lowerMean":86,"lowerSd":16.7} {"calls":1,"triangles":2,"programs":325,"textures":433,"geometries":2785}
+[350.3s] aero {"mean":5.5,"share":0.0703}
+  SOFTGPU {"t":{"garage":71.1,"stand":311,"view":319.8,"still":332.4,"total":350.3},"gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","soft":{"tier":"software","gpu":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","forced":false,"preset":"potato"},"info":{"calls":1,"triangles":2,"programs":325,"textures":433,"geometries":2785},"picture":{"w":960,"h":540,"clearShare":0.012783564814814815,"topShare":0.07811535493827161,"colours":1144,"lowerMean":86,"lowerSd":16.7},"aero":{"mean":5.5,"share":0.0703},"trip":{"kind":"rollout","anim":"timeout","ms":31269}}
+  ok   the software rung is on: software on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  ok   the rung chose potato with no ?gfx= (potato)
+  ok   the garage boot ran its whole chain (12 steps, 71.1 s)
+  ok   the roll-out reached the stand (311 s, trip {"kind":"rollout","anim":"timeout","ms":31269})
+  ok   the still is not the clear colour (1.3 % of the pixels are)
+  ok   nor one flat colour (the most common is 7.8 %, 1144 colours)
+  ok   the ground under the horizon has texture (the lower half's luma spread 16.7)
+  ok   the frame drew the world (1154 draw calls in the scene pass, 12031528 triangles)
+  ok   the aeroplane is in it: hidden, 7.03 % of the pixels change (mean 5.5)
+  ok   no page error
+  the still: /tmp/softgpu_stand.jpg (350.3 s in all)
+GATE SOFTGPU: PASS
+
+──────── summary ────────
+SOFTGPU   PASS   350.7 s
+total            350.7 s
+
+BATTERY: PASS
+===== EXIT 0 2026-12-25T05:05:33Z
