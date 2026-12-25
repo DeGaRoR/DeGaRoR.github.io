@@ -1,4 +1,16 @@
-PARTIAL ws629-1 (WORKER-4, 11:26Z): the cook done (exit 0), the proof running
-PATCHCOOK default: 789 cells, 4987 chunks, 5430843 vertices, exact (shore) 461586, wide chunks 0, 3072 s
-PATCHCOOK files: 789, raw 11.09 MB, gz 3.93 MB
-PATCHCOOK wrote 789 new files, manifest 789 cells
+DONE ws629-1: the cook PASSED its run (exit 0: 789 cells, 789 files); the proof patchcook_ab NO VERDICT (timeout 5400, exit 124; no "PATCHCOOK AB:" line, no pcab.json; side A printed an ERROR)
+ref 2bbc78a822027931ca37847a002d2baecc212323, HEAD checked; WORKER-4 own container (nproc 4), alone; 25 Dec 10:34-12:56Z; kernel kills 0. Commands as given (meta.txt).
+
+1. The cook (cook.log), exit 0, 10:35:01-11:26:13Z, its PATCHCOOK lines word for word:
+   PATCHCOOK default: 789 cells, 4987 chunks, 5430843 vertices, exact (shore) 461586, wide chunks 0, 3072 s
+   PATCHCOOK files: 789, raw 11.09 MB, gz 3.93 MB
+   PATCHCOOK wrote 789 new files, manifest 789 cells
+   Cooked files committed at their paths on this branch: flyDiy/media/world/jolene/patchg/ = 789 .bin files, 4120037 bytes (no other file in the dir); flyDiy/src/core/patch_packs.json = 187987 bytes.
+
+2. The proof (pcab.log), timeout 5400 node tools/perf/patchcook_ab.js --out ../ci/ws629-1/pcab.json: exit 124 (cut by the timeout) at 12:56:18Z = NO VERDICT.
+   Everything it printed (one line):
+   A: {"side":"A","error":"TypeError: PR.record is not a function\n    at side (/workspace/wt-ws629-1/flyDiy/tools/perf/patchcook_ab.js:56:61)"}
+   No B: line, no edges: line, no ok/FAIL rows, no last "PATCHCOOK AB:" line, no pcab.json.
+   From ps: side A's child ran ~53 min (11:26-~12:19Z) and ended in that error; side B's child (~6.0 GB) then ran ~37 min until the timeout stopped it.
+
+3. Retry: A0's default (a timeout gets one retry, uncapped) - queued on WORKER-4 after undo26-1 (due 15:30Z): the same proof, timeout 10800, in a fresh worktree at the same SHA, built, with the cooked files above copied in. Note: A's error is a TypeError in the tool (PR.record is not a function), so A will likely print the same error again; B gets its full run. Push "drop" through A0/World if you'd rather skip it.
