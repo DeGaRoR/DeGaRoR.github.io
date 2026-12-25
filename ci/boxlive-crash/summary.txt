@@ -1,4 +1,4 @@
-DONE boxlive-crash: base exit 0, new exit 0
+DONE boxlive-crash: base exit 0, new exit 0 (live pending)
 base = 51b0cbf4a9574768a69fbe7121626a27aa786ef8 + NEW's water_phantom.js (uncommitted, sha256 2a2ec04e14f93fe03103d99dd10b16b3390db0caf10d0a5b2e23e1802884f53c), 944 s; new = 978398773a9ebeddb5ba28a6e524df0c953765aa, 983 s; both HEADs checked, built uncommitted
 
 == CRASH lines, crash_old.txt (base):
@@ -52,3 +52,6 @@ CRASH w22 -> w19   before {"t":962.15,"s":-2984.1,"c":-3525.7,"x":1745.1,"z":-55
 CRASH w22 -> w19   before {"t":962.65,"s":-2980,"c":-3506.9,"x":1763.2,"z":-5555.7,"hOver":17.57,"ground":591.58,"water":null,"lake":-508,"sink":-2.39,"speed":38.63,"pitch":7.1,"roll":19.1,"hdgOff":80.2}
 CRASH w22 -> w19   before {"t":963.15,"s":-2976.8,"c":-3487.8,"x":1781,"z":-5548.1,"hOver":9.98,"ground":600.36,"water":null,"lake":-508,"sink":-2.39,"speed":38.75,"pitch":6.9,"roll":17.7,"hdgOff":83.3}
 CRASH w22 -> w19   before {"t":963.6,"s":-2974.6,"c":-3470.9,"x":1796.4,"z":-5540.8,"hOver":1.99,"ground":609.56,"water":null,"lake":-508,"sink":-7.73,"speed":22.27,"pitch":8.7,"roll":19.4,"hdgOff":86}
+
+== crash_live.txt (live master 00457e2f31 + the new tool, helper 1): pending
+== crash_live2.txt (live master 00457e2f31 + 088e4bf3e3 water_phantom.js, helper 8): pending
