@@ -1,0 +1,42 @@
+diff --git a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
+index 5fe5fcf2b..49d8630e7 100644
+--- a/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
++++ b/flyDiy/tools/fixtures/test_copies/build_v10_engcfg_pushpull_2026-10-22.json
+@@ -1047,4 +1047,5 @@
+    "fltKitPrevMat": 0,
+    "fltKitPrevPitch": -1,
++   "fltKitPrevDrop": 0,
+    "acc_fuelCap_sL": 0,
+    "acc_fuelCap_lv": 0,
+@@ -1091,4 +1092,6 @@
+    "acc_tieDownTail_sL": 0,
+    "acc_tieDownTail_lv": 0,
++   "eng_cylK": 1.352,
++   "eng_coverStyle": 1,
+    "cw_scoopFollow": 1,
+    "cw_scoopAft": 1,
+@@ -1428,14 +1431,20 @@
+      "aft": 0,
+      "k": 1,
+-     "turned": 0
++     "turned": 0,
++     "ring": 0.00767,
++     "band": 0
+     },
+     {
+      "aft": 1,
+      "k": 2.124932444288054,
+-     "turned": 1
++     "turned": 1,
++     "ring": 0.0163,
++     "band": 0
+     }
+    ],
+-   "headsOut": 0.01672,
+-   "headsAll": 0.26756
++   "headsOut": 0,
++   "headsAll": 0.21828,
++   "ring": 0.00767,
++   "band": 0
+   },
+   "v": 10,

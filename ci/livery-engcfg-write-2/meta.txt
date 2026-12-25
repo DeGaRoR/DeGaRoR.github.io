@@ -1,0 +1,6 @@
+start 2026-12-25T09:07:46Z nproc 4 kills 0
+rc=0 end 2026-12-25T09:16:28Z kills 0
+clone start 2026-12-25T09:07:43Z
+clone rc=0 2026-12-25T09:07:45Z
+checkout rc=0 HEAD a7368deb4134971f3102aa167478590bdbdf9f3f shallow false 2026-12-25T09:07:46Z
+job: livery-engcfg-write-2 (* Livery, WS-626); WORKER-7, no helper (ran beside gliders-sz2's single-core probes); script claude/livery-jobs @ a7368deb4134971f3102aa167478590bdbdf9f3f, jobs/livery_engcfg_write_2.sh, unchanged, from the root of a blobless full-history clone (HEAD checked); the --write lived only in ../livery-engcfgw2-wt (restored, removed); nothing committed but this results branch

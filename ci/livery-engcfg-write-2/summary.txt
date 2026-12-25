@@ -1,0 +1,40 @@
+livery-engcfg-write-2: HEAD 400129cdedf87ce6f6f40ac0b70271c247a3253c (want 400129cdedf87ce6f6f40ac0b70271c247a3253c), caches OFF
+fixdiff exit 0
+fixtures compare exit 1
+fixtures write exit 0
+ENGCONFIG after write exit 0
+-- bake vs saved BEFORE the write:
+pushpull: 11 differences
+  pushpull.spec.cage.fltKitPrevDrop: bake 0  saved undefined
+  pushpull.spec.cage.eng_cylK: bake 1.352  saved undefined
+  pushpull.spec.cage.eng_coverStyle: bake 1  saved undefined
+  pushpull.spec.cooling.units.0.ring: bake 0.00767  saved undefined
+  pushpull.spec.cooling.units.0.band: bake 0  saved undefined
+  pushpull.spec.cooling.units.1.ring: bake 0.0163  saved undefined
+  pushpull.spec.cooling.units.1.band: bake 0  saved undefined
+  pushpull.spec.cooling.headsOut: bake 0  saved 0.01672
+  pushpull.spec.cooling.headsAll: bake 0.21828  saved 0.26756
+  pushpull.spec.cooling.ring: bake 0.00767  saved undefined
+  pushpull.spec.cooling.band: bake 0  saved undefined
+trimotor: 13 differences
+  trimotor.spec.cage.stSpan: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.stChord: bake 0.9785904895079651  saved 0.9785904895079652
+  trimotor.spec.cage.fltKitPrevDrop: bake 0  saved undefined
+  trimotor.spec.cage.eng_coverStyle: bake 4  saved undefined
+  trimotor.spec.controls.elevator.chord: bake 0.2493838305640187  saved 0.2493838305640188
+  trimotor.spec.cooling.units.0.ring: bake 0.00011  saved undefined
+  trimotor.spec.cooling.units.0.band: bake 0  saved undefined
+  trimotor.spec.cooling.units.1.ring: bake 0  saved undefined
+  trimotor.spec.cooling.units.1.band: bake 0  saved undefined
+  trimotor.spec.cooling.units.2.ring: bake 0  saved undefined
+  trimotor.spec.cooling.units.2.band: bake 0  saved undefined
+  trimotor.spec.cooling.ring: bake 0.00011  saved undefined
+  trimotor.spec.cooling.band: bake 0  saved undefined
+four: 0 differences
+-- stat:
+ .../build_v10_engcfg_pushpull_2026-10-22.json      | 17 +++++++++++----
+ .../build_v10_engcfg_trimotor_2026-10-22.json      | 24 +++++++++++++++-------
+ 2 files changed, 30 insertions(+), 11 deletions(-)
+-- ENGCONFIG after the write:
+GATE ENGCONFIG: PASS
+livery-engcfg-write-2 DONE
