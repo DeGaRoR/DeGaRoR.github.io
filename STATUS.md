@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-25T07:53:29Z
-RUNNING: cldskip-3 since 07:53Z (* World airfields, A0 batch 2)
+2026-12-25T07:54:43Z
+RUNNING: cldskip-3 since 07:54Z (* World airfields, A0 batch 2)
 QUEUE PLACES: 1 helper 26: ws632-2 (* World: A b1cc793ed vs B 00457e2f3, OBSTACLE,HITBOX,LIFE,COMMITHYGIENE --verbose), RUNNING since 07:37Z (bb54ecba5) / 2 helper 26 next: cldskip-3 (* World airfields, A0 batch 2: fb5cea2fe, CLOUDGHOST then 3 probes, STILL verdict; QUEUED line f9fc1599b) / 3 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 4 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
