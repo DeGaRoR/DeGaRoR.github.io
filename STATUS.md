@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-25T07:03:34Z
+2026-12-25T07:16:27Z
 RUNNING: ws632-1 since 06:23Z (* World, A0 WS-632 batch 2, own container)
 QUEUE PLACES: 1 WORKER-4: ws632-1 RUNNING since 06:23Z (* World, A0 WS-632 batch 2, own container: A a4e323487 then B 0fbbae8d2; 14 gates --jobs=2 + HOUSEWORKER --jobs=1) / 2 WORKER-4 next: retire-pair-1 (* Garage, A0 go: T 8dce16395 / B 23bfe0771 / A 580ae4425, built; QUEUED meta pushed 23ca45e72; chained after ws632-1) / 3 WORKER-4 then: deform-reds2 (* Deform, own container: 9b6ff2caa run.sh, 7 points, ~35 min; script read; QUEUED note pushed ab6961a75; chained after retire-pair-1) / 4 helper 26 (unarchived): cldskip-2 (* World airfields, A0 batch 2: 13aedabb7, 3 probes then CLOUDGHOST,CLOUD; CLAIMED 9a966644f, running since 06:20Z) / 5 helper 9: deform-sz2core F: machine REBOOT 05:36Z at 524/532 (134 gates had GATE lines, cut log 301eed9fb); rerun of the other 347 gates together (--jobs=2, uncapped, GATES_CORE=1) since 05:38Z, ~9 h / 6 helper 19: deform-sz2core M CLAIMED (4d0145d13 full core --jobs=2, built; ~13.6 h; Deform agreed overnight)
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -8,7 +8,6 @@ LIGHT: closed while a heavy job runs (no light jobs queued)
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- b3trio-1 CLAIMED by helper 20 (1ae166ec0, 22:05Z, checked); no page gate in the lists, one --jobs=2 run per ref
 - sceditopen-1 (* World ~22:07Z, due 26 Dec): A world/sceditopen 4d7479d49 vs B 88761dc5a, SCENERYED,STRIPINC,UISMOKE,BOOT,COMMITHYGIENE,WORLDRENDER --jobs=2; queued right after ws365-b-1 as asked
 - 22:16Z regroup-1 WITHDRAWN by its owner * Garage (on A0's order: runs on the owner's box); never started, nothing pushed. t2-joint-2 kept
 - 22:22Z b3-cook-1: A0 Assist asked for a line; pushed QUEUED.txt to claude/ci-results-b3-cook-1 (2505bf2a0); helper 26 told the branch is its own (add claim on top)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-fullph-3b DONE (WORKER-4, 6bd1bb3ab + meta 6a67c6af2): physics-trial-1 f1b796d93, 13 lines (container restart ~03:07Z during line 5; resumed from line 5), PASS 45 / FAIL 9 / NO VERDICT 1; FAIL DMGFABRIC (8), POD, REALBAND, CARDS, LAZY (1), ROCKMAP (mean 1.61 > 1.5 ms), TREECRASH (2 of 3 shards, + jodel/trunk0), PROFILE (1, cessnaMetal reversals), STRUTOPT (3); NV DESIGNSIM ('TypeError ... terrainH' in groundH) on both runs; DERIVED 4 of 46 PASS; 0 kills. 06:23Z ws632-1 started
 - 06:43Z retire-pair-1 received (* Garage, A0's go, own container): QUEUED meta pushed (23ca45e72), chained after ws632-1
 - 07:03Z deform-reds2 received (* Deform, own container): run.sh + kg.js read (build + read-only probes at 7 points); QUEUED note pushed, chained after retire-pair-1
+- cldskip-2 PARTIAL (helper 26, 1124e9cfc, checked): probes retro SAME, overcast SAME, gamer ERROR (Chrome OOM 6.1 GB); no wrapper needed; caveat: 'A held still: false' on both SAME probes, the verdict rests on B alone, whose means fall by run order
