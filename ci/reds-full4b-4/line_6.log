@@ -1,0 +1,18 @@
+[run_gates] 0/1 jobs done · running HONESTY 30 s
+[run_gates] 0/1 jobs done · running HONESTY 60 s
+[run_gates] 0/1 jobs done · running HONESTY 90 s
+[run_gates] 0/1 jobs done · running HONESTY 120 s
+[run_gates] 0/1 jobs done · running HONESTY 150 s
+=== HONESTY ===
+STAND: 50 placements (2 builds x every Jolene stand, HOME walked to HD 20 and 26): the lowest contact within 0.0 cm of 1 cm clear, settle <= 7.2 cm (the sag); the pre-G700 walked placement caught 4/4; TAS at rest in calm stock 0.00, cessnaMetal 0.00 km/h
+WIRING: applyRoute reads the walked stand's ground and seats the wheels
+GARAGE: the overflow bar counts only rows it would show (pools: materials, decals; retired: dims box)
+169 checks, 0 failed
+GATE HONESTY: PASS
+
+──────── summary ────────
+HONESTY   PASS   158.3 s
+total            158.3 s
+wall             158.4 s  (jobs 2)
+
+BATTERY: PASS
