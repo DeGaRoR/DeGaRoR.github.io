@@ -45,7 +45,7 @@ function genFicheModel(def, opts) {
   const share = st => st.kind === 'stab' ? (CT.elevator && CT.elevator.chord) || 0 : st.kind === 'fin' ? (CT.rudder && CT.rudder.chord) || 0
     : st.ail ? (CT.aileron && CT.aileron.chord) || 0 : st.flap ? (CT.flap && CT.flap.chord) || 0 : 0;
   const KIND = ['wing', 'stab', 'fin'];
-  const strips = def.strips.filter(st => st.fIn != null).map(st => [st.fIn, st.fOut, st.rIn, st.rOut,   // (FIN-KEEL: a strip without spar nodes draws no quad) genFicheR(st.chord), Math.max(0, KIND.indexOf(st.kind)),
+  const strips = def.strips.map(st => [st.fIn, st.fOut, st.rIn, st.rOut, genFicheR(st.chord), Math.max(0, KIND.indexOf(st.kind)),
                                        genFicheR(share(st)), st.ail ? 1 : st.flap ? 2 : 0, genFicheR(st.area)]);
   const mid = ix => { const a = [].concat(ix || []); if (!a.length) return null; const c = [0, 0, 0]; for (const i of a) for (let k = 0; k < 3; k++) c[k] += def.nodes[i].p[k] / a.length; return c.map(v => genFicheR(v)); };
   const engI = [].concat((def.refs && def.refs.engine) || []);

@@ -130,9 +130,7 @@ function judge(key, r, expectRed) {
         const rc = S.controls && S.controls.rudder && S.controls.rudder.chord;
         if (FM.ctlFrac > 0 && !(Math.abs((rc || 0) - FM.ctlFrac) < 0.005)) sb.push(`rudder chord ${rc} vs drawn ${FM.ctlFrac.toFixed(3)}`);
         const hV = def.nodes.find(n => n.tag === 'FIN').p[1] - Math.min(...def.nodes.filter(n => n.tag === 'VF').map(n => n.p[1]));
-        // (FIN-KEEL: the keel tab flies on its own strip under the post since 21 Dec: neither is the truss's aspect)
-        const Ak = def.strips.filter(q => q.kind === 'fin' && q.part === 'keel').reduce((a, q) => a + q.area, 0);
-        const arP = hV * hV / Math.max(1e-6, Af - ventral - Ak), arD = FM.span * FM.span / FM.areaProper;   // (the ventral flies on its own height: not the fin's aspect)
+        const arP = hV * hV / Math.max(1e-6, Af - ventral), arD = FM.span * FM.span / FM.areaProper;   // (the ventral flies on its own height: not the fin's aspect)
         if (Math.abs(arP / arD - 1) > 0.15) sb.push(`fin AR ${arP.toFixed(2)} vs drawn ${arD.toFixed(2)}`);
       }
       if (SM && SM.areaTail > 0) {
