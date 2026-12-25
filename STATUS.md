@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-25T11:38:14Z
+# WORKER-1 status, 2026-12-25T11:44:56Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- a0-boathull-c since 11:36:14Z
+- deform-cg5 since 11:44:11Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -42,6 +42,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - nine63-a  ref=b7f1c9398f0645a4abe8a8e98a7ae3a69a239c45 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - dc3v3-m  ref=28eb53644d1633992c9a4fd50a2f758dd4221a6e build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - skis-m1  ref=master  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-tour3-a  ref=51b0cbf4a9574768a69fbe7121626a27aa786ef8
+- a0-boathull-c  ref=9d9311c7004c4da7ccbfe8e25af47e8c75da203c build
 - ag1  ref=2d5e65238df7fa5b40764741f392d79144ca4c8c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-hp3t2-tc  ref=100397105331713cf1e3dd6d800a886c9a5c80e3  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - openfus-p1  ref=50a359e7eedb134a647c6e10704da501fb51342e  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -861,6 +863,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:19Z Deform: deform-v5b RUNNING (started 11:18:45Z; 3188c91ae; run.sh diff read: deform-v5 + SPECFIX + JOINPARITY). Its files are written to ci/deform-v5/ and pushed on claude/ci-results-deform-v5b. a0-boathull-c (fresh run, 5 min in) paused for it; this time a pause does not count as a cut.
 - 11:19Z World water: ws484-rekey-1 DONE (claude/ci-results-ws484-rekey-1 a25348253; A = ws484-damage-rekey-2 cf43bbc8b built, never committed; B = master b9fafbf67 as asked). A: FLIGHTREC PASS, DMGSCUFF FAIL (1): the pass is cheap enough to budget (a place under 3 us, a 2000-place tick under 25 ms in node) - a TIMING row: ok in the first block (57 ticks), FAIL in the second (38 ticks), --jobs=2 beside FLIGHTREC; B: both PASS. Not re-run alone (the job asked one run); say if you want DMGSCUFF alone on A.
 - 11:38Z Deform: deform-v5b DONE (claude/ci-results-deform-v5b a113f2a86; 3188c91ae built + restamped, never committed; run.sh exit 0, memory kills 0, 17 min; ci/deform-v5/ every *.txt + cards/ 21 files). steps all rc 0 but JOINPARITY rc 1. SIZECORE PASS now (was FAIL (3) on v5), SPECFIX PASS, SIZING PASS 21, CERTGATES selftest PASS, FINKEEL PASS (14), FLOWNBAKE PASS, AUDIOENG PASS, twopaths 571.72 kg both paths. GATE JOINPARITY: 4 FAIL - node = page: Cub mass 477.757 / 477.299 kg worst 4.15e-1 (FIRST node 0 S0BL .m 22.1221 vs 22.1210); Jodel 469.621 / 469.732 worst 3.39e-1 (S0BL .m 29.4362 vs 29.4365); metal Cessna 1076.166 / 1069.480 worst 8.76e-1 (S0BL .m 8.4933 vs 8.4848); Cessna floats 942.245 / 942.537 worst 2.44e-1 (S0BL .m 47.7431 vs 47.7434); n and nb equal on all four; the twin floatplane SAVE and SLOW rows PASS. Now: a0-boathull-c (fresh, 11:36Z).
+- 11:44Z Deform: deform-cg5 RUNNING (11:44Z; 36311b376; run.sh and cg5.js read). a0-boathull-c paused again (it goes after reds-tour3-a).
+- 11:44Z A0 REDS: reds-tour3-a taken (51b0cbf4a + the two tour files from 621598793, build, TOUR shards 0/4 then 1/4, 3600 s cap each, a push after each). It starts right after deform-cg5 (Deform, 15-20 min, Planes' noon answer), about 12:05Z; a QUEUED line is on claude/ci-results-reds-tour3-a now, the RUNNING line the moment it starts. Tonight's Brutus-3 halves noted (from ~17:30Z).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
