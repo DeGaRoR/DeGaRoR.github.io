@@ -1,9 +1,9 @@
 # WORKER-6d STATUS (a helper of WORKER-6; its jobs came from WORKER-6's queue)
 
-- updated: 2026-12-25T00:48:02Z (UTC)
+- updated: 2026-12-25T00:48:04Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, node v22.24.0
-- running: dsk-b-base (* Deform (re-queued from W10, silent since 12:13Z 24 Dec) -> WORKER-6 -> helper 6d (BASE side of part B; WORKER-6 runs part A and the FIX side of B, and combines); ref 9bc7a13a5)
-- last progress: 2026-12-25T00:48:02Z dsk-b-base: DONE
+- running: none
+- last progress: 2026-12-25T00:48:04Z dsk-b-base finished
 
 ## Queue (in order)
 
@@ -39,3 +39,4 @@
 - t2-b: DONE t2-b on 2b9035f35: 3 commands run (exit codes below) -> claude/ci-results-t2-b
 - t2-joint: DONE t2-joint on 2bedc5ec0: 3 commands run (exit codes below) -> claude/ci-results-t2-joint
 - t2-c: DONE t2-c on 6aaa85a84: 1 commands run (exit codes below) -> claude/ci-results-t2-c
+- dsk-b-base: DONE dsk-b-base on 9bc7a13a5: PASS 392 / FAIL 29 / NO VERDICT 3 / SKIPPED 38 of 462; red: RADIALDIV,TAXICLEAR,ALTIPORT,UNIFY,LINEUP,TAILWHEEL,FLIGHTQ,DESTTO,ROUTE,TREECRASH,DMGGEAR,DMGCLUSTERS,DMGSETTLE,DMGWALL,DMGDAMP,DMGTYRE,DMGSCAR,PROGRAMS,FRAMECOST,ROUNDTRIP,HOUSEWORKER,STRIPWORKER,STRIPINC,COMPSTEPS,CONTACT,TERRAINMATCH,INSTANT,DESIGNCHECK,JOINPARITY,NODUMMY,WINGFLEX,ENGCONFIG -> claude/ci-results-deform-skiplough-gates-base
