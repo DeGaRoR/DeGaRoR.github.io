@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T22:56:49Z (UTC)
+- updated: 2026-12-26T22:56:51Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-rrf-5 (* A0 REDS (26 Dec ~21:3xZ, TOP PRIORITY: the frozen tree's full count); ref 3774b173d)
-- last progress: 2026-12-26T22:56:49Z reds-rrf-5: DONE
+- running: none
+- last progress: 2026-12-26T22:56:51Z reds-rrf-5 finished
 
 ## Queue (in order)
 RUNNING: reds-rrf-5 (* A0 REDS, TOP PRIORITY: the FROZEN reds tree 3774b173d, list 5; 12 lines; 6 skipped) -> reds-plk-5 (* A0 REDS, for Brutus-4: claude/plant-look-1 7d8ae4b91, list 5; 5 skipped) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
@@ -113,6 +113,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - probematch-fc (* Livery, d2a89b5dc): DONE 18:34Z 26 Dec, PASS 4 / FAIL 1 (PROGRAMS row 3, as expected) / NV 0; INSTANT PASS, no LENS line printed (equal counts) -> claude/ci-results-probematch-fc @d7be9ee
 - deform-standb3-b (* A0 REDS, URGENT): STOPPED ~18:5xZ 26 Dec on A0 REDS' word ('answered: old live yields identically'), 4 of 6 points started. Note: settle.js crashes (C.genSizeKey is not a function, settle.js:25) exactly when it records a first yield, so each ERR card yielded standing -> claude/ci-results-deform-standb3-b @5b4ff47de
 - reds-rr-5 (* A0 REDS): STOPPED 21:30Z 26 Dec on A0's word (the tree is frozen; rrf-5 replaces it). Lines 1-9 of 14 whole: PASS 28 / FAIL 3 (DESTTO 1 of 3 shards, ARCHETYPES Caravan-alike 1 of 4 shards, DESIGNCHECK) / NV 0 / SKIPPED 4; the 5 DERIVED planes all exit 0 -> claude/ci-results-reds-rr-5 @cf638a7
+- reds-rrf-5: DONE reds-rrf-5 on 3774b173d: PASS 46 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 of 52 -> claude/ci-results-reds-rrf-5
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
