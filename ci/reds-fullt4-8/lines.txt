@@ -16,3 +16,5 @@ LINE 7/15 start 18:45:04: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 7 exit 1 | memory kills 0 | GATE lines: 11
 LINE 8/15 start 19:08:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
 PAUSED after line 7 of 15 for A0 REDS' reds-rr-4 (19:08:42); goes on from line 8
+LINE 8/15 start 20:32:22: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
+PAUSED in line 8 of 15 for A0 Assist's garage-picfresh-1d (20:39:43); line 8 runs again
