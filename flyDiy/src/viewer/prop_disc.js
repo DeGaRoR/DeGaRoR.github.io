@@ -34,12 +34,13 @@ const PROP_DISC = (() => {
   'use strict';
   // B21 (the user, 26 Dec: "the prop of the cessna is not transparent enough when spinning ... it prevents seeing clearly the
   // approach"): the disc was 2.2 x the blades' true coverage, lit in their own colour - a bright blade laid a light veil
-  // over the runway. Now: outside, `gain` 1.2 (a disc you see, nearer the truth); FROM THE SEAT (the cockpit eye) a second
+  // over the runway. Now: outside, `gain` 2.2 as before (1.2 was tried: from the chase the disc all but vanished, 1660 27 Dec -
+  // the outside keeps its disc); FROM THE SEAT (the cockpit eye) a second
   // fill of the same texture - `gainIn` x the coverage, the ghosts and streaks weaker - and the disc's own light held to
   // `litIn` of the blades' colour, matte (a real blade's back is painted flat black against the glare: from the seat it is
   // a faint dark film, a painted tip a thin faint ring). The view is the page's (PROP_DISC.inside(cockpit) once a frame), one
   // upload of the one texture on a change; the opacity stays the crossover's alone
-  const S = { on: true, rpmLo: 150, rpmHi: 420, ghost: 0.35, blurDeg: 22, gain: 1.2, maxA: 0.82, drift: 0.11, streak: 0.14,
+  const S = { on: true, rpmLo: 150, rpmHi: 420, ghost: 0.35, blurDeg: 22, gain: 2.2, maxA: 0.82, drift: 0.11, streak: 0.14,
              gainIn: 0.55, ghostIn: 0.15, streakIn: 0.05, maxAIn: 0.35, litIn: 0.3, roughIn: 1 };
 
   // an orthonormal pair (u, v) with u x v = axis, so a turn of +a about the axis takes angle t to t + a
