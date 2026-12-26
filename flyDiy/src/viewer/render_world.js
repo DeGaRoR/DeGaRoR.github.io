@@ -1220,6 +1220,19 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const STONE_LODQ = typeof location !== 'undefined' ? ((location.search || '').match(/[?&]stonelod=(\w+)/) || [])[1] : undefined;
     const STONE_LOD = STONE_REACH && ROCK_BATCH && STONE_LODQ !== '0' && !!(parts.farOf && parts.farOf.size);
     const STONE_PER = STONE_LOD && STONE_LODQ !== 'cell', STONE_SW = 50, STONE_SW0 = 8;
+    // STONE-GRASS (the user 26 Dec: "on the stones around the runway, we could limit visibility as much as the grass. Atm the pebbles/rocks are going
+    // much further than the grass, which looks odd"): a strip's stone under STONE_GRASS_BIG (1 m across) goes where the grass field goes - ONE
+    // number, the field's own live reach (cover_ring.js FSET.reach: 100 m on the full rung, 50 m lean, x 'cover distance') - thinned like it: each
+    // stone its own share of the last 30 % (0.7-1.0 x the reach, off its seed), so they drop one by one, never a line. Hidden in its batch
+    // (setVisibleAt: the draw, the triangles and its shadow alike), on the CPU when the eye has moved 1.5 m, with the per-stone LOD's walk. The bigger
+    // stones (landmarks, obstacles) keep their own reach; hit boxes are not drawn things and do not move. No grass field (cover off): as before.
+    // ?stonegrass=0 = as before (the A/B)
+    const STONE_GRASS = STONE_PER && !(typeof location !== 'undefined' && /[?&]stonegrass=0(?:&|$)/.test(location.search || '')), STONE_GRASS_BIG = 1.0;
+    // (the field's reach x its height fade, FSET.agl: the grass thins out with the eye's height - 27 to 100 m on the full rung - and the stones with it)
+    const stoneGrassR = () => { if (!STONE_GRASS || !grassField || !grassField.fadeSet) return 0; const S = grassField.get ? grassField.get() : null; if (!S || !S.on || S.off) return 0;
+      const F = grassField.fadeSet(); return F && F.reach && F.reach.value > 0 && F.reach.value < 1e8 ? F.reach.value * Math.max(1e-3, F.agl ? F.agl.value : 1) : 0; };
+    const SGR = { frame: -1, r: 0 };   // (read once a frame, whatever the batches: the renderer's frame count)
+    const stoneGrassNow = rd => { const fr = rd && rd.info && rd.info.render ? rd.info.render.frame : -2; if (fr !== SGR.frame || fr === -2) { SGR.frame = fr; SGR.r = stoneGrassR(); } return SGR.r; };
     // STONE-WALK (brutus-1's 3080 CPU, A0 24 Dec; ?stonewalk=0 = as before, for the A/B): WS-577's size classes stand ~7x the cells (574 against 83
     // round w15: 2925 objects against 481), and three r186's matrix walk visits every one of them every frame whatever its flags (a forced
     // walk multiplies each matrix: the scene's walk 3.2-3.35 ms a frame against 2.4-2.5 without the classes, World-rocks' probe on the 3080 -
@@ -1312,12 +1325,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           let nv = 0, ni = 0; for (const g of gs) { nv += g.attributes.position.count; ni += g.index ? g.index.count : 0; }
           const bm = new THREE.BatchedMesh(B.list.length, nv, ni, B.one ? B.mat : parts.footed ? parts.footed(MATLIB.variant(THREE, B.mat, 'batch')) : MATLIB.variant(THREE, B.mat, 'batch'));
           const idOf = new Map(gs.map(g => [g, bm.addGeometry(g)])), ids = new Map(B.geos.map((g, i) => [g, idOf.get(per ? g : gs[i])]));   // (a part -> its id in THIS batch: the far level's batch holds the far copies)
-          const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null } : null;
+          const L = per ? { near: [], far: [], x: [], z: [], sw2: [], cur: [], eye: null, small: [], th: [], vis: [] } : null;
           for (const [g, m4, ext] of B.list) { const i = bm.addInstance(ids.get(g)); bm.setMatrixAt(i, m4);
-            if (L) { const sw = Math.max(STONE_SW0, STONE_SW * ext); L.near.push(ids.get(g)); L.far.push(idOf.get(parts.farOf.get(g) || g)); L.x.push(cx + m4.elements[12]); L.z.push(cz + m4.elements[14]); L.sw2.push(sw * sw); L.cur.push(ids.get(g)); } }
+            if (L) { const sw = Math.max(STONE_SW0, STONE_SW * ext); L.near.push(ids.get(g)); L.far.push(idOf.get(parts.farOf.get(g) || g)); L.x.push(cx + m4.elements[12]); L.z.push(cz + m4.elements[14]); L.sw2.push(sw * sw); L.cur.push(ids.get(g));
+              L.small.push(ext < STONE_GRASS_BIG); { const h = Math.sin(L.x[L.x.length - 1] * 12.9898 + L.z[L.z.length - 1] * 78.233) * 43758.5453; L.th.push(0.7 + 0.3 * (h - Math.floor(h))); } L.vis.push(true); } }
           if (L) { // the eye's camera only (a reflection's square cube faces would swap them back and forth each frame), when it has moved 1.5 m
-            L.to = (ex, ez) => { L.eye = [ex, ez]; for (let i = 0; i < L.cur.length; i++) { const dx = L.x[i] - ex, dz = L.z[i] - ez, w = dx * dx + dz * dz < L.sw2[i] ? L.near[i] : L.far[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };
-            bm.onBeforeRender = function (a, b, cam, d, e) { if (cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25) L.to(m[12], m[14]); }
+            L.to = (ex, ez, GR0) => { L.eye = [ex, ez]; const GR = L.gr = GR0 !== undefined ? GR0 : stoneGrassR();
+              for (let i = 0; i < L.cur.length; i++) { const dx = L.x[i] - ex, dz = L.z[i] - ez, d2 = dx * dx + dz * dz;
+                const v = !(GR > 0 && L.small[i] && d2 > GR * GR * L.th[i] * L.th[i]); if (v !== L.vis[i]) { L.vis[i] = v; bm.setVisibleAt(i, v); }   // (STONE-GRASS)
+                if (!v) continue;
+                const w = d2 < L.sw2[i] ? L.near[i] : L.far[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };
+            bm.onBeforeRender = function (a, b, cam, d, e) { if (cam && cam.isPerspectiveCamera && cam.aspect !== 1) { const m = cam.matrixWorld.elements; if (!L.eye || (m[12] - L.eye[0]) ** 2 + (m[14] - L.eye[1]) ** 2 > 2.25 || (STONE_GRASS && Math.abs(stoneGrassNow(a) - (L.gr || 0)) > 1.5)) L.to(m[12], m[14], STONE_GRASS ? stoneGrassNow(a) : 0); }
               return THREE.BatchedMesh.prototype.onBeforeRender.call(this, a, b, cam, d, e); };
             L.all = far => { L.eye = null; for (let i = 0; i < L.cur.length; i++) { const w = far ? L.far[i] : L.near[i]; if (w !== L.cur[i]) { L.cur[i] = w; bm.setGeometryIdAt(i, w); } } };   // (GATE MATLIB)
             bm.userData.stoneLod = L; }
