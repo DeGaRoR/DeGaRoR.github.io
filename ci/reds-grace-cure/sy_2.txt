@@ -1,0 +1,26 @@
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 2/4]
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     NEG list:8 with its certificate's loads cut to 1 %: the row sees it parked (829 yields, first AXLEL-S1TL (gear, fitting))
+  ok     list:12 dc3_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.67 m/s) - 0 yields, 0 breaks
+  FAIL   list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 1066 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.92 s)
+  ok     list:12 dc3_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.67 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  FAIL   list:54 ruckus_2026-11-09.json [certificate]: parked 12 s from its spawn - 19 yields, 0 breaks (first TW-S6BL (gear, fitting) at 0.5 s)
+  ok     list:54 ruckus_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks

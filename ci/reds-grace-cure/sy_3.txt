@@ -1,0 +1,26 @@
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 3/4]
+  ok     list:9 stearman_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     NEG list:9 with its certificate's loads cut to 1 %: the row sees it parked (4456 yields, first WR-WR (interplane, fitting))
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  FAIL   list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 50 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.72 s)
+  ok     list:47 carbon_cub_ss.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
