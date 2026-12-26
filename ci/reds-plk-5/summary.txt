@@ -1,4 +1,4 @@
-RUNNING reds-plk-5: batch 4 of 14 since 2026-12-26T23:26:41Z
+RUNNING reds-plk-5: batch 5 of 14 since 2026-12-26T23:46:13Z
 SIMWORKER-PAGE PASS
 DESTTO (not run yet)
 ARCHETYPES (not run yet)
