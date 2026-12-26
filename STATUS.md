@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
-- state: busy
-- updated: 2026-12-26T18:25:50Z (UTC)
+- state: busy: reds-rr-3 (SKIPPED-BROWSER: SPLAT, DMGGLASS, GARAGETAPS)
+- updated: 2026-12-26T18:48:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-standb3 part C (from * A0 REDS for * Deform)
-- last progress: 18:25Z standb3 part C running; wallguard-p2 then wallmirror-2 re-armed after it (QUEUED lines pushed)
-- queue: 0. deform-standb3 PART C (from * A0 REDS for * Deform): standb3/run_c.sh @ reds-full-jobs 1fe8d22f2 on a5aa78e85 (points 13-17, ~15 min) - RUNNING; the whole run was stopped at point 2 on REDS' word
-1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - armed after standb3 part C (QUEUED line pushed; Planes: wallguard-p2 first)
+- running job: reds-rr-3 (from * A0 REDS, top priority)
+- last progress: 18:48Z standyield DONE; standb3-c STOPPED (dropped); rr-3 line 3 (DERIVED) running
+- queue: 0. reds-rr-3 (from * A0 REDS, TOP PRIORITY: the full count of the reds release): rr/reds-rr-3.txt @ reds-full-jobs 65cf74371a on 186e652de, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 18:47Z
+1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-rr-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
@@ -112,6 +112,8 @@
 - deform-scar2h3 (from * A0 REDS for * Deform; claude/scratch-deform-scar2h3 60f3bb3ec): HEAD lines added by W8 (817d16905, 9e64b7af1); cure: cub/jodel/metal RESULT 2H in; base: cub RESULT 2H OUT 1, jodel and metal 2H in; run.sh exit 0 - DONE. out: claude/ci-results-deform-scar2h3 @ 3ef2ae260
 - deform-kbsize (from * A0 REDS for * Deform; claude/scratch-deform-kbsize 1f2ebd519 = the keel cure 817d16905 + the script): size_cards --check with no wall, 22:29-23:02Z: GATE SIZING: PASS (SIZING PASS 21; Beaver, race Jojo, Twin Otter re-cut by recipe and PASS; the PC-6 HELD, flies as drawn, PASS) - DONE. out: claude/ci-results-deform-kbsize @ 036420e3a
 - cherokee-cowl-2 (from * A0 REDS; claude/cherokee-cowl-onb3-wip 0d607ec04, HEAD checked, built caches off): COWLCLIP FAIL (1) (the PA-28: 266 engine verts outside the cowl, worst 41 mm, /edEng/cageLayer:eng), DESIGNCHECK FAIL (200 N sideways at the post 4.2 mm vs 1.8 - the same row as reds-fullb3-4 on Brutus-3), COWL, ANGLEDLEG, BUILT, COMMITHYGIENE PASS; CARDS SKIPPED-BROWSER - DONE. out: claude/ci-results-cherokee-cowl-2 @ a6746e3b1
+- cherokee-cowl-2: see above. deform-standb3 whole: STOPPED at point 2 (REDS split it); part C: STOPPED after 3 of 5 points (REDS dropped it: answer in) - steps on claude/ci-results-deform-standb3-c @ e58d21c16
+- reds-standyield (from * A0 REDS; claude/scratch-reds-standyield b9417e61d, SY_PLANES=12,47,13,113,129,128): old live 00457e2f31 GATE STANDYIELD FAIL (5) - dc3 [cert] 1066 yields, carbon_cub_ss [cert] 50, stol_cub_showcase [cert] 203, cessna_stol [raw]+[cert] 361; Brutus-3 e1957d192a FAIL (8) - the same five + beaver [cert] 698, twin_otter [raw]+[cert] 12015; 0 breaks everywhere - DONE. out: claude/ci-results-reds-standyield @ cc05aa1cf
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
