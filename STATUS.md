@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T21:51:01Z (UTC)
+- updated: 2026-12-26T21:59:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-rrf-5 (* A0 REDS, TOP PRIORITY; alone)
-- last progress: 2026-12-26T21:51:01Z reds-plk-5 queued right after rrf-5
+- last progress: 2026-12-26T21:59:33Z order: rrf-5 -> plk-5 -> cabinfx-1 -> FREE; older reruns held to 08:00Z
 
 ## Queue (in order)
-RUNNING: reds-rrf-5 (* A0 REDS, TOP PRIORITY: the FROZEN reds tree 3774b173d, list 5; 12 lines; 6 skipped) -> reds-plk-5 (* A0 REDS, for Brutus-4: claude/plant-look-1 7d8ae4b91, list 5; 5 skipped) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> cabinfx-1 (* Game; card 72b9b9275 then base e1957d192a: 488 of 534 gates a side, 23 SKIPPED-BROWSER, 23 SKIPPED-TIMING; 29 lines a side; a landing job (A0's frozen-SHA list) goes first)
+RUNNING: reds-rrf-5 (* A0 REDS, TOP PRIORITY: the FROZEN reds tree 3774b173d, list 5; 12 lines; 6 skipped) -> reds-plk-5 (* A0 REDS, for Brutus-4: claude/plant-look-1 7d8ae4b91, list 5; 5 skipped) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -193,3 +193,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 2026-12-26T18:49:01Z: * A0 REDS 'pause fullt4-7, then reds-rr-5': fullt4-7 was DONE at 22:20Z 25 Dec, nothing to pause. reds-rr-5 runs now; TUTORFLY SKIPPED-BROWSER; HYDRODYN, CLIMATE, TESTFIELD SKIPPED-TIMING (rr/README.txt itself puts timing gates in Assist's box set; these three are in list 5, likely misfiled).
 - DROPPED card2-1, -3, -2, -4 (2026-12-26T19:25:08Z, * A0 REDS: Game replaces them with new jobs later). Never started.
 - 2026-12-26T21:31:39Z: * A0 REDS 'then fullt4-7': fullt4-7 was DONE at 22:20Z 25 Dec (@d60ef4e45), nothing to resume. rrf-5: PAGERIG, TREESHEETS SKIPPED-BROWSER; HYDRODYN, CLIMATE, TESTFIELD, DMGSCUFF SKIPPED-TIMING (the README puts timing gates in Assist's box set).
+- 2026-12-26T21:59:33Z: reds-c2-3 (* A0 REDS, claude/card2-test-1 1b8a79919) PARKED on A0's word before it started (WS-464 out of Brutus-4).
