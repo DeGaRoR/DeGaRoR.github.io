@@ -22,3 +22,5 @@
   RESULT lazair_2026-12-04.json | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | no yield
 d15d9cc38a HEAD d15d9cc38a brutus-3: merge planes-stabtype-1 (8f3bbfa53, Planes, the USER ask: the tail type is deduc
   build rc 0
+  
+  builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
