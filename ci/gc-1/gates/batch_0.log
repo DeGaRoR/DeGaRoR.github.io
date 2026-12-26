@@ -1,0 +1,191 @@
+[run_gates] 1/40 jobs done · running INPUT 30 s, AUDIO 30 s, BEAMSIMD 1 s
+[run_gates] 2/40 jobs done · running AUDIO 60 s, BEAMSIMD 31 s, CLOCKBAKE 4 s
+[run_gates] 2/40 jobs done · running AUDIO 90 s, BEAMSIMD 61 s, CLOCKBAKE 34 s
+[run_gates] 2/40 jobs done · running AUDIO 120 s, BEAMSIMD 91 s, CLOCKBAKE 64 s
+[run_gates] 2/40 jobs done · running AUDIO 150 s, BEAMSIMD 121 s, CLOCKBAKE 94 s
+[run_gates] 2/40 jobs done · running AUDIO 180 s, BEAMSIMD 151 s, CLOCKBAKE 124 s
+[run_gates] 2/40 jobs done · running AUDIO 210 s, BEAMSIMD 181 s, CLOCKBAKE 154 s
+[run_gates] 2/40 jobs done · running AUDIO 240 s, BEAMSIMD 211 s, CLOCKBAKE 184 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== EDITFAST ===
+  ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
+  ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
+GATE EDITFAST: PASS
+=== NIGHTVISIBILITY ===
+GATE NIGHTVISIBILITY: PASS
+=== NIGHTEXPOSURE ===
+GATE NIGHTEXPOSURE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== INTROSTATE ===
+GATE INTROSTATE: PASS
+=== PACKINPUTS ===
+GATE PACKINPUTS: PASS
+=== HULLWARM ===
+GATE HULLWARM: PASS
+=== FLIGHTEVIDENCE ===
+GATE FLIGHTEVIDENCE: PASS
+=== WINDRASTER ===
+GATE WINDRASTER: PASS
+=== SCENEDETAIL ===
+{"sampled":4,"offUs":0.76755,"onUs":1.1043959333333333,"deltaUs":0.33684593333333335,"off":[0.7093533000000017,0.7152809666666675,0.76755,0.7756146,0.7868403666666666],"on":[0.7565005333333298,0.9408734666666646,1.1043959333333333,1.2509296000000008,1.3250238666666672]}
+GATE SCENEDETAIL: PASS
+=== GROUNDQUERY ===
+  ok   core hyp2: public pavedAt results match the walk, including reach/dPre and recomposition (1848 queries)
+  6 checks
+GATE GROUNDQUERY: PASS
+[run_gates] 18/40 jobs done · running CLOCKBAKE 214 s, WXMENU 29 s, PLOTQUERY 3 s
+=== PLOTQUERY ===
+PLOTQUERY: PASS 17279 exact public cover queries; polygon checks 1000 vs 460500
+GATE PLOTQUERY: PASS
+=== PATCHBOUNDS ===
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== EVENWAIT ===
+PASS the graphics menu has the row in both its lists, off by default
+PASS picked on, then off: the clock is told once each; an untouched off never overrides ?evenwait=1 ([true,false])
+GATE EVENWAIT: PASS
+=== STEADY20 ===
+  ok   7 the graphics menu's 'steady 20' row (free, on by default) drives FLYDIY_PACE.steady
+  ok   7 the even 20 is the frame clock's alone: the render scale is never told (no picture size change), capOf / budgetMs keep the 30
+GATE STEADY20: PASS
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== AA ===
+34/34 checks
+GATE AA: PASS
+=== POSTFX ===
+35/35 checks
+GATE POSTFX: PASS
+catcher run: {"reads":1,"eyeReads":0,"eyeAdapts":40,"queries":11,"trips":1,"events":1,"eyeMs":48}
+=== INPUT ===
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+235/235 checks
+GATE INPUT: PASS
+=== ATMOS ===
+  ok   and clearing the weather restores the exact zero
+ISA to 0.2% over 11 km; sea level exact; hot-and-high 420 m / 35 C = DA 1133 m, sigma 0.896, piston thrust 89%, electric 96%
+GATE ATMOS: PASS
+=== HYPOT ===
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 28/40 jobs done · running CLOCKBAKE 244 s, WXMENU 59 s, SUBSTEP 26 s
+=== SUBSTEP ===
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== PACE ===
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== FLIGHTREC ===
+PASS WGUARD: trips on the runaway (task 7: three over 1 s, heap +2.9 GB), never on a healthy cold load nor on a slow machine whose heap holds, and with no heap figure after five ([6,-1,-1,8], want [6,-1,-1,8])
+PASS WGUARD: only behind the live garage; the town and forest ticks park their next task on a trip (logged as wguard), and Go sends it on under the screen ({"town":true,"ring":true,"hold":true,"go":true})
+GATE FLIGHTREC: PASS
+=== AUDIO ===
+  ok   SELF-TEST the restored sources are the ones checked green
+  ok   SELF-TEST 425 / 425 mutations caught
+GATE AUDIO: PASS
+=== BOOMBOX ===
+  ok   SELF-TEST the sources are byte-identical after 44 mutations
+  ok   SELF-TEST 44 / 44 mutations caught
+GATE BOOMBOX: PASS
+=== MIXLEAD ===
+  ok   SELF-TEST the sources are byte-identical after 7 mutations (ece0f66b08a2)
+  ok   SELF-TEST 7 / 7 mutations caught
+GATE MIXLEAD: PASS
+=== DAY ===
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+=== CLOCKBAKE ===
+  ok   WAIT noon (sliced): a whole bake left the jump frame (the old path's worst other-pass frame exceeds the fix's by >= 6 faces)  (old 1679 vs fixed 398, one face 104)
+  (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE CLOCKBAKE: PASS
+[run_gates] 38/40 jobs done · running WXMENU 89 s, CLIMATE 17 s
+=== CLIMATE ===
+  ok   the sea can be re-applied without being redrawn, and walks after the wind
+  ok   the felt band is the draw’s, never re-decided
+GATE CLIMATE: PASS
+=== WEATHERPLAN ===
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 8.5 s
+GATE WEATHERPLAN: PASS
+=== WXMENU ===
+GAME DAY: the showcase preset = GAME_DAY at 20.5 h on 2026-06-21
+2855 checks, 0 failed
+GATE WXMENU: PASS
+=== SOILWET ===
+  ok   a cold hour under 60 ms (1.4 ms; an hour boundary warm is one window: the cache)
+19 checks, 0.3 s
+GATE SOILWET: PASS
+=== FOG ===
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ATMO ===
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== FMIST ===
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+EDITFAST  PASS     0.0 s
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.1 s
+INTROSCENE PASS     0.0 s
+INTROSTATE PASS     0.1 s
+PACKINPUTS PASS     0.1 s
+HULLWARM  PASS     0.1 s
+FLIGHTEVIDENCE PASS     0.2 s
+WINDRASTER PASS     0.0 s
+SCENEDETAIL PASS     0.7 s
+GROUNDQUERY PASS     2.5 s
+PLOTQUERY PASS     3.3 s
+PATCHBOUNDS PASS     0.8 s
+PACECADENCE PASS     0.5 s
+EVENWAIT  PASS     0.1 s
+STEADY20  PASS     0.1 s
+SCENERYLIGHTS PASS     0.0 s
+AA        PASS     0.0 s
+POSTFX    PASS     0.2 s
+INPUT     PASS    55.9 s
+ATMOS     PASS     1.5 s
+HYPOT     PASS     0.8 s
+BEAMSIMD  PASS   212.5 s
+SUBSTEP   PASS    35.0 s
+PACE      PASS     0.2 s
+FLIGHTREC PASS     1.4 s
+AUDIO     PASS   240.8 s
+BOOMBOX   PASS     0.8 s
+MIXLEAD   PASS    29.3 s
+DAY       PASS     1.5 s
+CLOCK     PASS    13.1 s
+CLOCKBAKE PASS   266.0 s
+CLIMATE   PASS    26.5 s
+WEATHERPLAN PASS     8.6 s
+WXMENU    PASS   108.8 s
+SOILWET   PASS     0.5 s
+FOG       PASS     0.0 s
+ATMO      PASS     1.5 s
+FMIST     PASS     2.9 s
+total           1016.5 s
+wall             349.6 s  (jobs 3)
+
+BATTERY: PASS
