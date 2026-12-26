@@ -22,3 +22,5 @@ LINE 11/14 start 20:19:11: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 11 exit 0 | memory kills 0 | GATE lines: 1
 LINE 12/14 start 20:24:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
 LINE 12 exit 0 | memory kills 0 | GATE lines: 1
+LINE 13/14 start 20:32:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDESC,HISTPENDING   # registered since brutus-3
+LINE 13 exit 0 | memory kills 0 | GATE lines: 2
