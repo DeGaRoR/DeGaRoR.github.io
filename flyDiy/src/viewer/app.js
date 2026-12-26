@@ -7587,12 +7587,13 @@
     if (!I.hand && S.stillT > 1) S.dir += P.drift * dt;                // the wreck still: the slow drift round it
     const lim = (x, x0, vmax) => { const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = vmax * dt; return x0 + Math.max(-m, Math.min(m, d)); };
     const distT = Math.max(P.distK * I.D, 3 * I.r);
-    let elT = P.el0;
+    let elT = I.block ? P.el0 : Math.max(P.el0, S.elTree || 0);        // (the trees are asked ~5 Hz: between, their last answer is the floor)
     for (let k = 0; k < 8; k++) {                                       // the ground or a tree between: higher, a step at a time
       const c = Math.cos(elT), x = S.p[0] + distT * c * Math.cos(S.az), y = S.p[1] + distT * Math.sin(elT), z = S.p[2] + distT * c * Math.sin(S.az);
       if ((!I.g || y >= I.g(x, z) + P.clear) && !(I.block && I.block(x, y, z))) break;
       elT = Math.min(P.elTop, elT + 0.12);
     }
+    if (I.block) S.elTree = elT;
     if (!I.hand) { S.az = lim(S.az + wrapPi(S.dir - S.az), S.az, P.azMax); S.el = lim(elT, S.el, P.elMax); S.dist = lim(distT, S.dist, P.distK * 6); }
     return S;
   }
@@ -23025,6 +23026,31 @@
     let r = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) r = Math.max(r, Math.hypot(p[i * 3] - ccP[0], p[i * 3 + 2] - ccP[2]));
     return Math.max(1, r);
   }
+  // B22 (the user: 'when you crash into the trees'): a tree between the eye and the wreck - world.treeHits' trunks (the drawn
+  // ones, in their grid: [x, z, foot, r, top] each), each taken as a cylinder of its crown's radius (a third of its height,
+  // 1.5 m at least) from its foot to its top, against the segment from the point S.p to the eye
+  function crashTreeBlock(px, py, pz) {
+    const TH = world && world.treeHits, TL = TH && TH.list; if (!TL || !TL.length) return null;
+    return (x, y, z) => {
+      const x0 = Math.min(px, x) - 8, x1 = Math.max(px, x) + 8, z0 = Math.min(pz, z) - 8, z1 = Math.max(pz, z) + 8, ylo = Math.min(py, y);
+      const dx = x - px, dz = z - pz, L2 = dx * dx + dz * dz;
+      for (let s = 0; s < TL.length; s++) {
+        const S = TL[s]; if (ylo > S.top || x1 < S.x0 || x0 > S.x1 || z1 < S.z0 || z0 > S.z1) continue;
+        const A = S.arr, c = S.cell, a0 = Math.max(0, Math.floor(x0 / c) - S.cx0), a1 = Math.min(S.nx - 1, Math.floor(x1 / c) - S.cx0);
+        const b0 = Math.max(0, Math.floor(z0 / c) - S.cz0), b1 = Math.min(S.nz - 1, Math.floor(z1 / c) - S.cz0);
+        for (let bz = b0; bz <= b1; bz++) for (let ax = a0; ax <= a1; ax++) {
+          const cell = bz * S.nx + ax;
+          for (let j = S.start[cell], j1 = S.start[cell + 1]; j < j1; j++) {
+            const o = S.idx[j] * 5, tx = A[o], tz = A[o + 1], foot = A[o + 2], top = A[o + 4], R = Math.max(1.5, (top - foot) / 3);
+            const u = L2 > 1e-6 ? Math.max(0, Math.min(1, ((tx - px) * dx + (tz - pz) * dz) / L2)) : 0;
+            const qx = px + dx * u - tx, qz = pz + dz * u - tz, qy = py + (y - py) * u;
+            if (u > 0.08 && qx * qx + qz * qz < R * R && qy > foot && qy < top) return true;   // (u > 0.08: not the tree the wreck lies in)
+          }
+        }
+      }
+      return false;
+    };
+  }
   function crashCamFrame(yU, D) {
     const C = CRASH_CAM, fd = frameDt() > 1e-4 ? frameDt() : 1 / 60;
     if (C.S && sim.t < C.S.t0 - 0.05) { C.S = null; C.hand = null; C.out = 0; }      // a new flight (the clock went back): no camera of the old crash
@@ -23044,7 +23070,8 @@
     S.fly = (!crashed && yU[1] > 0.5 && agl > 10) ? S.fly + fd : 0;
     if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; return false; }
     const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
-    crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: null, hand: !!C.hand }, C, fd);
+    S.treeT = (S.treeT || 0) + fd; const askTrees = S.treeT >= 0.2; if (askTrees) S.treeT = 0;   // the trees ~5 Hz
+    crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
     target.set(S.p[0], S.p[1], S.p[2]);
     if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
     else { S.az = az; S.el = el; S.dist = dist; }                                                    // the player's: it only follows the piece

@@ -23,7 +23,7 @@
 //      the crash eye 1.5x back, level (camera.up the vertical), clear of the ground (the slide), the drift once still,
 //      no turn of its own once the hand took it;
 //   6. the wiring: crashCamFrame before the chase's writes, the trigger (the solver's crash verdict, or on its back by the
-//      ground), the piece (WK.dm's largest), ?crashcam=0, camHand handing it over, the blend back over 1.5 s, the unwrap.
+//      ground), the piece (WK.dm's largest), the trees (world.treeHits, crown cylinders, ~5 Hz), ?crashcam=0, camHand handing it over, the blend back over 1.5 s, the unwrap.
 //   node tools/_crashcam_check.js [--selftest]   -> "GATE CRASHCAM: PASS|FAIL"
 //   --selftest: each kind's call taken out of its handler, a camHand that leaves the drift on, one that moves the eye,
 //   a stick that stops on noise, and the cut that no longer arms the drift must each go red.
@@ -130,6 +130,14 @@ function check(app, say) {
     const Hi = { p: [0, 1, 0], az: 0, el: 0.1, dist: D, dir: 0, stillT: 0 }; for (let i = 0; i < 240; i++) F.crashPose(Hi, { p: [0, 1, 0], sp: 0, r: 4, D, g: (x) => (x > 2 ? 10 : 0), block: null, hand: false }, P, dt);
     const eyeX = Hi.p[0] + Hi.dist * Math.cos(Hi.el), eyeY = Hi.p[1] + Hi.dist * Math.sin(Hi.el);
     ok(eyeY >= 10 + P.clear - 0.3, '5 a bank behind the wreck: the eye slides up over it, the speed limit kept', 'eye ' + eyeY.toFixed(2) + ' m over a 10 m bank, el ' + Hi.el.toFixed(2));
+    // a tree 6 m from the wreck on the eye's side, 14 m tall (a crown of 4.7 m): the eye rises over it, on the tree frames' floor between
+    const tree = (px, py, pz) => (x, y, z) => { const dx = x - px, dz = z - pz, L2 = dx * dx + dz * dz, u = Math.max(0, Math.min(1, ((6 - px) * dx + (0 - pz) * dz) / L2));
+      const qx = px + dx * u - 6, qz = pz + dz * u, qy = py + (y - py) * u; return u > 0.08 && qx * qx + qz * qz < 4.7 * 4.7 && qy > 0 && qy < 14; };
+    const Tr = { p: [0, 1, 0], az: 0, el: 0.32, dist: P.distK * D, dir: 0, stillT: 0 }; let blockedAt = 0, tm = 0;
+    for (let i = 0; i < 300; i++) { tm += dt; const ask = tm >= 0.2; if (ask) tm = 0;
+      F.crashPose(Tr, { p: [0, 1, 0], sp: 0, r: 4, D, g: G, block: ask ? tree(0, 1, 0) : null, hand: false }, P, dt);
+      if (i > 260 && tree(0, 1, 0)(Tr.p[0] + Tr.dist * Math.cos(Tr.el) * Math.cos(Tr.az), Tr.p[1] + Tr.dist * Math.sin(Tr.el), Tr.p[2] + Tr.dist * Math.cos(Tr.el) * Math.sin(Tr.az))) blockedAt++; }
+    ok(blockedAt === 0 && Tr.el > 0.5, '5 a tree between the eye and the wreck: the eye slides up until it sees past the crown (asked ~5 Hz, held between)', 'el ' + Tr.el.toFixed(2) + ', frames still behind the crown ' + blockedAt);
   }
   // 6. the wiring
   const cf = bodyAt(app, 'function crashCamFrame(yU, D)'), fc = bodyAt(app, 'function flCamera()');
@@ -141,6 +149,8 @@ function check(app, say) {
   ok(/if \(CRASH_CAM\.S && !CRASH_CAM\.hand\) CRASH_CAM\.hand = kind;/.test(app), '6 any camera input (camHand) hands the crash camera over too');
   ok(/S\.fly > 1\) \{ C\.from = /.test(cf || '') && /blend: 1\.5/.test(app) && /CB\.out > 0 && CB\.from/.test(app), '6 it flies on: the chase back over 1.5 s');
   ok(/if \(cam\.mode === 'chase' \|\| cam\.mode === 'wing'\) azT = az \+ wrapPi\(azT - az\);/.test(app) && /flChaseH = flChaseH == null \? h : flChaseH \+ Math\.max\(-CHASE_TURN/.test(app), '6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN');
+  const tb = bodyAt(app, 'function crashTreeBlock(px, py, pz)');
+  ok(!!tb && /world\.treeHits/.test(tb) && /R = Math\.max\(1\.5, \(top - foot\) \/ 3\)/.test(tb) && /block: askTrees \? crashTreeBlock\(/.test(app) && /S\.treeT >= 0\.2/.test(app), '6 the trees: world.treeHits\' drawn trunks as crown cylinders, asked ~5 Hz');
   return fails;
 }
 
@@ -171,6 +181,8 @@ if (SELF) {
   trial('the crash camera after the chase', a => a.replace("    if (!DMc && crashCamFrame(yU, D)) return;   // B22: the calm crash camera\n", ''));
   trial('a crash eye that rolls', a => a.replace('dist = distT = S.dist; camera.up.set(0, 1, 0); }', 'dist = distT = S.dist; }'));
   trial('the hand that leaves the crash camera on', a => a.replace(' if (CRASH_CAM.S && !CRASH_CAM.hand) CRASH_CAM.hand = kind;', ''));
+  trial('a crash eye that ignores the trees', a => a.replace('&& !(I.block && I.block(x, y, z))) break;', ') break;'));
+  trial('a tree floor forgotten between the tree frames', a => a.replace('let elT = I.block ? P.el0 : Math.max(P.el0, S.elTree || 0);', 'let elT = P.el0;'));
   console.log(missed ? '  SELFTEST FAILED (' + missed + ' missed)' : '  selftest: every rule discriminates');
   if (missed) fails++;
 }
