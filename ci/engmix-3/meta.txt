@@ -1,1 +1,2 @@
 job engmix-3 (* Engines · heat); tree 6ecc9a5ecf595418fd10790e237c476f9e2fbc5f (want 6ecc9a5ecf595418fd10790e237c476f9e2fbc5f); fix 7c5be5b7f in its history; nproc 4; UTC start 2026-12-26T15:43:17Z; run as bash ci/engmix3/run.sh "$PWD/out-engmix-3" from the tree root, unchanged
+UTC end 2026-12-26T16:00:49Z; HEAD after 6ecc9a5ecf595418fd10790e237c476f9e2fbc5f; M HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462; kills 0, uptime up 18 minutes

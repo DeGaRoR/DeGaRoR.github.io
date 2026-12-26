@@ -1,0 +1,7 @@
+build P exit 0
+specs: 106 joined, 1 failed
+engmix exit 0
+ENGMIX: PASS
+build M exit 0
+AB: 107 of 107 identical (resolved spec, nodes, ledger)
+DONE
