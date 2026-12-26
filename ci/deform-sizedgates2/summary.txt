@@ -1,4 +1,5 @@
 DONE 20
+Also F-only, but with NO VERDICT (not in the count): UISMOKE-PHONEFLY - on F it throws "Error: the phone test flight is not on the test field (flat true)" and prints only "GATE UISMOKE: FAIL", in the batch and again alone at --jobs=1; PASS on M.
 deform-sizedgates2 (from * Deform), merged by [CLOUD] WORKER-9 2026-12-26T01:35Z. F = claude/deform-sizing-wip f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2, M = master 9bc7a13a5c, each built (never committed). The CORE battery as 442 node gates in 32 batches (batches.txt), --jobs=2 per batch, each gate read from its own GATE line (every shard); a gate killed or with no GATE line was re-run alone at --jobs=1 (re-run logs b*_rerun_*.log).
 F batches: 01-03 and 20-25 WORKER-9 (claude/ci-results-deform-sizedgates2), 04-19 baron-1 (-f, c68a6794e), 26-32 roster-cards (-f3, 0ae4f1527). M: all 32 batches (-m, c28f3a68d). F batch 25 was re-run whole on 26 Dec after the REDS lane; ROCKMAP was taken out of it (timing).
 Counts F: ABSENT 1, FAIL 49, NO VERDICT 2, PASS 390 | M: ABSENT 2, FAIL 31, PASS 409 (the timing gates are inside these counts but are not cloud verdicts, see below).
