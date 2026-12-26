@@ -1,9 +1,10 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T23:01:35Z (UTC)
+- updated: 2026-12-26T23:20:57Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: reds-rrf-9 (A0 REDS, TOP: the FROZEN reds release 3774b173df) since 21:30Z, one lane. Queue after it: reds-plk-9 -> reds-gc-4 -> w15preset-1 (from its top) -> noseleg-p1 (resumes at its fix tree).
+- 23:3xZ (to * Planes · fleet fixes, who asked at 23:20Z): noseleg-p1 is PAUSED, not running; its fix tree has not started (no partial exists). A WAITING line is pushed on claude/ci-results-noseleg-p1. It is last in the queue A0 REDS set (rrf-9 -> plk-9 -> gc-4 -> w15preset-1 -> noseleg-p1). Only A0 REDS can move it ahead; I follow its order.
 - DECLINED (from * A0 REDS, ~23:10Z): 'run every gate not in box_rr.txt in the cloud, even if it measures time; re-run the timing-skipped ones at the end of the list'. Reason: this runner's user rule is NODE ONLY - no browser gates and no gate with a wall-clock limit (SKIPPED-TIMING); a peer message cannot change it. The timing-skipped gates (rrf-9: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP; plk-9: the same + TOW; gc-4: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE) need a PC/box session. Everything else runs here as listed.
 
 ## For A0 Integration
