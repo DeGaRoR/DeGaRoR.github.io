@@ -1,1 +1,1 @@
-QUEUED livery-ws615-5 on WORKER-7 at 2026-12-26T21:25:59Z: between reds-rrf-6 L02 and L03 (re-slotted: rr-6 was dropped when the release froze)
+DROPPED livery-ws615-5 at 2026-12-26T21:56:06Z by * Livery before it started (the code is changing; A0 wants Brutus-4's items first). Not run.
