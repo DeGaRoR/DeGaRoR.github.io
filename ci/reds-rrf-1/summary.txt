@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 03 of 15 done; so far PASS 1 / FAIL 1 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 04 of 15 done; so far PASS 1 / FAIL 1 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -65,7 +65,16 @@ GEOPARITY                (not run yet)
 LIVERY10                 (not run yet)
 
 DERIVED, 5 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
-   (not run yet)
+   ## DERIVED list:1
+   ## exit 0
+   ## DERIVED list:53
+   ## exit 0
+   ## DERIVED list:17
+   ## exit 0
+   ## DERIVED list:58
+   ## exit 0
+   ## DERIVED list:113
+   ## exit 0
 
 FAIL rows, word for word:
 BUILT (line01.log):
