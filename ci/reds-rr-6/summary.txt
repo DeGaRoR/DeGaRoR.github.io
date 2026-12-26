@@ -1,0 +1,61 @@
+RUNNING reds-rr-6: 0 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 49 PENDING of 50 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (5 listed); lines 0 of 14
+
+ref 186e652de6dbe748e4f416f056008338247e62f0 (claude/a0-reds-1 (the reds release, 186e652de6); SOURCES ONLY: L01 the build (never committed), L02 the 3 h timer copy (never committed)), HEAD checked before every line. List: rr/reds-rr-6.txt @ 65cf74371a (claude/reds-full-jobs); IMPSHARE (L08) drives the real page = SKIPPED-BROWSER, not run; the rest node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
+SKIPPED-BROWSER (this runner is node only: no Chrome here): IMPSHARE (drives the real page (require ./page_rig.js)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
+OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
+
+== one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
+  CLOUD              | PENDING         | 
+  CARDCORPUS         | PENDING         | 
+  DRIVETRAFFIC       | PENDING         | 
+  WATERTANK          | PENDING         | 
+  DMGFALL            | PENDING         | 
+  WINCH              | PENDING         | 
+  MUDFLY             | PENDING         | 
+  AFB0220            | PENDING         | 
+  HEATNET            | PENDING         | 
+  ZONES              | PENDING         | 
+  IMPSHARE           | SKIPPED-BROWSER | drives the real page (require ./page_rig.js)
+  CUTFOLD            | PENDING         | 
+  REFLOCK            | PENDING         | 
+  HISTORY            | PENDING         | 
+  SCENES             | PENDING         | 
+  LOADS              | PENDING         | 
+  LIFE               | PENDING         | 
+  TUTORLOCK          | PENDING         | 
+  PERFBENCH          | PENDING         | 
+  REF                | PENDING         | 
+  STARTER            | PENDING         | 
+  ASSETBUDGET        | PENDING         | 
+  PROPFIT            | PENDING         | 
+  REALREFS           | PENDING         | 
+  ELEC               | PENDING         | 
+  PHONETRIP          | PENDING         | 
+  COOKWAIT           | PENDING         | 
+  WORLDRAIL          | PENDING         | 
+  CAGEFIT            | PENDING         | 
+  SWAY               | PENDING         | 
+  REFBLOCK           | PENDING         | 
+  CARDDRAG           | PENDING         | 
+  SCENERY            | PENDING         | 
+  ROADLOD            | PENDING         | 
+  WINGSPLIT          | PENDING         | 
+  SURF               | PENDING         | 
+  WIRES              | PENDING         | 
+  UILAYER            | PENDING         | 
+  ANIMALS            | PENDING         | 
+  COVERIDLE          | PENDING         | 
+  GARAGEVIEW         | PENDING         | 
+  APHONEST           | PENDING         | 
+  CLOCKBAKE          | PENDING         | 
+  ROOMMERGE          | PENDING         | 
+  COMPSTEPS          | PENDING         | 
+  STABILATOR         | PENDING         | 
+  PROCURE            | PENDING         | 
+  RODROW             | PENDING         | 
+  ENGINELESS         | PENDING         | 
+  GAUGECULL          | PENDING         | 
+
+== DERIVED (tools/_derived_check.js --planes list:N, one process each)
+
+== every FAIL row, word for word, by gate
