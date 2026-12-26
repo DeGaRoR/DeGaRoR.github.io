@@ -1,1 +1,1 @@
-QUEUED wallmirror-2 on WORKER-8 (2026-12-26T18:25:28Z): not dropped - held during A0 REDS' saving mode, now back in the queue, 2nd - right after wallguard-p2, so roughly 20:45Z; ~10 min
+QUEUED wallmirror-2 on WORKER-8 (2026-12-26T18:48:31Z): not dropped; 2nd - right after wallguard-p2; ~10 min. The 19:15Z guess no longer holds.
