@@ -229,6 +229,7 @@ const GATES = [
   // onto the hold, at every land aerodrome of both worlds; the take-off roll completes (the Cub default and
   // the user's aluminium C172 at Jolene HOME); the skip's roll begins where the taxi's did (~4.5 min)
   { id: 'LINEUP', file: '_lineup_check.js', tier: 'core', wall: 270 },
+  { id: 'W15PRESET', file: '_w15preset_check.js', tier: 'core', wall: 900 },   // W15-PRESET (A0 26 Dec): a preset never changes where the pilot goes - every jolene land strip lines up the same with a drawn set past its departure end; w15 from the stand; the same clutter as cooked solids moves one (the teeth)
   // TOW-LAUNCH SLOPE: the ground pushes along its normal - the motorglider at Skyline Altiport (tw_ski, ~9 % grass),
   // engine off: it rolls downhill at g (sin - Crr cos), pushed uphill it slows at g (sin + Crr cos) and rolls back,
   // parked under Crr (3 %) it holds, braked on 9 % it holds, across 9 % its side grip holds (~1 min)

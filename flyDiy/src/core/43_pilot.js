@@ -1303,13 +1303,34 @@ function makePilot(sim, def, world, opts) {
   // past its ends (25_airfield.js siteRunwayModel), read once per aerodrome
   // and kept; null where the core has no world to read
   const siteModels = {};
+  // W15-PRESET: the world as the PLANNER sees it - the cooked set only (below): no viewer trunks, and of the registered
+  // solids the world's own settlements ('settle'), never what the page streamed in for the preset
+  let planW = null;
+  const planWorld = () => {
+    if (planW) return planW;
+    const buf = [], live = () => world && world.obstacles && typeof world.obstacles.near === 'function' ? world.obstacles : null;
+    const cooked = {   // (the registry read live: the page may make it after the pilot)
+      near: (x, z, out) => { out.length = 0; const O = live(); if (!O) return out; O.near(x, z, buf); for (const id of buf) { const R = O.get(id); if (R && R.tag === 'settle') out.push(id); } return out; },
+      get: id => { const O = live(), R = O ? O.get(id) : null; return R && R.tag === 'settle' ? R : null; },
+      get count() { const O = live(); return O ? O.count : 0; } };
+    planW = Object.create(world, { obstacles: { value: cooked }, treeHits: { value: null } });
+    return planW;
+  };
   const siteModelOf = (a) => {
     if (!a || typeof siteRunwayModel !== 'function' || !world || typeof world.terrainH !== 'function') return null;
     const k = a.id || (a.x + ',' + a.z);
     // G2125 PILOT-PROFILE: THE RUNWAY MODEL SEES WHAT STANDS THERE - the cone's canopy is the rough perception's
     // (44_vprofile.js obstAbove: the woodland, the island's canopy map outside the cleared fans, the houses and props, the
     // trunks the viewer drew), not the woodland's seeds alone; read once per aerodrome, like the model
-    const pw = (typeof VPROFILE === 'object') ? Object.create(world, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(world, x, z, r) } }) : world;
+    // W15-PRESET (Brutus-3's campaign, A0 26 Dec: on the Gamer preset the C172 at the Plateau taxied 370 m west down w15
+    // and never left in 420 s; on Retro it rolled from the east end in 43-75 s): A PRESET NEVER CHANGES WHERE THE PILOT
+    // GOES. The cone read what the PAGE had drawn by the time it was first asked - the viewer's forest fill (treeHits, the
+    // density's) and every record the page registered (houses, props, parked aeroplanes, the road's traffic: what the
+    // preset streams and how far) - so the take-off direction's climb-out score (siteScoreDirections) and the line-up
+    // with it moved with the preset and the machine's loading pace. The model is planned on the COOKED set: the
+    // woodland's own trees (canopyH) and the world's own registered settlements (OBSTACLES records tagged 'settle',
+    // 20_world) - exactly what the node world holds, so every gate plans as before, to the bit
+    const pw = (typeof VPROFILE === 'object') ? Object.create(world, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(planWorld(), x, z, r) } }) : world;
     if (!(k in siteModels)) { try { siteModels[k] = siteRunwayModel(a, pw); } catch (e) { siteModels[k] = null; } }
     return siteModels[k];
   };
