@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-26T18:13:48Z
+2026-12-26T18:29:01Z
 RUNNING: planes-ws657-g2 (Planes) since 18:13Z
-QUEUE PLACES: 1 WORKER-4: planes-ws657-g2 RUNNING (* Planes: 48f63c0d7b, TAILWHEEL/ARCHETYPES/COMMITHYGIENE + tw_probe x2) / 2 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 3 A Pilot reds helper job, if one arrives, goes before anything not yet started / 4 helper 27: idle (w16ref-1 DONE 15bfd964f) / 5 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 6 helper 26: idle and disconnected; takes no work
+QUEUE PLACES: 1 WORKER-4: planes-ws657-g2 RUNNING (* Planes: 48f63c0d7b, TAILWHEEL/ARCHETYPES/COMMITHYGIENE + tw_probe x2) / 2 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 3 WORKER-4 then: planes-dc3name-g1 (* Planes: B 7b3996d590 vs M e1957d192a, 20 gates --jobs=2) / 4 A Pilot reds helper job, if one arrives, goes before anything not yet started / 5 helper 27: idle (w16ref-1 DONE 15bfd964f) / 6 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 7 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
