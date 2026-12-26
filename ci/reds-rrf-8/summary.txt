@@ -1,5 +1,5 @@
 reds-rrf-8 on 3774b173dfda0b20123646bda30abf49dc4914f7 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 7 of 14 lines done; updated 23:34:10Z
+RUNNING (WORKER-10, its own container, one lane): 8 of 14 lines done; updated 23:34:16Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -28,20 +28,20 @@ DESIGNCHECK FAIL  | GATE DESIGNCHECK: FAIL
     FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
     DESIGNCHECK: 31/32 ok, 1 FAIL
 TANKMOUNT PASS  | GATE TANKMOUNT: PASS
-NIGHTVISIBILITY pending (line 07)
-PACKINPUTS pending (line 07)
-TOTEM pending (line 07)
-HANGARVIEW pending (line 07)
-PACE pending (line 07)
-LIVERYTEXT pending (line 07)
-PACECADENCE pending (line 07)
-ROUTES pending (line 07)
-PATCHBOUNDS pending (line 07)
-HYPOT pending (line 07)
-BOOMBOX pending (line 07)
-FADES pending (line 07)
-DAY pending (line 07)
-LIVERYSTROKE pending (line 07)
+NIGHTVISIBILITY PASS  | GATE NIGHTVISIBILITY: PASS
+PACKINPUTS PASS  | GATE PACKINPUTS: PASS
+TOTEM PASS  | GATE TOTEM: PASS
+HANGARVIEW PASS  | GATE HANGARVIEW: PASS
+PACE PASS  | GATE PACE: PASS
+LIVERYTEXT PASS  | GATE LIVERYTEXT: PASS
+PACECADENCE PASS  | GATE PACECADENCE: PASS
+ROUTES PASS  | GATE ROUTES: PASS
+PATCHBOUNDS PASS  | GATE PATCHBOUNDS: PASS
+HYPOT PASS  | GATE HYPOT: PASS
+BOOMBOX PASS  | GATE BOOMBOX: PASS
+FADES PASS  | GATE FADES: PASS
+DAY PASS  | GATE DAY: PASS
+LIVERYSTROKE PASS  | GATE LIVERYSTROKE: PASS
 COVERBLOCKS pending (line 08)
 ACCEPT pending (line 08)
 DMGCERT pending (line 08)
@@ -79,4 +79,4 @@ SIMWORKER-PLACE pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 12 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 26 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
