@@ -1,4 +1,4 @@
-RUNNING REDS FULL T4 8 (so far: PASS 26 / FAIL 5 / NO VERDICT 1 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
+RUNNING REDS FULL T4 8 (so far: PASS 28 / FAIL 6 / NO VERDICT 1 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
 reds-fullt4-8 (A0 REDS, physics-trial-4): ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4; SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-8.txt (rules: fullt4/README.txt), every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; SKIPPED-VOID (4b), not run (A0 REDS 16:10Z, A0's order: every gate that flies the autopilot is VOID on trial-4 and runs on trial-4b; the 75-id list): DESIGNSIM, POD, SKISFLY, PILOT, ENGCONFIG, ONEWAYLAND, HOTHIGH, DMGPLOUGH, ROLLANIM; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L14.log (one per line), R_<gate>.log (retries).
 LINE 1/15 start 20:41:04: node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -16,6 +16,12 @@ LINE 6 exit 0 | memory kills 0 | GATE lines: 1
 LINE 6/15 start 18:43:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
 LINE 7/15 start 18:45:04: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,PILLAR,DRIVE-TRIP,REAL
 LINE 7 exit 1 | memory kills 0 | GATE lines: 11
+LINE 8/15 start 19:08:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
+PAUSED after line 7 of 15 for A0 REDS' reds-rr-4 (19:08:42); goes on from line 8
+LINE 8/15 start 20:32:22: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
+PAUSED in line 8 of 15 for A0 Assist's garage-picfresh-1d (20:39:43); line 8 runs again
+LINE 8/15 start 21:01:50: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
+LINE 8 exit 1 | memory kills 0 | GATE lines: 3
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CARDNAME         PASS
@@ -73,9 +79,25 @@ LINE 7 exit 1 | memory kills 0 | GATE lines: 11
       FAIL ls4 moved, its build file changed (44546321a -> aa7ec7bfa): empty 274.567 -> 258.277; min mass 514.567 -> 498.277; min Vs 79.8626 -> 78.6123; min cgMAC 30.9307 -> 30.3683; min sm 29.2761 -> 30.0234; typ mass 524.567 -> 508.277; typ Vs 80.6349 -> 79.3972; typ cgMAC 29.1521 -> 28.5437; typ sm 31.
       FAIL c172v2 moved, its build file changed (9d37d4caf -> 1355801e2): empty 716.973 -> 723.526; min mass 841.835 -> 848.371; min cgMAC 27.7199 -> 29.2412; min sm 24.8693 -> 23.3814; typ mass 886.365 -> 892.901; typ cgMAC 28.5437 -> 29.9832; typ sm 24.1555 -> 22.7527; mtow mass 1115.13 -> 1121.69; mtow
   STICKERFIT       PASS
-  TERRAINMATCH     NOT RUN YET
-  PREMCOOK         NOT RUN YET
-  DMGNOSE          NOT RUN YET
+  TERRAINMATCH     FAIL   GATE: FAIL
+      FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+      FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+      FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+      FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+      FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+      FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+      FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+      FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+      FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+      FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+  PREMCOOK         PASS
+  DMGNOSE          PASS
   PARKED           NOT RUN YET
   RECDIVERGE       NOT RUN YET
   DMGCOMPOSITE     NOT RUN YET
