@@ -1,0 +1,13 @@
+00457e2f31 HEAD 00457e2f31 brutus-2: merge REDS tool-only 84152966a (A0: GATE FRAMECOST allows stand/ + taxi/ cb.onBe
+  build rc 0
+  
+  builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
+  
+  builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 
+  
+  builds/candidates/dc3_2026-10.json ERR  Node.js v22.24.0 
+  
+  builds/cessna_stol_2026-12-07.json ERR  Node.js v22.24.0 
+  RESULT lazair_2026-12-04.json | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | no yield
+a3f58d5c29 HEAD a3f58d5c29 brutus-3: merge zones-1 (575622b42, World, WS-541 zones: parks UNDRAWN, w2/xw_rough/w7/w17
+  build rc 0
