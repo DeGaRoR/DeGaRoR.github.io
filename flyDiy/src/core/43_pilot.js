@@ -393,6 +393,54 @@ function pilotCanFly(profile, def, strip, wind, opts) {
   return yes(needL);
 }
 
+// WS-546 (the user 23 Dec: the approach "drawn in the editor, and option for drawing them in the live game"): THE LINE OF AN END'S
+// APPROACH, PURE - for * World's editor overlay and the live game's line. planApproach(world, aero, k, def?) -> { path [[x, z, h]...]
+// from the final's start to the aim (world metres, h above the datum), gs (deg), aim (m past threshold k), faf (m out), source
+// ('record' when the end's record sets the slope or the aim, else 'computed'), verdicts [strings] } - k the end flown OVER when landing
+// (end 0: the landing runs along +hdg). The record's values as the pilot flies them (fly.ends[k], kit.papiGs[k]); where it sets
+// nothing, the plan's own rules without an aeroplane's state: the type's slope (def's ap.gs, else 3 deg) raised to the obstacle cone's
+// (siteRunwayModel, +5 %, never past 0.16), the aim at max(60 m, 0.12 len) on a short strip, 40 m on a long one, the final 1500 m.
+// Verdicts: where the line passes under 15 m over the ground and its trees
+function planApproach(world, aero, k, def) {
+  if (!aero || !(aero.len > 0)) return null;
+  const c = Math.cos(aero.hdg), sn = Math.sin(aero.hdg), u = k === 1 ? [-c, -sn] : [c, sn];
+  const thr = [aero.x - u[0] * aero.len / 2, aero.z - u[1] * aero.len / 2];
+  const E = aero.fly && Array.isArray(aero.fly.ends) && aero.fly.ends[k] && typeof aero.fly.ends[k] === 'object' ? aero.fly.ends[k] : {};
+  const num = v => v != null && v !== '' && isFinite(+v) ? +v : null;
+  const kitG = aero.kit && Array.isArray(aero.kit.papiGs) ? num(aero.kit.papiGs[k]) : null;
+  const A = def && def.params && def.params.ap ? def.params.ap : {};
+  let gsT = num(E.gs) ?? kitG, src = gsT != null || num(E.aim) != null ? 'record' : 'computed';
+  const verdicts = [];
+  const hasT = world && typeof world.terrainH === 'function';
+  const groundAt = (x, z) => hasT ? world.terrainH(x, z) : (aero.elev || 0);
+  if (gsT == null) {
+    let g = A.gs || Math.tan(3 / 57.3);
+    if (hasT && typeof siteRunwayModel === 'function') {
+      try { const M = siteRunwayModel(aero, world); const D = M && M.dir ? M.dir[(u[0] * M.dir[1].u[0] + u[1] * M.dir[1].u[1]) > 0 ? 1 : 0] : null;
+            if (D && D.reqGs > 0) { const g2 = Math.min(0.16, Math.max(g, 1.05 * D.reqGs)); if (g2 > g + 1e-4) verdicts.push('the obstacle cone asks ' + (Math.atan(g2) * 57.3).toFixed(1) + ' deg'); g = g2; } } catch (e) {}
+    }
+    gsT = Math.atan(g) * 57.3;
+  }
+  const aim = num(E.aim) != null ? Math.max(0, Math.min(aero.len / 2, +E.aim)) : aero.len < 700 ? Math.max(60, 0.12 * aero.len) : 40;
+  const base = Array.isArray(E.base) && isFinite(+E.base[0]) && isFinite(+E.base[1]) ? [+E.base[0], +E.base[1]] : null;
+  const fafB = base ? (thr[0] - base[0]) * u[0] + (thr[1] - base[1]) * u[1] : null;
+  const faf = Math.max(300, fafB != null && fafB > 0 ? fafB : num(E.faf) ?? 1500);
+  const g = Math.tan(gsT / 57.3), pA = [thr[0] + u[0] * aim, thr[1] + u[1] * aim], hA = groundAt(pA[0], pA[1]);
+  const path = [];
+  const n = Math.max(2, Math.ceil((faf + aim) / 100));
+  let low = null;
+  for (let i = 0; i <= n; i++) {
+    const d = (faf + aim) * (1 - i / n), x = pA[0] - u[0] * d, z = pA[1] - u[1] * d, h = hA + g * d;
+    path.push([+x.toFixed(1), +z.toFixed(1), +h.toFixed(1)]);
+    if (hasT && d > aim + 30) {
+      const gr = groundAt(x, z) + (typeof world.canopyH === 'function' ? world.canopyH(x, z, 20) : 0), cl = h - gr;
+      if (cl < 15 && (!low || cl < low.cl)) low = { cl, d: d - aim };
+    }
+  }
+  if (low) verdicts.push('the line passes ' + low.cl.toFixed(1) + ' m over the ground and its trees ' + Math.round(low.d) + ' m before the threshold');
+  return { path, gs: +gsT.toFixed(2), aim: Math.round(aim), faf: Math.round(faf), source: src, verdicts };
+}
+
 function makePilot(sim, def, world, opts) {
   // (SNOW-MUD LADDER, 15 Nov: an aerodrome's weather look (codes 20-22) is planned on its rung NOW - the world's soil - as
   // its wheels will feel it; a fixed code is itself)
@@ -1318,6 +1366,26 @@ function makePilot(sim, def, world, opts) {
   // the gear cost about 40 % of the clean glide; 6 deg without a sheet) and
   // the gradient a go-around may count on (0.8 of the measured Vy climb —
   // it begins at Vref, flaps down)
+  // WS-546: THE END'S RECORD (* World's schema, 23 Dec: aerodrome.fly.ends[k], handed over by 27_premises flyWorld in the world) - k the end
+  // flown OVER when landing (end 0 when the landing runs along +hdg, as landHdg, papiGs[k], disp[k]): { aim (m past the threshold),
+  // base [x, z] (the user's hand-set base point: where the final begins) | faf (m out along the extended centreline), ga [x, z] | gaHdg
+  // (rad, hdg's convention), gs (deg, kit.papiGs[k]) }; the kit's papiGs[k] read too when ends[k] carries no gs. Null when nothing is set
+  const recordEnd = (a, uL) => {
+    if (!a) return null;
+    const k = (uL[0] * Math.cos(a.hdg) + uL[1] * Math.sin(a.hdg)) > 0 ? 0 : 1;
+    const E = a.fly && Array.isArray(a.fly.ends) && a.fly.ends[k] && typeof a.fly.ends[k] === 'object' ? a.fly.ends[k] : {};
+    const num = v => v != null && v !== '' && isFinite(+v) ? +v : null;
+    const kitG = a.kit && Array.isArray(a.kit.papiGs) ? num(a.kit.papiGs[k]) : null;
+    const gs = num(E.gs) ?? kitG, aim = num(E.aim);
+    const base = Array.isArray(E.base) && isFinite(+E.base[0]) && isFinite(+E.base[1]) ? [+E.base[0], +E.base[1]] : null;
+    // the final's length: from the base point (its distance out along the landing direction from the threshold), else faf
+    const thr = [a.x - uL[0] * a.len / 2, a.z - uL[1] * a.len / 2];
+    const fafB = base ? (thr[0] - base[0]) * uL[0] + (thr[1] - base[1]) * uL[1] : null;
+    const faf = fafB != null && fafB > 0 ? fafB : num(E.faf);
+    const ga = Array.isArray(E.ga) && isFinite(+E.ga[0]) && isFinite(+E.ga[1]) ? { pt: [+E.ga[0], +E.ga[1]] } : num(E.gaHdg) != null ? { hdg: +E.gaHdg } : null;
+    if (gs == null && aim == null && faf == null && ga == null) return null;
+    return { k, gs, aim: aim != null ? clamp(aim, 0, a.len / 2) : null, faf: faf != null ? Math.max(300, faf) : null, base, ga };
+  };
   const gsMax = () => { const S = sheetOf(); return S && S.LDbest ? clamp(1.4 / S.LDbest, 0.07, 0.16) : 0.105; };
   // G3490 (RUFUS-MINE; the user 25 Oct: "that thing needs to be STOL capable, so let's ensure it can land the mine easily"):
   // THE SLOPE A FLAPLESS AIRFRAME FLIES. 1.4 / LDbest is the flaps' and the gear's 40 %; with no landing flap there is the
@@ -1795,6 +1863,24 @@ function makePilot(sim, def, world, opts) {
         say('aim-displaced', 'this airframe flies ' + (Math.atan(gF) * 57.3).toFixed(1) + ' deg at idle (no landing flap) - the approach to ' + (to.name || to.id) + ' aims ' + Math.round(aimNeed) + ' m in, over the obstacle ' + D.obst.d + ' m out (' + Math.round(D.obst.h - D.thrH) + ' m)');
       }
     }
+    // WS-546 (the user 23 Dec: "properly set approaches ... all drawn in the editor ... One slope per end. Fly the steep slope. We'll set
+    // the touchdown points and we already have the 'base point' set manually, so the pilot just does it"): AN END WHOSE RECORD SETS ITS
+    // APPROACH IS FLOWN AS SET - the slope is the end's PAPI slope (kit.papiGs[k], deg: the lights show what the pilot flies), the aim
+    // fly.ends[k].aim metres past the threshold, the final from fly.ends[k].faf metres out; the obstacle model no longer moves them.
+    // A slope steeper than the type's is FLOWN (flap, slip, power as it needs - the user: "fly the steep slope"); an end without a
+    // record: as before, to the bit
+    const RE = recordEnd(to, u);
+    if (RE && ap.appr) {
+      const sThr0 = alongOf(F, [to.x, 0, to.z]) - to.len / 2;
+      if (RE.gs != null) { ap.gs = Math.tan(RE.gs * Math.PI / 180); gsWhy = 'record'; }
+      if (RE.aim != null) { ap.xAim = sThr0 + RE.aim; ap.appr.aimIn = Math.round(RE.aim); delete ap.appr.displaced; }
+      ap.appr.record = { to: to.id, end: RE.k, gs: RE.gs, aim: RE.aim, faf: RE.faf != null ? Math.round(RE.faf) : null, base: RE.base, ga: RE.ga };
+      if (!ap.recordSaid || ap.recordSaid !== to.id + ':' + RE.k) {
+        ap.recordSaid = to.id + ':' + RE.k;
+        say('record-approach', 'flying the approach set for ' + (to.name || to.id) + ' end ' + RE.k + ': ' + (RE.gs != null ? RE.gs.toFixed(1) + ' deg' : 'the computed slope') +
+            (RE.aim != null ? ', the aim ' + Math.round(RE.aim) + ' m in' : '') + (RE.faf != null ? ', the final from ' + Math.round(RE.faf) + ' m' : ''));
+      }
+    }
     if (ap.appr) { ap.appr.gs = Math.round(ap.gs * 1000) / 1000; ap.appr.reqGs = D ? Math.round(D.reqGs * 1000) / 1000 : null; ap.appr.gsWhy = gsWhy;
                    ap.appr.obst = D && D.obst ? { d: Math.round(D.obst.d), h: Math.round((D.obst.h - (D.thrH ?? 0)) * 10) / 10 } : null; }   // G1936: the slope flown, the obstacles'
     // P1 (found on the dn4 fixture, flown uphill for the first time): the
@@ -1809,6 +1895,7 @@ function makePilot(sim, def, world, opts) {
     // set on the level before the slope is met, the slope is flown stabilized
     const iafRun = () => ap.shortFld ? Math.max(900, 30 * ap.VAppr) : Math.max(400, 10 * VTurn);
     let Diaf = Dfaf + iafRun();
+    if (RE && RE.faf != null) Diaf = Math.max(Dfaf + 200, RE.faf + (RE.aim ?? 0));   // WS-546: the record's base point (or faf) - the final straight begins there (Diaf counts from the aim)
     // P0.8: the crosswind leg carries TWO fillets, each of the radius the
     // aeroplane turns at the speed it flies there (the cruise speed plus the
     // wind, at the planned bank) — a width planned on VTurn alone put the
@@ -6123,7 +6210,10 @@ function makePilot(sim, def, world, opts) {
         // round-out begins a second of the rising ground earlier - the path turns from down to up
         altG = altiGrade();
         const hFl = altG > 0 ? cg[1] - (aimAlt() + altG * (sAl - ap.xAim)) : aglG;
-        let flareArm = hFl < (A.flareArmK ?? 1.0) * A.flareAgl * (PRA ? PRF.flareK : 1) + altG * V;   // G2813: armed at the height the round out's law is sized for
+        // WS-546: ON A SET SLOPE SHALLOWER THAN THE TYPE'S OWN THE ROUND-OUT HAS LESS SINK TO ARREST - armed lower in proportion
+        // (never under half): the Cub at 3 deg onto HOME (its own ~5) armed at 7.7 m, 140 m before the set aim, and touched 41 m short
+        const recFl = ap.appr && ap.appr.record && ap.appr.record.gs != null && A.gs > 0 && ap.gs < A.gs ? clamp(ap.gs / A.gs, 0.5, 1) : 1;
+        let flareArm = hFl < (A.flareArmK ?? 1.0) * A.flareAgl * (PRA ? PRF.flareK : 1) * recFl + altG * V;   // G2813: armed at the height the round out's law is sized for   // G2813: armed at the height the round out's law is sized for
         // WS-112 ALTI-ENERGY: ONTO AN UPHILL'S ENERGY PLAN ALSO ARMED BY THE GROUND AHEAD - the wheels' path (the sink it flies)
         // under flareAgl over the ground altiArmT (2.5 s) ahead. Armed on the slope's line alone the level-off began 1.5 s
         // before w4's 22-33 %: the law asked 26 deg at once, the nose reached 15 by the touch, the Jodel bounced off it at
@@ -6188,14 +6278,22 @@ function makePilot(sim, def, world, opts) {
         // full power, flaps to the take-off setting, straight ahead on the
         // runway heading to the crosswind height, then the circuit again
         ap.dirX = 1;
-        engage('LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.VClimb, bank: 0.20 });
-        flapTgt = fTO;
         const hTurn = Math.min(ap.hCruise - 15, Math.max(A.hSafe + 10, ST.hTurnK * 0.6 * ap.hCruise));
+        // WS-546: THE END'S MISSED APPROACH AS SET (fly.ends[k].ga: a heading or a point) - straight ahead to half the turn height
+        // (60 m at most), then on the record's heading, climbing; without one, as before: the runway heading to the turn height
+        const RG = ap.appr && ap.appr.record && ap.appr.record.ga && ap.route && ap.appr.record.to === ap.route.to.id ? ap.appr.record.ga : null;
+        if (RG && aglG > Math.min(60, 0.5 * hTurn)) {
+          engage('HDG', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.VClimb, bank: Math.min(bankLim, 0.35) });
+          SEL.hdg = RG.hdg != null ? RG.hdg : Math.atan2(RG.pt[1] - cg[2], RG.pt[0] - cg[0]);
+          if (!ap.gaRecSaid) { ap.gaRecSaid = true; say('go-around-set', 'the missed approach set for ' + (ap.route.to.name || ap.route.to.id) + ': ' + (RG.hdg != null ? 'turning onto its heading' : 'turning for its point') + ', climbing'); }
+        } else engage('LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: ap.VClimb, bank: 0.20 });
+        flapTgt = fTO;
         pubH = ap.refAlt + hTurn; pubN = 'CROSSWIND TURN'; pubX = null; pubZ = null;
         setStatus('going around: climbing on the runway heading', [
           cond('height', Math.round(agl), Math.round(hTurn), agl >= hTurn, 'm')]);
         if (agl >= hTurn || (phaseT > 60 && vsSlow < 0.15)) {
-          ap.takeoffDir = [F.ux, F.uz];
+          ap.takeoffDir = RG && aglG > Math.min(60, 0.5 * hTurn) ? [CORE_MATH.cos(SEL.hdg), CORE_MATH.sin(SEL.hdg)] : [F.ux, F.uz];   // (WS-546: after the set missed approach, the heading flown)
+          ap.gaRecSaid = false;
           ap.xc = !!ap.diverting; ap.diverting = false;   // G1936: a diversion flies on as a cross-country
           go(planFromHere()); climbMode = true; ceilT = 0;
         }
