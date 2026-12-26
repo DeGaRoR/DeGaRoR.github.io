@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 07 of 15 done; so far PASS 17 / FAIL 4 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 08 of 15 done; so far PASS 17 / FAIL 5 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -23,7 +23,7 @@ INPUT                    GATE INPUT: PASS   [line07.log]
 SKIS                     GATE SKIS: FAIL (1)   [line07.log]
 ENGTORQUE                GATE ENGTORQUE: PASS   [line07.log]
 HANDLE                   GATE HANDLE: PASS   [line07.log]
-TREECRASH                (not run yet)
+TREECRASH                GATE TREECRASH: FAIL  (3 shards: GATE TREECRASH: PASS, GATE TREECRASH: FAIL, GATE TREECRASH: FAIL)   [line08.log]
 CARDFUZZ                 (not run yet)
 FETCHQUIET               (not run yet)
 LABEND                   (not run yet)
@@ -88,3 +88,7 @@ ALTIPORT (line06.log):
      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
 SKIS (line07.log):
      FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def ba231b723347, sheet eac0dc44c385, 300 steps da4c17d77447 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)
+TREECRASH (line08.log):
+     FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+     FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+     FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
