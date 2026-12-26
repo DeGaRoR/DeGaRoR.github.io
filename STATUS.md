@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-26T19:31:34Z
-RUNNING: planes-ws657-g2 (Planes) since 18:13Z
+2026-12-26T19:31:44Z
+RUNNING: reds-grace-cure (A0 REDS, to the front) since 19:31Z
 QUEUE PLACES: 1 WORKER-4: planes-ws657-g2 RUNNING (* Planes: 48f63c0d7b, TAILWHEEL/ARCHETYPES/COMMITHYGIENE + tw_probe x2) / 2 WORKER-4 then: reds-grace-cure (* A0 REDS, A0's order TO THE FRONT: 6d64ab09f7, SIDE=cure run.sh; right after planes-ws657-g2's runs) / 3 WORKER-4 then: garage-picfresh-1 (* A0 Assist, FRONT SLOT: 6a73763c91, 10 steps incl. 10 gates + soft-GL warm; right after planes-ws657-g2's runs) / 4 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its battery run was cut at 3600 s, no GATE line; A0 default 3) / 5 WORKER-4 then: reds-rr-1 (* A0 REDS, now a PREVIEW: 186e652de6, 15 lines / 6 gates + DERIVED 5 lists; right after planes-ws657-g2's runs) / 7 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) (held behind reds-rr-1) / 8 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 (moved on from 7b3996d590 by Planes) vs M e1957d192a, 20 gates --jobs=2) (held behind reds-rr-1) / 9 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice; own container) / 10 A Pilot reds helper job, if one arrives, goes before anything not yet started / 11 helper 27: tmfine-1 RUNNING (* World · rocks & ground: 347901026c, fine.js + TERRAINMATCH) since 19:28Z / 12 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 13 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
