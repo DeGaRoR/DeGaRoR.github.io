@@ -24,3 +24,26 @@ STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard
   ok     list:23 B-ITES.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
   ok     list:23 B-ITES.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
   ok     list:23 B-ITES.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.15 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.15 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  FAIL   list:129 beaver_c-iyuk_2026-12-10.json [certificate]: parked 12 s from its spawn - 698 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.52 s)
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 2/4]
+GATE STANDYIELD: FAIL (3)
+SHARD 2/4: 11 of 44 heavy jobs

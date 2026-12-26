@@ -1,3 +1,20 @@
-RUNNING reds-grace-cure (* A0 REDS) on WORKER-4, partial at 19:52Z; its steps so far:
+RUNNING reds-grace-cure (* A0 REDS) on WORKER-4, partial at 20:02Z; its steps so far:
 cure HEAD 6d64ab09f7
   build rc 0 19:32:10
+  STANDYIELD 0/4: GATE STANDYIELD: FAIL (2)   ok     every listed plane of this run was flown: 11 of 11 [shard 0/4]
+      FAIL   list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+      FAIL   list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+    GATE STANDYIELD: FAIL (2)
+  STANDYIELD 1/4: GATE STANDYIELD: FAIL (3)   ok     every listed plane of this run was flown: 11 of 11 [shard 1/4]
+      FAIL   list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 203 yields, 0 breaks (first TW-TPB (gear, fitting) at 0.62 s)
+      FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 11424 yields, 0 breaks (first ENGL-MNTL (fus) at 0.18 s)
+      FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 11424 yields, 0 breaks (first ENGL-MNTL (fus) at 0.18 s)
+    GATE STANDYIELD: FAIL (3)
+  STANDYIELD 2/4: GATE STANDYIELD: FAIL (3)   ok     every listed plane of this run was flown: 11 of 11 [shard 2/4]
+      FAIL   list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 1066 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.92 s)
+      FAIL   list:54 ruckus_2026-11-09.json [certificate]: parked 12 s from its spawn - 19 yields, 0 breaks (first TW-S6BL (gear, fitting) at 0.5 s)
+      FAIL   list:129 beaver_c-iyuk_2026-12-10.json [certificate]: parked 12 s from its spawn - 698 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.52 s)
+    GATE STANDYIELD: FAIL (3)
+  STANDYIELD 3/4: GATE STANDYIELD: FAIL (1)   ok     every listed plane of this run was flown: 11 of 11 [shard 3/4]
+      FAIL   list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 50 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.72 s)
+    GATE STANDYIELD: FAIL (1)
