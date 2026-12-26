@@ -1,0 +1,4 @@
+stepprof-5 ADDENDUM 2 (2026-12-26): these runs had the ground RASTER OFF (node's default: FLYDIY_GROUND_RASTER unset); the game page has it ON by default
+(index.html: window.FLYDIY_GROUND_RASTER = rq !== '0'). Hence the profile's grade apply + vnoise. With the raster on (stepprof-6, claude/ci-results-stepprof-6):
+C172 TAXI 15.5 ms (vs 40.9 off), ROLL 15.9 (vs 44.0), AIR 2.9; the Cub TAXI 7.1 (vs 19.9). The count of ground reads per substep is the same (~109-117 for the 172):
+the ceiling skip doesn't work at w15 either way (stepprof-6 section 2).
