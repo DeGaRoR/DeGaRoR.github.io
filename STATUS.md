@@ -1,15 +1,16 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-rr-3 (pausing after line 3 for deform-grace2)
-- updated: 2026-12-26T19:18:54Z (UTC)
+- state: busy: deform-grace2 (reds-rr-3 paused after line 3)
+- updated: 2026-12-26T19:34:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rr-3 line 3, then deform-grace2, then rr-3 resumes
-- last progress: 19:18Z rr-3 line 3 (DERIVED) running; grace2 armed
+- running job: deform-grace2, then reds-rr-3 resumes
+- last progress: 19:34Z grace2 running; ws546-1 queued (QUEUED pushed on claude/ci-results-ws546-1-r2)
 - queue: 0a. deform-grace2 (from * A0 REDS, for A0's 23:00 line): ci_tools/deform-grace2/run.sh @ 652c36d71 (11 gates on SPAWN-GRACE -2 then live e1957d192; DMGDETERMINISM SKIPPED-BROWSER) - armed at the end of rr-3 line 3; rr-3 resumes after
 0. reds-rr-3 (from * A0 REDS, TOP PRIORITY: the full count of the reds release): rr/reds-rr-3.txt @ reds-full-jobs 65cf74371a on 186e652de, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 18:47Z
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-rr-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
+2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job) [HELD: saving mode, until A0 REDS sends it]
