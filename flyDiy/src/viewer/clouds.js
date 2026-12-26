@@ -427,7 +427,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     // fog's ghost) and missed its new one (the cloud behind it, laid over it by FOG-UNDER). It is read with its OWN move: uPrevDP = last frame's
     // view-projection after the craft's affine move (last pose x this pose^-1), uRPP.yzw the eye's offset in that frame; uPS / uPSp its
     // sphere (centre less the eye, radius) this frame / last frame. uRPP.x 0 (no craft, a mirror, the garage): WS-405 as it was
-    uniform mat4 uPrevDP; uniform vec4 uRPP, uPS, uPSp;
+    uniform mat4 uPrevDP; uniform vec4 uRPP, uPS, uPSp; uniform sampler2D uCraftM;
     float rpTof(float z, vec3 d, mat4 M, vec3 o) { float a = (M * vec4(d, 0.0)).w, b = (M * vec4(o, 1.0)).w; return a < 1e-3 ? -1.0 : (dzW1(z) - 1.0 - b) / a; }
     vec2 rpUvM(mat4 M, vec3 p) { vec4 c = M * vec4(p, 1.0); if (c.w <= 1e-6) return vec2(-1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : vec2(-1.0); }
     vec2 rpUv(vec3 p, float w) { vec4 c = uPrevD * vec4(p, w); if (c.w <= 1e-6) return vec2(-1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : vec2(-1.0); }
@@ -457,10 +457,10 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
           float tS = max(t0, 0.3), st = max((t1 - tS) / 6.0, 0.5);
           for (int k = -1; k < 6; k++) { float tk = k < 0 ? ts : tS + (float(k) + 0.5) * st; if (tk < t0 - 0.5 || tk > t1 + 0.5) continue;
             vec2 uc = rpUvM(uPrevDP, d * tk + uRPP.yzw); if (uc.x < 0.0) continue;
-            float zc = texture(uDepth, uc).r; if (dzSky(zc)) continue;
+            float zc = texture(uDepth, uc).r; if (dzSky(zc) || texture(uCraftM, uc).r < 0.5) continue;   // (CRAFT-MASK: only a texel that WAS the craft: never a post, a hangar, a parked wing)
             t = rpTof(zc, d, uPrevDP, uRPP.yzw); if (t < t0 - 0.5 || t > t1 + 0.5 || (k >= 0 && abs(t - tk) > st)) { t = -1.0; continue; }
             for (int i = 0; i < 2; i++) { tp = t; uc = rpUvM(uPrevDP, d * t + uRPP.yzw); if (uc.x < 0.0) { t = -1.0; break; }
-              zc = texture(uDepth, uc).r; if (dzSky(zc)) { t = -1.0; break; }
+              zc = texture(uDepth, uc).r; if (dzSky(zc) || texture(uCraftM, uc).r < 0.5) { t = -1.0; break; }
               t = rpTof(zc, d, uPrevDP, uRPP.yzw); if (t < t0 - 0.5 || t > t1 + 0.5) { t = -1.0; break; } }
             if (t > 0.0) { t = max(t, tp); break; } }
           if (t > 0.0) { float a = (uPrevD * vec4(d, 0.0)).w, b = (uPrevD * vec4(uRP.yzw, 1.0)).w; return wDz(max(1e-3, a * t + b)); } } }   // (in the world read's terms: rpW1 gives back t)
@@ -468,9 +468,10 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       float z = texture(uDepth, u).r;
       vec2 u2 = rpUv(d * (dzSky(z) ? 1e5 : (rpW1(z, d, dv) - 1.0) / max(1e-4, -dv.z)) + uRP.yzw, 1.0);
       float zw = u2.x < 0.0 ? z : texture(uDepth, u2).r;
-      // CRAFT-RP: the world's read landed where the craft stood last frame, and the craft is not on this ray now (above): nothing is known there -
-      // SKY, as the strip a turn brings in (G650 marches it whole; this frame's depth test keeps what is really there)
-      if (uRPP.x > 0.5 && !dzSky(zw)) { float tw = rpTof(zw, d, uPrevD, uRP.yzw); vec3 pw = d * tw + uRP.yzw - uPSp.xyz; if (tw > 0.0 && dot(pw, pw) < uPSp.w * uPSp.w) return zSky; }
+      // CRAFT-RP: the world's read landed on a texel that WAS the craft (CRAFT-MASK: its stencil bit last frame), and the craft is not on this ray
+      // now (above): nothing is known there - SKY, as the strip a turn brings in (G650 marches it whole; this frame's depth test keeps what is
+      // really there). A post or a hangar inside the craft's sphere is no craft texel: read where it stands (Astra, 26 Dec)
+      if (uRPP.x > 0.5 && !dzSky(zw) && texture(uCraftM, u2.x < 0.0 ? u : u2).r > 0.5) return zSky;
       return zw;
     }`;
   const marchFrag = () => `precision highp float; precision highp sampler3D; precision highp sampler2DArray;
@@ -874,14 +875,14 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     if (typeof ATMO !== 'undefined' && ATMO.apUniforms) { uni.uApAtlas = ATMO.apUniforms.uApAtlas; uni.uAtmoAP = ATMO.apUniforms.uAtmoAP; uni.uMist = ATMO.apUniforms.uMist; if (ATMO.apUniforms.uApK) uni.uApK = ATMO.apUniforms.uApK; }
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD; uni.uRPNear = uRPNear;
-    uni.uPrevDP = uPrevDP; uni.uRPP = uRPP; uni.uPS = uPS; uni.uPSp = uPSp;   // CRAFT-RP
+    uni.uPrevDP = uPrevDP; uni.uRPP = uRPP; uni.uPS = uPS; uni.uPSp = uPSp; uni.uCraftM = uCraftM;   // CRAFT-RP, CRAFT-MASK
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
     // one site for the three composites (GATE ASSETS, MATS): the cloud layer itself, FOG-UNDER behind what stands before it, FOG-OVER on top
     const compOf = (owner, own) => new THREE.ShaderMaterial(Object.assign({ userData: { progOwner: owner }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD, uRPNear: uRPNear }, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending }, own));
     compMat = compOf('sky / clouds / composite', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG() });
     underMat = compOf('sky / clouds / composite under', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth });
     overMat = compOf('sky / clouds / composite over', { vertexShader: OVER_VERT, fragmentShader: COMP_FRAG('OVER'), depthTest: true });
-    for (const m of [compMat, underMat, overMat]) Object.assign(m.uniforms, { uPrevDP, uRPP, uPS, uPSp });   // CRAFT-RP (RP_GLSL is in the composite too)
+    for (const m of [compMat, underMat, overMat]) Object.assign(m.uniforms, { uPrevDP, uRPP, uPS, uPSp, uCraftM });   // CRAFT-RP (RP_GLSL is in the composite too)
     compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
     underMesh = new THREE.Mesh(compMesh.geometry, underMat); underMesh.frustumCulled = false; underMesh.renderOrder = 1e6 + 1; underMesh.name = 'cloudUnder'; compMesh.add(underMesh);   // FOG-UNDER
     overMesh = new THREE.Mesh(compMesh.geometry, overMat); overMesh.frustumCulled = false; overMesh.renderOrder = 1e6 + 2; overMesh.name = 'cloudOver'; compMesh.add(overMesh);   // FOG-OVER
@@ -917,6 +918,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   const V4 = () => ({ value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null });
   const uRPP = V4(), uPS = V4(), uPSp = V4(), uPrevDP = { value: (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null };
   let crPrev = null; const crPrevC = [0, 0, 0];
+  const uCraftM = { value: null };   // CRAFT-MASK: last frame's craft texels (R8, the scene target's size), null: none - CRAFT-RP off
   // (S.depthRP: live, a rig's A/B in one page)
   // WS-405 (rpDepth): the plain read nearer than a limit - the aeroplane and the cockpit, which ride with the eye. S.rpNear -1 (the default):
   // the limit FOLLOWS THE AEROPLANE - S.rpNearAuto, which the game sets every frame to the eye's distance to it plus its half-span plus a
@@ -927,9 +929,82 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // CRAFT-RP: A = last pose x this pose^-1 (affine: the pose is sheared, poseModel): a point of the craft now, X, stood at A X. Last frame's
   // read of the ray eye + t d is then at uPrevD (A3 (t d) + A e - e') = (uPrevD A3) (t d + A3^-1 (A e - e')): uPrevDP, uRPP.yzw. In double here
   const _cA = (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null, _cB = _cA ? new THREE.Matrix4() : null, _cV = (typeof THREE !== 'undefined' && THREE.Vector3) ? new THREE.Vector3() : null;
+  // CRAFT-MASK (A0 26 Dec night; Astra: a post, a hangar edge, a parked plane inside the craft's sphere rode with the craft - CLOUDCRAFT TAXI read
+  // the post as the hill behind it, 2330 m for 31 m, a phantom post one column over). Depth alone cannot tell a static thing from the craft, so
+  // the craft says which pixels are its own, IN THE PASS THAT ALREADY DRAWS IT (no second draw, no second walk): its opaque draws stamp one
+  // stencil bit (CRAFT_BIT; the editor's G131 highlight keeps bits 1 and 2) while the game hands S.craft.o (the flight only). The scene target
+  // (aa_resolve S.rt) has a depth-stencil texture, resolved with its stencil from MSAA; WebGL2 cannot sample a stencil, so at the next frame's
+  // march one full-screen triangle with the stencil test (EQUAL CRAFT_BIT) writes an R8 mask of the craft's texels: the frame the copied depth
+  // is from. (three's copyTextureToTexture blits depth only: the mask reads the target's own texture.) Glazing, a prop disc (transparent, no
+  // depth write) do not stamp: from the cockpit the world through the windscreen stays world. Re-collected when the craft changes, and every
+  // 600 frames (a crew figure loaded late). No mask (a target without stencil, a failed program): CRAFT-RP off, WS-405 as before
+  const CRAFT_BIT = 0x80;
+  // PER DRAW (A0 26 Dec night: aeroskin's AERO_POOL shares one material between planes of the same paint - a parked twin, a hangar
+  // neighbour - so the material itself must never carry the stamp): each flown mesh turns its material's stamp on in its own
+  // onBeforeRender (three reads the stencil state after it, in renderBufferDirect) and off in onAfterRender. The hook goes on once and
+  // stays (other hooks chain through it, SMALL-SKIN's included); userData.craftStamp says whether it stamps
+  const stampOn = m => { m.stencilWrite = true; m.stencilFunc = THREE.AlwaysStencilFunc; m.stencilRef = CRAFT_BIT; m.stencilWriteMask = CRAFT_BIT; m.stencilFuncMask = 0xff;
+    m.stencilFail = THREE.KeepStencilOp; m.stencilZFail = THREE.KeepStencilOp; m.stencilZPass = THREE.ReplaceStencilOp; };
+  const stampOff = m => { m.stencilWrite = false; m.stencilRef = 0; m.stencilWriteMask = 0xff; m.stencilZPass = THREE.KeepStencilOp; };
+  function stampHook(x) {
+    if (x.userData.craftHook) return; x.userData.craftHook = 1;
+    const b0 = x.onBeforeRender, a0 = x.onAfterRender;
+    x.onBeforeRender = function (rr, sc, cm, g, mat) {
+      if (this.userData.craftStamp && mat && !mat.stencilWrite && mat.depthWrite !== false && !mat.transparent && mat.colorWrite !== false) { stampOn(mat); this.userData.craftSt = mat; }
+      return b0.apply(this, arguments); };
+    x.onAfterRender = function () { const m = this.userData.craftSt; if (m) { stampOff(m); this.userData.craftSt = null; } return a0.apply(this, arguments); };
+  }
+  let stO = null, stF = 0, stOn = false; const stMeshes = [];
+  function craftStamp(C) {
+    const o = C && C.o && S.craftRP ? C.o : null;
+    if (o !== stO || (o && ++stF >= 600)) {
+      for (const x of stMeshes) x.userData.craftStamp = 0; stMeshes.length = 0; stO = o; stF = 0;
+      if (o && o.traverse) o.traverse(x => { if (!x.isMesh) return; stampHook(x); x.userData.craftStamp = 1; stMeshes.push(x); });
+      stats.craftMeshes = stMeshes.length;
+    }
+    return !!o && stMeshes.length > 0;
+  }
+  let mkRT = null, mkFB = null, mkFBd = null, mkProg = null, mkVAO = null, mkBad = false;
+  function craftMask(r, target) {
+    const D = target && target.depthTexture; if (mkBad || !D || D.format !== THREE.DepthStencilFormat) return null;
+    const gl = r.getContext(), w = target.width, h = target.height;
+    if (!mkRT || mkRT.width !== w || mkRT.height !== h) {
+      if (mkRT) mkRT.dispose(); if (mkFB) gl.deleteFramebuffer(mkFB); mkFB = null;
+      mkRT = new THREE.WebGLRenderTarget(w, h, { format: THREE.RedFormat, type: THREE.UnsignedByteType, depthBuffer: false, stencilBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, generateMipmaps: false });
+      mkRT.texture.name = 'cloudCraftMask'; r.initRenderTarget(mkRT);
+    }
+    const P = r.properties, tc = P.get(mkRT.texture).__webglTexture, td = P.get(D).__webglTexture; if (!tc || !td) return null;
+    const q = tBegin('craftMask');
+    try {
+      if (!mkProg) {
+        const sh = (t, src) => { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s)); return s; };
+        const p = gl.createProgram();
+        gl.attachShader(p, sh(gl.VERTEX_SHADER, '#version 300 es\nvoid main() { vec2 p = vec2(float((gl_VertexID << 1) & 2), float(gl_VertexID & 2)); gl_Position = vec4(p * 2.0 - 1.0, 0.0, 1.0); }'));
+        gl.attachShader(p, sh(gl.FRAGMENT_SHADER, '#version 300 es\nprecision lowp float; out vec4 o; void main() { o = vec4(1.0); }'));
+        gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
+        mkProg = p; mkVAO = gl.createVertexArray();
+      }
+      if (!mkFB || mkFBd !== td) {
+        if (mkFB) gl.deleteFramebuffer(mkFB); mkFB = gl.createFramebuffer(); mkFBd = td;
+        gl.bindFramebuffer(gl.FRAMEBUFFER, mkFB);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, tc, 0);
+        gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_STENCIL_ATTACHMENT, gl.TEXTURE_2D, td, 0);
+        if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) !== gl.FRAMEBUFFER_COMPLETE) throw new Error('the mask framebuffer is incomplete');
+      }
+      gl.bindFramebuffer(gl.FRAMEBUFFER, mkFB); gl.viewport(0, 0, w, h); gl.disable(gl.SCISSOR_TEST);
+      gl.colorMask(true, true, true, true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.disable(gl.DEPTH_TEST); gl.depthMask(false); gl.disable(gl.BLEND); gl.disable(gl.CULL_FACE);
+      gl.enable(gl.STENCIL_TEST); gl.stencilFunc(gl.EQUAL, CRAFT_BIT, CRAFT_BIT); gl.stencilMask(0); gl.stencilOp(gl.KEEP, gl.KEEP, gl.KEEP);
+      gl.useProgram(mkProg); gl.bindVertexArray(mkVAO); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    } catch (e) {
+      mkBad = true; console.warn('clouds: the craft mask could not run (' + (e && e.message) + '): CRAFT-RP off'); stats.craftMaskErr = 1;
+    }
+    r.resetState(); tEnd(q);
+    return mkBad ? null : mkRT.texture;
+  }
   function craftRP(rpOk, e) {
     const C = S.craft; uRPP.value.x = 0;
-    if (rpOk && S.craftRP && C && C.m && crPrev && _cA) {
+    if (rpOk && S.craftRP && C && C.m && crPrev && _cA && uCraftM.value) {
       _cB.fromArray(C.m).invert(); _cA.fromArray(crPrev).multiply(_cB);                       // A
       _cV.set(e.x, e.y, e.z).applyMatrix4(_cA); _cV.x -= rpEye[0]; _cV.y -= rpEye[1]; _cV.z -= rpEye[2];   // A e - e'   (rpEye: still last frame's here)
       _cB.copy(_cA).setPosition(0, 0, 0);                                                    // A3
@@ -1364,7 +1439,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // main: the player's view (the only one with a history: the water's mirror and the hangar's captures march for other eyes through this same function)
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
-    if (!active() || !target || !target.depthTexture) { if (main) crPrev = null; if (main) rpN = 0; if (main) hN = 0; return; }
+    if (!active() || !target || !target.depthTexture) { if (main) stOn = craftStamp(null); if (main) crPrev = null; if (main) rpN = 0; if (main) hN = 0; return; }
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
@@ -1393,6 +1468,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       const e = U.uCamPos.value, rpOk = !!S.depthRP && rpN > 0 && rpW === target.width && rpH === target.height;
       if (rpOk) uPrevD.value.copy(_rpM);
       uRP.value.set(rpOk ? 1 : 0, e.x - rpEye[0], e.y - rpEye[1], e.z - rpEye[2]); uRPNear.value = rpNearOf();
+      uCraftM.value = S.craftRP && stOn && rpOk ? craftMask(r, target) : null;   // CRAFT-MASK: last frame's stamps (stOn: they were on in its scene pass)
+      stOn = craftStamp(S.craft);                                                  // ...and this frame's, for the scene pass after this
       craftRP(rpOk, e);
       _rpM.copy(camera.matrixWorld); _rpM.setPosition(0, 0, 0); _rpM.invert(); _rpM.premultiply(camera.projectionMatrix);
       rpEye[0] = e.x; rpEye[1] = e.y; rpEye[2] = e.z; rpW = target.width; rpH = target.height; rpN++;
@@ -1518,7 +1595,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     return best;
   }
-  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
+  const API = { S, init, craftMask, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
   if (typeof window !== 'undefined') { window.CLOUDS = API; API.install(); }   // BEFORE any program compiles, like ATMO.install
   return API;
 })();
