@@ -709,7 +709,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
           vec4 cp = uPrevD * vec4(dW, 0.0); vec2 up = cp.xy / max(cp.w, 1e-4) * 0.5 + 0.5, ov = uRP.x > 0.5 && cp.w > 0.0 ? up - clamp(up, 0.0, 1.0) : vec2(0.0);
           if (abs(ov.x) + abs(ov.y) > 0.0) {
             vec2 uv = clamp(vUv - ov * 1.02 - sign(ov) * 3.0 * uTexel, vec2(0.0), vec2(1.0)); float k = texture2D(uKeyTex, uv).r;
-            if (k < lim) { best = k; u4 = texture2D(uCloudTex, uv); if (uPM < 0.5) u4.rgb *= u4.a; }
+            // STRIP-SKY (b06, A0 26 Dec - the user's demo: "wrong pieces at the left edge when turning"; the box: a block of a ridge at the leading edge
+            // laid over with pale cloud): the old screen's edge texel lends its mist only when it saw a surface - a sky texel's cloud is the sky's, never a peak's
+            if (k < lim && k < 0.0009 * dzW1(uDZ.x > 0.5 ? 0.0 : 1.0)) { best = k; u4 = texture2D(uCloudTex, uv); if (uPM < 0.5) u4.rgb *= u4.a; }
           }
           if (best < 0.0) { float near = lim; vec2 at = vec2(0.0);
             for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 uv = b + vec2(float(i), float(j)) * uTexel; float k = texture2D(uKeyTex, uv).r; if (k < near) { near = k; best = k; at = uv; } }
@@ -718,7 +720,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
             if (best >= 0.0) { u4 = texture2D(uCloudTex, at); if (uPM < 0.5) u4.rgb *= u4.a; } }
           float tk = texture2D(uKeyTex, vUv).g * 1000.0;   // the sky texel's cloud: its mean distance (m, the march's gTm)
           float W = dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
-          c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3) * clamp((dm - 0.5 * tk) / max(0.5 * tk, 1.0), 0.0, 1.0)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns - only the part of the cloud IN FRONT of it: none while the pixel is nearer than half the cloud's mean distance tk (key.g), all from tk on. WS-405 (21 Dec): the whole share painted a column lying BEYOND a ridge 25-40 km off (82 km far plane) on it - a pale band cut at a fixed angle where the key turns from ridge to sky, "the clouds showing through" the mountains)
+          // (STRIP-SKY: in the strip a turn brings in, no frame before saw this surface or its distance - its forest mist alone, one frame, not the sky's cloud by the far plane's distance)
+          c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : abs(ov.x) + abs(ov.y) > 0.0 ? c * texture2D(uKeyTex, vUv).b : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3) * clamp((dm - 0.5 * tk) / max(0.5 * tk, 1.0), 0.0, 1.0)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns - only the part of the cloud IN FRONT of it: none while the pixel is nearer than half the cloud's mean distance tk (key.g), all from tk on. WS-405 (21 Dec): the whole share painted a column lying BEYOND a ridge 25-40 km off (82 km far plane) on it - a pale band cut at a fixed angle where the key turns from ridge to sky, "the clouds showing through" the mountains)
         #endif
         #ifdef OVER
         if (kSel > kSky) discard;   // the first quad laid the sky's own

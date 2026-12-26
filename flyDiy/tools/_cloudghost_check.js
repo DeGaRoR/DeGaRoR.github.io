@@ -134,7 +134,9 @@ console.log('4. WS-405 part 2: a far ridge across the key\'s ridge-to-sky switch
   yes(/float tk = texture2D\(uKeyTex, vUv\)\.g \* 1000\.0;/.test(U) && /outK = vec4\(\(thru \? [^,]+ : w1\) \* 0\.001, gTm \* 0\.001,/.test(cj), 'the sky fallback reads the cloud\'s mean distance (key.g = gTm, the march\'s own)');
   yes(/\/ max\(c\.a, 1e-3\) \* clamp\(\(dm - 0\.5 \* tk\) \/ max\(0\.5 \* tk, 1\.0\), 0\.0, 1\.0\)\)/.test(U), 'the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on');
   yes(/if \(uKSel > 2\.5 && rd > 0\.5\) w \*= 0\.05;/.test(cj) && /if \(uKSel > 2\.5 && rTop > 0\.5\) c = sTop;/.test(cj), '19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)');
-  yes(/if \(k < lim\) \{ best = k; u4 = texture2D\(uCloudTex, uv\);/.test(U) && /depthFunc: THREE\.GreaterDepth/.test(cj), '19 Dec kept: the strip a turn brings in takes the nearer neighbour\'s mist (the GreaterDepth quad)');
+  // (STRIP-SKY, b06 26 Dec - the user's demo, the box's block of pale cloud on a ridge at the leading edge: the edge texel lends its mist only when it saw a surface,
+  //  and with none the strip keeps its forest mist alone; the row holds both)
+  yes(/if \(k < lim && k < 0\.0009 \* dzW1\(uDZ\.x > 0\.5 \? 0\.0 : 1\.0\)\) \{ best = k; u4 = texture2D\(uCloudTex, uv\);/.test(U) && /depthFunc: THREE\.GreaterDepth/.test(cj) && /kSel < 0\.0009 \* W \? c : abs\(ov\.x\) \+ abs\(ov\.y\) > 0\.0 \? c \* texture2D\(uKeyTex, vUv\)\.b : c \* max\(/.test(U), '19 Dec kept: the strip a turn brings in takes the nearer neighbour\'s mist (the GreaterDepth quad) - only a neighbour that saw a surface; none: its forest mist alone (STRIP-SKY)');
   // THE MODEL: the user's view - eye 333 m, deck base 1200 m, far plane 82.4 km, the sky column's alpha 0.6, the forest mist's share 0.1,
   // ridges 25-40 km at 0.3-0.7 deg. Below the switch the ridge's own march: no deck in front of it, the forest mist alone. Above it the
   // sky texel at the same elevation: its cloud starts where its ray meets the base, so its mean distance tk is at least that far.
