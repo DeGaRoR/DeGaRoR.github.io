@@ -1,1 +1,8 @@
-QUEUED probematch-fc (2026-12-25T14:56:34Z): received. A0's order (via * A0 REDS) puts the Brutus-3 and physics-trial-4 count lists before every other job, so WORKER-6 runs it after regroup-oo-b (ending), reds-fullb3-9 and reds-fullt4-7 (~2-3 h each). Expected start about 21:00Z. If it is needed sooner, another worker may take it: this branch then belongs to whoever writes RUNNING first.
+RUNNING probematch-fc
+FRAMECOST (not run yet)
+INSTANT (not run yet)
+PROGRAMS (not run yet)
+BUILT (not run yet)
+COMMITHYGIENE (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 5

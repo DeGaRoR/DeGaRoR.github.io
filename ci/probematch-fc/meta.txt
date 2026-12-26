@@ -1,0 +1,5 @@
+job probematch-fc from * Livery (for Brutus-2 batch 2; changed on A0's order ~15:5xZ: tree d2a89b5dc, INSTANT added)
+ref d2a89b5dcbdca321e45c8d96b0fe67b317df10a5 (d2a89b5dc (claude/probematch-lens-wip: the probematch test merge + relrules-2 6355db259))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-26T18:06:03Z
+NOTE: A fresh worktree (= checkout -f + clean -fd), HEAD checked (S2-head.log); cd flyDiy; node tools/build.js with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 (on the build, as written); then run_gates as written. All 5 gates node (INSTANT runs the page in node through _page_node.js, no browser) (FRAMECOST's rows count reads, no clock). Expected by the sender: FRAMECOST PASS; INSTANT PASS with the LENS counts equal; PROGRAMS FAIL (1), row 3 only, master's.
