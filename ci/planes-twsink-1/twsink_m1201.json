@@ -1,0 +1,172 @@
+{
+ "card": "builds/candidates/dc3_2026-10.json",
+ "twMode": 2,
+ "gear": {
+  "type": "taildragger",
+  "twFairing": "none",
+  "twLegFair": "none",
+  "twFairTail": 1,
+  "twX": 15.553899999999999,
+  "twY": 0.21115424487299683,
+  "twR": 0.26,
+  "twLeg": null,
+  "twSwivel": true,
+  "twMode": "lock"
+ },
+ "cage": {
+  "s2On": 1,
+  "s2Z": 2.57,
+  "s2X": 0,
+  "s2Leg": 3,
+  "s2R": 0.26,
+  "s2Drop": 0.8,
+  "s2Brake": 0,
+  "s2Steer": 2,
+  "s2Fair": 0,
+  "s2FairSkirt": 0,
+  "s2FairTail": 1,
+  "s2FairRake": 0,
+  "s2FairW": 1,
+  "s2LegFair": 0,
+  "s2AxZ": 0,
+  "s2_beamAng": 62,
+  "s2_beamW": 0.075,
+  "s2_beamT": 0.02,
+  "s2_beamTaper": 0.72,
+  "s2_beamBow": 1.06,
+  "s2_beamRake": 0.1,
+  "s2_linkAng": 58,
+  "s2_linkSwing": -42,
+  "s2_linkArmW": 0.042,
+  "s2_linkVee": 1,
+  "s2_linkSpread": 0.46,
+  "s2_linkX": 0,
+  "s2_linkPanel": 1,
+  "s2_shockKind": 1,
+  "s2_shockAt": 0.72,
+  "s2_shockZ": 0.34,
+  "s2_shockAng": 30,
+  "s2_bungeeSpan": 0.26,
+  "s2_oleoAng": 40,
+  "s2_oleoDia": 0.058,
+  "s2_oleoCyl": 0.55,
+  "s2_oleoScissor": 0.052,
+  "s2_oleoBrace": 1,
+  "s2_oleoBraceZ": 0.42,
+  "s2_twSpringLen": 0.4,
+  "s2_twSpringDrop": -0.025,
+  "s2_twSpringW": 0.072,
+  "s2_twSpringT": 0.008,
+  "s2_twLeaves": 1,
+  "s2_twRake": 0,
+  "s2_twTrail": 0.14,
+  "s2_twLegDrop": 0.42,
+  "s2_twSteer": 0,
+  "s2_twSteerVis": 1
+ },
+ "twNodes": [
+  {
+   "i": 139,
+   "p0": [
+    15.554,
+    0.211,
+    0
+   ],
+   "r": 0.25
+  }
+ ],
+ "atStance": {
+  "tag": "stance",
+  "tw": [
+   {
+    "y": 0.271,
+    "r": 0.25,
+    "clear": 0.021
+   }
+  ],
+  "mains": [
+   {
+    "y": 0.59,
+    "r": 0.57,
+    "clear": 0.02
+   },
+   {
+    "y": 0.59,
+    "r": 0.57,
+    "clear": 0.02
+   }
+  ],
+  "contacts": {
+   "mains": [
+    true,
+    true
+   ],
+   "tw": true,
+   "water": false
+  }
+ },
+ "after4s": {
+  "tag": "4 s",
+  "tw": [
+   {
+    "y": 0.246,
+    "r": 0.25,
+    "clear": -0.004
+   }
+  ],
+  "mains": [
+   {
+    "y": 0.571,
+    "r": 0.57,
+    "clear": 0.001
+   },
+   {
+    "y": 0.571,
+    "r": 0.57,
+    "clear": 0.001
+   }
+  ],
+  "contacts": {
+   "mains": [
+    true,
+    true
+   ],
+   "tw": true,
+   "water": false
+  }
+ },
+ "params": {
+  "tailEta": 0.9,
+  "twSteer": 0.5,
+  "twMode": 2
+ },
+ "drawn": [
+  {
+   "sgn": -1,
+   "R": 0.57,
+   "p": [
+    -2.82,
+    -2.828,
+    1.05
+   ]
+  },
+  {
+   "sgn": 1,
+   "R": 0.57,
+   "p": [
+    2.82,
+    -2.828,
+    1.05
+   ]
+  },
+  {
+   "sgn": 1,
+   "R": 0.26,
+   "p": [
+    0,
+    -1.081,
+    -10.697
+   ]
+  }
+ ]
+}

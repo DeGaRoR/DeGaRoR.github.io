@@ -13,3 +13,7 @@ out: claude/ci-results-planes-twsink-1
 18:19:30 m1215 build exit 0
 18:19:58 m1215 _tw_sink exit 0 28 s
 18:20:04 m1215 worktree removed
+18:20:23 m1201 HEAD 6c43b5db8a6ff7e87544a34a5fd9f203925a535a (checked)
+18:20:26 m1201 build exit 0
+18:20:53 m1201 _tw_sink exit 0 27 s
+18:20:57 m1201 worktree removed
