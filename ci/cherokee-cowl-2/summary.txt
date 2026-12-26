@@ -1,0 +1,10 @@
+RUNNING cherokee-cowl-2 (WORKER-8, from * A0 REDS, for the reds release): claude/cherokee-cowl-onb3-wip; HEAD checked: 0d607ec04d95d1ae91320fe433a4fff0c9a3d091 (wanted 0d607ec04d95d1ae91320fe433a4fff0c9a3d091); from flyDiy/: FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=COWLCLIP,COWL,DESIGNCHECK,ANGLEDLEG,BUILT,COMMITHYGIENE (CARDS taken out, below); build never committed
+  CARDS: SKIPPED-BROWSER (its own file, tools/_cards_check.js, drives a browser page; this cloud worker runs node gates only)
+  COWLCLIP: running
+  COWL: running
+  DESIGNCHECK: running
+  ANGLEDLEG: running
+  BUILT: running
+  COMMITHYGIENE: running
+
+FAIL rows (word for word):
