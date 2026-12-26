@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-26T01:31:34Z
-RUNNING: idle (Pilot reds helper's from 20:00Z)
-QUEUE PLACES: 1 WORKER-4: recut2-base RUNNING since 19:13Z (* Pilot, for the Pilot reds helper on A0's booking: d99873f0c9, 30 gates --jobs=2, then TOUR alone) / 2 FROM 20:00Z: WORKER-4 is the Pilot reds helper's alone (A0 REDS / A0); no other job starts / 3 helper 27: idle (w16ref-1 DONE 15bfd964f) / 4 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 5 helper 26: idle and disconnected; takes no work
+2026-12-26T01:31:57Z
+RUNNING: idle (the Pilot reds helper's: waiting for its next job)
+QUEUE PLACES: 1 WORKER-4: IDLE, waiting for the Pilot reds helper's next job (A0 booking; no other job starts) / 2 helper 27: idle (w16ref-1 DONE 15bfd964f) / 3 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 4 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- cldskip-3 DONE (WORKER-4, 39f4a3908): CLOUDGHOST PASS 37/37 (cldskip-2's 3 reds gone); retro SAME on its one retry (first ERROR: page_rig 150 s), overcast SAME (STILL held, 0 px), gamer NO VERDICT (Chrome OOM ~6.5 GB at 480x270; container restart)
 - 08:58Z fmcut-1 received (* World airfields): ref checked; QUEUED line b2061f164; to helper 19 after deform-sz2core M
 - ws632-3 towngeo (helper 26): child A ended ~08:58Z (58 min) with ERROR: 'no town geometry waiting (?town=1 did not defer it)' at towngeo_ab.js:35; child B running; timeout 7200 at ~10:01Z
 - deform-sz2core F (helper 9): 2nd machine reboot 09:16Z cut rerun_F_rest at 223/373 with 0 GATE lines (pushed d078a3efa); now the 347 gates in 14 batches of 25, each pushed as it ends (approved)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 20:37Z engmix-1 DROPPED (Engines heat: moved to WORKER-10 as engmix-1b); never started; worktrees removed
 - 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
 - w16ref-1 DONE (helper 27, 15bfd964f): w16 strip p95 V0 7.1 / Va 3.0 / Vb 7.1 / Vc 3.0; all-strip tris 10.6M / 18.7M / 13.5M / 24.6M; (2) needed tris.js (node -e argv fault in the job's command)
+- recut2-base DONE 01:31Z (Pilot reds helper, 7e6f6ec09): PASS 16 / FAIL 15 / NO VERDICT 0; TOUR PASS in 5150 s on its 3rd run (first two cut at its own 3600 s)
