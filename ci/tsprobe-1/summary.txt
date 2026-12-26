@@ -1,1 +1,5 @@
-RUNNING tsprobe-1: started 2026-12-26T18:45:49Z on WORKER-7, alone (own container, no helper); HEAD c0b07bd6e3e2afeb08c9a26895f76e074dbe0331 (want c0b07bd6e3e2afeb08c9a26895f76e074dbe0331)
+DONE tsprobe-1: probe exit 1 (a FAIL exit expected, a probe); the 'TS ' and 'seed ' lines of ts.log:
+     TS boot scans 1, after the long builds 3
+     TS boot  {"host":"edSurf_rud","t":{"y":1.3310156011581422,"yMid":1.3134159236606902,"slope":-0.048005777309248335,"zMid":-2.7483697843551638,"x0":-0.02039999954402447,"x1":0.020399999544024473,"z0":-2.896925640106202,"z1":-2.5998139286041257,"n":288,"rise":0.016645677460294994},"ms":["Mesh:2880"]}
+     TS long  {"host":"edSurf_rud","t":{"y":1.3310156011581422,"yMid":1.3134463683670052,"slope":-0.04756654281211199,"zMid":-2.748369784355164,"x0":-0.02039999954402447,"x1":0.020399999544024473,"z0":-2.896925640106202,"z1":-2.599813928604126,"n":288,"rise":0.016600121373780752},"ms":["Mesh:2880"]}
+  seed         sliced [crew access light energy hinge]  objects 686/686  DIFFER 2  (noise 3)
