@@ -428,7 +428,7 @@ function stanceFor(ch) {
 //   both         the prop clearance >= 0.25 m on a tailwheel, 0.22 m on a nose wheel (FAR 23.925 0.229 / 0.178, a
 //                margin over each): the mains lengthened, a tricycle's nose leg with them
 // Returns the cage rows to change, or null when the drawn stance already holds (then nothing is rebuilt).
-const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, smDrawnHi: 0.32, smDrawnUtil: 0.38, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
+const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, smDrawnHi: 0.32, smDrawnUtil: 0.38, vhAimUtil: 0.42, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
 function coreFn(n) {
   if (typeof W[n] === 'function') return W[n];
   try { const f = eval('typeof ' + n + ' === "function" ? ' + n + ' : null'); if (f) return f; } catch (e) {}
@@ -501,7 +501,9 @@ function stanceFit(spec, cage) {
   const TLv = def.spec.tail, GMv = def.spec.geom;
   if (TLv && TLv.ivAngle != null && TLv.Sv > 0 && TLv.Sh > 0 && TLv.lv > 0 && TLv.lh > 0 && GMv && GMv.Sw > 0) {
     const Vv = TLv.Sv * TLv.lv / (GMv.Sw * (GMv.span || 1)), Vh = TLv.Sh * TLv.lh / (GMv.Sw * (GMv.cBar || 1));
-    const k = Math.max(FIT.vvAim / Vv, FIT.vhAim / Vh);
+    // (a Utility frame flies the 38 % nose-heavy drawn CG: its tail aims at Vh 0.42 - ws652-3e, the three's flare 1.31 Vs at 0.36)
+    const vhAim = (spec.meta && spec.meta.newPlane && spec.meta.newPlane.class === 'util') ? FIT.vhAimUtil : FIT.vhAim;
+    const k = Math.max(FIT.vvAim / Vv, vhAim / Vh);
     const ch0 = isFinite(c('stChord')) && c('stChord') > 0 ? c('stChord') : 1;
     if (k > 1.03 && ch0 < 1.6 - 1e-3) out.stChord = +Math.min(1.6, ch0 * k).toFixed(3);
   }
