@@ -1,1 +1,32 @@
-RUNNING ws652-3 on b3d301b468 (WORKER-3 box, own worktree)
+ws652-3 DONE-WS652-3 on b3d301b468d8edbf88702281241936880b3acdec (WORKER-3 box): job3.sh exit 0; 34 files in out3/
+
+START 18:39:10
+build rc 0
+gates rc 0
+BIRTH {"id":"util","ok":false,"fails":["design: pitch.sm=-0.061"],"cowl":"radial","model":"P&W R-985","gear":"taildragger","deck":11.11,"sm":0.31,"empty":993.17,"Vs":88.93,"hop":"ok 32.43 s","fit":{"wgDx":-0.18,"s1Z":2.057,"s1Drop":0.565,"passes":1},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":2.057,"s2Drop":0.22,"s1Drop":0.565}}
+BIRTH {"id":"util-turbine","ok":false,"fails":["design: pitch.sm=-0.112"],"cowl":"turbine","model":"P&W PT6A-20","gear":"taildragger","deck":11.27,"sm":0.32,"empty":783.67,"Vs":82.73,"hop":"ok 13.38 s","fit":{"wgDx":-0.29,"s1Drop":0.565,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":2,"s2Drop":0.22,"s1Drop":0.565}}
+BIRTH {"id":"util-trike","ok":false,"fails":["design: pitch.sm=-0.053"],"cowl":"radial","model":"P&W R-985","gear":"tricycle","deck":1.41,"noseShare":0.36,"tipBack":14.58,"sm":0.32,"empty":1007.84,"Vs":89.41,"hop":"ok 23.98 s","fit":{"wgDx":-0.16,"s1Z":1.557,"s1Drop":0.519,"s2Drop":0.642,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.557,"s2Drop":0.642,"s1Drop":0.519}}
+BIRTH {"id":"util-cargo","ok":false,"fails":["design: pitch.sm=-0.04"],"cowl":"radial","model":"P&W R-985","gear":"taildragger","deck":11.55,"sm":0.32,"empty":1069.23,"Vs":91.33,"hop":"ok 26.53 s","fit":{"wgDx":-0.37,"s1Z":1.892,"s1Drop":0.625,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.892,"s2Drop":0.22,"s1Drop":0.625}}
+BIRTH {"id":"util-twin","ok":false,"fails":["design: pitch.sm=-0.308"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.07,"noseShare":0.24,"tipBack":14.97,"sm":0.29,"empty":1505.98,"Vs":88.51,"hop":"ok 19.22 s","fit":{"wgDx":-0.83,"s1Z":0.868,"s2Drop":0.463,"passes":3},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":0.868,"s2Drop":0.463,"s1Drop":0.33}}
+BIRTH {"id":"util-twin-radial","ok":false,"fails":["design: pitch.sm=-0.254"],"cowl":"radial","model":"Vedeneyev M-14P","gear":"tricycle","deck":1.2,"noseShare":0.23,"tipBack":15.73,"sm":0.28,"empty":1730.97,"Vs":91.65,"hop":"ok 39.02 s","fit":{"wgDx":-0.97,"s2Drop":0.471,"passes":3,"s1Z":0.664},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":0.664,"s2Drop":0.471,"s1Drop":0.33}}
+BIRTH {"id":"util-three","ok":false,"fails":["design: pitch.sm=-0.244"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.1,"noseShare":0.31,"tipBack":14.74,"sm":0.3,"empty":1795.06,"Vs":93.93,"hop":"ok 13.15 s","fit":{"wgDx":-0.5,"s1Z":1.176,"s1Drop":0.48,"s2Drop":0.606,"passes":3},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":1.176,"s2Drop":0.606,"s1Drop":0.48}}
+BIRTH {"id":"util-four","ok":false,"fails":["join: prop: through the body (90 points) | prop: through the body (90 points) | prop: through the body (10 points)","design: pitch.sm=-0.21","hop: no lift-off in 120 s (FLARE) - the pilot: wings-level (the rudder eased off: the aileron on its stop against 104 deg of bank (0 deg of sideslip))"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.05,"noseShare":0.29,"tipBack":14.2,"sm":0.29,"empty":2028.56,"Vs":98.13,"hop":"no lift-off in 120 s (FLARE) - the pilot: wings-level (the rudder eased off: the aileron on its stop against 104 deg of bank (0 deg of sideslip))","fit":{"wgDx":-0.52,"s1Z":1.165,"s2Drop":0.457,"passes":3},"rows":{"
+BIRTH {"id":"util-floats","ok":false,"fails":["design: pitch.sm=-0.03"],"cowl":"radial","model":"P&W R-985","gear":"floats","deck":0,"sm":0.32,"empty":1075.93,"Vs":91.62,"hop":"n/a (floats: the land strip)","fit":{"wgDx":-0.25,"fltDrop":1.35,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":2.04,"s2Drop":0.22,"s1Drop":0.33}}
+BIRTH {"id":"util-low","ok":false,"fails":["design: pitch.sm=-0.036"],"cowl":"radial","model":"P&W R-985","gear":"tricycle","deck":1.39,"noseShare":0.34,"tipBack":15.37,"sm":0.32,"empty":1025.96,"Vs":90.3,"hop":"ok 24.57 s","fit":{"wgDx":-0.28,"s1Z":1.544,"s1Drop":0.519,"s2Drop":0.642,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.544,"s2Drop":0.642,"s1Drop":0.519}}
+BIRTHS DONE
+GATE COMMITHYGIENE: PASS
+GATE STARTER: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+BATTERY: PASS
+END 18:52:17
+DONE-WS652-3
+
+== meta:
+sha: b3d301b468d8edbf88702281241936880b3acdec
+out: claude/ci-results-ws652-3
+18:39:08 tree /workspace/wt-planes-ws332-r1-b3 HEAD b3d301b468d8edbf88702281241936880b3acdec
+18:39:10 build exit 0
+18:52:17 job3.sh exit 0 787 s
