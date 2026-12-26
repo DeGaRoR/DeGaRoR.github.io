@@ -28,7 +28,7 @@
     if (flying()) {
       clearInterval(goT);
       try { const r0 = localStorage.getItem(KEY + '.route0'); if (r0 !== null) { if (r0) localStorage.setItem('flydiy.route', r0); else localStorage.removeItem('flydiy.route'); localStorage.removeItem(KEY + '.route0'); } } catch (e) {}
-      setTimeout(() => { sun('front', 'low'); }, 4000);
+      setTimeout(() => { still(); sun('front', 'low'); }, 4000);   // (A0 26 Dec: the autopilot taxied off - by hand, throttle 0, the parking brake on)
       return;
     }
     const B = W.BOOT, b = document.getElementById('bGo');
@@ -100,10 +100,14 @@
   const REL = { front: 0, beside: 90, behind: 180 };
   let lastRel = 'front', lastView = 'outside';
   // the aeroplane's pose: hdg = the camera's yaw (atan2(dx, -dz), the sun's convention) - 90 deg (measured on the C172 at w15, 26 Dec: yaw(hdg 0) = 1.571, + 1)
+  // the aeroplane by hand and still: manual, every throttle 0, the parking brake on (FLIGHT_PROBE.setManual, sim.ctl)
+  function still() {
+    try { const F = P(); if (F.setManual && !F.manual()) F.setManual(true, 'api'); const c = F.sim().ctl; c.thr = 0; if (Array.isArray(c.eng)) for (const e of c.eng) if (e) e.thr = 0; c.brake = 1; } catch (e) {}
+  }
   async function turnTo(yaw) {
     const s = P().sim(), c = s.cgPos(), x = c[0], z = c[2];
     if (c[1] - P().world().terrainH(x, z) > 6) return false;   // airborne: the clock moves, the aeroplane does not
-    await P().place({ pose: { hdg: yaw - Math.PI / 2, x, z, y: P().world().terrainH(x, z) } }); return true;
+    still(); await P().place({ pose: { hdg: yaw - Math.PI / 2, x, z, y: P().world().terrainH(x, z) } }); still(); return true;
   }
   async function sun(rel, h) {
     rel = rel || lastRel; lastRel = rel; const C = W.DAY_CLOCK; if (!C) return 'no clock';
@@ -205,7 +209,7 @@
     set(o) { for (const g in o || {}) if (mine[g]) for (const k in o[g]) if (k in GAME[g]) mine[g][k] = +o[g][k]; if (holding) holding = false; apply(mine); save(); refresh(); return clone(mine); },
     reset(g, k) { for (const gg of g ? [g] : Object.keys(GAME)) { if (k) mine[gg][k] = GAME[gg][k]; else mine[gg] = clone(GAME[gg]); } apply(mine); save(); refresh(); return clone(mine); },
     copy() { const t = text(mine); try { navigator.clipboard && navigator.clipboard.writeText(t); } catch (e) {} console.log(t); return t; },
-    hold: setHold, sun, view, apply: () => apply(holding ? GAME : mine), PRESETS,
+    hold: setHold, sun, view, still, apply: () => apply(holding ? GAME : mine), PRESETS,
   };
   W.PLANTDESK = api;
   // the panel and the values once the world's dials exist (the cover and the cards are made in the flight's boot)

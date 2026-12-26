@@ -5722,7 +5722,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // measured conifer's, and a birch or a deciduous sheet will not share it.
         sh.uniforms.uFlatK = uIFlat; sh.uniforms.uFlatMean = uIFlatMean;   // uFlat, uWrap, uSSS themselves are set per fragment (G1975)
         { const W0 = LEAF ? LEAF.uniforms.uWrap : { value: 0.76 }, S0 = LEAF ? LEAF.uniforms.uSSS : { value: 0.72 };   // (IMP-SPEC: x uIWrapK)
-          sh.uniforms.uWrapK = { get value() { return W0.value * uIWrapK.value; } }; sh.uniforms.uSSSK = { get value() { return S0.value * uIWrapK.value; } }; sh.uniforms.uISpec = uISpec; sh.uniforms.uITone = uITone; }
+          sh.uniforms.uWrapK = { get value() { return W0.value * uIWrapK.value; } }; sh.uniforms.uSSSK = { get value() { return S0.value * uIWrapK.value; } }; sh.uniforms.uISpec = uISpec; sh.uniforms.uITone = uITone;
+          if (/[?&]plantspec=off(&|$)/.test(location.search) && THREE.ShaderChunk.lights_physical_pars_fragment) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>',   // (PLANT-NOSPEC: the cards too)
+            THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', '').replace('reflectedLight.indirectSpecular += indirectSpecular;', '')); }
         sh.uniforms.uBarkW = uBarkW; sh.uniforms.uBarkS = uBarkS; sh.uniforms.uBarkF = uBarkF; sh.uniforms.uBarkSol = uBarkSol; sh.uniforms.uBarkCut = uBarkCut; sh.uniforms.uBarkL = uBarkL;
         sh.uniforms.uLeaf = { value: 1 };
         sh.uniforms.uSSSP = LEAF ? LEAF.uniforms.uSSSP : { value: 3 };
