@@ -17,3 +17,5 @@ line 08 start 22:59:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 08 exit 0 23:02:07Z
 line 09 start 23:02:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
 line 09 exit 0 23:06:43Z
+line 10 start 23:06:46Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,PANELRULES,ENGN
+line 10 exit 0 23:11:29Z
