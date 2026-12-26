@@ -1,0 +1,3 @@
+RUNNING deform-standb3 part C (WORKER-8, from * A0 REDS for * Deform): tree checked out -f at a5aa78e8516011f1dc701e2dcf170208a7a0c0ab, HEAD a5aa78e8516011f1dc701e2dcf170208a7a0c0ab; from the repo root: git show origin/claude/reds-full-jobs:standb3/run_c.sh > /tmp/sb_c.sh && bash /tmp/sb_c.sh (reds-full-jobs at 1fe8d22f23cf8495c5c4c7bb02432d5ef51fdc0a); start 2026-12-26T18:25:05Z; the run's ci/deform-standb3 is pushed here as ci/deform-standb3-c, steps.txt after every point
+
+STOPPED deform-standb3 part C (W8, 2026-12-26T18:45:26Z): A0 REDS dropped it (the answer is in, the bisect isn't needed). Points 1-3 (6b5e6c5787, 61886294b2, 400129cded) ran whole; point 4 (6365c00b11) was paused at its start for reds-standyield and then dropped; point 5 not run.
