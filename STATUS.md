@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T19:13:35Z)
+# WORKER-3 status (2026-12-26T19:37:49Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2488,6 +2488,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [19:10Z] * A0 REDS: reds-grace-live STARTED 19:10Z in wt-planes: ref 6d64ab09f7 HEAD checked, RUNNING pushed; run.sh running (checks out live e1957d192a -f, build, STANDYIELD 0..3, the 20 gates).
 [19:13Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p2 step 2 on 59dafe0e0d (PARTIAL pushed): DERIVED list:58 PASS, list:27 FAIL ('FAIL list:27 Ultralight twin on floats', red on master e195 too), list:25 PASS, list:6 PASS, list:4 PASS (2312 s). Step 3 (the 9 gates, --jobs=1) running; DONE-SUM after it.
 [19:13Z] * Planes · seaplanes (WS-193 pier first): ws652-4 QUEUED (job4.sh + diag.js read; diag.js only reads): ref claude/ws652-util-1 = 1dbed3ce57c94f4e9137d1a5b0c39381b26b0ce1; it starts in wt-weld-g1 when floatcg-p2 ends there (~30 min), beside A0's reds-grace-live; RUNNING pushed at its start, DONE with out4/ under ci/ws652-4/out4/. A0 REDS' reds-rr-2 (one lane) waits for it.
+[19:37Z] * A0 Assist: garage-picfresh-1b QUEUED at the FRONT (garage-picfresh-1b.txt from claude/a0-hp3-jobs d609c6bb3d read; tools _picfresh_check.js / _picfresh_warm.js read): it starts in wt-planes the moment REDS' reds-grace-live ends there (STANDYIELD done, its 20 gates running), ahead of everything queued (reds-rr-2, noseleg-sweep-1, planes-twbig-g1 wait for it). ref claude/ci/picfresh-1 6a73763c91 checkout -f, HEAD checked, a RUNNING line, the 10 steps from flyDiy/ in order (warm capped at 50 min), a push after each, DONE. out/sw_old.js is e1957d192a's BUILT sw.js: it is NOT pushed (built files never are); its sha256 goes in summary.txt. Logs + out/warm/*.json pushed.
 
 ## Running now
 none
