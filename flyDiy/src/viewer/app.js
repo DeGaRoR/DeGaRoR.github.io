@@ -9897,6 +9897,52 @@
   // in flight. Nothing alive: nothing integrated, the mesh hidden (no draw). ?dust=0 off (the A/B's lever), ?dust=<k> a
   // strength; window.DUST_FX the rig's handle.
   const DUST_Q = (() => { try { const m = /[?&]dust=([0-9.]+)/.exec(location.search || ''); return m ? +m[1] : null; } catch (e) { return null; } })();
+  // B16 (the user's demo, 26 Dec: "particles inside the cabin"): THE CABIN VOLUME OF THE AEROPLANE FLOWN, for the dust and
+  // the rain (dust.js inCab, rain.js: no puff, clod, splash or drop drawn inside it - in the shaders, no extra pass). The
+  // frame's own rings (genRingXs / genRingST on the resolved spec, the datum x = 0 at the firewall): from the firewall to the
+  // cabin's rear (its box, the cargo bay, the last seat + 45 cm), floor to roof, wall to wall, the windscreen's plane (the
+  // cowl deck at the firewall to the roof at the cabin's front) cut out of the box. World -> design frame from the firewall
+  // ring's four nodes as they fly (refs.noseFrame), each frame.
+  const CAB_VOL = { def: null, ok: false, ids: null, fd: null, a: null, b: null, inv: null, m: null, v: { inv: null, a: null, b: null } };
+  // the firewall ring's frame from its four nodes (refs.noseFrame: BL, BR, TL, TR), the same recipe on the design's points and
+  // the flown ones, so the map is exact for the ring as it stands: origin the ring's centre, u across (BL -> BR), v up (the
+  // bottom pair's middle -> the top pair's, made square to u), w = u x v
+  const cabFrame = (pt, ids) => {
+    const P = ids.map(pt), o = [0, 1, 2].map(k => (P[0][k] + P[1][k] + P[2][k] + P[3][k]) / 4);
+    const u = new THREE.Vector3(P[1][0] - P[0][0], P[1][1] - P[0][1], P[1][2] - P[0][2]).normalize();
+    const v = new THREE.Vector3((P[2][0] + P[3][0] - P[0][0] - P[1][0]) / 2, (P[2][1] + P[3][1] - P[0][1] - P[1][1]) / 2, (P[2][2] + P[3][2] - P[0][2] - P[1][2]) / 2);
+    v.addScaledVector(u, -v.dot(u)).normalize();
+    return new THREE.Matrix4().makeBasis(u, v, new THREE.Vector3().crossVectors(u, v)).setPosition(o[0], o[1], o[2]);
+  };
+  function cabVolOf() {
+    if (!def || !sim || !sim.p) return null;
+    const C = CAB_VOL;
+    if (C.def !== def) {
+      C.def = def; C.ok = false;
+      try {
+        if (!C.a) { C.a = new THREE.Vector4(); C.b = new THREE.Vector4(); C.inv = new THREE.Matrix4(); C.m = new THREE.Matrix4(); }
+        const S = def.spec, cab = S.cab || S.cabin, fu = S.fuse || S.fuselage, st = genRingST(S, genRingXs(S));
+        const seats = Array.isArray(cab.seatsX) ? cab.seatsX.filter(Number.isFinite) : [];
+        const x1 = Math.max(cab.noseGap + cab.len, +fu.boxRear || 0, seats.length ? Math.max.apply(null, seats) + 0.45 : 0);
+        let y0 = Infinity, y1 = -Infinity, zh = 0;
+        for (const r of st) if (r.x <= x1 + 1e-6) { y0 = Math.min(y0, r.yb); y1 = Math.max(y1, r.yt); zh = Math.max(zh, r.w); }
+        const ws = st.find(r => Math.abs(r.x - cab.noseGap) < 1e-6) || st[1];
+        const ids = def.refs && def.refs.noseFrame;
+        if (ids && ids.length === 4 && ws && zh > 0 && [x1, y0, y1, cab.noseGap, st[0].yt, ws.yt].every(Number.isFinite)) {
+          C.a.set(0, x1, y0, y1); C.b.set(zh, cab.noseGap, st[0].yt, ws.yt); C.ids = ids;
+          C.fd = cabFrame(i => def.nodes[i].p, ids);      // the ring's frame -> design
+          C.v.a = C.a; C.v.b = C.b; C.v.inv = C.inv; C.ok = true;
+        }
+      } catch (e) {}
+    }
+    if (!C.ok) return null;
+    // world -> design = (ring -> design) x (world -> ring): the ring's frame as it flies, inverted, under the design's
+    const P = sim.p;
+    C.m.copy(C.fd).multiply(cabFrame(i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], C.ids).invert());
+    C.inv.copy(C.m);
+    return C.v;
+  }
+  if (typeof window !== 'undefined') window.CAB_VOL = { get st() { return CAB_VOL; }, of: () => cabVolOf() };
   let dustFx = null;
   // (SNOW-MUD, 13 Nov: dust.js's soft classes - 8 packed snow, 9 powder, 10 wet snow (slush), 11-12 mud; the pavement's
   // snow and mud looks name one class for their three / two kinds, so under them the SURFACE code decides - DUST_BY_CODE)
@@ -10045,6 +10091,7 @@
       if (W) { const col = PAVEMENT.groundWxColor(W.cls, W); if (col) { if (DUST_CLS[W.cls] != null) F.draw.setGround(DUST_CLS[W.cls], col); if (W.cls === 'dirt') F.draw.setGround(DUST_CLS.mud, col); } }
     }
     camera.updateMatrixWorld();
+    if (F.draw.cabin) F.draw.cabin(cabVolOf());   // B16: none inside the cabin
     F.draw.sync(camera, L);
     F.ms = performance.now() - t0;
   }
@@ -10112,7 +10159,7 @@
     if (cockpit) S.cabInv.copy(camera.matrixWorldInverse);
     const V = sim && sim.cgVel ? Math.hypot.apply(null, sim.cgVel()) : Math.hypot(S.vel[0], S.vel[1], S.vel[2]);
     rainFx.sync(camera, { rain: R, t: S.t, wind: W ? [W[0], W[1]] : [0, 0], eyeVel: S.vel, cockpit, V, tier, sun, sunCol: L.sunCol, skyCol: L.skyCol,
-      viewport: [S.vp.x, S.vp.y], cabin: cockpit ? { inv: S.cabInv, half: RAIN_FX.LOOK.cabinHalf } : null });
+      viewport: [S.vp.x, S.vp.y], cabin: cockpit ? { inv: S.cabInv, half: RAIN_FX.LOOK.cabinHalf } : null, cabVol: cabVolOf() });
     S.why = rainFx.drawn ? 'drawn' : (R > 0 ? 'off (' + tier + ')' : 'dry');
   }
   if (typeof window !== 'undefined') window.RAIN_LIVE = { get fx() { return rainFx; }, get st() { return RAIN_ST; }, get q() { return RAIN_Q; }, get glassWet() { return glassWet; } };
