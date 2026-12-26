@@ -1,1 +1,97 @@
-stepprof-6 RUNNING since 2026-12-26T00:52:45Z (not a verdict). Core e1957d192a; the ground pass's skip (cone / ceiling) at w15.
+stepprof-6 — why the ground pass doesn't skip at the Plateau (w15, Jolene): the 172R, the Cub beside it. Core e1957d192a46e09ff299bcc73bb32e49b884e126
+Box: cloud container, 4 cores, node v22.24.0; started 2026-12-26T00:52:45Z, the runs ended 2026-12-26T01:14:05Z. Set-up as stepprof-5 (sp5.js): islandWorld jolene + the premises fixture,
+w15 stand, 900 steps standing, then the pilot's departure to the end of DOWNWIND. No certificate needed here (the ground pass doesn't read it). No profiler.
+Probe sp6.js on a doctored copy of the core (container only, never committed): a read-only hook after step()'s ceiling (coneLive, hbLive, hbH, the box),
+plus the two cure tries behind flags. Every run on that copy; "pristine" = hooks only (they read, so the trajectory is the core's).
+Window ms = the median / p95 of one frame's ap.update + sim.step.
+
+=== 0. THE WORLD (item 1's three facts, both raster settings) ======================================================================
+  WI.slopeMax = undefined  -> coneLive false on every frame of every run (0 %)
+  typeof WI.groundMaxRect = 'function', WI.groundMaxRect.of === WI.terrainH: true  -> hbLive true on every frame (100 %)
+  So the CEILING is the skip in force at w15, and it is live; it just sits too high (below).
+  (out.gndSampled / out.gndSkipped: step() zeroes them once a frame and every substep adds to them, so read after a step they are ALREADY the frame's
+   sum over its substeps; the tables give them per frame and per substep.)
+
+=== 1. PER WINDOW (pristine) =======================================================================================================
+                      ms med / p95    sampled/frame (per substep)  skipped/frame  skip %   hbH - ground under cg (med, min..max)   nodes under hbH (med, min..max)
+ C172 (117 nodes, 135 substeps), RASTER ON (the game page's default):
+   STAND   900       12.19 / 19.49    8500 (63.0)                  7295           46.2     1.37 (1.37..1.37) m                      63 (62..63)
+   TAXI   2923       15.53 / 23.38   14705 (108.9)                 1090            6.9     2.54 (1.36..5.48) m                     112 (62..117)
+   ROLL   1004       15.85 / 22.33   15795 (117.0)                    0            0       7.45 (5.51..11.27) m                    117 (117..117)
+   AIR    7859        2.91 /  4.62       0                        15795          100       8.72 (0.05..27.67) m                      0
+ C172, RASTER OFF (node's default; stepprof-5 ran this way):
+   STAND   900       16.00 / 18.08    8499 (63.0)                  7296           46.2     1.37                                     63
+   TAXI   2924       40.92 / 48.57   14657 (108.6)                 1138            7.2     2.53 (1.36..5.48)                       112 (62..117)
+   ROLL   1004       43.96 / 48.29   15795 (117.0)                    0            0       7.44 (5.51..11.25)                      117
+   AIR    7861        2.88 /  3.77       0                        15795          100       8.72                                      0
+ CUB (97 nodes, 75 substeps), RASTER ON:
+   STAND   900        5.73 /  9.93    4885 (65.1)                  2390           32.9     1.37                                     65 (63..67)
+   TAXI   3851        7.14 / 12.38    7119 (94.9)                   156            2.2     2.24 (1.37..5.48)                        97 (65..97)
+   ROLL    549        6.87 /  8.04    7275 (97.0)                     0            0       6.58 (5.50..9.31)                        97
+   AIR    5586        1.31 /  1.93       0                         7275          100       4.27 (0.77..24.58)                        0
+ CUB, RASTER OFF: STAND 8.40 / 9.54, TAXI 19.90 / 23.07, ROLL 21.01 / 22.86, AIR 1.31 / 1.60 (the same counts as raster on).
+ => On the strip the ceiling is 2.5 m (taxi) to 7.5 m (roll) over the ground under the cg, and every node of the aeroplane sits under it:
+    the skip does nothing on the ground (7 % in TAXI, 0 % in ROLL). It works standing only in part (46 %: the stand pad covers the box there).
+
+=== 2. WHY THE CEILING IS HIGH ====================================================================================================
+Sampled every 120 frames: GM (= world.groundMaxRect over the frame's box), the premises' hMaxRect with B = -Infinity (the modifiers alone),
+the finished ground's max and min over the box (a 41 x 41 grid of terrainH), and each modifier hit with its bound (t, add). 172, raster on:
+  frame  phase  hbH      GM       mods only  finished max / min    cg y     modifiers hit (t = target bound, add = raise; * = covers the box)
+   901   TAXI   281.58   281.58   281.58     280.50 / 279.94       281.35   w15:standpad* t 280.552 | w15:grade t 281.584 | r57:grade t none
+  1440   TAXI   282.52   282.52   282.52     280.63 / 279.99       281.47   w15:standpad t 280.559 | w15:grade t 281.584 | r57:grade | w15:micro add 0.939
+  2040   TAXI   282.52   282.52   282.52     280.88 / 280.32       281.74   w15:grade t 281.584 | r57:grade | w15:micro add 0.939
+  2640   TAXI   282.52   282.52   282.52     279.72 / 279.26       280.53   (the same)
+  3240   TAXI   282.52   282.52   282.52     278.59 / 278.09       279.40   (the same)
+  4080   ROLL   282.52   282.52   282.52     277.25 / 276.76       278.07   (the same)
+  4560   ROLL   282.52   282.52   282.52     273.46 / 272.97       274.29   (the same)
+ - The DEM bound B is NOT what binds here: "mods only" (B = -Infinity) gives the same number as GM at every sample. wearBoundRect 0.
+ - What binds is the STRIP'S OWN GRADE, w15:grade (kind grade, feather 65 m): its bound is a constant 281.584 m wherever the aeroplane is.
+   The fixture's runway w15 has profile [[0, 1.81], [0.535, 1.46], [1, 13.9]] (746.1 m, 42.5 m wide, falloff 65): a polyline of two segments, the second
+   347 m long and 12.4 m high. The grade's bound (flight_core.js ~11275) is "the highest end of any segment filed in a cell the rectangle touches, one cell
+   of slack"; the cells are CS = max(4, half-width + feather) ~ 86 m, and a segment is filed in every cell within reach of it, so every box anywhere
+   along that segment gets its upper end: y0 + 13.9 = 281.584. As the aeroplane rolls down the strip (ground 280.5 -> 273), the ceiling stays at the top.
+ - On top of it, w15:micro (the strip's micro-relief) adds a flat 0.939 m (its add), wherever its bbox touches the box (from frame ~1440 on).
+ - So it is a variant of the cut-into-a-slope case you describe: not B (the DEM) but the grade's target bound, the max of a long sloped segment's ends,
+   plus the micro-relief's whole amplitude. At the stand the pad covers the box (T restarts at 280.552), the grade's 281.584 then lifts it 1.03 m,
+   and the skip still gets 46 %.
+
+=== 3. THE RASTER ==================================================================================================================
+ - In this harness (and every node gate) it is OFF unless FLYDIY_GROUND_RASTER=1: island_node.js loads the cooked cells only then, and
+   20_world.js groundRasterFlag() reads process.env.FLYDIY_GROUND_RASTER === '1' in node. stepprof-5 ran it OFF, hence the grade's analytic apply + vnoise.
+ - In the GAME PAGE it is ON BY DEFAULT: index.html "window.FLYDIY_GROUND_RASTER = rq !== '0'" (rq from ?raster= or localStorage 'flydiy.raster';
+   "ON BY DEFAULT IN THE PAGE (2026-09-27 ...)"), and sim_link.js passes it to the worker (groundRaster: !!W.FLYDIY_GROUND_RASTER, fetch.raster).
+   The raster run here: overlay.raster = { on: true, tile 16, cap 48 MB, ~76 000 tiles, 769 cooked cells }.
+ - So stepprof-5's ms are the analytic path, NOT the game's. With the raster on (as the page runs, unless the user set raster=0):
+   C172 TAXI 15.53 ms vs 40.92 off; ROLL 15.85 vs 43.96; AIR 2.91 vs 2.88. Ground/air: 5.3x with the raster, near the 1060's 22-27 vs 5.4 (4-5x).
+   The ground pass still reads ~109-117 heights a substep either way; the raster makes each read cheaper, not fewer.
+
+=== 4. THE TWO CURE TRIES (container only, never committed) ========================================================================
+ (a) A TIGHT CEILING: in step(), H = min(GM over the box, the finished ground's max over the box + 0.10 m), the max sampled with terrainH on a 0.5 m grid
+     over the box and its edges (608 reads a frame for the 172, 473 for the Cub). NOT A PROVEN BOUND: between grid points the ground could rise more than
+     0.10 m (the micro-relief); the bit-identity below says it held on this flight. The proper bound would be the raster's lattice nodes in the box (bilinear:
+     the max is at a node) + the modifiers that aren't in the raster - not done here.
+ (b) A PER-NODE MEMO across the substeps of one frame: a node that moved < 1 mm horizontally since its last read in this frame reuses the height
+     (reset every frame). Not bit-identical by design.
+                        ms med / p95                                                          trajectory vs pristine (same raster setting)
+                        STAND           TAXI            ROLL            AIR                   cg at the end of TAXI         cg at the end of the run
+ C172 raster on
+   pristine             12.19 / 19.49   15.53 / 23.38   15.85 / 22.33    2.91 / 4.62
+   (a) tight             7.09 /  8.51    6.46 /  8.95    6.34 /  7.34    3.23 / 4.07          BIT-IDENTICAL (all 3 words)   BIT-IDENTICAL
+   (b) memo              6.96 /  8.51    9.03 / 12.23   14.66 / 15.93    2.92 / 3.81          0.73 um off                   1.1 um off
+ C172 raster off
+   pristine             16.00 / 18.08   40.92 / 48.57   43.96 / 48.29    2.88 / 3.77
+   (a) tight             8.00 /  9.33    9.13 / 13.17    9.14 / 10.18    3.32 / 4.26          BIT-IDENTICAL                 BIT-IDENTICAL
+   (b) memo              7.63 /  9.74   16.78 / 23.46   43.23 / 48.94    2.99 / 4.26          15.5 um off                   3.7 um off
+ CUB raster on
+   pristine              5.73 /  9.93    7.14 / 12.38    6.87 /  8.04    1.31 / 1.93
+   (a) tight             3.79 /  4.99    3.37 /  5.45    3.20 /  4.10    1.60 / 2.02          BIT-IDENTICAL                 BIT-IDENTICAL
+   (b) memo              3.32 /  4.59    4.80 /  6.71    6.69 /  7.81    1.26 / 1.44          70 um off                     92 um off
+ The tight ceiling's skip: C172 97.4 % (TAXI) / 97.5 % (ROLL), 3 nodes under it (the wheels), hbH 0.40 m over the ground under the cg;
+ Cub 92.7 % / 97.2 %. It costs ~0.3 ms a frame in the AIR (the 608 grid reads, where the old ceiling already skipped all): sampling only on a frame
+ where the old bound would not already skip everything would remove that.
+ The memo hits 99 % standing, 73 % (172) / 63 % (Cub) taxiing, 16 % / 15 % rolling (a node moves more than 1 mm a substep past ~8 m/s at 135 substeps).
+
+FILES: RESULT.txt; ana6.json (every table above, and each window's sampled ceiling parts with the modifiers hit); <plane>_<mode>_r<raster>_frames.csv
+(every frame: ms, coneLive, hbLive, hbH, sampled, skipped, hbH - ground under cg, nodes under hbH, memo hits/misses); scripts sp6.js, ana6.js.
+The doctored core is not committed. Its changes: a read-only hook after step()'s ceiling; 'tight' replaces the GM(...) call with the harness's tight
+function (min with GM); 'memo' adds three per-node arrays and a branch beside the ground pass's terrainH read.

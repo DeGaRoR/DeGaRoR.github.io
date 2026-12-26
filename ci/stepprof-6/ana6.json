@@ -1,0 +1,7943 @@
+{
+ "res": {
+  "C172_memo_r0": {
+   "label": "C172",
+   "mode": "memo",
+   "raster": false,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 117,
+   "substeps": 135,
+   "wallS": 136.335,
+   "taxiEnd": {
+    "cg": [
+     1041.7084112849739,
+     278.1811813049028,
+     -9048.81976794202
+    ],
+    "frame": 3825,
+    "cgHex": [
+     "5294c469d5469040",
+     "44335e1ee6627140",
+     "a4ea27ee68acc1c0"
+    ]
+   },
+   "endCg": [
+    -1597.616771761107,
+    515.2174404577878,
+    -10246.434380458864
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 7.63,
+     "msP95": 9.74,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 8499,
+     "skippedPerFrame": 7296,
+     "skipPct": 46.2,
+     "sampledPerSubstep": 63,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 63,
+      "min": 62,
+      "max": 63
+     },
+     "memo": {
+      "hit": 7569338,
+      "miss": 71591,
+      "hitPct": 99.1
+     }
+    },
+    "TAXI": {
+     "steps": 2924,
+     "msMed": 16.78,
+     "msP95": 23.46,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 14657,
+     "skippedPerFrame": 1138,
+     "skipPct": 7.2,
+     "sampledPerSubstep": 108.6,
+     "hbOverCgGround": {
+      "med": 2.53,
+      "min": 1.36,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 112,
+      "min": 62,
+      "max": 117
+     },
+     "memo": {
+      "hit": 31111753,
+      "miss": 11737964,
+      "hitPct": 72.6
+     }
+    },
+    "ROLL": {
+     "steps": 1004,
+     "msMed": 43.23,
+     "msP95": 48.94,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 15795,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 117,
+     "hbOverCgGround": {
+      "med": 7.44,
+      "min": 5.51,
+      "max": 11.25
+     },
+     "nodesUnderHb": {
+      "med": 117,
+      "min": 117,
+      "max": 117
+     },
+     "memo": {
+      "hit": 2576293,
+      "miss": 13281887,
+      "hitPct": 16.2
+     }
+    },
+    "AIR": {
+     "steps": 7861,
+     "msMed": 2.99,
+     "msP95": 4.26,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 15795,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 8.72,
+      "min": 0.12,
+      "max": 27.58
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "memo": {
+      "hit": 0,
+      "miss": 0,
+      "hitPct": 0
+     }
+    }
+   }
+  },
+  "C172_memo_r1": {
+   "label": "C172",
+   "mode": "memo",
+   "raster": true,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 117,
+   "substeps": 135,
+   "wallS": 79.286,
+   "taxiEnd": {
+    "cg": [
+     1041.7026239989716,
+     278.181615927811,
+     -9048.819883504832
+    ],
+    "frame": 3824,
+    "cgHex": [
+     "df63aa7ccf469040",
+     "18661ae6e7627140",
+     "e453f1f168acc1c0"
+    ]
+   },
+   "endCg": [
+    -1597.762019694425,
+    515.2272881907348,
+    -10246.404000162149
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 6.96,
+     "msP95": 8.51,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 8500,
+     "skippedPerFrame": 7295,
+     "skipPct": 46.2,
+     "sampledPerSubstep": 63,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 63,
+      "min": 62,
+      "max": 63
+     },
+     "memo": {
+      "hit": 7569573,
+      "miss": 71599,
+      "hitPct": 99.1
+     }
+    },
+    "TAXI": {
+     "steps": 2923,
+     "msMed": 9.03,
+     "msP95": 12.23,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 14705,
+     "skippedPerFrame": 1090,
+     "skipPct": 6.9,
+     "sampledPerSubstep": 108.9,
+     "hbOverCgGround": {
+      "med": 2.54,
+      "min": 1.36,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 112,
+      "min": 62,
+      "max": 117
+     },
+     "memo": {
+      "hit": 31183016,
+      "miss": 11792384,
+      "hitPct": 72.6
+     }
+    },
+    "ROLL": {
+     "steps": 1004,
+     "msMed": 14.66,
+     "msP95": 15.93,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 15795,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 117,
+     "hbOverCgGround": {
+      "med": 7.45,
+      "min": 5.51,
+      "max": 11.27
+     },
+     "nodesUnderHb": {
+      "med": 117,
+      "min": 117,
+      "max": 117
+     },
+     "memo": {
+      "hit": 2575330,
+      "miss": 13282850,
+      "hitPct": 16.2
+     }
+    },
+    "AIR": {
+     "steps": 7859,
+     "msMed": 2.92,
+     "msP95": 3.81,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 15795,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 8.72,
+      "min": 0.05,
+      "max": 27.67
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "memo": {
+      "hit": 0,
+      "miss": 0,
+      "hitPct": 0
+     }
+    }
+   }
+  },
+  "C172_pristine_r0": {
+   "label": "C172",
+   "mode": "pristine",
+   "raster": false,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 117,
+   "substeps": 135,
+   "wallS": 216.072,
+   "taxiEnd": {
+    "cg": [
+     1041.7083960913897,
+     278.18118065915377,
+     -9048.819764899028
+    ],
+    "frame": 3825,
+    "cgHex": [
+     "88f4c865d5469040",
+     "bbdbb01de6627140",
+     "de630eee68acc1c0"
+    ]
+   },
+   "endCg": [
+    -1597.616775273665,
+    515.2174414771807,
+    -10246.43437974458
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 16,
+     "msP95": 18.08,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 8499,
+     "skippedPerFrame": 7296,
+     "skipPct": 46.2,
+     "sampledPerSubstep": 63,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 63,
+      "min": 62,
+      "max": 63
+     },
+     "ceilingParts": [
+      {
+       "k": 0,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.501,
+       "finishedMin": 279.946,
+       "cgY": 281.388,
+       "over": 1.083,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.504 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 120,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.354,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.503 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 240,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 360,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 480,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 600,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 720,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 840,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      }
+     ]
+    },
+    "TAXI": {
+     "steps": 2924,
+     "msMed": 40.92,
+     "msP95": 48.57,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 14657,
+     "skippedPerFrame": 1138,
+     "skipPct": 7.2,
+     "sampledPerSubstep": 108.6,
+     "hbOverCgGround": {
+      "med": 2.53,
+      "min": 1.36,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 112,
+      "min": 62,
+      "max": 117
+     },
+     "ceilingParts": [
+      {
+       "k": 901,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 960,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.941,
+       "cgY": 281.353,
+       "over": 1.086,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1080,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.505,
+       "finishedMin": 279.947,
+       "cgY": 281.361,
+       "over": 1.078,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.509 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1200,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.514,
+       "finishedMin": 279.948,
+       "cgY": 281.365,
+       "over": 2.009,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.518 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1320,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.564,
+       "finishedMin": 279.95,
+       "cgY": 281.364,
+       "over": 1.959,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.513 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1440,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.63,
+       "finishedMin": 279.994,
+       "cgY": 281.469,
+       "over": 1.893,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.509 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1560,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.695,
+       "finishedMin": 280.095,
+       "cgY": 281.551,
+       "over": 1.828,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.51 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1680,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.704,
+       "finishedMin": 280.172,
+       "cgY": 281.598,
+       "over": 1.818,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.508 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1800,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.691,
+       "finishedMin": 280.196,
+       "cgY": 281.614,
+       "over": 1.832,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1920,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.76,
+       "finishedMin": 280.308,
+       "cgY": 281.699,
+       "over": 1.763,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.545 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2040,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.878,
+       "finishedMin": 280.316,
+       "cgY": 281.744,
+       "over": 1.645,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2160,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.719,
+       "finishedMin": 280.189,
+       "cgY": 281.551,
+       "over": 1.804,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2280,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.429,
+       "finishedMin": 279.942,
+       "cgY": 281.296,
+       "over": 2.094,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2400,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.22,
+       "finishedMin": 279.749,
+       "cgY": 281.07,
+       "over": 2.303,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2520,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.007,
+       "finishedMin": 279.53,
+       "cgY": 280.81,
+       "over": 2.516,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2640,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.732,
+       "finishedMin": 279.263,
+       "cgY": 280.54,
+       "over": 2.791,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2760,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.494,
+       "finishedMin": 279.006,
+       "cgY": 280.311,
+       "over": 3.029,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2880,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.259,
+       "finishedMin": 278.805,
+       "cgY": 280.08,
+       "over": 3.263,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3000,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.044,
+       "finishedMin": 278.569,
+       "cgY": 279.847,
+       "over": 3.479,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3120,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.83,
+       "finishedMin": 278.341,
+       "cgY": 279.622,
+       "over": 3.693,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3240,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.6,
+       "finishedMin": 278.107,
+       "cgY": 279.405,
+       "over": 3.923,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3360,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.352,
+       "finishedMin": 277.822,
+       "cgY": 279.117,
+       "over": 4.171,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3480,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.081,
+       "finishedMin": 277.58,
+       "cgY": 278.893,
+       "over": 4.442,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3600,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.825,
+       "finishedMin": 277.349,
+       "cgY": 278.644,
+       "over": 4.698,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3720,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.575,
+       "finishedMin": 277.112,
+       "cgY": 278.387,
+       "over": 4.948,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "ROLL": {
+     "steps": 1004,
+     "msMed": 43.96,
+     "msP95": 48.29,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 15795,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 117,
+     "hbOverCgGround": {
+      "med": 7.44,
+      "min": 5.51,
+      "max": 11.25
+     },
+     "nodesUnderHb": {
+      "med": 117,
+      "min": 117,
+      "max": 117
+     },
+     "ceilingParts": [
+      {
+       "k": 3995,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.342,
+       "finishedMin": 276.881,
+       "cgY": 278.145,
+       "over": 5.181,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4080,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.25,
+       "finishedMin": 276.756,
+       "cgY": 278.071,
+       "over": 5.273,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4200,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 276.835,
+       "finishedMin": 276.325,
+       "cgY": 277.668,
+       "over": 5.688,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4320,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 276.01,
+       "finishedMin": 275.486,
+       "cgY": 276.802,
+       "over": 6.513,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4440,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 274.872,
+       "finishedMin": 274.365,
+       "cgY": 275.697,
+       "over": 7.651,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4560,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 273.481,
+       "finishedMin": 272.983,
+       "cgY": 274.306,
+       "over": 9.042,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4680,
+       "ph": "ROLL",
+       "hbH": 280.866,
+       "GM": 280.866,
+       "finishedMax": 271.858,
+       "finishedMin": 271.364,
+       "cgY": 272.689,
+       "over": 9.008,
+       "modsOnly": 280.866,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 279.927 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4800,
+       "ph": "ROLL",
+       "hbH": 280.866,
+       "GM": 280.866,
+       "finishedMax": 270.466,
+       "finishedMin": 270.173,
+       "cgY": 271.425,
+       "over": 10.4,
+       "modsOnly": 280.866,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 279.927 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4920,
+       "ph": "ROLL",
+       "hbH": 276.707,
+       "GM": 276.707,
+       "finishedMax": 269.479,
+       "finishedMin": 269.33,
+       "cgY": 270.562,
+       "over": 7.228,
+       "modsOnly": 276.707,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 275.768 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "AIR": {
+     "steps": 7861,
+     "msMed": 2.88,
+     "msP95": 3.77,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 15795,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 8.72,
+      "min": 0.12,
+      "max": 27.58
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "ceilingParts": [
+      {
+       "k": 6153,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 302.195,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6240,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 306.227,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6360,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 311.705,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6480,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 316.446,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6600,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 320.298,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6720,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 323.858,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6840,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 328.246,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6960,
+       "ph": "CLIMB",
+       "hbH": 270.607,
+       "GM": 270.607,
+       "finishedMax": 264.173,
+       "finishedMin": 256.168,
+       "cgY": 331.271,
+       "over": 6.434,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7080,
+       "ph": "CLIMB",
+       "hbH": 288.381,
+       "GM": 288.381,
+       "finishedMax": 284.618,
+       "finishedMin": 273.234,
+       "cgY": 333.077,
+       "over": 3.763,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7200,
+       "ph": "CLIMB",
+       "hbH": 283.522,
+       "GM": 283.522,
+       "finishedMax": 268.557,
+       "finishedMin": 256.347,
+       "cgY": 337.335,
+       "over": 14.964,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7320,
+       "ph": "CLIMB",
+       "hbH": 246.217,
+       "GM": 246.217,
+       "finishedMax": 235.268,
+       "finishedMin": 221.641,
+       "cgY": 344.207,
+       "over": 10.949,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7440,
+       "ph": "CLIMB",
+       "hbH": 214.669,
+       "GM": 214.669,
+       "finishedMax": 201.609,
+       "finishedMin": 192.864,
+       "cgY": 352.008,
+       "over": 13.06,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7560,
+       "ph": "CLIMB",
+       "hbH": 181.084,
+       "GM": 181.084,
+       "finishedMax": 178.141,
+       "finishedMin": 171.548,
+       "cgY": 359.189,
+       "over": 2.943,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 7680,
+       "ph": "CLIMB",
+       "hbH": 140.752,
+       "GM": 140.752,
+       "finishedMax": 134.378,
+       "finishedMin": 127.772,
+       "cgY": 365.235,
+       "over": 6.374,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 7800,
+       "ph": "CLIMB",
+       "hbH": 103.503,
+       "GM": 103.503,
+       "finishedMax": 100.956,
+       "finishedMin": 97.604,
+       "cgY": 371.169,
+       "over": 2.547,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 7920,
+       "ph": "CLIMB",
+       "hbH": 75.843,
+       "GM": 75.843,
+       "finishedMax": 73.006,
+       "finishedMin": 66.426,
+       "cgY": 377.718,
+       "over": 2.837,
+       "modsOnly": 72.531,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 72.531 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8040,
+       "ph": "CLIMB",
+       "hbH": 57.869,
+       "GM": 57.869,
+       "finishedMax": 50.016,
+       "finishedMin": 39.671,
+       "cgY": 384.928,
+       "over": 7.853,
+       "modsOnly": 57.869,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 57.869 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8160,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.089,
+       "finishedMin": -5.196,
+       "cgY": 392.521,
+       "over": 5.089,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8280,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -6.102,
+       "finishedMin": -6.37,
+       "cgY": 400.196,
+       "over": 6.102,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8400,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -7.894,
+       "finishedMin": -8.174,
+       "cgY": 407.775,
+       "over": 7.894,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8520,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -9.058,
+       "finishedMin": -9.491,
+       "cgY": 415.21,
+       "over": 9.058,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8640,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -7.698,
+       "finishedMin": -8.106,
+       "cgY": 422.516,
+       "over": 7.698,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8760,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -6.109,
+       "finishedMin": -6.464,
+       "cgY": 429.72,
+       "over": 6.109,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8880,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.16,
+       "finishedMin": -5.312,
+       "cgY": 436.855,
+       "over": 5.16,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9000,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.067,
+       "finishedMin": -5.134,
+       "cgY": 443.955,
+       "over": 5.067,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9120,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.103,
+       "finishedMin": -5.182,
+       "cgY": 451.035,
+       "over": 5.103,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9240,
+       "ph": "CLIMB",
+       "hbH": 4.691,
+       "GM": 4.691,
+       "finishedMax": 4.29,
+       "finishedMin": -5.006,
+       "cgY": 458.1,
+       "over": 0.401,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9349,
+       "ph": "CROSSWIND",
+       "hbH": 0.822,
+       "GM": 0.822,
+       "finishedMax": -5.011,
+       "finishedMin": -5.047,
+       "cgY": 464.507,
+       "over": 5.834,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9360,
+       "ph": "CROSSWIND",
+       "hbH": 4.785,
+       "GM": 4.785,
+       "finishedMax": -5,
+       "finishedMin": -5.022,
+       "cgY": 465.152,
+       "over": 9.785,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9480,
+       "ph": "CROSSWIND",
+       "hbH": 18.241,
+       "GM": 18.241,
+       "finishedMax": 15.221,
+       "finishedMin": 13.796,
+       "cgY": 473.368,
+       "over": 3.02,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13",
+        "r3:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 9600,
+       "ph": "CROSSWIND",
+       "hbH": 27.287,
+       "GM": 27.287,
+       "finishedMax": 26.372,
+       "finishedMin": 23.863,
+       "cgY": 482.232,
+       "over": 0.915,
+       "modsOnly": 26.366,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 26.366 add 0.000 feather 13",
+        "r3:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 9720,
+       "ph": "CROSSWIND",
+       "hbH": 25.244,
+       "GM": 25.244,
+       "finishedMax": 22.071,
+       "finishedMin": 20.565,
+       "cgY": 490.475,
+       "over": 3.173,
+       "modsOnly": 25.244,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 25.244 add 0.000 feather 13",
+        "r3:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 9840,
+       "ph": "CROSSWIND",
+       "hbH": 20.708,
+       "GM": 20.708,
+       "finishedMax": 19.399,
+       "finishedMin": 17.436,
+       "cgY": 498.195,
+       "over": 1.309,
+       "modsOnly": 20.162,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 20.162 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9960,
+       "ph": "CROSSWIND",
+       "hbH": 19.104,
+       "GM": 19.104,
+       "finishedMax": 17.756,
+       "finishedMin": 17.301,
+       "cgY": 505.755,
+       "over": 1.348,
+       "modsOnly": 19.104,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 19.104 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10080,
+       "ph": "CROSSWIND",
+       "hbH": 20.297,
+       "GM": 20.297,
+       "finishedMax": 18.868,
+       "finishedMin": 17.633,
+       "cgY": 513.03,
+       "over": 1.429,
+       "modsOnly": 18.222,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 18.222 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10200,
+       "ph": "CROSSWIND",
+       "hbH": 19.325,
+       "GM": 19.325,
+       "finishedMax": 19.257,
+       "finishedMin": 18.239,
+       "cgY": 520.221,
+       "over": 0.068,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10320,
+       "ph": "CROSSWIND",
+       "hbH": 12.672,
+       "GM": 12.672,
+       "finishedMax": 8.913,
+       "finishedMin": 7.338,
+       "cgY": 527.43,
+       "over": 3.759,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10440,
+       "ph": "CROSSWIND",
+       "hbH": 7.401,
+       "GM": 7.401,
+       "finishedMax": 7.165,
+       "finishedMin": 6.803,
+       "cgY": 534.517,
+       "over": 0.236,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10560,
+       "ph": "CROSSWIND",
+       "hbH": 9.569,
+       "GM": 9.569,
+       "finishedMax": 7.772,
+       "finishedMin": 5.309,
+       "cgY": 541.863,
+       "over": 1.797,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10680,
+       "ph": "CROSSWIND",
+       "hbH": 7.289,
+       "GM": 7.289,
+       "finishedMax": 6.214,
+       "finishedMin": 5.231,
+       "cgY": 549.366,
+       "over": 1.075,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10800,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.038,
+       "finishedMin": -5.104,
+       "cgY": 556.582,
+       "over": 5.038,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10920,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.819,
+       "finishedMin": -6.007,
+       "cgY": 562.674,
+       "over": 5.819,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11040,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -7.355,
+       "finishedMin": -7.631,
+       "cgY": 566.719,
+       "over": 7.355,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11160,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -9.304,
+       "finishedMin": -9.604,
+       "cgY": 569.264,
+       "over": 9.304,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11280,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -11.316,
+       "finishedMin": -11.593,
+       "cgY": 571.078,
+       "over": 11.316,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11400,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -12.971,
+       "finishedMin": -13.212,
+       "cgY": 572.204,
+       "over": 12.971,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11520,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -13.915,
+       "finishedMin": -13.977,
+       "cgY": 572.73,
+       "over": 13.915,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11640,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 572.973,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11760,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.119,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11880,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.064,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11888,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.055,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12000,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.935,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12120,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 575.445,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12240,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 575.307,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12360,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 574.705,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12480,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 574.204,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12600,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 572.341,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12720,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 568.706,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12840,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 564.441,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12960,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 560.163,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13080,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 555.537,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13200,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 550.537,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13320,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 545.347,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13440,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 540.123,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13560,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 534.902,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13680,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -13.781,
+       "finishedMin": -13.879,
+       "cgY": 529.684,
+       "over": 13.781,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13800,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -12.749,
+       "finishedMin": -13.005,
+       "cgY": 524.47,
+       "over": 12.749,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13920,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -11.178,
+       "finishedMin": -11.517,
+       "cgY": 519.257,
+       "over": 11.178,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "C172_pristine_r1": {
+   "label": "C172",
+   "mode": "pristine",
+   "raster": true,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 117,
+   "substeps": 135,
+   "wallS": 112.738,
+   "taxiEnd": {
+    "cg": [
+     1041.702624719514,
+     278.18161595827894,
+     -9048.819883637878
+    ],
+    "frame": 3824,
+    "cgHex": [
+     "b2beda7ccf469040",
+     "d69322e6e7627140",
+     "9b71f2f168acc1c0"
+    ]
+   },
+   "endCg": [
+    -1597.7620197005429,
+    515.2272892951542,
+    -10246.404000167602
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 12.19,
+     "msP95": 19.49,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 8500,
+     "skippedPerFrame": 7295,
+     "skipPct": 46.2,
+     "sampledPerSubstep": 63,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 63,
+      "min": 62,
+      "max": 63
+     },
+     "ceilingParts": [
+      {
+       "k": 0,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.501,
+       "finishedMin": 279.946,
+       "cgY": 281.388,
+       "over": 1.083,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.554 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 120,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.354,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 240,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 360,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 480,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.499,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 600,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 720,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 840,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      }
+     ]
+    },
+    "TAXI": {
+     "steps": 2923,
+     "msMed": 15.53,
+     "msP95": 23.38,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 14705,
+     "skippedPerFrame": 1090,
+     "skipPct": 6.9,
+     "sampledPerSubstep": 108.9,
+     "hbOverCgGround": {
+      "med": 2.54,
+      "min": 1.36,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 112,
+      "min": 62,
+      "max": 117
+     },
+     "ceilingParts": [
+      {
+       "k": 901,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.942,
+       "cgY": 281.353,
+       "over": 1.085,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.552 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 960,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.498,
+       "finishedMin": 279.941,
+       "cgY": 281.353,
+       "over": 1.086,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.551 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1080,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.505,
+       "finishedMin": 279.947,
+       "cgY": 281.361,
+       "over": 1.078,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.559 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1200,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.514,
+       "finishedMin": 279.948,
+       "cgY": 281.365,
+       "over": 2.009,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.568 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1320,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.563,
+       "finishedMin": 279.95,
+       "cgY": 281.364,
+       "over": 1.96,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.562 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1440,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.63,
+       "finishedMin": 279.995,
+       "cgY": 281.469,
+       "over": 1.893,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.559 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1560,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.695,
+       "finishedMin": 280.095,
+       "cgY": 281.551,
+       "over": 1.828,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.56 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1680,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.704,
+       "finishedMin": 280.172,
+       "cgY": 281.598,
+       "over": 1.819,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.558 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1800,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.691,
+       "finishedMin": 280.2,
+       "cgY": 281.616,
+       "over": 1.832,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1920,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.763,
+       "finishedMin": 280.309,
+       "cgY": 281.7,
+       "over": 1.76,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.598 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2040,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.878,
+       "finishedMin": 280.315,
+       "cgY": 281.745,
+       "over": 1.645,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2160,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.716,
+       "finishedMin": 280.184,
+       "cgY": 281.541,
+       "over": 1.807,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2280,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.422,
+       "finishedMin": 279.935,
+       "cgY": 281.289,
+       "over": 2.101,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2400,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.212,
+       "finishedMin": 279.744,
+       "cgY": 281.061,
+       "over": 2.311,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2520,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.999,
+       "finishedMin": 279.522,
+       "cgY": 280.802,
+       "over": 2.524,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2640,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.722,
+       "finishedMin": 279.255,
+       "cgY": 280.534,
+       "over": 2.801,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2760,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.486,
+       "finishedMin": 279.008,
+       "cgY": 280.295,
+       "over": 3.037,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2880,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.246,
+       "finishedMin": 278.805,
+       "cgY": 280.079,
+       "over": 3.276,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3000,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.036,
+       "finishedMin": 278.561,
+       "cgY": 279.833,
+       "over": 3.487,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3120,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.821,
+       "finishedMin": 278.332,
+       "cgY": 279.618,
+       "over": 3.701,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3240,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.586,
+       "finishedMin": 278.09,
+       "cgY": 279.395,
+       "over": 3.937,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3360,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.335,
+       "finishedMin": 277.814,
+       "cgY": 279.108,
+       "over": 4.187,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3480,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.073,
+       "finishedMin": 277.575,
+       "cgY": 278.889,
+       "over": 4.45,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3600,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.822,
+       "finishedMin": 277.345,
+       "cgY": 278.641,
+       "over": 4.701,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3720,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.567,
+       "finishedMin": 277.109,
+       "cgY": 278.383,
+       "over": 4.956,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "ROLL": {
+     "steps": 1004,
+     "msMed": 15.85,
+     "msP95": 22.33,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 15795,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 117,
+     "hbOverCgGround": {
+      "med": 7.45,
+      "min": 5.51,
+      "max": 11.27
+     },
+     "nodesUnderHb": {
+      "med": 117,
+      "min": 117,
+      "max": 117
+     },
+     "ceilingParts": [
+      {
+       "k": 3994,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.334,
+       "finishedMin": 276.881,
+       "cgY": 278.145,
+       "over": 5.189,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4080,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.247,
+       "finishedMin": 276.757,
+       "cgY": 278.07,
+       "over": 5.276,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4200,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 276.823,
+       "finishedMin": 276.32,
+       "cgY": 277.665,
+       "over": 5.7,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4320,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 275.998,
+       "finishedMin": 275.478,
+       "cgY": 276.792,
+       "over": 6.524,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4440,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 274.861,
+       "finishedMin": 274.354,
+       "cgY": 275.686,
+       "over": 7.662,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4560,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 273.458,
+       "finishedMin": 272.968,
+       "cgY": 274.291,
+       "over": 9.065,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4680,
+       "ph": "ROLL",
+       "hbH": 280.866,
+       "GM": 280.866,
+       "finishedMax": 271.837,
+       "finishedMin": 271.349,
+       "cgY": 272.671,
+       "over": 9.029,
+       "modsOnly": 280.866,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 279.927 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4800,
+       "ph": "ROLL",
+       "hbH": 280.866,
+       "GM": 280.866,
+       "finishedMax": 270.457,
+       "finishedMin": 270.164,
+       "cgY": 271.418,
+       "over": 10.409,
+       "modsOnly": 280.866,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 279.927 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4920,
+       "ph": "ROLL",
+       "hbH": 276.707,
+       "GM": 276.707,
+       "finishedMax": 269.47,
+       "finishedMin": 269.326,
+       "cgY": 270.559,
+       "over": 7.236,
+       "modsOnly": 276.707,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 275.768 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "AIR": {
+     "steps": 7859,
+     "msMed": 2.91,
+     "msP95": 4.62,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 15795,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 8.72,
+      "min": 0.05,
+      "max": 27.67
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "ceilingParts": [
+      {
+       "k": 6152,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 302.218,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6240,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 306.299,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6360,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 311.783,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6480,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 316.528,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6600,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 320.38,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6720,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 323.937,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6840,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 328.32,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 6960,
+       "ph": "CLIMB",
+       "hbH": 270.607,
+       "GM": 270.607,
+       "finishedMax": 264.663,
+       "finishedMin": 256.662,
+       "cgY": 331.277,
+       "over": 5.945,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7080,
+       "ph": "CLIMB",
+       "hbH": 288.381,
+       "GM": 288.381,
+       "finishedMax": 284.543,
+       "finishedMin": 273.039,
+       "cgY": 333.095,
+       "over": 3.838,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7200,
+       "ph": "CLIMB",
+       "hbH": 283.522,
+       "GM": 283.522,
+       "finishedMax": 268.367,
+       "finishedMin": 256.076,
+       "cgY": 337.401,
+       "over": 15.154,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7320,
+       "ph": "CLIMB",
+       "hbH": 246.217,
+       "GM": 246.217,
+       "finishedMax": 234.817,
+       "finishedMin": 221.192,
+       "cgY": 344.304,
+       "over": 11.401,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7440,
+       "ph": "CLIMB",
+       "hbH": 214.669,
+       "GM": 214.669,
+       "finishedMax": 201.431,
+       "finishedMin": 192.75,
+       "cgY": 352.106,
+       "over": 13.238,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7560,
+       "ph": "CLIMB",
+       "hbH": 181.084,
+       "GM": 181.084,
+       "finishedMax": 177.697,
+       "finishedMin": 171.067,
+       "cgY": 359.267,
+       "over": 3.387,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 7680,
+       "ph": "CLIMB",
+       "hbH": 137.668,
+       "GM": 137.668,
+       "finishedMax": 133.85,
+       "finishedMin": 127.289,
+       "cgY": 365.302,
+       "over": 3.818,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 7800,
+       "ph": "CLIMB",
+       "hbH": 103.503,
+       "GM": 103.503,
+       "finishedMax": 100.685,
+       "finishedMin": 97.347,
+       "cgY": 371.244,
+       "over": 2.818,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 7920,
+       "ph": "CLIMB",
+       "hbH": 75.843,
+       "GM": 75.843,
+       "finishedMax": 72.582,
+       "finishedMin": 66.226,
+       "cgY": 377.805,
+       "over": 3.26,
+       "modsOnly": 72.531,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 72.531 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8040,
+       "ph": "CLIMB",
+       "hbH": 57.869,
+       "GM": 57.869,
+       "finishedMax": 49.48,
+       "finishedMin": 38.933,
+       "cgY": 385.025,
+       "over": 8.389,
+       "modsOnly": 57.869,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 57.869 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8160,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.094,
+       "finishedMin": -5.202,
+       "cgY": 392.623,
+       "over": 5.094,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8280,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -6.122,
+       "finishedMin": -6.388,
+       "cgY": 400.298,
+       "over": 6.122,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8400,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -7.921,
+       "finishedMin": -8.192,
+       "cgY": 407.876,
+       "over": 7.921,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8520,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -9.045,
+       "finishedMin": -9.478,
+       "cgY": 415.308,
+       "over": 9.045,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8640,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -7.686,
+       "finishedMin": -8.094,
+       "cgY": 422.613,
+       "over": 7.686,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8760,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -6.095,
+       "finishedMin": -6.448,
+       "cgY": 429.815,
+       "over": 6.095,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 8880,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.154,
+       "finishedMin": -5.303,
+       "cgY": 436.949,
+       "over": 5.155,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9000,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.07,
+       "finishedMin": -5.139,
+       "cgY": 444.048,
+       "over": 5.07,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9120,
+       "ph": "CLIMB",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.098,
+       "finishedMin": -5.179,
+       "cgY": 451.128,
+       "over": 5.098,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9240,
+       "ph": "CLIMB",
+       "hbH": 4.691,
+       "GM": 4.691,
+       "finishedMax": 4.306,
+       "finishedMin": -5.006,
+       "cgY": 458.193,
+       "over": 0.385,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9347,
+       "ph": "CROSSWIND",
+       "hbH": 0.822,
+       "GM": 0.822,
+       "finishedMax": -5.013,
+       "finishedMin": -5.048,
+       "cgY": 464.483,
+       "over": 5.835,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9360,
+       "ph": "CROSSWIND",
+       "hbH": 4.785,
+       "GM": 4.785,
+       "finishedMax": -5,
+       "finishedMin": -5.019,
+       "cgY": 465.245,
+       "over": 9.785,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9480,
+       "ph": "CROSSWIND",
+       "hbH": 21.101,
+       "GM": 21.101,
+       "finishedMax": 15.089,
+       "finishedMin": 13.799,
+       "cgY": 473.491,
+       "over": 6.012,
+       "modsOnly": 21.101,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 21.1 add 0.000 feather 13",
+        "r3:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 9600,
+       "ph": "CROSSWIND",
+       "hbH": 27.287,
+       "GM": 27.287,
+       "finishedMax": 26.425,
+       "finishedMin": 24.009,
+       "cgY": 482.353,
+       "over": 0.862,
+       "modsOnly": 26.366,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 26.366 add 0.000 feather 13",
+        "r3:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 9720,
+       "ph": "CROSSWIND",
+       "hbH": 25.244,
+       "GM": 25.244,
+       "finishedMax": 22.026,
+       "finishedMin": 20.457,
+       "cgY": 490.581,
+       "over": 3.218,
+       "modsOnly": 25.244,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 25.244 add 0.000 feather 13",
+        "r3:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 9840,
+       "ph": "CROSSWIND",
+       "hbH": 20.708,
+       "GM": 20.708,
+       "finishedMax": 19.323,
+       "finishedMin": 17.422,
+       "cgY": 498.297,
+       "over": 1.385,
+       "modsOnly": 20.162,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 20.162 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9960,
+       "ph": "CROSSWIND",
+       "hbH": 19.104,
+       "GM": 19.104,
+       "finishedMax": 17.707,
+       "finishedMin": 17.27,
+       "cgY": 505.854,
+       "over": 1.398,
+       "modsOnly": 19.104,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 19.104 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10080,
+       "ph": "CROSSWIND",
+       "hbH": 20.297,
+       "GM": 20.297,
+       "finishedMax": 18.911,
+       "finishedMin": 17.669,
+       "cgY": 513.126,
+       "over": 1.386,
+       "modsOnly": 18.222,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 18.222 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10200,
+       "ph": "CROSSWIND",
+       "hbH": 19.325,
+       "GM": 19.325,
+       "finishedMax": 19.271,
+       "finishedMin": 18.32,
+       "cgY": 520.316,
+       "over": 0.054,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10320,
+       "ph": "CROSSWIND",
+       "hbH": 10.317,
+       "GM": 10.317,
+       "finishedMax": 8.718,
+       "finishedMin": 7.28,
+       "cgY": 527.525,
+       "over": 1.598,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10440,
+       "ph": "CROSSWIND",
+       "hbH": 7.401,
+       "GM": 7.401,
+       "finishedMax": 7.154,
+       "finishedMin": 6.77,
+       "cgY": 534.61,
+       "over": 0.247,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10560,
+       "ph": "CROSSWIND",
+       "hbH": 9.569,
+       "GM": 9.569,
+       "finishedMax": 8.092,
+       "finishedMin": 5.31,
+       "cgY": 541.964,
+       "over": 1.477,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10680,
+       "ph": "CROSSWIND",
+       "hbH": 7.289,
+       "GM": 7.289,
+       "finishedMax": 6.192,
+       "finishedMin": 5.185,
+       "cgY": 549.465,
+       "over": 1.097,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10800,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.044,
+       "finishedMin": -5.111,
+       "cgY": 556.674,
+       "over": 5.044,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10920,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -5.837,
+       "finishedMin": -6.033,
+       "cgY": 562.74,
+       "over": 5.837,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11040,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -7.394,
+       "finishedMin": -7.662,
+       "cgY": 566.758,
+       "over": 7.394,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11160,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -9.339,
+       "finishedMin": -9.645,
+       "cgY": 569.292,
+       "over": 9.339,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11280,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -11.353,
+       "finishedMin": -11.621,
+       "cgY": 571.097,
+       "over": 11.353,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11400,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -12.996,
+       "finishedMin": -13.23,
+       "cgY": 572.214,
+       "over": 12.996,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11520,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -13.923,
+       "finishedMin": -13.981,
+       "cgY": 572.734,
+       "over": 13.923,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11640,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 572.975,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11760,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.119,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11880,
+       "ph": "CROSSWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.061,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11886,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.054,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12000,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 573.969,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12120,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 575.454,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12240,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 575.297,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12360,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 574.697,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12480,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 574.184,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12600,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 572.272,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12720,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 568.607,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12840,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 564.34,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 12960,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 560.058,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13080,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 555.425,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13200,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 550.419,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13320,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 545.228,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13440,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 540.003,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13560,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -14,
+       "finishedMin": -14,
+       "cgY": 534.782,
+       "over": 14,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13680,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -13.764,
+       "finishedMin": -13.867,
+       "cgY": 529.564,
+       "over": 13.764,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13800,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -12.719,
+       "finishedMin": -12.972,
+       "cgY": 524.35,
+       "over": 12.719,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 13920,
+       "ph": "DOWNWIND",
+       "hbH": 0,
+       "GM": 0,
+       "finishedMax": -11.146,
+       "finishedMin": -11.482,
+       "cgY": 519.137,
+       "over": 11.146,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "C172_tight_r0": {
+   "label": "C172",
+   "mode": "tight",
+   "raster": false,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 117,
+   "substeps": 135,
+   "wallS": 78.784,
+   "taxiEnd": {
+    "cg": [
+     1041.7083960913897,
+     278.18118065915377,
+     -9048.819764899028
+    ],
+    "frame": 3825,
+    "cgHex": [
+     "88f4c865d5469040",
+     "bbdbb01de6627140",
+     "de630eee68acc1c0"
+    ]
+   },
+   "endCg": [
+    -1597.616775273665,
+    515.2174414771807,
+    -10246.43437974458
+   ],
+   "tight": {
+    "margin": 0.1,
+    "grid": 0.5,
+    "calls": 14014,
+    "lowered": 13962,
+    "samplesPerCall": 607.5
+   },
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 8,
+     "msP95": 9.33,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 405,
+     "skippedPerFrame": 15390,
+     "skipPct": 97.4,
+     "sampledPerSubstep": 3,
+     "hbOverCgGround": {
+      "med": 0.39,
+      "min": 0.38,
+      "max": 0.39
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 3,
+      "max": 3
+     }
+    },
+    "TAXI": {
+     "steps": 2924,
+     "msMed": 9.13,
+     "msP95": 13.17,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 405,
+     "skippedPerFrame": 15390,
+     "skipPct": 97.4,
+     "sampledPerSubstep": 3,
+     "hbOverCgGround": {
+      "med": 0.4,
+      "min": 0.26,
+      "max": 0.5
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 3,
+      "max": 3
+     }
+    },
+    "ROLL": {
+     "steps": 1004,
+     "msMed": 9.14,
+     "msP95": 10.18,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 403,
+     "skippedPerFrame": 15392,
+     "skipPct": 97.5,
+     "sampledPerSubstep": 3,
+     "hbOverCgGround": {
+      "med": 0.42,
+      "min": 0.13,
+      "max": 0.54
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 2,
+      "max": 6
+     }
+    },
+    "AIR": {
+     "steps": 7861,
+     "msMed": 3.32,
+     "msP95": 4.26,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 15795,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 0.2,
+      "min": 0.1,
+      "max": 16.01
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     }
+    }
+   }
+  },
+  "C172_tight_r1": {
+   "label": "C172",
+   "mode": "tight",
+   "raster": true,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 117,
+   "substeps": 135,
+   "wallS": 65.849,
+   "taxiEnd": {
+    "cg": [
+     1041.702624719514,
+     278.18161595827894,
+     -9048.819883637878
+    ],
+    "frame": 3824,
+    "cgHex": [
+     "b2beda7ccf469040",
+     "d69322e6e7627140",
+     "9b71f2f168acc1c0"
+    ]
+   },
+   "endCg": [
+    -1597.7620197005429,
+    515.2272892951542,
+    -10246.404000167602
+   ],
+   "tight": {
+    "margin": 0.1,
+    "grid": 0.5,
+    "calls": 14011,
+    "lowered": 13964,
+    "samplesPerCall": 607.5
+   },
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 7.09,
+     "msP95": 8.51,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 405,
+     "skippedPerFrame": 15390,
+     "skipPct": 97.4,
+     "sampledPerSubstep": 3,
+     "hbOverCgGround": {
+      "med": 0.39,
+      "min": 0.38,
+      "max": 0.39
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 3,
+      "max": 3
+     }
+    },
+    "TAXI": {
+     "steps": 2923,
+     "msMed": 6.46,
+     "msP95": 8.95,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 405,
+     "skippedPerFrame": 15390,
+     "skipPct": 97.4,
+     "sampledPerSubstep": 3,
+     "hbOverCgGround": {
+      "med": 0.4,
+      "min": 0.27,
+      "max": 0.5
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 3,
+      "max": 3
+     }
+    },
+    "ROLL": {
+     "steps": 1004,
+     "msMed": 6.34,
+     "msP95": 7.34,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 403,
+     "skippedPerFrame": 15392,
+     "skipPct": 97.5,
+     "sampledPerSubstep": 3,
+     "hbOverCgGround": {
+      "med": 0.41,
+      "min": 0.12,
+      "max": 0.54
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 2,
+      "max": 6
+     }
+    },
+    "AIR": {
+     "steps": 7859,
+     "msMed": 3.23,
+     "msP95": 4.07,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 15795,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 0.2,
+      "min": 0.05,
+      "max": 15.81
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     }
+    }
+   }
+  },
+  "CUB_memo_r1": {
+   "label": "CUB",
+   "mode": "memo",
+   "raster": true,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 97,
+   "substeps": 75,
+   "wallS": 36.578,
+   "taxiEnd": {
+    "cg": [
+     1041.7113293272578,
+     278.165144151785,
+     -9048.804647649655
+    ],
+    "frame": 4752,
+    "cgHex": [
+     "0815b766d8469040",
+     "adb0316ea4627140",
+     "09b6b1fe66acc1c0"
+    ]
+   },
+   "endCg": [
+    -1140.985904438793,
+    513.9099768287864,
+    -9211.536507594143
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 3.32,
+     "msP95": 4.59,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 4885,
+     "skippedPerFrame": 2390,
+     "skipPct": 32.9,
+     "sampledPerSubstep": 65.1,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 65,
+      "min": 63,
+      "max": 67
+     },
+     "memo": {
+      "hit": 4324705,
+      "miss": 66957,
+      "hitPct": 98.5
+     }
+    },
+    "TAXI": {
+     "steps": 3851,
+     "msMed": 4.8,
+     "msP95": 6.71,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 7119,
+     "skippedPerFrame": 156,
+     "skipPct": 2.2,
+     "sampledPerSubstep": 94.9,
+     "hbOverCgGround": {
+      "med": 2.24,
+      "min": 1.37,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 97,
+      "min": 65,
+      "max": 97
+     },
+     "memo": {
+      "hit": 17166186,
+      "miss": 10245078,
+      "hitPct": 62.6
+     }
+    },
+    "ROLL": {
+     "steps": 549,
+     "msMed": 6.69,
+     "msP95": 7.81,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 7275,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 97,
+     "hbOverCgGround": {
+      "med": 6.58,
+      "min": 5.5,
+      "max": 9.31
+     },
+     "nodesUnderHb": {
+      "med": 97,
+      "min": 97,
+      "max": 97
+     },
+     "memo": {
+      "hit": 578859,
+      "miss": 3415116,
+      "hitPct": 14.5
+     }
+    },
+    "AIR": {
+     "steps": 5586,
+     "msMed": 1.26,
+     "msP95": 1.44,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 7275,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 4.27,
+      "min": 0.77,
+      "max": 24.58
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "memo": {
+      "hit": 0,
+      "miss": 0,
+      "hitPct": 0
+     }
+    }
+   }
+  },
+  "CUB_pristine_r0": {
+   "label": "CUB",
+   "mode": "pristine",
+   "raster": false,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 97,
+   "substeps": 75,
+   "wallS": 112.881,
+   "taxiEnd": {
+    "cg": [
+     1041.7070911393005,
+     278.1647912423725,
+     -9048.803947056294
+    ],
+    "frame": 4761,
+    "cgHex": [
+     "591ab30fd4469040",
+     "834a24fca2627140",
+     "40b5bce766acc1c0"
+    ]
+   },
+   "endCg": [
+    -1140.9100900597812,
+    513.892562133996,
+    -9211.539390372925
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 8.4,
+     "msP95": 9.54,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 4885,
+     "skippedPerFrame": 2390,
+     "skipPct": 32.9,
+     "sampledPerSubstep": 65.1,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 65,
+      "min": 63,
+      "max": 67
+     },
+     "ceilingParts": [
+      {
+       "k": 0,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.489,
+       "finishedMin": 279.953,
+       "cgY": 281.419,
+       "over": 1.095,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.493 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 120,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.949,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 240,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.949,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 360,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.097,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.49 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 480,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 600,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 720,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 840,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      }
+     ]
+    },
+    "TAXI": {
+     "steps": 3860,
+     "msMed": 19.9,
+     "msP95": 23.07,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 7106,
+     "skippedPerFrame": 169,
+     "skipPct": 2.3,
+     "sampledPerSubstep": 94.8,
+     "hbOverCgGround": {
+      "med": 2.23,
+      "min": 1.37,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 97,
+      "min": 65,
+      "max": 97
+     },
+     "ceilingParts": [
+      {
+       "k": 901,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.489 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 960,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.947,
+       "cgY": 281.345,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.49 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1080,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.49,
+       "finishedMin": 279.947,
+       "cgY": 281.347,
+       "over": 1.094,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.494 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1200,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.495,
+       "finishedMin": 279.949,
+       "cgY": 281.349,
+       "over": 2.027,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.5 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1320,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.562,
+       "finishedMin": 279.958,
+       "cgY": 281.358,
+       "over": 1.961,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.497 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1440,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.67,
+       "finishedMin": 279.999,
+       "cgY": 281.464,
+       "over": 1.853,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.493 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1560,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.671,
+       "finishedMin": 280.111,
+       "cgY": 281.53,
+       "over": 1.852,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.494 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1680,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.692,
+       "finishedMin": 280.177,
+       "cgY": 281.583,
+       "over": 1.83,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.494 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1800,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.693,
+       "finishedMin": 280.163,
+       "cgY": 281.582,
+       "over": 1.83,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.488 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1920,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.67,
+       "finishedMin": 280.231,
+       "cgY": 281.59,
+       "over": 1.853,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2040,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.609,
+       "finishedMin": 280.215,
+       "cgY": 281.597,
+       "over": 1.914,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.392 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2160,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.657,
+       "finishedMin": 280.238,
+       "cgY": 281.616,
+       "over": 1.866,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2280,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.737,
+       "finishedMin": 280.228,
+       "cgY": 281.635,
+       "over": 1.785,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2400,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.76,
+       "finishedMin": 280.256,
+       "cgY": 281.651,
+       "over": 1.763,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2520,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.774,
+       "finishedMin": 280.34,
+       "cgY": 281.649,
+       "over": 1.749,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.561 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2640,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.771,
+       "finishedMin": 280.364,
+       "cgY": 281.635,
+       "over": 1.751,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.556 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2760,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.721,
+       "finishedMin": 280.282,
+       "cgY": 281.617,
+       "over": 1.802,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.509 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2880,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.701,
+       "finishedMin": 280.243,
+       "cgY": 281.593,
+       "over": 1.822,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3000,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.595,
+       "finishedMin": 280.145,
+       "cgY": 281.475,
+       "over": 1.928,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3120,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.526,
+       "finishedMin": 280.098,
+       "cgY": 281.377,
+       "over": 1.997,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3240,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.507,
+       "finishedMin": 280.051,
+       "cgY": 281.361,
+       "over": 2.016,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3360,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.439,
+       "finishedMin": 279.985,
+       "cgY": 281.282,
+       "over": 2.084,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3480,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.204,
+       "finishedMin": 279.766,
+       "cgY": 281.026,
+       "over": 2.319,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3600,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.884,
+       "finishedMin": 279.402,
+       "cgY": 280.706,
+       "over": 2.638,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3720,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.566,
+       "finishedMin": 279.121,
+       "cgY": 280.399,
+       "over": 2.957,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3840,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.291,
+       "finishedMin": 278.885,
+       "cgY": 280.133,
+       "over": 3.231,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3960,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.043,
+       "finishedMin": 278.566,
+       "cgY": 279.877,
+       "over": 3.48,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4080,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.799,
+       "finishedMin": 278.339,
+       "cgY": 279.603,
+       "over": 3.724,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4200,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.545,
+       "finishedMin": 278.045,
+       "cgY": 279.356,
+       "over": 3.978,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4320,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.286,
+       "finishedMin": 277.787,
+       "cgY": 279.062,
+       "over": 4.237,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4440,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.003,
+       "finishedMin": 277.545,
+       "cgY": 278.839,
+       "over": 4.52,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4560,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.758,
+       "finishedMin": 277.307,
+       "cgY": 278.582,
+       "over": 4.765,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4680,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.506,
+       "finishedMin": 277.073,
+       "cgY": 278.317,
+       "over": 5.016,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "ROLL": {
+     "steps": 549,
+     "msMed": 21.01,
+     "msP95": 22.86,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 7275,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 97,
+     "hbOverCgGround": {
+      "med": 6.58,
+      "min": 5.5,
+      "max": 9.31
+     },
+     "nodesUnderHb": {
+      "med": 97,
+      "min": 97,
+      "max": 97
+     },
+     "ceilingParts": [
+      {
+       "k": 4914,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.33,
+       "finishedMin": 276.907,
+       "cgY": 278.145,
+       "over": 5.193,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4920,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.33,
+       "finishedMin": 276.906,
+       "cgY": 278.149,
+       "over": 5.193,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5040,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.095,
+       "finishedMin": 276.661,
+       "cgY": 277.97,
+       "over": 5.428,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5160,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 276.503,
+       "finishedMin": 276.029,
+       "cgY": 277.353,
+       "over": 6.02,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5280,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 275.453,
+       "finishedMin": 274.984,
+       "cgY": 276.309,
+       "over": 7.07,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5400,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 274.248,
+       "finishedMin": 273.756,
+       "cgY": 275.157,
+       "over": 8.275,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "AIR": {
+     "steps": 5585,
+     "msMed": 1.31,
+     "msP95": 1.6,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 7275,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 4.27,
+      "min": 0.77,
+      "max": 24.54
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "ceilingParts": [
+      {
+       "k": 6112,
+       "ph": "CLIMB",
+       "hbH": 273.002,
+       "GM": 273.002,
+       "finishedMax": 269.426,
+       "finishedMin": 269.312,
+       "cgY": 290.177,
+       "over": 3.575,
+       "modsOnly": 273.002,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 272.063 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6120,
+       "ph": "CLIMB",
+       "hbH": 273.002,
+       "GM": 273.002,
+       "finishedMax": 269.425,
+       "finishedMin": 269.31,
+       "cgY": 290.434,
+       "over": 3.577,
+       "modsOnly": 273.002,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 272.063 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6240,
+       "ph": "CLIMB",
+       "hbH": 273.002,
+       "GM": 273.002,
+       "finishedMax": 269.406,
+       "finishedMin": 269.308,
+       "cgY": 295.113,
+       "over": 3.595,
+       "modsOnly": 273.002,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 272.063 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6360,
+       "ph": "CLIMB",
+       "hbH": 270.434,
+       "GM": 270.434,
+       "finishedMax": 269.42,
+       "finishedMin": 269.291,
+       "cgY": 300.51,
+       "over": 1.014,
+       "modsOnly": 270.434,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.495 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6480,
+       "ph": "CLIMB",
+       "hbH": 271.864,
+       "GM": 271.864,
+       "finishedMax": 269.559,
+       "finishedMin": 269.449,
+       "cgY": 305.628,
+       "over": 2.305,
+       "modsOnly": 270.434,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.495 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6600,
+       "ph": "CLIMB",
+       "hbH": 270.93,
+       "GM": 270.93,
+       "finishedMax": 269.549,
+       "finishedMin": 269.467,
+       "cgY": 310.291,
+       "over": 1.381,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6720,
+       "ph": "CLIMB",
+       "hbH": 270.433,
+       "GM": 270.433,
+       "finishedMax": 269.655,
+       "finishedMin": 269.57,
+       "cgY": 312.885,
+       "over": 0.778,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6840,
+       "ph": "CLIMB",
+       "hbH": 270.433,
+       "GM": 270.433,
+       "finishedMax": 269.683,
+       "finishedMin": 269.558,
+       "cgY": 314.049,
+       "over": 0.75,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6960,
+       "ph": "CLIMB",
+       "hbH": 270.892,
+       "GM": 270.892,
+       "finishedMax": 269.674,
+       "finishedMin": 269.584,
+       "cgY": 317.69,
+       "over": 1.218,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 7080,
+       "ph": "CLIMB",
+       "hbH": 271.672,
+       "GM": 271.672,
+       "finishedMax": 269.84,
+       "finishedMin": 269.465,
+       "cgY": 323.877,
+       "over": 1.833,
+       "modsOnly": 269.494,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 7200,
+       "ph": "CLIMB",
+       "hbH": 269.542,
+       "GM": 269.542,
+       "finishedMax": 268.907,
+       "finishedMin": 267.855,
+       "cgY": 330.791,
+       "over": 0.635,
+       "modsOnly": 269.494,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65"
+       ]
+      },
+      {
+       "k": 7320,
+       "ph": "CLIMB",
+       "hbH": 264.963,
+       "GM": 264.963,
+       "finishedMax": 263.096,
+       "finishedMin": 255.121,
+       "cgY": 337.258,
+       "over": 1.867,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7440,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 343.326,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7560,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 349.28,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7680,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 355.278,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7800,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 361.325,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7920,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 367.364,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8040,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 373.349,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8160,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 379.266,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8280,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 385.138,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8400,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 390.993,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8520,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 396.845,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8640,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 402.692,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8760,
+       "ph": "CLIMB",
+       "hbH": 270.607,
+       "GM": 270.607,
+       "finishedMax": 264.065,
+       "finishedMin": 257.333,
+       "cgY": 408.533,
+       "over": 6.543,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8880,
+       "ph": "CLIMB",
+       "hbH": 288.381,
+       "GM": 288.381,
+       "finishedMax": 281.708,
+       "finishedMin": 275.193,
+       "cgY": 414.365,
+       "over": 6.673,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9000,
+       "ph": "CLIMB",
+       "hbH": 284.195,
+       "GM": 284.195,
+       "finishedMax": 279.78,
+       "finishedMin": 270.682,
+       "cgY": 420.192,
+       "over": 4.414,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9120,
+       "ph": "CLIMB",
+       "hbH": 279.223,
+       "GM": 279.223,
+       "finishedMax": 269.185,
+       "finishedMin": 258.762,
+       "cgY": 426.014,
+       "over": 10.038,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9240,
+       "ph": "CLIMB",
+       "hbH": 263.374,
+       "GM": 263.374,
+       "finishedMax": 249.871,
+       "finishedMin": 239.239,
+       "cgY": 431.832,
+       "over": 13.503,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9360,
+       "ph": "CLIMB",
+       "hbH": 241.844,
+       "GM": 241.844,
+       "finishedMax": 227.601,
+       "finishedMin": 215.998,
+       "cgY": 437.647,
+       "over": 14.243,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9480,
+       "ph": "CLIMB",
+       "hbH": 218.594,
+       "GM": 218.594,
+       "finishedMax": 205.778,
+       "finishedMin": 196.245,
+       "cgY": 443.457,
+       "over": 12.816,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9600,
+       "ph": "CLIMB",
+       "hbH": 202.82,
+       "GM": 202.82,
+       "finishedMax": 193.546,
+       "finishedMin": 188.158,
+       "cgY": 449.262,
+       "over": 9.274,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9720,
+       "ph": "CLIMB",
+       "hbH": 181.084,
+       "GM": 181.084,
+       "finishedMax": 176.628,
+       "finishedMin": 171.037,
+       "cgY": 455.062,
+       "over": 4.456,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9840,
+       "ph": "CLIMB",
+       "hbH": 153.33,
+       "GM": 153.33,
+       "finishedMax": 149.99,
+       "finishedMin": 144.372,
+       "cgY": 460.857,
+       "over": 3.34,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9915,
+       "ph": "CROSSWIND",
+       "hbH": 137.668,
+       "GM": 137.668,
+       "finishedMax": 132.189,
+       "finishedMin": 126.852,
+       "cgY": 464.476,
+       "over": 5.479,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9960,
+       "ph": "CROSSWIND",
+       "hbH": 126.473,
+       "GM": 126.473,
+       "finishedMax": 122.541,
+       "finishedMin": 117.806,
+       "cgY": 466.709,
+       "over": 3.932,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10080,
+       "ph": "CROSSWIND",
+       "hbH": 106.811,
+       "GM": 106.811,
+       "finishedMax": 103.629,
+       "finishedMin": 100.672,
+       "cgY": 472.722,
+       "over": 3.182,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10200,
+       "ph": "CROSSWIND",
+       "hbH": 91.093,
+       "GM": 91.093,
+       "finishedMax": 88.963,
+       "finishedMin": 84.657,
+       "cgY": 478.71,
+       "over": 2.13,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10320,
+       "ph": "CROSSWIND",
+       "hbH": 80.104,
+       "GM": 80.104,
+       "finishedMax": 75.107,
+       "finishedMin": 72.622,
+       "cgY": 484.799,
+       "over": 4.996,
+       "modsOnly": 75.084,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.084 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10440,
+       "ph": "CROSSWIND",
+       "hbH": 75.084,
+       "GM": 75.084,
+       "finishedMax": 70.625,
+       "finishedMin": 67.8,
+       "cgY": 491.035,
+       "over": 4.459,
+       "modsOnly": 75.084,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.084 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10560,
+       "ph": "CROSSWIND",
+       "hbH": 75.652,
+       "GM": 75.652,
+       "finishedMax": 58.995,
+       "finishedMin": 54.076,
+       "cgY": 497.245,
+       "over": 16.657,
+       "modsOnly": 75.652,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.652 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10680,
+       "ph": "CROSSWIND",
+       "hbH": 75.167,
+       "GM": 75.167,
+       "finishedMax": 63.917,
+       "finishedMin": 61.523,
+       "cgY": 503.515,
+       "over": 11.25,
+       "modsOnly": 75.167,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.167 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10800,
+       "ph": "CROSSWIND",
+       "hbH": 75.066,
+       "GM": 75.066,
+       "finishedMax": 66.615,
+       "finishedMin": 62.927,
+       "cgY": 509.691,
+       "over": 8.451,
+       "modsOnly": 75.066,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.066 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10920,
+       "ph": "CROSSWIND",
+       "hbH": 75.066,
+       "GM": 75.066,
+       "finishedMax": 68.309,
+       "finishedMin": 65.022,
+       "cgY": 515.673,
+       "over": 6.757,
+       "modsOnly": 75.066,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.066 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11040,
+       "ph": "CROSSWIND",
+       "hbH": 74.822,
+       "GM": 74.822,
+       "finishedMax": 73.306,
+       "finishedMin": 67.297,
+       "cgY": 521.512,
+       "over": 1.516,
+       "modsOnly": 74.822,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.822 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11160,
+       "ph": "CROSSWIND",
+       "hbH": 76.441,
+       "GM": 76.441,
+       "finishedMax": 73.379,
+       "finishedMin": 71.511,
+       "cgY": 527.25,
+       "over": 3.061,
+       "modsOnly": 74.602,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.602 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11272,
+       "ph": "DOWNWIND",
+       "hbH": 83.823,
+       "GM": 83.823,
+       "finishedMax": 79.249,
+       "finishedMin": 72.007,
+       "cgY": 532.533,
+       "over": 4.574,
+       "modsOnly": 74.105,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.105 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11280,
+       "ph": "DOWNWIND",
+       "hbH": 83.823,
+       "GM": 83.823,
+       "finishedMax": 79.709,
+       "finishedMin": 71.978,
+       "cgY": 532.895,
+       "over": 4.114,
+       "modsOnly": 73.059,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 73.059 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11400,
+       "ph": "DOWNWIND",
+       "hbH": 86.832,
+       "GM": 86.832,
+       "finishedMax": 81.587,
+       "finishedMin": 74.775,
+       "cgY": 533.218,
+       "over": 5.245,
+       "modsOnly": 72.034,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 72.034 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11520,
+       "ph": "DOWNWIND",
+       "hbH": 81.991,
+       "GM": 81.991,
+       "finishedMax": 78.336,
+       "finishedMin": 72.43,
+       "cgY": 526.645,
+       "over": 3.656,
+       "modsOnly": 72.042,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 72.042 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11640,
+       "ph": "DOWNWIND",
+       "hbH": 73.128,
+       "GM": 73.128,
+       "finishedMax": 71.87,
+       "finishedMin": 68.08,
+       "cgY": 517.935,
+       "over": 1.258,
+       "modsOnly": 73.128,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 73.128 add 0.000 feather 13"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "CUB_pristine_r1": {
+   "label": "CUB",
+   "mode": "pristine",
+   "raster": true,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 97,
+   "substeps": 75,
+   "wallS": 51.698,
+   "taxiEnd": {
+    "cg": [
+     1041.711260426231,
+     278.16514132281753,
+     -9048.804634270173
+    ],
+    "frame": 4752,
+    "cgHex": [
+     "6836a754d8469040",
+     "834b3a6ba4627140",
+     "d17941fe66acc1c0"
+    ]
+   },
+   "endCg": [
+    -1140.9859953607954,
+    513.9099802078634,
+    -9211.53649668046
+   ],
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 5.73,
+     "msP95": 9.93,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 4885,
+     "skippedPerFrame": 2390,
+     "skipPct": 32.9,
+     "sampledPerSubstep": 65.1,
+     "hbOverCgGround": {
+      "med": 1.37,
+      "min": 1.37,
+      "max": 1.37
+     },
+     "nodesUnderHb": {
+      "med": 65,
+      "min": 63,
+      "max": 67
+     },
+     "ceilingParts": [
+      {
+       "k": 0,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.489,
+       "finishedMin": 279.953,
+       "cgY": 281.419,
+       "over": 1.095,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.542 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 120,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.485,
+       "finishedMin": 279.949,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.538 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 240,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.949,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.538 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 360,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.097,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 480,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 600,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 720,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 840,
+       "ph": "STAND",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      }
+     ]
+    },
+    "TAXI": {
+     "steps": 3851,
+     "msMed": 7.14,
+     "msP95": 12.38,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 7119,
+     "skippedPerFrame": 156,
+     "skipPct": 2.2,
+     "sampledPerSubstep": 94.9,
+     "hbOverCgGround": {
+      "med": 2.24,
+      "min": 1.37,
+      "max": 5.48
+     },
+     "nodesUnderHb": {
+      "med": 97,
+      "min": 65,
+      "max": 97
+     },
+     "ceilingParts": [
+      {
+       "k": 901,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.95,
+       "cgY": 281.349,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 960,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.486,
+       "finishedMin": 279.947,
+       "cgY": 281.345,
+       "over": 1.098,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.539 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1080,
+       "ph": "TAXI",
+       "hbH": 281.584,
+       "GM": 281.584,
+       "finishedMax": 280.49,
+       "finishedMin": 279.947,
+       "cgY": 281.347,
+       "over": 1.094,
+       "modsOnly": 281.584,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.543 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 1200,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.495,
+       "finishedMin": 279.949,
+       "cgY": 281.349,
+       "over": 2.028,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp, COVERS) t 280.549 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1320,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.562,
+       "finishedMin": 279.958,
+       "cgY": 281.358,
+       "over": 1.961,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.546 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1440,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.67,
+       "finishedMin": 279.999,
+       "cgY": 281.464,
+       "over": 1.853,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.543 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1560,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.671,
+       "finishedMin": 280.111,
+       "cgY": 281.53,
+       "over": 1.852,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.544 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1680,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.692,
+       "finishedMin": 280.177,
+       "cgY": 281.583,
+       "over": 1.831,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.543 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1800,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.693,
+       "finishedMin": 280.167,
+       "cgY": 281.583,
+       "over": 1.83,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.538 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 1920,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.665,
+       "finishedMin": 280.23,
+       "cgY": 281.59,
+       "over": 1.858,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.502 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2040,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.607,
+       "finishedMin": 280.215,
+       "cgY": 281.598,
+       "over": 1.916,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.442 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2160,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.658,
+       "finishedMin": 280.24,
+       "cgY": 281.617,
+       "over": 1.865,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.5 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2280,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.739,
+       "finishedMin": 280.226,
+       "cgY": 281.635,
+       "over": 1.784,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2400,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.759,
+       "finishedMin": 280.258,
+       "cgY": 281.65,
+       "over": 1.763,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2520,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.777,
+       "finishedMin": 280.346,
+       "cgY": 281.648,
+       "over": 1.746,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.611 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2640,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.77,
+       "finishedMin": 280.362,
+       "cgY": 281.634,
+       "over": 1.753,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.605 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2760,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.715,
+       "finishedMin": 280.267,
+       "cgY": 281.608,
+       "over": 1.807,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.553 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 2880,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.696,
+       "finishedMin": 280.238,
+       "cgY": 281.588,
+       "over": 1.827,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.54 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3000,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.584,
+       "finishedMin": 280.136,
+       "cgY": 281.46,
+       "over": 1.939,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3120,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.526,
+       "finishedMin": 280.102,
+       "cgY": 281.383,
+       "over": 1.997,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3240,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.504,
+       "finishedMin": 280.034,
+       "cgY": 281.366,
+       "over": 2.019,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3360,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.435,
+       "finishedMin": 279.982,
+       "cgY": 281.273,
+       "over": 2.088,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3480,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 280.178,
+       "finishedMin": 279.745,
+       "cgY": 281.016,
+       "over": 2.345,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:standpad(ramp) t 280.003 add 0.000 feather 12",
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3600,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.866,
+       "finishedMin": 279.384,
+       "cgY": 280.693,
+       "over": 2.657,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3720,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.553,
+       "finishedMin": 279.11,
+       "cgY": 280.382,
+       "over": 2.97,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3840,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.27,
+       "finishedMin": 278.864,
+       "cgY": 280.116,
+       "over": 3.252,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 3960,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 279.027,
+       "finishedMin": 278.581,
+       "cgY": 279.859,
+       "over": 3.496,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4080,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.784,
+       "finishedMin": 278.323,
+       "cgY": 279.586,
+       "over": 3.739,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4200,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.521,
+       "finishedMin": 278.032,
+       "cgY": 279.335,
+       "over": 4.002,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4320,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 278.267,
+       "finishedMin": 277.771,
+       "cgY": 279.045,
+       "over": 4.256,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4440,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.98,
+       "finishedMin": 277.525,
+       "cgY": 278.819,
+       "over": 4.543,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4560,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.741,
+       "finishedMin": 277.291,
+       "cgY": 278.556,
+       "over": 4.782,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4680,
+       "ph": "TAXI",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.485,
+       "finishedMin": 277.058,
+       "cgY": 278.3,
+       "over": 5.038,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "ROLL": {
+     "steps": 549,
+     "msMed": 6.87,
+     "msP95": 8.04,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 7275,
+     "skippedPerFrame": 0,
+     "skipPct": 0,
+     "sampledPerSubstep": 97,
+     "hbOverCgGround": {
+      "med": 6.58,
+      "min": 5.5,
+      "max": 9.31
+     },
+     "nodesUnderHb": {
+      "med": 97,
+      "min": 97,
+      "max": 97
+     },
+     "ceilingParts": [
+      {
+       "k": 4905,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.326,
+       "finishedMin": 276.907,
+       "cgY": 278.145,
+       "over": 5.197,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 4920,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.322,
+       "finishedMin": 276.902,
+       "cgY": 278.155,
+       "over": 5.201,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5040,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 277.049,
+       "finishedMin": 276.628,
+       "cgY": 277.939,
+       "over": 5.474,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5160,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 276.444,
+       "finishedMin": 275.941,
+       "cgY": 277.257,
+       "over": 6.079,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5280,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 275.366,
+       "finishedMin": 274.902,
+       "cgY": 276.221,
+       "over": 7.157,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 5400,
+       "ph": "ROLL",
+       "hbH": 282.523,
+       "GM": 282.523,
+       "finishedMax": 274.131,
+       "finishedMin": 273.655,
+       "cgY": 275.064,
+       "over": 8.392,
+       "modsOnly": 282.523,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 281.584 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      }
+     ]
+    },
+    "AIR": {
+     "steps": 5586,
+     "msMed": 1.31,
+     "msP95": 1.93,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 7275,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 4.27,
+      "min": 0.77,
+      "max": 24.58
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     },
+     "ceilingParts": [
+      {
+       "k": 6102,
+       "ph": "CLIMB",
+       "hbH": 273.002,
+       "GM": 273.002,
+       "finishedMax": 269.425,
+       "finishedMin": 269.315,
+       "cgY": 290.149,
+       "over": 3.577,
+       "modsOnly": 273.002,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 272.063 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6120,
+       "ph": "CLIMB",
+       "hbH": 273.002,
+       "GM": 273.002,
+       "finishedMax": 269.406,
+       "finishedMin": 269.26,
+       "cgY": 290.734,
+       "over": 3.596,
+       "modsOnly": 273.002,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 272.063 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6240,
+       "ph": "CLIMB",
+       "hbH": 273.002,
+       "GM": 273.002,
+       "finishedMax": 269.43,
+       "finishedMin": 269.315,
+       "cgY": 295.528,
+       "over": 3.572,
+       "modsOnly": 273.002,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 272.063 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6360,
+       "ph": "CLIMB",
+       "hbH": 272.2,
+       "GM": 272.2,
+       "finishedMax": 269.437,
+       "finishedMin": 269.298,
+       "cgY": 300.93,
+       "over": 2.763,
+       "modsOnly": 270.434,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.495 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6480,
+       "ph": "CLIMB",
+       "hbH": 271.266,
+       "GM": 271.266,
+       "finishedMax": 269.547,
+       "finishedMin": 269.465,
+       "cgY": 306.01,
+       "over": 1.719,
+       "modsOnly": 270.434,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.495 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6600,
+       "ph": "CLIMB",
+       "hbH": 270.93,
+       "GM": 270.93,
+       "finishedMax": 269.543,
+       "finishedMin": 269.466,
+       "cgY": 310.619,
+       "over": 1.387,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6720,
+       "ph": "CLIMB",
+       "hbH": 270.444,
+       "GM": 270.444,
+       "finishedMax": 269.641,
+       "finishedMin": 269.525,
+       "cgY": 312.972,
+       "over": 0.803,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6840,
+       "ph": "CLIMB",
+       "hbH": 270.433,
+       "GM": 270.433,
+       "finishedMax": 269.664,
+       "finishedMin": 269.568,
+       "cgY": 314.23,
+       "over": 0.769,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 6960,
+       "ph": "CLIMB",
+       "hbH": 270.892,
+       "GM": 270.892,
+       "finishedMax": 269.677,
+       "finishedMin": 269.587,
+       "cgY": 318.104,
+       "over": 1.215,
+       "modsOnly": 270.433,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6",
+        "w15:micro(micro) t null add 0.939 feather 1"
+       ]
+      },
+      {
+       "k": 7080,
+       "ph": "CLIMB",
+       "hbH": 271.673,
+       "GM": 271.673,
+       "finishedMax": 269.908,
+       "finishedMin": 269.445,
+       "cgY": 324.413,
+       "over": 1.765,
+       "modsOnly": 269.494,
+       "wear": 0,
+       "mods": [
+        "w15:grade(grade) t 269.494 add 0.000 feather 65",
+        "r57:grade(grade) t null add 0.000 feather 6"
+       ]
+      },
+      {
+       "k": 7200,
+       "ph": "CLIMB",
+       "hbH": 269.112,
+       "GM": 269.112,
+       "finishedMax": 268.669,
+       "finishedMin": 267.299,
+       "cgY": 331.315,
+       "over": 0.444,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7320,
+       "ph": "CLIMB",
+       "hbH": 264.29,
+       "GM": 264.29,
+       "finishedMax": 260.313,
+       "finishedMin": 254.155,
+       "cgY": 337.742,
+       "over": 3.977,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7440,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 343.792,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7560,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 349.747,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7680,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 355.749,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7800,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 361.797,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 7920,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 367.833,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8040,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 373.813,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8160,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 379.725,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8280,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 385.595,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8400,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 391.45,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8520,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 397.301,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8640,
+       "ph": "CLIMB",
+       "hbH": 254.945,
+       "GM": 254.945,
+       "finishedMax": 251.95,
+       "finishedMin": 251.95,
+       "cgY": 403.148,
+       "over": 2.995,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8760,
+       "ph": "CLIMB",
+       "hbH": 271.56,
+       "GM": 271.56,
+       "finishedMax": 266.427,
+       "finishedMin": 259.406,
+       "cgY": 408.988,
+       "over": 5.134,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 8880,
+       "ph": "CLIMB",
+       "hbH": 288.381,
+       "GM": 288.381,
+       "finishedMax": 282.472,
+       "finishedMin": 275.992,
+       "cgY": 414.82,
+       "over": 5.909,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9000,
+       "ph": "CLIMB",
+       "hbH": 284.195,
+       "GM": 284.195,
+       "finishedMax": 279.102,
+       "finishedMin": 270.264,
+       "cgY": 420.646,
+       "over": 5.093,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9120,
+       "ph": "CLIMB",
+       "hbH": 279.223,
+       "GM": 279.223,
+       "finishedMax": 268.271,
+       "finishedMin": 257.691,
+       "cgY": 426.468,
+       "over": 10.952,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9240,
+       "ph": "CLIMB",
+       "hbH": 263.374,
+       "GM": 263.374,
+       "finishedMax": 248.339,
+       "finishedMin": 237.735,
+       "cgY": 432.286,
+       "over": 15.035,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9360,
+       "ph": "CLIMB",
+       "hbH": 241.844,
+       "GM": 241.844,
+       "finishedMax": 225.411,
+       "finishedMin": 214.049,
+       "cgY": 438.1,
+       "over": 16.433,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9480,
+       "ph": "CLIMB",
+       "hbH": 213.847,
+       "GM": 213.847,
+       "finishedMax": 204.449,
+       "finishedMin": 195.336,
+       "cgY": 443.91,
+       "over": 9.398,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": []
+      },
+      {
+       "k": 9600,
+       "ph": "CLIMB",
+       "hbH": 193.998,
+       "GM": 193.998,
+       "finishedMax": 192.569,
+       "finishedMin": 187.343,
+       "cgY": 449.715,
+       "over": 1.43,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9720,
+       "ph": "CLIMB",
+       "hbH": 178.86,
+       "GM": 178.86,
+       "finishedMax": 174.488,
+       "finishedMin": 168.825,
+       "cgY": 455.514,
+       "over": 4.372,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9840,
+       "ph": "CLIMB",
+       "hbH": 150.975,
+       "GM": 150.975,
+       "finishedMax": 148.152,
+       "finishedMin": 142.316,
+       "cgY": 461.309,
+       "over": 2.823,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9906,
+       "ph": "CROSSWIND",
+       "hbH": 137.668,
+       "GM": 137.668,
+       "finishedMax": 132.126,
+       "finishedMin": 126.793,
+       "cgY": 464.493,
+       "over": 5.542,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 9960,
+       "ph": "CROSSWIND",
+       "hbH": 124.436,
+       "GM": 124.436,
+       "finishedMax": 120.742,
+       "finishedMin": 116.201,
+       "cgY": 467.196,
+       "over": 3.693,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10080,
+       "ph": "CROSSWIND",
+       "hbH": 105.092,
+       "GM": 105.092,
+       "finishedMax": 102.556,
+       "finishedMin": 99.532,
+       "cgY": 473.181,
+       "over": 2.536,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10200,
+       "ph": "CROSSWIND",
+       "hbH": 91.093,
+       "GM": 91.093,
+       "finishedMax": 87.752,
+       "finishedMin": 83.297,
+       "cgY": 479.182,
+       "over": 3.342,
+       "modsOnly": null,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t null add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10320,
+       "ph": "CROSSWIND",
+       "hbH": 78.945,
+       "GM": 78.945,
+       "finishedMax": 74.332,
+       "finishedMin": 72.884,
+       "cgY": 485.279,
+       "over": 4.613,
+       "modsOnly": 75.084,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.084 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10440,
+       "ph": "CROSSWIND",
+       "hbH": 75.084,
+       "GM": 75.084,
+       "finishedMax": 70.225,
+       "finishedMin": 66.581,
+       "cgY": 491.521,
+       "over": 4.859,
+       "modsOnly": 75.084,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.084 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10560,
+       "ph": "CROSSWIND",
+       "hbH": 75.652,
+       "GM": 75.652,
+       "finishedMax": 59.36,
+       "finishedMin": 54.107,
+       "cgY": 497.729,
+       "over": 16.292,
+       "modsOnly": 75.652,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.652 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10680,
+       "ph": "CROSSWIND",
+       "hbH": 75.167,
+       "GM": 75.167,
+       "finishedMax": 64.017,
+       "finishedMin": 61.736,
+       "cgY": 504.003,
+       "over": 11.15,
+       "modsOnly": 75.167,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.167 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10800,
+       "ph": "CROSSWIND",
+       "hbH": 75.066,
+       "GM": 75.066,
+       "finishedMax": 66.55,
+       "finishedMin": 62.991,
+       "cgY": 510.162,
+       "over": 8.516,
+       "modsOnly": 75.066,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.066 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 10920,
+       "ph": "CROSSWIND",
+       "hbH": 75.066,
+       "GM": 75.066,
+       "finishedMax": 68.531,
+       "finishedMin": 65.142,
+       "cgY": 516.133,
+       "over": 6.535,
+       "modsOnly": 75.066,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 75.066 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11040,
+       "ph": "CROSSWIND",
+       "hbH": 74.822,
+       "GM": 74.822,
+       "finishedMax": 73.62,
+       "finishedMin": 67.583,
+       "cgY": 521.962,
+       "over": 1.202,
+       "modsOnly": 74.822,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.822 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11160,
+       "ph": "CROSSWIND",
+       "hbH": 77.207,
+       "GM": 77.207,
+       "finishedMax": 73.235,
+       "finishedMin": 71.831,
+       "cgY": 527.694,
+       "over": 3.972,
+       "modsOnly": 74.602,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.602 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11263,
+       "ph": "DOWNWIND",
+       "hbH": 83.823,
+       "GM": 83.823,
+       "finishedMax": 79.209,
+       "finishedMin": 72.003,
+       "cgY": 532.55,
+       "over": 4.614,
+       "modsOnly": 74.105,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.105 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11280,
+       "ph": "DOWNWIND",
+       "hbH": 84.87,
+       "GM": 84.87,
+       "finishedMax": 80.125,
+       "finishedMin": 71.96,
+       "cgY": 533.293,
+       "over": 4.744,
+       "modsOnly": 73.059,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 73.059 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11400,
+       "ph": "DOWNWIND",
+       "hbH": 87.729,
+       "GM": 87.729,
+       "finishedMax": 81.4,
+       "finishedMin": 74.288,
+       "cgY": 532.889,
+       "over": 6.33,
+       "modsOnly": 72.034,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 72.034 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11520,
+       "ph": "DOWNWIND",
+       "hbH": 81.992,
+       "GM": 81.992,
+       "finishedMax": 77.74,
+       "finishedMin": 71.919,
+       "cgY": 526.058,
+       "over": 4.251,
+       "modsOnly": 72.76,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 72.76 add 0.000 feather 13"
+       ]
+      },
+      {
+       "k": 11640,
+       "ph": "DOWNWIND",
+       "hbH": 74.347,
+       "GM": 74.347,
+       "finishedMax": 71.821,
+       "finishedMin": 66.889,
+       "cgY": 517.285,
+       "over": 2.526,
+       "modsOnly": 74.347,
+       "wear": 0,
+       "mods": [
+        "r1:grade(grade) t 74.347 add 0.000 feather 13"
+       ]
+      }
+     ]
+    }
+   }
+  },
+  "CUB_tight_r1": {
+   "label": "CUB",
+   "mode": "tight",
+   "raster": true,
+   "typeofGMR": "function",
+   "gmrOfIsTerrainH": true,
+   "nodes": 97,
+   "substeps": 75,
+   "wallS": 31.966,
+   "taxiEnd": {
+    "cg": [
+     1041.711260426231,
+     278.16514132281753,
+     -9048.804634270173
+    ],
+    "frame": 4752,
+    "cgHex": [
+     "6836a754d8469040",
+     "834b3a6ba4627140",
+     "d17941fe66acc1c0"
+    ]
+   },
+   "endCg": [
+    -1140.9859953607954,
+    513.9099802078634,
+    -9211.53649668046
+   ],
+   "tight": {
+    "margin": 0.1,
+    "grid": 0.5,
+    "calls": 11688,
+    "lowered": 11688,
+    "samplesPerCall": 473
+   },
+   "windows": {
+    "STAND": {
+     "steps": 900,
+     "msMed": 3.79,
+     "msP95": 4.99,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 691,
+     "skippedPerFrame": 6584,
+     "skipPct": 90.5,
+     "sampledPerSubstep": 9.2,
+     "hbOverCgGround": {
+      "med": 0.37,
+      "min": 0.37,
+      "max": 0.38
+     },
+     "nodesUnderHb": {
+      "med": 9,
+      "min": 8,
+      "max": 14
+     }
+    },
+    "TAXI": {
+     "steps": 3851,
+     "msMed": 3.37,
+     "msP95": 5.45,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 531,
+     "skippedPerFrame": 6744,
+     "skipPct": 92.7,
+     "sampledPerSubstep": 7.1,
+     "hbOverCgGround": {
+      "med": 0.37,
+      "min": 0.24,
+      "max": 0.46
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 3,
+      "max": 32
+     }
+    },
+    "ROLL": {
+     "steps": 549,
+     "msMed": 3.2,
+     "msP95": 4.1,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 206,
+     "skippedPerFrame": 7069,
+     "skipPct": 97.2,
+     "sampledPerSubstep": 2.7,
+     "hbOverCgGround": {
+      "med": 0.4,
+      "min": 0.34,
+      "max": 0.5
+     },
+     "nodesUnderHb": {
+      "med": 3,
+      "min": 2,
+      "max": 3
+     }
+    },
+    "AIR": {
+     "steps": 5586,
+     "msMed": 1.6,
+     "msP95": 2.02,
+     "coneLivePct": 0,
+     "hbLivePct": 100,
+     "sampledPerFrame": 0,
+     "skippedPerFrame": 7275,
+     "skipPct": 100,
+     "sampledPerSubstep": 0,
+     "hbOverCgGround": {
+      "med": 1.51,
+      "min": 0.1,
+      "max": 7.38
+     },
+     "nodesUnderHb": {
+      "med": 0,
+      "min": 0,
+      "max": 0
+     }
+    }
+   }
+  }
+ },
+ "cmp": {
+  "C172_memo_r0": {
+   "taxiEndSameFrame": true,
+   "taxiEndBitIdentical": false,
+   "taxiEndDiffM": 0.000015508764846544878,
+   "endDiffM": 0.0000037265840534403408,
+   "endBitIdentical": false,
+   "framesPristine": 14014,
+   "framesCure": 14014,
+   "msMed": {
+    "STAND": [
+     16,
+     7.63
+    ],
+    "TAXI": [
+     40.92,
+     16.78
+    ],
+    "ROLL": [
+     43.96,
+     43.23
+    ],
+    "AIR": [
+     2.88,
+     2.99
+    ]
+   }
+  },
+  "C172_memo_r1": {
+   "taxiEndSameFrame": true,
+   "taxiEndBitIdentical": false,
+   "taxiEndDiffM": 7.333559705972754e-7,
+   "endDiffM": 0.0000011044497199006366,
+   "endBitIdentical": false,
+   "framesPristine": 14011,
+   "framesCure": 14011,
+   "msMed": {
+    "STAND": [
+     12.19,
+     6.96
+    ],
+    "TAXI": [
+     15.53,
+     9.03
+    ],
+    "ROLL": [
+     15.85,
+     14.66
+    ],
+    "AIR": [
+     2.91,
+     2.92
+    ]
+   }
+  },
+  "C172_tight_r0": {
+   "taxiEndSameFrame": true,
+   "taxiEndBitIdentical": true,
+   "taxiEndDiffM": 0,
+   "endDiffM": 0,
+   "endBitIdentical": true,
+   "framesPristine": 14014,
+   "framesCure": 14014,
+   "msMed": {
+    "STAND": [
+     16,
+     8
+    ],
+    "TAXI": [
+     40.92,
+     9.13
+    ],
+    "ROLL": [
+     43.96,
+     9.14
+    ],
+    "AIR": [
+     2.88,
+     3.32
+    ]
+   }
+  },
+  "C172_tight_r1": {
+   "taxiEndSameFrame": true,
+   "taxiEndBitIdentical": true,
+   "taxiEndDiffM": 0,
+   "endDiffM": 0,
+   "endBitIdentical": true,
+   "framesPristine": 14011,
+   "framesCure": 14011,
+   "msMed": {
+    "STAND": [
+     12.19,
+     7.09
+    ],
+    "TAXI": [
+     15.53,
+     6.46
+    ],
+    "ROLL": [
+     15.85,
+     6.34
+    ],
+    "AIR": [
+     2.91,
+     3.23
+    ]
+   }
+  },
+  "CUB_memo_r1": {
+   "taxiEndSameFrame": true,
+   "taxiEndBitIdentical": false,
+   "taxiEndDiffM": 0.00007024503592595302,
+   "endDiffM": 0.0000916369857279529,
+   "endBitIdentical": false,
+   "framesPristine": 11688,
+   "framesCure": 11688,
+   "msMed": {
+    "STAND": [
+     5.73,
+     3.32
+    ],
+    "TAXI": [
+     7.14,
+     4.8
+    ],
+    "ROLL": [
+     6.87,
+     6.69
+    ],
+    "AIR": [
+     1.31,
+     1.26
+    ]
+   }
+  },
+  "CUB_tight_r1": {
+   "taxiEndSameFrame": true,
+   "taxiEndBitIdentical": true,
+   "taxiEndDiffM": 0,
+   "endDiffM": 0,
+   "endBitIdentical": true,
+   "framesPristine": 11688,
+   "framesCure": 11688,
+   "msMed": {
+    "STAND": [
+     5.73,
+     3.79
+    ],
+    "TAXI": [
+     7.14,
+     3.37
+    ],
+    "ROLL": [
+     6.87,
+     3.2
+    ],
+    "AIR": [
+     1.31,
+     1.6
+    ]
+   }
+  }
+ }
+}
