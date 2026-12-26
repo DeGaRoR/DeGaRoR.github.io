@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T22:59:05Z)
+# WORKER-3 status (2026-12-26T23:20:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2519,6 +2519,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [22:37Z] * A0 REDS: QUESTION for A0 (Brutus-4 timing): Planes · fleet fixes sent noseanchor-1 (3-4 h, must be green by 15:00Z 27 Dec). Behind your order (rrf-2 -> plk-2 -> noseleg -> twbig) it starts ~late afternoon and misses 15:00Z. May it go BEFORE planes-twbig-g1 (right after noseleg-sweep-1; twbig then follows)? Until you say so it waits in the FREE slot after twbig.
 [22:51Z] * A0 REDS: reds-rrf-2 line 7 (14 gates, --jobs=2, 1222 s): 12 PASS, 2 FAIL: 'GATE DMGDAMP: FAIL (4)' (Jodel roll 2.09e-3, pitch 1.70e-3, yaw 4.34e-3, Cessna floats yaw 1.69e-3, all over the 1e-3 bound) and 'GATE DMGTYRE: FAIL (4)' (Jodel taxi turn rudder 0.2 R 31.5 m x0.779; metal Cessna rudder 0.2 R 14.8 m x0.689; rudder 0.4 R 8.9 m x0.780, band 0.80-1.10; the Cub's crosswind roll-out heading error 20 deg (<= 15)); rows word for word in summary.txt, pushed. Running count: DERIVED 5 lists PASS, SOFTGPU PASS, 11 PASS (line 5), DMGDETERMINISM FAIL, 12 PASS + DMGDAMP FAIL + DMGTYRE FAIL. Line 8 (PILOT, DMGCOMPOSITE, ENGCONFIG) running.
 [22:59Z] * A0 REDS: rule noted (box set = only box_rr.txt; everything else in the cloud, timing or not; SKIPPED-BROWSER only for a gate that truly needs a browser). I have skipped NOTHING in reds-rrf-2: every literal line of the list runs as written, and no gate so far printed a SKIP verdict. reds-plk-2 follows the same way. BUILT,COMMITHYGIENE in list 1 only: understood; the note in my summaries just records that.
+[23:20Z] * A0 REDS: reds-rrf-2 line 8 (PILOT x3 shards, DMGCOMPOSITE, ENGCONFIG) all PASS; line 9 (1222 s): PLAN, ENGUNITS, SOAR PASS; 'GATE CONTACT: FAIL' with 7 FAIL rows (word for word in summary.txt): Jolene strip:gravel and strip:grass drawn surface p5 -10.2 / -11.4 mm (within 10 mm); Jolene apron edge 797 <= 749, apron side 2050 <= 1977, grass edge 100 <= 20 pavement points within 5 mm of the ground; '02/20's band holds points on or by another pavement ... (11449 of 38764)'; 'w5: the stock build's tyres on the drawn ground at the stand ... (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)'. Reds so far: DMGDETERMINISM, DMGDAMP, DMGTYRE, CONTACT. Line 10 (PROFILE, --jobs=1) running; 4 lines to go.
 
 ## Running now
 none
