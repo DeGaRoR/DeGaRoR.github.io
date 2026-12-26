@@ -15,6 +15,15 @@
 //      nothing; a centred stick (|v| <= 0.05) does not stop it, a look on the hat does;
 //   3. the drift only turns while WK.drift, and the crash cut is still what arms it (flCamMode('orbit'); WK.drift = true);
 //   4. only the turn stops: camHand writes WK alone (no az / azT / el / dist), so the picture cannot jump.
+// Part 2, the calm crash camera and the chase past the vertical (b22, A0's design for the user, 26 Dec; the user's 'camera spins'):
+//   5. the tumbles (the motions written here, each named; a recorded tumble from the game joins them when one is taken):
+//      a cartwheel whose body yaw spins 3 rad/s, a break-up whose pieces fly 30 m and stop, a dive held at 88-92 degrees,
+//      a loop at 0.8 rad/s, a level turn - the eye's turn rate under the limit (crashPose: <= azMax 0.5 rad/s; the chase:
+//      <= CHASE_TURN 2.5 rad/s, the level turn unchanged) where the old chase (atan2 of the tail) jumped half turns;
+//      the crash eye 1.5x back, level (camera.up the vertical), clear of the ground (the slide), the drift once still,
+//      no turn of its own once the hand took it;
+//   6. the wiring: crashCamFrame before the chase's writes, the trigger (the solver's crash verdict, or on its back by the
+//      ground), the piece (WK.dm's largest), ?crashcam=0, camHand handing it over, the blend back over 1.5 s, the unwrap.
 //   node tools/_crashcam_check.js [--selftest]   -> "GATE CRASHCAM: PASS|FAIL"
 //   --selftest: each kind's call taken out of its handler, a camHand that leaves the drift on, one that moves the eye,
 //   a stick that stops on noise, and the cut that no longer arms the drift must each go red.
@@ -67,15 +76,15 @@ function check(app, say) {
   ok(src.every(Boolean), '2 camHand and camHandStick found');
   if (src.every(Boolean)) {
     const run = (vals) => {
-      const window = { FLYDIY_INPUT: { val: k => (vals && vals[k]) || 0 } }, WK = { drift: true, handBy: null }, eye = { az: 1, azT: 1.2, el: 0.2, dist: 9 };
-      const f = new Function('window', 'WK', 'eye', src.join('\n') + '\nreturn { camHand, camHandStick };')(window, WK, eye);
-      return { f, WK, eye };
+      const window = { FLYDIY_INPUT: { val: k => (vals && vals[k]) || 0 } }, WK = { drift: true, handBy: null }, eye = { az: 1, azT: 1.2, el: 0.2, dist: 9 }, CRASH_CAM = { S: {}, hand: null };
+      const f = new Function('window', 'WK', 'eye', 'CRASH_CAM', src.join('\n') + '\nreturn { camHand, camHandStick };')(window, WK, eye, CRASH_CAM);
+      return { f, WK, eye, CC: CRASH_CAM };
     };
     let allStop = true, named = true, still = true, eyeKept = true;
-    for (const k of kinds) { const r = run(); r.f.camHand(k); allStop = allStop && r.WK.drift === false; named = named && r.WK.handBy === k;
+    for (const k of kinds) { const r = run(); r.f.camHand(k); allStop = allStop && r.WK.drift === false && r.CC.hand === k; named = named && r.WK.handBy === k;
       r.f.camHand('wheel'); still = still && r.WK.drift === false && r.WK.handBy === k;
       eyeKept = eyeKept && r.eye.az === 1 && r.eye.azT === 1.2 && r.eye.el === 0.2 && r.eye.dist === 9; }
-    ok(allStop && named, '2 every kind stops the drift and names itself', kinds.length + ' kinds');
+    ok(allStop && named, '2 every kind stops the drift and the crash camera\'s own turn, and names itself', kinds.length + ' kinds');
     ok(still, '2 ...a second input changes nothing (it stays stopped, the first hand named)');
     const centred = run({ headYaw: 0.04, headLookL: 0.03 }).f.camHandStick(), looked = run({ headLookL: 0.6 }).f.camHandStick(), axis = run({ headPitch: -0.3 }).f.camHandStick();
     ok(!centred && looked && axis, '2 a centred stick does not stop it; the hat or a look axis does', [centred, looked, axis].join(' '));
@@ -85,6 +94,53 @@ function check(app, say) {
   // 3. the drift and its arming
   ok(/if \(WK\.drift\) \{ if \(cam\.mode === 'orbit'\) azT \+= WRECK_DRIFT \* frameDt\(\); else WK\.drift = false; \}/.test(app), '3 the drift turns only while WK.drift (and ends when the view leaves the orbit, as before)');
   ok(/flCamMode\('orbit'\); WK\.drift = true;/.test(app), '3 the crushed-cabin cut still arms it (the next crash starts it again)');
+  // 5. the tumbles, on the pure functions
+  const grabFn = h => { const i = app.indexOf(h); if (i < 0) return null; const b = bodyAt(app, h, i); return b ? app.slice(i, app.indexOf(b, i)) + b : null; };
+  const cpS = grabFn('function crashPose('), chS = grabFn('function chaseHdg('), turnM = /const CHASE_TURN = ([\d.]+);/.exec(app), dialM = /k: ([\d.]+), azMax: ([\d.]+), elMax: ([\d.]+), distK: ([\d.]+), el0: ([\d.]+), elTop: ([\d.]+), clear: ([\d.]+), pk: ([\d.]+), drift: ([\d.]+), still: ([\d.]+), blend: ([\d.]+)/.exec(app);
+  ok(!!(cpS && chS && turnM && dialM), '5 crashPose, chaseHdg, CHASE_TURN and the crash camera\'s dials found');
+  if (cpS && chS && turnM && dialM) {
+    const F = new Function('const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));\n' + cpS + '\n' + chS + '\nreturn { crashPose, chaseHdg, wrapPi };')();
+    const P = { k: +dialM[1], azMax: +dialM[2], elMax: +dialM[3], distK: +dialM[4], el0: +dialM[5], elTop: +dialM[6], clear: +dialM[7], pk: +dialM[8], drift: +dialM[9], still: +dialM[10] };
+    const TURN = +turnM[1], dt = 1 / 60, W = F.wrapPi;
+    // the chase: the old (atan2 of the tail, every frame) against the new (held past 70 deg, the turn limited as flCamera does)
+    const chase = att => { let H = null, po = null, mo = 0, mn = 0, jumps = 0;
+      for (let i = 0; i < 480; i++) { const xA = att(i * dt), o = Math.atan2(xA[2], xA[0]), h = F.chaseHdg(xA, H), pH = H;
+        H = H == null ? h : H + Math.max(-TURN * dt, Math.min(TURN * dt, W(h - H)));
+        if (po != null) { const so = Math.abs(W(o - po)); mo = Math.max(mo, so / dt); if (so > 1) jumps++; mn = Math.max(mn, Math.abs(W(H - pH)) / dt); } po = o; }
+      return { old: +mo.toFixed(2), jumps, now: +mn.toFixed(2) }; };
+    const dive = chase(t => { const p = (90 + 2 * Math.sin(2 * Math.PI * 1.5 * t)) * Math.PI / 180; return [-Math.cos(p), Math.sin(p), 0.002]; });
+    const loop = chase(t => { const th = 0.8 * t; return [-Math.cos(th), -Math.sin(th), 0.001]; });
+    const turn = chase(t => [-Math.cos(0.3 * t), 0, -Math.sin(0.3 * t)]);
+    ok(dive.jumps > 5 && dive.now <= 0.01, '5 a dive held at 88-92 deg: the chase holds its heading (the old one jumped half turns)', 'old ' + dive.old + ' rad/s, ' + dive.jumps + ' jumps; now ' + dive.now);
+    ok(loop.jumps >= 1 && loop.now <= TURN + 1e-6, '5 a loop: the reversal at its top is a swing under ' + TURN + ' rad/s, never a jump', 'old ' + loop.old + ', ' + loop.jumps + ' jumps; now ' + loop.now);
+    ok(Math.abs(turn.now - 0.3) < 0.01 && turn.jumps === 0, '5 a level turn: the chase follows it as before (0.3 rad/s)', 'now ' + turn.now);
+    // the crash camera on a cartwheel / break-up: the body yaw spins 3 rad/s (the old chase turned with it); the piece flies 30 m and stops
+    const D = 12 * 0.62, G = () => 0, S = { p: [0, 1, 0], az: 1, el: 0.15, dist: D, dir: 1 + W(Math.PI - 1), stillT: 0 };
+    let maxAz = 0, maxEl = 0, low = 1e9, lastAz = S.az;
+    for (let i = 0; i < 600; i++) { const t = i * dt, sp = t < 3 ? 20 * (1 - t / 3) : 0, x = -(t < 3 ? 20 * t - 10 * t * t / 3 : 30);
+      const a0 = S.az, e0 = S.el; F.crashPose(S, { p: [x, 1 + (t < 3 ? 2 * Math.abs(Math.sin(3 * t)) : 0), 0], sp, r: 4, D, g: G, block: null, hand: false }, P, dt);
+      maxAz = Math.max(maxAz, Math.abs(S.az - a0) / dt); maxEl = Math.max(maxEl, Math.abs(S.el - e0) / dt);
+      if (i > 120) low = Math.min(low, S.p[1] + S.dist * Math.sin(S.el)); lastAz = S.az; }
+    ok(maxAz <= P.azMax + 1e-6 && maxEl <= P.elMax + 1e-6, '5 a cartwheel (body yaw 3 rad/s) and break-up: the crash eye turns <= ' + P.azMax + ' rad/s, rises <= ' + P.elMax, 'az ' + maxAz.toFixed(3) + ', el ' + maxEl.toFixed(3) + ' (the old chase: 3 rad/s with the airframe)');
+    ok(Math.abs(S.dist - P.distK * D) < 0.05 && low >= P.clear - 0.3, '5 ...1.5x back and clear of the ground', 'dist ' + S.dist.toFixed(2) + ' of ' + (P.distK * D).toFixed(2) + ', the eye >= ' + low.toFixed(2) + ' m up');
+    const az5 = S.az; for (let i = 0; i < 120; i++) F.crashPose(S, { p: [-30, 1, 0], sp: 0, r: 4, D, g: G, block: null, hand: false }, P, dt);
+    ok(S.az > az5 + 0.05 && S.az - az5 < P.drift * 2 + 0.05, '5 the wreck still: the slow drift round it', ((S.az - az5) / 2).toFixed(3) + ' rad/s');
+    const H = Object.assign({}, S, { p: S.p.slice() }), azH = H.az, elH = H.el; for (let i = 0; i < 120; i++) F.crashPose(H, { p: [-30, 1, 0], sp: 0, r: 4, D, g: G, block: null, hand: true }, P, dt);
+    ok(H.az === azH && H.el === elH, '5 the hand took it: no turn and no rise of its own (the drift stopped)');
+    const Hi = { p: [0, 1, 0], az: 0, el: 0.1, dist: D, dir: 0, stillT: 0 }; for (let i = 0; i < 240; i++) F.crashPose(Hi, { p: [0, 1, 0], sp: 0, r: 4, D, g: (x) => (x > 2 ? 10 : 0), block: null, hand: false }, P, dt);
+    const eyeX = Hi.p[0] + Hi.dist * Math.cos(Hi.el), eyeY = Hi.p[1] + Hi.dist * Math.sin(Hi.el);
+    ok(eyeY >= 10 + P.clear - 0.3, '5 a bank behind the wreck: the eye slides up over it, the speed limit kept', 'eye ' + eyeY.toFixed(2) + ' m over a 10 m bank, el ' + Hi.el.toFixed(2));
+  }
+  // 6. the wiring
+  const cf = bodyAt(app, 'function crashCamFrame(yU, D)'), fc = bodyAt(app, 'function flCamera()');
+  ok(!!fc && fc.indexOf('crashCamFrame(yU, D)') > 0 && fc.indexOf('crashCamFrame(yU, D)') < fc.indexOf("if (cam.mode === 'chase') {"), '6 the crash camera runs before the chase writes its heading');
+  ok(!!cf && /flDmg && flDmg\.crashed/.test(cf) && /agl < 6 && yU\[1\] < 0\.2/.test(cf), '6 the trigger: the solver\'s crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground');
+  ok(!!cf && /crashPiece\(D\)/.test(cf) && /WK\.dm = D;/.test(app) && /Dm\.pc\[i\] === best/.test(app), '6 it looks at the largest piece still in one (the wreck\'s piece record)');
+  ok(!!cf && /camera\.up\.set\(0, 1, 0\)/.test(cf) && /C\.travel = Math\.atan2\(-v\[2\], -v\[0\]\)/.test(cf), '6 a level horizon; the direction from the travel BEFORE the hit');
+  ok(/crashcam=0/.test(app) && /if \(!C\.on \|\|/.test(cf || ''), '6 ?crashcam=0: the camera as before');
+  ok(/if \(CRASH_CAM\.S && !CRASH_CAM\.hand\) CRASH_CAM\.hand = kind;/.test(app), '6 any camera input (camHand) hands the crash camera over too');
+  ok(/S\.fly > 1\) \{ C\.from = /.test(cf || '') && /blend: 1\.5/.test(app) && /CB\.out > 0 && CB\.from/.test(app), '6 it flies on: the chase back over 1.5 s');
+  ok(/if \(cam\.mode === 'chase' \|\| cam\.mode === 'wing'\) azT = az \+ wrapPi\(azT - az\);/.test(app) && /flChaseH = flChaseH == null \? h : flChaseH \+ Math\.max\(-CHASE_TURN/.test(app), '6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN');
   return fails;
 }
 
@@ -107,6 +163,14 @@ if (SELF) {
   trial('a camHand that moves the eye', a => a.replace('function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } }', 'function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; eye.azT = eye.az; } }'));
   trial('a stick that stops on noise', a => a.replace('Math.abs(+HI.val(k) || 0) > 0.05', 'Math.abs(+HI.val(k) || 0) >= 0'));
   trial('the cut that no longer arms the drift', a => a.replace("flCamMode('orbit'); WK.drift = true;", "flCamMode('orbit');"));
+  trial('a chase that follows the tail through the vertical', a => a.replace('if (Math.abs(xA[1]) > 0.94 && prev != null && Number.isFinite(prev)) return prev;', ''));
+  trial('a chase turn without its limit', a => a.replace('const CHASE_TURN = 2.5;', 'const CHASE_TURN = 250;'));
+  trial('a crash eye without its speed limit', a => a.replace('const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = vmax * dt;', 'const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = 1e9;'));
+  trial('a crash eye that ignores the ground', a => a.replace('if ((!I.g || y >= I.g(x, z) + P.clear)', 'if ((true)'));
+  trial('a crash eye that turns under the hand', a => a.replace('if (!I.hand) { S.az = lim(', '{ S.az = lim('));
+  trial('the crash camera after the chase', a => a.replace("    if (!DMc && crashCamFrame(yU, D)) return;   // B22: the calm crash camera\n", ''));
+  trial('a crash eye that rolls', a => a.replace('dist = distT = S.dist; camera.up.set(0, 1, 0); }', 'dist = distT = S.dist; }'));
+  trial('the hand that leaves the crash camera on', a => a.replace(' if (CRASH_CAM.S && !CRASH_CAM.hand) CRASH_CAM.hand = kind;', ''));
   console.log(missed ? '  SELFTEST FAILED (' + missed + ' missed)' : '  selftest: every rule discriminates');
   if (missed) fails++;
 }

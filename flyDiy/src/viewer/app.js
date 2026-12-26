@@ -7468,7 +7468,7 @@
     if (WK.model && WK.model !== model) wreckHeal();
     let seized = false; const E = wreckEng();
     if (E) for (let k = 0; k < E.length; k++) if (E[k] && E[k].seized) { seized = true; break; }
-    const D = dmgNow();
+    const D = dmgNow(); WK.dm = D;   // (B22: the crash camera's pieces read the same state)
     // (G1861.5: a strike DRIVE graded - a brush or a bend - marks the prop without a seizure or a break)
     if (!seized) { const DV = wreckDrive(); if (DV) for (const x of DV) if (x && x.strike) { seized = true; break; } }
     if (!seized && !(D && (D.br.length || D.sS !== '0:0'))) { if (WK.model) wreckHeal(); return null; }
@@ -7565,7 +7565,46 @@
   // drag on the view (mouse or touch), a pinch, the middle / right drag, the wheel, the view key and buttons, a stick's look
   // hat or axes. Only the turn stops: the eye eases to where it was already going, so the picture never jumps
   const CAM_HAND_KINDS = ['pointer', 'drag', 'touch', 'pinch', 'pan', 'wheel', 'view', 'stick'];
-  function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } }
+  function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } if (CRASH_CAM.S && !CRASH_CAM.hand) CRASH_CAM.hand = kind; }
+  // B22: THE CALM CRASH CAMERA (A0's design for the user, 26 Dec). On a crash, a break-up, a hard hit or the aeroplane on its
+  // back by the ground, a chase / wing / orbit eye stops reading the airframe's heading (a tumble spun it with every turn,
+  // the roll too): it keeps the travel's direction from BEFORE the hit, a level horizon, no lead, and looks at the largest
+  // piece still in one through a smoothed point; a soft spring with a speed limit, backed off 1.5x and higher; the ground
+  // never between (the eye slides up, never jumps); the drift round the wreck once it is still. Any camera input of the
+  // player's hands it over at once and for good (camHand). It flies on (no crash, upright, off the ground): the chase back
+  // over 1.5 s. ?crashcam=0 = the camera as before. crashPose and chaseHdg are pure (GATE CRASHCAM runs them on tumbles)
+  const CRASH_CAM = { on: !(typeof location !== 'undefined' && /[?&]crashcam=0(&|$)/.test(location.search || '')),
+    k: 2.2, azMax: 0.5, elMax: 0.5, distK: 1.5, el0: 0.32, elTop: 1.2, clear: 2.5, pk: 4, drift: 0.14, still: 0.6, blend: 1.5,
+    S: null, hand: null, travel: null, out: 0, outT: 0, from: null };
+  const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+  // the pose: S { p (the eye's point), az, el, dist, dir (the held direction), stillT }, I { p (the piece's centre), sp (its
+  // speed), r (its half size), D (the chase distance), g(x, z) (the ground, or null), block(x, y, z) (a tree in the way, or
+  // null), hand }, P the dials, dt -> S, moved: the point eased (P.pk), az / el / dist sprung (P.k) under their speed limits
+  function crashPose(S, I, P, dt) {
+    const e = 1 - Math.exp(-P.pk * dt);
+    for (let j = 0; j < 3; j++) S.p[j] += (I.p[j] - S.p[j]) * e;
+    S.stillT = I.sp < P.still ? S.stillT + dt : 0;
+    if (!I.hand && S.stillT > 1) S.dir += P.drift * dt;                // the wreck still: the slow drift round it
+    const lim = (x, x0, vmax) => { const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = vmax * dt; return x0 + Math.max(-m, Math.min(m, d)); };
+    const distT = Math.max(P.distK * I.D, 3 * I.r);
+    let elT = P.el0;
+    for (let k = 0; k < 8; k++) {                                       // the ground or a tree between: higher, a step at a time
+      const c = Math.cos(elT), x = S.p[0] + distT * c * Math.cos(S.az), y = S.p[1] + distT * Math.sin(elT), z = S.p[2] + distT * c * Math.sin(S.az);
+      if ((!I.g || y >= I.g(x, z) + P.clear) && !(I.block && I.block(x, y, z))) break;
+      elT = Math.min(P.elTop, elT + 0.12);
+    }
+    if (!I.hand) { S.az = lim(S.az + wrapPi(S.dir - S.az), S.az, P.azMax); S.el = lim(elT, S.el, P.elMax); S.dist = lim(distT, S.dist, P.distK * 6); }
+    return S;
+  }
+  // the chase's heading (the TAIL's direction, as the chase stands), or `prev` held past 70 degrees of pitch (the user's 'camera
+  // spins': atan2 of a tail pointing up or down jumps half a turn at each wobble across the vertical - a dive held near 90
+  // degrees spun the eye back and forth; the flight path goes vertical with it and jumps the same). The one true reversal
+  // (a loop's top) is then a swing under CHASE_TURN rad/s, never a jump in one frame (flCamera)
+  const CHASE_TURN = 2.5;
+  function chaseHdg(xA, prev) {
+    if (Math.abs(xA[1]) > 0.94 && prev != null && Number.isFinite(prev)) return prev;
+    return Math.atan2(xA[2], xA[0]);
+  }
   const camHandStick = () => { const HI = typeof window !== 'undefined' && window.FLYDIY_INPUT; if (!HI || !HI.val) return false;
     for (const k of ['headLookL', 'headLookR', 'headLookU', 'headLookD', 'headYaw', 'headPitch']) if (Math.abs(+HI.val(k) || 0) > 0.05) return true;
     return false; };
@@ -22973,6 +23012,45 @@
     }
     GAUGE_CULL.last = { d, k, T: GAUGE_CULL.T }; GAUGE_CULL.n++;
   }
+  // B22: the crash camera's frame (crashPose above): true = it placed the eye this frame (flCamera writes nothing more)
+  const ccP = [0, 0, 0];
+  function crashPiece(D) {   // the largest piece still in one (D.pc: each node's piece, 0 the core) - its centre and half size
+    const p = sim.p, n = sim.n, Dm = WK.dm;
+    if (!Dm || !Dm.pc || !(Dm.nPc > 1)) { const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
+    const cnt = new Uint32Array(Dm.nPc); for (let i = 0; i < n; i++) { const q = Dm.pc[i]; if (q >= 0 && q < Dm.nPc) cnt[q]++; }
+    let best = 0; for (let q = 1; q < Dm.nPc; q++) if (cnt[q] > cnt[best]) best = q;
+    let x = 0, y = 0, z = 0, m = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) { x += p[i * 3]; y += p[i * 3 + 1]; z += p[i * 3 + 2]; m++; }
+    if (!m || !Number.isFinite(x + y + z)) { const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
+    ccP[0] = x / m; ccP[1] = y / m; ccP[2] = z / m;
+    let r = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) r = Math.max(r, Math.hypot(p[i * 3] - ccP[0], p[i * 3 + 2] - ccP[2]));
+    return Math.max(1, r);
+  }
+  function crashCamFrame(yU, D) {
+    const C = CRASH_CAM, fd = frameDt() > 1e-4 ? frameDt() : 1 / 60;
+    if (C.S && sim.t < C.S.t0 - 0.05) { C.S = null; C.hand = null; C.out = 0; }      // a new flight (the clock went back): no camera of the old crash
+    if (!C.on || driveOn() || cam.mode === 'cockpit' || cam.mode === 'free' || cam.mode === 'tower') return false;
+    const crashed = !!(flDmg && flDmg.crashed), agl = hudAgl(), onBack = agl < 6 && yU[1] < 0.2;
+    if (!C.S) {
+      const v = sim.cgVel ? sim.cgVel() : null;   // the travel BEFORE the hit: kept every frame it was flying
+      if (v && Math.hypot(v[0], v[2]) > 3 && !crashed && !onBack) C.travel = Math.atan2(-v[2], -v[0]);
+      if (!crashed && !onBack) return false;
+      const r = crashPiece(D), behind = C.travel == null ? az : C.travel;
+      C.S = { p: ccP.slice(), az, el, dist, dir: az + wrapPi(behind - az), stillT: 0, t0: sim.t, last: ccP.slice(), r, fly: 0 };
+      C.hand = null; C.out = 0;
+    }
+    const S = C.S, r = crashPiece(D);
+    const sp = Math.hypot(ccP[0] - S.last[0], ccP[1] - S.last[1], ccP[2] - S.last[2]) / fd; S.last[0] = ccP[0]; S.last[1] = ccP[1]; S.last[2] = ccP[2];
+    // it flies on (no crash verdict, upright, 10 m up for a second): the chase back over C.blend s
+    S.fly = (!crashed && yU[1] > 0.5 && agl > 10) ? S.fly + fd : 0;
+    if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; return false; }
+    const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
+    crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: null, hand: !!C.hand }, C, fd);
+    target.set(S.p[0], S.p[1], S.p[2]);
+    if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
+    else { S.az = az; S.el = el; S.dist = dist; }                                                    // the player's: it only follows the piece
+    return true;
+  }
+  let flChaseH = null, flChaseT = 0;   // B22: the chase's held / rate-limited heading (null: none yet - the next chase frame takes the airframe's)
   function flCamera() {
     if (!FL.ready) return;
     if (inGarage) {                       // the shed has the editor's camera
@@ -23050,6 +23128,9 @@
       }
       if (flyEye) { flyEye = null; setNear(CAM_NEAR); }
     } else if (flyEye) { flyEye = null; setNear(CAM_NEAR); }
+    if (cam.mode !== 'chase' || sim.t < flChaseT) flChaseH = null;   // (another view, or a new flight: the next chase starts from the airframe)
+    flChaseT = sim.t;
+    if (!DMc && crashCamFrame(yU, D)) return;   // B22: the calm crash camera
     if (cam.mode === 'chase') {
       // `hdg` is the direction of the TAIL — sim.axes()[0] is xAft, the
       // solver's body axis runs firewall -> tail post — and the eye sits on
@@ -23057,7 +23138,12 @@
       // hdg + PI until 2026-09-11: dead ahead, looking back down the
       // propeller, which is a head-on and not a chase (measured on the stand:
       // the eye 7 m in front of the spinner).
-      azT = hdg + cam.lead * flYawRate * 0.55;
+      if (DMc) azT = hdg + cam.lead * flYawRate * 0.55;
+      else {   // B22: the heading held past the vertical, the turn under CHASE_TURN (a loop's top swings, a wobble never spins it)
+        const h = chaseHdg(xA, flChaseH), fdc = frameDt() > 1e-4 ? frameDt() : 1 / 60;
+        flChaseH = flChaseH == null ? h : flChaseH + Math.max(-CHASE_TURN * fdc, Math.min(CHASE_TURN * fdc, wrapPi(h - flChaseH)));
+        azT = flChaseH + cam.lead * flYawRate * 0.55;
+      }
       elT = 0.15; distT = D * 0.62;
     } else if (cam.mode === 'wing') {
       azT = hdg - Math.PI / 2 + cam.lead * flYawRate * 0.35;
@@ -23075,6 +23161,14 @@
       elT = el = Math.asin(Math.max(-1, Math.min(1, dy / r)));
       distT = dist = Math.min(r, 6500);
     }
+    // B22: a chase / wing target never more than half a turn from the eye (the heading crossing +-180 deg swung it a whole
+    // turn); the way back from a crash camera that flew on, eased over CRASH_CAM.blend s from where it was
+    if (cam.mode === 'chase' || cam.mode === 'wing') azT = az + wrapPi(azT - az);
+    const CB = CRASH_CAM;
+    if (CB.out > 0 && CB.from) { CB.outT += frameDt() > 1e-4 ? frameDt() : 1 / 60; const t = Math.min(1, CB.outT / CB.out), w = t * t * (3 - 2 * t);
+      azT = CB.from.az + wrapPi(azT - CB.from.az) * w; elT = CB.from.el + (elT - CB.from.el) * w; distT = CB.from.dist + (distT - CB.from.dist) * w;
+      target.set(CB.from.p[0] + (target.x - CB.from.p[0]) * w, CB.from.p[1] + (target.y - CB.from.p[1]) * w, CB.from.p[2] + (target.z - CB.from.p[2]) * w);
+      if (t >= 1) { CB.out = 0; CB.from = null; } }
   }
   // A DRAG DROPS YOU BACK INTO ORBIT. A locked camera that fights the mouse is
   // the worst of both; the rail says which framing you are in, and taking hold
