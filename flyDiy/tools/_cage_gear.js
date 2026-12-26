@@ -4249,8 +4249,10 @@ PAGE.post = ctx => {
   // trim by default, borrowing the fuselage's colour — everything else in
   // the general bags stays on the gear's own hardware table
   const SM = typeof window !== 'undefined' && window.CAGE_SECMAT;
-  const spatM = () => (SM && SM('spat', { surf: 0, fieldM: 1, tint0: 0xcfd6de }))
-    || GG.gearMat('fair');
+  // WS-615: the section materials handed out are remembered - every mesh wearing one is named 'spat' below
+  const SPAT_MATS = new Set();
+  const spatM = () => { const m = SM && SM('spat', { surf: 0, fieldM: 1, tint0: 0xcfd6de });
+    if (m) { SPAT_MATS.add(m); return m; } return GG.gearMat('fair'); };
   // ...and only when there ARE spats: the section registry lists what this
   // build actually drew, and an empty bag draws nothing
   for (const k in bags) {
@@ -4395,6 +4397,11 @@ PAGE.post = ctx => {
       group.add(g);
     }
   }
+  // WS-615 (A0 26 Dec, "the honest section name"): EVERY FAIRING ON THE SPAT SECTION SAYS SO, as every sectioned mesh
+  // does (userData.matNames): the join buckets it as 'spat' and the flight finds its own livery area (app.js tags a
+  // part by its payload's section). The gear kit's meshes named none, so a fairing flew sectionless and a layer 'on
+  // the part' stood in the garage only. All the fairings are made by here (the castor's parts last).
+  if (SPAT_MATS.size) group.traverse(o => { if (o.isMesh && SPAT_MATS.has(o.material)) o.userData.matNames = ['spat']; });
 
   // ---- THE GROUND COMES TO THE AEROPLANE ---------------------------------
   // The bench pitches the whole machine until the extreme contacts share a
