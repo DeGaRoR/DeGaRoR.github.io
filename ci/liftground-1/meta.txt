@@ -1,0 +1,5 @@
+JOB liftground-1; P 51ca99bda3ee79cf4d235a2a5f331020b806b1d4 HEAD 51ca99bda3ee79cf4d235a2a5f331020b806b1d4; B 51b0cbf4a9574768a69fbe7121626a27aa786ef8 HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8
+start 2026-12-26T18:14:01Z; RUNNING
+each side: node tools/build.js; then per batch: node tools/run_gates.js --no-build --jobs=2 --verbose --only=<batch>; a gate killed or without a GATE line: once more alone --jobs=1
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none

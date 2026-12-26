@@ -1,0 +1,15 @@
+RUNNING liftground-1: P (51ca99bda3): PASS 0 / FAIL 0 / NO VERDICT 0 / not run 4; B (51b0cbf4a9): PASS 0 / FAIL 0 / NO VERDICT 0 / not run 4
+JOB liftground-1 (* Pilot) on WORKER-5: P 51ca99bda3ee79cf4d235a2a5f331020b806b1d4 (HEAD 51ca99bda3ee79cf4d235a2a5f331020b806b1d4; claude/pilot-hopbrake-2 = HOP-BRAKE alone; re-based before start: the climb law withdrawn, earlier P on claude/pilot-liftground-1/-2 dropped), 193b449a6, then this final P (193b449a6 + HOP-BRAKE)), B 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8); both built here, testing only, never committed
+B note: B = physics-trial-3 51b0cbf4a9, P's parent. Shrunk to 4 gates (* Pilot, on A0's order); run after A0's trial-4 lists 5 and 6.
+Batches (--jobs=2), P then B each: ALTIPORT,SKIS,DMGTYRE,PILOTMATRIX
+
+gate         | P 51ca99bda3                                            | B 51b0cbf4a9
+ALTIPORT     | not run yet                                             | not run yet
+SKIS         | not run yet                                             | not run yet
+DMGTYRE      | not run yet                                             | not run yet
+PILOTMATRIX  | not run yet                                             | not run yet
+
+== FAIL rows, word for word ([both] / [only P] / [only B] by the row text)
+
+== P's logs: every line with 'rising-ground', 'the ground past the end' or 'not taking off this way' (gate = the === block it is in)
+  none
