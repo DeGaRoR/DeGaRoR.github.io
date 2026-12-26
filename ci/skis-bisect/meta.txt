@@ -1,0 +1,5 @@
+JOB skis-bisect (* A0 REDS, urgent: tonight's release verdict); out claude/ci-results-skis-bisect
+start 2026-12-26T23:55:48Z; RUNNING
+points, in order: e1957d192a46e09ff299bcc73bb32e49b884e126 65dffa1d5397c6802dcc53b0887f05a95c7468a1 3ad5a5b22fbfa4bc9c76afd3545af7398823443a 186e652de6dbe748e4f416f056008338247e62f0 acdde9006eb5ee89b3ffa429cd6f245c2a287924 3774b173dfda0b20123646bda30abf49dc4914f7
+per point, in one detached worktree: git checkout -q -f $c; git rev-parse HEAD = $c else MISMATCH (skipped); cd flyDiy && node tools/build.js > /dev/null && node tools/_skis_check.js > out_$c.txt 2>&1 (the out file kept here); never a checkout after a build
+builds testing only, never committed; nproc 4; 15 GB; node v22.23.5; alone on this machine

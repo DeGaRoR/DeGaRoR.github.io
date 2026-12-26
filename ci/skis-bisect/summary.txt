@@ -1,0 +1,21 @@
+RUNNING skis-bisect
+(per point: HEAD, build rc, GATE SKIS, the build_v7_ultralight row first, then every FAIL row whole)
+
+== e1957d192a
+  not run yet
+
+== 65dffa1d53
+  not run yet
+
+== 3ad5a5b22f
+  not run yet
+
+== 186e652de6
+  not run yet
+
+== acdde9006e
+  not run yet
+
+== 3774b173df
+  not run yet
+
