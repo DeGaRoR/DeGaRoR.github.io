@@ -1,0 +1,11 @@
+ 41 Super Petrel LS        72 s
+ 53 Ruckus Solo 103        28 s
+ 54 Ruckus Back-Country    18 s
+ 61 Electric trainer       38 s
+ 85 Archaeopteryx-alike    73 s
+ 97 LS4-alike              51 s
+ 18 mosquito               39 s
+108 Garage Touring Prototy 30 s
+110 Pipistrel Starter      33 s
+111 Risen                  30 s
+  - superpetrel_V4_1.json  112 s

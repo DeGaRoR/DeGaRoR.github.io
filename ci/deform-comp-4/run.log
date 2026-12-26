@@ -1,0 +1,16 @@
+DONE deform-comp
+00457e2f319d5690143eb84f28a4b85997a1b7a4 HEAD 00457e2f31
+build rc 0
+probe rc 0 02:03:28
+== probe_00457e2f319d56.txt
+ 41 Super Petrel LS        [carbon] | unsized | first break 5.75 g vs ultimate 5.70 (holds, +0.8 %) | wing carbon bond kink WF-WB | first group wing1L:interplane at 22.85 g
+ 53 Ruckus Solo 103        [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 54 Ruckus Back-Country    [carbon] | unsized | first break 6.22 g vs ultimate 5.70 (holds, +9.2 %) | wing tubeFabric fitting tension JS-WR | first group wing0R:strut at 6.22 g
+ 61 Electric trainer       [glass] | unsized | first break 4.46 g vs ultimate 5.70 (UNDER, -21.7 %) | wing glass member tension WB-WB | first group wing0R:root at 4.46 g
+ 85 Archaeopteryx-alike    [carbon] | unsized | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing carbon bond tension WF-WR | first group wing0L:strut at 6.36 g
+ 97 LS4-alike              [glass] | unsized | first break 3.14 g vs ultimate 7.95 (UNDER, -60.6 %) | wing glass member tension WB-WB | first group wing0R:root at 3.85 g
+ 18 mosquito               [carbon] | unsized | first break 4.51 g vs ultimate 5.70 (UNDER, -20.8 %) | wing carbon member kink WF-WF | first group wing0R:root at 5.51 g
+108 Garage Touring Prototy [glass] | unsized | first break 5.60 g vs ultimate 5.70 (UNDER, -1.7 %) | wing glass bond tension WB-WB | first group wing0R:root at 5.65 g
+110 Pipistrel Starter      [glass] | unsized | first break 6.08 g vs ultimate 5.70 (holds, +6.7 %) | wing glass fitting tension WF-S1TR | first group wing0L:root at 6.08 g
+111 Risen                  [carbon] | unsized | first break 5.98 g vs ultimate 5.70 (holds, +5.0 %) | wing carbon member kink WF-WF | first group wing0R:root at 6.08 g
+  - superpetrel_V4_1.json  [carbon] | unsized | first break 5.41 g vs ultimate 5.70 (UNDER, -5.0 %) | wing carbon member kink WF-WF | first group wing1L:root at 6.70 g
