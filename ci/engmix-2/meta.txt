@@ -1,1 +1,2 @@
 job engmix-2 (* Engines · heat); tree 5c019431f2056c2550ea7378b21e0805ac6c38cc (want 5c019431f2056c2550ea7378b21e0805ac6c38cc); fix 3a51bcd7a in its history; nproc 4; UTC start 2026-12-26T15:35:35Z; run as bash ci/engmix2/run.sh "$PWD/out-engmix-2" from the tree root, unchanged
+UTC end 2026-12-26T15:36:01Z; HEAD after 5c019431f2056c2550ea7378b21e0805ac6c38cc; kills 0

@@ -1,0 +1,4 @@
+build exit 0
+engmix exit 1
+ENGMIX: FAIL (3)
+DONE
