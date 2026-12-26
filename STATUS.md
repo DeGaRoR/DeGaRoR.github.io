@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:06:05Z (UTC)
+- updated: 2026-12-26T18:06:34Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: probematch-fc (* Livery (for Brutus-2 batch 2; changed on A0's order ~15:5xZ: tree d2a89b5dc, INSTANT added); ref d2a89b5dc)
-- last progress: 2026-12-26T18:06:05Z probematch-fc: started
+- running: probematch-fc (* Livery; alone)
+- last progress: 2026-12-26T18:06:34Z SAVING MODE over; lane resumed (probematch-fc, then card2-1/-3/-2/-4)
 
 ## Queue (in order)
-SAVING MODE until 26 Dec 19:00 local, HELD: (stopped at 20:48Z, 2 s into line 10; resumes at line 10) (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
+RUNNING: probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -183,3 +183,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - DROPPED ws629-3 (2026-12-25T21:24:30Z; * World and * A0 REDS: moved to WORKER-3). Never started; nothing more is pushed to claude/ci-results-ws629-3 (only its QUEUED line, from 17:2xZ, is there). Noted: master moved to Brutus-3 e1957d192a tonight; jobs keep the SHAs written in them.
 - SAVING MODE (2026-12-25T21:41:47Z), * A0 REDS: 'let your running job end, then STOP; HOLD fullt4-7 and card2-1..4 until after 26 Dec 19:00 local (credits)'. fullt4-7 (running, line 11 of 12) is let to end; then nothing starts. Held, in order: probematch-fc, card2-1, card2-3, card2-2, card2-4, regroup-oo-b's reruns, Deform's pair (jobs/held-saving/).
 - 2026-12-25T22:17:28Z: WORKER-6 set itself a wake-up for 26 Dec 18:05Z (19:05 local, +01:00) to resume the held lane; finish-t47.sh closes reds-fullt4-7 on its own when its runner exits.
+- 2026-12-26T18:06:34Z: SAVING MODE over (26 Dec 19:00 local); no newer order. The container had restarted just before (up 0 min); /workspace/worker6 intact. reds-fullt4-7's DONE line was on the remote (d60ef4e45). The lane resumed: probematch-fc first.
