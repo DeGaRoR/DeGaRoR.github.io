@@ -1,0 +1,14 @@
+JOB garage-picfresh-1b (for * Garage, b08 "planes in the picker with no picture"; A0: tonight's reds release, FRONT SLOT, before any queued job). NO HELPER, your own container. Any main worker. MOVED from W4 (A0 20:33): run it NOW, ahead of everything queued.
+ref: claude/ci/picfresh-1 @ 6a73763c91 (on e1957d192a; sources only: build first. Its tip commit is a probe file for the test copy only, not in the ready)
+from flyDiy/:
+  node tools/build.js
+  node tools/_picfresh_check.js --selftest
+  git show e1957d192a:flyDiy/sw.js > out/sw_old.js
+  node tools/_picfresh_check.js --sw out/sw_old.js      (EXPECTED to FAIL: the old worker - proof the gate sees the fault)
+  node tools/run_gates.js --only=PICFRESH,PWA,UPDATE,LAZY,ROUTE,BUILT,FETCHQUIET,MEDIA,PLANELISTS,FLEET --jobs=2
+  node tools/_picfresh_warm.js --out out/warm            (one soft-GL page loaded 3 times; cap 50 min; a failure here does not stop the job)
+  node tools/_picfresh_check.js --sw out/sw_old.js --replay out/warm/warm.json
+  node tools/_picfresh_check.js --replay out/warm/warm.json
+  node tools/_picfresh_check.js --sw out/sw_old.js --replay out/warm/fleet.json
+  node tools/_picfresh_check.js --replay out/warm/fleet.json
+out: claude/ci-results-garage-picfresh-1b (hyphen): every log, summary.txt (RUNNING line first, then DONE), out/warm/*.json. Never commit or push a build.
