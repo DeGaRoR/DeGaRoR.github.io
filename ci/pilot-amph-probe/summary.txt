@@ -1,8 +1,7 @@
-RUNNING 2026-12-26T18:21:14Z - arm A re-run on claude/pilot-amph-probe-3 e9ae5f01986dc87fbc6c6ba9aed19fe07f9fc298 (HEAD checked; only amph_probe.js line 11 differs from -2), as * Pilot asked via A0 REDS; arm B stays as run on 0284f8483f.
-DONE pilot-amph-probe 2026-12-26T18:20:01Z (ref 0284f8483f6f9b3128c3745da0c883956d457076; four runs)
-== amph_A_circuit (exit 1, 1 s)
+DONE pilot-amph-probe 2026-12-26T18:22:02Z: arm A re-run on e9ae5f01986dc87fbc6c6ba9aed19fe07f9fc298 (claude/pilot-amph-probe-3, HEAD checked) - it fails again the same way; arm B as run on 0284f8483f.
+== amph_A_circuit on e9ae5f0198 (exit 1, 1 s)
 TypeError: Cannot read properties of undefined (reading 'find')
-== amph_A_sea (exit 1, 0 s)
+== amph_A_sea on e9ae5f0198 (exit 1, 1 s)
 TypeError: Cannot read properties of undefined (reading 'find')
 == amph_B_circuit (exit 1, 16 s)
 ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
@@ -12,9 +11,8 @@ Error: unknown aerodrome CIRCUIT
 ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
 RESULT arm B outcome rejected-takeoff t 5 handle up/down changes 0 / 0 phases >
 
-Logs whole: amph_{A,B}_{circuit,sea}.log; the builds the probe wrote: amph_A.json, amph_B.json (the last run of each arm).
+Arm A, where it stops (WORKER-9, read only; nothing changed): amph_probe.js:11:27, D.ARCHETYPES is undefined - now D = require('_cage_design.js'), and that API has no ARCHETYPES on this tree (its keys include designBake, WING_ARCH, FIN_ARCH; 27 keys).
+The list moved: _test_planes.js line 1 says "TEST PLANES (ARCHETYPES RETIRED, the user 24 Dec 2026 ...)"; the literal "const ARCHETYPES = [" is at _test_planes.js:55, built per design API by tableOf(D). That module exports: of, TEST_PLANES, testPlane, testInactive (not ARCHETYPES). A one-line check here: require('_test_planes.js').of(D) returns an object, not an array, so the probe's .find needs whatever accessor Pilot means to use.
+Arm B, as before: CIRCUIT throws "unknown aerodrome CIRCUIT" (pilot_trace.js:163); cb_sea runs, ABORT at t 0 with the gear down and locked, rejected-takeoff at t 5, the handle never moves.
 
-Where it stops (WORKER-9, read from the logs; diagnose only, nothing changed):
-- Arm A, both runs: amph_probe.js:11:27 - "D.ARCHETYPES.find": BJ.loadPanel() returns a D without ARCHETYPES on this tree, so arm A builds nothing and never flies.
-- Arm B CIRCUIT: pilot_trace.js:163 throws "unknown aerodrome CIRCUIT": on this tree runTrace takes 'to' as an aerodrome key, and CIRCUIT is not one. The build loads (floats, amph true, hydraulic retract).
-- Arm B cb_sea (jolene w1): it runs. At t 0 the phase is ABORT with the handle down (1), gear locked, weight on wheels, 3 points on the ground; t 1 STOPPED; outcome rejected-takeoff at t 5. The handle never moves (0 up / 0 down).
+Logs whole: amph_A_circuit.log and amph_A_sea.log are the e9ae5f0198 re-runs (they overwrite the 0284f8483f ones, as asked); amph_B_*.log from 0284f8483f; amph_B.json is the build arm B wrote.
