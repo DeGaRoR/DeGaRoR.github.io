@@ -1,0 +1,7 @@
+GATE PICFRESH: out/sw_old.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+  SHOWN: 52 player rows, each with its build file, its picture and its hero
+  FAIL FRESH: 599 of 599 list pictures / indexes answered from a stale cache: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL SWR: 98 of 98 other un-hashed files did not answer from the cache at once and refresh behind: media/fonts/OFL-alfaslabone.txt (through, cache stale), media/fonts/OFL-barlowcondensed.txt (through, cache stale), media/fonts/OFL-greatvibes.txt (through, cache stale), media/fonts/OFL-jost.txt (through, cache stale)
+  FAIL OFFLINE: 697 of 697 un-hashed files gave nothing offline: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL HASHED: 586 of 586 hashed files went to the network over a cache hit: media/chars/elizabeth.b98259f7.json, media/city/jolene/metlakatla/c_m3_m17.96d4b65b.bin, media/city/jolene/metlakatla/c_m7_m17.d28bdd92.bin, media/fonts/alfa-slab-one-400.25afe043.woff
+GATE PICFRESH: FAIL (4)
