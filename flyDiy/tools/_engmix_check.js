@@ -43,7 +43,7 @@ const pp = LB.loadBuild(PP).spec, tri = LB.loadBuild(TRI).spec;
 function run(spec, on) {
   R.engMix = !!on;
   try {
-    const S = C.resolveSpec(clone(spec)), def = C.buildGen(clone(spec));
+    const S = C.resolveSpec(clone(spec)).spec, def = C.buildGen(clone(spec));
     const m = def.nodes.reduce((a, n) => a + (n.m || 0), 0);
     const cgx = def.nodes.reduce((a, n) => a + (n.m || 0) * n.p[0], 0) / m;
     const L = (def.parts && def.parts.ledger) || {};
