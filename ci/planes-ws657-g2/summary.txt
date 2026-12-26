@@ -1,1 +1,70 @@
-RUNNING planes-ws657-g2 (* Planes) on WORKER-4 since 18:13Z (WORKER-4 own container, alone; the Pilot reds helper's recut2-base is done and none of its jobs waits; one would go next)
+RUNNING planes-ws657-g2 (partial: a) and b) done; ARCHETYPES has no verdict yet, its one uncapped rerun alone is queued on WORKER-4)
+ref 48f63c0d7bc7ca2c995f21309309730f3e521213 HEAD 48f63c0d7bc7ca2c995f21309309730f3e521213
+
+a) verdict lines:
+   GATE TAILWHEEL: FAIL (5)
+   ARCHETYPES: NO VERDICT (cut at its 3600 s timeout in the --jobs=1 battery: "ARCHETYPES FAIL 3600.1 s", no GATE line); one rerun alone, every timeout 3 h, is queued on WORKER-4
+   GATE COMMITHYGIENE: PASS
+
+a) every FAIL line (battery, gates.log):
+     FAIL E it turns 180 deg on the brake in null s within 0.37 spans
+     FAIL E it takes off, flies HOME's circuit and lands (1.61 m/s), the roll-out 140.84 deg (< 20)
+     FAIL I down & out: turns 180 deg on the brake in null s within 0.33 spans
+     FAIL I up & in: turns 180 deg on the brake in null s within 0.35 spans
+     FAIL I up & out: turns 180 deg on the brake in null s within 0.35 spans
+     FAIL   Caravan-alike: the circuit completes — null
+     FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+
+TAILWHEEL section E. (full):
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 5.65 deg tail-down
+  FAIL E it turns 180 deg on the brake in null s within 0.37 spans
+  FAIL E it takes off, flies HOME's circuit and lands (1.61 m/s), the roll-out 140.84 deg (< 20)
+
+TAILWHEEL section I. (full):
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 4.26 deg tail-down
+  FAIL I down & out: turns 180 deg on the brake in null s within 0.33 spans
+  ok   I down & out: takes off, flies HOME's circuit and lands (2.06 m/s), the roll-out 1.96 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 8.31 deg tail-down
+  FAIL I up & in: turns 180 deg on the brake in null s within 0.35 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (1.67 m/s), the roll-out 3.31 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 8.31 deg tail-down
+  FAIL I up & out: turns 180 deg on the brake in null s within 0.35 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (1.67 m/s), the roll-out 3.14 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+
+ARCHETYPES, the Archaeopteryx-alike lines (gates.log, the cut run):
+  Archaeopteryx-alike: flies the LISTED card builds/archaeopteryx_2026-11-10.json (the game's load door, its drawn tail)
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 16.0/22 · Vs 11.5/16 · wingLoad 13.0/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  ok     Archaeopteryx-alike: the circuit completes
+  ok     Archaeopteryx-alike: full stop inside 900 s
+
+b) tw_probe --build twinfailiv --case stand,pivot,circuit (twinfail.json):
+{"case":"stand","build":"twinfailiv","tailContacts":2,"tailClear":[0,0],"deckDeg":9.59,"contacts":{"mains":[true,true],"tw":true,"water":false},"smaxPct":1.48,"mode":1,"tailType":"twinBoom","iv":30,"vAngle":33}
+{"case":"pivot","build":"twinfailiv","twTrackMaxOfArc":1,"thr":0.5,"t180":5.98,"turnedDeg":-219,"cgOffMax":1.95,"spanM":9,"withinSpans":0.22,"castAt":1.28,"relockAfterReleaseS":5.03,"endState":[0,0],"drift12sDeg":5.26,"Vend":1.92,"crashed":false}
+{"case":"circuit","build":"twinfailiv","phases":"HOLD@0 ROLL@2 LIFTOFF@14 CLIMB@22 CROSSWIND@60 DOWNWIND@86 GLIDE@135 FLARE@224 ROLLOUT@226 STOPPED@233","rollDist":154.34,"rollHdgMaxDeg":0.36,"rolloutHdgMaxDeg":161.13,"touchdowns":[{"t":226.1,"sink":2.31,"V":25.06}],"twFoverHold":{"HOLD":0.01,"ROLL":0.04,"LIFTOFF":0,"CLIMB":0,"CROSSWIND":0,"DOWNWIND":0,"GLIDE":0,"FLARE":0,"ROLLOUT":0.99,"STOPPED":0.93},"breakouts":["ROLLOUT@230.63"],"lockUnlockedOnRunwaySteps":0,"crashed":false,"reason":null}
+
+b) tw_probe --build twiniv --case stand,pivot,circuit (dart20.json):
+{"case":"stand","build":"twiniv","tailContacts":2,"tailClear":[0,0],"deckDeg":5.65,"contacts":{"mains":[true,true],"tw":true,"water":false},"smaxPct":1.34,"mode":1,"tailType":"twinBoom","iv":30,"vAngle":33}
+{"case":"pivot","build":"twiniv","twTrackMaxOfArc":0.9,"thr":0.5,"t180":null,"turnedDeg":-24,"cgOffMax":3.41,"spanM":9.3,"withinSpans":0.37,"castAt":null,"relockAfterReleaseS":0,"endState":[0,0],"drift12sDeg":0.08,"Vend":1.95,"crashed":false}
+{"case":"circuit","build":"twiniv","phases":"HOLD@0 ROLL@2 LIFTOFF@21 CLIMB@29 CROSSWIND@51 DOWNWIND@84 BASE@175 FINAL@212 FLARE@276 ROLLOUT@280","rollDist":420.42,"rollHdgMaxDeg":0.24,"rolloutHdgMaxDeg":140.84,"touchdowns":[{"t":279.75,"sink":1.61,"V":33.7}],"twFoverHold":{"HOLD":0.07,"ROLL":0.1,"LIFTOFF":0.02,"CLIMB":0.02,"CROSSWIND":0.02,"DOWNWIND":0.02,"BASE":0.02,"FINAL":0.02,"FLARE":0.02,"ROLLOUT":0.99},"breakouts":["ROLLOUT@282.72"],"lockUnlockedOnRunwaySteps":0,"crashed":true,"reason":"a tail member broke"}
+
+steps (exit codes, UTC times):
+build exit 0 start 2026-12-26T18:15:20Z end 2026-12-26T18:15:22Z
+a) gates exit 1 start 2026-12-26T18:15:22Z end 2026-12-26T19:26:52Z; kills 0
+b) tw_probe twinfailiv exit 0 start 2026-12-26T19:26:55Z end 2026-12-26T19:28:33Z
+b) tw_probe twiniv exit 0 start 2026-12-26T19:28:33Z end 2026-12-26T19:31:42Z
