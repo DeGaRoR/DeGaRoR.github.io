@@ -1,0 +1,1 @@
+QUEUED tsprobe-1 on WORKER-7 at 2026-12-26T18:22:43Z: starts alone right after pavtile-1 (FRAMECOST is in it; the INSTANT probe at 8 GB cannot share the box)
