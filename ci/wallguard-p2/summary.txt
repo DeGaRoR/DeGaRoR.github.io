@@ -1,1 +1,1 @@
-QUEUED wallguard-p2 on WORKER-8 (2026-12-26T18:48:29Z): not dropped; 1st - after reds-rr-3 (A0 REDS put the reds release's full count first; running since 18:47Z, 13 lines, likely some hours); ~1.5 h. The 19:15Z guess no longer holds.
+QUEUED wallguard-p2 on WORKER-8 (2026-12-26T21:54:27Z): not dropped, HELD. A0 REDS put Brutus-4's items first: reds-rrf-3 (running), reds-plk-3, seedfix-2-cloud, then GROUND-CEIL-2 (A0 asked this worker to stay free for it). Order after those: wallguard-p2, wallmirror-2, ws546-1. Earlier time guesses no longer hold.
