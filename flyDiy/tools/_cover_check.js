@@ -1156,5 +1156,27 @@ try { const R = [['the instanced ring', A], ['the batched ring', Bt], ['the fiel
     say.push(n + ' ' + under.length + ' objects, ' + met + ' walked, ' + off + ' off'); if (!under.length || met !== 0 || off) bad.push(n); }
   ok(!bad.length, '23 the rings stand still: none of their objects is walked, and each is where the walk would put it', say.join('; '));
 } catch (e) { ok(false, '23 the rings stand still', (e && e.stack || String(e)).slice(0, 300)); }
+// 24 PLANT-DESK (the user 26 Dec, tuned live: "start with this please"; the trees' shine "full off"): the shaders' defaults ARE the panel's
+//    table (plant_desk.js GAME) - grass / bushes / 3D trees (trees.js) and the distant cards (render_world.js) - the trees' leaves compile their
+//    specular out (outside the tuning page), and the panel is inert without ?plantdesk=1 (it returns at its first lines; the build loads it)
+try { const rd = n => require('fs').readFileSync(path.join(__dirname, '..', n), 'utf8'), T = rd('src/viewer/trees.js'), RW = rd('src/viewer/render_world.js'), PD = rd('src/viewer/plant_desk.js'), BJ = rd('tools/build.js');
+  const num = (src, re) => { const m = re.exec(src); return m ? +m[1] : NaN; }, v4 = (src, re) => { const m = re.exec(src); return m ? m.slice(1, 4).map(Number) : [NaN, NaN, NaN]; };
+  const gm = /const GAME = (\{[\s\S]*?\} \});/.exec(PD), G = gm ? Function('return ' + gm[1])() : null, say = [], bad = [];
+  const pl = /const PLANT = \{ shrub: \{ spec: \{ value: ([0-9.]+) \}, wrapK: \{ value: ([0-9.]+) \}, sssK: \{ value: ([0-9.-]+) \}[^}]*\} \}, tree: \{ spec: \{ value: ([0-9.]+) \}, wrapK: \{ value: ([0-9.]+) \}, sssK: \{ value: ([0-9.-]+) \}/.exec(T) || [];
+  const code = {
+    grass: { spec: num(T, /const U_GSPEC = \{ value: ([0-9.]+) \}/), wrap: num(T, /U_GWRAPK = \{ value: ([0-9.-]+) \}/), glow: num(T, /const U_GSSSK = \{ value: ([0-9.-]+) \}/), ground: num(T, /const U_GGROUND = \{ value: ([0-9.]+) \}/),
+      bri: v4(T, /U_GTONE = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(T, /U_GTONE = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(T, /U_GTONE = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] },
+    bushes: { spec: +pl[1], wrap: +pl[2], glow: +pl[3], bri: v4(T, /PLANT\.shrub\.tone\.value\.set\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(T, /PLANT\.shrub\.tone\.value\.set\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(T, /PLANT\.shrub\.tone\.value\.set\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] },
+    trees: { spec: +pl[4], wrap: +pl[5], glow: +pl[6], bri: 1, warm: 0, sat: 1 },
+    distant: { spec: num(RW, /const uISpec = \{ value: ([0-9.]+) \}/), glow: num(RW, /uIWrapK = \{ value: ([0-9.]+) \}/), bri: v4(RW, /uITone = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(RW, /uITone = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(RW, /uITone = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] } };
+  if (!G) bad.push('no GAME table in plant_desk.js');
+  else for (const g in G) for (const k in G[g]) { const c = code[g] && code[g][k]; if (!(Math.abs(c - G[g][k]) < 1e-9)) bad.push(g + '.' + k + ' code ' + c + ' panel ' + G[g][k]); }
+  if (!/PLANT\.tree\.tone|for \(const k in PLANT\) PLANT\[k\]\.tone = \{ value: new THREE\.Vector4\(1, 0, 1, 0\) \}/.test(T)) bad.push('the trees\' tone is not neutral');
+  if (!/\(NOSPEC \|\| \(!DESK && \(kind \|\| 'tree'\) === 'tree'\)\)\) sh\.fragmentShader = noSpecFS\(/.test(T)) bad.push('the trees\' leaves do not compile their specular out');
+  if (!/get\('plantdesk'\) === '1'; \} catch \(e\) \{\}\n  if \(!on\) return;/.test(PD)) bad.push('the panel is not inert without ?plantdesk=1');
+  if (!/'plant_desk\.js'/.test(BJ)) bad.push('the build does not load plant_desk.js');
+  if (G) say.push(Object.keys(G).map(g => g + ' ' + G[g].spec + '/' + G[g].glow).join(', '));
+  ok(!bad.length, '24 the plants\' look is the user\'s (shine / glow per group = the panel\'s table), the trees\' leaves without specular, the panel only behind its flag', bad.length ? bad.join('; ') : say.join(''));
+} catch (e) { ok(false, '24 the plants\' look', (e && e.stack || String(e)).slice(0, 300)); }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

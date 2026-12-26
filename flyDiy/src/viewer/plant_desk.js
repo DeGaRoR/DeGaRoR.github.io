@@ -8,7 +8,7 @@
 // read (trees.js TREE_LEAF.grassSpec/grassSSSK/grassWrapK/grassGround/grassTone, TREE_LEAF.plant.shrub|tree.spec/sssK/wrapK/tone; render_world.js
 // TREE_LOD.impSpec/impWrapK/impTone): no rebuild, no relink. The bark keeps its own (the dials ride the leaf parts only).
 // Buttons: the sun low in front / beside / behind / high (the aeroplane turned on the ground, the clock stopped); views outside / cabin / low
-// flight / a treeline at the hand-over; hold ` (backquote) or the button = the live game's values, let go = yours; reset per group; starting points.
+// flight / a treeline at the hand-over; hold ` (backquote) or the button = the game's defaults (the user's look of 26 Dec), let go = yours; reset per group; starting points.
 // "Copy my values": a short text (also on the clipboard); yours stay in localStorage 'flydiy.plantdesk' across reloads.
 // Console: PLANTDESK.get() / .set({ grass: { spec: 0 } }) / .copy() / .game() / .reset('grass') / .sun('front') / .view('cabin').
 // Straight into the scene: the route is set to the Plateau (w15) and Go pressed once the shed is ready (the player's own route put back once flying).
@@ -48,11 +48,14 @@
   // the sliders: [key, label, min, max, step]; 'glow' on the distant cards scales their wrap and glow together (one dial in their shader)
   const FIELDS = [['spec', 'shine', 0, 1, 0.01], ['glow', 'sun through leaves', 0, 1.5, 0.01], ['wrap', 'wrap (soft light)', 0, 1.5, 0.01],
     ['ground', 'ground light share', 0, 1, 0.01], ['bri', 'brightness', 0.3, 1.7, 0.01], ['warm', 'warmth', -1, 1, 0.01], ['sat', 'saturation', 0, 1.6, 0.01]];
-  // THE LIVE GAME's values (master): the grass at its own light (GRASS-GROUND off - its ready is held), everything at 1, tones neutral
-  const GAME = { grass: { spec: 1, glow: 1, wrap: 1, ground: 0, bri: 1, warm: 0, sat: 1 }, bushes: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 },
+  // THE GAME's values = the shaders' defaults (the user's look, 26 Dec 21:31: trees.js THE USER'S LOOK; GATE COVER 24 holds the two tables equal)
+  const GAME = { grass: { spec: 0.05, glow: 1.05, wrap: 1.15, ground: 0, bri: 0.99, warm: 0.01, sat: 1 }, bushes: { spec: 0.17, glow: 0.69, wrap: 1.24, bri: 1.06, warm: 0, sat: 1 },
+    trees: { spec: 0, glow: 0.88, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 0.21, glow: 0.68, bri: 0.98, warm: 0, sat: 1 } };
+  // the look before it (master up to 26 Dec): everything at 1, the grass at its own light
+  const BEFORE = { grass: { spec: 1, glow: 1, wrap: 1, ground: 0, bri: 1, warm: 0, sat: 1 }, bushes: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 },
     trees: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 1, glow: 1, bri: 1, warm: 0, sat: 1 } };
   const PRESETS = {
-    'Live game': GAME,
+    'The game': GAME, 'Before 26 Dec': BEFORE,
     'D: shine off, wrap 0.05': { grass: { spec: 0, glow: 0.05, wrap: 0.05, ground: 0 }, bushes: { spec: 0, glow: 0.05, wrap: 0.05 }, trees: { spec: 0, glow: 0.05, wrap: 0.05 }, distant: { spec: 0 } },
     'Shine off, wrap whole': { grass: { spec: 0, glow: 0, wrap: 1, ground: 0 }, bushes: { spec: 0, glow: 0, wrap: 1 }, trees: { spec: 0, glow: 0, wrap: 1 }, distant: { spec: 0 } },
     'A little shine (0.1)': { grass: { spec: 0.1, glow: 0, wrap: 1, ground: 0 }, bushes: { spec: 0.1, glow: 0, wrap: 1 }, trees: { spec: 0.1, glow: 0, wrap: 1 }, distant: { spec: 0.1 } },
@@ -176,7 +179,7 @@
     body.appendChild(el('div', {}, [B('Low in front', () => sun('front', 'low')), B('Beside', () => sun('beside', 'low')), B('Behind', () => sun('behind', 'low')), B('High', () => sun(lastRel, 'high'))]));
     body.appendChild(el('div', { className: 'lab', textContent: 'View' }));
     body.appendChild(el('div', {}, [B('Outside', () => view('outside')), B('Cabin', () => view('cabin')), B('Low flight', () => view('low')), B('Treeline', () => view('treeline'))]));
-    const hold = el('button', { textContent: 'Hold: live game  ( ` key )', className: 'hold' });
+    const hold = el('button', { textContent: 'Hold: the game  ( ` key )', className: 'hold' });
     hold.onpointerdown = () => setHold(true); hold.onpointerup = hold.onpointerleave = () => { if (holding) setHold(false); };
     body.appendChild(el('div', {}, [hold]));
     body.appendChild(el('div', { className: 'lab', textContent: 'Starting points' }));

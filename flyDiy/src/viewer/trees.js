@@ -740,31 +740,38 @@
   // into it; 1.8 x from the side), alike in the cabin and outside. ONE DIAL, the share of the ground's light a cover plant takes: its lit normal
   // goes that share toward the ground's (up), its wrap and its glow keep (1 - share) of theirs. 0.95: within 12 % of its ground at every sun
   // (8 deg into the sun 1.12, 20 deg 1.05, past 45 deg 1.01), a 5 % glow kept. 0 = before. The trees, the bushes and the cards keep theirs
-  const U_GGROUND = { value: 0.95 };
+  const U_GGROUND = { value: 0 };   // (PLANT-DESK 26 Dec: the user's tuned look keeps the grass's own normals - 0; the dial stays)
   const U_WRAP_COVER = { get value() { return U_WRAP.value * (U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } }, U_SSS_COVER = { get value() { return U_SSS.value * (U_GSSSK.value >= 0 ? U_GSSSK.value : U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } };
   const U_GZERO = { value: 0 };
   // GRASS-SPEC (the user 26 Dec, on the grass sheet: "still not happy ... this enormous brightening in all scenarios when the sun is right in front ... like we
   // need to change the specular"): the cover's own dials, live - grassSpec x its specular (direct and environment; the shaped cards have none since
   // CARD_LOOK), grassWrapK its wrap / sun-through-leaf share (< 0: 1 - grassGround, as GRASS-GROUND set it), grassBack a field seen against a low
   // sun shows its shaded side (its direct light x 1 - k x (view . -sun)^2, no read). Trees, bushes, cards: U_ONE / U_GZERO, as before
-  const U_GSPEC = { value: 1 }, U_GWRAPK = { value: -1 }, U_GBACK = { value: 0 }, U_ONE = { value: 1 };
-  const U_GSSSK = { value: -1 };   // (the sun-through-leaf share on its own: < 0 follows grassWrapK - the glow is the term INTO the sun, the wrap the one beside and behind)
+  // THE USER'S LOOK (PLANT-DESK, tuned live on the 3080 in the low sun, 26 Dec 21:31 - "start with this please"; the trees' shine "full off"):
+  //   grass spec 0.05, glow 1.05, wrap 1.15, ground 0, bri 0.99, warm 0.01 | bushes spec 0.17, glow 0.69, wrap 1.24, bri 1.06 | trees spec 0 (compiled out,
+  //   below), glow 0.88, wrap 1 | distant (render_world) spec 0.21, glow 0.68, bri 0.98. GATE COVER 24 holds these against plant_desk.js's table
+  const U_GSPEC = { value: 0.05 }, U_GWRAPK = { value: 1.15 }, U_GBACK = { value: 0 }, U_ONE = { value: 1 };
+  const U_GSSSK = { value: 1.05 };   // (the sun-through-leaf share on its own: < 0 follows grassWrapK - the glow is the term INTO the sun, the wrap the one beside and behind)
   // PLANT-SPEC (the user 26 Dec, on the grass run: "we need similar tests for the bushes and the trees too"): the same three dials for the bushes'
   // and the 3D trees' LEAF parts - spec (direct + environment), wrapK (x their wrap and sun-through-leaf), back (the low-sun shade); a trunk keeps its
   // own (isLeaf false: U_ONE / U_GZERO). 1 / 1 / 0 = as before. TREE_LEAF.plant.shrub / .tree
-  const PLANT = { shrub: { spec: { value: 1 }, wrapK: { value: 1 }, sssK: { value: -1 }, back: { value: 0 } }, tree: { spec: { value: 1 }, wrapK: { value: 1 }, sssK: { value: -1 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
+  const PLANT = { shrub: { spec: { value: 0.17 }, wrapK: { value: 1.24 }, sssK: { value: 0.69 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
   // PLANT-DESK tone (the user 26 Dec: "tune the shine ... and the individual darkness" live): x brightness, warmth (+ warmer, - cooler), saturation on the
   // leaf parts' diffuse light; (1, 0, 1, 0) = as before, bit for bit. TREE_LEAF.grassTone, plant.shrub.tone, plant.tree.tone (x y z = brightness, warmth, saturation)
   // PLANT-NOSPEC (A0 26 Dec, the user: "does shine off save anything?"): ONLY with ?plantspec=off the leaf parts' program has NO specular at all -
   // the direct term and the environment's left out of the light chunk (render_world's precedent, SC.lights_physical_pars_fragment), so the GPU
   // skips the BRDF and the radiance read; a uniform at 0 saves nothing. A measuring variant, never on by default.
+  // THE 3D TREES' LEAVES HAVE NO SPECULAR AT ALL (the user 26 Dec: "Shine full off for the 3d trees"): compiled out, not a 0 - the BRDF and the
+  // radiance read are skipped (what it saves: WORLD-ROCKS' on/off timing). Kept as a live dial ONLY on the tuning page (?plantdesk=1)
+  const DESK = (() => { try { return new URLSearchParams(location.search).get('plantdesk') === '1'; } catch (e) { return false; } })();
   const NOSPEC = (() => { try { return new URLSearchParams(location.search).get('plantspec') === 'off'; } catch (e) { return false; } })();
   const noSpecFS = fs => { const SC = THREE.ShaderChunk; if (!SC || !SC.lights_physical_pars_fragment) return fs;
     const p = SC.lights_physical_pars_fragment.replace('reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', '')
       .replace('reflectedLight.indirectSpecular += indirectSpecular;', '');
     if (p === SC.lights_physical_pars_fragment) console.warn('PLANT-NOSPEC: the light chunk did not match'); return fs.replace('#include <lights_physical_pars_fragment>', p); };
-  const U_TONE1 = { value: new THREE.Vector4(1, 0, 1, 0) }, U_GTONE = { value: new THREE.Vector4(1, 0, 1, 0) };
+  const U_TONE1 = { value: new THREE.Vector4(1, 0, 1, 0) }, U_GTONE = { value: new THREE.Vector4(0.99, 0.01, 1, 0) };
   for (const k in PLANT) PLANT[k].tone = { value: new THREE.Vector4(1, 0, 1, 0) };
+  PLANT.shrub.tone.value.set(1.06, 0, 1, 0);   // (the user's look, above)
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
   const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif\n' +
     '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * uGTone.x; reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
@@ -840,7 +847,7 @@
           .replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\n' + LEAF_GLSL)
           .replace('#include <aomap_fragment>', GSPEC_FS + '\n#include <aomap_fragment>');   // (GRASS-SPEC)
-      if (NOSPEC && isLeaf && kind !== 'flower') sh.fragmentShader = noSpecFS(sh.fragmentShader);   // (PLANT-NOSPEC)
+      if (isLeaf && kind !== 'flower' && (NOSPEC || (!DESK && (kind || 'tree') === 'tree'))) sh.fragmentShader = noSpecFS(sh.fragmentShader);   // (PLANT-NOSPEC; the trees' leaves always)
     };
     return mat;
   }
