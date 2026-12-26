@@ -18,6 +18,15 @@
 //          group, the wheels' axles and the gear's pose (pitch, gy) are IDENTICAL, to the bit
 //   FRAME  the nose leg's mount is said (CAGE_GEAR.contacts[].st.mountKind), printed with its axle
 // A leg that reads the cowl again (any leg builder, mount or fold handed CAGE_GEAR.AF's cowl table) breaks SAME.
+// NOSE-ANCHOR (the user 26 Dec, through A0: "an option 'anchor on fuselage' (previous option ...) and 'anchored to the cowl',
+// which corresponds to the new behaviour"): the row s2Anchor, 0 (absent) on the fuselage - the rows above - and 1 on the cowl:
+//   ROW    the row has something to change here (CAGE_GEAR.noseCowl: a cowl ahead of the body, the nose wheel ahead of the
+//          mains), and not with the cowl hidden
+//   ABSENT the fuselage's save writes no s2Anchor (absent at 0 in every key: the card opened again IS the card above)
+//   CHOICE on the cowl the gear reads the cowl (its largest vertex difference to the fuselage's > 1 mm); with the cowl hidden
+//          it is the fuselage's to the bit (the choice reads the cowl's table and nothing else); built again, the same
+//   KEPT   the cowl's save writes s2Anchor 1; opened again, it draws the same gear, to the bit (vertices, axles, pose)
+// That the cowl's gear is COWL-FRAME's own (the page of 23-26 Dec, a9410bcc0) is a job's cross-tree proof (noseanchor-p1).
 //
 //   node --max-old-space-size=6144 tools/_noseleg_check.js     -> "GATE NOSELEG: PASS|FAIL"
 'use strict';
@@ -53,7 +62,11 @@ const ok = (c, label) => { if (!c) fails++; console.log((c ? '  ok    ' : '  FAI
     'const p = o.geometry.attributes.position; for (let i = 0; i < p.count; i++) { q.fromBufferAttribute(p, i).applyMatrix4(M); V.push(q.x, q.y, q.z); } }); ' +
     'const nose = (G.contacts || []).find(c => c.st && c.st.single); ' +
     'return { V, axles: (G.contacts || []).map(c => c.p.slice()), pitch: G.pitch, gy: G.gy, afZ1: G.AF ? G.AF.z1 : null, ' +
-    'nose: nose ? { z: nose.st.z, kind: nose.st.mountKind || null, axle: nose.p.slice(), R: nose.R } : null }; })())'));
+    'noseCowl: !!G.noseCowl, nose: nose ? { z: nose.st.z, kind: nose.st.mountKind || null, axle: nose.p.slice(), R: nose.R } : null }; })())'));
+  const anchor = v => run('window.CAGE_UI.P.s2Anchor = ' + v + '; if (!' + v + ') delete window.CAGE_UI.P.s2Anchor');
+  const savedSpec = () => JSON.parse(run('JSON.stringify(window.GARAGE_SPEC.get())'));
+  const vdiff = (X, Y) => { let d = 0; const n = Math.min(X.V.length, Y.V.length); for (let i = 0; i < n; i++) d = Math.max(d, Math.abs(X.V[i] - Y.V[i])); return X.V.length === Y.V.length ? d : Infinity; };
+  const same = (X, Y) => vdiff(X, Y) === 0 && JSON.stringify(X.axles) === JSON.stringify(Y.axles) && X.pitch === Y.pitch && X.gy === Y.gy;
   const build = async hide => { run('window.__noselegHide = ' + (hide ? 'true' : 'false')); W.CAGE_UI.build(); await P.until(() => false, SETTLE); return gearNow(); };
   const f4 = v => (typeof v === 'number' ? v.toFixed(4) : String(v));
   try {
@@ -75,6 +88,24 @@ const ok = (c, label) => { if (!c) fails++; console.log((c ? '  ok    ' : '  FAI
       const n = A.nose;
       ok(!!n, 'FRAME ' + name + ': the nose leg is drawn' + (n ? ' - its mount: ' + n.kind + ', station ' + f4(n.z) + ' m (the body\'s front ' + f4(B.afZ1) +
         '), axle [' + n.axle.map(f4).join(', ') + '], wheel radius ' + f4(n.R) : ''));
+      // NOSE-ANCHOR: the row, the fuselage's save, the cowl's choice, its save opened again
+      ok(A.noseCowl === true && B.noseCowl === false, 'ROW   ' + name + ': the anchor row has something to change (noseCowl ' + A.noseCowl + ', with the cowl hidden ' + B.noseCowl + ')');
+      const s0 = savedSpec();
+      ok(!!(s0 && s0.cage) && !('s2Anchor' in s0.cage), 'ABSENT ' + name + ': on the fuselage the save writes no s2Anchor (' + (s0 && s0.cage ? JSON.stringify(s0.cage.s2Anchor) : 'no cage') + ')');
+      anchor(1);
+      const C = await build(false), CH = await build(true), C2 = await build(false);
+      const dC = vdiff(C, A), nC = C.nose;
+      ok(dC > 1e-3, 'CHOICE ' + name + ': on the cowl the gear reads the cowl (largest difference to the fuselage\'s ' + (isFinite(dC) ? dC.toExponential(2) + ' m' : 'vertex counts ' + C.V.length / 3 + ' / ' + A.V.length / 3) +
+        (nC ? '; nose axle [' + nC.axle.map(f4).join(', ') + '], mount ' + nC.kind + '; pose pitch ' + f4(C.pitch) + ' gy ' + f4(C.gy) + ' against ' + f4(A.pitch) + ' / ' + f4(A.gy) : '') + ')');
+      ok(same(CH, B), 'CHOICE ' + name + ': on the cowl with the cowl hidden = the fuselage\'s with it hidden, to the bit (largest difference ' + vdiff(CH, B).toExponential(2) + ' m)');
+      ok(same(C2, C), 'CHOICE ' + name + ': and built again, the same, to the bit');
+      const s1 = savedSpec();
+      ok(!!(s1 && s1.cage) && s1.cage.s2Anchor === 1, 'KEPT  ' + name + ': on the cowl the save writes s2Anchor 1 (' + (s1 && s1.cage ? JSON.stringify(s1.cage.s2Anchor) : 'no cage') + ')');
+      const card = JSON.parse(fs.readFileSync(path.join(ROOT, file), 'utf8')); card.spec = s1;
+      await boot(JSON.stringify(card));
+      await build(false);
+      const R1 = await build(false);
+      ok(!!R1 && same(R1, C), 'KEPT  ' + name + ': opened again, the cowl\'s gear, to the bit (largest difference ' + (R1 ? vdiff(R1, C).toExponential(2) : '-') + ' m; anchor ' + run('String(window.CAGE_UI.P.s2Anchor)') + ')');
     }
   } catch (e) { fails++; console.log('  FAIL  threw: ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
   try { if (P) P.close(); } catch (e) {}
