@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-26T22:24:52Z
+# WORKER-1 status, 2026-12-26T23:03:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -912,6 +912,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:59Z A0 REDS: reds-gc-1 taken (ef5f335eb gc/README.txt + gc/reds-gc-1.txt read; ref fd176d679 claude/perf-groundceil-2; 27 lines: BUILT,COMMITHYGIENE before the build, then build, DERIVED 11, 123 gates incl. GROUNDCEIL, + retries): queued after reds-plk-4; fullt4-8 stays parked behind it. Order now: reds-rrf-4 (line 4 of 15, 0 reds so far) > reds-plk-4 > reds-gc-1 > reds-fullt4-8.
 - 22:19Z A0 REDS: reds-gc-1 re-cut taken: ref b29225027 (not fd176d679), list from 1c743c701 gc/ (only its ref line changed); still after reds-plk-4. reds-rrf-4 on line 5 of 15 (CLOUD, since 22:02Z), 0 reds so far.
 - 22:24Z A0 REDS: reds-gc-1 re-stamped again: ref d589807ee (replacing b29225027), list 958eb2773 gc/ (only the ref line changed); same place, after reds-plk-4. reds-rrf-4: line 5 CLOUD PASS (1136 s); line 6 running; 0 reds so far.
+- 23:03Z A0 REDS: box-set rule noted: this worker skips NOTHING as timing or browser - every gate on each list runs here as written (Chromium runs the page gates: SOFTGPU, GFX, PAGERIG, CLOUD, NOCONES etc. all ran in rr-4 and rrf-4); none to make up. reds-rrf-4 on line 11 of 15 (TOW), 0 reds so far.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
