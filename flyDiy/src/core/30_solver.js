@@ -588,6 +588,14 @@ function makeSim(def, world) {
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
   const nb = beams.length, BEAM_FLAT = !(P_.beamFlat === false);   // (BEAM-FLAT: params.beamFlat false = the old loop, a gate's control)
+  // WS-681 (Perf Lead 26 Dec, A0's assignment; Deform reviews): THE FLAT PASS AFTER A BREAK. The flat members' loop (BEAM-FLAT, below) was
+  // kept off for the rest of a flight once anything broke (postLive: a kinked member's floor, a tether, a tie), though none of the post
+  // passes reads a member's spring numbers: the 4-hour log's worker step went ~10 -> ~25 ms on the ground after every damaging
+  // landing. It now runs there too; the one write to a member's k / c in an unarmed frame (beamBreak, from a tether torn in the floor
+  // pass) hands the rest of that frame back to the old loop - the same numbers, so every bit as before. params.flatPost false = the
+  // old rule (a gate's control). bmFlat lives here so beamBreak can reach it from the first frame
+  const FLAT_POST = !(P_.flatPost === false);
+  let bmFlat = false;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
                 sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
@@ -1540,6 +1548,7 @@ function makeSim(def, world) {
     const b = beams[bi];
     if (b.broken) return;
     b.kB = b.k; b.cB = b.c; b.k = 0; b.c = 0; b.broken = true;
+    bmFlat = false;                                  // WS-681: the flat copy no longer holds - the old loop for the rest of the frame
     DMG.breaks++; DMG.broken.push(bi);
     DMG.how[bi] = howCode(how);                       // G3770
     if (!DMG.firstBreak) DMG.firstBreak = { beam: bi, cls: b.cls, t: simT, seam: b.seam || null, grp: grpOf[bi], how: how || 'tension' };
@@ -4870,7 +4879,7 @@ function makeSim(def, world) {
   // its first term's zero carry dropped (0 + q, then (q - 0) - q, are exact), so every bit is the old loop's; a number that is not
   // finite goes to hyp3 itself. The strain is the frame's last substep's, as it always read between frames.
   const bmA = new Int32Array(nb), bmB = new Int32Array(nb), bmT = new Uint8Array(nb), bmN = new Float64Array(nb * 3), bmS = new Float64Array(nb);
-  let bmFlat = false, subOut = true;   // (subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
+  let subOut = true;   // (bmFlat: with the damage record, WS-681; subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
   function beamFlatten() {
     for (let i = 0, j = 0; i < nb; i++, j += 3) { const b = beams[i]; bmA[i] = b.a * 3; bmB[i] = b.b * 3; bmT[i] = b.tens ? 1 : 0; bmN[j] = b.L0; bmN[j+1] = b.k; bmN[j+2] = b.c; }
     // BEAM-SIMD: the same numbers in the module's memory (a node's place in bytes); an odd count gets a partner of no stiffness
@@ -5386,7 +5395,7 @@ function makeSim(def, world) {
     // projection has run, the parts that came off re-formed rigid - all out here, so substep() is the base's
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
-    if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    if (BEAM_FLAT && !armed && (FLAT_POST || !postLive) && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
     kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
