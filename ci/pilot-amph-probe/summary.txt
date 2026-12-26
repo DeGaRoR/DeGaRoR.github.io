@@ -1,1 +1,3 @@
 RUNNING since 2026-12-26T18:19:09Z - pilot-amph-probe (from * A0 REDS) at [CLOUD] WORKER-9, own container, no helper; ref 0284f8483f6f9b3128c3745da0c883956d457076 (claude/pilot-amph-probe-2, HEAD checked, built commit: no build step); four runs in turn
+== amph_A_circuit (exit 1, 1 s)
+TypeError: Cannot read properties of undefined (reading 'find')

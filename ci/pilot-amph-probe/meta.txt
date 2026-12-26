@@ -3,3 +3,4 @@ ref 0284f8483f6f9b3128c3745da0c883956d457076
 start 2026-12-26T18:19:09Z
 nproc 4
 cmds (cwd = a scratch dir; repo root = the worktree):
+  node /tmp/claude-0/s/877877209957/scratchpad/w_amph/ci/amph/amph_probe.js /tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools A CIRCUIT 480 > amph_A_circuit.log
