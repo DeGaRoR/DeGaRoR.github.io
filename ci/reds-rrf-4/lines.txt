@@ -20,3 +20,5 @@ LINE 10/15 start 22:56:25: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 14
 LINE 11/15 start 22:57:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
 LINE 11 exit 1 | memory kills 0 | GATE lines: 3
+LINE 12/15 start 23:12:21: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS
+LINE 12 exit 0 | memory kills 0 | GATE lines: 2
