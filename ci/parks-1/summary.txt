@@ -1,1 +1,23 @@
-RUNNING parks-1 (18:27:07Z): build 0, run_gates exit 1; _drive_trip_check.js next
+DONE parks-1 (WORKER-10, 18:29:59Z) on 52da1bb360a1e1ba4b9464503f0f447b592c96f4 (built here, never committed); build exit 0, run_gates exit 1, _drive_trip_check.js exit 0
+
+== every GATE line
+ZONES | GATE ZONES: FAIL
+PREMISES | GATE PREMISES: PASS
+CITYCOOK | GATE CITYCOOK: PASS
+PREMCOOK | GATE PREMCOOK: PASS
+TRAILER | GATE TRAILER: PASS
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS
+_drive_trip_check.js | GATE DRIVE-TRIP: PASS
+
+== FAIL rows, word for word
+gates.log:  FAIL 2 runway w3: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway nv_strip: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway w5: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway w6: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway w4: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway mt_strip: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway w12: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway w14: its stand is in none of its plane parks
+gates.log:  FAIL 2 runway w24: its stand is in none of its plane parks
+gates.log:ZONES     FAIL    11.4 s
+gates.log:BATTERY: FAIL — never deliver red.
