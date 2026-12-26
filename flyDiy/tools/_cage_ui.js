@@ -3000,9 +3000,7 @@ function* buildSteps() {
       A0.aeroSetCraft(THREE, mw,
                       { lateral: 'x', along: 'z', up: 'y', aft: true });
       CRAFT_KEY = craftKey();                       // G1301: the frame this build's layers publish in
-      // WS-615: each wheel fairing's own livery area, in the mount's frame (the flight bakes the same in the model's)
-      if (A0.aeroPartBake && mnt) A0.aeroPartBake(THREE, mnt, null,
-        o => (o.userData && (o.userData.gearFair || o.userData.fair)) ? A0.AERO_PART_KIND.spat : 0);
+      // (WS-615: the fairings' own livery areas are baked AFTER the layers - partBake, from applyWeather)
     }
     // THE CABIN'S DARKNESS FOLLOWS THE GLAZING (G206.1): a glazed cabin
     // keeps the lab's whole darkness, an open one (no pane drawn) keeps
@@ -5257,7 +5255,20 @@ function republish() {
   republishCrew();
   try { applyWeather(); } catch (e) { console.error('republish: weather', e); }
 }
+// WS-615: EACH WHEEL FAIRING'S OWN LIVERY AREA (aeroskin's aeroPartBake), in the mount's frame - the flight bakes the
+// same in the model's. After the layers, as the weathering is: the gear's fairings do not exist until its layer has run
+// (the page probe, 26 Dec: baked in the build's tail it found none, and a part-mode layer drew nothing).
+function partBake() {
+  const A = AK();
+  if (!A || !A.aeroPartBake || !A.AERO_PART_KIND) return;
+  const mnt = (window.CAGE_JOIN && window.CAGE_JOIN.mount && window.CAGE_JOIN.mount()) ||
+              ((typeof window !== 'undefined') && window.CAGE_UI_SCENE);
+  if (!mnt) return;
+  mnt.updateWorldMatrix(true, true);
+  A.aeroPartBake(THREE, mnt, null, o => (o.userData && (o.userData.gearFair || o.userData.fair)) ? A.AERO_PART_KIND.spat : 0);
+}
 function applyWeather() {
+  try { partBake(); } catch (e) { console.error('part bake:', e); }   // WS-615 (its own reason: above)
   const A = AK();
   const WX = window.AEROWX;
   if (!A || !WX || !A.aeroSharedU) return;
