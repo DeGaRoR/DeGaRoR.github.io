@@ -1,1 +1,14 @@
-gc-1 RUNNING since 2026-12-26T19:24:23Z (not a verdict). Branch claude/perf-groundceil-1 = 28428f22f7 vs master e1957d192a.
+gc-1 INTERIM (RUNNING, not the verdict): branch claude/perf-groundceil-1 = 28428f22f7883152aed6ca0e9d72eaf6f434cce4 vs master e1957d192a46e09ff299bcc73bb32e49b884e126
+1. build: node flyDiy/tools/build.js OK on the branch (build 905f7689b529, syntax OK), local only. Master built the same way for the comparisons.
+2. GATE GROUNDCEIL: FAIL (2 rows red, 14 PASS; groundceil_check.log). Both reds are the GATE, not the new bound:
+   - "raster off: the ceiling bounds the ground ... 3 above it (by 8.88e-16 m, grade mk_r_shore:grade)": the OLD bound (raster off the branch's ceiling is
+     the old one to the bit, row 4 PASS), and MASTER's core gives the same 389 points in the same 3 boxes. One-ulp overshoots of a full-weight blend onto
+     its own target: H 7.84 (0x401f5c28f5c28f5c) vs h 7.840000000000001 (...5d), and 3.6 vs 3.6000000000000005 (flatten mk_bw_small, 2 boxes).
+     The solver skips only above hbH = H + 1e-6, so none of these can change a trajectory. Proposed gate fix: test against H + 1e-6 (the solver's own hbH).
+   - "w15, a C172's box along the strip: median 3.73 m (the old 7.56 m)": the gate's heading. Line 74 takes a.hdg as DEGREES with x = sin, z = cos;
+     w15's hdg is -0.1843 RADIANS and the core places along x = cos(hdg), z = sin(hdg) (placeAtStand, TAXICLEAR). The gate's "along the strip" boxes cross
+     the slope (ground step between samples 1.80 m median). With ux = Math.cos(a.hdg), uz = Math.sin(a.hdg): median 0.272 m (old 3.647), at most 0.594 m:
+     the row PASSES. The same convention at line 38 puts the aerodrome boxes of rows 1-3 off their strips (coverage, not a red).
+4. Bit-identity: 12 pairs (172R / Cub / DC-3 candidates/dc3_2026-10.json x w15 / HOME x raster on / off), sp5's flight to the end of DOWNWIND:
+   every frame's cg and every node at the end the SAME BITS on master and branch (bitident.txt). ANY DIFFERENCE: NO.
+Still running: 5 (ms per window, raster on, one flight at a time), 3 (the node battery: 509 node gates in 14 batches, then reds on master).

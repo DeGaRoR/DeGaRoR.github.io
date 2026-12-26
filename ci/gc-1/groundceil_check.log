@@ -1,0 +1,22 @@
+PASS the raster on in one world, off in the other
+PASS raster on: the ceiling bounds the ground: 1731 boxes, 4322969 points, 0 above it
+PASS raster on: the bound lowered by 1 cm is red on 44 boxes (the check sees a centimetre)
+PASS raster on: the new ceiling is never above the old one (968 boxes lower, 763 the same)
+PASS raster on: the tight ceiling is lower on 968 of 1731 boxes
+FAIL raster off: the ceiling bounds the ground: 1731 boxes, 4322969 points, 3 above it (by 8.88e-16 m, grade mk_r_shore:grade)
+PASS raster off: the bound lowered by 1 cm is red on 19 boxes (the check sees a centimetre)
+PASS raster off: the new ceiling is never above the old one (0 boxes lower, 1731 the same)
+PASS raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)
+FAIL w15, a C172's box along the strip: the ceiling over the ground median 3.73 m (the old 7.56 m), at most 17.19 m
+PASS every bush strip's stoneMax bounds its stones: 26 strips, the tallest sampled 0.174 m, 0 over
+PASS a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames and every node at the end the same bits with the tight ceiling as with the old (0 differ; cg 1109.9688, 281.3597, -9084.5274)
+PASS and it reads the ground less: 316894 node reads against 6970551 (5 %), 8785 ms against 12766 ms
+PASS hMaxRect: the lattice's ceiling only under the raster, the lower of the two, the off switch first
+PASS FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off
+PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
+(96.6 s)
+GATE GROUNDCEIL: FAIL
+
+real	1m36.838s
+user	1m52.147s
+sys	0m2.453s
