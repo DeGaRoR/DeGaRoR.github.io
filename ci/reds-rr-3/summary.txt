@@ -1,5 +1,5 @@
 reds-rr-3 (WORKER-8, from * A0 REDS, the full count of the reds release): ref 186e652de6dbe748e4f416f056008338247e62f0 (claude/a0-reds-1, sources only: built by line 1, never committed; HEAD in meta.txt), list rr/reds-rr-3.txt @ 65cf74371a (claude/reds-full-jobs; README rr/README.txt). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 7 of 13; updated 2026-12-26T20:46Z)
+STATUS: RUNNING (lines done: 7 of 13; updated 2026-12-26T21:24Z)
 SKIPPED-BROWSER: SPLAT, DMGGLASS, GARAGETAPS - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -9,7 +9,7 @@ line 4: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --on
 line 5: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,AIDS,WHEELSIZE,SIMWORKER,BENCH,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
 line 6: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
 line 7: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
-line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+line 8: RUNNING | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 line 9: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
 line 10: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
 line 11: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
@@ -49,8 +49,10 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE HULLWARM: PASS
   GATE POSTFX: PASS
   GATE CHARS: PASS
+  OPENORDER: (pending)
   SPLAT: SKIPPED-BROWSER
   DMGGLASS: SKIPPED-BROWSER
   GARAGETAPS: SKIPPED-BROWSER
 
 counts so far: PASS 32 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
+STOPPED 2026-12-26T21:24:39Z by WORKER-8: A0 REDS dropped the reds-rr-3 preview (the reds release tree is FROZEN; the full count moves to reds-rrf-3 on 3774b173d). Lines 1-7 ran whole (rows above); line 8 was cut mid-run and has no verdict; the rest were not run. NOT a DONE.

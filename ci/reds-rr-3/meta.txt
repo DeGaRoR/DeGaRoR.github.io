@@ -18,3 +18,5 @@ line 6 start 2026-12-26T20:35:18Z
 line 6 end 2026-12-26T20:45:28Z exit 0
 line 7 start 2026-12-26T20:45:30Z
 line 7 end 2026-12-26T20:46:07Z exit 0
+line 8 start 2026-12-26T20:46:10Z
+STOPPED 2026-12-26T21:24:39Z by WORKER-8: A0 REDS dropped the reds-rr-3 preview (the reds release tree is FROZEN; the full count moves to reds-rrf-3 on 3774b173d). Lines 1-7 ran whole (rows above); line 8 was cut mid-run and has no verdict; the rest were not run. NOT a DONE.
