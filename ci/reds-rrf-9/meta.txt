@@ -1,0 +1,7 @@
+id: reds-rrf-9
+ref: 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, the reds release, FROZEN 26 Dec 23:15)
+list: claude/reds-full-jobs aa731691d5 rrf/reds-rrf-9.txt
+start UTC: 2026-12-26T21:30:27Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids IMPSHARE|DEPOSITCOST|SNOWMUDFX|DRIVE-TRIP are taken out of their --only lists (browser/timing: the cloud node-only rule)
