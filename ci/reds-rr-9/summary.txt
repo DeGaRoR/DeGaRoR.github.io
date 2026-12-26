@@ -1,0 +1,61 @@
+RUNNING - IN PROGRESS (0 of 14 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
+
+One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt): DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
+
+DERIVED (its planes) not run yet
+TECH               not run yet
+STORY              not run yet
+PLOTQUERY          not run yet
+GEO                not run yet
+DEPOSITCOST        SKIPPED-TIMING (a wall-clock verdict: 'the same work timed in turn ... (under half)', _depositcost_check.js:92)
+SETTLE             not run yet
+BLDLIGHT           not run yet
+WINGSMITH          not run yet
+WATER              not run yet
+CLOCK              not run yet
+CGBAND             not run yet
+LEAVES             not run yet
+SNOWMUDFX          SKIPPED-TIMING (a wall-clock verdict: 'the frame simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111)
+ANIMOTION          not run yet
+ULTRALIGHT         not run yet
+SKISARDENT         not run yet
+FINALCLEAR         not run yet
+ALTIPORT           not run yet
+CABINFAR           not run yet
+DMGHEAL            not run yet
+SIMDIVERGE         not run yet
+TOW                SKIPPED-TIMING (a wall-clock row: PERF 'the glider frame with the line under 1.5x + 0.3 ms', _tow_check.js:206)
+NAV                not run yet
+FITMANUAL          not run yet
+BLUEPRINT          not run yet
+ROCKDARK           not run yet
+RPM                not run yet
+INTERIORCUT        not run yet
+FLOATS             not run yet
+KITHOST            not run yet
+WINGROWS           not run yet
+PANELGEAR          not run yet
+TANKBAYS           not run yet
+SAILPLANE          not run yet
+LODS               not run yet
+TOWNKIT            not run yet
+GARAGEIDS          not run yet
+DMGUPLOAD          not run yet
+PATCHWORKER        not run yet
+DMGWALL            not run yet
+CARDNAME           not run yet
+FLYPOSE            not run yet
+WXMENU             not run yet
+WEARPRICE          not run yet
+ROUGHWHEEL         not run yet
+HYDROTRIM          not run yet
+DMGNOSEOVER        not run yet
+PHYSPAGES          not run yet
+DMGFABRIC          not run yet
+COVERGROW          not run yet
+DESIGNSIM          not run yet
+PILLAR             not run yet
+POD                not run yet
+DRIVE-TRIP         SKIPPED-TIMING (a wall-clock row: PERF 'a 60 Hz frame: the physics < 2.5 ms, the driver < 1 ms', _drive_trip_check.js:236)
+REALBAND           not run yet
+STICKERFIT         not run yet
