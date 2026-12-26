@@ -1,0 +1,8 @@
+LAZY on live (A0 REDS): e1957d192a, checkout -f, HEAD checked; cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=LAZY (built, never committed), 21:01Z
+HEAD e1957d192a46e09ff299bcc73bb32e49b884e126 (want e1957d192a46e09ff299bcc73bb32e49b884e126) checked
+build exit 0
+LAZY exit 1
+END
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+GATE LAZY: FAIL (1)
+=> the same red as on picfresh-1 6a73763c9 (step 5): it FAILS ON LIVE too, in this container.
