@@ -1,8 +1,75 @@
 RUNNING probematch-fc: batch 1 of 1 since 2026-12-26T18:08:25Z
-FRAMECOST (not run yet)
-INSTANT (not run yet)
-PROGRAMS (not run yet)
-BUILT (not run yet)
-COMMITHYGIENE (not run yet)
+FRAMECOST PASS
+INSTANT PASS
+PROGRAMS FAIL | FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+BUILT PASS
+COMMITHYGIENE PASS
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 5 of 5
+totals: PASS 4 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 of 5
+
+== every FAIL / NO VERDICT row, word for word:
+--- PROGRAMS: FAIL
+   GATE PROGRAMS: FAIL (1)
+      FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+
+== PROGRAMS: its last 60 lines (of 184), verbatim, from G1.log:
+  ok   10e the shadow maps of the scene pass keep their own segment (3), the mirror its 6, the post mark its seventy draws  (shadow 3, scene pass 14, post draws 70)
+  ok   10e a frame over the cap is dropped whole and counted under lostBy.segments  ({"segments":3,"noQuery":0,"open":0,"broken":0,"empty":0,"ring":0,"foreign":0})
+  ok   10 the switch is ?recgpu=pass[:N] and the chain's state exists only under it
+  ok   10 aa_resolve.js marks its six passes
+  ok   8a POLL-GAP: a program first seen ready with no poll in the 2 s before is an upper bound (sure part 0 s, ranked by it), a polled one keeps its pending time  ({"b1":{"n":1,"who":"test / blind / never polled","submit":1,"pendingUntil":null,"ready":101,"via":"poll","pendingS":100,"bound":true,"surePendingS":0,"blindS":100,"shareS":0,"crowd":null,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null},"b2":{"n":2,"who":"test / seen / polled","submit":1,"pendingUntil":5.7,"ready":5.8,"via":"poll","pendingS":4.8,"bound":false,"surePendingS":4.8,"blindS":0.1,"shareS":4.8,"crowd":0,"kb":2,"ctx":"compile","step":"garage:world","drawn":null,"waitMs":null}})
+  ok   8a ...its queue share counts only its sure part, and the text prints it "<=" with the reason
+  ok   8 the standard boots' census: none pinned - NOT PINNED YET: garage-cold, world-noon, world-night (a boot on the box, then program_report.js --pin)
+GATE PROGRAMS: FAIL (1)
+(exit code 1)
+[run_gates] 3/5 jobs done · running INSTANT 30 s
+[run_gates] 3/5 jobs done · running INSTANT 60 s
+[run_gates] 3/5 jobs done · running INSTANT 90 s
+[run_gates] 3/5 jobs done · running INSTANT 120 s
+[run_gates] 3/5 jobs done · running INSTANT 150 s
+[run_gates] 3/5 jobs done · running INSTANT 180 s
+[run_gates] 3/5 jobs done · running INSTANT 210 s
+[run_gates] 3/5 jobs done · running INSTANT 240 s
+[run_gates] 3/5 jobs done · running INSTANT 270 s
+[run_gates] 3/5 jobs done · running INSTANT 300 s
+[run_gates] 3/5 jobs done · running INSTANT 330 s
+[run_gates] 3/5 jobs done · running INSTANT 360 s
+[run_gates] 3/5 jobs done · running INSTANT 390 s
+[run_gates] 3/5 jobs done · running INSTANT 420 s
+[run_gates] 3/5 jobs done · running INSTANT 450 s
+[run_gates] 3/5 jobs done · running INSTANT 480 s
+[run_gates] 3/5 jobs done · running INSTANT 510 s
+[run_gates] 3/5 jobs done · running INSTANT 541 s
+[run_gates] 3/5 jobs done · running INSTANT 571 s
+[run_gates] 3/5 jobs done · running INSTANT 601 s
+[run_gates] 3/5 jobs done · running INSTANT 631 s
+[run_gates] 3/5 jobs done · running INSTANT 661 s
+[run_gates] 3/5 jobs done · running INSTANT 691 s
+[run_gates] 3/5 jobs done · running INSTANT 721 s
+[run_gates] 3/5 jobs done · running INSTANT 751 s
+[run_gates] 3/5 jobs done · running INSTANT 781 s
+[run_gates] 3/5 jobs done · running INSTANT 811 s
+[run_gates] 3/5 jobs done · running INSTANT 841 s
+[run_gates] 3/5 jobs done · running INSTANT 871 s
+[run_gates] 3/5 jobs done · running INSTANT 901 s
+[run_gates] 3/5 jobs done · running INSTANT 931 s
+[run_gates] 3/5 jobs done · running INSTANT 961 s
+[run_gates] 3/5 jobs done · running INSTANT 991 s
+[run_gates] 3/5 jobs done · running INSTANT 1021 s
+[run_gates] 3/5 jobs done · running INSTANT 1051 s
+[run_gates] 3/5 jobs done · running INSTANT 1081 s
+[run_gates] 3/5 jobs done · running INSTANT 1111 s
+[run_gates] 3/5 jobs done · running INSTANT 1141 s
+[run_gates] 3/5 jobs done · running INSTANT 1171 s
+[run_gates] 3/5 jobs done · running INSTANT 1201 s
+[run_gates] 4/5 jobs done · running FRAMECOST 23 s
+[run_gates] 4/5 jobs done · running FRAMECOST 53 s
+[run_gates] 4/5 jobs done · running FRAMECOST 83 s
+[run_gates] 4/5 jobs done · running FRAMECOST 113 s
+[run_gates] 4/5 jobs done · running FRAMECOST 143 s
+[run_gates] 4/5 jobs done · running FRAMECOST 173 s
+[run_gates] 4/5 jobs done · running FRAMECOST 203 s
+[run_gates] 4/5 jobs done · running FRAMECOST 233 s
+[run_gates] 4/5 jobs done · running FRAMECOST 263 s
+[run_gates] 4/5 jobs done · running FRAMECOST 293 s
+[run_gates] 4/5 jobs done · running FRAMECOST 323 s
