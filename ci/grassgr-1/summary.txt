@@ -1,0 +1,1 @@
+QUEUED grassgr-1 on WORKER-10 (18:23Z 26 Dec): runs after reds-full4b-1 lines 04-06 (now: parks-1, then 4b), rough start ~21:30-22:30Z 26 Dec, well before batch 2 (27 Dec 18:00). Its own container, no helper.
