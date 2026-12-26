@@ -6200,8 +6200,8 @@ function buildDecPanel() {
            'which way the pattern runs seen from above (and below): ACROSS, span-wise, wing tip to wing tip; ALONG, nose to ' +
            'tail, its left end forward as from the side. Length is then measured the way it runs',
            () => { decFitStale = true; }, det);
-      const showDir = () => { const md = +DEC[q + 'Mode'] || 0; dirRow.style.display = md === 2 ? '' : 'none';
-        if (tgtRow) tgtRow.style.display = md === 3 ? 'none' : ''; };   // WS-615: on the part, the part names its surfaces
+      const showDir = () => { dirRow.style.display = (+DEC[q + 'Mode'] || 0) === 2 ? '' : 'none';
+        if (tgtRow) tgtRow.style.display = (+DEC[q + 'Mode'] || 0) === 3 ? 'none' : ''; };   // WS-615: on the part, the part names its surfaces
       refresh.push(showDir); showDir();
       refresh.push(() => decFitGrey(q));
       redo();
