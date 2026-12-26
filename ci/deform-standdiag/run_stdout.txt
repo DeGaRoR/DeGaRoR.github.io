@@ -1,0 +1,123 @@
+DONE deform-standdiag
+HEAD e1957d192a
+build rc 0
+CARD dc3_2026-10.json | nb 621 | spawn least wheel clearance 2.1 cm | W 107808 N | cert true
+A spawn drop 0-3 s: 1 members past 1.0; worst six:
+   1.34 c TW-TPT gear fitting | stamp t 69683 c 143326 N | cert Ft 44243 Fc 121031 N (W 107808 N)
+   0.99 t TW-TPB gear fitting | stamp t 261746 c 81768 N | cert Ft 166188 Fc 69049 N (W 107808 N)
+   0.69 c HR-HR tail member | stamp t 50683 c 101366 N | cert Ft 37259 Fc 77420 N (W 107808 N)
+   0.66 c TW-HTR gear fitting | stamp t 82956 c 69716 N | cert Ft 52671 Fc 58871 N (W 107808 N)
+   0.65 c TW-HTL gear fitting | stamp t 82956 c 69716 N | cert Ft 52671 Fc 58871 N (W 107808 N)
+   0.60 t HF-HF tail member | stamp t 101366 c 101366 N | cert Ft 244297 Fc 74772 N (W 107808 N)
+B settled 3-12 s: 0 members past 1.0; worst six:
+   0.77 c TW-TPT gear fitting | stamp t 69683 c 143326 N | cert Ft 44243 Fc 121031 N (W 107808 N)
+   0.60 t TW-TPB gear fitting | stamp t 261746 c 81768 N | cert Ft 166188 Fc 69049 N (W 107808 N)
+   0.43 c HR-HR tail member | stamp t 50683 c 101366 N | cert Ft 37259 Fc 77420 N (W 107808 N)
+   0.38 c TW-HTL gear fitting | stamp t 82956 c 69716 N | cert Ft 52671 Fc 58871 N (W 107808 N)
+   0.37 c TW-HTR gear fitting | stamp t 82956 c 69716 N | cert Ft 52671 Fc 58871 N (W 107808 N)
+   0.35 c TW-S9BL gear fitting | stamp t 42449 c 40095 N | cert Ft 26825 Fc 33858 N (W 107808 N)
+C touchdown 1.0 m/s sink: 0 members past 1.0; worst six:
+   0.45 c TW-TPT gear fitting | stamp t 69683 c 143326 N | cert Ft 44243 Fc 121031 N (W 107808 N)
+   0.38 c AXLEL-S2BL gear fitting | stamp t 48330 c 159739 N | cert Ft 30686 Fc 134891 N (W 107808 N)
+   0.38 c AXLER-S2BR gear fitting | stamp t 48330 c 159739 N | cert Ft 30686 Fc 134891 N (W 107808 N)
+   0.36 t TW-TPB gear fitting | stamp t 261746 c 81768 N | cert Ft 166188 Fc 69049 N (W 107808 N)
+   0.35 c AXLER-S2TR gear fitting | stamp t 66577 c 166284 N | cert Ft 42271 Fc 140417 N (W 107808 N)
+   0.35 c AXLEL-S2TL gear fitting | stamp t 66577 c 166284 N | cert Ft 42271 Fc 140417 N (W 107808 N)
+CARD carbon_cub_ss.json | nb 395 | spawn least wheel clearance 2.3 cm | W 5514 N | cert true
+A spawn drop 0-3 s: 1 members past 1.0; worst six:
+   1.02 c TW-TPT gear fitting | stamp t 2171 c 2379 N | cert Ft 983 Fc 2009 N (W 5514 N)
+   0.85 c TW-TPB gear fitting | stamp t 2171 c 1632 N | cert Ft 660 Fc 1179 N (W 5514 N)
+   0.59 t WF-WF wing member | stamp t 6826 c 17382 N | cert Ft 5717 Fc 9596 N (W 5514 N)
+   0.50 c WR-S2TL wing fitting | stamp t 20005 c 7694 N | cert Ft 12701 Fc 4248 N (W 5514 N)
+   0.49 c WR-S2TR wing fitting | stamp t 20005 c 7694 N | cert Ft 12701 Fc 4248 N (W 5514 N)
+   0.47 t WF-WF wing member | stamp t 6826 c 16992 N | cert Ft 5626 Fc 9382 N (W 5514 N)
+B settled 3-12 s: 0 members past 1.0; worst six:
+C touchdown 1.0 m/s sink: 0 members past 1.0; worst six:
+   0.41 c AXLER-S0BR gear fitting | stamp t 2171 c 4909 N | cert Ft 554 Fc 4146 N (W 5514 N)
+   0.41 c AXLEL-S0BL gear fitting | stamp t 2171 c 4909 N | cert Ft 554 Fc 4146 N (W 5514 N)
+   0.38 c AXLER-S0TR gear fitting | stamp t 2171 c 8608 N | cert Ft 652 Fc 7269 N (W 5514 N)
+   0.37 c AXLEL-S0TL gear fitting | stamp t 2171 c 8608 N | cert Ft 652 Fc 7269 N (W 5514 N)
+   0.36 c TW-TPT gear fitting | stamp t 2171 c 2379 N | cert Ft 983 Fc 2009 N (W 5514 N)
+   0.35 c TW-TPB gear fitting | stamp t 2171 c 1632 N | cert Ft 660 Fc 1179 N (W 5514 N)
+CARD stol_cub_showcase.json | nb 404 | spawn least wheel clearance 2.1 cm | W 4911 N | cert true
+A spawn drop 0-3 s: 2 members past 1.0; worst six:
+   1.09 c TW-TPT gear fitting | stamp t 2378 c 2798 N | cert Ft 1510 Fc 2363 N (W 4911 N)
+   1.09 c TW-TPB gear fitting | stamp t 1934 c 1766 N | cert Ft 1080 Fc 1491 N (W 4911 N)
+   0.39 t WF-WF wing member | stamp t 15096 c 16788 N | cert Ft 8335 Fc 9269 N (W 4911 N)
+   0.38 t WF-WF wing member | stamp t 15096 c 16788 N | cert Ft 8335 Fc 9269 N (W 4911 N)
+   0.38 c AXLEL-S1BL gear fitting | stamp t 2043 c 4971 N | cert Ft 1297 Fc 4198 N (W 4911 N)
+   0.38 c AXLER-S1BR gear fitting | stamp t 2043 c 4971 N | cert Ft 1297 Fc 4198 N (W 4911 N)
+B settled 3-12 s: 0 members past 1.0; worst six:
+C touchdown 1.0 m/s sink: 0 members past 1.0; worst six:
+   0.38 c TW-TPB gear fitting | stamp t 1934 c 1766 N | cert Ft 1080 Fc 1491 N (W 4911 N)
+   0.38 c AXLER-S0BR gear fitting | stamp t 1934 c 5717 N | cert Ft 327 Fc 4827 N (W 4911 N)
+   0.38 c AXLEL-S0BL gear fitting | stamp t 1934 c 5717 N | cert Ft 327 Fc 4827 N (W 4911 N)
+   0.36 c TW-TPT gear fitting | stamp t 2378 c 2798 N | cert Ft 1510 Fc 2363 N (W 4911 N)
+   0.32 c AXLER-S0TR gear fitting | stamp t 1934 c 10192 N | cert Ft 929 Fc 8606 N (W 4911 N)
+   0.32 c AXLEL-S0BR gear fitting | stamp t 3149 c 2703 N | cert Ft 2000 Fc 2283 N (W 4911 N)
+CARD cessna_stol_2026-12-07.json | nb 495 | spawn least wheel clearance 2.9 cm | W 11031 N | cert true
+A spawn drop 0-3 s: 4 members past 1.0; worst six:
+   1.45 c HTL-S6BL tail fitting | stamp t 11343 c 7244 N | cert Ft 17712 Fc 25455 N (W 11031 N)
+   1.31 c HTR-S6BR tail fitting | stamp t 11343 c 7244 N | cert Ft 17712 Fc 25455 N (W 11031 N)
+   1.24 c HB-HB tail member | stamp t 7244 c 7244 N | cert Ft 28775 Fc 30245 N (W 11031 N)
+   1.10 t HF-HF tail member | stamp t 7244 c 7244 N | cert Ft 34773 Fc 5684 N (W 11031 N)
+   0.99 c HTL-S6TL tail fitting | stamp t 11343 c 7244 N | cert Ft 20121 Fc 19661 N (W 11031 N)
+   0.96 c AXLER-S1BR gear fitting | stamp t 11101 c 5768 N | cert Ft 7049 Fc 4870 N (W 11031 N)
+B settled 3-12 s: 0 members past 1.0; worst six:
+C touchdown 1.0 m/s sink: 0 members past 1.0; worst six:
+   0.38 c AXLER-S1BR gear fitting | stamp t 11101 c 5768 N | cert Ft 7049 Fc 4870 N (W 11031 N)
+   0.38 c AXLEL-S1BL gear fitting | stamp t 11101 c 5768 N | cert Ft 7049 Fc 4870 N (W 11031 N)
+   0.37 c AXLER-S2BR gear fitting | stamp t 4343 c 12863 N | cert Ft 2432 Fc 10862 N (W 11031 N)
+   0.37 c AXLEL-S2BL gear fitting | stamp t 4343 c 12863 N | cert Ft 2432 Fc 10862 N (W 11031 N)
+CARD beaver_c-iyuk_2026-12-10.json | nb 454 | spawn least wheel clearance 2.8 cm | W 16259 N | cert true
+A spawn drop 0-3 s: 2 members past 1.0; worst six:
+   1.24 c TW-TPT gear fitting | stamp t 6402 c 14565 N | cert Ft 2470 Fc 12300 N (W 16259 N)
+   1.01 c TW-S7BR gear fitting | stamp t 6402 c 24098 N | cert Ft 1848 Fc 20349 N (W 16259 N)
+   0.99 c TW-S7BL gear fitting | stamp t 6402 c 24098 N | cert Ft 1848 Fc 20349 N (W 16259 N)
+   0.84 t TW-TPB gear fitting | stamp t 74992 c 5476 N | cert Ft 47614 Fc 4625 N (W 16259 N)
+   0.63 t HF-HF tail member | stamp t 9853 c 9853 N | cert Ft 45999 Fc 9604 N (W 16259 N)
+   0.61 c HB-TPB tail fitting | stamp t 15430 c 9853 N | cert Ft 11321 Fc 9060 N (W 16259 N)
+B settled 3-12 s: 0 members past 1.0; worst six:
+C touchdown 1.0 m/s sink: 0 members past 1.0; worst six:
+   0.38 c AXLER-S0BR gear fitting | stamp t 6402 c 20675 N | cert Ft 1041 Fc 17459 N (W 16259 N)
+   0.38 c AXLEL-S0BL gear fitting | stamp t 6402 c 20675 N | cert Ft 1041 Fc 17459 N (W 16259 N)
+   0.34 c TW-S7BR gear fitting | stamp t 6402 c 24098 N | cert Ft 1848 Fc 20349 N (W 16259 N)
+   0.34 c TW-S7BL gear fitting | stamp t 6402 c 24098 N | cert Ft 1848 Fc 20349 N (W 16259 N)
+CARD twin_otter_v2_2026-12-24.json | nb 484 | spawn least wheel clearance 3.2 cm | W 37289 N | cert true
+A spawn drop 0-3 s: 6 members past 1.0; worst six:
+   8.76 c ENGR-MNTR fus member | stamp t 33987 c 3645 N | cert Ft 65148 Fc 274401 N (W 37289 N)
+   8.73 c ENGL-MNTL fus member | stamp t 33987 c 3645 N | cert Ft 65148 Fc 274401 N (W 37289 N)
+   4.14 c CGE-WR fus fitting | stamp t 49508 c 1494 N | cert Ft 14778648 Fc 53088 N (W 37289 N)
+   4.10 c CGE-WR fus fitting | stamp t 49508 c 1494 N | cert Ft 14778648 Fc 53088 N (W 37289 N)
+   2.32 c CGE-WR fus fitting | stamp t 49508 c 2038 N | cert Ft 16167565 Fc 63842 N (W 37289 N)
+   2.30 c CGE-WR fus fitting | stamp t 49508 c 2038 N | cert Ft 16167565 Fc 63842 N (W 37289 N)
+B settled 3-12 s: 4 members past 1.0; worst six:
+   5.12 c ENGR-MNTR fus member | stamp t 33987 c 3645 N | cert Ft 65148 Fc 274401 N (W 37289 N)
+   5.11 c ENGL-MNTL fus member | stamp t 33987 c 3645 N | cert Ft 65148 Fc 274401 N (W 37289 N)
+   1.53 c CGE-WR fus fitting | stamp t 49508 c 1494 N | cert Ft 14778648 Fc 53088 N (W 37289 N)
+   1.49 c CGE-WR fus fitting | stamp t 49508 c 1494 N | cert Ft 14778648 Fc 53088 N (W 37289 N)
+   0.57 c MNTR-WR fus fitting | stamp t 49508 c 33987 N | cert Ft 73900 Fc 368832 N (W 37289 N)
+   0.57 c MNTL-WR fus fitting | stamp t 49508 c 33987 N | cert Ft 73900 Fc 368832 N (W 37289 N)
+C touchdown 1.0 m/s sink: 8 members past 1.0; worst six:
+   9.06 c ENGL-MNTL fus member | stamp t 33987 c 3645 N | cert Ft 65148 Fc 274401 N (W 37289 N)
+   9.05 c ENGR-MNTR fus member | stamp t 33987 c 3645 N | cert Ft 65148 Fc 274401 N (W 37289 N)
+   4.13 c CGE-WR fus fitting | stamp t 49508 c 1494 N | cert Ft 14778648 Fc 53088 N (W 37289 N)
+   4.13 c CGE-WR fus fitting | stamp t 49508 c 1494 N | cert Ft 14778648 Fc 53088 N (W 37289 N)
+   2.53 c CGE-WR fus fitting | stamp t 49508 c 2038 N | cert Ft 16167565 Fc 63842 N (W 37289 N)
+   2.52 c CGE-WR fus fitting | stamp t 49508 c 2038 N | cert Ft 16167565 Fc 63842 N (W 37289 N)
+CARD lazair_2026-12-04.json | nb 456 | spawn least wheel clearance 1.0 cm | W 2706 N | cert true
+A spawn drop 0-3 s: 0 members past 1.0; worst six:
+   0.73 c TW-S0TL gear fitting | stamp t 1065 c 1468 N | cert Ft 68 Fc 1239 N (W 2706 N)
+   0.73 c TW-S0TR gear fitting | stamp t 1065 c 1468 N | cert Ft 68 Fc 1239 N (W 2706 N)
+   0.48 c XW-HTR gear fitting | stamp t 8556 c 801 N | cert Ft 5432 Fc 596 N (W 2706 N)
+   0.48 c XW-HTL gear fitting | stamp t 8556 c 801 N | cert Ft 5432 Fc 596 N (W 2706 N)
+   0.40 c AXLER-S0TR gear fitting | stamp t 1065 c 2132 N | cert Ft 175 Fc 1801 N (W 2706 N)
+   0.40 c AXLEL-S0TL gear fitting | stamp t 1065 c 2132 N | cert Ft 175 Fc 1801 N (W 2706 N)
+B settled 3-12 s: 0 members past 1.0; worst six:
+   0.52 c TW-S0TR gear fitting | stamp t 1065 c 1468 N | cert Ft 68 Fc 1239 N (W 2706 N)
+   0.52 c TW-S0TL gear fitting | stamp t 1065 c 1468 N | cert Ft 68 Fc 1239 N (W 2706 N)
+C touchdown 1.0 m/s sink: 0 members past 1.0; worst six:
+   0.68 c TW-S0TL gear fitting | stamp t 1065 c 1468 N | cert Ft 68 Fc 1239 N (W 2706 N)
+   0.68 c TW-S0TR gear fitting | stamp t 1065 c 1468 N | cert Ft 68 Fc 1239 N (W 2706 N)
+   0.37 c AXLER-S0TR gear fitting | stamp t 1065 c 2132 N | cert Ft 175 Fc 1801 N (W 2706 N)
+   0.37 c AXLEL-S0TL gear fitting | stamp t 1065 c 2132 N | cert Ft 175 Fc 1801 N (W 2706 N)
