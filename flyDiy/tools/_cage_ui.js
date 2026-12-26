@@ -5261,6 +5261,7 @@ function republish() {
 function partBake() {
   const A = AK();
   if (!A || !A.aeroPartBake || !A.AERO_PART_KIND) return;
+  if (window.CAGE_PARTBAKE_OFF) return;   // GATE PARTBAKE's selftest stands it down (the row must then see bare fairings)
   const mnt = (window.CAGE_JOIN && window.CAGE_JOIN.mount && window.CAGE_JOIN.mount()) ||
               ((typeof window !== 'undefined') && window.CAGE_UI_SCENE);
   if (!mnt) return;

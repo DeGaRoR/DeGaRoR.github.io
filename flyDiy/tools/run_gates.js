@@ -821,6 +821,7 @@ const GATES = [
   // widens until it swallows the cowl - its polygons, the corner, the mirrors, the whitelisted formula parser (a refuse
   // table), every saved build's kit layers byte-identical to pre-stroke master, the chequer's 64 x 64
   { id: 'LIVERYSTROKE', file: '_livery_stroke_check.js', tier: 'core', wall: 20 },
+  { id: 'PARTBAKE', file: '_partbake_check.js', argv: ['--selftest'], tier: 'full', timeout: 1_800_000, wall: 600 },   // WS-615 (A0 26 Dec): every wheel fairing carries its own livery area (aPart) after a full build, a livery change and a reload
   // TEN LAYERS (LIVERY-10, 16 Dec): 22 slots of three vec4, where layers 6-10 are drawn (a page the aeroplane leaves unused, cut
   // in four when they run out) over every combination, nothing dropped, the packing, a page changing hands; eleven mutants
   { id: 'LIVERY10', file: '_livery10_check.js', tier: 'core', wall: 30 },
