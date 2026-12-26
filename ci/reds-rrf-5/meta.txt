@@ -17,3 +17,4 @@ G8: 2026-12-26T22:35:24Z -> 2026-12-26T22:37:19Z exit 0: cd flyDiy && node tools
 G9: 2026-12-26T22:37:26Z -> 2026-12-26T22:38:49Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDLIB,PLANETHUMB,BUILD,TREE,LIVERYSTICKERS,PROGRAMS,UPDATE,MASS,TREES,QSPARITY,PRICE,CITYCOOK,FLOATSCLASSIC
 G10: 2026-12-26T22:38:57Z -> 2026-12-26T22:43:05Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS087
 G11: 2026-12-26T22:43:12Z -> 2026-12-26T22:49:30Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEAPLANE,SOFTGROUND,COOL,FENCES
+G12: 2026-12-26T22:49:38Z -> 2026-12-26T22:56:43Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,ENGINELESS
