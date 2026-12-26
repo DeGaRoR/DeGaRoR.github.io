@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:34:33Z (UTC)
+- updated: 2026-12-26T18:38:39Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: deform-standb3-b (* A0 REDS, URGENT; alone)
-- last progress: 2026-12-26T18:34:33Z probematch-fc ended; deform-standb3-b starts
+- last progress: 2026-12-26T18:38:39Z probematch-fc DONE (as expected); deform-standb3-b on its points
 
 ## Queue (in order)
-RUNNING: probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7; ends first) -> deform-standb3-b (* A0 REDS, URGENT: a live regression; a5aa78e85, run_b.sh 6 points) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
+RUNNING: deform-standb3-b (* A0 REDS, URGENT: a live regression; a5aa78e85, run_b.sh 6 points) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -110,6 +110,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullt4-7: DONE reds-fullt4-7 on 62f3d143a: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70; red: NODUMMY,DMGSCAR -> claude/ci-results-reds-fullt4-7
 - reds-fullt4-7 (* A0 REDS, physics-trial-4 62f3d143a): REDS FULL T4 7 DONE: 62f3d143a: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70; red: NODUMMY,DMGSCAR. 8 gates SKIPPED-VOID (4b) on A0's list (CESSNAVREF, LINEUP, RADIALDIV, TRAILER, ROUTE, DESIGNC -> claude/ci-results-reds-fullt4-7 @d60ef4e
 - probematch-fc: DONE probematch-fc on d2a89b5dc: PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: PROGRAMS -> claude/ci-results-probematch-fc
+- probematch-fc (* Livery, d2a89b5dc): DONE 18:34Z 26 Dec, PASS 4 / FAIL 1 (PROGRAMS row 3, as expected) / NV 0; INSTANT PASS, no LENS line printed (equal counts) -> claude/ci-results-probematch-fc @d7be9ee
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
