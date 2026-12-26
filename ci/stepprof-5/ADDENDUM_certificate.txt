@@ -1,0 +1,4 @@
+stepprof-5 ADDENDUM (2026-12-26): these runs had damage on but flew the UNCERTIFIED members (no def.cert); the game stamps a certificate (app.js certKick).
+Flown again certified in stepprof-5b (claude/ci-results-stepprof-5b, ci/stepprof-5b/RESULT.txt): the 172 arms 2 frames in TAXI (#482 gear AXLEL-S2BL, ratio 0.514),
+0 elsewhere; the Cub the same 5 frames (#250 wire). Same taxi-end cg. The verdict stands: the 172's ground step is the terrain query, not the damage frame.
+The static ratios in section 2 are the uncertified ones; the certified ratios are in stepprof-5b section A (the 172's gear at 0.31-0.51 on the ground).
