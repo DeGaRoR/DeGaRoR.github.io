@@ -1,0 +1,5 @@
+job noseleg-p1 (from * Planes · fleet fixes)
+trees: gate=a9410bcc04208021e5d9afa1729c089bd654f63a fix=09b4b1471b759abdfcc24f743ca9dc5b7d2fe502 (claude/planes-noseleg-1) base=e1957d192a (master)
+start 2026-12-26T18:31:56Z
+nproc 4
+per tree: git checkout -f T, HEAD check, node tools/build.js (never committed), then from flyDiy/ the steps a/b/c as sent (outputs under ci/noseleg-p1/<name>/ in place of /tmp/nl/<name>/)
