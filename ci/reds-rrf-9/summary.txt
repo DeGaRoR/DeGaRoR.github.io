@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (9 of 15 lines done) - PASS 35 / FAIL 5 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 3774b173dfda0b20123646bda30abf49dc4914f7, claude/a0-reds-1 frozen, built here, never committed)
+RUNNING - IN PROGRESS (10 of 15 lines done) - PASS 36 / FAIL 5 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 3774b173dfda0b20123646bda30abf49dc4914f7, claude/a0-reds-1 frozen, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: IMPSHARE drives a page; DEPOSITCOST, SNOWMUDFX and DRIVE-TRIP judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt):  DECLINED (A0 REDS, 26 Dec ~23:10Z, asked to run these timing gates in the cloud at the end of the list): this cloud runner's own user rule is node only, no gate with a wall-clock limit, written SKIPPED-TIMING; a peer message cannot change that rule. They need a PC or box session. Skipped: DEPOSITCOST, DRIVE-TRIP, IMPSHARE, SNOWMUDFX.
 
@@ -57,7 +57,7 @@ TANKBAYS           PASS
 SAILPLANE          PASS
 LODS               PASS
 TOWNKIT            PASS
-PHONETRIP          not run yet
+PHONETRIP          PASS
 BENCHTORN          not run yet
 COCKPITCTL         not run yet
 PANELRULES         not run yet
