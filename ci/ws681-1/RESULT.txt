@@ -1,0 +1,14 @@
+ws681-1 INTERIM (RUNNING): claude/perf-ws681-1 = 5a89964cc73230469915615deed54d946a25bbe5 on master e1957d192a. Build OK (8f4beb60fa97), local only.
+Gates (FLATPOST, BEAMSIMD, and the 40 others matching /DMG|TREECRASH|CRASH|DEFORM|TETHER|BREAK|SKIN/: selected.txt): running, branch then master.
+2. The frames after each impact (count_table.txt; ws.js with a container-only doctored copy of each core that reports armed, armFrame's FIRST true term in
+   its own order, postLive's term, occRec and whether the flat pass ran; the certificate stamped, C.genCertAttach; then 60 s at throttle 0.2, brakes off,
+   flat ground; the scenarios found on the branch and flown the same on master and flatPost:false):
+   - after EVERY impact, on all three cards, all three sides: armed 100 % of the 60 s, so the flat pass ran 0 % - on the branch too. The rule the branch
+     changes (postLive) is never the one that stops it:
+       (a) the hard landing that yields, breaks nothing (172 4.5 m/s, Cub 4.25, DC-3 4.25, at Vso forward): armed by DMG.yields 100 %, occRec 100 % too;
+       (b) the NASA point and (c) the breaking drop: crashed, armed by scrape 100 % (the first term in armFrame's order; DMG.yields is also > 0).
+     postLive 100 % on the 172 and the Cub (nSup && (armed || breaks)), 0 % on the DC-3.
+   - no impact: armed 0 %, postLive 0 %, the flat pass 100 %.
+   - the end state (positions hash, damage list) after the 60 s: branch = master = branch flatPost:false, every case.
+   - the ms in count_table.txt are from the doctored cores beside gate jobs: NOT the timing. The clean timing (each tree's own core, alone) follows.
+   - note: at throttle 0.2 the 172 and the Cub barely move (0.1-0.2 m/s after 60 s); the DC-3 rolls (4 m/s, 19 m/s after its landing at Vso).

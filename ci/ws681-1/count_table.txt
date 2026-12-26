@@ -1,0 +1,27 @@
+== c172 (builds/cessna172r_2026-11-08.json); Vso 21.84 m/s; scenarios: (a) sink 4.5 m/s at Vso forward ; (b) 7 m/s down, 18 forward; (c) flat drop 7 m/s, no forward speed
+  no impact: impact y0 b0; after 60 s y0 b0 (0 broken, 0 yielded members), V 0.17 m/s; median ms master / branch / branch flatPost:false 4.45 / 4.53 / 4.49; end state branch vs master same, vs flatPost:false same
+      frames: armed 0% (-), postLive 0% (-), occRec 0%, the flat pass ran 100%
+  (a): impact y241 b0; after 60 s y241 b0 (0 broken, 2 yielded members), V 0.09 m/s; median ms master / branch / branch flatPost:false 12.93 / 14.39 / 14.08; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (yields 100%), postLive 100% (nSup && (armed || breaks) 100%), occRec 100%, the flat pass ran 0%
+  (b): impact y5214 b6 crashed; after 60 s y5214 b6 (6 broken, 5 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 10.59 / 10.60 / 10.85; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (scrape 100%), postLive 100% (nSup && (armed || breaks) 100%), occRec 0%, the flat pass ran 0%
+  (c): impact y4782 b6 crashed; after 60 s y4782 b6 (6 broken, 7 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 10.53 / 10.72 / 11.29; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (scrape 100%), postLive 100% (nSup && (armed || breaks) 100%), occRec 0%, the flat pass ran 0%
+== cub (builds/cub_2026-09-20.json); Vso 14.38 m/s; scenarios: (a) sink 4.25 m/s at Vso forward ; (b) 7 m/s down, 18 forward; (c) drop 1.5 m
+  no impact: impact y0 b0; after 60 s y0 b0 (0 broken, 0 yielded members), V 0.20 m/s; median ms master / branch / branch flatPost:false 1.93 / 1.99 / 1.92; end state branch vs master same, vs flatPost:false same
+      frames: armed 0% (-), postLive 0% (-), occRec 0%, the flat pass ran 100%
+  (a): impact y48 b0; after 60 s y48 b0 (0 broken, 2 yielded members), V 0.10 m/s; median ms master / branch / branch flatPost:false 3.63 / 5.58 / 3.37; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (yields 100%), postLive 100% (nSup && (armed || breaks) 100%), occRec 100%, the flat pass ran 0%
+  (b): impact y1748 b17 crashed; after 60 s y1748 b17 (17 broken, 18 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 2.78 / 2.81 / 2.81; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (scrape 100%), postLive 100% (nSup && (armed || breaks) 100%), occRec 0%, the flat pass ran 0%
+  (c): impact y1453 b16 crashed; after 60 s y1453 b16 (16 broken, 5 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 2.78 / 2.75 / 2.76; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (scrape 100%), postLive 100% (nSup && (armed || breaks) 100%), occRec 0%, the flat pass ran 0%
+== dc3 (builds/candidates/dc3_2026-10.json); Vso 30.67 m/s; scenarios: (a) sink 4.25 m/s at Vso forward ; (b) 7 m/s down, 18 forward; (c) flat drop 7 m/s, no forward speed
+  no impact: impact y0 b0; after 60 s y0 b0 (0 broken, 0 yielded members), V 3.98 m/s; median ms master / branch / branch flatPost:false 4.30 / 4.62 / 4.42; end state branch vs master same, vs flatPost:false same
+      frames: armed 0% (-), postLive 0% (-), occRec 0%, the flat pass ran 100%
+  (a): impact y27 b0; after 60 s y27 b0 (0 broken, 1 yielded members), V 19.22 m/s; median ms master / branch / branch flatPost:false 12.15 / 11.19 / 12.56; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (yields 100%), postLive 0% (-), occRec 100%, the flat pass ran 0%
+  (b): impact y9110 b33 crashed; after 60 s y9110 b33 (33 broken, 88 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 10.35 / 11.15 / 13.71; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (scrape 100%), postLive 0% (-), occRec 0%, the flat pass ran 0%
+  (c): impact y10803 b6 crashed; after 60 s y10803 b6 (6 broken, 50 yielded members), V 0.05 m/s; median ms master / branch / branch flatPost:false 11.41 / 11.39 / 11.87; end state branch vs master same, vs flatPost:false same
+      frames: armed 100% (scrape 100%), postLive 0% (-), occRec 0%, the flat pass ran 0%
