@@ -1,0 +1,1 @@
+QUEUED wallguard-p2 on WORKER-8 (2026-12-26T18:25:26Z): not dropped - held during A0 REDS' saving mode, now back in the queue, 1st - next after deform-standb3 part C (running now, ~15 min), so roughly 19:15Z, unless A0 REDS puts a job first (REDS jobs go first on this worker); ~1.5 h
