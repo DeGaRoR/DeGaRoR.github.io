@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy: reds-rrf-3
-- updated: 2026-12-26T22:22:30Z (UTC)
+- updated: 2026-12-26T22:59:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rrf-3 (from * A0 REDS, top priority)
-- last progress: 22:22Z rrf-3 line 5 of 14; reds-gc-3 re-armed on d589807ee (lists 958eb27732)
+- last progress: 22:59Z rrf-3 line 7 of 14; A0's timing rule: nothing to redo (no timing skips), see DECLINED (2)
 - queue: 0. reds-rrf-3 (from * A0 REDS, TOP PRIORITY: the full count of the FROZEN reds release tree): rrf/reds-rrf-3.txt @ reds-full-jobs aa731691d5 on 3774b173d, 14 lines (CLOUDSOFT SKIPPED-BROWSER) - RUNNING since 21:26Z
 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - armed right after rrf-3's DONE
 0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
@@ -139,3 +139,4 @@
 - deform-ccub3 (from * A0 REDS): DROPPED by REDS before it started (deform-kbsize in its place)
 - deform-standb3 whole (from * A0 REDS): STOPPED at point 2 of 17 - REDS split it in 3 and gave this worker part C; partial steps pushed with a STOPPED line @ 1d5542ef6
 - livery-ws615-6 (* Livery): DROPPED before it started, on Livery's word (code changing; a combined job after 27 Dec 15:00) - DROPPED line on claude/ci-results-livery-ws615-6 @ 216f2ee95
+- A0 REDS rule (26 Dec ~22:40Z) "any gate not in box_rr.txt runs in the cloud, even if it measures time": APPLIED where it agrees with this worker's standing rules, PARTLY DECLINED where it doesn't. (1) Nothing to redo: reds-rrf-3, reds-plk-3 and reds-gc-3 skip NO gate as timing; every skip is a true browser gate, each checked to launch Chrome/Chromium (CLOUDSOFT; SPLAT, DMGGLASS, GARAGETAPS; SOFTGPU, IMPSHARE). Gates that only record or report times (BENCH, PERFBENCH, BENCHREPORT, ...) run. (2) Declined as a rule change: the user's standing instruction to this worker is that a gate whose verdict depends on a wall-clock limit is SKIPPED-TIMING (a loaded cloud box gives no fair time). If such a gate turns up in a list, I will mark it SKIPPED-TIMING and name it here, so A0 can settle it with the user.
