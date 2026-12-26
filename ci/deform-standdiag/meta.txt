@@ -1,0 +1,7 @@
+JOB deform-standdiag (* Deform, sent by * A0 REDS): ref claude/scratch-deform-standdiag = f1c727ba73b059065bb64001d30e354bbe98cd2f; git rev-parse HEAD in its own worktree before the run: f1c727ba73b059065bb64001d30e354bbe98cd2f
+cmd: bash ci_tools/deform-standdiag/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-standdiag/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-standdiag/
+origin/master (fetched when the job started; used only if run.sh names it): e1957d192a46e09ff299bcc73bb32e49b884e126
+start 2026-12-26T19:16:56Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
