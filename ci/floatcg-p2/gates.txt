@@ -1,0 +1,51 @@
+tools/flight_core.js (5415.4 KB), index.html (22086.5 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build c0c9cbd92c91 (512 named inputs), 2331 ms
+=== INSTANT ===
+  wall metal: 796 s (boot 392 s; slowest rows wgSpan 24 s, dashBack 20 s, seatH 19 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== JOINPARITY ===
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.22125 / -0.45481 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 51/51 ok
+GATE FLOATKIT: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1187 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.7 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+
+──────── summary ────────
+INSTANT   PASS  1410.1 s
+COMMITHYGIENE PASS     0.8 s
+JOINPARITY PASS   294.6 s
+FLOATKIT  PASS   163.7 s
+SAVE      PASS     1.5 s
+FLOATS    PASS    28.0 s
+HULL      PASS    59.1 s
+FLOATSCLASSIC PASS    33.2 s
+SEAPLANE  PASS   163.0 s
+total           2154.0 s
+
+BATTERY: PASS

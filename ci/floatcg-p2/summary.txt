@@ -1,4 +1,4 @@
-PARTIAL (2 done) floatcg-p2 (WORKER-3 box, own worktree, no helper) on 59dafe0e0d (claude/ci-input-floatcg-m1: the PC-6 float fix merged onto master e1957d192a)
+DONE floatcg-p2 (WORKER-3 box, own worktree, no helper) on 59dafe0e0d (claude/ci-input-floatcg-m1: the PC-6 float fix merged onto master e1957d192a)
 columns: floatcg-p2 (59da) | master e195 (floatcg-p1's master column, the base; '-' = not run there)
 FLOATCG: PASS [exit 0] | n/a (no GATE FLOATCG on master)
 DERIVED list:58: PASS | FAIL
@@ -6,15 +6,15 @@ DERIVED list:27: FAIL | FAIL
 DERIVED list:25: PASS | PASS
 DERIVED list:6: PASS | PASS
 DERIVED list:4: PASS | PASS
-FLOATS: - | PASS
-FLOATSCLASSIC: - | PASS
-FLOATKIT: - | PASS
-SEAPLANE: - | PASS
-JOINPARITY: - | PASS
-SAVE: - | PASS
-INSTANT: - | PASS
-HULL: - | PASS
-COMMITHYGIENE: - | PASS
+FLOATS: PASS | PASS
+FLOATSCLASSIC: PASS | PASS
+FLOATKIT: PASS | PASS
+SEAPLANE: PASS | PASS
+JOINPARITY: PASS | PASS
+SAVE: PASS | PASS
+INSTANT: PASS | PASS
+HULL: PASS | PASS
+COMMITHYGIENE: PASS | PASS
 
 FAIL rows derived.txt:
   FAIL list:27 Ultralight twin on floats
@@ -26,3 +26,5 @@ out: claude/ci-results-floatcg-p2
 18:14:42 build exit 0
 18:34:37 1) floatcg exit 0 1195 s
 19:13:12 2) derived lists 2312 s
+19:49:10 3) run_gates exit 0 2156 s
+DONE-SUM
