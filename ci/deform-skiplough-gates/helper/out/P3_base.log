@@ -1,0 +1,115 @@
+=== HOUSEWORKER ===
+GATE HOUSEWORKER
+  local: 508 entries, 189 s, worker {"on":false,"why":"off (?housew=0)","ready":false,"failed":false,"results":0,"fetched":null,"initMs":0,"composeMs":0,"dispatched":0,"placed":0,"here":0,"prefetch":"off","tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  cold: 508 entries, 202 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":10719,"composeMs":5687,"built":49,"hits":0,"misses":0,"genMs":4600,"cache":true,"mb":102,"moved":8058,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  warm: 508 entries, 201 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":10642,"composeMs":5745,"built":0,"hits":49,"misses":0,"genMs":0,"cache":true,"mb":180.9,"moved":2979,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  partial: 508 entries, 200 s, worker {"on":true,"why":"on","ready":true,"failed":false,"results":51,"fetched":{"asked":811,"failed":0,"retried":0,"gone":0,"left":0},"initMs":11204,"composeMs":5892,"built":16,"hits":33,"misses":0,"genMs":2124,"cache":true,"mb":155.3,"moved":4697,"kept":0,"tallies":2,"dispatched":51,"placed":508,"here":2,"prefetch":499,"tallyMiss":0}, page errors 44
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+     impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  ok   local: no script, timer or frame of the page threw
+  ok   cold: no script, timer or frame of the page threw
+  ok   warm: no script, timer or frame of the page threw
+  ok   partial: no script, timer or frame of the page threw
+  local: the town step's generation on the page's thread {"HOUSE_GEN.build0":32,"HOUSE_KIT.bakeAO":126,"HOUSE_GEN.build1":43,"VILLAGE_GEN.finishPlot":40,"BIG_GEN.build":4,"SHED_GEN.build":8,"HANGAR_GEN.build":4,"TOWER_GEN.build":2,"NAVAID_GEN.build":2,"VILLAGE_GEN.lotGround":32,"VILLAGE_GEN.placeHouse":29,"VILLAGE_GEN.buildFence":98}
+  ok   local: the premises built (508 entries)
+  ok   cold: every entry bit-identical to the page's own build (508 / 508)
+  ok   cold: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  ok   every parked aeroplane registered its obstacle once the premises ticked (still pending: ["local ","cold ","warm ","partial "])
+  ok   cold: G844 the worker rasterised the bags, the page only its props (59 over the worker raster, 141 whole walks)
+  cold: garage:town 5576 ms wall here, 2 ms of it waiting on the worker (local: 9346 ms)
+  cold: garage:settle 34559 ms wall here, 2 ms of it waiting on the worker (local: 36080 ms)
+  cold: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   cold: the town step makes no house generation call on the page's thread (0)
+  ok   cold: the house worker ran (on)
+  ok   cold: every array the worker sent was transferred, not copied (8058 buffers, 102 MB; 0 copied)
+  ok   cold: the worker generated every entry (49 built, 0 from the cache)
+  ok   warm: every entry bit-identical to the page's own build (508 / 508)
+  ok   warm: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  warm: garage:town 5371 ms wall here, 0 ms of it waiting on the worker (local: 9346 ms)
+  warm: garage:settle 34524 ms wall here, 14 ms of it waiting on the worker (local: 36080 ms)
+  warm: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   warm: the town step makes no house generation call on the page's thread (0)
+  ok   warm: the house worker ran (on)
+  ok   warm: every array the worker sent was transferred, not copied (2979 buffers, 180.9 MB; 0 copied)
+  ok   warm: a second visit builds nothing (0 built, 49 from the cache)
+  ok   partial: every entry bit-identical to the page's own build (508 / 508)
+  ok   partial: G844 every entry has the obstacles of the page own build (508 / 508; {"base":59,"walk":141,"tallies":"town"} vs local {"base":0,"walk":199,"tallies":"town"}; parked aeroplanes waited 0 / local 0 ms)
+  partial: garage:town 5366 ms wall here, 1 ms of it waiting on the worker (local: 9346 ms)
+  partial: garage:settle 33498 ms wall here, 8 ms of it waiting on the worker (local: 36080 ms)
+  partial: the page's generation calls - town step {"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}, whole boot {"HANGAR_GEN.build":3,"HOUSE_KIT.bakeAO":37,"HOUSE_GEN.build0":6,"HANGAR_GEN.build@here":4,"HOUSE_KIT.bakeAO@here":4,"VILLAGE_GEN.finishPlot@here":2,"VILLAGE_GEN.lotGround@here":1}
+  ok   partial: the town step makes no house generation call on the page's thread (0)
+  ok   partial: the house worker ran (on)
+  ok   partial: every array the worker sent was transferred, not copied (4697 buffers, 155.3 MB; 0 copied)
+  ok   partial: exactly the deleted entries generated (16 built of 16 deleted, 33 from the cache)
+GATE HOUSEWORKER: PASS
+=== CREWLOAD ===
+GATE CREWLOAD - a failed character retries on a clock, not on every build
+  ok   charAt skips a failed key until its retry (the CHAR_FAIL guard, once)
+  ok   A: the pilot's character was asked for (the crew layer ran, the registry in scope)  (key ch20)
+  ok   A: a key that never comes rebuilds ONCE over 9 s (G1985's settle), not on every build  (builds at [1369] ms, fetches at [760,3311,7317] ms)
+  ok   A: it is retried on the clock (0, +2, +6 s from the first fetch)  (builds at [1369] ms, fetches at [760,3311,7317] ms)
+  ok   A: and it stays an undressed seat
+  ok   B: a key that lands on its retry: the settle, then ONE rebuild when it lands  (builds at [1310,3317] ms, fetches at [736,3250] ms)
+  ok   B: and the character is ready
+  ok   SELF-TEST the mutant without the guard rebuilds on every build (the old loop) and turns A red  (mutant builds 11 in 9 s)
+GATE CREWLOAD: PASS
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at 0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+=== BIOME ===
+surface %: GRASS=14.5 FF=20.2 WATER=53.7 ROCK=9.5 SCREE=0.9 SAND=1.1
+species mix: 2463,4718,8380,7359,1766 (10%,19%,34%,30%,7%)
+clustering: 4296 close pairs, 44% same-species
+riparian: 2602/1003 near vs 1054/2012 grass band — ratio 4.95
+surface perf: 2.8 us/call, checksum 295245
+biome: 24686 trees | 11 checks, 0 failed
+GATE BIOME: PASS
+=== SETTLE ===
+bridges: 1
+max road cross-height @4m: 3.13 m
+settle: 9 settlements | 10 road pieces (47.7 km) | 132 buildings | bake 247 ms | 14 checks, 0 failed
+GATE SETTLE: PASS
+
+──────── summary ────────
+HOUSEWORKER PASS   792.3 s
+CREWLOAD  PASS    28.5 s
+GPSFACE   PASS   290.5 s
+BIOME     PASS     4.2 s
+SETTLE    PASS     3.8 s
+total           1119.3 s
+
+BATTERY: PASS
+exit 0

@@ -1,0 +1,19 @@
+A) The 11 gates (--jobs=1, heap 6144). FIX f57a00a72d: 9 PASS, 2 FAIL (SKIS (1), SKISARDENT (2)). BASE master 9bc7a13a5: 9 PASS, 2 FAIL (SKISARDENT (1), SNOWMUDFX (1)).
+   BASE source: MUDFLY and MUDLADDER were run fresh (out/A_base_mud.log). The other 9 REUSE deform-skislope's A BASE (ci/deform-skislope/out/A_base.log; SKISEL from A2_SKISEL_base.log, alone): same master SHA, same tree, same command.
+   Per gate (fix | base):
+     SKIS FAIL (1) | PASS;  SKISFLY PASS | PASS;  SKISEL PASS | PASS;  SKISARDENT FAIL (2) | FAIL (1);  SNOWFLY PASS | PASS;  SOFTGROUND PASS | PASS;
+     SNOWMUDFX PASS | FAIL (1);  MUDFLY PASS | PASS;  MUDLADDER PASS | PASS;  SLOPE PASS | PASS;  ROUGHWHEEL PASS | PASS.
+   SKISEL was NOT killed this time: PASS on FIX in the joint run (--jobs=1, 6144). No 8192 re-run was needed.
+   FIX-ONLY FAIL ROWS (word for word; the BASE row beside each):
+     SKIS:       "FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)"
+                 BASE "ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)".
+                 NEW with the plough: it passed on the slope fix alone (deform-skislope FIX).
+     SKISARDENT: "FAIL PACKED, TAKE-OFF: off in null m (null m left), no damage"
+                 BASE "ok   PACKED, TAKE-OFF: off in 49 m (127 m left), no damage".
+                 Already on the slope fix alone. FIX record: firstYield in LINEUP, V 14.95 m/s, tail off 57.1 m, CG 52 m off the centreline.
+   ALSO CHANGED (A_diff.txt has every line):
+     - SKISARDENT PACKED LANDING fails on both sides: 1530 member yields (FIX) against 4511 (BASE); FIX firstYield in ROLLOUT at V 15.77 (BASE 6.83).
+     - SKISARDENT POWDER take-off downhill: off in 82 m (101 m left), 277 m point (FIX) against 63 m (119 m left), 272 m (BASE).
+     - SKISFLY passes on both, but the Cub lifts off at t 36.0 s, x -232 m (FIX) against 9.7 s, -82 m (BASE). The circuit shifts with it (38 lines).
+     - SNOWMUDFX: BASE FAIL is the timing row "the frame's simulation p99" (3286 us); FIX PASS.
+     - Identical except timings: SNOWFLY, SLOPE, SKISEL, SOFTGROUND, MUDFLY, MUDLADDER. ROUGHWHEEL differs only in the solver us.

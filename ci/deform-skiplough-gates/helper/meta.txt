@@ -1,0 +1,8 @@
+deform-skiplough-gates (brief from WORKER-10, 2026-12-24)
+FIX  = claude/deform-skiplough-wip2 at f57a00a72d (the brief's SHA; the branch has since moved to 044452ac9 "SKI-TOE + SKI-RUT", which is NOT tested here). Worktree /workspace/wt/sp, built locally with node flyDiy/tools/build.js (build 9ea9fb3fdeef), never committed.
+BASE = origin/master 9bc7a13a5 = the deform-skislope BASE tree (/workspace/wt/fc, built), as it is.
+A) the brief's 11 gates on FIX, --jobs=1, heap 6144 (out/A_fix.log). BASE: MUDFLY and MUDLADDER run fresh (out/A_base_mud.log); the 9 shared gates REUSE deform-skislope's A BASE results (ci/deform-skislope/out/A_*base*.log, A2_SKISEL_base.log; same master SHA, same tree, same command).
+B) the core NODE battery on FIX: classify.js on the FIX tree gives exactly skislope's classes (423 NODE, 28 BROWSER = SKIPPED-BROWSER, 6 TIMING = SKIPPED-TIMING, 36 NOT-CORE).
+   Chunks: skislope's C chunks minus MUDLADDER (run in A), plus C_chunk_10 = TOW, MICRO (in skislope's A, not its C), so the 423 are all covered. --jobs=2, one tree only; INSTANT alone at --jobs=1.
+   BASE side REUSED: deform-skislope's C base run (chunks, R1, R2 re-runs) and its A base for TOW / MICRO, on the same master 9bc7a13a5.
+   OOM lesson from skislope: page gates' children are 3.5-5.5 GB; any gate whose child is killed is re-run at --jobs=1 alone.

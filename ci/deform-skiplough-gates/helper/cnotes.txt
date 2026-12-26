@@ -1,0 +1,37 @@
+B NOTES (read with the table below)
+- FIX-only red rows in the core node battery: 1, the SKIS row from A ("FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)"; SKIS is a core gate).
+  No other FIX-only red row: every gate red on FIX is red on BASE with the same verdict.
+  FIX red set = BASE red set + SKIS - SNOWMUDFX (BASE's SNOWMUDFX FAIL is a p99 timing row).
+- NO VERDICT: none. Every one of the 423 gates has a GATE line on both sides. How the earlier no-verdicts were settled, one tree at a time:
+  - DMGGEAR: CUT at 1800 s in all three skislope BASE runs (two trees at once).
+    - Alone: BASE 1084 s FAIL, FIX 1076 s FAIL. The same 6 gear/float rows; only a blank line differs.
+  - DERIVED: skislope's BASE shards were OOM-killed (two trees at once).
+    - Alone (out/P_base_DERIVED.log): all 18 shards PASS on both sides, and every shard prints "0 differ" on both.
+    - Only "peak memory 5.2 / 5.3 GB" differs.
+  - RWYTREES: one skislope BASE shard ended "[spawn error] ETIMEDOUT" (the 1800 s cut).
+    - Alone (out/P4_base_RWYTREES.log): 5/5 PASS, identical to FIX apart from a blank line.
+  - FIX gates whose child was OOM-killed in B's --jobs=2 chunks: ROUNDTRIP, PAVEXACT, STRIPWORKER, STRIPINC, PARKED, HITBOX.
+    - Re-run alone at --jobs=1 (out/R_fix.log): ROUNDTRIP FAIL (1), as BASE; the other 5 PASS, as BASE.
+  - BASE gates that failed only in skislope's two-tree run and pass on FIX: HOUSEWORKER ("the child failed (null)" x4), CREWLOAD (a timed mutant self-test), BIOME ("surface perf<5us"), SETTLE ("bake budget"), GPSFACE (an allocation spike).
+    - Re-run alone (out/P3_base.log): all 5 PASS on BASE.
+- DIFFERING LINES (62 gates). Each was read.
+  - Noise, verified:
+    - Wall or CPU timings and their ratios.
+    - Heap, RSS or GB prints.
+    - Build hash, commit, path or build date (BUILD "built 2026-12-24/25", BUILT, PAVEXACT, STRIPWORKER, STRIPINC, PATCHWORKER, COMPSTEPS, PARKED, VEHICLE, PILOTACT, COWL, COMMITHYGIENE, MEDIA).
+    - Random ids (GFX, HWCOV).
+    - Line order (DMGWIND prints the same row in another order; INSTANT and GARAGEFIRST order).
+    - Blank lines (HITBOX, SETTLE, RWYTREES, DMGGEAR).
+  - Noise, shown to vary within a single tree:
+    - FLYPOSE capture hash: two BASE runs gave cbff6e43... then 1a37b39b...; FIX gives 1a37b39b... (out/P4_*_FLYPOSE*.log).
+    - DUST and CLIP (two BASE runs differ; deform-skislope).
+    - QSCUT kept tris: 107528 (BASE), 107554 (skislope FIX), 107506 (this FIX). Three runs, three values.
+    - WORLDRENDER: 163 / 166 / 161 frames.
+  - Count lines NOT proven noise. All come from page-timed runs, and none involve snow:
+    - DMGWALL nosein-water "rigid past 1 % base": 5283432 (BASE), 5280619 (skislope FIX), 5281864 (this FIX). It moves on every run, but a BASE repeat was not taken. Red on both sides.
+    - COVER GRASS-GAPS events 3 (BASE) / 2 (both FIXes).
+    - LAWN near-grass ms; MIXLEAD ambience LUFS.
+  - The heavy flight gates (TAXICLEAR, ALTIPORT, UNIFY, DESTTO, ROUTE, RADIALDIV, TAKEOFF, LINEUP, TAILWHEEL, FLIGHTQ, TREECRASH...) and the DMG* physics gates are red on both sides with 0 differing lines (DMG* timings excepted).
+- BIT-IDENTITY CAVEAT: the gates print summary figures, not internal state. "0 differing lines" means the printed numbers agree to their printed precision; it is no bit-for-bit proof that aeroplanes off snow are unchanged.
+  - Nothing at all is shown for the 28 SKIPPED-BROWSER and the 6 SKIPPED-TIMING gates.
+  - DERIVED's own "0 differ" per plane is the closest thing to a per-aeroplane identity check, and it holds on both sides for all 42x18 aeroplanes.
