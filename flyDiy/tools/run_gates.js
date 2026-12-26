@@ -1455,6 +1455,9 @@ const GATES = [
   // PA-18 in the classic style stand, float at gross, taxi and lift off (full, ~6 min)
   { id: 'FLOATSCLASSIC', file: '_floatsclassic_check.js', tier: 'core', wall: 60 },
   { id: 'ANGLEDLEG', file: '_angledleg_check.js', tier: 'core', wall: 240 },   // WS-482 (22 Dec, the user: "the petrel still has the horizontal part of its angle leg not moving with retract ... a new option in the leg types"): the mains' leg 5 - the Petrel's retracts as one assembly, its sections and angle reach the drawing and the physics, old cards keep their leg
+  // b01 (the user 26 Dec, the Cherokee and the Cessna STOL): the nose leg stands on the frame and runs through the cowl - the
+  // gear built with the cowl drawn = the gear on the body alone, to the bit (the page before COWL-FRAME); ~3 page boots
+  { id: 'NOSELEG', file: '_noseleg_check.js', tier: 'core', shardAlone: true, wall: 900 },
   { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 90 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
   // LOOKS-ROUND2 (the user 4 Nov): a float keeps its paint and takes no letters: the table, the shader, the join, the three doors. ~1 s
   { id: 'FLOATLETTERS', file: '_float_letters_check.js', tier: 'core', wall: 2 },
