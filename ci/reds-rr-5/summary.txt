@@ -1,4 +1,4 @@
-RUNNING reds-rr-5: batch 5 of 14 since 2026-12-26T19:38:18Z
+RUNNING reds-rr-5: batch 6 of 14 since 2026-12-26T20:21:53Z
 SIMWORKER-PAGE PASS
 DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)
