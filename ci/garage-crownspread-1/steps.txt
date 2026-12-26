@@ -5,3 +5,9 @@ $ (flyDiy/) node tools/_dash_check.js --selftest
   rc=1 18:13:25Z
 $ (flyDiy/) node tools/run_gates.js --no-build --only=DASH,PARTS,PANEL,QSCUT,CLIP --jobs=2
   rc=1 18:15:10Z
+$ (flyDiy/) node tools/quickshot.js builds/cessna172r_2026-11-08.json out/c172_s0 --views front,q --w 1000 --over '{"dashCrown":0.12}'
+  rc=0 18:15:28Z
+$ (flyDiy/) node tools/quickshot.js builds/cessna172r_2026-11-08.json out/c172_s05 --views front,q --w 1000 --over '{"dashCrown":0.12,"dashCrownS":0.5}'
+  rc=0 18:15:45Z
+$ (flyDiy/) node tools/quickshot.js builds/cessna172r_2026-11-08.json out/c172_s1 --views front,q --w 1000 --over '{"dashCrown":0.12,"dashCrownS":1}'
+  rc=0 18:16:03Z

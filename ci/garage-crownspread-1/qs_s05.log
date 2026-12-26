@@ -1,0 +1,6 @@
+tris: sheet 64350, layers 384053 (7 skinned meshes - the occupants, 22 painted maps) (15.4 s build, 3 builds)
+livery: 6 decal(s) (side, side, side, plan, plan, side letters); the registration T-RUEX in the stand-in face (no font rasteriser in node)
+frame front: [-5.5111,5.5111,-1.1097,1.9931]
+wrote out/c172_s05_front.png 1000x335 (16.0 s)
+frame q: [-5.1566,3.3319,-1.7793,2.5573]
+wrote out/c172_s05_q.png 1000x548 (16.7 s)

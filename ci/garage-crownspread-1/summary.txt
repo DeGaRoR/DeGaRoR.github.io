@@ -1,1 +1,18 @@
-RUNNING garage-crownspread-1: started 2026-12-26T18:12:10Z on WORKER-7 (own container, no helper); job file garage-crownspread-1.txt @ b39c5d1766; tree 1cc4a21f640666880dbb55af2c5da43f050faf1b (want 1cc4a21f640666880dbb55af2c5da43f050faf1b)
+DONE garage-crownspread-1 (tree 1cc4a21f64, built here for testing, never committed; 2026-12-26T18:16:25Z)
+  build rc 0 (HEAD unchanged after it)
+  _dash_check.js --selftest: rc 1, FAIL (4) - the 4 'spread SHAPE' rows below
+  gates (--no-build, --jobs=2): PARTS PASS, PANEL PASS, QSCUT PASS, CLIP PASS, DASH FAIL (4); 0 NO VERDICT
+  DASH's 4 FAIL rows (the same 4 in the selftest), word for word:
+    FAIL spread SHAPE: jodel at 0.5 - ends at 0, the middle at the crown, nothing under today (an end lifted: 0.00000 / 0.00000)
+    FAIL spread SHAPE: jodel at 1 - ends at 0, the middle at the crown, nothing under today, the shoulders filled (an end lifted: 0.00000 / 0.00385)
+    FAIL spread SHAPE: c172 at 0.5 - ends at 0, the middle at the crown, nothing under today (an end lifted: 0.00000 / 0.00000)
+    FAIL spread SHAPE: c172 at 1 - ends at 0, the middle at the crown, nothing under today, the shoulders filled (an end lifted: 0.00000 / 0.00923)
+  the spread rows just above them in the selftest:
+    spread jodel 0.5: 21 top points, 0 held under the glass, crown 50 mm
+    spread jodel 1: 29 top points, 2 held under the glass, crown 50 mm
+    spread c172 0.5: 29 top points, 0 held under the glass, crown 120 mm
+    spread c172 1: 37 top points, 0 held under the glass, crown 120 mm
+  quickshots: 3 runs rc 0, six PNGs in png/ (c172_s0 = dashCrown 0.12, s05 = + dashCrownS 0.5, s1 = + dashCrownS 1; views front and q, w 1000)
+  node only; a runtime watch for browser processes saw none; 0 OOM kills
+
+(RUNNING line at the start: pushed 7ab85e9)
