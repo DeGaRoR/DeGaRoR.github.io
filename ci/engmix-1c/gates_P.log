@@ -13,3 +13,128 @@
 GATE STOL: PASS
 [run_gates] 1/18 jobs done · running ENGUNITS 300 s, COOL 19 s
 [run_gates] 1/18 jobs done · running ENGUNITS 330 s, COOL 49 s
+[run_gates] 1/18 jobs done · running ENGUNITS 360 s, COOL 79 s
+[run_gates] 1/18 jobs done · running ENGUNITS 390 s, COOL 109 s
+[run_gates] 2/18 jobs done · running ENGUNITS 420 s, AUDIOENG 23 s
+[run_gates] 2/18 jobs done · running ENGUNITS 450 s, AUDIOENG 53 s
+[run_gates] 2/18 jobs done · running ENGUNITS 480 s, AUDIOENG 83 s
+[run_gates] 2/18 jobs done · running ENGUNITS 510 s, AUDIOENG 113 s
+[run_gates] 2/18 jobs done · running ENGUNITS 540 s, AUDIOENG 143 s
+[run_gates] 2/18 jobs done · running ENGUNITS 571 s, AUDIOENG 173 s
+[run_gates] 3/18 jobs done · running ENGUNITS 601 s, ENGCONFIG 9 s
+[run_gates] 3/18 jobs done · running ENGUNITS 631 s, ENGCONFIG 39 s
+[run_gates] 3/18 jobs done · running ENGUNITS 661 s, ENGCONFIG 69 s
+[run_gates] 3/18 jobs done · running ENGUNITS 691 s, ENGCONFIG 99 s
+[run_gates] 3/18 jobs done · running ENGUNITS 721 s, ENGCONFIG 129 s
+[run_gates] 6/18 jobs done · running ENGCONFIG 159 s, GEOPARITY 22 s
+[run_gates] 7/18 jobs done · running ENGCONFIG 189 s, JOIN 4 s
+=== JOIN ===
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+  ok     STAB-TYPE: the garage tag's type off the join's measured stabH, as loaded, and off the stored card: the Super Petrel (test copy) cruci (stabH stored 0.2981, joined 0.2978, delta 3.6e-4); a Cub conv (stabH stored 0.0000, joined -0.0394, delta 3.9e-2); a T-tail on the fin-tip seat t (stabH stored 0.9874, joined 0.9874, delta 0.0e+0)
+GATE JOIN: PASS
+=== GEOPARITY ===
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== ENGINE ===
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+[run_gates] 12/18 jobs done · running ENGCONFIG 219 s, DESIGN 13 s
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1187 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== COOL ===
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+GATE COOL: PASS
+=== HEATNET ===
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+=== ENGMIX ===
+ok     the fixture: a push-pull, nose + pusher, one type (nose io360_mccauley, pusher io360_mccauley)
+  ok     GEN_RULES.engMix ships OFF (false)
+OFF (the shipped switch: the flag is dropped, the card is the plain card)
+[stderr]
+/tmp/claude-0/s/037449165271/scratchpad/em/wt/flyDiy/tools/_engmix_check.js:63
+ok(same(plain, offOwn) && !plain.S.engPlants && plain.S.engines[1].typeOwn === undefined && offOwn.S.engines[1].type === pp.engines[0].type,
+                                                               ^
+
+TypeError: Cannot read properties of undefined (reading '1')
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/em/wt/flyDiy/tools/_engmix_check.js:63:64)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+(exit code 1)
+=== PARTS ===
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== PROPFIT ===
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== ENGCONFIG ===
+  ok    four      cut  2: beta 6.09 deg, r 7.13 deg/s, roll 9.3, hdg 1.48 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+GATE ENGCONFIG: PASS
+=== AUDIOENG ===
+  ok     §P9 SOURCE / srcalloc: red — AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x
+(193 s)
+GATE AUDIOENG: PASS
+
+──────── summary ────────
+STOL      PASS   281.0 s
+JOIN      PASS     9.8 s
+GEOPARITY PASS    47.5 s
+ENGINE    PASS     0.7 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.2 s
+SAVE      PASS     1.1 s
+COOL      PASS   116.2 s
+HEATNET   PASS     1.9 s
+ENGMIX    FAIL     1.4 s
+PARTS     PASS     9.6 s
+ENGUNITS  PASS   725.8 s
+DESIGN    PASS    14.8 s
+PROPFIT   PASS     1.2 s
+TECH      PASS     1.5 s
+PRICE     PASS    17.1 s
+ENGCONFIG PASS   229.2 s
+AUDIOENG  PASS   194.5 s
+total           1653.6 s
+wall             832.5 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

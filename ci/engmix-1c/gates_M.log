@@ -1,0 +1,27 @@
+[run_gates] 0/17 jobs done · running ENGUNITS 30 s, STOL 30 s
+[run_gates] 0/17 jobs done · running ENGUNITS 60 s, STOL 60 s
+[run_gates] 0/17 jobs done · running ENGUNITS 90 s, STOL 90 s
+[run_gates] 0/17 jobs done · running ENGUNITS 120 s, STOL 120 s
+[run_gates] 0/17 jobs done · running ENGUNITS 150 s, STOL 150 s
+[run_gates] 0/17 jobs done · running ENGUNITS 180 s, STOL 180 s
+[run_gates] 0/17 jobs done · running ENGUNITS 210 s, STOL 210 s
+[run_gates] 0/17 jobs done · running ENGUNITS 240 s, STOL 240 s
+[run_gates] 0/17 jobs done · running ENGUNITS 270 s, STOL 270 s
+[run_gates] 0/17 jobs done · running ENGUNITS 300 s, STOL 300 s
+[run_gates] 0/17 jobs done · running ENGUNITS 330 s, STOL 330 s
+[run_gates] 0/17 jobs done · running ENGUNITS 360 s, STOL 360 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(140 checks)
+GATE STOL: PASS
+[run_gates] 1/17 jobs done · running ENGUNITS 390 s, COOL 18 s
+[run_gates] 1/17 jobs done · running ENGUNITS 420 s, COOL 48 s
+[run_gates] 1/17 jobs done · running ENGUNITS 450 s, COOL 78 s
+[run_gates] 1/17 jobs done · running ENGUNITS 480 s, COOL 108 s
+[run_gates] 1/17 jobs done · running ENGUNITS 510 s, COOL 138 s
+[run_gates] 2/17 jobs done · running ENGUNITS 540 s, AUDIOENG 12 s
+[run_gates] 2/17 jobs done · running ENGUNITS 571 s, AUDIOENG 42 s
+[run_gates] 2/17 jobs done · running ENGUNITS 601 s, AUDIOENG 72 s
+[run_gates] 2/17 jobs done · running ENGUNITS 631 s, AUDIOENG 102 s
+[run_gates] 2/17 jobs done · running ENGUNITS 661 s, AUDIOENG 132 s
+[run_gates] 2/17 jobs done · running ENGUNITS 691 s, AUDIOENG 162 s

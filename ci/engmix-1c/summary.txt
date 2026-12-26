@@ -3,3 +3,4 @@ specs: 106 joined, 1 failed
 build M exit 0
 AB: 107 of 107 identical (resolved spec, nodes, ledger)
 Node.js v22.24.0
+gates P exit 1
