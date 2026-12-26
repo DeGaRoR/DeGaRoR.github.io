@@ -1,0 +1,2 @@
+job engmix-1c (* Engines · heat; moved here after W4/W10 held it); tree 61811953f2cc4f49ce3bf0dedb294a7d7582a8e7 (want 61811953f2cc4f49ce3bf0dedb294a7d7582a8e7); nproc 4; UTC start 2026-12-26T14:45:09Z; kills before 0, uptime up 2 minutes
+run as: bash run_w7.sh "$PWD/out-engmix-1c" from the tree root. run_w7.sh = ci/engmix/run.sh with two changes: JOINPARITY out of GATES (it drives the real page via page_rig.js: SKIPPED-BROWSER, no browser here) and --no-build on both run_gates calls (each tree is built by the script itself just before)
