@@ -1,0 +1,7 @@
+sha 592c1ee7312f1f4410cd34c74b4fdd227bdd6a22 (claude/ringrock-grass-1)
+HEAD 592c1ee7312f1f4410cd34c74b4fdd227bdd6a22
+nproc 4
+dmesg Killed before: 0
+build: (repo root) node flyDiy/tools/build.js | 2026-12-26T18:48:40Z -> 2026-12-26T18:48:44Z exit 0
+census: (repo root) node --max-old-space-size=6144 flyDiy/tools/stone_census.js --new > stonecensus.txt 2>&1 | 2026-12-26T18:48:44Z -> 2026-12-26T18:53:42Z exit 0
+dmesg Killed after: 
