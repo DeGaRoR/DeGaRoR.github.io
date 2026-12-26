@@ -1,4 +1,4 @@
-DONE recut2-base (so far): PASS 15 / FAIL 15 / NO VERDICT 1 (TOUR); TOUR is being rerun truly uncapped now, see the line below
+DONE recut2-base: PASS 16 / FAIL 15 / NO VERDICT 0 (TOUR from its truly uncapped rerun: GATE TOUR: PASS)
 WORKER-4 slip: TOUR's rerun (23:04Z-00:04Z) was meant to be uncapped but was not: TOUR has its own 3600_000 timeout in run_gates.js (line 209), which my copy did not change (it only raised the 1800_000 default), so the rerun was cut at 3600 s again. At --jobs=1 TOUR's 4 shards run as one job, so 3600 s is too short for it. A truly uncapped rerun (every timeout -> 10800 s, --jobs=1, alone) started 00:05Z; its GATE line will replace this NO VERDICT.
 ref d99873f0c9 (HEAD checked, meta.txt); the 30 at --jobs=2, TOUR alone at --jobs=1; full logs gates30.log, tour.log, rerun_*.log; steps.txt has exit codes, times, kills
 
@@ -33,7 +33,7 @@ TOWNKIT              GATE TOWNKIT: PASS   [gates30.log]
 ULTRALIGHT           GATE ULTRALIGHT: PASS   [gates30.log]
 WATERTANK            GATE WATERTANK: PASS   [gates30.log]
 WS109                GATE WS109: PASS  (4 shards: GATE WS109: PASS, GATE WS109: PASS, GATE WS109: PASS, GATE WS109: PASS)   [gates30.log]
-TOUR                 NO VERDICT (no GATE line in the first run; the rerun alone: no GATE line either (exit 1))
+TOUR                 GATE TOUR: PASS   [rerun2_TOUR.log; the first run and rerun 1 were cut at 3600 s]
 
 FAIL rows, word for word:
 TAXICLEAR (gates30.log):

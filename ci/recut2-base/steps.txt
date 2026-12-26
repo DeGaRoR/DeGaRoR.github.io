@@ -2,3 +2,5 @@ build exit 0 start 2026-12-25T19:13:59Z end 2026-12-25T19:14:02Z
 gates30.log exit 1 start 2026-12-25T19:14:02Z end 2026-12-25T22:04:35Z; kills during it 0
 tour.log exit 1 start 2026-12-25T22:04:38Z end 2026-12-25T23:04:38Z; kills during it 0
 rerun TOUR alone --jobs=1 uncapped exit 1 start 2026-12-25T23:04:40Z end 2026-12-26T00:04:41Z
+build (for TOUR rerun 2) exit 0
+rerun 2 TOUR alone --jobs=1 every timeout 10800 s exit 0 start 2026-12-26T00:05:39Z end 2026-12-26T01:31:29Z; kills during it 0

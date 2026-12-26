@@ -2,3 +2,5 @@ job recut2-base (* Pilot, for the Pilot reds helper); WORKER-4 own container, np
 ref d99873f0c9d704122ad291e5aefc232ecc959616 HEAD d99873f0c9d704122ad291e5aefc232ecc959616 (checkout -f)
 from flyDiy/: node tools/build.js; then node tools/run_gates.js --only=<the 30> --no-build --jobs=2 (written --jobs=2 with '=', same value as the job's '--jobs 2'); then node tools/run_gates.js --only=TOUR --no-build --jobs=1 alone; run_gates.js untouched (its own timeouts). A gate with no GATE line (killed, cut, thrown) gets one rerun alone, --jobs=1, uncapped (A0 default 3).
 end 2026-12-26T00:04:43Z; kernel kills 0
+TOUR rerun 2: HEAD d99873f0c9d704122ad291e5aefc232ecc959616
+209:  { id: 'TOUR', file: '_tour_check.js', tier: 'full', shards: 4, timeout: 10800_000, wall: 1500 },
