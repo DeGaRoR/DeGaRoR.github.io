@@ -1,1 +1,94 @@
-RUNNING since 2026-12-26T19:33:10Z (WORKER-5)
+DONE deform-touch
+HEAD f66714bef8
+build rc 0
+CARD user172.json "" | nb 495 | V 25
+  V   25 sink 0.5 | past 1.0:   0 | 
+  V   25 sink 1.0 | past 1.0:   0 | 
+  V   25 sink 1.5 | past 1.0:   0 | 
+  V   25 sink 2.0 | past 1.0:   0 | 0.54c TW-MNTBL gear/fitting ; 0.54c TW-MNTBR gear/fitting ; 0.54c TW-S0BR gear/fitting
+  V   25 sink 2.5 | past 1.0:   0 | 0.67c TW-MNTBL gear/fitting ; 0.67c TW-MNTBR gear/fitting ; 0.66c TW-S0BR gear/fitting
+  V   25 sink 3.0 | past 1.0:   0 | 0.79c TW-MNTBL gear/fitting ; 0.79c TW-MNTBR gear/fitting ; 0.77c TW-S0BR gear/fitting
+  V    0 sink 0.5 | past 1.0:   0 | 
+  V    0 sink 1.0 | past 1.0:   0 | 
+  V    0 sink 1.5 | past 1.0:   0 | 
+  V    0 sink 2.0 | past 1.0:   0 | 0.61c AXLER-S2BR gear/fitting ; 0.61c AXLEL-S2BL gear/fitting ; 0.56c TW-MNTBR gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.73c AXLER-S2BR gear/fitting ; 0.73c AXLEL-S2BL gear/fitting ; 0.71c AXLER-S1BR gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.85c AXLER-S2BR gear/fitting ; 0.85c AXLEL-S2BL gear/fitting ; 0.84c AXLEL-S1BL gear/fitting
+CARD rufus_2026-10-18_certified.json "" | nb 395 | V 10
+  V   10 sink 0.5 | past 1.0:   0 | 
+  V   10 sink 1.0 | past 1.0:   0 | 
+  V   10 sink 1.5 | past 1.0:   0 | 
+  V   10 sink 2.0 | past 1.0:   0 | 0.54c AXLER-S0TR gear/fitting ; 0.53c AXLEL-S0TL gear/fitting ; 0.52c AXLER-S1BR gear/fitting
+  V   10 sink 2.5 | past 1.0:   0 | 0.65c AXLER-S0TR gear/fitting ; 0.64c AXLEL-S0TL gear/fitting ; 0.64c AXLER-S1BR gear/fitting
+  V   10 sink 3.0 | past 1.0:   0 | 0.76c AXLER-S0TR gear/fitting ; 0.76c AXLER-S1BR gear/fitting ; 0.76c AXLEL-S1BL gear/fitting
+  V    0 sink 0.5 | past 1.0:   0 | 
+  V    0 sink 1.0 | past 1.0:   0 | 
+  V    0 sink 1.5 | past 1.0:   0 | 0.56c AXLER-S0BR gear/fitting ; 0.56c AXLEL-S0BL gear/fitting
+  V    0 sink 2.0 | past 1.0:   0 | 0.66c AXLER-S0BR gear/fitting ; 0.66c AXLEL-S0BL gear/fitting ; 0.57c AXLER-S0TR gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.76c AXLER-S0BR gear/fitting ; 0.76c AXLEL-S0BL gear/fitting ; 0.67c AXLER-S0TR gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.84c AXLEL-S0BL gear/fitting ; 0.84c AXLER-S0BR gear/fitting ; 0.77c AXLER-S0TR gear/fitting
+CARD cessna_stol_2026-12-07.json "" | nb 495 | V 20
+  V   20 sink 0.5 | past 1.0:   0 | 
+  V   20 sink 1.0 | past 1.0:   0 | 
+  V   20 sink 1.5 | past 1.0:   0 | 
+  V   20 sink 2.0 | past 1.0:   0 | 0.51c AXLER-S2BR gear/fitting ; 0.51c AXLEL-S2BL gear/fitting ; 0.51t AXLEL-AXLER gear
+  V   20 sink 2.5 | past 1.0:   0 | 0.62c AXLER-S2BR gear/fitting ; 0.62c AXLEL-S2BL gear/fitting ; 0.61t AXLEL-AXLER gear
+  V   20 sink 3.0 | past 1.0:   0 | 0.79c HB-HB tail ; 0.72c AXLER-S2BR gear/fitting ; 0.72c AXLEL-S2BL gear/fitting
+  V    0 sink 0.5 | past 1.0:   0 | 
+  V    0 sink 1.0 | past 1.0:   0 | 
+  V    0 sink 1.5 | past 1.0:   0 | 0.54c AXLER-S1BR gear/fitting ; 0.53c AXLEL-S1BL gear/fitting
+  V    0 sink 2.0 | past 1.0:   0 | 0.62c AXLER-S1BR gear/fitting ; 0.62c AXLEL-S1BL gear/fitting ; 0.61c AXLEL-S2BL gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.74c AXLER-S1BR gear/fitting ; 0.74c AXLEL-S1BL gear/fitting ; 0.73c AXLEL-S2BL gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.86c AXLER-S1BR gear/fitting ; 0.86c AXLEL-S1BL gear/fitting ; 0.85c AXLEL-S2BL gear/fitting
+CARD dc3_2026-10.json "" | nb 621 | V 30
+  V   30 sink 0.5 | past 1.0:   0 | 
+  V   30 sink 1.0 | past 1.0:   0 | 
+  V   30 sink 1.5 | past 1.0:   0 | 
+  V   30 sink 2.0 | past 1.0:   0 | 0.55c AXLER-S2TR gear/fitting ; 0.55c AXLEL-S2TL gear/fitting
+  V   30 sink 2.5 | past 1.0:   0 | 0.65c AXLER-S2TR gear/fitting ; 0.65c AXLEL-S2TL gear/fitting ; 0.60t WB-WF wing
+  V   30 sink 3.0 | past 1.0:   0 | 0.76c AXLER-S2TR gear/fitting ; 0.75c AXLEL-S2TL gear/fitting ; 0.68t WB-WF wing
+  V    0 sink 0.5 | past 1.0:   0 | 0.57c TW-TPT gear/fitting
+  V    0 sink 1.0 | past 1.0:   0 | 0.55c TW-TPT gear/fitting
+  V    0 sink 1.5 | past 1.0:   0 | 0.60c TW-TPT gear/fitting
+  V    0 sink 2.0 | past 1.0:   0 | 0.67t WR-WB wing ; 0.66t WR-WB wing ; 0.65c TW-TPT gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.75t WR-WB wing ; 0.73c AXLER-S2BR gear/fitting ; 0.73c AXLEL-S2BL gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.85c AXLER-S2BR gear/fitting ; 0.85c AXLEL-S2BL gear/fitting ; 0.78c TW-TPT gear/fitting
+CARD pa28_cherokee_2026-12-04.json "" | nb 502 | V 28
+  V   28 sink 0.5 | past 1.0:   0 | 
+  V   28 sink 1.0 | past 1.0:   0 | 
+  V   28 sink 1.5 | past 1.0:   0 | 0.55c MNTBR-S0TR fus/fitting ; 0.54c MNTBL-S0TL fus/fitting
+  V   28 sink 2.0 | past 1.0:   0 | 0.83t HR-HB tail ; 0.77c HTR-S6BR tail/fitting ; 0.69c HTL-S6BL tail/fitting
+  V   28 sink 2.5 | past 1.0:   2 | 1.08c HTR-S6BR tail/fitting ; 1.07t HR-HB tail ; 0.95c HTL-S6BL tail/fitting
+  V   28 sink 3.0 | past 1.0:   4 | 1.38t HR-HB tail ; 1.32c HTR-S6BR tail/fitting ; 1.12c HTL-S6BL tail/fitting
+  V    0 sink 0.5 | past 1.0:   0 | 
+  V    0 sink 1.0 | past 1.0:   0 | 
+  V    0 sink 1.5 | past 1.0:   0 | 0.55c MNTBR-S0TR fus/fitting ; 0.54c MNTBL-S0TL fus/fitting
+  V    0 sink 2.0 | past 1.0:   0 | 0.66c MNTBR-S0TR fus/fitting ; 0.65c MNTBL-S0TL fus/fitting ; 0.56c AXLEL-S1BL gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.78c MNTBR-S0TR fus/fitting ; 0.77c MNTBL-S0TL fus/fitting ; 0.68c AXLER-S1BR gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.89c MNTBR-S0TR fus/fitting ; 0.88c MNTBL-S0TL fus/fitting ; 0.83c AXLER-S1BR gear/fitting
+CARD minimax_2026-12-04.json "" | nb 371 | V 12
+  V   12 sink 0.5 | past 1.0:   0 | 
+  V   12 sink 1.0 | past 1.0:   0 | 
+  V   12 sink 1.5 | past 1.0:   0 | 
+  V   12 sink 2.0 | past 1.0:   0 | 0.60c TW-TPT gear/fitting ; 0.60c TW-TPB gear/fitting ; 0.51c AXLER-S0BR gear/fitting
+  V   12 sink 2.5 | past 1.0:   0 | 0.73c TW-TPT gear/fitting ; 0.72c TW-TPB gear/fitting ; 0.63c AXLEL-S0BR gear/fitting
+  V   12 sink 3.0 | past 1.0:   0 | 0.87c TW-TPT gear/fitting ; 0.85c TW-TPB gear/fitting ; 0.75c AXLEL-S0BR gear/fitting
+  V    0 sink 0.5 | past 1.0:   0 | 
+  V    0 sink 1.0 | past 1.0:   0 | 
+  V    0 sink 1.5 | past 1.0:   0 | 0.50c AXLER-S0BR gear/fitting ; 0.50c AXLEL-S0BL gear/fitting
+  V    0 sink 2.0 | past 1.0:   0 | 0.62c AXLER-S0BR gear/fitting ; 0.62c AXLEL-S0BL gear/fitting ; 0.61c AXLEL-S0BR gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.73c AXLEL-S0BR gear/fitting ; 0.73c AXLER-S0BR gear/fitting ; 0.73c AXLEL-S0BL gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.85c AXLEL-S0BR gear/fitting ; 0.84c AXLER-S0BR gear/fitting ; 0.84c AXLEL-S0BL gear/fitting
+CARD jodel_2026-09-20_corrected.json "" | nb 502 | V 22
+  V   22 sink 0.5 | past 1.0:   0 | 
+  V   22 sink 1.0 | past 1.0:   0 | 
+  V   22 sink 1.5 | past 1.0:   0 | 
+  V   22 sink 2.0 | past 1.0:   0 | 0.61c TW-TPT gear/fitting ; 0.61c TW-TPB gear/fitting ; 0.55c AXLER-S0BR gear/fitting
+  V   22 sink 2.5 | past 1.0:   0 | 0.75c TW-TPT gear/fitting ; 0.74c TW-TPB gear/fitting ; 0.65c AXLER-S0BR gear/fitting
+  V   22 sink 3.0 | past 1.0:   0 | 0.89c TW-TPT gear/fitting ; 0.88c TW-TPB gear/fitting ; 0.76c AXLER-S0BR gear/fitting
+  V    0 sink 0.5 | past 1.0:   0 | 
+  V    0 sink 1.0 | past 1.0:   0 | 
+  V    0 sink 1.5 | past 1.0:   0 | 
+  V    0 sink 2.0 | past 1.0:   0 | 0.62c AXLER-S0BR gear/fitting ; 0.62c AXLEL-S0BL gear/fitting ; 0.59c TW-TPT gear/fitting
+  V    0 sink 2.5 | past 1.0:   0 | 0.74c AXLER-S0BR gear/fitting ; 0.74c AXLEL-S0BL gear/fitting ; 0.72c TW-TPT gear/fitting
+  V    0 sink 3.0 | past 1.0:   0 | 0.86c AXLER-S0BR gear/fitting ; 0.86c AXLEL-S0BL gear/fitting ; 0.85c TW-TPT gear/fitting
