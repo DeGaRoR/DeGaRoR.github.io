@@ -1,5 +1,5 @@
 reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 4 of 7 lines done; updated 20:25:38Z
+ON HOLD (WORKER-10): 4 of 7 lines done; line 04 CUT by a container restart ~21:58Z 25 Dec (no verdict kept); lines 04-06 run after A0 REDS saving mode ends (26 Dec 18:00Z). Updated 01:59Z 26 Dec
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS

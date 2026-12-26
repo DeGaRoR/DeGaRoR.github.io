@@ -9,3 +9,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
      5	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,PILOT,SIMWORKER-PAGE,MUDFLY,RETRACT
      6	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SEAPLANE,STORESPOT,TAXICLEAR,TAKEOFF,ENGCONFIG,DESIGNCHECK
      7	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULL,GAMEPREM,STORAGE,STAGES,SIMWORKER-START,STRIPSURF
+line 03 (TOUR) note: shards 0-1 ran under run_gates_long --jobs=2 (paused at their end, 19:35Z, for reds-arm2; their output kept through hard links to run_gates' temp files); shards 2-3 ran afterwards as the processes run_gates spawns (cd tools; node _tour_check.js --shard=i/4), 20:10-20:25Z. line_03.done's 0 is shards 2-3's exits; the TOUR row reads every shard's own GATE line.
