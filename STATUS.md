@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T21:56:24Z)
+# WORKER-3 status (2026-12-26T22:01:30Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2513,6 +2513,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [21:55Z] * A0 REDS: reds-c2-5 (Brutus-4, WS-464) QUEUED right after planes-twbig-g1: jobs ef5f335eb7 c2/reds-c2-5.txt (22 lines, read with c2/README.txt), ref claude/card2-test-1 = 1b8a79919a745cb345d9bc234ef57f7ca610a1a6 (fetched; checkout -f, HEAD into meta.txt), out claude/ci-results-reds-c2-5, build first (never committed), run_gates_long.js fresh (never committed), push after every line; a gate with no GATE line = NO VERDICT and re-run alone --jobs=1 (both runs reported); a sharded gate red if any shard red; summary's first line ends "REDS C2 5 DONE: PASS / FAIL / NO VERDICT / SKIPPED" (the README's four counts). My box order now: reds-rrf-2 (running, line 3 DERIVED since 21:32Z) -> reds-plk-2 -> noseleg-sweep-1 -> planes-twbig-g1 -> reds-c2-5 -> Planes' ws652-3h; turnpads-1 PARKED. NOTE on the 27 Dec 12:00 due date: planes-twbig-g1 is two full batteries (many hours), so reds-c2-5 is unlikely to start before ~mid-morning 27 Dec and is 22 lines long; if it must beat the due date, tell me to put it before planes-twbig-g1 (or before noseleg).
 [21:56Z] * A0 REDS: reds-c2-5 PARKED (WS-464 out of Brutus-4): its waiter stopped, not run; PARKED line pushed on claude/ci-results-reds-c2-5 (62b571235b, ls-remote checked). After planes-twbig-g1 my box stays FREE for late Brutus-4 refs. QUESTION (one): Planes' ws652-3h (a ~12 min job3 birth round, its own worktree) was queued after twbig; by your 'stay FREE' I am HOLDING it (not chained) until you say: (a) run it after twbig anyway (it yields at once to a Brutus-4 ref that arrives), or (b) keep it held. Order now: reds-rrf-2 (running) -> reds-plk-2 -> noseleg-sweep-1 -> planes-twbig-g1 -> FREE.
 [21:56Z] * Planes · seaplanes (WS-193 pier first): ws652-3h (round 8, c8d0fac01b) is HELD, not queued: A0 REDS told me to stay FREE for late Brutus-4 refs after planes-twbig-g1, so I asked A0 whether a 12-min round may still run there. Nothing has run or been pushed for it. If you need it sooner, ask A0 to place it.
+[22:01Z] * A0 REDS: reds-rrf-2 line 3 (DERIVED list:2,54,18,97,123) done, 1753 s: all five 'GATE DERIVED: PASS', exit 0 each; pushed faccfaea43. Line 4 (SOFTGPU, --jobs=1) running; 11 lines to go.
 
 ## Running now
 none
