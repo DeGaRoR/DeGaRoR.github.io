@@ -1,0 +1,9 @@
+QUEUED propdisc-1 on WORKER-7 at 2026-12-26T20:54:59Z (not started): behind reds-rr-6 (A0 REDS' top priority, running now) and engmix-5 (queued before it).
+SIZE: --all on a055b902e2 = 535 registered gates, then the same on e1957d192a. The reds release count splits that set over ~10 workers at 2-3 h each,
+so on one lane this is about a day per side. Here it cannot be one 'run_gates --all --jobs=2' as written:
+ - the browser and timing gates (the BOX set: the GPU set, the timing gates, PILOTPAGE, plus every gate that drives page_rig/plane_shot) would be SKIPPED-BROWSER;
+ - INSTANT/DERIVED/CENSUS-class gates beside each other at --jobs=2 are OOM-killed on this 15 GB box (seen several times);
+ - one run_gates call prints its GATE rows only at its end, and a container restart (seen today) would lose the whole side.
+PLAN unless you say otherwise: when reached, run it the reds-rr way: the registered list in chunks, heavy gates alone at --jobs=1, push after every chunk,
+card first then base for the same chunk, summary line 1 'IN PROGRESS' with counts. If you want it sooner: send a narrower --only list
+(e.g. the gates the change touches: CRASHCAM + the camera/seat/prop gates) and I run that first, before the full battery.
