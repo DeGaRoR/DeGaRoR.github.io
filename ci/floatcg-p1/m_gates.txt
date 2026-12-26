@@ -1,0 +1,89 @@
+tools/flight_core.js (5415.4 KB), index.html (22085.9 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build b7bdb61bbaf0 (512 named inputs), 3452 ms
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 15.2 s CPU, 14.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== INSTANT ===
+  wall metal: 563 s (boot 275 s; slowest rows wgSpan 17 s, seatH 13 s, dashBack 12 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== JOINPARITY ===
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 51/51 ok
+GATE FLOATKIT: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1187 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+=== HULL ===
+PASS the run holds its line: heading swing 0.7 deg (bound 30), roll 11.0 deg (bound 15)
+
+GATE HULL: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+=== FLOATSCLASSIC-WATER ===
+WATER - stands, floats at gross, taxies, lifts off
+  ok    the DC-3 candidate carries the EDO 78-28000 through the join (12.8 m x 1.73 m: inside the EDO family's widened bounds)
+  DC-3 on EDO 78-28000: 13128 kg, floats EDO 78-28000 12.80 x 1.73 x 1.26 m (edo), pair 26527 kg
+  ok    DC-3 on EDO 78-28000: floats at gross - reserve 2.02 (1.8 needed), sized
+  ok    DC-3 on EDO 78-28000: stands afloat - trim 2.66 deg, keel draft 0.791 m, |v| 0.045 m/s, props dry
+  ok    DC-3 on EDO 78-28000: taxies - 131 m in 30 s at throttle 0.25, top 5.6 m/s (displacement mode)
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+  PA-18 on its floats, EDO classic: 737 kg, floats Wipline 2100 5.36 x 0.74 x 0.53 m (edo), pair 1823 kg
+  ok    PA-18 on its floats, EDO classic: floats at gross - reserve 2.47 (1.8 needed), sized
+  ok    PA-18 on its floats, EDO classic: stands afloat - trim -0.35 deg, keel draft 0.296 m, |v| 0.007 m/s, props dry
+  ok    PA-18 on its floats, EDO classic: taxies - 91 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on its floats, EDO classic: the hydroplane run lifts off - 21.8 s, 21.9 m/s, 221 m
+  PA-18 on EDO 2000s: 727 kg, floats EDO 2000 4.72 x 0.71 x 0.57 m (edo), pair 1820 kg
+  ok    PA-18 on EDO 2000s: floats at gross - reserve 2.50 (1.8 needed), sized
+  ok    PA-18 on EDO 2000s: stands afloat - trim 0.24 deg, keel draft 0.315 m, |v| 0.008 m/s, props dry
+  ok    PA-18 on EDO 2000s: taxies - 90 m in 30 s at throttle 0.25, top 3.5 m/s (displacement mode)
+  ok    PA-18 on EDO 2000s: the hydroplane run lifts off - 22.4 s, 21.8 m/s, 216 m
+12/13 checks
+GATE FLOATSCLASSIC-WATER: FAIL
+(exit code 1)
+=== SEAPLANE ===
+PASS the track within 1.1 m (bound 10)
+
+GATE SEAPLANE: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   265.9 s
+INSTANT   PASS   971.5 s
+COMMITHYGIENE PASS     0.7 s
+JOINPARITY PASS    35.3 s
+FLOATKIT  PASS    87.9 s
+SAVE      PASS     0.9 s
+FLOATS    PASS    20.3 s
+HULL      PASS    18.5 s
+FLOATSCLASSIC PASS     1.8 s
+FLOATSCLASSIC-WATER FAIL   108.3 s
+SEAPLANE  PASS    99.5 s
+total           1610.6 s
+
+BATTERY: FAIL — never deliver red.

@@ -9,3 +9,4 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 03:53:50 MERGED build exit 0
 04:08:16 m_1) floatcg exit 1 866 s
 04:38:24 m_2) derived lists 1806 s
+05:05:21 m_3) run_gates exit 1 1614 s
