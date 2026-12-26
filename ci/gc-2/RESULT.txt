@@ -1,7 +1,9 @@
-gc-2 (RUNNING) - GATE GROUNDCEIL at b29225027f9e6abb91c78bc0bf6a34f130fcb20d: FAIL, 2 rows (groundceil_b292250.log):
-  - "a C172 on w18, its wear at 2.5: rolled 34 m over the worn strip (no lift-off asked) ... lift-off (frame -1) ... touchdown (frame -1)": the flight IS the exact
-    ground's bits ("the same"), but it rolls 34 m, not the 100 m asked (at fd176d6 the pilot aborted at 5.2 m/s, frame 543, and stopped: row8_probe.log).
-  - "the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 2 wheeled cases": the C172 at w15 leaves it at frame 1844;
-    the w18 case does not (it stops after 34 m).
-  Both reds come from the w18 case's scenario (the roll), not from a ground bit: every flight matches the exact ground. Core unchanged: build ae6234a5f26a,
-  flight_core.js sha256 91e572eb35960d97... as at 2a9af94.
+gc-2 FINAL - GATE GROUNDCEIL at d589807eeec4d6b45063b7bacefa792458a2518a: FAIL, 2 rows (groundceil_d589807.log), the same two as at b292250:
+  - line 18 "a C172 on w18, its wear at 2.5: rolled 34 m over the worn strip (no lift-off asked) ...": the flight is the exact ground's bits ("the same"); it
+    fails `flew` (gate line 180: the straight start-to-end distance > 100 m). The 34 m is the pilot's ABORT: at fd176d6 the same lineup + pilot gave
+    ROLL@122, ABORT@543 at 5.2 m/s, STOPPED@838 at (8105, 145) from (8126, 118) = 34 m (row8_probe.log). The SCENARIO, not the ground: the C172 at full
+    power on w18 (150.8 m x 5 m, its wear at 2.5) is stopped by its pilot.
+  - line 20 "the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 2 wheeled cases": the C172 at w15 leaves it at
+    frame 1844; the w18 case stops after 34 m, so the 0.5 m low skip never changes it.
+  Every flight in row 8 is the exact ground's bits. Core unchanged since 2a9af94: build ae6234a5f26a, flight_core.js sha256 91e572eb35960d97...
+gc-2 steps 2-3: DROPPED, as Perf Lead allowed (REDS runs the full battery). Done before the drop, unpublished: the 12 raster-off flights of step 3, without compare.
