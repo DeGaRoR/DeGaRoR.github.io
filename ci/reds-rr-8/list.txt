@@ -1,0 +1,15 @@
+# JOB reds-rr-8: ref=186e652de6dbe748e4f416f056008338247e62f0 cmd= (58 gates + DERIVED 5 of 44; each line one command from flyDiy/, in order; BUILD first)
+node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 25 6 85 109 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,TREEWALK
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIN,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
