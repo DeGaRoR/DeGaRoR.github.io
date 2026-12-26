@@ -7761,7 +7761,29 @@ function cageInterior(m, S) {
       }
     }
     if (line.length < 5) return;
-    const base = line.map(vi => V[vi].slice());
+    let base = line.map(vi => V[vi].slice());
+    // CROWN SPREAD (26 Dec, the user: "I'd need to control the curvature better, so I can get a more squarish outline ...
+    // Ellipse is OK, just need a slider controlling the spread, until it gets almost squarish"): dashCrownS 0..1, ABSENT
+    // at 0 (every build saved before the row: today's crown, byte for byte). Spread flattens the crown's top and steepens
+    // its ends, so the corners need points: the two end segments of the traced base row on each side are split, the new
+    // points ON the glass line (the glareshield still seals on it), each carrying the crown parameter of where it sits
+    // between its two traced neighbours - so the crown is continuous as the slider leaves 0.
+    const CSP = Math.max(0, Math.min(1, +I.dashCrownS || 0));
+    let crownU = null;
+    if (CSP > 0 && (I.dashCrown || 0) > 0) {
+      const n0 = base.length, E = Math.min(2, Math.floor((n0 - 1) / 2)), K = 2 + Math.round(4 * CSP);
+      const nb = [], nu = [];
+      for (let i = 0; i < n0; i++) {
+        nb.push(base[i]); nu.push(i / (n0 - 1));
+        if (i < n0 - 1 && (i < E || i >= n0 - 1 - E))
+          for (let k = 1; k < K; k++) {
+            const t = k / K, a = base[i], b = base[i + 1];
+            nb.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
+            nu.push((i + t) / (n0 - 1));
+          }
+      }
+      base = nb; crownU = nu;
+    }
     // PERFECT FIT at the glass (user ruling): the dash top edge stays
     // VERBATIM on the traced windshield base line — the old global tuck
     // opened a gap there. The tuck is PROGRESSIVE instead: zero at the
@@ -7968,9 +7990,48 @@ function cageInterior(m, S) {
     // sits dashBack AFT of the glass base, where the windshield has
     // already risen, so the crown has headroom by construction.
     const CRN = I.dashCrown || 0;
-    if (CRN > 0) for (let i = 0; i < NL; i++) {
+    if (CRN > 0 && !crownU) for (let i = 0; i < NL; i++) {
       const u = i / Math.max(1, NL - 1);
       O[NSL + i][1] += CRN * Math.pow(Math.sin(Math.PI * u), 1.5);
+    }
+    // CROWN SPREAD: the same bump raised to a smaller power - sin(pi u)^p, p from 1.5 (today's) down to 0.07 at spread
+    // 1: the same height in the middle, the same ends, the shoulders filled out until the outline is a rectangle with
+    // small rounded corners. Nothing pokes through the glass: a point lifted past today's crown is held CLR under the
+    // first face above it at the panel's station (the windshield, or the roof / liner where the glass has ended);
+    // today's lift is never cut, so the slider leaving 0 moves nothing that stood
+    if (CRN > 0 && crownU) {
+      const pw = 1.5 * Math.pow(0.07 / 1.5, CSP), CLR = 0.006;
+      const ceilAt = (x, y, z) => {
+        let best = Infinity;
+        for (const f of F) {
+          const v = f.v, q = v.length;
+          for (let k = 1; k + 1 < q; k++) {
+            const A = V[v[0]], B = V[v[k]], C = V[v[k + 1]];
+            const d = (B[0] - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (B[2] - A[2]);
+            if (Math.abs(d) < 1e-12) continue;
+            const s = ((x - A[0]) * (C[2] - A[2]) - (C[0] - A[0]) * (z - A[2])) / d;
+            const t = ((B[0] - A[0]) * (z - A[2]) - (x - A[0]) * (B[2] - A[2])) / d;
+            if (s < 0 || t < 0 || s + t > 1) continue;
+            const yy = A[1] + s * (B[1] - A[1]) + t * (C[1] - A[1]);
+            if (yy > y && yy < best) best = yy;
+          }
+        }
+        return best;
+      };
+      const rec = [];
+      for (let i = 0; i < NL; i++) {
+        const p = O[NSL + i], sn = Math.sin(Math.PI * crownU[i]);
+        const today = CRN * Math.pow(sn, 1.5), want = CRN * Math.pow(sn, pw);
+        let lift = want, yc = Infinity;
+        if (want > today) {
+          yc = ceilAt(p[0], p[1], p[2]);
+          if (isFinite(yc)) lift = Math.max(today, Math.min(want, yc - CLR - p[1]));
+        }
+        rec.push({ u: crownU[i], x: p[0], y0: p[1], z: p[2], today, want, lift, yc: isFinite(yc) ? yc : null });
+        p[1] += lift;
+      }
+      // (published for GATE DASH's spread rows: only with a spread, so a build without one carries nothing new)
+      m.dashCrownRec = { spread: CSP, pw, crown: CRN, clr: CLR, pts: rec };
     }
     const NX = O.length;
     // in-plane inset of the full outline (normals toward the interior)
@@ -10865,6 +10926,7 @@ function cageSpec(P) {
                  dashLip: P.dashLip != null ? P.dashLip : P.dashInset,
                  dashDepth: P.dashDepth, dashCrease: P.dashCrease,
                  dashCrown: Math.max(0, P.dashCrown || 0),
+                 ...(+P.dashCrownS > 0 ? { dashCrownS: Math.min(1, +P.dashCrownS) } : {}),   // CROWN SPREAD (absent at 0)
                  dashStyle: Math.round(+P.dashStyle || 0),
                  dashLegs: P.dashLegs == null ? 1 : Math.round(+P.dashLegs) };
   // AFT-BULKHEAD (3 Nov): the aft wall's rows (cageInterior bulkWall), ABSENT at default (G3570): a build that sets

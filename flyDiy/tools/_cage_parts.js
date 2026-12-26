@@ -1352,7 +1352,7 @@ const CAGE_PARTS = [
              high: 'dashLip', at: 'off the windscreen base' },
     groups: [
       ['dashboard', ['intDash', 'instPod', 'dashHood', 'dashBack', 'dashLip', 'dashDepth',
-                     'dashCrown', 'dashStyle', 'dashLegs']],
+                     'dashCrown', 'dashCrownS', 'dashStyle', 'dashLegs']],
       ['crease', ['dashCrease'], EXPERT],
     ] },
 
