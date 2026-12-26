@@ -1,1 +1,1 @@
-QUEUED livery-ws615-2 on WORKER-7 at 2026-12-26T18:32:57Z: after pavtile-1 and tsprobe-1 (the INSTANT probe runs alone)
+QUEUED livery-ws615-2 on WORKER-7 at 2026-12-26T18:47:08Z: between reds-rr-6 L02 and L03 (rr-6 holds for it; REDS made rr-6 top priority), ~20 min from now
