@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 21:01Z
+# WORKER-2 status, 2026-12-26 21:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
-- **reds-rr-7**, started 21:01Z: PAUSED for picfix-skin-1 (A0 REDS): lines 1-6 done; resumes at line 7 right after it; so far: 5 PASS / 4 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 14; not run yet: TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIO
+- **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
+- **picfix-mask-1**, started 21:26Z: RUNNING picfix-mask-1: started 21:26 UTC
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1160,6 +1161,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:36 reds-rr-7: lines 1-3 pushed (the build, the long copy, DERIVED list:12/26/56/107/129 all PASS); task 2 started at line 4
 - 20:19 reds-rr-7: line 4 DMGCLUSTERS FAIL, TAILWHEEL FAIL (1), PROPCLEAR and DMGWIND PASS; line 5 done. NEW picfix-skin-1 (A0 REDS, a ready for tonight: world/picfix-skin a48c9fd04 14 gates, and base e1957d192 the same minus SMALLSKIN). It came after rr-7 had started, so rr-7 pauses at its next line boundary (after line 6), picfix-skin-1 runs, then rr-7 resumes
 - 21:01 DONE picfix-skin-1: branch a48c9fd04, 14 gates: 13 PASS, NODUMMY FAIL. Base e1957d192, 13 gates: 12 PASS, NODUMMY FAIL with the same row ('no reference to the retired figure outside the load migration [tools/engconfig_fixtures.js:32 DUMMY]'). So the branch adds no red. reds-rr-7 RESUMED 21:01 at line 7
+- 21:26 reds-rr-7 DROPPED (A0 REDS: the release tree is frozen), pushed after line 7: line 8 BOOTLIFT was stopped mid-run. NEW picfix-mask-1 (A0 REDS for * World: world/picfix cb66c7157, 5 gates) STARTED 21:26. NEW reds-rrf-7 (TOP PRIORITY: the frozen tree's count, rrf/reds-rrf-7.txt from aa731691d, read; ref 3774b173d) is queued right after it, in its own worktree /workspace/wtrrf
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
