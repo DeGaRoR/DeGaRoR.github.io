@@ -1,0 +1,38 @@
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 1/4]
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     NEG list:2 with its certificate's loads cut to 1 %: the row sees it parked (2962 yields, first AXLEL-S0TL (gear, fitting))
+  ok     list:11 camel_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  FAIL   list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 203 yields, 0 breaks (first TW-TPB (gear, fitting) at 0.62 s)
+  ok     list:13 stol_cub_showcase.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
