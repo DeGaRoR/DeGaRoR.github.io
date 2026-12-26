@@ -1,4 +1,4 @@
-DONE reds-rrf-5 on 3774b173d: PASS 46 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 of 52
+REDS RRF 5 DONE on 3774b173d (HEAD 3774b173dfda0b20123646bda30abf49dc4914f7, in meta.txt): PASS 46 / FAIL 0 / NO VERDICT 0 (+ SKIPPED 6: PAGERIG, TREESHEETS browser; HYDRODYN, CLIMATE, TESTFIELD, DMGSCUFF timing, for Assist's box) of 52 gates; DERIVED list:10, 61, 23, 105, 126 all exit 0. No OOM, no gate without its GATE line, so no lone reruns.
 DMGCRASHUI PASS
 TREEHIT PASS
 CTXRESTORE PASS
