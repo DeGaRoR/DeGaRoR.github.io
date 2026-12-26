@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (4 of 14 lines done) - PASS 16 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
+RUNNING - IN PROGRESS (5 of 14 lines done) - PASS 18 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt): DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
 
@@ -20,10 +20,15 @@ CGBAND             PASS
 LEAVES             PASS
 SNOWMUDFX          SKIPPED-TIMING (a wall-clock verdict: 'the frame simulation p99 under 1 ms (node)', _snowmud_fx_check.js:111)
 ANIMOTION          PASS
-ULTRALIGHT         not run yet
-SKISARDENT         not run yet
-FINALCLEAR         not run yet
-ALTIPORT           not run yet
+ULTRALIGHT         PASS
+SKISARDENT         FAIL   | GATE SKISARDENT: FAIL (1)
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6073 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+FINALCLEAR         PASS
+ALTIPORT           FAIL   | GATE ALTIPORT: PASS; GATE ALTIPORT: FAIL (2); GATE ALTIPORT: FAIL (2); GATE ALTIPORT: PASS
+    FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+    FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+    FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+    FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
 CABINFAR           not run yet
 DMGHEAL            not run yet
 SIMDIVERGE         not run yet
