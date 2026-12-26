@@ -20,7 +20,7 @@
 var SKY_GLARE = (function () {
   'use strict';
   const S = { on: true, glow: 1, ghosts: 1, streak: 1 };
-  let scene = null, cam = null, ready = false, occluders = () => [], terrainH = null;
+  let scene = null, cam = null, ready = false, occluders = () => [], terrainH = null, worldW = null;
   let vis = 0, frame = 0, ndc = { x: 0, y: 0, ok: false };
   // the five rays round the light (a third of a degree apart) and each one's last answer (G1161: one a frame, in turn)
   const SAMPLES = [[0, 0], [0.006, 0], [-0.006, 0], [0, 0.006], [0, -0.006]], seen = [0, 0, 0, 0, 0];
@@ -65,8 +65,88 @@ var SKY_GLARE = (function () {
   // face first; a hit short of the eye is an occluder. Glass lets the light through (the windscreen:
   // a transparent material under 0.8 opacity is not an occluder on either ray).
   const _o2 = V3();
+
+  // SUN-HORIZON (b23, the user 26 Dec 22:31 on the Plateau, a low sun, the eye on the ground: "the sun is not entirely hidden behind
+  // the hill, which is really odd. It also slightly flickers."): the terrain walks stepped x1.7 (here: ... 965, 1641, 2790 m) and x1.35
+  // (app.js's halo) - a hilltop between two points was never seen, some of the five rays hit and some missed (a half glow in front of
+  // the hill), and which ones moved with the eye (the flicker). NOW one walk a frame, shared by the glare and the halo: the ground's
+  // HORIZON along the light's azimuth, exact - the world's 256 m and 32 m cells by their true ceiling (20_world groundMaxRect: the
+  // mesh's highest vertex, the premises' modifiers), a cell whose ceiling cannot rise over what is already found (or over the band
+  // under the light the answer needs) skipped, the rest read at the ray's crossings of a world lattice (~0.2 % of the distance, a
+  // power of two: where the reads fall moves with the eye continuously, never in jumps), to the world's edge or where nothing higher
+  // than the island's summit could still show. The light's disc share over that horizon is continuous in the eye: half a sun over a
+  // ridge gives half, and a still eye a still answer. Trees on the ridge do not count (the terrain only, steadily). ?sunhz=0: as before.
+  const HZ = { on: 1, W: null, ver: -1, cells: new Map(), ox: NaN, oy: NaN, oz: NaN, ux: NaN, uz: NaN, fl: NaN, s: -Infinity, n: 0, reads: 0, cellsRead: 0, ms: 0 };
+  try { if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('sunhz') === '0') HZ.on = 0; } catch (e) {}
+  const HZ_C0 = 256, HZ_C1 = 32, HZ_T0 = 12, HZ_TMAX = 40000, HZ_BAND = 0.0125;   // (the band: under the light, the widest half of a ray fan - the halo's 0.0087 - and some)
+  function hzCell(W, lv, ix, iz) {
+    const S = lv ? HZ_C1 : HZ_C0, k = lv * 1e12 + (ix + 5e5) * 1e6 + (iz + 5e5);
+    let m = HZ.cells.get(k); if (m !== undefined) return m;
+    m = W.groundMaxRect(ix * S, iz * S, ix * S + S, iz * S + S); HZ.cellsRead++;
+    if (!(m < Infinity)) m = Infinity;
+    if (HZ.cells.size > 250000) HZ.cells.clear();
+    HZ.cells.set(k, m); return m;
+  }
+  // the S-cells along the ray from ta to tb, near to far: fn(ix, iz, t0, t1); false from fn stops the walk
+  function hzCells(o, ux, uz, S, ta, tb, fn) {
+    let t = ta, g = 0;
+    while (t < tb && g++ < 100000) {
+      const te = t + 1e-6 * (1 + t), ix = Math.floor((o.x + ux * te) / S), iz = Math.floor((o.z + uz * te) / S);
+      const nx = ux > 1e-12 ? ((ix + 1) * S - o.x) / ux : ux < -1e-12 ? (ix * S - o.x) / ux : Infinity;
+      const nz = uz > 1e-12 ? ((iz + 1) * S - o.z) / uz : uz < -1e-12 ? (iz * S - o.z) / uz : Infinity;
+      const t1 = Math.min(tb, Math.max(nx, te), Math.max(nz, te));
+      if (fn(ix, iz, t, t1) === false) return false;
+      t = t1;
+    }
+    return true;
+  }
+  // horizon(o, dir, W): the tangent of the ground's horizon along dir's azimuth from o - exact where it is within HZ_BAND under dir
+  // (or over it); under that band it answers the band's floor (all that the light's share needs)
+  function horizon(o, dir, W) {
+    const hl = Math.hypot(dir.x, dir.z); if (hl < 1e-6) return -Infinity;
+    const ux = dir.x / hl, uz = dir.z / hl, fl = dir.y / hl - HZ_BAND;
+    const ver = typeof W.groundVer === 'function' ? W.groundVer() : 0;
+    if (W !== HZ.W || ver !== HZ.ver) { HZ.W = W; HZ.ver = ver; HZ.cells.clear(); HZ.ox = NaN; }
+    if (Math.abs(o.x - HZ.ox) < 0.05 && Math.abs(o.y - HZ.oy) < 0.05 && Math.abs(o.z - HZ.oz) < 0.05 && Math.abs(ux - HZ.ux) < 2e-5 && Math.abs(uz - HZ.uz) < 2e-5 && Math.abs(fl - HZ.fl) < 2e-5) return HZ.s;
+    const T0 = typeof performance !== 'undefined' ? performance.now() : 0;
+    const TH = W.terrainH, oy = o.y, B = W.bounds;
+    let best = fl, reads = 0;
+    const CAP = (W.island && W.island.hMax > 0 ? W.island.hMax : 2500) + 80;
+    let tEnd = HZ_TMAX;
+    if (B) {
+      if (ux > 1e-9) tEnd = Math.min(tEnd, (B.x1 - o.x) / ux); else if (ux < -1e-9) tEnd = Math.min(tEnd, (B.x0 - o.x) / ux);
+      if (uz > 1e-9) tEnd = Math.min(tEnd, (B.z1 - o.z) / uz); else if (uz < -1e-9) tEnd = Math.min(tEnd, (B.z0 - o.z) / uz);
+    }
+    const at = t => { reads++; const s = (TH(o.x + ux * t, o.z + uz * t) - oy) / t; if (s > best) best = s; };
+    const read = (ta, tb) => {   // the ray's crossings of the lattice x = k g, z = k g within [ta, tb], and the two ends
+      const g = Math.pow(2, Math.max(0, Math.round(Math.log2(Math.max(1, 0.002 * ta)))));
+      at(ta); at(tb);
+      if (Math.abs(ux) > 1e-9) { const xa = o.x + ux * ta, xb = o.x + ux * tb; for (let k = Math.ceil(Math.min(xa, xb) / g), k1 = Math.floor(Math.max(xa, xb) / g); k <= k1; k++) { const t = (k * g - o.x) / ux; if (t > ta && t < tb) at(t); } }
+      if (Math.abs(uz) > 1e-9) { const za = o.z + uz * ta, zb = o.z + uz * tb; for (let k = Math.ceil(Math.min(za, zb) / g), k1 = Math.floor(Math.max(za, zb) / g); k <= k1; k++) { const t = (k * g - o.z) / uz; if (t > ta && t < tb) at(t); } }
+    };
+    if (tEnd > HZ_T0) {
+      if (typeof W.groundMaxRect === 'function' && W.island) {
+        hzCells(o, ux, uz, HZ_C0, HZ_T0, tEnd, (ix, iz, a, b) => {
+          if ((CAP - oy) / a <= best) return false;           // nothing further can rise over it
+          if ((hzCell(W, 0, ix, iz) - oy) / a <= best) return; // this cell's highest ground cannot
+          hzCells(o, ux, uz, HZ_C1, a, b, (jx, jz, c, d) => { if ((hzCell(W, 1, jx, jz) - oy) / c > best) read(c, d); });
+        });
+      } else {   // (no ceiling - the analytic world: a dense walk, 0.4 % of the distance, 1 m at least)
+        for (let t = HZ_T0; t < tEnd && (CAP - oy) / t > best; t += Math.max(1, 0.004 * t)) at(t);
+      }
+    }
+    HZ.ox = o.x; HZ.oy = o.y; HZ.oz = o.z; HZ.ux = ux; HZ.uz = uz; HZ.fl = fl; HZ.s = best;
+    HZ.n++; HZ.reads = reads; HZ.ms = typeof performance !== 'undefined' ? performance.now() - T0 : 0;
+    return best;
+  }
+  // sunClear(o, dir, W, half): the share of a light's disc (a fan +-half, in tangent) over the ground's horizon, 0..1, continuous
+  function sunClear(o, dir, W, half) {
+    const hl = Math.hypot(dir.x, dir.z); if (hl < 1e-6) return dir.y > 0 ? 1 : 0;
+    const h = horizon(o, dir, W), s = dir.y / hl;
+    return Math.max(0, Math.min(1, (s - h) / (2 * half) + 0.5));
+  }
   const solidHit = h => { const m = h.object.material; const mm = Array.isArray(m) ? m[0] : m; return !(mm && mm.transparent && mm.opacity < 0.8); };
-  function rayClear(origin, dir) {
+  function rayClear(origin, dir, noTerrain) {
     const occ = occluders() || [];
     if (occ.length && _ray.o) {
       // G439 (A5): A RAY THAT CANNOT BE JUDGED IS A BLOCKED ONE. The raycast over
@@ -85,7 +165,7 @@ var SKY_GLARE = (function () {
       try { hits = _ray.o.intersectObjects(occ, true); } catch (e) { return false; }
       for (const h of hits) if (h.object.visible && solidHit(h)) return false;
     }
-    if (terrainH && dir.y < 0.35) {
+    if (terrainH && dir.y < 0.35 && !noTerrain) {   // (SUN-HORIZON off: the old walk)
       let t = 40;
       for (let i = 0; i < 14; i++) { const x = origin.x + dir.x * t, y = origin.y + dir.y * t, z = origin.z + dir.z * t; if (terrainH(x, z) > y) return false; t *= 1.7; }
     }
@@ -109,8 +189,9 @@ var SKY_GLARE = (function () {
     if (ndc.ok) {
       const k = frame % SAMPLES.length, [ax, ay] = SAMPLES[k];
       _d.copy(dir); _d.x += ax; _d.y += ay; _d.normalize();
-      seen[k] = rayClear(camera.position, _d) ? 1 : 0;
-      const target = (seen[0] + seen[1] + seen[2] + seen[3] + seen[4]) / SAMPLES.length;
+      const hzW = HZ.on && worldW && terrainH ? worldW : null;   // SUN-HORIZON: the rays judge the meshes, the horizon the ground (the fan's half, 0.006)
+      seen[k] = rayClear(camera.position, _d, !!hzW) ? 1 : 0;
+      const target = (seen[0] + seen[1] + seen[2] + seen[3] + seen[4]) / SAMPLES.length * (hzW ? sunClear(camera.position, dir, hzW, 0.006) : 1);
       vis += (target - vis) * 0.134;   // 1 - (1 - 0.35)^(1/3)
     } else vis *= 0.8;
     const aspect = o.aspect || 1;
@@ -137,7 +218,7 @@ var SKY_GLARE = (function () {
   // showcase evening, the sun 6 deg up) and linked in flight - the third of ROUNDTRIP's first-40-frames links. One program for all
   // the quads (one shader pair); warmed whether or not the glare is on now, so turning it on later links nothing either
   function warmList() { return ready ? quads.map(g => ({ m: g.m, to: null })) : []; }
-  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, get visible() { return vis; }, get ndc() { return ndc; } };
+  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, setWorld: w => { worldW = w; }, horizon, sunClear, HZ, get visible() { return vis; }, get ndc() { return ndc; } };
   if (typeof window !== 'undefined') window.SKY_GLARE = API;
   return API;
 })();
