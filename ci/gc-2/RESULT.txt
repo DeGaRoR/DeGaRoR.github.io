@@ -1,0 +1,8 @@
+gc-2 STEP 1 (RUNNING, not the verdict): branch claude/perf-groundceil-2 = 2a9af9418295f8eb7feac945f129ceedfc6e4831 (on master e1957d192a).
+build: OK (build ae6234a5f26a, syntax OK), local only.
+GATE GROUNDCEIL: FAIL (groundceil_check.log, full). Red rows:
+  - "raster off: the ceiling bounds the ground ... 3 above it (by 8.88e-16 m, grade mk_r_shore:grade)" - the same row as gc-1: master's OLD bound, one ulp
+    (master gives the same 389 points in the same 3 boxes; the solver skips only above H + 1e-6). Gate fix proposed in gc-1: test against H + 1e-6.
+  - row 8 (three flights against FLYDIY_EXACT_GROUND=1) x 3 and its "1 cm low bound" row: every flight IS the exact ground's bits ("(the same)"), but the
+    scenario does not happen - lift-off frame -1 (C172 w15), touchdown frame -1 (all three). Analysis follows in the next commit.
+The w15 row (the heading) passes now: median 0.27 m (old 3.65 m), at most 0.59 m.
