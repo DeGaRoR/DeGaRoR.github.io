@@ -1,4 +1,4 @@
-RUNNING garage-picfresh-1d (20:55:31): step 9 of 10 done
+RUNNING garage-picfresh-1d (20:55:34): step 10 of 10 done
 STEP 1 start 20:40:06: node tools/build.js
 STEP 1 exit 0 | memory kills 0
 STEP 2 start 20:40:12: node tools/_picfresh_check.js --selftest
@@ -17,3 +17,5 @@ STEP 8 start 20:55:28: node tools/_picfresh_check.js --replay out/warm/warm.json
 STEP 8 exit 0 | memory kills 0
 STEP 9 start 20:55:31: node tools/_picfresh_check.js --sw out/sw_old.js --replay out/warm/fleet.json
 STEP 9 exit 0 | memory kills 0
+STEP 10 start 20:55:34: node tools/_picfresh_check.js --replay out/warm/fleet.json
+STEP 10 exit 0 | memory kills 0
