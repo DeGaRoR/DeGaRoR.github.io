@@ -1,0 +1,14 @@
+RUNNING planes-twsink-1 (WORKER-3 box, own container, no helper): tools/_tw_sink.js from a266a24fcf on 4 trees, each a fresh detached worktree
+
+== master_now e1957d192a46e09ff299bcc73bb32e49b884e126
+
+== m1222 28eb53644d1633992c9a4fd50a2f758dd4221a6e
+
+== m1215 bce35eca56d33aae313c46a84397684fbea234ba
+
+== m1201 6c43b5db8a6ff7e87544a34a5fd9f203925a535a
+
+== meta:
+sha: e1957d192a46e09ff299bcc73bb32e49b884e126
+out: claude/ci-results-planes-twsink-1
+18:16:08 probe ad03b89352677835 30 lines
