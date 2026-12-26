@@ -1,4 +1,4 @@
-RUNNING reds-rrf-5: batch 3 of 12 since 2026-12-26T21:32:13Z
+RUNNING reds-rrf-5: batch 4 of 12 since 2026-12-26T22:00:58Z
 DMGCRASHUI (not run yet)
 TREEHIT (not run yet)
 CTXRESTORE (not run yet)
