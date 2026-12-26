@@ -1,0 +1,2 @@
+SKIPPED-BROWSER: CLOUDSOFT (it boots Chrome through tools/page_rig.js; this cloud worker runs node gates only)
+exit 0
