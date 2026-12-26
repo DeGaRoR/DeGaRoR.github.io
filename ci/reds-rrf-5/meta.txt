@@ -3,3 +3,6 @@ ref 3774b173dfda0b20123646bda30abf49dc4914f7 (3774b173d (claude/a0-reds-1, the F
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-26T21:31:31Z
 NOTE: List: rrf/reds-rrf-5.txt at claude/reds-full-jobs aa731691d5 (rrf/README.txt read first): every non-# line one command, bash from flyDiy/, in order; 52 gates + DERIVED planes list:10, 61, 23, 105, 126. Skipped on this node-only worker: PAGERIG, TREESHEETS (browser; the TREESHEETS line drops whole); HYDRODYN, CLIMATE, TESTFIELD, DMGSCUFF (timing; rrf/README.txt puts timing gates in Assist's box set). An OOM / no-GATE-line gate gets one lone rerun with --jobs=1, both runs reported. End: REDS RRF 5 DONE with the counts.
+S1-fetch: 2026-12-26T21:31:35Z -> 2026-12-26T21:31:51Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 3774b173dfda0b20123646bda30abf49dc4914f7 && (git worktree remove --force /workspace/wt-reds-rrf-5 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-rrf-5 3774b173dfda0b20123646bda30abf49dc4914f7)
+S2-head: 2026-12-26T21:31:51Z -> 2026-12-26T21:31:51Z exit 0: test "$(git rev-parse HEAD)" = "3774b173dfda0b20123646bda30abf49dc4914f7" && echo "HEAD 3774b173dfda0b20123646bda30abf49dc4914f7, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 3774b173dfda0b20123646bda30abf49dc4914f7, checked
