@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:34:16Z (UTC)
+- updated: 2026-12-26T18:34:18Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: probematch-fc (* Livery (for Brutus-2 batch 2; changed on A0's order ~15:5xZ: tree d2a89b5dc, INSTANT added); ref d2a89b5dc)
-- last progress: 2026-12-26T18:34:16Z probematch-fc: DONE
+- running: none
+- last progress: 2026-12-26T18:34:18Z probematch-fc finished
 
 ## Queue (in order)
 RUNNING: probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7; ends first) -> deform-standb3-b (* A0 REDS, URGENT: a live regression; a5aa78e85, run_b.sh 6 points) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
@@ -109,6 +109,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-pc6sheet-1 (* A0 REDS; pc6sheet.sh): REDS PC6SHEET DONE ~21:0xZ 25 Dec. DERIVED --planes 57 (PC-6 Turbo Porter) PASS on c7f0187a2, 9e64b7af1 and 00457e2f3; both diffs (timing lines stripped) empty -> claude/ci-results-reds-pc6sheet-1 @dd0327b37
 - reds-fullt4-7: DONE reds-fullt4-7 on 62f3d143a: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70; red: NODUMMY,DMGSCAR -> claude/ci-results-reds-fullt4-7
 - reds-fullt4-7 (* A0 REDS, physics-trial-4 62f3d143a): REDS FULL T4 7 DONE: 62f3d143a: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70; red: NODUMMY,DMGSCAR. 8 gates SKIPPED-VOID (4b) on A0's list (CESSNAVREF, LINEUP, RADIALDIV, TRAILER, ROUTE, DESIGNC -> claude/ci-results-reds-fullt4-7 @d60ef4e
+- probematch-fc: DONE probematch-fc on d2a89b5dc: PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: PROGRAMS -> claude/ci-results-probematch-fc
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
