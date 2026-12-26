@@ -13,3 +13,4 @@ G4: 2026-12-26T19:17:44Z -> 2026-12-26T19:38:14Z exit 0: cd flyDiy && node tools
 G5: 2026-12-26T19:38:22Z -> 2026-12-26T20:21:49Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES
 G6: 2026-12-26T20:21:57Z -> 2026-12-26T20:30:58Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
 G7: 2026-12-26T20:31:06Z -> 2026-12-26T20:36:47Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
+G8: 2026-12-26T20:36:55Z -> 2026-12-26T20:38:39Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,NODUMMY,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
