@@ -14,3 +14,4 @@ L05 HELD 2026-12-26T20:14:36Z (a short job between two lines, README rule)
 L05 RESUMED 2026-12-26T20:44:57Z
 L05 START 2026-12-26T20:44:57Z
 L05 END 2026-12-26T20:46:13Z rc=0 kills 0
+L06 HELD 2026-12-26T20:46:15Z (a short job between two lines, README rule)
