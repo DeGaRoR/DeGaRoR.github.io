@@ -1,2 +1,4 @@
 == amph_A_circuit (exit 1, 1 s)
 TypeError: Cannot read properties of undefined (reading 'find')
+== amph_A_sea (exit 1, 0 s)
+TypeError: Cannot read properties of undefined (reading 'find')
