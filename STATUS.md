@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T01:36:20Z (UTC)
+- updated: 2026-12-26T01:47:53Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE and IDLE since 01:40Z: the REDS lane is empty and this worker's leftovers are done. FREE for the next job (send it as JOB ...). Helpers heads-1 and roster-cards are free too.
+- state: ALIVE and IDLE since 01:40Z: the REDS lane is empty and this worker's leftovers are done. FREE for the next job (send it as JOB ...). Helpers heads-1 and roster-cards are free too. NOTE 01:47Z: two A0 REDS messages from 25 Dec evening arrived again (replays: reds-fullb3-7m2, reds-angledpins-1, deform-sp, the order 7m2 -> angledpins -> deform-sp -> wallride-s1 -> fullt4-9). All of them were already handled: 7m2 was STOPPED by REDS at 19:52Z, angledpins was MOVED to W6, deform-sp, wallride-s1 and fullt4-9 are DONE. Nothing is re-run. Send a new JOB if any of them should run again.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
