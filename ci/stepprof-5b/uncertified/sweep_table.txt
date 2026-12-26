@@ -1,0 +1,40 @@
+C172  0.5   STAND  steps   900  armed     0 %  ms  16.29 /  26.62  {}
+C172  0.5   TAXI   steps  2924  armed     0 %  ms  44.51 /  83.01  {}
+C172  0.5   ROLL   steps  1004  armed     0 %  ms  46.99 /  78.84  {}
+C172  0.5   AIR    steps  7861  armed     0 %  ms   2.97 /   4.15  {}
+C172  0.5   end: armedN 0 yields 0 dents 0 breaks 0; taxi-end cg [1041.7084,278.1812,-9048.8198]
+C172  0.65  STAND  steps   900  armed     0 %  ms  15.77 /  17.80  {}
+C172  0.65  TAXI   steps  2924  armed     0 %  ms  43.36 /  71.24  {}
+C172  0.65  ROLL   steps  1004  armed     0 %  ms  48.17 /  86.40  {}
+C172  0.65  AIR    steps  7861  armed     0 %  ms   4.53 /   5.93  {}
+C172  0.65  end: armedN 0 yields 0 dents 0 breaks 0; taxi-end cg [1041.7084,278.1812,-9048.8198]
+C172  0.75  STAND  steps   900  armed     0 %  ms  16.99 /  27.36  {}
+C172  0.75  TAXI   steps  2924  armed     0 %  ms  52.02 /  88.56  {}
+C172  0.75  ROLL   steps  1004  armed     0 %  ms  49.06 /  85.25  {}
+C172  0.75  AIR    steps  7861  armed     0 %  ms   3.20 /   4.92  {}
+C172  0.75  end: armedN 0 yields 0 dents 0 breaks 0; taxi-end cg [1041.7084,278.1812,-9048.8198]
+C172  0.85  STAND  steps   900  armed     0 %  ms  16.26 /  25.98  {}
+C172  0.85  TAXI   steps  2924  armed     0 %  ms  48.06 /  91.17  {}
+C172  0.85  ROLL   steps  1004  armed     0 %  ms  47.80 /  85.82  {}
+C172  0.85  AIR    steps  7861  armed     0 %  ms   3.04 /   4.09  {}
+C172  0.85  end: armedN 0 yields 0 dents 0 breaks 0; taxi-end cg [1041.7084,278.1812,-9048.8198]
+CUB   0.5   STAND  steps   900  armed     0 %  ms  10.56 /  15.92  {}
+CUB   0.5   TAXI   steps  3860  armed  0.13 %  ms  19.60 /  23.67  {"beam stress #250":5}
+CUB   0.5   ROLL   steps   549  armed     0 %  ms  20.68 /  23.45  {}
+CUB   0.5   AIR    steps  5585  armed     0 %  ms   1.29 /   1.59  {}
+CUB   0.5   end: armedN 5 yields 0 dents 0 breaks 0; taxi-end cg [1041.7071,278.1648,-9048.8039]
+CUB   0.65  STAND  steps   900  armed     0 %  ms  13.90 /  16.53  {}
+CUB   0.65  TAXI   steps  3860  armed   0.1 %  ms  33.02 /  46.35  {"beam stress #250":4}
+CUB   0.65  ROLL   steps   549  armed     0 %  ms  35.23 /  39.77  {}
+CUB   0.65  AIR    steps  5585  armed     0 %  ms   1.55 /   2.39  {}
+CUB   0.65  end: armedN 4 yields 0 dents 0 breaks 0; taxi-end cg [1041.7071,278.1648,-9048.8039]
+CUB   0.75  STAND  steps   900  armed     0 %  ms   9.28 /  14.69  {}
+CUB   0.75  TAXI   steps  3860  armed  0.08 %  ms  20.38 /  25.65  {"beam stress #250":3}
+CUB   0.75  ROLL   steps   549  armed     0 %  ms  21.11 /  23.96  {}
+CUB   0.75  AIR    steps  5585  armed     0 %  ms   1.28 /   1.59  {}
+CUB   0.75  end: armedN 3 yields 0 dents 0 breaks 0; taxi-end cg [1041.7071,278.1648,-9048.8039]
+CUB   0.85  STAND  steps   900  armed     0 %  ms   9.03 /  10.83  {}
+CUB   0.85  TAXI   steps  3860  armed  0.03 %  ms  20.96 /  26.77  {"beam stress #250":1}
+CUB   0.85  ROLL   steps   549  armed     0 %  ms  23.37 /  30.72  {}
+CUB   0.85  AIR    steps  5585  armed     0 %  ms   1.35 /   1.95  {}
+CUB   0.85  end: armedN 1 yields 0 dents 0 breaks 0; taxi-end cg [1041.7071,278.1648,-9048.8039]

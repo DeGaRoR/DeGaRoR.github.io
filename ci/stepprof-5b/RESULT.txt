@@ -1,1 +1,89 @@
-stepprof-5b RUNNING since 2026-12-25T23:35:54Z (not a verdict). Core e1957d192a; ARM_FRAC sweep + landings, 172R and Cub.
+stepprof-5b — the static ratio, an ARM_FRAC sweep and the safety of each value: the 172R and the Cub, core e1957d192a46e09ff299bcc73bb32e49b884e126
+Box: cloud container, 4 cores, node v22.24.0; started 2026-12-25T23:35:54Z, the last run ended 2026-12-26T00:31:56Z. Same cards, Plateau set-up and probe (sp5.js) as stepprof-5.
+ARM_FRAC is set in a doctored copy of the core only (container only, never committed): const ARM_FRAC = (__SP5.armFrac || 0.5).
+
+!! FIRST, A CORRECTION TO STEPPROF-5'S SET-UP (the verdict stands; numbers below) !!
+stepprof-5 flew with damage ON (the Cub armed; the drop armed) but WITHOUT the certificate stamped on the members. The game stamps one
+(app.js certKick: genCertKey -> def.cert -> sim.certStamp, whenever genDamageOn(def)), and so do the damage gates (_treecrash_lib defOf {cert}).
+Without it the members are D1a's physics, much stronger: in this sweep's uncertified landings NOTHING yielded, not even at GATE DMGGEAR's
+NASA point (7 m/s down, 18 forward), which the gate says breaks. So every number in C and D below is CERTIFIED (genCertAttach(def) before makeSim,
+SP5_CERT=1; 172: 18.5 s to certify, limit 3.8 g, ult 5.7 g; Cub 9.3 s, 3.8 / 5.7). The Plateau probe was flown again certified (inst mode):
+  C172 certified: armed 2 frames in the whole run (TAXI frames 2331-2332, beam stress #482 gear AXLEL-S2BL, ratio 0.514); 0 in STAND, ROLL, AIR. 0 yields.
+  CUB  certified: armed 5 frames (TAXI 1961-1965, #250 wire HTL-TPT, 0.898), the same as uncertified. 0 yields.
+  The taxi-end cg is the same to the 4th decimal as stepprof-5's (172 (1041.7084, 278.1812, -9048.8198); Cub (1041.7071, 278.1648, -9048.8039)).
+  => stepprof-5's answer holds with the certificate: the 172's ground step is not the damage frame (0.07 % of taxi frames); it is the terrain query.
+
+=== A. THE HIGHEST STATIC RATIO max(Fs/FY, -Fs/FC) PER WINDOW (certified: these are the ratios the game's armFrame sees) ===============
+                peak    member (index, class, end tags)        frame    top 3 by each member's own peak
+  C172 STAND   0.356   #486 gear AXLER-S1BL                   23       #486 gear 0.356 ; #483 gear AXLEL-S1BR 0.349 ; #482 gear AXLEL-S2BL 0.310
+  C172 TAXI    0.514   #482 gear AXLEL-S2BL                   2332     #482 gear 0.514 ; #486 gear 0.493 ; #487 gear AXLEL-S1TL 0.399
+  C172 ROLL    0.475   #489 gear TW-S0BL                      4274     #489 gear 0.475 ; #486 gear 0.458 ; #482 gear 0.455
+  C172 AIR     0.199   #168 wing WF-WB                        9371     #168 wing 0.199 ; #169 wing 0.194 ; #188 wing 0.193
+  CUB  STAND   0.488   #381 gear AXLEL-S0BL                   17       #381 gear 0.488 ; #383 gear AXLEL-S0BR 0.462 ; #384 gear AXLER-S0BR 0.345
+  CUB  TAXI    0.898   #250 wire HTL-TPT (a tail brace wire)  1963     #250 wire 0.898 ; #251 wire HTL-TPB 0.702 ; #138 wing WR-S2TR 0.464
+  CUB  ROLL    0.265   #387 gear AXLEL-S0TL                   5098     #387 gear 0.265 ; #250 wire 0.251 ; #382 gear 0.250
+  CUB  AIR     0.202   #6 fus S1BL-S1BR                       6900     #6 fus 0.202 ; #251 wire 0.165 ; #53 fus 0.153
+  On the ground, certified, the 172's gear members sit at 0.31-0.51 (STAND/TAXI/ROLL), just under 0.5; the Cub's at 0.46-0.49 standing.
+  (Uncertified, stepprof-5: the 172 at <= 0.22, all tail members; the Cub's wire #250 0.898 either way.)
+
+=== B. ARM_FRAC SWEEP: ARMED SHARE AND MS PER WINDOW ================================================================================
+B1. Flown, UNCERTIFIED (4 values x 2 planes, no profiler, no ratio scan; uncertified/sweep_table.txt):
+              ARM_FRAC   STAND          TAXI                     ROLL           AIR           (armed %, ms med / p95)
+  C172        0.5        0  16.29/26.62  0     44.51/83.01        0 46.99/78.84  0 2.97/4.15
+              0.65       0  15.77/17.80  0     43.36/71.24        0 48.17/86.40  0 4.53/5.93
+              0.75       0  16.99/27.36  0     52.02/88.56        0 49.06/85.25  0 3.20/4.92
+              0.85       0  16.26/25.98  0     48.06/91.17        0 47.80/85.82  0 3.04/4.09
+  CUB         0.5        0  10.56/15.92  0.13  19.60/23.67 (5 fr) 0 20.68/23.45  0 1.29/1.59
+              0.65       0  13.90/16.53  0.10  33.02/46.35 (4 fr) 0 35.23/39.77  0 1.55/2.39   <- this whole run was slow (box noise: STAND and AIR too)
+              0.75       0   9.28/14.69  0.08  20.38/25.65 (3 fr) 0 21.11/23.96  0 1.28/1.59
+              0.85       0   9.03/10.83  0.03  20.96/26.77 (1 fr) 0 23.37/30.72  0 1.35/1.95
+  The ms move with run-to-run noise (up to ~20 % on a median, one run 60 %), not with ARM_FRAC: arming is too rare to cost anything.
+  The trajectory is identical at every value (taxi-end cg to 4 decimals; no yields).
+B2. CERTIFIED (the game's members). Armed frames per window at each value, DERIVED from the certified 0.5 run's per-frame top ratio
+   (a frame is armed at ARM_FRAC f iff a non-stress trigger fired or the top ratio > f; arming without a yield changes nothing in the
+   trajectory, so one run gives every value. Check: the derivation gives the Cub 5 / 4 / 3 / 1, the counts flown uncertified in B1):
+              STAND        TAXI (of 2924 / 3860)          ROLL      AIR
+  C172 0.5    0            2 (0.07 %)                      0         0
+       0.65   0            0                               0         0
+       0.75   0            0                               0         0
+       0.85   0            0                               0         0
+  CUB  0.5    0            5 (0.13 %)                      0         0
+       0.65   0            4 (0.10 %)                      0         0
+       0.75   0            3 (0.08 %)                      0         0
+       0.85   0            1 (0.03 %)                      0         0
+  Certified ms at 0.5 (inst run): C172 STAND 18.06/30.84, TAXI 48.69/83.81, ROLL 77.95/98.36 (noisy), AIR 3.55/5.51; CUB 9.13/10.80, 22.05/35.74, 23.36/28.99, 1.50/2.22.
+  => Raising ARM_FRAC buys NO ground time on either plane: the ground frames are almost never armed at 0.5 already.
+
+=== C. SAFETY AT EACH VALUE, AGAINST 0.5 (CERTIFIED; land.js; certified/landing_compare.txt has every line) ==========================
+Set-up as _treecrash_lib hardLanding: the flat world, stance, 240 frames settled, every node lifted 'gap' and given (fwd along the strip, -sink), damage on,
+300 frames. Hard landings: sink 3 and 5 m/s at Vso forward (172 21.84 m/s, Cub 14.38 m/s), gap 0.02 m. Drop: from 1.5 m, at rest.
+Added (to get yields at every severity): flat drops at 3 and 5 m/s with no forward speed, and GATE DMGGEAR's NASA 172 Test 1 point (7 m/s down, 18 forward).
+
+RESULT: THE SAME MEMBERS YIELD AND BREAK AT EVERY VALUE, IN EVERY CASE (set lists and broken lists identical, both planes). What changes:
+ - AT 0.75-0.85 (the Cub's NASA point already at 0.65) THE FIRST YIELD COMES ONE FRAME LATER, and the member OVERSHOOTS its yield meanwhile:
+   armFrame judges the ratio at the frame's start; a load rising more than (1 - ARM_FRAC) of the yield within one frame passes unarmed,
+   and the yield is caught on the next frame, already past it.
+                                          ARM_FRAC 0.5                      the value that differs
+   C172 hard landing 5 m/s    first yield frame 2, peak ratio 1.002     0.85: frame 3, peak 1.050, yields 1130 vs 1199; end cg 1.9 mm off
+   C172 flat drop 5 m/s       frame 2, 1.002                            0.85: frame 3, 1.070; end cg 1.6 mm off
+   C172 NASA point            frame 1, 1.006                            0.75 and 0.85: frame 2, 1.150, yields 5080 vs 5214; end cg 0.199 m off; end axes ~0.1 deg
+   CUB  hard landing 5 m/s    frame 2, 1.003                            0.85: frame 3, 1.084; end cg 0.5 mm off
+   CUB  flat drop 5 m/s       frame 2, 1.141 (wire #251)                0.85: frame 3, 1.111 (#392 gear first); end cg 2.1 mm off
+   CUB  NASA point            frame 1, 1.788                            0.65, 0.75, 0.85: frame 2, 1.809; end cg 0.041 m off
+   Identical to 0.5 at every value: both 3 m/s hard landings and both 3 m/s flat drops (no yield; armed 5-15 frames at impact), and both 1.5 m drops
+   (first yield at frame 35 / 36, the frame already armed by then).
+ - NO YIELD GOES MISSING and none is added; the broken members are the same:
+   C172 NASA: 6 broken, all gear (#489-#494, TW-S0BL/S0BR/MNTBL/MNTBR/S1BL/S1BR). C172 5 m/s / drop: 6-8 members set, none broken.
+   CUB 1.5 m drop: 16 broken (the gear #380-#394 + #161 wing S1BR-WR); flat 5 m/s: 15 (gear); NASA: 17 (gear + #134 wing WF-S0TR, #164 wing WF-S0TL).
+ Per case, end cg and attitude, nz max, yields, armed frames: certified/landing_compare.txt; raw: certified/<plane>_land_<value>.json.
+
+=== D. HOW DMG.yields BEHAVES ======================================================================================================
+Once a member yields, the frame is ARMED FOR EVERY REMAINING FRAME of the run: in every certified run with a yield, armed frames after the first yield =
+all of them (C172 5 m/s 297 of 297, drop 264 of 264, NASA 298 of 298; Cub 297/297, 263/263, 298/298; the same at every ARM_FRAC).
+That follows from armFrame's first test (... || DMG.yields || DMG.dents || ...): DMG.yields is a running count, not reset by anything during a flight,
+so after a first yield the aeroplane never takes the wasm beam pass again until sim.reset (stepprof-2's Twin Otter v2: yields 12033 in the warm-up,
+armed 18065 of 18065 frames, is this case). Without a yield, impact arming lasts only the impact: 5-15 frames in the 3 m/s cases.
+
+FILES: RESULT.txt; certified/ (landing_compare.txt, <plane>_land_<value>.json, <plane>_certwin.json, <plane>_inst_frames.csv: the certified Plateau run, every
+frame with its top-3 ratios); uncertified/ (sweep_table.txt, sweep.json, the uncertified landing JSONs: kept to show the uncertified members never yield);
+scripts sp5.js (SP5_CERT=1 stamps the certificate), land.js, sweep5b.js, certwin.js, landcmp.js. The doctored core is not committed.

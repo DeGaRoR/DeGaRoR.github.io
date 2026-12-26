@@ -1,0 +1,370 @@
+{
+ "C172 0.5": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 0,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7084,
+   278.1812,
+   -9048.8198
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 16.29,
+    "msP95": 26.62,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 2924,
+    "armedPct": 0,
+    "msMed": 44.51,
+    "msP95": 83.01,
+    "why": {}
+   },
+   "ROLL": {
+    "steps": 1004,
+    "armedPct": 0,
+    "msMed": 46.99,
+    "msP95": 78.84,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 7861,
+    "armedPct": 0,
+    "msMed": 2.97,
+    "msP95": 4.15,
+    "why": {}
+   }
+  }
+ },
+ "C172 0.65": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 0,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7084,
+   278.1812,
+   -9048.8198
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 15.77,
+    "msP95": 17.8,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 2924,
+    "armedPct": 0,
+    "msMed": 43.36,
+    "msP95": 71.24,
+    "why": {}
+   },
+   "ROLL": {
+    "steps": 1004,
+    "armedPct": 0,
+    "msMed": 48.17,
+    "msP95": 86.4,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 7861,
+    "armedPct": 0,
+    "msMed": 4.53,
+    "msP95": 5.93,
+    "why": {}
+   }
+  }
+ },
+ "C172 0.75": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 0,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7084,
+   278.1812,
+   -9048.8198
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 16.99,
+    "msP95": 27.36,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 2924,
+    "armedPct": 0,
+    "msMed": 52.02,
+    "msP95": 88.56,
+    "why": {}
+   },
+   "ROLL": {
+    "steps": 1004,
+    "armedPct": 0,
+    "msMed": 49.06,
+    "msP95": 85.25,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 7861,
+    "armedPct": 0,
+    "msMed": 3.2,
+    "msP95": 4.92,
+    "why": {}
+   }
+  }
+ },
+ "C172 0.85": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 0,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7084,
+   278.1812,
+   -9048.8198
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 16.26,
+    "msP95": 25.98,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 2924,
+    "armedPct": 0,
+    "msMed": 48.06,
+    "msP95": 91.17,
+    "why": {}
+   },
+   "ROLL": {
+    "steps": 1004,
+    "armedPct": 0,
+    "msMed": 47.8,
+    "msP95": 85.82,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 7861,
+    "armedPct": 0,
+    "msMed": 3.04,
+    "msP95": 4.09,
+    "why": {}
+   }
+  }
+ },
+ "CUB 0.5": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 5,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7071,
+   278.1648,
+   -9048.8039
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 10.56,
+    "msP95": 15.92,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 3860,
+    "armedPct": 0.13,
+    "msMed": 19.6,
+    "msP95": 23.67,
+    "why": {
+     "beam stress #250": 5
+    }
+   },
+   "ROLL": {
+    "steps": 549,
+    "armedPct": 0,
+    "msMed": 20.68,
+    "msP95": 23.45,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 5585,
+    "armedPct": 0,
+    "msMed": 1.29,
+    "msP95": 1.59,
+    "why": {}
+   }
+  }
+ },
+ "CUB 0.65": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 4,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7071,
+   278.1648,
+   -9048.8039
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 13.9,
+    "msP95": 16.53,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 3860,
+    "armedPct": 0.1,
+    "msMed": 33.02,
+    "msP95": 46.35,
+    "why": {
+     "beam stress #250": 4
+    }
+   },
+   "ROLL": {
+    "steps": 549,
+    "armedPct": 0,
+    "msMed": 35.23,
+    "msP95": 39.77,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 5585,
+    "armedPct": 0,
+    "msMed": 1.55,
+    "msP95": 2.39,
+    "why": {}
+   }
+  }
+ },
+ "CUB 0.75": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 3,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7071,
+   278.1648,
+   -9048.8039
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 9.28,
+    "msP95": 14.69,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 3860,
+    "armedPct": 0.08,
+    "msMed": 20.38,
+    "msP95": 25.65,
+    "why": {
+     "beam stress #250": 3
+    }
+   },
+   "ROLL": {
+    "steps": 549,
+    "armedPct": 0,
+    "msMed": 21.11,
+    "msP95": 23.96,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 5585,
+    "armedPct": 0,
+    "msMed": 1.28,
+    "msP95": 1.59,
+    "why": {}
+   }
+  }
+ },
+ "CUB 0.85": {
+  "dmg": {
+   "yields": 0,
+   "dents": 0,
+   "breaks": 0,
+   "armedN": 1,
+   "firstYield": null,
+   "crashed": false
+  },
+  "taxiEndCg": [
+   1041.7071,
+   278.1648,
+   -9048.8039
+  ],
+  "windows": {
+   "STAND": {
+    "steps": 900,
+    "armedPct": 0,
+    "msMed": 9.03,
+    "msP95": 10.83,
+    "why": {}
+   },
+   "TAXI": {
+    "steps": 3860,
+    "armedPct": 0.03,
+    "msMed": 20.96,
+    "msP95": 26.77,
+    "why": {
+     "beam stress #250": 1
+    }
+   },
+   "ROLL": {
+    "steps": 549,
+    "armedPct": 0,
+    "msMed": 23.37,
+    "msP95": 30.72,
+    "why": {}
+   },
+   "AIR": {
+    "steps": 5585,
+    "armedPct": 0,
+    "msMed": 1.35,
+    "msP95": 1.95,
+    "why": {}
+   }
+  }
+ }
+}
