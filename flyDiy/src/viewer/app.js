@@ -5110,8 +5110,10 @@
     grp.userData.aeroSpin = wheelParts.map(w => w.obj).filter(Boolean);
     // WS-615: each part's own livery area (the wheel fairings), at rest and before the fold and the still merge, in the
     // model's craft frame - the garage bakes the same in the mount's, so a layer 'on the part' sits alike in both
-    if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroPartBake && AEROSKIN.aeroCraftOfModel)
-      AEROSKIN.aeroPartBake(THREE, grp, AEROSKIN.aeroCraftOfModel(THREE, data.cageM));
+    if (typeof AEROSKIN !== 'undefined' && AEROSKIN.aeroPartBake && AEROSKIN.aeroCraftOfModel) {
+      const nPart = AEROSKIN.aeroPartBake(THREE, grp, AEROSKIN.aeroCraftOfModel(THREE, data.cageM));
+      if (typeof window !== 'undefined') window.FLYDIY_PART_BAKED = { key, n: nPart };   // (GATE PARTBAKE's flight row: the last flown model's count)
+    }
     const wreckBuild = { geoOf: new Map(), parentOf: new Map(), meshes0: Object.assign({}, meshes), keyOf: keyOfMesh, rigsAll: null };   // (keyOf: G1860, DMG-D4b's debris)
     grp.traverse(o => { if (!o.isMesh || !o.geometry) return; wreckBuild.parentOf.set(o, o.parent);
       if (o.geometry.attributes.position) wreckBuild.geoOf.set(o.geometry.attributes.position, o.geometry); });

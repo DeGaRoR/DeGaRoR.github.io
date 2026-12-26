@@ -13,6 +13,10 @@
 //   2 after a LIVERY CHANGE (the same card with a part-mode stripe added, loaded through CAGE_UI.applySpec, then
 //     redecal): the same, on the meshes standing then;
 //   3 after a RELOAD (a fresh page booted on the striped card from its storage): the same.
+// AND IN THE AIR (A0, 26 Dec: the gap the flight had): after the boot and after the reload, the flown payload
+// (window.MODEL_PAYLOAD('gen'), the join's snapshot) has buckets named section 'spat' - the join names a bucket's
+// section only from the mesh's userData.matNames, and the gear kit's fairings named none until WS-615 (a) - and the
+// flown model's own bake (app.js, window.FLYDIY_PART_BAKED) found at least as many part meshes.
 //   --selftest: the page with partBake stood down (window.CAGE_PARTBAKE_OFF) must FAIL row 1 (the check can fail).
 // (Booms, pods, floats and nacelles join this row when they become part kinds: WS-615's next steps.)
 //
@@ -41,6 +45,17 @@ const READ = `JSON.stringify((() => {
   });
   return out;
 })())`;
+const FLY = `JSON.stringify((() => {
+  const pl = window.MODEL_PAYLOAD ? window.MODEL_PAYLOAD('gen') : null;
+  if (!pl) return { err: 'no flown payload (gen)' };
+  const mats = pl.mats || {}, spat = Object.keys(mats).filter(k => mats[k] && mats[k].sec === 'spat');
+  return { spat: spat.length, keys: spat.slice(0, 6), baked: window.FLYDIY_PART_BAKED || null };
+})())`;
+const judgeFly = (tag, r) => {
+  if (!check(r && !r.err, tag + ': the flown model is there', r && r.err)) return;
+  check(r.spat >= 1, tag + ': the flown payload names the fairings\' section (buckets sec spat: ' + r.spat + ')', JSON.stringify(r.keys));
+  check(!!r.baked && r.baked.n >= Math.max(1, r.spat), tag + ': the flown model baked its parts\' areas (' + (r.baked ? r.baked.n : 'none') + ')', JSON.stringify(r.baked));
+};
 const judge = (tag, r) => {
   if (!check(r && !r.err, tag + ': the garage scene and the skin module are there', r && r.err)) return;
   const f = r.fair, miss = f.filter(m => !m.has || m.count !== m.n || m.wBad || !(m.zMax > 0));
@@ -71,6 +86,7 @@ const judge = (tag, r) => {
     return P;
   };
   const read = P => { try { return JSON.parse(vm.runInContext(READ, P.ctx)); } catch (e) { return { err: e.message }; } };
+  const readFly = P => { try { return JSON.parse(vm.runInContext(FLY, P.ctx)); } catch (e) { return { err: e.message }; } };
   try {
     if (SELF) {
       const P0 = await boot(card, true);
@@ -81,12 +97,15 @@ const judge = (tag, r) => {
     }
     const P = await boot(card, false);
     judge('1 the full build', read(P));
+    judgeFly('1 in the air', readFly(P));
     vm.runInContext('CAGE_UI.applySpec(' + striped + '); if (CAGE_UI.redecal) CAGE_UI.redecal();', P.ctx);
     await P.until(() => false, 6000);
     judge('2 a livery change (a stripe on the part, ' + q + ')', read(P));
+    console.log('  info 2 in the air after the change: ' + JSON.stringify(readFly(P)));
     if (P.close) P.close();
     const P2 = await boot(striped, false);
     judge('3 a reload (the striped card from storage)', read(P2));
+    judgeFly('3 in the air', readFly(P2));
     if (P2.close) P2.close();
   } catch (e) { check(false, 'the page booted and answered', e && e.stack ? e.stack.split('\n').slice(0, 3).join(' / ') : String(e)); }
   console.log('GATE PARTBAKE: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
