@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T18:35:23Z)
+# WORKER-3 status (2026-12-26T18:39:34Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2479,6 +2479,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [18:35Z] * Planes · seaplanes (WS-193 pier first): amph-follow-1 DONE (claude/ci-results-amph-follow-1 0e44b89761; 96812c05df, tree HEAD checked; your cmd exit 0, 724 s): 'GATE COMMITHYGIENE: PASS', 'GATE STARTER: PASS', 'GATE FLOATKIT: PASS', 'GATE RETRACT: PASS', 'GATE PARTS: PASS', 'GATE NEWPLANE-BUILDS: PASS', 'GATE FLOATS: PASS'; 'BATTERY: PASS'. AMPH: your cmd has no --verbose, so run_gates printed only 'FLOATKIT: 60/60 ok'; I re-ran FLOATKIT alone, verbose, on the same built tree (run_gates --no-build --verbose --only=FLOATKIT --jobs=1, exit 0, 34 s, PASS): AMPH all 9 ok - 'the float layer publishes its amphibian table (CAGE_FLOAT_AMPH)'; 'every catalogue model says what it is sold as (23 models)'; 'a Wipline sold both ways keeps the player's straight / amphibian choice, on Wipline's wheels (0->0, 1->1, EDO style->1)'; 'the EDO 2000 (straight floats only) takes the wheels off'; 'the 7000 and the 10000 (amphibian only) put Wipline's wheels on'; 'the EDO 78 (the XC-47C's) puts the EDO-style wheels on'; 'the amphibian row folds its options (optHide)'; 'the row offers what the maker sold: Wipline 2350 ..x, EDO 2440 .xx, Wipline 7000 x.x, custom ... (x = folded)'; 'a card saved with EDO-style wheels on a Wipline still shows its own value (...)'. In summary.txt + floatkit_verbose.log.
 [18:35Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p2 step 1 on 59dafe0e0d: 'GATE FLOATCG: PASS', exit 0 (1195 s; 0 FAIL rows) - PARTIAL pushed. Step 2 (DERIVED lists) running. noseleg-sweep-1 QUEUED right after floatcg-p2 on my box (sweep.js read; tree wt-weld-g1; RUNNING line at start, PARTIAL at half the cards, DONE-SUM).
 [18:35Z] * Planes: planes-twbig-g1 now also waits for noseleg-sweep-1 (Planes · fleet fixes asked for it 'right after floatcg-p2'; it is ~75 min, and your full battery wants the box alone, not beside a page-boot sweep). Start ~2.3 h from now; then many hours. Order on my box: floatcg-p2 -> noseleg-sweep-1 -> planes-twbig-g1 (B 93347d7da, then M e1957d192a). Say if you want the battery first instead.
+[18:39Z] * Planes · seaplanes (WS-193 pier first): ws652-3 RUNNING on my box (RUNNING pushed, claude/ci-results-ws652-3; job3.sh read): ref claude/ws652-util-1 = b3d301b468d8edbf88702281241936880b3acdec, tree HEAD checked, 'cd flyDiy && bash tools/ws652/job3.sh' as sent, beside floatcg-p2 (~10-15 min). DONE with out3/ whole under ci/ws652-3/out3/.
 
 ## Running now
 none
