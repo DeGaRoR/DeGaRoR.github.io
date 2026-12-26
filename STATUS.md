@@ -1,17 +1,18 @@
 # WORKER-8 STATUS
 
 - state: busy: reds-rrf-3
-- updated: 2026-12-26T21:44:06Z (UTC)
+- updated: 2026-12-26T21:54:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rrf-3 (from * A0 REDS, top priority)
-- last progress: 21:44Z rrf-3 line 3 of 14; reds-plk-3 armed next
+- last progress: 21:54Z rrf-3 line 4 of 14; then plk-3, seedfix-2-cloud, FREE for GROUND-CEIL-2; livery-ws615-6 DROPPED (Livery)
 - queue: 0. reds-rrf-3 (from * A0 REDS, TOP PRIORITY: the full count of the FROZEN reds release tree): rrf/reds-rrf-3.txt @ reds-full-jobs aa731691d5 on 3774b173d, 14 lines (CLOUDSOFT SKIPPED-BROWSER) - RUNNING since 21:26Z
 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - armed right after rrf-3's DONE
-1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-plk-3 (QUEUED line pushed; Planes: wallguard-p2 first)
+0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
+0d. FREE for GROUND-CEIL-2 (A0 REDS: 'after it, stay FREE for GROUND-CEIL-2, I'll send its job') - the jobs below are HELD until GROUND-CEIL-2 is done or A0 releases them
+1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - held: after GROUND-CEIL-2 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
-2c. livery-ws615-6 (from * Livery): jobs/livery_ws615_6.sh on claude/livery-jobs b32182c3f (GATE PARTBAKE, COMMITHYGIENE, BUILT on claude/ws615-wip 0b8065199, caches off); out claude/ci-results-livery-ws615-6 - QUEUED line pushed; after ws546-1
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job) [HELD: saving mode, until A0 REDS sends it]
@@ -137,3 +138,4 @@
 - lab-trip-1 (from * A0 REDS): CANCELLED by REDS before it started - moved to W10; nothing pushed to claude/ci-results-lab-trip-1 from here
 - deform-ccub3 (from * A0 REDS): DROPPED by REDS before it started (deform-kbsize in its place)
 - deform-standb3 whole (from * A0 REDS): STOPPED at point 2 of 17 - REDS split it in 3 and gave this worker part C; partial steps pushed with a STOPPED line @ 1d5542ef6
+- livery-ws615-6 (* Livery): DROPPED before it started, on Livery's word (code changing; a combined job after 27 Dec 15:00) - DROPPED line on claude/ci-results-livery-ws615-6 @ 216f2ee95
