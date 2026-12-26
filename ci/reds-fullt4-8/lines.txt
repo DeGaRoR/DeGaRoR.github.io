@@ -6,3 +6,6 @@ LINE 3/15 start 20:41:13: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 3 exit 0 | memory kills 0 | GATE lines: 4
 LINE 4/15 start 20:43:10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX
 LINE 4 exit 1 | memory kills 0 | GATE lines: 14
+LINE 5/15 start 20:43:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+LINE 5/15 start 18:12:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+LINE 5 exit 0 | memory kills 0 | GATE lines: 1
