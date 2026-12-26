@@ -1,0 +1,18 @@
+  ok     the fixture: a push-pull, nose + pusher, one type (nose io360_mccauley, pusher io360_mccauley)
+  ok     GEN_RULES.engMix ships OFF (false)
+OFF (the shipped switch: the flag is dropped, the card is the plain card)
+/tmp/claude-0/s/037449165271/scratchpad/em/wt/flyDiy/tools/_engmix_check.js:63
+ok(same(plain, offOwn) && !plain.S.engPlants && plain.S.engines[1].typeOwn === undefined && offOwn.S.engines[1].type === pp.engines[0].type,
+                                                               ^
+
+TypeError: Cannot read properties of undefined (reading '1')
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/em/wt/flyDiy/tools/_engmix_check.js:63:64)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0

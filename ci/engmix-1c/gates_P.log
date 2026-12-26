@@ -1,0 +1,15 @@
+[run_gates] 0/18 jobs done · running ENGUNITS 30 s, STOL 30 s
+[run_gates] 0/18 jobs done · running ENGUNITS 60 s, STOL 60 s
+[run_gates] 0/18 jobs done · running ENGUNITS 90 s, STOL 90 s
+[run_gates] 0/18 jobs done · running ENGUNITS 120 s, STOL 120 s
+[run_gates] 0/18 jobs done · running ENGUNITS 150 s, STOL 150 s
+[run_gates] 0/18 jobs done · running ENGUNITS 180 s, STOL 180 s
+[run_gates] 0/18 jobs done · running ENGUNITS 210 s, STOL 210 s
+[run_gates] 0/18 jobs done · running ENGUNITS 240 s, STOL 240 s
+[run_gates] 0/18 jobs done · running ENGUNITS 270 s, STOL 270 s
+=== STOL ===
+  ok   selftest: a null stol hashed raw differs from the absent key (what bench.js strips)
+(140 checks)
+GATE STOL: PASS
+[run_gates] 1/18 jobs done · running ENGUNITS 300 s, COOL 19 s
+[run_gates] 1/18 jobs done · running ENGUNITS 330 s, COOL 49 s
