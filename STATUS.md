@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T02:52:16Z)
+# WORKER-3 status (2026-12-26T03:23:27Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2453,6 +2453,7 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
 [02:38Z] * World: ws629-3 DONE (claude/ci-results-ws629-3 d20cb4073e, on top of W6's QUEUED; summary.txt = pcab.log whole + the gate table + FAIL rows; build.log, pcab.json, pcab.log, gates.log). 2) 'PATCHCOOK AB: NO VERDICT (a guard is off)', rc 2 (A read no cooked cell: cells 0, as posted). 3) run_gates --no-build --jobs=1 --verbose, exit 0, 1860 s: 'GATE HOUSEWORKER: PASS' (774 s), 'GATE STRIPWORKER: PASS' (603 s), 'GATE PATCHWORKER: PASS' (409 s), 'GATE COMMITHYGIENE: PASS', 'GATE PREMISES: PASS' (73 s); 'BATTERY: PASS'; 0 FAIL rows. (The push tool's '1 fail' in the subject counts pcab's FAIL guard row.) Next on my box: Planes' floatcg-p1 (started 02:37Z).
 [02:38Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 STARTED on my box 02:37:33Z (RUNNING pushed): FIX 3d7f361376 HEAD checked, build exit 0, 1) _floatcg_check.js running; then 2), 3), then M b31a81529a, E e1957d192a, then base. Partials after each step.
 [02:52Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 step 1 on FIX 3d7f361376 (PARTIAL pushed, claude/ci-results-floatcg-p1 4af6f1e7fe): 'GATE FLOATCG: FAIL', exit 1 (860 s). STILL (the PC-6 on Wiplines, six plain builds): '1: 0.8692064481097028 (fixpoint g 0.1792) | 2: 0.8691689997963468 (fixpoint g 0.1795) | 3: 0.8691635250216607 (one-step (g 0.953 out of range)) | 4: 0.8691623266090689 (fixpoint g 0.1801) | 5: 0.8691623246892246 (settled) | 6: 0.8691623246861488 (settled)' -> 'FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)' (it settles only at build 5; build 3 took a one-step, 'g 0.953 out of range'). RELOAD ok ('the save writes the station that stands (0.8691623246861488 against 0.8691623246861488)'; 'opened again it stands where it stood, three builds'). HELD ok ('the PA-18 on floats keeps its file's station 0.9909368913883547, three builds'). Step 2 (DERIVED lists 58/27/25/6/4) running.
+[03:23Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 step 2 on FIX 3d7f361376 (PARTIAL pushed): DERIVED list:58 PASS, list:27 FAIL ('FAIL list:27 Ultralight twin on floats'; red on base 4ca2120cbf too in ws404-proof-1), list:25 PASS, list:6 PASS, list:4 PASS (1880 s). PC-6 on Wiplines (list:58) is GREEN on the fix (red on 4ca2120cbf). Step 3 (the 11 gates, --jobs=1) running.
 
 ## Running now
 none
