@@ -1,4 +1,5 @@
-PARTIAL reds-grace-live (STANDYIELD done, the 20 gates running)
+STOPPED reds-grace-live (A0 REDS: the reds release tree is FROZEN; stopped at its current line, the 20 gates step, 21:25Z)
+ran on live e1957d192a (SIDE=live; ref 6d64ab09f7)
 live HEAD e1957d192a
   build rc 0 19:10:24
   STANDYIELD 0/4: GATE STANDYIELD: FAIL (2)   ok     every listed plane of this run was flown: 11 of 11 [shard 0/4]
@@ -18,3 +19,15 @@ live HEAD e1957d192a
   STANDYIELD 3/4: GATE STANDYIELD: FAIL (1)   ok     every listed plane of this run was flown: 11 of 11 [shard 3/4]
       FAIL   list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 50 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.72 s)
     GATE STANDYIELD: FAIL (1)
+
+== the 20 gates (run_gates --no-build --jobs=2 --verbose), STOPPED mid-run: 0 GATE lines printed before the stop (run_gates prints verdicts at its end, so none of the gates done so far has a verdict line):
+[run_gates] 9/22 jobs done · running TREECRASH/2 272 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 303 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 333 s
+
+
+== meta:
+sha: 6d64ab09f70f1e900a9a64df087b49ea0979eceb
+out: claude/ci-results-reds-grace-live
+19:10:19 tree /workspace/wt-planes-ws332-r1-b3 HEAD 6d64ab09f70f1e900a9a64df087b49ea0979eceb (ref claude/scratch-reds-grace)
+21:25:13 STOPPED by A0 REDS (tree frozen) during the 20 gates
