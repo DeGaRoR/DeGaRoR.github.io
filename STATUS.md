@@ -1,16 +1,13 @@
 # WORKER-4 status
-2026-12-26T21:25:47Z
+2026-12-26T21:26:07Z
 RUNNING: reds-rrf-1 (A0 REDS, frozen tree, top priority) since 21:25Z
-QUEUE PLACES: 1 WORKER-4: reds-grace-cure RUNNING (* A0 REDS, to the front: 6d64ab09f7, SIDE=cure run.sh) since 19:31Z / 2 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, now a PREVIEW: 186e652de6, 15 lines, 57 gates and DERIVED on 5 lists) / 4 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 5 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 6 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 7 helper 27: idle (tmfine-1 DONE c52978da8; stonecensus-1 DONE 7e1402ba9) / 8 helpers 9 and 19: idle / 9 helper 26: disconnected, takes no work
+QUEUE PLACES: 1 WORKER-4: reds-rrf-1 RUNNING (* A0 REDS, TOP PRIORITY, frozen tree 3774b173df: 15 lines, 59 gates and DERIVED on 5 lists) since 21:27Z / 2 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 3 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 4 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 5 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 6 helpers 9, 19 and 27: idle / 7 helper 26: disconnected, takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 09:23Z deform-trim CANCELLED by * Deform (A0's call: it moves to WORKER-5) before it started; nothing more pushed (its branch keeps my QUEUED note 500a3610d). fmcut-1 moved from helper 19 to WORKER-4 (chained after ws635-air-1)
-- 09:30Z ws632-3: World stopped towngeo (superseded by ws632-4 on WORKER-5); helper 26 told to stop it, keep its logs, run the 10 gates
-- ws635-air-1 FAILED (WORKER-4): 6/3 of 9; RAIN 6c NEW (base PASS), ROUNDTRIP NEW 'roll-out 1 after the boot runs NO step and links nothing (ran weather roads, links 0)' x2 (base PASS), PROGRAMS row 3 same on base; FRAMECOST PASS
 - 09:41Z ws635-air-2 received (* World airfields): ref checked; QUEUED line fc28817c3; chained after fmcut-1
 - 09:48Z ws629-1 received (* World, own container): ref + tools read; QUEUED line 0701df829; chained after ws635-air-2
 - ws632-3 (helper 26): towngeo ran to timeout 7200 (exit 124, 10:01Z; only A's ERROR line) before the stop landed; told again: no retry, towngeo line 'stopped on World's word (superseded by ws632-4)'; step 2 running on A
@@ -57,3 +54,5 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - garage-picfresh-1 DROPPED 19:3xZ (A0 Assist: moved to WORKER-3 as picfresh-1b); never started here
 - tmfine-1 DONE 19:59Z (World rocks & ground, helper 27, c52978da8): TERRAINMATCH FAIL, 10 rows (w16/w17/w18 strip on gamer and potato + 4 HOME budget); all strips 10645254 tris; pass 2 exits build 0 / fine.js 0 / gate 1
 - garage-picfresh-1c DROPPED 20:38Z (A0 Assist: WORKER-1 runs it as 1d); never started here
+- reds-grace-cure STOPPED 21:25Z (A0 REDS: tree frozen; 6b40e62f1): STANDYIELD 4 shards FAIL (2/3/3/1); the 20 Deform gates NO VERDICT (STOPPED at 9/22 jobs)
+- reds-rr-1 DROPPED 21:26Z (A0 REDS: replaced by reds-rrf-1); never started
