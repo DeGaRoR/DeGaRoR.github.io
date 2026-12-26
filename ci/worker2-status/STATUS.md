@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 21:44Z
+# WORKER-2 status, 2026-12-26 22:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
-- **reds-rrf-7**, started 21:44Z
+- **reds-rrf-7**, started 21:44Z: reds-rrf-7: line 2/14 done 21:44:30; so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 14; not run yet: DERIVED (line 3), JOIN, RWYTREES, WATERTANK, DMGFALL, WINCH, MUDFLY, AFB0220, DMGHEAL, SIMDIVERGE, POSEHIDDEN, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLI
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1163,6 +1163,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:01 DONE picfix-skin-1: branch a48c9fd04, 14 gates: 13 PASS, NODUMMY FAIL. Base e1957d192, 13 gates: 12 PASS, NODUMMY FAIL with the same row ('no reference to the retired figure outside the load migration [tools/engconfig_fixtures.js:32 DUMMY]'). So the branch adds no red. reds-rr-7 RESUMED 21:01 at line 7
 - 21:26 reds-rr-7 DROPPED (A0 REDS: the release tree is frozen), pushed after line 7: line 8 BOOTLIFT was stopped mid-run. NEW picfix-mask-1 (A0 REDS for * World: world/picfix cb66c7157, 5 gates) STARTED 21:26. NEW reds-rrf-7 (TOP PRIORITY: the frozen tree's count, rrf/reds-rrf-7.txt from aa731691d, read; ref 3774b173d) is queued right after it, in its own worktree /workspace/wtrrf
 - 21:44 DONE picfix-mask-1 (cb66c7157): CLOUDSOFT, CLOUDGHOST, SMALLSKIN, COMMITHYGIENE PASS; CLOUDCRAFT FAIL (the TAXI and PARKED Astra rows, verbatim on its branch). reds-rrf-7 STARTED 21:44. NEW reds-plk-7 (Brutus-4: claude/plant-look-1 7d8ae4b91, plk/ from 4e7fb62aa, read) queued after it
+- 22:00 NEW reds-gc-2 (A0's Brutus-4 #1 GROUND-CEIL-2: claude/perf-groundceil-2 fd176d679, gc/ from ef5f335eb, 121 gates + 11 DERIVED, read) queued after reds-plk-7. Order: reds-rrf-7 (running) > reds-plk-7 > reds-gc-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
