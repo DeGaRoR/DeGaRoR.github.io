@@ -1,4 +1,4 @@
-RUNNING step 3 (base) ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
+DONE ws404-proof-1 on FIX aed5799b48f2ab9f9942de30d49d939a41581f0d (steps 1-2: helper 7, as pushed at f06ebc28; step 3: WORKER-3 box, one lane)
 derived126 (list:126) PASS (exit 0)
 LIVERY PASS
 LIVERY10 PASS
@@ -49,3 +49,4 @@ out: claude/ci-results-ws404-proof-1 (claude/ci-results/<id> cannot be pushed: c
 23:23:56 base build exit 0
 23:50:30 base shard 5 1594 s
 00:01:27 base shard 9 655 s
+DONE-SUM
