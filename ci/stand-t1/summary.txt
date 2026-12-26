@@ -1,0 +1,1 @@
+RUNNING stand-t1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-3 box)
