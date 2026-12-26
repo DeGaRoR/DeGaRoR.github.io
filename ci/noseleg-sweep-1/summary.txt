@@ -1,0 +1,1 @@
+QUEUED noseleg-sweep-1 (WORKER-3 box): NOT dropped. A0's Brutus-4 order on my box: reds-rrf-2 (running) -> reds-plk-2 -> noseleg-sweep-1 -> planes-twbig-g1. It starts when reds-plk-2's DONE is pushed. 22:36Z
