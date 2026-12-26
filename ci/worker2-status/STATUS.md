@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 18:10Z
+# WORKER-2 status, 2026-12-26 18:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1152,6 +1152,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:46 SAVING MODE asked by A0 REDS (until 26 Dec 19:00 local). deform-dmg8d and cherokee-cowl-1 had already finished and been pushed (DMGMEMBERS PASS; cowl results above) when it came. reds-full4b-2 is on line 4: it stops after that line and is pushed HELD. Nothing else starts until A0 REDS sends a job
 - 22:45 SAVING MODE (A0 REDS, until 26 Dec 19:00 local): reds-full4b-2 HELD after line 4 (pushed). Held, not started: fullt4-3 (lines 10-14), fullt4-4, deform-v6d, planes-wbstudy-1, ws641-1. No new jobs unless A0 REDS sends one
 - 18:10 Saving mode is over (A0 REDS). A0 REDS' queue for me: deform-dmg8d, which already ran 25 Dec 21:28 on ce565f15f (GATE DMGMEMBERS: PASS, pushed). cherokee-cowl-1 is dropped from my queue and its re-run goes to W8; my run on 2b64f0eab (25 Dec 21:31) stays on its branch. reds-full4b-2 stays HELD after line 4 until A0 REDS releases it, and the trial-4 lists with it. Older jobs still queued but not started, since A0 REDS' queue doesn't name them: deform-v6d, planes-wbstudy-1, ws641-1. Each starts when A0 REDS or its owner says so. The box is idle
+- 18:12 planes-wbstudy-1 is OUT of my queue (* Planes: moved to WORKER-4 as planes-wbstudy-2). Nothing more goes to its branch. Still queued, not started: deform-v6d, ws641-1. reds-full4b-2 and the trial-4 lists stay HELD
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
