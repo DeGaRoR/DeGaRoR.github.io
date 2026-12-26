@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T21:31:39Z (UTC)
+- updated: 2026-12-26T21:31:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-rrf-5 (* A0 REDS, TOP PRIORITY; alone)
-- last progress: 2026-12-26T21:31:39Z reds-rr-5 STOPPED @cf638a7 (frozen tree); reds-rrf-5 running
+- running: reds-rrf-5 (* A0 REDS (26 Dec ~21:3xZ, TOP PRIORITY: the frozen tree's full count); ref 3774b173d)
+- last progress: 2026-12-26T21:31:53Z reds-rrf-5: ready, gates next
 
 ## Queue (in order)
 RUNNING: reds-rrf-5 (* A0 REDS, TOP PRIORITY: the FROZEN reds tree 3774b173d, list 5; 12 lines; 6 skipped) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> cabinfx-1 (* Game; card 72b9b9275 then base e1957d192a: 488 of 534 gates a side, 23 SKIPPED-BROWSER, 23 SKIPPED-TIMING; 29 lines a side; a landing job (A0's frozen-SHA list) goes first)
