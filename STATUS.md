@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T19:00:31Z (UTC)
+- updated: 2026-12-26T19:10:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rr-6 HERE
-- last progress: 19:00Z livery-ws615-3 slotted between rr-6 L03/L04
+- last progress: 19:10Z engmix-5 queued last
 - queue: reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): RUNNING HERE since 18:50Z; IMPSHARE = SKIPPED-BROWSER
 livery-ws615-3 (* Livery; jobs 32e2ed90f, cand cfe24c6ca; ~25 min): in a hold between rr-6 L03 and L04; QUEUED line pushed
 (DONE since the last refresh: pavtile-1, tsprobe-1 (ls-remote e13b76e56f23), livery-ws615-2 (2 PASS). Queue after rr-6: empty.)
+engmix-5 (* Engines · heat; ef5ce6c6f; node, overnight): at the END of the queue (after rr-6), chained; QUEUED line pushed
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
