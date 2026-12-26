@@ -1,0 +1,1 @@
+QUEUED recut4-merge-2 (* A0 REDS, Brutus-4: Pilot's recut-4 + ROUTE-172R) on WORKER-4 since 22:32Z: right after slipball-1 as asked. Before it: reds-rrf-1 (running, line 6 of 15 done), reds-plk-1, planes-dc3name-g1, slipball-1 (two --all batteries, many hours). Ref abcc5959d5 checked: it holds recut-4 ae70eb6b71 and sits on e1957d192a. Own container, no helper.
