@@ -4,3 +4,5 @@ LINE 2/14 start 19:09:08: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 LINE 3/14 start 19:09:11: for n in 9 50 22 104 125; do echo '## DERIVED list:'; node --max-old-space-size=6144 tools/_derived_check.js --planes list:; echo '## exit 0'; done   # part of GATE DERIVED: an aeroplane red = DE
 LINE 3 exit 0 | memory kills 0 | GATE lines: 5
+LINE 4/14 start 19:38:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
+LINE 4 exit 0 | memory kills 0 | GATE lines: 1
