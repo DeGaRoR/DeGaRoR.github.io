@@ -1,0 +1,464 @@
+[run_gates] 0/12 jobs done · running DMGFABRIC 30 s
+[run_gates] 0/12 jobs done · running DMGFABRIC 60 s
+[run_gates] 0/12 jobs done · running DMGFABRIC 90 s
+[run_gates] 0/12 jobs done · running DMGFABRIC 120 s
+[run_gates] 1/12 jobs done · running DMGNOSEOVER 19 s, PILLAR 19 s
+[run_gates] 1/12 jobs done · running DMGNOSEOVER 49 s, PILLAR 49 s
+[run_gates] 2/12 jobs done · running PILLAR 79 s, HYDROTRIM 9 s
+[run_gates] 2/12 jobs done · running PILLAR 109 s, HYDROTRIM 39 s
+[run_gates] 2/12 jobs done · running PILLAR 139 s, HYDROTRIM 69 s
+[run_gates] 4/12 jobs done · running ROUGHWHEEL 20 s, PHYSPAGES 5 s
+[run_gates] 4/12 jobs done · running ROUGHWHEEL 50 s, PHYSPAGES 35 s
+[run_gates] 4/12 jobs done · running ROUGHWHEEL 80 s, PHYSPAGES 65 s
+[run_gates] 6/12 jobs done · running STICKERFIT 22 s, DRIVE-TRIP 3 s
+[run_gates] 6/12 jobs done · running STICKERFIT 53 s, DRIVE-TRIP 33 s
+[run_gates] 6/12 jobs done · running STICKERFIT 83 s, DRIVE-TRIP 63 s
+[run_gates] 6/12 jobs done · running STICKERFIT 113 s, DRIVE-TRIP 93 s
+[run_gates] 6/12 jobs done · running STICKERFIT 143 s, DRIVE-TRIP 123 s
+[run_gates] 6/12 jobs done · running STICKERFIT 173 s, DRIVE-TRIP 153 s
+[run_gates] 6/12 jobs done · running STICKERFIT 203 s, DRIVE-TRIP 183 s
+=== DRIVE-TRIP ===
+ok   GRAPH   premises 356 nodes / 423 spans -> 32389 vertices / 32516 edges in 862 ms; HOME and Cedar Harbour on one network by the record's own junctions (r3 x mk_sa01: jd10, the vehicle's joins off: one network); still joined vehicle-side: 137 (drawn crossings / T's the record leaves); 287 spans rebuilt off their waypoints (the premises graph's straight-street bug); the largest network 146.52 km (144 roads), next 7.22 km, 6.11 km; 458 turning places (junctions, road ends); destinations w2, xw_rough, HOME, w3, mk_sea, mn_strip, w5, w6, w7, w4, w8, w1, cb_sea, w11, w12, w14, w16, w20, w21, w23, w24, mk_hall, car:harbour, car:village, car:tramway, car:cannery, park:a15, park:a22, park:a23, park:a60, park:zc_w2, park:zc_xw_rough, park:zc_HOME, park:zc_w3, park:zc_mn_strip, park:zc_w5, park:zc_w6, park:zc_w7, park:zc_w4, park:zc_w8, park:zc_w1, park:zc_w11, park:zc_w12, park:zc_w14, park:zc_w16, park:zc_w23, park:zc_w24, park:zc_mk_hall, park:zc_mk_cafe_als, park:zc_mk_store_acc, park:zc_mk_mp_west, park:zc_mk_coffee, park:zc_mk_mw_cannery, park:zc_mk_harbormaster, park:zc_tw_s_valley, park:zc_s7, park:zc_mk_minimart, park:zc_mk_gas, park:zc_s29, park:zc_s30, park:zc_hy_s_upper, park:zc_hy_s_bayside, park:zc_s47, park:zc_s50, park:zc_s49, park:zc_ws131_ramp, park:zc_s77, park:zc_z_village, park:zc_s42 (Cedar Harbour 15 m off the hall)
+ok   TEE     road ends on another road's pavement, joined at the foot: on the record r58 onto r59 at 3.91 m, r39 x r_taxi_e joined at jd49 (both pass through it) (P1); r39 cut back to its pre-P1 end: r39 onto r_taxi_e at 10.87 m, r58 onto r59 at 3.91 m (exactly r39 onto r_taxi_e at 10.9 m, beside r58 onto r59 at 3.9 m off the rounded r59, Pacific Airfield)
+ok   PLAIN   HOME -> Cedar Harbour set off facing the route: setDest replan, ARRIVED in 16.5 min, 0 U-turns (a U-turn is for a new To behind - the TRIP row), 0.61 m from the stop
+ok   TRIP    HOME -> Cedar Harbour: ARRIVED in 17.2 min, 12.08 km, 69 km/h at most, 0.61 m from the stop; setDest replan / uturn / uturn; U-turns: nose-in at the junction, nose-in at the junction (tracked within 5 cm); 13 windows; cross-track 1.92 m max on the streets (the town's 90 deg corners; < 2.5), 1.64 m on the airfield's taxiways (the body on the pavement rules there), 0.230 m rms; the body's corners off the road 0.57 m at most (3 corner-samples past 0.3 m, the worst at -3274, -8901 DRIVE); the body into the ground 0 mm at most (the sheet's box on a junction's crease)
+FAIL LANE    on the two-way roads (3215 samples) the body -0.00 m off its lane (the traffic's quarter-width, 0.9-1.6 m right of the centreline) at the median, 90 % within 0.3 m (>= 90 %); on the single-track roads (0) NaN m off the middle at the median, 0 % within 0.3 m; the stop in the lane 1.15 m right of Cedar Harbour's place (its road 7.4 m: 1.60); one rule: the drive mode passes it, the AI traffic reads it: yes
+ok   PERF    a 60 Hz frame: the physics 0.348 ms (4 substeps), the driver 0.006 ms (61989 frames); setDest 192 ms / 397 ms / 52 ms (a route + a U-turn planned)
+ok   RUNWAY  Jolene AFB 13/31 -> Jolene AFB 13/31 · runway 31: replan, ARRIVED 66 s, 0.04 m off, 0 U-turns, x-track 1.64 m; Jolene AFB 13/31 · runway 31 -> Jolene AFB 13/31 · runway 13: replan, ARRIVED 104 s, 0.04 m off, 0 U-turns, x-track 0.09 m; Jolene AFB 13/31 · runway 13 -> Jolene AFB 02/20 · runway 02: replan, ARRIVED 94 s, 0.15 m off, 0 U-turns, x-track 0.67 m; Jolene AFB 13/31 -> Fishing Village Strip · runway 26: replan, ARRIVED 565 s, 0.02 m off, 0 U-turns, x-track 4.35 m; Fishing Village Strip · runway 26 -> Jolene AFB 13/31: replan, ARRIVED 565 s, 0.73 m off, 0 U-turns, x-track 2.81 m; 91 km/h at most, body corners off hard ground on the airfield legs: 0 samples. Runway ends as places: 28 (Jolene AFB 02/20 · runway 20, Jolene AFB 02/20 · runway 02, Jolene AFB 13/31 · runway 13, Jolene AFB 13/31 · runway 31 ...); stands linked: HOME -> r_taxi_ne 55 m, w3 -> r_strip_taxi 8 m, mn_strip -> mn_stand_lane 0 m, nv_strip -> nv_path_strip 5.5 m, tw_ski -> r57 37.8 m, w6 -> r35 15.2 m, w4 -> r66 20.6 m, w8 -> r67 36 m, w1 -> r46 56.8 m, w11 -> r63 19 m, w15 -> r55 52.1 m, w16 -> r66 46.7 m, w20 -> r59 29.2 m, w21 -> r58 93.9 m, w24 -> r64 15.6 m. Fishing Village's approach r40: open (an even ramp onto the strip); the steep stretches closed island-wide: 15 roads
+ok   TOWNOFF the town not built (laptop / potato budget, software rendering; 212 entries dropped): the car's places HOME - Cedar Harbour unreachable, the To picker lists it greyed ("not built at this graphics budget"); the town is on by default
+ok   CARPLACES the car's own places on HOME's network: Cedar Harbour harbour front 12.5 km (76 m off a road), the village 8.4 km (8 m off a road), Skyline Tramway valley station 13.1 km (30 m off a road), the cannery at Cannery Runway 14.2 km (47 m off a road) (4 of 4 reachable); the car's To list without the runway ends: yes; drive mode takes a given car (useCar): yes; THE GARAGE ROADSTER (car_roadster.json, its measured sheet) HOME -> the village: ARRIVED in 12.3 min, 0.24 m from the stop, 65 km/h at most, 0.00 m off the road at worst
+FAIL CARPARKS car parks on the map: Bayside general store (a15, 13.1 km, 31 m off a road); Ferry dock (a22, 36.1 km, 14 m off a road); Ferry dock east lot (a23, 36.2 km, 19 m off a road); Pacific Airfield (a60, 29.9 km, 18 m off a road); Jolene AFB 02/20 (zc_w2, 0.3 km, 1 m off a road); Jolene AFB 02R/20L (zc_xw_rough, 0.5 km, 63 m off a road); Jolene AFB 13/31 (zc_HOME, 0.0 km, 1 m off a road); Fishing Village Strip (zc_w3, 6.6 km, 0 m off a road); Copperhead Mine Street (zc_mn_strip, Infinity km, 0 m off a road); East Point Clearing (zc_nv_strip, NOT on the network); Skyline Altiport (zc_tw_ski, NOT on the network); Cannery Runway (zc_w5, 14.1 km, 0 m off a road); Old Community Runway (zc_w6, 42.2 km, 0 m off a road); New Community Runway (zc_w7, 45.3 km, 5 m off a road); Mountainside Strip (zc_w4, Infinity km, 0 m off a road); Hiking Strip (zc_w8, Infinity km, 0 m off a road); Cabin Strip (zc_w1, Infinity km, 0 m off a road); Cove Land (zc_w9, NOT on the network); Cabin Lake Meadow (zc_w11, Infinity km, 0 m off a road); The Ridge (zc_w12, Infinity km, 9 m off a road); Forest Air Club (zc_w14, 23.6 km, 0 m off a road); Plateau Wild Strip (zc_w15, NOT on the network); Top of the World Strip (zc_w16, Infinity km, 0 m off a road); Pacific Airfield Gravel (zc_w21, NOT on the network); Glider Field (zc_w23, 12.9 km, 9 m off a road); Deer's Bar (zc_w24, Infinity km, 0 m off a road); Cedar Harbour (zc_mk_hall, 12.0 km, 7 m off a road); Dockside Diner (zc_mk_cafe_als, 12.1 km, 7 m off a road); Harbour General Store (zc_mk_store_acc, 12.1 km, 7 m off a road); Cedar Harbour dock (zc_mk_mp_west, 12.1 km, 7 m off a road); Hilltop Coffee (zc_mk_coffee, 12.3 km, 7 m off a road); Jolene Island Packing (zc_mk_mw_cannery, 11.9 km, 7 m off a road); Cedar Harbour harbour front (zc_mk_harbormaster, 12.5 km, 7 m off a road); Skyline Tramway valley station (zc_tw_s_valley, 13.1 km, 7 m off a road); the cannery at Cannery Runway (zc_s7, 14.2 km, 7 m off a road); Mini-mart (zc_mk_minimart, 11.3 km, 7 m off a road); Jolene Island fuel storage (zc_mk_gas, 11.9 km, 7 m off a road); Social Services (zc_mk_social, NOT on the network); Jolene VOR/DME (zc_s_vor_ann, NOT on the network); Net pens (zc_s11, NOT on the network); Trestle pier (zc_s29, 43.5 km, 7 m off a road); School (zc_s30, 6.4 km, 7 m off a road); Island Power - Upper Lake hydro (zc_hy_s_upper, 9.4 km, 7 m off a road); Island Power - Bayside hydro (zc_hy_s_bayside, 13.5 km, 7 m off a road); Hip cottage (zc_s44, NOT on the network); Lighthouse (zc_s47, 25.7 km, 7 m off a road); Club hangar (zc_s50, 23.6 km, 7 m off a road); Landing float (zc_s49, 24.0 km, 7 m off a road); Seaplane ramp (zc_ws131_ramp, Infinity km, 7 m off a road); Seaplane float (zc_s77, Infinity km, 7 m off a road); the village (zc_z_village, 8.4 km, 7 m off a road); Trapper cabin (zc_s42, Infinity km, 13 m off a road); HOME -> Ferry dock: setDest replan, ARRIVED in 49.2 min, parked 0.60 m from the lot's middle (< 1.5), the body on its paving: yes
+FAIL ZONES   a record with zones: Bayside general store [Town & shops], Ferry dock [Harbour & water], Ferry dock east lot [Harbour & water], Pacific Airfield [Airfields], Jolene AFB 02/20 [Airfields], Jolene AFB 02R/20L [Airfields], Jolene AFB 13/31 [Airfields], Fishing Village Strip [Airfields], Copperhead Mine Street [Airfields], East Point Clearing [Airfields], Skyline Altiport [Airfields], Cannery Runway [Airfields], Old Community Runway [Airfields], New Community Runway [Airfields], Mountainside Strip [Airfields], Hiking Strip [Airfields], Cabin Strip [Airfields], Cove Land [Airfields], Cabin Lake Meadow [Airfields], The Ridge [Airfields], Forest Air Club [Airfields], Plateau Wild Strip [Airfields], Top of the World Strip [Airfields], Pacific Airfield Gravel [Airfields], Glider Field [Airfields], Deer's Bar [Airfields], Cedar Harbour [Town & shops], Dockside Diner [Town & shops], Harbour General Store [Town & shops], Cedar Harbour dock [Harbour & water], Hilltop Coffee [Town & shops], Jolene Island Packing [Harbour & water], Cedar Harbour harbour front [Harbour & water], Skyline Tramway valley station [Landmarks], the cannery at Cannery Runway [Harbour & water], Mini-mart [Town & shops], Jolene Island fuel storage [Utilities], Social Services [Town & shops], Jolene VOR/DME [Utilities], Net pens [Harbour & water], Trestle pier [Harbour & water], School [Town & shops], Island Power - Upper Lake hydro [Utilities], Island Power - Bayside hydro [Utilities], Hip cottage [Landmarks], Lighthouse [Landmarks], Club hangar [Airfields], Landing float [Harbour & water], Seaplane ramp [Harbour & water], Seaplane float [Harbour & water], the village [Town & shops], Trapper cabin [Landmarks], Jolene AFB 13/31 [Airfields], Jolene Island fuel storage [Utilities], Mini-mart [Town & shops], Lighthouse [Harbour & water], Odd lot [Landmarks] (want 6, each named by its zone, no "P " - WRONG); the plane_park and the bare parking marks left out; its graph: zones true, 48 zone places on the network, 21 field stands kept for the tow (off the menus); the menus read it (drive_mode carDest, the To picker's optgroups, the start chooser's headers): yes; this record (no zones): the parking-marks read as before: NO
+[stderr]
+<anonymous_script>:6
+    if (!on && PREM.open) { PREM.wasRunning = true; PREM.wasUser = false; return; }
+               ^
+
+ReferenceError: PREM is not defined
+    at gmHold (eval at <anonymous> (/workspace/wt-job-reds-fullt4-8/flyDiy/tools/_drive_trip_check.js:380:21), <anonymous>:6:16)
+    at gmOpen (eval at <anonymous> (/workspace/wt-job-reds-fullt4-8/flyDiy/tools/_drive_trip_check.js:380:21), <anonymous>:25:32)
+    at eval (eval at <anonymous> (/workspace/wt-job-reds-fullt4-8/flyDiy/tools/_drive_trip_check.js:380:21), <anonymous>:35:5)
+    at Object.<anonymous> (/workspace/wt-job-reds-fullt4-8/flyDiy/tools/_drive_trip_check.js:391:5)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+
+Node.js v22.23.5
+(exit code 1)
+=== DMGNOSEOVER ===
+1. THE ALLOWANCE BY SURFACE (the user: 10 cm on grass and trees, 1 cm over hard ground)
+  ok    GRASS (0): 10 cm (want 10)
+  ok    ROCK (1): 1 cm (want 1)
+  ok    SCREE (2): 5 cm (want 5)
+  ok    FOREST_FLOOR (3): 10 cm (want 10)
+  ok    WATER (4): 0 cm (want 0)
+  ok    PAVED (5): 1 cm (want 1)
+  ok    GRAVEL (6): 5 cm (want 5)
+  ok    SAND (7): 10 cm (want 10)
+  ok    no surface known: the soft default 10 cm
+2. PARKED (10 s, brakes on, idle)
+  ok    cub home: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    cub flat: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    stol home: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    stol flat: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    metal home: no strike, no nose contact, not damaged - the disc 0.23 m clear (surface 0, allowance 10 cm)
+  ok    metal flat: no strike, no nose contact, not damaged - the disc 0.23 m clear (surface 0, allowance 10 cm)
+  ok    jodel home: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+  ok    jodel flat: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+3. THE HELD BRAKE (the user's repro: idle, full brake held to the stop, the stick neutral)
+  cub flat 12 m/s: pitch 7.22 -> min -87.94 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 12 m/s: it noses over
+  ok    cub flat 12 m/s: the propeller strikes
+  ok    cub flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub home 12 m/s: pitch 7.22 -> min -87.94 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub home 12 m/s: it noses over
+  ok    cub home 12 m/s: the propeller strikes
+  ok    cub home 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub home 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub home 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub home 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub flat 18 m/s: pitch 7.22 -> min -88.61 deg, past 12 deg below parked at 4.68 s; strike stoppage; noseAt prop @4.93 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 18 m/s: it noses over
+  ok    cub flat 18 m/s: the propeller strikes
+  ok    cub flat 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 18 m/s: a nose contact at or before the strike (noseAt prop @4.93, propAt @5.03)
+  stol flat 12 m/s: pitch 9.88 -> min -89.16 deg, past 12 deg below parked at 5.08 s; strike stoppage; noseAt prop @5.88 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol flat 12 m/s: it noses over
+  ok    stol flat 12 m/s: the propeller strikes
+  ok    stol flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.80 s after the pitch passed 12 deg below parked)
+  ok    stol flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.88, propAt @5.95)
+  stol home 18 m/s: pitch 9.88 -> min -89.40 deg, past 12 deg below parked at 4.63 s; strike stoppage; noseAt prop @5.38 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol home 18 m/s: it noses over
+  ok    stol home 18 m/s: the propeller strikes
+  ok    stol home 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.75 s after the pitch passed 12 deg below parked)
+  ok    stol home 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol home 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol home 18 m/s: a nose contact at or before the strike (noseAt prop @5.38, propAt @5.45)
+4. THE NEGATIVES
+  REPORT cub flat 18 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -52.06 deg, past 12 deg below parked at 8.13 s; strike stoppage; noseAt prop @8.38 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -47.28 deg
+  REPORT cub flat 18 m/s, brake 0.8 (taildragger, stick back): pitch 7.22 -> min 6.60 deg; strike -; noseAt -; structural {"damaged":false,"why":null} - margin above the tip point 11.37 deg
+  REPORT cub flat 15 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -61.54 deg, past 12 deg below parked at 6.27 s; strike stoppage; noseAt prop @6.55 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -56.76 deg
+  cub flat 18 m/s at 0.8 brake (taildragger, stick back): pitch 7.22 -> min 6.60 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): no strike, no nose contact, not damaged
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): clear of the tip point by 11.37 deg (at least 6)
+  stol flat 18 m/s (taildragger, stick back): pitch 9.88 -> min 9.19 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    stol flat 18 m/s (taildragger, stick back): no strike, no nose contact, not damaged
+  metal flat 18 m/s (the 172 on its nosewheel): pitch 1.11 -> min -0.24 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal flat 18 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  metal home 12 m/s (the 172 on its nosewheel): pitch 1.11 -> min -0.22 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+=== DMGFABRIC ===
+(131 s)
+1. the panels
+  ok    cub: 42 covered panels, 50.42 m2, all fabric ({"fabric":42})
+  ok    jodel: 42 covered panels, 45.32 m2, all fabric ({"fabric":42})
+  ok    metal: 45 covered panels, 58 m2, all sheet ({"sheet":45})
+  ok    floats: 41 covered panels, 60.69 m2, all sheet ({"sheet":41})
+  ok    twinFloats: 16 covered panels, 43.2 m2, all fabric ({"fabric":16})
+2. none when intact
+  ok    cub: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    jodel: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    metal: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    floats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+  ok    twinFloats: parked 5 s, the FAR 23.473 drop, a flown 3.8 g pull - 0 ties / 0 broken, 0 ties / 0 broken, 0 ties / 0 broken
+3. the ties in a crash (the certificate stamped)
+  cub trunk25: 2 ties made (fabric), 0 torn (0 at birth), first 0.0598 s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 1/2 1/2 3/4 3/4; the covering took 0.43 kJ
+  ok    cub trunk25: the covering is tied across the parting (2 ties)
+  ok    cub trunk25: no tie before the first break
+  ok    cub trunk25: tension only - never a push, nothing while slack (23410 substeps with ties)
+  ok    cub trunk25: a live tie never past its strain at break (the worst live 5.59 %)
+  ok    cub trunk25: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk25: a pair is tied once, ever
+  ok    cub trunk25: the covering HOLDS the struck wing - fewer held pieces than pieces on every frame a tie is live (276 / 276 frames)
+  ok    cub trunk25: read every 1 / 2 / 6 / 30 fixed steps (60 / 30 / 10 / 2 fps) - the same ties, torn at the same instants, the same bits (c127c0e0e0ba c127c0e0e0ba c127c0e0e0ba c127c0e0e0ba)
+  cub trunk0: 0 ties made (fabric), 0 torn (0 at birth), first null s after contact, the tears at []; held / pieces at 0.5 / 1 / 2 / 4 s: 8/8 10/10 14/14 14/14; the covering took 0.00 kJ
+  FAIL  cub trunk0: the covering is tied across the parting (0 ties)
+  ok    cub trunk0: no tie before the first break
+  ok    cub trunk0: tension only - never a push, nothing while slack (0 substeps with ties)
+  ok    cub trunk0: a live tie never past its strain at break (the worst live 0.00 %)
+  ok    cub trunk0: every torn tie tore by strain, past eu over its slack length (the least - (none torn))
+  ok    cub trunk0: a pair is tied once, ever
+  jodel trunk25: 8 ties made (fabric), 6 torn (6 at birth), first 0.1087 s after contact, the tears at [0.1087,0.1087,0.1087,0.1566,0.1566,0.1566]; held / pieces at 0.5 / 1 / 2 / 4 s: 2/3 4/5 4/5 4/5; the covering took 1.27 kJ
+  ok    jodel trunk25: the covering is tied across the parting (8 ties)
+  ok    jodel trunk25: no tie before the first break
+  ok    jodel trunk25: tension only - never a push, nothing while slack (33761 substeps with ties)
+  ok    jodel trunk25: a live tie never past its strain at break (the worst live 13.86 %)
+  ok    jodel trunk25: every torn tie tore by strain, past eu over its slack length (the least 23.98 %)
+  ok    jodel trunk25: a pair is tied once, ever
+  metal trunk0: 15 ties made (sheet 15), 9 torn (7 at birth), first 0.0468 s after contact, the tears at [0.2282,0.2284,0.2284,0.2503,0.2926,0.2926,0.8786,0.8786,0.8786]; held / pieces at 0.5 / 1 / 2 / 4 s: 9/11 9/13 9/13 9/13; the covering took 4.35 kJ
+  ok    metal trunk0: the covering is tied across the parting (15 ties)
+  ok    metal trunk0: no tie before the first break
+  ok    metal trunk0: tension only - never a push, nothing while slack (56438 substeps with ties)
+  ok    metal trunk0: a live tie never past its strain at break (the worst live 14.97 %)
+  ok    metal trunk0: every torn tie tore by strain, past eu over its slack length (the least 15.03 %)
+  ok    metal trunk0: a pair is tied once, ever
+4-5. the base's bytes
+  FAIL  cub t25: damage OFF - the base's bits (c1bce04d4009), no tie store
+  FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3f28e015a241)
+  ok    cub t25: damage OFF - the ties on or disabled fly the same bits on this core (c1bce04d4009 / c1bce04d4009)
+    cub t25, damage ON: 2 ties made - the run is its own (f0e5ac4a3a8a, the base 6bac9423cb69)
+  FAIL  cub t0: damage OFF - the base's bits (23dc815c498d), no tie store
+  FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5402fdd1f0d0)
+  ok    cub t0: damage OFF - the ties on or disabled fly the same bits on this core (23dc815c498d / 23dc815c498d)
+    cub t0, damage ON: 9 ties made - the run is its own (dcb948fac423, the base 5e2498b7046e)
+  FAIL  metal t25: damage OFF - the base's bits (08bad3cd2fee), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7373ed3a8987)
+  ok    metal t25: damage OFF - the ties on or disabled fly the same bits on this core (08bad3cd2fee / 08bad3cd2fee)
+    metal t25, damage ON: 4 ties made - the run is its own (6941921ac52f, the base 7d416245bada)
+  FAIL  metal t0: damage OFF - the base's bits (6e39377b229c), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ee09c4b9530f)
+  ok    metal t0: damage OFF - the ties on or disabled fly the same bits on this core (6e39377b229c / 6e39377b229c)
+    metal t0, damage ON: 4 ties made - the run is its own (4e21bb846a93, the base b094394c649b)
+6. the drawing agrees (the hop)
+  ok    no tie key in a payload before a tie is made (66 payloads)
+  ok    the live and the torn ties reach the page's state on every payload once made (64 payloads, 0 off)
+  ok    a tear is a payload of its own (4)
+  42/51 checks
+GATE DMGFABRIC: FAIL
+(exit code 1)
+[run_gates] 7/12 jobs done · running STICKERFIT 233 s, WEARPRICE 19 s
+[run_gates] 8/12 jobs done · running WEARPRICE 49 s, COVERGROW 28 s
+[run_gates] 8/12 jobs done · running WEARPRICE 79 s, COVERGROW 58 s
+[run_gates] 9/12 jobs done · running COVERGROW 89 s, PREMISES 27 s
+[run_gates] 9/12 jobs done · running COVERGROW 119 s, PREMISES 57 s
+[run_gates] 9/12 jobs done · running COVERGROW 149 s, PREMISES 87 s
+[run_gates] 10/12 jobs done · running COVERGROW 179 s
+[run_gates] 10/12 jobs done · running COVERGROW 209 s
+[run_gates] 10/12 jobs done · running COVERGROW 239 s
+[run_gates] 10/12 jobs done · running COVERGROW 269 s
+[run_gates] 10/12 jobs done · running COVERGROW 299 s
+[run_gates] 10/12 jobs done · running COVERGROW 329 s
+[run_gates] 10/12 jobs done · running COVERGROW 359 s
+[run_gates] 10/12 jobs done · running COVERGROW 389 s
+[run_gates] 10/12 jobs done · running COVERGROW 419 s
+[run_gates] 10/12 jobs done · running COVERGROW 449 s
+[run_gates] 10/12 jobs done · running COVERGROW 479 s
+[run_gates] 10/12 jobs done · running COVERGROW 509 s
+[run_gates] 10/12 jobs done · running COVERGROW 539 s
+[run_gates] 10/12 jobs done · running COVERGROW 569 s
+=== COVERGROW ===
+GATE COVERGROW
+  ok   PLANT-CALM off: the cover's rings with no URL flag have CALM.on false  (false)
+  ok   PLANT-CALM off: the far trees' FILL.calm and the rings are false with no flag, true only on ?plantcalm=1  (fill false,true, ring false,true)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+  ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (58901 popped, 14 frames with over 50)
+GATE COVERGROW: PASS
+[run_gates] 11/12 jobs done · running REALBAND 15 s
+[run_gates] 11/12 jobs done · running REALBAND 45 s
+[run_gates] 11/12 jobs done · running REALBAND 75 s
+[run_gates] 11/12 jobs done · running REALBAND 105 s
+[run_gates] 11/12 jobs done · running REALBAND 135 s
+[run_gates] 11/12 jobs done · running REALBAND 165 s
+[run_gates] 11/12 jobs done · running REALBAND 195 s
+=== REALBAND ===
+note: the DC-3 stands 5.49 m high, 0.33 m over the book's 5.16 m (tail down; WS-237 counts its four tail leaves)
+  selftest red on a stall speed 2 % up: archaeo moved, build and core unchanged: min Vs 40.5189 -> 41.329278
+  selftest red on the empty mass 5 kg up: archaeo moved, build and core unchanged: empty 82.885 -> 87.885
+  selftest red on the margin a point up: archaeo moved, build and core unchanged: min sm 19.7958 -> 20.7958
+  selftest red on the span 2 % up: archaeo moved, build and core unchanged: span 13.5 -> 13.77
+  selftest red on a plane taken out of the live set: archaeo: in the baseline but no longer live (--write to drop it)
+  selftest red on a live plane with no baseline: archaeo: no baseline row (a new live plane: --write to take it in)
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  FAIL etrainer moved, its build file changed (926f174a3 -> e19d39a04): empty 419.626 -> 411.015; min mass 489.626 -> 481.015; typ mass 499.626 -> 491.015
+  FAIL dc3r moved, its build file changed (14fa34d9f -> 6635172d7): empty 7889.45 -> 7930.77; min mass 8684.49 -> 8725.81; min cgMAC 57.223 -> 58.1193; min sm 11.0479 -> 10.1489; typ mass 9419.53 -> 9460.85; typ cgMAC 56.1048 -> 56.9364; typ sm 12.3029 -> 11.4883; mtow cgMAC 60.1865 -> 60.9173; mtow sm 6.25998 -> 5.5338
+  FAIL stearman moved, its build file changed (4a5a43859 -> b21f80c09): empty 881.988 -> 888.244; min mass 983.308 -> 989.564; min cgMAC 26.1379 -> 27.1395; min sm 7.66782 -> 6.6944; typ mass 1024.63 -> 1030.88; typ cgMAC 26.6979 -> 27.656; typ sm 7.10158 -> 6.16887; mtow cgMAC 31.1692 -> 32.065; mtow sm 3.2519 -> 2.40568
+  FAIL archaeo moved, its build file changed (7f99fb1fc -> 5dcbcafa6): empty 81.1626 -> 82.885; min mass 160.076 -> 161.685; min Vs 39.9428 -> 40.5189; typ mass 166.163 -> 167.885; typ Vs 40.6951 -> 41.2884
+  FAIL ls4 moved, its build file changed (44546321a -> aa7ec7bfa): empty 274.567 -> 258.277; min mass 514.567 -> 498.277; min Vs 79.8626 -> 78.6123; min cgMAC 30.9307 -> 30.3683; min sm 29.2761 -> 30.0234; typ mass 524.567 -> 508.277; typ Vs 80.6349 -> 79.3972; typ cgMAC 29.1521 -> 28.5437; typ sm 31.3792 -> 32.1848; mtow cgMAC 29.1521 -> 26.8782; mtow sm 31.3792 -> 34.3978
+  FAIL c172v2 moved, its build file changed (9d37d4caf -> 1355801e2): empty 716.973 -> 723.526; min mass 841.835 -> 848.371; min cgMAC 27.7199 -> 29.2412; min sm 24.8693 -> 23.3814; typ mass 886.365 -> 892.901; typ cgMAC 28.5437 -> 29.9832; typ sm 24.1555 -> 22.7527; mtow mass 1115.13 -> 1121.69; mtow cgMAC 40.5135 -> 41.5884; mtow sm 14.4033 -> 13.3817
+  18 planes in 224 s
+GATE REALBAND: FAIL
+(exit code 1)
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Skymaster (skymaster_2026-12-21.json): 4256 fin faces (fin 0.19-2.04 m up), 3 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Dart 20 (blue_plane_2026-12-20.json): 3168 fin faces (fin -0.35-1.16 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 3168 fin faces (fin -0.32-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   The Bee (the_bee_2026-12-21.json): 1328 fin faces (fin -0.06-1.75 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Baron (baron_2026-12-20.json): 1248 fin faces (fin 0.34-1.67 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin Otter v2 (twin_otter_v2_2026-12-24.json): 1328 fin faces (fin 0.07-4.11 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver C-IYUK (beaver_c-iyuk_2026-12-10.json): 1664 fin faces (fin 0.28-2.12 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   race Jojo (race_jojo_2026-12-24.json): 1472 fin faces (fin -0.04-1.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 44 cards, 44 with every cell on the fin; FULL: 44 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 285 mm · 2.83 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 29
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 29
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.467 1.467 | strut: snap 243 mm · 2.68 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== PREMISES ===
+5b the strips' drainage domes (G413) move the bare bake at 1 of 400 outside samples — the bake's, not the layer's
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 36 %, jolt 6.4      keeps 50 %, jolt 5.4      keeps 68 %, jolt 3.5      
+  20 cm, 0.4              keeps 35 %, jolt 11.1     keeps 56 %, jolt 13.7     keeps 66 %, jolt 9.2      keeps 77 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 80 %, jolt 9.3      keeps 77 %, jolt 10.3     keeps 71 %, jolt 12.0     keeps 71 %, jolt 11.6     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           0.3 m/s^2, 2.15 %
+    0.22 m standard (built)   3.5 m/s^2, 2.90 %
+    0.30 m standard           6.6 m/s^2, 4.30 %
+    0.36 m tundra             6.2 m/s^2, 3.21 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 9.9 m/s^2, gear 7.39 %; the cams read the ground 49.0 times a frame, the solver 9604 us a frame
+    0.36 m tundra             42 s, jolt 8.5 m/s^2, gear 6.82 %; the cams read the ground 77.0 times a frame, the solver 10287 us a frame
+  FAIL D at a 10 m/s taxi the tundra's jolt over the stones is under the 0.15 m wheel's - 6.2 vs 0.3
+  FAIL D at a 10 m/s taxi the tundra's gear strain over the stones is under the 0.15 m wheel's - 3.21 vs 2.15 %
+  (87 s)
+GATE ROUGHWHEEL: FAIL (2)
+[stderr]
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (d400505e, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (ded019ec, v6): flown UNSIZED
+SIZING STALE: the card's map (of aa05f3a6, v6) is not this build (e47143cf, v6): flown UNSIZED
+(exit code 1)
+=== PHYSPAGES ===
+cub   FAIL 81 checks, data 24 KB
+        load HELD tip 2.2 cm, worst 17 %
+        destroy BROKE AT 6.01 g, first bend 6.01 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 113 km/h, 8 parts
+        elec night 19.52 A of 20 A, battery alone 49.3 min
+        perf Vy 95 km/h 2.32 m/s, top 142 km/h, ceiling 3829 m
+        cooling measured, climb 2.0788 x, cdA 0.0112
+        FAIL MODEL counts
+  c172  FAIL 81 checks, data 29 KB
+        load HELD — over yield tip 9.7 cm, worst 51 %
+        destroy BROKE AT 7.21 g, first bend 3.92 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root
+        drag cruise 192 km/h, 7 parts
+        elec night 22.04 A of 60 A, battery alone 43.6 min
+        perf Vy 154 km/h 2.91 m/s, top 231 km/h, ceiling 3692 m
+        cooling measured, climb 1.995 x, cdA 0.0173
+        FAIL MODEL counts
+  twin  ok   81 checks, data 35 KB
+        load HELD tip 1.3 cm, worst 32 %
+        destroy BROKE AT 6.11 g, first bend 6.02 g, wing0R:strut > wing0L:strut > wing0R:root > wing0L:root > boomL:attach > boomR:attach
+        drag cruise 164 km/h, 7 parts
+        elec night 18.9 A of 20 A, battery alone 50.8 min
+        perf Vy 129 km/h 3.98 m/s, top 188 km/h, ceiling 4390 m
+        cooling measured, climb 1.3478 x, cdA 0.0228
+  (92 s)
+GATE PHYSPAGES: FAIL (2)
+(exit code 1)
+=== HYDROTRIM ===
+TANK (the 172R's Wipline 2350 hull, 578 kg, 8.5 m/s, trim held, heave free)
+   trim  6 deg: afterbody   1 % of the lift, R/W 0.223 (L/W 1.00)  | the H0 wake: afterbody   0 %, R/W 0.216
+   trim  9 deg: afterbody  13 % of the lift, R/W 0.208 (L/W 1.00)  | the H0 wake: afterbody   0 %, R/W 0.229
+   trim 12 deg: afterbody  27 % of the lift, R/W 0.206 (L/W 1.00)  | the H0 wake: afterbody   2 %, R/W 0.249
+PASS the afterbody's share rises with the trim (1 % -> 13 % -> 27 %; >= 15 % at 12 deg): the wake stands on it
+PASS ...where the H0 wake left it dry at the hump (0 % / 0 % / 2 %): the trim had nothing to hold it
+PASS the tank carries its load (L/W 1.00 / 1.00 / 1.00), finite
+
+HUMP and LIFT-OFF (172R + Wipline 2350, STC prop 82x43, 1,157 kg, calm, damage on)
+   POH      : 1157 kg | hump R/W 0.177 at 9.0 m/s (C_V 3.34), trim 10.3 deg | at 16 m/s R/W 0.133 | swing 7.2 deg | lift-off 31.7 s, 26.4 m/s, 461 m
+   G3390 rig: 1157 kg | hump R/W 0.186 at 9.6 m/s (C_V 3.57), trim 8.9 deg | at 16 m/s R/W 0.155 | swing 6.2 deg | lift-off 39.5 s, 33.4 m/s, 699 m
+PASS the hump: R/W 0.177 at C_V 3.34 (bound 0.12-0.21 at C_V 2.2-4.5)
+PASS the trim at the hump 10.3 deg (bound 11.5; G3390 read 9.8-14, held there)
+PASS past the hump the drag falls: R/W 0.133 at 16 m/s against 0.177 (bound 0.85 x)
+PASS airborne in 31.7 s, 461 m (bound 18-36 s, 250-500 m)
+PASS the heading held on the run (the rudder and ailerons of G3446 against the propeller's torque, G2080): swing 7.2 / 6.2 deg (bound 15)
+PASS the G3390 rig's own technique gets off too: 39.5 s, 699 m (bound 60 s)
+
+GATE HYDROTRIM: PASS
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+DRIVE-TRIP FAIL   193.7 s
+DMGNOSEOVER PASS    70.8 s
+DMGFABRIC FAIL   130.8 s
+COVERGROW PASS   584.2 s
+REALBAND  FAIL   224.4 s
+STICKERFIT PASS   234.3 s
+PILLAR    PASS   149.3 s
+PREMISES  PASS    91.2 s
+ROUGHWHEEL FAIL    87.7 s
+PHYSPAGES FAIL    92.1 s
+HYDROTRIM PASS    93.8 s
+WEARPRICE PASS    82.4 s
+total           2034.7 s
+wall            1410.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

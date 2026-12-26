@@ -23,3 +23,7 @@ W=$PWD; O=$W/ci/reds-fullt4-8; R=$(python3 /tmp/claude-0/s/347597138356/scratchp
 HEADCHECK git rev-parse HEAD = 62f3d143a52b2a117ef73012fef209ad8addbca8 = the job's ref 62f3d143a52b2a117ef73012fef209ad8addbca8
 resumed 2026-12-26T18:11:31Z (container restart)
 HEADCHECK after the restart: HEAD 52c31248a83e9f750a8230ce8618331787350d41 is this job's own result commits on top of the ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (only ci/ differs; the code is exactly the ref)
+resumed 2026-12-26T18:43:52Z (container restart)
+HEADCHECK after the restart: HEAD b372bbb8f7877fa263da6109be0976b14ae2a7b3 is this job's own result commits on top of the ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (only ci/ differs; the code is exactly the ref)
+resumed 2026-12-26T18:45:04Z (container restart)
+HEADCHECK after the restart: HEAD b372bbb8f7877fa263da6109be0976b14ae2a7b3 is this job's own result commits on top of the ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (only ci/ differs; the code is exactly the ref)

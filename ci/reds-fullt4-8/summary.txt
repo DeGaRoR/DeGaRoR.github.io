@@ -1,4 +1,4 @@
-RUNNING REDS FULL T4 8 (so far: PASS 19 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
+RUNNING REDS FULL T4 8 (so far: PASS 26 / FAIL 5 / NO VERDICT 1 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
 reds-fullt4-8 (A0 REDS, physics-trial-4): ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4; SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-8.txt (rules: fullt4/README.txt), every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; SKIPPED-VOID (4b), not run (A0 REDS 16:10Z, A0's order: every gate that flies the autopilot is VOID on trial-4 and runs on trial-4b; the 75-id list): DESIGNSIM, POD, SKISFLY, PILOT, ENGCONFIG, ONEWAYLAND, HOTHIGH, DMGPLOUGH, ROLLANIM; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L14.log (one per line), R_<gate>.log (retries).
 LINE 1/15 start 20:41:04: node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -13,6 +13,9 @@ LINE 5/15 start 18:12:15: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 5 exit 0 | memory kills 0 | GATE lines: 1
 LINE 6/15 start 18:18:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
 LINE 6 exit 0 | memory kills 0 | GATE lines: 1
+LINE 6/15 start 18:43:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+LINE 7/15 start 18:45:04: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,PILLAR,DRIVE-TRIP,REAL
+LINE 7 exit 1 | memory kills 0 | GATE lines: 11
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CARDNAME         PASS
@@ -36,18 +39,40 @@ LINE 6 exit 0 | memory kills 0 | GATE lines: 1
       FAIL 6 every saved build's kit layers resolve and draw byte-identical to the base  [builds/player/twin_otter_v2_2026-12-24.json layer 0 (recipe) | builds/player/twin_otter_v2_2026-12-24.json layer 3 (recipe)]
   PHONETRIP        PASS
   ROUNDTRIP        PASS
-  WEARPRICE        NOT RUN YET
-  ROUGHWHEEL       NOT RUN YET
-  HYDROTRIM        NOT RUN YET
-  DMGNOSEOVER      NOT RUN YET
-  PHYSPAGES        NOT RUN YET
-  DMGFABRIC        NOT RUN YET
-  COVERGROW        NOT RUN YET
-  PREMISES         NOT RUN YET
-  PILLAR           NOT RUN YET
-  DRIVE-TRIP       NOT RUN YET
-  REALBAND         NOT RUN YET
-  STICKERFIT       NOT RUN YET
+  WEARPRICE        PASS
+  ROUGHWHEEL       FAIL   GATE: FAIL (2)
+      FAIL D at a 10 m/s taxi the tundra's jolt over the stones is under the 0.15 m wheel's - 6.2 vs 0.3
+      FAIL D at a 10 m/s taxi the tundra's gear strain over the stones is under the 0.15 m wheel's - 3.21 vs 2.15 %
+  HYDROTRIM        PASS
+  DMGNOSEOVER      PASS
+  PHYSPAGES        FAIL   GATE: FAIL (2)
+      FAIL MODEL counts
+      FAIL MODEL counts
+  DMGFABRIC        FAIL   GATE: FAIL
+      FAIL  cub trunk0: the covering is tied across the parting (0 ties)
+      FAIL  cub t25: damage OFF - the base's bits (c1bce04d4009), no tie store
+      FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3f28e015a241)
+      FAIL  cub t0: damage OFF - the base's bits (23dc815c498d), no tie store
+      FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (5402fdd1f0d0)
+      FAIL  metal t25: damage OFF - the base's bits (08bad3cd2fee), no tie store
+      FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (7373ed3a8987)
+      FAIL  metal t0: damage OFF - the base's bits (6e39377b229c), no tie store
+      FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (ee09c4b9530f)
+  COVERGROW        PASS
+  PREMISES         PASS
+  PILLAR           PASS
+  DRIVE-TRIP       NO VERDICT (summary FAIL)
+      FAIL LANE    on the two-way roads (3215 samples) the body -0.00 m off its lane (the traffic's quarter-width, 0.9-1.6 m right of the centreline) at the median, 90 % within 0.3 m (>= 90 %); on the single-track roads (0) NaN m off the middle at the median, 0 % within 0.3 m; the stop in the lane 1.15 m 
+      FAIL CARPARKS car parks on the map: Bayside general store (a15, 13.1 km, 31 m off a road); Ferry dock (a22, 36.1 km, 14 m off a road); Ferry dock east lot (a23, 36.2 km, 19 m off a road); Pacific Airfield (a60, 29.9 km, 18 m off a road); Jolene AFB 02/20 (zc_w2, 0.3 km, 1 m off a road); Jolene AFB 0
+      FAIL ZONES   a record with zones: Bayside general store [Town & shops], Ferry dock [Harbour & water], Ferry dock east lot [Harbour & water], Pacific Airfield [Airfields], Jolene AFB 02/20 [Airfields], Jolene AFB 02R/20L [Airfields], Jolene AFB 13/31 [Airfields], Fishing Village Strip [Airfields], Co
+  REALBAND         FAIL   GATE: FAIL
+      FAIL etrainer moved, its build file changed (926f174a3 -> e19d39a04): empty 419.626 -> 411.015; min mass 489.626 -> 481.015; typ mass 499.626 -> 491.015
+      FAIL dc3r moved, its build file changed (14fa34d9f -> 6635172d7): empty 7889.45 -> 7930.77; min mass 8684.49 -> 8725.81; min cgMAC 57.223 -> 58.1193; min sm 11.0479 -> 10.1489; typ mass 9419.53 -> 9460.85; typ cgMAC 56.1048 -> 56.9364; typ sm 12.3029 -> 11.4883; mtow cgMAC 60.1865 -> 60.9173; mtow s
+      FAIL stearman moved, its build file changed (4a5a43859 -> b21f80c09): empty 881.988 -> 888.244; min mass 983.308 -> 989.564; min cgMAC 26.1379 -> 27.1395; min sm 7.66782 -> 6.6944; typ mass 1024.63 -> 1030.88; typ cgMAC 26.6979 -> 27.656; typ sm 7.10158 -> 6.16887; mtow cgMAC 31.1692 -> 32.065; mtow
+      FAIL archaeo moved, its build file changed (7f99fb1fc -> 5dcbcafa6): empty 81.1626 -> 82.885; min mass 160.076 -> 161.685; min Vs 39.9428 -> 40.5189; typ mass 166.163 -> 167.885; typ Vs 40.6951 -> 41.2884
+      FAIL ls4 moved, its build file changed (44546321a -> aa7ec7bfa): empty 274.567 -> 258.277; min mass 514.567 -> 498.277; min Vs 79.8626 -> 78.6123; min cgMAC 30.9307 -> 30.3683; min sm 29.2761 -> 30.0234; typ mass 524.567 -> 508.277; typ Vs 80.6349 -> 79.3972; typ cgMAC 29.1521 -> 28.5437; typ sm 31.
+      FAIL c172v2 moved, its build file changed (9d37d4caf -> 1355801e2): empty 716.973 -> 723.526; min mass 841.835 -> 848.371; min cgMAC 27.7199 -> 29.2412; min sm 24.8693 -> 23.3814; typ mass 886.365 -> 892.901; typ cgMAC 28.5437 -> 29.9832; typ sm 24.1555 -> 22.7527; mtow mass 1115.13 -> 1121.69; mtow
+  STICKERFIT       PASS
   TERRAINMATCH     NOT RUN YET
   PREMCOOK         NOT RUN YET
   DMGNOSE          NOT RUN YET

@@ -11,3 +11,6 @@ LINE 5/15 start 18:12:15: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 5 exit 0 | memory kills 0 | GATE lines: 1
 LINE 6/15 start 18:18:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
 LINE 6 exit 0 | memory kills 0 | GATE lines: 1
+LINE 6/15 start 18:43:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
+LINE 7/15 start 18:45:04: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,PILLAR,DRIVE-TRIP,REAL
+LINE 7 exit 1 | memory kills 0 | GATE lines: 11
