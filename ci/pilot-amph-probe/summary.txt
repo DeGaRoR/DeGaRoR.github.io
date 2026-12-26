@@ -1,3 +1,4 @@
+RUNNING 2026-12-26T18:21:14Z - arm A re-run on claude/pilot-amph-probe-3 e9ae5f01986dc87fbc6c6ba9aed19fe07f9fc298 (HEAD checked; only amph_probe.js line 11 differs from -2), as * Pilot asked via A0 REDS; arm B stays as run on 0284f8483f.
 DONE pilot-amph-probe 2026-12-26T18:20:01Z (ref 0284f8483f6f9b3128c3745da0c883956d457076; four runs)
 == amph_A_circuit (exit 1, 1 s)
 TypeError: Cannot read properties of undefined (reading 'find')
