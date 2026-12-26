@@ -463,7 +463,6 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
               zc = texture(uDepth, uc).r; if (dzSky(zc)) { t = -1.0; break; }
               t = rpTof(zc, d, uPrevDP, uRPP.yzw); if (t < t0 - 0.5 || t > t1 + 0.5) { t = -1.0; break; } }
             if (t > 0.0) { t = max(t, tp); break; } }
-          if (t > 0.0) { t = max(t, tp); break; } }
           if (t > 0.0) { float a = (uPrevD * vec4(d, 0.0)).w, b = (uPrevD * vec4(uRP.yzw, 1.0)).w; return wDz(max(1e-3, a * t + b)); } } }   // (in the world read's terms: rpW1 gives back t)
       vec2 u = rpUv(d, 0.0); if (u.x < 0.0) return zSky;
       float z = texture(uDepth, u).r;
