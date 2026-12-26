@@ -1,5 +1,5 @@
 RUNNING reds-plk-5: batch 4 of 14 since 2026-12-26T23:26:41Z
-SIMWORKER-PAGE (not run yet)
+SIMWORKER-PAGE PASS
 DESTTO (not run yet)
 ARCHETYPES (not run yet)
 ENGHEADS-PAGE (not run yet)
@@ -55,4 +55,4 @@ TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100)
 DMGSCUFF SKIPPED SKIPPED-TIMING (tools/_dmg_scuff_check.js:239 yes(r.placeUs < 3 && r.tick2000.worst < 25) by hrtime; plk/README.txt puts timing gates in the box set)
 TUTORFLY SKIPPED SKIPPED-BROWSER (_tutorfly_check.js > story_run.js > flight_script.js > page_rig.js opens Chrome; node-only worker)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 / not run yet 50 of 55
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 / not run yet 49 of 55
