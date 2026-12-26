@@ -1,2 +1,5 @@
 sha: 3d7f361376c8730057f841a4b487c1802890f7cf
 out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+02:37:36 FIX tree /workspace/wt-weld-g1 HEAD 3d7f361376c8730057f841a4b487c1802890f7cf
+02:37:39 FIX build exit 0
+02:51:59 fix_1) floatcg exit 1 860 s
