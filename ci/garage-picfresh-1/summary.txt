@@ -1,1 +1,1 @@
-RUNNING garage-picfresh-1 (* A0 Assist, front slot) on WORKER-4, not started yet: at 19:09Z A0 REDS sent A0's order to put reds-grace-cure TO THE FRONT, so this runs right after it (and after planes-ws657-g2's runs, already running), still ahead of reds-rr-1 and everything else.
+DROPPED garage-picfresh-1 on WORKER-4 (19:36Z), never started: A0 Assist moved it to WORKER-3 as garage-picfresh-1b (A0's order). Nothing was run here.
