@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (11 of 14 lines done) - PASS 52 / FAIL 5 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
+RUNNING - IN PROGRESS (12 of 14 lines done) - PASS 54 / FAIL 7 / NO VERDICT 0 / SKIPPED 13 (by [CLOUD] WORKER-9; ref 62f3d143a52b2a117ef73012fef209ad8addbca8, claude/physics-trial-4, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (its user's standing rule, over the README's "don't skip it"), taken out of their lines; they need a PC session (the SKIPPED-VOID (4b) ones are by the order A0 gave on 25 Dec: they fly the autopilot, VOID on physics-trial-4, and rerun on trial-4b): APSMOOTH, ARCHETYPES, DESTTO, DMGGLASS, DMGSKIN, FLOATSCLASSIC, MUDDEPOSIT, PILOTPAGE, POSEBACK, SKIS, SPLAT, TREESHEETS, UNIFY.
 
@@ -75,10 +75,13 @@ PRICE              PASS
 CITYCOOK           FAIL   | GATE CITYCOOK: FAIL
     FAIL the manifest entry as committed (inputs fixture 82caf064, record 538f07f3, places 96799798, kitPack 2e8c3968, kitTable cb87d05b, cook da552056, means 6623a4a6, lotKit 078a44c2)
 FLOATSCLASSIC      SKIPPED-VOID (4b)
-DMGCLUSTERS        not run yet
-PROPCLEAR          not run yet
-DMGWIND            not run yet
-TAILWHEEL          not run yet
+DMGCLUSTERS        FAIL   | GATE DMGCLUSTERS: FAIL
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.38 s (2.78 kN.m bending, -12.68 torque; limits 5.95 / 21.97 / 12.68), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 0.90 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+PROPCLEAR          PASS
+DMGWIND            PASS
+TAILWHEEL          FAIL   | GATE TAILWHEEL: FAIL (1)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
 PILOTPAGE          SKIPPED-VOID (4b) (also a browser gate: tour_real.js)
 DESTTO             SKIPPED-VOID (4b)
 ARCHETYPES         SKIPPED-VOID (4b)
