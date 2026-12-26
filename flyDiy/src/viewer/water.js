@@ -681,7 +681,10 @@ const WATER = (() => {
               vec2 huv = hp.xy / hp.w * 0.5 + 0.5;
               if (huv.x > 0.0 && huv.x < 1.0 && huv.y > 0.0 && huv.y < 1.0) {
                 vec4 hr = textureLod(uWHull, huv, material.roughness * uWHull4.z);
-                float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * (1.0 - material.roughness) * (1.0 - material.roughness) * uWHull4.x;
+                // ONE STRENGTH (Astra 26 Dec, on PLANE EVERY FRAME: the hull's weight was the prototype's - x (1 - roughness)^2, half at 0.3 - while the mirror's copy of
+                // the aeroplane has none, so its reflection stepped where the aeroplane left or joined the mirror: the 30 m line, dry to wet, the eye turning off it).
+                // The hull is weighted as the mirror weights its scene (the alpha ramp, one plane one body, the weight); the roughness blurs it by the lod, as the mirror
+                float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * uWHull4.x;
                 iblRadiance = mix(iblRadiance, hr.rgb / max(hr.a, 0.02), hk);
               }
             }

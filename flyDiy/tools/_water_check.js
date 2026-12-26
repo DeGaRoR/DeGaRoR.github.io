@@ -380,8 +380,9 @@ console.log('\n3. THE LAWS');
           && /const own = CRAFT && CRAFT\.has\(o\); if \(own && MIR\.craftHull && HULL\.on && HULL\.w >= 0\.999\) return out\(o, 4\);/.test(mc9)
           && mc9.indexOf('MIR.craftHull && HULL.on') < mc9.indexOf('if (!o.frustumCulled && !own) return;')
           && /if \(\/\[\?&\]mirhullcraft=0\(\?:&\|\$\)\/\.test\(S\)\) MIR\.craftHull = false;/.test(w)
-          && /if \(!MIR\.craftHull\) \{ HULL\.res = 0\.5; HULL\.maxPx = 1024; \}/.test(w),
-          'plane every frame: the aeroplane out of the parted mirror while the hull capture is on (full weight), the hull at res 1 / 2048 px; ?mirhullcraft=0 = before'); }
+          && /if \(!MIR\.craftHull\) \{ HULL\.res = 0\.5; HULL\.maxPx = 1024; \}/.test(w)
+          && w.indexOf('float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * uWHull4.x;') >= 0,   // (ONE STRENGTH: the hull weighted as the mirror weights its scene - no (1 - roughness)^2 step)
+          'plane every frame: the aeroplane out of the parted mirror while the hull capture is on (full weight), the hull at res 1 / 2048 px and the mirror\'s own weight (no roughness step); ?mirhullcraft=0 = before'); }
       // MIRROR PARTS OFF (A0 26 Dec, the user's rule: the mirror every frame at full resolution): no capture is shown twice while the water is in view and the
       // eye moves - the parts (split) are off by default and only ?mirsplit=1 turns them on; MIRROR EVERY N keeps 1; the ring's nth 1. (MIRROR PACE, the real
       // page's default, keeps a capture only while the eye has not moved past paceK of its height - a still eye's picture, unchanged)
