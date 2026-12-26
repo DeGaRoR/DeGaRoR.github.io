@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:48:51Z (UTC)
+- updated: 2026-12-26T18:48:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-rr-5 (alone)
-- last progress: 2026-12-26T18:48:51Z reds-rr-5 starts
+- running: reds-rr-5 (* A0 REDS (26 Dec ~18:5xZ, TOP PRIORITY: the full count of the reds release); ref 186e652de)
+- last progress: 2026-12-26T18:48:55Z reds-rr-5: started
 
 ## Queue (in order)
 RUNNING: deform-standb3-b (* A0 REDS, URGENT: a live regression; a5aa78e85, run_b.sh 6 points) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
