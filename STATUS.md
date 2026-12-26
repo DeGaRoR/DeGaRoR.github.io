@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-26T01:31:57Z
-RUNNING: idle (the Pilot reds helper's: waiting for its next job)
+2026-12-26T18:13:45Z
+RUNNING: planes-ws657-g2 (Planes) since 18:13Z
 QUEUE PLACES: 1 WORKER-4: IDLE, waiting for the Pilot reds helper's next job (A0 booking; no other job starts) / 2 helper 27: idle (w16ref-1 DONE 15bfd964f) / 3 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 4 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
