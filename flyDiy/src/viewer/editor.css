@@ -890,6 +890,10 @@ body.mode-ws.info-off #edInfoTab { display:flex; }
 #edFleet #edShelf .gIco { display:inline-block; width:16px; margin-right:8px; text-align:center;
   font-weight:400; letter-spacing:0; color:var(--ed-acc, #d9a441); }
 #edFleet #edShelf button:disabled .gIco { color:inherit; }
+/* WS-464: what the two files hold, under their word (in the word's own column) */
+#edFleet #edShelf button small { display:block; margin:4px 0 0 24px; font-size:.86em; font-weight:400;
+  letter-spacing:.02em; text-transform:none; opacity:.75; }
+#edFleet #edShelf button small, #edFleet #edShelf .gIco { pointer-events:none; }   /* (the press is the button's: garage.js closes the menu on it) */
 #edFleet #edShelf #gFiche { margin-top:5px; padding-top:12px;
   border-top:1px solid var(--ed-hair); border-radius:0; }
 

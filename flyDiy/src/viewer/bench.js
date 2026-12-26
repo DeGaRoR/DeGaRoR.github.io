@@ -1334,8 +1334,13 @@ function benchInit(api) {
     //   - M1, f2: its hash is this same body's under SOME past (GEN_SPEC_V, PHYSICS_V) -> re-stamped f3 silently,
     //     its day kept, and marked `older` like the row above (the Rufus' story file stamped on PHYSICS_V 4 loads held);
     //   - M2, no fingerprint, or an f2 of another body: withdrawn, honestly - one run of the bench check restores it;
-    //   - THE TEST FLIGHT is the airframe's (R6): an awarded flight stays awarded, re-stamped.
+    //   - THE TEST FLIGHT is the airframe's (R6): an awarded flight stays awarded, re-stamped;
+    //   - A ROW THAT CAME WITH A FILE (WS-464, C7: `claimed`, 66d_card.js cardClaimPlaque - the garage's import door marks
+    //     them, never this device's own saves) is withdrawn and has no fingerprint: nothing below can hold it, only a run here.
+    //     A save measured under a LATER version than this game says so (`newer`), never "older".
     const SV = (typeof GEN_SPEC_V !== 'undefined') ? GEN_SPEC_V : 0, PV = (typeof PHYSICS_V !== 'undefined') ? PHYSICS_V : 0;
+    // (another version's stamp, older or newer - told by comparing, not by being different)
+    const verOf = r => (r.sv > SV || r.pv > PV ? { newer: { sv: r.sv, pv: r.pv } } : { older: { sv: r.sv == null ? null : r.sv, pv: r.pv == null ? null : r.pv } });
     let L = null; try { L = liveSpec(); } catch (e) { L = null; }
     const M = L ? benchMajor(L.spec, L.D) : null;
     let F2 = null, F2now;
@@ -1350,7 +1355,7 @@ function benchInit(api) {
         if (r.fps === BENCH_FP_SCHEME && r.fp) {
           // (TIP-ROW: a stamp of this same wing with its tip row elsewhere from the root up is this aeroplane: re-stamped)
           if (r.fp === M.fp || tipSame(L, M, r.fp)) { const b = r.fp === M.fp ? r : Object.assign({}, r, { fp: M.fp, groups: M.groups, tipWas: r.fp });
-            results[id] = r.sv !== SV || r.pv !== PV ? Object.assign({}, b, { older: { sv: r.sv == null ? null : r.sv, pv: r.pv == null ? null : r.pv } }) : b; continue; }
+            results[id] = r.sv !== SV || r.pv !== PV ? Object.assign({}, b, { older: undefined, newer: undefined }, verOf(r)) : b; continue; }
           if (id === 'flight') continue;
           results[id] = Object.assign({}, r, { stale: true, was: r.verdict || '', why: changeLine(r.groups, M.groups) });
           continue;
@@ -2268,7 +2273,7 @@ function benchInit(api) {
       : anyRun()
       ? (passed() ? '<b class="cert">AIRWORTHY</b>'
                   : '<b class="bad">NOT PASSED</b>')
-      : anyStale() ? '<b class="stale">CHANGED</b>'
+      : anyStale() ? (Object.keys(results).every(id => results[id] && results[id].claimed) ? '<b class="stale">NOT CHECKED</b>' : '<b class="stale">CHANGED</b>')
       : '<b class="dim">UNTESTED</b>';
     const susp = anySuspended() ? (results.shake && results.shake.suspended) || null : null;
     const line1 = grounded ? 'grounded · ' + grounded.why + ': repair it'
@@ -2300,8 +2305,10 @@ function benchInit(api) {
       if (!can) line = 'not built yet';
       else if (!r) line = 'not run';
       else if (r.running) line = r.running;
+      else if (r.claimed) line = (r.was || '') + '<i>from the sender, not checked here — ' + (t.kind === 'flown' ? 'fly it here' : 'run the bench check') + '</i>';   // (WS-464, C7)
       else if (r.stale) line = '<s>' + (r.was || '') + '</s><i>outdated — ' + (r.why || 'the aeroplane changed') + ' — run the bench check</i>';   // (ON DEMAND ONLY: the press runs it)
       else if (r.suspended) line = (r.verdict || '') + '<i>suspended after the update of ' + r.suspended.when + '</i>';
+      else if (r.newer) line = (r.verdict || '') + '<i>measured under a newer version — run the bench check to confirm</i>';   // (WS-464)
       else if (r.older) line = (r.verdict || '') + '<i>measured under an older version — run the bench check to confirm</i>';   // (R3, on demand only)
       else line = (r.verdict || '') + (r.when ? '<i>' + (r.ok ? 'certified ' : '') + r.when + (r.recheck ? ' · re-checked ' + r.recheck.when : '') + '</i>' : '');
       // the advisor's line (G208): after the bench check, the tunnel's trim;

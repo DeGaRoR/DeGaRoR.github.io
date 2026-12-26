@@ -285,7 +285,10 @@ if (require.main === module && process.argv.includes('--child')) (async () => {
   await new Promise(res => setTimeout(res, 400));
   console.error = quiet; console.warn = qwarn;
   // (benchLive + benchD: the join's export and garage.js cageDefaults, what the page's bench fingerprints: GATE BENCH's shipped-certificate row)
-  const out = { spec, errors: W.CAGE_JOIN.errors(), notes: W.CAGE_JOIN.notes(), sceneErrors: r.errors, steps, benchLive: W.CAGE_JOIN.export(), benchD: Object.assign(W.CAGE2.cageDefaults(), (W.CAGE_PAGE && W.CAGE_PAGE.defaults) || {}) };
+  // (WS-464, GATE CARDTRIP: what the garage's import banner says of this file - 66d_card.js cardDrift on the file as handed in,
+  //  both cages read by the editor's own CAGE2 - and the types the cage's rows are declared with)
+  let moved = null; try { moved = C.cardDrift(raw, spec, { cage: W.CAGE2, unknown: C.cardUnknown(raw) }); } catch (e) { moved = 'ERR ' + e.message; }
+  const out = { spec, moved, errors: W.CAGE_JOIN.errors(), notes: W.CAGE_JOIN.notes(), sceneErrors: r.errors, steps, benchLive: W.CAGE_JOIN.export(), benchD: Object.assign(W.CAGE2.cageDefaults(), (W.CAGE_PAGE && W.CAGE_PAGE.defaults) || {}) };
   // (a diagnostic: FLYDIY_JOIN_PROBE=<file> runs that function body in the page context after the last build)
   // (PILOT-SNAP, GATE CREWSEATS 8: the probe builds again as the page's charRebuild does - the build and its sync, the scene handed back)
   if (process.env.FLYDIY_JOIN_PROBE) W.__rebuild = () => { buildAndJoin(); W.__scene = r.scene; return r.scene; };

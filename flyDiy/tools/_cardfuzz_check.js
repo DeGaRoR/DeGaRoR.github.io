@@ -209,6 +209,31 @@ function sabotaged(noCard) {
   const why = sabotaged(false);
   ok(!why, 'A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched' + (why ? ': ' + why : ''));
 }
+// 4. (WS-464, plan 8.9 + 8.10) THE CAGE'S ROWS HELD TO THE EDITOR'S OWN TYPES, AND A LIVERY'S CONTENT CAPPED: the garage hands the
+//    door its declared rows; a text, a list or a section where a number is declared falls back and is named, a row it does not
+//    declare is left as it is, and no committed plane file is touched. A livery (or the worn finish) of a megabyte is left out
+{
+  const bad = [], G = require('./_cage_gen.js'), D = G.cageDefaults(), nums = Object.keys(D).filter(k => typeof D[k] === 'number').slice(0, 60);
+  const sp = clone(CUB.spec); nums.forEach((k, i) => { sp.cage[k] = ['abc', [1], { x: 1 }][i % 3]; }); sp.cage.someLayerRow = 'kept'; sp.cage.waistY = null;
+  const R = C.cardRead(JSON.stringify(Object.assign(clone(CUB), { spec: sp })), { source: 'fuzz', cage: D });
+  const left = nums.filter(k => k !== 'waistY' && k in R.card.spec.cage), told = nums.filter(k => k !== 'waistY' && !R.report.adjusted.some(a => a.path === 'cage.' + k));
+  if (left.length || told.length) bad.push(left.length + ' poisoned rows kept, ' + told.length + ' not named (' + left.concat(told).slice(0, 3).join(', ') + ')');
+  if (R.card.spec.cage.someLayerRow !== 'kept' || R.card.spec.cage.waistY !== null) bad.push('a row it should leave alone was touched');
+  const DIR = path.join(__dirname, 'fixtures', 'card_corpus'), hit = [];
+  let big = 0, n = 0;
+  for (const e of JSON.parse(fs.readFileSync(path.join(DIR, 'manifest.json'), 'utf8')).files) {
+    const o = JSON.parse(fs.readFileSync(path.join(DIR, e.file), 'utf8')), r = C.cardRead(o, { source: 'fuzz', cage: D }); n++;
+    if (!r.ok || r.report.adjusted.length) hit.push(e.file + ' ' + (r.ok ? r.report.adjusted[0].path : r.report.refused));
+    for (const l of (o.liveries || []).concat([(o.spec || {}).paint, (o.spec || {}).finish])) big = Math.max(big, JSON.stringify(l || null).length);
+  }
+  if (hit.length) bad.push('a real file was touched: ' + hit.slice(0, 3).join(', '));
+  if (!(big > 500 && C.CARD_LIMITS.livery > 10 * big)) bad.push('the livery cap ' + C.CARD_LIMITS.livery + ' is not well above the biggest real one (' + big + ')');
+  const fat = { id: 'fat', name: 'Fat', paint: {}, finish: { decals: { t: Array(9).fill('x'.repeat(19000)) } } }, thin = { id: 'thin', name: 'Thin', paint: { base: 1 }, finish: null };
+  const L = C.cardRead(JSON.stringify(Object.assign(clone(CUB), { liveries: [fat, thin], livery: 'thin', spec: Object.assign(clone(CUB.spec), { finish: fat.finish }) })), { source: 'fuzz' });
+  if (!L.ok || L.card.liveries.length !== 1 || L.card.liveries[0].id !== 'thin' || L.card.spec.finish !== undefined || !L.report.adjusted.some(a => a.path === 'liveries') || !L.report.adjusted.some(a => a.path === 'finish')) bad.push('a livery past the cap: ' + JSON.stringify(L.report.adjusted).slice(0, 160));
+  ok(!bad.length, 'the cage\u2019s rows are held to the types the editor declares (' + nums.length + ' poisoned, ' + n + ' real files untouched), a livery to ' + (C.CARD_LIMITS.livery / 1024) + ' KB (the biggest real one ' + big + ' characters)' + (bad.length ? ': ' + bad.join('; ') : ''));
+  if (SELF) { const old = C.cardRead(JSON.stringify(Object.assign(clone(CUB), { spec: sp })), { source: 'fuzz' }); const inert = !nums.some(k => typeof old.card.spec.cage[k] === 'string'); console.log('  selftest the door without the editor\u2019s types: ' + (inert ? 'GREEN - inert' : 'red (ok)')); if (inert) fails++; }
+}
 console.log('  info   ' + ((Date.now() - t0) / 1000).toFixed(1) + ' s');
 if (SELF) {
   // (the old door lets 1e999 into the cage: the core's record writer then says "NOT saved - non-finite ..." on every one -

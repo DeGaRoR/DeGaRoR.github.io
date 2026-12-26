@@ -12742,7 +12742,7 @@
   // G3586 (the playtest 24 Oct: "Rufus needs a better default registration"): the starter's file carries the generator's
   // F-PGAR (60_gen_spec.js meta) - the story's Rufus wears its own fictional US mark, STORY_REG. meta is cosmetic to the
   // bench (bench.js BENCH_COSMETIC: paint, finish, meta), so the certificate's fingerprint does not move
-  const stEnvelope = (slot, file, role) => ({ what: 'flydiy-build', v: file.v != null ? file.v : (typeof GEN_SPEC_V === 'number' ? GEN_SPEC_V : null), name: slot,
+  const stEnvelope = (slot, file, role) => cardWrite({ v: file.v, name: slot,   // (66d_card.js, the one writer: the tag and the version are its)
     spec: role === 'starter' && file.spec && (!file.spec.meta || !file.spec.meta.reg || file.spec.meta.reg === 'F-PGAR')
       ? Object.assign({}, file.spec, { meta: Object.assign({}, file.spec.meta || {}, { reg: STORY_REG }) }) : file.spec,
     plaque: file.plaque || null, log: Object.assign({ built: null, tests: [], flights: [] }, file.log || {}, { story: true }) });

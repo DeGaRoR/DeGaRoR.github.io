@@ -19,7 +19,7 @@ const ROOT = path.join(__dirname, '..');
 const SELF = process.argv.includes('--selftest');
 const FILES = ['src/core/01_names.js', 'src/viewer/welcome.js', 'src/viewer/back_guard.js', 'src/viewer/garage.js', 'src/viewer/update_now.js',
   'src/viewer/diag.js', 'src/viewer/stickers.js', 'src/viewer/shell.html', 'src/viewer/body.html', 'manifest.webmanifest', 'index.html', 'dev.html',
-  'src/viewer/app.js', 'tools/build.js'];
+  'src/viewer/app.js', 'tools/build.js', 'src/core/66d_card.js'];
 const inputs = () => { const F = {}; for (const f of FILES) F[f] = fs.readFileSync(path.join(ROOT, f), 'utf8'); return F; };
 // the places a player reads the game's name, and the line each must read it on
 const SHOWN = [
@@ -67,7 +67,7 @@ function check(F) {
   const man = !M ? ['the manifest does not parse'] : [['name', name], ['short_name', name], ['id', './'], ['start_url', './'], ['scope', './']].filter(([k, v]) => M[k] !== v).map(([k, v]) => k + ' "' + M[k] + '" (want "' + v + '")');
   say(!man.length, 4, 'the installed app: name and short_name are the name; id, start_url and scope stay "./" (the install and its data stay)', man.join('; '));
   // 5
-  const keep = [['src/viewer/app.js', "'flydiy.player'", 'the player\'s save key'], ['src/viewer/app.js', "'flydiy.build.'", 'the build slots\' key'], ['src/viewer/app.js', "what: 'flydiy-build'", 'the build file\'s tag'],
+  const keep = [['src/viewer/app.js', "'flydiy.player'", 'the player\'s save key'], ['src/viewer/app.js', "'flydiy.build.'", 'the build slots\' key'], ['src/core/66d_card.js', "what: 'flydiy-build'", 'the build file\'s tag'],   // (WS-464, 25 Dec: written in one place, 66d_card.js cardWrite; app.js had its own copy)
     ['tools/build.js', "const CACHE = 'flydiy-media-v1';", 'the worker\'s media cache'], ['src/viewer/update_now.js', '/^flydiy/.test(k)', 'the clean download\'s cache test']].filter(([f, s]) => !F[f].includes(s)).map(([, , w]) => w);
   say(!keep.length, 5, 'the saves untouched: flydiy.player, flydiy.build.*, the flydiy-build tag, the flydiy-media-v1 cache, the /^flydiy/ cache test', 'gone: ' + keep.join(', '));
   return { hits, rows };
@@ -86,6 +86,7 @@ if (SELF) {
     ['the name emptied', () => check(sub('src/core/01_names.js', "game:     'Wingsmith',", "game:     '',"))],
     ['the built page\'s title stale', () => check(sub('index.html', '<title>Wingsmith</title>', '<title>Garage Flight Sim</title>'))],
     ['the manifest id changed', () => check(sub('manifest.webmanifest', '"id": "./"', '"id": "./wingsmith"'))],
+    ['the build file\'s tag renamed', () => check(sub('src/core/66d_card.js', "what: 'flydiy-build'", "what: 'wingsmith-build'"))],
     ['the player\'s save key renamed', () => check(sub('src/viewer/app.js', "'flydiy.player'", "'wingsmith.player'"))],
   ];
   for (const [what, fn] of CASES) { let r; try { r = fn(); } catch (e) { r = { hits: [] }; console.log('  (threw: ' + e.message + ')'); } const red = r.hits.length > 0; if (!red) bad++; console.log('  ' + (red ? 'caught ' : 'MISSED ') + what); }

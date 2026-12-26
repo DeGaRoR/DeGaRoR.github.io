@@ -92,6 +92,8 @@ const gbox = {
   // the two core globals garage.js reads out of the bundle it is inlined into
   GEN_SPEC_V, genNormaliseSpec, genSpecMerge,
 };
+// WS-464: the envelope's one writer (66d_card.js cardWrite ...), a global of the page like the three above
+for (const k of Object.keys(C)) if (/^(card|CARD_)/.test(k)) gbox[k] = C[k];
 gbox.window = { localStorage: store, CAGE2, CAGE_PAGE: CAGE_PAGE };
 vm.createContext(gbox);
 vm.runInContext(fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer',
