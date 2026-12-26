@@ -1,1 +1,1 @@
-RUNNING since 2026-12-26T18:46:34Z - w15preset-1 at [CLOUD] WORKER-9, own container, no helper; now the branch tree 0fb8f8a7157f81472278ddb58c632e9c9f3b7ba0
+STOPPED 2026-12-26T18:52:08Z by WORKER-9: A0 REDS put reds-rr-9 (the reds release count) BEFORE w15preset-1. The branch tree had run ~12 min of its gate line (partial log under stopped1/). w15preset-1 re-runs from the top right after reds-rr-9.
