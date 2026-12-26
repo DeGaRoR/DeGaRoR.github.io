@@ -62,6 +62,19 @@ for (const N of [2, 3]) {
     const streak = (s / D.NT / 255) / (PD.S.gain * D.cov[ir]); worst = Math.max(worst, Math.abs(streak - 1));
     ok(mx > mn + 2, '1 ' + N + '-blade: the ghost varies round the circle at ' + f * 100 + ' %', mn + '..' + mx); }
   ok(worst <= PD.S.streak + 0.03, '1 ' + N + '-blade: the ghost keeps the mean (only the concentric streak moves it)', worst.toFixed(3));
+  // B21 (the user, 26 Dec: "the prop of the cessna is not transparent enough when spinning ... it prevents seeing clearly the
+  // approach"): THE SEAT SEES THROUGH. The seat's fill (PD.inDials()): what the runway keeps of its contrast behind the disc is
+  // 1 - alpha round the circle (the disc's own light is held to litIn of the blades' colour on top of that) - at every station
+  // from 30 % of the reach out at least 0.8 (the old fill, 2.2 x the coverage up to 0.82, kept 0.5 at a wide root); no station
+  // denser than the world's fill; and the world's fill still a disc you see (its mean at 70 % at least the true coverage)
+  { const I = D.fill(PD.inDials()); let seen = 1, denser = 0;
+    for (let ir = row(0.3); ir < D.NR; ir++) { let si = 0, so = 0;
+      for (let it = 0; it < D.NT; it++) { si += I[(ir * D.NT + it) * 4 + 3]; so += D.rgba[(ir * D.NT + it) * 4 + 3]; }
+      seen = Math.min(seen, 1 - si / D.NT / 255); if (si > so) denser++; }
+    ok(seen >= 0.8, '1 ' + N + '-blade: from the seat the runway keeps at least 80 % of its contrast through the disc, 30 % of the reach out (B21)', seen.toFixed(3));
+    ok(!denser, '1 ' + N + '-blade: ...no station of the seat\'s fill denser than the world\'s', denser);
+    const ir7 = row(0.7); let s7 = 0; for (let it = 0; it < D.NT; it++) s7 += D.rgba[(ir7 * D.NT + it) * 4 + 3];
+    ok(s7 / D.NT / 255 >= 0.95 * D.cov[ir7], '1 ' + N + '-blade: ...and from outside still a disc (its mean at 70 % at least the true coverage)', (s7 / D.NT / 255).toFixed(4) + ' vs ' + D.cov[ir7].toFixed(4)); }
 }
 
 // ---- 2. the crossover ------------------------------------------------------------------------------------
@@ -92,6 +105,12 @@ for (const N of [2, 3]) {
     ctl.update(2400, 1.0, 1, 1.0);
     const dr = ((ctl.mesh.material.map.offset.x - off0) % 1 + 1) % 1;
     ok(Math.abs((1 - dr) - S.drift) < 1e-6, '2 ...and drifts `drift` turns a second the engine\'s way', (1 - dr).toFixed(4));
+    // B21: from the seat the seat's fill in the ONE texture, the disc's light held to litIn, the crossover's opacity untouched
+    { const tm = ctl.mesh.material, same = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+      PD.inside(true); ctl.update(2400, 1.0, 1, 0);
+      ok(ctl.view === 'in' && same(tm.map.image.data, ctl.D.fill(PD.inDials())) && tm.color.r <= S.litIn + 1e-6 && tm.opacity === 1, '2 from the seat (B21): the seat\'s fill, the disc\'s light held to litIn, the opacity the crossover\'s', [ctl.view, tm.color.r.toFixed(2), tm.opacity].join(' '));
+      PD.inside(false); ctl.update(2400, 1.0, 1, 0);
+      ok(ctl.view === 'out' && same(tm.map.image.data, ctl.D.rgba) && tm.color.r === 1, '2 ...and back outside: the world\'s fill and its full light', [ctl.view, tm.color.r.toFixed(2)].join(' ')); }
     ctl.update(0, 0, 1, 0);
     ok(!ctl.mesh.visible && b1.visible && b2.visible, '2 wound down: the blades come back', st().join(' '));
   }
@@ -99,6 +118,7 @@ for (const N of [2, 3]) {
   const mk = app.indexOf('PROP_DISC.make(THREE, pg, null, pt.axis)'), part0 = app.indexOf("if (pt.kind === 'prop') {");
   ok(mk > part0 && part0 > 0 && mk - part0 < 4000, '2 app.js makes a disc for every prop part (the cage build)', mk + ' / ' + part0);
   ok(/ud\.disc\.update\(ud\.spinRate \* 60 \/ \(2 \* Math\.PI\), ax2 \? ud\.spinAng : p\.rotation\.x, sense, frameDt\(\)\)/.test(app), '2 ...and updates it in the spin loop at the shaft\'s rpm');
+  ok(/PROP_DISC\.inside\(cam\.mode === 'cockpit'\)/.test(app), '2 ...and tells the discs, once a frame, when the eye is the pilot\'s seat (B21)');
   ok(/renderer\.compileAsync\(dc\.mesh, camera, scene\)/.test(app), '2 ...and links its program at the build, not on the first frame that shows it');
   // 2026-10-01 (the user: "the spinning prop does not render on top of the runway texture"): the disc is transparent and
   // writes no depth, like the pavement (renderOrder 1.99-3), so it must sort in the aeroplane's see-through band

@@ -5619,6 +5619,8 @@
           { lateral: 'z', along: 'x', up: 'y', aft: false });
       }
     }
+    // B21: the discs' view - from the pilot's seat a disc is the seat's fill, faint and dark (prop_disc.js)
+    if (typeof PROP_DISC !== 'undefined') PROP_DISC.inside(cam.mode === 'cockpit');
     if (running)                                 // a paused world holds its prop
       for (const p of model.props) {
         // G194: EACH PROP ITS OWN ENGINE. The rate follows that engine's lever
