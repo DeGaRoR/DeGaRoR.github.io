@@ -1,6 +1,6 @@
-PARTIAL (fix_3 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
+PARTIAL (m_1 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
 columns: fix(3d7f) | base(4ca2) | merged(b31a) | master(e195)   ('-' = not run there; FLOATKIT re-blessed after 4ca2: read it on merged/master; SKIS is not in this job's gate list)
-FLOATCG: FAIL [exit 1] | - | - | n/a (no GATE FLOATCG on master)
+FLOATCG: FAIL [exit 1] | - | FAIL [exit 1] | n/a (no GATE FLOATCG on master)
 DERIVED list:58: PASS | - | - | -
 DERIVED list:27: FAIL | - | - | -
 DERIVED list:25: PASS | - | - | -
@@ -30,6 +30,9 @@ FAIL rows fix_derived.txt:
 FAIL rows fix_floatcg.txt:
   FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)
 
+FAIL rows m_floatcg.txt:
+  FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)
+
 == meta:
 sha: 3d7f361376c8730057f841a4b487c1802890f7cf
 out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
@@ -38,3 +41,6 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 02:51:59 fix_1) floatcg exit 1 860 s
 03:23:21 fix_2) derived lists 1880 s
 03:53:43 fix_3) run_gates exit 1 1819 s
+03:53:46 MERGED tree /workspace/wt-weld-g1 HEAD b31a81529a2912c38b9af4c79606b3526bfcd04f
+03:53:50 MERGED build exit 0
+04:08:16 m_1) floatcg exit 1 866 s

@@ -1,0 +1,12 @@
+STILL - the PC-6 on Wiplines, six plain builds
+    1: 0.8692064481097028 (fixpoint g 0.1792) | 2: 0.8691689997963468 (fixpoint g 0.1795) | 3: 0.8691635250216607 (one-step (g 0.953 out of range)) | 4: 0.8691623266090689 (fixpoint g 0.1801) | 5: 0.8691623246892246 (settled) | 6: 0.8691623246861488 (settled)
+  FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)
+RELOAD - saved and opened again
+  ok    the save writes the station that stands (0.8691623246861488 against 0.8691623246861488)
+    1: 0.8691623246861488 (held) | 2: 0.8691623246861488 (held) | 3: 0.8691623246861488 (held)
+  ok    opened again it stands where it stood, three builds
+HELD - a saved floatplane with its own station
+    1: 0.9909368913883547 (held) | 2: 0.9909368913883547 (held) | 3: 0.9909368913883547 (held)
+  ok    the PA-18 on floats keeps its file's station 0.9909368913883547, three builds
+GATE FLOATCG: FAIL
+exit 1
