@@ -1,17 +1,18 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T20:55:02Z (UTC)
+- updated: 2026-12-26T21:26:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rr-6 L06 hold (ws546w-1) HERE
-- last progress: 20:55Z propdisc-1 queued (size note on its branch)
-- queue: reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): RUNNING HERE since 18:50Z; IMPSHARE = SKIPPED-BROWSER
-ws546w-1 (* World · airfields; 6e8065ce5, base e1957d192; 17 gates --jobs=1): in a hold between rr-6 L05 and L06; QUEUED line pushed
-(DONE since the last refresh: pavtile-1, tsprobe-1 (ls-remote e13b76e56f23), livery-ws615-2 (2 PASS). Queue after rr-6: empty.)
-livery-ws615-5 (* Livery; jobs c8461bbbd, cand c606ea945; 14 gates, ~25 min): in a hold between rr-6 L06 and L07 (ws615-4 DROPPED, covered by this); QUEUED line pushed
-engmix-5 (* Engines · heat; ef5ce6c6f; node, overnight): at the END of the queue (after rr-6), chained; QUEUED line pushed
-propdisc-1 (* Game; a055b902e2 then base e1957d192a; run_gates --all on both = ~535 gates x2, ~a day per side on one lane): after engmix-5; QUEUED with a size note on its branch - Game may send a narrower --only list to run first
+- running job: ws546w-1 HERE
+- last progress: 21:26Z release FROZEN: rr-6 dropped; next propdisc CRASHCAM (6af29e6ebf), then reds-rrf-6
+- queue: ws546w-1 (* World · airfields; 6e8065ce5): RUNNING HERE since 20:46Z (17 gates --jobs=1; ALTIPORT alone took ~35 min)
+propdisc-1 CARD step 1 (* Game / A0 via REDS; card = 6af29e6ebf, moved from a055b902e2 which never started): CRASHCAM alone with its selftest lines, next, chained
+reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): after propdisc's CRASHCAM, chained; GARAGETAPS = SKIPPED-BROWSER
+livery-ws615-5 (* Livery; cand c606ea945; ~25 min): in a hold between rrf-6 L02 and L03 (re-slotted: rr-6 was dropped)
+propdisc-1 rest of the battery (card 6af29e6ebf, then master e1957d192a; ~535 gates a side, ~a day a side on one lane): after rrf-6 - not "tonight" on one lane; see its branch
+engmix-5 (* Engines · heat; ef5ce6c6f; overnight): at the END, after rrf-6 and propdisc's battery
+(reds-rr-6: DROPPED 21:24Z (release frozen), L01-L05 pushed. livery-ws615-4: DROPPED (ws615-5 covers it). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
