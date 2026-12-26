@@ -4819,6 +4819,13 @@ const MODE_HELP =
   'marking must do and what a nearly flat fin cannot use. FROM THE SIDE and ' +
   'FROM ABOVE are orthographic projections through the whole craft, so one ' +
   'image runs unbroken across fuselage, cowl and fin, or across both wings.';
+// WS-615 (the user 25 Dec: "The wheel fairings should be able to receive the livery too"): a KIT layer may also go ON THE
+// PART - each wheel fairing in its own area (aeroskin's aeroPartBake), so the pattern fits the fairing and rides it. The
+// lettering and the stickers keep the three (their resolve still stops at 'plan').
+const MODE_NAMES_KIT = MODE_NAMES.concat(['on the part: the wheel fairings']);
+const MODE_HELP_KIT = MODE_HELP + ' ON THE PART paints the layer on each wheel fairing, in the fairing\'s own area: ' +
+  'station and height are metres aft of and above the fairing\'s middle, length and depth are metres, and it rides the ' +
+  'fairing as the gear moves. It lands on no fuselage, wing or tail.';
 let decApplyRanges = () => {};
 // what DEC means before anybody touches it. Frozen at module load, because
 // `spec.finish` carries DEVIATIONS and a deviation needs something to deviate
@@ -5177,6 +5184,7 @@ function decFitApply(A) {
   for (let i = 1; i <= A.AERO_KIT_LAYERS; i++) {
     const q = 'm' + i;
     if (!DEC[q + 'On'] || !DEC[q + 'Fit']) continue;
+    if ((+DEC[q + 'Mode'] || 0) === 3) continue;   // WS-615: on the part, its own frame - the craft's boxes do not fit it
     const on = DEC_ON[Math.max(0, Math.min(DEC_ON.length - 1, +DEC[q + 'Tgt'] || 0))];
     const mode = Math.max(0, Math.min(2, +DEC[q + 'Mode'] || 0));
     const b = [1e9, -1e9, 1e9, -1e9];
@@ -5380,6 +5388,10 @@ const TXT_LOOK = [];   // LIVERY-TEXT: the face rows' notes, told when a text ch
 // a lookup, not a formula.
 function decReframe(fromMode, toMode, keys) {
   if (fromMode === toMode) return;
+  // WS-615: ON THE PART reads the part's own frame (metres about its middle): going in centres the layer there; coming
+  // out there is no craft position to carry, so the numbers stay for the player to move
+  if (+toMode === 3) { DEC[keys.l] = 0; DEC[keys.c] = 0; if (SYNC[keys.l]) SYNC[keys.l](); if (SYNC[keys.c]) SYNC[keys.c](); return; }
+  if (+fromMode === 3) return;
   const S = (typeof window !== 'undefined') && window.CAGE_UI_SCENE;
   if (!S || typeof THREE === 'undefined') return;
   let mesh = null;
@@ -6175,12 +6187,12 @@ function buildDecPanel() {
       num('depth', q + 'H', 0.05, 4.0, 0.02,
           'metres the pattern is stretched over, top to bottom', 'up', det);
       num('turn', q + 'Rot', -0.6, 0.6, 0.01, 'radians', null, det);
-      pick('goes on', q + 'Tgt',
+      const tgtRow = pick('goes on', q + 'Tgt',
            ['the fuselage', 'the flying surfaces', 'both', 'the body & the tail',
             'the wings', 'the tail', 'the fin', 'the stabiliser'],
            'a kit layer lands on BOTH flanks by construction, like every ' +
            'decal in this panel', null, det);
-      pick('projected as', q + 'Mode', MODE_NAMES, MODE_HELP,
+      pick('projected as', q + 'Mode', MODE_NAMES_KIT, MODE_HELP_KIT,
            (was, now) => { decReframe(was, now, { l: q + 'L', c: q + 'C' }); showDir(); }, det);
       // TOP-DIR (24 Dec, the user): from the top, the pattern runs ACROSS the aeroplane (span-wise, every layer saved before)
       // or ALONG it (nose to tail, the left end forward as from the side). Shown only while the layer is projected from the top
@@ -6188,7 +6200,8 @@ function buildDecPanel() {
            'which way the pattern runs seen from above (and below): ACROSS, span-wise, wing tip to wing tip; ALONG, nose to ' +
            'tail, its left end forward as from the side. Length is then measured the way it runs',
            () => { decFitStale = true; }, det);
-      const showDir = () => { dirRow.style.display = (+DEC[q + 'Mode'] || 0) === 2 ? '' : 'none'; };
+      const showDir = () => { const md = +DEC[q + 'Mode'] || 0; dirRow.style.display = md === 2 ? '' : 'none';
+        if (tgtRow) tgtRow.style.display = md === 3 ? 'none' : ''; };   // WS-615: on the part, the part names its surfaces
       refresh.push(showDir); showDir();
       refresh.push(() => decFitGrey(q));
       redo();
