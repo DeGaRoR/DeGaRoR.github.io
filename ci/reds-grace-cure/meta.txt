@@ -1,0 +1,4 @@
+job reds-grace-cure (* A0 REDS); WORKER-4 own container, nproc 4, alone; start 2026-12-26T19:32:05Z
+ref 6d64ab09f70f1e900a9a64df087b49ea0979eceb HEAD 6d64ab09f70f1e900a9a64df087b49ea0979eceb (checkout -f)
+origin/master then e1957d192a46e09ff299bcc73bb32e49b884e126
+cmd: cd <worktree root> && SIDE=cure bash ci_tools/reds-grace/run.sh (its own outputs land in <root>/ci/reds-grace-cure/, copied here every 10 min and at the end)

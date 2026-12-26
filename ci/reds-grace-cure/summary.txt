@@ -1,1 +1,1 @@
-RUNNING reds-grace-cure (* A0 REDS, A0's order: TO THE FRONT) on WORKER-4 since 19:09Z, own container, no helper. It starts the moment planes-ws657-g2's runs end (already running when this came; its gates are on their last stretch), ahead of garage-picfresh-1 and reds-rr-1. Ref 6d64ab09f7 (claude/scratch-reds-grace) checked; cmd SIDE=cure bash ci_tools/reds-grace/run.sh from the repo root.
+RUNNING reds-grace-cure (* A0 REDS) on WORKER-4 since 19:32Z (started)
