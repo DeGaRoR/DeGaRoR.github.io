@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (10 of 14 lines done) - PASS 36 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
+RUNNING - IN PROGRESS (11 of 14 lines done) - PASS 37 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt): DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
 
@@ -48,7 +48,7 @@ SAILPLANE          PASS
 LODS               PASS
 TOWNKIT            PASS
 GARAGEIDS          PASS
-DMGUPLOAD          not run yet
+DMGUPLOAD          PASS
 PATCHWORKER        not run yet
 DMGWALL            not run yet
 CARDNAME           not run yet
