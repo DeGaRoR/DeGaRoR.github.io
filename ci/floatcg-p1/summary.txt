@@ -12,7 +12,7 @@ FLOATSCLASSIC-WATER: FAIL | FAIL | FAIL | FAIL
 FLOATKIT: FAIL | FAIL | PASS | PASS
 SEAPLANE: PASS | - | PASS | PASS
 JOINPARITY: 1 FAIL | 1 FAIL | PASS | PASS
-TAKEOFF: FAIL | - | FAIL | FAIL
+TAKEOFF: FAIL | FAIL | FAIL | FAIL
 SAVE: PASS | - | PASS | PASS
 INSTANT: PASS | - | PASS | PASS
 HULL: PASS | - | PASS | PASS
@@ -60,6 +60,9 @@ FAIL rows base_FLOATSCLASSIC-WATER.txt:
 FAIL rows base_JOINPARITY.txt:
   FAIL no tool flies a validated build raw: _hitbox_check.js
 
+FAIL rows base_TAKEOFF.txt:
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
 == meta:
 sha: 3d7f361376c8730057f841a4b487c1802890f7cf
 out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
@@ -84,3 +87,4 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 06:14:24 base FLOATSCLASSIC-WATER exit 1
 06:14:29 base FLOATKIT exit 1
 06:15:07 base JOINPARITY exit 1
+06:19:37 base TAKEOFF exit 1
