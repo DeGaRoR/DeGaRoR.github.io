@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T01:48:49Z (UTC)
+- updated: 2026-12-26T02:03:50Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY since 01:48Z: deform-comp-4 (from * A0 REDS, live 00457e2f31 alone, ~20 min) -> claude/ci-results-deform-comp-4. Then STOP (no new jobs) until 19:00, as REDS asked. The other messages that arrived at 01:4xZ were replays from 25 Dec evening (7m2, angledpins, deform-sp, wallride order), all already handled; nothing re-run.
+- state: ALIVE and STOPPED until 19:00 (as A0 REDS asked after deform-comp-4): no new runs before then unless A0 REDS says so. deform-comp-4 DONE 02:03Z. The messages that arrived at 01:4xZ for 7m2, angledpins, deform-sp and the wallride order were replays from 25 Dec evening, all handled already; nothing re-run.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,11 +58,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- deform-comp-4 (from * A0 REDS) ref 037742890f (HEAD checked), started 01:48Z.
+- nothing
 ## Queue (in order)
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- deform-comp-4 (from * A0 REDS) DONE 02:03Z -> claude/ci-results-deform-comp-4, first line 'DONE deform-comp'. Ref 037742890f (HEAD checked); live 00457e2f31 alone: build 0, probe rc 0, all 11 rows now have numbers (no ERR). UNDER: Electric trainer -21.7 %, LS4-alike -60.6 % (3.14 vs 7.95 g), mosquito -20.8 %, Garage Touring Prototype -1.7 %, superpetrel_V4_1.json -5.0 %.
 - deform-sizedgates2 (from * Deform) DONE 01:40Z -> claude/ci-results-deform-sizedgates2 (9fe5defe5), first line 'DONE 20'. F f47ab8bb0a vs M master 9bc7a13a5c, 442 core node gates each. F-only reds (20): STOL PROFILE DMGMEMBERS DMGCERT SKIS DMGINST DMGINTEGRITY DMGSKIN DMGFABRIC REALBAND DERIVED STRUTOPT OBSTACLE DUST MICRO POD CERTGATES SNAPSHOTS ENERGYBASE INSTANT (every FAIL row word for word). Plus UISMOKE-PHONEFLY: NO VERDICT on F (throws, both runs), PASS on M. 28 red on both; 3 red on M only. SIZING and SIZECORE are not in master's registry. F batch 25 re-run whole 00:46-01:33Z (ROCKMAP out, timing).
 - reds-fullt4-9 (from * A0 REDS) REDS FULL T4 9 DONE 00:45:14Z -> claude/ci-results-reds-fullt4-9. Ref 62f3d143a (physics-trial-4). PASS 55 / FAIL 7 / NO VERDICT 0 / SKIPPED 13 (void (4b), browser, timing). FAIL: MEDIA, WINGFLEX (2), WS109 (shard 2: 1), PROGRAMS (1), CITYCOOK, DMGCLUSTERS, TAILWHEEL (1). Line 05 was paused twice (deform-sp, deform-comp) and re-run whole each time.
 - deform-comp (from * A0 REDS, A0's priority) DONE 22:24:03Z -> claude/ci-results-deform-comp, first line 'DONE deform-comp'. Ref c21e6d448e (-3, HEAD checked). 4 trees, build 0 and probe rc 0 each. Tree 1 (live 00457e2f31): ERR C.genSizeMapSet is not a function on every row. The trees differ on Archaeopteryx-alike (bcb69fcd17: first break 3.66 g, UNDER -35.8 %; the others 6.08 g, holds) and a little on Electric trainer, LS4-alike and Risen. First try on 701d611c57 (PROBE_ROOT bug) kept under attempt1_701d611/.
