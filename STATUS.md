@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-26T18:47:00Z
+# WORKER-1 status, 2026-12-26T19:11:20Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-fullt4-8 since 18:45:03Z
+- reds-rr-4 since 19:08:45Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-rr-4  ref=186e652de6dbe748e4f416f056008338247e62f0
+- reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -899,6 +899,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:22Z A0 REDS: URGENT deform-standb3-a taken (claude/reds-full-jobs 1fe8d22f2 standb3/run_a.sh read; a5aa78e85; 6 points 00457e2f3 > 88fda5ec4, 7 cards each): reds-fullt4-8 pauses when its line 6 (ROUNDTRIP) ends (line 5 PHONETRIP done, exit 0), with a PAUSED line pushed on its branch; then standb3-a runs in its own tree, steps.txt pushed after every point; then fullt4-8 goes on from line 7.
 - 18:46Z A0 REDS: reds-fullt4-8: line 6 ROUNDTRIP PASS (exit 0); line 7 (WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSE...) running since 18:45Z; it PAUSES when line 7 ends (PAUSED line + where, pushed on its branch). Then TOP PRIORITY reds-rr-4 (65cf74371 rr/reds-rr-4.txt read; ref 186e652de; 46 gates + DERIVED 5 of 44 in 13 lines + retries; the list holds no BUILT,COMMITHYGIENE line, so none run); pushed after every line; ends REDS RR 4 DONE with the counts. Then fullt4-8 on.
 - 18:46Z A0 REDS: deform-standb3-a STOPPED 18:43Z on your word (pushed 78a7b9044, STOPPED.txt): only point 1 (live 00457e2f3) built; carbon_cub_ss + stol_cub_showcase gave ERR - re-run once by hand: settle.js:25 TypeError C.genSizeKey is not a function, the line that RECORDS the first yield, so they DO yield standing on 00457e2f3 (the probe's record needs genSizeKey, absent there). Points 2-6 not run.
+- 19:11Z A0 REDS: reds-fullt4-8 PAUSED after its line 7 (19:08Z, pushed; goes on from line 8). Line 7: PASS WEARPRICE, HYDROTRIM, DMGNOSEOVER, COVERGROW, PREMISES, PILLAR, STICKERFIT; FAIL DMGFABRIC, REALBAND, ROUGHWHEEL (2), PHYSPAGES (2); DRIVE-TRIP printed no GATE line (retried alone at the list's end). reds-rr-4 RUNNING since 19:08:45Z: HEAD = 186e652de in meta.txt, build exit 0, run_gates_long made, now the DERIVED 5 planes; pushed after every line.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
