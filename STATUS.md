@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 20:19Z
+# WORKER-2 status, 2026-12-26 21:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
-- **reds-rr-7**, started 20:11Z: reds-rr-7: line 5/14 done 20:16:50; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 14; not run yet: SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMG
+- **reds-rr-7**, started 21:01Z: PAUSED for picfix-skin-1 (A0 REDS): lines 1-6 done; resumes at line 7 right after it; so far: 5 PASS / 4 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 14; not run yet: TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIO
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1159,6 +1159,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:50 DONE parkbrake-1: COCKPITCTL, PANEL, INPUT, COMMITHYGIENE all PASS on both branch 6b93b5d81 and base d99873f0c. NEW reds-rr-7 (A0 REDS, TOP PRIORITY: the reds release's full count, rr/reds-rr-7.txt from 65cf74371, read; ref 186e652de) STARTED 18:50 in its own worktree /workspace/wtrr. Trial-4's paused tree in /workspace/wt is left as it is
 - 19:36 reds-rr-7: lines 1-3 pushed (the build, the long copy, DERIVED list:12/26/56/107/129 all PASS); task 2 started at line 4
 - 20:19 reds-rr-7: line 4 DMGCLUSTERS FAIL, TAILWHEEL FAIL (1), PROPCLEAR and DMGWIND PASS; line 5 done. NEW picfix-skin-1 (A0 REDS, a ready for tonight: world/picfix-skin a48c9fd04 14 gates, and base e1957d192 the same minus SMALLSKIN). It came after rr-7 had started, so rr-7 pauses at its next line boundary (after line 6), picfix-skin-1 runs, then rr-7 resumes
+- 21:01 DONE picfix-skin-1: branch a48c9fd04, 14 gates: 13 PASS, NODUMMY FAIL. Base e1957d192, 13 gates: 12 PASS, NODUMMY FAIL with the same row ('no reference to the retired figure outside the load migration [tools/engconfig_fixtures.js:32 DUMMY]'). So the branch adds no red. reds-rr-7 RESUMED 21:01 at line 7
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1167,6 +1168,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| picfix-skin-1 | 21:01 | end | DONE picfix-skin-1: branch SMALLSKIN: PASS WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS / base WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS; branch: HEAD a48c9fd04012298872eba19f08ae6f17a2a4d894; branch: build exit 0; base: HEAD e1957d192a46e09ff299bcc73bb32e49b884e126; base: build exit 0; -- branch: every  |
 | parkbrake-1 | 18:50 | end | DONE parkbrake-1: branch INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS / base INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS; branch: HEAD 6b93b5d8160689998dc4a82796d8c27d2baf229f; branch: build exit 0; base: HEAD d99873f0c9d704122ad291e5aefc232ecc959616; base: build exit 0; -- branch: every GATE line and every FAIL row, word for word; GATE INPUT: PASS; GATE COCKPITCTL: PASS; GATE COMMITHYGIENE: PASS; GATE PANEL: PASS; -- base: every GATE line and every FAIL row, word for word; GATE INPUT: PASS; GATE COCKPITCTL: PASS; GATE COMMITHYGIENE: PASS |
 | destto-recut3 | 18:42 | end | WORKER-2 reading: shard 0/3 FAIL (1 failure, 744 s), shard 1/3 PASS (1362 s), shard 2/3 PASS (508 s); run_gates: DESTTO FAIL 1362.2 s [3 shards]. The one FAIL row is shard 0's "air:metal: no heading step" row, quoted below.; HEAD e8771cc696826229d5089d89be0e44eac6e79b61 (claude/pilotreds-1-recut-3 on origin now: e8771cc696826229d5089d89be0e44eac6e79b61); build exit 0; GATE DESTTO: FAIL; GATE DESTTO: PASS; GATE DESTTO: PASS; -- the "no heading step" rows:; 51:  FAIL air:metal: no heading step: the track turns no faster than that bank turns it - 137.21 x at t=733 (1155.0 deg/s at 34 m/s); DONE d |
 | cherokee-cowl-1 | 21:37 | end | HEAD 2b64f0eabb1b78eaf197609faf569b6119467966 (claude/cherokee-cowl-onb3-wip on origin now: 2b64f0eabb1b78eaf197609faf569b6119467966); build exit 0; GATE CARDS: FAIL; GATE COMMITHYGIENE: PASS; GATE COWL: PASS; GATE COWLCLIP: FAIL (2); GATE DESIGNCHECK: FAIL; GATE ANGLEDLEG: PASS; GATE BUILT: PASS; FAIL   S1 no result card centred in src/viewer (top + left in the middle band, or a full-screen centring host) - 1:; (caches off: build.js has no cache switch; this was a fresh worktree with no earlier build, gate_wall or media state); DONE cherokee-cowl-1: GATE CARDS: FAIL GATE COMMITHYGIENE: PASS G |
