@@ -25120,7 +25120,11 @@
     if (typeof CLOUDS !== 'undefined' && CLOUDS.S && sim && sim.cgPos && !inGarage) {
       const cN = sim.cgPos(), spN = def && def.params && def.params.gen && def.params.gen.span > 0 ? def.params.gen.span : 12;
       CLOUDS.S.rpNearAuto = Math.hypot(camera.position.x - cN[0], camera.position.y - cN[1], camera.position.z - cN[2]) + 0.5 * Math.max(12, spN) + 10;
-    }
+      // CRAFT-RP (A0 26 Dec, the user's demo: cloud on the DC-3 on a fast camera move, its pale copy in fog): its pose (poseModel's, this frame), its
+      // centre and a sphere that holds it, so the clouds read it where IT was last frame (clouds.js RP_GLSL)
+      if (model && model.grp) { const cr = CLOUDS.S.craft || (CLOUDS.S.craft = { m: new Array(16), c: [0, 0, 0], r: 0 }); const me = model.grp.matrix.elements;
+        for (let i = 0; i < 16; i++) cr.m[i] = me[i]; cr.c[0] = cN[0]; cr.c[1] = cN[1]; cr.c[2] = cN[2]; cr.r = 0.5 * Math.max(12, spN) + 6; } else CLOUDS.S.craft = null;
+    } else if (typeof CLOUDS !== 'undefined' && CLOUDS.S) CLOUDS.S.craft = null;
     matOnceRelease();   // (MATONCE: a hold a throw left behind)
     if (!inGarage) matOnceHold(scene, true);   // MATONCE: the frame's ONE walk of the world, before the mirror's capture and the main pass
     if (window.WATER && WATER.mirrorRender && !inGarage && WF) {

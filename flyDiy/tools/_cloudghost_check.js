@@ -61,7 +61,9 @@ console.log('2. the measure (the box): retired 8 Dec (the stored GPU record; too
 //    A depth nearer than S.rpNear on the pixel's own spot is read plainly. THE MODEL below is rpDepth / rpUv / rpW1 in numbers (log depth),
 //    one chase frame at 144 km/h (30 fps, the eye moving half across its view), the aeroplane's thin parts (booms, wing, legs) 8-14 m away.
 console.log('3. WS-405: a near aeroplane in front of a cloud keeps its own depth');
-yes(/uniform float uRPNear;/.test(cj) && /if \(uRP\.x < 0\.5 \|\| \(!dzSky\(z0\) && dzW1\(z0\) - 1\.0 < uRPNear\)\) return z0;/.test(cj), 'rpDepth: a surface nearer than uRPNear on its own spot is read plainly (march and composite: one function)');
+// (CRAFT-RP, A0 26 Dec - the user's demo: the plain read kept the aeroplane where it was on the screen, wrong when the eye swings round it or it banks;
+//  it now stands only where the craft's own move is not known - a mirror, the garage, ?cldcraft=0 - and GATE CLOUDCRAFT holds the craft's read)
+yes(/uniform float uRPNear;/.test(cj) && /if \(uRP\.x < 0\.5 \|\| \(uRPP\.x < 0\.5 && !dzSky\(z0\) && dzW1\(z0\) - 1\.0 < uRPNear\)\) return z0;/.test(cj), 'rpDepth: a surface nearer than uRPNear on its own spot is read plainly where the craft\'s move is not known (march and composite: one function)');
 yes(/uni\.uRPNear = uRPNear;/.test(cj) && /uPrevD: uPrevD, uRPNear: uRPNear \}/.test(cj), 'the march and the three composites share uRPNear');
 const mRN = cj.match(/const RP_NEAR_DEF = (\d+);/), RN = mRN ? +mRN[1] : 0;
 yes(/S\.rpNear = -1; S\.rpNearAuto = 0;/.test(cj) && /const rpNearOf = \(\) => \(S\.rpNear < 0 \? \(S\.rpNearAuto > 0 \? S\.rpNearAuto : RP_NEAR_DEF\) : Math\.max\(0, \+S\.rpNear \|\| 0\)\);/.test(cj) && /uRPNear\.value = rpNearOf\(\);/.test(dr0()), 'the limit follows the aeroplane by default (S.rpNearAuto, set by the game each frame), read at every draw');

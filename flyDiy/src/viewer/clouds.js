@@ -421,6 +421,15 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   const RP_GLSL = `
     uniform vec4 uRP; uniform mat4 uPrevD;   // x: on; yzw: this eye less the depth frame's | that frame's view-projection, relative to its eye
     uniform float uRPNear;   // WS-405: nearer than this (view-axis metres) the depth stays where it was on the screen - it rides with the eye
+    // CRAFT-RP (A0 26 Dec, the user's demo to a pilot: cloud laid on the DC-3 on a fast camera move, a pale copy of the plane in fog): the
+    // aeroplane rides with the eye only in a steady chase or the cockpit. Swung round it (the free eye, a look about), or while it banks under a
+    // lagging chase, its last frame's pixels are not this frame's, so the plain read of WS-405 left its old pose in the march (the hole of the
+    // fog's ghost) and missed its new one (the cloud behind it, laid over it by FOG-UNDER). It is read with its OWN move: uPrevDP = last frame's
+    // view-projection after the craft's affine move (last pose x this pose^-1), uRPP.yzw the eye's offset in that frame; uPS / uPSp its
+    // sphere (centre less the eye, radius) this frame / last frame. uRPP.x 0 (no craft, a mirror, the garage): WS-405 as it was
+    uniform mat4 uPrevDP; uniform vec4 uRPP, uPS, uPSp;
+    float rpTof(float z, vec3 d, mat4 M, vec3 o) { float a = (M * vec4(d, 0.0)).w, b = (M * vec4(o, 1.0)).w; return a < 1e-3 ? -1.0 : (dzW1(z) - 1.0 - b) / a; }
+    vec2 rpUvM(mat4 M, vec3 p) { vec4 c = M * vec4(p, 1.0); if (c.w <= 1e-6) return vec2(-1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : vec2(-1.0); }
     vec2 rpUv(vec3 p, float w) { vec4 c = uPrevD * vec4(p, w); if (c.w <= 1e-6) return vec2(-1.0); vec2 u = c.xy / c.w * 0.5 + 0.5; return (u.x >= 0.0 && u.x <= 1.0 && u.y >= 0.0 && u.y <= 1.0) ? u : vec2(-1.0); }
     // FOG-DISC (the user, 19 Dec): the depth read there is along LAST frame's view axis, from LAST frame's eye. The point this ray met is eye + d t,
     // and its last-frame axis distance is a t + b (a, b: the old matrix's w row on d and on the eye's move) - so t is exact, and so is the distance
@@ -437,12 +446,33 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     // pixel's own spot is that aeroplane: the plain read, never the move
     float rpDepth(vec3 d, vec3 dv, vec2 uv) {
       float z0 = texture(uDepth, uv).r;
-      if (uRP.x < 0.5 || (!dzSky(z0) && dzW1(z0) - 1.0 < uRPNear)) return z0;
+      if (uRP.x < 0.5 || (uRPP.x < 0.5 && !dzSky(z0) && dzW1(z0) - 1.0 < uRPNear)) return z0;
       float zSky = uDZ.x > 0.5 ? 0.0 : 1.0;
+      if (uRPP.x > 0.5) {   // CRAFT-RP: a ray through the craft's sphere is read by the craft's move first: a short march: starts along the sphere, each read and read again at the depth it found, kept when every read stays on the craft inside its sphere (a ray beside it that lands on its old pixels leaves it: two surfaces of the craft that hid one another last frame make the reads swing between them - either is the craft, the farther is the one this ray meets behind the other); started from this pixel's own depth when the craft stood on it, else from the sphere's middle
+        float bc = dot(uPS.xyz, d), cc = dot(uPS.xyz, uPS.xyz) - uPS.w * uPS.w, hd = bc * bc - cc;
+        if (hd > 0.0 && bc + sqrt(hd) > 0.0) { float t0 = bc - sqrt(hd), t1 = bc + sqrt(hd), t = -1.0, tp = -1.0;
+          // the first start: this pixel's own depth last frame when the craft stood on it (near, for a small move); the second: the sphere's middle
+          float ts = dzSky(z0) ? -1.0 : (dzW1(z0) - 1.0) / max(1e-4, -dv.z);
+          // the starts: this pixel's own depth (k -1), then six along the sphere; a start is taken when its read is the craft near it, then read twice more
+          float tS = max(t0, 0.3), st = max((t1 - tS) / 6.0, 0.5);
+          for (int k = -1; k < 6; k++) { float tk = k < 0 ? ts : tS + (float(k) + 0.5) * st; if (tk < t0 - 0.5 || tk > t1 + 0.5) continue;
+            vec2 uc = rpUvM(uPrevDP, d * tk + uRPP.yzw); if (uc.x < 0.0) continue;
+            float zc = texture(uDepth, uc).r; if (dzSky(zc)) continue;
+            t = rpTof(zc, d, uPrevDP, uRPP.yzw); if (t < t0 - 0.5 || t > t1 + 0.5 || (k >= 0 && abs(t - tk) > st)) { t = -1.0; continue; }
+            for (int i = 0; i < 2; i++) { tp = t; uc = rpUvM(uPrevDP, d * t + uRPP.yzw); if (uc.x < 0.0) { t = -1.0; break; }
+              zc = texture(uDepth, uc).r; if (dzSky(zc)) { t = -1.0; break; }
+              t = rpTof(zc, d, uPrevDP, uRPP.yzw); if (t < t0 - 0.5 || t > t1 + 0.5) { t = -1.0; break; } }
+            if (t > 0.0) { t = max(t, tp); break; } }
+          if (t > 0.0) { t = max(t, tp); break; } }
+          if (t > 0.0) { float a = (uPrevD * vec4(d, 0.0)).w, b = (uPrevD * vec4(uRP.yzw, 1.0)).w; return wDz(max(1e-3, a * t + b)); } } }   // (in the world read's terms: rpW1 gives back t)
       vec2 u = rpUv(d, 0.0); if (u.x < 0.0) return zSky;
       float z = texture(uDepth, u).r;
       vec2 u2 = rpUv(d * (dzSky(z) ? 1e5 : (rpW1(z, d, dv) - 1.0) / max(1e-4, -dv.z)) + uRP.yzw, 1.0);
-      return u2.x < 0.0 ? z : texture(uDepth, u2).r;
+      float zw = u2.x < 0.0 ? z : texture(uDepth, u2).r;
+      // CRAFT-RP: the world's read landed where the craft stood last frame, and the craft is not on this ray now (above): nothing is known there -
+      // SKY, as the strip a turn brings in (G650 marches it whole; this frame's depth test keeps what is really there)
+      if (uRPP.x > 0.5 && !dzSky(zw)) { float tw = rpTof(zw, d, uPrevD, uRP.yzw); vec3 pw = d * tw + uRP.yzw - uPSp.xyz; if (tw > 0.0 && dot(pw, pw) < uPSp.w * uPSp.w) return zSky; }
+      return zw;
     }`;
   const marchFrag = () => `precision highp float; precision highp sampler3D; precision highp sampler2DArray;
     ${GLSL3_OUT}
@@ -842,12 +872,14 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     if (typeof ATMO !== 'undefined' && ATMO.apUniforms) { uni.uApAtlas = ATMO.apUniforms.uApAtlas; uni.uAtmoAP = ATMO.apUniforms.uAtmoAP; uni.uMist = ATMO.apUniforms.uMist; if (ATMO.apUniforms.uApK) uni.uApK = ATMO.apUniforms.uApK; }
     else { uni.uAtmoAP = { value: new Float32Array(4) }; uni.uApK = { value: new Float32Array([1, 0]) }; }
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD; uni.uRPNear = uRPNear;
+    uni.uPrevDP = uPrevDP; uni.uRPP = uRPP; uni.uPS = uPS; uni.uPSp = uPSp;   // CRAFT-RP
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
     // one site for the three composites (GATE ASSETS, MATS): the cloud layer itself, FOG-UNDER behind what stands before it, FOG-OVER on top
     const compOf = (owner, own) => new THREE.ShaderMaterial(Object.assign({ userData: { progOwner: owner }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD, uRPNear: uRPNear }, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending }, own));
     compMat = compOf('sky / clouds / composite', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG() });
     underMat = compOf('sky / clouds / composite under', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth });
     overMat = compOf('sky / clouds / composite over', { vertexShader: OVER_VERT, fragmentShader: COMP_FRAG('OVER'), depthTest: true });
+    for (const m of [compMat, underMat, overMat]) Object.assign(m.uniforms, { uPrevDP, uRPP, uPS, uPSp });   // CRAFT-RP (RP_GLSL is in the composite too)
     compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
     underMesh = new THREE.Mesh(compMesh.geometry, underMat); underMesh.frustumCulled = false; underMesh.renderOrder = 1e6 + 1; underMesh.name = 'cloudUnder'; compMesh.add(underMesh);   // FOG-UNDER
     overMesh = new THREE.Mesh(compMesh.geometry, overMat); overMesh.frustumCulled = false; overMesh.renderOrder = 1e6 + 2; overMesh.name = 'cloudOver'; compMesh.add(overMesh);   // FOG-OVER
@@ -878,6 +910,11 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // WS-149 (RP_GLSL): the main eye's last frame - its view-projection relative to its eye, the eye, the target it drew - for
   // the depth's read. rpN 0 (the first frame, a pause of the pass, a new target size): the plain read. ?cldrp=0: off, for an A/B
   const uRP = { value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null }, uPrevD = { value: (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null };
+  // CRAFT-RP: the craft's own move (RP_GLSL). S.craft = { m: its pose matrix (16, world), c: its centre [x, y, z], r: its sphere's radius }, written by the
+  // game every frame (app.js beside rpNearAuto); S.craftRP 0 (?cldcraft=0): WS-405's plain read, as it was
+  const V4 = () => ({ value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null });
+  const uRPP = V4(), uPS = V4(), uPSp = V4(), uPrevDP = { value: (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null };
+  let crPrev = null; const crPrevC = [0, 0, 0];
   // (S.depthRP: live, a rig's A/B in one page)
   // WS-405 (rpDepth): the plain read nearer than a limit - the aeroplane and the cockpit, which ride with the eye. S.rpNear -1 (the default):
   // the limit FOLLOWS THE AEROPLANE - S.rpNearAuto, which the game sets every frame to the eye's distance to it plus its half-span plus a
@@ -885,10 +922,29 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // the game has said. 0 or ?cldnear=0: every depth moved, as before (the A/B); ?cldnear=N: a fixed N metres
   const RP_NEAR_DEF = 80;
   S.rpNear = -1; S.rpNearAuto = 0; try { const v = new URLSearchParams(location.search).get('cldnear'); if (v !== null) S.rpNear = +v; } catch (e) {}
+  // CRAFT-RP: A = last pose x this pose^-1 (affine: the pose is sheared, poseModel): a point of the craft now, X, stood at A X. Last frame's
+  // read of the ray eye + t d is then at uPrevD (A3 (t d) + A e - e') = (uPrevD A3) (t d + A3^-1 (A e - e')): uPrevDP, uRPP.yzw. In double here
+  const _cA = (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null, _cB = _cA ? new THREE.Matrix4() : null, _cV = (typeof THREE !== 'undefined' && THREE.Vector3) ? new THREE.Vector3() : null;
+  function craftRP(rpOk, e) {
+    const C = S.craft; uRPP.value.x = 0;
+    if (rpOk && S.craftRP && C && C.m && crPrev && _cA) {
+      _cB.fromArray(C.m).invert(); _cA.fromArray(crPrev).multiply(_cB);                       // A
+      _cV.set(e.x, e.y, e.z).applyMatrix4(_cA); _cV.x -= rpEye[0]; _cV.y -= rpEye[1]; _cV.z -= rpEye[2];   // A e - e'   (rpEye: still last frame's here)
+      _cB.copy(_cA).setPosition(0, 0, 0);                                                    // A3
+      const q = _cV.clone().applyMatrix4(_cB.clone().invert());
+      if (isFinite(q.x) && isFinite(q.y) && isFinite(q.z)) {
+        uPrevDP.value.copy(uPrevD.value).multiply(_cB);
+        uRPP.value.set(1, q.x, q.y, q.z);
+        uPS.value.set(C.c[0] - e.x, C.c[1] - e.y, C.c[2] - e.z, C.r);
+        uPSp.value.set(crPrevC[0] - rpEye[0], crPrevC[1] - rpEye[1], crPrevC[2] - rpEye[2], C.r);
+      }
+    }
+    if (C && C.m) { crPrev = crPrev || new Array(16); for (let i = 0; i < 16; i++) crPrev[i] = C.m[i]; crPrevC[0] = C.c[0]; crPrevC[1] = C.c[1]; crPrevC[2] = C.c[2]; } else crPrev = null;
+  }
   const rpNearOf = () => (S.rpNear < 0 ? (S.rpNearAuto > 0 ? S.rpNearAuto : RP_NEAR_DEF) : Math.max(0, +S.rpNear || 0));
   const uRPNear = { value: rpNearOf() };
   let rpN = 0, rpW = 0, rpH = 0; const rpEye = [0, 0, 0];
-  S.depthRP = 1; try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
+  S.depthRP = 1; S.craftRP = 1; try { if (new URLSearchParams(location.search).get('cldcraft') === '0') S.craftRP = 0; } catch (e) {} try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
   // WS-304 (COMP_FRAG kSel): the composite's depth from the texel its colour leans on; ?cldsel=0 (or S.depthSel 0, live) the nearest texel's, as before; 1: no FOG-DISC, 2: no FOG-UNDER, 3: no FOG-OVER - the A/B
   S.depthSel = 4; try { if (new URLSearchParams(location.search).get('cldsel') === '0') S.depthSel = 0; } catch (e) {}
   // THE HISTORY: two half-res targets ping-ponged, the previous frame's matrix (relative to its eye: world coordinates in a float lose the sub-texel), eye, drift and unit.
@@ -1306,7 +1362,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // main: the player's view (the only one with a history: the water's mirror and the hangar's captures march for other eyes through this same function)
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
-    if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
+    if (!active() || !target || !target.depthTexture) { if (main) crPrev = null; if (main) rpN = 0; if (main) hN = 0; return; }
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
@@ -1335,6 +1391,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       const e = U.uCamPos.value, rpOk = !!S.depthRP && rpN > 0 && rpW === target.width && rpH === target.height;
       if (rpOk) uPrevD.value.copy(_rpM);
       uRP.value.set(rpOk ? 1 : 0, e.x - rpEye[0], e.y - rpEye[1], e.z - rpEye[2]); uRPNear.value = rpNearOf();
+      craftRP(rpOk, e);
       _rpM.copy(camera.matrixWorld); _rpM.setPosition(0, 0, 0); _rpM.invert(); _rpM.premultiply(camera.projectionMatrix);
       rpEye[0] = e.x; rpEye[1] = e.y; rpEye[2] = e.z; rpW = target.width; rpH = target.height; rpN++;
     } else uRP.value.x = 0;

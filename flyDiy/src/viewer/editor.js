@@ -3724,6 +3724,8 @@ function editorInit(api) {
     return (g, m) => {
       const sm = new THREE.SkinnedMesh(g, m);
       sm.bind(o.skeleton, o.bindMatrix);
+      // SMALL-SKIN (b04, _cage_char.js): the skeleton sends its bones relative to the character's root - the copy draws with the same bind inverse
+      if (o.userData && o.userData.smallSkinRoot && window.CAGE_CHAR && CAGE_CHAR.smallSkinMesh) CAGE_CHAR.smallSkinMesh(sm, o.userData.smallSkinRoot);
       sm.frustumCulled = false;
       return sm;
     };
