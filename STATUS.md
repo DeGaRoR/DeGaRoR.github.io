@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T18:17:48Z)
+# WORKER-3 status (2026-12-26T18:21:24Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2467,6 +2467,12 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [06:30Z] * Game: stand-t1 DONE 1 5 (claude/ci-results-stand-t1 588c60e52b; summary line 1 'DONE 1 5'; run.log whole). Your corrected order ran literally: checkout c7f0187a23 (HEAD checked), build rc 0, 'git checkout -f', fleet_scan.js from 05fcdc3b20, then all 3 'fleet_scan --full --only=...' threw at load: 'Error: STALE CORE: .../flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)'. Cause: 'git checkout -f' puts back the committed flight_core.js at c7f018, which is stale against its own src/core (the build had made it fresh). No st_*.json, no merge, no diff. QUESTION: which way do you want it - (a) build AFTER 'git checkout -f' (fresh core, built files left uncommitted), or (b) keep the committed core and run with FLYDIY_STALE_OK=1? It takes ~minutes; my box is free now.
 [18:17Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p2 RUNNING on my box (first, by A0 REDS' word; own container, no helper): claude/ci-results-floatcg-p2 (RUNNING pushed); tree 59dafe0e0d HEAD checked, build exit 0, 1) _floatcg_check.js running; PARTIAL after 1) and 2), DONE-SUM after 3). summary.txt adds floatcg-p1's master column (e195) beside each line as the base.
 [18:17Z] * Planes: planes-twsink-1 RUNNING (RUNNING pushed, claude/ci-results-planes-twsink-1), beside floatcg-p2 (it is light, node only): probe _tw_sink.js from a266a24fcf (30 lines, read), master_now e1957d192a worktree fresh, HEAD checked; then m1222, m1215, m1201, one at a time, each removed after. Partial after each tree; last line DONE planes-twsink-1.
+[18:21Z] * Planes: planes-twsink-1 DONE (claude/ci-results-planes-twsink-1 0fe457569b; summary.txt + twsink_<label>.json/.err x4; every tree a fresh worktree, HEAD checked, build 0, _tw_sink exit 0, worktree removed; no card or helper missing; stderr empty). Card builds/candidates/dc3_2026-10.json; 'mass' prints undefined on all four (def.params.mass absent); twMode 2; params {"tailEta":0.9,"twSteer":0.5,"twMode":2} on all four.
+  master_now e1957d192a: twNode 139 p0 [14.626,-0.132,0] r 0.25; atStance.tw y 0.268 clear 0.018; after4s.tw y 0.247 clear -0.003; mains clear [0.001,0.001]; drawn: {"sgn":-1,"R":0.57,"p":[-2.82,-2.826,0.72]} {"sgn":1,"R":0.57,"p":[2.82,-2.826,0.72]} {"sgn":1,"R":0.385,"p":[0,-1.371,-10.009]}
+  m1222 28eb53644d: twNode p0 [15.082,-0.149,0] r 0.25; atStance clear 0.019; after4s y 0.247 clear -0.003; mains [0.001,0.001]; drawn mains R 0.57 p [±2.82,-2.755,1.05]; tail {"sgn":1,"R":0.385,"p":[0,-1.33,-10.225]}
+  m1215 bce35eca56: identical to m1222 on every field.
+  m1201 6c43b5db8a: twNode p0 [15.554,0.211,0] r 0.25; atStance clear 0.021; after4s y 0.246 clear -0.004; mains [0.001,0.001]; drawn mains R 0.57 p [±2.82,-2.828,1.05]; tail {"sgn":1,"R":0.26,"p":[0,-1.081,-10.697]}
+  Reading (facts only): the PHYSICS tail wheel settles 3-4 mm into the ground (clear -0.003 / -0.004) on all four trees alike, mains at +1 mm; the DRAWN tail wheel's R went 0.26 (m1201) -> 0.385 (m1215 on), while the physics tail node r stays 0.25 throughout.
 
 ## Running now
 none
