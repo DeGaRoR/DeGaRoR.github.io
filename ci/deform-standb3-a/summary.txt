@@ -1,1 +1,13 @@
-RUNNING deform-standb3-a (started 18:41:31): a5aa78e85, git show origin/claude/reds-full-jobs:standb3/run_a.sh (1fe8d22f2; read first: 6 points 00457e2f3 a3f58d5c2 39a4800d4 59eff5d4a c8461963d 88fda5ec4, each checkout -f + build + the settle probe on 7 cards; it checks out IN ITS OWN TREE, so it runs in a separate tree /workspace/wt-job-deform-standb3-a-run made at a5aa78e85, HEAD checked); steps.txt pushed after every point
+STOPPED 2026-12-26T18:43:42Z on A0 REDS' word ("the question is answered: old live yields identically"); not restarted.
+Done: point 1 of 6 only, 00457e2f31 (live), build rc 0; carbon_cub_ss and stol_cub_showcase gave ERR, then stopped during the 3rd card.
+The ERR, re-run once by hand on carbon_cub_ss in the same built tree (00457e2f31): settle.js:25 TypeError: C.genSizeKey is not a function -
+the line that records the FIRST yield, so the probe crashed WHILE RECORDING A YIELD: the card does yield standing on 00457e2f31 too (the
+probe's record line needs genSizeKey, which that old tree lacks). Points 2-6 (a3f58d5c2 39a4800d4 59eff5d4a c8461963d 88fda5ec4) not run.
+Files: ci/deform-standb3/ (steps.txt, build_00457e2f31.txt) as it stood.
+
+00457e2f31 HEAD 00457e2f31 brutus-2: merge REDS tool-only 84152966a (A0: GATE FRAMECOST allows stand/ + taxi/ cb.onBe
+  build rc 0
+  
+  builds/candidates/carbon_cub_ss.json ERR  Node.js v22.23.5 
+  
+  builds/candidates/stol_cub_showcase.json ERR  Node.js v22.23.5 

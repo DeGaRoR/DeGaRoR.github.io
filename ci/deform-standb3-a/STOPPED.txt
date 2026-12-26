@@ -1,0 +1,6 @@
+STOPPED 2026-12-26T18:43:42Z on A0 REDS' word ("the question is answered: old live yields identically"); not restarted.
+Done: point 1 of 6 only, 00457e2f31 (live), build rc 0; carbon_cub_ss and stol_cub_showcase gave ERR, then stopped during the 3rd card.
+The ERR, re-run once by hand on carbon_cub_ss in the same built tree (00457e2f31): settle.js:25 TypeError: C.genSizeKey is not a function -
+the line that records the FIRST yield, so the probe crashed WHILE RECORDING A YIELD: the card does yield standing on 00457e2f31 too (the
+probe's record line needs genSizeKey, which that old tree lacks). Points 2-6 (a3f58d5c2 39a4800d4 59eff5d4a c8461963d 88fda5ec4) not run.
+Files: ci/deform-standb3/ (steps.txt, build_00457e2f31.txt) as it stood.
