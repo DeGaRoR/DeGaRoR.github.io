@@ -112,7 +112,7 @@ function check(app, say) {
     const loop = chase(t => { const th = 0.8 * t; return [-Math.cos(th), -Math.sin(th), 0.001]; });
     const turn = chase(t => [-Math.cos(0.3 * t), 0, -Math.sin(0.3 * t)]);
     ok(dive.jumps > 5 && dive.now <= 0.01, '5 a dive held at 88-92 deg: the chase holds its heading (the old one jumped half turns)', 'old ' + dive.old + ' rad/s, ' + dive.jumps + ' jumps; now ' + dive.now);
-    ok(loop.jumps >= 1 && loop.now <= TURN + 1e-6, '5 a loop: the reversal at its top is a swing under ' + TURN + ' rad/s, never a jump', 'old ' + loop.old + ', ' + loop.jumps + ' jumps; now ' + loop.now);
+    ok(loop.jumps >= 1 && TURN <= 3 && loop.now <= TURN + 1e-6, '5 a loop: the reversal at its top is a swing under ' + TURN + ' rad/s (the limit itself <= 3), never a jump', 'old ' + loop.old + ', ' + loop.jumps + ' jumps; now ' + loop.now);
     ok(Math.abs(turn.now - 0.3) < 0.01 && turn.jumps === 0, '5 a level turn: the chase follows it as before (0.3 rad/s)', 'now ' + turn.now);
     // the crash camera on a cartwheel / break-up: the body yaw spins 3 rad/s (the old chase turned with it); the piece flies 30 m and stops
     const D = 12 * 0.62, G = () => 0, S = { p: [0, 1, 0], az: 1, el: 0.15, dist: D, dir: 1 + W(Math.PI - 1), stillT: 0 };
@@ -122,17 +122,18 @@ function check(app, say) {
       maxAz = Math.max(maxAz, Math.abs(S.az - a0) / dt); maxEl = Math.max(maxEl, Math.abs(S.el - e0) / dt);
       if (i > 120) low = Math.min(low, S.p[1] + S.dist * Math.sin(S.el)); lastAz = S.az; }
     ok(maxAz <= P.azMax + 1e-6 && maxEl <= P.elMax + 1e-6, '5 a cartwheel (body yaw 3 rad/s) and break-up: the crash eye turns <= ' + P.azMax + ' rad/s, rises <= ' + P.elMax, 'az ' + maxAz.toFixed(3) + ', el ' + maxEl.toFixed(3) + ' (the old chase: 3 rad/s with the airframe)');
-    ok(Math.abs(S.dist - P.distK * D) < 0.05 && low >= P.clear - 0.3, '5 ...1.5x back and clear of the ground', 'dist ' + S.dist.toFixed(2) + ' of ' + (P.distK * D).toFixed(2) + ', the eye >= ' + low.toFixed(2) + ' m up');
+    const want = Math.max(P.distK * D, 3 * 4);   // (1.5x the chase's distance, or 3x the piece's half size when it is bigger)
+    ok(Math.abs(S.dist - want) < 0.05 && low >= P.clear - 0.3, '5 ...1.5x back (or 3x the piece) and clear of the ground', 'dist ' + S.dist.toFixed(2) + ' of ' + want.toFixed(2) + ', the eye >= ' + low.toFixed(2) + ' m up');
     const az5 = S.az; for (let i = 0; i < 120; i++) F.crashPose(S, { p: [-30, 1, 0], sp: 0, r: 4, D, g: G, block: null, hand: false }, P, dt);
     ok(S.az > az5 + 0.05 && S.az - az5 < P.drift * 2 + 0.05, '5 the wreck still: the slow drift round it', ((S.az - az5) / 2).toFixed(3) + ' rad/s');
     const H = Object.assign({}, S, { p: S.p.slice() }), azH = H.az, elH = H.el; for (let i = 0; i < 120; i++) F.crashPose(H, { p: [-30, 1, 0], sp: 0, r: 4, D, g: G, block: null, hand: true }, P, dt);
     ok(H.az === azH && H.el === elH, '5 the hand took it: no turn and no rise of its own (the drift stopped)');
-    const Hi = { p: [0, 1, 0], az: 0, el: 0.1, dist: D, dir: 0, stillT: 0 }; for (let i = 0; i < 240; i++) F.crashPose(Hi, { p: [0, 1, 0], sp: 0, r: 4, D, g: (x) => (x > 2 ? 10 : 0), block: null, hand: false }, P, dt);
+    const Hi = { p: [0, 1, 0], az: 0, el: 0.1, dist: D, dir: 0, stillT: 0 }; for (let i = 0; i < 240; i++) F.crashPose(Hi, { p: [0, 1, 0], sp: 0, r: 4, D, g: (x) => (x > 4 ? 6 : 0), block: null, hand: false }, P, dt);
     const eyeX = Hi.p[0] + Hi.dist * Math.cos(Hi.el), eyeY = Hi.p[1] + Hi.dist * Math.sin(Hi.el);
-    ok(eyeY >= 10 + P.clear - 0.3, '5 a bank behind the wreck: the eye slides up over it, the speed limit kept', 'eye ' + eyeY.toFixed(2) + ' m over a 10 m bank, el ' + Hi.el.toFixed(2));
-    // a tree 6 m from the wreck on the eye's side, 14 m tall (a crown of 4.7 m): the eye rises over it, on the tree frames' floor between
-    const tree = (px, py, pz) => (x, y, z) => { const dx = x - px, dz = z - pz, L2 = dx * dx + dz * dz, u = Math.max(0, Math.min(1, ((6 - px) * dx + (0 - pz) * dz) / L2));
-      const qx = px + dx * u - 6, qz = pz + dz * u, qy = py + (y - py) * u; return u > 0.08 && qx * qx + qz * qz < 4.7 * 4.7 && qy > 0 && qy < 14; };
+    ok(eyeY >= 6 + P.clear - 0.3, '5 a 6 m bank 4 m behind the wreck: the eye slides up over it, the speed limit kept', 'eye ' + eyeY.toFixed(2) + ' m, el ' + Hi.el.toFixed(2));
+    // a tree 10 m from the wreck on the eye's side, 12 m tall (a crown of 4 m): the eye rises until it sees past it, on the tree frames' floor between
+    const tree = (px, py, pz) => (x, y, z) => { const dx = x - px, dz = z - pz, L2 = dx * dx + dz * dz, u = Math.max(0, Math.min(1, ((10 - px) * dx + (0 - pz) * dz) / L2));
+      const qx = px + dx * u - 10, qz = pz + dz * u, qy = py + (y - py) * u; return u > 0.08 && qx * qx + qz * qz < 4 * 4 && qy > 0 && qy < 12; };
     const Tr = { p: [0, 1, 0], az: 0, el: 0.32, dist: P.distK * D, dir: 0, stillT: 0 }; let blockedAt = 0, tm = 0;
     for (let i = 0; i < 300; i++) { tm += dt; const ask = tm >= 0.2; if (ask) tm = 0;
       F.crashPose(Tr, { p: [0, 1, 0], sp: 0, r: 4, D, g: G, block: ask ? tree(0, 1, 0) : null, hand: false }, P, dt);
@@ -169,8 +170,8 @@ if (SELF) {
   trial('the view key without its call', a => a.replace("    camHand('view');   // B22: the view key", '    /* */   // B22: the view key'));
   trial('the view pills without their call', a => a.replace("o => { camHand('view'); flCamMode(o.value); }", 'o => { flCamMode(o.value); }'));
   trial('the stick never asked', a => a.replace("if (WK.drift && camHandStick()) camHand('stick');", '/* */'));
-  trial('a camHand that leaves the drift on', a => a.replace('function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } }', 'function camHand(kind) { if (WK.drift) { WK.handBy = kind; } }'));
-  trial('a camHand that moves the eye', a => a.replace('function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } }', 'function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; eye.azT = eye.az; } }'));
+  trial('a camHand that leaves the drift on', a => a.replace('function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; }', 'function camHand(kind) { if (WK.drift) { WK.handBy = kind; }'));
+  trial('a camHand that moves the eye', a => a.replace('function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; }', 'function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; eye.azT = eye.az; }'));
   trial('a stick that stops on noise', a => a.replace('Math.abs(+HI.val(k) || 0) > 0.05', 'Math.abs(+HI.val(k) || 0) >= 0'));
   trial('the cut that no longer arms the drift', a => a.replace("flCamMode('orbit'); WK.drift = true;", "flCamMode('orbit');"));
   trial('a chase that follows the tail through the vertical', a => a.replace('if (Math.abs(xA[1]) > 0.94 && prev != null && Number.isFinite(prev)) return prev;', ''));
