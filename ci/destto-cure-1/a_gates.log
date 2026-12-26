@@ -1,0 +1,76 @@
+[run_gates] 0/3 jobs done · running DESTTO/0 30 s, DESTTO/1 30 s
+[run_gates] 0/3 jobs done · running DESTTO/0 60 s, DESTTO/1 60 s
+[run_gates] 0/3 jobs done · running DESTTO/0 90 s, DESTTO/1 90 s
+[run_gates] 0/3 jobs done · running DESTTO/0 120 s, DESTTO/1 120 s
+[run_gates] 0/3 jobs done · running DESTTO/0 150 s, DESTTO/1 150 s
+[run_gates] 0/3 jobs done · running DESTTO/0 180 s, DESTTO/1 180 s
+[run_gates] 0/3 jobs done · running DESTTO/0 210 s, DESTTO/1 210 s
+[run_gates] 0/3 jobs done · running DESTTO/0 240 s, DESTTO/1 240 s
+[run_gates] 0/3 jobs done · running DESTTO/0 270 s, DESTTO/1 270 s
+[run_gates] 0/3 jobs done · running DESTTO/0 300 s, DESTTO/1 300 s
+[run_gates] 0/3 jobs done · running DESTTO/0 330 s, DESTTO/1 330 s
+[run_gates] 0/3 jobs done · running DESTTO/0 360 s, DESTTO/1 360 s
+[run_gates] 0/3 jobs done · running DESTTO/0 390 s, DESTTO/1 390 s
+[run_gates] 0/3 jobs done · running DESTTO/0 420 s, DESTTO/1 420 s
+[run_gates] 0/3 jobs done · running DESTTO/0 450 s, DESTTO/1 450 s
+[run_gates] 0/3 jobs done · running DESTTO/0 480 s, DESTTO/1 480 s
+[run_gates] 0/3 jobs done · running DESTTO/0 510 s, DESTTO/1 510 s
+[run_gates] 0/3 jobs done · running DESTTO/0 541 s, DESTTO/1 541 s
+[run_gates] 0/3 jobs done · running DESTTO/0 571 s, DESTTO/1 571 s
+[run_gates] 0/3 jobs done · running DESTTO/0 601 s, DESTTO/1 601 s
+[run_gates] 0/3 jobs done · running DESTTO/0 631 s, DESTTO/1 631 s
+[run_gates] 0/3 jobs done · running DESTTO/0 661 s, DESTTO/1 661 s
+[run_gates] 1/3 jobs done · running DESTTO/1 691 s, DESTTO/2 1 s
+[run_gates] 1/3 jobs done · running DESTTO/1 721 s, DESTTO/2 31 s
+[run_gates] 1/3 jobs done · running DESTTO/1 751 s, DESTTO/2 61 s
+[run_gates] 1/3 jobs done · running DESTTO/1 781 s, DESTTO/2 91 s
+[run_gates] 1/3 jobs done · running DESTTO/1 811 s, DESTTO/2 121 s
+[run_gates] 1/3 jobs done · running DESTTO/1 841 s, DESTTO/2 151 s
+[run_gates] 1/3 jobs done · running DESTTO/1 871 s, DESTTO/2 181 s
+[run_gates] 1/3 jobs done · running DESTTO/1 901 s, DESTTO/2 211 s
+[run_gates] 1/3 jobs done · running DESTTO/1 931 s, DESTTO/2 241 s
+[run_gates] 1/3 jobs done · running DESTTO/1 961 s, DESTTO/2 271 s
+[run_gates] 1/3 jobs done · running DESTTO/1 991 s, DESTTO/2 301 s
+[run_gates] 1/3 jobs done · running DESTTO/1 1021 s, DESTTO/2 331 s
+[run_gates] 1/3 jobs done · running DESTTO/1 1051 s, DESTTO/2 361 s
+[run_gates] 1/3 jobs done · running DESTTO/1 1081 s, DESTTO/2 391 s
+[run_gates] 1/3 jobs done · running DESTTO/1 1111 s, DESTTO/2 421 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1141 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1171 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1201 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1231 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1261 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1291 s
+=== DESTTO ===
+--- shard 0/3 (689.9 s) ---
+ltd:cub: ok (347 s) [shard 0/3]
+  air:cub: ok (62 s) [shard 0/3]
+  air:metal: 1 failed (263 s) [shard 0/3]
+  FAIL air:metal: the re-planned arrival flies its legs: no leg given up on its timeout - 430.2 ENROUTE took 282 s — moving to DOWNWIND / 730.3 DOWNWIND took 300 s — moving to BASE
+DESTTO: 1 failure(s), 690 s [shard 0/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 1/3 (1302.9 s) ---
+ltd:metal: ok (907 s) [shard 1/3]
+  ltd:jodel: ok (319 s) [shard 1/3]
+  store:cub: ok (77 s) [shard 1/3]
+DESTTO: 0 failure(s), 1303 s [shard 1/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+--- shard 2/3 (448.9 s) ---
+ltd:floats: ok (242 s) [shard 2/3]
+  ltd:twinFloats: ok (207 s) [shard 2/3]
+DESTTO: 0 failure(s), 449 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+
+──────── summary ────────
+DESTTO    FAIL  1302.9 s  [3 shards]
+total           1302.9 s
+wall            1302.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
