@@ -1,14 +1,14 @@
-RUNNING reds-rrf-1 on WORKER-4: line 05 of 15 done; so far PASS 2 / FAIL 1 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 06 of 15 done; so far PASS 4 / FAIL 3 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
 BUILT                    GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js)   [line01.log]
 COMMITHYGIENE            GATE COMMITHYGIENE: PASS   [line01.log]
 WALKSKIP                 GATE WALKSKIP: PASS   [line05.log]
-ULTRALIGHT               (not run yet)
-SKISARDENT               (not run yet)
-FINALCLEAR               (not run yet)
-ALTIPORT                 (not run yet)
+ULTRALIGHT               GATE ULTRALIGHT: PASS   [line06.log]
+SKISARDENT               GATE SKISARDENT: FAIL (1)   [line06.log]
+FINALCLEAR               GATE FINALCLEAR: PASS   [line06.log]
+ALTIPORT                 GATE ALTIPORT: FAIL (2)  (4 shards: GATE ALTIPORT: PASS, GATE ALTIPORT: FAIL (2), GATE ALTIPORT: FAIL (2), GATE ALTIPORT: PASS)   [line06.log]
 MUDLADDER                (not run yet)
 CONTRACTS                (not run yet)
 PHONEBENCH               (not run yet)
@@ -79,3 +79,10 @@ DERIVED, 5 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red
 FAIL rows, word for word:
 BUILT (line01.log):
    (no FAIL row printed; see the log)
+SKISARDENT (line06.log):
+     FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 6073 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+ALTIPORT (line06.log):
+     FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+     FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
