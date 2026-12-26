@@ -13,3 +13,5 @@ line 05 exit 0 22:48:35Z
 line 06 start 22:48:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
 line 06 exit 1 22:59:25Z
 line 07 ALL SKIPPED (IMPSHARE) 22:59:28Z
+line 08 start 22:59:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT
+line 08 exit 0 23:02:07Z
