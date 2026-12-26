@@ -1,6 +1,6 @@
-2026-12-26T18:11:23Z
-RUNNING: liftground-1 since 18:1xZ 26 Dec (* Pilot; P 51ca99bda HOP-BRAKE vs B 51b0cbf4a9; ALTIPORT, SKIS, DMGTYRE, PILOTMATRIX) | SAVING MODE OVER (* A0 REDS). Deform's dmgint-2, dmge-3, scar2h-2, ccub-2 had all finished before it (7c5e93583, 33950c4c2, 06c71f465, dc6acd6b4). HELD by A0 REDS until released: reds-full4b-3 (physics counts held until * Deform cures the breaks at rest); WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | DONE: deform-ccub-2, deform-scar2h-2, deform-dmgint-2, deform-dmge-3, deform-m2b, reds-fullb3-8a, reds-dmgint-1, ws632-5, ws632-4 | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
-QUEUE PLACES: 1 liftground-1 (here) / 2 retro2x-1 (* World · airfields) / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
+2026-12-26T19:09:42Z
+RUNNING: liftground-1 since 18:1xZ 26 Dec (* Pilot; P 51ca99bda vs B 51b0cbf4a9; 4 gates): side P done, side B running, then reruns alone of any killed gate | next FIRST: deform-standdiag (* Deform via A0 REDS; f1c727ba73, probes live e1957d192a), then retro2x-1 | NOT to run here: deform-grace (A0 REDS: split over W4/W3) | HELD by A0 REDS until released: reds-full4b-3 (physics counts held until * Deform cures the breaks at rest); WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | DONE: deform-ccub-2 dc6acd6b4, deform-scar2h-2 06c71f465, deform-dmgint-2 7c5e93583, deform-dmge-3 33950c4c2, deform-m2b, reds-fullb3-8a, reds-dmgint-1, ws632-5, ws632-4 | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
+QUEUE PLACES: 1 liftground-1 (here) / 2 deform-standdiag / 3 retro2x-1 / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
