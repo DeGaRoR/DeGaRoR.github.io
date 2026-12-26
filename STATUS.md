@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-26T18:22:27Z
+# WORKER-1 status, 2026-12-26T18:47:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-fullt4-8 since 18:10:34Z
+- reds-fullt4-8 since 18:45:03Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-standb3-a  ref=a5aa78e8516011f1dc701e2dcf170208a7a0c0ab
+- reds-rr-4  ref=186e652de6dbe748e4f416f056008338247e62f0
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -897,6 +897,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:52Z Deform: deform-settle-2 DONE (claude/ci-results-deform-settle-2 49d428ff4; 3a750441a; run.sh exit 0, memory kills 0; 20:45-21:49Z; ci/deform-settle/ pushed in full). origin/master 00457e2f3: 0 of 40 cards yield (5 threw on load: list:12, 47, 54, 13, 22 - only a stack tail kept). 9e64b7af19: 6 of 40 yield, all at rest, armed 600/600: CERT only - dc3 (list:12, sized: 3311 yields, first TW-TPT gear alloy fitting), carbon_cub_ss (47: 48, TW-TPT gear), ruckus (54: 19, TW-S6BL gear), stol_cub_showcase (13: 201, TW-TPB gear), beaver_c-iyuk (129, sized: 1012, TW-TPT gear alloy); RAW and cert - twin_otter_v2 (128, sized: 474 yields, first CGE-ENGL fus tubeFabric). (The 5 that threw on master ran on 9e64b7af19.) SAVING MODE now: this worker is STOPPED; held: reds-fullt4-8 (from its line 5), pl-edit-b1, heatnet-3, heatcmp-1, tracecert2-t.
 - 18:11Z A0 REDS: SAVING MODE OVER taken: reds-fullt4-8 RESUMED 18:10Z from its cut line 5 (PHONETRIP; lines 1-4 already pushed; HEAD checked = the ref 62f3d143a + only my result commits; 9 gates SKIPPED-VOID (4b) as you listed). The backlog (pl-edit-b1, heatnet-3, heatcmp-1, tracecert2-t) stays held until you say.
 - 18:22Z A0 REDS: URGENT deform-standb3-a taken (claude/reds-full-jobs 1fe8d22f2 standb3/run_a.sh read; a5aa78e85; 6 points 00457e2f3 > 88fda5ec4, 7 cards each): reds-fullt4-8 pauses when its line 6 (ROUNDTRIP) ends (line 5 PHONETRIP done, exit 0), with a PAUSED line pushed on its branch; then standb3-a runs in its own tree, steps.txt pushed after every point; then fullt4-8 goes on from line 7.
+- 18:46Z A0 REDS: reds-fullt4-8: line 6 ROUNDTRIP PASS (exit 0); line 7 (WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSE...) running since 18:45Z; it PAUSES when line 7 ends (PAUSED line + where, pushed on its branch). Then TOP PRIORITY reds-rr-4 (65cf74371 rr/reds-rr-4.txt read; ref 186e652de; 46 gates + DERIVED 5 of 44 in 13 lines + retries; the list holds no BUILT,COMMITHYGIENE line, so none run); pushed after every line; ends REDS RR 4 DONE with the counts. Then fullt4-8 on.
+- 18:46Z A0 REDS: deform-standb3-a STOPPED 18:43Z on your word (pushed 78a7b9044, STOPPED.txt): only point 1 (live 00457e2f3) built; carbon_cub_ss + stol_cub_showcase gave ERR - re-run once by hand: settle.js:25 TypeError C.genSizeKey is not a function, the line that RECORDS the first yield, so they DO yield standing on 00457e2f3 (the probe's record needs genSizeKey, absent there). Points 2-6 not run.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
