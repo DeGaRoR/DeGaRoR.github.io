@@ -1,3 +1,5 @@
+REPLACED by destto-cure-2 (* A0 REDS for * Pilot, 20:39:18Z) - but this job had already run to its end at 20:29Z before the word came, so its result stands below, unchanged:
+
 DONE destto-cure-1
 == (a) P a5f100f806, as committed
   build rc 0
