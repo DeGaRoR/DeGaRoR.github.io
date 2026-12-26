@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T05:05:45Z)
+# WORKER-3 status (2026-12-26T06:04:40Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2461,6 +2461,7 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
   FLOATSCLASSIC-WATER: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (the known base red).
 Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d192a 2)-3); then the base runs (FLOATCG: not on base; list:27; TAKEOFF, JOINPARITY, FLOATKIT, FLOATSCLASSIC-WATER).
 [05:05Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 tree M (merged b31a81529a, HEAD checked) DONE, PARTIAL pushed. vs FIX: FLOATCG FAIL (the same six stations to the last digit: 'FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)'; RELOAD / HELD ok). DERIVED list:58 PASS, list:27 FAIL, 25/6/4 PASS (as on the fix). Gates (1614 s): FLOATKIT PASS (FAIL on the fix: its re-bless is on master) and JOINPARITY PASS (1 FAIL on the fix) - both fixed by the merge; TAKEOFF FAIL ('FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end', as on the fix); FLOATSCLASSIC-WATER FAIL (DC-3 on EDO, as on the fix); FLOATS, FLOATSCLASSIC, SEAPLANE, SAVE, INSTANT, HULL, COMMITHYGIENE PASS. Now tree E (master e1957d192a, build exit 0): DERIVED lists, then the gates; then the base runs.
+[06:04Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 tree E (master e1957d192a) DONE, PARTIAL pushed. Three columns so far (fix 3d7f | merged b31a | master e195): DERIVED list:58 PASS | PASS | FAIL (master: '(settled: NOT the same after 6 builds)', 'the stand objects 868/868 DIFFER 14', 'FAIL list:58 PC-6 on Wiplines': THE FIX TURNS IT GREEN); list:27 FAIL | FAIL | FAIL; list:25/6/4 PASS on all three. FLOATKIT FAIL | PASS | PASS; JOINPARITY 1 FAIL | PASS | PASS; TAKEOFF FAIL | FAIL | FAIL (the cub's East Point turn-around, identical row on all three: not the fix's); FLOATSCLASSIC-WATER FAIL | FAIL | FAIL (DC-3 on EDO); FLOATS, FLOATSCLASSIC, SEAPLANE, SAVE, INSTANT, HULL, COMMITHYGIENE PASS on all three. FLOATCG FAIL | FAIL | n/a. So on master the fix ADDS no red and REMOVES list:58; FLOATCG (new) is its only red. Now the base 4ca2120cbf runs (build 0): FLOATCG (not on base), list:27, FLOATSCLASSIC-WATER, FLOATKIT, JOINPARITY, TAKEOFF; DONE-SUM ~07:15Z. Then ws652-2, stand-t1.
 
 ## Running now
 none
