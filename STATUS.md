@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 19:36Z
+# WORKER-2 status, 2026-12-26 20:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,7 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
-- **reds-rr-7**, started 19:36Z: reds-rr-7: line 3/14 done 19:36:20; so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 14; not run yet: DMGCLUSTERS, PROPCLEAR, DMGWIND, TAILWHEEL, WALKSKIP, SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER
+- **reds-rr-7**, started 20:11Z: reds-rr-7: line 5/14 done 20:16:50; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 14; not run yet: SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMG
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1158,6 +1158,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:42 DONE destto-recut3 (e8771cc69, 3 shards): GATE DESTTO: FAIL in shard 0/3, PASS in shards 1/3 and 2/3. The one FAIL row: 'air:metal: no heading step: the track turns no faster than that bank turns it - 137.21 x at t=733 (1155.0 deg/s at 34 m/s)'. parkbrake-1 STARTED 18:42 (branch 6b93b5d81, then base d99873f0c)
 - 18:50 DONE parkbrake-1: COCKPITCTL, PANEL, INPUT, COMMITHYGIENE all PASS on both branch 6b93b5d81 and base d99873f0c. NEW reds-rr-7 (A0 REDS, TOP PRIORITY: the reds release's full count, rr/reds-rr-7.txt from 65cf74371, read; ref 186e652de) STARTED 18:50 in its own worktree /workspace/wtrr. Trial-4's paused tree in /workspace/wt is left as it is
 - 19:36 reds-rr-7: lines 1-3 pushed (the build, the long copy, DERIVED list:12/26/56/107/129 all PASS); task 2 started at line 4
+- 20:19 reds-rr-7: line 4 DMGCLUSTERS FAIL, TAILWHEEL FAIL (1), PROPCLEAR and DMGWIND PASS; line 5 done. NEW picfix-skin-1 (A0 REDS, a ready for tonight: world/picfix-skin a48c9fd04 14 gates, and base e1957d192 the same minus SMALLSKIN). It came after rr-7 had started, so rr-7 pauses at its next line boundary (after line 6), picfix-skin-1 runs, then rr-7 resumes
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
