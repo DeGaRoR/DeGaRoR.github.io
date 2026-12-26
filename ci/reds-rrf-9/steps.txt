@@ -6,3 +6,5 @@ line 02 start 21:30:36Z: for n in 41 13 57 111; do echo "## DERIVED list:$n"; no
 line 02 exit 0 22:03:09Z
 line 03 start 22:03:11Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
 line 03 exit 1 22:47:01Z
+line 04 start 22:47:03Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,ANIMOTION
+line 04 exit 0 22:47:36Z
