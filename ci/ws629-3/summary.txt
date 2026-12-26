@@ -1,4 +1,4 @@
-PARTIAL (pcab done; gates running) ws629-3 on 90988c9d1b5acba3cdf037000d6171201efe3816 (WORKER-3 box, own worktree, ALONE)
+DONE ws629-3 on 90988c9d1b5acba3cdf037000d6171201efe3816 (WORKER-3 box, own worktree, ALONE)
 
 == pcab.log:
 A: {"side":"A","meshes":1412,"verts":776046,"patchCook":{"cells":0,"refused":0,"chunks":0,"used":0,"exact":0,"ms":1,"mb":0},"pcSeen":64017,"patchw":{"on":true,"cook":true,"seq":2,"asked":4510,"used":4510,"here":0,"batches":141,"workerMs":11318.470372999975,"waitMs":48.84999999995557,"why":"asked","matmap":"worker","matMs":1461},"keysMatch":789,"keysN":789,"neg":{"cell":[-4,-68],"moved":true,"far":[-37,-93],"farSame":true},"file":"/tmp/patchcook_A_12936.json"}
@@ -18,6 +18,20 @@ PATCHCOOK AB: NO VERDICT (a guard is off)
 rc 2
 
 == gates:
+GATE HOUSEWORKER: PASS
+GATE STRIPWORKER: PASS
+GATE PATCHWORKER: PASS
+GATE COMMITHYGIENE: PASS
+GATE PREMISES: PASS
+──────── summary ────────
+HOUSEWORKER PASS   774.5 s
+STRIPWORKER PASS   602.5 s
+PATCHWORKER PASS   408.9 s
+COMMITHYGIENE PASS     1.1 s
+PREMISES  PASS    73.2 s
+total           1860.2 s
+
+BATTERY: PASS
 
 == FAIL rows:
 
@@ -27,3 +41,4 @@ sha: 90988c9d1b5acba3cdf037000d6171201efe3816
 out: claude/ci-results-ws629-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
 00:01:44 1) build rc 0
 02:06:27 2) pcab rc 2
+02:37:30 3) run_gates exit 0
