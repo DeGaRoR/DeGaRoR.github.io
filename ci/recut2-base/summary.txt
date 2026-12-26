@@ -1,4 +1,5 @@
-RUNNING recut2-base on WORKER-4: rerun TOUR done: PASS 15 / FAIL 15 / NO VERDICT 1
+DONE recut2-base: PASS 15 / FAIL 15 / NO VERDICT 1
+ref d99873f0c9 (HEAD checked, meta.txt); the 30 at --jobs=2, TOUR alone at --jobs=1; full logs gates30.log, tour.log, rerun_*.log; steps.txt has exit codes, times, kills
 
 gate | its own GATE line (log)
 TAXICLEAR            GATE TAXICLEAR: FAIL (13)  (4 shards: GATE TAXICLEAR: FAIL (13), GATE TAXICLEAR: PASS, GATE TAXICLEAR: PASS, GATE TAXICLEAR: PASS)   [gates30.log]
