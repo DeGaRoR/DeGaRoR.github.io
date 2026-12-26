@@ -863,10 +863,12 @@ const CLASS_ROWS = [
                     wgSpan: 14.6, wgChord: 1.60, wgChordTip: 1.60,
                     seatLayout: 1, paxCount: 2, halfW: 0.92, roofHalfW: 0.90,
                     pilotLen: 0.46, paxLen: 1.00, intCons: 3,
+                    // (the tail arm the user's Beaver carries: boom 6.3, tail 0.6 - the tile's 3.98 / 0.17 left the stab
+                    // too short an arm for the flare and the full cabin together, ws652-3..3c)
+                    boomLen: 6.3, tailLen: 0.6,
                     engPreset: 'P&W R-985' }),
-            // (the fuel in the wing, as the user's Twin Otter carries it: in the nose it swung the margin 8 points between
-            // full and reserves on the single, 24 on the twin - ws652-4)
-            spec: { fuel: { litres: 320, tank: 'wing' },
+            // (the Beaver's tank where the user's card has it, the nose bay; a twin's in the wing - UTIL_BIG)
+            spec: { fuel: { litres: 320 },
                     systems: { fit: 'ifr' }, cabin: { baggage: 80 } } } },
   // 2026-09-04: LIVE (the user: "we have a sailplane model from the old days
   // ... and electrical engines"). A single seat under a full canopy, a slender

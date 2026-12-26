@@ -650,7 +650,8 @@ function fairFor(ch) {
 const UTIL_BIG = {
   // (the wing 2 m aft of the tile's place, over the cabin's front half as the user's card has it - wgDx -2.45 there: the
   // engines and the wing's fuel ride with it, so the full cabin's CG stays near the wing; the balance fit trims from here)
-  cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3, wgDx: -2.0 },
+  cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3, wgDx: -2.0,
+          boomLen: 6.5, tailLen: 0.5 },   // (the card's tail arm: the tile's 3.98 left Vh 0.18 with the wing over the cabin, ws652-3c)
   spec: { fuel: { litres: 787, tank: 'wing' }, cabin: { baggage: 120 } },
 };
 const DIHEDRAL = { high: 1.5, parasol: 1.5, mid: 3, low: 5, biplane: null };
@@ -738,9 +739,8 @@ function compose(chIn) {
   // WS-652 part 2: a Utility twin, three or four stands on the user's Twin Otter v2 frame (UTIL_BIG)
   const big = ch.class === 'util' && UTIL_MULTI.has(ch.engArch);
   if (big) Object.assign(cage, UTIL_BIG.cage);
-  // ...and its tail: the stabiliser's chord x 1.4 (the user's Beaver flies 1.14 x 1.61 of span; ws652-4: the single
-  // radial passes the flare and the full-cabin corner together at 1.4, fails the flare at 1.0)
-  if (ch.class === 'util') cage.stChord = 1.4;
+  // ...the single's tail arm the user's Beaver's (the seed's, said again past the tiles: the tail tile sizes from the wing)
+  else if (ch.class === 'util') Object.assign(cage, { boomLen: 6.3, tailLen: 0.6 });
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
   const tint = { ...D().BODY_PAINT(ch.colour), wingSkin: { tint: ch.colour }, finSkin: { tint: ch.colour },
                  stabSkin: { tint: ch.colour } };
