@@ -6,3 +6,5 @@ LINE 3/14 start 19:09:11: for n in 9 50 22 104 125; do echo '## DERIVED list:'; 
 LINE 3 exit 0 | memory kills 0 | GATE lines: 5
 LINE 4/14 start 19:38:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
 LINE 4 exit 0 | memory kills 0 | GATE lines: 1
+LINE 5/14 start 19:43:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,GARAGEBUGS,PHONEFX,DMGOCCUPANT
+LINE 5 exit 0 | memory kills 0 | GATE lines: 7
