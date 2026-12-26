@@ -2,3 +2,5 @@
   build rc 0
   
   builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
+  
+  builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 

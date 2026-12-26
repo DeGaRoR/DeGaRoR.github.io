@@ -3,3 +3,5 @@ RUNNING deform-standb3-b since 2026-12-26T18:34:35Z at WORKER-6: 1 of 6 points s
   build rc 0
   
   builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
+  
+  builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 
