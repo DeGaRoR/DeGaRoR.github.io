@@ -2,7 +2,7 @@ RUNNING reds-rrf-5: batch 6 of 12 since 2026-12-26T22:27:42Z
 DMGCRASHUI PASS
 TREEHIT PASS
 CTXRESTORE PASS
-STRIPINC (not run yet)
+STRIPINC PASS
 HEATNET (not run yet)
 ZONES (not run yet)
 INTROSCENE (not run yet)
@@ -52,4 +52,4 @@ CLIMATE SKIPPED SKIPPED-TIMING (tools/test_climate.js:150 R.ms < 6000, :287 us <
 TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100) by Date.now; rrf/README.txt puts timing gates in the box set)
 DMGSCUFF SKIPPED SKIPPED-TIMING (tools/_dmg_scuff_check.js:239 yes(r.placeUs < 3 && r.tick2000.worst < 25) by hrtime; rrf/README.txt puts timing gates in the box set)
 
-totals: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 / not run yet 43 of 52
+totals: PASS 4 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 / not run yet 42 of 52

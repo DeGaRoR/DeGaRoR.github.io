@@ -226,3 +226,20 @@ total            367.1 s
 BATTERY: PASS
 
 ##### G5 exit 0 (2026-12-26T22:27:38Z)
+
+##### G6 (2026-12-26T22:27:45Z): cd /workspace/wt-reds-rrf-5 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
+=== STRIPINC ===
+GATE STRIPINC - build 5ae93e964461; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 8646 ms; the full repaint 42172 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 10308 ms; the full repaint 44457 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+
+──────── summary ────────
+STRIPINC  PASS   390.3 s
+total            390.3 s
+
+BATTERY: PASS
+
+##### G6 exit 0 (2026-12-26T22:34:16Z)
