@@ -1,0 +1,4 @@
+[run_gates] 0/3 jobs done · running ROUTE/0 30 s, ROUTE/1 30 s
+[run_gates] 0/3 jobs done · running ROUTE/0 60 s, ROUTE/1 60 s
+[run_gates] 0/3 jobs done · running ROUTE/0 90 s, ROUTE/1 90 s
+### STOPPED 2026-12-26T21:46:55Z during line 06 (ROUTE, ~2 min in, no verdict): A0 REDS dropped the reds-rr-8 preview (the release tree is FROZEN; reds-rrf-8 on 3774b173df replaces it). Lines 00-03 and 05 stand (line 04 was CLOUDSOFT alone: SKIPPED-BROWSER).

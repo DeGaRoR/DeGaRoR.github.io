@@ -1,5 +1,5 @@
 reds-rr-8 on 186e652de6dbe748e4f416f056008338247e62f0 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 5 of 13 lines done; updated 21:44:41Z
+STOPPED (WORKER-10, 21:46Z 26 Dec): A0 REDS dropped this preview when the release tree froze. Ran: lines 00-03 and 05 (build, run_gates_long, DERIVED 5 planes, WINGFLEX/UNIFY/WS109/APSMOOTH, CARDFUZZ/FETCHQUIET/LABEND/WORKSHOP); line 06 (ROUTE) cut at ~2 min, no verdict; lines 07-13 NOT RUN. Replaced by reds-rrf-8 on 3774b173df.
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
