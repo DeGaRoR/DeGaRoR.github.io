@@ -1,11 +1,7 @@
-gc-2 (RUNNING, not the verdict) - GATE GROUNDCEIL at fd176d6794166e0d9001f827bb421fc321dcb846: FAIL, 2 rows (groundceil_fd176d6.log, full):
-  - "a C172 on w18, its wear at 2.5: ... lift-off (frame -1) ... touchdown (frame -1)": no lift-off; the flight is the exact ground's bits ("the same").
-    up/down/vUp per case and the pilot's phase at frame 4800 follow in the next commit (a probe with the gate's own hop, read as text).
-  - "the deliberately low bound (the skip 1 cm under the ceiling) leaves the exact flight in 0 of 3": the mutant is still not seen by these flights.
-  PASS now: row 1 both rasters (0 above, H + 1e-6), w15 median 0.27 m, the C172 at w15 (lift-off 1397 at 31.1 m/s, touchdown 1552) and the Cub on skis
-  (944 / 1153) the exact ground's bits.
-  fd176d6 builds to the same build id as 2a9af94 (ae6234a5f26a) and the same flight_core.js bytes (sha256 91e572eb...c0c8f): only the gate changed.
-NOT DONE, by this worker's standing rule: the "(built) gc-2 bench" commit to claude/bench-gc2-built. The user's brief for this worker forbids committing or
-pushing a build (index.html, dev.html, sw.js, version.json, tools/flight_core.js, ...) to any branch, and pushing to any branch but claude/ci-results-*.
-Someone allowed to push builds can make it: node flyDiy/tools/build.js at 2a9af9418295 gives build ae6234a5f26a; built_hashes_2a9af94.txt has the sha256 of
-flight_core.js, index.html, dev.html, sw.js and version.json from this container's build, to check theirs against.
+gc-2 (RUNNING) - GATE GROUNDCEIL at b29225027f9e6abb91c78bc0bf6a34f130fcb20d: FAIL, 2 rows (groundceil_b292250.log):
+  - "a C172 on w18, its wear at 2.5: rolled 34 m over the worn strip (no lift-off asked) ... lift-off (frame -1) ... touchdown (frame -1)": the flight IS the exact
+    ground's bits ("the same"), but it rolls 34 m, not the 100 m asked (at fd176d6 the pilot aborted at 5.2 m/s, frame 543, and stopped: row8_probe.log).
+  - "the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 2 wheeled cases": the C172 at w15 leaves it at frame 1844;
+    the w18 case does not (it stops after 34 m).
+  Both reds come from the w18 case's scenario (the roll), not from a ground bit: every flight matches the exact ground. Core unchanged: build ae6234a5f26a,
+  flight_core.js sha256 91e572eb35960d97... as at 2a9af94.
