@@ -1,5 +1,5 @@
 reds-rr-8 on 186e652de6dbe748e4f416f056008338247e62f0 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 4 of 13 lines done; updated 21:43:04Z
+RUNNING (WORKER-10, its own container, one lane): 5 of 13 lines done; updated 21:44:41Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -22,10 +22,10 @@ APSMOOTH FAIL  | GATE APSMOOTH: FAIL
     FAIL jodel level        HOME,HOME: completed, h rms 50.13 m (peak 121.96), hands da/dr/de 2.35/1.57/0.78 /min, touch 1.06 Vs, go-arounds 0 | before the capture 24.68 s (worst 59.39 m; closing judged), past the plan 0.54 m (<= 10), 23.78 s never captured (judged)
     FAIL c172 level         HOME,w3: completed, h rms 1.21 m (peak 4.98), hands da/dr/de 21.21/42.75/21.88 /min, touch 1.12 Vs, go-arounds 0 | before the capture 4.25 s (worst 13.41 m; closing judged), past the plan 3.89 m (<= 10)
     FAIL mosquito level     HOME,w3: completed, h rms 0.82 m (peak 2.79), hands da/dr/de 93.16/25.84/6.38 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.79 m (<= 10)
-CARDFUZZ pending (line 05)
-FETCHQUIET pending (line 05)
-LABEND pending (line 05)
-WORKSHOP pending (line 05)
+CARDFUZZ PASS  | GATE CARDFUZZ: PASS
+FETCHQUIET PASS  | GATE FETCHQUIET: PASS
+LABEND PASS  | GATE LABEND: PASS
+WORKSHOP PASS  | GATE WORKSHOP: PASS
 ROUTE pending (line 06)
 SIMWORKER-FLOAT pending (line 07)
 NIGHTVISIBILITY pending (line 08)
@@ -79,4 +79,4 @@ STRESS pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   CLOUDSOFT SKIPPED-BROWSER
 
-counts so far: PASS 6 / FAIL 3 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 10 / FAIL 3 / NO VERDICT 0 / SKIPPED 1
