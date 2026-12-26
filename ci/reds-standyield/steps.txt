@@ -1,0 +1,10 @@
+00457e2f31 HEAD 00457e2f31
+  build rc 0
+  shard p: GATE STANDYIELD: FAIL (5)
+      FAIL   list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 1066 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.92 s)
+      FAIL   list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 50 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.72 s)
+      FAIL   list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 203 yields, 0 breaks (first TW-TPB (gear, fitting) at 0.62 s)
+      FAIL   list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+      FAIL   list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+    GATE STANDYIELD: FAIL (5)
+e1957d192a HEAD e1957d192a
