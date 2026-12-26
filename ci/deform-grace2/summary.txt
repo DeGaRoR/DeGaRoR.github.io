@@ -1,0 +1,1 @@
+RUNNING deform-grace2 (WORKER-8, from * A0 REDS for A0's 23:00 line): claude/scratch-deform-grace2, HEAD 652c36d710b83cdebb3e76fa21bdc26466caebf5 (want 652c36d710b83cdebb3e76fa21bdc26466caebf5); from the repo root: run.sh as given, except DMGDETERMINISM taken out of its GATES (SKIPPED-BROWSER: it launches Chromium); start 2026-12-26T19:20:15Z; reds-rr-3 paused after its line 3
