@@ -1,0 +1,1 @@
+QUEUED ws546-1 on WORKER-8 (2026-12-26T19:34:02Z): all 9 gates node-only; in line after reds-rr-3 (A0 REDS' top priority, running; ~some hours) and the two Planes jobs queued before it (wallguard-p2 ~1.5 h, wallmirror-2 ~10 min), FIFO; a RUNNING line will replace this when it starts
