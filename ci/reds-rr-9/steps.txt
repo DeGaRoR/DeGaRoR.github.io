@@ -12,3 +12,4 @@ line 05 start 19:53:32Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 05 exit 0 20:07:57Z
 line 06 start 20:07:59Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL,SIMDIVERGE
 line 06 exit 0 20:21:48Z
+line 07 ALL SKIPPED (TOW) 20:21:50Z
