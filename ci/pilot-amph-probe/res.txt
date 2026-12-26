@@ -6,3 +6,6 @@ TypeError: Cannot read properties of undefined (reading 'find')
 ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
   if (!to) throw new Error('unknown aerodrome ' + o.to);
 Error: unknown aerodrome CIRCUIT
+== amph_B_sea (exit 0, 24 s)
+ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
+RESULT arm B outcome rejected-takeoff t 5 handle up/down changes 0 / 0 phases >

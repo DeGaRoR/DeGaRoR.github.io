@@ -1,0 +1,4 @@
+ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
+t 0 ABORT     agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 3
+t 1 STOPPED   agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 3
+RESULT arm B outcome rejected-takeoff t 5 handle up/down changes 0 / 0 phases >
