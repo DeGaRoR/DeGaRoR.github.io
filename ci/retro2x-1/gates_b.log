@@ -1,0 +1,10 @@
+=== FRAMECOST ===
+  ALLOWED: 112 rises admitted by the ALLOW list
+  wall 299.6 s
+GATE FRAMECOST: PASS
+
+──────── summary ────────
+FRAMECOST PASS   299.6 s
+total            299.6 s
+
+BATTERY: PASS
