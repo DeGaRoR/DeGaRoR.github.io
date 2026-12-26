@@ -8,7 +8,7 @@ DERIVED list:6: PASS | - | PASS | PASS
 DERIVED list:4: PASS | - | PASS | PASS
 FLOATS: PASS | - | PASS | PASS
 FLOATSCLASSIC: PASS | - | PASS | PASS
-FLOATSCLASSIC-WATER: FAIL | - | FAIL | FAIL
+FLOATSCLASSIC-WATER: FAIL | FAIL | FAIL | FAIL
 FLOATKIT: FAIL | - | PASS | PASS
 SEAPLANE: PASS | - | PASS | PASS
 JOINPARITY: 1 FAIL | - | PASS | PASS
@@ -51,6 +51,9 @@ FAIL rows e_derived.txt:
 FAIL rows base_DERIVED_list27.txt:
   FAIL list:27 Ultralight twin on floats
 
+FAIL rows base_FLOATSCLASSIC-WATER.txt:
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+
 == meta:
 sha: 3d7f361376c8730057f841a4b487c1802890f7cf
 out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
@@ -72,3 +75,4 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 06:04:11 BASE tree /workspace/wt-weld-g1 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
 06:04:15 BASE build exit 0
 06:12:33 base list:27 done
+06:14:24 base FLOATSCLASSIC-WATER exit 1
