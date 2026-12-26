@@ -1,16 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T21:57:25Z (UTC)
+- updated: 2026-12-26T22:09:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546w-1 HERE
-- last progress: 21:57Z order: card step, rrf-6, plk-6, pd-1, then free; ws615-5 + c2-1 dropped/parked
-- queue: ws546w-1 (* World · airfields; 6e8065ce5): RUNNING HERE since 20:46Z (17 gates --jobs=1; ALTIPORT ~35 min, ROUTE, EDITFASTEQ 4 shards)
-propdisc-1 card step (* Game / A0 via REDS; card c0b8791023): CRASHCAM,FADES,PLANEFICHE,EXPERIENCE,COMMITHYGIENE after the build (~3 min), next, chained
-reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): right after the card step, chained; GARAGETAPS = SKIPPED-BROWSER
+- running job: reds-rrf-6 HERE
+- last progress: 22:09Z propdisc-1 card DONE 5 PASS; ws546w-1 paused (5/17 pushed); reds-rrf-6 running
+- queue: reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): RUNNING HERE since 22:08Z; GARAGETAPS = SKIPPED-BROWSER
 reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
 reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on c0b8791023, 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
+ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (2 PASS / 3 FAIL, pushed); the other 12 + the base reruns after reds-pd-1
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
@@ -152,6 +151,9 @@ engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the 
 - livery-ws615-3 (* Livery; cand cfe24c6ca; 19:38Z-19:52Z in a hold between rr-6 L03/L04): livery-ws615-3 DONE; 12 PASS / 1 FAIL / 0 NV; SKINMAT FAIL NEW (base PASS) 'top-dir: the panel offers across / along only from the top...'; EDBUGS PASS (the script misread its info line); partprobe ok; out claude/ci-results-livery-ws615-3
 - ringrock-1 (* World · rocks & ground; 371ff6204, base 1f9745aa2; 20:14Z-20:45Z in a hold between rr-6 L04/L05): DONE 15 PASS / 2 FAIL / 0 NV; MATLIB FAIL (ReferenceError: grassField is not defined) and PROGRAMS FAIL (1) row 3 - BOTH the same on base; out claude/ci-results-ringrock-1
 - livery-ws615-4: DROPPED by * Livery before start (ws615-5 covers it); branch says so
+- ws546w-1 (* World · airfields; 6e8065ce5): PAUSED 22:07Z for reds-rrf-6 (REDS "at once") with 5 of 17 done: EDITFAST PASS, UILAYER PASS, ALTIPORT FAIL (6), ROUTE FAIL, RWYKIT FAIL (2 of 53); pushed; the other 12 + base reruns after reds-pd-1
+- propdisc-1 (* Game / A0 via REDS; card c0b8791023; 22:07Z-22:08Z): DONE 5 PASS (CRASHCAM, FADES, PLANEFICHE, EXPERIENCE, COMMITHYGIENE); CRASHCAM selftest "every rule discriminates"; the two-side battery CANCELLED by REDS (the wider card list = reds-pd-1); out claude/ci-results-propdisc-1
+- reds-rr-6: DROPPED 21:24Z (release frozen), L01-L05 pushed; livery-ws615-5 DROPPED by * Livery before start; reds-c2-1 PARKED by A0 (not started, no branch)
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
