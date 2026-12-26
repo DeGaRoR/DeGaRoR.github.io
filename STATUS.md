@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 22:00Z
+# WORKER-2 status, 2026-12-26 22:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1164,6 +1164,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:26 reds-rr-7 DROPPED (A0 REDS: the release tree is frozen), pushed after line 7: line 8 BOOTLIFT was stopped mid-run. NEW picfix-mask-1 (A0 REDS for * World: world/picfix cb66c7157, 5 gates) STARTED 21:26. NEW reds-rrf-7 (TOP PRIORITY: the frozen tree's count, rrf/reds-rrf-7.txt from aa731691d, read; ref 3774b173d) is queued right after it, in its own worktree /workspace/wtrrf
 - 21:44 DONE picfix-mask-1 (cb66c7157): CLOUDSOFT, CLOUDGHOST, SMALLSKIN, COMMITHYGIENE PASS; CLOUDCRAFT FAIL (the TAXI and PARKED Astra rows, verbatim on its branch). reds-rrf-7 STARTED 21:44. NEW reds-plk-7 (Brutus-4: claude/plant-look-1 7d8ae4b91, plk/ from 4e7fb62aa, read) queued after it
 - 22:00 NEW reds-gc-2 (A0's Brutus-4 #1 GROUND-CEIL-2: claude/perf-groundceil-2 fd176d679, gc/ from ef5f335eb, 121 gates + 11 DERIVED, read) queued after reds-plk-7. Order: reds-rrf-7 (running) > reds-plk-7 > reds-gc-2
+- 22:24 reds-gc-2 moved (A0 REDS) to ref d589807ee with lists from 958eb2773 (gc/), which replace fd176d679 and b29225027; still queued after reds-plk-7
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
