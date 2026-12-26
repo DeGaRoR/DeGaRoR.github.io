@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-26T18:50:41Z
+2026-12-26T18:54:15Z
 RUNNING: planes-ws657-g2 (Planes) since 18:13Z
-QUEUE PLACES: 1 WORKER-4: planes-ws657-g2 RUNNING (* Planes: 48f63c0d7b, TAILWHEEL/ARCHETYPES/COMMITHYGIENE + tw_probe x2) / 2 WORKER-4 then: garage-picfresh-1 (* A0 Assist, FRONT SLOT: 6a73763c91, 10 steps incl. 10 gates + soft-GL warm; right after planes-ws657-g2's runs) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, TOP PRIORITY: 186e652de6, 15 lines / 4 gates + DERIVED 5 lists; right after planes-ws657-g2's runs) / 5 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) (held behind reds-rr-1) / 6 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 (moved on from 7b3996d590 by Planes) vs M e1957d192a, 20 gates --jobs=2) (held behind reds-rr-1) / 7 A Pilot reds helper job, if one arrives, goes before anything not yet started / 8 helper 27: stonecensus-1 (* World · rocks & ground: 592c1ee731, stone_census.js --new) sent 18:46Z / 9 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 10 helper 26: idle and disconnected; takes no work
+QUEUE PLACES: 1 WORKER-4: planes-ws657-g2 RUNNING (* Planes: 48f63c0d7b, TAILWHEEL/ARCHETYPES/COMMITHYGIENE + tw_probe x2) / 2 WORKER-4 then: garage-picfresh-1 (* A0 Assist, FRONT SLOT: 6a73763c91, 10 steps incl. 10 gates + soft-GL warm; right after planes-ws657-g2's runs) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, TOP PRIORITY: 186e652de6, 15 lines / 4 gates + DERIVED 5 lists; right after planes-ws657-g2's runs) / 5 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) (held behind reds-rr-1) / 6 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 (moved on from 7b3996d590 by Planes) vs M e1957d192a, 20 gates --jobs=2) (held behind reds-rr-1) / 7 A Pilot reds helper job, if one arrives, goes before anything not yet started / 8 helper 27: idle (stonecensus-1 DONE 4aa302df9) / 9 helpers 9 and 19: idle (deform-sz2core DONE ae7621bd7) / 10 helper 26: idle and disconnected; takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 08:58Z fmcut-1 received (* World airfields): ref checked; QUEUED line b2061f164; to helper 19 after deform-sz2core M
 - ws632-3 towngeo (helper 26): child A ended ~08:58Z (58 min) with ERROR: 'no town geometry waiting (?town=1 did not defer it)' at towngeo_ab.js:35; child B running; timeout 7200 at ~10:01Z
 - deform-sz2core F (helper 9): 2nd machine reboot 09:16Z cut rerun_F_rest at 223/373 with 0 GATE lines (pushed d078a3efa); now the 347 gates in 14 batches of 25, each pushed as it ends (approved)
 - 09:23Z deform-trim CANCELLED by * Deform (A0's call: it moves to WORKER-5) before it started; nothing more pushed (its branch keeps my QUEUED note 500a3610d). fmcut-1 moved from helper 19 to WORKER-4 (chained after ws635-air-1)
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
 - w16ref-1 DONE (helper 27, 15bfd964f): w16 strip p95 V0 7.1 / Va 3.0 / Vb 7.1 / Vc 3.0; all-strip tris 10.6M / 18.7M / 13.5M / 24.6M; (2) needed tris.js (node -e argv fault in the job's command)
 - recut2-base DONE 01:31Z (Pilot reds helper, 7e6f6ec09): PASS 16 / FAIL 15 / NO VERDICT 0; TOUR PASS in 5150 s on its 3rd run (first two cut at its own 3600 s)
+- stonecensus-1 DONE 18:53Z (World rocks & ground, helper 27, 4aa302df9): census exit 0 in 4 min 58 s; 1 SETS + 3 CENSUS2 lines
