@@ -716,6 +716,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   // (WS-152, 1 Dec: this line was lost in train L40F's merge of grass-cards-2b, c6fd6134d, 17 Nov - from then the cover ring's boot block
   // threw 'rockSync is not defined' at its call and skipped what follows it: the stand cards, the cliffs, the rock map, the menu's re-apply)
   const rockSync = () => { if (!coverRing) return; const on = !!(rockLayer && rockLayer.get().on); coverRing.set({ rockSplit: on ? rockLayer.get().rockSplit : 0, rockSkin: rockLayer ? rockLayer.get().rockSkin : 1 }); };
+  // ROCK-GRASS (cover_ring.js rockGrassList; the user 26 Dec): the grass field's live reach x its height fade into TREE_LEAF.stoneGR each frame, which the
+  // flagged ring rocks (under 1 m, round a strip) follow in their fade; 0 when the field is off (Retro, Potato, Laptop: those rocks as before). The field's
+  // on/off is read every 32 frames (its get() is a copy), its fade set each frame (two numbers)
+  const RGW = { n: 0, live: false };
   let coverRing = null, grassField = null, lawnField = null, fillPoolAt = null, standCards = null;   // grassField: the grass's own ring (G2563)   // standCards: the far forest as stand cards (stand_cards.js)   // fillPoolAt: the puddle test the walker shares with the ring (set with it)               // G454.13 the cover ring (set in the tree block once the payload is in)
   let fillApi = null;                 // S3: the ring's prewarm / ringReady / ringStat (set in the fill block)
   let treeSettleOf = null;            // S3: () => the payload's settle promise (set in the tree block)
@@ -10007,6 +10011,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (coverRing) coverRing.update();
     if (rockRing) rockRing.update();
     if (grassField) grassField.update();
+    if (typeof TREE_LEAF !== 'undefined' && TREE_LEAF.stoneGR) { if (grassField && (RGW.n++ & 31) === 0) { const S = grassField.get(); RGW.live = !!(S && S.on && !S.off); }
+      const F = grassField && RGW.live && grassField.fadeSet ? grassField.fadeSet() : null;
+      TREE_LEAF.stoneGR.value = F && F.reach && F.reach.value > 0 && F.reach.value < 1e8 ? F.reach.value * Math.max(1e-3, F.agl ? F.agl.value : 1) : 0; }
     if (lawnField) lawnField.update();
     if (rockLayer) rockLayer.update();
     if (FRw) FRw.pop();

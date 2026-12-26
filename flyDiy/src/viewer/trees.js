@@ -480,6 +480,7 @@
   // at a third of the distance, a verge's at 1.5x: per-ground-type distances fall out of the heights. uFadeSize 0 = the distance
   // alone (every material but the grass field's, whose set carries its own). Vertex work only.
   const U_FADE_SIZE = { value: 0 }, U_FADE_HREF = { value: 1 }, U_FADE_SMAX = { value: 1.5 };
+  const U_STONE_GR = { value: 0 };   // ROCK-GRASS (FADE_VS): the grass field's reach x its height fade, m; 0 = the flagged rocks as before
   // A FADE SET (GRASS-DENSE G2563): the uniforms a faded material reads. The ring's materials share the global one; the grass
   // field (cover_ring.js, its own ring of small cells) hands its material a set of its own - its own near / reach / taper /
   // height term and size fade - through fadeHook(mat, set). The grow's clock and band stay shared.
@@ -509,6 +510,11 @@
     'float _fg = clamp((_fk * (1.0 + uFadeBand) - aRand / _fw) / max(1e-3, uFadeBand), 0.0, 1.0);',
     '#ifdef USE_INSTANCING',
     '_fg *= clamp((uFadeNow - aBorn) / max(1e-3, uFadeGrow), 0.0, 1.0);',
+    '#endif',
+    // ROCK-GRASS (BATCH_RAND_VS): a flagged rock (_bSG) goes where the grass field goes - uStoneGR = its live reach x its height fade (render_world, each
+    // frame; 0 = no field: as before) - kept to 0.7..1.0 of it by its own threshold (thinned one by one over the last 30 %), shrunk over 5 % of it
+    '#ifdef USE_BATCHING',
+    'if (_bSG > 0.5 && uStoneGR > 0.0) _fg *= clamp((uStoneGR * (0.7 + 0.3 * _bRand) - distance(_fp, cameraPosition)) / max(1.0, 0.05 * uStoneGR), 0.0, 1.0);',
     '#endif',
     'transformed *= _fg;',
     'if (_fw < 1.0) transformed.xz *= inversesqrt(_fw);',   // FIELD-WIDE: the kept tuft wider across, the same height
@@ -621,7 +627,9 @@
   // threshold rides in the colour's ALPHA (the ring writes aRand's own value there) and is taken back here, right
   // after the colour is read, the alpha then set to 1 (an opaque material ignores it; nothing else reads it). The
   // same stream, the same thresholds: the thinning is the instanced draw's, instance for instance.
-  const BATCH_RAND_VS = '#ifdef USE_BATCHING\n  float _bRand = 0.5;\n  #ifdef USE_BATCHING_COLOR\n  _bRand = vColor.a; vColor.a = 1.0;\n  #endif\n#endif';
+  // ROCK-GRASS (the user 26 Dec: "the pebbles/rocks round the runway go much further than the grass"): a rock under 1 m on the open field round a
+  // strip rides with its threshold + 2 in that alpha (cover_ring.js, at the planting); taken back here, the flag kept in _bSG for FADE_VS below
+  const BATCH_RAND_VS = '#ifdef USE_BATCHING\n  float _bRand = 0.5, _bSG = 0.0;\n  #ifdef USE_BATCHING_COLOR\n  _bRand = vColor.a; vColor.a = 1.0; if (_bRand > 1.5) { _bRand -= 2.0; _bSG = 1.0; }\n  #endif\n#endif';
   // THE FIELD BY COLOUR (VEG-ROOT, the user 11 Nov: "by colour per tuft"): uRoot.w > 0 is the texture mean's red-to-green; times the
   // tuft's own colour's (the ground's tint) it is the albedo's - green (~0.75) keeps the material's strength and share (MID), brown
   // or yellow (>= 1.05) takes HIGH (0.95, 1.3: the strong look); between, blended. After the colour, so vColor is the tuft's.
@@ -667,7 +675,7 @@
       sh.fragmentShader = declOnce(fs, 'varying float vRoot;'); }
     sh.uniforms.uFadeNear = F.near; sh.uniforms.uFadeReach = F.reach; sh.uniforms.uFadeTaper = F.taper; sh.uniforms.uFadeAgl = F.agl;
     sh.uniforms.uFadeSize = F.size; sh.uniforms.uFadeHRef = F.href; sh.uniforms.uFadeSizeMax = F.smax; sh.uniforms.uFadeWide = F.wide || U_WIDE_OFF;
-    sh.uniforms.uFadeBand = U_FADE_BAND; sh.uniforms.uFadeNow = U_FADE_NOW; sh.uniforms.uFadeGrow = U_FADE_GROW;
+    sh.uniforms.uFadeBand = U_FADE_BAND; sh.uniforms.uFadeNow = U_FADE_NOW; sh.uniforms.uFadeGrow = U_FADE_GROW; sh.uniforms.uStoneGR = U_STONE_GR;
     sh.uniforms.uUp = sh.uniforms.uUp || { value: 0 };
     sh.uniforms.uWind = windOf(mat);
     let vs = sh.vertexShader
@@ -682,6 +690,7 @@
     vs = declOnce(vs, 'uniform vec4 uRoot; varying float vRoot;');
     vs = declOnce(vs, 'uniform float uFadeNear, uFadeReach, uFadeTaper, uFadeAgl, uUp, uFadeBand, uFadeNow, uFadeGrow, uFadeSize, uFadeHRef, uFadeSizeMax;');
     vs = declOnce(vs, 'uniform vec3 uFadeWide;');
+    vs = declOnce(vs, 'uniform float uStoneGR;');
     vs = declOnce(vs, '#ifdef USE_INSTANCING\nattribute float aBorn;\n#endif');
     // in a batch `aRand` names the value taken from the colour's alpha (BATCH_RAND_VS), declared in main before its first read
     vs = declOnce(vs, '#ifdef USE_BATCHING\n#define aRand _bRand\n#endif');
@@ -850,7 +859,7 @@
         'tree:grass_wide' + n, 'forest / tree library / leaves and bark');
       if (!m.userData.uLeaf) { hookLeaf(m, true, U.tint, U.uCut.value, U.kind); m.name = 'grass_wide' + n; }
       return m; },   // GRASS-TRIO: the reed's material on the wide picture
-    fadeHook: fadeHook, upHook: upHook, hookLeaf: hookLeaf,   // hookLeaf: GATE COVER builds a leaf the way the loader does
+    fadeHook: fadeHook, upHook: upHook, hookLeaf: hookLeaf, stoneGR: U_STONE_GR,   // stoneGR: ROCK-GRASS (FADE_VS)   // hookLeaf: GATE COVER builds a leaf the way the loader does
     // what the loader holds (bytes): the decoded rungs and the coverage mip chains
     memory: () => { let geo = 0, mip = 0, n = 0; for (const b of BUILT.values()) for (const q of b.parts) { n++; for (const k in q.geo.attributes) geo += q.geo.attributes[k].array.byteLength; if (q.geo.index) geo += q.geo.index.array.byteLength; }
       for (const t of TEX.values()) if (t.mipmaps) for (const m of t.mipmaps) mip += m.data ? m.data.byteLength : 0; return { parts: n, geoMB: +(geo / 1048576).toFixed(1), mipMB: +(mip / 1048576).toFixed(1), textures: TEX.size }; },

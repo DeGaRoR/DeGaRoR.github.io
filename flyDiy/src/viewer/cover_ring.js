@@ -1036,6 +1036,47 @@ var COVER_RING = (() => {
       KOsrc = O.runways; KO = { sites, paved: typeof O.pavedNear === 'function' ? O.pavedNear.bind(O) : (PM.overlay && PM.overlay.pavedNear ? PM.overlay.pavedNear.bind(PM.overlay) : null) };
       return KO;
     }
+    // ROCK-GRASS (the user 26 Dec: "the pebbles/rocks round the runway go much further than the grass"; A0: on every open field round a strip,
+    // the ring rocks under 1 m follow the grass's reach and fade, the bigger ones keep theirs): a rock under ROCK_GRASS.big m (its model's height x
+    // its scale) standing within ROCK_GRASS.pad m of a land strip's box is flagged at its planting (its threshold + 2 in the batch colour's alpha,
+    // trees.js BATCH_RAND_VS); the shared fade (FADE_VS) then keeps it to the grass field's live reach x its height fade (TREE_LEAF.stoneGR, set each
+    // frame by render_world; 0 = no field, as before). No cost a frame: the flag is the planting's, the test the vertex's. ?rockgrass=0 = before
+    const ROCK_GRASS = { on: true, big: 1.0, pad: 250 };
+    try { if (/[?&]rockgrass=0(?:&|$)/.test(location.search)) ROCK_GRASS.on = false; } catch (e) {}
+    let RG = null, RGsrc = null;
+    function rockGrassList() {
+      const PM = world.premises, O = PM && (PM.aerodromes ? PM : PM.overlay);
+      if (!O || !O.aerodromes) return null;
+      if (RG && RGsrc === O.aerodromes) return RG;
+      RG = []; RGsrc = O.aerodromes;
+      for (let i = 0; i < O.aerodromes.length; i++) { const a = O.aerodromes[i], r = (O.runways || [])[i] || {};
+        if (!a || a.surface === 'water' || a.water || a.kind === 'water') continue;
+        const h = a.hdg || 0, hl = (a.len || r.len || 400) / 2 + ROCK_GRASS.pad, hw = (a.wid || r.wid || 30) / 2 + ROCK_GRASS.pad;
+        RG.push({ x: a.x, z: a.z, c: Math.cos(h), s: Math.sin(h), hl, hw, R: Math.hypot(hl, hw) }); }
+      return RG;
+    }
+    // the strips' fields near a cell (null when none: most cells ask nothing per rock), and a point's test against them
+    function rockGrassNear(x0, z0, C) {
+      if (!ROCK_GRASS.on) return null; const L = rockGrassList(); if (!L) return null;
+      let out = null; const cx = x0 + C / 2, cz = z0 + C / 2, cr = C * 0.7072;
+      for (const F of L) if (Math.hypot(cx - F.x, cz - F.z) < F.R + cr) (out || (out = [])).push(F);
+      return out;
+    }
+    const rockGrassIn = (near, x, z) => { for (const F of near) { const dx = x - F.x, dz = z - F.z;
+      if (Math.abs(dx * F.c + dz * F.s) <= F.hl && Math.abs(-dx * F.s + dz * F.c) <= F.hw) return true; } return false; };
+    // ROCK-GRASS'S SHADOWS: three's shadow pass does not run the fade (trees.js, the sway's own note), so a flagged rock that casts (castMinH and over)
+    // would leave its shadow where FADE_VS hid it. Those few are hidden in their batch too (setVisibleAt: the draw and its shadow), at the same
+    // distance as the shader's (the grass's reach x its height fade x 0.7..1.0, their own threshold), when the eye has moved 2 m or that reach 1.5 m,
+    // and again when their block is shown (update). cell.rg: [batch, id, x, z, threshold, ...]
+    const RGP = { x: 1e9, z: 1e9, r: -1 };
+    const rgCell = (cell, ex, ez, r) => { const L = cell.rg; if (!L) return; for (let k = 0; k < L.length; k += 5) { const dx = L[k + 2] - ex, dz = L[k + 3] - ez, m = r * L[k + 4];
+      batchVis(L[k], L[k + 1], !(r > 0) || dx * dx + dz * dz <= m * m); } };
+    function rockGrassPass(ex, ez, force) {
+      const r = LEAF.stoneGR ? LEAF.stoneGR.value : 0;
+      if (!force && Math.abs(r - RGP.r) < 1.5 && (ex - RGP.x) ** 2 + (ez - RGP.z) ** 2 < 4) return;
+      RGP.x = ex; RGP.z = ez; RGP.r = r;
+      for (const b of blocks.values()) if (b.instVis && b.instCells) for (const cell of b.instCells) rgCell(cell, ex, ez, r);
+    }
     const segDist = (x, z, a, b) => { const dx = b[0] - a[0], dz = b[1] - a[1], L2 = dx * dx + dz * dz; let t = L2 > 0 ? ((x - a[0]) * dx + (z - a[1]) * dz) / L2 : 0; t = t < 0 ? 0 : t > 1 ? 1 : t; return Math.hypot(x - a[0] - t * dx, z - a[1] - t * dz); };
     // the sites near a cell (its box grown by the largest footprint), null when none: most cells ask nothing per rock
     function keepOffNear(K, x0, z0, C) {
@@ -1897,14 +1938,18 @@ var COVER_RING = (() => {
         // block; 0.5 m since G585 - the user: "shadows only for the kinds/sizes that show one (rocks > ~0.5 m)")
         const cast = castOf(it.p);
         if (batched(it.p.kind)) {   // into the ring's batches, hidden until the block they fall in is (re)built (buildBlock)
+          const rgN = it.p.kind === 'rock' ? rockGrassNear(x0, z0, C) : null;   // ROCK-GRASS (above rockGrassList)
+          const rgF = rgN ? new Uint8Array(n) : null;
+          if (rgN) for (let i = 0; i < n; i++) { const o = i * 7; rgF[i] = (it.p.h0 || 1) * it.xs[o + 3] < ROCK_GRASS.big && rockGrassIn(rgN, it.xs[o], it.xs[o + 2]) ? 1 : 0; }
           for (const part of it.p.parts) {
             const bm = batchFor(it.p.all, part, cast);
             for (let i = 0; i < n; i++) {
               const id = batchAdd(bm, part.geo); if (id < 0) continue;
               T.fromArray(mats, i * 16); bm.setMatrixAt(id, T);
-              V4.set(col ? col[i * 3] : 1, col ? col[i * 3 + 1] : 1, col ? col[i * 3 + 2] : 1, rand[i]); bm.setColorAt(id, V4);
+              V4.set(col ? col[i * 3] : 1, col ? col[i * 3 + 1] : 1, col ? col[i * 3 + 2] : 1, rand[i] + (rgF && rgF[i] ? 2 : 0)); bm.setColorAt(id, V4);
               bm.setVisibleAt(id, false);
               cell.inst.push(bm, id);
+              if (rgF && rgF[i] && bm.castShadow) (cell.rg || (cell.rg = [])).push(bm, id, it.xs[i * 7], it.xs[i * 7 + 2], 0.7 + 0.3 * rand[i]);   // ROCK-GRASS (rockGrassPass)
             }
           }
         } else for (const part of it.p.parts) cell.parts.set(part, { n, mats, col, rand, cast, kind: it.p.kind, cell, born: null });
@@ -1925,7 +1970,7 @@ var COVER_RING = (() => {
       const b = blockAt(cell.cx, cell.cz); b.live--; const waited = cell.waited = waiting.delete(cell);
       if (how === undefined || (how === 'far' && (b.live <= 0 || !S.wait))) b.dirty = true; else if (how === 'far' && cell.parts.size && !waited) b.stale = true;
       for (let k = 0; k < cell.inst.length; k += 2) { batchVis(cell.inst[k], cell.inst[k + 1], false); cell.inst[k].deleteInstance(cell.inst[k + 1]); }   // the batched ones go now (past Rdrop: out of reach)
-      cell.inst.length = 0;
+      cell.inst.length = 0; cell.rg = null;
       for (const k in cell.by) { STAT.by[k] -= cell.by[k]; if (STAT.by[k] <= 0) delete STAT.by[k]; }   // the tally is LIVE (it ran up for the page's life before L4)
       if (cell.hitKey && world.treeHits) { world.treeHits.drop(cell.hitKey); ALP.sets--; ALP.ops++; ALP.hits -= cell.hits.length / 5; }
       cell.dead = true;   // (a grow in flight lets go of it)
@@ -2332,7 +2377,8 @@ var COVER_RING = (() => {
                 if (m.count !== cnt) m.count = cnt; const vis = cnt > 0; if (m.visible !== vis) m.visible = vis; }
               else if (m.count !== N0) { m.count = N0; m.visible = true; }
               if (m.visible) { draws++; sub += m.count; } all += N0; } }
-          if (b.instCells && b.instVis !== v) { for (const cell of b.instCells) for (let k = 0; k < cell.inst.length; k += 2) batchVis(cell.inst[k], cell.inst[k + 1], v); b.instVis = v; } }
+          if (b.instCells && b.instVis !== v) { for (const cell of b.instCells) { for (let k = 0; k < cell.inst.length; k += 2) batchVis(cell.inst[k], cell.inst[k + 1], v); if (v && cell.rg) rgCell(cell, ex, ez, RGP.r); } b.instVis = v; } }
+        rockGrassPass(ex, ez, false);   // ROCK-GRASS'S SHADOWS (above rockGrassIn)
         STAT.shown = shown; STAT.blocks = blocks.size; STAT.draws = draws + batches.size; STAT.batches = batches.size; STAT.submitted = sub; STAT.inBlocks = all; }
       STAT.live = cells.size; STAT.queued = queue.length;
       let ni = 0; for (const c of cells.values()) ni += c.n; STAT.instances = ni;
