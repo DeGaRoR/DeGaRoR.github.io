@@ -372,6 +372,16 @@ console.log('\n3. THE LAWS');
           && /\(MIR\.cut \? Math\.max\(MIR\.smallPx, MIR\.cutPx\) : MIR\.smallPx\)/.test(cu),
           'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
       }
+      // PLANE EVERY FRAME (A0 26 Dec; the user: the reflection 'choppy at times', and the rule: the mirror every frame at full resolution): the aeroplane is
+      // NEVER in the parted mirror while the hull's own every-frame capture is on at full weight - mirrorCull culls its meshes (the CRAFT set) on HULL.on and
+      // HULL.w >= 0.999, before any other test; the hull's capture at the frame's resolution (res 1, maxPx 2048); ?mirhullcraft=0 the kill switch (both as before)
+      { const mc9 = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorCull(') + 6000), H = W.hull;
+        verdict(W.mirror.craftHull === true && H && H.res === 1 && H.maxPx === 2048
+          && /const own = CRAFT && CRAFT\.has\(o\); if \(own && MIR\.craftHull && HULL\.on && HULL\.w >= 0\.999\) return out\(o, 4\);/.test(mc9)
+          && mc9.indexOf('MIR.craftHull && HULL.on') < mc9.indexOf('if (!o.frustumCulled && !own) return;')
+          && /if \(\/\[\?&\]mirhullcraft=0\(\?:&\|\$\)\/\.test\(S\)\) MIR\.craftHull = false;/.test(w)
+          && /if \(!MIR\.craftHull\) \{ HULL\.res = 0\.5; HULL\.maxPx = 1024; \}/.test(w),
+          'plane every frame: the aeroplane out of the parted mirror while the hull capture is on (full weight), the hull at res 1 / 2048 px; ?mirhullcraft=0 = before'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;

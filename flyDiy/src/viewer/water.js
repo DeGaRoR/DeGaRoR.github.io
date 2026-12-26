@@ -1294,7 +1294,7 @@ const WATER = (() => {
     cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
-    starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
+    starsK: 10, starPx: 0.75, craftHull: true };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
   // user: a reflection kept a little longer while the eye has barely moved. The node page (flydiy-node) keeps it off.
@@ -1309,6 +1309,12 @@ const WATER = (() => {
     MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
+    // resolution): MIRROR PARTS draws a capture over 2..5 frames, the aeroplane in it - a stale copy under the hull's fresh one (hullRender, every frame),
+    // sliding and snapping under the chase eye. While the hull's capture is on at full weight, the aeroplane is OUT of the mirror's capture (mirrorCull)
+    // and the hull's is drawn at the frame's resolution (HULL.res 1): its reflection is this frame's alone. 3080, HOME evening taxi, ABBA: mirror
+    // 15.7 / 16.1 ms against 21.0 / 19.2 with it in the parts (its ~157 draws leave the big capture). ?mirhullcraft=0 = before (and HULL.res 0.5)
+    if (/[?&]mirhullcraft=0(?:&|$)/.test(S)) MIR.craftHull = false;   // (HULL takes its old size from it, where HULL is made)
     { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
@@ -1896,7 +1902,8 @@ const WATER = (() => {
       let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight });
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
-      const own = CRAFT && CRAFT.has(o); if (!o.frustumCulled && !own) return;
+      const own = CRAFT && CRAFT.has(o); if (own && MIR.craftHull && HULL.on && HULL.w >= 0.999) return out(o, 4);   // (PLANE EVERY FRAME, above: the hull's capture draws it, this frame)
+      if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
       const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
       const r = (own ? 4 : 0) + s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
@@ -1969,7 +1976,9 @@ const WATER = (() => {
   // a margin), the scene drawn with every top-level object hidden but the aircraft and the lights - alpha 0 around the hull,
   // so the shader keeps the sky (or the lake's mirror) there. Weighted by the aircraft's height over the water (full under
   // nearAgl, gone by farAgl: a speck the wind smears out) and, per pixel, by (1 - roughness)^2.
-  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
+  const HULL = { res: 1, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 2048,   // (PLANE EVERY FRAME: res 1, maxPx 2048 - was 0.5 / 1024)
+    w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
+  if (!MIR.craftHull) { HULL.res = 0.5; HULL.maxPx = 1024; }   // (?mirhullcraft=0: the hull capture as before PLANE EVERY FRAME)
   const hullTmp = {};
   function hullOff() { HULL.on = false; HULL.w = 0; if (U && U.uWHull4) U.uWHull4.value.x = 0; }
   // HULL-OVER (perf lead, 16 Dec 2026; ?hullover=0 as before): IS THERE WATER WHERE THE REFLECTION WOULD LIE? waterY comes from waterDrawY, which
