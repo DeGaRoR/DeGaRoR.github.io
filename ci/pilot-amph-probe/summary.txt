@@ -5,3 +5,7 @@ TypeError: Cannot read properties of undefined (reading 'find')
 TypeError: Cannot read properties of undefined (reading 'find')
 == amph_A_back (exit 1, 1 s)
 TypeError: Cannot read properties of undefined (reading 'find')
+== amph_B_circuit (exit 0, 105 s)
+ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
+SUMMARY {"outcome":"completed","verdicts":["222.5s slip: high on the final (16 m over the slope at idle) — slipping it down","229.3s slope-power: the elevator cannot hold the nose on the slope - power on to regain it","231.6s vref-raised: the elevator cannot hold 33.0 m/s at this power — flying the approach faster"],"takeoff":{"run":258,"Vlo":30.7,"lifts":1,"qMax":13.7},"landing":{"sink":0.54,"V":33.4,"VoverVs":1.29,"pastAim":175,"off":-2.6,"run":519,"three":false,"drift":0.78}}
+RESULT arm B outcome completed t 315.6 handle up/down changes 1 / 1 phases >>>>>>>>>

@@ -1,17 +1,30 @@
 ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
-/tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools/pilot_trace.js:163
-  if (!to) throw new Error('unknown aerodrome ' + o.to);
-           ^
-
-Error: unknown aerodrome CIRCUIT
-    at Object.runTrace (/tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools/pilot_trace.js:163:18)
-    at Object.<anonymous> (/tmp/claude-0/s/877877209957/scratchpad/w_amph/ci/amph/amph_probe.js:24:16)
-    at Module._compile (node:internal/modules/cjs/loader:1781:14)
-    at Object..js (node:internal/modules/cjs/loader:1913:10)
-    at Module.load (node:internal/modules/cjs/loader:1505:32)
-    at Function._load (node:internal/modules/cjs/loader:1309:12)
-    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
-    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
-    at node:internal/main/run_main_module:36:49
-
-Node.js v22.24.0
+t 0 ROLL      agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 3
+t 18 LIFTOFF   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 20 LIFTOFF   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 27 CLIMB     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 31 CLIMB     agl  handle 0 gear {"up":false,"locked":false,"wow":false,"handle":0} onG 0
+t 40 CLIMB     agl  handle 0 gear {"up":false,"locked":false,"wow":false,"handle":0} onG 0
+t 43 CLIMB     agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 60 CLIMB     agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 65 CROSSWIND agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 80 CROSSWIND agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 97 DOWNWIND  agl  handle 1 gear {"up":false,"locked":false,"wow":false,"handle":1} onG 0
+t 100 DOWNWIND  agl  handle 1 gear {"up":false,"locked":false,"wow":false,"handle":1} onG 0
+t 109 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 120 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 140 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 160 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 180 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 190 BASE      agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 200 BASE      agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 220 BASE      agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 223 FINAL     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 240 FINAL     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 260 FINAL     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 277 FLARE     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 280 FLARE     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 286 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 3
+t 300 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 3
+SUMMARY {"outcome":"completed","verdicts":["222.5s slip: high on the final (16 m over the slope at idle) — slipping it down","229.3s slope-power: the elevator cannot hold the nose on the slope - power on to regain it","231.6s vref-raised: the elevator cannot hold 33.0 m/s at this power — flying the approach faster"],"takeoff":{"run":258,"Vlo":30.7,"lifts":1,"qMax":13.7},"landing":{"sink":0.54,"V":33.4,"VoverVs":1.29,"pastAim":175,"off":-2.6,"run":519,"three":false,"drift":0.78}}
+RESULT arm B outcome completed t 315.6 handle up/down changes 1 / 1 phases >>>>>>>>>
