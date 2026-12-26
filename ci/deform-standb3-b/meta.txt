@@ -1,0 +1,7 @@
+job deform-standb3-b (* A0 REDS, URGENT)
+worker [CLOUD] WORKER-6
+start 2026-12-26T18:34:35Z
+nproc 4
+node v22.24.0
+worktree /workspace/wt-standb3-b: git checkout -f a5aa78e8516011f1dc701e2dcf170208a7a0c0ab -> HEAD a5aa78e8516011f1dc701e2dcf170208a7a0c0ab
+from its root: git show 1fe8d22f2:standb3/run_b.sh (claude/reds-full-jobs tip) > script; bash script (it copies itself to /tmp/standb3_run.sh and ci_tools/deform-standb3/settle.js to /tmp/standb3_settle.js; 6 points: checkout -f, build, the settle probe per card)
