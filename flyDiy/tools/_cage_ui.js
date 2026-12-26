@@ -2530,7 +2530,7 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
   const CH = window.CAGE_CHAIN, spec = built.spec, sFix = built.sheet;
   // the build's own order: the finish panels, then the chain in its own task when the caller slices
   if (!isSlice) {
-    try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
+    try { buildMatPanel(); decRange(); decApplyRanges(); }   // (applyDecals: the release's tail, after the layers - WS-404)
     catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
   }
   SEC_EPOCH++;
@@ -2597,6 +2597,12 @@ function* releaseSteps(built, rplan, isSlice, sliced) {
   // twin 16.9 cm lower), and a whole build puts the editor's back when its crew layer runs; a release that keeps the crew
   // layer kept the flown one (INSTANT twin wgSpan, the first row after the boot)
   if (ci >= 0 && !rplan.run[ci]) republishCrew(false);
+  // WS-404 (25 Dec): THE MARKINGS ARE PLACED AFTER THE LAYERS, as the weathering is measured: the certification strip's
+  // landmarks (stickers.js stickerLandmarks) walk CAGE_UI_SCENE, and before the chain had run they walked the PREVIOUS
+  // run's layers in the order that run left - with CAGE_CHAIN.derived a drag that never re-ran the crew left the stand's
+  // crew first, without it the last tick's crew last, and the Baron's strip stood 2 cm apart (GATE DERIVED list:126,
+  // engNacAt: uDecA slot 10, 3.53063 / 1.54434 against 3.55063 / 1.53434). Here the scene is this build's, in its order
+  try { applyDecals(); } catch (e) { console.error('CAGE_UI: the markings did not place -', e); }
   try { applyWeather(); } catch (e) { console.error('weather:', e); }
   applyRowVis();
   syncFollow();
@@ -3014,7 +3020,7 @@ function* buildSteps() {
     };
     cabinCover();
   } catch (e) {}
-  try { buildMatPanel(); decRange(); decApplyRanges(); applyDecals(); }
+  try { buildMatPanel(); decRange(); decApplyRanges(); }   // (applyDecals: after the layers - WS-404, below)
   catch (e) { console.error('CAGE_UI: the finish panels did not build —', e); }
   // page post hook (cage5 crew layer): extra scene content rebuilt after
   // every cage build — additive, pages without it are unaffected.
@@ -3044,6 +3050,7 @@ function* buildSteps() {
     try { CH.run(ctx2, P, plan2); } catch (e) { console.error('page post hook (preview):', e); }
     standParts(built, true);
     drainLate();
+    try { applyDecals(); } catch (e) { console.error('CAGE_UI: the markings did not place -', e); }   // (WS-404: after the preview's layers)
     previewDraw();
     return;
   }
@@ -3071,6 +3078,12 @@ function* buildSteps() {
   for (const k in SEC_LIVE)
     if (SEC_LIVE[k] !== SEC_EPOCH) { delete SEC_LIVE[k]; delete SEC_CTX[k]; }
   try { buildMatPanel(); } catch (e) {}
+  // WS-404 (25 Dec): THE MARKINGS ARE PLACED AFTER THE LAYERS, as the weathering is measured: the certification strip's
+  // landmarks (stickers.js stickerLandmarks) walk CAGE_UI_SCENE, and before the chain had run they walked the PREVIOUS
+  // run's layers in the order that run left - with CAGE_CHAIN.derived a drag that never re-ran the crew left the stand's
+  // crew first, without it the last tick's crew last, and the Baron's strip stood 2 cm apart (GATE DERIVED list:126,
+  // engNacAt: uDecA slot 10, 3.53063 / 1.54434 against 3.55063 / 1.53434). Here the scene is this build's, in its order
+  try { applyDecals(); } catch (e) { console.error('CAGE_UI: the markings did not place -', e); }
   // THE WEATHERING'S SOURCES ARE MEASURED AFTER THE LAYERS, and have to be:
   // the exhausts and the wheels do not exist until the engine and gear
   // layers have run (G345; craft space, so no field lookup any more)
