@@ -1,7 +1,7 @@
 JOB destto-cure-1 (* Pilot, sent by * A0 REDS); out claude/ci-results-destto-cure-1
-start 2026-12-26T19:43:46Z; RUNNING
+start 2026-12-26T19:43:46Z; end 2026-12-26T20:29:02Z
 (a) ref claude/pilot-destto-1 = a5f100f80664e1f2bcdeab9c811c48d2dcc75010; HEAD in its worktree: a5f100f80664e1f2bcdeab9c811c48d2dcc75010
     cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --verbose --only=DESTTO && node tools/_destto_check.js --selftest
-(b) checkout -f d99873f0c9d704122ad291e5aefc232ecc959616; HEAD: not yet; then git show a5f100f80664e1f2bcdeab9c811c48d2dcc75010:flyDiy/tools/_destto_check.js > flyDiy/tools/_destto_check.js; build; the same DESTTO run (no checkout after the build); then git checkout -- flyDiy/tools/_destto_check.js
+(b) checkout -f d99873f0c9d704122ad291e5aefc232ecc959616; HEAD: d99873f0c9d704122ad291e5aefc232ecc959616; then git show a5f100f80664e1f2bcdeab9c811c48d2dcc75010:flyDiy/tools/_destto_check.js > flyDiy/tools/_destto_check.js; build; the same DESTTO run (no checkout after the build); then git checkout -- flyDiy/tools/_destto_check.js
 each side in its own detached worktree (testing only, builds never committed); nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none

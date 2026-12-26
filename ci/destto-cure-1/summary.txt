@@ -1,1 +1,21 @@
-RUNNING since 2026-12-26T19:43:46Z (WORKER-5)
+DONE destto-cure-1
+== (a) P a5f100f806, as committed
+  build rc 0
+  run_gates rc 1
+  selftest NOT RUN: the job's && chain stops at run_gates rc 1
+  GATE DESTTO: FAIL
+  GATE DESTTO: PASS
+  GATE DESTTO: PASS
+  FAIL rows, word for word:
+      FAIL air:metal: the re-planned arrival flies its legs: no leg given up on its timeout - 430.2 ENROUTE took 282 s — moving to DOWNWIND / 730.3 DOWNWIND took 300 s — moving to BASE
+
+== (b) d99873f0c9 + only P's new _destto_check.js
+  build rc 0
+  run_gates rc 1
+  gate file restored: 0 changes left
+  GATE DESTTO: PASS
+  GATE DESTTO: FAIL
+  GATE DESTTO: PASS
+  FAIL rows, word for word:
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+
