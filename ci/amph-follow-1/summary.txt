@@ -1,6 +1,30 @@
-RUNNING amph-follow-1 (WORKER-3 box, own container, no helper) on 96812c05dffe64265b1e4599aeec42b3b6685bf6 (claude/amph-follow-1)
+DONE amph-follow-1 (WORKER-3 box, own container, no helper) on 96812c05dffe64265b1e4599aeec42b3b6685bf6 (claude/amph-follow-1)
+GATE COMMITHYGIENE: PASS
+GATE STARTER: PASS
+GATE FLOATKIT: PASS
+GATE RETRACT: PASS
+GATE PARTS: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE FLOATS: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+STARTER   PASS     1.2 s
+FLOATKIT  PASS   181.6 s
+RETRACT   PASS   713.5 s
+PARTS     PASS    13.6 s
+NEWPLANE-BUILDS PASS   117.8 s
+FLOATS    PASS    42.8 s
+total           1071.4 s
+wall             713.5 s  (jobs 2)
+
+BATTERY: PASS
+
+== FLOATKIT log, AMPH section:
 
 == meta:
 sha: 96812c05dffe64265b1e4599aeec42b3b6685bf6
 out: claude/ci-results-amph-follow-1
 18:21:06 ref claude/amph-follow-1 = 96812c05dffe64265b1e4599aeec42b3b6685bf6 (matches 96812c05df)
+18:21:11 tree /workspace/wt-planes-ws332-r1-b3 HEAD 96812c05dffe64265b1e4599aeec42b3b6685bf6
+18:33:15 cmd exit 0 724 s

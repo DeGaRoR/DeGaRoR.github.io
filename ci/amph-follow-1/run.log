@@ -1,0 +1,64 @@
+tools/flight_core.js (5415.4 KB), index.html (22086.1 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 719e0633b2e7 (512 named inputs), 2638 ms
+[run_gates] 0/7 jobs done · running RETRACT 30 s, FLOATS 30 s
+[run_gates] 1/7 jobs done · running RETRACT 60 s, NEWPLANE-BUILDS 17 s
+[run_gates] 1/7 jobs done · running RETRACT 90 s, NEWPLANE-BUILDS 47 s
+[run_gates] 1/7 jobs done · running RETRACT 120 s, NEWPLANE-BUILDS 77 s
+[run_gates] 1/7 jobs done · running RETRACT 150 s, NEWPLANE-BUILDS 107 s
+[run_gates] 4/7 jobs done · running RETRACT 180 s, FLOATKIT 5 s
+[run_gates] 4/7 jobs done · running RETRACT 210 s, FLOATKIT 35 s
+[run_gates] 4/7 jobs done · running RETRACT 240 s, FLOATKIT 65 s
+[run_gates] 4/7 jobs done · running RETRACT 270 s, FLOATKIT 95 s
+[run_gates] 4/7 jobs done · running RETRACT 300 s, FLOATKIT 125 s
+[run_gates] 4/7 jobs done · running RETRACT 330 s, FLOATKIT 155 s
+=== COMMITHYGIENE ===
+note: 1 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== STARTER ===
+3 starters, 4 architectures, 3 doors
+GATE STARTER: PASS
+=== FLOATKIT ===
+
+FLOATKIT: 60/60 ok
+GATE FLOATKIT: PASS
+[run_gates] 6/7 jobs done · running RETRACT 360 s
+[run_gates] 6/7 jobs done · running RETRACT 390 s
+[run_gates] 6/7 jobs done · running RETRACT 420 s
+[run_gates] 6/7 jobs done · running RETRACT 450 s
+[run_gates] 6/7 jobs done · running RETRACT 480 s
+[run_gates] 6/7 jobs done · running RETRACT 510 s
+[run_gates] 6/7 jobs done · running RETRACT 540 s
+[run_gates] 6/7 jobs done · running RETRACT 570 s
+[run_gates] 6/7 jobs done · running RETRACT 600 s
+[run_gates] 6/7 jobs done · running RETRACT 631 s
+[run_gates] 6/7 jobs done · running RETRACT 661 s
+[run_gates] 6/7 jobs done · running RETRACT 691 s
+=== RETRACT ===
+  ok   the skin over a cell (skinTopAt) is the section's own top line (400 angles: within 2 mm)  (480 cells, worst 0.68 mm)
+  ok   a well held under its wheel names how far (the gearWellCut row's note)  (well clamped: wheel 20 cm proud)
+GATE RETRACT: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== NEWPLANE-BUILDS ===
+  ok     random 20813#4: composed and built (lsa nose flat biplane trike, empty 601 kg)
+  11 ok, 0 failed, 117.8 s
+GATE NEWPLANE-BUILDS: PASS
+=== FLOATS ===
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.9 s
+STARTER   PASS     1.2 s
+FLOATKIT  PASS   181.6 s
+RETRACT   PASS   713.5 s
+PARTS     PASS    13.6 s
+NEWPLANE-BUILDS PASS   117.8 s
+FLOATS    PASS    42.8 s
+total           1071.4 s
+wall             713.5 s  (jobs 2)
+
+BATTERY: PASS
