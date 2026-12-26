@@ -1,1 +1,1 @@
-QUEUED ws546w-1 on WORKER-7 at 2026-12-26T19:31:36Z: in a hold between reds-rr-6 L05 and L06 (after ringrock-1); all 17 gates registered and node-only
+RUNNING ws546w-1: started 2026-12-26T20:46:26Z on WORKER-7 (own container, no helper), in a hold between reds-rr-6 L05/L06; tree 6e8065ce502d04414e84220f3d8c0b6b5846f32a (want 6e8065ce502d04414e84220f3d8c0b6b5846f32a)
