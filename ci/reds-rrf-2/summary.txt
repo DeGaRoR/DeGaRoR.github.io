@@ -1,8 +1,8 @@
-PARTIAL (line 2 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
+PARTIAL (line 3 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
 NOTE: README says each list runs BUILT,COMMITHYGIENE before its build; reds-rrf-2.txt has no such line, so none was run (the list's literal lines only).
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
-line 3: for n in 2 54 18 97 123; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   [not run yet]
+line 3: for n in 2 54 18 97 123; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   [running]
 line 4: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU   [not run yet]
 line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,GRASSSIDES,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,IMPHOLD,DMGPOD   [not run yet]
 line 6: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM   [not run yet]
@@ -15,8 +15,13 @@ line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCON
 line 13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDESC,FLOATCG,HISTPENDING,PICFRESH   [not run yet]
 
 == one row per gate (its own GATE line; a sharded gate: every shard's line; 'alone' = the re-run alone, --jobs=1):
+DERIVED list:2: PASS
+DERIVED list:54: PASS
+DERIVED list:18: PASS
+DERIVED list:97: PASS
+DERIVED list:123: PASS
 
-count so far: PASS 0 / FAIL 0 / NO VERDICT 0
+count so far: PASS 5 / FAIL 0 / NO VERDICT 0
 
 == meta:
 sha: 3774b173dfda0b20123646bda30abf49dc4914f7
@@ -24,4 +29,7 @@ out: claude/ci-results-reds-rrf-2
 21:25:41 HEAD 3774b173dfda0b20123646bda30abf49dc4914f7 (tree /workspace/wt-planes-ws332-r1-b3)
 21:25:46 line 1 exit 0 3 s
 21:25:48 line 2 exit 0 0 s
+21:25:50 line 3 waits for ws652-3g to end (nothing beside the gates)
+21:32:10 ws652-3g ended; line 3 starts
+22:01:23 line 3 exit 0 1753 s
 
