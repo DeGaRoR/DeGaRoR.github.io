@@ -1,0 +1,1 @@
+gc-1 RUNNING since 2026-12-26T19:24:23Z (not a verdict). Branch claude/perf-groundceil-1 = 28428f22f7 vs master e1957d192a.
