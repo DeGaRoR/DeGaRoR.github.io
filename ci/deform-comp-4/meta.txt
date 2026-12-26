@@ -1,0 +1,5 @@
+job deform-comp-4 (from * A0 REDS)
+ref 037742890f8e121f2dc43c056275ac7e1ff7a052 claude/scratch-deform-comp-4
+start 2026-12-26T01:48:28Z
+nproc 4
+cmd: bash ci_tools/deform-comp/run.sh (from the repo root of a detached worktree; it checks out 00457e2f31 and builds it, never committed)

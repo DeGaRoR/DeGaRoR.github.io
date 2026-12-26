@@ -1,0 +1,1 @@
+RUNNING since 2026-12-26T01:48:28Z - deform-comp-4 (from * A0 REDS) at [CLOUD] WORKER-9, own container, no helper; ref 037742890f8e121f2dc43c056275ac7e1ff7a052 (claude/scratch-deform-comp-4, HEAD checked); live 00457e2f31 alone
