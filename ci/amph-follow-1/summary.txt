@@ -20,7 +20,17 @@ wall             713.5 s  (jobs 2)
 
 BATTERY: PASS
 
-== FLOATKIT log, AMPH section:
+== FLOATKIT log, AMPH section: (the battery ran without --verbose, so run_gates printed only 'FLOATKIT: 60/60 ok'; FLOATKIT re-run alone on the same built tree 96812c05df: run_gates --no-build --verbose --only=FLOATKIT --jobs=1, exit 0, 34 s, 'GATE FLOATKIT: PASS'; whole log in floatkit_verbose.log)
+AMPH
+  ok     the float layer publishes its amphibian table (CAGE_FLOAT_AMPH)
+  ok     every catalogue model says what it is sold as (23 models)
+  ok     a Wipline sold both ways keeps the player's straight / amphibian choice, on Wipline's wheels (0->0, 1->1, EDO style->1)
+  ok     the EDO 2000 (straight floats only) takes the wheels off
+  ok     the 7000 and the 10000 (amphibian only) put Wipline's wheels on
+  ok     the EDO 78 (the XC-47C's) puts the EDO-style wheels on
+  ok     the amphibian row folds its options (optHide)
+  ok     the row offers what the maker sold: Wipline 2350 ..x, EDO 2440 .xx, Wipline 7000 x.x, custom ... (x = folded)
+  ok     a card saved with EDO-style wheels on a Wipline still shows its own value (...)
 
 == meta:
 sha: 96812c05dffe64265b1e4599aeec42b3b6685bf6
