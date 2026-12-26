@@ -21,3 +21,5 @@ line 10 start 23:06:46Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 10 exit 0 23:11:29Z
 line 11 start 23:11:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,TREEWALK
 line 11 exit 0 23:17:53Z
+line 12 start 23:17:55Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,DESIGNSIM,PILLAR,POD,REALBAND,STICKERFIT
+line 12 exit 0 23:37:04Z
