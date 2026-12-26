@@ -6662,8 +6662,10 @@ function clampSpec(spec) {
     if (e === S.engines[0] && (e.mount || 'nose') === 'nose' && isFinite(+e.shaftDy) && Math.abs(+e.shaftDy) > 1e-6)
       e.shaftDy = genClamp(+e.shaftDy, -0.4, 0.4);
     else delete e.shaftDy;
-    if (typeof POWERPLANTS !== 'undefined' && !POWERPLANTS[e.type])
+    if (typeof POWERPLANTS !== 'undefined' && !POWERPLANTS[e.type]) {
+      delete e.typeOwn;      // (ENGINE-MIX E4-1: an own engine whose key is gone follows engine 1, never the A-65)
       e.type = 'a65_sensenich74';
+    }
     if (!['nose', 'pusher', 'wingTop', 'wing', 'fin'].includes(e.mount)) e.mount = 'nose';   // (HULL-B22: 'fin')
     e.place.dx = genFieldClamp('engines[].place.dx', e.place.dx);
     e.place.dy = genFieldClamp('engines[].place.dy', e.place.dy);

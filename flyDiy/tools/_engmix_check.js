@@ -11,13 +11,14 @@
 //   OFF        GEN_RULES.engMix false (the shipped value): the push-pull with `typeOwn` on its rear entry and an O-540 there
 //              resolves, builds, weighs and costs exactly as the same card without either - the flag dropped by the clamp
 //   ON         the test case (A0, 25 Dec): the push-pull fixture with a BIGGER REAR ENGINE (O-540 behind the IO-360):
-//              the rear entry keeps its type, S.engPlants [null, O-540]; the aeroplane's mass moves by exactly the dry +
-//              installation difference plus the rear propeller's mass difference; the frame keeps its node count; every node
-//              whose mass moved is the rear engine's (aft of the cabin, within 1.2 m of its flange); the cost moves by the
-//              engines' price difference plus the rear propeller's; the CG moves aft; the rear propeller is synthesised on
-//              the O-540's power (its static thrust over the front one's)
+//              the rear entry keeps its type, S.engPlants [null, O-540]; the frame keeps its node count; the rear engine's CG
+//              node carries exactly the dry + installation difference, at the O-540's own CG behind the flange; the members the
+//              structure re-sizes for the heavier aeroplane are reported, not asserted (engmix-2: +11.5 kg); the cost moves by
+//              at least the price difference, and THE PRICE ALONE (a probe row: the front engine's at +10000) moves it by
+//              exactly 10000 with every node mass the same; the CG moves aft; the rear propeller is synthesised on the
+//              O-540's power (its static thrust over the front one's)
 //   NO-OPS     on, and still entry 0's engine: `typeOwn` naming entry 0's own type; `typeOwn` on entry 0; a pack (EMRAX) on a
-//              petrol aeroplane (a mixed set is a hybrid, its own item); an unknown key - each reads as the plain card
+//              petrol aeroplane (a mixed set is a hybrid, its own item); an unknown key (60_gen_spec drops the flag before it makes the key an A-65) - each reads as the plain card
 //   PAIR       on: the trimotor's port nacelle given its own type takes its starboard partner with it (a pair is one type),
 //              and the nose stays its own
 //   NEG        the OFF row's comparison catches a clamp that keeps the flag: the same comparison with the switch forced on
@@ -79,17 +80,33 @@ ok(same(plain, plainOn), 'the plain card with the switch on is the plain card, t
   // the structure's own answer, reported and not asserted)
   const xr = S.engines[1].x, moved = [];
   on.nm.forEach((v, i) => { if (Math.abs(v - plain.nm[i]) > 1e-9) moved.push(i); });
-  const near = moved.filter(i => Math.abs(on.def.nodes[i].p[0] - xr) <= 1.2), far = moved.filter(i => !near.includes(i));
-  const dNear = near.reduce((a, i) => a + on.nm[i] - plain.nm[i], 0), dFar = far.reduce((a, i) => a + on.nm[i] - plain.nm[i], 0);
-  ok(near.length > 0 && Math.abs(dNear - dEng - dProp) < 1e-6,
-     'round the rear flange (x ' + r3(xr) + ', 1.2 m) the mass moves by the dry + installation difference ' + r3(dEng) + ' kg and the rear propeller\'s ' +
-     r3(dProp) + ' kg (' + near.length + ' nodes, ' + r3(dNear) + ' kg)');
-  console.log('  note   the rest of the frame: ' + far.length + ' nodes, ' + r3(dFar) + ' kg (' + far.slice(0, 6).map(i => on.def.nodes[i].tag).join(',') +
-              '); total ' + r3(plain.m) + ' -> ' + r3(on.m) + ' kg');
+  // THE ENGINE'S OWN LUMP: the rear engine's CG node (61_gen_frame hangEngine's 'CGE', its members massless) carries
+  // exactly its installed mass; the frame's members re-sized for the heavier aeroplane are the structure's own answer
+  // (engmix-2, 26 Dec: +11.5 kg of members, 5.2 kg of them round the pusher's mount), reported and not asserted
+  const cge = on.def.nodes.map((n, i) => i).filter(i => /^CGE/.test(on.def.nodes[i].tag || '') && Math.abs(on.def.nodes[i].p[0] - xr) <= 1.2);
+  const dC = cge.reduce((a, i) => a + on.nm[i] - plain.nm[i], 0);
+  ok(cge.length === 1 && Math.abs(dC - dEng) < 1e-6,
+     'the rear engine\'s CG node (' + cge.length + ' within 1.2 m of its flange at x ' + r3(xr) + ') carries the dry + installation difference: ' + r3(dC) + ' kg against ' + r3(dEng) + ' kg');
+  const cgeP = cge.length === 1 ? cge[0] : -1;
+  ok(cgeP >= 0 && on.def.nodes[cgeP].p[0] !== plain.def.nodes[cgeP].p[0] || S.engPlants[1].cgAft === plain.S.engCgAft,
+     'it hangs at the O-540\'s own CG behind the flange (x ' + r3(cgeP >= 0 ? plain.def.nodes[cgeP].p[0] : NaN) + ' -> ' + r3(cgeP >= 0 ? on.def.nodes[cgeP].p[0] : NaN) +
+     '; cgAft ' + r3(plain.S.engCgAft) + ' -> ' + r3(S.engPlants[1].cgAft) + ' m)');
+  const dAll = on.nm.reduce((a, v, i) => a + v - plain.nm[i], 0);
+  console.log('  note   the structure\'s answer to ' + r3(dEng + dProp) + ' kg more engine: ' + r3(dAll - dEng - dProp) + ' kg of members over ' + (moved.length - cge.length) +
+              ' nodes; total ' + r3(plain.m) + ' -> ' + r3(on.m) + ' kg');
   const dPrice = (C.POWERPLANTS[BIG].price || 0) - (C.POWERPLANTS[pp.engines[0].type].price || 0);
   const dPropC = S.engProps && S.engProps[1] ? (S.engProps[1].price || 0) - (S.prop.price || 0) : 0;
-  ok(Math.abs(on.cost - plain.cost - dPrice - dPropC) < Math.max(1, 0.02 * Math.abs(dPrice + dPropC) + 1) && on.cost > plain.cost,
-     'the cost moves by the engines\' price difference ' + r3(dPrice) + ' and the propeller\'s ' + r3(dPropC) + ': ' + r3(plain.cost) + ' -> ' + r3(on.cost));
+  ok(on.cost - plain.cost >= dPrice + dPropC - 1e-6,
+     'the cost moves by at least the engines\' price difference ' + r3(dPrice) + ' and the propeller\'s ' + r3(dPropC) + ': ' + r3(plain.cost) + ' -> ' + r3(on.cost) +
+     ' (the members\' ' + r3(on.cost - plain.cost - dPrice - dPropC) + ')');
+  // THE PRICE ALONE: a probe row, the front engine's own row under another key at +10000 (the same mass, power and
+  // everything else), as the rear engine - the frame does not move a gram and the cost moves by exactly 10000
+  C.POWERPLANTS.engmix_probe = Object.assign({}, C.POWERPLANTS[pp.engines[0].type], { price: (C.POWERPLANTS[pp.engines[0].type].price || 0) + 10000 });
+  try {
+    const pr = run(withOwn(pp, 1, 'engmix_probe'), true);
+    ok(pr.S.engPlants && pr.S.engPlants[1] && pr.nm.every((v, i) => v === plain.nm[i]) && Math.abs(pr.cost - plain.cost - 10000) < 1e-6,
+       'the price alone (the front engine\'s row at +10000 as the rear one): every node mass the same, the cost +' + r3(pr.cost - plain.cost));
+  } finally { delete C.POWERPLANTS.engmix_probe; }
   ok(on.cgx > plain.cgx, 'the CG moves aft: x ' + r3(plain.cgx) + ' -> ' + r3(on.cgx) + ' m');
   const q1 = S.engProps && S.engProps[1];
   ok(q1 && Math.abs(q1.powerW - E1.powerW * C.genAgingOf(S).powerK) < 1e-6 && q1.Tstatic > S.prop.Tstatic,
