@@ -1,3 +1,8 @@
 HEADCHECK git rev-parse HEAD = 6a73763c91b703d52c9bf6ee90dd64ae8373a352 = the job's ref 6a73763c91b703d52c9bf6ee90dd64ae8373a352
 MASTERFETCH origin/master = e1957d192a46e09ff299bcc73bb32e49b884e126 (2026-12-26T20:40:03Z)
 === CMD 2026-12-26T20:40:03Z: W=$PWD; O=$W/ci/garage-picfresh-1d; mkdir -p $O; git rev-parse HEAD | sed 's/^/git rev-parse HEAD = /' > $O/head.txt; echo "RUNNING garage-picfresh-1d (started $(date -u +%T)): A0 Assist, claude/a0-hp3-jobs 663cb5174 garage-picfresh-1d.txt; ref claude/ci/picfresh-1 6a73763c9 (sources only: built here, never committed); 10 steps from flyDiy/ as written, own tree at the ref; the --sw out/sw_old.js steps are EXPECTED to FAIL; the warm step capped at 50 min (timeout 3000); pushed after every step" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W garage-picfresh-1d RUNNING
+pushed (RUNNING): d5e74e87b6
+=== CMD exit=0 2026-12-26T20:40:06Z
+=== CMD 2026-12-26T20:40:06Z: W=$PWD; O=$W/ci/garage-picfresh-1d; mkdir -p $O; echo "STEP 1 start $(date -u +%T): node tools/build.js" | tee -a $O/steps.txt; cd flyDiy; K0=$(dmesg | grep -c 'Killed process'); node tools/build.js > $O/S1.log 2>&1; e=$?; echo "STEP 1 exit $e | memory kills $(( $(dmesg | grep -c 'Killed process') - K0 ))$(grep -E '^GATE [A-Z0-9_-]+: ' $O/S1.log | sed 's/^GATE / | /' | paste -sd' ')" | tee -a $O/steps.txt; [ -d out/warm ] && { mkdir -p $O/warm; cp out/warm/*.json $O/warm/ 2>/dev/null; }; cd $W; { echo "RUNNING garage-picfresh-1d ($(date -u +%T)): step 1 of 10 done"; cat $O/steps.txt; } > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W garage-picfresh-1d "step 1"
+STEP 1 start 20:40:06: node tools/build.js
+STEP 1 exit 0 | memory kills 0

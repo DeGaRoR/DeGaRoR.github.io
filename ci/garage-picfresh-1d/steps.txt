@@ -1,0 +1,2 @@
+STEP 1 start 20:40:06: node tools/build.js
+STEP 1 exit 0 | memory kills 0
