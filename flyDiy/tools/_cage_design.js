@@ -864,7 +864,9 @@ const CLASS_ROWS = [
                     seatLayout: 1, paxCount: 2, halfW: 0.92, roofHalfW: 0.90,
                     pilotLen: 0.46, paxLen: 1.00, intCons: 3,
                     engPreset: 'P&W R-985' }),
-            spec: { fuel: { litres: 320 },
+            // (the fuel in the wing, as the user's Twin Otter carries it: in the nose it swung the margin 8 points between
+            // full and reserves on the single, 24 on the twin - ws652-4)
+            spec: { fuel: { litres: 320, tank: 'wing' },
                     systems: { fit: 'ifr' }, cabin: { baggage: 80 } } } },
   // 2026-09-04: LIVE (the user: "we have a sailplane model from the old days
   // ... and electrical engines"). A single seat under a full canopy, a slender

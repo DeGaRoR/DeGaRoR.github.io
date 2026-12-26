@@ -290,6 +290,8 @@ const RULES = [
   // (WS-652 part 2: the Utility / cargo class carries them too - the Twin Otter's frame, UTIL_BIG)
   ['engArch', 'three', c => c.class && c.class !== 'n23' && c.class !== 'util' && 'three engines want a Normal-category or Utility airframe'],
   ['engArch', 'four', c => c.class && c.class !== 'n23' && c.class !== 'util' && 'four engines want a Normal-category or Utility airframe'],
+  // [VAL] ws652-3: the Utility four's discs ran through the body and it never left the ground - greyed until measured
+  ['engArch', 'four', c => c.class === 'util' && 'four engines on the Utility frame: the discs strike the body (measured) - three, or a twin'],
   // [VAL] a pusher on a tailwheel: the disc swings down to the ground as the tail sits (validation A: the ulm pusher
   // taildragger sat 9.5 deg tail-down with the pilot unable to raise it - the Pod-and-boom and Archaeopteryx cards are
   // tricycles, and so is every pusher pod)
@@ -372,7 +374,7 @@ function defaultFor(ch, rowKey) {
   if (cls === 'util' && UTIL_MULTI.has(ch.engArch)) {
     if (rowKey === 'engType') want = 'turbine';
     if (rowKey === 'gear') want = 'trike';
-    if (rowKey === 'bays') want = 4;
+    if (rowKey === 'bays') want = 3;   // (ws652-4: four bays' full cabin ran behind the neutral point at any wing station)
   }
   const opts = optsOf(rowKey);
   const ok = v => opts.some(o => o.value === v) && !why(ch, rowKey, v);
@@ -649,7 +651,7 @@ const UTIL_BIG = {
   // (the wing 2 m aft of the tile's place, over the cabin's front half as the user's card has it - wgDx -2.45 there: the
   // engines and the wing's fuel ride with it, so the full cabin's CG stays near the wing; the balance fit trims from here)
   cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3, wgDx: -2.0 },
-  spec: { fuel: { litres: 787 }, cabin: { baggage: 120 } },
+  spec: { fuel: { litres: 787, tank: 'wing' }, cabin: { baggage: 120 } },
 };
 const DIHEDRAL = { high: 1.5, parasol: 1.5, mid: 3, low: 5, biplane: null };
 const SECTION = { box: 0, roundTop: 1, round: 3, open: 0 };
@@ -736,6 +738,9 @@ function compose(chIn) {
   // WS-652 part 2: a Utility twin, three or four stands on the user's Twin Otter v2 frame (UTIL_BIG)
   const big = ch.class === 'util' && UTIL_MULTI.has(ch.engArch);
   if (big) Object.assign(cage, UTIL_BIG.cage);
+  // ...and its tail: the stabiliser's chord x 1.4 (the user's Beaver flies 1.14 x 1.61 of span; ws652-4: the single
+  // radial passes the flare and the full-cabin corner together at 1.4, fails the flare at 1.0)
+  if (ch.class === 'util') cage.stChord = 1.4;
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
   const tint = { ...D().BODY_PAINT(ch.colour), wingSkin: { tint: ch.colour }, finSkin: { tint: ch.colour },
                  stabSkin: { tint: ch.colour } };
