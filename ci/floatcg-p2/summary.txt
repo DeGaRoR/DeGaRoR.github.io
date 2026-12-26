@@ -1,0 +1,21 @@
+RUNNING floatcg-p2 (WORKER-3 box, own worktree, no helper) on 59dafe0e0d (claude/ci-input-floatcg-m1: the PC-6 float fix merged onto master e1957d192a)
+columns: floatcg-p2 (59da) | master e195 (floatcg-p1's master column, the base; '-' = not run there)
+FLOATCG: - | n/a (no GATE FLOATCG on master)
+DERIVED list:58: - | FAIL
+DERIVED list:27: - | FAIL
+DERIVED list:25: - | PASS
+DERIVED list:6: - | PASS
+DERIVED list:4: - | PASS
+FLOATS: - | PASS
+FLOATSCLASSIC: - | PASS
+FLOATKIT: - | PASS
+SEAPLANE: - | PASS
+JOINPARITY: - | PASS
+SAVE: - | PASS
+INSTANT: - | PASS
+HULL: - | PASS
+COMMITHYGIENE: - | PASS
+
+== meta:
+sha: 59dafe0e0dad564d2af935c03245d1caa85b5ee9
+out: claude/ci-results-floatcg-p2
