@@ -14,3 +14,5 @@ LINE 6 exit 0 | memory kills 0 | GATE lines: 1
 LINE 6/15 start 18:43:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUNDTRIP
 LINE 7/15 start 18:45:04: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,ROUGHWHEEL,HYDROTRIM,DMGNOSEOVER,PHYSPAGES,DMGFABRIC,COVERGROW,PREMISES,PILLAR,DRIVE-TRIP,REAL
 LINE 7 exit 1 | memory kills 0 | GATE lines: 11
+LINE 8/15 start 19:08:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
+PAUSED after line 7 of 15 for A0 REDS' reds-rr-4 (19:08:42); goes on from line 8
