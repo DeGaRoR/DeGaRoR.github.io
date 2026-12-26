@@ -647,11 +647,20 @@ function fairFor(ch) {
 // WS-652 part 2 (the user, 25 Dec: "a starter for bigger planes"): THE UTILITY TWIN'S FRAME, the user's Twin Otter v2
 // (builds/player/twin_otter_v2_2026-12-24.json): 19.7 x 2.0 m rectangular wing (the big box past 18 m, GEN_WING_ENVELOPE.big),
 // the cabin 1.2 wide under a 1.1 roof, a 0.7 m cockpit and 0.95 m bays, 787 L in the wing. The airframe only (WS-650)
+// the single's fuel where the user's Beaver carries it (builds/player/beaver_c-iyuk: two tanks under the cabin floor
+// and one aft, 318 L): the nose bay swung the full cabin's corner behind the neutral point (ws652-3d, -0.001..-0.06)
+const UTIL_TANKS = { fuel: { litres: 318, tank: 'nose' }, energy: { vessels: [
+  { bay: 'underFloor', capacity: 126, along: 0.55045, lv: 0.24, rot: 0, form: 'box', dims: { L: 1.01, W: 0.92, H: 0.16 } },
+  { bay: 'underFloor', capacity: 87, along: 1.74045, lv: 0.23, rot: 0, form: 'box', dims: { L: 1.2, W: 0.78, H: 0.11 } },
+  { bay: 'aftCabin', capacity: 105, along: 3.25335, lv: 0.14, rot: 0, form: 'deck', dims: { L: 1.09, W: 0.87, H: 0.13 } }] } };
 const UTIL_BIG = {
   // (the wing 2 m aft of the tile's place, over the cabin's front half as the user's card has it - wgDx -2.45 there: the
   // engines and the wing's fuel ride with it, so the full cabin's CG stays near the wing; the balance fit trims from here)
   cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3, wgDx: -2.0,
-          boomLen: 6.5, tailLen: 0.5 },   // (the card's tail arm: the tile's 3.98 left Vh 0.18 with the wing over the cabin, ws652-3c)
+          boomLen: 6.5, tailLen: 0.5,
+          // (the mains toward the card's station, s1Z -1.58: from the tile's 0.95 three passes of 0.45 stopped at -0.4 -
+          // ws652-3d: the radial twin's tip-back 11.5 deg, the 4-bay twin's CG behind its mains)
+          s1Z: -1.2 },   // (the card's tail arm: the tile's 3.98 left Vh 0.18 with the wing over the cabin, ws652-3c)
   spec: { fuel: { litres: 787, tank: 'wing' }, cabin: { baggage: 120 } },
 };
 const DIHEDRAL = { high: 1.5, parasol: 1.5, mid: 3, low: 5, biplane: null };
@@ -752,6 +761,7 @@ function compose(chIn) {
   if (ch.class === 'ul1' && ch.mission !== 'trainer')
     spec.systems = { elec: ch.engType === 'electric' ? { battery: 'lead' } : { battery: 'lead', alternator: 'gen20' } };   // (no belt on a motor)
   if (big) Object.assign(spec, JSON.parse(JSON.stringify(UTIL_BIG.spec)));
+  else if (ch.class === 'util') Object.assign(spec, JSON.parse(JSON.stringify(UTIL_TANKS)));
   return { choices: ch, cleared, sel, over: { cage, spec }, cowlPreset: cowlPresetFor(ch),
            model: model ? model.name : null };
 }
