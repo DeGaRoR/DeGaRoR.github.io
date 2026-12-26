@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-26T19:37:11Z
+2026-12-26T19:44:53Z
 RUNNING: reds-grace-cure (A0 REDS, to the front) since 19:31Z
 QUEUE PLACES: 1 WORKER-4: reds-grace-cure RUNNING (* A0 REDS, to the front: 6d64ab09f7, SIDE=cure run.sh) since 19:31Z / 2 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, now a PREVIEW: 186e652de6, 15 lines, 57 gates and DERIVED on 5 lists) / 4 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 5 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 6 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 7 helper 27: tmfine-1 RUNNING (* World · rocks & ground: 347901026c) since 19:28Z / 8 helpers 9 and 19: idle / 9 helper 26: disconnected, takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
@@ -55,5 +55,5 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
 - w16ref-1 DONE (helper 27, 15bfd964f): w16 strip p95 V0 7.1 / Va 3.0 / Vb 7.1 / Vc 3.0; all-strip tris 10.6M / 18.7M / 13.5M / 24.6M; (2) needed tris.js (node -e argv fault in the job's command)
 - recut2-base DONE 01:31Z (Pilot reds helper, 7e6f6ec09): PASS 16 / FAIL 15 / NO VERDICT 0; TOUR PASS in 5150 s on its 3rd run (first two cut at its own 3600 s)
-- stonecensus-1 DONE 18:53Z (World rocks & ground, helper 27, 4aa302df9): census exit 0 in 4 min 58 s; 1 SETS + 3 CENSUS2 lines
+- stonecensus-1 DONE 18:53Z (World rocks & ground, helper 27, 4aa302df9): census output whole, EXIT CODE UNKNOWN (helper logging error), rerun queued on helper 27; 4 min 58 s; 1 SETS + 3 CENSUS2 lines
 - garage-picfresh-1 DROPPED 19:3xZ (A0 Assist: moved to WORKER-3 as picfresh-1b); never started here
