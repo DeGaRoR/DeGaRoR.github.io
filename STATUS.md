@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:08:26Z (UTC)
+- updated: 2026-12-26T18:15:09Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: probematch-fc (* Livery (for Brutus-2 batch 2; changed on A0's order ~15:5xZ: tree d2a89b5dc, INSTANT added); ref d2a89b5dc)
-- last progress: 2026-12-26T18:08:26Z probematch-fc: batch 1 starts
+- running: probematch-fc (* Livery; alone; ~30 min), then card2-1/-3/-2/-4
+- last progress: 2026-12-26T18:15:09Z fullt4-7 was already DONE at 22:20Z 25 Dec; card2 next after probematch-fc
 
 ## Queue (in order)
 RUNNING: probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
@@ -184,3 +184,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - SAVING MODE (2026-12-25T21:41:47Z), * A0 REDS: 'let your running job end, then STOP; HOLD fullt4-7 and card2-1..4 until after 26 Dec 19:00 local (credits)'. fullt4-7 (running, line 11 of 12) is let to end; then nothing starts. Held, in order: probematch-fc, card2-1, card2-3, card2-2, card2-4, regroup-oo-b's reruns, Deform's pair (jobs/held-saving/).
 - 2026-12-25T22:17:28Z: WORKER-6 set itself a wake-up for 26 Dec 18:05Z (19:05 local, +01:00) to resume the held lane; finish-t47.sh closes reds-fullt4-7 on its own when its runner exits.
 - 2026-12-26T18:06:34Z: SAVING MODE over (26 Dec 19:00 local); no newer order. The container had restarted just before (up 0 min); /workspace/worker6 intact. reds-fullt4-7's DONE line was on the remote (d60ef4e45). The lane resumed: probematch-fc first.
+- 2026-12-26T18:15:09Z, * A0 REDS 'SAVING MODE OVER; fullt4-7, then card2-1..4': fullt4-7 was already DONE at 22:20Z 25 Dec (REDS FULL T4 7 DONE, PASS 53 / FAIL 2 NODUMMY, DMGSCAR / NV 0, on claude/ci-results-reds-fullt4-7 @d60ef4e45). probematch-fc (queued earlier on A0's order for * Livery) had started at 18:08Z and ends first (~30 min); card2-1, -3, -2, -4 on 13c6d017d follow at once.
