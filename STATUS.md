@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:23:02Z (UTC)
+- updated: 2026-12-26T18:34:13Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: probematch-fc (ending), then deform-standb3-b (URGENT)
-- last progress: 2026-12-26T18:23:02Z deform-standb3-b queued right after probematch-fc's one line
+- running: probematch-fc (* Livery (for Brutus-2 batch 2; changed on A0's order ~15:5xZ: tree d2a89b5dc, INSTANT added); ref d2a89b5dc)
+- last progress: 2026-12-26T18:34:13Z probematch-fc: batch 1 done
 
 ## Queue (in order)
 RUNNING: probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7; ends first) -> deform-standb3-b (* A0 REDS, URGENT: a live regression; a5aa78e85, run_b.sh 6 points) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
