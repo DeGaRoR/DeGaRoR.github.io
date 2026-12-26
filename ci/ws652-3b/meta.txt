@@ -1,0 +1,2 @@
+sha: bc6d6990f89d7fc69b7ce7521ed0ef97fdb592c9
+out: claude/ci-results-ws652-3b
