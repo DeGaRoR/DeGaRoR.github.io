@@ -448,7 +448,7 @@ const SIM_LINK = (() => {
       const F = flight, sim = F.sim, V = F.view;
       const own = k => Object.getOwnPropertyDescriptor(sim, k);
       saved = {};
-      for (const k of ['t', 'totalM', 'cgPos', 'cgVel', 'wheelsOnGround', 'wheelContacts', 'stats', 'step', 'setEngine', 'impulse', 'reset', 'ctl', 'certStamp', 'dmgState', 'wetFx', 'setFreight', 'drv', 'vView', 'engView', 'gear', 'gearEmergency']) saved[k] = own(k);
+      for (const k of ['t', 'totalM', 'cgPos', 'cgVel', 'wheelsOnGround', 'wheelContacts', 'stats', 'step', 'setEngine', 'impulse', 'reset', 'ctl', 'certStamp', 'dmgState', 'wetFx', 'setFreight', 'drv', 'vView', 'engView', 'gear', 'gearEmergency', 'water']) saved[k] = own(k);
       const realCtl = sim.ctl, orig = { setEngine: sim.setEngine, reset: sim.reset, setFreight: sim.setFreight };
       F.realCtl = realCtl;
       ctlP = ctlProxy(realCtl);
@@ -494,7 +494,9 @@ const SIM_LINK = (() => {
       // worker - the default - it read the gear down and locked and on the ground for the whole flight, so no retract was
       // wanted after the lift-off (the climb's !wow), an amphibian on the water waited for its wheels to read up before it
       // rolled (for ever) and its water final read them down (GUMPS: around). The lamps, horn and swing read out already
-      if (saved.gear && typeof saved.gear.value === 'function') def('gear', { writable: true, value: () => {
+      // (GATE AMPHGEARPAGE's selftest: window.FLYDIY_SIMW_PAGEGEAR = true keeps the page's own gear, the bug as it was)
+      const pageGear = typeof window !== 'undefined' && window.FLYDIY_SIMW_PAGEGEAR === true;
+      if (!pageGear && saved.gear && typeof saved.gear.value === 'function') def('gear', { writable: true, value: () => {
         const g = saved.gear.value(); if (!g) return null;
         const o = sim.out || {}, pos = Number.isFinite(o.gear) ? o.gear : g.pos;
         g.pos = pos; g.locked = pos > 0.98; g.up = pos < 0.02; g.moving = o.gearMov || 0; g.wow = !!o.gearWow;
@@ -504,6 +506,10 @@ const SIM_LINK = (() => {
       // ...and the emergency extension is the worker's gear's (the handle down rides the ctl as before)
       if (saved.gearEmergency && typeof saved.gearEmergency.value === 'function') def('gearEmergency', { writable: true, value: () => {
         saved.gearEmergency.value(); const c = { cmd: 'gearEmerg' }; stamp(c); V.send(c); } });
+      // ...and a glider's water ballast: the pilot reads sim.water.kg to dump it before the circuit (43_pilot) - the page's tank
+      // stayed full, the valve held open past dry and the report gave the full load; the worker's out.waterKg is the tank's
+      if (saved.water && saved.water.value) def('water', { get: () => { const w = saved.water.value;
+        if (w && sim.out && Number.isFinite(sim.out.waterKg)) w.kg = sim.out.waterKg; return w; } });
       def('impulse', { writable: true, value: (i, ix, iy, iz) => { const c = { cmd: 'impulse', i, ix, iy, iz }; stamp(c); V.send(c); } });
       // G1831 (DMG-D2a): the certificate that lands mid-flight is the worker's sim's to stamp (the page's mirror bends nothing)
       def('certStamp', { writable: true, value: Cc => { if (!Cc || !Cc.Ft) return false; const c = { cmd: 'cert', Ft: Cc.Ft, Fc: Cc.Fc }; stamp(c); V.send(c); return true; } });
