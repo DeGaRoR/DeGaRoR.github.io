@@ -25,3 +25,102 @@ GATE STOL: PASS
 [run_gates] 2/17 jobs done · running ENGUNITS 631 s, AUDIOENG 102 s
 [run_gates] 2/17 jobs done · running ENGUNITS 661 s, AUDIOENG 132 s
 [run_gates] 2/17 jobs done · running ENGUNITS 691 s, AUDIOENG 162 s
+[run_gates] 3/17 jobs done · running ENGUNITS 721 s, ENGCONFIG 1 s
+[run_gates] 3/17 jobs done · running ENGUNITS 751 s, ENGCONFIG 31 s
+[run_gates] 3/17 jobs done · running ENGUNITS 781 s, ENGCONFIG 61 s
+[run_gates] 3/17 jobs done · running ENGUNITS 811 s, ENGCONFIG 91 s
+[run_gates] 3/17 jobs done · running ENGUNITS 841 s, ENGCONFIG 121 s
+[run_gates] 3/17 jobs done · running ENGUNITS 871 s, ENGCONFIG 151 s
+[run_gates] 3/17 jobs done · running ENGUNITS 901 s, ENGCONFIG 181 s
+[run_gates] 3/17 jobs done · running ENGUNITS 931 s, ENGCONFIG 211 s
+[run_gates] 3/17 jobs done · running ENGUNITS 961 s, ENGCONFIG 241 s
+[run_gates] 3/17 jobs done · running ENGUNITS 991 s, ENGCONFIG 271 s
+=== JOIN ===
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+  ok     STAB-TYPE: the garage tag's type off the join's measured stabH, as loaded, and off the stored card: the Super Petrel (test copy) cruci (stabH stored 0.2981, joined 0.2978, delta 3.6e-4); a Cub conv (stabH stored 0.0000, joined -0.0394, delta 3.9e-2); a T-tail on the fin-tip seat t (stabH stored 0.9874, joined 0.9874, delta 0.0e+0)
+GATE JOIN: PASS
+[run_gates] 11/17 jobs done · running GEOPARITY 27 s, DESIGN 3 s
+=== GEOPARITY ===
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== ENGINE ===
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== ENGID ===
+  ok     P&W PT6A-34: no installation row moves the facts or the name
+  ok     pipistrel E-811: no installation row moves the facts or the name
+GATE ENGID: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (31) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== SAVE ===
+  ok     FREIGHT-STRAP: the strapped load writes nothing into the build the shelf saves (no genSpec, no GARAGE_SPEC, no seat / baggage row)
+  20 targeted rows, 1187 panel rows moved and put back, the whole envelope as a fixed point, 3 persist doors
+GATE SAVE: PASS
+=== COOL ===
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+GATE COOL: PASS
+=== HEATNET ===
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+=== PARTS ===
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== PROPFIT ===
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== TECH ===
+  ok   the same aeroplane without the occasion flag is not listed at segment 1
+all tech rows hold
+GATE TECH: PASS
+[run_gates] 16/17 jobs done · running PRICE 14 s
+=== PRICE ===
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== ENGCONFIG ===
+  ok    four      cut  2: beta 6.09 deg, r 7.13 deg/s, roll 9.3, hdg 1.48 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+GATE ENGCONFIG: PASS
+=== AUDIOENG ===
+  ok     §P9 SOURCE / srcalloc: red — AUDIO.update with the engine + prop sources, the twin 582 then the PT6 (rpm and thrust moving): 0 GCs over 2 x
+(190 s)
+GATE AUDIOENG: PASS
+
+──────── summary ────────
+STOL      PASS   372.3 s
+JOIN      PASS     9.9 s
+GEOPARITY PASS    44.4 s
+ENGINE    PASS     0.6 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.3 s
+SAVE      PASS     1.0 s
+COOL      PASS   155.9 s
+HEATNET   PASS     1.3 s
+PARTS     PASS    10.1 s
+ENGUNITS  PASS   992.4 s
+DESIGN    PASS    16.6 s
+PROPFIT   PASS     1.0 s
+TECH      PASS     1.7 s
+PRICE     PASS    16.8 s
+ENGCONFIG PASS   275.7 s
+AUDIOENG  PASS   191.7 s
+total           2091.8 s
+wall            1053.6 s  (jobs 2)
+
+BATTERY: PASS
