@@ -762,8 +762,15 @@
   // and the 3D trees' LEAF parts - spec (direct + environment), wrapK (x their wrap and sun-through-leaf), back (the low-sun shade); a trunk keeps its
   // own (isLeaf false: U_ONE / U_GZERO). 1 / 1 / 0 = as before. TREE_LEAF.plant.shrub / .tree
   const PLANT = { shrub: { spec: { value: 1 }, wrapK: { value: 1 }, sssK: { value: -1 }, back: { value: 0 } }, tree: { spec: { value: 1 }, wrapK: { value: 1 }, sssK: { value: -1 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
+  // PLANT-DESK tone (the user 26 Dec: "tune the shine ... and the individual darkness" live): x brightness, warmth (+ warmer, - cooler), saturation on the
+  // leaf parts' diffuse light; (1, 0, 1, 0) = as before, bit for bit. TREE_LEAF.grassTone, plant.shrub.tone, plant.tree.tone (x y z = brightness, warmth, saturation)
+  const U_TONE1 = { value: new THREE.Vector4(1, 0, 1, 0) }, U_GTONE = { value: new THREE.Vector4(1, 0, 1, 0) };
+  for (const k in PLANT) PLANT[k].tone = { value: new THREE.Vector4(1, 0, 1, 0) };
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
-  const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif';
+  const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif\n' +
+    '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * uGTone.x; reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
+    '  if (uGTone.z != 1.0) { const vec3 _lw = vec3(0.2126, 0.7152, 0.0722); reflectedLight.directDiffuse = mix(vec3(dot(reflectedLight.directDiffuse, _lw)), reflectedLight.directDiffuse, uGTone.z);\n' +
+    '    reflectedLight.indirectDiffuse = mix(vec3(dot(reflectedLight.indirectDiffuse, _lw)), reflectedLight.indirectDiffuse, uGTone.z); } }';   // (PLANT-DESK tone)
   const GROUND_FS = 'if (uGround > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), uGround)); nonPerturbedNormal = normal; }';
   // A PLANT'S OWN SHARE (VEG-LOOK): a uniform of its own with its share by day; at night the moon's rise (CROWN_MOON) lifts it as it lifts the trees'. The
   // trees' own day share (render_world LEAFK.crown) no longer reaches the grass, the ferns or the lawn (it had, by accident, since 19 Dec)
@@ -802,7 +809,7 @@
       { const cov = isLeaf && kind === 'cover';   // (GRASS-GROUND: a cover plant's own share of the ground's light)
         const PL = isLeaf && !cov ? PLANT[kind === 'shrub' ? 'shrub' : (kind || 'tree') === 'tree' ? 'tree' : ''] : null;   // (PLANT-SPEC)
         sh.uniforms.uWrap = cov ? U_WRAP_COVER : PL ? PL.wrap : U_WRAP; sh.uniforms.uSSS = cov ? U_SSS_COVER : PL ? PL.sss : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO;
-        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; }
+        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? U_GTONE : PL ? PL.tone : U_TONE1; }
       sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO; sh.uniforms.uBark = U_BARK;
       sh.uniforms.uBakeAlb = U_BAKEALB;
       sh.uniforms.uHue = mat.userData.uHue; sh.uniforms.uSat = mat.userData.uSat;
@@ -825,7 +832,7 @@
       // comes from the renderer's prefix; undefining it here, before the
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
-        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack;\n' +
+        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack;\nuniform vec4 uGTone;\n' +
         'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
@@ -866,7 +873,7 @@
     rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
-    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, plant: PLANT,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, plant: PLANT,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
