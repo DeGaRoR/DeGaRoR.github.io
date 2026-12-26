@@ -1,0 +1,1 @@
+job engmix-3 (* Engines · heat); tree 6ecc9a5ecf595418fd10790e237c476f9e2fbc5f (want 6ecc9a5ecf595418fd10790e237c476f9e2fbc5f); fix 7c5be5b7f in its history; nproc 4; UTC start 2026-12-26T15:43:17Z; run as bash ci/engmix3/run.sh "$PWD/out-engmix-3" from the tree root, unchanged
