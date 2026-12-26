@@ -25,7 +25,7 @@ const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 
 function run(src) {
   const fails = [], ok = (c, what) => { if (!c) fails.push(what); return !!c; };
-  const { BODY, ED, UI, APP, CSS, PH } = src;
+  const { BODY, ED, UI, APP, CSS, PH, PJ } = src;
   // ---- THREE VIEWS
   const tabs = (BODY.match(/<nav id="edViewTabs">([\s\S]*?)<\/nav>/) || [])[1] || '';
   // (LAB-HIST, the user 24 Dec: the Workshop's history tab sits in Wear's place there; the desktop's CSS never shows it - not one of
@@ -36,7 +36,12 @@ function run(src) {
   ok(/view = \['finish', 'design', 'wear'\]\.includes\(v\) \|\| \(v === 'history' && histView\(\)\) \? v : 'shape';/.test(ED), 'setView takes wear (and history in the Workshop only)');
   // ---- LAB-HIST (the user 24 Dec: "replace the now defunct wear tab with the history"): the Workshop shows the history tab in Wear's
   // place and no History section under its parts list; the desktop keeps the section and never shows the tab
-  ok(/html\.phone:where\(:not\(\.phfly\)\) #edTabHist \{ display:block; \}/.test(PH || ''), 'the Workshop shows the history tab');
+  // LAB-SWAP (the user 26 Dec: "swap plaque and history in the lab UI"): History is the Workshop's sheet tab (Parts | Edit | History),
+  // its view-bar button hidden there, and the plaque is Edit's third view in its place
+  ok(/html\.phone:where\(:not\(\.phfly\)\) #edTabHist \{ display:none !important; \}/.test(PH || ''), 'the Workshop takes history out of the view bar');
+  ok(/const TABS = \[\['parts', 'Parts'\], \['props', 'Edit'\], \['hist', 'History'\]\];/.test(PJ || ''), 'the Workshop has a History sheet tab');
+  ok(/if \(k === 'hist'\) \{ if \(wrapView\(\) !== 'history'\) setView\('history'\); \}/.test(PJ || ''), 'the History tab shows the editor\'s history view');
+  ok(/b\.id = 'edTabPlaque'/.test(PJ || '') && /vt\.appendChild\(b\)/.test(PJ || ''), 'the plaque is a view in Edit\'s bar');
   ok(/html\.phone:where\(:not\(\.phfly\)\) #edParts > #edHist \{ display:none !important; \}/.test(PH || ''), 'the Workshop has no History under its parts list');
   ok(/if \(view === 'history'\) \{/.test(ED) && /window\.EDIT_HISTORY\.into\(h\)/.test(ED), 'render dispatches the history view');
   ok(/let view = \['finish', 'wear'\]\.includes\(pref\(LS_VIEW\)\) \? pref\(LS_VIEW\) : 'shape';/.test(ED), 'a boot restores wear');
@@ -107,7 +112,8 @@ function physics() {
 }
 
 const SRC = { BODY: rd('src/viewer/body.html'), ED: rd('src/viewer/editor.js'), UI: rd('tools/_cage_ui.js'),
-              APP: rd('src/viewer/app.js'), CSS: rd('src/viewer/editor.css'), PH: rd('src/viewer/phone.css') };
+              APP: rd('src/viewer/app.js'), CSS: rd('src/viewer/editor.css'), PH: rd('src/viewer/phone.css'),
+              PJ: rd('src/viewer/phone.js') };
 if (SELF) {
   const sub = (f, a, b) => Object.assign({}, SRC, { [f]: SRC[f].replace(a, b) });
   const D = [
@@ -115,6 +121,9 @@ if (SELF) {
     ['setView drops wear', sub('ED', "['finish', 'design', 'wear'].includes(v)", "['finish', 'design'].includes(v)")],
     ['the lock leaves wear open', sub('ED', "['edTabShape', 'edTabDesign', 'edTabWear', 'edTabHist']", "['edTabShape', 'edTabDesign', 'edTabHist']")],
     ['the desktop shows history', sub('CSS', '#edTabHist { display:none; }', '')],
+    ['the Lab keeps history in the view bar', sub('PH', 'html.phone:where(:not(.phfly)) #edTabHist { display:none !important; }', 'html.phone:where(:not(.phfly)) #edTabHist { display:block; }')],
+    ['no History sheet tab', sub('PJ', "['hist', 'History']", "['info', 'Plaque']")],
+    ['no plaque view', sub('PJ', "b.id = 'edTabPlaque'", "b.id = 'edTabPlq'")],
     ['the Workshop keeps History under the parts', sub('PH', 'html.phone:where(:not(.phfly)) #edParts > #edHist { display:none !important; }', '')],
     ['finish keeps the wear rows', sub('ED', 'if (el.dataset && (el.dataset.weather || el.dataset.wear)) continue;', '')],
     ['the prefs lose wearM', sub('UI', 'j.wearM = secWear;', '')],
