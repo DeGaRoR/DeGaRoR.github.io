@@ -28,3 +28,5 @@ line 10 exit 1 23:43:48Z
 line 11 start 23:43:50Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,PROPCLEAR,DMGWIND,TAILWHEEL
 line 11 exit 1 00:19:02Z
 line 12 ALL SKIPPED (PILOTPAGE) 00:19:04Z
+line 13 start 00:19:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY
+line 13 exit 0 00:45:12Z
