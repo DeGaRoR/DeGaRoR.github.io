@@ -56,7 +56,8 @@
 //    rides the axial travel only and the solver's angle; K10 a roll that never castors (the Cub's; the DC-3's locked)
 //    is the same to the bit with the castor's own constants changed (TW_SCOTT.wRl, E): the castor's code is off its path.
 // L. THE FLOWN TAIL WHEEL IS THE DRAWN ONE (b11, the user 26 Dec: the DC-3's tail wheel half in the ground): on the
-//    listed DC-3 and Twin Otter v2 (big, their tyre over 0.25 m) the flown tail node's radius is the drawn tyre's; the Cub's too.
+//    every listed taildragger (plane_lists.json, the legacy test copies aside) the flown tail node's radius is the drawn
+//    tyre's - A0: 'the flown wheel must equal the drawn one, on every listed plane, as a gate'.
 'use strict';
 const path = require('path'), { spawn } = require('child_process');
 const T = __dirname;
@@ -400,19 +401,33 @@ async function pool(jobs, n) {
 
   console.log('L. THE FLOWN TAIL WHEEL IS THE DRAWN ONE (b11)');
   // (the user 26 Dec: the DC-3's tail wheel half in the ground - the flown radius was clamped to 0.25 m under the drawn
-  //  0.385 m. On the listed big cards with a tail wheel over 0.25 m, the flown node's radius is the drawn tyre's; on a
-  //  light card the clamp stands where it was)
-  { const LB = require(path.join(T, '_load_build.js')), SH = require(path.join(T, '_scene_headless.js'));
-    for (const [nm, file] of [['the DC-3-alike (list:12)', 'builds/candidates/dc3_2026-10.json'], ['the Twin Otter v2 (list:128)', 'builds/player/twin_otter_v2_2026-12-24.json'], ['the Cub (list:1)', 'builds/cub_2026-09-20_corrected.json']]) {
-      let sp, d, drawnR = NaN;
-      try { sp = LB.gameSpec(JSON.parse(require('fs').readFileSync(path.join(T, '..', file), 'utf8'))); d = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(sp)))); }
-      catch (e) { ok(false, 'L ' + nm + ' loads (' + e.message + ')'); continue; }
-      try { const G = SH.sceneBuild(sp, { over: {}, garage: sp }).W.CAGE_GEAR || {}; const tc = (G.contacts || []).filter(c => c.p && Math.abs(c.p[0]) < 1e-6); if (tc.length) drawnR = tc[tc.length - 1].R; }
-      catch (e) { ok(false, 'L ' + nm + ': the drawing builds headless (' + e.message + ')'); continue; }
-      const flownR = d.refs.tw != null && d.refs.tw >= 0 ? d.nodes[d.refs.tw].r : NaN;
+  //  0.385 m. A0: "the flown wheel must equal the drawn one, on every listed plane, as a gate". Every taildragger in
+  //  builds/lists/plane_lists.json but the legacy test copies, read through the game's load door: its flown tail node's
+  //  radius = the drawn tail tyre's (the aftmost contact on the centreline, the headless drawing). The cards are only read)
+  { const LB = require(path.join(T, '_load_build.js')), SH = require(path.join(T, '_scene_headless.js')), FS = require('fs');
+    const LIST = JSON.parse(FS.readFileSync(path.join(T, '..', 'builds', 'lists', 'plane_lists.json'), 'utf8')).planes
+      .filter(p => p && p.file && p.list !== 'legacy' && FS.existsSync(path.join(T, '..', p.file)));
+    let n = 0;
+    for (const p of LIST) {
+      let sp, d;
+      try { sp = LB.gameSpec(JSON.parse(FS.readFileSync(path.join(T, '..', p.file), 'utf8'))); }
+      catch (e) { ok(false, 'L list:' + p.n + ' ' + p.name + ' loads (' + e.message + ')'); continue; }
+      if (!sp || !sp.gear || sp.gear.type !== 'taildragger') continue;
+      try { d = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(sp)))); }
+      catch (e) { ok(false, 'L list:' + p.n + ' ' + p.name + ' builds (' + e.message + ')'); continue; }
+      const twI = d.refs && d.refs.tw != null && d.refs.tw >= 0 ? d.refs.tw : -1;
+      if (twI < 0) continue;
+      let drawnR = NaN;
+      try { const G = SH.sceneBuild(sp, { over: {}, garage: sp }).W.CAGE_GEAR || {};
+            const tc = (G.contacts || []).filter(c => c.p && Math.abs(c.p[0]) < 1e-6).sort((a, b) => a.p[2] - b.p[2]);
+            if (tc.length) drawnR = tc[0].R; }
+      catch (e) { ok(false, 'L list:' + p.n + ' ' + p.name + ': the drawing builds headless (' + e.message + ')'); continue; }
+      const flownR = d.nodes[twI].r;
+      n++;
       ok(isFinite(flownR) && isFinite(drawnR) && Math.abs(flownR - drawnR) < 1e-6,
-         'L ' + nm + ': the flown tail wheel ' + flownR + ' m = the drawn tyre ' + drawnR + ' m');
-    } }
+         'L list:' + p.n + ' ' + p.name + ': the flown tail wheel ' + flownR + ' m = the drawn tyre ' + drawnR + ' m');
+    }
+    ok(n >= 10, 'L at least ten listed taildraggers read (' + n + ')'); }
 
   console.log(`(${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   console.log('GATE TAILWHEEL: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));
