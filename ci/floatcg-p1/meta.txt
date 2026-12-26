@@ -8,3 +8,4 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 03:53:46 MERGED tree /workspace/wt-weld-g1 HEAD b31a81529a2912c38b9af4c79606b3526bfcd04f
 03:53:50 MERGED build exit 0
 04:08:16 m_1) floatcg exit 1 866 s
+04:38:24 m_2) derived lists 1806 s
