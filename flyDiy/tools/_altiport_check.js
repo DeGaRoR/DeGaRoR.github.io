@@ -16,8 +16,9 @@
 //   a  WHAT THE PAGE SAW: stopped at tw_ski with no fault (_tour_lib flyLeg: no member yielded or broken, no prop strike,
 //      no dent, no ground loop, no off-strip, no crash) and landed on it - THE CUB'S ROLL-OUT (its ground loop / off-strip,
 //      30.1-30.4 deg at ~9.7 m/s on pilot-42, train 40 and the fix alike: the roll-out law's, routed) printed KNOWN
-//   b  THE ARRIVAL'S CONTRACT (the fix): the final begins at the field's circuit height (within the climb hold's 60 m:
-//      at or above tw_ski's elevation + the circuit height - 60), over the strip's highest ground - never from below it
+//   b  THE ARRIVAL'S CONTRACT: the final begins at the PLAN'S own height over the true field (a straight-in's on the slope at the
+//      IAF, a circuit's base height; within the climb hold's 60 m), over the strip's highest ground and over a 3 deg slope to
+//      it - finalContract() below (A0 25 Dec; was 'the field's circuit height', written before the P3 planner)
 //   c  THE FLARE: every flare armed with the aeroplane's lowest node over the strip's lowest ground and at most
 //      FLARE_ARM_MAX (25 m) over its highest
 //   d  the final's lowest node >= 3 m over the ground and the forest (GATE TOUR's rule)
@@ -58,6 +59,29 @@ function stripGround(W, b) {
   }
   return { lo, hi };
 }
+
+// THE ARRIVAL'S CONTRACT, b (A0 25 Dec via the Pilot, group A - "the contract follows the planner: tw_ski declares no circuit, so
+// the straight-in is the ruled plan, G3914 ... judge the final against the plan's own height, ALWAYS over the strip's top, and a
+// doctored low final must go red"). Written 8 Oct (G2520) as "at the field's circuit height", before the P3 planner: a straight-in's
+// final now begins ON the glide slope at the IAF (43 plan(): hIaf = min(hC, aimAlt + (Diaf - 8 s of VAppr) x gs), "the base ends
+// under the slope by 8 s of it"); a circuit join's base flies hIaf too, and a pre-P3 plan its hC. Measured on d99873f0c: the Cub's
+// plan 122.1 m over tw_ski at 1404 m out, its FINAL at 823.2 m MSL = 700.9 + 122.1 (to the metre). THREE PARTS, all on the TRUE
+// field (b.elev before any doctoring - the plan's height is over the field the pilot believes, so a wrong record shows here):
+//   1 at the plan's own height over the field, within the climb hold's 60 m (as before);
+//   2 over the strip's highest ground (as before);
+//   3 NEW, so a plan's own low height cannot hide: over the strip's highest ground by at least a 3 deg slope from where it begins.
+// The doctored arrival (job 3, the record 250 m low) is this contract's mutant: its final must be judged LOW (job 3 checks it).
+const TAN3 = Math.tan(3 * Math.PI / 180);
+function finalContract(R) {
+  const F = R.finalAt, P = F && F.plan;
+  if (!F) return { ok: false, what: 'no final' };
+  const hPlan = P && P.hIaf != null ? P.hIaf : (P ? P.hC : F.hC) || 0;
+  const need = R.elev + hPlan - 60, slope = R.SG.hi + TAN3 * Math.max(0, F.d);
+  const ok = F.h >= need && F.h > R.SG.hi && F.h >= slope;
+  return { ok, need, slope, what: 'FINAL at ' + F.h + ' m MSL, ' + F.d + ' m out (' + r1(F.h - R.SG.hi) + ' m over the strip\'s highest ground; the plan ' +
+    (P ? P.join + ' ' + r1(hPlan) + ' m over the field' + (P.bowl ? ', a bowl' : '') : 'none, the circuit ' + F.hC + ' m') + ')' + (F.h < need ? ' UNDER the plan' : '') + (F.h <= R.SG.hi ? ' UNDER the strip' : '') + (F.h < slope ? ' UNDER 3 deg' : '') };
+}
+const contractName = K => 'b: the final begun at the plan\'s own height (>= ' + Math.round(K.need || 0) + ' m), over the strip\'s highest ground and 3 deg of slope (>= ' + Math.round(K.slope || 0) + ' m)';
 // one leg in the game's flight, every flare's arming watched (the aeroplane's lowest node when the phase turns FLARE)
 function flyWatched(key, o) {
   let def = TR.defOf(C, PT, key);
@@ -94,7 +118,8 @@ function flyWatched(key, o) {
     if (o.committed && ph === 'FINAL') ap.gaN = Math.max(ap.gaN || 0, 2);   // G3077: the arrival's go-arounds spent (job 3)
     if (ph !== last) {
       const cg = sim.cgPos();
-      if (ph === 'FINAL' && !finalAt) finalAt = { h: r1(cg[1]), d: r1(Math.hypot(cg[0] - b.x, cg[2] - b.z) - b.len / 2), hC: ap.report.circuit ? ap.report.circuit.hC : null };
+      if (ph === 'FINAL' && !finalAt) finalAt = { h: r1(cg[1]), d: r1(Math.hypot(cg[0] - b.x, cg[2] - b.z) - b.len / 2), hC: ap.report.circuit ? ap.report.circuit.hC : null,
+        plan: ap.plan ? { join: ap.plan.join, hC: ap.plan.hC, hIaf: ap.plan.hIaf ?? null, bowl: !!ap.plan.bowl, altRef: ap.altRef } : null };
       if (ph === 'FLARE') {
         let low = Infinity;
         for (let i = 0; i < sim.n; i++) low = Math.min(low, sim.p[i * 3 + 1]);
@@ -133,9 +158,8 @@ for (const J of JOBS) {
   check(!faults.length, id + 'a: no fault - no member yielded or broken, no prop strike, no dent, no crash' + (J.knownRoll ? ' (the roll-out\'s own two printed below)' : ', no ground loop, no off-strip'), faults.map(f => f.k + ': ' + f.note).join('; ') || 'td ' + JSON.stringify(L.arr.landing));
   if (known.length) console.log('  KNOWN ' + id + ': the roll-out (pre-existing on pilot-42 and train 40, routed - HANDOVER G2520): ' + known.map(f => f.k + ': ' + f.note).join('; '));
   check(L.landedOn === 'tw_ski', id + 'a: landed on Skyline Altiport', 'on ' + L.landedOn);
-  const hNeed = R.elev + ((R.finalAt && R.finalAt.hC) || 0) - 60;
-  check(!!R.finalAt && R.finalAt.h >= hNeed && R.finalAt.h > R.SG.hi, id + 'b: the final begun at the field\'s circuit height (>= ' + Math.round(hNeed) + ' m, over the strip\'s ' + Math.round(R.SG.hi) + ' m)',
-    R.finalAt ? 'FINAL at ' + R.finalAt.h + ' m MSL, ' + R.finalAt.d + ' m out (' + r1(R.finalAt.h - R.SG.hi) + ' m over the strip\'s highest ground; the circuit ' + R.finalAt.hC + ' m)' : 'no final');
+  const K2 = finalContract(R);
+  check(K2.ok, id + contractName(K2), K2.what);
   const outF = R.flares.filter(f => !(f.over >= 0 && f.low - R.SG.hi <= ARM_MAX));
   check(R.flares.length > 0 && !outF.length, id + 'c: every flare armed over the strip, at most ' + ARM_MAX + ' m above it', R.flares.map(f => f.over + ' m over the strip\'s lowest ground ' + f.d + ' m out at ' + f.t + ' s').join('; ') || 'no flare');
   if (L.arr.apprClear) check(L.arr.apprClear.c >= 3, id + 'd: the final\'s lowest node 3 m over the ground and the forest', L.arr.apprClear.c + ' m (' + L.arr.apprClear.what + ', ' + L.arr.apprClear.d + ' m out)');
@@ -158,6 +182,9 @@ if (SHD.take()) {
   const guard = R.says.filter(s => /^flare-guard/.test(s));
   check(guard.length > 0 && R.finalAt && R.finalAt.h < R.SG.lo, id + ': the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)',
     (R.finalAt ? 'FINAL at ' + R.finalAt.h + ' m MSL (the strip ' + Math.round(R.SG.lo) + '..' + Math.round(R.SG.hi) + ' m); ' : '') + (guard.join(' | ') || 'no flare-guard said') + ' | ' + R.says.filter(s => /^(go-around|committed|divert)/.test(s)).join(' | '));
+  // THE CONTRACT'S MUTANT (A0 25 Dec): the doctored record's final, judged by row b's contract on the TRUE field, is LOW
+  const K3 = finalContract(R);
+  check(!!R.finalAt && !K3.ok, id + ': row b\'s contract judges this doctored final LOW (the contract\'s mutant)', K3.what);
   const under = R.flares.filter(f => f.over < 0), high = R.flares.filter(f => f.low - R.SG.hi > ARM_MAX);
   check(!under.length && !high.length, id + ': no flare armed under the strip or over ' + ARM_MAX + ' m above it', R.flares.map(f => f.over + ' m over the strip ' + f.d + ' m out at ' + f.t + ' s').join('; ') || 'no flare');
   const D = R.damage;
@@ -209,9 +236,8 @@ if (SHD.take()) {
     check(!atTw.length, id + ': no flare armed at the altiport it refused', atTw.map(f => f.over + ' m over its lowest ground ' + f.d + ' m out').join('; ') || 'none');
   } else {
     check(L.arr.stopS != null && !L.faults.length && L.landedOn === 'tw_ski', id + 'a: stopped on Skyline Altiport with no fault', 'td ' + JSON.stringify(ld) + ', faults ' + (L.faults.map(f => f.k + ': ' + f.note).join('; ') || 'none'));
-    const hNeed = R.elev + ((R.finalAt && R.finalAt.hC) || 0) - 60;
-    check(!!R.finalAt && R.finalAt.h >= hNeed && R.finalAt.h > R.SG.hi, id + 'b: the final begun at the field\'s circuit height (>= ' + Math.round(hNeed) + ' m, over the strip\'s ' + Math.round(R.SG.hi) + ' m)',
-      R.finalAt ? 'FINAL at ' + R.finalAt.h + ' m MSL, ' + R.finalAt.d + ' m out' : 'no final');
+    const K4 = finalContract(R);
+    check(K4.ok, id + contractName(K4), K4.what);
     const outF = R.flares.filter(f => !(f.over >= 0 && f.low - R.SG.hi <= ARM_MAX));
     check(R.flares.length > 0 && !outF.length, id + 'c: every flare armed over the strip, at most ' + ARM_MAX + ' m above it', R.flares.map(f => f.over + ' m over the strip\'s lowest ground ' + f.d + ' m out at ' + f.t + ' s').join('; ') || 'no flare');
     if (L.arr.apprClear) check(L.arr.apprClear.c >= 3, id + 'd: the final\'s lowest node 3 m over the ground and the forest', L.arr.apprClear.c + ' m (' + L.arr.apprClear.what + ', ' + L.arr.apprClear.d + ' m out)');
