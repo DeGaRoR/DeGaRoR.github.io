@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-25T22:20:48Z (UTC)
+- updated: 2026-12-26T18:05:59Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: SAVING MODE until 26 Dec 19:00 local (A0 REDS); the lane HOLDS
-- last progress: 2026-12-25T22:20:48Z reds-fullt4-7 DONE; nothing more starts until the end of SAVING MODE
+- running: probematch-fc (alone)
+- last progress: 2026-12-26T18:05:59Z probematch-fc starts
 
 ## Queue (in order)
 SAVING MODE until 26 Dec 19:00 local, HELD: (stopped at 20:48Z, 2 s into line 10; resumes at line 10) (stopped again at 19:40Z, 4 s into line 4; resumes at line 4) (physics-trial-4 62f3d143a; stopped at line 3 ~19:2xZ for the pins, resumes at line 3 in the same worktree; 7 browser/timing skips + 8 SKIPPED-VOID (4b)) -> probematch-fc (* Livery, Brutus-2 batch 2; d2a89b5dc; kept in its place right behind fullt4-7) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
