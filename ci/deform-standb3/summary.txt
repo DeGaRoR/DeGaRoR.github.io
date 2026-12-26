@@ -1,1 +1,3 @@
 RUNNING deform-standb3 (WORKER-8, from * A0 REDS for * Deform): claude/scratch-deform-standb3 a5aa78e8516011f1dc701e2dcf170208a7a0c0ab; cmd (from the repo root): bash ci_tools/deform-standb3/run.sh; start 2026-12-26T18:19:53Z; steps.txt pushed after every point
+
+STOPPED deform-standb3 (W8): A0 REDS replaced the whole run by part C, out claude/ci-results-deform-standb3-c; steps.txt holds point 1 (live 00457e2f31) whole and point 2 cut mid-way

@@ -1,1 +1,2 @@
 start 2026-12-26T18:19:53Z; node v22.24.0
+stopped 2026-12-26T18:24:15Z: A0 REDS split the bisect in 3 and replaced this whole run by part C (claude/ci-results-deform-standb3-c); point 2 (a3f58d5c29) was cut mid-way
