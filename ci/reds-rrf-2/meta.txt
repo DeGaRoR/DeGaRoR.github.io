@@ -6,3 +6,4 @@ out: claude/ci-results-reds-rrf-2
 21:25:50 line 3 waits for ws652-3g to end (nothing beside the gates)
 21:32:10 ws652-3g ended; line 3 starts
 22:01:23 line 3 exit 0 1753 s
+22:07:20 line 4 exit 0 352 s
