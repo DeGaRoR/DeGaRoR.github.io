@@ -17,19 +17,19 @@ CLIP PASS
 WEIGHT PASS
 MATLIB PASS
 ENGDRAWN PASS
-GROUNDLIB (not run yet)
-PLANETHUMB (not run yet)
-BUILD (not run yet)
-TREE (not run yet)
-LIVERYSTICKERS (not run yet)
-PROGRAMS (not run yet)
-UPDATE (not run yet)
-MASS (not run yet)
-TREES (not run yet)
-QSPARITY (not run yet)
-PRICE (not run yet)
-CITYCOOK (not run yet)
-FLOATSCLASSIC (not run yet)
+GROUNDLIB PASS
+PLANETHUMB PASS
+BUILD PASS
+TREE PASS
+LIVERYSTICKERS PASS
+PROGRAMS PASS
+UPDATE PASS
+MASS PASS
+TREES PASS
+QSPARITY PASS
+PRICE PASS
+CITYCOOK PASS
+FLOATSCLASSIC PASS
 EDITFAST (not run yet)
 EDITFASTEQ (not run yet)
 SNAPSAME (not run yet)
@@ -55,7 +55,7 @@ HYDRODYN SKIPPED SKIPPED-TIMING (tools/_hydro_check.js:229 verdict(water / dry <
 CLIMATE SKIPPED SKIPPED-TIMING (tools/test_climate.js:150 R.ms < 6000, :287 us < 60; rr/README.txt puts timing gates in the box set)
 TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100) by Date.now; rr/README.txt puts timing gates in the box set)
 
-totals: PASS 15 / FAIL 3 / NO VERDICT 0 / SKIPPED 4 / not run yet 33 of 55
+totals: PASS 28 / FAIL 3 / NO VERDICT 0 / SKIPPED 4 / not run yet 20 of 55
 
 == every FAIL / NO VERDICT row, word for word:
 --- DESTTO: FAIL
