@@ -1264,8 +1264,11 @@ const WATER = (() => {
     // the water meanwhile). Nothing is left out of it; it is a few frames old. Only where that age cannot show: a capture is replaced 2 N frames after it was
     // begun, and over them the eye moves under splitK of its distance to the water (more, as the mirror's weight fades) - 4.5 m at 25 m, looked at
     // side by side, held against fresh: N is the most that allows, inside the capture's guard band; the first one, a cut, a fast turn
-    // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=0 = before
-    split: true, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
+    // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=1 = on (off by default since 26 Dec, below)
+    // MIRROR PARTS OFF BY DEFAULT (A0 26 Dec, the user's own rule: the mirror every frame at full resolution - parts broke it quietly since 20 Dec): with the
+    // aeroplane out of the capture (PLANE EVERY FRAME) the whole mirror every frame cost LESS than the parts did (3080 HOME evening taxi ABBA: mirror
+    // 15.6 / 15.9 ms against 17.9 / 18.1, captures shown 100 / 97 % of the frames against 91 / 77). ?mirsplit=1 = the parts, as above
+    split: false, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
     // MIRROR EVERY N (WS-575, the user 23 Dec: 'did we try updating the mirror of the water less frequently than every frame?'): ?mirrorevery=N - a whole capture
     // every Nth frame where it would be taken every frame; the frames between show the last one, its read moved with the eye by everyK (mirrorFollow: 1 = the
     // aeroplane, which moves with the eye, stays exact; 0 = what stands still stays exact; ?mirfollow=k). A jump, a turn past the guard band or a new plane
@@ -1306,7 +1309,7 @@ const WATER = (() => {
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
-    MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
+    MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full

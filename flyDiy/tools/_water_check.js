@@ -382,6 +382,13 @@ console.log('\n3. THE LAWS');
           && /if \(\/\[\?&\]mirhullcraft=0\(\?:&\|\$\)\/\.test\(S\)\) MIR\.craftHull = false;/.test(w)
           && /if \(!MIR\.craftHull\) \{ HULL\.res = 0\.5; HULL\.maxPx = 1024; \}/.test(w),
           'plane every frame: the aeroplane out of the parted mirror while the hull capture is on (full weight), the hull at res 1 / 2048 px; ?mirhullcraft=0 = before'); }
+      // MIRROR PARTS OFF (A0 26 Dec, the user's rule: the mirror every frame at full resolution): no capture is shown twice while the water is in view and the
+      // eye moves - the parts (split) are off by default and only ?mirsplit=1 turns them on; MIRROR EVERY N keeps 1; the ring's nth 1. (MIRROR PACE, the real
+      // page's default, keeps a capture only while the eye has not moved past paceK of its height - a still eye's picture, unchanged)
+      { const M = W.mirror;
+        verdict(M.split === false && M.everyN === 1 && M.nth === 1
+          && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
+          'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
