@@ -1,1 +1,1 @@
-QUEUED ringrock-1 on WORKER-7 at 2026-12-26T19:21:00Z: in a hold between reds-rr-6 L04 and L05 (after livery-ws615-3's slot); all 17 gates registered and node-only
+RUNNING ringrock-1: started 2026-12-26T20:14:49Z on WORKER-7 (own container, no helper), in a hold between reds-rr-6 L04/L05; tree 371ff6204c39a66f7a6a4f291c8f7a9cab61d9d0 (want 371ff6204c39a66f7a6a4f291c8f7a9cab61d9d0)
