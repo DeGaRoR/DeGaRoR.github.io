@@ -1,5 +1,45 @@
-RUNNING picfix-skin-1: base done
+DONE picfix-skin-1: branch SMALLSKIN: PASS WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS | base WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS 
+
 branch: HEAD a48c9fd04012298872eba19f08ae6f17a2a4d894
 branch: build exit 0
 base: HEAD e1957d192a46e09ff299bcc73bb32e49b884e126
 base: build exit 0
+
+-- branch: every GATE line and every FAIL row, word for word
+GATE SMALLSKIN: PASS
+GATE WATERTANK: PASS
+GATE SAILPLANE: PASS
+GATE CHARS: PASS
+GATE FLYPOSE: PASS
+GATE KTX2: PASS
+GATE COMMITHYGIENE: PASS
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+GATE CREWSEATS: PASS
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+GATE CREWSYM: PASS
+GATE NODUMMY: FAIL
+GATE TANKMOUNT: PASS
+GATE DASH: PASS
+GATE GPSFACE: PASS
+GATE PANELRULES: PASS
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+
+-- base: every GATE line and every FAIL row, word for word
+GATE WATERTANK: PASS
+GATE SAILPLANE: PASS
+GATE CHARS: PASS
+GATE FLYPOSE: PASS
+GATE KTX2: PASS
+GATE COMMITHYGIENE: PASS
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+GATE CREWSEATS: PASS
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+GATE CREWSYM: PASS
+GATE NODUMMY: FAIL
+GATE TANKMOUNT: PASS
+GATE DASH: PASS
+GATE GPSFACE: PASS
+GATE PANELRULES: PASS
+  FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+
+DONE picfix-skin-1
