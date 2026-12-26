@@ -1,6 +1,6 @@
-2026-12-26T19:33:51Z
-RUNNING: deform-touch since 19:33Z 26 Dec (* Deform via A0 REDS; f66714bef8, ~30 min) | next: destto-cure-1 (* Pilot via A0 REDS; (a) a5f100f806, (b) d99873f0c9 + the new gate) | DONE today: retro2x-1 c78cc69c9 (FAILED: GFX NEW - base PASS; PROGRAMS same on base; 12 PASS), deform-standdiag 4086e87f9, liftground-1 017c51d65 (P and B: FAIL 4 each) | NOT to run here: deform-grace (on W4/W3) | HELD by A0 REDS until released: reds-full4b-3; WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
-QUEUE PLACES: 1 deform-touch (here) / 2 destto-cure-1 / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
+2026-12-26T19:43:10Z
+RUNNING: deform-touch since 19:33Z 26 Dec (* Deform via A0 REDS; f66714bef8, ~30 min) | next: destto-cure-1 (* Pilot via A0 REDS), then deform-mount (* Deform; b0f912f958, ~45 min) | DONE today: retro2x-1 c78cc69c9 (FAILED: GFX NEW - base PASS; PROGRAMS same on base; 12 PASS), deform-standdiag 4086e87f9, liftground-1 017c51d65 (P and B: FAIL 4 each) | NOT to run here: deform-grace (on W4/W3) | HELD by A0 REDS until released: reds-full4b-3; WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
+QUEUE PLACES: 1 deform-touch (here) / 2 destto-cure-1 / 3 deform-mount / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
