@@ -1,4 +1,6 @@
 DONE probematch-fc on d2a89b5dc: PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: PROGRAMS
+As expected by * Livery: FRAMECOST PASS; INSTANT PASS; PROGRAMS FAIL (1), row 3 only: "FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)"; BUILT, COMMITHYGIENE PASS. Tree d2a89b5dc (claude/probematch-lens-wip), built with the caches off, HEAD checked.
+INSTANT's LENS lines: NONE printed. tools/_instant_check.js:275 prints a row's LENS line only when it differs (lensB > 0 && lensA !== lensB) and counts it bad; no row printed one, so on every row of cub and metal the lens count after the release equals the one after the plain build (or the plain build wears none). The gate prints no count for an equal row, so the numbers themselves are not in the log. INSTANT's whole block is in G1.log (lines 635-677).
 FRAMECOST PASS
 INSTANT PASS
 PROGRAMS FAIL | FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
