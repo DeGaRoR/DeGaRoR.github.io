@@ -297,7 +297,7 @@
      ]
     ],
     "level": 36.883,
-    "falloff": 30,
+    "falloff": 80,
     "abs": true,
     "order": 0
    },
@@ -563,7 +563,7 @@
      ]
     ],
     "level": 26.583,
-    "falloff": 30,
+    "falloff": 80,
     "abs": true,
     "order": 0
    },
