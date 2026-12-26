@@ -552,7 +552,7 @@ function pfdRead(CK) {
     const ias = o.Veas != null ? +o.Veas : +(o.V || 0);
     if (PF.have && dtP > 0) PF.acc += ((ias - PF.iasP) / dtP - PF.acc) * Math.min(1, dtP / 0.6);
     PF.iasP = ias; PF.ias = ias;
-    PF.vs = +(o.vs || 0); PF.roll = +(o.roll || 0); PF.pitch = +(o.pitch || 0); PF.beta = +(o.beta || 0);
+    PF.vs = +(o.vs || 0); PF.roll = +(o.roll || 0); PF.pitch = +(o.pitch || 0); PF.beta = o.slipBall != null ? +o.slipBall * (180 / Math.PI) / 80 : +(o.beta || 0);   /* B17: the slip/skid mark is the ball's (cockpit.js) */
     // the heading clockwise from north (north -z, east +x: the map's and the strips' numbers - 38_nav.js navDeg is
     // 0 = +x, so the compass is its angle + 90)
     let h = +(o.hdg || 0) * 57.29578 + 90; h = h % 360; if (h < 0) h += 360;

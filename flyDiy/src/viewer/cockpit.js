@@ -363,7 +363,10 @@ function make(THREE) {
     raw.roll = o.roll || 0;                // G1107: erect or hanging plumb, the ball shows the attitude
     raw.pitch = o.pitch || 0;              // (a dead gyro only answers slower - LAG_HANG, below)
     raw.r = CK.pw('turn') ? (o.r || 0) : 0;          // G2801: the turn coordinator on its own breaker
-    raw.beta = o.beta || 0;
+    // B17: the ball's drive keeps its key ('beta', baked in every panel's join) but reads the BALL (the solver's slipBall,
+    // the apparent gravity across the body), in the tube's old units: the slip scale's +-0.25 spans +-20 deg of tube, so
+    // the ball's angle in degrees / 80 sits it where it truly rests (a solver from before B17: the sideslip, as it was)
+    raw.beta = o.slipBall != null ? o.slipBall * (180 / Math.PI) / 80 : (o.beta || 0);
     // the compass's heading, north -z (AVIONICS-PFD-LAND 7 Nov: the nav angle, 0 = +x, plus 90 - the strips' numbers, the
     // PFD's heading arc, the HUD and the flight recorder; the DG and compass cards read the nav angle raw, 90 deg off them)
     raw.hdg = (navDeg(o.hdg || 0) + 90) % 360;
