@@ -1,4 +1,4 @@
-RUNNING REDS RR 4 (so far: PASS 15 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS RR 4 (so far: PASS 28 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-rr-4 (A0 REDS, TOP PRIORITY: the full count of the reds release): ref 186e652de6dbe748e4f416f056008338247e62f0 (claude/a0-reds-1; SOURCES ONLY: built here, testing only, never committed); list claude/reds-full-jobs 65cf74371 rr/reds-rr-4.txt (rules: rr/README.txt; 46 gates + DERIVED 5 of 44), every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; the list holds no BUILT,COMMITHYGIENE line, so none is run (the job file as written); OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 19:09:02: node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -14,6 +14,8 @@ LINE 6/14 start 19:53:01: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 6 exit 0 | memory kills 0 | GATE lines: 3
 LINE 7/14 start 19:58:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
 LINE 7 exit 1 | memory kills 0 | GATE lines: 1
+LINE 8/14 start 20:14:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,CERTGATES,MIXLEAD,CREWSYM,HOUSE,TUTORWALK,MOUNT,NEWPLANE
+LINE 8 exit 0 | memory kills 0 | GATE lines: 14
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   SOFTGPU          PASS
@@ -47,19 +49,19 @@ LINE 7 exit 1 | memory kills 0 | GATE lines: 1
       FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
       FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
       FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
-  WINDRASTER       NOT RUN YET
-  SOILWET          NOT RUN YET
-  CABIN            NOT RUN YET
-  BAY              NOT RUN YET
-  PATCHFAR         NOT RUN YET
-  MISSIONPROPS     NOT RUN YET
-  CERTGATES        NOT RUN YET
-  MIXLEAD          NOT RUN YET
-  CREWSYM          NOT RUN YET
-  HOUSE            NOT RUN YET
-  TUTORWALK        NOT RUN YET
-  MOUNT            NOT RUN YET
-  NEWPLANE         NOT RUN YET
+  WINDRASTER       PASS
+  SOILWET          PASS
+  CABIN            PASS
+  BAY              PASS
+  PATCHFAR         PASS
+  MISSIONPROPS     PASS
+  CERTGATES        PASS
+  MIXLEAD          PASS
+  CREWSYM          PASS
+  HOUSE            PASS
+  TUTORWALK        PASS
+  MOUNT            PASS
+  NEWPLANE         PASS
   SINKVIS          NOT RUN YET
   STRUT            NOT RUN YET
   AERO             NOT RUN YET
