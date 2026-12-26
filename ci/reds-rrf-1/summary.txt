@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 06 of 15 done; so far PASS 4 / FAIL 3 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 07 of 15 done; so far PASS 17 / FAIL 4 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -9,20 +9,20 @@ ULTRALIGHT               GATE ULTRALIGHT: PASS   [line06.log]
 SKISARDENT               GATE SKISARDENT: FAIL (1)   [line06.log]
 FINALCLEAR               GATE FINALCLEAR: PASS   [line06.log]
 ALTIPORT                 GATE ALTIPORT: FAIL (2)  (4 shards: GATE ALTIPORT: PASS, GATE ALTIPORT: FAIL (2), GATE ALTIPORT: FAIL (2), GATE ALTIPORT: PASS)   [line06.log]
-MUDLADDER                (not run yet)
-CONTRACTS                (not run yet)
-PHONEBENCH               (not run yet)
-BUGBATCH                 (not run yet)
-MUDDEPOSIT               (not run yet)
-POSEBACK                 (not run yet)
-CABINLAMP                (not run yet)
-SPECFIX                  (not run yet)
-SLOPE                    (not run yet)
-DMGSKIN                  (not run yet)
-INPUT                    (not run yet)
-SKIS                     (not run yet)
-ENGTORQUE                (not run yet)
-HANDLE                   (not run yet)
+MUDLADDER                GATE MUDLADDER: PASS   [line07.log]
+CONTRACTS                GATE CONTRACTS: PASS   [line07.log]
+PHONEBENCH               GATE PHONEBENCH: PASS   [line07.log]
+BUGBATCH                 GATE BUGBATCH: PASS   [line07.log]
+MUDDEPOSIT               GATE MUDDEPOSIT: PASS   [line07.log]
+POSEBACK                 GATE POSEBACK: PASS   [line07.log]
+CABINLAMP                GATE CABINLAMP: PASS   [line07.log]
+SPECFIX                  GATE SPECFIX: PASS   [line07.log]
+SLOPE                    GATE SLOPE: PASS   [line07.log]
+DMGSKIN                  GATE DMGSKIN: PASS   [line07.log]
+INPUT                    GATE INPUT: PASS   [line07.log]
+SKIS                     GATE SKIS: FAIL (1)   [line07.log]
+ENGTORQUE                GATE ENGTORQUE: PASS   [line07.log]
+HANDLE                   GATE HANDLE: PASS   [line07.log]
 TREECRASH                (not run yet)
 CARDFUZZ                 (not run yet)
 FETCHQUIET               (not run yet)
@@ -86,3 +86,5 @@ ALTIPORT (line06.log):
      FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
      FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
      FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+SKIS (line07.log):
+     FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def ba231b723347, sheet eac0dc44c385, 300 steps da4c17d77447 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)
