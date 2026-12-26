@@ -764,6 +764,14 @@
   const PLANT = { shrub: { spec: { value: 1 }, wrapK: { value: 1 }, sssK: { value: -1 }, back: { value: 0 } }, tree: { spec: { value: 1 }, wrapK: { value: 1 }, sssK: { value: -1 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
   // PLANT-DESK tone (the user 26 Dec: "tune the shine ... and the individual darkness" live): x brightness, warmth (+ warmer, - cooler), saturation on the
   // leaf parts' diffuse light; (1, 0, 1, 0) = as before, bit for bit. TREE_LEAF.grassTone, plant.shrub.tone, plant.tree.tone (x y z = brightness, warmth, saturation)
+  // PLANT-NOSPEC (A0 26 Dec, the user: "does shine off save anything?"): ONLY with ?plantspec=off the leaf parts' program has NO specular at all -
+  // the direct term and the environment's left out of the light chunk (render_world's precedent, SC.lights_physical_pars_fragment), so the GPU
+  // skips the BRDF and the radiance read; a uniform at 0 saves nothing. A measuring variant, never on by default.
+  const NOSPEC = (() => { try { return new URLSearchParams(location.search).get('plantspec') === 'off'; } catch (e) { return false; } })();
+  const noSpecFS = fs => { const SC = THREE.ShaderChunk; if (!SC || !SC.lights_physical_pars_fragment) return fs;
+    const p = SC.lights_physical_pars_fragment.replace('reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', '')
+      .replace('reflectedLight.indirectSpecular += indirectSpecular;', '');
+    if (p === SC.lights_physical_pars_fragment) console.warn('PLANT-NOSPEC: the light chunk did not match'); return fs.replace('#include <lights_physical_pars_fragment>', p); };
   const U_TONE1 = { value: new THREE.Vector4(1, 0, 1, 0) }, U_GTONE = { value: new THREE.Vector4(1, 0, 1, 0) };
   for (const k in PLANT) PLANT[k].tone = { value: new THREE.Vector4(1, 0, 1, 0) };
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
@@ -841,6 +849,7 @@
           .replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\n' + LEAF_GLSL)
           .replace('#include <aomap_fragment>', GSPEC_FS + '\n#include <aomap_fragment>');   // (GRASS-SPEC)
+      if (NOSPEC && isLeaf && kind !== 'flower') sh.fragmentShader = noSpecFS(sh.fragmentShader);   // (PLANT-NOSPEC)
     };
     return mat;
   }
@@ -873,7 +882,7 @@
     rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
-    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, plant: PLANT,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
