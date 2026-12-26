@@ -1688,6 +1688,20 @@ function makeSim(def, world) {
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
   const ARM_FRAC = 0.5;
+  // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
+  // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
+  // DRAWN, undeflected gear (the wheels' contact radii carry their static share, G661; the legs, the bungees and the
+  // tail-wheel fittings do not), so the first second is the airframe falling into its own springs from rest - an undamped
+  // step that overshoots towards twice the static load - and the certificate's gear joints (DMG-D2b: they give just past
+  // their limit, by design) yielded under that artefact on every stamped taildragger, the yield then holding the slow
+  // damage mode on for good. A real parked aeroplane sits at rest on deflected gear; a normal landing from that rest
+  // yields nothing (STANDYIELD's own landing row). So after a reset with no drop, the LOAD ALONE does not arm the yield
+  // until the airframe has settled (every node under 0.05 m/s, from the 6th frame), or anything moves past 1.5 m/s (a
+  // take-off roll, a hit: the grace ends at once), or 3 s have passed. Every other arm (an obstacle, a scrape, the
+  // probe, a yield already, the clusters, the water) arms as ever; an aeroplane that does not yield at its spawn flies
+  // exactly as before
+  const SPAWN_GRACE_F = 180;
+  let spawnGrace = 0, spawnGraceF = 0;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -1707,7 +1721,12 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false;
     if (!DMG_ON) return;
-    if (PEAK || _prN || _obstRecs.length || scrape || DMG.yields || DMG.dents || clArm || waterDynamic()) { armed = true; scrape = false; DMG.armedN++; return; }
+    if (PEAK || _prN || _obstRecs.length || scrape || DMG.yields || DMG.dents || clArm || waterDynamic()) { armed = true; scrape = false; spawnGrace = 0; DMG.armedN++; return; }
+    if (spawnGrace > 0) {                         // SPAWN-GRACE: settling onto the drawn gear, the load alone arms nothing
+      let v2 = 0; for (let i = 0; i < n; i++) { const s2 = v[i*3] * v[i*3] + v[i*3+1] * v[i*3+1] + v[i*3+2] * v[i*3+2]; if (s2 > v2) v2 = s2; }
+      spawnGraceF++;
+      if (v2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; return; }
+    }
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
       const Fs = b.k * (hyp3(p[b3] - p[a3], p[b3+1] - p[a3+1], p[b3+2] - p[a3+2]) - b.L0);
@@ -3180,6 +3199,7 @@ function makeSim(def, world) {
   }
 
   function reset(drop = 0) {
+    spawnGrace = drop ? 0 : SPAWN_GRACE_F; spawnGraceF = 0;   // SPAWN-GRACE: a parked spawn settles first (a drop test is a drop)
     PFO.netF = 0; PFO.mErr = 0;
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
