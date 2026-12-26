@@ -1,0 +1,16 @@
+{
+ "boots": [
+  68,
+  78,
+  74
+ ],
+ "controlled": true,
+ "fleetOpened": true,
+ "tiles": {
+  "tiles": 52,
+  "img": 52,
+  "glyph": 0
+ },
+ "warmAsks": 728,
+ "fleetAsks": 113
+}
