@@ -1,0 +1,6 @@
+TRAILER core NODE _trailer_check.js 
+COMMITHYGIENE core NODE _commit_hygiene.js 
+PREMISES core NODE _premises_check.js 
+ZONES core NODE _zones_check.js 
+PREMCOOK core NODE _premcook_check.js 
+CITYCOOK core NODE _citycook_check.js 
