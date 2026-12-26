@@ -1,0 +1,8 @@
+gc-2 addendum: the 12 raster-OFF flights done before the drop (bi.js, gc-1's flight; branch 2a9af94 core = d589807's), bytewise:
+  c172_HOME_r0: branch vs exact SAME; branch vs master (gc-1's master flight) SAME; gndSampled/frame br 2206 ex 0
+  c172_w15_r0: branch vs exact SAME; branch vs master (gc-1's master flight) SAME; gndSampled/frame br 5194 ex 0
+  cub_HOME_r0: branch vs exact SAME; branch vs master (gc-1's master flight) SAME; gndSampled/frame br 2091 ex 0
+  cub_w15_r0: branch vs exact SAME; branch vs master (gc-1's master flight) SAME; gndSampled/frame br 3384 ex 0
+  dc3_HOME_r0: branch vs exact SAME; branch vs master (gc-1's master flight) SAME; gndSampled/frame br 1758 ex 0
+  dc3_w15_r0: branch vs exact SAME; branch vs master (gc-1's master flight) SAME; gndSampled/frame br 8360 ex 0
+  (ms not given: these ran beside gate jobs.)
