@@ -1,1 +1,1 @@
-QUEUED livery-ws615-2 on WORKER-7 at 2026-12-26T18:47:08Z: between reds-rr-6 L02 and L03 (rr-6 holds for it; REDS made rr-6 top priority), ~20 min from now
+RUNNING livery-ws615-2: started 2026-12-26T18:50:55Z on WORKER-7 (own container, no helper); jobs 4e9fda49fb3c59eeeb6df1eb13e6fbc09e66b81e
