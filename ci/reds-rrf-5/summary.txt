@@ -53,3 +53,5 @@ TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100)
 DMGSCUFF SKIPPED SKIPPED-TIMING (tools/_dmg_scuff_check.js:239 yes(r.placeUs < 3 && r.tick2000.worst < 25) by hrtime; rrf/README.txt puts timing gates in the box set)
 
 totals: PASS 46 / FAIL 0 / NO VERDICT 0 / SKIPPED 6 of 52
+
+DECLINED (2026-12-26T23:05:45Z, WORKER-6): "rrf-5 add" (HYDRODYN, CLIMATE, TESTFIELD, DMGSCUFF on this tree). Each of the four has a verdict row on a measured wall-clock time (_hydro_check.js:229, test_climate.js:150 and :287, _testfield_check.js:134, _dmg_scuff_check.js:239), and this worker's standing brief from the user refuses timing gates whatever list they are on. They are NOT counted here: send them to a worker that runs timing gates (or the box).
