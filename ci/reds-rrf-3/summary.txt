@@ -1,5 +1,5 @@
 reds-rrf-3 (WORKER-8, from * A0 REDS, the full count of the FROZEN reds release tree): ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1 frozen, sources only: built by line 1, never committed; HEAD in meta.txt), list rrf/reds-rrf-3.txt @ aa731691d5 (claude/reds-full-jobs; README rrf/README.txt). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 9 of 14; updated 2026-12-26T23:27Z)
+STATUS: RUNNING (lines done: 10 of 14; updated 2026-12-26T23:37Z)
 SKIPPED-BROWSER: CLOUDSOFT - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -11,7 +11,7 @@ line 6: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
 line 7: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES,TUTORFLY
 line 8: exit 0 | echo "SKIPPED-BROWSER: CLOUDSOFT (it boots Chrome through tools/page_rig.js; this cloud worker runs node gates only)"   # W8: the list line was: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 9: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
-line 10: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+line 10: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
 line 11: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
 line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,MOUNTMATCH,EXPERIENCE
@@ -74,6 +74,13 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE HULLWARM: PASS
   GATE POSTFX: PASS
   GATE CHARS: PASS
+  GATE NIGHTEXPOSURE: PASS
+  GATE FMIST: PASS
+  GATE LIGHT: PASS
+  GATE ROLLANIM: PASS
+  GATE DMGSETTLE: PASS
+  GATE SHEDSHADOW: PASS
+  GATE LINKFLEX: PASS
   CLOUDSOFT: SKIPPED-BROWSER
 
-counts so far: PASS 45 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
+counts so far: PASS 52 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
