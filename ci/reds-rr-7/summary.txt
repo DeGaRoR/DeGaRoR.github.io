@@ -1,0 +1,14 @@
+RUNNING reds-rr-7: started 18:50:55, line 1/14 next
+so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [] of 14; not run yet: DERIVED (line 3), DMGCLUSTERS, PROPCLEAR, DMGWIND, TAILWHEEL, WALKSKIP, SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO, FREIGHT, CESSNAVREF, MONOWHEEL, BENCHTORN, COCKPITCTL, PANELRULES, ENGN, PARKED, SPAWNSEAT, HONEST, SCENEDETAIL, FOG, BACKGUARD, SHOULDER, BC7, ECON, SIMWORKER-START, STRIPSURF, DESIGN, PODEDITOR, HEADING, BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME
+
+job: reds-rr-7 (* A0 REDS, A0's assignment)
+ref: 186e652de6dbe748e4f416f056008338247e62f0 (claude/a0-reds-1, the reds release, sources only: line 1 builds, never committed) in /workspace/wtrr
+git rev-parse HEAD: 186e652de6dbe748e4f416f056008338247e62f0
+list: rr/reds-rr-7.txt from claude/reds-full-jobs 65cf74371 (14 lines); README.txt (rr/) beside it
+start: 2026-12-26T18:50:55Z
+each line run with bash from /workspace/wtrr/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+
+-- one row per gate (its own GATE line; a rerun alone after)
+
+-- every FAIL row, word for word
+(none)
