@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-26T18:19:59Z (UTC)
+- updated: 2026-12-26T18:25:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-standb3 (from * A0 REDS for * Deform)
-- last progress: 18:19Z deform-standb3 started (RUNNING pushed)
-- queue: 0. deform-standb3 (from * A0 REDS for * Deform): ci_tools/deform-standb3/run.sh @ a5aa78e85 (the settle probe on live + 16 Brutus-3 points, ~1 h) - RUNNING
+- running job: deform-standb3 part C (from * A0 REDS for * Deform)
+- last progress: 18:25Z standb3 part C started (the whole run stopped on REDS' change)
+- queue: 0. deform-standb3 PART C (from * A0 REDS for * Deform): standb3/run_c.sh @ reds-full-jobs 1fe8d22f2 on a5aa78e85 (points 13-17, ~15 min) - RUNNING; the whole run was stopped at point 2 on REDS' word
 3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
@@ -129,3 +129,4 @@
 - reds-timing-1's BENCHTIME (from * A0 REDS: 'run in full'): DECLINED - the user's standing rule for this worker names BENCHTIME as a timing gate it does not run; a peer's ask cannot lift it. BIOME, DUST, PREMISES, FLOATKIT (+ HISTPENDING) run in full
 - lab-trip-1 (from * A0 REDS): CANCELLED by REDS before it started - moved to W10; nothing pushed to claude/ci-results-lab-trip-1 from here
 - deform-ccub3 (from * A0 REDS): DROPPED by REDS before it started (deform-kbsize in its place)
+- deform-standb3 whole (from * A0 REDS): STOPPED at point 2 of 17 - REDS split it in 3 and gave this worker part C; partial steps pushed with a STOPPED line @ 1d5542ef6
