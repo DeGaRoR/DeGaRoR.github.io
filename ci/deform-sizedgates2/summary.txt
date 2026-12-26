@@ -1,4 +1,205 @@
-RUNNING - deform-sizedgates2 (from * Deform), by [CLOUD] WORKER-9, started 12:31:02Z.
-F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip; the branch tip has since moved to b24d2fa98 - the JOB names f47ab8bb0a, so that is run). M = master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44.
-The asked command is the CORE battery (run_gates.js with no --only = 461 core gates). Under this runner's node-only rule it runs as the 442 node gates in 32 batches (batches.txt; ROUNDTRIP and INSTANT alone at --jobs=1), with the 3 h runner copy (run_gates_long.js: only the 1800 s default per-gate limit raised; no gate edited). 19 skipped (skipped.txt): 17 SKIPPED-BROWSER, 2 SKIPPED-TIMING.
-F runs HERE; M on a helper or here after F. Results land under F/ and M/, pushed after every batch.
+DONE 20
+deform-sizedgates2 (from * Deform), merged by [CLOUD] WORKER-9 2026-12-26T01:35Z. F = claude/deform-sizing-wip f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2, M = master 9bc7a13a5c, each built (never committed). The CORE battery as 442 node gates in 32 batches (batches.txt), --jobs=2 per batch, each gate read from its own GATE line (every shard); a gate killed or with no GATE line was re-run alone at --jobs=1 (re-run logs b*_rerun_*.log).
+F batches: 01-03 and 20-25 WORKER-9 (claude/ci-results-deform-sizedgates2), 04-19 baron-1 (-f, c68a6794e), 26-32 roster-cards (-f3, 0ae4f1527). M: all 32 batches (-m, c28f3a68d). F batch 25 was re-run whole on 26 Dec after the REDS lane; ROCKMAP was taken out of it (timing).
+Counts F: ABSENT 1, FAIL 49, NO VERDICT 2, PASS 390 | M: ABSENT 2, FAIL 31, PASS 409 (the timing gates are inside these counts but are not cloud verdicts, see below).
+
+== F-ONLY REDS (20): FAIL on F, not FAIL on M. Every FAIL row word for word ==
+-- STOL (F b04: GATE FAIL | M: PASS) --
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: motorglider def fly draw, etrainer def fly draw, ls4 def fly draw, da62 def fly draw
+  FAIL cub (builds/cub_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 67.28 km/h, Vs0 51.75, TO 158 m)
+  FAIL jodel (builds/jodel_2026-09-20_corrected.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (warn Vref 80.22 km/h, Vs0 61.71, TO 211 m)
+  FAIL metal (builds/cessna172r_2026-11-08.json): joined here to master's spec - DIFFERS + the STOL rows at their defaults (the join states stol: null; the bench / parked / certificate-store / procurement keys MOVED), def =, 4 s =, drawing =, design check + sheet = (pass Vref 102.22 km/h, Vs0 78.63, TO 407 m)
+-- PROFILE (F b06: GATE FAIL (1) | M: PASS) --
+  FAIL  2 cessnaMetal: altitude reversals in the cruise near zero - 3 in 499 s (0.36 / min); the reactive guard fired 1x
+-- DMGMEMBERS (F b09: GATE FAIL | M: PASS) --
+  FAIL  G1894 the release rule: one member kinked lets no group of several go; severed one by one (the weakest first) a group lets go at the member that takes the severed past 0.33 of its capacity - eng:mount 5/12, wing0R:root 3/8, wing0R:strut 3/6, wing0L:root 3/8, wing0L:strut 3/6, stab:attach 19/32, fin:attach 11/16, gearL:gear 1/4, gearR:gear 1/4, tw:gear 1/6 | WRONG: fin:attach kink 1 at 10 want 10
+  FAIL  the bench to destruction: first yield at 7.74 g; the first member broken at 9.59 g: wing alloy (no seam) (kink) WF-WF; the first GROUP at 42.56 g: wing0R:strut; 40 broken, groups wing0R:strut, wing0L:strut, wing0R:root, wing0L:root
+-- DMGCERT (F b09: GATE FAIL | M: PASS) --
+  FAIL  the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.02 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+  FAIL  the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 7.36 g (the right wing's root, a fitting, let go first) — the test to destruction, free"
+-- SKIS (F b09: GATE FAIL (6) | M: PASS) --
+  FAIL builds/cub_2026-09-20_corrected.json: def 537d3d8b238e, sheet 133666ac0a35, 300 steps 2c0a390fcfa0 (base 67eaf6303c49 / 92c4c3242a44 / 4ca749961afd)
+  FAIL builds/jodel_2026-09-20_corrected.json: def c2e7e53340d8, sheet 53be7f42dab7, 300 steps 1c447ef60219 (base 9ea24a29c4b0 / c9f7b25e9ea7 / d2c30578b0e1)
+  FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def fb2c651b1d27, sheet 9e05ebe66589, 300 steps 9d2f1c78cee2 (base 2338b1dd0e7f / 9e05ebe66589 / 9d2f1c78cee2)
+  FAIL bugReports/cessnaFloatsWOrks.json: def 8ad6b25bde36, sheet cf274d3c334c, 300 steps 84d8e4a015f8 (base d007f378c201 / cf274d3c334c / 84d8e4a015f8)
+  FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def 8418154da5a4, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+  FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def ef15cada6520, sheet d2057b9f35e9, 300 steps 78d968a7aa23 (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+-- DMGINST (F b10: GATE FAIL | M: PASS) --
+  FAIL  every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame null, tripped at frame null (the same, within 3) as 'null' (node null at - m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  FAIL  the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame -1, within 3) on the blown lattice with p still finite
+-- DMGINTEGRITY (F b10: GATE FAIL | M: PASS) --
+  FAIL  THE ENGINE THROUGH THE FIREWALL, a severe nose-in on the ground: without the limiters MNTBR 0.23 m into bay 0, MNTBL 0.23 m into bay 0, CGE 0.10 m into bay 5 (off its mount); with them CGE 0.09 m into bay 5 (off its mount) (14 broken, CRASHED, finite)
+-- DMGSKIN (F b10: GATE FAIL | M: PASS) --
+  FAIL  the child ran: /tmp/claude-0/s/480010923530/scratchpad/wt/DF/flyDiy/tools/_dmg_skin_check.js:280
+-- DMGFABRIC (F b11: GATE FAIL | M: PASS) --
+  FAIL  cub t25: damage OFF - the base's bits (e57094b45323), no tie store
+  FAIL  cub t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (6a92f87f026c)
+  FAIL  cub t0: damage OFF - the base's bits (cfeef7a1358c), no tie store
+  FAIL  cub t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (3082cbb80b6f)
+  FAIL  metal t25: damage OFF - the base's bits (d65587adb21f), no tie store
+  FAIL  metal t25: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (bef856a2f19d)
+  FAIL  metal t0: damage OFF - the base's bits (4da4370e3a82), no tie store
+  FAIL  metal t0: damage ON with the ties disabled (GEN_COVER.on = false) - the base's physics, its bits (05b0121d23df)
+-- REALBAND (F b14: GATE FAIL | M: PASS) --
+  FAIL pc6 moved, its build file changed (c5557d3fd -> a50c86bec): empty 1178.39 -> 1196.11; min mass 1346.79 -> 1364.51; min cgMAC 35.9274 -> 38.5955; min sm 13.5807 -> 10.8929; typ mass 1455.19 -> 1472.91; typ cgMAC 35.577 -> 38.0529; typ sm 14.1579 -> 11.6602; mtow cgMAC 34.9463 -> 36.5115; mtow sm 20.3488 -> 18.5969
+  FAIL etrainer moved, the core changed (3fce445188586285 -> a989400a7516045a): empty 419.626 -> 411.051; min mass 489.626 -> 481.051; typ mass 499.626 -> 491.051
+  FAIL dc3r moved, its build file changed (4d2aa9820 -> 7d2a9c3b9): empty 7418.53 -> 7464.8; min mass 8048.33 -> 8094.6; min cgMAC 52.5202 -> 53.5913; min sm 15.0439 -> 14.0235; typ mass 8618.13 -> 8664.4; typ cgMAC 51.856 -> 52.8602; typ sm 14.7649 -> 13.8243
+  FAIL camelm moved, its build file changed (f4919ced3 -> 6f526c35e): empty 557.178 -> 576.812; min mass 645.178 -> 664.812; min Vs 64.5303 -> 65.4892; min roc 5.29576 -> 5.06715; min TOgrass 88 -> 95; min cgMAC 28.1931 -> 28.9752; min sm 2.03722 -> 1.34726; typ mass 673.178 -> 692.812; typ Vs 65.9157 -> 66.8541; typ roc 4.97147 -> 4.75597; typ TOgrass 97 -> 104; typ cgMAC 28.0081 -> 28.7639; typ sm 2.34403 -> 1.68057; mtow mass 675.178 -> 694.812; mtow Vs 66.0136 -> 66.9505; mtow roc 4.94891 -> 4.73498; mtow TOgrass 98 -> 105; mtow cgMAC 30.2685 -> 30.9582; mtow sm 0.22225 -> -0.371923
+  FAIL stearman moved, its build file changed (4a5a43859 -> dd36031dd): empty 881.988 -> 888.623; min mass 983.308 -> 989.943; min cgMAC 26.1379 -> 27.2303; min sm 7.66782 -> 6.60292; typ mass 1024.63 -> 1031.26; typ cgMAC 26.6979 -> 27.743; typ sm 7.10158 -> 6.08121; mtow cgMAC 31.1692 -> 32.1446; mtow sm 3.2519 -> 2.32583
+  FAIL archaeo moved, its build file changed (7164d86bb -> eb7b483bf): empty 81.1626 -> 82.9055; min mass 160.076 -> 161.693; min Vs 39.9428 -> 40.5203; typ mass 166.163 -> 167.906; typ Vs 40.6951 -> 41.2914
+  FAIL ls4 moved, the core changed (3fce445188586285 -> a989400a7516045a): empty 231.706 -> 219.269; min mass 471.706 -> 459.269; min Vs 76.5164 -> 75.5274; min cgMAC 26.611 -> 25.7352; min sm 34.2046 -> 35.2244; typ mass 481.706 -> 469.269; typ Vs 77.3233 -> 76.3452; typ cgMAC 24.7638 -> 23.8576; typ sm 36.4072 -> 37.4667; mtow cgMAC 20.7637 -> 18.8046; mtow sm 41.9079 -> 44.5058
+  FAIL c172v2 moved, its build file changed (9d37d4caf -> 514a3ed07): empty 716.973 -> 723.689; min mass 841.835 -> 848.534; min cgMAC 27.7199 -> 29.2863; min sm 24.8693 -> 23.3349; typ mass 886.365 -> 893.064; typ cgMAC 28.5437 -> 30.0258; typ sm 24.1555 -> 22.7086; mtow mass 1115.13 -> 1121.85; mtow cgMAC 40.5135 -> 41.6206; mtow sm 14.4033 -> 13.3479
+-- DERIVED (F b16: GATE PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / FAIL | M: PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS / PASS) --
+  FAIL list:106 Spitfire (WIP)
+-- STRUTOPT (F b21: GATE FAIL (3) | M: PASS) --
+  FAIL cub: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  FAIL cessna: section null, jury null, cage rows at 0 -> nodes, beams, params, cert key identical
+  FAIL cub struts 2 tube jury none: same nodes and mass (a section is no member)
+-- OBSTACLE (F b23: GATE FAIL | M: PASS) --
+  FAIL against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.60 m/s into / off the wall; along its face 0.53 m/s, reported)
+-- DUST (F b23: GATE FAIL (1 of 62) | M: PASS) --
+  FAIL p99 under 1 ms a frame (node, this machine)
+-- MICRO (F b24: GATE FAIL | M: PASS) --
+FAIL Jolene as shipped is bumpy at the user's marks (the AFB (39) save) only: mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w24:0.75, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55 in the record (want mn_strip:0.4, mt_strip:0.2, nv_strip:0.4, tw_ski:0.55, w11:0.45, w12:0.49, w13:0.39, w14:0.25, w15:0.6, w16:0.67, w17:0.64, w18:0.7, w1:0.6, w20:0.05, w21:0.4, w22:0.4, w23:0.25, w2:0.6, w3:0.2, w4:0.2, w5:0.4, w6:0.8, w7:0.4, w8:0.6, w9:0.45, xw_rough:0.55), mn_strip, mt_strip, nv_strip, tw_ski, w1, w11, w12, w13, w14, w15, w16, w17, w18, w2, w20, w21, w23, w24, w3, w4, w5, w6, w7, w8, w9, xw_rough published, none on the water (w22); the mine strip and the rest flat
+-- POD (F b26: GATE FAIL | M: PASS) --
+FAIL cub: pod off, the whole def is the base's bytes (7d2ac616:144517)
+  FAIL jodel: pod off, the whole def is the base's bytes (80501d88:171286)
+  FAIL c172: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL floats: pod off, the whole def is the base's bytes (eb71960f:180770)
+  FAIL twinf: pod off, the whole def is the base's bytes (5dbc2296:160698)
+  FAIL metal: pod off, the whole def is the base's bytes (754c169f:176538)
+  FAIL cub: no pod - the certificate (e5054a4b:412096) and 300 flown steps (5949104c) are the base core's, to the bit
+  FAIL jodel: no pod - the certificate (7d51df1f:513550) and 300 flown steps (183a4463) are the base core's, to the bit
+  FAIL c172: no pod - the certificate (3784f9df:518028) and 300 flown steps (75044baa) are the base core's, to the bit
+  FAIL floats: no pod - the certificate (27831247:545450) and 300 flown steps (ce59c216) are the base core's, to the bit
+  FAIL twinf: no pod - the certificate (856b737a:515621) and 300 flown steps (75894bbb) are the base core's, to the bit
+  FAIL metal: no pod - the certificate (3784f9df:518028) and 300 flown steps (75044baa) are the base core's, to the bit
+-- CERTGATES (F b27: GATE FAIL (1) | M: PASS) --
+  FAIL page: the roll-out signs and warns
+-- SNAPSHOTS (F b28: GATE FAIL | M: PASS) --
+FAIL   the snapshots (CONTRACT_DESIGNS, FREIGHT_CARDS, PROCURE eff) are of the build files as they are: stamped e48e81015a72c8e4, the files 466c081ce151dcbc - run node tools/snapshots.js --write
+-- ENERGYBASE (F b28: GATE FAIL | M: PASS) --
+  FAIL carbon: cg0 moved — [0.643775,0.426213,0,411.969701] -> [0.640008,0.419563,0,408.376711]
+  FAIL carbon: node masses moved
+  FAIL carbon: node positions moved
+  FAIL carbon: ledger moved
+-- INSTANT (F b32: GATE FAIL (5 row(s) differ) | M: PASS) --
+  (no FAIL row printed: GATE line only)
+
+== RED ON BOTH SIDES (28), by name only ==
+  TAKEOFF RADIALDIV TAXICLEAR ALTIPORT UNIFY LINEUP TAILWHEEL FLIGHTQ DESTTO ROUTE TOW TREECRASH DMGGEAR DMGCLUSTERS DMGWALL DMGDAMP DMGTYRE DMGSCAR FRAMECOST HOUSEWORKER PATCHWORKER CONTACT TERRAINMATCH DESIGNCHECK JOINPARITY WINGFLEX ENGCONFIG ROUNDTRIP
+
+Extra, for the both-red gates: F FAIL rows with no word-for-word twin on M (numbers may just have moved):
+-- ALTIPORT --
+  FAIL 2 the user's Cub HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"shake":true,"damage":true,"fuel":29,"mass":462.6})
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (yield: 190 member(s) yielded (first: {"beam":47,"cls":"fus","t":1139.9479729568834}); dent: the airframe dented; obstacle: a node inside an obstacle on 2 steps (max 2 nodes))
+  FAIL 4 the metal Cessna HOME > tw_ski: the game's flight (the 8 kt / 250 deg day, the page's pilot, the damage on)  ({"wind":{"kts":1,"dirDeg":131,"gust":0,"refH":10},"mass":877.8,"fuel":25})
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":823,"breaks":18,"dented":true,"over":true}; off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {}, faults off-strip: the landing roll left tw_ski's box; crash: the damage ended the flight: broke up: the fuselage parted (TPB off the core); yield: 823 member(s) yielded (first: {"beam":443,"cls":"fus","t":1137.0770831435598}); break: 18 member(s) broke; prop-strike: the propeller struck (ground, t 1132.1); dent: the airframe dented; obstacle: a node inside an obstacle on 4 steps (max 9 nodes))
+-- FLIGHTQ --
+  FAIL   the user's Cub's row is what it was: 13.63 kt, full rudder holds 19.68 deg of sideslip at 74.94 km/h
+-- ROUTE --
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.5 /min over 345 s
+-- TOW --
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 24.0 s, 16.6 m/s, 261 m down the slope; to Glider Field (divert Glider Field 598 m, burn 430 m, downwind 195 m, base 100 m, final 63 m); landed OFF it 318 m in, 1.3 m off the centreline, -130 m left (completed)
+FAIL PERF     the glider's frame 4.539 ms without the line, 7.740 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+-- TREECRASH --
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 53.5 (pooled p10-p90 spread 5.5); pieces median 2 -> 3.5 (pooled p10-p90 spread 1.5); work median 14567.8 -> 13791.25 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.007, pieces p 0.692, work MOVED p 0.000, mountOff MOVED p 0.000, cowlOff p 0.026 - broken median 111.5 -> 133.5 (pooled p10-p90 spread 77.0); work median 36580.55 -> 71075.85 (pooled p10-p90 spread 55941.9); mountOff median 1 -> 0 (pooled p10-p90 spread 1.0)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.71 (wing, compression)); at 5.7 g BROKE UP, 96 members set (its first set is past the limit, by design), 226 BROKEN; the worst member at 5.7 g 1.05 (wing, compression)
+  FAIL  jodel/trunk0 against the reference: broken MOVED p 0.004, pieces p 0.025, work p 0.665, mountOff MOVED p 0.008, cowlOff p 1.000 - broken median 147.5 -> 141 (pooled p10-p90 spread 15.5); mountOff median 1 -> 1 (pooled p10-p90 spread 1.0)
+-- DMGGEAR --
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.74 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.75 (tail VF-S4TL, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.67 (tail VF-S4TL, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.26 m/s (the gear's own limit case): the airframe 0.84 (VF-S4TL), the gear 0.73 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.2 km/h, 4.12 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group wing1L:root (WF-WB, tension); then wing0R:root, tw:gear, wing1R:root, wing0L:root, fin:attach, gearL:gear, gearR:gear, stab:attach, wing1R:strut, wing1L:strut, wing1R:interplane, wing1L:interplane, eng:mount; broke up: the fuselage parted (S0TL off the core)
+-- DMGCLUSTERS --
+  FAIL  FIN root: read 0.00 kN.m, the statics 0.00 (17 nodes)
+-- DMGWALL --
+  FAIL  metal trunk-2.5: the wall out past 1 mm, the ensemble's median 5.035 % <= 2 % (p90 8.579 %)
+  FAIL  metal trunk-2.5: past 1 cm, the median 0.100 % <= 0.1 % (p90 0.164 %)
+  FAIL  metal nosein: the wall out past 1 mm 7.570 % <= 2 % (the base 0.41 %)
+  FAIL  metal nosein: past 1 cm 2487 of 892598 (<= 0.1 %)
+-- DMGDAMP --
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.13e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.74e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.44e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL metal Cessna roll: |L - L0| / L0 over 10 s = 1.24e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0067)
+FAIL metal Cessna pitch: |L - L0| / L0 over 10 s = 1.12e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL metal Cessna yaw: |L - L0| / L0 over 10 s = 2.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0074)
+-- DMGTYRE --
+FAIL Jodel taxi turn, rudder 0.2: R 31.6 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.7 m at 3.24 m/s against the old law's 21.4 m (x0.687, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.8 m at 3.00 m/s against the old law's 11.5 m (x0.770, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 4 m/s across: completed, the heading's largest error 16.1 deg (<= 15), 0 reversals (<= 3), touchdown 0.2 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 50.8 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.8 m/s, rudder peak 0.95
+-- DMGSCAR --
+  FAIL  4L the live trail: strokes on the page from 1.266666666666899 s, the seal at 1.3833333333337083 s (the first contact 1.3333333333336472 s); 212 strokes, at most 6 a frame (cap 64), every one queued for the page
+-- FRAMECOST --
+  FAIL cub boot/garage:landing/bytes.uniforms rose 1949792 -> 2040196
+  FAIL cub boot/garage:landing/gl.calls rose 61478 -> 68405
+  FAIL cessna boot/garage:landing/bytes.uniforms rose 2093728 -> 2180444
+  FAIL cessna boot/garage:landing/gl.calls rose 69641 -> 77141
+-- JOINPARITY --
+FAIL Cub              node = page: n 97/97 nb 404/404 mass 478.087/477.299 kg, worst 4.16e-1 - FIRST: node 0 (S0BL).m 22.12286341099094 vs 22.12102814145292
+FAIL Jodel            node = page: n 115/115 nb 502/502 mass 469.885/469.732 kg, worst 3.40e-1 - FIRST: node 0 (S0BL).m 29.437014417668184 vs 29.43654713777305
+FAIL metal Cessna     node = page: n 117/117 nb 495/495 mass 1076.329/1061.801 kg, worst 8.76e-1 - FIRST: node 0 (S0BL).m 8.493525809139545 vs 8.477218907026227
+FAIL twin floatplane  node = page: n 123/123 nb 500/500 mass 474.593/474.525 kg, worst 5.24e-2 - FIRST: node 0 (S0BL).m 24.643511093385403 vs 24.64346611976598
+-- WINGFLEX --
+  FAIL arch ls4: 1 g - park 6.41 % of the semispan within the sailplane band (<= 6 %)  [WORSE than the baseline 6.038]
+  FAIL arch skymaster: linear: (2 g - park) / (1 g - park) 4.13 in [1.6, 2.3]  [WORSE than the baseline 2.827]
+  FAIL arch pushPull: linear: (2 g - park) / (1 g - park) 4.39 in [1.6, 2.3]  [NEW]
+-- ENGCONFIG --
+  FAIL  quad level: never wings-level on the downwind
+  FAIL  quad cut 0: never wings-level on the downwind - an inner engine out flies
+  FAIL  quad cut 2: never wings-level on the downwind - an outer engine out flies, and yaws more than an inner
+  FAIL  pushpull  pushPull, 2 x io360_mccauley, 994 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.129 as drawn, 0.097 at the worst corner)
+  FAIL  trimotor  tri, 3 x rotax912_warp, 806 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.230 as drawn, 0.148 at the worst corner)
+  FAIL  four      quad, 4 x rotax912_warp, 910 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.213 as drawn, 0.147 at the worst corner)
+  FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+-- ROUNDTRIP --
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL roll-out 1 after the boot runs NO step and links nothing  (ran restore, links 0)
+  FAIL roll-out 3 with no change runs NO step and links nothing  (ran none, links 1)
+  FAIL no background loading in flight: the first 40 frames after roll-outs 1 and 3 upload under 16 MB of buffers  (MB 23 / 40 / 0 (roll-out 2: the new aeroplane's own))
+
+Red on M only (3): DMGSETTLE PROGRAMS NODUMMY
+
+NO VERDICT / MISSING on a side:
+  SIZECORE       F PASS, M ABSENT (b06) | M: not in master 9bc7a13a5c run_gates.js (a new gate on F)
+  SIZING         F NO VERDICT, M ABSENT (b06) | F: no GATE line | re-run alone at --jobs=1: the same; no GATE line | M: not in master 9bc7a13a5c run_gates.js (a new gate on F)
+  UISMOKE-PHONEFLY F NO VERDICT, M PASS (b07) | F: no own GATE line; its section prints GATE UISMOKE: FAIL | re-run alone at --jobs=1: the same, Error: the phone test flight is not on the test field (flat true); its section prints GATE UISMOKE: FAIL
+
+Timing gates (wall-clock limits; not cloud verdicts, not in the lists above):
+  SHEETWORKER    F PASS, M PASS
+  PREMISES       F PASS, M PASS
+  MUDDEPOSIT     F PASS, M PASS
+  WATERDAMP      F PASS, M PASS
+  ROCKMAP        F not run (taken out of batch 25 as a timing gate), M PASS
+  AUDIOENG       F FAIL, M PASS
+
+Skipped on both sides by this runner rule (node only, no timing):
+  CLOUDSOFT SKIPPED-BROWSER (page_rig.js,)
+  GLLOSS SKIPPED-BROWSER (page_rig.js,)
+  PHONETAP SKIPPED-BROWSER (page_rig.js,)
+  DMGCERTCOST SKIPPED-BROWSER (chromium.launch,require('playwright'),)
+  DMGGLASS SKIPPED-BROWSER (chromium.launch,require('playwright'),)
+  DMGDETERMINISM SKIPPED-BROWSER (chromium.launch,require('playwright'),)
+  CARDS SKIPPED-BROWSER (--headless,google-chrome,remote-debugging-port,)
+  SPLAT SKIPPED-BROWSER (--headless,google-chrome,remote-debugging-port,)
+  GARAGEBUGS-PAGE SKIPPED-BROWSER (plane_shot.js,)
+  BETA SKIPPED-BROWSER (plane_shot.js,)
+  PRECISE SKIPPED-BROWSER (plane_shot.js,)
+  GARAGETAPS SKIPPED-BROWSER (plane_shot.js,)
+  NOCONES SKIPPED-BROWSER (page_rig.js,)
+  TREESHEETS SKIPPED-BROWSER (page_rig.js,)
+  IMPSHARE SKIPPED-BROWSER (page_rig.js,)
+  PAGERIG SKIPPED-BROWSER (--headless,page_rig.js,)
+  LAZY SKIPPED-BROWSER (chromium.launch,)
+  BENCHTIME SKIPPED-TIMING (an AS FAST speed limit)
+  CREWLOAD SKIPPED-TIMING (real wall-clock retries at 0/+2/+6 s over 9 s)
+
+DONE

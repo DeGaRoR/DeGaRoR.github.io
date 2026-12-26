@@ -1,0 +1,4 @@
+RUNNING - deform-sizedgates2 (from * Deform), by [CLOUD] WORKER-9, started 12:31:02Z.
+F = f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 (claude/deform-sizing-wip; the branch tip has since moved to b24d2fa98 - the JOB names f47ab8bb0a, so that is run). M = master 9bc7a13a5ca5b3ca8282cd3131a76da4e91ead44.
+The asked command is the CORE battery (run_gates.js with no --only = 461 core gates). Under this runner's node-only rule it runs as the 442 node gates in 32 batches (batches.txt; ROUNDTRIP and INSTANT alone at --jobs=1), with the 3 h runner copy (run_gates_long.js: only the 1800 s default per-gate limit raised; no gate edited). 19 skipped (skipped.txt): 17 SKIPPED-BROWSER, 2 SKIPPED-TIMING.
+F runs HERE; M on a helper or here after F. Results land under F/ and M/, pushed after every batch.
