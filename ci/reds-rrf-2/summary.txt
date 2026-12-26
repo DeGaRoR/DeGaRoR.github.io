@@ -1,0 +1,25 @@
+RUNNING reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
+NOTE: README says each list runs BUILT,COMMITHYGIENE before its build; reds-rrf-2.txt has no such line, so none was run (the list's literal lines only).
+line 1: node tools/build.js   [not run yet]
+line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [not run yet]
+line 3: for n in 2 54 18 97 123; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   [not run yet]
+line 4: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU   [not run yet]
+line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,GRASSSIDES,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,IMPHOLD,DMGPOD   [not run yet]
+line 6: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM   [not run yet]
+line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CA   [not run yet]
+line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG   [not run yet]
+line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN   [not run yet]
+line 10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE   [not run yet]
+line 11: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE   [not run yet]
+line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES   [not run yet]
+line 13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDESC,FLOATCG,HISTPENDING,PICFRESH   [not run yet]
+
+== one row per gate (its own GATE line; a sharded gate: every shard's line; 'alone' = the re-run alone, --jobs=1):
+
+count so far: PASS 0 / FAIL 0 / NO VERDICT 0
+
+== meta:
+sha: 3774b173dfda0b20123646bda30abf49dc4914f7
+out: claude/ci-results-reds-rrf-2
+21:25:41 HEAD 3774b173dfda0b20123646bda30abf49dc4914f7 (tree /workspace/wt-planes-ws332-r1-b3)
+
