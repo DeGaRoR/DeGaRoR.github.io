@@ -1,1 +1,19 @@
-RUNNING tmfine-1 on WORKER-4 helper 27 since 2026-12-26T19:28:36Z
+HEAD 347901026c3a5a99c0a6ef43391e238bdd76d58f (MATCH)
+fineLog {"w2":0,"xw_rough":0.0017,"w3":0,"mn_strip":0,"nv_strip":0,"tw_ski":0.0069,"w5":0.0027,"w6":0,"w7":0.0004,"w4":0.0024,"w8":0.011,"w1":0.0067,"mt_strip":0,"w9":0,"w11":0,"w12":0,"w13":0.0075,"w14":0,"w15":0,"w16":0.0074,"w17":0.0066,"w18":0.016,"w20":0,"w21":0.0023,"w23":0,"w24":0.0016}
+tris strip:w16 78720 strip:w2 1506960 strip:w7 469732 all strips 10645254
+GATE TERRAINMATCH: FAIL
+FAIL rows (10):
+gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609794 (patch 473632, pavement 3127970, tier 8192))
+potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836302 (patch 455696, pavement 3372414, tier 8192))
+gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386834 (patch 1250672, pavement 3127970, tier 8192))
+gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668638 (patch 1288032, pavement 3372414, tier 8192))
+pass 1: build 19:28:47Z-19:28:51Z, fine.js 19:28:51Z-19:30:12Z, TERRAINMATCH 19:30:12Z-19:44:17Z (2026-12-26); exit codes: unknown (logging error: $? read after $(date))
+pass 2 (same tree, same commands; rc=$? straight after each): build exit 0 19:44:41Z-19:44:45Z; fine.js exit 0 19:44:45Z-19:46:10Z; TERRAINMATCH exit 1 19:46:10Z-19:59:44Z
+pass 2 vs pass 1: fineLog, tris, GATE line and every FAIL row identical (diff empty); no 900 s cap hit; no Killed process in dmesg
+DONE tmfine-1
