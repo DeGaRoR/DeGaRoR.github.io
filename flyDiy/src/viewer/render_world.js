@@ -5548,6 +5548,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const IMP_CUT = [0.40, 0.15, 0.10];      // rungs, stand, snag
     // the alpha gain rides on the COLLECTION now (`place.impa`, 6 or 6.5 in
     // the tuning); uIGainK is the panel's dial over all of them
+    // IMP-SPEC (the user 26 Dec: the impostors' rim light "is the same thing" as the grass's shine into a low sun): live dials, the card's specular
+    // (direct and environment) x uISpec and its leaf wrap / sun-through-leaf x uIWrapK; 1 = as before. TREE_LOD.impSpec / impWrapK
+    const uISpec = { value: 1 }, uIWrapK = { value: 1 };
     const uIGainK = { value: 1 }, uISolid = { value: 1 }, uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
     TREE_SOFT_U = uISoft;
     const uSoftT0 = { value: new THREE.Vector4(150, 600, 5, 4) };   // (LOOK-1: only when trees.js is absent - its TREE_SOFT is the dial)
@@ -5740,8 +5743,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // OWED: the pivot should be the SHEET'S OWN mean, computed at bake time per layer - 0.05 is one
         // measured conifer's, and a birch or a deciduous sheet will not share it.
         sh.uniforms.uFlatK = uIFlat; sh.uniforms.uFlatMean = uIFlatMean;   // uFlat, uWrap, uSSS themselves are set per fragment (G1975)
-        sh.uniforms.uWrapK = LEAF ? LEAF.uniforms.uWrap : { value: 0.76 };
-        sh.uniforms.uSSSK = LEAF ? LEAF.uniforms.uSSS : { value: 0.72 };
+        { const W0 = LEAF ? LEAF.uniforms.uWrap : { value: 0.76 }, S0 = LEAF ? LEAF.uniforms.uSSS : { value: 0.72 };   // (IMP-SPEC: x uIWrapK)
+          sh.uniforms.uWrapK = { get value() { return W0.value * uIWrapK.value; } }; sh.uniforms.uSSSK = { get value() { return S0.value * uIWrapK.value; } }; sh.uniforms.uISpec = uISpec; }
         sh.uniforms.uBarkW = uBarkW; sh.uniforms.uBarkS = uBarkS; sh.uniforms.uBarkF = uBarkF; sh.uniforms.uBarkSol = uBarkSol; sh.uniforms.uBarkCut = uBarkCut; sh.uniforms.uBarkL = uBarkL;
         sh.uniforms.uLeaf = { value: 1 };
         sh.uniforms.uSSSP = LEAF ? LEAF.uniforms.uSSSP : { value: 3 };
@@ -5813,7 +5816,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uWind = (typeof window !== 'undefined' && window.TREE_WIND) ? window.TREE_WIND : { value: new THREE.Vector4(0, 0, 0, 0) };
         sh.fragmentShader = ('#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' + sh.fragmentShader)
           .replace('#include <common>', '#include <common>\n' +
-            'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uNearB, uFadeW, uIGainK, uISolid, uTile;\n' +
+            'uniform float uG, uILit, uLeaf, uWrapK, uSSSK, uSSSP, uISpec, uNearB, uFadeW, uIGainK, uISolid, uTile;\n' +
             (inst ? 'flat varying vec2 vImpP;\nflat varying vec4 vImpT;\nflat varying vec2 vImpB;\nfloat uIGain, uICut, uHue, uSat, uLight, uLightB, uLayerK;\n' : 'uniform float uIGain, uICut, uHue, uSat, uLight, uBark, uLightB, uLayerK;\n') +
             '#include <packing>\nuniform float uTrunkOn, uIFar, uFarOn, uISoft;\nuniform vec4 uSoftT;\nuniform sampler2D uFarMap;\nuniform mat4 uFarVP;\nvarying vec3 vFarP;\n' +
             'uniform float uFlatK, uFlatMean, uBarkW, uBarkS, uBarkF, uBarkSol, uBarkCut, uBarkL;\nfloat uFlat, uWrap, uSSS, _iSol, _iCut, _iLit;\nuniform highp sampler2DArray uImpC, uImpN;\nvarying vec3 vImpDir;\nvarying float vImpD;\nvarying vec2 vUvI;\nflat varying float vImpL;\nvarying float vImpH;\nuniform vec2 uIRoot;\nuniform float uICrown;\n' +
@@ -5906,7 +5909,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             '    reflectedLight.directDiffuse *= mix(1.0, 0.25 * lit, uIFar * (1.0 - smoothstep(0.55, 0.98, length(fp.xy * 2.0 - 1.0)))); } }\n' +   // FAR-EDGE: the ground's own fade
             // (G1975: _iLit - a bark-only sheet's is IMPK.barkLit, set with the sheet's other terms)
             'reflectedLight.directDiffuse *= _iLit;\nreflectedLight.indirectDiffuse *= _iLit;\n' +
-            'reflectedLight.directSpecular *= _iLit;\nreflectedLight.indirectSpecular *= _iLit;');
+            'reflectedLight.directSpecular *= _iLit * uISpec;\nreflectedLight.indirectSpecular *= _iLit * uISpec;');   // (IMP-SPEC)
       };
       return m;
     }
@@ -6008,6 +6011,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (!capOn() && TREE_CAP.nom) { LOD_U[0].value = TREE_CAP.nom[0]; LOD_U[1].value = TREE_CAP.nom[1]; uNear.value = TREE_CAP.nom[2]; TREE_CAP.last = null; } }
       return TREE_CAP.tris.slice(); };
     { const c0 = treeLod.census; treeLod.census = () => Object.assign(c0(), { eff: [LOD_U[0].value, LOD_U[1].value, uNear.value], cap: TREE_CAP.tris.slice(), capLast: TREE_CAP.last }); }
+    treeLod.impSpec = uISpec; treeLod.impWrapK = uIWrapK;   // IMP-SPEC (above uIGainK)
     if (typeof window !== 'undefined') window.TREE_LOD = treeLod;
     // ================= W0c.5: THE MIX ======================================
     // Which SERIES a tree is drawn as. The bench's rule, ported: a fraction is

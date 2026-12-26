@@ -750,8 +750,14 @@
   // goes that share toward the ground's (up), its wrap and its glow keep (1 - share) of theirs. 0.95: within 12 % of its ground at every sun
   // (8 deg into the sun 1.12, 20 deg 1.05, past 45 deg 1.01), a 5 % glow kept. 0 = before. The trees, the bushes and the cards keep theirs
   const U_GGROUND = { value: 0.95 };
-  const U_WRAP_COVER = { get value() { return U_WRAP.value * (1 - U_GGROUND.value); } }, U_SSS_COVER = { get value() { return U_SSS.value * (1 - U_GGROUND.value); } };
+  const U_WRAP_COVER = { get value() { return U_WRAP.value * (U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } }, U_SSS_COVER = { get value() { return U_SSS.value * (U_GWRAPK.value >= 0 ? U_GWRAPK.value : 1 - U_GGROUND.value); } };
   const U_GZERO = { value: 0 };
+  // GRASS-SPEC (the user 26 Dec, on the grass sheet: "still not happy ... this enormous brightening in all scenarios when the sun is right in front ... like we
+  // need to change the specular"): the cover's own dials, live - grassSpec x its specular (direct and environment; the shaped cards have none since
+  // CARD_LOOK), grassWrapK its wrap / sun-through-leaf share (< 0: 1 - grassGround, as GRASS-GROUND set it), grassBack a field seen against a low
+  // sun shows its shaded side (its direct light x 1 - k x (view . -sun)^2, no read). Trees, bushes, cards: U_ONE / U_GZERO, as before
+  const U_GSPEC = { value: 1 }, U_GWRAPK = { value: -1 }, U_GBACK = { value: 0 }, U_ONE = { value: 1 };
+  const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif';
   const GROUND_FS = 'if (uGround > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), uGround)); nonPerturbedNormal = normal; }';
   // A PLANT'S OWN SHARE (VEG-LOOK): a uniform of its own with its share by day; at night the moon's rise (CROWN_MOON) lifts it as it lifts the trees'. The
   // trees' own day share (render_world LEAFK.crown) no longer reaches the grass, the ferns or the lawn (it had, by accident, since 19 Dec)
@@ -788,7 +794,7 @@
       sh.uniforms.uLeaf = mat.userData.uLeaf;
       if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
       { const cov = isLeaf && kind === 'cover';   // (GRASS-GROUND: a cover plant's own share of the ground's light)
-        sh.uniforms.uWrap = cov ? U_WRAP_COVER : U_WRAP; sh.uniforms.uSSS = cov ? U_SSS_COVER : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO; }
+        sh.uniforms.uWrap = cov ? U_WRAP_COVER : U_WRAP; sh.uniforms.uSSS = cov ? U_SSS_COVER : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO; sh.uniforms.uGSpec = cov ? U_GSPEC : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : U_GZERO; }
       sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO; sh.uniforms.uBark = U_BARK;
       sh.uniforms.uBakeAlb = U_BAKEALB;
       sh.uniforms.uHue = mat.userData.uHue; sh.uniforms.uSat = mat.userData.uSat;
@@ -811,14 +817,15 @@
       // comes from the renderer's prefix; undefining it here, before the
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
-        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround;\n' +
+        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack;\n' +
         'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
             '#include <map_fragment>\n' + TINT_LIVE + (isLeaf ? '\n' + EDGE_GLSL : ''))
           .replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + (isLeaf ? CROWN_FS + '\n' + GROUND_FS : ''))
           .replace('#include <lights_fragment_end>',
-            '#include <lights_fragment_end>\n' + LEAF_GLSL);
+            '#include <lights_fragment_end>\n' + LEAF_GLSL)
+          .replace('#include <aomap_fragment>', GSPEC_FS + '\n#include <aomap_fragment>');   // (GRASS-SPEC)
     };
     return mat;
   }
@@ -851,7 +858,7 @@
     rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
-    grassGround: U_GGROUND,   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
