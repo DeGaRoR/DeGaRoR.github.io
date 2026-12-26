@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T19:25:11Z (UTC)
+- updated: 2026-12-26T19:38:16Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-rr-5 (* A0 REDS; alone; line 4 of 14)
-- last progress: 2026-12-26T19:25:11Z card2-1..4 DROPPED (A0 REDS); cabinfx-1 (* Game) QUEUED
+- running: reds-rr-5 (* A0 REDS (26 Dec ~18:5xZ, TOP PRIORITY: the full count of the reds release); ref 186e652de)
+- last progress: 2026-12-26T19:38:16Z reds-rr-5: batch 4 done
 
 ## Queue (in order)
 RUNNING: reds-rr-5 (* A0 REDS, TOP PRIORITY: the reds release's full count, list 5; 186e652de; 4 skipped) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> cabinfx-1 (* Game; 72b9b9275 then its base e1957d192a, the whole battery each side less browser/timing gates; queued behind the older jobs; a landing job (A0's frozen-SHA list) goes first)
