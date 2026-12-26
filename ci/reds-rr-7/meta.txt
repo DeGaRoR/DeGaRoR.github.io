@@ -5,3 +5,4 @@ list: rr/reds-rr-7.txt from claude/reds-full-jobs 65cf74371 (14 lines); README.t
 start: 2026-12-26T18:50:55Z
 each line run with bash from /workspace/wtrr/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 PAUSED for picfix-skin-1 (A0 REDS) after line 6 (2026-12-26T20:30:17Z); line 7 reruns whole on resume
+DROPPED by A0 REDS (2026-12-26T21:26:07Z): the reds release tree is frozen and its count moves to reds-rrf-7 on 3774b173d; this preview stops after line 7 (line 8 BOOTLIFT was stopped mid-run, its partial log dropped)
