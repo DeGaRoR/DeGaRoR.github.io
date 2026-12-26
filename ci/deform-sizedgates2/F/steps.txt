@@ -32,3 +32,6 @@ batch 24 start 12:32:33Z
 batch 24 exit 1 12:46:25Z
 batch 25 start 12:46:27Z
 batch 25 INTERRUPTED at 13:42:48Z by WORKER-9 for REDS Brutus-3 (reds-fullb3-7/8/9: one lane, A0 put it first); it re-runs whole after
+F batch 25 re-run whole (after the REDS lane and a container restart at ~20:23Z on 25 Dec) HEAD ok f47ab8bb0ade4718b7c1c1c33952873c22d0b3f2 00:45:53Z; rebuilt here (F/rebuild_26dec.log, exit 0); ROCKMAP taken out of the batch: a timing gate (row 5 costs ms) = SKIPPED-TIMING under this runner rule
+batch 25 start 00:46:01Z
+batch 25 exit 0 01:33:47Z
