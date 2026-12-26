@@ -7,3 +7,4 @@ cmds (cwd = a scratch dir; repo root = the worktree):
   node /tmp/claude-0/s/877877209957/scratchpad/w_amph/ci/amph/amph_probe.js /tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools A cb_sea 900 jolene w1 > amph_A_sea.log
   node /tmp/claude-0/s/877877209957/scratchpad/w_amph/ci/amph/amph_probe.js /tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools B CIRCUIT 480 > amph_B_circuit.log
   node /tmp/claude-0/s/877877209957/scratchpad/w_amph/ci/amph/amph_probe.js /tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools B cb_sea 900 jolene w1 > amph_B_sea.log
+end 2026-12-26T18:20:01Z
