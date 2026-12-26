@@ -323660,3 +323660,22 @@ CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another plac
   LIVERYSTICKERS, LIVERYTEXT, STICKERFIT, INSTANTREL (3 shards), INSTANT, PARKED, COMMITHYGIENE PASS; DERIVED's 18 shards PASS
   but for list:27 (Ultralight twin on floats) and list:58 (PC-6 on Wiplines), both red on the base 4ca2120cbf too (the PC-6's
   is FLOATCG-FIX's, planes-floatcg-1). Merges clean onto master e1957d192a.
+
+## FLOATCG: THE PC-6's FLOATS STAND STILL ON PLAIN BUILDS (26 Dec 2026, * Planes - fleet fixes, claude/ready/planes-floatcg-1-1)
+
+- the fault (GATE DERIVED list:58, red on master e1957d192a): the float step (_cage_float.js) stood on the CG the previous build
+  published, so the PC-6 on Wiplines moved its floats x0.18 of the last move on EVERY plain build - never settled, never the same
+  card twice.
+- the cure: floatCgStand stands the step on the fixpoint of its configuration's last two (CG stood on, CG measured) pairs - a
+  secant on the length, the CG's HEIGHT held at the configuration's first build (fcgY; stepping it beside the length put each pair
+  on a different line). Guards: near-equal pairs keep the last station; g outside -0.2..0.6 or a single pair take the old one-step
+  rule; a CG not published again stands still; a HELD station (saved card) is never touched. garage.js settleFloatCg reads the
+  CG the layer read (cgIn).
+- GATE FLOATCG (new, core, _floatcg_check.js): the PC-6 on floats built 4 times: identical from the third build ("settled"), saved
+  and reopened where it stood (x3), and the PA-18's saved station kept to the bit (0.99093689 x3).
+- proof floatcg-p2 (WORKER-3, on 59dafe0e0 = this fix merged onto master e1957d192a, columns fix | master): FLOATCG PASS | n/a;
+  DERIVED list:58 PASS | FAIL (cured); list:25, 6, 4 PASS | PASS; FLOATS, FLOATSCLASSIC, FLOATKIT, SEAPLANE, JOINPARITY, SAVE,
+  INSTANT, HULL, COMMITHYGIENE PASS | PASS. Results: claude/ci-results-floatcg-p2.
+- NOT this fix (named red, both columns): DERIVED list:27 (Ultralight twin on floats) - the engNacAt slider walk differs by ~7e-5 m
+  where the crew ran 0/3 on, 3/3 off; on master it differs at the 0.59 stop, here at 0.15/0.42: the crew's settle in the drag,
+  not the float step.
