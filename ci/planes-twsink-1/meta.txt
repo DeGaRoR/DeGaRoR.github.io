@@ -1,3 +1,7 @@
 sha: e1957d192a46e09ff299bcc73bb32e49b884e126
 out: claude/ci-results-planes-twsink-1
 18:16:08 probe ad03b89352677835 30 lines
+18:17:36 master_now HEAD e1957d192a46e09ff299bcc73bb32e49b884e126 (checked)
+18:17:39 master_now build exit 0
+18:18:05 master_now _tw_sink exit 0 26 s
+18:18:10 master_now worktree removed
