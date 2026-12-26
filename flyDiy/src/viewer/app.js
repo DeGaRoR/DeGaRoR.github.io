@@ -20344,6 +20344,7 @@
   function hud() {
     { const DM = driveOn(); if (DM) { DM.hud(); return; } }   // TOW-LAUNCH: the card says the car's numbers
     towHud();                                                  // (and the glider's tow, its words on the notice plate)
+    parkHud();                                                 // PARK-TAG: the parking brake, said while it is set
     twHud();                                                   // DC3-HAND: the lockable tail wheel's words, by hand on the ground
     const o = sim.out, cg = sim.cgPos(), c = sim.ctl, d = flDbg();
     syncSkip();                 // G771: disabled at the hold, rolling, and for good once airborne
@@ -26280,8 +26281,32 @@
   // properly"): A LOCKABLE TAIL WHEEL SAYS HOW IT STEERS. Locked (the start's, 30_solver twLine law 2) it is pinned straight and
   // the pedals do not turn it; unlocked it castors and steers nothing - the crews turn on the toe brakes and the engines. By
   // hand, on the wheels, the notice plate says which and names the player's own keys; the tow's words keep the plate first
-  function twHud() {
+  // PARK-TAG (b10, the user's Cherokee 26 Dec: 2.3 min at full throttle against a parking brake set at the hand's takeover,
+  // the brake 1.00 on both mains and nothing on the screen saying so - a knob on the dash only): WHILE THE PARKING BRAKE IS
+  // SET the notice plate says it, with what lets it go - the player's own key, a pad's button or hat (a HOTAS binding) and
+  // the knob - and it BLINKS once the throttle is past 30 % on the wheels (pushing against it). The tow's words stay first
+  function parkHud() {
     const n = $('flNotice'); if (!n || n.dataset.tow) return;
+    const on = !!(CK && CK.park && started && !inGarage && sim && sim.ctl);
+    if (on) {
+      const how = [];
+      for (const b of (INP && INP.bound ? INP.bound('park') || [] : [])) {
+        if (!b) continue;
+        if (b.type === 'keys' && b.key) how.push(INP.keyLabel(b.key));
+        else if (b.type === 'button') how.push('button ' + b.index);
+        else if (b.type === 'hat') how.push('hat ' + b.index);
+      }
+      how.push('the knob on the dash');
+      const push = sim.ctl.thr > 0.3 && sim.wheelsOnGround && sim.wheelsOnGround() > 0;
+      n.hidden = false; n.dataset.park = '1'; delete n.dataset.tw;
+      if ($('flNoticeK').textContent !== 'parking brake on') $('flNoticeK').textContent = 'parking brake on';
+      const v = 'the wheels are held - release it: ' + how.join(', ');
+      if ($('flNoticeV').textContent !== v) $('flNoticeV').textContent = v;
+      n.style.opacity = push && Math.floor(performance.now() / 400) % 2 ? '0.35' : '';
+    } else if (n.dataset.park) { delete n.dataset.park; n.style.opacity = ''; $('flNoticeK').textContent = 'not certified'; n.hidden = true; flRender(); }
+  }
+  function twHud() {
+    const n = $('flNotice'); if (!n || n.dataset.tow || n.dataset.park) return;
     const st = INP && manual && started && !inGarage && def && def.params.twMode === 2 && sim.wheelsOnGround && sim.wheelsOnGround() > 0 ? INP.state() : null;
     if (st) {
       const key = id => { const b = (INP.bound(id) || []).find(x => x && x.type === 'keys' && x.key); return b ? INP.keyLabel(b.key) : 'unbound'; };
