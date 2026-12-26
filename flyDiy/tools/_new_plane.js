@@ -426,7 +426,7 @@ function stanceFor(ch) {
 //   both         the prop clearance >= 0.25 m on a tailwheel, 0.22 m on a nose wheel (FAR 23.925 0.229 / 0.178, a
 //                margin over each): the mains lengthened, a tricycle's nose leg with them
 // Returns the cage rows to change, or null when the drawn stance already holds (then nothing is rebuilt).
-const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
+const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, smDrawnHi: 0.32, smDrawnUtil: 0.38, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
 function coreFn(n) {
   if (typeof W[n] === 'function') return W[n];
   try { const f = eval('typeof ' + n + ' === "function" ? ' + n + ' : null'); if (f) return f; } catch (e) {}
@@ -478,7 +478,11 @@ function stanceFit(spec, cage) {
       // the aeroplane AS DRAWN stays in the band whatever the corners ask (validation A: centring a 4-bay cabin's
       // spread left the Caravan's choices 70 % nose-heavy as drawn and the full-cabin corner still unstable - that
       // spread is the cabin's, said by the design check, not a wing position)
-      if (typeof sm0 === 'number' && isFinite(sm0)) dSm = Math.max(0.10 - sm0, Math.min(0.32 - sm0, dSm));
+      // (WS-652 part 2: a Utility cabin - the Beaver's, the Twin Otter's - loads over a long floor and its corners spread
+      // wider than the band: drawn up to 38 % nose-heavy, still under the garage's 40 % orange, so the full cabin stays
+      // stable; every other class keeps 32 %)
+      const drawnHi = (spec.meta && spec.meta.newPlane && spec.meta.newPlane.class === 'util') ? FIT.smDrawnUtil : FIT.smDrawnHi;
+      if (typeof sm0 === 'number' && isFinite(sm0)) dSm = Math.max(0.10 - sm0, Math.min(drawnHi - sm0, dSm));
       const d = Math.max(-1.0, Math.min(1.0, -dSm / FIT.dSmDx));
       if (Math.abs(d) > 0.02) {
         out.wgDx = +((c('wgDx') || 0) + d).toFixed(2);
@@ -642,7 +646,9 @@ function fairFor(ch) {
 // (builds/player/twin_otter_v2_2026-12-24.json): 19.7 x 2.0 m rectangular wing (the big box past 18 m, GEN_WING_ENVELOPE.big),
 // the cabin 1.2 wide under a 1.1 roof, a 0.7 m cockpit and 0.95 m bays, 787 L in the wing. The airframe only (WS-650)
 const UTIL_BIG = {
-  cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3 },
+  // (the wing 2 m aft of the tile's place, over the cabin's front half as the user's card has it - wgDx -2.45 there: the
+  // engines and the wing's fuel ride with it, so the full cabin's CG stays near the wing; the balance fit trims from here)
+  cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3, wgDx: -2.0 },
   spec: { fuel: { litres: 787 }, cabin: { baggage: 120 } },
 };
 const DIHEDRAL = { high: 1.5, parasol: 1.5, mid: 3, low: 5, biplane: null };
