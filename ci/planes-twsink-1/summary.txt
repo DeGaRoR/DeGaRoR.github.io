@@ -1,4 +1,4 @@
-PARTIAL (m1222 done) planes-twsink-1 (WORKER-3 box, own container, no helper): tools/_tw_sink.js from a266a24fcf on 4 trees, each a fresh detached worktree
+PARTIAL (m1215 done) planes-twsink-1 (WORKER-3 box, own container, no helper): tools/_tw_sink.js from a266a24fcf on 4 trees, each a fresh detached worktree
 
 == master_now e1957d192a46e09ff299bcc73bb32e49b884e126
   18:17:36 master_now HEAD e1957d192a46e09ff299bcc73bb32e49b884e126 (checked)
@@ -35,6 +35,21 @@ PARTIAL (m1222 done) planes-twsink-1 (WORKER-3 box, own container, no helper): t
     {"sgn":1,"R":0.385,"p":[0,-1.33,-10.225]}
 
 == m1215 bce35eca56d33aae313c46a84397684fbea234ba
+  18:19:27 m1215 HEAD bce35eca56d33aae313c46a84397684fbea234ba (checked)
+  18:19:30 m1215 build exit 0
+  18:19:58 m1215 _tw_sink exit 0 28 s
+  18:20:04 m1215 worktree removed
+  card: builds/candidates/dc3_2026-10.json
+  mass: undefined   twMode: 2
+  twNodes: [{"i":139,"p0":[15.082,-0.149,0],"r":0.25}]
+  atStance.tw: [{"y":0.269,"r":0.25,"clear":0.019}]
+  after4s.tw: [{"y":0.247,"r":0.25,"clear":-0.003}]
+  after4s.mains clear: [0.001,0.001]
+  params: {"tailEta":0.9,"twSteer":0.5,"twMode":2}
+  drawn tail contact(s) in full: (none matched tail/tw/s2; all drawn contacts below)
+    {"sgn":-1,"R":0.57,"p":[-2.82,-2.755,1.05]}
+    {"sgn":1,"R":0.57,"p":[2.82,-2.755,1.05]}
+    {"sgn":1,"R":0.385,"p":[0,-1.33,-10.225]}
 
 == m1201 6c43b5db8a6ff7e87544a34a5fd9f203925a535a
 
@@ -50,3 +65,7 @@ out: claude/ci-results-planes-twsink-1
 18:18:34 m1222 build exit 0
 18:19:02 m1222 _tw_sink exit 0 28 s
 18:19:06 m1222 worktree removed
+18:19:27 m1215 HEAD bce35eca56d33aae313c46a84397684fbea234ba (checked)
+18:19:30 m1215 build exit 0
+18:19:58 m1215 _tw_sink exit 0 28 s
+18:20:04 m1215 worktree removed
