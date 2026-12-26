@@ -1,6 +1,7 @@
 # NOSE-ANCHOR sheet (for * Planes' one box turn, 27 Dec) - not for merging
 
-Six cards: the Cherokee, the Cessna STOL and the 172 (the user's T-RUEX of 26 Dec), each in both choices of the row
+Ten cards: the Cherokee, the Cessna STOL, the 172 (the user's T-RUEX of 26 Dec), Twin Otter v2 and the Pipistrel Starter
+(test copy), each in both choices of the row
 "nose leg anchor" (Third wheel > station):
 
 - `*_fuselage.json`: the card as filed (no s2Anchor: on the fuselage, b01's frame).
