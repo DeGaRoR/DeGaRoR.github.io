@@ -1,5 +1,5 @@
 reds-rrf-8 on 3774b173dfda0b20123646bda30abf49dc4914f7 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 3 of 14 lines done; updated 22:14:38Z
+RUNNING (WORKER-10, its own container, one lane): 4 of 14 lines done; updated 22:48:37Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -8,10 +8,14 @@ DERIVED list:6 PASS  | GATE DERIVED: PASS
 DERIVED list:85 PASS  | GATE DERIVED: PASS
 DERIVED list:109 PASS  | GATE DERIVED: PASS
 DERIVED list:131 PASS  | GATE DERIVED: PASS
-DMGCLUSTERS pending (line 03)
-PROPCLEAR pending (line 03)
-DMGWIND pending (line 03)
-TAILWHEEL pending (line 03)
+DMGCLUSTERS FAIL  | GATE DMGCLUSTERS: FAIL
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.927 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+PROPCLEAR PASS  | GATE PROPCLEAR: PASS
+DMGWIND PASS  | GATE DMGWIND: PASS
+TAILWHEEL FAIL  | GATE TAILWHEEL: FAIL (1)
+    FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
 ENGHEADS-PAGE pending (line 04)
 GLIDE pending (line 05)
 GEN pending (line 05)
@@ -70,4 +74,4 @@ SIMWORKER-PLACE pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 5 / FAIL 0 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 7 / FAIL 2 / NO VERDICT 0 / SKIPPED 1
