@@ -1,4 +1,4 @@
-RUNNING probematch-fc
+RUNNING probematch-fc: batch 1 of 1 since 2026-12-26T18:08:25Z
 FRAMECOST (not run yet)
 INSTANT (not run yet)
 PROGRAMS (not run yet)
