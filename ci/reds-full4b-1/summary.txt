@@ -1,5 +1,5 @@
 reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
-QUEUED (WORKER-10): 4 of 7 lines done; line 04 cut twice (restart ~21:58Z 25 Dec; reorder 18:15Z 26 Dec for parks-1), no verdict kept; lines 04-06 run right after parks-1.
+RUNNING (WORKER-10, its own container, one lane): 5 of 7 lines done; updated 19:36:33Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
@@ -8,11 +8,12 @@ line 02 (node -e "const f=require('fs');const a=f): exit 0
 TOUR FAIL  | GATE TOUR: PASS ; GATE TOUR: FAIL (2) ; GATE TOUR: PASS ; GATE TOUR: PASS
     FAIL 5 the Cessna 172 (F-HCSN) w3 > tw_ski: stopped at its To with no fault  (off-strip: the landing roll left tw_ski's box)
     FAIL 5 the Cessna 172 (F-HCSN): the tour is complete, back at HOME  (2 of 4 legs)
-DESTTO pending (line 04)
-PILOT pending (line 04)
-SIMWORKER-PAGE pending (line 04)
-MUDFLY pending (line 04)
-RETRACT pending (line 04)
+DESTTO FAIL  | GATE DESTTO: PASS ; GATE DESTTO: FAIL ; GATE DESTTO: PASS
+    FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+PILOT PASS  | GATE PILOT: PASS ; GATE PILOT: PASS ; GATE PILOT: PASS
+SIMWORKER-PAGE PASS  | GATE SIMWORKER-PAGE: PASS
+MUDFLY PASS  | GATE MUDFLY: PASS
+RETRACT PASS  | GATE RETRACT: PASS
 SEAPLANE pending (line 05)
 STORESPOT pending (line 05)
 TAXICLEAR pending (line 05)
@@ -29,4 +30,4 @@ STRIPSURF pending (line 06)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 5 / FAIL 3 / NO VERDICT 0 / SKIPPED 1
