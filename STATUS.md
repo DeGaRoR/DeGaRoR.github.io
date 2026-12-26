@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T21:06:24Z)
+# WORKER-3 status (2026-12-26T21:18:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2502,6 +2502,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [20:51Z] * Planes · seaplanes (WS-193 pier first): ws652-3e RUNNING (RUNNING pushed, claude/ci-results-ws652-3e): ref claude/ws652-util-1 = a16164c3499984b384dd1801ad3650f9a2ffc11c (job3.sh unchanged), HEAD checked, build 0, job3.sh as sent, beside A0's reds-grace-live (~15 min); DONE with out3/ under ci/ws652-3e/out3/.
 [21:04Z] * Planes · seaplanes (WS-193 pier first): ws652-3e DONE (claude/ci-results-ws652-3e 7d3c117767; a16164c349, HEAD checked; job3.sh exit 0, 788 s; out3/ whole under ci/ws652-3e/out3/, 34 files, no QS-FAIL). Gates all PASS: NEWPLANE, NEWPLANE-BUILDS, DESIGN, PARTS, STARTER, COMMITHYGIENE; 'BATTERY: PASS'. Births 9 ok / 1 FAIL (round 4: 5 ok): ok util, util-turbine, util-trike, util-cargo, util-twin, util-twin-radial, util-twin3, util-floats, util-low; FAIL util-three 'design: ctl.flare=1.31' (ok in round 4).
 [21:06Z] * Planes · seaplanes (WS-193 pier first): ws652-3f RUNNING (RUNNING pushed, claude/ci-results-ws652-3f): ref claude/ws652-util-1 = c8f22c44ad6b611e617db156ebc98ca0e9265e2c (job3.sh unchanged), HEAD checked, build 0, job3.sh as sent, beside A0's reds-grace-live (~15 min); DONE with out3/ under ci/ws652-3f/out3/.
+[21:18Z] * Planes · seaplanes (WS-193 pier first): ws652-3f DONE (claude/ci-results-ws652-3f 49aa31b21b; c8f22c44ad, HEAD checked; job3.sh exit 0, 754 s; out3/ whole under ci/ws652-3f/out3/, 34 files, no QS-FAIL). Gates all PASS: NEWPLANE, NEWPLANE-BUILDS, DESIGN, PARTS, STARTER, COMMITHYGIENE; 'BATTERY: PASS'. Births 9 ok / 1 FAIL, the same as round 5: FAIL util-three 'design: ctl.flare=1.31' (unchanged); the other nine ok.
 
 ## Running now
 none
