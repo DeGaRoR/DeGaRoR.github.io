@@ -1,0 +1,48 @@
+WORKER-7 VERDICT engmix-3 (6ecc9a5ecf, fix 7c5be5b7f in its history): build P 0, build M 0; GATE ENGMIX: PASS (ran to its end, exit 0); AB 107 of 107 identical, 0 DIFF lines; specs 106 joined, 1 failed = builds/cessna172r_floats_2026-11-08.json (ENOENT, not in this tree - the same as engmix-1c); 0 OOM kills
+
+== summary.txt
+build P exit 0
+specs: 106 joined, 1 failed
+engmix exit 0
+ENGMIX: PASS
+build M exit 0
+AB: 107 of 107 identical (resolved spec, nodes, ledger)
+DONE
+== ab.txt first line (DIFF lines: none)
+AB: 107 of 107 identical (resolved spec, nodes, ledger)
+== engmix.log (whole)
+  ok     the fixture: a push-pull, nose + pusher, one type (nose io360_mccauley, pusher io360_mccauley)
+  ok     GEN_RULES.engMix ships OFF (false)
+OFF (the shipped switch: the flag is dropped, the card is the plain card)
+  ok     the push-pull with typeOwn + o540_hartzell on its rear entry: resolved spec, 128 node masses, 995.377 kg and the cost identical to the plain card; no S.engPlants
+ON (the test case: a bigger rear engine)
+  ok     the plain card with the switch on is the plain card, to the bit (no flag, no change)
+  ok     the rear entry keeps o540_hartzell (typeOwn), the nose its io360_mccauley
+  ok     S.engPlants = [null, o540_hartzell]
+  ok     the frame keeps its 128 nodes
+  ok     the rear engine's CG node (1 within 1.2 m of its flange at x 2.558) carries the dry + installation difference: 53.223 kg against 53.223 kg
+  ok     it hangs at the O-540's own CG behind the flange (x 2.318 -> 2.228; cgAft 0.24 -> 0.33 m)
+  note   the structure's answer to 53.223 kg more engine: 11.476 kg of members over 114 nodes; total 995.377 -> 1060.076 kg
+  ok     the cost moves by at least the engines' price difference 12000 and the propeller's 0: 182066.606 -> 195421.053 (the members' 1354.447)
+  ok     the price alone (the front engine's row at +10000 as the rear one): every node mass the same, the cost +10000
+  ok     the CG moves aft: x 1.326 -> 1.365 m
+  ok     the rear propeller is synthesised on the o540_hartzell's 175 kW: static 2857.49 N against the front's 2391.64 N
+NO-OPS (on, and still entry 0's engine)
+  ok     typeOwn naming entry 0's own type: the plain card, to the bit
+  ok     typeOwn on entry 0: the plain card, to the bit
+  ok     a pack (emrax268_carbon) behind a petrol nose: the plain card, to the bit
+  ok     an unknown key: the plain card, to the bit
+PAIR (a wing pair is one type)
+  ok     the fixture: the trimotor, nose + a wing pair
+  ok     the port nacelle given o540_hartzell takes its partner with it: rotax912_warp, o540_hartzell*, o540_hartzell*
+  ok     the starboard nacelle alone given its own type follows its port side: rotax912_warp, rotax912_warp, rotax912_warp
+NEG (the OFF comparison is looking)
+  ok     the same comparison with a clamp that keeps the flag (the switch forced on) reports a difference: 995.377 against 1060.076 kg
+REPORT (the push-pull, plain and with the O-540 behind)
+  plain      mass 995.377 kg  CG x 1.326 m  cost 182066.606
+             engine 1 nose   io360_mccauley   flange x -0.985 thrust line y 0.535  prop D 1.91 m, static 2391.64 N
+             engine 2 pusher io360_mccauley   flange x 2.558 thrust line y 0.731  prop D 1.91 m, static 2391.64 N
+  O-540 aft  mass 1060.076 kg  CG x 1.365 m  cost 195421.053
+             engine 1 nose   io360_mccauley   flange x -0.985 thrust line y 0.535  prop D 1.91 m, static 2391.64 N
+             engine 2 pusher o540_hartzell    flange x 2.558 thrust line y 0.731  prop D 1.91 m, static 2857.49 N
+ENGMIX: PASS
