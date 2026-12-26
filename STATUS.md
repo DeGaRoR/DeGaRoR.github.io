@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T21:51:25Z (UTC)
+- updated: 2026-12-26T22:03:01Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-rrf-9 (A0 REDS, TOP: the FROZEN reds release 3774b173df) since 21:30Z, one lane. Then reds-plk-9 (Brutus-4), then w15preset-1 (from its top), then noseleg-p1 (resumes at its fix tree).
+- state: ALIVE. BUSY: reds-rrf-9 (A0 REDS, TOP: the FROZEN reds release 3774b173df) since 21:30Z, one lane. Queue after it: reds-plk-9 -> reds-gc-4 -> w15preset-1 (from its top) -> noseleg-p1 (resumes at its fix tree).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -60,7 +60,9 @@
 ## Running
 - reds-rrf-9 (from * A0 REDS) ref 3774b173df (claude/a0-reds-1 FROZEN; built here, never committed), list rrf/reds-rrf-9.txt on claude/reds-full-jobs aa731691d5, 15 lines (the last: STANDYIELD BY HAND, its own block) -> claude/ci-results-reds-rrf-9. SKIPPED-BROWSER: IMPSHARE (page_rig.js). SKIPPED-TIMING (they judge a time in ms; for the BOX set): DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP.
 ## Queue (in order)
+- (order: reds-plk-9, reds-gc-4, w15preset-1, noseleg-p1)
 - reds-plk-9 (from * A0 REDS, A0's ask for Brutus-4) ref 7d8ae4b918 (claude/plant-look-1), list plk/reds-plk-9.txt on claude/reds-full-jobs 4e7fb62aa8 -> claude/ci-results-reds-plk-9 (QUEUED pushed). Right after reds-rrf-9. SKIPPED-TIMING as in rr-9: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
+- reds-gc-4 (from * A0 REDS, A0's Brutus-4 #1, GROUND-CEIL-2) ref fd176d6794 (claude/perf-groundceil-2), list gc/reds-gc-4.txt on claude/reds-full-jobs ef5f335eb7, 27 lines -> claude/ci-results-reds-gc-4 (QUEUED pushed). SKIPPED-BROWSER: GLLOSS, CLOUDSOFT, DMGDETERMINISM, TREESHEETS; SKIPPED-TIMING: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE.
 - w15preset-1 (from * A0 REDS) after reds-rr-9, from its top (it was STOPPED at 18:5xZ, ~12 min into the branch tree's gate line, when A0 REDS put rr-9 first; partial under stopped1/).
 - noseleg-p1 (from * Planes · fleet fixes): gate tree DONE (NOSELEG exit 1, pushed as PARTIAL); PAUSED at 18:46Z before the fix tree; resumes after w15preset-1.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
