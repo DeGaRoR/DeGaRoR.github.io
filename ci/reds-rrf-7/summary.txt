@@ -1,0 +1,1 @@
+RUNNING reds-rrf-7: queued 21:26 UTC, read; starts when picfix-mask-1 (running, ~25 min) ends. reds-rr-7 (the preview) is dropped, pushed DROPPED after line 7
