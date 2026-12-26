@@ -1,8 +1,8 @@
-PARTIAL (e_3 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
+PARTIAL (base runs) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
 columns: fix(3d7f) | base(4ca2) | merged(b31a) | master(e195)   ('-' = not run there; FLOATKIT re-blessed after 4ca2: read it on merged/master; SKIS is not in this job's gate list)
-FLOATCG: FAIL [exit 1] | - | FAIL [exit 1] | n/a (no GATE FLOATCG on master)
+FLOATCG: FAIL [exit 1] | NOT ON BASE: tools/_floatcg_check.js does not exist at 4ca21 | FAIL [exit 1] | n/a (no GATE FLOATCG on master)
 DERIVED list:58: PASS | - | PASS | FAIL
-DERIVED list:27: FAIL | - | FAIL | FAIL
+DERIVED list:27: FAIL | FAIL | FAIL | FAIL
 DERIVED list:25: PASS | - | PASS | PASS
 DERIVED list:6: PASS | - | PASS | PASS
 DERIVED list:4: PASS | - | PASS | PASS
@@ -48,6 +48,9 @@ FAIL rows e_derived.txt:
   FAIL list:58 PC-6 on Wiplines
   FAIL list:27 Ultralight twin on floats
 
+FAIL rows base_DERIVED_list27.txt:
+  FAIL list:27 Ultralight twin on floats
+
 == meta:
 sha: 3d7f361376c8730057f841a4b487c1802890f7cf
 out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
@@ -65,3 +68,7 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 05:05:26 MASTER build exit 0
 05:34:41 e_2) derived lists 1755 s
 06:04:08 e_3) run_gates exit 1 1765 s
+06:04:10 base to run: floatcg: FLOATCG lists: 27 gates: FLOATSCLASSIC-WATER FLOATKIT JOINPARITY TAKEOFF
+06:04:11 BASE tree /workspace/wt-weld-g1 HEAD 4ca2120cbf4b71b94dc0e3b45f92245196ed9684
+06:04:15 BASE build exit 0
+06:12:33 base list:27 done
