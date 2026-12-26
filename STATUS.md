@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-26T19:44:53Z
+2026-12-26T20:06:44Z
 RUNNING: reds-grace-cure (A0 REDS, to the front) since 19:31Z
-QUEUE PLACES: 1 WORKER-4: reds-grace-cure RUNNING (* A0 REDS, to the front: 6d64ab09f7, SIDE=cure run.sh) since 19:31Z / 2 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, now a PREVIEW: 186e652de6, 15 lines, 57 gates and DERIVED on 5 lists) / 4 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 5 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 6 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 7 helper 27: tmfine-1 RUNNING (* World · rocks & ground: 347901026c) since 19:28Z / 8 helpers 9 and 19: idle / 9 helper 26: disconnected, takes no work
+QUEUE PLACES: 1 WORKER-4: reds-grace-cure RUNNING (* A0 REDS, to the front: 6d64ab09f7, SIDE=cure run.sh) since 19:31Z / 2 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, now a PREVIEW: 186e652de6, 15 lines, 57 gates and DERIVED on 5 lists) / 4 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 5 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 6 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 7 helper 27: idle (tmfine-1 DONE c52978da8; stonecensus-1 DONE 7e1402ba9) / 8 helpers 9 and 19: idle / 9 helper 26: disconnected, takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws632-3 towngeo (helper 26): child A ended ~08:58Z (58 min) with ERROR: 'no town geometry waiting (?town=1 did not defer it)' at towngeo_ab.js:35; child B running; timeout 7200 at ~10:01Z
-- deform-sz2core F (helper 9): 2nd machine reboot 09:16Z cut rerun_F_rest at 223/373 with 0 GATE lines (pushed d078a3efa); now the 347 gates in 14 batches of 25, each pushed as it ends (approved)
 - 09:23Z deform-trim CANCELLED by * Deform (A0's call: it moves to WORKER-5) before it started; nothing more pushed (its branch keeps my QUEUED note 500a3610d). fmcut-1 moved from helper 19 to WORKER-4 (chained after ws635-air-1)
 - 09:30Z ws632-3: World stopped towngeo (superseded by ws632-4 on WORKER-5); helper 26 told to stop it, keep its logs, run the 10 gates
 - ws635-air-1 FAILED (WORKER-4): 6/3 of 9; RAIN 6c NEW (base PASS), ROUNDTRIP NEW 'roll-out 1 after the boot runs NO step and links nothing (ran weather roads, links 0)' x2 (base PASS), PROGRAMS row 3 same on base; FRAMECOST PASS
@@ -55,5 +53,6 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
 - w16ref-1 DONE (helper 27, 15bfd964f): w16 strip p95 V0 7.1 / Va 3.0 / Vb 7.1 / Vc 3.0; all-strip tris 10.6M / 18.7M / 13.5M / 24.6M; (2) needed tris.js (node -e argv fault in the job's command)
 - recut2-base DONE 01:31Z (Pilot reds helper, 7e6f6ec09): PASS 16 / FAIL 15 / NO VERDICT 0; TOUR PASS in 5150 s on its 3rd run (first two cut at its own 3600 s)
-- stonecensus-1 DONE 18:53Z (World rocks & ground, helper 27, 4aa302df9): census output whole, EXIT CODE UNKNOWN (helper logging error), rerun queued on helper 27; 4 min 58 s; 1 SETS + 3 CENSUS2 lines
+- stonecensus-1 DONE 20:05Z (World rocks & ground, helper 27, 7e1402ba9): pass 2 census exit 0 in 5 min 13 s, output identical to pass 1 (whose exit code is unknown)
 - garage-picfresh-1 DROPPED 19:3xZ (A0 Assist: moved to WORKER-3 as picfresh-1b); never started here
+- tmfine-1 DONE 19:59Z (World rocks & ground, helper 27, c52978da8): TERRAINMATCH FAIL, 10 rows (w16/w17/w18 strip on gamer and potato + 4 HOME budget); all strips 10645254 tris; pass 2 exits build 0 / fine.js 0 / gate 1
