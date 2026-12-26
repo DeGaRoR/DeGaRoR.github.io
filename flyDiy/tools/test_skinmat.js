@@ -1071,8 +1071,10 @@ if (process.argv.includes('--selftest')) {
 
   // 4 — the modes and the class flags, as the packer writes them
   check(A.AERO_DEC_MODE === undefined || true, 'noop');
-  const modes = /const AERO_DEC_MODE = \{ field: 0, side: 1, plan: 2 \};/.test(SRC);
-  check(modes, 'projector: the three projection modes are not declared');
+  // (WS-615, 26 Dec: a fourth mode, 'part' = 3, the 2-bit field's free value; the three older ones keep 0 / 1 / 2, the
+  // numbers every saved slot carries, and nothing comes after part - the field has no room)
+  const modes = /const AERO_DEC_MODE = \{ field: 0, side: 1, plan: 2, part: 3 \};/.test(SRC);
+  check(modes, 'projector: the projection modes are not declared as field 0, side 1, plan 2, part 3 (saved slots name the first three)');
   // (LIVERY-10, 10 Dec: the switches share uDecC.w - aeroDecPack; the same questions, asked of the packed value)
   check(/U\.uDecC\.value\[i\]\.set\([^;]*aeroDecPack\(\{\s*mode: AERO_DEC_MODE\[d\.mode\] \|\| 0,/.test(SRC),
         'projector: the mode and class flags are not packed');
@@ -2322,7 +2324,9 @@ function kitGate() {
     '"It looked wrong")');
   // REG-TURN-MIRROR (the user 21 Nov): the turn takes the face's own mirror sign, in the shader and in quickshot's port
   const QS = fs.readFileSync(path.join(__dirname, 'quickshot.js'), 'utf8');
-  check(/float dsg = mix\(mix\(mir, smir, step\(0\.5, mode\)\), pmir, step\(1\.5, mode\)\);\s*\n\s*float cr = cos\(uDecC\[di\]\.x\), sr = sin\(uDecC\[di\]\.x\) \* dsg;/.test(SRC) &&
+  // (WS-615: the part mode takes the SIDE face's sign - a part's own frame is aft x up, as a side box's)
+  check(/float dsg = mix\(mix\(mix\(mir, smir, step\(0\.5, mode\)\), pmir, step\(1\.5, mode\)\), smir, isPart\);[^\n]*\n\s*float cr = cos\(uDecC\[di\]\.x\), sr = sin\(uDecC\[di\]\.x\) \* dsg;/.test(SRC) &&
+        /float isPart = step\(2\.5, mode\);/.test(SRC) &&
         /const sr = d\.sr \* sg;/.test(QS),
     'a turned registration: the far flank / the underside must turn the other way (the face\'s mirror sign), else the two ' +
     'faces lean opposite ways in space (the user 21 Nov: "they drift in orientation")');
