@@ -1,4 +1,4 @@
-PARTIAL (line 9 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
+PARTIAL (line 10 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
 NOTE: README says each list runs BUILT,COMMITHYGIENE before its build; reds-rrf-2.txt has no such line, so none was run (the list's literal lines only).
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
@@ -9,7 +9,7 @@ line 6: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDET
 line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CA   [running]
 line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG   [running]
 line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN   [running]
-line 10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE   [not run yet]
+line 10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE   [running]
 line 11: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE   [not run yet]
 line 12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES   [not run yet]
 line 13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDESC,FLOATCG,HISTPENDING,PICFRESH   [not run yet]
@@ -54,8 +54,9 @@ SOAR: PASS
 CONTACT: FAIL
 ENGUNITS: PASS
 PLAN: PASS
+PROFILE: PASS
 
-count so far: PASS 35 / FAIL 4 / NO VERDICT 0
+count so far: PASS 36 / FAIL 4 / NO VERDICT 0
 
 FAIL rows DMGDETERMINISM:
   FAIL  the census: 626 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4022 hAt sin, 43_pilot.js:4022 hAt cos (node tools/_core_math_sites.js --apply)
@@ -115,4 +116,5 @@ out: claude/ci-results-reds-rrf-2
 22:51:18 line 7 exit 1 1222 s
 22:59:54 line 8 exit 0 514 s
 23:20:19 line 9 exit 1 1222 s
+23:27:46 line 10 exit 0 444 s
 
