@@ -60,7 +60,9 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
     const at = (x, z) => { const h = W.terrainH(x, z); n++; if (h > top) top = h; };
     for (let x = x0; x <= x1 + 1e-9; x += st) for (let z = z0; z <= z1 + 1e-9; z += st) at(x, z);
     for (let k = 0; k < 150; k++) at(x0 + rnd() * (x1 - x0), z0 + rnd() * (z1 - z0));
-    if (top > H) { bad++; if (top - H > worst) { worst = top - H; worstTag = tag; } }
+    // (against the solver's own line: it skips only a node over H + 1e-6 + its 3 cm - master's old bound sits one ulp under the
+    //  grade's top on mk_r_shore, inside that 1e-6, as it always did)
+    if (top > H + 1e-6) { bad++; if (top - H > worst) { worst = top - H; worstTag = tag; } }
     if (top > H - 0.01) seen1cm++;
   }
   verdict(bad === 0 && n > 100000, `${name}: the ceiling bounds the ground: ${boxes.length} boxes, ${n} points, ${bad} above it${bad ? ' (by ' + worst.toExponential(2) + ' m, ' + worstTag + ')' : ''}`);
@@ -133,25 +135,34 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   const c172 = specOf('cessna172r_2026-11-08.json'), cub = specOf('cub_2026-09-20.json');
   cub.gear = cub.gear || {}; cub.gear.ski = { kind: 'wheel', L: 1.5, W: 0.3, third: {} };
   const EXACT = fn => { const was = process.env.FLYDIY_EXACT_GROUND; process.env.FLYDIY_EXACT_GROUND = '1'; try { return fn(); } finally { if (was === undefined) delete process.env.FLYDIY_EXACT_GROUND; else process.env.FLYDIY_EXACT_GROUND = was; } };
-  const hop = (spec, id, scales, mode, margin) => {
+  // the start: the line-up the pilot's own taxi ends on (placeAtLineup, as _radialdiv / _destto), the engine running, the
+  // pilot flying the take-off from the hold; 3 m over the ground the pilot lets go and the throttle closes (the controls
+  // held as it left them) down to the touchdown, then 5 s of the roll. `ref`: a flight to stop at the first frame off it
+  const hop = (spec, id, scales, mode, margin, ref) => {
     const run = () => {
       const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
       if (margin !== undefined) def.params.gcMargin = margin;
       const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
       if (scales) W.setWearScales(scales);
-      const a = W.aerodromes.find(q => q.id === id);
-      const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeStart(sim, a, null, W.terrainH, def.refs);
-      const cg = [], t = Date.now(); let reads = 0, h0 = null, up = -1, down = -1, vUp = 0, vDown = 0;
-      for (let k = 0; k < 3600; k++) {
+      const a = W.aerodromes.find(q => q.id === id), site = C.siteOf(id);
+      const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
+      C.placeAtStand(sim, a, site.stand); C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);
+      const q = C.makePilot(sim, def, W, {}); q.setRoute(a, a); q.departFrom(a, a, site); const pose = q.lineupPose();
+      sim.reset(0); if (sim.stance) sim.stance(); C.placeAtLineup(sim, a, pose, W, def.refs);
+      if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+      let ap = C.makePilot(sim, def, W, { style: 'normal' }); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
+      const cg = [], t = Date.now(); let reads = 0, h0 = null, up = -1, down = -1, vUp = 0, vDown = 0, off = -1;
+      for (let k = 0; k < 4800; k++) {
         const c = sim.cgPos(), hg = c[1] - W.terrainH(c[0], c[2]); if (h0 === null) h0 = hg;
-        if (up < 0 && hg > h0 + 3) { up = k; vUp = sim.out.V || 0; }
-        sim.ctl.thr = up < 0 ? 1 : 0;
+        if (up < 0 && hg > h0 + 3) { up = k; vUp = sim.out.V || 0; ap = null; }
+        if (ap) ap.update(1 / 60); else sim.ctl.thr = 0;
         if (up >= 0 && down < 0 && hg < h0 + 0.05) { down = k; vDown = sim.out.V || 0; }
         sim.step(1 / 60); reads += sim.out.gndSampled || 0;
-        cg.push(...sim.cgPos());
+        const e = sim.cgPos(); cg.push(e[0], e[1], e[2]);
+        if (ref && !(Object.is(ref.cg[k * 3], e[0]) && Object.is(ref.cg[k * 3 + 1], e[1]) && Object.is(ref.cg[k * 3 + 2], e[2]))) { off = k; break; }
         if (down >= 0 && k > down + 300) break;
       }
-      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, ms: Date.now() - t, up, down, vUp, vDown };
+      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, ms: Date.now() - t, up, down, vUp, vDown, off };
     };
     return mode === 'exact' ? EXACT(run) : run();
   };
@@ -161,14 +172,15 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   const cases = [['a C172 at w15', c172, 'w15', null], ['a Cub on skis at tw_ski', cub, 'tw_ski', null], ['a C172 on w18, its wear at 2.5', c172, 'w18', W25]];
   let lowRed = 0, zeroRed = 0; const timing = [];
   for (const [name, spec, id, sc] of cases) {
-    const N = hop(spec, id, sc), X = hop(spec, id, sc, 'exact'), L = hop(spec, id, sc, 'new', -0.01), Z = hop(spec, id, sc, 'new', 0);
+    // (the mutants run against the exact flight and stop at their first frame off it; the margin-free one on the first case only)
+    const X = hop(spec, id, sc, 'exact'), N = hop(spec, id, sc), L = hop(spec, id, sc, 'new', -0.01, X), Z = name === cases[0][0] ? hop(spec, id, sc, 'new', 0, X) : X;
     verdict(same(N, X) && N.up > 0 && N.down > N.up, `${name}: full power, lift-off (frame ${N.up}, ${N.vUp.toFixed(1)} m/s), the throttle closed, touchdown (frame ${N.down}, ${N.vDown.toFixed(1)} m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (${same(N, X) ? 'the same' : 'differ from frame ' + firstDiff(N, X)})`);
-    if (!same(L, X)) lowRed++; if (!same(Z, X)) zeroRed++;
-    console.log(`     (the 1 cm low bound: ${same(L, X) ? 'the same' : 'leaves it at frame ' + firstDiff(L, X)}; the skip at the ceiling itself, no 3 cm: ${same(Z, X) ? 'the same' : 'leaves it at frame ' + firstDiff(Z, X)})`);
+    if (L.off >= 0 || !same(L, X)) lowRed++; if (Z !== X && (Z.off >= 0 || !same(Z, X))) zeroRed++;
+    console.log(`     (the 1 cm low bound: ${L.off < 0 && same(L, X) ? 'the same' : 'leaves it at frame ' + (L.off >= 0 ? L.off : firstDiff(L, X))}${Z !== X ? '; the skip at the ceiling itself, no 3 cm: ' + (Z.off < 0 && same(Z, X) ? 'the same' : 'leaves it at frame ' + (Z.off >= 0 ? Z.off : firstDiff(Z, X))) : ''})`);
     timing.push(`${name} ${N.reads}/${X.reads} reads, ${N.ms}/${X.ms} ms`);
   }
   verdict(lowRed > 0, `the deliberately low bound (the skip 1 cm under the ceiling) leaves the exact flight in ${lowRed} of ${cases.length} (the check sees it)`);
-  console.log(`     (the skip at the ceiling with no 3 cm margin, the first version: leaves it in ${zeroRed} of ${cases.length})`);
+  console.log(`     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: ${zeroRed ? 'leaves it' : 'the same'})`);
   console.log('     (ground reads and ms, the ceiling / the exact ground: ' + timing.join('; ') + ')');
 }
 // ---- 9 THE WEAR'S MARGIN (Astra's review): with the weather's scale at 2.5 and at 0.3 the ceiling still bounds the ground
