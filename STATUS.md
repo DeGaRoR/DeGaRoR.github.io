@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-26T18:16:39Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-26T18:22:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 18:16Z garage-crownspread-1 DONE; queue empty
-- queue: (queue EMPTY - WORKER-7 idle, ready for jobs)
+- running job: pavtile-1 HERE
+- last progress: 18:22Z pavtile-1 started (RUNNING line pushed)
+- queue: pavtile-1 (* World · airfields; 2fba3b6a1, base c53db56b1): RUNNING HERE since 18:22Z; GLLOSS = SKIPPED-BROWSER
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
