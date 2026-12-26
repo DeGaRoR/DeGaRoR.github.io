@@ -1648,7 +1648,13 @@ window.FLYDIY_BOOT.then(function () {
     return out;
   })(path.join(ROOT, 'media', 'geo'), []));
   const swText = `// GENERATED FILE - DO NOT EDIT. Written by tools/build.js (LOADING S4). Build ${BUILD_ID}.
-// The media cache: cache-first for media/ (content-hashed, immutable), nothing else.
+// The media cache: cache-first for media/ files named by their content hash (immutable), nothing else.
+// SW-FRESH (b08, the user 26 Dec: "many planes in the picker have no picture"): a media file WITHOUT a hash in its name is
+// rewritten in place by its bake, and cache-first kept the FIRST copy a browser ever saw - the pictures' index.json of a
+// build before the newer list rows, so those rows drew their glyph for good. The lists' pictures and their indexes
+// (media/thumbs/, heroes/, fiches/: FRESH) go to the network first, the cache only offline; every other un-hashed file
+// (the handbook's, garage_view's, scenery's index - read by a synchronous request at boot) answers from the cache at once
+// and is refreshed behind (stale while revalidate): a warm start waits on nothing more than before.
 // The world payloads and mesh bins this build asks for; anything else under
 // media/world/ or media/geo/ is swept on activate (a superseded world is ~35 MB,
 // the pre-gzip mesh bins ~103 MB, and nothing will ask for either again).
@@ -1671,6 +1677,10 @@ const ROUTE_RE = /\\/route_draw\\.[0-9a-f]{8}\\.js$/;
 const HB_KEEP = ${JSON.stringify(LAST.hb ? [LAST.hb] : [])};
 const HB_RE = /\\/handbook\\.[0-9a-f]{8}\\.js$/;
 const CACHE = 'flydiy-media-v1';
+// a name that carries its content's hash (<stem>.<h8>.<ext>, <h12>.<ext>, townkit_<h12>.bin): its bytes never change
+const HASHED = /(^|[._-])[0-9a-f]{8,}(\\.[a-z0-9]+)+$/i;
+// the lists' pictures and their indexes: a stale one is a wrong or missing picture, so the network first
+const FRESH = /\\/media\\/(thumbs|heroes|fiches)\\//;
 const routeCache = () => caches.open(CACHE).then(c => Promise.all(ROUTE_KEEP.map(f => c.match(new URL(f, self.registration.scope).href)
   .then(hit => hit || c.add(new URL(f, self.registration.scope).href))))).catch(() => {});
 const hbCache = () => caches.open(CACHE).then(c => Promise.all(HB_KEEP.map(f => c.match(new URL(f, self.registration.scope).href)
@@ -1724,6 +1734,22 @@ self.addEventListener('fetch', e => {
   // file is fetched once (no Range), cached, and every range is cut from it
   const range = req.headers.get('range');
   if (range) { e.respondWith(ranged(req, range)); return; }
+  if (!HASHED.test(u.pathname.slice(u.pathname.lastIndexOf('/') + 1))) {
+    if (FRESH.test(u.pathname)) {
+      e.respondWith(caches.open(CACHE).then(c => fetch(req).then(res => {
+        if (res && res.ok) c.put(req, res.clone()).catch(() => {});
+        return res;
+      }, err => c.match(req).then(hit => hit || Promise.reject(err)))));
+      return;
+    }
+    const p = caches.open(CACHE).then(c => c.match(req).then(hit => ({ hit, net: fetch(req).then(res => {
+      if (res && res.ok) c.put(req, res.clone()).catch(() => {});
+      return res;
+    }) })));
+    e.waitUntil(p.then(o => o.net.catch(() => {}), () => {}));
+    e.respondWith(p.then(o => o.hit || o.net));
+    return;
+  }
   e.respondWith(caches.open(CACHE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
     if (res && res.ok) c.put(req, res.clone()).catch(() => {});
     return res;
