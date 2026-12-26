@@ -404,7 +404,7 @@ function airChange(key, check, trace, doctor) {
   const ap = C.makePilot(sim, def, W, {});
   ap.departFrom(A('HOME'), A('w3'), C.siteOf('HOME'), { atHold: sim.__pose });
   const bankLim = Math.max(0.15, Math.min(0.55, (def.params.ap.bankLim ?? 0.30))) + 4 / 57.2958;
-  let enr0 = null, at = null, how = null, path0 = null, hdgPrev = null, maxBank = 0, maxRate = 0, worst = null, bankPre = 0;
+  let enr0 = null, at = null, how = null, path0 = null, hdgPrev = null, maxBank = 0, maxRate = 0, worst = null, bankPre = 0, kicked = false;
   const r = fly(sim, ap, W, 1500, (p, s) => {
     const c = sim.cgPos(), v = sim.cgVel(), V = Math.hypot(v[0], v[2]);
     const b = Math.abs(bankOf(sim));
@@ -425,7 +425,12 @@ function airChange(key, check, trace, doctor) {
       if (q) path0 = Math.hypot(q.x - at.x, q.z - at.z);
     }
     // from the change to the final: the bank, and the heading's rate against the coordinated turn at the bank limit
-    if (['FINAL', 'FLARE', 'ROLLOUT', 'STOPPED'].includes(p.phase) || sim.wheelsOnGround() > 0) return;
+    // PILOT-REDS (26 Dec, recut-3's air:metal "137 x at t=733"): THE RATE IS READ BETWEEN CONSECUTIVE STEPS ONLY. A skipped step
+    // (a final, a flare, a wheel down) forgets the last heading: the metal Cessna's go-around at 733 s left FINAL 2.8 s after it
+    // began, and the heading kept from the step before the final (152.4 deg) was differenced against the first step after it
+    // (133.2) as if one step apart - 19 deg x 60 = "1155 deg/s". The step traced at 60 Hz turned 0.13 deg a step throughout
+    if (['FINAL', 'FLARE', 'ROLLOUT', 'STOPPED'].includes(p.phase) || sim.wheelsOnGround() > 0) { hdgPrev = null; return; }
+    if (doctor && doctor.kick && !kicked && sim.t > at.t + 20) kicked = doctor.kick(sim);
     const h = Math.atan2(v[2], v[0]);
     maxBank = Math.max(maxBank, b);
     if (hdgPrev != null && V > 10) {
@@ -443,6 +448,12 @@ function airChange(key, check, trace, doctor) {
   check(maxRate <= 1.3, tag + 'no heading step: the track turns no faster than that bank turns it', maxRate.toFixed(2) + ' x' + (worst ? ' at t=' + worst.t.toFixed(0) + ' (' + (worst.rate * 57.3).toFixed(1) + ' deg/s at ' + worst.V.toFixed(0) + ' m/s)' : ''));
   check(r.outcome === 'completed' && ap.phase === 'STOPPED' && w.id === 'w2', tag + 'it arrives: stopped on w2, completed', r.outcome + ' ' + ap.phase + ' ' + w.kind + ' ' + w.id + ' after ' + r.t.toFixed(0) + ' s: ' + r.phases.join('>'));
   check(r.jump < 0.5 && !dmg(sim).crashed, tag + 'continuous, no crash', r.jump.toFixed(3) + ' m');
+  // PILOT-REDS (26 Dec): THE RE-PLANNED ARRIVAL FLIES ITS LEGS - no leg given up on its timeout. recut-3's metal Cessna, re-planned from
+  // (267, 1308) at 148 s, circled the enroute leg 282 s and the downwind 300 s (two leg-timeouts), came to final 82 m off the
+  // centreline and went round: on w2 at 947 s where base lands at 418 s - the loop 2aba322996 cured from (-127, 1024), back from a
+  // second point. Every other row passed it; this one reads it
+  { const lt = r.verdicts.filter(v => v.code === 'leg-timeout');
+    check(!lt.length, tag + 'the re-planned arrival flies its legs: no leg given up on its timeout', lt.length ? lt.map(v => v.t + ' ' + v.note).join(' / ') : 'none'); }
   log(tag + r.phases.join('>') + ' in ' + r.t.toFixed(0) + ' s; the change at t=' + (at ? at.t.toFixed(0) : '-') + ', path ' + (path0 != null ? path0.toFixed(1) : '-') +
       ' m from the aeroplane, bank ' + (maxBank * 57.3).toFixed(1) + ' deg, rate ' + maxRate.toFixed(2) + ' x the law; stopped ' + w.kind + ' ' + w.id);
 }
@@ -579,14 +590,18 @@ function battery(doctor, only) {
 if (SELF) {
   // the negatives: (1) the OLD chain (the From = the last leg's To, the pre-G1945 nextLeg) after a landing the pilot
   // made elsewhere - leg 1's From doctored to read as the leg's own departure field - must fail the derived-From check;
-  // (2) a re-plan that is not one (setDest doctored to a jump: the target heading snapped to the new field) must go red
+  // (2) a re-plan that is not one (setDest doctored to a jump: the target heading snapped to the new field) must go red;
+  // (3) a real heading step (every velocity turned 20 deg in one step, 20 s after the change) must fail 'no heading step'
   const neg = battery({
     leg: (W, A, P, ap) => { const from = ap.route.from; return { from, to: A(P.b), where: { kind: 'runway' }, depart: true }; },
     air: (p, to) => { p.route.to = to; p.xc = true; p.legs = [{ name: 'ENROUTE', A: [p._m.x, p._m.z], B: [to.x, to.z], enroute: true }]; p.legI = 0; return 'jump'; },
+    // (3) a heading STEP (26 Dec): 20 s after the change every node's velocity turned 20 deg about the vertical in one step must
+    // read as one (the row reads consecutive steps only)
+    kick: sim => { const k = 20 / 57.2958, cs = Math.cos(k), sn = Math.sin(k), V = sim.v; for (let i = 0; i + 2 < V.length; i += 3) { const x = V[i], z = V[i + 2]; V[i] = x * cs - z * sn; V[i + 2] = x * sn + z * cs; } return true; },
   }, ONLY || ['ltd:metal', 'air:cub']);
-  const caught = ['the From is DERIVED', 're-plans from here', 'the new path starts at the aeroplane'].filter(k => neg.some(f => f.includes(k)));
+  const caught = ['the From is DERIVED', 're-plans from here', 'the new path starts at the aeroplane', 'no heading step'].filter(k => neg.some(f => f.includes(k)));
   console.log('selftest: ' + neg.length + ' failures under the doctored chain / re-plan; caught: ' + caught.join(', '));
-  const ok = caught.length === 3;
+  const ok = caught.length === 4;
   console.log('GATE DESTTO: ' + (ok ? 'PASS' : 'FAIL') + ' (selftest)');
   process.exit(ok ? 0 : 1);
 }
