@@ -1,3 +1,5 @@
 sha: 90988c9d1b5acba3cdf037000d6171201efe3816
 00:01:39 HEAD 90988c9d1b5acba3cdf037000d6171201efe3816 (ref world/ws629 90988c9d1b5acba3cdf037000d6171201efe3816: equal)
 out: claude/ci-results-ws629-3 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+00:01:44 1) build rc 0
+02:06:27 2) pcab rc 2

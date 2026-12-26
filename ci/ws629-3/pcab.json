@@ -1,0 +1,91 @@
+{
+ "A": {
+  "side": "A",
+  "meshes": 1412,
+  "verts": 776046,
+  "patchCook": {
+   "cells": 0,
+   "refused": 0,
+   "chunks": 0,
+   "used": 0,
+   "exact": 0,
+   "ms": 1,
+   "mb": 0
+  },
+  "pcSeen": 64017,
+  "patchw": {
+   "on": true,
+   "cook": true,
+   "seq": 2,
+   "asked": 4510,
+   "used": 4510,
+   "here": 0,
+   "batches": 141,
+   "workerMs": 11318.470372999975,
+   "waitMs": 48.84999999995557,
+   "why": "asked",
+   "matmap": "worker",
+   "matMs": 1461
+  },
+  "keysMatch": 789,
+  "keysN": 789,
+  "neg": {
+   "cell": [
+    -4,
+    -68
+   ],
+   "moved": true,
+   "far": [
+    -37,
+    -93
+   ],
+   "farSame": true
+  },
+  "file": "/tmp/patchcook_A_12936.json"
+ },
+ "B": {
+  "side": "B",
+  "meshes": 1412,
+  "verts": 776046,
+  "patchCook": null,
+  "pcSeen": 0,
+  "patchw": {
+   "on": true,
+   "cook": false,
+   "seq": 2,
+   "asked": 4510,
+   "used": 4510,
+   "here": 0,
+   "batches": 141,
+   "workerMs": 11483.602957999981,
+   "waitMs": 48.84999999995557,
+   "why": "asked",
+   "matmap": "worker",
+   "matMs": 1180
+  },
+  "file": "/tmp/patchcook_B_17069.json"
+ },
+ "E": {
+  "same": true,
+  "worst": 0,
+  "moved": 0,
+  "onEdge": 0,
+  "onShore": 0,
+  "worstEdge": 0
+ },
+ "guards": [
+  "  ok   A: the patch from the worker (on true, why asked, asked 4510, used 4510)",
+  "  ok   B: the patch from the worker (on true, why asked, asked 4510, used 4510)",
+  "  OFF  A read cooked heights (cells 0, used 0, exact 0)",
+  "  ok   B read none (null)"
+ ],
+ "rows": [
+  "  FAIL A read the cook ({\"cells\":0,\"refused\":0,\"chunks\":0,\"used\":0,\"exact\":0,\"ms\":1,\"mb\":0}); B did not",
+  "  ok   the same patch: 1412 meshes, 776046 vertices / 1412, 776046",
+  "  ok   the drawn ground within 0.5 cm of today's: worst |dy| 0.000 cm over 0 moved vertices",
+  "  ok   strip, road and shore edges exact: moved there 0 (pavement) / 0 (shore), worst there 0.000 cm",
+  "  ok   NEG: every cooked cell's key is its world's (789/789); a 3 m raise under cell [-4,-68] moves its key, cell [-37,-93] 1 km off keeps its own"
+ ],
+ "pass": false,
+ "verdict": "NO VERDICT (a guard is off)"
+}
