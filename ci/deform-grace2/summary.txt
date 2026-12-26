@@ -49,3 +49,7 @@ GATE LINKFLEX: PASS
 GATE GENPAIRS: PASS
 TAKEOFF   FAIL   335.1 s
 TOW       FAIL   356.9 s  [3 shards]
+
+  DMGDETERMINISM: SKIPPED-BROWSER on both points (it launches Chromium; this cloud worker runs node gates only)
+
+DONE deform-grace2 (W8): run.sh run.sh exit 0 2026-12-26T20:18:09Z; cure HEAD 652c36d710;e1957d192a HEAD e1957d192a;
