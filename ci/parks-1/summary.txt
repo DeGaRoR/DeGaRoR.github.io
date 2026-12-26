@@ -1,1 +1,1 @@
-RUNNING parks-1 (WORKER-10, 18:17:07Z): HEAD 52da1bb360a1e1ba4b9464503f0f447b592c96f4
+RUNNING parks-1 (18:27:07Z): build 0, run_gates exit 1; _drive_trip_check.js next
