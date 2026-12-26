@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T03:23:27Z)
+# WORKER-3 status (2026-12-26T03:54:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2454,6 +2454,12 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
 [02:38Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 STARTED on my box 02:37:33Z (RUNNING pushed): FIX 3d7f361376 HEAD checked, build exit 0, 1) _floatcg_check.js running; then 2), 3), then M b31a81529a, E e1957d192a, then base. Partials after each step.
 [02:52Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 step 1 on FIX 3d7f361376 (PARTIAL pushed, claude/ci-results-floatcg-p1 4af6f1e7fe): 'GATE FLOATCG: FAIL', exit 1 (860 s). STILL (the PC-6 on Wiplines, six plain builds): '1: 0.8692064481097028 (fixpoint g 0.1792) | 2: 0.8691689997963468 (fixpoint g 0.1795) | 3: 0.8691635250216607 (one-step (g 0.953 out of range)) | 4: 0.8691623266090689 (fixpoint g 0.1801) | 5: 0.8691623246892246 (settled) | 6: 0.8691623246861488 (settled)' -> 'FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)' (it settles only at build 5; build 3 took a one-step, 'g 0.953 out of range'). RELOAD ok ('the save writes the station that stands (0.8691623246861488 against 0.8691623246861488)'; 'opened again it stands where it stood, three builds'). HELD ok ('the PA-18 on floats keeps its file's station 0.9909368913883547, three builds'). Step 2 (DERIVED lists 58/27/25/6/4) running.
 [03:23Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 step 2 on FIX 3d7f361376 (PARTIAL pushed): DERIVED list:58 PASS, list:27 FAIL ('FAIL list:27 Ultralight twin on floats'; red on base 4ca2120cbf too in ws404-proof-1), list:25 PASS, list:6 PASS, list:4 PASS (1880 s). PC-6 on Wiplines (list:58) is GREEN on the fix (red on 4ca2120cbf). Step 3 (the 11 gates, --jobs=1) running.
+[03:54Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 step 3 on FIX 3d7f361376 (PARTIAL pushed; run_gates --jobs=1 exit 1, 1819 s, 0 timeouts): PASS: INSTANT, COMMITHYGIENE, SAVE, FLOATS, HULL, FLOATSCLASSIC, SEAPLANE. FAIL 4:
+  TAKEOFF: 'FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end'.
+  JOINPARITY: 'GATE JOINPARITY: 1 FAIL' = 'FAIL no tool flies a validated build raw: _hitbox_check.js' (every node = page row PASS, incl. 'Cessna floats  the float station (the page's CG handshake, declared): x 1.22720 / page 1.22720' and the twin floatplane's).
+  FLOATKIT: HEIGHT 'FAIL   threw: Error: the chooser's bake said nothing: [eval]:3' = 'TypeError: Cannot read properties of undefined (reading 'find')' at 'NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'))' (a throw in the check; re-blessed after 4ca2: read it on merged/master).
+  FLOATSCLASSIC-WATER: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (the known base red).
+Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d192a 2)-3); then the base runs (FLOATCG: not on base; list:27; TAKEOFF, JOINPARITY, FLOATKIT, FLOATSCLASSIC-WATER).
 
 ## Running now
 none
