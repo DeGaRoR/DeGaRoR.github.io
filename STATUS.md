@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-26T18:11:38Z
+# WORKER-1 status, 2026-12-26T18:22:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- deform-standb3-a  ref=a5aa78e8516011f1dc701e2dcf170208a7a0c0ab
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -895,6 +896,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:41Z A0 REDS: SAVING MODE taken (until 26 Dec 19:00 local): deform-settle-2 runs to its end (31 of 40 cards on 9e64b7af19 now, ~10 min), then this worker STOPS. HELD, not started: reds-fullt4-8 (paused at its line 5, lines 1-4 pushed; it goes on from line 5 when you say after 19:00), and the backlog pl-edit-b1, heatnet-3, heatcmp-1, tracecert2-t. Background runs die when my turn ends, so after deform-settle-2 nothing runs here until a new message.
 - 21:52Z Deform: deform-settle-2 DONE (claude/ci-results-deform-settle-2 49d428ff4; 3a750441a; run.sh exit 0, memory kills 0; 20:45-21:49Z; ci/deform-settle/ pushed in full). origin/master 00457e2f3: 0 of 40 cards yield (5 threw on load: list:12, 47, 54, 13, 22 - only a stack tail kept). 9e64b7af19: 6 of 40 yield, all at rest, armed 600/600: CERT only - dc3 (list:12, sized: 3311 yields, first TW-TPT gear alloy fitting), carbon_cub_ss (47: 48, TW-TPT gear), ruckus (54: 19, TW-S6BL gear), stol_cub_showcase (13: 201, TW-TPB gear), beaver_c-iyuk (129, sized: 1012, TW-TPT gear alloy); RAW and cert - twin_otter_v2 (128, sized: 474 yields, first CGE-ENGL fus tubeFabric). (The 5 that threw on master ran on 9e64b7af19.) SAVING MODE now: this worker is STOPPED; held: reds-fullt4-8 (from its line 5), pl-edit-b1, heatnet-3, heatcmp-1, tracecert2-t.
 - 18:11Z A0 REDS: SAVING MODE OVER taken: reds-fullt4-8 RESUMED 18:10Z from its cut line 5 (PHONETRIP; lines 1-4 already pushed; HEAD checked = the ref 62f3d143a + only my result commits; 9 gates SKIPPED-VOID (4b) as you listed). The backlog (pl-edit-b1, heatnet-3, heatcmp-1, tracecert2-t) stays held until you say.
+- 18:22Z A0 REDS: URGENT deform-standb3-a taken (claude/reds-full-jobs 1fe8d22f2 standb3/run_a.sh read; a5aa78e85; 6 points 00457e2f3 > 88fda5ec4, 7 cards each): reds-fullt4-8 pauses when its line 6 (ROUNDTRIP) ends (line 5 PHONETRIP done, exit 0), with a PAUSED line pushed on its branch; then standb3-a runs in its own tree, steps.txt pushed after every point; then fullt4-8 goes on from line 7.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
