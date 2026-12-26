@@ -1,5 +1,5 @@
 RUNNING reds-rr-5: batch 4 of 14 since 2026-12-26T19:17:40Z
-SIMWORKER-PAGE (not run yet)
+SIMWORKER-PAGE PASS
 DESTTO (not run yet)
 ARCHETYPES (not run yet)
 ENGHEADS-PAGE (not run yet)
@@ -55,4 +55,4 @@ HYDRODYN SKIPPED SKIPPED-TIMING (tools/_hydro_check.js:229 verdict(water / dry <
 CLIMATE SKIPPED SKIPPED-TIMING (tools/test_climate.js:150 R.ms < 6000, :287 us < 60; rr/README.txt puts timing gates in the box set)
 TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100) by Date.now; rr/README.txt puts timing gates in the box set)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 / not run yet 51 of 55
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 / not run yet 50 of 55
