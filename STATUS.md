@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T18:22:09Z (UTC)
+- updated: 2026-12-26T18:32:34Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE and FREE since 18:21Z, the slot kept open for the reds-release count list (priority 1, tonight, from A0 REDS).
+- state: ALIVE. BUSY: noseleg-p1 since 18:31Z (~2 h). A reds-release count list (A0 REDS, priority 1) goes first when it comes; noseleg-p1 then pauses between steps.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,11 +58,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- nothing
+- noseleg-p1 (from * Planes · fleet fixes) trees gate a9410bcc04 / fix 09b4b1471b / base e1957d192a -> claude/ci-results-noseleg-p1 (RUNNING pushed).
 ## Queue (in order)
+- w15preset-1 (from * A0 REDS) WAITING: its ref claude/pilot-w15preset-1 0fb8f8a715 is not on origin (checked 18:31Z); WAITING line pushed. Runs as soon as it is pushed, after noseleg-p1's current step.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- pilot-amph-probe re-run on -4 (941e472fff, from * Pilot via A0 REDS) DONE 18:30Z, six runs: arm A x3 TypeError at amph_probe.js:11 (D.ARCHETYPES, retired 24 Dec); arm B HOME completed t 315.6 (gear handle 1 up / 1 down); arm B cb_sea rejected-takeoff at t 0 ('V=0.0 of 25.7 needed', not accelerating); arm B back (w1 -> cb_sea) CAPSIZED t 343.8.
 - pilot-amph-probe arm A re-run (from * Pilot via A0 REDS) on e9ae5f0198 DONE 18:22Z: both runs fail again at amph_probe.js:11 (D.ARCHETYPES undefined: the list was retired on 24 Dec and moved to _test_planes.js, which exports of/TEST_PLANES/testPlane/testInactive). Pointer in summary.txt.
 - pilot-amph-probe (from * A0 REDS) DONE 18:20Z -> claude/ci-results-pilot-amph-probe. Ref 0284f8483f. Arm A x2: TypeError at amph_probe.js:11 (D.ARCHETYPES undefined from BJ.loadPanel); arm B CIRCUIT: 'unknown aerodrome CIRCUIT' (pilot_trace.js:163); arm B cb_sea: runs, ABORT at t 0 with the gear down and locked, outcome rejected-takeoff at t 5, the handle never moves.
 - deform-comp-4 (from * A0 REDS) DONE 02:03Z -> claude/ci-results-deform-comp-4, first line 'DONE deform-comp'. Ref 037742890f (HEAD checked); live 00457e2f31 alone: build 0, probe rc 0, all 11 rows now have numbers (no ERR). UNDER: Electric trainer -21.7 %, LS4-alike -60.6 % (3.14 vs 7.95 g), mosquito -20.8 %, Garage Touring Prototype -1.7 %, superpetrel_V4_1.json -5.0 %.
