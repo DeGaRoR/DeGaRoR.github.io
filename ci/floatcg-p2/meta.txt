@@ -3,3 +3,4 @@ out: claude/ci-results-floatcg-p2
 18:14:33 tree /workspace/wt-weld-g1 HEAD 59dafe0e0dad564d2af935c03245d1caa85b5ee9
 18:14:42 build exit 0
 18:34:37 1) floatcg exit 0 1195 s
+19:13:12 2) derived lists 2312 s
