@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T01:47:53Z (UTC)
+- updated: 2026-12-26T01:48:49Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE and IDLE since 01:40Z: the REDS lane is empty and this worker's leftovers are done. FREE for the next job (send it as JOB ...). Helpers heads-1 and roster-cards are free too. NOTE 01:47Z: two A0 REDS messages from 25 Dec evening arrived again (replays: reds-fullb3-7m2, reds-angledpins-1, deform-sp, the order 7m2 -> angledpins -> deform-sp -> wallride-s1 -> fullt4-9). All of them were already handled: 7m2 was STOPPED by REDS at 19:52Z, angledpins was MOVED to W6, deform-sp, wallride-s1 and fullt4-9 are DONE. Nothing is re-run. Send a new JOB if any of them should run again.
+- state: ALIVE. BUSY since 01:48Z: deform-comp-4 (from * A0 REDS, live 00457e2f31 alone, ~20 min) -> claude/ci-results-deform-comp-4. Then STOP (no new jobs) until 19:00, as REDS asked. The other messages that arrived at 01:4xZ were replays from 25 Dec evening (7m2, angledpins, deform-sp, wallride order), all already handled; nothing re-run.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,7 +58,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- nothing
+- deform-comp-4 (from * A0 REDS) ref 037742890f (HEAD checked), started 01:48Z.
 ## Queue (in order)
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
