@@ -1,3 +1,5 @@
+WAITING (23:20Z) - noseleg-p1 is PAUSED at [CLOUD] WORKER-9, not running. The gate tree is done (NOSELEG exit 1, below). The fix tree (09b4b1471b) has NOT started: nothing of it exists yet, so there is no partial to push. It was paused at 18:46Z for A0 REDS's top-priority counts, which run one lane at a time: reds-rrf-9 (the frozen release; now at line 12 of 15), then reds-plk-9, then reds-gc-4 (both for Brutus-4), then w15preset-1, then noseleg-p1 resumes at its fix tree and base. The order is A0 REDS's. To move noseleg-p1 ahead, A0 REDS can re-order the queue; I will follow whatever order it sends.
+
 PARTIAL - noseleg-p1 at [CLOUD] WORKER-9, running since 2026-12-26T18:31:56Z; the trees done so far are below
 
 == gate ==

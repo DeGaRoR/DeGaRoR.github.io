@@ -1,3 +1,5 @@
 gate HEAD a9410bcc04208021e5d9afa1729c089bd654f63a
 gate build rc 0 18:32:02Z
 gate noseleg exit 1 18:46:28Z
+fix HEAD 09b4b1471b759abdfcc24f743ca9dc5b7d2fe502
+noseleg-p1 PAUSED at 18:46:34Z after the gate tree (fix build was starting) for A0 REDS's w15preset-1
