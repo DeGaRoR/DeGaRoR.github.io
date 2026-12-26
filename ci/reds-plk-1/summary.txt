@@ -1,0 +1,1 @@
+QUEUED reds-plk-1 (* A0 REDS, A0's ask for Brutus-4) on WORKER-4 since 21:43Z: next, right after reds-rrf-1 (running since 21:26Z; this starts once its DONE is pushed). Own container, no helper. Ref 7d8ae4b918 (claude/plant-look-1) checked; list plk/reds-plk-1.txt @ 4e7fb62aa8 copied as list.txt; README read.
