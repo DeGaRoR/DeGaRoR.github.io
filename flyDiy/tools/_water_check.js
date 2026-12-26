@@ -373,16 +373,17 @@ console.log('\n3. THE LAWS');
           'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
       }
       // PLANE EVERY FRAME (A0 26 Dec; the user: the reflection 'choppy at times', and the rule: the mirror every frame at full resolution): the aeroplane is
-      // NEVER in the parted mirror while the hull's own every-frame capture is on at full weight - mirrorCull culls its meshes (the CRAFT set) on HULL.on and
-      // HULL.w >= 0.999, before any other test; the hull's capture at the frame's resolution (res 1, maxPx 2048); ?mirhullcraft=0 the kill switch (both as before)
+      // NEVER in the mirror while the hull is in the build (PROTO.hull) - mirrorCull culls its meshes (the CRAFT set) before any other test, so the hull's
+      // capture is the aeroplane's only reflection (SOFT STRENGTH, the user 26 Dec 'Go with left on the water': x (1 - roughness)^2, as the prototype - one
+      // source, one weight: no step at 30 m, dry to wet or the eye turning); the hull's capture at the frame's resolution (res 1, maxPx 2048); ?mirhullcraft=0 the kill switch (both as before)
       { const mc9 = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorCull(') + 6000), H = W.hull;
         verdict(W.mirror.craftHull === true && H && H.res === 1 && H.maxPx === 2048
-          && /const own = CRAFT && CRAFT\.has\(o\); if \(own && MIR\.craftHull && HULL\.on && HULL\.w >= 0\.999\) return out\(o, 4\);/.test(mc9)
-          && mc9.indexOf('MIR.craftHull && HULL.on') < mc9.indexOf('if (!o.frustumCulled && !own) return;')
+          && /const own = CRAFT && CRAFT\.has\(o\); if \(own && MIR\.craftHull && PROTO\.hull\) return out\(o, 4\);/.test(mc9)
+          && mc9.indexOf('MIR.craftHull && PROTO.hull') < mc9.indexOf('if (!o.frustumCulled && !own) return;')
           && /if \(\/\[\?&\]mirhullcraft=0\(\?:&\|\$\)\/\.test\(S\)\) MIR\.craftHull = false;/.test(w)
           && /if \(!MIR\.craftHull\) \{ HULL\.res = 0\.5; HULL\.maxPx = 1024; \}/.test(w)
-          && w.indexOf('float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * uWHull4.x;') >= 0,   // (ONE STRENGTH: the hull weighted as the mirror weights its scene - no (1 - roughness)^2 step)
-          'plane every frame: the aeroplane out of the parted mirror while the hull capture is on (full weight), the hull at res 1 / 2048 px and the mirror\'s own weight (no roughness step); ?mirhullcraft=0 = before'); }
+          && w.indexOf('float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * (1.0 - material.roughness) * (1.0 - material.roughness) * uWHull4.x;') >= 0,   // (SOFT STRENGTH: the prototype's weight, the user's pick)
+          'plane every frame + soft strength: the aeroplane never in the mirror while the hull is built (its only reflection, one weight: x (1 - roughness)^2, the user\'s pick), the hull at res 1 / 2048 px; ?mirhullcraft=0 = before'); }
       // MIRROR PARTS OFF (A0 26 Dec, the user's rule: the mirror every frame at full resolution): no capture is shown twice while the water is in view and the
       // eye moves - the parts (split) are off by default and only ?mirsplit=1 turns them on; MIRROR EVERY N keeps 1; the ring's nth 1. (MIRROR PACE, the real
       // page's default, keeps a capture only while the eye has not moved past paceK of its height - a still eye's picture, unchanged)

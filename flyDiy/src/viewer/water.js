@@ -691,10 +691,11 @@ const WATER = (() => {
               vec2 huv = hp.xy / hp.w * 0.5 + 0.5;
               if (huv.x > 0.0 && huv.x < 1.0 && huv.y > 0.0 && huv.y < 1.0) {
                 vec4 hr = textureLod(uWHull, huv, material.roughness * uWHull4.z);
-                // ONE STRENGTH (Astra 26 Dec, on PLANE EVERY FRAME: the hull's weight was the prototype's - x (1 - roughness)^2, half at 0.3 - while the mirror's copy of
-                // the aeroplane has none, so its reflection stepped where the aeroplane left or joined the mirror: the 30 m line, dry to wet, the eye turning off it).
-                // The hull is weighted as the mirror weights its scene (the alpha ramp, one plane one body, the weight); the roughness blurs it by the lod, as the mirror
-                float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * uWHull4.x;
+                // SOFT STRENGTH (the user 26 Dec, shown before / after on the water: 'Go with left on the water' - the prototype's look): the aeroplane's reflection
+                // weighted x (1 - roughness)^2, as the prototype; and it is the ONLY source of the aeroplane's reflection while the hull is in the build (mirrorCull:
+                // the aeroplane is never in the mirror's capture then), so its strength cannot step at 30 m, dry to wet or the eye turning (Astra 26 Dec) - it fades
+                // with the hull's own weight from nearAgl to farAgl, a speck by then. The rest of the mirror's scene is unchanged
+                float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * (1.0 - material.roughness) * (1.0 - material.roughness) * uWHull4.x;
                 iblRadiance = mix(iblRadiance, hr.rgb / max(hr.a, 0.02), hk);
                 wCapO = max(wCapO, smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * uWHull4.x);   // (SUN-MIRROR: the aeroplane, out of the mirror under PLANE EVERY FRAME, blocks the sun from the hull's capture)
               }
@@ -1920,7 +1921,7 @@ const WATER = (() => {
       let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight });
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
-      const own = CRAFT && CRAFT.has(o); if (own && MIR.craftHull && HULL.on && HULL.w >= 0.999) return out(o, 4);   // (PLANE EVERY FRAME, above: the hull's capture draws it, this frame)
+      const own = CRAFT && CRAFT.has(o); if (own && MIR.craftHull && PROTO.hull) return out(o, 4);   // (PLANE EVERY FRAME + SOFT STRENGTH: the hull's capture is the aeroplane's only reflection - never a second, stronger copy in the mirror)
       if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
       const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
