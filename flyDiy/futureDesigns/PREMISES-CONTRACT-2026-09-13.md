@@ -1073,3 +1073,14 @@ after the freeze, against this document.
   and a `taxiOut` to the centreline), a car_park by every land runway a road reaches and by every car place, a hangar
   spawn at each of the game's three hangars (the club at HOME, the works HOME.2, the Shed at w1).
   The editor's AREAS tab places one (`parkzone`: centre, then rim) and inspects it. Held by GATE ZONES.
+
+- **v1.44 (23 Dec 2026, WS-546, * World): THE APPROACH PER RUNWAY END.** A runway's `fly.ends` = [e0, e1], k the end flown
+  OVER when landing (as papiGs[k], disp[k], `approach`), each null or `{ aim, base, faf, ga }`, every field optional: `aim` m
+  past runway END k along the landing direction (the end, not the displaced threshold; 0 to len/2), `base` [x, z] the base
+  point where final begins (a drawn `fly.appr` still wins over it), `faf` m out on the extended centreline (300-6000; read only
+  without a base), `ga` the go-around, [x, z] or degrees in the runway's heading convention. THE SLOPE is `kit.papiGs[k]`, the
+  one stored value, now 2-12 deg (was 2-8; the user: the steep slope is flown). No `use`: `approach` / `departure` stay the
+  only truth for which end is used. Flight only: `recordForCook` leaves `fly.ends` out of the cooks' hash. In the world
+  (flyWorld): aerodrome.fly.ends[k] = { aim, base? (world), faf?, ga? (world) | gaHdg? (rad, the aerodrome's hdg convention),
+  gs? }. `approachPath(runway, k)` is the record's line (the editor's). The runway inspector edits it per end (aim, straight
+  in or a clicked base point, go-around heading or point) and draws the line with its profile. Held by GATE APPROACH.
