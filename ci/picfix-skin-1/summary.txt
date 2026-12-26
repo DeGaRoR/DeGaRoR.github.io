@@ -1,1 +1,3 @@
-RUNNING picfix-skin-1: started 20:30 UTC
+RUNNING picfix-skin-1: branch done
+branch: HEAD a48c9fd04012298872eba19f08ae6f17a2a4d894
+branch: build exit 0
