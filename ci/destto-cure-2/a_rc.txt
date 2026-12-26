@@ -1,0 +1,3 @@
+build rc 0
+run_gates rc 1
+selftest NOT RUN: the job's && chain stops at run_gates rc 1
