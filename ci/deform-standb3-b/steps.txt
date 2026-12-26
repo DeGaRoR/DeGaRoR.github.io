@@ -17,3 +17,5 @@
   builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 
   
   builds/candidates/dc3_2026-10.json ERR  Node.js v22.24.0 
+  
+  builds/cessna_stol_2026-12-07.json ERR  Node.js v22.24.0 
