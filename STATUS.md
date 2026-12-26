@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-25T22:24:31Z (UTC)
+- updated: 2026-12-26T00:46:54Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-fullt4-9, line 05 re-running whole since 22:24:06Z (lines 05-13 left). Nothing beside the lane. heads-1 and roster-cards are free.
+- state: ALIVE. The REDS lane is EMPTY (fullt4-9 DONE 00:45Z). BUSY with this worker's own leftovers: deform-sizedgates2 F batch 25 re-run (since 00:5xZ, ~1 h), then the F+M merge. Free for new jobs after that. heads-1 and roster-cards are free.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,12 +58,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- reds-fullt4-9 (from * A0 REDS) ref 62f3d143a, lines 00-04 done, line 05 re-running whole since 22:24:06Z (rebuilt after the restart), then 06-13 with the void skip list.
+- deform-sizedgates2 F batch 25 (re-run whole; ROCKMAP taken out = SKIPPED-TIMING) in w_dsgF at f47ab8bb0 (rebuilt) -> claude/ci-results-deform-sizedgates2; then the F+M merge (summary first line DONE <F-only reds>).
 ## Queue (in order)
-- (after the lane) deform F batch 25 re-run, then the deform-sizedgates2 F+M merge.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- reds-fullt4-9 (from * A0 REDS) REDS FULL T4 9 DONE 00:45:14Z -> claude/ci-results-reds-fullt4-9. Ref 62f3d143a (physics-trial-4). PASS 55 / FAIL 7 / NO VERDICT 0 / SKIPPED 13 (void (4b), browser, timing). FAIL: MEDIA, WINGFLEX (2), WS109 (shard 2: 1), PROGRAMS (1), CITYCOOK, DMGCLUSTERS, TAILWHEEL (1). Line 05 was paused twice (deform-sp, deform-comp) and re-run whole each time.
 - deform-comp (from * A0 REDS, A0's priority) DONE 22:24:03Z -> claude/ci-results-deform-comp, first line 'DONE deform-comp'. Ref c21e6d448e (-3, HEAD checked). 4 trees, build 0 and probe rc 0 each. Tree 1 (live 00457e2f31): ERR C.genSizeMapSet is not a function on every row. The trees differ on Archaeopteryx-alike (bcb69fcd17: first break 3.66 g, UNDER -35.8 %; the others 6.08 g, holds) and a little on Electric trainer, LS4-alike and Risen. First try on 701d611c57 (PROBE_ROOT bug) kept under attempt1_701d611/.
 - wallride-s1 (from * Planes · fleet fixes) DONE 21:09:53Z -> claude/ci-results-wallride-s1: build 0, 12 chunks (ride/noride x 6) all exit 0, sum.js output whole + DONE-SUM, raw files under res/. Ref d9c28f5b2.
 - deform-sp (from * Deform, A0 REDS's order) DONE 21:00:32Z -> claude/ci-results-deform-sp, first line 'DONE deform-sp' (run.sh exit 0). Ref f62377ad9a. Re-run from its top after the 20:23Z restart (first-run partials under restart1/; WORKER-7's files under worker7/). Steps: build 0, probe 0 (20:37Z), cut 0 (20:58Z), probe-map 0. BALANCE superpetrel_V4_2 worst corner as drawn 0.0114, with the map -0.1475: HELD - the map would make it unstable.
