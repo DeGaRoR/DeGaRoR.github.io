@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T19:38:20Z (UTC)
+- updated: 2026-12-26T19:45:34Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-rr-5 (* A0 REDS (26 Dec ~18:5xZ, TOP PRIORITY: the full count of the reds release); ref 186e652de)
-- last progress: 2026-12-26T19:38:20Z reds-rr-5: batch 5 starts
+- running: reds-rr-5 (* A0 REDS; alone)
+- last progress: 2026-12-26T19:45:34Z cabinfx-1 prepared (card then base, 488 gates a side)
 
 ## Queue (in order)
-RUNNING: reds-rr-5 (* A0 REDS, TOP PRIORITY: the reds release's full count, list 5; 186e652de; 4 skipped) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> cabinfx-1 (* Game; 72b9b9275 then its base e1957d192a, the whole battery each side less browser/timing gates; queued behind the older jobs; a landing job (A0's frozen-SHA list) goes first)
+RUNNING: reds-rr-5 (* A0 REDS, TOP PRIORITY: the reds release's full count, list 5; 186e652de; 4 skipped) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) -> cabinfx-1 (* Game; card 72b9b9275 then base e1957d192a: 488 of 534 gates a side, 23 SKIPPED-BROWSER, 23 SKIPPED-TIMING; 29 lines a side; a landing job (A0's frozen-SHA list) goes first)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
