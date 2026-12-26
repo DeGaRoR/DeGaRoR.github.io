@@ -1,0 +1,6 @@
+QUEUED (after floatcg-p2 and amph-follow-1, ~1.2 h) planes-twbig-g1 (WORKER-3 box, own container, no helper; each side a fresh detached worktree, removed after; run_gates --no-build --jobs=2, full node battery, no --only)
+B = claude/planes-twbig-1 e6c94550cb86fe679582565fefca0b3c6cf6866d | M = master e1957d192a46e09ff299bcc73bb32e49b884e126 (B's parent)
+
+== meta:
+sha: e6c94550cb86fe679582565fefca0b3c6cf6866d
+out: claude/ci-results-planes-twbig-g1
