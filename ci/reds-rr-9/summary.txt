@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (8 of 14 lines done) - PASS 21 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
+RUNNING - IN PROGRESS (9 of 14 lines done) - PASS 35 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt): DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
 
@@ -33,20 +33,20 @@ CABINFAR           PASS
 DMGHEAL            PASS
 SIMDIVERGE         PASS
 TOW                SKIPPED-TIMING (a wall-clock row: PERF 'the glider frame with the line under 1.5x + 0.3 ms', _tow_check.js:206)
-NAV                not run yet
-FITMANUAL          not run yet
-BLUEPRINT          not run yet
-ROCKDARK           not run yet
-RPM                not run yet
-INTERIORCUT        not run yet
-FLOATS             not run yet
-KITHOST            not run yet
-WINGROWS           not run yet
-PANELGEAR          not run yet
-TANKBAYS           not run yet
-SAILPLANE          not run yet
-LODS               not run yet
-TOWNKIT            not run yet
+NAV                PASS
+FITMANUAL          PASS
+BLUEPRINT          PASS
+ROCKDARK           PASS
+RPM                PASS
+INTERIORCUT        PASS
+FLOATS             PASS
+KITHOST            PASS
+WINGROWS           PASS
+PANELGEAR          PASS
+TANKBAYS           PASS
+SAILPLANE          PASS
+LODS               PASS
+TOWNKIT            PASS
 GARAGEIDS          not run yet
 DMGUPLOAD          not run yet
 PATCHWORKER        not run yet

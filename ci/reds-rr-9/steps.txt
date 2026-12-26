@@ -13,3 +13,5 @@ line 05 exit 0 20:07:57Z
 line 06 start 20:07:59Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL,SIMDIVERGE
 line 06 exit 0 20:21:48Z
 line 07 ALL SKIPPED (TOW) 20:21:50Z
+line 08 start 20:21:52Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAV,FITMANUAL,BLUEPRINT,ROCKDARK,RPM,INTERIORCUT,FLOATS,KITHOST,WINGROWS,PANELGEAR,TANKBAYS,SAILPLANE,LODS,TOWNKIT
+line 08 exit 0 20:24:33Z
