@@ -55,6 +55,8 @@
 //    drawn fork's angle (out.twAng) never steps 2 deg in a substep (breakout and re-engage included), the viewer's rig
 //    rides the axial travel only and the solver's angle; K10 a roll that never castors (the Cub's; the DC-3's locked)
 //    is the same to the bit with the castor's own constants changed (TW_SCOTT.wRl, E): the castor's code is off its path.
+// L. THE FLOWN TAIL WHEEL IS THE DRAWN ONE (b11, the user 26 Dec: the DC-3's tail wheel half in the ground): on the
+//    listed DC-3 and Twin Otter v2 (big, their tyre over 0.25 m) the flown tail node's radius is the drawn tyre's; the Cub's too.
 'use strict';
 const path = require('path'), { spawn } = require('child_process');
 const T = __dirname;
@@ -395,6 +397,22 @@ async function pool(jobs, n) {
        `K10 the Cub's take-off roll never castors (${c0.castAt == null ? 'no breakout' : 'castored at ' + c0.castAt + ' s'}): the castor's own constants (wRl, E) cannot touch it - ${c0.md5} = ${c1.md5}`);
     ok(d0.md5 && d0.castAt == null && d0.md5 === d1.md5,
        `K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - ${d0.md5} = ${d1.md5}`); }
+
+  console.log('L. THE FLOWN TAIL WHEEL IS THE DRAWN ONE (b11)');
+  // (the user 26 Dec: the DC-3's tail wheel half in the ground - the flown radius was clamped to 0.25 m under the drawn
+  //  0.385 m. On the listed big cards with a tail wheel over 0.25 m, the flown node's radius is the drawn tyre's; on a
+  //  light card the clamp stands where it was)
+  { const LB = require(path.join(T, '_load_build.js')), SH = require(path.join(T, '_scene_headless.js'));
+    for (const [nm, file] of [['the DC-3-alike (list:12)', 'builds/candidates/dc3_2026-10.json'], ['the Twin Otter v2 (list:128)', 'builds/player/twin_otter_v2_2026-12-24.json'], ['the Cub (list:1)', 'builds/cub_2026-09-20_corrected.json']]) {
+      let sp, d, drawnR = NaN;
+      try { sp = LB.gameSpec(JSON.parse(require('fs').readFileSync(path.join(T, '..', file), 'utf8'))); d = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(sp)))); }
+      catch (e) { ok(false, 'L ' + nm + ' loads (' + e.message + ')'); continue; }
+      try { const G = SH.sceneBuild(sp, { over: {}, garage: sp }).W.CAGE_GEAR || {}; const tc = (G.contacts || []).filter(c => c.p && Math.abs(c.p[0]) < 1e-6); if (tc.length) drawnR = tc[tc.length - 1].R; }
+      catch (e) { ok(false, 'L ' + nm + ': the drawing builds headless (' + e.message + ')'); continue; }
+      const flownR = d.refs.tw != null && d.refs.tw >= 0 ? d.nodes[d.refs.tw].r : NaN;
+      ok(isFinite(flownR) && isFinite(drawnR) && Math.abs(flownR - drawnR) < 1e-6,
+         'L ' + nm + ': the flown tail wheel ' + flownR + ' m = the drawn tyre ' + drawnR + ' m');
+    } }
 
   console.log(`(${((Date.now() - t0) / 1000).toFixed(0)} s)`);
   console.log('GATE TAILWHEEL: ' + (fails.length ? 'FAIL (' + fails.length + ')' : 'PASS'));
