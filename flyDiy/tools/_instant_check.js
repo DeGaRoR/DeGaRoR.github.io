@@ -179,11 +179,13 @@ const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), '
       else {
         await noseSettled();
         const hA = hash(), A = JSON.parse(run(FP));
+        const tsA = run('JSON.stringify((window.__TSLOG || []).slice())');
         const longS = () => { U.sheetKeep = false; W.RELEASE_FAST_OFF = true; try { U.build(); } finally { U.sheetKeep = !NOKEEP; W.RELEASE_FAST_OFF = FASTOFF; } };
         longS(); await noseSettled();
         const hB = hash(), B = JSON.parse(run(FP));
         longS(); await noseSettled();
         const C = JSON.parse(run(FP));
+        { const L = JSON.parse(run('JSON.stringify(window.__TSLOG || [])')), A0 = JSON.parse(tsA); log('   TS boot scans ' + A0.length + ', after the long builds ' + L.length); if (A0.length) log('   TS boot  ' + A0[A0.length - 1].slice(0, 1500)); if (L.length) log('   TS long  ' + L[L.length - 1].slice(0, 1500)); }
         const diffs = []; let noise = 0;
         for (let i = 0; i < Math.max(A.out.length, B.out.length); i++) {
           if (A.out[i] === B.out[i]) continue;

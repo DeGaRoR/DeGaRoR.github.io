@@ -1085,6 +1085,8 @@ function sites(scene, group, P) {
       const wantRud = Math.round(+P.finCut || 0) === 2;
       const host = ch.children.find(o => (o.name || '').lastIndexOf(wantRud ? 'edSurf_rud' : 'edFinSkin', 0) === 0) || ch;
       const t = topSlice(host, inv);
+      try { const ms = []; host.traverse(o => { if (o.isMesh && o.geometry && o.geometry.getAttribute('position')) ms.push((o.name || o.type) + ':' + o.geometry.getAttribute('position').count + (o.visible ? '' : '(hid)')); });   // TSPROBE (scratch)
+        (window.__TSLOG || (window.__TSLOG = [])).push(JSON.stringify({ host: host.name, t, ms })); } catch (e) {}
       if (!t) continue;
       // laid along the fitted edge, and SEATED on it: `sink` says how much of
       // the fairing stays inside the fin. It used to straddle unconditionally
