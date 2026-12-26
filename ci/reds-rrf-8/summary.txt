@@ -1,5 +1,5 @@
 reds-rrf-8 on 3774b173dfda0b20123646bda30abf49dc4914f7 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 5 of 14 lines done; updated 23:00:28Z
+RUNNING (WORKER-10, its own container, one lane): 6 of 14 lines done; updated 23:28:25Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -17,10 +17,12 @@ DMGWIND PASS  | GATE DMGWIND: PASS
 TAILWHEEL FAIL  | GATE TAILWHEEL: FAIL (1)
     FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
 ENGHEADS-PAGE PASS  | GATE ENGHEADS-PAGE: PASS
-GLIDE pending (line 05)
-GEN pending (line 05)
-MISSIONFEAS pending (line 05)
-STORESPOT pending (line 05)
+GLIDE PASS  | GATE GLIDE: PASS ; GATE GLIDE: PASS ; GATE GLIDE: PASS ; GATE GLIDE: PASS
+GEN PASS  | GATE GEN: PASS ; GATE GEN: PASS ; GATE GEN: PASS ; GATE GEN: PASS
+MISSIONFEAS FAIL  | GATE MISSIONFEAS: FAIL (2)
+    FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+    FAIL 3d ...and stops on the stand  (923.8 m)
+STORESPOT PASS  | GATE STORESPOT: PASS
 DESIGNCHECK pending (line 06)
 TANKMOUNT pending (line 06)
 NIGHTVISIBILITY pending (line 07)
@@ -74,4 +76,4 @@ SIMWORKER-PLACE pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 8 / FAIL 2 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 11 / FAIL 3 / NO VERDICT 0 / SKIPPED 1
