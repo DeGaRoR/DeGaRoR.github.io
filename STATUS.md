@@ -1,14 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T22:09:03Z (UTC)
+- updated: 2026-12-26T22:19:08Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rrf-6 HERE
-- last progress: 22:09Z propdisc-1 card DONE 5 PASS; ws546w-1 paused (5/17 pushed); reds-rrf-6 running
+- last progress: 22:19Z reds-pd-1 moved to a5cafac844 (lists 1c743c701f)
 - queue: reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): RUNNING HERE since 22:08Z; GARAGETAPS = SKIPPED-BROWSER
 reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
-reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on c0b8791023, 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
+reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on a5cafac844 (moved from c0b8791023; lists 1c743c701f), 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (2 PASS / 3 FAIL, pushed); the other 12 + the base reruns after reds-pd-1
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
