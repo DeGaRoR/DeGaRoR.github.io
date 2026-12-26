@@ -1,9 +1,9 @@
-/tmp/claude-0/s/877877209957/scratchpad/w_amph3/ci/amph/amph_probe.js:11
+/tmp/claude-0/s/877877209957/scratchpad/w_amph4/ci/amph/amph_probe.js:11
   const ac = D.ARCHETYPES.find(x => x.key === 'c172');
                           ^
 
 TypeError: Cannot read properties of undefined (reading 'find')
-    at Object.<anonymous> (/tmp/claude-0/s/877877209957/scratchpad/w_amph3/ci/amph/amph_probe.js:11:27)
+    at Object.<anonymous> (/tmp/claude-0/s/877877209957/scratchpad/w_amph4/ci/amph/amph_probe.js:11:27)
     at Module._compile (node:internal/modules/cjs/loader:1781:14)
     at Object..js (node:internal/modules/cjs/loader:1913:10)
     at Module.load (node:internal/modules/cjs/loader:1505:32)
