@@ -850,8 +850,22 @@ const CLASS_ROWS = [
                     engPreset: 'lycoming IO-360' }),
             spec: { fuel: { litres: 120 },
                     systems: { fit: 'ifr' }, cabin: { baggage: 40 } } } },
-  { value: 'util', label: 'Utility / cargo', note: 'Beaver · DC-3',
-    inactive: UTIL_REASON, icon: iconSide({ canopy: 'screen', gear: 'tail', radial: true, prop: true }) },
+  // WS-652 part 2 (the user, 25 Dec: "the generator does not allow for a heavier option, even though the button is
+  // there. Could we get a starter for bigger planes like those?"): LIVE. UTIL_REASON (31 Aug) measured the R-1830 class
+  // on the old 18 m box; the big box reaches 40 m since 7 Nov (GEN_WING_ENVELOPE.big) and the class seeds the 450 hp
+  // R-985 instead. The single-engine seed is the user's Beaver C-IYUK (builds/player/beaver_c-iyuk_2026-12-10.json:
+  // 14.63 x 1.60 m, halfW 0.92, paxLen 1.06, two bays, alloy, 318 L); a twin, three or four takes the user's Twin
+  // Otter v2's frame in the generator (_new_plane.js UTIL_BIG). The AIRFRAME ONLY: the equipment a plane this size
+  // carries is WS-650's default set by size (the generator's one hook, equipFor), never this seed's
+  { value: 'util', label: 'Utility / cargo', note: 'Beaver · Twin Otter',
+    icon: iconSide({ canopy: 'screen', gear: 'tail', radial: true, prop: true }),
+    seed: { cage: Object.assign({}, SHAPE_SEED, {
+                    wgSpan: 14.6, wgChord: 1.60, wgChordTip: 1.60,
+                    seatLayout: 1, paxCount: 2, halfW: 0.92, roofHalfW: 0.90,
+                    pilotLen: 0.46, paxLen: 1.00, intCons: 3,
+                    engPreset: 'P&W R-985' }),
+            spec: { fuel: { litres: 320 },
+                    systems: { fit: 'ifr' }, cabin: { baggage: 80 } } } },
   // 2026-09-04: LIVE (the user: "we have a sailplane model from the old days
   // ... and electrical engines"). A single seat under a full canopy, a slender
   // 15 m wing at 1.0 m chord tapering to 0.55, composite, no fuel — the

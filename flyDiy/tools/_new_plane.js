@@ -239,7 +239,7 @@ function modelFor0(cls, family, arch, k) {
 // ---------------------------------------------------------------------------------------------------------------------
 // (N3, the user 3 Nov: 3-4 bays kept with the design check's warning - their full-cabin corner runs behind the neutral
 // point. OWED: a bays-forward cabin rule, the bays seated over the wing instead of behind it)
-const MAX_BAYS = { ul1: 0, ulm: 1, lsa: 1, eab: 2, n23: 4, sail: 1 };
+const MAX_BAYS = { ul1: 0, ulm: 1, lsa: 1, eab: 2, n23: 4, util: 4, sail: 1 };
 const SINGLE_SEAT = new Set(['ul1', 'sail']);
 const RULES = [
   // [CM 11] the pusher needs an aft bulkhead: a lofted body runs to the tail
@@ -287,8 +287,9 @@ const RULES = [
   ['canopy', 'bubble', c => c.top === 'open' && 'an open cockpit has its own small screens, no hood'],
   ['canopy', 'bubble', c => c.body === 'open' && 'an open frame has no body to seat a hood on'],
   // [CL] engines and classes
-  ['engArch', 'three', c => c.class && c.class !== 'n23' && 'three engines want a Normal-category airframe'],
-  ['engArch', 'four', c => c.class && c.class !== 'n23' && 'four engines want a Normal-category airframe'],
+  // (WS-652 part 2: the Utility / cargo class carries them too - the Twin Otter's frame, UTIL_BIG)
+  ['engArch', 'three', c => c.class && c.class !== 'n23' && c.class !== 'util' && 'three engines want a Normal-category or Utility airframe'],
+  ['engArch', 'four', c => c.class && c.class !== 'n23' && c.class !== 'util' && 'four engines want a Normal-category or Utility airframe'],
   // [VAL] a pusher on a tailwheel: the disc swings down to the ground as the tail sits (validation A: the ulm pusher
   // taildragger sat 9.5 deg tail-down with the pilot unable to raise it - the Pod-and-boom and Archaeopteryx cards are
   // tricycles, and so is every pusher pod)
@@ -344,9 +345,14 @@ const PREF = {
           gear: 'tail', tail: 'conv', fin: 'straight', seats: 'side', top: 'cabin', bays: 0, canopy: 'screen', material: 2, colour: 0xefe6cf },
   n23:  { mission: 'touring', engArch: 'nose', engType: 'flat', body: 'roundTop', booms: 'lofted', wing: 'high', planform: 'hershey',
           gear: 'trike', tail: 'conv', fin: 'swept', seats: 'side', top: 'cabin', bays: 1, canopy: 'screen', material: 3, colour: 0xf4f2ea },
+  // WS-652 part 2: the Beaver's choices (the user's C-IYUK): a bush radial on a strut-braced high wing, an alloy
+  // round-top body, two bays, a tailwheel; a twin takes the Twin Otter's turbines and nose wheel (defaultFor)
+  util: { mission: 'bush', engArch: 'nose', engType: 'radial', body: 'roundTop', booms: 'lofted', wing: 'high', planform: 'rect',
+          gear: 'tail', tail: 'conv', fin: 'broad', seats: 'side', top: 'cabin', bays: 2, canopy: 'screen', material: 3, colour: 0xf2c437 },
   sail: { mission: 'glider', engArch: 'nose', engType: 'electric', body: 'round', booms: 'lofted', wing: 'mid', planform: 'taper',
           gear: 'tail', tail: 't', fin: 'tall', seats: 'single', top: 'turtle', bays: 0, canopy: 'bubble', material: 0, colour: 0xf4f2ea },
 };
+const UTIL_MULTI = new Set(['twin', 'three', 'four']);
 const BRACE_PREF = { high: 'struts', parasol: 'struts', mid: 'cantilever', low: 'cantilever', biplane: 'cantilever' };
 function defaultFor(ch, rowKey) {
   const cls = ch.class || 'eab';
@@ -362,6 +368,12 @@ function defaultFor(ch, rowKey) {
   // margin the balance fit then has to buy back by sliding the wing aft, into the disc
   if (rowKey === 'engType' && ch.engArch === 'pusher' && ['ul1', 'ulm', 'lsa'].includes(cls)) want = 'inline';
   if (rowKey === 'canopy' && ch.top === 'turtle') want = 'bubble';
+  // WS-652 part 2: a Utility twin (three, four) is the Twin Otter: turbines on a nose wheel, four bays
+  if (cls === 'util' && UTIL_MULTI.has(ch.engArch)) {
+    if (rowKey === 'engType') want = 'turbine';
+    if (rowKey === 'gear') want = 'trike';
+    if (rowKey === 'bays') want = 4;
+  }
   const opts = optsOf(rowKey);
   const ok = v => opts.some(o => o.value === v) && !why(ch, rowKey, v);
   if (want != null && ok(want)) return want;
@@ -609,22 +621,30 @@ function propFor(ch, model) {
 function flapsFor(ch) {
   if (ch.mission === 'aerobatic' || ch.mission === 'glider' || ch.wing === 'biplane' || ch.class === 'ul1') return 0;
   if (ch.mission === 'bush' || ch.mission === 'cargo') return ch.class === 'ulm' ? 3 : 2;
-  if (ch.class === 'n23') return 2;
+  if (ch.class === 'n23' || ch.class === 'util') return 2;
   return 1;
 }
 function suspensionFor(ch) {
   if (ch.gear === 'floats') return 'spring';
+  if (ch.class === 'util') return 'oleo';   // WS-652 part 2: the Beaver's and the Twin Otter's legs
   if (ch.class === 'n23' && (ch.mission === 'bush' || ch.mission === 'cargo' || HEAVY.has(ch.engType))) return 'oleo';
   if (ch.wing === 'biplane' || ch.wing === 'parasol') return 'bungee';
   if (ch.class === 'ul1' || ch.class === 'sail') return 'spring';
   return ch.material === 1 ? 'bungee' : 'spring';
 }
 function fairFor(ch) {
-  if (ch.gear === 'floats' || ch.mission === 'bush' || ch.mission === 'cargo' || ch.class === 'ul1') return 0;
+  if (ch.gear === 'floats' || ch.mission === 'bush' || ch.mission === 'cargo' || ch.class === 'ul1' || ch.class === 'util') return 0;
   if (ch.wing === 'biplane' || ch.wing === 'parasol' || ch.top === 'open') return 0;
   return 1;
 }
 // the dihedral by where the wing sits (a low wing needs its own; a high wing's pendulum does half the work)
+// WS-652 part 2 (the user, 25 Dec: "a starter for bigger planes"): THE UTILITY TWIN'S FRAME, the user's Twin Otter v2
+// (builds/player/twin_otter_v2_2026-12-24.json): 19.7 x 2.0 m rectangular wing (the big box past 18 m, GEN_WING_ENVELOPE.big),
+// the cabin 1.2 wide under a 1.1 roof, a 0.7 m cockpit and 0.95 m bays, 787 L in the wing. The airframe only (WS-650)
+const UTIL_BIG = {
+  cage: { wgSpan: 19.7, wgChord: 2.0, wgChordTip: 2.0, halfW: 1.2, roofHalfW: 1.1, pilotLen: 0.7, paxLen: 0.95, wgDihedral: 3 },
+  spec: { fuel: { litres: 787 }, cabin: { baggage: 120 } },
+};
 const DIHEDRAL = { high: 1.5, parasol: 1.5, mid: 3, low: 5, biplane: null };
 const SECTION = { box: 0, roundTop: 1, round: 3, open: 0 };
 const WGPOS = { high: 0, mid: 1, low: 2, parasol: 3, biplane: 3 };
@@ -707,6 +727,9 @@ function compose(chIn) {
                           cowlBulge: 1, cowlEase: 0, cowlLoops: 1, ringCowl2W: 0 });
   cage.noseKeelFollow = 1;
   if (sel.canopy === 'bubble') cage.doorOn = 0;
+  // WS-652 part 2: a Utility twin, three or four stands on the user's Twin Otter v2 frame (UTIL_BIG)
+  const big = ch.class === 'util' && UTIL_MULTI.has(ch.engArch);
+  if (big) Object.assign(cage, UTIL_BIG.cage);
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
   const tint = { ...D().BODY_PAINT(ch.colour), wingSkin: { tint: ch.colour }, finSkin: { tint: ch.colour },
                  stabSkin: { tint: ch.colour } };
@@ -717,12 +740,18 @@ function compose(chIn) {
   // saved build moves; a sailplane stays without (its electric sustainer flies off its own pack)
   if (ch.class === 'ul1' && ch.mission !== 'trainer')
     spec.systems = { elec: ch.engType === 'electric' ? { battery: 'lead' } : { battery: 'lead', alternator: 'gen20' } };   // (no belt on a motor)
+  if (big) Object.assign(spec, JSON.parse(JSON.stringify(UTIL_BIG.spec)));
   return { choices: ch, cleared, sel, over: { cage, spec }, cowlPreset: cowlPresetFor(ch),
            model: model ? model.name : null };
 }
 
 // THE ONE BAKE: the composed card through the archetypes' own recipe. Pure (no page), so the gate and the chooser
 // compose the identical spec. The cowl preset rides out beside it: the chooser hands it to the cowl layer's birth door.
+function equipFor(spec) {
+  const f = coreFn('genEquipDefaultFor');
+  if (!f) return null;
+  try { const r = f(spec); return r && typeof r === 'object' ? r : null; } catch (e) { return null; }
+}
 function bake(chIn) {
   const c = compose(chIn);
   const spec = D().designBake(c.sel, c.over);
@@ -735,6 +764,12 @@ function bake(chIn) {
     spec.cage = Object.assign({}, spec.cage, { fltKit: 2, fltKitPrevPitch: K.indexOf((spec.prop && spec.prop.pitch) || 'standard') });
     spec.prop = Object.assign({}, spec.prop, { pitch: 'seaplane' });
   }
+  // WS-650 HOOK (* Planes, 26 Dec: "seed the airframe only, and leave a single hook for the default equipment set for
+  // this size"): THE ONE PLACE a new plane takes the equipment its size carries. The core's genEquipDefaultFor(spec)
+  // (WS-650, read off genDesignGross: light = nothing new, medium / heavy = their sets) returns a systems patch, merged
+  // over the class's own; absent (before WS-650) nothing changes. Every class goes through it - the size decides
+  const eq = equipFor(spec);
+  if (eq) spec.systems = Object.assign({}, spec.systems || {}, eq);
   spec.meta = Object.assign({}, spec.meta || {}, { newPlane: c.choices });
   return Object.assign(c, { spec });
 }
