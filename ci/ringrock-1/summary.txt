@@ -1,1 +1,34 @@
-RUNNING ringrock-1: started 2026-12-26T20:14:49Z on WORKER-7 (own container, no helper), in a hold between reds-rr-6 L04/L05; tree 371ff6204c39a66f7a6a4f291c8f7a9cab61d9d0 (want 371ff6204c39a66f7a6a4f291c8f7a9cab61d9d0)
+DONE ringrock-1 (tree 371ff6204c, built here for testing, never committed): 15 PASS / 2 FAIL / 0 NO VERDICT of 17; every name accepted by run_gates, none dropped; none refused (all node-only)
+Both reds FAIL on base 1f9745aa22 too, with the same lines (each rerun alone there after checkout -f + build): none NEW.
+
+== every GATE line (cand):
+GATE COVERIDLE: PASS
+GATE SWAY: PASS
+GATE TREE: PASS
+GATE TREES: PASS
+GATE PROGRAMS: FAIL (1)
+GATE COVER: PASS
+GATE COVERGROW: PASS
+GATE COVERBLOCKS: PASS
+GATE GRASSSIDES: PASS
+GATE GREENGRASS: PASS
+GATE STAND: PASS
+GATE MATLIB: FAIL
+GATE COMMITHYGIENE: PASS
+GATE ROCKS: PASS
+GATE COVERBOOT: PASS
+GATE ROCKMAP: PASS
+GATE ROCKDARK: PASS
+
+== FAIL lines, cand 371ff6204c:
+  MATLIB    FAIL ReferenceError: grassField is not defined
+  PROGRAMS  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+== FAIL lines, base 1f9745aa22:
+  MATLIB    FAIL ReferenceError: grassField is not defined
+  GATE MATLIB
+  GATE MATLIB: FAIL
+  PROGRAMS  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE PROGRAMS
+  GATE PROGRAMS: FAIL (1)
+
+run: --jobs=2 as sent, plus --no-build (the tree was built just before); 0 OOM kills; on WORKER-7 20:14Z-20:45Z in a hold between reds-rr-6 L04/L05
