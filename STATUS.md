@@ -1,6 +1,6 @@
-2026-12-25T22:13:46Z
-RUNNING: NOTHING - SAVING MODE (* A0 REDS): everything HELD until after 26 Dec 19:00 local; nothing runs on WORKER-5, and no waiter is armed (the idle session reaped them; WORKER-5 relaunches them when A0 or A0 REDS says go). reds-full4b-3: lines 0-2 done (HYDRODYN, WATER, LAKEBED PASS), line 3 reruns from its start | retro2x-1 (* World · airfields): never started, not refused - HELD, 5th; its owner agrees, A0 decides whether it moves | DONE today: deform-ccub-2 dc6acd6b4, deform-scar2h-2 06c71f465, deform-dmgint-2 7c5e93583, deform-dmge-3 33950c4c2, deform-m2b cec08fc33, reds-fullb3-8a 118129dc6 (PASS 33 / FAIL 3 / NV 0), reds-dmgint-1 4d69d9910, ws632-5 ebb0519ac, ws632-4 9313c58ca | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
-QUEUE PLACES: 1 reds-full4b-3 lines 3-6 (HELD) / 2 reds-fullt4-5, lines 5-15 (HELD) / 3 reds-fullt4-6 (HELD) / 4 liftground-1 (HELD) / 5 retro2x-1 (HELD)
+2026-12-26T18:11:23Z
+RUNNING: liftground-1 since 18:1xZ 26 Dec (* Pilot; P 51ca99bda HOP-BRAKE vs B 51b0cbf4a9; ALTIPORT, SKIS, DMGTYRE, PILOTMATRIX) | SAVING MODE OVER (* A0 REDS). Deform's dmgint-2, dmge-3, scar2h-2, ccub-2 had all finished before it (7c5e93583, 33950c4c2, 06c71f465, dc6acd6b4). HELD by A0 REDS until released: reds-full4b-3 (physics counts held until * Deform cures the breaks at rest); WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | DONE: deform-ccub-2, deform-scar2h-2, deform-dmgint-2, deform-dmge-3, deform-m2b, reds-fullb3-8a, reds-dmgint-1, ws632-5, ws632-4 | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
+QUEUE PLACES: 1 liftground-1 (here) / 2 retro2x-1 (* World · airfields) / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
