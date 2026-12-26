@@ -1,1 +1,1 @@
-WAITING 2026-12-26T18:31:07Z - w15preset-1 at [CLOUD] WORKER-9: the ref is not on origin (no branch claude/pilot-w15preset-1; 'git fetch origin 0fb8f8a715' finds nothing). Nothing run. It starts as soon as the branch is pushed; I check between the steps of noseleg-p1.
+RUNNING since 2026-12-26T18:46:34Z - w15preset-1 at [CLOUD] WORKER-9, own container, no helper; now the branch tree 0fb8f8a7157f81472278ddb58c632e9c9f3b7ba0

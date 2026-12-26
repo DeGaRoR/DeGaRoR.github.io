@@ -1,0 +1,5 @@
+job w15preset-1 (from * A0 REDS)
+branch tree 0fb8f8a7157f81472278ddb58c632e9c9f3b7ba0 (claude/pilot-w15preset-1), base d99873f0c9d704122ad291e5aefc232ecc959616
+start 2026-12-26T18:46:34Z
+nproc 4
+cmds from flyDiy/: node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list>; node tools/_w15preset_check.js --show > w15preset_show.txt (branch only)
