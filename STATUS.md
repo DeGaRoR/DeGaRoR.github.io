@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T03:54:04Z)
+# WORKER-3 status (2026-12-26T05:05:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2460,6 +2460,7 @@ Line 6 (HONESTY) running; then the DONE summary with the counts.
   FLOATKIT: HEIGHT 'FAIL   threw: Error: the chooser's bake said nothing: [eval]:3' = 'TypeError: Cannot read properties of undefined (reading 'find')' at 'NP.fromArchetype(D.ARCHETYPES.find(a => a.key === 'cub'))' (a throw in the check; re-blessed after 4ca2: read it on merged/master).
   FLOATSCLASSIC-WATER: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s' (the known base red).
 Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d192a 2)-3); then the base runs (FLOATCG: not on base; list:27; TAKEOFF, JOINPARITY, FLOATKIT, FLOATSCLASSIC-WATER).
+[05:05Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p1 tree M (merged b31a81529a, HEAD checked) DONE, PARTIAL pushed. vs FIX: FLOATCG FAIL (the same six stations to the last digit: 'FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)'; RELOAD / HELD ok). DERIVED list:58 PASS, list:27 FAIL, 25/6/4 PASS (as on the fix). Gates (1614 s): FLOATKIT PASS (FAIL on the fix: its re-bless is on master) and JOINPARITY PASS (1 FAIL on the fix) - both fixed by the merge; TAKEOFF FAIL ('FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end', as on the fix); FLOATSCLASSIC-WATER FAIL (DC-3 on EDO, as on the fix); FLOATS, FLOATSCLASSIC, SEAPLANE, SAVE, INSTANT, HULL, COMMITHYGIENE PASS. Now tree E (master e1957d192a, build exit 0): DERIVED lists, then the gates; then the base runs.
 
 ## Running now
 none
