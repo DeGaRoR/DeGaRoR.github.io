@@ -428,7 +428,7 @@ function stanceFor(ch) {
 //   both         the prop clearance >= 0.25 m on a tailwheel, 0.22 m on a nose wheel (FAR 23.925 0.229 / 0.178, a
 //                margin over each): the mains lengthened, a tricycle's nose leg with them
 // Returns the cage rows to change, or null when the drawn stance already holds (then nothing is rebuilt).
-const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, smDrawnHi: 0.32, smDrawnUtil: 0.38, vhAimUtil: 0.46, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
+const FIT = { vvAim: 0.024, vhAim: 0.36, deckIv: 10, smLo: 0.06, smHi: 0.40, smMid: 0.18, maxStep: 0.45, dSmDx: 0.55, dCgDx: -0.20, tailRake: 18.5, noseShare: 0.25, tipBack: 15, tipBackMin: 13, shareMax: 0.35, smDrawnHi: 0.32, smDrawnUtil: 0.38, deck: 1.2, clearTail: 0.25, clearTrike: 0.22, propWater: 0.30, tolX: 0.03, tolDeg: 0.4 };
 function coreFn(n) {
   if (typeof W[n] === 'function') return W[n];
   try { const f = eval('typeof ' + n + ' === "function" ? ' + n + ' : null'); if (f) return f; } catch (e) {}
@@ -501,10 +501,7 @@ function stanceFit(spec, cage) {
   const TLv = def.spec.tail, GMv = def.spec.geom;
   if (TLv && TLv.ivAngle != null && TLv.Sv > 0 && TLv.Sh > 0 && TLv.lv > 0 && TLv.lh > 0 && GMv && GMv.Sw > 0) {
     const Vv = TLv.Sv * TLv.lv / (GMv.Sw * (GMv.span || 1)), Vh = TLv.Sh * TLv.lh / (GMv.Sw * (GMv.cBar || 1));
-    // (a Utility frame flies the 38 % nose-heavy drawn CG: its tail aims at Vh 0.46 - ws652-3e/3f, the three's flare 1.31 Vs at 0.36 and at 0.42, the long
-    // tail arm already past 0.41: the stab never grew)
-    const vhAim = (spec.meta && spec.meta.newPlane && spec.meta.newPlane.class === 'util') ? FIT.vhAimUtil : FIT.vhAim;
-    const k = Math.max(FIT.vvAim / Vv, vhAim / Vh);
+    const k = Math.max(FIT.vvAim / Vv, FIT.vhAim / Vh);
     const ch0 = isFinite(c('stChord')) && c('stChord') > 0 ? c('stChord') : 1;
     if (k > 1.03 && ch0 < 1.6 - 1e-3) out.stChord = +Math.min(1.6, ch0 * k).toFixed(3);
   }
@@ -751,6 +748,9 @@ function compose(chIn) {
   // WS-652 part 2: a Utility twin, three or four stands on the user's Twin Otter v2 frame (UTIL_BIG)
   const big = ch.class === 'util' && UTIL_MULTI.has(ch.engArch);
   if (big) Object.assign(cage, UTIL_BIG.cage);
+  // ...the three's nose engine hangs ahead of that wing: it starts where the fit left it last, a hand forward (ws652-3g:
+  // wgDx -1.49 and s1Z -0.06 after the three passes, the flare 1.31 Vs against 1.30 at the forward corner)
+  if (big && ch.engArch === 'three') Object.assign(cage, { wgDx: -1.40, s1Z: -0.10 });
   // ...the single's tail arm the user's Beaver's (the seed's, said again past the tiles: the tail tile sizes from the wing)
   else if (ch.class === 'util') Object.assign(cage, { boomLen: 6.3, tailLen: 0.6 });
   // the colour on the body as the global paint pick writes it (every exterior section), the wing and tail with it
