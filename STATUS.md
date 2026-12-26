@@ -1,19 +1,19 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T21:46:33Z (UTC)
+- updated: 2026-12-26T21:57:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: ws546w-1 HERE
-- last progress: 21:46Z propdisc card now c0b8791023; reds-plk-6 queued after rrf-6
-- queue: ws546w-1 (* World · airfields; 6e8065ce5): RUNNING HERE since 20:46Z (17 gates --jobs=1; ALTIPORT alone took ~35 min)
-propdisc-1 CARD step 1 (* Game / A0 via REDS; card = c0b8791023, moved from a055b902e2 then 6af29e6ebf, neither started): CRASHCAM alone with its selftest lines, next, chained
-reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): after propdisc's CRASHCAM, chained; GARAGETAPS = SKIPPED-BROWSER
-livery-ws615-5 (* Livery; cand c606ea945; ~25 min): in a hold between rrf-6 L02 and L03 (re-slotted: rr-6 was dropped)
-reds-plk-6 (* A0 REDS, A0's ask for Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): right after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
-propdisc-1 rest of the battery (card c0b8791023, then master e1957d192a; ~535 gates a side, ~a day a side on one lane): after rrf-6 and plk-6 - not "tonight" on one lane; see its branch
-engmix-5 (* Engines · heat; ef5ce6c6f; overnight): at the END, after rrf-6 and propdisc's battery
-(reds-rr-6: DROPPED 21:24Z (release frozen), L01-L05 pushed. livery-ws615-4: DROPPED (ws615-5 covers it). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
+- last progress: 21:57Z order: card step, rrf-6, plk-6, pd-1, then free; ws615-5 + c2-1 dropped/parked
+- queue: ws546w-1 (* World · airfields; 6e8065ce5): RUNNING HERE since 20:46Z (17 gates --jobs=1; ALTIPORT ~35 min, ROUTE, EDITFASTEQ 4 shards)
+propdisc-1 card step (* Game / A0 via REDS; card c0b8791023): CRASHCAM,FADES,PLANEFICHE,EXPERIENCE,COMMITHYGIENE after the build (~3 min), next, chained
+reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): right after the card step, chained; GARAGETAPS = SKIPPED-BROWSER
+reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
+reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on c0b8791023, 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
+(then FREE for A0's late Brutus-4 refs, as REDS asked)
+engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
+(DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
