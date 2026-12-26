@@ -1,0 +1,251 @@
+===== LINE 6/14 2026-12-26T23:12:43Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
+[run_gates] 0/5 jobs done · running WINCH 30 s, MUDFLY 30 s
+[run_gates] 0/5 jobs done · running WINCH 60 s, MUDFLY 60 s
+[run_gates] 0/5 jobs done · running WINCH 90 s, MUDFLY 90 s
+[run_gates] 0/5 jobs done · running WINCH 120 s, MUDFLY 120 s
+[run_gates] 0/5 jobs done · running WINCH 150 s, MUDFLY 150 s
+[run_gates] 0/5 jobs done · running WINCH 180 s, MUDFLY 180 s
+[run_gates] 0/5 jobs done · running WINCH 210 s, MUDFLY 210 s
+[run_gates] 1/5 jobs done · running MUDFLY 240 s, AFB0220 3 s
+[run_gates] 1/5 jobs done · running MUDFLY 270 s, AFB0220 33 s
+[run_gates] 2/5 jobs done · running AFB0220 63 s, WATERTANK 21 s
+[run_gates] 2/5 jobs done · running AFB0220 93 s, WATERTANK 51 s
+[run_gates] 2/5 jobs done · running AFB0220 123 s, WATERTANK 81 s
+[run_gates] 2/5 jobs done · running AFB0220 153 s, WATERTANK 111 s
+[run_gates] 2/5 jobs done · running AFB0220 183 s, WATERTANK 141 s
+[run_gates] 2/5 jobs done · running AFB0220 213 s, WATERTANK 171 s
+[run_gates] 2/5 jobs done · running AFB0220 243 s, WATERTANK 201 s
+[run_gates] 3/5 jobs done · running WATERTANK 231 s
+[run_gates] 3/5 jobs done · running WATERTANK 261 s
+[run_gates] 3/5 jobs done · running WATERTANK 291 s
+[run_gates] 3/5 jobs done · running WATERTANK 321 s
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.32 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+=== WINCH ===
+ok   LAUNCH    the motorglider (motor off, 278 kg; the hook 2 nodes) on 1000 m of cable to the winch, Jolene AFB 13/31 from runway 13's end: lift-off 3.9 s, 24.3 m/s, 30 m; the climb at 24.0-25.1 m/s (the driver holds 24.7, Vs 15.4); released at 245 m, 41 s, 24.0 m/s, 89 m short of the winch (the top of the launch (the back-release: the line 70° up)); the line 3.14 kN at most (weak link 4.4 kN); the drum 28.7 m/s at most
+ok   RUNNER    the LS4 (one wheel, let down on a tip) on the cable: the hand at the tip 51 N at most (without the runner 0); the bank on the ground run 0.4 deg settled, 0.9 as the runner lets go at 6 m/s (without: 1.2), 2.2 at most (without: 2.4); lift-off 6.9 s, 33.5 m/s (without: 6.2 s)
+ok   GLIDE     released, 15 s gliding: 23.2-24.7 m/s, bank 0.5 deg at most, 219 m at the end; the drum braked to 0.00 m/s
+ok   RELEASE   the key at 100 m: off at 100.1 m (released by the pilot); the drum 0.00 m/s 6 s on
+ok   WEAK      a 1.5 kN weak link: the weak link broke (1.5 kN) at 1.5 s, 1.1 m up
+ok   CUT       a back-release that does not let go: the winch driver cut the cable (the guillotine: the line 80° up and still on) at 243 m, 43 m short of the winch
+ok   SHORT     600 m of cable: released at 125 m (the top of the launch (the back-release: the line 70° up)), below the 1000 m launch's 245 m
+ok   AUTOPILOT the launch by the autopilot: released at 245 m, the pilot from 43 s: CLIMB -> GLIDE; 40 s on 174 m up at 23.8 m/s
+ok   CIRCUIT   released at 245 m; left-hand at Jolene AFB 13/31: burn 217 m, downwind 175 m, base 111 m, final 78 m; landed on the runway, 0.6 m off the centreline, sink 0.47 m/s, 1035 m left (completed)
+ok   PERF      the glider's frame 3.267 ms without the line, 4.175 ms with it (the per-substep pull: the solver's second loop, 2 impulses a substep; the drum a frame)
+ok   DRAWS     the permanent winch: 239 meshes (0 with an onBeforeRender) merged into 13 (0), 13 materials of 13, 63672 triangles of 63672; the world box moved 0.000 mm, the fairlead 0.0000 mm; aLoc + aBox carried; the LOD at 0 / 300 / 900 m (far: steel, deck, trim, rubber, body, shadows near only); shown: 50 m 13/-/-, 320 m -/5/-, 920 m -/-/0, 2000 m -/-/0; a second apply a no-op; per draw nothing (no onBeforeRender, uniformsNeedUpdate or uWxInv in _winch_weather.js)
+ok   MODULE    winch_mode.js in node: 1000 m of cable to a winch set up at Jolene AFB 13/31's far end; the winch in the scene (239 parts merged into 18 meshes, the club's weathering on 18 of them, the fairlead 999 m from the start), the cable drawn; the launch by the hands: the top of the launch (the back-release: the line 70° up) at 245 m; the plate: "on the winch cable, 1000 m - the winch takes up the slack as you fly (the autopilot flies the launch)" / "on the winch: 2.1 kN, the cable 7° up, reeling 71 km/h (the driver holds 89 km/h) - R to release" / "off the cable: the top of the launch (the back-release: the line 70° up)"; towStop cleared it; a PERMANENT winch 900 m ahead: the cable to it (901 m, 0 built), still standing after the launch
+ok   PLACED    the record's permanent winch (1, the user's: one, at the far end from the usual take-off): xw_winch at (-1164.88, -496.19) yaw -2.2864: station 40 m of 2325 (40 m from the far end), 25.5 m off the centreline, the fairlead 1729 m from the usual line-up (station 1771), facing it 1.000
+ok   PLACED    winchStart from the usual line-up takes xw_winch (1729 m of cable, 0 built); from the other end (the winch behind it) one is set up (1000 m, 1 built) and towStop takes it away (0 left); xw_winch stays
+ok   LONG      the permanent winch's whole cable (1729 m, its length from the usual line-up): lift-off 4.1 s, the climb at 24.0-24.9 m/s, the top of the launch (the back-release: the line 70° up) at 454 m, 69 s; the line 3.14 kN at most (weak link 4.4), the drum 28.0 m/s at most; the pilot CLIMB -> GLIDE
+ok   PLACED    it collides: 84580 triangles in 9 x 18 columns of 0.5 m; a point inside it pushed out yes, 2 m clear of its side clear; its nearest column 24.00 m off the centreline (the paved edge 22.5)
+ok   PLACED    13 materials on a winch, every one a MeshStandardMaterial made by MATLIB (0 with maps in node - the house library's scans are the page's Images, HOUSE_TEX_SETS)
+ok   PLACED    the censuses' box for gen:winch [-1.46, 0, -2.98, 1.19, 4.26, 4.25] holds the built winch [-1.45, -0.00, -2.97 .. 1.18, 4.25, 4.25]
+ok   PLACED    the page stands it: 5 of 5 hooks (render_premises GEN_PROPS / buildGenProp: built, weathered, hitAdd 'prop'; world_boot asks for its files)
+ok   PAGE      4 of 4 winch files lazy (not in MANIFEST.core); the page: 5 of 5 hooks
+GATE WINCH: PASS
+[run_gates] 4/5 jobs done · running DMGFALL 8 s
+[run_gates] 4/5 jobs done · running DMGFALL 38 s
+[run_gates] 4/5 jobs done · running DMGFALL 68 s
+[run_gates] 4/5 jobs done · running DMGFALL 98 s
+[run_gates] 4/5 jobs done · running DMGFALL 128 s
+[run_gates] 4/5 jobs done · running DMGFALL 158 s
+=== DMGFALL ===
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+1. THE FREEZE
+  ---- cub fly0: over 2.30 s "a fus member broke", pieces still 7.35 s, freeze 10.37 s, 3 pieces
+       core  n=79 376.2 kg h -0.00..1.64 m, ties 0 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.32 m, ties 2 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.28 m, ties 2 lift 0.00 W
+  PASS cub fly0: the watch froze it (at 10.37 s), finite
+  PASS cub fly0: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub fly25: over 4.43 s "a wing member broke", pieces still 9.58 s, freeze 12.60 s, 2 pieces
+       core  n=92 448.9 kg h -0.01..1.75 m, ties 2 lift 0.00 W
+       piece n=4 20.6 kg h -0.00..0.16 m, ties 2 lift 0.00 W
+  PASS cub fly25: the watch froze it (at 12.60 s), finite
+  PASS cub fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- cub drop6: over 4.58 s "a gear member broke", pieces still 11.22 s, freeze 14.23 s, 1 pieces
+       core  n=94 457.6 kg h -0.01..2.05 m, ties 0 lift 0.00 W
+  PASS cub drop6: the watch froze it (at 14.23 s), finite
+  PASS cub drop6: no piece off the core in the air at the freeze (0 of 0)
+  ---- cub air (pull nz 6.45): over 9.05 s "a fus member broke", pieces still NOT (the cap), freeze 35.42 s, 1 pieces
+       core  n=97 477.3 kg h 0.00..2.79 m, ties 0 lift 0.00 W
+  PASS cub air (pull nz 6.45): the watch froze it (at 35.42 s), finite
+  PASS cub air (pull nz 6.45): no piece off the core in the air at the freeze (0 of 0)
+  ---- jodel fly0: over 2.40 s "a fus member broke", pieces still 9.33 s, freeze 12.33 s, 4 pieces
+       core  n=59 352.6 kg h -0.00..1.09 m, ties 0 lift 0.00 W
+       piece n=20 46.8 kg h -0.11..0.41 m, ties 2 lift 0.09 W
+       piece n=20 46.8 kg h -0.06..1.02 m, ties 2 lift -0.09 W
+       piece n=13 5.6 kg h -0.06..0.10 m, ties 0 lift 0.00 W
+  PASS jodel fly0: the watch froze it (at 12.33 s), finite
+  PASS jodel fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- jodel fly25: over 4.78 s "a wing member broke", pieces still 8.55 s, freeze 11.55 s, 2 pieces
+       core  n=104 437.6 kg h -0.18..1.94 m, ties 0 lift 0.00 W
+       piece n=9 17.9 kg h -0.16..0.16 m, ties 0 lift 0.00 W
+  PASS jodel fly25: the watch froze it (at 11.55 s), finite
+  PASS jodel fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- jodel drop6: no crash (intact) - nothing to watch
+  ---- jodel air (pull nz 5.59): over 9.10 s "the airframe crushed (1.6 kJ of plastic work)", pieces still NOT (the cap), freeze 31.32 s, 1 pieces
+       core  n=115 469.7 kg h 101.00..103.97 m, ties 0 lift 0.00 W
+  PASS jodel air (pull nz 5.59): the watch froze it (at 31.32 s), finite
+  PASS jodel air (pull nz 5.59): no piece off the core in the air at the freeze (0 of 0)
+  ---- metal fly0: over 3.03 s "a gear member broke", pieces still 9.08 s, freeze 12.08 s, 4 pieces
+       core  n=63 658 kg h -0.01..1.15 m, ties 4 lift -0.06 W
+       piece n=17 8.9 kg h -0.05..0.10 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.26 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.15..0.25 m, ties 0 lift 0.00 W
+  PASS metal fly0: the watch froze it (at 12.08 s), finite
+  PASS metal fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- metal fly25: over 4.37 s "a gear member broke", pieces still 14.05 s, freeze 17.05 s, 2 pieces
+       core  n=101 976.5 kg h -0.00..2.52 m, ties 1 lift 0.00 W
+       piece n=13 55.2 kg h -0.00..0.31 m, ties 1 lift 0.00 W
+  PASS metal fly25: the watch froze it (at 17.05 s), finite
+  PASS metal fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- metal drop6: no crash (intact) - nothing to watch
+  ---- metal air (pull nz 1.26): over 9.03 s "broke up: the fuselage parted (TPB off the core)" (broke up), pieces still NOT (the cap), freeze 24.03 s, 5 pieces
+       core  n=56 1004.1 kg h -0.01..1.69 m, ties 2 lift 0.00 W
+       piece n=18 38.7 kg h -0.00..0.73 m, ties 2 lift 0.00 W
+       piece n=17 8.9 kg h -0.05..0.11 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h 0.00..0.24 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.12..0.12 m, ties 0 lift 0.00 W
+  PASS metal air (pull nz 1.26): the watch froze it (at 24.03 s), finite
+  PASS metal air (pull nz 1.26): no piece off the core in the air at the freeze (0 of 4)
+2. ONE RULE
+  PASS app.js's watch constants are the gate's (WATCH_PIECES 12, WATCH_FALL 40, WATCH_HOLD 3)
+  PASS app.js's watch waits for the solver's pieces (D.rest, D.fall)
+  PASS sim_host.js sends rest and fall to the page (the physics worker)
+  PASS the HUD's word strips a break-up's own 'broke up:'
+3. A WHOLE FLIGHT
+  PASS the Cub's circuit: no crash, DMG.rest null ({"crashed":false,"rest":null,"finite":true})
+GATE DMGFALL: PASS
+=== MUDFLY ===
+THE CIRCUITS (the pilot, HOME 1100 m): take-off roll / landing roll (m), x grass, outcome
+  aeroplane               grass                 firm mud (11)                     soft mud (12)
+  Piper Cub (list:1)       105 /  92 ok          106 x1.01 / 100 x1.09 ok          120 x1.14 /  76 x0.83 ok         
+  Cessna 172 (list:50)     296 / 215 ok          307 x1.04 / 239 x1.11 ok            -      /   -      rejected-takeoff
+  PC-6 (drafting, wheels)   99 / 305 ok           99 x1.00 / 318 x1.04 ok          103 x1.04 / 182 x0.60 ok         
+  THE LIMITS (no pilot, full power from rest, stick neutral; soft mud's k x f): the run to 0.9 Vs (m), STUCK = not within 60 s / 1100 m
+  aeroplane                    f 1   f 0.7   f 0.5  f 0.35  f 0.25  f 0.15   stuck limit f*   at rest on soft mud (main, main, third)
+  Piper Cub (list:1)            80      94  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 0.50 (stuck at 0.5)        3.3 cm, 3.3 cm, 5.6 cm
+  Cessna 172 (list:50)      NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE  NOMOVE   < 1.00 (stuck at 1)          7.7 cm, 7.8 cm, 4.9 cm
+  PC-6 (drafting, wheels)       55      58      61      69      87      97   gets off at every f          4.7 cm, 4.8 cm, 10.1 cm
+  (279 s)
+GATE MUDFLY: PASS
+=== AFB0220 ===
+1. the splice
+  ok   the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: the shipped files are the part, byte for byte)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   none of the 130 hand-cut pieces (crumble, core, remnant, slab) is in the record
+  ok   the band is the strip's own worn concrete, edge to edge: no pavement polygon of the record lies over it (25170 points, 67 polygons)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 36 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.5 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 11 contacts, the CG to 48.2 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 51605 contacts, the aeroplane slews round it, the CG 3.6 m past its line (3 members broken, a crash) - as a prop alone 11 contacts and 8.2 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 5.5 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG -0.15 m across, 53 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.62 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+
+──────── summary ────────
+WATERTANK PASS   343.1 s
+WINCH     PASS   237.6 s
+DMGFALL   PASS   160.1 s
+MUDFLY    PASS   279.5 s
+AFB0220   PASS   263.6 s
+total           1283.9 s
+wall             782.6 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-26T23:25:46Z
