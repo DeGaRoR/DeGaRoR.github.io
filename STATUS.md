@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-26T18:12:50Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-26T18:16:39Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: garage-crownspread-1 HERE
-- last progress: 18:12Z crownspread started
-- queue: garage-crownspread-1 (* A0 Assist for * Garage; 1cc4a21f6): RUNNING HERE since 18:12Z
+- running job: none
+- last progress: 18:16Z garage-crownspread-1 DONE; queue empty
+- queue: (queue EMPTY - WORKER-7 idle, ready for jobs)
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
@@ -139,6 +139,7 @@
 - engmix-1c (* Engines · heat; P 61811953f2 / M 8c0eaed12d; HERE 14:45Z-15:31Z): DONE. P 17 PASS / 0 FAIL / 1 NO VERDICT (ENGMIX threw at _engmix_check.js:63, TypeError reading '1' - plain.S.engines undefined; run_gates prints it FAIL) + JOINPARITY SKIPPED-BROWSER; M 17 PASS of 17; AB 107/107 identical, 0 DIFF; specs 106 joined, 1 failed (cessna172r_floats_2026-11-08.json ENOENT). The reply the job asked for (summary, ab first line, engmix.log last 30, gates_P/M.lines) is ci/engmix-1c/reply.txt; out claude/ci-results-engmix-1c
 - engmix-2 (* Engines · heat; 5c019431f2, fix 3a51bcd7a in it; HERE 15:36Z): DONE; build 0; ENGMIX: FAIL (3) - rear-flange mass move, cost move, NO-OPS unknown key; reply (summary + whole engmix.log) in ci/engmix-2/reply.txt; out claude/ci-results-engmix-2
 - engmix-3 (* Engines · heat; 6ecc9a5ec; HERE 15:44Z-16:00Z): DONE; ENGMIX PASS; AB 107/107 identical, 0 DIFF; specs 106/1 (cessna172r_floats ENOENT); reply in ci/engmix-3/reply.txt; out claude/ci-results-engmix-3
+- garage-crownspread-1 (* A0 Assist for * Garage; 1cc4a21f6; HERE 18:11Z-18:16Z): DONE; dash selftest FAIL (4) 'spread SHAPE' rows; gates PARTS/PANEL/QSCUT/CLIP PASS, DASH FAIL (4) the same rows; 3 quickshots rc 0, six PNGs; out claude/ci-results-garage-crownspread-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
