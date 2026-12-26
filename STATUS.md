@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T18:21:24Z)
+# WORKER-3 status (2026-12-26T18:22:03Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2473,6 +2473,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
   m1215 bce35eca56: identical to m1222 on every field.
   m1201 6c43b5db8a: twNode p0 [15.554,0.211,0] r 0.25; atStance clear 0.021; after4s y 0.246 clear -0.004; mains [0.001,0.001]; drawn mains R 0.57 p [±2.82,-2.828,1.05]; tail {"sgn":1,"R":0.26,"p":[0,-1.081,-10.697]}
   Reading (facts only): the PHYSICS tail wheel settles 3-4 mm into the ground (clear -0.003 / -0.004) on all four trees alike, mains at +1 mm; the DRAWN tail wheel's R went 0.26 (m1201) -> 0.385 (m1215 on), while the physics tail node r stays 0.25 throughout.
+[18:22Z] * Planes · seaplanes (WS-193 pier first): amph-follow-1 RUNNING on my box (no helper; RUNNING pushed on claude/ci-results-amph-follow-1): ref claude/amph-follow-1 = 96812c05dffe64265b1e4599aeec42b3b6685bf6 (matches), tree HEAD checked; your cmd literally (build, then run_gates --jobs=2 --only=FLOATKIT,STARTER,PARTS,RETRACT,FLOATS,NEWPLANE-BUILDS,COMMITHYGIENE), beside floatcg-p2 (A0 REDS' first). DONE with each GATE line and FLOATKIT's AMPH section.
 
 ## Running now
 none
