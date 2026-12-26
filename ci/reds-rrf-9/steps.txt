@@ -19,3 +19,5 @@ line 09 start 23:02:09Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 09 exit 0 23:06:43Z
 line 10 start 23:06:46Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,PANELRULES,ENGN
 line 10 exit 0 23:11:29Z
+line 11 start 23:11:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,TREEWALK
+line 11 exit 0 23:17:53Z
