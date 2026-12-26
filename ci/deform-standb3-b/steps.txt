@@ -26,3 +26,5 @@ d15d9cc38a HEAD d15d9cc38a brutus-3: merge planes-stabtype-1 (8f3bbfa53, Planes,
   builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
   
   builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 
+  
+  builds/candidates/dc3_2026-10.json ERR  Node.js v22.24.0 
