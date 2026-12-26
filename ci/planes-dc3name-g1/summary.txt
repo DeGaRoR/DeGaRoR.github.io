@@ -1,1 +1,2 @@
 QUEUED planes-dc3name-g1 (* Planes) on WORKER-4 since 18:28Z: third, after planes-ws657-g2 (running) and planes-wbstudy-2.
+18:29Z Planes moved B on by one commit: B = 4924952b14 (claude/planes-dc3name-1; one more list row, list:112 takes C-ICHR) in place of 7b3996d590; M unchanged e1957d192a. Still QUEUED third.
