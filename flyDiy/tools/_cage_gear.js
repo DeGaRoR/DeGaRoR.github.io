@@ -3523,8 +3523,17 @@ PAGE.post = ctx => {
   // leg builders draw against; the table is still what is PUBLISHED
   // (CAGE_GEAR.AF: solidAt, open, the fitting sites every other layer asks).
   // (NOSE-ON-COWL: the exact skin is the body's - strutSkin runs over the body mesh - and the cowl's table serves ahead of it)
-  const AFx = AF === AFbody ? (GG.exactAirframe ? GG.exactAirframe(AF) : AF)
-    : withCowl(GG.exactAirframe ? GG.exactAirframe(AFbody) : AFbody);
+  const AFxb = GG.exactAirframe ? GG.exactAirframe(AFbody) : AFbody;
+  const AFx = AF === AFbody ? AFxb : withCowl(AFxb);
+  // NOSE-ON-THE-FRAME (b01, the user 26 Dec, the Cherokee and the Cessna STOL: the nose leg ended on the cowl, where it
+  // used to run through it to the firewall - a very long leg, a huge wheel): THE LEGS STAND ON THE BODY'S OWN AIRFRAME.
+  // The user's own words of 15 Nov above: a real aeroplane anchors its nose leg on the firewall and lets it through the
+  // cowl. Ahead of the body's front the body is not solid, so the nose leg roots on the nearest frame member with a pivot
+  // (openMount), and its axle hangs from the body's end section - the leg every page drew until COWL-FRAME (23 Dec) made
+  // the page read the cowl as node did. The legs, their mounts, the fold's fit and the doors read AFl / AFxl; the
+  // PUBLISHED table (CAGE_GEAR.AF: the join's cowl deck, the fitting sites) keeps the cowl, so the page and node still
+  // agree (GATE JOINPARITY). Behind the firewall the two tables are the same to the bit. GATE NOSELEG holds it.
+  const AFl = AFbody, AFxl = AFxb;
 
   group = new THREE.Group();
   // NAMED for the editor (G76/G77): the part table says which layer a
@@ -3597,8 +3606,8 @@ PAGE.post = ctx => {
   // end as it is to the pod's on a single body), the same row for both
   const TBg = (+P.boomTwin && typeof window !== 'undefined' && window.CAGE_BOOMS && window.CAGE_BOOMS.yBot) ? window.CAGE_BOOMS : null;
   for (const st of stations)
-    if (st.leg === 3) st.z = (st.id === 2 && +P.s2Nose && !TBg) ? AF.z1 - Math.max(0.02, st.z)   // (MONOWHEEL: the nose skid)
-      : (TBg ? TBg.zTip : AF.z0) + Math.max(0.02, st.z);
+    if (st.leg === 3) st.z = (st.id === 2 && +P.s2Nose && !TBg) ? AFl.z1 - Math.max(0.02, st.z)   // (MONOWHEEL: the nose skid)
+      : (TBg ? TBg.zTip : AFl.z0) + Math.max(0.02, st.z);
   // THE HANGING NACELLE (the user, 11 Nov: "the wheel has to be anchored on the pylon"): a centreline main hangs from the
   // MAST's foot - its fitting the mast's middle (the wing layer's CAGE_HANG, drawn before this one), its own fore / aft
   // the row's offset from there (s1AxZ)
@@ -3610,7 +3619,7 @@ PAGE.post = ctx => {
   for (const k in AGEO) delete AGEO[k];
   for (const st of stations) if (st.id === 1 && st.leg === 5 && !st.single) {
     st.ag = { a: +st.P.agIn, b: +st.P.agOut, bend: +st.P.agBend, tilt: +st.P.agTilt, susp: Math.round(+st.P.agSusp || 0) };
-    const x = agGeom(AF, st, 1, GEAR_RETRACTABLE(P)).x;
+    const x = agGeom(AFl, st, 1, GEAR_RETRACTABLE(P)).x;
     if (Math.abs(x - (+P.s1X || 0)) > 1e-6) {
       st.x = x; P.s1X = +x.toFixed(6);
       if (typeof setTimeout === 'function') setTimeout(() => { const U = window.CAGE_UI; if (U && U.syncSliders) U.syncSliders(); }, 0);
@@ -3679,7 +3688,7 @@ PAGE.post = ctx => {
       for (const sgn of [1, -1]) {
         const x = sgn * st.x, N = NACS.find(n => { if (n.kind === 'cowl') return false; const zc = Math.max(n.z0 + 0.06, Math.min(n.z1 - 0.06, st.z)); return Math.abs(x - n.xc) <= n.AF.halfWAt(zc) + 0.02; });
         if (!N || N.pod) continue;
-        const ya = AF.keelAt(st.z) - st.drop;
+        const ya = AFl.keelAt(st.z) - st.drop;
         const pod = nacPodBuild(N, st, sgn, ya, under, P);
         if (!nacJoinPod(N, pod)) continue;
         const g = new THREE.BufferGeometry();
@@ -3749,17 +3758,17 @@ PAGE.post = ctx => {
     const ang = sgn * (angDeg || 0) * Math.PI / 180;
     // an airframe that cannot say (the bench's analytic stub) is taken at its
     // word, which is what it has always been taken at
-    if (!bare && (!AF.solidAt || AF.solidAt(st.z, ang))) return null;
+    if (!bare && (!AFl.solidAt || AFl.solidAt(st.z, ang))) return null;
     // ...AND THERE HAS TO BE A TUBE WITHIN REACH. The published members are
     // the interior pass's; a rod boom is not one of them, so a tailwheel
     // asking at the tailpost was being handed the cabin frame a metre and a
     // half forward. Past a bay's worth of the local body, the leg keeps the
     // surface it does have — which on a rod boom is the rod, and real.
-    const reach = Math.max(0.25, AF.halfWAt(st.z) * 1.2);
-    if (!GG.memberFrame(MB, AF.surf(st.z, ang), FS, reach)) return null;
+    const reach = Math.max(0.25, AFl.halfWAt(st.z) * 1.2);
+    if (!GG.memberFrame(MB, AFl.surf(st.z, ang), FS, reach)) return null;
     const provider = (zOff, dx) => {
       const z = st.z + (zOff || 0);
-      const tgt = AF.surf(z, ang);
+      const tgt = AFl.surf(z, ang);
       if (dx) tgt[0] += dx;
       return GG.memberFrame(MB, tgt, FS) ||
              { p: tgt, n: [0, -1, 0], fore: [0, 0, 1], side: [1, 0, 0] };
@@ -3843,7 +3852,7 @@ PAGE.post = ctx => {
       q = WUA(sgn * st.x, st.z + dz);
       if (q) { zBase = st.z + dz; break; }
     }
-    if (!q || !(q.y < AF.cyAt(st.z))) return null;
+    if (!q || !(q.y < AFl.cyAt(st.z))) return null;
     // G133.1 (user): the builders ask for their root a little INBOARD of
     // the wheel (`dx`), above the strut's own foot — so a mounted leg
     // hangs dead straight and the wheel rides its stub axle outboard.
@@ -3891,14 +3900,14 @@ PAGE.post = ctx => {
     // HULL-B67 (the user: "your front wheel rotation point still pokes through a little. Place it higher maybe?"): on a
     // BOAT HULL the nose's trunnion stands where the V bottom is wide enough to hold it (its half-length 0.08 m) and
     // 20 mm more - the cabin-floor rule below sat it 5 cm over the keel, its ends out through the V's sides
-    if (+P.hullOn && st.single && AF && AF.surf) {
-      const kz = AF.keelAt(st.z);
+    if (+P.hullOn && st.single && AFl && AFl.surf) {
+      const kz = AFl.keelAt(st.z);
       for (let d = 0.03; d <= 0.35; d += 0.005) { const y = kz + d; let hw = null;
-        for (let a = 0; a < 180; a++) { const p0 = AF.surf(st.z, a * D2R), p1 = AF.surf(st.z, (a + 1) * D2R);
+        for (let a = 0; a < 180; a++) { const p0 = AFl.surf(st.z, a * D2R), p1 = AFl.surf(st.z, (a + 1) * D2R);
           if ((p0[1] - y) * (p1[1] - y) <= 0 && p0[1] !== p1[1]) { const t = (y - p0[1]) / (p1[1] - p0[1]), x = Math.abs(p0[0] + (p1[0] - p0[0]) * t); hw = hw == null ? x : Math.max(hw, x); } }
         if (hw != null && hw >= 0.08) return d + 0.02; }
     }
-    const keel = AF.keelAt(st.z), floor = (P.floorY != null ? +P.floorY : -0.5) * FS;
+    const keel = AFl.keelAt(st.z), floor = (P.floorY != null ? +P.floorY : -0.5) * FS;
     return Math.max(0.05, Math.min(0.16, 0.45 * (floor - keel)));
   };
   const retPin = st => {
@@ -3912,10 +3921,10 @@ PAGE.post = ctx => {
   if (RETR && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P)) for (const st of stations) {
     if (st.single || st.leg === 3) continue;
     let yLo = Infinity;
-    for (let a = 10; a <= 170; a += 2) { const n = AF.nrmAt(st.z, a * D2R), q = AF.surf(st.z, a * D2R); if (Math.abs(n[0]) >= 0.85) yLo = Math.min(yLo, q[1]); }
+    for (let a = 10; a <= 170; a += 2) { const n = AFl.nrmAt(st.z, a * D2R), q = AFl.surf(st.z, a * D2R); if (Math.abs(n[0]) >= 0.85) yLo = Math.min(yLo, q[1]); }
     if (!isFinite(yLo)) continue;
     const need = yLo + st.R + FIT.clear;
-    for (let a = Math.max(20, +st.P.oleoAng || 40); a <= 120; a++) if (AF.surf(st.z, a * D2R)[1] >= need) { st.P.oleoAng = a; break; }
+    for (let a = Math.max(20, +st.P.oleoAng || 40); a <= 120; a++) if (AFl.surf(st.z, a * D2R)[1] >= need) { st.P.oleoAng = a; break; }
   }
   const contacts = [];
   // G188: the third wheel is the station the table FLAGS single (row 2), not
@@ -3994,7 +4003,7 @@ PAGE.post = ctx => {
   };
   const sunkFork = (lb, st, sgn) => {
     const K = window.GEAR_KIT, x = sgn * st.x, z = st.z + (st.axZ || 0);
-    const k = AF.keelAt(Math.max(AF.z0 + 1e-3, Math.min(AF.z1 - 1e-3, z)));
+    const k = AFl.keelAt(Math.max(AFl.z0 + 1e-3, Math.min(AFl.z1 - 1e-3, z)));
     const yA = k + st.R * (2 * st.sink - 1), prof = GG.TYRE[Math.round(+st.P.whProfile || 0)] || GG.TYRE[0];
     // (THE HANGING NACELLE: the fork rises to the mast's foot, which stands on it - the wing layer's CAGE_HANG)
     const HGf = +P.hangOn && P.wingOn && st.id === 1 && !(st.x > 0.01) ? window.CAGE_HANG : null;
@@ -4021,7 +4030,7 @@ PAGE.post = ctx => {
     if (!PY || !r.root || !r.axle) return;
     const zA = Math.min(r.root[2], r.axle[2]) - 0.05, zB = Math.max(r.root[2], r.axle[2]) + 0.14;
     const c = Math.max(0.25, zB - zA), zc = 0.5 * (zA + zB);
-    const sole = r.axle[1] - st.R, keel = AF.keelAt(Math.max(AF.z0 + 1e-3, Math.min(AF.z1 - 1e-3, zc)));
+    const sole = r.axle[1] - st.R, keel = AFl.keelAt(Math.max(AFl.z0 + 1e-3, Math.min(AFl.z1 - 1e-3, zc)));
     if (!(keel > sole + 0.04)) return;
     const H = keel - sole, t = Math.max(0.04, 1.4 * (+st.P.twSpringW || 0.052)), fB = Math.min(0.08, 0.33 * H);
     const C = PY.pylonCaster({ scene, mesh }, FS, [-0.6, 0.6, zA - 0.5, zB + 0.5]);
@@ -4082,6 +4091,7 @@ PAGE.post = ctx => {
       else if (rm) st.mount = rm;
       else if (om) st.mount = om;
       else delete st.mount;
+      st.mountKind = bm ? 'boom' : m ? 'wing' : rm ? 'rod' : om ? 'frame' : 'skin';   // (NOSE-ON-THE-FRAME: what the leg stands on)
       if (st.leg === 3) {
         // G474 (item 130): the rod's rise at this station over its root,
         // whatever the mount (the tailwheel usually sits past the saddle's
@@ -4107,8 +4117,8 @@ PAGE.post = ctx => {
         // castor publishes below. Without that layer (a bench without it)
         // the castor keeps its own picture.
         st.steerByHinge = !!window.HINGE_GEN;
-        r = (st.mount && st.mount.tip && GG.legTipWheel) ? GG.legTipWheel(proxy, AFx, st.P, st)   // G3800: the V's tips
-          : GG.legTailwheel(proxy, AFx, st.P, st);
+        r = (st.mount && st.mount.tip && GG.legTipWheel) ? GG.legTipWheel(proxy, AFxl, st.P, st)   // G3800: the V's tips
+          : GG.legTailwheel(proxy, AFxl, st.P, st);
         if (r && r.skid && st.fair && !st.mount) skidProtrusion(r, st);   // MONOWHEEL: the faired skid
         if (r.castor && yaws)
           castorUnitOut = { bags: cb, top: r.castor.top, ax: r.castor.ax,
@@ -4122,7 +4132,7 @@ PAGE.post = ctx => {
         if (RETR) { const catS = !st.single && FOLD_KEYS[Math.round(+P.gearFold || 0)] === 'catalina' && !angLeg(P);
                     // (P2: the folding knee - its geometry solved here, the leg drawn to it: its head the knee)
                     const lS = !st.single && lFold(P), kneeS = !st.single && (kneeFold(P) || lS);
-                    const KG = lS ? (LFOLD[sgn > 0 ? 'L' : 'R'] = lGeom(AF, st, sgn)) : kneeS ? (KNEE[sgn > 0 ? 'L' : 'R'] = kneeGeom(AF, st, sgn, kneeDoor(P))) : null;
+                    const KG = lS ? (LFOLD[sgn > 0 ? 'L' : 'R'] = lGeom(AFl, st, sgn)) : kneeS ? (KNEE[sgn > 0 ? 'L' : 'R'] = kneeGeom(AFl, st, sgn, kneeDoor(P))) : null;
                     if (KG && KG.ag) AGEO[sgn > 0 ? 'L' : 'R'] = KG;      // (ANGLED-LEG: the rows' geometry, CAGE_GEAR.angled)
                     st.ret = { in: retIn(st, m), pin: retPin(st), fix: bags, free: catS || kneeS, flip: catS, kneeB: KG ? KG.b : null, fits: catS || kneeS ? null : retFits,
                                ...(KG && KG.ag ? { knee: KG.knee0.slice() } : {}) };   // (ANGLED-LEG: the oleo from the bend, whatever its angle)
@@ -4134,7 +4144,7 @@ PAGE.post = ctx => {
                     retMounts.push({ key: st.single ? 'T' : (sgn > 0 ? 'L' : 'R'), wing: !!m, depth: 2 * st.ret.in, z: st.z }); }
         // ANGLED-LEG (WS-482): A FIXED ANGLED LEG - its inner section is structure (the static bags: the airframe's, it does
         // not move), the oleo telescopes in the outer section from the bend (a knuckle pin there)
-        if (!RETR && st.ag && !st.single) { const KA = agGeom(AF, st, sgn, false), KT = window.GEAR_KIT, pn = [0, 0, 1];
+        if (!RETR && st.ag && !st.single) { const KA = agGeom(AFl, st, sgn, false), KT = window.GEAR_KIT, pn = [0, 0, 1];
           const e = [KA.knee0[0] - KA.P[0], KA.knee0[1] - KA.P[1], 0], L = Math.hypot(e[0], e[1]) || 1, dA = [e[0] / L, e[1] / L, 0];
           st.ret = { in: 0, pin: pn, fix: bags, free: true, flip: false, kneeB: null, knee: KA.knee0.slice(), fits: null };
           KT.boxIn(bags.alloy, [(KA.P[0] + KA.knee0[0]) / 2, (KA.P[1] + KA.knee0[1]) / 2, KA.P[2]], [L / 2 + 0.02, 0.022, 0.030], dA, [-dA[1], dA[0], 0], pn);
@@ -4142,12 +4152,12 @@ PAGE.post = ctx => {
           for (const s2 of [-1, 1]) KT.lug(bags.alloy, KT.off(KA.P, pn, s2 * 0.045), pn, [sgn, 0, 0], 0.022, 0.008, 0.040);
           AGEO[sgn > 0 ? 'L' : 'R'] = KA; }
         if (st.sink > 0 && (!RETR || MONO_UL(P))) r = sunkFork(lb, st, sgn);   // MONOWHEEL: the sunk wheel's fork (the ultralight monowheel retracts on it: its pivot up in the belly)
-        else if (st.leg === 0) r = GG.legBeam(lb, AFx, st.P, st, sgn);
-        else if (st.leg === 1) r = GG.legLink(lb, AFx, st.P, st, sgn);
+        else if (st.leg === 0) r = GG.legBeam(lb, AFxl, st.P, st, sgn);
+        else if (st.leg === 1) r = GG.legLink(lb, AFxl, st.P, st, sgn);
         // WILGA-GEAR: the trailing-link leg - its arm and the strut's two halves in their own bags (each posed apart)
         else if (st.leg === 4 && !st.single && GG.legLever) { lb.lever = { arm: allBags(), cyl: allBags(), rod: allBags() };
-          st.leverSkin = st.legFair && Math.round(+st.P.lvJoint || 0) >= 1 ? leverSkinOf(ctx, FS, st, sgn) : null; r = GG.legLever(lb, AFx, st.P, st, sgn); delete st.leverSkin; }
-        else r = GG.legOleo(lb, AFx, st.P, st, sgn);
+          st.leverSkin = st.legFair && Math.round(+st.P.lvJoint || 0) >= 1 ? leverSkinOf(ctx, FS, st, sgn) : null; r = GG.legLever(lb, AFxl, st.P, st, sgn); delete st.leverSkin; }
+        else r = GG.legOleo(lb, AFxl, st.P, st, sgn);
         rOleo = r; retLow = st.ret ? st.ret.low || null : null; retSc = st.ret ? st.ret.scissor || null : null;
         if (retLow && wu.proxy) wu.proxy.brakefix = retLow.brakefix;      // (the caliper rides the piston with its wheel)
         if (lb.lever && wu.proxy) wu.proxy.brakefix = lb.lever.arm.brakefix;   // (WILGA-GEAR: and the trailing arm's)
@@ -4201,9 +4211,9 @@ PAGE.post = ctx => {
         // on the fuselage's lower flank ahead of the leg (the firewall's corner on a Cub), the aft check cable from the
         // heel's lug to a fitting behind the leg; each its own part (the flown aeroplane stretches it with the ski)
         const links = [];
-        if (!third && rec.fittings.toe && rec.fittings.heel && AFx && typeof AFx.surf === 'function') {
-          const fit = (z, deg) => { const zz = Math.max(AFx.z0 + 0.1, Math.min(AFx.z1 - 0.1, z));
-            const a = AFx.surf(zz, deg * Math.PI / 180), b = AFx.surf(zz, -deg * Math.PI / 180);
+        if (!third && rec.fittings.toe && rec.fittings.heel && AFxl && typeof AFxl.surf === 'function') {
+          const fit = (z, deg) => { const zz = Math.max(AFxl.z0 + 0.1, Math.min(AFxl.z1 - 0.1, z));
+            const a = AFxl.surf(zz, deg * Math.PI / 180), b = AFxl.surf(zz, -deg * Math.PI / 180);
             return (Math.sign(a[0]) === Math.sign(r.axle[0]) ? a : b).slice(); };
           for (const [nm, tip, z, deg, coil] of [['F', rec.fittings.toe, r.axle[2] + 0.42 * d.L, 62, true], ['R', rec.fittings.heel, r.axle[2] - 0.40 * d.L, 70, false]]) {
             const pin = fit(z, deg), lb2 = { steel: GG.Bag(), chrome: GG.Bag(), alloy: GG.Bag() };
@@ -4242,7 +4252,7 @@ PAGE.post = ctx => {
     stX.mount = tipMount(stX, sgn);
     if (!stX.mount) continue;
     const Pv = VT.wide > 0 ? Object.assign({}, P, { whWide: VT.wide }) : P;
-    const rX = GG.legTipWheel(bags, AFx, Pv, stX);
+    const rX = GG.legTipWheel(bags, AFxl, Pv, stX);
     if (rX && rX.axle) vtExtra.push({ p: rX.axle.slice(), R: VT.R, sgn });
   }
   // the SPAT is the builder's to paint (phase C): its own livery section,
@@ -4465,7 +4475,7 @@ PAGE.post = ctx => {
   // PREVIEW poses the units here at `gearPos` (the editor's slider, quickshot --gear) - the capture takes them down
   // (_cage_join.js VIEW_STATE 'gear position')
   let swing = null, fit = null, mech = null, doors = [];
-  const SPx = structProbe(AF, window.CAGE_WING, P);          // GR: the structure's probe (the trim, the mechanism)
+  const SPx = structProbe(AFl, window.CAGE_WING, P);          // GR: the structure's probe (the trim, the mechanism)
   if (GEAR_RETRACTABLE(P)) {
     swing = {};
     for (const u of legUnits) {
@@ -4478,7 +4488,7 @@ PAGE.post = ctx => {
     const KT = window.GEAR_KIT, CM = (typeof GEAR_MECH !== 'undefined') ? GEAR_MECH : window.GEAR_MECH;
     if (KT && CM) try { mech = mechBuild(P, swing, group, KT, CM, SPx); } catch (e) { mech = null; console.warn('gear mechanism:', e); }
     // G2: the fit (the gear layer runs after the wing: CAGE_WING is this build's)
-    try { fit = foldFit(P, swing, AF, window.CAGE_WING, mech && CM ? { R: mech.R, CM } : null); } catch (e) { fit = null; console.warn('gear fit:', e); }
+    try { fit = foldFit(P, swing, AFl, window.CAGE_WING, mech && CM ? { R: mech.R, CM } : null); } catch (e) { fit = null; console.warn('gear fit:', e); }
     // GR: the fixed pivots' fittings, on the wells' ceilings (the trunnions' records, the brace's and actuator's)
     // (P2: in a nacelle the plate keeps inside its skin - the nacelle's outer skin points, the layer's frame; a narrow
     // nacelle's top is narrower than a trunnion's plate)
@@ -4581,7 +4591,7 @@ PAGE.post = ctx => {
       group.add(wg);
     }
     // G6: THE DOORS - the skin the wells took, given back: the leg doors on the units, the well doors on their hinges
-    if (mech && fit) try { doors = doorBuild(P, fit, mech, swing, ctx, group, FS, AF, KT, CM); } catch (e) { doors = []; console.warn('gear doors:', e); }
+    if (mech && fit) try { doors = doorBuild(P, fit, mech, swing, ctx, group, FS, AFl, KT, CM); } catch (e) { doors = []; console.warn('gear doors:', e); }
     // GM3: EVERY PART POSED BY THE ONE KINEMATICS (src/core/62c_gear_mech.js gearMechPose) - the legs, the wheels, the
     // castor rigid with their unit, the brace's links and the actuator's body and rod aimed - as the flight poses them
     const g = Math.max(0, Math.min(1, P.gearPos == null ? 1 : +P.gearPos));
@@ -4623,16 +4633,16 @@ PAGE.post = ctx => {
   // upper half sampled, each point against the body's section at its station - clearBody's radial test): if not, the drop
   // and the full-stroke angle go red (CAGE_ROW_BAD) - a side view's overlap is not a hit, the wheel is outboard of the body
   let leverBad = null;
-  if (leverOut.length && GLv && AF && typeof AF.surf === 'function' && typeof AF.cyAt === 'function') for (const u of leverOut) {
+  if (leverOut.length && GLv && AFl && typeof AFl.surf === 'function' && typeof AFl.cyAt === 'function') for (const u of leverOut) {
     const L = GLv.gearLeverInit({ piv: u.piv, ax: u.ax, w: u.w, axle: u.axle, horn: u.horn, top: u.top });
     const q = GLv.gearLeverAt(L, (u.rows.ang - u.rows.comp) * Math.PI / 180), st = contacts.find(c => Math.sign(c.p[0]) === Math.sign(u.axle[0]));
     const R = st ? st.R : 0.2, sg = Math.sign(u.axle[0]) || 1;
     let hit = false;
     for (let k = 0; k <= 12 && !hit; k++) {
       const a = Math.PI * k / 12, p = [q.axle[0] - sg * 0.45 * R, q.axle[1] + R * Math.sin(a), q.axle[2] + R * Math.cos(a)];
-      const cy = AF.cyAt(p[2]), dx = p[0], dy = p[1] - cy, rp = Math.hypot(dx, dy);
+      const cy = AFl.cyAt(p[2]), dx = p[0], dy = p[1] - cy, rp = Math.hypot(dx, dy);
       if (rp < 1e-6) { hit = true; break; }
-      const sf = AF.surf(p[2], Math.atan2(dx, -dy));
+      const sf = AFl.surf(p[2], Math.atan2(dx, -dy));
       if (sf && isFinite(sf[0]) && rp < Math.hypot(sf[0], sf[1] - cy) + 0.02) hit = true;
     }
     if (hit) { const why = 'at full stroke the tyre meets the body (a longer leg, or less swing)';
