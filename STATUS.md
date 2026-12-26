@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T22:38:52Z (UTC)
+- updated: 2026-12-26T22:38:55Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-rrf-5 (* A0 REDS (26 Dec ~21:3xZ, TOP PRIORITY: the frozen tree's full count); ref 3774b173d)
-- last progress: 2026-12-26T22:38:52Z reds-rrf-5: batch 9 done
+- last progress: 2026-12-26T22:38:55Z reds-rrf-5: batch 10 starts
 
 ## Queue (in order)
 RUNNING: reds-rrf-5 (* A0 REDS, TOP PRIORITY: the FROZEN reds tree 3774b173d, list 5; 12 lines; 6 skipped) -> reds-plk-5 (* A0 REDS, for Brutus-4: claude/plant-look-1 7d8ae4b91, list 5; 5 skipped) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
