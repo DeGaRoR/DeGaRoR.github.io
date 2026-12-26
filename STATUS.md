@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T18:48:55Z (UTC)
+- updated: 2026-12-26T18:49:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-rr-5 (* A0 REDS (26 Dec ~18:5xZ, TOP PRIORITY: the full count of the reds release); ref 186e652de)
-- last progress: 2026-12-26T18:48:55Z reds-rr-5: started
+- running: reds-rr-5 (* A0 REDS, TOP PRIORITY; alone)
+- last progress: 2026-12-26T18:49:01Z deform-standb3-b STOPPED (answered); reds-rr-5 running; card2 after it
 
 ## Queue (in order)
-RUNNING: deform-standb3-b (* A0 REDS, URGENT: a live regression; a5aa78e85, run_b.sh 6 points) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
+RUNNING: reds-rr-5 (* A0 REDS, TOP PRIORITY: the reds release's full count, list 5; 186e652de; 4 skipped) -> card2-1 -> card2-3 -> card2-2 -> card2-4 (* A0 REDS, WS-464, now 13c6d017d (the new tip of claude/card-contract-2); A0's corrected order; by 26 Dec 15:00Z; card2-4 skips CARDS browser, ACCEPT and BENCHTIME timing) -> regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand)
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -111,6 +111,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-fullt4-7 (* A0 REDS, physics-trial-4 62f3d143a): REDS FULL T4 7 DONE: 62f3d143a: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 15 of 70; red: NODUMMY,DMGSCAR. 8 gates SKIPPED-VOID (4b) on A0's list (CESSNAVREF, LINEUP, RADIALDIV, TRAILER, ROUTE, DESIGNC -> claude/ci-results-reds-fullt4-7 @d60ef4e
 - probematch-fc: DONE probematch-fc on d2a89b5dc: PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: PROGRAMS -> claude/ci-results-probematch-fc
 - probematch-fc (* Livery, d2a89b5dc): DONE 18:34Z 26 Dec, PASS 4 / FAIL 1 (PROGRAMS row 3, as expected) / NV 0; INSTANT PASS, no LENS line printed (equal counts) -> claude/ci-results-probematch-fc @d7be9ee
+- deform-standb3-b (* A0 REDS, URGENT): STOPPED ~18:5xZ 26 Dec on A0 REDS' word ('answered: old live yields identically'), 4 of 6 points started. Note: settle.js crashes (C.genSizeKey is not a function, settle.js:25) exactly when it records a first yield, so each ERR card yielded standing -> claude/ci-results-deform-standb3-b @5b4ff47de
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -188,3 +189,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 2026-12-26T18:06:34Z: SAVING MODE over (26 Dec 19:00 local); no newer order. The container had restarted just before (up 0 min); /workspace/worker6 intact. reds-fullt4-7's DONE line was on the remote (d60ef4e45). The lane resumed: probematch-fc first.
 - 2026-12-26T18:15:09Z, * A0 REDS 'SAVING MODE OVER; fullt4-7, then card2-1..4': fullt4-7 was already DONE at 22:20Z 25 Dec (REDS FULL T4 7 DONE, PASS 53 / FAIL 2 NODUMMY, DMGSCAR / NV 0, on claude/ci-results-reds-fullt4-7 @d60ef4e45). probematch-fc (queued earlier on A0's order for * Livery) had started at 18:08Z and ends first (~30 min); card2-1, -3, -2, -4 on 13c6d017d follow at once.
 - 2026-12-26T18:23:02Z, * A0 REDS URGENT deform-standb3-b ('pause fullt4-7 after its current line'): fullt4-7 was done at 22:20Z 25 Dec, so nothing is paused; probematch-fc's one line (holding ~10 GB, ~15 min from its end) ends first, then deform-standb3-b, then card2. Run in a worktree (checkout -f a5aa78e85, HEAD checked), not the main checkout; run_b.sh fetched from claude/reds-full-jobs 1fe8d22f2.
+- 2026-12-26T18:49:01Z: * A0 REDS 'pause fullt4-7, then reds-rr-5': fullt4-7 was DONE at 22:20Z 25 Dec, nothing to pause. reds-rr-5 runs now; TUTORFLY SKIPPED-BROWSER; HYDRODYN, CLIMATE, TESTFIELD SKIPPED-TIMING (rr/README.txt itself puts timing gates in Assist's box set; these three are in list 5, likely misfiled).
