@@ -1,0 +1,1 @@
+QUEUED reds-rr-1 (* A0 REDS, TOP PRIORITY) on WORKER-4 since 18:45Z: next. WORKER-4 is finishing planes-ws657-g2 (* Planes; its 3 gates then 2 probe runs, short); this list starts the moment that job's runs end, ahead of Planes' other two jobs (held). Ref 186e652de6 (claude/a0-reds-1) checked; list rr/reds-rr-1.txt @ 65cf74371a copied here as list.txt; README read.
