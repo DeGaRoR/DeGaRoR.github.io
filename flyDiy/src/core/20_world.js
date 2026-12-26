@@ -453,7 +453,10 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     }
     const H = PM && PM.hMaxRect ? PM.hMaxRect(ax, az, bx, bz, B) : B;
     // (SNOW-MUD LADDER: a weather strip's worn relief may stand up to |wear - 1| x its bound over the raster's: 0.35 covers every rung)
-    return PM && PM.wearBoundRect ? H + PM.wearBoundRect(ax, az, bx, bz, 0.35) : H;
+    // (GROUND-CEIL, Astra's review 26 Dec: the rung's scale runs 0.3-2.5 - the margin the live scales' own, never under the ladder's 0.35)
+    if (!(PM && PM.wearBoundRect)) return H;
+    let dev = 0.35; for (const c of [20, 21, 22]) { const d = Math.abs(wearScale(c) - 1); if (d > dev) dev = d; }
+    return H + PM.wearBoundRect(ax, az, bx, bz, dev);
   }
   // the terrainH it bounds: a world re-wrapped with another ground (HOTHIGH's tilt, pilot_trace --slope)
   // keeps this function but not its ground, and the solver reads it only where the two still agree

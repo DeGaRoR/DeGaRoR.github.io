@@ -17,6 +17,9 @@
 //   6  THE FLIGHT TO THE BIT: a C172 standing and taxiing at w15 with the raster on, 700 frames, the tight ceiling against
 //      the old: every node's position after every frame the same bits; and fewer ground reads (out.gndSampled)
 //   7  THE SOURCE: hMaxRect returns the lower of the two only under the raster; FLYDIY_GROUNDCEIL=0 is the off switch
+//   8  AGAINST THE EXACT GROUND (Astra's review): lift-off, the flare and touchdown, a ski hop, a high-wear strip - every frame
+//      the bits of the flight with no skip at all (FLYDIY_EXACT_GROUND=1); the 1 cm low bound leaves it
+//   9  THE WEAR'S MARGIN: the weather's scale at 2.5 and 0.3, the ceiling still over the ground
 'use strict';
 const path = require('path'), fs = require('fs');
 const C = require(path.join(__dirname, 'flight_core.js'));
@@ -35,7 +38,7 @@ let s = 20261226; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
 const boxes = [];
 for (const a of WR.aerodromes) {
   if (a.kind === 'water') continue;
-  const L = (a.len || 300) / 2 + 60, hd = (a.hdg || 0) * Math.PI / 180, ux = Math.sin(hd), uz = Math.cos(hd);
+  const L = (a.len || 300) / 2 + 60, ux = Math.cos(a.hdg || 0), uz = Math.sin(a.hdg || 0);   // (the strip's axis: (cos hdg, sin hdg), hdg in radians)
   for (let k = 0; k < 36; k++) {
     const t = (rnd() * 2 - 1) * L, c = (rnd() * 2 - 1) * ((a.wid || 20) / 2 + 25), w = 4 + rnd() * (k % 4 === 0 ? 36 : 14), d = 4 + rnd() * 12;
     const x = a.x + ux * t - uz * c, z = a.z + uz * t + ux * c;
@@ -71,7 +74,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   const a = WR.aerodromes.find(q => q.id === 'w15');
   if (!a) verdict(false, 'w15 is in Jolene');
   else {
-    const hd = a.hdg * Math.PI / 180, ux = Math.sin(hd), uz = Math.cos(hd), gN = [], gO = [];
+    const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg), gN = [], gO = [];
     for (let k = 0; k <= 60; k++) {
       const t = (k / 60 - 0.5) * a.len * 0.9, x = a.x + ux * t, z = a.z + uz * t, g = WR.terrainH(x, z), b = [x - 7, z - 6, x + 7, z + 6];
       gN.push(WR.groundMaxRect(...b) - g); gO.push(OFF(() => WR.groundMaxRect(...b)) - g);
@@ -118,11 +121,84 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   verdict(diff === 0 && A.trace.length === 70, `a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames${A.P ? ' and every node at the end' : ''} the same bits with the tight ceiling as with the old (${diff} differ; cg ${A.cg.map(v => v.toFixed(4)).join(', ')})`);
   verdict(A.reads < B.reads, `and it reads the ground less: ${A.reads} node reads against ${B.reads} (${(100 * A.reads / Math.max(1, B.reads)).toFixed(0)} %), ${A.ms} ms against ${B.ms} ms`);
 }
+// ---- 8 AGAINST THE EXACT GROUND (Astra's review, 26 Dec): every frame's cg and every node at the end the same bits as the
+//      flight that reads the ground for every node every substep (FLYDIY_EXACT_GROUND=1, no skip at all) - full power to 3 m
+//      over the ground, then the throttle closed to the touchdown (the last frames before lift-off, the first of the flare at
+//      20+ m/s: the ground pass's 3 cm touch sets the next frame's aero cadence); a Cub on skis hopping at tw_ski (its skis
+//      never skipped); a C172 the same on w18 with its wear at 2.5 (the weather's deepest rut, past the old 0.35 margin);
+//      and the deliberately LOW bound (the skip 1 cm under the ceiling) must leave the exact flight
+{
+  const { loadBuild } = require(path.join(__dirname, '_load_build.js'));
+  const specOf = f => JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', f)).spec));
+  const c172 = specOf('cessna172r_2026-11-08.json'), cub = specOf('cub_2026-09-20.json');
+  cub.gear = cub.gear || {}; cub.gear.ski = { kind: 'wheel', L: 1.5, W: 0.3, third: {} };
+  const EXACT = fn => { const was = process.env.FLYDIY_EXACT_GROUND; process.env.FLYDIY_EXACT_GROUND = '1'; try { return fn(); } finally { if (was === undefined) delete process.env.FLYDIY_EXACT_GROUND; else process.env.FLYDIY_EXACT_GROUND = was; } };
+  const hop = (spec, id, scales, mode, margin) => {
+    const run = () => {
+      const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
+      if (margin !== undefined) def.params.gcMargin = margin;
+      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+      if (scales) W.setWearScales(scales);
+      const a = W.aerodromes.find(q => q.id === id);
+      const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeStart(sim, a, null, W.terrainH, def.refs);
+      const cg = [], t = Date.now(); let reads = 0, h0 = null, up = -1, down = -1, vUp = 0, vDown = 0;
+      for (let k = 0; k < 3600; k++) {
+        const c = sim.cgPos(), hg = c[1] - W.terrainH(c[0], c[2]); if (h0 === null) h0 = hg;
+        if (up < 0 && hg > h0 + 3) { up = k; vUp = sim.out.V || 0; }
+        sim.ctl.thr = up < 0 ? 1 : 0;
+        if (up >= 0 && down < 0 && hg < h0 + 0.05) { down = k; vDown = sim.out.V || 0; }
+        sim.step(1 / 60); reads += sim.out.gndSampled || 0;
+        cg.push(...sim.cgPos());
+        if (down >= 0 && k > down + 300) break;
+      }
+      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, ms: Date.now() - t, up, down, vUp, vDown };
+    };
+    return mode === 'exact' ? EXACT(run) : run();
+  };
+  const same = (A, B) => { if (A.cg.length !== B.cg.length || A.P.length !== B.P.length) return false; for (let i = 0; i < A.cg.length; i++) if (!Object.is(A.cg[i], B.cg[i])) return false; for (let i = 0; i < A.P.length; i++) if (!Object.is(A.P[i], B.P[i])) return false; return true; };
+  const firstDiff = (A, B) => { const n = Math.min(A.cg.length, B.cg.length); for (let i = 0; i < n; i++) if (!Object.is(A.cg[i], B.cg[i])) return (i / 3 | 0); return n === A.cg.length && n === B.cg.length ? -1 : n / 3 | 0; };
+  const W25 = { 20: 2.5, 21: 2.5, 22: 2.5 };
+  const cases = [['a C172 at w15', c172, 'w15', null], ['a Cub on skis at tw_ski', cub, 'tw_ski', null], ['a C172 on w18, its wear at 2.5', c172, 'w18', W25]];
+  let lowRed = 0, zeroRed = 0; const timing = [];
+  for (const [name, spec, id, sc] of cases) {
+    const N = hop(spec, id, sc), X = hop(spec, id, sc, 'exact'), L = hop(spec, id, sc, 'new', -0.01), Z = hop(spec, id, sc, 'new', 0);
+    verdict(same(N, X) && N.up > 0 && N.down > N.up, `${name}: full power, lift-off (frame ${N.up}, ${N.vUp.toFixed(1)} m/s), the throttle closed, touchdown (frame ${N.down}, ${N.vDown.toFixed(1)} m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (${same(N, X) ? 'the same' : 'differ from frame ' + firstDiff(N, X)})`);
+    if (!same(L, X)) lowRed++; if (!same(Z, X)) zeroRed++;
+    console.log(`     (the 1 cm low bound: ${same(L, X) ? 'the same' : 'leaves it at frame ' + firstDiff(L, X)}; the skip at the ceiling itself, no 3 cm: ${same(Z, X) ? 'the same' : 'leaves it at frame ' + firstDiff(Z, X)})`);
+    timing.push(`${name} ${N.reads}/${X.reads} reads, ${N.ms}/${X.ms} ms`);
+  }
+  verdict(lowRed > 0, `the deliberately low bound (the skip 1 cm under the ceiling) leaves the exact flight in ${lowRed} of ${cases.length} (the check sees it)`);
+  console.log(`     (the skip at the ceiling with no 3 cm margin, the first version: leaves it in ${zeroRed} of ${cases.length})`);
+  console.log('     (ground reads and ms, the ceiling / the exact ground: ' + timing.join('; ') + ')');
+}
+// ---- 9 THE WEAR'S MARGIN (Astra's review): with the weather's scale at 2.5 and at 0.3 the ceiling still bounds the ground
+//      over w18 and w7 (their wear codes 22 and 20)
+{
+  let bad = 0, n = 0, worst = 0;
+  for (const sc of [2.5, 0.3]) {
+    WR.setWearScales({ 20: sc, 21: sc, 22: sc });
+    for (const id of ['w18', 'w7']) {
+      const a = WR.aerodromes.find(q => q.id === id); if (!a) { bad++; continue; }
+      const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
+      for (let k = 0; k < 24; k++) {
+        const t = (rnd() * 2 - 1) * a.len / 2, c = (rnd() * 2 - 1) * a.wid / 2, x = a.x + ux * t - uz * c, z = a.z + uz * t + ux * c, w = 6 + rnd() * 10;
+        const H = WR.groundMaxRect(x - w / 2, z - w / 2, x + w / 2, z + w / 2);
+        for (let q = 0; q < 400; q++) { const h = WR.terrainH(x + (rnd() - 0.5) * w, z + (rnd() - 0.5) * w); n++; if (h > H) { bad++; worst = Math.max(worst, h - H); } }
+      }
+    }
+  }
+  WR.setWearScales(null);
+  verdict(bad === 0 && n > 30000, `the wear at 2.5 and at 0.3 (w18, w7): ${n} points, ${bad} above the ceiling${bad ? ' (by ' + worst.toFixed(3) + ' m)' : ''}`);
+}
 // ---- 7 the source
 {
   const S = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '27_premises.js'), 'utf8');
   verdict(/if \(!grOn \|\| groundCeilOff\(\)\) return old;\s*const t = grLatticeMax\(ax, az, bx, bz, B\);\s*return t < old \? t : old;/.test(S), 'hMaxRect: the lattice\'s ceiling only under the raster, the lower of the two, the off switch first');
   verdict(/process\.env\.FLYDIY_GROUNDCEIL === '0'/.test(S) && /globalThis\.FLYDIY_GROUNDCEIL === 0/.test(S), 'FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off');
+  const V = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '30_solver.js'), 'utf8');
+  verdict(/hbH = H \+ GC_MARGIN \+ 1e-6/.test(V) && /P_\.gcMargin : 0\.03;/.test(V) && /hbLive && \(SKI === null \|\| SKI\.of\[i\] < 0\) && \(!envLive \|\| ENVK\[i\] < 0 \|\| ENVL\[ENVK\[i\]\] === 0\) && p\[i3\+1\] - rC\[i\] > hbH/.test(V), 'the solver: the skip 3 cm over the ceiling, never a ski node nor a tyre on the rough strip\'s cams');
+  const Wd = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '20_world.js'), 'utf8');
+  verdict(/let dev = 0\.35; for \(const c of \[20, 21, 22\]\) \{ const d = Math\.abs\(wearScale\(c\) - 1\); if \(d > dev\) dev = d; \}/.test(Wd), 'the world: the wear margin is the live scales\' own, never under 0.35');
   const M = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '26b_strip_micro.js'), 'utf8');
   verdict(/stoneMax: K\.rocks > 0 \? STONE_H \* 0\.27 : 0/.test(M) && /big \? 0\.07 \+ 0\.2 \* e \* e/.test(M), 'the strip field\'s stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)');
 }
