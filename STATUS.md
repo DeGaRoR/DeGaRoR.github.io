@@ -1,13 +1,13 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-rr-3
-- updated: 2026-12-26T20:48:34Z (UTC)
+- state: busy: reds-rrf-3 (CLOUDSOFT SKIPPED-BROWSER)
+- updated: 2026-12-26T21:26:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rr-3 (from * A0 REDS, top priority)
-- last progress: 20:48Z rr-3 line 8 of 13; livery-ws615-6 queued
-- queue: 0. reds-rr-3 (from * A0 REDS, TOP PRIORITY: the full count of the reds release): rr/reds-rr-3.txt @ reds-full-jobs 65cf74371a on 186e652de, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 18:47Z (paused 19:20-20:18Z for deform-grace2)
-1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-rr-3 (QUEUED line pushed; Planes: wallguard-p2 first)
+- running job: reds-rrf-3 (from * A0 REDS, top priority)
+- last progress: 21:26Z rr-3 preview STOPPED (dropped); rrf-3 started
+- queue: 0. reds-rrf-3 (from * A0 REDS, TOP PRIORITY: the full count of the FROZEN reds release tree): rrf/reds-rrf-3.txt @ reds-full-jobs aa731691d5 on 3774b173d, 14 lines (CLOUDSOFT SKIPPED-BROWSER) - RUNNING since 21:26Z
+1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-rrf-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
 2c. livery-ws615-6 (from * Livery): jobs/livery_ws615_6.sh on claude/livery-jobs b32182c3f (GATE PARTBAKE, COMMITHYGIENE, BUILT on claude/ws615-wip 0b8065199, caches off); out claude/ci-results-livery-ws615-6 - QUEUED line pushed; after ws546-1
@@ -117,6 +117,7 @@
 - cherokee-cowl-2: see above. deform-standb3 whole: STOPPED at point 2 (REDS split it); part C: STOPPED after 3 of 5 points (REDS dropped it: answer in) - steps on claude/ci-results-deform-standb3-c @ e58d21c16
 - reds-standyield (from * A0 REDS; claude/scratch-reds-standyield b9417e61d, SY_PLANES=12,47,13,113,129,128): old live 00457e2f31 GATE STANDYIELD FAIL (5) - dc3 [cert] 1066 yields, carbon_cub_ss [cert] 50, stol_cub_showcase [cert] 203, cessna_stol [raw]+[cert] 361; Brutus-3 e1957d192a FAIL (8) - the same five + beaver [cert] 698, twin_otter [raw]+[cert] 12015; 0 breaks everywhere - DONE. out: claude/ci-results-reds-standyield @ cc05aa1cf
 - deform-grace2 (from * A0 REDS for A0's 23:00 line; claude/scratch-deform-grace2 652c36d71, HEADs checked): cure (SPAWN-GRACE -2) and live e1957d192a give the SAME verdicts and the same FAIL rows - TAKEOFF FAIL (turn-around cub East Point), TOW FAIL (1 of 3 shards), DMGCLUSTERS FAIL (the FIN pulled sideways x2, SEVERE for the twin), DESIGNCHECK FAIL (200 N sideways 4.2 vs 1.8); HUB, TRAILER, WINCH, DMGINST, TOWNKIT, LINKFLEX, GENPAIRS PASS; DMGDETERMINISM SKIPPED-BROWSER - DONE. out: claude/ci-results-deform-grace2 @ 15c0d6d65
+- reds-rr-3 (from * A0 REDS; 186e652de, list rr/reds-rr-3.txt): STOPPED after line 7 of 13 (A0 REDS dropped the preview: the tree is FROZEN, the count moved to reds-rrf-3) - lines 1-7: build ok, 5 DERIVED planes PASS, 27 gates PASS (WETFX-PAGE, GEARFALL..COOKRETRY, STRIPWORKER, FLOATLETTERS..CHARS), 0 FAIL, 0 NV; line 8 cut, no verdict; SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER. out: claude/ci-results-reds-rr-3 @ 9284e0534
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
