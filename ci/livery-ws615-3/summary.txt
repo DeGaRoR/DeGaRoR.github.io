@@ -1,1 +1,155 @@
-RUNNING livery-ws615-3: started 2026-12-26T19:38:44Z on WORKER-7 (own container, no helper); jobs 32e2ed90fec1901c18a1dc49fb5da2c97e6c851c
+WORKER-7: ws615 cfe24c6ca: 12 PASS / 1 FAIL / 0 NO VERDICT of 13 (every listed gate has its own GATE line)
+  SKINMAT FAIL: NEW (base 8c0eaed12 SKINMAT PASS); its row:
+    FAIL top-dir: the panel offers across / along only from the top, and the fit measures an along layer's length nose to tail
+  EDBUGS PASS (its own 'GATE EDBUGS: PASS'); the script's non-PASS filter took the info line 'GATE EDBUGS: 40 rows, 0 red' for a red, so EDBUGS also ran on base (PASS there too) - not a red
+  partprobe exit 0: cub-type (Cub + s1Fair 1): 2 meshes, errors 0; pa28-type (player Cherokee): 3 meshes, errors 0 | kitErr: none
+  built here for testing only (caches off as the script sets), never committed; on WORKER-7 19:38Z-19:52Z, alone in a hold between reds-rr-6 L03 and L04; 0 OOM kills
+
+ws615: HEAD cfe24c6ca2471153d64ea06e7fb65c84535b00ac (want cfe24c6ca2471153d64ea06e7fb65c84535b00ac)
+ws615 gates exit 1 (HEAD after cfe24c6ca2)
+partprobe exit 0
+non-PASS on ws615: EDBUGS,SKINMAT
+base: HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462 (want 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462)
+base gates exit 0 (HEAD after 8c0eaed12d)
+-- ws615:
+  FAIL top-dir: the panel offers across / along only from the top, and the fit measures an along layer's length nose to tail
+GATE SKINMAT: FAIL
+GATE LIVERYREACH: PASS
+GATE LIVERY: PASS
+GATE LIVERYFRAME: PASS
+GATE STICKERFIT: PASS
+GATE LIVERYSET: PASS
+GATE LIVERYTEXT: PASS
+GATE LIVERYSTICKERS: PASS
+GATE LIVERYSTROKE: PASS
+GATE LIVERY10: PASS
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+GATE COMMITHYGIENE: PASS
+GATE BUILT: PASS
+-- base 8c0eaed12 (non-PASS only):
+GATE SKINMAT: PASS
+GATE EDBUGS: 40 rows, 0 red
+GATE EDBUGS: PASS
+-- partprobe:
+{
+ "cards": [
+  {
+   "label": "cub-type (Cub + s1Fair 1)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      -0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    }
+   ],
+   "others": 0,
+   "baked": 2
+  },
+  {
+   "label": "pa28-type (player Cherokee)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      -1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edCastorT/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0,
+livery-ws615-3 DONE

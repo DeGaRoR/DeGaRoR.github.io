@@ -1,0 +1,156 @@
+{
+ "cards": [
+  {
+   "label": "cub-type (Cub + s1Fair 1)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      -0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    }
+   ],
+   "others": 0,
+   "baked": 2
+  },
+  {
+   "label": "pa28-type (player Cherokee)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      -1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edCastorT/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0,
+      -3.168,
+      -1.205
+     ],
+     "craftSize": [
+      0.297,
+      0.906,
+      0.37
+     ],
+     "halfLen": 0.453,
+     "along": [
+      -0.453,
+      0.453
+     ],
+     "up": [
+      -0.185,
+      0.185
+     ],
+     "wBad": 0
+    }
+   ],
+   "others": 0,
+   "baked": 3
+  }
+ ],
+ "kit": {
+  "mode": "part",
+  "on": {
+   "body": 1
+  }
+ },
+ "pack": {
+  "w": 113,
+  "mode": 3,
+  "classBits": 1
+ }
+}

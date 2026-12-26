@@ -1,0 +1,2 @@
+start 2026-12-26T19:38:44Z jobs HEAD 32e2ed90fec1901c18a1dc49fb5da2c97e6c851c (want 32e2ed90fec1901c18a1dc49fb5da2c97e6c851c) nproc 4 uptime up 1 hour, 28 minutes
+script rc=0 end 2026-12-26T19:52:31Z kills 0
