@@ -8,3 +8,8 @@ e1957d192a46e09ff299bcc73bb32e49b884e126
 HEAD 186e652de6dbe748e4f416f056008338247e62f0, checked
 
 ##### S2-head exit 0 (2026-12-26T18:49:11Z)
+
+##### G1 (2026-12-26T18:49:18Z): cd /workspace/wt-reds-rr-5 && cd flyDiy && node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+tools/flight_core.js (5415.4 KB), index.html (22084.0 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build beae9f8a82d0 (512 named inputs), 2554 ms
+
+##### G1 exit 0 (2026-12-26T18:49:21Z)

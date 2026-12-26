@@ -6,3 +6,4 @@ NOTE: List: rr/reds-rr-5.txt at claude/reds-full-jobs 65cf74371a (rr/README.txt 
 S1-fetch: 2026-12-26T18:48:57Z -> 2026-12-26T18:49:11Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 186e652de6dbe748e4f416f056008338247e62f0 && (git worktree remove --force /workspace/wt-reds-rr-5 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-rr-5 186e652de6dbe748e4f416f056008338247e62f0)
 S2-head: 2026-12-26T18:49:11Z -> 2026-12-26T18:49:11Z exit 0: test "$(git rev-parse HEAD)" = "186e652de6dbe748e4f416f056008338247e62f0" && echo "HEAD 186e652de6dbe748e4f416f056008338247e62f0, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 186e652de6dbe748e4f416f056008338247e62f0, checked
+G1: 2026-12-26T18:49:18Z -> 2026-12-26T18:49:21Z exit 0: cd flyDiy && node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
