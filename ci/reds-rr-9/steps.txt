@@ -19,3 +19,5 @@ line 09 start 20:24:35Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 09 exit 0 20:40:00Z
 line 10 start 20:40:02Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 10 exit 0 21:15:51Z
+line 11 start 21:15:53Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+DROPPED at 21:29:10Z by WORKER-9, A0 REDS's order (the reds release tree is FROZEN at 3774b173df; this preview on 186e652de6 is dropped; reds-rrf-9 replaces it). Lines 00-10 done; line 11 (PATCHWORKER,DMGWALL) was cut ~22 min in (partial log l11_CUT_dropped.log); lines 12-13 not run.
