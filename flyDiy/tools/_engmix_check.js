@@ -5,8 +5,8 @@
 // its own rear engine; a wing pair stays one type. The spec's entry says `typeOwn: true` beside its own registry `type`
 // (60_gen_spec genEngOwnKeep), the resolved spec carries S.engPlants[k] (null where it is entry 0's), the frame hangs that
 // engine's installed mass at that engine's CG (61_gen_frame engMassOf / engCgOf) and bills its price, and its propeller is
-// synthesised on ITS power (S.engProps[k]). All of it behind GEN_RULES.engMix, OFF until the flight model flies each
-// engine's own law (E4-2).
+// synthesised on ITS power (S.engProps[k]); and (E4-2) the solver flies each engine's own lapse, power, shaft speed, idle
+// drag, torque and burn (params.engineN, 30_solver ENX). All of it behind GEN_RULES.engMix, OFF until the user has it.
 //
 //   OFF        GEN_RULES.engMix false (the shipped value): the push-pull with `typeOwn` on its rear entry and an O-540 there
 //              resolves, builds, weighs and costs exactly as the same card without either - the flag dropped by the clamp
@@ -17,6 +17,10 @@
 //              at least the price difference, and THE PRICE ALONE (a probe row: the front engine's at +10000) moves it by
 //              exactly 10000 with every node mass the same; the CG moves aft; the rear propeller is synthesised on the
 //              O-540's power (its static thrust over the front one's)
+//   FLIGHT     (E4-2) the solver is handed params.engineN [null, the O-540's facts] (nothing with the switch off): the pair
+//              pulls more standing; a turbo Rotax 915 aft keeps more of the standing thrust at 3000 m than two IO-360s, the
+//              O-540 aft lapses as the IO-360 does; full throttle burns the IO-360's sheet plus the O-540's (to 1e-6 of the
+//              ratio); the engines' rpm and thrust are reported
 //   NO-OPS     on, and still entry 0's engine: `typeOwn` naming entry 0's own type; `typeOwn` on entry 0; a pack (EMRAX) on a
 //              petrol aeroplane (a mixed set is a hybrid, its own item); an unknown key (60_gen_spec drops the flag before it makes the key an A-65) - each reads as the plain card
 //   PAIR       on: the trimotor's port nacelle given its own type takes its starboard partner with it (a pair is one type),
@@ -49,11 +53,11 @@ function run(spec, on) {
     const cgx = def.nodes.reduce((a, n) => a + (n.m || 0) * n.p[0], 0) / m;
     const L = (def.parts && def.parts.ledger) || {};
     const cost = Object.keys(L).reduce((a, k) => a + (L[k].cost || 0), 0);
-    return { S, def, m, cgx, cost, js: JSON.stringify(S), nm: def.nodes.map(n => n.m || 0) };
+    return { S, def, m, cgx, cost, js: JSON.stringify(S), pj: JSON.stringify(def.params), nm: def.nodes.map(n => n.m || 0) };
   } finally { R.engMix = was; }
 }
 const withOwn = (spec, k, type) => { const s = clone(spec); s.engines[k].type = type; s.engines[k].typeOwn = true; return s; };
-const same = (a, b) => a.js === b.js && a.m === b.m && a.cost === b.cost && a.nm.length === b.nm.length && a.nm.every((v, i) => v === b.nm[i]);
+const same = (a, b) => a.js === b.js && a.pj === b.pj && a.m === b.m && a.cost === b.cost && a.nm.length === b.nm.length && a.nm.every((v, i) => v === b.nm[i]);
 
 ok(pp.engines && pp.engines.length === 2 && pp.engines[0].mount === 'nose' && pp.engines[1].mount === 'pusher' && pp.engines[0].type === pp.engines[1].type,
    'the fixture: a push-pull, nose + pusher, one type (' + (pp.engines || []).map(e => e.mount + ' ' + e.type).join(', ') + ')');
@@ -111,6 +115,31 @@ ok(same(plain, plainOn), 'the plain card with the switch on is the plain card, t
   const q1 = S.engProps && S.engProps[1];
   ok(q1 && Math.abs(q1.powerW - E1.powerW * C.genAgingOf(S).powerK) < 1e-6 && q1.Tstatic > S.prop.Tstatic,
      'the rear propeller is synthesised on the ' + BIG + '\'s ' + r3(E1.powerW / 1000) + ' kW: static ' + r3(q1 && q1.Tstatic) + ' N against the front\'s ' + r3(S.prop.Tstatic) + ' N');
+}
+
+console.log('FLIGHT (E4-2: each engine flies its own law - 30_solver ENX beside PRX)');
+{
+  ok(!plain.def.params.engineN && !offOwn.def.params.engineN && plain.pj === offOwn.pj, 'OFF: the solver is handed nothing new (no params.engineN; the params identical)');
+  const N = on.def.params.engineN;
+  ok(Array.isArray(N) && N[0] === null && N[1] && N[1].name === C.POWERPLANTS[BIG].engine.name && N[1].powerW === C.POWERPLANTS[BIG].engine.powerW * C.genAgingOf(on.S).powerK,
+     'params.engineN = [null, the ' + BIG + '\'s facts] (' + (N && N[1] ? N[1].name + ', ' + r3(N[1].powerW / 1000) + ' kW' : '-') + ')');
+  const sP = C.makeSim(plain.def, null), sO = C.makeSim(on.def, null);
+  const t0P = sP.thrustAt(0, 0, 0), t0O = sO.thrustAt(0, 0, 0);
+  ok(t0O > t0P, 'standing at sea level the O-540 aft pulls more: ' + r3(t0P) + ' -> ' + r3(t0O) + ' N');
+  // THE LAPSE: a turbocharged Rotax 915 behind the IO-360 keeps its power to 4600 m - the pair keeps more of its standing
+  // thrust at 3000 m than two IO-360s; the O-540 aft lapses as the IO-360 does (both breathe the air)
+  const tb = run(withOwn(pp, 1, 'rotax915_carbon'), true), sT = C.makeSim(tb.def, null);
+  const rP = sP.thrustAt(0, 0, 3000) / t0P, rT = sT.thrustAt(0, 0, 3000) / sT.thrustAt(0, 0, 0), rO = sO.thrustAt(0, 0, 3000) / t0O;
+  ok(tb.S.engines[1].type === 'rotax915_carbon' && rT > rP + 0.02, 'at 3000 m a turbo 915 aft keeps ' + r3(rT) + ' of the standing thrust against two IO-360s\' ' + r3(rP));
+  ok(Math.abs(rO - rP) < 0.02, 'the O-540 aft lapses as the IO-360 does (both breathe the air): ' + r3(rO) + ' against ' + r3(rP));
+  // THE BURN: each engine its own sheet - at full throttle the pair burns the IO-360's plus the O-540's
+  const burnOf = sim => { sim.ctl.thr = 1; for (let i = 0; i < 30; i++) sim.step(1 / 60); return sim.fuel.burnKgH; };
+  const bP = burnOf(C.makeSim(plain.def, null)), bO = burnOf(C.makeSim(on.def, null));
+  const b360 = C.genEngineThermo(C.POWERPLANTS[pp.engines[0].type].engine).burnKgH, b540 = C.genEngineThermo(N[1]).burnKgH;
+  ok(bP > 0 && Math.abs(bO / bP - (b360 + b540) / (2 * b360)) < 1e-6,
+     'full throttle burns the IO-360\'s ' + r3(b360) + ' plus the O-540\'s ' + r3(b540) + ' kg/h at the sheet: ' + r3(bP) + ' -> ' + r3(bO) + ' kg/h (ratio ' + r3(bO / bP) + ')');
+  const sR = C.makeSim(on.def, null); sR.ctl.thr = 1; for (let i = 0; i < 30; i++) sR.step(1 / 60);
+  console.log('  note   full throttle, standing: engine rpm ' + r3(sR.out.rpmEng[0]) + ' (IO-360) and ' + r3(sR.out.rpmEng[1]) + ' (O-540); thrust ' + (sR.out.thrustPer || []).map(r3).join(' / ') + ' N');
 }
 
 console.log('NO-OPS (on, and still entry 0\'s engine)');

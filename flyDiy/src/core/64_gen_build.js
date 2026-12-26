@@ -1157,6 +1157,9 @@ function buildGen(specIn) {
     // over the engine's `cs`; written on the params as `gov` only when the propeller chose (absent: the engine's, as before)
     const engCs = !!(params.engine && params.engine.cs);
     const govOf = q => (q.governed === true || q.governed === false) ? q.governed : engCs;
+    // (ENGINE-MIX E4-2: an engine of its own type governs its own propeller by ITS cs; params.engineN absent: engCs)
+    const govOfK = (q, k) => (q.governed === true || q.governed === false) ? q.governed
+      : (params.engineN && params.engineN[k] ? !!params.engineN[k].cs : engCs);
     if (S.prop.governed === true || S.prop.governed === false) params.prop.gov = S.prop.governed;
     if (govOf(S.prop)) {
       // (step 6: a governed propeller flies the disc - params.prop.cs is the solver's law, the quadratic an estimate)
@@ -1169,7 +1172,7 @@ function buildGen(specIn) {
     if (S.engProps && params.props) S.engProps.forEach((q, k) => {
       const o = params.props[k]; if (!q || !o) return;
       if (q.governed === true || q.governed === false) o.gov = q.governed;
-      if (govOf(q)) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
+      if (govOfK(q, k)) { if (genPropGovern(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.cs = q.cs; } }
       else if (genPropFit(q, AP)) { o.Tstatic = q.Tstatic; o.kV2 = q.kV2; o.V1 = q.V1; }
     });
   }

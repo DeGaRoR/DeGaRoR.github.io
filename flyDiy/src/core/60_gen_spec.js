@@ -4649,8 +4649,8 @@ const GEN_RULES = {
   // level, a value, a margin, a drag or a certificate (GATE HEATNET ADVISORY); the join measures the ring and band for it
   heatAdvice:  true,
   // ENGINE-MIX E4-1 (* Engines · heat, 25 Dec 2026; plans/ENGINE-MIX-STUDY.md): an engine of its OWN TYPE (an entry's
-  // `typeOwn`, genEngOwnKeep). OFF: the flag is dropped and every entry flies entry 0's engine, as it always did; on only
-  // once the flight model flies each engine's own law (E4-2: 30_solver's ENX beside PRX)
+  // `typeOwn`, genEngOwnKeep). OFF: the flag is dropped and every entry flies entry 0's engine, as it always did. The flight
+  // model flies each engine's own law (E4-2: 30_solver's ENX beside PRX); on once the garage can set it (E4-4) and A0 says
   engMix:      false,
 };
 

@@ -2500,6 +2500,10 @@ function genParams(S, fr, strips) {
     // (PRICE-CAL step 2: the solver's torque from a tired engine's power, a copy; absent spec.aging: the row itself)
     engine: (() => { const E0 = (S.pplant || POWERPLANTS[S.engine]).engine, k = genAgingOf(S).powerK;
       return k < 1 ? Object.assign({}, E0, { powerW: E0.powerW * k }) : E0; })(),
+    // ENGINE-MIX E4-2 (* Engines · heat): an engine of its OWN TYPE flies its own facts (60_gen_spec S.engPlants, GEN_RULES.engMix),
+    // aged as the first one is; null where it is the aeroplane's; absent with none (30_solver ENX null, every line as before)
+    ...(S.engPlants ? { engineN: S.engPlants.map(q => { if (!q) return null; const k = genAgingOf(S).powerK;
+      return k < 1 ? Object.assign({}, q.engine, { powerW: q.engine.powerW * k }) : q.engine; }) } : {}),
     // HOW MANY ENGINES, which is NOT how many mount nodes. `refs.engine` is the
     // two mount points of one engine here, and the solver used to multiply
     // thrust by its length — so a generated single fell on 2x its own prop.
