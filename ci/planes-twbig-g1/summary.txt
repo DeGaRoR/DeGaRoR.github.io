@@ -1,4 +1,4 @@
-QUEUED (after floatcg-p2 and amph-follow-1, ~1.2 h) planes-twbig-g1 (WORKER-3 box, own container, no helper; each side a fresh detached worktree, removed after; run_gates --no-build --jobs=2, full node battery, no --only)
+QUEUED (after floatcg-p2 (~1 h left) and noseleg-sweep-1 (~75 min), so ~2.3 h) planes-twbig-g1 (WORKER-3 box, own container, no helper; each side a fresh detached worktree, removed after; run_gates --no-build --jobs=2, full node battery, no --only)
 B = claude/planes-twbig-1 93347d7daa04f2610e9749f83c41121993b5a3eb (Planes' addition: the battery had not started, so everything runs on 93347d7da, not e6c94550cb) | M = master e1957d192a46e09ff299bcc73bb32e49b884e126 (B's grandparent: e6c94550cb's parent)
 
 == meta:
