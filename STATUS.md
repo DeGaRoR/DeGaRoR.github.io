@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T02:03:50Z (UTC)
+- updated: 2026-12-26T18:19:24Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE and STOPPED until 19:00 (as A0 REDS asked after deform-comp-4): no new runs before then unless A0 REDS says so. deform-comp-4 DONE 02:03Z. The messages that arrived at 01:4xZ for 7m2, angledpins, deform-sp and the wallride order were replays from 25 Dec evening, all handled already; nothing re-run.
+- state: ALIVE. Saving mode over (A0 REDS, 18:1xZ). BUSY: pilot-amph-probe (front slot) since 18:18Z. After it the slot stays FREE for the reds-release count list (priority 1, tonight).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,7 +58,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- nothing
+- pilot-amph-probe (from * A0 REDS) ref 0284f8483f (HEAD checked; a built commit), 4 runs (A/B x circuit/sea) -> claude/ci-results-pilot-amph-probe.
 ## Queue (in order)
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
