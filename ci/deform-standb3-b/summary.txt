@@ -12,3 +12,5 @@ RUNNING deform-standb3-b since 2026-12-26T18:34:35Z at WORKER-6: 2 of 6 points s
   RESULT lazair_2026-12-04.json | sizing none | raw: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | no yield || cert: yields 0 (after warm-up +0) dents 0 (+0) breaks 0 armed 600/600 last frames | no yield
 98a78b1dfc HEAD 98a78b1dfc brutus-3: merge planes-wingfence-1 (54108e82d, Planes fleet fixes: the wing fences are a c
   build rc 0
+  
+  builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
