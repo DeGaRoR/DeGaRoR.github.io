@@ -12,3 +12,4 @@ line 05 start 22:47:39Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 05 exit 0 22:48:35Z
 line 06 start 22:48:37Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNOWFLY,LOAD,TAKEOFF,FLOATSCLASSIC-WATER
 line 06 exit 1 22:59:25Z
+line 07 ALL SKIPPED (IMPSHARE) 22:59:28Z
