@@ -1,0 +1,1 @@
+job tsprobe-1 (* Garage · phone UI); HEAD c0b07bd6e3e2afeb08c9a26895f76e074dbe0331; nproc 4; UTC start 2026-12-26T18:45:49Z; uptime up 35 minutes

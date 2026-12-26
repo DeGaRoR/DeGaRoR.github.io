@@ -1,1 +1,1 @@
-QUEUED tsprobe-1 on WORKER-7 at 2026-12-26T18:22:43Z: starts alone right after pavtile-1 (FRAMECOST is in it; the INSTANT probe at 8 GB cannot share the box)
+RUNNING tsprobe-1: started 2026-12-26T18:45:49Z on WORKER-7, alone (own container, no helper); HEAD c0b07bd6e3e2afeb08c9a26895f76e074dbe0331 (want c0b07bd6e3e2afeb08c9a26895f76e074dbe0331)
