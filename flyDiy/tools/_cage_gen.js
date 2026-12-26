@@ -8021,7 +8021,8 @@ function cageInterior(m, S) {
       };
       const rec = [];
       for (let i = 0; i < NL; i++) {
-        const p = O[NSL + i], sn = Math.sin(Math.PI * crownU[i]);
+        // (from the NEARER end: sin(pi) is 1.2e-16, not 0, and a small power lifts that by centimetres - the far end stood 9 mm up)
+        const p = O[NSL + i], sn = Math.sin(Math.PI * Math.min(crownU[i], 1 - crownU[i]));
         const today = CRN * Math.pow(sn, 1.5), want = CRN * Math.pow(sn, pw);
         let lift = want, yc = Infinity;
         if (want > today) {
