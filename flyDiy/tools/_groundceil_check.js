@@ -179,7 +179,9 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
     const X = hop(spec, id, sc, 'exact'), N = hop(spec, id, sc), L = hop(spec, id, sc, 'new', -LOW, X), Z = name === cases[0][0] ? hop(spec, id, sc, 'new', 0, X) : X;
     const flew = sc ? N.cg.length >= 3 * 600 && Math.hypot(N.cg[N.cg.length - 3] - N.cg[0], N.cg[N.cg.length - 1] - N.cg[2]) > 100 : N.up > 0 && N.down > N.up;
     verdict(same(N, X) && flew, `${name}: ${sc ? 'rolled ' + Math.hypot(N.cg[N.cg.length - 3] - N.cg[0], N.cg[N.cg.length - 1] - N.cg[2]).toFixed(0) + ' m over the worn strip (no lift-off asked), ' : ''}full power, lift-off (frame ${N.up}, ${N.vUp.toFixed(1)} m/s), the throttle closed, touchdown (frame ${N.down}, ${N.vDown.toFixed(1)} m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (${same(N, X) ? 'the same' : 'differ from frame ' + firstDiff(N, X)})`);
-    if (spec !== cub && (L.off >= 0 || !same(L, X))) lowRed++;   // (the skis never skipped: the Cub on skis stands on nodes no bound touches) if (Z !== X && (Z.off >= 0 || !same(Z, X))) zeroRed++;
+    // (the skis never skipped: the Cub on skis stands on nodes no bound touches)
+    if (spec !== cub && (L.off >= 0 || !same(L, X))) lowRed++;
+    if (Z !== X && (Z.off >= 0 || !same(Z, X))) zeroRed++;
     console.log(`     (the bound ${LOW} m low: ${L.off < 0 && same(L, X) ? 'the same' : 'leaves it at frame ' + (L.off >= 0 ? L.off : firstDiff(L, X))}${Z !== X ? '; the skip at the ceiling itself, no 3 cm: ' + (Z.off < 0 && same(Z, X) ? 'the same' : 'leaves it at frame ' + (Z.off >= 0 ? Z.off : firstDiff(Z, X))) : ''})`);
     timing.push(`${name} ${N.reads}/${X.reads} reads, ${N.ms}/${X.ms} ms`);
   }
