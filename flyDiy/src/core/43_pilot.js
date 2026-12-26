@@ -3717,8 +3717,15 @@ function makePilot(sim, def, world, opts) {
         // where the 45 deg join stays
         const turnOf = (a, b, c) => { const ux = b[0] - a[0], uz = b[1] - a[1], vx = c[0] - b[0], vz = c[1] - b[1];
           return Math.acos(clamp((ux * vx + uz * vz) / ((Math.hypot(ux, uz) * Math.hypot(vx, vz)) || 1e-9), -1, 1)); };
+        // PILOT-REDS (26 Dec, GATE DESTTO air:metal on recut-3): ...AND ONLY WHERE THE DIRECT JOIN DOES NOT BEGIN WITH A U-TURN. From
+        // (267, 1308), flying west at 148 s, the entry lay back east: the corner at join45 passed the test, the legs ran ahead >
+        // entry, and the corner AT AHEAD (the track onto the direct leg) was ~165 deg - its fillet clamped, the reference held
+        // inside the turn circle: a steady 24 deg orbit of ~330 m round (900, -650), the enroute leg timed out at 282 s and the
+        // downwind at 300 s, on w2 at 947 s. The 45 deg join flew it in 420 s. The shortcut is taken only where the aeroplane is
+        // truly inside the 45 deg line: its own track turns less than 120 deg onto the direct leg
         const L0J = legsJ[0], joinBehind = P3_ && tl0 > 3 && L0J && L0J.B
-          && turnOf(ahead, join45, entry) > 2.1 && turnOf(ahead, entry, L0J.B) < 2.1;
+          && turnOf(ahead, join45, entry) > 2.1 && turnOf(ahead, entry, L0J.B) < 2.1
+          && turnOf([cg[0], cg[2]], ahead, entry) < 2.1;
         startLegs(P3_ && !joinBehind ? [{ name: 'ENROUTE', A: ahead, B: join45, h: P.hC, V: 'cruise', enroute: true },
                          { name: 'ENROUTE', A: join45, B: entry, h: P.hC, V: 'pattern', prof: true, rest: (sJoin - P.sIaf) + P.W }].concat(legsJ)
                       : [{ name: 'ENROUTE', A: ahead, B: entry, h: P.hC, V: 'cruise', enroute: true }].concat(legsJ));
