@@ -1,0 +1,28 @@
+# JOB reds-gc-4: ref=fd176d6794166e0d9001f827bb421fc321dcb846 cmd= (114 gates + DERIVED 11 of 44; each line one command from flyDiy/, in order; BUILD first)
+node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 9 25 47 26 18 27 58 105 111 125 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,AIDS,WHEELSIZE,SIMWORKER,BENCH,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,GLLOSS,GARAGEBUGS,PHONEFX,DMGOCCUPANT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGFLEX,UNIFY,WS109,APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,HINGE,LIVERYFRAME,HULL,COVER,DASH,FLIGHTQ,BIPLANE,VILLAGE,AUDIOENG,DMGINTEGRITY,DMGWRECK,TAILSKIN,DMGFLOATTO
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL,PANELRULES,ENGN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,ANIMALS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,TREEWALK
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,STORAGE,FLAPS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIN,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,ENGINELESS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
