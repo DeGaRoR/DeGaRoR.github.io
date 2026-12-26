@@ -1,4 +1,4 @@
-PARTIAL (m1201 done) planes-twsink-1 (WORKER-3 box, own container, no helper): tools/_tw_sink.js from a266a24fcf on 4 trees, each a fresh detached worktree
+DONE planes-twsink-1 (WORKER-3 box, own container, no helper): tools/_tw_sink.js from a266a24fcf on 4 trees, each a fresh detached worktree
 
 == master_now e1957d192a46e09ff299bcc73bb32e49b884e126
   18:17:36 master_now HEAD e1957d192a46e09ff299bcc73bb32e49b884e126 (checked)
@@ -88,3 +88,4 @@ out: claude/ci-results-planes-twsink-1
 18:20:26 m1201 build exit 0
 18:20:53 m1201 _tw_sink exit 0 27 s
 18:20:57 m1201 worktree removed
+DONE planes-twsink-1
