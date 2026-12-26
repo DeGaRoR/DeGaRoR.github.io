@@ -1,0 +1,22 @@
+[0] f64361295 2026-11-17 "damage":{"yields":139,"breaks":0 "firstYield":{"t":800.37,"ph":"ROLLOUT","V":0.56 "phase":"STOPPED" "stopLeft":-78  
+[36] c6fd6134d 2026-11-17 "damage":{"yields":111,"breaks":0 "firstYield":{"t":801.28,"ph":"STOPPED","V":0.22 "phase":"STOPPED" "stopLeft":-78  
+[45] 3f8422883 2026-11-17 "damage":{"yields":111,"breaks":0 "firstYield":{"t":801.28,"ph":"STOPPED","V":0.22 "phase":"STOPPED" "stopLeft":-78  
+[54] ebdd22542 2026-11-17 "damage":{"yields":5472,"breaks":13 "firstYield":{"t":81.93,"ph":"TAXI","V":8.28 "phase":"ROLLOUT" "stopLeft":null  
+[63] 59cd54010 2026-11-18 "damage":{"yields":2099,"breaks":12 "firstYield":{"t":116.07,"ph":"TAXI","V":8.27 "phase":"ROLLOUT" "stopLeft":null  
+[72] 133a33d81 2026-11-21 "damage":{"yields":2099,"breaks":12 "firstYield":{"t":116.07,"ph":"TAXI","V":8.27 "phase":"ROLLOUT" "stopLeft":null  
+[108] cc4a9ef69 2026-11-23 "damage":{"yields":1945,"breaks":12 "firstYield":{"t":116.07,"ph":"TAXI","V":8.27 "phase":"ROLLOUT" "stopLeft":null  
+[145] 4b34a0468 2026-11-24 "damage":{"yields":2718,"breaks":2 "firstYield":{"t":110.5,"ph":"TAXI","V":8.12 "phase":"ROLLOUT" "stopLeft":null  
+[290] 31527c644 2026-12-02 "damage":{"yields":4078,"breaks":3 "firstYield":{"t":132.67,"ph":"TAXI","V":3.09 "phase":"ROLLOUT" "stopLeft":null  
+[580] 60352570e 2026-12-16 "damage":{"yields":4579,"breaks":11 "firstYield":{"t":1036.9,"ph":"ROLLOUT","V":6.83 "phase":"ROLLOUT" "stopLeft":null  
+
+window: first bad in [46..54] (45 GOOD, 54 BAD); 46 is the (built) of 45:
+[46] a9dcb55ae train L40F (built): flight_core.js, index.html, dev.html, sw.js, version.json built from 3f8422883
+[47] 842a26fed train L40G-BONUS: merge origin/claude/ready/tutorial-menu-click
+[48] fc25aee4e train L40G-BONUS: merge origin/claude/ready/mission-feas
+[49] dc742075c train L40G-BONUS: merge origin/claude/ready/tow-launch-l40f-2
+[50] a8de98fce train L40G-BONUS: merge origin/claude/ready/controls-strip
+[51] 7590fa0c0 train L40G-BONUS: merge origin/claude/ready/pilot-dare-2
+[52] 15e0b813d train L40G-BONUS: merge origin/claude/ready/flight-script-page
+[53] f3295a3b1 train L40G-BONUS: merge origin/claude/ready/deform-l40a-reds
+[54] ebdd22542 train L40G-BONUS: merge origin/claude/ready/joint-tether
+untested: 47..53 (paused by order, credits)
