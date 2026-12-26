@@ -1,15 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T18:47:21Z (UTC)
+- updated: 2026-12-26T18:52:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: tsprobe-1 HERE
-- last progress: 18:47Z pavtile-1 DONE; tsprobe-1 running; reds-rr-6 next (livery-ws615-2 inside it between L02/L03)
-- queue: tsprobe-1 (* Garage · phone UI; c0b07bd6e; INSTANT probe at 8 GB): RUNNING HERE alone since 18:45Z (~8 min)
-reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): next, chained; IMPSHARE = SKIPPED-BROWSER
-livery-ws615-2 (* Livery; jobs 4e9fda49f, cand 1b5471cfe; ~10 min): runs between rr-6 L02 and L03 (rr-6 holds for it), so it does not wait hours and nothing runs beside rr-6
-(DONE since the last refresh: pavtile-1 (4 PASS / 2 FAIL, both the same on base). DROPPED/moved earlier: see finished.)
+- running job: reds-rr-6 HERE
+- last progress: 18:52Z tsprobe-1 + livery-ws615-2 DONE; reds-rr-6 L03 (DERIVED) running
+- queue: reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): RUNNING HERE since 18:50Z; IMPSHARE = SKIPPED-BROWSER
+(DONE since the last refresh: pavtile-1, tsprobe-1 (ls-remote e13b76e56f23), livery-ws615-2 (2 PASS). Queue after rr-6: empty.)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -143,6 +141,8 @@ livery-ws615-2 (* Livery; jobs 4e9fda49f, cand 1b5471cfe; ~10 min): runs between
 - engmix-3 (* Engines · heat; 6ecc9a5ec; HERE 15:44Z-16:00Z): DONE; ENGMIX PASS; AB 107/107 identical, 0 DIFF; specs 106/1 (cessna172r_floats ENOENT); reply in ci/engmix-3/reply.txt; out claude/ci-results-engmix-3
 - garage-crownspread-1 (* A0 Assist for * Garage; 1cc4a21f6; HERE 18:11Z-18:16Z): DONE; dash selftest FAIL (4) 'spread SHAPE' rows; gates PARTS/PANEL/QSCUT/CLIP PASS, DASH FAIL (4) the same rows; 3 quickshots rc 0, six PNGs; out claude/ci-results-garage-crownspread-1
 - pavtile-1 (* World · airfields; 2fba3b6a1, base c53db56b1; HERE 18:21Z-18:45Z): DONE 4 PASS / 2 FAIL / 0 NV + GLLOSS SKIPPED-BROWSER; PROGRAMS FAIL (1) row 3 and FRAMECOST FAIL (4) cb.onBeforeRender 4->7 - BOTH the same on base c53db56b16; out claude/ci-results-pavtile-1
+- tsprobe-1 (* Garage · phone UI; c0b07bd6e; HERE 18:45Z-18:50Z alone): DONE; build 0; probe exit 1 (expected); TS/seed lines in summary; ls-remote e13b76e56f23; out claude/ci-results-tsprobe-1
+- livery-ws615-2 (* Livery; cand 1b5471cfe; 18:50Z-18:51Z, in a hold between rr-6 L02/L03): livery-ws615-2 DONE; SKINMAT PASS, COMMITHYGIENE PASS; partprobe no errors (cub 2 meshes, pa28 3 meshes); out claude/ci-results-livery-ws615-2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
