@@ -1,5 +1,20 @@
-RUNNING parkbrake-1: base done
+DONE parkbrake-1: branch INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS | base INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS 
+
 branch: HEAD 6b93b5d8160689998dc4a82796d8c27d2baf229f
 branch: build exit 0
 base: HEAD d99873f0c9d704122ad291e5aefc232ecc959616
 base: build exit 0
+
+-- branch: every GATE line and every FAIL row, word for word
+GATE INPUT: PASS
+GATE COCKPITCTL: PASS
+GATE COMMITHYGIENE: PASS
+GATE PANEL: PASS
+
+-- base: every GATE line and every FAIL row, word for word
+GATE INPUT: PASS
+GATE COCKPITCTL: PASS
+GATE COMMITHYGIENE: PASS
+GATE PANEL: PASS
+
+DONE parkbrake-1
