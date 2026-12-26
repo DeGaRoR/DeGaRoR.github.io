@@ -1,3 +1,4 @@
+// (-2, 26 Dec: genSizeKey guarded - the old core lacks it and the first-yield block CRASHED there, read as no yield; REDS)
 // deform-settle (A0 25 Dec, Perf Lead's stepprof-2): does a listed plane YIELD standing on the ground? Per card: built as
 // the game loads it, placed on a flat strip (floats: the SEA lane), 600 + 600 frames at 1/60 s, damage on; raw physics
 // and with its certificate stamped (as the garage's bench hands the flight). The first member to yield (index, tags,
@@ -22,7 +23,7 @@ for (const mode of ['raw', 'cert']) {
     const D = sim.damage();
     if (D.yields > prevY && !first) {
       for (let bi = 0; bi < sim.beams.length; bi++) { const b = sim.beams[bi]; if (b.ep || b.ec || b.dOn) { const n = d0.nodes;
-        first = { bi, tags: (n[b.a].tag || b.a) + '-' + (n[b.b].tag || b.b), cls: b.cls, mat: b.mat, seam: b.seam || null, t: +sim.t.toFixed(3), fy0: +(b.fy0 || 0).toFixed(1), fc0: +(b.fc0 || 0).toFixed(1), key: C.genSizeKey(d0.beams[bi]), r: (Z.applied && spec.sizing && spec.sizing.map) ? (spec.sizing.map[C.genSizeKey(d0.beams[bi])] || 1) : null }; break; } } }
+        first = { bi, tags: (n[b.a].tag || b.a) + '-' + (n[b.b].tag || b.b), cls: b.cls, mat: b.mat, seam: b.seam || null, t: +sim.t.toFixed(3), fy0: +(b.fy0 || 0).toFixed(1), fc0: +(b.fc0 || 0).toFixed(1), key: (typeof C.genSizeKey === 'function' ? C.genSizeKey : (x => Math.min(x.a, x.b) + ',' + Math.max(x.a, x.b)))(d0.beams[bi]), r: (Z.applied && spec.sizing && spec.sizing.map) ? (spec.sizing.map[C.genSizeKey(d0.beams[bi])] || 1) : null }; break; } } }
     prevY = D.yields;
     if (fr === 599) { y600 = D.yields; d600 = D.dents; a600 = D.armedN; }
   }
