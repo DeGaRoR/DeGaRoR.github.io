@@ -1,1 +1,51 @@
-RUNNING deform-grace2 (WORKER-8, from * A0 REDS for A0's 23:00 line): claude/scratch-deform-grace2, HEAD 652c36d710b83cdebb3e76fa21bdc26466caebf5 (want 652c36d710b83cdebb3e76fa21bdc26466caebf5); from the repo root: run.sh as given, except DMGDETERMINISM taken out of its GATES (SKIPPED-BROWSER: it launches Chromium); start 2026-12-26T19:20:15Z; reds-rr-3 paused after its line 3
+DONE deform-grace2
+cure HEAD 652c36d710
+  build rc 0 19:20:20
+  gates rc 1 19:50:44
+e1957d192a HEAD e1957d192a
+  build rc 0 19:50:47
+  gates rc 1 20:18:09
+== gates_cure.txt
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+GATE HUB: PASS
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE TRAILER: PASS
+GATE WINCH: PASS
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHE
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHE
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the ove
+GATE DMGCLUSTERS: FAIL
+GATE DMGINST: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE TOWNKIT: PASS
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+GATE LINKFLEX: PASS
+GATE GENPAIRS: PASS
+TAKEOFF   FAIL   365.0 s
+TOW       FAIL   357.3 s  [3 shards]
+== gates_e1957d192a.txt
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+GATE HUB: PASS
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE TRAILER: PASS
+GATE WINCH: PASS
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHE
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHE
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the ove
+GATE DMGCLUSTERS: FAIL
+GATE DMGINST: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE TOWNKIT: PASS
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+GATE LINKFLEX: PASS
+GATE GENPAIRS: PASS
+TAKEOFF   FAIL   335.1 s
+TOW       FAIL   356.9 s  [3 shards]
