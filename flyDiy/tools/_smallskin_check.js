@@ -48,11 +48,11 @@ function rig() {   // root -> hips -> spine -> head, the mesh under the root (th
   const sk = new T.Skeleton([b0, b1, b2]); sk.calculateInverses(); sm.bind(sk, new T.Matrix4());
   return { root, sm, sk, bones: [b0, b1, b2] };
 }
-function fly(small) {
+function fly(small, km) {   // km: the distance from the origin (the flight's x and z keep their 10:7 share)
   const R = rig(); if (small) smallSkin(R.sk, [R.sm], R.root);
   const p0 = new T.Vector3(0.05, 1.32, 0.11); let worst = 0, cpu = 0, restored = 0;
   for (let k = 0; k < 120; k++) {
-    R.root.position.set(10000 + k * 2.03, 300 + k * 0.011, 7000 - k * 1.37); R.root.rotation.set(0.05, 0.3 + k * 1e-3, 0.02);
+    R.root.position.set(km * 819.2 + k * 2.03, 300 + k * 0.011, km * 573.4 - k * 1.37); R.root.rotation.set(0.05, 0.3 + k * 1e-3, 0.02);
     R.bones[2].rotation.y = 0.3 + 0.01 * Math.sin(k * 0.3);                        // the head turns a little
     R.root.updateMatrixWorld(true);
     R.sk.update();                                                                  // the renderer's per-frame skeleton update
@@ -71,10 +71,12 @@ function fly(small) {
   }
   return { worst, cpu, restored };
 }
-const N = fly(true), O = fly(false);
+const N = fly(true, 10), O = fly(false, 10), N6 = fly(true, 6), O6 = fly(false, 6);   // (10 km: 8192, 5734 m; 6 km: 4915, 3440 m)
 console.log('  at 10 km, 2 m a frame: SMALL-SKIN ' + (N.worst * 1000).toFixed(3) + ' mm; three\'s attached bind ' + (O.worst * 1000).toFixed(3) + ' mm (a face 0.8 m away at 5K: ' + (O.worst * 1000 * 5120 / (100 * Math.PI / 180) / 800).toFixed(1) + ' px)');
 yes(N.worst < 5e-5, 'SMALL-SKIN: the face within 0.05 mm of its place (' + (N.worst * 1000).toFixed(3) + ' mm)');
 yes(O.worst > 5e-4, 'the mutant: three\'s attached bind misses by more than 0.5 mm (' + (O.worst * 1000).toFixed(3) + ' mm) - the gate sees the defect it guards');
+console.log('  at 6 km: SMALL-SKIN ' + (N6.worst * 1000).toFixed(3) + ' mm; three\'s attached bind ' + (O6.worst * 1000).toFixed(3) + ' mm');
+yes(N6.worst < 5e-5 && O6.worst > 2.5e-4, 'at 6 km too: red to green - the old bind over 0.25 mm (' + (O6.worst * 1000).toFixed(3) + '), SMALL-SKIN under 0.05 mm (' + (N6.worst * 1000).toFixed(3) + ')');
 yes(N.restored < 1e-9, 'between draws the bind inverse is three\'s own (inverse(matrixWorld))');
 yes(N.cpu < 1e-6, 'the CPU\'s read of the skin (applyBoneTransform) gives the true place (' + N.cpu.toExponential(1) + ' m)');
 
