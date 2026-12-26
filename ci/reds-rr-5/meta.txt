@@ -1,0 +1,5 @@
+job reds-rr-5 from * A0 REDS (26 Dec ~18:5xZ, TOP PRIORITY: the full count of the reds release)
+ref 186e652de6dbe748e4f416f056008338247e62f0 (186e652de (claude/a0-reds-1, the reds release; SOURCES ONLY: built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-26T18:48:53Z
+NOTE: List: rr/reds-rr-5.txt at claude/reds-full-jobs 65cf74371a (rr/README.txt read first): every non-# line one command, with bash from flyDiy/, in order; 55 gates + DERIVED planes list:10, 61, 23, 105, 126. Skipped on this node-only worker: TUTORFLY (browser); HYDRODYN, CLIMATE, TESTFIELD (timing; the README puts timing gates in Assist's box set, so they belong there). An OOM / no-GATE-line gate gets one lone rerun with --jobs=1, both runs reported. End: REDS RR 5 DONE with the counts.
