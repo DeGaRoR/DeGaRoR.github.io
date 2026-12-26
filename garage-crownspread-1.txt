@@ -1,0 +1,10 @@
+JOB garage-crownspread-1 (for * Garage, A0's crown-spread order for the 27th's batch). NO HELPER, your own container. Any main worker but W4.
+ref: claude/ci/crownspread-1 @ 1cc4a21f64 (on e1957d192a; sources only: build first)
+from flyDiy/:
+  node tools/build.js
+  node tools/_dash_check.js --selftest
+  node tools/run_gates.js --only=DASH,PARTS,PANEL,QSCUT,CLIP --jobs=2
+  node tools/quickshot.js builds/cessna172r_2026-11-08.json out/c172_s0 --views front,q --w 1000 --over '{"dashCrown":0.12}'
+  node tools/quickshot.js builds/cessna172r_2026-11-08.json out/c172_s05 --views front,q --w 1000 --over '{"dashCrown":0.12,"dashCrownS":0.5}'
+  node tools/quickshot.js builds/cessna172r_2026-11-08.json out/c172_s1 --views front,q --w 1000 --over '{"dashCrown":0.12,"dashCrownS":1}'
+out: claude/ci-results-garage-crownspread-1 (hyphen): logs, summary.txt (RUNNING line first, then DONE), the six PNGs. Never commit or push a build.
