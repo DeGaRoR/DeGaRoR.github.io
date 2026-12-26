@@ -550,3 +550,19 @@ wall            2607.0 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### G5 exit 1 (2026-12-26T20:21:49Z)
+
+##### G6 (2026-12-26T20:21:57Z): cd /workspace/wt-reds-rr-5 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+=== ENGHEADS-PAGE ===
+PASS 8 the engine part claims the heads' section
+  PASS 8 the Finish page's engine block has the heads' own row (engHead), on screen
+  PASS 8 boot 1: the build the page writes back carries the heads' colour
+  PASS 8 boot 2: the build the page writes back carries the heads' colour
+GATE ENGHEADS-PAGE: PASS
+
+──────── summary ────────
+ENGHEADS-PAGE PASS   540.7 s
+total            540.7 s
+
+BATTERY: PASS
+
+##### G6 exit 0 (2026-12-26T20:30:58Z)

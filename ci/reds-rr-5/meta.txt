@@ -11,3 +11,4 @@ G2: 2026-12-26T18:49:29Z -> 2026-12-26T18:49:29Z exit 0: cd flyDiy && node -e "c
 G3: 2026-12-26T18:49:36Z -> 2026-12-26T19:17:37Z exit 0: cd flyDiy && for n in 10 61 23 105 126; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
 G4: 2026-12-26T19:17:44Z -> 2026-12-26T19:38:14Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 G5: 2026-12-26T19:38:22Z -> 2026-12-26T20:21:49Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES
+G6: 2026-12-26T20:21:57Z -> 2026-12-26T20:30:58Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE

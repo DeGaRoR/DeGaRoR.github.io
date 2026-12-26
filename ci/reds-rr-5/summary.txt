@@ -2,7 +2,7 @@ RUNNING reds-rr-5: batch 6 of 14 since 2026-12-26T20:21:53Z
 SIMWORKER-PAGE PASS
 DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)
-ENGHEADS-PAGE (not run yet)
+ENGHEADS-PAGE PASS
 DESIGNCHECK (not run yet)
 TANKMOUNT (not run yet)
 INTROSCENE (not run yet)
@@ -55,7 +55,7 @@ HYDRODYN SKIPPED SKIPPED-TIMING (tools/_hydro_check.js:229 verdict(water / dry <
 CLIMATE SKIPPED SKIPPED-TIMING (tools/test_climate.js:150 R.ms < 6000, :287 us < 60; rr/README.txt puts timing gates in the box set)
 TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100) by Date.now; rr/README.txt puts timing gates in the box set)
 
-totals: PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 / not run yet 48 of 55
+totals: PASS 2 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 / not run yet 47 of 55
 
 == every FAIL / NO VERDICT row, word for word:
 --- DESTTO: FAIL
