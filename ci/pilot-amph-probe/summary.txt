@@ -12,3 +12,8 @@ ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":
 RESULT arm B outcome rejected-takeoff t 5 handle up/down changes 0 / 0 phases >
 
 Logs whole: amph_{A,B}_{circuit,sea}.log; the builds the probe wrote: amph_A.json, amph_B.json (the last run of each arm).
+
+Where it stops (WORKER-9, read from the logs; diagnose only, nothing changed):
+- Arm A, both runs: amph_probe.js:11:27 - "D.ARCHETYPES.find": BJ.loadPanel() returns a D without ARCHETYPES on this tree, so arm A builds nothing and never flies.
+- Arm B CIRCUIT: pilot_trace.js:163 throws "unknown aerodrome CIRCUIT": on this tree runTrace takes 'to' as an aerodrome key, and CIRCUIT is not one. The build loads (floats, amph true, hydraulic retract).
+- Arm B cb_sea (jolene w1): it runs. At t 0 the phase is ABORT with the handle down (1), gear locked, weight on wheels, 3 points on the ground; t 1 STOPPED; outcome rejected-takeoff at t 5. The handle never moves (0 up / 0 down).
