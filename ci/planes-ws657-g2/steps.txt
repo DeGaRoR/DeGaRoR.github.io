@@ -1,2 +1,4 @@
 build exit 0 start 2026-12-26T18:15:20Z end 2026-12-26T18:15:22Z
 a) gates exit 1 start 2026-12-26T18:15:22Z end 2026-12-26T19:26:52Z; kills 0
+b) tw_probe twinfailiv exit 0 start 2026-12-26T19:26:55Z end 2026-12-26T19:28:33Z
+b) tw_probe twiniv exit 0 start 2026-12-26T19:28:33Z end 2026-12-26T19:31:42Z
