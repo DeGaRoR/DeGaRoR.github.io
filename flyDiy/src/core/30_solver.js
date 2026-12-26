@@ -1696,11 +1696,12 @@ function makeSim(def, world) {
   // their limit, by design) yielded under that artefact on every stamped taildragger, the yield then holding the slow
   // damage mode on for good. A real parked aeroplane sits at rest on deflected gear; a normal landing from that rest
   // yields nothing (STANDYIELD's own landing row). So after a reset with no drop, the LOAD ALONE does not arm the yield
-  // until the airframe has settled (every node under 0.05 m/s, from the 6th frame), or anything moves past 1.5 m/s (a
+  // until the airframe has settled (every node under 0.05 m/s, from the 6th frame), or the aeroplane (its centre of mass) moves past 1.5 m/s (a
   // take-off roll, a hit, a start in the air: the grace ends at once), or anything pushes it from outside (sim.impulse:
   // the tow, the winch - at once), or 3 s have passed. A load that stays (a plane that cannot stand) arms the moment it
   // has settled: the grace hides the fall into the springs, never a real one. Every other arm (an obstacle, a scrape, the
-  // probe, a yield already, the clusters, the water) arms as ever; an aeroplane that does not yield at its spawn flies
+  // probe, a yield already, the water) arms as ever (the clusters' cuts past half their limit are a load too: they wait
+  // with the members, and a cut AT its limit parts on any frame, armed or not); an aeroplane that does not yield at its spawn flies
   // exactly as before
   const SPAWN_GRACE_F = 180;
   let spawnGrace = 0, spawnGraceF = 0;
@@ -1723,11 +1724,16 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false;
     if (!DMG_ON) return;
-    if (PEAK || _prN || _obstRecs.length || scrape || DMG.yields || DMG.dents || clArm || waterDynamic()) { armed = true; scrape = false; spawnGrace = 0; DMG.armedN++; return; }
+    if (PEAK || _prN || _obstRecs.length || scrape || DMG.yields || DMG.dents || (clArm && spawnGrace <= 0) || waterDynamic()) { armed = true; scrape = false; spawnGrace = 0; DMG.armedN++; return; }
     if (spawnGrace > 0) {                         // SPAWN-GRACE: settling onto the drawn gear, the load alone arms nothing
-      let v2 = 0; for (let i = 0; i < n; i++) { const s2 = v[i*3] * v[i*3] + v[i*3+1] * v[i*3+1] + v[i*3+2] * v[i*3+2]; if (s2 > v2) v2 = s2; }
+      // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
+      // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
+      // every node)
+      let v2 = 0, mx = 0, my = 0, mz = 0, mt = 0;
+      for (let i = 0; i < n; i++) { const s2 = v[i*3] * v[i*3] + v[i*3+1] * v[i*3+1] + v[i*3+2] * v[i*3+2]; if (s2 > v2) v2 = s2; mx += m[i] * v[i*3]; my += m[i] * v[i*3+1]; mz += m[i] * v[i*3+2]; mt += m[i]; }
+      const vc2 = mt > 0 ? (mx * mx + my * my + mz * mz) / (mt * mt) : 0;
       spawnGraceF++;
-      if (v2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; return; }
+      if (vc2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; return; }
     }
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
