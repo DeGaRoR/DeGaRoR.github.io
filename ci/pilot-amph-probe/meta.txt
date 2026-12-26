@@ -1,0 +1,5 @@
+job pilot-amph-probe (from * A0 REDS)
+ref 0284f8483f6f9b3128c3745da0c883956d457076
+start 2026-12-26T18:19:09Z
+nproc 4
+cmds (cwd = a scratch dir; repo root = the worktree):
