@@ -1,0 +1,1 @@
+RUNNING picfix-skin-1: queued 20:19 UTC, ready. reds-rr-7 had already started when this came, so it pauses at its next line boundary (line 6 is running), then picfix-skin-1 runs, then rr-7 resumes
