@@ -1,0 +1,51 @@
+RUNNING REDS RR 4 (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+reds-rr-4 (A0 REDS, TOP PRIORITY: the full count of the reds release): ref 186e652de6dbe748e4f416f056008338247e62f0 (claude/a0-reds-1; SOURCES ONLY: built here, testing only, never committed); list claude/reds-full-jobs 65cf74371 rr/reds-rr-4.txt (rules: rr/README.txt; 46 gates + DERIVED 5 of 44), every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; the list holds no BUILT,COMMITHYGIENE line, so none is run (the job file as written); OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
+
+
+# one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
+  SOFTGPU          NOT RUN YET
+  GFX              NOT RUN YET
+  ATMO             NOT RUN YET
+  GLLOSS           NOT RUN YET
+  GARAGEBUGS       NOT RUN YET
+  PHONEFX          NOT RUN YET
+  DMGOCCUPANT      NOT RUN YET
+  PAGERIG          NOT RUN YET
+  TREEHIT          NOT RUN YET
+  CTXRESTORE       NOT RUN YET
+  DMGDETERMINISM   NOT RUN YET
+  WINDRASTER       NOT RUN YET
+  SOILWET          NOT RUN YET
+  CABIN            NOT RUN YET
+  BAY              NOT RUN YET
+  PATCHFAR         NOT RUN YET
+  MISSIONPROPS     NOT RUN YET
+  CERTGATES        NOT RUN YET
+  MIXLEAD          NOT RUN YET
+  CREWSYM          NOT RUN YET
+  HOUSE            NOT RUN YET
+  TUTORWALK        NOT RUN YET
+  MOUNT            NOT RUN YET
+  NEWPLANE         NOT RUN YET
+  SINKVIS          NOT RUN YET
+  STRUT            NOT RUN YET
+  AERO             NOT RUN YET
+  MIRROWN          NOT RUN YET
+  DERELICT         NOT RUN YET
+  STRIPGROUND      NOT RUN YET
+  DEFAULT          NOT RUN YET
+  MISSIONS         NOT RUN YET
+  MUDCOAT          NOT RUN YET
+  KNIFE            NOT RUN YET
+  RWYKIT           NOT RUN YET
+  WORLDRENDER      NOT RUN YET
+  VEHICLE          NOT RUN YET
+  PLANEFICHE       NOT RUN YET
+  ANGLEDLEG        NOT RUN YET
+  CERTPACE         NOT RUN YET
+  MOUNTMATCH       NOT RUN YET
+  EXPERIENCE       NOT RUN YET
+  PROFILE          NOT RUN YET
+  NOCONES          NOT RUN YET
+  CARDESC          NOT RUN YET
+  HISTPENDING      NOT RUN YET
