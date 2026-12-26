@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (0 of 15 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 3774b173dfda0b20123646bda30abf49dc4914f7, claude/a0-reds-1 frozen, built here, never committed)
+RUNNING - IN PROGRESS (1 of 15 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 3774b173dfda0b20123646bda30abf49dc4914f7, claude/a0-reds-1 frozen, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: IMPSHARE drives a page; DEPOSITCOST, SNOWMUDFX and DRIVE-TRIP judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt): DEPOSITCOST, DRIVE-TRIP, IMPSHARE, SNOWMUDFX.
 
