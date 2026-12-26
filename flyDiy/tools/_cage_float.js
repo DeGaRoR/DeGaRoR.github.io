@@ -269,7 +269,7 @@ PAGE.load = spec => {
   lastPreset = null;
   const f = spec && spec.gear && spec.gear.floats;
   held = f && typeof f.x === 'number' && isFinite(f.x) ? { x: f.x, rows: null } : null;
-  fcgHist = [];                                   // (FLOATCG-FIX: a new aeroplane starts its own pairs)
+  fcgHist = []; fcgY = null;                      // (FLOATCG-FIX: a new aeroplane starts its own pairs)
 };
 // FLOATCG-FIX (A0 25 Dec, WS-404's sister: GATE DERIVED list:58, the PC-6 on Wiplines): THE STEP STANDS ON THE CG IT WILL
 // MAKE. The station is put 12 deg aft of the CG the PREVIOUS build published (app.js FLYDIY_CG_MODEL), and the floats'
@@ -285,13 +285,19 @@ PAGE.load = spec => {
 // A CG not published again since the last build read it (a drag tick, a layer run twice in one build) measures nothing:
 // that build stands where the last one stood and records no pair.
 // fcgHist: [{ a: [x, y] the CG this build stood on, rows, in: the CG it read, b: [x, y] the CG published after it }]
-let fcgHist = [];
+// (floatcg-p1, 26 Dec: the CG's HEIGHT moves the step too - zStep runs 12 deg aft of the CG by its height over the keel - and
+// stepping the height by the one-step rule while the length ran its secant put each build's pair on a different line: the
+// secant read g 0.95 on the third build and the station still moved at the fourth. The height is now HELD per configuration:
+// the height the configuration's first build read stands for every build of it, so the length's map is one line and its
+// secant lands on the fixpoint with its second pair - the floats' own mass moves the CG's height by microns)
+let fcgHist = [], fcgY = null;
 const FCG_G = [-0.2, 0.6], FCG_FLAT = 1e-9;
 function floatCgStand(CGM, rows) {
   const last = fcgHist[fcgHist.length - 1];
   if (last && !last.b && last.in[0] === CGM[0] && last.in[1] === CGM[1]) { floatCgStand.how = 'not published again'; return [last.a[0], last.a[1]]; }
   if (last && !last.b) last.b = [CGM[0], CGM[1]];
-  const S = [CGM[0], CGM[1]];
+  if (!fcgY || fcgY.rows !== rows) fcgY = { rows, y: CGM[1] };
+  const S = [CGM[0], fcgY.y];
   const same = fcgHist.filter(h => h.b && h.rows === rows);
   const q = same[same.length - 1], p = same[same.length - 2];
   let how = 'one-step';
