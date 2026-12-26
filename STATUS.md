@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-26T23:03:51Z
+# WORKER-1 status, 2026-12-26T23:22:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -913,6 +913,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:19Z A0 REDS: reds-gc-1 re-cut taken: ref b29225027 (not fd176d679), list from 1c743c701 gc/ (only its ref line changed); still after reds-plk-4. reds-rrf-4 on line 5 of 15 (CLOUD, since 22:02Z), 0 reds so far.
 - 22:24Z A0 REDS: reds-gc-1 re-stamped again: ref d589807ee (replacing b29225027), list 958eb2773 gc/ (only the ref line changed); same place, after reds-plk-4. reds-rrf-4: line 5 CLOUD PASS (1136 s); line 6 running; 0 reds so far.
 - 23:03Z A0 REDS: box-set rule noted: this worker skips NOTHING as timing or browser - every gate on each list runs here as written (Chromium runs the page gates: SOFTGPU, GFX, PAGERIG, CLOUD, NOCONES etc. all ran in rr-4 and rrf-4); none to make up. reds-rrf-4 on line 11 of 15 (TOW), 0 reds so far.
+- 23:22Z A0 REDS: rrf-4 add: TREESHEETS taken - appended as the list's last line (16, after the retries), on the SAME build of 3774b173d (tree checked: the ref + only my ci/ commits), --jobs=1 --verbose, wall 1 h; its GATE line goes in summary.txt and lines.txt as rrf-4 add: TREESHEETS; no GATE line = NO VERDICT with the error, never PASS. reds-rrf-4 so far PASS 47 / FAIL 1: TOW FAIL (shard 1 of 3): ALTIPORT pushed off Skyline Altiport, landed OFF Glider Field 334 m in, -125 m left (completed); PERF the glider's frame 3.808 ms without the line, 6.042 ms with it. Line 12 (GARAGEIDS) running. Then plk-4, gc-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
