@@ -1,5 +1,5 @@
 reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 5 of 7 lines done; updated 19:36:33Z
+RUNNING (WORKER-10, its own container, one lane): 6 of 7 lines done; updated 20:24:28Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
@@ -14,12 +14,34 @@ PILOT PASS  | GATE PILOT: PASS ; GATE PILOT: PASS ; GATE PILOT: PASS
 SIMWORKER-PAGE PASS  | GATE SIMWORKER-PAGE: PASS
 MUDFLY PASS  | GATE MUDFLY: PASS
 RETRACT PASS  | GATE RETRACT: PASS
-SEAPLANE pending (line 05)
-STORESPOT pending (line 05)
-TAXICLEAR pending (line 05)
-TAKEOFF pending (line 05)
-ENGCONFIG pending (line 05)
-DESIGNCHECK pending (line 05)
+SEAPLANE PASS  | GATE SEAPLANE: PASS
+STORESPOT PASS  | GATE STORESPOT: PASS
+TAXICLEAR FAIL  | GATE TAXICLEAR: FAIL (13) ; GATE TAXICLEAR: PASS ; GATE TAXICLEAR: FAIL (1) ; GATE TAXICLEAR: PASS
+    FAIL 1 list:128 (Twin Otter v2) has a footprint row
+    FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+    FAIL 1 list:131 (race Jojo) has a footprint row
+    FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+    FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+    FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+    FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+    FAIL 11c the user's Cub from the altiport apron after the slope roll-on: airborne  (t 150 s, TAXI>STOP>HOLD>LINEUP)
+TAKEOFF FAIL  | GATE TAKEOFF: FAIL
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+ENGCONFIG FAIL  | GATE ENGCONFIG: FAIL
+    FAIL  trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.237 as drawn, 0.149 at the worst corner)
+    FAIL  four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.223 as drawn, 0.149 at the worst corner)
+    FAIL  the cards: pushpull: DIFFERS from the saved file (run --write after a deliberate change); trimotor: DIFFERS from the saved file (run --write after a deliberate change); four: DIFFERS from the saved file (run --write after a deliberate change)
+    FAILED: trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.237 as drawn, 0.149 at the worst corner); four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane false, join errors 0, design PASS (static margin 0.223 as drawn, 0.149 at the worst corner); the cards: pushpull: DIFFERS from the saved
+DESIGNCHECK FAIL  | GATE DESIGNCHECK: FAIL
+    VALIDATED - no FAIL row
+    FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+    DESIGNCHECK: 31/32 ok, 1 FAIL
 HULL pending (line 06)
 GAMEPREM pending (line 06)
 STORAGE pending (line 06)
@@ -30,4 +52,4 @@ STRIPSURF pending (line 06)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 5 / FAIL 3 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 7 / FAIL 7 / NO VERDICT 0 / SKIPPED 1
