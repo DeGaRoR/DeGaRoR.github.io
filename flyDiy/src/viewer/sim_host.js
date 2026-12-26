@@ -743,6 +743,7 @@ function makeSimHost(CORE, init, keptWorld) {
         break;
       }
       case 'impulse': sim.impulse(c.i, c.ix || 0, c.iy || 0, c.iz || 0); break;
+      case 'gearEmerg': if (typeof sim.gearEmergency === 'function') sim.gearEmergency(); break;   // AMPH-GEAR: the page pilot's emergency extension
       case 'cert': if (typeof sim.certStamp === 'function') sim.certStamp({ Ft: c.Ft, Fc: c.Fc }); break;   // G1831 (DMG-D2a)
       // G2400 (FREIGHT-STRAP): the load changes at a stop (delivered, the next stage's aboard): the page's list, at its step
       case 'freight': if (typeof sim.setFreight === 'function') sim.setFreight(c.adds || null); break;

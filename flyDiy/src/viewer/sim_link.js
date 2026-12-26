@@ -448,7 +448,7 @@ const SIM_LINK = (() => {
       const F = flight, sim = F.sim, V = F.view;
       const own = k => Object.getOwnPropertyDescriptor(sim, k);
       saved = {};
-      for (const k of ['t', 'totalM', 'cgPos', 'cgVel', 'wheelsOnGround', 'wheelContacts', 'stats', 'step', 'setEngine', 'impulse', 'reset', 'ctl', 'certStamp', 'dmgState', 'wetFx', 'setFreight', 'drv', 'vView', 'engView']) saved[k] = own(k);
+      for (const k of ['t', 'totalM', 'cgPos', 'cgVel', 'wheelsOnGround', 'wheelContacts', 'stats', 'step', 'setEngine', 'impulse', 'reset', 'ctl', 'certStamp', 'dmgState', 'wetFx', 'setFreight', 'drv', 'vView', 'engView', 'gear', 'gearEmergency']) saved[k] = own(k);
       const realCtl = sim.ctl, orig = { setEngine: sim.setEngine, reset: sim.reset, setFreight: sim.setFreight };
       F.realCtl = realCtl;
       ctlP = ctlProxy(realCtl);
@@ -489,6 +489,21 @@ const SIM_LINK = (() => {
         if (p && p.start && typeof sim.starterOk === 'function') c.starterOk = !!sim.starterOk(i);
         stamp(c); V.send(c);
       } });
+      // AMPH-GEAR (26 Dec): THE GEAR'S STATE TOO - the worker's (its out carries it whole: the position, moving, the squat
+      // switch, the emergency). Without it the pilot asked the page's own sim, which the worker never steps: under the physics
+      // worker - the default - it read the gear down and locked and on the ground for the whole flight, so no retract was
+      // wanted after the lift-off (the climb's !wow), an amphibian on the water waited for its wheels to read up before it
+      // rolled (for ever) and its water final read them down (GUMPS: around). The lamps, horn and swing read out already
+      if (saved.gear && typeof saved.gear.value === 'function') def('gear', { writable: true, value: () => {
+        const g = saved.gear.value(); if (!g) return null;
+        const o = sim.out || {}, pos = Number.isFinite(o.gear) ? o.gear : g.pos;
+        g.pos = pos; g.locked = pos > 0.98; g.up = pos < 0.02; g.moving = o.gearMov || 0; g.wow = !!o.gearWow;
+        g.emerg = !!o.gearEmerg || g.emerg; g.handle = realCtl.gear === 0 ? 0 : 1;
+        return g;
+      } });
+      // ...and the emergency extension is the worker's gear's (the handle down rides the ctl as before)
+      if (saved.gearEmergency && typeof saved.gearEmergency.value === 'function') def('gearEmergency', { writable: true, value: () => {
+        saved.gearEmergency.value(); const c = { cmd: 'gearEmerg' }; stamp(c); V.send(c); } });
       def('impulse', { writable: true, value: (i, ix, iy, iz) => { const c = { cmd: 'impulse', i, ix, iy, iz }; stamp(c); V.send(c); } });
       // G1831 (DMG-D2a): the certificate that lands mid-flight is the worker's sim's to stamp (the page's mirror bends nothing)
       def('certStamp', { writable: true, value: Cc => { if (!Cc || !Cc.Ft) return false; const c = { cmd: 'cert', Ft: Cc.Ft, Fc: Cc.Fc }; stamp(c); V.send(c); return true; } });
