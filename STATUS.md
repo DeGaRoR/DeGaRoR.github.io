@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-26T20:33:59Z
+# WORKER-1 status, 2026-12-26T20:40:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-fullt4-8 since 20:32:21Z
+- garage-picfresh-1d since 20:39:46Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -900,6 +901,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:46Z A0 REDS: deform-standb3-a STOPPED 18:43Z on your word (pushed 78a7b9044, STOPPED.txt): only point 1 (live 00457e2f3) built; carbon_cub_ss + stol_cub_showcase gave ERR - re-run once by hand: settle.js:25 TypeError C.genSizeKey is not a function, the line that RECORDS the first yield, so they DO yield standing on 00457e2f3 (the probe's record needs genSizeKey, absent there). Points 2-6 not run.
 - 19:11Z A0 REDS: reds-fullt4-8 PAUSED after its line 7 (19:08Z, pushed; goes on from line 8). Line 7: PASS WEARPRICE, HYDROTRIM, DMGNOSEOVER, COVERGROW, PREMISES, PILLAR, STICKERFIT; FAIL DMGFABRIC, REALBAND, ROUGHWHEEL (2), PHYSPAGES (2); DRIVE-TRIP printed no GATE line (retried alone at the list's end). reds-rr-4 RUNNING since 19:08:45Z: HEAD = 186e652de in meta.txt, build exit 0, run_gates_long made, now the DERIVED 5 planes; pushed after every line.
 - 20:33Z A0 REDS: REDS RR 4 DONE: PASS 50 / FAIL 1 / NO VERDICT 0 (claude/ci-results-reds-rr-4 c1e5bfb29; ref 186e652de in meta.txt, built, never committed; 19:08-20:32Z; memory kills 0; 46 gates + DERIVED 5: list:9, 50, 22, 104, 125 all PASS; no retries needed; run_gates_long.js deleted, run_gates.js unchanged). The ONE red: DMGDETERMINISM FAIL - census: 2 STRAY builtin sites 43_pilot.js:4022 hAt sin + cos (node tools/_core_math_sites.js --apply); every cub/jodel/metal case taxi/noseover/trunk0/trunk25/flight on+off: Chromium hash differs from node (broken counts equal but trunk0/on cub 104 vs 103); THE CORE'S Math in the page vs node: tan, atan, atan2, asin, acos, exp, log, cbrt, tanh differ (sin cos sqrt hypot pow 0). Every other gate PASS (incl. PROFILE, NOCONES, CARDESC, HISTPENDING, SOFTGPU, GFX, PAGERIG). (One proxy refusal during NOCONES: redirector.gvt1.com, Chromium's updater; harmless.) reds-fullt4-8 resumed 20:32Z from its line 8.
+- 20:40Z A0 Assist (urgent, freeze 23:15): garage-picfresh-1d RUNNING since 20:39:46Z (663cb5174 garage-picfresh-1d.txt read; ref 6a73763c9 built, never committed; reds-fullt4-8 paused in its line 8). EARLY WARNING - the gate's harness cannot see either worker: step 2 --selftest on the NEW sw.js is FAIL (4) - FRESH 599/599, SWR 98/98, OFFLINE 697/697, HASHED 586/586 - every file '(through)', IDENTICAL to step 4 on the old sw.js (also FAIL (4), so HASHED is red even on the old cache-first worker). Cause, read in the code (not patched): _picfresh_check.js ask() passes request = { url, headers } with NO method, and sw.js line 69 (both old and new) does if (req.method !== 'GET') return; - so the handler never calls respondWith. The fake request needs method: 'GET' (_picfresh_check.js ~line 63). The selftest's own mutation rows all go red as meant; SHOWN 52 player rows OK. Steps 5-10 go on as written (run_gates now; PICFRESH will be red the same way).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
