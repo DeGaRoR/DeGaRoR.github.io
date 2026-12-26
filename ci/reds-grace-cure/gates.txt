@@ -168,3 +168,8 @@
 [run_gates] 8/22 jobs done · running TREECRASH/1 274 s
 [run_gates] 8/22 jobs done · running TREECRASH/1 304 s
 [run_gates] 9/22 jobs done · running TREECRASH/2 21 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 51 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 81 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 111 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 141 s
+[run_gates] 9/22 jobs done · running TREECRASH/2 171 s
