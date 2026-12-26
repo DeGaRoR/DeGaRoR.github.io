@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T18:32:34Z (UTC)
+- updated: 2026-12-26T18:54:17Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: noseleg-p1 since 18:31Z (~2 h). A reds-release count list (A0 REDS, priority 1) goes first when it comes; noseleg-p1 then pauses between steps.
+- state: ALIVE. BUSY: reds-rr-9 (A0 REDS, TOP) since 18:53Z, one lane. Then w15preset-1 (from its top), then noseleg-p1 (resumes at its fix tree).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,9 +58,10 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- noseleg-p1 (from * Planes · fleet fixes) trees gate a9410bcc04 / fix 09b4b1471b / base e1957d192a -> claude/ci-results-noseleg-p1 (RUNNING pushed).
+- reds-rr-9 (from * A0 REDS) ref 186e652de6 (claude/a0-reds-1, the reds release; built here, never committed), list rr/reds-rr-9.txt on claude/reds-full-jobs 65cf74371a, 14 lines -> claude/ci-results-reds-rr-9. SKIPPED-TIMING (they judge a time in ms; they belong in the BOX set): DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
 ## Queue (in order)
-- w15preset-1 (from * A0 REDS) WAITING: its ref claude/pilot-w15preset-1 0fb8f8a715 is not on origin (checked 18:31Z); WAITING line pushed. Runs as soon as it is pushed, after noseleg-p1's current step.
+- w15preset-1 (from * A0 REDS) after reds-rr-9, from its top (it was STOPPED at 18:5xZ, ~12 min into the branch tree's gate line, when A0 REDS put rr-9 first; partial under stopped1/).
+- noseleg-p1 (from * Planes · fleet fixes): gate tree DONE (NOSELEG exit 1, pushed as PARTIAL); PAUSED at 18:46Z before the fix tree; resumes after w15preset-1.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
