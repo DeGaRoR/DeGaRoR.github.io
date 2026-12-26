@@ -1,16 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T20:46:08Z (UTC)
+- updated: 2026-12-26T20:55:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rr-6 L05 HERE
-- last progress: 20:46Z ringrock-1 DONE; ws615-4 dropped, ws615-5 in its slot (L06/L07); rr-6 L05 running
+- running job: reds-rr-6 L06 hold (ws546w-1) HERE
+- last progress: 20:55Z propdisc-1 queued (size note on its branch)
 - queue: reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): RUNNING HERE since 18:50Z; IMPSHARE = SKIPPED-BROWSER
 ws546w-1 (* World · airfields; 6e8065ce5, base e1957d192; 17 gates --jobs=1): in a hold between rr-6 L05 and L06; QUEUED line pushed
 (DONE since the last refresh: pavtile-1, tsprobe-1 (ls-remote e13b76e56f23), livery-ws615-2 (2 PASS). Queue after rr-6: empty.)
 livery-ws615-5 (* Livery; jobs c8461bbbd, cand c606ea945; 14 gates, ~25 min): in a hold between rr-6 L06 and L07 (ws615-4 DROPPED, covered by this); QUEUED line pushed
 engmix-5 (* Engines · heat; ef5ce6c6f; node, overnight): at the END of the queue (after rr-6), chained; QUEUED line pushed
+propdisc-1 (* Game; a055b902e2 then base e1957d192a; run_gates --all on both = ~535 gates x2, ~a day per side on one lane): after engmix-5; QUEUED with a size note on its branch - Game may send a narrower --only list to run first
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
