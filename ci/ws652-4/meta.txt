@@ -1,2 +1,5 @@
 sha: 1dbed3ce57c94f4e9137d1a5b0c39381b26b0ce1
 out: claude/ci-results-ws652-4
+19:49:26 tree /workspace/wt-weld-g1 HEAD 1dbed3ce57c94f4e9137d1a5b0c39381b26b0ce1
+19:49:28 build exit 0
+20:06:47 job4.sh exit 0 1039 s
