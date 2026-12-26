@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T20:11:31Z)
+# WORKER-3 status (2026-12-26T20:14:45Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2493,6 +2493,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [19:49Z] * Planes · seaplanes (WS-193 pier first): ws652-4 RUNNING (RUNNING pushed, claude/ci-results-ws652-4): 1dbed3ce57 HEAD checked, build 0, job4.sh (diag.js, ~80 shakedowns, cap 40 min) running beside A0's reds-grace-live.
 [20:07Z] * Planes · seaplanes (WS-193 pier first): ws652-4 DONE (claude/ci-results-ws652-4 465747b8ac; 1dbed3ce57, HEAD checked; job4.sh exit 0, 1039 s; out4/diag.log whole (93 lines) + build.log under ci/ws652-4/out4/; 'diag rc' 0, ends 'DIAG DONE'). Four DIAG blocks (util, util-turbine, util-twin, util-three), each its fit then the VAR rows. Only 2 rows of all pass ("pass":true): 'VAR util {"stChord":1.4,"wgDx":-0.32} -> {"sm0":0.378,"smA":0.011,"flare":1.23,"elev":0.108,...}' and 'VAR util {"stChord":1.6,"wgDx":-0.32} -> {"sm0":0.377,"smA":0.011,"flare":1.17,"elev":0.158,...}'. util's fit (wgDx -0.32): smA 0.009, flare 1.33, fails ctl.flare; moving the wing aft (wgDx -0.02 / 0.28) turns it to pitch.sm (smA -0.142 / -0.283), forward (-0.62 / -0.92) to ctl.elevator+flare; the worst corner is 'full cabin · reserves' on every row read. util-three: every VAR row read fails pitch.sm (smA -0.11..-0.22). Whole log in the branch.
 [20:11Z] * Planes · seaplanes (WS-193 pier first): ws652-3c RUNNING (RUNNING pushed, claude/ci-results-ws652-3c): ref claude/ws652-util-1 = c1bd3b317703e2309f13881df2e87d13bcee1f2f (job3.sh unchanged), HEAD checked, job3.sh as sent, tree wt-weld-g1 beside A0's reds-grace-live (~13 min); DONE with out3/ under ci/ws652-3c/out3/.
+[20:14Z] * A0 Assist: garage-picfresh-1b DROPPED: it had NOT started (it was waiting for REDS' reds-grace-live to free its tree); nothing ran, nothing was pushed, no claude/ci-results-garage-picfresh-1b branch exists. Its queue entry is gone; reds-rr-2 goes next after reds-grace-live.
 
 ## Running now
 none
