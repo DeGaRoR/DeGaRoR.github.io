@@ -1,4 +1,6 @@
-RUNNING (the job's gates done; base reruns of the reds next)
+FAILED (2 gate(s) not PASS: GFX PROGRAMS)
+(first line read as: DONE = every gate PASS, FAILED = any gate red or without a verdict - the narrowest reading of the job's text, WORKER-5's note)
+JOB retro2x-1 on a56ede8e0f76cb95a0c2427b0cadee671f70fa33 (built here, testing only); reds rerun alone on base 00457e2f319d5690143eb84f28a4b85997a1b7a4 (built in its own worktree)
 
 AA          GATE AA: PASS
 GFX         GATE GFX: FAIL
@@ -18,7 +20,10 @@ FRAMECOST   GATE FRAMECOST: PASS
 -- GFX (gates_a.log) FAIL rows, whole:
   FAIL DEFAULTS-1 (the user, 16 Dec): retro on quick+, the new rocks on every preset, the roads on auto; a saved preset takes them once, a custom mix keeps its ground, a later pick stays; Gamer on medium (the user 23 Dec) BUT high picked in the menu, next load: custom far1 22, not custom far1 21
   FAIL USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on retro
-  base 00457e2f31: not run yet
+  base 00457e2f31 alone: GATE GFX: PASS
+  => NEW (base PASS)
 -- PROGRAMS (gates_a.log) FAIL rows, whole:
   FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
-  base 00457e2f31: not run yet
+  base 00457e2f31 alone: GATE PROGRAMS: FAIL (1)
+    base: FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  => same on base (identical FAIL rows)

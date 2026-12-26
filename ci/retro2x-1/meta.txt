@@ -1,5 +1,5 @@
 JOB retro2x-1 (* World · airfields): ref a56ede8e0f76cb95a0c2427b0cadee671f70fa33 (claude/retro2x-test-1); git rev-parse HEAD in the worktree: a56ede8e0f76cb95a0c2427b0cadee671f70fa33; base for reds: 00457e2f319d5690143eb84f28a4b85997a1b7a4
-start 2026-12-26T19:22:50Z; RUNNING
+start 2026-12-26T19:22:50Z; end 2026-12-26T19:32:31Z; last command exit 0
 cmd: cd flyDiy && node tools/build.js && mkdir -p ../ci/retro2x-1 && node tools/run_gates.js --no-build --only=AA,GFX,PROGRAMS,CLOUDGHOST,BOOT,EXPERIENCE,PACE,HWCOV,GLLOSS,DMGFPS,POSEBACK,FMIST,SKIN --jobs=1 > ../ci/retro2x-1/gates_a.log 2>&1; node tools/run_gates.js --no-build --only=FRAMECOST --jobs=1 > ../ci/retro2x-1/gates_b.log 2>&1
 a red gate: run alone on base (its own worktree, built, testing only): node tools/run_gates.js --no-build --only=<GATE> --jobs=1
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine; builds never committed
