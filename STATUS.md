@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T18:22:20Z (UTC)
+- updated: 2026-12-26T18:23:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: pavtile-1 HERE
-- last progress: 18:22Z pavtile-1 started (RUNNING line pushed)
+- last progress: 18:23Z tsprobe-1 queued after pavtile-1
 - queue: pavtile-1 (* World · airfields; 2fba3b6a1, base c53db56b1): RUNNING HERE since 18:22Z; GLLOSS = SKIPPED-BROWSER
+tsprobe-1 (* Garage · phone UI; c0b07bd6e; INSTANT probe at 8 GB, alone): after pavtile-1, chained; QUEUED line pushed
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
