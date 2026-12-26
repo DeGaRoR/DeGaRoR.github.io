@@ -661,7 +661,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // third quad just short of the far plane (its own flat depth, no gl_FragDepth: the ground is refused before the shader runs): the sky samples of a
   // pixel whose mist is the ground's get the cloud of the nearest texel that saw the sky, less what the first quad laid. In the open sky (the five
   // keys all the sky's) it ends after five reads
-  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM, uKSel; uniform mat4 uInvProj, uCamMat;
+  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM, uKSel, uStripSky; uniform mat4 uInvProj, uCamMat;
     ${DZ_GLSL}
     ${RP_GLSL}
     float dist(float dz) { return dzW1(dz); }
@@ -711,7 +711,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
             vec2 uv = clamp(vUv - ov * 1.02 - sign(ov) * 3.0 * uTexel, vec2(0.0), vec2(1.0)); float k = texture2D(uKeyTex, uv).r;
             // STRIP-SKY (b06, A0 26 Dec - the user's demo: "wrong pieces at the left edge when turning"; the box: a block of a ridge at the leading edge
             // laid over with pale cloud): the old screen's edge texel lends its mist only when it saw a surface - a sky texel's cloud is the sky's, never a peak's
-            if (k < lim && k < 0.0009 * dzW1(uDZ.x > 0.5 ? 0.0 : 1.0)) { best = k; u4 = texture2D(uCloudTex, uv); if (uPM < 0.5) u4.rgb *= u4.a; }
+            if (k < lim && (uStripSky < 0.5 || k < 0.0009 * dzW1(uDZ.x > 0.5 ? 0.0 : 1.0))) { best = k; u4 = texture2D(uCloudTex, uv); if (uPM < 0.5) u4.rgb *= u4.a; }
           }
           if (best < 0.0) { float near = lim; vec2 at = vec2(0.0);
             for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 uv = b + vec2(float(i), float(j)) * uTexel; float k = texture2D(uKeyTex, uv).r; if (k < near) { near = k; best = k; at = uv; } }
@@ -721,7 +721,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
           float tk = texture2D(uKeyTex, vUv).g * 1000.0;   // the sky texel's cloud: its mean distance (m, the march's gTm)
           // (STRIP-SKY: in the strip a turn brings in, no frame before saw this surface or its distance - its forest mist alone, one frame, not the sky's cloud by the far plane's distance)
           float W = dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
-          c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : abs(ov.x) + abs(ov.y) > 0.0 ? c * texture2D(uKeyTex, vUv).b : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3) * clamp((dm - 0.5 * tk) / max(0.5 * tk, 1.0), 0.0, 1.0)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns - only the part of the cloud IN FRONT of it: none while the pixel is nearer than half the cloud's mean distance tk (key.g), all from tk on. WS-405 (21 Dec): the whole share painted a column lying BEYOND a ridge 25-40 km off (82 km far plane) on it - a pale band cut at a fixed angle where the key turns from ridge to sky, "the clouds showing through" the mountains)
+          c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : uStripSky > 0.5 && abs(ov.x) + abs(ov.y) > 0.0 ? c * texture2D(uKeyTex, vUv).b : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3) * clamp((dm - 0.5 * tk) / max(0.5 * tk, 1.0), 0.0, 1.0)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns - only the part of the cloud IN FRONT of it: none while the pixel is nearer than half the cloud's mean distance tk (key.g), all from tk on. WS-405 (21 Dec): the whole share painted a column lying BEYOND a ridge 25-40 km off (82 km far plane) on it - a pale band cut at a fixed angle where the key turns from ridge to sky, "the clouds showing through" the mountains)
         #endif
         #ifdef OVER
         if (kSel > kSky) discard;   // the first quad laid the sky's own
@@ -882,7 +882,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     compMat = compOf('sky / clouds / composite', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG() });
     underMat = compOf('sky / clouds / composite under', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth });
     overMat = compOf('sky / clouds / composite over', { vertexShader: OVER_VERT, fragmentShader: COMP_FRAG('OVER'), depthTest: true });
-    for (const m of [compMat, underMat, overMat]) Object.assign(m.uniforms, { uPrevDP, uRPP, uPS, uPSp, uCraftM });   // CRAFT-RP (RP_GLSL is in the composite too)
+    for (const m of [compMat, underMat, overMat]) Object.assign(m.uniforms, { uPrevDP, uRPP, uPS, uPSp, uCraftM, uStripSky });   // CRAFT-RP (RP_GLSL is in the composite too)
     compMesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), compMat); compMesh.frustumCulled = false; compMesh.renderOrder = 1e6; compMesh.visible = false; compMesh.name = 'cloudComposite';
     underMesh = new THREE.Mesh(compMesh.geometry, underMat); underMesh.frustumCulled = false; underMesh.renderOrder = 1e6 + 1; underMesh.name = 'cloudUnder'; compMesh.add(underMesh);   // FOG-UNDER
     overMesh = new THREE.Mesh(compMesh.geometry, overMat); overMesh.frustumCulled = false; overMesh.renderOrder = 1e6 + 2; overMesh.name = 'cloudOver'; compMesh.add(overMesh);   // FOG-OVER
@@ -918,6 +918,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   const V4 = () => ({ value: (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4() : null });
   const uRPP = V4(), uPS = V4(), uPSp = V4(), uPrevDP = { value: (typeof THREE !== 'undefined' && THREE.Matrix4) ? new THREE.Matrix4() : null };
   let crPrev = null; const crPrevC = [0, 0, 0];
+  const uStripSky = { value: 1 };   // STRIP-SKY's dial: S.stripSky 0 (?cldstrip=0) - the strip a turn brings in as before (an A/B in one page)
   const uCraftM = { value: null };   // CRAFT-MASK: last frame's craft texels (R8, the scene target's size), null: none - CRAFT-RP off
   // (S.depthRP: live, a rig's A/B in one page)
   // WS-405 (rpDepth): the plain read nearer than a limit - the aeroplane and the cockpit, which ride with the eye. S.rpNear -1 (the default):
@@ -1021,6 +1022,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   const rpNearOf = () => (S.rpNear < 0 ? (S.rpNearAuto > 0 ? S.rpNearAuto : RP_NEAR_DEF) : Math.max(0, +S.rpNear || 0));
   const uRPNear = { value: rpNearOf() };
   let rpN = 0, rpW = 0, rpH = 0; const rpEye = [0, 0, 0];
+  S.stripSky = 1; try { if (new URLSearchParams(location.search).get('cldstrip') === '0') S.stripSky = 0; } catch (e) {}
   S.depthRP = 1; S.craftRP = 1; try { if (new URLSearchParams(location.search).get('cldcraft') === '0') S.craftRP = 0; } catch (e) {} try { if (new URLSearchParams(location.search).get('cldrp') === '0') S.depthRP = 0; } catch (e) {}
   // WS-304 (COMP_FRAG kSel): the composite's depth from the texel its colour leans on; ?cldsel=0 (or S.depthSel 0, live) the nearest texel's, as before; 1: no FOG-DISC, 2: no FOG-UNDER, 3: no FOG-OVER - the A/B
   S.depthSel = 4; try { if (new URLSearchParams(location.search).get('cldsel') === '0') S.depthSel = 0; } catch (e) {}
@@ -1458,7 +1460,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     const dep = depthFor(r, target);   // G1532: a copy at zero samples (never the attachment the composite draws into)
     if (!dep) { if (main) { rpN = 0; hN = 0; } return; }   // WS-224: the copy could not run - no clouds this frame, never the feedback loop
-    U.uDepth.value = dep;
+    U.uDepth.value = dep; uStripSky.value = S.stripSky ? 1 : 0;
     U.uInvProj.value.copy(camera.projectionMatrixInverse);
     U.uCamMat.value.copy(camera.matrixWorld);
     U.uCamPos.value.setFromMatrixPosition(camera.matrixWorld);
