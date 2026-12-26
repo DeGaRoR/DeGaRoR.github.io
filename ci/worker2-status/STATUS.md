@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 21:26Z
+# WORKER-2 status, 2026-12-26 21:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
-- **picfix-mask-1**, started 21:26Z: RUNNING picfix-mask-1: started 21:26 UTC
+- **reds-rrf-7**, started 21:44Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1162,6 +1162,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:19 reds-rr-7: line 4 DMGCLUSTERS FAIL, TAILWHEEL FAIL (1), PROPCLEAR and DMGWIND PASS; line 5 done. NEW picfix-skin-1 (A0 REDS, a ready for tonight: world/picfix-skin a48c9fd04 14 gates, and base e1957d192 the same minus SMALLSKIN). It came after rr-7 had started, so rr-7 pauses at its next line boundary (after line 6), picfix-skin-1 runs, then rr-7 resumes
 - 21:01 DONE picfix-skin-1: branch a48c9fd04, 14 gates: 13 PASS, NODUMMY FAIL. Base e1957d192, 13 gates: 12 PASS, NODUMMY FAIL with the same row ('no reference to the retired figure outside the load migration [tools/engconfig_fixtures.js:32 DUMMY]'). So the branch adds no red. reds-rr-7 RESUMED 21:01 at line 7
 - 21:26 reds-rr-7 DROPPED (A0 REDS: the release tree is frozen), pushed after line 7: line 8 BOOTLIFT was stopped mid-run. NEW picfix-mask-1 (A0 REDS for * World: world/picfix cb66c7157, 5 gates) STARTED 21:26. NEW reds-rrf-7 (TOP PRIORITY: the frozen tree's count, rrf/reds-rrf-7.txt from aa731691d, read; ref 3774b173d) is queued right after it, in its own worktree /workspace/wtrrf
+- 21:44 DONE picfix-mask-1 (cb66c7157): CLOUDSOFT, CLOUDGHOST, SMALLSKIN, COMMITHYGIENE PASS; CLOUDCRAFT FAIL (the TAXI and PARKED Astra rows, verbatim on its branch). reds-rrf-7 STARTED 21:44. NEW reds-plk-7 (Brutus-4: claude/plant-look-1 7d8ae4b91, plk/ from 4e7fb62aa, read) queued after it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1170,6 +1171,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| picfix-mask-1 | 21:43 | end | HEAD cb66c71574cb4efbc3d4c5ee87e87ec67f9343d8 (world/picfix on origin now: ee5d7fd6bf3966b38d8ed52487c58e27bb42fd98); build exit 0; GATE CLOUDSOFT: PASS; GATE CLOUDGHOST: PASS; GATE CLOUDCRAFT: FAIL; GATE SMALLSKIN: PASS; GATE COMMITHYGIENE: PASS; DONE picfix-mask-1: GATE CLOUDSOFT: PASS GATE CLOUDGHOST: PASS GATE CLOUDCRAFT: FAIL GATE SMALLSKIN: PASS GATE COMMITHYGIENE: PASS |
 | picfix-skin-1 | 21:01 | end | DONE picfix-skin-1: branch SMALLSKIN: PASS WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS / base WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS; branch: HEAD a48c9fd04012298872eba19f08ae6f17a2a4d894; branch: build exit 0; base: HEAD e1957d192a46e09ff299bcc73bb32e49b884e126; base: build exit 0; -- branch: every  |
 | parkbrake-1 | 18:50 | end | DONE parkbrake-1: branch INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS / base INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS; branch: HEAD 6b93b5d8160689998dc4a82796d8c27d2baf229f; branch: build exit 0; base: HEAD d99873f0c9d704122ad291e5aefc232ecc959616; base: build exit 0; -- branch: every GATE line and every FAIL row, word for word; GATE INPUT: PASS; GATE COCKPITCTL: PASS; GATE COMMITHYGIENE: PASS; GATE PANEL: PASS; -- base: every GATE line and every FAIL row, word for word; GATE INPUT: PASS; GATE COCKPITCTL: PASS; GATE COMMITHYGIENE: PASS |
 | destto-recut3 | 18:42 | end | WORKER-2 reading: shard 0/3 FAIL (1 failure, 744 s), shard 1/3 PASS (1362 s), shard 2/3 PASS (508 s); run_gates: DESTTO FAIL 1362.2 s [3 shards]. The one FAIL row is shard 0's "air:metal: no heading step" row, quoted below.; HEAD e8771cc696826229d5089d89be0e44eac6e79b61 (claude/pilotreds-1-recut-3 on origin now: e8771cc696826229d5089d89be0e44eac6e79b61); build exit 0; GATE DESTTO: FAIL; GATE DESTTO: PASS; GATE DESTTO: PASS; -- the "no heading step" rows:; 51:  FAIL air:metal: no heading step: the track turns no faster than that bank turns it - 137.21 x at t=733 (1155.0 deg/s at 34 m/s); DONE d |
