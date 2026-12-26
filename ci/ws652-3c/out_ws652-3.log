@@ -1,0 +1,23 @@
+START 20:11:07
+build rc 0
+gates rc 0
+BIRTH {"id":"util","ok":false,"fails":["design: ctl.elevator=-0.038 ctl.flare=1.41"],"cowl":"radial","model":"P&W R-985","gear":"taildragger","deck":12.01,"sm":0.31,"empty":992.89,"Vs":89.21,"hop":"ok 25.33 s","fit":{"wgDx":-0.6,"s1Z":1.712,"s1Drop":0.565,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.712,"s2Drop":0.22,"s1Drop":0.565}}
+BIRTH {"id":"util-turbine","ok":false,"fails":["design: ctl.elevator=-0.044 ctl.flare=1.41"],"cowl":"turbine","model":"P&W PT6A-20","gear":"taildragger","deck":12.68,"sm":0.28,"empty":785.33,"Vs":83.06,"hop":"ok 12.88 s","fit":{"wgDx":-0.83,"s1Z":1.433,"s1Drop":0.565,"passes":3},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.433,"s2Drop":0.22,"s1Drop":0.565}}
+BIRTH {"id":"util-trike","ok":false,"fails":["design: ctl.elevator=-0.042 ctl.flare=1.41"],"cowl":"radial","model":"P&W R-985","gear":"tricycle","deck":1.14,"noseShare":0.28,"tipBack":14.54,"sm":0.32,"empty":1002.49,"Vs":89.52,"hop":"ok 24.52 s","fit":{"wgDx":-0.58,"s1Z":1.178,"s1Drop":0.519,"s2Drop":0.645,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.178,"s2Drop":0.645,"s1Drop":0.519}}
+BIRTH {"id":"util-cargo","ok":false,"fails":["design: ctl.elevator=-0.031 ctl.flare=1.41"],"cowl":"radial","model":"P&W R-985","gear":"taildragger","deck":12.43,"sm":0.29,"empty":1071.2,"Vs":91.68,"hop":"ok 27.37 s","fit":{"wgDx":-0.75,"s1Z":1.536,"s1Drop":0.625,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.536,"s2Drop":0.22,"s1Drop":0.625}}
+BIRTH {"id":"util-twin","ok":false,"fails":["design: pitch.Vh=0.179 ctl.elevator=-0.114 ctl.flare=1.33","hop: no lift-off in 120 s (STOPPED) - the pilot: out-of-energy (the engine seized at t=19 s — engines stopped)"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.22,"noseShare":0.16,"tipBack":16.31,"sm":0.21,"empty":1427.81,"Vs":87.52,"hop":"no lift-off in 120 s (STOPPED) - the pilot: out-of-energy (the engine seized at t=19 s — engines stopped)","fit":{"s1Z":-0.4,"s2Drop":0.493,"passes":3},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":-0.4,"s2Drop":0.493,"s1Drop":0.33}}
+BIRTH {"id":"util-twin-radial","ok":false,"fails":["design: pitch.Vh=0.179 ctl.elevator=-0.08 ctl.flare=1.34","hop: no lift-off in 120 s (STOPPED) - the pilot: rejected-takeoff (ran off the end at V=49.0 still on the wheels — will not unstick)"],"cowl":"radial","model":"Vedeneyev M-14P","gear":"tricycle","deck":1.22,"noseShare":0.15,"tipBack":14.57,"sm":0.19,"empty":1649.19,"Vs":90.65,"hop":"no lift-off in 120 s (STOPPED) - the pilot: rejected-takeoff (ran off the end at V=49.0 still on the wheels — will not unstick)","fit":{"s1Z":-0.4,"s2Drop":0.493,"passes":3},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":-0.4,"s2Drop":0.493,"s1Drop":0.33}}
+BIRTH {"id":"util-three","ok":false,"fails":["design: ctl.elevator=-0.148 ctl.flare=1.33"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.23,"noseShare":0.26,"tipBack":20.35,"sm":0.29,"empty":1712.55,"Vs":92.94,"hop":"ok 16.8 s","fit":{"wgDx":-1.44,"s1Z":0.126,"s1Drop":0.48,"s2Drop":0.63,"passes":3},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":0.126,"s2Drop":0.63,"s1Drop":0.48}}
+BIRTH {"id":"util-twin3","ok":false,"fails":["design: pitch.Vh=0.192 ctl.elevator=-0.126 ctl.flare=1.32","stance: nose wheel carries 1 % (5-40)","stance: tip-back angle 0.6 deg (>= 12)"],"cowl":"turbine","model":"P&W PT6A-20","gear":"tricycle","deck":1.19,"noseShare":0.01,"tipBack":0.6,"sm":0.23,"empty":1500.75,"Vs":88.81,"hop":"ok 29.28 s","fit":{"wgDx":-2.5,"s1Z":-0.4,"s2Drop":0.493,"passes":3},"rows":{"noseH":1.07,"noseKeelFollow":1,"noseW":0.97,"s1Z":-0.4,"s2Drop":0.493,"s1Drop":0.33}}
+BIRTH {"id":"util-floats","ok":false,"fails":["design: ctl.elevator=-0.026 ctl.flare=1.41"],"cowl":"radial","model":"P&W R-985","gear":"floats","deck":0,"sm":0.31,"empty":1074.13,"Vs":91.84,"hop":"n/a (floats: the land strip)","fit":{"wgDx":-0.61,"fltDrop":1.35,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":2.04,"s2Drop":0.22,"s1Drop":0.33}}
+BIRTH {"id":"util-low","ok":false,"fails":["design: ctl.elevator=-0.019 ctl.flare=1.41"],"cowl":"radial","model":"P&W R-985","gear":"tricycle","deck":1.1,"noseShare":0.24,"tipBack":15.89,"sm":0.31,"empty":1015.03,"Vs":90.2,"hop":"ok 26.43 s","fit":{"wgDx":-0.66,"s1Z":1.19,"s1Drop":0.519,"s2Drop":0.644,"passes":2},"rows":{"noseH":1,"noseKeelFollow":1,"noseW":1,"s1Z":1.19,"s2Drop":0.644,"s1Drop":0.519}}
+BIRTHS DONE
+GATE COMMITHYGIENE: PASS
+GATE STARTER: PASS
+GATE PARTS: PASS
+GATE DESIGN: PASS
+GATE NEWPLANE: PASS
+GATE NEWPLANE-BUILDS: PASS
+BATTERY: PASS
+END 20:31:59
+DONE-WS652-3
