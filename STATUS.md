@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T19:31:56Z (UTC)
+- updated: 2026-12-26T19:53:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rr-6 HERE
-- last progress: 19:31Z ws546w-1 slotted between rr-6 L05/L06
+- running job: reds-rr-6 L04 HERE
+- last progress: 19:53Z livery-ws615-3 DONE; rr-6 L04 (CLOUD) running
 - queue: reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): RUNNING HERE since 18:50Z; IMPSHARE = SKIPPED-BROWSER
-livery-ws615-3 (* Livery; jobs 32e2ed90f, cand cfe24c6ca; ~25 min): in a hold between rr-6 L03 and L04; QUEUED line pushed
 ringrock-1 (* World · rocks & ground; 371ff6204, base 1f9745aa2; ~30 min): in a hold between rr-6 L04 and L05; QUEUED line pushed
 ws546w-1 (* World · airfields; 6e8065ce5, base e1957d192; 17 gates --jobs=1): in a hold between rr-6 L05 and L06; QUEUED line pushed
 (DONE since the last refresh: pavtile-1, tsprobe-1 (ls-remote e13b76e56f23), livery-ws615-2 (2 PASS). Queue after rr-6: empty.)
@@ -147,6 +146,7 @@ engmix-5 (* Engines · heat; ef5ce6c6f; node, overnight): at the END of the queu
 - pavtile-1 (* World · airfields; 2fba3b6a1, base c53db56b1; HERE 18:21Z-18:45Z): DONE 4 PASS / 2 FAIL / 0 NV + GLLOSS SKIPPED-BROWSER; PROGRAMS FAIL (1) row 3 and FRAMECOST FAIL (4) cb.onBeforeRender 4->7 - BOTH the same on base c53db56b16; out claude/ci-results-pavtile-1
 - tsprobe-1 (* Garage · phone UI; c0b07bd6e; HERE 18:45Z-18:50Z alone): DONE; build 0; probe exit 1 (expected); TS/seed lines in summary; ls-remote e13b76e56f23; out claude/ci-results-tsprobe-1
 - livery-ws615-2 (* Livery; cand 1b5471cfe; 18:50Z-18:51Z, in a hold between rr-6 L02/L03): livery-ws615-2 DONE; SKINMAT PASS, COMMITHYGIENE PASS; partprobe no errors (cub 2 meshes, pa28 3 meshes); out claude/ci-results-livery-ws615-2
+- livery-ws615-3 (* Livery; cand cfe24c6ca; 19:38Z-19:52Z in a hold between rr-6 L03/L04): livery-ws615-3 DONE; 12 PASS / 1 FAIL / 0 NV; SKINMAT FAIL NEW (base PASS) 'top-dir: the panel offers across / along only from the top...'; EDBUGS PASS (the script misread its info line); partprobe ok; out claude/ci-results-livery-ws615-3
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
