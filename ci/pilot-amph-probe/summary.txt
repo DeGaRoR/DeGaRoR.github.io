@@ -3,3 +3,7 @@ RUNNING since 2026-12-26T18:19:09Z - pilot-amph-probe (from * A0 REDS) at [CLOUD
 TypeError: Cannot read properties of undefined (reading 'find')
 == amph_A_sea (exit 1, 0 s)
 TypeError: Cannot read properties of undefined (reading 'find')
+== amph_B_circuit (exit 1, 16 s)
+ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
+  if (!to) throw new Error('unknown aerodrome ' + o.to);
+Error: unknown aerodrome CIRCUIT

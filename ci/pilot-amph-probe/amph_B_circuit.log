@@ -1,0 +1,17 @@
+ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
+/tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools/pilot_trace.js:163
+  if (!to) throw new Error('unknown aerodrome ' + o.to);
+           ^
+
+Error: unknown aerodrome CIRCUIT
+    at Object.runTrace (/tmp/claude-0/s/877877209957/scratchpad/w_amph/flyDiy/tools/pilot_trace.js:163:18)
+    at Object.<anonymous> (/tmp/claude-0/s/877877209957/scratchpad/w_amph/ci/amph/amph_probe.js:24:16)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
