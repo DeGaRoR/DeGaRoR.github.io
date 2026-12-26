@@ -1,4 +1,6 @@
-QUEUED propdisc-1 on WORKER-7 at 2026-12-26T20:54:59Z (not started): behind reds-rr-6 (A0 REDS' top priority, running now) and engmix-5 (queued before it).
+QUEUED propdisc-1 (2026-12-26T21:26:49Z): card side MOVED to 6af29e6ebf (A0 via REDS; a055b902e2 never started here, so nothing to stop). Next: card step 1 = CRASHCAM alone on 6af29e6ebf (build, no checkout after it), its FAIL rows and selftest lines word for word; then reds-rrf-6 (REDS: the frozen release, top priority); then the rest of the battery, card then master e1957d192a.
+WHY not the whole card battery tonight: ~535 gates on one lane is about a day (the release count spreads the same set over ~10 workers). Send a narrower --only list to run in step 1 if you want more than CRASHCAM tonight.
+
 SIZE: --all on a055b902e2 = 535 registered gates, then the same on e1957d192a. The reds release count splits that set over ~10 workers at 2-3 h each,
 so on one lane this is about a day per side. Here it cannot be one 'run_gates --all --jobs=2' as written:
  - the browser and timing gates (the BOX set: the GPU set, the timing gates, PILOTPAGE, plus every gate that drives page_rig/plane_shot) would be SKIPPED-BROWSER;
