@@ -1,0 +1,3 @@
+sha: 1b8a79919a745cb345d9bc234ef57f7ca610a1a6
+out: claude/ci-results-reds-c2-5
+21:56:08 PARKED by A0 (via A0 REDS): WS-464 taken out of Brutus-4; parked until Brutus-4 is live; not run
