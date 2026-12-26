@@ -22,7 +22,7 @@ const SETU = [
   ["util", { class: "util" }], ["util-turbine", { class: "util", engType: "turbine" }],
   ["util-trike", { class: "util", gear: "trike" }], ["util-cargo", { class: "util", mission: "cargo" }],
   ["util-twin", { class: "util", engArch: "twin" }], ["util-twin-radial", { class: "util", engArch: "twin", engType: "radial" }],
-  ["util-three", { class: "util", engArch: "three" }], ["util-four", { class: "util", engArch: "four" }],
+  ["util-three", { class: "util", engArch: "three" }], ["util-twin3", { class: "util", engArch: "twin", bays: 4 }],
   ["util-floats", { class: "util", gear: "floats" }], ["util-low", { class: "util", wing: "low", gear: "trike" }],
 ];
 const SET = process.argv.includes("--set=util") ? SETU : SET0;
