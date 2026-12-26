@@ -1,1 +1,10 @@
-RUNNING destto-recut3: started 18:19 UTC
+HEAD e8771cc696826229d5089d89be0e44eac6e79b61 (claude/pilotreds-1-recut-3 on origin now: e8771cc696826229d5089d89be0e44eac6e79b61); build exit 0
+GATE DESTTO: FAIL
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+  FAIL air:metal: no heading step: the track turns no faster than that bank turns it - 137.21 x at t=733 (1155.0 deg/s at 34 m/s)
+
+-- the "no heading step" rows:
+51:  FAIL air:metal: no heading step: the track turns no faster than that bank turns it - 137.21 x at t=733 (1155.0 deg/s at 34 m/s)
+
+DONE destto-recut3: GATE DESTTO: FAIL GATE DESTTO: PASS GATE DESTTO: PASS 
