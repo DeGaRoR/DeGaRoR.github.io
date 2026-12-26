@@ -1,0 +1,6 @@
+ARDENT {"case":"skis_packed","leg":"land","build":"pc6_skis.json","surface":"packed","mass":1482,"fuelL":144,"persona":"expert","firstYield":{"t":801.28,"ph":"STOPPED","V":0.22,"tail":{"s":177.5,"off":1.5,"clr":0.15,"ground":1051.9},"cg":{"s":183.1,"off":3.1},"reason":null},"damage":{"yields":111,"breaks":0,"over":false,"reason":null},"phase":"STOPPED","t":803.9,"maxSkiSinkCm":1.6,"maxSoftZcm":1.6,"skiPos":[1,1],"landing":{"run":262,"sink":-1.3,"V":21.5,"offCentre":0,"pastAim":13,"k":1,"three":true,"onStrip":false,"tdIn":26,"stopLeft":-78},"stopLeft":-78,"says":["1.4 pivot: a turn of 93 deg that the wheels (16.4 m) cannot steer on the route - turning on the spot","267.2 vx-climb: ground ahead above the aeroplane — climbing at Vx 29.0 m/s until clear","280.7 strip-short: 210 m of strip for a 198 m landing run — landing short-field, no margin","800.9 off-the-strip: touched 26 m in, stopped 78 m past the end of 210 m (3 m off the centreline)"],"wallS":811}
+
+mt_strip: 210 x undefined m, ends 1020.0 / 1038.9 m; persona expert
+| case | surface | mass kg | leg | result | roll m | V kt | to 15 m | strip left | sink cm (ski / deepest) | skis | damage |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| skis_packed | packed | 1482 | landing | STOPPED (3-pt), td 26 m in | 262 | 42 | sink -1.3 m/s | -78 | 1.6 / 1.6 | 1 1 | 111 y / 0 b |

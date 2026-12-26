@@ -1,0 +1,39 @@
+* Pilot · reds -> A0 / * Pilot: results, 26 Dec (claude/ci-results-pilotreds-recut-b2). Read only, no source change, no ready.
+
+1. SKISARDENT PACKED LANDING: bisect over 871 first-parent merges (f64361295 17 Nov .. brutus-3 6365c00b1)
+   First bad merge: [49] dc742075c "train L40G-BONUS: merge origin/claude/ready/tow-launch-l40f-2" (17 Nov).
+     [48] fc25aee4e GOOD: STOPPED (3-pt), td 26 m in, strip left -78, 111 yields / 0 breaks, first yield STOPPED 0.22 m/s.
+     [49] dc742075c BAD : OVER broke up (fuselage parted, TPB off the core), 4988 yields / 13 breaks,
+                          first yield in TAXI at t 81.93 s, 8.28 m/s, at s 9271.5 / off -6634.1 (ground 29.4 m), NOT on the strip.
+     53 deform-l40a-reds and 54 joint-tether are NOT the cause (50, 52, 53 already bad, identical to 49).
+   Which part of 49 (mutants on 49 / on 48, each a full traced packed landing):
+     mA  49, slope-normal contact OFF (30_solver.js)        : taxi yield still at 8.28 m/s, but STOPPED, -78, 532 y / 0 b
+     mC  48 + 49's 30_solver.js only                         : no taxi yield; STOPPED, -79, 1146 y / 1 b (first yield 1.71 m/s at the stop)
+     mH  49 with 48's tools/fixtures/island_jolene.json      : STOPPED, -79, 1146 y / 1 b (as mC)
+     mI  48 + 49's 30_solver.js + island_jolene.json         : 4988 y / 13 b, first yield TAXI 8.28 m/s = 49 EXACTLY
+     mB  49 with 48's packs + media/world, mD 49 with 48's cage/gear generators, mE 49 with 48's src/vehicle: all = 49 (not it)
+   CAUSE: two changes in 49 together.
+     (a) the island record's roads re-levelled: ecd32bd62 "TOW-LAUNCH 2a: Jolene's roads joined (the user: 'join the roads')
+         - 50 junctions, level-checked" (only layers.roads changes; 120 roads both sides) -> (inferred: the record changes nothing else) the PC-6's taxi meets the new
+         road surface at s 9271 m and its members yield at 8.28 m/s;
+     (b) TOW-LAUNCH's slope contact (30_solver.js "THE GROUND PUSHES ALONG ITS NORMAL", 12 Nov): on non-flat ground the
+         spring/damper push along the terrain normal and friction lives in the tangent plane -> the same taxi breaks 13 members.
+   Neither alone breaks the airframe (a alone: 532 yields, 0 breaks; b alone: 1 break at a walking-pace stop).
+   NOTE: this is a 17 Nov TAXI event. Today's red on brutus-3 is at the BANK (first yield 6.83 m/s in ROLLOUT at [580] 16 Dec,
+   touch 31 m in at 22.8 m/s). The taxi damage was gone by 16 Dec, so this bisect does NOT explain today's overrun; that is
+   the Pilot's item 2a (the landing planner reads the sheet, not the ski law). Owner of (a)+(b) if it recurs: World (roads)
+   with the solver's slope contact (TOW-LAUNCH). Logs: skisardent/.
+
+2. TAXICLEAR shard 0, "list:128/129/131 has a footprint row" + "checked against 49 of 52" + "no row for a card the list
+   does not show (list:4, 24, 38, 102, 108, 110, 122)": red on BOTH base d99873f0c and recut-2. NOT the pilot's taxi path.
+   The frozen table GP_PARKED_FOOT (src/core/25_airfield.js) was cooked from the default list on 24 Dec 12:28 (4c800d5ce,
+   T2 World). The list then moved under it: REGROUP R1b + R3a 9bf8366c2 (24 Dec 19:33) hid 24/38/102/108/110/122 (+4),
+   and REGROUP added list:128 Twin Otter v2, 129 Beaver C-IYUK, 131 race Jojo. No commit on master e1957d192 / brutus-3
+   re-cooks it since (last 438bd7d18, a comment). Owner: World (re-cook GP_PARKED_FOOT with tools/parked_feet.js).
+
+3. SKIS 7 def rows: CLOSED on master by Planes, 095120949 "SKIS re-blessed on brutus-3 d99873f0c (A0's grant, read by
+   REDS): seven defs, one inert leaf" (merged 39510d90a). The card's leaf (cage.fltKitPrevDrop), not the pilot.
+
+4. DESTTO: left to the Pilot (claude/pilot-destto-1 ae70eb6b71 on WORKER-5). My recut-3 DESTTO run was stopped.
+
+Publishing is a separate step and always takes the user's yes.
