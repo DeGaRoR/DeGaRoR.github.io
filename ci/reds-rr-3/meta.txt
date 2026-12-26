@@ -10,3 +10,5 @@ line 3 start 2026-12-26T18:47:42Z
 line 3 end 2026-12-26T19:20:08Z exit 0
 line 4 start 2026-12-26T19:20:10Z
 paused after line 3 2026-12-26T19:20:13Z (deform-grace2 first, A0 REDS)
+resumed at 2026-12-26T20:18:26Z after deform-grace2
+line 4 end 2026-12-26T20:24:13Z exit 0
