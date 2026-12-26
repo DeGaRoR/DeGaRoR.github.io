@@ -1,6 +1,6 @@
-2026-12-26T19:23:01Z
-RUNNING: retro2x-1 since 19:2xZ 26 Dec (* World · airfields; a56ede8e0f; 13 gates + FRAMECOST, --jobs=1; reds rerun alone on base 00457e2f31) | DONE today: deform-standdiag 4086e87f9 (7 cards probed on live e1957d192a), liftground-1 017c51d65 (P and B: FAIL 4 / PASS 0 / NV 0 each, rows nearly all on both sides) | Deform queue: empty - dmgint-2 7c5e93583, dmge-3 33950c4c2, scar2h-2 06c71f465, ccub-2 dc6acd6b4 all ran before the saving mode | NOT to run here: deform-grace (A0 REDS: on W4/W3) | HELD by A0 REDS until released: reds-full4b-3; WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
-QUEUE PLACES: 1 retro2x-1 (here) / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
+2026-12-26T19:32:57Z
+RUNNING: retro2x-1 since 19:2xZ 26 Dec (* World · airfields; a56ede8e0f; 13 gates + FRAMECOST, --jobs=1; reds rerun alone on base 00457e2f31) | next: deform-touch (* Deform via A0 REDS; f66714bef8, ~30 min) | DONE today: deform-standdiag 4086e87f9, liftground-1 017c51d65 (P and B: FAIL 4 / PASS 0 / NV 0 each) | Deform queue otherwise empty - dmgint-2, dmge-3, scar2h-2, ccub-2 all ran | NOT to run here: deform-grace (on W4/W3) | HELD by A0 REDS until released: reds-full4b-3; WORKER-5 holds reds-fullt4-5 (lines 5-15) and -6 with it, as the same physics counts - say if they should run | MOVED/STOPPED: deform-settle-2 (MOVED to W1), deform-settle | no helpers
+QUEUE PLACES: 1 retro2x-1 (here) / 2 deform-touch / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
