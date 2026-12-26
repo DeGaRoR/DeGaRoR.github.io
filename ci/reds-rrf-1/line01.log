@@ -1,0 +1,20 @@
+=== COMMITHYGIENE ===
+note: 9 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build 5ae93e964461 (512 named inputs) in /tmp/flydiy-built-DlEFZE
+  the working tree's outputs are NOT this source's build: index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js (run node tools/build.js)
+  HEAD 3774b173df's committed index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js differ from the fresh build
+  the outputs were last committed in e1957d192a "brutus-3 (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab/, chunks (aft"
+  build inputs moved since e1957d192a: 4 committed (flyDiy/src/viewer/garage.js, flyDiy/tools/_cage_float.js, flyDiy/tools/_cage_ui.js, flyDiy/tools/build.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js)
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.8 s
+BUILT     FAIL     2.5 s
+total              3.3 s
+
+BATTERY: FAIL — never deliver red.
