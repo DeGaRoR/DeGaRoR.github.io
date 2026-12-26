@@ -18,3 +18,4 @@ end of the arm A re-run 2026-12-26T18:22:02Z
   node ci/amph/amph_probe.js flyDiy/tools A w1 900 jolene cb_sea > amph_A_back.log
   node ci/amph/amph_probe.js flyDiy/tools B HOME 480 > amph_B_circuit.log
   node ci/amph/amph_probe.js flyDiy/tools B cb_sea 900 jolene w1 > amph_B_sea.log
+  node ci/amph/amph_probe.js flyDiy/tools B w1 900 jolene cb_sea > amph_B_back.log

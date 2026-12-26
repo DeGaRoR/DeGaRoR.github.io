@@ -1,0 +1,38 @@
+ARM B BUILD gear.type floats | floats.amph true | gear.retract {"time":12,"act":"hydraulic","emerg":"pump","lift":{"mains":0.2096,"nose":0.456}}
+t 0 ROLL      agl  handle 0 gear {"up":false,"locked":true,"wow":false,"handle":0} onG 3
+t 1 ROLL      agl  handle 0 gear {"up":false,"locked":false,"wow":false,"handle":0} onG 3
+t 12 ROLL      agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 3
+t 20 ROLL      agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 3
+t 40 ROLL      agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 2
+t 42 LIFTOFF   agl  handle 1 gear {"up":false,"locked":false,"wow":false,"handle":1} onG 0
+t 52 CLIMB     agl  handle 1 gear {"up":false,"locked":false,"wow":false,"handle":1} onG 0
+t 54 CLIMB     agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 56 CLIMB     agl  handle 0 gear {"up":false,"locked":false,"wow":false,"handle":0} onG 0
+t 57 ENROUTE   agl  handle 0 gear {"up":false,"locked":false,"wow":false,"handle":0} onG 0
+t 60 ENROUTE   agl  handle 0 gear {"up":false,"locked":false,"wow":false,"handle":0} onG 0
+t 67 ENROUTE   agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 80 ENROUTE   agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 100 ENROUTE   agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 120 ENROUTE   agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 140 ENROUTE   agl  handle 0 gear {"up":true,"locked":false,"wow":false,"handle":0} onG 0
+t 154 DOWNWIND  agl  handle 1 gear {"up":true,"locked":false,"wow":false,"handle":1} onG 0
+t 155 DOWNWIND  agl  handle 1 gear {"up":false,"locked":false,"wow":false,"handle":1} onG 0
+t 160 DOWNWIND  agl  handle 1 gear {"up":false,"locked":false,"wow":false,"handle":1} onG 0
+t 166 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 180 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 200 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 220 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 233 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 1
+t 234 DOWNWIND  agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 236 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 2
+t 240 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 1
+t 257 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 258 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":true,"handle":1} onG 1
+t 259 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 260 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 280 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 300 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 320 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+t 340 ROLLOUT   agl  handle 1 gear {"up":false,"locked":true,"wow":false,"handle":1} onG 0
+SUMMARY {"outcome":"capsized","verdicts":["51.8s vx-climb: ground ahead above the aeroplane — climbing at Vx 31.1 m/s until clear","57s terrain-turn: the ground ahead climbs faster than the aeroplane — turning at 33 m","57s protocol-overridden: the left-hand circuit declared at Cabin Strip is flown right-hand — the terrain on that side","57s terrain-react: the ground ahead stands within 46 m of the plan on ENROUTE - climbing to 441 m (planned 137)","151.1s terrain-react: the ground ahead stands within 46 m of the plan on ENROUTE - climbing to 414 m (planned 413)","234.6s ceiling-accepted: still climbing 0.39 m/s — flying the circuit at 476 m","234.7s terrain-react: the ground ahead stands within 46 m of the plan on DOWNWIND - climbing to 794 m","235.5s out-of-energy: the engine seized at t=236 s, 0 m up — an emergency: gliding to Cabin Strip, 1296 m away - a glider's circuit, right-hand, landing heading 156 deg","255.9s capsized: on its back in ROLLOUT at 16.3 m/s (bank -91 deg) - after \"forced-landing\"","343.9s off-the-strip: touched 731 m in, stopped 636 m past the end of 383 m (1388 m off the centreline)"],"takeoff":{"run":457,"Vlo":29.2,"lifts":1,"qMax":8.3},"landing":{"sink":3.76,"V":5,"VoverVs":0.19,"pastAim":671,"off":1178.3,"run":288,"three":false,"drift":1.01}}
+RESULT arm B outcome capsized t 343.8 handle up/down changes 1 / 2 phases >>>>>>>
