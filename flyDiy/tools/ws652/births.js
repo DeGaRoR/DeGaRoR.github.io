@@ -8,15 +8,24 @@ const T = path.join(__dirname, '..'); process.chdir(T);
 const OUT = path.resolve(process.argv[2] || '/tmp/ws652'); fs.mkdirSync(OUT, { recursive: true });
 const only = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
 const NL = require(path.join(T, '_newplane_lib.js')); NL.init();
-const SET = [
-  ['ul1', { class: 'ul1' }], ['ulm', { class: 'ulm' }], ['lsa', { class: 'lsa' }], ['eab', { class: 'eab' }],
-  ['n23', { class: 'n23' }], ['sail', { class: 'sail' }],
-  ['lsa-tail', { class: 'lsa', gear: 'tail' }], ['ulm-trike', { class: 'ulm', gear: 'trike' }],
-  ['eab-inline', { class: 'eab', engType: 'inline' }], ['eab-vee', { class: 'eab', engType: 'vee' }],
-  ['eab-electric', { class: 'eab', engType: 'electric' }], ['n23-radial', { class: 'n23', engType: 'radial' }],
-  ['n23-turbine', { class: 'n23', engType: 'turbine' }], ['n23-twin', { class: 'n23', engArch: 'twin' }],
-  ['eab-trike-low', { class: 'eab', gear: 'trike' }],
+const SET0 = [
+  ["ul1", { class: "ul1" }], ["ulm", { class: "ulm" }], ["lsa", { class: "lsa" }], ["eab", { class: "eab" }],
+  ["n23", { class: "n23" }], ["sail", { class: "sail" }],
+  ["lsa-tail", { class: "lsa", gear: "tail" }], ["ulm-trike", { class: "ulm", gear: "trike" }],
+  ["eab-inline", { class: "eab", engType: "inline" }], ["eab-vee", { class: "eab", engType: "vee" }],
+  ["eab-electric", { class: "eab", engType: "electric" }], ["n23-radial", { class: "n23", engType: "radial" }],
+  ["n23-turbine", { class: "n23", engType: "turbine" }], ["n23-twin", { class: "n23", engArch: "twin" }],
+  ["eab-trike-low", { class: "eab", gear: "trike" }],
 ];
+// WS-652 part 2: the Utility / cargo births (--set=util)
+const SETU = [
+  ["util", { class: "util" }], ["util-turbine", { class: "util", engType: "turbine" }],
+  ["util-trike", { class: "util", gear: "trike" }], ["util-cargo", { class: "util", mission: "cargo" }],
+  ["util-twin", { class: "util", engArch: "twin" }], ["util-twin-radial", { class: "util", engArch: "twin", engType: "radial" }],
+  ["util-three", { class: "util", engArch: "three" }], ["util-four", { class: "util", engArch: "four" }],
+  ["util-floats", { class: "util", gear: "floats" }], ["util-low", { class: "util", wing: "low", gear: "trike" }],
+];
+const SET = process.argv.includes("--set=util") ? SETU : SET0;
 for (const [id, ch] of SET) {
   if (only.length && !only.includes(id)) continue;
   let r;
