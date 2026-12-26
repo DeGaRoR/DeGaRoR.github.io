@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (5 of 14 lines done) - PASS 18 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
+RUNNING - IN PROGRESS (6 of 14 lines done) - PASS 19 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 186e652de6dbe748e4f416f056008338247e62f0, claude/a0-reds-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt): DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
 
@@ -29,7 +29,7 @@ ALTIPORT           FAIL   | GATE ALTIPORT: PASS; GATE ALTIPORT: FAIL (2); GATE A
     FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
-CABINFAR           not run yet
+CABINFAR           PASS
 DMGHEAL            not run yet
 SIMDIVERGE         not run yet
 TOW                SKIPPED-TIMING (a wall-clock row: PERF 'the glider frame with the line under 1.5x + 0.3 ms', _tow_check.js:206)

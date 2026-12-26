@@ -8,3 +8,5 @@ line 03 start 19:26:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 03 exit 0 19:27:09Z
 line 04 start 19:27:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
 line 04 exit 1 19:53:30Z
+line 05 start 19:53:32Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+line 05 exit 0 20:07:57Z
