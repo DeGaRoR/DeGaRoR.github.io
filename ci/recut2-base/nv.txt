@@ -1,0 +1,1 @@
+TOUR no GATE line in the first run; the rerun alone: no GATE line either (exit 1)
