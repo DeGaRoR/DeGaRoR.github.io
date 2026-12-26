@@ -560,6 +560,7 @@ const GATES = [
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
   { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
+  { id: 'CRASHCAM', file: '_crashcam_check.js', argv: ['--selftest'], tier: 'core', wall: 5 },   // B22 (26 Dec): the camera after a crash - any camera input of the player's stops the wreck's drift (one row per input kind)
   // G2044-G2046 (DMG-SETTLE): a wreck's pieces lie ON the ground at rest (the user: "the pieces hover") - on the Cub, the
   // Jodel and the metal Cessna's 30 m/s trunk break-ups, 15 s: every detached piece's lowest node within +1 / -6 cm of
   // the ground (the boxes' third chords meet it at the drawn surface: 61_gen_frame `so`, 30_solver rC), its flown-snapshot

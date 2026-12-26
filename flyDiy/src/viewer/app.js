@@ -7505,6 +7505,7 @@
     if (!(OFF && OFF.eye)) wreckEye(D);
     wreckCrew(D);
     // G1868: the orbit the cockpit rule cut to turns slowly round the wreck (WRECK_DRIFT rad/s) until the player takes it
+    if (WK.drift && camHandStick()) camHand('stick');      // B22: a stick's look stops it as the mouse does
     if (WK.drift) { if (cam.mode === 'orbit') azT += WRECK_DRIFT * frameDt(); else WK.drift = false; }
     WK.ms.frame = performance.now() - t0;
   }
@@ -7559,6 +7560,15 @@
     }
   }
   const WRECK_DRIFT = 0.14;                                // G1868: ~8 degrees a second
+  // B22 (the user, 26 Dec: "ensure that the auto rotation after crash can be stopped with manual controls override"): ANY
+  // camera input of the player's stops the wreck's drift at once and for good (the next crash arms it again): a press or a
+  // drag on the view (mouse or touch), a pinch, the middle / right drag, the wheel, the view key and buttons, a stick's look
+  // hat or axes. Only the turn stops: the eye eases to where it was already going, so the picture never jumps
+  const CAM_HAND_KINDS = ['pointer', 'drag', 'touch', 'pinch', 'pan', 'wheel', 'view', 'stick'];
+  function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } }
+  const camHandStick = () => { const HI = typeof window !== 'undefined' && window.FLYDIY_INPUT; if (!HI || !HI.val) return false;
+    for (const k of ['headLookL', 'headLookR', 'headLookU', 'headLookD', 'headYaw', 'headPitch']) if (Math.abs(+HI.val(k) || 0) > 0.05) return true;
+    return false; };
   // the visual frame (the model group's) to the frame's own (design) coordinates, at rest: og + B (v + off + oRest)
   function wreckToDef() {
     const N2 = def.nodes, R2 = def.refs, avg = ids => { const o = [0, 0, 0]; for (const i of ids) for (let j = 0; j < 3; j++) o[j] += N2[i].p[j] / ids.length; return o; };
@@ -10220,6 +10230,7 @@
   let pinchMid = null, tapT = 0;
   canvas.addEventListener('pointerdown', e => {
     flReveal = 0;                      // a hand on it ends the roll-out shot
+    camHand('pointer');                // B22: ...and the wreck's drift
     if (!inGarage && director.on) director.stop();   // A9: ...and the director's cuts
     if (edSit.visible && !edEye && (e.button === 1 || e.button === 2)) {
       panD = { x: e.clientX, y: e.clientY, base: edPan.clone() };
@@ -10495,6 +10506,7 @@
   canvas.addEventListener('pointercancel', e => { downAt = null; endTouch(e); });
   canvas.addEventListener('pointermove', e => {
     if (panD) {
+      camHand('pan');   // B22
       // world metres per screen pixel at the target distance
       const wpp = 2 * dist * Math.tan(camera.fov * Math.PI / 360)
         / Math.max(1, canvas.clientHeight || canvas.height);
@@ -10529,12 +10541,14 @@
     if (!touches.has(e.pointerId)) return;
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (touches.size === 1) {
+      camHand(e.pointerType === 'touch' ? 'touch' : 'drag');   // B22
       azT += (e.clientX - px) * 0.006; elT += (e.clientY - py) * 0.006;
       // inside, you can look at your own feet and straight up at the skylight
       elT = edEyeOn() ? Math.max(-1.45, Math.min(1.45, elT))
                       : Math.max(inGarage ? -0.35 : -1.2, Math.min(1.4, elT));   // G439: down to the floor (the room clamp is the stop); G441: under the aeroplane in flight (the ground stops it in placeCamera)
       px = e.clientX; py = e.clientY;
     } else if (touches.size === 2) {
+      camHand('pinch');   // B22
       const [a, b] = [...touches.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (pinch0 > 0) distT = Math.max(edEyeOn() ? 0.12 : ORBIT_MIN,
@@ -10558,6 +10572,7 @@
   });
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
+    camHand('wheel');   // B22
     // ONE PAIR OF BOUNDS, not two. The wheel said [4, 120] and the pinch said
     // [4, 200], which is a difference nobody chose; they agree now, and both
     // shrink to a cabin's worth of travel when the camera is inside one.
@@ -11320,6 +11335,7 @@
   // the view key walks the camera flyout's own list, skipping a cockpit the
   // build cannot offer (flEyeWhy says why, exactly as the pill does)
   function flCamNext() {
+    camHand('view');   // B22: the view key (input.js viewNext) and the eye button
     if (inGarage || !FL.ready) return;
     const DMn = driveOn();
     const ks = DMn ? (DMn.eyeLoc && DMn.eyeLoc() ? ['chase', 'cockpit', 'orbit'] : ['chase', 'orbit'])   // TOW-LAUNCH: driving, the chase, the driver's eye (B.1) and the free orbit
@@ -21702,7 +21718,7 @@
       flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free')
                          .filter(c => !(window.PROFILE && window.PROFILE.wsHide && window.PROFILE.wsHide('cam', c.k))).map(c => ({ label: c.k, value: c.k,
                                        why: c.k === 'cockpit' ? eyeWhy : null })),
-              o => o.value === cam.mode, o => flCamMode(o.value));
+              o => o.value === cam.mode, o => { camHand('view'); flCamMode(o.value); });   // B22: the view buttons stop the drift
       // G441 (A4): the head look, as a switch (the L key presses it; Escape leaves it)
       if (cam.mode === 'cockpit' && window.HEAD_CAM && window.HEAD_CAM.lock) {
         flRow(body, 'head look');
