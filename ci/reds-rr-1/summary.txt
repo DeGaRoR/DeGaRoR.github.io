@@ -1,1 +1,1 @@
-QUEUED reds-rr-1 (* A0 REDS; now a PREVIEW, A0's order 19:09Z) on WORKER-4: NOT STARTED yet, so no line to pause: line 0 of 15 run. It runs after reds-grace-cure (A0's order, to the front) and garage-picfresh-1 (A0 Assist, front slot). Ref 186e652de6 checked; list copied as list.txt; README read.
+DROPPED reds-rr-1 (the preview) on WORKER-4 at 21:25Z, never started (0 of 15 lines run): A0 REDS froze the release tree and sent reds-rrf-1 in its place.
