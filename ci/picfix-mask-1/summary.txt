@@ -1,1 +1,10 @@
-RUNNING picfix-mask-1: started 21:26 UTC
+HEAD cb66c71574cb4efbc3d4c5ee87e87ec67f9343d8 (world/picfix on origin now: ee5d7fd6bf3966b38d8ed52487c58e27bb42fd98); build exit 0
+GATE CLOUDSOFT: PASS
+GATE CLOUDGHOST: PASS
+GATE CLOUDCRAFT: FAIL
+GATE SMALLSKIN: PASS
+GATE COMMITHYGIENE: PASS
+  FAIL TAXI (Astra): a hangar door's post inside the craft's sphere is read where it stands (72 of 88 rays off by > 2 m / 10 %; the old read 5) - it does not ride with the craft
+  FAIL PARKED (Astra): a parked plane's wing inside the craft's sphere is read where it stands (62 of 184 rays off by > 2 m / 10 %; the old read 10) - it does not ride with the craft
+
+DONE picfix-mask-1: GATE CLOUDSOFT: PASS GATE CLOUDGHOST: PASS GATE CLOUDCRAFT: FAIL GATE SMALLSKIN: PASS GATE COMMITHYGIENE: PASS 

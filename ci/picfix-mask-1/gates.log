@@ -1,0 +1,209 @@
+[run_gates] 4/5 jobs done · running CLOUDSOFT 30 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 60 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 90 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 120 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 150 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 180 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 210 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 240 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 270 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 300 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 330 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 360 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 390 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 420 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 450 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 480 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 510 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 540 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 570 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 600 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 630 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 661 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 691 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 721 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 751 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 781 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 811 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 841 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 871 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 901 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 931 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 961 s
+[run_gates] 4/5 jobs done · running CLOUDSOFT 991 s
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:45553/flyDiy/index.html?gfx=potato
+  .    boot gone after 68 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"the old hangar"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 7 to build"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":true,"current":"first light 295 / 295"}
+  .    fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+  .    Go pressed (2 of 8), the cover up 116 s so far
+  .    fly check after press 2: sim t 0.01666666666666668 -> 0.049999999999999815, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.74,618.24]; in the chase frame true {"x":0,"y":0,"z":0.0255,"front":true,"dist":19.64}
+  ok   [potato] 4 the boot and fly(): flying, the AA rendering
+  ok   [potato] 5 the scene target at zero samples with a depth texture (before null, after {"tier":"msaa4","mark":0,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [potato] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":49,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":62,"err":0,"rebind":0,"dc":1})
+  ok   [potato] 7 no page exception from the load through the frames (0)
+  .    [potato] 487 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:40727/flyDiy/index.html?gfx=potato
+  .    boot gone after 57 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:copy"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 7 to build"}
+  .    the cover is up (112 s): {"up":true,"state":"loading","busy":false,"current":"your aeroplane's shaders"}
+  .    fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+  .    Go pressed (2 of 8), the cover up 114 s so far
+  .    fly check after press 2: sim t 0.01666666666666668 -> 0.049999999999999815, body fl2 mode-fly
+  .    flying; the aircraft (cgPos) at [-152.14,31.74,618.24]; in the chase frame true {"x":0,"y":0,"z":0.0255,"front":true,"dist":19.64}
+  ok   [aaoff] 4 the boot and fly(): flying, the AA rendering
+  .    [aaoff] GFX.set(aa, off): "off"
+  ok   [aaoff] 5 the scene target at zero samples with a depth texture, the AA tier switched msaa4 -> off live, the page not reloaded (before {"tier":"msaa4","mark":1,"rt":{"samples":0,"depth":true,"w":960,"h":540}}, after {"tier":"off","mark":1,"rt":{"samples":0,"depth":true,"w":960,"h":540}})
+  ok   [aaoff] 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0 (before {"active":true,"ready":true,"copies":55,"err":0,"rebind":0,"dc":1}, after {"active":true,"ready":true,"copies":68,"err":0,"rebind":0,"dc":1})
+  ok   [aaoff] 7 no page exception from the load through the frames (0)
+  .    [aaoff] 531 s
+GATE CLOUDSOFT: PASS
+=== CLOUDGHOST ===
+1. the source
+  ok   RP_GLSL: rpDepth, the plain read when off
+  ok   a ray off the screen last frame (the strip a turn brings in) is SKY: marched whole, hidden by this frame's depth test
+  ok   the second read: the point at that depth, moved by the eye
+  ok   the march reads its depth (tScene, the key) through rpDepth
+  ok   the composite's upsample weighs by the same depth
+  ok   rpW1: last frame's axis distance brought to this frame's eye and axis
+  ok   the second quad draws exactly where the depth test refused the first
+  ok   the third quad (the sky's cloud beside a crown) stands, and is on by default
+  ok   it stands just short of the far plane and is depth-tested: the sky's samples alone
+  ok   the second and the third quad agree on where the sky starts (0.9 of the far plane: a hillside is never taken for it)
+  ok   a rim against the sky with no nearer neighbour gets the sky's mist by its own distance, never bare
+  ok   the history's bounds come from this surface's texels alone (the white line at the old screen's edge)
+  ok   RP_GLSL in the march and the composite
+  ok   the march and the composite share the uniforms
+  ok   draw(): last frame's matrix swapped in, then this frame's kept, before the march
+  ok   a mirror or a capture (not the main eye) reads the plain way
+  ok   a paused pass forgets the last frame
+  ok   only the same target size reprojects
+  ok   ?cldrp=0: as it was
+2. the measure (the box): retired 8 Dec (the stored GPU record; tools/retired/README.md)
+3. WS-405: a near aeroplane in front of a cloud keeps its own depth
+  ok   rpDepth: a surface nearer than uRPNear on its own spot is read plainly where the craft's move is not known (march and composite: one function)
+  ok   the march and the three composites share uRPNear
+  ok   the limit follows the aeroplane by default (S.rpNearAuto, set by the game each frame), read at every draw
+  ok   until the game has said: 80 m, a DC-3 in the chase (viewDist 1.4 x 29 m + its far wingtip); ?cldnear=0 is the A/B, ?cldnear=N a fixed N
+  ok   app.js sets S.rpNearAuto every world frame: the eye to the CG + half the span + a margin
+  ok   the defect, modelled: read by the move alone, 213 of the aeroplane's 725 pixels see the SKY (the cloud behind laid over them)
+  ok   with the limit the game sets (26.0 m): 0 of 725 see the sky - the aeroplane hides the cloud behind it
+  ok   the crown 400 m off still reads where its ray was (WS-149 kept): 1520 of 1520 pixels
+  ok   a DC-3 at 120 m, modelled: the move alone 90 of 1252 pixels see the sky; a fixed 80 m limit 90
+  ok   with the limit the game sets (144.5 m): 0 of 1252
+  ok   the cockpit view (limit 16.0 m): 130 of 1120 pixels saw the sky by the move alone, 0 now
+4. WS-405 part 2: a far ridge across the key's ridge-to-sky switch has no step
+  ok   the sky fallback reads the cloud's mean distance (key.g = gTm, the march's own)
+  ok   the distance share counts only the cloud in front: none nearer than half its mean distance, all from it on
+  ok   19 Dec kept: a texel that saw another surface does not blend in (the white line along the strip)
+  ok   19 Dec kept: the strip a turn brings in takes the nearer neighbour's mist (the GreaterDepth quad) - only a neighbour that saw a surface; none: its forest mist alone (STRIP-SKY)
+  ok   the defect, modelled: the old fallback laid 0.30 more cloud alpha on the ridge above the switch than below
+  ok   now: the step across the switch is 0.000 (the forest mist on both sides: the deck lies beyond the ridge)
+  ok   a cloud IN FRONT (mean 1 km, the ridge 3 km): the whole share by the ridge's distance, as on 19 Dec
+37/37 checks
+GATE CLOUDGHOST: PASS
+=== CLOUDCRAFT ===
+1. the source
+  ok   RP_GLSL declares the craft's move, its spheres and its mask
+  ok   WS-405's plain read only when there is no craft move (a mirror, the garage, ?cldcraft=0)
+  ok   a ray through the craft's sphere
+  ok   the craft read by its own move: a short march (this pixel's own depth, then six starts along its sphere), each start read twice more, kept while every read stays on it (the farther of two that hid one another)
+  ok   returned in the world read's terms (rpW1 gives back t)
+  ok   the world's read that lands on a texel that WAS the craft is SKY (the mask, not the sphere: a post inside it is read where it stands)
+  ok   the craft's march takes only texels that were the craft (both reads)
+  ok   no mask: no CRAFT-RP (WS-405 as before)
+  ok   the craft stamps bit 0x80 (the editor's highlight keeps 1 and 2)
+  ok   PER DRAW: the flown mesh stamps in its own onBeforeRender, unstamps in onAfterRender, and chains the hooks it found (SMALL-SKIN's)
+  ok   glazing and a prop disc do not stamp (the world through the windscreen stays world); a material with its own stencil is left alone
+  ok   the mask: the scene target's own depth-stencil texture, one triangle with the stencil test EQUAL the bit, three's state reset after
+  ok   draw(): the mask from LAST frame's stamps first, then this frame's stamps for the scene pass after it
+  ok   a paused pass takes the stamps off
+  ok   the game hands its root (the flight only)
+  ok   the march and the three composites get them
+  ok   draw() sets them for the main eye; a paused pass forgets the craft
+  ok   ?cldcraft=0: WS-405 as it was
+  ok   the game hands its pose (poseModel's, this frame), centre and sphere every frame
+1b. the stamp per draw (node: the real stampHook and craftStamp on three objects)
+  ok   the stamp's code found in clouds.js
+  ok   the flown body's draw stamps 0x80 (128)
+  ok   its parked twin, drawn with the SAME material, does not stamp, and the material carries no stamp between draws
+  ok   the glazing (transparent, no depth write) does not stamp: the world through the windscreen stays world
+  ok   the hook that was there before still runs (SMALL-SKIN's bind swap)
+  ok   no craft (the garage, a paused pass): nothing stamps
+2. the camera moves (node: the real craftRP, the shader's read)
+  ok   craftRP found in clouds.js
+  ORBIT  new: 4 wrong of 3600 rays (124 on the craft now, 1 off 0.6-5 m); old (WS-405): 20 wrong
+  CHASE  new: 1 wrong of 3600 rays (120 on the craft now, 0 off 0.6-5 m); old (WS-405): 12 wrong
+  TAXI   new: 12 wrong of 14400 rays (921 on the craft now, 6 off 0.6-5 m); old (WS-405): 95 wrong; the static thing (88 rays): new 72 off, without the mask 54, old 5 off
+  PARKED new: 12 wrong of 14400 rays (921 on the craft now, 6 off 0.6-5 m); old (WS-405): 90 wrong; the static thing (184 rays): new 62 off, without the mask 80, old 10 off
+  BANK   new: 5 wrong of 3600 rays (122 on the craft now, 0 off 0.6-5 m); old (WS-405): 81 wrong
+  ok   ORBIT: the clouds read this frame's craft (4 wrong by > 5 m or craft for sky, <= 5 % of 124: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+  ok   CHASE: the clouds read this frame's craft (1 wrong by > 5 m or craft for sky, <= 5 % of 120: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+  ok   BANK: the clouds read this frame's craft (5 wrong by > 5 m or craft for sky, <= 5 % of 122: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+  ok   TAXI: the clouds read this frame's craft (12 wrong by > 5 m or craft for sky, <= 5 % of 921: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+  ok   PARKED: the clouds read this frame's craft (12 wrong by > 5 m or craft for sky, <= 5 % of 921: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+  FAIL TAXI (Astra): a hangar door's post inside the craft's sphere is read where it stands (72 of 88 rays off by > 2 m / 10 %; the old read 5) - it does not ride with the craft
+  FAIL PARKED (Astra): a parked plane's wing inside the craft's sphere is read where it stands (62 of 184 rays off by > 2 m / 10 %; the old read 10) - it does not ride with the craft
+  ok   the mutant: CRAFT-RP without the mask (26 Dec eve's sphere test) fails TAXI (54 of 88 post rays off) - the gate sees what the mask is for
+  ok   the mutant: WS-405's plain read fails ORBIT (20) and BANK (81), > 10 % of the craft's rays - the gate sees the defect it guards
+  33/35 rows
+GATE CLOUDCRAFT: FAIL
+(exit code 0)
+=== SMALLSKIN ===
+1. the source
+  ok   every character instance is skinned small (crew, passengers: one build)
+  ok   the picture's draw swaps the bind inverse in and back
+  ok   so do the shadows' draws
+  ok   the editor's highlight copy draws with the same
+  ok   the module hands smallSkinMesh out
+2. the flight (node: the real smallSkin, the GPU's float32)
+  ok   smallSkin found in _cage_char.js
+  at 10 km, 2 m a frame: SMALL-SKIN 0.000 mm; three's attached bind 2.058 mm (a face 0.8 m away at 5K: 7.5 px)
+  ok   SMALL-SKIN: the face within 0.05 mm of its place (0.000 mm)
+  ok   the mutant: three's attached bind misses by more than 0.5 mm (2.058 mm) - the gate sees the defect it guards
+  ok   between draws the bind inverse is three's own (inverse(matrixWorld))
+  ok   the CPU's read of the skin (applyBoneTransform) gives the true place (5.2e-8 m)
+  10/10 rows
+GATE SMALLSKIN: PASS
+=== COMMITHYGIENE ===
+note: 183 commit(s) since origin/master (merge-base 00457e2f3)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+CLOUDSOFT PASS  1018.4 s
+CLOUDGHOST PASS     0.2 s
+CLOUDCRAFT FAIL     0.9 s
+SMALLSKIN PASS     0.1 s
+COMMITHYGIENE PASS     5.9 s
+total           1025.5 s
+wall            1018.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1
