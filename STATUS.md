@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T18:23:03Z (UTC)
+- updated: 2026-12-26T18:47:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: pavtile-1 HERE
-- last progress: 18:23Z tsprobe-1 queued after pavtile-1
-- queue: pavtile-1 (* World · airfields; 2fba3b6a1, base c53db56b1): RUNNING HERE since 18:22Z; GLLOSS = SKIPPED-BROWSER
-tsprobe-1 (* Garage · phone UI; c0b07bd6e; INSTANT probe at 8 GB, alone): after pavtile-1, chained; QUEUED line pushed
-(reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
+- running job: tsprobe-1 HERE
+- last progress: 18:47Z pavtile-1 DONE; tsprobe-1 running; reds-rr-6 next (livery-ws615-2 inside it between L02/L03)
+- queue: tsprobe-1 (* Garage · phone UI; c0b07bd6e; INSTANT probe at 8 GB): RUNNING HERE alone since 18:45Z (~8 min)
+reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): next, chained; IMPSHARE = SKIPPED-BROWSER
+livery-ws615-2 (* Livery; jobs 4e9fda49f, cand 1b5471cfe; ~10 min): runs between rr-6 L02 and L03 (rr-6 holds for it), so it does not wait hours and nothing runs beside rr-6
+(DONE since the last refresh: pavtile-1 (4 PASS / 2 FAIL, both the same on base). DROPPED/moved earlier: see finished.)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -141,6 +142,7 @@ tsprobe-1 (* Garage · phone UI; c0b07bd6e; INSTANT probe at 8 GB, alone): after
 - engmix-2 (* Engines · heat; 5c019431f2, fix 3a51bcd7a in it; HERE 15:36Z): DONE; build 0; ENGMIX: FAIL (3) - rear-flange mass move, cost move, NO-OPS unknown key; reply (summary + whole engmix.log) in ci/engmix-2/reply.txt; out claude/ci-results-engmix-2
 - engmix-3 (* Engines · heat; 6ecc9a5ec; HERE 15:44Z-16:00Z): DONE; ENGMIX PASS; AB 107/107 identical, 0 DIFF; specs 106/1 (cessna172r_floats ENOENT); reply in ci/engmix-3/reply.txt; out claude/ci-results-engmix-3
 - garage-crownspread-1 (* A0 Assist for * Garage; 1cc4a21f6; HERE 18:11Z-18:16Z): DONE; dash selftest FAIL (4) 'spread SHAPE' rows; gates PARTS/PANEL/QSCUT/CLIP PASS, DASH FAIL (4) the same rows; 3 quickshots rc 0, six PNGs; out claude/ci-results-garage-crownspread-1
+- pavtile-1 (* World · airfields; 2fba3b6a1, base c53db56b1; HERE 18:21Z-18:45Z): DONE 4 PASS / 2 FAIL / 0 NV + GLLOSS SKIPPED-BROWSER; PROGRAMS FAIL (1) row 3 and FRAMECOST FAIL (4) cb.onBeforeRender 4->7 - BOTH the same on base c53db56b16; out claude/ci-results-pavtile-1
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
