@@ -1,0 +1,1 @@
+RUNNING reds-rrf-1 (* A0 REDS, TOP PRIORITY, frozen tree) on WORKER-4 since 21:25Z: own container, no helper, starting now. reds-grace-cure STOPPED and the reds-rr-1 preview DROPPED on A0 REDS' order. Ref 3774b173df checked; list rrf/reds-rrf-1.txt @ aa731691d5 copied as list.txt; README read.
