@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-26T21:59:37Z
+# WORKER-1 status, 2026-12-26T22:19:40Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -54,7 +54,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-plk-4  ref=7d8ae4b9188664a39cbaecbaeda25fe208c19350
-- reds-gc-1  ref=fd176d6794166e0d9001f827bb421fc321dcb846
+- reds-gc-1  ref=b29225027f9e6abb91c78bc0bf6a34f130fcb20d
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -910,6 +910,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:28Z A0 REDS: reds-rrf-4 (the FROZEN release count) RUNNING since 21:28:05Z: aa731691d rrf/README.txt + rrf/reds-rrf-4.txt read; ref 3774b173d checked, HEAD in meta.txt; build exit 0; 49 gates + DERIVED 5 in 14 lines + retries; pushed after every line; ends REDS RRF 4 DONE with the counts. reds-rr-4 had NO leftovers (it ended REDS RR 4 DONE 50/1/0 at 20:32Z), nothing to drop. reds-fullt4-8 paused in its line 9 (PARKED; lines 1-8 pushed; line 9 runs again after).
 - 21:44Z A0 REDS: reds-plk-4 taken (4e7fb62aa plk/README.txt + plk/reds-plk-4.txt read; ref 7d8ae4b91 claude/plant-look-1; 46 gates + DERIVED 5, the same lines as rr-4): queued right after reds-rrf-4's DONE, before fullt4-8; push after every line, REDS PLK 4 DONE with the counts. reds-rrf-4 now on its DERIVED planes (list:9, 50, 22 exit 0; 104 running).
 - 21:59Z A0 REDS: reds-gc-1 taken (ef5f335eb gc/README.txt + gc/reds-gc-1.txt read; ref fd176d679 claude/perf-groundceil-2; 27 lines: BUILT,COMMITHYGIENE before the build, then build, DERIVED 11, 123 gates incl. GROUNDCEIL, + retries): queued after reds-plk-4; fullt4-8 stays parked behind it. Order now: reds-rrf-4 (line 4 of 15, 0 reds so far) > reds-plk-4 > reds-gc-1 > reds-fullt4-8.
+- 22:19Z A0 REDS: reds-gc-1 re-cut taken: ref b29225027 (not fd176d679), list from 1c743c701 gc/ (only its ref line changed); still after reds-plk-4. reds-rrf-4 on line 5 of 15 (CLOUD, since 22:02Z), 0 reds so far.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
