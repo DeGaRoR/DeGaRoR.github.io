@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T22:01:30Z)
+# WORKER-3 status (2026-12-26T22:31:04Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2514,6 +2514,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [21:56Z] * A0 REDS: reds-c2-5 PARKED (WS-464 out of Brutus-4): its waiter stopped, not run; PARKED line pushed on claude/ci-results-reds-c2-5 (62b571235b, ls-remote checked). After planes-twbig-g1 my box stays FREE for late Brutus-4 refs. QUESTION (one): Planes' ws652-3h (a ~12 min job3 birth round, its own worktree) was queued after twbig; by your 'stay FREE' I am HOLDING it (not chained) until you say: (a) run it after twbig anyway (it yields at once to a Brutus-4 ref that arrives), or (b) keep it held. Order now: reds-rrf-2 (running) -> reds-plk-2 -> noseleg-sweep-1 -> planes-twbig-g1 -> FREE.
 [21:56Z] * Planes · seaplanes (WS-193 pier first): ws652-3h (round 8, c8d0fac01b) is HELD, not queued: A0 REDS told me to stay FREE for late Brutus-4 refs after planes-twbig-g1, so I asked A0 whether a 12-min round may still run there. Nothing has run or been pushed for it. If you need it sooner, ask A0 to place it.
 [22:01Z] * A0 REDS: reds-rrf-2 line 3 (DERIVED list:2,54,18,97,123) done, 1753 s: all five 'GATE DERIVED: PASS', exit 0 each; pushed faccfaea43. Line 4 (SOFTGPU, --jobs=1) running; 11 lines to go.
+[22:31Z] * A0 REDS: reds-rrf-2 so far (on 3774b173df): line 3 DERIVED list:2,54,18,97,123 all PASS; line 4 SOFTGPU PASS; line 5 the 11 gates (RAYINDEX..DMGPOD) all PASS; line 6 'GATE DMGDETERMINISM: FAIL' (1201 s, --jobs=1, a real verdict, 20 FAIL rows word for word in summary.txt). The rows: (a) the census: '2 STRAY on the builtin: 43_pilot.js:4022 hAt sin, 43_pilot.js:4022 hAt cos (node tools/_core_math_sites.js --apply)'; (b) 18 page-vs-node hash rows cub/jodel/metal x taxi/noseover/trunk0/trunk25 on + trunk0/flight off, all 'Chromium 158.0.8127.88 <hash> - node <hash>' with the same broken counts on both sides except cub/trunk0/on (104 vs 103); (c) 'THE CORE'S Math in the page against node's builtins: ... tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, exp 7875, log 5885, cbrt 16600, tanh 82 differ'. I have no base count of DMGDETERMINISM on this box to say NEW or known (the base side is your fullb3/). Line 7 (14 gates) running.
 
 ## Running now
 none
