@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-26T01:59:58Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 0.43 0.18 0.07
+- State: ALIVE. Updated: 2026-12-26T02:00:32Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 0.29 0.17 0.07
 
 ## Running now (here)
 - STOPPED (saving mode) at 01:59Z 26 Dec: reds-full4b-1 did NOT finish: the container restarted at ~21:58Z 25 Dec (uptime 0 at 01:59Z 26 Dec) while line 04 was running (3 of 9 run_gates jobs ended, no GATE line kept: run_gates prints them at the end). So line 04 is CUT, no verdict; lines 00-03 stand (pushed). SAVING MODE (* A0 REDS, 22:00Z 25 Dec, credits): until 26 Dec 19:00 local (read as 18:00Z). Nothing runs here until then. ORDER AFTER 18:00Z: (1) reds-full4b-1 lines 04-06 (from line 04's start); (2) parks-1; (3) reds-fullt4-1 from line 09, then reds-fullt4-2; (4) garage-drawndoor-1, dmgwall-row-g1; (5) engmix-1b (HELD), planes-ws657-g1, ws311-1; (6) snow-detail-1 part 3. NOTE for A0 / * Planes: planes-ws657-g1 is due 14:00Z 26 Dec, before saving mode ends here; move it if it must meet that. Peer messages re-delivered at 01:58Z 26 Dec (deform-camel, deform-launch, deform-table, tailframe, tfdiag, tfminl, tfcap, tfdef, fleetcut, sizecg, benchround, skislope, skiplough-gates, pl-fly-21..25, pl-ft2, pl-matonce, pl-road-9, pl-cube, ws554e-g2, gamer-medium-tgt, snow-detail-1, v2-noisetex-1/2, rockmap5-ab, reds-pmbis-2/3, reds-fullbr-5/1b, reds-fulltip-4, reds-fullb2-4/4a, skincensus-1, bug4-1, figures-1, a0-reds3-1) are OLD (23-24 Dec): each was already done, moved or dropped then; results stand on their branches (deform-camel: fca0b16c5 / 4b0b476). Nothing re-run.
@@ -93,6 +93,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- deform-skiplough-gates DONE (helper, 01:58Z 26 Dec): A FIX 9 PASS / 2 FAIL, BASE 9 PASS / 2 FAIL; B FIX-only red: 1 (SKIS: "FAIL the Carbon Cub on its drawn skis lifts off in null m (25.0 s)", BASE ok 82 m); SKISARDENT PACKED TAKE-OFF "off in null m" as on the slope fix alone. FIX = f57a00a72d (044452ac9 not tested). Another runner had pushed DONE 38bc8d4 on the same branch; the helper's results sit one commit on top (a7261e3, under helper/), nothing forced. -> claude/ci-results-deform-skiplough-gates
 - planes-stolkeel-c4 (* Planes, A0's order: the PHYSICS release's certificate re-pin) DONE 21:15Z (25 Dec): c50cf8d9c (origin's claude/deform-sizing-6 head, not moved). Step 1 GATE STOL FAIL (5 rows: section 1's cards + cub, jodel, metal, floats); step 3 REPLACED 4 builds + 22 cards from the capture, NEW written; step 4 GATE STOL: PASS with NEW; GATE FINKEEL: PASS; GATE COMMITHYGIENE: PASS. NEW stol_baseline.json.gz in the folder -> claude/ci-results-planes-stolkeel-c4
 - planes-rufusdiff-1 (* Planes for A0) DONE 20:44Z (25 Dec): L 00457e2f31 vs B d99873f0c9, all 4 dumps exit 0. rufus: DIFFERING LEAVES 4 (cage.fltKitPrevDrop absent -> 0, in spec / flown / gameSpec / gameFlown); cub: 20 (the same, plus cooling.ring absent -> 0.10068 and cooling.band absent -> 0, unit and total) -> claude/ci-results-planes-rufusdiff-1
 - reds-b3skisel-1 (* A0 REDS) DONE 20:42Z (25 Dec): 4ca2120cb, SKISEL PASS. REDS B3SKISEL-1 DONE: PASS 1 / FAIL 0 / NO VERDICT 0 -> claude/ci-results-reds-b3skisel-1
