@@ -1,4 +1,5 @@
-RUNNING garage-picfresh-1d (20:55:34): step 10 of 10 done
+DONE garage-picfresh-1d
+git rev-parse HEAD = 6a73763c91b703d52c9bf6ee90dd64ae8373a352
 STEP 1 start 20:40:06: node tools/build.js
 STEP 1 exit 0 | memory kills 0
 STEP 2 start 20:40:12: node tools/_picfresh_check.js --selftest
@@ -19,3 +20,72 @@ STEP 9 start 20:55:31: node tools/_picfresh_check.js --sw out/sw_old.js --replay
 STEP 9 exit 0 | memory kills 0
 STEP 10 start 20:55:34: node tools/_picfresh_check.js --replay out/warm/fleet.json
 STEP 10 exit 0 | memory kills 0
+
+== S1.log (last 25 lines; full log alongside)
+tools/flight_core.js (5415.4 KB), index.html (22082.4 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 5139cc9c4443 (512 named inputs), 3141 ms
+== S2.log (last 25 lines; full log alongside)
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+  SHOWN: 52 player rows, each with its build file, its picture and its hero
+  selftest: "the old worker: all media cache-first" -> FRESH red
+  selftest: "no offline fallback" -> OFFLINE red
+  selftest: "network-first for everything" -> HASHED red
+  selftest: "the refresh waited on" -> SWR red
+  selftest: row 1's picture dropped from the index -> SHOWN red
+  FAIL FRESH: 599 of 599 list pictures / indexes answered from a stale cache: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL SWR: 98 of 98 other un-hashed files did not answer from the cache at once and refresh behind: media/fonts/OFL-alfaslabone.txt (through, cache stale), media/fonts/OFL-barlowcondensed.txt (through, cache stale), media/fonts/OFL-greatvibes.txt (through, cache stale), media/fonts/OFL-jost.txt (through, cache stale)
+  FAIL OFFLINE: 697 of 697 un-hashed files gave nothing offline: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL HASHED: 586 of 586 hashed files went to the network over a cache hit: media/chars/elizabeth.b98259f7.json, media/city/jolene/metlakatla/c_m3_m17.96d4b65b.bin, media/city/jolene/metlakatla/c_m7_m17.d28bdd92.bin, media/fonts/alfa-slab-one-400.25afe043.woff
+GATE PICFRESH: FAIL (4)
+== S3.log (last 25 lines; full log alongside)
+sw_old.js 41268 bytes
+== S4.log (last 25 lines; full log alongside)
+GATE PICFRESH: out/sw_old.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+  SHOWN: 52 player rows, each with its build file, its picture and its hero
+  FAIL FRESH: 599 of 599 list pictures / indexes answered from a stale cache: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL SWR: 98 of 98 other un-hashed files did not answer from the cache at once and refresh behind: media/fonts/OFL-alfaslabone.txt (through, cache stale), media/fonts/OFL-barlowcondensed.txt (through, cache stale), media/fonts/OFL-greatvibes.txt (through, cache stale), media/fonts/OFL-jost.txt (through, cache stale)
+  FAIL OFFLINE: 697 of 697 un-hashed files gave nothing offline: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL HASHED: 586 of 586 hashed files went to the network over a cache hit: media/chars/elizabeth.b98259f7.json, media/city/jolene/metlakatla/c_m3_m17.96d4b65b.bin, media/city/jolene/metlakatla/c_m7_m17.d28bdd92.bin, media/fonts/alfa-slab-one-400.25afe043.woff
+GATE PICFRESH: FAIL (4)
+== S5.log (last 25 lines; full log alongside)
+  ok   armed: route_draw.551be74d.js requested at boot, ahead of the promoted payloads (#6 < #828 of 2927)
+  ok   armed: run BEFORE app.js (its setter saw ROUTE_DRAW_UI bound to the door)
+  ok   armed: the drawing has it armed and the first flight's pilot holds it ({"armed":true,"name":"lazy","drawn":"armed"})
+  ok   armed: no page error
+  ok   armed: sw.js holds route_draw.551be74d.js after the visit
+  ok   OFFLINE: a second armed boot with route_draw.551be74d.js's network blocked runs the drawing from sw.js's cache, before app.js
+  the request lists in 130 s
+GATE LAZY: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+ROUTE     FAIL   331.8 s  [3 shards]
+FETCHQUIET PASS    40.1 s
+PWA       PASS     0.2 s
+UPDATE    PASS     0.2 s
+PLANELISTS PASS     8.3 s
+PICFRESH  FAIL     0.1 s
+MEDIA     PASS     1.6 s
+FLEET     PASS     1.1 s
+BUILT     PASS     3.9 s
+LAZY      FAIL   132.6 s
+total            519.9 s
+wall             593.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+== S6.log (last 25 lines; full log alongside)
+[20:50:21] page_rig: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[20:50:21] page_rig: load http://localhost:39033/flyDiy/index.html
+[20:51:29] page_rig: boot gone after 68 s
+[20:51:31] page_rig: PAGE_RIG ok
+PICFRESH WARM {"boots":[68,78,74],"controlled":true,"fleetOpened":true,"tiles":{"tiles":52,"img":52,"glyph":0},"warmAsks":728,"fleetAsks":113}
+== S7.log (last 25 lines; full log alongside)
+PICFRESH REPLAY {"sw":"out/sw_old.js","asks":728,"network":0,"waited":0,"waitedOn":[]}
+== S8.log (last 25 lines; full log alongside)
+PICFRESH REPLAY {"sw":"sw.js","asks":728,"network":0,"waited":0,"waitedOn":[]}
+== S9.log (last 25 lines; full log alongside)
+PICFRESH REPLAY {"sw":"out/sw_old.js","asks":113,"network":0,"waited":0,"waitedOn":[]}
+== S10.log (last 25 lines; full log alongside)
+PICFRESH REPLAY {"sw":"sw.js","asks":113,"network":0,"waited":0,"waitedOn":[]}
+
+warm/: fleet.json warm.json warm_meta.json
+garage-picfresh-1d (A0 Assist): ref claude/ci/picfresh-1 6a73763c9, built here (never committed); claude/a0-hp3-jobs 663cb5174 garage-picfresh-1d.txt as written; files S1.log ... S10.log (one per step, in full), warm/*.json (out/warm copied).
