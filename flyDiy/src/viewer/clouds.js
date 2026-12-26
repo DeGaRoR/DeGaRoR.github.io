@@ -719,8 +719,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
               for (int i = 0; i < 8; i++) { float a = 0.7853982 * float(i); vec2 uv = b + floor(vec2(cos(a), sin(a)) * R + 0.5) * uTexel; float k = texture2D(uKeyTex, uv).r; if (k < lim && k > best) { best = k; at = uv; } } }
             if (best >= 0.0) { u4 = texture2D(uCloudTex, at); if (uPM < 0.5) u4.rgb *= u4.a; } }
           float tk = texture2D(uKeyTex, vUv).g * 1000.0;   // the sky texel's cloud: its mean distance (m, the march's gTm)
-          float W = dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
           // (STRIP-SKY: in the strip a turn brings in, no frame before saw this surface or its distance - its forest mist alone, one frame, not the sky's cloud by the far plane's distance)
+          float W = dzW1(uDZ.x > 0.5 ? 0.0 : 1.0);
           c = best >= 0.0 ? u4 : kSel < 0.0009 * W ? c : abs(ov.x) + abs(ov.y) > 0.0 ? c * texture2D(uKeyTex, vUv).b : c * max(texture2D(uKeyTex, vUv).b, (1.0 - pow(max(1e-3, 1.0 - c.a), clamp(dm / W, 0.0, 1.0))) / max(c.a, 1e-3) * clamp((dm - 0.5 * tk) / max(0.5 * tk, 1.0), 0.0, 1.0)); }   // (ground a little further: its own mist; the sky: the forest mist, or the share of the sky's own that this pixel's distance earns - only the part of the cloud IN FRONT of it: none while the pixel is nearer than half the cloud's mean distance tk (key.g), all from tk on. WS-405 (21 Dec): the whole share painted a column lying BEYOND a ridge 25-40 km off (82 km far plane) on it - a pale band cut at a fixed angle where the key turns from ridge to sky, "the clouds showing through" the mountains)
         #endif
         #ifdef OVER
