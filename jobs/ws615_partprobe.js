@@ -9,6 +9,7 @@
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(process.argv[2] || '.');
 const SH = require(path.join(ROOT, 'tools', '_scene_headless.js'));
+SH.context({ whole: true });   // the skin module (aeroskin.js) loads only into a whole context, and the first call makes it
 const card = rel => { const j = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); return j.spec || j; };
 const CARDS = [
   ['cub-type (Cub + s1Fair 1)', 'builds/cub_2026-09-20_corrected.json', { s1Fair: 1 }],
@@ -18,7 +19,7 @@ const out = { cards: [] };
 for (const [label, rel, over] of CARDS) {
   const sp = card(rel);
   const S = SH.sceneBuild(sp, { over, garage: sp, load: true });
-  const W = S.W, A = W.AEROSKIN, THREE = SH.context().THREE;
+  const W = SH.context().ctx, A = W.AEROSKIN, THREE = SH.context().THREE;
   const rec = { label, errors: (S.errors || []).slice(0, 3), meshes: [], others: 0 };
   if (!A || !A.aeroPartBake) { rec.err = 'no aeroPartBake in this tree'; out.cards.push(rec); continue; }
   const n = A.aeroPartBake(THREE, S.scene, null, o => (o.userData && (o.userData.gearFair || o.userData.fair)) ? A.AERO_PART_KIND.spat : 0);
