@@ -1,1 +1,4 @@
 card side = claude/propdisc-1 c0b8791023 (A0 via REDS: moved from a055b902e2, then 6af29e6ebf; neither started here); HEAD c0b87910231d949e1ee60984ee02c028e6eedeab (want c0b87910231d949e1ee60984ee02c028e6eedeab); UTC start 2026-12-26T22:07:39Z; nproc 4
+build rc 0; HEAD after c0b87910231d949e1ee60984ee02c028e6eedeab (no checkout after the build)
+gates (CRASHCAM,FADES,PLANEFICHE,EXPERIENCE,COMMITHYGIENE) rc 0 22:08:11Z
+_crashcam_check.js --selftest direct rc 0 22:08:12Z

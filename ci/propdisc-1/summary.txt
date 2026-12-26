@@ -1,11 +1,137 @@
-IN PROGRESS propdisc-1: card c0b8791023 - the 5-gate card step (CRASHCAM,FADES,PLANEFICHE,EXPERIENCE,COMMITHYGIENE; REDS: the battery is CANCELLED, the wider card list comes as reds-pd-1) (started 2026-12-26T22:07:39Z); no master side (the Brutus-3 count is the base)
-WHY not the whole card battery tonight: ~535 gates on one lane is about a day (the release count spreads the same set over ~10 workers). Send a narrower --only list to run in step 1 if you want more than CRASHCAM tonight.
+DONE propdisc-1 card c0b8791023: 5 PASS / 0 FAIL / 0 NO VERDICT (CRASHCAM, FADES, PLANEFICHE, EXPERIENCE, COMMITHYGIENE); no master side (REDS: the two-side battery is CANCELLED, the Brutus-3 count is the base; the wider card list runs as reds-pd-1)
+  built here for testing (rc 0), HEAD c0b8791023 before and after, no checkout after the build; 22:07Z-22:08Z on WORKER-7; card heads a055b902e2 and 6af29e6ebf never ran here
 
-SIZE: --all on a055b902e2 = 535 registered gates, then the same on e1957d192a. The reds release count splits that set over ~10 workers at 2-3 h each,
-so on one lane this is about a day per side. Here it cannot be one 'run_gates --all --jobs=2' as written:
- - the browser and timing gates (the BOX set: the GPU set, the timing gates, PILOTPAGE, plus every gate that drives page_rig/plane_shot) would be SKIPPED-BROWSER;
- - INSTANT/DERIVED/CENSUS-class gates beside each other at --jobs=2 are OOM-killed on this 15 GB box (seen several times);
- - one run_gates call prints its GATE rows only at its end, and a container restart (seen today) would lose the whole side.
-PLAN unless you say otherwise: when reached, run it the reds-rr way: the registered list in chunks, heavy gates alone at --jobs=1, push after every chunk,
-card first then base for the same chunk, summary line 1 'IN PROGRESS' with counts. If you want it sooner: send a narrower --only list
-(e.g. the gates the change touches: CRASHCAM + the camera/seat/prop gates) and I run that first, before the full battery.
+== GATE lines:
+GATE EXPERIENCE: PASS
+GATE CRASHCAM: PASS
+GATE FADES: PASS
+GATE COMMITHYGIENE: PASS
+GATE PLANEFICHE: PASS
+== FAIL rows: none
+
+== CRASHCAM, every line (run via run_gates with its registered --selftest):
+=== CRASHCAM ===
+GATE CRASHCAM
+  ok   0 the kinds of camera input, declared  (pointer,drag,touch,pinch,pan,wheel,view,stick)
+  ok   1 pointer: a press on the view (mouse or touch) stops the drift
+  ok   1 drag: the one-pointer orbit drag stops it
+  ok   1 touch: ...and the one-finger drag, named as a touch
+  ok   1 pinch: the two-finger pinch stops it
+  ok   1 pan: the middle / right drag stops it
+  ok   1 wheel: the wheel stops it
+  ok   1 view: the view key / eye button (flCamNext) and the view pills stop it
+  ok   1 stick: a stick's look (hat / axes) stops it, each frame the drift runs
+  ok   2 camHand and camHandStick found
+  ok   2 every kind stops the drift and the crash camera's own turn, and names itself  (8 kinds)
+  ok   2 ...a second input changes nothing (it stays stopped, the first hand named)
+  ok   2 a centred stick does not stop it; the hat or a look axis does  (false true true)
+  ok   4 camHand touches WK alone - the eye eases to where it was going (no jump)
+  ok   3 the drift turns only while WK.drift (and ends when the view leaves the orbit, as before)
+  ok   3 the crushed-cabin cut still arms it (the next crash starts it again)
+  ok   5 crashPose, chaseHdg, CHASE_TURN and the crash camera's dials found
+  ok   5 a dive held at 88-92 deg: the chase holds its heading (the old one jumped half turns)  (old 73.18 rad/s, 47 jumps; now 0)
+  ok   5 a loop: the reversal at its top is a swing under 2.5 rad/s (the limit itself <= 3), never a jump  (old 170.28, 2 jumps; now 2.5)
+  ok   5 a level turn: the chase follows it as before (0.3 rad/s)  (now 0.3)
+  ok   5 a cartwheel (body yaw 3 rad/s) and break-up: the crash eye turns <= 0.5 rad/s, rises <= 0.5  (az 0.500, el 0.367 (the old chase: 3 rad/s with the airframe))
+  ok   5 ...1.5x back (or 3x the piece) and clear of the ground  (dist 12.00 of 12.00, the eye >= 4.77 m up)
+  ok   5 the wreck still: the slow drift round it  (0.140 rad/s)
+  ok   5 the hand took it: no turn and no rise of its own (the drift stopped)
+  ok   5 a 6 m bank 4 m behind the wreck: the eye slides up over it, the speed limit kept  (eye 8.54 m, el 0.68)
+  ok   5 a tree between the eye and the wreck: the eye slides up until it sees past the crown (asked ~5 Hz, held between)  (el 0.69, frames still behind the crown 0)
+  ok   6 the crash camera runs before the chase writes its heading
+  ok   6 the trigger: the solver's crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground
+  ok   6 it looks at the largest piece still in one (the wreck's piece record)
+  ok   6 a level horizon; the direction from the travel BEFORE the hit
+  ok   6 ?crashcam=0: the camera as before
+  ok   6 any camera input (camHand) hands the crash camera over too
+  ok   6 it flies on: the chase back over 1.5 s
+  ok   6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN
+  ok   6 the trees: world.treeHits' drawn trunks as crown cylinders, asked ~5 Hz
+  -- selftest
+  red   the press without its call
+  red   the drag without its call
+  red   the pinch without its call
+  red   the pan without its call
+  red   the wheel without its call
+  red   the view key without its call
+  red   the view pills without their call
+  red   the stick never asked
+  red   a camHand that leaves the drift on
+  red   a camHand that moves the eye
+  red   a stick that stops on noise
+  red   the cut that no longer arms the drift
+  red   a chase that follows the tail through the vertical
+  red   a chase turn without its limit
+  red   a crash eye without its speed limit
+  red   a crash eye that ignores the ground
+  red   a crash eye that turns under the hand
+  red   the crash camera after the chase
+  red   a crash eye that rolls
+  red   the hand that leaves the crash camera on
+  red   a crash eye that ignores the trees
+  red   a tree floor forgotten between the tree frames
+  selftest: every rule discriminates
+GATE CRASHCAM: PASS
+
+== the direct run, node tools/_crashcam_check.js --selftest (rc 0):
+GATE CRASHCAM
+  ok   0 the kinds of camera input, declared  (pointer,drag,touch,pinch,pan,wheel,view,stick)
+  ok   1 pointer: a press on the view (mouse or touch) stops the drift
+  ok   1 drag: the one-pointer orbit drag stops it
+  ok   1 touch: ...and the one-finger drag, named as a touch
+  ok   1 pinch: the two-finger pinch stops it
+  ok   1 pan: the middle / right drag stops it
+  ok   1 wheel: the wheel stops it
+  ok   1 view: the view key / eye button (flCamNext) and the view pills stop it
+  ok   1 stick: a stick's look (hat / axes) stops it, each frame the drift runs
+  ok   2 camHand and camHandStick found
+  ok   2 every kind stops the drift and the crash camera's own turn, and names itself  (8 kinds)
+  ok   2 ...a second input changes nothing (it stays stopped, the first hand named)
+  ok   2 a centred stick does not stop it; the hat or a look axis does  (false true true)
+  ok   4 camHand touches WK alone - the eye eases to where it was going (no jump)
+  ok   3 the drift turns only while WK.drift (and ends when the view leaves the orbit, as before)
+  ok   3 the crushed-cabin cut still arms it (the next crash starts it again)
+  ok   5 crashPose, chaseHdg, CHASE_TURN and the crash camera's dials found
+  ok   5 a dive held at 88-92 deg: the chase holds its heading (the old one jumped half turns)  (old 73.18 rad/s, 47 jumps; now 0)
+  ok   5 a loop: the reversal at its top is a swing under 2.5 rad/s (the limit itself <= 3), never a jump  (old 170.28, 2 jumps; now 2.5)
+  ok   5 a level turn: the chase follows it as before (0.3 rad/s)  (now 0.3)
+  ok   5 a cartwheel (body yaw 3 rad/s) and break-up: the crash eye turns <= 0.5 rad/s, rises <= 0.5  (az 0.500, el 0.367 (the old chase: 3 rad/s with the airframe))
+  ok   5 ...1.5x back (or 3x the piece) and clear of the ground  (dist 12.00 of 12.00, the eye >= 4.77 m up)
+  ok   5 the wreck still: the slow drift round it  (0.140 rad/s)
+  ok   5 the hand took it: no turn and no rise of its own (the drift stopped)
+  ok   5 a 6 m bank 4 m behind the wreck: the eye slides up over it, the speed limit kept  (eye 8.54 m, el 0.68)
+  ok   5 a tree between the eye and the wreck: the eye slides up until it sees past the crown (asked ~5 Hz, held between)  (el 0.69, frames still behind the crown 0)
+  ok   6 the crash camera runs before the chase writes its heading
+  ok   6 the trigger: the solver's crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground
+  ok   6 it looks at the largest piece still in one (the wreck's piece record)
+  ok   6 a level horizon; the direction from the travel BEFORE the hit
+  ok   6 ?crashcam=0: the camera as before
+  ok   6 any camera input (camHand) hands the crash camera over too
+  ok   6 it flies on: the chase back over 1.5 s
+  ok   6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN
+  ok   6 the trees: world.treeHits' drawn trunks as crown cylinders, asked ~5 Hz
+  -- selftest
+  red   the press without its call
+  red   the drag without its call
+  red   the pinch without its call
+  red   the pan without its call
+  red   the wheel without its call
+  red   the view key without its call
+  red   the view pills without their call
+  red   the stick never asked
+  red   a camHand that leaves the drift on
+  red   a camHand that moves the eye
+  red   a stick that stops on noise
+  red   the cut that no longer arms the drift
+  red   a chase that follows the tail through the vertical
+  red   a chase turn without its limit
+  red   a crash eye without its speed limit
+  red   a crash eye that ignores the ground
+  red   a crash eye that turns under the hand
+  red   the crash camera after the chase
+  red   a crash eye that rolls
+  red   the hand that leaves the crash camera on
+  red   a crash eye that ignores the trees
+  red   a tree floor forgotten between the tree frames
+  selftest: every rule discriminates
+GATE CRASHCAM: PASS

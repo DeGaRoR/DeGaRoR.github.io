@@ -1,0 +1,174 @@
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+  ok   6a the Lab's test flight shows no menu on the way out, on the way back, or after a reload in flight; a start does, and so does Main menu pressed in flight  (null > garage > garage > null > garage > null > null)
+  ok   6b an address that names its mode still wins over the trip  (career, sandbox, null)
+  ok   6c the game's own Main menu ends the trip before it loads the page
+  ok   6d selftest: without the mark the menu is back in between  (null > null > null > null > null > null > null)
+GATE EXPERIENCE: PASS
+=== CRASHCAM ===
+GATE CRASHCAM
+  ok   0 the kinds of camera input, declared  (pointer,drag,touch,pinch,pan,wheel,view,stick)
+  ok   1 pointer: a press on the view (mouse or touch) stops the drift
+  ok   1 drag: the one-pointer orbit drag stops it
+  ok   1 touch: ...and the one-finger drag, named as a touch
+  ok   1 pinch: the two-finger pinch stops it
+  ok   1 pan: the middle / right drag stops it
+  ok   1 wheel: the wheel stops it
+  ok   1 view: the view key / eye button (flCamNext) and the view pills stop it
+  ok   1 stick: a stick's look (hat / axes) stops it, each frame the drift runs
+  ok   2 camHand and camHandStick found
+  ok   2 every kind stops the drift and the crash camera's own turn, and names itself  (8 kinds)
+  ok   2 ...a second input changes nothing (it stays stopped, the first hand named)
+  ok   2 a centred stick does not stop it; the hat or a look axis does  (false true true)
+  ok   4 camHand touches WK alone - the eye eases to where it was going (no jump)
+  ok   3 the drift turns only while WK.drift (and ends when the view leaves the orbit, as before)
+  ok   3 the crushed-cabin cut still arms it (the next crash starts it again)
+  ok   5 crashPose, chaseHdg, CHASE_TURN and the crash camera's dials found
+  ok   5 a dive held at 88-92 deg: the chase holds its heading (the old one jumped half turns)  (old 73.18 rad/s, 47 jumps; now 0)
+  ok   5 a loop: the reversal at its top is a swing under 2.5 rad/s (the limit itself <= 3), never a jump  (old 170.28, 2 jumps; now 2.5)
+  ok   5 a level turn: the chase follows it as before (0.3 rad/s)  (now 0.3)
+  ok   5 a cartwheel (body yaw 3 rad/s) and break-up: the crash eye turns <= 0.5 rad/s, rises <= 0.5  (az 0.500, el 0.367 (the old chase: 3 rad/s with the airframe))
+  ok   5 ...1.5x back (or 3x the piece) and clear of the ground  (dist 12.00 of 12.00, the eye >= 4.77 m up)
+  ok   5 the wreck still: the slow drift round it  (0.140 rad/s)
+  ok   5 the hand took it: no turn and no rise of its own (the drift stopped)
+  ok   5 a 6 m bank 4 m behind the wreck: the eye slides up over it, the speed limit kept  (eye 8.54 m, el 0.68)
+  ok   5 a tree between the eye and the wreck: the eye slides up until it sees past the crown (asked ~5 Hz, held between)  (el 0.69, frames still behind the crown 0)
+  ok   6 the crash camera runs before the chase writes its heading
+  ok   6 the trigger: the solver's crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground
+  ok   6 it looks at the largest piece still in one (the wreck's piece record)
+  ok   6 a level horizon; the direction from the travel BEFORE the hit
+  ok   6 ?crashcam=0: the camera as before
+  ok   6 any camera input (camHand) hands the crash camera over too
+  ok   6 it flies on: the chase back over 1.5 s
+  ok   6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN
+  ok   6 the trees: world.treeHits' drawn trunks as crown cylinders, asked ~5 Hz
+  -- selftest
+  red   the press without its call
+  red   the drag without its call
+  red   the pinch without its call
+  red   the pan without its call
+  red   the wheel without its call
+  red   the view key without its call
+  red   the view pills without their call
+  red   the stick never asked
+  red   a camHand that leaves the drift on
+  red   a camHand that moves the eye
+  red   a stick that stops on noise
+  red   the cut that no longer arms the drift
+  red   a chase that follows the tail through the vertical
+  red   a chase turn without its limit
+  red   a crash eye without its speed limit
+  red   a crash eye that ignores the ground
+  red   a crash eye that turns under the hand
+  red   the crash camera after the chase
+  red   a crash eye that rolls
+  red   the hand that leaves the crash camera on
+  red   a crash eye that ignores the trees
+  red   a tree floor forgotten between the tree frames
+  selftest: every rule discriminates
+GATE CRASHCAM: PASS
+=== FADES ===
+GATE FADES
+  ok   1 2-blade: analysed
+  ok   1 2-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 2-blade: the blade count off the silhouette  (2)
+  ok   1 2-blade: the swept coverage at 30 % = N chord / circumference  (0.1367 vs 0.1338)
+  ok   1 2-blade: the swept coverage at 70 % = N chord / circumference  (0.0547 vs 0.0573)
+  ok   1 2-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 2-blade: the blade's colour inboard  (149,118,80)
+  ok   1 2-blade: the ghost varies round the circle at 30 %  (25..100)
+  ok   1 2-blade: the ghost varies round the circle at 50 %  (15..69)
+  ok   1 2-blade: the ghost varies round the circle at 70 %  (10..47)
+  ok   1 2-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.082)
+  ok   1 2-blade: from the seat the runway keeps at least 80 % of its contrast through the disc, 30 % of the reach out (B21)  (0.926)
+  ok   1 2-blade: ...no station of the seat's fill denser than the world's  (0)
+  ok   1 2-blade: ...and from outside still a disc (its mean at 70 % at least the true coverage)  (0.0612 vs 0.0547)
+  ok   1 3-blade: analysed
+  ok   1 3-blade: the reach, the root, the plane  (0.952 0.117 0)
+  ok   1 3-blade: the blade count off the silhouette  (3)
+  ok   1 3-blade: the swept coverage at 30 % = N chord / circumference  (0.2070 vs 0.2006)
+  ok   1 3-blade: the swept coverage at 70 % = N chord / circumference  (0.0840 vs 0.0860)
+  ok   1 3-blade: the painted tip is the tip ring's colour  (255,225,0)
+  ok   1 3-blade: the blade's colour inboard  (149,118,80)
+  ok   1 3-blade: the ghost varies round the circle at 30 %  (38..114)
+  ok   1 3-blade: the ghost varies round the circle at 50 %  (24..78)
+  ok   1 3-blade: the ghost varies round the circle at 70 %  (16..54)
+  ok   1 3-blade: the ghost keeps the mean (only the concentric streak moves it)  (0.081)
+  ok   1 3-blade: from the seat the runway keeps at least 80 % of its contrast through the disc, 30 % of the reach out (B21)  (0.888)
+  ok   1 3-blade: ...no station of the seat's fill denser than the world's  (0)
+  ok   1 3-blade: ...and from outside still a disc (its mean at 70 % at least the true coverage)  (0.0954 vs 0.0840)
+  ok   2 the blades are the meshes that reach out; the spinner is not one  (2)
+  ok   2 the disc is a child of the spinning part (it rides its pose)
+  ok   2 stopped: no disc, the blades  (false 0 true true)
+  ok   2 under rpmLo (a slow windmill): the blades alone  (false 0 true true)
+  ok   2 half-way: the disc half-grown, the blades still drawn  (true 0.5 true true)
+  ok   2 at 2 400 rpm: the disc whole, the blades hidden, the spinner turning  (true 1 false true)
+  ok   2 the texture counter-turns the part's own angle (the ghosts do not strobe with it)  (0.250000)
+  ok   2 ...and drifts `drift` turns a second the engine's way  (0.1100)
+  ok   2 from the seat (B21): the seat's fill, the disc's light held to litIn, the opacity the crossover's  (in 0.30 1)
+  ok   2 ...and back outside: the world's fill and its full light  (out 1.00)
+  ok   2 wound down: the blades come back  (false 0 true true)
+  ok   2 app.js makes a disc for every prop part (the cage build)  (318096 / 316704)
+  ok   2 ...and updates it in the spin loop at the shaft's rpm
+  ok   2 ...and tells the discs, once a frame, when the eye is the pilot's seat (B21)
+  ok   2 ...and links its program at the build, not on the first frame that shows it
+  ok   2 ...and sorts in the craft's see-through band (renderOrder AERO_CLEAR = 2e6), after every pavement (renderOrder <= 3)
+  ok   2 build.js ships prop_disc.js
+  ok   3 FADE_VS found in trees.js
+  ok   3 no instance switches on its threshold any more
+  ok   3 the band, then the birth, then the shrink of `transformed`  (1295 1424 1512)
+  ok   3 the shrink BEFORE <project_vertex>, the throw-away after it
+  ok   3 aBorn is declared for instanced programs only (a batch has none)
+  ok   3 the band: whole at _fk 1, gone at 0, monotone between
+  ok   4 planted in the open: every block instance carries aBorn = its birth  (16 meshes, 7872 instances)
+  ok   4 the batched rocks are the same instances with and without the grow  (7872 / 7872)
+  ok   4 a near cell's batched rocks start small (grown on the CPU)  (2460 of 7872)
+  ok   4 ...and end exactly where the ring with no grow puts them  (max |d| 0)
+  ok   4 between aglOff and aglPre the ring plants while hidden  (agl 205, live 192)
+  ok   4 ...born hidden: nothing grows when the fade lets it show  (16)
+  ok   4 over aglPre the ring is dropped, as before  (0)
+  ok   4 the lead: what the eye flies toward is planted first  (lead 132 m: mean dx 85 m (no lead 8 m))
+  ok   5 the RISE block found in render_premises.js (RISE .. STREAM)
+  ok   5 a streamed item is hooked, every mesh of it
+  ok   5 the draw is scaled in y about the foot, x and z untouched  (y 11.7344 k 0.5781)
+  ok   5 ...and the matrix is back, bit for bit, after the draw (nothing else sees the rise)
+  ok   5 the rise over: the hooks are gone
+  ok   5 the bench (o.game false) hooks nothing
+  ok   5 the stream raises what it builds (inline and from the house worker)
+  ok   5 the prewarm (under the roll-out screen) does not (either way)
+GATE FADES: PASS
+=== COMMITHYGIENE ===
+note: 234 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PLANEFICHE ===
+selftest: 64 of 64 caught
+GATE PLANEFICHE: PASS
+
+──────── summary ────────
+EXPERIENCE PASS     0.2 s
+CRASHCAM  PASS     0.5 s
+FADES     PASS     0.5 s
+COMMITHYGIENE PASS     5.3 s
+PLANEFICHE PASS    20.5 s
+total             27.0 s
+
+BATTERY: PASS
