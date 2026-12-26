@@ -36,4 +36,13 @@
 
 4. DESTTO: left to the Pilot (claude/pilot-destto-1 ae70eb6b71 on WORKER-5). My recut-3 DESTTO run was stopped.
 
+5. LINEUP G772 (the one LINEUP row left, red on base and branch): both pick 13 (hold0) in calm air where the check asks 31 by
+   the V's right arm (ty0 ... hold1). Base: stand>tx0>tx1>tx2>c0>hold0, taxi 1529 m; recut-2: ...>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0,
+   taxi 404 m. Known: the cure 14cc5d5d1 was left OUT of recut-2 by the Pilot's ruling (it moves HOME's departure choice and the
+   circuit from the pivoted start loses its downwind, DOWNWIND = BASE at the same second). Parked until that is solved; no edit.
+
+My open list is now empty of pilot-owned reds: ALTIPORT group A + UNIFY TAIL wait on REDS (contract branches e89835731,
+4a711b62f), ROUTE's fixture fix waits on REDS (a6c3f9347), DESTTO/SKISARDENT landing are the Pilot's, TAILWHEEL Planes',
+DMGTYRE Deform's, TAXICLEAR list rows World's, SKIS closed, ARCHETYPES retired, TOW ALTIPORT closed by WS-524.
+
 Publishing is a separate step and always takes the user's yes.
