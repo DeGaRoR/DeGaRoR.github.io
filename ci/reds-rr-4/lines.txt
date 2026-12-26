@@ -14,3 +14,5 @@ LINE 7/14 start 19:58:33: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 7 exit 1 | memory kills 0 | GATE lines: 1
 LINE 8/14 start 20:14:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINDRASTER,SOILWET,CABIN,BAY,PATCHFAR,MISSIONPROPS,CERTGATES,MIXLEAD,CREWSYM,HOUSE,TUTORWALK,MOUNT,NEWPLANE
 LINE 8 exit 0 | memory kills 0 | GATE lines: 14
+LINE 9/14 start 20:16:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
+LINE 9 exit 0 | memory kills 0 | GATE lines: 14
