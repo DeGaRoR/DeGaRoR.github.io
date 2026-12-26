@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 18:12Z
+# WORKER-2 status, 2026-12-26 18:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -7,6 +7,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **gliders-tab2**, started 00:49Z: RUNNING gliders-tab2: physics_table.sh started 00:49 UTC (base ba48bc7c0, new 499ffb943; ~1 h a tree)
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
+- **destto-recut3**, started 18:17Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1153,6 +1154,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:45 SAVING MODE (A0 REDS, until 26 Dec 19:00 local): reds-full4b-2 HELD after line 4 (pushed). Held, not started: fullt4-3 (lines 10-14), fullt4-4, deform-v6d, planes-wbstudy-1, ws641-1. No new jobs unless A0 REDS sends one
 - 18:10 Saving mode is over (A0 REDS). A0 REDS' queue for me: deform-dmg8d, which already ran 25 Dec 21:28 on ce565f15f (GATE DMGMEMBERS: PASS, pushed). cherokee-cowl-1 is dropped from my queue and its re-run goes to W8; my run on 2b64f0eab (25 Dec 21:31) stays on its branch. reds-full4b-2 stays HELD after line 4 until A0 REDS releases it, and the trial-4 lists with it. Older jobs still queued but not started, since A0 REDS' queue doesn't name them: deform-v6d, planes-wbstudy-1, ws641-1. Each starts when A0 REDS or its owner says so. The box is idle
 - 18:12 planes-wbstudy-1 is OUT of my queue (* Planes: moved to WORKER-4 as planes-wbstudy-2). Nothing more goes to its branch. Still queued, not started: deform-v6d, ws641-1. reds-full4b-2 and the trial-4 lists stay HELD
+- 18:18 NEW destto-recut3 (A0 REDS, front slot for tonight's reds release: DESTTO, all 3 shards, on claude/pilotreds-1-recut-3 e8771cc69) STARTED 18:18
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
