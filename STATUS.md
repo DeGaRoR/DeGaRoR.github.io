@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
-- state: idle - saving mode over; held jobs wait for A0 REDS' order
-- updated: 2026-12-26T18:18:16Z (UTC)
+- state: busy
+- updated: 2026-12-26T18:19:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none - waiting for A0 REDS' next job (saving mode over)
-- last progress: 18:18Z cherokee-cowl-2 DONE (COWLCLIP FAIL, DESIGNCHECK FAIL, 4 PASS, CARDS SKIPPED-BROWSER)
-- queue: 3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+- running job: deform-standb3 (from * A0 REDS for * Deform)
+- last progress: 18:19Z deform-standb3 started (RUNNING pushed)
+- queue: 0. deform-standb3 (from * A0 REDS for * Deform): ci_tools/deform-standb3/run.sh @ a5aa78e85 (the settle probe on live + 16 Brutus-3 points, ~1 h) - RUNNING
+3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
