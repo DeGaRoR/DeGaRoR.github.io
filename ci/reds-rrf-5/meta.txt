@@ -13,3 +13,4 @@ G4: 2026-12-26T22:01:02Z -> 2026-12-26T22:21:23Z exit 0: cd flyDiy && node tools
 G5: 2026-12-26T22:21:31Z -> 2026-12-26T22:27:38Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEHIT,CTXRESTORE
 G6: 2026-12-26T22:27:45Z -> 2026-12-26T22:34:16Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPINC
 G7: 2026-12-26T22:34:24Z -> 2026-12-26T22:35:16Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,ZONES
+G8: 2026-12-26T22:35:24Z -> 2026-12-26T22:37:19Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,GROUNDQUERY,CLOUDGHOST,SMALLFAR,VIEW,NODUMMY,LIVERY,BATTPLACE,CLIP,WEIGHT,MATLIB,ENGDRAWN
