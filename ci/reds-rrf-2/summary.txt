@@ -1,4 +1,4 @@
-PARTIAL (line 13 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
+DONE reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
 NOTE: README says each list runs BUILT,COMMITHYGIENE before its build; reds-rrf-2.txt has no such line, so none was run (the list's literal lines only).
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
@@ -119,6 +119,8 @@ FAIL rows CONTACT:
   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
   FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+
+REDS RRF 2 DONE: PASS 54 / FAIL 5 / NO VERDICT 0
 
 == meta:
 sha: 3774b173dfda0b20123646bda30abf49dc4914f7
