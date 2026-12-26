@@ -1,1 +1,14 @@
-RUNNING reds-rrf-7: queued 21:26 UTC, read; starts when picfix-mask-1 (running, ~25 min) ends. reds-rr-7 (the preview) is dropped, pushed DROPPED after line 7
+RUNNING reds-rrf-7: started 21:44:21, line 1/14 next
+so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [] of 14; not run yet: DERIVED (line 3), JOIN, RWYTREES, WATERTANK, DMGFALL, WINCH, MUDFLY, AFB0220, DMGHEAL, SIMDIVERGE, POSEHIDDEN, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO, SKIP-AMPHIB, SPAWNSEAT, HONEST, SCENEDETAIL, FOG, BACKGUARD, SHOULDER, BC7, ECON, SIMWORKER-START, STRIPSURF, DESIGN, PODEDITOR, HEADING, PATCHWORKER, DMGWALL, BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME, PILOTMATRIX
+
+job: reds-rrf-7 (* A0 REDS, A0's assignment)
+ref: 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, the FROZEN reds release, sources only: line 1 builds, never committed) in /workspace/wtrrf
+git rev-parse HEAD: 3774b173dfda0b20123646bda30abf49dc4914f7
+list: rrf/reds-rrf-7.txt from claude/reds-full-jobs aa731691d (14 lines); README.txt (rrf/) beside it
+start: 2026-12-26T21:44:21Z
+each line run with bash from /workspace/wtrrf/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+
+-- one row per gate (its own GATE line; a rerun alone after)
+
+-- every FAIL row, word for word
+(none)
