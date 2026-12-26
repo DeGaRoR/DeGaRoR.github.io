@@ -750,6 +750,7 @@ function sites(scene, group, P) {
   // the forward half of the very edge it is supposed to straddle, which is
   // exactly what the user saw. So the band's own top line is fitted and the
   // fitting is laid ALONG it.
+  const q7 = u => Math.round(u * 1e7) / 1e7;   // SEEDFIX-2 (topSlice, below)
   const topSlice = (obj, invM, frac) => {
     const v = new THREE.Vector3();
     let yTop = -1e9, yLo = 1e9;
@@ -762,9 +763,14 @@ function sites(scene, group, P) {
       for (let i = 0; i < pos.count; i++) {
         v.set(pos.getX(i), pos.getY(i), pos.getZ(i))
           .applyMatrix4(o.matrixWorld).applyMatrix4(invM);
-        P.push(v.x, v.y, v.z);
-        if (v.y > yTop) yTop = v.y;
-        if (v.y < yLo) yLo = v.y;
+        // SEEDFIX-2: each point held to 0.1 um. The bins below take the highest vertex in each and a vertex can sit on a bin's edge or
+        // tie another's height: the last bits of the matrices (the boot's seed slices this layer after the stand's pitch was set by
+        // another path than a whole build's) flipped one, and the fitted crown tilted 0.025 deg - the beacon 13 um off (GATE INSTANT's
+        // seed row, the lab-workers cure)
+        const x = q7(v.x), y = q7(v.y), z = q7(v.z);
+        P.push(x, y, z);
+        if (y > yTop) yTop = y;
+        if (y < yLo) yLo = y;
       }
     });
     if (!P.length || !(yTop > yLo)) return null;
