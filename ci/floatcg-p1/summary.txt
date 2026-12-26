@@ -1,4 +1,4 @@
-PARTIAL (fix_2 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
+PARTIAL (fix_3 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
 columns: fix(3d7f) | base(4ca2) | merged(b31a) | master(e195)   ('-' = not run there; FLOATKIT re-blessed after 4ca2: read it on merged/master; SKIS is not in this job's gate list)
 FLOATCG: FAIL [exit 1] | - | - | n/a (no GATE FLOATCG on master)
 DERIVED list:58: PASS | - | - | -
@@ -6,17 +6,23 @@ DERIVED list:27: FAIL | - | - | -
 DERIVED list:25: PASS | - | - | -
 DERIVED list:6: PASS | - | - | -
 DERIVED list:4: PASS | - | - | -
-FLOATS: - | - | - | -
-FLOATSCLASSIC: - | - | - | -
-FLOATSCLASSIC-WATER: - | - | - | -
-FLOATKIT: - | - | - | -
-SEAPLANE: - | - | - | -
-JOINPARITY: - | - | - | -
-TAKEOFF: - | - | - | -
-SAVE: - | - | - | -
-INSTANT: - | - | - | -
-HULL: - | - | - | -
-COMMITHYGIENE: - | - | - | -
+FLOATS: PASS | - | - | -
+FLOATSCLASSIC: PASS | - | - | -
+FLOATSCLASSIC-WATER: FAIL | - | - | -
+FLOATKIT: FAIL | - | - | -
+SEAPLANE: PASS | - | - | -
+JOINPARITY: 1 FAIL | - | - | -
+TAKEOFF: FAIL | - | - | -
+SAVE: PASS | - | - | -
+INSTANT: PASS | - | - | -
+HULL: PASS | - | - | -
+COMMITHYGIENE: PASS | - | - | -
+
+FAIL rows fix_gates.txt:
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+  FAIL no tool flies a validated build raw: _hitbox_check.js
+  FAIL   threw: Error: the chooser's bake said nothing: [eval]:3
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
 
 FAIL rows fix_derived.txt:
   FAIL list:27 Ultralight twin on floats
@@ -31,3 +37,4 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 02:37:39 FIX build exit 0
 02:51:59 fix_1) floatcg exit 1 860 s
 03:23:21 fix_2) derived lists 1880 s
+03:53:43 fix_3) run_gates exit 1 1819 s
