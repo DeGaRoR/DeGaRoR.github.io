@@ -29,6 +29,8 @@ const seenF = new Set();
 const PLANES = (want ? want.map(n => LISTS.find(p => p.n === n)) : LISTS.filter(p => PLAYER.includes(p.list) && !p.rides))
   .filter(p => has(p) && !seenF.has(p.file) && seenF.add(p.file));
 let fails = 0;
+// (A0 26 Dec, after settle.js's crashes were read as zero yields: a crash prints its own line and is RED, never zero)
+process.on('uncaughtException', e => { console.log('  FAIL   CRASHED (a crash is red, never zero): ' + String(e && e.stack || e).split('\n').slice(0, 3).join(' | ').slice(0, 300)); console.log('GATE STANDYIELD: FAIL (crash)'); process.exit(1); });
 const yes = (ok, s) => { console.log((ok ? '  ok     ' : '  FAIL   ') + s); if (!ok) fails++; };
 const f2 = x => (Number.isFinite(x) ? x.toFixed(2) : String(x));
 
@@ -71,10 +73,12 @@ for (const p of PLANES) {
   try { d0 = defOfFile(p.file); } catch (e) { yes(false, 'list:' + p.n + ' ' + p.file + ': loads (' + String(e && e.message || e).slice(0, 160) + ')'); continue; }
   const hydro = !!(d0.parts && d0.parts.floats);
   let cert = null;
-  try { cert = C.genCertify(d0, { world: hydro ? C.makeWorld() : null }); } catch (e) { cert = null; }
+  let certErr = '';
+  try { cert = C.genCertify(d0, { world: hydro ? C.makeWorld() : null }); } catch (e) { cert = null; certErr = String(e && e.message || e).slice(0, 160); }
   for (const [mode, ce] of [['raw', null], ['certificate', cert]]) {
-    if (mode === 'certificate' && !ce) { yes(false, 'list:' + p.n + ' ' + path.basename(p.file) + ': the certificate computes'); continue; }
-    const r = fly(d0, ce, null);
+    if (mode === 'certificate' && !ce) { yes(false, 'list:' + p.n + ' ' + path.basename(p.file) + ': the certificate computes' + (certErr ? ' (CRASHED: ' + certErr + ')' : '')); continue; }
+    let r;
+    try { r = fly(d0, ce, null); } catch (e) { yes(false, 'list:' + p.n + ' ' + path.basename(p.file) + ' [' + mode + ']: CRASHED (a crash is red, never zero) - ' + String(e && e.stack || e).split('\n').slice(0, 2).join(' | ').slice(0, 220)); continue; }
     const w = 'list:' + p.n + ' ' + path.basename(p.file) + ' [' + mode + ']';
     yes(r.finite && r.park.yields === 0 && r.park.breaks === 0, w + ': parked 12 s from its spawn - ' + r.park.yields + ' yields, ' + r.park.breaks + ' breaks' + (r.park.first ? ' (first ' + r.park.first.at + ' at ' + r.park.first.t + ' s)' : ''));
     yes(r.finite && r.land.yields === 0 && r.land.breaks === 0, w + ': a normal landing (1.0 m/s sink at V_S0 ' + f2(r.land.vso) + ' m/s) - ' + r.land.yields + ' yields, ' + r.land.breaks + ' breaks' + (r.land.first ? ' (first ' + r.land.first.at + ' at ' + r.land.first.t + ' s)' : ''));
