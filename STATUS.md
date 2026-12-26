@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, idle
-- updated: 2026-12-26T16:01:29Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-26T18:12:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: none
-- last progress: 16:01Z engmix-3 DONE (ENGMIX PASS, AB 107/107; reply in ci/engmix-3/reply.txt); queue empty
-- queue: (queue EMPTY - WORKER-7 idle, ready for jobs)
+- running job: garage-crownspread-1 HERE
+- last progress: 18:12Z crownspread started
+- queue: garage-crownspread-1 (* A0 Assist for * Garage; 1cc4a21f6): RUNNING HERE since 18:12Z
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
