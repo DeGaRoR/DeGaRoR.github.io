@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 10 of 15 done; so far PASS 21 / FAIL 6 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 11 of 15 done; so far PASS 22 / FAIL 6 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -29,7 +29,7 @@ FETCHQUIET               GATE FETCHQUIET: PASS   [line09.log]
 LABEND                   GATE LABEND: PASS   [line09.log]
 WORKSHOP                 GATE WORKSHOP: PASS   [line09.log]
 BOOTLIFT                 GATE BOOTLIFT: FAIL (1)   [line10.log]
-PARKED                   (not run yet)
+PARKED                   GATE PARKED: PASS   [line11.log]
 SCENERYLIGHTS            (not run yet)
 LIVERYREACH              (not run yet)
 BENCHREPORT              (not run yet)

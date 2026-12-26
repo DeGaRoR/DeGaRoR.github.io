@@ -8,3 +8,4 @@ line 07 exit 1 start 2026-12-26T22:26:45Z end 2026-12-26T22:39:18Z; kills during
 line 08 exit 1 start 2026-12-26T22:39:20Z end 2026-12-26T23:02:31Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREECRASH
 line 09 exit 0 start 2026-12-26T23:02:33Z end 2026-12-26T23:04:15Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,FETCHQUIET,LABEND,WORKSHOP
 line 10 exit 1 start 2026-12-26T23:04:18Z end 2026-12-26T23:33:50Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+line 11 exit 0 start 2026-12-26T23:33:52Z end 2026-12-26T23:42:02Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
