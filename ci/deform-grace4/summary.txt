@@ -1,1 +1,24 @@
-RUNNING since 2026-12-26T22:29:30Z: 6 step line(s) in steps.txt
+STOPPED deform-grace4 - the 30 gates STOPPED at 23:55:24Z on A0's order (SKIS-BISECT NOW), at 3 of 34 gate jobs; not rerun - they wait for Deform's next version (A0 REDS). The STANDYIELD shards ran whole:
+
+== steps.txt (run.sh)
+  HEAD 34ab655ce4
+  build rc 0 22:29:55
+    STANDYIELD 1/4 rc 1 GATE STANDYIELD: FAIL (3)
+    STANDYIELD 0/4 rc 1 GATE STANDYIELD: FAIL (2)
+    STANDYIELD 3/4 rc 1 GATE STANDYIELD: FAIL (1)
+    STANDYIELD 2/4 rc 0 GATE STANDYIELD: PASS
+    30 gates STOPPED by WORKER-5 at 23:55:24Z on A0's order (skis-bisect now), at 3/34 gate jobs; not rerun: they wait for Deform's next version (A0 REDS)
+
+== STANDYIELD (REDS' file, copied in for the job), shards 0..3 of 4
+  shard 0/4: GATE STANDYIELD: FAIL (2)
+      FAIL   list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+      FAIL   list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+  shard 1/4: GATE STANDYIELD: FAIL (3)
+      FAIL   NEG list:2 with its certificate's loads cut to 1 %: the row sees it parked (0 yields)
+      FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+      FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+  shard 2/4: GATE STANDYIELD: PASS
+  shard 3/4: GATE STANDYIELD: FAIL (1)
+      FAIL   NEG list:9 with its certificate's loads cut to 1 %: the row sees it parked (0 yields)
+
+== the 30 gates: STOPPED, no verdict given here; the partial log is gates_STOPPED_partial_not_a_result.txt

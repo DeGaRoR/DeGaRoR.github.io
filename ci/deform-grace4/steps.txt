@@ -4,3 +4,4 @@ build rc 0 22:29:55
   STANDYIELD 0/4 rc 1 GATE STANDYIELD: FAIL (2)
   STANDYIELD 3/4 rc 1 GATE STANDYIELD: FAIL (1)
   STANDYIELD 2/4 rc 0 GATE STANDYIELD: PASS
+  30 gates STOPPED by WORKER-5 at 23:55:24Z on A0's order (skis-bisect now), at 3/34 gate jobs; not rerun: they wait for Deform's next version (A0 REDS)
