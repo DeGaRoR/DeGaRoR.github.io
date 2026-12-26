@@ -25449,6 +25449,13 @@
     function* held() { for (;;) { const r = H.run(() => g.next()); if (r.done) return r.value; yield r.value; } }
     return sliced(held(), 'seed', 'your aeroplane on the stand')
       // LAB-WORKERS 4: ...then the detail layers it left, a task each (CAGE_UI.seedCutRun), still under the hold
+      // SEEDPLACE-1 (* Garage · phone UI 26 Dec, GATE INSTANT's seed row on LAB-WORKERS 6: the crew's pick body, the two beacons
+      // and a hinge part 1e-7..1e-5 apart, measured: seedprobe-1/-2). The hold makes CAGE_ON_BUILD a no-op, so the stand was put
+      // on the floor (placeEditor) only at the release, AFTER these slices: they ran under the unplaced stand, every later build
+      // under the placed one, and what a layer takes from the world back to its own frame (the pick body's bones, the beacon's
+      // fin scan, the hinge) rounded apart. The first pass has built the gear, so the stand is placed now, before the slices -
+      // the state every later build poses them in; the release places it again with the whole aeroplane (the orbit's centre)
+      .then(() => { try { placeEditor(); } catch (e) { console.error('seed: place', e); } })
       .then(() => { const U = window.CAGE_UI; return U && U.seedCutRun ? U.seedCutRun(8000, warm) : null; })
       .then(() => { H.release(); placeEditor(); syncGoLabel(); }, e => { console.error('seed:', e); H.release(); });
   });
