@@ -1,11 +1,11 @@
-PARTIAL (m_3 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
+PARTIAL (e_2 done) floatcg-p1 (WORKER-3 box, own worktree, one lane): fix 3d7f361376 | base 4ca2120cbf (reds only) | merged b31a81529a | master e1957d192a
 columns: fix(3d7f) | base(4ca2) | merged(b31a) | master(e195)   ('-' = not run there; FLOATKIT re-blessed after 4ca2: read it on merged/master; SKIS is not in this job's gate list)
 FLOATCG: FAIL [exit 1] | - | FAIL [exit 1] | n/a (no GATE FLOATCG on master)
-DERIVED list:58: PASS | - | PASS | -
-DERIVED list:27: FAIL | - | FAIL | -
-DERIVED list:25: PASS | - | PASS | -
-DERIVED list:6: PASS | - | PASS | -
-DERIVED list:4: PASS | - | PASS | -
+DERIVED list:58: PASS | - | PASS | FAIL
+DERIVED list:27: FAIL | - | FAIL | FAIL
+DERIVED list:25: PASS | - | PASS | PASS
+DERIVED list:6: PASS | - | PASS | PASS
+DERIVED list:4: PASS | - | PASS | PASS
 FLOATS: PASS | - | PASS | -
 FLOATSCLASSIC: PASS | - | PASS | -
 FLOATSCLASSIC-WATER: FAIL | - | FAIL | -
@@ -40,6 +40,10 @@ FAIL rows m_derived.txt:
 FAIL rows m_floatcg.txt:
   FAIL  the station is identical to the bit from the third build on (x 0.8691635250216607, y -1.7518621856332979)
 
+FAIL rows e_derived.txt:
+  FAIL list:58 PC-6 on Wiplines
+  FAIL list:27 Ultralight twin on floats
+
 == meta:
 sha: 3d7f361376c8730057f841a4b487c1802890f7cf
 out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
@@ -53,3 +57,6 @@ out: claude/ci-results-floatcg-p1 (claude/ci-results/<id> cannot be pushed: clau
 04:08:16 m_1) floatcg exit 1 866 s
 04:38:24 m_2) derived lists 1806 s
 05:05:21 m_3) run_gates exit 1 1614 s
+05:05:24 MASTER tree /workspace/wt-weld-g1 HEAD e1957d192a46e09ff299bcc73bb32e49b884e126
+05:05:26 MASTER build exit 0
+05:34:41 e_2) derived lists 1755 s
