@@ -1,0 +1,5 @@
+job reds-plk-5 from * A0 REDS (26 Dec ~21:5xZ: right after reds-rrf-5's DONE, A0's ask for Brutus-4)
+ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (7d8ae4b91 (claude/plant-look-1, World rocks for Brutus-4: brutus-3 + 7 commits; SOURCES ONLY: built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-26T22:56:55Z
+NOTE: List: plk/reds-plk-5.txt at claude/reds-full-jobs 4e7fb62aa8 (plk/README.txt read first): every non-# line one command, bash from flyDiy/, in order; 55 gates + DERIVED planes list:10, 61, 23, 105, 126. Skipped on this node-only worker: TUTORFLY (browser); HYDRODYN, CLIMATE, TESTFIELD, DMGSCUFF (timing; plk/README.txt puts timing gates in Assist's box set). An OOM / no-GATE-line gate gets one lone rerun with --jobs=1, both runs reported. End: REDS PLK 5 DONE with the counts.
