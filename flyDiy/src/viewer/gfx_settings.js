@@ -70,6 +70,7 @@
         { v: 'on',  label: 'on', why: 'under the 30 cap the next frame is started on time instead of one screen beat late, so the frames are spaced more evenly; nothing changes at 60 or uncapped' } ] },
     { k: 'aa', label: 'anti-aliasing', steps: [
         { v: 'off',  label: 'off', why: 'the canvas’s 4x MSAA, none under the clouds - the cheapest frame' },
+        { v: 'msaa2', label: 'light', why: '2x MSAA in the target - Retro\u2019s default (the user 25 Dec: about 1.8 ms less a frame than soft on a GTX 1060)' },
         { v: 'msaa4', label: 'soft', why: '4x MSAA in the target (G1250: half the 8x memory)' },
         { v: 'msaa', label: 'smooth', why: '8x MSAA' },
         { v: 'full', label: 'smoothest', why: '8x MSAA and a 1.25x supersample - the dearest frame' },
@@ -499,7 +500,7 @@
     // (retro's ground: quick+ - the user via A0, 16 Dec; plain since 4 Dec)
     // (retro's shadows: off, from near - the user 19 Dec: "We should aim to have them on for gamer and ultra, and if possible current too"; near costs
     // what full does on the card, ~4 ms on a 3080 at 1440p)
-    retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa4', density: 100, bands: 'mid',  shadows: 'off',   canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
+    retro:   Object.assign({ ground: 'v2b',   scale: 1, cover: 'off',  scenery: 'lean', drawDist: 'vis',  terrain: 2, aa: 'msaa2', density: 100, bands: 'mid',  shadows: 'off',   canopy: 'off', rails: 'on',  poles: 'off', glare: 'on',  sway: 'off', mist: 'land',  clouds: 'half', water: 'simple', mirror: 'off' },  COLOUR, POST_RAYS),
     // (current's ground: textured with the ponds too, from lean - proposal E2, A0 16 Dec on Perf Lead's figures: lean here would look richer than gamer above
     //  it. Standing at Plateau Wild Strip, 1440p 22.0 -> 19.6 ms a frame, 1080p 18.1 -> 16.6)
     current: Object.assign({ ground: 'v2c',   scale: 1, cover: 'lean', scenery: 'full', drawDist: 'vis',  terrain: 2, aa: 'msaa',  density: 128, bands: 'mid',  shadows: 'near',  canopy: 'on',  rails: 'on',  poles: 'on',  glare: 'on',  sway: 'on',  mist: 'land',  clouds: 'half', water: 'simple', mirror: 'auto' }, COLOUR, POST_RAYS),
@@ -597,7 +598,7 @@
   // G1295 (EVEN-30): the frame rate a preset brings while the player has not picked one - a hard 30 everywhere but ultra
   // (auto's trials of 60 were the judder: the user's 1.5 h log, 130 drops from 60 and 127 failed trials). 'custom' takes 30
   const FPS_OF = p => (p === 'ultra' ? 'auto' : 30);
-  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 21, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (21: gamer's ground back to medium; 20: VEG-FAR, gamer's tree edges; 17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
+  const S = Object.assign({ preset: DEFAULT, build: DEFAULT, pv: 22, fps: FPS_OF(DEFAULT), fpsOwn: false, steady: 'on' }, PRESETS[DEFAULT]);   // steady: STEADY-20's row (free, on)   // pv: the pref's version (21: gamer's ground back to medium; 20: VEG-FAR, gamer's tree edges; 17: DEFAULTS-2, current's and gamer's textured ground; 16: DEFAULTS-1, the named presets' rows and the new rocks; 15 is AA-AUTO's, hotfix 185; 14: the far strips' old default to auto; 13: the mown grass pick back to auto, 0 Phone's 50 %; 9: G2830, gamer's and ultra's auto mirror; 4: G570, the cover and town rows; 5: G1113, gamer's and ultra's tree bands; 6: G1114.2, gamer's 'mid'; 7: G1295, the frame rate per preset); fps: G586's frame rate (a free option); fpsOwn: the player picked it; build (G1230): the preset whose BUDGETS row the world builds to (a custom mix keeps the last preset's)
   let expBase = null;                        // the exposure the writers last declared
   let eyeK = 1;                              // the eye's factor (post_fx.js's auto exposure); 1 with the row off
   // THE ONE WAY EXPOSURE IS WRITTEN: base in, base x step x eye on the renderer. A
@@ -692,6 +693,10 @@
       // pv 20 -> 21 (the user, 23 Dec: "yes switch gamer to medium"): a player ON gamer had high as the default, not a pick (picking another
       // ground there made the mix custom) - takes medium once; a custom mix keeps its ground
       if (v && !(v.pv >= 21)) { if (v.preset === 'gamer') v.ground = PRESETS.gamer.ground; v.pv = 21; }
+      // pv 21 -> 22 (RETRO-2X, the user 25 Dec ~13:00, with the pictures: "Ok for cheaper clouds and 2 times smoothing"): a player ON retro had soft (4x)
+      // as retro's default, not a pick (picking another smoothing there made the mix custom) - takes light (2x) once; a custom mix keeps its
+      // smoothing, and so does a soft picked from now on (that makes the mix custom). Potato and the other presets don't move
+      if (v && !(v.pv >= 22)) { if (v.preset === 'retro' && v.aa === 'msaa4') v.aa = 'msaa2'; v.pv = 22; }
       v0 = v && typeof v === 'object' ? v : null;
       try { W.localStorage.removeItem(KEY + '.auto'); } catch (e) {}   // G528's first-launch reading, retired with its probe
       for (const o of OPTIONS) if (o.free && !(o.k in S)) S[o.k] = o.def || o.steps[0].v;   // train 32 (POTATO-DEEP's find): a free row (town) has a key, so a saved choice reads back
