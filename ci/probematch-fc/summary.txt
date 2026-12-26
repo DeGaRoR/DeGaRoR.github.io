@@ -1,4 +1,4 @@
-RUNNING probematch-fc: batch 1 of 1 since 2026-12-26T18:08:25Z
+DONE probematch-fc on d2a89b5dc: PASS 4 / FAIL 1 / NO VERDICT 0 of 5; red: PROGRAMS
 FRAMECOST PASS
 INSTANT PASS
 PROGRAMS FAIL | FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
