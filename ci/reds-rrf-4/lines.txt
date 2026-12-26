@@ -18,3 +18,5 @@ LINE 9/15 start 22:47:36: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 9 exit 0 | memory kills 0 | GATE lines: 4
 LINE 10/15 start 22:56:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
 LINE 10 exit 0 | memory kills 0 | GATE lines: 14
+LINE 11/15 start 22:57:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+LINE 11 exit 1 | memory kills 0 | GATE lines: 3
