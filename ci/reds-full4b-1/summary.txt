@@ -1,5 +1,4 @@
 reds-full4b-1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 7 of 7 lines done; updated 20:27:48Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
@@ -53,3 +52,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   FLIGHTSCRIPT SKIPPED-BROWSER
 
 counts so far: PASS 13 / FAIL 7 / NO VERDICT 0 / SKIPPED 1
+REDS FULL4B-1 DONE: PASS 13 / FAIL 7 / NO VERDICT 0 (SKIPPED 1)
