@@ -1,13 +1,14 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-rrf-3 (CLOUDSOFT SKIPPED-BROWSER)
-- updated: 2026-12-26T21:26:37Z (UTC)
+- state: busy: reds-rrf-3
+- updated: 2026-12-26T21:44:06Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rrf-3 (from * A0 REDS, top priority)
-- last progress: 21:26Z rr-3 preview STOPPED (dropped); rrf-3 started
+- last progress: 21:44Z rrf-3 line 3 of 14; reds-plk-3 armed next
 - queue: 0. reds-rrf-3 (from * A0 REDS, TOP PRIORITY: the full count of the FROZEN reds release tree): rrf/reds-rrf-3.txt @ reds-full-jobs aa731691d5 on 3774b173d, 14 lines (CLOUDSOFT SKIPPED-BROWSER) - RUNNING since 21:26Z
-1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-rrf-3 (QUEUED line pushed; Planes: wallguard-p2 first)
+0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - armed right after rrf-3's DONE
+1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-plk-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
 2c. livery-ws615-6 (from * Livery): jobs/livery_ws615_6.sh on claude/livery-jobs b32182c3f (GATE PARTBAKE, COMMITHYGIENE, BUILT on claude/ws615-wip 0b8065199, caches off); out claude/ci-results-livery-ws615-6 - QUEUED line pushed; after ws546-1
