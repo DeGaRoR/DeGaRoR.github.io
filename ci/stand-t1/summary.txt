@@ -1,1 +1,50 @@
-RUNNING stand-t1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 (WORKER-3 box)
+DONE 1 5
+
+stand-t1 on c7f0187a2332d50d4abb3b749067c5e837ca3852 + tools/fleet_scan.js from 05fcdc3b20 (WORKER-3 box). Order as Game's correction: checkout, build, 'git checkout -f' (NOTE: this restores the tracked built files to their committed copies at c7f0187a23 over the fresh build), HEAD check, the fleet_scan copy, the three scans, the merge, the --diff --md.
+
+== run.log tail:
+
+Node.js v22.23.5
++ for f in twin_otter_v2_2026-12-24 cub_2026-09-20_corrected pa18_floats_2026-10-23
++ node tools/fleet_scan.js --full --only=cub_2026-09-20_corrected --json=../st_cub_2026-09-20_corrected.json
+/workspace/wt-planes-ws332-r1-b3/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-planes-ws332-r1-b3/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-planes-ws332-r1-b3/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-planes-ws332-r1-b3/flyDiy/tools/flight_core.js:75905:47
+    at Object.<anonymous> (/workspace/wt-planes-ws332-r1-b3/flyDiy/tools/flight_core.js:75906:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
++ for f in twin_otter_v2_2026-12-24 cub_2026-09-20_corrected pa18_floats_2026-10-23
++ node tools/fleet_scan.js --full --only=pa18_floats_2026-10-23 --json=../st_pa18_floats_2026-10-23.json
+/workspace/wt-planes-ws332-r1-b3/flyDiy/tools/_core_fresh.js:26
+  if (!r.ok) throw new Error('STALE CORE: ' + coreFile + ' was built from other sources (body-sha256 ' + r.header + ', its src/core now ' + r.now +
+             ^
+
+Error: STALE CORE: /workspace/wt-planes-ws332-r1-b3/flyDiy/tools/flight_core.js was built from other sources (body-sha256 c6a8d4aef75439aa, its src/core now cfeca199bdf959c9) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-planes-ws332-r1-b3/flyDiy/tools/_core_fresh.js:26:20)
+    at /workspace/wt-planes-ws332-r1-b3/flyDiy/tools/flight_core.js:75905:47
+    at Object.<anonymous> (/workspace/wt-planes-ws332-r1-b3/flyDiy/tools/flight_core.js:75906:3)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+
+Node.js v22.23.5
+
+== meta:
+sha: c7f0187a2332d50d4abb3b749067c5e837ca3852 (+ tools/fleet_scan.js from 05fcdc3b201fd5b7997c7c74f184a2502d88965f)
+out: claude/ci-results-stand-t1 (claude/ci-results/<id> cannot be pushed: claude/ci-results is itself a branch on origin)
+06:29:35 exit 1 5 s
