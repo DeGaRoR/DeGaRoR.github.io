@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T18:54:17Z (UTC)
+- updated: 2026-12-26T21:30:53Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-rr-9 (A0 REDS, TOP) since 18:53Z, one lane. Then w15preset-1 (from its top), then noseleg-p1 (resumes at its fix tree).
+- state: ALIVE. BUSY: reds-rrf-9 (A0 REDS, TOP: the FROZEN reds release 3774b173df) since 21:4xZ, one lane. Then w15preset-1 (from its top), then noseleg-p1 (resumes at its fix tree).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,13 +58,14 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- reds-rr-9 (from * A0 REDS) ref 186e652de6 (claude/a0-reds-1, the reds release; built here, never committed), list rr/reds-rr-9.txt on claude/reds-full-jobs 65cf74371a, 14 lines -> claude/ci-results-reds-rr-9. SKIPPED-TIMING (they judge a time in ms; they belong in the BOX set): DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
+- reds-rrf-9 (from * A0 REDS) ref 3774b173df (claude/a0-reds-1 FROZEN; built here, never committed), list rrf/reds-rrf-9.txt on claude/reds-full-jobs aa731691d5, 15 lines (the last: STANDYIELD BY HAND, its own block) -> claude/ci-results-reds-rrf-9. SKIPPED-BROWSER: IMPSHARE (page_rig.js). SKIPPED-TIMING (they judge a time in ms; for the BOX set): DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP.
 ## Queue (in order)
 - w15preset-1 (from * A0 REDS) after reds-rr-9, from its top (it was STOPPED at 18:5xZ, ~12 min into the branch tree's gate line, when A0 REDS put rr-9 first; partial under stopped1/).
 - noseleg-p1 (from * Planes · fleet fixes): gate tree DONE (NOSELEG exit 1, pushed as PARTIAL); PAUSED at 18:46Z before the fix tree; resumes after w15preset-1.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- reds-rr-9 (from * A0 REDS) DROPPED at 21:4xZ by A0 REDS's order (the tree froze at 3774b173df; reds-rrf-9 replaces it) -> claude/ci-results-reds-rr-9, PARTIAL: lines 00-10, PASS 37 / FAIL 2 / NO VERDICT 0 / SKIPPED 4; line 11 cut.
 - pilot-amph-probe re-run on -4 (941e472fff, from * Pilot via A0 REDS) DONE 18:30Z, six runs: arm A x3 TypeError at amph_probe.js:11 (D.ARCHETYPES, retired 24 Dec); arm B HOME completed t 315.6 (gear handle 1 up / 1 down); arm B cb_sea rejected-takeoff at t 0 ('V=0.0 of 25.7 needed', not accelerating); arm B back (w1 -> cb_sea) CAPSIZED t 343.8.
 - pilot-amph-probe arm A re-run (from * Pilot via A0 REDS) on e9ae5f0198 DONE 18:22Z: both runs fail again at amph_probe.js:11 (D.ARCHETYPES undefined: the list was retired on 24 Dec and moved to _test_planes.js, which exports of/TEST_PLANES/testPlane/testInactive). Pointer in summary.txt.
 - pilot-amph-probe (from * A0 REDS) DONE 18:20Z -> claude/ci-results-pilot-amph-probe. Ref 0284f8483f. Arm A x2: TypeError at amph_probe.js:11 (D.ARCHETYPES undefined from BJ.loadPanel); arm B CIRCUIT: 'unknown aerodrome CIRCUIT' (pilot_trace.js:163); arm B cb_sea: runs, ABORT at t 0 with the gear down and locked, outcome rejected-takeoff at t 5, the handle never moves.
