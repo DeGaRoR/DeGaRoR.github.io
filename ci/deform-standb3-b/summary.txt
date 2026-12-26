@@ -7,3 +7,5 @@ RUNNING deform-standb3-b since 2026-12-26T18:34:35Z at WORKER-6: 1 of 6 points s
   builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 
   
   builds/candidates/dc3_2026-10.json ERR  Node.js v22.24.0 
+  
+  builds/cessna_stol_2026-12-07.json ERR  Node.js v22.24.0 
