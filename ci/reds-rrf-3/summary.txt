@@ -1,5 +1,5 @@
 reds-rrf-3 (WORKER-8, from * A0 REDS, the full count of the FROZEN reds release tree): ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1 frozen, sources only: built by line 1, never committed; HEAD in meta.txt), list rrf/reds-rrf-3.txt @ aa731691d5 (claude/reds-full-jobs; README rrf/README.txt). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 11 of 14; updated 2026-12-26T23:48Z)
+STATUS: RUNNING (lines done: 12 of 14; updated 2026-12-26T23:56Z)
 SKIPPED-BROWSER: CLOUDSOFT - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -13,7 +13,7 @@ line 8: exit 0 | echo "SKIPPED-BROWSER: CLOUDSOFT (it boots Chrome through tools
 line 9: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
 line 10: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
 line 11: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTE
-line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
+line 12: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,MOUNTMATCH,EXPERIENCE
 line 14: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
 
@@ -90,6 +90,7 @@ Per gate (its own GATE line; FAIL rows word for word under it):
       FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
       FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
       FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+  GATE SIMWORKER-FLOAT: PASS
   CLOUDSOFT: SKIPPED-BROWSER
 
-counts so far: PASS 53 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
+counts so far: PASS 54 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
