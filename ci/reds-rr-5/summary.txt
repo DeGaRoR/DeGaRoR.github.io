@@ -1,4 +1,4 @@
-RUNNING reds-rr-5: batch 10 of 14 since 2026-12-26T20:40:12Z
+STOPPED reds-rr-5 (2026-12-26T21:30:40Z, WORKER-6) on * A0 REDS' word: 'the reds release tree is FROZEN; drop the rr-5 preview at its current line'. Lines 1-9 ran whole; line 10 (EDITFAST,EDITFASTEQ,SNAPSAME, since 20:40Z) was cut; lines 11-14 did not run. The verdicts so far, as below. The count goes on as reds-rrf-5 on the frozen tree.
 SIMWORKER-PAGE PASS
 DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)

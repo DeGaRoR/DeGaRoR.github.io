@@ -1778,3 +1778,5 @@ wall              81.8 s  (jobs 2)
 BATTERY: PASS
 
 ##### G9 exit 0 (2026-12-26T20:40:08Z)
+
+##### G10 (2026-12-26T20:40:15Z): cd /workspace/wt-reds-rr-5 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME
