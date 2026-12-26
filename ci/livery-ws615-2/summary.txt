@@ -1,1 +1,133 @@
-RUNNING livery-ws615-2: started 2026-12-26T18:50:55Z on WORKER-7 (own container, no helper); jobs 4e9fda49fb3c59eeeb6df1eb13e6fbc09e66b81e
+WORKER-7: ws615 1b5471cfe: 2 PASS / 0 FAIL / 0 NO VERDICT of 2 (SKINMAT PASS, COMMITHYGIENE PASS); no base run needed (no non-PASS)
+  partprobe exit 0, no errors: cub-type (Cub + s1Fair 1): 2 meshes, errors 0; pa28-type (player Cherokee): 3 meshes, errors 0 | kitErr: none
+  built here for testing only (caches off as the script sets), never committed; on WORKER-7 18:50Z-18:51Z, run alone in a hold between reds-rr-6 L02 and L03; 0 OOM kills
+
+ws615: HEAD 1b5471cfe13be2e58af9daf14f08d2cc42739dac (want 1b5471cfe13be2e58af9daf14f08d2cc42739dac)
+ws615 gates exit 0 (HEAD after 1b5471cfe1)
+partprobe exit 0
+non-PASS on ws615: none
+-- ws615:
+GATE SKINMAT: PASS
+GATE COMMITHYGIENE: PASS
+-- partprobe:
+{
+ "cards": [
+  {
+   "label": "cub-type (Cub + s1Fair 1)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      -0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    }
+   ],
+   "others": 0,
+   "baked": 2
+  },
+  {
+   "label": "pa28-type (player Cherokee)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      -1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edCastorT/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0,
+livery-ws615-2 DONE

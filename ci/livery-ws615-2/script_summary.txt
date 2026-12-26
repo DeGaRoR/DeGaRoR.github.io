@@ -1,0 +1,129 @@
+ws615: HEAD 1b5471cfe13be2e58af9daf14f08d2cc42739dac (want 1b5471cfe13be2e58af9daf14f08d2cc42739dac)
+ws615 gates exit 0 (HEAD after 1b5471cfe1)
+partprobe exit 0
+non-PASS on ws615: none
+-- ws615:
+GATE SKINMAT: PASS
+GATE COMMITHYGIENE: PASS
+-- partprobe:
+{
+ "cards": [
+  {
+   "label": "cub-type (Cub + s1Fair 1)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      -0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0.89,
+      -1.832,
+      -1.006
+     ],
+     "craftSize": [
+      0.272,
+      0.895,
+      0.376
+     ],
+     "halfLen": 0.448,
+     "along": [
+      -0.448,
+      0.448
+     ],
+     "up": [
+      -0.188,
+      0.188
+     ],
+     "wBad": 0
+    }
+   ],
+   "others": 0,
+   "baked": 2
+  },
+  {
+   "label": "pa28-type (player Cherokee)",
+   "errors": [],
+   "meshes": [
+    {
+     "chain": "cageLayer:gear/edLegR/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      -1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edLegL/mesh",
+     "verts": 1141,
+     "mat": "",
+     "craftMid": [
+      1.434,
+      -1.259,
+      -0.657
+     ],
+     "craftSize": [
+      0.3,
+      0.912,
+      0.452
+     ],
+     "halfLen": 0.456,
+     "along": [
+      -0.456,
+      0.456
+     ],
+     "up": [
+      -0.226,
+      0.226
+     ],
+     "wBad": 0
+    },
+    {
+     "chain": "cageLayer:gear/edCastorT/mesh",
+     "verts": 1067,
+     "mat": "",
+     "craftMid": [
+      0,
+livery-ws615-2 DONE
