@@ -1,1 +1,1 @@
-QUEUED livery-ws615-4 on WORKER-7 at 2026-12-26T20:02:27Z: in a hold between reds-rr-6 L06 and L07 (after ringrock-1 and ws546w-1)
+DROPPED livery-ws615-4 at 2026-12-26T20:45:03Z by * Livery before it started: livery-ws615-5 covers it. Not run.
