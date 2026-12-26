@@ -3,3 +3,6 @@ ref d2a89b5dcbdca321e45c8d96b0fe67b317df10a5 (d2a89b5dc (claude/probematch-lens-
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-26T18:06:03Z
 NOTE: A fresh worktree (= checkout -f + clean -fd), HEAD checked (S2-head.log); cd flyDiy; node tools/build.js with FLYDIY_PROCURE_NOCACHE=1 FLYDIY_JOIN_NOCACHE=1 (on the build, as written); then run_gates as written. All 5 gates node (INSTANT runs the page in node through _page_node.js, no browser) (FRAMECOST's rows count reads, no clock). Expected by the sender: FRAMECOST PASS; INSTANT PASS with the LENS counts equal; PROGRAMS FAIL (1), row 3 only, master's.
+S1-fetch: 2026-12-26T18:06:07Z -> 2026-12-26T18:08:21Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin d2a89b5dcbdca321e45c8d96b0fe67b317df10a5 && (git worktree remove --force /workspace/wt-probematch-fc 2>/dev/null; git worktree add -q --detach /workspace/wt-probematch-fc d2a89b5dcbdca321e45c8d96b0fe67b317df10a5)
+S2-head: 2026-12-26T18:08:21Z -> 2026-12-26T18:08:21Z exit 0: test "$(git rev-parse HEAD)" = "d2a89b5dcbdca321e45c8d96b0fe67b317df10a5" && echo "HEAD d2a89b5dcbdca321e45c8d96b0fe67b317df10a5, checked" || { echo WRONG HEAD; exit 9; }
+HEAD d2a89b5dcbdca321e45c8d96b0fe67b317df10a5, checked
