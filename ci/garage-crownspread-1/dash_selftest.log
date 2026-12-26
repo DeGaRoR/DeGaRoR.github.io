@@ -1,0 +1,17 @@
+  cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  spread jodel 0.5: 21 top points, 0 held under the glass, crown 50 mm
+  spread jodel 1: 29 top points, 2 held under the glass, crown 50 mm
+  spread c172 0.5: 29 top points, 0 held under the glass, crown 120 mm
+  spread c172 1: 37 top points, 0 held under the glass, crown 120 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+  FAIL spread SHAPE: jodel at 0.5 - ends at 0, the middle at the crown, nothing under today (an end lifted: 0.00000 / 0.00000)
+  FAIL spread SHAPE: jodel at 1 - ends at 0, the middle at the crown, nothing under today, the shoulders filled (an end lifted: 0.00000 / 0.00385)
+  FAIL spread SHAPE: c172 at 0.5 - ends at 0, the middle at the crown, nothing under today (an end lifted: 0.00000 / 0.00000)
+  FAIL spread SHAPE: c172 at 1 - ends at 0, the middle at the crown, nothing under today, the shoulders filled (an end lifted: 0.00000 / 0.00923)
+104 checks
+GATE DASH: FAIL (4)
