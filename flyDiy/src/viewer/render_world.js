@@ -937,7 +937,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const micro = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.has(a.id), lift = !!(onPatch && a.premises && premisesR.pavedAt && PAV.liftOver);
     const data = { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: shW, cls: RS.cls, seed: pavSeed(a.id), lift: 0.07, resU: 6, resV: 3,
       sinkD0: onPatch && a.premises && premisesR.pavedAt ? PAV.opaqueDepth(RS.cls, a.wid / 2, RS.recipe, 'strip') : null,
-      refineMin: micro ? STRIP_MICRO.REFINE_MIN * bumpsK() : 0, refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V * bumpsK() : 0 };
+      refineMin: micro ? STRIP_MICRO.REFINE_MIN * (STRIP_MICRO.fineOf ? STRIP_MICRO.fineOf(a.id) : 1) * bumpsK() : 0,   // (FINE ROWS PER STRIP: 26b fineOf)
+      refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V * bumpsK() : 0 };
     return { LKp, RS, shW, onPatch, micro, lift, data };
   }
   const stripKey = SP => JSON.stringify([SP.data, SP.micro, SP.lift, world.wearScales ? world.wearScales() : null, PAV.recipe ? PAV.recipe.fadeW : null]);

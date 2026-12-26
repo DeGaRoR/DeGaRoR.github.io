@@ -367,6 +367,23 @@ const STRIP_MICRO = (() => {
   // walls 2 cm off the wheels' ground, p99 20 mm on w7 at chaos 0.8; 5 cm halves the spans to 4.7 cm there, p99 8 mm, 283 k vertices
   // on that 1020 m strip against 196 k, +0.3 s to build it - the cost named, a strip with chaos only)
   const REFINE_MIN = 0.3, REFINE_MIN_V = 0.05;
+  // FINE ROWS PER STRIP (TERRAINMATCH w16, 26 Dec; A0: per strip only - a global 0.15 cured w16, p95 7.1 -> 3.0 mm, for +76 % strip triangles over every
+  // strip): fineOf(id) -> 0.5 (its rows down to REFINE_MIN / 2) when the published strip's own field creases within the 0.3 m rows - of its 0.3 m
+  // chords (a 1.2 m stride, three wheel lines at 30 / 50 / 70 % across), more than FINE_SHARE stray over FINE_TOL from the field at a quarter
+  // point; else 1. Once per published strip (its field object), off the field alone: the same answer on the worker and in node. fineLog: id -> share
+  const FINE_TOL = 0.005, FINE_SHARE = 0.02, FINE = new WeakMap(), fineLog = {};
+  function fineOf(id) {
+    for (const L of live.values()) for (const s of L) if (s.id === id) {
+      const f = s.f; if (FINE.has(f)) return FINE.get(f);
+      const b = f.bbox, ax = (b.x1 - b.x0) >= (b.z1 - b.z0), lo = ax ? b.x0 : b.z0, hi = ax ? b.x1 : b.z1, c0 = ax ? b.z0 : b.x0, c1 = ax ? b.z1 : b.x1;
+      const H = (u, v) => (ax ? f.at(u, v) : f.at(v, u)), M = REFINE_MIN;
+      let n = 0, over = 0;
+      for (const w of [0.3, 0.5, 0.7]) { const v = c0 + (c1 - c0) * w;
+        for (let u = lo; u + M <= hi; u += 4 * M) { const h0 = H(u, v), h1 = H(u + M, v); n++;
+          for (const t of [0.25, 0.5, 0.75]) if (Math.abs(H(u + t * M, v) - (h0 + (h1 - h0) * t)) > FINE_TOL) { over++; break; } } }
+      const share = n ? over / n : 0, k = share > FINE_SHARE ? 0.5 : 1; fineLog[id] = +share.toFixed(4); FINE.set(f, k); return k; }
+    return 1;
+  }
   // a stone's body over the ground, x its R (1.1 R tall, a third buried: 0.733); stoneAt(x, z): the published strips' (the viewer's)
   const STONE_H = 1.1 * (1 - 1 / 3);
   const BAND_V = 3.0, BAND_H = 0.06;   // the Pilot 10 Nov (L37a, smooth w3): the lowest rolling prop clearance 0.118 m, the C172's braking nose dip on the centreline, less 5 cm; BAND_V the C172's half track 1.15 m + 1.5
@@ -378,5 +395,5 @@ const STRIP_MICRO = (() => {
   // (SNOW-MUD LADDER: `wear`, a weather strip's rung's scale of its worn relief - the hole depth, the ways' ruts, the lumps; 1 = the record's)
   function glslRow(id, wear) { const k = wear > 0 ? wear : 1; for (const L of live.values()) for (const s of L) if (s.id === id) { const f = s.f; return [f.seed, f.pHole, k * f.K.holeDepth / 100, f.K.puddles * f.pudOK, f.a1, f.K.hazards, f.K.hazardSize / 100, 1 + f.K.swell / 100,
     k * f.K.ruts / 100, k * f.K.lumps / 100, (f.ways.some(W => W[7] === 1) ? 1 : 0) + (f.ways.some(W => W[7] === 2) ? 2 : 0), f.K.rocks]; } return null; }
-  return { KNOBS, on, resolve, derive, field, laneLaw, ih, vnoise, publish, at, puddleAt, has, rocksOf, padOf, stoneAt, STONE_H, BAND_V, BAND_H, glslRow, live, CELL, OCT, EDGE_IN, END_IN, REFINE_MIN, REFINE_MIN_V, BERM };
+  return { KNOBS, on, resolve, derive, field, laneLaw, ih, vnoise, publish, at, puddleAt, has, rocksOf, padOf, stoneAt, STONE_H, BAND_V, BAND_H, glslRow, live, CELL, OCT, EDGE_IN, END_IN, REFINE_MIN, REFINE_MIN_V, BERM, fineOf, fineLog };
 })();
