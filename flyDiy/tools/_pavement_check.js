@@ -326,15 +326,22 @@ console.log('4. THE HOOK RULES - one program for every pavement');
     const comp = m => { const sh = { vertexShader: vs, fragmentShader: fsrc, uniforms: {} }; m.onBeforeCompile(sh); return sh; };
     const F = P.PAVFAST, off = comp(m2), W0 = global.window, errs = [], CE = console.error;
     global.window = Object.assign({}, W0 || {}, { GFX: Object.assign({}, (W0 && W0.GFX) || {}, { pavfast: () => ({ on: true }) }) });
-    console.error = (...x) => errs.push(x.join(' ')); let m3 = null, on = null, k3 = '';
-    try { m3 = P.make(THREE, { lib, cls: 'gravel' }); on = comp(m3); k3 = m3.customProgramCacheKey(); } finally { console.error = CE; if (W0 === undefined) delete global.window; else global.window = W0; }
+    console.error = (...x) => errs.push(x.join(' ')); let m3 = null, on = null, k3 = '', m4 = null, on4 = null;
+    try { m3 = P.make(THREE, { lib, cls: 'gravel' }); on = comp(m3); k3 = m3.customProgramCacheKey(); m4 = P.make(THREE, { lib, cls: 'concrete' }); on4 = comp(m4); } finally { console.error = CE; if (W0 === undefined) delete global.window; else global.window = W0; }
     const found = F.FAST_SUB.filter(([x]) => off.fragmentShader.indexOf(x) >= 0).length, left = F.FAST_SUB.filter(([x]) => on.fragmentShader.indexOf(x) >= 0).length;
     verdict(F.FAST_SUB.length >= 9 && found === F.FAST_SUB.length && left === 0 && errs.length === 0, `PAV-FAST: every one of its ${F.FAST_SUB.length} cuts is in today's text (${found}) and gone from the fast one (${left} left)` + (errs.length ? ': ' + errs.join(' | ') : ''));
     const sam = t => (t.match(/sampler2D(?:Array)?\s+[^;]+;/g) || []).reduce((n, d) => n + d.split(',').length, 0);
     verdict(on.vertexShader === off.vertexShader && sam(on.fragmentShader) <= 8 && 'uPvFbmT' in m3.uniforms && !('uPvFbmT' in m2.uniforms) && m3.uniforms.uPvFbmT.value.image.width === 2048,
       `PAV-FAST: the vertex text the same, ${sam(on.fragmentShader)} samplers (the budget is 8), the fbm table (2048 x 2048) on the fast material alone`);
     verdict(k3 === 'fast:' + m2.customProgramCacheKey() && F.stripPx() === P.STRIPNEAR.px, 'PAV-FAST: its own program key (' + k3.slice(0, 24) + '...: fast: + today\'s); off, the strip\'s near pieces at STRIPNEAR.px');
-    P.dispose(m3);
+    // PAV-TILE (THE USER 26 Dec, on the live Retro: "The main runway tiling appears very clearly"): no class falls back to one plain read. The
+    // fast pvTile is R2 for a gravel road and a concrete strip alike (one shared text): three turned, shifted cell reads (one or two run), no
+    // plain read of the tile, no far tier's plain fade, no class switch that could send a pavement back to the one read
+    const tileOf = t => { const a = t.indexOf('Smp pvTile(float layer, vec2 st, int slot) {'); return a < 0 ? '' : t.slice(a, t.indexOf('\n}\n', a)); };
+    const t3 = tileOf(on.fragmentShader), t4 = tileOf(on4.fragmentShader), nR = (t3.match(/pvFetch\(/g) || []).length;
+    verdict(t3.indexOf('PAV-TILE R2') >= 0 && t3 === t4 && nR === 3 && !/pvFetch\(layer, st,/.test(t3) && !/gPlain|uHex\.y/.test(t3),
+      `PAV-TILE: the fast pvTile is R2 for gravel and concrete alike (${nR} turned cell reads, no plain read of the tile, no far fade, no class switch)`);
+    P.dispose(m3); P.dispose(m4);
   }
   P.dispose(m1); P.dispose(m2);
 }

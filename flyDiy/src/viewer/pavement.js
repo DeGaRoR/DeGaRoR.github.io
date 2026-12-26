@@ -123,7 +123,7 @@ const PAVEMENT = (() => {
   const FAST_Q = (/[?&]pavfast=([01])(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || null;
   const fast = () => { if (FAST_Q) return FAST_Q === '1';
     return !!(typeof window !== 'undefined' && window.GFX && window.GFX.pavfast && window.GFX.pavfast().on); };
-  const fastKey = () => (fast() ? 'fast:' : '');
+  const fastKey = () => (fast() ? 'fast:' + ((/[?&]pavtile=([13])(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || '') : '');   // (PAV-TILE: ?pavtile=1|3 a key of its own)
   const FAST_SUB = [
     ['float mx = pvFbm(uvS / vec2(22.0, 9.0) + 41.0) * 0.75 + pvNoise(uvS / vec2(3.0, 1.6) + 8.0) * 0.25;', 'float mx = 0.0;   // PAV-FAST 1'],
     ['float cx = pvFbm(uvS / vec2(11.0, 4.5) + 17.0) * 0.7 + pvNoise(uvS / vec2(1.4, 0.8) + 3.0) * 0.3 + aE * 0.1;', 'float cx = 0.0;   // PAV-FAST 1'],
@@ -135,10 +135,34 @@ const PAVEMENT = (() => {
     ['  if (uHex.y < 0.5 || gPlain > 0.999) return pvFetch(layer, st, vec2(1.0, 0.0), slot);\n', '  if (uHex.y > -1e9) return pvFetch(layer, st, vec2(1.0, 0.0), slot);   // PAV-FAST 2\n'],
     ['float pvFbm(vec2 p) { return pvNoise(p) * 0.5 + pvNoise(p * 2.03 + 17.1) * 0.3 + pvNoise(p * 4.11 + 41.7) * 0.2; }\n',
      'uniform highp sampler2D uPvFbmT;\nfloat pvFbm(vec2 p) { return textureLod(uPvFbmT, p * 0.0078125, 0.0).r; }   // PAV-FAST 3 (128 units a tile)\n']];
+  // PAV-TILE (THE USER 26 Dec, on the live Retro: "The main runway tiling appears very clearly"; then "try 2 rotated copies instead of 3, and try to
+  // optimize this so it barely costs more than the single repeat"): PAV-FAST's one read (cut 2) tiled plainly at a runway's low, long perspective. R2,
+  // the one pvTile of the fast program: today's lattice (uHex.z cells a tile) skewed 0.29 rad off the runway's axis, every cell turned (gRot, as
+  // the hex) and shifted at every distance, near and far (no plain read anywhere: the far tier's plain fade is not taken); the weights sharpened
+  // (w^4), the smallest corner taken out and the band thinned by 0.1 of the spread, so the largest always stays and the blend stays continuous:
+  // one read inside a cell, two in the band where two cells meet (1.40 reads a pixel over the surface, against 2.2 for the hex of three). The
+  // colouring block is today's (each read keeps its vertex across a triangle edge: the derivatives stay the surface's). 1060 Retro, 26 Dec, the
+  // three in one program: HOME taxi 21.25 / 22.2 / 22.65 ms, the w15 strip 29.05 / 30.05 / 30.55 (one read / R2 / three).
+  // ?pavtile=1 the old one read, ?pavtile=3 the hex of three (load-time: the program's text and key)
+  const TILE = (/[?&]pavtile=([123])(?:&|$)/.exec((typeof location !== 'undefined' && location && location.search) || '') || [])[1] || '2';
+  const R2_HEAD = '  // PAV-TILE R2\n'
+    + '  vec2 sk = mat2(1.0, 0.0, -0.57735027, 1.15470054) * (mat2(0.95824347, 0.28595223, -0.28595223, 0.95824347) * st * uHex.z);\n'
+    + '  vec2 base = floor(sk); vec3 t = vec3(fract(sk), 0.0); t.z = 1.0 - t.x - t.y;\n'
+    + '  float s = step(0.0, -t.z), s2 = 2.0 * s - 1.0;\n'
+    + '  vec3 w = vec3(-t.z * s2, s - t.y * s2, s - t.x * s2);\n'
+    + '  vec2 v1 = base + vec2(s, s), v2 = base + vec2(s, 1.0 - s), v3 = base + vec2(1.0 - s, s);\n';
+  const R2_RD = (k, v) => '  if (hw.' + k + ' > 0.0) { vec2 r = pvHash2(' + v + '); float a = (r.x - 0.5) * 2.0 * gRot; vec2 cs = vec2(cos(a), sin(a)); Smp q = pvFetch(layer, mat2(cs.x, cs.y, -cs.y, cs.x) * st + r * 7.3, cs, slot); o.c += q.c * hw.' + k + '; o.n += q.n * hw.' + k + '; }\n';
+  const R2_TAIL = '  vec3 hw = w * w; hw *= hw; hw /= max(hw.x + hw.y + hw.z, 1e-5);\n'
+    + '  float hmn = min(hw.x, min(hw.y, hw.z)), hmx = max(hw.x, max(hw.y, hw.z)); hw = max(hw - hmn - 0.1 * (hmx - hmn), vec3(0.0)); hw /= max(hw.x + hw.y + hw.z, 1e-5);\n'
+    + '  Smp o; o.c = vec4(0.0); o.n = vec4(0.0);\n' + R2_RD('x', 'v1') + R2_RD('y', 'v2') + R2_RD('z', 'v3') + '  return o;\n';
+  const R2_SIG = 'Smp pvTile(float layer, vec2 st, int slot) {\n', R2_C0 = '  {\n    float cb = base.x - base.y;', R2_C1 = '    v1 = q0; v2 = q1; v3 = q2;\n  }\n';
+  const pavTile = s => { if (TILE !== '2') return s; const a = s.indexOf(R2_SIG), b = a < 0 ? -1 : s.indexOf('\n}\n', a), c0 = s.indexOf(R2_C0, a), c1 = c0 < 0 ? -1 : s.indexOf(R2_C1, c0);
+    if (a < 0 || b < 0 || c0 < 0 || c1 < 0 || c1 > b) { console.error('pavement PAV-TILE: pvTile not found, the one read stays'); return s; }
+    return s.slice(0, a) + R2_SIG + R2_HEAD + s.slice(c0, c1 + R2_C1.length) + R2_TAIL + s.slice(b + 1); };
   const pavFast = s => { if (!fast()) return s; const miss = [];
-    for (const [x, y] of FAST_SUB) { if (s.indexOf(x) < 0) { miss.push(x.slice(0, 48)); continue; } s = s.split(x).join(y); }
+    for (const [x, y] of FAST_SUB) { if (TILE === '3' && y.indexOf('PAV-FAST 2') >= 0) continue; if (s.indexOf(x) < 0) { miss.push(x.slice(0, 48)); continue; } s = s.split(x).join(y); }
     if (miss.length) console.error('pavement PAV-FAST: not in this program: ' + miss.join(' | '));
-    return s; };
+    return pavTile(s); };
   const stripPx = () => (fast() ? 4 : STRIPNEAR.px);
   let FBMT_U = null;
   const fbmTex = THREE => {   // (PAV-FAST 3) one bake a page, separable per octave: 4 M texels x 3 octaves
@@ -3884,7 +3908,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },
