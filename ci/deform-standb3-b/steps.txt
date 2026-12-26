@@ -1,0 +1,2 @@
+8508ba202d HEAD 8508ba202d brutus-3: merge flarerise-1 (2cd0ca701, Pilot FLARE-RISE 1-5 + 5b: the flare's power assis
+  build rc 0
