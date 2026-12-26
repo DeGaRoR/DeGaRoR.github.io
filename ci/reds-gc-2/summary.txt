@@ -1,1 +1,1 @@
-RUNNING reds-gc-2: queued 22:00 UTC, read; order here: reds-rrf-7 (running) > reds-plk-7 > reds-gc-2
+RUNNING reds-gc-2: queued; ref now d589807ee (A0 REDS: replacing fd176d679 and then b29225027), lists from claude/reds-full-jobs 958eb2773 (gc/); order here: reds-rrf-7 (running) > reds-plk-7 > reds-gc-2
