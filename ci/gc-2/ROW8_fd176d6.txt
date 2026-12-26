@@ -1,0 +1,8 @@
+gc-2: row 8 at fd176d6, traced with the gate's own hop() copied (row8_probe.js, normal mode; the gate's flights match the exact ground anyway):
+  C172 w15:        up 1397  down 1552  vUp 31.1  (DEPART, HOLD, ROLL@122, LIFTOFF@1127, let go@1397)            - PASS in the gate
+  Cub skis tw_ski: up  944  down 1153  vUp 19.4  (DEPART, HOLD, ROLL@122, LIFTOFF@841, let go@944)              - PASS in the gate
+  C172 w18 (wear 2.5): up -1  down -1  vUp 0    phases DEPART@0 HOLD@1 ROLL@122 ABORT@543 STOPPED@838; the pilot's phase at frame 4800: STOPPED.
+     The pilot aborts the take-off at 5.2 m/s (frame 543) on w18 (150.8 m long, 5 m wide, its wear at 2.5) and stops at (8105, 145), not crashed.
+     => the SCENARIO: this aeroplane does not take off from this strip at this wear, so there is no lift-off or touchdown to compare.
+     A gate fix (not mine to make): a case that does fly on a high-wear strip (another wear-coded strip, the Cub, or the abort's own run compared as it is).
+  The mutant row ("the 1 cm low bound leaves the exact flight in 0 of 3"): none of the three flights is moved by a skip 1 cm under the ceiling.
