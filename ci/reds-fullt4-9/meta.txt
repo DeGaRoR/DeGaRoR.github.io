@@ -5,3 +5,4 @@ start UTC: 2026-12-25T18:03:43Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, one lane
 commands: each non-# line of the list, with bash from flyDiy/; the ids SPLAT|DMGGLASS|TREESHEETS|PILOTPAGE|MUDDEPOSIT|UNIFY|APSMOOTH|POSEBACK|DMGSKIN|SKIS|FLOATSCLASSIC|DESTTO|ARCHETYPES are taken out of their --only lists (browser/timing: the cloud node-only rule; the autopilot gates: SKIPPED-VOID (4b), A0's order 25 Dec, they rerun on trial-4b)
+end UTC: 2026-12-26T00:45:14Z
