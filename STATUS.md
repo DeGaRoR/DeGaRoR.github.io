@@ -1,16 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T21:26:37Z (UTC)
+- updated: 2026-12-26T21:46:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: ws546w-1 HERE
-- last progress: 21:26Z release FROZEN: rr-6 dropped; next propdisc CRASHCAM (6af29e6ebf), then reds-rrf-6
+- last progress: 21:46Z propdisc card now c0b8791023; reds-plk-6 queued after rrf-6
 - queue: ws546w-1 (* World · airfields; 6e8065ce5): RUNNING HERE since 20:46Z (17 gates --jobs=1; ALTIPORT alone took ~35 min)
-propdisc-1 CARD step 1 (* Game / A0 via REDS; card = 6af29e6ebf, moved from a055b902e2 which never started): CRASHCAM alone with its selftest lines, next, chained
+propdisc-1 CARD step 1 (* Game / A0 via REDS; card = c0b8791023, moved from a055b902e2 then 6af29e6ebf, neither started): CRASHCAM alone with its selftest lines, next, chained
 reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): after propdisc's CRASHCAM, chained; GARAGETAPS = SKIPPED-BROWSER
 livery-ws615-5 (* Livery; cand c606ea945; ~25 min): in a hold between rrf-6 L02 and L03 (re-slotted: rr-6 was dropped)
-propdisc-1 rest of the battery (card 6af29e6ebf, then master e1957d192a; ~535 gates a side, ~a day a side on one lane): after rrf-6 - not "tonight" on one lane; see its branch
+reds-plk-6 (* A0 REDS, A0's ask for Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): right after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
+propdisc-1 rest of the battery (card c0b8791023, then master e1957d192a; ~535 gates a side, ~a day a side on one lane): after rrf-6 and plk-6 - not "tonight" on one lane; see its branch
 engmix-5 (* Engines · heat; ef5ce6c6f; overnight): at the END, after rrf-6 and propdisc's battery
 (reds-rr-6: DROPPED 21:24Z (release frozen), L01-L05 pushed. livery-ws615-4: DROPPED (ws615-5 covers it). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
 
