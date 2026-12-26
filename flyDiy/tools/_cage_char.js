@@ -393,7 +393,39 @@ function instance(key) {
     sm.bind(skeleton, new THREE.Matrix4());
     return sm;
   });
+  smallSkin(skeleton, meshes, t.root);   // SMALL-SKIN (b04): below
   return { key, c, tree: t, skeleton, meshes, rig: rig(key) };
+}
+
+// ---- SMALL-SKIN (b04, A0 26 Dec - the user's demo to a real pilot: "the co-pilot's face jitters, worse with flight time") ----
+// Three's attached bind sends the GPU each bone as bone.matrixWorld x its inverse bind and the mesh's inverse WORLD matrix, and the
+// shader cancels the two in float32: the error grows with the distance from the world's origin - a face 0.8 m from the eye at 5K moves
+// about 1 px a frame near home, 5 px at 6 km, 8 px at 10 km (flying away from home: worse with flight time). The bones go up composed
+// on the CPU in double relative to the character's ROOT (small numbers), and around each GPU draw of a mesh (the picture's and the
+// shadows') its bind inverse is its place in that root (inverse(matrixWorld) x root.matrixWorld, double): the same product, no big
+// number on the GPU. Between the draws the bind inverse is three's own (inverse(matrixWorld)), so every CPU reader of the skin -
+// applyBoneTransform (soleAt, the bounding sphere), pickBody, _cage_join - reads bone.matrixWorld with it as before.
+const _ssRi = new THREE.Matrix4(), _ssM = new THREE.Matrix4();
+function smallSkinMesh(sm, root) {
+  if (sm.userData.smallSkinRoot) return;
+  sm.userData.smallSkinRoot = root;
+  const keep = new THREE.Matrix4();
+  const on = () => { keep.copy(sm.bindMatrixInverse); sm.bindMatrixInverse.copy(sm.matrixWorld).invert().multiply(root.matrixWorld); };
+  const off = () => { sm.bindMatrixInverse.copy(keep); };
+  const b0 = sm.onBeforeRender, a0 = sm.onAfterRender, b1 = sm.onBeforeShadow, a1 = sm.onAfterShadow;
+  sm.onBeforeRender = function () { on(); return b0.apply(this, arguments); };
+  sm.onAfterRender = function () { off(); return a0.apply(this, arguments); };
+  sm.onBeforeShadow = function () { on(); return b1.apply(this, arguments); };
+  sm.onAfterShadow = function () { off(); return a1.apply(this, arguments); };
+}
+function smallSkin(skeleton, meshes, root) {
+  skeleton.update = function () {   // three's Skeleton.update, relative to the root (a missing bone: the root itself)
+    const B = this.bones, I = this.boneInverses, M = this.boneMatrices;
+    _ssRi.copy(root.matrixWorld).invert();
+    for (let i = 0; i < B.length; i++) { _ssM.multiplyMatrices(_ssRi, B[i] ? B[i].matrixWorld : root.matrixWorld).multiply(I[i]); _ssM.toArray(M, i * 16); }
+    if (this.boneTexture) this.boneTexture.needsUpdate = true;
+  };
+  for (const sm of meshes) smallSkinMesh(sm, root);
 }
 
 // ---- DRESS: the solved crew skeleton -> the character's joints ------------
@@ -868,6 +900,6 @@ function flatMaterial(key, mi) {
 // (72_people.js). Every pilot seat wears them unless the career hires another.
 const RACER = 'ch20';
 window.CAGE_CHAR = { CHAIN, RACER, list: () => REG().order.map(k => REG().chars[k]),
-  rig, load, ready, instance, dress, dispose, flatMaterial, fistAt, hollowAt, soleAt, pickBody,
+  rig, load, ready, instance, dress, dispose, smallSkinMesh, flatMaterial, fistAt, hollowAt, soleAt, pickBody,
   animLoad, animate, animStep, clearAnims, unanimate, restPose, idleAt, anims: () => ANIMS().order.slice() };
 })();
