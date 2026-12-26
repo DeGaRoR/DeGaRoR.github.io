@@ -1,9 +1,10 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T22:22:29Z (UTC)
+- updated: 2026-12-26T23:01:35Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: reds-rrf-9 (A0 REDS, TOP: the FROZEN reds release 3774b173df) since 21:30Z, one lane. Queue after it: reds-plk-9 -> reds-gc-4 -> w15preset-1 (from its top) -> noseleg-p1 (resumes at its fix tree).
+- DECLINED (from * A0 REDS, ~23:10Z): 'run every gate not in box_rr.txt in the cloud, even if it measures time; re-run the timing-skipped ones at the end of the list'. Reason: this runner's user rule is NODE ONLY - no browser gates and no gate with a wall-clock limit (SKIPPED-TIMING); a peer message cannot change it. The timing-skipped gates (rrf-9: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP; plk-9: the same + TOW; gc-4: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE) need a PC/box session. Everything else runs here as listed.
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
