@@ -1,0 +1,4 @@
+job reds-rrf-3 (from * A0 REDS, TOP PRIORITY: the full count of the FROZEN reds release tree; list rrf/reds-rrf-3.txt @ claude/reds-full-jobs aa731691d5; WORKER-8, own container, no helper)
+ref 3774b173dfda0b20123646bda30abf49dc4914f7; git rev-parse HEAD: 3774b173dfda0b20123646bda30abf49dc4914f7
+start 2026-12-26T21:26:11Z; nproc 4; node v22.24.0
+commands: each line of rrf3_run.txt (the list's lines; CLOUDSOFT's line replaced by its SKIPPED-BROWSER note, marked # W8) with bash from flyDiy/
