@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-26T23:05:47Z (UTC)
+- updated: 2026-12-26T23:26:39Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-plk-5 (* A0 REDS, Brutus-4; alone)
-- last progress: 2026-12-26T23:05:45Z 'rrf-5 add' DECLINED (four timing gates; see declined); plk-5 running
+- running: reds-plk-5 (* A0 REDS (26 Dec ~21:5xZ: right after reds-rrf-5's DONE, A0's ask for Brutus-4); ref 7d8ae4b91)
+- last progress: 2026-12-26T23:26:39Z reds-plk-5: batch 3 done
 
 ## Queue (in order)
 RUNNING: reds-plk-5 (* A0 REDS, for Brutus-4: claude/plant-look-1 7d8ae4b91, list 5; 5 skipped) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
