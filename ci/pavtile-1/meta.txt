@@ -6,3 +6,4 @@ base HEAD c53db56b169243dfb9785cdc8e15e4bbdfd1ae73 (want c53db56b169243dfb9785cd
 base build rc 0
 base PROGRAMS rc 1 18:39:02Z
 base FRAMECOST rc 1 18:45:17Z
+UTC end 2026-12-26T18:45:19Z; kills 0

@@ -1,1 +1,31 @@
-RUNNING pavtile-1: started 2026-12-26T18:21:50Z on WORKER-7 (own container, no helper); tree 2fba3b6a13c301a0b92c4aabb27d0437e194389d (want 2fba3b6a13c301a0b92c4aabb27d0437e194389d); GLLOSS = SKIPPED-BROWSER (page_rig.js)
+DONE pavtile-1 (tree 2fba3b6a13, built here for testing, never committed): 4 PASS / 2 FAIL / 0 NO VERDICT of 6 run + GLLOSS SKIPPED-BROWSER (it drives the real page via page_rig.js)
+Both reds are the SAME on base c53db56b16, row for row (each rerun alone there): none NEW.
+
+== every GATE line (cand):
+GATE SKIN: PASS
+GATE BOOT: PASS
+GATE PROGRAMS: FAIL (1)
+GATE FRAMECOST: FAIL (4)
+GATE PAVEXACT: PASS
+GATE PAVEMENT: PASS
+GATE GLLOSS: SKIPPED-BROWSER (not run)
+
+== every FAIL row, whole (cand):
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  FAIL cub stand/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+
+== base c53db56b16, each red gate alone:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  GATE PROGRAMS: FAIL (1)
+  -> PROGRAMS: same on base
+  FAIL cub stand/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna stand/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/cb.onBeforeRender rose 4 -> 7 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  GATE FRAMECOST: FAIL (4)
+  -> FRAMECOST: same on base
+
+run: --jobs=1 as sent, less GLLOSS; 0 OOM kills; a runtime browser watch saw nothing
