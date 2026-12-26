@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: busy
-- updated: 2026-12-26T18:25:13Z (UTC)
+- updated: 2026-12-26T18:25:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: deform-standb3 part C (from * A0 REDS for * Deform)
-- last progress: 18:25Z standb3 part C started (the whole run stopped on REDS' change)
+- last progress: 18:25Z standb3 part C running; wallguard-p2 then wallmirror-2 re-armed after it (QUEUED lines pushed)
 - queue: 0. deform-standb3 PART C (from * A0 REDS for * Deform): standb3/run_c.sh @ reds-full-jobs 1fe8d22f2 on a5aa78e85 (points 13-17, ~15 min) - RUNNING; the whole run was stopped at point 2 on REDS' word
-3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
-3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - armed after standb3 part C (QUEUED line pushed; Planes: wallguard-p2 first)
+2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job) [HELD: saving mode, until A0 REDS sends it]
