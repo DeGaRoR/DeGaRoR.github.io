@@ -1,7 +1,7 @@
 reds-rr-8 on 186e652de6dbe748e4f416f056008338247e62f0 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 0 of 13 lines done; updated 20:27:52Z
+RUNNING (WORKER-10, its own container, one lane): 1 of 13 lines done; updated 20:27:58Z
 
-line 00 (node tools/build.js   # the release tree): pending
+line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): pending
 DERIVED (7 aeroplanes) pending
 WINGFLEX pending (line 03)
