@@ -1,0 +1,1 @@
+RUNNING reds-grace-live on 6d64ab09f70f1e900a9a64df087b49ea0979eceb (SIDE=live: the script checks out live e1957d192a -f before its build) - WORKER-3 box, own container, no helper
