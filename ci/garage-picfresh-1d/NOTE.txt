@@ -1,0 +1,5 @@
+WORKER-1 note (20:45Z), read in the code, nothing patched: steps 2 and 4 are FAIL (4) IDENTICALLY, every file "(through)", on the new sw.js and
+on the old one (even HASHED, which the old cache-first worker should pass). _picfresh_check.js ask() hands the fetch handler
+request = { url, headers } with NO method; sw.js line 69 (line 59 in the old e1957d192a) does `if (req.method !== 'GET') return;`, so
+respondWith is never called and every ask reads "through". The fake request needs `method: 'GET'`. Until then PICFRESH cannot tell the
+workers apart, and the replay steps (7-10) will likely read the same way.

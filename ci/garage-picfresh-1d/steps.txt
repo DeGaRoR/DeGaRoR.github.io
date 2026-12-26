@@ -6,3 +6,5 @@ STEP 3 start 20:40:15: git show e1957d192a:flyDiy/sw.js > out/sw_old.js
 STEP 3 exit 0 | memory kills 0
 STEP 4 start 20:40:18: node tools/_picfresh_check.js --sw out/sw_old.js (EXPECTED to FAIL)
 STEP 4 exit 1 | memory kills 0 | PICFRESH: out/sw_old.js, 5279 media files, player classes reproduction/story/original/wip/boatlab  | PICFRESH: FAIL (4)
+STEP 5 start 20:40:21: node tools/run_gates.js --only=PICFRESH,PWA,UPDATE,LAZY,ROUTE,BUILT,FETCHQUIET,MEDIA,PLANELISTS,FLEET --jobs=2
+STEP 5 exit 1 | memory kills 0 | ROUTE: PASS  | ROUTE: FAIL  | ROUTE: FAIL  | FETCHQUIET: PASS  | PWA: PASS  | UPDATE: PASS  | PLANELISTS: PASS  | PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab  | PICFRESH: FAIL (4)  | MEDIA: PASS  | FLEET: PASS  | BUILT: PASS  | LAZY: FAIL (1)

@@ -1,0 +1,223 @@
+tools/flight_core.js (5415.4 KB), index.html (22082.4 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 5139cc9c4443 (512 named inputs), 3166 ms
+[run_gates] 0/12 jobs done · running FETCHQUIET 30 s, LAZY 30 s
+[run_gates] 1/12 jobs done · running LAZY 60 s, ROUTE/0 20 s
+[run_gates] 1/12 jobs done · running LAZY 90 s, ROUTE/0 50 s
+[run_gates] 1/12 jobs done · running LAZY 120 s, ROUTE/0 80 s
+[run_gates] 2/12 jobs done · running ROUTE/0 110 s, ROUTE/1 18 s
+[run_gates] 2/12 jobs done · running ROUTE/0 140 s, ROUTE/1 48 s
+[run_gates] 2/12 jobs done · running ROUTE/0 170 s, ROUTE/1 78 s
+[run_gates] 2/12 jobs done · running ROUTE/0 200 s, ROUTE/1 108 s
+[run_gates] 2/12 jobs done · running ROUTE/0 230 s, ROUTE/1 138 s
+[run_gates] 2/12 jobs done · running ROUTE/0 260 s, ROUTE/1 168 s
+[run_gates] 2/12 jobs done · running ROUTE/0 290 s, ROUTE/1 198 s
+[run_gates] 3/12 jobs done · running ROUTE/1 228 s, ROUTE/2 14 s
+[run_gates] 3/12 jobs done · running ROUTE/1 258 s, ROUTE/2 44 s
+[run_gates] 3/12 jobs done · running ROUTE/1 288 s, ROUTE/2 74 s
+[run_gates] 3/12 jobs done · running ROUTE/1 318 s, ROUTE/2 104 s
+[run_gates] 11/12 jobs done · running ROUTE/2 134 s
+[run_gates] 11/12 jobs done · running ROUTE/2 164 s
+[run_gates] 11/12 jobs done · running ROUTE/2 194 s
+[run_gates] 11/12 jobs done · running ROUTE/2 224 s
+=== ROUTE ===
+--- shard 0/3 (306.3 s) ---
+  persona:student: ok (91 s) [shard 0/3]
+ROUTE: 0 failure(s), 306 s [shard 0/3]
+GATE ROUTE: PASS
+--- shard 1/3 (331.8 s) ---
+fly:jodel: WP1 63 m of 150, +3.5 m
+  fly:jodel: WP2 142 m of 232, -6.0 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 20 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 759 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-609 s, min 151 m agl, reversals 2.0/15.2
+  fly:jodel: 1 failed (135 s) [shard 1/3]
+  fly:cub: WP1 77 m of 150, +3.8 m
+  fly:cub: WP2 115 m of 201, -5.7 m
+  fly:cub: WP3 26 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 983 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.45 m/s past); route 80-629 s, min 151 m agl, reversals 1.4/8.0
+  fly:dest-air: ok (100 s) [shard 1/3]
+  fly:cub/hamfist: WP1 76 m of 150, +4.5 m
+  fly:cub/hamfist: WP2 114 m of 201, -5.6 m
+  fly:cub/hamfist: WP3 26 m of 150, +0.5 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.5 m
+  fly:cub/hamfist: WP5 0 m of 150, +2.6 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 946 s; vs flown outside 0.1 s (worst 0.51, the hand-over's first 10 s -0.36 m/s past); route 82-632 s, min 149 m agl, reversals 103.0/87.7
+  persona:hamfist: ok (96 s) [shard 1/3]
+  FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+ROUTE: 1 failure(s), 331 s [shard 1/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (246.6 s) ---
+fly:metal: WP1 113 m of 183, +5.2 m
+  fly:metal: WP2 324 m of 433, -9.5 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 710 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.50 m/s past); route 84-428 s, min 151 m agl, reversals 2.3/23.9
+  fly:metal: 2 failed (154 s) [shard 2/3]
+  fly:cub/club: WP1 76 m of 156, +4.0 m
+  fly:cub/club: WP2 128 m of 216, -5.7 m
+  fly:cub/club: WP3 27 m of 150, -0.5 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 945 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-630 s, min 151 m agl, reversals 5.6/4.8
+  persona:club: ok (93 s) [shard 2/3]
+  FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+  FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+ROUTE: 2 failure(s), 246 s [shard 2/3]
+GATE ROUTE: FAIL
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+(exit code 1)
+=== FETCHQUIET ===
+PASS 11 the off switch: the plain fetch of before - a held request still pends after 120 s (on false, tries 1)
+PASS 12 THE PAGE (its clock 300 ms: 300): the phone garage with its pilot's first character request held - the door's retry dresses the pilot (held 1, ch20 asked 2 times, retried 1, bodies edCrew1:ch20, boot failures none)
+GATE FETCHQUIET: PASS
+=== PWA ===
+38 checks ok
+GATE PWA: PASS
+=== UPDATE ===
+67 checks ok
+GATE UPDATE: PASS
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== PICFRESH ===
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+  SHOWN: 52 player rows, each with its build file, its picture and its hero
+  selftest: "the old worker: all media cache-first" -> FRESH red
+  selftest: "no offline fallback" -> OFFLINE red
+  selftest: "network-first for everything" -> HASHED red
+  selftest: "the refresh waited on" -> SWR red
+  selftest: row 1's picture dropped from the index -> SHOWN red
+  FAIL FRESH: 599 of 599 list pictures / indexes answered from a stale cache: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL SWR: 98 of 98 other un-hashed files did not answer from the cache at once and refresh behind: media/fonts/OFL-alfaslabone.txt (through, cache stale), media/fonts/OFL-barlowcondensed.txt (through, cache stale), media/fonts/OFL-greatvibes.txt (through, cache stale), media/fonts/OFL-jost.txt (through, cache stale)
+  FAIL OFFLINE: 697 of 697 un-hashed files gave nothing offline: media/fiches/cand_B-ITES.json/above.webp (through), media/fiches/cand_B-ITES.json/cutaway.webp (through), media/fiches/cand_B-ITES.json/front.webp (through), media/fiches/cand_B-ITES.json/hero.webp (through)
+  FAIL HASHED: 586 of 586 hashed files went to the network over a cache hit: media/chars/elizabeth.b98259f7.json, media/city/jolene/metlakatla/c_m3_m17.96d4b65b.bin, media/city/jolene/metlakatla/c_m7_m17.d28bdd92.bin, media/fonts/alfa-slab-one-400.25afe043.woff
+GATE PICFRESH: FAIL (4)
+(exit code 1)
+=== MEDIA ===
+  5279 references from 121 manifests, 5279 files in media/ · index.html 21.58 MiB, 7.27 MiB gzipped (budget 7.5), +0.0 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 22630403 B (22100.0 KB, 7448.0 KB gzipped) · the career core career_core.8d89651d.js 688.9 KB (218.8 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed · the handbook handbook.77c5e16d.js 184.0 KB (53.0 KB gzipped; budget 224 KB), fetched by an async tag on the loading screen, never while the lessons are hidden
+GATE MEDIA: PASS
+=== FLEET ===
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+=== BUILT ===
+  build inputs moved since e1957d192a: 1 committed (flyDiy/tools/build.js)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+=== LAZY ===
+ok   one career_core.<h8>.js beside the page (career_core.8d89651d.js)
+  ok   career_core.8d89651d.js: named by its own sha256 (8d89651d)
+  ok   MANIFEST.career: the fourteen career-only modules (G2741: + 79_story.js; G3260: + 78b_routes.js; G3230: + 79b_tech.js; MISSIONS-P1/P2: + 73b_missions.js, 73c_mission_run.js) (72_contract_data.js, 73_contracts.js, 73b_missions.js, 73c_mission_run.js, 74_career.js, 75_career_wire.js, 76_economy.js, 76_procure.js, 76_pilots.js, 76_freight.js, 77_freight_load.js, 78b_routes.js, 79_story.js, 79b_tech.js)
+  ok   career_core = the nine modules concatenated in MANIFEST.core's order (688.5 KB)
+  ok   index.html inlines none of the nine (a signature each: const CONTRACT_FIELDS = { | const CONTRACT_KINDS = ['con | const MISSION_PACK_WHAT = 'f | const MISSION_RUN_V = 1; | const CAREER_V = 2; | const CAREER_MAP_LOOK = { fi | const ECON_V = 1; | const PROCURE_V = 1; | const FREIGHT_V = 1; | const PILOTS_V = 1; | const FREIGHT_LOAD_V = 1; | const ROUTES_V = 1; | const STORY_V = 1; | const TECH_V = 1;)
+  ok   index.html inlines every other core module (75)
+  ok   the page's career loader names career_core.8d89651d.js
+  ok   dev.html tags exactly the nine data-career (14) and its promote skips them outside the rule
+  ok   dev.html's promote: data-career only under FLYDIY_CAREER_WANT()
+  ok   tools/flight_core.js = every MANIFEST.core module in order, the nine included (5415.4 KB)
+  ok   the page's core runs alone
+  ok   before the career: none of its 717 globals exists
+  ok   career_core.8d89651d.js runs right after it
+  ok   after it, every career global the page names resolves (561 names across app.js, world_boot.js, map_menu.js, freight_load.js and the core)
+  ok   a new career's map record (careerNew + careerMapRecord) = flight_core.js's
+  ok   the price book (KIT_PRICES, the shells) = flight_core.js's
+  ok   the stage maxes (76_stages over CONTRACT_TRACKS) = flight_core.js's
+  ok   the first contract board (contractJobs) = flight_core.js's
+  ok   the physics worker's core list (SIM_HOST_CORE, 16 names) names none of the career's: it imports tools/flight_core.js whole and calls nothing of it
+  ok   one route_draw.<h8>.js beside the page (route_draw.551be74d.js)
+  ok   route_draw.551be74d.js: named by its own sha256 (551be74d)
+  ok   route_draw.551be74d.js = src/viewer/route_draw.js verbatim under its header (32.4 KB)
+  ok   route_draw.551be74d.js runs alone and declares no global (it registers ROUTE_DRAW_UI)
+  ok   index.html inlines none of the drawing (G.ROUTE_DRAW_UI = ROUTE_DRAW; | function drawProfile() { | function hitLeg(bx, by) {)
+  ok   index.html inlines route_lazy.js (window.ROUTE_DRAW, the door app.js calls)
+  ok   index.html keeps 38c_route.js and 44_vprofile.js (the pilot's - core, the worker flies them too)
+  ok   the page's route loader names route_draw.551be74d.js
+  ok   dev.html tags route_draw.js data-routedraw, ahead of route_lazy.js
+  ok   dev.html's promote: data-routedraw only under FLYDIY_ROUTE_WANT()
+  ok   one handbook.<h8>.js beside the page (handbook.77c5e16d.js)
+  ok   handbook.77c5e16d.js: named by its own sha256 (77c5e16d)
+  ok   handbook.77c5e16d.js = handbook.css (first) and the 11 handbook files verbatim, in MANIFEST.viewer.handbook's order, under its header (184.0 KB)
+  ok   index.html inlines none of the handbook, its sheet neither (window.HANDBOOK = HANDBOOK; | G.HANDBOOK_PAGES || (G.HANDBOOK_PAGES = []) | A SCREEN ALREADY UP (HANDBOOK-5 | @keyframes hbFade | .hb-stage)
+  ok   index.html inlines hb_loader.js, with this build's handbook.77c5e16d.js named ahead of it
+  ok   dev.html tags each handbook source and carries no loader
+  ok   sw.js lists this build's career_core.8d89651d.js (CAREER_KEEP)
+  ok   install with a career page open: career_core.8d89651d.js precached (1 fetch)
+  ok   install with sandbox pages open: nothing fetched, nothing cached
+  ok   the career loader's word: cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's career_core is not this worker's to answer
+  ok   activate sweeps a superseded career_core and keeps this build's (and media/)
+  ok   sw.js lists this build's route_draw.551be74d.js (ROUTE_KEEP)
+  ok   install: route_draw.551be74d.js not fetched (a page asks for it)
+  ok   the page's word (the drawing ran): route_draw.551be74d.js cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's route_draw is not this worker's to answer
+  ok   activate sweeps a superseded route_draw and keeps this build's (and media/)
+  ok   sw.js lists this build's handbook.77c5e16d.js (HB_KEEP)
+  ok   install: handbook.77c5e16d.js not fetched (the page asks for it)
+  ok   the page's word (the handbook ran): handbook.77c5e16d.js cached
+  ok   a fetch of it is answered from the cache (no network)
+  ok   a fetch of it uncached: from the network, cached on the way through
+  ok   another build's handbook is not this worker's to answer
+  ok   activate sweeps a superseded handbook and keeps this build's (and media/)
+  ok   scripts and pages are still never the worker's (app.js passes through)
+  ok   default: app.js ran (20 s, 3082 requests, 1057 from the worker)
+  ok   default: app.js saw no career code (typeof careerNew / procureBuyModel / freightLoadNew undefined)
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS career_core (none of 3082)
+  ok   default: no page error
+  ok   THE DEFAULT SANDBOX NEVER REQUESTS route_draw (none of 3082; app.js saw no drawing)
+  FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it
+  ok   default: handbook.77c5e16d.js requested once, by an async tag, and run (1 requests, {"async":true,"ran":true})
+  ok   ?career=1: career_core.8d89651d.js requested (request #6 of 1037)
+  ok   ?career=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 409 ms, app.js at 12551 ms
+  ok   ?career=1: requested ahead of the promoted payloads (#6 < #828)
+  ok   ?career=1: app.js's career door is up (FLYDIY_CAREER)
+  ok   ?career=1: no page error
+  ok   ?career=1: sw.js holds career_core.8d89651d.js after the visit
+  ok   OFFLINE: a second ?career=1 boot with career_core.8d89651d.js's network blocked boots the career from sw.js's cache
+  ok   ?map=1: career_core.8d89651d.js requested (request #5 of 2436)
+  ok   ?map=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 255 ms, app.js at 10935 ms
+  ok   ?map=1: requested ahead of the promoted payloads (#5 < #828)
+  ok   ?map=1: app.js's procure door is up (FLYDIY_PROCURE)
+  ok   ?map=1: no page error
+  ok   ?freight=1: career_core.8d89651d.js requested (request #6 of 2473)
+  ok   ?freight=1: answered and run BEFORE app.js (its setter saw careerNew, procureBuyModel, freightLoadNew) - fetched by 469 ms, app.js at 10215 ms
+  ok   ?freight=1: requested ahead of the promoted payloads (#6 < #832)
+  ok   ?freight=1: app.js's freight door is up (FLYDIY_FREIGHT)
+  ok   ?freight=1: no page error
+  ok   armed: route_draw.551be74d.js requested at boot, ahead of the promoted payloads (#6 < #828 of 2927)
+  ok   armed: run BEFORE app.js (its setter saw ROUTE_DRAW_UI bound to the door)
+  ok   armed: the drawing has it armed and the first flight's pilot holds it ({"armed":true,"name":"lazy","drawn":"armed"})
+  ok   armed: no page error
+  ok   armed: sw.js holds route_draw.551be74d.js after the visit
+  ok   OFFLINE: a second armed boot with route_draw.551be74d.js's network blocked runs the drawing from sw.js's cache, before app.js
+  the request lists in 130 s
+GATE LAZY: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+ROUTE     FAIL   331.8 s  [3 shards]
+FETCHQUIET PASS    40.1 s
+PWA       PASS     0.2 s
+UPDATE    PASS     0.2 s
+PLANELISTS PASS     8.3 s
+PICFRESH  FAIL     0.1 s
+MEDIA     PASS     1.6 s
+FLEET     PASS     1.1 s
+BUILT     PASS     3.9 s
+LAZY      FAIL   132.6 s
+total            519.9 s
+wall             593.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
