@@ -15,3 +15,5 @@
   builds/candidates/carbon_cub_ss.json ERR  Node.js v22.24.0 
   
   builds/candidates/stol_cub_showcase.json ERR  Node.js v22.24.0 
+  
+  builds/candidates/dc3_2026-10.json ERR  Node.js v22.24.0 

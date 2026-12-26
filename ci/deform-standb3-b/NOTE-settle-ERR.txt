@@ -1,0 +1,4 @@
+NOTE (WORKER-6): the "ERR  Node.js v22.24.0" lines are settle.js (ci_tools/deform-standb3/settle.js from a5aa78e85) crashing, not the card. Reproduced on point 8508ba202d with carbon_cub_ss.json, in a separate worktree (built, HEAD checked):
+    TypeError: C.genSizeKey is not a function
+        at settle.js:25:215   (first = { bi, tags: ..., key: C.genSiz...   : the record of the FIRST member to yield)
+  So on these points flight_core.js has no genSizeKey, and the probe dies at the moment it records a first yield: an ERR card DID yield standing (the probe cannot say which member). A card with no yield never reaches that line and prints its RESULT (the Lazair: "no yield"). run_b.sh keeps only each error's last 2 lines, so the TypeError is not in steps.txt; this note gives it. The script was run as sent, not changed.
