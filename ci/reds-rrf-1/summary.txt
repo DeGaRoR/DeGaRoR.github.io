@@ -1,10 +1,10 @@
-RUNNING reds-rrf-1 on WORKER-4: line 04 of 15 done; so far PASS 1 / FAIL 1 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 05 of 15 done; so far PASS 2 / FAIL 1 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
 BUILT                    GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js)   [line01.log]
 COMMITHYGIENE            GATE COMMITHYGIENE: PASS   [line01.log]
-WALKSKIP                 (not run yet)
+WALKSKIP                 GATE WALKSKIP: PASS   [line05.log]
 ULTRALIGHT               (not run yet)
 SKISARDENT               (not run yet)
 FINALCLEAR               (not run yet)
