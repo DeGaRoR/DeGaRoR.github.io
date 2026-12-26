@@ -1,0 +1,4 @@
+job reds-rr-3 (from * A0 REDS, TOP PRIORITY: the full count of the reds release; list rr/reds-rr-3.txt @ claude/reds-full-jobs 65cf74371a; WORKER-8, own container, no helper)
+ref 186e652de6dbe748e4f416f056008338247e62f0; git rev-parse HEAD: 186e652de6dbe748e4f416f056008338247e62f0
+start 2026-12-26T18:47:33Z; nproc 4; node v22.24.0
+commands: each line of rr3_run.txt (the list's lines; SPLAT, DMGGLASS, GARAGETAPS taken out as browser gates, marked # W8) with bash from flyDiy/
