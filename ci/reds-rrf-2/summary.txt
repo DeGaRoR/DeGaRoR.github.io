@@ -1,4 +1,4 @@
-PARTIAL (line 6 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
+PARTIAL (line 7 done) reds-rrf-2 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 3774b173dfda0b20123646bda30abf49dc4914f7 (the FROZEN tree); list = rrf/reds-rrf-2.txt from claude/reds-full-jobs aa731691d5, run line by line from flyDiy/
 NOTE: README says each list runs BUILT,COMMITHYGIENE before its build; reds-rrf-2.txt has no such line, so none was run (the list's literal lines only).
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
@@ -6,7 +6,7 @@ line 3: for n in 2 54 18 97 123; do echo "## DERIVED list:$n"; node --max-old-sp
 line 4: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU   [running]
 line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RAYINDEX,STRUTOPT,PLAYER,ENERGY,GRASSSIDES,ENGMESH,CREWSEATS,SUBSTEP,ROCKS,IMPHOLD,DMGPOD   [running]
 line 6: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM   [running]
-line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CA   [not run yet]
+line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,ONEWAYLAND,HOTHIGH,NEWPLANE-BUILDS,WILGAGEAR,DMGPLOUGH,CA   [running]
 line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILOT,DMGCOMPOSITE,ENGCONFIG   [not run yet]
 line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,CONTACT,ENGUNITS,PLAN   [not run yet]
 line 10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE   [not run yet]
@@ -33,8 +33,22 @@ ROCKS: PASS
 IMPHOLD: PASS
 DMGPOD: PASS
 DMGDETERMINISM: FAIL
+MAPBAKE: PASS
+GREENGRASS: PASS
+NACELLE: PASS
+SCENERYED: PASS
+ONEWAYLAND: PASS
+HOTHIGH: PASS
+NEWPLANE-BUILDS: PASS
+WILGAGEAR: PASS
+DMGPLOUGH: PASS
+CANDIDATES: PASS
+DMGTYRE: FAIL (4)
+DMGDAMP: FAIL (4)
+PREMRASTER: PASS
+ROLLSND: PASS
 
-count so far: PASS 17 / FAIL 1 / NO VERDICT 0
+count so far: PASS 29 / FAIL 3 / NO VERDICT 0
 
 FAIL rows DMGDETERMINISM:
   FAIL  the census: 626 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4022 hAt sin, 43_pilot.js:4022 hAt cos (node tools/_core_math_sites.js --apply)
@@ -58,6 +72,18 @@ FAIL rows DMGDETERMINISM:
   FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
   FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
 
+FAIL rows DMGTYRE:
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 20 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+
+FAIL rows DMGDAMP:
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+
 == meta:
 sha: 3774b173dfda0b20123646bda30abf49dc4914f7
 out: claude/ci-results-reds-rrf-2
@@ -70,4 +96,5 @@ out: claude/ci-results-reds-rrf-2
 22:07:20 line 4 exit 0 352 s
 22:10:50 line 5 exit 0 207 s
 22:30:54 line 6 exit 1 1201 s
+22:51:18 line 7 exit 1 1222 s
 
