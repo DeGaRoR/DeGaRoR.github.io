@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy - saving mode over (A0 REDS)
-- updated: 2026-12-26T18:13:14Z (UTC)
+- state: idle - saving mode over; held jobs wait for A0 REDS' order
+- updated: 2026-12-26T18:18:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: cherokee-cowl-2 (from * A0 REDS)
-- last progress: 18:13Z cherokee-cowl-2 started (RUNNING pushed)
-- queue: 0. cherokee-cowl-2 (from * A0 REDS, for the reds release): COWLCLIP,COWL,DESIGNCHECK,ANGLEDLEG,BUILT,COMMITHYGIENE on claude/cherokee-cowl-onb3-wip 0d607ec04 (CARDS SKIPPED-BROWSER) - RUNNING
-3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
+- running job: none - waiting for A0 REDS' next job (saving mode over)
+- last progress: 18:18Z cherokee-cowl-2 DONE (COWLCLIP FAIL, DESIGNCHECK FAIL, 4 PASS, CARDS SKIPPED-BROWSER)
+- queue: 3k. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 3l. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - HELD: A0 REDS saving mode until 26 Dec 19:00 local (18:00Z); not armed
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
@@ -111,6 +110,7 @@
 - deform-keelbody (from * A0 REDS for * Deform; claude/scratch-deform-keelbody a462e81d2): HEADS OK ('817d169052 HEAD 817d16905', '9e64b7af19 HEAD 9e64b7af1'). cure 817d16905: DMGINTEGRITY PASS, FINKEEL PASS, COMMITHYGIENE PASS, STOL FAIL (the cards-draw-to-master row and the joined-spec DIFFERS rows), SIZING NO VERDICT (CUT: run_gates' 1800 s wall, exit code null). base 9e64b7af1: DMGINTEGRITY FAIL, STOL FAIL, FINKEEL PASS, COMMITHYGIENE PASS, SIZING NO VERDICT (CUT, the same). Gate logs pushed whole. out: claude/ci-results-deform-keelbody @ 09975047b
 - deform-scar2h3 (from * A0 REDS for * Deform; claude/scratch-deform-scar2h3 60f3bb3ec): HEAD lines added by W8 (817d16905, 9e64b7af1); cure: cub/jodel/metal RESULT 2H in; base: cub RESULT 2H OUT 1, jodel and metal 2H in; run.sh exit 0 - DONE. out: claude/ci-results-deform-scar2h3 @ 3ef2ae260
 - deform-kbsize (from * A0 REDS for * Deform; claude/scratch-deform-kbsize 1f2ebd519 = the keel cure 817d16905 + the script): size_cards --check with no wall, 22:29-23:02Z: GATE SIZING: PASS (SIZING PASS 21; Beaver, race Jojo, Twin Otter re-cut by recipe and PASS; the PC-6 HELD, flies as drawn, PASS) - DONE. out: claude/ci-results-deform-kbsize @ 036420e3a
+- cherokee-cowl-2 (from * A0 REDS; claude/cherokee-cowl-onb3-wip 0d607ec04, HEAD checked, built caches off): COWLCLIP FAIL (1) (the PA-28: 266 engine verts outside the cowl, worst 41 mm, /edEng/cageLayer:eng), DESIGNCHECK FAIL (200 N sideways at the post 4.2 mm vs 1.8 - the same row as reds-fullb3-4 on Brutus-3), COWL, ANGLEDLEG, BUILT, COMMITHYGIENE PASS; CARDS SKIPPED-BROWSER - DONE. out: claude/ci-results-cherokee-cowl-2 @ a6746e3b1
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
