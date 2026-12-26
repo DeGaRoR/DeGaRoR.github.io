@@ -1,2 +1,4 @@
 STEP 1 start 20:40:06: node tools/build.js
 STEP 1 exit 0 | memory kills 0
+STEP 2 start 20:40:12: node tools/_picfresh_check.js --selftest
+STEP 2 exit 1 | memory kills 0 | PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab  | PICFRESH: FAIL (4)
