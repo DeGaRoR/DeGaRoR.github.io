@@ -1,0 +1,1 @@
+QUEUED reds-rr-8 on WORKER-10 (18:49Z 26 Dec): TOP PRIORITY, starts the moment reds-full4b-1 ends (it is on line 04 of 06 now; rough start ~20:30-21:30Z). Worktree checked out at 186e652de6 (HEAD confirmed). SKIPPED-BROWSER: CLOUDSOFT (page_rig).
