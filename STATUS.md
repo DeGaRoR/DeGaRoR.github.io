@@ -1,13 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T19:10:36Z (UTC)
+- updated: 2026-12-26T19:21:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rr-6 HERE
-- last progress: 19:10Z engmix-5 queued last
+- last progress: 19:21Z ringrock-1 slotted between rr-6 L04/L05
 - queue: reds-rr-6 (* A0 REDS: the full count of the reds release, TOP PRIORITY; ref 186e652de6; 15 lines): RUNNING HERE since 18:50Z; IMPSHARE = SKIPPED-BROWSER
 livery-ws615-3 (* Livery; jobs 32e2ed90f, cand cfe24c6ca; ~25 min): in a hold between rr-6 L03 and L04; QUEUED line pushed
+ringrock-1 (* World · rocks & ground; 371ff6204, base 1f9745aa2; ~30 min): in a hold between rr-6 L04 and L05; QUEUED line pushed
 (DONE since the last refresh: pavtile-1, tsprobe-1 (ls-remote e13b76e56f23), livery-ws615-2 (2 PASS). Queue after rr-6: empty.)
 engmix-5 (* Engines · heat; ef5ce6c6f; node, overnight): at the END of the queue (after rr-6), chained; QUEUED line pushed
 
