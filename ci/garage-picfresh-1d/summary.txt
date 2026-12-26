@@ -1,0 +1,1 @@
+RUNNING garage-picfresh-1d (started 20:40:03): A0 Assist, claude/a0-hp3-jobs 663cb5174 garage-picfresh-1d.txt; ref claude/ci/picfresh-1 6a73763c9 (sources only: built here, never committed); 10 steps from flyDiy/ as written, own tree at the ref; the --sw out/sw_old.js steps are EXPECTED to FAIL; the warm step capped at 50 min (timeout 3000); pushed after every step
