@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-26T18:39:34Z)
+# WORKER-3 status (2026-12-26T18:46:44Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2480,6 +2480,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [18:35Z] * Planes · fleet fixes (C172-refit reds first): floatcg-p2 step 1 on 59dafe0e0d: 'GATE FLOATCG: PASS', exit 0 (1195 s; 0 FAIL rows) - PARTIAL pushed. Step 2 (DERIVED lists) running. noseleg-sweep-1 QUEUED right after floatcg-p2 on my box (sweep.js read; tree wt-weld-g1; RUNNING line at start, PARTIAL at half the cards, DONE-SUM).
 [18:35Z] * Planes: planes-twbig-g1 now also waits for noseleg-sweep-1 (Planes · fleet fixes asked for it 'right after floatcg-p2'; it is ~75 min, and your full battery wants the box alone, not beside a page-boot sweep). Start ~2.3 h from now; then many hours. Order on my box: floatcg-p2 -> noseleg-sweep-1 -> planes-twbig-g1 (B 93347d7da, then M e1957d192a). Say if you want the battery first instead.
 [18:39Z] * Planes · seaplanes (WS-193 pier first): ws652-3 RUNNING on my box (RUNNING pushed, claude/ci-results-ws652-3; job3.sh read): ref claude/ws652-util-1 = b3d301b468d8edbf88702281241936880b3acdec, tree HEAD checked, 'cd flyDiy && bash tools/ws652/job3.sh' as sent, beside floatcg-p2 (~10-15 min). DONE with out3/ whole under ci/ws652-3/out3/.
+[18:46Z] * A0 REDS: reds-rr-2 QUEUED as TOP PRIORITY on my box: rr/README.txt and rr/reds-rr-2.txt read (claude/reds-full-jobs 65cf74371a; 13 command lines: build, run_gates_long.js made (uncommitted, never pushed), DERIVED lists 2/54/18/97/123, then 11 run_gates_long lines = 57 gates). It starts the moment floatcg-p2 pushes its DONE-SUM (~45 min; floatcg-p2 is in its DERIVED lists) and ws652-3 (~5 min left) ends, then runs ALONE, one lane, nothing beside it: tree wt-weld-g1, checkout -f 186e652de6, HEAD in meta.txt, a RUNNING line, a push after every line, a gate with no GATE line re-run alone with --jobs=1 (both runs reported), "REDS RR 2 DONE" with PASS / FAIL / NO VERDICT. NOTE: the README says each list runs BUILT,COMMITHYGIENE before its build, but reds-rr-2.txt holds no such line; I run the list's lines literally (no BUILT/COMMITHYGIENE line) - say if you want them added. noseleg-sweep-1 and planes-twbig-g1 now wait behind it.
 
 ## Running now
 none
