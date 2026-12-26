@@ -1697,7 +1697,9 @@ function makeSim(def, world) {
   // damage mode on for good. A real parked aeroplane sits at rest on deflected gear; a normal landing from that rest
   // yields nothing (STANDYIELD's own landing row). So after a reset with no drop, the LOAD ALONE does not arm the yield
   // until the airframe has settled (every node under 0.05 m/s, from the 6th frame), or anything moves past 1.5 m/s (a
-  // take-off roll, a hit: the grace ends at once), or 3 s have passed. Every other arm (an obstacle, a scrape, the
+  // take-off roll, a hit, a start in the air: the grace ends at once), or anything pushes it from outside (sim.impulse:
+  // the tow, the winch - at once), or 3 s have passed. A load that stays (a plane that cannot stand) arms the moment it
+  // has settled: the grace hides the fall into the springs, never a real one. Every other arm (an obstacle, a scrape, the
   // probe, a yield already, the clusters, the water) arms as ever; an aeroplane that does not yield at its spawn flies
   // exactly as before
   const SPAWN_GRACE_F = 180;
@@ -5524,7 +5526,7 @@ function makeSim(def, world) {
     for (let i = 0; i < n; i++) if (!isFinite(p[i*3+1])) bad = true;
     return { smax, bad: bad || !!VG.fault };   // G1801: a node past the velocity guard is a sim fault too
   }
-  function impulse(i, ix, iy, iz) { v[i*3]+=ix/m[i]; v[i*3+1]+=iy/m[i]; v[i*3+2]+=iz/m[i]; }
+  function impulse(i, ix, iy, iz) { spawnGrace = 0; v[i*3]+=ix/m[i]; v[i*3+1]+=iy/m[i]; v[i*3+2]+=iz/m[i]; }
   function wheelsOnGround() {
     let c = 0;
     // H4 (G393): ON THE WATER the floats are the contacts — each wet float
