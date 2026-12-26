@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-26T21:43:23Z
+2026-12-26T21:53:10Z
 RUNNING: reds-rrf-1 (A0 REDS, frozen tree, top priority) since 21:25Z
-QUEUE PLACES: 1 WORKER-4: reds-rrf-1 RUNNING (* A0 REDS, TOP PRIORITY, frozen tree 3774b173df: 15 lines, 59 gates and DERIVED on 5 lists) since 21:27Z / 2 WORKER-4 then: reds-plk-1 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918, 15 lines, 57 gates and DERIVED on 5 lists; after rrf-1's DONE) / 3 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 4 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 5 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 6 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 7 helpers 9, 19 and 27: idle / 8 helper 26: disconnected, takes no work
+QUEUE PLACES: 1 WORKER-4: reds-rrf-1 RUNNING (* A0 REDS, TOP PRIORITY, frozen tree 3774b173df: 15 lines, 59 gates and DERIVED on 5 lists) since 21:26Z / 2 WORKER-4 then: reds-plk-1 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; after rrf-1's DONE) / 3 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2; A0 Brutus-4 order) / 4 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice; A0 Brutus-4 order) / 5 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198; behind slipball-1, A0's order) / 6 PARKED by A0 until Brutus-4 is read: planes-ws657-g2's ARCHETYPES rerun alone, uncapped / 7 helpers 9, 19 and 27: idle / 8 helper 26: disconnected, takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
