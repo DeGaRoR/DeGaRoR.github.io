@@ -1,0 +1,1 @@
+QUEUED reds-rrf-8 on WORKER-10 (21:25Z 26 Dec): TOP PRIORITY. It starts the moment reds-rr-8's running line 03 ends (the preview is then STOPPED, as A0 REDS said); rough start ~21:45-22:15Z. Worktree checked out -f at 3774b173df, HEAD confirmed. 14 lines; FLIGHTSCRIPT SKIPPED-BROWSER.
