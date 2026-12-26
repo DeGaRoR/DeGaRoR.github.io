@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-26T15:43:51Z (UTC)
+- state: ALIVE, idle
+- updated: 2026-12-26T16:01:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: engmix-3 HERE
-- last progress: 15:43Z engmix-3 started
-- queue: engmix-3 (* Engines · heat; 6ecc9a5ec, fix 7c5be5b7f in it): RUNNING HERE since 15:43Z (~20-30 min)
+- running job: none
+- last progress: 16:01Z engmix-3 DONE (ENGMIX PASS, AB 107/107; reply in ci/engmix-3/reply.txt); queue empty
+- queue: (queue EMPTY - WORKER-7 idle, ready for jobs)
 (reds-fullb3-6t: STOPPED 19:31Z, moved to W2. deform-sp: MOVED to WORKER-9. DROPPED/cancelled before start: floatkit-tpl-1 + planes-walls-1, reds-full4b-4, deform-dmgd, polefar-1, boxlive-water, deform-t4b, deform-t4list, cardtrip-t1. relrules-1 STOPPED on request 14:56Z, partial pushed)
 
 ## With helpers / alongside
@@ -138,6 +138,7 @@
 - physics-table-prelim (* Game, A0 25 Dec; base 2da4199fd9 / new c7f0187a23; HERE 22:31Z-23:44Z): DONE; 44+44 builds scanned, table built: 31 of 44 builds moved (all 31 rows changed), 24 of 44 not strengthened yet, 8 of 44 yield while standing, fin keel 0 -> 24; out claude/ci-results-physics-prelim
 - engmix-1c (* Engines · heat; P 61811953f2 / M 8c0eaed12d; HERE 14:45Z-15:31Z): DONE. P 17 PASS / 0 FAIL / 1 NO VERDICT (ENGMIX threw at _engmix_check.js:63, TypeError reading '1' - plain.S.engines undefined; run_gates prints it FAIL) + JOINPARITY SKIPPED-BROWSER; M 17 PASS of 17; AB 107/107 identical, 0 DIFF; specs 106 joined, 1 failed (cessna172r_floats_2026-11-08.json ENOENT). The reply the job asked for (summary, ab first line, engmix.log last 30, gates_P/M.lines) is ci/engmix-1c/reply.txt; out claude/ci-results-engmix-1c
 - engmix-2 (* Engines · heat; 5c019431f2, fix 3a51bcd7a in it; HERE 15:36Z): DONE; build 0; ENGMIX: FAIL (3) - rear-flange mass move, cost move, NO-OPS unknown key; reply (summary + whole engmix.log) in ci/engmix-2/reply.txt; out claude/ci-results-engmix-2
+- engmix-3 (* Engines · heat; 6ecc9a5ec; HERE 15:44Z-16:00Z): DONE; ENGMIX PASS; AB 107/107 identical, 0 DIFF; specs 106/1 (cessna172r_floats ENOENT); reply in ci/engmix-3/reply.txt; out claude/ci-results-engmix-3
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
