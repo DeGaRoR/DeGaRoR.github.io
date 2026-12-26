@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-26T20:38:14Z
-RUNNING: reds-grace-cure (A0 REDS, to the front) since 19:31Z
+2026-12-26T21:25:47Z
+RUNNING: reds-rrf-1 (A0 REDS, frozen tree, top priority) since 21:25Z
 QUEUE PLACES: 1 WORKER-4: reds-grace-cure RUNNING (* A0 REDS, to the front: 6d64ab09f7, SIDE=cure run.sh) since 19:31Z / 2 WORKER-4 then: planes-ws657-g2 ARCHETYPES rerun alone, uncapped (its --jobs=1 run was cut at 3600 s, no GATE line) / 3 WORKER-4 then: reds-rr-1 (* A0 REDS, now a PREVIEW: 186e652de6, 15 lines, 57 gates and DERIVED on 5 lists) / 4 WORKER-4 then: planes-wbstudy-2 (* Planes: c50cf8d9c9, _wb_study.js e743310198) / 5 WORKER-4 then: planes-dc3name-g1 (* Planes: B 4924952b14 vs M e1957d192a, 20 gates --jobs=2) / 6 WORKER-4 then: slipball-1 (* Game: card 312ae396c8 vs master e1957d192a, run_gates --all --jobs=2 twice) / 7 helper 27: idle (tmfine-1 DONE c52978da8; stonecensus-1 DONE 7e1402ba9) / 8 helpers 9 and 19: idle / 9 helper 26: disconnected, takes no work
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
