@@ -1,0 +1,1 @@
+RUNNING pavtile-1: started 2026-12-26T18:21:50Z on WORKER-7 (own container, no helper); tree 2fba3b6a13c301a0b92c4aabb27d0437e194389d (want 2fba3b6a13c301a0b92c4aabb27d0437e194389d); GLLOSS = SKIPPED-BROWSER (page_rig.js)
