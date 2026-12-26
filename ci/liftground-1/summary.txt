@@ -1,15 +1,36 @@
-RUNNING liftground-1: P (51ca99bda3): PASS 0 / FAIL 0 / NO VERDICT 0 / not run 4; B (51b0cbf4a9): PASS 0 / FAIL 0 / NO VERDICT 0 / not run 4
+RUNNING liftground-1: P (51ca99bda3): PASS 0 / FAIL 4 / NO VERDICT 0; B (51b0cbf4a9): PASS 0 / FAIL 0 / NO VERDICT 0 / not run 4
 JOB liftground-1 (* Pilot) on WORKER-5: P 51ca99bda3ee79cf4d235a2a5f331020b806b1d4 (HEAD 51ca99bda3ee79cf4d235a2a5f331020b806b1d4; claude/pilot-hopbrake-2 = HOP-BRAKE alone; re-based before start: the climb law withdrawn, earlier P on claude/pilot-liftground-1/-2 dropped), 193b449a6, then this final P (193b449a6 + HOP-BRAKE)), B 51b0cbf4a9574768a69fbe7121626a27aa786ef8 (HEAD 51b0cbf4a9574768a69fbe7121626a27aa786ef8); both built here, testing only, never committed
 B note: B = physics-trial-3 51b0cbf4a9, P's parent. Shrunk to 4 gates (* Pilot, on A0's order); run after A0's trial-4 lists 5 and 6.
 Batches (--jobs=2), P then B each: ALTIPORT,SKIS,DMGTYRE,PILOTMATRIX
 
 gate         | P 51ca99bda3                                            | B 51b0cbf4a9
-ALTIPORT     | not run yet                                             | not run yet
-SKIS         | not run yet                                             | not run yet
-DMGTYRE      | not run yet                                             | not run yet
-PILOTMATRIX  | not run yet                                             | not run yet
+ALTIPORT     | [P 51ca99bda3] GATE ALTIPORT: FAIL (1) | GATE ALTIPORT: FAIL (2) | GATE ALTIPORT: FAIL (3) | GATE ALTIPORT: PASS | not run yet
+SKIS         | [P 51ca99bda3] GATE SKIS: FAIL (7)                      | not run yet
+DMGTYRE      | [P 51ca99bda3] GATE DMGTYRE: FAIL (5)                   | not run yet
+PILOTMATRIX  | [P 51ca99bda3] GATE PILOTMATRIX: FAIL (6 regressed)     | not run yet
 
 == FAIL rows, word for word ([both] / [only P] / [only B] by the row text)
+-- ALTIPORT
+  P [only P] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.1 m MSL, 1404.2 m out (114.2 m over the strip's highest ground; the circuit 305 m))
+  P [only P] FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+  P [only P] FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+  P [only P] FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box)
+  P [only P] FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":259,"sink":2.23,"V":32.8,"offCentre":3.4,"pastAim":27,"k":1,"three":false,"onStrip":true,"tdIn":37,"stopLeft":38}, faults off-strip: the landing roll left tw_ski's box)
+  P [only P] FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.7 m MSL, 1641.7 m out)
+-- SKIS
+  P [only P] FAIL builds/cub_2026-09-20_corrected.json: def 8d869a1d6bc7, sheet 4a6623c8ec08, 300 steps 7bef9d954411 (base 229dd079f18c / 92c4c3242a44 / 4ca749961afd)
+  P [only P] FAIL builds/jodel_2026-09-20_corrected.json: def 73f2773e100d, sheet ceb5cf3a7101, 300 steps 0b6b6a7ceb78 (base 3f26a87af3e7 / c9f7b25e9ea7 / d2c30578b0e1)
+  P [only P] FAIL tools/fixtures/test_copies/cessnaMetal (1).json: def 182b30dd73c7, sheet af9253455000, 300 steps e70e8b46e530 (base d2a8825d0915 / c33d8615ccd9 / b3eee10f3a7a)
+  P [only P] FAIL bugReports/cessnaFloatsWOrks.json: def eed91e6d20e1, sheet ab7ea62c7c86, 300 steps 86ad6b8fbe33 (base 794c035fa013 / 244a6e8a1bfb / 7ce539e0067b)
+  P [only P] FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def bf078af93694, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c9a9cf687e9 / 388c961209c3 / d3aee65b3f44)
+  P [only P] FAIL tools/fixtures/test_copies/superpetrel_V4_1.json: def c2d0cadc032b, sheet d2057b9f35e9, 300 steps 78d968a7aa23 (base ca02248bb6d2 / 92c375c98868 / c23f52c66f3b)
+  P [only P] FAIL builds/candidates/carbon_cub_ss.json: def cd3c1c9a681f, sheet 656708ea22a2, 300 steps c2b02330b303 (base 9d9d6af171c1 / 924834f2cdda / fb7e5546378d)
+-- DMGTYRE
+  P [only P] FAIL metal Cessna parked 30 s: the CG against the old law's 3.9415 mm (<= 1)
+  P [only P] FAIL Jodel taxi turn, rudder 0.2: R 31.9 m at 2.92 m/s against the old law's 40.5 m (x0.786, 0.80-1.10; the kinematic bicycle 41.3 m)
+  P [only P] FAIL metal Cessna taxi turn, rudder 0.2: R 14.7 m at 3.23 m/s against the old law's 21.5 m (x0.684, 0.80-1.10; the kinematic bicycle 23.3 m)
+  P [only P] FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.5 m (x0.778, 0.80-1.10; the kinematic bicycle 11.6 m)
+  P [only P] FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 44 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.79 m/s, rudder peak 0.95
 
 == P's logs: every line with 'rising-ground', 'the ground past the end' or 'not taking off this way' (gate = the === block it is in)
   none
