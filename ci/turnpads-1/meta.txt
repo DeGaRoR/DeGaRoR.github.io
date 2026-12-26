@@ -1,2 +1,3 @@
 sha: 32dca323bde9f0199f3f15f0ade0c70f6477a494
 out: claude/ci-results-turnpads-1
+21:52:59 PARKED by A0 (via A0 REDS) until Brutus-4 is read; not run

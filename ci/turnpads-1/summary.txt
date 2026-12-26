@@ -1,5 +1,6 @@
-QUEUED (LAST in the line by A0: behind reds-rr-2, noseleg-sweep-1, planes-twbig-g1 and any Brutus-4 job) turnpads-1 (WORKER-3 box, own container, no helper) on 32dca323bde9f0199f3f15f0ade0c70f6477a494 (claude/turnpads-test-2, on aed96ef973 on e1957d192a; World updated the ref from aed96ef973)
+PARKED turnpads-1 (A0, via A0 REDS 21:52Z): parked until Brutus-4 is read; NOT run, nothing built or gated. Ref when it runs: claude/turnpads-test-2 = 32dca323bde9f0199f3f15f0ade0c70f6477a494.
 
 == meta:
 sha: 32dca323bde9f0199f3f15f0ade0c70f6477a494
 out: claude/ci-results-turnpads-1
+21:52:59 PARKED by A0 (via A0 REDS) until Brutus-4 is read; not run
