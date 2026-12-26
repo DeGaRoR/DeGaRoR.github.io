@@ -7777,7 +7777,8 @@ function cageInterior(m, S) {
         nb.push(base[i]); nu.push(i / (n0 - 1));
         if (i < n0 - 1 && (i < E || i >= n0 - 1 - E))
           for (let k = 1; k < K; k++) {
-            const t = k / K, a = base[i], b = base[i + 1];
+            // (the corner segment graded toward its corner - (k/K)^3 from it - where the steep end of the crown lives)
+            const t = i === 0 ? Math.pow(k / K, 3) : i === n0 - 2 ? 1 - Math.pow((K - k) / K, 3) : k / K, a = base[i], b = base[i + 1];
             nb.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t]);
             nu.push((i + t) / (n0 - 1));
           }
