@@ -1,1 +1,3 @@
 RUNNING since 2026-12-26T18:23:21Z - pilot-amph-probe ONE re-run on claude/pilot-amph-probe-4 941e472ffffc33416162aebbafcebc235b0561bf (HEAD checked; a built tree, only amph_probe.js differs from -2), six runs, overwriting the logs (* Pilot via A0 REDS)
+== amph_A_circuit (exit 1, 1 s)
+TypeError: Cannot read properties of undefined (reading 'find')

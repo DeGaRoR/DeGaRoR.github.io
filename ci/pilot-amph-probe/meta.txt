@@ -13,3 +13,4 @@ end 2026-12-26T18:20:01Z
 end of the arm A re-run 2026-12-26T18:22:02Z
 
 == re-run on -4 941e472ffffc33416162aebbafcebc235b0561bf, start 2026-12-26T18:23:21Z; cmds (cwd = a scratch dir):
+  node ci/amph/amph_probe.js flyDiy/tools A HOME 480 > amph_A_circuit.log
