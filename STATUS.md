@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T18:19:24Z (UTC)
+- updated: 2026-12-26T18:20:31Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. Saving mode over (A0 REDS, 18:1xZ). BUSY: pilot-amph-probe (front slot) since 18:18Z. After it the slot stays FREE for the reds-release count list (priority 1, tonight).
+- state: ALIVE and FREE since 18:21Z, the slot kept open for the reds-release count list (priority 1, tonight, from A0 REDS).
 
 ## For A0 Integration
 - 16:45Z, for * Game (gliders-gates2; A0 wants it today): it was ALREADY split three ways at 12:30Z.
@@ -58,11 +58,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- pilot-amph-probe (from * A0 REDS) ref 0284f8483f (HEAD checked; a built commit), 4 runs (A/B x circuit/sea) -> claude/ci-results-pilot-amph-probe.
+- nothing
 ## Queue (in order)
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- pilot-amph-probe (from * A0 REDS) DONE 18:20Z -> claude/ci-results-pilot-amph-probe. Ref 0284f8483f. Arm A x2: TypeError at amph_probe.js:11 (D.ARCHETYPES undefined from BJ.loadPanel); arm B CIRCUIT: 'unknown aerodrome CIRCUIT' (pilot_trace.js:163); arm B cb_sea: runs, ABORT at t 0 with the gear down and locked, outcome rejected-takeoff at t 5, the handle never moves.
 - deform-comp-4 (from * A0 REDS) DONE 02:03Z -> claude/ci-results-deform-comp-4, first line 'DONE deform-comp'. Ref 037742890f (HEAD checked); live 00457e2f31 alone: build 0, probe rc 0, all 11 rows now have numbers (no ERR). UNDER: Electric trainer -21.7 %, LS4-alike -60.6 % (3.14 vs 7.95 g), mosquito -20.8 %, Garage Touring Prototype -1.7 %, superpetrel_V4_1.json -5.0 %.
 - deform-sizedgates2 (from * Deform) DONE 01:40Z -> claude/ci-results-deform-sizedgates2 (9fe5defe5), first line 'DONE 20'. F f47ab8bb0a vs M master 9bc7a13a5c, 442 core node gates each. F-only reds (20): STOL PROFILE DMGMEMBERS DMGCERT SKIS DMGINST DMGINTEGRITY DMGSKIN DMGFABRIC REALBAND DERIVED STRUTOPT OBSTACLE DUST MICRO POD CERTGATES SNAPSHOTS ENERGYBASE INSTANT (every FAIL row word for word). Plus UISMOKE-PHONEFLY: NO VERDICT on F (throws, both runs), PASS on M. 28 red on both; 3 red on M only. SIZING and SIZECORE are not in master's registry. F batch 25 re-run whole 00:46-01:33Z (ROCKMAP out, timing).
 - reds-fullt4-9 (from * A0 REDS) REDS FULL T4 9 DONE 00:45:14Z -> claude/ci-results-reds-fullt4-9. Ref 62f3d143a (physics-trial-4). PASS 55 / FAIL 7 / NO VERDICT 0 / SKIPPED 13 (void (4b), browser, timing). FAIL: MEDIA, WINGFLEX (2), WS109 (shard 2: 1), PROGRAMS (1), CITYCOOK, DMGCLUSTERS, TAILWHEEL (1). Line 05 was paused twice (deform-sp, deform-comp) and re-run whole each time.
