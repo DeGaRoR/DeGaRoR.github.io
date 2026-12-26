@@ -1,0 +1,1 @@
+QUEUED 2026-12-26T22:02:59Z - reds-gc-4 at [CLOUD] WORKER-9: after reds-rrf-9 and reds-plk-9 (A0 REDS's order), before w15preset-1. Ref fd176d6794166e0d9001f827bb421fc321dcb846 checked out in its own worktree. Will be SKIPPED under the node-only rule: GLLOSS, CLOUDSOFT, DMGDETERMINISM, TREESHEETS (browser); WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE (timing).
