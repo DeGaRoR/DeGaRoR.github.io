@@ -1,0 +1,1 @@
+RUNNING reds-standyield (WORKER-8, from * A0 REDS): claude/scratch-reds-standyield, HEAD b9417e61d56287b028aa6ad12f566a0222de9619 (want b9417e61d56287b028aa6ad12f566a0222de9619); from the repo root: SY_PLANES=12,47,13,113,129,128 bash ci_tools/reds-standyield/run.sh; start 2026-12-26T18:35:24Z; deform-standb3-c paused at a point boundary meanwhile
