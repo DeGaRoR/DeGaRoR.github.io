@@ -3,3 +3,5 @@ RUNNING since 2026-12-26T18:23:21Z - pilot-amph-probe ONE re-run on claude/pilot
 TypeError: Cannot read properties of undefined (reading 'find')
 == amph_A_sea (exit 1, 1 s)
 TypeError: Cannot read properties of undefined (reading 'find')
+== amph_A_back (exit 1, 1 s)
+TypeError: Cannot read properties of undefined (reading 'find')
