@@ -390,6 +390,20 @@ console.log('\n3. THE LAWS');
         verdict(M.split === false && M.everyN === 1 && M.nth === 1
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
+      // SUN-MIRROR (the user 26 Dec: 'pixel thing unacceptable' - the craft's shadow map cut the sun glint in squares): the directional lights' specular is lit
+      // UNSHADOWED and dimmed by what the mirror sees on the reflected ray (the capture's scene against its sky, the hull's aeroplane), falling back to the
+      // shadow by the mirror's weight (wCapK 0 = exactly the shadowed glint of before); the column's diffuse keeps the shadow; ON by default, ?sunmir=0 = before
+      { const has = t => w.indexOf(t) >= 0;
+        verdict(/const SUNMIR = \(typeof location !== 'undefined' && \/\[\?&\]sunmir=0\(\?:&\|\$\)\/\.test\(location\.search \|\| ''\)\) \? 0 : 1;/.test(w)
+          && has('uWSunMir: { value: SUNMIR }') && has('uniform float uWSunMir;')
+          && has('wDirF = 1.0; wSunC0 = directLight.color;')
+          && has('if (wSM) { wS = dot(wCS, vec3(1.0)) / max(dot(wSunC0, vec3(1.0)), 1.0e-6); directLight.color = wSunC0; }')
+          && has('if (wSM) { wSunSp += wDd; wSunShd += wDd * (1.0 - wS); directLight.color = wCS; }')
+          && has('reflectedLight.directDiffuse += directLight.color * saturate(dot(wUpN, directLight.direction)) * BRDF_Lambert(wDiff);')
+          && has('wCapO = mmask * clamp(2.0 - mr.a, 0.0, 1.0);') && has('wCapK = edge * mPlane * uWMirror4.x;')
+          && has('wCapO = max(wCapO, smoothstep(0.06, 0.35, hr.a)')
+          && has('if (uWSunMir > 0.5) reflectedLight.directSpecular -= mix(wSunShd, wSunSp * wCapO, clamp(wCapK, 0.0, 1.0));'),
+          'sun-mirror: the glint unshadowed, dimmed by the mirror\'s scene and the hull\'s aeroplane on the reflected ray, the shadow by the mirror\'s missing weight; the column keeps its shadow; ?sunmir=0 = before'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;
