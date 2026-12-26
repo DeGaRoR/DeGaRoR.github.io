@@ -1,0 +1,7 @@
+WORKER-7 VERDICT engmix-1c (P 61811953f2, M 8c0eaed12d):
+  P: 17 PASS / 0 FAIL / 1 NO VERDICT of 18 run + JOINPARITY SKIPPED-BROWSER
+     ENGMIX = NO VERDICT: _engmix_check.js THREW at line 63 (TypeError: Cannot read properties of undefined (reading '1') - plain.S.engines is undefined in the OFF block), no 'GATE ENGMIX:' line; run_gates' table prints it FAIL 1.4 s. Same throw in the standalone run (engmix.log).
+  M: 17 PASS / 0 FAIL / 0 NO VERDICT of 17 (ENGMIX not run on M, by the script) + JOINPARITY SKIPPED-BROWSER
+  AB: 107 of 107 identical, 0 DIFF lines
+  specs: 106 joined, 1 failed = builds/cessna172r_floats_2026-11-08.json (ENOENT: the file is not in this tree)
+  changes to run.sh (run_w7.sh): JOINPARITY out of GATES; --no-build on both run_gates calls. 0 OOM kills.

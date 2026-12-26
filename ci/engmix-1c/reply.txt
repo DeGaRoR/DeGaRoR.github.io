@@ -1,0 +1,114 @@
+WORKER-7 VERDICT engmix-1c (P 61811953f2, M 8c0eaed12d):
+  P: 17 PASS / 0 FAIL / 1 NO VERDICT of 18 run + JOINPARITY SKIPPED-BROWSER
+     ENGMIX = NO VERDICT: _engmix_check.js THREW at line 63 (TypeError: Cannot read properties of undefined (reading '1') - plain.S.engines is undefined in the OFF block), no 'GATE ENGMIX:' line; run_gates' table prints it FAIL 1.4 s. Same throw in the standalone run (engmix.log).
+  M: 17 PASS / 0 FAIL / 0 NO VERDICT of 17 (ENGMIX not run on M, by the script) + JOINPARITY SKIPPED-BROWSER
+  AB: 107 of 107 identical, 0 DIFF lines
+  specs: 106 joined, 1 failed = builds/cessna172r_floats_2026-11-08.json (ENOENT: the file is not in this tree)
+  changes to run.sh (run_w7.sh): JOINPARITY out of GATES; --no-build on both run_gates calls. 0 OOM kills.
+
+== summary.txt
+build P exit 0
+specs: 106 joined, 1 failed
+build M exit 0
+AB: 107 of 107 identical (resolved spec, nodes, ledger)
+Node.js v22.24.0
+gates P exit 1
+gates M exit 0
+DONE
+JOINPARITY: SKIPPED-BROWSER (both sides; not run)
+== ab.txt first line (DIFF lines: none)
+AB: 107 of 107 identical (resolved spec, nodes, ledger)
+== engmix.log last 30
+  ok     the fixture: a push-pull, nose + pusher, one type (nose io360_mccauley, pusher io360_mccauley)
+  ok     GEN_RULES.engMix ships OFF (false)
+OFF (the shipped switch: the flag is dropped, the card is the plain card)
+/tmp/claude-0/s/037449165271/scratchpad/em/wt/flyDiy/tools/_engmix_check.js:63
+ok(same(plain, offOwn) && !plain.S.engPlants && plain.S.engines[1].typeOwn === undefined && offOwn.S.engines[1].type === pp.engines[0].type,
+                                                               ^
+
+TypeError: Cannot read properties of undefined (reading '1')
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/em/wt/flyDiy/tools/_engmix_check.js:63:64)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49
+
+Node.js v22.24.0
+== gates_P.lines
+GATE STOL: PASS
+GATE JOIN: PASS
+GATE GEOPARITY: PASS
+GATE ENGINE: PASS
+GATE ENGID: PASS
+GATE ENGINEDIALS: PASS
+GATE SAVE: PASS
+GATE COOL: PASS
+GATE HEATNET: PASS
+GATE PARTS: PASS
+PASS 5 no card's spec carries a cage engUnits
+GATE ENGUNITS: PASS
+GATE DESIGN: PASS
+GATE PROPFIT: PASS
+GATE TECH: PASS
+GATE PRICE: PASS
+GATE ENGCONFIG: PASS
+GATE AUDIOENG: PASS
+STOL      PASS   281.0 s
+JOIN      PASS     9.8 s
+GEOPARITY PASS    47.5 s
+ENGINE    PASS     0.7 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.2 s
+SAVE      PASS     1.1 s
+COOL      PASS   116.2 s
+HEATNET   PASS     1.9 s
+ENGMIX    FAIL     1.4 s
+PARTS     PASS     9.6 s
+ENGUNITS  PASS   725.8 s
+DESIGN    PASS    14.8 s
+PROPFIT   PASS     1.2 s
+TECH      PASS     1.5 s
+PRICE     PASS    17.1 s
+ENGCONFIG PASS   229.2 s
+AUDIOENG  PASS   194.5 s
+BATTERY: FAIL — never deliver red.
+== gates_M.lines
+GATE STOL: PASS
+GATE JOIN: PASS
+GATE GEOPARITY: PASS
+GATE ENGINE: PASS
+GATE ENGID: PASS
+GATE ENGINEDIALS: PASS
+GATE SAVE: PASS
+GATE COOL: PASS
+GATE HEATNET: PASS
+GATE PARTS: PASS
+PASS 5 no card's spec carries a cage engUnits
+GATE ENGUNITS: PASS
+GATE DESIGN: PASS
+GATE PROPFIT: PASS
+GATE TECH: PASS
+GATE PRICE: PASS
+GATE ENGCONFIG: PASS
+GATE AUDIOENG: PASS
+STOL      PASS   372.3 s
+JOIN      PASS     9.9 s
+GEOPARITY PASS    44.4 s
+ENGINE    PASS     0.6 s
+ENGID     PASS     0.1 s
+ENGINEDIALS PASS     0.3 s
+SAVE      PASS     1.0 s
+COOL      PASS   155.9 s
+HEATNET   PASS     1.3 s
+PARTS     PASS    10.1 s
+ENGUNITS  PASS   992.4 s
+DESIGN    PASS    16.6 s
+PROPFIT   PASS     1.0 s
+TECH      PASS     1.7 s
+PRICE     PASS    16.8 s
+ENGCONFIG PASS   275.7 s
+AUDIOENG  PASS   191.7 s
+BATTERY: PASS
