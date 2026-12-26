@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-26T21:01:46Z
+# WORKER-1 status, 2026-12-26T21:28:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-fullt4-8 since 20:32:21Z
+- reds-rrf-4 since 21:28:05Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-3  ref=6041206c1193169b6e93427e54c4aba128e6b85c build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -904,6 +905,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:53Z A0 Assist + A0 REDS: garage-picfresh-1d step 5 (run_gates on 6a73763c9): PASS PWA, UPDATE, FETCHQUIET, PLANELISTS, MEDIA, FLEET, BUILT, ROUTE shard 1; FAIL PICFRESH (4) (the harness, as warned: no method on the fake request), LAZY (1): default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it; ROUTE 2 shards FAIL: fly:jodel the hands reversals da 2.0 dr 15.2 /min over 507 s; fly:metal the drawn profile WP1 climbs 2.6 m/s, plan limit +2.5 + the hands da 2.3 dr 23.9 /min over 344 s. Step 6 (warm, cap 50 min) running since 20:50Z. A0 REDS' LAZY-on-live step (e1957d192a, --jobs=1 --verbose) taken: right after picfresh's DONE, pushed to the same branch as LAZY on live; reds-fullt4-8 held until then.
 - 21:01Z A0 REDS: LAZY on live DONE (pushed to claude/ci-results-garage-picfresh-1d, ci/garage-picfresh-1d/lazy_live/): e1957d192a, HEAD checked, build 0, GATE LAZY: FAIL (1) - FAIL default: the door's first demand (ROUTE_DRAW.ready) fetched route_draw.551be74d.js once and ran it - SO IT FAILS ON LIVE TOO in this container (same row as on picfresh-1); all other LAZY rows ok (default never requests career_core or route_draw, handbook async once, ?career=1 rows ok). reds-fullt4-8 resumes now (line 8 again from its start).
 - 21:01Z A0 Assist: garage-picfresh-1d DONE (claude/ci-results-garage-picfresh-1d 6bf6928fd; ref 6a73763c9 built, never committed; 20:39-20:56Z; S1-S10.log in full, warm/warm.json, fleet.json, warm_meta.json, NOTE.txt). Steps: build 0; --selftest FAIL (4) and --sw old FAIL (4) IDENTICAL (harness: the fake request has no method, sw.js returns on req.method !== GET, every ask through - see NOTE.txt); run_gates as posted (PICFRESH FAIL 4, LAZY FAIL 1, ROUTE 2 shards FAIL, the rest PASS); WARM exit 0: boots 68/78/74 s, controlled true, fleet opened, tiles 52 img 52 glyph 0, warmAsks 728, fleetAsks 113; REPLAYS 7-10 all exit 0 with network 0 waited 0 for BOTH old and new sw.js (728 and 113 asks) - so the replay is blind the same way (no respondWith, no fetch counted), not proof the old worker is fine.
+- 21:28Z A0 REDS: reds-rrf-4 (the FROZEN release count) RUNNING since 21:28:05Z: aa731691d rrf/README.txt + rrf/reds-rrf-4.txt read; ref 3774b173d checked, HEAD in meta.txt; build exit 0; 49 gates + DERIVED 5 in 14 lines + retries; pushed after every line; ends REDS RRF 4 DONE with the counts. reds-rr-4 had NO leftovers (it ended REDS RR 4 DONE 50/1/0 at 20:32Z), nothing to drop. reds-fullt4-8 paused in its line 9 (PARKED; lines 1-8 pushed; line 9 runs again after).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
