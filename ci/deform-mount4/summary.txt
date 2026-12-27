@@ -1,1 +1,46 @@
-RUNNING since 2026-12-27T17:20:50Z: 4 step line(s) in steps.txt
+PARTIAL (the cure done; the base running) deform-mount4
+HEAD 277772e7db parent 67a7e17a81
+build rc 0 17:20:56
+  probe rc 0 17:22:38
+  ENGUNITS --selftest-bearer rc 0 17:22:41
+  gates rc 0 18:57:01
+== probe
+CARD be103.json | FLIGHT n 142 nb 674 m 1010.192 k 3.962669987e+9 L0 0.000000 | lumped 16
+  stamped A spawn  : past 1.0 0 | 
+  stamped B settled: past 1.0 0 | 
+  stamped C 1 m/s  : past 1.0 0 | 0.30c SPD-WF gear/fitting lim 3266 ; 0.30c SPD-WF gear/fitting lim 3266
+  raw     B settled: past 1.0 0 | 
+== selftest
+  ok    the core as built: every bearer row green
+  ok    break 1: the 500 kg exemption put back (the fixed layouts on the tube) turns a bearer row red  <- a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 2: a bearer that does not grow with the engine turns a bearer row red  <- a PLACED wing engine's bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2); a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 3: a light engine below the class tube turns a bearer row red  <- NEG an engine under the reference keeps the class's own tube, never thinner (placed and fixed) (Rotax 503 placed 55.4 / tube 73.9, fixed 55.4 / tube 73.9 mm2)
+
+GATE ENGUNITS-SELFTEST: PASS
+== gates
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE DMGCERT: PASS
+  ok     list:117 be103.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+  ok     list:117 be103.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE DMGHULL: PASS
+PASS 6 MOUNT-2 (A0 27 Dec): a PLACED wing engine's bearer is as strong as its engine is heavy: PT6A-27 218.0 / Rotax 503 73.9 mm2
+PASS 6 MOUNT-2 (A0 27 Dec): a FIXED layout's wing engine bearer is as strong as its engine is heavy: PT6A-27 218.0 / Rotax 503 73.9 mm2
+GATE ENGUNITS: PASS
+ok    the core as built: every bearer row green
+  ok    break 1: the 500 kg exemption put back (the fixed layouts on the tube) turns a bearer row red  <- a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 2: a bearer that does not grow with the engine turns a bearer row red  <- a PLACED wing engine's bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2); a FIXED layout's wing engine bearer is as strong as its engine is hea
+  ok    break 3: a light engine below the class tube turns a bearer row red  <- NEG an engine under the reference keeps the class's own tube, never thinner (placed and fixed) (Rotax 503 placed 55.4 / tube 73.9, fixed 55.4 / tube 73.9 mm2)
+GATE ENGUNITS-SELFTEST: PASS
+GATE MOUNTMATCH: PASS
+GATE FLEET: PASS
+MOUNT — the engine stays on its bearer. Parked 10 s; sag = engine node vs
+GATE MOUNT: PASS
