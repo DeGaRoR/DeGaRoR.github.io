@@ -11,3 +11,5 @@ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERYSET
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REFBLOCK
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARTS
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS   # W8: added at the end by A0 REDS (27 Dec), on the same build: the twin's worst cut (0.927 frozen tree with floatcg, 0.913 Brutus-3)
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STOL   # W8: added at the end by A0 REDS (27 Dec), on the same build: twinFloats DIFFERS on the frozen tree (with floatcg), green in the Brutus-3 count
