@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T20:48:07Z (UTC)
+- updated: 2026-12-27T20:48:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-mount5 (alone)
-- last progress: 2026-12-27T20:48:07Z deform-mount5 starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T20:48:33Z deform-mount5 ended; standing by
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 20:40Z 27 Dec).
+RUNNING: deform-mount5 (* A0 REDS for Deform: 253a223c7, run.sh from the root, ~3.5 h; DMGCERT SKIPPED-TIMING) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -225,3 +225,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 2026-12-27T07:58:05Z: stripsky-1 DROPPED (A0: out of Brutus-4), never started; DROPPED line on its branch. deform-b12b: DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING. reds-eg-1: GARAGEBUGS SKIPPED-BROWSER; TOW (:206), DRIVE-TRIP (:236), DMGSCUFF (:239) SKIPPED-TIMING per the user's brief.
 - 2026-12-27T11:43:32Z: reds-v3c-6: DMGCERT SKIPPED-TIMING (_dmg_cert_check.js:211 cacheMs < 50, timed by Date.now at :79) though A0 asked for it first; SINKVIS SKIPPED-TIMING (:98); SPLAT SKIPPED-BROWSER. Per the user's brief, node-only, no timing gates.
 - 2026-12-27T16:20:28Z: reds-eg-1 and reds-na-2 DROPPED on A0's word (never started).
+- 2026-12-27T20:48:09Z: deform-mount5: DMGCERT SKIPPED-TIMING (_dmg_cert_check.js:211 cacheMs < 50 by Date.now), taken out of run.sh's gates line; the rest as written.
