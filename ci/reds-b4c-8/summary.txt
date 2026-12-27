@@ -1,5 +1,5 @@
 reds-b4c-8 (WORKER-8, from * A0 REDS: THE BRUTUS-4 MERGED COUNT): ref 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1; line 1 runs BUILT,COMMITHYGIENE on the tree as committed, line 2 builds, never committed; HEAD in meta.txt), list b4c/reds-b4c-8.txt @ claude/reds-full-jobs 7477f2b352. One lane, own container, no helper; lines after the list's own (marked # W8 retry) are one retry alone with --jobs=1 of a gate with no GATE line (a crash, kill or timeout).
-STATUS: RUNNING (lines done: 6 of 15; updated 2026-12-27T10:36Z)
+STATUS: RUNNING (lines done: 7 of 15; updated 2026-12-27T11:26Z)
 SKIPPED-BROWSER: GARAGEBUGS - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 1 | node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
@@ -8,7 +8,7 @@ line 3: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/ru
 line 4: exit 0 | for n in 11 7 27 106 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
 line 5: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
 line 6: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
-line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-PAGE,COVERBLOCKS,ULTRALIGHT,FLIGHTSCRIPT,PROFILE,MISSIONFEAS
+line 7: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-PAGE,COVERBLOCKS,ULTRALIGHT,FLIGHTSCRIPT,PROFILE,MISSIONFEAS
 line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WETFX-PAGE,PREMRASTER,AFB0220,GLIDE,GE,FLOATSCLASSIC-WATER
 line 9: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILSKIN,DMGPLOUGH,WATERDAMP,HULLWARM,CERTPACE,SNAPSAME
 line 10: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CABINLAMP,NACELLE,DMGFABRIC,COVER,DMGMEMBERS   # W8: GARAGEBUGS SKIPPED-BROWSER (it boots tool
@@ -37,6 +37,17 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE TAXICLEAR: PASS
   GATE TAXICLEAR: PASS
   GATE TAXICLEAR: PASS
+  GATE SIMWORKER-PAGE: PASS
+  GATE COVERBLOCKS: PASS
+  GATE ULTRALIGHT: FAIL (3)
+      FAIL D without the mast (the wing on the poles) parked 10 s: 44424 yields, 0 broken, the wing sinks 0.8 cm (on the mast 1.4)
+      FAIL E cub (W0 433 kg) on the soft shell parked: 0 broken by - s (0 yields); on its own construction 0 broken
+      FAIL E c172 (W0 673 kg) on the soft shell parked: 0 broken by - s (0 yields); on its own construction 0 broken
+  GATE FLIGHTSCRIPT: PASS
+  GATE PROFILE: PASS
+  GATE MISSIONFEAS: FAIL (2)
+      FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+      FAIL 3d ...and stops on the stand  (920 m)
   GARAGEBUGS: SKIPPED-BROWSER
 
-counts so far: PASS 9 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
+counts so far: PASS 13 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
