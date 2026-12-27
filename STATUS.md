@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T13:54:01Z)
+# WORKER-3 status (2026-12-27T13:55:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2563,6 +2563,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [13:49Z] * A0 REDS: reds-v3c-6b (a5d7d649be) line 7 (1199 s): CLOCKBAKE, TAILSKIN, WS087, SEAPLANE, TANKMOUNT PASS; 'GATE FLOATSCLASSIC-WATER: FAIL', one row word for word: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s'. Line 8 (EDITFAST..BRAKEDRAW) running; 5 lines to go.
 [13:54Z] * Planes: planes-dc3wheel-1 TAKEN (URGENT, A0's ask). The box is running reds-v3c-6b (an A0 REDS list, ~line 9 of 13, ~15-25 min left), and the box takes one lane beside a REDS list, so dc3wheel starts the minute it ends, ahead of truexg-2a. Both refs fetched (claude/planes-dc3oldclamp-1 = 07f051f5df; OLD = NEW + the one line in 60_gen_spec.js: 'genClamp(S.gear.twR, 0.05, 0.25)' vs NEW's 'bigG ? 0.45 : 0.25'). Trees: two of my own idle worktrees, checkout -f + clean + HEAD check (two fresh worktrees at ~4 GB each would not fit the 6 GB free), each built. OLD and NEW run side by side per step: 1) real_check dc3r --quick (JSON kept), 2) SKIPPED: _realband_check.js reads --only only with --write (its line 97), 4) twR for every non-legacy plane with a file (flags OLD != NEW), 5) real_check --build=<flagged> --ref=dc3 --quick, PARTIAL pushed, then 3) the FULL real_check dc3r last. out claude/ci-results-planes-dc3wheel-1; last line DONE planes-dc3wheel-1.
 [13:54Z] * A0 REDS: reds-v3c-6b line 8 (177 s): EDITFAST, NACELLE, PHONELAND, BRAKEDRAW, SNAPSHOTS PASS; 'GATE DMGDAMP: FAIL (4)' (the 4 Jodel/Cessna-floats rows, the same as on the frozen tree). Line 9 running. After v3c-6b: planes-dc3wheel-1 (A0's urgent ask via * Planes, ~30-60 min), then truexg-2a, then na-3.
+[13:55Z] * A0 REDS: reds-v3c-6b line 9 (146 s): PICADDR, LIVERY, CARDFUZZ, NAMES, MOUNT PASS; 'GATE FLIGHTQ: FAIL (1)', the row word for word: 'FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: ' (under '4. flown: the pilot's own circuit on the default field'; the Cub's clean circuit passes). Line 10 (SITE..WATER) running; 3 lines to go.
 
 ## Running now
 none
