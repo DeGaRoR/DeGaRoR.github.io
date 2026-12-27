@@ -1,5 +1,3 @@
-ERROR surfid-1 step 3: surf_id.js threw 'TypeError: W.setPremises is not a function' (surf_id.js:81) on A, B and the 3 mutants: no surface answers, SURF = ERROR, NEG x3 = ERROR (their 'RED as it must - 0 probes differ' is a missing-file exit 1, not a red). Step 4 TRAJ IDENTICAL 11 of 11. Step 5 running.
-
 A 1f52ff30f52d6658f5c6fc369148131d0a210bde
 COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     3.2 s
