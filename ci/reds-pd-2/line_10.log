@@ -1,0 +1,15 @@
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  941 checks
+GATE ROLLANIM: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+
+──────── summary ────────
+ROLLANIM  PASS    41.3 s
+LIGHT     PASS     9.9 s
+total             51.2 s
+
+BATTERY: PASS
