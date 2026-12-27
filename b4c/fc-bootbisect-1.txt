@@ -1,0 +1,28 @@
+# JOB fc-bootbisect-1 (* A0 REDS, A0 27 Dec): WHICH MERGE adds the boot rise boot/garage:aircraft/world.terrainH 2948 -> 3136 (and world.grHeight 502 -> 542) on the Cub. A node census, no browser: node tools/_framecost_check.js --census cub > p_<sha8>.json (~3-5 min a build).
+# GOOD = 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 (expect 2948 / 502). BAD = 4d9dceeeb906bd21095ee9be6b35cc4225ed1cac (expect 3136 / 542). The first-parent points between them, in order:
+#   P1 3e08ce89ef270f3a27bcd5ed2f4d166c14bb66fb Merge claude/ready/groundceil-1 (Perf Lead): GROUND-CEIL - the tight p
+#   P2 f01458b840baaee41f001c08c8d4586e69c9906f Merge claude/ready/garage-picaddr-1 (Garage): PICADDR - the lists' pic
+#   P3 b143c9e4928fe6f3ad0f65de0943bb9653bf478b Merge claude/ready/garage-picheal-1 (Garage): PICHEAL - every way a pl
+#   P4 a46ab3b2b22c119d14066a9d58464cbf54cfdea9 Merge claude/ready/planes-noseleg-1-1 (fleet fixes): NOSE-ON-THE-FRAME
+#   P5 a664e2272cd261c3e2a1f5ef2e4f1114e53d98c0 Merge claude/ready/planes-floatcg-1-2 (fleet fixes): FLOATCG-FIX-2 - a
+#   P6 6e2478c60c609bf2732b3d5bdb985f3b251d8eb4 Merge claude/ready/picfix-skin-1 (World/A0): SMALL-SKIN - the crew's s
+#   P7 cf5d0157d44d12dbb5d00c01c9f30ae0731feff4 Merge claude/ready/pilot-parkbrake-1 (Pilot): PARK-TAG - the parking b
+#   P8 96ec1b2c7852d76fcd597fe6ab47e92b2168c20f Merge claude/ready/pavtile-1 (World): PAV-TILE - R2, the one pvTile of
+#   P9 97f60c686e4dd379f88c3c07189ec7911ec7eb9e Merge claude/ready/pilotreds-1-recut-5 (Pilot): PILOT-REDS recut-4 on 
+#   P10 f750d4b40be1c8dc1f32468159f5426d0a3b8313 Merge claude/ready/pilotreds-route-172r-1 (Pilot): GATE ROUTE's WP1 dr
+#   P11 6d1d06f831940c887be6f90f58d81485e2e34f23 Merge claude/ready/pilot-amphgear-1-1 (Pilot): AMPH-GEAR - under the p
+#   P12 4d6afba6dece7c075609ccac37fb048b075661c6 Merge claude/ready/plant-look-1-2 (World): PLANT-LOOK - the user's loo
+#   P13 2b3ba04a1ad6fbcebc57d94dcda80c97fd929a77 Merge claude/ready/water-mirror-b4-1 (World-water): PLANE EVERY FRAME,
+#   P14 856f1b81872336c6a593effb90cf6253c927c7d4 Merge claude/ready/deform-spawngrace-2 (Deform): SPAWN-GRACE - a parke
+#   P15 44fa965e27923801dafa668c96dd411b4451de9a Merge claude/slipball-1 (Pilot/Game): B17 - the slip ball is an accele
+#   P16 c17aa84f8ea5500cd840de348c1ad92a29e5be47 Merge claude/ready/planes-twbig-1 (Planes): b11 - a big aeroplane's ta
+#   P17 aaaaedec8405a225769eaf7adef368b07de30a6b Merge claude/ready/retro2x-1 (GFX): RETRO-2X - Retro's default smoothi
+#   P18 f122c973779f3e03fe5829b47c9ce824763ed838 Merge claude/ready/sunhz-1 (World): SUN-HORIZON - one exact horizon wa
+#   P19 514aaa28e1d7ff0258aab9f64d90aaa54347220a Merge claude/crashcam-2 (Game) with claude/propdisc-1 a5cafac844: B21 
+#   P20 bdb7337d4580ede09c01682a798d340eb2039afc Merge claude/planes-pics-noseleg-1 (Planes): the Cessna STOL list:113 
+#   P21 82f91cb086c0d9bb8a96b32d31239e3d6929e12a Merge claude/planes-pics-twbig-2 (Planes): the DC-3 (cand) and Twin Ot
+#   P22 4d9dceeeb906bd21095ee9be6b35cc4225ed1cac Merge claude/ready/planes-noseanchor-1-2 (fleet fixes): NOSE-ANCHOR - 
+# Per point: git checkout -f <sha>; HEAD check; node tools/build.js (testing only); node tools/_framecost_check.js --census cub > ci/fc-bootbisect-1/p_<sha8>.json; read the two boot rows (garage:aircraft terrainH and grHeight) out of the JSON and print "P<i> <sha8> terrainH=<n> grHeight=<n>".
+# FIRST the two ends (confirm 2948/502 and 3136/542 on THIS harness; if the ends don't differ, STOP and push that), THEN binary search over P1..P22 (~5 points). If terrainH and grHeight flip at DIFFERENT points, find both.
+# At the end: node tools/_framecost_check.js --compare p_<last good>.json p_<first bad>.json  (all counts that differ), pushed.
+# out=claude/ci-results-fc-bootbisect-1: push after EVERY point. NO HELPER, OWN CONTAINER. Never a FRAMECOST_QUERY (hold the defaults equal).
