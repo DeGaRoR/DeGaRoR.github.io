@@ -1,0 +1,1 @@
+HEAD b523ed346cba899b57130f5d53f3b8a1ed8076a2 (checked = b523ed346cba899b57130f5d53f3b8a1ed8076a2; git rev-parse the remote tip of claude/ready/glareseat-1 = b523ed346cba899b57130f5d53f3b8a1ed8076a2)
