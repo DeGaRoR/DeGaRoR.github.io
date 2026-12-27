@@ -1,6 +1,8 @@
-RUNNING w15to-2: started 16:24 UTC
+w15to-2: line A0 done 16:24:29
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
 Tree A: build rc 0 (testing only, never committed)
 
+== A0: ===== LINE A0 (Tree A, budget 6787s) 2026-12-27T16:24:28Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f
+===== EXIT 0 2026-12-27T16:24:29Z
