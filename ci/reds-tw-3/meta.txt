@@ -13,3 +13,5 @@ line 3 STOPPED 2026-12-27T14:49:38Z after 2 of its 14 DERIVED planes (list:12, l
 RESUMED 2026-12-27T15:31:57Z after the Planes job(s): lines 1-2 run again (the driver's checkout -f drops the build), then line 3 whole and on
 line 1 start 2026-12-27T15:31:58Z
 line 1 end 2026-12-27T15:32:02Z exit 0
+line 2 start 2026-12-27T15:32:04Z
+line 2 end 2026-12-27T15:32:04Z exit 0
