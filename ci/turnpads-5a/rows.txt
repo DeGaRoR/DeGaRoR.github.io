@@ -1,3 +1,4 @@
 step 1 (COMMITHYGIENE, before the build): exit 0
   COMMITHYGIENE | GATE COMMITHYGIENE: PASS
   FAIL rows, word for word:
+step 2 (build): exit 0
