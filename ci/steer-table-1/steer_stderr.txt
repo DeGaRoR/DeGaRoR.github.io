@@ -1,0 +1,123 @@
+[steer] 1 Piper Cub
+[steer] 2 Jodel D112
+[steer] 8 Chinook
+[steer] 9 Stearman-alike
+[steer] 10 Tiger Moth-alike
+[steer] 11 Camel-alike
+[steer] 12 DC-3-alike
+[steer] 25 PA-18 on floats
+[steer] 41 Super Petrel LS
+[steer] 53 Ruckus Solo 103
+[steer] 54 Ruckus Back-Country
+[steer] 47 Carbon Cub SS
+[steer] 50 Cessna 172
+[steer] 61 Electric trainer
+[steer] 4 Test copy: Cessna 172 floats (career)
+[steer] 7 Rufus
+[steer] 26 Client Cub
+[steer] 40 Test copy: B-CESS, the aluminium C172 (2026-09-26)
+[steer] 6 Twin busher floats 4b
+[steer] 13 STOL Cub
+[steer] 17 ugly bi
+[steer] 18 mosquito
+[steer] 21 pusherLight
+[steer] 22 twinBoomFail
+[steer] 23 B-ITES
+[steer] 27 Ultralight twin on floats
+[steer] 24 Pawnee
+[steer] 38 sailPlane
+[steer] 52 Cessna 172 on floats (draft)
+[steer] 55 Spitfire
+[steer] 56 Skymaster
+[steer] 48 Piper Cub, J-3 chord
+[steer] 49 PA-18 floats, PA-18 chord
+[steer] 85 Archaeopteryx-alike
+[steer] 87 Test copy: LS4 prototype (light 15 m, WIP)
+[steer] 90 Jodel D112, the D.112 wing (jodel_geo)
+[steer] 92 Test copy: Cub with the heads out (GATE COOL)
+[steer] 93 Test copy: Carbon Cub SS with the pod (GATE SKIS)
+[steer] 94 Test copy: Carbon Cub SS on skis (GATE SKIS)
+[steer] 95 Test copy: PC-6 on skis (GATES SKIS, SNOWFLY)
+[steer] 96 Test copy: flying boat on the launch trailer (GATE TRAILER)
+[steer] 3 Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA)
+[steer] 5 Test copy: B-CESS, Sep file
+[steer] 14 Test copy: Cub with the STOL kit
+[steer] 16 Test copy: Cub with the drawn rear window
+[steer] 19 Test copy: Birdman (the Chinook as first saved)
+[steer] 20 Test copy: twin ultralight (the red twin)
+[steer] 28 Test copy: twin ultralight, land (the career twin floatplane's file - held until the career flies list:27)
+[steer] 29 Test copy: twin boom
+[steer] 30 Test copy: composite Jodel
+[steer] 33 Test copy: Twin busher 2
+[steer] 34 Test copy: Twin busher 3
+[steer] 39 Test copy: B-CESS floats
+[steer] 51 Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)
+[steer] 42 Test copy: Super Petrel V0
+[steer] 43 Test copy: Super Petrel V1
+[steer] 44 Test copy: Super Petrel V2
+[steer] 45 Test copy: Super Petrel V3
+[steer] 46 Test copy: Super Petrel V4
+[steer] 15 Cub, fittings by hand
+[steer] 31 Test copy: flydiy-build 3
+[steer] 32 Garage Special
+[steer] 35 Twin busher floats 3b
+[steer] 36 Twin busher floats 4
+[steer] 37 Stock sailplane
+[steer] 57 PC-6 Turbo Porter
+[steer] 58 PC-6 on Wiplines
+[steer] 91 Test copy: 172R on Wipline 2350, land prop (retiring with c172rf)
+[steer] 62 Test copy: bench fixture
+[steer] 64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)
+[steer] 65 Test copy: four-engine starter
+[steer] 66 Test copy: push-pull starter
+[steer] 67 Test copy: trimotor starter
+[steer] 69 Test copy: stock, v9 (Sep)
+[steer] 70 Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA)
+[steer] 72 Test copy: DC-3, Oct study
+[steer] 73 Test copy: DC-3 study
+[steer] 74 Test copy: DC-3 study, full size
+[steer] 75 Test copy: Mosquito repro
+[steer] 76 Test copy: Mosquito repro 1
+[steer] 77 Test copy: Mosquito repro 2
+[steer] 78 Test copy: Mosquito repro 3
+[steer] 79 Test copy: Rufus as found (Oct 18)
+[steer] 80 Test copy: Rufus repro (before its certificate)
+[steer] 81 Test copy: Spitfire WIP card
+[steer] 83 Test copy: Tiger Moth, earlier card
+[steer] 88 Test copy: Super Petrel V4.1, the test set
+[steer] 89 Test copy: Ruckus, round struts and jury
+[steer] 84 Test copy: Cub, garage-lag save
+[steer] 97 LS4-alike
+[steer] 98 Test copy: light metal Cessna with the STOL kit
+[steer] 99 Test copy: Cessna 172 with the STOL kit
+[steer] 100 Test copy: the user's Lazair (Nov 24)
+[steer] 101 Test copy: the user's Minimax (Nov 24)
+[steer] 102 Test copy: Beaver F-PGAR (4 Dec)
+[steer] 103 Christen Eagle
+[steer] 104 Lazair
+[steer] 105 Mini-Max
+[steer] 106 Spitfire (WIP)
+[steer] 107 Chinook STOL
+[steer] 108 Garage Touring Prototype
+[steer] 109 PA-28 Cherokee
+[steer] 110 Test copy: Pipistrel Starter
+[steer] 111 Risen
+[steer] 112 Test copy: Chinook reference
+[steer] 113 Cessna STOL
+[steer] 114 Boat lab: Aft blade pusher
+[steer] 115 Boat lab: Fin tractor on tip floats
+[steer] 116 Boat lab: Pylon tractor
+[steer] 117 Boat lab: Twin on the hull
+[steer] 118 Boat lab: Tandem pylon push-pull
+[steer] 119 Boat lab: Rod boat
+[steer] 120 Boat lab: Two-step hull
+[steer] 121 Boat lab: Four bare engines
+[steer] 122 Boat lab: Twin-boom pusher
+[steer] 123 Dart 20
+[steer] 124 Dart 40
+[steer] 125 The Bee
+[steer] 126 Baron
+[steer] 127 Test copy: C172R as it was before the refit (GATE JOINPARITY 2)
+[steer] 128 Twin Otter v2
+[steer] 129 Beaver C-IYUK
+[steer] 131 race Jojo
