@@ -8,3 +8,4 @@ line 07 exit 0 start 2026-12-27T14:24:49Z end 2026-12-27T14:28:45Z; kills during
 line 08 exit 0 start 2026-12-27T14:28:48Z end 2026-12-27T14:32:36Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEBACK,INPUT,HINGE,MUDLADDER,SAILPLANE,STRUTOPT
 line 09 exit 0 start 2026-12-27T14:32:39Z end 2026-12-27T14:33:52Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MIXLEAD,CERTGATES,FIN,ANIMOTION,TREES,WEATHERPLAN
 line 10 exit 0 start 2026-12-27T14:33:55Z end 2026-12-27T14:36:56Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHT,LIVERY10,PROCURE,LIVERYSTROKE,BUILD,FLEET
+line 11 exit 0 start 2026-12-27T14:36:59Z end 2026-12-27T14:37:01Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SURF,CABIN,STOREDRAW,PWA,GARAGEFIRST,SCENES

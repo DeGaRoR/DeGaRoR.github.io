@@ -1,4 +1,4 @@
-RUNNING reds-v3c-9b on WORKER-4: line 10 of 12 done; so far PASS 30 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-9b on WORKER-4: line 11 of 12 done; so far PASS 36 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-9b.txt @ 85a2f8e988 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -32,12 +32,12 @@ PROCURE                  GATE PROCURE: PASS   [line10.log]
 LIVERYSTROKE             GATE LIVERYSTROKE: PASS   [line10.log]
 BUILD                    GATE BUILD: PASS   [line10.log]
 FLEET                    GATE FLEET: PASS   [line10.log]
-SURF                     (not run yet)
-CABIN                    (not run yet)
-STOREDRAW                (not run yet)
-PWA                      (not run yet)
-GARAGEFIRST              (not run yet)
-SCENES                   (not run yet)
+SURF                     GATE SURF: PASS   [line11.log]
+CABIN                    GATE CABIN: PASS   [line11.log]
+STOREDRAW                GATE STOREDRAW: PASS   [line11.log]
+PWA                      GATE PWA: PASS   [line11.log]
+GARAGEFIRST              GATE GARAGEFIRST: PASS   [line11.log]
+SCENES                   GATE SCENES: PASS   [line11.log]
 SMALLFAR                 (not run yet)
 BLUEPRINT                (not run yet)
 
