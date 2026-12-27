@@ -1,0 +1,5 @@
+job reds-b12s-1 from * A0 REDS (27 Dec ~11:5xZ: URGENT, moved from W1, due 13:45Z)
+ref 626a7daeffd569a106bc100ce686a9ca7c014588 (626a7daef (claude/scratch-reds-v3b12: v3 + the b12 cowl fix; SOURCES ONLY: built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-27T12:04:49Z
+NOTE: List: b4c/reds-b12s-1.txt at claude/reds-full-jobs 6072a5190e: every non-# line one command, bash from flyDiy/, in order (fetch, checkout -f, HEAD = ref, build, flight_core's body-sha256); A0 took out DMGHEAL and its --selftest (deform-b12c read them); DMGGLASS SKIPPED-BROWSER. Run in its own worktree while reds-v3c-6 is paused after its line 4. Last line added by A0 (27 Dec ~12:0xZ): DMGFALL, DMGINST, DMGOCCUPANT, DMGPOD.
