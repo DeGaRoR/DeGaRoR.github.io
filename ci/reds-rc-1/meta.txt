@@ -12,3 +12,4 @@ G3: 2026-12-27T00:32:00Z -> 2026-12-27T02:17:00Z exit 0: cd flyDiy && for n in 1
 G4: 2026-12-27T02:17:09Z -> 2026-12-27T02:22:51Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,BENCH,BOATLAB
 G5: 2026-12-27T02:22:59Z -> 2026-12-27T02:23:42Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CTXRESTORE
 G6: 2026-12-27T02:23:50Z -> 2026-12-27T02:27:24Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIS
+G7: 2026-12-27T02:27:32Z -> 2026-12-27T02:28:21Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NEWPLANE
