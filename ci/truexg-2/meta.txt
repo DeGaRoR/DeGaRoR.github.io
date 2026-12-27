@@ -5,3 +5,4 @@ commands (from flyDiy/): grep -vxE 'BENCHTIME|BETA|CARDS|DMGCERTCOST|FLOATDUP|FL
 part 2 of 3 = 37 gates, every one node by this worker's classifier: nothing skipped
 note 06:42Z: at 64 shard-jobs a side the 14400 s wrapper would cut the master side; the wrapper was paused (SIGSTOP) and resumed when job.sh ended, so job.sh ran whole; job.sh and its gates were never touched
 end 2026-12-27T08:55:45Z; job.sh exit 143
+cut 2026-12-27T08:56:19Z by WORKER-10 for reds-tw-2 (A0 REDS); job.sh and its gates TERMed; the gates.txt edit restored (tree clean)
