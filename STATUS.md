@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T11:59:17Z (UTC)
+- updated: 2026-12-27T13:28:15Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-v3c-8 (from * A0 REDS NEW ORDER, the Brutus-4 v3 count) on a5d7d649b since 11:50Z: line 4 of 13 (DERIVED list:61); line 1's BUILT/COMMITHYGIENE ran on the tree as committed, then the build (exit 0)
-- last progress: 11:59Z: JOB memcopy-1 from A0 REDS taken, armed right after listed-1 and before reds-tw-3; all node only. reds-v3c-8 is on line 5/13
+- last progress: 13:28Z: JOB ws652-3h-w8 from * Planes · seaplanes taken (all node). It is not a landing job, so it goes FIFO after ws546-1 (est. start ~20:00Z). It can go earlier if Planes puts it ahead of its own wallguard-p2 / wallmirror-2, or if A0 moves it
 - queue: 0b2. reds-v3c-8 (from * A0 REDS NEW ORDER: the Brutus-4 v3 count): b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 on claude/ci-input-brutus4-3 a5d7d649b, 13 lines (BUILT,COMMITHYGIENE before the build), 46 gates + DERIVED list:61, all node only (~75 min); out claude/ci-results-reds-v3c-8 - RUNNING since 11:50Z (est. DONE ~13:05Z)
 0b3. listed-1 (from * A0 REDS for Garage, the 28 Dec release): claude/listed-1 c1b3a4a0f (on master 129e7b9ce): COMMITHYGIENE before the build, the build, then PLANEFICHE (with its 65 self-test breaks listed); BETA SKIPPED-BROWSER (a Chrome page through plane_shot.js); out claude/ci-results-listed-1 - armed right after reds-v3c-8 (~10 min)
 0b4. memcopy-1 (from * A0 REDS for Garage): claude/memcopy-1 42155f710 (on master 129e7b9ce): COMMITHYGIENE before the build, the build, KTX2,GFX (--jobs=2), then _ktx2_check.js --selftest with its MEM-COPY breaks; all node only; out claude/ci-results-memcopy-1 - armed right after listed-1 (~10 min)
@@ -14,6 +14,7 @@
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
+2c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - FIFO after ws546-1 (not a landing job), est. start ~20:00Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
 4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
 6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job) [HELD: saving mode, until A0 REDS sends it]
