@@ -10,3 +10,5 @@ commands, from flyDiy/, in order:
   all node only, none skipped
 step 1 start 2026-12-27T13:59:57Z
 step 1 end 2026-12-27T13:59:58Z exit 0
+step 2 start 2026-12-27T14:00:01Z
+step 2 end 2026-12-27T14:00:05Z exit 0
