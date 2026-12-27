@@ -588,6 +588,14 @@ function makeSim(def, world) {
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
   const nb = beams.length, BEAM_FLAT = !(P_.beamFlat === false);   // (BEAM-FLAT: params.beamFlat false = the old loop, a gate's control)
+  // WS-681 (Perf Lead 26 Dec, A0's assignment; Deform reviews): THE FLAT PASS AFTER A BREAK. The flat members' loop (BEAM-FLAT, below) was
+  // kept off for the rest of a flight once anything broke (postLive: a kinked member's floor, a tether, a tie), though none of the post
+  // passes reads a member's spring numbers: the 4-hour log's worker step went ~10 -> ~25 ms on the ground after every damaging
+  // landing. It now runs there too; the one write to a member's k / c in an unarmed frame (beamBreak, from a tether torn in the floor
+  // pass) hands the rest of that frame back to the old loop - the same numbers, so every bit as before. params.flatPost false = the
+  // old rule (a gate's control). bmFlat lives here so beamBreak can reach it from the first frame
+  const FLAT_POST = !(P_.flatPost === false);
+  let bmFlat = false;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
                 sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
@@ -1540,6 +1548,7 @@ function makeSim(def, world) {
     const b = beams[bi];
     if (b.broken) return;
     b.kB = b.k; b.cB = b.c; b.k = 0; b.c = 0; b.broken = true;
+    bmFlat = false;                                  // WS-681: the flat copy no longer holds - the old loop for the rest of the frame
     DMG.breaks++; DMG.broken.push(bi);
     DMG.how[bi] = howCode(how);                       // G3770
     if (!DMG.firstBreak) DMG.firstBreak = { beam: bi, cls: b.cls, t: simT, seam: b.seam || null, grp: grpOf[bi], how: how || 'tension' };
@@ -1687,7 +1696,7 @@ function makeSim(def, world) {
   // the wheels down (a drop far past the gear's limit): it yields from the next frame. Measured: the compare a substep
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
-  const ARM_FRAC = 0.5;
+  const ARM_FRAC = typeof P_.armFrac === 'number' ? P_.armFrac : 0.5;   // (params.armFrac: a gate's mutant only)
   // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
   // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
   // DRAWN, undeflected gear (the wheels' contact radii carry their static share, G661; the legs, the bungees and the
@@ -1714,6 +1723,14 @@ function makeSim(def, world) {
   // the probe, a trunk, an obstacle, a scrape, the water, sim.impulse, the throttle, the centre of mass moving - end it
   // as before. graceG: this frame the grace holds the gear (armFrame's load pass skips it, beamYield is not called on it)
   let graceG = false;
+  // WS-681 part 2 (Perf Lead 27 Dec; A0, the user asking twice why it is needed; Deform reviews): AN AIRFRAME ALREADY DAMAGED NO
+  // LONGER ARMS EVERY FRAME. A yield or a dent armed every frame after it for the rest of the flight (DMG.yields || DMG.dents), and a
+  // wreck resting on its belly armed by its scrape every frame: the 4-hour log's step went ~10 -> ~25 ms on the ground after every
+  // damaging landing, and the flat members' loop never ran again (worker ws681-1: armed 100 % after every impact). A bent or set
+  // member's own caps are already lowered (kinkCaps: FY / FC at its bend's M_p / dk, its hardened fyM), so the load pass below arms
+  // the frame by them as for a whole member; a scrape arms while the node SLIDES (over SCR_SLIDE) or CLOSES on the ground (over
+  // SCR_CLOSE), not while a wreck rests or creeps. params.armOld true = the old rule (a gate's control)
+  const ARM_OLD = P_.armOld === true, SCR_SLIDE = 0.5, SCR_CLOSE = 0.1;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -1747,7 +1764,7 @@ function makeSim(def, world) {
         if (ctl.thr > 0.05 || vc2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; graceG = true; }
       }
     }
-    if (armX || DMG.yields || DMG.dents || clArm) { armed = true; scrape = false; DMG.armedN++; return; }
+    if (armX || (ARM_OLD && (DMG.yields || DMG.dents)) || clArm) { armed = true; scrape = false; DMG.armedN++; return; }   // (WS-681: a yield or a dent arms every frame only under params.armOld)
     for (let bi = 0; bi < nb; bi++) {
       if (graceG && gearB[bi]) continue;         // GEAR-ONLY: the gear waits for the settling
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
@@ -4924,7 +4941,7 @@ function makeSim(def, world) {
   // its first term's zero carry dropped (0 + q, then (q - 0) - q, are exact), so every bit is the old loop's; a number that is not
   // finite goes to hyp3 itself. The strain is the frame's last substep's, as it always read between frames.
   const bmA = new Int32Array(nb), bmB = new Int32Array(nb), bmT = new Uint8Array(nb), bmN = new Float64Array(nb * 3), bmS = new Float64Array(nb);
-  let bmFlat = false, subOut = true;   // (subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
+  let subOut = true;   // (bmFlat: with the damage record, WS-681; subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
   function beamFlatten() {
     for (let i = 0, j = 0; i < nb; i++, j += 3) { const b = beams[i]; bmA[i] = b.a * 3; bmB[i] = b.b * 3; bmT[i] = b.tens ? 1 : 0; bmN[j] = b.L0; bmN[j+1] = b.k; bmN[j+2] = b.c; }
     // BEAM-SIMD: the same numbers in the module's memory (a node's place in bytes); an odd count gets a partner of no stiffness
@@ -5232,10 +5249,10 @@ function makeSim(def, world) {
           f[i3] -= kf * vx; f[i3+1] -= kf * vy; f[i3+2] -= kf * vz;
         }
       } else {
-        scrape = true;                               // G1470: something other than a wheel on the ground (arms the yield)
-        let vx=v[i3], vz=v[i3+2], vy = 0;
-        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
+        let vx=v[i3], vz=v[i3+2], vy = 0, vc = v[i3+1];
+        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vc = vn; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
         const sp = flat ? hyp2(vx, vz) : Math.sqrt(vx * vx + vy * vy + vz * vz);
+        if (ARM_OLD || sp > SCR_SLIDE || vc < -SCR_CLOSE) scrape = true;   // G1470: something other than a wheel on the ground arms the yield (WS-681: while it slides or closes)
         if (sp > 1e-6) {
           const kf = Math.min(0.8 * Fn / sp, m[i]/dt);
           f[i3] -= kf*vx; f[i3+2] -= kf*vz;
@@ -5445,7 +5462,7 @@ function makeSim(def, world) {
     // projection has run, the parts that came off re-formed rigid - all out here, so substep() is the base's
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
-    if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    if (BEAM_FLAT && !armed && (FLAT_POST || !postLive) && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
     kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
