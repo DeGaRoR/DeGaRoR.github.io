@@ -1,5 +1,5 @@
 reds-rrf-8 on 3774b173dfda0b20123646bda30abf49dc4914f7 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 9 of 14 lines done; updated 23:55:37Z
+RUNNING (WORKER-10, its own container, one lane): 10 of 14 lines done; updated 00:10:17Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -45,7 +45,7 @@ LIVERYSTROKE PASS  | GATE LIVERYSTROKE: PASS
 COVERBLOCKS PASS  | GATE COVERBLOCKS: PASS
 ACCEPT PASS  | GATE ACCEPT: PASS
 DMGCERT PASS  | GATE DMGCERT: PASS
-SKISEL pending (line 09)
+SKISEL PASS  | GATE SKISEL: PASS
 FREIGHT pending (line 10)
 CESSNAVREF pending (line 10)
 MONOWHEEL pending (line 10)
@@ -79,4 +79,4 @@ SIMWORKER-PLACE pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 29 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 30 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
