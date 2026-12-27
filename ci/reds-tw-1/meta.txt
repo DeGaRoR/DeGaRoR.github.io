@@ -12,3 +12,4 @@ out: claude/ci-results-reds-tw-1
 08:19:08 line 7 exit 0 329 s
 08:28:19 line 8 exit 0 548 s
 08:32:34 line 9 exit 0 253 s
+08:58:55 line 10 exit 1 1578 s
