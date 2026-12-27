@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 07:26Z
+# WORKER-2 status, 2026-12-27 07:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
-- **reds-gc-2**, started 07:01Z: reds-gc-2: line 4/27 done 07:08:06; so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 27; not run yet: DMGCLUSTERS, PROPCLEAR, DMGWIND, TAILWHEEL, STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH,
+- **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
+- **reds-gcc-1**, started 07:39Z: reds-gcc-1: line 3/7 done 07:40:02; so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 7; not run yet: TOUR, DMGNOSE, TAKEOFF, SKISFLY, SKIS, DMGINST, DMGFLOATTO, DMGWRECK, DMGGLASS, DMGDAMP, DMGSETTLE, DMGPOD, TOWNKIT, TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL,
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1184,6 +1185,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:49 ORDER from A0 REDS: reds-gc-2 first (running); reds-tw-3 DROPPED (W8 takes it; never started here, branch marked); reds-plk-7 'last': already DONE at 05:52 (51/7/0), nothing to move
 - 07:01 reds-gc-2: lines 1-3 pushed (11 DERIVED planes: see branch); task 2 started at line 4
 - 07:26 CHANGE (A0 REDS, on A0's order: the GROUND-CEIL cut, due 12:00Z): reds-gc-2 stops at the end of its running line (lines 1-4 done; line 5 running) and is pushed STOPPED; then reds-gcc-1 (claude/ready/groundceil-1 7867fcfd3, gcc/ from 665baf74c, 7 lines, read). After it, nothing is queued here (plk-7 is already DONE; tw-3 is W8's)
+- 07:40 reds-gc-2 STOPPED after line 5 (3 PASS / 2 FAIL: DMGCLUSTERS, TAILWHEEL (1); JOIN, PROPCLEAR, DMGWIND PASS; 11 DERIVED PASS). reds-gcc-1: line 1 COMMITHYGIENE PASS; my runner wrongly stopped after its build (it expected the long copy on line 2, here it's line 3). Fixed; it continues
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
