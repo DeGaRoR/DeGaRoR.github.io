@@ -1,5 +1,5 @@
 reds-rrf-3 (WORKER-8, from * A0 REDS, the full count of the FROZEN reds release tree): ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1 frozen, sources only: built by line 1, never committed; HEAD in meta.txt), list rrf/reds-rrf-3.txt @ aa731691d5 (claude/reds-full-jobs; README rrf/README.txt). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 14 of 14; updated 2026-12-27T00:02Z)
+STATUS: DONE
 SKIPPED-BROWSER: CLOUDSOFT - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -99,3 +99,5 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   CLOUDSOFT: SKIPPED-BROWSER
 
 counts so far: PASS 59 / FAIL 5 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
+by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 55 = PASS 51 / FAIL 4 (AUDIO, DESTTO, ARCHETYPES, ROUTE) / NO VERDICT 0 / SKIPPED-BROWSER 1
+REDS RRF 3 DONE - by gate: PASS 51 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 1; by GATE line (shards apart): PASS 59 / FAIL 5 / NO VERDICT 0
