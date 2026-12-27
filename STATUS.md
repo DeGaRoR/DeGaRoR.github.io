@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T02:59:11Z (UTC)
+- updated: 2026-12-27T03:20:40Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: reds-plk-5 (* A0 REDS (26 Dec ~21:5xZ: right after reds-rrf-5's DONE, A0's ask for Brutus-4); ref 7d8ae4b91)
-- last progress: 2026-12-27T02:59:11Z reds-plk-5: batch 10 starts
+- running: reds-plk-5 (line 10; alone)
+- last progress: 2026-12-27T03:20:40Z noseanchor-3 (RUNNING line pushed) next after plk-5's line 10; reds-na-2 re-pointed to 02d9334d9
 
 ## Queue (in order)
-RUNNING: reds-plk-5 (resumed at line 6 of 14 after reds-rc-1) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 a864e8594, branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
+RUNNING: reds-plk-5 (line 10 of 14; PAUSES after it) -> noseanchor-3 (* Planes · fleet fixes on A0 REDS' order, the user's nose-leg choice, needed by 14:00Z: xtree on 27 cards x 4 passes, two at a time) -> reds-plk-5 (lines 11-14) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
