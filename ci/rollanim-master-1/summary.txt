@@ -1,4 +1,4 @@
-RUNNING rollanim-master-1 - ROLLANIM on master 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2, built once, run twice (--jobs=1), on the same machine as dp-pair-2
+DONE rollanim-master-1 - ROLLANIM on master 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2, built once, run twice (--jobs=1), on the same machine as dp-pair-2
 dp-pair-2 (bee7d57c6a, same machine, 27 Dec 15:10-15:36Z): run 1 G1115 64.1 bytes / frame FAIL, run 2 G1115 64.1 bytes / frame FAIL (bound 64)
 HEAD: 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2; build rc 0 16:20:57Z
 
