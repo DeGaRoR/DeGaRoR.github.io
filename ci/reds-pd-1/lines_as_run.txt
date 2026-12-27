@@ -15,3 +15,4 @@ L14 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFALL,WI
 L15 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,TRAILER
 L16 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
 L17 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,MIRROWN,MISSIONS,MUDCOAT,PLANEFICHE
+L18 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,SCENES,TUTORLOCK,REF,ASSETBUDGET
