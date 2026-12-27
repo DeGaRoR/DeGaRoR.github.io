@@ -1,0 +1,81 @@
+DONE deform-mount4
+HEAD 277772e7db parent 67a7e17a81
+build rc 0 17:20:56
+  probe rc 0 17:22:38
+  ENGUNITS --selftest-bearer rc 0 17:22:41
+  gates rc 0 18:57:01
+base build rc 0 18:57:04
+  base probe rc 0 18:58:33
+  base ENGUNITS --selftest-bearer rc 1 (must be 1: the old rule turns the as-built row red) 18:58:34
+  base STANDYIELD boat lab rc 1 19:11:29
+== probe
+CARD be103.json | FLIGHT n 142 nb 674 m 1010.192 k 3.962669987e+9 L0 0.000000 | lumped 16
+  stamped A spawn  : past 1.0 0 | 
+  stamped B settled: past 1.0 0 | 
+  stamped C 1 m/s  : past 1.0 0 | 0.30c SPD-WF gear/fitting lim 3266 ; 0.30c SPD-WF gear/fitting lim 3266
+  raw     B settled: past 1.0 0 | 
+== probe_base
+CARD be103.json | FLIGHT n 142 nb 674 m 1010.192 k 3.962669987e+9 L0 0.000000 | lumped 0
+  stamped A spawn  : past 1.0 8 | 2.87c CGE-S3BL fus/fitting lim 2213 ; 2.86c CGE-S3BR fus/fitting lim 2213 ; 1.99c CGE-S4BL fus/fitting lim 1704 ; 1.98c CGE-S4BR fus/fitting lim 1704
+  stamped B settled: past 1.0 4 | 1.51c CGE-S3BR fus/fitting lim 2213 ; 1.48c CGE-S3BL fus/fitting lim 2213 ; 1.29c CGE-S4BL fus/fitting lim 1704 ; 1.26c CGE-S4BR fus/fitting lim 1704
+  stamped C 1 m/s  : past 1.0 11 | 3.64c CGE-S3BL fus/fitting lim 2213 ; 3.63c CGE-S3BR fus/fitting lim 2213 ; 2.91c CGE-S4BR fus/fitting lim 1704 ; 2.79c ENGR-S3BR fus/fitting lim 2097
+  raw     B settled: past 1.0 4 | 1.51c CGE-S3BR fus/fitting lim 2213 ; 1.48c CGE-S3BL fus/fitting lim 2213 ; 1.29c CGE-S4BL fus/fitting lim 1704 ; 1.26c CGE-S4BR fus/fitting lim 1704
+== selftest
+  ok    the core as built: every bearer row green
+  ok    break 1: the 500 kg exemption put back (the fixed layouts on the tube) turns a bearer row red  <- a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 2: a bearer that does not grow with the engine turns a bearer row red  <- a PLACED wing engine's bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2); a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 3: a light engine below the class tube turns a bearer row red  <- NEG an engine under the reference keeps the class's own tube, never thinner (placed and fixed) (Rotax 503 placed 55.4 / tube 73.9, fixed 55.4 / tube 73.9 mm2)
+
+GATE ENGUNITS-SELFTEST: PASS
+== selftest_base
+  FAIL  the core as built: every bearer row green  <- 6 MOUNT-2 (A0 27 Dec): a FIXED layout's wing engine bearer is as strong as its engine is heavy
+  FAIL  break 1 (the 500 kg exemption put back (the fixed layouts on the tube)) no longer applies  <- "const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg |" found 0x
+  FAIL  break 2 (a bearer that does not grow with the engine) no longer applies  <- "const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg |" found 0x
+  FAIL  break 3 (a light engine below the class tube) no longer applies  <- "const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg |" found 0x
+
+GATE ENGUNITS-SELFTEST: FAIL (4)
+== gates
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE DMGCERT: PASS
+  ok     list:117 be103.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+  ok     list:117 be103.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:117 be103.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first HTL-S6TL (tail, fitting) at 14.93 s)
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE DMGHULL: PASS
+PASS 6 MOUNT-2 (A0 27 Dec): a PLACED wing engine's bearer is as strong as its engine is heavy: PT6A-27 218.0 / Rotax 503 73.9 mm2
+PASS 6 MOUNT-2 (A0 27 Dec): a FIXED layout's wing engine bearer is as strong as its engine is heavy: PT6A-27 218.0 / Rotax 503 73.9 mm2
+GATE ENGUNITS: PASS
+ok    the core as built: every bearer row green
+  ok    break 1: the 500 kg exemption put back (the fixed layouts on the tube) turns a bearer row red  <- a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 2: a bearer that does not grow with the engine turns a bearer row red  <- a PLACED wing engine's bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2); a FIXED layout's wing engine bearer is as strong as its engine is hea
+  ok    break 3: a light engine below the class tube turns a bearer row red  <- NEG an engine under the reference keeps the class's own tube, never thinner (placed and fixed) (Rotax 503 placed 55.4 / tube 73.9, fixed 55.4 / tube 73.9 mm2)
+GATE ENGUNITS-SELFTEST: PASS
+GATE MOUNTMATCH: PASS
+GATE FLEET: PASS
+MOUNT — the engine stays on its bearer. Parked 10 s; sag = engine node vs
+GATE MOUNT: PASS
+== STANDYIELD boat lab, base
+  ok     list:114 aftBlade.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  FAIL   list:117 be103.json [raw]: parked 12 s from its spawn - 9772 yields, 0 breaks (first CGE-S3BL (fus, fitting) at 0.2 s)
+  FAIL   list:117 be103.json [certificate]: parked 12 s from its spawn - 9772 yields, 0 breaks (first CGE-S3BL (fus, fitting) at 0.2 s)
+  ok     list:118 tandem.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+GATE STANDYIELD: FAIL (2)

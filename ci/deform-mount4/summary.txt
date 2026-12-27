@@ -79,3 +79,14 @@ GATE MOUNT: PASS
   ok     list:121 fourBare.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
   ok     list:121 fourBare.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
 GATE STANDYIELD: FAIL (2)
+
+== WORKER-5: every GATE line of gates.txt and every FAIL row, whole (run.sh's own summary above cuts at 260 characters / 70 lines)
+  ENGUNITS    GATE ENGUNITS: PASS
+  ENGUNITS-SELFTEST GATE ENGUNITS-SELFTEST: PASS
+  STANDYIELD  GATE STANDYIELD: PASS | GATE STANDYIELD: PASS | GATE STANDYIELD: PASS | GATE STANDYIELD: PASS
+  GEN         GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS | GATE GEN: PASS
+  MOUNT       GATE MOUNT: PASS
+  MOUNTMATCH  GATE MOUNTMATCH: PASS
+  DMGHULL     GATE DMGHULL: PASS
+  DMGCERT     GATE DMGCERT: PASS
+  FLEET       GATE FLEET: PASS
