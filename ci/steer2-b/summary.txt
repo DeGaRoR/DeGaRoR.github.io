@@ -12,6 +12,7 @@ L3 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad
 ALTIPORT shard 0/4  identical  (exit 0, PASS)
 ALTIPORT shard 1/4  identical  (exit 1, FAIL (2))
 ALTIPORT shard 3/4  identical  (exit 0, PASS)
+ALTIPORT shard 2/4  identical  (exit 1, FAIL (2))
   (no "steer_ident DONE" line yet)
 
 -- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --

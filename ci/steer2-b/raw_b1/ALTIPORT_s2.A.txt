@@ -1,0 +1,7 @@
+  the metal Cessna: FAIL HOME > tw_ski          396 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 1641.4 m / 810.7 m, clear 16.5 m (ground) | td sink 0.27 m/s, 32.7 m/s, run 250 m, off 12.4 m | fuel 21.3 L | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 383)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>FLARE>ROLLOUT>STOPPED (551 s)
+    verdicts rotate-pull: the nose will not come up at 27.9 m/s on the stop - full back stick | vx-climb: ground ahead above the aeroplane — climbing at Vx 30.7 m/s until clear | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.5 m/s at this power — flying the approach faster | slip: high on energy on the short final (+16.2 m at idle) — slipping it down
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":250,"sink":0.27,"V":32.7,"offCentre":12.4,"pastAim":17,"k":1,"three":false,"onStrip":true,"tdIn":27,"stopLeft":56}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  ([shard 2/4])
+GATE ALTIPORT: FAIL (2)
+SHARD 2/4: 1 of 6 heavy jobs

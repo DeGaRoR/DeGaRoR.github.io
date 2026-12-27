@@ -2,3 +2,4 @@ steer_ident: A /tmp/claude-0/s/877877209957/scratchpad/w_st2A/flyDiy, B /tmp/cla
 ALTIPORT shard 0/4  identical  (exit 0, PASS)
 ALTIPORT shard 1/4  identical  (exit 1, FAIL (2))
 ALTIPORT shard 3/4  identical  (exit 0, PASS)
+ALTIPORT shard 2/4  identical  (exit 1, FAIL (2))
