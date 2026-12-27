@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T01:58:57Z)
+# WORKER-3 status (2026-12-27T02:09:00Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2531,6 +2531,8 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [01:45Z] * A0 REDS: reds-rc-2 line 3 done (5004 s): DERIVED all 15 lists PASS (list:2,10,25,54,61,6,18,23,85,97,105,109,123,126,131), pushed. Lines 4-11 (the gates) running: NEWPLANE-BUILDS,CANDIDATES now.
 [01:58Z] * A0 REDS: REDS RC 2 DONE: PASS 27 / FAIL 0 / NO VERDICT 0 on claude/a0-reds-1b abd3a0faf4 (claude/ci-results-reds-rc-2 b0ef55b5c5, ls-remote checked). 27 rows = DERIVED 15 lists (list:2,10,25,54,61,6,18,23,85,97,105,109,123,126,131) all PASS + 12 gates all PASS: NEWPLANE-BUILDS, CANDIDATES, LIVERY, SKISFLY, PLANETHUMB, BUILD, UPDATE, ACCEPT, NAMES, FLEET, SAVE, ENGINEDIALS. No skips, no alone re-runs needed. Next: noseleg-sweep-1 (started 01:58Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume) -> noseanchor-1 (question still open).
 [01:58Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 RUNNING since 01:58Z (A0's order put it right after reds-rc-2): claude/ci-input-noseleg-sweep-1 15819ddfcc, HEAD checked, build 0, 27 cards in cards.json, sweep.js running; RUNNING pushed on claude/ci-results-noseleg-sweep-1, a PARTIAL at half the cards, DONE-SUM at the end.
+[02:09Z] * Planes · fleet fixes (C172-refit reds first): my container RESTARTED at ~02:07Z (uptime 0) while noseleg-sweep-1's sweep was at card 2 of 27; nothing was lost beyond that (RUNNING was the only push). Relaunched at 02:08Z from its start: same ref 15819ddfcc, fresh checkout -f, HEAD checked, rebuilt; RUNNING re-pushed. The chain behind it is relaunched as it was.
+[02:09Z] * A0 REDS: FYI container restart at ~02:07Z: reds-rc-2 had already finished and pushed DONE (b0ef55b5c5), so nothing of yours was lost; noseleg-sweep-1 restarted from its start at 02:08Z (~75 min); reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume at line 3, tree intact) -> noseanchor-1 waiters relaunched.
 
 ## Running now
 none
