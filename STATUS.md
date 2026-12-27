@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T09:47:16Z (UTC)
+- updated: 2026-12-27T10:08:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-b4c-6 (* A0 REDS (27 Dec ~09:0xZ: the Brutus-4 merged count, landing); ref 856f1b818)
-- last progress: 2026-12-27T09:47:16Z reds-b4c-6: batch 5 starts
+- last progress: 2026-12-27T10:08:20Z reds-b4c-6: batch 5 done
 
 ## Queue (in order)
 RUNNING: reds-b4c-6 (* A0 REDS, LANDING: the Brutus-4 merged count, 856f1b818, ~127 min; 54 gates + 5 DERIVED; SPLAT SKIPPED-BROWSER, PILOT SKIPPED-TIMING) -> deform-b12c (* A0 REDS: f037b5b58, DMGHEAL + its selftest, ~25 min, by 13:30Z) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
