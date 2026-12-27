@@ -39,3 +39,14 @@ PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
   ok    FRAME PA-28 Cherokee: the nose leg is drawn - its mount: skin, station 3.0000 m (the body's front 2.7921), axle [0.0000, -0.8927, 3.3020], wheel radius 0.2400
 GATE NOSELEG: PASS
 exit 0
+JOINPARITY     1 FAIL
+FAIL no tool flies a validated build raw: _noseleg_check.js
+GEAR           PASS
+CLIP           PASS
+INSTANT        PASS
+ANGLEDLEG      FAIL
+  FAIL the cub joins and draws its gear as on master  (spec 1092943d9a09 (pin 1092943d9a09), gear 2c6ed5842f14 (pin 83930e1c2fc0))
+  FAIL the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear adddb6bc1c1a (pin 2f48ef863f1c))
+  FAIL the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 900b1761bba8 (pin 6c9ace20333a))
+PROPCLEAR      PASS
+COMMITHYGIENE  PASS
