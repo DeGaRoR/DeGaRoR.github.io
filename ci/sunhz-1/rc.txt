@@ -1,0 +1,3 @@
+build rc 0
+_sunhz_check.js rc 1
+run_gates COMMITHYGIENE rc 0

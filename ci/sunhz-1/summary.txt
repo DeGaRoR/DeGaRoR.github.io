@@ -1,1 +1,32 @@
-RUNNING since 2026-12-27T00:12:51Z (WORKER-5)
+DONE sunhz-1
+build rc 0
+_sunhz_check.js rc 1
+run_gates COMMITHYGIENE rc 0
+
+== GATE lines
+GATE SUNHZ: FAIL
+GATE COMMITHYGIENE: PASS
+
+== _sunhz_check.js, its whole output, word for word (sunhz.log)
+  ok   0 the horizon walks the world's cells by their true ceiling
+  ok   0 the glare: its rays judge the meshes, the horizon the ground
+  ok   0 the old terrain walk only when the horizon is off
+  ok   0 the halo reads the same walk; app hands the glare the world (none in the shed)
+  ok   0 ?sunhz=0 keeps the old walks
+  ok   1 the module answers horizon / sunClear / HZ
+  ok   2 the shipped island, its Plateau Wild Strip (w15) and the ground's ceiling
+  2: 360 azimuths over 2 eyes; the walk vs the dense one, worst 0.60398 (tangent); the old walk let a sun a disc under the ridge through at 0
+  ok   2 the azimuths judged (360)
+  FAIL 2 the horizon within 0.0015 (~0.09 deg) of the dense walk at every azimuth (0.60398)
+  ok   2 a sun a disc under the ridge: hidden whole, everywhere (0 leaks)
+  FAIL 2 the old walk let it through somewhere - the user's report, on this island (0 azimuths)
+  FAIL 2 half a sun over the ridge gives half, +-0.15 (360 off)
+  FAIL 3 no old leak to judge steadiness on
+  4: ground reads a walk median 1014, p95 1311, max 1620; ms (node, cells cold then warm) median 1.687, p95 4.210; cells read 14719
+  FAIL 4 a walk reads the ground a few hundred times (median 1014 <= 600, p95 1311 <= 2500)
+  ok   4 a still eye and sun: no new walk (the cache, 5 cm)
+  ok   5 no ceiling: the dense walk sees a thin wall the old walk stepped over (share 0.000)
+GATE SUNHZ: FAIL
+
+== COMMITHYGIENE FAIL rows, word for word
+(none)
