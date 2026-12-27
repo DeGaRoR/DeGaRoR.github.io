@@ -22,3 +22,5 @@ LINE 10/14 start 13:41:34: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 6
 LINE 11/14 start 13:44:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ECON,FLOATS,DRYHULL,DESIGN,PARTS,PLANELISTS
 LINE 11 exit 0 | memory kills 0 | GATE lines: 7
+LINE 12/14 start 13:45:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,BOOMBOX,SCENERY,RAIN,SWAY,FLOWNBAKE
+LINE 12 exit 0 | memory kills 0 | GATE lines: 6
