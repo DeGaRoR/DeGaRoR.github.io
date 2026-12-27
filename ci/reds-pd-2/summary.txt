@@ -1,5 +1,4 @@
 reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 22 of 22 lines done; updated 06:18:09Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -71,3 +70,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   UILAYER SKIPPED-BROWSER
 
 counts so far: PASS 55 / FAIL 2 / NO VERDICT 0 / SKIPPED 5
+REDS PD 2 DONE: PASS 55 / FAIL 2 / NO VERDICT 0 (SKIPPED 5)

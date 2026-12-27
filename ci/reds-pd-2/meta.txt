@@ -25,3 +25,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     21	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,HWCOV,FLOWNBAKE,FLEET,SAVE,STORAGE
     22	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIN,WEATHER,WEATHERPLAN,WINGSTRUCT,PARTS,STORYPACK,AA
     23	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDESC,CRASHCAM
+end 2026-12-27T06:18:11Z
