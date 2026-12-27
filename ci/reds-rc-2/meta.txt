@@ -1,3 +1,4 @@
 sha: abd3a0faf48c41520bb94ec28166c90b1dcdd844
 out: claude/ci-results-reds-rc-2
 00:21:38 HEAD abd3a0faf48c41520bb94ec28166c90b1dcdd844 (tree /workspace/wt-weld-g1)
+00:21:42 line 1 exit 0 2 s
