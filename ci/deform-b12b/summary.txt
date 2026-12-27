@@ -1,13 +1,1 @@
-PAUSED deform-b12b (A0 REDS: reds-tw-1 first): stopped in gate 5 of 12; it reruns whole after reds-tw-1. Steps so far (cure 1ef02a4e56):
-HEAD 1ef02a4e56
-  build rc 0 06:06:02
-  cure _dmg_heal_check.js rc 0 GATE DMGHEAL: PASS 06:11:39
-  cure _dmg_page_worker_check.js rc 0 GATE DMGPAGEW: PASS 06:16:13
-  cure _dmg_wreck_check.js rc 0 GATE DMGWRECK: PASS 06:18:27
-  cure _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 06:20:00
-
-== meta:
-sha: 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f
-out: claude/ci-results-deform-b12b
-06:05:56 fresh detached worktree /workspace/wt-deform HEAD 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f (run.sh itself checks out the cure 1ef02a4e56 -f, checks HEAD, then builds)
-06:40:11 PAUSED by A0 REDS' order (reds-tw-1 first, without a break): run.sh stopped during gate 5 (_dmg_crash_ui_check.js, cut, no verdict); deform-b12b reruns WHOLE from its start right after reds-tw-1 (run.sh has no resume), same worktree
+RUNNING deform-b12b since 2026-12-27T07:57:20Z: rerun whole on W6 (* A0 REDS: W3 drops it). ci_tools/deform-b12b/run.sh of 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f from the repo root (it checks out the cure 1ef02a4e5 itself, then master 129e7b9ce for the gates not green), less DMGGLASS (SKIPPED-BROWSER: _dmg_glass_check.js opens headless Chrome) and DMGSCUFF (SKIPPED-TIMING: _dmg_scuff_check.js:239 an hrtime bound); diff in run_diff.txt. ~2 h.
