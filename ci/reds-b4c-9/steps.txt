@@ -21,3 +21,5 @@ line 07 start 11:20:39Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 07 exit 0 11:35:26Z
 line 08 start 11:35:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=VIEW,PILOTACT,PANELRULES,ROUGHWHEEL,NAMES,DASH
 line 08 exit 0 11:43:26Z
+line 09 start 11:43:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FLIGHTQ,NEWPLANE,TOWNKIT,PICHEAL,CREWSYM
+line 09 exit 1 11:46:18Z
