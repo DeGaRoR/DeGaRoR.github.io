@@ -200,6 +200,25 @@ async function one(build, fail) {
       O.tabs.push(r);
       if (!r.ok) fail(name, 'the sheet tab ' + t + ' did not switch the sheet' + (r.cause ? ' (' + r.cause + ')' : ''));
     }
+    // 1b LAB-SWAP (the user 26 Dec: "swap plaque and history in the lab UI"): the History tab shows the editor's history view, Edit's
+    // plaque view shows the information panel under Edit's view bar, structure leaves it, and the test flight beside the tabs follows
+    // the plaque's own row
+    if (phTabs.includes('hist')) {
+      const rh = await press('document.querySelector("#phTabs button[data-t=hist]")', 'sheet tab hist (the history view)');
+      rh.ok = await C.ev('document.getElementById("edWrap").classList.contains("his") && __tap.vis(document.getElementById("edHistView"))');
+      O.tabs.push(rh); if (!rh.ok) fail(name, 'the History tab did not show the history view' + (rh.cause ? ' (' + rh.cause + ')' : ''));
+      const rp = await press('document.querySelector("#phTabs button[data-t=props]")', 'sheet tab props (back from history)');
+      rp.ok = await C.ev('!document.getElementById("edWrap").classList.contains("his") && document.body.classList.contains("ph-props")');
+      O.tabs.push(rp); if (!rp.ok) fail(name, 'Edit did not leave the history view' + (rp.cause ? ' (' + rp.cause + ')' : ''));
+      const rq = await press('document.getElementById("edTabPlaque")', 'view plaque');
+      rq.ok = await C.ev('document.body.classList.contains("ph-plq") && __tap.vis(document.getElementById("edInfo")) && __tap.vis(document.getElementById("edViewTabs")) && document.getElementById("edTabPlaque").classList.contains("on")');
+      O.tabs.push(rq); if (!rq.ok) fail(name, 'the plaque view did not show the information panel under the view bar' + (rq.cause ? ' (' + rq.cause + ')' : ''));
+      const fly = await C.ev('(() => { const r = document.getElementById("pqFlyRow"), b = document.getElementById("phFly"); return { row: !!r && !r.hidden, btn: !!b && __tap.vis(b) }; })()');
+      if (fly.row !== fly.btn) fail(name, 'the test flight beside the tabs does not follow the plaque\'s row (row ' + fly.row + ', button ' + fly.btn + ')');
+      const rs = await press('document.getElementById("edTabShape")', 'view structure (out of the plaque)');
+      rs.ok = await C.ev('!document.body.classList.contains("ph-plq") && document.getElementById("edTabShape").classList.contains("on")');
+      O.tabs.push(rs); if (!rs.ok) fail(name, 'structure did not leave the plaque' + (rs.cause ? ' (' + rs.cause + ')' : ''));
+    }
     // 2 the editor's views, and 3 each view's controls
     // (LAB-HIST, the user 24 Dec: the history view in the hidden Wear tab's place - its tab switches it; its lines are not tapped
     // here, a tap jumps the design back)
