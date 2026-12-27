@@ -4091,7 +4091,9 @@ PAGE.post = ctx => {
       else if (rm) st.mount = rm;
       else if (om) st.mount = om;
       else delete st.mount;
-      st.mountKind = bm ? 'boom' : m ? 'wing' : rm ? 'rod' : om ? 'frame' : 'skin';   // (NOSE-ON-THE-FRAME: what the leg stands on)
+      // (NOSE-ON-THE-FRAME: what the leg stands on - said for GATE NOSELEG, NOT ENUMERABLE: the station's own record, the
+      // contacts every gate hashes (GATE ANGLEDLEG's drawn gear record of the Cub and the 172R) and the join reads, stays master's)
+      Object.defineProperty(st, 'mountKind', { value: bm ? 'boom' : m ? 'wing' : rm ? 'rod' : om ? 'frame' : 'skin', configurable: true, writable: true, enumerable: false });
       if (st.leg === 3) {
         // G474 (item 130): the rod's rise at this station over its root,
         // whatever the mount (the tailwheel usually sits past the saddle's

@@ -278,7 +278,10 @@ const DOORS = {
     '_cabinfar_check', 'cabin_draws',
     // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain)
-    '_gaugecull_check'],
+    '_gaugecull_check',
+    // (NOSELEG, b01 26 Dec: GATE NOSELEG boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
+    // the page's own load chain - and judges the gear layer it draws, its save opened again the same way; never flown)
+    '_noseleg_check'],
   // through a loader that is itself on the chain: pilot_trace.js specOf (a .json key; pilot_matrix.js flies its cells
   // through it), _treecrash_lib.js defOf
   // WS-109 (ws109-final, L40U tie): tools/final_probe.js spawns pilot_trace.js on each cell's build file - its door is pilot_trace's
