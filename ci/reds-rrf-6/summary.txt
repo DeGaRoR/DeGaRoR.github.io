@@ -1,4 +1,4 @@
-RUNNING reds-rrf-6: 16 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 29 PENDING of 46 run_gates gates; DERIVED planes 4 PASS / 1 FAIL / 0 NO VERDICT of 5 run (5 listed); lines 6 of 13
+RUNNING reds-rrf-6: 19 PASS / 1 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 25 PENDING of 46 run_gates gates; DERIVED planes 4 PASS / 1 FAIL / 0 NO VERDICT of 5 run (5 listed); lines 7 of 13
 
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1 FROZEN (the reds release, 3774b173df); SOURCES ONLY: L01 the build (never committed), L02 the 3 h timer copy (never committed)), HEAD checked before every line. List: rrf/reds-rrf-6.txt @ aa731691d5 (claude/reds-full-jobs); GARAGETAPS (L14) boots the real garage via plane_shot.js = SKIPPED-BROWSER, not run; the rest node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): GARAGETAPS (boots the real garage (tools/plane_shot.js, SwiftShader)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -21,10 +21,10 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   PROPFIT            | PASS            | PASS
   REALREFS           | PASS            | PASS
   ELEC               | PASS            | PASS
-  SKISFLY            | PENDING         | 
-  TERRAINMATCH       | PENDING         | 
-  PREMCOOK           | PENDING         | 
-  DMGNOSE            | PENDING         | 
+  SKISFLY            | PASS            | PASS
+  TERRAINMATCH       | FAIL            | FAIL
+  PREMCOOK           | PASS            | PASS
+  DMGNOSE            | PASS            | PASS
   EDITFAST           | PENDING         | 
   EDITFASTEQ         | PENDING         | 
   SNAPSAME           | PENDING         | 
@@ -60,5 +60,22 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   list:128  | exit 0 | PASS
 
 == every FAIL row, word for word, by gate
+-- TERRAINMATCH (FAIL)
+   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+   FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
 -- DERIVED list:27
    FAIL list:27 Ultralight twin on floats
