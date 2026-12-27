@@ -1,2 +1,4 @@
 LINE 1/5 start 11:34:05: node tools/build.js   # testing only, never commit (own worktree at the same ref)
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
+LINE 2/5 start 11:34:11: echo '## before CLOUDSOFT (date -u +%T)'; ps -eo pid,comm,args | awk '2 ~ /^(node|chrome|chromium|headless_shell)/' | cut -c1-160 | sed 's/^/OTHER PROCESS: /'; ps -eo comm | grep -cxE 'node|chrome|chr
+STOPPED in line 2 of 5 (11:35:59) on A0 REDS' order (Brutus-4 v3): b4c-browser-reread dropped (the 1060 runs it); CLOUDSOFT was cut mid-run, so it has no verdict here; TREESHEETS, IMPSHARE not run
