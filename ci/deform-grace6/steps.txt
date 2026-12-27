@@ -5,3 +5,9 @@ build rc 0 14:50:45
   eqv cure 0/4 rc 0 15:51:05 67 lines
   eqv cure 3/4 rc 0 15:59:13 67 lines
   eqv cure 2/4 rc 0 16:00:16 67 lines
+  P2 gates rc 1 17:59:08
+base build rc 0 17:59:11 solver bc9f80dc3a
+  eqv base 1/4 rc 0 18:07:58 67 lines
+  eqv base 0/4 rc 0 18:09:09 67 lines
+  eqv base 3/4 rc 0 18:17:06 67 lines
+  eqv base 2/4 rc 0 18:17:27 67 lines
