@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T15:14:15Z (UTC)
+- updated: 2026-12-27T17:47:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: truexg-3 master HERE
-- last progress: 15:14Z engheads-alone-1 DONE PASS; truexg-3 master side restarted (ETA ~17:15Z)
-- queue: truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): master side 129e7b9ce3 RUNNING HERE since 15:13Z (paused 3x for priority jobs) (card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed)
-truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take, ~10 min; LOW): after truexg-3, chained
+- running job: truex-rb-1 HERE
+- last progress: 17:47Z truexg-3 DONE (WINGFLEX FAIL (1) same on both sides); truex-rb-1 running
+- queue: truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take, ~10 min; LOW): RUNNING HERE since 17:46Z
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6e8065ce50 + the RWYKIT slope fix): RWYKIT again + the 12 not run (APPROACH,PREMISES,ZONES,PREMCOOK,CITYCOOK,CONTRACTS,EDITFASTEQ,SCENERYED,ROUTES,GAMEPREM,PARKING,COMMITHYGIENE) --jobs=1, then base e1957d192a runs for ALTIPORT and ROUTE (NEW or same); behind Brutus-4 and REDS items - after truex-rb-1
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
@@ -167,6 +166,7 @@ ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6
 - reds-v3c-5b (* A0 REDS; v3 a5d7d649be; 13:34Z-13:46Z): REDS V3C 5B DONE 31 PASS / 0 FAIL / 0 NO VERDICT; out 80826c356
 - reds-v3c-6f (* A0 REDS; front of v3c-6 on v3 a5d7d649be; 13:55Z-14:47Z): REDS V3C 6F DONE 3 PASS / 1 FAIL (BUILT - expected, sources-only) - SIMWORKER-EDGES PASS, ROUTE PASS x3 shards, COMMITHYGIENE PASS; out dc99963b0
 - engheads-alone-1 (* A0 REDS; v3 a5d7d649be; 15:01Z-15:13Z): DONE ENGHEADS-PAGE PASS alone
+- truexg-3 (* A0 REDS; 9fe28289a6 part 3/3, 36 gates; card 07:10-09:22Z, master 15:13-17:45Z): DONE card 35/1, master 35/1, 0 NV; WINGFLEX FAIL (1) same row both sides (arch chinook 1 g 1.12 % > 1 %); out 8766fd2d4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
