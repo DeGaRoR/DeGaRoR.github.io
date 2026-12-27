@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:20:25Z (UTC)
+- updated: 2026-12-27T16:28:02Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: truex-rb-1 (alone)
-- last progress: 2026-12-27T16:20:25Z truex-rb-1 starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T16:28:02Z truex-rb-1 ended; standing by
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 14:58Z 27 Dec).
-HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348afb, a node sweep, ~70 min) -> reds-eg-1 (garage-eyeguard-1 a72e28e79) -> reds-na-2 (planes-noseanchor-1 + fix-up 02d9334d9). Older reruns still held: regroup-oo-b's lone reruns; Deform's pair (dsk-b-fix's reruns, A-fix2).
+RUNNING: truex-rb-1 (* A0 REDS for Planes, 28 Dec release: 3fb954642; job.sh: build, REALBAND --write --only=c172v2:height,length in this worktree only, then REALBAND, REALREFS, PLANELISTS) -> then STANDING BY for A0's next job.
+HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -218,3 +218,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 2026-12-27T00:31:42Z: * A0 REDS' 'no SKIPPED-TIMING' on reds-rc-1 and reds-na-2: rc-1 has no timing gate, so nothing is skipped there. On na-2 only DMGSCUFF (_dmg_scuff_check.js:239, an hrtime bound) stays SKIPPED-TIMING, per the user's brief; every other gate runs. reds-plk-5 PAUSED after line 5 for rc-1 (landing first).
 - 2026-12-27T07:58:05Z: stripsky-1 DROPPED (A0: out of Brutus-4), never started; DROPPED line on its branch. deform-b12b: DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING. reds-eg-1: GARAGEBUGS SKIPPED-BROWSER; TOW (:206), DRIVE-TRIP (:236), DMGSCUFF (:239) SKIPPED-TIMING per the user's brief.
 - 2026-12-27T11:43:32Z: reds-v3c-6: DMGCERT SKIPPED-TIMING (_dmg_cert_check.js:211 cacheMs < 50, timed by Date.now at :79) though A0 asked for it first; SINKVIS SKIPPED-TIMING (:98); SPLAT SKIPPED-BROWSER. Per the user's brief, node-only, no timing gates.
+- 2026-12-27T16:20:28Z: reds-eg-1 and reds-na-2 DROPPED on A0's word (never started).
