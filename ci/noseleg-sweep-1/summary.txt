@@ -1,4 +1,4 @@
-PARTIAL (14 of 27 cards) noseleg-sweep-1 (WORKER-3 box, own container, no helper) on 15819ddfcc077385a66567ff3f6a5f087eacca5d (claude/ci-input-noseleg-sweep-1)
+DONE noseleg-sweep-1 (WORKER-3 box, own container, no helper) on 15819ddfcc077385a66567ff3f6a5f087eacca5d (claude/ci-input-noseleg-sweep-1)
 SAME 41 Super Petrel LS (builds/candidates/superpetrel_V4_2.json): vertices 19700 / 19700, largest 0.00e+0 m, pitch -0.0033 / -0.0033, gy -0.6584 / -0.6584, cowl front 3.4254 body front 3.4254, nose skin -> skin at z 2.8800, axle y -0.5477 -> -0.5477 (347 s)
 DIFF 50 Cessna 172 (builds/cessna172r_2026-12-26.json): vertices 21396 / 21396, largest 8.18e-2 m, pitch -0.0962 / -0.0962, gy -0.8007 / -0.8007, cowl front 4.0517 body front 3.1274, nose skin -> skin at z 3.0900, axle y -0.9401 -> -0.9401 (261 s)
 DIFF 61 Electric trainer (builds/candidates/electric_trainer.json): vertices 17490 / 17490, largest 3.25e-1 m, pitch 0.0107 / 0.0107, gy -1.2020 / -1.2020, cowl front 3.2782 body front 2.7027, nose skin -> skin at z 2.6360, axle y -1.0304 -> -1.0304 (241 s)
@@ -13,8 +13,22 @@ DIFF 67 Test copy: trimotor starter (tools/fixtures/test_copies/build_v10_engcfg
 DIFF 70 Test copy: career Cessna, pod variant (retiring: to list:50 in ONE-CESSNA) (tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json): vertices 21333 / 21333, largest 4.90e-1 m, pitch 0.0123 / 0.0123, gy -1.2871 / -1.2871, cowl front 3.7855 body front 2.7921, nose skin -> skin at z 2.6000, axle y -1.1129 -> -1.1129 (317 s)
 SAME 88 Test copy: Super Petrel V4.1, the test set (tools/fixtures/test_copies/superpetrel_V4_1.json): vertices 19592 / 19592, largest 0.00e+0 m, pitch -0.0139 / -0.0139, gy -0.6441 / -0.6441, cowl front 3.4254 body front 3.4254, nose skin -> skin at z 2.8500, axle y -0.5631 -> -0.5631 (376 s)
 DIFF 98 Test copy: light metal Cessna with the STOL kit (tools/fixtures/test_copies/cessna172_stol_kit.json): vertices 21333 / 21333, largest 4.90e-1 m, pitch 0.0123 / 0.0123, gy -1.2871 / -1.2871, cowl front 3.7855 body front 2.7921, nose skin -> skin at z 2.6000, axle y -1.1129 -> -1.1129 (298 s)
+DIFF 99 Test copy: Cessna 172 with the STOL kit (tools/fixtures/test_copies/cessna172r_stol_kit.json): vertices 21396 / 21396, largest 8.08e-2 m, pitch -0.0821 / -0.0821, gy -0.8375 / -0.8375, cowl front 4.0567 body front 3.1274, nose skin -> skin at z 3.0900, axle y -0.9297 -> -0.9297 (316 s)
+SAME 100 Test copy: the user's Lazair (Nov 24) (tools/fixtures/test_copies/lazair_user_2026-11-24.json): vertices 24768 / 24768, largest 0.00e+0 m, pitch 0.0499 / 0.0499, gy -0.8199 / -0.8199, cowl front 3.0678 body front 3.0678, nose skin -> skin at z 2.6000, axle y -0.5509 -> -0.5509 (318 s)
+SAME 104 Lazair (builds/player/lazair_2026-12-04.json): vertices 24416 / 24416, largest 0.00e+0 m, pitch 0.0483 / 0.0483, gy -0.7943 / -0.7943, cowl front 2.8210 body front 2.8210, nose skin -> skin at z 2.6000, axle y -0.5544 -> -0.5544 (340 s)
+DIFF 109 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json): vertices 22261 / 22261, largest 8.68e-1 m, pitch -0.2613 / -0.0630, gy -0.6209 / -0.9230, cowl front 3.8716 body front 2.7921, nose skin -> skin at z 3.0000, axle y -1.2771 -> -0.8927 (339 s)
+DIFF 110 Test copy: Pipistrel Starter (tools/fixtures/test_copies/pipistrel_starter_2026-12-04.json): vertices 22245 / 22245, largest 8.13e-1 m, pitch -0.0461 / -0.0461, gy -1.1705 / -1.1705, cowl front 3.0772 body front 2.7027, nose skin -> skin at z 2.6000, axle y -1.1492 -> -1.1492 (287 s)
+SAME 111 Risen (builds/player/risen_2026-12-04.json): vertices 26848 / 26848, largest 0.00e+0 m, pitch -0.0111 / -0.0111, gy -1.2886 / -1.2886, cowl front 3.4126 body front 2.9337, nose skin -> skin at z 2.6900, axle y -1.2149 -> -1.2149 (302 s)
+DIFF 113 Cessna STOL (builds/cessna_stol_2026-12-07.json): vertices 17522 / 17522, largest 4.72e-1 m, pitch -0.3622 / -0.1313, gy -0.6304 / -1.0010, cowl front 4.0167 body front 3.1274, nose skin -> skin at z 3.2100, axle y -1.6024 -> -1.1499 (353 s)
+SAME 123 Dart 20 (builds/player/blue_plane_2026-12-20.json): vertices 23582 / 23582, largest 0.00e+0 m, pitch 0.0116 / 0.0116, gy -1.1140 / -1.1140, cowl front 3.5595 body front 3.5595, nose skin -> skin at z 2.4100, axle y -0.9563 -> -0.9563 (330 s)
+SAME 124 Dart 40 (builds/player/blue_plane_4_2026-12-20.json): vertices 23084 / 23084, largest 0.00e+0 m, pitch 0.0110 / 0.0110, gy -1.1121 / -1.1121, cowl front 3.5595 body front 3.5595, nose skin -> skin at z 2.4100, axle y -0.9563 -> -0.9563 (312 s)
+SAME 126 Baron (builds/player/baron_2026-12-20.json): vertices 37412 / 37412, largest 0.00e+0 m, pitch -0.0146 / -0.0146, gy -1.2559 / -1.2559, cowl front 3.8053 body front 3.8053, nose skin -> skin at z 3.3900, axle y -1.1272 -> -1.1272 (318 s)
+SAME 127 Test copy: C172R as it was before the refit (GATE JOINPARITY 2) (tools/fixtures/test_copies/cessna172r_pre_refit_2026-11-08.json): vertices 21999 / 21999, largest 0.00e+0 m, pitch 0.0098 / 0.0098, gy -1.2867 / -1.2867, cowl front 3.7859 body front 2.9590, nose skin -> skin at z 2.6000, axle y -1.1194 -> -1.1194 (308 s)
+SAME 128 Twin Otter v2 (builds/player/twin_otter_v2_2026-12-24.json): vertices 19800 / 19800, largest 0.00e+0 m, pitch 0.0376 / 0.0376, gy -1.5884 / -1.5884, cowl front 4.7587 body front 4.7587, nose skin -> skin at z 3.3800, axle y -1.0539 -> -1.0539 (348 s)
+DIFF 50.1 T-RUEX (the user 26 Dec, list 50 after truex-1) (builds/cessna172r_2026-12-26.json): vertices 21396 / 21396, largest 8.18e-2 m, pitch -0.0962 / -0.0962, gy -0.8007 / -0.8007, cowl front 4.0517 body front 3.1274, nose skin -> skin at z 3.0900, axle y -0.9401 -> -0.9401 (341 s)
 
-count: 3 SAME, 11 DIFF, 0 ERROR, 0 NOGEAR
+count: 11 SAME, 16 DIFF, 0 ERROR, 0 NOGEAR
+exit 0
 
 == meta:
 sha: 15819ddfcc077385a66567ff3f6a5f087eacca5d
@@ -23,3 +37,5 @@ out: claude/ci-results-noseleg-sweep-1
 02:10:43 build exit 0
 02:10:43 cards.json: 27 cards
 03:17:14 halfway: 14 of 27 cards
+04:27:47 sweep exit 0 8224 s
+DONE-SUM

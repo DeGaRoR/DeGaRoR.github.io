@@ -4,3 +4,4 @@ out: claude/ci-results-noseleg-sweep-1
 02:10:43 build exit 0
 02:10:43 cards.json: 27 cards
 03:17:14 halfway: 14 of 27 cards
+04:27:47 sweep exit 0 8224 s
