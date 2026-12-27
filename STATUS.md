@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-27T14:22:56Z
+# WORKER-1 status, 2026-12-27T14:51:50Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-eg-2 since 14:11:13Z
+- deform-grace6 since 14:50:27Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-grace6  ref=9c70e2515b46a7aad151cd5a69da14d658c3b094
+- reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -947,6 +947,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 13:52Z A0 REDS: browser-v4-1 under way (13:45Z): flight_core body-sha256 7d3e4d33f5ac8ec5 as expected; DMGGLASS PASS (G3623 + CANOPY-CRACKS: the impact mark on the glazing, read from the crack sheet); DMGDETERMINISM running. A HARNESS NOTE: the list's own line 2 (git checkout -q -f --detach <ref>) ran in the job's worktree, where my RUNNING/line-1 pushes had committed ci/browser-v4-1/ - so it removed those committed files (gates.txt, head.txt, meta.txt, L01.log, the top of lines.txt/run.log); the branch's line 2-6 pushes lack them. All put back from the line-1 push b9fc283e03 (NOTE.txt says so); no gate verdict touched (gates start at line 6). The same would hit any list with its own checkout line (e.g. v3c-9b at W4) if that runner commits results in the job tree.
 - 14:12Z A0 REDS: BROWSER V4 1 DONE: PASS 6 / FAIL 1 / NO VERDICT 0 (claude/ci-results-browser-v4-1 d520adf00; 1f54c4e35, body-sha256 7d3e4d33f5ac8ec5; one gate at a time, 13:46-14:11Z; every result file restored, NOTE.txt). PASS: DMGGLASS, SPLAT, COOKWAIT, LIVERYFRAME, GARAGEBUGS, PROGRAMS - none printed a SwiftShader / no-real-GPU / skip line; each its own GATE x: PASS. FAIL: DMGDETERMINISM: the census: 628 sin/cos/pow sites in src/core on CORE_MATH, 25 kept the builtin, 2 STRAY on the builtin: 43_pilot.js:4151 hAt sin, 43_pilot.js:4151 hAt cos; all 18 runs (cub, jodel, metal x taxi/noseover/trunk0/trunk25 on, trunk0/flight off) hash differently on Chromium 158.0.8127.88 vs node, broken counts equal but for cub/trunk0/on (104 vs 103); THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ. (Same shape as rr-4 / plk-4; the stray site moved from line 4022 to 4151.) Now reds-eg-2 resumed 14:11Z (18 of 22 planes kept; list:27, 103, 111, 128 left, then its lines 4-21).
 - 14:22Z A0 REDS: deform-grace6 taken (browser-v4-1's final summary pushed 14:11Z, d520adf00): ref 9c70e2515 claude/scratch-deform-grace6, its own worktree; Deform's ci_tools/deform-grace6/run.sh read first and run as written from the repo root (build in place, P1 FLEX/ULTRALIGHT/STANDYIELD/DMGDRIVE, eqv on the cure, PARTIAL; P2 the 30 gates; the base solver laid over and rebuilt, eqv base, compare; its only git act is checkout -- of 30_solver.js); out=claude/ci-results-deform-grace6: RUNNING, P1 pushed the moment run.sh writes PARTIAL, then DONE with run.sh's own summary. reds-eg-2 had already resumed (14:11Z, line 3: 19 of 22 planes); it pauses when line 3 ends (~3 planes) and goes on after grace6.
+- 14:51Z A0 REDS: deform-grace6 STARTED 14:50:27Z (claude/ci-results-deform-grace6 RUNNING pushed; build rc 0 14:50:45; P1 gates running). Note: run.sh's first line reads HEAD b48dfb27fc parent 9c70e2515b - that HEAD is my RUNNING result commit on top of the ref, so its parent is the ref 9c70e2515 (whose parent is ab88a44aae as run.sh means); solver 71042388c6. reds-eg-2 PAUSED after its line 3 (14:50Z): DERIVED over all 22 planes: 20 PASS, 2 FAIL - list:58 PC-6 on Wiplines (the stand DIFFER 14, noise 19) and list:27 Ultralight twin on floats (3 walks: engNacAt -> 0.15 DIFFER 112 (noise 505), engNacAt -> 0.59 DIFFER 216 (noise 401), crew runs in the ticks on 0/3, off 3/3). eg-2 resumes at line 4 after grace6.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
