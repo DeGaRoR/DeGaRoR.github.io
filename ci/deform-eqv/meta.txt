@@ -1,0 +1,7 @@
+JOB deform-eqv (* Deform, sent by * A0 REDS): ref claude/scratch-deform-eqv-2 = 50501033733697b17d0f76ab55f915b83494b97f; git rev-parse HEAD in its own worktree before the run: 50501033733697b17d0f76ab55f915b83494b97f
+cmd: bash ci_tools/deform-eqv/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-eqv/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-eqv/
+origin/master (fetched when the job started; used only if run.sh names it): e1957d192a46e09ff299bcc73bb32e49b884e126
+start 2026-12-27T03:06:03Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
