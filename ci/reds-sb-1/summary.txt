@@ -1,4 +1,4 @@
-RUNNING reds-sb-1 on WORKER-4: line 06 of 8 done; so far PASS 18 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-sb-1 on WORKER-4: line 07 of 8 done; so far PASS 22 / FAIL 3 / NO VERDICT 0 / SKIPPED 0
 ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -22,11 +22,11 @@ LIGHT                    GATE LIGHT: PASS   [line06.log]
 PANEL                    GATE PANEL: PASS   [line06.log]
 PANELGEAR                GATE PANELGEAR: PASS   [line06.log]
 PANELRULES               GATE PANELRULES: PASS   [line06.log]
-RADIALDIV                (not run yet)
-RECDIVERGE               (not run yet)
-RPM                      (not run yet)
-SIMDIVERGE               (not run yet)
-SIMWORKER                (not run yet)
+RADIALDIV                GATE RADIALDIV: FAIL (2)   [line07.log]
+RECDIVERGE               GATE RECDIVERGE: PASS   [line07.log]
+RPM                      GATE RPM: PASS   [line07.log]
+SIMDIVERGE               GATE SIMDIVERGE: PASS   [line07.log]
+SIMWORKER                GATE SIMWORKER: PASS   [line07.log]
 SKISEL                   (not run yet)
 WIPLINE                  (not run yet)
 
@@ -57,3 +57,6 @@ DMGDETERMINISM (line03.log):
      FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
 FLOATSCLASSIC-WATER (line05.log):
      FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+RADIALDIV (line07.log):
+   FAIL mosquito: FLIGHT airborne inside 300 s
+     FAIL mosquito_1: FLIGHT airborne inside 300 s

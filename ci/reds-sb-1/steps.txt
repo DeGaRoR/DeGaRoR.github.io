@@ -4,3 +4,4 @@ line 03 exit 1 start 2026-12-27T07:38:11Z end 2026-12-27T08:16:35Z; kills during
 line 04 exit 0 start 2026-12-27T08:16:37Z end 2026-12-27T08:20:48Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ELEC,ENGCONFIG,ENGINEDIALS,ENGN,FLOATSCLASSIC
 line 05 exit 1 start 2026-12-27T08:20:50Z end 2026-12-27T08:35:36Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATSCLASSIC-WATER,FLOWNBAKE,GAUGECULL,GPSFACE,HULL
 line 06 exit 0 start 2026-12-27T08:35:38Z end 2026-12-27T08:38:03Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HYDRODYN,LIGHT,PANEL,PANELGEAR,PANELRULES
+line 07 exit 1 start 2026-12-27T08:38:06Z end 2026-12-27T09:09:12Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RADIALDIV,RECDIVERGE,RPM,SIMDIVERGE,SIMWORKER
