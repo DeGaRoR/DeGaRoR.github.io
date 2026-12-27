@@ -55,12 +55,26 @@ const jolene = () => IN.islandWorld('jolene', { premises: fs.readFileSync(path.j
 // (G2125 rebase: PILOT-PROFILE's planner lifts a leg to its minimum en-route altitude over its whole length - the old
 // route's WP2 sat on the hill north-west of the field and its leg's 219 m floor lifted WP1 from 170 to 214 m; WP2 is
 // over the sea now, and the planner flies every point as drawn for all three)
-const ROUTE_PTS = [[1500, -2500, 175], [-3000, -5000, 320], [-4500, -2000, 260], [-3500, 1000, 215], [-1500, 2500, 170]];
-function gateRoute(W, end) {
+// ROUTE-172R (A0 25 Dec, via the Pilot; a FIXTURE CHANGE, not a re-pin of the law): WP1 redrawn (WP1_NEW). The route was drawn
+// (G2125) for the metal Cessna of its day, bugReports/cessnaMetal (1).json: 888 kg, a 6.9 m/s best climb, the plan limit 4.86 m/s,
+// WP1 asking 2.43. ONE-CESSNA (the user 13 Nov: "There's one official Cessna") moved VALIDATED.metal to the real 172R,
+// builds/cessna172r_2026-11-08.json, in one-cessna-4 (f9f813191, train L40J, 22 Nov): 1070 kg, a 3.64 m/s best climb, the plan
+// limit 0.7 x that = 2.55 m/s - and the 175 m WP1 asks 2.63, so fly:metal's 'the drawn profile is clean' was red from L40J on
+// every tree (master 1 Dec .. brutus-3), the planner RIGHTLY flagging it. The flown route's WP1 is redrawn so the real 172R makes
+// it inside its own limit with a margin: 6 % farther out, 3 deg round, at 168 m. WP1 lowered alone dips the leg under the terrain
+// margin (165 m: 58 m of 60) or under the leg's minimum en-route altitude (the planner lifts it: 'flies the gate route as drawn'
+// red); the point is the middle of a patch where every neighbour (+4..8 % out, 0..6 deg round, 166..174 m) is clean and flown as
+// drawn for the 172R, the Cub and the Jodel: the 172R asks 2.36 m/s of its 2.55 (0.924), 66 m over the ground at the least. The
+// 175 m drawing is kept whole as ROUTE_PTS_175, whose own row must WARN on the 172R (the drawing-time warning proved on a real
+// card). ROUTE_CLIMB_K (38c) untouched
+const WP1_NEW = [1727, -2563, 168];
+const ROUTE_PTS_175 = [[1500, -2500, 175], [-3000, -5000, 320], [-4500, -2000, 260], [-3500, 1000, 215], [-1500, 2500, 170]];
+const ROUTE_PTS = ROUTE_PTS_175.map((q, i) => i === 0 ? WP1_NEW.slice() : q.slice());
+function gateRoute(W, end, pts) {
   const H = W.aerodromes.find(a => a.id === 'HOME');
   const R = C.routeNew('gate');
   R.end = end;
-  for (const [dx, dz, h] of ROUTE_PTS) R.pts.push({ x: Math.round(H.x + dx), z: Math.round(H.z + dz), alt: h, ref: 'msl', V: null });
+  for (const [dx, dz, h] of pts || ROUTE_PTS) R.pts.push({ x: Math.round(H.x + dx), z: Math.round(H.z + dz), alt: h, ref: 'msl', V: null });
   return R;
 }
 
@@ -128,6 +142,24 @@ function model(check, doctor) {
   check(C.routeSpeedOf({ V: 1 }, perf) === perf.Vmin && C.routeSpeedOf({ V: 500 }, perf) === perf.Vmax && C.routeSpeedOf({ V: null }, perf) === perf.V, 'a point\'s speed is the aeroplane\'s (clamped), none = the cruise');
   const Lg = C.routeLegs(R1, W);
   check(Lg.length === 5 && Lg[0].A === null && Lg[1].A[0] === R1.pts[0].x && Lg.every((l, i) => l.hB === ROUTE_PTS[i][2] && l.drawn && l.name === 'WP' + (i + 1)), 'the legs carry the drawn altitudes, WP1..WP5');
+  // ROUTE-172R: (a) the flown route clean for the real 172R (VALIDATED.metal) inside its own plan limit; (b) the 175 m drawing
+  // WARNS on it, with its numbers; (c) the mutants, pure, every run: the law removed -> (b) red; WP1 back at 175 m -> (a) red
+  {
+    const dM = L.defOf('metal'), sM = C.makeSim(dM, W); sM.reset(0);
+    const pM = C.makePilot(sM, dM, W, {}).routePerf(), from = { x: H.x, z: H.z, h: H.elev };
+    const law = (R, f) => (f || C.routeProfile)(R, W, { perf: pM, from });
+    const lawless = (R, W0, o) => { const P = C.routeProfile(R, W0, o); P.ok = true; P.steep = []; P.warnings = []; P.pts.forEach(q => { q.ok = true; q.why = null; }); return P; };
+    const judgeA = P => P.ok && P.steep.length === 0 && P.pts[0].ok && P.pts[0].vs < pM.climb;
+    const judgeB = P => !P.ok && P.steep.includes(0) && !P.pts[0].ok && /climbs .* plan limit \+/.test(P.pts[0].why || '') && P.pts[0].vs > pM.climb;
+    const PA = law(gateRoute(W, 'home')), PB = law(gateRoute(W, 'home', ROUTE_PTS_175));
+    check(judgeA(PA), 'ROUTE-172R (a): the flown route (WP1 ' + WP1_NEW.join(' / ') + ' m) is clean for the real 172R inside its own plan limit',
+      'WP1 asks ' + PA.pts[0].vs.toFixed(3) + ' m/s of the limit +' + pM.climb.toFixed(3) + ' (' + (100 * (1 - PA.pts[0].vs / pM.climb)).toFixed(1) + ' % under); ' + (PA.warnings.join('; ') || 'no warning'));
+    check(judgeB(PB), 'ROUTE-172R (b): the 175 m drawing (G2125\'s, for the old 888 kg metal) WARNS on the real 172R at drawing time',
+      'WP1 asks ' + PB.pts[0].vs.toFixed(3) + ' m/s against the limit +' + pM.climb.toFixed(3) + ': ' + (PB.pts[0].why || 'NO WARNING'));
+    const mLaw = judgeB(law(gateRoute(W, 'home', ROUTE_PTS_175), lawless)), m175 = judgeA(law(gateRoute(W, 'home', ROUTE_PTS_175)));
+    check(!mLaw && !m175, 'ROUTE-172R (c): the mutants turn their rows red - the law removed: (b) ' + (mLaw ? 'PASSED' : 'red') + '; WP1 back at 175 m: (a) ' + (m175 ? 'PASSED' : 'red'));
+    log('ROUTE-172R: the 172R ' + sM.totalM.toFixed(1) + ' kg, best climb ' + pM.vsUp.toFixed(3) + ', limit ' + pM.climb.toFixed(3) + '; WP1 ' + WP1_NEW.join(' / ') + ' asks ' + PA.pts[0].vs.toFixed(3) + ', 175 m asks ' + PB.pts[0].vs.toFixed(3));
+  }
   log('model: safe ' + safe + ' m; gate route min clearance ' + P1.minClr.toFixed(0) + ' m; hill ' + P2.minClr.toFixed(0) + ' m; steep ' + P3.pts[1].why);
 }
 
@@ -241,7 +273,7 @@ function flight(key, end, check, doctor, persona, toId, midToId) {
   ap.departFrom(H, To, site, { atHold: pose });   // (G3611 'dest': the flight's own To, the drawn route the way there)
   const R = gateRoute(W, end), perf = ap.routePerf();
   const prof = C.routeProfile(R, W, { perf, from: { x: H.x, z: H.z, h: H.elev } });
-  check(prof.ok, tag + 'the drawn profile is clean for this aeroplane (no conflict, no point it cannot make)', prof.warnings.join('; ') || 'min clearance ' + prof.minClr.toFixed(0) + ' m, vs ' + prof.pts.map(p => p.vs.toFixed(1)).join(' '));
+  check(prof.ok, tag + 'the drawn profile is clean for this aeroplane (no conflict, no point it cannot make)', (prof.warnings.join('; ') || 'min clearance ' + prof.minClr.toFixed(0) + ' m, vs ' + prof.pts.map(p => p.vs.toFixed(1)).join(' ')) + ' (WP1 asks ' + prof.pts[0].vs.toFixed(2) + ' m/s of the plan limit +' + perf.climb.toFixed(2) + ')');
   const flown = doctor && doctor.flown ? doctor.flown(R) : R;
   const how = ap.flyRoute(flown);
   check(how === 'armed' && ap.drawn && ap.drawn.state === 'armed', tag + 'drawn on the ground, the route is armed', how);
