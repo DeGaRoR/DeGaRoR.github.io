@@ -1,4 +1,4 @@
-RUNNING dp-pair-1 - PASS 4 / FAIL 4 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
+DONE dp-pair-1 - PASS 4 / FAIL 4 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
 == run 1 on master: HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2
   build rc 0 14:54:17Z
   FLYPOSE    GATE FLYPOSE: PASS
