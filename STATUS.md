@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T22:12:13Z
+# WORKER-1 status, 2026-12-27T22:21:37Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- garage-hbfly-allow-1  ref=5b96da21d9da3e2c0f10788effee8f093a63825d
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -960,6 +961,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:50Z A0 REDS + Deform: deform-grace7 DONE (claude/ci-results-deform-grace7 5741e7392, run.sh exit 0 21:48:09Z; 31a86fb58; 3 h 8 min). THE EQV TABLE (cure = gear-only vs base = d33acdc92a's solver d3164fd002): rows base 264 / gear-only 264 (all 264 expected, no crashed shard, no err rows) | identical 259 | differ 5, each a standing row that lost all its yields, NO BREACH (no crash or tilt row differs): cured? list:12 dc3 [cert stand] base y 993 -> 0; list:129 beaver_c-iyuk [cert stand] 698 -> 0; list:13 stol_cub_showcase [cert stand] 203 -> 0; list:47 carbon_cub_ss [cert stand] 50 -> 0; list:54 ruckus [cert stand] 19 -> 0 (all b 0). TWIN OTTER list:128 twin_otter_v2_2026-12-24.json, base = cure, the same p/v hash in all 6 rows: raw stand y 8290 b 0; cert stand y 8290 b 0; raw tilt y 13863 b 0; cert tilt y 13863 b 0; raw crash y 12810 b 12; cert crash y 14415 b 10 - so the gear-only grace neither cures nor touches its standing yields (they start at ENGL-MNTL (fus) at 0.15 s, not the gear). P1/P2 verdicts as posted. Now perf-ws637-recut-1 (started 21:48Z), then reds-eg-2 from line 7.
 - 22:12Z A0 REDS + Deform: deform-ws681a-a STARTED 22:11:54Z (A0's first priority, NOW): claude/scratch-deform-ws681a fetched, fresh detached worktree at 52cfefe6f (HEAD test); ci_tools/deform-ws681a/run_a.sh read and run as written from the repo root (build; ARMLOAD, FLATPOST, STANDYIELD, FLEX, ULTRALIGHT + 19 DMG gates --jobs=2; PARTIAL pushed then; DMGCERT ALONE --jobs=1 with nothing beside it (one lane: the queue runs nothing else); then its own checkout -- flyDiy and DONE). out=claude/ci-results-deform-ws681a-a. To start it now, reds-eg-2's line 7 (5 min in) was CUT (PAUSED pushed d51702136; it reruns from its start); the stale worktree wt-job-boat121-1 removed (16 GB free). Then eg-2 from line 7.
 - 22:12Z A0 REDS + Perf Lead: PERF WS637 RECUT 1 DONE: PASS 2 / FAIL 0 (claude/ci-results-perf-ws637-recut-1 adb99de8a; HEAD f9a42c5593f93ee3b32ca56052aeb401334f97f5 = the ref, fresh worktree, built, never committed; 21:48-22:05Z): GATE CLOUD: PASS; GATE GARAGEFIRST: PASS; no SKIP, no FAIL row, so no rerun on a211f6c89 was needed.
+- 22:21Z A0 REDS: garage-hbfly-allow-1 queued AFTER deform-ws681a-a's DONE (never beside its DMGCERT): claude/garage-hbfly-allow-1 5b96da21d, fresh detached worktree, HEAD checked; 1 COMMITHYGIENE before the build, 2 build (never committed), 3 _cards_check.js --selftest, 4 _cards_check.js (with its Chrome section D); summary.txt = HEAD, each line's exit, the GATE lines, every row of 3 and 4 word for word. Then reds-eg-2. ws681a-a now: battery 0 of 29 jobs (DMGGEAR first, ~16 min).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
