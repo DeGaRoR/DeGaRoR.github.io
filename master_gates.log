@@ -1,0 +1,149 @@
+[run_gates] 0/9 jobs done · running FINALCLEAR 30 s, TAKEOFF 30 s, LINEUP 30 s, TREEHIT 30 s
+[run_gates] 0/9 jobs done · running FINALCLEAR 60 s, TAKEOFF 60 s, LINEUP 60 s, TREEHIT 60 s
+[run_gates] 1/9 jobs done · running TAKEOFF 90 s, LINEUP 90 s, TREEHIT 90 s
+[run_gates] 1/9 jobs done · running TAKEOFF 120 s, LINEUP 120 s, TREEHIT 120 s
+[run_gates] 1/9 jobs done · running TAKEOFF 150 s, LINEUP 150 s, TREEHIT 150 s
+[run_gates] 1/9 jobs done · running TAKEOFF 180 s, LINEUP 180 s, TREEHIT 180 s
+[run_gates] 1/9 jobs done · running TAKEOFF 210 s, LINEUP 210 s, TREEHIT 210 s
+[run_gates] 1/9 jobs done · running TAKEOFF 240 s, LINEUP 240 s, TREEHIT 240 s
+[run_gates] 1/9 jobs done · running TAKEOFF 270 s, LINEUP 270 s, TREEHIT 270 s
+[run_gates] 1/9 jobs done · running TAKEOFF 300 s, LINEUP 300 s, TREEHIT 300 s
+[run_gates] 1/9 jobs done · running TAKEOFF 330 s, LINEUP 330 s, TREEHIT 330 s
+[run_gates] 1/9 jobs done · running TAKEOFF 360 s, LINEUP 360 s, TREEHIT 360 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 19.1 s CPU, 19.3 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+=== LINEUP ===
+FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (3)
+(exit code 1)
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 55 s
+GATE FINALCLEAR: PASS
+=== TREEHIT ===
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+[run_gates] 4/9 jobs done · running RWYTREES/0 2 s
+[run_gates] 4/9 jobs done · running RWYTREES/0 32 s
+[run_gates] 4/9 jobs done · running RWYTREES/0 62 s
+[run_gates] 4/9 jobs done · running RWYTREES/0 92 s
+[run_gates] 4/9 jobs done · running RWYTREES/0 122 s
+[run_gates] 4/9 jobs done · running RWYTREES/0 152 s
+[run_gates] 4/9 jobs done · running RWYTREES/0 182 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 6 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 36 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 66 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 96 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 126 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 156 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 186 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 216 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 246 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 276 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 306 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 336 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 366 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 396 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 426 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 456 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 486 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 516 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 546 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 576 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 606 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 636 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 666 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 696 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 726 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 756 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 786 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 816 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 846 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 876 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 906 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 937 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 967 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 997 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1027 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1057 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1087 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1117 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1147 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1177 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1207 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1237 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1267 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1297 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1327 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1357 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1387 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1417 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1447 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1477 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1507 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1537 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1567 s
+[run_gates] 5/9 jobs done · running RWYTREES/1 1597 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 1 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 31 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 61 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 91 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 121 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 151 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 181 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 212 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 242 s
+[run_gates] 6/9 jobs done · running RWYTREES/2 272 s
+[run_gates] 7/9 jobs done · running RWYTREES/3 14 s
+[run_gates] 7/9 jobs done · running RWYTREES/3 44 s
+[run_gates] 7/9 jobs done · running RWYTREES/3 74 s
+[run_gates] 7/9 jobs done · running RWYTREES/3 104 s
+[run_gates] 7/9 jobs done · running RWYTREES/3 134 s
+[run_gates] 7/9 jobs done · running RWYTREES/3 164 s
+[run_gates] 8/9 jobs done · running RWYTREES/4 17 s
+[run_gates] 8/9 jobs done · running RWYTREES/4 47 s
+[run_gates] 8/9 jobs done · running RWYTREES/4 77 s
+=== RWYTREES ===
+--- shard 0/5 (206.8 s) ---
+  w23       today 81.4 | 81.2 | -3.3   map 39.8 | 35.8 | -3.3   mapx 39.8 | 35.8 | -3.3
+  w24       today 47.1 | 54.6 | -93.7   map 47.1 | 52.5 | -108.0   mapx 47.1 | 52.5 | -108.0
+GATE RWYTREES: PASS
+--- shard 1/5 (1625.9 s) ---
+  apron       visible  today   9.1 | map   1.9 | mapx   1.9
+  road        visible  today   7.2 | map   2.0 | mapx   2.0
+GATE RWYTREES: PASS
+--- shard 2/5 (287.8 s) ---
+ok   8 map: the Cessna 172 (F-HCSN) flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 663 s, highest 342 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 61.5 m, climb 69.9 m, circuit none within 64 m, final none within 64 m, landing 70.2 m)
+GATE RWYTREES: PASS
+--- shard 3/5 (177.0 s) ---
+ok   8 map: the Cub flies Jolene AFB 13/31's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 639 s, highest 314 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 49.8 m, roll 75.8 m, climb 69.1 m, circuit none within 64 m, final none within 64 m, landing 70.3 m)
+GATE RWYTREES: PASS
+--- shard 4/5 (83.6 s) ---
+ok   8 map: the Cub flies East Point Clearing's circuit (airborne >= 30 m) to a stop and touches no tree  (STOPPED at 250 s, highest 242 m over the ground, completed; nearest node to a tree cylinder (below its top): taxi 70.0 m, roll 74.3 m, climb 21.5 m, circuit none within 64 m, final none within 64 m, landing 43.0 m)
+GATE RWYTREES: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   379.1 s
+LINEUP    FAIL   388.0 s
+FINALCLEAR PASS    63.0 s
+TREEHIT   PASS   368.0 s
+RWYTREES  PASS  1625.9 s  [5 shards]
+total           2824.0 s
+wall            2769.1 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.

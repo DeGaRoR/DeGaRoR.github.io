@@ -1,0 +1,94 @@
+[run_gates] 0/1 jobs done · running W15PRESET 30 s
+[run_gates] 0/1 jobs done · running W15PRESET 60 s
+[run_gates] 0/1 jobs done · running W15PRESET 90 s
+[run_gates] 0/1 jobs done · running W15PRESET 120 s
+[run_gates] 0/1 jobs done · running W15PRESET 150 s
+[run_gates] 0/1 jobs done · running W15PRESET 180 s
+[run_gates] 0/1 jobs done · running W15PRESET 210 s
+[run_gates] 0/1 jobs done · running W15PRESET 240 s
+[run_gates] 0/1 jobs done · running W15PRESET 270 s
+[run_gates] 0/1 jobs done · running W15PRESET 300 s
+[run_gates] 0/1 jobs done · running W15PRESET 330 s
+[run_gates] 0/1 jobs done · running W15PRESET 360 s
+[run_gates] 0/1 jobs done · running W15PRESET 390 s
+[run_gates] 0/1 jobs done · running W15PRESET 420 s
+[run_gates] 0/1 jobs done · running W15PRESET 450 s
+[run_gates] 0/1 jobs done · running W15PRESET 480 s
+[run_gates] 0/1 jobs done · running W15PRESET 511 s
+[run_gates] 0/1 jobs done · running W15PRESET 541 s
+[run_gates] 0/1 jobs done · running W15PRESET 571 s
+[run_gates] 0/1 jobs done · running W15PRESET 601 s
+[run_gates] 0/1 jobs done · running W15PRESET 631 s
+[run_gates] 0/1 jobs done · running W15PRESET 661 s
+[run_gates] 0/1 jobs done · running W15PRESET 691 s
+[run_gates] 0/1 jobs done · running W15PRESET 721 s
+[run_gates] 0/1 jobs done · running W15PRESET 751 s
+[run_gates] 0/1 jobs done · running W15PRESET 781 s
+[run_gates] 0/1 jobs done · running W15PRESET 811 s
+[run_gates] 0/1 jobs done · running W15PRESET 841 s
+[run_gates] 0/1 jobs done · running W15PRESET 871 s
+[run_gates] 0/1 jobs done · running W15PRESET 901 s
+[run_gates] 0/1 jobs done · running W15PRESET 931 s
+[run_gates] 0/1 jobs done · running W15PRESET 961 s
+[run_gates] 0/1 jobs done · running W15PRESET 991 s
+[run_gates] 0/1 jobs done · running W15PRESET 1021 s
+[run_gates] 0/1 jobs done · running W15PRESET 1051 s
+[run_gates] 0/1 jobs done · running W15PRESET 1081 s
+[run_gates] 0/1 jobs done · running W15PRESET 1111 s
+[run_gates] 0/1 jobs done · running W15PRESET 1141 s
+[run_gates] 0/1 jobs done · running W15PRESET 1171 s
+[run_gates] 0/1 jobs done · running W15PRESET 1201 s
+[run_gates] 0/1 jobs done · running W15PRESET 1231 s
+[run_gates] 0/1 jobs done · running W15PRESET 1261 s
+[run_gates] 0/1 jobs done · running W15PRESET 1291 s
+[run_gates] 0/1 jobs done · running W15PRESET 1321 s
+[run_gates] 0/1 jobs done · running W15PRESET 1351 s
+[run_gates] 0/1 jobs done · running W15PRESET 1381 s
+[run_gates] 0/1 jobs done · running W15PRESET 1411 s
+[run_gates] 0/1 jobs done · running W15PRESET 1441 s
+[run_gates] 0/1 jobs done · running W15PRESET 1471 s
+[run_gates] 0/1 jobs done · running W15PRESET 1501 s
+[run_gates] 0/1 jobs done · running W15PRESET 1531 s
+[run_gates] 0/1 jobs done · running W15PRESET 1561 s
+[run_gates] 0/1 jobs done · running W15PRESET 1591 s
+[run_gates] 0/1 jobs done · running W15PRESET 1622 s
+[run_gates] 0/1 jobs done · running W15PRESET 1652 s
+[run_gates] 0/1 jobs done · running W15PRESET 1682 s
+[run_gates] 0/1 jobs done · running W15PRESET 1712 s
+[run_gates] 0/1 jobs done · running W15PRESET 1742 s
+[run_gates] 0/1 jobs done · running W15PRESET 1772 s
+=== W15PRESET ===
+W15PRESET: 27 land strips of jolene, the C172 (the cooked world vs + a drawn set past the departure end)
+  ok (a) w2: the same line-up with a drawn set past its departure end  (roll at 943,-901 vs 943,-901, way -0.39,0.92 vs -0.39,0.92)
+  ok (a) xw_rough: the same line-up with a drawn set past its departure end  (roll at 824,-593 vs 824,-593, way -0.39,0.92 vs -0.39,0.92)
+  ok (a) HOME: the same line-up with a drawn set past its departure end  (roll at -153,617 vs -153,617, way 0.95,-0.31 vs 0.95,-0.31)
+  ok (a) w3: the same line-up with a drawn set past its departure end  (roll at -680,-2381 vs -680,-2381, way -0.97,-0.23 vs -0.97,-0.23)
+  ok (a) mn_strip: the same line-up with a drawn set past its departure end  (roll at 7278,-15317 vs 7278,-15317, way -0.54,-0.84 vs -0.54,-0.84)
+  ok (a) nv_strip: the same line-up with a drawn set past its departure end  (roll at 10066,-11738 vs 10066,-11738, way 0.95,-0.31 vs 0.95,-0.31)
+  -- tw_ski: no plain roll (never rolled), not judged
+  -- w5: no plain roll (never rolled), not judged
+  ok (a) w6: the same line-up with a drawn set past its departure end  (roll at -4122,-22132 vs -4122,-22132, way -0.86,0.52 vs -0.86,0.52)
+  ok (a) w7: the same line-up with a drawn set past its departure end  (roll at -3088,-23820 vs -3088,-23820, way -0.98,0.22 vs -0.98,0.22)
+  ok (a) w4: the same line-up with a drawn set past its departure end  (roll at -1316,-17598 vs -1316,-17598, way -0.66,-0.75 vs -0.66,-0.75)
+  ok (a) w8: the same line-up with a drawn set past its departure end  (roll at 4449,-16190 vs 4449,-16190, way 0.57,0.82 vs 0.57,0.82)
+  -- w1: no plain roll (never rolled), not judged
+  -- mt_strip: no plain roll (never rolled), not judged
+  ok (a) w9: the same line-up with a drawn set past its departure end  (roll at 4737,-20270 vs 4737,-20270, way -0.98,0.22 vs -0.98,0.22)
+  ok (a) w11: the same line-up with a drawn set past its departure end  (roll at 217,-15936 vs 217,-15936, way -0.27,0.96 vs -0.27,0.96)
+  ok (a) w12: the same line-up with a drawn set past its departure end  (roll at -3892,-15739 vs -3892,-15739, way -0.41,0.91 vs -0.41,0.91)
+  ok (a) w13: the same line-up with a drawn set past its departure end  (roll at 3201,-6056 vs 3201,-6056, way 0.14,-0.99 vs 0.14,-0.99)
+  ok (a) w14: the same line-up with a drawn set past its departure end  (roll at -4804,-13486 vs -4804,-13486, way 0.99,-0.14 vs 0.99,-0.14)
+  -- w15: no plain roll (never rolled), not judged
+  -- w16: no plain roll (never rolled), not judged
+  ok (a) w17: the same line-up with a drawn set past its departure end  (roll at 10957,-5630 vs 10957,-5630, way 0.57,0.82 vs 0.57,0.82)
+  ok (a) w18: the same line-up with a drawn set past its departure end  (roll at 8064,171 vs 8064,171, way 0.67,-0.74 vs 0.67,-0.74)
+  ok (a) w20: the same line-up with a drawn set past its departure end  (roll at -8439,-19265 vs -8439,-19265, way -0.99,-0.11 vs -0.99,-0.11)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+W15PRESET FAIL  1800.2 s
+total           1800.2 s
+wall            1800.2 s  (jobs 4)
+
+BATTERY: FAIL — never deliver red.

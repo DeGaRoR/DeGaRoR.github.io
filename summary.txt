@@ -1,0 +1,37 @@
+DONE w15preset-2: claude/pilot-w15preset-1 0fb8f8a715 vs master 129e7b9ce3 (* Pilot · reds, my container, 27 Dec)
+
+MERGE: the branch merges onto master 129e7b9ce3 CLEAN (git merge-tree, no conflict; 3 files: 43_pilot.js +23/-1,
+tools/_w15preset_check.js new, run_gates.js +1). Gated on that merge (a69f35db1, local, not pushed) vs 129e7b9ce3.
+
+GATES (grep planWorld|canopyH|obstAbove in tools/_*_check.js -> FINALCLEAR, W15PRESET; plus the gates that fly the
+climb-out scoring / line-up the change touches: RWYTREES, TREEHIT, LINEUP, TAKEOFF)
+gate        | master 129e7b9ce3                 | branch (merge)                    | rows
+FINALCLEAR  | PASS                              | PASS                              | same
+TREEHIT     | PASS                              | PASS                              | same
+RWYTREES    | PASS x5 shards                    | PASS x5 shards (re-run alone)     | same
+LINEUP      | FAIL (3)                          | FAIL (3)                          | same 3 rows, word for word:
+            |   jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) / stand to roll inside 190 s (281 s) /
+            |   the skip's roll begins where the taxi's did (94.42 m, 3.53 deg)  - master's own (recut-2 cures 2 of them)
+TAKEOFF     | FAIL (1)                          | FAIL (1)                          | same row: turn-around (cub, East Point):
+            |   never off the strip - 7.5 s, -5.7 m past an end  - master's own (recut-2's b0569fd78 cures it)
+W15PRESET   | not registered on master; the     | FAIL (1)                          | see below
+            | branch's check file run on        |                                   |
+            | master's core: FAIL (2)           |                                   |
+
+W15PRESET, row by row (both run directly, no cap):
+ (a) the same line-up with a drawn set past the departure end: master 21/21 ok, branch 21/21 ok (6 strips not judged on
+     both: tw_ski, w5, w1, mt_strip, w15, w16 'no plain roll (never rolled)' in the 150 s plain run).
+     -> (a) has NO TEETH as built: the drawn set does not move even the OLD planner on any strip.
+ (b) w15 from the stand (the Gamer report): master FAIL '(never rolled)'; branch ok 'roll at 1040,-9049 vs 1040,-9049
+     (t 51 / 51 s)'. -> (b) has teeth and the fix cures it.
+ (c) the same clutter as COOKED solids moves the line-up on >= 1 strip: FAIL on BOTH (0 of 21 moved).
+     -> the gate is red on the branch by its own teeth row: the 30 m 'prop' boxes + trunk wall stand-in, 150-600 m past
+        the end, is too weak to move the planner even as cooked solids, so (a) proves nothing. The stand-in needs to be
+        stronger (nearer the end / taller) or placed where the cone reads it; not my file, so no edit.
+
+RUNTIME: under run_gates the branch's W15PRESET hit the spawn cap ('[spawn error] ETIMEDOUT after 1800000 ms', exit code
+null) with 21 of 27 strips done, so as registered it never gives a verdict here; it needs shards or a longer cap.
+(My first branch battery also lost the W15PRESET and one RWYTREES shard to an out-of-memory kill when I ran two batteries
+at once; both re-run alone, logs here.)
+
+No other run of this seen on a worker from my side. No publish, no ready ref.
