@@ -1,1 +1,14 @@
-RUNNING reds-plk-7: queued 21:44 UTC, read; starts right after reds-rrf-7 (started 21:44)
+RUNNING reds-plk-7: started 00:37:49, line 1/14 next
+so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [] of 14; not run yet: DERIVED (line 3), DMGCLUSTERS, PROPCLEAR, DMGWIND, TAILWHEEL, WALKSKIP, SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO, FREIGHT, CESSNAVREF, MONOWHEEL, BENCHTORN, COCKPITCTL, PANELRULES, ENGN, PARKED, SPAWNSEAT, HONEST, SCENEDETAIL, FOG, BACKGUARD, SHOULDER, BC7, ECON, SIMWORKER-START, STRIPSURF, DESIGN, PODEDITOR, HEADING, BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME
+
+job: reds-plk-7 (* A0 REDS, A0's assignment)
+ref: 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (claude/plant-look-1, for Brutus-4, sources only: line 1 builds, never committed) in /workspace/wtplk
+git rev-parse HEAD: 7d8ae4b9188664a39cbaecbaeda25fe208c19350
+list: plk/reds-plk-7.txt from claude/reds-full-jobs 4e7fb62aa (14 lines); README.txt (plk/) beside it
+start: 2026-12-27T00:37:49Z
+each line run with bash from /workspace/wtplk/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+
+-- one row per gate (its own GATE line; a rerun alone after)
+
+-- every FAIL row, word for word
+(none)
