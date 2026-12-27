@@ -1,0 +1,18 @@
+RUNNING reds-rc-1
+WATERRAMP (not run yet)
+BENCH (not run yet)
+BOATLAB (not run yet)
+CTXRESTORE (not run yet)
+SKIS (not run yet)
+NEWPLANE (not run yet)
+PLANEFICHE (not run yet)
+ENGCONFIG (not run yet)
+ECON (not run yet)
+DESIGN (not run yet)
+PODEDITOR (not run yet)
+PROCURE (not run yet)
+FLOATKIT (not run yet)
+CARDESC (not run yet)
+PICFRESH (not run yet)
+
+totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 15 of 15

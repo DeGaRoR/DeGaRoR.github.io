@@ -1,0 +1,5 @@
+job reds-rc-1 from * A0 REDS (27 Dec ~00:3xZ: release re-check, run next, before plk-5)
+ref abd3a0faf48c41520bb94ec28166c90b1dcdd844 (abd3a0faf (claude/a0-reds-1b: the reds release re-check after floatcg came out; SOURCES ONLY: built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-27T00:31:12Z
+NOTE: List: rc/reds-rc-1.txt at claude/reds-full-jobs a69080f038: every non-# line one command, bash from flyDiy/, in order (fetch, checkout -f, HEAD = ref, then its build line; no checkout after the build); 13 gates + DERIVED planes list:1, 9, 12, 53, 50, 26, 17, 22, 56, 58, 104, 107, 113, 125, 129. Nothing skipped: no gate here opens a browser or has a wall-clock verdict row. An OOM / no-GATE-line gate gets one lone rerun with --jobs=1, both runs reported.
