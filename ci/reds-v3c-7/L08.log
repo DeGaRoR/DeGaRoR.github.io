@@ -1,0 +1,257 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGTORQUE,CREWSEATS,GEOPARITY,HEATNET,CTXRESTORE,SUBSTEP
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGTORQUE,CREWSEATS,GEOPARITY,HEATNET,CTXRESTORE,SUBSTEP
+# HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da checked; UTC start 2026-12-27T13:24:14Z
+[run_gates] 0/6 jobs done · running CREWSEATS 30 s, CTXRESTORE 30 s
+[run_gates] 2/6 jobs done · running CREWSEATS 60 s, ENGTORQUE 11 s
+[run_gates] 3/6 jobs done · running ENGTORQUE 41 s, GEOPARITY 21 s
+[run_gates] 5/6 jobs done · running SUBSTEP 5 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== CTXRESTORE ===
+PASS the page is on the phone profile (the studio room)
+PASS the garage scene stands in the studio with its baked reflections (scene.environment; bakes 1)
+PASS the renderer's canvas is reachable
+PASS the restore re-baked the studio (STUDIO.restores 0 -> 1)
+PASS the scene's environment is a NEW texture after the restore (the old render target's pixels went with the context)
+PASS the wing span slider exists
+PASS the negative control: right after a move the autosave does NOT hold it yet (wgSpan 10.7, moved to 16.55) - the 400 ms wait is real
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           cessna fin position: retired 8 Dec (the dorsal strip, WS-238)
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  ok     cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.031/+0.008 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (21 of 288 points) / prop: through the wing (21 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== CREWSEATS ===
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+  -- N (null): live ["1","2"], ghost [], flown 832521 vertices
+  -- P ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[3]}): live ["1","2j","3j"], ghost ["edSeat4","edCrew2"], flown 813081 vertices
+  -- Q ({"pax":[{"i":1,"key":null},{"i":2,"key":null}],"empty":[],"out":[]}): live ["1","2j","3j"], ghost ["edCrew2"], flown 832521 vertices
+  -- E ({"pax":[],"empty":[1],"out":[]}): live ["1"], ghost ["edCrew2"], flown 832521 vertices
+  ok   1 the sandbox: no door, no ghost, no job's occupant, no crewJob row in the payload
+  ok   2a the spec is the build's: every job joins to the very bytes of the sandbox (cert key, masses, the tanks' fit)  (P, Q, E = N)
+  ok   2b the seats' list the join bills (seatsAt: filled, kg) is the build's under every job
+  ok   3a P: seats 1 and 2 hold the job's passengers (live, the passenger role, dressed, on the stand)  ([{"idx":1,"role":"pilot","key":"ch20","job":false,"dressed":true,"inScene":true},{"idx":2,"role":"pax","key":"ch02","job":true,"dressed":true,"inScene":true},{"idx":3,"role":"pax","key":"remy","job":true,"dressed":true,"inScene":true}])
+  ok   3b the build's co-pilot: on the layer in the sandbox; in the ghost (not drawn, not flown) when a job replaces or leaves it  (ghost P ["edSeat4","edCrew2"], E ["edCrew2"])
+  ok   3c the job's two figures are tagged for the tank fit (crewJob), the sandbox's none  (2 / 0 (26 meshes))
+  ok   4 P: seat 3's chair is off the layer and whole in the ghost (the sandbox's on the layer, the same vertices)  ({"P":{"onLayer":0,"inGhost":3375},"N":{"onLayer":3375,"inGhost":0}})
+  ok   5a the flown payload carries the job's passengers (people, job: true) and the door's job (crewJob)  ({"P":[2,3],"Q":[2,3]})
+  ok   5b passengers are never baked: the flown mesh of Q has the sandbox's vertex count exactly (and E, its co-pilot live)  ({"N":832521,"Q":832521,"E":832521})
+  ok   5c the chair taken out is out of the flown mesh (P's vertex count below the sandbox's)  ({"N":832521,"P":813081})
+  ok   6 the stop's door (CAGE_JOIN.livePeople, the job's alone) hands P's two passengers and nothing in the sandbox  ({"P":[{"idx":2,"job":true,"key":"ch02","figM":16},{"idx":3,"job":true,"key":"remy","figM":16}],"N":[]})
+  ok   8a the racer still on the wire: the crew stamps its pilot undressed (edCrew1:-) and a snapshot then flies no pilot (the fault's state)  ({"bodies":"edCrew1:-,edCrew2:ch22","people":["cop:ch22"]})
+  ok   8b the body landed: the stamp changes (so the roll-out's snapshot key changes and it snapshots again) and the snapshot flies the pilot  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   8c the same build again: the same stamp (TANK-LOOP's skip still holds for a crew that did not change)  ({"bodies":"edCrew1:ch20,edCrew2:ch22","people":["pilot:ch20","cop:ch22"]})
+  ok   7a the roll-out sets the door NOW, before its trip (the snapshot takes the job's crew)
+  ok   7b the snapshot's key carries the job (and syncApply records it so: no snapshot every roll-out)
+  ok   7c fsPeople copies no pilot record (the crew layer's own, after a stop)
+  ok   7d the shed's tick sets the door; the chairs are no longer hidden after the fact
+  ok   7e parked.js: a held parked aeroplane is built with the crew doors down (the build as saved), the player's back after
+  ok   7f the tank fit walks the build's crew (the job's figures skipped, the ghost read) in its points and its key
+  ok   7g the crew layer: the door, the chair built off the layer, the job's passenger forced live
+  ok   7h PILOT-SNAP: the snapshot's key carries the crew's bodies (CAGE_CREW.bodies, each figure and the body it wears)
+  ok   7i PILOT-SNAP 2: the snapshot step asks CAGE_CREW_PENDING and an undressed seat (the stamp's ":-") first, waits on crewSeatWait (cap 3000 ms, "seating the pilot..."), then snapshots
+  ok   9a a body that lands in 0.4 s: the copy waits for it (the line spoken while it waits), not to the cap  ({"r":{"waited":403,"timedOut":false},"ph":8,"ms":403})
+  ok   9b a body that never lands: the copy goes at the 3 s cap, no hang  ({"r":{"waited":3013,"timedOut":true},"ph":60,"ms":3013})
+  ok   9c nothing pending: no wait, no line (the step runs as before, in the same task)  ({"r":null,"ph":0,"ms":0})
+  ok   8d a non-default build restored (the C172), no edit, roll out: app.js's snapKey moves when the pilot's body lands (the copy snapshots again, with its pilot) and holds after  ({"wire":"build#1|bodies edCrew1:-,edCrew2:ch22","landed":"build#1|bodies edCrew1:ch20,edCrew2:ch22","again":"build#1|bodies edCrew1:ch20,edCrew2:ch22"})
+  (69 s)
+GATE CREWSEATS: PASS
+=== HEATNET ===
+SERIES (5.2-1: the closed-form orifice answer)
+  ok     inlet, fins, outlet: 0.331662 kg/s against the closed form 0.331662 (in 0.331662, out -0.331662)
+  ok     two inlets in parallel (one a mirrored pair) = one of 0.03 m2 at 566.7 Pa: 0.312742 against 0.312742 kg/s, nothing lost
+OPS (the work of one evaluation)
+  ok     forty seeded networks of 1 to 7 openings: 3 n + 1 passes each, whatever the pressures and the fins (0 otherwise)
+MIRROR (5.2-3: the flight from the other end, nothing else changed)
+  ok     the flight from the propeller's end (a tractor): the face takes the air in, the lowered bottom and the gills let it out (face 0.435, exit -0.326, gills -0.109 kg/s)
+  ok     the flight from the firewall's end (a pusher's turned cowl): the lowered bottom takes the air in, the face lets it out (face -0.311, exit 0.374, gills -0.062 kg/s)
+  ok     the pusher's face sits in the disc's suction: -277 Pa under the free stream's static
+OFF (GEN_RULES.heatNet false)
+  ok     the Cub: no network in the answer, kind measured, the outlet sized for it true
+DETERMINISM (5.2-9), the cards' work
+  ok     12 cases of 4 cards on the network, at most 10 passes over the openings each
+  ok     the C172 twice: the same answer, bit for bit (2952 characters)
+MONOTONE (5.2-4, the Cub)
+  ok     a way out at the firewall end twice as big (ring) passes more air: 0.396 -> 0.399 kg/s
+  ok     gills on top pass more again (0.4 kg/s) and cost drag (cdA 0.022 -> 0.022 m2)
+  ok     a face and no way out: 0 kg/s through the fins, the margin 0, the limit outlet
+  ok     a nacelle cowl (ring and band measured 0) drains by its lowered bottom: exit 0.02 m2 passes 0.32 kg/s, no exit passes 0
+  ok     NEG (a): the exit key under a ring moves nothing (0.396 kg/s) - why the row reads the ring
+  ok     NEG (b): the ring zeroed drops the flow (0.396 -> 0 kg/s) - the row sees the outlet that is read
+  ok     NEG (c): closing the exit alone leaves 0.393 kg/s through the ring - why "no way out" closes the ring and the band
+RING AND BAND (H1b, WS-520 1/1b: the cowl outside its firewall, the gap's band)
+  ok     a cowl inside a firewall twice its size: no ring, no band (aft section 0.47485 m2)
+  ok     a firewall shrunk to a point: the whole aft section is ring, 0.47466 of 0.47485 m2
+  ok     the smaller the firewall, the bigger the ring: 0.00516 < 0.08956 < 0.17042 m2
+  ok     a firewall wider but flatter: only the real gaps above and below count, 0.08159 m2, never negative
+  ok     a 2 cm gap: the band is the aft perimeter x the gap, 0.0521 m2 (2.60503 m x 0.02), the ring untouched
+  ok     capped: the ring and the band never pass the cowl's own aft section (0.475 <= 0.47485)
+  ok     the lowered bottom opens the ring at the keel by 0.018 m2 (today's strip 0.01275)
+  ok     a nacelle closed by its tail cone has no aft edge: no ring, no band
+  ok     with a ring measured the exit strip is inside it, never counted twice (face, ring, band)
+  ok     a unit's own ring is its own size (0.011), the rest scaled by its area factor (face 0.025)
+  ok     a cut-out pair adds to the face, the scoop, the ring and the band (cutout x2, face, scoop, ring, band)
+  ok     a listed scoop replaces the scoop keys, never both
+  ok     a unit's own list is its own size, the fixed keys scaled by its area factor
+  ok     a tractor leaves by its ring and its band (-0.355, -0.089 kg/s)
+  ok     a pusher's turned cowl takes its air in by the ring (0.310 kg/s)
+THE FINS' DROP PER ENGINE (H1c, 5.2-5/6: genHeatDpNeed, at the hot climb's need)
+  ok     the IO-360 (180 hp, 4 cylinders) asks 4.70 in H2O at rated power, within 10 % of Lycoming's 4.7 in at 1.8 lb/s (IO-360-N1A IOM Fig. C-4, 100 F, 500 F CHT)
+  ok     the R-1830 (1200 hp, 14 cylinders) asks 4.50 in H2O, within 10 % of the 4.5 in NACA ARR 3H16 measured on an R-1830-43 near its rating (the growth flattened above the IO-360's cylinder)
+  ok     the A-65 (12 kW a cylinder) asks 1.54 in H2O, the O-320 3.86; more heat per cylinder, more drop up to the anchor (383 < 961 < 1170 Pa)
+  ok     NEG: without the knee the R-1830 would ask 9.6 in - the NACA row catches it (restored)
+  ok     the Rotax 912 (liquid) is its radiator's figure, 500 Pa, flagged
+  ok     an engine row's own maker figure wins over the law
+  ok     the Cub's network runs on its A-65's own drop, carried to the hot climb's air: 383 Pa rated x 0.916^2 = 321 Pa (law)
+  ok     the IO-360's air need at the hot climb, at rated power: 0.820 kg/s, within 10 % of Lycoming's 1.8 lb/s = 0.8165 kg/s (IOM Fig. C-4, 100 F, 180 bhp, 500 F CHT)
+  ok     NEG: without the anchor (needAir 1) the need would be 1.639 kg/s - the chart row catches it (restored)
+SIDES (H1d: where an opening sits decides which side of the fins it feeds)
+  ok     a tractor + a 0.25 m2 outlet at its firewall end: the flow 0.465 -> 0.526 kg/s, every other opening on the side it was (table 4's C172 search: the pressure mean turned them round)
+  ok     Garage's cut-out pair (ws522-1's headless figures) drains the fins and adds flow: 0.465 -> 0.484
+  ok     a pusher's turned cowl: the ring and the band feed the fins, the face round the spinner drains them (0.374 kg/s)
+  ok     GILLS: a gill plate drains the fins on a tractor AND on a pusher (always the outlet side)
+  ok     GILLS: a gill plate's pressure is the same whichever way it faces, on either mounting (-200 Pa)
+  ok     GILLS: the plate's whole area (0.06 m2) is what the network reads, not the slots (0.006): the flow 0.465 -> 0.523
+  ok     forty seeded networks: an outlet added at or below the drain's pressure never lowers the flow (0 did)
+ADVISORY (heatAdvice on, heatNet off: shown, never deciding)
+  ok     Cub: no certificate moves - cooling rows (cool.climb pass 2.09, cool.taxi pass 4.14), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Cub: the advice is the network's own verdict, on the climb row - 1.46 pass (engine)
+  ok     Cub: the cockpit's needle solves no advice (bench only)
+  ok     Cub: NEG: an advice 0.01 off is told apart by value
+  ok     Cub: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     C172: no certificate moves - cooling rows (cool.climb pass 1.95, cool.taxi pass 3.14), plaque, margins, drag 0.018 and the needle are the advisory-off answer
+  ok     C172: the advice is the network's own verdict, on the climb row - 0.87 fail (outlet): the way out is too small (about 0.059 m2 needed): add gills - their whole plate extracts, whichever way they face - or lower the cowl's bottom at the firewall end
+  ok     C172: the cockpit's needle solves no advice (bench only)
+  ok     C172: NEG: an advice 0.01 off is told apart by value
+  ok     C172: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Jodel: no certificate moves - cooling rows (cool.climb pass 2.86, cool.taxi pass 5.01), plaque, margins, drag 0.01 and the needle are the advisory-off answer
+  ok     Jodel: the advice is the network's own verdict, on the climb row - 1.61 pass (engine)
+  ok     Jodel: the cockpit's needle solves no advice (bench only)
+  ok     Jodel: NEG: an advice 0.01 off is told apart by value
+  ok     Jodel: NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+  ok     Super Petrel (pusher): no certificate moves - cooling rows (cool.climb pass 1.51, cool.taxi pass 1.73), plaque, margins, drag 0.011 and the needle are the advisory-off answer
+  ok     Super Petrel (pusher): the advice is the network's own verdict, on the climb row - 0 fail (outlet): no way out for the air: add gills - their whole plate extracts, whichever way they face - or open the face round the spinner (a pusher's way out)
+  ok     Super Petrel (pusher): the cockpit's needle solves no advice (bench only)
+  ok     Super Petrel (pusher): NEG: an advice 0.01 off is told apart by value
+  ok     Super Petrel (pusher): NEG: a cooling row whose level moved is caught by the no-certificate-moves comparison
+REPORT (off -> on; the constants are H1c's, nothing ratcheted)
+  Cub: hot-climb margin 2.085 (inlet) -> 1.455 (engine), taxi 4.144 -> 3.93, cdA 0.011 -> 0.019 m2; face in, scoop in, ring out
+  C172: hot-climb margin 1.952 (inlet) -> 0.866 (outlet), taxi 3.141 -> 2.141, cdA 0.018 -> 0.008 m2; face in, scoop in, ring out
+  Jodel: hot-climb margin 2.862 (engine) -> 1.609 (engine), taxi 5.007 -> 4.192, cdA 0.01 -> 0.019 m2; face in, scoop in, ring out
+  Super Petrel (pusher): hot-climb margin 1.51 (inlet) -> 0 (outlet), taxi 1.731 -> 0, cdA 0.011 -> 0.011 m2; nacInlet -
+GATE HEATNET: PASS
+=== ENGTORQUE ===
+PASS INERT: propFx off publishes nothing and the hands-off roll runs straight - published 0.000 swing -0.000 deg
+PASS SHAFT: the static rpm within 3 % of the J-3 tied down (2150) - 2116 rpm
+PASS SHAFT: the static torque is P/omega_rated at the prop shaft - 201.3 vs 201.3 N.m
+PASS SHAFT: H = I . Omega, I from the blades (0.2-2 kg.m2) - I 0.683 H 151.4 vs 151.4
+PASS SIGN torque: the Lycoming hand - (bank on the gear, + = right wing down) - -0.4390
+PASS SIGN torque: the other hand mirrors it (25 %) - 0.4390 vs 0.4390
+PASS SIGN swirl: the Lycoming hand + (hands-off swing, + = left) - 323.2410
+PASS SIGN swirl: the other hand mirrors it (25 %) - -323.2410 vs -323.2410
+PASS SIGN gyro: the Lycoming hand + (yaw after a nose-down pitch rate, + = left) - 0.0237
+PASS SIGN gyro: the other hand mirrors it (25 %) - -0.0237 vs -0.0237
+PASS SIGN pfactor: the Lycoming hand + (yaw at alpha 5.9 deg, + = left) - 0.0743
+PASS SIGN pfactor: the other hand mirrors it (25 %) - -0.0743 vs -0.0743
+PASS SIGN pfactor: flown at a positive angle of attack (> 3 deg) - 5.9
+PASS COUPLES: every pass, the forces on a node set sum to nothing and make exactly the moment (1e-9 per N.m) - net 8.82e-13 /m, miss 8.37e-16
+PASS TWIN: same-hand torques add (> 300 N.m), counter-rotating cancel (< 1 N.m) - 369.5 / 0.000 N.m
+PASS TWIN: same-hand leans left on the gear, counter-rotating under a fifth of it - -0.826 / 0.000 deg
+PASS TWIN: the counter-rotating swing under a fifth of the same-hand swing - same -24.25 counter -0.00 deg
+17/17 checks
+GATE ENGTORQUE: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    29.8 s
+CTXRESTORE PASS    47.6 s
+GEOPARITY PASS    45.7 s
+CREWSEATS PASS    69.2 s
+HEATNET   PASS     1.7 s
+ENGTORQUE PASS    69.7 s
+total            263.7 s
+wall             144.7 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T13:26:39Z; OOM kills during: 0

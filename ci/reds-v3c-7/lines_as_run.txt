@@ -5,3 +5,4 @@ L04 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGOCCUPAN
 L05 for n in 1; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
 L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY,DESTTO,DMGSCAR,DMGWALL,PROPCLEAR
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAGES,INTROSTATE,CERTPACE,PHONEFX,WXMENU,DMGINTEGRITY
+L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGTORQUE,CREWSEATS,GEOPARITY,HEATNET,CTXRESTORE,SUBSTEP
