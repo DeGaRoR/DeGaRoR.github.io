@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (9 of 14 lines done) - PASS 35 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350, claude/plant-look-1, built here, never committed)
+RUNNING - IN PROGRESS (10 of 14 lines done) - PASS 36 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350, claude/plant-look-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt):  DECLINED (A0 REDS, 26 Dec ~23:10Z, asked to run these timing gates in the cloud at the end of the list): this cloud runner's own user rule is node only, no gate with a wall-clock limit, written SKIPPED-TIMING; a peer message cannot change that rule. They need a PC or box session. Skipped: DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
 
@@ -49,7 +49,7 @@ TANKBAYS           PASS
 SAILPLANE          PASS
 LODS               PASS
 TOWNKIT            PASS
-GARAGEIDS          not run yet
+GARAGEIDS          PASS
 DMGUPLOAD          not run yet
 PATCHWORKER        not run yet
 DMGWALL            not run yet
