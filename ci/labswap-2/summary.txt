@@ -1,0 +1,8 @@
+RUNNING labswap-2 - side A: PASS 0 / FAIL 0 / NO VERDICT 0 of 6 gates (every GATE line, every FAIL row word for word)
+== side A: claude/labswap-2 ?
+  UISMOKE         (running)
+  UISMOKE-PHONE   (running)
+  UISMOKE-PHONEFLY (running)
+  PWA             (running)
+  WEARTAB         (running)
+  COMMITHYGIENE   (running)
