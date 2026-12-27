@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 19:52Z
+# WORKER-2 status, 2026-12-27 19:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1206,6 +1206,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 17:40 w15to-2 pass 1 done, lines A0-A2 pushed. A1: SLOPETO FAIL (6)+(7) (T-RUEX and tail at nv_strip/w18/w16: no lift-off); W15PRESET FAIL (1) ((c) 0 of 21 moved). A2: SLOPETO selftest FAIL (the cure off still passes); W15PRESET selftest exit 1. Pass 2 (A3...) STARTED
 - 18:52 w15to-2 A3 pushed: PILOTCANFLY, TAKEOFF, TOUR (4), PLAN, PROFILE PASS; ALTIPORT FAIL (2)x2 of 4 shards, UNIFY FAIL on 1 of 4 shards, LINEUP FAIL (1). Pass 3 (A3b, A4, B1) STARTED
 - 19:52 w15to-2 A3b pushed: ONEWAYLAND, RADIALDIV, APSMOOTH, DESTTO (3), ROUTE (3) PASS; TAILWHEEL FAIL (1), MISSIONFEAS FAIL (2). Pass 4 (traces A4, B1) STARTED
+- 19:54 DONE w15to-2 (3128a9778): mostly red. SLOPETO FAIL (6)+(7) and its selftest FAIL; W15PRESET FAIL (1) and its selftest exit 1; ALTIPORT FAIL (2)x2, UNIFY FAIL on 1 shard, LINEUP FAIL (1), TAILWHEEL FAIL (1), MISSIONFEAS FAIL (2); the rest PASS. Both traces are byte-identical: rejected takeoff at t 5 s (37 m left). Queue EMPTY; held jobs dropped
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
