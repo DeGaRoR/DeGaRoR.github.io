@@ -1,0 +1,1 @@
+step 1 (COMMITHYGIENE, before the build): exit 0; GATE COMMITHYGIENE: PASS
