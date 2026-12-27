@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:23:08Z (UTC)
+- updated: 2026-12-27T14:33:35Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T14:23:08Z bootreads-1 DONE (probe totals equal on P8, P9, P11: cub terrainH 109, cessna 129); standing by
+- running: ringprobe-1 (alone)
+- last progress: 2026-12-27T14:33:35Z ringprobe-1 starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 14:17Z 27 Dec).
