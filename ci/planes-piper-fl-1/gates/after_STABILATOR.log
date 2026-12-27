@@ -1,0 +1,17 @@
+=== STABILATOR ===
+ok   A        the Cub with tail.ctl absent / null / 'elevator' / junk: the same def to the byte; elevTau 0.5077, no elevTauDn (none)
+ok   B        up 50 -> 30, down 0 -> 4 (the default); none stated -> 14 / 4; off: every key gone
+ok   C        a stabilator at 20.94 deg each way flies elevTau 0.500000 (the 40 % elevator: 0.5); pitch moment per stick -5496.2 against -5515.6 N m (0.35 %)
+ok   D        a 16 / 4 stabilator: nose-up -4210.0 and nose-down -1060.4 N m per unit of stick, 3.970 x (4 wanted)
+ok   E        the tail section 16.092 -> 19.553 kg: +3.461 (the pivot tube, bearings and balance: 3.430 on 2.48 m2)
+ok   F        stAllMove 1: tail.ctl stabilator, 16 up / 3 down; off: {"ctl":null,"stabUp":null,"stabDn":null}
+ok   G        all-moving: elevR quarter 16.0 deg at 27 % of the chord, elevL quarter 16.0 deg at 27 % of the chord; fixed stab skins 0, elevator hinge hardware 0, layer errors 0
+ok   G        stab + elevator (as before): elevR declared 28.0 deg, elevL declared 28.0 deg; fixed stab skins 8
+GATE STABILATOR: PASS
+
+──────── summary ────────
+STABILATOR PASS     8.8 s
+total              8.8 s
+
+BATTERY: PASS
+## exit 0

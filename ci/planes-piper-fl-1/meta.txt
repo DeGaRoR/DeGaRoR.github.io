@@ -1,0 +1,10 @@
+job planes-piper-fl-1 (from * Planes; WORKER-8, node only, own container, no helper). Runs in reds-tw-3's place (A0 REDS: tw-3 STOPPED, count closed).
+start 2026-12-27T16:36Z; nproc 4; node v22.24.0
+AFTER  = b99ce858f7beed3c0331c72a45e68acbb882b481 (claude/planes-piper-1) -> /workspace/wt-pip-after, HEAD checked, cd flyDiy && node tools/build.js (exit 0)
+BEFORE = 4d9dceeeb906bd21095ee9be6b35cc4225ed1cac (v2) -> /workspace/wt-pip-before, HEAD checked, built the same (exit 0)
+GATES, per tree, one at a time, short ones first (lanes after/before side by side, 1 job each):
+  node tools/run_gates.js --no-build --jobs=1 --verbose --only=<ID>   (no GATE line -> one retry alone through tools/run_gates_long.js, a copy of run_gates.js with only the per-gate timeout raised to 3 h)
+  early read: node --max-old-space-size=6144 tools/_derived_check.js --planes list:109
+  last, one tree at a time: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
+FLIGHTS: node /workspace/w8state/pip/fly.js <1-5|parked> <out.json> from flyDiy/ (in ci/planes-piper-fl-1/fly.js): circuit_harness runCircuit HOME settleS 10 maxS 420, perturb {z: 0.25k, v: 0.001k}; collectors only
+BAND: node tools/real_check.js --build=builds/player/pa28_cherokee_2026-12-04.json --ref=c172r --quick --json=<f> (no pa28, no c172v2 ref on either tree)

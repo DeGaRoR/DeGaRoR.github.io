@@ -1,0 +1,65 @@
+RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:53Z
+Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js (never committed). Card: builds/player/pa28_cherokee_2026-12-04.json (list:109).
+
+== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 8 of 33 read on both trees
+   gate             after        before       note / first failing line (after; before if only before)
+   PLANELISTS       PASS         PASS         
+   PLANEFICHE       PASS         PASS         
+   ENGINEDIALS      PASS         PASS         
+   PICADDR          PASS         PASS         
+   PERFBENCH        PASS         PASS         
+   PICFRESH         PASS         PASS         
+   STABILATOR       PASS         PASS         
+   PROPCLEAR        PASS         PASS         
+   JOINPARITY       running      running      
+   LIVERYSTROKE     not run yet  not run yet  
+   LIVERYSTICKERS   not run yet  not run yet  
+   TIPROW           not run yet  not run yet  
+   SPECFIX          not run yet  not run yet  
+   STICKERFIT       not run yet  not run yet  
+   TAILSKIN         not run yet  not run yet  
+   LIVERYFRAME      not run yet  not run yet  
+   MEDIA            not run yet  not run yet  
+   DEFAULT          not run yet  not run yet  
+   CONTRACTS        not run yet  not run yet  
+   ENGHEADS         not run yet  not run yet  
+   JOIN             not run yet  not run yet  
+   CANDIDATES       not run yet  not run yet  
+   COOL             not run yet  not run yet  
+   PARKED           not run yet  not run yet  
+   MOUNTMATCH       not run yet  not run yet  
+   COCKPITCTL       not run yet  not run yet  
+   BRAKEDRAW        not run yet  not run yet  
+   MISSIONFEAS      not run yet  not run yet  
+   ROUNDTRIP        not run yet  not run yet  
+   STANDYIELD       not run yet  not run yet  
+   ENGUNITS         not run yet  not run yet  
+   NOSELEG          not run yet  not run yet  
+   DERIVED          not run yet  not run yet   (the full gate, 18 shards, run_gates --jobs=2; red if any shard is red)
+   DERIVED list:109 not run yet  not run yet   (the card alone, an early read: _derived_check.js --planes list:109; not counted in the totals)
+   totals: after PASS 8 / running 1 / not run yet 24 | before PASS 8 / running 1 / not run yet 24
+   DERIVED: the full gate runs last, --jobs=2 (Planes' cap), one tree at a time, through tools/run_gates_long.js (a copy of run_gates.js with only its per-gate timeout raised to 3 h; no gate touched). Its shards' own GATE lines are read; the card-alone row comes first as an early read.
+
+== 2) FLIGHTS: tools/circuit_harness.js runCircuit, HOME, settleS 10, the game's own pilot (43); 5 circuits per tree. runCircuit takes perturb {z, v}, no seed: seed k = the harness's own asymmetric start scaled by k, perturb { z: 0.25*k m, v: 0.001*k } (k 1-5).
+   Readings per step (collectors only): tail (stabilator) load = the largest |strain| of the horizontal tail's beams (nodes HTL/HTR/HF/HR/HB); nose-leg load = the largest |strain| of the gear beams on the nose wheel node TW; nose-strut STROKE = the largest shortening (L0 - L) of the leg beams TW-MNTBL/MNTBR, cm (this card has no telescopic oleo record: sim.twOleo() is null on both trees; its oleo is the leg beam's spring); disc clearance = damage().drive[k].gapMin read each step (reset each step), the least in LANDING (FLARE to touchdown) and ROLL-OUT (ROLLOUT, then STOPPED), cm; the take-off roll's least printed beside it.
+   AFTER:   seed | completed crashed | sink m/s | tail max strain % | nose-leg max strain % | nose stroke cm | disc min landing cm | disc min roll-out cm | (take-off roll cm)
+             1 | true      no      |     0.40 |             0.559 |                 0.570 |           0.53 |                50.0 |                 23.8 | 17.7
+             2 | true      no      |     0.40 |             0.559 |                 0.563 |           0.53 |                49.5 |                 23.8 | 17.7
+             3 | true      no      |     0.40 |             0.559 |                 0.566 |           0.53 |                49.7 |                 23.8 | 17.7
+             4 | true      no      |     0.40 |             0.559 |                 0.567 |           0.53 |                49.8 |                 23.8 | 17.7
+          (pending)
+   BEFORE:   seed | completed crashed | sink m/s | tail max strain % | nose-leg max strain % | nose stroke cm | disc min landing cm | disc min roll-out cm | (take-off roll cm)
+          (pending)
+          (pending)
+          (pending)
+          (pending)
+          (pending)
+   WORST OF THE 5 (max load/sink/stroke, min clearance):
+   tree     done | completed | crashed | sink m/s | tail % | nose-leg % | stroke cm | disc landing cm | disc roll-out cm | parked disc cm | parked deck deg
+   after       4 |         4 |       0 |     0.40 |  0.559 |      0.570 |      0.53 |            49.5 |             23.8 |           25.8 |            2.76
+   before      0 | (pending) | (pending)
+   Parked: PROPCLEAR's own reading (settled on the flat analytic world, braked 4 s, then the disc's least clearance for 0.5 s); deck angle = the body's pitch (deg, nose up +).
+
+== 3) BAND: node tools/real_check.js --build=builds/player/pa28_cherokee_2026-12-04.json --ref=c172r --quick (W8: neither tree has a pa28 or a c172v2 ref - the refs offered are ...|c172r|c172f|...; c172r is the 172 row nearest the named c172v2; the figures below are the card's own airframe numbers, the ref only sets the comparison column, not printed here)
+   (pending)
+
