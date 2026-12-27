@@ -1,5 +1,6 @@
-RUNNING - noseanchor-3b-cut at [CLOUD] WORKER-9, PARTIAL at 05:54:57Z (steps / card lines: 2 0). The steps so far:
+RUNNING - noseanchor-3b-cut at [CLOUD] WORKER-9, PARTIAL at 05:59:59Z (steps / card lines: 2 1). The steps so far:
 05:54:41 tree gate a9410bcc04208021e5d9afa1729c089bd654f63a build exit 0
 05:54:57 tree na 02d9334d9f0eea902cc5353b957df58dbebbdca2 build exit 0
 
 == card lines so far:
+xtree_gate.txt:SIG 113 f68b3f30d633fbe5 | Cessna STOL | vertices 17522, pitch -0.3622, gy -0.6304, nose skin z 3.2100 axle [0.0000, -1.6024, 3.2820], noseCowl undefined, anchor undefined (gate, 288 s)
