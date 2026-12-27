@@ -4,3 +4,4 @@
 01:27:56 pj fix exit 137
 01:39:01 pj pre exit 0
 01:48:44 pj cowl exit 0
+01:49:00 WORKER-4: pj fix was killed by the kernel (out of memory, 3 joins of ~4.7 GB at once on 15 GB); per A0 rule split and retry once: pj fix alone, the four flights two at a time

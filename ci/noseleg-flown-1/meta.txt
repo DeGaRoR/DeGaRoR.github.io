@@ -1,3 +1,4 @@
 job noseleg-flown-1 (* Planes · fleet fixes); WORKER-4 own container, nproc 4, alone; start 2026-12-27T01:23:01Z
 input claude/ci-input-noseleg-flown-1 = 7f9b783704509d336c546b7f27cbc5480c58fd31 (asked 7f9b783704), HEAD 7f9b783704509d336c546b7f27cbc5480c58fd31
 cmd: cd <input>/flyDiy && bash ci_input/flown/job.sh /tmp/fl_out (it makes, builds and removes its own worktrees /tmp/fl_wt_pre|fix|na and checks their HEADs); /tmp/fl_out copied here every 10 min and at the end
+WORKER-4 split at 2026-12-27T01:49:00Z: pj fix exit 137 (kernel OOM kill; 3 joins of ~4.7 GB at once on 15 GB); after pj pre and pj cowl ended, job.sh stopped and the rest run from a copy of job.sh (noseleg_job_rest.sh here) that differs only so: no tree builds again, pj fix alone, a 'wait' after the second flight so the four flights go two at a time
