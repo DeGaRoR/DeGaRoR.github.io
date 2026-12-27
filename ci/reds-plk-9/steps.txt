@@ -6,3 +6,5 @@ line 02 start 00:21:06Z: for n in 41 13 57 111; do echo "## DERIVED list:$n"; no
 line 02 exit 0 00:55:10Z
 line 03 start 00:55:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,ANIMOTION
 line 03 exit 0 00:55:54Z
+line 04 start 00:55:56Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
+PAUSED at 01:17:38Z by A0 REDS's order (noseleg-p1 goes first). Lines 00-03 done; line 04 was cut ~27 min in (its partial is paused1/l04_CUT_paused.log). It resumes at line 04, re-run whole, on the same build.
