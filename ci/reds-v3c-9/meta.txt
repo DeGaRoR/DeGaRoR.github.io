@@ -1,0 +1,7 @@
+id: reds-v3c-9
+ref: a5d7d649bee8e0d25db41dbf9ed3c306165183da (Brutus-4 v3 = v2 minus deform-spawngrace-2)
+list: claude/reds-full-jobs d2c9f65279 b4c/reds-v3c-9.txt
+start UTC: 2026-12-27T12:53:46Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids NONE-SKIPPED-HERE are taken out of their --only lists (browser/timing: the cloud node-only rule)

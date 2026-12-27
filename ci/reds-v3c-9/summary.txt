@@ -1,1 +1,13 @@
-QUEUED 2026-12-27T11:48:56Z - reds-v3c-9 at [CLOUD] WORKER-9, right after tak-ab-1 (running since 11:48Z, three trees). Ref a5d7d649bee8e0d25db41dbf9ed3c306165183da checked out, HEAD verified. 12 lines. SKIPPED-TIMING: ACCEPT (its row 'every static kind on six builds' needs ms < 50, _accept_check.js:216). Everything else runs.
+RUNNING - IN PROGRESS (0 of 5 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
+
+One row per gate: its own GATE line, then every FAIL row word for word. Scope (A0 REDS, 13:50 their time): file lines 1-6 of b4c/reds-v3c-9.txt only, up to the DMGGEAR line; lines 7+ (TREEWALK...) are reds-v3c-9b on another worker. Nothing skipped in this scope.
+
+BUILT              not run yet
+COMMITHYGIENE      not run yet
+DERIVED (its planes) not run yet
+DMGGEAR            not run yet
+SIMWORKER-PAGE     not run yet
+TERRAINMATCH       not run yet
+SKISARDENT         not run yet
+PARKED             not run yet
+PATCHWORKER        not run yet
