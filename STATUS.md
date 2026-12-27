@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T19:09:10Z (UTC)
+- updated: 2026-12-27T19:20:29Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: t28-touched-C. Queue empty after it.
+- state: ALIVE. BUSY: t28-touched-C. Queue: turnpads-2.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,9 +64,9 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- t28-touched-C (from * A0 REDS) list t28/touched-C.txt on c9566c6a22, run as written: (a) hideck 919a153bca, then (b) ws565 833e9d6242, each a fresh worktree, built; any FAIL re-run alone on master d33acdc92a -> claude/ci-results-t28-touched-C. SKIPPED-TIMING: CLIMATE (both parts; yes(R.ms < 6000)) and PILOT (ws565; check(... dtq < 40) on two Date.now() reads, test_pilot.js:697). PILOT needs a PC or box session.
+- t28-touched-C (from * A0 REDS) list t28/touched-C.txt on c9566c6a22, run as written: (a) hideck 919a153bca, then (b) ws565 833e9d6242, each a fresh worktree, built; any FAIL re-run alone on master d33acdc92a -> claude/ci-results-t28-touched-C. SKIPPED-TIMING: CLIMATE (both parts; yes(R.ms < 6000)) and PILOT (ws565; check(... dtq < 40) on two Date.now() reads, test_pilot.js:697). PILOT needs a PC or box session. Part (a) hideck done: ATMO, FMIST, CLOUDGHOST, RAIN, PROGRAMS, SHADOWSKY, HANGARVIEW PASS; ASSETS FAIL ('src/viewer/clouds.js has 8 (allowed 7)'), and PASS alone on master d33acdc92a, so NEW on hideck. Part (b) ws565 running since 19:11:44Z.
 ## Queue (in order)
-- (empty)
+- turnpads-2 (from * A0 REDS, World-airfields, by 10:00 28 Dec) t28/turnpads-2.txt on 0cb68e7836, ref 4a6aebce9b: build, two cooks, 16 gates at --jobs=1, TURNPAD --verbose --selftest, reds alone on master -> claude/ci-results-turnpads-2 (QUEUED pushed). SKIPPED-TIMING: PREMISES, PAVEMENT.
 ## Finished
 - truex-rc-1: DONE 19:06:36Z on f10be565c0 -> claude/ci-results-truex-rc-1 (a5e521258). PLANELISTS, REALREFS, REALBAND (no --write), COMMITHYGIENE: all PASS; build exit 0. Worktree removed.
 - ktx2inert-1: DONE 18:23:41Z on 7dd17e9374 -> claude/ci-results-ktx2inert-1 (319a63432). COMMITHYGIENE PASS (before the build); build exit 0; GATE KTX2 --selftest: PASS (900.0 s), 11 breaks: 11 red, 0 MISSED, 0 INERT (list word for word in the summary); GATE KTX2: PASS. Worktree removed.
