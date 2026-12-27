@@ -1,4 +1,4 @@
-w15to-2: line A1 done 17:01:07
+w15to-2: line A2 done 17:40:32
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
@@ -25,3 +25,10 @@ GATE SLOPETO: FAIL (7) [shard 1/2]
   FAIL (c) the same clutter as COOKED solids moves the line-up on at least one strip (the drawn set would have moved the old planner)  (0 of 21 moved)
 GATE W15PRESET: FAIL (1)
 ===== EXIT 1 2026-12-27T17:01:07Z
+== A2: ===== LINE A2 (Tree A, budget 4585s) 2026-12-27T17:01:10Z: node tools/_slopeto_check.js --selftest; echo "## SLOPETO selftest exit $?"; node tools/_w15preset_check.js --selftest; echo "## W15PRESET selftest exit $?"
+GATE SLOPETO: FAIL (selftest: the cure off still passes - the gate cannot see it)
+## SLOPETO selftest exit 1
+  FAIL (c) the same clutter as COOKED solids moves the line-up on at least one strip (the drawn set would have moved the old planner)  (0 of 21 moved)
+GATE W15PRESET: FAIL (1)
+## W15PRESET selftest exit 1
+===== EXIT 0 2026-12-27T17:40:32Z
