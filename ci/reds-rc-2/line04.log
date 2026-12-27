@@ -1,0 +1,80 @@
+[run_gates] 0/2 jobs done · running CANDIDATES 30 s, NEWPLANE-BUILDS 30 s
+[run_gates] 0/2 jobs done · running CANDIDATES 60 s, NEWPLANE-BUILDS 60 s
+[run_gates] 0/2 jobs done · running CANDIDATES 90 s, NEWPLANE-BUILDS 90 s
+=== NEWPLANE-BUILDS ===
+3 FIXED BUILDS (the chooser's path, joined) - one per gear kind + the saved failure fixtures
+  ok     fixed taildragger: {"model":"continental O-200","cowl":"flat","fit":{"s1Z":2.092,"s1Drop":0.368,"passes":1},"engines":1,"empty":360.21,"gross":525.01,"Vs":76.25,"TORun":187,"climb":4.91,"sm":0.28,"deck":11.87,"propClear":0.24,"noseOver":15 (11.9 s)
+  ok     fixed tricycle: {"model":"lycoming IO-360","cowl":"flat~tour","fit":{"wgDx":-0.08,"s1Z":1.469,"s1Drop":0.54,"s2Drop":0.6,"passes":2},"engines":1,"empty":573.41,"gross":758.21,"Vs":78.7,"TORun":160,"climb":6.31,"sm":0.28,"deck":1.17,"pro (24.4 s)
+  ok     fixed floats: {"model":"rotax 582","cowl":"inline","fit":{"fltDrop":1.55,"passes":1},"engines":1,"empty":314.7,"gross":409.1,"Vs":64.52,"TORun":96,"climb":4.87,"sm":0.15,"deck":0,"propClear":0.38,"noseOver":null,"dcWarn":[],"band":"gr (11.0 s)
+  ok     fixed f1_lsa_trike_stance (validation A: the LSA tricycle sat 5.5 deg nose-up with 0.10 m of prop clearance, then -9 deg after a first fit): {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (12.7 s)
+  ok     fixed f2_ulm_pusher_balance (validation A: the microlight pusher flew a -13.5 % margin (unstable) and its pilot rejected the take-off): {"model":"rotax 582","cowl":"inline@pusher","fit":{"wgDx":-0.54,"s1Z":1.049,"s1Drop":0.45,"s2Drop":0.131,"passes":1},"engines":1,"empty":302.34,"gross":428.34,"Vs":67.09,"TORun":151,"climb":3.56,"sm":0.15,"deck":1.19,"pr (10.9 s, 1 standing)
+  ok     fixed f4_twinrod_taildragger_deck (validation A pair 3: a twin-tube taildragger sat 17.6 deg three-point, 35-40 deg after the fit nosed it over (the tailwheel leg is s2_twLegDrop)): {"model":"pipistrel E-811","cowl":"electric","fit":{"s1Z":1.563,"s1Drop":0.56,"passes":1},"engines":3,"empty":661.06,"gross":845.86,"Vs":90.87,"TORun":154,"climb":9.54,"sm":0.21,"deck":12.18,"propClear":0.26,"noseOver":1 (13.4 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20814 (NEWPLANE_SEED=20814 replays it)
+  ok     random 20814#0: composed and built (lsa twin radial mid floats, empty 520 kg)
+  ok     random 20814#1: composed and built (eab nose flat biplane floats, empty 779 kg)
+  ok     random 20814#2: composed and built (sail pusher inline low floats, empty 309 kg)
+  ok     random 20814#3: composed and built (ul1 nose flat high floats, empty 225 kg)
+  ok     random 20814#4: composed and built (lsa twin flat parasol trike, empty 459 kg)
+  11 ok, 0 failed, 95.1 s
+GATE NEWPLANE-BUILDS: PASS
+[run_gates] 1/2 jobs done · running CANDIDATES 120 s
+[run_gates] 1/2 jobs done · running CANDIDATES 150 s
+[run_gates] 1/2 jobs done · running CANDIDATES 180 s
+[run_gates] 1/2 jobs done · running CANDIDATES 210 s
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 23 planes offered, 23 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (6.1 s)
+  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (7.3 s)
+  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (9.0 s)
+  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 10990 kg, wing 97.1 m2, 2 engine(s) (16.5 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 501 kg, wing 17.8 m2, 1 engine(s) (8.3 s)
+  Twin_busher_floats_4b.json: loaded (chain, join errors 0), built 158 nodes, 815 kg, wing 14.0 m2, 1 engine(s) (11.0 s)
+  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 599 kg, wing 14.5 m2, 1 engine(s) (11.7 s)
+  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (4.7 s)
+  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (4.8 s)
+  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 673 kg, wing 20.2 m2, 1 engine(s) (8.6 s)
+  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (7.7 s)
+  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (6.7 s)
+  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (6.5 s)
+  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 552 kg, wing 12.6 m2, 1 engine(s) (7.6 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (11.2 s)
+  carbon_cub_ss.json: loaded (chain, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (21.3 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (8.8 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 728 kg, wing 16.6 m2, 1 engine(s) (8.3 s)
+  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (8.5 s)
+  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1704 kg, wing 30.3 m2, 1 engine(s) (9.1 s)
+  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2117 kg, wing 30.3 m2, 1 engine(s) (14.4 s)
+  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 488 kg, wing 10.6 m2, 1 engine(s) (11.6 s)
+  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (7.3 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest the chooser lists the pool again: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest the export all button back while parked (WS-551): red (ok)
+GATE CANDIDATES: PASS
+
+──────── summary ────────
+NEWPLANE-BUILDS PASS    95.2 s
+CANDIDATES PASS   217.3 s
+total            312.5 s
+wall             217.3 s  (jobs 2)
+
+BATTERY: PASS
