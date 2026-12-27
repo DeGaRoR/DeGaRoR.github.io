@@ -1,3 +1,4 @@
 SHA 27ebeeadd56f88b7768e0047fdc50cccaeb441d3 (want 27ebeeadd56f88b7768e0047fdc50cccaeb441d3; claude/livery-jobs)
 cmd, from the worktree root: git checkout -q -f --detach 27ebeeadd56f88b7768e0047fdc50cccaeb441d3; test HEAD; bash jobs/livery_ws665_2.sh   (its own worktree ../livery-ws665-wt = /workspace/livery-ws665-wt on 45da8518e2, HEAD checked by the script; removed after)
 nproc 4, node v22.24.0, start 2026-12-27T16:33:52Z
+script exit 0; end 2026-12-27T16:36:03Z
