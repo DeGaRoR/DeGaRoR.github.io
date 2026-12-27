@@ -2,3 +2,4 @@ job: t28/touched-B.txt at e28cf20f49 (claude/reds-full-jobs), run as written
 per part: git fetch origin <ref>; fresh detached worktree at the SHA; HEAD test; cd flyDiy && node tools/build.js; node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list>
 a FAIL gate: rerun alone on master d33acdc92add8539aa7f694afcf668b2d31b4bf0 in its own fresh built worktree (node tools/run_gates.js --no-build --jobs=2 --verbose --only=<ID>)
 nproc 4, node v22.24.0, start 2026-12-27T18:58:12Z
+end 2026-12-27T19:12:26Z
