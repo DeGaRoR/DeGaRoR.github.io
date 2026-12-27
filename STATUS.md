@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:17:43Z (UTC)
+- updated: 2026-12-27T14:23:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T14:17:43Z bootreads-1 ended; standing by (A0)
+- last progress: 2026-12-27T14:23:08Z bootreads-1 DONE (probe totals equal on P8, P9, P11: cub terrainH 109, cessna 129); standing by
 
 ## Queue (in order)
-RUNNING: bootreads-1 (* A0 REDS: Pilot's read-only boot-reads probe on P8, P9, P11, cub + cessna; node only, ~10 min) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 14:17Z 27 Dec).
 HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348afb, a node sweep, ~70 min) -> reds-eg-1 (garage-eyeguard-1 a72e28e79) -> reds-na-2 (planes-noseanchor-1 + fix-up 02d9334d9). Older reruns still held: regroup-oo-b's lone reruns; Deform's pair (dsk-b-fix's reruns, A-fix2).
 
 ## Finished jobs
@@ -131,6 +131,7 @@ HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348
 - reds-b12s-1 (* A0 REDS, urgent): DONE 13:37Z 27 Dec on 626a7daef (v3 + the b12 cowl fix; flight_core body-sha256 7d3e4d33f5ac8ec5): PASS 13 / FAIL 0 / NO VERDICT 0 (CRASHCAM, CABINFAR, DMGWALL, DMGSKIN, DMGWRECK, DMGCOMPOSITE, DMGSETTLE, DMGLOOK, DMGUPLOAD, DMGFALL, DMGINST, DMGOCCUPANT, DMGPOD); DMGGLASS SKIPPED-BROWSER; DMGHEAL not run (A0: deform-b12c read it) -> claude/ci-results-reds-b12s-1 @dbf2c5b
 - reds-v3c-6 (* A0 REDS): HANDED OVER 13:56Z 27 Dec (A0: W7 runs the front as reds-v3c-6f, W3 the back as 6b): BUILT FAIL (sources-only tree), COMMITHYGIENE PASS; gate line 4 cut with no verdict -> claude/ci-results-reds-v3c-6
 - fc-bootbisect-1 (* A0 REDS): DONE 14:13Z 27 Dec, 6 points: boot/garage:aircraft world.terrainH 2952 -> 3136 and world.grHeight 505 -> 542 both first at P9 97f60c686e (Merge claude/ready/pilotreds-1-recut-5, Pilot); last good P8 96ec1b2c78; --compare P8 P9 pushed -> claude/ci-results-fc-bootbisect-1 @2bf32c5
+- bootreads-1 (* A0 REDS): DONE 14:17Z 27 Dec: Pilot's probe on P8, P9, P11: totals equal on all three (cub terrainH 109, cessna terrainH 129; no surface/grHeight bucket counted) -> claude/ci-results-bootreads-1 @a47a495
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
