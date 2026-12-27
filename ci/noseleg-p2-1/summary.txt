@@ -1,3 +1,18 @@
-RUNNING - noseleg-p2-1 at [CLOUD] WORKER-9, PARTIAL at 03:27:06Z: the steps so far:
+DONE noseleg-p2-1
 03:17:06 HEAD ea66ee49349103512580928b53d84fddeb8957d2
 03:17:09 build exit 0
+03:32:34 run_gates exit 0
+
+GATE COMMITHYGIENE: PASS
+GATE PROPCLEAR: PASS
+GATE JOINPARITY: PASS
+GATE GEAR: PASS
+GATE ANGLEDLEG: PASS
+GATE NOSELEG: PASS
+
+== FAIL lines:
+
+== ANGLEDLEG pins:
+  ok   the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 6c9ace20333a (pin 6c9ace20333a))
+DONE-SUM

@@ -18,3 +18,50 @@ tools/flight_core.js (5415.4 KB), index.html (22083.8 KB), dev.html (176.2 KB), 
 [run_gates] 1/6 jobs done · running NOSELEG 510 s, PROPCLEAR 444 s
 [run_gates] 2/6 jobs done · running NOSELEG 540 s, JOINPARITY 29 s
 [run_gates] 2/6 jobs done · running NOSELEG 571 s, JOINPARITY 59 s
+[run_gates] 2/6 jobs done · running NOSELEG 601 s, JOINPARITY 89 s
+[run_gates] 2/6 jobs done · running NOSELEG 631 s, JOINPARITY 119 s
+[run_gates] 2/6 jobs done · running NOSELEG 661 s, JOINPARITY 149 s
+[run_gates] 2/6 jobs done · running NOSELEG 691 s, JOINPARITY 179 s
+[run_gates] 2/6 jobs done · running NOSELEG 721 s, JOINPARITY 209 s
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PROPCLEAR ===
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== JOINPARITY ===
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== ANGLEDLEG ===
+  ok   the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+[run_gates] 5/6 jobs done · running NOSELEG 751 s
+[run_gates] 5/6 jobs done · running NOSELEG 781 s
+[run_gates] 5/6 jobs done · running NOSELEG 811 s
+[run_gates] 5/6 jobs done · running NOSELEG 841 s
+[run_gates] 5/6 jobs done · running NOSELEG 871 s
+[run_gates] 5/6 jobs done · running NOSELEG 901 s
+=== NOSELEG ===
+  ok    SAME  PA-28 Cherokee: and the cowl shown again draws it again, to the bit
+  ok    FRAME PA-28 Cherokee: the nose leg is drawn - its mount: skin, station 3.0000 m (the body's front 2.7921), axle [0.0000, -0.8927, 3.3020], wheel radius 0.2400
+GATE NOSELEG: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     1.0 s
+PROPCLEAR PASS   444.7 s
+JOINPARITY PASS   220.7 s
+GEAR      PASS     1.0 s
+ANGLEDLEG PASS    66.9 s
+NOSELEG   PASS   922.3 s
+total           1656.6 s
+wall             922.3 s  (jobs 2)
+
+BATTERY: PASS
