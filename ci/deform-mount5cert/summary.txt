@@ -1,4 +1,4 @@
-RUNNING deform-mount5cert
+DONE deform-mount5cert
 HEAD c64c26664b79465906cc95bafc17cb0f71268c38
 build: exit 0 at 21:08:47Z; build f83e9f35b715 (575 named inputs), 2710 ms
 run 1 (--jobs=1, alone): GATE DMGCERT: PASS   765.1 s
