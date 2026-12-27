@@ -1,5 +1,8 @@
 RUNNING deform-b12c: batch 1 of 1 since 2026-12-27T11:24:53Z
-G1 (not run yet)
+G1 exit 0: git checkout -f && [ "$(git rev-parse HEAD)" = f037b5b5831b0984535428ff0220ac3e61c32ad5 ] && bash ci_tools/deform-b12c/run.sh
+   GATE DMGHEAL: PASS
+   GATE DMGHEAL: PASS
+   GATE DMGHEAL-SELFTEST: PASS
 NOTE: A0's command 'cd flyDiy && bash ci_tools/deform-b12c/run.sh' run from the repo root instead: run.sh's own first line refuses any other place ([ -f flyDiy/tools/build.js ] || 'run from the repo root'). It builds, then runs GATE DMGHEAL and DMGHEAL --selftest (node only); its files are in run/ (steps.txt, heal.txt, selftest.txt, summary.txt).
 (no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
-files: run/ (0 files, from /workspace/wt-deform-b12c/ci/deform-b12c)
+files: run/ (5 files, from /workspace/wt-deform-b12c/ci/deform-b12c)

@@ -1,0 +1,5 @@
+HEAD f037b5b583 parent fcad180e22
+build rc 0 11:25:01
+  DMGHEAL rc 0 11:36:06 GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+  DMGHEAL --selftest rc 0 11:47:25 GATE DMGHEAL-SELFTEST: PASS
