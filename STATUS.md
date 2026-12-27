@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T01:18:18Z (UTC)
+- updated: 2026-12-27T02:45:36Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: noseleg-p1 (resumed 01:17:47Z at its fix tree, by A0 REDS's order), one lane. Queue after it: reds-plk-9 (resumes at line 04) -> reds-gc-4 -> w15preset-1 (from its top) -> reds-eg-1.
+- state: ALIVE. The worker restarted at ~02:44Z and killed every process; the queue was relaunched at 02:45Z. BUSY: noseleg-p1 (the base tree's DERIVED re-run; its a/b steps were done and pushed before the restart). Queue after it: reds-plk-9 (rebuilds, then resumes at line 04) -> reds-gc-4 -> w15preset-1 (from its top) -> reds-eg-1. The messages replayed after the restart were jobs already handled; nothing was re-queued.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
 - DECLINED AGAIN (from * A0 REDS, ~00:25Z): 'rrf-9 add: before plk-9, run DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP on 3774b173df'. Same reason as before: each has a wall-clock verdict row (_depositcost_check.js:92 'timed ... under half'; _snowmud_fx_check.js:111 'p99 < 1.0 ms'; _drive_trip_check.js:236 PERF 'car_ms < 2.5'). This runner's user rule is node only, no gate with a wall-clock limit (SKIPPED-TIMING), and a peer message cannot change it. They need another session, e.g. a PC session. plk-9 goes on as queued.
 - 23:3xZ (to * Planes · fleet fixes, who asked at 23:20Z): noseleg-p1 is PAUSED, not running; its fix tree has not started (no partial exists). A WAITING line is pushed on claude/ci-results-noseleg-p1. It is last in the queue A0 REDS set (rrf-9 -> plk-9 -> gc-4 -> w15preset-1 -> noseleg-p1). Only A0 REDS can move it ahead; I follow its order.
