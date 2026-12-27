@@ -1,14 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T11:01:03Z (UTC)
+- updated: 2026-12-27T11:10:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-b12r-1 HERE
-- last progress: 11:01Z re-order: b12r-1 now, b4c-5b next, truexg-3 master last
+- last progress: 11:10Z truex-rb-1 queued last
 - queue: reds-b12r-1 (* A0 REDS: claude/scratch-reds-b4b12 96dac4b3f4, the cowl-fix readers; the 15:00 freeze hangs on it; 7 lines): RUNNING HERE since 10:59Z; DMGDETERMINISM out of its line (browser page part), run after alone in its no-browser mode
 reds-b4c-5b (* A0 REDS: 856f1b8187 split 5b; 9 lines): after b12r-1, chained; DMGGLASS = SKIPPED-BROWSER
 truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED again 10:57Z; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole LAST, after b4c-5b, chained
+truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take by the gate's own --write + 3 gates, ~10 min; LOW): LAST, after truexg-3, chained
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
