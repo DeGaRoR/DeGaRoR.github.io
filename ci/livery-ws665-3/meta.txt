@@ -1,0 +1,4 @@
+JOB livery-ws665-3 (* Livery via * A0 REDS); out claude/ci-results-livery-ws665-3
+start 2026-12-27T19:43:13Z; RUNNING
+fresh detached worktree at feea8a3e0d193a7a954a5eec4edaf4406cb156c5 (claude/livery-jobs); HEAD not yet; from its repo root: bash jobs/livery_ws665_3.sh (it makes its own worktree ../livery-ws665-wt at fd8c151849 and writes ci/livery-ws665-3/); summary.txt = its ci/livery-ws665-3/summary.txt; run_stdout.txt = its stdout
+nproc 4; node v22.23.5; alone on this machine
