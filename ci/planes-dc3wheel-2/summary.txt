@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:25Z
+DONE planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:25Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
@@ -946,4 +946,4 @@ the diff of tools/realband_baseline.json (full, word for word; also ci/planes-dc
         "sm": 6.25998
        }
 
-PARTIAL planes-dc3wheel-2 (more points follow: Planes' added points and the pc6/pa18f rows, A0's order)
+DONE planes-dc3wheel-2
