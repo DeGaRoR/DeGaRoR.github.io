@@ -1,0 +1,38 @@
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (f307ba0e65ce): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (47 s)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+──────── summary ────────
+PARKED    FAIL   391.1 s
+total            391.1 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## W8 retry: no GATE line on the first run (cut/kill/throw) - one more run alone with the 3 h timeout (tools/run_gates_long.js, a copy of run_gates.js with only the timeout changed)
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (f307ba0e65ce): the page captures live until tools/parked_cook.js runs
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+──────── summary ────────
+PARKED    FAIL   246.7 s
+total            246.7 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1

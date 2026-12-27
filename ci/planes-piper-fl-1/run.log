@@ -1951,6 +1951,29 @@ total              1.9 s
 
 BATTERY: FAIL — never deliver red.
 ## exit 1
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (f307ba0e65ce): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (48 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry 35b1908575e4ac70 / 35b1908575e4ac70, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (36 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20940 / 20940; doctored 6666
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+──────── summary ────────
+PARKED    FAIL   627.1 s
+total            627.1 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## W8 retry: no GATE line on the first run (cut/kill/throw) - one more run alone with the 3 h timeout (tools/run_gates_long.js, a copy of run_gates.js with only the timeout changed)
 === PERFBENCH ===
 FAIL 1 the game menu's row "Benchmark"
   selftest wire: red (ok)
@@ -2361,6 +2384,80 @@ total             42.4 s
 
 BATTERY: FAIL — never deliver red.
 ## exit 1
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  ok    engine 2's lever: a click takes hold of it
+  ok    engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,0.5,1,1]
+  ok    engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,0.5,1,0]
+  ok    the blue handle: a click a fifth out | 0.2
+  ok    the blue handle: five clicks full out, the sixth back in | 1 -> 0
+  ok    the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0.6
+  ok    the hand brake lever: a click sets the parking brake
+  ok    the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 1
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  ok    a battery build: the fuel selector's key does nothing (no valve) | did false, fuel 3 -> 3
+  ok    a battery build: a selector at OFF never stops the motor | []
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  ok    the water rudders' knob: AUTO -> UP (ctl.wr 0) | 0
+  ok    the water rudders' knob again: DOWN (ctl.wr 1) | 1
+  ok    the tailwheel lock's knob: unlocked (ctl.twLock 0) | 0
+  ok    the water dump's knob: open (ctl.dump 1) | 1
+  ok    the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gearEmg":1,"gear":1}
+  ok    the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  ok    the emergency extension has its own key (Digit5, no other action on it)
+  ok    the tow release is a bindable step
+  ok    the page lets go of the tow line on the towRelease step (app.js)
+  ok    the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [1,1,1,1,0,0]
+  ok    the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  ok    a pure hull (s1On 0) brakes nothing
+  ok    plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  ok    the Electric trainer (a battery build): no fuel selector | 0
+  ok    the Archaeopteryx-alike (a battery build): no fuel selector | 0
+  ok    Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 0
+  ok    the C172 on plain floats: no parking brake knob (no wheels to brake) | 0
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  ok    the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spot 0.000 m off the crew
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  ok    the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow ["tacho","vsi","volts","clock","com"]
+  ok    the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 0
+  ok    the Risen (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow []
+  ok    the Cub (none of the options): no option knob | []
+  ok    the C172 on floats: the water rudders' knob | 1
+  ok    the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 1
+  ok    the LS4-alike (water ballast): the water dump's knob | 1
+  ok    the Risen (retracts): the emergency extension's knob | 1
+  ok    the C172 with its console, rows absent: the old 21 cm box | 0.21
+  ok    the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap 0.050, box none
+  ok    a width set outright (conW 0.30) draws the box at that width, fitted or not | 0.300
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  ok    the flap lever on the console (flapCon 1): its pin on the box's top | pin -0.166, top -0.206
+  ok    the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 0, fuel 1
+  ok    the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 75 s)
+GATE COCKPITCTL: PASS
+
+──────── summary ────────
+COCKPITCTL PASS    76.2 s
+total             76.2 s
+
+BATTERY: PASS
+## exit 0
 === CONTRACTS ===
 2677 checks
 GATE CONTRACTS: PASS
@@ -4253,6 +4350,66 @@ GATE MEDIA: FAIL
 ──────── summary ────────
 MEDIA     FAIL     2.0 s
 total              2.0 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+=== MOUNTMATCH ===
+ok   the Lazair on its spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 66 mm above or below its middle (100 allowed)
+ok   the Lazair on its spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair on the spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 83 mm above or below its middle (100 allowed)
+ok   a wing pair on the spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair pushing, on the rear spar: 8 legs drawn on the rear spar, at most 13 mm fore or aft of it (20 allowed) and 73 mm above or below its middle (100 allowed)
+ok   a wing pair pushing, on the rear spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   two pylon legs on the wing: 4 legs drawn, the farthest end 70 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the wing, tubes: 4 legs drawn, the farthest end 39 mm from the structure that holds the engine (at most 200)
+ok   two pylon legs on the fuselage: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the fuselage, tubes: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   a lifted wing pair: 8 legs drawn, the farthest end 141 mm from the structure that holds the engine (at most 200)
+ok   rear fuselage stubs, tubes: 8 legs drawn, the farthest end 177 mm from the structure that holds the engine (at most 200)
+
+GATE MOUNTMATCH: PASS
+
+──────── summary ────────
+MOUNTMATCH PASS   101.9 s
+total            101.9 s
+
+BATTERY: PASS
+## exit 0
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (f307ba0e65ce): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (47 s)
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+──────── summary ────────
+PARKED    FAIL   391.1 s
+total            391.1 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
+## W8 retry: no GATE line on the first run (cut/kill/throw) - one more run alone with the 3 h timeout (tools/run_gates_long.js, a copy of run_gates.js with only the timeout changed)
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (f307ba0e65ce): the page captures live until tools/parked_cook.js runs
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+──────── summary ────────
+PARKED    FAIL   246.7 s
+total            246.7 s
 
 BATTERY: FAIL — never deliver red.
 ## exit 1
