@@ -1,5 +1,5 @@
-reds-b4c-2: rerun of NOCONES alone done 11:40:56
-so far: 6 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 13; not run yet: ROUTE, TREEWALK, APHONEST, GEN, WINCH, AUDIO, FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN, SOFTGROUND, FREIGHT, FLYPOSE, POSEBACK, HINGE, ENGDRAWN, LODS, WEIGHT, FLOATSCLASSIC, KITHOST, LIVERYFRAME, ROCKS, PRICE, DRAFTING, MIRROWN, LEAVES, RWYLIGHTS, SHOULDER, PIERS, STORY, PHONEBENCH, STARTCHOOSER, ELEC, OBSTFRAME, MISSIONLIVE, BOOMBOX, CHARS, CARS, GROUNDBOX, ENGID, EVENWAIT, HWCOV, LIVERYREACH, IMPHOLD
+STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done
+so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN, SOFTGROUND, FREIGHT, FLYPOSE, POSEBACK, HINGE, ENGDRAWN, LODS, WEIGHT, FLOATSCLASSIC, KITHOST, LIVERYFRAME, ROCKS, PRICE, DRAFTING, MIRROWN, LEAVES, RWYLIGHTS, SHOULDER, PIERS, STORY, PHONEBENCH, STARTCHOOSER, ELEC, OBSTFRAME, MISSIONLIVE, BOOMBOX, CHARS, CARS, GROUNDBOX, ENGID, EVENWAIT, HWCOV, LIVERYREACH, IMPHOLD
 
 job: reds-b4c-2 (* A0 REDS, A0's assignment)
 ref: 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtb4c
@@ -8,6 +8,7 @@ list: b4c/reds-b4c-2.txt from claude/reds-full-jobs 7477f2b35 (13 lines); README
 start: 2026-12-27T08:50:03Z
 each line run with bash from /workspace/wtb4c/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 line 5 CUT at the task's cap (5160 s)
+STOPPED (A0 REDS, Brutus-4 v3: the spawn grace left the release; the rest of this list moves to reds-v3c-*) after line 6 (2026-12-27T12:10:49Z)
 
 -- one row per gate (its own GATE line; a rerun alone after)
 BUILT            FAIL       (line 1) GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
@@ -23,6 +24,12 @@ DMGSCAR          FAIL       (line 5) GATE DMGSCAR: FAIL (2 of 111)
 NOCONES          PASS       (line 5) GATE NOCONES: NO VERDICT (CUT) || GATE NOCONES: PASS  (alone again, --jobs=1)
 DMGDRIVE         PASS       (line 5) GATE DMGDRIVE: PASS
 COMPSTEPS        PASS       (line 5) GATE COMPSTEPS: NO VERDICT (CUT) || GATE COMPSTEPS: PASS  (alone again, --jobs=1)
+ROUTE            PASS       (line 6) GATE ROUTE: PASS || GATE ROUTE: PASS || GATE ROUTE: PASS
+TREEWALK         PASS       (line 6) GATE TREEWALK: PASS
+APHONEST         PASS       (line 6) GATE APHONEST: PASS
+GEN              PASS       (line 6) GATE GEN: PASS || GATE GEN: PASS || GATE GEN: PASS || GATE GEN: PASS
+WINCH            PASS       (line 6) GATE WINCH: PASS
+AUDIO            PASS       (line 6) GATE AUDIO: PASS
 
 -- every FAIL row, word for word
 DMGSCAR

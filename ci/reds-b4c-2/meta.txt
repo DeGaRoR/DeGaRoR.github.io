@@ -5,3 +5,4 @@ list: b4c/reds-b4c-2.txt from claude/reds-full-jobs 7477f2b35 (13 lines); README
 start: 2026-12-27T08:50:03Z
 each line run with bash from /workspace/wtb4c/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 line 5 CUT at the task's cap (5160 s)
+STOPPED (A0 REDS, Brutus-4 v3: the spawn grace left the release; the rest of this list moves to reds-v3c-*) after line 6 (2026-12-27T12:10:49Z)
