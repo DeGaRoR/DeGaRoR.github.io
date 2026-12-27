@@ -1,0 +1,546 @@
+[run_gates] 0/6 jobs done · running SKIS 30 s, INPUT 30 s
+[run_gates] 0/6 jobs done · running SKIS 60 s, INPUT 60 s
+=== INPUT ===
+G2480 side: the +z main sits 0.82 m to the LEFT; 5 s at thr 0.70 (propeller moments off), the nose toward the left: no brake -0.000, [ (brakeD 0.50) 0.584, ] (brakeD -0.50) -0.584
+  pilot/ctl: bank held 33°, pitch +6.8° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  pilot/keys: bank held 38° (ArrowRight → right), pitch +7.3° → re-engaged: peak |pitch| 11°, peak bank 31°, bank at 20-25 s 4.2°, alt loss 12 m, ENROUTE OK
+  club/ctl: bank held 33°, pitch +8.4° → re-engaged: peak |pitch| 11°, peak bank 32°, bank at 20-25 s 0.0°, alt loss 0 m, ENROUTE OK
+  club/keys: bank held 38° (ArrowRight → right), pitch +8.9° → re-engaged: peak |pitch| 11°, peak bank 33°, bank at 20-25 s 0.0°, alt loss 7 m, ENROUTE OK
+235/235 checks
+GATE INPUT: PASS
+[run_gates] 1/6 jobs done · running SKIS 90 s, MUDLADDER 28 s
+[run_gates] 2/6 jobs done · running SKIS 120 s, CONTRACTS 24 s
+[run_gates] 3/6 jobs done · running SKIS 150 s
+=== SKIS ===
+1 ABSENT IS AS TODAY (the core before the skis, to the bit)
+  ok   the def's digest leaves out only the advisory air model's keys (band, gillsPlate, ring; the core: ring, band, gillsPlate), on the cowl and each unit
+  ok   NEG: the face added to the core's list turns the row above red (and would have hidden a real inlet change from the def); restored
+  ok   builds/cub_2026-09-20_corrected.json: def 9b4e6f9ae124, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 9b4e6f9ae124 / 92c4c3242a44 / 4ca749961afd)
+  ok   builds/cub_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   builds/jodel_2026-09-20_corrected.json: def ae2a9653fa8f, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base ae2a9653fa8f / c9f7b25e9ea7 / d2c30578b0e1)
+  ok   builds/jodel_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: def f85bae2422f1, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base f85bae2422f1 / c33d8615ccd9 / b3eee10f3a7a)
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: no ski key, no parts.ski
+  ok   bugReports/cessnaFloatsWOrks.json: def 1231ff1689fe, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 1231ff1689fe / 244a6e8a1bfb / 7ce539e0067b)
+  ok   bugReports/cessnaFloatsWOrks.json: no ski key, no parts.ski
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base b4cfb007c969 / 92c375c98868 / c23f52c66f3b)
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: no ski key, no parts.ski
+  ok   builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 2d7f501008ab / 924834f2cdda / fb7e5546378d)
+  ok   builds/candidates/carbon_cub_ss.json: no ski key, no parts.ski
+2 THE SPEC: where a ski can be, its bounds, the latent rows
+  ok   a taildragger keeps its plain ski
+  ok   floats: the ski key dropped
+  ok   a merge's null: no key
+  ok   an unknown kind is plain, the bounds hold (L 6 / W 0.08 / ped kept, prot and drop are not a plain ski's): {"kind":"plain","L":6,"W":0.08,"ped":0.3,"third":{"L":0.2}}
+  ok   a wheel-ski: drop and cycle bounded, prot kept, no pedestal row
+  ok   normalising a normalised ski changes nothing
+  ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
+  ok   a ski wears no spat (the drawn skis have none)
+  ok   genStolCageOff: the ski rows at "no skis" and the preview are absent (s1R)
+  ok   a ski build keeps its rows, never its preview (gearSki,skiL,s1R)
+  ok   the cage saves no ski row at its default (CAGE_DEFAULT_ABSENT) and never the preview (cageToSpec)
+3 MASS, PRICE AND DRAG PAID
+  ok   plain < penetration < wheel-ski: 13.9 / 18.9 / 29.1 kg, $3890 / 7598 / 17851, CdA 0.114 / 0.131 / 0.173 m2
+  ok   a plain ski replaces its wheel: gear 40.0 kg -> 34.2 (two 9.3 kg tundras off, two 5.6 kg skis on, the tail ski)
+  ok   a wheel-through ski adds to its wheel: gear 59.4 kg
+  ok   the price paid: gear $3848 -> plain $4952, wheel-ski $21732
+  ok   the flown CdA: 0.7814 -> plain 0.6603 (the tundras' drag off) / penetration 0.9120 / wheel-ski 0.9546 m2
+  ok   the aeroplane: 562.1 kg -> plain 555.7, wheel-ski 595.2
+  ok   the PC-6's wheel-ski kit: 146.0 kg (the references: 100-150 kg), $56736
+  ok   an unsized ski is the SS2300 scaled to bear its share at 8000 Pa: 1.21 x 0.275 m, 0.312 m2 bearing, for ~553 kg
+4 WHAT IS DRAWN FLIES (the game's load door: the editor draws, the join measures)
+  ok   the Carbon Cub: the SS2300 as drawn, a wheel-ski - its tyre through the cutout ({"kind":"retract","L":2.007,"W":0.457,"tip":0.09,"at":0.585,"inc":3,"skin":0.051,"skinL":0.025,"beam":0.57,"notchAt":0.49,"mat":null,"ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.6,"W":0.17,"tip":0.027,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the Carbon Cub: the tyre (0.74 x 0.34 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 39 % of the length, the tyre 0.266 m off the shell's centreline)
+  ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+  ok   the SS2300 weighs its 27 lb with rigging on its own outline (0.930 m2 of skins, fixed beside its wheel); as the Cub's wheel-ski (its slide and jack, the cutout grown for the 31" tyre: 0.889 m2) 15.43 kg a ski
+  ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the flown ski is the drawn one (length, toe)
+  ok   the drawn ski is a flown part (the join's edSki parts, app.js's ski rigs on the solver's pitch and selector)
+5 THE AREA SETS THE PRESSURE (a powder layer over HOME)
+  ok   the sinkage falls as the ski grows: 0.6 x 0.12 m 29.6 cm, 1.1 x 0.2 m 18.7 cm, 1.7 x 0.305 m 11.9 cm
+  ok   a well-sized ski sinks 11.9 cm (< 12), the 0.6 x 0.12 m ski 29.6 (the layer: 30 cm)
+  ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+  ok   ...on 0.6 x 0.12 m skis it never leaves (ABORT at 8.0 s, 1.3 m moved)
+6 NO WHEEL BRAKES ON STRAIGHT SKIS
+  ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  ok   a wheel-ski with its skis up keeps its wheel brakes: 59.1 m rolled free, 7.1 braked
+7 THE WHEEL-SKI'S SELECTOR
+  ok   unset, the selector follows the surface: skis up on grass, down on powder
+  ok   the drawn ski rides it: -0.090 m up on grass, 0.000 down
+  ok   the pilot lowers them on the grass: down in 15.02 s (the kit's 15 s cycle)
+  ok   ...and the axles rise onto them: +6.0 cm (the ski's 6 cm below the tyre)
+8 THE BELLY POD ON THE CARBON CUB, END TO END (the garage's ventral cargo pod: spec.pod)
+  ok   the pod survives the game's load door and resolves: 2.10 m, 116 L, rated 65 kg, from 1.07 to 3.17 m aft of the firewall
+  ok   mass and balance: the shell 9.77 kg ($2912), 562.1 -> 574.4 kg, CG 20.0 -> 21.7 % MAC, static margin 0.232
+  ok   the pod full (65 kg): CG 30.5 % MAC, static margin 0.147
+  ok   the drag: axial CdA 0.7814 -> 0.8037 m2 (the pod 0.0220), the range -0.0 %
+  ok   the garage's readout: no red, clearances [["level",0.67],["threePoint",0.29]]
+  ok   the freight: without the pod 6 of 8 placed, with it 7 (flat0, flat1 in the pod, 24 of 65 kg)
+  ok   ...strapped onto the pod's own four nodes (2: a pod torn off takes its freight with it)
+  ok   the pod and the skis together: no red ([["level",0.67],["threePoint",0.29]])
+9 ONE SOFT GROUND - SNOW-MUD'S (its SURFACE codes, GROUND_SOFT, GROUND_SKI_MU; no second version)
+  ok   no second soft ground: world.soft and SOFT_GROUND are gone, the skis call SNOW-MUD's groundSinkPlate / groundSinkWheel
+  ok   with no fresh layer the rut is SNOW-MUD's plate law: 7.86 cm, between groundSinkPlate's 7.09 at rest (2.49 kN on 0.86 m2) and 9.10 at the settle's peak (3.72 kN)
+  ok   SNOW-MUD's row drives it: its powder 4 x softer, the ski 24.27 cm deep (n 1.6: x 2.38 expected)
+  ok   the skis write SNOW-MUD's readouts: out.softZ 10.1 cm = the deepest ski's 10.1 (the frame's substeps against its end; the dust's plough reads it)
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit's size, the cell that says it, the air clean)
+  ok   the cycle by the kit's size: the Carbon Cub's wheel-skis in 4.13 s (3.5-6), the PC-6's 15 s (unchanged)
+  ok   the join writes no fixed 15 s cycle into gear.ski (the kit's own, 29c_ski cycle)
+  ok   in the air the skis carry nothing: skiLoad [0,0,0], skiSink [0,0,0]
+  ok   ...and the main skis hang at the rigged incidence (3.0 deg): 3.0, 3.0 deg
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+[run_gates] 4/6 jobs done · running DMGSKIN 25 s
+[run_gates] 4/6 jobs done · running DMGSKIN 55 s
+[run_gates] 4/6 jobs done · running DMGSKIN 85 s
+=== DMGSKIN ===
+(89 s, 5 builds, damage on; TEAR 0.15)
+Cub:
+  the skin measured: 9 groups (genWing's and every member's tube), 11596 vertices, 21452 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 89 broken, 30 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 52 payloads over 300 snapshots, 250914 bytes (4825 a payload), 5.948 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":2.517,"mesh":"skin","cage":false,"tri":5106}); the worst stretch of an edge of 2 cm or more 1.6497
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2024 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1056 of 1056 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 440840 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 91.4 ms generated (whole), 33.0 ms cage (nearest nodes; 11596 vertices); 136 events, 2.72 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10297, cage 6632; torn (stretched past TEAR): generated 9067, cage 5576; vertices on detached pieces up to 45; the drape's deepest sag 1.3 cm; the nodes' frames 0.336 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 5 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 63 payloads over 300 snapshots, 31641 bytes (502 a payload), 3.81 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":2.1,"mesh":"skin","cage":false,"tri":3381}); the worst stretch of an edge of 2 cm or more 1.5590; HELD by cover ties on 214 frames, up to 1472 held triangles, their worst edge stretch 1.752
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 400 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 120018 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 12.4 ms generated (whole), 3.1 ms cage (nearest nodes; 11596 vertices); 38 events, 1.79 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1170, cage 1115; torn (stretched past TEAR): generated 894, cage 839; vertices on detached pieces up to 1072; the drape's deepest sag 17.9 cm; the nodes' frames 0.165 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 15 broken, 2 frames with a new break, the skin checked on 236 frames; pieces up to 1
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 35 payloads over 240 snapshots, 23137 bytes (661 a payload), 1.57 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.517,"mesh":"members","cage":false,"tri":12902}); the worst stretch of an edge of 2 cm or more 1.5184
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 192 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 96 of 96 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 45056 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 8.8 ms generated (whole), 3.1 ms cage (nearest nodes; 11596 vertices); 15 events, 1.21 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 482, cage 559; torn (stretched past TEAR): generated 386, cage 463; vertices on detached pieces up to 0; the drape's deepest sag 0.0 cm; the nodes' frames 0.114 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (36 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.616 us a snapshot
+Jodel:
+  the skin measured: 8 groups (genWing's and every member's tube), 12328 vertices, 22494 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, the skin checked on 222 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 16 payloads over 300 snapshots, 25096 bytes (1569 a payload), 11.406 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.333,"mesh":"members","cage":false,"tri":3820}); the worst stretch of an edge of 2 cm or more 1.6444
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 822 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 427 of 427 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 188678 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 96.9 ms generated (whole), 35.4 ms cage (nearest nodes; 12328 vertices); 19 events, 8.55 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 670, cage 794; torn (stretched past TEAR): generated 243, cage 367; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.245 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (624 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 2 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 18 payloads over 300 snapshots, 5623 bytes (312 a payload), 0.631 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.45,"mesh":"skin","cage":true,"tri":2658}); the worst stretch of an edge of 2 cm or more 1.5416
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 544 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 434 of 119940 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 12.1 ms generated (whole), 3.6 ms cage (nearest nodes; 12328 vertices); 13 events, 5.63 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 296, cage 518; torn (stretched past TEAR): generated 20, cage 242; vertices on detached pieces up to 1026; the drape's deepest sag 8.0 cm; the nodes' frames 0.176 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (648 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 39 payloads over 240 snapshots, 13680 bytes (351 a payload), 2.632 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":2.567,"mesh":"members","cage":false,"tri":3622}); the worst stretch of an edge of 2 cm or more 1.4989
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 768 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 384 of 384 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 178944 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 8.4 ms generated (whole), 3.2 ms cage (nearest nodes; 12328 vertices); 10 events, 1.87 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 789, cage 804; torn (stretched past TEAR): generated 405, cage 420; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.139 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.506 us a snapshot
+metal Cessna:
+  the skin measured: 8 groups (genWing's and every member's tube), 11986 vertices, 21892 triangles; the wing not fabric
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, the skin checked on 223 frames; pieces up to 5
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 36 payloads over 300 snapshots, 149396 bytes (4150 a payload), 7.692 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":3.15,"mesh":"skin","cage":false,"tri":3910}); the worst stretch of an edge of 2 cm or more 1.6495; HELD by cover ties on 223 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2368 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1266 of 1266 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 892 of 545464 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 123.0 ms generated (whole), 39.1 ms cage (nearest nodes; 11986 vertices); 89 events, 3.17 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10252, cage 6274; torn (stretched past TEAR): generated 8986, cage 5008; vertices on detached pieces up to 4941; the drape's deepest sag 0.0 cm; the nodes' frames 0.249 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (616 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 6 frames with a new break, the skin checked on 220 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 65 payloads over 300 snapshots, 84826 bytes (1305 a payload), 8.749 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":3.767,"mesh":"members","cage":false,"tri":15286}); the worst stretch of an edge of 2 cm or more 1.6436; HELD by cover ties on 215 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 968 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 639 of 639 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 259072 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 8.0 ms generated (whole), 3.6 ms cage (nearest nodes; 11986 vertices); 27 events, 2.00 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 6854, cage 6639; torn (stretched past TEAR): generated 6206, cage 6000; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.202 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (640 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 6 frames with a new break, the skin checked on 235 frames; pieces up to 3
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 51 payloads over 240 snapshots, 76402 bytes (1498 a payload), 5.003 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":2.467,"mesh":"members","cage":false,"tri":12873}); the worst stretch of an edge of 2 cm or more 1.5970; HELD by cover ties on 89 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 722 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 373 of 373 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 6346 of 158996 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 8.0 ms generated (whole), 3.3 ms cage (nearest nodes; 11986 vertices); 18 events, 1.18 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 5862, cage 5513; torn (stretched past TEAR): generated 5489, cage 5140; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.164 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.236 us a snapshot
+Cessna floats:
+  the skin measured: 9 groups (genWing's and every member's tube), 13236 vertices, 24228 triangles; the wing not fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 81 broken, 12 frames with a new break, the skin checked on 232 frames; pieces up to 6
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 240 snapshots, 31942 bytes (1597 a payload), 3.934 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":true,"tri":1377}); the worst stretch of an edge of 2 cm or more 1.6476; HELD by cover ties on 232 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1680 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.52 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 908 of 908 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 406034 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 65.6 ms generated (whole), 17.5 ms cage (nearest nodes; 13236 vertices); 43 events, 4.58 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 9745, cage 9978; torn (stretched past TEAR): generated 8812, cage 9070; vertices on detached pieces up to 4374; the drape's deepest sag 0.0 cm; the nodes' frames 0.247 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (72 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.673 us a snapshot
+twin floatplane:
+  the skin measured: 9 groups (genWing's and every member's tube), 12264 vertices, 22404 triangles; the wing fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 240 snapshots, 17580 bytes (879 a payload), 2.631 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":false,"tri":15508}); the worst stretch of an edge of 2 cm or more 1.6212
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 416 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 208 of 208 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 97248 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 36.7 ms generated (whole), 14.9 ms cage (nearest nodes; 12264 vertices); 25 events, 3.17 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1370, cage 1879; torn (stretched past TEAR): generated 1162, cage 1671; vertices on detached pieces up to 4572; the drape's deepest sag 11.0 cm; the nodes' frames 0.241 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (45 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.496 us a snapshot
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+[run_gates] 5/6 jobs done · running POSEBACK 26 s
+[run_gates] 5/6 jobs done · running POSEBACK 56 s
+=== POSEBACK ===
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+  worker 2 fps steady: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 30, clock held 0
+  ok   worker 2 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps steady: never more than one step ahead of the newest state
+  ok   worker 2 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps steady: the run flies through the take-off
+  worker 2 fps late: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 28, clock held 0
+  ok   worker 2 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps late: never more than one step ahead of the newest state
+  ok   worker 2 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps late: the run flies through the take-off
+  worker 2 fps ragged: 33 frames, take-off at 15.23 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 29, clock held 6
+  ok   worker 2 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps ragged: never more than one step ahead of the newest state
+  ok   worker 2 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps ragged: the run flies through the take-off
+  worker 2 fps slowworker: 28 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 30, clock held 0
+  ok   worker 2 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 2 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 2 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 2 fps slowworker: the run flies through the take-off
+  worker 5 fps steady: 31 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps steady: never more than one step ahead of the newest state
+  ok   worker 5 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps steady: the run flies through the take-off
+  worker 5 fps late: 32 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps late: never more than one step ahead of the newest state
+  ok   worker 5 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps late: the run flies through the take-off
+  worker 5 fps ragged: 41 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 5 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps ragged: never more than one step ahead of the newest state
+  ok   worker 5 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps ragged: the run flies through the take-off
+  worker 5 fps slowworker: 50 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 1, clock held 0
+  ok   worker 5 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 5 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 5 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 5 fps slowworker: the run flies through the take-off
+  worker 10 fps steady: 59 frames, take-off at 15.25 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps steady: never more than one step ahead of the newest state
+  ok   worker 10 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps steady: the run flies through the take-off
+  worker 10 fps late: 59 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps late: never more than one step ahead of the newest state
+  ok   worker 10 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps late: the run flies through the take-off
+  worker 10 fps ragged: 69 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 10 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps ragged: never more than one step ahead of the newest state
+  ok   worker 10 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps ragged: the run flies through the take-off
+  worker 10 fps slowworker: 96 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 2, clock held 0
+  ok   worker 10 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 10 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 10 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 10 fps slowworker: the run flies through the take-off
+  worker 30 fps steady: 155 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps steady: never more than one step ahead of the newest state
+  ok   worker 30 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps steady: the run flies through the take-off
+  worker 30 fps late: 160 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps late: never more than one step ahead of the newest state
+  ok   worker 30 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps late: the run flies through the take-off
+  worker 30 fps ragged: 155 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 0, clock held 0
+  ok   worker 30 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps ragged: never more than one step ahead of the newest state
+  ok   worker 30 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps ragged: the run flies through the take-off
+  worker 30 fps slowworker: 249 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; starved 2, clock held 2
+  ok   worker 30 fps slowworker: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   worker 30 fps slowworker: never more than one step ahead of the newest state
+  ok   worker 30 fps slowworker: within one step's travel of the solver's own CG at the drawn time
+  ok   worker 30 fps slowworker: the run flies through the take-off
+  inline 2 fps steady: 447 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps steady: never more than one step ahead of the newest state
+  ok   inline 2 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps steady: the run flies through the take-off
+  inline 2 fps late: 447 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps late: never more than one step ahead of the newest state
+  ok   inline 2 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps late: the run flies through the take-off
+  inline 2 fps ragged: 355 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 2 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 2 fps ragged: never more than one step ahead of the newest state
+  ok   inline 2 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 2 fps ragged: the run flies through the take-off
+  inline 5 fps steady: 109 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps steady: never more than one step ahead of the newest state
+  ok   inline 5 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps steady: the run flies through the take-off
+  inline 5 fps late: 109 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps late: never more than one step ahead of the newest state
+  ok   inline 5 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps late: the run flies through the take-off
+  inline 5 fps ragged: 117 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 5 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 5 fps ragged: never more than one step ahead of the newest state
+  ok   inline 5 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 5 fps ragged: the run flies through the take-off
+  inline 10 fps steady: 104 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps steady: never more than one step ahead of the newest state
+  ok   inline 10 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps steady: the run flies through the take-off
+  inline 10 fps late: 105 frames, take-off at 15.22 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps late: never more than one step ahead of the newest state
+  ok   inline 10 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps late: the run flies through the take-off
+  inline 10 fps ragged: 107 frames, take-off at 15.20 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 10 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 10 fps ragged: never more than one step ahead of the newest state
+  ok   inline 10 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 10 fps ragged: the run flies through the take-off
+  inline 30 fps steady: 161 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps steady: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps steady: never more than one step ahead of the newest state
+  ok   inline 30 fps steady: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps steady: the run flies through the take-off
+  inline 30 fps late: 157 frames, take-off at 15.17 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps late: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps late: never more than one step ahead of the newest state
+  ok   inline 30 fps late: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps late: the run flies through the take-off
+  inline 30 fps ragged: 161 frames, take-off at 15.18 s; backward frames 0; past a step ahead 0.00 mm; off the solver 0.00 steps; pair held 0
+  ok   inline 30 fps ragged: the drawn CG never moves backward along the motion (>= -0.5 mm), the drawn clock never back
+  ok   inline 30 fps ragged: never more than one step ahead of the newest state
+  ok   inline 30 fps ragged: within one step's travel of the solver's own CG at the drawn time
+  ok   inline 30 fps ragged: the run flies through the take-off
+  THE OLD CLOCK (?poseback=0), worker 2 fps ragged: backward frames 5, worst 1302.99 mm (at 13.03 s 592.34 mm, 14.35 s 422.32 mm, 14.95 s 815.19 mm, 16.77 s 868.91 mm, 17.53 s 1302.99 mm)
+  ok   the instrument sees the bug: the old clock draws the aeroplane backward at 2 fps (worst 1302.99 mm)
+  ok   even 60 fps, worker: the drawn pose the SAME BITS with the G1530 clock and without (e542d6b0:450 / e542d6b0:450), clock held 0 frames, none backward
+  ok   even 60 fps, inline: the pair never held an alpha (0), none backward - POSE-SMOOTH's draws as they were
+  ok   even 30 fps, worker: the drawn pose the SAME BITS with the G1530 clock and without (32ccef5b:225 / 32ccef5b:225), clock held 0 frames, none backward
+  ok   even 30 fps, inline: the pair never held an alpha (0), none backward - POSE-SMOOTH's draws as they were
+  ok   the view on hand-made snapshots (drawn x mm: in the ring, starved, two frames after the host re-anchored): G1530 517 833 833 950 - never back; the old clock 517 833 780 950 - back
+  ok   the view on hand-made snapshots (drawn x mm: in the ring, starved, a PAUSE, two frames after the host re-anchored): G1530 517 833 833 833 950 - never back; the old clock 517 833 667 780 950 - back
+  ok   the inline pair: drawn at 0.8, then asked 0.3 on the same pair -> 0.8 (held 1); a new pair at 0.3 -> 1.3
+  (63.0 s, 35 runs on 3 threads)
+GATE POSEBACK: PASS
+=== MUDLADDER ===
+A. the rungs
+  ok   dirt (weather): dry dirt / firm mud / soft mud, the ruts x 0.85 / 1 / 1.3 (6 0 0.85 | 11 1 1 | 12 2 1.3)
+  ok   grass (weather): dry / wet (0 / 13)
+  ok   sand (weather): dry / wet (firmer: its ruts x 0.9) (7 0 1 | 14 1 0.9)
+  ok   the dirt climbs the ladder as the soil wets, never back
+  ok   the darkening at saturation: sand <= 10 %, grass <= 12 %, dirt <= 30 %
+  ok   a fixed code is itself, whatever the soil
+  ok   the rows: wet grass and wet sand; a weather code unresolved reads its dry rung
+  ok   wet grass brakes worse than dry, wet sand rolls easier than dry
+B. the island
+  ok   the New Community Runway and the Hiking Strip (the showcase) are dirt (weather) (dirtwx, dirtwx)
+  ok   the Old Community Runway is gravel (the user's AFB (30)) (gravel)
+  ok   world.setGround holds both on dirt / firm mud / soft mud; every other strip as it was (dry 6/6, firm 11/11, soft 12/12)
+  ok   the grass and sand (weather) strips stay on their rungs: nv_strip grasswx 0/13/13, w11 grasswx 0/13/13, w13 grasswx 0/13/13, w17 grasswx 0/0/0, w18 sandwx 7/14/14, w21 sandwx 7/14/14
+  ok   let go: the weather's (the sandbox day: dry)
+  ok   the plan has a storm day (2026-05-27)
+  ok   the storm day (2026-05-27) at 17:00: the New Community Runway is soft mud (surface 12, the dirt's water 0.90)
+  ok   the days after walk it back to dirt (within five) (+1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00))
+       the walk: storm 17:00 12 (0.90), +1d 6 (0.47), +2d 6 (0.09), +3d 6 (0.04), +4d 6 (0.01), +5d 6 (0.00), +6d 6 (0.00)
+  ok   the pilot plans on the rung (world.surfaceNow: the weather code now, a fixed code itself)
+  ok   the pilot's three strip rows read the rung
+C. the wheels
+  ok   dirt (weather) on each rung rolls bit for bit as dirt / firm mud / soft mud
+       the Cub to 0.9 Vs: dirt 63 m, firm mud 65 m, soft mud 80 m
+  ok   dirt < firm mud < soft mud (soft at least 1.2 x dirt: soft ground costs 20-50 %) (63 m / 65 m / 80 m, x1.27)
+  ok   sand (weather) wet rolls as wet sand, shorter than dry sand (74 m dry / 64 m wet)
+  ok   grass (weather) wet brakes as wet grass, longer than dry (from 0.6 Vs to a stop) (10 m dry / 20 m wet)
+D. the bumps
+  ok   the ground on its box is the record's + (wear - 1) x the worn relief, exactly (soft 1.4e-14, dry 1.4e-14 m over 20370 points)
+  ok   the deepest trough: soft mud cuts it deeper, dry dirt firms it (worn 10.9 / 12.8 / 16.6 cm (dry / firm / soft))
+  ok   the ceiling holds the ground on every rung (300 rectangles a rung)
+  ok   off the box nothing moves
+  ok   sand (weather) on the same strip: wet, its worn relief x 0.9 (the trough fills a little) (1.32 mm where the relief is -1.3 cm)
+  ok   the field names its worn relief and the shader rows scale by it
+E. the colour
+  ok   the pavement names the rung's colour (groundWxMult, groundWxColor, setGroundWx)
+  ok   a soaked dirt strip is drawn - and throws - the mud's own colour (0.070 0.061 0.053 = mud 0.070 0.061 0.053)
+  ok   wet sand a shade darker, no more (<= 10 %) (10.0 %)
+  ok   firm mud drawn between the dirt and the mud (0.580 > 0.302 > 0.063)
+  ok   the projections take the strip's rung colour (app.js: world.wxAt -> PAVEMENT.groundWxColor -> the dust's setGround)
+  ok   a weather dirt strip on a mud rung throws mud
+  ok   the dust and the puddles read the world's soil (the override included)
+  ok   the drawn strip follows its rung (render_world: the row re-applied, a bumpy one re-draped)
+  ok   a weather look's pavement carries its code (PAVEMENT.resolve -> make's wx), a fixed one none (22 / 0)
+  ok   every pavement of a weather look is re-tinted on its rung - the strips by their owner (re-draped), the aprons, pads and roads by the tick
+F. the override reaches the worker
+  ok   setGround is replayed on the physics worker's world (as setDay)
+  ok   and handed at a flight's start
+  ok   a bad level lets go (the weather's)
+G. the world editor (A0 for the user, 16 Nov: every new world setting editable in the world rail)
+  ok   the ladder's 17 numbers, each with its range, the shipped ones inside it
+  ok   shipped: S 0.7 is firm mud
+  ok   world.setGroundLadder moves the rung (firm mud from 0.9: S 0.7 is dirt) and counts a version
+  ok   clamped: soft mud never under firm, an unknown key ignored, a value held to its range ({"mudFirm":0.9,"mudSoft":0.9,"darkSand":0.4})
+  ok   null: back to the shipped ladder
+  ok   the soft-mud ruts knob (1.3 -> 1.6) deepens the showcase's trough by 0.3 x its worn relief, at once (4.0 mm)
+  ok   the override's water is a knob ('soft' held at 0.7 instead: the strip is firm mud)
+  ok   the ladder reaches the physics worker: replayed, and handed at a flight's start
+  ok   the world rail's RUNWAYS carries a 'weather ladder' block, set through the world
+  ok   kept in THE LOOK (the delta against the shipped) and put back at boot / import
+  ok   exported (its changes and where they go) and reset
+  ok   the drawn strips and aprons re-apply when the numbers move (the version in their keys)
+  ok   the editor names a weather code (a wheels property on one no longer reads '?') and offers it
+  ok   a wet grass strip keeps its tufts (the cover's landBy takes GRASS_WET)
+  ok   the editor's save keeps the ladder on w7 and w8 (saved, composed, saved again) (dirtwx/20/0.4 dirtwx/20/0.6 | dirtwx/20/0.4 dirtwx/20/0.6)
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (34 s, 57 checks)
+GATE MUDLADDER: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+
+──────── summary ────────
+INPUT     PASS    61.8 s
+SKIS      PASS   154.9 s
+DMGSKIN   PASS    89.3 s
+POSEBACK  PASS    63.3 s
+MUDLADDER PASS    34.3 s
+CONTRACTS PASS    32.4 s
+total            436.0 s
+wall             307.6 s  (jobs 2)
+
+BATTERY: PASS

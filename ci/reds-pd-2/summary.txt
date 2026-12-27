@@ -1,5 +1,5 @@
 reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 7 of 22 lines done; updated 05:47:18Z
+RUNNING (WORKER-10, its own container, one lane): 8 of 22 lines done; updated 05:52:28Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -14,12 +14,12 @@ GFX PASS  | GATE GFX: PASS
 ATMO PASS  | GATE ATMO: PASS
 DMGOCCUPANT PASS  | GATE DMGOCCUPANT: PASS
 DRIVETRAFFIC PASS  | GATE DRIVETRAFFIC: PASS
-MUDLADDER pending (line 08)
-CONTRACTS pending (line 08)
-POSEBACK pending (line 08)
-DMGSKIN pending (line 08)
-INPUT pending (line 08)
-SKIS pending (line 08)
+MUDLADDER PASS  | GATE MUDLADDER: PASS
+CONTRACTS PASS  | GATE CONTRACTS: PASS
+POSEBACK PASS  | GATE POSEBACK: PASS
+DMGSKIN PASS  | GATE DMGSKIN: PASS
+INPUT PASS  | GATE INPUT: PASS
+SKIS PASS  | GATE SKIS: PASS
 PLAYER pending (line 09)
 ENERGY pending (line 09)
 CREWSEATS pending (line 09)
@@ -69,4 +69,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   LIVERYFRAME SKIPPED-BROWSER
   UILAYER SKIPPED-BROWSER
 
-counts so far: PASS 9 / FAIL 1 / NO VERDICT 0 / SKIPPED 5
+counts so far: PASS 15 / FAIL 1 / NO VERDICT 0 / SKIPPED 5
