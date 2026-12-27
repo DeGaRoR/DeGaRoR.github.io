@@ -1,3 +1,2 @@
-RUNNING deform-mount5 (WORKER-6): steps so far
-HEAD 253a223c70 parent c64c26664b
-build rc 0 20:50:43
+RESTARTED on a74c60d3a6 (WORKER-6, 2026-12-27T20:53:34Z)
+RUNNING deform-mount5

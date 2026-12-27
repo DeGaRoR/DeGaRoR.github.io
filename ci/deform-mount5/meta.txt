@@ -1,3 +1,3 @@
-SHA 253a223c703df8b0b8404861d20ce5f95febfafa (want 253a223c703df8b0b8404861d20ce5f95febfafa; claude/scratch-deform-mount5), a fresh detached worktree; git status lines: 0
-cmd, from the repo root: bash ci_tools/deform-mount5/run.sh, run as /tmp/m5_run.sh = run.sh with DMGCERT taken out of its gates line (run_diff.txt): SKIPPED-TIMING, tools/_dmg_cert_check.js:211 yes(c.cacheSame && c.cacheMs < 50 ...), cacheMs timed by Date.now; this worker's brief from the user refuses timing gates
-nproc 4, node v22.24.0, start 2026-12-27T20:50:38Z
+SHA a74c60d3a619e04ac457b800fe40d7e60ba0b617 (want a74c60d3a619e04ac457b800fe40d7e60ba0b617; claude/scratch-deform-mount5), a fresh detached worktree; git status lines: 0
+cmd, from the repo root: bash ci_tools/deform-mount5/run.sh, as written (A0's corrected ref: DMGCERT is out of its gates line). RESTARTED: the first try on 253a223c7 (20:48Z) was stopped by WORKER-6 and is superseded
+nproc 4, node v22.24.0, start 2026-12-27T20:53:34Z

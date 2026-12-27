@@ -1,6 +1,0 @@
-CARD twin_otter_v2_2026-12-24.json | FLIGHT n 114 nb 484 m 3811.269 k 5.653872083e+9 L0 0.000000 | lumped 26
-  stamped A spawn  : past 1.0 0 | 0.44c AXLEL-S2BL gear/fitting lim 17699 ; 0.44c AXLER-S2BR gear/fitting lim 17699 ; 0.35c MNTR-WR fus/fitting lim 95274 ; 0.35c MNTL-WR fus/fitting lim 95274
-  stamped B settled: past 1.0 0 | 
-  stamped C 1 m/s  : past 1.0 0 | 0.37c MNTL-WR fus/fitting lim 95274 ; 0.37c MNTR-WR fus/fitting lim 95274 ; 0.36c AXLER-S3BR gear/fitting lim 30459 ; 0.36c AXLEL-S3BL gear/fitting lim 30459
-  raw     B settled: past 1.0 0 | 
-CARD baron_2026-12-20.json | FLIGHT n 118 nb 530 m 1264.626 k 2.265130565e+9 L0 0.000000 | lumped 26
