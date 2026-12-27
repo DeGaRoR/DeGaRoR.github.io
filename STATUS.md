@@ -1,14 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T10:47:55Z (UTC)
+- updated: 2026-12-27T11:01:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: truexg-3 master HERE
-- last progress: 10:47Z truexg-3 master side running (ETA ~12:50Z)
-- queue: ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
+- running job: reds-b12r-1 HERE
+- last progress: 11:01Z re-order: b12r-1 now, b4c-5b next, truexg-3 master last
+- queue: reds-b12r-1 (* A0 REDS: claude/scratch-reds-b4b12 96dac4b3f4, the cowl-fix readers; the 15:00 freeze hangs on it; 7 lines): RUNNING HERE since 10:59Z; DMGDETERMINISM out of its line (browser page part), run after alone in its no-browser mode
+reds-b4c-5b (* A0 REDS: 856f1b8187 split 5b; 9 lines): after b12r-1, chained; DMGGLASS = SKIPPED-BROWSER
+truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED again 10:57Z; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole LAST, after b4c-5b, chained
+ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
-truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): master side 129e7b9ce3 RUNNING HERE since 10:47Z (card side whole (36 GATE lines, WINGFLEX FAIL (1)), pushed); needed by 13:30Z
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
