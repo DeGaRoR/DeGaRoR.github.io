@@ -30,3 +30,12 @@ GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev
   the crash, worker {"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"} / inline {"damaged":true,"broken":113,"separated":[],"why":"the fuselage broke"} (the broken count is reported: two runs of one crash are not one run)
   ok    .structural.damaged equal inline and under the worker for the same crash (true; why "the fuselage broke" / "the fuselage broke")
   the hard landing, worker {"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"} at 6 m/s / inline {"damaged":true,"broken":15,"separated":[],"why":"the landing gear broke"} at 6 m/s
+  worker (damage OFF): the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker (damage OFF): the hard landing null
+  worker (damage OFF): the crash {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}},"brokeUp":false,"eyeCut":null,"crewOff":false,"crew":[true],"wreck":false,"over":false,"card":{"hidden":true,"cls":"cdCard cdHandle bad"},"award":null,"crewEnd":[true]}
+  worker (damage OFF): Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker (damage OFF): the clean landing: { damaged: false }
+  ok    worker (damage OFF): the clean landing arrives (certified as before)
+  ok    worker (damage OFF): damage OFF: the crash reads { damaged: false }
+  ok    worker (damage OFF): damage OFF: the crew untouched
+GATE DMGCRASHUI: PASS
