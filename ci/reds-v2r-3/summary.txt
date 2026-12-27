@@ -1,1 +1,1 @@
-RUNNING reds-v2r-3: queued 11:26 UTC, read (b4c/reds-v2r-3.txt from 58f4e508a, 9 lines); order here: reds-b4c-2 (running) > reds-tw-2 > reds-v2r-3
+DROPPED reds-v2r-3 here (11:43 UTC, A0 REDS: Brutus-4 v3; its gates are inside reds-v3c-*). Never started on this worker; nothing run
