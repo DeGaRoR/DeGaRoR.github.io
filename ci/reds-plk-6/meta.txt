@@ -1,0 +1,4 @@
+job: reds-plk-6 (* A0 REDS, A0's order: A0's ask for Brutus-4: the full count of claude/plant-look-1, right after reds-rrf-6)
+ref: 7d8ae4b9188664a39cbaecbaeda25fe208c19350; git rev-parse HEAD in the worktree = 7d8ae4b9188664a39cbaecbaeda25fe208c19350
+list: plk/reds-plk-6.txt @ 4e7fb62aa89192ebdf583f4d48b1c3063a9690bd
+utc start 2026-12-27T02:22:09Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud), one lane, nothing beside it, no helper
