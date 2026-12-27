@@ -1,4 +1,5 @@
 RUNNING reds-dp-1 - PASS 43 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+(status 10:58:00Z: line 14, the last, still running - 7/10 jobs done · running ARCHETYPES/2 606 s, ARCHETYPES/3 184 s; no gate over its wall: run_gates_long allows 10800 s a gate)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -61,3 +62,10 @@ RUNNING reds-dp-1 - PASS 43 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows 
   STOL            GATE STOL: PASS   [line_13]
   ENGINELESS      GATE ENGINELESS: PASS   [line_13]
   JOIN            GATE JOIN: PASS   [line_13]
+== line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,DMGCLUSTERS,ARCHETYPES,GARAGEIDS,CLOUD,DMGGEAR
+  PARKED          (its line is still running)
+  DMGCLUSTERS     (its line is still running)
+  ARCHETYPES      (its line is still running)
+  GARAGEIDS       (its line is still running)
+  CLOUD           (its line is still running)
+  DMGGEAR         (its line is still running)

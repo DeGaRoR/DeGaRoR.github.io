@@ -1,0 +1,155 @@
+[run_gates] 0/10 jobs done · running DMGGEAR 30 s
+[run_gates] 0/10 jobs done · running DMGGEAR 60 s
+[run_gates] 0/10 jobs done · running DMGGEAR 90 s
+[run_gates] 0/10 jobs done · running DMGGEAR 120 s
+[run_gates] 0/10 jobs done · running DMGGEAR 150 s
+[run_gates] 0/10 jobs done · running DMGGEAR 180 s
+[run_gates] 0/10 jobs done · running DMGGEAR 210 s
+[run_gates] 0/10 jobs done · running DMGGEAR 240 s
+[run_gates] 0/10 jobs done · running DMGGEAR 270 s
+[run_gates] 0/10 jobs done · running DMGGEAR 300 s
+[run_gates] 0/10 jobs done · running DMGGEAR 330 s
+[run_gates] 0/10 jobs done · running DMGGEAR 360 s
+[run_gates] 0/10 jobs done · running DMGGEAR 390 s
+[run_gates] 0/10 jobs done · running DMGGEAR 420 s
+[run_gates] 0/10 jobs done · running DMGGEAR 450 s
+[run_gates] 0/10 jobs done · running DMGGEAR 480 s
+[run_gates] 0/10 jobs done · running DMGGEAR 510 s
+[run_gates] 0/10 jobs done · running DMGGEAR 541 s
+[run_gates] 0/10 jobs done · running DMGGEAR 571 s
+[run_gates] 0/10 jobs done · running DMGGEAR 601 s
+[run_gates] 0/10 jobs done · running DMGGEAR 631 s
+[run_gates] 0/10 jobs done · running DMGGEAR 661 s
+[run_gates] 0/10 jobs done · running DMGGEAR 691 s
+[run_gates] 0/10 jobs done · running DMGGEAR 721 s
+[run_gates] 0/10 jobs done · running DMGGEAR 751 s
+[run_gates] 0/10 jobs done · running DMGGEAR 781 s
+[run_gates] 0/10 jobs done · running DMGGEAR 811 s
+[run_gates] 0/10 jobs done · running DMGGEAR 841 s
+[run_gates] 0/10 jobs done · running DMGGEAR 871 s
+[run_gates] 0/10 jobs done · running DMGGEAR 901 s
+[run_gates] 0/10 jobs done · running DMGGEAR 931 s
+[run_gates] 0/10 jobs done · running DMGGEAR 961 s
+[run_gates] 0/10 jobs done · running DMGGEAR 991 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1021 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1051 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1081 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1111 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1141 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1171 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1201 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1231 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1261 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1291 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1321 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1351 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1381 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1411 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1441 s
+[run_gates] 0/10 jobs done · running DMGGEAR 1471 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 3 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 33 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 63 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 93 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 123 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 153 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 183 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 213 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 243 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 273 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 303 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 333 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 363 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 393 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 423 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 453 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 483 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 513 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 543 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 573 s
+[run_gates] 1/10 jobs done · running DMGCLUSTERS 603 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 16 s, GARAGEIDS/1 16 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 46 s, GARAGEIDS/1 46 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 76 s, GARAGEIDS/1 76 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 106 s, GARAGEIDS/1 106 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 136 s, GARAGEIDS/1 136 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 166 s, GARAGEIDS/1 166 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 196 s, GARAGEIDS/1 196 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 226 s, GARAGEIDS/1 226 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 256 s, GARAGEIDS/1 256 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 286 s, GARAGEIDS/1 286 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 316 s, GARAGEIDS/1 316 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 346 s, GARAGEIDS/1 346 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 376 s, GARAGEIDS/1 376 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 406 s, GARAGEIDS/1 406 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 436 s, GARAGEIDS/1 436 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 466 s, GARAGEIDS/1 466 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 496 s, GARAGEIDS/1 496 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 526 s, GARAGEIDS/1 526 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 556 s, GARAGEIDS/1 556 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 586 s, GARAGEIDS/1 586 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 616 s, GARAGEIDS/1 616 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 646 s, GARAGEIDS/1 646 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 676 s, GARAGEIDS/1 676 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 706 s, GARAGEIDS/1 706 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 736 s, GARAGEIDS/1 736 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 766 s, GARAGEIDS/1 766 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 796 s, GARAGEIDS/1 796 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 826 s, GARAGEIDS/1 826 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 856 s, GARAGEIDS/1 856 s
+[run_gates] 2/10 jobs done · running GARAGEIDS/0 887 s, GARAGEIDS/1 887 s
+[run_gates] 3/10 jobs done · running GARAGEIDS/0 917 s, PARKED 9 s
+[run_gates] 3/10 jobs done · running GARAGEIDS/0 947 s, PARKED 39 s
+[run_gates] 3/10 jobs done · running GARAGEIDS/0 977 s, PARKED 69 s
+[run_gates] 3/10 jobs done · running GARAGEIDS/0 1007 s, PARKED 99 s
+[run_gates] 3/10 jobs done · running GARAGEIDS/0 1037 s, PARKED 129 s
+[run_gates] 4/10 jobs done · running PARKED 159 s, ARCHETYPES/0 10 s
+[run_gates] 4/10 jobs done · running PARKED 189 s, ARCHETYPES/0 40 s
+[run_gates] 4/10 jobs done · running PARKED 220 s, ARCHETYPES/0 70 s
+[run_gates] 4/10 jobs done · running PARKED 250 s, ARCHETYPES/0 100 s
+[run_gates] 4/10 jobs done · running PARKED 280 s, ARCHETYPES/0 130 s
+[run_gates] 4/10 jobs done · running PARKED 310 s, ARCHETYPES/0 160 s
+[run_gates] 4/10 jobs done · running PARKED 340 s, ARCHETYPES/0 190 s
+[run_gates] 4/10 jobs done · running PARKED 370 s, ARCHETYPES/0 220 s
+[run_gates] 4/10 jobs done · running PARKED 400 s, ARCHETYPES/0 250 s
+[run_gates] 4/10 jobs done · running PARKED 430 s, ARCHETYPES/0 280 s
+[run_gates] 4/10 jobs done · running PARKED 460 s, ARCHETYPES/0 310 s
+[run_gates] 4/10 jobs done · running PARKED 490 s, ARCHETYPES/0 340 s
+[run_gates] 4/10 jobs done · running PARKED 520 s, ARCHETYPES/0 370 s
+[run_gates] 4/10 jobs done · running PARKED 550 s, ARCHETYPES/0 400 s
+[run_gates] 4/10 jobs done · running PARKED 580 s, ARCHETYPES/0 430 s
+[run_gates] 4/10 jobs done · running PARKED 610 s, ARCHETYPES/0 460 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 490 s, ARCHETYPES/1 11 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 520 s, ARCHETYPES/1 41 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 550 s, ARCHETYPES/1 71 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 580 s, ARCHETYPES/1 101 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 610 s, ARCHETYPES/1 131 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 640 s, ARCHETYPES/1 161 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 670 s, ARCHETYPES/1 191 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 700 s, ARCHETYPES/1 221 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 730 s, ARCHETYPES/1 251 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 760 s, ARCHETYPES/1 281 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 790 s, ARCHETYPES/1 311 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 820 s, ARCHETYPES/1 341 s
+[run_gates] 5/10 jobs done · running ARCHETYPES/0 850 s, ARCHETYPES/1 371 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 401 s, ARCHETYPES/2 5 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 431 s, ARCHETYPES/2 35 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 461 s, ARCHETYPES/2 66 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 491 s, ARCHETYPES/2 96 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 521 s, ARCHETYPES/2 126 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 551 s, ARCHETYPES/2 156 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 581 s, ARCHETYPES/2 186 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 611 s, ARCHETYPES/2 216 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 641 s, ARCHETYPES/2 246 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 671 s, ARCHETYPES/2 276 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 701 s, ARCHETYPES/2 306 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 731 s, ARCHETYPES/2 336 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 761 s, ARCHETYPES/2 366 s
+[run_gates] 6/10 jobs done · running ARCHETYPES/1 791 s, ARCHETYPES/2 396 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 426 s, ARCHETYPES/3 3 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 456 s, ARCHETYPES/3 33 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 486 s, ARCHETYPES/3 63 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 516 s, ARCHETYPES/3 93 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 546 s, ARCHETYPES/3 124 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 576 s, ARCHETYPES/3 154 s
+[run_gates] 7/10 jobs done · running ARCHETYPES/2 606 s, ARCHETYPES/3 184 s
