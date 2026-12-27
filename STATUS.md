@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:38:00Z (UTC)
+- updated: 2026-12-27T18:28:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T16:38:00Z livery-ws665-2 DONE @7ae131e; ../livery-ws665-wt removed; standing by
+- running: planes-specvcage-1 (alone)
+- last progress: 2026-12-27T18:28:00Z planes-specvcage-1 starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 16:36Z 27 Dec).
