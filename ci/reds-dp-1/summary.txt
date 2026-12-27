@@ -1,4 +1,4 @@
-RUNNING reds-dp-1 - PASS 9 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows word for word below)
+RUNNING reds-dp-1 - PASS 15 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -6,7 +6,7 @@ RUNNING reds-dp-1 - PASS 9 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows w
 == line 4: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
   (not a gate line) - the tail: [WORKER-5] rc 0 at 09:06:36Z
 == line 5: node --max-old-space-size=4096 tools/_dragpause_check.js --selftest   # GATE DRAGPAUSE (+ its selftest)
-  NO VERDICT (no GATE line) - red
+  SKIPPED on * A0 REDS's word (line 6 runs DRAGPAUSE through run_gates)
 == line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAGPAUSE,HISTORY
   DRAGPAUSE       GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo | GATE DRAGPAUSE: PASS   [line_6]
   HISTORY         GATE HISTORY: PASS   [line_6]
@@ -17,3 +17,10 @@ RUNNING reds-dp-1 - PASS 9 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows w
   ENGINEDIALS     GATE ENGINEDIALS: PASS   [line_7]
   ENGINE          GATE ENGINE: PASS   [line_7]
   PANEL           GATE PANEL: PASS   [line_7]
+== line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTER,SAVE,TECH,LIVERYSTROKE,PROCURE,LIVERY10
+  STARTER         GATE STARTER: PASS   [line_8]
+  SAVE            GATE SAVE: PASS   [line_8]
+  TECH            GATE TECH: PASS   [line_8]
+  LIVERYSTROKE    GATE LIVERYSTROKE: PASS   [line_8]
+  PROCURE         GATE PROCURE: PASS   [line_8]
+  LIVERY10        GATE LIVERY10: PASS   [line_8]
