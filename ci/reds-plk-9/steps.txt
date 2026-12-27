@@ -32,3 +32,5 @@ line 11 start 05:37:53Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 11 exit 0 05:54:13Z
 line 12 start 05:54:15Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,WXMENU
 PAUSED at 05:54:21Z after line 11, by A0 REDS's order (noseanchor-3b-cut goes first). Line 12 resumes whole after it.
+line 12 start 06:13:23Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDNAME,FLYPOSE,WXMENU
+line 12 exit 0 06:14:57Z
