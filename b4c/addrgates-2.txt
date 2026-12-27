@@ -1,0 +1,13 @@
+# JOB addrgates-2 (* A0 REDS 27 Dec, A0): Garage's ADDR-GATES-2 (open-tag break proven, PLANETHUMB 2 old inert breaks revived; parent bd71051ffc) on top of Brutus-4 v4 = 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 (claude/garage-addrgates-2, parent 1f54c4e357). UPDATE P9 learns PICADDR's longer tag script (+3 page sabotages), CANDIDATES the addressed index read (+1 mutant), PLANETHUMB's inert break revived. Expect: all 4 PASS, all 4 --selftest PASS (every sabotage red).
+git -c gc.auto=0 fetch -q origin claude/garage-addrgates-2
+git checkout -q -f --detach 988c9efe433b3b28270beef4fb4ff7c5bffbfca6
+test "$(git rev-parse HEAD)" = 988c9efe433b3b28270beef4fb4ff7c5bffbfca6
+node tools/build.js   # testing only, NEVER commit
+grep -c "window.FLYDIY_MEDIA_H" index.html dev.html
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=UPDATE,CANDIDATES,PLANETHUMB,MEDIA
+node tools/_update_check.js --selftest
+node tools/_update_check.js --selftest --pages=.
+node tools/_candidates_check.js --selftest
+node tools/_plane_thumb_check.js --selftest
+node tools/_media_check.js --selftest
+# out=claude/ci-results-addrgates-2: push after EVERY line. NO HELPER, OWN CONTAINER. ~15-20 min.
