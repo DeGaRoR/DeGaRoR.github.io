@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T12:52:16Z
+# WORKER-1 status, 2026-12-27T13:32:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,7 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- reds-v3c-9b  ref=a5d7d649bee8e0d25db41dbf9ed3c306165183da
+- browser-v4-1  ref=1f54c4e357063b27a04859c06bb21b45ba1330f2
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -943,6 +943,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:36Z A0 REDS: reds-v3c-1 lines 1-4 pushed (a5d7d649b; PAUSED after line 4 at 12:33Z for cloudsoft-v4): BUILT FAIL (before the build, expected), COMMITHYGIENE PASS. Line 4: GARAGETAPS, DMGCRASHUI, DMGDRIVE, LOAD PASS; ALTIPORT FAIL (2 of 4 shards FAIL (2)): 3 the doctored arrival, the Cub: under the strip, the guard caught it (calibration) (FINAL at 755.1 m MSL); 6 the user's Cub HOME > w11a: obstacle: a node inside an obstacle on 8 steps (max 1 nodes); 4 the metal Cessna HOME > tw_ski: off-strip, the landing roll left tw_ski; 4 the metal Cessna HOME > tw_skia: stopped with no fault (td run 250, offCentre 12.4, stopLeft 56); UNIFY FAIL (1 of 4 shards): TAIL the Cessna 172 (list:50) HOME>tw_ski, the game day 8 kt / 250 deg, the expert: FAULTS off-strip. CLOUDSOFT alone running now (0 other node/Chromium, 15082 MB available).
 - 12:52Z A0 REDS: reds-v3c-9b taken: list c7e3fb966b b4c/reds-v3c-9b.txt, a5d7d649b, own worktree, every line in order incl. its fetch/checkout/HEAD test, then build, 38 gates; queued right after reds-v3c-1 (resumed 12:50Z at line 5 of 14), before reds-eg-2.
 - 12:52Z A0 REDS: CLOUDSOFT V4 DONE: CLOUDSOFT PASS, ALONE (claude/ci-results-cloudsoft-v4 c48869adb; 1f54c4e35 claude/ci-input-brutus4-4, own worktree, built; 12:33-12:50Z). Before: 0 other node/Chromium processes, 15082 MB available; memory kills during it: 0. Rows word for word: ok 1 clouds.js: an unlinked depth texture re-bound before the copy, a throwing copy caught, a good one counted, draw() skips the clouds on a null depth; ok 2 page_rig.js: start({ args }) reaches Chrome's command line; [potato] and [aaoff] each: ok 3 the GL is SwiftShader (ANGLE Vulkan 1.3.0 SwiftShader Device (Subzero)); ok 4 the boot and fly(): flying, the AA rendering; ok 5 the scene target at zero samples with a depth texture ([aaoff]: the AA tier switched msaa4 -> off live, the page not reloaded); ok 6 the clouds live, the zero-sample copy ran 13 times in 12 frames, failed 0; ok 7 no page exception from the load through the frames (0). GATE CLOUDSOFT: PASS. (The first summary read PASS 0 by a stray ; in my gate list; recounted and pushed.)
+- 13:32Z A0 REDS: queue changed as asked. reds-v3c-9b DROPPED here (moves to W4), never started. browser-v4-1 queued right after reds-v3c-1: list 85a2f8e988 b4c/browser-v4-1.txt, 1f54c4e35 (v4), own worktree, every line in order (fetch, checkout -f, HEAD test, build, flight_core body-sha256 (expect 7d3e4d33f5ac8ec5)), then DMGGLASS, DMGDETERMINISM, SPLAT, COOKWAIT, LIVERYFRAME, GARAGEBUGS, PROGRAMS one at a time --jobs=1, a push after every gate; a gate that cannot read under SwiftShader is reported as its own line, never a pass. Then reds-eg-2, then fullt4-8. v3c-1 now: line 8 of 14, PASS 12 / FAIL 4 (BUILT expected, ALTIPORT, UNIFY, TREECRASH).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
