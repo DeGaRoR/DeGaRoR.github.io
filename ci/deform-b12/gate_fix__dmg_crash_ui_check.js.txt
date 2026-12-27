@@ -1,1 +1,15 @@
 GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+  worker: the clean landing {"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"arrival":{"arrived":true,"damaged":null,"structural":{"damaged":false,"broken":0,"separated":[],"why":null}}}
+  worker: the hard landing {"sink":6,"structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"structuralAfter":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"},"arrival":{"arrived":false,"damaged":"the landing gear broke","structural":{"damaged":true,"broken":13,"separated":[],"why":"the landing gear broke"}},"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck","rows":"<div><span>outcome</span><b>crashed</b></div><div><span>certificate</span><b class=\"warn\">Not certified - the aeroplane was damaged: the landing gear broke</b></div><div><span>Pilot</span><b>Heavy injuries</b></div><div><span>flight time</span><b>11 s</b></div><div><span>distance</span><b>0.0 km</b></div><div><span>peak strain</span><b class=\"warn\">4952.66 %</b></div>"},"award":null,"brokeUp":false}
+  worker: the crash {"structural":{"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"},"arrival":{"arrived":false,"damaged":"the fuselage broke","structural":{"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"}},"brokeUp":true,"eyeCut":null,"crewOff":true,"crew":[false],"wreck":true,"over":true,"card":{"hidden":false,"cls":"cdCard cdHandle bad wreck"},"award":null,"crewEnd":[false]}
+  worker: Fly again {"crew":[true],"structural":{"damaged":false,"broken":0,"separated":[],"why":null},"wreck":false}
+  ok    worker: the clean landing: { damaged: false }
+  ok    worker: the clean landing arrives (certified as before)
+  ok    worker: the hard landing (6 m/s: the landing gear broke, 13 broken) is no arrival
+  ok    worker: the card names it: "Not certified - the aeroplane was damaged: the landing gear broke"
+  ok    worker: the crash: {"damaged":true,"broken":106,"separated":[],"why":"the fuselage broke"}
+  ok    worker: the crash is no arrival
+  ok    worker: no award card over the crash
+  ok    worker: after Fly again: { damaged: false }
+  ok    worker: after the break-up no crew mesh is drawn (1 hidden)
+  ok    worker: after Fly again the crew is drawn as before (1 meshes)
