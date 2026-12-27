@@ -11,3 +11,6 @@ IDENTITY SYN: IDENTICAL (exit 0) - SYN SUMMARY IDENTICAL 168 probes, 2190286 ans
 NEG tight_cut on SYN (doctored x1, marker tight_cut): CAUGHT - 16 probes differ; e.g. MUT_tight_cut SYN:BOXON:synbox_w3_r: DIFF 455 of 3652, first at #39 (-650.967 -2427.983): A 3,1,6,w3 | B 6,0,6,w3|MUT_tight_cut SYN:BOXON:synbox_w3_l: DIFF 460 of 3652, first at #39 (-657.432 -2452.132): A 3,1,6,w3 | B 6,0,6,w3
 NEG shared_shoulders on SYN (doctored x1, marker shared_shoulders): CAUGHT - 17 probes differ; e.g. MUT_shared_shoulders SYN:REC:AERO:synbox_w3_r: DIFF 600 of 8910, first at #246 (-583.987 -2440.739): A 6,0,6,- | B 3,1,6,w3|MUT_shared_shoulders SYN:REC:CUT:synbox_w3_r: DIFF 24 of 984, first at #88 (-973.897 -2368.308): A 0,1,-1,w3 | B 0,1,-1,-
 NEG stale_trig on SYN (doctored x1, marker stale_trig): CAUGHT - 3 probes differ; e.g. MUT_stale_trig SYN:REAIM:synbox_w3_r: DIFF 978 of 3652, first at #39 (-650.967 -2427.983): A 6,0,6,w3 | B 3,1,6,w3|MUT_stale_trig SYN:REAIM:synbox_w3_l: DIFF 982 of 3652, first at #39 (-657.432 -2452.132): A 6,0,6,w3 | B 3,1,6,w3
+INFO stale_trig on REAL (doctored x1, marker stale_trig): NOT CAUGHT - 0 probes differ; e.g. 
+INFO tight_cut on REAL (doctored x1, marker tight_cut): NOT CAUGHT - 0 probes differ; e.g. 
+DONE
