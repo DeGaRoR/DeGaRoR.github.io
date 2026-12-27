@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T10:40:46Z (UTC)
+- updated: 2026-12-27T10:53:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-b4c-8 (from * A0 REDS, the Brutus-4 merged count) on 856f1b818 since 09:05Z, line 7 of 15 (started 10:37Z; lines 1-6 took 92 min, so est. end ~11:45Z)
-- last progress: 10:45Z: JOB reds-b12r-1 from A0 REDS taken; it goes after reds-b4c-8 and ahead of reds-tw-3 and seedfix-2-cloud (QUEUED @ dee0e528d). reds-b4c-8 is on line 7/15. Line 1's BUILT FAIL is on the tree as committed: the outputs were last built in 129e7b9ce, 31 build inputs moved since, and handbook.77c5e16d.js is a stray committed file
+- last progress: 10:53Z: change from A0 REDS taken. reds-b12r-1 is dropped (moved to W7) and its DROPPED line is pushed @ 748adf59c. reds-v2r-1 (Brutus-4 v2, 4d9dceeeb, 33 node gates) is armed right after reds-b4c-8, then reds-tw-3, then seedfix-2-cloud. reds-b4c-8 is on line 7/15
 - queue: 0b. reds-b4c-8 (from * A0 REDS: THE BRUTUS-4 MERGED COUNT): b4c/reds-b4c-8.txt @ claude/reds-full-jobs 7477f2b352 on claude/ci-input-brutus4-1 856f1b818, 15 lines, 56 gates + 5 DERIVED (~127 min; GARAGEBUGS SKIPPED-BROWSER); out claude/ci-results-reds-b4c-8 - RUNNING since 09:05Z
-0b2. reds-b12r-1 (from * A0 REDS: a Brutus-4 candidate, needed by 14:00Z): b4c/reds-b12r-1.txt @ claude/reds-full-jobs f0cf64d9f3 on claude/scratch-reds-b4b12 96dac4b3f (Brutus-4 + Deform's cowl fix), 7 lines, 17 gates (~62 min; DMGDETERMINISM SKIPPED-BROWSER: its part 4 launches Chromium); out claude/ci-results-reds-b12r-1 - QUEUED @ dee0e528d; armed right after reds-b4c-8 (est. start ~11:45Z, DONE ~12:50Z)
-0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after reds-b12r-1 (A0 REDS put b12r ahead of it; est. start ~12:50Z, so twbig ~15:20Z, later than the 13:30Z A0 asked)
+0b2. reds-v2r-1 (from * A0 REDS: Brutus-4 v2; replaces reds-b12r-1, which moved to W7): b4c/reds-v2r-1.txt @ claude/reds-full-jobs 58f4e508af on claude/ci-input-brutus4-2 4d9dceeeb, 9 lines, 33 gates, all node only (~61 min); out claude/ci-results-reds-v2r-1 (RUNNING pushed at its start) - armed right after reds-b4c-8 (est. start ~11:45Z, DONE ~12:50Z)
+0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after reds-v2r-1 (A0 REDS put v2r ahead of it; est. start ~12:50Z, so twbig ~15:20Z, later than the 13:30Z A0 asked)
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after reds-tw-3; its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
@@ -149,3 +149,4 @@
 - A0 REDS (27 Dec ~00:30Z, reds-rc-3): 'if your container has a browser, also run CLOUDSOFT at the end' - DECLINED: the user's standing rule for this worker is node only (refuse browser gates, write SKIPPED-BROWSER), whatever the container holds. rc-3's own 15 gates need no browser, so nothing in the list is skipped. 'No SKIPPED-TIMING': nothing in rc-3 is timing-skipped (see the earlier note on the timing rule).
 - skisdiag-1 (* Planes): DROPPED before it started - Planes found the cause and replaced it with floatcg2-1 - DROPPED line on claude/ci-results-skisdiag-1 @ 20436ae4d
 - reds-gc-3 (from * A0 REDS, GROUND-CEIL-2's count on d589807ee): DROPPED by A0 REDS before it started (A0 cut GROUND-CEIL's count; covered by two other lists). Not run. DROPPED @ b3c99fbdf on claude/ci-results-reds-gc-3
+- reds-b12r-1 (from * A0 REDS): DROPPED 10:55Z on A0 REDS's word (moved to W7) before it started; DROPPED line @ 748adf59c on claude/ci-results-reds-b12r-1
