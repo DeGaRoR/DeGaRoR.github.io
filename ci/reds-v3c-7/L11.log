@@ -1,0 +1,170 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANEL,PROJECTS,WINGSMITH,PACE,REFBLOCK,GLLOSS
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANEL,PROJECTS,WINGSMITH,PACE,REFBLOCK,GLLOSS
+# HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da checked; UTC start 2026-12-27T13:27:51Z
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+=== GLLOSS ===
+GATE GLLOSS
+  ok   1a no loss: the header says nothing of one
+  ok   1b the loss is an event with its time, the canvas, where, the preset and the browser's reason ([61234,"contextlost",null,"c, flight, retro, GPU reset"])
+  ok   1c the event and the header are in the store at once, not at its next 5 s
+  ok   1d the restore too; the header holds both, with the clock time
+  ok   1e after the reload the new session's header names the loss of the session before
+  ok   1f and the session after that one no longer does
+  ok   1g a loss in the garage says so; no reason given: none written
+  ok   1h the recorder off (?rec=0): no listener
+  ok   1i analyze_log.js on the saved log: the loss and the restore with their times, the session before, and 0 on a clean log
+  ok   2a no loss: no message
+  ok   2b a loss in flight: the message, the flight paused, the draw held (pause, draw held, focus Reload the game)
+  ok   2c the context given back: the message STAYS, still paused, still not drawn
+  ok   2d one button, "Reload the game": the work saved, then the reload (saved, reload)
+  ok   2e the lighter preset is one step down (retro -> 1 laptop), the address kept (saved, to http://localhost/flyDiy/index.html?world=jolene&gfx=potato)
+  ok   2f the player had paused: the pause is not pressed off
+  ok   2g a custom mix steps down from the preset it was built on
+  ok   2h the lightest preset: the one button alone
+  ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+  ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+  ok   2k the phone with a world built: it stays
+  ok   2l a rig: no message, nothing held (page_rig.js fails the run itself)
+  ok   2m the negative control: with the old restore line the message goes away over the broken world
+  ok   2n never given back: the button works from the loss alone
+  ok   2s the message stands over every layer of the game (Tim's band is 2147482500)
+  ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+  ok   2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+  ok   2q again on the lightest: no lighter one promised
+  ok   2r a loss 16 minutes ago is not "again"
+  ok   2t "save the log" saves this session's log and reloads nothing; a refused save is said
+  ok   3a the tutorial's guard lets a click on the message through
+  ok   3b it still holds a click outside the step, and lets the step's own through
+  ok   3c the negative control: without the line the click is held
+GATE GLLOSS: PASS
+=== WINGSMITH ===
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+  PASS 1 GAME_NAMES.game is the game's name ("Wingsmith"), written once (01_names.js)
+  PASS 2 no player-facing "flyDiy" left; the 8 places read GAME_NAMES.game
+  PASS 3 the built pages' <title> and loading brand are the name (build.js fills them from GAME_NAMES.game)
+  PASS 4 the installed app: name and short_name are the name; id, start_url and scope stay "./" (the install and its data stay)
+  PASS 5 the saves untouched: flydiy.player, flydiy.build.*, the flydiy-build tag, the flydiy-media-v1 cache, the /^flydiy/ cache test
+SELFTEST (each break must go red)
+  caught the Back box says flyDiy again
+  caught the sticker's ring written by hand
+  caught the name emptied
+  caught the built page's title stale
+  caught the manifest id changed
+  caught the player's save key renamed
+  selftest: 6 of 6 caught
+GATE WINGSMITH: PASS
+=== REFBLOCK ===
+ok   table -> desk -> table, the PC-6 as fitted: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 tilted 4.8 deg: every pixel at the same metres (worst 3.1e-15 m)
+  ok   table -> desk -> table, the PC-6 stretched 3 % down the sheet: every pixel at the same metres (worst 0.0e+0 m)
+  ok   table -> desk -> table, the PC-6 mirrored: every pixel at the same metres (worst 8.3e-17 m)
+  ok   table -> desk -> table, the PC-6 turned a quarter more: every pixel at the same metres (worst 8.9e-16 m)
+  ok   desk -> table: 360 sheet pixels over every turn and mirror map where the desk maps them (worst 4.0e-15 m)
+  ok   a view's paper is its extent, straight in its own metres at any cut angle (worst 0.10 mm)
+  ok   the fixture's three views each have a table projection
+  ok   the side view's origin is its nose, mid-height (0.0e+0,0.0e+0)
+  ok   the side view's tail is the desk's own length aft (6.9840 vs 6.9840 m)
+  ok   the front view's hub stands as high over its ground as the side view's origin (0.6888 vs 0.6888 m)
+  ok   the nudge moves the drawing by its metres (0.037000, -0.052000)
+  ok   a figure typed: a number, a decimal comma, nothing
+  ok   a range, and its middle
+  ok   words are kept as typed
+  ok   a new figure takes the form's unit and says who typed it
+  ok   an emptied box takes the figure away (partial, never a guess)
+  ok   the PC-6's basic operating mass answers for its empty mass
+  ok   an edited figure keeps its own unit and source
+  ok   the plaque: a figure matched is a match
+  ok   the plaque: 5 % long is red on a length (2 % plain, 5 % amber)
+  ok   the plaque: the empty mass read off its alias (the basic operating mass)
+  ok   the plaque: a figure the comparison has no number for is left out
+  ok   the plaque: feet and knots converted, a range matched inside, words never compared
+  ok   the plaque: an unknown unit is left out, never guessed
+  ok   the plaque: no reference, no rows
+  ok   collect in the mount's frame reads the parked aeroplane as the one at rest (worst 9.4e-16 m)
+  ok   the read in 14 slices is the whole read, byte for byte (4461 triangles)
+  ok   the raster in slices of 97 triangles is the whole raster
+  ok   the edges in bands of 13 rows are the whole edges
+  ok   RETIRED: no src/viewer/ref_wizard.js (it is in archive/2026-12-24-retired/ref_wizard/)
+  ok   RETIRED: tools/build.js bundles no ref_wizard.js
+  ok   RETIRED: the plane menu has no "new from ref" button (no #gNewRef in body.html)
+  ok   RETIRED: nothing in src/viewer names REF_WIZARD (none)
+  60 table pixels round-tripped, worst 3.1e-15 m
+GATE REFBLOCK: PASS
+=== PROJECTS ===
+ok   1 a pack with two projects validates  ()
+  ok   1 a step naming no mission, a project naming no project: refused  (project A step safe names no mission nope; project B names no project Z)
+  ok   2 the pack in use: its 3 missions installed  (3)
+  ok   2 at the start: only project A's first step is offered  (pa.m1)
+  ok   3 step 1's missions done: its works start (1 000 charged), the step not done yet, nothing new offered  ([{"k":"works","project":"A","step":"safe","ready":172900,"cost":1000}] wallet 49000)
+  ok   3 a day and a half later: the works still running
+  ok   3 the works done (2 days): the step done, the site at state 1, step 2's mission offered  (pa.m2)
+  ok   3 the last step done: project A done, the site at state 2, the metal shop granted, B opened  ([{"k":"site","id":"HOME.2","state":2,"project":"A"},{"k":"step","project":"A","step":"roof"},{"k":"gives","what":"metal","from":"A"},{"k":"projectDone","project":"A","abilities":["metal"],"projects":["B"],"missions":[],"clients":[]}])
+  ok   3 project B (requires A): its first step offered now  (pb.m1)
+  ok   3 a tick with nothing new changes nothing
+  ok   4 the install marks the steps' missions; careerNeedsOk reads them
+  ok   5 the page ticks the pack projects at a flight end (the career day), their lines on the arrival card
+GATE PROJECTS: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+PACE      PASS     0.2 s
+GLLOSS    PASS     0.2 s
+WINGSMITH PASS     0.6 s
+REFBLOCK  PASS     0.3 s
+PROJECTS  PASS     0.5 s
+PANEL     PASS     1.1 s
+total              2.9 s
+wall               1.6 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T13:27:53Z; OOM kills during: 0

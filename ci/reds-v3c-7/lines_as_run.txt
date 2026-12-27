@@ -8,3 +8,4 @@ L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAGES,INT
 L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGTORQUE,CREWSEATS,GEOPARITY,HEATNET,CTXRESTORE,SUBSTEP
 L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WHEELSIZE,WINGROWS,RWYKIT,PODEDITOR,WEATHER,FIT
 L10 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STRIPGROUND,ROCKDARK,IDLEPROP,TARR,HANGAR
+L11 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANEL,PROJECTS,WINGSMITH,PACE,REFBLOCK,GLLOSS
