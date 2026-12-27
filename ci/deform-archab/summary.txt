@@ -9,6 +9,15 @@ run_gates exit 1; end 19:35:36
   [shard 2/4]   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
   [shard 2/4] GATE ARCHETYPES: FAIL (3)
   [shard 3/4] GATE ARCHETYPES: PASS
-G2: not run yet
+G2: HEAD ea0b30ebe9df9d5a8ec20686e692697d710e9d40; start 19:35:55
+run_gates exit 1; end 19:57:43
+  G2 build exit 0
+  [shard 0/4] GATE ARCHETYPES: PASS
+  [shard 1/4] GATE ARCHETYPES: PASS
+  [shard 2/4]   FAIL   Caravan-alike: the circuit completes — null
+  [shard 2/4]   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  [shard 2/4]   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  [shard 2/4] GATE ARCHETYPES: FAIL (3)
+  [shard 3/4] GATE ARCHETYPES: PASS
 G1b: not run yet
 G2b: not run yet
