@@ -1,0 +1,1 @@
+SIG 113 f68b3f30d633fbe5 | Cessna STOL | vertices 17522, pitch -0.3622, gy -0.6304, nose skin z 3.2100 axle [0.0000, -1.6024, 3.2820], noseCowl true, anchor 1 (na_cowl, 262 s)
