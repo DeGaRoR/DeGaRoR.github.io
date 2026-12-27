@@ -447,6 +447,7 @@
   let eyeHide = 0, eyeHideRaw = 0;   // (NIGHT-SUN: eyeHideRaw the frame's own answer, un-eased - the reflection probe's, which fades on its own)
   function sunHiddenEye(c, d, v) {
     if (d.y <= -0.02) { eyeHideRaw = 0; return v - v * 0.1; }
+    if (window.SKY_GLARE && SKY_GLARE.sunClear && SKY_GLARE.HZ.on) { const h = 1 - SKY_GLARE.sunClear(c, d, world, 0.0087); eyeHideRaw = h; return v + (h - v) * 0.1; }   // SUN-HORIZON (b23): the glare's one exact walk, the old three rays' fan
     let hid = 0;
     for (const dy of [0, 0.0087, -0.0087]) {
       const yy = d.y + dy; let t = 15;
@@ -25208,7 +25209,7 @@
       if (d) {
         glareDir.set(d[0], d[1], d[2]);
         SKY_GLARE.setOccluders(() => inShed ? [garageScene()] : [craft]);
-        SKY_GLARE.setTerrain(inShed ? null : (x, z) => world.terrainH(x, z));
+        SKY_GLARE.setTerrain(inShed ? null : (x, z) => world.terrainH(x, z)); if (SKY_GLARE.setWorld) SKY_GLARE.setWorld(inShed ? null : world);   // (SUN-HORIZON)
         const mT = Math.max(L.T[0], L.T[1], L.T[2], 1e-6);
         // the clouds between the eye and the sun dim the flare (C2: the CPU column, the same field the shadow bakes)
         const cT = (!inShed && typeof CLOUDS !== 'undefined' && CLOUDS.sunT && !L.isMoon) ? CLOUDS.sunT(camera.position.x, camera.position.y, camera.position.z) : 1;
