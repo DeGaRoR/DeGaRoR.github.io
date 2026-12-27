@@ -1,0 +1,9 @@
+# line 03 (as given): node tools/_slopeto_check.js --selftest
+# start 2026-12-27T18:24:06Z
+SLOPETO: T-RUEX (list:50) and the heaviest listed taildragger: Spitfire (WIP) RA   GE (list:106), 2488 kg
+  fields: w15 746 m, w15 UP 746 m, nv_strip 150 m, w18 151 m, w16 176 m
+  T-RUEX @ w15 UP (746 m): {"dir":"-hdg","why":null,"roll":[1041.4,-9048.7],"lift":{"x":760,"z":-8995.8,"V":29.1,"ahead":350.9},"back":false,"endAgl":12.6,"stopped":false,"top":15.008945203056669,"broke":false,"prop":false,"phase":"LIFTOFF","said":null,"toRun":407,"uphill":false,"stopLeft":null,"end":[414.94768666594865,-8931.965441516417],"ran":637.2362924370932}
+  FAIL T-RUEX @ w15 UP (746 m) u: the roll IS uphill (the wall turned the pilot's own choice round; else the case proves nothing)  (roll -hdg from [1041.4,-9048.7], why null)
+  (selftest: the roll was not uphill - the wall did not turn it; the red below proves nothing)
+GATE SLOPETO: FAIL (selftest: the cure off still passes - the gate cannot see it)
+# exit 1, 1168 s, end 2026-12-27T18:43:34Z

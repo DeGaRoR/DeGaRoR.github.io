@@ -2,9 +2,12 @@ JOB w15to-3 - tree 92fb884e3f2713cb5c0c85359f314149ca8b8de1 (claude/pilot-w15to-
 line 01 exit 0
   build f3b39b28e74e (local only, never committed)
 line 02 exit 0
+line 03 exit 1
 
 GATE verdicts:
+GATE SLOPETO: FAIL
 
 FAIL rows (verbatim):
+line_03.log: FAIL T-RUEX @ w15 UP (746 m) u: the roll IS uphill (the wall turned the pilot's own choice round; else the case proves nothing)  (roll -hdg from [1041.4,-9048.7], why null)
 
 time tables:
