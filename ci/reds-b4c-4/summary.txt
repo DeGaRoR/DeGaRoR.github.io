@@ -1,4 +1,4 @@
-RUNNING reds-b4c-4 on WORKER-4: line 03 of 13 done; so far PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-b4c-4 on WORKER-4: line 04 of 13 done; so far PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
 ref 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged tree), list b4c/reds-b4c-4.txt @ 7477f2b352 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -59,7 +59,14 @@ HISTORY                  (not run yet)
 WS156                    (not run yet)
 
 DERIVED, 4 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
-   (not run yet)
+   ## DERIVED list:41
+   ## exit 0
+   ## DERIVED list:13
+   ## exit 0
+   ## DERIVED list:57
+   ## exit 0
+   ## DERIVED list:111
+   ## exit 0
 
 FAIL rows, word for word:
 BUILT (line01.log):
