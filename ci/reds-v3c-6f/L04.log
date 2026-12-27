@@ -1,0 +1,232 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-EDGES,ROUTE   # REDS amendment: APSMOOTH,ARCHETYPES,CESSNAVREF,DMGCERT go to v3c-6g on another worker; file lines 6+ are v3c-6b (W3)
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-EDGES,ROUTE   # REDS amendment: APSMOOTH,ARCHETYPES,CESSNAVREF,DMGCERT go to v3c-6g on another worker; file lines 6+ are v3c-6b (W3)
+# HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da checked; UTC start 2026-12-27T13:55:30Z
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 30 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 60 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 90 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 120 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 150 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 180 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 210 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 240 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 270 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 300 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 330 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 360 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 390 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 420 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 450 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 480 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 511 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 541 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 571 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 601 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 631 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 661 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 691 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 721 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 751 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 781 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 811 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 841 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 871 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 901 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 931 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 961 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 991 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1021 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1051 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1081 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1111 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1141 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1171 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1201 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1231 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1261 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1291 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1321 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1351 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1381 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1411 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1441 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1471 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1501 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1531 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1562 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1592 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1622 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1652 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1682 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1712 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1742 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1772 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1802 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1832 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1862 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1892 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1922 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1952 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 1982 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2012 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2042 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2072 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2102 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2132 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2162 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2192 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2222 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2252 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2282 s
+[run_gates] 0/4 jobs done · running SIMWORKER-EDGES 2312 s
+[run_gates] 1/4 jobs done · running ROUTE/0 23 s, ROUTE/1 23 s
+[run_gates] 1/4 jobs done · running ROUTE/0 53 s, ROUTE/1 53 s
+[run_gates] 1/4 jobs done · running ROUTE/0 83 s, ROUTE/1 83 s
+[run_gates] 1/4 jobs done · running ROUTE/0 113 s, ROUTE/1 113 s
+[run_gates] 1/4 jobs done · running ROUTE/0 143 s, ROUTE/1 143 s
+[run_gates] 1/4 jobs done · running ROUTE/0 174 s, ROUTE/1 174 s
+[run_gates] 1/4 jobs done · running ROUTE/0 204 s, ROUTE/1 204 s
+[run_gates] 1/4 jobs done · running ROUTE/0 234 s, ROUTE/1 234 s
+[run_gates] 1/4 jobs done · running ROUTE/0 264 s, ROUTE/1 264 s
+[run_gates] 1/4 jobs done · running ROUTE/0 294 s, ROUTE/1 294 s
+[run_gates] 1/4 jobs done · running ROUTE/0 324 s, ROUTE/1 324 s
+[run_gates] 1/4 jobs done · running ROUTE/0 354 s, ROUTE/1 354 s
+[run_gates] 1/4 jobs done · running ROUTE/0 384 s, ROUTE/1 384 s
+[run_gates] 1/4 jobs done · running ROUTE/0 414 s, ROUTE/1 414 s
+[run_gates] 2/4 jobs done · running ROUTE/1 444 s, ROUTE/2 14 s
+[run_gates] 3/4 jobs done · running ROUTE/2 44 s
+[run_gates] 3/4 jobs done · running ROUTE/2 74 s
+[run_gates] 3/4 jobs done · running ROUTE/2 104 s
+[run_gates] 3/4 jobs done · running ROUTE/2 134 s
+[run_gates] 3/4 jobs done · running ROUTE/2 164 s
+[run_gates] 3/4 jobs done · running ROUTE/2 195 s
+[run_gates] 3/4 jobs done · running ROUTE/2 225 s
+[run_gates] 3/4 jobs done · running ROUTE/2 255 s
+[run_gates] 3/4 jobs done · running ROUTE/2 285 s
+[run_gates] 3/4 jobs done · running ROUTE/2 315 s
+[run_gates] 3/4 jobs done · running ROUTE/2 345 s
+=== ROUTE ===
+--- shard 0/3 (429.4 s) ---
+model: ok
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 978 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:cub: ok (111 s) [shard 0/3]
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest: ok (138 s) [shard 0/3]
+  fly:cub/student: WP1 62 m of 150, +3.5 m
+  fly:cub/student: WP2 157 m of 249, -5.6 m
+  fly:cub/student: WP3 33 m of 150, +0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.1 m
+  fly:cub/student: WP5 0 m of 150, +1.5 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 989 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.18 m/s past); route 80-669 s, min 151 m agl, reversals 53.5/45.0
+  persona:student: ok (144 s) [shard 0/3]
+ROUTE: 0 failure(s), 429 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (471.1 s) ---
+fly:jodel: WP1 48 m of 150, +3.0 m
+  fly:jodel: WP2 134 m of 225, -5.9 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 19 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 794 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-644 s, min 151 m agl, reversals 1.7/1.9
+  fly:jodel: ok (175 s) [shard 1/3]
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest-air: ok (144 s) [shard 1/3]
+  fly:cub/hamfist: WP1 52 m of 150, +1.5 m
+  fly:cub/hamfist: WP2 109 m of 195, -5.5 m
+  fly:cub/hamfist: WP3 24 m of 150, -1.1 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.9 m
+  fly:cub/hamfist: WP5 0 m of 150, +0.7 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 980 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.36 m/s past); route 82-666 s, min 149 m agl, reversals 104.7/87.5
+  persona:hamfist: ok (151 s) [shard 1/3]
+ROUTE: 0 failure(s), 471 s [shard 1/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+--- shard 2/3 (356.6 s) ---
+fly:metal: WP1 103 m of 174, +4.9 m
+  fly:metal: WP2 307 m of 414, -9.3 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 728 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.58 m/s past); route 84-446 s, min 151 m agl, reversals 2.2/3.5
+  fly:metal: ok (216 s) [shard 2/3]
+  fly:cub/club: WP1 52 m of 150, +3.0 m
+  fly:cub/club: WP2 121 m of 209, -5.5 m
+  fly:cub/club: WP3 27 m of 150, -0.4 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 981 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-665 s, min 151 m agl, reversals 5.3/4.3
+  persona:club: ok (140 s) [shard 2/3]
+ROUTE: 0 failure(s), 356 s [shard 2/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== SIMWORKER-EDGES ===
+== cub: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 1900 / 300 / 601 steps; simw 1800 / 1900 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 950 steps, 949 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@2800 manualAirOff@3100->CLIMB scenery@3400 sceneryLeft@3400 restart@3700 restarted@3704 shed@4000 rolledOut@4000 diverge@4600 diverged@4601(sim-diverged)
+  inline the hand: 4.34 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 4.02 m/s, 12.6 m on, 0.41 m off its route
+  simw the hand: 4.34 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 4.02 m/s, 12.6 m on, 0.41 m off its route
+  inline hands off in the air: step 2800 (0 after 2800), LIFTOFF, 2.54 m up, 20.736 m/s -> 17.69 m, 18.46 m/s, then CLIMB
+  simw hands off in the air: step 2800 (0 after 2800), LIFTOFF, 2.54 m up, 20.736 m/s -> 17.69 m, 18.46 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4601, simw 0 (other sims on the page: 1807 / 1807)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 2824 seen 2823, wvBad 0, strays 0, the world made in the shed in 10877 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-119.97,623.49],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-119.97,623.49],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-119.97,623.49],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-119.97,623.49],"v":4.02,"axis":[-0.85,-0.13,-0.52],"hit":[],"near":[]}
+  wall: inline 534 s, simw 510 s; rss 6480 / 8611 MB
+  ok   cub: 2750 steps and 2747 frames bit-identical across every edge
+== cessna: the edges, inline vs ?simw=1 (lockstep, 2x)
+  flights: inline 1800 / 2252 / 300 / 601 steps; simw 1800 / 2252 / 300 / 601
+    flight 0 (roll-out / worker init): 900 steps, 899 frames compared
+    flight 1 (reset / worker init): 1126 steps, 1125 frames compared
+    flight 2 (reset / worker init): 300 steps, 299 frames compared
+    flight 3 (reset / worker init): 600 steps (NaN from step 601: the divergence), 600 frames compared
+  events: pause@600 run@600 manual@900 manualOff@1200->TAXI edit@1500 flyon@1650->DEPART skip@1800->DEPART manualAir@3152 manualAirOff@3452->CLIMB scenery@3752 sceneryLeft@3752 restart@4052 restarted@4056 shed@4352 rolledOut@4352 diverge@4952 diverged@4953(sim-diverged)
+  inline the hand: 4.12 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.051 m/s, 11.5 m on, 0.14 m off its route
+  simw the hand: 4.12 -> 0.001 m/s, throttle 0, brakes 1; the pilot 5 s later: TAXI, 5.051 m/s, 11.5 m on, 0.14 m off its route
+  inline hands off in the air: step 3152 (352 after 2800), LIFTOFF, 2.09 m up, 29.846 m/s -> 14.96 m, 29.131 m/s, then CLIMB
+  simw hands off in the air: step 3152 (352 after 2800), LIFTOFF, 2.09 m up, 29.846 m/s -> 14.96 m, 29.131 m/s, then CLIMB
+  the shed: 60 / 60 frames of the control sweep, equal, the levers moving; simw in the shed: 0 commands posted, live false, 0 step batches
+  main-thread solver steps in the flights: inline 4953, simw 0 (other sims on the page: 1787 / 1787)
+  simw: 4 flights asked (0 inline), legs 1, premises edits 1, world version sent 3000 seen 2999, wvBad 0, strays 0, the world made in the shed in 8945 ms
+  the worlds after the edit: equal (grid 64 h/s/r, obstacles 491, the points), edits 1
+  inline at the edit, before: {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  inline at the edit, after:  {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  simw at the edit, before: {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  simw at the edit, after:  {"step":1500,"cg":[-105.83,631.65],"v":5.05,"axis":[-0.88,-0.01,-0.48],"hit":[],"near":[]}
+  wall: inline 659 s, simw 616 s; rss 6561 / 8708 MB
+  ok   cessna: 2926 steps and 2923 frames bit-identical across every edge
+GATE SIMWORKER-EDGES: PASS
+
+──────── summary ────────
+ROUTE     PASS   471.1 s  [3 shards]
+SIMWORKER-EDGES PASS  2318.8 s
+total           2789.9 s
+wall            3104.7 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T14:47:14Z; OOM kills during: 0

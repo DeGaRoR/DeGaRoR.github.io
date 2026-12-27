@@ -1,4 +1,4 @@
-RUNNING reds-v3c-6f: 1 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 2 PENDING of 4 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 3 of 4
+RUNNING reds-v3c-6f: 3 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER of 4 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 4 of 4
 
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649be = the Brutus-4 v3 tree; L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (testing only, never committed)), HEAD checked before every line. List: b4c/reds-v3c-6.txt @ e00df5c70b, its FRONT only = file lines 1-5, line 5 cut to SIMWORKER-EDGES,ROUTE by REDS' amendment (APSMOOTH,ARCHETYPES,CESSNAVREF,DMGCERT = v3c-6g elsewhere; lines 6+ = v3c-6b on W3); node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here):  - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -7,8 +7,8 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
 == one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
   BUILT              | FAIL            | FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
   COMMITHYGIENE      | PASS            | PASS
-  SIMWORKER-EDGES    | PENDING         | 
-  ROUTE              | PENDING         | 
+  SIMWORKER-EDGES    | PASS            | PASS
+  ROUTE              | PASS            | PASS/PASS/PASS
 
 == DERIVED (tools/_derived_check.js --planes list:N, one process each)
 
