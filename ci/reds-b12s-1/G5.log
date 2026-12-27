@@ -1,0 +1,786 @@
+[run_gates] 0/5 jobs done · running DMGWALL 30 s
+[run_gates] 0/5 jobs done · running DMGWALL 60 s
+[run_gates] 0/5 jobs done · running DMGWALL 90 s
+[run_gates] 0/5 jobs done · running DMGWALL 120 s
+[run_gates] 0/5 jobs done · running DMGWALL 150 s
+[run_gates] 0/5 jobs done · running DMGWALL 180 s
+[run_gates] 0/5 jobs done · running DMGWALL 210 s
+[run_gates] 0/5 jobs done · running DMGWALL 240 s
+[run_gates] 0/5 jobs done · running DMGWALL 270 s
+[run_gates] 0/5 jobs done · running DMGWALL 300 s
+[run_gates] 0/5 jobs done · running DMGWALL 330 s
+[run_gates] 0/5 jobs done · running DMGWALL 360 s
+[run_gates] 0/5 jobs done · running DMGWALL 390 s
+[run_gates] 0/5 jobs done · running DMGWALL 420 s
+[run_gates] 0/5 jobs done · running DMGWALL 450 s
+[run_gates] 0/5 jobs done · running DMGWALL 480 s
+[run_gates] 0/5 jobs done · running DMGWALL 510 s
+[run_gates] 0/5 jobs done · running DMGWALL 541 s
+[run_gates] 0/5 jobs done · running DMGWALL 571 s
+[run_gates] 1/5 jobs done · running DMGCOMPOSITE 14 s
+[run_gates] 1/5 jobs done · running DMGCOMPOSITE 44 s
+[run_gates] 1/5 jobs done · running DMGCOMPOSITE 74 s
+[run_gates] 1/5 jobs done · running DMGCOMPOSITE 104 s
+[run_gates] 2/5 jobs done · running CABINFAR 29 s
+[run_gates] 2/5 jobs done · running CABINFAR 59 s
+[run_gates] 2/5 jobs done · running CABINFAR 89 s
+[run_gates] 2/5 jobs done · running CABINFAR 119 s
+[run_gates] 2/5 jobs done · running CABINFAR 149 s
+[run_gates] 2/5 jobs done · running CABINFAR 179 s
+[run_gates] 2/5 jobs done · running CABINFAR 209 s
+[run_gates] 2/5 jobs done · running CABINFAR 239 s
+[run_gates] 2/5 jobs done · running CABINFAR 270 s
+[run_gates] 2/5 jobs done · running CABINFAR 300 s
+[run_gates] 2/5 jobs done · running CABINFAR 330 s
+[run_gates] 2/5 jobs done · running CABINFAR 360 s
+[run_gates] 2/5 jobs done · running CABINFAR 390 s
+[run_gates] 2/5 jobs done · running CABINFAR 420 s
+[run_gates] 2/5 jobs done · running CABINFAR 450 s
+[run_gates] 2/5 jobs done · running CABINFAR 480 s
+[run_gates] 2/5 jobs done · running CABINFAR 510 s
+[run_gates] 2/5 jobs done · running CABINFAR 540 s
+[run_gates] 2/5 jobs done · running CABINFAR 570 s
+[run_gates] 2/5 jobs done · running CABINFAR 600 s
+[run_gates] 2/5 jobs done · running CABINFAR 630 s
+[run_gates] 2/5 jobs done · running CABINFAR 660 s
+[run_gates] 2/5 jobs done · running CABINFAR 690 s
+[run_gates] 2/5 jobs done · running CABINFAR 720 s
+[run_gates] 2/5 jobs done · running CABINFAR 750 s
+[run_gates] 2/5 jobs done · running CABINFAR 780 s
+[run_gates] 2/5 jobs done · running CABINFAR 810 s
+[run_gates] 2/5 jobs done · running CABINFAR 840 s
+[run_gates] 2/5 jobs done · running CABINFAR 870 s
+[run_gates] 2/5 jobs done · running CABINFAR 900 s
+[run_gates] 2/5 jobs done · running CABINFAR 930 s
+[run_gates] 2/5 jobs done · running CABINFAR 960 s
+[run_gates] 3/5 jobs done · running DMGSKIN 3 s
+[run_gates] 3/5 jobs done · running DMGSKIN 33 s
+[run_gates] 3/5 jobs done · running DMGSKIN 63 s
+[run_gates] 3/5 jobs done · running DMGSKIN 93 s
+=== DMGSKIN ===
+(105 s, 5 builds, damage on; TEAR 0.15)
+Cub:
+  the skin measured: 9 groups (genWing's and every member's tube), 11596 vertices, 21452 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 89 broken, 30 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 52 payloads over 300 snapshots, 250914 bytes (4825 a payload), 16.047 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":2.517,"mesh":"skin","cage":false,"tri":5106}); the worst stretch of an edge of 2 cm or more 1.6497
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2024 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1056 of 1056 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 440840 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 159.1 ms generated (whole), 38.5 ms cage (nearest nodes; 11596 vertices); 136 events, 3.62 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10297, cage 6632; torn (stretched past TEAR): generated 9067, cage 5576; vertices on detached pieces up to 45; the drape's deepest sag 1.3 cm; the nodes' frames 0.351 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 5 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 63 payloads over 300 snapshots, 31641 bytes (502 a payload), 1.908 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":2.1,"mesh":"skin","cage":false,"tri":3381}); the worst stretch of an edge of 2 cm or more 1.5590; HELD by cover ties on 214 frames, up to 1472 held triangles, their worst edge stretch 1.752
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 400 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 120018 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 16.2 ms generated (whole), 3.7 ms cage (nearest nodes; 11596 vertices); 38 events, 2.20 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1170, cage 1115; torn (stretched past TEAR): generated 894, cage 839; vertices on detached pieces up to 1072; the drape's deepest sag 17.9 cm; the nodes' frames 0.220 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (729 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2700 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 15 broken, 2 frames with a new break, the skin checked on 236 frames; pieces up to 1
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 35 payloads over 240 snapshots, 23137 bytes (661 a payload), 1.911 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.517,"mesh":"members","cage":false,"tri":12902}); the worst stretch of an edge of 2 cm or more 1.5184
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 192 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 96 of 96 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 45056 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 11.2 ms generated (whole), 4.0 ms cage (nearest nodes; 11596 vertices); 15 events, 1.41 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 482, cage 559; torn (stretched past TEAR): generated 386, cage 463; vertices on detached pieces up to 0; the drape's deepest sag 0.0 cm; the nodes' frames 0.124 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (36 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.519 us a snapshot
+Jodel:
+  the skin measured: 8 groups (genWing's and every member's tube), 12328 vertices, 22494 triangles; the wing fabric
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 4 frames with a new break, the skin checked on 222 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 16 payloads over 300 snapshots, 25096 bytes (1569 a payload), 6.259 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.333,"mesh":"members","cage":false,"tri":3820}); the worst stretch of an edge of 2 cm or more 1.6444
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 822 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 427 of 427 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 188678 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 96.2 ms generated (whole), 26.9 ms cage (nearest nodes; 12328 vertices); 19 events, 12.11 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 670, cage 794; torn (stretched past TEAR): generated 243, cage 367; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.304 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (624 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 2 frames with a new break, the skin checked on 219 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 18 payloads over 300 snapshots, 5623 bytes (312 a payload), 1.778 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":1.45,"mesh":"skin","cage":true,"tri":2658}); the worst stretch of an edge of 2 cm or more 1.5416
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 544 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 276 of 276 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 434 of 119940 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 9.8 ms generated (whole), 4.4 ms cage (nearest nodes; 12328 vertices); 13 events, 5.89 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 296, cage 518; torn (stretched past TEAR): generated 20, cage 242; vertices on detached pieces up to 1026; the drape's deepest sag 8.0 cm; the nodes' frames 0.205 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (648 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 2 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 39 payloads over 240 snapshots, 13680 bytes (351 a payload), 1.264 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":2.567,"mesh":"members","cage":false,"tri":3622}); the worst stretch of an edge of 2 cm or more 1.4989
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 768 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 384 of 384 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 178944 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 12.3 ms generated (whole), 5.2 ms cage (nearest nodes; 12328 vertices); 10 events, 2.11 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 789, cage 804; torn (stretched past TEAR): generated 405, cage 420; vertices on detached pieces up to 1026; the drape's deepest sag 0.0 cm; the nodes' frames 0.160 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.472 us a snapshot
+metal Cessna:
+  the skin measured: 8 groups (genWing's and every member's tube), 11986 vertices, 21892 triangles; the wing not fabric
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 18 frames with a new break, the skin checked on 223 frames; pieces up to 5
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 36 payloads over 300 snapshots, 149396 bytes (4150 a payload), 7.164 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":3.15,"mesh":"skin","cage":false,"tri":3910}); the worst stretch of an edge of 2 cm or more 1.6495; HELD by cover ties on 223 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 2368 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 1266 of 1266 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 892 of 545464 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 67.2 ms generated (whole), 20.2 ms cage (nearest nodes; 11986 vertices); 89 events, 3.50 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 10252, cage 6274; torn (stretched past TEAR): generated 8986, cage 5008; vertices on detached pieces up to 4941; the drape's deepest sag 0.0 cm; the nodes' frames 0.286 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (616 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 6 frames with a new break, the skin checked on 220 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 300 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 65 payloads over 300 snapshots, 84826 bytes (1305 a payload), 5.171 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":3.767,"mesh":"members","cage":false,"tri":15286}); the worst stretch of an edge of 2 cm or more 1.6436; HELD by cover ties on 215 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 968 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.00 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 639 of 639 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 259072 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 8.3 ms generated (whole), 3.7 ms cage (nearest nodes; 11986 vertices); 27 events, 2.34 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 6854, cage 6639; torn (stretched past TEAR): generated 6206, cage 6000; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.213 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (640 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2400 group poses)
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 6 frames with a new break, the skin checked on 235 frames; pieces up to 3
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 51 payloads over 240 snapshots, 76402 bytes (1498 a payload), 15.79 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.01 mm from it ({"t":2.467,"mesh":"members","cage":false,"tri":12873}); the worst stretch of an edge of 2 cm or more 1.5970; HELD by cover ties on 89 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 722 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 373 of 373 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 6346 of 158996 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 7.0 ms generated (whole), 2.9 ms cage (nearest nodes; 11986 vertices); 18 events, 1.20 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 5862, cage 5513; torn (stretched past TEAR): generated 5489, cage 5140; vertices on detached pieces up to 4842; the drape's deepest sag 0.0 cm; the nodes' frames 0.185 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (40 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (1920 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.356 us a snapshot
+Cessna floats:
+  the skin measured: 9 groups (genWing's and every member's tube), 13236 vertices, 24228 triangles; the wing not fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 81 broken, 12 frames with a new break, the skin checked on 232 frames; pieces up to 6
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 240 snapshots, 31942 bytes (1597 a payload), 8.278 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":true,"tri":1377}); the worst stretch of an edge of 2 cm or more 1.6476; HELD by cover ties on 232 frames, up to 0 held triangles, their worst edge stretch 0.000
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 1680 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -10.52 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 908 of 908 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 406034 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 65.0 ms generated (whole), 16.1 ms cage (nearest nodes; 13236 vertices); 43 events, 3.86 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 9745, cage 9978; torn (stretched past TEAR): generated 8812, cage 9070; vertices on detached pieces up to 4374; the drape's deepest sag 0.0 cm; the nodes' frames 0.271 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (72 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.540 us a snapshot
+twin floatplane:
+  the skin measured: 9 groups (genWing's and every member's tube), 12264 vertices, 22404 triangles; the wing fabric
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 3 frames with a new break, the skin checked on 235 frames; pieces up to 2
+  ok    the hop: inline and through the worker the same broken list and pieces at every one of 240 steps
+  ok    the hop: the sets the same whenever the host sends them, and at the end past its window
+  ok    the hop's pieces are DMG-D1b's (the gate's own union-find of the live members and clusters) on every frame
+  ok    the hop's cost in the crash: 20 payloads over 240 snapshots, 17580 bytes (879 a payload), 3.541 ms building them
+  ok    no live skin triangle spans two pieces (generated and cage bindings, every frame from the first break; G2040: a covering reaches across only through a node the physics TIES to its piece)
+  ok    no live triangle spans a broken member (its vertices' dominant nodes joined only by broken members; G2040: a covering's, unless the physics ties that pair - and never a torn tie's)
+  ok    no live triangle edge past (1 + 0.15) x its rest + 10 mm (G2040: but a HELD covering triangle - the physics' tie decides): the worst -0.00 mm from it ({"t":0.15,"mesh":"members","cage":false,"tri":15508}); the worst stretch of an edge of 2 cm or more 1.6212
+  ok    every skin position finite
+  ok    cut-through: every cut copy rides one side - the kept nodes of its corners on the piece of its side (0 corners not, of up to 416 copies)
+  ok    cut-through: no edge of a cut copy past the tear (it rides one side whole): the worst -11.84 mm from it
+  ok    cut-through: the triangles removed across a parting are drawn cut, not dropped - 208 of 208 at the end
+  ok    cut-through: the cut runs through the triangles, not along their edges - 0 of 97248 clipped copies have the plane within 2 mm of a corner (before the jag)
+    the cost (node): the first break's binding 55.4 ms generated (whole), 12.8 ms cage (nearest nodes; 12264 vertices); 25 events, 3.27 ms each (both records of every group)
+    removed (two pieces / a broken member): generated 1370, cage 1879; torn (stretched past TEAR): generated 1162, cage 1671; vertices on detached pieces up to 4572; the drape's deepest sag 11.0 cm; the nodes' frames 0.234 ms a frame
+  ok    before the first break poseSkinGen (an idle record passed) is the base's loop bit for bit (45 group poses)
+  ok    damage OFF: no payload (0), 0 broken, the skin the base's bit for bit on every frame (2160 group poses)
+  ok    nothing broken (a FAR 23.473 drop through the host, 0 yields): no payload, no byte, no key in the meta; the check 0.483 us a snapshot
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+[run_gates] 4/5 jobs done · running DMGWRECK 18 s
+[run_gates] 4/5 jobs done · running DMGWRECK 48 s
+[run_gates] 4/5 jobs done · running DMGWRECK 78 s
+[run_gates] 4/5 jobs done · running DMGWRECK 108 s
+=== DMGWRECK ===
+(134 s, 5 builds; CRUSH 6 cm, E_BEND 40 kJ, E_BREAK 150 kJ, the eye clear 10 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 89 broken, 70 damage payloads
+    released: blade (strike, t 1.32 s), wheel (off, t 1.42 s), pane (crushed 16 cm, t 1.42 s), cowl (crushed 27 cm, t 1.65 s); 4 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.32 s): 893 rpm, the hub at 10.00 m/s - E 32.2 kJ (spin 8.3, impact 23.9): EVERY BLADE SNAPS (at 100 % / 65 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (c60853e1)
+    body blade (strike): at rest after 2.8 s, 6.87 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.1 s, 25.45 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.29 s, 11.31 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.44 s, 11.72 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, -0.0, -0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -584.5 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 1.00 / 0.65
+    DMG-DRIVE nose: crush 43.7 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 29 cm clear at rest): CRUSHED - the eye -3 cm from the crushed cabin's wall: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 77 damage payloads
+    released: pane (crushed 6 cm, t 2.62 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 2.48 s): 857 rpm, the hub at 26.13 m/s - E 170.5 kJ (spin 7.6, impact 162.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a wood prop, t 2.50 s): 857 rpm, the hub at 26.14 m/s - E 170.7 kJ (spin 7.6, impact 163.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (51a13008)
+    body pane (crushed): at rest after 3.12 s, 1.16 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -20.0 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -20.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.64 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 35.1 cm on ground (prop), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (28 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (fcab59a2)
+    DMG-DRIVE nose: crush 13.3 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 15 broken, 40 damage payloads
+    released: cowl (crushed 30 cm, t 0.15 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 50.06 m/s - E 598.0 kJ (spin 0.0, impact 598.0): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (85abe8b5)
+    body cowl (crushed): at rest after 3.4 s, 4.60 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -66.2 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -66.2 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.7 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Jodel:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 42 damage payloads
+    released: blade (strike, t 1.3 s), cowl (crushed 50 cm, t 1.32 s), pane (crushed 9 cm, t 1.35 s); 5 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.30 s): 819 rpm, the hub at 8.40 m/s - E 22.3 kJ (spin 5.8, impact 16.6): EVERY BLADE SNAPS (at 65 % / 100 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (6ccf0d83)
+    body blade (strike): at rest after 2.58 s, 30.01 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.53 s, 39.56 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 2.55 s, 17.98 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1661.3 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 0.65 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 20 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 1.53 s): 763 rpm, the hub at 23.95 m/s - E 139.7 kJ (spin 5.0, impact 134.7): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (56758dbc)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.06 / 0.07, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike brush
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (62080e19)
+    DMG-DRIVE nose: crush 12.6 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 39 damage payloads
+    released: cowl (crushed 28 cm, t 0.07 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 49.90 m/s - E 584.9 kJ (spin 0.0, impact 584.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (b6efa1bd)
+    body cowl (crushed): at rest after 3.91 s, 3.22 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -34.9 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -34.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+metal Cessna:
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 77 damage payloads
+    released: pane (crushed 6 cm, t 1.28 s), wheel (off, t 1.32 s), wheel (off, t 1.52 s), cowl (crushed 25 cm, t 2.97 s); 3 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 1.27 s): 814 rpm, the hub at 29.53 m/s - E 473.2 kJ (spin 6.8, impact 466.4): the blades bend aft and against the rotation (0.80 / 0.82 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (1a26b37c)
+    body pane (crushed): at rest after 3.44 s, 20.57 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 6.58 s, 55.47 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.1 s, 5.89 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 1.94 s, 2.24 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -19.7 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, -0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -19.7 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.80 / 0.82, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on trunk (core), strike stoppage
+  ok    a trunk at 30 m/s: the prop struck the GROUND first (t 1.23 s, drawn), the nose then crushed on the trunk - no second strike on a stopped prop
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): CRUSHED - the cabin at 49 % of its volume: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 85 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.23 s): 718 rpm, the hub at 25.11 m/s - E 342.4 kJ (spin 5.3, impact 337.1): the blades bend aft and against the rotation (0.39 / 0.47 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.27 s): 720 rpm, the hub at 25.37 m/s - E 349.6 kJ (spin 5.3, impact 344.3): the blades bend aft and against the rotation (0.75 / 0.77 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (24ca3167)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.39 / 0.47, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.75 / 0.77, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 8 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c4fdc9a)
+    DMG-DRIVE nose: crush 23.4 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 58 damage payloads
+    released: pane (crushed 6 cm, t 2.6 s); 6 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 0.03 s): 825 rpm, the hub at 50.40 m/s - E 1365.5 kJ (spin 7.0, impact 1358.5): the blades bend aft and against the rotation (0.86 / 0.81 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 0.05 s): 827 rpm, the hub at 49.38 m/s - E 1311.1 kJ (spin 7.0, impact 1304.1): the blades bend aft and against the rotation (0.86 / 0.73 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c997491)
+    body pane (crushed): at rest after 2.84 s, 4.02 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -275.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.86 / 0.81, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.86 / 0.73, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Cessna floats:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 81 broken, 28 damage payloads
+    released: cowl (crushed 51 cm, t 0.18 s); 3 parts stay on
+    prop strike (engine 0, water, a alu prop, t 0.13 s): 875 rpm, the hub at 41.56 m/s - E 825.1 kJ (spin 11.2, impact 813.9): the blades bend aft and against the rotation (0.56 / 0.45 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, water, a alu prop, t 0.15 s): 879 rpm, the hub at 41.84 m/s - E 836.1 kJ (spin 11.3, impact 824.8): the blades bend aft and against the rotation (0.96 / 0.75 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (377bed6b)
+    body cowl (crushed): SUNK (out of sight) after 4.05 s, 23.44 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1783.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.56 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.96 / 0.75, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 4 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (84e191bd)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+twin floatplane:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 39 damage payloads
+    released: pane (crushed 7 cm, t 0.27 s); 6 parts stay on
+    prop strike (engine 0, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.55 m/s - E 242.7 kJ (spin 6.5, impact 236.2): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+    prop strike (engine 1, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.21 m/s - E 237.6 kJ (spin 6.5, impact 231.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (db22811b)
+    body pane (crushed): SUNK (out of sight) after 0 s, 22.07 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -2028.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 1)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 1): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 94 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (85b77faa)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+the drawn prop (synthetic, 2 blades of 0.95 m read off its vertices):
+  ok    the blade count read off the vertices: 2
+  ok    the curl keeps each blade's length (0.850 / 0.850 / 0.850 / 0.850 m)
+  ok    the tips curl aft (10.3 / 14.9 cm), the blades' inner 35 % untouched
+  ok    the spinner dented on the strike's side only (3.0 cm in; 0.00 cm behind)
+  ok    a wooden prop snaps on every blade at 25-45 % of its radius (44 / 32 %)
+  ok    an aluminium prop bends, none breaks (0.32 / 0.46 rad)
+  ok    in the water a slow wooden prop stops whole, an aluminium one bends less (0.14 / 0.17 rad)
+DMG-DRIVE's grade drawn (G1861.5):
+  ok    no strike graded: nothing drawn from DRIVE
+  ok    brush: the tips scuffed (0.06 / 0.06 rad), nothing lost, the spinner whole
+  ok    bent: curled back by the bite (biteR 0.06 -> k 0.18, 0.14 -> k 0.91)
+  ok    stoppage: a wooden prop stops whole below the separation tip speed, its tips splinter above it (91 / 89 %); an aluminium one fully curled; the spinner dented
+  ok    separation: ONE blade short by bladeLost (cut at 65 % of R), its piece a body
+  ok    seeded by the strike: the same grade at the same moment, the same picture
+  ok    under the physics worker the page's sim mirrors the breaks (dmgState) and DMG-DRIVE's grade (drv), saved and restored at detach; the prop reads the mirror first
+  ok    under the physics worker the wreck reads the worker's node velocities (vView) and engines (engView): released parts fly off, a seized prop stops
+  ok    a trunk at 30 m/s strikes a prop ON THE TRUNK and it is drawn on at least one build (cub, jodel)
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  158/158 checks
+GATE DMGWRECK: PASS
+=== DMGWALL ===
+cub
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 102.5 [85.4-110.2], pieces 5 [5-6.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 39.03 %, worst leak 0 m
+  ok    cub trunk-0: every member broke something (8/8)
+  ok    cub trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    cub trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-0: no compact part triangle past 1 % in any member
+  ok    cub trunk-0: every drawn position finite in every member
+  ok    cub trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-0: places past 8 slots, the median 0.589 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 41 [39.7-44], pieces 3 [3-4]; past 1 mm median 0.059 %, p90 0.060 %, worst 0.061 %; member 0: base 17.74 %, worst leak 0.0025 m
+  ok    cub trunk-2.5: every member broke something (8/8)
+  ok    cub trunk-2.5: the wall out past 1 mm, the ensemble's median 0.059 % <= 2 % (p90 0.060 %)
+  ok    cub trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    cub trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    cub trunk-2.5: no compact part triangle past 1 % in any member
+  ok    cub trunk-2.5: every drawn position finite in every member
+  ok    cub trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    cub trunk-2.5: places past 8 slots, the median 0.589 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 24 broken, 4 pieces; leak base 0.53 % (worst 0.0154 m) -> 0.002 % (worst 0.0022 m, past 5 cm 0); rigid past 1 % base 726578 -> 0; torn w/o damage base 50 -> 27, w/o strain 432 -> 395; bind 333 ms, over 8 300/50905
+  ok    cub noseover: the wall out past 1 mm 0.002 % <= 2 % (the base 0.53 %)
+  ok    cub noseover: past 1 cm 0 of 1674998 (<= 0.1 %)
+  ok    cub noseover: past 5 cm 0 of 1674998
+  ok    cub noseover: no compact part triangle past 1 % (5266586 triangle-frames)
+  ok    cub noseover: every drawn position finite
+  NOTE  cub noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: fabric (worst per class {"rigid":"1.449 (0.105 m / 0.072 m, group c9aa2ab, never torn)","fabric":"1.597 (0.025 m / 0.016 m, group c39c46a)","wall":"1.174 (0.012 m / 0.01 m, group scloth liner)","tube":"1.162 (0.012 m / 0.01 m, group stube struct, never torn)","keep":"1.043 (0.01 m / 0.01 m, group sdash pad)"})
+  ok    cub noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.199, 2954546 triangle-frames)
+  ok    cub noseover: places past 8 slots 300 <= 2 %
+  nosein: 51 broken, 6 pieces; leak base 19.71 % (worst 17.1044 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 1426685 -> 0; torn w/o damage base 10 -> 20, w/o strain 4293 -> 1932; bind 326 ms, over 8 300/50905
+  ok    cub nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 19.71 %)
+  ok    cub nosein: past 1 cm 0 of 6425 (<= 0.1 %)
+  ok    cub nosein: past 5 cm 0 of 6425
+  ok    cub nosein: no compact part triangle past 1 % (4209746 triangle-frames)
+  ok    cub nosein: every drawn position finite
+  NOTE  cub nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"6.901 (0.102 m / 0.015 m, group c9aa2ab, never torn)","held":"1.388 (0.085 m / 0.061 m, group c8b95a2)","fabric":"1.884 (0.02 m / 0.011 m, group swaistband rail)","tube":"1.195 (0.111 m / 0.093 m, group stube struct, never torn)","wall":"1.011 (0.011 m / 0.011 m, group scloth liner)","keep":"1.677 (0.023 m / 0.014 m, group sdash pad)"})
+  ok    cub nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    cub nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 2257748 triangle-frames)
+  ok    cub nosein: places past 8 slots 300 <= 2 %
+
+jodel
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 143 [134.4-150.6], pieces 8 [7.7-8.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 11.00 %, worst leak 0 m
+  ok    jodel trunk-0: every member broke something (8/8)
+  ok    jodel trunk-0: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-0: no compact part triangle past 1 % in any member
+  ok    jodel trunk-0: every drawn position finite in every member
+  ok    jodel trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-0: places past 8 slots, the median 0.000 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 80.5 [62.5-98.6], pieces 5 [4-5.3]; past 1 mm median 0.000 %, p90 0.000 %, worst 0.000 %; member 0: base 0.00 %, worst leak 0 m
+  ok    jodel trunk-2.5: every member broke something (8/8)
+  ok    jodel trunk-2.5: the wall out past 1 mm, the ensemble's median 0.000 % <= 2 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.000 %)
+  ok    jodel trunk-2.5: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    jodel trunk-2.5: no compact part triangle past 1 % in any member
+  ok    jodel trunk-2.5: every drawn position finite in every member
+  ok    jodel trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 1.200)
+  ok    jodel trunk-2.5: places past 8 slots, the median 0.000 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 17 broken, 4 pieces; leak base 0.00 % (worst 0.0012 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 40147 -> 0; torn w/o damage base 0 -> 0, w/o strain 0 -> 0; bind 371 ms, over 8 0/47017
+  ok    jodel noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    jodel noseover: past 1 cm 0 of 426216 (<= 0.1 %)
+  ok    jodel noseover: past 5 cm 0 of 426216
+  ok    jodel noseover: no compact part triangle past 1 % (5233186 triangle-frames)
+  ok    jodel noseover: every drawn position finite
+  ok    jodel noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.038 (0.012 m / 0.011 m, group c3b3d3eY, never torn)","sheet":"1.019 (0.055 m / 0.054 m, group spillarPassenger pillar, never torn)","wall":"1.011 (0.085 m / 0.084 m, group splywood liner)","tube":"1.079 (0.032 m / 0.029 m, group swoodFrame struct, never torn)","keep":"1.006 (0.02 m / 0.02 m, group sdashFace panel)"})
+  ok    jodel noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.197, 1878040 triangle-frames)
+  ok    jodel noseover: places past 8 slots 0 <= 2 %
+  nosein: 140 broken, 8 pieces; leak base 0.47 % (worst 0.6128 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 830042 -> 0; torn w/o damage base 11 -> 4, w/o strain 2059 -> 407; bind 261 ms, over 8 0/47017
+  ok    jodel nosein: the wall out past 1 mm 0.000 % <= 2 % (the base 0.47 %)
+  ok    jodel nosein: past 1 cm 0 of 59765 (<= 0.1 %)
+  ok    jodel nosein: past 5 cm 0 of 59765
+  ok    jodel nosein: no compact part triangle past 1 % (4155254 triangle-frames)
+  ok    jodel nosein: every drawn position finite
+  NOTE  jodel nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"2.624 (0.03 m / 0.012 m, group c9aa2ab, never torn)","held":"1.393 (0.057 m / 0.041 m, group c8b95a2, never torn)","sheet":"1.899 (0.062 m / 0.033 m, group c8b95a2, never torn)","wall":"1.178 (0.026 m / 0.022 m, group splywood liner)","tube":"1.213 (0.111 m / 0.092 m, group swoodFrame struct, never torn)","keep":"1.116 (0.078 m / 0.07 m, group sdash pad)"})
+  ok    jodel nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    jodel nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 1304552 triangle-frames)
+  ok    jodel nosein: places past 8 slots 0 <= 2 %
+
+metal
+  trunk-0 (an ensemble of 8, 8 with something broken): broken 140.5 [116.3-175.6], pieces 10.5 [8-13.899999999999999]; past 1 mm median 0.011 %, p90 0.030 %, worst 0.036 %; member 0: base 1.07 %, worst leak 0 m
+  ok    metal trunk-0: every member broke something (8/8)
+  ok    metal trunk-0: the wall out past 1 mm, the ensemble's median 0.011 % <= 2 % (p90 0.030 %)
+  ok    metal trunk-0: past 1 cm, the median 0.000 % <= 0.1 % (p90 0.001 %)
+  ok    metal trunk-0: past 5 cm, the median 0.000 % (p90 0.000 %)
+  ok    metal trunk-0: no compact part triangle past 1 % in any member
+  ok    metal trunk-0: every drawn position finite in every member
+  ok    metal trunk-0: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-0: places past 8 slots, the median 1.294 % <= 2 %
+  trunk-2.5 (an ensemble of 8, 8 with something broken): broken 65.5 [35.4-108.39999999999999], pieces 5.5 [4-8.899999999999999]; past 1 mm median 0.145 %, p90 0.405 %, worst 0.832 %; member 0: base 0.03 %, worst leak 0 m
+  ok    metal trunk-2.5: every member broke something (8/8)
+  ok    metal trunk-2.5: the wall out past 1 mm, the ensemble's median 0.145 % <= 2 % (p90 0.405 %)
+  ok    metal trunk-2.5: past 1 cm, the median 0.007 % <= 0.1 % (p90 0.103 %)
+  ok    metal trunk-2.5: past 5 cm, the median 0.000 % (p90 0.002 %)
+  ok    metal trunk-2.5: no compact part triangle past 1 % in any member
+  ok    metal trunk-2.5: every drawn position finite in every member
+  ok    metal trunk-2.5: no drawn tube triangle past 1.2 x its rest in any member (worst 0.000)
+  ok    metal trunk-2.5: places past 8 slots, the median 1.294 % <= 2 %
+  taxi: nothing broke (0 broken) - nothing to draw
+  noseover: 15 broken, 4 pieces; leak base 0.00 % (worst 0.0026 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 120826 -> 0; torn w/o damage base 0 -> 0, w/o strain 8 -> 0; bind 595 ms, over 8 853/65902
+  ok    metal noseover: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    metal noseover: past 1 cm 0 of 2009502 (<= 0.1 %)
+  ok    metal noseover: past 5 cm 0 of 2009502
+  ok    metal noseover: no compact part triangle past 1 % (5278500 triangle-frames)
+  ok    metal noseover: every drawn position finite
+  ok    metal noseover: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: none (worst per class {"rigid":"1.026 (0.011 m / 0.01 m, group c9aa2ab, never torn)","sheet":"1.039 (0.017 m / 0.016 m, group c39c46a, never torn)","wall":"1.006 (0.017 m / 0.017 m, group stoele liner)","keep":"1.014 (0.014 m / 0.014 m, group sdash pad)"})
+  ok    metal noseover: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal noseover: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal noseover: places past 8 slots 853 <= 2 %
+  nosein: 100 broken, 6 pieces; leak base 2.50 % (worst 0.4475 m) -> 0.004 % (worst 0.0043 m, past 5 cm 0); rigid past 1 % base 1468351 -> 0; torn w/o damage base 0 -> 0, w/o strain 7318 -> 3058; bind 547 ms, over 8 853/65902
+  ok    metal nosein: the wall out past 1 mm 0.004 % <= 2 % (the base 2.50 %)
+  ok    metal nosein: past 1 cm 0 of 307887 (<= 0.1 %)
+  ok    metal nosein: past 5 cm 0 of 307887
+  ok    metal nosein: no compact part triangle past 1 % (4088250 triangle-frames)
+  ok    metal nosein: every drawn position finite
+  NOTE  metal nosein: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"16.089 (0.165 m / 0.01 m, group c9aa2ab, never torn)","sheet":"3.263 (0.034 m / 0.01 m, group saluminium struct, never torn)","held":"1.639 (0.017 m / 0.01 m, group sceilingLoop rail, never torn)","wall":"1.496 (0.028 m / 0.019 m, group stoele liner)","keep":"1.71 (0.018 m / 0.011 m, group scabWall wall)"})
+  ok    metal nosein: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    metal nosein: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    metal nosein: places past 8 slots 853 <= 2 %
+
+floats
+  nosein-water: 123 broken, 6 pieces; leak base 3.29 % (worst 0.2799 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 478073 -> 0; torn w/o damage base 0 -> 0, w/o strain 8514 -> 4830; bind 734 ms, over 8 989/63854
+  ok    floats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 3.29 %)
+  ok    floats nosein-water: past 1 cm 0 of 931724 (<= 0.1 %)
+  ok    floats nosein-water: past 5 cm 0 of 931724
+  ok    floats nosein-water: no compact part triangle past 1 % (2562672 triangle-frames)
+  ok    floats nosein-water: every drawn position finite
+  NOTE  floats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"36.855 (0.497 m / 0.013 m, group c3b3d3eY, never torn)","sheet":"3.262 (0.034 m / 0.01 m, group saluminium struct, never torn)","held":"2.165 (0.023 m / 0.01 m, group saluminium struct, never torn)","wall":"1.016 (0.013 m / 0.013 m, group stoele liner)","keep":"1.601 (0.035 m / 0.022 m, group sdash pad)"})
+  ok    floats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    floats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 0.000, 0 triangle-frames)
+  ok    floats nosein-water: places past 8 slots 989 <= 2 %
+
+twinFloats
+  nosein-water: 81 broken, 5 pieces; leak base 0.00 % (worst 0 m) -> 0.000 % (worst 0 m, past 5 cm 0); rigid past 1 % base 5465750 -> 0; torn w/o damage base 0 -> 0, w/o strain 2098 -> 1435; bind 187 ms, over 8 0/38050
+  ok    twinFloats nosein-water: the wall out past 1 mm 0.000 % <= 2 % (the base 0.00 %)
+  ok    twinFloats nosein-water: past 1 cm 0 of 0 (<= 0.1 %)
+  ok    twinFloats nosein-water: past 5 cm 0 of 0
+  ok    twinFloats nosein-water: no compact part triangle past 1 % (7731360 triangle-frames)
+  ok    twinFloats nosein-water: every drawn position finite
+  NOTE  twinFloats nosein-water: (reported - the sheet is held by GATE DMGPAGEW on the page's flow) the longest drawn live edge at rest over its rest, past 1.5 x: rigid (worst per class {"rigid":"8.898 (0.102 m / 0.011 m, group c9aa2ab, never torn)","held":"1.523 (0.032 m / 0.021 m, group c8b95a2)","fabric":"1.643 (0.021 m / 0.013 m, group saluminium struct)","tube":"1.356 (0.014 m / 0.01 m, group stube struct, never torn)"})
+  ok    twinFloats nosein-water: no weightless place (every kept weight 0: nothing to ride; 0 place-frames)
+  ok    twinFloats nosein-water: no drawn tube triangle past 1.2 x its rest (the members end at 15 %; worst 1.200, 505599 triangle-frames)
+  ok    twinFloats nosein-water: places past 8 slots 0 <= 2 %
+
+112 checks, 0 failed, 587 s
+GATE DMGWALL: PASS
+=== DMGCOMPOSITE ===
+DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certificate stamped (31 s, GEN_CERT_V 7)
+  ok    the build: fuselage glass, wing glass, fin glass, stab glass; members {"glass":466,"tubeFabric":36}; laminate seams {"bond":189,"opening":10,"fitting":78} - 490.1 kg, CG 25.3 % MAC, V_S 18.98 m/s
+  ok    every laminate member brittle on the stamp: 451 / 451 break at their yield, 451 crushed at once (ecu 0)
+  ok    with the layer off every limit is infinite and the certificate is not stamped
+  ok    the bench to the limit (3.80 g) and to 1.2 x: no set (0, 0), nothing broken (0, 0) - a laminate has no set past its limit
+  ok    to the ultimate (5.70 g): HELD, 0 set, 0 broken
+  ok    BROKE AT 6.10 g (wing0L:root, fitting) within [5.70, 6.13] g; 0 laminate members set on the way
+  ok    the first member broken: bond (wing WB-WB, glass, tension)
+  ok    the circuit: ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED in 395.7 s, n_z max 1.84, 0 yields, 0 broken
+  ok    no laminate member set and whole in any crash: taxi 0, noseover 0, hard 0, trunk0 0, trunk25 0 (a crushed one is broken at once)
+  ok    the 3 m/s taxi and the drop at 1.5 x FAR 23.473 break no laminate member: 0, 0
+  ok    the 30 m/s trunks break it into pieces - centreline: 284 broken (wings 41, bracing 61, engines 16, gear 15, fuselage 31, tail 115, vessel 5), how {"tension/fitting":10,"kink/fitting":6,"group/fitting":61,"group":11,"tension/bond":87,"tension":51,"kink":11,"tension/opening":8,"root-member/fitting":1,"kink/bond":13}, 0 laminate set, pieces off: eng 113.9 kg; body 76.8 kg; body 60.3 kg; wing0R 53.5 kg; wing0L 53.5 kg; body 29.9 kg; body 9.5 kg; stab 8.9 kg; gearL 6.2 kg; gearR 6.2 kg; tw 3.1 kg; stab 1.4 kg; stab 1.4 kg; fin 0.6 kg; fin 0.6 kg || 2.5 m out: 133 broken (wings 41, bracing 52, vessel 2, gear 11, tail 27), how {"kink/bond":15,"kink":6,"tension/bond":29,"tension":16,"tension/fitting":16,"kink/fitting":3,"group/fitting":34,"group":11,"root-member/fitting":1}, 0 laminate set, pieces off: wing0R 53.5 kg; wing0L 32.6 kg; wing0L 12.8 kg; gearR 6.2 kg; fin 4.9 kg; wing0L 3.8 kg; wing0L 3.7 kg; tw 3.1 kg; wing0L 0.6 kg
+  ok    the shell over the centreline crash (283 frames broken, 6302 triangles): worst live edge 0.0 mm past 5 % + 1 cm (worst stretch x1.5247), 3915 removed of which 3371 cracked, on 6 pieces
+  ok    damage OFF: the Cub, the Jodel, the metal Cessna and the composite into the 30 m/s trunk on the bytes of the laminate rows neutral ({"cub":"370d2a44e92b99f3","jodel":"f50e7f9cf6ee285a","metal":"cc62d51dc0e786a6","composite":"8dc35e991649bd62"} vs {"cub":"370d2a44e92b99f3","jodel":"f50e7f9cf6ee285a","metal":"cc62d51dc0e786a6","composite":"8dc35e991649bd62"})
+  REPORT  taxi: 0 broken, 0.0 kJ of member work, steel set 0, back 0.12 m
+  REPORT  noseover: 59 broken, 0.0 kJ of member work, steel set 1, CRASHED (a gear member broke), back 0.00 m
+  REPORT  hard: 0 broken, 0.0 kJ of member work, steel set 0
+  REPORT  trunk0: 284 broken, 5.7 kJ of member work, steel set 8, CRASHED (broke up: the fuselage parted (TPB off the core)), back 0.00 m
+  REPORT  trunk25: 133 broken, 0.7 kJ of member work, steel set 3, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 105 s
+GATE DMGCOMPOSITE: PASS
+=== CABINFAR ===
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+-- cub_2026-09-20_corrected: chase main ON 893 / OFF 956, shadow 283 / 283; {"simple":true,"hurt":null,"poses":46,"draws":1,"tris":26464,"verts":14744,"controls":["stick","pedalR","pedalL","throttle"],"fixed":["flap","trim","doorL","doorR"],"ctlVerts":2837,"seatTris":1816,"backTris":5488,"live":105,"dash":true,"onDash":158,"furniture":27,"gone":175,"colours":15,"ms":0}
+ok   C1 cub_2026-09-20_corrected the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 104, of them the gauge cull's already 41, so OFF - ON 63; simple cabin 1 draws, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected no program ON that OFF does not hold | 426 / 426
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 964 / 964; 5 frames main 985 / 985
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C5 cub_2026-09-20_corrected the glass mark put on while simple: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2700 the same blocks
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 104 (was 104), culled in OFF 41 (was 41)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cub_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 828.00 / 828.00; 41 / 41, draws 828.00 / 828.00; after the crash (member 47 bent 4.1 cm) culled 41
+ok   C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 765.00 / 828.00 shadow 424.00 / 424.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 828.00 / 828.00 shadow 378.00 / 378.00 redraws {} / {} by {} / {}, simple 765.00 / 828.00 shadow 424.00 / 424.00 redraws {} / {} by {} / {}, full 828.00 / 828.00 shadow 378.00 / 378.00 redraws {} / {} by {} / {}
+ok   C9 cub_2026-09-20_corrected a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 158 objects on it, seats 1816 triangles, controls stick pedalR pedalL throttle (2837 vertices), made in 0 ms
+ok   C15 cub_2026-09-20_corrected every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: doorL doorR; at rest: flap trim doorL doorR, back triangles 5488
+ok   C10 cub_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.48],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C13 cub_2026-09-20_corrected the controls move in the one mesh, and are written only when they moved | {"n":4,"before":0.00161,"moved":0.089,"after":0,"wrote":4,"again":0}
+ok   C11 cub_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":301,"changes":1,"start":true,"br":101,"hurt":"member 47 bent 4.1 cm","sS":"22035:7297","end":false,"secs":5.02,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9498:1486","end":false,"secs":["wings","bracing"],"torn":509,"fuselageBroken":0}
+ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1867:0","end":false,"secs":["gear","wings"],"torn":140,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: chase main ON 897 / OFF 960, shadow 288 / 288; {"simple":true,"hurt":null,"poses":77,"draws":1,"tris":31462,"verts":18252,"controls":["yoke","pedalR","pedalL","yoke#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim"],"ctlVerts":4098,"seatTris":4968,"backTris":4470,"live":123,"dash":true,"onDash":231,"furniture":34,"gone":227,"colours":14,"ms":0}
+ok   C1 cessna172r_2026-11-08 the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 122, of them the gauge cull's already 59, so OFF - ON 63; simple cabin 1 draws, shadow 288 / 288
+ok   C2 cessna172r_2026-11-08 no program ON that OFF does not hold | 429 / 429
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 1011 / 1011; 5 frames main 1022.2 / 1022.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C5 cessna172r_2026-11-08 the glass mark put on while simple: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2345 the same blocks
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 122 (was 122), culled in OFF 59 (was 59)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 861.00 / 861.00; 59 / 59, draws 861.00 / 861.00; after the crash (member 138 broken) culled 59
+ok   C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 798.00 / 861.00 shadow 432.00 / 432.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 861.00 / 861.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, simple 798.00 / 861.00 shadow 432.00 / 432.00 redraws {} / {} by {} / {}, full 861.00 / 861.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}
+ok   C9 cessna172r_2026-11-08 a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 231 objects on it, seats 4968 triangles, controls yoke pedalR pedalL yoke#2 pedalR#2 pedalL#2 throttle (4098 vertices), made in 0 ms
+ok   C15 cessna172r_2026-11-08 every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: none; at rest: trim, back triangles 4470
+ok   C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+ok   C13 cessna172r_2026-11-08 the controls move in the one mesh, and are written only when they moved | {"n":7,"before":0.00102,"moved":0.039,"after":0,"wrote":7,"again":0}
+ok   C11 cessna172r_2026-11-08 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cessna172r_2026-11-08 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":174,"hurt":"member 138 broken","sS":"30543:6041","end":false,"secs":5,"culled":59}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":3,"hurt":"member 238 broken","sS":"5743:88","end":false,"secs":["wings","bracing"],"torn":593,"fuselageBroken":0}
+ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":151,"changes":1,"start":true,"br":6,"hurt":"8 triangles torn","sS":"5568:0","end":false,"secs":["gear"],"torn":175,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: PASS
+
+──────── summary ────────
+DMGSKIN   PASS   104.9 s
+DMGWRECK  PASS   134.2 s
+DMGWALL   PASS   586.7 s
+DMGCOMPOSITE PASS   104.7 s
+CABINFAR  PASS   987.1 s
+total           1917.6 s
+wall            1917.6 s  (jobs 2)
+
+BATTERY: PASS
