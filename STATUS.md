@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T15:32:30Z (UTC)
+- updated: 2026-12-27T17:07:47Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: w15preset-1 (since 15:30Z). Queue empty after it.
@@ -64,9 +64,9 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- w15preset-1 (from * A0 REDS) branch tree 0fb8f8a715, then base d99873f0c9, from its top -> claude/ci-results-w15preset-1. RUNNING since 15:30:33Z (branch tree first).
+- w15preset-1 (from * A0 REDS) branch tree 0fb8f8a715, then base d99873f0c9, from its top -> claude/ci-results-w15preset-1. RUNNING since 15:30:33Z. Branch tree gates done 16:54Z (PARTIAL pushed, 4f4e17f88): TAXICLEAR FAIL (13) on 1 shard + 3 PASS, LINEUP FAIL (3), PILOT PASS x3, PILOTMATRIX PASS, COMMITHYGIENE PASS; W15PRESET NO VERDICT (ETIMEDOUT at 1800 s beside the others) -> re-run ALONE at --jobs=1 (long timer) after the base tree, per the A0 default. Now: the branch's _w15preset_check.js --show, then the base tree.
 ## Queue (in order)
-- (empty)
+- w15preset-1's W15PRESET re-run alone (branch tree), then empty.
 ## Finished
 - reds-v3c-9 (front: file lines 1-6, A0's word): REDS V3C 9 DONE 15:30:33Z -> claude/ci-results-reds-v3c-9 (037b36b72). PASS 5 / FAIL 4 / NO VERDICT 0 / SKIPPED 0. FAIL: BUILT (the tree as committed: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js), DMGGEAR, TERRAINMATCH, SKISARDENT (1). PASS: COMMITHYGIENE, DERIVED list:58, SIMWORKER-PAGE, PARKED, PATCHWORKER.
 - steer-table-1: DROPPED here ~14:10Z, never started at W9 (A0 REDS: moved to W3, which already writes its branch; nothing pushed there by W9).
