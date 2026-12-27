@@ -7575,7 +7575,7 @@
   // over 1.5 s. ?crashcam=0 = the camera as before. crashPose and chaseHdg are pure (GATE CRASHCAM runs them on tumbles)
   const CRASH_CAM = { on: !(typeof location !== 'undefined' && /[?&]crashcam=0(&|$)/.test(location.search || '')),
     k: 2.2, azMax: 0.5, elMax: 0.5, distK: 1.5, el0: 0.32, elTop: 1.2, clear: 2.5, pk: 4, drift: 0.14, still: 0.6, blend: 1.5,
-    elTree: 0.75, cutPad: 0.5,
+    elTree: 0.75, cutPad: 0.5, groundK: 0.85,
     S: null, hand: null, travel: null, out: 0, outT: 0, from: null, near: 0 };
   const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
   // the pose: S { p (the eye's point), az, el, dist, dir (the held direction), stillT }, I { p (the piece's centre), sp (its
@@ -23073,6 +23073,16 @@
       const d = (p[i * 3] - S.p[0]) * ux + (p[i * 3 + 1] - S.p[1]) * uy + (p[i * 3 + 2] - S.p[2]) * uz; if (d > m) m = d; }
     return Number.isFinite(m) ? S.dist - m : 0;
   }
+  // B22f (film7, 27 Dec 07:13: the deeper cut clipped the ground at the view's lower edge - up to 89 rows of 720 black): the
+  // cut stops groundK short of the depth where the frustum's lower edge meets the ground (the eye's height over the higher of
+  // the ground under the eye and under the wreck, flat between) - a cut through the crowns, never a hole in the ground
+  function crashGroundCap(S, fovDeg, gH) {
+    const c = Math.cos(S.el), ex = S.p[0] + S.dist * c * Math.cos(S.az), ey = S.p[1] + S.dist * Math.sin(S.el), ez = S.p[2] + S.dist * c * Math.sin(S.az);
+    const h = ey - Math.max(gH(ex, ez), gH(S.p[0], S.p[2])), half = (fovDeg > 0 ? fovDeg : 50) * Math.PI / 360, low = S.el + half;
+    if (!(h > 0)) return 0;                    // the eye at or under the ground there: no cut
+    if (low <= 0.02) return Infinity;          // the lower edge at or over the horizon: it never meets the ground
+    return CRASH_CAM.groundK * h * Math.cos(half) / Math.sin(Math.min(low, Math.PI / 2));
+  }
   function crashNear(n) {
     const C = CRASH_CAM, want = n > CAM_NEAR ? n : 0;
     if (want === C.near) return;
@@ -23107,7 +23117,8 @@
       crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
     }
     target.set(S.p[0], S.p[1], S.p[2]);
-    crashNear(S.cut && !C.hand ? crashFront(S) - C.cutPad : 0);                                      // B22b/e: the crowns between cut away, to the wreck's front node (the eye stays)
+    crashNear(S.cut && !C.hand ? Math.min(crashFront(S) - C.cutPad,                                   // B22b/e: the crowns between cut away, to the wreck's front node (the eye stays)
+      world && typeof world.terrainH === 'function' ? crashGroundCap(S, camera.fov, (x, z) => world.terrainH(x, z)) : Infinity) : 0);   // B22f: never through the ground
     if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
     else { S.az = az; S.el = el; S.dist = dist; }                                                    // the player's: it only follows the piece
     return true;

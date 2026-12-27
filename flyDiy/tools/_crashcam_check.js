@@ -174,6 +174,23 @@ function check(app, say) {
       '5c the cut\'s depth: the main piece\'s front node along the view (side 8.5, from above 7.5, from behind 8), every node with no pieces (6), never a piece that flew off',
       'side ' + side + ', top ' + top + ', behind ' + ang + ', all ' + all);
   }
+  // 5d. B22f: the cut never reaches the ground the view's lower edge meets - against the ray itself (traced here, not the formula)
+  const gcS = grabFn('function crashGroundCap('), gkM = /groundK: ([\d.]+)/.exec(app);
+  ok(!!(gcS && gkM), '5d crashGroundCap and groundK found');
+  if (gcS && gkM) {
+    const GC = new Function('const CRASH_CAM = { groundK: ' + gkM[1] + ' };\n' + gcS + '\nreturn crashGroundCap;')();
+    const edge = (S, fov, gy) => { const c = Math.cos(S.el), ex = S.dist * c * Math.cos(S.az), ey = S.p[1] + S.dist * Math.sin(S.el), ez = S.dist * c * Math.sin(S.az);
+      const f = [-ex / S.dist, (S.p[1] - ey) / S.dist, -ez / S.dist], hf = fov * Math.PI / 360;   // the view axis; the lower edge: f tipped down by half the fov
+      const hz = Math.hypot(f[0], f[2]), up = [-f[1] * f[0] / hz, hz, -f[1] * f[2] / hz], d = [f[0] * Math.cos(hf) - up[0] * Math.sin(hf), f[1] * Math.cos(hf) - up[1] * Math.sin(hf), f[2] * Math.cos(hf) - up[2] * Math.sin(hf)];
+      if (d[1] >= 0) return Infinity; const tR = (gy - ey) / d[1]; return tR * (d[0] * f[0] + d[1] * f[1] + d[2] * f[2]); };   // the hit's depth along the axis
+    const rows = [[0.75, 50, -1], [0.32, 50, 0], [1.1, 60, -3], [0.15, 40, -1.5]].map(([el, fov, gy]) => { const S = { p: [0, 0, 0], az: 0.7, el, dist: 14.3 };
+      return { cap: GC(S, fov, () => gy), hit: edge(S, fov, gy) }; });
+    const under = GC({ p: [0, 0, 0], az: 0, el: 0.3, dist: 10 }, 50, () => 9), skyward = GC({ p: [0, 10, 0], az: 0, el: -0.5, dist: 10 }, 50, () => -1);
+    const wreckHigh = GC({ p: [0, 0, 0], az: 0, el: 0.75, dist: 14.3 }, 50, (x) => (Math.abs(x) < 1e-6 ? -0.2 : -3)), wreckLow = GC({ p: [0, 0, 0], az: 0, el: 0.75, dist: 14.3 }, 50, () => -3);
+    ok(rows.every(r => r.cap <= r.hit + 1e-9 && r.cap >= 0.6 * r.hit) && under === 0 && skyward === Infinity && wreckHigh < wreckLow,
+      '5d the cut short of the depth where the view\'s lower edge meets the ground (traced), none with the eye under it, unbounded looking up, the higher ground (the wreck\'s) ruling',
+      rows.map(r => r.cap.toFixed(2) + '/' + r.hit.toFixed(2)).join(' ') + ', under ' + under + ', up ' + skyward + ', wreck ground ' + wreckHigh.toFixed(2) + ' < ' + wreckLow.toFixed(2));
+  }
   // 6. the wiring
   const cf = bodyAt(app, 'function crashCamFrame(yU, D)'), fc = bodyAt(app, 'function flCamera()');
   ok(!!fc && fc.indexOf('crashCamFrame(yU, D)') > 0 && fc.indexOf('crashCamFrame(yU, D)') < fc.indexOf("if (cam.mode === 'chase') {"), '6 the crash camera runs before the chase writes its heading');
@@ -186,7 +203,8 @@ function check(app, say) {
   ok(/if \(cam\.mode === 'chase' \|\| cam\.mode === 'wing'\) azT = az \+ wrapPi\(azT - az\);/.test(app) && /flChaseH = flChaseH == null \? h : flChaseH \+ Math\.max\(-CHASE_TURN/.test(app), '6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN');
   const tb = bodyAt(app, 'function crashTreeBlock(px, py, pz)');
   ok(!!tb && /world\.treeHits/.test(tb) && /R = Math\.max\(1\.5, \(top - foot\) \/ 3\)/.test(tb) && /block: askTrees \? crashTreeBlock\(/.test(app) && /S\.treeT >= 0\.2/.test(app), '6 the trees: world.treeHits\' drawn trunks as crown cylinders, asked ~5 Hz');
-  ok(!!cf && /crashNear\(S\.cut && !C\.hand \? crashFront\(S\) - C\.cutPad : 0\);/.test(cf), '6 B22b/e: the cut while S.cut and the eye its own, cutPad short of the wreck\'s front node');
+  ok(!!cf && /crashNear\(S\.cut && !C\.hand \? Math\.min\(crashFront\(S\) - C\.cutPad,/.test(cf) && /crashGroundCap\(S, camera\.fov, \(x, z\) => world\.terrainH\(x, z\)\) : Infinity\) : 0\);/.test(cf),
+    '6 B22b/e/f: the cut while S.cut and the eye its own, cutPad short of the wreck\'s front node and never past the ground the view meets');
   ok(!!cf && /'tower'\) \{ crashNear\(0\); return false; \}/.test(cf) && /C\.hand = null; crashNear\(0\); return false; \}/.test(cf) && /if \(!C\.S\) crashNear\(0\);/.test(cf), '6 B22b: CAM_NEAR given back on a view of its own, on flying on, with no crash camera');
   { const ex = cf ? cf.indexOf('if (!C.S) {') : -1, pre = ex > 0 ? cf.slice(0, ex) : '';
     ok(ex > 0 && !/agl = hudAgl\(\)/.test(cf) && (pre.match(/hudAgl\(\)/g) || []).length === 1 && /onBack = yU\[1\] < 0\.2 && hudAgl\(\) < 6;/.test(pre),
@@ -229,10 +247,13 @@ if (SELF) {
   trial('a tree that never asks the cut', a => a.replace('if (tree && elT >= P.elTree) { cut = true; break; }', 'if (tree && elT >= P.elTree) { break; }'));
   trial('a tree that lifts the eye over the canopy again', a => a.replace('elT = Math.min(gnd ? P.elTop : Math.max(P.elTree, elT), elT + 0.12);', 'elT = Math.min(P.elTop, elT + 0.12);'));
   trial('the near kept on a view of its own', a => a.replace("'tower') { crashNear(0); return false; }", "'tower') { return false; }"));
-  trial('the cut under the hand', a => a.replace('crashNear(S.cut && !C.hand ? crashFront(S) - C.cutPad : 0);', 'crashNear(S.cut ? crashFront(S) - C.cutPad : 0);'));
-  trial('a cut that eats the wreck', a => a.replace('crashNear(S.cut && !C.hand ? crashFront(S) - C.cutPad : 0);', 'crashNear(S.cut && !C.hand ? crashFront(S) + C.cutPad : 0);'));
+  trial('the cut under the hand', a => a.replace('crashNear(S.cut && !C.hand ? Math.min(crashFront(S) - C.cutPad,', 'crashNear(S.cut ? Math.min(crashFront(S) - C.cutPad,'));
+  trial('a cut that eats the wreck', a => a.replace('crashNear(S.cut && !C.hand ? Math.min(crashFront(S) - C.cutPad,', 'crashNear(S.cut && !C.hand ? Math.min(crashFront(S) + C.cutPad,'));
   trial('the cut to every piece\'s front', a => a.replace('if (pc && pc[i] !== ccBest) continue;', ''));
   trial('the cut to the back node', a => a.replace('; if (d > m) m = d; }', '; if (-d > m) m = -d; }'));
+  trial('the cut past the ground', a => a.replace('groundK: 0.85,', 'groundK: 1.3,'));
+  trial('the ground cap dropped', a => a.replace("world && typeof world.terrainH === 'function' ? crashGroundCap(S, camera.fov, (x, z) => world.terrainH(x, z)) : Infinity) : 0);", 'Infinity) : 0);'));
+  trial('the ground under the eye only', a => a.replace('Math.max(gH(ex, ez), gH(S.p[0], S.p[2]))', 'gH(ex, ez)'));
   trial('a crashNear that gives back a near it never set', a => a.replace('if (want === C.near) return;\n    if (want) setNear(want); else if (C.near) setNear(CAM_NEAR);', 'if (want) setNear(want); else setNear(CAM_NEAR);'));
   trial('the ground asked every frame again', a => a.replace('const crashed = !!(flDmg && flDmg.crashed), onBack = yU[1] < 0.2 && hudAgl() < 6;', 'const crashed = !!(flDmg && flDmg.crashed), agl = hudAgl(), onBack = agl < 6 && yU[1] < 0.2;').replace('yU[1] > 0.5 && hudAgl() > 10)', 'yU[1] > 0.5 && agl > 10)'));
   trial('a pause turns the crash camera again', a => a.replace('    if (running) {   // B22d', '    if (true) {   // B22d'));
