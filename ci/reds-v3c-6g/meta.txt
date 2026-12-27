@@ -1,0 +1,7 @@
+ref: claude/ci-input-brutus4-3
+sha: a5d7d649bee8e0d25db41dbf9ed3c306165183da
+cmd: the 6 lines of list.txt, bash from flyDiy/
+build: a3d1a229138d (local only, never committed)
+start: 2026-12-27T13:54:17Z
+end: 2026-12-27T15:05:13Z
+node: v22.24.0

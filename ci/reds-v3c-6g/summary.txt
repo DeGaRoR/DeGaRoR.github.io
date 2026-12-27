@@ -1,0 +1,29 @@
+JOB reds-v3c-6g - tree a5d7d649bee8e0d25db41dbf9ed3c306165183da (claude/ci-input-brutus4-3), list the message from A0 REDS (27 Dec); node v22.24.0
+line 01 exit 0
+line 02 exit 0
+line 03 exit 0
+line 04 exit 0
+  build a3d1a229138d (local only, never committed)
+line 05 exit 0
+line 06 exit 1
+
+GATE verdicts:
+GATE CESSNAVREF: PASS
+GATE DMGCERT: PASS
+GATE ARCHETYPES: FAIL
+GATE APSMOOTH: PASS
+
+FAIL rows (verbatim):
+line_06.log: FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+
+time tables:
+line_06.log:
+──────── summary ────────
+CESSNAVREF PASS   553.2 s  [2 shards]
+DMGCERT   PASS   509.8 s
+ARCHETYPES FAIL  1070.5 s  [4 shards]
+APSMOOTH  PASS  1395.8 s
+total           3529.3 s
+wall            4208.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

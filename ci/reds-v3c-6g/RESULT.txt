@@ -1,0 +1,5 @@
+reds-v3c-6g: FAIL. 4 gates, none opens Chrome; DMGCERT run (this worker does not refuse timing gates).
+  APSMOOTH PASS, CESSNAVREF PASS (2 shards), DMGCERT PASS, ARCHETYPES FAIL (1 shard of 4 red; its FAIL row verbatim in summary.txt).
+Lines 1-5 (fetch, checkout, HEAD check, build, run_gates_long.js) exit 0; line 6 exit 1 (4209 s).
+CORRECTION: the previous commit of this branch was marked DONE by mistake - its summary.txt was empty (the summary script broke on a quote); this commit's
+summary.txt is the real one, and the verdict is FAIL.
