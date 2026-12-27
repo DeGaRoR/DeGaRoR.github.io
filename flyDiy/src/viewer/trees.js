@@ -750,12 +750,15 @@
   // THE USER'S LOOK (PLANT-DESK, tuned live on the 3080 in the low sun, 26 Dec 21:31 - "start with this please"; the trees' shine "full off"):
   //   grass spec 0.05, glow 1.05, wrap 1.15, ground 0, bri 0.99, warm 0.01 | bushes spec 0.17, glow 0.69, wrap 1.24, bri 1.06 | trees spec 0 (compiled out,
   //   below), glow 0.88, wrap 1 | distant (render_world) spec 0.21, glow 0.68, bri 0.98. GATE COVER 24 holds these against plant_desk.js's table
-  const U_GSPEC = { value: 0.05 }, U_GWRAPK = { value: 1.15 }, U_GBACK = { value: 0 }, U_ONE = { value: 1 };
+  // PLANT-LOOK-2 (A0 27 Dec, the user: "if shine off saves on performance, in which case we go for it. And then we have to adjust the color" - 1.0 ms
+  //   on the 3080): the grass's, the bushes' and the distant cards' specular is COMPILED OUT too (below), their shine dials 0 (the plant desk, which
+  //   keeps the specular in its program, shows the same picture at 0); the brightness refitted to the tuned look (FIT PENDING: the 26 Dec values)
+  const U_GSPEC = { value: 0 }, U_GWRAPK = { value: 1.15 }, U_GBACK = { value: 0 }, U_ONE = { value: 1 };
   const U_GSSSK = { value: 1.05 };   // (the sun-through-leaf share on its own: < 0 follows grassWrapK - the glow is the term INTO the sun, the wrap the one beside and behind)
   // PLANT-SPEC (the user 26 Dec, on the grass run: "we need similar tests for the bushes and the trees too"): the same three dials for the bushes'
   // and the 3D trees' LEAF parts - spec (direct + environment), wrapK (x their wrap and sun-through-leaf), back (the low-sun shade); a trunk keeps its
   // own (isLeaf false: U_ONE / U_GZERO). 1 / 1 / 0 = as before. TREE_LEAF.plant.shrub / .tree
-  const PLANT = { shrub: { spec: { value: 0.17 }, wrapK: { value: 1.24 }, sssK: { value: 0.69 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
+  const PLANT = { shrub: { spec: { value: 0 }, wrapK: { value: 1.24 }, sssK: { value: 0.69 }, back: { value: 0 } }, tree: { spec: { value: 0 }, wrapK: { value: 1 }, sssK: { value: 0.88 }, back: { value: 0 } } };   // (sssK < 0: follows wrapK)
   // PLANT-DESK tone (the user 26 Dec: "tune the shine ... and the individual darkness" live): x brightness, warmth (+ warmer, - cooler), saturation on the
   // leaf parts' diffuse light; (1, 0, 1, 0) = as before, bit for bit. TREE_LEAF.grassTone, plant.shrub.tone, plant.tree.tone (x y z = brightness, warmth, saturation)
   // PLANT-NOSPEC (A0 26 Dec, the user: "does shine off save anything?"): ONLY with ?plantspec=off the leaf parts' program has NO specular at all -
@@ -850,7 +853,7 @@
           .replace('#include <lights_fragment_end>',
             '#include <lights_fragment_end>\n' + LEAF_GLSL)
           .replace('#include <aomap_fragment>', GSPEC_FS + '\n#include <aomap_fragment>');   // (GRASS-SPEC)
-      if (isLeaf && kind !== 'flower' && (NOSPEC || (!DESK && (kind || 'tree') === 'tree'))) sh.fragmentShader = noSpecFS(sh.fragmentShader);   // (PLANT-NOSPEC; the trees' leaves always)
+      if (isLeaf && kind !== 'flower' && (NOSPEC || !DESK)) sh.fragmentShader = noSpecFS(sh.fragmentShader);   // (PLANT-NOSPEC; PLANT-LOOK-2: every leaf part but the flowers, outside the plant desk)
     };
     return mat;
   }

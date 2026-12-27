@@ -5528,7 +5528,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // the tuning); uIGainK is the panel's dial over all of them
     // IMP-SPEC (the user 26 Dec: the impostors' rim light "is the same thing" as the grass's shine into a low sun): live dials, the card's specular
     // (direct and environment) x uISpec and its leaf wrap / sun-through-leaf x uIWrapK; 1 = as before. TREE_LOD.impSpec / impWrapK
-    const uISpec = { value: 0.21 }, uIWrapK = { value: 0.68 }, uITone = { value: new THREE.Vector4(0.98, 0, 1, 0) };   // (the user's look, PLANT-DESK 26 Dec 21:31: trees.js THE USER'S LOOK)   // (PLANT-DESK tone: x brightness, warmth, saturation; 1 0 1 = as before)
+    const uISpec = { value: 0 }, uIWrapK = { value: 0.68 }, uITone = { value: new THREE.Vector4(0.98, 0, 1, 0) };   // (the user's look, PLANT-DESK 26 Dec 21:31: trees.js THE USER'S LOOK)   // (PLANT-DESK tone: x brightness, warmth, saturation; 1 0 1 = as before)
     const uIGainK = { value: 1 }, uISolid = { value: 1 }, uIFar = { value: L1_OFF ? 0 : IMPK.far }, uISoft = { value: 0 };
     TREE_SOFT_U = uISoft;
     const uSoftT0 = { value: new THREE.Vector4(150, 600, 5, 4) };   // (LOOK-1: only when trees.js is absent - its TREE_SOFT is the dial)
@@ -5723,7 +5723,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         sh.uniforms.uFlatK = uIFlat; sh.uniforms.uFlatMean = uIFlatMean;   // uFlat, uWrap, uSSS themselves are set per fragment (G1975)
         { const W0 = LEAF ? LEAF.uniforms.uWrap : { value: 0.76 }, S0 = LEAF ? LEAF.uniforms.uSSS : { value: 0.72 };   // (IMP-SPEC: x uIWrapK)
           sh.uniforms.uWrapK = { get value() { return W0.value * uIWrapK.value; } }; sh.uniforms.uSSSK = { get value() { return S0.value * uIWrapK.value; } }; sh.uniforms.uISpec = uISpec; sh.uniforms.uITone = uITone;
-          if (/[?&]plantspec=off(&|$)/.test(location.search) && THREE.ShaderChunk.lights_physical_pars_fragment) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>',   // (PLANT-NOSPEC: the cards too)
+          if ((/[?&]plantspec=off(&|$)/.test(location.search) || !/[?&]plantdesk=1(&|$)/.test(location.search)) && THREE.ShaderChunk.lights_physical_pars_fragment) sh.fragmentShader = sh.fragmentShader.replace('#include <lights_physical_pars_fragment>',   // (PLANT-NOSPEC: the cards too)
             THREE.ShaderChunk.lights_physical_pars_fragment.replace('reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', '').replace('reflectedLight.indirectSpecular += indirectSpecular;', '')); }
         sh.uniforms.uBarkW = uBarkW; sh.uniforms.uBarkS = uBarkS; sh.uniforms.uBarkF = uBarkF; sh.uniforms.uBarkSol = uBarkSol; sh.uniforms.uBarkCut = uBarkCut; sh.uniforms.uBarkL = uBarkL;
         sh.uniforms.uLeaf = { value: 1 };

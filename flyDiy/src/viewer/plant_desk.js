@@ -49,13 +49,16 @@
   const FIELDS = [['spec', 'shine', 0, 1, 0.01], ['glow', 'sun through leaves', 0, 1.5, 0.01], ['wrap', 'wrap (soft light)', 0, 1.5, 0.01],
     ['ground', 'ground light share', 0, 1, 0.01], ['bri', 'brightness', 0.3, 1.7, 0.01], ['warm', 'warmth', -1, 1, 0.01], ['sat', 'saturation', 0, 1.6, 0.01]];
   // THE GAME's values = the shaders' defaults (the user's look, 26 Dec 21:31: trees.js THE USER'S LOOK; GATE COVER 24 holds the two tables equal)
-  const GAME = { grass: { spec: 0.05, glow: 1.05, wrap: 1.15, ground: 0, bri: 0.99, warm: 0.01, sat: 1 }, bushes: { spec: 0.17, glow: 0.69, wrap: 1.24, bri: 1.06, warm: 0, sat: 1 },
+  const GAME = { grass: { spec: 0, glow: 1.05, wrap: 1.15, ground: 0, bri: 0.99, warm: 0.01, sat: 1 }, bushes: { spec: 0, glow: 0.69, wrap: 1.24, bri: 1.06, warm: 0, sat: 1 },
+    trees: { spec: 0, glow: 0.88, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 0, glow: 0.68, bri: 0.98, warm: 0, sat: 1 } };   // (PLANT-LOOK-2: the shine compiled out in the game, 0 here)
+  // the user's tuned look with its shine (26 Dec 21:31, Brutus-4)
+  const TUNED = { grass: { spec: 0.05, glow: 1.05, wrap: 1.15, ground: 0, bri: 0.99, warm: 0.01, sat: 1 }, bushes: { spec: 0.17, glow: 0.69, wrap: 1.24, bri: 1.06, warm: 0, sat: 1 },
     trees: { spec: 0, glow: 0.88, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 0.21, glow: 0.68, bri: 0.98, warm: 0, sat: 1 } };
   // the look before it (master up to 26 Dec): everything at 1, the grass at its own light
   const BEFORE = { grass: { spec: 1, glow: 1, wrap: 1, ground: 0, bri: 1, warm: 0, sat: 1 }, bushes: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 },
     trees: { spec: 1, glow: 1, wrap: 1, bri: 1, warm: 0, sat: 1 }, distant: { spec: 1, glow: 1, bri: 1, warm: 0, sat: 1 } };
   const PRESETS = {
-    'The game': GAME, 'Before 26 Dec': BEFORE,
+    'The game': GAME, 'Tuned 26 Dec (with shine)': TUNED, 'Before 26 Dec': BEFORE,
     'D: shine off, wrap 0.05': { grass: { spec: 0, glow: 0.05, wrap: 0.05, ground: 0 }, bushes: { spec: 0, glow: 0.05, wrap: 0.05 }, trees: { spec: 0, glow: 0.05, wrap: 0.05 }, distant: { spec: 0 } },
     'Shine off, wrap whole': { grass: { spec: 0, glow: 0, wrap: 1, ground: 0 }, bushes: { spec: 0, glow: 0, wrap: 1 }, trees: { spec: 0, glow: 0, wrap: 1 }, distant: { spec: 0 } },
     'A little shine (0.1)': { grass: { spec: 0.1, glow: 0, wrap: 1, ground: 0 }, bushes: { spec: 0.1, glow: 0, wrap: 1 }, trees: { spec: 0.1, glow: 0, wrap: 1 }, distant: { spec: 0.1 } },

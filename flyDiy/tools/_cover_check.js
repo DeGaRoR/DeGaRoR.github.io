@@ -1172,11 +1172,12 @@ try { const rd = n => require('fs').readFileSync(path.join(__dirname, '..', n), 
   if (!G) bad.push('no GAME table in plant_desk.js');
   else for (const g in G) for (const k in G[g]) { const c = code[g] && code[g][k]; if (!(Math.abs(c - G[g][k]) < 1e-9)) bad.push(g + '.' + k + ' code ' + c + ' panel ' + G[g][k]); }
   if (!/PLANT\.tree\.tone|for \(const k in PLANT\) PLANT\[k\]\.tone = \{ value: (?:new THREE\.Vector4|V4)\(1, 0, 1, 0\) \}/.test(T)) bad.push('the trees\' tone is not neutral');
-  if (!/\(NOSPEC \|\| \(!DESK && \(kind \|\| 'tree'\) === 'tree'\)\)\) sh\.fragmentShader = noSpecFS\(/.test(T)) bad.push('the trees\' leaves do not compile their specular out');
+  if (!/\(NOSPEC \|\| !DESK\)\) sh\.fragmentShader = noSpecFS\(/.test(T)) bad.push('the leaf parts do not compile their specular out');   // (PLANT-LOOK-2: every leaf part but the flowers)
+  if (!/\|\| !\/\[\?&\]plantdesk=1\(&\|\$\)\/\.test\(location\.search\)\) && THREE\.ShaderChunk\.lights_physical_pars_fragment\) sh\.fragmentShader = sh\.fragmentShader\.replace\('#include <lights_physical_pars_fragment>'/.test(RW)) bad.push('the distant cards do not compile their specular out');
   if (!/get\('plantdesk'\) === '1'; \} catch \(e\) \{\}\n  if \(!on\) return;/.test(PD)) bad.push('the panel is not inert without ?plantdesk=1');
   if (!/'plant_desk\.js'/.test(BJ)) bad.push('the build does not load plant_desk.js');
   if (G) say.push(Object.keys(G).map(g => g + ' ' + G[g].spec + '/' + G[g].glow).join(', '));
-  ok(!bad.length, '24 the plants\' look is the user\'s (shine / glow per group = the panel\'s table), the trees\' leaves without specular, the panel only behind its flag', bad.length ? bad.join('; ') : say.join(''));
+  ok(!bad.length, '24 the plants\' look is the user\'s (shine / glow per group = the panel\'s table), the leaf parts and the distant cards without specular (PLANT-LOOK-2), the panel only behind its flag', bad.length ? bad.join('; ') : say.join(''));
 } catch (e) { ok(false, '24 the plants\' look', (e && e.stack || String(e)).slice(0, 300)); }
 console.log('GATE COVER: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
