@@ -14,3 +14,5 @@ T-RUEX (8 Nov) (builds/cessna172r_2026-11-08.json)
   ok    CHOICE T-RUEX (8 Nov): on the cowl with the cowl hidden = the fuselage's with it hidden, to the bit (largest difference 0.00e+0 m)
   ok    CHOICE T-RUEX (8 Nov): and built again, the same, to the bit
   ok    KEPT  T-RUEX (8 Nov): on the cowl the save writes s2Anchor 1 (1)
+  ok    KEPT  T-RUEX (8 Nov): opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
+Cessna STOL (builds/cessna_stol_2026-12-07.json)
