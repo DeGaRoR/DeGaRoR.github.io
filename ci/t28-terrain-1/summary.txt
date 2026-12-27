@@ -1,1 +1,1 @@
-QUEUED t28-terrain-1 on WORKER-10 (22:15Z 27 Dec): runs the moment t28-pt's current DERIVED pair (trial-tree shards 6-7) is read and pushed; t28-pt pauses meanwhile and resumes after (A0 REDS).
+RUNNING t28-terrain-1 (WORKER-10, 22:43:51Z): HEAD 5a234fac4df5bc8212981251a8bfde059a3420fd

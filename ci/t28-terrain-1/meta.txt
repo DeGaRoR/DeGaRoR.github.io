@@ -1,0 +1,5 @@
+t28-terrain-1 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/scratch-reds-t28-trial-6 5a234fac4df5bc8212981251a8bfde059a3420fd, HEAD 5a234fac4df5bc8212981251a8bfde059a3420fd
+start 2026-12-27T22:43:51Z; nproc 4; node v22.24.0
+command: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
+class: TERRAINMATCH core NODE _terrainmatch_check.js 
