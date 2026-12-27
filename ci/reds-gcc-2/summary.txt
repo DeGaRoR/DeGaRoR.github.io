@@ -1,0 +1,1 @@
+QUEUED 2026-12-27T07:23:29Z - reds-gcc-2 at [CLOUD] WORKER-9: starts when reds-gc-4's line 02 ends (DERIVED, 9 of 11 planes done), by A0 REDS's order. Ref 7867fcfd3bd1e019c5560d451d51222202397845 checked out in its own worktree (HEAD verified). SKIPPED under the node-only rule: DMGDETERMINISM (browser), DMGCERT (a wall-clock verdict, cacheMs < 50).
