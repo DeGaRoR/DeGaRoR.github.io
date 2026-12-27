@@ -177,6 +177,9 @@ function check(app, say) {
   ok(!!tb && /world\.treeHits/.test(tb) && /R = Math\.max\(1\.5, \(top - foot\) \/ 3\)/.test(tb) && /block: askTrees \? crashTreeBlock\(/.test(app) && /S\.treeT >= 0\.2/.test(app), '6 the trees: world.treeHits\' drawn trunks as crown cylinders, asked ~5 Hz');
   ok(!!cf && /crashNear\(S\.cut && !C\.hand \? S\.dist - r - C\.cutPad : 0\);/.test(cf), '6 B22b: the cut while S.cut and the eye its own, short of the wreck by its half size and cutPad');
   ok(!!cf && /'tower'\) \{ crashNear\(0\); return false; \}/.test(cf) && /C\.hand = null; crashNear\(0\); return false; \}/.test(cf) && /if \(!C\.S\) crashNear\(0\);/.test(cf), '6 B22b: CAM_NEAR given back on a view of its own, on flying on, with no crash camera');
+  { const ex = cf ? cf.indexOf('if (!C.S) {') : -1, pre = ex > 0 ? cf.slice(0, ex) : '';
+    ok(ex > 0 && !/agl = hudAgl\(\)/.test(cf) && (pre.match(/hudAgl\(\)/g) || []).length === 1 && /onBack = yU\[1\] < 0\.2 && hudAgl\(\) < 6;/.test(pre),
+      '6 B22c (FRAMECOST): before its early exit the crash camera asks the ground only on the aeroplane\'s back or side (an upright aeroplane at the stand: no terrainH)'); }
   return fails;
 }
 
@@ -215,6 +218,8 @@ if (SELF) {
   trial('the cut under the hand', a => a.replace('crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);', 'crashNear(S.cut ? S.dist - r - C.cutPad : 0);'));
   trial('a cut that eats the wreck', a => a.replace('crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);', 'crashNear(S.cut && !C.hand ? S.dist + r : 0);'));
   trial('a crashNear that gives back a near it never set', a => a.replace('if (want === C.near) return;\n    if (want) setNear(want); else if (C.near) setNear(CAM_NEAR);', 'if (want) setNear(want); else setNear(CAM_NEAR);'));
+  trial('the ground asked every frame again', a => a.replace('const crashed = !!(flDmg && flDmg.crashed), onBack = yU[1] < 0.2 && hudAgl() < 6;', 'const crashed = !!(flDmg && flDmg.crashed), agl = hudAgl(), onBack = agl < 6 && yU[1] < 0.2;').replace('yU[1] > 0.5 && hudAgl() > 10)', 'yU[1] > 0.5 && agl > 10)'));
+  trial('the ground asked first, the cheap test second', a => a.replace('onBack = yU[1] < 0.2 && hudAgl() < 6;', 'onBack = hudAgl() < 6 && yU[1] < 0.2;'));
   console.log(missed ? '  SELFTEST FAILED (' + missed + ' missed)' : '  selftest: every rule discriminates');
   if (missed) fails++;
 }

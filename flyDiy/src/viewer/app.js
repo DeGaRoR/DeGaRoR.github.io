@@ -23070,7 +23070,9 @@
     if (C.S && sim.t < C.S.t0 - 0.05) { C.S = null; C.hand = null; C.out = 0; }      // a new flight (the clock went back): no camera of the old crash
     if (!C.on || driveOn() || cam.mode === 'cockpit' || cam.mode === 'free' || cam.mode === 'tower') { crashNear(0); return false; }
     if (!C.S) crashNear(0);
-    const crashed = !!(flDmg && flDmg.crashed), agl = hudAgl(), onBack = agl < 6 && yU[1] < 0.2;
+    // (B22c, FRAMECOST: the ground is asked only on its back / side - hudAgl walks every main wheel through terrainH, and an
+    //  upright aeroplane at the stand paid it every frame for a crash camera that was not running)
+    const crashed = !!(flDmg && flDmg.crashed), onBack = yU[1] < 0.2 && hudAgl() < 6;
     if (!C.S) {
       const v = sim.cgVel ? sim.cgVel() : null;   // the travel BEFORE the hit: kept every frame it was flying
       if (v && Math.hypot(v[0], v[2]) > 3 && !crashed && !onBack) C.travel = Math.atan2(-v[2], -v[0]);
@@ -23082,7 +23084,7 @@
     const S = C.S, r = crashPiece(D);
     const sp = Math.hypot(ccP[0] - S.last[0], ccP[1] - S.last[1], ccP[2] - S.last[2]) / fd; S.last[0] = ccP[0]; S.last[1] = ccP[1]; S.last[2] = ccP[2];
     // it flies on (no crash verdict, upright, 10 m up for a second): the chase back over C.blend s
-    S.fly = (!crashed && yU[1] > 0.5 && agl > 10) ? S.fly + fd : 0;
+    S.fly = (!crashed && yU[1] > 0.5 && hudAgl() > 10) ? S.fly + fd : 0;
     if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; crashNear(0); return false; }
     const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
     S.treeT = (S.treeT || 0) + fd; const askTrees = S.treeT >= 0.2; if (askTrees) S.treeT = 0;   // the trees ~5 Hz
