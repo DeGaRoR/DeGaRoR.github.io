@@ -9,3 +9,7 @@ surf_id tools/flight_core.js raster true probes 136 answers 1935138 shoulders 6 
 surf_id tools/flight_core.js raster true probes 136 answers 1935138 shoulders 6 -> 3 warm=cold undefined record rwy HOME wall 55.206 s
 IDENTITY SYN: IDENTICAL (exit 0) - SYN SUMMARY IDENTICAL 136 probes, 1935138 answers | answers on a premises surface 307121, on a shoulder 12283 | info A {"aerodromes":[["w2","strip",5,1757.8,15],["xw_rough","strip",6,1000,18],["HOME","strip",5,2325,45],["w3","strip",6,542.9,18],["SEA","water",4,1500,200],["mk_sea","water",4,1500,200],["mn_strip","strip",6,250,18],["nv_strip","strip",21,150,6],["tw_ski","strip",0,333.7,6],["w5","st
 NEG shared_shoulders on SYN (doctored x1): NOT CAUGHT - 0 probes differ; e.g. 
+NEG stale_trig on REAL (doctored x1): NOT CAUGHT - 0 probes differ; e.g. 
+NEG tight_cut on REAL (doctored x1): NOT CAUGHT - 0 probes differ; e.g. 
+DONE
+run.sh exit 0 23:21:23
