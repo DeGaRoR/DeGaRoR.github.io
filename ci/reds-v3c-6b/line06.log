@@ -1,0 +1,114 @@
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== LOADS ===
+in-cabin levels: load_case_medical 3718->2000, load_fishbox 5840->2000, load_tote 2392->2392, load_tub 4070->2000, load_crate_samples 6576->2000, load_can_steel 4382->2000, load_bag_cement 844->844, load_generator 26419->2049, load_suitcase 8237->2000, load_lifejacket 8968->2000
+  14 props (89730 tris as-is), 26 levels, 25 catalogue items, 13 sources
+GATE LOADS: PASS
+=== NAVAID ===
+DVOR-DME: 4392 tris at lod 0, 2224 at lod 1
+  DVOR-DME compact: 4316 tris at lod 0, 2176 at lod 1
+  hydro powerhouse: 1384 tris at lod 0, 1000 at lod 1
+  5 sites: hy_s_upper 0.0 m off its point
+  5 sites: hy_s_bayside 0.0 m off its point
+GATE NAVAID: PASS
+=== EXPERIENCE ===
+ok   1a an HD 620 (the user's EliteBook) is below the full game's minimum - first visit, card seen, either choice made (it greys the menu's Story and Sandbox); no offer card any more (LAB-MENU)  (Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, Intel integrated graphics, false/false/false/false)
+  ok   1b a GTX 1060 on 4 threads is not below the minimum; on 2 threads it is (the processor); a 3080 is not  (, 2 processor threads, )
+  ok   1c a phone is the phone profile with no card (the menu follows: LAB-MENU); a phone whose player chose the full game keeps it  (phone, none, )
+  ok   1d a rig, localhost and ?gfx= see no screen; no decision carries an offer  (none, none, none, welcome, welcome)
+  ok   1f a player who took the light experience and then switched to the full game is asked its graphics once (the welcome); still in the light one, nothing  (welcome, none)
+  ok   1e the class suggestion is unchanged (GATE GFX holds it): the full game's welcome lifts its pick to 1 Laptop itself
+  ok   2a a stored 'phone' makes the page the phone profile before the boot; ?profile= wins for the page; 'desktop' or nothing is the trunk  (, desktop, phone, desktop, desktop)
+  ok   2b the switch remembers the choice and loads the page again, a ?profile= dropped (it would win); an unknown name is refused  (desktop, /flyDiy/index.html?fleet=0, phone, 1)
+  ok   2c the two names live in profile.js only (EXP: Wingsmith Lab / Wingsmith): a rename is one word
+  ok   3a the welcome's pills leave the phone rung out of the full game (unless it is the pick), and its suggestion lifts to 1 Laptop
+  ok   3b the graphics rungs leave it out too, shown only while it is the choice (a player already on it sees where they are)
+  ok   3c the runtime step-down stops at 1 Laptop in the full game (retro -> potato still), the light experience's own pages as before  ([null,"potato","laptop"])
+  ok   4a GRAPHICS switches the experience either way (remembered, loaded again), on every screen (the sideways phone's head keeps it)
+  ok   4b LAB-MENU: no offer card; every device - the phone too - reaches the menu unless the mode is known (the Lab's address, ?mode=, a rig)
+  ok   4c the menu's Lab row takes the phone profile (remembered) into the garage mode; Sandbox and Story take the trunk back
+  ok   5a the Lab's address: no graphics card, no menu, the phone profile, the garage mode (whatever ?mode= says); a browser without WebGL2 still gets the device gate  (none, phone, gate, garage, garage)
+  ok   5b profile.js on the Lab's address: the phone profile even under ?profile=desktop; the switch to the full game opens the folder above (the game's menu)  (, phone, https://degaror.github.io/flyDiy/)
+  ok   5c the built lab/index.html: <base href="../">, FLYDIY_LAB_SITE set before profile.js, its own manifest, the Lab's name (profile.js EXP) as its title
+  ok   5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab's FLYDIY_LAB
+  ok   6a the Lab's test flight shows no menu on the way out, on the way back, or after a reload in flight; a start does, and so does Main menu pressed in flight  (null > garage > garage > null > garage > null > null)
+  ok   6b an address that names its mode still wins over the trip  (career, sandbox, null)
+  ok   6c the game's own Main menu ends the trip before it loads the page
+  ok   6d selftest: without the mark the menu is back in between  (null > null > null > null > null > null > null)
+GATE EXPERIENCE: PASS
+=== TREEPACKJS ===
+GATE TREEPACKJS - the page's tree pack is the json's
+  ok   src/viewer/trees_pack.js is what tools/tree_pack_js.py writes from src/core/trees_pack.json (fix: python tools/tree_pack_js.py)  (trees_pack.js matches trees_pack.json)
+GATE TREEPACKJS: PASS
+=== LIFE ===
+PASS the module loads headless and publishes make, DEF, CATS
+PASS 27 pieces in the kit
+PASS every piece: position + normal + colour, non-indexed (one BatchedMesh takes them all)
+PASS no NaN in any piece
+PASS every piece under its triangle budget
+PASS every standing piece has its foot on y = 0
+PASS the stand is deterministic in the seed (54 items, twice the same)
+PASS another life seed stands another life
+PASS the defaults stand clutter (11)
+PASS the defaults stand rubbish (20)
+PASS the defaults stand antennas (7)
+PASS the defaults stand small (6)
+PASS the defaults stand people (7)
+PASS every item finite
+PASS nothing stands inside a house's walls (0)
+PASS no clutter within 2.4 m of a door (0)
+PASS 2 dishes, none over a window or a door (0)
+PASS an industrial plot and a landmark: no mailbox, no house fuel tank
+PASS an industrial yard gets its works clutter (s:drum_steel s:barrel_plastic)
+PASS nothing stands on the carriageway (0)
+PASS 3 parked cars, every one beside the carriageway, none on it
+PASS 2 masts stood (a settlement and a field)
+PASS every mast 25 m off the apron
+PASS every mast out of the runway's funnel (150 m either side, 150 m past the ends)
+PASS the masts 700 m apart (300 m between a field mast and a settlement mast)
+PASS life off: nothing stands
+PASS people at 0: none of it
+PASS clutter at 0: none of it
+PASS rubbish at 0: none of it
+PASS antennas at 0: none of it
+PASS small at 0: none of it
+PASS more clutter asked, more stood (11 -> 32)
+PASS one stream a law: switching the clutter and the rubbish off moves no antenna
+PASS traffic on a road left without (0.80/km), none on a taxiway, the record's own where it gave one
+PASS life off: no traffic of its own
+PASS a zone with `life: false`: nothing stands in it (0)
+PASS a quiet zone (people only): only people in it (people)
+PASS switching the field's mast off moves no other mast
+PASS the field's mast: stood by default (1), none with the site's `antennas: 0` (0) or the runway's `life: false` (0, 0 in its box)
+PASS a road with `cars: 0, traffic: 0`: no car parked on it, no traffic
+PASS the overrides gone, the life is back
+PASS houses landing one at a time: 4 parts stood, no whole stand (0), the whole stand's items (54 vs 54)
+PASS a house taken down takes its part (54 -> 50), the rest the whole stand's without it
+PASS an eye in the street draws 25 items (2 draws)
+PASS in a handful of draws (2; the scans have no bytes here, the pieces are one or two)
+PASS nothing drawn past its last distance (25 drawn, 20 past their cut)
+PASS an eye 50 km off draws nothing (0)
+PASS a shorter draw distance draws less (25 -> 10)
+PASS dispose takes the life out of the scene
+PASS the premises renderer makes the life
+PASS its tick ticks it
+PASS each house keeps its generator's report (HOUSES[].built)
+PASS the traffic asks it for a road the record left without
+PASS a rebuild hands it the record's life block
+PASS a house landing stands its own life part (TOWN-200: LIFE.built, not a whole re-stand)
+PASS the world editor has the LIFE section: its tab, the palette drawer's dispatch to lifeRows, and its rows (on / off, draw distance, a slider a kind)
+PASS the world pack loads it before the renderer
+PASS the world ticks the premises while the life is on
+GATE LIFE: PASS
+
+──────── summary ────────
+DEFAULT   PASS     0.8 s
+LOADS     PASS     0.5 s
+NAVAID    PASS     0.4 s
+EXPERIENCE PASS     0.2 s
+TREEPACKJS PASS     0.1 s
+LIFE      PASS     0.3 s
+total              2.3 s
+wall               1.1 s  (jobs 2)
+
+BATTERY: PASS
