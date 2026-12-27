@@ -1,2 +1,4 @@
 LINE 1/28 start 03:08:41: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed (sources only: BUILT is expected red until Assist builds)
 LINE 1 exit 1 | memory kills 0 | GATE lines: 2
+LINE 2/28 start 03:08:47: node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+LINE 2 exit 0 | memory kills 0 | GATE lines: 0
