@@ -8,3 +8,4 @@ STAND  identical  (exit 0, PASS)
 STEERNEW  only in A
 SKIS  identical  (exit 0, PASS)
 TAKEOFF  identical  (exit 0, PASS)
+TAILWHEEL  identical  (exit 1, FAIL (1))
