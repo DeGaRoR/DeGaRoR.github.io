@@ -2286,10 +2286,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           let iB = Math.max(0, Math.min(F.length - 1, iA + (ST[iA].x > xSt ? -1 : 1)));
           if (iB === iA) iB = Math.max(0, iA - 1);
           const rA = F[iA], rB = F[iB];
+          // (MOUNT-2, 27 Dec, A0: "every wing engine's bearer is as strong as its engine is heavy" - the body's stubs too.
+          // The Be-103's ~85 kg Rotax 915 side hung on the 59 kg Rotax's tubes: its CG locator legs at 1.5 x their limit
+          // parked, 3.6 x on a 1 m/s landing; the boat lab's list was in no standing gate. The stub truss and the legs to
+          // its ring corners are the stub pylon's structure LUMPED onto the rings (as the wing pair's fans, G2367): no
+          // Euler, the section in proportion past the reference. Strength only: k, c, the mass and the bill as built)
+          const mSideB = engDryM + Math.max(propMassOf(iE), propMassOf(LAYF ? i + 1 : 1));
+          const bearB = (R.mountHeavyKg > 0 && mSideB > (R.mountRefKg || 59)) ? mSideB / (R.mountRefKg || 59) : 1;
+          const LUMPB = bearB > 1 ? { lump: true, aMul: bearB } : { lump: true };
           for (const [n, o] of [[NL, 'L'], [NR, 'R']]) {
             const anc = [rA['T' + o], rA['B' + o], rB['T' + o], rB['B' + o]].filter(q => q != null);
-            for (const q of anc) BM(n, q);
-            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)));
+            for (const q of anc) B(n, q, 'fus', false, null, true, LUMPB);
+            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)), bearB, true);
           }
           engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
           if (LAYF) engCowl.push([NL, NL], [NR, NR]);
