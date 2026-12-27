@@ -86,3 +86,15 @@ STRIPGROUND PASS     6.3 s
 total           7323.4 s
 
 BATTERY: FAIL — never deliver red.
+STEP 6 (the reds of step 4, each alone; the base = master d33acdc92add8539aa7f694afcf668b2d31b4bf0 in its own fresh worktree, built, the same two cooks, both exit 0)
+TAXICLEAR   red on both. 5 rows the SAME word for word (shard 0: list:128 Twin Otter v2 / list:129 Beaver C-IYUK / list:131 race Jojo have no footprint
+            row; 49 of 52 cards; rows for cards the list does not show). ONE row NEW on turnpads-test-4 (shard 1, not on the base):
+            "FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)"
+TERRAINMATCH red on both, the same 16 checks: 12 rows word for word; the 4 budget rows "the patch + the pavement within 3 km + the tier no more than
+            master's (d1a754b94)" (potato/gamer x HOME stand/taxi) red on both with other numbers - the branch's a little SMALLER (e.g. gamer HOME stand
+            4362838 here, 4386674 on the base: pavement 3102710 vs 3127970). => same on base.
+PREMCOOK    NO real red: in step 4 it was killed by the kernel for lack of memory ("(exit code null)", 5.4 GB) - this worker's fault, it ran extra
+            jobs beside the battery. Rerun ALONE on the same cooked tree: GATE PREMCOOK: PASS (premcook_retry.log).
+TOUR        "[spawn error] ETIMEDOUT after 3600000 ms" in step 4 (its own row's timeout; the user's Cub tour itself printed DONE, 6 legs, 1743 s).
+            Retrying once alone with that row's timeout raised to 10800 s in a local copy (run_gates_long.js, never committed), and on the base the
+            same way: RUNNING.
