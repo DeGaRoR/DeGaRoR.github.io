@@ -1,4 +1,5 @@
-RUNNING noseleg-flown-1 on WORKER-4 (try 2, split after an OOM), partial at 05:59Z; job.sh's steps so far:
+DONE noseleg-flown-1: PRE 30bc6dbc9c454b9a806e1f44de43fb22984d394e (before COWL-FRAME's page) | FIX 09b4b1471b759abdfcc24f743ca9dc5b7d2fe502 (noseleg-1) | NA a864e8594670e899203e6b4b540c3af4a6f8588f (noseanchor; cowl = s2Anchor 1)
+
 01:23:23 tree pre 30bc6dbc9c454b9a806e1f44de43fb22984d394e build exit 0
 01:23:39 tree fix 09b4b1471b759abdfcc24f743ca9dc5b7d2fe502 build exit 0
 01:23:55 tree na a864e8594670e899203e6b4b540c3af4a6f8588f build exit 0
@@ -11,3 +12,99 @@ RUNNING noseleg-flown-1 on WORKER-4 (try 2, split after an OOM), partial at 05:5
 04:16:59 sf fly_fix exit 0
 04:17:06 sf fly_pre exit 0
 05:16:57 sf fly_cowl exit 0
+06:00:54 sf fly_pre_own exit 0
+06:01:14 sf stand_3 exit 0
+
+== the drawn stance per tree (the page's join; CAGE_GEAR.pitch in RADIANS, deck at rest = -pitch):
+STANCE cherokee pre | drawn ground line CAGE_GEAR.pitch -0.0630 rad = -3.6096 deg (deck at rest 3.6096 deg) | nose axle [0.0000, -0.8927, 3.3020] R 0.2400 mount null | saved gear.type tricycle, twX -0.9882, twY -0.2987, twR 0.2400, y -0.1800, contactR undefined | noseCowl undefined, anchor undefined -> cherokee__pre.json
+STANCE stol pre | drawn ground line CAGE_GEAR.pitch -0.1313 rad = -7.5231 deg (deck at rest 7.5231 deg) | nose axle [0.0000, -1.1499, 3.2820] R 0.2900 mount null | saved gear.type tricycle, twX -0.1561, twY -0.6755, twR 0.2900, y -0.3585, contactR undefined | noseCowl undefined, anchor undefined -> stol__pre.json
+STANCE truex26 pre | drawn ground line CAGE_GEAR.pitch -0.0962 rad = -5.5119 deg (deck at rest 5.5119 deg) | nose axle [0.0000, -0.9401, 3.2820] R 0.1800 mount null | saved gear.type tricycle, twX -0.1561, twY -0.4656, twR 0.1800, y -0.2658, contactR undefined | noseCowl undefined, anchor undefined -> truex26__pre.json
+ERROR twinotter2 pre: Error: ENOENT: no such file or directory, open '/tmp/fl_wt_pre/flyDiy/builds/player/twin_otter_v2_2026-12-24.json'
+ERROR pipistrel pre: Error: ENOENT: no such file or directory, open '/tmp/fl_wt_pre/flyDiy/tools/fixtures/test_copies/pipistrel_starter_2026-12-04.json'
+STANCE cherokee fix | drawn ground line CAGE_GEAR.pitch -0.0630 rad = -3.6096 deg (deck at rest 3.6096 deg) | nose axle [0.0000, -0.8927, 3.3020] R 0.2400 mount skin | saved gear.type tricycle, twX -0.9882, twY -0.2987, twR 0.2400, y -0.1800, contactR undefined | noseCowl undefined, anchor undefined -> cherokee__fix.json
+STANCE stol fix | drawn ground line CAGE_GEAR.pitch -0.1313 rad = -7.5231 deg (deck at rest 7.5231 deg) | nose axle [0.0000, -1.1499, 3.2820] R 0.2900 mount skin | saved gear.type tricycle, twX -0.1561, twY -0.6755, twR 0.2900, y -0.3585, contactR undefined | noseCowl undefined, anchor undefined -> stol__fix.json
+STANCE truex26 fix | drawn ground line CAGE_GEAR.pitch -0.0962 rad = -5.5119 deg (deck at rest 5.5119 deg) | nose axle [0.0000, -0.9401, 3.2820] R 0.1800 mount frame | saved gear.type tricycle, twX -0.1561, twY -0.4656, twR 0.1800, y -0.2658, contactR undefined | noseCowl undefined, anchor undefined -> truex26__fix.json
+STANCE twinotter2 fix | drawn ground line CAGE_GEAR.pitch 0.0376 rad = 2.1536 deg (deck at rest -2.1536 deg) | nose axle [0.0000, -1.0539, 3.3320] R 0.4100 mount skin | saved gear.type tricycle, twX -0.9586, twY -0.2947, twR 0.4100, y -0.4477, contactR undefined | noseCowl undefined, anchor undefined -> twinotter2__fix.json
+STANCE pipistrel fix | drawn ground line CAGE_GEAR.pitch -0.0461 rad = -2.6386 deg (deck at rest 2.6386 deg) | nose axle [0.0000, -1.1492, 2.5520] R 0.1400 mount skin | saved gear.type tricycle, twX -0.1786, twY -0.4668, twR 0.1400, y -0.3390, contactR undefined | noseCowl undefined, anchor undefined -> pipistrel__fix.json
+STANCE cherokee cowl | drawn ground line CAGE_GEAR.pitch -0.2613 rad = -14.9690 deg (deck at rest 14.9690 deg) | nose axle [0.0000, -1.2771, 3.3020] R 0.2400 mount skin | saved gear.type tricycle, twX -0.9882, twY -0.6832, twR 0.2400, y -0.1800, contactR undefined | noseCowl true, anchor 1 -> cherokee__cowl.json
+STANCE stol cowl | drawn ground line CAGE_GEAR.pitch -0.3622 rad = -20.7508 deg (deck at rest 20.7508 deg) | nose axle [0.0000, -1.6024, 3.2820] R 0.2900 mount skin | saved gear.type tricycle, twX -0.1561, twY -1.1280, twR 0.2900, y -0.3585, contactR undefined | noseCowl true, anchor 1 -> stol__cowl.json
+STANCE truex26 cowl | drawn ground line CAGE_GEAR.pitch -0.0962 rad = -5.5119 deg (deck at rest 5.5119 deg) | nose axle [0.0000, -0.9401, 3.2820] R 0.1800 mount frame | saved gear.type tricycle, twX -0.1561, twY -0.4656, twR 0.1800, y -0.2658, contactR undefined | noseCowl true, anchor 1 -> truex26__cowl.json
+STANCE twinotter2 cowl | drawn ground line CAGE_GEAR.pitch 0.0376 rad = 2.1536 deg (deck at rest -2.1536 deg) | nose axle [0.0000, -1.0539, 3.3320] R 0.4100 mount skin | saved gear.type tricycle, twX -0.9586, twY -0.2947, twR 0.4100, y -0.4477, contactR undefined | noseCowl false, anchor 1 -> twinotter2__cowl.json
+STANCE pipistrel cowl | drawn ground line CAGE_GEAR.pitch -0.0461 rad = -2.6386 deg (deck at rest 2.6386 deg) | nose axle [0.0000, -1.1492, 2.5520] R 0.1400 mount skin | saved gear.type tricycle, twX -0.1786, twY -0.4668, twR 0.1400, y -0.3390, contactR undefined | noseCowl true, anchor 1 -> pipistrel__cowl.json
+
+== (2) STOL + Cherokee on noseleg-1's physics (pre / fix / cowl):
+GEOM  stol__pre | gear tricycle, mains x 1.677 y -0.358 | nose axle x -0.156 y -0.676 (twX -0.156, twY -0.676, twR 0.250) | deck at rest 6.291 deg | tail strike at 19.443 deg about the mains
+STAND stol__pre | settled pitch 2.292 deg | disc 0.479 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   stol__pre ok   HOME > HOME            457 s | dep: turned 130.7 deg, roll 553 m in, lift-off 125.5 m | final 1367.6 m / 169.3 m, clear 5.8 m (ground) | td sink 1.56 m/s, 18.4 m/s, run 84 m, off 1 m | fuel 208 L
+FLY   stol__pre HOME > HOME: DONE, 1 legs, 1 ok (252 s)
+FLY   stol__pre ok   HOME > w15             676 s | dep: turned 130.7 deg, roll 553 m in, lift-off 125.5 m | final 1371.6 m / 352.5 m, clear 6 m (ground) | td sink 1.57 m/s, 18.4 m/s, run 84 m, off 0.9 m | fuel 205 L
+FLY   stol__pre ok   w15 > HOME             604 s | dep: turned 216.6 deg (U-turn), roll 109.6 m in, lift-off 115.8 m | final 1439.7 m / 144.6 m, clear 6.3 m (ground) | td sink 1.58 m/s, 18.3 m/s, run 89 m, off 0.6 m | fuel 200.1 L
+FLY   stol__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (1735 s)
+GEOM  cherokee__pre | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988 y -0.299 (twX -0.988, twY -0.299, twR 0.240) | deck at rest 3.610 deg | tail strike at 12.008 deg about the mains
+STAND cherokee__pre | settled pitch 2.749 deg | disc 0.277 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   cherokee__pre ok   HOME > HOME            463 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 1896.2 m / 173.9 m, clear 31.4 m (ground) | td sink 0.47 m/s, 30.1 m/s, run 478 m, off -1 m | fuel 62.3 L
+FLY   cherokee__pre HOME > HOME: DONE, 1 legs, 1 ok (376 s)
+FLY   cherokee__pre ok   HOME > w15             685 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 2060.2 m / 413.7 m, clear 9.6 m (ground) | td sink 0.23 m/s, 30 m/s, run 322 m, off 0.3 m | fuel 60.1 L
+FLY   cherokee__pre ok   w15 > HOME             845 s | dep: turned 394.4 deg (U-turn), roll 108.8 m in, lift-off 210.3 m | final 1896.6 m / 175.2 m, clear 31.5 m (ground) | td sink 0.46 m/s, 30.1 m/s, run 476 m, off 0.8 m | fuel 55.6 L
+FLY   cherokee__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (2308 s)
+GEOM  stol__fix | gear tricycle, mains x 1.677 y -0.358 | nose axle x -0.156 y -0.676 (twX -0.156, twY -0.676, twR 0.250) | deck at rest 6.291 deg | tail strike at 19.443 deg about the mains
+STAND stol__fix | settled pitch 2.171 deg | disc 0.479 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   stol__fix ok   HOME > HOME            457 s | dep: turned 130.8 deg, roll 553 m in, lift-off 124.8 m | final 1367.2 m / 169.3 m, clear 5.8 m (ground) | td sink 1.55 m/s, 18.4 m/s, run 83 m, off 1 m | fuel 208 L
+FLY   stol__fix HOME > HOME: DONE, 1 legs, 1 ok (248 s)
+FLY   stol__fix ok   HOME > w15             676 s | dep: turned 130.8 deg, roll 553 m in, lift-off 124.8 m | final 1371.1 m / 352.2 m, clear 5.9 m (ground) | td sink 1.57 m/s, 18.4 m/s, run 85 m, off 0.9 m | fuel 205 L
+FLY   stol__fix ok   w15 > HOME             604 s | dep: turned 216.5 deg (U-turn), roll 109.6 m in, lift-off 115.9 m | final 1439.2 m / 144.6 m, clear 6.4 m (ground) | td sink 1.59 m/s, 18.3 m/s, run 89 m, off 0.6 m | fuel 200.1 L
+FLY   stol__fix HOME > w15 > HOME: DONE, 2 legs, 2 ok (1756 s)
+GEOM  cherokee__fix | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988 y -0.299 (twX -0.988, twY -0.299, twR 0.240) | deck at rest 3.610 deg | tail strike at 12.008 deg about the mains
+STAND cherokee__fix | settled pitch 2.749 deg | disc 0.277 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   cherokee__fix ok   HOME > HOME            463 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 1896.2 m / 173.9 m, clear 31.4 m (ground) | td sink 0.47 m/s, 30.1 m/s, run 478 m, off -1 m | fuel 62.3 L
+FLY   cherokee__fix HOME > HOME: DONE, 1 legs, 1 ok (351 s)
+FLY   cherokee__fix ok   HOME > w15             685 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 2060.2 m / 413.7 m, clear 9.6 m (ground) | td sink 0.23 m/s, 30 m/s, run 322 m, off 0.3 m | fuel 60.1 L
+FLY   cherokee__fix ok   w15 > HOME             845 s | dep: turned 394.4 deg (U-turn), roll 108.8 m in, lift-off 210.3 m | final 1896.6 m / 175.2 m, clear 31.5 m (ground) | td sink 0.46 m/s, 30.1 m/s, run 476 m, off 0.8 m | fuel 55.6 L
+FLY   cherokee__fix HOME > w15 > HOME: DONE, 2 legs, 2 ok (2309 s)
+GEOM  stol__cowl | gear tricycle, mains x 1.677 y -0.358 | nose axle x -0.156 y -1.000 (twX -0.156, twY -1.000, twR 0.250) | deck at rest 16.027 deg | tail strike at 19.443 deg about the mains
+STAND stol__cowl | settled pitch 12.055 deg | disc 0.882 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   stol__cowl ok   HOME > HOME            460 s | dep: turned 131.6 deg, roll 552.8 m in, lift-off 152.4 m | final 1369.8 m / 169.3 m, clear 5.6 m (ground) | td sink 1.56 m/s, 18.4 m/s, run 79 m, off 1 m | fuel 207.9 L
+FLY   stol__cowl HOME > HOME: DONE, 1 legs, 1 ok (348 s)
+FLY   stol__cowl ok   HOME > w15             678 s | dep: turned 131.6 deg, roll 552.8 m in, lift-off 152.4 m | final 1373.4 m / 353.6 m, clear 5.6 m (ground) | td sink 1.58 m/s, 18.4 m/s, run 82 m, off 0.9 m | fuel 204.9 L
+FLY   stol__cowl ok   w15 > HOME             594 s | dep: turned 217.7 deg (U-turn), roll 109.4 m in, lift-off 130.9 m | final 1442.4 m / 144.6 m, clear 6 m (ground) | td sink 1.59 m/s, 18.3 m/s, run 83 m, off 0.6 m | fuel 200 L
+FLY   stol__cowl HOME > w15 > HOME: DONE, 2 legs, 2 ok (1908 s)
+GEOM  cherokee__cowl | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988 y -0.683 (twX -0.988, twY -0.683, twR 0.240) | deck at rest 14.969 deg | tail strike at 12.008 deg about the mains
+STAND cherokee__cowl | settled pitch 11.447 deg | disc 0.667 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   cherokee__cowl FAIL HOME > HOME            562 s | dep: turned 126.3 deg, roll 533 m in, lift-off 258.9 m | final 1896.3 m / 174 m, clear 31 m (ground) | td sink 0.43 m/s, 30.1 m/s, run 265 m, off -0.9 m | fuel 60.3 L | FAULTS ground-loop (the nose 30.1 deg off the landing roll on HOME at 20.6 m/s) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+FLY   cherokee__cowl HOME > HOME: NOT DONE, 1 legs, 0 ok (562 s)
+FLY   cherokee__cowl FAIL HOME > w15             786 s | dep: turned 126.3 deg, roll 533 m in, lift-off 258.9 m | final 2060.2 m / 413.9 m, clear 9.5 m (ground) | td sink 0.32 m/s, 30 m/s, run 285 m, off 0.4 m | fuel 58.1 L | FAULTS ground-loop (the nose 30.3 deg off the landing roll on w15 at 16.2 m/s) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+FLY   cherokee__cowl HOME > w15 > HOME: NOT DONE, 1 legs, 0 ok (736 s)
+
+== (2) PRE on its own physics:
+GEOM  stol__pre | gear tricycle, mains x 1.677 y -0.358 | nose axle x -0.156 y -0.676 (twX -0.156, twY -0.676, twR 0.250) | deck at rest 6.291 deg | tail strike at 19.443 deg about the mains
+STAND stol__pre | settled pitch 2.292 deg | disc 0.479 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   stol__pre ok   HOME > HOME            631 s | dep: turned 260.4 deg (U-turn), roll 347.3 m in, lift-off 126.4 m | final 1369.7 m / 167.4 m, clear 6.6 m (ground) | td sink 1.61 m/s, 18.3 m/s, run 89 m, off 0.7 m | fuel 207.4 L | warnings lineup-timeout at 285.5 s
+FLY   stol__pre HOME > HOME: DONE, 1 legs, 1 ok (524 s)
+FLY   stol__pre ok   HOME > w15             878 s | dep: turned 260.4 deg (U-turn), roll 347.3 m in, lift-off 126.4 m | final 1373.2 m / 353.2 m, clear 5.8 m (ground) | td sink 1.6 m/s, 18.4 m/s, run 84 m, off 0.6 m | fuel 204.1 L | warnings lineup-timeout at 285.5 s
+FLY   stol__pre ok   w15 > HOME             606 s | dep: turned 216.6 deg (U-turn), roll 109.6 m in, lift-off 126.8 m | final 1442 m / 144.7 m, clear 6.3 m (ground) | td sink 1.61 m/s, 18.3 m/s, run 88 m, off 0.5 m | fuel 199.2 L
+FLY   stol__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (2098 s)
+GEOM  cherokee__pre | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988 y -0.299 (twX -0.988, twY -0.299, twR 0.240) | deck at rest 3.610 deg | tail strike at 12.008 deg about the mains
+STAND cherokee__pre | settled pitch 2.749 deg | disc 0.277 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   cherokee__pre ok   HOME > HOME            623 s | dep: turned 255.6 deg (U-turn), roll 481.9 m in, lift-off 197.9 m | final 1895.9 m / 174.3 m, clear 31.8 m (ground) | td sink 0.5 m/s, 30.5 m/s, run 522 m, off -1.1 m | fuel 62.2 L | warnings lineup-timeout at 285 s
+FLY   cherokee__pre HOME > HOME: DONE, 1 legs, 1 ok (767 s)
+FLY   cherokee__pre ok   HOME > w15             916 s | dep: turned 255.6 deg (U-turn), roll 481.9 m in, lift-off 197.9 m | final 2061.5 m / 413.6 m, clear 9.7 m (ground) | td sink 0.3 m/s, 29.9 m/s, run 290 m, off -0.4 m | fuel 59.5 L | warnings lineup-timeout at 285 s
+FLY   cherokee__pre ok   w15 > HOME             843 s | dep: turned 394.4 deg (U-turn), roll 108.8 m in, lift-off 213.8 m | final 1897.4 m / 176.1 m, clear 31.3 m (ground) | td sink 0.49 m/s, 30.3 m/s, run 510 m, off 0.5 m | fuel 55.1 L
+FLY   cherokee__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (2796 s)
+
+== (3) both choices' stance (fix = on the fuselage, cowl = on the cowl; pre = before 23 Dec where the file existed):
+GEOM  truex26__fix | gear tricycle, mains x 1.479 y -0.266 | nose axle x -0.156 y -0.466 (twX -0.156, twY -0.466, twR 0.180) | deck at rest 5.512 deg | tail strike at 15.621 deg about the mains
+STAND truex26__fix | settled pitch 1.763 deg | disc 0.236 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  truex26__cowl | gear tricycle, mains x 1.479 y -0.266 | nose axle x -0.156 y -0.466 (twX -0.156, twY -0.466, twR 0.180) | deck at rest 5.512 deg | tail strike at 15.621 deg about the mains
+STAND truex26__cowl | settled pitch 1.763 deg | disc 0.236 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  twinotter2__fix | gear tricycle, mains x 3.907 y -0.448 | nose axle x -0.959 y -0.295 (twX -0.959, twY -0.295, twR 0.250) | deck at rest -4.032 deg | tail strike at 13.308 deg about the mains
+STAND twinotter2__fix | settled pitch -5.576 deg | disc 1.236 / 1.235 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  twinotter2__cowl | gear tricycle, mains x 3.907 y -0.448 | nose axle x -0.959 y -0.295 (twX -0.959, twY -0.295, twR 0.250) | deck at rest -4.032 deg | tail strike at 13.308 deg about the mains
+STAND twinotter2__cowl | settled pitch -5.576 deg | disc 1.236 / 1.235 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  pipistrel__fix | gear tricycle, mains x 1.293 y -0.339 | nose axle x -0.179 y -0.467 (twX -0.179, twY -0.467, twR 0.140) | deck at rest 2.639 deg | tail strike at 21.687 deg about the mains
+STAND pipistrel__fix | settled pitch -2.314 deg | disc 0.291 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  pipistrel__cowl | gear tricycle, mains x 1.293 y -0.339 | nose axle x -0.179 y -0.467 (twX -0.179, twY -0.467, twR 0.140) | deck at rest 2.639 deg | tail strike at 21.687 deg about the mains
+STAND pipistrel__cowl | settled pitch -2.314 deg | disc 0.291 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  truex26__pre | gear tricycle, mains x 1.479 y -0.266 | nose axle x -0.156 y -0.466 (twX -0.156, twY -0.466, twR 0.180) | deck at rest 5.512 deg | tail strike at 15.621 deg about the mains
+STAND truex26__pre | settled pitch 1.851 deg | disc 0.236 m over the ground (PROPCLEAR needs >= 0.10)
+ERROR pipistrel__pre: Error: ENOENT: no such file or directory, open '/tmp/fl_out/joined/pipistrel__pre.json' |     at Object.readFileSync (node:fs:440:20)
+DONE-SUM

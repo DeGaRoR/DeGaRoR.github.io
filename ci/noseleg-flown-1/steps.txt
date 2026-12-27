@@ -10,3 +10,5 @@
 04:16:59 sf fly_fix exit 0
 04:17:06 sf fly_pre exit 0
 05:16:57 sf fly_cowl exit 0
+06:00:54 sf fly_pre_own exit 0
+06:01:14 sf stand_3 exit 0

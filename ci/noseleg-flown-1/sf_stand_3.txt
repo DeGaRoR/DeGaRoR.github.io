@@ -1,0 +1,16 @@
+GEOM  truex26__fix | gear tricycle, mains x 1.479 y -0.266 | nose axle x -0.156 y -0.466 (twX -0.156, twY -0.466, twR 0.180) | deck at rest 5.512 deg | tail strike at 15.621 deg about the mains
+STAND truex26__fix | settled pitch 1.763 deg | disc 0.236 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  truex26__cowl | gear tricycle, mains x 1.479 y -0.266 | nose axle x -0.156 y -0.466 (twX -0.156, twY -0.466, twR 0.180) | deck at rest 5.512 deg | tail strike at 15.621 deg about the mains
+STAND truex26__cowl | settled pitch 1.763 deg | disc 0.236 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  twinotter2__fix | gear tricycle, mains x 3.907 y -0.448 | nose axle x -0.959 y -0.295 (twX -0.959, twY -0.295, twR 0.250) | deck at rest -4.032 deg | tail strike at 13.308 deg about the mains
+STAND twinotter2__fix | settled pitch -5.576 deg | disc 1.236 / 1.235 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  twinotter2__cowl | gear tricycle, mains x 3.907 y -0.448 | nose axle x -0.959 y -0.295 (twX -0.959, twY -0.295, twR 0.250) | deck at rest -4.032 deg | tail strike at 13.308 deg about the mains
+STAND twinotter2__cowl | settled pitch -5.576 deg | disc 1.236 / 1.235 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  pipistrel__fix | gear tricycle, mains x 1.293 y -0.339 | nose axle x -0.179 y -0.467 (twX -0.179, twY -0.467, twR 0.140) | deck at rest 2.639 deg | tail strike at 21.687 deg about the mains
+STAND pipistrel__fix | settled pitch -2.314 deg | disc 0.291 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  pipistrel__cowl | gear tricycle, mains x 1.293 y -0.339 | nose axle x -0.179 y -0.467 (twX -0.179, twY -0.467, twR 0.140) | deck at rest 2.639 deg | tail strike at 21.687 deg about the mains
+STAND pipistrel__cowl | settled pitch -2.314 deg | disc 0.291 m over the ground (PROPCLEAR needs >= 0.10)
+GEOM  truex26__pre | gear tricycle, mains x 1.479 y -0.266 | nose axle x -0.156 y -0.466 (twX -0.156, twY -0.466, twR 0.180) | deck at rest 5.512 deg | tail strike at 15.621 deg about the mains
+STAND truex26__pre | settled pitch 1.851 deg | disc 0.236 m over the ground (PROPCLEAR needs >= 0.10)
+ERROR pipistrel__pre: Error: ENOENT: no such file or directory, open '/tmp/fl_out/joined/pipistrel__pre.json' |     at Object.readFileSync (node:fs:440:20)
+DONE

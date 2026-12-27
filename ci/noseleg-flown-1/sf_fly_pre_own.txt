@@ -10,3 +10,6 @@ STAND cherokee__pre | settled pitch 2.749 deg | disc 0.277 m over the ground (PR
 FLY   cherokee__pre ok   HOME > HOME            623 s | dep: turned 255.6 deg (U-turn), roll 481.9 m in, lift-off 197.9 m | final 1895.9 m / 174.3 m, clear 31.8 m (ground) | td sink 0.5 m/s, 30.5 m/s, run 522 m, off -1.1 m | fuel 62.2 L | warnings lineup-timeout at 285 s
 FLY   cherokee__pre HOME > HOME: DONE, 1 legs, 1 ok (767 s)
 FLY   cherokee__pre ok   HOME > w15             916 s | dep: turned 255.6 deg (U-turn), roll 481.9 m in, lift-off 197.9 m | final 2061.5 m / 413.6 m, clear 9.7 m (ground) | td sink 0.3 m/s, 29.9 m/s, run 290 m, off -0.4 m | fuel 59.5 L | warnings lineup-timeout at 285 s
+FLY   cherokee__pre ok   w15 > HOME             843 s | dep: turned 394.4 deg (U-turn), roll 108.8 m in, lift-off 213.8 m | final 1897.4 m / 176.1 m, clear 31.3 m (ground) | td sink 0.49 m/s, 30.3 m/s, run 510 m, off 0.5 m | fuel 55.1 L
+FLY   cherokee__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (2796 s)
+DONE
