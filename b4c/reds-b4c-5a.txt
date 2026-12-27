@@ -1,0 +1,9 @@
+# JOB reds-b4c-5a (SPLIT of reds-b4c-5, A0 11:49 sweep): ref=856f1b81872336c6a593effb90cf6253c927c7d4 (the Brutus-4 merged count, A0 27 Dec: 9 lists of equal length by last night's seconds; ~127 min; build first, never commit)
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
+node tools/build.js   # testing only, NEVER commit
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 10 61 23 105 126; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCRASHUI,APSMOOTH,ALTIPORT,SKISARDENT,POSEHIDDEN,DMGCERT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=JOIN,DMGNOSE,ENGINELESS,ACCEPT,WS087,ENGCONFIG
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHEDSHADOW,DMGTYRE,COOL,PILLAR,FOG,REFLOCK
