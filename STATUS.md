@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:15:59Z (UTC)
+- updated: 2026-12-27T14:17:43Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: bootreads-1 (alone)
-- last progress: 2026-12-27T14:15:59Z fc-bootbisect-1 DONE: first bad P9 97f60c686e (pilotreds-1-recut-5), --compare pushed; bootreads-1 running
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T14:17:43Z bootreads-1 ended; standing by (A0)
 
 ## Queue (in order)
 RUNNING: bootreads-1 (* A0 REDS: Pilot's read-only boot-reads probe on P8, P9, P11, cub + cessna; node only, ~10 min) -> then STANDING BY for A0's next job.
