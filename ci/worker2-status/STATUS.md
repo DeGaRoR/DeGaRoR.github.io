@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 11:43Z
+# WORKER-2 status, 2026-12-27 11:51Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1192,6 +1192,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:48 reds-b4c-2 line 5: TOUR PASS (4 shards), DMGDRIVE PASS, DMGSCAR FAIL (2 of 111); CABINFAR, NOCONES, COMPSTEPS NO VERDICT (CUT: the line hit the task's cap at 10:44 and run_gates' batch output was lost), each rerunning alone now
 - 11:26 WARNING for A0 REDS: reds-tw-2 (due DONE 14:00Z) cannot make it here. b4c-2 is still on line 5/13 (the alone-reruns: CABINFAR PASS in ~40 min; COMPSTEPS running, NOCONES next), then lines 6-13, so tw-2 starts ~14:00 or later. It needs another worker if 14:00 holds. Also queued after tw-2: reds-v2r-3 (b4c/reds-v2r-3.txt from 58f4e508a, ref 4d9dceeeb)
 - 11:43 NEW ORDER (A0 REDS, Brutus-4 v3): reds-b4c-2 stops after the line it's on (line 6; lines 1-5 done, and line 5's three alone-reruns all PASS: CABINFAR, COMPSTEPS, NOCONES). reds-v2r-3 DROPPED (inside v3c). Then reds-tw-2 (twbig, 14:00Z: will be late, see above), then NEW reds-v3c-2 (a5d7d649b, b4c/reds-v3c-2.txt from d2c9f6527, 13 lines, read)
+- 11:51 reds-tw-2 STOPPED before it started (A0 REDS: covered by the v3c count): its branch gets the note the moment b4c-2's line 6 ends, and v3c-2 follows right away
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
