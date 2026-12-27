@@ -1,0 +1,3 @@
+  selftest encode in the draw task: NOT caught
+  selftest probe keyed for the AA target: NOT caught
+GATE PLANETHUMB selftest: FAIL (13 of 15 caught)
