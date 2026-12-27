@@ -1,4 +1,4 @@
-RUNNING reds-v3c-4 on WORKER-4: line 06 of 12 done; so far PASS 7 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-4 on WORKER-4: line 07 of 12 done; so far PASS 13 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-4.txt @ d2c9f65279 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -11,12 +11,12 @@ JOIN                     GATE JOIN: PASS   [line04.log]
 WINGFLEX                 GATE WINGFLEX: FAIL (1)   [line04.log]
 GPSFACE                  GATE GPSFACE: PASS   [line04.log]
 EDITFASTEQ               GATE EDITFASTEQ: PASS  (4 shards: GATE EDITFASTEQ: PASS, GATE EDITFASTEQ: PASS, GATE EDITFASTEQ: PASS, GATE EDITFASTEQ: PASS)   [line06.log]
-AFB0220                  (not run yet)
-GE                       (not run yet)
-ROOMMERGE                (not run yet)
-SPECFIX                  (not run yet)
-DMGFLOATTO               (not run yet)
-FLOATKIT                 (not run yet)
+AFB0220                  GATE AFB0220: PASS   [line07.log]
+GE                       GATE GE: PASS   [line07.log]
+ROOMMERGE                GATE ROOMMERGE: PASS   [line07.log]
+SPECFIX                  GATE SPECFIX: PASS   [line07.log]
+DMGFLOATTO               GATE DMGFLOATTO: PASS   [line07.log]
+FLOATKIT                 GATE FLOATKIT: PASS   [line07.log]
 SCENERYLIGHTS            (not run yet)
 REFLOCK                  (not run yet)
 NEWPLANE-BUILDS          (not run yet)

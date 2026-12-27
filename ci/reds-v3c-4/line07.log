@@ -1,0 +1,232 @@
+[run_gates] 0/6 jobs done · running AFB0220 30 s, ROOMMERGE 30 s
+[run_gates] 0/6 jobs done · running AFB0220 60 s, ROOMMERGE 60 s
+[run_gates] 0/6 jobs done · running AFB0220 90 s, ROOMMERGE 90 s
+[run_gates] 0/6 jobs done · running AFB0220 120 s, ROOMMERGE 120 s
+[run_gates] 0/6 jobs done · running AFB0220 150 s, ROOMMERGE 150 s
+[run_gates] 0/6 jobs done · running AFB0220 180 s, ROOMMERGE 180 s
+[run_gates] 0/6 jobs done · running AFB0220 210 s, ROOMMERGE 210 s
+[run_gates] 1/6 jobs done · running AFB0220 240 s, SPECFIX 7 s
+[run_gates] 1/6 jobs done · running AFB0220 270 s, SPECFIX 37 s
+[run_gates] 1/6 jobs done · running AFB0220 300 s, SPECFIX 68 s
+[run_gates] 1/6 jobs done · running AFB0220 330 s, SPECFIX 98 s
+[run_gates] 2/6 jobs done · running SPECFIX 128 s, GE 24 s
+[run_gates] 3/6 jobs done · running GE 54 s, FLOATKIT 7 s
+[run_gates] 3/6 jobs done · running GE 84 s, FLOATKIT 37 s
+[run_gates] 3/6 jobs done · running GE 114 s, FLOATKIT 67 s
+[run_gates] 4/6 jobs done · running GE 144 s
+[run_gates] 4/6 jobs done · running GE 174 s
+[run_gates] 4/6 jobs done · running GE 204 s
+[run_gates] 4/6 jobs done · running GE 234 s
+[run_gates] 4/6 jobs done · running GE 264 s
+=== GE ===
+h/b= 0.05  L= 2994 N ( 20.0%)  D= 287.2 N (-10.8%)
+h/b= 0.10  L= 2752 N ( 10.3%)  D= 310.1 N ( -3.7%)
+h/b= 0.25  L= 2569 N (  2.9%)  D= 321.0 N ( -0.3%)
+h/b= 0.50  L= 2515 N (  0.8%)  D= 321.9 N ( -0.0%)
+h/b= 1.00  L= 2500 N (  0.2%)  D= 322.0 N ( -0.0%)
+h/b= 5.00  L= 2496 N (  0.0%)  D= 322.0 N ( -0.0%)
+h/b=20.00  L= 2496 N (  0.0%)  D= 322.1 N (  0.0%)
+drag cut @h/b=0.05: 10.8%  lift gain: 20.0%  far-field converged: true
+pad identity: 59704 points, 0 mismatches, 0 negative zeros
+slope: measured 4.44 at the steepest 0.25 m probe, declared bound 12
+cone A/B 40 s: identical | CLIMB, 1494 airborne frames, 99.3 % of airborne samples skipped
+negative control: a lying slope bound DIVERGED at frame 95
+island ceiling: 2797 rectangles, 6178213 points, 0 above it; 0 without one; mean slack 13.54 m
+island ceiling A/B 30 s taxi out of HOME: identical | 52.9 % of node samples skipped (TAXI)
+GATE GE: PASS
+[run_gates] 5/6 jobs done · running DMGFLOATTO 23 s
+[run_gates] 5/6 jobs done · running DMGFLOATTO 53 s
+[run_gates] 5/6 jobs done · running DMGFLOATTO 83 s
+[run_gates] 5/6 jobs done · running DMGFLOATTO 113 s
+=== DMGFLOATTO ===
+SWEEP (THE PILOT, the SEA lane, straight across; the whole run judged until CLIMB; no nose-over = pitch on the water >= -20 deg)
+   twin on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |      8.8 |   0.9 (  0.9) |   0.5 (  0.5) |    0.0 ..   6.5 | 1 | 0 |   3.4 (0.95) | ok
+      0.5 |     10.0 |   1.4 (  1.4) |   0.6 (  0.6) |    0.0 ..   6.5 | 2 | 0 |   3.3 (0.95) | ok
+      1.0 |      9.2 |   2.7 (  2.7) |   0.9 (  0.9) |    0.0 ..   6.4 | 1 | 0 |   2.4 (0.94) | ok
+      1.5 |      9.0 |   5.6 (  5.6) |   1.5 (  1.5) |   -3.7 ..  10.7 | 2 | 0 |   4.9 (0.66) | ok
+      2.0 |      9.0 |   5.0 (  5.0) |   2.1 (  2.1) |   -2.5 ..   7.0 | 1 | 0 |   4.3 (0.74) | ok
+      2.5 |      9.9 |   5.6 (  5.6) |   2.9 (  2.9) |   -1.8 ..   9.7 | 2 | 0 |   3.8 (0.81) | ok
+      3.0 |     10.2 |   8.0 (  8.0) |   0.4 (  0.4) |   -0.6 ..   8.8 | 1 | 0 |   3.6 (0.90) | ok
+      3.5 |      9.7 |   2.7 (  2.7) |   0.4 (  0.4) |   -0.2 ..   7.0 | 1 | 0 |   3.0 (0.88) | ok
+      4.0 |     10.0 |   9.8 (  9.8) |   0.7 (  0.7) |   -1.2 ..   7.9 | 1 | 0 |   4.0 (0.85) | ok
+      4.5 |      9.5 |   8.9 (  8.9) |   0.6 (  0.6) |   -0.8 ..   9.2 | 1 | 0 |   2.9 (0.79) | ok
+      5.0 |      9.9 |  13.8 ( 13.8) |   0.7 (  0.7) |   -3.1 ..  10.1 | 2 | 0 |   4.2 (0.63) | ok
+PASS twin on floats: no nose-over at any wind (lowest pitch on the water -3.7 deg, bar -20)
+PASS twin on floats: every take-off completes (the pilot reaches CLIMB)
+PASS twin on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 13.8 deg, 2.9 m)
+   Cessna on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |     23.4 |   4.3 (  4.3) |   1.2 (  1.2) |   -0.3 ..   9.0 | 1 | 0 |   0.0 (  - ) | ok
+      0.5 |     23.3 |   3.9 (  3.9) |   1.1 (  1.1) |   -0.3 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      1.0 |     23.2 |   3.5 (  3.5) |   1.1 (  1.1) |   -0.3 ..   9.1 | 1 | 0 |   0.0 (  - ) | ok
+      1.5 |     23.0 |   2.8 (  2.8) |   1.1 (  1.1) |   -0.3 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      2.0 |     23.1 |   2.4 (  2.4) |   1.0 (  1.0) |   -0.3 ..   9.8 | 1 | 0 |   0.0 (  - ) | ok
+      2.5 |     21.5 |   2.1 (  2.1) |   1.0 (  1.0) |   -0.3 ..  10.5 | 4 | 0 |   0.0 (  - ) | ok
+      3.0 |     21.2 |   2.6 (  2.6) |   1.7 (  1.7) |   -2.2 ..  12.5 | 5 | 0 |   0.0 (  - ) | ok
+      3.5 |     21.7 |   2.4 (  2.4) |   0.9 (  0.9) |   -0.3 ..   8.6 | 2 | 0 |   0.0 (  - ) | ok
+      4.0 |     22.1 |   1.9 (  1.9) |   1.0 (  1.0) |   -0.3 ..   9.5 | 0 | 0 |   0.0 (  - ) | ok
+      4.5 |     21.9 |   1.8 (  1.8) |   1.0 (  1.0) |   -0.3 ..   9.6 | 0 | 0 |   0.0 (  - ) | ok
+      5.0 |     22.4 |   1.2 (  1.2) |   0.7 (  0.7) |   -0.3 ..   9.3 | 1 | 0 |   0.0 (  - ) | ok
+PASS Cessna on floats: no nose-over at any wind (lowest pitch on the water -2.2 deg, bar -20)
+PASS Cessna on floats: every take-off completes (the pilot reaches CLIMB)
+PASS Cessna on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 4.3 deg, 1.7 m)
+
+LAND (a wheeled take-off: the technique never arms)
+PASS the user's Cub: off the ground (LIFTOFF at 11.9 s), the power held back on 0 frames
+PASS the metal Cessna: off the ground (LIFTOFF at 20.3 s), the power held back on 0 frames
+
+(24 runs in 125 s on 4 processes)
+GATE DMGFLOATTO: PASS
+=== ROOMMERGE ===
+PASS the garage has its room
+  PASS 1 the shell merged  [{"sources":715,"meshes":16,"kept":78}]
+  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1097 -> 770]
+  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1330 -> 631, live 3 -> 3]
+  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+  PASS 5 off and on again: the same soup  [0 unmatched]
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+=== SPECFIX ===
+-- REGISTRY: GEN_FIELDS against GEN_DEFAULT and clampSpec --
+-- the five validated builds --
+-- the corpus (offsets, the envelope, the nulls) --
+-- every offset lands exactly once --
+-- B8 / B9 / B13 --
+-- JOIN: the page's join, headless; on -> off -> commit through the garage's merge --
+  (joins: 94.4 s)
+-- TAIL-GUARD: the Chinook STOL's tail wheel, blade -> PC-6 strut -> blade -> strut, by the garage's row --
+  (tail guard: 44.2 s)
+
+GATE SPECFIX: PASS
+=== FLOATKIT ===
+CLASS
+  ok     'climb' is master's fm 0.530 (G3443 reverted)
+  ok     'seaplane' is its own class, fm 0.630 (FM 0.50)
+  ok     'auto' never picks 'seaplane' (GEN_PROP_AUTO_ORDER: 'climb', 'standard', 'cruise')
+  ok     GEN_SEAPLANE_PROPS['Wipline 2350'] = McCauley 1A200/WFA8243 (82 x 43 in)
+KIT
+  ok     the float layer publishes its kit and its card (CAGE_FLOAT_KIT / _CARD)
+  ok     the first look records and fires nothing
+  ok     floats on, no catalogue model: its own propeller, the pitch seaplane (pitch, D 1.905, seaplane)
+  ok     the old pitch and the old height kept (standard, 0.55 m)
+  ok     the 1450 (no certified propeller listed): its own propeller, still the seaplane pitch
+  ok     the 2350: the McCauley fitted (D 2.083, 2 blades, material 2, pitch seaplane)
+  ok     the old propeller kept in the cage (1.905 m, 2, alu, standard)
+  ok     a builder's change after the fit is not fought
+  ok     a model with no row after one with: the old propeller back exactly, the pitch seaplane (D 1.905, pitch seaplane)
+  ok     a model change arms the height fit
+  ok     the floats off: the old propeller back (D 1.905, pitch standard)
+  ok     ...and the height (0.55 m)
+  ok     a 1.91 m wooden propeller pitched 'auto': seaplane on the floats, 'auto' off them
+  ok     a 1.91 m wooden propeller pitched 'climb': seaplane on the floats, 'climb' off them
+  ok     a 1.91 m wooden propeller pitched 'standard': seaplane on the floats, 'standard' off them
+  ok     a 1.91 m wooden propeller pitched 'cruise': seaplane on the floats, 'cruise' off them
+  ok     A LOAD NEVER REFITS: a saved 2350 floatplane opened keeps its propeller
+  ok     ...a saved 1450 floatplane with a land pitch too: no row written, no height fit armed
+ROWS
+  ok     Wipline 2350: McCauley 1A200/WFA8243 (82 x 43 in) - Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)
+  ok     Wipline 2100: McCauley 1A200/DFA8243 (82 x 43 in) - Cessna 172I-N / 172P on Wipline 2100 (Wipaire's 172 page)
+  ok     EDO 1320: McCauley 1A90CF / 1B90CM (74 in) - Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)
+  ok     their sources are written beside them
+  note   no certified propeller found, the pitch alone: Wipline 1450, Wipline 3000, Wipline 3450, Wipline 3730, Wipline 3900, Wipline 4000, Wipline 6000, Wipline 6100, Wipline 7000, Wipline 8000, Wipline 8750, Wipline 10000, Wipline 13000, EDO 1650, EDO 2000, EDO 2440, EDO 2870, EDO 4580, EDO 7170, EDO 78-28000
+CARD
+  ok     the card names the propeller and the one it replaces
+  ok     the ventral fin, the water rudders, the weight (+138 kg) and the gross (1,157 kg)
+  ok     OK and undo, shown
+  ok     undo puts the floats off and rebuilds
+  ok     a model with no row: the card says the pitch changed, from what, and why
+  ok     ...and the height, from and to
+HEIGHT
+  ok     the clearance is the design check's own (0.3 m)
+  ok     a disc short of it: the keel goes down to it (0.55 -> 1.00)
+  ok     a disc already clear: not moved (never raised)
+  ok     the bake reads the engine panel's list (77 engines, the Cub's O-200 is no. 1)
+  ok     the page loads the engine list before the float kit (build.js)
+  ok     the new aeroplane's fit reads the same clearance
+  ok     the chooser's Cub on floats: its disc -0.14 m over the water as baked, 0.31 m as born (keel 1 m)
+  ok     ...with the seaplane pitch, its land pitch kept (seaplane)
+  ok     ...and the Cub on wheels is born without them
+  ok     the editor's reading of the disc over the water agrees with the design check's (-0.142 / -0.142 m)
+  ok     and lowers the same Cub to the same height (1 m; the birth 1)
+SAVED
+  ok     pa18_floats_2026-10-23.json opened: [1.91,"standard",2,1,0,1.91]
+  ok     client_cub_floats_2026-11-13.json opened: [1.91,"seaplane",2,1,0,1.91]
+  ok     cessnaFloatsWOrks.json opened: [2.06,"standard",2,1.08,0,2.06]
+  ok     Twin_busher_floats_4b.json opened: [1.91,"climb",3,0.87,0,1.91]
+  ok     pc6_floats_2026-11-13.json opened: [2.54,"climb",3,1.75,0,2.54]
+FLOWN
+  ok     joined as the game loads it: prop D 2.083, 2 blades, alu, seaplane
+  ok     the 82 x 43 pulls 3081 N standing (FM 0.50 on 118 kW: ~3,075)
+  ok     the land 172 flies its own propeller: 1.905 m, standard, 2198 N
+
+FLOATKIT: 51/51 ok
+GATE FLOATKIT: PASS
+=== AFB0220 ===
+1. the splice
+  ok   the shipped fixture and scenery_ship_afb19.json are the part, byte for byte  (AFB0220 SPLICE: the shipped files are the part, byte for byte)
+2. the runways
+  ok   w2 is the central band: 15 m wide, band 1.5 m, falloff 8 m - the manifest's fieldPatch is the fixture's
+  ok   the rough lane runs beside it, parallel, 0.75 m between their boxes, on the east (v -17.25)
+  ok   the lane is 1000 m (u 330-1330), inside the band's length, its ends clear of 13/31 and the turnaround
+  ok   its bumps are on: micro chaos 0.55 (w8 0.4 vetted, a rough bush strip 0.8), plain bumpy gravel (look gravel, surface 6 GRAVEL, pav.wet 0 - the user 29 Nov: "plain bumpy gravel")
+  ok   the manifest's fieldPatch is the fixture's lane (look, surface, pav) - a re-ship of the user's save keeps the gravel
+  ok   none of the 130 hand-cut pieces (crumble, core, remnant, slab) is in the record
+  ok   the band is the strip's own worn concrete, edge to edge: no pavement polygon of the record lies over it (25170 points, 67 polygons)
+  ok   issues() names neither w2 nor any xw_ entry (0 issues on the record)
+  ok   the band is one straight strip 1757.8 m long (the spot landing, the drag race): no terraform of the part on it
+3. the clearances
+  ok   no object on the band or the lane (1 m margin): 79 objects
+  ok   nothing over 0.5 m tall within 18 m of the centreline (a DC-3's half span 14.5 m off the band's edge, 3.5 m to spare)
+  ok   10 objects past the strip's ends, every one a young tree on the turnaround 28 m+ off the extended centreline, 5.5 m at most (5.2 m the tallest)
+4. the assets
+  ok   39 props, every key a baked prop (12 keys)
+  ok   1 generated prop(s) in the record (gen:winch): every key one the page builds, its generator on disk
+  ok   every prop over 2 000 triangles has its LODs (the _l1.. rungs)
+  ok   40 tree-system pieces, every key the tree pack's and of its role's kind (21 ground pieces: fallen trees, stumps, the lodge, boulders)
+  ok   every species the vegetation areas plant is a tree-pack collection (4 areas)
+  ok   no tree is a prop: every tree, log and stump goes through the tree system
+  ok   2 poles, every one a trunk too (`trunk: true`, TREE_HITS.pole: the beams meet it - the nodes alone miss a 0.3 m pole)
+5. the ground (the island composed in node)
+  ok   the lane's centreline lies on the band's at its five profile points (-0 / 0 / 0 / -0 / 0 mm)
+  ok   the lane is dry along its centreline; the band is dry but 9 station(s) at its north end (LOOKS 2's declared pond: u 1525-1735)
+  ok   every prop stands on dry ground (39)
+  ok   the beaver lodge stands in the DEM's own pond, back beside the band now its grade stops 8 m out (u 1440)
+6. the props collide (their own triangles, 0.5 m columns, an OBSTACLES registry)
+  ok   39 props registered from 12 shapes: a point at mid-height inside each is pushed out
+  ok   a point 2 m clear of each prop's box touches nothing
+7. the ground pieces collide (TREE_HITS.lying, the game's own registration)
+  ok   21 ground pieces as 223 cylinders: each is hit at its middle
+  ok   a point 1 m past each piece's end, or 0.3 m over its top, is clear
+  ok   a fallen tree lies along its length: xw_t_blow5 14.3 m of chain in 32 cylinders (a trunk's upright cylinder would be a post at its middle)
+8. the solver meets them (the stock build, a flat world at 28 m)
+  ok   with nothing there the aeroplane rolls through the place (85.6 m)
+  ok   taxied at a fallen trunk lying across its track (TREE_HITS): 32472 contacts (beam-trunk + node-obstacle), stopped (the CG to 35.8 m of 40)
+  ok   taxied at the slide's boulder group (TREE_HITS): 644 contacts (beam-trunk + node-obstacle), stopped (the CG to 37.0 m of 40), 2 members broken, a crash (a fus member broke)
+  ok   taxied at the trailer camp's crashed car (OBSTACLES, its own 0.5 m columns): 36 contacts (beam-trunk + node-obstacle), stopped (the CG to 39.5 m of 40), 1 members broken, a crash (a fus member broke)
+     (the pole as a prop alone: 11 contacts, the CG to 48.2 m)
+  ok   taxied with its wing past the dead power line's pole, 3.5 m off the track: 51605 contacts, the aeroplane slews round it, the CG 3.6 m past its line (3 members broken, a crash) - as a prop alone 11 contacts and 8.2 m past (free: 45.6)
+9. the cost (static: what the part draws; FRAMECOST measures the frame on a GPU)
+     props 39 (12 keys, 133738 triangles at full detail, 20 instanced batches); tree-system pieces 40 (60183 triangles; the ground pieces 9 cells, 18 batches)
+  ok   the part's full-detail triangles 193921 <= 260 000 (the record's budget 400 000; every heavy prop drops to its LODs past its band)
+  ok   its batches 38 <= 90, its prop keys 12 <= 20 (a few strong pieces, repeated: drums, tyres, fences, poles instanced)
+  ok   the planting: 20.3 ha of scrub and wood, ~2926 trees by density - the forest fill's own instanced rungs and impostors, not a draw each
+  ok   the island composes in 7.4 s in node with the part (the premises cook carries it in play)
+10. the C172 on the rough lane (the pilot, the composed island; gravel since WS-114)
+  ok   the C172 dares the rough lane: takes off, flies the circuit and stops back on it, undamaged (ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED; the CG 0.34 m across, 52 m along from xw_rough's centre - ON xw_rough; none crashed, 0 members broken)
+  ok   flown off w2 onto the rough lane, the C172 lands fine (lateral -0.64 m, 280 m from the centre (phase FLARE); none crashed, 0 members broken)
+40 checks, 0 failed
+GATE AFB0220: PASS
+
+──────── summary ────────
+GE        PASS   271.2 s
+DMGFLOATTO PASS   125.1 s
+ROOMMERGE PASS   232.8 s
+SPECFIX   PASS   150.4 s
+FLOATKIT  PASS    95.5 s
+AFB0220   PASS   336.1 s
+total           1211.1 s
+wall             732.4 s  (jobs 2)
+
+BATTERY: PASS

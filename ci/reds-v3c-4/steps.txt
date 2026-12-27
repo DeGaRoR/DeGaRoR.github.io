@@ -4,3 +4,4 @@ line 03 exit 0 start 2026-12-27T11:42:53Z end 2026-12-27T11:42:53Z; kills during
 line 04 exit 1 start 2026-12-27T11:42:55Z end 2026-12-27T12:27:25Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISEL,ULTRALIGHT,SIMDIVERGE,JOIN,WINGFLEX,GPSFACE
 line 05 exit 0 start 2026-12-27T12:27:27Z end 2026-12-27T12:32:29Z; kills during it 0: for n in 53; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
 line 06 exit 0 start 2026-12-27T12:32:31Z end 2026-12-27T13:41:55Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+line 07 exit 0 start 2026-12-27T13:41:57Z end 2026-12-27T13:54:09Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AFB0220,GE,ROOMMERGE,SPECFIX,DMGFLOATTO,FLOATKIT
