@@ -1,0 +1,96 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,BENCHREPORT,GARAGEFIRST,PILOTS,MISSIONLIVE
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,BENCHREPORT,GARAGEFIRST,PILOTS,MISSIONLIVE
+# HEAD a5cafac844c93d34bde7fa01ff684d70f7bf5890 checked; UTC start 2026-12-27T06:14:29Z
+=== SCENERYLIGHTS ===
+GATE SCENERYLIGHTS: PASS
+=== GARAGEFIRST ===
+ok   1a garage first is the default on a real page; ?boot=loadfirst is the one loading screen as it was; the node page (flydiy-node) keeps the old boot
+  ok   1k the clouds' first draw is inside the boot (the recheck step), the page waiting for the GPU there - not behind the garage
+  ok   1b the boot asks one constant (GF_BOOT), false without the switch
+  ok   1c seven boot sites leave the world out under it (the world's steps, the side hangars, the parked captures, the settled prelink, images / upload / worldCompile, first light, the craft's programs) and no other  (7 sites)
+  ok   1d the boot list: the world's steps
+  ok   1d the boot list: the side hangars
+  ok   1d the boot list: the parked captures
+  ok   1d the boot list: images / upload / worldCompile
+  ok   1d the boot list: first light
+  ok   1d the boot list: the craft's programs
+  ok   1e the background run is armed only at the boot's done, only under the switch
+  ok   1f the world build's slice is 40 ms unless a background run is live
+  ok   1g first light's key is 'lit' unless a live run left its draws to Go (?gfwarm=0)
+  ok   1h the aeroplane is lent to the world across tasks unless a background run is live
+  ok   1i Go joins a live run, once; Go before the run began begins it and joins it (the same steps, the crash's programs among them)
+  ok   1j a compile behind the live garage puts back the program its frames were drawing (and only a live run does)
+  ok   2a the runner's block is found (GF_IDS .. tripPhase)
+  ok   2b every step of the run is a step of the trips' table (TRIP_STEPS)  (13 steps)
+  ok   2c every world step of the table is in the run (a step added to the world's phase must be added here)  (12 world steps)
+  ok   2d the boot's order: the world compiled before first light, the craft's programs last
+  ok   2e no run: the slice is 40 ms
+  ok   2f a live run at rest: the garage's budget (restMs)
+  ok   2g a live run while the pointer or a key moved: busyMs
+  ok   2h a run Go joined: 40 ms again, and no longer "live"
+  ok   3a a run steps every step once, in order, through tripRun
+  ok   3b the budget's hook (FLYDIY_WORLD_BUDGET.left) is up and the run "live" at every step  (13 / 13)
+  ok   3c at its end: not running, done, the hook gone, a row a step, no error
+  ok   3d a finished run does not start again
+  ok   4a whoever waits on the LAST step finds the run over (a Go joined at that instant cannot find it running with nothing left)
+  ok   5 the join fell mid-run, at or after settle  (settle images upload worldCompile frames craft)
+  ok   5a Go on a live run puts ONE roll-out screen up
+  ok   5b it names exactly the steps left, in order  (settle images upload worldCompile frames craft)
+  ok   5c the run goes fast, and the roll-out goes on once, when the run is over  (cb 1, running at cb false)
+  ok   5d no step ran twice and none was skipped by the join
+  ok   5e the picture's hold is released when the join ends
+  ok   WS-451a the Phone preset (gfx laptop) on the desktop profile is the lite garage; 1 laptop, 2 retro, gamer, ?litegarage=0 and the phone's own profile are not  ([true,false,false,false,false,false])
+  ok   WS-451b its garage is the studio by default; the player's own choice (the pref, MENU > View) wins
+  ok   WS-451c its world is HELD at the arm - nothing built behind the garage - and Go begins and joins it (the roll-out's path, 1-38)
+GATE GARAGEFIRST: PASS
+=== BENCHREPORT ===
+ok   M1 the fixes are what withholds the certificate (safe fail, not proposed; a failed gating line); the rest are notes  [pitch.sm,line.load | aid.prop,aid.thrust,ctl.rudder]
+ok   M2 the head counts the fixes; a pass reads Ready for first flight  [2 fixes before first flight | Ready for first flight]
+ok   M3 the remedy is the model's own: the sized stabiliser first, its result split off, the options kept; the wing's hero a lever that held  [Grow the stabiliser ~42 % / margin 5 % / move the wing aft ~0.31 m | move ~18 kg forward 2 m (or 0.09 m of CG) ; Lift struts / held, the tip bends 4.1 %]
+ok   M4 every "Show me" names an editor part that exists
+ok   M5 the markup escapes what it prints, carries its buttons, and shows the fixes alone when there are any
+ok   S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it  [pressed sets 3]
+ok   S2 ?shot=bench is read on a dev page only
+ok   S3 the card is docked at the top between the columns, at most a third of the height, never centred; none on the phone
+ok   S4 the framing is a view offset (eased, cleared at 0) that resize() keeps
+ok   S5 the card is placed from the canvas box (#c), never from the column vars
+ok   S6 a click outside the card closes it (a drag does not; a click inside does not)
+ok   selftest M1 goes red on its break
+ok   selftest M2 goes red on its break
+ok   selftest M3 goes red on its break
+ok   selftest M4 goes red on its break
+ok   selftest M5 goes red on its break
+ok   selftest S1 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S3 goes red on its break
+ok   selftest S5 goes red on its break
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+=== MISSIONLIVE ===
+62 checks, 0 failed
+GATE MISSIONLIVE: PASS
+=== PILOTS ===
+the pack: 4 pilots, bodies, the companion, 16 knobs, 12 trait phrases - the roster exactly
+  the bodies: brian=ch01 bryce=ch42 remy=remy megan=ch22 (chars_table keys, shipped manifests); ch20 / ch02 not recruits; no download
+  the clamp (the core (PILOT-PERSONA landed)): 4 pilots x 12 growth points, every knob in range, a fixpoint, the same values today and after train 40; a wild person clamped
+  night-shy on the day's almanac (G2665): June's 21:00 / 04:00 flown, 22:30 to 02:54 refused, past midnight wrapped; a night job's leg refused before the wait
+  refusals: the 4 recruits x 12 legs (brian: wind > 18 kt, a leg ending at 19.5 h); 6 hooks each on its leg alone, at its boundary; refuses-nothing, fearless, the order
+  the career: the companion with careerNew, every unhired pilot on offer (G3618), the wage at the end of each day, hire / fire / the boat, the place follows the aeroplane, growth capped and monotone
+  the text: every key resolves (72 draft keys); the Block 5 import
+  the sandbox: the career doors inert without ?career=1 (careerCrewProfile undefined; the row, the logbook, the flight's end, the crew body under CAREER_DEV); the persona select PILOT-PERSONA's own
+5471 checks
+GATE PILOTS: PASS
+
+──────── summary ────────
+SCENERYLIGHTS PASS     0.0 s
+GARAGEFIRST PASS     0.2 s
+BENCHREPORT PASS     0.1 s
+MISSIONLIVE PASS     0.7 s
+PILOTS    PASS     0.5 s
+total              1.5 s
+wall               0.8 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T06:14:30Z; OOM kills during: 0
