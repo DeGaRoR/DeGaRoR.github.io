@@ -29,3 +29,4 @@ L28 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIG
 L29 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,FOG,BACKGUARD,ECON,SIMWORKER-START,PODEDITOR
 L30 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 L31 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,SHADOWSKY,WS156,RAIN,STOREDRAW,PANEL
+L32 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGINELESS
