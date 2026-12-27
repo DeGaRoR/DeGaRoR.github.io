@@ -1,0 +1,10 @@
+id: ktx2inert-1 (from * A0 REDS, Garage-phone, for 29 Dec)
+ref: 7dd17e9374f015c01d038ae62a27977c3f9bf780 (claude/ktx2inert-1), HEAD verified
+start UTC: 2026-12-27T18:06:03Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+commands (in flyDiy/):
+ 1 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   (before the build)
+ 2 node tools/build.js   (never committed)
+ 3 node tools/_ktx2_check.js --selftest
+ 4 node tools/run_gates.js --no-build --jobs=1 --verbose --only=KTX2

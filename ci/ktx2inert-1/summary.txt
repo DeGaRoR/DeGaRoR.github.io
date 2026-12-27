@@ -1,0 +1,12 @@
+RUNNING ktx2inert-1 at [CLOUD] WORKER-9 on 7dd17e9374 - verdicts from the gates' own GATE lines; nothing skipped (node only, no gate here drives a browser or judges a wall-clock time).
+
+COMMITHYGIENE          not run yet
+build                  not run yet
+KTX2 --selftest        not run yet
+KTX2                   not run yet
+
+-- selftest break list, word for word (0 breaks: 0 red, 0 MISSED, 0 INERT) --
+  (none yet)
+
+-- steps --
+
