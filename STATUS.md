@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T17:47:44Z (UTC)
+- updated: 2026-12-27T17:58:59Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: truex-rb-1 HERE
-- last progress: 17:47Z truexg-3 DONE (WINGFLEX FAIL (1) same on both sides); truex-rb-1 running
-- queue: truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take, ~10 min; LOW): RUNNING HERE since 17:46Z
-engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
-ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6e8065ce50 + the RWYKIT slope fix): RWYKIT again + the 12 not run (APPROACH,PREMISES,ZONES,PREMCOOK,CITYCOOK,CONTRACTS,EDITFASTEQ,SCENERYED,ROUTES,GAMEPREM,PARKING,COMMITHYGIENE) --jobs=1, then base e1957d192a runs for ALTIPORT and ROUTE (NEW or same); behind Brutus-4 and REDS items - after truex-rb-1
+- running job: ws546w-1 rest HERE
+- last progress: 17:58Z truexg-3 DONE, truex-rb-1 DONE (a 2nd run, same result); ws546w-1 rest running
+- queue: engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
+ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): RUNNING HERE since 17:57Z, gate by gate --jobs=1
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 (DROPPED/cancelled before start: listed-1 (withdrawn by * Garage · phone UI), reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
@@ -167,6 +166,7 @@ ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6
 - reds-v3c-6f (* A0 REDS; front of v3c-6 on v3 a5d7d649be; 13:55Z-14:47Z): REDS V3C 6F DONE 3 PASS / 1 FAIL (BUILT - expected, sources-only) - SIMWORKER-EDGES PASS, ROUTE PASS x3 shards, COMMITHYGIENE PASS; out dc99963b0
 - engheads-alone-1 (* A0 REDS; v3 a5d7d649be; 15:01Z-15:13Z): DONE ENGHEADS-PAGE PASS alone
 - truexg-3 (* A0 REDS; 9fe28289a6 part 3/3, 36 gates; card 07:10-09:22Z, master 15:13-17:45Z): DONE card 35/1, master 35/1, 0 NV; WINGFLEX FAIL (1) same row both sides (arch chinook 1 g 1.12 % > 1 %); out 8766fd2d4
+- truex-rb-1 (* A0 REDS; 3fb9546422; 17:47-17:54Z): PLANELISTS/REALREFS/REALBAND PASS, the same 2 c172v2 figures; a SECOND run - another worker had run it 16:20-16:28Z (DONE 393a0d3); my pushes from 17:46Z were rejected unlogged; my run put on top in w7_second_run/ (7a411f328), json byte-identical
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
