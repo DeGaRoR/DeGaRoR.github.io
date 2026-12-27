@@ -1,7 +1,8 @@
-RUNNING noseleg-flown-1 on WORKER-4 (try 2), partial at 01:48Z: pj fix was killed out of memory (3 joins at once); pj pre and pj cowl ran to their end; now pj fix alone, then the flights two at a time (A0 rule: split, retry once). job.sh's steps so far:
+RUNNING noseleg-flown-1 on WORKER-4 (try 2, split after an OOM), partial at 01:59Z; job.sh's steps so far:
 01:23:23 tree pre 30bc6dbc9c454b9a806e1f44de43fb22984d394e build exit 0
 01:23:39 tree fix 09b4b1471b759abdfcc24f743ca9dc5b7d2fe502 build exit 0
 01:23:55 tree na a864e8594670e899203e6b4b540c3af4a6f8588f build exit 0
 01:27:56 pj fix exit 137
 01:39:01 pj pre exit 0
 01:48:44 pj cowl exit 0
+01:49:00 WORKER-4: pj fix was killed by the kernel (out of memory, 3 joins of ~4.7 GB at once on 15 GB); per A0 rule split and retry once: pj fix alone, the four flights two at a time
