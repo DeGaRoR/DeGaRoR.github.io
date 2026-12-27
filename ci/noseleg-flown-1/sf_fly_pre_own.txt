@@ -7,3 +7,5 @@ FLY   stol__pre ok   w15 > HOME             606 s | dep: turned 216.6 deg (U-tur
 FLY   stol__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (2098 s)
 GEOM  cherokee__pre | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988 y -0.299 (twX -0.988, twY -0.299, twR 0.240) | deck at rest 3.610 deg | tail strike at 12.008 deg about the mains
 STAND cherokee__pre | settled pitch 2.749 deg | disc 0.277 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   cherokee__pre ok   HOME > HOME            623 s | dep: turned 255.6 deg (U-turn), roll 481.9 m in, lift-off 197.9 m | final 1895.9 m / 174.3 m, clear 31.8 m (ground) | td sink 0.5 m/s, 30.5 m/s, run 522 m, off -1.1 m | fuel 62.2 L | warnings lineup-timeout at 285 s
+FLY   cherokee__pre HOME > HOME: DONE, 1 legs, 1 ok (767 s)

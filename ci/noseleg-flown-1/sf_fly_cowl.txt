@@ -9,3 +9,6 @@ GEOM  cherokee__cowl | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.98
 STAND cherokee__cowl | settled pitch 11.447 deg | disc 0.667 m over the ground (PROPCLEAR needs >= 0.10)
 FLY   cherokee__cowl FAIL HOME > HOME            562 s | dep: turned 126.3 deg, roll 533 m in, lift-off 258.9 m | final 1896.3 m / 174 m, clear 31 m (ground) | td sink 0.43 m/s, 30.1 m/s, run 265 m, off -0.9 m | fuel 60.3 L | FAULTS ground-loop (the nose 30.1 deg off the landing roll on HOME at 20.6 m/s) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
 FLY   cherokee__cowl HOME > HOME: NOT DONE, 1 legs, 0 ok (562 s)
+FLY   cherokee__cowl FAIL HOME > w15             786 s | dep: turned 126.3 deg, roll 533 m in, lift-off 258.9 m | final 2060.2 m / 413.9 m, clear 9.5 m (ground) | td sink 0.32 m/s, 30 m/s, run 285 m, off 0.4 m | fuel 58.1 L | FAULTS ground-loop (the nose 30.3 deg off the landing roll on w15 at 16.2 m/s) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED
+FLY   cherokee__cowl HOME > w15 > HOME: NOT DONE, 1 legs, 0 ok (736 s)
+DONE
