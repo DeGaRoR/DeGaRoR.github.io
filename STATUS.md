@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T19:12:37Z (UTC)
+- updated: 2026-12-27T19:23:35Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: deform-archab (alone)
-- last progress: 2026-12-27T19:12:37Z deform-archab starts
+- last progress: 2026-12-27T19:23:35Z t28-touched-B DONE @d33eae9 (b: FLOWNBAKE FAIL, PASS on master); the box's disk was full at ~19:12Z (freed: old finished worktrees and clones); deform-archab running G1
 
 ## Queue (in order)
 RUNNING: t28-touched-B (* A0 REDS: (a) garage-ws638-1 9bf03c7f3, 26 gates; (b) skinflip-1 03fac47ce, 31 gates; any FAIL rerun alone on master d33acdc92a; node only) -> deform-archab (* A0 REDS for Deform: ARCHETYPES twice on 5297af921 and on ea0b30ebe; ~1 h) -> then STANDING BY for A0's next job.
@@ -137,6 +137,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - livery-ws665-2 (* A0 REDS for Livery): DONE 16:36Z 27 Dec on 27ebeeadd (the script's tree 45da8518e2, HEAD checked): COWLCLIP reader 0 at engY 0.16 with cw_taperW 0.78, 0.79, 0.80, and with no engY over-JSON at cw_taperW 0.90; engY 0.17 best 1 vertex / 0 mm at 0.80; widths and PROP in the summary -> claude/ci-results-livery-ws665-2 @7ae131e; ../livery-ws665-wt removed
 - planes-specvcage-1 (* A0 REDS for Planes): DONE 18:39Z 27 Dec on 833847936: 53 cards scanned (most leaves differing: electric_trainer 47, camel 20, tigermoth 19, chinook_stol / jodel / mosquito 17); 'builds/candidates/flydiy-build (4).json' NOT scanned (job.sh's unquoted $(cat cards.txt) split its name) -> claude/ci-results-planes-specvcage-1 @fb8b030
 - planes-wbstudy-2 (* A0 REDS for Planes): DONE 18:48Z 27 Dec on eb11c8ac2, on top of W4's QUEUED (no force): study exit 0, 694 lines in res/study.txt (summary = HEAD + study + exit) -> claude/ci-results-planes-wbstudy-2 @f940e0a1 (its progress commits say 'N cards' where N counts lines)
+- t28-touched-B (* A0 REDS): DONE 19:2xZ 27 Dec: (a) garage-ws638-1 9bf03c7f3: 26 of 26 PASS; (b) skinflip-1 03fac47ce: 30 PASS, FLOWNBAKE FAIL ('FAIL 7 the flown factory's arguments: ONE list in app.js, parked.js and flown_bake.js': app.js has flip, parked.js and flown_bake.js do not); FLOWNBAKE alone on master d33acdc92a: PASS (the first master try failed on a full disk; redone at 19:23Z) -> claude/ci-results-t28-touched-B @d33eae9
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
