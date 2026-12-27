@@ -1,0 +1,11 @@
+$ (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=CONTRACTS   [HEAD 8fee50c6ff744ba8d9bc2615730e99efe924929a]
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+
+──────── summary ────────
+CONTRACTS PASS    30.3 s
+total             30.3 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T18:08:37Z
