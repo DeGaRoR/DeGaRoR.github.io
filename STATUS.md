@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T13:39:24Z (UTC)
+- updated: 2026-12-27T13:56:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: fc-bootbisect-1 (alone)
-- last progress: 2026-12-27T13:39:24Z reds-b12s-1 DONE: PASS 13 / FAIL 0; fc-bootbisect-1 running (the two ends first)
+- last progress: 2026-12-27T13:56:00Z A0's CHANGE: reds-v3c-6 handed over (W7/W3); after the bisect, stand by; livery-ws665-1, eg-1, na-2 held
 
 ## Queue (in order)
-RUNNING: fc-bootbisect-1 (* A0 REDS: which merge of P1..P22 adds the Cub's boot rise in terrainH / grHeight; a node census on the virtual clock, ~30 min) -> reds-v3c-6 (PAUSED; its gate line 4 again (file line 5: SIMWORKER-EDGES,APSMOOTH,ARCHETYPES,CESSNAVREF,ROUTE; DMGCERT SKIPPED-TIMING), then DONE: A0 split file lines 6+ into reds-v3c-6b on another worker) -> livery-ws665-1 (* A0 REDS for Livery: 1a1348afb, re-pointed by Livery, a node-only sweep, ~70 min; LAST; dropped if Livery cancels) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
-RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
+RUNNING: fc-bootbisect-1 (* A0 REDS: which merge of P1..P22 adds the Cub's boot rise in terrainH / grHeight; a node census on the virtual clock) -> then STANDING BY for A0's next job (A0's CHANGE, 27 Dec ~14:0xZ).
+HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348afb, a node sweep, ~70 min) -> reds-eg-1 (garage-eyeguard-1 a72e28e79) -> reds-na-2 (planes-noseanchor-1 + fix-up 02d9334d9). Older reruns still held: regroup-oo-b's lone reruns; Deform's pair (dsk-b-fix's reruns, A-fix2).
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -129,6 +129,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - deform-b12c (* A0 REDS): DONE 11:47Z 27 Dec on f037b5b58: GATE DMGHEAL: PASS; GATE DMGHEAL-SELFTEST: PASS (the b12b selftest FAIL is cured) -> claude/ci-results-deform-b12c
 - reds-b12s-1: REDS B12S 1 DONE on 626a7daef: PASS 13 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 of 15 -> claude/ci-results-reds-b12s-1
 - reds-b12s-1 (* A0 REDS, urgent): DONE 13:37Z 27 Dec on 626a7daef (v3 + the b12 cowl fix; flight_core body-sha256 7d3e4d33f5ac8ec5): PASS 13 / FAIL 0 / NO VERDICT 0 (CRASHCAM, CABINFAR, DMGWALL, DMGSKIN, DMGWRECK, DMGCOMPOSITE, DMGSETTLE, DMGLOOK, DMGUPLOAD, DMGFALL, DMGINST, DMGOCCUPANT, DMGPOD); DMGGLASS SKIPPED-BROWSER; DMGHEAL not run (A0: deform-b12c read it) -> claude/ci-results-reds-b12s-1 @dbf2c5b
+- reds-v3c-6 (* A0 REDS): HANDED OVER 13:56Z 27 Dec (A0: W7 runs the front as reds-v3c-6f, W3 the back as 6b): BUILT FAIL (sources-only tree), COMMITHYGIENE PASS; gate line 4 cut with no verdict -> claude/ci-results-reds-v3c-6
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
