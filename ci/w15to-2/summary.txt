@@ -1,4 +1,4 @@
-w15to-2: line B1 done 19:54:17
+DONE w15to-2: GATE ALTIPORT: FAIL (2) GATE ALTIPORT: PASS GATE APSMOOTH: PASS GATE DESTTO: PASS GATE LINEUP: FAIL (1) GATE MISSIONFEAS: FAIL (2) GATE ONEWAYLAND: PASS GATE PILOTCANFLY: PASS GATE PLAN: PASS GATE PROFILE: PASS GATE RADIALDIV: PASS GATE ROUTE: PASS GATE SLOPETO: FAIL (6) [shard 0/2] GATE SLOPETO: FAIL (7) [shard 1/2] GATE TAILWHEEL: FAIL (1) GATE TAKEOFF: PASS GATE TOUR: PASS GATE UNIFY: FAIL GATE UNIFY: PASS GATE W15PRESET: FAIL (1) 
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
@@ -86,3 +86,5 @@ GATE MISSIONFEAS: FAIL (2)
 
 == trace_B.csv: 51 lines; the trace's summary (its last stdout line, the JSON):
 {"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"w15","to":"w15","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":5,"phases":["ABORT@0","STOPPED@0"],"goArounds":0,"verdicts":["0s rejected-takeoff: out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":0,"da":0,"dr":0,"de":0},"landing":{"s":5,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":26.4,"VsLanding":21.8,"VAppr":28.4,"appr":null,"dep":{"technique":"short","Vx":31.7,"runNeed":407,"len":746.1,"surface":0},"circuit":null,"mass":1069,"sheet":{"Vs":25.8,"Vs0":21.84,"Vref":28.4,"Vrot":26.1,"Vx":31.67,"Vy":36.4,"Vbg":38.67,"Vms":29.39,"Vcruise":53.4,"climbMax":3.64,"sinkMin":2.94,"LDbest":11.52,"TORun":407,"LDGrun":242.41,"mass":1069.48},"tecs":true,"path":true,"wall":38,"csv":"ci/w15to-2/trace_B.csv"}
+-- WORKER-2: end 2026-12-27T19:54:21Z; OOM kills: 0
+DONE w15to-2
