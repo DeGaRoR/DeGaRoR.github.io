@@ -14,3 +14,5 @@ LINE 4/21 start 18:17:35: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 4 exit 0 | memory kills 0 | GATE lines: 5
 LINE 5/21 start 18:21:57: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ATMO,BACKGUARD,BENCH,BENCHREPORT,BENCHTORN
 LINE 5 exit 0 | memory kills 0 | GATE lines: 5
+LINE 6/21 start 18:25:07: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CERTPACE,CGBAND,CLIMATE,CLOUD,CLOUDGHOST
+LINE 6 exit 0 | memory kills 0 | GATE lines: 5
