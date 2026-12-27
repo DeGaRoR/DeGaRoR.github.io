@@ -1,0 +1,5 @@
+deform-ws681a-arm (A0 REDS), WORKER-10, its own container, no helper
+ref claude/deform-ws681a-wip-2 a6f196991f260d010c432ac5e0dfe0b3e1d6074a, HEAD a6f196991f260d010c432ac5e0dfe0b3e1d6074a
+start 2026-12-27T22:57:18Z; nproc 4; node v22.24.0
+command: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=1 --verbose --only=ARMLOAD
+class: ARMLOAD core NODE _armload_check.js 

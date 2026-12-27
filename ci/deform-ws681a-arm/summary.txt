@@ -1,1 +1,1 @@
-QUEUED deform-ws681a-arm on WORKER-10 (22:15Z 27 Dec): runs the moment t28-pt's current DERIVED pair (trial-tree shards 6-7) is read and pushed; t28-pt pauses meanwhile and resumes after (A0 REDS).
+RUNNING deform-ws681a-arm (WORKER-10, 22:57:18Z): HEAD a6f196991f260d010c432ac5e0dfe0b3e1d6074a
