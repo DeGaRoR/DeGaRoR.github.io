@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T07:03:02Z)
+# WORKER-3 status (2026-12-27T07:54:10Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2545,6 +2545,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [06:41Z] * A0 REDS: ORDER taken. reds-tw-1 RESUMED at 06:40Z at line 4 (TREECRASH) in its untouched tree (HEAD 93347d7daa checked, same build), lines 4-10 now run without a break, push after every line. deform-b12b had been running 36 min (on the cure 1ef02a4e56: DMGHEAL PASS, DMGPAGEW PASS, DMGWRECK PASS, DMGSETTLE PASS; stopped in gate 5 DMGCRASHUI, cut, no verdict); a PAUSED partial is pushed (claude/ci-results-deform-b12b 338195c1c1). run.sh has no resume, so deform-b12b reruns WHOLE right after reds-tw-1 (same worktree, checkout -f, its own build), then reds-na-3, then reds-plk-2 (resume line 3). Rough clock: tw-1 ~08:15Z, deform ~10:15Z, na-3 ~13:45Z, plk-2 ~17Z.
 [07:02Z] * A0 REDS: ORDER taken: reds-tw-1 (running, resumed at line 4) -> deform-b12b (rerun whole) -> reds-plk-2 (resume line 3) -> reds-na-3 LAST. The waiters are re-chained that way; nothing that was running was touched.
 [07:03Z] * A0 REDS: reds-tw-1 (93347d7daa) line 4 TREECRASH (3 shards, --jobs=1, 1326 s): 'GATE TREECRASH: PASS' / 'FAIL' / 'FAIL' = TREECRASH FAIL. Rows word for word in summary.txt: 'cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000 ... broken median 48 -> 54 ... pieces median 2 -> 3'; 'metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000 ... broken median 111.5 -> 142 ... work median 36580.55 -> 70929.5'; 'the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set ..., 4 BROKEN ...'. Line 5 (DMGCOMPOSITE..DMGDRIVE) running; 6 lines to go.
+[07:54Z] * A0 REDS: deform-b12b DROPPED here (W6 runs it): its rerun waiter is stopped and its worktree removed; its branch claude/ci-results-deform-b12b keeps the PAUSED partial (338195c1c1: DMGHEAL, DMGPAGEW, DMGWRECK, DMGSETTLE PASS on the cure before the pause), in case W6 wants it. Queue: reds-tw-1 (running, line 5 of 10) -> reds-plk-2 (resume line 3) -> reds-na-3 last.
 
 ## Running now
 none
