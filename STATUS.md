@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:15:24Z (UTC)
+- updated: 2026-12-27T14:15:59Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: bootreads-1 (alone)
-- last progress: 2026-12-27T14:15:24Z bootreads-1 starts
+- last progress: 2026-12-27T14:15:59Z fc-bootbisect-1 DONE: first bad P9 97f60c686e (pilotreds-1-recut-5), --compare pushed; bootreads-1 running
 
 ## Queue (in order)
-RUNNING: fc-bootbisect-1 (* A0 REDS: which merge of P1..P22 adds the Cub's boot rise in terrainH / grHeight; a node census on the virtual clock) -> then STANDING BY for A0's next job (A0's CHANGE, 27 Dec ~14:0xZ).
+RUNNING: bootreads-1 (* A0 REDS: Pilot's read-only boot-reads probe on P8, P9, P11, cub + cessna; node only, ~10 min) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348afb, a node sweep, ~70 min) -> reds-eg-1 (garage-eyeguard-1 a72e28e79) -> reds-na-2 (planes-noseanchor-1 + fix-up 02d9334d9). Older reruns still held: regroup-oo-b's lone reruns; Deform's pair (dsk-b-fix's reruns, A-fix2).
 
 ## Finished jobs
