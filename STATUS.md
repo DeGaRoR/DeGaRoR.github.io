@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T10:47:45Z (UTC)
+- updated: 2026-12-27T10:47:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: truexg-3 master HERE
-- last progress: 10:47Z truex-rf-1 DONE (REALBAND FAIL); truexg-3 master side resumed
-- queue: ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
+- last progress: 10:47Z truexg-3 master side running (ETA ~12:50Z)
+- queue: ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): master side 129e7b9ce3 RUNNING HERE since 10:47Z (card side whole (36 GATE lines, WINGFLEX FAIL (1)), pushed); needed by 13:30Z
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
