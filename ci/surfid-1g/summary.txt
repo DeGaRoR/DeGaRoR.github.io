@@ -1,5 +1,7 @@
-RUNNING surfid-1
+A 0dc6b79065abf3815af7ad30e69fac59a1d5d694  FLYDIY_GROUND_RASTER=unset
+B d33acdc92add8539aa7f694afcf668b2d31b4bf0
 
+== WORKER-3 meta:
 sha: 0dc6b79065abf3815af7ad30e69fac59a1d5d694
 out: claude/ci-results-surfid-1g
 23:17:31 fresh detached worktree /workspace/wt-surfid1g HEAD 0dc6b79065abf3815af7ad30e69fac59a1d5d694
