@@ -38,3 +38,18 @@ PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
   ok    CHOICE PA-28 Cherokee: on the cowl with the cowl hidden = the fuselage's with it hidden, to the bit (largest difference 0.00e+0 m)
   ok    CHOICE PA-28 Cherokee: and built again, the same, to the bit
   ok    KEPT  PA-28 Cherokee: on the cowl the save writes s2Anchor 1 (1)
+  ok    KEPT  PA-28 Cherokee: opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
+GATE NOSELEG: PASS
+noseleg exit 0
+tools/flight_core.js (5415.7 KB), index.html (22087.0 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 484702ca0757 (512 named inputs), 3076 ms
+=== COMMITHYGIENE ===
+note: 4 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.8 s
+total              0.8 s
+
+BATTERY: PASS
+commithygiene exit 0
