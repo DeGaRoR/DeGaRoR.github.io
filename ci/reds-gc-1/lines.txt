@@ -32,3 +32,5 @@ LINE 16/28 start 05:54:08: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 16 exit 0 | memory kills 0 | GATE lines: 14
 LINE 17/28 start 05:54:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
 LINE 17 exit 0 | memory kills 0 | GATE lines: 1
+LINE 18/28 start 05:59:41: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PHONELAND,BRAKEDRAW,DMGMEMBERS,DMGSCUFF,LIVERYSET,PETRELTRIM,PILOTCANFLY,SEAPLANE,TESTFIELD,SOFTGROUND,COOL,FENCES
+LINE 18 exit 0 | memory kills 0 | GATE lines: 12
