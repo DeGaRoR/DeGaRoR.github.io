@@ -23,17 +23,21 @@
 //       forces it on, ?update=0 off
 //   P9  THE WIRING (the built pages): FLYDIY_BUILD + FLYDIY_BUILD_DATE in a plain script ahead of update_now.js, ahead of
 //       welcome.js, ahead of the vendor (never inert); the same build in index.html, dev.html and version.json; dev.html
-//       refs update_now.js; welcome.js stamps its card; storage.js asks UPDATE_NOW
+//       refs update_now.js; welcome.js stamps its card; storage.js asks UPDATE_NOW. (PICADDR, 27 Dec: the same plain script
+//       may carry the content address after the date - window.FLYDIY_MEDIA_H + window.FLYDIY_ADDR - and must still close
+//       ahead of update_now.js; the two page sabotages below run on a copy of the pages: --pages=<dir>)
 //   P10 THE MEDIA CACHE ACROSS AN UPDATE (sw.js, built): install skips waiting, activate claims and sweeps exactly the
 //       media/world + media/geo entries outside this build's keep list (textures, audio, this build's world kept); the
 //       fetch handler answers media/ only - index.html?v=..., version.json?t=... and the scripts go to the network
 //
 //   node tools/_update_check.js [--verbose]  -> "GATE UPDATE: PASS|FAIL"
-//   node tools/_update_check.js --selftest   -> eight sabotaged copies of update_now.js, each must go red
+//   node tools/_update_check.js --selftest   -> eight sabotaged copies of update_now.js and three of the built pages, each must go red
+//   node tools/_update_check.js --pages=<dir> -> P9/P10 read index.html, dev.html, version.json and sw.js from <dir>
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
 const ROOT = path.join(__dirname, '..'), V = p => path.join(ROOT, 'src', 'viewer', p);
 const VERBOSE = process.argv.includes('--verbose');
+const PAGES = (process.argv.find(a => a.startsWith('--pages=')) || '').slice(8) || ROOT;   // the built pages (P9, P10)
 const fails = [];
 let nOk = 0;
 const check = (ok, label, extra) => {
@@ -68,6 +72,25 @@ if (process.argv.includes('--selftest')) {
     fs.unlinkSync(f);
     const red = r.status !== 0 && /GATE UPDATE: FAIL/.test(r.stdout);
     console.log((red ? '  ok     ' : '  FAIL   ') + 'selftest: ' + what + ' -> ' + (red ? 'red (' + (r.stdout.match(/^ {2}FAIL {3}.*$/gm) || []).length + ' checks)' : 'GREEN'));
+    if (!red) bad++;
+  }
+  // (PICADDR 27 Dec) the built pages: a copy of index.html / dev.html / version.json / sw.js with ONE break, read through --pages=
+  const page = n => fs.readFileSync(path.join(ROOT, n), 'utf8');
+  const tagAt = page('index.html').indexOf("<script>window.FLYDIY_BUILD='");
+  const PSAB = [
+    ['the build tag made inert (text/x-flydiy)', 'index.html', t => t.slice(0, tagAt) + '<script type="text/x-flydiy">' + t.slice(tagAt + 8)],
+    ['the build tag without its date', 'index.html', t => t.slice(0, tagAt) + t.slice(tagAt).replace("';window.FLYDIY_BUILD_DATE='", "';window.FLYDIY_BUILD_DAT='")],
+    ['the build tag left open past update_now.js', 'index.html', t => { const c = t.indexOf('</script>', tagAt), u = t.indexOf('W.UPDATE_NOW = {');
+      return c < 0 || u < 0 ? t : t.slice(0, c) + ';' + t.slice(c + 9, u + 16) + '</script>' + t.slice(u + 16); }],
+  ];
+  for (const [what, file, fn] of PSAB) {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'update_pages_'));
+    let changed = false;
+    for (const n of ['index.html', 'dev.html', 'version.json', 'sw.js']) { const t = page(n), u = n === file ? fn(t) : t; if (u !== t) changed = true; fs.writeFileSync(path.join(dir, n), u); }
+    const r = changed && tagAt >= 0 ? spawnSync(process.execPath, [__filename, '--pages=' + dir], { encoding: 'utf8' }) : { status: 0, stdout: '' };
+    fs.rmSync(dir, { recursive: true, force: true });
+    const red = r.status !== 0 && /GATE UPDATE: FAIL/.test(r.stdout);
+    console.log((red ? '  ok     ' : '  FAIL   ') + 'selftest: ' + what + ' -> ' + (!changed ? 'NOT APPLIED (the target is gone)' : red ? 'red (' + (r.stdout.match(/^ {2}FAIL {3}.*$/gm) || []).length + ' checks)' : 'GREEN'));
     if (!red) bad++;
   }
   console.log('GATE UPDATE selftest: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
@@ -311,9 +334,11 @@ function boot(opt) {
   }
   // ---- P9 ------------------------------------------------------------------------------------------------------------
   {
-    const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), dev = fs.readFileSync(path.join(ROOT, 'dev.html'), 'utf8');
-    const ver = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
-    const tagRe = /<script>window\.FLYDIY_BUILD='([0-9a-f]{12})';window\.FLYDIY_BUILD_DATE='([^']+)';<\/script>/;
+    const idx = fs.readFileSync(path.join(PAGES, 'index.html'), 'utf8'), dev = fs.readFileSync(path.join(PAGES, 'dev.html'), 'utf8');
+    const ver = JSON.parse(fs.readFileSync(path.join(PAGES, 'version.json'), 'utf8'));
+    // (PICADDR 27 Dec: build.js's BUILD_TAG goes on after the date with window.FLYDIY_MEDIA_H + window.FLYDIY_ADDR in the SAME
+    // plain script - the tag is the id and the date first, then either the close or the address; its close is checked below)
+    const tagRe = /<script>window\.FLYDIY_BUILD='([0-9a-f]{12})';window\.FLYDIY_BUILD_DATE='([^']+)';(?:<\/script>|window\.FLYDIY_MEDIA_H=)/;
     const mi = tagRe.exec(idx), md = tagRe.exec(dev);
     check(!!mi && !!md, 'P9 both pages carry the build tag (FLYDIY_BUILD + FLYDIY_BUILD_DATE) as a plain script');
     check(!!mi && mi[1] === ver.build && md && md[1] === ver.build && mi[2] === ver.date && md[2] === ver.date,
@@ -322,6 +347,8 @@ function boot(opt) {
     check(!!coreLine && coreLine[1] === ver.build, 'P9 the CORE slot\'s line agrees (storage.js, the parked cook read that one)');
     const iTag = mi ? mi.index : -1, iUpd = idx.indexOf("W.UPDATE_NOW = {"), iWel = idx.indexOf('W.WELCOME = {'),
           iVendor = idx.indexOf('<!--ISLAND-LOADER-->') >= 0 ? idx.indexOf('<!--ISLAND-LOADER-->') : idx.indexOf('window.FLYDIY_BOOT = Promise.resolve()');
+    const iClose = iTag >= 0 ? idx.indexOf('</script>', iTag) : -1;
+    check(iClose > iTag && iClose < iUpd, 'P9 index.html: the tag\'s script closes ahead of update_now.js (its address, when it carries one, inside it)', iClose + ' < ' + iUpd);
     check(iTag >= 0 && iTag < iUpd && iUpd < iWel && iWel < iVendor, 'P9 index.html: the tag, then update_now.js, then welcome.js, all before the vendor / the island loader',
       [iTag, iUpd, iWel, iVendor].join(' < '));
     const upTag = idx.lastIndexOf('<script', iUpd);
@@ -339,8 +366,8 @@ function boot(opt) {
   }
   // ---- P10 -----------------------------------------------------------------------------------------------------------
   {
-    const SW = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
-    const ver = JSON.parse(fs.readFileSync(path.join(ROOT, 'version.json'), 'utf8'));
+    const SW = fs.readFileSync(path.join(PAGES, 'sw.js'), 'utf8');
+    const ver = JSON.parse(fs.readFileSync(path.join(PAGES, 'version.json'), 'utf8'));
     check(SW.includes('Build ' + ver.build + '.'), 'P10 sw.js names this build (its bytes change with every build: the browser installs it)');
     const keepW = JSON.parse(/const WORLD_KEEP = (.*);/.exec(SW)[1]), keepG = JSON.parse(/const GEO_KEEP = (.*);/.exec(SW)[1]);
     const ORIGIN = 'https://degaror.github.io', BASE = ORIGIN + '/flyDiy/';

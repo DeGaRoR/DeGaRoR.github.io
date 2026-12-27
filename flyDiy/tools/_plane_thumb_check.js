@@ -155,7 +155,8 @@ async function run(src, files) {
     ['no load hook', s => s, f => Object.assign({}, f, { garage: f.garage.replace('window.PLANE_THUMB.saved(n)', 'window.PLANE_THUMB.x(n)') })],
     ['card asks PARKED first', s => s, f => Object.assign({}, f, { app: f.app.replace("try { if (window.PLANE_THUMB) thumb = window.PLANE_THUMB.get('mine:' + name) || null; } catch (e) {}\n", '') })],
     ['no hash check', s => s.replace('if (old && old.h === h && old.url)', 'if (false)'), f => f],
-    ['stand not re-checked', s => s.split('if (standHash() !== q.h) return;').join(''), f => f],
+    // (PICHEAL 27 Dec: the re-check carries its log line now - the break takes the condition, whichever body follows it)
+    ['stand not re-checked', s => s.split('if (standHash() !== q.h)').join('if (false)'), f => f],
     ['draw not warmed', s => s.replace('warm().then(() => whenStill(() => {', 'Promise.resolve().then(() => whenStill(() => {'), f => f],
     ['probe keyed for the AA target', s => s, f => Object.assign({}, f, { app: f.app.replace('compileSliced(sc, null, lit)', 'compileSliced(sc, aa.target(), lit)') })],
     ['forget keeps it', s => s.replace('L && L.removeItem(PREF + \'mine:\' + name)', '0'), f => f],
