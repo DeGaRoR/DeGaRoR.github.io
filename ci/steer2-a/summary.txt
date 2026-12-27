@@ -29,6 +29,7 @@ TAXICLEAR shard 0/4  identical  (exit 1, FAIL (5))
 TAXICLEAR shard 1/4  identical  (exit 0, PASS)
 TAXICLEAR shard 2/4  identical  (exit 0, PASS)
 TAXICLEAR shard 3/4  identical  (exit 0, PASS)
+UNIFY shard 0/4  identical  (exit 1, FAIL)
 
 == L4 _steernew_check --shard=2/4: its GATE line and rows
 
