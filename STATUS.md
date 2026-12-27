@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-plk-3 (SKIPPED-BROWSER: SPLAT, DMGGLASS, GARAGETAPS)
-- updated: 2026-12-27T00:03:15Z (UTC)
+- state: busy: reds-plk-3
+- updated: 2026-12-27T00:18:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-plk-3 (from * A0 REDS, Brutus-4)
-- last progress: 00:03Z reds-rrf-3 DONE (PASS 51 / FAIL 4 / NV 0 / SKIP 1); plk-3 line 3
-- queue: 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z
+- last progress: 00:18Z plk-3 line 3 (DERIVED); skisdiag-1 goes in between lines 3 and 4
+- queue: 0a. skisdiag-1 (from * Planes · fleet fixes, URGENT for Brutus-4: GATE SKIS red on the floatcg merge; ~20 min): ci_input/skisdiag/job.sh on claude/ci-input-skisdiag-1 77d3c3967; out claude/ci-results-skisdiag-1 - a short job between plk-3's lines 3 and 4 (armed)
+0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z
 0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
 0d. reds-gc-3 = GROUND-CEIL-2 (from * A0 REDS, A0's Brutus-4 #1): gc/reds-gc-3.txt @ reds-full-jobs 958eb27732 on claude/perf-groundceil-2 d589807ee (re-stamped by A0 REDS; was b29225027, fd176d679), 28 lines, 125 gates + 11 DERIVED (SPLAT, DMGGLASS, SOFTGPU, IMPSHARE SKIPPED-BROWSER) - armed right after seedfix-2-cloud; the held jobs below start after its DONE
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
