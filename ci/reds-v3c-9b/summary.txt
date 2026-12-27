@@ -42,7 +42,7 @@ SMALLFAR                 GATE SMALLFAR: PASS   [line12.log]
 BLUEPRINT                GATE BLUEPRINT: PASS   [line12.log]
 
 DERIVED (not in this list) (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
-   (not run yet)
+   (none: DERIVED is not in this list)
 
 FAIL rows, word for word:
    (none)
