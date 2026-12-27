@@ -1,0 +1,1 @@
+SIG 41 9726abe3c92ba445 | Super Petrel LS | vertices 19700, pitch -0.0033, gy -0.6584, nose skin z 2.8800 axle [0.0000, -0.5477, 2.8320], noseCowl undefined, anchor undefined (fix, 336 s)
