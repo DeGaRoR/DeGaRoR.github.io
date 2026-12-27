@@ -1,7 +1,7 @@
-RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T17:15Z
+RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T17:19Z
 Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js (never committed). Card: builds/player/pa28_cherokee_2026-12-04.json (list:109).
 
-== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 21 of 33 read on both trees
+== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 23 of 33 read on both trees
    gate             after        before       note / first failing line (after; before if only before)
    PLANELISTS       PASS         PASS         
    PLANEFICHE       PASS         PASS         
@@ -24,9 +24,9 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    CONTRACTS        PASS         PASS         
    ENGHEADS         PASS         PASS         
    JOIN             PASS         PASS         
-   CANDIDATES       running      FAIL         FAIL garage: the index is fetched from the repo folder
-   COOL             not run yet  running      
-   PARKED           not run yet  not run yet  
+   CANDIDATES       FAIL         FAIL         red on BEFORE too: the same 1 FAIL rows on both (not the change). FAIL garage: the index is fetched from the repo folder
+   COOL             PASS         PASS         
+   PARKED           running      running      
    MOUNTMATCH       not run yet  not run yet  
    COCKPITCTL       not run yet  not run yet  
    BRAKEDRAW        not run yet  not run yet  
@@ -37,7 +37,7 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    NOSELEG          not run yet  not run yet  
    DERIVED          not run yet  not run yet   (the full gate, 18 shards, run_gates --jobs=2; red if any shard is red)
    DERIVED list:109 not run yet  not run yet   (the card alone, an early read: _derived_check.js --planes list:109; not counted in the totals)
-   totals: after PASS 20 / FAIL 1 / running 1 / not run yet 11 | before PASS 20 / FAIL 2 / running 1 / not run yet 10
+   totals: after PASS 21 / FAIL 2 / running 1 / not run yet 9 | before PASS 21 / FAIL 2 / running 1 / not run yet 9
    DERIVED: the full gate runs last, --jobs=2 (Planes' cap), one tree at a time, through tools/run_gates_long.js (a copy of run_gates.js with only its per-gate timeout raised to 3 h; no gate touched). Its shards' own GATE lines are read; the card-alone row comes first as an early read.
 
 == 2) FLIGHTS: tools/circuit_harness.js runCircuit, HOME, settleS 10, the game's own pilot (43); 5 circuits per tree. runCircuit takes perturb {z, v}, no seed: seed k = the harness's own asymmetric start scaled by k, perturb { z: 0.25*k m, v: 0.001*k } (k 1-5).
