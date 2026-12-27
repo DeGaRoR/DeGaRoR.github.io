@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T19:08:28Z (UTC)
+- updated: 2026-12-27T19:10:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546w-1 EDITFASTEQ (last shard), then t28-touched-A
-- last progress: 19:08Z t28-touched-A queued first (REDS 'now'); ws546w-1 pauses after its running gate
+- running job: t28-touched-A HERE
+- last progress: 19:10Z ws546w-1 PAUSED (11/2, 9 of 13 of the rest); t28-touched-A part a running
 - queue: t28-touched-A (* A0 REDS 'now': labswap c5ec33c7f0 5 gates + ws633 4686b9ee99 11 gates, FAILs rerun on master d33acdc92a): STARTS when ws546w-1's EDITFASTEQ (last shard) has pushed
 ws635-3 (* A0 REDS, World: claude/ready/ws635-3 02741aa41a, 80 node gates; t28/ws635-3.txt @ c9566c6a22): after t28-touched-A
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
