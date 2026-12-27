@@ -1,0 +1,9 @@
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":null,"way":null,"uphill":null,"why":null,"lift":null,"back":false,"endAgl":null,"top":0,"broke":false,"prop":false,"phase":"STOPPED","verdicts":["0 rejected-takeoff: out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed"],"t":0}
+  verdict: roll none | lift-off none | back on the wheels before 15 m: false | over the far end: null m at - | top 0 m | broke false, prop false | last phase STOPPED at 0 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+
+W15UP FLY: done
+[WORKER-5] exit 0 at 21:07:58Z

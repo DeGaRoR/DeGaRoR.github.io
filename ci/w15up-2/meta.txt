@@ -1,5 +1,5 @@
 JOB w15up-2 (* Pilot via * A0 REDS); out claude/ci-results-w15up-2
-start 2026-12-27T20:22:23Z; RUNNING
+start 2026-12-27T20:22:23Z; end 2026-12-27T21:08:07Z
 tree A: fresh detached worktree at ca34c1c0cda22e4166265b0f924e3eeaba763bfa (claude/pilot-w15to-5); tree B: fresh detached worktree at master d33acdc92add8539aa7f694afcf668b2d31b4bf0; both HEADs checked
 from tree A's flyDiy/: 1 node tools/build.js (tree A; l1_build_A.log); 2 (cd treeB/flyDiy && node tools/build.js) (a fresh master core; l2_build_B.log); 3 node tools/_w15up_fly.js (l3_fly.log); 4 PILOT_CORE=treeB/flyDiy/tools/flight_core.js node tools/_w15up_fly.js --only=cure (l4_fly_mastercore.log); nothing committed
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
