@@ -1,0 +1,222 @@
+[run_gates] 0/6 jobs done · running TREEWALK 30 s
+[run_gates] 0/6 jobs done · running TREEWALK 60 s
+[run_gates] 0/6 jobs done · running TREEWALK 90 s
+[run_gates] 0/6 jobs done · running TREEWALK 120 s
+[run_gates] 0/6 jobs done · running TREEWALK 150 s
+[run_gates] 0/6 jobs done · running TREEWALK 180 s
+[run_gates] 0/6 jobs done · running TREEWALK 210 s
+[run_gates] 0/6 jobs done · running TREEWALK 240 s
+[run_gates] 0/6 jobs done · running TREEWALK 270 s
+[run_gates] 0/6 jobs done · running TREEWALK 300 s
+[run_gates] 0/6 jobs done · running TREEWALK 330 s
+[run_gates] 0/6 jobs done · running TREEWALK 360 s
+[run_gates] 0/6 jobs done · running TREEWALK 390 s
+[run_gates] 1/6 jobs done · running ENGN 2 s, ACCEPT 2 s
+[run_gates] 1/6 jobs done · running ENGN 32 s, ACCEPT 32 s
+[run_gates] 1/6 jobs done · running ENGN 62 s, ACCEPT 62 s
+[run_gates] 1/6 jobs done · running ENGN 92 s, ACCEPT 92 s
+[run_gates] 1/6 jobs done · running ENGN 122 s, ACCEPT 122 s
+[run_gates] 1/6 jobs done · running ENGN 152 s, ACCEPT 152 s
+[run_gates] 1/6 jobs done · running ENGN 182 s, ACCEPT 182 s
+[run_gates] 1/6 jobs done · running ENGN 212 s, ACCEPT 212 s
+[run_gates] 1/6 jobs done · running ENGN 242 s, ACCEPT 242 s
+[run_gates] 1/6 jobs done · running ENGN 272 s, ACCEPT 272 s
+[run_gates] 1/6 jobs done · running ENGN 302 s, ACCEPT 302 s
+[run_gates] 2/6 jobs done · running ACCEPT 332 s, ENGCONFIG 28 s
+[run_gates] 2/6 jobs done · running ACCEPT 362 s, ENGCONFIG 58 s
+[run_gates] 2/6 jobs done · running ACCEPT 393 s, ENGCONFIG 88 s
+[run_gates] 2/6 jobs done · running ACCEPT 423 s, ENGCONFIG 119 s
+[run_gates] 2/6 jobs done · running ACCEPT 453 s, ENGCONFIG 149 s
+[run_gates] 2/6 jobs done · running ACCEPT 483 s, ENGCONFIG 179 s
+[run_gates] 3/6 jobs done · running ENGCONFIG 209 s, BEAMSIMD 23 s
+[run_gates] 3/6 jobs done · running ENGCONFIG 239 s, BEAMSIMD 53 s
+[run_gates] 4/6 jobs done · running BEAMSIMD 83 s, ENGINELESS 9 s
+[run_gates] 4/6 jobs done · running BEAMSIMD 113 s, ENGINELESS 39 s
+[run_gates] 4/6 jobs done · running BEAMSIMD 143 s, ENGINELESS 69 s
+[run_gates] 4/6 jobs done · running BEAMSIMD 173 s, ENGINELESS 99 s
+[run_gates] 4/6 jobs done · running BEAMSIMD 203 s, ENGINELESS 129 s
+[run_gates] 4/6 jobs done · running BEAMSIMD 233 s, ENGINELESS 159 s
+=== BEAMSIMD ===
+ok   the WebAssembly module builds here (a null would compare the flat loop with itself)
+  ok   Cub, take-off (404 members): two at a time 0c8a15a8e8d99015, flat 0c8a15a8e8d99015, plain 0c8a15a8e8d99015
+  ok   Cub, crash (404 members): two at a time 72b3b18e3cd4a70c, flat 72b3b18e3cd4a70c, plain 72b3b18e3cd4a70c
+  ok   Cub: the crash broke parts (30)
+  ok   Cessna 172, take-off (495 members): two at a time 41b1293dedda0a83, flat 41b1293dedda0a83, plain 41b1293dedda0a83
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+[run_gates] 5/6 jobs done · running ENGINELESS 189 s
+[run_gates] 5/6 jobs done · running ENGINELESS 219 s
+[run_gates] 5/6 jobs done · running ENGINELESS 249 s
+[run_gates] 5/6 jobs done · running ENGINELESS 279 s
+[run_gates] 5/6 jobs done · running ENGINELESS 309 s
+[run_gates] 5/6 jobs done · running ENGINELESS 339 s
+[run_gates] 5/6 jobs done · running ENGINELESS 369 s
+[run_gates] 5/6 jobs done · running ENGINELESS 399 s
+=== ENGINELESS ===
+A. THE ROW
+  ok   A engOn 0 writes one entry flagged none ({"type":"e811_velis","none":true}) and no vessel (0)
+  ok   A with the engine on: no flag, its vessel kept (1)
+  ok   A latent: of the 34 cards only the LS4-alike flies it (none other)
+B. THE BILL
+  ok   B the engine's row 2.6 kg (with the Pipistrel E-811 (certified): 64.6)
+  ok   B no vessel (0.0 kg), no fuel (0.0), a propeller of nothing (0 kg, 0 cr)
+  ok   B the empty mass 127.0 kg against 204.2 with the engine (the motor alone 53)
+  ok   B the bill 22082 cr against 60063 (the motor 31500)
+C. THE AIR
+  ok   C the propeller's thrust at 0 / 15 / 30 / 50 m/s: 0.00 / 0.00 / 0.00 / 0.00 N
+  ok   C the body's drag rows: cooling 0, heads 0, stacks 0 (with the engine: stacks 0.00)
+  ok   C2 standing on the ground for 2 s: no propeller strike (false), no engine seized (false), not damaged (false)
+  ok   C2 an engine that is not there is off and cannot be started (false); with the engine it runs (true)
+D. IT FLIES
+  ok   D dropped at 300 m at 1.5 Vs (19.7 m/s), hands off, 10 s: finite true, the CG at 286.0 m
+E. THE PAGE TAKES IT FOR A GLIDER (WS-057)
+  ok   E the core's genUnpowered read from 60_gen_spec.js: the sailplane true, the motorglider false
+  ok   E the trap: the sailplane's build (engOn 0, the LS4's row) counts 1 engine (the entry kept, flagged none)
+  ok   E app.js genEngineless(): the sailplane true (with no spec at hand, by its build: true), the motorglider false
+  ok   E the roll-out's tow and the chooser's launches read it: {"towWanted":true,"startPowered":true}
+GATE ENGINELESS: PASS
+=== ENGN ===
+PASS 1 the linkage: 1 to 4 engines, 400 random steps each = the base to the bit, no drive more or less
+PASS 1 five engines: thrL / thrR are the throttle times their side's mean lever, a cut engine 0
+PASS 1 eight engines, no lever touched: both sides on the main throttle
+PASS 1 side levers: none up to four engines, none when a side has no engine, twenty engines have them
+PASS 1 engines are counted from the left: a pair's left one first, the others as they stand
+PASS 1 a nose engine added after others keeps the number the garage calls it by, and the order is the numbers turned round
+PASS 2 a twin, the engines menu never opened: the key of engine 2 moves the RIGHT engine's lever alone (the frame's first)
+PASS 2 ...and the base's did nothing there (the fault this row holds)
+PASS 2 no lever touched: no record made (the main throttle's, as before)
+PASS 2 a single engine: no record made
+PASS 2 seven engines: engine 1's key moves the left side, the right and the centre engine stay
+PASS 2 ...engine 2's key the right side
+PASS 2 one engine of a side moved by itself: it stays where it was put, the side's lever lets go
+PASS 2 the controls panel names the sides on an eight, and engine 1 again on a twin
+PASS 3 the sound: 1 to 4 engines, the parameter block = the base's to the bit, the eye moving
+PASS 3 eight engines, heard from the right: the four slots are the right wing's four, each with its own engine's numbers
+PASS 3 ...the eye crossing to 3 m off the left tip, they move over within two seconds
+PASS 3 ...then 40 m off the right: an engine only a tenth nearer takes no slot (engine 0 at 42 m keeps its own against engine 1 at 38 m)
+PASS 3 ...the eye on the centreline, trembling: two equal engines never trade places
+PASS 3 a new aeroplane: every slot its own engine again
+PASS 4 the cockpit is drawn in every case (crew and panel parts found)
+PASS 4 one to four engines: the levers, the panel and their every vertex = the base's (12 layouts)
+PASS 4 the tandem: two engines, two levers (one on the base)
+PASS 4 the levers stand as the engines do, from the left
+PASS 4 five engines: one lever a side, on the wall, the dash and the console
+PASS 4 five: the engine selector has 5 positions
+PASS 4 eight engines: one lever a side, on the wall, the dash and the console
+PASS 4 eight: the engine selector has 8 positions
+PASS 4 twenty engines: one lever a side, on the wall, the dash and the console
+PASS 4 twenty: the engine selector has 20 positions
+PASS 4 centre (six, none off the centreline): one lever, the main throttle's, on the wall, the dash and the console
+PASS 4 centre: the engine selector has 6 positions
+PASS 4 no selector up to four engines
+PASS 5 the dials read the selector's engine on an eight, held to the engines there are
+PASS 5 up to four engines: engine 1, as before
+GATE ENGN: PASS
+=== TREEWALK ===
+ok   1 the same trees round HOME, as shipped and the old way  [24 parts, 184868 trees, 0 differ ]
+ok   2 the same trees after edits (code 6 conifer_steep -> conifer_scrub, a no-trees square, a polygon of conifer_scrub)  [18 parts, 135396 trees, 0 differ ]
+ok   3a a stale point answer (planted) changes the trees  [18 of 18 parts differ]
+ok   3b the edge field reading the wrong tile (planted) changes the trees  [18 of 18 parts differ]
+GATE TREEWALK: PASS
+=== ACCEPT ===
+THE LEGS (5 min, 75 % throttle, HOME + 300 m; TAS calm-air)        TAS km/h  VCruise (clamp)    flow           endurance flown / shakedown   range
+    cub                                                                   124.1   112.7 (129.4)      10.887 kg/h 15.12 L/h 178.6 min / 199 min   338.4 km (shakedown 375)
+    jodel                                                                 133.5   126.4 (150.8)      10.887 kg/h 15.12 L/h 198.4 min / 222 min   408.1 km (shakedown 467)
+    c172                                                                  199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+    metal                                                                 199.1   192.2 (209.2)      26.569 kg/h 36.9 L/h  344.7 min / 385 min   1094.2 km (shakedown 1233)
+  (the flights: 363 s wall on 4 processes; reports/evidence/ACCEPT/flights.json)
+  238 checks, 0 failed
+GATE ACCEPT: PASS
+=== ENGCONFIG ===
+1 IDENTITY - the saved builds and the single mounts, digested against master (1bcd01d3e + the landing notch)
+  1 IDENTITY: retired 8 Dec (the build digests; tools/retired/README.md; --pin still prints the table)
+2 CLAMP - the exact lists keep their engines; every other list clamps as before
+  ok    [nose, pusher] keeps both, one engine type, the rear hand mirrored (o200_eprops/1 o200_eprops/-1)
+  ok    [nose, wing, wing] keeps three, the pair mirrored off its port entry
+  ok    [wing x4] keeps four, the outer pair outboard (z 1.5 1.5 3 3)
+  ok    every other list: one engine, or the classic pair (a lone wing entry doubled)
+  ok    genEngLayoutOf: a layout only for the exact lists (the classic pair is not one)
+3 LATTICE / 4 SHAKEDOWN - each layout built, balanced, on paper
+  ok    skymaster: 124 nodes, 531 beams - finite true, no zero member true, mirrored true
+  ok    skymaster: nEngines 2, engineOf [0,0,1,1] - every engine on its own mount nodes
+  ok    skymaster: the extra engines weigh what they weigh (+185 kg for 1 x 121.6 kg dry)
+  ok    skymaster: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    skymaster: static margin 0.214, flyable circuit true (mass 747 kg, Vs 22.3 m/s)
+  ok    skymaster: the rear disc clears the booms by 0.210 m and turns 3.93 m ahead of the stab
+  ok    skymaster: the props counter-rotate (the rear engine turned round) - torque and P-factor cancel in pairs
+  ok    tri: 101 nodes, 423 beams - finite true, no zero member true, mirrored true
+  ok    tri: nEngines 3, engineOf [0,0,1,2] - every engine on its own mount nodes
+  ok    tri: the extra engines weigh what they weigh (+241 kg for 2 x 80 kg dry)
+  ok    tri: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    tri: static margin 0.206, flyable circuit true (mass 701 kg, Vs 21.6 m/s)
+  ok    quad: 100 nodes, 432 beams - finite true, no zero member true, mirrored true
+  ok    quad: nEngines 4, engineOf [0,1,2,3] - every engine on its own mount nodes
+  ok    quad: the extra engines weigh what they weigh (+368 kg for 3 x 80 kg dry)
+  ok    quad: each engine's thrust nodes where its mount is (centreline / a nacelle a side)
+  ok    quad: static margin 0.153, flyable circuit true (mass 828 kg, Vs 23.5 m/s)
+5 FLIGHT - a straight downwind, wings level; every engine, then one cut (10 s)
+  ok    skymaster level, every engine: beta 0.06 deg, roll 0.51 deg, r 0.15 deg/s, -0.7 m in 10 s at 38.4 m/s
+  ok    tri       level, every engine: beta 0.13 deg, roll 0.32 deg, r 0.08 deg/s, -0.7 m in 10 s at 37.2 m/s
+  ok    quad      level, every engine: beta 0.14 deg, roll 1.06 deg, r 0.32 deg/s, -0.6 m in 10 s at 40.3 m/s
+  ok    CONTROL twin      cut  0: beta 8.26 deg, r 9.76 deg/s, roll 9.5, hdg 5.58 deg, alt -4.9 m, rudder 0.248, thrust [-132 845] N - an asymmetric cut is seen
+  ok    skymaster cut  0: beta 0.08 deg, r 0.17 deg/s, roll 0.6, hdg 0.09 deg, alt -6.9 m, rudder 0.004, thrust [-238 1261] N - centreline: small yaw
+  ok    skymaster cut  1: beta 0.06 deg, r 0.16 deg/s, roll 0.5, hdg 0.05 deg, alt -6.2 m, rudder 0.004, thrust [1270 -236] N - centreline: small yaw
+  ok    REFERENCE single    cut  0: beta 9.03 deg, r 15.28 deg/s, roll 23.4, hdg -48.16 deg, alt -26.0 m, rudder 0.119, thrust [-92] N - a single's own power cut (its torque, P-factor and swirl go)
+  ok    tri       cut  0: beta 1.00 deg, r 1.07 deg/s, roll 0.4, hdg -0.31 deg, alt -4.3 m, rudder 0.048, thrust [-221 600 600] N - the nose engine: no thrust couple, a yaw under the single's power cut (9.03 deg)
+  ok    tri       cut  1: beta 4.39 deg, r 5.65 deg/s, roll 5.6, hdg -0.93 deg, alt -2.8 m, rudder 0.145, thrust [595 -219 595] N - a wing engine: a yaw, under the twin's
+  ok    quad      cut  0: beta 4.37 deg, r 4.66 deg/s, roll 5.6, hdg -0.97 deg, alt -2.1 m, rudder 0.185, thrust [-263 469 469 469] N - an inner engine out flies
+  ok    quad      cut  2: beta 8.25 deg, r 8.84 deg/s, roll 10.1, hdg 3.12 deg, alt -2.6 m, rudder 0.220, thrust [484 484 -263 484] N - an outer engine out flies, and yaws more than an inner
+6 CERTIFY - the certificate and the bench to the ultimate (damage on)
+  ok    skymaster certificate: 531 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (30003 ms)
+  ok    tri       certificate: 423 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (22214 ms)
+  ok    quad      certificate: 432 members, 0 without an envelope, flown pull reached true; bench to 5.7 g: HELD, 0 broken (23523 ms)
+7 EDITOR - the join and the design tiles
+  ok    join: engMount 0-3 -> the lists they always were (nose | pusher | wingTop | wing,wing)
+  ok    join: engMount 4 / 5 / 6 -> push-pull / three / four (nose,pusher | nose,wing,wing | wing,wing,wing,wing)
+  ok    join: each push-pull entry carries its own drawn station (nose flange -1.1, pusher 2.9 / 0.50)
+  ok    join -> resolved: pushPull, the pusher at its drawn station, the rear hand the nose's mirror
+  ok    join: the four's pairs each tops-inward (1,-1,1,-1)
+  ok    tile Push-pull: engMount 4, twin booms at 1.24 (the disc's radius + 0.30), the nose cowl on
+  ok    tile Three: engMount 5, the nose keeps its cowl, the nacelles a tail
+  ok    tile Four: engMount 6, the outer pair outboard of the inner
+  ok    tile Single: a layout goes back to the nose
+  ok    the Engines row's Three / Four / Push-pull tiles are live
+  ok    the Engines row reads the layout back
+  ok    designBake (the birth intent) carries the push-pull (nose,pusher)
+8 PHYSICS - the propeller's moments, the wakes, the break groups
+  ok    TORQUE skymaster: reaction 473.9 / -473.9 N.m, net 0.0e+0; angular momentum 186.3 / 186.3 (hands 1,-1), net 0.0e+0 - they cancel in pairs
+  ok    TORQUE tri: every engine's reaction 201.3 N.m the same hand - the sum 604.0 N.m, 3 x a single's
+  ok    TORQUE quad: every engine's reaction 201.3 N.m the same hand - the sum 805.4 N.m, 4 x a single's
+  ok    WAKES tri: the tail in the nose's wake (15 strips), the wing in the nose's or its nacelle's
+  ok    WAKES skymaster: the stab in the centreline's series wake (12 strips), the boom fins out of it (4), no wing strip blown by the pusher
+  ok    WAKES quad: no tail wash (between the nacelles), each of the four discs blows its own wing strips
+  ok    WAKES tri in the solver: every disc 24.2 / 24.2 / 24.2 m/s; the nose off -0.1 / 24.7 / 24.7 (the mean disc would say 19.8 on the tail); a wing off 25.6 / -0.1 / 25.6
+  ok    WAKES skymaster in the solver: the series wake 48.6 m/s over one disc's 33.5; the nose off: the pusher's own 36.3
+  ok    DAMAGE skymaster: a mount break group per engine (eng, engAft), 0 engine issues, 8 other (the twin boom's own: 8)
+  ok    DAMAGE tri: a mount break group per engine (eng, engL, engR), 0 engine issues, 0 other (the twin boom's own: 0)
+  ok    DAMAGE quad: a mount break group per engine (engL, engL2, engR, engR2), 0 engine issues, 0 other (the twin boom's own: 0)
+9 FIXTURES - the example builds (tools/fixtures/build_v10_engcfg_*): loaded as the game loads them, design-checked, flown, certified
+  ok    pushpull  pushPull, 2 x io360_mccauley, 995 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.129 as drawn, 0.098 at the worst corner)
+  ok    trimotor  tri, 3 x rotax912_warp, 814 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.236 as drawn, 0.149 at the worst corner)
+  ok    four      quad, 4 x rotax912_warp, 925 kg: the game's load is the saved aeroplane true, join errors 0, design PASS (static margin 0.222 as drawn, 0.149 at the worst corner)
+  ok    the cards: pushpull: the saved file is the bake; trimotor: the saved file is the bake; four: the saved file is the bake
+  ok    pushpull  cut  1: beta 0.07 deg, r 0.12 deg/s, roll 0.4, hdg -0.09 deg, alt -6.3 m, rudder 0.004, thrust [1322 -242] N - flies the circuit, one engine cut
+  ok    pushpull  certificate: 552 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    trimotor  cut  0: beta 0.67 deg, r 0.79 deg/s, roll 0.4, hdg -0.11 deg, alt -5.7 m, rudder 0.034, thrust [-265 566 566] N - flies the circuit, one engine cut
+  ok    trimotor  certificate: 408 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+  ok    four      cut  2: beta 6.08 deg, r 7.14 deg/s, roll 9.3, hdg 1.53 deg, alt -3.0 m, rudder 0.225, thrust [463 463 -302 463] N - flies the circuit, one engine cut
+  ok    four      certificate: 413 members, flown pull reached true; bench to 5.7 g: HELD, 0 broken
+GATE ENGCONFIG: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   243.5 s
+ENGINELESS PASS   407.8 s
+ENGN      PASS   304.0 s
+TREEWALK  PASS   418.2 s
+ACCEPT    PASS   489.9 s
+ENGCONFIG PASS   259.8 s
+total           2123.2 s
+wall            1389.9 s  (jobs 2)
+
+BATTERY: PASS
