@@ -1,0 +1,192 @@
+[run_gates] 0/5 jobs done · running TUTORFLY 30 s, STORESPOT 30 s
+[run_gates] 0/5 jobs done · running TUTORFLY 60 s, STORESPOT 60 s
+[run_gates] 0/5 jobs done · running TUTORFLY 90 s, STORESPOT 90 s
+[run_gates] 0/5 jobs done · running TUTORFLY 120 s, STORESPOT 120 s
+[run_gates] 0/5 jobs done · running TUTORFLY 150 s, STORESPOT 150 s
+[run_gates] 0/5 jobs done · running TUTORFLY 180 s, STORESPOT 180 s
+[run_gates] 0/5 jobs done · running TUTORFLY 210 s, STORESPOT 210 s
+[run_gates] 0/5 jobs done · running TUTORFLY 240 s, STORESPOT 240 s
+[run_gates] 0/5 jobs done · running TUTORFLY 270 s, STORESPOT 270 s
+[run_gates] 0/5 jobs done · running TUTORFLY 300 s, STORESPOT 300 s
+[run_gates] 1/5 jobs done · running TUTORFLY 330 s, COVERGROW 6 s
+[run_gates] 1/5 jobs done · running TUTORFLY 360 s, COVERGROW 36 s
+[run_gates] 1/5 jobs done · running TUTORFLY 390 s, COVERGROW 66 s
+[run_gates] 1/5 jobs done · running TUTORFLY 420 s, COVERGROW 96 s
+[run_gates] 1/5 jobs done · running TUTORFLY 450 s, COVERGROW 126 s
+[run_gates] 1/5 jobs done · running TUTORFLY 480 s, COVERGROW 156 s
+[run_gates] 1/5 jobs done · running TUTORFLY 510 s, COVERGROW 186 s
+[run_gates] 1/5 jobs done · running TUTORFLY 540 s, COVERGROW 216 s
+[run_gates] 1/5 jobs done · running TUTORFLY 571 s, COVERGROW 246 s
+[run_gates] 1/5 jobs done · running TUTORFLY 601 s, COVERGROW 276 s
+[run_gates] 1/5 jobs done · running TUTORFLY 631 s, COVERGROW 306 s
+[run_gates] 1/5 jobs done · running TUTORFLY 661 s, COVERGROW 336 s
+[run_gates] 1/5 jobs done · running TUTORFLY 691 s, COVERGROW 366 s
+[run_gates] 1/5 jobs done · running TUTORFLY 721 s, COVERGROW 396 s
+[run_gates] 1/5 jobs done · running TUTORFLY 751 s, COVERGROW 426 s
+[run_gates] 1/5 jobs done · running TUTORFLY 781 s, COVERGROW 456 s
+[run_gates] 2/5 jobs done · running TUTORFLY 811 s
+[run_gates] 2/5 jobs done · running TUTORFLY 841 s
+[run_gates] 2/5 jobs done · running TUTORFLY 871 s
+[run_gates] 2/5 jobs done · running TUTORFLY 901 s
+[run_gates] 2/5 jobs done · running TUTORFLY 931 s
+[run_gates] 2/5 jobs done · running TUTORFLY 961 s
+[run_gates] 2/5 jobs done · running TUTORFLY 991 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1021 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1051 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1081 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1111 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1141 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1171 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1201 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1231 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1261 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1291 s
+[run_gates] 2/5 jobs done · running TUTORFLY 1321 s
+[run_gates] 3/5 jobs done · running DMGWIND 1 s
+[run_gates] 3/5 jobs done · running DMGWIND 31 s
+[run_gates] 3/5 jobs done · running DMGWIND 61 s
+[run_gates] 3/5 jobs done · running DMGWIND 91 s
+[run_gates] 3/5 jobs done · running DMGWIND 121 s
+[run_gates] 3/5 jobs done · running DMGWIND 151 s
+[run_gates] 3/5 jobs done · running DMGWIND 181 s
+[run_gates] 3/5 jobs done · running DMGWIND 211 s
+[run_gates] 3/5 jobs done · running DMGWIND 241 s
+[run_gates] 3/5 jobs done · running DMGWIND 271 s
+[run_gates] 3/5 jobs done · running DMGWIND 301 s
+[run_gates] 3/5 jobs done · running DMGWIND 331 s
+[run_gates] 3/5 jobs done · running DMGWIND 361 s
+[run_gates] 3/5 jobs done · running DMGWIND 391 s
+[run_gates] 3/5 jobs done · running DMGWIND 421 s
+[run_gates] 3/5 jobs done · running DMGWIND 451 s
+[run_gates] 3/5 jobs done · running DMGWIND 481 s
+[run_gates] 3/5 jobs done · running DMGWIND 511 s
+[run_gates] 3/5 jobs done · running DMGWIND 541 s
+[run_gates] 3/5 jobs done · running DMGWIND 571 s
+[run_gates] 3/5 jobs done · running DMGWIND 601 s
+=== DMGWIND ===
+(613 s; on the certificate, damage on)
+1. THE PAGE'S STAGING: settled 2 s in the wind, 3 m/s, the throttle shut, a trunk 6 m ahead (49 winds a build)
+  the user's Cub:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    the user's Cub: no mount member breaks in any wind to 5 m/s (25 of 49 runs gated, 49 met the trunk at 1.70-2.52 m/s; the mount's worst 0.19 of its limit)
+  --    REPORT the user's Cub at 7.5 and 10 m/s: 0 of 24 winds break the mount
+  --    REPORT the user's Cub: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  Jodel:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    Jodel: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 1.94-2.42 m/s; the mount's worst 0.18 of its limit)
+  --    REPORT Jodel: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+  metal Cessna:
+        U \ from       0     30     60     90    120    150    180    210    240    270    300    330   (deg off the nose; cell: mount members broken / plastic kJ)
+           0 m/s   0/0.0   (calm: one run)
+         2.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+           5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+         7.5 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+          10 m/s   0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0  0/0.0
+  ok    metal Cessna: no mount member breaks in any wind to 10 m/s (49 of 49 runs gated, 49 met the trunk at 2.26-2.36 m/s; the mount's worst 0.15 of its limit)
+  --    REPORT metal Cessna: mirror symmetry (a wind from th vs 360 - th, the plastic work within 5 %): every pair
+2. THE PAGE'S OWN WIND on the Cub (5.48 m/s from 112 deg off the nose; the gust field 1 m over the CG at t = 2 s: -1.91, -0.11, 5.06)
+  ok    steady, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 0.5, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    gust 1, started at 3 m/s (met the trunk at 2.29): mount 0, broken 0, 0 J, the mount's worst 0.19
+  ok    steady, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 0.5, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+  ok    gust 1, started at 3.6 m/s (met the trunk at 3.04): mount 0, broken 0, 0 J, the mount's worst 0.26
+3. THE FLOATPLANES on the water, 10 s at 3 m/s in the wind
+  ok    twin floatplane: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    Cessna floats: nothing breaks (9 winds to 10 m/s; yields 0 at most)
+  ok    the per-substep reader (sim.onSubstep, damagePush) changes nothing: 633b300bda96 / 633b300bda96 (13500 substeps read)
+REPORT: THE PAGE'S IMPACT SPEED (started at 3.6 m/s: the trunk met at ~3 m/s, as on the page)
+  --    REPORT the user's Cub: 0 of 49 winds break the mount (met at 2.58-3.18 m/s)
+  --    REPORT Jodel: 0 of 49 winds break the mount (met at 2.75-3.11 m/s)
+  --    REPORT metal Cessna: 0 of 49 winds break the mount (met at 3.01-3.09 m/s)
+  --    REPORT the Cub, no wind, started at 3 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  --    REPORT the Cub, no wind, started at 3.6 m/s, the trunk across the nose (-0.45..0.45 m): none of 19 break the mount
+  12/12 checks
+GATE DMGWIND: PASS
+=== COVERGROW ===
+GATE COVERGROW
+  ok   PLANT-CALM off: the cover's rings with no URL flag have CALM.on false  (false)
+  ok   PLANT-CALM off: the far trees' FILL.calm and the rings are false with no flag, true only on ?plantcalm=1  (fill false,true, ring false,true)
+  ok   25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+  ok   25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   the control: with the old fault put back the grass appears whole, and not in one frame only  (58901 popped, 14 frames with over 50)
+GATE COVERGROW: PASS
+[run_gates] 4/5 jobs done · running SIMDIVERGE 18 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 48 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 78 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 108 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 138 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 168 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 199 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 229 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 259 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 289 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 319 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 349 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 379 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 409 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 439 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 469 s
+[run_gates] 4/5 jobs done · running SIMDIVERGE 499 s
+=== SIMDIVERGE ===
+GATE SIMDIVERGE: PASS
+[stderr]
+[A] garage up
+  [A] rolled out
+  [A] forcing the divergence
+  [A] 12 s after
+  [B] garage up
+  [B] rolled out
+=== STORESPOT ===
+(313 s)
+GATE STORESPOT: PASS
+=== TUTORFLY ===
+ok   0 the run ended well  (8 beats)
+  ok   1 the eight beats, in order  (T0,T1,T2,T3,T4,T5,T6,T7)
+  ok   1 the effects: T1 the hangar and the client's Cub, T4 the gift, T7 the island open on the checkpoint  (hangar,clientPlane | giftPlane | open,checkpoint)
+  ok   1 the end is the checkpoint: 17 July, 12 000, the one seed  ({"day":{"date":"2026-07-17","utc":57600},"wallet":12000,"seed":"jolene"})
+  ok   1 ...the same state as "New career, no tutorial"
+  ok   1 ...one aeroplane (the starter), the one job done, the machine shop at segment 1  ([["Rufus"],["field.02"],1])
+  ok   2 the builds' rows: 5 and 4, all open on the start file, all met on the target
+  ok   2 neither target fails the airworthiness tier of its design check  ([{"safe":"warn","comm":"warn","commFail":[]},{"safe":"warn","comm":"warn","commFail":[]}])
+  ok   2 the upgraded Cub is signed before the job: both certificates  ({"safe":true,"comm":true,"why":""})
+  ok   3 four flights, every one ended well  (T1_move:ok | T4_delivery:ok | T6_job:ok | T7_floats:ok)
+  ok   3 from and to are the story's places: the cabin strip, the field, the owner's strip, the seaplane base  ({"cabin":"w1","home":"HOME","client":"w6","water":"SEA"})
+  ok   3 T1_move: boarded, started, TAXIED, took off, flew, landed and stopped (1154 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on HOME)
+  ok   3 T4_delivery: boarded, started, TAXIED, took off, flew, landed and stopped (1121 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on w6)
+  ok   3 T7_floats: boarded, started, TAXIED, took off, flew, landed and stopped (351 s flown)  (board > start-up > taxi to the hold > take-off > on the way to the final > land and stop on SEA)
+  ok   3 the one job flown with its load: feasible, 2 flights, 1078 s  (HOME > w3              500 s  stop w3 [picked:0@0] | aboard 40 kg + 0 pax || w3 > HOME              578 s  stop HOME [sub:0@0 stage@0 say done] | aboard 40 kg + 0 pax | 1.1 m from the stand)
+  ok   3 the tutorial's time in the air and on the taxiways  (3704 s)
+  ok   4 the tutorial is played with the story pack in use and adopted at the career's birth (the page since the switch-over)  ([{"id":"story","n":91,"held":0},["HOME: starts without metal, wood","w1: starts without metal, wood"]])
+  ok   4 after the tutorial: the board is the pack's, nothing drawn, projects open  ({"n":34,"drawn":0,"projectsOpen":7})
+  ok   4 ...and the hangar still as the pack's start left it (the checkpoint does not hand a kit back)  (without metal,wood | has park,bench,store,handling,office,comfort,curio,wip)
+19 checks, 0 failed
+GATE TUTORFLY: PASS
+
+──────── summary ────────
+DMGWIND   PASS   613.1 s
+COVERGROW PASS   483.4 s
+SIMDIVERGE PASS   520.3 s
+STORESPOT PASS   324.5 s
+TUTORFLY  PASS  1350.4 s
+total           3291.7 s
+wall            2483.7 s  (jobs 2)
+
+BATTERY: PASS

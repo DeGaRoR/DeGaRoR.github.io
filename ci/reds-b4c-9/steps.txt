@@ -8,3 +8,5 @@ line 03 start 08:52:36Z: for n in 2 54 18 97 123; do echo "## DERIVED list:$n"; 
 line 03 exit 0 09:18:37Z
 line 04 start 09:18:39Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 04 exit 0 09:53:04Z
+line 05 start 09:53:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY,STORESPOT,DMGWIND,COVERGROW,SIMDIVERGE
+line 05 exit 0 10:34:30Z

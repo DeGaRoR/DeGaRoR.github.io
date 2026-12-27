@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (5 of 14 lines done) - PASS 7 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 856f1b81872336c6a593effb90cf6253c927c7d4, claude/ci-input-brutus4-1, built here, never committed)
+RUNNING - IN PROGRESS (6 of 14 lines done) - PASS 12 / FAIL 1 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 856f1b81872336c6a593effb90cf6253c927c7d4, claude/ci-input-brutus4-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: it drives a browser: DMGDETERMINISM.
 
@@ -10,12 +10,12 @@ DERIVED list:18    PASS
 DERIVED list:97    PASS
 DERIVED list:123   PASS
 DMGUPLOAD          PASS
-TUTORFLY           not run yet
+TUTORFLY           PASS
 DMGDETERMINISM     SKIPPED-BROWSER (require('playwright'), chromium.launch)
-STORESPOT          not run yet
-DMGWIND            not run yet
-COVERGROW          not run yet
-SIMDIVERGE         not run yet
+STORESPOT          PASS
+DMGWIND            PASS
+COVERGROW          PASS
+SIMDIVERGE         PASS
 PROPCLEAR          not run yet
 PLAN               not run yet
 TANKMOUNT          not run yet
