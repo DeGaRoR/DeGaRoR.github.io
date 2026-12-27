@@ -1,4 +1,4 @@
-PARTIAL - noseleg-p1 at [CLOUD] WORKER-9, running since 2026-12-26T18:31:56Z; the trees done so far are below
+noseleg-p1 at [CLOUD] WORKER-9, 2026-12-26T18:31:56Z to the end (trees: gate a9410bcc04, fix 09b4b1471b, base master e1957d192a; each built, never committed)
 
 == gate ==
 -- NOSELEG (_noseleg_check.js), every line:
@@ -65,3 +65,5 @@ COMMITHYGIENE  PASS
 DERIVED list:50   GATE DERIVED: PASS (exit 0)
 DERIVED list:109  GATE DERIVED: PASS (exit 0)
 DERIVED list:113  GATE DERIVED: PASS (exit 0)
+
+DONE-SUM
