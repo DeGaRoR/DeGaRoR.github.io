@@ -1,3 +1,4 @@
+SPLIT (A0 REDS 13:50): file lines 2-7 only here; lines 8+ = reds-v3c-10b on another worker.
 reds-v3c-10 on a5d7d649bee8e0d25db41dbf9ed3c306165183da (WORKER-10). One row per gate from its own GATE line(s).
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
