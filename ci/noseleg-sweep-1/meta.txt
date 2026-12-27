@@ -1,2 +1,6 @@
 sha: 15819ddfcc077385a66567ff3f6a5f087eacca5d
 out: claude/ci-results-noseleg-sweep-1
+02:10:33 tree /workspace/wt-weld-g1 HEAD 15819ddfcc077385a66567ff3f6a5f087eacca5d
+02:10:43 build exit 0
+02:10:43 cards.json: 27 cards
+03:17:14 halfway: 14 of 27 cards
