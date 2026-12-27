@@ -15,3 +15,5 @@ container restart ~02:27Z: this list's driver was lost while line 4 waited in it
 line 4 start 2026-12-27T02:29:00Z
 resumed 2026-12-27T03:50:28Z after reds-rc-3 and floatcg2-1
 line 4 end 2026-12-27T03:57:27Z exit 0
+line 5 start 2026-12-27T03:57:29Z
+line 5 end 2026-12-27T04:12:15Z exit 1
