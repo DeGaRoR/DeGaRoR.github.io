@@ -1,1 +1,42 @@
-RUNNING deform-ws681a-b2: started 2026-12-27T22:34:00Z on WORKER-7 at d49b58929c5c4404eefed36038ea19bb897529e0 (HEAD checked); run_b.sh builds base, W, then A last; careful -> PARTIAL, referee -> PARTIAL, eqv -> DONE (~1.5 h)
+PARTIAL (careful seconds done; the referee, then eqv) deform-ws681a-b2
+HEAD d49b58929c parent a6f196991f
+build base rc 0 22:34:05 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build W rc 0 22:34:09 solver 2f45fc709598ec8243bed5a154e6cf50eac6d5ae
+build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
+  the committed core is A's fresh build (sources clean)
+  careful base rc 0 22:37:33
+  careful A rc 0 22:40:17
+  careful W rc 0 22:42:31
+== careful_base
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":29.82,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== careful_A
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":29.82,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== careful_W
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":5.42,"careful_ends_s":6.27,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":2.73,"careful_ends_s":4.12,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":3.7,"careful_ends_s":5.03,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.85,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}

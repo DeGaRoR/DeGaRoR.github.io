@@ -1,0 +1,8 @@
+HEAD d49b58929c parent a6f196991f
+build base rc 0 22:34:05 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build W rc 0 22:34:09 solver 2f45fc709598ec8243bed5a154e6cf50eac6d5ae
+build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
+  the committed core is A's fresh build (sources clean)
+  careful base rc 0 22:37:33
+  careful A rc 0 22:40:17
+  careful W rc 0 22:42:31
