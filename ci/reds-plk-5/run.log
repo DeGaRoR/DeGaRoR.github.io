@@ -574,3 +574,8 @@ BATTERY: FAIL — never deliver red.
 
 ##### G6 (2026-12-27T00:30:57Z): cd /workspace/wt-reds-plk-5 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
 ##### PAUSED 2026-12-27T00:31:08Z by WORKER-6 for reds-rc-1 (A0 REDS' landing re-check); line 6 resumes after it
+
+##### S2-head-resume (2026-12-27T02:37:59Z): cd /workspace/wt-reds-plk-5 && test "$(git rev-parse HEAD)" = "7d8ae4b9188664a39cbaecbaeda25fe208c19350" && echo "HEAD 7d8ae4b9188664a39cbaecbaeda25fe208c19350, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 7d8ae4b9188664a39cbaecbaeda25fe208c19350, checked
+
+##### S2-head-resume exit 0 (2026-12-27T02:37:59Z)
