@@ -5,8 +5,9 @@
 // stood on the CG the PREVIOUS build published, so the station was a fixpoint reached one build at a time - the PC-6 on
 // Wiplines (list:58, no saved station) moved its floats by x0.18 of the last move on EVERY plain build (-5.1e-4 m,
 // -9.1e-5 ... -9.9e-11 at the tenth: ci-results-d58-diag-1), and GATE DERIVED read the drift as its two modes
-// differing. The float layer now stands the step on the fixpoint of its last two (CG stood on, CG measured) pairs
-// (_cage_float.js floatCgStand). This holds, on the editor page as the player has it:
+// differing. The float layer now stands the step on the fixpoint of its last two (station stood on, station the CG
+// measured after it gives) pairs (_cage_float.js floatCgStand; FLOATCG-FIX-2: on the station itself, the one-step rule
+// to the bit before a configuration has two pairs - GATE SKIS's twin floatplane stands where it always stood). This holds, on the editor page as the player has it:
 //   STILL   the PC-6 on Wiplines, six plain builds: the station (the join's gear.floats x / y) is IDENTICAL, to the
 //           bit, from the third build on.
 //   RELOAD  that aeroplane saved (GARAGE_SPEC: the save's own settle + commit) and opened again stands where it stood,
