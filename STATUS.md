@@ -1,6 +1,6 @@
-2026-12-27T19:53:50Z
-RUNNING: none - IDLE since 19:56Z 27 Dec, ready for jobs (4 CPUs, 15 GB, no swap; ~25 GB disk free) | DONE today: t28-trial-6 975b37d65 (5a234fac4d: COMMITHYGIENE PASS before the build; build exit 0, build ec25ffd0be72; 61 of 62 PASS; IMPHOLD FAIL 9 - three's readRenderTargetPixelsAsync probe found in vendor/three.min.js - PASS alone on master d33acdc92a: a NEW red. The first DONE 136e7cc9c called CAGEFIT NO VERDICT by a summarizer slip; corrected, CAGEFIT PASS), labswap-2 9bb25ea29 (6 of 6 PASS), livery-ws665-3 a01ef4a00 (exit 0), skinflip2-cure-1 9401b6519 (31 of 31 PASS), deform-mount4 1969e3ba0, rollanim-master-1 890a338c2, retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d, dp-pair-1 43d64b857, reds-v3c-5 377bb8eeb, reds-b12r-2 2e97bf4c6 (STOPPED), reds-dp-1 c23ff9e26 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-27T19:55:35Z
+RUNNING: w15up-1 since 19:57Z 27 Dec (* Pilot via A0 REDS, first and alone; df255e9aa8 claude/pilot-w15to-4: build, tools/_w15up_fly.js (2 flights, ~10-20 min), then INFO: the cure flight on master's flight_core.js) | next: nothing | DONE today: t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: a new red), labswap-2 9bb25ea29 (6 of 6), livery-ws665-3 a01ef4a00 (exit 0), skinflip2-cure-1 9401b6519 (31 of 31), deform-mount4 1969e3ba0, rollanim-master-1 890a338c2, retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d, dp-pair-1 43d64b857, reds-v3c-5 377bb8eeb, reds-b12r-2 2e97bf4c6 (STOPPED), reds-dp-1 c23ff9e26 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 w15up-1 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
