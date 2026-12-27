@@ -1,0 +1,6 @@
+  ok    the core as built: every bearer row green
+  ok    break 1: the 500 kg exemption put back (the fixed layouts on the tube) turns a bearer row red  <- a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 2: a bearer that does not grow with the engine turns a bearer row red  <- a PLACED wing engine's bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2); a FIXED layout's wing engine bearer is as strong as its engine is heavy (PT6A-27 73.9 / Rotax 503 73.9 mm2)
+  ok    break 3: a light engine below the class tube turns a bearer row red  <- NEG an engine under the reference keeps the class's own tube, never thinner (placed and fixed) (Rotax 503 placed 55.4 / tube 73.9, fixed 55.4 / tube 73.9 mm2)
+
+GATE ENGUNITS-SELFTEST: PASS

@@ -1,1 +1,5 @@
 CARD be103.json | FLIGHT n 142 nb 674 m 1010.192 k 3.962669987e+9 L0 0.000000 | lumped 16
+  stamped A spawn  : past 1.0 0 | 
+  stamped B settled: past 1.0 0 | 
+  stamped C 1 m/s  : past 1.0 0 | 0.30c SPD-WF gear/fitting lim 3266 ; 0.30c SPD-WF gear/fitting lim 3266
+  raw     B settled: past 1.0 0 | 
