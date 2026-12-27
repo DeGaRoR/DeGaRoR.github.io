@@ -1,0 +1,4 @@
+live HEAD e1957d192a
+  build rc 0 04:00:55
+  probe rc 0 04:05:52
+  _dmg_heal_check.js rc 0 GATE DMGHEAL: PASS 04:09:56
