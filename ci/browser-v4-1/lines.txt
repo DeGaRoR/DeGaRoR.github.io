@@ -19,3 +19,5 @@ LINE 9/13 start 14:08:40: node tools/run_gates.js --no-build --jobs=1 --verbose 
 LINE 9 exit 0 | memory kills 0 | GATE lines: 1
 LINE 10/13 start 14:08:43: node tools/run_gates.js --no-build --jobs=1 --verbose --only=LIVERYFRAME
 LINE 10 exit 0 | memory kills 0 | GATE lines: 1
+LINE 11/13 start 14:09:42: node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
+LINE 11 exit 0 | memory kills 0 | GATE lines: 1
