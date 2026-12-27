@@ -1,1 +1,18 @@
-QUEUED 2026-12-27T21:55:57Z - steer2-b at [CLOUD] WORKER-9, the priority job: starts as soon as t28-touched-C is DONE (ws565 at 27/33 gate jobs), before savecyc 3-4. SKIPPED-BROWSER: DMGDETERMINISM (L3), CARDS (L6). L6 is cut at 06:45Z (A0's 07:45; A0's clock reads UTC+1).
+RUNNING steer2-b at [CLOUD] WORKER-9 - tree A e794746bab, tree B master d33acdc92a, tree A2 c70926e368 (L5, L6)
+SKIPPED-BROWSER under the node-only rule (the user's standing rule): DMGDETERMINISM (L3; require('playwright'), chromium.launch) and CARDS (L6; --headless, remote debugging), taken out of their --ids lists. They need a PC or box session.
+
+-- HEADs and exits --
+
+
+-- L3 steer_ident (A vs B, core, 24 ids) --
+  not run yet
+
+-- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --
+  not run yet
+
+-- L6 steer_ident (A2 vs B: CARDFUTURE) --
+  not run yet
+
+-- L4 _steernew_check.js --shard=3/4 --
+  not run yet
+

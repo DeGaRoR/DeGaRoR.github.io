@@ -1,0 +1,11 @@
+id: steer2-b (from * A0 REDS, Pilot's steering)
+tree A: e794746babfa5c2f2dcdc1a4ec8e3b4f420ab020 (claude/pilot-steer-2), tree B: master d33acdc92add8539aa7f694afcf668b2d31b4bf0, tree A2 (L5, L6): c70926e36865f5f4ed4393fc841a8b03f01aaabb; each a fresh detached worktree, HEAD checked, built
+start UTC: 2026-12-27T22:24:48Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+L1 (A) node tools/build.js; L2 (B) node tools/build.js
+L3 (A) node tools/_steer_ident.js --a=A --b=B --tier=core --ids=<the 25 minus DMGDETERMINISM> --jobs=2 --out=R/raw_b1
+L4 (A) node tools/_steernew_check.js --shard=3/4
+A2: build; L5 (A2) _steer_ident.js --a=A2 --b=B --tier=core --ids=CARDCORPUS,CERTGATES --jobs=2 --out=R/raw_b2
+L6 (A2) _steer_ident.js --a=A2 --b=B --tier=core --ids=CARDFUTURE --jobs=2 --out=R/raw_b3 (CARDS taken out); cut at 06:45Z (A0's 07:45, UTC+1)
+SKIPPED-BROWSER (node-only rule): DMGDETERMINISM (require('playwright'), chromium.launch), CARDS (--headless, remote debugging)
