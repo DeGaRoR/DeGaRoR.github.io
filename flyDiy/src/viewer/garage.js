@@ -1980,7 +1980,12 @@ function garageInit(api) {
       touch, commit, onCommit, exportFile,
       // CANDIDATE OFFICIAL: the pool's index (a promise of its planes), one onto the stand (unnamed, no plaque), and
       // every saved build in one file - the design flow's new-aeroplane cards read the first two
-      planeLists, openListed, officialPool, isBeta, isDev, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet) listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
+      planeLists, openListed, officialPool, isBeta, isDev, shotKey,   // (shotKey: RETAKE-PICTURE) (BETA: the flag, for New Plane and the Fleet)
+      // LISTED-1 (WS-695 side find, A0 27 Dec): the list row on the stand, while it is the plane opened from it - fiche_board.js
+      // reads it for a retaken picture's listFile / listRow. BETA-TRIAGE (b1d2216c5f, 3 Dec) appended its comment on this
+      // line's left and left the property INSIDE the comment: GARAGE_SPEC.listed was undefined for 24 days (GATE PLANEFICHE
+      // matched the commented text). Its own line, out of any comment; the gate now reads only live code.
+      listed: () => (listedRow && listedRow.spec === spec ? { file: listedRow.file, row: listedRow.row } : null),
       // THE FLEET (fleet_screen.js): the saved builds as data and their doors
       fleet: fleetModel, fleetDo: fleetVerbs,
       // THE VEHICLES (A0 for the user, 15 Nov): builds/lists/vehicles.json in its two layers (VEHICLE_KIND.layers; each row's
