@@ -8,3 +8,4 @@ L07 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,ZO
 L08 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,REALREFS,ELEC
 L10 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PHONETRIP
+L11 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,ANIMALS
