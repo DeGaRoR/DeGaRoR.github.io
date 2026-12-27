@@ -1,0 +1,1 @@
+hooked vs plain cores: 36 runs, 0 differ

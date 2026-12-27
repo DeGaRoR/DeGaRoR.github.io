@@ -1,0 +1,15 @@
+== c172 (builds/cessna172r_2026-11-08.json); Vso 21.84 m/s; scenarios: (a) sink 4.5 m/s at Vso forward ; (b) 7 m/s down, 18 forward; (c) flat drop 7 m/s, no forward speed
+  no impact: impact y0 b0; after 60 s y0 b0 (0 broken, 0 yielded members), V 0.17 m/s; median ms master / branch / branch flatPost:false 4.27 / 4.23 / 4.16; end state branch vs master same, vs flatPost:false same
+  (a): impact y241 b0; after 60 s y241 b0 (0 broken, 2 yielded members), V 0.09 m/s; median ms master / branch / branch flatPost:false 12.72 / 12.68 / 11.61; end state branch vs master same, vs flatPost:false same
+  (b): impact y5214 b6 crashed; after 60 s y5214 b6 (6 broken, 5 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 10.42 / 10.08 / 9.87; end state branch vs master same, vs flatPost:false same
+  (c): impact y4782 b6 crashed; after 60 s y4782 b6 (6 broken, 7 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 10.35 / 9.92 / 9.70; end state branch vs master same, vs flatPost:false same
+== cub (builds/cub_2026-09-20.json); Vso 14.38 m/s; scenarios: (a) sink 4.25 m/s at Vso forward ; (b) 7 m/s down, 18 forward; (c) drop 1.5 m
+  no impact: impact y0 b0; after 60 s y0 b0 (0 broken, 0 yielded members), V 0.20 m/s; median ms master / branch / branch flatPost:false 2.04 / 1.95 / 1.91; end state branch vs master same, vs flatPost:false same
+  (a): impact y48 b0; after 60 s y48 b0 (0 broken, 2 yielded members), V 0.10 m/s; median ms master / branch / branch flatPost:false 3.64 / 3.60 / 3.58; end state branch vs master same, vs flatPost:false same
+  (b): impact y1748 b17 crashed; after 60 s y1748 b17 (17 broken, 18 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 3.01 / 2.85 / 2.87; end state branch vs master same, vs flatPost:false same
+  (c): impact y1453 b16 crashed; after 60 s y1453 b16 (16 broken, 5 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 2.88 / 2.86 / 3.09; end state branch vs master same, vs flatPost:false same
+== dc3 (builds/candidates/dc3_2026-10.json); Vso 30.67 m/s; scenarios: (a) sink 4.25 m/s at Vso forward ; (b) 7 m/s down, 18 forward; (c) flat drop 7 m/s, no forward speed
+  no impact: impact y0 b0; after 60 s y0 b0 (0 broken, 0 yielded members), V 3.98 m/s; median ms master / branch / branch flatPost:false 5.12 / 4.48 / 4.71; end state branch vs master same, vs flatPost:false same
+  (a): impact y27 b0; after 60 s y27 b0 (0 broken, 1 yielded members), V 19.22 m/s; median ms master / branch / branch flatPost:false 14.83 / 13.40 / 14.38; end state branch vs master same, vs flatPost:false same
+  (b): impact y9110 b33 crashed; after 60 s y9110 b33 (33 broken, 88 yielded members), V 0.00 m/s; median ms master / branch / branch flatPost:false 12.45 / 10.84 / 12.07; end state branch vs master same, vs flatPost:false same
+  (c): impact y10803 b6 crashed; after 60 s y10803 b6 (6 broken, 50 yielded members), V 0.05 m/s; median ms master / branch / branch flatPost:false 13.11 / 12.22 / 13.16; end state branch vs master same, vs flatPost:false same

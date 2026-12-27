@@ -1,56 +1,13 @@
-ws681-1 INTERIM 2 (RUNNING): the branch's gates (5a89964cc7), 41 of 42 done (the container restarted during DMGDETERMINISM: rerunning it).
-GATE lines, branch:
-        1 GATE BEAMSIMD: PASS
-        1 GATE DMGCERT: PASS
-        1 GATE DMGCERTCOST: PASS
-        1 GATE DMGCLUSTERS: FAIL
-        1 GATE DMGCOMPOSITE: PASS
-        1 GATE DMGCRASHUI: PASS
-        1 GATE DMGDAMP: FAIL (4)
-        1 GATE DMGDRIVE: PASS
-        1 GATE DMGFABRIC: PASS
-        1 GATE DMGFALL: PASS
-        1 GATE DMGFLOATTO: PASS
-        1 GATE DMGFPS: PASS
-        1 GATE DMGGEAR: FAIL
-        1 GATE DMGGLASS: PASS
-        1 GATE DMGHEAL: PASS
-        1 GATE DMGHULL: PASS
-        1 GATE DMGINST: PASS
-        1 GATE DMGINTEGRITY: PASS
-        1 GATE DMGLOOK: PASS
-        1 GATE DMGMEMBERS: PASS
-        1 GATE DMGNOSE: PASS
-        1 GATE DMGNOSEOVER: PASS
-        1 GATE DMGOCCUPANT: PASS
-        1 GATE DMGPAGEW: PASS
-        1 GATE DMGPLOUGH: PASS
-        1 GATE DMGPOD: PASS
-        1 GATE DMGSCAR (301 s, 3 builds, the certificate stamped)
-        1 GATE DMGSCAR: FAIL (2 of 111)
-        1 GATE DMGSCUFF: PASS
-        1 GATE DMGSETTLE: PASS
-        1 GATE DMGSKIN: PASS
-        1 GATE DMGSKINGPU: PASS
-        1 GATE DMGTYRE: FAIL (4)
-        3 GATE DMGUPLOAD: PASS
-        1 GATE DMGWALL: PASS
-        1 GATE DMGWIND: PASS
-        1 GATE DMGWRECK: PASS
-        1 GATE FLATPOST: FAIL
-        1 GATE SKIN: PASS
-        1 GATE SKINMAT: PASS
-        1 GATE TAILSKIN: PASS
-        2 GATE TREECRASH: FAIL
-        1 GATE TREECRASH: PASS
-Time-table reds:
-  FLATPOST  FAIL   171.6 s
-  TREECRASH FAIL   531.6 s  [3 shards]
-  DMGGEAR   FAIL  1264.6 s
-  DMGCLUSTERS FAIL   509.4 s
-  DMGDAMP   FAIL    78.7 s
-  DMGTYRE   FAIL   134.7 s
-  DMGSCAR   FAIL   667.6 s
-Red rows (verbatim) are in gates/*.log. Notes:
-  - FLATPOST: the 4 bit-identity rows PASS (the flat loop after a break = the old rule, the same hashes and damage); red are its two 'drop: the post passes live after the impact (floors + ties + tethers 0)' rows - the drop case never makes the post passes live (Cub 0 breaks, 172 10 breaks but 0 floors/ties/tethers): the GATE's scenario, not the core.
-  - every other red is being tried on master next (master only on the branch's reds; a full master pass of these 42 serial, sharded gates is ~3 h a side).
+ws681-1 INTERIM 3 (RUNNING): the TIMING (time_table.txt). Each tree's own core with no hooks, one run at a time on a quiet box, median ms per step over the 60 s
+after the impact (throttle 0.2, brakes off, flat ground, the certificate stamped), master / branch / branch flatPost:false:
+              no impact            (a) yields, no break    (b) NASA 7/18           (c) the breaking drop
+  C172R    4.27 / 4.23 / 4.16    12.72 / 12.68 / 11.61    10.42 / 10.08 / 9.87    10.35 /  9.92 /  9.70
+  Cub      2.04 / 1.95 / 1.91     3.64 /  3.60 /  3.58     3.01 /  2.85 / 2.87     2.88 /  2.86 /  3.09
+  DC-3     5.12 / 4.48 / 4.71    14.83 / 13.40 / 14.38    12.45 / 10.84 / 12.07    13.11 / 12.22 / 13.16
+  => no gain: the three agree within run-to-run noise (single runs; the spread between the branch and flatPost:false, which fly the same loop here, is
+     the noise: up to ~1.5 ms on the DC-3). The reason is in count_table.txt (interim 1): after every impact every frame is ARMED (DMG.yields after a yield,
+     scrape after a crash), so BEAM-FLAT is off whatever postLive says; the branch's rule never comes into play in (a)-(c).
+  The end state after the 60 s (positions hash, damage list) is the same on all three, every case. The hooked count cores give the same bits as these
+  plain runs (hook_check.txt).
+Gates: the branch's reds (TREECRASH, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGTYRE, DMGSCAR, DMGDETERMINISM; FLATPOST is new) are being run on master, one gate per
+run (the container restarted twice during the batch runs).
