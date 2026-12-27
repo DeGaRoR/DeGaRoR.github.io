@@ -1,4 +1,5 @@
 REDS B12S 1 DONE on 626a7daef: PASS 13 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 of 15
+flight_core body-sha256 (G2, after the build): body-sha256: 7d3e4d33f5ac8ec5
 CRASHCAM PASS
 CABINFAR PASS
 DMGWALL PASS
