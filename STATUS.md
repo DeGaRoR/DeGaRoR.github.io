@@ -1,14 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T16:08:13Z (UTC)
+- updated: 2026-12-27T16:53:35Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-tw-3 (from * A0 REDS) on 93347d7da: RESUMED 15:32Z after the Planes jobs, on line 3 (14 DERIVED planes, ~4 h here). Lines 4-12 wait at their start whenever a Planes job holds the box
-- last progress: 16:08Z: planes-dc3wheel-3 is DONE @ d5ffc75bb and planes-dc3wheel-4 is DONE @ 7fe6864b0, both run beside reds-tw-3's DERIVED line 3 (light, no kill). reds-tw-3 goes on with line 3
-- queue: 0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - RESUMED 15:32Z (lines 1-2 again, then line 3 whole; est. DONE ~20:30Z: line 3 alone is 14 DERIVED planes at ~17 min)
-0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after reds-tw-3; its DONE releases the held jobs below (A0 REDS dropped plk-3)
-1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
+- running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
+- last progress: 16:53Z: reds-tw-3 STOPPED by REDS (count closed) @ bb35c067f, wt-tw3 removed; planes-piper-fl-1 running in its place: 7 short gates PASS on both trees, flights and band under way
+- queue: 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
 2c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - not started; FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
@@ -133,6 +131,7 @@
 - planes-dc3wheel-2 PC-6 BISECT DONE 15:32Z @ f14d8e670: first bad first-parent commit 8b03a3c537 (CABIN-1 on brutus-1, claude/planes-cabin-1-2 merged; parents b1bf1f6a8 good / 16bd96f0b); its only src change over the last good is src/core/60_gen_spec.js (+18/-10). 6 points. And GATE REALBAND: PASS on v4 with the DC-3-only baseline file (W8's throwaway tree)
 - planes-dc3wheel-3 (from * Planes) DONE 15:37Z @ d5ffc75bb: on good b1bf1f6a8d, clampSpec cut the PC-6's cabin.h 1.50966 -> 1.45 and fuselage.tailArm 7.1073 -> 6.5 (genBig false), and the DC-3's profile max yt 2.31761 -> 1.6 (genBig true). On bad 8b03a3c537 (CABIN-1's LIMITS-UP) all three are kept as drawn; every other field is the same on both trees
 - planes-dc3wheel-4 (from * Planes) DONE 16:08Z @ 7fe6864b0: 15 of 59 non-legacy planes have a clamped value that differs good -> bad (cabin.h for most; PC-6 x2, Beaver 12-04 and Rod boat also tailArm; DC-3 and Beaver also max yt), each with real_check --ref=dc3 --quick good -> bad; 44 unflagged; builds/cessna172r_floats_2026-11-08.json missing on a tree, skipped. Two space-named files were split by W8's first pass and probed again, quoted (neither flagged). Run beside reds-tw-3's DERIVED line (light single processes; no kill)
+- reds-tw-3 STOPPED by REDS: count closed (A0, 16:2xZ) @ bb35c067f: lines 1-2 done (build, line 2), line 3 DERIVED 8 of 14 planes PASS (list:12 26 56 107 129 25 6 85), list:109 cut at the stop (no verdict), lines 4-12 NOT RUN; wt-tw3 removed
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
