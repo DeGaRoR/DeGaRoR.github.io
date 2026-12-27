@@ -1,0 +1,1 @@
+QUEUED floatcg2-1 on WORKER-8 (2026-12-27T00:23:49Z): A0 REDS' order: reds-rc-3 first (tonight's publish waits on it; running after reds-plk-3's current line), then floatcg2-1, then plk-3 resumes. skisdiag-1 dropped as asked (never started). A RUNNING line will replace this.
