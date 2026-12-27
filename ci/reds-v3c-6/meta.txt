@@ -1,0 +1,5 @@
+job reds-v3c-6 from * A0 REDS (27 Dec ~11:4xZ: NEW ORDER, Brutus-4 v3; landing)
+ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649b (the Brutus-4 v3 count; SOURCES ONLY: built here, never committed))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-27T11:47:53Z
+NOTE: List: b4c/reds-v3c-6.txt at claude/reds-full-jobs d2c9f65279: every non-# line one command, bash from flyDiy/, in order (fetch, checkout -f, HEAD = ref; BUILT,COMMITHYGIENE before the build, then the build); 43 gates + DERIVED list:23. Skipped: SPLAT (browser); DMGCERT (timing, :211), SINKVIS (timing, :98). An OOM / no-GATE-line gate gets one lone rerun with --jobs=1, both runs reported; a crash or timeout is a FAIL / NO VERDICT row, never omitted.
