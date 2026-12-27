@@ -1,7 +1,7 @@
-PARTIAL (line 2 done) reds-tw-1 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 93347d7daa04f2610e9749f83c41121993b5a3eb (claude/planes-twbig-1, BRANCH side only, base = the Brutus-3 count); list = tw/reds-tw-1.txt from claude/reds-full-jobs de3c3830a9, run line by line from flyDiy/
+PARTIAL (line 3 done) reds-tw-1 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 93347d7daa04f2610e9749f83c41121993b5a3eb (claude/planes-twbig-1, BRANCH side only, base = the Brutus-3 count); list = tw/reds-tw-1.txt from claude/reds-full-jobs de3c3830a9, run line by line from flyDiy/
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
-line 3: for n in 1 53 17 58 113 2 54 18 97 123 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; e   [not run yet]
+line 3: for n in 1 53 17 58 113 2 54 18 97 123 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; e   [running]
 line 4: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH   [not run yet]
 line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCOMPOSITE,DMGCRASHUI,DMGDAMP,DMGDETERMINISM,DMGDRIVE   [not run yet]
 line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGMEMBERS,DMGNOSE,DMGNOSEOVER,DMGOCCUPANT,DMGPLOUGH   [not run yet]
@@ -11,8 +11,26 @@ line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPECFI
 line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILSKIN,TAILWHEEL,TAKEOFF,TECH,ULTRALIGHT   [not run yet]
 
 == one row per gate (its own GATE line; a sharded gate: every shard's line; 'alone' = the re-run alone, --jobs=1):
+DERIVED list:1: PASS
+DERIVED list:53: PASS
+DERIVED list:17: PASS
+DERIVED list:58: FAIL
+DERIVED list:113: PASS
+DERIVED list:2: PASS
+DERIVED list:54: PASS
+DERIVED list:18: PASS
+DERIVED list:97: PASS
+DERIVED list:123: PASS
+DERIVED list:8: PASS
+DERIVED list:47: PASS
+DERIVED list:21: PASS
+DERIVED list:103: PASS
+DERIVED list:124: PASS
 
-count so far: PASS 0 / FAIL 0 / NO VERDICT 0
+count so far: PASS 14 / FAIL 1 / NO VERDICT 0
+
+FAIL rows DERIVED list:58:
+  FAIL list:58 PC-6 on Wiplines
 
 == meta:
 sha: 93347d7daa04f2610e9749f83c41121993b5a3eb
@@ -20,4 +38,5 @@ out: claude/ci-results-reds-tw-1
 04:28:13 HEAD 93347d7daa04f2610e9749f83c41121993b5a3eb (tree /workspace/wt-weld-g1)
 04:28:19 line 1 exit 0 3 s
 04:28:22 line 2 exit 0 0 s
+05:59:46 line 3 exit 0 5482 s
 
