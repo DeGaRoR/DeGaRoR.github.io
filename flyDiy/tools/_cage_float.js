@@ -74,6 +74,45 @@ const CUSTOM_IDX = PRESET_NAMES.length - 1;
 const EDO_NAMES = HY0 && HY0.EDO_PRESET_NAMES ? HY0.EDO_PRESET_NAMES.slice() : [];
 PRESET_NAMES.push(...EDO_NAMES);
 const isEdo = n => EDO_NAMES.indexOf(n) >= 0;
+// AMPH-FOLLOW (INTAKE item 2, the user 26 Dec: "the retractable wheel type comes from the chosen standard float (straight
+// or amphibious version, as the maker sells it); own choice only in custom"): WHAT EACH CATALOGUE MODEL IS SOLD AS -
+// 'sea' straight floats only, 'both' a seaplane and an amphibian version, 'amph' the amphibian only. The wheels are the
+// MAKER'S: a Wipline row's are Wipline's (fltAmph 1), an EDO row's the EDO style (2). Sources:
+//   Wipline 1450 both - Wipaire's 2012 launch "in both amphibious and seaplane versions" (General Aviation News 23 Jul
+//     2012, Kitplanes, Midwest Flyer); 2100 / 2350 / 3000 / 3450 / 3730 / 3900 / 4000 / 6000 / 6100 / 8750 / 13000 both -
+//     the service manuals and product guides HYDRO.WIPLINE_AMPHIB is read from (RETRACT-STUDY §8.25; wipaire.com lists the
+//     2350 and 3450 with a seaplane and an amphibian length); 8000 both - Wipaire's tail-height chart "Caravan 208 on 8000A
+//     floats" and AOPA Pilot Oct 1998 ("Wipline 8000 series amphibious floats"; the seaplane 8000 its 1988 Caravan float);
+//     7000 and 10000 amph - the catalogue's own rows ("amphibian only": the Kodiak's, the Fire Boss's).
+//   EDO 1320 / 1650 / 2000 / 2440 / 2870 / 4580 / 7170 sea - EDO's amphibians were their own models (the 597-2790 and
+//     696-3500 Amphibians in EDO's float booklet, EDFLOATS-C, beside the straight 88-1650, 89-2000, 248-2440B, 628-2960,
+//     679-4930), none of them in this catalogue; the 628-2960's STC reads "seaplane floats"; 78-28000 amph - the XC-47C's
+//     Model 78s carried hydraulic wheels retracting at the step (historyofwar.org, the C-47 histories; whether they were
+//     landing gear or beaching gear is argued - drawn and flown as the amphibian here).
+// A model not in the table (a new catalogue row) reads 'both'. Custom: the player's choice, all three, as before.
+const AMPH_SOLD = {
+  'Wipline 1450': 'both', 'Wipline 2100': 'both', 'Wipline 2350': 'both', 'Wipline 3000': 'both', 'Wipline 3450': 'both',
+  'Wipline 3730': 'both', 'Wipline 3900': 'both', 'Wipline 4000': 'both', 'Wipline 6000': 'both', 'Wipline 6100': 'both',
+  'Wipline 7000': 'amph', 'Wipline 8000': 'both', 'Wipline 8750': 'both', 'Wipline 10000': 'amph', 'Wipline 13000': 'both',
+  'EDO 1320': 'sea', 'EDO 1650': 'sea', 'EDO 2000': 'sea', 'EDO 2440': 'sea', 'EDO 2870': 'sea', 'EDO 4580': 'sea',
+  'EDO 7170': 'sea', 'EDO 78-28000': 'amph',
+};
+const amphSold = n => AMPH_SOLD[n] || 'both';
+const amphMaker = n => (isEdo(n) ? 2 : 1);
+// the fltAmph values a standard model allows (null = custom: every value)
+function amphAllowed(n) {
+  if (!n || n === CUSTOM) return null;
+  const s = amphSold(n), m = amphMaker(n);
+  return s === 'sea' ? [0] : s === 'amph' ? [m] : [0, m];
+}
+// a model PICKED (the starter, never a load): the player's straight / amphibian choice kept where the maker sells both,
+// the wheels the maker's; a straight-only model takes them off, an amphibian-only one puts its own on
+function amphOnPick(P, n) {
+  const ok = amphAllowed(n);
+  if (!ok) return;
+  const s = amphSold(n), m = amphMaker(n);
+  P.fltAmph = s === 'sea' ? 0 : s === 'amph' ? m : (+P.fltAmph > 0 ? m : 0);
+}
 const rowOf = n => HY0 && (HY0.FLOAT_PRESETS[n] || (HY0.EDO_PRESETS && HY0.EDO_PRESETS[n])) || null;
 const PRESET_LABELS = PRESET_NAMES.map(n => {
   if (n === CUSTOM) return 'custom (the dials as they are)';
@@ -144,8 +183,12 @@ const GROUP = ['9b · floats', [
   // geometry is the photographs', the tyres the same hull's Wipline row's)
   // RETRACT-LAB (SEAPLANES-LAND 7 Nov): the amphibian floats are drawn, not flown yet (no wheel reaches the spec): behind
   // the retract switch (_cage_gear.js RETRACT_LAB), still shown on a build that already has them so it can switch them off
+  // AMPH-FOLLOW (INTAKE item 2): with a catalogue model only what its maker sold, the maker's wheels (AMPH_SOLD); custom
+  // every value. The value a card holds is never folded away (a saved card shows what it has)
   ['fltAmph', 'amphibian (wheels in the floats)', 0, 2, 1, ['none', 'Wipline', 'EDO style'],
-   { when: P => +P.gearFloats && (+P.fltAmph > 0 || !window.CAGE_RETRACT_LAB || window.CAGE_RETRACT_LAB()) }],
+   { when: P => +P.gearFloats && (+P.fltAmph > 0 || !window.CAGE_RETRACT_LAB || window.CAGE_RETRACT_LAB()),
+     optHide: P => { const ok = amphAllowed(PRESET_NAMES[Math.round(+P.fltPreset || 0)]), cur = Math.round(+P.fltAmph || 0);
+       return [0, 1, 2].map(i => !!ok && ok.indexOf(i) < 0 && i !== cur); } }],
   ['fltPaddle', 'paddle', 0, 2, 1, ['none', 'on the left float', 'on both floats'], on],
   ['hull', [
     ['fltL',      'length',                        2.5, 14.0, 0.01, onM],
@@ -244,6 +287,8 @@ function applyFloatPreset(P, name) {
   // FLOATS-CLASSIC: an EDO kit's ventral is the plan's vintage lobe at the plan's proportions - its chord 3.0 times
   // its depth (the long forward point; the plate's 0.6 x 0.4 drew a short bucket) - the depth row kept
   if (Q.style === 'edo') P.finVentralC = Math.min(2.5, +((+P.finVentralH || 0.4) / 0.33).toFixed(2));
+  // AMPH-FOLLOW (INTAKE item 2): the wheels in the floats as the maker sells this model
+  amphOnPick(P, name);
   return true;
   // (rowsOfParams writes fltStyle: an EDO row turns the classic deck on, a Wipline row the flat one)
 }
@@ -465,6 +510,7 @@ PAGE.load = spec => { if (prevLoadKit) prevLoadKit(spec); lastPreset = null; las
 if (typeof window !== 'undefined') {
   window.CAGE_FLOAT_STARTER = floatPresetStarter;
   window.CAGE_FLOAT_APPLY_PRESET = applyFloatPreset;
+  window.CAGE_FLOAT_AMPH = { sold: amphSold, maker: amphMaker, allowed: amphAllowed, table: AMPH_SOLD };   // AMPH-FOLLOW
   window.CAGE_FLOAT_KIT = floatKitStep;          // G3445 (GATE FLOATKIT drives it without a scene)
   window.CAGE_FLOAT_KIT_CARD = floatKitCard;
   window.CAGE_FLOAT_HEIGHT = { fit: floatHeightFit, draft: floatDraft, clear: PROP_CLEAR, passes: () => heightPasses };   // WS-270 (GATE FLOATKIT)
