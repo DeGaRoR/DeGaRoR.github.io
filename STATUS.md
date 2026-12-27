@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:28:02Z (UTC)
+- updated: 2026-12-27T16:28:40Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T16:28:02Z truex-rb-1 ended; standing by
+- last progress: 2026-12-27T16:28:40Z truex-rb-1 DONE @393a0d3 (REALBAND, REALREFS, PLANELISTS PASS); standing by
 
 ## Queue (in order)
-RUNNING: truex-rb-1 (* A0 REDS for Planes, 28 Dec release: 3fb954642; job.sh: build, REALBAND --write --only=c172v2:height,length in this worktree only, then REALBAND, REALREFS, PLANELISTS) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 16:28Z 27 Dec).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -133,6 +133,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPE
 - fc-bootbisect-1 (* A0 REDS): DONE 14:13Z 27 Dec, 6 points: boot/garage:aircraft world.terrainH 2952 -> 3136 and world.grHeight 505 -> 542 both first at P9 97f60c686e (Merge claude/ready/pilotreds-1-recut-5, Pilot); last good P8 96ec1b2c78; --compare P8 P9 pushed -> claude/ci-results-fc-bootbisect-1 @2bf32c5
 - bootreads-1 (* A0 REDS): DONE 14:17Z 27 Dec: Pilot's probe on P8, P9, P11: totals equal on all three (cub terrainH 109, cessna terrainH 129; no surface/grHeight bucket counted) -> claude/ci-results-bootreads-1 @a47a495
 - ringprobe-1 (* A0 REDS): DONE 14:57Z 27 Dec: census + ring probe, P8 -> P9: cub garage:aircraft terrainH 2952 -> 3136, grHeight 505 -> 542, garage:ring terrainH 986490 -> 1363326; cessna garage:aircraft 2972 -> 3156 / 526 -> 563, garage:ring unchanged (1360190 / 1144733); the probe's lines in each .err -> claude/ci-results-ringprobe-1 @f14053d
+- truex-rb-1 (* A0 REDS for Planes): DONE 16:28Z 27 Dec on 3fb954642: REALBAND --write wrote c172v2 height 2.97626 -> 2.91089, length 8.04 -> 7.93 (realband_baseline.json, in this worktree only, never committed); GATE REALBAND: PASS, GATE REALREFS: PASS, GATE PLANELISTS: PASS -> claude/ci-results-truex-rb-1 @393a0d3 (summary, write.txt, baseline.diff, gates.txt)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
