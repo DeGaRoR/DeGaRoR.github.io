@@ -1,14 +1,15 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T11:37:30Z (UTC)
+- updated: 2026-12-27T11:46:20Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-b4c-8 on 856f1b818 since 09:05Z: line 8 of 15 (since 11:26Z); it stops when line 8 is pushed (A0 REDS NEW ORDER), then reds-v3c-8 starts
-- last progress: 11:37Z: A0 REDS NEW ORDER (Brutus-4 v3) taken. reds-b4c-8 finishes and pushes line 8 (the line it was on when the order was read; lines 1-7 are pushed @ 96d2da724), then STOPS, with lines 9-15 not run. reds-v2r-1 is dropped. reds-v3c-8 (a5d7d649b) is armed next (QUEUED @ 11c7d2adc), then reds-tw-3, then seedfix-2-cloud
+- last progress: 11:46Z: JOB listed-1 from A0 REDS taken, armed after reds-v3c-8 and before reds-tw-3. BETA is declined as a browser gate (it is a Chrome page), so PLANEFICHE runs alone, as A0 allowed. reds-b4c-8 is still on line 8 (since 11:26Z) and stops when that line is pushed
 - queue: 0b. reds-b4c-8 (from * A0 REDS: THE BRUTUS-4 MERGED COUNT) on 856f1b818, out claude/ci-results-reds-b4c-8 - RUNNING line 8 of 15 (since 11:26Z); on A0 REDS's NEW ORDER it STOPS when line 8 is pushed, and lines 9-15 move to v3
 0b2. reds-v3c-8 (from * A0 REDS NEW ORDER: the Brutus-4 v3 count): b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 on claude/ci-input-brutus4-3 a5d7d649b, 13 lines (BUILT,COMMITHYGIENE before the build), 46 gates + DERIVED list:61, all node only (~75 min); out claude/ci-results-reds-v3c-8 - QUEUED @ 11c7d2adc; armed for when b4c-8 stops (est. start ~12:00-12:15Z, DONE ~13:30Z)
-0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after reds-v3c-8 (A0 REDS NEW ORDER; est. start ~13:30Z, twbig ~16:00Z)
+0b3. listed-1 (from * A0 REDS for Garage, the 28 Dec release): claude/listed-1 c1b3a4a0f (on master 129e7b9ce): COMMITHYGIENE before the build, the build, then PLANEFICHE (with its 65 self-test breaks listed); BETA SKIPPED-BROWSER (a Chrome page through plane_shot.js); out claude/ci-results-listed-1 - armed right after reds-v3c-8 (~10 min)
+0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after listed-1 (A0 REDS; est. start ~13:45Z, twbig ~16:00Z)
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after reds-tw-3; its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
