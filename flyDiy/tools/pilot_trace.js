@@ -164,6 +164,8 @@ function runTrace(o) {
   if (o.surface != null) to.surface = o.surface;         // P1.B: the fixture's surface
   if (o.circuit) to.circuit = o.circuit;                 // P1.E: the fixture's protocol
   const def = C.buildGen(S.spec);
+  // W15-TO 3: `o.defMod(def)` - a caller's change to the built aeroplane before the sim is made (the damage on, a gate's selftest mutant)
+  if (typeof o.defMod === 'function') o.defMod(def);
   const sim = C.makeSim(def, world);
   sim.reset(0);
   // an island's HOME is not the spawn identity (G434): placed like any other strip; --stand starts on
