@@ -1,4 +1,4 @@
-RUNNING t28-touched-B (WORKER-6): GATE lines PASS 30 / FAIL 0 (a shard counts as its own line)
+RUNNING t28-touched-B (WORKER-6): GATE lines PASS 56 / FAIL 1 (a shard counts as its own line)
 (a) garage-ws638-1: ref claude/scratch-reds-t28-ws638 = 9bf03c7f3889f9b12a24f8ea5ff077878763d046; HEAD 9bf03c7f3889f9b12a24f8ea5ff077878763d046
 build exit 0
 run_gates exit 0
@@ -31,7 +31,38 @@ run_gates exit 0
   GATE PANEL: PASS
 (b) skinflip-1: ref claude/scratch-reds-t28-skinflip = 03fac47ce384c41ddc966164b26477b36366ef13; HEAD 03fac47ce384c41ddc966164b26477b36366ef13
 build exit 0
+run_gates exit 1
   GATE ATMO: PASS
   GATE RAIN: PASS
   GATE SKIN: PASS
   GATE PHONEFX: PASS
+  GATE DMGSKIN: PASS
+  GATE GFX: PASS
+  GATE PROGRAMS: PASS
+  GATE MATONCE: PASS
+  GATE PLANETHUMB: PASS
+  GATE MEDIA: PASS
+  GATE ASSETS: PASS
+  GATE BUILD: PASS
+  GATE SKINMAT: PASS
+  GATE TAILSKIN: PASS
+  GATE LIVERYREACH: PASS
+  GATE LIVERY: PASS
+  GATE LIVERYSET: PASS
+  GATE LIVERYTEXT: PASS
+  GATE LIVERYSTICKERS: PASS
+  GATE LIVERYSTROKE: PASS
+  GATE LIVERY10: PASS
+  GATE WEATHER: PASS
+  GATE EDBUGS: 40 rows, 0 red
+  GATE EDBUGS: PASS
+  GATE BENCH: PASS
+  GATE PARTS: PASS
+  GATE DESIGN: PASS
+  GATE FLOWNBAKE: FAIL
+  GATE FLOATLETTERS: PASS
+  GATE WINGSTRUCT: PASS
+  GATE PODEDITOR: PASS
+  GATE PANEL: PASS
+  FAIL rows:
+      FAIL 7 the flown factory's arguments: ONE list in app.js, parked.js and flown_bake.js —
