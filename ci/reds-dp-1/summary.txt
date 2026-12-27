@@ -1,4 +1,4 @@
-RUNNING reds-dp-1 - PASS 3 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows word for word below)
+RUNNING reds-dp-1 - PASS 9 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -10,3 +10,10 @@ RUNNING reds-dp-1 - PASS 3 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows w
 == line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAGPAUSE,HISTORY
   DRAGPAUSE       GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo | GATE DRAGPAUSE: PASS   [line_6]
   HISTORY         GATE HISTORY: PASS   [line_6]
+== line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERYREACH,ENGID,LIVERYTEXT,ENGINEDIALS,ENGINE,PANEL
+  LIVERYREACH     GATE LIVERYREACH: PASS   [line_7]
+  ENGID           GATE ENGID: PASS   [line_7]
+  LIVERYTEXT      GATE LIVERYTEXT: PASS   [line_7]
+  ENGINEDIALS     GATE ENGINEDIALS: PASS   [line_7]
+  ENGINE          GATE ENGINE: PASS   [line_7]
+  PANEL           GATE PANEL: PASS   [line_7]
