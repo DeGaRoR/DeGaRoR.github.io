@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T18:41:51Z (UTC)
+- updated: 2026-12-27T18:48:47Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: planes-wbstudy-2 (alone)
-- last progress: 2026-12-27T18:41:51Z planes-specvcage-1 DONE @fb8b030 (one card not scanned: its name has a space); planes-wbstudy-2 running
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T18:48:47Z planes-wbstudy-2 ended; standing by
 
 ## Queue (in order)
 RUNNING: planes-wbstudy-2 (* A0 REDS for Planes, low priority: eb11c8ac2, the balance study; node only; on top of W4's old QUEUED line) -> then STANDING BY for A0's next job.
