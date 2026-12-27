@@ -1,0 +1,4 @@
+list: b4c/ringprobe-1.txt at claude/reds-full-jobs c6414a8dd8; probe: 5255101f2157c4ae8983a5e48297f11d3713ace8:flyDiy/tools/_ring_probe.js (Pilot, read-only, stderr only), copied in after each build, removed after, never committed
+per ref, from flyDiy/: git checkout -q -f --detach <sha>; HEAD check; node tools/build.js > /dev/null; cp the probe into tools/; for p in cub cessna: FRAMECOST_WHAT=1 FRAMECOST_PROBE=tools/_ring_probe.js node tools/_framecost_check.js --census $p > <sha8>_$p.json 2> <sha8>_$p.err; rm the probe
+outputs written to /workspace/ringprobe-1 (outside the worktree, so checkout -f cannot touch them; the list's ../ringprobe-1 would sit inside the worktree root), copied into ci/ringprobe-1/ at each push
+nproc 4, node v22.24.0, start 2026-12-27T14:33:56Z
