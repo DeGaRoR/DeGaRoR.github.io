@@ -1,0 +1,341 @@
+[run_gates] 0/6 jobs done · running TREESHEETS 30 s, CLOUDSOFT 30 s
+[run_gates] 0/6 jobs done · running TREESHEETS 60 s, CLOUDSOFT 60 s
+[run_gates] 0/6 jobs done · running TREESHEETS 90 s, CLOUDSOFT 90 s
+[run_gates] 0/6 jobs done · running TREESHEETS 120 s, CLOUDSOFT 120 s
+[run_gates] 0/6 jobs done · running TREESHEETS 150 s, CLOUDSOFT 150 s
+[run_gates] 0/6 jobs done · running TREESHEETS 180 s, CLOUDSOFT 180 s
+[run_gates] 0/6 jobs done · running TREESHEETS 210 s, CLOUDSOFT 210 s
+[run_gates] 0/6 jobs done · running TREESHEETS 240 s, CLOUDSOFT 240 s
+[run_gates] 0/6 jobs done · running TREESHEETS 270 s, CLOUDSOFT 270 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 300 s, IMPSHARE 6 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 330 s, IMPSHARE 36 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 360 s, IMPSHARE 66 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 390 s, IMPSHARE 96 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 420 s, IMPSHARE 126 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 450 s, IMPSHARE 156 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 480 s, IMPSHARE 186 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 510 s, IMPSHARE 216 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 540 s, IMPSHARE 246 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 570 s, IMPSHARE 276 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 600 s, IMPSHARE 306 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 631 s, IMPSHARE 336 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 661 s, IMPSHARE 366 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 691 s, IMPSHARE 396 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 721 s, IMPSHARE 426 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 751 s, IMPSHARE 456 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 781 s, IMPSHARE 486 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 811 s, IMPSHARE 516 s
+[run_gates] 1/6 jobs done · running CLOUDSOFT 841 s, IMPSHARE 546 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 871 s, GARAGETAPS 26 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 901 s, GARAGETAPS 56 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 931 s, GARAGETAPS 87 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 961 s, GARAGETAPS 117 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 991 s, GARAGETAPS 147 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1021 s, GARAGETAPS 177 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1051 s, GARAGETAPS 207 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1081 s, GARAGETAPS 237 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1111 s, GARAGETAPS 267 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1141 s, GARAGETAPS 297 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1171 s, GARAGETAPS 327 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1201 s, GARAGETAPS 357 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1231 s, GARAGETAPS 387 s
+[run_gates] 2/6 jobs done · running CLOUDSOFT 1261 s, GARAGETAPS 417 s
+=== CLOUDSOFT ===
+ok   1 clouds.js: an unlinked depth texture (the scene's or the copy's) re-bound before the copy, a throwing copy caught (depthCopyErr), a good one counted (depthCopies), draw() skips the clouds on a null depth
+  ok   2 page_rig.js: start({ args }) reaches Chrome's command line
+  ---- potato: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:43719/flyDiy/index.html?gfx=potato
+  .    boot gone after 83 s
+  .    PAGE_RIG ok
+  ok   [potato] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: materials: the map"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain sink"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  FAIL [potato] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [potato] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/workspace/wt-job-reds-b4c-1/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [potato] 666 s
+  ---- aaoff: ?gfx=potato
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:37665/flyDiy/index.html?gfx=potato
+  .    boot gone after 58 s
+  .    PAGE_RIG ok
+  ok   [aaoff] 3 the GL is SwiftShader (ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver))
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: water: the tile"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 31 / 147"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"uploading the textures 177 / 277"}
+  FAIL [aaoff] 4 the boot and fly(): page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat - {"whyFailed":"page_rig: a page call took over 10 s: new Promise(res => { const R = window.FLYDIY_RENDERER, f0 = R ? R.info.render.fr","errors":[]}
+  FAIL [aaoff] the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const A = window.FLYDIY_AA, t = A && A.target && A.targ
+    at Timeout.<anonymous> (/workspace/wt-job-reds-b4c-1/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    [aaoff] 599 s
+GATE CLOUDSOFT: FAIL
+(exit code 1)
+[run_gates] 4/6 jobs done · running GARAGETAPS 447 s
+[run_gates] 4/6 jobs done · running GARAGETAPS 477 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 2 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 32 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 63 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 93 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 123 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 153 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 183 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 213 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 243 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 273 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 303 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 333 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 363 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 393 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 423 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 453 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 483 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 513 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 543 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 573 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 603 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 633 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 663 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 693 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 723 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 753 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 783 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 813 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 843 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 873 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 903 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 933 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 963 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 993 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1023 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1053 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1084 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1114 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1144 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1174 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1204 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1234 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1264 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1294 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1324 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1354 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1384 s
+[run_gates] 5/6 jobs done · running BOOTLIFT 1414 s
+=== BOOTLIFT ===
+fly (191 s)
+  ok   fly: the screen lifted at compile (the chain still running: true)
+  ok   fly: Fly mid-chain - the roll-out landed (trip {"kind":"rollout","done":true,"ran":["craft","shedWarm","frames"]})
+  ok   fly: the world drawn after the roll-out (60 renders in 60 frames)
+  ok   fly: a reveal marked (2)
+  ok   fly: no roll-out screen gave up (["hard timeout (GATE BOOTLIFT)"])
+  ok   fly: no page error ([])
+stay (206 s)
+  ok   stay: the screen lifted at compile
+  ok   stay: the shed drawn while the chain finished under it (72 renders in 60 frames)
+  ok   stay: the lifted chain ran to its end (["firstFrame","frames","craft","recheck"])
+  ok   stay: the shed still drawn after it (30)
+  ok   stay: then Fly - the roll-out landed ({"kind":"rollout","done":true,"ran":[]}, the screen: garage)
+  ok   stay: the world drawn (60)
+  ok   stay: a reveal marked with or without a roll-out screen (1)
+  ok   stay: no page error ([])
+hard (142 s)
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+  ok   hard: the watchdog looked past the timeout while the chain still ran (3 looks: none = the row above proves nothing)
+  ok   hard: no page error ([])
+under (204 s)
+  ok   under: the app behind the cover is inert while it is up (#ui, #edView: [true,true])
+  ok   under: Go under the cover refused - no roll-out, the garage chain goes on (the door)
+  ok   under: then a Go past the door, before first light (["world","town","parking"])
+  ok   under: the roll-out landed (trip {"kind":"rollout","done":true,"ran":["snapshot","spec","craft","shedWarm","restore","trees","ring","settle","images","upload","worldCompile","frames"]}, first light ever: false)
+  ok   under: the world drawn after it - the loop started (60 renders in 60 frames; BOOT-LOOP-GUARD)
+  ok   under: the roll-out screen did not give up ([])
+  ok   under: no page error ([])
+diag (680 s)
+  ok   diag: ?diag=quick ran to its report, every variant measured frames (["base:271","shadows=off:300","glare=off:300","cover=off:300","mist=off:300","terrain=6:300","scenery=low:300","rails=off:300","poles=off:300","clouds=off:300","mirror=off:300","aa=off:300","bloom=off:300","scale=0.5:300","base2:300","ground=plain:300"])
+  ok   diag: the census by owner (45 owners), the GL facts, the text report (32 lines)
+  ok   diag: the graphics put back exactly as they were
+  ok   diag: no page error ([])
+GATE BOOTLIFT: FAIL (1)
+(exit code 1)
+=== GARAGETAPS ===
+GARAGETAPS the phone (915x412)
+  ok   GARAGETAPS phone: the garage booted and the probe ran
+  ok   GARAGETAPS phone: THE SWEEP - every visible control (16) is under its own centre
+  ok   GARAGETAPS phone: edTabFinish acts
+  --   GARAGETAPS phone: edTabWear (hidden)
+  ok   GARAGETAPS phone: edTabShape acts
+  ok   GARAGETAPS phone: slider topRound acts
+  ok   GARAGETAPS phone: undo acts
+  ok   GARAGETAPS phone: redo acts
+  ok   GARAGETAPS phone: select canopy acts
+  ok   GARAGETAPS phone: check canClear acts
+  ok   GARAGETAPS phone: bar inside acts
+  ok   GARAGETAPS phone: bar aids acts
+  ok   GARAGETAPS phone: bar sound acts
+  ok   GARAGETAPS phone: sound card opens acts
+  ok   GARAGETAPS phone: sound card shuts acts
+  ok   GARAGETAPS phone: rail camera acts
+  ok   GARAGETAPS phone: rail display acts
+  ok   GARAGETAPS phone: display: side view pill acts
+  ok   GARAGETAPS phone: rail night acts
+  ok   GARAGETAPS phone: rail controls acts
+  ok   GARAGETAPS phone: rail graphics acts
+  ok   GARAGETAPS phone: graphics screen shuts acts
+  ok   GARAGETAPS phone: rail audio acts
+  ok   GARAGETAPS phone: rail legend acts
+  ok   GARAGETAPS phone: the tabs are there to tap (edTabFinish, edTabShape), the Workshop's hidden (edTabWear)
+  ok   GARAGETAPS phone: the probe found the bar, the rail, the tree and the rows
+  ok   GARAGETAPS phone: no control failed
+  ok   GARAGETAPS phone: no page error while tapping
+GARAGETAPS the desktop (1600x900)
+  ok   GARAGETAPS desktop: the garage booted and the probe ran
+  ok   GARAGETAPS desktop: THE SWEEP - every visible control (62) is under its own centre
+  ok   GARAGETAPS desktop: edTabFinish acts
+  ok   GARAGETAPS desktop: edTabWear acts
+  ok   GARAGETAPS desktop: edTabShape acts
+  ok   GARAGETAPS desktop: tree Design & construction acts
+  ok   GARAGETAPS desktop: tree ▾Fuselage acts
+  ok   GARAGETAPS desktop: tree Nose · deck acts
+  ok   GARAGETAPS desktop: slider topRound acts
+  ok   GARAGETAPS desktop: undo acts
+  ok   GARAGETAPS desktop: redo acts
+  ok   GARAGETAPS desktop: select canopy acts
+  ok   GARAGETAPS desktop: check canClear acts
+  ok   GARAGETAPS desktop: bar inside acts
+  ok   GARAGETAPS desktop: bar aids acts
+  ok   GARAGETAPS desktop: bar sound acts
+  ok   GARAGETAPS desktop: sound card opens acts
+  ok   GARAGETAPS desktop: sound card shuts acts
+  ok   GARAGETAPS desktop: bar time acts
+  ok   GARAGETAPS desktop: rail camera acts
+  ok   GARAGETAPS desktop: rail display acts
+  ok   GARAGETAPS desktop: display: side view pill acts
+  ok   GARAGETAPS desktop: rail night acts
+  ok   GARAGETAPS desktop: rail controls acts
+  ok   GARAGETAPS desktop: rail graphics acts
+  ok   GARAGETAPS desktop: graphics screen shuts acts
+  ok   GARAGETAPS desktop: rail audio acts
+  ok   GARAGETAPS desktop: rail legend acts
+  ok   GARAGETAPS desktop: the tabs are there to tap (edTabFinish, edTabWear, edTabShape)
+  ok   GARAGETAPS desktop: the probe found the bar, the rail, the tree and the rows
+  ok   GARAGETAPS desktop: no control failed
+  ok   GARAGETAPS desktop: no page error while tapping
+GATE GARAGETAPS: PASS
+=== TREESHEETS ===
+GATE TREESHEETS - the far trees' sheets: every one a tree can be planted with, and no other
+  ok   T1  1380690 trees dealt over 27 mixes and plantings (115 species in them): every one has its sheet
+  ok   T2  made (full, stand, dead) at furnished 1: 101, 0.95: 111, 0: 111; at 0.5 1902 of 4002 trees are stand trees
+  ok   T3  the slider moved without its replant: 0 trees asking for a stand sheet never made
+  ok   T4  15 living models and 4 dead ones: 34 sheets at the most, every mix reached (363 MB at 1024, the pair)
+  ok   T6  maple - this map plants none: the mix 'borders' alone names it, the streets of Metlakatla (code 15), which the game cuts
+  ok   T5  render_world.js: made, dealt, reserved and counted by these rules (3 deals)
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:45913/flyDiy/index.html?gfx=potato
+  .    boot gone after 84 s
+  .    PAGE_RIG ok
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  FAIL P0  the page run threw: Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+    at Timeout.<anonymous> (/workspace/wt-job-reds-b4c-1/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+GATE TREESHEETS: FAIL
+(exit code 1)
+=== IMPSHARE ===
+ok   1 shared while the sheet waits for its verdict: hidden with it
+  ok   2 the verdict shows both rows, each at its own size (5, 7)
+  ok   3 shared after the verdict: shown; the uniforms name the sheets (row 2 -> 0, row 3 -> 2)
+  ok   4 a bad sheet hides both, the good retry shows both
+  .    gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    load http://localhost:37099/flyDiy/index.html?gfx=potato
+  .    boot gone after 64 s
+  .    PAGE_RIG ok
+  .    gl ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+  .    Go pressed (1 of 8)
+  .    the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+  .    the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+  .    the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+  .    the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Glider Field"}
+  .    the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+  .    the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"growing the forest 41 / 147"}
+  .    the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"first light 295 / 295"}
+  .    fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+  .    Go pressed (2 of 8), the cover up 100 s so far
+  .    fly check after press 2: sim t 0.09999999999999952 -> 0.15000000000000077, body fl2 mode-fly
+  FAIL the page run threw: Error: page_rig: a page call took over 150 s: new Promise(r => { let k = 5; const f = () => { if (--k <= 0) r(1); else request
+    at Timeout.<anonymous> (/workspace/wt-job-reds-b4c-1/flyDiy/tools/page_rig.js:244:173)
+    at listOnTimeout (node:internal/timers:585:17)
+    at process.processTimers (node:internal/timers:521:7)
+  .    550 s
+GATE IMPSHARE: FAIL
+(exit code 1)
+=== PAGERIG ===
+ok   1 exports start, cli, parseViews, REAL_GPU, SIMT
+  ok   2a a good views file (array, or { views }) parses
+  ok   2b empty / unsafe name / no position / no yaw / a name twice: refused
+  ok   3 REAL_GPU: NVIDIA / Intel yes; SwiftShader, llvmpipe, none: no
+  ok   4a no Page.captureScreenshot (headless shows the canvas see-through)
+  ok   4b Chrome killed by its own PID tree, never by a pattern
+  ok   4c the flydiy.* localStorage wipe, once per tab
+  ok   4d the hard cap (exit 3), disarmed by close()
+  ok   4e flying = BOOT gone + mode-fly + no rollShot + no mode-ws + the sim's clock
+  ok   4f headless=new, a fresh profile folder of its own
+  ok   4k flyStep: the cover up -> wait (whatever the presses), down -> press until the tries are spent, then stop; flying -> done
+  ok   4l COVER: BOOT not 'gone' or busy() -> up, BOOT.current named; gone and idle -> down; no BOOT -> down
+  ok   4m fly() presses Go only past flyStep's 'wait' (one press site besides the live run's), the cover waited up to 6 min
+  ok   4g the grab: FLYDIY_AA.render wrapped, readPixels after it
+  ok   4h the page-side code (the grab hook, WHY, the flying test) parses
+  ok   7a the anchor is the sim CG, the camera target agreeing
+  ok   7b a camera target far from the CG (stale after fly / place): noted, the CG wins
+  ok   7c a CG at the origin or none: the camera target, said so
+  ok   7d an aim at the world origin (the craft() Group trap) or nothing readable: a MISS, never an eye
+  ok   7e in frame: ahead yes (NDC 0.05, 0.025), behind the eye no, off to the side no, no camera no
+  ok   7f the anchor reads sim.cgPos() + camGet(); nothing aims at FLIGHT_PROBE.craft()
+  ok   7g a near view and eyeNear read the CG now; a near view grabs with the craft check on
+  ok   7h before a plane-relative grab the CG is projected; two misses stop the run
+  ok   7i skipToLineUp clicks the game's own #bSkip (CLI --skip)
+  ok   7j _serve.js by absolute path from the repo served (a copy of page_rig.js elsewhere still serves)
+  ok   7k fly() anchors on the CG and records whether the chase camera has it in frame
+  ok   7l the frame-rate probe parses; the settle floor is 20 frames a second
+  ok   7m place() and every CLI view wait for the frame rate to come back before the grab
+  ok   7n a BLANK grab settles and grabs once more (capped wait), the second frame returned as it is
+  ok   7o the launch dialog: water / trailer clicked when open, nothing when closed or absent (a land build), a missing button named
+  ok   7p fly() answers it after each Go (default 'On the water', fly({ launch: 'trailer' }) / CLI --launch trailer)
+  ok   7q the holds named (fleet screen, new plane; none when absent or throwing); ONE Escape on the page; the AA rate probe parses
+  ok   7r fly() closes an open screen (Escape), wants AA renders > 0 a second, else throws naming the hold; WHY reports uiHolds
+  ok   5 the CLI without arguments: usage, exit 2
+  ok   8a a loss is read while it lasts AND after the restore; another canvas is not the game's
+  ok   8b listened for from before the page loads
+  ok   8c a grab checks before the frame and after its read-back, before the picture is handed over
+  ok   8e a caller that ends with exit(0) after a loss leaves 4; its own failure code stands
+  ok   8d a clean run passes; a loss throws, and keeps throwing after a page reload; allowLoss (a probe that loses it on purpose) only reports
+  ok   4i the grab hook on a fake page: rows flipped upright, alpha opaque, top/bottom means, not blank {"w":4,"h":10,"frame":7,"mean":122,"sd":72.77,"bgShare":0,"blank":false,"topMean":240,"botMean":10,"eye":[1,2,3],"fov":50}
+  ok   4j a frame never drawn: a MISS after 5 s, not a hang
+  (the page half runs by hand in a GPU slot: --gpu)
+GATE PAGERIG: PASS
+
+──────── summary ────────
+CLOUDSOFT FAIL  1265.0 s
+BOOTLIFT  FAIL  1422.5 s
+GARAGETAPS PASS   504.6 s
+TREESHEETS FAIL   294.6 s
+IMPSHARE  FAIL   549.6 s
+PAGERIG   PASS     5.1 s
+total           4041.4 s
+wall            2771.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
