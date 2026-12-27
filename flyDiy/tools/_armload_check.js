@@ -10,8 +10,10 @@
 // kink - the same bits, and the damage counts the same. Positions are printed (the step path is free to differ; A0 27 Dec).
 //   1  C172R, Cub, DC-3: (a) the lowest sink at Vso forward that yields and breaks nothing, (b) 7 m/s down 18 forward, (c) the first
 //      drop that breaks (worker ws681-1's scenarios): the members the same bits new / old
-//   2  THE RULE BITES: after the impact the new rule arms fewer frames than the old in every case that yielded and broke nothing;
-//      in a case that broke, as many (WS-681 STEP A, A0 27 Dec: from the first change of the structure, today's full rule)
+//   2  THE RULE BITES: after the impact the new rule arms at most A TENTH of the old rule's frames in every case that yielded and
+//      broke nothing (REDS 27 Dec: fewer by a stated measure); in a case that broke, as many (WS-681 STEP A, A0 27 Dec: from the
+//      first change of the structure, today's full rule) - and THE LATCH IS WHAT HOLDS IT (the mutant params.structLatch false,
+//      never latched): in at least one case that broke it arms fewer than the old rule
 //   3  THE LOAD PASS IS WHAT HOLDS IT (the mutant): with the load's arm fraction at 2 (never) the members differ from the old in at
 //      least one case - the comparison sees a yield the arm missed
 //   4  the source: the old terms behind params.armOld or a changed structure (structOld, STEP A), the scrape's slide / close
@@ -47,7 +49,7 @@ function fly(file, scn, extra) {
   return { mem, pos, ms, yields: D.yields, breaks: D.breaks, dents: D.dents || 0, armed: (D.armedN || 0) - arm0, y0, b0,
     counts: JSON.stringify([D.yields, D.breaks, D.members, D.dents, D.floors, D.tether, D.setMax]) };
 }
-let fewer = 0, yieldedCases = 0, mutantRed = 0, brokeCases = 0, brokeSame = 0; const rows = [];
+let fewer = 0, yieldedCases = 0, mutantRed = 0, brokeCases = 0, brokeSame = 0, latchRed = 0; const rows = [];
 for (const [name, file, S] of CARDS) {
   const def0 = C.buildGen(C.genMigrateSpec(loadBuild(path.join(__dirname, '..', 'builds', file)).spec)); C.genCertAttach(def0);
   const vso = GL.Vso(def0);
@@ -56,18 +58,21 @@ for (const [name, file, S] of CARDS) {
     const N = fly(file, scn, {}), O = fly(file, scn, { armOld: true }), M = fly(file, scn, { armFrac: 2 });
     verdict(N.mem === O.mem && N.counts === O.counts, `${name} (${k}) ${JSON.stringify(scn).replace(/"/g, '')}: impact y${N.y0} b${N.b0}, after 30 s y${N.yields} b${N.breaks}; every member new ${N.mem} / old ${O.mem}, the counts ${N.counts === O.counts ? 'the same' : 'DIFFER ' + N.counts + ' / ' + O.counts}`);
     console.log(`         (positions ${N.pos === O.pos ? 'the same' : 'differ'}; armed frames over the 30 s new ${N.armed} / old ${O.armed} of 1800; ms a step new ${N.ms.toFixed(2)} / old ${O.ms.toFixed(2)}, one run each; the mutant ${M.mem === O.mem ? 'the same' : 'differs'})`);
-    if (N.b0 > 0 || N.breaks > 0) { brokeCases++; if (N.armed === O.armed) brokeSame++; }   // (STEP A: broken = today's rule)
-    else if (N.y0 > 0 || N.dents > 0) { yieldedCases++; if (N.armed < O.armed) fewer++; }
+    if (N.b0 > 0 || N.breaks > 0) { brokeCases++; if (N.armed === O.armed) brokeSame++;   // (STEP A: broken = today's rule)
+      const U = fly(file, scn, { structLatch: false }); if (U.armed < O.armed) latchRed++;
+      console.log(`         (STEP A: broke - armed new ${N.armed} / old ${O.armed}; never latched (the mutant) ${U.armed})`); }
+    else if (N.y0 > 0 || N.dents > 0) { yieldedCases++; if (N.armed * 10 <= O.armed && N.armed < O.armed) fewer++; }
     if (M.mem !== O.mem || M.counts !== O.counts) mutantRed++;
     rows.push(`${name} ${k} ${N.ms.toFixed(2)}/${O.ms.toFixed(2)}`);
   }
 }
-verdict(yieldedCases > 0 && fewer === yieldedCases, `the rule bites: fewer armed frames after the impact in ${fewer} of the ${yieldedCases} cases that yielded and broke nothing`);
+verdict(yieldedCases > 0 && fewer === yieldedCases, `the rule bites: at most a tenth of the old rule's armed frames after the impact in ${fewer} of the ${yieldedCases} cases that yielded and broke nothing`);
 verdict(brokeCases > 0 && brokeSame === brokeCases, `STEP A: as many armed frames as the old rule in ${brokeSame} of the ${brokeCases} cases that broke (today's full rule from the first break)`);
+verdict(latchRed > 0, `STEP A, the latch holds it: never latched (params.structLatch false), ${latchRed} of the ${brokeCases} cases that broke arm fewer frames than the old rule`);
 verdict(mutantRed > 0, `the load pass holds it: with the arm fraction at 2 the members leave the old rule's in ${mutantRed} of 9 cases`);
 const V = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '30_solver.js'), 'utf8');
 verdict(/\(structOld && \(DMG\.yields \|\| DMG\.dents\)\)/.test(V) && /const ARM_OLD = P_\.armOld === true, SCR_SLIDE = 0\.5, SCR_CLOSE = 0\.1;/.test(V) && /let structOld = ARM_OLD, scrapeO = false;/.test(V)
-  && /if \(!structOld && \(DMG\.breaks > 0 \|\| DMG\.cl\.length > 0 \|\| nFlr > 0 \|\| nTieL > 0 \|\| DMG\.tieBorn > 0 \|\| DMG\.holed > 0\)\) structOld = true;/.test(V), 'armFrame: a yield or a dent arms every frame only under params.armOld or once the structure has changed (STEP A)');
+  && /if \(STRUCT_LATCH && !structOld && \(DMG\.breaks > 0 \|\| DMG\.cl\.length > 0 \|\| nFlr > 0 \|\| nTieL > 0 \|\| DMG\.tieBorn > 0 \|\| DMG\.holed > 0\)\) structOld = true;/.test(V), 'armFrame: a yield or a dent arms every frame only under params.armOld or once the structure has changed (STEP A)');
 verdict(/scrapeO = true; if \(sp > SCR_SLIDE \|\| vc < -SCR_CLOSE\) scrape = true;/.test(V) && /const scr = structOld \? scrapeO : scrape; scrapeO = false;/.test(V), 'the scrape arms while the node slides or closes on the ground (any scrape once the structure has changed)');
 console.log('  (ms a step after the impact, new / old: ' + rows.join(', ') + ')');
 console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`);

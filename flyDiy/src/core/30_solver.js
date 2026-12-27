@@ -1737,8 +1737,9 @@ function makeSim(def, world) {
   // cut, so by the same counters). From the frame after it, today's full rule for the rest of the flight: a yield or a dent
   // arms every frame, and any scrape (scrapeO: any node but a wheel on the ground, the old reading, kept beside WS-681's) -
   // so a crash is today's to the bit from its first break (A0: when in doubt, today's full path). structOld starts as
-  // params.armOld (the gate's control) and a reset clears it
+  // params.armOld (the gate's control) and a reset clears it; params.structLatch false = never latched (GATE ARMLOAD's mutant only)
   let structOld = ARM_OLD, scrapeO = false;
+  const STRUCT_LATCH = P_.structLatch !== false;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -1758,7 +1759,7 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false; graceG = false;
     if (!DMG_ON) return;
-    if (!structOld && (DMG.breaks > 0 || DMG.cl.length > 0 || nFlr > 0 || nTieL > 0 || DMG.tieBorn > 0 || DMG.holed > 0)) structOld = true;   // WS-681 STEP A
+    if (STRUCT_LATCH && !structOld && (DMG.breaks > 0 || DMG.cl.length > 0 || nFlr > 0 || nTieL > 0 || DMG.tieBorn > 0 || DMG.holed > 0)) structOld = true;   // WS-681 STEP A
     const scr = structOld ? scrapeO : scrape; scrapeO = false;
     const armX = PEAK || _prN || _obstRecs.length || scr || waterDynamic();   // from outside: ends the grace
     if (spawnGrace > 0) {                        // SPAWN-GRACE: settling onto the drawn gear - the gear's load alone arms nothing
