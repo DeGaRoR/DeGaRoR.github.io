@@ -6,5 +6,5 @@ from A/flyDiy: L3 node tools/_steer_ident.js --a=$A/flyDiy --b=$B/flyDiy --tier=
 L4 node tools/_steernew_check.js --shard=2/4 (l4.log)
 L5 node tools/_steer_ident.js --a=$A/flyDiy --b=$A/flyDiy --envA=FLYDIY_STEER=new --ids=PILOT,PILOTCANFLY,TAKEOFF,TAXICLEAR,LINEUP,TAILWHEEL,UNIFY,SKIS,STAND --jobs=2 --out=$R/raw_new (l5.log)
 L6 (added by A0 REDS for Pilot) node tools/_steer_ident.js --a=$A/flyDiy --b=$B/flyDiy --tier=all --ids=PARTS,JOIN,PANELGEAR,GARAGEIDS --jobs=2 --out=$R/raw_a2 (l6.log); CUT at 2026-12-28T07:45Z if not done (WORKER-5 read 07:45 as UTC)
-relaunched at 21:51:29Z to add L6 (the first launch was stopped during L1/L2, its worktrees removed, nothing of it kept)
+relaunched at 21:51:52Z to add L6 (the first launch was stopped during L1/L2, its worktrees removed, nothing of it kept)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
