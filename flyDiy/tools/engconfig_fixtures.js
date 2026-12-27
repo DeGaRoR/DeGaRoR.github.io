@@ -29,7 +29,7 @@
 //     (rodSocket*, rodRootAft, bpPylon*), ARCHAEOPTERYX f8151b6de (aeroAftOver), ENGINE-COOLING cd8cfd601 (scoopRev, nacInlet),
 //     PROPER-COWLS 21633574a (gills), PHYSICS-AUDIT 2 1e5bf6e74 (wireSection), TAILWHEELS 3cfc6d101 / 270db62e5 (iv*), the
 //     null rows of the spec (tail.ctl, stabUp/Dn, bracing.section/jury)
-//   the crew figure's rows dum* -> pil*, cabWho: DUMMY-RETIRE 5a7642c30 (25 Oct)
+//   the crew figure's rows dum* -> pil*, cabWho: the crew figure retired, 5a7642c30 (25 Oct)
 //   the outfit's drawn/ctl and the lamp census off the card: G2809 billed as drawn 4a5581e8d (25 Oct, re-landed a18ba17c2)
 //   the last 1e-7 m of the tails and nacelles: the fin taper's and the nacelle step's own rounding
 // No field moved without one of these. GATE ENGCONFIG's 3 quad flight rows are not the files' (claude/ready/reds-quad-2-1).

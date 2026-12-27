@@ -172,7 +172,10 @@ function warmThenFrame(useOld) {
 // ---- 3. a bake links each program once -------------------------------------------------------------------
 {
   const B = boot(); const { THREE, renderer: R, ctx } = B; B.load(path.join('src', 'viewer', 'rock_map.js'));
-  const tex = n => { const t = new THREE.Texture(); t.image = { width: 4, height: 4, complete: true }; t.name = n; return t; };
+  // the maps as the game hands them over: a loaded picture, needsUpdate set (version > 0). Since BLACK ON A WARM RELOAD (c2712d4d8,
+  // 23 Dec) the rock map bakes only once every map is USABLE (rock_map.js update: version 0 binds an empty texture), so a map that
+  // was never marked loaded never bakes - the row read 0 links on that, not a re-link
+  const tex = n => { const t = new THREE.Texture(); t.image = { width: 4, height: 4, complete: true }; t.name = n; t.needsUpdate = true; return t; };
   const maps = [tex('a'), tex('b'), tex('c')], box = new THREE.BoxGeometry();
   // six subjects, three maps, two of them cut: two programs (plain, cut)
   const subj = (key, map, cut) => ({ c: { place: { cut } }, P: [{ key, r0: 1, parts: [{ geo: box, mat: { map } }] }] });
