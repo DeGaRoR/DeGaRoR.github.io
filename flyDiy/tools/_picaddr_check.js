@@ -71,6 +71,8 @@ function run(src, quiet) {
       if ((isFetch || isPic) && !/\b(addr|FLYDIY_ADDR|A)\(/.test(code) && !/\bua\)/.test(code)) raw.push(f + ':' + (i + 1));
     });
   }
+  // (PICHEAL: the two indexes go through one loader - loadIndex(file) - so its fetch is held to addr by name)
+  if (!/fetch\(addr\(file\)/.test(files['src/viewer/plane_thumb.js'] || '')) raw.push('src/viewer/plane_thumb.js:loadIndex');
   row('BUILDERS', !raw.length, Object.keys(files).length + ' files read: every picture / index / list address through PLANE_THUMB.addr' + (raw.length ? ' | RAW ' + raw.join(' ') : ''));
   // BUILD
   try {
@@ -111,7 +113,7 @@ if (SELF) {
   mut('addr that leaves every path plain (the old address)', s => { s.build = s.build.replace("if (h) return p + '?h=' + h;", "if (h) return p;").replace("? p + '?v=' + b : p;", "? p : p;"); return s; }, ['ADDR', 'STALE']);
   mut('the scenery index read raw', s => { s.files['src/viewer/world_boot.js'] = s.files['src/viewer/world_boot.js'].replace(/getSync\(\(window\.FLYDIY_ADDR[^;]*?index\.json'\)\)/, "getSync('media/scenery/' + ISL_ID + '/index.json')"); return s; }, ['BUILDERS']);
   mut('no idle update of the worker', s => { s.storage = s.storage.replace('if (!LAB) selfUpdate(r);', ''); return s; }, ['WORKER']);
-  mut('the thumbs index fetched raw again', s => { s.files['src/viewer/plane_thumb.js'] = s.files['src/viewer/plane_thumb.js'].replace("fetch(addr(BAKED + 'index.json')", "fetch(BAKED + 'index.json'"); return s; }, ['BUILDERS']);
+  mut('the thumbs index fetched raw again', s => { s.files['src/viewer/plane_thumb.js'] = s.files['src/viewer/plane_thumb.js'].replace("fetch(addr(file)", "fetch(file"); return s; }, ['BUILDERS']);
   mut('a fiche picture built raw', s => { s.files['src/viewer/fiche_board.js'] = s.files['src/viewer/fiche_board.js'].replace(/pics\[v\] = \(window\.FLYDIY_ADDR[^;]*;/, 'pics[v] = BAKED + b.pics[v];'); return s; }, ['BUILDERS']);
   mut('build.js without the map in the pages', s => { s.build = s.build.replace('window.FLYDIY_MEDIA_H=${JSON.stringify(MEDIA_H)};', ''); return s; }, ['BUILD']);
 }
