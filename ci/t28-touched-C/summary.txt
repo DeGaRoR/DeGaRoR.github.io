@@ -1,5 +1,5 @@
-RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 9 / FAIL 1 / NO VERDICT 18 / SKIPPED 3 (shards counted one by one)
-PROGRESS 22:05:26Z, ws565: [run_gates] 31/33 jobs done · running TAXICLEAR/3 666 s (the GATE lines print when its run ends)
+RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 18 / FAIL 3 / NO VERDICT 7 / SKIPPED 3 (shards counted one by one)
+PROGRESS 22:14:31Z, ws565: [run_gates] 32/33 jobs done · running APHONEST 135 s (the GATE lines print when its run ends)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
@@ -25,17 +25,24 @@ CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test
 STOL          GATE STOL: PASS
 PILOT         SKIPPED-TIMING (check(... dtq < 40): 'the first ap.stol read' timed by two Date.now() reads, test_pilot.js:697)
 TAKEOFF       GATE TAKEOFF: PASS
-TAXICLEAR     NO VERDICT (no section)
-GLIDE         NO VERDICT (no section)
-PLAN          NO VERDICT (no section)
-FLIGHTQ       NO VERDICT (no section)
-DESTTO        NO VERDICT (no section)
-ROUTE         NO VERDICT (no section)
-SKISEL        NO VERDICT (no section)
-DMGINST       NO VERDICT (no section)
-DESIGNCHECK   NO VERDICT (no section)
-DESIGNSIM     NO VERDICT (no section)
-BENCH         NO VERDICT (no section)
+TAXICLEAR     GATE TAXICLEAR: PASS
+      FAIL 1 list:128 (Twin Otter v2) has a footprint row
+      FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+      FAIL 1 list:131 (race Jojo) has a footprint row
+      FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+      FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+GLIDE         GATE GLIDE: PASS
+PLAN          GATE PLAN: PASS
+FLIGHTQ       GATE FLIGHTQ: FAIL (1)
+      FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
+DESTTO        GATE DESTTO: PASS
+ROUTE         GATE ROUTE: PASS
+SKISEL        GATE SKISEL: PASS
+DMGINST       GATE DMGINST: PASS
+DESIGNCHECK   GATE DESIGNCHECK: FAIL
+      FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+DESIGNSIM     GATE DESIGNSIM: PASS
+BENCH         GATE BENCH: PASS
 APHONEST      NO VERDICT (no section)
 ARCHETYPES    NO VERDICT (no section)
 MUDLADDER     NO VERDICT (no section)
