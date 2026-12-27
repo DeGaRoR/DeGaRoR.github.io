@@ -1,12 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T16:53:35Z (UTC)
+- updated: 2026-12-27T16:54:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
-- last progress: 16:53Z: reds-tw-3 STOPPED by REDS (count closed) @ bb35c067f, wt-tw3 removed; planes-piper-fl-1 running in its place: 7 short gates PASS on both trees, flights and band under way
-- queue: 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
+- last progress: 16:54Z: reds-tw-3 STOPPED by REDS (count closed) @ bb35c067f, wt-tw3 removed; planes-piper-fl-1 RUNNING @ aba0128b9 in its place (7 short gates PASS on both trees; flights, band, the other gates under way; full DERIVED last)
+- queue: 0. planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING (see running job)
+0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after planes-piper-fl-1 (reds-tw-3 STOPPED by REDS: count closed); its DONE releases the held jobs below (A0 REDS dropped plk-3)
+1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
 2c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - not started; FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
