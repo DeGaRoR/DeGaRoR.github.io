@@ -1,0 +1,13 @@
+# reds-v3c-10b (* A0 REDS 27 Dec, split by A0 13:50): the BACK HALF of reds-v3c-10 from its line 8, est 42 min real. Same tree a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3).
+# (from v3c-10) JOB reds-v3c-10: ref=a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 count (v2 minus deform-spawngrace-2 856f1b8187; every solver gate not yet read, the 32 whose numbers moved on 856f, the v2 readers, the unread rest), A0 27 Dec: 10 lists of equal length by last night's seconds; ~75 min; build first, never commit)
+git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3
+git checkout -q -f --detach a5d7d649bee8e0d25db41dbf9ed3c306165183da
+test "$(git rev-parse HEAD)" = a5d7d649bee8e0d25db41dbf9ed3c306165183da
+node tools/build.js   # testing only, NEVER commit
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGNOSE,PREMRASTER,CANDIDATES,PILOT,DESIGNCHECK,DMGINST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REALBAND,COOKWAIT,PLANETHUMB,DMGGLASS,HOTHIGH,ROUGHWHEEL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=KTX2,GEARFALL,SCENERYED,GREENGRASS,WEIGHT,HOUSE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLIP,LIVERYFRAME,PRICE,SPAWNSEAT,SPITFIX,LEAVES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,MUDCOAT,SKINMAT,STRUT,CGBAND,HULLOVER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGINE,FADES,CARS,POSTFX,ENGID,STEADY20
