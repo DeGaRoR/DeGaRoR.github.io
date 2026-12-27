@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T17:07:47Z (UTC)
+- updated: 2026-12-27T18:06:03Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: w15preset-1 (since 15:30Z). Queue empty after it.
+- state: ALIVE. BUSY: ktx2inert-1 (since ~18:10Z). Queue empty after it.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,10 +64,11 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- w15preset-1 (from * A0 REDS) branch tree 0fb8f8a715, then base d99873f0c9, from its top -> claude/ci-results-w15preset-1. RUNNING since 15:30:33Z. Branch tree gates done 16:54Z (PARTIAL pushed, 4f4e17f88): TAXICLEAR FAIL (13) on 1 shard + 3 PASS, LINEUP FAIL (3), PILOT PASS x3, PILOTMATRIX PASS, COMMITHYGIENE PASS; W15PRESET NO VERDICT (ETIMEDOUT at 1800 s beside the others) -> re-run ALONE at --jobs=1 (long timer) after the base tree, per the A0 default. Now: the branch's _w15preset_check.js --show, then the base tree.
+- ktx2inert-1 (from * A0 REDS, Garage-phone, for 29 Dec) ref 7dd17e9374 (claude/ktx2inert-1), fresh worktree, HEAD verified: COMMITHYGIENE (before the build), build, _ktx2_check.js --selftest (break list word for word), KTX2 -> claude/ci-results-ktx2inert-1, push after each step. RUNNING since ~18:10Z. Nothing skipped.
 ## Queue (in order)
-- w15preset-1's W15PRESET re-run alone (branch tree), then empty.
+- (empty: stand by after ktx2inert-1)
 ## Finished
+- w15preset-1: STOPPED by REDS (Pilot: superseded by w15to-3) 18:04:19Z -> claude/ci-results-w15preset-1 (91ac2f3a1). Branch 0fb8f8a715 complete: TAXICLEAR FAIL (13) on 1 shard + 3 PASS, LINEUP FAIL (3), PILOT PASS x3, PILOTMATRIX PASS, COMMITHYGIENE PASS, W15PRESET NO VERDICT (ETIMEDOUT 1800 s in run_gates; the branch's own _w15preset_check.js --show, alone, printed GATE W15PRESET: FAIL (1), row (c) '0 of 21 moved'). Base d99873f0c9: cut mid-run, NO VERDICT. Worktree removed.
 - reds-v3c-9 (front: file lines 1-6, A0's word): REDS V3C 9 DONE 15:30:33Z -> claude/ci-results-reds-v3c-9 (037b36b72). PASS 5 / FAIL 4 / NO VERDICT 0 / SKIPPED 0. FAIL: BUILT (the tree as committed: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js), DMGGEAR, TERRAINMATCH, SKISARDENT (1). PASS: COMMITHYGIENE, DERIVED list:58, SIMWORKER-PAGE, PARKED, PATCHWORKER.
 - steer-table-1: DROPPED here ~14:10Z, never started at W9 (A0 REDS: moved to W3, which already writes its branch; nothing pushed there by W9).
 - tak-ab-1: STOPPED on A0's word 27 Dec, 12:53:21Z -> claude/ci-results-tak-ab-1 (ce650d828). master 129e7b9ce3: TAKEOFF FAIL, FLIGHTQ FAIL (1), LINEUP FAIL (3), PILOTMATRIX PASS. B4-v1 856f1b8187: TAKEOFF PASS, FLIGHTQ FAIL (1), LINEUP FAIL (1), PILOTMATRIX PASS. B4-v3 a5d7d649be: cut mid-run, NO VERDICT for all 4.
