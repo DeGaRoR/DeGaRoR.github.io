@@ -5,3 +5,4 @@ start UTC: 2026-12-27T07:31:39Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, one lane
 commands: each non-# line of the list, with bash from flyDiy/; the ids DMGDETERMINISM|DMGCERT are taken out of their --only lists (browser/timing: the cloud node-only rule)
+end UTC: 2026-12-27T08:51:30Z (STOPPED)

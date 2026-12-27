@@ -6,3 +6,5 @@ line 02 start 07:31:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 02 exit 0 07:38:46Z
 line 03 start 07:38:48Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 03 exit 0 08:14:12Z
+line 04 start 08:14:14Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGGEAR,SKISEL,DMGWIND
+STOPPED at 08:51:30Z in line 04, by A0 REDS's order (the Brutus-4 merged tree contains GROUND-CEIL; reds-b4c-9 replaces it). Line 04 was cut ~30 min in (partial under stopped/); lines 05-06 not run.
