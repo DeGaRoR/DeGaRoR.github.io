@@ -1,0 +1,5 @@
+job cabinfx-1-card from * Game (26 Dec ~19:3xZ)
+ref 72b9b92752eee26941ddbb90f97e61c1207db46b (72b9b9275 (claude/cabinfx-1, B16))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-27T07:08:58Z
+NOTE: * Game's command: 'node tools/build.js && git checkout -f && HEAD check && node tools/run_gates.js --all --jobs=2', then the same battery on the base e1957d192a. Run here as: line 1 = the build, the checkout -f and the HEAD check, word for word (NB: checkout -f restores every tracked file, built files included, so the gates run on the ref's committed build); then --all's 534 gates less the browser and timing gates (named in skipped), with --no-build (the build is line 1), in lines of 40 at --jobs=2, and the memory-heavy gates alone at --jobs=1 (16 GB box). An OOM / no-GATE gate gets one lone rerun.
