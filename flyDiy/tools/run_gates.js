@@ -1197,6 +1197,11 @@ const GATES = [
   // ENGUNITS E0 (CONFIG-GENERIC-STUDY v3): the engine units are a list (derived, never written in E0) and every official
   // card's spec is byte-identical to master's with E0's three layers at the base (the game's load chain, A/B)
   { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
+  // ENGUNITS-SELFTEST (MOUNT-2, A0 + REDS 27 Dec): the wing engine's bearer rows (check 6) proven able to go red - the BUILT core
+  // broken three ways (G3501's 500 kg exemption back, a bearer that does not grow, a light engine under the class tube),
+  // each must turn a row red, the core as built all green. A stale tools/flight_core.js (its body-sha256 not its src/core's)
+  // is NO VERDICT, never a pass (REALBAND's trap). ~10 s
+  { id: 'ENGUNITS-SELFTEST', file: '_engunits_check.js', argv: ['--selftest-bearer'], tier: 'core', wall: 120 },
   // ENGUNITS E1m: every leg of an engine mount the garage draws ends on the structure the flown frame hangs that engine on
   { id: 'MOUNTMATCH', file: '_mountmatch_check.js', tier: 'core', wall: 600 },
   // ENGUNITS E3: the cockpit's levers and dials, the lever keys and the engine voices for any number of engines; up to four = the

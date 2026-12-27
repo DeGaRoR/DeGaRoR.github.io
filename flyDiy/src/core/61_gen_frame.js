@@ -2128,7 +2128,10 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
     const cgA = S.engCgAft;
     const farN = (a, b) => Math.hypot(P[a][0] - P[b][0], P[a][1] - P[b][1],
                                       P[a][2] - P[b][2]) > 0.05;
-    const hangEngine = (e, mountNodes, anchors, z, mEng, mProp, aMul) => {
+    // (MOUNT-2, 27 Dec: lumpAnc - a wing pair's CG locator legs to the bay's spar nodes are the nacelle's structure lumped
+    // onto the spar box, as the fans beside them (G2367): no Euler. On the Twin Otter v2 they read 1.5-4.1 of a thin
+    // tube's buckling load standing. Their k, mass and length are untouched: the flight is the same to the bit)
+    const hangEngine = (e, mountNodes, anchors, z, mEng, mProp, aMul, lumpAnc) => {
       if (cgA == null) {
         for (const n of mountNodes) pt(n, (mEng + mProp) / mountNodes.length);
         return;
@@ -2136,7 +2139,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
       const CG = N(e.x + (e.pushes ? -cgA : cgA), e.y, z, 'CGE');
       const locOpt = aMul > 1 ? { noMass: true, aMul } : { noMass: true };     // G3501
       for (const q of mountNodes.concat(anchors))
-        if (farN(CG, q)) B(CG, q, 'fus', false, 'inner', true, locOpt);
+        if (farN(CG, q)) B(CG, q, 'fus', false, 'inner', true, lumpAnc && anchors.indexOf(q) >= 0 ? Object.assign({ lump: true }, locOpt) : locOpt);
       pt(CG, mEng);
       for (const n of mountNodes) pt(n, mProp / mountNodes.length);
     };
@@ -2283,10 +2286,18 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           let iB = Math.max(0, Math.min(F.length - 1, iA + (ST[iA].x > xSt ? -1 : 1)));
           if (iB === iA) iB = Math.max(0, iA - 1);
           const rA = F[iA], rB = F[iB];
+          // (MOUNT-2, 27 Dec, A0: "every wing engine's bearer is as strong as its engine is heavy" - the body's stubs too.
+          // The Be-103's ~85 kg Rotax 915 side hung on the 59 kg Rotax's tubes: its CG locator legs at 1.5 x their limit
+          // parked, 3.6 x on a 1 m/s landing; the boat lab's list was in no standing gate. The stub truss and the legs to
+          // its ring corners are the stub pylon's structure LUMPED onto the rings (as the wing pair's fans, G2367): no
+          // Euler, the section in proportion past the reference. Strength only: k, c, the mass and the bill as built)
+          const mSideB = engDryM + Math.max(propMassOf(iE), propMassOf(LAYF ? i + 1 : 1));
+          const bearB = (R.mountHeavyKg > 0 && mSideB > (R.mountRefKg || 59)) ? mSideB / (R.mountRefKg || 59) : 1;
+          const LUMPB = bearB > 1 ? { lump: true, aMul: bearB } : { lump: true };
           for (const [n, o] of [[NL, 'L'], [NR, 'R']]) {
             const anc = [rA['T' + o], rA['B' + o], rB['T' + o], rB['B' + o]].filter(q => q != null);
-            for (const q of anc) BM(n, q);
-            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)));
+            for (const q of anc) B(n, q, 'fus', false, null, true, LUMPB);
+            hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], anc, P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)), bearB, true);
           }
           engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
           if (LAYF) engCowl.push([NL, NL], [NR, NR]);
@@ -2307,7 +2318,11 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         // (ENGUNITS E2: an engine placed by itself - the free list - has its bearer in proportion from the reference up: a 160 kg
         // engine hung on the 59 kg one's tubes broke two of them as the aeroplane settled on its wheels. The fixed layouts
         // keep the rule they were built by)
-        const bearA = (R.mountHeavyKg > 0 && mSide > (LAYF && S.engLayout === 'free' ? (R.mountRefKg || 59) : R.mountHeavyKg)) ? mSide / (R.mountRefKg || 59) : 1;
+        // (MOUNT-2, 27 Dec: EVERY wing engine past the reference has its bearer in proportion, the fixed layouts too - the
+        // 500 kg knee (G3501) left the Twin Otter v2's ~165 kg PT6 side on the 59 kg Rotax's 74 mm2 tubes, and its post
+        // (1.9 m, engine to foot) buckled standing at 5.1 x its limit, GATE STANDYIELD list:128. Strength only - the
+        // damage section A; k, c, the mass and the bill stay as built, so every card flies the same to the bit)
+        const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg || 59)) ? mSide / (R.mountRefKg || 59) : 1;
         for (const [n, o, ft] of [[NL, 'L', feet && feet[0]],
                                   [NR, 'R', feet && feet[1]]]) {
           const W = wf[o];
@@ -2316,14 +2331,17 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           // spar box (they reach the bay's far end: 1.15-1.71 m on the twin, where a real nacelle bolts a short mount
           // to its spar fittings) - not a thin tube of the class's section: no Euler (30_solver dmgMember, as the
           // strut fan's hidden members). Measured: the twin's ENGL-WR (1.71 m) buckled at 4.52 kN, 1.47 x 23.361's limit
-          // torque, against its certified 8.69 kN. The post keeps its tube
+          // torque, against its certified 8.69 kN. The post too, since MOUNT-2 (below)
           // G3501 (DC3-BUILD): above GEN_RULES.mountHeavyKg a side, every bearer member's section in proportion to
           // the side's engine (aMul); below it the calls are today's, to the bit
           const LUMP = bearA > 1 ? { lump: true, aMul: bearA } : { lump: true };
           const BMb = bearA > 1 ? (a, b2, vis) => B(a, b2, 'fus', false, vis || null, true, { aMul: bearA }) : BM;
           for (const q of ring) B(n, q, 'fus', false, null, true, LUMP);
           if (ft != null) {
-            BMb(n, ft);                                  // the post
+            // the post: lumped too (MOUNT-2, 27 Dec - 'the post keeps its tube' read it as one 74 mm2 tube 1.9 m long on
+            // the Twin Otter v2, the lower chord of a nacelle cantilevered ahead of the spar: it is the nacelle's structure,
+            // as the fans; k and the mass as built)
+            B(n, ft, 'fus', false, null, true, bearA > 1 ? { lump: true, aMul: bearA } : { lump: true });
             for (const q of ring) B(ft, q, 'fus', false, 'inner', true, LUMP);
             // a box's own cap can sit where the foot does (an engine drawn
             // exactly on a station, on the spar) — a zero-length member is
@@ -2337,7 +2355,7 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
           // a whole engine a side — at its CG when the row knows one, on the
           // nacelle node otherwise (the mirror's z is the node's own)
           hangEngine({ x: e.x, y: e.y, pushes: e.pushes }, [n], ring,
-                     P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)), bearA);
+                     P[n][2], engDryM, propMassOf(o === 'L' ? iE : (LAYF ? i + 1 : 1)), bearA, true);
         }
         engNodes.push(NL, NR); engIdx.push(iE, LAYF ? i + 1 : 1);
         if (LAYF) engCowl.push([NL, NL], [NR, NR]);
