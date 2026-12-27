@@ -1,0 +1,4 @@
+deform-mount3-2 (A0 REDS; out claude/ci-results-deform-mount3), WORKER-10, its own container, no helper
+ref claude/scratch-deform-mount3-2 81a0bd08ff17fb79356b26ea561eca2672fe6d93, HEAD 81a0bd08ff17fb79356b26ea561eca2672fe6d93
+start 2026-12-27T14:22:24Z; nproc 4; node v22.24.0
+command: bash /tmp/dm3_run_node.sh from the repo root = ci_tools/deform-mount3/run.sh with DMGCERTCOST (SKIPPED-TIMING) and DMGDETERMINISM (SKIPPED-BROWSER) taken out of its P1/P2 lists, nothing else changed (diff in run_sh.diff); run.sh refuses to run from flyDiy/ ('run from the repo root')
