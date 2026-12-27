@@ -163,6 +163,17 @@ function check(app, say) {
     ok(a1 === 7.2 && a2 === 7.6 && a3 === 0.5 && a4 === 0.06 && a5 === 0.06, '5b the cut set and followed, CAM_NEAR given back; a near the wheel set (0.06) left alone, none under CAM_NEAR',
       [a1, a2, a3, a4, a5].join(' / '));
   }
+  // 5c. B22e: the cut's depth - the main piece's front node along the view (the eye's depth axis), never another piece's
+  const cfrS = grabFn('function crashFront(');
+  ok(!!cfrS, '5c crashFront found');
+  if (cfrS) {
+    const mk = b => new Function('let ccBest = ' + b + '; const sim = { n: 5, p: [-2, 0, 0, 0, 0.5, 0, 1.5, 0, 0.3, 4, 0, 0, 0, 2.5, 0] }, WK = { dm: { pc: [1, 1, 1, 2, 1] } };\n' + cfrS + '\nreturn crashFront;')();
+    const side = mk(1)({ p: [0, 0, 0], az: 0, el: 0, dist: 10 }), top = mk(1)({ p: [0, 0, 0], az: 0, el: Math.PI / 2, dist: 10 }), all = mk(-1)({ p: [0, 0, 0], az: 0, el: 0, dist: 10 });
+    const ang = mk(1)({ p: [0, 0, 0], az: Math.PI, el: 0, dist: 10 });
+    ok(Math.abs(side - 8.5) < 1e-9 && Math.abs(top - 7.5) < 1e-9 && Math.abs(all - 6) < 1e-9 && Math.abs(ang - 8) < 1e-9,
+      '5c the cut\'s depth: the main piece\'s front node along the view (side 8.5, from above 7.5, from behind 8), every node with no pieces (6), never a piece that flew off',
+      'side ' + side + ', top ' + top + ', behind ' + ang + ', all ' + all);
+  }
   // 6. the wiring
   const cf = bodyAt(app, 'function crashCamFrame(yU, D)'), fc = bodyAt(app, 'function flCamera()');
   ok(!!fc && fc.indexOf('crashCamFrame(yU, D)') > 0 && fc.indexOf('crashCamFrame(yU, D)') < fc.indexOf("if (cam.mode === 'chase') {"), '6 the crash camera runs before the chase writes its heading');
@@ -175,7 +186,7 @@ function check(app, say) {
   ok(/if \(cam\.mode === 'chase' \|\| cam\.mode === 'wing'\) azT = az \+ wrapPi\(azT - az\);/.test(app) && /flChaseH = flChaseH == null \? h : flChaseH \+ Math\.max\(-CHASE_TURN/.test(app), '6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN');
   const tb = bodyAt(app, 'function crashTreeBlock(px, py, pz)');
   ok(!!tb && /world\.treeHits/.test(tb) && /R = Math\.max\(1\.5, \(top - foot\) \/ 3\)/.test(tb) && /block: askTrees \? crashTreeBlock\(/.test(app) && /S\.treeT >= 0\.2/.test(app), '6 the trees: world.treeHits\' drawn trunks as crown cylinders, asked ~5 Hz');
-  ok(!!cf && /crashNear\(S\.cut && !C\.hand \? S\.dist - r - C\.cutPad : 0\);/.test(cf), '6 B22b: the cut while S.cut and the eye its own, short of the wreck by its half size and cutPad');
+  ok(!!cf && /crashNear\(S\.cut && !C\.hand \? crashFront\(S\) - C\.cutPad : 0\);/.test(cf), '6 B22b/e: the cut while S.cut and the eye its own, cutPad short of the wreck\'s front node');
   ok(!!cf && /'tower'\) \{ crashNear\(0\); return false; \}/.test(cf) && /C\.hand = null; crashNear\(0\); return false; \}/.test(cf) && /if \(!C\.S\) crashNear\(0\);/.test(cf), '6 B22b: CAM_NEAR given back on a view of its own, on flying on, with no crash camera');
   { const ex = cf ? cf.indexOf('if (!C.S) {') : -1, pre = ex > 0 ? cf.slice(0, ex) : '';
     ok(ex > 0 && !/agl = hudAgl\(\)/.test(cf) && (pre.match(/hudAgl\(\)/g) || []).length === 1 && /onBack = yU\[1\] < 0\.2 && hudAgl\(\) < 6;/.test(pre),
@@ -218,8 +229,10 @@ if (SELF) {
   trial('a tree that never asks the cut', a => a.replace('if (tree && elT >= P.elTree) { cut = true; break; }', 'if (tree && elT >= P.elTree) { break; }'));
   trial('a tree that lifts the eye over the canopy again', a => a.replace('elT = Math.min(gnd ? P.elTop : Math.max(P.elTree, elT), elT + 0.12);', 'elT = Math.min(P.elTop, elT + 0.12);'));
   trial('the near kept on a view of its own', a => a.replace("'tower') { crashNear(0); return false; }", "'tower') { return false; }"));
-  trial('the cut under the hand', a => a.replace('crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);', 'crashNear(S.cut ? S.dist - r - C.cutPad : 0);'));
-  trial('a cut that eats the wreck', a => a.replace('crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);', 'crashNear(S.cut && !C.hand ? S.dist + r : 0);'));
+  trial('the cut under the hand', a => a.replace('crashNear(S.cut && !C.hand ? crashFront(S) - C.cutPad : 0);', 'crashNear(S.cut ? crashFront(S) - C.cutPad : 0);'));
+  trial('a cut that eats the wreck', a => a.replace('crashNear(S.cut && !C.hand ? crashFront(S) - C.cutPad : 0);', 'crashNear(S.cut && !C.hand ? crashFront(S) + C.cutPad : 0);'));
+  trial('the cut to every piece\'s front', a => a.replace('if (pc && pc[i] !== ccBest) continue;', ''));
+  trial('the cut to the back node', a => a.replace('; if (d > m) m = d; }', '; if (-d > m) m = -d; }'));
   trial('a crashNear that gives back a near it never set', a => a.replace('if (want === C.near) return;\n    if (want) setNear(want); else if (C.near) setNear(CAM_NEAR);', 'if (want) setNear(want); else setNear(CAM_NEAR);'));
   trial('the ground asked every frame again', a => a.replace('const crashed = !!(flDmg && flDmg.crashed), onBack = yU[1] < 0.2 && hudAgl() < 6;', 'const crashed = !!(flDmg && flDmg.crashed), agl = hudAgl(), onBack = agl < 6 && yU[1] < 0.2;').replace('yU[1] > 0.5 && hudAgl() > 10)', 'yU[1] > 0.5 && agl > 10)'));
   trial('a pause turns the crash camera again', a => a.replace('    if (running) {   // B22d', '    if (true) {   // B22d'));

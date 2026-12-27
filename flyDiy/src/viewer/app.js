@@ -23019,13 +23019,16 @@
   }
   // B22: the crash camera's frame (crashPose above): true = it placed the eye this frame (flCamera writes nothing more)
   const ccP = [0, 0, 0];
+  let ccBest = -1;   // B22e: crashPiece's main piece (D.pc's id; -1: no pieces, every node is the wreck)
   function crashPiece(D) {   // the largest piece still in one (D.pc: each node's piece, 0 the core) - its centre and half size
     const p = sim.p, n = sim.n, Dm = WK.dm;
+    ccBest = -1;
     if (!Dm || !Dm.pc || !(Dm.nPc > 1)) { const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
     const cnt = new Uint32Array(Dm.nPc); for (let i = 0; i < n; i++) { const q = Dm.pc[i]; if (q >= 0 && q < Dm.nPc) cnt[q]++; }
     let best = 0; for (let q = 1; q < Dm.nPc; q++) if (cnt[q] > cnt[best]) best = q;
+    ccBest = best;
     let x = 0, y = 0, z = 0, m = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) { x += p[i * 3]; y += p[i * 3 + 1]; z += p[i * 3 + 2]; m++; }
-    if (!m || !Number.isFinite(x + y + z)) { const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
+    if (!m || !Number.isFinite(x + y + z)) { ccBest = -1; const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
     ccP[0] = x / m; ccP[1] = y / m; ccP[2] = z / m;
     let r = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) r = Math.max(r, Math.hypot(p[i * 3] - ccP[0], p[i * 3 + 2] - ccP[2]));
     return Math.max(1, r);
@@ -23059,6 +23062,17 @@
   // risen to elTree and a tree still between - THE NEAR PLANE CUTS THE CROWNS AWAY: nothing nearer than the wreck's front (its
   // distance less its half size less cutPad) is drawn while the crash camera holds the eye; CAM_NEAR given back on every way
   // out (a view of its own, the hand, it flies on, a new flight) - and only a near this camera set (C.near)
+  // B22e (A0 27 Dec, film6: 'from 1.8 s a wing tip through the leaves' - the crown the wreck lies in stood inside S.dist - r):
+  // the cut goes to the main piece's FRONT NODE along the view (the eye's own depth axis), the skin's cutPad short of it - it
+  // never slices the frame and cuts deeper than the half size wherever the wreck is thin along the view (nose- or tail-on)
+  function crashFront(S) {
+    const p = sim.p, n = sim.n, Dm = WK.dm, pc = ccBest >= 0 && Dm && Dm.pc ? Dm.pc : null;
+    const c = Math.cos(S.el), ux = c * Math.cos(S.az), uy = Math.sin(S.el), uz = c * Math.sin(S.az);
+    let m = -Infinity;
+    for (let i = 0; i < n; i++) { if (pc && pc[i] !== ccBest) continue;
+      const d = (p[i * 3] - S.p[0]) * ux + (p[i * 3 + 1] - S.p[1]) * uy + (p[i * 3 + 2] - S.p[2]) * uz; if (d > m) m = d; }
+    return Number.isFinite(m) ? S.dist - m : 0;
+  }
   function crashNear(n) {
     const C = CRASH_CAM, want = n > CAM_NEAR ? n : 0;
     if (want === C.near) return;
@@ -23093,7 +23107,7 @@
       crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
     }
     target.set(S.p[0], S.p[1], S.p[2]);
-    crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);                                         // B22b: the crowns between cut away (the eye stays)
+    crashNear(S.cut && !C.hand ? crashFront(S) - C.cutPad : 0);                                      // B22b/e: the crowns between cut away, to the wreck's front node (the eye stays)
     if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
     else { S.az = az; S.el = el; S.dist = dist; }                                                    // the player's: it only follows the piece
     return true;
