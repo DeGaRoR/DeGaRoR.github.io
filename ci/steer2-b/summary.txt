@@ -1,0 +1,1 @@
+QUEUED 2026-12-27T21:55:57Z - steer2-b at [CLOUD] WORKER-9, the priority job: starts as soon as t28-touched-C is DONE (ws565 at 27/33 gate jobs), before savecyc 3-4. SKIPPED-BROWSER: DMGDETERMINISM (L3), CARDS (L6). L6 is cut at 06:45Z (A0's 07:45; A0's clock reads UTC+1).
