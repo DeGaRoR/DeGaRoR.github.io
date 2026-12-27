@@ -1,1 +1,1 @@
-RUNNING since 2026-12-27T03:18:13Z: 2 step line(s) in steps.txt
+STOPPED again by WORKER-5 at 03:28:07Z, part-way (the -4 side built, shards 0-1 running): * A0 REDS sent deform-grace5 'right after picfix-mask-3, before eqv-2'. deform-eqv reruns from its start right after deform-grace5. stopped_partial/ is not a result.
