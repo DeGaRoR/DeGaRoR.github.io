@@ -1,0 +1,4 @@
+17c17
+< node tools/run_gates.js --no-build --jobs=2 --verbose --only=STANDYIELD,ENGUNITS,ENGUNITS-SELFTEST,MOUNT,MOUNTMATCH,GEN,DMGHULL,DMGCERT,FLEET,FLEX,ULTRALIGHT > $O/gates.txt 2>&1; echo "  gates rc $? $(date +%T)" >> $O/steps.txt
+---
+> node tools/run_gates.js --no-build --jobs=2 --verbose --only=STANDYIELD,ENGUNITS,ENGUNITS-SELFTEST,MOUNT,MOUNTMATCH,GEN,DMGHULL,FLEET,FLEX,ULTRALIGHT > $O/gates.txt 2>&1; echo "  gates rc $? $(date +%T)" >> $O/steps.txt
