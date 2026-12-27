@@ -1,0 +1,11 @@
+{
+ "file": "builds/candidates/dc3_2026-10.json",
+ "legDrop": 0.66,
+ "twLeg": null,
+ "sink": "absent",
+ "wheelR": 0.57,
+ "twR": 0.385,
+ "gen.drag.gear": 0.7431489,
+ "gen.gearDCdA": 0.48472489999999996,
+ "note": "def.spec.gear (the built def), else the loaded spec.gear; drag: def.params.gen.drag.gear and gen.gearDCdA"
+}
