@@ -1,0 +1,2 @@
+line 00 start 06:34:21Z: node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+line 00 exit 0 06:34:32Z
