@@ -1,7 +1,7 @@
 RUNNING reds-plk-5: batch 5 of 14 since 2026-12-26T23:46:13Z
 SIMWORKER-PAGE PASS
-DESTTO (not run yet)
-ARCHETYPES (not run yet)
+DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)
 ENGHEADS-PAGE (not run yet)
 DESIGNCHECK (not run yet)
 TANKMOUNT (not run yet)
@@ -55,4 +55,143 @@ TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100)
 DMGSCUFF SKIPPED SKIPPED-TIMING (tools/_dmg_scuff_check.js:239 yes(r.placeUs < 3 && r.tick2000.worst < 25) by hrtime; plk/README.txt puts timing gates in the box set)
 TUTORFLY SKIPPED SKIPPED-BROWSER (_tutorfly_check.js > story_run.js > flight_script.js > page_rig.js opens Chrome; node-only worker)
 
-totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 5 / not run yet 49 of 55
+totals: PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 5 / not run yet 47 of 55
+
+== every FAIL / NO VERDICT row, word for word:
+--- DESTTO: FAIL
+   shard 0: GATE DESTTO: PASS
+   shard 1: GATE DESTTO: FAIL
+      FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+   shard 2: GATE DESTTO: PASS
+--- ARCHETYPES: FAIL
+   shard 0: GATE ARCHETYPES: PASS
+   shard 1: GATE ARCHETYPES: PASS
+   shard 2: GATE ARCHETYPES: FAIL (3)
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+   shard 3: GATE ARCHETYPES: PASS
+
+== DESTTO: its last 60 lines (of 72), verbatim, from G5.log:
+  store:cub: 1 failed (163 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1315 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (464.4 s) ---
+ltd:floats: ok (259 s) [shard 2/3]
+  ltd:twinFloats: ok (205 s) [shard 2/3]
+DESTTO: 0 failure(s), 464 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 369 s, ARCHETYPES/1 6 s
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 399 s, ARCHETYPES/1 36 s
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 429 s, ARCHETYPES/1 66 s
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 459 s, ARCHETYPES/1 96 s
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 489 s, ARCHETYPES/1 126 s
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 519 s, ARCHETYPES/1 156 s
+[run_gates] 3/7 jobs done · running ARCHETYPES/0 549 s, ARCHETYPES/1 186 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 217 s, ARCHETYPES/2 20 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 247 s, ARCHETYPES/2 50 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 277 s, ARCHETYPES/2 80 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 307 s, ARCHETYPES/2 110 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 337 s, ARCHETYPES/2 140 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 367 s, ARCHETYPES/2 170 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 397 s, ARCHETYPES/2 200 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 427 s, ARCHETYPES/2 230 s
+[run_gates] 4/7 jobs done · running ARCHETYPES/1 457 s, ARCHETYPES/2 260 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 290 s, ARCHETYPES/3 2 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 320 s, ARCHETYPES/3 32 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 350 s, ARCHETYPES/3 62 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 380 s, ARCHETYPES/3 92 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 410 s, ARCHETYPES/3 122 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 440 s, ARCHETYPES/3 152 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 470 s, ARCHETYPES/3 182 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 500 s, ARCHETYPES/3 212 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 530 s, ARCHETYPES/3 242 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 560 s, ARCHETYPES/3 272 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 590 s, ARCHETYPES/3 302 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 620 s, ARCHETYPES/3 332 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 650 s, ARCHETYPES/3 362 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 680 s, ARCHETYPES/3 392 s
+[run_gates] 5/7 jobs done · running ARCHETYPES/2 710 s, ARCHETYPES/3 422 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 452 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 482 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 512 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 542 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 572 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 602 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 632 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 662 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 692 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 722 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 752 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 782 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 812 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 842 s
+[run_gates] 6/7 jobs done · running ARCHETYPES/3 872 s
+
+== ARCHETYPES: its last 60 lines (of 292), verbatim, from G5.log:
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.6/50 · LD 9.5/12 · TORun 147.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.1/50 · LD 7.9/12 · TORun 109.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
