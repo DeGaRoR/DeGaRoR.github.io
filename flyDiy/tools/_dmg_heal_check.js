@@ -25,6 +25,10 @@
 //   5 after each Fly again and after the shed's roll-out, no cowl triangle drawn collapsed, and no record on a cowl
 //     bucket holds one collapsed in its idx0.
 //   node tools/_dmg_heal_check.js --selftest   also runs window.FLYDIY_B12_OLD (the collapse as it was): the cowl row red
+// C RUNS ON ITS OWN PAGE (--part=cowl), the Cub just rolled out: after the wing strike and path B every skin record was
+// already made with the cowl whole, so on that page the old collapse poisoned nothing and the selftest's b12old run stayed
+// green (deform-b12b, W6 27 Dec: GATE DMGHEAL-SELFTEST FAIL - the selftest doing its job). On a fresh page 3 of the 5
+// cowl records are made after the first panel leaves, as in the game's first crash of a session
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
 const { spawnSync } = require('child_process');
@@ -68,9 +72,9 @@ function cowlState(W) {
 
 // ============================================================ THE CHILD: one page
 async function child() {
-  const out = arg('out'), fault = arg('fault', '');
+  const out = arg('out'), fault = arg('fault', ''), part = arg('part', 'ab');
   const { openPage } = require('./_page_node.js');
-  const R = { fault, errors: [] };
+  const R = { fault, part, errors: [] };
   const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, BUILD), 'utf8') };
   const P = await openPage({ quiet: true, storage, query: 'simw=1&damage=1', workers: /sim_host\.js/ });
   const W = P.win;
@@ -86,6 +90,7 @@ async function child() {
     for (let i = 0; i < 600 && !live(); i++) await P.frames(1); R.live = live(); }
   if (!R.live) { R.errors = P.errors.slice(0, 20); fs.writeFileSync(out, JSON.stringify(R)); P.close(); process.exit(0); }
   const FP = W.FLIGHT_PROBE, DS = () => (W.FLYDIY_DMG_STATE ? W.FLYDIY_DMG_STATE() : null);
+  if (part === 'ab') {
   // ---- the wing strike (30 m/s, 4 m up, a trunk 40 m ahead 2.5 m off the centreline)
   const strike = async () => {
     W.FLYDIY_SKINBREAK = true; FP.setManual(true);
@@ -122,6 +127,8 @@ async function child() {
   for (let i = 0; i < 30; i++) await P.frames(1);
   { let stale = 0; for (const Rr of allB) if (Rr.dead) for (let t = 0; t < Rr.nt; t++) if (Rr.dead[t] >= 2) stale++;
     R.pathB = Object.assign({ sameModel: FP.model() === m0, live: live(), oldRecsStale: stale, rollResets: W.FLYDIY_ROLL_RESETS | 0 }, recState(W)); }
+  }
+  if (part === 'cowl') {
   // ---- C, THE COWL (b12): the nose strike twice with Fly again, then a strike -> the shed -> roll out
   const nose = async () => {
     W.FLYDIY_SKINBREAK = true; FP.setManual(true);
@@ -151,6 +158,7 @@ async function child() {
   { const n0 = tripN(); W.document.getElementById('bGo').click(); await P.until(() => tripDone('rollout', n0), 900000); for (let i = 0; i < 600 && !live(); i++) await P.frames(1); }
   for (let i = 0; i < 30; i++) await P.frames(1);
   R.cowl.after.push(Object.assign({ at: 'the shed, roll out', live: live() }, cowlState(W)));
+  }
   const s1 = SW() ? SW().state() : null;
   R.workerErrors = s1 && s1.errors ? s1.errors.slice(0, 10) : [];
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
@@ -159,9 +167,9 @@ async function child() {
 }
 
 // ============================================================ THE PARENT
-function runChild(fault) {
-  const out = path.join(os.tmpdir(), 'dmgheal_' + process.pid + (fault ? '_' + fault : '') + '.json');
-  const a = [__filename, '--child=1', '--out=' + out]; if (fault) a.push('--fault=' + fault);
+function runChild(fault, part) {
+  const out = path.join(os.tmpdir(), 'dmgheal_' + process.pid + (fault ? '_' + fault : '') + '_' + part + '.json');
+  const a = [__filename, '--child=1', '--out=' + out, '--part=' + part]; if (fault) a.push('--fault=' + fault);
   const r = spawnSync(process.execPath, ['--max-old-space-size=6000'].concat(a), { stdio: ['ignore', 'inherit', 'inherit'], timeout: 3600 * 1000 });
   if (r.status !== 0 || !fs.existsSync(out)) return { failed: 'child exit ' + r.status + (r.signal ? ' ' + r.signal : '') };
   const R = JSON.parse(fs.readFileSync(out, 'utf8')); fs.unlinkSync(out); return R;
@@ -170,6 +178,7 @@ function judge(R, say, rows) {
   const f = [], bad = (row, m) => { f.push(m); rows[row] = false; };
   if (R.failed) { bad('page', R.failed); return f; }
   if (!R.live) { bad('page', 'the roll-out never went live under the worker'); return f; }
+  if (R.part !== 'cowl') {
   say('  crash 1 (the wing strike): ' + JSON.stringify(R.crash));
   say('  the skin off: ' + JSON.stringify(R.off));
   say('  the fresh flight, the skin on: ' + JSON.stringify(R.fresh));
@@ -178,7 +187,9 @@ function judge(R, say, rows) {
   say('  path B (crash -> the shed -> roll out): ' + JSON.stringify(R.pathB || null));
   if (R.pathB && R.pathB.sameModel && (R.pathB.deadTris > 0 || R.pathB.oldRecsStale > 0)) bad('heal', 'THE GAME PATH (crash -> the shed -> roll out) KEEPS THE LAST CRASH TEARS on the same flown model: ' + R.pathB.deadTris + ' torn held, ' + R.pathB.oldRecsStale + ' in its records');
   if (R.fresh && (R.fresh.deadTris > 0 || R.fresh.cutIdx > 0)) bad('heal', 'THE LAST CRASH\'S TEARS ON THE FRESH FLIGHT: ' + R.fresh.deadTris + ' torn in ' + R.fresh.deadRecs + ' records, ' + R.fresh.cutIdx + ' triangles cut from the drawn index');
-  // C, the cowl (b12)
+  }
+  // C, the cowl (b12), on its own page
+  if (R.part === 'cowl') {
   const CW = R.cowl;
   say('  C the cowl (nose strikes, Fly again x2, then the shed): ' + JSON.stringify(CW || null));
   if (!CW || CW.strikes.length < 3 || CW.after.length < 3) bad('cowl', 'the cowl case did not run');
@@ -189,6 +200,7 @@ function judge(R, say, rows) {
       if (a.cut > 0 || a.recPoison > 0) bad('cowl', 'THE COWL STAYS OFF (' + a.at + '): ' + a.cut + ' of ' + a.tris + ' cowl triangles drawn collapsed, ' + a.recPoison + ' records holding ' + a.recPoisonTris + ' collapsed in their as-built index');
     }
   }
+  }
   if ((R.errors || []).length || (R.workerErrors || []).length) bad('errors', 'errors: page ' + JSON.stringify(R.errors).slice(0, 300) + ', worker ' + JSON.stringify(R.workerErrors).slice(0, 200));
   return f;
 }
@@ -196,16 +208,17 @@ function parent() {
   const say = m => console.log(m);
   if (argv.includes('--selftest')) {
     say('DMGHEAL selftest: the heal as it was (held records only) must turn the heal row red');
-    const rows = {}, R = runChild('heldonly'), f = judge(R, say, rows), red = rows.heal === false;
+    const rows = {}, R = runChild('heldonly', 'ab'), f = judge(R, say, rows), red = rows.heal === false;
     say('  ' + (red ? 'ok  ' : 'FAIL') + '  the fault turned the heal row red' + (f.length ? ': ' + f.join(' | ') : ''));
     say('DMGHEAL selftest: the collapse as it was (window.FLYDIY_B12_OLD) must turn the cowl row red');
-    const rows2 = {}, R2 = runChild('b12old'), f2 = judge(R2, say, rows2), red2 = rows2.cowl === false && rows2.page !== false;
+    const rows2 = {}, R2 = runChild('b12old', 'cowl'), f2 = judge(R2, say, rows2), red2 = rows2.cowl === false && rows2.page !== false;
     say('  ' + (red2 ? 'ok  ' : 'FAIL') + '  the fault turned the cowl row red' + (f2.length ? ': ' + f2.join(' | ') : ''));
     const ok = red && red2;
     console.log('GATE DMGHEAL-SELFTEST: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1);
   }
   say('GATE DMGHEAL - a wreck\'s tears never reach the next flight (dev.html?simw=1&damage=1, the user\'s Cub)');
-  const rows = {}, R = runChild(''), fails = judge(R, say, rows);
+  const rows = {}, R = runChild('', 'ab'), fails = judge(R, say, rows);
+  const RC = runChild('', 'cowl'); for (const m of judge(RC, say, rows)) fails.push(m);
   for (const m of fails) say('  FAIL  ' + m);
   if (!fails.length) say('  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it; the nose strikes threw the cowl and every flight after drew it whole');
   console.log('GATE DMGHEAL: ' + (fails.length ? 'FAIL' : 'PASS'));
