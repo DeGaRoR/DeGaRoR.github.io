@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T11:10:05Z (UTC)
+- updated: 2026-12-27T11:19:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-b12r-1 HERE
-- last progress: 11:10Z truex-rb-1 queued last
+- last progress: 11:19Z engmix-5/6 dropped by their owner
 - queue: reds-b12r-1 (* A0 REDS: claude/scratch-reds-b4b12 96dac4b3f4, the cowl-fix readers; the 15:00 freeze hangs on it; 7 lines): RUNNING HERE since 10:59Z; DMGDETERMINISM out of its line (browser page part), run after alone in its no-browser mode
 reds-b4c-5b (* A0 REDS: 856f1b8187 split 5b; 9 lines): after b12r-1, chained; DMGGLASS = SKIPPED-BROWSER
 truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED again 10:57Z; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole LAST, after b4c-5b, chained
@@ -13,7 +13,7 @@ truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take by the gate's own --w
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
-engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
+engmix-5 / engmix-6 (* Engines · heat): DROPPED by their owner on A0's word (11:2xZ), neither started. REDS later asked for engmix-6 at the very end; not queued, since its owner withdrew it - it runs here if * Engines · heat re-sends it.
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
 
 ## With helpers / alongside
@@ -163,6 +163,7 @@ engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the 
 - standyield2-proof (* A0 REDS; 07:00Z-07:07Z): DONE live e1957d192a 4 PASS / 1 FAIL (list:12 dc3 parked 1066 yields), 689abf256a 5 PASS; all NEG rows ok; out 96d89c7ee
 - reds-b4c-7: MOVED to W10 by REDS before start
 - truex-rf-1 (* A0 REDS; 9910100de5; 10:27Z-10:46Z): DONE PLANELISTS PASS, REALREFS PASS, REALBAND FAIL (c172v2 moved: height 2.97626 -> 2.91089, length 8.04 -> 7.93); 161 numbers move > 0.5 %; out df073d239
+- engmix-5: DROPPED by * Engines · heat before start (pushed note); engmix-6: withdrawn by its owner before queueing
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
