@@ -7,3 +7,4 @@ L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY,D
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAGES,INTROSTATE,CERTPACE,PHONEFX,WXMENU,DMGINTEGRITY
 L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGTORQUE,CREWSEATS,GEOPARITY,HEATNET,CTXRESTORE,SUBSTEP
 L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WHEELSIZE,WINGROWS,RWYKIT,PODEDITOR,WEATHER,FIT
+L10 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STRIPGROUND,ROCKDARK,IDLEPROP,TARR,HANGAR

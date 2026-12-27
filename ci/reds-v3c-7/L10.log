@@ -1,0 +1,117 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STRIPGROUND,ROCKDARK,IDLEPROP,TARR,HANGAR
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WIPLINE,STRIPGROUND,ROCKDARK,IDLEPROP,TARR,HANGAR
+# HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da checked; UTC start 2026-12-27T13:27:37Z
+=== IDLEPROP ===
+ok     1. flown at full throttle the thrust is the law's own (1025.1 N at 30 m/s; no idle term: x (1 - 1))
+  ok     1. standing with the throttle closed the thrust is zero (0.0e+0)
+  ok     2. the throttle closed at 30 m/s: -76.5 N = -0.05 x q A (-76.5)
+  ok     2. half throttle: half the law's less half the idle drag (474.3 N)
+  ok     2. sim.idleDragAt is that drag (76.5 N)
+  (no engine switch on the sim API from here: the dead-engine row read through genPropIdleK)
+  ok     3. a piston's fixed pitch: run 0.05, dead 0.1, stopped 0.04
+  ok     3. an electric motor's, driven or not: 0.03
+  ok     3. a governed propeller: 0.05 turning, 0.02 on a dead engine
+  ok     3. no propeller, no drag
+  ok     3. flown, an electric build with the throttle closed: -46.9 N = -0.03 x q A
+  ok     4. at the cruise throttle (0.690) the thrust is the cruise drag (625 against 625 N)
+  ok     4. the approach's available thrust carries the idle drag (1129 = 1074 + 55 N)
+  ok     4. ...and so does its drag (526 N)
+the stock's best glide: clean 9.65, throttle closed 8.76, engine dead 8.08
+  ok     5. dead < closed < clean, and the dead-engine glide within a quarter of the clean one
+  ok     6. thirty seconds flown with the throttle closed stay finite (the thrust down to -121 N, the wash finite)
+GATE IDLEPROP: PASS
+=== TARR ===
+86/86 checks
+GATE TARR: PASS
+=== ROCKDARK ===
+ok   1 the ground's read of the far stones is the one this gate computes
+  ok   1 a far stone is drawn as the grey mark, not as its picture, and the read knows it  (grey 0.220,0.200,0.175, known 1.000)
+  ok   1 its outline is broken by a noise fixed to the ground
+  ok   1 the ground gets the strength rock_map.js sets  (brightness x0.85, 0.8 of the way)
+  ok   1 a far stone's mark is at most 15 % darker than the ground round it, on any ground  (the most 12.0 % on dark forest)
+  ok   2 a bush's sprite is mixed as before
+  ok   3 every strip stone has its shade  (1820 shades, 1820 stones)
+  ok   3 WS-577: a stone cell draws one set of shades - no far level (per stone, the far copy is in the same batch), or one holding the same shades as its near level  (0 far shades, 1820 near)
+  ok   3 the ground under a strip's stones is at most 15 % darker, shades over one another counted  (the most 12.0 %, 39509 points under two or more)
+  ok   4 each shade lies on its stone's outline at the ground, as long and as wide  (off centre 0.0 %, size x1.35 - 1.35 of the outline, 1820 stones paired)
+  ok   SELF-TEST the far tone at half the ground's brightness is seen  (40.0 %)
+  ok   SELF-TEST the old 0.5 shade is seen  (the most 50.0 %, size to x1.35)
+  ok   SELF-TEST shades that do not share are seen  (the most 40.0 %, size to x1.35)
+  ok   SELF-TEST a shade of another shape than its stone is seen  (the most 12.0 %, size to x4.91)
+GATE ROCKDARK: PASS
+=== WIPLINE ===
+CATALOGUE
+PASS 15 catalogue rows (bound 14: the Wipline line 1450 to 13000)
+PASS every row: the fineness fitted to its flotation inside [-0.7, 1], then scaled to its displacement (length x0.955-0.965, width x its square, the height the row's)
+
+DRAWN
+PASS the drawn hull is closed and wound outward on every preset
+PASS the drawn hull's volume matches the physics loft within 1 %
+PASS the keel bar, the sister keelsons and the chine straps are closed strips
+PASS the water rudder blade is the hull's own area, its foot wrDepth under the stern keel
+PASS the paddle lies along the inboard flank of the forebody
+
+REFERENCE (FLOAT_GEN.REF: RULE = design rule, INF = inferred; the catalogue rows above are CAT)
+   the 2350 afterbody, step -> stern (u = fraction of its length): u 0.0: 0.246 m2 (0.82), 0.43 m deep, 0.68 m wide; u 0.1: 0.228 m2 (0.76), 0.40 m deep, 0.68 m wide; u 0.2: 0.211 m2 (0.70), 0.38 m deep, 0.68 m wide; u 0.3: 0.193 m2 (0.64), 0.35 m deep, 0.68 m wide; u 0.4: 0.172 m2 (0.58), 0.32 m deep, 0.66 m wide; u 0.5: 0.151 m2 (0.50), 0.30 m deep, 0.64 m wide; u 0.6: 0.129 m2 (0.43), 0.27 m deep, 0.60 m wide; u 0.7: 0.107 m2 (0.36), 0.25 m deep, 0.56 m wide; u 0.8: 0.086 m2 (0.29), 0.22 m deep, 0.51 m wide; u 0.9: 0.066 m2 (0.22), 0.19 m deep, 0.44 m wide; u 1.0: 0.047 m2 (0.16), 0.17 m deep, 0.37 m wide
+PASS every row inside the reference: sternpost 7-9 deg on a straight keel, stern >= 0.25 of the step's depth and 0.45-0.65 of the width, the deck held to the aft bar, mid-afterbody >= 0.45 of the step section, afterbody 0.3-0.45 of the volume
+
+FIXTURE (the Cessna 172 on Wipline 2350s, joined)
+PASS the frame flies the spec's own Wipline record: Wipline 2350, L 5.97 m, 55.2 kg a hull (gross 957 kg)
+   at rest: L/W 1.000, draft at the step 0.317 m, trim 0.05 deg, roll 0.12 deg
+PASS the settle stays finite
+PASS the water carries the 172: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.317 m (bound 0.15-0.45)
+PASS trim 0.05 deg at rest, level or nose-up (bound -1..10)
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+=== HANGAR ===
+1492 checks
+GATE HANGAR: PASS
+=== STRIPGROUND ===
+ok  seed 0  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 0  A0    main  hdg  113 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morford Airfield
+ok  seed 0  A1    main  hdg   23 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelham Field
+ok  seed 0  A2    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunford Field
+ok  seed 0  A3    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Berton Field
+ok  seed 0  A4    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 0  A5    strip hdg   68 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Ulv Strip
+ok  seed 0  A6    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 1  A0    main  hdg   45 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Weswesford Field
+ok  seed 1  A1    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelholstad Field
+ok  seed 1  A2    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morwick Field
+ok  seed 1  A3    main  hdg  113 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morholford Field
+ok  seed 1  A4    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 1  A5    strip hdg  135 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 1  A6    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  A7    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 2  A0    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Holvik Field
+ok  seed 2  A1    main  hdg   45 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Wesdorf Field
+ok  seed 2  A2    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 2  A3    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  A4    strip hdg   45 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Brekk Strip
+ok  seed 2  A5    strip hdg  113 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 3  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 3  A0    main  hdg    0 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Mordalfield Airfield
+ok  seed 3  A1    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Dalvik Field
+ok  seed 3  A2    main  hdg  158 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Rosstad Field
+ok  seed 3  A3    strip hdg    0 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 3  A4    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+IDLEPROP  PASS     3.0 s
+TARR      PASS     1.2 s
+ROCKDARK  PASS     3.9 s
+WIPLINE   PASS     7.8 s
+HANGAR    PASS     1.4 s
+STRIPGROUND PASS     5.7 s
+total             23.0 s
+wall              12.6 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T13:27:49Z; OOM kills during: 0
