@@ -1,5 +1,4 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 13 of 13 lines done; updated 04:18:51Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -90,3 +89,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   CLOUDSOFT SKIPPED-BROWSER
 
 counts so far: PASS 55 / FAIL 7 / NO VERDICT 0 / SKIPPED 1
+REDS PLK 8 DONE: PASS 55 / FAIL 7 / NO VERDICT 0 (SKIPPED 1)
