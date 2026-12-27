@@ -1,0 +1,3 @@
+reds-v3c-10b: FAIL. 36 gates listed: 34 run, 2 SKIPPED-BROWSER (COOKWAIT, DMGGLASS - not counted as passes).
+Of the 34 run: 31 PASS, 3 FAIL - CANDIDATES, DESIGNCHECK (line 6), REALBAND (line 7). (HOTHIGH's run also prints GATE HH-GEN: PASS.)
+Their FAIL rows are verbatim in summary.txt; each line's full log is line_NN.log. Lines 1-5 (fetch, checkout, HEAD check, build, run_gates_long.js) exit 0.

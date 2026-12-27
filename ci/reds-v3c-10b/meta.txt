@@ -1,0 +1,8 @@
+ref: claude/ci-input-brutus4-3
+sha: a5d7d649bee8e0d25db41dbf9ed3c306165183da
+list: b4c/reds-v3c-10b.txt at claude/reds-full-jobs c7e3fb966b5b096247b5198bb6338d8ab4f241b3 (11 command lines)
+cmd: each line as given, bash from flyDiy/; COOKWAIT and DMGGLASS taken out of their --only (they open Chrome): SKIPPED-BROWSER
+build: a3d1a229138d (local only, never committed; run_gates_long.js written by line 5, local, never committed)
+start: 2026-12-27T12:51:43Z
+end: 2026-12-27T13:38:22Z
+node: v22.24.0
