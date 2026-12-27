@@ -1,0 +1,5 @@
+MASS twin_otter_v2_2026-12-24.json | bearer members 28, 60.16 m, largest A 207.1 mm2 | steel past the 74 mm2 tube: 62.86 kg (the build 3801.1 kg)
+MASS dc3_2026-10.json | bearer members 36, 92.96 m, largest A 1112.1 mm2 | steel past the 74 mm2 tube: 757.56 kg (the build 10989.6 kg)
+MASS baron_2026-12-20.json | bearer members 36, 31.29 m, largest A 112.9 mm2 | steel past the 74 mm2 tube: 9.55 kg (the build 1264.6 kg)
+MASS lazair_2026-12-04.json | bearer members 28, 28.51 m, largest A 73.9 mm2 | steel past the 74 mm2 tube: 0.00 kg (the build 275.8 kg)
+MASS build_v7_ultralight_2026-09-05_floats.json | bearer members 28, 28.57 m, largest A 73.9 mm2 | steel past the 74 mm2 tube: 0.00 kg (the build 474.6 kg)
