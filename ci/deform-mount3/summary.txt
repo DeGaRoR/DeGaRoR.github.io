@@ -1,0 +1,1 @@
+QUEUED deform-mount3 on WORKER-10 (11:21Z 27 Dec): right after reds-b4c-7a (running, est. done ~12:30Z). Ref 24a72d33cd (worktree made). Run from the REPO ROOT (run.sh refuses flyDiy/). DMGCERTCOST (TIMING, P1) and DMGDETERMINISM (BROWSER, P2) are taken out of its lists here (node-only worker); everything else as written. PARTIAL pushed the moment run.sh writes it, then DONE.
