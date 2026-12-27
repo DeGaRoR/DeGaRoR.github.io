@@ -1,0 +1,5 @@
+JOB reds-b12r-2 (* A0 REDS (the 15:00 freeze hangs on it); claude/scratch-reds-b4b12); list b4c/reds-b12r-2.txt on claude/reds-full-jobs 58f4e508af986a4ea480863ab650dc1a4810d579 (copied: list.txt); ref 96dac4b3f4405edb48d7cfa4783885db269e7c81 ; HEAD in its own worktree: 96dac4b3f4405edb48d7cfa4783885db269e7c81
+start 2026-12-27T11:27:17Z; RUNNING
+each line from flyDiy/ in order; the build is never committed; stop at 9999Z (9999 = none)
+line_<n>.txt = output of list line n (line 1 is the list's header comment); a gate killed or without a GATE line: once more alone --jobs=1 (rerun_<G>.txt)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine

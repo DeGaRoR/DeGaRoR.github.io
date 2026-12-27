@@ -1,1 +1,3 @@
-DROPPED 2026-12-27T11:24:30Z - reds-b12r-2 never started at [CLOUD] WORKER-9. A0 REDS's order: it moved to W5.
+RUNNING reds-b12r-2 - PASS 1 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+== line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+  COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
