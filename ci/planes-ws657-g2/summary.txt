@@ -1,9 +1,9 @@
-RUNNING planes-ws657-g2 (partial: a) and b) done; ARCHETYPES has no verdict yet, its one uncapped rerun alone is queued on WORKER-4)
+PARKED planes-ws657-g2 (21:53Z) by A0 (A0 REDS' Brutus-4 order) until Brutus-4 is read: a) and b) are done and below; ARCHETYPES has NO VERDICT (cut at its 3600 s timeout in the --jobs=1 battery) and its one uncapped rerun alone is PARKED, not run.
 ref 48f63c0d7bc7ca2c995f21309309730f3e521213 HEAD 48f63c0d7bc7ca2c995f21309309730f3e521213
 
 a) verdict lines:
    GATE TAILWHEEL: FAIL (5)
-   ARCHETYPES: NO VERDICT (cut at its 3600 s timeout in the --jobs=1 battery: "ARCHETYPES FAIL 3600.1 s", no GATE line); one rerun alone, every timeout 3 h, is queued on WORKER-4
+   ARCHETYPES: NO VERDICT (cut at its 3600 s timeout in the --jobs=1 battery: "ARCHETYPES FAIL 3600.1 s", no GATE line); its one rerun alone (every timeout 3 h) is PARKED by A0 until Brutus-4 is read
    GATE COMMITHYGIENE: PASS
 
 a) every FAIL line (battery, gates.log):
