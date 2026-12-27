@@ -1,1 +1,9 @@
-QUEUED 2026-12-27T08:22:35Z - steer-table-1 at [CLOUD] WORKER-9: LOW priority, after reds-gcc-2 and w15preset-1; stops at 14:55Z wherever it is. Ref 4243ef3888da1c85ed6ae93b78f0669429228d11 checked out (HEAD verified).
+RUNNING steer-table-1 (WORKER-3 box, own container, no helper; taken over from W9 by A0's order) on 4243ef3888da1c85ed6ae93b78f0669429228d11 (claude/pilot-steer-probe-1)
+cmd (from flyDiy/, after node tools/build.js): node tools/_steer_table_probe.js . 0.8 <out>/steer_table.json   (K = the probe's default 0.8; no other K was named)
+
+== the table (stdout):
+
+== meta:
+sha: 4243ef3888da1c85ed6ae93b78f0669429228d11
+out: claude/ci-results-steer-table-1 (on top of W9's QUEUED commit d6c97d390a)
+14:21:47 HEAD 4243ef3888da1c85ed6ae93b78f0669429228d11 (tree /workspace/wt-planes-ws332-r1-b3, checkout -f + clean)
