@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T11:36:22Z
+# WORKER-1 status, 2026-12-27T11:41:09Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-b12s-1  ref=626a7daeffd569a106bc100ce686a9ca7c014588
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -936,6 +937,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:20Z A0 REDS: reds-b4c-1 lines 1-15 DONE (11:08Z; 856f1b818): PASS 56 / FAIL 8 / NO VERDICT 0 (no NO VERDICT to retry). FAIL rows: BUILT (before the build, expected); CLOUDSOFT, TREESHEETS, IMPSHARE (page_rig call over 150 s, line 5 with 3 chrome memory kills - re-read alone next in b4c-browser-reread); BOOTLIFT FAIL (1) (hard = 1.5 s from the world on - never lifted while steps land); TAILWHEEL FAIL (1): I down and out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20); LINEUP FAIL (1): jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - calm 0.0 m/s, taxi 404 m; FLEX FAIL (1 shard of 3): a material built to fold folds (its cantilever over 8 %). DERIVED 5/5 PASS; every other gate PASS. Line 16 (BOOTLIFT alone --jobs=1; free -m before it: 14081 MB free) running, ~24 min; then DONE pushed, then b4c-browser-reread, then eg-2.
 - 11:36Z A0 REDS: Brutus-4 v3 order taken. b4c-browser-reread DROPPED: it had only built and started CLOUDSOFT (0 other node/Chromium, 15007 MB available) - STOPPED pushed (a5dbffd11, no verdicts), worktree removed. reds-v3c-1 STARTED 11:36Z: ref a5d7d649b claude/ci-input-brutus4-3, list d2c9f6527 b4c/reds-v3c-1.txt (47 gates in 14 lines incl. the retry line), BUILT,COMMITHYGIENE before the build, build, then its lines in order (priority lines 1-2 first), a push after every line. Then reds-eg-2 (18 of 22 planes kept), then fullt4-8.
 - 11:36Z A0 REDS: REDS B4C 1 DONE: PASS 56 / FAIL 8 / NO VERDICT 0 (claude/ci-results-reds-b4c-1 98f0687f4; 856f1b818). The 8 FAIL as posted at 11:2xZ (BUILT expected, CLOUDSOFT, TREESHEETS, IMPSHARE, BOOTLIFT, TAILWHEEL, LINEUP, FLEX). Line 16: BOOTLIFT ALONE --jobs=1 (14081 MB free before, 0 memory kills during): FAIL (1) again, the same row word for word: hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails [hard timeout], 8 virtual s) - so BOOTLIFT is a real red, not memory.
+- 11:41Z A0 REDS: reds-b12s-1 (URGENT, decision 13:45Z) taken: ref 626a7daef claude/scratch-reds-v3b12, list 2668707181 b4c/reds-b12s-1.txt, its OWN worktree (wt-job-reds-b12s-1; the v3c one is kept untouched); build, flight_core body-sha256, DMGHEAL+CRASHCAM, DMGHEAL --selftest first, then the rest, a push after every line. v3c-1 had started at 11:36Z: BUILT FAIL (expected, before the build), COMMITHYGIENE PASS, built; its line 4 (GARAGETAPS, DMGCRASHUI, ALTIPORT, UNIFY, DMGDRIVE, LOAD; 12 shards) is running - by last runs' timings it ends around 12:05-12:15Z; then PAUSED is pushed, b12s-1 runs (~45-60 min, done before 13:45Z), then v3c-1 resumes at line 5.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
