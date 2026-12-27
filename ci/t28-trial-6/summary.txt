@@ -1,4 +1,4 @@
-RUNNING t28-trial-6 - line 3: PASS 60 / FAIL 1 / NO VERDICT 1 of 62 gates
+DONE t28-trial-6 - line 3: PASS 60 / FAIL 1 / NO VERDICT 1 of 62 gates
 HEAD 5a234fac4df5bc8212981251a8bfde059a3420fd
 line 1 (BEFORE the build) COMMITHYGIENE: GATE COMMITHYGIENE: PASS   1.8 s
 line 2 build: exit 0 at 19:51:33Z | build id line: build ec25ffd0be72 (575 named inputs), 2710 ms
