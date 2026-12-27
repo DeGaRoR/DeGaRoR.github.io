@@ -2,3 +2,4 @@ discfree-1 (A0 REDS), WORKER-10, its own container, no helper
 ref claude/discfree-1 11e4f12a194fb3df7767837ee9a87833df3d7bf5, HEAD 11e4f12a194fb3df7767837ee9a87833df3d7bf5
 start 2026-12-27T19:11:57Z; nproc 4; node v22.24.0
 steps from flyDiy/: 1 run_gates --no-build --jobs=1 --verbose --only=COMMITHYGIENE (before the build); 2 node tools/build.js; 3 node tools/_fades_check.js --selftest; 4 run_gates --no-build --jobs=2 --verbose --only=FADES,PLANEFICHE,UISMOKE,GARAGEFIRST; any FAIL again on master d33acdc92add8539aa7f694afcf668b2d31b4bf0 (own worktree, built). All 5 gates node (classify2): nothing skipped.
+end 2026-12-27T19:15:06Z

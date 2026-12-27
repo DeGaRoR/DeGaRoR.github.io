@@ -11,3 +11,15 @@ step 4 (FADES,PLANEFICHE,UISMOKE,GARAGEFIRST): exit 0
   PLANEFICHE | GATE PLANEFICHE: PASS
   UISMOKE | GATE UISMOKE: PASS
   GARAGEFIRST | GATE GARAGEFIRST: PASS
+
+== every GATE line
+  step1.log: GATE COMMITHYGIENE: PASS
+  step3_selftest.log: GATE FADES
+  step3_selftest.log: GATE FADES: PASS
+  step4.log: GATE UISMOKE: PASS
+  step4.log: GATE GARAGEFIRST: PASS
+  step4.log: GATE FADES
+  step4.log: GATE FADES: PASS
+  step4.log: GATE PLANEFICHE: PASS
+
+== FAIL rows, word for word

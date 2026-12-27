@@ -1,4 +1,4 @@
-RUNNING discfree-1: step 4 done
+DONE discfree-1 (WORKER-10, 19:15:06Z): failed: none
 HEAD 11e4f12a194fb3df7767837ee9a87833df3d7bf5 (claude/discfree-1; parent d33acdc92a)
 
 step 1 (COMMITHYGIENE, before the build): exit 0; GATE COMMITHYGIENE: PASS
@@ -14,3 +14,15 @@ step 4 (FADES,PLANEFICHE,UISMOKE,GARAGEFIRST): exit 0
   PLANEFICHE | GATE PLANEFICHE: PASS
   UISMOKE | GATE UISMOKE: PASS
   GARAGEFIRST | GATE GARAGEFIRST: PASS
+
+== every GATE line
+  step1.log: GATE COMMITHYGIENE: PASS
+  step3_selftest.log: GATE FADES
+  step3_selftest.log: GATE FADES: PASS
+  step4.log: GATE UISMOKE: PASS
+  step4.log: GATE GARAGEFIRST: PASS
+  step4.log: GATE FADES
+  step4.log: GATE FADES: PASS
+  step4.log: GATE PLANEFICHE: PASS
+
+== FAIL rows, word for word
