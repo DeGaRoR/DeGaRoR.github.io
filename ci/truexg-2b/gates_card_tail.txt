@@ -1,40 +1,40 @@
-tools/flight_core.js (5415.4 KB), index.html (22084.0 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 351ffc7e4de0 (512 named inputs), 3259 ms
-[run_gates] 0/40 jobs done · running BETA 30 s, FETCHQUIET 30 s
-[run_gates] 1/40 jobs done · running BETA 60 s, MISSIONFEAS 8 s
-[run_gates] 1/40 jobs done · running BETA 90 s, MISSIONFEAS 38 s
-[run_gates] 1/40 jobs done · running BETA 120 s, MISSIONFEAS 68 s
-[run_gates] 1/40 jobs done · running BETA 150 s, MISSIONFEAS 98 s
-[run_gates] 1/40 jobs done · running BETA 180 s, MISSIONFEAS 128 s
-[run_gates] 1/40 jobs done · running BETA 210 s, MISSIONFEAS 158 s
-[run_gates] 1/40 jobs done · running BETA 240 s, MISSIONFEAS 188 s
-[run_gates] 1/40 jobs done · running BETA 270 s, MISSIONFEAS 218 s
-[run_gates] 1/40 jobs done · running BETA 300 s, MISSIONFEAS 248 s
-[run_gates] 1/40 jobs done · running BETA 330 s, MISSIONFEAS 278 s
-[run_gates] 1/40 jobs done · running BETA 360 s, MISSIONFEAS 309 s
-[run_gates] 1/40 jobs done · running BETA 390 s, MISSIONFEAS 339 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 369 s, WINGFLEX 28 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 399 s, WINGFLEX 58 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 429 s, WINGFLEX 88 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 459 s, WINGFLEX 118 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 489 s, WINGFLEX 148 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 519 s, WINGFLEX 178 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 549 s, WINGFLEX 208 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 579 s, WINGFLEX 238 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 609 s, WINGFLEX 268 s
-[run_gates] 2/40 jobs done · running MISSIONFEAS 639 s, WINGFLEX 298 s
-[run_gates] 3/40 jobs done · running WINGFLEX 328 s, PILOT/0 12 s
-[run_gates] 3/40 jobs done · running WINGFLEX 358 s, PILOT/0 43 s
-[run_gates] 3/40 jobs done · running WINGFLEX 388 s, PILOT/0 73 s
-[run_gates] 3/40 jobs done · running WINGFLEX 418 s, PILOT/0 103 s
-[run_gates] 3/40 jobs done · running WINGFLEX 448 s, PILOT/0 133 s
-[run_gates] 3/40 jobs done · running WINGFLEX 478 s, PILOT/0 163 s
-[run_gates] 3/40 jobs done · running WINGFLEX 508 s, PILOT/0 193 s
-[run_gates] 3/40 jobs done · running WINGFLEX 538 s, PILOT/0 223 s
-[run_gates] 3/40 jobs done · running WINGFLEX 569 s, PILOT/0 253 s
-[run_gates] 3/40 jobs done · running WINGFLEX 599 s, PILOT/0 283 s
-[run_gates] 4/40 jobs done · running WINGFLEX 629 s, PILOT/1 20 s
-[run_gates] 5/40 jobs done · running PILOT/1 50 s, PILOT/2 13 s
-[run_gates] 5/40 jobs done · running PILOT/1 80 s, PILOT/2 43 s
-[run_gates] 5/40 jobs done · running PILOT/1 110 s, PILOT/2 73 s
-[run_gates] 5/40 jobs done · running PILOT/1 140 s, PILOT/2 103 s
-[run_gates] 5/40 jobs done · running PILOT/1 170 s, PILOT/2 133 s
+  FAIL SELF-TEST 413 / 425 mutations caught
+GATE AUDIO: FAIL (15)
+(exit code 1)
+=== PILOT ===
+--- shard 0/3 (292.9 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 66 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (220.2 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (293.6 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PHONEFX ===
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+[run_gates] 11/40 jobs done · running DERIVED/0 251 s, DERIVED/1 5 s
+[run_gates] 11/40 jobs done · running DERIVED/0 281 s, DERIVED/1 35 s
+[run_gates] 11/40 jobs done · running DERIVED/0 311 s, DERIVED/1 65 s
+[run_gates] 11/40 jobs done · running DERIVED/0 341 s, DERIVED/1 95 s
+[run_gates] 11/40 jobs done · running DERIVED/0 372 s, DERIVED/1 125 s
+[run_gates] 11/40 jobs done · running DERIVED/0 402 s, DERIVED/1 155 s
+[run_gates] 11/40 jobs done · running DERIVED/0 432 s, DERIVED/1 186 s
+[run_gates] 11/40 jobs done · running DERIVED/0 462 s, DERIVED/1 216 s
+[run_gates] 11/40 jobs done · running DERIVED/0 492 s, DERIVED/1 246 s
+[run_gates] 11/40 jobs done · running DERIVED/0 522 s, DERIVED/1 276 s
+[run_gates] 11/40 jobs done · running DERIVED/0 552 s, DERIVED/1 306 s
+[run_gates] 11/40 jobs done · running DERIVED/0 582 s, DERIVED/1 336 s
+[run_gates] 11/40 jobs done · running DERIVED/0 612 s, DERIVED/1 366 s
+[run_gates] 11/40 jobs done · running DERIVED/0 642 s, DERIVED/1 396 s
+[run_gates] 11/40 jobs done · running DERIVED/0 672 s, DERIVED/1 426 s
+[run_gates] 11/40 jobs done · running DERIVED/0 702 s, DERIVED/1 456 s
+[run_gates] 11/40 jobs done · running DERIVED/0 732 s, DERIVED/1 486 s
+[run_gates] 11/40 jobs done · running DERIVED/0 762 s, DERIVED/1 516 s
+[run_gates] 11/40 jobs done · running DERIVED/0 792 s, DERIVED/1 546 s
+[run_gates] 11/40 jobs done · running DERIVED/0 822 s, DERIVED/1 576 s
