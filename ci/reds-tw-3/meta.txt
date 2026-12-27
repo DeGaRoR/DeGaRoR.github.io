@@ -1,0 +1,7 @@
+job reds-tw-3 (from * A0 REDS; A0: GROUND-CEIL first, twbig by 13:30Z; WORKER-8, own container, no helper)
+FRESH START: the older partial run on claude/ci-results-reds-tw-3 (f6256f0ed, 00:35Z, another runner's RUNNING (queued) line, 0 gates) is not used; this run is pushed on top of it, no force
+ref 93347d7daa04f2610e9749f83c41121993b5a3eb (planes-twbig-1); git rev-parse HEAD: 93347d7daa04f2610e9749f83c41121993b5a3eb
+start 2026-12-27T14:12:58Z; nproc 4; node v22.24.0
+commands: each line of tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 (13 lines, comment line left out), with bash from flyDiy/; all 41 gates node only (none SKIPPED)
+line 1 start 2026-12-27T14:13:52Z
+line 1 end 2026-12-27T14:13:56Z exit 0
