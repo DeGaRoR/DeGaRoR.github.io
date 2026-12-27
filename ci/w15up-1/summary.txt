@@ -1,10 +1,24 @@
 RUNNING w15up-1
 HEAD df255e9aa866dad138725820935a5d49e2a65b1f
 line 1 (l1_build.log): [WORKER-5] exit 0 at 19:55:58Z
-line 2 (l2_fly.log): (not yet / running)
+line 2 (l2_fly.log): [WORKER-5] exit 0 at 20:19:18Z
 line 3 (l3_fly_mastercore.log): (not yet / running)
 build: build f3b39b28e74e (575 named inputs), 2608 ms
 
 == l2_fly.log: its verdict lines (every line that is not a 1 s profile row; the profile rows are in the log)
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[1040.8,-9048.6],"way":"-hdg","uphill":false,"why":"wind 0.0, climb-out needs 16.7% climb, one-way, taxi 130 m","lift":{"at":297.9,"V":29.3,"ahead":338.7,"t":18.1},"back":false,"endAgl":12.3,"top":68.75412924333199,"broke":false,"prop":false,"phase":"CLIMB","verdicts":["68.3 committed-takeoff: past the point of stopping at V=28.0 with 379 m left — continuing","87.6 vx-climb: ground ahe
+  verdict: roll DOWNHILL (proves nothing) | lift-off 297.9 m in at 29.3 m/s, 338.7 m of strip ahead | back on the wheels before 15 m: false | over the far end: 12.3 m at 34.8 m/s | top 68.8 m | broke false, prop false | last phase CLIMB at 95 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE OFF (ap.slopeToMut)
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[522,-8952],"way":"+hdg","uphill":true,"why":"wind 0.0, uphill 1.6%, climb-out needs 15.2% climb, taxi 801 m","lift":{"at":668.8,"V":34.8,"ahead":-31.7,"t":32},"back":true,"endAgl":1.6,"top":3.4387423619234028,"broke":false,"prop":false,"phase":"STOPPED","verdicts":["355.5 committed-takeoff: past the point of stopping at V=27.1 with 355 m left — continuing","381.4 wont-climb: airborne 
+  verdict: roll UPHILL | lift-off 668.8 m in at 34.8 m/s, -31.7 m of strip ahead | back on the wheels before 15 m: true | over the far end: 1.6 m at 34.2 m/s | top 3.4 m | broke false, prop false | last phase STOPPED at 394 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+
+W15UP FLY: done
 
 == l3_fly_mastercore.log: its verdict lines (every line that is not a 1 s profile row; the profile rows are in the log)

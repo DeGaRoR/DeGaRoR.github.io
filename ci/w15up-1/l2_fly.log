@@ -1,0 +1,33 @@
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[1040.8,-9048.6],"way":"-hdg","uphill":false,"why":"wind 0.0, climb-out needs 16.7% climb, one-way, taxi 130 m","lift":{"at":297.9,"V":29.3,"ahead":338.7,"t":18.1},"back":false,"endAgl":12.3,"top":68.75412924333199,"broke":false,"prop":false,"phase":"CLIMB","verdicts":["68.3 committed-takeoff: past the point of stopping at V=28.0 with 379 m left — continuing","87.6 vx-climb: ground ahead above the aeroplane — climbing at Vx 34.5 m/s until clear"],"t":95,"stripAhead":636.7,"endV":34.8}
+  verdict: roll DOWNHILL (proves nothing) | lift-off 297.9 m in at 29.3 m/s, 338.7 m of strip ahead | back on the wheels before 15 m: false | over the far end: 12.3 m at 34.8 m/s | top 68.8 m | broke false, prop false | last phase CLIMB at 95 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+    0 0 1.1 0  ROLL | 1 0.9 1.1 1.9  ROLL | 2 3.8 1.1 3.8  ROLL | 3 8.6 1.1 5.8  ROLL | 4 15.3 1.1 7.7  ROLL | 5 24 1.1 9.7  ROLL
+    6 34.6 1.1 11.7  ROLL | 7 47.2 1.1 13.6  ROLL | 8 61.7 1.2 15.4  ROLL | 9 78 1.2 17.2  ROLL | 10 96.1 1.2 19  ROLL | 11 115.9 1.2 20.7  ROLL
+    12 137.5 1.1 22.4  ROLL | 13 161 1.2 23.9  ROLL | 14 185.6 1.2 25.3  ROLL | 15 211.6 1.2 26.6  ROLL | 16 238.8 1.2 27.8  ROLL | 17 267 1.2 28.6  LIFTOFF
+    18 296 1.6 29.2  LIFTOFF | 19 325.5 2.3 29.9  LIFTOFF | 20 355.7 3 30.5  LIFTOFF | 21 386.5 3.9 31  LIFTOFF | 22 417.7 4.9 31.5  LIFTOFF | 23 449.4 6.3 31.9  LIFTOFF
+    24 481.4 8 32.2  LIFTOFF | 25 513.7 9.4 32.6  LIFTOFF | 26 546.7 10 33.4  LIFTOFF | 27 580.5 10.3 34.1  LIFTOFF | 28 614.9 11.1 34.6  LIFTOFF | 29 649.6 13 34.9  LIFTOFF
+    30 684.5 15.1 35  LIFTOFF | 31 719.4 18.7 35  LIFTOFF | 32 754.3 26.3 35  LIFTOFF | 33 789.1 39.9 35  LIFTOFF | 34 824 44.7 35  LIFTOFF | 35 858.9 47.6 35.1  LIFTOFF
+    36 893.9 50.3 35.1  CLIMB | 37 928.9 53.1 35.2  CLIMB | 38 964 55.9 35.2  CLIMB | 39 999.1 58.7 35.3  CLIMB | 40 1034.4 61.2 35.4  CLIMB | 41 1069.8 63.6 35.6  CLIMB
+    42 1105.5 65.7 35.9  CLIMB | 43 1141.5 67.6 36.2  CLIMB
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE OFF (ap.slopeToMut)
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[522,-8952],"way":"+hdg","uphill":true,"why":"wind 0.0, uphill 1.6%, climb-out needs 15.2% climb, taxi 801 m","lift":{"at":668.8,"V":34.8,"ahead":-31.7,"t":32},"back":true,"endAgl":1.6,"top":3.4387423619234028,"broke":false,"prop":false,"phase":"STOPPED","verdicts":["355.5 committed-takeoff: past the point of stopping at V=27.1 with 355 m left — continuing","381.4 wont-climb: airborne 25 s and still at 60.9 m with -454 m of strip left — cannot climb out, putting it back down"],"t":394,"stripAhead":637.2,"endV":34.2}
+  verdict: roll UPHILL | lift-off 668.8 m in at 34.8 m/s, -31.7 m of strip ahead | back on the wheels before 15 m: true | over the far end: 1.6 m at 34.2 m/s | top 3.4 m | broke false, prop false | last phase STOPPED at 394 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+    0 0 1.1 0  ROLL | 1 0.8 1.1 1.5  ROLL | 2 3 1.1 3  ROLL | 3 6.7 1.1 4.4  ROLL | 4 11.9 1.1 5.9  ROLL | 5 18.5 1.1 7.5  ROLL
+    6 26.8 1.1 9  ROLL | 7 36.5 1.2 10.5  ROLL | 8 47.8 1.1 12  ROLL | 9 60.6 1.2 13.5  ROLL | 10 74.7 1.2 14.9  ROLL | 11 90.4 1.2 16.3  ROLL
+    12 107.4 1.2 17.7  ROLL | 13 125.8 1.1 19.1  ROLL | 14 145.6 1.2 20.5  ROLL | 15 166.7 1.2 21.8  ROLL | 16 189.1 1.2 23  ROLL | 17 212.8 1.1 24.3  ROLL
+    18 237.7 1.2 25.5  ROLL | 19 263.8 1.2 26.7  ROLL | 20 291.1 1.2 27.8  ROLL | 21 319.3 1.2 28.5  LIFTOFF | 22 348.1 1.2 29.2  LIFTOFF | 23 377.7 1.2 29.9  LIFTOFF
+    24 407.9 1.2 30.6  LIFTOFF | 25 438.7 1.2 31.1  LIFTOFF | 26 470.1 1.2 31.7  LIFTOFF | 27 502 1.2 32.1  LIFTOFF | 28 534.3 1.2 32.6  LIFTOFF | 29 567.2 1.2 33.2  LIFTOFF
+    30 600.5 1.2 33.7  LIFTOFF | 31 634.4 1.2 34.2  LIFTOFF | 32 668.8 2.5 34.8  LIFTOFF | 33 704 2 35.5  LIFTOFF | 34 738.3 3.1 34.5  LIFTOFF | 35 772.5 3.4 34.7  LIFTOFF
+    36 807.3 1.3 35  LIFTOFF | 37 842.1 1.5 35.2  LIFTOFF | 38 876.7 1.9 35  LIFTOFF | 39 911.2 1.6 34.6  LIFTOFF | 40 945.1 1.2 34.5  LIFTOFF | 41 977.5 1.8 33.8  LIFTOFF
+    42 1008.7 1.9 32.6  LIFTOFF | 43 1037.2 1.7 31.2  LIFTOFF | 44 1062.6 1.3 30.1  LIFTOFF | 45 1082.8 1.4 27.8  LIFTOFF | 46 1095.8 1.4 24.8  ABORT | 47 1106.9 1.5 20.1  ABORT
+    48 1117 1.4 11.2  ABORT | 49 1123.4 1.6 4.6  ABORT | 50 1124.9 1.7 2.2  ABORT | 51 1122.7 1.3 5.1  ABORT | 52 1119.7 1.3 7  ABORT | 53 1117.5 1.3 7.7  ABORT
+    54 1116.2 1.3 7  ABORT | 55 1115.9 1.2 5.8  ABORT | 56 1116.6 1.2 3.6  ABORT | 57 1117.4 1.2 1.7  ABORT | 58 1117.8 1.2 0.6  ABORT
+
+W15UP FLY: done
+[WORKER-5] exit 0 at 20:19:18Z
