@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T05:09:40Z)
+# WORKER-3 status (2026-12-27T05:59:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2540,6 +2540,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [04:29Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 DONE-SUM (claude/ci-results-noseleg-sweep-1 bc122be5ac; 15819ddfcc, HEAD checked, build 0; sweep exit 0, 8224 s, run after the 02:07Z container restart): 'count: 11 SAME, 16 DIFF, 0 ERROR, 0 NOGEAR'. SAME: list:41, 65, 88, 100, 104, 110, 113, 123, 124, 126, 127. DIFF: list:50, 61, 40, 22, 56, 3, 31, 66, 67, 70, 98, 99, 109, 111, 128, 50.1. Every card's line (vertices, largest move, pitch) is in summary.txt and sweep.txt.
 [04:29Z] * A0 REDS: reds-tw-1 RUNNING since 04:28Z (RUNNING pushed, claude/ci-results-reds-tw-1): tw/reds-tw-1.txt (de3c3830a9, 10 lines), ref 93347d7daa fetched, checkout -f, HEAD = ref checked (meta.txt), THEN build (exit 0), run_gates_long.js made (never committed); line 3 DERIVED 15 lists running. Then reds-na-3 (02d9334d9f) -> reds-plk-2 (resume line 3).
 [05:09Z] * A0 REDS: reds-tw-1 (93347d7daa) line 3 DERIVED in progress: list:1, 53, 17, 113, 2 PASS; list:58 'GATE DERIVED: FAIL' ('FAIL list:58 PC-6 on Wiplines': 'the stand objects 868/868 DIFFER 14 (noise 19) (spec noise)', '1 differ (list:58)'); list:54 running; 8 lists to go. (For reference: in floatcg-p1/p2 list:58 was red on master and on floatcg's base, green on the floatcg fix.)
+[05:59Z] * A0 REDS: reds-tw-1 line 3 done (5482 s): DERIVED 14 PASS, 1 FAIL (list:58 PC-6 on Wiplines, as posted); pushed. Line 4 (TREECRASH, --jobs=1) running; 7 gate lines to go.
 
 ## Running now
 none
