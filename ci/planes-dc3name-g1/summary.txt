@@ -1,3 +1,37 @@
-RUNNING planes-dc3name-g1 (* Planes) on WORKER-4 since 17:15Z
-NOTE 17:44Z: the kernel OOM-killed an OPENORDER shard on side B (pid 2013, ~7.5 GB; its shards grow past 6 GB, two at once do not fit in 15 GB). After both sides, OPENORDER is rerun alone (--jobs=1, shards one at a time) on each side where a shard has no GATE line (A0's default 3); then WORKER-4 writes this summary by hand.
-ORDER 21:55Z (A0 REDS priority jobs): A0's glareseat-1, surfid-1s and pickmeasure-1 run right after side M, before the OPENORDER rerun (it waits for them).
+PLANES-DC3NAME-G1: both sides run, OPENORDER rerun alone still to come (it runs after pickmeasure-1, A0's job). Not DONE yet.
+B (branch side) 4924952b14a0822a65e423278adb6cd5d4eae62b, build exit 0, gates exit 1 (17:15:48Z - 20:34:02Z)
+M (master side) e1957d192a46e09ff299bcc73bb32e49b884e126, build exit 0, gates exit 1 (20:34:32Z - 23:45:59Z)
+cmd per side: node tools/build.js; node tools/run_gates.js --no-build --only=<the 20 gates> --jobs=2  (logs gates_B.log, gates_M.log)
+
+Per gate, B | M (from each gate's own GATE lines):
+PLANELISTS     PASS | PASS
+CANDIDATES     PASS | PASS
+DEFAULT        PASS | PASS
+DERIVED        FAIL (3 of 18 shards: 4, 5, 9) | FAIL (the same 3 shards); shard 6 cut at 1800 s on both sides (ETIMEDOUT, no GATE line); 14 shards PASS on each side
+MEDIA          PASS | PASS
+PLANEFICHE     PASS | PASS
+PARKED         PASS | PASS
+STORY          PASS | PASS
+BOATLAB        PASS | PASS
+COCKPITCTL     PASS | PASS
+ENGINEDIALS    PASS | PASS
+ENGUNITS       PASS | PASS
+LIVERYFRAME    PASS | PASS
+MISSIONFEAS    FAIL (2) | FAIL (2)
+OPENORDER      NO VERDICT so far | NO VERDICT so far: shards 1-3 PASS on each side, shard 0 OOM-killed on each side (B pid 2013, M pid 29622, ~7.5 GB each; two OPENORDER shards do not fit in 15 GB at once). Rerun alone (--jobs=1) on both sides pending.
+STICKERFIT     PASS | PASS
+TAILSKIN       PASS | PASS
+TIPROW         PASS | PASS
+JOIN           PASS | PASS
+COMMITHYGIENE  PASS | PASS
+
+FAIL rows by name, word for word:
+Rows on both sides (5):
+  DERIVED      FAIL list:126 Baron                    (shard 4 on both)
+  DERIVED      FAIL list:27 Ultralight twin on floats (shard 5 on both)
+  DERIVED      FAIL list:58 PC-6 on Wiplines          (shard 9 on both)
+  MISSIONFEAS  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  MISSIONFEAS  FAIL 3d ...and stops on the stand  (923.8 m)
+Rows only on the branch: (none)
+Rows only on master: (none)
+So far the branch = master on all 19 gates with a verdict. DERIVED shard 6 has no verdict on either side (cut at 1800 s); its gate is FAIL on both from other shards, so it was not rerun.
