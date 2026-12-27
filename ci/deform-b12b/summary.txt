@@ -1,4 +1,4 @@
-PARTIAL (  cure _dmg_wreck_check.js rc 0 GATE DMGWRECK: PASS 06:18:27) deform-b12b (WORKER-3 box, own container, no helper) on 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f (claude/scratch-deform-b12b; cure 1ef02a4e56, base master 129e7b9ce3)
+PARTIAL (  cure _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 06:20:00) deform-b12b (WORKER-3 box, own container, no helper) on 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f (claude/scratch-deform-b12b; cure 1ef02a4e56, base master 129e7b9ce3)
 
 == steps.txt:
 HEAD 1ef02a4e56
@@ -6,6 +6,7 @@ HEAD 1ef02a4e56
   cure _dmg_heal_check.js rc 0 GATE DMGHEAL: PASS 06:11:39
   cure _dmg_page_worker_check.js rc 0 GATE DMGPAGEW: PASS 06:16:13
   cure _dmg_wreck_check.js rc 0 GATE DMGWRECK: PASS 06:18:27
+  cure _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 06:20:00
 
 == meta:
 sha: 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f
