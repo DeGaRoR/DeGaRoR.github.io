@@ -2,3 +2,4 @@ G1: fetch claude/ready/deform-spawngrace-2; fresh detached worktree at 5297af921
 G2: the same on claude/deform-mount-wip-1 = ea0b30ebe9df9d5a8ec20686e692697d710e9d40
 G1b, G2b: ARCHETYPES again in the same trees, no rebuild
 nproc 4, node v22.24.0, start 2026-12-27T19:12:40Z
+end 2026-12-27T20:39:06Z
