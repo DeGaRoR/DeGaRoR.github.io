@@ -1,0 +1,4 @@
+JOB sunhz-1 (* World, sent by * A0 REDS); ref b73a2d94d54eeb378e0af5113aa91b83e4e16508 (world/sunhz); HEAD in its own worktree: not yet
+start 2026-12-27T00:12:51Z; RUNNING
+cmd (literal): cd flyDiy && node tools/build.js && node tools/_sunhz_check.js; node tools/run_gates.js --no-build --only=COMMITHYGIENE
+built here, testing only, never committed; no base side; nproc 4; 15 GB; node v22.23.5; alone on this machine
