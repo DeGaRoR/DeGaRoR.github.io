@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:28:40Z (UTC)
+- updated: 2026-12-27T16:29:38Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T16:28:40Z truex-rb-1 DONE @393a0d3 (REALBAND, REALREFS, PLANELISTS PASS); standing by
+- last progress: 2026-12-27T16:29:38Z A0 cancelled truex-rb-1 after it had ended: its branch holds W6's DONE 393a0d322 (16:27:56Z) on QUEUED, no W7 commit; W6 pushes nothing more there; standing by
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 16:28Z 27 Dec).
@@ -133,7 +133,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPE
 - fc-bootbisect-1 (* A0 REDS): DONE 14:13Z 27 Dec, 6 points: boot/garage:aircraft world.terrainH 2952 -> 3136 and world.grHeight 505 -> 542 both first at P9 97f60c686e (Merge claude/ready/pilotreds-1-recut-5, Pilot); last good P8 96ec1b2c78; --compare P8 P9 pushed -> claude/ci-results-fc-bootbisect-1 @2bf32c5
 - bootreads-1 (* A0 REDS): DONE 14:17Z 27 Dec: Pilot's probe on P8, P9, P11: totals equal on all three (cub terrainH 109, cessna terrainH 129; no surface/grHeight bucket counted) -> claude/ci-results-bootreads-1 @a47a495
 - ringprobe-1 (* A0 REDS): DONE 14:57Z 27 Dec: census + ring probe, P8 -> P9: cub garage:aircraft terrainH 2952 -> 3136, grHeight 505 -> 542, garage:ring terrainH 986490 -> 1363326; cessna garage:aircraft 2972 -> 3156 / 526 -> 563, garage:ring unchanged (1360190 / 1144733); the probe's lines in each .err -> claude/ci-results-ringprobe-1 @f14053d
-- truex-rb-1 (* A0 REDS for Planes): DONE 16:28Z 27 Dec on 3fb954642: REALBAND --write wrote c172v2 height 2.97626 -> 2.91089, length 8.04 -> 7.93 (realband_baseline.json, in this worktree only, never committed); GATE REALBAND: PASS, GATE REALREFS: PASS, GATE PLANELISTS: PASS -> claude/ci-results-truex-rb-1 @393a0d3 (summary, write.txt, baseline.diff, gates.txt)
+- truex-rb-1 (* A0 REDS for Planes): DONE 16:28Z (A0 CANCELLED it at ~16:3xZ, after it ended: it was said to have run DONE on W7 at 16:27Z, but at 16:3xZ claude/ci-results-truex-rb-1 held only W6's commits on A0's QUEUED 7b6e219b4 (RUNNING 16:20:48 .. DONE 393a0d322 16:27:56) and no W7 commit; W7's push may have been refused as non-fast-forward. Nothing more pushed there; no force; nothing running, worktree removed) 27 Dec on 3fb954642: REALBAND --write wrote c172v2 height 2.97626 -> 2.91089, length 8.04 -> 7.93 (realband_baseline.json, in this worktree only, never committed); GATE REALBAND: PASS, GATE REALREFS: PASS, GATE PLANELISTS: PASS -> claude/ci-results-truex-rb-1 @393a0d3 (summary, write.txt, baseline.diff, gates.txt)
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
