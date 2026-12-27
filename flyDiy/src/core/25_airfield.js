@@ -776,7 +776,9 @@ const FLEET_SPOT_FEET = {   // [half-span, nose + prop ahead of the mount, tail 
 // THE PARKED FOOTPRINTS (ARCHETYPES RETIRED, 24 Dec): a row per default-list card, 'list:<n>', off the card's own nodes AS THE GAME
 // LOADS IT (tools/parked_feet.js: loadBuild, then buildGen; half-span, nose + 0.3 m of propeller, tail; each rounded UP to
 // 0.1 m). GATE TAXICLEAR 1 holds it against the same numbers, so it cannot drift; any other key ('stock:', 'mine:') gets the
-// default, a 12 m-span single.
+// default, a 12 m-span single. The key is the card's own fixed row id n (never renumbered, never reused; the parked records
+// and the save alias below share it), not its place in the list. The block below is WRITTEN by `node tools/parked_feet.js
+// --write`, never typed: when a card joins or leaves the shown set, re-run it and name the card in the commit.
 const GP_PARKED_FOOT = {
   'list:1': [5.4, 1.2, 5.5], 'list:2': [4.2, 1.3, 4.4], 'list:4': [5.5, 2.5, 6.3], 'list:6': [5.4, 0.8, 6.4],
   'list:7': [4.9, 1.1, 5.3], 'list:8': [5.3, 0.3, 5.5], 'list:9': [4.9, 1.3, 6.3], 'list:10': [4.5, 1.4, 5.7],
