@@ -1,4 +1,4 @@
-RUNNING reds-v3c-5b: 0 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 31 PENDING of 31 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 2 of 11
+RUNNING reds-v3c-5b: 0 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 31 PENDING of 31 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 3 of 11
 
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649be = the Brutus-4 v3 tree; the list itself fetches, checks out -f and tests HEAD (L01-L03), then builds (L04, testing only, never committed)), HEAD checked before every line. List: b4c/reds-v3c-5b.txt @ 413f0dd306 (claude/reds-full-jobs; the back of reds-v3c-5, its file lines 8-13); no browser gate found in the list; node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here):  - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
