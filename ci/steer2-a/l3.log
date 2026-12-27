@@ -3,3 +3,6 @@ PILOT shard 0/3  identical  (exit 0, PASS)
 LINEUP  identical  (exit 1, FAIL (1))
 PILOT shard 1/3  identical  (exit 0, PASS)
 PILOTCANFLY  identical  (exit 0, PASS)
+PILOT shard 2/3  identical  (exit 0, PASS)
+STAND  identical  (exit 0, PASS)
+STEERNEW  only in A
