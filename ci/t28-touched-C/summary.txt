@@ -1,4 +1,4 @@
-RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED 3 (shards counted one by one)
+DONE t28-touched-C at [CLOUD] WORKER-9 - PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED 3 (shards counted one by one)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
@@ -71,3 +71,4 @@ ws565 gates exit 1 22:18:51Z
 ws565: master d33acdc92add8539aa7f694afcf668b2d31b4bf0 build exit 0 22:19:16Z
 ws565: master rerun FLIGHTQ exit 1 22:20:53Z
 ws565: master rerun DESIGNCHECK exit 1 22:24:38Z
+DONE-SUM
