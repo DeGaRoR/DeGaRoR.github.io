@@ -1,0 +1,1 @@
+DMGHEAL selftest: the heal as it was (held records only) must turn the heal row red
