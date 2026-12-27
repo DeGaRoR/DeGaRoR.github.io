@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T22:34:52Z (UTC)
+- updated: 2026-12-27T23:51:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-ws681a-b2 HERE
-- last progress: 22:34Z deform-ws681a-b FAILED as written (job fault); b2 (corrected) running
-- queue: deform-ws681a-b2 (* A0 REDS, A0's FIRST priority: the corrected run_b.sh at d49b58929c): RUNNING HERE since 22:34Z (~1.5 h)
-ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): PAUSED 22:13Z for deform: branch side WHOLE (15 PASS / 2 FAIL of 17); left: base ALTIPORT, ROUTE on e1957d192a
+- running job: ws546w-1 base reruns HERE
+- last progress: 23:51Z deform-ws681a-b2 DONE (A 263/264, W 2 tilt rows differ); ws546w-1 base reruns
+- queue: ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): RESUMED 23:52Z: branch side WHOLE (15 PASS / 2 FAIL of 17); base ALTIPORT, ROUTE on e1957d192a running
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
@@ -171,6 +170,7 @@ engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS l
 - t28-touched-A (* A0 REDS; 19:10-19:23Z): DONE 15 PASS / 1 FAIL - UISMOKE-PHONE FAIL on labswap c5ec33c7f0 (#phFly rule reaches desktop) NEW (master d33acdc92a PASS alone); ws633 4686b9ee99 11/11 PASS; out 5c004b3b2
 - ws635-3 (* A0 REDS, World; 02741aa41a, 80 node gates; 19:26-21:51Z): DONE 77 PASS / 3 FAIL - DMGSCAR (2 of 111), CONTACT, TERRAINMATCH SAME as master d33acdc92a row for row; 3 OOM-killed gates (PAVEXACT, PATCHWORKER, PARKED) PASS alone; out f51a5c43d
 - deform-ws681a-b (* A0 REDS; 52cfefe6f2; 22:14-22:21Z): FAILED as written - run_b.sh left tools/flight_core.js = base after its restore checkout -> STALE CORE (careful, eqv 0/264, 7 of 8 crash dumps); referee landings + softShell IDENTICAL; attempt 2 (+build A2) stopped after careful (clean) when b2 came; out 498199a7b
+- deform-ws681a-b2 (* A0 REDS; d49b58929c; 22:34-23:50Z): DONE - A 263/264 eqv identical (85 raw crash archaeopteryx LITTLE: y 4192/3859, careful lying 120/31), referee 8/8 IDENTICAL, careful same; W 257/264 (5 crash LITTLE + 2 tilt DIFF: beaver cert, carbon_cub_ss raw), referee 6/8; out 904e720e7
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
