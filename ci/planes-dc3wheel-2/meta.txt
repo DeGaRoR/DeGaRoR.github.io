@@ -41,3 +41,7 @@ C3: reverted 44fa965e27923801dafa668c96dd411b4451de9a (SLIPBALL) alone on v4 -> 
 C3 build exit 0
 STEP C C3 end 2026-12-27T15:07:19Z
 end 2026-12-27T15:07:26Z
+phase 2 start 2026-12-27T15:07:35Z: Planes' added points CF0 30bc6dbc9c, CF1 d4c6a89cf8, B0 d280d41971, L0 129e7b9ce3 (dc3r, pc6, pa18f --quick + the gear numbers), then pc6 + pa18f --quick at P0..P6 and C1..C3 (step C had already started when the order came, so it finished first)
+B0: d280d419710f093a1ba4de5b683d328813fbb783 HEAD d280d419710f093a1ba4de5b683d328813fbb783 OK 2026-12-27T15:07:52Z
+B0 build exit 0
+B0 end 2026-12-27T15:08:50Z
