@@ -9,3 +9,5 @@ build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
   referee done 22:44:21
   eqv base 1/4 rc 0 22:55:00 67 lines
   eqv base 0/4 rc 0 22:56:40 67 lines
+  eqv base 3/4 rc 0 23:07:33 67 lines
+  eqv base 2/4 rc 0 23:07:42 67 lines
