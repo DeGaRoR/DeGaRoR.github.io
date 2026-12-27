@@ -1,0 +1,5 @@
+water-mirror-b4-1 (A0 REDS for A0), WORKER-10, its own container, no helper
+branch e501e61146786624b930690b953d5a6244b61fb5, HEAD e501e61146786624b930690b953d5a6244b61fb5
+start 2026-12-27T04:21:35Z; nproc 4; node v22.24.0
+commands, each side: checkout -f <sha>; cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ATMO,SHADOWSKY,MEDIA,LIGHT,COMMITHYGIENE,WATER,DRYHULL,MIRROWN,HULLOVER,HULL (no checkout after a build)
+NOT RUN (node-only worker): CLOUD,UILAYER

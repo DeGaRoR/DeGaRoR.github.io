@@ -1,1 +1,1 @@
-QUEUED water-mirror-b4-1 on WORKER-10 (21:08Z 26 Dec): branch e501e61146 then base e1957d192a (checkout -f, build, the 12-gate list; no checkout after a build). CLOUD and UILAYER: NOT RUN (browser; node-only worker). Order: reds-rr-8 (running, 3 of 13 lines) -> grassgr-1 + truex-1 (~1.5 h) -> the frozen-SHA list (23:15Z) -> water-mirror-b4-1. Rough start ~02:00-05:00Z 27 Dec, ~1-1.5 h.
+RUNNING water-mirror-b4-1 (WORKER-10, 04:21:35Z): branch side, HEAD e501e61146786624b930690b953d5a6244b61fb5

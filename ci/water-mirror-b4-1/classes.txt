@@ -1,0 +1,12 @@
+ATMO core NODE _atmo_check.js 
+CLOUD core BROWSER _cloud_check.js _cloud_check.js>cloud_shot.js
+UILAYER core BROWSER _ui_layer_check.js _ui_layer_check.js
+SHADOWSKY core NODE _shadowsky_check.js 
+MEDIA core NODE _media_check.js 
+LIGHT core NODE _light_check.js 
+COMMITHYGIENE core NODE _commit_hygiene.js 
+WATER core NODE _water_check.js 
+DRYHULL core NODE _dryhull_check.js 
+MIRROWN core NODE _mirrown_check.js 
+HULLOVER core NODE _hullover_check.js 
+HULL core NODE _hull_check.js 
