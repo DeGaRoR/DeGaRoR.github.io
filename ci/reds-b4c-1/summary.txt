@@ -1,0 +1,64 @@
+RUNNING REDS B4C 1 (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+reds-b4c-1: ref 856f1b81872336c6a593effb90cf6253c927c7d4; reds-b4c-1 (A0 REDS: THE BRUTUS-4 MERGED COUNT, the release gate, FIRST): claude/ci-input-brutus4-1 856f1b818, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs 7477f2b35 b4c/reds-b4c-1.txt (no README in b4c/; BUILT,COMMITHYGIENE before the build, build, DERIVED 5, the 5 browser gates on Chromium + the rest); a crash or timeout = a NO VERDICT row, never omitted; 59 gates in 14 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L14.log (one per line), R_<gate>.log (retries).
+
+
+# one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
+  BUILT            NOT RUN YET
+  COMMITHYGIENE    NOT RUN YET
+  CLOUDSOFT        NOT RUN YET
+  GARAGETAPS       NOT RUN YET
+  TREESHEETS       NOT RUN YET
+  IMPSHARE         NOT RUN YET
+  PAGERIG          NOT RUN YET
+  BOOTLIFT         NOT RUN YET
+  GARAGEIDS        NOT RUN YET
+  STRIPWORKER      NOT RUN YET
+  SKIP-AMPHIB      NOT RUN YET
+  PILOTMATRIX      NOT RUN YET
+  SOAR             NOT RUN YET
+  TAILWHEEL        NOT RUN YET
+  LINEUP           NOT RUN YET
+  GPSFACE          NOT RUN YET
+  COVERBOOT        NOT RUN YET
+  STOL             NOT RUN YET
+  SNOWFLY          NOT RUN YET
+  BEAMSIMD         NOT RUN YET
+  FLEX             NOT RUN YET
+  SEAPLANE         NOT RUN YET
+  PHYSPAGES        NOT RUN YET
+  SMALLSKIN        NOT RUN YET
+  WORKBENCH        NOT RUN YET
+  DMGCOMPOSITE     NOT RUN YET
+  LABEND           NOT RUN YET
+  DESIGNSIM        NOT RUN YET
+  OBSTACLE         NOT RUN YET
+  SIMWORKER        NOT RUN YET
+  DMGNOSEOVER      NOT RUN YET
+  AIDS             NOT RUN YET
+  HULL             NOT RUN YET
+  SAILPLANE        NOT RUN YET
+  ENGMESH          NOT RUN YET
+  CLIP             NOT RUN YET
+  INTERIORCUT      NOT RUN YET
+  FITMANUAL        NOT RUN YET
+  PODEDITOR        NOT RUN YET
+  GAMEPREM         NOT RUN YET
+  CLOCK            NOT RUN YET
+  WINGSTRUCT       NOT RUN YET
+  MISSIONS         NOT RUN YET
+  PARKING          NOT RUN YET
+  CONTRACTS        NOT RUN YET
+  FLAPS            NOT RUN YET
+  CARDFUTURE       NOT RUN YET
+  GROUNDLIB        NOT RUN YET
+  UILAYER          NOT RUN YET
+  REALREFS         NOT RUN YET
+  GEO              NOT RUN YET
+  PROPS            NOT RUN YET
+  SOILWET          NOT RUN YET
+  MISSIONPROPS     NOT RUN YET
+  PACE             NOT RUN YET
+  PICFRESH         NOT RUN YET
+  LIFE             NOT RUN YET
+  WORLDRAIL        NOT RUN YET
+  BENCHREPORT      NOT RUN YET
