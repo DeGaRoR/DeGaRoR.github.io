@@ -1,3 +1,6 @@
 SIG 41 9726abe3c92ba445 | Super Petrel LS | vertices 19700, pitch -0.0033, gy -0.6584, nose skin z 2.8800 axle [0.0000, -0.5477, 2.8320], noseCowl false, anchor undefined (na_as_is, 320 s)
 SIG 50 4b88f42c5d47957e | Cessna 172 (T-RUEX of 8 Nov, list 50 on this tree) | vertices 21396, pitch -0.0821, gy -0.8375, nose frame z 3.0900 axle [0.0000, -0.9297, 3.2820], noseCowl true, anchor undefined (na_as_is, 304 s)
 SIG 61 6e0d62995f316808 | Electric trainer | vertices 17490, pitch 0.0107, gy -1.2020, nose skin z 2.6360 axle [0.0000, -1.0304, 2.9590], noseCowl true, anchor undefined (na_as_is, 286 s)
+SIG 40 1f0078b5dd6ee1d9 | Test copy: B-CESS, the aluminium C172 (2026-09-26) | vertices 21333, pitch 0.0123, gy -1.2871, nose skin z 2.6000 axle [0.0000, -1.1129, 2.7920], noseCowl true, anchor undefined (na_as_is, 278 s)
+SIG 22 dbdd43dbcfe96f6f | twinBoomFail | vertices 22353, pitch -0.0373, gy -1.0551, nose skin z 2.6000 axle [0.0000, -1.0109, 2.5520], noseCowl true, anchor undefined (na_as_is, 269 s)
+SIG 56 5d24e205230387d2 | Skymaster | vertices 18168, pitch 0.0413, gy -1.3979, nose skin z 3.0300 axle [0.0000, -1.1357, 2.9820], noseCowl true, anchor undefined (na_as_is, 315 s)
