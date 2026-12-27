@@ -1,1 +1,2 @@
 SIG 113 34b19d467a1bc1dc | Cessna STOL | vertices 17522, pitch -0.1313, gy -1.0010, nose skin z 3.2100 axle [0.0000, -1.1499, 3.2820], noseCowl undefined, anchor undefined (fix, 272 s)
+SIG 109 afb50b0ffcda37f6 | PA-28 Cherokee | vertices 22261, pitch -0.0630, gy -0.9230, nose skin z 3.0000 axle [0.0000, -0.8927, 3.3020], noseCowl undefined, anchor undefined (fix, 282 s)
