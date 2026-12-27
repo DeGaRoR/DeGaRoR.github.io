@@ -1,4 +1,4 @@
-PARTIAL (careful seconds done; the referee, then eqv) deform-ws681a-b2
+PARTIAL (careful + referee done; eqv running) deform-ws681a-b2
 HEAD d49b58929c parent a6f196991f
 build base rc 0 22:34:05 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
 build W rc 0 22:34:09 solver 2f45fc709598ec8243bed5a154e6cf50eac6d5ae
@@ -7,6 +7,7 @@ build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
   careful base rc 0 22:37:33
   careful A rc 0 22:40:17
   careful W rc 0 22:42:31
+  referee done 22:44:21
 == careful_base
 {"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
 {"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
@@ -40,3 +41,20 @@ build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
 {"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.85,"careful_ends_s":30,"fin":true}
 {"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
 {"done":true}
+== referee (base -> cand: the first differing step)
+cub/trunk25/0 base -> A: IDENTICAL  armed ref 284 / cand 284  ms 3371 / 3682
+cub/trunk25/0 base -> W: IDENTICAL  armed ref 284 / cand 239  ms 3371 / 3538
+cub/trunk25/1 base -> A: IDENTICAL  armed ref 284 / cand 284  ms 3399 / 3452
+cub/trunk25/1 base -> W: DIFFERS at step 153  armed ref 284 / cand 235  ms 3399 / 3474
+cub/trunk0/0 base -> A: IDENTICAL  armed ref 285 / cand 285  ms 4157 / 3964
+cub/trunk0/0 base -> W: IDENTICAL  armed ref 285 / cand 285  ms 4157 / 4021
+cub/trunk0/1 base -> A: IDENTICAL  armed ref 285 / cand 285  ms 3713 / 3442
+cub/trunk0/1 base -> W: IDENTICAL  armed ref 285 / cand 285  ms 3713 / 3781
+metal/trunk0/0 base -> A: IDENTICAL  armed ref 287 / cand 287  ms 6034 / 5796
+metal/trunk0/0 base -> W: IDENTICAL  armed ref 287 / cand 287  ms 6034 / 6177
+metal/trunk0/1 base -> A: IDENTICAL  armed ref 288 / cand 288  ms 6001 / 6181
+metal/trunk0/1 base -> W: IDENTICAL  armed ref 288 / cand 288  ms 6001 / 6017
+metal/nosein base -> A: IDENTICAL  armed ref 239 / cand 239  ms 4292 / 5040
+metal/nosein base -> W: DIFFERS at step 14  armed ref 239 / cand 237  ms 4292 / 4428
+softShell/flex base -> A: IDENTICAL  armed ref 774 / cand 774  ms 2888 / 2587
+softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 2888 / 2621

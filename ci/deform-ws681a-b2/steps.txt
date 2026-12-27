@@ -6,3 +6,4 @@ build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
   careful base rc 0 22:37:33
   careful A rc 0 22:40:17
   careful W rc 0 22:42:31
+  referee done 22:44:21

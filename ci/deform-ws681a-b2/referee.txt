@@ -10,3 +10,7 @@ metal/trunk0/0 base -> A: IDENTICAL  armed ref 287 / cand 287  ms 6034 / 5796
 metal/trunk0/0 base -> W: IDENTICAL  armed ref 287 / cand 287  ms 6034 / 6177
 metal/trunk0/1 base -> A: IDENTICAL  armed ref 288 / cand 288  ms 6001 / 6181
 metal/trunk0/1 base -> W: IDENTICAL  armed ref 288 / cand 288  ms 6001 / 6017
+metal/nosein base -> A: IDENTICAL  armed ref 239 / cand 239  ms 4292 / 5040
+metal/nosein base -> W: DIFFERS at step 14  armed ref 239 / cand 237  ms 4292 / 4428
+softShell/flex base -> A: IDENTICAL  armed ref 774 / cand 774  ms 2888 / 2587
+softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 2888 / 2621
