@@ -1,0 +1,10 @@
+RUNNING truexg-2a (WORKER-3 box, own container, no helper): job.sh part 2 of 6 on 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
+
+== steps.txt:
+
+== meta:
+sha: 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
+out: claude/ci-results-truexg-2a
+13:56:45 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8 (tree /workspace/wt-weld-g1)
+13:56:45 gates.txt filtered as W10's truexg-2 (17 box gates out, 110 left); part 2 of 6 = AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
+13:56:45 cmd (from flyDiy/): bash ci_input/truexg/job.sh /tmp/truexg2a 2 6
