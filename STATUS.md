@@ -1,16 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T11:48:31Z (UTC)
+- updated: 2026-12-27T12:36:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-v3c-7 HERE
-- last progress: 11:48Z b12r-1 STOPPED + pushed (aadfbbad2); v3c-7 running; disk-full 11:42-11:46 fixed
+- last progress: 12:36Z ws546w-1 rest re-ref'd to 8fee50c6ff (queued after truex-rb-1)
 - queue: reds-v3c-7 (* A0 REDS: the Brutus-4 v3 count a5d7d649be; 13 lines): RUNNING HERE since 11:40Z; NOCONES = SKIPPED-BROWSER
 truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole after v3c-7, chained
 truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take, ~10 min; LOW): after truexg-3, chained
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
-ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
+ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6e8065ce50 + the RWYKIT slope fix): RWYKIT again + the 12 not run (APPROACH,PREMISES,ZONES,PREMCOOK,CITYCOOK,CONTRACTS,EDITFASTEQ,SCENERYED,ROUTES,GAMEPREM,PARKING,COMMITHYGIENE) --jobs=1, then base e1957d192a runs for ALTIPORT and ROUTE (NEW or same); behind Brutus-4 and REDS items - after truex-rb-1
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 (DROPPED/cancelled before start: listed-1 (withdrawn by * Garage · phone UI), reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
