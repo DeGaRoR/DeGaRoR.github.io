@@ -1,6 +1,6 @@
-2026-12-27T03:18:49Z
-RUNNING: deform-eqv since 03:2xZ 27 Dec, from its start (5050103373; -4 then live e1957d192a, 4 shards each) | next: retro2x-ready (e520c7b22b), deform-mount from its start | DONE: picfix-mask-3 e5189ed79 (RAIN, CLOUDCRAFT, COMMITHYGIENE PASS; its first DONE commit had a wrong title from WORKER-5's summarizer, fixed), sunhz-2 149cfe50b (all PASS), picfix-mask-2 c6f480ef0 (PASS 11 / FAIL 2: RAIN 6c, PROGRAMS 3), amphgear-1 71ebb23ad (AMPHGEARPAGE NO VERDICT both sides - the 1800 s timer), sunhz-1 a30b8b604, skis-bisect b04cc589e (first red acdde9006e), destto-cure-2 cc8a27b8b | DROPPED: deform-grace4's 30 gates | PARKED: reds-c2-2 | HELD: reds-full4b-3, reds-fullt4-5 lines 5-15 and -6 | no helpers
-QUEUE PLACES: 1 deform-eqv (here) / 2 retro2x-ready / 3 deform-mount / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
+2026-12-27T03:28:42Z
+RUNNING: deform-grace5 since 03:3xZ 27 Dec (* Deform via A0 REDS; ff0d48a4b7 + STANDYIELD-2 from 6a0a194780; STANDYIELD x4, then the 30 gates) | next: deform-eqv from its start (stopped part-way twice for the jobs sent ahead of it: f702c9c6f), retro2x-ready (e520c7b22b), deform-mount from its start | DONE: picfix-mask-3 e5189ed79 (all PASS), sunhz-2 149cfe50b (all PASS), picfix-mask-2 c6f480ef0 (PASS 11 / FAIL 2), amphgear-1 71ebb23ad (AMPHGEARPAGE NO VERDICT both sides - the 1800 s timer), sunhz-1 a30b8b604, skis-bisect b04cc589e (first red acdde9006e), destto-cure-2 cc8a27b8b | DROPPED: deform-grace4's 30 gates | PARKED: reds-c2-2 | HELD: reds-full4b-3, reds-fullt4-5 lines 5-15 and -6 | no helpers
+QUEUE PLACES: 1 deform-grace5 (here) / 2 deform-eqv / 3 retro2x-ready / 4 deform-mount / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
