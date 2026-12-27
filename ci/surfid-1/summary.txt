@@ -1,3 +1,5 @@
+surfid-1 (1f52ff30f5 | B d33acdc92a): step 3 ERROR (surf_id.js threw 'W.setPremises is not a function' on A, B and the 3 mutants: SURF = ERROR, NEG x3 = ERROR); step 4 TRAJ IDENTICAL 11 of 11; step 5 on A: 15 PASS, TAXICLEAR/TOW/WATERRAMP/PREMRASTER FAIL, GROUNDCEIL NO VERDICT (OOM-killed); B half did not run in run.sh (its list caught 'BATTERY:'), re-run here - WORKER-3 re-runs RUNNING
+
 A 1f52ff30f52d6658f5c6fc369148131d0a210bde
 COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     3.2 s
@@ -48,6 +50,8 @@ BATTERY: FAIL — never deliver red.
 gates B (A's reds: BATTERY:,GROUNDCEIL,PREMRASTER,TAXICLEAR,TOW,WATERRAMP) exit 2
 DONE
 
+== WORKER-3 re-runs after run.sh (step 5):
+
 == WORKER-3 meta:
 sha: 1f52ff30f52d6658f5c6fc369148131d0a210bde
 out: claude/ci-results-surfid-1
@@ -55,3 +59,5 @@ out: claude/ci-results-surfid-1
 21:52:17 cmd (from the worktree root): bash ci/surfid1/run.sh "$PWD/out-surfid-1"   (read first; it builds A and a fresh worktree B = d33acdc92a at ../surf_B itself)
 22:24:02 ERROR step 3 (surface answers): surf_id.js THREW on A, on B and on all 3 mutants - 'TypeError: W.setPremises is not a function' at ci/surfid1/surf_id.js:81:15 (the RECORD probe, the last one, before its writeFileSync): no sid/*.json was written at all. So 'SURF exit 1' is that error (surf_cmp.js found no files), and the three 'NEG ... RED as it must - 0 probes differ' lines are NOT a red: they are the same missing-file exit 1 (0 probes compared). Step 3 = ERROR, NEG = ERROR; never a pass. (setPremises is defined in src/core/20_world.js:573 but not on the object surf_id.js calls.) Step 4 TRAJ ran separately (surf_traj.js): 'TRAJ SUMMARY IDENTICAL 11 of 11'. Step 5 gates running. No code changed (the job's scripts are as sent).
 23:10:13 run.sh exit 0
+23:10:47 step 5: GROUNDCEIL on A has no GATE line: '(exit code null)', the cgroup OOM kill at that time ('[75732.894866] Memory cgroup out of memory: Killed process 26133 (node) total-vm:25354924kB, anon-rss:13838412'), beside PREMRASTER; after one FAIL row 'raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)'
+23:10:47 step 5: run.sh's B half did NOT run: RED='BATTERY:,GROUNDCEIL,PREMRASTER,TAXICLEAR,TOW,WATERRAMP' (its grep ' FAIL' caught the BATTERY line), run_gates: 'unknown gate id(s) in --only: BATTERY:' exit 2 = ERROR, no B verdicts
