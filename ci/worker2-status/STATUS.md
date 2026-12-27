@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 20:12Z
+# WORKER-2 status, 2026-12-27 20:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,6 +10,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
+- **noseleg-diag-1**, started 20:28Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1209,6 +1210,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:54 DONE w15to-2 (3128a9778): mostly red. SLOPETO FAIL (6)+(7) and its selftest FAIL; W15PRESET FAIL (1) and its selftest exit 1; ALTIPORT FAIL (2)x2, UNIFY FAIL on 1 shard, LINEUP FAIL (1), TAILWHEEL FAIL (1), MISSIONFEAS FAIL (2); the rest PASS. Both traces are byte-identical: rejected takeoff at t 5 s (37 m left). Queue EMPTY; held jobs dropped
 - 20:11 NEW perf-lightkey-2 (A0 REDS for Perf Lead, for the 28 Dec release by 08:00): e1bb51bd0 (parent d33acdc92). COMMITHYGIENE before the build; then IMPHOLD, PROGRAMS, LIGHTKEY; imphold_full.log; any FAIL rerun alone on master. STARTED 20:11
 - 20:12 DONE perf-lightkey-2 (69c26ac01): COMMITHYGIENE, IMPHOLD, PROGRAMS, LIGHTKEY all PASS on e1bb51bd0, so no master rerun. imphold_full.log is all ok; its row 9 checks are all labelled '9' (no 9f or 9g). Queue EMPTY
+- 20:28 NEW noseleg-diag-1 (A0 REDS, fleet fixes, read only, for the Cherokee ready at 08:00): 0bcf0d10e, job.sh read (build, then 2 diags at a 6 GB heap). STARTED 20:28. Removed the dropped jobs' worktrees /workspace/wt and wt4b
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
