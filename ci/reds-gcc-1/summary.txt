@@ -1,5 +1,5 @@
-RUNNING reds-gcc-1: started 07:39:07, line 1/7 next
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [] of 7; not run yet: COMMITHYGIENE, TOUR, DMGNOSE, TAKEOFF, SKISFLY, SKIS, DMGINST, DMGFLOATTO, DMGWRECK, DMGGLASS, DMGDAMP, DMGSETTLE, DMGPOD, TOWNKIT, TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL, DMGOCCUPANT
+reds-gcc-1: line 1/7 done 07:39:18
+so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1] of 7; not run yet: TOUR, DMGNOSE, TAKEOFF, SKISFLY, SKIS, DMGINST, DMGFLOATTO, DMGWRECK, DMGGLASS, DMGDAMP, DMGSETTLE, DMGPOD, TOWNKIT, TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL, DMGOCCUPANT
 
 job: reds-gcc-1 (* A0 REDS, A0's assignment)
 ref: 7867fcfd3bd1e019c5560d451d51222202397845 (claude/ready/groundceil-1, A0's cut of GROUND-CEIL's count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtgcc
@@ -9,6 +9,7 @@ start: 2026-12-27T07:39:07Z
 each line run with bash from /workspace/wtgcc/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+COMMITHYGIENE    PASS       (line 1) GATE COMMITHYGIENE: PASS
 
 -- every FAIL row, word for word
 (none)
