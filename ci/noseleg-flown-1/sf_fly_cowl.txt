@@ -2,3 +2,4 @@ GEOM  stol__cowl | gear tricycle, mains x 1.677 y -0.358 | nose axle x -0.156 y 
 STAND stol__cowl | settled pitch 12.055 deg | disc 0.882 m over the ground (PROPCLEAR needs >= 0.10)
 FLY   stol__cowl ok   HOME > HOME            460 s | dep: turned 131.6 deg, roll 552.8 m in, lift-off 152.4 m | final 1369.8 m / 169.3 m, clear 5.6 m (ground) | td sink 1.56 m/s, 18.4 m/s, run 79 m, off 1 m | fuel 207.9 L
 FLY   stol__cowl HOME > HOME: DONE, 1 legs, 1 ok (348 s)
+FLY   stol__cowl ok   HOME > w15             678 s | dep: turned 131.6 deg, roll 552.8 m in, lift-off 152.4 m | final 1373.4 m / 353.6 m, clear 5.6 m (ground) | td sink 1.58 m/s, 18.4 m/s, run 82 m, off 0.9 m | fuel 204.9 L
