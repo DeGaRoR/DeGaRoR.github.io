@@ -1,0 +1,13 @@
+# JOB reds-amph-1: ref=1a7d24265ae3570326ba01b8c370d0d202fa8746 (claude/ready/pilot-amphgear-1-1, the AMPH-GEAR cure alone on 129e7b9ce3: sim_link.js + sim_host.js) - every cloud gate that reads sim_link/sim_host (41; box readers in the 15:00 set); ~290 min serial
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/build.js   # testing only, NEVER commit
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-EDGES,BOOTLIFT,DMGCRASHUI,SIMWORKER-PLACE,SIMWORKER-PAGE,APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISEL,DMGSCAR,SKIP-AMPHIB,UNIFY,SIMWORKER-FLOAT,SIMDIVERGE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGOCCUPANT,WETFX-PAGE,TREEHIT,APHONEST,WALKSKIP,ACCEPT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGHEAL,DMGFALL,COOKRETRY,DMGINST,WATERDAMP,SNAPSAME
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGWRECK,DMGSKIN,DMGGLASS,LABEND,DMGSETTLE,DMGFABRIC
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEBACK,SIMWORKER,DMGLOOK,MUDLADDER,WETFX,GRASSSIDES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-START,WATER,SCENES
