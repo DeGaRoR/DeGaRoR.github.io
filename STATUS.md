@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T20:56:41Z (UTC)
+- updated: 2026-12-27T21:44:31Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: t28-touched-C (part ws565; 12/33 gate jobs at 20:56Z, progress pushed). Queue: savecyc-1-3, savecyc-1-4.
@@ -66,6 +66,7 @@
 ## Running
 - t28-touched-C (from * A0 REDS) list t28/touched-C.txt on c9566c6a22, run as written: (a) hideck 919a153bca, then (b) ws565 833e9d6242, each a fresh worktree, built; any FAIL re-run alone on master d33acdc92a -> claude/ci-results-t28-touched-C. SKIPPED-TIMING: CLIMATE (both parts; yes(R.ms < 6000)) and PILOT (ws565; check(... dtq < 40) on two Date.now() reads, test_pilot.js:697). PILOT needs a PC or box session. Part (a) hideck done: ATMO, FMIST, CLOUDGHOST, RAIN, PROGRAMS, SHADOWSKY, HANGARVIEW PASS; ASSETS FAIL ('src/viewer/clouds.js has 8 (allowed 7)'), and PASS alone on master d33acdc92a, so NEW on hideck. Part (b) ws565 running since 19:11:44Z.
 ## Queue (in order)
+- (A0 REDS's order) after t28-touched-C: IDLE, waiting up to 45 min for a priority job (steering or Deform); if none, then:
 - savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor page census, no browser) -> claude/ci-results-savecyc-1-3 and -4 (QUEUED pushed).
 ## Finished
 - turnpads-2: DROPPED ~20:15Z, never started at W9 (A0 REDS: it runs on the PERF-LEAD WORKER). W9 pushed only a QUEUED line to its branch earlier and pushes nothing more there.
