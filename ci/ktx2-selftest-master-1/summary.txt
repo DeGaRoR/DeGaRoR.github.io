@@ -1,0 +1,6 @@
+JOB ktx2-selftest-master-1
+  MISSED a stale character row taken
+GATE KTX2 --selftest: FAIL (582.2 s)
+exit: 1
+sha: 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2
+build: 351ffc7e4de0 (local only, never committed)

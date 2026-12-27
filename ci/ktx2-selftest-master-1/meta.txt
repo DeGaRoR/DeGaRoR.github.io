@@ -1,0 +1,6 @@
+ref: master
+sha: 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2
+cmd: cd flyDiy && node tools/build.js && node tools/_ktx2_check.js --selftest
+start: 2026-12-27T16:35:10Z
+end: 2026-12-27T16:45:16Z
+node: v22.24.0

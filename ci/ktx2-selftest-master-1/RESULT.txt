@@ -1,0 +1,1 @@
+ktx2-selftest-master-1: on master 129e7b9ce3 the break "a stale character row taken" is MISSED too (selftest.log line 12); GATE KTX2 --selftest: FAIL (582.2 s), exit 1.
