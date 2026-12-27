@@ -1,0 +1,110 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,FOG,BACKGUARD,ECON,SIMWORKER-START,PODEDITOR
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,FOG,BACKGUARD,ECON,SIMWORKER-START,PODEDITOR
+# HEAD a5cafac844c93d34bde7fa01ff684d70f7bf5890 checked; UTC start 2026-12-27T06:14:32Z
+=== FOG ===
+GATE FOG
+  ok   both the GLSL closed form and its CPU mirror are present
+  ok   the mirror keeps the both-below branch
+  ok   the mirror keeps the both-above branch
+  ok   the mirror keeps the top-plane crossing
+  ok   the mirror counts the in-cloud slab too - the case where the contract pays most
+  ok   transmittance never RISES with distance
+  ok   transmittance never RISES with density
+  ok   no mist is no extinction, at any distance
+  ok   at rh 0.98 the level ground is gone inside 3 km (2.11 km)
+  ok   a summit stands far longer than the ground does (26.9 km vs 2.11) - so a cut sized off the GROUND would shear the skyline
+  ok   from above the lid the mist limits nothing, and the contract must not cut
+  ok   the contract is apply/release, not a standing state
+  ok   app.js applies it for the MAIN camera
+  ok   app.js releases it in the same frame
+  ok   it brackets the water's mirror capture from OUTSIDE (the water session's ruling): apply, then the capture, then the main render, then release
+  ok   the state is readable (WF.vis.applied) so another pass can assert it
+  ok   the per-mesh test asks ATMO, not an authored number
+  ok   the test aims at the highest GROUND a mesh holds, never at its bounding sphere (which is a point in the sky)
+  ok   the contract never reads the authored visibility
+  ok   GRAPHICS carries the draw-distance row
+  ok   every preset names it
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+=== SIMWORKER-START ===
+10 checks, 0 failed
+GATE SIMWORKER-START: PASS
+=== BACKGUARD ===
+GATE BACKGUARD
+  ok   a player's browser: the guard is installed (on)
+  ok   no push at boot (Chrome's intervention skips a pre-input entry on Back)
+  ok   the first input pushes ONE sentinel on top of the game's entry
+  ok   later inputs push nothing more (1)
+  ok   before the game is up (no FLIGHT_PROBE: the welcome, the loading screen) nothing is armed
+  ok   a reload that kept the page on its sentinel adds none
+  ok   Back pops the sentinel and the box shows (popstate)
+  ok   Stay is the default (focused)
+  ok   the flight holds: the player's own Pause pressed (pause)
+  ok   the sentinel is back on top (Back once more lands here too)
+  ok   Stay hides the box
+  ok   Stay keeps the state: the flight resumes where it was (pause,resume)
+  ok   Stay leaves nothing: still on the game, no history move
+  ok   Back again opens it again
+  ok   Back once more while it is open = Stay (never a silent leave)
+  ok   the box again
+  ok   a key while it is open stops at the box (the flight never sees it)
+  ok   Esc = Stay
+  ok   keys reach the game again once it is closed
+  ok   Leave goes back past the sentinel and the game's entry to the page before (-2 -> back)
+  ok   the first-page fallback does not fire once the page has gone
+  ok   after Leave nothing asks any more (beforeunload passes)
+  ok   a game that was the tab's first page: Back still asks
+  ok   Leave on a first page replaces it with the referrer (https://degaror.github.io/)
+  ok   no referrer: the site's root (/)
+  ok   a flight the player paused: the box presses nothing
+  ok   ... and Stay leaves it paused
+  ok   the garage (Pause hidden: nothing runs): the box asks, presses nothing
+  ok   armed, no in-page click lately: beforeunload asks (the browser's own prompt)
+  ok   within 3 s of an in-page click (a settings reload, the update pill): it passes
+  ok   ... and asks again after
+  ok   Ctrl+R is never an in-page intent
+  ok   F5 is never an in-page intent
+  ok   never before the player's first input (not armed)
+  ok   NEGATIVE WELCOME.RIG: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE navigator.webdriver without welcome.js: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate=1: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?backguard=0: no guard (off by ?backguard=0), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE a frame: no guard (off in a frame), 0 listeners, no push, Back leaves as before
+  ok   ?backguard=1 forces it on a rig that wants to test it
+  ok   a look-alike flag (?nogatex) is not ?nogate
+  ok   build.js: back_guard.js in the viewer scripts, before app.js (4 / 138)
+  ok   a top-edge card (fixed, under the safe area), never a centre card
+  ok   the garage's --ed-* tokens
+  ok   IBM Plex Sans upright: no serif, no italics
+  ok   the phone layout: the width inside 16 px gutters, 48 px buttons under html.phone
+  ok   draggable by its title line without card_drag.js
+  ok   a drag moves it (200px, 312px)
+  ok   with card_drag.js on the page: FLYDIY_DRAG.card(box, 'backGuard', its title line)
+  ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
+GATE BACKGUARD: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (14 s)
+GATE PODEDITOR: PASS
+[run_gates] 5/6 jobs done · running ECON 16 s
+=== ECON ===
+154 checks
+GATE ECON: PASS
+
+──────── summary ────────
+FOG       PASS     0.0 s
+SPAWNSEAT PASS    12.6 s
+SIMWORKER-START PASS    13.5 s
+BACKGUARD PASS     0.0 s
+PODEDITOR PASS    14.3 s
+ECON      PASS    25.8 s
+total             66.2 s
+wall              39.4 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T06:15:12Z; OOM kills during: 0

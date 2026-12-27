@@ -26,3 +26,4 @@ L25 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FREIGHT
 L26 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHTORN,COCKPITCTL
 L27 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
 L28 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,BENCHREPORT,GARAGEFIRST,PILOTS,MISSIONLIVE
+L29 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,FOG,BACKGUARD,ECON,SIMWORKER-START,PODEDITOR
