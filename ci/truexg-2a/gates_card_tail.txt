@@ -1,60 +1,60 @@
---- shard 3/4 (595.1 s) ---
-  11 the turn-around [shard 3/4] in 528 s
-  12 the plots: 7 censused, 3 with a way of their own
-GATE TAXICLEAR: PASS
-[run_gates] 29/41 jobs done · running SPECFIX 89 s, POD 9 s
-[run_gates] 29/41 jobs done · running SPECFIX 119 s, POD 39 s
-[run_gates] 29/41 jobs done · running SPECFIX 149 s, POD 69 s
-[run_gates] 31/41 jobs done · running POD 99 s, AIDS 19 s
-[run_gates] 31/41 jobs done · running POD 129 s, AIDS 49 s
-[run_gates] 33/41 jobs done · running MUDDEPOSIT 18 s, BENCH 17 s
-[run_gates] 35/41 jobs done · running LIVERYSET 12 s, FIN 1 s
-[run_gates] 36/41 jobs done · running LIVERYSET 42 s, COWL 12 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 10 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 40 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 70 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 100 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 130 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 160 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 190 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 220 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 250 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 280 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 310 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 340 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 370 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 400 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 430 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 460 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 491 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 521 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 551 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 581 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 611 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 641 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 671 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 701 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 731 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 761 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 791 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 821 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 851 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 881 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 911 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 941 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 971 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 1001 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 1031 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 1061 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 1091 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 1121 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 1151 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 15 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 45 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 75 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 105 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 135 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 166 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 196 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 226 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 256 s
+GATE BENCH: PASS
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (351ffc7e4de0): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (41 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry a2b0f9878784200f / a2b0f9878784200f, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (33 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20936 / 20936; doctored 6666
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 218 ms, 20 s run 368 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 213 ms, 20 s run 272 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (141 s)
+GATE POD: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest the export all button back while parked (WS-551): red (ok)
+GATE CANDIDATES: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   637.7 s  [4 shards]
+DMGUPLOAD PASS  1165.8 s  [3 shards]
+FLYPOSE   PASS    87.6 s
+ROLLSND   PASS   108.7 s
+LIVERYSET PASS    61.7 s
+HANDLE    PASS   132.3 s
+PILLAR    PASS   151.4 s
+DERIVED   FAIL  1800.0 s  [18 shards]
+FIN       PASS    18.3 s
+COWL      PASS    14.5 s
+JOIN      PASS   244.0 s
+SPECFIX   PASS   151.5 s
+BENCH     PASS    35.6 s
+AIDS      PASS    61.4 s
+PARKED    FAIL   442.8 s
+MUDDEPOSIT PASS    47.0 s
+WINGSTRUCT PASS     8.9 s
+POD       PASS   140.9 s
+CANDIDATES PASS     5.3 s
+total           5315.4 s
+wall            14235.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

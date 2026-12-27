@@ -4,6 +4,7 @@ PARTIAL truexg-2a (WORKER-3 box, own container, no helper): job.sh part 2 of 6 o
 14:41:50 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8, part 2 of 6: AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
 14:41:54 build card exit 0
 14:42:23 build master exit 0
+18:39:42 gates card exit 1
 
 == meta:
 sha: 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
