@@ -1,5 +1,5 @@
 reds-tw-3 (WORKER-8, from * A0 REDS; A0: twbig by 13:30Z): FRESH START - the older partial run on this branch (f6256f0ed, 00:35Z, another runner's RUNNING (queued) line, 0 gates) is not used. ref 93347d7daa04f2610e9749f83c41121993b5a3eb (planes-twbig-1, BRANCH side only; base = the Brutus-3 count; sources only: built by line 1, never committed; HEAD in meta.txt), list tw/reds-tw-3.txt @ 3c80086290 (claude/reds-full-jobs). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 2 of 12; updated 2026-12-27T14:49Z)
+STATUS: RUNNING (lines done: 2 of 12; updated 2026-12-27T15:32Z)
 SKIPPED-BROWSER: none.
 
 line 1: exit 0 | node tools/build.js   # testing only, NEVER commit the build
