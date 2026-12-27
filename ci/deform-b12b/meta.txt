@@ -7,3 +7,5 @@ ref 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f, HEAD after checkout -f: 1d23a62919
 cmd: bash ci_tools/deform-b12b/run.sh from the repo root, run as /tmp/b12b_run.sh with GATES less _dmg_glass_check.js (browser) and _dmg_scuff_check.js (timing)
 SKIPPED-BROWSER DMGGLASS: _dmg_glass_check.js opens headless Chrome (node-only worker)
 SKIPPED-TIMING DMGSCUFF: tools/_dmg_scuff_check.js:239 yes(r.placeUs < 3 && r.tick2000.worst < 25) by hrtime
+end 2026-12-27T09:06:17Z
+run.sh exit 0

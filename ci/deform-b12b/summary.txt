@@ -1,1 +1,41 @@
-RUNNING deform-b12b since 2026-12-27T07:57:20Z: rerun whole on W6 (* A0 REDS: W3 drops it). ci_tools/deform-b12b/run.sh of 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f from the repo root (it checks out the cure 1ef02a4e5 itself, then master 129e7b9ce for the gates not green), less DMGGLASS (SKIPPED-BROWSER: _dmg_glass_check.js opens headless Chrome) and DMGSCUFF (SKIPPED-TIMING: _dmg_scuff_check.js:239 an hrtime bound); diff in run_diff.txt. ~2 h.
+DONE deform-b12b
+HEAD 1ef02a4e56
+  build rc 0 07:57:40
+  cure _dmg_heal_check.js rc 0 GATE DMGHEAL: PASS 08:03:08
+  cure _dmg_page_worker_check.js rc 0 GATE DMGPAGEW: PASS 08:07:29
+  cure _dmg_wreck_check.js rc 0 GATE DMGWRECK: PASS 08:09:45
+  cure _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 08:11:03
+  cure _dmg_crash_ui_check.js rc 0 GATE DMGCRASHUI: PASS 08:32:15
+  cure _dmg_occupant_check.js rc 0 GATE DMGOCCUPANT: PASS 08:37:51
+  cure _dmg_skin_check.js rc 0 GATE DMGSKIN: PASS 08:39:15
+  cure _dmg_skingpu_check.js rc 0 GATE DMGSKINGPU: PASS 08:40:36
+  cure _dmg_fabric_check.js rc 0 GATE DMGFABRIC: PASS 08:41:54
+  cure _dmg_wall_check.js rc 0 GATE DMGWALL: PASS 08:49:17
+  cure DMGHEAL --selftest rc 1 GATE DMGHEAL-SELFTEST: FAIL 09:00:13
+  probe rc 0 09:05:31
+== not green on the cure: none
+== gate_cure__dmg_heal_check.js.txt
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+  C the cowl (nose strikes, Fly again x2, then the shed): {"strikes":[{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0},{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0},{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0}],"after":[{"at":"fly again 1","live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recPoison":0,"recPoisonTris":0},{"at":"fly again 2","live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recPoison":0,"recPoisonTris":0},{"at":"the shed, roll out","live":true,"ranges":27,"tris"
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it; the nose strikes threw the cowl and every flight after drew it whole
+GATE DMGHEAL: PASS
+== gate_cure_heal_selftest.txt
+  C the cowl (nose strikes, Fly again x2, then the shed): {"strikes":[{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0},{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0},{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0}],"after":[{"at":"fly again 1","live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recPoison":0,"recPoisonTris":0},{"at":"fly again 2","live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recPoison":0,"recPoisonTris":0},{"at":"the shed, roll out","live":true,"ranges":27,"tris"
+  ok    the fault turned the heal row red: THE LAST CRASH'S TEARS ON THE FRESH FLIGHT: 11294 torn in 74 records, 0 triangles cut from the drawn index
+  C the cowl (nose strikes, Fly again x2, then the shed): {"strikes":[{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0},{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0},{"br":90,"cutMax":14206,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recPoison":0,"recPoisonTris":0}],"after":[{"at":"fly again 1","live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recPoison":0,"recPoisonTris":0},{"at":"fly again 2","live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recPoison":0,"recPoisonTris":0},{"at":"the shed, roll out","live":true,"ranges":27,"tris"
+  FAIL  the fault turned the cowl row red
+GATE DMGHEAL-SELFTEST: FAIL
+== probe_cure.txt
+{"stage":"rolled out","sameModel":true,"ranges":27,"tris":14206,"cut":0,"recs":3,"recNull":3,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash 1","sameModel":true,"br":87,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"fly again 1","sameModel":true,"live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash 2","sameModel":true,"br":90,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"fly again 2","sameModel":true,"live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash 3","sameModel":true,"br":90,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"fly again 3","sameModel":true,"live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash S","sameModel":true,"br":90,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"in the shed","sameModel":true,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"rolled out again","sameModel":true,"live":true,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+errors [] worker []
+
+(WORKER-6: SKIPPED-BROWSER DMGGLASS, SKIPPED-TIMING DMGSCUFF :239 - not run; the files of the run in run/)
