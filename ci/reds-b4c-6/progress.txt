@@ -1,0 +1,41 @@
+PROGRESS reds-b4c-6 at 2026-12-27T10:54:24Z (WORKER-6): line 6 of 14 running since 10:08:22Z:  at --jobs=2 (3 h cap per job, run_gates_long.js).
+run_gates: [run_gates] 8/13 jobs done · 
+nothing hung: the gates still print; nothing past its wall (the cap is 3 h; the oldest job is ~47 min).
+
+GATE lines so far in this line:
+GATE RADIALDIV: PASS
+GATE GAUGECULL: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: PASS
+GATE ARCHETYPES: FAIL (1)
+GATE ARCHETYPES: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE PARKED: PASS
+
+tail of G6.log:
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (4d4ef4ee54f3): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (37 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry 35b1908575e4ac70 / 35b1908575e4ac70, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (30 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20940 / 20940; doctored 6666
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+[run_gates] 8/13 jobs done · running RWYTREES/0 12 s
