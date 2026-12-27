@@ -1,12 +1,13 @@
 addrgates-1 on bd71051ffc22597367b28a527b849e4bb3c9af26 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 5 of 10 lines done; updated 14:17:22Z
+RUNNING (WORKER-10, its own container, one lane): 6 of 10 lines done; updated 14:21:44Z
 
 line 03 (node tools/build.js   # testing only, NE): exit 0
-UPDATE pending (line 05)
-CANDIDATES pending (line 05)
-PLANETHUMB pending (line 05)
-MEDIA pending (line 05)
+UPDATE PASS  | GATE UPDATE: PASS
+CANDIDATES PASS  | GATE CANDIDATES: PASS
+PLANETHUMB PASS  | GATE PLANETHUMB: PASS
+MEDIA FAIL  | GATE MEDIA: FAIL
+    FAIL index.html names handbook.d79f29c5.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+counts so far: PASS 3 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
