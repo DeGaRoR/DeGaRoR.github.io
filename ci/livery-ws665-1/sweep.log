@@ -1,0 +1,134 @@
+card: engMount 0 engY 0.18 eng_mountGap 2.7 cw_lobeN 2 cw_waist 0.8 cw_waistSweep 0.95 cw_aftW 0.5346006505551372 cw_taperW 0.7 cw_sqAftTop 0.44 cw_inheritStub undefined cw_stubWaist undefined
+RUN {"cw_lobeN":2} -> 38 out, worst 22 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.3 2mm@42 | 3.4 12mm@139 | 3.5 22mm@42
+RUN {} -> 266 out, worst 41 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.3 2mm@42 | 3.4 23mm@155 | 3.5 36mm@25 | 3.6 41mm@19
+PROP {} -> {"over":{"cw_lobeN":0},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0914,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.269,"stanceDeg":-3.61,"tipClear":0.3105,"cowlFrontY":-0.0445,"spinOffCowl":0.1359,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+RUN {"cw_waist":0.7} -> 412 out, worst 39 mm @z3.59 28deg  by station (z, worst mm, bearing): 3.3 12mm@42 | 3.4 23mm@155 | 3.5 39mm@28 | 3.6 35mm@24
+RUN {"cw_waist":0.6} -> 691 out, worst 44 mm @z3.59 28deg  by station (z, worst mm, bearing): 3.3 21mm@42 | 3.4 30mm@139 | 3.5 44mm@28 | 3.6 42mm@24
+RUN {"cw_waist":0.5} -> 1021 out, worst 46 mm @z3.63 24deg  by station (z, worst mm, bearing): 3.2 9mm@152 | 3.3 29mm@42 | 3.4 38mm@139 | 3.5 45mm@25 | 3.6 46mm@24
+RUN {"cw_waist":0.4} -> 1483 out, worst 48 mm @z3.59 28deg  by station (z, worst mm, bearing): 3.2 18mm@152 | 3.3 36mm@42 | 3.4 40mm@139 | 3.5 48mm@28 | 3.6 42mm@24
+RUN {"cw_waist":0.85} -> 180 out, worst 38 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.4 22mm@155 | 3.5 31mm@25 | 3.6 38mm@19
+RUN {"cw_waistSweep":0} -> 241 out, worst 39 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.3 5mm@42 | 3.4 25mm@155 | 3.5 37mm@25 | 3.6 39mm@19
+RUN {"cw_waistSweep":0.5} -> 243 out, worst 40 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.3 5mm@42 | 3.4 25mm@155 | 3.5 36mm@25 | 3.6 40mm@19
+RUN {"cw_waistSweep":0.8} -> 251 out, worst 41 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.3 3mm@42 | 3.4 24mm@155 | 3.5 36mm@25 | 3.6 41mm@19
+RUN {"cw_aftW":0.5453} -> 161 out, worst 35 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.4 16mm@155 | 3.5 28mm@28 | 3.6 35mm@19
+RUN {"cw_aftW":0.556} -> 87 out, worst 17 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.4 11mm@139 | 3.5 17mm@42 | 3.6 15mm@24
+RUN {"cw_aftW":0.5667} -> 29 out, worst 12 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.4 6mm@139 | 3.5 12mm@42 | 3.6 7mm@24
+RUN {"cw_aftW":0.5774} -> 13 out, worst 11 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.4 1mm@139 | 3.5 11mm@42
+RUN {"cw_aftW":0.5881} -> 5 out, worst 6 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.5 6mm@42
+RUN {"cw_taperW":0.75} -> 63 out, worst 14 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.4 10mm@139 | 3.5 14mm@42 | 3.6 8mm@24
+RUN {"cw_taperW":0.8} -> 6 out, worst 7 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.5 7mm@42
+RUN {"cw_taperW":0.85} -> 3 out, worst 5 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.5 5mm@42
+RUN {"cw_sqAftTop":0.54} -> 235 out, worst 41 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.3 2mm@160 | 3.4 18mm@155 | 3.5 37mm@25 | 3.6 41mm@19
+RUN {"cw_sqAftTop":0.64} -> 210 out, worst 41 mm @z3.63 19deg  by station (z, worst mm, bearing): 3.4 19mm@151 | 3.5 37mm@25 | 3.6 41mm@19
+RUN {"eng_mountGap":2.5} -> 176 out, worst 36 mm @z3.55 25deg  by station (z, worst mm, bearing): 3.3 1mm@155 | 3.4 23mm@155 | 3.5 36mm@25 | 3.6 27mm@25
+RUN {"eng_mountGap":2.3} -> 113 out, worst 35 mm @z3.55 24deg  by station (z, worst mm, bearing): 3.4 23mm@155 | 3.5 35mm@24
+RUN {"eng_mountGap":2.1} -> 104 out, worst 37 mm @z3.55 25deg  by station (z, worst mm, bearing): 3.4 17mm@155 | 3.5 37mm@25
+RUN {"eng_mountGap":2.9} -> 452 out, worst 43 mm @z3.63 20deg  by station (z, worst mm, bearing): 3.3 3mm@42 | 3.4 23mm@155 | 3.5 39mm@155 | 3.6 43mm@20
+RUN {"eng_mountGap":3.1} -> 536 out, worst 75 mm @z3.69 19deg  by station (z, worst mm, bearing): 3.3 2mm@155 | 3.4 10mm@29 | 3.5 37mm@25 | 3.6 75mm@19 | 3.7 7mm@36
+RUN {"eng_mountGap":3.3} -> 602 out, worst 107 mm @z3.69 20deg  by station (z, worst mm, bearing): 3.4 16mm@160 | 3.5 40mm@155 | 3.6 107mm@20 | 3.7 28mm@87
+RUN {"engY":0.16} -> 238 out, worst 35 mm @z3.63 17deg  by station (z, worst mm, bearing): 3.4 21mm@156 | 3.5 33mm@24 | 3.6 35mm@17
+RUN {"engY":0.14} -> 241 out, worst 43 mm @z3.63 20deg  by station (z, worst mm, bearing): 3.3 2mm@165 | 3.4 15mm@155 | 3.5 34mm@24 | 3.6 43mm@20
+RUN {"engY":0.12} -> 208 out, worst 38 mm @z3.63 18deg  by station (z, worst mm, bearing): 3.4 13mm@161 | 3.5 29mm@14 | 3.6 38mm@18
+RUN {"engY":0.1} -> 256 out, worst 38 mm @z3.63 9deg  by station (z, worst mm, bearing): 3.4 12mm@166 | 3.5 32mm@5 | 3.6 38mm@9
+RUN {"engY":0.08} -> 283 out, worst 35 mm @z3.63 6deg  by station (z, worst mm, bearing): 3.4 13mm@165 | 3.5 31mm@3 | 3.6 35mm@6
+RUN {"engY":0.06} -> 307 out, worst 39 mm @z3.63 10deg  by station (z, worst mm, bearing): 3.4 14mm@177 | 3.5 32mm@5 | 3.6 39mm@10
+RUN {"engY":0.2} -> 472 out, worst 43 mm @z3.59 30deg  by station (z, worst mm, bearing): 3.3 16mm@44 | 3.4 25mm@137 | 3.5 43mm@30 | 3.6 39mm@29
+RUN {"engY":0.22} -> 1056 out, worst 66 mm @z3.55 45deg  by station (z, worst mm, bearing): 3.3 42mm@45 | 3.4 60mm@134 | 3.5 66mm@45 | 3.6 45mm@29
+PROP {"engY":0.16} -> {"over":{"cw_lobeN":0,"engY":0.16},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0714,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.249,"stanceDeg":-3.61,"tipClear":0.2906,"cowlFrontY":-0.0445,"spinOffCowl":0.1159,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.14} -> {"over":{"cw_lobeN":0,"engY":0.14},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0514,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.229,"stanceDeg":-3.61,"tipClear":0.2706,"cowlFrontY":-0.0445,"spinOffCowl":0.0959,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.12} -> {"over":{"cw_lobeN":0,"engY":0.12},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0314,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.209,"stanceDeg":-3.61,"tipClear":0.2506,"cowlFrontY":-0.0445,"spinOffCowl":0.0759,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.1} -> {"over":{"cw_lobeN":0,"engY":0.1},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0114,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.189,"stanceDeg":-3.61,"tipClear":0.2307,"cowlFrontY":-0.0445,"spinOffCowl":0.0559,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.08} -> {"over":{"cw_lobeN":0,"engY":0.08},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":-0.0086,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.169,"stanceDeg":-3.61,"tipClear":0.2107,"cowlFrontY":-0.0445,"spinOffCowl":0.0359,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.06} -> {"over":{"cw_lobeN":0,"engY":0.06},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":-0.0286,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.149,"stanceDeg":-3.61,"tipClear":0.1908,"cowlFrontY":-0.0445,"spinOffCowl":0.0159,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.2} -> {"over":{"cw_lobeN":0,"engY":0.2},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.1114,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.289,"stanceDeg":-3.61,"tipClear":0.3305,"cowlFrontY":-0.0445,"spinOffCowl":0.1559,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+PROP {"engY":0.22} -> {"over":{"cw_lobeN":0,"engY":0.22},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.1314,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.309,"stanceDeg":-3.61,"tipClear":0.3504,"cowlFrontY":-0.0445,"spinOffCowl":0.1759,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+RUN {"engY":0.16,"cw_waist":0.85} -> 169 out, worst 32 mm @z3.63 17deg  by station (z, worst mm, bearing): 3.4 20mm@156 | 3.5 29mm@24 | 3.6 32mm@17
+RUN {"engY":0.14,"cw_waist":0.85} -> 203 out, worst 40 mm @z3.63 20deg  by station (z, worst mm, bearing): 3.4 16mm@166 | 3.5 29mm@24 | 3.6 40mm@20
+RUN {"engY":0.12,"cw_waist":0.85} -> 185 out, worst 35 mm @z3.63 18deg  by station (z, worst mm, bearing): 3.4 17mm@165 | 3.5 27mm@170 | 3.6 35mm@18
+RUN {"engY":0.16,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+RUN {"engY":0.14,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+RUN {"engY":0.12,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+RUN {"engY":0.16,"cw_aftW":0.5774} -> 0 out, worst 0 mm 
+RUN {"engY":0.14,"cw_aftW":0.5774} -> 0 out, worst 0 mm 
+RUN {"engY":0.12,"cw_aftW":0.5774} -> 0 out, worst 0 mm 
+RUN {"engY":0.16,"cw_taperW":0.85} -> 0 out, worst 0 mm 
+RUN {"engY":0.14,"cw_taperW":0.85} -> 0 out, worst 0 mm 
+RUN {"engY":0.12,"cw_taperW":0.85} -> 0 out, worst 0 mm 
+RUN {"engY":0.16,"cw_taperW":0.8} -> 0 out, worst 0 mm 
+RUN {"engY":0.14,"cw_taperW":0.8} -> 0 out, worst 0 mm 
+RUN {"engY":0.12,"cw_taperW":0.8} -> 0 out, worst 0 mm 
+RUN {"engY":0.16,"eng_mountGap":2.1} -> 67 out, worst 31 mm @z3.55 23deg  by station (z, worst mm, bearing): 3.4 19mm@156 | 3.5 31mm@23
+RUN {"engY":0.14,"eng_mountGap":2.1} -> 88 out, worst 25 mm @z3.55 15deg  by station (z, worst mm, bearing): 3.4 14mm@15 | 3.5 25mm@15
+RUN {"engY":0.12,"eng_mountGap":2.1} -> 84 out, worst 23 mm @z3.53 10deg  by station (z, worst mm, bearing): 3.4 15mm@15 | 3.5 23mm@10
+RUN {"engY":0.16,"eng_mountGap":2.3} -> 103 out, worst 36 mm @z3.55 25deg  by station (z, worst mm, bearing): 3.4 15mm@156 | 3.5 36mm@25
+RUN {"engY":0.14,"eng_mountGap":2.3} -> 107 out, worst 34 mm @z3.55 24deg  by station (z, worst mm, bearing): 3.3 2mm@165 | 3.4 21mm@156 | 3.5 34mm@24
+RUN {"engY":0.12,"eng_mountGap":2.3} -> 166 out, worst 26 mm @z3.55 22deg  by station (z, worst mm, bearing): 3.4 15mm@14 | 3.5 26mm@22
+RUN {"cw_waist":0.85,"cw_aftW":0.5881} -> 2 out, worst 2 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.5 2mm@42
+RUN {"cw_waist":0.85,"cw_aftW":0.5774} -> 13 out, worst 7 mm @z3.55 42deg  by station (z, worst mm, bearing): 3.5 7mm@42 | 3.6 7mm@19
+RUN {"eng_mountGap":2.1,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+RUN {"eng_mountGap":2.1,"cw_aftW":0.5774} -> 3 out, worst 3 mm @z3.47 42deg  by station (z, worst mm, bearing): 3.4 3mm@42
+RUN {"eng_mountGap":2.3,"cw_aftW":0.5881} -> 2 out, worst 1 mm @z3.49 42deg  by station (z, worst mm, bearing): 3.4 1mm@42 | 3.5 1mm@42
+RUN {"eng_mountGap":2.3,"cw_aftW":0.5774} -> 6 out, worst 6 mm @z3.49 42deg  by station (z, worst mm, bearing): 3.4 6mm@42 | 3.5 6mm@42
+
+==== TABLE (cw_lobeN 0; base with the cheeks 38 out / 22 mm; cheeks gone 266 out / 41 mm @z3.63 19deg)
+propeller as the card stands: {"over":{"cw_lobeN":0},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0914,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.269,"stanceDeg":-3.61,"tipClear":0.3105,"cowlFrontY":-0.0445,"spinOffCowl":0.1359,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+cw_waist 0.7 -> 412 out, worst 39 mm @z3.59 28deg
+cw_waist 0.6 -> 691 out, worst 44 mm @z3.59 28deg
+cw_waist 0.5 -> 1021 out, worst 46 mm @z3.63 24deg
+cw_waist 0.4 -> 1483 out, worst 48 mm @z3.59 28deg
+cw_waist 0.85 -> 180 out, worst 38 mm @z3.63 19deg
+cw_waistSweep 0 -> 241 out, worst 39 mm @z3.63 19deg
+cw_waistSweep 0.5 -> 243 out, worst 40 mm @z3.63 19deg
+cw_waistSweep 0.8 -> 251 out, worst 41 mm @z3.63 19deg
+cw_aftW 0.5453 (half width 1.1 cm) -> 161 out, worst 35 mm @z3.63 19deg
+cw_aftW 0.556 (half width 2.1 cm) -> 87 out, worst 17 mm @z3.55 42deg
+cw_aftW 0.5667 (half width 3.2 cm) -> 29 out, worst 12 mm @z3.55 42deg
+cw_aftW 0.5774 (half width 4.3 cm) -> 13 out, worst 11 mm @z3.55 42deg
+cw_aftW 0.5881 (half width 5.3 cm) -> 5 out, worst 6 mm @z3.55 42deg
+cw_taperW 0.75 -> 63 out, worst 14 mm @z3.55 42deg
+cw_taperW 0.8 -> 6 out, worst 7 mm @z3.55 42deg
+cw_taperW 0.85 -> 3 out, worst 5 mm @z3.55 42deg
+cw_sqAftTop 0.54 -> 235 out, worst 41 mm @z3.63 19deg
+cw_sqAftTop 0.64 -> 210 out, worst 41 mm @z3.63 19deg
+eng_mountGap 2.5 -> 176 out, worst 36 mm @z3.55 25deg
+eng_mountGap 2.3 -> 113 out, worst 35 mm @z3.55 24deg
+eng_mountGap 2.1 -> 104 out, worst 37 mm @z3.55 25deg
+eng_mountGap 2.9 -> 452 out, worst 43 mm @z3.63 20deg
+eng_mountGap 3.1 -> 536 out, worst 75 mm @z3.69 19deg
+eng_mountGap 3.3 -> 602 out, worst 107 mm @z3.69 20deg
+engY 0.16 (-2 cm) -> 238 out, worst 35 mm @z3.63 17deg  prop hubY 0.0714 tipClear(stance -3.61 deg) 0.2906 (frame 0.249) spinOffCowl 0.1159
+engY 0.14 (-4 cm) -> 241 out, worst 43 mm @z3.63 20deg  prop hubY 0.0514 tipClear(stance -3.61 deg) 0.2706 (frame 0.229) spinOffCowl 0.0959
+engY 0.12 (-6 cm) -> 208 out, worst 38 mm @z3.63 18deg  prop hubY 0.0314 tipClear(stance -3.61 deg) 0.2506 (frame 0.209) spinOffCowl 0.0759
+engY 0.1 (-8 cm) -> 256 out, worst 38 mm @z3.63 9deg  prop hubY 0.0114 tipClear(stance -3.61 deg) 0.2307 (frame 0.189) spinOffCowl 0.0559
+engY 0.08 (-10 cm) -> 283 out, worst 35 mm @z3.63 6deg  prop hubY -0.0086 tipClear(stance -3.61 deg) 0.2107 (frame 0.169) spinOffCowl 0.0359
+engY 0.06 (-12 cm) -> 307 out, worst 39 mm @z3.63 10deg  prop hubY -0.0286 tipClear(stance -3.61 deg) 0.1908 (frame 0.149) spinOffCowl 0.0159
+engY 0.2 (2 cm) -> 472 out, worst 43 mm @z3.59 30deg  prop hubY 0.1114 tipClear(stance -3.61 deg) 0.3305 (frame 0.289) spinOffCowl 0.1559
+engY 0.22 (4 cm) -> 1056 out, worst 66 mm @z3.55 45deg  prop hubY 0.1314 tipClear(stance -3.61 deg) 0.3504 (frame 0.309) spinOffCowl 0.1759
+MIX {"engY":0.16,"cw_waist":0.85} -> 169 out, worst 32 mm @z3.63 17deg
+MIX {"engY":0.14,"cw_waist":0.85} -> 203 out, worst 40 mm @z3.63 20deg
+MIX {"engY":0.12,"cw_waist":0.85} -> 185 out, worst 35 mm @z3.63 18deg
+MIX {"engY":0.16,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+MIX {"engY":0.14,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+MIX {"engY":0.12,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+MIX {"engY":0.16,"cw_aftW":0.5774} -> 0 out, worst 0 mm 
+MIX {"engY":0.14,"cw_aftW":0.5774} -> 0 out, worst 0 mm 
+MIX {"engY":0.12,"cw_aftW":0.5774} -> 0 out, worst 0 mm 
+MIX {"engY":0.16,"cw_taperW":0.85} -> 0 out, worst 0 mm 
+MIX {"engY":0.14,"cw_taperW":0.85} -> 0 out, worst 0 mm 
+MIX {"engY":0.12,"cw_taperW":0.85} -> 0 out, worst 0 mm 
+MIX {"engY":0.16,"cw_taperW":0.8} -> 0 out, worst 0 mm 
+MIX {"engY":0.14,"cw_taperW":0.8} -> 0 out, worst 0 mm 
+MIX {"engY":0.12,"cw_taperW":0.8} -> 0 out, worst 0 mm 
+MIX {"engY":0.16,"eng_mountGap":2.1} -> 67 out, worst 31 mm @z3.55 23deg
+MIX {"engY":0.14,"eng_mountGap":2.1} -> 88 out, worst 25 mm @z3.55 15deg
+MIX {"engY":0.12,"eng_mountGap":2.1} -> 84 out, worst 23 mm @z3.53 10deg
+MIX {"engY":0.16,"eng_mountGap":2.3} -> 103 out, worst 36 mm @z3.55 25deg
+MIX {"engY":0.14,"eng_mountGap":2.3} -> 107 out, worst 34 mm @z3.55 24deg
+MIX {"engY":0.12,"eng_mountGap":2.3} -> 166 out, worst 26 mm @z3.55 22deg
+MIX {"cw_waist":0.85,"cw_aftW":0.5881} -> 2 out, worst 2 mm @z3.55 42deg
+MIX {"cw_waist":0.85,"cw_aftW":0.5774} -> 13 out, worst 7 mm @z3.55 42deg
+MIX {"eng_mountGap":2.1,"cw_aftW":0.5881} -> 0 out, worst 0 mm 
+MIX {"eng_mountGap":2.1,"cw_aftW":0.5774} -> 3 out, worst 3 mm @z3.47 42deg
+MIX {"eng_mountGap":2.3,"cw_aftW":0.5881} -> 2 out, worst 1 mm @z3.49 42deg
+MIX {"eng_mountGap":2.3,"cw_aftW":0.5774} -> 6 out, worst 6 mm @z3.49 42deg
+ws665 sweep DONE 61 runs
