@@ -88,3 +88,5 @@ C3 (phase 2): reverted 44fa965e27 (SLIPBALL) alone on v4 again -> local 54d6c074
 C3b build exit 0
 C3 pc6/pa18f end 2026-12-27T15:25:49Z
 end (phase 2) 2026-12-27T15:25:57Z
+bis27: b99c86aa4547a8495803d63e912adf4416f6d5d2 HEAD b99c86aa4547a8495803d63e912adf4416f6d5d2 OK 2026-12-27T15:26:42Z
+bis27 build exit 0
