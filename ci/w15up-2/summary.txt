@@ -1,0 +1,13 @@
+RUNNING w15up-2
+HEAD A 
+HEAD B 
+line 1 (l1_build_A.log): (not yet / running)
+line 2 (l2_build_B.log): (not yet / running)
+line 3 (l3_fly.log): (not yet / running)
+line 4 (l4_fly_mastercore.log): (not yet / running)
+l1_build_A: 
+l2_build_B: 
+
+== l3_fly.log: every line but the 1 s profile rows (those are in the log)
+
+== l4_fly_mastercore.log: every line but the 1 s profile rows (those are in the log)
