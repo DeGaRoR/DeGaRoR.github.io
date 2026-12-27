@@ -31,6 +31,7 @@ const cj = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'clouds.js'), 'utf8'
 const aj = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
 
 console.log('1. the source');
+yes(/if \(uRPP\.x > 0\.5 && !dzSky\(z0\) && dzW1\(z0\) - 1\.0 < uRPNear && texture\(uCraftM, uv\)\.r < 0\.5\) return z0;/.test(cj), 'CRAFT-MASK (2): the craft not on the ray, a near texel that was not the craft keeps WS-405\'s plain read (W2 26 Dec 22:44: without it TAXI 72/88 post rays on the hill)');
 yes(/uniform mat4 uPrevDP; uniform vec4 uRPP, uPS, uPSp; uniform sampler2D uCraftM;/.test(cj), 'RP_GLSL declares the craft\'s move, its spheres and its mask');
 yes(/if \(uRP\.x < 0\.5 \|\| \(uRPP\.x < 0\.5 && !dzSky\(z0\) && dzW1\(z0\) - 1\.0 < uRPNear\)\) return z0;/.test(cj), 'WS-405\'s plain read only when there is no craft move (a mirror, the garage, ?cldcraft=0)');
 yes(/float bc = dot\(uPS\.xyz, d\), cc = dot\(uPS\.xyz, uPS\.xyz\) - uPS\.w \* uPS\.w, hd = bc \* bc - cc;/.test(cj), 'a ray through the craft\'s sphere');
@@ -46,7 +47,7 @@ yes(/gl\.stencilFunc\(gl\.EQUAL, CRAFT_BIT, CRAFT_BIT\); gl\.stencilMask\(0\);/.
 yes(/uCraftM\.value = S\.craftRP && stOn && rpOk \? craftMask\(r, target\) : null;\s*\/\/[^\n]*\n\s*stOn = craftStamp\(S\.craft\);/.test(cj), 'draw(): the mask from LAST frame\'s stamps first, then this frame\'s stamps for the scene pass after it');
 yes(/if \(main\) stOn = craftStamp\(null\); if \(main\) crPrev = null;/.test(cj), 'a paused pass takes the stamps off');
 yes(/cr\.o = model\.grp; \} else CLOUDS\.S\.craft = null;/.test(aj), 'the game hands its root (the flight only)');
-yes(/uni\.uPrevDP = uPrevDP; uni\.uRPP = uRPP; uni\.uPS = uPS; uni\.uPSp = uPSp; uni\.uCraftM = uCraftM;/.test(cj) && /for \(const m of \[compMat, underMat, overMat\]\) Object\.assign\(m\.uniforms, \{ uPrevDP, uRPP, uPS, uPSp, uCraftM \}\)/.test(cj), 'the march and the three composites get them');
+yes(/uni\.uPrevDP = uPrevDP; uni\.uRPP = uRPP; uni\.uPS = uPS; uni\.uPSp = uPSp; uni\.uCraftM = uCraftM;/.test(cj) && /for \(const m of \[compMat, underMat, overMat\]\) Object\.assign\(m\.uniforms, \{ uPrevDP, uRPP, uPS, uPSp, uCraftM(, uStripSky)? \}\)/.test(cj), 'the march and the three composites get them');   // (re-pinned 26 Dec night: STRIP-SKY's dial joined the same assign)
 yes(/craftRP\(rpOk, e\);/.test(cj) && /if \(main\) crPrev = null; if \(main\) rpN = 0;/.test(cj), 'draw() sets them for the main eye; a paused pass forgets the craft');
 yes(/get\('cldcraft'\) === '0'\) S\.craftRP = 0/.test(cj), '?cldcraft=0: WS-405 as it was');
 yes(/const me = model\.grp\.matrix\.elements;/.test(aj) && /cr\.r = 0\.5 \* Math\.max\(12, spN\) \+ 6;/.test(aj), 'the game hands its pose (poseModel\'s, this frame), centre and sphere every frame');
@@ -110,7 +111,7 @@ const uvOf = (M, p, w) => { const c = m4v(M, new T.Vector4(p.x, p.y, p.z, w)); i
 const rpTof = (z, d, M, o) => { const a = m4v(M, new T.Vector4(d.x, d.y, d.z, 0)).w, b = m4v(M, new T.Vector4(o.x, o.y, o.z, 1)).w; return a < 1e-3 ? -1 : (dzW1(z) - 1 - b) / a; };
 // the shader's rpDepth, line for line (uDZ.x 0: the log depth), returning the distance t along d this frame (Infinity: sky)
 function rpDepth(U, depth, mask, d, dv, uv0, mode) {
-  const craft = mode !== 'old', useM = mode === 'new';
+  const craft = mode !== 'old', useM = mode === 'new' || mode === 'noplain';
   const z0 = depth(uv0), near = !dzSky(z0) && dzW1(z0) - 1 < U.rpNear, toT = z => { if (dzSky(z)) return Infinity; const a = m4v(U.prevD, new T.Vector4(d.x, d.y, d.z, 0)).w, b = m4v(U.prevD, new T.Vector4(U.rp.x, U.rp.y, U.rp.z, 1)).w; return Math.max(0, (dzW1(z) - 1 - b) / a); };
   if (!craft || U.rpp.x < 0.5) { if (near) return dzSky(z0) ? Infinity : (dzW1(z0) - 1) / Math.max(1e-4, -dv.z); }   // the plain read: last frame's axis distance at this pixel
   else {
@@ -127,6 +128,7 @@ function rpDepth(U, depth, mask, d, dv, uv0, mode) {
           t = rpTof(zc, d, U.prevDP, o); if (t < t0 - 0.5 || t > t1 + 0.5) { t = -1; break; } }
         if (t > 0) { t = Math.max(t, tp); break; } }
       if (t > 0) return t; } }
+  if (mode === 'new' && U.rpp.x > 0.5 && near && !mask(uv0)) return (dzW1(z0) - 1) / Math.max(1e-4, -dv.z);   // CRAFT-MASK (2): WS-405's plain read, a near texel that was not the craft
   const u = uvOf(U.prevD, d, 0); if (!u) return Infinity;
   const z = depth(u); const s = dzSky(z) ? 1e5 : toT(z);
   const u2 = uvOf(U.prevD, d.clone().multiplyScalar(s).add(U.rp), 1); const zw = u2 ? depth(u2) : z;
@@ -144,18 +146,24 @@ function move(name, eA, lA, pA, eB, lB, pB, step) {
   S.craft = { m: pA.elements.slice(), c: cen(pA), r: CR }; craftRP(false, { x: eA.x, y: eA.y, z: eA.z });   // frame A: kept as last
   S.craft = { m: pB.elements.slice(), c: cen(pB), r: CR }; craftRP(true, { x: eB.x, y: eB.y, z: eB.z });     // frame B
   Object.assign(U, { prevDP: uPrevDP.value, rpp: uRPP.value, ps: uPS.value, psp: uPSp.value });
-  const R0 = () => ({ bad: 0, n: 0, nowCraft: 0, fine: 0, post: 0, postBad: 0 }), res = { new: R0(), nomask: R0(), old: R0() };
+  const R0 = () => ({ bad: 0, n: 0, nowCraft: 0, fine: 0, post: 0, postEdge: 0, postBad: 0 }), res = { new: R0(), nomask: R0(), noplain: R0(), old: R0() };
   for (let y = ST >> 1; y < H; y += ST) for (let x = ST >> 1; x < W; x += ST) {
     const uv = { x: (x + 0.5) / W, y: (y + 0.5) / H }, v = new T.Vector3(uv.x * 2 - 1, uv.y * 2 - 1, 1).applyMatrix4(cB.projectionMatrixInverse), dv = v.clone().normalize(), d = dv.clone().transformDirection(cB.matrixWorld);
     const truth = hit(eB, d, pB), onPost = STATIC && staticHit(eB, d) <= truth + 1e-6 && isFinite(truth), craftNow = !onPost && isFinite(truth) && truth < 200;
-    for (const k of ['new', 'nomask', 'old']) {
+    // (the craft's silhouette: a post ray beside the craft's edge on the depth grid now, or whose point the craft hid from the last frame's eye - no
+    //  frame before knows it, for any read (the craft rows tolerate theirs); set aside for every read alike, counted on the line)
+    let edge = false;
+    if (onPost) { for (const [ox, oy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const v2 = new T.Vector3((uv.x + ox / W) * 2 - 1, (uv.y + oy / H) * 2 - 1, 1).applyMatrix4(cB.projectionMatrixInverse).normalize().transformDirection(cB.matrixWorld); if (isFinite(craftHit(eB, v2, pB))) edge = true; }
+      const pP = d.clone().multiplyScalar(truth).add(eB), dA = pP.clone().sub(eA), LA = dA.length(); dA.divideScalar(LA); if (craftHit(eA, dA, pA) < LA - 0.05) edge = true; }
+    for (const k of ['new', 'nomask', 'noplain', 'old']) {
       const t = rpDepth(U, depth, mask, d, dv, uv, k), r = res[k]; r.n++;
+      if (onPost && edge) { r.postEdge++; continue; }
       if (onPost) { r.post++; if (!(Math.abs(t - truth) <= Math.max(2, 0.1 * truth))) r.postBad++; if (process.env.DIAG) console.log('    post ' + k + ' x' + x + ' y' + y + ' truth ' + truth.toFixed(1) + ' got ' + (t > 1e4 ? 'SKY' : t.toFixed(1))); continue; }   // the post: read where IT is (2 m or 10 %: the fog's mist before it)
       if (craftNow) { r.nowCraft++; const e = Math.abs(t - truth); if (!(e <= 5)) { r.bad++; if (process.env.DIAG && k === 'new') console.log('    ' + name + ' ' + k + ' x' + x + ' y' + y + ' truth ' + truth.toFixed(1) + ' got ' + t.toFixed(1)); } else if (e > 0.6) r.fine++; }   // the craft now: its distance (a miss > 5 m is a cloud on it; 0.6-5 m the 640x360 grid's texel on a curved skin, counted apart)
       else if (t < 200) { r.bad++; if (process.env.DIAG && k === 'new') console.log('    ' + name + ' ' + k + ' x' + x + ' y' + y + ' truth ' + truth.toFixed(1) + ' got craft ' + t.toFixed(1)); }                                                                        // no craft now: never a craft's depth
     }
   }
-  console.log('  ' + name.padEnd(6) + ' new: ' + res.new.bad + ' wrong of ' + res.new.n + ' rays (' + res.new.nowCraft + ' on the craft now, ' + res.new.fine + ' off 0.6-5 m); old (WS-405): ' + res.old.bad + ' wrong' + (STATIC ? '; the static thing (' + res.new.post + ' rays): new ' + res.new.postBad + ' off, without the mask ' + res.nomask.postBad + ', old ' + res.old.postBad + ' off' : ''));
+  console.log('  ' + name.padEnd(6) + ' new: ' + res.new.bad + ' wrong of ' + res.new.n + ' rays (' + res.new.nowCraft + ' on the craft now, ' + res.new.fine + ' off 0.6-5 m); old (WS-405): ' + res.old.bad + ' wrong' + (STATIC ? '; the static thing (' + res.new.post + ' rays, ' + res.new.postEdge + ' on the craft\'s silhouette set aside): new ' + res.new.postBad + ' off, without the mask ' + res.nomask.postBad + ', old ' + res.old.postBad + ' off' : ''));
   return res;
 }
 const P = (x, y, z, yaw, roll) => new T.Matrix4().compose(new T.Vector3(x, y, z), new T.Quaternion().setFromEuler(new T.Euler(0, yaw || 0, roll || 0, 'YXZ')), new T.Vector3(1, 1, 1));
@@ -174,6 +182,7 @@ STATIC = null;
 const rB = move('BANK', new T.Vector3(0, 3, 0), new T.Vector3(0, 0, -60), P(0, 0, -30, 0.3, 0), new T.Vector3(0, 3, 0), new T.Vector3(0, 0, -60), P(0, 0, -30, 0.3, 0.105));
 for (const [n, r] of [['ORBIT', rO], ['CHASE', rC], ['BANK', rB], ['TAXI', rT], ['PARKED', rP]]) yes(r.new.nowCraft > 20 && r.new.bad <= Math.ceil(0.05 * r.new.nowCraft), n + ': the clouds read this frame\'s craft (' + r.new.bad + ' wrong by > 5 m or craft for sky, <= 5 % of ' + r.new.nowCraft + ': texels on its silhouette, and points it hid from itself last frame - no frame before knows them)');
 for (const [n, r, what] of [['TAXI', rT, 'a hangar door\'s post'], ['PARKED', rP, 'a parked plane\'s wing']]) yes(r.new.post > 20 && r.new.postBad <= Math.max(r.old.postBad, Math.ceil(0.05 * r.new.post)), n + ' (Astra): ' + what + ' inside the craft\'s sphere is read where it stands (' + r.new.postBad + ' of ' + r.new.post + ' rays off by > 2 m / 10 %; the old read ' + r.old.postBad + ') - it does not ride with the craft');
+yes(rT.noplain.postBad > Math.max(rT.old.postBad, Math.ceil(0.05 * rT.new.post)), 'the mutant: the mask without WS-405\'s near read (picfix-mask-1, W2 26 Dec 22:44) fails TAXI (' + rT.noplain.postBad + ' of ' + rT.new.post + ' post rays off)');
 yes(rT.nomask.postBad > Math.max(rT.old.postBad, Math.ceil(0.05 * rT.new.post)), 'the mutant: CRAFT-RP without the mask (26 Dec eve\'s sphere test) fails TAXI (' + rT.nomask.postBad + ' of ' + rT.new.post + ' post rays off) - the gate sees what the mask is for');
 yes(rO.old.bad > 0.1 * rO.new.nowCraft && rB.old.bad > 0.1 * rB.new.nowCraft, 'the mutant: WS-405\'s plain read fails ORBIT (' + rO.old.bad + ') and BANK (' + rB.old.bad + '), > 10 % of the craft\'s rays - the gate sees the defect it guards');
 

@@ -464,6 +464,9 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
               t = rpTof(zc, d, uPrevDP, uRPP.yzw); if (t < t0 - 0.5 || t > t1 + 0.5) { t = -1.0; break; } }
             if (t > 0.0) { t = max(t, tp); break; } }
           if (t > 0.0) { float a = (uPrevD * vec4(d, 0.0)).w, b = (uPrevD * vec4(uRP.yzw, 1.0)).w; return wDz(max(1e-3, a * t + b)); } } }   // (in the world read's terms: rpW1 gives back t)
+      // CRAFT-MASK (2): the craft is not on this ray - a near texel that was not the craft (a post, a hangar's edge, a parked wing) keeps WS-405's plain read,
+      // as before the cure; the world's two-step read lands a near thing on the hill behind it (the box's TAXI: 2330 m for 31 m)
+      if (uRPP.x > 0.5 && !dzSky(z0) && dzW1(z0) - 1.0 < uRPNear && texture(uCraftM, uv).r < 0.5) return z0;
       vec2 u = rpUv(d, 0.0); if (u.x < 0.0) return zSky;
       float z = texture(uDepth, u).r;
       vec2 u2 = rpUv(d * (dzSky(z) ? 1e5 : (rpW1(z, d, dv) - 1.0) / max(1e-4, -dv.z)) + uRP.yzw, 1.0);
