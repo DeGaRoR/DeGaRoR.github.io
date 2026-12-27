@@ -28,3 +28,9 @@ Cessna STOL (builds/cessna_stol_2026-12-07.json)
   ok    KEPT  Cessna STOL: on the cowl the save writes s2Anchor 1 (1)
   ok    KEPT  Cessna STOL: opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
 PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  ok    COWL  PA-28 Cherokee: the cowl is drawn ahead of the body (the published front 3.8716 past the body's 2.7921)
+  ok    SAME  PA-28 Cherokee: the gear with the cowl drawn = the gear on the body alone, to the bit (22261 / 22261 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  PA-28 Cherokee: and the cowl shown again draws it again, to the bit
+  ok    FRAME PA-28 Cherokee: the nose leg is drawn - its mount: skin, station 3.0000 m (the body's front 2.7921), axle [0.0000, -0.8927, 3.3020], wheel radius 0.2400
+  ok    ROW   PA-28 Cherokee: the anchor row has something to change (noseCowl true, with the cowl hidden false)
+  ok    ABSENT PA-28 Cherokee: on the fuselage the save writes no s2Anchor (undefined)
