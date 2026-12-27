@@ -1,0 +1,3 @@
+gc-4: GATE GROUNDCEIL at 7867fcfd3bd1e019c5560d451d51222202397845 (claude/perf-groundceil-3): PASS - 23 PASS rows, 0 FAIL (groundceil_7867fcf.log, full).
+Build: local only, ae6234a5f26a; tools/flight_core.js sha256 91e572eb35960d97c4f19546ab8e3934b8ab41e7d95d03136c524d73cf6c0c8f (= 2a9af94's, unchanged).
+Node v22.24.0. Start 2026-12-27T06:21:05Z, end 2026-12-27T06:34:05Z.
