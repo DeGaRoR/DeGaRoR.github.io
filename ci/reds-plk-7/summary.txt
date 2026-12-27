@@ -1,5 +1,5 @@
-reds-plk-7: line 6/14 done 02:15:33
-so far: 5 PASS / 4 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 14; not run yet: TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO, FREIGHT, CESSNAVREF, MONOWHEEL, BENCHTORN, COCKPITCTL, PANELRULES, ENGN, PARKED, SPAWNSEAT, HONEST, SCENEDETAIL, FOG, BACKGUARD, SHOULDER, BC7, ECON, SIMWORKER-START, STRIPSURF, DESIGN, PODEDITOR, HEADING, BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME
+reds-plk-7: line 7/14 done 02:40:06
+so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO, FREIGHT, CESSNAVREF, MONOWHEEL, BENCHTORN, COCKPITCTL, PANELRULES, ENGN, PARKED, SPAWNSEAT, HONEST, SCENEDETAIL, FOG, BACKGUARD, SHOULDER, BC7, ECON, SIMWORKER-START, STRIPSURF, DESIGN, PODEDITOR, HEADING, BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME
 
 job: reds-plk-7 (* A0 REDS, A0's assignment)
 ref: 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (claude/plant-look-1, for Brutus-4, sources only: line 1 builds, never committed) in /workspace/wtplk
@@ -23,6 +23,7 @@ SNOWFLY          PASS       (line 6) GATE SNOWFLY: PASS
 LOAD             PASS       (line 6) GATE LOAD: PASS
 TAKEOFF          FAIL       (line 6) GATE TAKEOFF: FAIL
 FLOATSCLASSIC-WATER FAIL       (line 6) GATE FLOATSCLASSIC-WATER: FAIL
+TREECRASH        FAIL       (line 7) GATE TREECRASH: PASS || GATE TREECRASH: FAIL || GATE TREECRASH: FAIL
 
 -- every FAIL row, word for word
 DMGCLUSTERS
@@ -38,4 +39,9 @@ TAKEOFF
 
 FLOATSCLASSIC-WATER
     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+
+TREECRASH
+    FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+    FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+    FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 
