@@ -1,0 +1,308 @@
+[run_gates] 0/6 jobs done · running DMGFALL 30 s
+[run_gates] 0/6 jobs done · running DMGFALL 60 s
+[run_gates] 0/6 jobs done · running DMGFALL 90 s
+[run_gates] 0/6 jobs done · running DMGFALL 120 s
+[run_gates] 0/6 jobs done · running DMGFALL 150 s
+[run_gates] 0/6 jobs done · running DMGFALL 180 s
+[run_gates] 1/6 jobs done · running COOL 20 s, SKISFLY 20 s
+[run_gates] 1/6 jobs done · running COOL 50 s, SKISFLY 50 s
+[run_gates] 1/6 jobs done · running COOL 80 s, SKISFLY 80 s
+[run_gates] 1/6 jobs done · running COOL 110 s, SKISFLY 110 s
+[run_gates] 1/6 jobs done · running COOL 140 s, SKISFLY 140 s
+[run_gates] 2/6 jobs done · running SKISFLY 170 s, SHEDSHADOW 15 s
+[run_gates] 2/6 jobs done · running SKISFLY 200 s, SHEDSHADOW 45 s
+[run_gates] 2/6 jobs done · running SKISFLY 230 s, SHEDSHADOW 75 s
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== BOOT ===
+ok: BOOT defined, first picture on, a phase set: reading the scripts
+  ok: three steps in order, the throwing one logged and skipped, state landing
+  ok: required keys gate the lift, optional (trees) and never-expected (skin) do not; a failed landing balances; three quiet frames; the roll-out's first picture fetched at the lift
+  ok: second set shown and run; watchdogs armed (4 timers) without recursion (depth 4); fail() lists "the forest 1/3"
+  ok: img() dedupes a shared Image, a broken one lands as failed
+  ok: the shaders block: count and bar, warm/cold words, pending re-arms the watchdog, hidden on null and on hide
+  ok: 67 cards well-formed (now 6, island 10, game 10, fly 18, garage 23)
+  ok: the loading tips are off by default: the card stays hidden while the deck turns (G3589)
+  ok: the deck: NOW card first, prev/next wrap, a picture item crossfades and fetches the next one, the place kept (55 items)
+  ok: the bar never went back over 108 samples (a falling ring count, sub(), the landing), full at the lift
+  ok: the weights are the kept ms (4500 ms for the list), the words cold then warm
+  ok: a settings screen over the world wears the world's pictures and its own NOW card; the procedural world deals no island card
+  ok: a run the watchdog lifted finishes its chain quietly (one done(), still gone, not busy)
+  ok: a lifted screen's chain finishing under a newer one neither advances it nor speaks on it
+  ok: a first visit on a weak machine weighs every step by the measured table (first light 26 % of the bar, the w gave it 5 %; the cold compile + first light 90 %, the w 72 %)
+  ok: a step timed in another list of its set weighs that time (ring 4321 ms)
+  ok: the shaders' block counts without a total when none is known ("37 shaders ready (the first time on this..."), and caps at a known one
+  ok: the shaders' total never grows during a load: none on a first visit, then the 120 the last load ended on, fixed (61 polls)
+GATE BOOT: PASS
+[stderr]
+boot: test - never landed: the forest 1/3
+boot: hard timeout
+boot: hard timeout
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=   9.7 LIFTOFF   V=19.8 alt=1.5 x=-82 skis=1.00
+  t=  15.1 CLIMB     V=27.2 alt=17.3 x=-217 skis=1.00
+  t=  38.6 CROSSWIND V=27.5 alt=184.3 x=-852 skis=1.00
+  t=  68.8 DOWNWIND  V=27.5 alt=305.3 x=-1091 skis=1.00
+  t= 154.1 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 189.7 FINAL     V=23.8 alt=136.9 x=1294 skis=1.00
+  t= 259.0 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 267.0 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 277.3 STOPPED   V=0.4 alt=1.3 x=-281 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.30, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.4 x=0 skis=1.00
+  t=   7.1 LIFTOFF   V=28.4 alt=1.7 x=-85 skis=1.00
+  t=  11.5 CLIMB     V=39.3 alt=20.6 x=-239 skis=1.00
+  t=  24.0 CROSSWIND V=41.2 alt=184.5 x=-717 skis=1.00
+  t=  65.7 DOWNWIND  V=33.2 alt=307.1 x=-1260 skis=1.00
+  t= 150.4 BASE      V=32.9 alt=222.9 x=1406 skis=1.00
+  t= 194.2 FINAL     V=29.2 alt=125.9 x=1694 skis=1.00
+  t= 267.6 FLARE     V=25.5 alt=7.6 x=-33 skis=1.00
+  t= 272.4 ROLLOUT   V=22.7 alt=1.7 x=-148 skis=1.00
+  t= 288.2 STOPPED   V=0.4 alt=1.4 x=-342 skis=1.00
+  touchdown 0.57 m/s, deepest ski 19.5 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.5 x=0 skis=0.00
+  t=   6.4 LIFTOFF   V=28.3 alt=1.6 x=-81 skis=0.00
+  t=  10.8 CLIMB     V=39.3 alt=20.6 x=-235 skis=0.00
+  t=  23.3 CROSSWIND V=41.2 alt=184.7 x=-713 skis=0.00
+  t=  64.9 DOWNWIND  V=33.2 alt=307.1 x=-1256 skis=0.00
+  t= 149.5 BASE      V=32.9 alt=222.9 x=1406 skis=0.00
+  t= 193.3 FINAL     V=29.2 alt=125.9 x=1694 skis=0.00
+  t= 266.7 FLARE     V=25.5 alt=7.6 x=-33 skis=0.00
+  t= 271.2 ROLLOUT   V=22.7 alt=1.5 x=-140 skis=0.00
+  t= 292.3 STOPPED   V=0.4 alt=1.5 x=-392 skis=0.00
+  touchdown 1.24 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+=== DMGFALL ===
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+1. THE FREEZE
+  ---- cub fly0: over 2.30 s "a fus member broke", pieces still 7.35 s, freeze 10.37 s, 3 pieces
+       core  n=79 376.2 kg h -0.00..1.64 m, ties 0 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.32 m, ties 2 lift 0.00 W
+       piece n=8 42.7 kg h -0.00..0.28 m, ties 2 lift 0.00 W
+  PASS cub fly0: the watch froze it (at 10.37 s), finite
+  PASS cub fly0: no piece off the core in the air at the freeze (0 of 2)
+  ---- cub fly25: over 4.43 s "a wing member broke", pieces still 9.58 s, freeze 12.60 s, 2 pieces
+       core  n=92 448.9 kg h -0.01..1.75 m, ties 2 lift 0.00 W
+       piece n=4 20.6 kg h -0.00..0.16 m, ties 2 lift 0.00 W
+  PASS cub fly25: the watch froze it (at 12.60 s), finite
+  PASS cub fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- cub drop6: over 4.58 s "a gear member broke", pieces still 11.22 s, freeze 14.23 s, 1 pieces
+       core  n=94 457.6 kg h -0.01..2.05 m, ties 0 lift 0.00 W
+  PASS cub drop6: the watch froze it (at 14.23 s), finite
+  PASS cub drop6: no piece off the core in the air at the freeze (0 of 0)
+  ---- cub air (pull nz 6.45): over 9.05 s "a fus member broke", pieces still NOT (the cap), freeze 35.42 s, 1 pieces
+       core  n=97 477.3 kg h 0.00..2.79 m, ties 0 lift 0.00 W
+  PASS cub air (pull nz 6.45): the watch froze it (at 35.42 s), finite
+  PASS cub air (pull nz 6.45): no piece off the core in the air at the freeze (0 of 0)
+  ---- jodel fly0: over 2.40 s "a fus member broke", pieces still 9.33 s, freeze 12.33 s, 4 pieces
+       core  n=59 352.6 kg h -0.00..1.09 m, ties 0 lift 0.00 W
+       piece n=20 46.8 kg h -0.11..0.41 m, ties 2 lift 0.09 W
+       piece n=20 46.8 kg h -0.06..1.02 m, ties 2 lift -0.09 W
+       piece n=13 5.6 kg h -0.06..0.10 m, ties 0 lift 0.00 W
+  PASS jodel fly0: the watch froze it (at 12.33 s), finite
+  PASS jodel fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- jodel fly25: over 4.78 s "a wing member broke", pieces still 8.55 s, freeze 11.55 s, 2 pieces
+       core  n=104 437.6 kg h -0.18..1.94 m, ties 0 lift 0.00 W
+       piece n=9 17.9 kg h -0.16..0.16 m, ties 0 lift 0.00 W
+  PASS jodel fly25: the watch froze it (at 11.55 s), finite
+  PASS jodel fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- jodel drop6: no crash (intact) - nothing to watch
+  ---- jodel air (pull nz 5.59): over 9.10 s "the airframe crushed (1.6 kJ of plastic work)", pieces still NOT (the cap), freeze 31.32 s, 1 pieces
+       core  n=115 469.7 kg h 101.00..103.97 m, ties 0 lift 0.00 W
+  PASS jodel air (pull nz 5.59): the watch froze it (at 31.32 s), finite
+  PASS jodel air (pull nz 5.59): no piece off the core in the air at the freeze (0 of 0)
+  ---- metal fly0: over 3.03 s "a gear member broke", pieces still 9.08 s, freeze 12.08 s, 4 pieces
+       core  n=63 658 kg h -0.01..1.15 m, ties 4 lift -0.06 W
+       piece n=17 8.9 kg h -0.05..0.10 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.00..0.26 m, ties 0 lift 0.00 W
+       piece n=16 161.9 kg h -0.15..0.25 m, ties 0 lift 0.00 W
+  PASS metal fly0: the watch froze it (at 12.08 s), finite
+  PASS metal fly0: no piece off the core in the air at the freeze (0 of 3)
+  ---- metal fly25: over 4.37 s "a gear member broke", pieces still 14.05 s, freeze 17.05 s, 2 pieces
+       core  n=101 976.5 kg h -0.00..2.52 m, ties 1 lift 0.00 W
+       piece n=13 55.2 kg h -0.00..0.31 m, ties 1 lift 0.00 W
+  PASS metal fly25: the watch froze it (at 17.05 s), finite
+  PASS metal fly25: no piece off the core in the air at the freeze (0 of 1)
+  ---- metal drop6: no crash (intact) - nothing to watch
+  ---- metal air (pull nz 1.26): over 9.03 s "broke up: the fuselage parted (TPB off the core)" (broke up), pieces still NOT (the cap), freeze 24.03 s, 5 pieces
+       core  n=56 1004.1 kg h -0.01..1.69 m, ties 2 lift 0.00 W
+       piece n=18 38.7 kg h -0.00..0.73 m, ties 2 lift 0.00 W
+       piece n=17 8.9 kg h -0.05..0.11 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h 0.00..0.24 m, ties 0 lift 0.00 W
+       piece n=13 8.9 kg h -0.12..0.12 m, ties 0 lift 0.00 W
+  PASS metal air (pull nz 1.26): the watch froze it (at 24.03 s), finite
+  PASS metal air (pull nz 1.26): no piece off the core in the air at the freeze (0 of 4)
+2. ONE RULE
+  PASS app.js's watch constants are the gate's (WATCH_PIECES 12, WATCH_FALL 40, WATCH_HOLD 3)
+  PASS app.js's watch waits for the solver's pieces (D.rest, D.fall)
+  PASS sim_host.js sends rest and fall to the page (the physics worker)
+  PASS the HUD's word strips a break-up's own 'broke up:'
+3. A WHOLE FLIGHT
+  PASS the Cub's circuit: no crash, DMG.rest null ({"crashed":false,"rest":null,"finite":true})
+GATE DMGFALL: PASS
+[run_gates] 5/6 jobs done · running SHEDSHADOW 105 s
+[run_gates] 5/6 jobs done · running SHEDSHADOW 135 s
+[run_gates] 5/6 jobs done · running SHEDSHADOW 166 s
+[run_gates] 5/6 jobs done · running SHEDSHADOW 196 s
+=== SHEDSHADOW ===
+PASS the page has SHED_SHADOW
+  PASS 1 at rest: 30 frames, no bake  [bakes 2 -> 2, light bakes 0 -> 0, why joined]
+  PASS 1 at rest: the shed's casters baked, the movers live  [baked 631, live 5 (room:polish-out, room:polish-out, char:ch20:Ch20, liRotor_beacon, liRotor_beacon)]
+  PASS 1 at rest: a map takes the movers only  [most live draws into one map 5]
+  PASS 1 at rest: each map takes its static depth's copy  [180 copies over 30 frames, 0 lights]
+  PASS 2 release frees depth references while keeping copy shader materials
+  PASS 2 the full pass: retro's shed casts six maps (five lamps and the key)  [6 maps; casters 457/519/254/516/507/633]
+  PASS 2 the cache on again bakes within 60 frames
+  PASS 2 EXACT: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 2 returning to the cache reuses every copy material instead of relinking
+  PASS 3 a shed prop to move  [prop:jerrycan]
+  PASS 3 before: the prop is in the static depth
+  PASS 3 the prop moved: re-baked at once (moved)  [{"joined":3,"moved":1}]
+  PASS 3 the moved prop draws live  [prop:jerrycan, char:ch20:Ch20, liRotor_beacon, liRotor_beacon]
+  PASS 3 EXACT on the frame the prop moved: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 3 still again, the prop is in the static depth (joined)
+  PASS 3 moved twice, it joins after the doubled stillness  [16 frames]
+  PASS 4 a prop hidden: re-baked at once ('gone')  [{"joined":5,"moved":2,"gone":1}]
+  PASS 4 the hidden prop is drawn into no map  [0 draws]
+  PASS 4 shown again: it draws live at once  [6 live draws]
+  PASS 4 ...and joins the static depth
+  PASS 10 a full-screen scene rendered before the shed in every frame: the cache still bakes  [12 such renders]
+  PASS 10 EXACT with another scene drawn first: every light's bake + live pass == the full pass, each caster once (6 lights)
+  PASS 5 the shed's lamps cast  [5 spot lights]
+  PASS 5 a lamp moved: that light re-baked alone ('light')  [light bakes 0 -> 1, bakes 10 -> 10]
+  PASS 5 the lamp's map bound twice (bake, frame), every other map once  [lamp 2, others 1,1,1,1,1]
+  PASS 5 EXACT for the moved lamp: every light's bake + live pass == the full pass, each caster once (1 lights)
+  PASS 6 the day moved 2 s: the key's pose and static depth kept  [light bakes 1 -> 1]
+  PASS 6 the day moved 30 min: the key moved and its depth re-baked  [light bakes 1 -> 1, bakes 11 -> 12 {"joined":8,"moved":2,"gone":2,"light":1}]
+  PASS 7 off: the full pass every frame, the static depths released  [4192 shadow draws, 0 copies, held false]
+  PASS 9 the shed hands its room (its group)
+  PASS 9 the shed hands its window glass
+  PASS 9 retro's plain shed glass: nothing drawn into the transmission target  [transmission 0, 0 draws]
+  PASS 9 the glass pass: what no pane shows left out of the transmission target  [638 -> 33 draws (skipped 605, 19 panes, why "")]
+  PASS 9 no object left out lies behind a pane (rays from the eye through every pane triangle)  [0 behind: ]
+  PASS 9 the outdoors still drawn into the target (the sky, the field through the door)  [33 draws]
+  PASS 9 a pane in the room: what lies behind it drawn again, nothing behind any pane left out  [638 draws (was 33), 0 behind, why ""]
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [792 vs 4052 draws (20 %)]
+GATE SHEDSHADOW: PASS
+=== COOL ===
+FACING (genCoolOpen on a hand-made resolved spec)
+  ok     a tractor: the face and the scoop in (0.06), the cone, the exit and the gills out (0.06 / 0.054)
+  ok     a pusher (its cowl turned round): the cone, the lowered bottom and the gills face the flight, the face and the scoop are its way out (0.054 / 0.06)
+  ok     a pusher with its scoop turned round: the scoop faces the flight (0.064)
+  ok     a push-pull: the nose as a tractor (0.06), the rear engine through its own turned scoop and the turned shell, at its unit's size (0.033)
+  ok     an engine with its own cowl: its own openings (0.04 in, 0.03 out), the other engine's as they were
+  ok     an engine whose own choice is no cowl: bare, all its heads in the wind, the other cowled
+  ok     a tractor with its scoop turned round: it faces aft (0.05)
+  ok     no cowl: bare
+  ok     no measurement: legacy
+  ok     no outlet drawn: the outlet is sized for you
+  ok     a tractor's gills alone: still sized for you (they add, 0.004 m2 out), they never become the only way out
+CALIBRATION (the reference-fitted cowls, the hot-day climb)
+  ok     list:1 Cub: 2.08 x the air at 38 C (band 1.5-3), in 0.063 m2 (needs 0.023, 0.027 to the pass line), the row pass
+  ok     list:50 V2-172: 1.99 x the air at 38 C (band 1.5-3), in 0.093 m2 (needs 0.037, 0.044 to the pass line), the row pass
+  ok     list:2 Jodel: 2.85 x the air at 38 C (band 1.5-3.2), in 0.18 m2 (needs 0.021, 0.024 to the pass line), the row pass
+  ok     list:41 Super Petrel: its nacelle inlet faces the air and is counted (0.038 m2, 1.47 x)
+  ok     list:41 Super Petrel as the user drew it (its inlet 0.42 of the nacelle): the hot climb passes (1.51)
+THE SERIES (the inlet, the engine's passages, the outlet)
+  ok     a tiny inlet runs at its best velocity ratio (0.8 of 0.8)
+  ok     a huge inlet stops at the engine's passages (3 x, limit engine)
+  ok     more inlet, more air, never less (0.7 < 1.3 < 2.08 < 2.66 < 2.9)
+THE HEADS (measured against the drawn cowl; a bare engine's figure)
+  ok     the old Client Cub (fixture cool_heads_out_cub): its heads poke through the drawn skin (0.046 m2), counted, the row passes (2.79)
+  ok     list:1 Cub: its cowl covers its heads (0 of 0.157 m2 out)
+  ok     list:7 Rufus (no cowl): its own figure, 2.36 x on 0.097 m2 of cylinders in the wind
+  ok     list:10 Tiger Moth-alike: its cylinders inside its drawn cowl (0 out; the generator's loft said 0.099) - 0.17 x
+THE SUCTION (a pusher's prop on its outlet, in flight)
+  ok     list:41 Super Petrel: the air through its nacelle at 1.19 x the climb speed
+  ok     suck 0: the flight speed exactly, and the ground's own inflow law either way
+  ok     a tractor: untouched
+THE PUSHER (list:6 Twin busher floats 4b, from its old drawing by the remedy's own steps)
+         the old drawing    0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.01) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the old drawing: the margin does not fall (0)
+         the scoop turned   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     the scoop turned: the margin does not fall (0)
+         + sized (buried)   0 x  → turn the scoop round (cowl page, chin scoop: mouth faces the firewall), let it stand out of the skin (rides the bottom line, or sits on top of the cowl) and size its mouth to about 0.049 m2 (about 27 x 23 cm); and give the air a way out: about 0.064 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + sized (buried): the margin does not fall (0)
+         + out of the skin  0.08 x  → the inlet is big enough but the air cannot leave: give it about 0.086 m2 of outlet (now 0.004) - open the cowl's face round the spinner (inlets: one, round the spinner - on a pusher it is the way out)
+  ok     + out of the skin: the margin does not fall (0.08)
+         + a way out (the face) 1.19 x  
+  ok     + a way out (the face): the margin does not fall (1.19)
+  ok     the old drawing: it fails, and says why and what to draw
+  ok     the remedy followed: the hot climb passes (1.19)
+THE BURIED SCOOP
+  ok     a turned, sized scoop drawn inside the deep cowl measures nothing open (0) and the row says why
+  ok     list:6 as saved now is the last step: it passes (1.19)
+DRAG (the momentum figure)
+  ok     Cub: 0.011 m2 by momentum against 0.009 per kW
+  ok     V2-172: 0.018 m2 by momentum against 0.021 per kW
+  ok     Jodel: 0.01 m2 by momentum against 0.009 per kW
+  ok     a starved engine pays the drag of the air it needs (0.017 m2), not none
+  ok     a Merlin-class engine: per kW 0.323 m2 against 0.047 by momentum (the law it replaces, x6.95)
+CERTIFICATE (the ruled rows, the proposed door, the fingerprint)
+  ok     a proposed fail: a warning on both certificates (warn / warn)
+  ok     a ruled commercial fail still fails the commercial one
+  ok     the measured block does not move the major fingerprint (R3)
+  ok     the bench's old f2 body leaves it out too
+  ok     the tiers: climb safe, ground commercial
+  ok     both rows are ruled (the user, 12 Nov): no longer proposed
+  ok     the Twin busher's old drawing: the hot climb now withholds the airworthiness certificate (fail)
+THE BIRTH (_cage_design designCoolBirth: an archetype born with the openings its engine needs)
+  ok     cub: its front already holds it - left as its card draws it (the rule never shrinks, never adds)
+  ok     floatplane (wing nacelles): a chin scoop into the air on each nacelle (0.182 x 0.148)
+  ok     an inlet, not a disc: 0.432 m long for 0.148 high, its section held over 0.33 of it
+  ok     tigermoth (a narrow inline): a proper front opening, a tall slot (0.121 x 0.266), no scoop added
+  ok     skymaster (push-pull): the nose's front opened, the rear engine's own scoop turned into the air
+  ok     spitfire (liquid, wing radiators): the radiators take the air (0.524 x 0.3)
+  ok     caravan (turbine): the oil cooler's scoop stands out of the skin
+THE PUSH-PULL (every engine on the body judged; the rear one through its own turned scoop)
+  ok     two engines judged, the rear one a pusher (2.71 / 2.43)
+  ok     the rear cowl is the nose cowl turned round, its scoop turned on its own
+  ok     the rear engine's scoop faces the flight (the cowl's front openings aft, the scoop fwd)
+  ok     the row: the worst engine passes (2.23)
+THE WING RADIATORS (ENGINE-COOLING 5: the user 3 Dec, the Spitfire - "huge already and still short")
+  ok     genRadMouth is the drawn mouth: 0.058 m2 against the mesh's 0.057 (radW 0.42 x radH 0.24 m)
+  ok     a pair, in the wing's metres - no planeScale (0.116 m2; the old law counted 0.09)
+  ok     a light aeroplane's Vy is its autopilot's climb (the Cub: 22.81 against 22.5 m/s)
+  ok     the Spitfire WIP climbs for its cooling at 59.56 m/s, not the autopilot's 37.4
+  ok     the Merlin cools at its climb rating (0.8 of take-off: 431 kW) to its coolant's 125 C (dT 47.85)
+  ok     the Spitfire WIP on its drawn 0.42 x 0.24 m radiators: the hot climb passes (1.27)
+  ok     shrunk to 0.2 x 0.12 m it fails, and the remedy names the radiators in their rows: grow the wing radiators: each main mouth about 0.049 m2 (now 0.015) - the duct about 0.38 m wide x 0.23 m deep (radW x radH, now 0.2 x 0.12); or open their exit flaps
+THE SCOOP (turned round)
+  ok     the mouth moves to the firewall end (0.715 → 0.449)
+  ok     the skin faces out both ways (1 / 0.98)
+  ok     absent = 0: the scoop as it always was, bit for bit
+  ok     on top: above the spine (0.459 against the chin's -0.243, spine 0.148)
+  ok     on top: the skin faces out (0.98)
+  ok     on top: its mouth is measured open (0.017 m2; the chin 0.017)
+  ok     scoopTop absent = 0: the chin scoop, bit for bit
+THE NEEDLE (the oil temperature now, display only)
+  ok     list:1 Cub: cruise 55 C, a 38 C climb 90 C, under the red line 118
+  ok     list:6 Twin busher's old drawing, a 38 C climb: 168 C, at or over the red line
+  ok     list:6 as saved now, the same climb: 102 C, under it
+  ok     list:7 Rufus (bare): a normal reading
+  ok     the cockpit's needle reads it
+THE LOAD DOOR (WS-563: a card baked after another engine's card measures its own cowl)
+  ok     list:12 DC-3-alike baked after the C172-alike: its NACA cowl's face 0.47201 m2 = baked again 0.47201 = its open annulus 0.472 (aperture 0.4007, its own 14 lobes and lid 0.17, not the R-1830 preset's)
+  ok     the old door (no load, the C172-alike then the DC-3-alike as slider drags) still gives another cowl: face 0.02348 m2 against its own 0.47201 - the row above tells them apart
+  ok     the load door after the old one: the DC-3-alike reads 0.47201 again (nothing is left behind)
+GATE COOL: PASS
+
+──────── summary ────────
+INTROSCENE PASS     0.1 s
+BOOT      PASS     0.1 s
+SKISFLY   PASS   234.3 s
+DMGFALL   PASS   190.0 s
+SHEDSHADOW PASS   210.9 s
+COOL      PASS   154.9 s
+total            790.3 s
+wall             555.9 s  (jobs 2)
+
+BATTERY: PASS
