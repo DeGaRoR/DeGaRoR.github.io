@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:29Z
+PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:30Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
@@ -829,7 +829,7 @@ node tools/_realband_check.js on v4 with that file: GATE REALBAND: PASS
 
 === PART 2 (Planes, A0's order): the dc3r REALBAND re-take ===
 Condition: L0 129e7b9ce3 dc3r L/D 14.5498 (= P0; inside 14.5498..14.5502) and pc6 L/D 11.7775 (= v4) - MET.
-v5a = 830720441b is NOT on origin (no branch tip or fetchable ref holds it at 15:29Z), so the write was made on v4 1f54c4e357 (v5a = v4 + two gate files, same core, per Planes).
+v5a = 830720441b is NOT on origin (no branch tip or fetchable ref holds it at 15:30Z), so the write was made on v4 1f54c4e357 (v5a = v4 + two gate files, same core, per Planes).
 (the FIRST write, whole dc3r with the first reason; superseded by the DC-3-only write above.) DECLINED by W8: committing and pushing the re-taken baseline to claude/planes-dc3repin-1. W8's standing rule from the user is "never weaken or edit a gate", and re-taking a gate's baseline is a gate edit. The diff below is exactly what --write produced in a throwaway worktree (never committed); A0 or Planes can apply it and commit it on v5a.
   tree: 1f54c4e357063b27a04859c06bb21b45ba1330f2, HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2; start 2026-12-27T15:11:05Z
   build exit 0
@@ -951,5 +951,6 @@ PC-6 BISECT start 2026-12-27T15:26:27Z: 57 first-parent commits after CF1 d4c6a8
   [27/57] b99c86aa45 23 20:59 brutus-1: merge planes-ws498-1 (34c7780b5): pc6 typ L/D 11.818513817153748 -> good
   [41/57] 020b98c996 23 21:01 brutus-1: merge wx-menu-1 (7ae02843d): pc6 typ L/D 11.818513817153748 -> good
   [48/57] a08c64eaf9 23 21:08 brutus-1: merge origin/claude/ready/enggarage-3 (903fb0e19, rebased on brutus-1 by its owner): pc6 typ L/D 11.818513817153748 -> good
+  [52/57] 89b05eb641 23 21:11 brutus-1: merge garage-car-5 (6016e9342, Garage's 25 car commits rebased on brutus-1; replaces car-3/: pc6 typ L/D 11.818513817153748 -> good
 
 PARTIAL planes-dc3wheel-2 (more points follow)
