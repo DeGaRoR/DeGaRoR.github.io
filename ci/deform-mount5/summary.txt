@@ -2,3 +2,4 @@ RESTARTED on a74c60d3a6 (WORKER-6, 2026-12-27T20:53:34Z)
 RUNNING deform-mount5: steps so far
 HEAD a74c60d3a6 parent c64c26664b
 build rc 0 20:53:40
+  probe done 20:56:16
