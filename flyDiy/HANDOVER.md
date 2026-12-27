@@ -272,6 +272,12 @@ another layer's solid. `fixtures/clip_baseline.json` makes it a ratchet: red
 only for a NEW or deeper finding; `--rebase` after a chantier clears some;
 `--report` lists every fitting's worst depth. See
 futureDesigns/FITMENT-STUDY-2026-09-12.md.
+GATE LIGHTKEY (FORK-LIGHTS lever B, 23 Dec, core) is half of "the shed's programs are the world's": three keys every
+program on the scene's light counts, and the shed (key light + map, stove, five lamps) and the world (sun, hemisphere, near
+map) differ. LIGHTKEY (`tools/_lightkey_check.js`, ~3 s) holds a VENDOR PATCH
+(`tools/three_light_key.js`, applied by `tools/vendor_three.js` like the shadow-array fallback): a program whose final text
+names no light-count macro (nor a SHADOWMAP token) is keyed without the counts (the sky, clouds, sprites, labels link once);
+`renderer.lightFreeKeys = false` / `?lightkey=0` is three as shipped; every text ON = OFF (bar two dead shadow-map defines).
 GATE MONOWHEEL (MONOWHEEL, core, ~10 min) is the single wheel's, the wingtip skid's and the nose skid's: the spec's flag
 and keys (absent when off), one centreline axle, one wheel billed, the hoop drawn on the shoe's contact, the cert's ground
 loads on one main, the motor glider on one wheel and a tail skid parked on one wingtip skid, rolling and flying HOME's
