@@ -1,4 +1,4 @@
-PAUSED reds-v3c-6 (2026-12-27T12:04:44Z) in line 4 of 12 for reds-b12s-1 (A0: urgent, due 13:45Z). Line 4 was CUT after ~18 min with no gate done (SIMWORKER-EDGES alone takes ~36 min; the line ~67 min by past runs, so finishing it first would have put b12s at its deadline): no verdict from that try; line 4 reruns whole, then 5-12, right after b12s in the same worktree and build.
+HANDED OVER reds-v3c-6 (2026-12-27T13:55:52Z, WORKER-6) on * A0 REDS' CHANGE: W7 runs its front as reds-v3c-6f, W3 its back as reds-v3c-6b. Here: lines 1-3 ran (BUILT,COMMITHYGIENE before the build, the build, the 3 h copy); gate line 4 (SIMWORKER-EDGES,APSMOOTH,ARCHETYPES,CESSNAVREF,ROUTE) was CUT at 12:04Z with no gate done (no verdict) and is not rerun here.
 BUILT FAIL | (no FAIL-shaped row; see G1.log)
 COMMITHYGIENE PASS
 SIMWORKER-EDGES (not run yet)
