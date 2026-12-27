@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T19:55:34Z (UTC)
+- updated: 2026-12-27T20:32:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
-- last progress: 19:55Z: planes-piper-fl-1 on Planes' new order (ready cut by 07:00Z): AFTER NOSELEG to its end (first run CUT at 1800 s, 3 h run on), then BEFORE PARKED alone, BEFORE NOSELEG, DERIVED on AFTER (--jobs=2), BEFORE DERIVED only if it ends by 06:30Z, then STANDYIELD/ROUNDTRIP lone retries. Every red so far is the same on BEFORE (ROUNDTRIP's reds are OOM-tainted, retry alone comes)
+- last progress: 20:32Z: planes-piper-fl-1: BEFORE PARKED alone PASS (A0's verdict); AFTER NOSELEG FAIL, 1 row (KEPT PA-28: reopened on the cowl, 2.22e-16 m off 'to the bit'), BEFORE's NOSELEG comes after the retries if time; AFTER DERIVED (--jobs=2) running since 20:31Z
 - queue: 0. planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING (see running job)
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after planes-piper-fl-1 (reds-tw-3 STOPPED by REDS: count closed); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
