@@ -5,3 +5,8 @@ ws681-3 (RUNNING): claude/perf-ws681-3 = 4a5cce514ecaa3c51cf73086686fc934dc1355d
   Why the Cub (b) stays armed (from b301fad's count core, ci/ws681-2/cub_b_member.txt): the load pass, member #137 wing WR-S1TR, whole, at 0.544 of its
   compression cap on 3595 of 3600 frames - the wreck rests on that wing.
 STANDYIELD (4 shards) is running; then FLATPOST, BEAMSIMD, DMGOCCUPANT, DMGHULL, DMGPLOUGH.
+
+GATE STANDYIELD (4 shards) at 4a5cce5: FAIL, shard 2 of 4 (3 PASS), 2 rows (armload_standyield_4a5cce5.log lines 154, 156):
+  "FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)"
+  "FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)"
+  (the first yield at 3.08 s: just past SPAWN-GRACE's 3 s.) Running now: STANDYIELD on Deform's base 5297af921 alone, to tell whether WS-681 brings it.
