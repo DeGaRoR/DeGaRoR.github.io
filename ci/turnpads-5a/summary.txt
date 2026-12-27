@@ -1,7 +1,17 @@
-RUNNING turnpads-5a: step 2 done
+RUNNING turnpads-5a: step 3 done
 HEAD c88c5399aa9398fb9c7d2a0329e75d300c3cb861 (claude/turnpads-test-5)
 
 step 1 (COMMITHYGIENE, before the build): exit 0
   COMMITHYGIENE | GATE COMMITHYGIENE: PASS
   FAIL rows, word for word:
 step 2 (build): exit 0
+step 3 (TAXICLEAR, shards one at a time): exit 1
+  TAXICLEAR | GATE TAXICLEAR: FAIL (5);GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS
+  FAIL rows, word for word:
+    === TAXICLEAR ===   FAIL 1 list:128 (Twin Otter v2) has a footprint row
+    === TAXICLEAR ===   FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+    === TAXICLEAR ===   FAIL 1 list:131 (race Jojo) has a footprint row
+    === TAXICLEAR ===   FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+    === TAXICLEAR ===   FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+    === TAXICLEAR === TAXICLEAR FAIL   765.4 s  [4 shards]
+    === TAXICLEAR === BATTERY: FAIL — never deliver red.
