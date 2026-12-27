@@ -127,7 +127,8 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 //      flight that reads the ground for every node every substep (FLYDIY_EXACT_GROUND=1, no skip at all) - full power to 3 m
 //      over the ground, then the throttle closed to the touchdown (the last frames before lift-off, the first of the flare at
 //      20+ m/s: the ground pass's 3 cm touch sets the next frame's aero cadence); a Cub on skis hopping at tw_ski (its skis
-//      never skipped); a C172 the same on w18 with its wear at 2.5 (the weather's deepest rut, past the old 0.35 margin);
+//      never skipped); a C172 the same on w21 with its wear at 2.5 (code 22, the weather's deepest rut, past the old 0.35 margin;
+//      w21 is 1002 m: on w18, the same code but 151 m x 5 m, the pilot rightly rejects the take-off after 34 m - worker gc-2, 27 Dec);
 //      and a deliberately LOW bound (the skip 0.5 m under the ceiling) must leave the exact flight in both wheeled cases
 {
   const { loadBuild } = require(path.join(__dirname, '_load_build.js'));
@@ -169,7 +170,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   const same = (A, B) => { if (A.cg.length !== B.cg.length || A.P.length !== B.P.length) return false; for (let i = 0; i < A.cg.length; i++) if (!Object.is(A.cg[i], B.cg[i])) return false; for (let i = 0; i < A.P.length; i++) if (!Object.is(A.P[i], B.P[i])) return false; return true; };
   const firstDiff = (A, B) => { const n = Math.min(A.cg.length, B.cg.length); for (let i = 0; i < n; i++) if (!Object.is(A.cg[i], B.cg[i])) return (i / 3 | 0); return n === A.cg.length && n === B.cg.length ? -1 : n / 3 | 0; };
   const W25 = { 20: 2.5, 21: 2.5, 22: 2.5 };
-  const cases = [['a C172 at w15', c172, 'w15', null], ['a Cub on skis at tw_ski', cub, 'tw_ski', null], ['a C172 on w18, its wear at 2.5', c172, 'w18', W25]];
+  const cases = [['a C172 at w15', c172, 'w15', null], ['a Cub on skis at tw_ski', cub, 'tw_ski', null], ['a C172 on w21, its wear at 2.5', c172, 'w21', W25]];
   // (the low bound: LOW under the ceiling - the flights see a bound once it is under the ground a wheel stands on, which the tight
   //  ceiling sits 0.1-0.6 m over on these strips; the centimetre itself is rows 1-2's, sampled)
   const LOW = 0.5;
