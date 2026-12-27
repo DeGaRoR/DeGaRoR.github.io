@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T05:54:00Z (UTC)
+- updated: 2026-12-27T05:57:31Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: noseanchor-3 (stops after its current chunk; alone)
-- last progress: 2026-12-27T05:54:00Z A0: noseanchor-3 STOPS after chunk 66 67 70 (proof A so far 9 same, 0 differ); noseanchor-3a-cut (8edc0ff7d, land by 12:00Z) next, then plk-5 from line 10
+- running: noseanchor-3a-cut (* A0 REDS, land by 12:00Z; alone)
+- last progress: 2026-12-27T05:57:31Z noseanchor-3 STOPPED after 12 cards; noseanchor-3a-cut starts
 
 ## Queue (in order)
 RUNNING: noseanchor-3 (* Planes · fleet fixes on A0 REDS' order, the user's nose-leg choice, needed by 14:00Z: xtree on 27 cards x 4 passes, two at a time) -> reds-plk-5 (line 10 again, then 11-14: the container restarted ~03:51Z during line 10) -> cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
