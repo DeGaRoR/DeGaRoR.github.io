@@ -11,3 +11,17 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
 
 counts so far: PASS 3 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
 ADDRGATES 1 DONE: PASS 3 / FAIL 1 / NO VERDICT 0 (SKIPPED 0)
+
+== the --selftest lines (lines 06-09), each GATE line and its exit, word for word
+line 06 (node tools/_update_check.js --selftest): exit 1; GATE UPDATE selftest: FAIL (1)
+      FAIL   selftest: the build tag left open past update_now.js -> GREEN
+line 07 (node tools/_candidates_check.js --selftest): exit 0; GATE CANDIDATES - the pool: 23 planes offered, 23 read as builds; review/: 0 planes (not offered);GATE CANDIDATES: PASS
+line 08 (node tools/_plane_thumb_check.js --selftest): exit 1; GATE PLANETHUMB selftest: FAIL (13 of 15 caught)
+      selftest encode in the draw task: NOT caught
+      selftest probe keyed for the AA target: NOT caught
+line 09 (node tools/_media_check.js --selftest): exit 1; GATE MEDIA: FAIL
+      FAIL index.html names handbook.d79f29c5.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+
+line 04 (grep -c window.FLYDIY_MEDIA_H): index.html:1 dev.html:1
+
+SELFTESTS: UPDATE selftest FAIL (1), CANDIDATES PASS, PLANETHUMB selftest FAIL (13 of 15 caught), MEDIA (selftest run) FAIL (the same 'not tracked by git' row as its gate)
