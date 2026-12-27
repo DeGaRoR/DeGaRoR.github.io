@@ -879,6 +879,8 @@ function makePilot(sim, def, world, opts) {
   // circuit planned from there), 'land' (the nearest strip this gear lands on with room)
   ap.drawn = null;
   let routeGo = false, routePerfV = null;
+  // W15-TO: the run-up's ground ahead (s at the ground speed along the run) and the dead band under which a flat strip's run-up is untouched
+  const TO_FOLLOW_TAU = [0.5, 1, 1.5, 2, 3], TO_FOLLOW_DB = 0.25;
   const TO_SCREEN_K = 1.2;   // TAKEOFF-SCREEN: the floor under the 15 m screen, x the stall in the flap as set (the POH's 56 KIAS at 10 deg)
   ap.routePerf = () => routePerfV || (routePerfV = (typeof routePerf === 'function' ? routePerf(sheetOf(), A, bankLim) : null));
   // a drawn leg's speed: the point's own, inside the aeroplane's Vmin..Vmax; none, the cruise (the leg is flown AND
@@ -946,7 +948,7 @@ function makePilot(sim, def, world, opts) {
   let climbMode = true, ceilT = 0, ceilingSaid = false;
   // G2125 PILOT-PROFILE: the lift-off's level acceleration done; the height held in it; the climb-out corridor's tops
   // (sampled once a departure, VPROFILE.topAt); the enroute plan's reactive guard engaged / its count
-  let toAccelDone = false, toHoldH = null, depC = null, vpReact = false, toLowT = 0, flcI = 0, flcTh = null, flcVt = null, flcOn = false, flcSet = false, flcSetT = 0, flcRelax = 0;
+  let toAccelDone = false, toHoldH = null, toCgH = null, toRise = 0, depC = null, vpReact = false, toLowT = 0, flcI = 0, flcTh = null, flcVt = null, flcOn = false, flcSet = false, flcSetT = 0, flcRelax = 0;
   let slopeCaptured = false, finalT0 = 0, committed = false, cardAcc = null;
   let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
   let stabPk = 0, stabWhy = null;                              // G2460: this final's longest dwell and its reason (the tolerated, named)
@@ -1383,7 +1385,22 @@ function makePilot(sim, def, world, opts) {
   };
   const gammaGA = () => { const S = sheetOf(); return S && S.gammaClimb ? 0.8 * S.gammaClimb : 0.08; };
   // PILOT-UNIFY: mode 'glide' (gliderCircuitPlan) - no go-around and no climb-out to weigh: the wind, the slope and the approach
-  const dirLim = (mode) => ({ gs: A.gs, gsMax: gsMax(), gammaClimb: mode === 'glide' ? Infinity : gammaGA(), mode, LDGrun: sheetOf() && sheetOf().LDGrun ? sheetOf().LDGrun : null, TORun: sheetOf() && sheetOf().TORun ? sheetOf().TORun : null,
+  // W15-TO (27 Dec): THE TAKE-OFF A SLOPE ASKS, with the run-up's own physics, for the end choice. The roll: the sheet's run (0.85 of it,
+  // the go / no-go's) scaled by the surface and the grade as the hold scales it, (tw - CRR) / (tw - crr - grade); then the run-up in
+  // ground effect from Vr to Vx, which now climbs with the ground (above) - the full-power gradient (the sheet's gammaClimb) less the
+  // grade is what accelerates it, (Vx^2 - Vr^2) / (2 g (gamma - grade)); then the 13 m to the screen at that same net gradient. A
+  // grade the climb cannot outrun asks for ever. -> metres, or null (no sheet, the water, no engine to speak of)
+  const toNeedOf = (grade, surf) => {
+    const S = sheetOf();
+    if (A.slopeToMut === true || sim.hydro || surf === 4 || !(T0W > 0.05) || !S || !(S.TORun > 0) || !(S.gammaClimb > 0)) return null;
+    const rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surf]) || null, crrS = rowS ? rowS[0] : CRR;
+    const twS = 0.7 * T0W, kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grade), 0.5, 4);
+    const net = S.gammaClimb - grade;
+    if (net <= 0.005) return Infinity;
+    const Vr = A.VRot || 18, Vx = S.Vx > Vr ? S.Vx : Vr;
+    return 0.85 * S.TORun * kS + (Vx * Vx - Vr * Vr) / (2 * 9.81 * net) + 13 / net;
+  };
+  const dirLim = (mode, aF) => ({ gs: A.gs, gsMax: gsMax(), gammaClimb: mode === 'glide' ? Infinity : gammaGA(), mode, LDGrun: sheetOf() && sheetOf().LDGrun ? sheetOf().LDGrun : null, TORun: sheetOf() && sheetOf().TORun ? sheetOf().TORun : null, toNeed: mode === 'takeoff' ? (g => toNeedOf(g, aF ? aF.surface : 0)) : null,
     finalReach: P3_ ? p3Final(A.gs, ap.hCruise, 0, ap.VAppr, true) : 0 });
   // the take-off / landing direction at an aerodrome: the runway model's two
   // directions SCORED (25_airfield.js siteScoreDirections: the wind, the
@@ -1442,7 +1459,7 @@ function makePilot(sim, def, world, opts) {
       if (tko) Ms = Object.assign({}, M, { dir: M.dir.map(D => (D.u[0] * pref[0] + D.u[1] * pref[1]) > 0 && D.reqClimb > 0 ? Object.assign({}, D, { reqClimb: 0 }) : D) });
       const calmTO = mode === 'takeoff' && !!taxiLen && taxiLen.some(L => isFinite(L)) && Math.hypot(w[0], w[1]) < CALM_TO_W
         && (a.len || 0) >= 2 * runNeeded();   // LAB-NEAREST-END (a strip with room: a short one keeps the breeze's say, the roll's go / no-go never waits on it)
-      const sc = siteScoreDirections(Ms, calmTO ? null : w, dirLim(mode || 'land'), pref, typeof a.landHdg === 'number' || tko);
+      const sc = siteScoreDirections(Ms, calmTO ? null : w, dirLim(mode || 'land', a), pref, typeof a.landHdg === 'number' || tko);
       if (calmTO) sc.why = sc.why.map(y => (y ? y + ', ' : '') + 'calm ' + Math.hypot(w[0], w[1]).toFixed(1) + ' m/s');
       // G2080: the torque's side, in the scorer's points (3 a m/s of headwind, G772's scale)
       const tq = M.dir.map(D => 3 * tqBonus(a, D.u, w, mode));
@@ -5089,7 +5106,7 @@ function makePilot(sim, def, world, opts) {
         if (thRest === null) thRest = th;
         if (rollS0 === null) {
           rollS0 = sAl; committedTO = false; humpR = humpPk = 0; humpPast = false; wrUp = false; rotPull = false; rotStuckT = 0; humpBack = true; humpThPk = null; humpEase = 0;
-          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; toAccelDone = false; toHoldH = null; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
+          depC = null; ap.valleyHdg = null; ap.valleyChecked = false; toAccelDone = false; toHoldH = null; toCgH = null; toRise = 0; toLowT = 0; flcI = 0; flcTh = flcVt = null; flcSet = false; flcSetT = 0; flcRelax = 0;   // G2125: a new run, a new climb-out
           // P1.C: THE DEPARTURE PLAN (PILOT-ROADMAP C.3-C.4), the approach
           // plan's twin: 'short' when the strip is under 2 x the sheet's
           // take-off run (an accelerate-stop wants about two runs) — the
@@ -5543,9 +5560,26 @@ function makePilot(sim, def, world, opts) {
             // strip). Flown on a vertical speed instead (the VS servo) the Jodel's soft outer loop let it out of the ground
             // effect at 2.6 m/s and 1.22 Vs; a height that followed the climb let the Cub out at 1.23 Vs
             const rampV = (obstTO ? 0.25 : 0) + Math.max(0, (obstTO ? 0.6 : 0.5) * tClimbMax - (obstTO ? 0.25 : 0)) * clamp(V - K.Vfloor, 0, 1);
-            toHoldH = toHoldH == null ? cg[1] + 2.0 : toHoldH + rampV * dt;
+            if (toHoldH == null) { toHoldH = cg[1] + 2.0; toCgH = world && typeof world.terrainH === 'function' ? cg[1] - groundH(cg[0], cg[2]) : null; }
+            else toHoldH += rampV * dt;
+            // W15-TO (27 Dec, the player's own Cessna 172R T-RUEX, Expert, from Plateau Wild Strip w15 - live master the same): THE
+            // RUN-UP'S HEIGHT FOLLOWS THE GROUND AHEAD. It was a fixed altitude, the lift-off point's + 2 m, rising only once past
+            // the floor speed and at most 0.6 m/s + rampV: w15 climbs 271 -> 300 m over its 830 m (5 % at the far end), the ground
+            // came up 1.2-1.7 m/s under a level run at 33-34 m/s, the nose went down for a speed the slope ate (pitch 8.7 -> 0.3-3),
+            // never over 2.2 m, off the end at 34.3 m/s and the gear broke 30 m past it. The held height is now never under the
+            // ground ahead (along the run, 0.5-3 s out at the ground speed) + the CG's own height over the ground at the lift-off
+            // + 2 m, less a 0.25 m dead band (a flat strip's raster and bumps never reach it: the run-up there to the bit), and the
+            // climb the TECS may ask grows by the ground's own rise rate (1 s ahead) while it is so lifted. Over falling ground the
+            // held height stays as it was (the plane is never asked down toward a falling strip; the climb takes over at hSafe)
+            if (toCgH != null && T0W > 0.05 && A.slopeToMut !== true) {   // (A.slopeToMut: GATE SLOPETO's selftest only - the old fixed height)
+              const tdR = [F.ux * ap.dirX, F.uz * ap.dirX], Vh = Math.max(3, Math.hypot(vcg[0], vcg[2])), gN = groundH(cg[0], cg[2]);
+              let gA = gN, g1 = gN;
+              for (const tau of TO_FOLLOW_TAU) { const gq = groundH(cg[0] + tdR[0] * Vh * tau, cg[2] + tdR[1] * Vh * tau); if (gq > gA) gA = gq; if (tau === 1) g1 = gq; }
+              const fl = gA + toCgH + 2.0 - TO_FOLLOW_DB;
+              if (fl > toHoldH) { toHoldH = fl; toRise = Math.max(0, g1 - gN); } else toRise = 0;
+            } else toRise = 0;
             if (aglG >= 1.5) toLowT += dt;
-            engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { alt: toHoldH, vs: null, gs: null, vsUp: 0.6 + rampV, vsDn: -0.4, ias: Vt, wK: 0, vFloor: null, toCap: K.cap, thrFull: true,
+            engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { alt: toHoldH, vs: null, gs: null, vsUp: 0.6 + rampV + toRise, vsDn: -0.4, ias: Vt, wK: 0, vFloor: null, toCap: K.cap, thrFull: true,
                                             thMin: Math.min(K.cap, thLift0) - 0.035 * toLowT, flc: null, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
           } else engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: valley ? Math.max(K.Vx, K.Vfloor) : Vt, wK: null, vFloor: K.Vfloor, toCap: K.cap, thrFull: null, thMin: null, thMax: null, flc: true, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
           ap.climbKit = K;

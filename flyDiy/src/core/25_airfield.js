@@ -530,6 +530,19 @@ function siteScoreDirections(model, wind, lim, pref, oneWay) {
     if (land && lim.LDGrun && model.R.len < 1.15 * lim.LDGrun) why.push('strip ' + Math.round(model.R.len) + ' m for a ' + Math.round(lim.LDGrun) + ' m run');
     if (!land && lim.TORun && model.R.len < 1.15 * lim.TORun) why.push('strip ' + Math.round(model.R.len) + ' m for a ' + Math.round(lim.TORun) + ' m take-off');
     if (!land && D.grade > 0) { sc -= (D.grade > 0.01 ? 1500 : 60) * D.grade; why.push('uphill ' + (D.grade * 100).toFixed(1) + '%'); }   // UPHILL: and left downhill, the same weight
+    // W15-TO (27 Dec, the player's Cessna 172R from Plateau Wild Strip, w15: the nearest end in calm air, 3.5 % up its 746 m - the
+    // uphill's 52 points never outweighed the taxi - and the run-up in ground effect never outran the slope): A TAKE-OFF THE SLOPE
+    // MAKES LONGER THAN THE STRIP IS CHARGED as a climb-out past the aeroplane's is: 1000, and 100 more per strip's worth over it
+    // (of two ways that do not fit, the one that asks least). lim.toNeed(grade) is the pilot's (43_pilot toNeedOf: the roll, the run-up
+    // climbing with the ground, the 13 m to the screen, all on the grade). Only on a strip graded past 1 % (the UPHILL rule's own
+    // threshold): a level strip's choice and scores are as they were, to the bit
+    if (!land && lim.toNeed && Math.abs(D.grade) > 0.01 && model.R.len > 0) {
+      const need = lim.toNeed(D.grade);
+      if (need != null && need > model.R.len) {
+        sc -= 1000 + 100 * Math.min(50, (need - model.R.len) / model.R.len);
+        why.push('take-off needs ' + (isFinite(need) ? Math.round(need) + ' m' : 'more climb than it has') + ' of ' + Math.round(model.R.len) + (D.grade > 0 ? ' uphill' : ' downhill'));
+      }
+    }
     // APPROACH-LEAST (A0 16 Dec, the w11 hill): ...AND AN APPROACH PAST THE AEROPLANE'S COSTS TWICE A GO-AROUND IT CANNOT CLIMB, AND IS GRADED
     // as the take-off's way out is (PILOT-UNIFY, below): the final is flown every time, the go-around only sometimes. At the same flat -1000
     // the wind or a 1500-a-unit grade chose: at Hiking Strip (w8) the clear way was left for one 55 m under the ground, and at Barely A

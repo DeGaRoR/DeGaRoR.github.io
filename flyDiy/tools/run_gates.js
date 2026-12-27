@@ -190,6 +190,7 @@ const GATES = [
   // G193: the user's ultralight off the stand through the declared pattern —
   // the stop, the straight roll, in calm air and in wind (~3 min)
   { id: 'TAKEOFF', file: '_takeoff_check.js', tier: 'core', wall: 300 },
+  { id: 'SLOPETO', file: '_slopeto_check.js', tier: 'core', shards: 2, timeout: 3600_000, wall: 900 },   // W15-TO (27 Dec): a sloped short strip's take-off from the line-up, w15 + the 3 shortest, T-RUEX + the heaviest listed taildragger
   // G2630 (RADIAL-DIVERGE): the user's Mosquito, both builds (a radial on a carbon taildragger whose oleo dampers the
   // 200-substep cap could not carry: it turned in circles / went NaN on the first frame) + a synthetic stiff-damper
   // build: the network inside the integrator's margin, at rest without ringing or turning, flown from the stand
