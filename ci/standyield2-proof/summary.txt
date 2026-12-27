@@ -1,1 +1,29 @@
-RUNNING standyield2-proof: started 2026-12-27T07:00:31Z on WORKER-7; gate file tools/_standyield_check.js from claude/reds-standyield-2 @ 6a0a194780, copied in by git show; trees live e1957d192a, then 689abf256a (Deform's spawn grace -4); planes 1 2 8 9 12, one process each
+DONE standyield2-proof: GATE STANDYIELD per plane - live e1957d192a: 4 PASS / 1 FAIL (list:12); 689abf256a (Deform's spawn grace -4): 5 PASS / 0 FAIL; every NEG row ok (the probe sees all 5 planes overloaded at rest on both trees); 0 OOM
+  gate file tools/_standyield_check.js from claude/reds-standyield-2 @ 6a0a194780 (git show into each tree, gone with the checkout -f after); each tree checked out -f, HEAD checked, built (rc 0, never committed), HEAD unchanged after; one process per plane; 07:00Z-07:07Z on WORKER-7
+
+== tree e1957d192a
+-- list:1: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+-- list:2: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+-- list:8: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:8 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (1714 yields after frame 240, first at frame 254 S1BL-S2TL (fus, opening))
+-- list:9: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+-- list:12: GATE STANDYIELD: FAIL (1) (exit 1)
+   ok     NEG list:12 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49797 yields after frame 240, first at frame 253 TW-TPT (gear, fitting))
+   FAIL   list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 1066 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.92 s)
+
+== tree 689abf256a
+-- list:1: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+-- list:2: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+-- list:8: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:8 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (1714 yields after frame 240, first at frame 254 S1BL-S2TL (fus, opening))
+-- list:9: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+-- list:12: GATE STANDYIELD: PASS (exit 0)
+   ok     NEG list:12 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (53010 yields after frame 240, first at frame 264 WR-WF (wing))
+
+whole outputs: <tree>/plane_<n>.log; meta.txt has HEADs and times
