@@ -20,3 +20,5 @@ LINE 10/28 start 05:12:36: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 1
 LINE 11/28 start 05:23:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL,SIMDIVERGE
 LINE 11 exit 0 | memory kills 0 | GATE lines: 2
+LINE 12/28 start 05:35:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
+LINE 12 exit 0 | memory kills 0 | GATE lines: 1
