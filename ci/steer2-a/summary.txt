@@ -25,6 +25,7 @@ STEERNEW  only in A
 SKIS  identical  (exit 0, PASS)
 TAKEOFF  identical  (exit 0, PASS)
 TAILWHEEL  identical  (exit 1, FAIL (1))
+TAXICLEAR shard 0/4  identical  (exit 1, FAIL (5))
 
 == L4 _steernew_check --shard=2/4: its GATE line and rows
 
