@@ -1,3 +1,4 @@
 job reds-b4c-4 (* A0 REDS, the Brutus-4 merged count; checkout -f before line 1, never a checkout after); WORKER-4 own container, nproc 4, 15 GiB, alone; start 2026-12-27T09:22:18Z
 ref 856f1b81872336c6a593effb90cf6253c927c7d4 HEAD 856f1b81872336c6a593effb90cf6253c927c7d4 (checkout -f)
 each non-# line of list.txt run with bash from flyDiy/, in order; a gate with no GATE line (OOM, cut, throw) gets one run alone with --jobs=1 right after its line (tools/run_gates_long.js once it exists, else run_gates.js)
+end 2026-12-27T11:41:39Z; kernel kills 2

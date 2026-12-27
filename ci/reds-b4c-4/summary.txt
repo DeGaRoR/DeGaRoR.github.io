@@ -1,4 +1,4 @@
-RUNNING reds-b4c-4 on WORKER-4: line 06 of 13 done; so far PASS 10 / FAIL 3 / NO VERDICT 1 / SKIPPED 0
+REDS B4C 4 STOPPED after line 06 by A0 REDS (Brutus-4 v3): PASS 10 / FAIL 3 / NO VERDICT 1 / SKIPPED 0 / NOT RUN (moved to reds-v3c-4) 41
 ref 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged tree), list b4c/reds-b4c-4.txt @ 7477f2b352 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
