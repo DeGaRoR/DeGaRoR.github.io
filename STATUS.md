@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 15:12Z
+# WORKER-2 status, 2026-12-27 16:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1202,6 +1202,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:48 DONE planes-dc3wheel-1 (435132e9f): the dc3r move is the tail wheel clamp. OLD (0.25) reads height 5.483 / V75 316.2 / Vmax 351.6; NEW (v4) reads 5.400 / 312.9 / 348.1. Full verdicts are the same except roc POH, INSIDE 6.48 -> NEAR 6.69. Twin Otter v2 also moves (V75 -5, Vmax -5); Cessna STOL doesn't. Queue EMPTY
 - 14:57 NEW from A0 REDS (A0's priority): addrgates-2 (claude/garage-addrgates-2 988c9efe4; b4c/addrgates-2.txt from d9f2580d7, read; build, 4 gates, 5 selftests) STARTED 14:57; then flytank-v4 (v4 1f54c4e35: build, FLYTANK alone)
 - 15:12 DONE addrgates-2 (ee758fec3): UPDATE, CANDIDATES, PLANETHUMB PASS, and all their selftests PASS (UPDATE both plain and --pages=.). MEDIA FAIL (gate and selftest), one row naming handbook.d79f29c5.js, the chunk my test build wrote (the committed tree has handbook.77c5e16d.js). DONE flytank-v4: GATE FLYTANK: PASS . Queue EMPTY
+- 16:22 Held jobs DROPPED (A0 REDS: their count is closed). NEW w15to-2 (A0 REDS for Pilot, A0's priority 1 for 28 Dec; taken off W10's list): b4c/w15to-2.txt from d9f2580d7, read. Tree A 8d69ede63: A0-A4; Tree B a5d7d649b: B1. STARTED 16:22, multi-pass
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
