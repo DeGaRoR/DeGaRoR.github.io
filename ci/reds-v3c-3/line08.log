@@ -1,0 +1,151 @@
+[run_gates] 0/6 jobs done · running MOUNTMATCH 30 s, SNAPSAME 30 s
+[run_gates] 0/6 jobs done · running MOUNTMATCH 60 s, SNAPSAME 60 s
+[run_gates] 0/6 jobs done · running MOUNTMATCH 90 s, SNAPSAME 90 s
+[run_gates] 1/6 jobs done · running SNAPSAME 120 s, PETRELTRIM 21 s
+[run_gates] 2/6 jobs done · running PETRELTRIM 51 s, SIMWORKER 14 s
+[run_gates] 2/6 jobs done · running PETRELTRIM 81 s, SIMWORKER 44 s
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 6923 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 7486 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 4336 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 7367 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.073 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 5797 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9487c06a)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.269 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.269 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.042 / p99 1.877 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 0.687 / p90 6.071 / max 9.111 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 22.779 / p90 29.189 ms
+  the render thread's physics: take 0.062 / max 0.118 ms a snapshot, frame 0.072 / max 2.969 ms a frame
+  the host: 254 steps in 3.5 s + the freeze, step 7.855 ms (eased), dilation 0.991, dropped 0.000 s (0 turns), 255 snapshots, buffers allocated 0 (0 after the first second), 240 frames drawn
+  ok   the host's clock ran (254 steps, 255 snapshots)
+  ok   every action applied once and logged with its step (start@18, impulse@60, manual@90, hand@90, manual@138, setDay@168)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 255 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (615 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 69.9 s
+GATE SIMWORKER: PASS
+=== SNAPSAME ===
+PASS 1 the marker and the keys agree (host 'sim:same' [path,taxi], view 'sim:same' [path,taxi])
+PASS 2 the Cub's circuit: 9000 snapshots, 0 differ; 4307 with a path: marker on 4306, 1 sent whole; bytes 40.83 MB against 374.15 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 3 the DC-3's circuit: 7200 snapshots, 0 differ; 3924 with a path: marker on 3923, 1 sent whole; bytes 35.35 MB against 542.20 MB; phases ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND
+PASS 4 the Cub from HOME's stand (the taxi path): 2700 snapshots, 0 differ; 2700 with a path: marker on 2699, 1 sent whole; bytes 10.28 MB against 38.30 MB; phases TAXI STOP HOLD ROLL
+PASS 5 a reset at 6000 (next: {"marks":0,"equal":true}) and a new view at 5700 (next: {"marks":0,"equal":true,"hasPath":true}): 6600 snapshots, 0 differ; 1307 with a path: marker on 1305, 2 sent whole; bytes 27.74 MB against 128.76 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+PASS 6 FLYDIY_PHYS2 false: 6000 snapshots, 0 differ; 1307 with a path: marker on 0, 1307 sent whole; bytes 126.64 MB against 126.64 MB; phases ROLL LIFTOFF CLIMB CROSSWIND
+GATE SNAPSAME: PASS
+=== MOUNTMATCH ===
+ok   the Lazair on its spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 66 mm above or below its middle (100 allowed)
+ok   the Lazair on its spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair on the spar: 8 legs drawn on the front spar, at most 11 mm fore or aft of it (20 allowed) and 83 mm above or below its middle (100 allowed)
+ok   a wing pair on the spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   a wing pair pushing, on the rear spar: 8 legs drawn on the rear spar, at most 13 mm fore or aft of it (20 allowed) and 73 mm above or below its middle (100 allowed)
+ok   a wing pair pushing, on the rear spar: the same fittings 54 mm ahead of the spar, or behind it, are refused
+ok   two pylon legs on the wing: 4 legs drawn, the farthest end 70 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the wing, tubes: 4 legs drawn, the farthest end 39 mm from the structure that holds the engine (at most 200)
+ok   two pylon legs on the fuselage: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   one pillar on the fuselage, tubes: 4 legs drawn, the farthest end 101 mm from the structure that holds the engine (at most 200)
+ok   a lifted wing pair: 8 legs drawn, the farthest end 141 mm from the structure that holds the engine (at most 200)
+ok   rear fuselage stubs, tubes: 8 legs drawn, the farthest end 177 mm from the structure that holds the engine (at most 200)
+
+GATE MOUNTMATCH: PASS
+[run_gates] 4/6 jobs done · running MUDDEPOSIT 14 s
+[run_gates] 4/6 jobs done · running MUDDEPOSIT 44 s
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 246 ms, 20 s run 394 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 226 ms, 20 s run 291 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== PETRELTRIM ===
+card builds/candidates/superpetrel_V4_2.json  599.4 kg  gear tricycle
+  CG x 1.391 y 0.605; the hull step keel x 1.624 y 0.003, stern x 3.05: the step 21.2 deg aft of the CG (the seaplane rule 10-15)
+  the thrust line 0.841 m over the CG; the tail 47 nodes, its underside 0.590 m over the step keel; the boom upsweep 15.4 deg (node 16 -> 28)
+PASS (a) REST: the tail 0.17 m over the water at rest (>= 0.10)
+PASS (b) RUN: the fin, the rudder (over the root) and the tailplane lowest on the run 0.26 m over the water (> 0: never touch)
+PASS (b3) FOOT: the fin's root and the tail post (on the boom) lowest on the run -0.09 m over the water (>= -0.15: a brief dip over the hump allowed, A0 13 Nov)
+PASS (b2) BOOM ROOT: the boom's lowest on the run -0.20 m over the water (>= -0.4: the hump's squat, a coarse bound)
+PASS (c) LEVEL: the highest pitch on the water 7.2 deg <= the boom's upsweep 15.4 deg (at most parallel)
+PASS (d) AWAY: 30 kt at 17.8 s, lift-off at 25.8 s (inside 90 s)
+PASS (e) STABLE MIN: 458.1 kg, CG 37.5 % MAC, static margin 0.96 % (>= 0.15)
+PASS (e) STABLE TYP: 485.2 kg, CG 36.6 % MAC, static margin 2.03 % (>= 1.25)
+PASS (e) STABLE MTOW: 649.0 kg, CG 27.1 % MAC, static margin 13.06 % (>= 12.15)
+PASS (g) FINITE HOME: 300 steps from rest all finite
+PASS (g) FINITE SEA: 300 steps from rest all finite
+PASS (f) PROP: the garage's propeller check clear, the lowest tip 3.8 cm over the body under the disc (>= 2 cm)
+GATE PETRELTRIM: PASS
+[run_gates] 5/6 jobs done · running DMGPOD 22 s
+[run_gates] 5/6 jobs done · running DMGPOD 52 s
+=== DMGPOD ===
+-- belly landings, damage on (touchdown 25.9 m/s on turf) --
+  metal Cessna on its wheels, 1.5 m/s: clean, freight safe - slid 0.0 m, worn 0.00 mm, members set 0 / broken 0 of 22, groups [], peak loads 0.0 / 0.0 / 0.0 / 0.0 kN; structural: whole
+  metal Cessna gear up, 1.5 m/s: scuffed, freight safe - slid 13.5 m, worn 0.41 mm, members set 0 / broken 0 of 22, groups [], peak loads 9.6 / 7.1 / 7.2 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 3.05 m/s (the limit sink): scuffed, freight safe - slid 7.1 m, worn 0.24 mm, members set 0 / broken 0 of 22, groups [], peak loads 10.6 / 7.2 / 8.3 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 4.57 m/s (the ultimate): scuffed, freight safe - slid 3.7 m, worn 0.17 mm, members set 0 / broken 0 of 22, groups [], peak loads 11.9 / 13.5 / 9.4 / 7.1 kN; structural: DAMAGED - the fuselage broke
+  the Jodel gear up, 3.05 m/s: scuffed, freight safe - slid 6.5 m, worn 0.14 mm, members set 0 / broken 0 of 22, groups [], peak loads 7.2 / 7.1 / 4.9 / 4.8 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (57 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+SIMWORKER PASS    70.2 s
+SNAPSAME  PASS   136.5 s
+MOUNTMATCH PASS    99.3 s
+MUDDEPOSIT PASS    51.7 s
+PETRELTRIM PASS    97.3 s
+DMGPOD    PASS    57.3 s
+total            512.3 s
+wall             305.5 s  (jobs 2)
+
+BATTERY: PASS
