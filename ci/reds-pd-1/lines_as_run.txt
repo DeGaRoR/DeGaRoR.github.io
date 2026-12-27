@@ -31,3 +31,4 @@ L30 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-
 L31 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,SHADOWSKY,WS156,RAIN,STOREDRAW,PANEL
 L32 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGINELESS
 L33 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,POD,DRIVE-TRIP
+L34 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKING,PROJECTS,LAWN,HULLOVER
