@@ -1,0 +1,3 @@
+SHA 833847936384e611aa34d70454bcb0f01d1f576a (want 833847936384e611aa34d70454bcb0f01d1f576a; claude/ci-input-planes-specvcage-1), a fresh detached worktree
+cmds: cd flyDiy && node tools/build.js (never committed); bash ci_input/planes-specvcage/job.sh ../ci/planes-specvcage-1/res
+nproc 4, node v22.24.0, start 2026-12-27T18:29:54Z
