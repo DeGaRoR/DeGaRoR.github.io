@@ -2,3 +2,4 @@ job truexg-3 (* A0 REDS); ref 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; HEAD bef
 out dir: /tmp/claude-0/s/037449165271/scratchpad/tg/run (the job's /tmp/tg3_out)
 job.sh rc 1 end 2026-12-27T07:08:28Z; HEAD after 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; OOM kills during 0
 07:08:28Z first launch stopped before job.sh (my wrapper's K0=$(dmesg|grep -c) returned 1 on a zero count; nothing ran); relaunched 2026-12-27T07:10:14Z, HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
+resumed 2026-12-27T10:47:13Z for the master side; HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
