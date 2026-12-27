@@ -1,4 +1,4 @@
-JOB reds-dp-1 (* A0 REDS for Brutus-4 / Garage; claude/garage-dragpause-1); list gcc/reds-dp-1.txt on claude/reds-full-jobs f7ae4cc2db57185509fb64cec46232462f3fd8f1 (copied: list.txt); ref d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71 ; HEAD in its own worktree: not yet
+JOB reds-dp-1 (* A0 REDS for Brutus-4 / Garage; claude/garage-dragpause-1); list gcc/reds-dp-1.txt on claude/reds-full-jobs f7ae4cc2db57185509fb64cec46232462f3fd8f1 (copied: list.txt); ref d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71 ; HEAD in its own worktree: d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71
 start 2026-12-27T09:05:58Z; RUNNING
 each line from flyDiy/ in order; line 5 (node --max-old-space-size=4096 tools/_dragpause_check.js --selftest) SKIPPED on * A0 REDS's word (line 6 runs DRAGPAUSE through run_gates); the build is never committed; stop at 1400Z (9999 = none)
 line_<n>.txt = output of list line n (line 1 is the list's header comment); a gate killed or without a GATE line: once more alone --jobs=1 (rerun_<G>.txt)
