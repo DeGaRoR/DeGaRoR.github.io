@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy: floatcg2-1 (plk-3 paused before its line 4)
-- updated: 2026-12-27T02:41:40Z (UTC)
+- state: busy: reds-plk-3 (resumed at line 4 after reds-rc-3 and floatcg2-1)
+- updated: 2026-12-27T03:51:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: floatcg2-1 (from * Planes, urgent for Brutus-4)
-- last progress: 02:41Z reds-rc-3 DONE with its add-ons (twin worst cut 0.913, STOL PASS); floatcg2-1 started
-- queue: 0a. floatcg2-1 (from * Planes · fleet fixes, urgent for Brutus-4; replaces skisdiag-1): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-1 289b2f7e2 (moved from de5ed7f9b at REDS' request: + STOL, DMGCLUSTERS) (~1.5-2 h; PARTIAL after the twin floatplane's SKIS bytes); out claude/ci-results-floatcg2-1 - RUNNING since 02:41Z
-0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; pauses after line 3 for reds-rc-3 and floatcg2-1
+- running job: reds-plk-3 (from * A0 REDS) line 4 of 13 (WETFX-PAGE)
+- last progress: 03:51Z floatcg2-1 DONE @ e316f85fe; plk-3 line 4 WETFX-PAGE running
+- queue: 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; resumed at line 4 at 03:50Z after reds-rc-3 and floatcg2-1
 0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
 0d. reds-gc-3 = GROUND-CEIL-2 (from * A0 REDS, A0's Brutus-4 #1): gc/reds-gc-3.txt @ reds-full-jobs 958eb27732 on claude/perf-groundceil-2 d589807ee (re-stamped by A0 REDS; was b29225027, fd176d679), 28 lines, 125 gates + 11 DERIVED (SPLAT, DMGGLASS, SOFTGPU, IMPSHARE SKIPPED-BROWSER) - armed right after seedfix-2-cloud; the held jobs below start after its DONE
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
@@ -122,6 +121,7 @@
 - reds-rr-3 (from * A0 REDS; 186e652de, list rr/reds-rr-3.txt): STOPPED after line 7 of 13 (A0 REDS dropped the preview: the tree is FROZEN, the count moved to reds-rrf-3) - lines 1-7: build ok, 5 DERIVED planes PASS, 27 gates PASS (WETFX-PAGE, GEARFALL..COOKRETRY, STRIPWORKER, FLOATLETTERS..CHARS), 0 FAIL, 0 NV; line 8 cut, no verdict; SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER. out: claude/ci-results-reds-rr-3 @ 9284e0534
 - reds-rrf-3 (from * A0 REDS; FROZEN reds tree 3774b173d, rrf/reds-rrf-3.txt @ aa731691d5): REDS RRF 3 DONE - by gate PASS 51 / FAIL 4 (AUDIO (4): RADIO_BUDGET; DESTTO 1 of 3 shards: store:cub outside took off; ARCHETYPES (3) 1 of 4 shards: Caravan-alike circuit / 700 s, Archaeopteryx-alike rejected-takeoff; ROUTE 2 shards: jodel/metal hands reversals, metal WP1 2.6 > 2.5) / NO VERDICT 0 / SKIPPED-BROWSER 1 (CLOUDSOFT); 5 DERIVED planes PASS. out: claude/ci-results-reds-rrf-3 @ 60c05b0aa
 - reds-rc-3 (from * A0 REDS; release re-check of claude/a0-reds-1b abd3a0faf after floatcg came out; rc/reds-rc-3.txt @ a69080f038 + A0's two add-on lines on the same build): REDS RC 3 DONE - by gate PASS 28 / FAIL 3 (DERIVED list:27 'Ultralight twin on floats' and ARCHETYPES (3): both base per A0; DMGCLUSTERS: the twin's worst cut 0.913 = the Brutus-3 value (0.927 with floatcg), plus the two 'FIN pulled sideways' rows, as on live e1957d192a in deform-grace2) / NO VERDICT 0 / SKIPPED 0; STOL PASS (green again without floatcg); line 14 was cut once by the container restart and re-run on the same build. out: claude/ci-results-reds-rc-3 @ ab653c253
+- floatcg2-1 (from * Planes · fleet fixes; ci_input/floatcg2/job.sh on 289b2f7e2, planes-floatcg-2 6dbbb298ab onto 186e652de6): DONE - FLOATCG FAIL ('the station is identical to the bit from the third build on', x 0.86916, y -1.75186); DERIVED 4 PASS / 1 FAIL (list:27 Ultralight twin on floats); gates PASS 10 (STOL, SKIS, COMMITHYGIENE, JOINPARITY, FLOATKIT, SAVE, FLOATS, HULL, FLOATSCLASSIC, SEAPLANE) / FAIL 1 (DMGCLUSTERS: the twin's worst cut 0.913 = Brutus-3 value, plus the two 'FIN pulled sideways' rows) / NO VERDICT 0; PARTIAL pushed after the twin's SKIS bytes (ski:false, nodes 123). out: claude/ci-results-floatcg2-1 @ e316f85fe
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
