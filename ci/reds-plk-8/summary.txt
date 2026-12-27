@@ -1,5 +1,5 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 7 of 13 lines done; updated 02:37:48Z
+RUNNING (WORKER-10, its own container, one lane): 8 of 13 lines done; updated 02:37:57Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -31,20 +31,20 @@ ROUTE FAIL  | GATE ROUTE: PASS ; GATE ROUTE: FAIL ; GATE ROUTE: FAIL
     FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
     FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 SIMWORKER-FLOAT PASS  | GATE SIMWORKER-FLOAT: PASS
-NIGHTVISIBILITY pending (line 08)
-PACKINPUTS pending (line 08)
-TOTEM pending (line 08)
-HANGARVIEW pending (line 08)
-PACE pending (line 08)
-LIVERYTEXT pending (line 08)
-PACECADENCE pending (line 08)
-ROUTES pending (line 08)
-PATCHBOUNDS pending (line 08)
-HYPOT pending (line 08)
-BOOMBOX pending (line 08)
-FADES pending (line 08)
-DAY pending (line 08)
-LIVERYSTROKE pending (line 08)
+NIGHTVISIBILITY PASS  | GATE NIGHTVISIBILITY: PASS
+PACKINPUTS PASS  | GATE PACKINPUTS: PASS
+TOTEM PASS  | GATE TOTEM: PASS
+HANGARVIEW PASS  | GATE HANGARVIEW: PASS
+PACE PASS  | GATE PACE: PASS
+LIVERYTEXT PASS  | GATE LIVERYTEXT: PASS
+PACECADENCE PASS  | GATE PACECADENCE: PASS
+ROUTES PASS  | GATE ROUTES: PASS
+PATCHBOUNDS PASS  | GATE PATCHBOUNDS: PASS
+HYPOT PASS  | GATE HYPOT: PASS
+BOOMBOX PASS  | GATE BOOMBOX: PASS
+FADES PASS  | GATE FADES: PASS
+DAY PASS  | GATE DAY: PASS
+LIVERYSTROKE PASS  | GATE LIVERYSTROKE: PASS
 CARDFUTURE pending (line 09)
 ENGHEADS pending (line 09)
 TREEWALK pending (line 09)
@@ -82,4 +82,4 @@ STRESS pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   CLOUDSOFT SKIPPED-BROWSER
 
-counts so far: PASS 11 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 25 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
