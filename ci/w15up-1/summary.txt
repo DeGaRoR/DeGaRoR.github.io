@@ -1,0 +1,10 @@
+RUNNING w15up-1
+HEAD 
+line 1 (l1_build.log): (not yet / running)
+line 2 (l2_fly.log): (not yet / running)
+line 3 (l3_fly_mastercore.log): (not yet / running)
+build: 
+
+== l2_fly.log: its verdict lines (every line that is not a 1 s profile row; the profile rows are in the log)
+
+== l3_fly_mastercore.log: its verdict lines (every line that is not a 1 s profile row; the profile rows are in the log)

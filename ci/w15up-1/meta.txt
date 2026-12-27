@@ -1,0 +1,4 @@
+JOB w15up-1 (* Pilot via * A0 REDS; first and alone); out claude/ci-results-w15up-1
+start 2026-12-27T19:55:25Z; RUNNING
+fresh detached worktree at df255e9aa866dad138725820935a5d49e2a65b1f (claude/pilot-w15to-4), HEAD checked; from flyDiy/: 1 node tools/build.js (never committed; l1_build.log); 2 node tools/_w15up_fly.js (l2_fly.log); 3 (INFO) git show d33acdc92a:flyDiy/tools/flight_core.js > $S/core_master.js && PILOT_CORE=$S/core_master.js node tools/_w15up_fly.js --only=cure (l3_fly_mastercore.log) - WORKER-5 wrote the master core to its scratchpad, not /tmp: the same file
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
