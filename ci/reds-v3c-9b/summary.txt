@@ -1,4 +1,4 @@
-RUNNING reds-v3c-9b on WORKER-4: line 08 of 12 done; so far PASS 18 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-9b on WORKER-4: line 09 of 12 done; so far PASS 24 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-9b.txt @ 85a2f8e988 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -20,12 +20,12 @@ HINGE                    GATE HINGE: PASS   [line08.log]
 MUDLADDER                GATE MUDLADDER: PASS   [line08.log]
 SAILPLANE                GATE SAILPLANE: PASS   [line08.log]
 STRUTOPT                 GATE STRUTOPT: PASS   [line08.log]
-MIXLEAD                  (not run yet)
-CERTGATES                (not run yet)
-FIN                      (not run yet)
-ANIMOTION                (not run yet)
-TREES                    (not run yet)
-WEATHERPLAN              (not run yet)
+MIXLEAD                  GATE MIXLEAD: PASS   [line09.log]
+CERTGATES                GATE CERTGATES: PASS   [line09.log]
+FIN                      GATE FIN: PASS   [line09.log]
+ANIMOTION                GATE ANIMOTION: PASS   [line09.log]
+TREES                    GATE TREES: PASS   [line09.log]
+WEATHERPLAN              GATE WEATHERPLAN: PASS   [line09.log]
 LIGHT                    (not run yet)
 LIVERY10                 (not run yet)
 PROCURE                  (not run yet)
