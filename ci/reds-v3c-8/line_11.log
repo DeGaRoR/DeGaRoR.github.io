@@ -1,0 +1,163 @@
+=== HYPOT ===
+PASS hyp2 / hyp3 exported by flight_core
+PASS random: 4000000 triples, 4000000 pairs - 0 / 0 differ
+PASS specials: 2366 combinations - 0 differ
+GATE HYPOT: PASS
+=== DAY ===
+1. rise / transit / set against USNO, four sites
+  ok   Jolene Jun 21 transit: 20:48 vs 20:48 (0.2 min)
+  ok   Jolene Jun 21 sunrise: 12:07 vs 12:07 (0.3 min)
+  ok   Jolene Jun 21 sunset: 05:30 vs 05:29 (0.7 min)
+  ok   Jolene Jun 21 noon altitude = 90 - |lat - dec|: 58.394 vs 58.39393261749425 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Jun 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Dec 21 transit: 20:45 vs 20:45 (0.5 min)
+  ok   Jolene Dec 21 sunrise: 17:10 vs 17:10 (0.1 min)
+  ok   Jolene Dec 21 sunset: 00:19 vs 00:19 (0.2 min)
+  ok   Jolene Dec 21 noon altitude = 90 - |lat - dec|: 11.519 vs 11.518891859561023 (|d| 0.000 deg, tol 0.02)
+  ok   Jolene Dec 21 noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   equator equinox transit: 12:07 vs 12:07 (0.4 min)
+  ok   equator equinox sunrise: 06:04 vs 06:04 (0.1 min)
+  ok   equator equinox sunset: 18:11 vs 18:11 (0.2 min)
+  ok   equator equinox noon altitude = 90 - |lat - dec|: 89.959 vs 89.95874201221187 (|d| 0.000 deg, tol 0.02)
+  ok   equator equinox noon azimuth: 180.000 vs 180 (|d| 0.000 deg, tol 0.5)
+  ok   35 S 150 E Dec 21 transit: 01:58 vs 01:58 (0.1 min)
+  ok   35 S 150 E Dec 21 sunrise: 18:43 vs 18:43 (0.5 min)
+  ok   35 S 150 E Dec 21 sunset: 09:13 vs 09:13 (0.2 min)
+  ok   35 S 150 E Dec 21 noon altitude = 90 - |lat - dec|: 78.435 vs 78.43541822297105 (|d| 0.000 deg, tol 0.02)
+  ok   35 S 150 E Dec 21 noon azimuth: 360.000 vs 0 (|d| 0.000 deg, tol 0.5)
+  ok   Jolene Jun 21 solar midnight = lat + dec - 90: -11.522 vs -11.516729999999995 (|d| 0.005 deg, tol 0.1)
+  ok   June at 55 N never leaves nautical twilight (-11.5 deg)
+2. the moon
+  ok   moon 2026-6-21 12Z illuminated 46% vs USNO 46%
+  ok   moon 2026-12-21 12Z illuminated 90% vs USNO 90%
+  ok   moon 2026-3-20 12Z illuminated 3% vs USNO 3%
+  ok   new moon at the 2026-2-17 eclipse: 0.0%
+  ok   new moon at the 2026-8-12 eclipse: 0.0%
+  ok   full moon at the 2026-3-3 eclipse: 100.0%
+  ok   full moon at the 2026-8-28 eclipse: 100.0%
+3. the day on the world
+  ok   the world carries day, geo, setDay
+  ok   boots on the FIXED default (2026-06-21 18:00Z), never the wall clock: 2026-06-21 10:00:00 AKDT
+  ok   local time with the US daylight rule: 2026-06-21 10:00:00 AKDT
+  ok   moving date, hour, humidity, turbidity, ozone, cloud leaves atmos THE SAME OBJECT
+  ok   and its numbers bit-identical
+  ok   December is standard time: 2026-12-20 16:00:00 AKST
+  ok   an AIR field rebuilds the air (oatC 20)
+  ok   setWeather(null) restores ISA
+  ok   and the exact zero wind
+  ok   the day holds no air fields afterwards
+  ok   cloud base = 125 m per degree of spread (20/12 -> 1000 m): 1000
+  ok   saturated air: dewpoint = temperature, base on the ground
+  ok   Magnus round-trips rh <-> dewpoint
+  ok   visibility falls with turbidity and humidity: 60 > 10 > 4.3 km
+  ok   the burn is exactly zero until the LAGGED sun clears 5 deg, and the density is finite all day
+  ok   a midsummer day both holds the fog (before dawn) and takes it all (by afternoon)
+  ok   through the morning the layer only ever thins
+  ok   an overcast holds the fog in: 2.18e-3 against 0.00e+0 in the clear
+  ok   the polar day: a finite density with no sunrise to divide by (rho0 8.56e-5, burn 0.96, lagged sun 24.2 deg)
+  ok   the polar night: a finite density with no sunrise to divide by (rho0 2.18e-3, burn 0.00, lagged sun -22.7 deg)
+  ok   no wind declared: the layer is the humidity law exactly (mistCalm 1, 2.178e-3 /m)
+  ok   under 3 kt: untouched
+  ok   the wind thins it and takes it all by 10 kt (calm 1.00 > 0.94 > 0.61 > 0.20 > 0.00; a 35 kt gale: none)
+  ok   the same wind in kt, in m/s and as a legacy base vector is the same calm
+  ok   a front's wind counts (windK 2.20: calm 0.94 -> 0.08)
+  ok   the law is still ONE line in 07_day.js, and the calm is a factor on it
+  ok   makeDay(spec).spec() round-trips
+  ok   and derives the same sun and clock
+  ok   advance() never bumps the version
+  ok   3600 frames at 60x = one hour exactly: 3600.000000
+  ok   the date rolls at midnight: 2026-09-14 16:01:40 AKDT
+  ok   rate 0 is frozen
+  ok   localHours sets the local clock: 2026-09-15 12:00:00 AKDT
+4. the frame
+  ok   analytic world, noon: the sun is SOUTH (+z) and high: 0.000,0.852,0.524
+  ok   the rig azimuth (0 = +z) reads 0 at noon: 0.000
+  ok   six hours before noon the sun is EAST (+x): 0.917,0.327,-0.228
+  ok   unit vector
+  ok   island grid azimuth at noon = 180 - convergence: 160.680 vs 160.68 (|d| 0.000 deg, tol 0.01)
+  ok   island noon: the sun stands 19.32 deg east of +z in grid terms: 0.173,0.852,0.494
+  ok   and the rig azimuth reads +convergence: 19.320 vs 19.32 (|d| 0.000 deg, tol 0.01)
+  ok   the twilight ladder climbs and falls once on Jun 21 at 55 N (day civil nautical)
+  ok   a December night is night
+  ok   utcFor(8 deg, descending) finds the golden hour: 22:37
+5. the sources
+  ok   06_solar.js has no Date, no THREE, no DOM
+  ok   07_day.js has no Date, no THREE, no DOM
+four sites to the minute; the day boots 2026-06-21 10:00:00 AKDT, sun 45.8 deg at 118.3
+GATE DAY: PASS
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 1165 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== CARDNAME ===
+GATE CARDNAME - the import’s slot name, sandbox and career
+  ok     the card door’s career tag is the career’s own ( @(main|dev|c[0-9a-z]{1,16})$ vs 74_career.js  @(main|dev|c[0-9a-z]{1,16})$)
+  ok     THE SANDBOX, a name already saved: imported as "Cub (2)" then "(3)", the banner says so, Save writes the new slot, the old keeps its bytes
+  ok     THE SANDBOX, "@main / @dev / @c<id>" names: the tag goes, Save never writes a career’s slot
+  ok     A CAREER: a file named like its story airframe ("Rufus") or its copy ("Cub @main") is saved as a NEW airframe (a purchase), the owned one keeps its bytes
+  ok     names are bounded: control characters gone, 60 characters at most, an empty name is "Imported plane", the count goes on past (2)
+  selftest the door without the card contract: red (ok) - e.g. same name: Save wrote over the player’s "Cub"; same name: the stand’s slot is "Cub", not "Cub (2)"; same name: "Cub (2)" was not written
+GATE CARDNAME: PASS
+=== DERELICT ===
+DERELICT: stage 0 lod 0 121092 tris 13 draws | lod 1 12804 / 9 | lod 2 3648 / 5 | stage 1 126564 / 16 | stage 2 103592 / 15
+DERELICT: sheets 1068/1682 (bent 61, hung 10), panes 1527 (milky 159, shards 1010), weeds 411, puddles 392 m2, truss stamped on 4 frames
+DERELICT: 116/116 checks
+GATE DERELICT: PASS
+
+──────── summary ────────
+HYPOT     PASS     1.0 s
+DAY       PASS     2.2 s
+FMIST     PASS     4.4 s
+ANIMALS   PASS     3.0 s
+CARDNAME  PASS     1.7 s
+DERELICT  PASS     7.1 s
+total             19.4 s
+wall              13.2 s  (jobs 2)
+
+BATTERY: PASS
+exit 0
