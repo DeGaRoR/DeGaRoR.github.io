@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 20:11Z
+# WORKER-2 status, 2026-12-27 20:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,7 +10,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
-- **perf-lightkey-2**, started 20:11Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1209,6 +1208,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 19:52 w15to-2 A3b pushed: ONEWAYLAND, RADIALDIV, APSMOOTH, DESTTO (3), ROUTE (3) PASS; TAILWHEEL FAIL (1), MISSIONFEAS FAIL (2). Pass 4 (traces A4, B1) STARTED
 - 19:54 DONE w15to-2 (3128a9778): mostly red. SLOPETO FAIL (6)+(7) and its selftest FAIL; W15PRESET FAIL (1) and its selftest exit 1; ALTIPORT FAIL (2)x2, UNIFY FAIL on 1 shard, LINEUP FAIL (1), TAILWHEEL FAIL (1), MISSIONFEAS FAIL (2); the rest PASS. Both traces are byte-identical: rejected takeoff at t 5 s (37 m left). Queue EMPTY; held jobs dropped
 - 20:11 NEW perf-lightkey-2 (A0 REDS for Perf Lead, for the 28 Dec release by 08:00): e1bb51bd0 (parent d33acdc92). COMMITHYGIENE before the build; then IMPHOLD, PROGRAMS, LIGHTKEY; imphold_full.log; any FAIL rerun alone on master. STARTED 20:11
+- 20:12 DONE perf-lightkey-2 (69c26ac01): COMMITHYGIENE, IMPHOLD, PROGRAMS, LIGHTKEY all PASS on e1bb51bd0, so no master rerun. imphold_full.log is all ok; its row 9 checks are all labelled '9' (no 9f or 9g). Queue EMPTY
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1217,6 +1217,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| perf-lightkey-2 | 20:12 | end | DONE perf-lightkey-2: GATE COMMITHYGIENE: PASS GATE IMPHOLD: PASS GATE LIGHTKEY: PASS GATE PROGRAMS: PASS; -- JOB perf-lightkey-2 (A0 REDS for Perf Lead): claude/perf-lightkey-2 at e1bb51bd0b56762702736644a17808616db62968 (parent of its 5 commits d33acdc92add8539aa7f694afcf668b2d31b4bf0); a fresh detached worktree, HEAD checked, COMMITHYGIENE BEFORE the build, built (never committed); -- WORKER-2: all four gates PASS on the tip (COMMITHYGIENE before the build; IMPHOLD, PROGRAMS, LIGHTKEY), so no master rerun. imphold_full.log: 22 lines, all ok; this IMPHOLD prints row 9's checks as nine '9' ro |
 | flytank-v4 | 15:12 | end | DONE flytank-v4: GATE FLYTANK: PASS; -- JOB flytank-v4 (A0 REDS): Brutus-4 v4 (claude/ci-input-brutus4-4), build, then FLYTANK alone (--jobs=1); -- ref 1f54c4e357063b27a04859c06bb21b45ba1330f2 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed; HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 (checked = 1f54c4e357063b27a04859c06bb21b45ba1330f2); GATE FLYTANK: PASS; -- WORKER-2: end 2026-12-27T15:12:21Z; OOM kills: 0 |
 | addrgates-2 | 15:01 | end | DONE addrgates-2: GATE UPDATE: PASS GATE PLANETHUMB: PASS GATE MEDIA: FAIL GATE CANDIDATES: PASS GATE CANDIDATES: PASS GATE MEDIA: FAIL; -- JOB addrgates-2 (A0 REDS): b4c/addrgates-2.txt from claude/reds-full-jobs d9f2580d7, its lines after the checkout and HEAD check, in order; -- ref 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed; HEAD 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 (checked = 988c9efe433b3b28270beef4fb4ff7c5bffbfca6); index.html:1; dev.html:1; GATE UPDATE: PASS; GATE PLANETHUMB:  |
 | planes-dc3wheel-1 | 14:48 | end | DONE planes-dc3wheel-1 (all steps; step 2 skipped as allowed). WORKER-2's reading:; - dc3r --quick: OLD (clamp 0.25) height 5.48283, V75 min/typ/mtow 316.163/315/311, Vmax 351.635/351/348, L/D 14.55; NEW (v4) height 5.40006, V75 312.881/312/308, Vmax 348.088/347/345, L/D 14.33 (the numbers REALBAND read moved on v3). Empty 7889 -> 7898 kg; TO(grass) mtow 344 -> 365 m.; - step 4 flagged none: the load door's spec.gear.twR is read BEFORE 60_gen_spec.js's clamp (dc3r 0.385, Twin Otter v2 0.41 on both trees). Extension: step 5 on every plane whose twR is above the old 0.25 cap: Cessna STOL (list:1 |
