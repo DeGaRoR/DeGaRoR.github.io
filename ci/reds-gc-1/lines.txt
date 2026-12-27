@@ -12,3 +12,5 @@ LINE 6/28 start 04:37:14: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 6 exit 0 | memory kills 0 | GATE lines: 14
 LINE 7/28 start 04:37:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
 LINE 7 exit 0 | memory kills 0 | GATE lines: 1
+LINE 8/28 start 04:45:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
+LINE 8 exit 1 | memory kills 0 | GATE lines: 7
