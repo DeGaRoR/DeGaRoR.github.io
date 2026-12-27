@@ -1,0 +1,221 @@
+[run_gates] 0/6 jobs done · running DMGHULL 30 s
+[run_gates] 0/6 jobs done · running DMGHULL 60 s
+[run_gates] 0/6 jobs done · running DMGHULL 90 s
+[run_gates] 0/6 jobs done · running DMGHULL 120 s
+[run_gates] 0/6 jobs done · running DMGHULL 150 s
+[run_gates] 0/6 jobs done · running DMGHULL 180 s
+[run_gates] 0/6 jobs done · running DMGHULL 210 s
+[run_gates] 0/6 jobs done · running DMGHULL 240 s
+[run_gates] 0/6 jobs done · running DMGHULL 270 s
+[run_gates] 0/6 jobs done · running DMGHULL 300 s
+[run_gates] 0/6 jobs done · running DMGHULL 330 s
+[run_gates] 0/6 jobs done · running DMGHULL 360 s
+[run_gates] 1/6 jobs done · running BENCHTORN 15 s, COOKRETRY 15 s
+[run_gates] 1/6 jobs done · running BENCHTORN 45 s, COOKRETRY 45 s
+[run_gates] 1/6 jobs done · running BENCHTORN 75 s, COOKRETRY 75 s
+[run_gates] 1/6 jobs done · running BENCHTORN 105 s, COOKRETRY 105 s
+[run_gates] 1/6 jobs done · running BENCHTORN 135 s, COOKRETRY 135 s
+[run_gates] 1/6 jobs done · running BENCHTORN 165 s, COOKRETRY 165 s
+[run_gates] 1/6 jobs done · running BENCHTORN 195 s, COOKRETRY 195 s
+[run_gates] 1/6 jobs done · running BENCHTORN 225 s, COOKRETRY 225 s
+[run_gates] 1/6 jobs done · running BENCHTORN 255 s, COOKRETRY 255 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== INTROSCENE ===
+GATE INTROSCENE: PASS
+=== PHONELAND ===
+PASS the installed app asks for landscape (manifest orientation "landscape")
+PASS the phone held in portrait: the hint is on screen ("↻ Turn your phone sideways: Wingsmith is made for landscape")
+PASS the hint lets every tap through (pointer-events none) but its own x (auto, 32 px)
+PASS the phone turned to landscape: the hint goes
+PASS turned back to portrait: the hint comes back
+PASS its x hides it and keeps it away for the session
+PASS after the x, a turn back to portrait does not bring it back
+PASS a later page of the same session keeps it away
+PASS the phone already in landscape: no hint
+PASS the desktop profile: no hint, no lock, no listener
+PASS ?phland=0: none of it (the old phone page)
+PASS a tap in a plain browser tab never locks (no fullscreen asked for)
+PASS installed (standalone): the first tap locks landscape (ok)
+PASS once locked, later taps do not lock again
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+=== DMGHULL ===
+LAW (the rigid bench: each build's own float at the hump and on the step of its calm take-off)
+   twin on floats hump: V 7.0 m/s, step keel 0.244 m deep, trim 6.4 deg; at 3 deg of slip the side force 241.6 N (the base's panels 115.6 N), centre -0.692 m from the step; slender body on the step keel 243.0 N
+   twin on floats step: V 12.0 m/s, step keel 0.127 m deep, trim 2.4 deg; at 3 deg of slip the side force 190.8 N (the base's panels 166.1 N), centre -0.852 m from the step; slender body on the step keel 191.0 N
+PASS twin on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats hump: F(2U) / 2F(U) = 0.9992 at the same slip velocity (1 +- 1 %)
+PASS twin on floats hump: the side term is U w x 92.8 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.63 % over 17 slip angles; by count of wet stations 9 group(s) [10 stations: 2 (5-10 deg, x92.8); 11 stations: 2 (15-20 deg, x93.0); 12 stations: 2 (25-30 deg, x93.4); 13 stations: 1 (35-35 deg, x94.8); 14 stations: 1 (40-40 deg, x96.0); 15 stations: 1 (45-45 deg, x98.0); 16 stations: 1 (50-50 deg, x101.1); 17 stations: 1 (55-55 deg, x105.9); 20 stations: 6 (60-85 deg, x92.7)], m(TE) moving 0.55 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats hump: the side term peaks at 50 deg of slip - the afterbody re-wets from 15 deg (10 -> 11 keel stations wet as U falls to 6.8 m/s), m(TE) up to x1.141; no departure from U w without it
+PASS twin on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 14785.73 N
+PASS twin on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS twin on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS twin on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS twin on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS twin on floats step: 190.8 N against the slender body's (pi/2) rho T^2 U v = 191.0 N on T = 0.127 m (2 %)
+PASS twin on floats step: the side term is U w x 25.5 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.09 % over 17 slip angles; by count of wet stations 3 group(s) [7 stations: 15 (5-75 deg, x25.5); 10 stations: 1 (80-80 deg, x25.5); 12 stations: 1 (85-85 deg, x25.5)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS twin on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS twin on floats step: at 90 deg the side term is 0 N and the cross-flow carries 4468.68 N
+PASS twin on floats step: the side force's centre -0.852 m from the step (ahead of it, on the forebody: -2.55..0)
+   Cessna on floats hump: V 10.7 m/s, step keel 0.333 m deep, trim 4.6 deg; at 3 deg of slip the side force 1037.0 N (the base's panels 508.1 N), centre -1.324 m from the step; slender body on the step keel 1040.3 N
+   Cessna on floats step: V 18.1 m/s, step keel 0.202 m deep, trim 5.4 deg; at 3 deg of slip the side force 1099.3 N (the base's panels 618.8 N), centre -0.727 m from the step; slender body on the step keel 1104.2 N
+PASS Cessna on floats hump: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats hump: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats hump: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats hump: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats hump: the side term is U w x 173.5 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.32 % over 17 slip angles; by count of wet stations 5 group(s) [9 stations: 10 (5-50 deg, x173.5); 10 stations: 1 (55-55 deg, x173.5); 15 stations: 1 (60-60 deg, x173.8); 17 stations: 1 (65-65 deg, x177.4); 22 stations: 4 (70-85 deg, x173.5)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats hump: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats hump: at 90 deg the side term is 0 N and the cross-flow carries 60968.68 N
+PASS Cessna on floats step: at rest (U 0, slip 0.5 m/s) the side force is 0 N (0)
+PASS Cessna on floats step: a metre over the water the side force is 0 N, the hull's 0 N (0, 0)
+PASS Cessna on floats step: F(2v) / 2F(v) = 1.0000 at 3 -> 6 deg of slip (1 +- 1 %)
+PASS Cessna on floats step: F(2U) / 2F(U) = 1.0000 at the same slip velocity (1 +- 1 %)
+PASS Cessna on floats step: 1099.3 N against the slender body's (pi/2) rho T^2 U v = 1104.2 N on T = 0.202 m (2 %)
+PASS Cessna on floats step: the side term is U w x 63.9 kg/m (the small-slip keel's m(TE)), each angle's own wetted keel's m(TE) (the closed form on its drafts) to 0.44 % over 17 slip angles; by count of wet stations 3 group(s) [6 stations: 15 (5-75 deg, x63.9); 12 stations: 1 (80-80 deg, x65.2); 19 stations: 1 (85-85 deg, x63.9)], m(TE) moving 0.00 % inside them as the wake follows U (Jones' U w = V^2 sin b cos b at a fixed wetted keel, 1 %)
+PASS Cessna on floats step: the side term peaks at 45 deg of slip (45: Jones' U w = V^2 sin b cos b, the wetted keel the same through 40-50 deg)
+PASS Cessna on floats step: at 90 deg the side term is 0 N and the cross-flow carries 32020.49 N
+PASS Cessna on floats step: the side force's centre -0.727 m from the step (ahead of it, on the forebody: -3.68..0)
+
+SWEEP (GATE SEAPLANE's crosswind take-off, THE PILOT, the SEA lane; swing from the roll's own heading)
+   twin on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |    8.9 |    0.9 |    0.5 |    0.0 | 0 | ok
+      0.5 |   10.0 |    1.4 |    0.6 |    0.0 | 1 | ok
+      1.0 |    9.2 |    2.7 |    0.9 |    0.0 | 0 | ok
+      1.5 |    9.1 |    5.6 |    1.5 |   -3.7 | 1 | ok
+      2.0 |    9.0 |    5.0 |    2.1 |   -2.5 | 0 | ok
+      2.5 |    9.9 |    5.6 |    2.9 |   -1.8 | 1 | ok
+      3.0 |   10.2 |    8.0 |    0.4 |   -0.6 | 1 | ok
+      3.5 |    9.8 |    2.7 |    0.4 |   -0.2 | 0 | ok
+      4.0 |   10.0 |    9.8 |    0.7 |   -1.2 | 1 | ok
+      4.5 |    9.5 |    8.9 |    0.6 |   -0.8 | 1 | ok
+      5.0 |   10.0 |   13.7 |    0.7 |   -3.1 | 1 | ok
+PASS twin on floats: 0-1.5 m/s across clean (the base's clean band)
+   Cessna on floats:  wind | lift-off s | swing deg | |x| m | lowest pitch deg | skips | class
+      0.0 |   23.4 |    4.3 |    1.2 |   -0.3 | 0 | ok
+      0.5 |   23.3 |    3.9 |    1.1 |   -0.3 | 0 | ok
+      1.0 |   23.2 |    3.5 |    1.1 |   -0.3 | 0 | ok
+      1.5 |   23.1 |    2.8 |    1.1 |   -0.3 | 0 | ok
+      2.0 |   23.1 |    2.4 |    1.0 |   -0.3 | 0 | ok
+      2.5 |   21.5 |    2.1 |    1.0 |   -0.3 | 3 | ok
+      3.0 |   21.2 |    2.6 |    1.7 |   -2.2 | 4 | ok
+      3.5 |   21.7 |    2.4 |    0.9 |   -0.3 | 1 | ok
+      4.0 |   22.1 |    1.9 |    1.0 |   -0.3 | 0 | ok
+      4.5 |   22.0 |    1.8 |    1.0 |   -0.3 | 0 | ok
+      5.0 |   22.4 |    1.2 |    0.7 |   -0.3 | 0 | ok
+PASS Cessna on floats: no yaw water loop at any crosswind 0-5 m/s
+PASS Cessna on floats: every take-off off the water, swing and lane under 30 (worst 4.3 deg, 1.7 m)
+
+KICK (0.3 rad/s of yaw rate on the water, kicked minus unkicked, controls frozen, rudder neutral)
+   twin on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.141 / 0.076 / 0.009 rad/s (t1/2 0.92 s); after 0.232 / 0.193 / 0.117 rad/s (t1/2 3.77 s); now 0.221 / 0.178 / 0.102 rad/s (t1/2 2.98 s)
+PASS twin on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.1017 against 0.1171 rad/s at 6 s
+   twin on floats hump (V 7.0 m/s): after 1 / 2 s - before 0.174 / 0.182 rad/s (t1/2 >2 s); after 0.237 / 0.289 rad/s (t1/2 >2 s); now 0.271 / 0.408 rad/s (t1/2 >2 s)
+OWED twin on floats hump: 0.271 rad/s left after 1 s against 0.237 without the side force (LESS stable: the centre ahead of the CG)
+   twin on floats step (V 12.0 m/s): after 1 / 2 s - before 0.255 / 0.231 rad/s (t1/2 >2 s); after 0.288 / 0.226 rad/s (t1/2 >2 s); now 0.374 / 0.434 rad/s (t1/2 >2 s)
+OWED twin on floats step: 0.374 rad/s left after 1 s against 0.288 without the side force (LESS stable: the centre ahead of the CG)
+   Cessna on floats rest (V 0.0 m/s): after 1 / 2 / 6 s - before 0.084 / 0.039 / 0.003 rad/s (t1/2 0.43 s); after 0.127 / 0.084 / 0.036 rad/s (t1/2 0.72 s); now 0.120 / 0.079 / 0.033 rad/s (t1/2 0.65 s)
+PASS Cessna on floats at rest: the kick decays no slower than DMG-DAMP's after: 0.0332 against 0.0364 rad/s at 6 s
+   Cessna on floats hump (V 10.7 m/s): after 1 / 2 s - before 0.025 / -0.117 rad/s (t1/2 0.30 s); after 0.063 / -0.161 rad/s (t1/2 0.50 s); now 0.024 / -0.169 rad/s (t1/2 0.37 s)
+NOTE Cessna on floats hump: 0.024 rad/s left after 1 s against 0.063 without the side force (damped)
+   Cessna on floats step (V 18.1 m/s): after 1 / 2 s - before 0.046 / -0.133 rad/s (t1/2 0.47 s); after 0.010 / -0.047 rad/s (t1/2 0.63 s); now 0.055 / -0.072 rad/s (t1/2 0.88 s)
+OWED Cessna on floats step: 0.055 rad/s left after 1 s against 0.010 without the side force (LESS stable: the centre ahead of the CG)
+
+(42 runs in 375 s on 4 processes)
+GATE DMGHULL: PASS
+[run_gates] 5/6 jobs done · running BENCHTORN 285 s
+[run_gates] 5/6 jobs done · running BENCHTORN 315 s
+[run_gates] 5/6 jobs done · running BENCHTORN 345 s
+[run_gates] 5/6 jobs done · running BENCHTORN 375 s
+[run_gates] 5/6 jobs done · running BENCHTORN 405 s
+[run_gates] 5/6 jobs done · running BENCHTORN 435 s
+[run_gates] 5/6 jobs done · running BENCHTORN 465 s
+[run_gates] 5/6 jobs done · running BENCHTORN 495 s
+=== BENCHTORN ===
+builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/build_v7_ultralight_2026-09-05.json   HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/superpetrel_V4_1.json     BROKE UP at 5.5 g, #280 wing compression; at 5.7 g 1 members past their limits (elastic)
+  builds/candidates/electric_trainer.json              BROKE UP at 4.5 g, #319 wing tension; at 5.7 g 5 members past their limits (elastic)
+  builds/candidates/pc6_drafting_2026-11-11.json       HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pc6_floats_2026-11-13.json         HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/cub_chord160.json                  HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/jodel_geo.json                     HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pa18_floats_chord160.json          HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/pa18_floats_2026-10-23.json                   HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/chinook_2026-09-21_corrected.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_std_2026-11-09.json         HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_2026-11-09.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/dc3_2026-10.json                   HELD — over yield; at 5.7 g 4 members past their limits (elastic)
+  builds/candidates/tigermoth_2026-10.json             BROKE UP at 5.5 g, #475 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/camel_2026-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stearman_2026-10.json              BROKE UP at 4.1 g, #477 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/ls4_2026-11.json: no static answer (the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)), not judged
+  tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/archaeopteryx_2026-11-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/superpetrel_V4_2.json              BROKE UP at 5.7 g, #348 wing bond compression; at 5.7 g 1 members past their limits (elastic)
+  tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/carbon_cub_ss.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g, #0 planted fitting tension; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g; at 5.7 g 0 members past their limits (elastic)
+  selftest: the planted tear and collapse at 1 g caught
+  THREAD builds/cub_2026-09-20_corrected.json             HELD
+  THREAD builds/jodel_2026-09-20_corrected.json           HELD
+  THREAD builds/cessna172r_2026-11-08.json                HELD — over yield
+  THREAD bugReports/cessnaFloatsWOrks.json                HELD
+  THREAD tools/fixtures/build_v7_ultralight_2026-09-05.json HELD
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  40 checks, 28 cards, 511 s
+GATE BENCHTORN: PASS
+=== COOKRETRY ===
+GATE COOKRETRY
+1. the readers, 800 cells of the variant town
+  ok   the island loader is in index.html
+  ok   the page, nothing refused: every cell, no file asked again (asked 820, refused 0, again 0, never came 0, cells left out 0)
+  ok   the page, one cell refused once (503): every cell there (asked 820, refused 1, again 1, never came 0, cells left out 0)
+  ok   the page, one cell cut half way, then no answer: there on the third ask (asked 820, refused 1, again 2, never came 0, cells left out 0)
+  ok   the page, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 820, refused 1, again 2, never came 1, cells left out 1)
+  ok   the page, one cell not there (404): asked once, left out (asked 820, refused 0, again 0, never came 0, cells left out 1)
+  ok   the page, an island file and both manifests refused once: the island and every cell there (asked 820, refused 3, again 3, never came 0, cells left out 0)
+  ok   the page, every cell refused: no cook, the island and the houses' tallies still there (asked 820, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the flight worker, nothing refused: every cell, no file asked again (asked 811, refused 0, again 0, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused once (503): every cell there (asked 811, refused 1, again 1, never came 0, cells left out 0)
+  ok   the flight worker, one cell cut half way, then no answer: there on the third ask (asked 811, refused 1, again 2, never came 0, cells left out 0)
+  ok   the flight worker, one cell refused for good: that one left out after 3 asks, the other 799 there (asked 811, refused 1, again 2, never came 1, cells left out 1)
+  ok   the flight worker, one cell not there (404): asked once, left out (asked 811, refused 0, again 0, never came 0, cells left out 1)
+  ok   the flight worker, an island file and both manifests refused once: the island and every cell there (asked 811, refused 3, again 3, never came 0, cells left out 0)
+  ok   the flight worker, every cell refused: no cook, the island still there (asked 811, refused 800, again 1600, never came 800, cells left out 800)
+  ok   the house worker, nothing refused: every cell
+  ok   the house worker, one cell refused: the other 799 there
+  ok   the house worker, every cell refused: no cook
+  ok   a refused file waits before it is asked again (1431 ms on average, 3216 waits)
+  ok   the flight log's header carries the counts (worldFetch)
+2. the ground
+  ok   the full cook: 800 cells taken of 800
+  ok   a cell under the middle of a strip (w2 at 2,-1) and one at the patch's edge (-16,-93, 215 tiles, two sides open)
+  ok   the middle of the strip w2 missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0152 mm, step at the border 0.0150 mm, 0 surfaces, 0 holes
+  ok   the patch's edge missing: 24000 points: 0 inside differ from the ground without a cook, 0 outside from the full cook, worst 0.0147 mm, step at the border 0.0156 mm, 0 surfaces, 0 holes
+  ok   every cell missing: the ground without a cook, bit for bit (24000 points, 0 differ)
+3. the controls
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.1 s
+INTROSCENE PASS     0.1 s
+PHONELAND PASS     0.1 s
+DMGHULL   PASS   375.4 s
+BENCHTORN PASS   511.8 s
+COOKRETRY PASS   283.7 s
+total           1171.2 s
+wall             887.2 s  (jobs 2)
+
+BATTERY: PASS
