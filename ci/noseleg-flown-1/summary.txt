@@ -1,1 +1,2 @@
-RUNNING noseleg-flown-1 (* Planes · fleet fixes, Brutus-4) on WORKER-4 since 01:21Z; partials every 10 min
+NO VERDICT noseleg-flown-1: job.sh exit 127 wrote no summary (see job_stdout.txt, steps.txt)
+DONE-SUM
