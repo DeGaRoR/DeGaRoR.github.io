@@ -1,1 +1,1 @@
-REPLACED 19:49Z by t28-trial-5 (* A0 REDS), NEVER STARTED on WORKER-4; see claude/ci-results-t28-trial-5.
+DROPPED (moved to W5 as t28-trial-6)
