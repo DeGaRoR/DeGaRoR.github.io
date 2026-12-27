@@ -1,4 +1,4 @@
-reds-gcc-1: line 4/7 done 08:49:06
+STOPPED (A0 REDS: the Brutus-4 merged count reds-b4c-2 replaces it): lines 1-4 done here
 so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 7; not run yet: TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL, DMGOCCUPANT
 
 job: reds-gcc-1 (* A0 REDS, A0's assignment)
@@ -7,6 +7,7 @@ git rev-parse HEAD: 7867fcfd3bd1e019c5560d451d51222202397845
 list: gcc/reds-gcc-1.txt from claude/reds-full-jobs 665baf74c (7 lines); README.txt (gcc/ has none) beside it
 start: 2026-12-27T07:39:07Z
 each line run with bash from /workspace/wtgcc/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+STOPPED (A0 REDS: the Brutus-4 merged count reds-b4c-2 holds GROUND-CEIL and reads these gates) after line 4 (2026-12-27T08:49:17Z); lines 5-7 not run
 
 -- one row per gate (its own GATE line; a rerun alone after)
 COMMITHYGIENE    PASS       (line 1) GATE COMMITHYGIENE: PASS
