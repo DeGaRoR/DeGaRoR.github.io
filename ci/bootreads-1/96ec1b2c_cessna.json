@@ -1,0 +1,11 @@
+{
+ "which": "cessna",
+ "totals": {
+  "terrainH": 129
+ },
+ "counts": {
+  "terrainH <- clr:30048": 125,
+  "terrainH <- gap:30103": 4
+ },
+ "overlay": 2689
+}

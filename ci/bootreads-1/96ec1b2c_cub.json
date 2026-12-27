@@ -1,0 +1,11 @@
+{
+ "which": "cub",
+ "totals": {
+  "terrainH": 109
+ },
+ "counts": {
+  "terrainH <- clr:30048": 105,
+  "terrainH <- gap:30103": 4
+ },
+ "overlay": 2689
+}

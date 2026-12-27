@@ -1,1 +1,4 @@
-RUNNING bootreads-1 (WORKER-6) since 2026-12-27T14:15:45Z
+RUNNING bootreads-1 (WORKER-6): P8 done 2026-12-27T14:16:28Z
+P8 96ec1b2c build rc 0
+P8 96ec1b2c cub rc 0: {"terrainH":109}
+P8 96ec1b2c cessna rc 0: {"terrainH":129}
