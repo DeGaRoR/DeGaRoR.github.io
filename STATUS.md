@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T00:36:27Z (UTC)
+- updated: 2026-12-27T02:22:32Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rrf-6 HERE
-- last progress: 00:36Z reds-tw-2 queued after pd-1
-- queue: reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): RUNNING HERE since 22:08Z; GARAGETAPS = SKIPPED-BROWSER
-reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
+- running job: reds-plk-6 HERE
+- last progress: 02:22Z REDS RRF 6 DONE 44/1/0/1skip; plk-6 running
+- queue: reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): RUNNING HERE since 02:22Z; IMPSHARE = SKIPPED-BROWSER
 reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on a5cafac844 (moved from c0b8791023; lists 1c743c701f), 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
@@ -156,6 +155,7 @@ engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the 
 - ws546w-1 (* World · airfields; 6e8065ce5): PAUSED 22:07Z for reds-rrf-6 (REDS "at once") with 5 of 17 done: EDITFAST PASS, UILAYER PASS, ALTIPORT FAIL (6), ROUTE FAIL, RWYKIT FAIL (2 of 53); pushed; the other 12 + base reruns after reds-pd-1
 - propdisc-1 (* Game / A0 via REDS; card c0b8791023; 22:07Z-22:08Z): DONE 5 PASS (CRASHCAM, FADES, PLANEFICHE, EXPERIENCE, COMMITHYGIENE); CRASHCAM selftest "every rule discriminates"; the two-side battery CANCELLED by REDS (the wider card list = reds-pd-1); out claude/ci-results-propdisc-1
 - reds-rr-6: DROPPED 21:24Z (release frozen), L01-L05 pushed; livery-ws615-5 DROPPED by * Livery before start; reds-c2-1 PARKED by A0 (not started, no branch)
+- reds-rrf-6 (* A0 REDS; the FROZEN reds release 3774b173df; 22:08Z-02:21Z): REDS RRF 6 DONE 44 PASS / 1 FAIL (TERRAINMATCH: gamer w16 strip p95 6.3 mm > 5) / 0 NO VERDICT / 1 SKIPPED-BROWSER (GARAGETAPS); DERIVED 4 PASS / 1 FAIL (list:27 exit 1); 0 OOM; out claude/ci-results-reds-rrf-6 413b7d496
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
