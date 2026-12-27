@@ -1,3 +1,1 @@
 shard 7/36: 3 of 105 cards
-builds/boatlab/rodBoat.json | fus STABLE (0/-) | cowl - | 785 s
-builds/player/blue_plane_2026-12-20.json | fus STABLE (0/-) | cowl - | 536 s
