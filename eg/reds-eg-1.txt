@@ -1,0 +1,18 @@
+# JOB reds-eg-1: ref=a72e28e79952366a7367d66624ad63c8dbf42fe4 cmd= (garage-eyeguard-1 BRANCH side only vs the Brutus-3 count: EYEGUARD + every gate that reads app.js + crew/cockpit/camera rows + DERIVED; BUILD first)
+node tools/build.js   # testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 1 12 50 17 56 104 113 129 10 54 6 23 97 109 126 8 41 7 21 57 106 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,CABINFAR,CARDDRAG,CARDESC,CERTGATES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COCKPITCTL,CONTACT,CONTRACTS,CREWSEATS,CREWSYM
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGOCCUPANT,DMGPOD,DMGSCUFF,DMGSKIN,DMGWRECK
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRIVE-TRIP,DRIVETRAFFIC,DRYHULL,ECON,EDITFAST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EVENWAIT,EXPERIENCE,EYEGUARD,FADES,FLEET
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEBUGS,GARAGEFIRST,GARAGEVIEW,GAUGECULL,GFX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE,GLLOSS,GPSFACE,HANGARVIEW,HEADING
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSTATE,LAWN,LIGHT,LIVERY,LIVERYFRAME
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKING,PARTS,PATCHFAR,PILOTS,PLANEFICHE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PWA,RAIN,REF,ROLLANIM,ROLLSND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENES,SEATS,SHADOWSKY,SIMWORKER-EDGES,SIMWORKER-PAGE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK,STRIPWORKER,TAILWHEEL,TECH,TRAILER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,WEATHER,WEATHERPLAN,WINCH,WINGSMITH

@@ -1,0 +1,21 @@
+# JOB reds-eg-2: ref=a72e28e79952366a7367d66624ad63c8dbf42fe4 cmd= (garage-eyeguard-1 BRANCH side only vs the Brutus-3 count: EYEGUARD + every gate that reads app.js + crew/cockpit/camera rows + DERIVED; BUILD first)
+node tools/build.js   # testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 9 53 26 22 58 107 125 2 25 61 18 85 105 123 131 11 47 13 27 103 111 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,ACCEPT,AIDS,ANIMALS,ASSETBUDGET
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ATMO,BACKGUARD,BENCH,BENCHREPORT,BENCHTORN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CERTPACE,CGBAND,CLIMATE,CLOUD,CLOUDGHOST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,DESTTO,DMGFALL,DMGGLASS,DMGINST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENERGY,ENGHEADS,ENGHEADS-PAGE,ENGINELESS,ENGUNITS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,FLOWNBAKE,FOG,FREIGHT,GAMEPREM
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,HULLWARM,HWCOV,INPUT,INTROSCENE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MIRROWN,MISSIONLIVE,MISSIONS,MUDCOAT,MUDLADDER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAMES,PACE,PACECADENCE,PANEL,PARKED
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLANELISTS,PLANETHUMB,PLAYER,POD,PODEDITOR
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEBACK,POSEHIDDEN,POSTFX,PROGRAMS,PROJECTS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTES,SAVE,SCENERY,SCENERYED,SCENERYLIGHTS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-START,SINKVIS,SKIN,SKINMAT,SKIS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,SNOWMUDFX,SOFTGROUND,SPAWNSEAT,STAGES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTCHOOSER,STEADY20,STORAGE,STOREDRAW,STORY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORLOCK,UILAYER,UPDATE,WATER,WATERDAMP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WINGSTRUCT,WORKSHOP,WS156
