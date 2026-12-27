@@ -5,3 +5,4 @@ STANDYIELD: node tools/_standyield_check.js --shard=$s/4 > sy_$s.txt for s in 0 
 then node tools/run_gates.js --no-build --jobs=2 --verbose --only=DMGMEMBERS,DMGCERT,DMGGEAR,GEARFALL,DMGSETTLE,SETTLE,STAND,DMGINTEGRITY,DMGSCAR,DMGFALL,DMGNOSE,DMGNOSEOVER,TREECRASH,DMGDETERMINISM,DMGTYRE,DMGDAMP,TAILWHEEL,TAKEOFF,DMGPLOUGH,DMGFLOATTO,TOW,WINCH,TRAILER,TOWNKIT,HUB,LINKFLEX,DESIGNCHECK,DMGCLUSTERS,DMGINST,GENPAIRS (> gates.txt); a gate killed or without a GATE line: once more alone --jobs=1 (rerun_<G>.txt, A0 rule 3)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
 OOM kills since start: none
+RESUMED after the reboot: 2026-12-27T04:08:41Z - the 30 gates again from their start

@@ -5,3 +5,4 @@ build rc 0 03:28:47
   STANDYIELD 0/4 rc 0 GATE STANDYIELD: PASS
   STANDYIELD 3/4 rc 0 GATE STANDYIELD: PASS
   STANDYIELD 2/4 rc 0 GATE STANDYIELD: PASS
+  the machine rebooted at ~04:07Z (the session's worker restarted): the gate run was cut at 1/34 jobs (gates_cut_by_reboot_not_a_result.txt); rerun from its start 04:08:41 in the same built worktree (HEAD ff0d48a4b7b96d87221045f2b0414842f68ef183)
