@@ -1,0 +1,3 @@
+===== LINE 7/8 2026-12-27T15:01:43Z: node tools/_plane_thumb_check.js --selftest
+GATE PLANETHUMB selftest: PASS (15 of 15 caught)
+===== EXIT 0 2026-12-27T15:01:43Z
