@@ -299,8 +299,10 @@ PAGE.load = spec => {
 let fcgHist = [];
 // FCG_NEAR: the secant settles a CREEP - the last pair's pending move under a millimetre (the PC-6's first was 0.5 mm); a
 // bigger move (an edit, the load door's CG handshake: it builds again only when the CG moved more than 2 cm) takes the
-// one-step rule, as it always did
-const FCG_G = [-0.2, 0.6], FCG_FLAT = 1e-9, FCG_NEAR = 1e-3;
+// one-step rule, as it always did. FCG_SETTLE (floatcg2-1, 27 Dec: the PC-6's fourth build re-ran the secant on the third's
+// pair and moved 9e-9 m, GATE FLOATCG 'identical from the third build'): a pair whose pending move is under a micron is
+// SETTLED - the station stands where it stood, to the bit; the secant's own rounding is no move
+const FCG_G = [-0.2, 0.6], FCG_FLAT = 1e-9, FCG_NEAR = 1e-3, FCG_SETTLE = 1e-6;
 // zOf: the one-step rule's station of a model-frame CG (the post's own expression); returns the station to stand on
 function floatCgStand(CGM, rows, zOf) {
   const last = fcgHist[fcgHist.length - 1];
@@ -312,7 +314,7 @@ function floatCgStand(CGM, rows, zOf) {
   let z = z1, how = 'one-step';
   if (p && q && Math.abs(q.zB - q.zA) > FCG_NEAR) how = 'one-step (moving ' + (q.zB - q.zA).toExponential(2) + ' m)';
   else if (p && q) {
-    if (Math.abs(q.zB - q.zA) <= FCG_FLAT) { z = q.zA; how = 'settled'; }
+    if (Math.abs(q.zB - q.zA) <= FCG_SETTLE) { z = q.zA; how = 'settled'; }
     else { const da = q.zA - p.zA;
       if (Math.abs(da) <= FCG_FLAT) { z = q.zA; how = 'flat pairs'; }
       else { const g = (q.zB - p.zB) / da;
