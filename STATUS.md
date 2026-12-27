@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-rc-3 (plk-3 paused before its line 4)
-- updated: 2026-12-27T01:15:24Z (UTC)
+- state: busy: reds-rc-3 add (DMGCLUSTERS, STOL)
+- updated: 2026-12-27T02:29:10Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rc-3 (from * A0 REDS; tonight's publish waits on it)
-- last progress: 01:15Z rc-3 line 3; floatcg2-1 moved to 289b2f7e2 (not started)
-- queue: 00. reds-rc-3 (from * A0 REDS, NEXT, before plk-3: the release re-check of claude/a0-reds-1b abd3a0faf after floatcg came out): rc/reds-rc-3.txt @ reds-full-jobs a69080f038, 13 lines (14 DERIVED + 15 gates, none needs a browser; CLOUDSOFT not run: node only) + A0's add-ons at its end, same build: DMGCLUSTERS (the twin's worst cut: 0.927 with floatcg vs 0.913), STOL (twinFloats DIFFERS with floatcg, green on Brutus-3) - RUNNING since 00:30Z
+- running job: reds-rc-3 add: lines 14-15 on the same build of abd3a0faf
+- last progress: 02:29Z container restart ~02:27Z cut rc-3 line 14; re-run from 02:28Z on the same build (tree intact); every runner re-armed; plk-3 resumes at line 4 after floatcg2-1
+- queue: 00. reds-rc-3 (from * A0 REDS, NEXT, before plk-3: the release re-check of claude/a0-reds-1b abd3a0faf after floatcg came out): rc/reds-rc-3.txt @ reds-full-jobs a69080f038, 13 lines (14 DERIVED + 15 gates, none needs a browser; CLOUDSOFT not run: node only) + A0's add-ons at its end, same build: DMGCLUSTERS (the twin's worst cut: 0.927 with floatcg vs 0.913), STOL (twinFloats DIFFERS with floatcg, green on Brutus-3) - its 13 lines DONE 02:25Z (pushed); A0's add-ons DMGCLUSTERS + STOL RUNNING NOW on the same build (line 14 was cut by a container restart ~02:27Z and re-run from 02:28Z)
 0a. floatcg2-1 (from * Planes · fleet fixes, urgent for Brutus-4; replaces skisdiag-1): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-1 289b2f7e2 (moved from de5ed7f9b at REDS' request: + STOL, DMGCLUSTERS) (~1.5-2 h; PARTIAL after the twin floatplane's SKIS bytes); out claude/ci-results-floatcg2-1 - A0's order: right after reds-rc-3, before plk-3 resumes (QUEUED line pushed)
 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; pauses after line 3 for reds-rc-3 and floatcg2-1
 0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
