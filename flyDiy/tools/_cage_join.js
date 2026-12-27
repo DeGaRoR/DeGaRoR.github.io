@@ -2696,7 +2696,8 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     const mount = joinMount();
     if (!mount) return null;
     // R5 (2a): a release's detail layers still waiting for their own tasks are built now - the snapshot is the whole aeroplane
-    try { const U = window.CAGE_UI; if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
+    // (DRAGPAUSE: and a held drag's owed build, a release waiting for its frame - CAGE_UI.settle)
+    try { const U = window.CAGE_UI; if (U && typeof U.settle === 'function') U.settle(); else if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
     // FLY-POSE (23 Dec 2026): the crew in its dressed pose, not the idle clip's moment (_cage_char.js restPose says why).
     // OFF: ?flypose=0 or sessionStorage 'flydiy.flypose' = '0'. GATE FLYPOSE
     try { const C = window.CAGE_CHAR; if (C && typeof C.restPose === 'function' && flyPoseOn()) SNAP_POSE.n = C.restPose(); } catch (e) {}

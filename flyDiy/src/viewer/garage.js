@@ -1363,6 +1363,7 @@ function garageInit(api) {
     } catch (e) { return ''; }
   };
   const loadSlot = n => {
+    try { if (window.CAGE_UI && window.CAGE_UI.settle) window.CAGE_UI.settle(); } catch (e) {}   // DRAGPAUSE: the exact aeroplane first (a drag still held owes its build)
     const txt = lsGet(SLOT + n);
     if (!txt) return void syncRibbon();
     waitOn(n).go(() => {
@@ -1500,6 +1501,7 @@ function garageInit(api) {
   }
   const saveAs = name => {
     if (!name) return;
+    try { if (window.CAGE_UI && window.CAGE_UI.settle) window.CAGE_UI.settle(); } catch (e) {}   // DRAGPAUSE: the exact aeroplane first (a drag still held owes its build)
     // G3612 (A0 for the user 25 Oct: a career's planes are its own individual objects): in a career a NEW name is the
     // career's own slot (api.slotKey: tagged ' @<career id>'), the plaque keeping the name typed
     const typed = name;
