@@ -23,3 +23,4 @@ HEADCHECK git rev-parse HEAD = a5d7d649bee8e0d25db41dbf9ed3c306165183da = the jo
 git rev-parse HEAD = a5d7d649bee8e0d25db41dbf9ed3c306165183da
 resumed 2026-12-27T12:50:40Z (container restart)
 HEADCHECK after the restart: HEAD c7af0b2771f7a3c1cab27a054c19a02cd838fd34 is this job's own result commits on top of the ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (only ci/ differs; the code is exactly the ref)
+end 2026-12-27T13:45:45Z
