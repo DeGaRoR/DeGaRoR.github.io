@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:33:35Z (UTC)
+- updated: 2026-12-27T14:57:57Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ringprobe-1 (alone)
-- last progress: 2026-12-27T14:33:35Z ringprobe-1 starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T14:57:57Z ringprobe-1 ended; standing by
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 14:17Z 27 Dec).
+RUNNING: ringprobe-1 (* A0 REDS: FRAMECOST census + Pilot's read-only ring probe on P8, P9, cub + cessna; node only, ~25 min) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348afb, a node sweep, ~70 min) -> reds-eg-1 (garage-eyeguard-1 a72e28e79) -> reds-na-2 (planes-noseanchor-1 + fix-up 02d9334d9). Older reruns still held: regroup-oo-b's lone reruns; Deform's pair (dsk-b-fix's reruns, A-fix2).
 
 ## Finished jobs
