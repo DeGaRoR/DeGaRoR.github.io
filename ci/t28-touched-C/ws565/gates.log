@@ -397,3 +397,55 @@ GATE STOL: PASS
 [run_gates] 12/33 jobs done · running TAKEOFF 45 s, DMGINST 40 s
 [run_gates] 12/33 jobs done · running TAKEOFF 75 s, DMGINST 70 s
 [run_gates] 12/33 jobs done · running TAKEOFF 105 s, DMGINST 100 s
+[run_gates] 12/33 jobs done · running TAKEOFF 135 s, DMGINST 130 s
+[run_gates] 12/33 jobs done · running TAKEOFF 165 s, DMGINST 160 s
+[run_gates] 12/33 jobs done · running TAKEOFF 195 s, DMGINST 190 s
+[run_gates] 12/33 jobs done · running TAKEOFF 225 s, DMGINST 220 s
+[run_gates] 12/33 jobs done · running TAKEOFF 255 s, DMGINST 250 s
+[run_gates] 12/33 jobs done · running TAKEOFF 285 s, DMGINST 280 s
+[run_gates] 13/33 jobs done · running TAKEOFF 315 s, GLIDE/0 20 s
+[run_gates] 13/33 jobs done · running TAKEOFF 345 s, GLIDE/0 50 s
+[run_gates] 13/33 jobs done · running TAKEOFF 375 s, GLIDE/0 80 s
+[run_gates] 13/33 jobs done · running TAKEOFF 405 s, GLIDE/0 110 s
+[run_gates] 13/33 jobs done · running TAKEOFF 435 s, GLIDE/0 140 s
+[run_gates] 13/33 jobs done · running TAKEOFF 465 s, GLIDE/0 170 s
+[run_gates] 13/33 jobs done · running TAKEOFF 495 s, GLIDE/0 200 s
+[run_gates] 14/33 jobs done · running TAKEOFF 525 s, GLIDE/1 28 s
+[run_gates] 14/33 jobs done · running TAKEOFF 555 s, GLIDE/1 58 s
+[run_gates] 14/33 jobs done · running TAKEOFF 585 s, GLIDE/1 88 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 41.6 s CPU, 40.9 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.1 m, past an end -6.1 m, off the surface 0.0 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+GATE TAKEOFF: PASS
+[run_gates] 15/33 jobs done · running GLIDE/1 118 s, GLIDE/2 3 s
+[run_gates] 15/33 jobs done · running GLIDE/1 148 s, GLIDE/2 33 s
+[run_gates] 15/33 jobs done · running GLIDE/1 178 s, GLIDE/2 63 s
+[run_gates] 15/33 jobs done · running GLIDE/1 208 s, GLIDE/2 93 s
+[run_gates] 15/33 jobs done · running GLIDE/1 238 s, GLIDE/2 124 s
+[run_gates] 15/33 jobs done · running GLIDE/1 268 s, GLIDE/2 154 s
+[run_gates] 15/33 jobs done · running GLIDE/1 298 s, GLIDE/2 184 s
+[run_gates] 15/33 jobs done · running GLIDE/1 328 s, GLIDE/2 214 s
+[run_gates] 15/33 jobs done · running GLIDE/1 358 s, GLIDE/2 244 s
+[run_gates] 17/33 jobs done · running GLIDE/3 23 s, DESIGNSIM 19 s
+[run_gates] 17/33 jobs done · running GLIDE/3 53 s, DESIGNSIM 49 s
+[run_gates] 17/33 jobs done · running GLIDE/3 83 s, DESIGNSIM 79 s
+[run_gates] 17/33 jobs done · running GLIDE/3 113 s, DESIGNSIM 109 s
+[run_gates] 17/33 jobs done · running GLIDE/3 143 s, DESIGNSIM 139 s
+[run_gates] 17/33 jobs done · running GLIDE/3 173 s, DESIGNSIM 169 s
+[run_gates] 18/33 jobs done · running GLIDE/3 203 s, DESIGNCHECK 29 s
+[run_gates] 18/33 jobs done · running GLIDE/3 233 s, DESIGNCHECK 59 s
+[run_gates] 18/33 jobs done · running GLIDE/3 263 s, DESIGNCHECK 89 s
+[run_gates] 18/33 jobs done · running GLIDE/3 293 s, DESIGNCHECK 119 s
+[run_gates] 18/33 jobs done · running GLIDE/3 323 s, DESIGNCHECK 149 s
+[run_gates] 18/33 jobs done · running GLIDE/3 353 s, DESIGNCHECK 179 s
+[run_gates] 18/33 jobs done · running GLIDE/3 383 s, DESIGNCHECK 209 s
+[run_gates] 19/33 jobs done · running DESIGNCHECK 239 s, HULL 16 s

@@ -1,5 +1,5 @@
-RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 8 / FAIL 1 / NO VERDICT 19 / SKIPPED 3 (shards counted one by one)
-PROGRESS 20:56:07Z, ws565: [run_gates] 12/33 jobs done · running TAKEOFF 105 s, DMGINST 100 s (the GATE lines print when its run ends)
+RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 9 / FAIL 1 / NO VERDICT 18 / SKIPPED 3 (shards counted one by one)
+PROGRESS 21:15:32Z, ws565: [run_gates] 19/33 jobs done · running DESIGNCHECK 239 s, HULL 16 s (the GATE lines print when its run ends)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
@@ -24,7 +24,7 @@ ASSETS        GATE ASSETS: FAIL
 CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
 STOL          GATE STOL: PASS
 PILOT         SKIPPED-TIMING (check(... dtq < 40): 'the first ap.stol read' timed by two Date.now() reads, test_pilot.js:697)
-TAKEOFF       NO VERDICT (no section)
+TAKEOFF       GATE TAKEOFF: PASS
 TAXICLEAR     NO VERDICT (no section)
 GLIDE         NO VERDICT (no section)
 PLAN          NO VERDICT (no section)
