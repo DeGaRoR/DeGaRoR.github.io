@@ -10,3 +10,5 @@ line 04 start 09:18:39Z: node tools/run_gates_long.js --no-build --jobs=1 --verb
 line 04 exit 0 09:53:04Z
 line 05 start 09:53:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY,STORESPOT,DMGWIND,COVERGROW,SIMDIVERGE
 line 05 exit 0 10:34:30Z
+line 06 start 10:34:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPCLEAR,PLAN,TANKMOUNT,DMGHEAL,BOATLAB,WILGAGEAR
+line 06 exit 0 10:51:42Z
