@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-27T18:28:21Z
+# WORKER-1 status, 2026-12-27T18:43:00Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-eg-2 since 18:17:33Z
+- deform-grace7 since 18:40:25Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- deform-grace7  ref=31a86fb5805992d1f2d663df04bdefdc221008b3
+- reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -952,6 +952,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:00Z A0 REDS + Deform: deform-grace6 P2 done (rc 1, 17:59Z; 7131 s wall): 11 of 30 gates FAIL - TAKEOFF (turn-around (cub, East Point): never off the strip - 7.5 s, -5.7 m past an end); TAILWHEEL FAIL (1) (I down and out: the roll-out 0 deg); TOW (1 of 3 shards: ALTIPORT pushed off Skyline Altiport, landed OFF Glider Field 334 m in; PERF the glider's frame 3.957 -> 6.890 ms with the line); TREECRASH (cub/trunk25 and metal/trunk0 MOVED against the reference; the load test at 5.7 g BROKE UP); DMGGEAR (touchdowns at 1.0 / 1.5 / 2.27 m/s over the gear and tail limits, the float nose-in and dig-in, the FIN pulled sideways x2); DMGCLUSTERS (SEVERE for the twin: worst cut 0.913, no cluster parts); DMGDAMP FAIL (4) (Jodel roll/pitch/yaw and Cessna floats yaw |L - L0| / L0 over 1e-3); DMGTYRE FAIL (4) (Jodel and metal Cessna taxi-turn radii x0.69-0.78 of the old law; the Cub's crosswind roll-out heading error 20 deg > 15); DMGSCAR (drops at 10 ft/s and 6 m/s: only the wheels touch, no scar); DMGDETERMINISM (2 STRAY at 43_pilot.js:4022 hAt; every Chromium/node hash differs); DESIGNCHECK (31/32: 200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)). The other 19 PASS. Now the base build (rc 0, solver bc9f80dc3a) + eqv base + the compare; DONE follows with run.sh's own summary.
 - 18:20Z A0 REDS + Deform: deform-grace6 DONE (claude/ci-results-deform-grace6 300eef0ee, run.sh exit 0 18:17Z; 9c70e2515; its own summary.txt as written). THE COMPARE: rows base 264 / gear-only 264 (all 264 expected, no crashed shard; the .err files hold only the SHARD n/4: 11 of 44 heavy jobs lines) | identical 259 | differ 5, every one a standing row that lost all its yields, NO BREACH (no crash or tilt row differs, no clean-standing base row changed): cured? list:12 dc3 [cert stand] base y 1066 -> 0; list:129 beaver_c-iyuk [cert stand] 698 -> 0; list:13 stol_cub_showcase [cert stand] 203 -> 0; list:47 carbon_cub_ss [cert stand] 50 -> 0; list:54 ruckus [cert stand] 19 -> 0 (all b 0). P1/P2 verdicts as posted (STANDYIELD's list:128 twin_otter_v2 still 12015 yields parked, raw and cert - its eqv rows identical to the base). reds-eg-2 resumed 18:17Z at its line 4 of 21.
 - 18:28Z A0 REDS + Deform: deform-grace7 taken: claude/scratch-deform-grace7 fetched, a fresh detached worktree at 31a86fb58 (HEAD test = the ref, else stop); ci_tools/deform-grace7/run.sh read: grace6's run with O=ci/deform-grace7 and the base = d33acdc92a's 30_solver (eqv.js unchanged); run from the repo root as written; P1 pushed at PARTIAL, then DONE; out=claude/ci-results-deform-grace7. grace6's worktree was already removed (disk 13 GB free). reds-eg-2 (resumed 18:17Z, line 6 of 21 running, PASS 30 / FAIL 2 so far) pauses when that line ends and goes on after grace7 (~4 h).
+- 18:42Z A0 REDS + Deform: deform-grace7 STARTED 18:40:25Z (RUNNING pushed; HEAD a74990388f = my RUNNING commit on the ref, parent 31a86fb580; solver 1f6a672692; build rc 0 18:40:42; P1 running). reds-eg-2 PAUSED after its line 6 of 21 (18:40Z; lines 4-6 all PASS, so far PASS 35-ish / FAIL 2 = DERIVED list:58 + list:27 and BUILT); resumes at line 7 after grace7.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
