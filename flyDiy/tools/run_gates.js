@@ -139,6 +139,7 @@ const GATES = [
   // SKY S3: the atmosphere's model against its numpy mirror, the calibration, the schedule
   { id: 'FOG', file: 'test_fog.js', tier: 'core' },
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
+  { id: 'SUNHZ', file: '_sunhz_check.js', tier: 'core' },   // SUN-HORIZON (b23, the user 26 Dec 22:31: the sun not hidden behind the Plateau's hill, a flicker): one exact horizon walk, the glare and the halo share it
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
   // WS-224 (World, 6 Dec): the world boots and flies at ZERO samples on software GL (SwiftShader, no GPU slot, potato + the player's AA off - gamer and retro by hand: --cases all) without one page exception - the clouds' depth copy ran
