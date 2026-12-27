@@ -1,6 +1,7 @@
 RUNNING
 turnpads-2 on 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0 (claude/turnpads-test-4, parent d33acdc92a); node v22.24.0
 step1 exit 0
+step2 exit premises_cook 0, city_cook 0
 build dc5628b42e4d (local only, never committed)
 
 GATE lines:
