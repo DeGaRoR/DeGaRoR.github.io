@@ -1,0 +1,41 @@
+tools/flight_core.js (5415.4 KB), index.html (22082.4 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build efc336a6ee27 (512 named inputs), 2662 ms
+=== INSTANT ===
+  wall metal: 618 s (boot 297 s; slowest rows wgSpan 18 s, seatH 14 s, rimW 14 s)
+  every drag ended on the plain build's aeroplane
+GATE INSTANT: PASS
+=== CLIP ===
+  wall 22553 ms over 6 builds
+  2/2 checks
+GATE CLIP: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== PROPCLEAR ===
+  --   twinFloats     on floats (the water): not this row
+  --   petrel         on floats (the water): not this row
+GATE PROPCLEAR: PASS
+=== JOINPARITY ===
+PASS twin floatplane, a SAVE at once after the load (the real page, tools/fixtures/join_parity_page.json): the float station x/y 1.21968 / -0.45508 vs node 1.21968 / -0.45508 (within 5 mm; the handshake settled with 1 build(s), the build kept its CG)
+PASS twin floatplane, SLOW: the older aeroplane's answer was handed in (3 answers) and built nothing (1 build, the load's own CG rebuild only) - the row tests the race
+GATE JOINPARITY: PASS
+=== GEAR ===
+3 leg families, 18 declared bags, 38504 triangles measured
+  tundra 31": lugs 1.55 % R proud, 4064 tris (standard 4400, smooth tundra 2464)
+GATE GEAR: PASS
+=== ANGLEDLEG ===
+  ok   the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+
+──────── summary ────────
+INSTANT   PASS  1068.8 s
+CLIP      PASS    32.4 s
+COMMITHYGIENE PASS     0.6 s
+PROPCLEAR PASS   344.2 s
+JOINPARITY PASS   158.9 s
+GEAR      PASS     0.6 s
+ANGLEDLEG PASS    33.2 s
+total           1638.7 s
+
+BATTERY: PASS
