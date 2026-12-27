@@ -1413,7 +1413,9 @@ function makePilot(sim, def, world, opts) {
   // grade the climb cannot outrun asks for ever. -> metres, or null (no sheet, the water, no engine to speak of)
   const toNeedOf = (grade, surf) => {
     const S = sheetOf();
-    if (A.slopeToMut === true || sim.hydro || surf === 4 || !(T0W > 0.05) || !S || !(S.TORun > 0) || !(S.gammaClimb > 0)) return null;
+    // (A.slopeToMut, gate-only, no card sets it: true = the whole cure off - the old fixed height and no charge; 'charge' = the charge
+    //  alone off, the run-up law kept: GATE SLOPETO's w15 UP, where the uphill end the page took is flown with the cure's run-up)
+    if (A.slopeToMut === true || A.slopeToMut === 'charge' || sim.hydro || surf === 4 || !(T0W > 0.05) || !S || !(S.TORun > 0) || !(S.gammaClimb > 0)) return null;
     const rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surf]) || null, crrS = rowS ? rowS[0] : CRR;
     const twS = 0.7 * T0W, kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grade), 0.5, 4);
     const net = S.gammaClimb - grade;
@@ -5592,7 +5594,7 @@ function makePilot(sim, def, world, opts) {
             // + 2 m, less a 0.25 m dead band (a flat strip's raster and bumps never reach it: the run-up there to the bit), and the
             // climb the TECS may ask grows by the ground's own rise rate (1 s ahead) while it is so lifted. Over falling ground the
             // held height stays as it was (the plane is never asked down toward a falling strip; the climb takes over at hSafe)
-            if (toCgH != null && T0W > 0.05 && A.slopeToMut !== true) {   // (A.slopeToMut: GATE SLOPETO's selftest only - the old fixed height)
+            if (toCgH != null && T0W > 0.05 && A.slopeToMut !== true) {   // (A.slopeToMut === true: GATE SLOPETO's selftest only - the old fixed height; 'charge' keeps this law)
               const tdR = [F.ux * ap.dirX, F.uz * ap.dirX], Vh = Math.max(3, Math.hypot(vcg[0], vcg[2])), gN = groundH(cg[0], cg[2]);
               let gA = gN, g1 = gN;
               for (const tau of TO_FOLLOW_TAU) { const gq = groundH(cg[0] + tdR[0] * Vh * tau, cg[2] + tdR[1] * Vh * tau); if (gq > gA) gA = gq; if (tau === 1) g1 = gq; }

@@ -8,14 +8,17 @@
 // as cooked solids: 30 m 'settle' boxes 150-600 m past the downhill end (the W15PRESET probe, 27 Dec: from the stand this turns
 // the pilot's own choice round - the roll from x 522 going +x, "uphill 1.6 %, climb-out needs 15.2 % climb").
 //
-// Flown twice: the cure (43_pilot W15-TO: the run-up's height follows the ground ahead; the end choice charges a take-off the
-// slope makes longer than the strip) and the cure off (ap.slopeToMut: the old fixed height, no charge). Each to 30 m over the
+// Flown three times: THE CURE (43_pilot W15-TO: the run-up's height follows the ground ahead; the end choice charges a take-off the
+// slope makes longer than the strip) - w15up-1: the charge sends it DOWNHILL past the wall, so it proves the charge, not the run-up;
+// THE RUN-UP LAW ALONE (ap.slopeToMut 'charge': the charge off, the run-up law kept - the uphill end the page took, flown with the
+// cure's run-up); THE CURE OFF (ap.slopeToMut true: the old fixed height, no charge - w15up-1: uphill, 1.2 m for 10 s, off the end
+// at 1.6 m, back on the wheels, aborted past the end). The last two roll the same way from the same point: only the law differs. Each to 30 m over the
 // ground and 15 s past the far end, or a stop, or a break, or 400 s. Printed per flight: the roll's start and way (UPHILL or
 // not - a downhill roll proves nothing), what the end choice said, the lift-off (where, how fast, how much strip ahead), any
 // touch back on the wheels before 15 m, the height over the ground at the far end, the top, the damage, the pilot's verdicts,
 // and the profile from the roll (1 s: metres along, height over the ground, speed, pitch, phase).
 //
-//   node tools/_w15up_fly.js [--only=cure|off]
+//   node tools/_w15up_fly.js [--only=cure|runup|off]
 'use strict';
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -49,7 +52,7 @@ function flight(mut) {
   try {
     PT.runTrace({ key: RUEX, world: 'jolene', from: 'w15', to: 'w15', stand: true, maxS: 400, quiet: true, probeEvery: true,
       worldMod: W0 => { W = wall(W0); a = W.aerodromes.find(x => x.id === 'w15'); return W; },
-      defMod: d => { d.params = Object.assign({}, d.params, { damage: true }); if (mut) d.params.ap = Object.assign({}, d.params.ap, { slopeToMut: true }); },
+      defMod: d => { d.params = Object.assign({}, d.params, { damage: true }); if (mut) d.params.ap = Object.assign({}, d.params.ap, { slopeToMut: mut }); },
       probe: (ap, sim, t) => {
         const cg = sim.cgPos(), onG = sim.wheelsOnGround();
         R.phase = ap.phase; R.t = Math.round(t);
@@ -85,9 +88,9 @@ function flight(mut) {
   return R;
 }
 
-for (const [name, mut] of [['cure', false], ['off', true]]) {
+for (const [name, mut, what] of [['cure', false, 'THE CURE'], ['runup', 'charge', "THE RUN-UP LAW ALONE (ap.slopeToMut 'charge')"], ['off', true, 'THE CURE OFF (ap.slopeToMut true)']]) {
   if (ONLY && ONLY !== name) continue;
-  console.log('\n== T-RUEX from w15\'s stand, the wall past the downhill end, ' + (mut ? 'THE CURE OFF (ap.slopeToMut)' : 'THE CURE'));
+  console.log('\n== T-RUEX from w15\'s stand, the wall past the downhill end, ' + what);
   const R = flight(mut);
   const prof = R.prof; delete R.prof;
   console.log('  ' + JSON.stringify(R));
