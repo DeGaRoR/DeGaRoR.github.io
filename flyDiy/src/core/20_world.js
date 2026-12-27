@@ -768,16 +768,27 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     }
     return inMargin;
   };
+  // SURF-COST (* Engines · heat, 27 Dec 2026; the 1060's physics on home's taxi: the wheels' surface query, ~3 a substep, cost
+  // ~8 ms a frame off the strips - this cos/sin per aerodrome per call, PM.shoulderAt's walk of every exclusion, PM.surfaceAt
+  // read twice). The SAME answers in the same order, by construction: (a) an aerodrome farther than (len + wid) / 2 + 1 m on
+  // either axis cannot hold the point in its box (the half-diagonal <= (len + wid) / 2; 1 m dwarfs any rounding) - skipped
+  // before the trig; (b) the trig of a.hdg is kept per record in a WeakMap (never on the record: aerodromes are serialised)
+  // and recomputed whenever a.hdg is not the value it was made from - a moved or re-aimed record answers live; x, z, len,
+  // wid are read live every call. A NaN size skips no test (NaN compares false), as before
+  const RUNBOX_TRIG = new WeakMap();
+  const runBoxTrig = a => { let t = RUNBOX_TRIG.get(a); if (!t || t.h !== a.hdg) { t = { h: a.hdg, c: CORE_MATH.cos(a.hdg), s: CORE_MATH.sin(a.hdg) }; RUNBOX_TRIG.set(a, t); } return t; };
   const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue;
-    const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
+    const R = (a.len + a.wid) / 2 + 1, dx = x - a.x, dz = z - a.z; if (dx > R || dx < -R || dz > R || dz < -R) continue;
+    const t = runBoxTrig(a), c = t.c, s = t.s, u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
     if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return true; } return false; };
   // -> the island's own class where the margin / a shoulder gives way, else -1. Only a NATURAL class takes over (grass, the forest
   // floor, scree, rock): where the island calls the airfield built-up (HOME, w2: PAVED) the declared gravel stays
-  function giveWay(x, z) {
+  // (SURF-COST: `ps` = PM.surfaceAt(x, z) when the caller has read it already - aeroSurfRaw - else it is read here, as before)
+  function giveWay(x, z, ps) {
     if (!ISL || !hardOn()) return -1;
     if (inRunBox(x, z)) return -1;   // (never on any strip's declared running box - the shoulders' branch too)
     let cand;
-    if (PM) { const s = PM.surfaceAt(x, z); cand = s >= 0 ? !!(PM.shoulderAt && PM.shoulderAt(x, z)) : (regSurf(x, z) >= 0 && regMargin(x, z)); }
+    if (PM) { const s = ps === undefined ? PM.surfaceAt(x, z) : ps; cand = s >= 0 ? !!(PM.shoulderAt && PM.shoulderAt(x, z)) : (regSurf(x, z) >= 0 && regMargin(x, z)); }
     else cand = regSurf(x, z) >= 0 && regMargin(x, z);
     if (!cand || drawnAt(x, z)) return -1;
     let g; try { g = islandGround(x, z); } catch (e) { return -1; }   // (a query during the world's own build: the declared surface)
@@ -785,8 +796,9 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   }
   const marginGrassAt = (x, z) => giveWay(x, z) >= 0;
   const aeroSurfRaw = (x, z) => {
-    if (giveWay(x, z) >= 0) return -1;   // (the margin gives way: the island's ground - islandSurface answers it)
-    if (PM) { const s = PM.surfaceAt(x, z); if (s >= 0) return s; }   // a premises surface (an apron, a strip, a road) answers first
+    const ps = PM ? PM.surfaceAt(x, z) : undefined;   // (SURF-COST: read once - giveWay and the line below both had it; it is pure)
+    if (giveWay(x, z, ps) >= 0) return -1;   // (the margin gives way: the island's ground - islandSurface answers it)
+    if (PM) { const s = ps; if (s >= 0) return s; }   // a premises surface (an apron, a strip, a road) answers first
     const r = regSurf(x, z);
     return r >= 0 ? r : AERO.surfaceAt(x, z);
   };
