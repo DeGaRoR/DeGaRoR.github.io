@@ -181,3 +181,8 @@ DMGTYRE   FAIL   139.3 s
 DMGSCAR   FAIL   740.4 s
 == base.txt
 SKIPPED here: DMGCERTCOST (TIMING), DMGDETERMINISM (BROWSER); node-only worker
+
+== WORKER-10 notes (19:00Z)
+- base step: NOT RUN (no verdict): run.sh's own red list took a gate's header line ('GATE DMGFALL - every separated piece down ...') as an id, so run_gates refused: 'run_gates: unknown gate id(s) in --only: GATE' (base gates rc 2). The base build (rc 0) and the eqv base shards (4 x 67 lines) did run; 'compare' is from them. The reds outside the known 11, by the gates' own GATE lines: ARCHETYPES, ENGUNITS, DMGFALL (+ whatever P2 lists above).
+- run.sh wrote its DONE summary itself; 'run.sh exit 124' in meta.txt is only the paused 4 h wrapper's alarm on resume, after run.sh had ended.
+- the tree after: the build's outputs and reports/evidence/DMG-SCAR2/gate_dmgscar.json modified in the worktree (tree_after.txt); nothing committed or pushed but this branch.
