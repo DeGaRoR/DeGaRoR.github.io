@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 10:17Z
+# WORKER-2 status, 2026-12-27 10:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1188,6 +1188,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:40 reds-gc-2 STOPPED after line 5 (3 PASS / 2 FAIL: DMGCLUSTERS, TAILWHEEL (1); JOIN, PROPCLEAR, DMGWIND PASS; 11 DERIVED PASS). reds-gcc-1: line 1 COMMITHYGIENE PASS; my runner wrongly stopped after its build (it expected the long copy on line 2, here it's line 3). Fixed; it continues
 - 08:49 reds-gcc-1 STOPPED after line 4 (A0 REDS: the merged count reads its gates): 12 PASS / 2 FAIL (TAKEOFF; DMGDAMP (4)). reds-plk-7: was already DONE (A0 REDS now calls it dropped). NEW reds-b4c-2 (the Brutus-4 merged count: claude/ci-input-brutus4-1 856f1b818, b4c/ from 7477f2b35, 14 lines, read) STARTED 08:49
 - 10:17 reds-b4c-2: lines 1-4 done (BUILT FAIL as expected, COMMITHYGIENE PASS; DERIVED list:25/6/85/109/131 PASS); line 5 running (TOUR's shard 1 is the long one)
+- 10:25 NEW reds-tw-2 (A0 REDS: right after b4c-2, DONE by 14:00Z; planes-twbig-1 93347d7da, tw/reds-tw-2.txt from 7477f2b35: build + 15 DERIVED + 37 gates, read). A chain starts it the moment b4c-2 is DONE. RISK: b4c-2 is on line 5/13 at 10:25 (TOUR shard 1 is long), so if it runs past ~12:00, tw-2 (~2 h) may miss 14:00
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
