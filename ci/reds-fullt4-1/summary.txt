@@ -1,5 +1,5 @@
 reds-fullt4-1 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 6 of 10 lines done; updated 16:31:40Z
+RUNNING (WORKER-10, its own container, one lane): 7 of 10 lines done; updated 18:59:29Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
@@ -23,17 +23,17 @@ CONTACT FAIL  | GATE CONTACT: FAIL
     FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
 ENGUNITS PASS  | GATE ENGUNITS: PASS
 PLAN SKIPPED-VOID (4b)  | it had run before the void (not counted): GATE PLAN: PASS
-WORLDRAIL pending (line 09)
-CAGEFIT pending (line 09)
-SWAY pending (line 09)
-REFBLOCK pending (line 09)
-CARDDRAG pending (line 09)
-SCENERY pending (line 09)
-ROADLOD pending (line 09)
-WINGSPLIT pending (line 09)
-SURF pending (line 09)
-WIRES pending (line 09)
-ANIMALS pending (line 09)
+WORLDRAIL PASS  | GATE WORLDRAIL: PASS
+CAGEFIT PASS  | GATE CAGEFIT: PASS
+SWAY PASS  | GATE SWAY: PASS
+REFBLOCK PASS  | GATE REFBLOCK: PASS
+CARDDRAG PASS  | GATE CARDDRAG: PASS
+SCENERY PASS  | GATE SCENERY: PASS
+ROADLOD PASS  | GATE ROADLOD: PASS
+WINGSPLIT PASS  | GATE WINGSPLIT: PASS
+SURF PASS  | GATE SURF: PASS
+WIRES PASS  | GATE WIRES: PASS
+ANIMALS PASS  | GATE ANIMALS: PASS
 SIMWORKER-PLACE pending (line 10)
 COVERBLOCKS pending (line 11)
 DMGCERT pending (line 11)
@@ -52,4 +52,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   PILOTMATRIX SKIPPED-VOID (4b)
   ACCEPT SKIPPED-VOID (4b)
 
-counts so far: PASS 6 / FAIL 2 / NO VERDICT 0 / SKIPPED 13
+counts so far: PASS 17 / FAIL 2 / NO VERDICT 0 / SKIPPED 13
