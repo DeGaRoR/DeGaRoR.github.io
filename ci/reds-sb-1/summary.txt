@@ -1,4 +1,4 @@
-RUNNING reds-sb-1 on WORKER-4: line 01 of 8 done; so far PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-sb-1 on WORKER-4: line 02 of 8 done; so far PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
