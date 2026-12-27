@@ -1,11 +1,11 @@
-PARTIAL (line 6 done) reds-b4c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, THE BRUTUS-4 MERGED COUNT); list = b4c/reds-b4c-3.txt from claude/reds-full-jobs 7477f2b352, run line by line from flyDiy/
+PARTIAL (line 7 done) reds-b4c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, THE BRUTUS-4 MERGED COUNT); list = b4c/reds-b4c-3.txt from claude/reds-full-jobs 7477f2b352, run line by line from flyDiy/
 line 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   [running]
 line 2: node tools/build.js   [running]
 line 3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
 line 4: for n in 9 50 22 104 125; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   [running]
 line 5: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG   [running]
 line 6: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW   [running]
-line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUD,TERRAINMATCH,DMGCLUSTERS,CONTACT,RODROW,SOFTGPU   [not run yet]
+line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUD,TERRAINMATCH,DMGCLUSTERS,CONTACT,RODROW,SOFTGPU   [running]
 line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEHIT,PHONETRIP,MONOWHEEL,SKISFLY,ROOMMERGE,DMGINST   [not run yet]
 line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REALBAND,FLOATKIT,PACKINPUTS,STANDYIELD,SNAPSHOTS,PETRELTRIM   [not run yet]
 line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGDAMP,KTX2,CREWSEATS,SCENERYED,DMGLOOK,HEATNET   [not run yet]
@@ -25,11 +25,49 @@ DERIVED list:104: PASS
 DERIVED list:125: PASS
 NOSELEG: PASS
 TOW: FAIL ; PASS ; PASS
+CLOUD: PASS
+TERRAINMATCH: FAIL
+DMGCLUSTERS: FAIL
+CONTACT: FAIL
+RODROW: PASS
+SOFTGPU: PASS
 
-count so far: PASS 7 / FAIL 2 / NO VERDICT 0
+count so far: PASS 10 / FAIL 5 / NO VERDICT 0
 
 FAIL rows TOW:
 FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+
+FAIL rows TERRAINMATCH:
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+
+FAIL rows DMGCLUSTERS:
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+
+FAIL rows CONTACT:
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
 
 == meta:
 sha: 856f1b81872336c6a593effb90cf6253c927c7d4
@@ -41,4 +79,5 @@ out: claude/ci-results-reds-b4c-3
 09:27:34 line 4 exit 0 1661 s
 09:43:01 line 5 exit 0 924 s
 09:59:33 line 6 exit 1 989 s
+10:40:13 line 7 exit 1 2437 s
 
