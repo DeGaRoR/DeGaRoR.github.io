@@ -1,13 +1,13 @@
 reds-rc-3 (WORKER-8, from * A0 REDS, the release RE-CHECK after floatcg came out): ref abd3a0faf48c41520bb94ec28166c90b1dcdd844 (claude/a0-reds-1b, sources only: built by line 1, never committed; HEAD in meta.txt), list rc/reds-rc-3.txt @ a69080f038 (claude/reds-full-jobs; no rc/README: the rules of A0's message and of rrf/README). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
 DMGCLUSTERS, the twin (A0: 0.927 on the frozen tree with floatcg, 0.913 on Brutus-3): not run yet
-STATUS: RUNNING (lines done: 3 of 15; updated 2026-12-27T02:04Z)
+STATUS: RUNNING (lines done: 4 of 15; updated 2026-12-27T02:22Z)
 CLOUDSOFT (A0: "if your container has a browser"): NOT RUN - this worker runs node gates only, by its standing rule (no browser gates), whatever the container holds.
 SKIPPED-BROWSER: none.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
 line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 3: exit 0 | for n in 8 11 41 47 7 13 21 27 57 103 106 111 124 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE D
-line 4: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+line 4: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ARCHETYPES
 line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,WINGSMITH
 line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMES,PLANELISTS,GAMEPREM
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROLLANIM
@@ -36,5 +36,12 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   DERIVED list:111: GATE DERIVED: PASS
   DERIVED list:124: GATE DERIVED: PASS
   DERIVED list:128: GATE DERIVED: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: PASS
+  GATE ARCHETYPES: FAIL (3)
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  GATE ARCHETYPES: PASS
 
-counts so far: PASS 13 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 16 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
