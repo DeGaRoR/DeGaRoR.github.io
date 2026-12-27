@@ -1,2 +1,92 @@
 ## DERIVED list:58
   GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 868/868  same  (noise 2)  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (451 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:58 PC-6 on Wiplines: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:27
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:27 Ultralight twin on floats  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 0
+     (settled: two builds the same after 4 builds)
+     the stand   objects 683/683  same  layers that read every row: on [float access], off [float access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 683/683  DIFFER 460  (noise 157)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off planned
+       @11 on:  Group # edCtl_stick # true # 0 # 0,0,1,0,0,1,0,0,- ..@72: l_stick # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 #  # 
+       off: Group # edCtl_stick # true # 0 # 0,0,1,0,0,1,0,0,- ..@72: l_stick # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 #  # 
+       @12 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|
+       @13 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|f
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|f
+     engNacAt   -> 0.42     objects 683/683  same  (noise 617)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 683/683  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     (508 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 9
+  FAIL list:27 Ultralight twin on floats
+  1 aeroplanes here: 0 the same in both modes, 1 differ (list:27), 0 without a verdict
+GATE DERIVED: FAIL
+## exit 1
+## DERIVED list:25
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:25 PA-18 on floats  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 693/693  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (298 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:25 PA-18 on floats: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 755/755  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (365 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:4
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:4 Test copy: Cessna 172 floats (career)  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 920/920  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (402 s, peak memory 5.8 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:4 Test copy: Cessna 172 floats (career): ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
