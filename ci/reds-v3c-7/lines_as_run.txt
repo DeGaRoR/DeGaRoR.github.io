@@ -6,3 +6,4 @@ L05 for n in 1; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 too
 L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORFLY,DESTTO,DMGSCAR,DMGWALL,PROPCLEAR
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAGES,INTROSTATE,CERTPACE,PHONEFX,WXMENU,DMGINTEGRITY
 L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGTORQUE,CREWSEATS,GEOPARITY,HEATNET,CTXRESTORE,SUBSTEP
+L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WHEELSIZE,WINGROWS,RWYKIT,PODEDITOR,WEATHER,FIT
