@@ -3,3 +3,5 @@ ref 1f9745aa226f9a59de742d4e606f0341b1cbb1b9, HEAD 1f9745aa226f9a59de742d4e606f0
 start 2026-12-27T13:54:11Z; nproc 4; node v22.24.0
 commands: node flyDiy/tools/build.js; cd flyDiy && node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREE,TREES,COVER,COVERGROW,COVERBLOCKS,GRASSSIDES,GREENGRASS,STAND,MATLIB,COMMITHYGIENE,ROCKS,ROCKMAP,ROCKDARK (built just before, so --no-build); for each FAIL the same gate on the base after checkout -f + build
 NOT RUN (node-only worker): PROGRAMS
+base HEAD e1957d192a46e09ff299bcc73bb32e49b884e126, build exit 0, run_gates exit 0
+end 2026-12-27T14:17:00Z

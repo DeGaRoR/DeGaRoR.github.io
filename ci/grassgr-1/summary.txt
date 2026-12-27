@@ -1,1 +1,24 @@
-RUNNING grassgr-1 (14:15:53Z): branch done (run_gates exit 1), FAIL: MATLIB; base next if any
+DONE grassgr-1 (WORKER-10, 14:17:00Z) on 1f9745aa226f9a59de742d4e606f0341b1cbb1b9 (built here, never committed); build exit 0, run_gates exit 1
+
+== gate | branch | base (base only for a FAIL)
+TREES | GATE TREES: PASS
+TREE | GATE TREE: PASS
+COVER | GATE COVER: PASS
+COVERGROW | GATE COVERGROW: PASS
+COVERBLOCKS | GATE COVERBLOCKS: PASS
+GRASSSIDES | GATE GRASSSIDES: PASS
+GREENGRASS | GATE GREENGRASS: PASS
+ROCKS | GATE ROCKS: PASS
+ROCKMAP | GATE ROCKMAP: PASS
+ROCKDARK | GATE ROCKDARK: PASS
+STAND | GATE STAND: PASS
+MATLIB | GATE MATLIB: FAIL | base: GATE MATLIB: PASS
+PROGRAMS | NOT RUN (BROWSER, node-only worker)
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS
+
+== FAIL rows, branch, word for word
+  FAIL ReferenceError: grassField is not defined
+MATLIB    FAIL     9.1 s
+BATTERY: FAIL — never deliver red.
+
+== FAIL rows, base e1957d192a46e09ff299bcc73bb32e49b884e126, word for word
