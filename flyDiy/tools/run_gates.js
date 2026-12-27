@@ -890,6 +890,9 @@ const GATES = [
   // G1445 (GARAGE-INSTANT): a drag's previews end on the plain build's aeroplane (the page in node, the Cub and the
   // metal Cessna, twelve rows: a kept sheet's layer rows, the cage's deformed rows, the sheet's detail rows)
   { id: 'INSTANT', file: '_instant_check.js', tier: 'core', wall: 1400 },   // WS-554 A: + thrX, stickX (two rows, ~2 x 55 s)   // G2228: measured ALONE 13 Oct 1 078 s (the Cub 404 s: boot 89 + 13 rows ~20 s; the metal 674 s: boot 108 + 13 rows ~36 s) - no slow row, the old 480 was stale
+  // DRAGPAUSE (A0 + Perf Lead 27 Dec, ASTRA-SLIDER run 1): no whole build under a held hand; the exact aeroplane on release, on
+  // CAGE_UI.settle() (save / slot load / flight capture), after an undo; ?dragpause=1 the old pause (the Cessna, roof y)
+  { id: 'DRAGPAUSE', file: '_dragpause_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
   // PERF-SLIDERS (23 Nov): GATE INSTANT's check where the Cub and the metal Cessna cannot see - a twin with its engines and
   // its retracting gear on the wing (the DC-3-alike: its wing span's release left the engines' layer one build behind)
   // a hull with a pylon engine (the Super Petrel) and the Cub; six rows each, the main gear's station along the fuselage
