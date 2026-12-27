@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T23:19:08Z (UTC)
+- updated: 2026-12-27T23:55:06Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
-- last progress: 23:19Z: planes-piper-fl-1: AFTER DERIVED FAIL, 1 row: list:27 Ultralight twin on floats (also red on reds-b4c-8's tree); the Cherokee's list:109 ok. STANDYIELD/ROUNDTRIP lone retries running, then BEFORE NOSELEG / BEFORE DERIVED if they end by 06:30Z; then turnpads-5b, savecyc-1 5/6
+- last progress: 23:55Z: turnpads-5b DROPPED (A0: TOUR read in turnpads-2 STEP 6) @ 5626b6091; planes-piper-fl-1 on its lone retries (STANDYIELD AFTER FAIL again alone, the same 2 rows); savecyc-1 5/6 next after its DONE
 - queue: 0. planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING (see running job)
-0a. turnpads-5b (from * A0 REDS, airfields): node tools/run_gates.js --no-build --jobs=1 --verbose --only=TOUR (4 shards one at a time, nothing beside) on claude/turnpads-test-5 c88c5399a; out claude/ci-results-turnpads-5b - armed right after planes-piper-fl-1's DONE, before savecyc-1
 0b. savecyc-1 shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after planes-piper-fl-1 (reds-tw-3 STOPPED by REDS: count closed); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
@@ -136,6 +135,7 @@
 - planes-dc3wheel-3 (from * Planes) DONE 15:37Z @ d5ffc75bb: on good b1bf1f6a8d, clampSpec cut the PC-6's cabin.h 1.50966 -> 1.45 and fuselage.tailArm 7.1073 -> 6.5 (genBig false), and the DC-3's profile max yt 2.31761 -> 1.6 (genBig true). On bad 8b03a3c537 (CABIN-1's LIMITS-UP) all three are kept as drawn; every other field is the same on both trees
 - planes-dc3wheel-4 (from * Planes) DONE 16:08Z @ 7fe6864b0: 15 of 59 non-legacy planes have a clamped value that differs good -> bad (cabin.h for most; PC-6 x2, Beaver 12-04 and Rod boat also tailArm; DC-3 and Beaver also max yt), each with real_check --ref=dc3 --quick good -> bad; 44 unflagged; builds/cessna172r_floats_2026-11-08.json missing on a tree, skipped. Two space-named files were split by W8's first pass and probed again, quoted (neither flagged). Run beside reds-tw-3's DERIVED line (light single processes; no kill)
 - reds-tw-3 STOPPED by REDS: count closed (A0, 16:2xZ) @ bb35c067f: lines 1-2 done (build, line 2), line 3 DERIVED 8 of 14 planes PASS (list:12 26 56 107 129 25 6 85), list:109 cut at the stop (no verdict), lines 4-12 NOT RUN; wt-tw3 removed
+- turnpads-5b (from * A0 REDS) DROPPED before its start (TOUR read in turnpads-2 STEP 6) @ 5626b6091
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
