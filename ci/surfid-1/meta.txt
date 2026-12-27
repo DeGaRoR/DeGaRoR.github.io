@@ -6,3 +6,4 @@ out: claude/ci-results-surfid-1
 23:10:13 run.sh exit 0
 23:10:47 step 5: GROUNDCEIL on A has no GATE line: '(exit code null)', the cgroup OOM kill at that time ('[75732.894866] Memory cgroup out of memory: Killed process 26133 (node) total-vm:25354924kB, anon-rss:13838412'), beside PREMRASTER; after one FAIL row 'raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)'
 23:10:47 step 5: run.sh's B half did NOT run: RED='BATTERY:,GROUNDCEIL,PREMRASTER,TAXICLEAR,TOW,WATERRAMP' (its grep ' FAIL' caught the BATTERY line), run_gates: 'unknown gate id(s) in --only: BATTERY:' exit 2 = ERROR, no B verdicts
+23:16:29 STOPPED by REDS: env void, replaced by surfid-1g. The WORKER-3 re-runs were stopped: GROUNDCEIL alone on A was running (cut, no verdict; its partial log kept as w3_A_GROUNDCEIL_alone.log), the B half had not started. Both inherited run.sh's FLYDIY_GROUND_RASTER=1 (REDS: void).
