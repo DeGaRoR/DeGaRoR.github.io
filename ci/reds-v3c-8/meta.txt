@@ -1,0 +1,4 @@
+job reds-v3c-8 (from * A0 REDS: NEW ORDER, the Brutus-4 v3 count; after reds-b4c-8 was stopped after line 8 and reds-v2r-1 dropped, ahead of reds-tw-3 and seedfix-2-cloud; WORKER-8, own container, no helper)
+ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (claude/ci-input-brutus4-3); git rev-parse HEAD: a5d7d649bee8e0d25db41dbf9ed3c306165183da (checkout -f)
+start 2026-12-27T11:50:17Z; nproc 4; node v22.24.0
+commands: each line of b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 (13 lines, comment line left out), with bash from flyDiy/, in order: BUILT,COMMITHYGIENE on the tree as committed, then the build (never committed), then the gates; all 46 gates and DERIVED list:61 are node only, none skipped
