@@ -8,6 +8,7 @@ line 05 exit 0
 line 06 exit 1
 line 07 exit 1
 line 08 exit 0
+line 09 exit 0
 
 GATE verdicts:
 GATE PILOT: PASS
@@ -27,6 +28,12 @@ GATE GREENGRASS: PASS
 GATE KTX2: PASS
 GATE HOUSE: PASS
 GATE SCENERYED: PASS
+GATE SPAWNSEAT: PASS
+GATE LEAVES: PASS
+GATE LIVERYFRAME: PASS
+GATE CLIP: PASS
+GATE SPITFIX: PASS
+GATE PRICE: PASS
 COOKWAIT SKIPPED-BROWSER
 DMGGLASS SKIPPED-BROWSER
 
@@ -68,5 +75,17 @@ HOUSE     PASS    52.4 s
 SCENERYED PASS    72.6 s
 total            454.5 s
 wall             248.8 s  (jobs 2)
+
+BATTERY: PASS
+line_09.log:
+──────── summary ────────
+SPAWNSEAT PASS    21.4 s
+LEAVES    PASS    16.9 s
+LIVERYFRAME PASS    26.8 s
+CLIP      PASS    43.7 s
+SPITFIX   PASS    15.0 s
+PRICE     PASS    29.1 s
+total            152.9 s
+wall              77.3 s  (jobs 2)
 
 BATTERY: PASS
