@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T10:01:33Z
+# WORKER-1 status, 2026-12-27T10:27:15Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- b4c-browser-reread  ref=856f1b81872336c6a593effb90cf6253c927c7d4
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -932,6 +933,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 08:49Z A0 REDS: reds-b4c-1 (THE BRUTUS-4 MERGED COUNT) taken FIRST: 7477f2b35 b4c/reds-b4c-1.txt read (no README in b4c/); ref 856f1b818 claude/ci-input-brutus4-1; BUILT,COMMITHYGIENE before the build, build, DERIVED list:8, 47, 21, 103, 124, then 59 gates incl. CLOUDSOFT, GARAGETAPS, TREESHEETS, IMPSHARE, PAGERIG, BOOTLIFT on Chromium; push after every line; crash/timeout = NO VERDICT row. plk12-trees was already DONE (08:03Z, 4/4 PASS). reds-eg-2 pauses at its next DERIVED plane boundary (17 of 22 planes done, all kept) and goes on after b4c-1.
 - 09:41Z A0 REDS: reds-b4c-1 lines 1-4 pushed: BUILT FAIL (before the build, expected: working tree index.html, dev.html, sw.js, flight_core.js, version.json, lab/, handbook.d79f29c5.js; stray handbook.77c5e16d.js), COMMITHYGIENE PASS, DERIVED list:8, 47, 21, 103, 124 all PASS. LINE 5 (the 6 browser gates, --jobs=2 as the list says) ran out of memory: the kernel killed 3 chrome processes (5.6-5.9 GB each) and CLOUDSOFT is FAIL here on page_rig: a page call took over 150 s ([potato] and [aaoff] boots) - it PASSED alone at 02:56Z on abd3a0faf. So I ADDED a line 16 at the list's end: every red gate of line 5 once more ALONE --jobs=1, both runs in the summary (the count keeps the first verdict; the retry is shown beside it). Line 5 still running (GARAGETAPS).
 - 10:01Z A0 REDS: reds-b4c-1 LINE 5 (the 6 browser gates at --jobs=2) ended: exit 1, memory kills 3 (all chrome). PASS GARAGETAPS, PAGERIG; FAIL CLOUDSOFT, TREESHEETS, IMPSHARE - all three on page_rig: a page call took over 150 s (page run threw) - and BOOTLIFT FAIL (1): hard = 1.5 s from the world on - never lifted while steps land (fails hard timeout, 8 virtual s). CLOUDSOFT, TREESHEETS and IMPSHARE PASSED alone last night on abd3a0faf / 3774b173d, so these read as memory starvation with two Chrome pages at once; line 16 re-runs all four ALONE --jobs=1 at the list's end, both runs reported. Line 6 running.
+- 10:27Z A0 REDS: b4c-browser-reread taken, queued right after reds-b4c-1 and before eg-2: ref 856f1b818 in its own worktree, built (never committed); CLOUDSOFT, then TREESHEETS, then IMPSHARE, each its own run_gates.js --jobs=1 process; before each it logs every node/Chromium process still running (none expected: one lane) and free -m, and after each every dmesg memory-kill line during it. out=claude/ci-results-b4c-browser-reread. Because of this, b4c-1's own added line 16 now re-runs only BOOTLIFT alone (with free -m before it); the other three are read in this job.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
