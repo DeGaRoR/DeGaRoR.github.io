@@ -4,3 +4,5 @@ out: claude/ci-results-reds-tw-1
 04:28:19 line 1 exit 0 3 s
 04:28:22 line 2 exit 0 0 s
 05:59:46 line 3 exit 0 5482 s
+06:03:55 PAUSED by A0 REDS during line 4 (TREECRASH, ~3 min in): deform-b12b runs ahead; line 4 restarts from its start afterwards, same tree, no rebuild
+06:40:44 RESUME: HEAD 93347d7daa04f2610e9749f83c41121993b5a3eb (tree /workspace/wt-weld-g1, untouched since the pause; build and run_gates_long.js from lines 1-2 kept)

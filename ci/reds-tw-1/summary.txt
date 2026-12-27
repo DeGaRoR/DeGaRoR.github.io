@@ -1,4 +1,4 @@
-PARTIAL (line 3 done) reds-tw-1 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 93347d7daa04f2610e9749f83c41121993b5a3eb (claude/planes-twbig-1, BRANCH side only, base = the Brutus-3 count); list = tw/reds-tw-1.txt from claude/reds-full-jobs de3c3830a9, run line by line from flyDiy/
+RUNNING (resumed) reds-tw-1 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 93347d7daa04f2610e9749f83c41121993b5a3eb (claude/planes-twbig-1, BRANCH side only, base = the Brutus-3 count); list = tw/reds-tw-1.txt from claude/reds-full-jobs de3c3830a9, run line by line from flyDiy/
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
 line 3: for n in 1 53 17 58 113 2 54 18 97 123 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; e   [running]
@@ -39,4 +39,6 @@ out: claude/ci-results-reds-tw-1
 04:28:19 line 1 exit 0 3 s
 04:28:22 line 2 exit 0 0 s
 05:59:46 line 3 exit 0 5482 s
+06:03:55 PAUSED by A0 REDS during line 4 (TREECRASH, ~3 min in): deform-b12b runs ahead; line 4 restarts from its start afterwards, same tree, no rebuild
+06:40:44 RESUME: HEAD 93347d7daa04f2610e9749f83c41121993b5a3eb (tree /workspace/wt-weld-g1, untouched since the pause; build and run_gates_long.js from lines 1-2 kept)
 
