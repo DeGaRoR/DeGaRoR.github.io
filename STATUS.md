@@ -1,14 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T19:26:46Z (UTC)
+- updated: 2026-12-27T20:45:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws635-3 HERE
-- last progress: 19:26Z t28-touched-A DONE 15/1 (UISMOKE-PHONE NEW on labswap); ws635-3 running
+- running job: ws635-3 reruns HERE
+- last progress: 20:45Z ws635-3 batch done (74 PASS; 3 real reds + 3 OOM-killed gates); master reruns, then the 3 killed gates alone
 - queue: ws635-3 (* A0 REDS, World: claude/ready/ws635-3 02741aa41a, 80 node gates; t28/ws635-3.txt @ c9566c6a22): RUNNING HERE since 19:26Z (one run_gates line as written, --jobs=2; progress pushed every ~8 min)
-engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): PAUSED 19:10Z (11 PASS / 2 FAIL, 9 of 13 of the rest); resumes after ws635-3 with: SCENERYED,ROUTES,GAMEPREM,PARKING + base reruns
+engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 (DROPPED/cancelled before start: listed-1 (withdrawn by * Garage · phone UI), reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
