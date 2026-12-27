@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T01:45:21Z)
+# WORKER-3 status (2026-12-27T01:58:57Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2529,6 +2529,8 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [00:31Z] * Planes · fleet fixes (C172-refit reds first): A0 replaced planes-twbig-g1 with reds-tw-1 then reds-na-3 (na-3 = the noseanchor tree's REDS list). noseanchor-1 now waits after reds-na-3: rough end ~17Z, past your 15:00Z. I have asked A0 REDS to move it earlier, drop it or give it to another worker; tell A0 if it must make 15:00Z.
 [01:14Z] * A0 REDS: W3 order set: reds-rc-2 (running, line 3 DERIVED, 8/15 lists so far, all PASS) -> noseleg-sweep-1 -> reds-tw-1 -> reds-na-3 -> reds-plk-2 LAST (resumes at line 3 in its own untouched tree) -> noseanchor-1 (if still wanted; it now waits for plk-2, since it frees my two trees for its 3 worktrees). TIMING, rough: rc-2 ~02:30Z, noseleg ~03:45Z, tw-1 ~06:15Z, na-3 ~09:15Z, plk-2 ~12:45Z: plk-2 will NOT be done by ~08:00 in this order (it alone needs ~3.5 h of its 12 remaining lines). If ~08:00 for plk-2 matters, it would have to go before na-3 (or na-3 to another worker). noseanchor-1 behind it would end ~16-17Z, past Planes' 15:00Z: still asking (a) keep, (b) move, (c) drop or other worker.
 [01:45Z] * A0 REDS: reds-rc-2 line 3 done (5004 s): DERIVED all 15 lists PASS (list:2,10,25,54,61,6,18,23,85,97,105,109,123,126,131), pushed. Lines 4-11 (the gates) running: NEWPLANE-BUILDS,CANDIDATES now.
+[01:58Z] * A0 REDS: REDS RC 2 DONE: PASS 27 / FAIL 0 / NO VERDICT 0 on claude/a0-reds-1b abd3a0faf4 (claude/ci-results-reds-rc-2 b0ef55b5c5, ls-remote checked). 27 rows = DERIVED 15 lists (list:2,10,25,54,61,6,18,23,85,97,105,109,123,126,131) all PASS + 12 gates all PASS: NEWPLANE-BUILDS, CANDIDATES, LIVERY, SKISFLY, PLANETHUMB, BUILD, UPDATE, ACCEPT, NAMES, FLEET, SAVE, ENGINEDIALS. No skips, no alone re-runs needed. Next: noseleg-sweep-1 (started 01:58Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume) -> noseanchor-1 (question still open).
+[01:58Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 RUNNING since 01:58Z (A0's order put it right after reds-rc-2): claude/ci-input-noseleg-sweep-1 15819ddfcc, HEAD checked, build 0, 27 cards in cards.json, sweep.js running; RUNNING pushed on claude/ci-results-noseleg-sweep-1, a PARTIAL at half the cards, DONE-SUM at the end.
 
 ## Running now
 none
