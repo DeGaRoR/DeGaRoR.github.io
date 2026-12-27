@@ -12,3 +12,6 @@ line 05 start 09:53:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 05 exit 0 10:34:30Z
 line 06 start 10:34:32Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPCLEAR,PLAN,TANKMOUNT,DMGHEAL,BOATLAB,WILGAGEAR
 line 06 exit 0 10:51:42Z
+worker restart ~11:08Z cut line 07 (its log was lost with the container's disk). Resumed 11:20:30Z: fresh worktree on the same ref, lines 01-02 (build, run_gates_long.js) again, then line 07 re-run whole. The first build's logs are under prerestart/.
+line 01 start 11:20:31Z: node tools/build.js   # testing only, NEVER commit
+line 01 exit 0 11:20:35Z
