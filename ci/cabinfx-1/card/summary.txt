@@ -1,4 +1,4 @@
-RUNNING cabinfx-1-card: batch 3 of 29 since 2026-12-27T07:38:33Z
+STOPPED cabinfx-1-card (2026-12-27T07:54:12Z, WORKER-6) on * A0 REDS' word (A0: cabinfx-1 is out of Brutus-4). Lines 1-2 of 29 whole; line 3 cut; the base side never started.
 COVERIDLE PASS
 EDITFAST PASS
 NIGHTVISIBILITY PASS

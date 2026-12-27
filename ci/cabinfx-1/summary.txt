@@ -1,6 +1,6 @@
-IN PROGRESS card PASS 40 / FAIL 0 / NO VERDICT 0 / SKIPPED 46 (running, 448 not run yet) | master not started   (2026-12-27T07:52:01Z)
+STOPPED 2026-12-27T07:54:12Z on A0's word (out of Brutus-4): card side PASS 40 / FAIL 0 / NO VERDICT 0 / SKIPPED 46 / not run yet 448 of 534 after lines 1-2 of 29; master side not run. No red so far.
 (no gate is red on either side so far)
 
-card side: ci/cabinfx-1/card/summary.txt (RUNNING cabinfx-1-card: batch 3 of 29 since 2026-12-27T07:38:33Z)
+card side: ci/cabinfx-1/card/summary.txt (STOPPED cabinfx-1-card (2026-12-27T07:54:12Z, WORKER-6) on * A0 REDS' word (A0: cabinfx-1 is out of Brutus-4). Lines 1-2)
 master side: ci/cabinfx-1/base/summary.txt ()
 Skipped gates (both sides, by name): see each side's summary (SKIPPED rows).
