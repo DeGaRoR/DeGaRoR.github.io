@@ -1,5 +1,5 @@
-reds-gc-2: line 4/27 done 07:08:06
-so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 27; not run yet: DMGCLUSTERS, PROPCLEAR, DMGWIND, TAILWHEEL, STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, MUDDEPOSIT, POSEBACK, CABINLAMP, SPECFIX, SLOPE, DMGSKIN, INPUT, SKIS, ENGTORQUE, HANDLE, STRIPINC, SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, RAYINDEX, STRUTOPT, PLAYER, ENERGY, GRASSSIDES, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, IMPHOLD, DMGPOD, WINDRASTER, SOILWET, CABIN, BAY, PATCHFAR, MISSIONPROPS, CERTGATES, MIXLEAD, CREWSYM, HOUSE, TUTORWALK, MOUNT, NEWPLANE, DESIGNCHECK, TANKMOUNT, HEATNET, ZONES, INTROSCENE, GROUNDQUERY, CLOUDGHOST, SMALLFAR, VIEW, HYDRODYN, NODUMMY, CLIMATE, LIVERY, BATTPLACE, CLIP, WEIGHT, MATLIB, ENGDRAWN, TOW, PILOT, DMGCOMPOSITE, ENGCONFIG, NAV, FITMANUAL, BLUEPRINT, ROCKDARK, RPM, INTERIORCUT, FLOATS, KITHOST, WINGROWS, PANELGEAR, TANKBAYS, SAILPLANE, LODS, TOWNKIT, SKIP-AMPHIB, COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT, COVERIDLE, GARAGEVIEW, APHONEST, CLOCKBAKE, ROOMMERGE, COMPSTEPS, RECDIVERGE, BUGPILL, SKINMAT, TIPROW, FARSLOTS, FIT, DRYHULL, DRAFTING, SPITFIX, IDLEPROP, NAMES, WORLD, INTROSTATE, EVENWAIT, STOL, DMGDRIVE, DMGGEAR, TAXICLEAR, NOCONES
+STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here
+so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, MUDDEPOSIT, POSEBACK, CABINLAMP, SPECFIX, SLOPE, DMGSKIN, INPUT, SKIS, ENGTORQUE, HANDLE, STRIPINC, SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, RAYINDEX, STRUTOPT, PLAYER, ENERGY, GRASSSIDES, ENGMESH, CREWSEATS, SUBSTEP, ROCKS, IMPHOLD, DMGPOD, WINDRASTER, SOILWET, CABIN, BAY, PATCHFAR, MISSIONPROPS, CERTGATES, MIXLEAD, CREWSYM, HOUSE, TUTORWALK, MOUNT, NEWPLANE, DESIGNCHECK, TANKMOUNT, HEATNET, ZONES, INTROSCENE, GROUNDQUERY, CLOUDGHOST, SMALLFAR, VIEW, HYDRODYN, NODUMMY, CLIMATE, LIVERY, BATTPLACE, CLIP, WEIGHT, MATLIB, ENGDRAWN, TOW, PILOT, DMGCOMPOSITE, ENGCONFIG, NAV, FITMANUAL, BLUEPRINT, ROCKDARK, RPM, INTERIORCUT, FLOATS, KITHOST, WINGROWS, PANELGEAR, TANKBAYS, SAILPLANE, LODS, TOWNKIT, SKIP-AMPHIB, COVERBLOCKS, ACCEPT, DMGCERT, FLIGHTSCRIPT, COVERIDLE, GARAGEVIEW, APHONEST, CLOCKBAKE, ROOMMERGE, COMPSTEPS, RECDIVERGE, BUGPILL, SKINMAT, TIPROW, FARSLOTS, FIT, DRYHULL, DRAFTING, SPITFIX, IDLEPROP, NAMES, WORLD, INTROSTATE, EVENWAIT, STOL, DMGDRIVE, DMGGEAR, TAXICLEAR, NOCONES
 
 job: reds-gc-2 (* A0 REDS, A0's assignment)
 ref: d589807eeec4d6b45063b7bacefa792458a2518a (claude/perf-groundceil-2, GROUND-CEIL-2 for Brutus-4, sources only: line 1 builds, never committed) in /workspace/wtgc
@@ -7,6 +7,7 @@ git rev-parse HEAD: d589807eeec4d6b45063b7bacefa792458a2518a
 list: gc/reds-gc-2.txt from claude/reds-full-jobs 958eb2773 (27 lines); README.txt (gc/) beside it
 start: 2026-12-27T05:54:19Z
 each line run with bash from /workspace/wtgc/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+STOPPED (A0 REDS, on A0's order: the GROUND-CEIL cut, reds-gcc-1 on 7867fcfd3 replaces this count) after line 5 (2026-12-27T07:38:49Z); line 6 was stopped mid-run, its partial log dropped
 
 -- one row per gate (its own GATE line; a rerun alone after)
 DERIVED list:2: exit 0 | GATE DERIVED: PASS
@@ -21,6 +22,17 @@ DERIVED list:107: exit 0 | GATE DERIVED: PASS
 DERIVED list:123: exit 0 | GATE DERIVED: PASS
 DERIVED list:128: exit 0 | GATE DERIVED: PASS
 JOIN             PASS       (line 4) GATE JOIN: PASS
+DMGCLUSTERS      FAIL       (line 5) GATE DMGCLUSTERS: FAIL
+PROPCLEAR        PASS       (line 5) GATE PROPCLEAR: PASS
+DMGWIND          PASS       (line 5) GATE DMGWIND: PASS
+TAILWHEEL        FAIL       (line 5) GATE TAILWHEEL: FAIL (1)
 
 -- every FAIL row, word for word
-(none)
+DMGCLUSTERS
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+    FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+    FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+
+TAILWHEEL
+    FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+
