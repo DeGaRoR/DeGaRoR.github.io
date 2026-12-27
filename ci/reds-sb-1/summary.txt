@@ -1,1 +1,37 @@
-RUNNING reds-sb-1 (* A0 REDS, slipball-1 branch side) on WORKER-4 since 07:37Z
+RUNNING reds-sb-1 on WORKER-4: line 01 of 8 done; so far PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
+
+gate | its own GATE line (from which log)
+CLOUD                    (not run yet)
+COCKPITCTL               (not run yet)
+COOL                     (not run yet)
+DASH                     (not run yet)
+DMGDETERMINISM           (not run yet)
+ELEC                     (not run yet)
+ENGCONFIG                (not run yet)
+ENGINEDIALS              (not run yet)
+ENGN                     (not run yet)
+FLOATSCLASSIC            (not run yet)
+FLOATSCLASSIC-WATER      (not run yet)
+FLOWNBAKE                (not run yet)
+GAUGECULL                (not run yet)
+GPSFACE                  (not run yet)
+HULL                     (not run yet)
+HYDRODYN                 (not run yet)
+LIGHT                    (not run yet)
+PANEL                    (not run yet)
+PANELGEAR                (not run yet)
+PANELRULES               (not run yet)
+RADIALDIV                (not run yet)
+RECDIVERGE               (not run yet)
+RPM                      (not run yet)
+SIMDIVERGE               (not run yet)
+SIMWORKER                (not run yet)
+SKISEL                   (not run yet)
+WIPLINE                  (not run yet)
+
+DERIVED (not in this list), each list exit and FAIL rows:
+   (not run yet)
+
+FAIL rows, word for word:
+   (none)
