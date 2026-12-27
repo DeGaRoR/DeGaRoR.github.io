@@ -77,6 +77,14 @@ const WATER = (() => {
   const PROTO = (() => { const q = (typeof location !== 'undefined' && location.search && (/[?&]wrefl=(b|c|bc|ring|legacy)(?:&|$)/.exec(location.search) || [])[1]) || null;
     const legacy = q === 'legacy', seaOff = q === 'b' || q === 'c' || q === 'bc';
     return { mode: q, legacy, hull: !legacy && q !== 'c', shadow: !legacy && q !== 'b', seaOff, ring: !legacy && !seaOff }; })();
+  // SUN-MIRROR (the user 26 Dec, live Brutus-3: 'reflections show some pixelated piece ... Pixel thing unacceptable'; the low sun behind the aeroplane): the water
+  // receives the shadows, and three multiplies the shadow into the directional light - the analytic sun glint too. The craft's cascade cut the glint at
+  // its texels (stretched along the grazing sun) and its viewport's edge: squares and stairs of ~25 px where the reflected wing stands in the sun's path
+  // (3080 held frame ABBA: the water's receiveShadow off took them away; the mirror's mips and the sky's HDR did not). The glint is now lit UNSHADOWED and
+  // dimmed by what the MIRROR sees on the reflected ray - the capture's scene against its sky, and the hull's capture (the aeroplane) - at the captures'
+  // resolution: the wing still blocks the sun, without the shadow map's steps. Where the mirror's weight is under 1 (high, far, off) it falls back to the
+  // shadow by that weight - exactly today's where the mirror is off. The column's diffuse keeps the shadow (the aeroplane's shadow on the water). ?sunmir=0 = before
+  const SUNMIR = (typeof location !== 'undefined' && /[?&]sunmir=0(?:&|$)/.test(location.search || '')) ? 0 : 1;
   const NTR = 32;                                                 // trains the uniform array holds (seaFrom makes 32: a swell band and a wind sea drawn from the spectrum, G460.3)
   const TWO_PI = 2 * Math.PI;
 
@@ -253,7 +261,7 @@ const WATER = (() => {
     #ifdef W_HULL
     uniform sampler2D uWHull; uniform mat4 uWHullVP; uniform vec4 uWHull4;   // G2831: the hull-only capture (x weight, y walk cap, z lod per roughness, w plane)
     #endif
-    uniform sampler2D uWMirror; uniform mat4 uWMirrorVP; uniform vec4 uWMirror4; uniform vec2 uWRes; uniform vec4 uWSky; uniform vec4 uWNight; uniform vec4 uWNight2; uniform float uWStretch; uniform vec4 uWGlint; uniform vec4 uWDisc; uniform vec2 uWStrL; uniform vec4 uWStar, uWStar2; uniform float uWMirMax; uniform vec4 uWDirN; uniform vec4 uWLampP[12]; uniform vec4 uWLampC[12]; uniform vec4 uWLampK;   // the planar mirror (G460.11): its capture's view-projection; x: the WEIGHT (G522: 1 under fadeFrom, easing to 0 at maxAgl), y: the slope's walk as a fraction of the view distance, z: the lod per roughness, w: the mirror's plane y (G460.11.9)
+    uniform sampler2D uWMirror; uniform mat4 uWMirrorVP; uniform vec4 uWMirror4; uniform vec2 uWRes; uniform vec4 uWSky; uniform vec4 uWNight; uniform vec4 uWNight2; uniform float uWStretch; uniform float uWSunMir; uniform vec4 uWGlint; uniform vec4 uWDisc; uniform vec2 uWStrL; uniform vec4 uWStar, uWStar2; uniform float uWMirMax; uniform vec4 uWDirN; uniform vec4 uWLampP[12]; uniform vec4 uWLampC[12]; uniform vec4 uWLampK;   // the planar mirror (G460.11): its capture's view-projection; x: the WEIGHT (G522: 1 under fadeFrom, easing to 0 at maxAgl), y: the slope's walk as a fraction of the view distance, z: the lod per roughness, w: the mirror's plane y (G460.11.9)
     vec3 wIblP;   // (G2839, debug view 14: the probe lookup itself, before the mirror's mix)
     float wIblR, wIblR0;   // (G2839, debug views 15 / 17: the lookup's roughness, the material's)
     uniform vec4 uWNear;       // ox, oz, half, on - the near patch's box (the far plane is cut out of it)
@@ -637,10 +645,12 @@ const WATER = (() => {
                 }
                 if (uWStretch > 0.0) mcol = min(mcol, vec3(uWMirMax));   // NIGHT-SHINE: a hot point in the capture must not become a white bar when it is stretched
                 float mmask = smoothstep(0.06, 0.35, mr.a);
+                wCapO = mmask * clamp(2.0 - mr.a, 0.0, 1.0);   // (SUN-MIRROR: what stands on the reflected ray - the scene is alpha 1, the capture's sky 2, nothing drawn 0)
                 // ONE PLANE, ONE BODY (G2830): the capture is the reflection about ITS plane - a lake 38 m over the sea read
                 // through the sea's capture shows the ground at the lake, the sea under a lake's plane is clipped out of
                 // it. A body off the plane keeps the probe; the plane SLIDES between bodies (mirrorPlane), so this is a dissolve
                 float mPlane = 1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWMirror4.w));
+                wCapK = edge * mPlane * uWMirror4.x;
                 iblRadiance = mix(iblRadiance, mcol, mmask * edge * mPlane * uWMirror4.x);   // (G522: x is the altitude fade's weight, so the hand-over to the probe is a dissolve and not a pop)
               }
             }
@@ -681,8 +691,13 @@ const WATER = (() => {
               vec2 huv = hp.xy / hp.w * 0.5 + 0.5;
               if (huv.x > 0.0 && huv.x < 1.0 && huv.y > 0.0 && huv.y < 1.0) {
                 vec4 hr = textureLod(uWHull, huv, material.roughness * uWHull4.z);
+                // SOFT STRENGTH (the user 26 Dec, shown before / after on the water: 'Go with left on the water' - the prototype's look): the aeroplane's reflection
+                // weighted x (1 - roughness)^2, as the prototype; and it is the ONLY source of the aeroplane's reflection while the hull is in the build (mirrorCull:
+                // the aeroplane is never in the mirror's capture then), so its strength cannot step at 30 m, dry to wet or the eye turning (Astra 26 Dec) - it fades
+                // with the hull's own weight from nearAgl to farAgl, a speck by then. The rest of the mirror's scene is unchanged
                 float hk = smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * (1.0 - material.roughness) * (1.0 - material.roughness) * uWHull4.x;
                 iblRadiance = mix(iblRadiance, hr.rgb / max(hr.a, 0.02), hk);
+                wCapO = max(wCapO, smoothstep(0.06, 0.35, hr.a) * (1.0 - smoothstep(1.0, 3.0, abs(vWP0.y - uWHull4.w))) * uWHull4.x);   // (SUN-MIRROR: the aeroplane, out of the mirror under PLANE EVERY FRAME, blocks the sun from the hull's capture)
               }
             }
           }
@@ -699,7 +714,7 @@ const WATER = (() => {
           iblRadiance *= wMeanF; }`)
       .replace('#include <normal_fragment_maps>', '')
       // NIGHT-SHINE: the direct lights' glint faded on the FAR water at deep night (uWDirN.x, frame()): there the analytic highlight of a small moon fell on ripples a pixel cannot draw, white dashes along a far shore (the hero, 5 Nov); the near glitter path stays
-      .replace('#include <aomap_fragment>', 'reflectedLight.directSpecular *= 1.0 - uWDirN.x * smoothstep(uWDirN.y, uWDirN.z, distance(vWP0, cameraPosition));\n#include <aomap_fragment>')
+      .replace('#include <aomap_fragment>', 'if (uWSunMir > 0.5) reflectedLight.directSpecular -= mix(wSunShd, wSunSp * wCapO, clamp(wCapK, 0.0, 1.0));   // (SUN-MIRROR)\nreflectedLight.directSpecular *= 1.0 - uWDirN.x * smoothstep(uWDirN.y, uWDirN.z, distance(vWP0, cameraPosition));\n#include <aomap_fragment>')
       // G794 THE REFLECTION IS THE SURFACE'S, NOT THE COLUMN'S (W-LOOK, the user on the harbour from 40 m: "water feels
       // much too transparent ... I can't even clearly see where the water line lies"). The water is ALPHA-BLENDED with
       // the column's opacity as its alpha, so everything it drew - the body's colour AND the sky's / the mirror's
@@ -728,11 +743,12 @@ const WATER = (() => {
       // It is the KEY light's now (app.js glintVis: the sun's, the moon's when the moon is the key; the terrain along the path x the disc's
       // share over the water's horizon) and it holds at every hour; the day's weight keeps what is the day's look (the lobe, the gain)
       .replace('#include <lights_fragment_begin>', `
-        float wGR = 0.0, wGV = 1.0, wGlR = wRough(0.003 + 0.00512 * uWWind.x);   // (NIGHT-SUN: wGV the key light's visibility from the path, at every hour - 1 in the point and spot loops)
+        float wGR = 0.0, wGV = 1.0, wGlR = wRough(0.003 + 0.00512 * uWWind.x);
+        float wDirF = 0.0, wCapO = 0.0, wCapK = 0.0; vec3 wSunC0 = vec3(0.0), wSunSp = vec3(0.0), wSunShd = vec3(0.0);   // (SUN-MIRROR, below: the glint unshadowed, then dimmed by what the mirror sees)   // (NIGHT-SUN: wGV the key light's visibility from the path, at every hour - 1 in the point and spot loops)
 ` + (typeof THREE !== 'undefined' && THREE.ShaderChunk && THREE.ShaderChunk.lights_fragment_begin || '')
-        .replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); wGR = uWGlint.w; wGV = uWGlint.x;')
+        .replace('getDirectionalLightInfo( directionalLight, directLight );', 'getDirectionalLightInfo( directionalLight, directLight ); wGR = uWGlint.w; wGV = uWGlint.x; wDirF = 1.0; wSunC0 = directLight.color;')
         .replace(/RE_Direct\( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight \);/g,
-          '{ float wR0 = material.roughness; vec3 wDS0 = reflectedLight.directSpecular; material.roughness = mix(wR0, max(wR0, wGlR), wGR); RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); reflectedLight.directSpecular = wDS0 + (reflectedLight.directSpecular - wDS0) * (wGV * mix(1.0, uWGlint.y, wGR)); material.roughness = wR0; } reflectedLight.directDiffuse += directLight.color * saturate(dot(wUpN, directLight.direction)) * BRDF_Lambert(wDiff);'))
+          '{ float wR0 = material.roughness; vec3 wDS0 = reflectedLight.directSpecular; vec3 wCS = directLight.color; float wS = 1.0; bool wSM = wDirF > 0.5 && uWSunMir > 0.5; if (wSM) { wS = dot(wCS, vec3(1.0)) / max(dot(wSunC0, vec3(1.0)), 1.0e-6); directLight.color = wSunC0; } material.roughness = mix(wR0, max(wR0, wGlR), wGR); RE_Direct( directLight, geometryPosition, geometryNormal, geometryViewDir, geometryClearcoatNormal, material, reflectedLight ); vec3 wDd = (reflectedLight.directSpecular - wDS0) * (wGV * mix(1.0, uWGlint.y, wGR)); reflectedLight.directSpecular = wDS0 + wDd; if (wSM) { wSunSp += wDd; wSunShd += wDd * (1.0 - wS); directLight.color = wCS; } material.roughness = wR0; wDirF = 0.0; } reflectedLight.directDiffuse += directLight.color * saturate(dot(wUpN, directLight.direction)) * BRDF_Lambert(wDiff);'))
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
         reflectedLight.indirectDiffuse += (irradiance + iblIrradiance) * BRDF_Lambert(wDiff);`)
       // the debug views are the LAST word: a plain value, no light, no tone map, no AP (the rig reads them back)
@@ -855,7 +871,7 @@ const WATER = (() => {
       uWHull: { value: null }, uWHullVP: { value: new THREE.Matrix4() }, uWHull4: { value: v4() },   // G2831 (prototype b)
       uWDisc: { value: new THREE.Vector4(0, 1, 0, 0) },   // NIGHT-SUN (frame()): xyz the key moon's direction, w the weight of "the disc out of the probe's reflection" (the deep night's ramp; 0 by day)
       uWGlint: { value: new THREE.Vector4(1, 1, 0, 0) },   // LOOK-GLINT (frame()): x the key light's visibility from the glint (NIGHT-SUN: at every hour), y gain, z the hidden sun's cap (r3), w the day's weight
-      uWStretch: { value: 0 }, uWStar: { value: new THREE.Vector4(0, 0, 0, 0) }, uWStar2: { value: new THREE.Vector4(1, 25, 0, 0) }, uWStrL: { value: new THREE.Vector2(1, 1) }, uWMirMax: { value: 1e9 }, uWDirN: { value: new THREE.Vector4(0, 150, 600, 0) },   // NIGHT-SHINE (frame())
+      uWStretch: { value: 0 }, uWSunMir: { value: SUNMIR }, uWStar: { value: new THREE.Vector4(0, 0, 0, 0) }, uWStar2: { value: new THREE.Vector4(1, 25, 0, 0) }, uWStrL: { value: new THREE.Vector2(1, 1) }, uWMirMax: { value: 1e9 }, uWDirN: { value: new THREE.Vector4(0, 150, 600, 0) },   // NIGHT-SHINE (frame())
       uWLampP: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uWLampC: { value: Array.from({ length: 12 }, () => new THREE.Vector4()) }, uWLampK: { value: v4(0) },   // NIGHT-SHINE: lamps()
       uWNight: { value: v4(0) }, uWNight2: { value: new THREE.Vector4(1, 150, 1500, 0) },   // (NIGHT-SUN: uWNight2 the far water's share of the sheen, from / to metres)   // NIGHT-BRIGHT: the sheen's radiance (frame())
       uWSky: { value: v4(1) },   // G2839 x: the probe lookup's lobe scale under the mirror's weight (MIR.skyK; 1 = the GGX lobe of the roughness)
@@ -1264,8 +1280,11 @@ const WATER = (() => {
     // the water meanwhile). Nothing is left out of it; it is a few frames old. Only where that age cannot show: a capture is replaced 2 N frames after it was
     // begun, and over them the eye moves under splitK of its distance to the water (more, as the mirror's weight fades) - 4.5 m at 25 m, looked at
     // side by side, held against fresh: N is the most that allows, inside the capture's guard band; the first one, a cut, a fast turn
-    // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=0 = before
-    split: true, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
+    // = whole at once, as before. Between the two, the read follows the eye (followK: what a pond shows stands beyond it). ?mirsplit=1 = on (off by default since 26 Dec, below)
+    // MIRROR PARTS OFF BY DEFAULT (A0 26 Dec, the user's own rule: the mirror every frame at full resolution - parts broke it quietly since 20 Dec): with the
+    // aeroplane out of the capture (PLANE EVERY FRAME) the whole mirror every frame cost LESS than the parts did (3080 HOME evening taxi ABBA: mirror
+    // 15.6 / 15.9 ms against 17.9 / 18.1, captures shown 100 / 97 % of the frames against 91 / 77). ?mirsplit=1 = the parts, as above
+    split: false, parts: 5, splitK: 0.18, followK: 0.6, part: null, rtB: null, calls0: 0, halves: 0, shown: null,
     // MIRROR EVERY N (WS-575, the user 23 Dec: 'did we try updating the mirror of the water less frequently than every frame?'): ?mirrorevery=N - a whole capture
     // every Nth frame where it would be taken every frame; the frames between show the last one, its read moved with the eye by everyK (mirrorFollow: 1 = the
     // aeroplane, which moves with the eye, stays exact; 0 = what stands still stays exact; ?mirfollow=k). A jump, a turn past the guard band or a new plane
@@ -1294,7 +1313,7 @@ const WATER = (() => {
     cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
-    starsK: 10, starPx: 0.75 };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
+    starsK: 10, starPx: 0.75, craftHull: true };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
   // user: a reflection kept a little longer while the eye has barely moved. The node page (flydiy-node) keeps it off.
@@ -1306,9 +1325,15 @@ const WATER = (() => {
     const qp = /[?&]mirpace=([0-9.]+)(?:&|$)/.exec(S);
     if (qp && +qp[1] > 0) { MIR.pace = true; if (+qp[1] !== 1) MIR.paceK = +qp[1] / 100; }
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
-    MIR.split = !/[?&]mirsplit=0(?:&|$)/.test(S);   // MIRROR PARTS
+    MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
+    // resolution): MIRROR PARTS draws a capture over 2..5 frames, the aeroplane in it - a stale copy under the hull's fresh one (hullRender, every frame),
+    // sliding and snapping under the chase eye. While the hull's capture is on at full weight, the aeroplane is OUT of the mirror's capture (mirrorCull)
+    // and the hull's is drawn at the frame's resolution (HULL.res 1): its reflection is this frame's alone. 3080, HOME evening taxi, ABBA: mirror
+    // 15.7 / 16.1 ms against 21.0 / 19.2 with it in the parts (its ~157 draws leave the big capture). ?mirhullcraft=0 = before (and HULL.res 0.5)
+    if (/[?&]mirhullcraft=0(?:&|$)/.test(S)) MIR.craftHull = false;   // (HULL takes its old size from it, where HULL is made)
     { const c = (/[?&]mircut=([012])(?:&|$)/.exec(S) || [])[1]; MIR.cutQ = c != null; MIR.cut = c !== '0'; MIR.cutCover = c !== '2'; }   // MIRROR CUT (WS-575, mirrorCull + the skip, below): ON by default
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
@@ -1896,7 +1921,8 @@ const WATER = (() => {
       let K = MIR_KIND.get(o); if (!K || K.n !== o.name) MIR_KIND.set(o, K = { n: o.name, flat: MIR_FLAT.test(o.name), thin: MIR_THIN.test(o.name), cut: MIR_CUT.test(o.name) || !!o.userData.rwyLight });
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
-      const own = CRAFT && CRAFT.has(o); if (!o.frustumCulled && !own) return;
+      const own = CRAFT && CRAFT.has(o); if (own && MIR.craftHull && PROTO.hull) return out(o, 4);   // (PLANE EVERY FRAME + SOFT STRENGTH: the hull's capture is the aeroplane's only reflection - never a second, stronger copy in the mirror)
+      if (!o.frustumCulled && !own) return;
       const s = o.boundingSphere || (o.isInstancedMesh || o.isBatchedMesh || !o.geometry ? null : o.geometry.boundingSphere); if (!s) return;
       const e = o.matrixWorld.elements, c = s.center, x = e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12], y = e[1] * c.x + e[5] * c.y + e[9] * c.z + e[13], z = e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14];
       const r = (own ? 4 : 0) + s.radius * Math.sqrt(Math.max(e[0] * e[0] + e[1] * e[1] + e[2] * e[2], e[4] * e[4] + e[5] * e[5] + e[6] * e[6], e[8] * e[8] + e[9] * e[9] + e[10] * e[10]));
@@ -1969,7 +1995,9 @@ const WATER = (() => {
   // a margin), the scene drawn with every top-level object hidden but the aircraft and the lights - alpha 0 around the hull,
   // so the shader keeps the sky (or the lake's mirror) there. Weighted by the aircraft's height over the water (full under
   // nearAgl, gone by farAgl: a speck the wind smears out) and, per pixel, by (1 - roughness)^2.
-  const HULL = { res: 0.5, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 1024, w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
+  const HULL = { res: 1, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 2048,   // (PLANE EVERY FRAME: res 1, maxPx 2048 - was 0.5 / 1024)
+    w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
+  if (!MIR.craftHull) { HULL.res = 0.5; HULL.maxPx = 1024; }   // (?mirhullcraft=0: the hull capture as before PLANE EVERY FRAME)
   const hullTmp = {};
   function hullOff() { HULL.on = false; HULL.w = 0; if (U && U.uWHull4) U.uWHull4.value.x = 0; }
   // HULL-OVER (perf lead, 16 Dec 2026; ?hullover=0 as before): IS THERE WATER WHERE THE REFLECTION WOULD LIE? waterY comes from waterDrawY, which
