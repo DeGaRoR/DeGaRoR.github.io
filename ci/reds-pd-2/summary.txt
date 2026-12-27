@@ -1,5 +1,5 @@
 reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 16 of 22 lines done; updated 06:16:19Z
+RUNNING (WORKER-10, its own container, one lane): 17 of 22 lines done; updated 06:16:24Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -38,9 +38,9 @@ DMGWRECK PASS  | GATE DMGWRECK: PASS
 CERTPACE PASS  | GATE CERTPACE: PASS
 EXPERIENCE PASS  | GATE EXPERIENCE: PASS
 ACCEPT PASS  | GATE ACCEPT: PASS
-CARDDRAG pending (line 17)
-SCENERY pending (line 17)
-ANIMALS pending (line 17)
+CARDDRAG PASS  | GATE CARDDRAG: PASS
+SCENERY PASS  | GATE SCENERY: PASS
+ANIMALS PASS  | GATE ANIMALS: PASS
 GARAGEVIEW pending (line 18)
 SKINMAT pending (line 19)
 DRYHULL pending (line 19)
@@ -70,4 +70,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   LIVERYFRAME SKIPPED-BROWSER
   UILAYER SKIPPED-BROWSER
 
-counts so far: PASS 31 / FAIL 2 / NO VERDICT 0 / SKIPPED 5
+counts so far: PASS 34 / FAIL 2 / NO VERDICT 0 / SKIPPED 5

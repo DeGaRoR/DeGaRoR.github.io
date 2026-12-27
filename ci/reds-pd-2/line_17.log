@@ -1,0 +1,19 @@
+=== SCENERY ===
+17 rows, 21 levels, 227967 L0 tris
+GATE SCENERY: PASS
+=== ANIMALS ===
+6 animals, 10 levels, 34 clips, 26,268 base triangles
+GATE ANIMALS: PASS
+=== CARDDRAG ===
+C census: 234 files, 34 card-like ids - 18 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+
+──────── summary ────────
+SCENERY   PASS     3.3 s
+ANIMALS   PASS     2.0 s
+CARDDRAG  PASS     0.2 s
+total              5.5 s
+wall               3.3 s  (jobs 2)
+
+BATTERY: PASS
