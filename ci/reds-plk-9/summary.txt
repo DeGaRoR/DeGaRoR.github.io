@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (5 of 14 lines done) - PASS 18 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350, claude/plant-look-1, built here, never committed)
+RUNNING - IN PROGRESS (6 of 14 lines done) - PASS 19 / FAIL 2 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350, claude/plant-look-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: these 4 judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt):  DECLINED (A0 REDS, 26 Dec ~23:10Z, asked to run these timing gates in the cloud at the end of the list): this cloud runner's own user rule is node only, no gate with a wall-clock limit, written SKIPPED-TIMING; a peer message cannot change that rule. They need a PC or box session. Skipped: DEPOSITCOST, DRIVE-TRIP, SNOWMUDFX, TOW.
 
@@ -31,7 +31,7 @@ ALTIPORT           FAIL   | GATE ALTIPORT: FAIL (1); GATE ALTIPORT: FAIL (2); GA
     FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
     FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
     FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
-CABINFAR           not run yet
+CABINFAR           PASS
 DMGHEAL            not run yet
 SIMDIVERGE         not run yet
 TOW                SKIPPED-TIMING (a wall-clock row: PERF 'the glider frame with the line under 1.5x + 0.3 ms', _tow_check.js:206)
