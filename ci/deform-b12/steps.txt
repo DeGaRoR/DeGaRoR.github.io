@@ -7,3 +7,8 @@ live HEAD e1957d192a
   _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 04:16:35
   -- container restart ~04:20 cut _dmg_crash_ui_check.js; resumed 04:23:31 on the same live build: live's last 2 gates, then the fix side
   _dmg_crash_ui_check.js rc 0 GATE DMGCRASHUI: PASS 04:49:15
+  _dmg_occupant_check.js rc 0 GATE DMGOCCUPANT: PASS 04:55:28
+fix HEAD e1957d192a
+patched; CR 0
+  build rc 0 04:55:34
+  probe rc 0 05:01:25

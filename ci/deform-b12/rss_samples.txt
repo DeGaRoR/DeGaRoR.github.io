@@ -204,3 +204,41 @@
 04:53:02 13841       03:47  0.0 40332 node tools/_dmg_occupant_check.js
 04:53:32 13875       04:17  109 4834824 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_occupant_check.js --page --out=/tmp/dmgocc_13841_page.json
 04:53:32 13841       04:17  0.0 40332 node tools/_dmg_occupant_check.js
+04:54:02 13875       04:47  114 5249292 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_occupant_check.js --page --out=/tmp/dmgocc_13841_page.json
+04:54:02 13841       04:47  0.0 40332 node tools/_dmg_occupant_check.js
+04:54:32 13875       05:17  120 7717120 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_occupant_check.js --page --out=/tmp/dmgocc_13841_page.json
+04:54:32 13841       05:17  0.0 40332 node tools/_dmg_occupant_check.js
+04:55:02 13875       05:47  122 7966496 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_occupant_check.js --page --out=/tmp/dmgocc_13841_page.json
+04:55:02 13841       05:47  0.0 40332 node tools/_dmg_occupant_check.js
+04:56:02 14289       00:28  150 2020848 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:56:02 14288       00:28  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:56:32 14289       00:58  150 2433464 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:56:32 14288       00:58  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:57:02 14289       01:28  157 2673828 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:57:02 14288       01:28  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:57:32 14289       01:58  157 3305688 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:57:32 14288       01:58  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:58:02 14289       02:28  151 3657276 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:58:02 14288       02:28  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:58:32 14289       02:58  158 4763424 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:58:32 14288       02:58  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:59:02 14289       03:28  158 5163620 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:59:02 14288       03:28  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:59:32 14289       03:58  162 7648856 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+04:59:32 14288       03:58  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:00:02 14289       04:28  159 7849696 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:00:02 14288       04:28  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:00:32 14289       04:58  160 8021100 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:00:32 14288       04:58  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:01:02 14289       05:28  160 8069836 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:01:02 14288       05:28  0.0  1816 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js
+05:01:32 14521       00:07  130 1331252 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:01:32 14520       00:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:02:02 14521       00:37  153 2190564 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:02:02 14520       00:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:02:32 14521       01:07  152 2706852 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:02:32 14520       01:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:03:02 14521       01:37  159 2780828 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:03:02 14520       01:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:03:32 14521       02:07  154 3500744 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:03:32 14520       02:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
