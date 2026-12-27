@@ -2,6 +2,7 @@ RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 0 / FAIL 0 / NO VERDICT 0 / SKI
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
+  hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
 CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
 ATMO          not run yet
 FMIST         not run yet
@@ -37,4 +38,4 @@ NAMES         not run yet
 PILOTS        not run yet
 
 -- steps --
-
+hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
