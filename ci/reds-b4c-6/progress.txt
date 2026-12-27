@@ -1,6 +1,6 @@
-PROGRESS reds-b4c-6 at 2026-12-27T10:54:24Z (WORKER-6): line 6 of 14 running since 10:08:22Z:  at --jobs=2 (3 h cap per job, run_gates_long.js).
+PROGRESS reds-b4c-6 at 2026-12-27T10:54:24Z (WORKER-6): line 6 of 14 running since 10:08:22Z: --only=RWYTREES,RADIALDIV,ARCHETYPES,GAUGECULL,PREMCOOK,PARKED at --jobs=2 (3 h cap per job, run_gates_long.js).
 run_gates: [run_gates] 8/13 jobs done · 
-nothing hung: the gates still print; nothing past its wall (the cap is 3 h; the oldest job is ~47 min).
+nothing hung: 8 of its 13 jobs are done (RADIALDIV, GAUGECULL, PREMCOOK, PARKED PASS; ARCHETYPES 4 shards: PASS, PASS, FAIL, PASS); the 5 RWYTREES shards are left, the first started at 10:53Z. No job is near its 3 h cap; the line has run 46 min. ETA of the list: ~12:15Z; deform-b12c (~25 min) right after, inside 13:30Z.
 
 GATE lines so far in this line:
 GATE RADIALDIV: PASS
