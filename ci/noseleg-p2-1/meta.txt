@@ -1,0 +1,6 @@
+id: noseleg-p2-1
+ref: ea66ee49349103512580928b53d84fddeb8957d2 (claude/ci-input-noseleg-p2-1)
+start UTC: 2026-12-27T03:17:04Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+command: git checkout -f --detach ea66ee4934 && cd flyDiy && bash ci_input/noselegp2/job.sh /tmp/claude-0/s/877877209957/scratchpad/nlp2_out

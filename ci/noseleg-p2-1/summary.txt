@@ -1,0 +1,1 @@
+RUNNING - noseleg-p2-1 at [CLOUD] WORKER-9 since 2026-12-27T03:17:04Z, on ea66ee49349103512580928b53d84fddeb8957d2; job.sh as written. steps.txt is pushed as it goes.
