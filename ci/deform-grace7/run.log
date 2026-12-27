@@ -2,3 +2,10 @@ HEADCHECK git rev-parse HEAD = 31a86fb5805992d1f2d663df04bdefdc221008b3 = the jo
 MASTERFETCH origin/master = d33acdc92add8539aa7f694afcf668b2d31b4bf0 (2026-12-27T18:40:36Z)
 === CMD 2026-12-27T18:40:36Z: W=$PWD; O=$W/ci/deform-grace7; mkdir -p $O; git rev-parse HEAD > $O/head.txt; echo "RUNNING deform-grace7 (started $(date -u +%T)): claude/scratch-deform-grace7 31a86fb58 (gear-only SPAWN-GRACE, the ready deform-spawngrace-3, base d33acdc92a), bash ci_tools/deform-grace7/run.sh as written, from the repo root, built in place (never committed); P1 pushed at PARTIAL, then DONE" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W deform-grace7 RUNNING > /dev/null 2>&1; ( bash ci_tools/deform-grace7/run.sh > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; until grep -q '^PARTIAL' $O/summary.txt 2>/dev/null || ! kill -0 $P 2>/dev/null; do sleep 20; done; grep -q '^PARTIAL' $O/summary.txt && { cp $O/summary.txt $O/summary_partial.txt; bash /tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh $W deform-grace7 "P1 PARTIAL" > /dev/null 2>&1; echo "P1 PARTIAL pushed $(date -u +%T)"; }; wait $P; tail -1 $O/run_sh.out; cp $O/summary.txt $O/run_summary.txt; git status --short | grep -v "^??" | head -5
 P1 PARTIAL pushed 19:40:43
+run.sh exit 0 21:48:09
+ M ci/deform-grace7/eqv_base_2.err
+ M ci/deform-grace7/eqv_base_2.jsonl
+ M ci/deform-grace7/eqv_base_3.err
+ M ci/deform-grace7/eqv_base_3.jsonl
+ M ci/deform-grace7/run.log
+=== CMD exit=0 2026-12-27T21:48:09Z

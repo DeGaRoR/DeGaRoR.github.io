@@ -1,0 +1,6 @@
+rows base 264 gear-only 264 | identical 259 | differ 5
+  cured? list:12 dc3_2026-10.json [cert stand] base y 993 b 0 | gear-only y 0 b 0
+  cured? list:129 beaver_c-iyuk_2026-12-10.json [cert stand] base y 698 b 0 | gear-only y 0 b 0
+  cured? list:13 stol_cub_showcase.json [cert stand] base y 203 b 0 | gear-only y 0 b 0
+  cured? list:47 carbon_cub_ss.json [cert stand] base y 50 b 0 | gear-only y 0 b 0
+  cured? list:54 ruckus_2026-11-09.json [cert stand] base y 19 b 0 | gear-only y 0 b 0
