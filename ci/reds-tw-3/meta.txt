@@ -15,3 +15,5 @@ line 1 start 2026-12-27T15:31:58Z
 line 1 end 2026-12-27T15:32:02Z exit 0
 line 2 start 2026-12-27T15:32:04Z
 line 2 end 2026-12-27T15:32:04Z exit 0
+line 3 start 2026-12-27T15:32:06Z
+STOPPED 2026-12-27T16:41:19Z on line 3 again: * Planes relays that REDS has closed this count (planes-piper-fl-1 runs in its place); W8 keeps the partial logs (line_3_part2_stopped.log: 8 of 14 DERIVED planes finished) and asks A0 to confirm DROP or RESUME; the plane running at the stop was killed, not a verdict
