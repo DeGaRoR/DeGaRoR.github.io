@@ -1,0 +1,6 @@
+# w15to-3 (* A0 REDS, by message 27 Dec): tree 92fb884e3f2713cb5c0c85359f314149ca8b8de1 (claude/pilot-w15to-3); bash from flyDiy/
+node tools/build.js   # testing only, NEVER commit
+node tools/_w15preset_probe.js --fly=w15,w13 2>&1 | tee probe.txt
+node tools/_slopeto_check.js --selftest
+node tools/_slopeto_check.js --show
+node tools/_w15preset_check.js --show

@@ -1,0 +1,12 @@
+w15to-3: FAIL. Tree 92fb884e3f2713cb5c0c85359f314149ca8b8de1 (claude/pilot-w15to-3); build OK, local only, never committed.
+  line_01 build                                         exit 0
+  line_02 A1 _w15preset_probe.js --fly=w15,w13          exit 0 (1253 s; the probe's output is the log, probe.txt = the same tee, not committed)
+  line_03 A3 _slopeto_check.js --selftest               exit 1: NOT the expected PASS. "GATE SLOPETO: FAIL (selftest: the cure off still passes - the gate
+          cannot see it)": the case's own premise failed - "FAIL T-RUEX @ w15 UP (746 m) u: the roll IS uphill ..." and "(selftest: the roll was not uphill -
+          the wall did not turn it; the red below proves nothing)". The T-RUEX took off -hdg from [1041.4,-9048.7] with the cure off.
+  line_04 A2 _slopeto_check.js --show                   exit 1: GATE SLOPETO: FAIL (10) - the same w15 UP 'u' row (not uphill with the cure ON either), the
+          taildragger at nv_strip 150 m and w18 151 m (rejected, out of runway, a+b), T-RUEX at w16 176 m (a+b, no run read: null), the taildragger at w16
+          (a+b+c: ABORT, broke true).
+  line_05 A4 _w15preset_check.js --show                 exit 1: GATE W15PRESET: FAIL (1) - 22 ok, 1 failed: "(c) the same clutter as COOKED solids moves the
+          line-up on at least one strip ... (0 of 21 moved)".
+Every FAIL row word for word: summary.txt; each line's full log: line_NN.log.
