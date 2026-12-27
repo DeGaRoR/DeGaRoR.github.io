@@ -163,6 +163,15 @@ const station = (i, name) => [name, [
                   { when: P => +P.s1On, absent: 0 }]] : []),
   ...(i === 1 ? [['s1Ul', 'ultralight wheel (built for ~250 kg)', 0, 1, 1, ['off', 'on'],
                   { when: P => +P.s1On && !(+P.s1X > 0.01) && Math.round(+P.s1Leg) !== 3 && !GEAR_RETRACTABLE(P), absent: 0 }]] : []),
+  // STEER-2 (A0 27 Dec; the user: "well initialized, then a slider in the garage if required to adjust manually"): THE STEERING
+  // ANGLE at full pedal, at speed (39_ground_path steerMax: the walking-pace angle stays today's, or this when larger). Ticked =
+  // absent = computed from the wheelbase and the span (steerAutoDeg, the row shows it); untick to set it by hand
+  // (spec.gear.steerDeg, _cage_join). Shown ONLY under ?steer=new - live flies today's constant and a row that did nothing would
+  // confuse everyone. A steering third wheel only (a tricycle's nose, a steerable or lockable tail; not fixed, not a skid)
+  ...(i === 2 ? [['s2SteerDeg', 'steering angle at full pedal (deg)', 2, 45, 0.5,
+                  { when: P => typeof window !== 'undefined' && window.FLYDIY_STEER === 'new' && +P.s2On && Math.round(+P.s2Steer || 1) <= 2,
+                    follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_STEER_AUTO === 'function' ? window.FLYDIY_STEER_AUTO() : null),
+                    followTitle: 'auto - from the wheelbase and the span (the pedal-only turn about 0.8 spans wide); untick to set it by hand' }]] : []),
   ...(i === 2 ? [['s2Nose', 'spring at', 0, 1, 1, ['the tail', 'the nose (a nose skid)'],
                   { when: P => +P.s2On && Math.round(+P.s2Leg) === 3 && !+P.boomTwin }]] : []),
   // G3503 (DC3-BUILD): the half track to 3.2 m, the wheel to 0.65 m and the leg drop to

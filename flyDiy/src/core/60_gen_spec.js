@@ -5792,7 +5792,7 @@ function genSpecMerge(base, over) {
 // THE CHINOOK STOL (the user, 19 Dec: "the tail wheel ... keeps breaking ... the physics build the wrong structure I think"): its tail went
 // from the oleo strut back to the leaf spring, and the merge kept the strut: a rigid steel leg, every spring row unheard. The rest of the
 // rows the join writes only when chosen (tools/_cage_join.js: each `else delete spec.gear.X`) had the same hole
-const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook'];
+const GEN_JOIN_GEAR_WHEN_CHOSEN = ['twMode', 'twSwivel', 'brakes', 'twOleo', 'twLeaves', 'vTip', 'retract', 'lever', 'stiffness', 'sink', 'towHook', 'steerDeg'];   // (STEER-2: steerDeg)
 
 // ---- helpers ------------------------------------------------------------
 function genClone(o) {
@@ -7167,6 +7167,8 @@ function clampSpec(spec) {
   if (S.gear.twSwivel === true && S.gear.twMode == null) S.gear.twMode = 'lock';
   delete S.gear.twSwivel;
   if (!['lock', 'fixed', 'skid'].includes(S.gear.twMode)) delete S.gear.twMode;
+  // STEER-2: the steering angle set by hand (the garage row s2SteerDeg, ?steer=new): 2-45 deg, else no key (computed: 39_ground_path)
+  if (S.gear.steerDeg != null) { const v = +S.gear.steerDeg; if (Number.isFinite(v) && v > 0) S.gear.steerDeg = Math.min(45, Math.max(2, v)); else delete S.gear.steerDeg; }
   // (19 Dec) a saved build that still carries the strut its own cage no longer draws (the merge's hole, GEN_JOIN_GEAR_WHEN_CHOSEN): the
   // cage is the aeroplane - the style row absent IS the leaf spring (GEN_LEVER_ROW_OFF)
   if (S.gear.twOleo && S.cage && typeof S.cage === 'object' && Math.round(+(S.cage.s2_twStyle != null ? S.cage.s2_twStyle : S.cage.twStyle) || 0) !== 1) {

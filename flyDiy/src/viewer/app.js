@@ -5482,6 +5482,15 @@
     if (so && so.twAng && so.twState) return so.twAng[0];
     return tws * (dr || 0);
   }
+  // STEER-2: the steering factor the drawing turns the third wheel by - under ?steer=new the solver's own (39_ground_path
+  // steerMax at the ground speed, signed as twSteer); live, def.params.twSteer as every drawing read it (the same number)
+  function twSteerDrawn(def) {
+    const tws = (def && def.params && typeof def.params.twSteer === 'number') ? def.params.twSteer : 0.5;
+    if (window.FLYDIY_STEER !== 'new' || typeof steerMax !== 'function' || !def || !def.nodes) return tws;
+    let V = 0;
+    try { const cv = typeof sim !== 'undefined' && sim && typeof sim.cgVel === 'function' ? sim.cgVel() : null; if (cv) V = Math.hypot(cv[0], cv[2]); } catch (e) { V = 0; }
+    return Math.sign(tws) * steerMax(def, V);
+  }
   // ROW 8 / 13 / 14 (PERF-LEAD 23 Nov: after the Cub's nose-down impact the frames ran at 5 a second for 13 s, the
   // recorder's 'scene' slot +115-142 ms each): THE BREAK PATH'S OWN CLOCK - the four damage calls of poseModel and two
   // steps inside brkCage, summed and their worst kept; a ring of the last 900 frames that did damage work (t, gen,
@@ -6186,8 +6195,7 @@
       if (r.pinCastor && model.castorRig && r.pin) {
         const c = model.castorRig;
         const L = nodeLocal(c.idx), r0 = c.rest0 || L;
-        const tws = (def && def.params && typeof def.params.twSteer === 'number')
-          ? def.params.twSteer : 0.5;
+        const tws = twSteerDrawn(def);   // (STEER-2: live, def.params.twSteer as before)
         const up = c.axis && c.axis[1] < 0 ? -1 : 1;
         const a = -tws * (link.dr || 0) * up;
         const qx = r.pin[0] - c.pivot[0], qy = r.pin[1] - c.pivot[1], qz = r.pin[2] - c.pivot[2];
@@ -6262,8 +6270,7 @@
           // so the sense survives it. Written as -twSteer*dr about +y and
           // projected onto the swivel's own direction; a nosewheel's negative
           // twSteer falls out of the same line.
-          const tws = (def && def.params && typeof def.params.twSteer === 'number')
-            ? def.params.twSteer : 0.5;
+          const tws = twSteerDrawn(def);   // (STEER-2: live, def.params.twSteer as before)
           const up = c.axis[1] < 0 ? -1 : 1;
           // G3800 (TAILWHEELS): the fork as the solver has it (30_solver twLine: out.twState / twAng) - the rudder's
           // while it steers, its own track while it castors, straight when locked or fixed (a skid has no fork)
@@ -6279,7 +6286,7 @@
     // drawing's own table (castorUnit, the scissor solved over the stroke) at the stroke the wheel node reads: its travel
     // up the strut's axis from the drawn, relaxed place. Every pin stays a pin at every stroke and every steering angle
     if (model.pc6Rigs) {
-      const tws = (def && def.params && typeof def.params.twSteer === 'number') ? def.params.twSteer : 0.5;
+      const tws = twSteerDrawn(def);   // (STEER-2: live, def.params.twSteer as before)
       const sA = twDrawnAng(tws, link.dr);                   // (WS-076: the slider's angle, the collar's and the V's: one)
       const Q = PC6Q || (PC6Q = { y: new THREE.Quaternion(), r: new THREE.Quaternion(), a: new THREE.Vector3(), b: new THREE.Vector3(), o: new THREE.Vector3() });
       for (const r of model.pc6Rigs) {
@@ -24836,6 +24843,12 @@
   // G1898: ?damage=1|0 - the damage layer for this page's flights (and the worker's, through its init), ahead of
   // GEN_DAMAGE_DEFAULT; a build's own params.damage still wins
   try { const m = /[?&]damage=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_DAMAGE = m[1] === '1'; } catch (e) {}
+  // STEER-2 (A0 27 Dec): ?steer=new|live - the steering wheel's angle from the design and less of it with speed (39_ground_path
+  // steerMax), the yaw's small dead band, the garage's steering row; live (the default, no parameter) is today's to the bit.
+  // The page's sims read it at their making, the worker's through its init (sim_link)
+  try { const m = /[?&]steer=(new|live)(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_STEER = m[1]; } catch (e) {}
+  // (the garage row's follow: the computed angle of the aeroplane on the stand, degrees)
+  window.FLYDIY_STEER_AUTO = () => (def && def.nodes && typeof steerAutoDeg === 'function' ? Math.round(steerAutoDeg(def) * 2) / 2 : null);
   // AEROSTEP (dev, the user's test 22 Dec: the old stepping and the new on the same build): ?aerostep=1 the air every substep, 3 the shipped
   try { const m = /[?&]aerostep=([1-6])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_AEROSTEP = +m[1]; } catch (e) {}
   // PHYS2 (Perf Lead 23 Dec, the HP's A/B on one page): ?phys2=0 the old snapshot (every path copied each time) and the old sweeps

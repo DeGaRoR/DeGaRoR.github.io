@@ -222,6 +222,11 @@ function makeSim(def, world) {
   // WS-068: a rod boom's frame turns with its box (genAttFrame); null - every other build - is the old frame, every byte
   const ATT = genAttFrame(def), ATTB = new Array(9);
   const P_ = def.params;
+  // STEER-2: under ?steer=new (FLYDIY_STEER at the sim's making: the page's URL, the worker's init, a gate's env) the third
+  // wheel turns by steerMax(def, ground speed) x the pedal (39_ground_path), the angle read once a frame (step); live, every
+  // line reads P_.twSteer exactly as before (the ternaries below take that branch, bit for bit)
+  const STEER_NEW = typeof steerNewOn === 'function' && steerNewOn();
+  let twEff = P_.twSteer;
   const PP = POWERPLANTS[P_.powerplant];
   // The PROP may be the aeroplane's own rather than the powerplant's: a GARAGE
   // build chooses its disc, and every prop number below is then synthesised from
@@ -1860,7 +1865,7 @@ function makeSim(def, world) {
     skiSoft = SO !== undefined;
     const dS = gy + c.hS - p[i3+1], dT = c.kind === 'plain' ? -1 : gy + c.hT - p[i3+1];   // (the wheel pass's own arithmetic: a tyre element is its wheel, bit for bit)
     let hx = -xAft[0], hz = -xAft[2];
-    if (c.third) { const s = P_.twSteer * ctl.dr, cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
+    if (c.third) { const s = (STEER_NEW ? twEff : P_.twSteer) * ctl.dr, cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
                    const nx = hx*cs - hz*sn_, nz = hx*sn_ + hz*cs; hx = nx; hz = nz; }
     const hL = hyp2(hx, hz) || 1e-9; hx /= hL; hz /= hL;
     const lx = -hz, lz = hx, vr_ = v[i3]*hx + v[i3+2]*hz, vl = v[i3]*lx + v[i3+2]*lz;
@@ -5005,7 +5010,7 @@ function makeSim(def, world) {
     // WS-076: the drawn fork of a tail wheel OFF the ground (twLine runs only on a contact) is its arm's, the springs'
     // (a readout: out.twAng only - the drawing reads it in every state, app.js twDrawnAng)
     if (TWL !== null) for (let q = 0; q < (TW2 >= 0 ? 2 : 1); q++) {
-      if (TWL.on[q] === 0 && TWL.st[q] === 0 && TWL.rl[q] === 0) out.twAng[q] = P_.twSteer * ctl.dr;
+      if (TWL.on[q] === 0 && TWL.st[q] === 0 && TWL.rl[q] === 0) out.twAng[q] = (STEER_NEW ? twEff : P_.twSteer) * ctl.dr;
       TWL.on[q] = 0;
     }
     for (let i = 0; i < n; i++) {
@@ -5085,7 +5090,7 @@ function makeSim(def, world) {
         let hx = -xAft[0], hz = -xAft[2];
         if (isTW) {
           // measured: matches nose-left convention (G3800: a taildragger's tail contact flies its law, twLine)
-          const s = TWL ? twLine(twQ, i3, hx, hz, P_.twSteer * ctl.dr, Fn, iCnT > 0 ? 1 / iCnT : TYRE_CN.tailwheel, dt) : P_.twSteer * ctl.dr;
+          const s = TWL ? twLine(twQ, i3, hx, hz, (STEER_NEW ? twEff : P_.twSteer) * ctl.dr, Fn, iCnT > 0 ? 1 / iCnT : TYRE_CN.tailwheel, dt) : (STEER_NEW ? twEff : P_.twSteer) * ctl.dr;
           const cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
           const nx = hx*cs - hz*sn_, nz = hx*sn_ + hz*cs;
           hx = nx; hz = nz;
@@ -5354,6 +5359,7 @@ function makeSim(def, world) {
     // velocity now (stats().bad, the flight's 'sim-diverged'), the frame still returning as before
     if (!(sub > 0) && !VG.fault) VG.fault = { why: 'substeps', node: -1, v: NaN, t: simT };
     const dt = dtFrame / sub;
+    if (STEER_NEW) { const cv = cgVel(); twEff = Math.sign(P_.twSteer || 0.5) * steerMax(def, Math.hypot(cv[0], cv[2])); }   // STEER-2 (new only)
     if (softLive) { out.softZ = 0; out.softF = 0; SOFTW[0] = SOFTW[1] = SOFTW[2] = SOFTW[3] = 0; softLive = false; }   // SNOW-MUD: the soft layer's readouts (out.softZ / softF) are the frame's
     if (GR !== null) gearStep(dtFrame);              // RETRACT-1: the gear moves once a frame
     if (SKI !== null) skiStep(dtFrame);              // SKIS: the wheel-ski's selector and the skis' pitch
