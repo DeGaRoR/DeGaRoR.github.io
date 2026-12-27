@@ -1,0 +1,4 @@
+JOB deform-mount5cert (* Deform via * A0 REDS; DMGCERT times a cache: nothing else ran beside it); out claude/ci-results-deform-mount5cert
+start 2026-12-27T21:08:11Z; RUNNING
+fresh detached worktree at c64c26664b79465906cc95bafc17cb0f71268c38 (claude/ready/deform-mount-1), HEAD checked; cd flyDiy && node tools/build.js (never committed) && node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGCERT (run1.log); on FAIL once more alone (run2.log); still red: master d33acdc92add8539aa7f694afcf668b2d31b4bf0, own fresh worktree, built (master.log)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
