@@ -1,4 +1,4 @@
-RUNNING BROWSER V4 1 (so far: PASS 6 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+BROWSER V4 1 DONE: PASS 6 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0
 browser-v4-1: ref 1f54c4e357063b27a04859c06bb21b45ba1330f2; browser-v4-1 (A0 REDS, A0's order): the 7 gates that launch their own Chrome, on Brutus-4 v4 1f54c4e35 (claude/ci-input-brutus4-4), own worktree, SOURCES ONLY: built here, never committed; list claude/reds-full-jobs 85a2f8e988 b4c/browser-v4-1.txt, every line in order, one gate at a time --jobs=1, DMGGLASS first; a push after every line (= after every gate); a gate that cannot read under SwiftShader is reported as such, never a pass; 7 gates in 12 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L12.log (one per line), R_<gate>.log (retries).
 LINE 1/13 start 13:46:10: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-4
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -25,6 +25,8 @@ LINE 11/13 start 14:09:42: node tools/run_gates.js --no-build --jobs=1 --verbose
 LINE 11 exit 0 | memory kills 0 | GATE lines: 1
 LINE 12/13 start 14:10:57: node tools/run_gates.js --no-build --jobs=1 --verbose --only=PROGRAMS
 LINE 12 exit 0 | memory kills 0 | GATE lines: 1
+LINE 13/13 start 14:11:05: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed); run_gates.js changed: no
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   DMGGLASS         PASS
