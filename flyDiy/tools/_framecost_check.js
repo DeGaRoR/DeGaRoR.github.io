@@ -592,6 +592,19 @@ const ALLOW = [
   { key: 'boot/garage:compile/draws.total', build: 'cub', rise: 269, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
   { key: 'boot/garage:compile/draws.total', build: 'cessna', rise: 267, why: 'WS-549: the game boots into the showcase evening the user asked for (red on the bare brutus-1 tip ca43f895e6 too, the same values: brutus-1\'s own, not the pre-warm)', g: 'WS-549' },
   { key: 'boot/garage:compile/three.frustumTests', build: '*', rise: 225, why: 'WS-549: the game boots into the showcase evening the user asked for (green on master 9bc7a13a5 - fcmaster-1 - and red by +225 on the brutus-1 tip 3456d75dfa in wx-warm-7, cub and cessna alike: brutus-1\'s own compile, A0 Assist\'s standing go)', g: 'WS-549' },
+  // G4183 (SMALL-SKIN, b04 - the user's demo 26 Dec: "the co-pilot's face jitters, worse with flight time"; claude/ready/picfix-skin-1,
+  // Brutus-4): each crew SkinnedMesh draws with its bind inverse in the character's root (_cage_char.js smallSkinMesh), set by an
+  // onBeforeRender / onBeforeShadow and put back by an onAfterRender / onAfterShadow around every draw of every body part - one pair
+  // per part drawn (Cub: one person, 4 parts; Cessna: two people, 10). Three uploads bindMatrix / bindMatrixInverse on every skinned
+  // draw already: no GL call is added. Measured (box CPU, three r186): 0.20 us a pair, 2 us a frame for the Cessna's ten
+  { key: 'stand/cb.onBeforeRender', build: 'cub', rise: 4, why: 'SMALL-SKIN (b04): the crew\'s bind inverse in the root around each body part\'s draw - 1 person, 4 parts', g: 'G4183' },
+  { key: 'stand/cb.onAfterRender', build: 'cub', rise: 3, why: 'SMALL-SKIN (b04): the crew\'s bind inverse put back after each body part\'s draw - 1 person', g: 'G4183' },
+  { key: 'taxi/cb.onBeforeRender', build: 'cub', rise: 4, why: 'SMALL-SKIN (b04): the crew\'s bind inverse in the root around each body part\'s draw - 1 person, 4 parts', g: 'G4183' },
+  { key: 'taxi/cb.onAfterRender', build: 'cub', rise: 3, why: 'SMALL-SKIN (b04): the crew\'s bind inverse put back after each body part\'s draw - 1 person', g: 'G4183' },
+  { key: 'stand/cb.onBeforeRender', build: 'cessna', rise: 10, why: 'SMALL-SKIN (b04): the crew\'s bind inverse in the root around each body part\'s draw - 2 people, 10 parts', g: 'G4183' },
+  { key: 'stand/cb.onAfterRender', build: 'cessna', rise: 9, why: 'SMALL-SKIN (b04): the crew\'s bind inverse put back after each body part\'s draw - 2 people', g: 'G4183' },
+  { key: 'taxi/cb.onBeforeRender', build: 'cessna', rise: 10, why: 'SMALL-SKIN (b04): the crew\'s bind inverse in the root around each body part\'s draw - 2 people, 10 parts', g: 'G4183' },
+  { key: 'taxi/cb.onAfterRender', build: 'cessna', rise: 9, why: 'SMALL-SKIN (b04): the crew\'s bind inverse put back after each body part\'s draw - 2 people', g: 'G4183' },
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
