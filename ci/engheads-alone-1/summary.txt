@@ -1,1 +1,8 @@
-RUNNING engheads-alone-1: started 2026-12-27T15:00:24Z on WORKER-7; tree a5d7d649bee8e0d25db41dbf9ed3c306165183da (HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da; a fresh worktree of the v3c-6f tree, built here, never committed); ENGHEADS-PAGE alone, --jobs=1
+DONE engheads-alone-1: GATE ENGHEADS-PAGE: PASS (alone, --jobs=1; 15:01Z-15:13Z; peak ~8.4 GB; 0 OOM kills)
+  tree a5d7d649be (a fresh worktree of the v3c-6f tree: checked out -f, HEAD checked before and after, built rc 0, never committed). Its first ~40 s overlapped leftover processes of my paused truexg-3 master run (killed at 15:01Z); then alone.
+
+== GATE line:
+GATE ENGHEADS-PAGE: PASS
+== FAIL rows: none
+
+whole log: gates.log; meta.txt
