@@ -1,0 +1,13 @@
+# JOB reds-v3c-9: ref=a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 count (v2 minus deform-spawngrace-2 856f1b8187; every solver gate not yet read, the 32 whose numbers moved on 856f, the v2 readers, the unread rest), A0 27 Dec: 10 lists of equal length by last night's seconds; ~75 min; build first, never commit)
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
+node tools/build.js   # testing only, NEVER commit
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 58; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGGEAR,SIMWORKER-PAGE,TERRAINMATCH,SKISARDENT,PARKED,PATCHWORKER
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEWALK,ENGINELESS,ACCEPT,ENGCONFIG,BEAMSIMD,ENGN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COCKPITCTL,COVERIDLE,FOG,VIEW,BUGBATCH,ONEWAYLAND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEBACK,INPUT,HINGE,MUDLADDER,SAILPLANE,STRUTOPT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MIXLEAD,CERTGATES,FIN,ANIMOTION,TREES,WEATHERPLAN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIGHT,LIVERY10,PROCURE,LIVERYSTROKE,BUILD,FLEET
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SURF,CABIN,STOREDRAW,PWA,GARAGEFIRST,SCENES
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SMALLFAR,BLUEPRINT
