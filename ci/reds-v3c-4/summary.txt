@@ -1,4 +1,4 @@
-RUNNING reds-v3c-4 on WORKER-4: line 04 of 12 done; so far PASS 6 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-4 on WORKER-4: line 05 of 12 done; so far PASS 6 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-4.txt @ d2c9f65279 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -49,10 +49,11 @@ TOTEM                    (not run yet)
 CAGEFIT                  (not run yet)
 
 DERIVED, 1 of its 44 lists (53) (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
-   (not run yet)
+   ## DERIVED list:53
+   ## exit 0
 
 FAIL rows, word for word:
 BUILT (line01.log):
    (no FAIL row printed; see the log)
 WINGFLEX (line04.log):
-   (no FAIL row printed; see the log)
+     FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
