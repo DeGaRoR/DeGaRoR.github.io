@@ -58,3 +58,10 @@
 {"n":113,"f":"cessna_stol_2026-12-07.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"f9e25b1b6fb2e0ed","fin":true}
 {"n":113,"f":"cessna_stol_2026-12-07.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"438eec5246d52984","fin":true}
 {"n":113,"f":"cessna_stol_2026-12-07.json","c":"cert","m":"crash","y":3302,"b":15,"br":["AXLEL-AXLER","AXLEL-S1BL","AXLEL-S2BL","AXLEL-S1BR","AXLER-S1BR","AXLER-S2BR","AXLER-S1BL","AXLEL-S1TL","AXLER-S1TR","TW-S0BL","TW-S0BR","TW-MNTBL","TW-MNTBR","TW-S1BL","TW-S1BR"],"h":"159e90080ea4cbfa","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"1c0ae7b640e83345","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"8e33d40881abac6b","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"e34c4dafe1ab5396","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"1c0ae7b640e83345","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"8e33d40881abac6b","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"cert","m":"crash","y":2945,"b":6,"br":["TW-S0BL","TW-S0BR","TW-S0TL","TW-S0TR","TW-S1BL","TW-S1BR"],"h":"16c93cc463937a0e","fin":true}
+{"done":true,"shard":" [shard 0/4]"}

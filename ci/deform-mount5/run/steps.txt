@@ -3,3 +3,4 @@ build rc 0 20:53:40
   probe done 20:56:16
   gates rc 0 22:07:51
   eqv cure 1/4 rc 0 22:16:45 67 lines
+  eqv cure 0/4 rc 0 22:18:18 67 lines
