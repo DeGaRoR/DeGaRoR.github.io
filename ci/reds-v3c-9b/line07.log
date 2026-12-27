@@ -1,0 +1,218 @@
+[run_gates] 0/6 jobs done · running COCKPITCTL 30 s, ONEWAYLAND 30 s
+[run_gates] 0/6 jobs done · running COCKPITCTL 60 s, ONEWAYLAND 60 s
+[run_gates] 0/6 jobs done · running COCKPITCTL 90 s, ONEWAYLAND 90 s
+[run_gates] 0/6 jobs done · running COCKPITCTL 120 s, ONEWAYLAND 120 s
+[run_gates] 1/6 jobs done · running COCKPITCTL 150 s, BUGBATCH 26 s
+[run_gates] 1/6 jobs done · running COCKPITCTL 180 s, BUGBATCH 56 s
+=== COVERIDLE ===
+GATE COVERIDLE: PASS
+=== FOG ===
+GATE FOG
+  ok   both the GLSL closed form and its CPU mirror are present
+  ok   the mirror keeps the both-below branch
+  ok   the mirror keeps the both-above branch
+  ok   the mirror keeps the top-plane crossing
+  ok   the mirror counts the in-cloud slab too - the case where the contract pays most
+  ok   transmittance never RISES with distance
+  ok   transmittance never RISES with density
+  ok   no mist is no extinction, at any distance
+  ok   at rh 0.98 the level ground is gone inside 3 km (2.11 km)
+  ok   a summit stands far longer than the ground does (26.9 km vs 2.11) - so a cut sized off the GROUND would shear the skyline
+  ok   from above the lid the mist limits nothing, and the contract must not cut
+  ok   the contract is apply/release, not a standing state
+  ok   app.js applies it for the MAIN camera
+  ok   app.js releases it in the same frame
+  ok   it brackets the water's mirror capture from OUTSIDE (the water session's ruling): apply, then the capture, then the main render, then release
+  ok   the state is readable (WF.vis.applied) so another pass can assert it
+  ok   the per-mesh test asks ATMO, not an authored number
+  ok   the test aims at the highest GROUND a mesh holds, never at its bounding sphere (which is a point in the sky)
+  ok   the contract never reads the authored visibility
+  ok   GRAPHICS carries the draw-distance row
+  ok   every preset names it
+  ok   it is live - no restart
+22 checks, 0 failed
+GATE FOG: PASS
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== COCKPITCTL ===
+A. the picks (app.js, the join)
+  ok    the ctlMove pick: its regex and its key, as app.js writes them
+  ok    every lever the hand should take is a pick, with its own key (engines 2-4, the blue handle); nothing else
+  ok    the static controls' grips (data.ctlSpots) become unseen pick pads with their key
+  ok    the join carries CAGE_CREW.spots into the payload (no row when there is none: old payloads as they were)
+B. the picks fire their actions (cockpit.js, input.js)
+  ok    engine levers untouched: every engine on the main throttle | [1,1,1,1]
+  ok    engine 2's lever: a click takes hold of it
+  ok    engine 2's lever dragged back half way: ctl.eng[1].thr 0.5, engine 1 still the main throttle's | [1,0.5,1,1]
+  ok    engine 4's lever dragged to idle: ctl.eng[3].thr 0, engines 2 and 3 as they were | [1,0.5,1,0]
+  ok    the blue handle: a click a fifth out | 0.2
+  ok    the blue handle: five clicks full out, the sixth back in | 1 -> 0
+  ok    the blue handle dragged 90 px up: 0.6 out, and ctl.airbrake carries it | 0.6
+  ok    the hand brake lever: a click sets the parking brake
+  ok    the hand brake lever: ...and the frame holds the mains (ctl.brake 1) | 1
+  ok    the hand brake lever: a second click releases it
+  ok    a fuel build: the selector at OFF stops the engine (the valve, as before)
+  ok    a battery build: the fuel selector's key does nothing (no valve) | did false, fuel 3 -> 3
+  ok    a battery build: a selector at OFF never stops the motor | []
+E. the options' knobs fire the keys' steps (cockpit.js, input.js, the linkage, the solver)
+  ok    the water rudders' knob: AUTO -> UP (ctl.wr 0) | 0
+  ok    the water rudders' knob again: DOWN (ctl.wr 1) | 1
+  ok    the tailwheel lock's knob: unlocked (ctl.twLock 0) | 0
+  ok    the water dump's knob: open (ctl.dump 1) | 1
+  ok    the emergency extension's knob: blown down (ctl.gearEmg 1, the handle DOWN) | {"gearEmg":1,"gear":1}
+  ok    the tow release's knob: the towRelease step fires
+  ok    a fixed gear: the emergency step writes nothing (no gear key, none given) | ["thr","brake","eng","airbrake","de","da","dr","brakeD","wr","twLock","flap"]
+  ok    the emergency extension has its own key (Digit5, no other action on it)
+  ok    the tow release is a bindable step
+  ok    the page lets go of the tow line on the towRelease step (app.js)
+  ok    the linkage carries the knobs' readings (wrDown, twFree, dump, gearEmg) | [1,1,1,1,0,0]
+  ok    the solver blows the gear down on ctl.gearEmg (and a reset clears it)
+C. the brakes' counterpart (brakeModel)
+  ok    the headless layers load (the crew and the panel included)
+  ok    a pure hull (s1On 0) brakes nothing
+  ok    plain floats brake nothing
+  ok    a wheeled hull, amphibious floats, a landplane (and one with no rows) and a car keep their brakes
+  ok    brakes off on the mains stay off
+D. the cards as built
+  ok    the Cub (fuel): its fuel selector | 1
+  ok    the Cub (disc brakes): its parking brake knob | 1
+  ok    the Electric trainer (a battery build): no fuel selector | 0
+  ok    the Archaeopteryx-alike (a battery build): no fuel selector | 0
+  ok    Boat lab: Aft blade pusher (a pure hull): no parking brake knob (no wheels to brake) | 0
+  ok    the C172 on plain floats: no parking brake knob (no wheels to brake) | 0
+  ok    the PC-6 on amphibious Wiplines: its parking brake knob (wheels in the floats) | 1
+  ok    the Cub with the hand lever (brkCtl 2): its grip published (CAGE_CREW.spots hbrake), in the cabin | spot 0.000 m off the crew
+  ok    the DC-3-alike: its second engine lever (the pick regex takes it) | 1
+  ok    the LS4-alike (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow ["tacho","vsi","volts","clock","com"]
+  ok    the LS4-alike (the sailplane's drum, the blue handle's brake): no parking brake knob | 0
+  ok    the Risen (retracts, a full plate): its gear selector drawn, none in the overflow (under the plate) | edGauge_gear 1, overflow []
+  ok    the Cub (none of the options): no option knob | []
+  ok    the C172 on floats: the water rudders' knob | 1
+  ok    the DC-3-alike (a lockable tailwheel): the tailwheel lock's knob | 1
+  ok    the LS4-alike (water ballast): the water dump's knob | 1
+  ok    the Risen (retracts): the emergency extension's knob | 1
+  ok    the C172 with its console, rows absent: the old 21 cm box | 0.21
+  ok    the console fitted to the cabin (conFit 1): its own width (12-45 cm), or none where the seats leave under 15 cm | gap 0.050, box none
+  ok    a width set outright (conW 0.30) draws the box at that width, fitted or not | 0.300
+  (no fitted box between these seats: the flap lever on the console is checked on conW 0.30)
+  ok    the flap lever on the console (flapCon 1): its pin on the box's top | pin -0.166, top -0.206
+  ok    the Cub switched to a battery: no fuel selector; switched back to fuel: the selector again | battery 0, fuel 1
+  ok    the garage's energy row builds the cage again after its commit (the cockpit follows the kind)
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 198 s)
+GATE COCKPITCTL: PASS
+[run_gates] 5/6 jobs done · running BUGBATCH 86 s
+=== BUGBATCH ===
+WS-008 the open pit's dash
+  ok   WS-008: tigermoth_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: tigermoth_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 1.15..1.33, fore arcs at 1.31 / 2.45
+  ok   WS-008: stearman_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: stearman_2026-10: the panel stands at the rear (the pilot's) pit's fore coaming, behind it - dash z 0.97..1.18, fore arcs at 1.16 / 2.45
+  ok   WS-008: camel_2026-10 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: camel_2026-10: the panel stands at the pit's fore coaming, behind it - dash z 2.29..2.47, fore arcs at 2.45
+  ok   WS-008: roadster_2026-11 (open pit, intDash 1) draws a dash - 5136 dash vertices
+  ok   WS-008: roadster_2026-11: the panel stands at the pit's fore coaming, behind it - dash z 2.31..2.47, fore arcs at 2.45
+WS-009 the open pit's front section answers the reference section
+  ok   WS-009: tigermoth_2026-10: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: tigermoth_2026-10: the body's bottom answers the keel row
+  ok   WS-009: tigermoth_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: stearman_2026-10: every set frame row keeps its deviation as the reference section moves (4 set)
+  ok   WS-009: stearman_2026-10: the body's bottom answers the keel row
+  ok   WS-009: stearman_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: camel_2026-10: every set frame row keeps its deviation as the reference section moves (9 set)
+  ok   WS-009: camel_2026-10: the body's bottom answers the keel row
+  ok   WS-009: camel_2026-10: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: roadster_2026-11: every set frame row keeps its deviation as the reference section moves (12 set)
+  ok   WS-009: roadster_2026-11: the body's bottom answers the keel row
+  ok   WS-009: roadster_2026-11: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+  ok   WS-009: minimax_2026-12-04: every set frame row keeps its deviation as the reference section moves (0 set)
+  ok   WS-009: minimax_2026-12-04: the body's bottom answers the keel row
+  ok   WS-009: minimax_2026-12-04: the front section and the cockpit move with the cockpit ring (width, roof, keel)
+WS-058 a cabin tank saved as a strut pod
+  ok   WS-058: the probe read both tanks
+  ok   WS-058: off the strut the tank is billed as the box it draws (litres = a box tank of its drawn size) - saved 0.74 x 0.28 x 0.58 ogive: form box, 55 L drawn 0.280 x 0.280 x 0.740 m; a 0.74 x 0.28 x 0.28 box: 55 L drawn 0.280 x 0.280 x 0.740
+  ok   WS-058: the height row raised, the tank draws taller and its litres follow - height -> 0.40: drawn 0.280 -> 0.400 m, 55 -> 78 L
+WS-047 the half-width readout
+  ok   WS-047: the shared readout exists (CAGE2.cageLenReadout)
+  ok   WS-047: a half-width row reads the whole width - half width 0.35 at 0.745 -> "≈ 0.52 m wide"
+  ok   WS-047: a frame's half-width row too - "≈ 0.60 m wide"
+  ok   WS-047: any other length row reads as before - "≈ 0.26 m", "≈ 1.20 m"
+  ok   WS-047: every half-width slider is caught by the rule - 27 half rows
+  ok   WS-047: the editor's row readout is the shared one
+  ok   WS-047: the Mini-Max reads the cabin it draws - reads ≈ 0.52 m wide, the sheet is 0.53 m across its widest waist (it read "≈ 0.26 m" before)
+WS-489 the shared opening rows show for every bay
+  ok   WS-489: the page carries the 7 shared opening rows - openCut openFore openAft openRim openScreen openScreenH openScreenRake
+  ok   WS-489: four bays, bay 4 alone open: every shared opening row shows - 7 of 7 show
+  ok   WS-489: bay 4's switch without a 4th bay opens nothing: the rows stay hidden - 0 show
+  ok   WS-489: the cockpit alone open: every shared row shows, as before - 7 of 7
+WS-006 the round body's front section is a part of its own
+  ok   WS-006: a part owns the 'front' zone and claims the round body's front rows (the Nose does not) - front "Front section": 6 of 6 rows; the Nose keeps 0
+  ok   WS-006: tigermoth_2026-10: every Front section row reads a number
+  ok   WS-006: tigermoth_2026-10: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: stearman_2026-10: every Front section row reads a number
+  ok   WS-006: stearman_2026-10: a click on the forward decking selects the Front section - the decking at z 3.18 answers front (zones front cabin pax taper boom tail)
+  ok   WS-006: camel_2026-10: every Front section row reads a number
+  ok   WS-006: camel_2026-10: a click on the forward decking selects the Front section - the decking at z 2.84 answers front (zones front cabin pax boom tail)
+  ok   WS-006: roadster_2026-11: every Front section row reads a number
+  ok   WS-006: roadster_2026-11: a click on the forward decking selects the Front section - the decking at z 2.88 answers front (zones front cabin pax tail)
+  ok   WS-006: minimax_2026-12-04: every Front section row reads a number
+  ok   WS-006: minimax_2026-12-04: a click on the forward decking selects the Front section - the decking at z 2.71 answers front (zones front cabin pax boom tail)
+WS-035 more windscreen choices for the open pits
+  ok   WS-035: the page carries the screen width and top rounding rows - openScreenW yes, openScreenRound yes
+  ok   WS-035: tigermoth_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.331 -> 0.133 (x0.40)
+  ok   WS-035: tigermoth_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.119 -> 0.270
+  ok   WS-035: stearman_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.474 -> 0.189 (x0.40)
+  ok   WS-035: stearman_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.122 -> 0.273
+  ok   WS-035: camel_2026-10: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.382 -> 0.153 (x0.40)
+  ok   WS-035: camel_2026-10: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.184 -> 0.336
+  ok   WS-035: roadster_2026-11: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.334 -> 0.134 (x0.40)
+  ok   WS-035: roadster_2026-11: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.112 -> 0.263
+  ok   WS-035: minimax_2026-12-04: screen width 0.4 draws a screen 0.4 of the arc's span - span 0.352 -> 0.141 (x0.40)
+  ok   WS-035: minimax_2026-12-04: top rounding 0.8 sweeps the screen's ends down - middle-over-ends 0.007 -> 0.237
+WS-519 a following scoop's depth into the fuselage
+  ok   WS-519: following, the depth row shows and the distance row (which moves nothing there) does not - depth true, distance false
+  ok   WS-519: not following, the distance row as it was and no depth row - distance true, depth false
+  ok   WS-519: the depth row reads the third while the key is absent - absent 0.3333333333333333
+  ok   WS-519: cessna172r_2026-11-08: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: cessna172r_2026-11-08: deeper moves the scoop into the body, shallower out of it - mean y -0.2429, depth 1 +0.0148, depth 0 -0.0091 m
+  ok   WS-519: cessna172r_2026-11-08: not following, the depth moves nothing - same bytes
+  ok   WS-519: carbon_cub_ss: absent draws the scoop it drew, and a third set draws the same - absent = deleted true, third 0.0e+0 m
+  ok   WS-519: carbon_cub_ss: deeper moves the scoop into the body, shallower out of it - mean y -0.2876, depth 1 +0.0315, depth 0 -0.0193 m
+  ok   WS-519: carbon_cub_ss: not following, the depth moves nothing - same bytes
+GATE BUGBATCH: PASS
+=== VIEW ===
+ok     the editor shows 19 controls that draw the build
+  ok     every display control is either neutralised or exempt
+  ok     no control is both neutralised and exempt
+  ok     no control is neutralised twice
+  ok     every decided control is one the editor really shows, or says why not
+  ok     and a control marked as not offered really is not in the rail
+  ok     and it says WHY it is not offered
+  ok     every neutralised control has a get, a set and a constant neutral
+  ok     the editor declares its quick actions
+  ok     every quick action presses a row the rail also offers
+  ok     and one that presses no row says what state it drives, and why
+  ok     every exemption carries its reason
+  ok     the capture forces the WHOLE table to its neutrals, not named knobs
+  ok     ...and puts the whole table back
+  ok     ...in a finally AROUND the whole capture, so a throw cannot strand the builder in a neutralised view
+  ok     the capture asks for the neutral state
+  ok     ...and NEVER restores inside itself — that is where the prop pivot was read out of a scene that had already been put back
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+
+──────── summary ────────
+COVERIDLE PASS     0.0 s
+FOG       PASS     0.1 s
+ONEWAYLAND PASS   124.4 s
+COCKPITCTL PASS   199.4 s
+BUGBATCH  PASS   111.9 s
+VIEW      PASS     0.0 s
+total            435.8 s
+wall             236.3 s  (jobs 2)
+
+BATTERY: PASS

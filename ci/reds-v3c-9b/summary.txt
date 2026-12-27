@@ -1,4 +1,4 @@
-RUNNING reds-v3c-9b on WORKER-4: line 06 of 12 done; so far PASS 6 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-9b on WORKER-4: line 07 of 12 done; so far PASS 12 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-9b.txt @ 85a2f8e988 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -8,12 +8,12 @@ ACCEPT                   GATE ACCEPT: PASS   [line06.log]
 ENGCONFIG                GATE ENGCONFIG: PASS   [line06.log]
 BEAMSIMD                 GATE BEAMSIMD: PASS   [line06.log]
 ENGN                     GATE ENGN: PASS   [line06.log]
-COCKPITCTL               (not run yet)
-COVERIDLE                (not run yet)
-FOG                      (not run yet)
-VIEW                     (not run yet)
-BUGBATCH                 (not run yet)
-ONEWAYLAND               (not run yet)
+COCKPITCTL               GATE COCKPITCTL: PASS   [line07.log]
+COVERIDLE                GATE COVERIDLE: PASS   [line07.log]
+FOG                      GATE FOG: PASS   [line07.log]
+VIEW                     GATE VIEW: PASS   [line07.log]
+BUGBATCH                 GATE BUGBATCH: PASS   [line07.log]
+ONEWAYLAND               GATE ONEWAYLAND: PASS   [line07.log]
 POSEBACK                 (not run yet)
 INPUT                    (not run yet)
 HINGE                    (not run yet)

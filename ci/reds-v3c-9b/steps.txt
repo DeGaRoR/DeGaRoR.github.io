@@ -4,3 +4,4 @@ line 03 exit 0 start 2026-12-27T14:01:26Z end 2026-12-27T14:01:26Z; kills during
 line 04 exit 0 start 2026-12-27T14:01:29Z end 2026-12-27T14:01:32Z; kills during it 0: node tools/build.js   # testing only, NEVER commit
 line 05 exit 0 start 2026-12-27T14:01:34Z end 2026-12-27T14:01:34Z; kills during it 0: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a=
 line 06 exit 0 start 2026-12-27T14:01:36Z end 2026-12-27T14:24:46Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEWALK,ENGINELESS,ACCEPT,ENGCONFIG,BEAMSIMD,ENGN
+line 07 exit 0 start 2026-12-27T14:24:49Z end 2026-12-27T14:28:45Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COCKPITCTL,COVERIDLE,FOG,VIEW,BUGBATCH,ONEWAYLAND
