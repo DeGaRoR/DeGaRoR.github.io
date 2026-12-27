@@ -1,0 +1,2 @@
+LINE 1/5 start 07:59:42: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # before the build
+LINE 1 exit 0 | memory kills 0 | GATE lines: 1

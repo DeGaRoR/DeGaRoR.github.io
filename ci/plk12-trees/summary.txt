@@ -1,9 +1,10 @@
-RUNNING PLK12 TREES (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING PLK12 TREES (so far: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 plk12-trees: ref 575025db16e09c35f301a195008fee743059f2a4; plk12-trees (A0 REDS, makes plant-look mergeable): claude/ready/plant-look-1-2 575025db1, SOURCES ONLY: built here, testing only, never committed; steps as sent: COMMITHYGIENE before the build, build, TREES,COVER --jobs=2, then WATERDAMP --jobs=1 ALONE (nothing else running: reds-eg-2 paused, one lane); 4 gates in 4 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L04.log (one per line), R_<gate>.log (retries).
-
+LINE 1/5 start 07:59:42: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # before the build
+LINE 1 exit 0 | memory kills 0 | GATE lines: 1
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
-  COMMITHYGIENE    NOT RUN YET
+  COMMITHYGIENE    PASS
   TREES            NOT RUN YET
   COVER            NOT RUN YET
   WATERDAMP        NOT RUN YET
