@@ -323758,3 +323758,23 @@ CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another plac
   lift-off 152 m (125 on the fuselage). The T-RUEX of 26 Dec, the Twin Otter v2 and the Pipistrel: the same in both choices.
 - next (A0, after Brutus-4): the row's hint shows the resting angle for the chosen anchor and warns past the tail-strike angle
   ("stands tail-heavy, will be hard to land"), from the design, no plane names (planes-noseanchor-2).
+
+## T-RUEX: THE LISTED CESSNA 172 IS THE USER'S CARD OF 26 DEC (27 Dec 2026, * Planes - fleet fixes, claude/ready/planes-truex-2-1)
+- what: list:50 ("Cessna 172") reads builds/cessna172r_2026-12-26.json, the user's own card. The user, 26 Dec (via A0): "replace
+  our truex with this one", "I have only changed the looks ... not necessary to fully recertification". REAL-FIGURES c172v2 and
+  PLANELISTS' pin follow it (the reproductions are the planes REAL-FIGURES tests, A0 (A) 27 Dec); the 8 Nov file stays as a HIDDEN
+  test copy (plane_lists row 132, "Test copy: ...", HELD in _planelists_check.js: ~124 tools and gates read it by name; never the
+  player's list, no picture). The list:50 pictures (thumb, hero, the fiche's six, physics.json; * Planes' planes-pics-truex-1
+  4f66fe57ae) ride with it, never one without the other.
+- REALBAND: the user, 27 Dec (via * Planes): "ok for the new cessna figures". The gate's own --write --only="c172v2:height,length"
+  (truex-rb-1, W7, REDS read OK): height 2.97626 -> 2.91089, length 8.04 -> 7.93, stamp on the new file; no other figure, no
+  tolerance. Re-cut on master d33acdc92a over Planes' dc3r re-take: master's file plus these rows only.
+- the REAL-FIGURES pair (truex-rf-1): 17/17 verdicts the same; airframe figures identical; empty 717 -> 715 kg; 161 numbers moved
+  > 0.5 %, the flown ones most: the attitude on the roll (mtow game pitchMin -0.3 -> +1.2, tailRise 3.6 -> 2.0; POH mtow pitchMin
+  0 -> 1.3, tailRise 3.2 -> 1.7; hdgSwing +0.3..1.0 deg), the drawn deck 1.10 -> 1.77 deg, game landing roll at gross 231 -> 224 m,
+  LDG50 471 -> 463, TO50 POH 725 -> 732, sweep best LDG 102 -> 97. The full table: D:/Dev/_tmp/planes/fleet/truex_rf_pair.txt.
+- gates (card = master + T-RUEX, master 129e7b9ce3; cloud truexg-1/2c/3 read, truexg-2a's 19 still running): card = master on every gate read; base reds on both
+  columns: APSMOOTH, DESIGNCHECK, LINEUP (3), TAILWHEEL (1), WINGFLEX (1, the Chinook's 1 g park 1.12 %), UNIFY (the tw_ski strip
+  rows and list:50 HOME>tw_ski off-strip, the old and the new card alike). The 18 box gates (BENCHTIME BETA CARDS DMGCERTCOST
+  FLOATDUP FLYTANK FRAMECOST GARAGEBUGS HONESTY INSTANT JOINPARITY MEDIA MICRO NACLAG PHONETAP RETRACT ROUNDTRIP SHEETWORKER): Assist,
+  28 Dec, in the merged tree.
