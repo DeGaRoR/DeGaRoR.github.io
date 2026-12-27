@@ -19,3 +19,5 @@ line 04 start 03:32:51Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 04 exit 1 04:03:39Z
 line 05 start 04:03:41Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
 line 05 exit 0 04:23:24Z
+line 06 start 04:23:27Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL,SIMDIVERGE
+line 06 exit 0 04:40:28Z
