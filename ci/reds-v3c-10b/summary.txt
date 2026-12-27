@@ -5,9 +5,30 @@ line 03 exit 0
 line 04 exit 0
   build a3d1a229138d (local only, never committed)
 line 05 exit 0
+line 06 exit 1
 
 GATE verdicts:
+GATE PILOT: PASS
+GATE DMGNOSE: PASS
+GATE DMGINST: PASS
+GATE DESIGNCHECK: FAIL
+GATE PREMRASTER: PASS
+GATE CANDIDATES: FAIL
 
 FAIL rows (verbatim):
+line_06.log: FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+line_06.log: FAIL garage: the index is fetched from the repo folder
 
 time tables:
+line_06.log:
+──────── summary ────────
+PILOT     PASS   304.9 s  [3 shards]
+DMGNOSE   PASS   523.2 s
+DMGINST   PASS   180.7 s
+DESIGNCHECK FAIL   181.8 s
+PREMRASTER PASS   443.3 s  [1 row PARKED]
+CANDIDATES FAIL   289.9 s
+total           1923.8 s
+wall            1663.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
