@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T11:47:31Z (UTC)
+- updated: 2026-12-27T11:47:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-b12c (* A0 REDS (27 Dec ~09:1xZ: right after reds-b4c-6; must be pushed by 13:30Z); ref f037b5b58)
-- last progress: 2026-12-27T11:47:31Z deform-b12c: DONE
+- running: none
+- last progress: 2026-12-27T11:47:33Z deform-b12c finished
 
 ## Queue (in order)
 RUNNING: deform-b12c (* A0 REDS: f037b5b58, DMGHEAL PASS, its selftest running; by 13:30Z) -> reds-v3c-6 (* A0 REDS, LANDING, NEW ORDER: the Brutus-4 v3 count a5d7d649b; 40 gates + DERIVED list:23; SPLAT SKIPPED-BROWSER; DMGCERT, SINKVIS SKIPPED-TIMING) -> livery-ws665-1 (* A0 REDS for Livery: 1a1348afb, re-pointed by Livery, a node-only sweep, ~70 min; LAST; dropped if Livery cancels) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
@@ -125,6 +125,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-plk-5 (* A0 REDS): DROPPED 08:55Z 27 Dec (plant-look merged; its count is in reds-b4c): lines 1-9 of 14 counted, PASS 25 / FAIL 6 (DESTTO, ARCHETYPES, DESIGNCHECK, NODUMMY, PROGRAMS, TREES) -> claude/ci-results-reds-plk-5 @c633590
 - deform-b12b (* A0 REDS, the user's cowl): DONE 09:1xZ 27 Dec: the cure 1ef02a4e5: 10 gates PASS (DMGHEAL, DMGPAGEW, DMGWRECK, DMGSETTLE, DMGCRASHUI, DMGOCCUPANT, DMGSKIN, DMGSKINGPU, DMGFABRIC, DMGWALL); DMGHEAL --selftest FAIL ('the fault turned the cowl row red'); probe rc 0; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING -> claude/ci-results-deform-b12b @18f9de2f
 - reds-b4c-6 (* A0 REDS): STOPPED 11:43Z 27 Dec on A0's NEW ORDER (Brutus-4 v3): lines 1-5 + part of 6: BUILT FAIL (sources-only tree), TREECRASH FAIL (2 of 3 shards), DERIVED 5 of 5 PASS; line 6: RADIALDIV, GAUGECULL, PREMCOOK, PARKED PASS, ARCHETYPES FAIL (1 of 4 shards), RWYTREES NO VERDICT (cut) -> claude/ci-results-reds-b4c-6 @f105c5c
+- deform-b12c: DONE deform-b12c on f037b5b58: 1 commands run (exit codes below) -> claude/ci-results-deform-b12c
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
