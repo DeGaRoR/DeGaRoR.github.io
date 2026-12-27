@@ -1,5 +1,6 @@
-PARTIAL planes-dc3wheel-1 14:24:06: steps 1, 4, 5 done (+ the step-5 extension); step 3 (full dc3r) running on OLD, then NEW
--- WORKER-2's reading: dc3r --quick OLD (clamp 0.25) height 5.48283, V75 min 316.163, Vmax min 351.635; NEW height 5.40006, V75 312.881, Vmax 348.088 (the moved numbers). Step 4 flagged none: the load door's spec.gear.twR is read BEFORE 60_gen_spec's clamp (dc3r 0.385 on both), so as an extension step 5 ran on the planes above the old 0.25 cap: Cessna STOL (list:113, twR 0.29): no figure moved; Twin Otter v2 (list:128, twR 0.41): moved (V75 277->272, Vmax 307->302, L/D 11.5->11.2 at min/typ; its 'mtow' row is the dummy dc3 ref's 11431 kg, meaningless)
+PARTIAL planes-dc3wheel-1: step 3 old done 14:35:43
+-- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
+-- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
 
 14:04:57 old: worktree /workspace/dcw_old HEAD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (checked)
 14:05:01 old: build rc 0
@@ -14,6 +15,7 @@ PARTIAL planes-dc3wheel-1 14:24:06: steps 1, 4, 5 done (+ the step-5 extension);
 14:23:08 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/cessna_stol_2026-12-07.json --ref=dc3 --quick rc 0
 14:23:31 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
 14:23:54 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
+14:35:43 old: step 3 real_check dc3r (full) rc 0 (840 s)
 
 == step 4: spec.gear.twR per plane (list != legacy, with a .json file): OLD -> NEW, flagged where they differ
      1 Piper Cub                          0.08       -> 0.08      
@@ -704,3 +706,9 @@ PARTIAL planes-dc3wheel-1 14:24:06: steps 1, 4, 5 done (+ the step-5 extension);
   verdicts[4].series[2].v                                             11.5013 -> 11.2018          MOVED
   wall                                                                 22.951 -> 22.448           MOVED
   (205 fields, 102 moved)
+
+== step 3: dc3r FULL (flights), every figure (OLD = full_old.json, NEW = full_new.json)
+  (missing: OLD ok, NEW none)
+
+== step 3 verdict table, OLD (real_check dc3r, its own output: the rows with INSIDE / NEAR / OUTSIDE)
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |

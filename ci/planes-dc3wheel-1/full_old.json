@@ -1,0 +1,1024 @@
+{
+ "key": "dc3r",
+ "stamp": {
+  "build": {
+   "file": "builds/candidates/dc3_2026-10.json",
+   "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8"
+  },
+  "core": "060f3c68a6a008e5",
+  "harness": "f5676ba874fb292c4487df0ba442b4cbf9b611a9",
+  "ref": {
+   "key": "dc3",
+   "hash": "b4e481b8af4c09be"
+  },
+  "plane": {
+   "key": "dc3r",
+   "hash": "e476d35e5cc61731"
+  },
+  "at": "2026-12-27T14:21:44.308Z"
+ },
+ "label": "DC-3-alike: the radial cowl, mains retracting into the nacelles, airliner-furnished, constant-speed (candidate)",
+ "file": "builds/candidates/dc3_2026-10.json",
+ "ref": "dc3",
+ "refName": "Douglas DC-3A (2 x P&W R-1830-S1C3-G 1200 hp)",
+ "official": false,
+ "engineNote": null,
+ "provisional": false,
+ "note": null,
+ "group": "historical",
+ "card": null,
+ "shape": {
+  "drawn": {
+   "span": 29,
+   "length": 19.5,
+   "height": 5.482828289731068,
+   "heightLevel": 7.0600000000000005,
+   "deckDeg": 9.068205119766775,
+   "points": 132456
+  },
+  "dims": {
+   "span": 29,
+   "length": 19.5,
+   "height": 5.482828289731068,
+   "S": 97.1352169914299,
+   "cRoot": 4.63,
+   "cTip": 1.4,
+   "hSpan": 8.017527770996095,
+   "Sh": 18.66196264138943,
+   "Sv": 8.999839586905237,
+   "track": 5.64
+  },
+  "nodes": {
+   "span": 29,
+   "length": 17.06897828516447,
+   "height": 5.221340739347654
+  },
+  "specs": {
+   "engine": "P&W R-1830 Twin Wasp",
+   "hp": 1200.214563497385,
+   "nE": 2,
+   "propD": 3,
+   "blades": 3,
+   "empty": 7889.4535970102825,
+   "mtow": 12309.578354599314,
+   "fuelL": 4028,
+   "seats": 23
+  }
+ },
+ "joinErrors": [],
+ "facts": {
+  "empty": 7889.4535970102825,
+  "baked": 10989.613597010284,
+  "fuelKg": 2900.16,
+  "seats": 23,
+  "occupied": [
+   true,
+   true,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false,
+   false
+  ],
+  "baggage": 40,
+  "engine": "P&W R-1830 Twin Wasp",
+  "hp": 1200.214563497385,
+  "S": 97.1352169914299,
+  "flapsGame": {
+   "to": 0.25,
+   "ldg": 1
+  },
+  "landsFlapless": false,
+  "tail": {
+   "Sh": 18.66196264138943,
+   "hSpan": 8.017527770996095,
+   "Sv": 8.999839586905237
+  }
+ },
+ "cases": [
+  {
+   "id": "min",
+   "label": "MIN: 70 kg pilot, 1/4 fuel",
+   "fuel": 0.25,
+   "mass": 8684.493597010278,
+   "W": 85194.88218667083,
+   "Vs": 108.86287672922953,
+   "VsTO": 108.86287672922953,
+   "Vs0": 100.96404581632967,
+   "V75": 316.162980863027,
+   "Vmax": 351.6352694384722,
+   "roc": 10.867812967450835,
+   "Vy": 185.06689043969007,
+   "LD": 14.549790029866843,
+   "Vbg": 163.2943150938442,
+   "CdS": 2.4094479447280364,
+   "TOgrass": 214,
+   "T0": 32954.19145748286,
+   "cgMAC": 57.22296385771046,
+   "sm": 11.047861936102933,
+   "stabTrim": 0.8101536926294312,
+   "deAppr": -0.04627002858664974,
+   "deApprClean": 0.07498494810610218,
+   "flapLdg": 0.6666666666666666,
+   "flapTO": 0,
+   "gearUp": true,
+   "atRow": {
+    "Vmax": 365.54606158766626,
+    "roc": 9.057899380744635
+   }
+  },
+  {
+   "id": "typ",
+   "label": "TYP: 80 kg pilot, 1/2 fuel",
+   "fuel": 0.5,
+   "mass": 9419.533597010288,
+   "W": 92405.62458667092,
+   "Vs": 113.37629392760384,
+   "VsTO": 113.37629392760384,
+   "Vs0": 105.14998021836007,
+   "V75": 315.0351336030636,
+   "Vmax": 350.9026540186554,
+   "roc": 9.802406158453357,
+   "Vy": 187.07088498054642,
+   "LD": 14.549790029866845,
+   "Vbg": 170.06444089140584,
+   "CdS": 2.40767134498939,
+   "TOgrass": 236,
+   "T0": 32954.19145748286,
+   "cgMAC": 56.10480572549824,
+   "sm": 12.30289126499474,
+   "stabTrim": 0.8101536926294312,
+   "deAppr": -0.03091241105846242,
+   "deApprClean": 0.0888787843048855,
+   "flapLdg": 0.6666666666666666,
+   "flapTO": 0,
+   "gearUp": true,
+   "atRow": {
+    "Vmax": 364.3555654098411,
+    "roc": 8.125253242948142
+   }
+  },
+  {
+   "id": "mtow",
+   "label": "MTOW 11431 kg: every seat, full fuel, baggage to gross",
+   "fuel": 0.572915426386722,
+   "mass": 11431.000000000004,
+   "W": 112138.11000000004,
+   "Vs": 124.89632773031273,
+   "VsTO": 124.89632773031273,
+   "Vs0": 115.83414782083234,
+   "V75": 311.23771560864606,
+   "Vmax": 348.39095102222944,
+   "roc": 7.5148983723751615,
+   "Vy": 193.5893079819847,
+   "LD": 14.549790029866841,
+   "Vbg": 187.34449159546904,
+   "CdS": 2.409447652636578,
+   "TOgrass": 344,
+   "T0": 32954.19145748286,
+   "cgMAC": 60.18651304204985,
+   "sm": 6.2599820040590375,
+   "stabTrim": 0.8101536926294312,
+   "deAppr": -0.08863304803056944,
+   "deApprClean": 0.04181894604836135,
+   "flapLdg": 0.6666666666666666,
+   "flapTO": 0,
+   "gearUp": true,
+   "atRow": {
+    "Vmax": 360.3605387177898,
+    "roc": 6.117274725878458
+   }
+  }
+ ],
+ "flights": {
+  "min": {
+   "game": {
+    "outcome": "stopped",
+    "TO": 253.16174346781276,
+    "TOs": 13.666666666666666,
+    "Vlof": 130.59386163118356,
+    "TO50": 424.97578648926583,
+    "climb": 7.218571823186873,
+    "Vclimb": 190.9179629139723,
+    "thrClimb": 0.9740725701223781,
+    "LDG": 410.48711005361145,
+    "LDG50": 771.699344018034,
+    "Vtd": 109.03309007647105,
+    "flapLdgFlown": 1,
+    "tdSink": 0.32,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0.2,
+    "pitchMin": 3.8,
+    "noseOver": false,
+    "hdgSwing": 0.3,
+    "groundLoop": false,
+    "wall": 52.608
+   },
+   "poh": {
+    "outcome": "stopped",
+    "TO": 271.9736867337072,
+    "TOs": 13.566666666666666,
+    "Vlof": 140.61764492782,
+    "TO50": 484.77880796776304,
+    "climb": 8.57652559066902,
+    "Vclimb": 179.6672060507324,
+    "thrClimb": 0.9671429677637137,
+    "LDG": 247.47959889182425,
+    "LDG50": 449.5902871963113,
+    "Vtd": 108.1615783402547,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 2.15,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0,
+    "pitchMin": 6.5,
+    "noseOver": false,
+    "hdgSwing": 2.6,
+    "groundLoop": false,
+    "wall": 48.422
+   }
+  },
+  "typ": {
+   "game": {
+    "outcome": "stopped",
+    "TO": 297.13344738529173,
+    "TOs": 15.549999999999999,
+    "Vlof": 134.25493690446567,
+    "TO50": 484.4149931618302,
+    "climb": 6.933126952570457,
+    "Vclimb": 190.46341833833253,
+    "thrClimb": 0.9807849365824011,
+    "LDG": 451.2185354163979,
+    "LDG50": 1293.3727072236102,
+    "Vtd": 112.13448255306476,
+    "flapLdgFlown": 1,
+    "tdSink": 0.43,
+    "hard": false,
+    "goArounds": 2,
+    "tailRise": 0.1,
+    "pitchMin": 3.7,
+    "noseOver": false,
+    "hdgSwing": 0.6,
+    "groundLoop": false,
+    "wall": 138.948
+   },
+   "poh": {
+    "outcome": "stopped",
+    "TO": 336.4783212164595,
+    "TOs": 15.85,
+    "Vlof": 148.0371069282674,
+    "TO50": 575.4935701586488,
+    "climb": 8.03709877370233,
+    "Vclimb": 185.79025678076053,
+    "thrClimb": 0.9867140343940455,
+    "LDG": 275.3858847779314,
+    "LDG50": 511.0085491110684,
+    "Vtd": 114.18363265416045,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 1.95,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0,
+    "pitchMin": 6.6,
+    "noseOver": false,
+    "hdgSwing": 1.3,
+    "groundLoop": false,
+    "wall": 47.058
+   }
+  },
+  "mtow": {
+   "game": {
+    "outcome": "stopped",
+    "TO": 428.3563789536351,
+    "TOs": 21.233333333333334,
+    "Vlof": 139.23930768218733,
+    "TO50": 710.4525216376428,
+    "climb": 5.923373538521132,
+    "Vclimb": 188.83817343408674,
+    "thrClimb": 0.9903061135561109,
+    "LDG": 701.2833067991392,
+    "LDG50": 967.1711671525945,
+    "Vtd": 128.40210533577184,
+    "flapLdgFlown": 1,
+    "tdSink": 1.24,
+    "hard": false,
+    "goArounds": 2,
+    "tailRise": 2.1,
+    "pitchMin": 3.6,
+    "noseOver": false,
+    "hdgSwing": 2.2,
+    "groundLoop": false,
+    "wall": 111.705
+   },
+   "poh": {
+    "outcome": "stopped",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 783.8308258009761,
+    "climb": 6.483395312877299,
+    "Vclimb": 200.95891642028297,
+    "thrClimb": 1,
+    "LDG": 427.80089638625094,
+    "LDG50": 745.9878150876676,
+    "Vtd": 134.63891877578945,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 0.6,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0.3,
+    "pitchMin": 5.8,
+    "noseOver": false,
+    "hdgSwing": 2.6,
+    "groundLoop": false,
+    "wall": 52.694
+   }
+  }
+ },
+ "sweep": {
+  "load": "mtow",
+  "mass": 11431,
+  "runs": [
+   {
+    "what": "takeoff",
+    "vr": 1,
+    "flapTO": 0,
+    "runup": false,
+    "outcome": "climbed",
+    "TO": 475.1642905190402,
+    "TOs": 21.333333333333336,
+    "Vlof": 153.15676369994986,
+    "TO50": 736.3468141397263,
+    "climb": 6.516061222355489,
+    "Vclimb": 200.46887530314226,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 15.862
+   },
+   {
+    "what": "takeoff",
+    "vr": 1,
+    "flapTO": 0.25,
+    "runup": false,
+    "outcome": "climbed",
+    "TO": 406.5265872598186,
+    "TOs": 20.666666666666668,
+    "Vlof": 135.82819904979968,
+    "TO50": 731.1048688089252,
+    "climb": 7.221209892961801,
+    "Vclimb": 202.70963799715997,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 15.636
+   },
+   {
+    "what": "takeoff",
+    "vr": 1.1,
+    "flapTO": 0,
+    "runup": false,
+    "outcome": "climbed",
+    "TO": 496.2898969415686,
+    "TOs": 21.816666666666666,
+    "Vlof": 156.36720883815687,
+    "TO50": 763.2428757408723,
+    "climb": 6.4955154067811,
+    "Vclimb": 200.514234462413,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 15.734
+   },
+   {
+    "what": "takeoff",
+    "vr": 1.1,
+    "flapTO": 0.25,
+    "runup": false,
+    "outcome": "climbed",
+    "TO": 435.5498896115133,
+    "TOs": 21.416666666666668,
+    "Vlof": 140.41952437871478,
+    "TO50": 706.8981888232748,
+    "climb": 7.56426422149265,
+    "Vclimb": 202.84920902214722,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 15.624
+   },
+   {
+    "what": "takeoff",
+    "vr": 1.2,
+    "flapTO": 0,
+    "runup": false,
+    "outcome": "climbed",
+    "TO": 531.8218890755151,
+    "TOs": 22.616666666666667,
+    "Vlof": 161.32042222428632,
+    "TO50": 805.5486537429274,
+    "climb": 6.6728031734075595,
+    "Vclimb": 201.92952940057626,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 16.334
+   },
+   {
+    "what": "takeoff",
+    "vr": 1.2,
+    "flapTO": 0.25,
+    "runup": false,
+    "outcome": "climbed",
+    "TO": 482.2849371444057,
+    "TOs": 22.583333333333336,
+    "Vlof": 147.0937622603827,
+    "TO50": 707.2713778492345,
+    "climb": 7.7150210098691145,
+    "Vclimb": 203.1490480860677,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 16.877
+   },
+   {
+    "what": "climb",
+    "vyK": 0.85,
+    "vy": 164.55091178468697,
+    "outcome": "climbed",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 828.5995964304269,
+    "climb": 6.458198433434046,
+    "Vclimb": 170.93466031570014,
+    "thrClimb": 0.9910904788715632,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 14.807
+   },
+   {
+    "what": "climb",
+    "vyK": 1,
+    "vy": 193.5893079819847,
+    "outcome": "climbed",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 810.3856448536578,
+    "climb": 6.592924126296084,
+    "Vclimb": 196.27283583649404,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 14.941
+   },
+   {
+    "what": "climb",
+    "vyK": 1.15,
+    "vy": 222.62770417928238,
+    "outcome": "climbed",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 771.8167854607053,
+    "climb": 7.442536539260416,
+    "Vclimb": 224.39148027698263,
+    "thrClimb": 1,
+    "LDG": null,
+    "LDG50": null,
+    "Vtd": null,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": null,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": null,
+    "pitchMin": null,
+    "noseOver": false,
+    "hdgSwing": null,
+    "groundLoop": false,
+    "wall": 16.45
+   },
+   {
+    "what": "landing",
+    "brake": 1,
+    "brakeRate": 1,
+    "vBrakeOn": 1.2,
+    "vapp": 1.3,
+    "outcome": "stopped",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 783.8308258009761,
+    "climb": 6.483395312877299,
+    "Vclimb": 200.95891642028297,
+    "thrClimb": 1,
+    "LDG": 271.33378368835963,
+    "LDG50": 589.5391847431574,
+    "Vtd": 134.63891877578945,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 0.6,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0.3,
+    "pitchMin": 5.8,
+    "noseOver": false,
+    "hdgSwing": 2.9,
+    "groundLoop": false,
+    "wall": 51.459
+   },
+   {
+    "what": "landing",
+    "brake": 0.6,
+    "brakeRate": 1,
+    "vBrakeOn": 1.2,
+    "vapp": 1.2,
+    "outcome": "stopped",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 783.8308258009761,
+    "climb": 6.479562048171145,
+    "Vclimb": 200.98181475533474,
+    "thrClimb": 1,
+    "LDG": 380.1710086471956,
+    "LDG50": 698.343845159383,
+    "Vtd": 134.62802290795224,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 0.6,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0.3,
+    "pitchMin": 5.8,
+    "noseOver": false,
+    "hdgSwing": 2.8,
+    "groundLoop": false,
+    "wall": 50.859
+   },
+   {
+    "what": "landing",
+    "brake": 0.8,
+    "brakeRate": 0.5,
+    "vBrakeOn": 1,
+    "vapp": 1.2,
+    "outcome": "stopped",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 783.8308258009761,
+    "climb": 6.479562048171145,
+    "Vclimb": 200.98181475533474,
+    "thrClimb": 1,
+    "LDG": 374.262662088498,
+    "LDG50": 692.4420695450026,
+    "Vtd": 134.62802290795224,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 0.6,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 0.3,
+    "pitchMin": 5.8,
+    "noseOver": false,
+    "hdgSwing": 2.6,
+    "groundLoop": false,
+    "wall": 51.819
+   },
+   {
+    "what": "landing",
+    "brake": 1,
+    "brakeRate": 1,
+    "vBrakeOn": 1.2,
+    "vapp": 1.3,
+    "stopShort": {
+     "gear": "tail",
+     "eased": 17
+    },
+    "outcome": "stopped",
+    "TO": 513.1961426008453,
+    "TOs": 22.2,
+    "Vlof": 158.7604535204553,
+    "TO50": 783.8308258009761,
+    "climb": 6.483395312877299,
+    "Vclimb": 200.95891642028297,
+    "thrClimb": 1,
+    "LDG": 294.061585624514,
+    "LDG50": 612.2875953055508,
+    "Vtd": 134.63891877578945,
+    "flapLdgFlown": 0.6666666666666666,
+    "tdSink": 0.6,
+    "hard": false,
+    "goArounds": 0,
+    "tailRise": 1,
+    "pitchMin": 5.1,
+    "noseOver": false,
+    "hdgSwing": 2.5,
+    "groundLoop": false,
+    "wall": 50.788
+   }
+  ],
+  "best": {
+   "TO": 406.5265872598186,
+   "TO50": 706.8981888232748,
+   "climb": 7.7150210098691145,
+   "LDG": 271.33378368835963,
+   "LDG50": 589.5391847431574
+  },
+  "bestRun": {
+   "TO": {
+    "v": 406.5265872598186,
+    "what": "takeoff",
+    "vr": 1,
+    "flapTO": 0.25
+   },
+   "TO50": {
+    "v": 706.8981888232748,
+    "what": "takeoff",
+    "vr": 1.1,
+    "flapTO": 0.25
+   },
+   "climb": {
+    "v": 7.7150210098691145,
+    "what": "takeoff",
+    "vr": 1.2,
+    "flapTO": 0.25
+   },
+   "LDG": {
+    "v": 271.33378368835963,
+    "what": "landing",
+    "brake": 1,
+    "brakeRate": 1,
+    "vBrakeOn": 1.2,
+    "vapp": 1.3
+   }
+  }
+ },
+ "water": {},
+ "t": {
+  "airframe": 20.527,
+  "total": 839.439
+ },
+ "surface": "grass",
+ "pilotShare": {
+  "load": "mtow",
+  "TO": 21.829791693816503,
+  "TO50": 3.5543328143679673,
+  "climb": 1.7916474713479822,
+  "LDG": 429.9495231107795,
+  "LDG50": 377.6319824094371,
+  "game": {
+   "TO": 428.3563789536351,
+   "TO50": 710.4525216376428,
+   "climb": 5.923373538521132,
+   "LDG": 701.2833067991392,
+   "LDG50": 967.1711671525945
+  },
+  "best": {
+   "TO": 406.5265872598186,
+   "TO50": 706.8981888232748,
+   "climb": 7.7150210098691145,
+   "LDG": 271.33378368835963,
+   "LDG50": 589.5391847431574
+  }
+ },
+ "verdicts": [
+  {
+   "k": "empty",
+   "src": "ledger",
+   "ref": [
+    7630,
+    7650
+   ],
+   "refBand": [
+    7401.099999999999,
+    7879.5
+   ],
+   "kg": null,
+   "ours": [
+    7889.4535970102825,
+    7889.4535970102825
+   ],
+   "verdict": "near",
+   "mAt": null
+  },
+  {
+   "k": "Vs1",
+   "src": "airframe",
+   "ref": [
+    124.084,
+    124.084
+   ],
+   "refBand": [
+    116.63896,
+    131.52904
+   ],
+   "kg": [
+    11431,
+    11431
+   ],
+   "ours": [
+    124.89632773031272,
+    124.89632773031272
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 11289.946578536234,
+   "series": [
+    {
+     "m": 8684.493597010278,
+     "v": 108.86287672922953
+    },
+    {
+     "m": 9419.533597010288,
+     "v": 113.37629392760384
+    },
+    {
+     "m": 11431.000000000004,
+     "v": 124.89632773031273
+    }
+   ]
+  },
+  {
+   "k": "Vmax",
+   "src": "airframe",
+   "ref": [
+    370.14912000000004,
+    370.14912000000004
+   ],
+   "refBand": [
+    355.3431552,
+    384.95508480000007
+   ],
+   "kg": [
+    11431,
+    11431
+   ],
+   "ours": [
+    360.3605387177898,
+    360.3605387177898
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": null,
+   "series": [
+    {
+     "m": 8684.493597010278,
+     "v": 365.54606158766626
+    },
+    {
+     "m": 9419.533597010288,
+     "v": 364.3555654098411
+    },
+    {
+     "m": 11431.000000000004,
+     "v": 360.3605387177898
+    }
+   ]
+  },
+  {
+   "k": "roc",
+   "src": "airframe",
+   "ref": [
+    5.7404,
+    6.1976
+   ],
+   "refBand": [
+    5.45338,
+    6.507480000000001
+   ],
+   "kg": [
+    11431,
+    11431
+   ],
+   "ours": [
+    6.117274725878461,
+    6.117274725878461
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 11579.434693790041,
+   "series": [
+    {
+     "m": 8684.493597010278,
+     "v": 9.057899380744635
+    },
+    {
+     "m": 9419.533597010288,
+     "v": 8.125253242948142
+    },
+    {
+     "m": 11431.000000000004,
+     "v": 6.117274725878458
+    }
+   ]
+  },
+  {
+   "k": "roc",
+   "src": "POH",
+   "ref": [
+    5.7404,
+    6.1976
+   ],
+   "refBand": [
+    5.45338,
+    6.507480000000001
+   ],
+   "kg": [
+    11431,
+    11431
+   ],
+   "ours": [
+    6.483395312877302,
+    6.483395312877302
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 12086.038895484204,
+   "series": [
+    {
+     "m": 8684.493597010278,
+     "v": 8.57652559066902
+    },
+    {
+     "m": 9419.533597010288,
+     "v": 8.03709877370233
+    },
+    {
+     "m": 11431.000000000004,
+     "v": 6.483395312877299
+    }
+   ]
+  },
+  {
+   "k": "roc",
+   "src": "game",
+   "ref": [
+    5.7404,
+    6.1976
+   ],
+   "refBand": [
+    5.45338,
+    6.507480000000001
+   ],
+   "kg": [
+    11431,
+    11431
+   ],
+   "ours": [
+    5.923373538521134,
+    5.923373538521134
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 11338.194597745201,
+   "series": [
+    {
+     "m": 8684.493597010278,
+     "v": 7.218571823186873
+    },
+    {
+     "m": 9419.533597010288,
+     "v": 6.933126952570457
+    },
+    {
+     "m": 11431.000000000004,
+     "v": 5.923373538521132
+    }
+   ]
+  },
+  {
+   "k": "LD",
+   "src": "airframe",
+   "ref": [
+    14.7,
+    14.7
+   ],
+   "refBand": [
+    13.524,
+    15.876
+   ],
+   "kg": [
+    8279.98,
+    11431
+   ],
+   "ours": [
+    14.549790029866841,
+    14.549790029866843
+   ],
+   "verdict": "inside",
+   "extrap": true,
+   "mAt": null,
+   "series": [
+    {
+     "m": 8684.493597010278,
+     "v": 14.549790029866843
+    },
+    {
+     "m": 9419.533597010288,
+     "v": 14.549790029866845
+    },
+    {
+     "m": 11431.000000000004,
+     "v": 14.549790029866841
+    }
+   ]
+  }
+ ],
+ "wall": 839.44
+}
