@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T07:31:17Z
+# WORKER-1 status, 2026-12-27T07:56:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- plk12-trees  ref=575025db16e09c35f301a195008fee743059f2a4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -926,6 +927,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 07:26Z A0 REDS: gc-1 DROPPED, taken: it STOPS when its line 20 ends (TOUR/1 the last job running, 6 of 7 done) - pushed with a STOPPED line + STOPPED.txt, lines 21-28 not run, run_gates_long deleted, the worktree removed; then picheal-1 at once, then eg-2, then fullt4-8. gc-1 so far PASS 93 / FAIL 4 (BUILT expected, DERIVED list:126 Baron, ALTIPORT 3 shards, SKISARDENT) + line 20's verdicts when it ends (RADIALDIV FAIL (2) already in).
 - 07:31Z A0 REDS: PICHEAL 1 DONE: PASS 7 / FAIL 0 / NO VERDICT 0 (claude/ci-results-picheal-1 84a5aa56b; claude/ready/garage-picheal-1 c62230d6f, HEAD checked; COMMITHYGIENE PASS before the build; build exit 0; PICHEAL, PICADDR, PICFRESH, PLANETHUMB, UILAYER, PLANEFICHE all PASS (9 GATE lines with the shards) - no PLANEFICHE red on list:50 here; 07:28-07:29Z). Now reds-eg-2 (since 07:29:27Z, a72e28e79), then fullt4-8.
 - 07:31Z A0 REDS: reds-gc-1 STOPPED after line 20 of 28 (07:28Z; claude/ci-results-reds-gc-1 21175f76f, STOPPED line + STOPPED.txt; worktree removed): PASS 94 / FAIL 7 / NO VERDICT 0. Line 20: TOUR 4 shards PASS; RADIALDIV FAIL (2) (mosquito_1: FLIGHT airborne inside 300 s); LINEUP FAIL (3) (jolene HOME cub calm air by the V's right arm for 31, stand to roll 281 s > 190 s, the skip's roll 94.42 m / 3.53 deg from the taxi's - the same 3 rows as arm1 and Brutus-2); DMGSCAR FAIL (2 of 111): a drop onto the wheels at 10 ft/s (FAR 23.473) and a severe 6 m/s drop - only the wheels touch, nothing recorded, no scar. Lines 21-28 not run (covered elsewhere).
+- 07:56Z A0 REDS: plk12-trees taken (+ the WATERDAMP add): claude/ready/plant-look-1-2 575025db1; COMMITHYGIENE before the build, build, TREES,COVER --jobs=2, then WATERDAMP --jobs=1 ALONE (nothing else running). eg-2's line 3 is its 22-plane DERIVED loop (7 done; list:58 PC-6 on Wiplines FAIL so far), ~1.5 h left, so instead of waiting for the line's end it pauses at the NEXT PLANE boundary, keeps the finished planes (L03_part1.log), and on resume runs only the remaining planes. Each job has its own worktree, so eg-2's checkout and build stay as they were (HEAD re-checked on resume, no re-build needed). Then eg-2 on, then fullt4-8.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
