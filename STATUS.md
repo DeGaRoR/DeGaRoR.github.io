@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-27T19:00:57Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.55 1.80 2.12
+- State: ALIVE. Updated: 2026-12-27T19:01:15Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.70 1.81 2.12
 
 ## Running now (here)
 - A0 REDS rule (23:0xZ, box set = box_rr.txt only): in reds-rrf-8, reds-plk-8 and reds-pd-2 NO gate was skipped as timing; the only skips are true browser gates (rrf-8: FLIGHTSCRIPT; plk-8: CLOUDSOFT; pd-2: CLOUD, GLLOSS, GARAGEBUGS, LIVERYFRAME, UILAYER). This worker's own brief still refuses a gate whose verdict is a wall-clock limit (BENCHTIME, DMGCERTCOST, BIPLANE): none is in these lists.
@@ -95,7 +95,7 @@
 
 ## Finished jobs
 - water-shore-1 DONE 18:59Z (c50c9a51ce): WATER, HULL, HULLOVER, DRYHULL, MIRROWN, COMMITHYGIENE all PASS, BATTERY PASS, WATER row 'hull-shore' PASS. -> claude/ci-results-water-shore-1
-- deform-mount3-2 DONE 18:58Z (81a0bd08ff, out claude/ci-results-deform-mount3): run.sh's DONE summary word for word + notes. STANDYIELD PASS on all 4 shards; P1 FAIL ENGUNITS, ARCHETYPES (1 of 4 shards); P2 reds listed in it (DMGFALL outside the known 11). Its base step was refused by run.sh's own list ('unknown gate id(s) in --only: GATE'): NO VERDICT for the base gates; eqv base ran. DMGCERTCOST/DMGDETERMINISM SKIPPED here.
+- deform-mount3-2 DONE 18:58Z (81a0bd08ff, out claude/ci-results-deform-mount3): run.sh's DONE summary word for word + notes. STANDYIELD PASS on all 4 shards; P1 FAIL ENGUNITS, ARCHETYPES (1 of 4 shards); P2 FAILs all within the known 11 (DMGFALL PASS); the base should have re-run ARCHETYPES,ENGUNITS. Its base step was refused by run.sh's own list ('unknown gate id(s) in --only: GATE'): NO VERDICT for the base gates; eqv base ran. DMGCERTCOST/DMGDETERMINISM SKIPPED here.
 - w15to-2 MOVED to W2 (A0 REDS 16:3xZ), never started here.
 - addrgates-1 DONE 14:22Z (bd71051ffc): gates UPDATE, CANDIDATES, PLANETHUMB PASS; MEDIA FAIL ('index.html names handbook.d79f29c5.js: not tracked by git'); selftests: UPDATE FAIL (1: 'the build tag left open past update_now.js -> GREEN'), CANDIDATES PASS, PLANETHUMB FAIL (13 of 15 caught), MEDIA FAIL (same row). -> claude/ci-results-addrgates-1
 - grassgr-1 DONE 14:17Z (1f9745aa22; batch 2): PASS 12 of 14; FAIL MATLIB ('FAIL ReferenceError: grassField is not defined'), base e1957d192a: GATE MATLIB: PASS, so the branch brings it; PROGRAMS NOT RUN (browser). -> claude/ci-results-grassgr-1
