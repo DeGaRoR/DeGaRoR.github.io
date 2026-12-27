@@ -1,4 +1,4 @@
-// GENERATED FILE - DO NOT EDIT. THE LAB'S WORKER (lab/, LAB-MENU): sw.js over its own cache. Written by tools/build.js (LOADING S4). Build 351ffc7e4de0.
+// GENERATED FILE - DO NOT EDIT. THE LAB'S WORKER (lab/, LAB-MENU): sw.js over its own cache. Written by tools/build.js (LOADING S4). Build d8cda2b08469.
 // The media cache: cache-first for media/ files named by their content hash (immutable), nothing else.
 // SW-FRESH (b08, the user 26 Dec: "many planes in the picker have no picture"): a media file WITHOUT a hash in its name is
 // rewritten in place by its bake, and cache-first kept the FIRST copy a browser ever saw - the pictures' index.json of a
@@ -15,6 +15,7 @@ const GEO_KEEP = ["media/geo/airframe/airframe_jodel_body.19f6f9f4.gz.bin","medi
 // stale. Precached on install when a career page is open (?career=1 / ?map=1 / ?freight=1), and on the career loader's
 // word (a page that fetched it), so a career boots offline after one visit; a sandbox never asks and never caches it.
 // Any other career_core.*.js in the cache is a superseded build's and is swept on activate.
+const WORKER_BUILD = 'd8cda2b08469';   // (PICADDR part 2: told to the page that asks - its 'worker' log line)
 const CAREER_KEEP = ["career_core.8d89651d.js"];
 const CAREER_RE = /\/career_core\.[0-9a-f]{8}\.js$/;
 const CAREER_URL = /[?&](career|map|freight)=1(&|$)/;
@@ -25,7 +26,7 @@ const ROUTE_KEEP = ["route_draw.551be74d.js"];
 const ROUTE_RE = /\/route_draw\.[0-9a-f]{8}\.js$/;
 // HANDBOOK-5: THE HANDBOOK'S FILE, this build's (handbook.<h8>.js) - the same rules: cache-first for this name, cached on
 // the way through and on the page's word (a page that ran it), so the next boot has it offline; any other swept on activate.
-const HB_KEEP = ["handbook.77c5e16d.js"];
+const HB_KEEP = ["handbook.d79f29c5.js"];
 const HB_RE = /\/handbook\.[0-9a-f]{8}\.js$/;
 const CACHE = 'flydiy-lab-media-v1';
 // a name that carries its content's hash (<stem>.<h8>.<ext>, <h12>.<ext>, townkit_<h12>.bin): its bytes never change
@@ -45,6 +46,8 @@ self.addEventListener('install', e => {
     .then(list => (list.some(c => CAREER_URL.test(new URL(c.url).search)) ? careerCache() : null)).catch(() => {}));
 });
 self.addEventListener('message', e => {
+  // PICADDR part 2: the page asks which build is in charge (storage.js workerBuild - its 'worker' log line)
+  if (e.data && e.data.flydiy === 'build?' && e.ports && e.ports[0]) { try { e.ports[0].postMessage({ build: WORKER_BUILD }); } catch (err) {} }
   if (e.data && e.data.flydiy === 'career-core') { const p = careerCache(); if (e.waitUntil) e.waitUntil(p); }
   if (e.data && e.data.flydiy === 'route-draw') { const p = routeCache(); if (e.waitUntil) e.waitUntil(p); }
   if (e.data && e.data.flydiy === 'handbook') { const p = hbCache(); if (e.waitUntil) e.waitUntil(p); }
