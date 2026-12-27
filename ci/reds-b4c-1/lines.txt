@@ -26,3 +26,10 @@ LINE 13/15 start 11:08:47: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 13 exit 0 | memory kills 0 | GATE lines: 7
 LINE 14/15 start 11:08:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIFE,WORLDRAIL,BENCHREPORT
 LINE 14 exit 0 | memory kills 0 | GATE lines: 3
+LINE 15/15 start 11:08:54: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed); run_gates.js changed: no
+LINE 16/16 start 11:08:54: line 5 (the browser gates, --jobs=2) had 3 memory kills (chrome): BOOTLIFT once more ALONE --jobs=1, both runs reported (CLOUDSOFT, TREESHEETS, IMPSHARE are re-read in the separate job b4c-browser-reread, A0 REDS)
+free -m before BOOTLIFT:                total        used        free      shared  buff/cache   available
+free -m before BOOTLIFT: Mem:           16087         646       14081          16        1700       15440
+free -m before BOOTLIFT: Swap:              0           0           0
+retry alone BOOTLIFT exit 1 | memory kills 0: GATE BOOTLIFT: FAIL (1)
