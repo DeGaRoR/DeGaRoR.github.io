@@ -5620,6 +5620,8 @@
           { lateral: 'z', along: 'x', up: 'y', aft: false });
       }
     }
+    // B21: the discs' view - from the pilot's seat a disc is the seat's fill, faint and dark (prop_disc.js)
+    if (typeof PROP_DISC !== 'undefined') PROP_DISC.inside(cam.mode === 'cockpit');
     if (running)                                 // a paused world holds its prop
       for (const p of model.props) {
         // G194: EACH PROP ITS OWN ENGINE. The rate follows that engine's lever
@@ -7467,7 +7469,7 @@
     if (WK.model && WK.model !== model) wreckHeal();
     let seized = false; const E = wreckEng();
     if (E) for (let k = 0; k < E.length; k++) if (E[k] && E[k].seized) { seized = true; break; }
-    const D = dmgNow();
+    const D = dmgNow(); WK.dm = D;   // (B22: the crash camera's pieces read the same state)
     // (G1861.5: a strike DRIVE graded - a brush or a bend - marks the prop without a seizure or a break)
     if (!seized) { const DV = wreckDrive(); if (DV) for (const x of DV) if (x && x.strike) { seized = true; break; } }
     if (!seized && !(D && (D.br.length || D.sS !== '0:0'))) { if (WK.model) wreckHeal(); return null; }
@@ -7504,6 +7506,7 @@
     if (!(OFF && OFF.eye)) wreckEye(D);
     wreckCrew(D);
     // G1868: the orbit the cockpit rule cut to turns slowly round the wreck (WRECK_DRIFT rad/s) until the player takes it
+    if (WK.drift && camHandStick()) camHand('stick');      // B22: a stick's look stops it as the mouse does
     if (WK.drift) { if (cam.mode === 'orbit') azT += WRECK_DRIFT * frameDt(); else WK.drift = false; }
     WK.ms.frame = performance.now() - t0;
   }
@@ -7558,6 +7561,59 @@
     }
   }
   const WRECK_DRIFT = 0.14;                                // G1868: ~8 degrees a second
+  // B22 (the user, 26 Dec: "ensure that the auto rotation after crash can be stopped with manual controls override"): ANY
+  // camera input of the player's stops the wreck's drift at once and for good (the next crash arms it again): a press or a
+  // drag on the view (mouse or touch), a pinch, the middle / right drag, the wheel, the view key and buttons, a stick's look
+  // hat or axes. Only the turn stops: the eye eases to where it was already going, so the picture never jumps
+  const CAM_HAND_KINDS = ['pointer', 'drag', 'touch', 'pinch', 'pan', 'wheel', 'view', 'stick'];
+  function camHand(kind) { if (WK.drift) { WK.drift = false; WK.handBy = kind; } if (CRASH_CAM.S && !CRASH_CAM.hand) CRASH_CAM.hand = kind; }
+  // B22: THE CALM CRASH CAMERA (A0's design for the user, 26 Dec). On a crash, a break-up, a hard hit or the aeroplane on its
+  // back by the ground, a chase / wing / orbit eye stops reading the airframe's heading (a tumble spun it with every turn,
+  // the roll too): it keeps the travel's direction from BEFORE the hit, a level horizon, no lead, and looks at the largest
+  // piece still in one through a smoothed point; a soft spring with a speed limit, backed off 1.5x and higher; the ground
+  // never between (the eye slides up, never jumps); the drift round the wreck once it is still. Any camera input of the
+  // player's hands it over at once and for good (camHand). It flies on (no crash, upright, off the ground): the chase back
+  // over 1.5 s. ?crashcam=0 = the camera as before. crashPose and chaseHdg are pure (GATE CRASHCAM runs them on tumbles)
+  const CRASH_CAM = { on: !(typeof location !== 'undefined' && /[?&]crashcam=0(&|$)/.test(location.search || '')),
+    k: 2.2, azMax: 0.5, elMax: 0.5, distK: 1.5, el0: 0.32, elTop: 1.2, clear: 2.5, pk: 4, drift: 0.14, still: 0.6, blend: 1.5,
+    elTree: 0.75, cutPad: 0.5,
+    S: null, hand: null, travel: null, out: 0, outT: 0, from: null, near: 0 };
+  const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
+  // the pose: S { p (the eye's point), az, el, dist, dir (the held direction), stillT }, I { p (the piece's centre), sp (its
+  // speed), r (its half size), D (the chase distance), g(x, z) (the ground, or null), block(x, y, z) (a tree in the way, or
+  // null), hand }, P the dials, dt -> S, moved: the point eased (P.pk), az / el / dist sprung (P.k) under their speed limits
+  function crashPose(S, I, P, dt) {
+    const e = 1 - Math.exp(-P.pk * dt);
+    for (let j = 0; j < 3; j++) S.p[j] += (I.p[j] - S.p[j]) * e;
+    S.stillT = I.sp < P.still ? S.stillT + dt : 0;
+    if (!I.hand && S.stillT > 1) S.dir += P.drift * dt;                // the wreck still: the slow drift round it
+    const lim = (x, x0, vmax) => { const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = vmax * dt; return x0 + Math.max(-m, Math.min(m, d)); };
+    const distT = Math.max(P.distK * I.D, 3 * I.r);
+    let elT = I.block ? P.el0 : Math.max(P.el0, S.elTree || 0);        // (the trees are asked ~5 Hz: between, their last answer is the floor)
+    let cut = I.block ? false : !!S.cut;
+    for (let k = 0; k < 8; k++) {                                       // the ground or a tree between: higher, a step at a time
+      const c = Math.cos(elT), x = S.p[0] + distT * c * Math.cos(S.az), y = S.p[1] + distT * Math.sin(elT), z = S.p[2] + distT * c * Math.sin(S.az);
+      const gnd = !!I.g && y < I.g(x, z) + P.clear, tree = !gnd && !!I.block && I.block(x, y, z);
+      if (!gnd && !tree) break;
+      if (tree && elT >= P.elTree) { cut = true; break; }              // B22b: a wreck under the crowns is not seen from over them - the near plane cuts them
+      elT = Math.min(gnd ? P.elTop : Math.max(P.elTree, elT), elT + 0.12);
+    }
+    if (I.block) { S.elTree = elT; S.cut = cut; }
+    if (!I.hand) { S.az = lim(S.az + wrapPi(S.dir - S.az), S.az, P.azMax); S.el = lim(elT, S.el, P.elMax); S.dist = lim(distT, S.dist, P.distK * 6); }
+    return S;
+  }
+  // the chase's heading (the TAIL's direction, as the chase stands), or `prev` held past 70 degrees of pitch (the user's 'camera
+  // spins': atan2 of a tail pointing up or down jumps half a turn at each wobble across the vertical - a dive held near 90
+  // degrees spun the eye back and forth; the flight path goes vertical with it and jumps the same). The one true reversal
+  // (a loop's top) is then a swing under CHASE_TURN rad/s, never a jump in one frame (flCamera)
+  const CHASE_TURN = 2.5;
+  function chaseHdg(xA, prev) {
+    if (Math.abs(xA[1]) > 0.94 && prev != null && Number.isFinite(prev)) return prev;
+    return Math.atan2(xA[2], xA[0]);
+  }
+  const camHandStick = () => { const HI = typeof window !== 'undefined' && window.FLYDIY_INPUT; if (!HI || !HI.val) return false;
+    for (const k of ['headLookL', 'headLookR', 'headLookU', 'headLookD', 'headYaw', 'headPitch']) if (Math.abs(+HI.val(k) || 0) > 0.05) return true;
+    return false; };
   // the visual frame (the model group's) to the frame's own (design) coordinates, at rest: og + B (v + off + oRest)
   function wreckToDef() {
     const N2 = def.nodes, R2 = def.refs, avg = ids => { const o = [0, 0, 0]; for (const i of ids) for (let j = 0; j < 3; j++) o[j] += N2[i].p[j] / ids.length; return o; };
@@ -10219,6 +10275,7 @@
   let pinchMid = null, tapT = 0;
   canvas.addEventListener('pointerdown', e => {
     flReveal = 0;                      // a hand on it ends the roll-out shot
+    camHand('pointer');                // B22: ...and the wreck's drift
     if (!inGarage && director.on) director.stop();   // A9: ...and the director's cuts
     if (edSit.visible && !edEye && (e.button === 1 || e.button === 2)) {
       panD = { x: e.clientX, y: e.clientY, base: edPan.clone() };
@@ -10494,6 +10551,7 @@
   canvas.addEventListener('pointercancel', e => { downAt = null; endTouch(e); });
   canvas.addEventListener('pointermove', e => {
     if (panD) {
+      camHand('pan');   // B22
       // world metres per screen pixel at the target distance
       const wpp = 2 * dist * Math.tan(camera.fov * Math.PI / 360)
         / Math.max(1, canvas.clientHeight || canvas.height);
@@ -10528,12 +10586,14 @@
     if (!touches.has(e.pointerId)) return;
     touches.set(e.pointerId, { x: e.clientX, y: e.clientY });
     if (touches.size === 1) {
+      camHand(e.pointerType === 'touch' ? 'touch' : 'drag');   // B22
       azT += (e.clientX - px) * 0.006; elT += (e.clientY - py) * 0.006;
       // inside, you can look at your own feet and straight up at the skylight
       elT = edEyeOn() ? Math.max(-1.45, Math.min(1.45, elT))
                       : Math.max(inGarage ? -0.35 : -1.2, Math.min(1.4, elT));   // G439: down to the floor (the room clamp is the stop); G441: under the aeroplane in flight (the ground stops it in placeCamera)
       px = e.clientX; py = e.clientY;
     } else if (touches.size === 2) {
+      camHand('pinch');   // B22
       const [a, b] = [...touches.values()];
       const d = Math.hypot(a.x - b.x, a.y - b.y);
       if (pinch0 > 0) distT = Math.max(edEyeOn() ? 0.12 : ORBIT_MIN,
@@ -10557,6 +10617,7 @@
   });
   canvas.addEventListener('wheel', e => {
     e.preventDefault();
+    camHand('wheel');   // B22
     // ONE PAIR OF BOUNDS, not two. The wheel said [4, 120] and the pinch said
     // [4, 200], which is a difference nobody chose; they agree now, and both
     // shrink to a cabin's worth of travel when the camera is inside one.
@@ -11319,6 +11380,7 @@
   // the view key walks the camera flyout's own list, skipping a cockpit the
   // build cannot offer (flEyeWhy says why, exactly as the pill does)
   function flCamNext() {
+    camHand('view');   // B22: the view key (input.js viewNext) and the eye button
     if (inGarage || !FL.ready) return;
     const DMn = driveOn();
     const ks = DMn ? (DMn.eyeLoc && DMn.eyeLoc() ? ['chase', 'cockpit', 'orbit'] : ['chase', 'orbit'])   // TOW-LAUNCH: driving, the chase, the driver's eye (B.1) and the free orbit
@@ -21702,7 +21764,7 @@
       flPills(body, FL_CAM.filter(c => !FL2 || c.k !== 'free' || flDevOn || photoOn || cam.mode === 'free')
                          .filter(c => !(window.PROFILE && window.PROFILE.wsHide && window.PROFILE.wsHide('cam', c.k))).map(c => ({ label: c.k, value: c.k,
                                        why: c.k === 'cockpit' ? eyeWhy : null })),
-              o => o.value === cam.mode, o => flCamMode(o.value));
+              o => o.value === cam.mode, o => { camHand('view'); flCamMode(o.value); });   // B22: the view buttons stop the drift
       // G441 (A4): the head look, as a switch (the L key presses it; Escape leaves it)
       if (cam.mode === 'cockpit' && window.HEAD_CAM && window.HEAD_CAM.lock) {
         flRow(body, 'head look');
@@ -22957,6 +23019,88 @@
     }
     GAUGE_CULL.last = { d, k, T: GAUGE_CULL.T }; GAUGE_CULL.n++;
   }
+  // B22: the crash camera's frame (crashPose above): true = it placed the eye this frame (flCamera writes nothing more)
+  const ccP = [0, 0, 0];
+  function crashPiece(D) {   // the largest piece still in one (D.pc: each node's piece, 0 the core) - its centre and half size
+    const p = sim.p, n = sim.n, Dm = WK.dm;
+    if (!Dm || !Dm.pc || !(Dm.nPc > 1)) { const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
+    const cnt = new Uint32Array(Dm.nPc); for (let i = 0; i < n; i++) { const q = Dm.pc[i]; if (q >= 0 && q < Dm.nPc) cnt[q]++; }
+    let best = 0; for (let q = 1; q < Dm.nPc; q++) if (cnt[q] > cnt[best]) best = q;
+    let x = 0, y = 0, z = 0, m = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) { x += p[i * 3]; y += p[i * 3 + 1]; z += p[i * 3 + 2]; m++; }
+    if (!m || !Number.isFinite(x + y + z)) { const c = cgFinite(sim.cgPos()); ccP[0] = c[0]; ccP[1] = c[1]; ccP[2] = c[2]; return 0.25 * D; }
+    ccP[0] = x / m; ccP[1] = y / m; ccP[2] = z / m;
+    let r = 0; for (let i = 0; i < n; i++) if (Dm.pc[i] === best) r = Math.max(r, Math.hypot(p[i * 3] - ccP[0], p[i * 3 + 2] - ccP[2]));
+    return Math.max(1, r);
+  }
+  // B22 (the user: 'when you crash into the trees'): a tree between the eye and the wreck - world.treeHits' trunks (the drawn
+  // ones, in their grid: [x, z, foot, r, top] each), each taken as a cylinder of its crown's radius (a third of its height,
+  // 1.5 m at least) from its foot to its top, against the segment from the point S.p to the eye
+  function crashTreeBlock(px, py, pz) {
+    const TH = world && world.treeHits, TL = TH && TH.list; if (!TL || !TL.length) return null;
+    return (x, y, z) => {
+      const x0 = Math.min(px, x) - 8, x1 = Math.max(px, x) + 8, z0 = Math.min(pz, z) - 8, z1 = Math.max(pz, z) + 8, ylo = Math.min(py, y);
+      const dx = x - px, dz = z - pz, L2 = dx * dx + dz * dz;
+      for (let s = 0; s < TL.length; s++) {
+        const S = TL[s]; if (ylo > S.top || x1 < S.x0 || x0 > S.x1 || z1 < S.z0 || z0 > S.z1) continue;
+        const A = S.arr, c = S.cell, a0 = Math.max(0, Math.floor(x0 / c) - S.cx0), a1 = Math.min(S.nx - 1, Math.floor(x1 / c) - S.cx0);
+        const b0 = Math.max(0, Math.floor(z0 / c) - S.cz0), b1 = Math.min(S.nz - 1, Math.floor(z1 / c) - S.cz0);
+        for (let bz = b0; bz <= b1; bz++) for (let ax = a0; ax <= a1; ax++) {
+          const cell = bz * S.nx + ax;
+          for (let j = S.start[cell], j1 = S.start[cell + 1]; j < j1; j++) {
+            const o = S.idx[j] * 5, tx = A[o], tz = A[o + 1], foot = A[o + 2], top = A[o + 4], R = Math.max(1.5, (top - foot) / 3);
+            const u = L2 > 1e-6 ? Math.max(0, Math.min(1, ((tx - px) * dx + (tz - pz) * dz) / L2)) : 0;
+            const qx = px + dx * u - tx, qz = pz + dz * u - tz, qy = py + (y - py) * u;
+            if (u > 0.08 && qx * qx + qz * qz < R * R && qy > foot && qy < top) return true;   // (u > 0.08: not the tree the wreck lies in)
+          }
+        }
+      }
+      return false;
+    };
+  }
+  // B22b (the user's trees, A0 27 Dec: 'from 3 s on the player sees nothing but leaves'): a wreck under the crowns, the eye
+  // risen to elTree and a tree still between - THE NEAR PLANE CUTS THE CROWNS AWAY: nothing nearer than the wreck's front (its
+  // distance less its half size less cutPad) is drawn while the crash camera holds the eye; CAM_NEAR given back on every way
+  // out (a view of its own, the hand, it flies on, a new flight) - and only a near this camera set (C.near)
+  function crashNear(n) {
+    const C = CRASH_CAM, want = n > CAM_NEAR ? n : 0;
+    if (want === C.near) return;
+    if (want) setNear(want); else if (C.near) setNear(CAM_NEAR);
+    C.near = want;
+  }
+  function crashCamFrame(yU, D) {
+    const C = CRASH_CAM, fd = frameDt() > 1e-4 ? frameDt() : 1 / 60;
+    if (C.S && sim.t < C.S.t0 - 0.05) { C.S = null; C.hand = null; C.out = 0; }      // a new flight (the clock went back): no camera of the old crash
+    if (!C.on || driveOn() || cam.mode === 'cockpit' || cam.mode === 'free' || cam.mode === 'tower') { crashNear(0); return false; }
+    if (!C.S) crashNear(0);
+    // (B22c, FRAMECOST: the ground is asked only on its back / side - hudAgl walks every main wheel through terrainH, and an
+    //  upright aeroplane at the stand paid it every frame for a crash camera that was not running)
+    const crashed = !!(flDmg && flDmg.crashed), onBack = yU[1] < 0.2 && hudAgl() < 6;
+    if (!C.S) {
+      const v = sim.cgVel ? sim.cgVel() : null;   // the travel BEFORE the hit: kept every frame it was flying
+      if (v && Math.hypot(v[0], v[2]) > 3 && !crashed && !onBack) C.travel = Math.atan2(-v[2], -v[0]);
+      if (!crashed && !onBack) return false;
+      const r = crashPiece(D), behind = C.travel == null ? az : C.travel;
+      C.S = { p: ccP.slice(), az, el, dist, dir: az + wrapPi(behind - az), stillT: 0, t0: sim.t, last: ccP.slice(), r, fly: 0 };
+      C.hand = null; C.out = 0;
+    }
+    const S = C.S, r = crashPiece(D);
+    if (running) {   // B22d: A PAUSE HOLDS THE CRASH CAMERA (G441's rule: pressing Pause never moves the eye) - held, the wreck read
+                     //  as still and the drift (and the ease to its bearing) went on turning the eye round it
+      const sp = Math.hypot(ccP[0] - S.last[0], ccP[1] - S.last[1], ccP[2] - S.last[2]) / fd; S.last[0] = ccP[0]; S.last[1] = ccP[1]; S.last[2] = ccP[2];
+      // it flies on (no crash verdict, upright, 10 m up for a second): the chase back over C.blend s
+      S.fly = (!crashed && yU[1] > 0.5 && hudAgl() > 10) ? S.fly + fd : 0;
+      if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; crashNear(0); return false; }
+      const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
+      S.treeT = (S.treeT || 0) + fd; const askTrees = S.treeT >= 0.2; if (askTrees) S.treeT = 0;   // the trees ~5 Hz
+      crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
+    }
+    target.set(S.p[0], S.p[1], S.p[2]);
+    crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);                                         // B22b: the crowns between cut away (the eye stays)
+    if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
+    else { S.az = az; S.el = el; S.dist = dist; }                                                    // the player's: it only follows the piece
+    return true;
+  }
+  let flChaseH = null, flChaseT = 0;   // B22: the chase's held / rate-limited heading (null: none yet - the next chase frame takes the airframe's)
   function flCamera() {
     if (!FL.ready) return;
     if (inGarage) {                       // the shed has the editor's camera
@@ -23034,6 +23178,9 @@
       }
       if (flyEye) { flyEye = null; setNear(CAM_NEAR); }
     } else if (flyEye) { flyEye = null; setNear(CAM_NEAR); }
+    if (cam.mode !== 'chase' || sim.t < flChaseT) flChaseH = null;   // (another view, or a new flight: the next chase starts from the airframe)
+    flChaseT = sim.t;
+    if (!DMc && crashCamFrame(yU, D)) return;   // B22: the calm crash camera
     if (cam.mode === 'chase') {
       // `hdg` is the direction of the TAIL — sim.axes()[0] is xAft, the
       // solver's body axis runs firewall -> tail post — and the eye sits on
@@ -23041,7 +23188,12 @@
       // hdg + PI until 2026-09-11: dead ahead, looking back down the
       // propeller, which is a head-on and not a chase (measured on the stand:
       // the eye 7 m in front of the spinner).
-      azT = hdg + cam.lead * flYawRate * 0.55;
+      if (DMc) azT = hdg + cam.lead * flYawRate * 0.55;
+      else {   // B22: the heading held past the vertical, the turn under CHASE_TURN (a loop's top swings, a wobble never spins it)
+        const h = chaseHdg(xA, flChaseH), fdc = frameDt() > 1e-4 ? frameDt() : 1 / 60;
+        flChaseH = flChaseH == null ? h : flChaseH + Math.max(-CHASE_TURN * fdc, Math.min(CHASE_TURN * fdc, wrapPi(h - flChaseH)));
+        azT = flChaseH + cam.lead * flYawRate * 0.55;
+      }
       elT = 0.15; distT = D * 0.62;
     } else if (cam.mode === 'wing') {
       azT = hdg - Math.PI / 2 + cam.lead * flYawRate * 0.35;
@@ -23059,6 +23211,14 @@
       elT = el = Math.asin(Math.max(-1, Math.min(1, dy / r)));
       distT = dist = Math.min(r, 6500);
     }
+    // B22: a chase / wing target never more than half a turn from the eye (the heading crossing +-180 deg swung it a whole
+    // turn); the way back from a crash camera that flew on, eased over CRASH_CAM.blend s from where it was
+    if (cam.mode === 'chase' || cam.mode === 'wing') azT = az + wrapPi(azT - az);
+    const CB = CRASH_CAM;
+    if (CB.out > 0 && CB.from) { CB.outT += frameDt() > 1e-4 ? frameDt() : 1 / 60; const t = Math.min(1, CB.outT / CB.out), w = t * t * (3 - 2 * t);
+      azT = CB.from.az + wrapPi(azT - CB.from.az) * w; elT = CB.from.el + (elT - CB.from.el) * w; distT = CB.from.dist + (distT - CB.from.dist) * w;
+      target.set(CB.from.p[0] + (target.x - CB.from.p[0]) * w, CB.from.p[1] + (target.y - CB.from.p[1]) * w, CB.from.p[2] + (target.z - CB.from.p[2]) * w);
+      if (t >= 1) { CB.out = 0; CB.from = null; } }
   }
   // A DRAG DROPS YOU BACK INTO ORBIT. A locked camera that fights the mouse is
   // the worst of both; the rail says which framing you are in, and taking hold
