@@ -23,6 +23,7 @@ PILOT shard 2/3  identical  (exit 0, PASS)
 STAND  identical  (exit 0, PASS)
 STEERNEW  only in A
 SKIS  identical  (exit 0, PASS)
+TAKEOFF  identical  (exit 0, PASS)
 
 == L4 _steernew_check --shard=2/4: its GATE line and rows
 
