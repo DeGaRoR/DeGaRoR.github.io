@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-27T11:41:44Z
-RUNNING: idle
+2026-12-27T11:42:03Z
+RUNNING: reds-v3c-4 (A0 REDS, the Brutus-4 v3 count) since 11:42Z
 QUEUE PLACES: 1 reds-b4c-4 RUNNING line 06, then STOPS (A0 REDS: the rest moves to v3) / 2 reds-v3c-4 (A0 REDS, THE BRUTUS-4 V3 COUNT, a5d7d649be, 12 lines, 45 gates + DERIVED 53) / 3 truexg-2b (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6) / 4 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 5 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 6 then FREE; planes-wbstudy-2 not before 08:00Z / 7 then planes-dartgear-1 / 8 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 9 PARKED reds-c2-4 / 10 PARKED planes-ws657-g2 ARCHETYPES rerun / 11 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
