@@ -1,4 +1,4 @@
-RUNNING reds-pd-1: 64 PASS / 3 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 15 PENDING of 83 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 30 of 35
+RUNNING reds-pd-1: 70 PASS / 3 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 9 PENDING of 83 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 31 of 35
 
 ref a5cafac844c93d34bde7fa01ff684d70f7bf5890 (claude/propdisc-1 card side (a5cafac844 = c0b8791023 + prop_disc.js; B21 prop disc + B22 crash camera; no master side, the Brutus-3 count is the base); SOURCES ONLY: L01 the build (never committed), L02 the 3 h timer copy (never committed)), HEAD checked before every line. List: pd/reds-pd-1.txt @ 1c743c701f (claude/reds-full-jobs); DMGGLASS (L04) launches a browser via playwright = SKIPPED-BROWSER, not run; the rest node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGGLASS (launches a browser (require playwright, chromiumOf)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -73,12 +73,12 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   SIMWORKER-START    | PASS            | PASS
   PODEDITOR          | PASS            | PASS
   SIMWORKER-EDGES    | PASS            | PASS
-  BOOT               | PENDING         | 
-  SHADOWSKY          | PENDING         | 
-  WS156              | PENDING         | 
-  RAIN               | PENDING         | 
-  STOREDRAW          | PENDING         | 
-  PANEL              | PENDING         | 
+  BOOT               | PASS            | PASS
+  SHADOWSKY          | PASS            | PASS
+  WS156              | PASS            | PASS
+  RAIN               | PASS            | PASS
+  STOREDRAW          | PASS            | PASS
+  PANEL              | PASS            | PASS
   ENGINELESS         | PENDING         | 
   WEARPRICE          | PENDING         | 
   POD                | PENDING         | 
