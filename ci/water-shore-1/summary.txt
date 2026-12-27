@@ -1,1 +1,1 @@
-QUEUED water-shore-1 on WORKER-10 (08:57Z 27 Dec): A0 REDS's word (after World · water's withdrawal): LAST, not before 14:00Z (its lane waits for 14:00Z). Behind reds-tw-2, grassgr-1, truexg-2 (whole re-run) and deform-mount-2: rough start ~21:00Z. Command: node flyDiy/tools/run_gates.js --only=WATER,HULL,HULLOVER,DRYHULL,MIRROWN,COMMITHYGIENE --jobs=2 (+ --verbose so every GATE line is logged).
+RUNNING water-shore-1 (WORKER-10, 18:58:14Z): HEAD c50c9a51ce8abcddf134ad07639688d21e6db59d
