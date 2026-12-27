@@ -3,7 +3,7 @@ RUNNING ktx2inert-1 at [CLOUD] WORKER-9 on 7dd17e9374 - verdicts from the gates'
 COMMITHYGIENE          GATE COMMITHYGIENE: PASS
 build                  exit 0
 KTX2 --selftest        GATE KTX2 --selftest: PASS (900.0 s)
-KTX2                   not run yet
+KTX2                   GATE KTX2: PASS
 
 -- selftest break list, word for word (11 breaks: 11 red, 0 MISSED, 0 INERT) --
   red   a byte flipped in a colour file  <- FAIL 4 every file decodes (every level, three@0.186's transcoder in node): 116 files, 34.9 MiB on the wire, 38
@@ -25,3 +25,5 @@ step 2 start 18:06:09Z: node tools/build.js
 step 2 exit 0 18:06:12Z
 step 3 start 18:06:14Z: node tools/_ktx2_check.js --selftest
 step 3 exit 0 18:21:15Z
+step 4 start 18:21:17Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=KTX2
+step 4 exit 0 18:23:41Z
