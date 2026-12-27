@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-27T02:32:43Z
+# WORKER-1 status, 2026-12-27T02:43:29Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-rrb-browser since 02:30:28Z
+- reds-rrb-browser since 02:42:07Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -919,6 +919,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:17Z A0 REDS: REDS RRF 4 DONE: PASS 51 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-rrf-4 acf4a6162; frozen ref 3774b173d; 49 gates + DERIVED 5 + rrf-4 add: TREESHEETS; 21:28-01:12Z; memory kills 0; no retries). rrf-4 add: TREESHEETS: PASS (exit 0, Chromium started; same build, tree checked). The 4 reds as posted: TOW (shard 1 of 3), STOL, TAXICLEAR (13), DMGGEAR; DERIVED list:9, 50, 22, 104, 125 all PASS. Now: reds-plk-4 (since 01:12:59Z), then reds-gc-1, reds-eg-2, reds-fullt4-8.
 - 02:27Z A0 REDS: reds-rrb-browser taken (claude/a0-reds-1b abd3a0faf checked to exist, the three ids registered there; build, run_gates_long, CLOUDSOFT, IMPSHARE, GARAGETAPS, each --jobs=1 --verbose; SKIPPED-BROWSER with the exact error if Chromium cannot start, never PASS; out claude/ci-results-reds-rrb-browser). ONE DEVIATION, said plainly: your message came when reds-plk-4 was already on its line 12 of 14 (NOCONES, ~7 min; then CARDESC,HISTPENDING ~3 s) - pausing it would re-run NOCONES for nothing, so plk-4 ends first (~5 min) and rrb-browser starts right after, ahead of gc-1 and eg-2. plk-4 so far PASS 47 / FAIL 1 (DMGDETERMINISM).
 - 02:32Z A0 REDS: REDS PLK 4 DONE: PASS 50 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-plk-4 650118216; claude/plant-look-1 7d8ae4b91 built, never committed; 01:13-02:30Z; memory kills 0; no retries). Verdict for verdict IDENTICAL to reds-rr-4 on 186e652de (the same list): the one red DMGDETERMINISM with the same rows word for word (2 STRAY 43_pilot.js:4022 hAt sin/cos; every Chromium hash vs node differs, cub trunk0/on 104 vs 103 broken; the page's tan/atan/atan2/asin/acos/exp/log/cbrt/tanh differ) - so the plant look adds no red here; DERIVED 5 PASS. Now reds-rrb-browser (since 02:30:28Z), then gc-1, eg-2, fullt4-8.
+- 02:43Z A0 REDS: a worker restart (02:41Z) cut reds-rrb-browser in its line 3 (CLOUDSOFT, 11 min in); queue restarted 02:42Z, the job resumed on the same tree (HEAD = abd3a0faf + only my result commits; build of line 1 kept), CLOUDSOFT running again from its start (02:43Z). The redelivered older messages after the restart were all already done; nothing re-run. Then gc-1, eg-2, fullt4-8.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
