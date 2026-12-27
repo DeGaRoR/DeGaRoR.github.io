@@ -1,5 +1,5 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 11 of 13 lines done; updated 04:16:07Z
+RUNNING (WORKER-10, its own container, one lane): 12 of 13 lines done; updated 04:17:31Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -60,19 +60,19 @@ RADIALDIV FAIL  | GATE RADIALDIV: FAIL (2)
     FAIL mosquito: FLIGHT airborne inside 300 s
     FAIL mosquito_1: FLIGHT airborne inside 300 s
 TOUR PASS  | GATE TOUR: PASS ; GATE TOUR: PASS ; GATE TOUR: PASS ; GATE TOUR: PASS
-BUGPILL pending (line 12)
-SKINMAT pending (line 12)
-TIPROW pending (line 12)
-FARSLOTS pending (line 12)
-FIT pending (line 12)
-DRYHULL pending (line 12)
-DRAFTING pending (line 12)
-SPITFIX pending (line 12)
-IDLEPROP pending (line 12)
-NAMES pending (line 12)
-WORLD pending (line 12)
-INTROSTATE pending (line 12)
-EVENWAIT pending (line 12)
+BUGPILL PASS  | GATE BUGPILL: PASS
+SKINMAT PASS  | GATE SKINMAT: PASS
+TIPROW PASS  | GATE TIPROW: PASS
+FARSLOTS PASS  | GATE FARSLOTS: PASS
+FIT PASS  | GATE FIT: PASS
+DRYHULL PASS  | GATE DRYHULL: PASS
+DRAFTING PASS  | GATE DRAFTING: PASS
+SPITFIX PASS  | GATE SPITFIX: PASS
+IDLEPROP PASS  | GATE IDLEPROP: PASS
+NAMES PASS  | GATE NAMES: PASS
+WORLD PASS  | GATE WORLD: PASS
+INTROSTATE PASS  | GATE INTROSTATE: PASS
+EVENWAIT PASS  | GATE EVENWAIT: PASS
 SKIN pending (line 13)
 WEATHER pending (line 13)
 RWYLIGHTS pending (line 13)
@@ -89,4 +89,4 @@ STRESS pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   CLOUDSOFT SKIPPED-BROWSER
 
-counts so far: PASS 30 / FAIL 7 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 43 / FAIL 7 / NO VERDICT 0 / SKIPPED 1
