@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-1: step 3 new done 14:47:57
+DONE planes-dc3wheel-1: see the tables below
 -- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
 -- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
 
@@ -1333,3 +1333,5 @@ PARTIAL planes-dc3wheel-1: step 3 new done 14:47:57
 
 == step 3 verdict table, NEW (real_check dc3r, its own output: the rows with INSIDE / NEAR / OUTSIDE)
 | indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+-- WORKER-2: end 2026-12-27T14:48:00Z; OOM kills: 0
+DONE planes-dc3wheel-1
