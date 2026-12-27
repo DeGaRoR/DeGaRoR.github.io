@@ -1,4 +1,4 @@
-RUNNING reds-v3c-6: batch 4 of 12 since 2026-12-27T11:48:48Z
+PAUSED reds-v3c-6 (2026-12-27T12:04:44Z) in line 4 of 12 for reds-b12s-1 (A0: urgent, due 13:45Z). Line 4 was CUT after ~18 min with no gate done (SIMWORKER-EDGES alone takes ~36 min; the line ~67 min by past runs, so finishing it first would have put b12s at its deadline): no verdict from that try; line 4 reruns whole, then 5-12, right after b12s in the same worktree and build.
 BUILT FAIL | (no FAIL-shaped row; see G1.log)
 COMMITHYGIENE PASS
 SIMWORKER-EDGES (not run yet)
