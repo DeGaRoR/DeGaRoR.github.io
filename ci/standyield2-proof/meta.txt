@@ -1,0 +1,1 @@
+job standyield2-proof (* A0 REDS); gate file @ 6a0a19478070845236d898957a457e5d7839006c; nproc 4; UTC start 2026-12-27T07:00:31Z

@@ -1,1 +1,1 @@
-QUEUED standyield2-proof on WORKER-7 (2026-12-27T03:47:58Z): after reds-pd-1, before reds-tw-2 (A0 REDS)
+RUNNING standyield2-proof: started 2026-12-27T07:00:31Z on WORKER-7; gate file tools/_standyield_check.js from claude/reds-standyield-2 @ 6a0a194780, copied in by git show; trees live e1957d192a, then 689abf256a (Deform's spawn grace -4); planes 1 2 8 9 12, one process each
