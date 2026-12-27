@@ -1,5 +1,5 @@
 reds-plk-3 (WORKER-8, from * A0 REDS, A0's ask for Brutus-4: the full count of claude/plant-look-1): ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (claude/plant-look-1, sources only: built by line 1, never committed; HEAD in meta.txt), list plk/reds-plk-3.txt @ 4e7fb62aa8 (claude/reds-full-jobs; README plk/README.txt). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 5 of 13; updated 2026-12-27T04:12Z)
+STATUS: RUNNING (lines done: 6 of 13; updated 2026-12-27T04:25Z)
 SKIPPED-BROWSER: SPLAT, DMGGLASS, GARAGETAPS - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
@@ -7,7 +7,7 @@ line 2: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/ru
 line 3: exit 0 | for n in 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DE
 line 4: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WETFX-PAGE   # W8: SPLAT,DMGGLASS SKIPPED-BROWSER (they drive a browser page; this cloud worker runs node gates only)
 line 5: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,WATERRAMP,AIDS,WHEELSIZE,SIMWORKER,BENCH,WATERDAMP,STAGES,KTX2,BOATLAB,OBSTACLE,COOKRETRY
-line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+line 6: exit 0 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POS
 line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 line 9: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
@@ -36,8 +36,9 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE BOATLAB: PASS
   GATE OBSTACLE: PASS
   GATE COOKRETRY: PASS
+  GATE STRIPWORKER: PASS
   SPLAT: SKIPPED-BROWSER
   DMGGLASS: SKIPPED-BROWSER
   GARAGETAPS: SKIPPED-BROWSER
 
-counts so far: PASS 17 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)
+counts so far: PASS 18 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 3  (DERIVED counts one per aeroplane)

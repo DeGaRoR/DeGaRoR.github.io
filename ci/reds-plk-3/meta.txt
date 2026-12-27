@@ -17,3 +17,5 @@ resumed 2026-12-27T03:50:28Z after reds-rc-3 and floatcg2-1
 line 4 end 2026-12-27T03:57:27Z exit 0
 line 5 start 2026-12-27T03:57:29Z
 line 5 end 2026-12-27T04:12:15Z exit 1
+line 6 start 2026-12-27T04:12:18Z
+line 6 end 2026-12-27T04:25:10Z exit 0
