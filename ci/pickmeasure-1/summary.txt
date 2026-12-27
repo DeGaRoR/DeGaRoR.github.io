@@ -1,1 +1,7 @@
-RUNNING pickmeasure-1 (* A0 REDS, World, a measurement) on WORKER-4 since 23:46Z, nothing else running beside it
+PICKMEASURE-1 DONE (a measurement, no verdict)
+ref world/pickmeasure = a8250aac9f2b97fed1fd75b97b119576dba89e9c, HEAD a8250aac9f2b97fed1fd75b97b119576dba89e9c (fresh detached worktree)
+build exit 0; pickhover_page.js exit 0
+
+every "PICKHOVER {json}" line of pick.log:
+PICKHOVER {"build":"builds/cessna172r_2026-11-08.json","pts":192,"same":192,"hitPts":0,"bad":[],"stock":{"p50":0.1554,"p90":0.3271,"max":22.1853,"mean":0.2662,"castsPerPick":307},"fast":{"p50":0.1227,"p90":0.1577,"max":1.9672,"mean":0.1415,"castsPerPick":113.1},"stockHit":{"n":0,"p50":null,"mean":null},"fastHit":{"n":0,"p50":null,"mean":null},"stockMiss":{"n":384,"p50":0.1554,"mean":0.2662},"fastMiss":{"n":384,"p50":0.1227,"mean":0.1415}}
+PICKHOVER {"build":"builds/cub_2026-09-20_corrected.json","pts":192,"same":192,"hitPts":0,"bad":[],"stock":{"p50":0.1404,"p90":0.2721,"max":3.2725,"mean":0.1826,"castsPerPick":286},"fast":{"p50":0.0965,"p90":0.146,"max":0.2603,"mean":0.1069,"castsPerPick":91},"stockHit":{"n":0,"p50":null,"mean":null},"fastHit":{"n":0,"p50":null,"mean":null},"stockMiss":{"n":384,"p50":0.1404,"mean":0.1826},"fastMiss":{"n":384,"p50":0.0965,"mean":0.1069}}
