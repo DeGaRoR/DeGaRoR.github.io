@@ -1,0 +1,1075 @@
+===== LINE 4/7 2026-12-27T07:40:06Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TOUR,DMGNOSE,TAKEOFF,SKISFLY,SKIS,DMGINST,DMGFLOATTO,DMGWRECK,DMGGLASS,DMGDAMP,DMGSETTLE,DMGPOD,TOWNKIT
+[run_gates] 0/16 jobs done · running DMGNOSE 30 s
+[run_gates] 0/16 jobs done · running DMGNOSE 60 s
+[run_gates] 0/16 jobs done · running DMGNOSE 90 s
+[run_gates] 0/16 jobs done · running DMGNOSE 120 s
+[run_gates] 0/16 jobs done · running DMGNOSE 150 s
+[run_gates] 0/16 jobs done · running DMGNOSE 180 s
+[run_gates] 0/16 jobs done · running DMGNOSE 210 s
+[run_gates] 0/16 jobs done · running DMGNOSE 240 s
+[run_gates] 0/16 jobs done · running DMGNOSE 270 s
+[run_gates] 0/16 jobs done · running DMGNOSE 300 s
+[run_gates] 0/16 jobs done · running DMGNOSE 330 s
+[run_gates] 0/16 jobs done · running DMGNOSE 360 s
+[run_gates] 1/16 jobs done · running SKISFLY 14 s, TOUR/0 14 s
+[run_gates] 1/16 jobs done · running SKISFLY 44 s, TOUR/0 44 s
+[run_gates] 1/16 jobs done · running SKISFLY 74 s, TOUR/0 74 s
+[run_gates] 1/16 jobs done · running SKISFLY 104 s, TOUR/0 104 s
+[run_gates] 1/16 jobs done · running SKISFLY 134 s, TOUR/0 134 s
+[run_gates] 1/16 jobs done · running SKISFLY 164 s, TOUR/0 164 s
+[run_gates] 1/16 jobs done · running SKISFLY 194 s, TOUR/0 194 s
+[run_gates] 2/16 jobs done · running TOUR/0 225 s, TOUR/1 19 s
+[run_gates] 2/16 jobs done · running TOUR/0 255 s, TOUR/1 49 s
+[run_gates] 2/16 jobs done · running TOUR/0 285 s, TOUR/1 79 s
+[run_gates] 2/16 jobs done · running TOUR/0 315 s, TOUR/1 109 s
+[run_gates] 2/16 jobs done · running TOUR/0 345 s, TOUR/1 139 s
+[run_gates] 2/16 jobs done · running TOUR/0 375 s, TOUR/1 169 s
+[run_gates] 2/16 jobs done · running TOUR/0 405 s, TOUR/1 199 s
+[run_gates] 2/16 jobs done · running TOUR/0 435 s, TOUR/1 229 s
+[run_gates] 2/16 jobs done · running TOUR/0 465 s, TOUR/1 259 s
+[run_gates] 2/16 jobs done · running TOUR/0 495 s, TOUR/1 289 s
+[run_gates] 2/16 jobs done · running TOUR/0 525 s, TOUR/1 319 s
+[run_gates] 2/16 jobs done · running TOUR/0 555 s, TOUR/1 349 s
+[run_gates] 2/16 jobs done · running TOUR/0 585 s, TOUR/1 379 s
+[run_gates] 2/16 jobs done · running TOUR/0 615 s, TOUR/1 409 s
+[run_gates] 2/16 jobs done · running TOUR/0 645 s, TOUR/1 439 s
+[run_gates] 2/16 jobs done · running TOUR/0 675 s, TOUR/1 469 s
+[run_gates] 2/16 jobs done · running TOUR/0 705 s, TOUR/1 499 s
+[run_gates] 2/16 jobs done · running TOUR/0 735 s, TOUR/1 530 s
+[run_gates] 2/16 jobs done · running TOUR/0 765 s, TOUR/1 560 s
+[run_gates] 2/16 jobs done · running TOUR/0 795 s, TOUR/1 590 s
+[run_gates] 2/16 jobs done · running TOUR/0 825 s, TOUR/1 620 s
+[run_gates] 2/16 jobs done · running TOUR/0 855 s, TOUR/1 650 s
+[run_gates] 2/16 jobs done · running TOUR/0 885 s, TOUR/1 680 s
+[run_gates] 2/16 jobs done · running TOUR/0 915 s, TOUR/1 710 s
+[run_gates] 2/16 jobs done · running TOUR/0 945 s, TOUR/1 740 s
+[run_gates] 2/16 jobs done · running TOUR/0 975 s, TOUR/1 770 s
+[run_gates] 2/16 jobs done · running TOUR/0 1005 s, TOUR/1 800 s
+[run_gates] 2/16 jobs done · running TOUR/0 1035 s, TOUR/1 830 s
+[run_gates] 2/16 jobs done · running TOUR/0 1065 s, TOUR/1 860 s
+[run_gates] 2/16 jobs done · running TOUR/0 1095 s, TOUR/1 890 s
+[run_gates] 2/16 jobs done · running TOUR/0 1125 s, TOUR/1 920 s
+[run_gates] 2/16 jobs done · running TOUR/0 1155 s, TOUR/1 950 s
+[run_gates] 2/16 jobs done · running TOUR/0 1185 s, TOUR/1 980 s
+[run_gates] 2/16 jobs done · running TOUR/0 1215 s, TOUR/1 1010 s
+[run_gates] 2/16 jobs done · running TOUR/0 1245 s, TOUR/1 1040 s
+[run_gates] 2/16 jobs done · running TOUR/0 1275 s, TOUR/1 1070 s
+[run_gates] 2/16 jobs done · running TOUR/0 1305 s, TOUR/1 1100 s
+[run_gates] 2/16 jobs done · running TOUR/0 1336 s, TOUR/1 1130 s
+[run_gates] 2/16 jobs done · running TOUR/0 1366 s, TOUR/1 1160 s
+[run_gates] 2/16 jobs done · running TOUR/0 1396 s, TOUR/1 1190 s
+[run_gates] 2/16 jobs done · running TOUR/0 1426 s, TOUR/1 1220 s
+[run_gates] 2/16 jobs done · running TOUR/0 1456 s, TOUR/1 1250 s
+[run_gates] 2/16 jobs done · running TOUR/0 1486 s, TOUR/1 1280 s
+[run_gates] 2/16 jobs done · running TOUR/0 1516 s, TOUR/1 1310 s
+[run_gates] 2/16 jobs done · running TOUR/0 1546 s, TOUR/1 1340 s
+[run_gates] 2/16 jobs done · running TOUR/0 1576 s, TOUR/1 1370 s
+[run_gates] 2/16 jobs done · running TOUR/0 1606 s, TOUR/1 1400 s
+[run_gates] 2/16 jobs done · running TOUR/0 1636 s, TOUR/1 1430 s
+[run_gates] 3/16 jobs done · running TOUR/1 1460 s, TOUR/2 9 s
+[run_gates] 3/16 jobs done · running TOUR/1 1490 s, TOUR/2 39 s
+[run_gates] 3/16 jobs done · running TOUR/1 1520 s, TOUR/2 69 s
+[run_gates] 3/16 jobs done · running TOUR/1 1550 s, TOUR/2 99 s
+[run_gates] 3/16 jobs done · running TOUR/1 1580 s, TOUR/2 129 s
+[run_gates] 3/16 jobs done · running TOUR/1 1611 s, TOUR/2 159 s
+[run_gates] 3/16 jobs done · running TOUR/1 1641 s, TOUR/2 189 s
+[run_gates] 3/16 jobs done · running TOUR/1 1671 s, TOUR/2 219 s
+[run_gates] 3/16 jobs done · running TOUR/1 1701 s, TOUR/2 249 s
+[run_gates] 3/16 jobs done · running TOUR/1 1731 s, TOUR/2 279 s
+[run_gates] 3/16 jobs done · running TOUR/1 1761 s, TOUR/2 309 s
+[run_gates] 3/16 jobs done · running TOUR/1 1791 s, TOUR/2 339 s
+[run_gates] 4/16 jobs done · running TOUR/1 1821 s, TOUR/3 6 s
+[run_gates] 4/16 jobs done · running TOUR/1 1851 s, TOUR/3 36 s
+[run_gates] 4/16 jobs done · running TOUR/1 1881 s, TOUR/3 66 s
+[run_gates] 4/16 jobs done · running TOUR/1 1911 s, TOUR/3 96 s
+[run_gates] 4/16 jobs done · running TOUR/1 1941 s, TOUR/3 127 s
+[run_gates] 4/16 jobs done · running TOUR/1 1971 s, TOUR/3 157 s
+[run_gates] 4/16 jobs done · running TOUR/1 2001 s, TOUR/3 187 s
+[run_gates] 4/16 jobs done · running TOUR/1 2031 s, TOUR/3 217 s
+[run_gates] 4/16 jobs done · running TOUR/1 2061 s, TOUR/3 247 s
+[run_gates] 4/16 jobs done · running TOUR/1 2091 s, TOUR/3 277 s
+[run_gates] 4/16 jobs done · running TOUR/1 2121 s, TOUR/3 307 s
+[run_gates] 4/16 jobs done · running TOUR/1 2151 s, TOUR/3 337 s
+[run_gates] 4/16 jobs done · running TOUR/1 2181 s, TOUR/3 367 s
+[run_gates] 4/16 jobs done · running TOUR/1 2211 s, TOUR/3 397 s
+[run_gates] 4/16 jobs done · running TOUR/1 2241 s, TOUR/3 427 s
+[run_gates] 5/16 jobs done · running TOUR/1 2271 s, TAKEOFF 7 s
+[run_gates] 5/16 jobs done · running TOUR/1 2301 s, TAKEOFF 37 s
+[run_gates] 5/16 jobs done · running TOUR/1 2331 s, TAKEOFF 67 s
+[run_gates] 5/16 jobs done · running TOUR/1 2361 s, TAKEOFF 97 s
+[run_gates] 5/16 jobs done · running TOUR/1 2391 s, TAKEOFF 127 s
+[run_gates] 5/16 jobs done · running TOUR/1 2421 s, TAKEOFF 157 s
+[run_gates] 5/16 jobs done · running TOUR/1 2451 s, TAKEOFF 187 s
+[run_gates] 5/16 jobs done · running TOUR/1 2481 s, TAKEOFF 217 s
+[run_gates] 5/16 jobs done · running TOUR/1 2511 s, TAKEOFF 247 s
+[run_gates] 5/16 jobs done · running TOUR/1 2541 s, TAKEOFF 277 s
+[run_gates] 5/16 jobs done · running TOUR/1 2571 s, TAKEOFF 307 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 17.7 s CPU, 17.1 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 6/16 jobs done · running TOUR/1 2601 s, SKIS 14 s
+[run_gates] 6/16 jobs done · running TOUR/1 2631 s, SKIS 44 s
+[run_gates] 6/16 jobs done · running TOUR/1 2661 s, SKIS 74 s
+[run_gates] 6/16 jobs done · running TOUR/1 2691 s, SKIS 104 s
+[run_gates] 7/16 jobs done · running TOUR/1 2721 s, DMGINST 21 s
+[run_gates] 7/16 jobs done · running TOUR/1 2752 s, DMGINST 51 s
+[run_gates] 7/16 jobs done · running TOUR/1 2782 s, DMGINST 81 s
+[run_gates] 7/16 jobs done · running TOUR/1 2812 s, DMGINST 111 s
+[run_gates] 8/16 jobs done · running TOUR/1 2842 s, DMGDAMP 12 s
+[run_gates] 8/16 jobs done · running TOUR/1 2872 s, DMGDAMP 42 s
+[run_gates] 8/16 jobs done · running TOUR/1 2902 s, DMGDAMP 73 s
+[run_gates] 9/16 jobs done · running TOUR/1 2932 s, TOWNKIT 28 s
+[run_gates] 10/16 jobs done · running TOUR/1 2962 s
+[run_gates] 10/16 jobs done · running TOUR/1 2992 s
+[run_gates] 10/16 jobs done · running TOUR/1 3022 s
+[run_gates] 10/16 jobs done · running TOUR/1 3052 s
+[run_gates] 10/16 jobs done · running TOUR/1 3082 s
+[run_gates] 10/16 jobs done · running TOUR/1 3112 s
+=== TOUR ===
+--- shard 0/4 (1656.9 s) ---
+INFO the strips' block (1-4): ISLAND-TOUR's src and fixture are not on this tree (no C.turnPadNodes, no tp_y_* / mn_y_apron surface) - computed and printed, not judged
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3611 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 approach k1: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3611 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+14.5 m, tree tree3611 64.7 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w2 climb-out T0: the 5.7 % final clears everything by 10 m  (3.9 m (tree tree3611 64.7 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough approach k0: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+20.3 m, forest 25 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 xw_rough climb-out T1: the 5.7 % final clears everything by 10 m  (-7.9 m (forest 25 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.2 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 HOME climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+4.8 m, forest 125 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+15 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w3 climb-out T1: the 5.7 % final clears everything by 10 m  (3.3 m (forest 75 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip approach k0: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+147.9 m, ground 1475 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T0: the 5.7 % final clears everything by 10 m  (-143.3 m (ground 1500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+8.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 mn_strip climb-out T1: the 5.7 % final clears everything by 10 m  (2.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 approach k0: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+12.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w5 climb-out T1: the 5.7 % final clears everything by 10 m  (4.2 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k0: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.1 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+53 m, forest 450 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w6 climb-out T1: the 5.7 % final clears everything by 10 m  (-38.4 m (forest 450 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.9 m, tree 212.5 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, forest 225 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w7 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+6.3 m, ground 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 approach k0: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+6.5 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w4 climb-out T1: the 5.7 % final clears everything by 10 m  (4.5 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+160.2 m, forest 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k0: the 5.7 % final clears everything by 10 m  (-149.6 m (forest 875 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.7 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 approach k1: the 5.7 % final clears everything by 10 m  (-1.3 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.7 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T0: the 5.7 % final clears everything by 10 m  (-1.3 m (forest 1400 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+160.2 m, forest 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w8 climb-out T1: the 5.7 % final clears everything by 10 m  (-149.6 m (forest 875 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 approach k1: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+66.9 m, forest 625 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w1 climb-out T0: the 5.7 % final clears everything by 10 m  (-53.9 m (forest 625 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.3 m, ground 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+8.1 m, forest 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+8.1 m, forest 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w9 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+5.3 m, ground 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+375.5 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 approach k1: the 5.7 % final clears everything by 10 m  (-368.6 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+375.5 m, forest 1250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w11 climb-out T0: the 5.7 % final clears everything by 10 m  (-368.6 m (forest 1250 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 approach k1: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+5.9 m, forest 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T0: the 5.7 % final clears everything by 10 m  (5.1 m (forest 0 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+13.9 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w12 climb-out T1: the 5.7 % final clears everything by 10 m  (2.7 m (forest 50 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 approach k1: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.5 m, ground 300 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T0: the 5.7 % final clears everything by 10 m  (-2.5 m (ground 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16 m, ground 200 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w13 climb-out T1: the 5.7 % final clears everything by 10 m  (1 m (ground 200 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+19.8 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 approach k1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 100 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+19.8 m, forest 100 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T0: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 100 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+459.4 m, forest 2950 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w14 climb-out T1: the 5.7 % final clears everything by 10 m  (-420.7 m (forest 2950 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+9.7 m, ground 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+9.7 m, ground 875 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+257.9 m, ground 1775 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w15 climb-out T1: the 5.7 % final clears everything by 10 m  (-227.5 m (ground 1775 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k0: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 approach k1: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+126.4 m, ground 600 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T0: the 5.7 % final clears everything by 10 m  (-113.2 m (ground 600 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+509.3 m, ground 1025 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w17 climb-out T1: the 5.7 % final clears everything by 10 m  (-500.3 m (ground 1025 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k0: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 approach k1: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+16.9 m, forest 250 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T0: the 5.7 % final clears everything by 10 m  (-0.7 m (forest 325 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+27.5 m, forest 500 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w18 climb-out T1: the 5.7 % final clears everything by 10 m  (-13.3 m (forest 500 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 approach k1: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+21.4 m, forest 350 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w20 climb-out T0: the 5.7 % final clears everything by 10 m  (-1 m (forest 350 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 approach k1: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+13.7 m, forest 275 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T0: the 5.7 % final clears everything by 10 m  (6.2 m (forest 275 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w21 climb-out T1: nothing but the ground through the 1:20 surface, the ground <= 2.5 m  (+2.2 m, forest 75 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+18.6 m, forest 150 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w23 climb-out T1: the 5.7 % final clears everything by 10 m  (-1.1 m (forest 175 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: nothing but the ground through the 1:15 surface, the ground <= 2.5 m  (+140 m, forest 700 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 1 w24 climb-out T1: the 5.7 % final clears everything by 10 m  (-127.7 m (forest 700 m out))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 2 calibration: Jumbo Mine left south has the ridge through its climb-out  (+8.5 m 0 m out)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3a no water on a land strip, a turn pad or the mine's apron  (718 wet samples, first w2 (335.7, 440.7))
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the turn pads exist on this tree (25_airfield turnPadNodes, ISLAND-TOUR G1965)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 3 the pads: Tamgas Hill, the altiport and East Point, both ends  (0 pads)
+  INFO (not on this tree: ISLAND-TOUR) would FAIL 4 the mine's apron: a gravel apron surface with the gravel look  (missing)
+  INFO the strips' block: 169 lines computed, 116 would fail - ISLAND-TOUR's to hold once it lands
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - DONE, 6 legs, fuel left 33.4 L (1633 s)
+  ([shard 0/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (3127.0 s) ---
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - DONE, 4 legs, fuel left 194.7 L (3118 s)
+  ([shard 1/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (362.8 s) ---
+the float Cessna: SEA > mk_sea > SEA - DONE, 2 legs, fuel left 15.3 L (354 s)
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.41 m/s, run 357 m; ; no break, no crash (942.5 kg)
+  ([shard 2/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (449.6 s) ---
+the user's Cub: HOME > nv_strip > mn_strip (442 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+=== SKIS ===
+1 ABSENT IS AS TODAY (the core before the skis, to the bit)
+  ok   the def's digest leaves out only the advisory air model's keys (band, gillsPlate, ring; the core: ring, band, gillsPlate), on the cowl and each unit
+  ok   NEG: the face added to the core's list turns the row above red (and would have hidden a real inlet change from the def); restored
+  ok   builds/cub_2026-09-20_corrected.json: def 9b4e6f9ae124, sheet 92c4c3242a44, 300 steps 4ca749961afd (base 9b4e6f9ae124 / 92c4c3242a44 / 4ca749961afd)
+  ok   builds/cub_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   builds/jodel_2026-09-20_corrected.json: def ae2a9653fa8f, sheet c9f7b25e9ea7, 300 steps d2c30578b0e1 (base ae2a9653fa8f / c9f7b25e9ea7 / d2c30578b0e1)
+  ok   builds/jodel_2026-09-20_corrected.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: def f85bae2422f1, sheet c33d8615ccd9, 300 steps b3eee10f3a7a (base f85bae2422f1 / c33d8615ccd9 / b3eee10f3a7a)
+  ok   tools/fixtures/test_copies/cessnaMetal (1).json: no ski key, no parts.ski
+  ok   bugReports/cessnaFloatsWOrks.json: def 1231ff1689fe, sheet 244a6e8a1bfb, 300 steps 7ce539e0067b (base 1231ff1689fe / 244a6e8a1bfb / 7ce539e0067b)
+  ok   bugReports/cessnaFloatsWOrks.json: no ski key, no parts.ski
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)
+  ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: def b4cfb007c969, sheet 92c375c98868, 300 steps c23f52c66f3b (base b4cfb007c969 / 92c375c98868 / c23f52c66f3b)
+  ok   tools/fixtures/test_copies/superpetrel_V4_1.json: no ski key, no parts.ski
+  ok   builds/candidates/carbon_cub_ss.json: def 2d7f501008ab, sheet 924834f2cdda, 300 steps fb7e5546378d (base 2d7f501008ab / 924834f2cdda / fb7e5546378d)
+  ok   builds/candidates/carbon_cub_ss.json: no ski key, no parts.ski
+2 THE SPEC: where a ski can be, its bounds, the latent rows
+  ok   a taildragger keeps its plain ski
+  ok   floats: the ski key dropped
+  ok   a merge's null: no key
+  ok   an unknown kind is plain, the bounds hold (L 6 / W 0.08 / ped kept, prot and drop are not a plain ski's): {"kind":"plain","L":6,"W":0.08,"ped":0.3,"third":{"L":0.2}}
+  ok   a wheel-ski: drop and cycle bounded, prot kept, no pedestal row
+  ok   normalising a normalised ski changes nothing
+  ok   the join's nulls drop: {"kind":"plain","L":1.7,"W":0.3}
+  ok   a ski wears no spat (the drawn skis have none)
+  ok   genStolCageOff: the ski rows at "no skis" and the preview are absent (s1R)
+  ok   a ski build keeps its rows, never its preview (gearSki,skiL,s1R)
+  ok   the cage saves no ski row at its default (CAGE_DEFAULT_ABSENT) and never the preview (cageToSpec)
+3 MASS, PRICE AND DRAG PAID
+  ok   plain < penetration < wheel-ski: 13.9 / 18.9 / 29.1 kg, $3890 / 7598 / 17851, CdA 0.114 / 0.131 / 0.173 m2
+  ok   a plain ski replaces its wheel: gear 40.0 kg -> 34.2 (two 9.3 kg tundras off, two 5.6 kg skis on, the tail ski)
+  ok   a wheel-through ski adds to its wheel: gear 59.4 kg
+  ok   the price paid: gear $3848 -> plain $4952, wheel-ski $21732
+  ok   the flown CdA: 0.7814 -> plain 0.6603 (the tundras' drag off) / penetration 0.9120 / wheel-ski 0.9546 m2
+  ok   the aeroplane: 562.1 kg -> plain 555.7, wheel-ski 595.2
+  ok   the PC-6's wheel-ski kit: 146.0 kg (the references: 100-150 kg), $56736
+  ok   an unsized ski is the SS2300 scaled to bear its share at 8000 Pa: 1.21 x 0.275 m, 0.312 m2 bearing, for ~553 kg
+4 WHAT IS DRAWN FLIES (the game's load door: the editor draws, the join measures)
+  ok   the Carbon Cub: the SS2300 as drawn, a wheel-ski - its tyre through the cutout ({"kind":"retract","L":2.007,"W":0.457,"tip":0.09,"at":0.585,"inc":3,"skin":0.051,"skinL":0.025,"beam":0.57,"notchAt":0.49,"mat":null,"ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.6,"W":0.17,"tip":0.027,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the Carbon Cub: the tyre (0.74 x 0.34 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 39 % of the length, the tyre 0.266 m off the shell's centreline)
+  ok   the PC-6: the tyre (0.69 x 0.29 m) passes the cutout at its lowest with 1.5 cm to the outline (the cutout from 44 % of the length, the tyre 0.275 m off the shell's centreline)
+  ok   the SS2300 weighs its 27 lb with rigging on its own outline (0.930 m2 of skins, fixed beside its wheel); as the Cub's wheel-ski (its slide and jack, the cutout grown for the 31" tyre: 0.889 m2) 15.43 kg a ski
+  ok   the PC-6: a wheel-ski as drawn, its tail ski through its wheel ({"kind":"retract","L":2.9,"W":0.66,"tip":0.131,"at":0.585,"inc":3,"skin":0.07,"skinL":0.035,"beam":0.57,"notchAt":0.49,"mat":"alu","ped":null,"prot":0.03,"drop":0.06,"time":null,"third":{"L":0.95,"W":0.28,"tip":0.043,"at":0.55,"skin":0.02,"skinL":0.01,"prot":0.06}})
+  ok   the flown ski is the drawn one (length, toe)
+  ok   the drawn ski is a flown part (the join's edSki parts, app.js's ski rigs on the solver's pitch and selector)
+5 THE AREA SETS THE PRESSURE (a powder layer over HOME)
+  ok   the sinkage falls as the ski grows: 0.6 x 0.12 m 29.6 cm, 1.1 x 0.2 m 18.7 cm, 1.7 x 0.305 m 11.9 cm
+  ok   a well-sized ski sinks 11.9 cm (< 12), the 0.6 x 0.12 m ski 29.6 (the layer: 30 cm)
+  ok   the Carbon Cub on its drawn skis lifts off in 82 m (9.7 s)
+  ok   ...on 0.6 x 0.12 m skis it never leaves (ABORT at 8.0 s, 1.3 m moved)
+6 NO WHEEL BRAKES ON STRAIGHT SKIS
+  ok   a straight-ski slide-out on packed snow: 60.6 m with the brake held as without - to the bit
+  ok   a wheel-ski with its skis up keeps its wheel brakes: 59.1 m rolled free, 7.1 braked
+7 THE WHEEL-SKI'S SELECTOR
+  ok   unset, the selector follows the surface: skis up on grass, down on powder
+  ok   the drawn ski rides it: -0.090 m up on grass, 0.000 down
+  ok   the pilot lowers them on the grass: down in 15.02 s (the kit's 15 s cycle)
+  ok   ...and the axles rise onto them: +6.0 cm (the ski's 6 cm below the tyre)
+8 THE BELLY POD ON THE CARBON CUB, END TO END (the garage's ventral cargo pod: spec.pod)
+  ok   the pod survives the game's load door and resolves: 2.10 m, 116 L, rated 65 kg, from 1.07 to 3.17 m aft of the firewall
+  ok   mass and balance: the shell 9.77 kg ($2912), 562.1 -> 574.4 kg, CG 20.0 -> 21.7 % MAC, static margin 0.232
+  ok   the pod full (65 kg): CG 30.5 % MAC, static margin 0.147
+  ok   the drag: axial CdA 0.7814 -> 0.8037 m2 (the pod 0.0220), the range -0.0 %
+  ok   the garage's readout: no red, clearances [["level",0.67],["threePoint",0.29]]
+  ok   the freight: without the pod 6 of 8 placed, with it 7 (flat0, flat1 in the pod, 24 of 65 kg)
+  ok   ...strapped onto the pod's own four nodes (2: a pod torn off takes its freight with it)
+  ok   the pod and the skis together: no red ([["level",0.67],["threePoint",0.29]])
+9 ONE SOFT GROUND - SNOW-MUD'S (its SURFACE codes, GROUND_SOFT, GROUND_SKI_MU; no second version)
+  ok   no second soft ground: world.soft and SOFT_GROUND are gone, the skis call SNOW-MUD's groundSinkPlate / groundSinkWheel
+  ok   with no fresh layer the rut is SNOW-MUD's plate law: 7.86 cm, between groundSinkPlate's 7.09 at rest (2.49 kN on 0.86 m2) and 9.10 at the settle's peak (3.72 kN)
+  ok   SNOW-MUD's row drives it: its powder 4 x softer, the ski 24.27 cm deep (n 1.6: x 2.38 expected)
+  ok   the skis write SNOW-MUD's readouts: out.softZ 10.1 cm = the deepest ski's 10.1 (the frame's substeps against its end; the dust's plough reads it)
+  ok   the plume's data (SNOW-MUD owns the plume): def.refs.skis [[92,0.56,2.06,true,"plain"],[93,0.56,2.06,true,"plain"],[94,0.21,0.62,false,"plain"]] in out.skiSink's order; no key without skis
+  ok   the sole slides on GROUND_SKI_MU (the snow rows are GROUND_SOFT's own); no ski row on the mud (no ski belongs there: its selector stays up)
+10 THE WHEEL-SKIS ANSWER THE PLAYER (the cycle by the kit's size, the cell that says it, the air clean)
+  ok   the cycle by the kit's size: the Carbon Cub's wheel-skis in 4.13 s (3.5-6), the PC-6's 15 s (unchanged)
+  ok   the join writes no fixed 15 s cycle into gear.ski (the kit's own, 29c_ski cycle)
+  ok   in the air the skis carry nothing: skiLoad [0,0,0], skiSink [0,0,0]
+  ok   ...and the main skis hang at the rigged incidence (3.0 deg): 3.0, 3.0 deg
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=   9.7 LIFTOFF   V=19.8 alt=1.5 x=-82 skis=1.00
+  t=  15.1 CLIMB     V=27.2 alt=17.3 x=-217 skis=1.00
+  t=  38.6 CROSSWIND V=27.5 alt=184.3 x=-852 skis=1.00
+  t=  68.8 DOWNWIND  V=27.5 alt=305.3 x=-1091 skis=1.00
+  t= 154.1 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 189.6 FINAL     V=23.8 alt=136.9 x=1294 skis=1.00
+  t= 258.9 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 266.9 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 277.2 STOPPED   V=0.4 alt=1.3 x=-281 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.30, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.4 x=0 skis=1.00
+  t=   7.1 LIFTOFF   V=28.4 alt=1.7 x=-85 skis=1.00
+  t=  11.5 CLIMB     V=39.3 alt=20.6 x=-239 skis=1.00
+  t=  24.0 CROSSWIND V=41.2 alt=184.5 x=-717 skis=1.00
+  t=  65.6 DOWNWIND  V=33.2 alt=307.1 x=-1260 skis=1.00
+  t= 150.3 BASE      V=32.9 alt=222.9 x=1406 skis=1.00
+  t= 194.1 FINAL     V=29.2 alt=125.9 x=1694 skis=1.00
+  t= 267.5 FLARE     V=25.5 alt=7.6 x=-34 skis=1.00
+  t= 272.3 ROLLOUT   V=22.7 alt=1.7 x=-148 skis=1.00
+  t= 288.1 STOPPED   V=0.4 alt=1.4 x=-342 skis=1.00
+  touchdown 0.58 m/s, deepest ski 19.5 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.5 x=0 skis=0.00
+  t=   6.4 LIFTOFF   V=28.3 alt=1.6 x=-81 skis=0.00
+  t=  10.8 CLIMB     V=39.3 alt=20.6 x=-235 skis=0.00
+  t=  23.3 CROSSWIND V=41.2 alt=184.7 x=-713 skis=0.00
+  t=  64.9 DOWNWIND  V=33.2 alt=307.1 x=-1256 skis=0.00
+  t= 149.5 BASE      V=32.9 alt=222.9 x=1406 skis=0.00
+  t= 193.3 FINAL     V=29.2 alt=125.9 x=1694 skis=0.00
+  t= 266.6 FLARE     V=25.5 alt=7.6 x=-34 skis=0.00
+  t= 271.1 ROLLOUT   V=22.7 alt=1.6 x=-140 skis=0.00
+  t= 292.2 STOPPED   V=0.4 alt=1.5 x=-391 skis=0.00
+  touchdown 1.25 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+=== DMGNOSE ===
+(376 s; on the certificate, damage on)
+1. THE STACK - the spinner, the propeller at its hub, the nose bowl (33_drive.js GEN_NOSE: Alexander 1960, MIL-HDBK-5J, the
+   Wood Handbook, as recalled - A0 to open; the hub's protrusion, the blade root's thickness and arm, the bowl's depth GAME)
+  the user's Cub (477 kg; wood prop, 2 blades; Rn 0.27 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 24 cm to 17.4 kN, prop 12 cm to 17.3 kN, bowl 8 cm to 19.1 kN; 6.36 kJ in 44 cm
+  ok    the user's Cub: every plateau under the certificate's nose reaction at limit (19.1 < 28.1 kN: the whole aeroplane at 9 g / 1.5)
+  ok    the user's Cub: the stack takes a 3 m/s taxi's energy (6.36 > 2.15 kJ)
+  ok    the user's Cub: a separation leaves less (the prop layer 17.3 -> 14.3 kN, the stack 6.36 -> 5.99 kJ)
+  Jodel (470 kg; wood prop, 2 blades; Rn 0.41 m, spinner tip 0.34 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 114 kg): spinner 22 cm to 16.8 kN, prop 12 cm to 15.9 kN, bowl 8 cm to 23.6 kN; 6.29 kJ in 42 cm
+  ok    Jodel: every plateau under the certificate's nose reaction at limit (23.6 < 27.6 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Jodel: the stack takes a 3 m/s taxi's energy (6.29 > 2.11 kJ)
+  ok    Jodel: a separation leaves less (the prop layer 15.9 -> 13.1 kN, the stack 6.29 -> 5.96 kJ)
+  metal Cessna (1069 kg; alu prop, 2 blades; Rn 0.37 m, spinner tip 0.36 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 199 kg): spinner 29 cm to 19.1 kN, prop 7 cm to 8.1 kN, bowl 8 cm to 22.6 kN; 6.02 kJ in 44 cm
+  ok    metal Cessna: every plateau under the certificate's nose reaction at limit (22.6 < 62.9 kN: the whole aeroplane at 9 g / 1.5)
+  ok    metal Cessna: the stack takes a 3 m/s taxi's energy (6.02 > 4.81 kJ)
+  ok    metal Cessna: a separation leaves less (the prop layer 8.1 -> 6.7 kN, the stack 6.02 -> 5.92 kJ)
+  Cessna floats (943 kg; alu prop, 2 blades; Rn 0.41 m, spinner tip 0.39 m ahead of the hub; body ENGL/ENGR/CGE/MNTTL/MNTTR/MNTBL/MNTBR 233 kg): spinner 32 cm to 20.0 kN, prop 7 cm to 9.5 kN, bowl 8 cm to 23.8 kN; 6.78 kJ in 47 cm
+  ok    Cessna floats: every plateau under the certificate's nose reaction at limit (23.8 < 55.5 kN: the whole aeroplane at 9 g / 1.5)
+  ok    Cessna floats: the stack takes a 3 m/s taxi's energy (6.78 > 4.24 kJ)
+  ok    Cessna floats: a separation leaves less (the prop layer 9.5 -> 7.8 kN, the stack 6.78 -> 6.67 kJ)
+  twin floatplane engine 0 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGL/MNTL/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 0: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+  twin floatplane engine 1 (475 kg; carbon prop, 2 blades; Rn 0.24 m, spinner tip 0.36 m ahead of the hub; body ENGR/MNTR/CGE 61 kg): spinner 26 cm to 18.1 kN, prop 10 cm to 51.3 kN, bowl 8 cm to 18.3 kN; 9.70 kJ in 44 cm
+  --    REPORT twin floatplane engine 1: the nacelle's stack (no trunk case on the water): its top 51.3 kN
+2. THE CERTIFICATE - the nose's 9 g reacted at either corner (impactNoseL / R), the mount's mirror pairs alike, no limit lowered
+  ok    the user's Cub: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    the user's Cub: every mirror pair of the mount alike (11 pairs)
+  ok    the user's Cub: no member's envelope under the rules before (279 of 404 raised)
+  --    REPORT the user's Cub: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTL-S0BL 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTL-S0TR 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTTR-S0TR 20.0/13.7 -> 20.0/20.1 (dropOne / impactNoseR); MNTTR-S0BR 20.0/8.9 -> 20.0/10.5 (dropOne / impactNoseR); MNTTR-S0TL 20.0/9.0 -> 20.0/18.1 (dropOne / impactNoseR); MNTBL-S0BL 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBL-S0BR 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBL-S0TL 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR); MNTBR-S0BR 20.0/12.9 -> 20.0/20.1 (dropOne / impactNoseR); MNTBR-S0BL 20.0/8.9 -> 20.0/14.0 (dropOne / impactNoseR); MNTBR-S0TR 20.0/9.3 -> 20.0/18.6 (dropOne / impactNoseR)
+  ok    Jodel: the corner cases (impactNoseL, impactNoseR; 47 cases)
+  ok    Jodel: every mirror pair of the mount alike (11 pairs)
+  ok    Jodel: no member's envelope under the rules before (362 of 502 raised)
+  --    REPORT Jodel: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTL-S0BL 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTTR-S0TR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTTR-S0BR 20.0/13.9 -> 20.0/14.7 (dropLevel / impactNoseL); MNTBL-S0BL 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL); MNTBR-S0BR 20.0/13.9 -> 20.0/24.7 (dropLevel / impactNoseL)
+  ok    metal Cessna: the corner cases (impactNoseL, impactNoseR; 48 cases)
+  ok    metal Cessna: every mirror pair of the mount alike (12 pairs)
+  ok    metal Cessna: no member's envelope under the rules before (340 of 495 raised)
+  --    REPORT metal Cessna: the mount's stamped limits (FY / FC kN, before -> after): MNTTL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTL-S0BL 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTL-S0TR 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTTR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTTR-S0BR 31.7/26.0 -> 42.0/26.0 (impactNoseL / impactNoseL); MNTTR-S0TL 31.7/30.3 -> 42.0/30.3 (impactNoseL / impactNoseL); MNTBL-S0BL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBL-S0BR 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBL-S0TL 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL); MNTBR-S0BL 31.7/26.1 -> 42.0/26.1 (impactNoseL / impactNoseL); MNTBR-S0TR 31.7/31.7 -> 42.0/43.5 (impactNoseL / impactNoseL)
+  ok    Cessna floats: the corner cases (impactNoseL, impactNoseR; 49 cases)
+  ok    Cessna floats: every mirror pair of the mount alike (11 pairs)
+  ok    Cessna floats: no member's envelope under the rules before (425 of 543 raised)
+  --    REPORT Cessna floats: the mount's stamped limits (FY / FC kN, before -> after): unchanged
+  --    REPORT twin floatplane: no nose engine (its engines on the wing): no corner case, the nose reacts on the nose frame as before
+  ok    twin floatplane: every mirror pair of the mount alike (14 pairs)
+  ok    twin floatplane: no member's envelope under the rules before (355 of 500 raised)
+  --    REPORT twin floatplane: the mount's stamped limits (FY / FC kN, before -> after): ENGL-WR 24.8/22.0 -> 24.8/22.0 (flownElev / bow); MNTL-WF 24.8/30.0 -> 24.8/30.0 (bow / bow); CGE-WF 28.7/7.1 -> 28.7/7.1 (bow / bow); CGE-WF 35.0/17.0 -> 35.0/17.0 (bow / flownElev); MNTR-WF 25.6/34.0 -> 25.9/34.0 (bow / bow); CGE-WR 24.8/4.4 -> 24.8/4.5 (bow / flownElev); CGE-WR 24.8/11.1 -> 24.8/11.1 (bow / bow)
+3a. THE ACCEPTANCE: 3 m/s into a trunk at the page's impact speed (started at 3.6 m/s), steady winds 0-10 m/s from 12 directions
+  the user's Cub:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/19     0/19     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/19     0/18
+         7.5 m/s      0/17     0/17     0/18     0/19     0/20     0/20     0/20     0/20     0/20     0/19     0/18     0/17
+          10 m/s      0/16      0/4     0/12     0/18     0/19     0/20     0/21     0/20     0/19     0/18     0/13      0/5
+  ok    the user's Cub: no mount member breaks in any of 49 winds (49 met the trunk at 2.58-3.18 m/s; the nose crushed 4-21 cm; the mount's worst 0.30 of its limit)
+  --    REPORT the user's Cub: runs where a mount member passed its limit (a set, nothing broken): none
+  Jodel:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/19   (calm: one run)
+         2.5 m/s      0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19
+           5 m/s      0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18
+         7.5 m/s      0/17     0/18     0/18     0/19     0/19     0/19     0/19     0/19     0/19     0/19     0/18     0/18
+          10 m/s      0/17     0/17     0/17     0/18     0/19     0/19     0/20     0/19     0/19     0/18     0/17     0/17
+  ok    Jodel: no mount member breaks in any of 49 winds (49 met the trunk at 2.75-3.11 m/s; the nose crushed 17-20 cm; the mount's worst 0.22 of its limit)
+  --    REPORT Jodel: runs where a mount member passed its limit (a set, nothing broken): none
+  metal Cessna:
+        U \ from         0       30       60       90      120      150      180      210      240      270      300      330   (deg off the nose; cell: mount members broken / the nose's crush, cm)
+           0 m/s      0/37   (calm: one run)
+         2.5 m/s      0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37     0/37
+           5 m/s      0/37     0/36     0/36     0/36     0/37     0/37     0/37     0/37     0/37     0/36     0/36     0/36
+         7.5 m/s      0/37     0/35     0/27     0/27     0/32     0/36     0/37     0/36     0/32     0/27     0/27     0/35
+          10 m/s      0/36     0/26     0/18     0/16     0/21     0/32     0/38     0/32     0/21     0/16     0/18     0/26
+  ok    metal Cessna: no mount member breaks in any of 49 winds (49 met the trunk at 3.01-3.09 m/s; the nose crushed 16-38 cm; the mount's worst 0.31 of its limit)
+  --    REPORT metal Cessna: runs where a mount member passed its limit (a set, nothing broken): none
+3b. THE ACCEPTANCE: the trunk across the nose (-0.45..0.45 m, no wind), started at 3.6 m/s
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm      5     7     9    11    14    16    18    19    19    19    19    19    18    16    14    11     9     7     5
+  ok    the user's Cub: no mount member breaks at any of 19 offsets (the mount's worst 0.32 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     10    12    13    14    16    17    18    18    19    19    19    18    18    17    16    15    13    12    10
+  ok    Jodel: no mount member breaks at any of 19 offsets (the mount's worst 0.25 of its limit)
+        offset m  -0.45  -0.4 -0.35  -0.3 -0.25  -0.2 -0.15  -0.1 -0.05     0  0.05   0.1  0.15   0.2  0.25   0.3  0.35   0.4  0.45
+        mount         0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0     0
+        crush cm     13    16    19    22    25    28    35    36    37    37    37    36    35    28    25    22    19    16    13
+  ok    metal Cessna: no mount member breaks at any of 19 offsets (the mount's worst 0.31 of its limit)
+  ok    4. one physics with DMG-DRIVE: every run whose crush passed the spinner (44 of 204) has a stopped prop (a stoppage or a separation): 44
+  --    REPORT the strikes: cub null 52, jodel null 58, cub separation 16, metal stoppage 68, jodel separation 10
+5. NORMAL OPERATIONS: the circuit - nothing in the nose's reach (the crush layer costs nothing and pushes nothing)
+  ok    the user's Cub: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Jodel: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    metal Cessna: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    Cessna floats: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+  ok    twin floatplane: the circuit (null, 340 s): the nose armed 0 frames, 0 J; 0 yields, 0 broken
+6. THE CRASHES STILL CRASH: 30 m/s into a trunk on the centreline
+  ok    the user's Cub: crashed (a fus member broke; 103 broken, 26.3 kJ; the nose 44 of 44 cm, to its core, 6.01 kJ)
+  ok    Jodel: crashed (a fus member broke; 131 broken, 12.3 kJ; the nose 42 of 42 cm, to its core, 5.95 kJ)
+  ok    metal Cessna: crashed (a gear member broke; 116 broken, 39.2 kJ; the nose 44 of 44 cm, to its core, 6.03 kJ)
+  --    REPORT the user's Cub: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 25 cm (prop, 2913 J, 17.4 kN), 1 broken, crashed
+  --    REPORT metal Cessna: a nose-over at 4 m/s (DMG-DRIVE's): strike stoppage, the nose on the ground 26 cm (spinner, 3065 J, 18.0 kN), 0 broken
+  41/41 checks
+GATE DMGNOSE: PASS
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "A part let go before the 5.7 g it must hold"
+2. G1801: the velocity guard (150 m/s off the CG)
+  ok    every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame 1, tripped at frame 1 (the same, within 3) as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  ok    the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame 1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.69 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 21.03 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.65 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.33 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.85 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 7.21 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.29 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.79 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 17.97 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.72 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 76.95 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.22 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 76.95 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (62364.506 J against 62364.506 J)
+  ok    109 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 31.9 kJ, wings 15.7 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.1 kJ
+  ok    the metal Cessna's: 72435.201 J against 72435.201 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":291,"stress":0,"set":24,"broken":89} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+[run_gates] 11/16 jobs done · running DMGSETTLE 15 s
+[run_gates] 11/16 jobs done · running DMGSETTLE 45 s
+[run_gates] 11/16 jobs done · running DMGSETTLE 75 s
+=== DMGSETTLE ===
+(83 s; X 1 cm over / 6 under, Y 2 cm over / 25 under, debris 2 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: 89 broken, 2 pieces at 15 s
+    piece CORE (96 nodes, 469.5 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -2.1 cm (MNTBR) - covering -21.4 cm (firewall), anything drawn -41.2 cm (tube), fastest node 0.271 m/s
+    piece #92 (1 nodes, 7.8 kg; AXLEL): lowest node 0.0 cm (AXLEL) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    cub trunk-0: the crash flown finite
+  ok    cub trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-0: every detached piece's lowest node on the ground ( cm; within +1 / -6)
+  ok    cub trunk-0: every detached piece's covering ON the ground, not over it ( cm; within +2 / -25)
+  ok    cub trunk-0: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 12 broken, 2 pieces at 15 s
+    piece CORE (93 nodes, 456.7 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -3.8 cm (WF) - covering -27.2 cm (c8b95a2), anything drawn -39.8 cm (c9aa2ab:hinge), fastest node 0.002 m/s
+    piece #48 (4 nodes, 20.6 kg; WF,WR): lowest node -0.1 cm (WF) - covering -18.8 cm (c8b95a2), anything drawn -18.8 cm (c8b95a2:wing), fastest node 0 m/s
+  ok    cub trunk-2.5: the crash flown finite
+  ok    cub trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    cub trunk-2.5: every detached piece's lowest node on the ground (-0.1 cm; within +1 / -6)
+  ok    cub trunk-2.5: every detached piece's covering ON the ground, not over it (-18.8 cm; within +2 / -25)
+  ok    cub trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    cub trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (31 points): 20/20 at rest, 20 held, its lowest drawn point -1.0..0.0 cm, the last asleep at 4.73 s
+  ok    cub wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 4.44 s
+  ok    cub eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    cub cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    cub spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    cub pane: every drop at rest, held, on the ground
+Jodel:
+  a trunk at 30 m/s, the centreline: 32 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering 32.0 cm (body), anything drawn 12.7 cm (woodFrame), fastest node 0.157 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.1 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-0: the crash flown finite
+  ok    jodel trunk-0: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-0: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-0: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-0: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 17 broken, 2 pieces at 15 s
+    piece CORE (102 nodes, 464.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.3 cm (TW) - covering 32.1 cm (body), anything drawn 30.7 cm (cb9c2cc:access), fastest node 0.427 m/s
+    piece #97 (13 nodes, 5.6 kg; FIN,VF,VR,VX): lowest node -0.0 cm (VX) - covering -3.7 cm (c9aa4b0), anything drawn -4.0 cm (c9aa2ab:hinge), fastest node 0 m/s
+  ok    jodel trunk-2.5: the crash flown finite
+  ok    jodel trunk-2.5: every detached piece still at 15 s (fastest 0.000 m/s)
+  ok    jodel trunk-2.5: every detached piece's lowest node on the ground (-0.0 cm; within +1 / -6)
+  ok    jodel trunk-2.5: every detached piece's covering ON the ground, not over it (-3.7 cm; within +2 / -25)
+  ok    jodel trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    jodel trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.8..0.0 cm, the last asleep at 6.39 s
+  ok    jodel wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    jodel eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    jodel cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    jodel spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    jodel pane: every drop at rest, held, on the ground
+metal Cessna:
+  a trunk at 30 m/s, the centreline: 105 broken, 5 pieces at 15 s
+    piece CORE (54 nodes, 979.9 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.5 cm (ENGL) - covering -37.4 cm (body), anything drawn -53.5 cm (cdfe3e7:cowl), fastest node 0.149 m/s
+    piece #12 (44 nodes, 56.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.2 cm (TPB) - covering -11.6 cm (taper), anything drawn -18.3 cm (cc8ccd2:access), fastest node 0.004 m/s
+    piece #97 (17 nodes, 8.9 kg; FIN,VF,VR,VX): lowest node -0.1 cm (VX) - covering -4.7 cm (c8b95a2), anything drawn -4.7 cm (c9aa2ab:hinge), fastest node 0 m/s
+    piece #115 (1 nodes, 13.6 kg; AXLER): lowest node 0.0 cm (AXLER) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+    piece #116 (1 nodes, 10.6 kg; TW): lowest node 0.0 cm (TW) - covering - cm (null), anything drawn - cm (null), fastest node 0 m/s
+  ok    metal trunk-0: the crash flown finite
+  ok    metal trunk-0: every detached piece still at 15 s (fastest 0.004 m/s)
+  ok    metal trunk-0: every detached piece's lowest node on the ground (-0.2, -0.1 cm; within +1 / -6)
+  ok    metal trunk-0: every detached piece's covering ON the ground, not over it (-11.6, -4.7 cm; within +2 / -25)
+  ok    metal trunk-0: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-0: every scrap at rest, held, its drawing on the ground ( cm)
+  a trunk at 30 m/s, the wing 2.5 m out: 32 broken, 2 pieces at 15 s
+    piece CORE (56 nodes, 1004.1 kg; S0BL,S0BR,S0TL,S0TR,S1BL,S1BR): lowest node -0.4 cm (TW) - covering -42.8 cm (c8b95a2), anything drawn -42.8 cm (c8b95a2:wing), fastest node 0.011 m/s
+    piece #12 (61 nodes, 65.4 kg; S3BL,S3BR,S3TL,S3TR,S4BL,S4BR): lowest node -0.3 cm (S5BL) - covering -11.3 cm (taper), anything drawn -18.1 cm (cc8ccd2:access), fastest node 0.014 m/s
+  ok    metal trunk-2.5: the crash flown finite
+  ok    metal trunk-2.5: every detached piece still at 15 s (fastest 0.014 m/s)
+  ok    metal trunk-2.5: every detached piece's lowest node on the ground (-0.3 cm; within +1 / -6)
+  ok    metal trunk-2.5: every detached piece's covering ON the ground, not over it (-11.3 cm; within +2 / -25)
+  ok    metal trunk-2.5: no island rides a loose piece (0): each went as a body
+  ok    metal trunk-2.5: every scrap at rest, held, its drawing on the ground ( cm)
+  stand-in wheel+leg (29 points): 20/20 at rest, 20 held, its lowest drawn point -0.9..0.0 cm, the last asleep at 6.68 s
+  ok    metal wheel+leg: every drop at rest, held, on the ground
+  stand-in eng+prop (12 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.94 s
+  ok    metal eng+prop: every drop at rest, held, on the ground
+  stand-in cowl (26 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.2 s
+  ok    metal cowl: every drop at rest, held, on the ground
+  stand-in spinner (25 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.99 s
+  ok    metal spinner: every drop at rest, held, on the ground
+  stand-in pane (18 points): 20/20 at rest, 20 held, its lowest drawn point 0.0..0.0 cm, the last asleep at 3.6 s
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 0 failed
+GATE DMGSETTLE: PASS
+[run_gates] 12/16 jobs done · running DMGGLASS 22 s
+[run_gates] 12/16 jobs done · running DMGGLASS 52 s
+[run_gates] 12/16 jobs done · running DMGGLASS 82 s
+[run_gates] 13/16 jobs done · running DMGFLOATTO 12 s
+[run_gates] 13/16 jobs done · running DMGFLOATTO 42 s
+[run_gates] 13/16 jobs done · running DMGFLOATTO 72 s
+[run_gates] 14/16 jobs done · running DMGWRECK 12 s
+[run_gates] 14/16 jobs done · running DMGWRECK 43 s
+[run_gates] 14/16 jobs done · running DMGWRECK 73 s
+[run_gates] 14/16 jobs done · running DMGWRECK 103 s
+=== DMGWRECK ===
+(115 s, 5 builds; CRUSH 6 cm, E_BEND 40 kJ, E_BREAK 150 kJ, the eye clear 10 cm)
+Cub:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 89 broken, 70 damage payloads
+    released: blade (strike, t 1.32 s), wheel (off, t 1.42 s), pane (crushed 16 cm, t 1.42 s), cowl (crushed 27 cm, t 1.65 s); 4 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.32 s): 893 rpm, the hub at 10.00 m/s - E 32.2 kJ (spin 8.3, impact 23.9): EVERY BLADE SNAPS (at 100 % / 65 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (c60853e1)
+    body blade (strike): at rest after 2.8 s, 6.87 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.1 s, 25.45 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 3.29 s, 11.31 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.44 s, 11.72 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, -0.0, -0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -584.5 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 1.00 / 0.65
+    DMG-DRIVE nose: crush 43.7 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 29 cm clear at rest): CRUSHED - the eye -3 cm from the crushed cabin's wall: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a wing member broke), 12 broken, 77 damage payloads
+    released: pane (crushed 6 cm, t 2.62 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 2.48 s): 857 rpm, the hub at 26.13 m/s - E 170.5 kJ (spin 7.6, impact 162.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a wood prop, t 2.50 s): 857 rpm, the hub at 26.14 m/s - E 170.7 kJ (spin 7.6, impact 163.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (51a13008)
+    body pane (crushed): at rest after 3.12 s, 1.16 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -20.0 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -20.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.64 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 35.1 cm on ground (prop), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (28 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (fcab59a2)
+    DMG-DRIVE nose: crush 13.3 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (a fus member broke), 15 broken, 40 damage payloads
+    released: cowl (crushed 30 cm, t 0.15 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 50.06 m/s - E 598.0 kJ (spin 0.0, impact 598.0): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (85abe8b5)
+    body cowl (crushed): at rest after 3.4 s, 4.60 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -66.2 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -66.2 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.7 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 97 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Jodel:
+  a trunk at 30 m/s, the centreline: CRASHED (a fus member broke), 32 broken, 42 damage payloads
+    released: blade (strike, t 1.3 s), cowl (crushed 50 cm, t 1.32 s), pane (crushed 9 cm, t 1.35 s); 5 parts stay on
+    prop strike (engine 0, trunk, a wood prop, t 1.30 s): 819 rpm, the hub at 8.40 m/s - E 22.3 kJ (spin 5.8, impact 16.6): EVERY BLADE SNAPS (at 65 % / 100 % of the radius; the stubs stay), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (6ccf0d83)
+    body blade (strike): at rest after 2.58 s, 30.01 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 3.53 s, 39.56 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body pane (crushed): at rest after 2.55 s, 17.98 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1661.3 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 3 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "separation" (engine 0): curl 0.00 / 0.00, cut 0.65 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on trunk (core), strike separation
+  ok    a trunk at 30 m/s strikes the prop on the trunk, drawn
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (a tail member broke), 17 broken, 20 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 1.53 s): 763 rpm, the hub at 23.95 m/s - E 139.7 kJ (spin 5.0, impact 134.7): the prop stops whole (a wooden one in the water, slow), the spinner dented 0.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (56758dbc)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.06 / 0.07, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike brush
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 6 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (62080e19)
+    DMG-DRIVE nose: crush 12.6 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (an impact of 9 g), 30 broken, 39 damage payloads
+    released: cowl (crushed 28 cm, t 0.07 s); 6 parts stay on
+    prop strike (engine 0, ground, a wood prop, t 0.02 s): 0 rpm, the hub at 49.90 m/s - E 584.9 kJ (spin 0.0, impact 584.9): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (b6efa1bd)
+    body cowl (crushed): at rest after 3.91 s, 3.22 m from the wreck, its lowest corner -0.0 cm over the ground, the deepest corner -34.9 cm in cabin bay 5
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: -0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -34.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.2 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+metal Cessna:
+  a trunk at 30 m/s, the centreline: CRASHED (broke up: the fuselage parted (TPB off the core)), 105 broken, 77 damage payloads
+    released: pane (crushed 6 cm, t 1.28 s), wheel (off, t 1.32 s), wheel (off, t 1.52 s), cowl (crushed 25 cm, t 2.97 s); 3 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 1.27 s): 814 rpm, the hub at 29.53 m/s - E 473.2 kJ (spin 6.8, impact 466.4): the blades bend aft and against the rotation (0.80 / 0.82 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (1a26b37c)
+    body pane (crushed): at rest after 3.44 s, 20.57 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 6.58 s, 55.47 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+    body wheel (off): at rest after 4.1 s, 5.89 m from the wreck, its lowest corner -0.0 cm over the ground, no cabin bay near
+    body cowl (crushed): at rest after 1.94 s, 2.24 m from the wreck, its lowest corner 0.0 cm over the ground, the deepest corner -19.7 cm in cabin bay 0
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0, 0.0, -0.0, 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -19.7 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 4 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.80 / 0.82, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on trunk (core), strike stoppage
+  ok    a trunk at 30 m/s: the prop struck the GROUND first (t 1.23 s, drawn), the nose then crushed on the trunk - no second strike on a stopped prop
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-0)
+    the cockpit (eye in bay 1, 31 cm clear at rest): CRUSHED - the cabin at 49 % of its volume: the chase view
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a trunk at 30 m/s, the wing 2.5 m out: CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 85 damage payloads
+    released: nothing; 7 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 1.23 s): 818 rpm, the hub at 30.16 m/s - E 493.1 kJ (spin 6.9, impact 486.3): the blades bend aft and against the rotation (0.05 / 0.05 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.23 s): 718 rpm, the hub at 25.11 m/s - E 342.4 kJ (spin 5.3, impact 337.1): the blades bend aft and against the rotation (0.39 / 0.47 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 2.27 s): 720 rpm, the hub at 25.37 m/s - E 349.6 kJ (spin 5.3, impact 344.3): the blades bend aft and against the rotation (0.75 / 0.77 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (24ca3167)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "brush" (engine 0): curl 0.05 / 0.05, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.39 / 0.47, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.75 / 0.77, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (trunk-2.5)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 99 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a taxi into a trunk at 3 m/s, the throttle shut: no crash, 0 broken, 8 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c4fdc9a)
+    DMG-DRIVE nose: crush 23.4 cm on trunk (spinner), strike none
+  ok    the 3 m/s taxi into a trunk crushes the nose / spinner on it (the DMG-DRIVE nose element)
+  ok    the taxi draws a strike only as DMG-DRIVE grades one (none graded: the prop drawn whole)
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (taxi)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 46 broken, 58 damage payloads
+    released: pane (crushed 6 cm, t 2.6 s); 6 parts stay on
+    prop strike (engine 0, ground, a alu prop, t 0.03 s): 825 rpm, the hub at 50.40 m/s - E 1365.5 kJ (spin 7.0, impact 1358.5): the blades bend aft and against the rotation (0.86 / 0.81 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, ground, a alu prop, t 0.05 s): 827 rpm, the hub at 49.38 m/s - E 1311.1 kJ (spin 7.0, impact 1304.1): the blades bend aft and against the rotation (0.86 / 0.73 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (9c997491)
+    body pane (crushed): at rest after 2.84 s, 4.02 m from the wreck, its lowest corner 0.0 cm over the ground, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: 0.0 cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -275.0 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.86 / 0.81, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.86 / 0.73, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 43.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-ground)
+    the cockpit (eye in bay 1, 31 cm clear at rest): clear (31 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+Cessna floats:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 81 broken, 28 damage payloads
+    released: cowl (crushed 51 cm, t 0.18 s); 3 parts stay on
+    prop strike (engine 0, water, a alu prop, t 0.13 s): 875 rpm, the hub at 41.56 m/s - E 825.1 kJ (spin 11.2, impact 813.9): the blades bend aft and against the rotation (0.56 / 0.45 rad), the spinner dented 0.0 cm
+    prop strike (engine 0, water, a alu prop, t 0.15 s): 879 rpm, the hub at 41.84 m/s - E 836.1 kJ (spin 11.3, impact 824.8): the blades bend aft and against the rotation (0.96 / 0.75 rad), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (377bed6b)
+    body cowl (crushed): SUNK (out of sight) after 4.05 s, 23.44 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -1783.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+    DMG-DRIVE graded the strike "bent" (engine 0): curl 0.56 / 0.45, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.96 / 0.75, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 42.6 cm on ground (bowl), strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 4 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (84e191bd)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 45 cm clear at rest): clear (45 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+twin floatplane:
+  a severe float nose-in (150 km/h, 10 m/s, 60 deg): CRASHED (broke up: the fuselage parted (TPB off the core)), 32 broken, 39 damage payloads
+    released: pane (crushed 7 cm, t 0.27 s); 6 parts stay on
+    prop strike (engine 0, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.55 m/s - E 242.7 kJ (spin 6.5, impact 236.2): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+    prop strike (engine 1, water, a carbon prop, t 0.17 s): 790 rpm, the hub at 31.21 m/s - E 237.6 kJ (spin 6.5, impact 231.1): the prop stops whole (a wooden one in the water, slow), the spinner dented 6.0 cm
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (db22811b)
+    body pane (crushed): SUNK (out of sight) after 0 s, 22.07 m from the wreck, no cabin bay near
+  ok    every body finite
+  ok    every body comes to rest (within 20 s)
+  ok    every body rests ON the surface (its lowest corner within 3 cm: sunk cm) or has sunk out of sight
+  ok    the clip: no body corner inside a live cabin bay deeper than 5 cm (worst -2028.9 cm)
+  ok    the frame rate does not move the debris: stepped at 12 frames a second, the same 1 releases at rest within 0.0 cm of the 60 fps rest
+  ok    the strike is seeded: the same strike, the same answer (engine 0)
+  ok    the strike is seeded: the same strike, the same answer (engine 1)
+    DMG-DRIVE graded the strike "stoppage" (engine 0): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE graded the strike "stoppage" (engine 1): curl 0.00 / 0.00, cut 1.00 / 1.00
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+    DMG-DRIVE nose: crush 0.0 cm on null, strike stoppage
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (nosein-water)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 94 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  the float nose-in (90 km/h, 5 m/s, 20 deg): no crash, 0 broken, 0 damage payloads
+    released: nothing; 7 parts stay on
+  ok    the crash flown finite with the wreck layer reading it
+  ok    the wreck layer only reads: the crash ends on the same bits with it and without it (85b77faa)
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+    DMG-DRIVE nose: crush 0.0 cm on null, strike none
+  ok    a cowl / spinner leaves only loose, off or torn past 25 cm (float-nosein)
+    the cockpit (eye in bay 1, 29 cm clear at rest): clear (29 cm, the bay at 100 % of its volume)
+  ok    damage OFF: no payload, nothing released, no body (0 strikes the solver itself does not make), the same bits as without the layer
+  ok    nothing broken (a FAR 23.473 drop, 0 yields): no payload, no release, no strike
+the drawn prop (synthetic, 2 blades of 0.95 m read off its vertices):
+  ok    the blade count read off the vertices: 2
+  ok    the curl keeps each blade's length (0.850 / 0.850 / 0.850 / 0.850 m)
+  ok    the tips curl aft (10.3 / 14.9 cm), the blades' inner 35 % untouched
+  ok    the spinner dented on the strike's side only (3.0 cm in; 0.00 cm behind)
+  ok    a wooden prop snaps on every blade at 25-45 % of its radius (44 / 32 %)
+  ok    an aluminium prop bends, none breaks (0.32 / 0.46 rad)
+  ok    in the water a slow wooden prop stops whole, an aluminium one bends less (0.14 / 0.17 rad)
+DMG-DRIVE's grade drawn (G1861.5):
+  ok    no strike graded: nothing drawn from DRIVE
+  ok    brush: the tips scuffed (0.06 / 0.06 rad), nothing lost, the spinner whole
+  ok    bent: curled back by the bite (biteR 0.06 -> k 0.18, 0.14 -> k 0.91)
+  ok    stoppage: a wooden prop stops whole below the separation tip speed, its tips splinter above it (91 / 89 %); an aluminium one fully curled; the spinner dented
+  ok    separation: ONE blade short by bladeLost (cut at 65 % of R), its piece a body
+  ok    seeded by the strike: the same grade at the same moment, the same picture
+  ok    under the physics worker the page's sim mirrors the breaks (dmgState) and DMG-DRIVE's grade (drv), saved and restored at detach; the prop reads the mirror first
+  ok    under the physics worker the wreck reads the worker's node velocities (vView) and engines (engView): released parts fly off, a seized prop stops
+  ok    a trunk at 30 m/s strikes a prop ON THE TRUNK and it is drawn on at least one build (cub, jodel)
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  158/158 checks
+GATE DMGWRECK: PASS
+=== DMGDAMP ===
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+(exit code 1)
+=== DMGFLOATTO ===
+SWEEP (THE PILOT, the SEA lane, straight across; the whole run judged until CLIMB; no nose-over = pitch on the water >= -20 deg)
+   twin on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |      8.8 |   0.9 (  0.9) |   0.5 (  0.5) |    0.0 ..   6.5 | 1 | 0 |   3.4 (0.95) | ok
+      0.5 |     10.0 |   1.4 (  1.4) |   0.6 (  0.6) |    0.0 ..   6.5 | 2 | 0 |   3.3 (0.95) | ok
+      1.0 |      9.2 |   2.7 (  2.7) |   0.9 (  0.9) |    0.0 ..   6.4 | 1 | 0 |   2.4 (0.94) | ok
+      1.5 |      9.0 |   5.6 (  5.6) |   1.5 (  1.5) |   -3.7 ..  10.7 | 2 | 0 |   4.9 (0.66) | ok
+      2.0 |      9.0 |   5.0 (  5.0) |   2.1 (  2.1) |   -2.5 ..   7.0 | 1 | 0 |   4.3 (0.74) | ok
+      2.5 |      9.9 |   5.6 (  5.6) |   2.9 (  2.9) |   -1.8 ..   9.7 | 2 | 0 |   3.8 (0.81) | ok
+      3.0 |     10.2 |   8.0 (  8.0) |   0.4 (  0.4) |   -0.6 ..   8.8 | 1 | 0 |   3.6 (0.90) | ok
+      3.5 |      9.7 |   2.7 (  2.7) |   0.4 (  0.4) |   -0.2 ..   7.0 | 1 | 0 |   3.0 (0.88) | ok
+      4.0 |     10.0 |   9.8 (  9.8) |   0.7 (  0.7) |   -1.2 ..   7.9 | 1 | 0 |   4.0 (0.85) | ok
+      4.5 |      9.5 |   8.9 (  8.9) |   0.6 (  0.6) |   -0.8 ..   9.2 | 1 | 0 |   2.9 (0.79) | ok
+      5.0 |      9.9 |  13.8 ( 13.8) |   0.7 (  0.7) |   -3.1 ..  10.1 | 2 | 0 |   4.2 (0.63) | ok
+PASS twin on floats: no nose-over at any wind (lowest pitch on the water -3.7 deg, bar -20)
+PASS twin on floats: every take-off completes (the pilot reaches CLIMB)
+PASS twin on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 13.8 deg, 2.9 m)
+   Cessna on floats:  wind | water run s | swing deg (any touch) | |x| m (any touch) | pitch on the water min..max deg | skips | balks | power held back s (lowest) | class
+      0.0 |     23.4 |   4.3 (  4.3) |   1.2 (  1.2) |   -0.3 ..   9.0 | 1 | 0 |   0.0 (  - ) | ok
+      0.5 |     23.3 |   3.9 (  3.9) |   1.1 (  1.1) |   -0.3 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      1.0 |     23.2 |   3.5 (  3.5) |   1.1 (  1.1) |   -0.3 ..   9.1 | 1 | 0 |   0.0 (  - ) | ok
+      1.5 |     23.0 |   2.8 (  2.8) |   1.1 (  1.1) |   -0.3 ..   8.9 | 1 | 0 |   0.0 (  - ) | ok
+      2.0 |     23.1 |   2.4 (  2.4) |   1.0 (  1.0) |   -0.3 ..   9.8 | 1 | 0 |   0.0 (  - ) | ok
+      2.5 |     21.5 |   2.1 (  2.1) |   1.0 (  1.0) |   -0.3 ..  10.5 | 4 | 0 |   0.0 (  - ) | ok
+      3.0 |     21.2 |   2.6 (  2.6) |   1.7 (  1.7) |   -2.2 ..  12.5 | 5 | 0 |   0.0 (  - ) | ok
+      3.5 |     21.7 |   2.4 (  2.4) |   0.9 (  0.9) |   -0.3 ..   8.6 | 2 | 0 |   0.0 (  - ) | ok
+      4.0 |     22.1 |   1.9 (  1.9) |   1.0 (  1.0) |   -0.3 ..   9.5 | 0 | 0 |   0.0 (  - ) | ok
+      4.5 |     21.9 |   1.8 (  1.8) |   1.0 (  1.0) |   -0.3 ..   9.6 | 0 | 0 |   0.0 (  - ) | ok
+      5.0 |     22.4 |   1.2 (  1.2) |   0.7 (  0.7) |   -0.3 ..   9.3 | 1 | 0 |   0.0 (  - ) | ok
+PASS Cessna on floats: no nose-over at any wind (lowest pitch on the water -2.2 deg, bar -20)
+PASS Cessna on floats: every take-off completes (the pilot reaches CLIMB)
+PASS Cessna on floats: the run's swing and lane under 30, GATE SEAPLANE's (worst 4.3 deg, 1.7 m)
+
+LAND (a wheeled take-off: the technique never arms)
+PASS the user's Cub: off the ground (LIFTOFF at 11.9 s), the power held back on 0 frames
+PASS the metal Cessna: off the ground (LIFTOFF at 20.3 s), the power held back on 0 frames
+
+(24 runs in 89 s on 4 processes)
+GATE DMGFLOATTO: PASS
+=== DMGGLASS ===
+GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from the crack sheet
+  ok   S       the source: the GLSL copy = GLSL_CRACK, the hook splices / calls / scatters, the uniforms (+ tCrack, uCrackMat), the manifest (+ crack_sheet.js), app.js (+ the sheet bound once it is in)
+  ok   U       the rules: thresholds, merge, never moved, MAX, pack; the mask off the sheet (reach, reveal 141 < 463 < 675 < 736 lit, star 0.15 -> 0.44 m, the core, a hairline, the far share, the glint, two looks, sheetOf)
+  ok   K       the sheets: crack_sheet.js is this bake (sig 7fa51e5aae47b33f), acrylic 388 KB, laminated 381 KB, each the bake byte for byte
+  ok   G       the mirror: GLSL_CRACK in WebGL2 (the acrylic sheet bound, mipmapped as the page does) vs crackJS on 40000 samples - |d| > 0.05 on 0 (0.00 %, under 0.5 %), worst 0.044; the crack where JS has it 2783 / 2785
+  ok   R       the page's material (the real aeroGlass, three r186): links; programs 1 -> 1 (the sheet bound) -> 1; the stand-in texel: a mark changes 0 px; the sheet bound, no mark: 0 px; a broken member's mark brightens 4516 px (>= 2000), darkens 0; a light one 1045 px; 5 cm off the plane 0 px changed, facing away 0, cleared 0
+  ok   B       from behind (the seat's side: a flown pane's triangles all face away from the cockpit eye): aeroGlass DoubleSide (2); no mark 0 px changed against the pane hidden (0: its back faces draw nothing); a broken member's mark brightens 4429 px (>= 1000), darkens 0
+  ok   N       smooth (no flat shading on a damaged part): the crack block and GLSL_CRACK write no normal (no normal =, geometryNormal, dFdx / dFdy, faceDirection); aeroGlass flatShading false; a curved pane (12 facets, its own smooth normals) under a light near the eye: steps at facet edges 0 unmarked, 0 with a mark (1946 px marked), against 6 with flatShading forced (the control, >= 6)
+  ok   T.cub   cub: panes drawnPane/pilotWindow/windshield, 1128 points, 55 members near; taxi 0 (0 events, 12.8 s); drop 0 (0 events, 2.6 s); fly0 4 [windshield 1, windshield 1, pilotWindow 1, pilotWindow 1] (87 events, 6.4 s); fly25 4 [windshield 1, pilotWindow 1, pilotWindow 1, pilotWindow 1] (47 events, 5.5 s); fly0 again the same
+         reported: noseover 0 (22 events, 5.2 s); drop6 2 [pilotWindow 0.178, pilotWindow 0.169] (19 events, 4.1 s); stump 0 (56 events, 5.2 s)
+  ok   T.jodel jodel: panes pilotWindow/windshield, 1152 points, 35 members near; taxi 0 (0 events, 23.8 s); drop 0 (0 events, 3.8 s); fly0 4 [windshield 1, windshield 1, windshield 1, windshield 1] (52 events, 10.0 s); fly25 1 [pilotWindow 0.255] (36 events, 9.5 s); fly0 again the same
+         reported: noseover 0 (19 events, 8.5 s); drop6 0 (8 events, 7.0 s); stump 0 (7 events, 8.8 s)
+  ok   T.metal metal: panes drawnPane/windshield, 3222 points, 50 members near; taxi 0 (0 events, 26.5 s); drop 0 (0 events, 4.6 s); fly0 4 [windshield 1, windshield 1, drawnPane 1, drawnPane 1] (58 events, 11.3 s); fly25 4 [windshield 1, windshield 0.166, windshield 0.158, drawnPane 0.158] (75 events, 10.2 s); fly0 again the same
+         reported: noseover 0 (1 events, 10.6 s); drop6 0 (9 events, 8.0 s); stump 0 (24 events, 10.3 s)
+DMGGLASS wall: 100 s
+GATE DMGGLASS: PASS
+=== TOWNKIT ===
+sown 427 plots + 69 outbuildings; 33 archetypes; pack 4.50 MB gz; table 496 x 32 B  (26.4 s)
+  NOTE the committed pack 2e8c3968b3e6 is older than the generator (53a3205c174c): re-bake with tools/town_kit.js --media when the kit is next shipped
+  Metlakatla 381 of 381 plots, the village 46 of 46, outbuildings 69 of 69; nudged 1, mirrored 250
+  31.7 s
+GATE TOWNKIT: PASS
+[run_gates] 15/16 jobs done · running DMGPOD 18 s
+=== DMGPOD ===
+-- belly landings, damage on (touchdown 25.9 m/s on turf) --
+  metal Cessna on its wheels, 1.5 m/s: clean, freight safe - slid 0.0 m, worn 0.00 mm, members set 0 / broken 0 of 22, groups [], peak loads 0.0 / 0.0 / 0.0 / 0.0 kN; structural: whole
+  metal Cessna gear up, 1.5 m/s: scuffed, freight safe - slid 13.5 m, worn 0.41 mm, members set 0 / broken 0 of 22, groups [], peak loads 9.6 / 7.1 / 7.2 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 3.05 m/s (the limit sink): scuffed, freight safe - slid 7.1 m, worn 0.24 mm, members set 0 / broken 0 of 22, groups [], peak loads 10.6 / 7.2 / 8.3 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 4.57 m/s (the ultimate): scuffed, freight safe - slid 3.7 m, worn 0.17 mm, members set 0 / broken 0 of 22, groups [], peak loads 11.9 / 13.5 / 9.4 / 7.1 kN; structural: DAMAGED - the fuselage broke
+  the Jodel gear up, 3.05 m/s: scuffed, freight safe - slid 6.5 m, worn 0.14 mm, members set 0 / broken 0 of 22, groups [], peak loads 7.2 / 7.1 / 4.9 / 4.8 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (44 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   323.9 s
+TOUR      PASS  3127.0 s  [4 shards]
+SKIS      PASS   113.0 s
+SKISFLY   PASS   205.4 s
+DMGNOSE   PASS   376.0 s
+DMGINST   PASS   128.4 s
+DMGSETTLE PASS    83.2 s
+DMGWRECK  PASS   114.6 s
+DMGDAMP   FAIL    74.3 s
+DMGFLOATTO PASS    89.5 s
+DMGGLASS  PASS    99.9 s
+TOWNKIT   PASS    32.1 s
+DMGPOD    PASS    44.4 s
+total           4811.7 s
+wall            4140.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-27T08:49:06Z

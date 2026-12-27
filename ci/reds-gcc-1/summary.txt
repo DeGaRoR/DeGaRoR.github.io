@@ -1,5 +1,5 @@
-reds-gcc-1: line 3/7 done 07:40:02
-so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 7; not run yet: TOUR, DMGNOSE, TAKEOFF, SKISFLY, SKIS, DMGINST, DMGFLOATTO, DMGWRECK, DMGGLASS, DMGDAMP, DMGSETTLE, DMGPOD, TOWNKIT, TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL, DMGOCCUPANT
+reds-gcc-1: line 4/7 done 08:49:06
+so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 7; not run yet: TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL, DMGOCCUPANT
 
 job: reds-gcc-1 (* A0 REDS, A0's assignment)
 ref: 7867fcfd3bd1e019c5560d451d51222202397845 (claude/ready/groundceil-1, A0's cut of GROUND-CEIL's count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtgcc
@@ -10,6 +10,27 @@ each line run with bash from /workspace/wtgcc/flyDiy in order; a task runs the n
 
 -- one row per gate (its own GATE line; a rerun alone after)
 COMMITHYGIENE    PASS       (line 1) GATE COMMITHYGIENE: PASS
+TOUR             PASS       (line 4) GATE TOUR: PASS || GATE TOUR: PASS || GATE TOUR: PASS || GATE TOUR: PASS
+DMGNOSE          PASS       (line 4) GATE DMGNOSE: PASS
+TAKEOFF          FAIL       (line 4) GATE TAKEOFF: FAIL
+SKISFLY          PASS       (line 4) GATE SKISFLY: PASS
+SKIS             PASS       (line 4) GATE SKIS: PASS
+DMGINST          PASS       (line 4) GATE DMGINST: PASS
+DMGFLOATTO       PASS       (line 4) GATE DMGFLOATTO: PASS
+DMGWRECK         PASS       (line 4) GATE DMGWRECK: PASS
+DMGGLASS         PASS       (line 4) GATE DMGGLASS: PASS
+DMGDAMP          FAIL       (line 4) GATE DMGDAMP: FAIL (4)
+DMGSETTLE        PASS       (line 4) GATE DMGSETTLE: PASS
+DMGPOD           PASS       (line 4) GATE DMGPOD: PASS
+TOWNKIT          PASS       (line 4) GATE TOWNKIT: PASS
 
 -- every FAIL row, word for word
-(none)
+TAKEOFF
+    FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+
+DMGDAMP
+    FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+    FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+    FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+    FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+
