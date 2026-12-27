@@ -2,13 +2,13 @@ RUNNING steer2-a
 HEAD A e794746babfa5c2f2dcdc1a4ec8e3b4f420ab020
 HEAD B d33acdc92add8539aa7f694afcf668b2d31b4bf0
 L1 (l1.log): [WORKER-5] exit 0 at 21:51:23Z
-L2 (l2.log): (not yet)
+L2 (l2.log): [WORKER-5] exit 0 at 21:51:29Z
 L3 (l3.log): (not yet)
 L4 (l4.log): (not yet)
 L5 (l5.log): (not yet)
 L6 (l6.log): (not yet)
 L1 build: build 2a963db44d29 (575 named inputs), 2828 ms
-L2 build: 
+L2 build: build d8cda2b08469 (575 named inputs), 2895 ms
 
 == L3 steer_ident, A vs B (every line it printed)
 
