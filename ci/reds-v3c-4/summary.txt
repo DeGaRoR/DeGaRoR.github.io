@@ -1,4 +1,4 @@
-RUNNING reds-v3c-4 on WORKER-4: line 07 of 12 done; so far PASS 13 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-4 on WORKER-4: line 08 of 12 done; so far PASS 19 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-4.txt @ d2c9f65279 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -17,12 +17,12 @@ ROOMMERGE                GATE ROOMMERGE: PASS   [line07.log]
 SPECFIX                  GATE SPECFIX: PASS   [line07.log]
 DMGFLOATTO               GATE DMGFLOATTO: PASS   [line07.log]
 FLOATKIT                 GATE FLOATKIT: PASS   [line07.log]
-SCENERYLIGHTS            (not run yet)
-REFLOCK                  (not run yet)
-NEWPLANE-BUILDS          (not run yet)
-LIVERYSET                (not run yet)
-VILLAGE                  (not run yet)
-COVER                    (not run yet)
+SCENERYLIGHTS            GATE SCENERYLIGHTS: PASS   [line08.log]
+REFLOCK                  GATE REFLOCK: PASS   [line08.log]
+NEWPLANE-BUILDS          GATE NEWPLANE-BUILDS: PASS   [line08.log]
+LIVERYSET                GATE LIVERYSET: PASS   [line08.log]
+VILLAGE                  GATE VILLAGE: PASS   [line08.log]
+COVER                    GATE COVER: PASS   [line08.log]
 WATERRAMP                (not run yet)
 TANKBAYS                 (not run yet)
 WEARPRICE                (not run yet)
