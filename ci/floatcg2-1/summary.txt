@@ -1,7 +1,52 @@
-PARTIAL floatcg2-1 (W8, 2026-12-27T03:50:24Z): running
+DONE floatcg2-1 on 289b2f7e2f702366afd7a6d47cb259d02140e9cb (planes-floatcg-2 6dbbb298ab onto 186e652de6)
+
 02:41:34 HEAD 289b2f7e2f702366afd7a6d47cb259d02140e9cb
 02:41:41 build exit 0
 02:41:55 twin floatplane bytes exit 0 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44): {"def":"2c3738deac86","sh":"388c961209c3","sim":"d3aee65b3f44","nodes":123,"ski":false}
 02:58:19 FLOATCG exit 1
 03:31:44 derived done
 03:50:18 run_gates exit 1
+
+== FLOATCG:
+    1: 0.8726044344156869 (one-step (moving 1.57e-2 m)) | 2: 0.8697810231185263 (one-step (moving 2.82e-3 m)) | 3: 0.8691623345819046 (fixpoint g 0.1797) | 4: 0.8691623252262455 (fixpoint g 0.1798) | 5: 0.8691623252262455 (settled) | 6: 0.8691623252262455 (not published again)
+  FAIL  the station is identical to the bit from the third build on (x 0.8691623345819046, y -1.7518621957212164)
+  ok    the save writes the station that stands (0.8691623252262455 against 0.8691623252262455)
+    1: 0.8691623252262455 (held) | 2: 0.8691623252262455 (held) | 3: 0.8691623252262455 (held)
+  ok    opened again it stands where it stood, three builds
+    1: 0.9909368913883547 (held) | 2: 0.9909368913883547 (held) | 3: 0.9909368913883547 (held)
+  ok    the PA-18 on floats keeps its file's station 0.9909368913883547, three builds
+GATE FLOATCG: FAIL
+== DERIVED:
+## DERIVED list:58
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:27
+  FAIL list:27 Ultralight twin on floats
+GATE DERIVED: FAIL
+## exit 1
+## DERIVED list:25
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:4
+GATE DERIVED: PASS
+## exit 0
+== gates:
+GATE STOL: PASS
+GATE SKIS: PASS
+GATE DMGCLUSTERS: FAIL
+GATE COMMITHYGIENE: PASS
+GATE JOINPARITY: PASS
+GATE FLOATKIT: PASS
+GATE SAVE: PASS
+GATE FLOATS: PASS
+GATE HULL: PASS
+GATE FLOATSCLASSIC: PASS
+GATE SEAPLANE: PASS
+== SKIS rows:
+GATE SKIS: PASS
+== STOL twinFloats + DMGCLUSTERS twin rows:
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at
+DONE-SUM
