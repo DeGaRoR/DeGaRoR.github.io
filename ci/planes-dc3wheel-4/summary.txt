@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:06Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:07Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
@@ -156,7 +156,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  5.49053        5.49053        5.49053        5.49053
    tail.vX                  5.17358        5.17358        5.17358        5.17358
    profile max yt            1.4781         1.4781         1.4781         1.4781
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 2.199->2.199 | min.V75 209.85->209.24 | min.Vmax 226.95->226.32 | min.LD 8.49->8.46 | min.TOgrass 73->74 | typ.V75 209.75->209.15 | typ.Vmax 226.85->226.27 | typ.LD 8.49->8.46 | typ.TOgrass 75->75 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 8.49->8.46 | mtow.TOgrass 22179->22359
 
 -- list:122 Boat lab: Twin-boom pusher (builds/boatlab/pushAft.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
    field              before (good)   before (bad)   clamped good    clamped bad
