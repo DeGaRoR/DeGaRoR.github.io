@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 00:35Z
+# WORKER-2 status, 2026-12-27 00:39Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
-- **reds-rrf-7**, started 00:26Z: REDS RRF 7 DONE: 52 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 52 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] of 14; not run yet: -; job: reds-rrf-7 (* A0 REDS, A0's assignment
+- **reds-plk-7**, started 00:37Z: reds-plk-7: line 2/14 done 00:37:57; so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2] of 14; not run yet: DERIVED (line 3), DMGCLUSTERS, PROPCLEAR, DMGWIND, TAILWHEEL, WALKSKIP, SNOWFLY, LOAD, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH, BOOTLIFT, METKIT, HINGE, LIVERYFR
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1170,6 +1170,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:47 reds-rrf-7: lines 1-8 done, 10 PASS / 0 FAIL / 0 NO VERDICT so far; task 4 started at line 9 (the 14-gate batch)
 - 00:26 reds-rrf-7: lines 1-12 done, 39 PASS / 1 FAIL / 0 NO VERDICT; task 5 started at line 13
 - 00:35 NEW reds-tw-3 (planes-twbig-1 93347d7da, branch side only; tw/reds-tw-3.txt from de3c3830a, read; 14 DERIVED + 46 gates) queued after reds-gc-2
+- 00:35 DONE reds-rrf-7 (frozen tree 3774b173d): REDS RRF 7 DONE: 52 PASS / 1 FAIL (FLIGHTQ, 1 row) / 0 NO VERDICT; DERIVED list:12/26/56/107/129 all PASS. reds-plk-7 STARTED 00:35
+- 00:39 reds-plk-7's first start stopped at 'worktree add': no space left on the disk. I removed my finished worktrees (wtrr, wtrrf, wtb3; 12 GB) and restarted it
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1178,6 +1180,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| reds-rrf-7 | 00:35 | end | REDS RRF 7 DONE: 52 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 52 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] of 14; not run yet: -; job: reds-rrf-7 (* A0 REDS, A0's assignment); ref: 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, the FROZEN reds release, sources only: line 1 builds, never committed) in /workspace/wtrrf; git rev-parse HEAD: 3774b173dfda0b20123646bda30abf49dc4914f7; list: rrf/reds-rrf-7.txt from claude/reds-full-jobs aa731691d (14 lines); READ |
 | picfix-mask-1 | 21:43 | end | HEAD cb66c71574cb4efbc3d4c5ee87e87ec67f9343d8 (world/picfix on origin now: ee5d7fd6bf3966b38d8ed52487c58e27bb42fd98); build exit 0; GATE CLOUDSOFT: PASS; GATE CLOUDGHOST: PASS; GATE CLOUDCRAFT: FAIL; GATE SMALLSKIN: PASS; GATE COMMITHYGIENE: PASS; DONE picfix-mask-1: GATE CLOUDSOFT: PASS GATE CLOUDGHOST: PASS GATE CLOUDCRAFT: FAIL GATE SMALLSKIN: PASS GATE COMMITHYGIENE: PASS |
 | picfix-skin-1 | 21:01 | end | DONE picfix-skin-1: branch SMALLSKIN: PASS WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS / base WATERTANK: PASS SAILPLANE: PASS CHARS: PASS FLYPOSE: PASS KTX2: PASS COMMITHYGIENE: PASS CREWSEATS: PASS CREWSYM: PASS NODUMMY: FAIL TANKMOUNT: PASS DASH: PASS GPSFACE: PASS PANELRULES: PASS; branch: HEAD a48c9fd04012298872eba19f08ae6f17a2a4d894; branch: build exit 0; base: HEAD e1957d192a46e09ff299bcc73bb32e49b884e126; base: build exit 0; -- branch: every  |
 | parkbrake-1 | 18:50 | end | DONE parkbrake-1: branch INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS / base INPUT: PASS COCKPITCTL: PASS COMMITHYGIENE: PASS PANEL: PASS; branch: HEAD 6b93b5d8160689998dc4a82796d8c27d2baf229f; branch: build exit 0; base: HEAD d99873f0c9d704122ad291e5aefc232ecc959616; base: build exit 0; -- branch: every GATE line and every FAIL row, word for word; GATE INPUT: PASS; GATE COCKPITCTL: PASS; GATE COMMITHYGIENE: PASS; GATE PANEL: PASS; -- base: every GATE line and every FAIL row, word for word; GATE INPUT: PASS; GATE COCKPITCTL: PASS; GATE COMMITHYGIENE: PASS |
