@@ -7,3 +7,4 @@ build rc 0 20:53:40
   eqv cure 3/4 rc 0 22:25:50 67 lines
   eqv cure 2/4 rc 0 22:26:43 67 lines
 base build rc 0 22:26:47
+  eqv base 1/4 rc 0 22:36:48 67 lines
