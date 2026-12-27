@@ -2,3 +2,5 @@ line 00 start 06:34:21Z: node tools/build.js   # the release tree is SOURCES ONL
 line 00 exit 0 06:34:32Z
 line 01 start 06:34:34Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
 line 01 exit 0 06:34:34Z
+line 02 start 06:34:36Z: for n in 9 25 47 26 18 27 58 105 111 125 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+line 02 exit 0 07:31:27Z
