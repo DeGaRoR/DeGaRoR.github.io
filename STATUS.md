@@ -1,14 +1,13 @@
-2026-12-27T09:02:01Z
-RUNNING: deform-eqv since 08:07Z 27 Dec, from its start (5050103373; -4 side done, live e1957d192a side shards 0, 1 done) | next: reds-dp-1 (Garage by 11:00Z; d46a076cbe, list gcc/reds-dp-1.txt @ f7ae4cc2db, line 5 skipped; stops at 14:00Z), then reds-b4c-5 (856f1b8187, list b4c/reds-b4c-5.txt @ 7477f2b352), then retro2x-ready (e520c7b22b). WORKER-5's decision: eqv (the job on, nearly done, no stop order) finishes before dp-1 | DONE: deform-grace5 856236b5a (30 gates PASS 19 / FAIL 11 / NV 0), deform-grace5-30 8cf14175e (the same run), picfix-mask-3 e5189ed79, sunhz-2 149cfe50b, picfix-mask-2 c6f480ef0, amphgear-1 71ebb23ad, sunhz-1 a30b8b604, skis-bisect b04cc589e | DROPPED: deform-mount ef8521399 (-> deform-mount-2 on W10), deform-grace4's 30 gates | PARKED: reds-c2-2 | HELD: reds-full4b-3, reds-fullt4-5 lines 5-15 and -6 | no helpers
-QUEUE PLACES: 1 deform-eqv (here) / 2 reds-dp-1 / 3 reds-b4c-5 / 4 retro2x-ready / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
+2026-12-27T09:06:57Z
+RUNNING: reds-dp-1 since 09:06Z 27 Dec (* A0 REDS, Garage by 11:00Z; d46a076cbe, list gcc/reds-dp-1.txt @ f7ae4cc2db; line 5 skipped; pushed after every line; stops at 14:00Z) | next: reds-b4c-5 (856f1b8187, list b4c/reds-b4c-5.txt @ 7477f2b352), retro2x-ready (e520c7b22b) | DONE: deform-eqv 403193c86 (264 rows per side, 257 identical, 7 differ: 6 cert-stand rows cured on -4, the Twin Otter 12015 -> 9713 yields), deform-grace5 856236b5a (30 gates PASS 19 / FAIL 11 / NV 0), deform-grace5-30 8cf14175e (the same run), picfix-mask-3 e5189ed79, sunhz-2 149cfe50b, picfix-mask-2 c6f480ef0, amphgear-1 71ebb23ad, sunhz-1 a30b8b604, skis-bisect b04cc589e | DROPPED: deform-mount ef8521399 (-> deform-mount-2 on W10), deform-grace4's 30 gates | PARKED: reds-c2-2 | HELD: reds-full4b-3, reds-fullt4-5 lines 5-15 and -6 | no helpers
+QUEUE PLACES: 1 reds-dp-1 (here) / 2 reds-b4c-5 / 3 retro2x-ready / HELD: reds-full4b-3 lines 3-6, reds-fullt4-5 lines 5-15, reds-fullt4-6
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 226; every result is on its claude/ci-results-<id> branch)
-perf-garage-2
+(last 36 of 227; every result is on its claude/ci-results-<id> branch)
 perf-garage-2b
 gliders-gates1m
 reds-fulltip-3
@@ -44,3 +43,4 @@ sunhz-2
 picfix-mask-3
 deform-grace5
 deform-grace5-30
+deform-eqv
