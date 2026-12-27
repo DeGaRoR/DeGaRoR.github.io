@@ -36,3 +36,5 @@ LINE 18/28 start 05:59:41: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 18 exit 0 | memory kills 0 | GATE lines: 12
 LINE 19/28 start 06:06:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
 LINE 19 exit 0 | memory kills 0 | GATE lines: 1
+LINE 20/28 start 06:13:20: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
+LINE 20 exit 1 | memory kills 0 | GATE lines: 7
