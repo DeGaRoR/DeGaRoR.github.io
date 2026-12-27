@@ -1,4 +1,4 @@
-RUNNING reds-b12s-1: batch 2 of 8 since 2026-12-27T12:05:22Z
+RUNNING reds-b12s-1: batch 3 of 8 since 2026-12-27T12:05:30Z
 CRASHCAM (not run yet)
 CABINFAR (not run yet)
 DMGWALL (not run yet)
