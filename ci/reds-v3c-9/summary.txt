@@ -1,0 +1,1 @@
+QUEUED 2026-12-27T11:48:56Z - reds-v3c-9 at [CLOUD] WORKER-9, right after tak-ab-1 (running since 11:48Z, three trees). Ref a5d7d649bee8e0d25db41dbf9ed3c306165183da checked out, HEAD verified. 12 lines. SKIPPED-TIMING: ACCEPT (its row 'every static kind on six builds' needs ms < 50, _accept_check.js:216). Everything else runs.
