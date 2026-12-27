@@ -1,1 +1,2 @@
+DROPPED by * A0 REDS at 09:0xZ 27 Dec (replaced by deform-mount-2 on W10); WORKER-5 does not rerun it. The earlier part-way run (stopped_partial/) is not a result.
 STOPPED by WORKER-5 at 20:39:11Z, part-way (base variant probed, v1 in progress): * A0 REDS' new order puts deform-mount after destto-cure-2 and amphgear-1. It reruns from its start after them. stopped_partial/ holds the partial out.txt - not a result.
