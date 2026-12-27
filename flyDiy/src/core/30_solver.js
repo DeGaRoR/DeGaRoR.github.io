@@ -276,6 +276,17 @@ function makeSim(def, world) {
   // for a ground-boosted blower, which is the NA law
   const CRIT = (EN && (ASP === 'turbo' || ASP === 'super') && EN.critAlt > 0)
     ? ATMOS_ISA.sigma(EN.critAlt) : 1;
+  // ENGINE-MIX E4-2 (* Engines · heat, 26 Dec 2026; flydiy-notes plans/ENGINE-MIX-STUDY.md; the user: "different engines for
+  // front and back"): AN ENGINE OF ITS OWN TYPE (def.params.engineN[k], 62_gen_aero from 60_gen_spec S.engPlants; null where
+  // it is the aeroplane's) flies ITS facts - its lapse (aspiration, flat rating, critical altitude), its power in the
+  // propeller law, its shaft speed, its idle drag, its torque and its burn. engineN absent (every aeroplane with
+  // GEN_RULES.engMix off): ENX null, enOf(k) is EN and every line below reads as it did, to the bit
+  const ENX = (Array.isArray(P_.engineN) && P_.engineN.some(q => q)) ? Array.from({ length: Math.max(1, P_.nEngines || 1) }, (_, k) => {
+    const en = P_.engineN[k]; if (!en) return null;
+    const asp = en.aspiration || 'na';
+    return { EN: en, ASP: asp, FLAT: en.flatK || 1, CRIT: ((asp === 'turbo' || asp === 'super') && en.critAlt > 0) ? ATMOS_ISA.sigma(en.critAlt) : 1 };
+  }) : null;
+  const enOf = k => (ENX && ENX[k] ? ENX[k].EN : EN);
   const n = def.nodes.length;
   const p = new Float64Array(n * 3), v = new Float64Array(n * 3),
         f = new Float64Array(n * 3), m = new Float64Array(n),
@@ -2619,7 +2630,7 @@ function makeSim(def, world) {
     const e = eng[i]; if (!e) return;
     if (e.seized) { out.rpm[i] = 0; out.rpmEng[i] = 0; return; }
     if (DRV.st[i].gearbox === 'failed') {
-      out.rpm[i] = genShaftRpm(EN, PRX && PRX[i] ? PRX[i].PR : PR, 0, V, sig, pk, false);
+      out.rpm[i] = genShaftRpm(enOf(i), PRX && PRX[i] ? PRX[i].PR : PR, 0, V, sig, pk, false);
       out.rpmEng[i] = e.running ? DRV.sp.rpmMax * GEN_DRIVE.gear.runaway * Math.sqrt(thrEffOf(i)) : 0;
     }
   }
@@ -2695,6 +2706,9 @@ function makeSim(def, world) {
   // the burn: the thermo sheet's rated figure (kg/h of fuel, or kW of pack
   // draw), scaled by the effective throttle and the altitude power ratio
   const THERMO = (typeof genEngineThermo === 'function') ? genEngineThermo(EN) : null;
+  // (E4-2: each engine's own sheet where it has its own type; null with none)
+  const THERMOX = ENX && typeof genEngineThermo === 'function' ? Array.from({ length: ENX.length }, (_, k) => genEngineThermo(enOf(k))) : null;
+  const PSX = ENX ? new Array(ENX.length).fill(null) : null;     // (E4-2: each engine's lapse this pass - the aero pass writes it)
   const ENERGY = P_.energy || { kind: 'fuel', kgL: 0.72 };
   // which kilos are fuel (G121's records on the def's own nodes) — drained
   // in proportion across every tank, the way the reserve sheet drains them
@@ -2831,7 +2845,7 @@ function makeSim(def, world) {
   // speed, and on every def without V1 (a governed propeller, an old def): the thrust they always had, to the bit.
   // `rpmK` a lower limit than the rated speed (a book's "at 2300 rpm" on a 2500 rpm motor: sim.thrustAt's fourth).
   // (GOVERNED, 21 Dec: the propeller's own choice over the engine's cs - genPropGov; a def without it reads as before)
-  const govK = pr => typeof genPropGov === 'function' ? genPropGov(EN, pr) : !!(EN && EN.cs);
+  const govK = (pr, en) => typeof genPropGov === 'function' ? genPropGov(en || EN, pr) : !!((en || EN) && (en || EN).cs);
   const PR_V1 = (PR && PR.V1 > 0 && !govK(PR)) ? PR.V1 : 0;
   // A GOVERNED PROPELLER FLIES THE ACTUATOR DISC (PHYSICS-AUDIT step 6, 2026-11-22; 60_gen_spec genPropGovern): the
   // thrust at full throttle is the disc's at the blade's efficiency, capped standing (params.prop.cs { T0, etaB }) - in
@@ -2859,15 +2873,16 @@ function makeSim(def, world) {
   // (def.params.props[k], 64_gen_build) flies ITS disc - its thrust law, its redline, its idle drag, its shaft speed, its
   // inertia, its P-factor, its wash and its swirl. props absent (every aeroplane whose propellers are one): PRX null and
   // every line below is the one propeller's, to the bit
-  const PRX = (Array.isArray(P_.props) && P_.props.some(q => q)) ? Array.from({ length: Math.max(1, P_.nEngines || 1) }, (_, k) => {
-    const pr = P_.props[k] || PR, A = Math.PI * (pr.D / 2) ** 2;
-    return { PR: pr, A, V1: (pr.V1 > 0 && !govK(pr)) ? pr.V1 : 0,
-             CS: (pr.cs && pr.cs.T0 > 0 && EN && EN.powerW > 0 && typeof genPropDiscT === 'function') ? pr.cs : null,
-             kr: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'run') : 0,
-             kd: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'dead') : 0,
-             ks: typeof genPropIdleK === 'function' ? genPropIdleK(EN, pr, 'stopped') : 0 };
+  // (E4-2: an engine of its own type flies this per-disc path too - its own engine `EN` and lapse `X` on its record)
+  const PRX = ((Array.isArray(P_.props) && P_.props.some(q => q)) || ENX) ? Array.from({ length: Math.max(1, P_.nEngines || 1) }, (_, k) => {
+    const pr = (P_.props && P_.props[k]) || PR, A = Math.PI * (pr.D / 2) ** 2, en = enOf(k);
+    return { PR: pr, A, V1: (pr.V1 > 0 && !govK(pr, en)) ? pr.V1 : 0, EN: en, X: ENX && ENX[k] ? ENX[k] : null,
+             CS: (pr.cs && pr.cs.T0 > 0 && en && en.powerW > 0 && typeof genPropDiscT === 'function') ? pr.cs : null,
+             kr: typeof genPropIdleK === 'function' ? genPropIdleK(en, pr, 'run') : 0,
+             kd: typeof genPropIdleK === 'function' ? genPropIdleK(en, pr, 'dead') : 0,
+             ks: typeof genPropIdleK === 'function' ? genPropIdleK(en, pr, 'stopped') : 0 };
   }) : null;
-  const tcapK = (c, V, rhoA, kT, kV, pk) => c.CS ? Math.min(c.CS.T0 * kT, genPropDiscT(EN.powerW * pk, c.A, V, c.CS.etaB, rhoA))
+  const tcapK = (c, V, rhoA, kT, kV, pk) => c.CS ? Math.min(c.CS.T0 * kT, genPropDiscT(c.EN.powerW * pk, c.A, V, c.CS.etaB, rhoA))
                                                  : Math.max(0, c.PR.Tstatic * kT - c.PR.kV2 * kV * V * V);
   const tlimK = (c, V, sg, pk, rpmK) => {
     if (c.V1 === 0) return 1;
@@ -2900,8 +2915,12 @@ function makeSim(def, world) {
       tSum += thrEffOf(i);
     }
     const pk = out.powerK >= 0 ? out.powerK : 1;
+    // (E4-2: engines of their own types - each its own sheet x its own effective throttle x its own lapse; one pool still)
+    let drawX = 0, burnX = 0;
+    if (THERMOX) for (let i = 0; i < nE0; i++) { const t = thrEffOf(i), q = PSX[i] ? PSX[i].power : pk, th = THERMOX[i] || THERMO;
+      drawX += (th.drawKW || 0) * t * q; burnX += (th.burnKgH || 0) * t * q; }
     if (fuel.kind === 'battery') {
-      fuel.drawKW = THERMO.drawKW * tSum * pk;
+      fuel.drawKW = THERMOX ? drawX : THERMO.drawKW * tSum * pk;
       if (fuel.kWh > 0 && fuel.drawKW > 0) {
         fuel.soc = Math.max(0, fuel.soc - fuel.drawKW * dt / 3600 / fuel.kWh);
         fuel.enduranceS = fuel.soc * fuel.kWh * 3600 / fuel.drawKW;
@@ -2910,7 +2929,7 @@ function makeSim(def, world) {
       out.energyFrac = fuel.soc;
       return;
     }
-    fuel.burnKgH = THERMO.burnKgH * tSum * pk;
+    fuel.burnKgH = THERMOX ? burnX : THERMO.burnKgH * tSum * pk;
     out.energyFrac = fuel.frac;
     fuel.enduranceS = (fuel.kg0 > 0 && fuel.burnKgH > 0) ? fuel.frac * fuel.kg0 * 3600 / fuel.burnKgH : Infinity;
     if (!(fuel.kg0 > 0) || !(fuel.burnKgH > 0)) return;
@@ -3424,9 +3443,12 @@ function makeSim(def, world) {
   const OMEGA_R = 2 * Math.PI * ((EN && EN.rpm > 0 ? EN.rpm : 2300) / GEAR) / 60;
   const Q_R = ((EN && EN.powerW > 0) ? EN.powerW : 0) / OMEGA_R;
   // the P-factor's blade constant K . p at the datum air, off the static full-throttle point
-  const pfKp = (pr, A) => {
+  // (E4-2: an engine of its own type's own rated torque; null with none)
+  const omegaOf = en => 2 * Math.PI * ((en && en.rpm > 0 ? en.rpm : 2300) / ((en && en.gear > 0) ? en.gear : 1)) / 60;
+  const Q_RX = ENX ? ENX.map((x, k) => x ? ((x.EN.powerW > 0 ? x.EN.powerW : 0) / omegaOf(x.EN)) : Q_R) : null;
+  const pfKp = (pr, A, en) => {
     if (!(pr && pr.Tstatic > 0 && pr.kV2 > 0) || typeof genShaftRpm !== 'function') return 0;
-    const n0 = genShaftRpm(EN, pr, 1, 0, 1, 1, true) / 60, nR = OMEGA_R / (2 * Math.PI);
+    const n0 = genShaftRpm(en || EN, pr, 1, 0, 1, 1, true) / 60, nR = (en && en !== EN ? omegaOf(en) : OMEGA_R) / (2 * Math.PI);
     const pitch = Math.sqrt(pr.Tstatic / pr.kV2) / nR;
     const vi0 = 0.5 * Math.sqrt(2 * pr.Tstatic / (RHO * A));
     const den = 2 * Math.PI * n0 * Math.max(0.2 * pitch * n0, pitch * n0 - vi0);
@@ -3435,7 +3457,7 @@ function makeSim(def, world) {
   const PF_KP = pfKp(PR, PROPA);
   // (PROPELLER n: each engine's own inertia and blade constant; one propeller's for all without PRX)
   const I_PK = PRX ? PRX.map(c => (c.PR && c.PR.I > 0) ? c.PR.I : 0) : null;
-  const PF_K = PRX ? PRX.map(c => pfKp(c.PR, c.A)) : null;
+  const PF_K = PRX ? PRX.map(c => pfKp(c.PR, c.A, c.EN)) : null;
   // each engine's node set: its mount nodes and every node one beam away
   const ENG_SET = (() => {
     const sets = [], adj = new Map();
@@ -3585,9 +3607,9 @@ function makeSim(def, world) {
       // SWIRL: the torque that goes with the model's thrust (thrust is linear in the lever, the idle's torque makes
       // none), its angular momentum carried by the contracted wake as a solid-body rotation
       SW_W[k] = 0; SW_R[k] = 0;
-      if (FX_SW && T > 0 && Q_R > 0) {
+      if (FX_SW && T > 0 && (Q_RX ? Q_RX[k] > 0 : Q_R > 0)) {
         const lev = Math.max(0, Math.min(1, ctl.thr * LEV(k)));
-        const Qs = lev * powerK * Q_R;
+        const Qs = Q_RX ? lev * (PSX[k] ? PSX[k].power : powerK) * Q_RX[k] : lev * powerK * Q_R;
         const Ak = PRX && PRX[k] ? PRX[k].A : PROPA;
         const wsh = Math.sqrt(Vf * Vf + 2 * T / (rho * Ak)) - Vf;
         const Vw = Math.max(1, Vf + wsh), Rw = propRK(k) * Math.sqrt((Vf + 0.5 * wsh) / Math.max(1e-6, Vf + wsh));
@@ -3678,6 +3700,7 @@ function makeSim(def, world) {
     out.rho = rho; out.sigma = sig; out.easK = easK;
     if (subOut || roPass) { out.densityAlt = AIR.densityAlt(hAir); out.oatC = AIR.T(hAir) - 273.15; }   // (subOut: readouts, the last substep's; roPass: the frame's last pass, AEROSTEP)
     out.powerK = PS.power; out.thrustK = PS.kT;
+    if (PSX) for (let k = 0; k < PSX.length; k++) PSX[k] = ENX[k] ? atmosPropScale(sig, ENX[k].ASP, ENX[k].FLAT, ENX[k].CRIT) : null;   // (E4-2)
 
     // world samples: ONE terrain height (ground effect) and ONE wind vector
     // under the wing per pass; strips re-sample wind at their own position
@@ -3732,7 +3755,8 @@ function makeSim(def, world) {
         // unless the key or the tanks say otherwise — bit-identical before)
         const run = !eng[i] || eng[i].running;
         const C_ = PRX ? PRX[i] || PRX[0] : null;
-        const TLi = C_ ? tlimK(C_, Vfwd, sig, PS.power, 1) : TLIM, Tci = C_ ? tcapK(C_, Vfwd, rho, PS.kT, PS.kV, PS.power) : Tcap;
+        const PSi = PSX && PSX[i] ? PSX[i] : PS;      // (E4-2: an engine of its own type in its own lapse)
+        const TLi = C_ ? tlimK(C_, Vfwd, sig, PSi.power, 1) : TLIM, Tci = C_ ? tcapK(C_, Vfwd, rho, PSi.kT, PSi.kV, PSi.power) : Tcap;
         Ti[i] = run ? (TLi < 1 ? Math.min(TLi, ctl.thr * lev(i)) : ctl.thr * lev(i)) * Tci * DK[i] : 0;
         if (C_ ? (C_.kr > 0 || C_.kd > 0) : KW_ON) {    // (PHYSICS-AUDIT step 4: the propeller that is not driven is a brake)
           const kw = run ? (C_ ? C_.kr : KW_RUN) * (1 - Math.max(0, Math.min(TLi, ctl.thr * lev(i))))
@@ -3744,11 +3768,11 @@ function makeSim(def, world) {
         // reduction unit (00_registry.js genShaftRpm, the one law)
         if (typeof genShaftRpm === 'function') {
           const thrE = run ? Math.max(0, Math.min(TLi, ctl.thr * lev(i))) : 0;
-          const rp = genShaftRpm(EN, C_ ? C_.PR : PR, thrE, Vfwd, sig, PS.power, run);
-          out.rpm[i] = rp; out.rpmEng[i] = genEngineRpm(EN, rp);
+          const rp = genShaftRpm(C_ ? C_.EN : EN, C_ ? C_.PR : PR, thrE, Vfwd, sig, PSi.power, run);
+          out.rpm[i] = rp; out.rpmEng[i] = genEngineRpm(C_ ? C_.EN : EN, rp);
           // G2080: the shaft's torque (the law's own Qe) and speed, per engine
-          if (i < PFO.Q.length) { PFO.rpm[i] = rp; PFO.Q[i] = run ? (IDLE_T + (1 - IDLE_T) * thrE) * PS.power * Q_R : 0; }
-          if (DRV) driveRpm(i, Vfwd, sig, PS.power);   // G1826: a seized engine, a sheared drive
+          if (i < PFO.Q.length) { PFO.rpm[i] = rp; PFO.Q[i] = run ? (IDLE_T + (1 - IDLE_T) * thrE) * PSi.power * (Q_RX ? Q_RX[i] : Q_R) : 0; }
+          if (DRV) driveRpm(i, Vfwd, sig, PSi.power);   // G1826: a seized engine, a sheared drive
         }
       }
       // propwash is ONE disc's — the tail flies in the wake of the prop ahead
@@ -5437,7 +5461,8 @@ function makeSim(def, world) {
     const PS = atmosPropScale(sg, ASP, FLAT, CRIT);
     // (PROPELLER n: each disc's, summed)
     if (PRX) { const rhoA = A.rho(hAlt == null ? hProbe : hAlt); let q = 0;
-      for (const c of PRX) q += Math.max(floor, tcapK(c, V, rhoA, PS.kT, PS.kV, PS.power) * (c.CS ? 1 : tlimK(c, V, sg, PS.power, rpmK)));
+      for (const c of PRX) { const P = c.X ? atmosPropScale(sg, c.X.ASP, c.X.FLAT, c.X.CRIT) : PS;   // (E4-2: its own lapse)
+        q += Math.max(floor, tcapK(c, V, rhoA, P.kT, P.kV, P.power) * (c.CS ? 1 : tlimK(c, V, sg, P.power, rpmK))); }
       return q; }
     // (step 6: a governed propeller's is the disc's)
     if (PR_CS !== null) return Math.max(floor, csThrust(V, A.rho(hAlt == null ? hProbe : hAlt), PS.kT, PS.power)) * (def.params.nEngines || 1);
