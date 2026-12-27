@@ -5,7 +5,7 @@ BOATLAB PASS
 CTXRESTORE PASS
 SKIS PASS
 NEWPLANE PASS
-PLANEFICHE (not run yet)
+PLANEFICHE PASS
 ENGCONFIG (not run yet)
 ECON (not run yet)
 DESIGN (not run yet)
@@ -15,4 +15,4 @@ FLOATKIT (not run yet)
 CARDESC (not run yet)
 PICFRESH (not run yet)
 
-totals: PASS 6 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 9 of 15
+totals: PASS 7 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 8 of 15
