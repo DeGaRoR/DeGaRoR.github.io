@@ -4,3 +4,4 @@ start UTC: 2026-12-27T18:57:40Z
 nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper
 command: cd flyDiy && bash ci_input/truexrc/job.sh ../ci/truex-rc-1/res   (builds; run_gates --only=REALBAND,REALREFS,PLANELISTS,COMMITHYGIENE --jobs=1; never REALBAND --write)
+end UTC: 2026-12-27T19:06:36Z
