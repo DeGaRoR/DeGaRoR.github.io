@@ -1,0 +1,113 @@
+[run_gates] 2/6 jobs done · running ZONES 9 s, STRESS 1 s
+=== STRESS ===
+GEN   full-deflection abuse: flap 3.0..3.4 deg  strain 0%  NaN=false  OK
+GATE STRESS: PASS
+=== STRIPSURF ===
+(20.7 s)
+GATE STRIPSURF: PASS
+[run_gates] 5/6 jobs done · running HONEST 25 s
+=== HONEST ===
+-- S1: the undercarriage has drag --
+  ok     gear: the stock build is the reference — its drag delta is ~zero (0.0000 m²)
+  ok     gear: spats BUY drag back (0.380 < 0.475 m² axial)
+  ok     gear: doubling the tyres COSTS drag (0.676 m²)
+  ok     gear: dropping the lift struts shows up (0.442 m²)
+  ok     gear: a nosewheel spat buys drag on a trike (0.475 < 0.488 m²)
+  ok     gear: a tailwheel spat buys drag now the castor draws one (0.470 < 0.475 m²)
+  ok     gear: a leg fairing alone buys drag (0.429 < 0.475 m²)
+  ok     gear: the tail droplet shades the spat's own Cd (0.432 < 0.436 m²)
+  ok     gear: spats weigh (465.0 vs 459.9 kg) and carbon is lighter (463.0)
+-- S2: the ground has a surface --
+  ok     surface: the same aeroplane accelerates further on pavement (69 m vs 64 m grass in 8 s)
+  ok     surface: all eight ground classes, the five soft ones and the two wet rungs carry a row (15), the weather codes their dry rung's (true)
+  ok     surface: scree rolls hard, water harder, and brakes do NOTHING in water
+  ok     surface: the same run over scree falls short of the grass datum (42 m vs 64 m)
+  ok     surface: and a lakebed run barely moves at all (2 m) — ditching decelerates like it means it
+  ok     surface: HOME rolls like its declared grass, not like the forest (64 m vs stub 64 m)
+-- S4: the fin is real --
+  ok     fin: its own lift slope, off its own AR (3.03 < the stab's 3.34)
+  ok     fin: a taller fin has the steeper slope (3.80)
+  ok     fin: the stock weathervane number is in the fleet's band (0.114)
+  ok     fin: halving the fin area weakens the weathervane (0.066 < 0.114)
+-- S9: the truss pays (G185) --
+  ok     brace: a wired biplane pays its truss (0.194 m² > 0.10)
+  ok     brace: no wires, less drag (0.098 < 0.194 - 0.05)
+  ok     brace: an I-strut is cleaner than an N (0.075 < 0.098)
+  ok     brace: the sesquiplane's short plane flies its own lower slope (4.18 < 4.25)
+  ok     brace: a monoplane pays nothing here (0)
+-- S7/S8: the plaque agrees with itself --
+  ok     plaque: TORun IS roll + air, no padding factor (148 + 68 = 216)
+  ok     plaque: a weak climber pays a LONGER air segment (178 m vs 68 m)
+  ok     plaque: the displayed stall IS the measured one
+  ok     plaque: Vs, VsFlap and VsRatio are one instrument (0.856 vs 0.862)
+GATE HONEST: PASS
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (9 %) | +-25 % | 0.163 | 0.018 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.8 | 5.0 | 1.49 |
+  ok     c172: CdS 0.515 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.33 / 0.2 (67 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.334 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.75 / 0.8 (-6 %) | +-35 % | 0.208 | 0.000 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 27.1 | 5.2 | 1.45 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.68 / 0.57 (19 %) | +-35 % | 0.221 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 34.6 | 6.4 | 1.24 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 254)
+
+GATE ZONES: PASS
+=== BLDLIGHT ===
+WARN 1 (WS-150, 1 Dec 2026, the user to rule: QUESTIONS-FOR-USER-2026-12-01 q10): 24 bags under 2 % - HOUSE_GEN|shore cabin|deck 0.57 %; HOUSE_GEN|modern dark|metal 0.58 %; HOUSE_GEN|lighthouse|metal 0.58 %; HOUSE_GEN|lighthouse octagon|metal 0.58 %; HOUSE_GEN|school|metal 0.58 %; HOUSE_GEN|police|metal 0.58 %; HOUSE_GEN|bear tours|deck 0.57 %; HOUSE_GEN|vet clinic|metal 0.59 %; HOUSE_GEN|garage|deck 0.57 %; HOUSE_GEN|woodshed|deck 0.57 %; HOUSE_GEN|saltbox farmhouse|deck 0.57 %; HOUSE_GEN|gambrel barn|siding 0.86 %; HOUSE_GEN|gambrel barn|deck 0.57 %; HOUSE_GEN|gambrel barn|siding2 0.86 %; HOUSE_GEN|gambrel barn|siding3 0.86 %; HOUSE_GEN|control tower|metal 0.58 %; HOUSE_GEN|flight service|metal 0.58 %; HOUSE_GEN|tram top station|deck 0.57 %; HOUSE_GEN|tram base station|deck 0.57 %; HOUSE_GEN|log cabin|deck 0.57 %; SHED_GEN|wood shed|siding 0.57 %; SHED_GEN|tool shed|siding 0.57 %; SHED_GEN|trapper cabin|siding 0.57 %; SHED_GEN|lean-to|siding 0.57 %
+  1: 1747 bags estimated; the darkest 0.57 % (HOUSE_GEN shore cabin deck)
+  2: meteo 96 % snow
+  2: HOME 0 % snow
+130 checks
+GATE BLDLIGHT: PASS
+
+──────── summary ────────
+STRESS    PASS    16.3 s
+STRIPSURF PASS    21.0 s
+HONEST    PASS    25.7 s
+DRAG      PASS    29.1 s
+ZONES     PASS    14.1 s
+BLDLIGHT  PASS     9.0 s
+total            115.2 s
+wall              60.8 s  (jobs 2)
+
+BATTERY: PASS
+exit 0

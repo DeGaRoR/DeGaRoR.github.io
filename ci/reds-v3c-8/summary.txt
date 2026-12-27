@@ -1,5 +1,5 @@
 reds-v3c-8 (WORKER-8, from * A0 REDS: NEW ORDER, the Brutus-4 v3 count): ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (claude/ci-input-brutus4-3; line 1 runs BUILT,COMMITHYGIENE on the tree as committed, line 2 builds, never committed; HEAD in meta.txt), list b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 (13 lines, 46 gates + DERIVED list:61, all node only). One lane, own container, no helper; lines after the list's own (marked # W8 retry) are one retry alone with --jobs=1 of a gate with no GATE line (a crash, kill or timeout).
-STATUS: RUNNING (lines done: 9 of 13; updated 2026-12-27T13:56Z)
+STATUS: RUNNING (lines done: 10 of 13; updated 2026-12-27T13:57Z)
 SKIPPED-BROWSER: none.
 
 line 1: exit 1 | node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
@@ -11,7 +11,7 @@ line 6: exit 1 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
 line 7: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEHIT,GLIDE,WINCH,SKIS,COOKRETRY,POD
 line 8: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,CRASHCAM,DMGWRECK,PILOTACT,PANELRULES,FLYPOSE
 line 9: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=METKIT,ENGDRAWN,LAWN,HULL,PANELGEAR,KITHOST
-line 10: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAG,HONEST,STRIPSURF,STRESS,ZONES,BLDLIGHT
+line 10: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAG,HONEST,STRIPSURF,STRESS,ZONES,BLDLIGHT
 line 11: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERELICT,FMIST,ANIMALS,DAY,CARDNAME,HYPOT
 line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PATCHBOUNDS,SOILWET,PACECADENCE,CLOUDGHOST,BC7,WORKSHOP
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BENCHREPORT
@@ -60,5 +60,11 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE HULL: PASS
   GATE PANELGEAR: PASS
   GATE KITHOST: PASS
+  GATE DRAG: PASS
+  GATE HONEST: PASS
+  GATE STRIPSURF: PASS
+  GATE STRESS: PASS
+  GATE ZONES: PASS
+  GATE BLDLIGHT: PASS
 
-counts so far: PASS 34 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 40 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
