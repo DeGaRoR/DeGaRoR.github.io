@@ -3,3 +3,4 @@ RUNNING deform-mount5: steps so far
 HEAD a74c60d3a6 parent c64c26664b
 build rc 0 20:53:40
   probe done 20:56:16
+  gates rc 0 22:07:51
