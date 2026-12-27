@@ -1,4 +1,4 @@
-DONE t28-touched-B (WORKER-6): GATE lines PASS 56 / FAIL 1 (a shard counts as its own line)
+DONE t28-touched-B (WORKER-6): GATE lines PASS 56 / FAIL 1 (a shard counts as its own line; EDBUGS also prints an info line, 'GATE EDBUGS: 40 rows, 0 red', not counted)
 (a) garage-ws638-1: ref claude/scratch-reds-t28-ws638 = 9bf03c7f3889f9b12a24f8ea5ff077878763d046; HEAD 9bf03c7f3889f9b12a24f8ea5ff077878763d046
 build exit 0
 run_gates exit 0
@@ -19,7 +19,6 @@ run_gates exit 0
   GATE LIVERYSTROKE: PASS
   GATE LIVERY10: PASS
   GATE WEATHER: PASS
-  GATE EDBUGS: 40 rows, 0 red
   GATE EDBUGS: PASS
   GATE BENCH: PASS
   GATE PARTS: PASS
@@ -54,7 +53,6 @@ run_gates exit 1
   GATE LIVERYSTROKE: PASS
   GATE LIVERY10: PASS
   GATE WEATHER: PASS
-  GATE EDBUGS: 40 rows, 0 red
   GATE EDBUGS: PASS
   GATE BENCH: PASS
   GATE PARTS: PASS
@@ -66,4 +64,9 @@ run_gates exit 1
   GATE PANEL: PASS
   FAIL rows:
       FAIL 7 the flown factory's arguments: ONE list in app.js, parked.js and flown_bake.js —
-master worktree FAILED
+        app    finish,tintLin,grm,struct,opacity,fieldM,surf,boxDet,boxPlane,detRot,spin,hole,wing,tileK,roughK,nrmK,ccK,fieldK,fieldLK,inside,decals,memF,metalK,ribM,wearK,wearM,side,exactSide,flip
+        parked finish,tintLin,grm,struct,opacity,fieldM,surf,boxDet,boxPlane,detRot,spin,hole,wing,tileK,roughK,nrmK,ccK,fieldK,fieldLK,inside,decals,memF,metalK,ribM,wearK,wearM,side,exactSide
+        fb     finish,tintLin,grm,struct,opacity,fieldM,surf,boxDet,boxPlane,detRot,spin,hole,wing,tileK,roughK,nrmK,ccK,fieldK,fieldLK,inside,decals,memF,metalK,ribM,wearK,wearM,side,exactSide
+  on master d33acdc92a, alone (master_FLOWNBAKE.log):
+    GATE FLOWNBAKE: PASS
+master d33acdc92add8539aa7f694afcf668b2d31b4bf0 HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0 build exit 0 (a fresh worktree; redone at 19:22:59Z after the first try at ~19:12Z failed on a full disk: 'unable to write file')
