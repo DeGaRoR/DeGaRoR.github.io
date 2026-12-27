@@ -1,0 +1,82 @@
+## DERIVED list:2
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:2 Jodel D112  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 693/693  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (254 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:2 Jodel D112: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 515/515  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (224 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:18
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:18 mosquito  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 666/666  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (290 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:18 mosquito: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:97
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:97 LS4-alike  derived reads on: engOn s1X
+     called in one plain build: derived 3, over 0
+     the stand   objects 568/568  same  layers that read every row: on [gear], off [gear]
+     engOn      (no slider)
+     s1X        -> 2        objects 593/593  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 593/593  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (364 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 4
+  list:97 LS4-alike: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:123
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:123 Dart 20  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 6, over 0
+     the stand   objects 948/948  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 913/913  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 948/948  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 948/948  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (428 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:123 Dart 20: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
