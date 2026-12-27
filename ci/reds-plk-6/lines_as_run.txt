@@ -5,3 +5,4 @@ L04 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
 L05 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DRIVETRAFFIC
 L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERTANK,DMGFALL,WINCH,MUDFLY,AFB0220
 L07 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,ZONES
+L08 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
