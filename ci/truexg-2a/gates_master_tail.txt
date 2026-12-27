@@ -1,60 +1,60 @@
-[run_gates] 20/41 jobs done · running DERIVED/14 787 s, DERIVED/15 421 s
-[run_gates] 20/41 jobs done · running DERIVED/14 817 s, DERIVED/15 451 s
-[run_gates] 21/41 jobs done · running DERIVED/15 481 s, DERIVED/16 22 s
-[run_gates] 21/41 jobs done · running DERIVED/15 511 s, DERIVED/16 52 s
-[run_gates] 21/41 jobs done · running DERIVED/15 541 s, DERIVED/16 82 s
-[run_gates] 21/41 jobs done · running DERIVED/15 571 s, DERIVED/16 112 s
-[run_gates] 21/41 jobs done · running DERIVED/15 601 s, DERIVED/16 142 s
-[run_gates] 21/41 jobs done · running DERIVED/15 631 s, DERIVED/16 172 s
-[run_gates] 22/41 jobs done · running DERIVED/16 202 s, DERIVED/17 1 s
-[run_gates] 22/41 jobs done · running DERIVED/16 232 s, DERIVED/17 31 s
-[run_gates] 22/41 jobs done · running DERIVED/16 262 s, DERIVED/17 61 s
-[run_gates] 22/41 jobs done · running DERIVED/16 292 s, DERIVED/17 91 s
-[run_gates] 22/41 jobs done · running DERIVED/16 322 s, DERIVED/17 121 s
-[run_gates] 22/41 jobs done · running DERIVED/16 352 s, DERIVED/17 151 s
-[run_gates] 22/41 jobs done · running DERIVED/16 382 s, DERIVED/17 181 s
-[run_gates] 22/41 jobs done · running DERIVED/16 413 s, DERIVED/17 211 s
-[run_gates] 22/41 jobs done · running DERIVED/16 443 s, DERIVED/17 241 s
-[run_gates] 22/41 jobs done · running DERIVED/16 473 s, DERIVED/17 271 s
-[run_gates] 22/41 jobs done · running DERIVED/16 503 s, DERIVED/17 301 s
-[run_gates] 22/41 jobs done · running DERIVED/16 533 s, DERIVED/17 331 s
-[run_gates] 22/41 jobs done · running DERIVED/16 563 s, DERIVED/17 361 s
-[run_gates] 22/41 jobs done · running DERIVED/16 593 s, DERIVED/17 391 s
-[run_gates] 22/41 jobs done · running DERIVED/16 623 s, DERIVED/17 421 s
-[run_gates] 22/41 jobs done · running DERIVED/16 653 s, DERIVED/17 451 s
-[run_gates] 22/41 jobs done · running DERIVED/16 683 s, DERIVED/17 481 s
-[run_gates] 22/41 jobs done · running DERIVED/16 713 s, DERIVED/17 511 s
-[run_gates] 22/41 jobs done · running DERIVED/16 743 s, DERIVED/17 541 s
-[run_gates] 23/41 jobs done · running DERIVED/17 571 s, POD 24 s
-[run_gates] 23/41 jobs done · running DERIVED/17 601 s, POD 54 s
-[run_gates] 23/41 jobs done · running DERIVED/17 631 s, POD 84 s
-[run_gates] 23/41 jobs done · running DERIVED/17 661 s, POD 114 s
-[run_gates] 24/41 jobs done · running DERIVED/17 691 s, TAXICLEAR/0 6 s
-[run_gates] 24/41 jobs done · running DERIVED/17 721 s, TAXICLEAR/0 36 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 66 s, TAXICLEAR/1 3 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 96 s, TAXICLEAR/1 33 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 126 s, TAXICLEAR/1 63 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 156 s, TAXICLEAR/1 93 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 186 s, TAXICLEAR/1 123 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 216 s, TAXICLEAR/1 153 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 246 s, TAXICLEAR/1 183 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 276 s, TAXICLEAR/1 214 s
-[run_gates] 25/41 jobs done · running TAXICLEAR/0 306 s, TAXICLEAR/1 244 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 336 s, TAXICLEAR/2 3 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 366 s, TAXICLEAR/2 33 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 396 s, TAXICLEAR/2 63 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 426 s, TAXICLEAR/2 93 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 456 s, TAXICLEAR/2 123 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 486 s, TAXICLEAR/2 153 s
-[run_gates] 26/41 jobs done · running TAXICLEAR/0 516 s, TAXICLEAR/2 183 s
-[run_gates] 27/41 jobs done · running TAXICLEAR/2 213 s, TAXICLEAR/3 9 s
-[run_gates] 27/41 jobs done · running TAXICLEAR/2 243 s, TAXICLEAR/3 39 s
-[run_gates] 27/41 jobs done · running TAXICLEAR/2 273 s, TAXICLEAR/3 69 s
-[run_gates] 27/41 jobs done · running TAXICLEAR/2 304 s, TAXICLEAR/3 99 s
-[run_gates] 28/41 jobs done · running TAXICLEAR/3 129 s, BENCH 26 s
-[run_gates] 29/41 jobs done · running TAXICLEAR/3 159 s, SPECFIX 20 s
-[run_gates] 29/41 jobs done · running TAXICLEAR/3 189 s, SPECFIX 51 s
-[run_gates] 29/41 jobs done · running TAXICLEAR/3 219 s, SPECFIX 81 s
-[run_gates] 29/41 jobs done · running TAXICLEAR/3 249 s, SPECFIX 111 s
-[run_gates] 31/41 jobs done · running TAXICLEAR/3 279 s, AIDS 7 s
 [run_gates] 31/41 jobs done · running TAXICLEAR/3 309 s, AIDS 37 s
+[run_gates] 32/41 jobs done · running TAXICLEAR/3 339 s, MUDDEPOSIT 14 s
+[run_gates] 33/41 jobs done · running TAXICLEAR/3 369 s, LIVERYSET 0 s
+[run_gates] 33/41 jobs done · running TAXICLEAR/3 399 s, LIVERYSET 30 s
+[run_gates] 34/41 jobs done · running TAXICLEAR/3 429 s, FIN 6 s
+[run_gates] 36/41 jobs done · running TAXICLEAR/3 459 s, JOIN 10 s
+[run_gates] 36/41 jobs done · running TAXICLEAR/3 489 s, JOIN 40 s
+[run_gates] 37/41 jobs done · running TAXICLEAR/3 519 s
+=== TAXICLEAR ===
+--- shard 0/4 (537.5 s) ---
+KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
+  KNOWN list:57 parks on no tie-down spot: 8 / 3 / 7.5 over 8 / 2.1 / 7.1 (the PC-6: nose 3.0 m, tail 7.5 m)
+  KNOWN list:58 parks on no tie-down spot: 8 / 3.7 / 7.5 over 8 / 2.1 / 7.1 (the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m)
+  KNOWN list:106 parks on no tie-down spot: 5.7 / 2.8 / 5.6 over 8 / 2.1 / 7.1 (the Spitfire (WIP): nose 2.8 m)
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 96 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest -1.25 m over its need (w11 end1 -150 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.07 m off (item mn_s_mine/clinic at (7254.9, -15353.1) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 54 s
+GATE TAXICLEAR: FAIL (13)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (270.3 s) ---
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 252 s
+GATE TAXICLEAR: PASS
+--- shard 2/4 (307.3 s) ---
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  11 the turn-around [shard 2/4] in 125 s
+GATE TAXICLEAR: PASS
+--- shard 3/4 (536.7 s) ---
+  11 the turn-around [shard 3/4] in 476 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 12 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 42 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 73 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 103 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 133 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 163 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 193 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 223 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 253 s
+[run_gates] 38/41 jobs done · running DMGUPLOAD/0 283 s

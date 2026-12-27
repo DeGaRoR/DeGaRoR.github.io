@@ -1,4 +1,4 @@
-PARTIAL truexg-2a (WORKER-3 box, own container, no helper): job.sh part 2 of 6 on 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
+PAUSED truexg-2a (WORKER-3 box): card half complete; master half cut at 23/41 for surfid-1 (A0 priority); master half reruns after it
 
 == steps.txt:
 14:41:50 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8, part 2 of 6: AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
@@ -6,9 +6,50 @@ PARTIAL truexg-2a (WORKER-3 box, own container, no helper): job.sh part 2 of 6 o
 14:42:23 build master exit 0
 18:39:42 gates card exit 1
 
+== card half, every GATE line:
+GATE TAXICLEAR: FAIL (13)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE FLYPOSE: PASS
+GATE ROLLSND: PASS
+GATE LIVERYSET: PASS
+GATE HANDLE: PASS
+GATE PILLAR: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: FAIL
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE DERIVED: PASS
+GATE FIN: PASS
+GATE COWL: PASS
+GATE JOIN: PASS
+GATE SPECFIX: PASS
+GATE BENCH: PASS
+GATE AIDS: PASS
+GATE MUDDEPOSIT: PASS
+GATE WINGSTRUCT: PASS
+GATE POD: PASS
+GATE CANDIDATES: PASS
+
 == meta:
 sha: 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
 out: claude/ci-results-truexg-2a
 14:41:48 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8 (tree /workspace/wt-weld-g1)
 14:41:48 gates.txt filtered as W10's truexg-2 (17 box gates out, 110 left); part 2 of 6 = AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
 14:41:48 cmd (from flyDiy/): bash ci_input/truexg/job.sh /tmp/truexg2a 2 6
+21:51:34 PAUSED by A0 REDS (surfid-1 NOW, A0 priority): the CARD half is complete and kept (gates_card.txt, card_fails.txt); the MASTER half was cut at 23/41 jobs (DERIVED shards done, the light gates not yet), its log kept as gates_master_cut1.txt; job.sh stopped, gates.txt restored, its master worktree removed. After surfid-1 the master half reruns with job.sh's own master command (a fresh 129e7b9ce3 worktree, built, run_gates.js --only=<the same 19> --jobs=2) and job.sh's own summary code
