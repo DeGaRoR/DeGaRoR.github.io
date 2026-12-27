@@ -1,6 +1,6 @@
 reds-rc-3 (WORKER-8, from * A0 REDS, the release RE-CHECK after floatcg came out): ref abd3a0faf48c41520bb94ec28166c90b1dcdd844 (claude/a0-reds-1b, sources only: built by line 1, never committed; HEAD in meta.txt), list rc/reds-rc-3.txt @ a69080f038 (claude/reds-full-jobs; no rc/README: the rules of A0's message and of rrf/README). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
 DMGCLUSTERS, the twin (A0: 0.927 on the frozen tree with floatcg, 0.913 on Brutus-3): not run yet
-STATUS: RUNNING (lines done: 11 of 15; updated 2026-12-27T02:24Z)
+STATUS: RUNNING (lines done: 12 of 15; updated 2026-12-27T02:24Z)
 CLOUDSOFT (A0: "if your container has a browser"): NOT RUN - this worker runs node gates only, by its standing rule (no browser gates), whatever the container holds.
 SKIPPED-BROWSER: none.
 
@@ -15,7 +15,7 @@ line 8: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --on
 line 9: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EXPERIENCE
 line 10: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERYSET
 line 11: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REFBLOCK
-line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARTS
+line 12: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARTS
 line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE
 line 14: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS   # W8: added at the end by A0 REDS (27 Dec), on the same build: the twin's worst 
 line 15: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STOL   # W8: added at the end by A0 REDS (27 Dec), on the same build: twinFloats DIFFERS on th
@@ -55,5 +55,6 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE EXPERIENCE: PASS
   GATE LIVERYSET: PASS
   GATE REFBLOCK: PASS
+  GATE PARTS: PASS
 
-counts so far: PASS 28 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 29 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
