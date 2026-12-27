@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-26T23:08:14Z (UTC)
+- updated: 2026-12-27T00:26:08Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-rrf-6 HERE
-- last progress: 23:08Z rrf-6 L05; no timing skips (REDS rule)
+- last progress: 00:26Z rrf-6 L08/14: 19 PASS / 1 FAIL (TERRAINMATCH) / 1 SKIPPED-BROWSER
 - queue: reds-rrf-6 (* A0 REDS: the FROZEN reds release 3774b173df, TOP PRIORITY; 14 lines): RUNNING HERE since 22:08Z; GARAGETAPS = SKIPPED-BROWSER
 reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): after rrf-6, chained; IMPSHARE = SKIPPED-BROWSER
 reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on a5cafac844 (moved from c0b8791023; lists 1c743c701f), 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
