@@ -14,7 +14,7 @@ step 3: run_gates exit 0
   SHADOWSKY | GATE SHADOWSKY: PASS
   LOOKS | GATE LOOKS: PASS
   LIGHT | GATE LIGHT: PASS
-  ASSETS | NOT RUN (BROWSER, node-only worker)
+  ASSETS | GATE ASSETS: PASS (run on the same build, beside step 3: node tools/run_gates.js --no-build --jobs=1 --verbose --only=ASSETS; my classifier's BROWSER mark was false: the gate uses asset_census's static functions only, its browser path runs only under asset_census --runtime; log step3b_assets.log)
   BATTERY: PASS
 
 == every GATE line
@@ -31,5 +31,7 @@ step 3: run_gates exit 0
   step3.log: GATE MIRROWN: PASS
   step3.log: GATE HULLOVER: PASS
   step3.log: GATE HULL: PASS
+
+  step3b_assets.log: GATE ASSETS: PASS
 
 == FAIL rows, word for word
