@@ -1,4 +1,7 @@
-RUNNING ringprobe-1 (WORKER-6): P8 done 2026-12-27T14:46:07Z
+RUNNING ringprobe-1 (WORKER-6): P9 done 2026-12-27T14:57:48Z
 P8 96ec1b2c build rc 0
 P8 96ec1b2c cub rc 0: garage:aircraft terrainH 2952 grHeight 505; garage:ring terrainH 986490 grHeight 781150
 P8 96ec1b2c cessna rc 0: garage:aircraft terrainH 2972 grHeight 526; garage:ring terrainH 1360190 grHeight 1144733
+P9 97f60c68 build rc 0
+P9 97f60c68 cub rc 0: garage:aircraft terrainH 3136 grHeight 542; garage:ring terrainH 1363326 grHeight 1147703
+P9 97f60c68 cessna rc 0: garage:aircraft terrainH 3156 grHeight 563; garage:ring terrainH 1360190 grHeight 1144733
