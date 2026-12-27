@@ -731,3 +731,21 @@ GATE PIPERFL: PASS
 ## exit 0 2026-12-27T16:53:34Z
 === /workspace/pip-out/ci/planes-piper-fl-1/fly/after_seed5.log
 start 2026-12-27T16:53:34Z
+t=   0.0 -> ROLL V=0.0 alt=0.9 x=1 z=1.2
+t=  13.2 -> LIFTOFF V=30.6 alt=1.0 x=-203 z=0.2
+t=  20.5 -> CLIMB V=36.8 alt=23.9 x=-461 z=2.4
+t=  44.3 -> CROSSWIND V=39.1 alt=183.9 x=-1348 z=-0.6
+t=  85.7 -> DOWNWIND V=40.7 alt=306.6 x=-1828 z=-1359.4
+t= 179.8 -> BASE V=40.3 alt=261.7 x=1801 z=-1790.3
+t= 227.3 -> FINAL V=35.7 alt=133.3 x=2221 z=-328.9
+t= 305.2 -> FLARE V=31.2 alt=6.8 x=-17 z=0.7
+t= 313.3 -> ROLLOUT V=29.7 alt=1.0 x=-260 z=-1.0
+t= 339.6 -> STOPPED V=0.4 alt=0.9 x=-668 z=-0.0
+TOUCHDOWN: sink=0.40 m/s x=-386 z=-1.0 V=107 km/h
+STOP: x=-668 z=0.0 rolloutPitchMin=1.9 strain ch=1.0% gr=1%
+WING: flap 7.3..8.9 deg | chatter 0.2 deg/s
+GATE PIPERFL: PASS
+## exit 0 2026-12-27T16:54:46Z
+=== /workspace/pip-out/ci/planes-piper-fl-1/fly/before_parked.log
+=== /workspace/pip-out/ci/planes-piper-fl-1/fly/before_seed1.log
+start 2026-12-27T16:54:50Z
