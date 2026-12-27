@@ -61,5 +61,6 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    Parked: PROPCLEAR's own reading (settled on the flat analytic world, braked 4 s, then the disc's least clearance for 0.5 s); deck angle = the body's pitch (deg, nose up +).
 
 == 3) BAND: node tools/real_check.js --build=builds/player/pa28_cherokee_2026-12-04.json --ref=c172r --quick (W8: neither tree has a pa28 or a c172v2 ref - the refs offered are ...|c172r|c172f|...; c172r is the 172 row nearest the named c172v2; the figures below are the card's own airframe numbers, the ref only sets the comparison column, not printed here)
-   before -> after: min.V75 -->- | min.Vmax -->- | min.LD -->- | min.roc -->- | min.TOgrass -->- | typ.V75 -->- | typ.Vmax -->- | typ.LD -->- | typ.roc -->- | typ.TOgrass -->- | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD -->- | mtow.roc -->- | mtow.TOgrass -->-
+   BEFORE -> AFTER (km/h, m/s, m): min.V75 228.3->228.3 | min.Vmax 253.1->253.1 | min.LD 11.77->11.77 | min.roc 8.76->8.70 | min.TOgrass 127->129 | typ.V75 228.0->228.0 | typ.Vmax 252.9->252.9 | typ.LD 11.77->11.77 | typ.roc 8.45->8.39 | typ.TOgrass 132->133 | mtow.V75 220.8->220.8 | mtow.Vmax 248.3->248.3 | mtow.LD 11.77->11.77 | mtow.roc 4.54->4.54 | mtow.TOgrass 286->286
+   (real_check --json cases[min|typ|mtow]; the card's mass and CG per case are in the band logs)
 
