@@ -1,7 +1,8 @@
-RUNNING skinflip2-cure-1 - side A: PASS 31 / FAIL 0 / NO VERDICT 0 of 31 gates (every GATE line, every FAIL row word for word)
+DONE skinflip2-cure-1 - side A: PASS 31 / FAIL 0 / NO VERDICT 0 of 31 gates (every GATE line, every FAIL row word for word)
 == side A: claude/ready/skinflip-2 HEAD 55862bcbbdc6e15c62f495d80f918588eb48a7b2
 build rc 0 19:30:46Z
 run_gates rc 0 19:43:01Z
+red on A: none
   FLOWNBAKE       GATE FLOWNBAKE: PASS   [a_gates.log]
   SKINMAT         GATE SKINMAT: PASS   [a_gates.log]
   PARKED          GATE PARKED: PASS   [a_gates.log]
