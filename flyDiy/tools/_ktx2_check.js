@@ -535,14 +535,21 @@ async function main() {
     // AS6 (G937): the characters' budget
     cases.push(['a character\'s file swapped for another\'s', () => ({ over: { charBytes: (u, b) => { const T0 = loadCharTable(); const fs0 = Object.keys(T0[Object.keys(T0)[0]].files); return u === fs0[0] ? fs.readFileSync(abs(fs0[1])) : null; } } }), /^FAIL 10 /]);
     cases.push(['the characters\' ?ktx2=0 ignored', () => ({ over: { cagechar: s => s.replace("if (KTX2.off('chars')) return null;", '') } }), /^FAIL 10 /]);
-    cases.push(['a stale character row taken', () => ({ over: { cagechar: s => s.replace("if ((m[k] ? c.texs[m[k]] : undefined) !== b.src[k]) return null;", '') } }), /^FAIL 10 /]);
+    // KTX2-INERT (A0 27 Dec): G939.1 (30 Sep) made _cage_char.js compare the rows through JSON.stringify; this break kept the old text,
+    // replaced nothing and passed as 'red' on the character table's own faults - it now removes the guard that is there
+    cases.push(['a stale character row taken', () => ({ over: { cagechar: s => s.replace("if (JSON.stringify(m[k] ? c.texs[m[k]] : undefined) !== JSON.stringify(b.src[k])) return null;", '') } }), /^FAIL 10 /]);
     let bad = 0;
     for (const [name, mut, re, needsEnc] of cases) {
       if (needsEnc && !K.hasEncoder()) { console.log('  skip  ' + name + ' (no encoder)'); continue; }
       out.length = 0; fails = 0;
       const T2 = JSON.parse(JSON.stringify(T));
       const o = mut(T2) || {};
+      // KTX2-INERT: a break that edits a source's text must CHANGE it - a stale search string is an inert break, never a red
+      const edits = []; if (o.over) for (const k of Object.keys(o.over)) { const fn = o.over[k]; if (typeof fn !== 'function') continue;
+        const e = { k, calls: 0, same: 0 }; edits.push(e); o.over[k] = (...a) => { const r = fn(...a); if (typeof a[0] === 'string' && a.length === 1) { e.calls++; if (r === a[0]) e.same++; } return r; }; }
       await run(T2, o.over);
+      const inert = edits.filter(e => e.calls && e.same === e.calls);
+      if (inert.length) { console.log('  INERT  ' + name + '  <- its edit of ' + inert.map(e => e.k).join(', ') + ' changed nothing (the searched text is not in the file)'); bad++; continue; }
       const red = out.filter(l => re.test(l));
       console.log((red.length ? '  red   ' : '  MISSED ') + name + (red.length ? '  <- ' + red[0].slice(0, 110) : ''));
       if (!red.length) bad++;
