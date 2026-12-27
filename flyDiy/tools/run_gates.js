@@ -749,6 +749,9 @@ const GATES = [
   // PICADDR (A0 27 Dec, the returning player): the lists' pictures, indexes and plane lists at an address no older cache has
   // seen (PLANE_THUMB.addr: ?h=<content hash> from build.js's FLYDIY_MEDIA_H, else ?v=<build>) - an old cache-first worker heals on visit 1
   { id: 'PICADDR', file: '_picaddr_check.js', argv: ['--selftest'], tier: 'core', wall: 5 },
+  // PICHEAL (A0 27 Dec, the pictures end to end): every way a plane picture goes missing closed or said - a failed index asked
+  // again, a renamed plane's picture copied, storage full / a second save / a stale stand said, a broken tile healed; one 'thumb' line
+  { id: 'PICHEAL', file: '_picheal_check.js', argv: ['--selftest'], tier: 'core', wall: 5 },
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
   { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 300 },   // (A0-BOATHULL B4: a snapshot per card, each in its own process)

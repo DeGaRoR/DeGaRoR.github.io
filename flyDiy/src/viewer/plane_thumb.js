@@ -26,11 +26,33 @@
   // An unbuilt page has none: the plain path.
   const addr = p => { try { return window.FLYDIY_ADDR ? window.FLYDIY_ADDR(p) : p; } catch (e) { return p; } };
   const tell = key => { try { window.dispatchEvent(new CustomEvent('plane-thumb', { detail: { key } })); } catch (e) {} };
+  // PICHEAL (A0 27 Dec, the pictures end to end: "in and out, mostly out"): EVERY WAY A PICTURE GOES MISSING is either closed
+  // or said - ONE flight-log line ('thumb': key + reason), once per key and reason in a page:
+  //   a failed index load      asked again (3 s, 15 s, 60 s), never taken as an empty index (it put every baked tile on its glyph)
+  //   a second save before the first one's draw   the first is owed: drawn the next time it stands (loadSlot -> saved)
+  //   the stand changed before the draw           the same
+  //   storage full             the picture kept for this page only, said
+  //   a renamed / duplicated plane (Save as, a career's buy-in copy)   the stored picture of the same build is copied over
+  //   a tile that fails to decode   a baked one asked once more; a stored one ('mine:', a data url) dropped and redrawn when it stands
+  //   'mine:' pictures live in THIS browser's storage: another browser draws its own when the plane stands there
+  const said = new Set();
+  function tlog(key, why) {
+    const k = key + '|' + why; if (said.has(k)) return; said.add(k);
+    try { const FR = window.FLIGHT_REC; if (FR && FR.event) FR.event('thumb', null, { key: key || null, why }); } catch (e) {}
+  }
+  const RETRY = [3000, 15000, 60000];
+  // one index (the thumbs', the heroes'): ok -> its map; a failure (no answer, not ok, unreadable) -> null and asked again later
+  function loadIndex(file, field, retries, done) {
+    fetch(addr(file), { cache: 'no-cache' }).then(r => (r.ok ? r.json() : Promise.reject(new Error('http ' + r.status))))
+      .then(j => done((j && j[field]) || {}), e => {
+        const n = retries.length; tlog(file, 'the index did not load (' + String(e && e.message || e).slice(0, 60) + ')' + (n ? ': asked again' : ': given up for this page'));
+        if (n) setTimeout(() => loadIndex(file, field, retries.slice(1), done), retries[0]); else done(null);
+      });
+  }
   function loadBaked() {
     if (bakedLoading || typeof fetch !== 'function') return;
     bakedLoading = true;
-    fetch(addr(BAKED + 'index.json'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
-      .then(j => { api.baked = (j && j.thumbs) || {}; tell('*'); });
+    loadIndex(BAKED + 'index.json', 'thumbs', RETRY, m => { api.baked = m || {}; tell('*'); });
   }
   // THE HEROES (PLANE-RENDERS R2, 8 Nov): the wider lists' picture - the take-off three-quarter under the studio's light,
   // baked (tools/thumb_bake.js --hero) for every plane the thumbs bake draws, the same keys; its index fetched on the first
@@ -39,8 +61,7 @@
   function loadHeroes() {
     if (heroesLoading || typeof fetch !== 'function') return;
     heroesLoading = true;
-    fetch(addr(HEROES + 'index.json'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
-      .then(j => { api.heroes = (j && j.heroes) || {}; tell('hero:*'); });
+    loadIndex(HEROES + 'index.json', 'heroes', RETRY, m => { api.heroes = m || {}; tell('hero:*'); });
   }
   const prefs = () => { try { return window.localStorage; } catch (e) { return null; } };
   // a cheap stable hash of the spec (the cache key: an edited build redraws)
@@ -161,7 +182,7 @@
   function store(name, h, url) {
     cache.set('mine:' + name, url);
     const L = prefs(); if (!L) return;
-    try { L.setItem(PREF + 'mine:' + name, JSON.stringify({ h, url })); } catch (e) {}   // quota: the session's cache only
+    try { L.setItem(PREF + 'mine:' + name, JSON.stringify({ h, url })); } catch (e) { tlog('mine:' + name, 'storage full: the picture is kept for this page only'); }
   }
   function standHash() { try { return hashOf((window.GARAGE_SPEC && GARAGE_SPEC.get()) || null); } catch (e) { return ''; } }
   const idle = fn => (window.requestIdleCallback ? requestIdleCallback(fn, { timeout: 6000 }) : setTimeout(fn, 400));
@@ -202,7 +223,7 @@
           let url = null; try { url = encode(c); } catch (e) { url = null; }
           if (!url) { res(false); return; }
           if (key.startsWith('mine:')) store(key.slice(5), standHash(), url);
-          else { ownCache.set(key, url); const L = prefs(); try { L && L.setItem(OWN + key, url); } catch (e) {} }   // quota: the session's only
+          else { ownCache.set(key, url); const L = prefs(); try { L && L.setItem(OWN + key, url); } catch (e) { tlog(key, 'storage full: the retaken picture is kept for this page only'); } }
           tell(key); tell('*'); tell('hero:*'); res(true);
         }, 0);
       }));
@@ -215,12 +236,17 @@
       const L = prefs(); let old = null;
       try { old = L && JSON.parse(L.getItem(PREF + 'mine:' + name) || 'null'); } catch (e) {}
       if (old && old.h === h && old.url) { cache.set('mine:' + name, old.url); return; }
+      // (PICHEAL) a renamed or duplicated plane - Save as, a career's buy-in copy - is the same build under a new name: the
+      // picture already stored for that build is copied over at once (the draw below still runs, and replaces it)
+      try { const twin = L && Object.keys(L).find(k => k.indexOf(PREF + 'mine:') === 0 && k !== PREF + 'mine:' + name && (JSON.parse(L.getItem(k) || 'null') || {}).h === h);
+            if (twin) { const v = JSON.parse(L.getItem(twin)); store(name, h, v.url); tell('mine:' + name); } } catch (e) {}
+      if (pending && pending.name !== name) tlog('mine:' + pending.name, 'saved again under another name before its picture was drawn: drawn the next time it stands');
       pending = { name, h };
       whenStill(() => {
         const q = pending; pending = null; if (!q) return;
-        if (standHash() !== q.h) return;            // the stand changed under it: drawn the next time it is saved / loaded
+        if (standHash() !== q.h) { tlog('mine:' + q.name, 'the stand changed before the draw: drawn the next time it stands'); return; }
         warm().then(() => whenStill(() => {         // the programs first, in slices; then the draw, the page still again
-          if (standHash() !== q.h) return;
+          if (standHash() !== q.h) { tlog('mine:' + q.name, 'the stand changed before the draw: drawn the next time it stands'); return; }
           let c = null; try { c = draw(true); } catch (e) { c = null; }
           if (c) idle(() => { let url = null; try { url = encode(c); } catch (e) { url = null; } if (url) { store(q.name, q.h, url); tell('mine:' + q.name); } });
         }));
@@ -234,7 +260,9 @@
         if (!LIVE_DRAW) return null;                // a stored picture could be stale with no redraw: the glyph
         const L = prefs(); let v = null;
         try { v = L && JSON.parse(L.getItem(PREF + key) || 'null'); } catch (e) {}
-        const url = v && v.url || null; cache.set(key, url); return url;
+        const url = v && v.url || null; cache.set(key, url);
+        if (!url) tlog(key, 'no picture stored in this browser yet: drawn the next time it stands');   // (PICHEAL)
+        return url;
       }
       // the bake's pictures ('stock:<name>', 'cand:<file stem>', 'design:<id>', 'list:<n>'): its index fetched once, on the first ask;
       // the cards hear 'plane-thumb' (key '*') when it lands and draw again. The player's own retaken shot first
@@ -258,4 +286,27 @@
     addr,   // PICADDR: the one address of a list picture, index or plane list (above)
   };
   window.PLANE_THUMB = api;
+  // (PICHEAL) A TILE THAT FAILS TO DECODE heals itself: a baked picture (media/thumbs|heroes|fiches) is asked once more (a new
+  // address: '&r=1' - no cache can hand back the broken copy); a stored one (a data url of 'mine:' or a retake) is dropped from
+  // storage and the lists told, so the card draws its glyph and the plane is drawn again the next time it stands. One log line.
+  function heal(img) {
+    const src = img.getAttribute('src') || '';
+    if (/media\/(thumbs|heroes|fiches)\//.test(src)) {
+      if (/[?&]r=1(&|$)/.test(src)) { tlog(src.split('?')[0], 'the picture failed twice: the glyph stays'); return; }
+      tlog(src.split('?')[0], 'the picture failed to load: asked once more');
+      setTimeout(() => { img.setAttribute('src', src + (src.indexOf('?') >= 0 ? '&' : '?') + 'r=1'); }, 1500); return;
+    }
+    if (/^data:/.test(src)) {
+      let key = null; for (const [k, u] of cache) if (u === src) { key = k; break; }
+      if (!key) for (const [k, u] of ownCache) if (u === src) { key = k; break; }
+      if (!key) return;
+      const L = prefs();
+      if (key.indexOf('mine:') === 0) { cache.set(key, null); try { L && L.removeItem(PREF + key); } catch (e) {} }
+      else { ownCache.set(key, null); try { L && L.removeItem(OWN + key); } catch (e) {} }
+      tlog(key, 'the stored picture did not decode: dropped, drawn again the next time it stands');
+      tell(key); tell('*');
+    }
+  }
+  try { document.addEventListener('error', e => { const t = e.target; if (t && t.tagName === 'IMG') heal(t); }, true); } catch (e) {}
+  api.heal = heal;   // (the gate's door)
 })();
