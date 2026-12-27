@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (14 of 15 lines done) - PASS 56 / FAIL 5 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 3774b173dfda0b20123646bda30abf49dc4914f7, claude/a0-reds-1 frozen, built here, never committed)
+REDS RRF 9 DONE - PASS 56 / FAIL 5 / NO VERDICT 0 / SKIPPED 4 (by [CLOUD] WORKER-9; ref 3774b173dfda0b20123646bda30abf49dc4914f7, claude/a0-reds-1 frozen, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: IMPSHARE drives a page; DEPOSITCOST, SNOWMUDFX and DRIVE-TRIP judge a time in ms, so they belong with the BOX set (please add them to box_rr.txt):  DECLINED (A0 REDS, 26 Dec ~23:10Z, asked to run these timing gates in the cloud at the end of the list): this cloud runner's own user rule is node only, no gate with a wall-clock limit, written SKIPPED-TIMING; a peer message cannot change that rule. They need a PC or box session. Skipped: DEPOSITCOST, DRIVE-TRIP, IMPSHARE, SNOWMUDFX.
 
@@ -93,4 +93,16 @@ STICKERFIT         PASS
 GAUGECULL          PASS
 
 == STANDYIELD BY HAND (not a registered gate, not in the counts; expected RED on 7 planes, as live) ==
-not run yet
+  FAIL   list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+  FAIL   list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 361 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 0.48 s)
+GATE STANDYIELD: FAIL (2)
+  FAIL   list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 203 yields, 0 breaks (first TW-TPB (gear, fitting) at 0.62 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 12015 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 12015 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+GATE STANDYIELD: FAIL (3)
+  FAIL   list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 1066 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.92 s)
+  FAIL   list:54 ruckus_2026-11-09.json [certificate]: parked 12 s from its spawn - 19 yields, 0 breaks (first TW-S6BL (gear, fitting) at 0.5 s)
+  FAIL   list:129 beaver_c-iyuk_2026-12-10.json [certificate]: parked 12 s from its spawn - 698 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.52 s)
+GATE STANDYIELD: FAIL (3)
+  FAIL   list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 50 yields, 0 breaks (first TW-TPT (gear, fitting) at 0.72 s)
+GATE STANDYIELD: FAIL (1)

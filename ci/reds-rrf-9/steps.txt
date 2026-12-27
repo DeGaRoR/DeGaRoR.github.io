@@ -25,3 +25,5 @@ line 12 start 23:17:55Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 12 exit 0 23:37:04Z
 line 13 start 23:37:06Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
 line 13 exit 0 23:47:24Z
+line 14 start 23:47:27Z: git fetch -q origin claude/reds-standyield-1 && git show c67b6eedf9055e7194f2659ab97149d4cbfae021:flyDiy/tools/_standyield_check.js > tools/_standyield_check.js && for i in 0 1 2 3; do node tools/_standyield_check.js --shard=$i/4; done; rm -f tools/_standyield_check.js
+line 14 exit 0 00:20:46Z
