@@ -1,4 +1,4 @@
-JOB picfix-mask-2 (* A0 REDS); ref c823ef028bbeffe2993645d5c87ed93bce0f590d (world/picfix); HEAD in its own worktree: not yet
+JOB picfix-mask-2 (* A0 REDS); ref c823ef028bbeffe2993645d5c87ed93bce0f590d (world/picfix); HEAD in its own worktree: c823ef028bbeffe2993645d5c87ed93bce0f590d
 start 2026-12-27T02:17:24Z; RUNNING
 1. node tools/build.js (sources only: built here, never committed)
 2. the 3 h timer copy, as in the rrf lists: node -e "...replace('job.gate.timeout || 1800_000','10800_000')... > tools/run_gates_long.js"
