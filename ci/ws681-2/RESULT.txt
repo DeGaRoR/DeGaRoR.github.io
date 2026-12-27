@@ -1,8 +1,14 @@
-ws681-2 STEP 1 (RUNNING): claude/perf-ws681-2 = b301fad3b97fb8d1c4b92eee6802d2689142c10b on master e1957d192a; build OK, local only (684e7667c546).
-GATE BEAMSIMD: PASS.  GATE FLATPOST: PASS.  GATE ARMLOAD: FAIL, 1 row (step1.log line 47):
-  "FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded"
-  - the odd case: Cub (b), the NASA point (7 m/s down, 18 forward; 17 breaks, crashed): armed frames over the 30 s new 1800 / old 1800 of 1800
-    (ms a step new 5.27 / old 5.15). Every other case: new 0 (C172R a/b/c, Cub a, DC-3 a, c), 29 (Cub c), 60 (DC-3 b) against old 1800.
-  - every case's bit row PASSES: every member and every position the same bits new vs old, the counts the same; the mutant (armFrac) differs in 9 of 9.
-  So the red is the Cub wreck after (b) still arming every frame; which term arms it comes in step 3 (the count cores).
-Next: step 2 (the DMG set vs master's red rows from ws681-1), the count runs beside it; step 3 the timing on a quiet box.
+ws681-2 INTERIM (RUNNING): the frames after each impact (count_table.txt; container-only hooked copies of the cores, the ws681-1 scenarios and certificate;
+master's counts are ws681-1's, the same master core and scenarios). Share of the 60 s armed / the flat pass ran, branch (b301fad) - master and armOld:true
+are armed 100 %, the flat pass 0 %, in every impact case:
+              (a) yields, no break     (b) NASA 7/18                      (c) the breaking drop
+  C172R       armed 0 %, flat 100 %    armed 0 %, flat 100 %              armed 0 %, flat 100 %
+  Cub         armed 0 %, flat 100 %    armed 100 % (LOAD), flat 0 %       armed 1 % (scrape), flat 99 %
+  DC-3        armed 0 %, flat 100 %    armed 2 % (scrape), flat 98 %      armed 0 %, flat 100 %
+  postLive (branch): 100 % on C172R (b), (c) and Cub (b), (c) (nSup && breaks); 0 % elsewhere.
+  The end state after the 60 s (positions hash, damage list): branch = master = armOld:true, every case.
+  The Cub (b), ARMLOAD's red row: armed by the LOAD pass, every frame - member #137 wing WR-S1TR, whole (not yielded, not broken), held at 0.544 of its
+  compression cap (Fs -2750.7 N, FC 5059.2 N) on 3595 of 3600 frames: the wreck rests on that wing (cub_b_member.txt). The rule works as written; the
+  gate's "9 of 9" does not allow for a wreck that loads a whole member past ARM_FRAC.
+  (The ms in count_table.txt are from hooked cores beside gate jobs: not the timing - step 3.)
+Step 2 (the DMG set) is running.

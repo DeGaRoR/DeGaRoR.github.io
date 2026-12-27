@@ -1,0 +1,1 @@
+member #137 wing WR-S1TR: first over half its cap on 3595 of 3600 frames; at its first: Fs -2750.7 N, FY 10442.8, FC 5059.2 (ratio 0.544), broken false, yielded false, k 4.749e+6
