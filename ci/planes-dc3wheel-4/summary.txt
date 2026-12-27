@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:57Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:58Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
@@ -46,7 +46,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  7.06614        7.06614        7.06614        7.06614
    tail.vX                  6.01276        6.01276        6.01276        6.01276
    profile max yt           1.44471        1.44471        1.44471        1.44471
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 4.335->4.330 | min.V75 238.25->237.84 | min.Vmax 265.51->265.09 | min.LD 10.46->10.44 | min.TOgrass 95->97 | typ.V75 237.63->237.22 | typ.Vmax 265.09->264.67 | typ.LD 10.46->10.44 | typ.TOgrass 102->103 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 10.46->10.44 | mtow.TOgrass 10840->11038
 
 -- list:102 beaver_2026-12-04.json (builds/player/beaver_2026-12-04.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm, maxYt
    field              before (good)   before (bad)   clamped good    clamped bad
