@@ -1,1 +1,14 @@
-RUNNING deform-archab (WORKER-6) since 2026-12-27T19:12:40Z
+RUNNING deform-archab (WORKER-6): ARCHETYPES on 5297af921 (G1, G1b) and ea0b30ebe (G2, G2b)
+G1: HEAD 5297af921ae36db1845174202d53954f58ccf2ec; start 19:13:01
+run_gates exit 1; end 19:35:36
+  G1 build exit 0
+  [shard 0/4] GATE ARCHETYPES: PASS
+  [shard 1/4] GATE ARCHETYPES: PASS
+  [shard 2/4]   FAIL   Caravan-alike: the circuit completes — null
+  [shard 2/4]   FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+  [shard 2/4]   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  [shard 2/4] GATE ARCHETYPES: FAIL (3)
+  [shard 3/4] GATE ARCHETYPES: PASS
+G2: not run yet
+G1b: not run yet
+G2b: not run yet
