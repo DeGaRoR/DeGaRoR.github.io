@@ -2,3 +2,4 @@ water-shore-1 (A0 REDS), WORKER-10, its own container, no helper
 ref claude/water-shore-1 c50c9a51ce8abcddf134ad07639688d21e6db59d, HEAD c50c9a51ce8abcddf134ad07639688d21e6db59d
 start 2026-12-27T18:58:14Z; nproc 4; node v22.24.0
 command: node flyDiy/tools/run_gates.js --only=COMMITHYGIENE,WATER,DRYHULL,MIRROWN,HULLOVER,HULL --jobs=2 --verbose (it builds itself; --verbose added so every GATE line is in the log)
+end 2026-12-27T18:59:11Z

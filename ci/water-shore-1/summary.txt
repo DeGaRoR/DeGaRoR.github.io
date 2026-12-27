@@ -1,1 +1,15 @@
-RUNNING water-shore-1 (WORKER-10, 18:58:14Z): HEAD c50c9a51ce8abcddf134ad07639688d21e6db59d
+DONE water-shore-1 (WORKER-10, 18:59:11Z): claude/water-shore-1 c50c9a51ce8abcddf134ad07639688d21e6db59d (built here, never committed); run_gates exit 0
+
+WATER | GATE WATER: PASS
+HULL | GATE HULL: PASS
+HULLOVER | GATE HULLOVER: PASS
+DRYHULL | GATE DRYHULL: PASS
+MIRROWN | GATE MIRROWN: PASS
+COMMITHYGIENE | GATE COMMITHYGIENE: PASS
+
+BATTERY: PASS
+
+== WATER row hull-shore
+PASS hull-shore: no level under the centre or the eye - the hull asks it where its reflection lies (ring + eye line), kept under 2 m / 0.25 s; dry far from the water stays off; ?hullshore=0 = before
+
+== FAIL rows, word for word
