@@ -1,0 +1,29 @@
+$ (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=EDITFASTEQ   [HEAD 8fee50c6ff744ba8d9bc2615730e99efe924929a]
+=== EDITFASTEQ ===
+--- shard 0/4 (614.4 s) ---
+cub     sliders moved 40 of 40 (every 9th of 356, from 0) | rays checked 212696, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (614 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (1255.4 s) ---
+dc3     sliders moved 38 of 38 (every 10th of 375, from 0) | rays checked 836200, sections checked 6600 | differing 0  SAME  (1255 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (937.6 s) ---
+cessna  sliders moved 40 of 40 (every 11th of 440, from 0) | rays checked 179832, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (937 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (875.6 s) ---
+pc6     sliders moved 38 of 38 (every 10th of 374, from 0) | rays checked 353592, sections checked 0 | differing 0 (no fillet drawn on this aeroplane)  SAME  (875 s)
+GATE EDITFASTEQ: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+
+──────── summary ────────
+EDITFASTEQ PASS  1255.4 s  [4 shards]
+total           1255.4 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T19:10:02Z
