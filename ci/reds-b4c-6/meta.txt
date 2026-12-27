@@ -3,3 +3,6 @@ ref 856f1b81872336c6a593effb90cf6253c927c7d4 (856f1b818 (claude/ci-input-brutus4
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-27T09:06:33Z
 NOTE: List: b4c/reds-b4c-6.txt at claude/reds-full-jobs 7477f2b352: every non-# line one command, bash from flyDiy/, in order (fetch, checkout -f, HEAD = ref; BUILT,COMMITHYGIENE before the build); 56 gates + DERIVED planes list:12, 26, 56, 107, 129. Skipped: SPLAT (browser), PILOT (timing, test_pilot.js:697). An OOM / no-GATE-line gate gets one lone rerun with --jobs=1, both runs reported; a crash or timeout is a FAIL / NO VERDICT row, never omitted.
+S1-fetch: 2026-12-27T09:06:38Z -> 2026-12-27T09:06:51Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 856f1b81872336c6a593effb90cf6253c927c7d4 && (git worktree remove --force /workspace/wt-reds-b4c-6 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-b4c-6 856f1b81872336c6a593effb90cf6253c927c7d4)
+S2-head: 2026-12-27T09:06:51Z -> 2026-12-27T09:06:51Z exit 0: test "$(git rev-parse HEAD)" = "856f1b81872336c6a593effb90cf6253c927c7d4" && echo "HEAD 856f1b81872336c6a593effb90cf6253c927c7d4, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 856f1b81872336c6a593effb90cf6253c927c7d4, checked
