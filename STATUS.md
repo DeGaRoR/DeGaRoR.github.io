@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T21:56:00Z (UTC)
+- updated: 2026-12-27T22:25:11Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: t28-touched-C (part ws565, 27/33 gate jobs at 22:00Z). Queue: steer2-b (priority), then savecyc-1-3, savecyc-1-4. (The IDLE wait is not needed: the priority job came before t28 ended.)
+- state: ALIVE. BUSY: steer2-b (since 22:24Z). Queue: savecyc-1-3, savecyc-1-4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,11 +64,11 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- t28-touched-C (from * A0 REDS) list t28/touched-C.txt on c9566c6a22, run as written: (a) hideck 919a153bca, then (b) ws565 833e9d6242, each a fresh worktree, built; any FAIL re-run alone on master d33acdc92a -> claude/ci-results-t28-touched-C. SKIPPED-TIMING: CLIMATE (both parts; yes(R.ms < 6000)) and PILOT (ws565; check(... dtq < 40) on two Date.now() reads, test_pilot.js:697). PILOT needs a PC or box session. Part (a) hideck done: ATMO, FMIST, CLOUDGHOST, RAIN, PROGRAMS, SHADOWSKY, HANGARVIEW PASS; ASSETS FAIL ('src/viewer/clouds.js has 8 (allowed 7)'), and PASS alone on master d33acdc92a, so NEW on hideck. Part (b) ws565 running since 19:11:44Z.
+- steer2-b (from * A0 REDS, PRIORITY: Pilot's steering, read by 08:45 A0's time) tree A e794746bab vs tree B master d33acdc92a (L1-L4), tree A2 c70926e368 vs B (L5-L6) -> claude/ci-results-steer2-b. RUNNING since 22:24:48Z. SKIPPED-BROWSER: DMGDETERMINISM (L3), CARDS (L6). L6 cut at 06:45Z (A0's 07:45, UTC+1).
 ## Queue (in order)
-- steer2-b (from * A0 REDS, the PRIORITY job: Pilot's steering, read by 08:45 A0's time) tree A e794746bab, tree B master d33acdc92a, A2 c70926e368 for L5-L6 -> claude/ci-results-steer2-b (QUEUED pushed). SKIPPED-BROWSER: DMGDETERMINISM (L3), CARDS (L6). L6 cut at 06:45Z (A0's 07:45, UTC+1).
 - savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor page census, no browser) -> claude/ci-results-savecyc-1-3 and -4 (QUEUED pushed).
 ## Finished
+- t28-touched-C: DONE 22:24:48Z -> claude/ci-results-t28-touched-C (e0ecdd38c). PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED 3. (a) hideck 919a153bca: ASSETS FAIL ('src/viewer/clouds.js has 8 (allowed 7)'), PASS alone on master d33acdc92a = NEW; the other 7 PASS. (b) ws565 833e9d6242: FLIGHTQ FAIL (1) (the Birdman) and DESIGNCHECK FAIL (200 N at the post: 4.2 mm vs 1.8 mm), both the SAME alone on master; the other gates PASS (TAXICLEAR's GATE lines PASS with some 'FAIL 1' rows printed, kept word for word). SKIPPED-TIMING: CLIMATE (both parts), PILOT (ws565). Worktrees removed.
 - turnpads-2: DROPPED ~20:15Z, never started at W9 (A0 REDS: it runs on the PERF-LEAD WORKER). W9 pushed only a QUEUED line to its branch earlier and pushes nothing more there.
 - truex-rc-1: DONE 19:06:36Z on f10be565c0 -> claude/ci-results-truex-rc-1 (a5e521258). PLANELISTS, REALREFS, REALBAND (no --write), COMMITHYGIENE: all PASS; build exit 0. Worktree removed.
 - ktx2inert-1: DONE 18:23:41Z on 7dd17e9374 -> claude/ci-results-ktx2inert-1 (319a63432). COMMITHYGIENE PASS (before the build); build exit 0; GATE KTX2 --selftest: PASS (900.0 s), 11 breaks: 11 red, 0 MISSED, 0 INERT (list word for word in the summary); GATE KTX2: PASS. Worktree removed.
