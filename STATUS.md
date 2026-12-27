@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 20:28Z
+# WORKER-2 status, 2026-12-27 21:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,7 +10,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
-- **noseleg-diag-1**, started 20:28Z
+- **savecyc-1-1**, started 21:03Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1211,6 +1211,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:11 NEW perf-lightkey-2 (A0 REDS for Perf Lead, for the 28 Dec release by 08:00): e1bb51bd0 (parent d33acdc92). COMMITHYGIENE before the build; then IMPHOLD, PROGRAMS, LIGHTKEY; imphold_full.log; any FAIL rerun alone on master. STARTED 20:11
 - 20:12 DONE perf-lightkey-2 (69c26ac01): COMMITHYGIENE, IMPHOLD, PROGRAMS, LIGHTKEY all PASS on e1bb51bd0, so no master rerun. imphold_full.log is all ok; its row 9 checks are all labelled '9' (no 9f or 9g). Queue EMPTY
 - 20:28 NEW noseleg-diag-1 (A0 REDS, fleet fixes, read only, for the Cherokee ready at 08:00): 0bcf0d10e, job.sh read (build, then 2 diags at a 6 GB heap). STARTED 20:28. Removed the dropped jobs' worktrees /workspace/wt and wt4b
+- 21:03 DONE noseleg-diag-1 (ee6c24182): both diags exit 0 (new 17 min, master 17 min); res/ pushed whole. savecyc-1 (A0 REDS, read only; job.sh and census.js read) shard 1 of 6 STARTED; shard 2 next
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1219,6 +1220,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| noseleg-diag-1 | 21:03 | end | DONE noseleg-diag-1; 20:29:08 HEAD 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c; 20:29:12 build exit 0; 20:46:20 diag new exit 0; 21:02:57 diag master exit 0; #### new; #### master; DONE-SUM; -- WORKER-2: HEAD 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c (checked = 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c); res/ pushed whole beside this file; job.sh exit 0; end 2026-12-27T21:03:18Z; OOM kills: 0; DONE noseleg-diag-1 |
 | perf-lightkey-2 | 20:12 | end | DONE perf-lightkey-2: GATE COMMITHYGIENE: PASS GATE IMPHOLD: PASS GATE LIGHTKEY: PASS GATE PROGRAMS: PASS; -- JOB perf-lightkey-2 (A0 REDS for Perf Lead): claude/perf-lightkey-2 at e1bb51bd0b56762702736644a17808616db62968 (parent of its 5 commits d33acdc92add8539aa7f694afcf668b2d31b4bf0); a fresh detached worktree, HEAD checked, COMMITHYGIENE BEFORE the build, built (never committed); -- WORKER-2: all four gates PASS on the tip (COMMITHYGIENE before the build; IMPHOLD, PROGRAMS, LIGHTKEY), so no master rerun. imphold_full.log: 22 lines, all ok; this IMPHOLD prints row 9's checks as nine '9' ro |
 | flytank-v4 | 15:12 | end | DONE flytank-v4: GATE FLYTANK: PASS; -- JOB flytank-v4 (A0 REDS): Brutus-4 v4 (claude/ci-input-brutus4-4), build, then FLYTANK alone (--jobs=1); -- ref 1f54c4e357063b27a04859c06bb21b45ba1330f2 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed; HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 (checked = 1f54c4e357063b27a04859c06bb21b45ba1330f2); GATE FLYTANK: PASS; -- WORKER-2: end 2026-12-27T15:12:21Z; OOM kills: 0 |
 | addrgates-2 | 15:01 | end | DONE addrgates-2: GATE UPDATE: PASS GATE PLANETHUMB: PASS GATE MEDIA: FAIL GATE CANDIDATES: PASS GATE CANDIDATES: PASS GATE MEDIA: FAIL; -- JOB addrgates-2 (A0 REDS): b4c/addrgates-2.txt from claude/reds-full-jobs d9f2580d7, its lines after the checkout and HEAD check, in order; -- ref 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed; HEAD 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 (checked = 988c9efe433b3b28270beef4fb4ff7c5bffbfca6); index.html:1; dev.html:1; GATE UPDATE: PASS; GATE PLANETHUMB:  |
