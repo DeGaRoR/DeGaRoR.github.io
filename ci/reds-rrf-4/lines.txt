@@ -24,3 +24,5 @@ LINE 12/15 start 23:12:21: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 12 exit 0 | memory kills 0 | GATE lines: 2
 LINE 13/15 start 23:28:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 LINE 13 exit 0 | memory kills 0 | GATE lines: 6
+LINE 14/15 start 00:05:28: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
+LINE 14 exit 1 | memory kills 0 | GATE lines: 7
