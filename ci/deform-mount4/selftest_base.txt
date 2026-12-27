@@ -1,0 +1,6 @@
+  FAIL  the core as built: every bearer row green  <- 6 MOUNT-2 (A0 27 Dec): a FIXED layout's wing engine bearer is as strong as its engine is heavy
+  FAIL  break 1 (the 500 kg exemption put back (the fixed layouts on the tube)) no longer applies  <- "const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg |" found 0x
+  FAIL  break 2 (a bearer that does not grow with the engine) no longer applies  <- "const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg |" found 0x
+  FAIL  break 3 (a light engine below the class tube) no longer applies  <- "const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg |" found 0x
+
+GATE ENGUNITS-SELFTEST: FAIL (4)

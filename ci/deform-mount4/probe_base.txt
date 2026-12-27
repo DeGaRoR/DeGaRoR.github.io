@@ -1,0 +1,5 @@
+CARD be103.json | FLIGHT n 142 nb 674 m 1010.192 k 3.962669987e+9 L0 0.000000 | lumped 0
+  stamped A spawn  : past 1.0 8 | 2.87c CGE-S3BL fus/fitting lim 2213 ; 2.86c CGE-S3BR fus/fitting lim 2213 ; 1.99c CGE-S4BL fus/fitting lim 1704 ; 1.98c CGE-S4BR fus/fitting lim 1704
+  stamped B settled: past 1.0 4 | 1.51c CGE-S3BR fus/fitting lim 2213 ; 1.48c CGE-S3BL fus/fitting lim 2213 ; 1.29c CGE-S4BL fus/fitting lim 1704 ; 1.26c CGE-S4BR fus/fitting lim 1704
+  stamped C 1 m/s  : past 1.0 11 | 3.64c CGE-S3BL fus/fitting lim 2213 ; 3.63c CGE-S3BR fus/fitting lim 2213 ; 2.91c CGE-S4BR fus/fitting lim 1704 ; 2.79c ENGR-S3BR fus/fitting lim 2097
+  raw     B settled: past 1.0 4 | 1.51c CGE-S3BR fus/fitting lim 2213 ; 1.48c CGE-S3BL fus/fitting lim 2213 ; 1.29c CGE-S4BL fus/fitting lim 1704 ; 1.26c CGE-S4BR fus/fitting lim 1704

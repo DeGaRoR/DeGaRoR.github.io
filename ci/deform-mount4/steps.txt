@@ -4,3 +4,5 @@ build rc 0 17:20:56
   ENGUNITS --selftest-bearer rc 0 17:22:41
   gates rc 0 18:57:01
 base build rc 0 18:57:04
+  base probe rc 0 18:58:33
+  base ENGUNITS --selftest-bearer rc 1 (must be 1: the old rule turns the as-built row red) 18:58:34
