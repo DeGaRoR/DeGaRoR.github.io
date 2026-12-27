@@ -1,4 +1,4 @@
-RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T20:21Z
+RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T20:31Z
 Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js (never committed). Card: builds/player/pa28_cherokee_2026-12-04.json (list:109).
 
 == 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 30 of 32 read on both trees
@@ -26,7 +26,7 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    JOIN             PASS         PASS         
    CANDIDATES       FAIL         FAIL         red on BEFORE too: the same 1 FAIL rows on both (not the change). FAIL garage: the index is fetched from the repo folder
    COOL             PASS         PASS         
-   PARKED           PASS         NO VERDICT    [a process of this run was killed (exit null: the OOM killer, both lanes up) - a retry ALONE comes; read this verdict as provisional]
+   PARKED           PASS         PASS          [a process of this run was killed (exit null: the OOM killer, both lanes up) - a retry ALONE comes; read this verdict as provisional]
    MOUNTMATCH       PASS         PASS         
    COCKPITCTL       PASS         PASS         
    BRAKEDRAW        PASS         PASS         
@@ -36,7 +36,7 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    ENGUNITS         PASS         not run yet  
    NOSELEG          FAIL         not run yet  FAIL  KEPT  PA-28 Cherokee: opened again, the cowl's gear, to the bit (largest difference 2.22e-16 m; anchor 1) [a process of this run was killed (exit null: the OOM killer, both lanes up) - a retry ALONE comes; read this verdict as provisional]
    DERIVED          not run yet  not run yet   (the full gate, 18 shards, run_gates --jobs=2; red if any shard is red)
-   totals: after PASS 26 / FAIL 6 / not run yet 1 | before PASS 24 / FAIL 5 / NO VERDICT 1 / not run yet 3
+   totals: after PASS 26 / FAIL 6 / not run yet 1 | before PASS 25 / FAIL 5 / not run yet 3
    ORDER since 20:0xZ (Planes: the ready is cut by 07:00Z): AFTER NOSELEG to its end -> BEFORE PARKED alone -> AFTER DERIVED (--jobs=2) -> STANDYIELD / ROUNDTRIP lone retries (both trees) -> BEFORE NOSELEG, then BEFORE DERIVED, each only if it can end by 06:30Z (else "BEFORE skipped (time)": master's verdicts are known from the release battery) -> BEFORE ENGUNITS (not in the order) if time. W8's card-alone DERIVED list:109 read was dropped for time.
    DERIVED: the full gate runs, --jobs=2 (Planes' cap), one tree at a time, through tools/run_gates_long.js (a copy of run_gates.js with only its per-gate timeout raised to 3 h; no gate touched). Its shards' own GATE lines are read; the card-alone row comes first as an early read.
 
