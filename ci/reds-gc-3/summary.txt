@@ -1,0 +1,1 @@
+DROPPED reds-gc-3 (WORKER-8, 2026-12-27T07:22:33Z): * A0 REDS dropped it before it started (A0 cut GROUND-CEIL's count; it is covered by two other lists). Not run; no gate ran on d589807eeec4d6b45063b7bacefa792458a2518a.
