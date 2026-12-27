@@ -1,1 +1,27 @@
-QUEUED reds-b4c-8 (WORKER-8, from * A0 REDS, 2026-12-27T08:50:06Z): THE BRUTUS-4 MERGED COUNT on 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1), list b4c/reds-b4c-8.txt @ claude/reds-full-jobs 7477f2b352 (15 lines, 56 gates + 5 DERIVED); GARAGEBUGS will be SKIPPED-BROWSER (it boots tools/plane_shot.js, a Chrome page; node only here). Starts right after truexg-1 (its master side running, ~09:00Z).
+reds-b4c-8 (WORKER-8, from * A0 REDS: THE BRUTUS-4 MERGED COUNT): ref 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1; line 1 runs BUILT,COMMITHYGIENE on the tree as committed, line 2 builds, never committed; HEAD in meta.txt), list b4c/reds-b4c-8.txt @ claude/reds-full-jobs 7477f2b352. One lane, own container, no helper; lines after the list's own (marked # W8 retry) are one retry alone with --jobs=1 of a gate with no GATE line (a crash, kill or timeout).
+STATUS: RUNNING (lines done: 3 of 15; updated 2026-12-27T09:06Z)
+SKIPPED-BROWSER: GARAGEBUGS - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
+
+line 1: exit 1 | node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
+line 2: exit 0 | node tools/build.js   # testing only, NEVER commit
+line 3: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
+line 4: RUNNING | for n in 11 7 27 106 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
+line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-PAGE,COVERBLOCKS,ULTRALIGHT,FLIGHTSCRIPT,PROFILE,MISSIONFEAS
+line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WETFX-PAGE,PREMRASTER,AFB0220,GLIDE,GE,FLOATSCLASSIC-WATER
+line 9: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILSKIN,DMGPLOUGH,WATERDAMP,HULLWARM,CERTPACE,SNAPSAME
+line 10: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CABINLAMP,NACELLE,DMGFABRIC,COVER,DMGMEMBERS   # W8: GARAGEBUGS SKIPPED-BROWSER (it boots tool
+line 11: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROLLANIM,CTXRESTORE,HOUSE,MIXLEAD,FLOATS,CERTGATES
+line 12: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FIN,SIMWORKER-START,WORLDRENDER,WEATHER,PLANELISTS,BLDLIGHT
+line 13: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROGRAMS,AERO,ANIMALS,SINKVIS,BUILD,WINGSPLIT
+line 14: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROPFIT,REF,STOREDRAW,SCENEDETAIL,PWA,LIVERYTEXT
+line 15: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTEXPOSURE,NAV,STAND,BLUEPRINT
+
+Per gate (its own GATE line; FAIL rows word for word under it):
+  GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
+  GATE COMMITHYGIENE: PASS
+  DERIVED list:11: (running)
+  GARAGEBUGS: SKIPPED-BROWSER
+
+counts so far: PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 1  (DERIVED counts one per aeroplane)
