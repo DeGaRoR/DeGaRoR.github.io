@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T18:58:09Z (UTC)
+- updated: 2026-12-27T19:10:28Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: t28-touched-B (alone)
-- last progress: 2026-12-27T18:58:09Z t28-touched-B starts
+- last progress: 2026-12-27T19:10:28Z deform-archab queued after t28-touched-B
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 18:49Z 27 Dec).
+RUNNING: t28-touched-B (* A0 REDS: (a) garage-ws638-1 9bf03c7f3, 26 gates; (b) skinflip-1 03fac47ce, 31 gates; any FAIL rerun alone on master d33acdc92a; node only) -> deform-archab (* A0 REDS for Deform: ARCHETYPES twice on 5297af921 and on ea0b30ebe; ~1 h) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
