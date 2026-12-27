@@ -2,3 +2,6 @@ A 0067729ec0c8d4a8a326b08e13634ace7d260e31
 B d33acdc92add8539aa7f694afcf668b2d31b4bf0
 build A exit 0
 build B exit 0
+surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME wall 38.137 s
+surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME wall 62.152 s
+IDENTITY REAL: IDENTICAL (exit 0) - REAL SUMMARY IDENTICAL 163 probes, 2158245 answers | answers on a premises surface 349912, on a shoulder 0 | info A {"aerodromes":[["w2","strip",5,1757.8,15],["xw_rough","strip",6,1000,18],["HOME","strip",5,2325,45],["w3","strip",6,542.9,18],["SEA","water",4,1500,200],["mk_sea","water",4,1500,200],["mn_strip","strip",6,250,18],["nv_strip","strip",21,150,6],["tw_ski","strip",0,333.7,6],["w5","strip
