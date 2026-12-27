@@ -1,0 +1,39 @@
+card side: /tmp/truexg2a/gates_card.txt
+
+--- TAXICLEAR shard 0/4: GATE TAXICLEAR: FAIL (13)
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+  FAIL 11a w11 end1 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.25 m (item s82/i1))
+  FAIL 11a w11 end0 -15 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -25 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -33 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -45 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -60 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -90 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+  FAIL 11a w11 end0 -150 m the Cessna 172 (F-HCSN) the turn-around: drawn and turned 3 m off, driven off every footprint  (TAXI @>@ua>@ub>@uc>l1a>l1b>l1c>d1>hold1 | drawn 3.09 m (item s82/i1), driven -1.24 m (item s82/i1))
+
+--- TAXICLEAR shard 1/4: GATE TAXICLEAR: PASS
+
+--- TAXICLEAR shard 2/4: GATE TAXICLEAR: PASS
+
+--- TAXICLEAR shard 3/4: GATE TAXICLEAR: PASS
+
+--- PARKED: NO VERDICT (no GATE line)
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (351ffc7e4de0): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (41 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry a2b0f9878784200f / a2b0f9878784200f, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (33 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20936 / 20936; doctored 6666
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+(exit code null)
+
+(WORKER-3: PARKED's '(exit code null)' is the cgroup OOM kill seen in dmesg at that time: '[55123.745503] Memory cgroup out of memory: Killed process 8967 (node) total-vm:61302792kB, anon-rss:8017160kB, file-rss:34428kB, shmem-rss:0kB, UID:0 pgtables:'; it ran beside a DERIVED shard.)
