@@ -1,0 +1,1 @@
+STOPPED after line 20 of 28 (07:28:24) on A0 REDS' word (A0's order): gc-1 dropped, its remaining gates covered elsewhere; lines 21-28 not run; run_gates_long.js deleted (never committed)

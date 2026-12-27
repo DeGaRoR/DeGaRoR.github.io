@@ -38,3 +38,5 @@ LINE 19/28 start 06:06:44: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 19 exit 0 | memory kills 0 | GATE lines: 1
 LINE 20/28 start 06:13:20: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
 LINE 20 exit 1 | memory kills 0 | GATE lines: 7
+LINE 21/28 start 07:28:21: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPAWNSEAT,HONEST,SCENEDETAIL,FOG,BACKGUARD,SHOULDER,BC7,ECON,SIMWORKER-START,STRIPSURF,DESIGN,PODEDITOR,HEADING
+STOPPED after line 20 of 28 (07:28:24) on A0 REDS' word (A0's order): gc-1 dropped, its remaining gates covered elsewhere; lines 21-28 not run; run_gates_long.js deleted (never committed)
