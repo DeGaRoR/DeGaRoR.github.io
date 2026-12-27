@@ -1,0 +1,8 @@
+14:04:57 old: worktree /workspace/dcw_old HEAD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (checked)
+14:05:01 old: build rc 0
+14:05:14 new: worktree /workspace/dcw_new HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 (checked)
+14:05:18 new: build rc 0
+14:05:53 old: step 1 real_check dc3r --quick rc 0
+14:13:29 old: step 4 twR list rc 0 (55 planes)
+14:14:05 new: step 1 real_check dc3r --quick rc 0
+14:21:37 new: step 4 twR list rc 0 (55 planes)
