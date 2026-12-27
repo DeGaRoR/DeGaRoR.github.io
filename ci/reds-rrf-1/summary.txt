@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 14 of 15 done; so far PASS 40 / FAIL 9 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 15 of 15 done; so far PASS 52 / FAIL 9 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -51,18 +51,18 @@ TOUR                     GATE TOUR: PASS  (4 shards: GATE TOUR: PASS, GATE TOUR:
 CARDNAME                 GATE CARDNAME: PASS   [line14.log]
 FLYPOSE                  GATE FLYPOSE: PASS   [line14.log]
 WXMENU                   GATE WXMENU: PASS   [line14.log]
-QUADWIN                  (not run yet)
-PARKING                  (not run yet)
-PROJECTS                 (not run yet)
-LAWN                     (not run yet)
-FIN                      (not run yet)
-FLOATKIT                 (not run yet)
-HUB                      (not run yet)
-HULLOVER                 (not run yet)
-CITYHOST                 (not run yet)
-DMGLOOK                  (not run yet)
-GEOPARITY                (not run yet)
-LIVERY10                 (not run yet)
+QUADWIN                  GATE QUADWIN: PASS   [line15.log]
+PARKING                  GATE PARKING: PASS   [line15.log]
+PROJECTS                 GATE PROJECTS: PASS   [line15.log]
+LAWN                     GATE LAWN: PASS   [line15.log]
+FIN                      GATE FIN: PASS   [line15.log]
+FLOATKIT                 GATE FLOATKIT: PASS   [line15.log]
+HUB                      GATE HUB: PASS   [line15.log]
+HULLOVER                 GATE HULLOVER: PASS   [line15.log]
+CITYHOST                 GATE CITYHOST: PASS   [line15.log]
+DMGLOOK                  GATE DMGLOOK: PASS   [line15.log]
+GEOPARITY                GATE GEOPARITY: PASS   [line15.log]
+LIVERY10                 GATE LIVERY10: PASS   [line15.log]
 
 DERIVED, 5 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
    ## DERIVED list:1
