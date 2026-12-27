@@ -12,7 +12,8 @@
 // world (3, the water and the meadows aside).
 // WHAT IT ASSERTS, per case:
 //   a  OFF CLEANLY: airborne, and once off the wheels for 1 s never back on them before 15 m up (no bounce, no hop) -
-//      or the take-off rejected ON THE GROUND and stopped (a pilot's choice; DARE: no decline is asked of it)
+//      or the take-off rejected ON THE GROUND and stopped ONLY where no end fits by the pilot's own sheet (the end it chose
+//      carries the 'take-off needs' charge), said on its own line. The player's T-RUEX at w15 must take off and climb to 15 m (a2)
 //   b  CLEAR OF THE END: at the strip's far end (the way it rolled) at least 2.5 m over the ground, or stopped short of it
 //   c  WHOLE: no structural failure, no propeller strike
 // Plus, w15 only: d  THE END IT CHOSE is one whose take-off fits (the why it said carries no 'take-off needs')
@@ -106,11 +107,16 @@ function fly(def, a) {
   return R;
 }
 
-function judge(tag, R, w15) {
+function judge(tag, R, w15, mustGo) {
   const off = !!R.lift && !R.back;
-  const rejected = !R.lift && R.stopped;
-  check(off || rejected, tag + ' a: off cleanly (no bounce before 15 m) or rejected on the ground',
+  // (A0 27 Dec: "rejected" may hide a plane that never leaves - it counts only where no end fits by the pilot's own sheet: the end it
+  //  chose, the best it scored, carries the 'take-off needs' charge - and the row says so. The player's T-RUEX at w15 must GO: mustGo)
+  const noneFits = !!(R.why && /take-off needs/.test(R.why));
+  const rejected = !R.lift && R.stopped && noneFits && !mustGo;
+  if (!R.lift && R.stopped) console.log('  ' + tag + ': rejected on the ground - ' + (noneFits ? 'no end fits by the sheet: ' + R.why : 'though the end it chose fits (' + JSON.stringify(R.why) + ')'));
+  check(off || rejected, tag + ' a: ' + (mustGo ? 'took off and climbed out cleanly (no bounce before 15 m)' : 'off cleanly (no bounce before 15 m), or rejected on the ground where no end fits'),
     'lift-off ' + JSON.stringify(R.lift) + ', back on the wheels ' + R.back + ', top ' + r1(R.top) + ' m, last phase ' + R.phase);
+  if (mustGo) check(R.top >= 15, tag + ' a2: climbed to 15 m from the end it chose', 'top ' + r1(R.top) + ' m');
   check(rejected || (R.endAgl != null && R.endAgl >= 2.5), tag + ' b: at least 2.5 m over the ground at the far end',
     'over the end ' + R.endAgl + ' m (' + R.dir + ', the roll from ' + JSON.stringify(R.roll) + ')');
   check(!R.broke && !R.prop, tag + ' c: whole (no structural failure, no propeller strike)', 'broke ' + R.broke + ', prop ' + R.prop);
@@ -137,7 +143,7 @@ for (const a of fields) for (const [k] of planes) {
   if (SELF && !(a.id === 'w15' && k === 'T-RUEX')) continue;
   const R = fly(defs[k], a);
   if (SHOW || SELF) console.log('  ' + k + ' @ ' + a.id + ': ' + JSON.stringify(R));
-  judge(k + ' @ ' + a.id + ' (' + Math.round(a.len) + ' m)', R, a.id === 'w15');
+  judge(k + ' @ ' + a.id + ' (' + Math.round(a.len) + ' m)', R, a.id === 'w15', a.id === 'w15' && k === 'T-RUEX');
 }
 
 if (SELF) {
