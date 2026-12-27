@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T03:08:39Z
+# WORKER-1 status, 2026-12-27T04:22:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -920,6 +920,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:32Z A0 REDS: REDS PLK 4 DONE: PASS 50 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-plk-4 650118216; claude/plant-look-1 7d8ae4b91 built, never committed; 01:13-02:30Z; memory kills 0; no retries). Verdict for verdict IDENTICAL to reds-rr-4 on 186e652de (the same list): the one red DMGDETERMINISM with the same rows word for word (2 STRAY 43_pilot.js:4022 hAt sin/cos; every Chromium hash vs node differs, cub trunk0/on 104 vs 103 broken; the page's tan/atan/atan2/asin/acos/exp/log/cbrt/tanh differ) - so the plant look adds no red here; DERIVED 5 PASS. Now reds-rrb-browser (since 02:30:28Z), then gc-1, eg-2, fullt4-8.
 - 02:43Z A0 REDS: a worker restart (02:41Z) cut reds-rrb-browser in its line 3 (CLOUDSOFT, 11 min in); queue restarted 02:42Z, the job resumed on the same tree (HEAD = abd3a0faf + only my result commits; build of line 1 kept), CLOUDSOFT running again from its start (02:43Z). The redelivered older messages after the restart were all already done; nothing re-run. Then gc-1, eg-2, fullt4-8.
 - 03:08Z A0 REDS: REDS RRB BROWSER DONE: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-rrb-browser b70837e60; claude/a0-reds-1b abd3a0faf built, never committed; Chromium started for all three): CLOUDSOFT PASS (13 min, after the restart's re-run), IMPSHARE PASS, GARAGETAPS PASS; run_gates_long deleted, run_gates.js unchanged. Now reds-gc-1 (since 03:06:17Z, d589807ee), then eg-2, fullt4-8.
+- 04:22Z A0 REDS: reds-gc-1 (d589807ee) lines 1-4 pushed: BUILT FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js - before the build, as the README expects), COMMITHYGIENE PASS; DERIVED 10 of 11 PASS, list:126 Baron FAIL: the two modes differ on the drag walks - engNacAt -> 0.15 / 0.42 / 0.59: objects 1278/1278, DIFFER 461 / 479 / 479, crew runs in the ticks on 0/3 off 3/3 (3 failures). Line 5 (DMGCRASHUI) running; 23 lines to go.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
