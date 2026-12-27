@@ -1,1 +1,4 @@
-11:46Z start was cut at ~11:50Z and restarted: the disk filled (a worktree checkout) during its gate run, so it ran again on a clean disk. Cut logs kept (not on the branch: no verdict).
+11:46Z start was cut at 11:47:58Z and restarted: the disk filled (a worktree checkout) during its gate run, so it ran again on a clean disk. Cut logs kept (not on the branch: no verdict).
+master HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 11:48:04Z
+master build rc 0 11:48:08Z
+master gates rc 1 12:15:59Z

@@ -1,0 +1,166 @@
+[run_gates] 0/4 jobs done · running PILOTMATRIX 30 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 60 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 90 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 120 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 150 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 180 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 210 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 240 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 270 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 300 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 330 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 360 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 390 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 420 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 450 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 480 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 510 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 541 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 571 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 601 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 631 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 661 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 691 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 721 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 751 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 781 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 811 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 841 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 871 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 901 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 931 s
+[run_gates] 0/4 jobs done · running PILOTMATRIX 961 s
+[run_gates] 1/4 jobs done · running FLIGHTQ 15 s, TAKEOFF 15 s
+[run_gates] 1/4 jobs done · running FLIGHTQ 45 s, TAKEOFF 45 s
+[run_gates] 1/4 jobs done · running FLIGHTQ 75 s, TAKEOFF 75 s
+[run_gates] 2/4 jobs done · running TAKEOFF 105 s, LINEUP 7 s
+[run_gates] 2/4 jobs done · running TAKEOFF 135 s, LINEUP 37 s
+[run_gates] 2/4 jobs done · running TAKEOFF 165 s, LINEUP 67 s
+[run_gates] 2/4 jobs done · running TAKEOFF 195 s, LINEUP 97 s
+[run_gates] 2/4 jobs done · running TAKEOFF 225 s, LINEUP 127 s
+[run_gates] 2/4 jobs done · running TAKEOFF 255 s, LINEUP 157 s
+[run_gates] 2/4 jobs done · running TAKEOFF 285 s, LINEUP 187 s
+[run_gates] 2/4 jobs done · running TAKEOFF 315 s, LINEUP 217 s
+[run_gates] 2/4 jobs done · running TAKEOFF 345 s, LINEUP 247 s
+[run_gates] 2/4 jobs done · running TAKEOFF 375 s, LINEUP 277 s
+[run_gates] 2/4 jobs done · running TAKEOFF 405 s, LINEUP 307 s
+[run_gates] 2/4 jobs done · running TAKEOFF 435 s, LINEUP 337 s
+[run_gates] 2/4 jobs done · running TAKEOFF 465 s, LINEUP 367 s
+[run_gates] 2/4 jobs done · running TAKEOFF 495 s, LINEUP 397 s
+[run_gates] 2/4 jobs done · running TAKEOFF 525 s, LINEUP 427 s
+[run_gates] 2/4 jobs done · running TAKEOFF 555 s, LINEUP 457 s
+[run_gates] 2/4 jobs done · running TAKEOFF 586 s, LINEUP 487 s
+[run_gates] 2/4 jobs done · running TAKEOFF 616 s, LINEUP 517 s
+[run_gates] 2/4 jobs done · running TAKEOFF 646 s, LINEUP 547 s
+=== TAKEOFF ===
+crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in 31.1 s CPU, 30.4 s wall
+THE TECHNIQUE (pilot_one_trace: Vr, Vlof, the lift-offs, the pitch rate, the run)
+  cub    wheels Vs 16.0 Vr 16.2 Vlof 17.4 (1.09 Vs)  lifts 1 (first at 17.4)  touch-after 0  qMax -2.5 deg/s  run 106 m  to 15 m 306 m
+  jodel  wheels Vs 19.0 Vr 18.8 Vlof 20.7 (1.09 Vs)  lifts 1 (first at 20.7)  touch-after 0  qMax -2.7 deg/s  run 178 m  to 15 m 504 m
+  c172   wheels Vs 25.8 Vr 26.1 Vlof 28.3 (1.10 Vs)  lifts 1 (first at 28.3)  touch-after 0  qMax -4.7 deg/s  run 296 m  to 15 m 704 m
+  wip    water  Vs 24.2 Vr 24.6 Vlof 28.2 (1.16 Vs)  lifts 1 (first at 28.2)  touch-after 0  qMax 9.2 deg/s  run 341 m  to 15 m 508 m
+  ultraf water  Vs 16.1 Vr 16.3 Vlof 20.3 (1.26 Vs)  lifts 1 (first at 20.3)  touch-after 0  qMax 10.2 deg/s  run 76 m  to 15 m 173 m
+  twinf  water  Vs 18.4 Vr 18.9 Vlof 30.5 (1.66 Vs)  lifts 1 (first at 30.5)  touch-after 0  qMax 7.3 deg/s  run 238 m  to 15 m 365 m
+  c172f  water  Vs 27.4 Vr - Vlof - (0.00 Vs)  lifts 0 (first at -)  touch-after 0  qMax 1.3 deg/s  run - m  to 15 m - m  ABORT rejected-takeoff
+THE TURN-AROUND (pilot_one_turnaround: the Cub at East Point, 150 x 12 m, stopped 20 m from the closed end)
+  roll at 21.9 s; max |cross| 1.9 m, past an end -5.7 m, off the surface 7.5 s; LIFTOFF (airborne); backtrack,pivot,committed-takeoff
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+(exit code 1)
+[run_gates] 3/4 jobs done · running LINEUP 577 s
+=== LINEUP ===
+FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+  FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+  FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+GATE LINEUP: FAIL (3)
+(exit code 1)
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.8, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798372088743.js
+  ok cub:HOME:calm               completed 349.2 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+  ok c172:HOME:calm              completed 361.4 s · sink 1.16 · 1.09 Vs · aim 35 · swing 2.1
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ~  cub:HOME:x2                 completed 341.4 s · sink 0.89 · 1.15 Vs · aim 29 · swing 6.2
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.91 · 1.15 Vs · aim 23 · swing 2.1
+  ok c172:HOME:x2                completed 359.6 s · sink 1.19 · 1.08 Vs · aim 26 · swing 2.5
+  ~  cub:HOME:calm:up4           completed 293.2 s · sink 1.51 · 1.14 Vs · aim 8 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.8 s · sink 0.83 · 1.1 Vs · aim 27 · swing 3.7
+  ~  cub:HOME:calm:dn4           completed 295.6 s · sink 1.04 · 1.14 Vs · aim 7 · swing 3.2
+  ~  cub:HOME:x4                 completed 354.6 s · sink 0.95 · 1.15 Vs · aim 36 · swing 12.4
+  ok cub:HOME-A5:calm            completed 623.8 s · sink 0.87 · 1.05 Vs · aim 23 · swing 3.3
+  X  stearman:HOME:x4            completed 328.2 s · sink 1.37 · 1.14 Vs · aim 25 · swing 4.1
+  ok cub:HOME:calm:sand          completed 351.3 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+  ok cub:HOME:calm:club          completed 351.2 s · sink 0.86 · 1.11 Vs · aim 23 · swing 2.8
+  ok c172:HOME:calm:rh           completed 361.8 s · sink 1.15 · 1.09 Vs · aim 35 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.1 s · sink 0.91 · 1.14 Vs · aim 9 · swing 1
+  ok cub:HOME:calm:bush          completed 380.1 s · sink 1.09 · 1.08 Vs · aim 3 · swing 1.3
+  ~  cub:HOME:calm:hamfist       completed 351 s · sink 0.32 · 1.14 Vs · aim 1 · swing 7.3
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 349.2
+  c172:HOME:calm                completed          0       16 m    0.8/min   legs 6.9      2.1 m   0.66 m/s   1.16 m/s       1.09       35 m      0.7 m    2.1 deg          0 361.4
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+ ~cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.89 m/s       1.15       29 m      0.2 m   ~6.2 deg          0 341.4
+ Xstearman:HOME:x2              completed          0        4 m    1.1/min*takeoff 114      0.7 m   0.21 m/s   0.91 m/s       1.15       23 m      0.5 m    2.1 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.19 m/s       1.08       26 m      0.5 m    2.5 deg          1 359.6
+  cub:HOME-A3:calm              completed          0        3 m      0/min takeoff 14      0.9 m   0.32 m/s   0.83 m/s        1.1       27 m        0 m    3.7 deg          0 493.8
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min   ~legs 14      0.7 m   0.31 m/s  ~1.51 m/s       1.14        8 m        0 m    3.1 deg          0 293.2
+ ~cub:HOME:calm:dn4             completed          0       13 m    0.9/min~final 12.8      0.6 m   0.31 m/s   1.04 m/s       1.14        7 m        0 m    3.2 deg          0 295.6
+ ~cub:HOME:x4                   completed          0        3 m    0.9/min  ~final 22      1.2 m   0.46 m/s   0.95 m/s       1.15       36 m      0.2 m  ~12.4 deg          0 354.6   Δ sink 0.64->0.95
+ Xstearman:HOME:x4              completed          0        3 m    0.6/min*takeoff 116      0.8 m   0.29 m/s   1.37 m/s       1.14       25 m      0.3 m    4.1 deg          0 328.2   Δ sink 1.03->1.37
+  cub:HOME-A5:calm              completed          0        2 m    0.8/min takeoff 14      0.6 m   0.61 m/s   0.87 m/s       1.05       23 m        0 m    3.3 deg          0 623.8
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min final 10.1      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 351.3
+  c172:HOME:calm:rh             completed          0       30 m    0.9/min   legs 6.8      2.1 m   0.68 m/s   1.15 m/s       1.09       35 m      0.1 m    2.3 deg          0 361.8
+  cub:HOME:calm:club            completed          0        5 m    2.4/min          —      0.7 m   0.36 m/s   0.86 m/s       1.11       23 m      0.3 m    2.8 deg          0 351.2
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.91 m/s       1.14        9 m      0.3 m      1 deg          0 361.1
+  cub:HOME:calm:bush            completed          0        4 m    2.1/min          —      0.4 m   0.11 m/s   1.09 m/s       1.08        3 m        0 m    1.3 deg          0 380.1
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s   0.32 m/s       1.14        1 m      2.3 m   ~7.3 deg          0   351
+
+18 cells: 10 good, 5 warn, 3 bad
+wall 976 s
+  ratchet: no cell worse than pilot_baseline.json; 3 known bad, 5 warn
+GATE PILOTMATRIX: PASS
+
+──────── summary ────────
+TAKEOFF   FAIL   661.5 s
+LINEUP    FAIL   596.8 s
+FLIGHTQ   FAIL    98.5 s
+PILOTMATRIX PASS   975.9 s
+total           2332.7 s
+wall            1671.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
