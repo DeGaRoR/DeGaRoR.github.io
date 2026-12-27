@@ -1,0 +1,5 @@
+turnpads-5a (A0 REDS, airfields), WORKER-10, its own container, no helper
+ref claude/turnpads-test-5 c88c5399aa9398fb9c7d2a0329e75d300c3cb861, HEAD c88c5399aa9398fb9c7d2a0329e75d300c3cb861
+start 2026-12-27T23:18:50Z; nproc 4; node v22.24.0
+1 (repo root, before the build) node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE; 2 cd flyDiy && node tools/build.js; 3 node tools/run_gates.js --no-build --jobs=1 --verbose --only=TAXICLEAR; 4 node tools/run_gates.js --no-build --jobs=2 --verbose --only=TURNPAD,TERRAINMATCH,CITYCOOK,GARAGEVIEW; 5 node tools/_premcook_check.js > premcook.log 2>&1 (alone, no timeout)
+all 7 gates are node-only by this worker's classifier
