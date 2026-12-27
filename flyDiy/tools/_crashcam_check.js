@@ -166,7 +166,7 @@ function check(app, say) {
   // 6. the wiring
   const cf = bodyAt(app, 'function crashCamFrame(yU, D)'), fc = bodyAt(app, 'function flCamera()');
   ok(!!fc && fc.indexOf('crashCamFrame(yU, D)') > 0 && fc.indexOf('crashCamFrame(yU, D)') < fc.indexOf("if (cam.mode === 'chase') {"), '6 the crash camera runs before the chase writes its heading');
-  ok(!!cf && /flDmg && flDmg\.crashed/.test(cf) && /agl < 6 && yU\[1\] < 0\.2/.test(cf), '6 the trigger: the solver\'s crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground');
+  ok(!!cf && /flDmg && flDmg\.crashed/.test(cf) && /yU\[1\] < 0\.2 && hudAgl\(\) < 6/.test(cf), '6 the trigger: the solver\'s crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground');
   ok(!!cf && /crashPiece\(D\)/.test(cf) && /WK\.dm = D;/.test(app) && /Dm\.pc\[i\] === best/.test(app), '6 it looks at the largest piece still in one (the wreck\'s piece record)');
   ok(!!cf && /camera\.up\.set\(0, 1, 0\)/.test(cf) && /C\.travel = Math\.atan2\(-v\[2\], -v\[0\]\)/.test(cf), '6 a level horizon; the direction from the travel BEFORE the hit');
   ok(/crashcam=0/.test(app) && /if \(!C\.on \|\|/.test(cf || ''), '6 ?crashcam=0: the camera as before');
