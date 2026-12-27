@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-1: step 3 old done 14:35:43
+PARTIAL planes-dc3wheel-1: step 3 new done 14:47:57
 -- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
 -- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
 
@@ -16,6 +16,7 @@ PARTIAL planes-dc3wheel-1: step 3 old done 14:35:43
 14:23:31 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
 14:23:54 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
 14:35:43 old: step 3 real_check dc3r (full) rc 0 (840 s)
+14:47:57 new: step 3 real_check dc3r (full) rc 0 (731 s)
 
 == step 4: spec.gear.twR per plane (list != legacy, with a .json file): OLD -> NEW, flagged where they differ
      1 Piper Cub                          0.08       -> 0.08      
@@ -708,7 +709,627 @@ PARTIAL planes-dc3wheel-1: step 3 old done 14:35:43
   (205 fields, 102 moved)
 
 == step 3: dc3r FULL (flights), every figure (OLD = full_old.json, NEW = full_new.json)
-  (missing: OLD ok, NEW none)
+  key                                                                    dc3r -> dc3r          
+  stamp.build.file                                             builds/candidates/dc3_2026-10.json -> builds/candidates/dc3_2026-10.json
+  stamp.core                                                   060f3c68a6a008e5 -> 7d3e4d33f5ac8ec5   MOVED
+  stamp.ref.key                                                           dc3 -> dc3           
+  stamp.ref.hash                                               b4e481b8af4c09be -> b4e481b8af4c09be
+  stamp.plane.key                                                        dc3r -> dc3r          
+  stamp.plane.hash                                             e476d35e5cc61731 -> e476d35e5cc61731
+  stamp.at                                                     2026-12-27T14:21:44.308Z -> 2026-12-27T14:35:47.345Z   MOVED
+  file                                                         builds/candidates/dc3_2026-10.json -> builds/candidates/dc3_2026-10.json
+  ref                                                                     dc3 -> dc3           
+  group                                                            historical -> historical    
+  shape.drawn.span                                                         29 -> 29            
+  shape.drawn.length                                                     19.5 -> 19.5          
+  shape.drawn.height                                                  5.48283 -> 5.40006          MOVED
+  shape.drawn.heightLevel                                                7.06 -> 7.06          
+  shape.drawn.deckDeg                                                 9.06821 -> 8.6992           MOVED
+  shape.drawn.points                                                   132456 -> 132455           MOVED
+  shape.dims.span                                                          29 -> 29            
+  shape.dims.length                                                      19.5 -> 19.5          
+  shape.dims.height                                                   5.48283 -> 5.40006          MOVED
+  shape.dims.S                                                        97.1352 -> 97.1352       
+  shape.dims.cRoot                                                       4.63 -> 4.63          
+  shape.dims.cTip                                                         1.4 -> 1.4           
+  shape.dims.hSpan                                                    8.01753 -> 8.01753       
+  shape.dims.Sh                                                        18.662 -> 18.662        
+  shape.dims.Sv                                                       8.99984 -> 8.99984       
+  shape.dims.track                                                       5.64 -> 5.64          
+  shape.nodes.span                                                         29 -> 29            
+  shape.nodes.length                                                   17.069 -> 17.0617          MOVED
+  shape.nodes.height                                                  5.22134 -> 5.20703          MOVED
+  shape.specs.engine                                           P&W R-1830 Twin Wasp -> P&W R-1830 Twin Wasp
+  shape.specs.hp                                                      1200.21 -> 1200.21       
+  shape.specs.nE                                                            2 -> 2             
+  shape.specs.propD                                                         3 -> 3             
+  shape.specs.blades                                                        3 -> 3             
+  shape.specs.empty                                                   7889.45 -> 7897.94          MOVED
+  shape.specs.mtow                                                    12309.6 -> 12317.8          MOVED
+  shape.specs.fuelL                                                      4028 -> 4028          
+  shape.specs.seats                                                        23 -> 23            
+  facts.empty                                                         7889.45 -> 7897.94          MOVED
+  facts.baked                                                         10989.6 -> 10998.1          MOVED
+  facts.fuelKg                                                        2900.16 -> 2900.16       
+  facts.seats                                                              23 -> 23            
+  facts.baggage                                                            40 -> 40            
+  facts.engine                                                 P&W R-1830 Twin Wasp -> P&W R-1830 Twin Wasp
+  facts.hp                                                            1200.21 -> 1200.21       
+  facts.S                                                             97.1352 -> 97.1352       
+  facts.flapsGame.to                                                     0.25 -> 0.25          
+  facts.flapsGame.ldg                                                       1 -> 1             
+  facts.tail.Sh                                                        18.662 -> 18.662        
+  facts.tail.hSpan                                                    8.01753 -> 8.01753       
+  facts.tail.Sv                                                       8.99984 -> 8.99984       
+  cases[0].id                                                             min -> min           
+  cases[0].label                                               MIN: 70 kg pilot, 1/4 fuel -> MIN: 70 kg pilot, 1/4 fuel
+  cases[0].fuel                                                          0.25 -> 0.25          
+  cases[0].mass                                                       8684.49 -> 8692.98          MOVED
+  cases[0].W                                                          85194.9 -> 85278.2          MOVED
+  cases[0].Vs                                                         108.863 -> 108.914          MOVED
+  cases[0].VsTO                                                       108.863 -> 108.914          MOVED
+  cases[0].Vs0                                                        100.964 -> 101.012          MOVED
+  cases[0].V75                                                        316.163 -> 312.881          MOVED
+  cases[0].Vmax                                                       351.635 -> 348.088          MOVED
+  cases[0].roc                                                        10.8678 -> 10.7847          MOVED
+  cases[0].Vy                                                         185.067 -> 185.154          MOVED
+  cases[0].LD                                                         14.5498 -> 14.3297          MOVED
+  cases[0].Vbg                                                        163.294 -> 163.371          MOVED
+  cases[0].CdS                                                        2.40945 -> 2.47759          MOVED
+  cases[0].TOgrass                                                        214 -> 214           
+  cases[0].T0                                                         32954.2 -> 32954.2       
+  cases[0].cgMAC                                                       57.223 -> 57.4504          MOVED
+  cases[0].sm                                                         11.0479 -> 10.8353          MOVED
+  cases[0].stabTrim                                                  0.810154 -> 0.815978         MOVED
+  cases[0].deAppr                                                    -0.04627 -> -0.0493685       MOVED
+  cases[0].deApprClean                                              0.0749849 -> 0.0723634        MOVED
+  cases[0].flapLdg                                                   0.666667 -> 0.666667      
+  cases[0].flapTO                                                           0 -> 0             
+  cases[0].atRow.Vmax                                                 365.546 -> 361.807          MOVED
+  cases[0].atRow.roc                                                   9.0579 -> 8.98251          MOVED
+  cases[1].id                                                             typ -> typ           
+  cases[1].label                                               TYP: 80 kg pilot, 1/2 fuel -> TYP: 80 kg pilot, 1/2 fuel
+  cases[1].fuel                                                           0.5 -> 0.5           
+  cases[1].mass                                                       9419.53 -> 9428.02          MOVED
+  cases[1].W                                                          92405.6 -> 92488.9          MOVED
+  cases[1].Vs                                                         113.376 -> 113.425          MOVED
+  cases[1].VsTO                                                       113.376 -> 113.425          MOVED
+  cases[1].Vs0                                                         105.15 -> 105.196          MOVED
+  cases[1].V75                                                        315.035 -> 311.75           MOVED
+  cases[1].Vmax                                                       350.903 -> 347.342          MOVED
+  cases[1].roc                                                        9.80241 -> 9.72444          MOVED
+  cases[1].Vy                                                         187.071 -> 187.151          MOVED
+  cases[1].LD                                                         14.5498 -> 14.3297          MOVED
+  cases[1].Vbg                                                        170.064 -> 170.138          MOVED
+  cases[1].CdS                                                        2.40767 -> 2.47759          MOVED
+  cases[1].TOgrass                                                        236 -> 235              MOVED
+  cases[1].T0                                                         32954.2 -> 32954.2       
+  cases[1].cgMAC                                                      56.1048 -> 56.3156          MOVED
+  cases[1].sm                                                         12.3029 -> 12.0339          MOVED
+  cases[1].stabTrim                                                  0.810154 -> 0.815978         MOVED
+  cases[1].deAppr                                                  -0.0309124 -> -0.033762        MOVED
+  cases[1].deApprClean                                              0.0888788 -> 0.0864672        MOVED
+  cases[1].flapLdg                                                   0.666667 -> 0.666667      
+  cases[1].flapTO                                                           0 -> 0             
+  cases[1].atRow.Vmax                                                 364.356 -> 360.61           MOVED
+  cases[1].atRow.roc                                                  8.12525 -> 8.05466          MOVED
+  cases[2].id                                                            mtow -> mtow          
+  cases[2].fuel                                                      0.572915 -> 0.569988         MOVED
+  cases[2].mass                                                         11431 -> 11431         
+  cases[2].W                                                           112138 -> 112138        
+  cases[2].Vs                                                         124.896 -> 124.894          MOVED
+  cases[2].VsTO                                                       124.896 -> 124.894          MOVED
+  cases[2].Vs0                                                        115.834 -> 115.832          MOVED
+  cases[2].V75                                                        311.238 -> 307.917          MOVED
+  cases[2].Vmax                                                       348.391 -> 344.813          MOVED
+  cases[2].roc                                                         7.5149 -> 7.45422          MOVED
+  cases[2].Vy                                                         193.589 -> 193.585          MOVED
+  cases[2].LD                                                         14.5498 -> 14.3297          MOVED
+  cases[2].Vbg                                                        187.344 -> 187.341          MOVED
+  cases[2].CdS                                                        2.40945 -> 2.47759          MOVED
+  cases[2].TOgrass                                                        344 -> 365              MOVED
+  cases[2].T0                                                         32954.2 -> 32954.2       
+  cases[2].cgMAC                                                      60.1865 -> 60.3691          MOVED
+  cases[2].sm                                                         6.25998 -> 6.07245          MOVED
+  cases[2].stabTrim                                                  0.810154 -> 0.815978         MOVED
+  cases[2].deAppr                                                   -0.088633 -> -0.0911887       MOVED
+  cases[2].deApprClean                                              0.0418189 -> 0.0396475        MOVED
+  cases[2].flapLdg                                                   0.666667 -> 0.666667      
+  cases[2].flapTO                                                           0 -> 0             
+  cases[2].atRow.Vmax                                                 360.361 -> 356.588          MOVED
+  cases[2].atRow.roc                                                  6.11727 -> 6.06234          MOVED
+  flights.min.game.outcome                                            stopped -> stopped       
+  flights.min.game.TO                                                 253.162 -> 255.98           MOVED
+  flights.min.game.TOs                                                13.6667 -> 13.6167          MOVED
+  flights.min.game.Vlof                                               130.594 -> 131.772          MOVED
+  flights.min.game.TO50                                               424.976 -> 435.209          MOVED
+  flights.min.game.climb                                              7.21857 -> 7.26494          MOVED
+  flights.min.game.Vclimb                                             190.918 -> 191.482          MOVED
+  flights.min.game.thrClimb                                          0.974073 -> 0.975205         MOVED
+  flights.min.game.LDG                                                410.487 -> 416.978          MOVED
+  flights.min.game.LDG50                                              771.699 -> 716.738          MOVED
+  flights.min.game.Vtd                                                109.033 -> 109.787          MOVED
+  flights.min.game.flapLdgFlown                                             1 -> 1             
+  flights.min.game.tdSink                                                0.32 -> 0.5              MOVED
+  flights.min.game.goArounds                                                0 -> 0             
+  flights.min.game.tailRise                                               0.2 -> 0                MOVED
+  flights.min.game.pitchMin                                               3.8 -> 3.5              MOVED
+  flights.min.game.hdgSwing                                               0.3 -> 0.6              MOVED
+  flights.min.game.wall                                                52.608 -> 50.257           MOVED
+  flights.min.poh.outcome                                             stopped -> stopped       
+  flights.min.poh.TO                                                  271.974 -> 285.508          MOVED
+  flights.min.poh.TOs                                                 13.5667 -> 13.8167          MOVED
+  flights.min.poh.Vlof                                                140.618 -> 144.009          MOVED
+  flights.min.poh.TO50                                                484.779 -> 499.032          MOVED
+  flights.min.poh.climb                                               8.57653 -> 8.65851          MOVED
+  flights.min.poh.Vclimb                                              179.667 -> 180.088          MOVED
+  flights.min.poh.thrClimb                                           0.967143 -> 0.967179         MOVED
+  flights.min.poh.LDG                                                  247.48 -> 246.579          MOVED
+  flights.min.poh.LDG50                                                449.59 -> 441.338          MOVED
+  flights.min.poh.Vtd                                                 108.162 -> 108.957          MOVED
+  flights.min.poh.flapLdgFlown                                       0.666667 -> 0.666667      
+  flights.min.poh.tdSink                                                 2.15 -> 2.2              MOVED
+  flights.min.poh.goArounds                                                 0 -> 0             
+  flights.min.poh.tailRise                                                  0 -> 0             
+  flights.min.poh.pitchMin                                                6.5 -> 6.2              MOVED
+  flights.min.poh.hdgSwing                                                2.6 -> 1.7              MOVED
+  flights.min.poh.wall                                                 48.422 -> 46.629           MOVED
+  flights.typ.game.outcome                                            stopped -> stopped       
+  flights.typ.game.TO                                                 297.133 -> 302.439          MOVED
+  flights.typ.game.TOs                                                  15.55 -> 15.55         
+  flights.typ.game.Vlof                                               134.255 -> 135.832          MOVED
+  flights.typ.game.TO50                                               484.415 -> 493.197          MOVED
+  flights.typ.game.climb                                              6.93313 -> 6.84219          MOVED
+  flights.typ.game.Vclimb                                             190.463 -> 190.732          MOVED
+  flights.typ.game.thrClimb                                          0.980785 -> 0.981719         MOVED
+  flights.typ.game.LDG                                                451.219 -> 489.791          MOVED
+  flights.typ.game.LDG50                                              1293.37 -> 810.754          MOVED
+  flights.typ.game.Vtd                                                112.134 -> 115.212          MOVED
+  flights.typ.game.flapLdgFlown                                             1 -> 1             
+  flights.typ.game.tdSink                                                0.43 -> 0.2              MOVED
+  flights.typ.game.goArounds                                                2 -> 0                MOVED
+  flights.typ.game.tailRise                                               0.1 -> 0                MOVED
+  flights.typ.game.pitchMin                                               3.7 -> 3.9              MOVED
+  flights.typ.game.hdgSwing                                               0.6 -> 1.3              MOVED
+  flights.typ.game.wall                                               138.948 -> 52.383           MOVED
+  flights.typ.poh.outcome                                             stopped -> stopped       
+  flights.typ.poh.TO                                                  336.478 -> 351.778          MOVED
+  flights.typ.poh.TOs                                                   15.85 -> 16.1167          MOVED
+  flights.typ.poh.Vlof                                                148.037 -> 151.23           MOVED
+  flights.typ.poh.TO50                                                575.494 -> 595.874          MOVED
+  flights.typ.poh.climb                                                8.0371 -> 8.11662          MOVED
+  flights.typ.poh.Vclimb                                               185.79 -> 186.061          MOVED
+  flights.typ.poh.thrClimb                                           0.986714 -> 0.987339         MOVED
+  flights.typ.poh.LDG                                                 275.386 -> 269.861          MOVED
+  flights.typ.poh.LDG50                                               511.009 -> 500.72           MOVED
+  flights.typ.poh.Vtd                                                 114.184 -> 114.61           MOVED
+  flights.typ.poh.flapLdgFlown                                       0.666667 -> 0.666667      
+  flights.typ.poh.tdSink                                                 1.95 -> 1.97             MOVED
+  flights.typ.poh.goArounds                                                 0 -> 0             
+  flights.typ.poh.tailRise                                                  0 -> 0             
+  flights.typ.poh.pitchMin                                                6.6 -> 6.4              MOVED
+  flights.typ.poh.hdgSwing                                                1.3 -> 2                MOVED
+  flights.typ.poh.wall                                                 47.058 -> 48.652           MOVED
+  flights.mtow.game.outcome                                           stopped -> stopped       
+  flights.mtow.game.TO                                                428.356 -> 437.664          MOVED
+  flights.mtow.game.TOs                                               21.2333 -> 21.2667          MOVED
+  flights.mtow.game.Vlof                                              139.239 -> 141.383          MOVED
+  flights.mtow.game.TO50                                              710.453 -> 700.34           MOVED
+  flights.mtow.game.climb                                             5.92337 -> 5.87137          MOVED
+  flights.mtow.game.Vclimb                                            188.838 -> 189.256          MOVED
+  flights.mtow.game.thrClimb                                         0.990306 -> 0.991071         MOVED
+  flights.mtow.game.LDG                                               701.283 -> 700.999          MOVED
+  flights.mtow.game.LDG50                                             967.171 -> 963.136          MOVED
+  flights.mtow.game.Vtd                                               128.402 -> 128.579          MOVED
+  flights.mtow.game.flapLdgFlown                                            1 -> 1             
+  flights.mtow.game.tdSink                                               1.24 -> 1.32             MOVED
+  flights.mtow.game.goArounds                                               2 -> 2             
+  flights.mtow.game.tailRise                                              2.1 -> 1.5              MOVED
+  flights.mtow.game.pitchMin                                              3.6 -> 4.1              MOVED
+  flights.mtow.game.hdgSwing                                              2.2 -> 2.1              MOVED
+  flights.mtow.game.wall                                              111.705 -> 101.758          MOVED
+  flights.mtow.poh.outcome                                            stopped -> stopped       
+  flights.mtow.poh.TO                                                 513.196 -> 533.707          MOVED
+  flights.mtow.poh.TOs                                                   22.2 -> 22.5167          MOVED
+  flights.mtow.poh.Vlof                                                158.76 -> 161.88           MOVED
+  flights.mtow.poh.TO50                                               783.831 -> 808.998          MOVED
+  flights.mtow.poh.climb                                               6.4834 -> 6.69455          MOVED
+  flights.mtow.poh.Vclimb                                             200.959 -> 202.044          MOVED
+  flights.mtow.poh.thrClimb                                                 1 -> 1             
+  flights.mtow.poh.LDG                                                427.801 -> 423.793          MOVED
+  flights.mtow.poh.LDG50                                              745.988 -> 728.623          MOVED
+  flights.mtow.poh.Vtd                                                134.639 -> 135.1            MOVED
+  flights.mtow.poh.flapLdgFlown                                      0.666667 -> 0.666667      
+  flights.mtow.poh.tdSink                                                 0.6 -> 1.01             MOVED
+  flights.mtow.poh.goArounds                                                0 -> 0             
+  flights.mtow.poh.tailRise                                               0.3 -> 0                MOVED
+  flights.mtow.poh.pitchMin                                               5.8 -> 6.5              MOVED
+  flights.mtow.poh.hdgSwing                                               2.6 -> 2.5              MOVED
+  flights.mtow.poh.wall                                                52.694 -> 49.101           MOVED
+  sweep.load                                                             mtow -> mtow          
+  sweep.mass                                                            11431 -> 11431         
+  sweep.runs[0].what                                                  takeoff -> takeoff       
+  sweep.runs[0].vr                                                          1 -> 1             
+  sweep.runs[0].flapTO                                                      0 -> 0             
+  sweep.runs[0].outcome                                               climbed -> climbed       
+  sweep.runs[0].TO                                                    475.164 -> 499.252          MOVED
+  sweep.runs[0].TOs                                                   21.3333 -> 21.75            MOVED
+  sweep.runs[0].Vlof                                                  153.157 -> 156.998          MOVED
+  sweep.runs[0].TO50                                                  736.347 -> 767.077          MOVED
+  sweep.runs[0].climb                                                 6.51606 -> 6.44249          MOVED
+  sweep.runs[0].Vclimb                                                200.469 -> 200.549          MOVED
+  sweep.runs[0].thrClimb                                                    1 -> 1             
+  sweep.runs[0].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[0].goArounds                                                   0 -> 0             
+  sweep.runs[0].wall                                                   15.862 -> 15.593           MOVED
+  sweep.runs[1].what                                                  takeoff -> takeoff       
+  sweep.runs[1].vr                                                          1 -> 1             
+  sweep.runs[1].flapTO                                                   0.25 -> 0.25          
+  sweep.runs[1].outcome                                               climbed -> climbed       
+  sweep.runs[1].TO                                                    406.527 -> 420.608          MOVED
+  sweep.runs[1].TOs                                                   20.6667 -> 20.8333          MOVED
+  sweep.runs[1].Vlof                                                  135.828 -> 138.731          MOVED
+  sweep.runs[1].TO50                                                  731.105 -> 709.34           MOVED
+  sweep.runs[1].climb                                                 7.22121 -> 7.44448          MOVED
+  sweep.runs[1].Vclimb                                                 202.71 -> 202.68           MOVED
+  sweep.runs[1].thrClimb                                                    1 -> 1             
+  sweep.runs[1].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[1].goArounds                                                   0 -> 0             
+  sweep.runs[1].wall                                                   15.636 -> 15.247           MOVED
+  sweep.runs[2].what                                                  takeoff -> takeoff       
+  sweep.runs[2].vr                                                        1.1 -> 1.1           
+  sweep.runs[2].flapTO                                                      0 -> 0             
+  sweep.runs[2].outcome                                               climbed -> climbed       
+  sweep.runs[2].TO                                                     496.29 -> 517.933          MOVED
+  sweep.runs[2].TOs                                                   21.8167 -> 22.1667          MOVED
+  sweep.runs[2].Vlof                                                  156.367 -> 159.725          MOVED
+  sweep.runs[2].TO50                                                  763.243 -> 790.772          MOVED
+  sweep.runs[2].climb                                                 6.49552 -> 6.46252          MOVED
+  sweep.runs[2].Vclimb                                                200.514 -> 201.199          MOVED
+  sweep.runs[2].thrClimb                                                    1 -> 1             
+  sweep.runs[2].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[2].goArounds                                                   0 -> 0             
+  sweep.runs[2].wall                                                   15.734 -> 15.378           MOVED
+  sweep.runs[3].what                                                  takeoff -> takeoff       
+  sweep.runs[3].vr                                                        1.1 -> 1.1           
+  sweep.runs[3].flapTO                                                   0.25 -> 0.25          
+  sweep.runs[3].outcome                                               climbed -> climbed       
+  sweep.runs[3].TO                                                     435.55 -> 450.265          MOVED
+  sweep.runs[3].TOs                                                   21.4167 -> 21.5833          MOVED
+  sweep.runs[3].Vlof                                                   140.42 -> 143.234          MOVED
+  sweep.runs[3].TO50                                                  706.898 -> 697.39           MOVED
+  sweep.runs[3].climb                                                 7.56426 -> 7.6323           MOVED
+  sweep.runs[3].Vclimb                                                202.849 -> 202.862          MOVED
+  sweep.runs[3].thrClimb                                                    1 -> 1             
+  sweep.runs[3].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[3].goArounds                                                   0 -> 0             
+  sweep.runs[3].wall                                                   15.624 -> 16.479           MOVED
+  sweep.runs[4].what                                                  takeoff -> takeoff       
+  sweep.runs[4].vr                                                        1.2 -> 1.2           
+  sweep.runs[4].flapTO                                                      0 -> 0             
+  sweep.runs[4].outcome                                               climbed -> climbed       
+  sweep.runs[4].TO                                                    531.822 -> 551.937          MOVED
+  sweep.runs[4].TOs                                                   22.6167 -> 22.9167          MOVED
+  sweep.runs[4].Vlof                                                   161.32 -> 164.286          MOVED
+  sweep.runs[4].TO50                                                  805.549 -> 844.866          MOVED
+  sweep.runs[4].climb                                                  6.6728 -> 6.79175          MOVED
+  sweep.runs[4].Vclimb                                                 201.93 -> 202.27           MOVED
+  sweep.runs[4].thrClimb                                                    1 -> 1             
+  sweep.runs[4].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[4].goArounds                                                   0 -> 0             
+  sweep.runs[4].wall                                                   16.334 -> 15.529           MOVED
+  sweep.runs[5].what                                                  takeoff -> takeoff       
+  sweep.runs[5].vr                                                        1.2 -> 1.2           
+  sweep.runs[5].flapTO                                                   0.25 -> 0.25          
+  sweep.runs[5].outcome                                               climbed -> climbed       
+  sweep.runs[5].TO                                                    482.285 -> 489.649          MOVED
+  sweep.runs[5].TOs                                                   22.5833 -> 22.55            MOVED
+  sweep.runs[5].Vlof                                                  147.094 -> 148.783          MOVED
+  sweep.runs[5].TO50                                                  707.271 -> 709.8            MOVED
+  sweep.runs[5].climb                                                 7.71502 -> 7.67758          MOVED
+  sweep.runs[5].Vclimb                                                203.149 -> 202.894          MOVED
+  sweep.runs[5].thrClimb                                                    1 -> 1             
+  sweep.runs[5].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[5].goArounds                                                   0 -> 0             
+  sweep.runs[5].wall                                                   16.877 -> 16.014           MOVED
+  sweep.runs[6].what                                                    climb -> climb         
+  sweep.runs[6].vyK                                                      0.85 -> 0.85          
+  sweep.runs[6].vy                                                    164.551 -> 164.548          MOVED
+  sweep.runs[6].outcome                                               climbed -> climbed       
+  sweep.runs[6].TO                                                    513.196 -> 533.707          MOVED
+  sweep.runs[6].TOs                                                      22.2 -> 22.5167          MOVED
+  sweep.runs[6].Vlof                                                   158.76 -> 161.88           MOVED
+  sweep.runs[6].TO50                                                    828.6 -> 832.497          MOVED
+  sweep.runs[6].climb                                                  6.4582 -> 6.44262          MOVED
+  sweep.runs[6].Vclimb                                                170.935 -> 171.595          MOVED
+  sweep.runs[6].thrClimb                                              0.99109 -> 0.987924         MOVED
+  sweep.runs[6].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[6].goArounds                                                   0 -> 0             
+  sweep.runs[6].wall                                                   14.807 -> 15.585           MOVED
+  sweep.runs[7].what                                                    climb -> climb         
+  sweep.runs[7].vyK                                                         1 -> 1             
+  sweep.runs[7].vy                                                    193.589 -> 193.585          MOVED
+  sweep.runs[7].outcome                                               climbed -> climbed       
+  sweep.runs[7].TO                                                    513.196 -> 533.707          MOVED
+  sweep.runs[7].TOs                                                      22.2 -> 22.5167          MOVED
+  sweep.runs[7].Vlof                                                   158.76 -> 161.88           MOVED
+  sweep.runs[7].TO50                                                  810.386 -> 858.378          MOVED
+  sweep.runs[7].climb                                                 6.59292 -> 6.42619          MOVED
+  sweep.runs[7].Vclimb                                                196.273 -> 195.792          MOVED
+  sweep.runs[7].thrClimb                                                    1 -> 1             
+  sweep.runs[7].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[7].goArounds                                                   0 -> 0             
+  sweep.runs[7].wall                                                   14.941 -> 15.465           MOVED
+  sweep.runs[8].what                                                    climb -> climb         
+  sweep.runs[8].vyK                                                      1.15 -> 1.15          
+  sweep.runs[8].vy                                                    222.628 -> 222.623          MOVED
+  sweep.runs[8].outcome                                               climbed -> climbed       
+  sweep.runs[8].TO                                                    513.196 -> 533.707          MOVED
+  sweep.runs[8].TOs                                                      22.2 -> 22.5167          MOVED
+  sweep.runs[8].Vlof                                                   158.76 -> 161.88           MOVED
+  sweep.runs[8].TO50                                                  771.817 -> 797.66           MOVED
+  sweep.runs[8].climb                                                 7.44254 -> 7.17216          MOVED
+  sweep.runs[8].Vclimb                                                224.391 -> 224.259          MOVED
+  sweep.runs[8].thrClimb                                                    1 -> 1             
+  sweep.runs[8].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[8].goArounds                                                   0 -> 0             
+  sweep.runs[8].wall                                                    16.45 -> 16.702           MOVED
+  sweep.runs[9].what                                                  landing -> landing       
+  sweep.runs[9].brake                                                       1 -> 1             
+  sweep.runs[9].brakeRate                                                   1 -> 1             
+  sweep.runs[9].vBrakeOn                                                  1.2 -> 1.2           
+  sweep.runs[9].vapp                                                      1.3 -> 1.3           
+  sweep.runs[9].outcome                                               stopped -> stopped       
+  sweep.runs[9].TO                                                    513.196 -> 533.707          MOVED
+  sweep.runs[9].TOs                                                      22.2 -> 22.5167          MOVED
+  sweep.runs[9].Vlof                                                   158.76 -> 161.88           MOVED
+  sweep.runs[9].TO50                                                  783.831 -> 808.998          MOVED
+  sweep.runs[9].climb                                                  6.4834 -> 6.69455          MOVED
+  sweep.runs[9].Vclimb                                                200.959 -> 202.044          MOVED
+  sweep.runs[9].thrClimb                                                    1 -> 1             
+  sweep.runs[9].LDG                                                   271.334 -> 269.923          MOVED
+  sweep.runs[9].LDG50                                                 589.539 -> 574.772          MOVED
+  sweep.runs[9].Vtd                                                   134.639 -> 135.1            MOVED
+  sweep.runs[9].flapLdgFlown                                         0.666667 -> 0.666667      
+  sweep.runs[9].tdSink                                                    0.6 -> 1.01             MOVED
+  sweep.runs[9].goArounds                                                   0 -> 0             
+  sweep.runs[9].tailRise                                                  0.3 -> 0                MOVED
+  sweep.runs[9].pitchMin                                                  5.8 -> 6.5              MOVED
+  sweep.runs[9].hdgSwing                                                  2.9 -> 3.1              MOVED
+  sweep.runs[9].wall                                                   51.459 -> 49.738           MOVED
+  sweep.runs[10].what                                                 landing -> landing       
+  sweep.runs[10].brake                                                    0.6 -> 0.6           
+  sweep.runs[10].brakeRate                                                  1 -> 1             
+  sweep.runs[10].vBrakeOn                                                 1.2 -> 1.2           
+  sweep.runs[10].vapp                                                     1.2 -> 1.2           
+  sweep.runs[10].outcome                                              stopped -> stopped       
+  sweep.runs[10].TO                                                   513.196 -> 533.707          MOVED
+  sweep.runs[10].TOs                                                     22.2 -> 22.5167          MOVED
+  sweep.runs[10].Vlof                                                  158.76 -> 161.88           MOVED
+  sweep.runs[10].TO50                                                 783.831 -> 808.998          MOVED
+  sweep.runs[10].climb                                                6.47956 -> 6.69066          MOVED
+  sweep.runs[10].Vclimb                                               200.982 -> 202.067          MOVED
+  sweep.runs[10].thrClimb                                                   1 -> 1             
+  sweep.runs[10].LDG                                                  380.171 -> 376.335          MOVED
+  sweep.runs[10].LDG50                                                698.344 -> 681.874          MOVED
+  sweep.runs[10].Vtd                                                  134.628 -> 135.098          MOVED
+  sweep.runs[10].flapLdgFlown                                        0.666667 -> 0.666667      
+  sweep.runs[10].tdSink                                                   0.6 -> 1.01             MOVED
+  sweep.runs[10].goArounds                                                  0 -> 0             
+  sweep.runs[10].tailRise                                                 0.3 -> 0                MOVED
+  sweep.runs[10].pitchMin                                                 5.8 -> 6.5              MOVED
+  sweep.runs[10].hdgSwing                                                 2.8 -> 2.9              MOVED
+  sweep.runs[10].wall                                                  50.859 -> 48.395           MOVED
+  sweep.runs[11].what                                                 landing -> landing       
+  sweep.runs[11].brake                                                    0.8 -> 0.8           
+  sweep.runs[11].brakeRate                                                0.5 -> 0.5           
+  sweep.runs[11].vBrakeOn                                                   1 -> 1             
+  sweep.runs[11].vapp                                                     1.2 -> 1.2           
+  sweep.runs[11].outcome                                              stopped -> stopped       
+  sweep.runs[11].TO                                                   513.196 -> 533.707          MOVED
+  sweep.runs[11].TOs                                                     22.2 -> 22.5167          MOVED
+  sweep.runs[11].Vlof                                                  158.76 -> 161.88           MOVED
+  sweep.runs[11].TO50                                                 783.831 -> 808.998          MOVED
+  sweep.runs[11].climb                                                6.47956 -> 6.69066          MOVED
+  sweep.runs[11].Vclimb                                               200.982 -> 202.067          MOVED
+  sweep.runs[11].thrClimb                                                   1 -> 1             
+  sweep.runs[11].LDG                                                  374.263 -> 371.384          MOVED
+  sweep.runs[11].LDG50                                                692.442 -> 676.929          MOVED
+  sweep.runs[11].Vtd                                                  134.628 -> 135.098          MOVED
+  sweep.runs[11].flapLdgFlown                                        0.666667 -> 0.666667      
+  sweep.runs[11].tdSink                                                   0.6 -> 1.01             MOVED
+  sweep.runs[11].goArounds                                                  0 -> 0             
+  sweep.runs[11].tailRise                                                 0.3 -> 0                MOVED
+  sweep.runs[11].pitchMin                                                 5.8 -> 6.5              MOVED
+  sweep.runs[11].hdgSwing                                                 2.6 -> 2.5              MOVED
+  sweep.runs[11].wall                                                  51.819 -> 50.425           MOVED
+  sweep.runs[12].what                                                 landing -> landing       
+  sweep.runs[12].brake                                                      1 -> 1             
+  sweep.runs[12].brakeRate                                                  1 -> 1             
+  sweep.runs[12].vBrakeOn                                                 1.2 -> 1.2           
+  sweep.runs[12].vapp                                                     1.3 -> 1.3           
+  sweep.runs[12].stopShort.gear                                          tail -> tail          
+  sweep.runs[12].stopShort.eased                                           17 -> 0                MOVED
+  sweep.runs[12].outcome                                              stopped -> stopped       
+  sweep.runs[12].TO                                                   513.196 -> 533.707          MOVED
+  sweep.runs[12].TOs                                                     22.2 -> 22.5167          MOVED
+  sweep.runs[12].Vlof                                                  158.76 -> 161.88           MOVED
+  sweep.runs[12].TO50                                                 783.831 -> 808.998          MOVED
+  sweep.runs[12].climb                                                 6.4834 -> 6.69455          MOVED
+  sweep.runs[12].Vclimb                                               200.959 -> 202.044          MOVED
+  sweep.runs[12].thrClimb                                                   1 -> 1             
+  sweep.runs[12].LDG                                                  294.062 -> 260.121          MOVED
+  sweep.runs[12].LDG50                                                612.288 -> 564.995          MOVED
+  sweep.runs[12].Vtd                                                  134.639 -> 135.1            MOVED
+  sweep.runs[12].flapLdgFlown                                        0.666667 -> 0.666667      
+  sweep.runs[12].tdSink                                                   0.6 -> 1.01             MOVED
+  sweep.runs[12].goArounds                                                  0 -> 0             
+  sweep.runs[12].tailRise                                                   1 -> 0.9              MOVED
+  sweep.runs[12].pitchMin                                                 5.1 -> 5.6              MOVED
+  sweep.runs[12].hdgSwing                                                 2.5 -> 2.4              MOVED
+  sweep.runs[12].wall                                                  50.788 -> 49.059           MOVED
+  sweep.best.TO                                                       406.527 -> 420.608          MOVED
+  sweep.best.TO50                                                     706.898 -> 697.39           MOVED
+  sweep.best.climb                                                    7.71502 -> 7.67758          MOVED
+  sweep.best.LDG                                                      271.334 -> 260.121          MOVED
+  sweep.best.LDG50                                                    589.539 -> 564.995          MOVED
+  sweep.bestRun.TO.v                                                  406.527 -> 420.608          MOVED
+  sweep.bestRun.TO.what                                               takeoff -> takeoff       
+  sweep.bestRun.TO.vr                                                       1 -> 1             
+  sweep.bestRun.TO.flapTO                                                0.25 -> 0.25          
+  sweep.bestRun.TO50.v                                                706.898 -> 697.39           MOVED
+  sweep.bestRun.TO50.what                                             takeoff -> takeoff       
+  sweep.bestRun.TO50.vr                                                   1.1 -> 1.1           
+  sweep.bestRun.TO50.flapTO                                              0.25 -> 0.25          
+  sweep.bestRun.climb.v                                               7.71502 -> 7.67758          MOVED
+  sweep.bestRun.climb.what                                            takeoff -> takeoff       
+  sweep.bestRun.climb.vr                                                  1.2 -> 1.2           
+  sweep.bestRun.climb.flapTO                                             0.25 -> 0.25          
+  sweep.bestRun.LDG.v                                                 271.334 -> 260.121          MOVED
+  sweep.bestRun.LDG.what                                              landing -> landing       
+  sweep.bestRun.LDG.brake                                                   1 -> 1             
+  sweep.bestRun.LDG.brakeRate                                               1 -> 1             
+  sweep.bestRun.LDG.vBrakeOn                                              1.2 -> 1.2           
+  sweep.bestRun.LDG.vapp                                                  1.3 -> 1.3           
+  t.airframe                                                           20.527 -> 20.632           MOVED
+  t.total                                                             839.439 -> 729.96           MOVED
+  surface                                                               grass -> grass         
+  pilotShare.load                                                        mtow -> mtow          
+  pilotShare.TO                                                       21.8298 -> 17.0562          MOVED
+  pilotShare.TO50                                                     3.55433 -> 2.95042          MOVED
+  pilotShare.climb                                                    1.79165 -> 1.8062           MOVED
+  pilotShare.LDG                                                       429.95 -> 440.878          MOVED
+  pilotShare.LDG50                                                    377.632 -> 398.141          MOVED
+  pilotShare.game.TO                                                  428.356 -> 437.664          MOVED
+  pilotShare.game.TO50                                                710.453 -> 700.34           MOVED
+  pilotShare.game.climb                                               5.92337 -> 5.87137          MOVED
+  pilotShare.game.LDG                                                 701.283 -> 700.999          MOVED
+  pilotShare.game.LDG50                                               967.171 -> 963.136          MOVED
+  pilotShare.best.TO                                                  406.527 -> 420.608          MOVED
+  pilotShare.best.TO50                                                706.898 -> 697.39           MOVED
+  pilotShare.best.climb                                               7.71502 -> 7.67758          MOVED
+  pilotShare.best.LDG                                                 271.334 -> 260.121          MOVED
+  pilotShare.best.LDG50                                               589.539 -> 564.995          MOVED
+  verdicts[0].k                                                         empty -> empty         
+  verdicts[0].src                                                      ledger -> ledger        
+  verdicts[0].ref[0]                                                     7630 -> 7630          
+  verdicts[0].ref[1]                                                     7650 -> 7650          
+  verdicts[0].refBand[0]                                               7401.1 -> 7401.1        
+  verdicts[0].refBand[1]                                               7879.5 -> 7879.5        
+  verdicts[0].ours[0]                                                 7889.45 -> 7897.94          MOVED
+  verdicts[0].ours[1]                                                 7889.45 -> 7897.94          MOVED
+  verdicts[0].verdict                                                    near -> near          
+  verdicts[1].k                                                           Vs1 -> Vs1           
+  verdicts[1].src                                                    airframe -> airframe      
+  verdicts[1].ref[0]                                                  124.084 -> 124.084       
+  verdicts[1].ref[1]                                                  124.084 -> 124.084       
+  verdicts[1].refBand[0]                                              116.639 -> 116.639       
+  verdicts[1].refBand[1]                                              131.529 -> 131.529       
+  verdicts[1].kg[0]                                                     11431 -> 11431         
+  verdicts[1].kg[1]                                                     11431 -> 11431         
+  verdicts[1].ours[0]                                                 124.896 -> 124.894          MOVED
+  verdicts[1].ours[1]                                                 124.896 -> 124.894          MOVED
+  verdicts[1].verdict                                                  inside -> inside        
+  verdicts[1].mAt                                                     11289.9 -> 11291.8          MOVED
+  verdicts[1].series[0].m                                             8684.49 -> 8692.98          MOVED
+  verdicts[1].series[0].v                                             108.863 -> 108.914          MOVED
+  verdicts[1].series[1].m                                             9419.53 -> 9428.02          MOVED
+  verdicts[1].series[1].v                                             113.376 -> 113.425          MOVED
+  verdicts[1].series[2].m                                               11431 -> 11431         
+  verdicts[1].series[2].v                                             124.896 -> 124.894          MOVED
+  verdicts[2].k                                                          Vmax -> Vmax          
+  verdicts[2].src                                                    airframe -> airframe      
+  verdicts[2].ref[0]                                                  370.149 -> 370.149       
+  verdicts[2].ref[1]                                                  370.149 -> 370.149       
+  verdicts[2].refBand[0]                                              355.343 -> 355.343       
+  verdicts[2].refBand[1]                                              384.955 -> 384.955       
+  verdicts[2].kg[0]                                                     11431 -> 11431         
+  verdicts[2].kg[1]                                                     11431 -> 11431         
+  verdicts[2].ours[0]                                                 360.361 -> 356.588          MOVED
+  verdicts[2].ours[1]                                                 360.361 -> 356.588          MOVED
+  verdicts[2].verdict                                                  inside -> inside        
+  verdicts[2].series[0].m                                             8684.49 -> 8692.98          MOVED
+  verdicts[2].series[0].v                                             365.546 -> 361.807          MOVED
+  verdicts[2].series[1].m                                             9419.53 -> 9428.02          MOVED
+  verdicts[2].series[1].v                                             364.356 -> 360.61           MOVED
+  verdicts[2].series[2].m                                               11431 -> 11431         
+  verdicts[2].series[2].v                                             360.361 -> 356.588          MOVED
+  verdicts[3].k                                                           roc -> roc           
+  verdicts[3].src                                                    airframe -> airframe      
+  verdicts[3].ref[0]                                                   5.7404 -> 5.7404        
+  verdicts[3].ref[1]                                                   6.1976 -> 6.1976        
+  verdicts[3].refBand[0]                                              5.45338 -> 5.45338       
+  verdicts[3].refBand[1]                                              6.50748 -> 6.50748       
+  verdicts[3].kg[0]                                                     11431 -> 11431         
+  verdicts[3].kg[1]                                                     11431 -> 11431         
+  verdicts[3].ours[0]                                                 6.11727 -> 6.06234          MOVED
+  verdicts[3].ours[1]                                                 6.11727 -> 6.06234          MOVED
+  verdicts[3].verdict                                                  inside -> inside        
+  verdicts[3].mAt                                                     11579.4 -> 11532.9          MOVED
+  verdicts[3].series[0].m                                             8684.49 -> 8692.98          MOVED
+  verdicts[3].series[0].v                                              9.0579 -> 8.98251          MOVED
+  verdicts[3].series[1].m                                             9419.53 -> 9428.02          MOVED
+  verdicts[3].series[1].v                                             8.12525 -> 8.05466          MOVED
+  verdicts[3].series[2].m                                               11431 -> 11431         
+  verdicts[3].series[2].v                                             6.11727 -> 6.06234          MOVED
+  verdicts[4].k                                                           roc -> roc           
+  verdicts[4].src                                                         POH -> POH           
+  verdicts[4].ref[0]                                                   5.7404 -> 5.7404        
+  verdicts[4].ref[1]                                                   6.1976 -> 6.1976        
+  verdicts[4].refBand[0]                                              5.45338 -> 5.45338       
+  verdicts[4].refBand[1]                                              6.50748 -> 6.50748       
+  verdicts[4].kg[0]                                                     11431 -> 11431         
+  verdicts[4].kg[1]                                                     11431 -> 11431         
+  verdicts[4].ours[0]                                                  6.4834 -> 6.69455          MOVED
+  verdicts[4].ours[1]                                                  6.4834 -> 6.69455          MOVED
+  verdicts[4].verdict                                                  inside -> near             MOVED
+  verdicts[4].mAt                                                       12086 -> 12449.2          MOVED
+  verdicts[4].series[0].m                                             8684.49 -> 8692.98          MOVED
+  verdicts[4].series[0].v                                             8.57653 -> 8.65851          MOVED
+  verdicts[4].series[1].m                                             9419.53 -> 9428.02          MOVED
+  verdicts[4].series[1].v                                              8.0371 -> 8.11662          MOVED
+  verdicts[4].series[2].m                                               11431 -> 11431         
+  verdicts[4].series[2].v                                              6.4834 -> 6.69455          MOVED
+  verdicts[5].k                                                           roc -> roc           
+  verdicts[5].src                                                        game -> game          
+  verdicts[5].ref[0]                                                   5.7404 -> 5.7404        
+  verdicts[5].ref[1]                                                   6.1976 -> 6.1976        
+  verdicts[5].refBand[0]                                              5.45338 -> 5.45338       
+  verdicts[5].refBand[1]                                              6.50748 -> 6.50748       
+  verdicts[5].kg[0]                                                     11431 -> 11431         
+  verdicts[5].kg[1]                                                     11431 -> 11431         
+  verdicts[5].ours[0]                                                 5.92337 -> 5.87137          MOVED
+  verdicts[5].ours[1]                                                 5.92337 -> 5.87137          MOVED
+  verdicts[5].verdict                                                  inside -> inside        
+  verdicts[5].mAt                                                     11338.2 -> 11219.5          MOVED
+  verdicts[5].series[0].m                                             8684.49 -> 8692.98          MOVED
+  verdicts[5].series[0].v                                             7.21857 -> 7.26494          MOVED
+  verdicts[5].series[1].m                                             9419.53 -> 9428.02          MOVED
+  verdicts[5].series[1].v                                             6.93313 -> 6.84219          MOVED
+  verdicts[5].series[2].m                                               11431 -> 11431         
+  verdicts[5].series[2].v                                             5.92337 -> 5.87137          MOVED
+  verdicts[6].k                                                            LD -> LD            
+  verdicts[6].src                                                    airframe -> airframe      
+  verdicts[6].ref[0]                                                     14.7 -> 14.7          
+  verdicts[6].ref[1]                                                     14.7 -> 14.7          
+  verdicts[6].refBand[0]                                               13.524 -> 13.524        
+  verdicts[6].refBand[1]                                               15.876 -> 15.876        
+  verdicts[6].kg[0]                                                   8279.98 -> 8279.98       
+  verdicts[6].kg[1]                                                     11431 -> 11431         
+  verdicts[6].ours[0]                                                 14.5498 -> 14.3297          MOVED
+  verdicts[6].ours[1]                                                 14.5498 -> 14.3297          MOVED
+  verdicts[6].verdict                                                  inside -> inside        
+  verdicts[6].series[0].m                                             8684.49 -> 8692.98          MOVED
+  verdicts[6].series[0].v                                             14.5498 -> 14.3297          MOVED
+  verdicts[6].series[1].m                                             9419.53 -> 9428.02          MOVED
+  verdicts[6].series[1].v                                             14.5498 -> 14.3297          MOVED
+  verdicts[6].series[2].m                                               11431 -> 11431         
+  verdicts[6].series[2].v                                             14.5498 -> 14.3297          MOVED
+  wall                                                                 839.44 -> 729.961          MOVED
+  (617 fields, 357 moved)
 
 == step 3 verdict table, OLD (real_check dc3r, its own output: the rows with INSIDE / NEAR / OUTSIDE)
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+
+== step 3 verdict table, NEW (real_check dc3r, its own output: the rows with INSIDE / NEAR / OUTSIDE)
 | indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |

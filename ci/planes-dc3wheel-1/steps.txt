@@ -12,3 +12,4 @@
 14:23:31 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
 14:23:54 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
 14:35:43 old: step 3 real_check dc3r (full) rc 0 (840 s)
+14:47:57 new: step 3 real_check dc3r (full) rc 0 (731 s)
