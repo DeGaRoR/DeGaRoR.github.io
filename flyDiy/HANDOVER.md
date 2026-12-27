@@ -323646,3 +323646,17 @@ hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved 
 - ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
 - the profile's other costs, for the next pass (Cub, whole run): the WASM beams 17 %, aeroPass 11 % self (21 % incl), substep 8 %,
   integrate 5 %, GC 3 %, applyInduction 2 %; on the flat field giveWay returns at once (no island) - PHYS-WAY saves nothing in the Lab.
+
+## WS-404: THE BARON'S CERTIFICATE STICKERS ARE PLACED AFTER THE LAYERS (26 Dec 2026, * Planes - fleet fixes, claude/ready/planes-ws404-decals-1)
+GATE DERIVED list:126 (the Baron) read engNacAt 0.15 / 0.42 / 0.59 as DIFFER 461 / 479 / 479 between the derived mode and the
+whole one. The cause: decal slot 10, the certification sticker strip (stickers.js stickerPlacements, atlas page 6, through
+window.AERO_EXTRA_DECALS), is placed by stickerLandmarks, which walks CAGE_UI_SCENE's aStruct meshes in scene order and caches on
+that order. applyDecals ran BEFORE the layer chain, so it read the PREVIOUS run's crew in the previous run's order. Under
+CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another place in the scene's order than in the whole build.
+- tools/_cage_ui.js: applyDecals leaves the early finish-panel blocks (decRange / decApplyRanges stay there). It runs in the
+  release's tail before applyWeather, after the preview's layers (before previewDraw), and in the whole build before the
+  weathering. The markings now read the scene this run built.
+- Proof ws404-proof-1 (W3, on aed5799b4): DERIVED list:126 PASS ("same" at all three slider stops); LIVERY, LIVERY10,
+  LIVERYSTICKERS, LIVERYTEXT, STICKERFIT, INSTANTREL (3 shards), INSTANT, PARKED, COMMITHYGIENE PASS; DERIVED's 18 shards PASS
+  but for list:27 (Ultralight twin on floats) and list:58 (PC-6 on Wiplines), both red on the base 4ca2120cbf too (the PC-6's
+  is FLOATCG-FIX's, planes-floatcg-1). Merges clean onto master e1957d192a.
