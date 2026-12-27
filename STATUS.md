@@ -1,20 +1,20 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T11:19:16Z (UTC)
+- updated: 2026-12-27T11:39:31Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-b12r-1 HERE
-- last progress: 11:19Z engmix-5/6 dropped by their owner
-- queue: reds-b12r-1 (* A0 REDS: claude/scratch-reds-b4b12 96dac4b3f4, the cowl-fix readers; the 15:00 freeze hangs on it; 7 lines): RUNNING HERE since 10:59Z; DMGDETERMINISM out of its line (browser page part), run after alone in its no-browser mode
-reds-b4c-5b (* A0 REDS: 856f1b8187 split 5b; 9 lines): after b12r-1, chained; DMGGLASS = SKIPPED-BROWSER
-truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED again 10:57Z; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole LAST, after b4c-5b, chained
-truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take by the gate's own --write + 3 gates, ~10 min; LOW): LAST, after truexg-3, chained
+- running job: reds-b12r-1 HERE (stopping after L04)
+- last progress: 11:39Z Brutus-4 v3: b12r-1 stops after L04, b4c-5b dropped, v3c-7 next
+- queue: reds-b12r-1 (* A0 REDS; 96dac4b3f4): STOPPING after its current line L04 (DMGUPLOAD) - Brutus-4 v3: its tree has the spawn grace
+reds-v3c-7 (* A0 REDS: the Brutus-4 v3 count a5d7d649be; 13 lines): next, the moment b12r-1 stops, chained; NOCONES = SKIPPED-BROWSER
+truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole after v3c-7, chained
+truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take, ~10 min; LOW): after truexg-3, chained
+engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after truexg-3
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
-engmix-5 / engmix-6 (* Engines · heat): DROPPED by their owner on A0's word (11:2xZ), neither started. REDS later asked for engmix-6 at the very end; not queued, since its owner withdrew it - it runs here if * Engines · heat re-sends it.
-(DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
+(DROPPED/cancelled before start: reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
