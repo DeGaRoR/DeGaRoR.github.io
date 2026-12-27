@@ -29,4 +29,5 @@ run_gates exit 0
   GATE WINGSTRUCT: PASS
   GATE PODEDITOR: PASS
   GATE PANEL: PASS
-(b) not started
+(b) skinflip-1: ref claude/scratch-reds-t28-skinflip = 03fac47ce384c41ddc966164b26477b36366ef13; HEAD 03fac47ce384c41ddc966164b26477b36366ef13
+build exit 0
