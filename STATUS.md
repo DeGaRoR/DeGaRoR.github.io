@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T22:24:14Z (UTC)
+- updated: 2026-12-27T22:34:52Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-ws681a-b attempt 2 HERE
-- last progress: 22:24Z deform as written FAILED (job-script STALE CORE, cause+fix pushed); attempt 2 with the one-line fix running
-- queue: deform-ws681a-b (* A0 REDS, A0's FIRST priority): as written FAILED 22:21Z (run_b.sh leaves tools/flight_core.js = the base build after its restore checkout -> STALE CORE in careful, eqv, 7 crash dumps; pushed with the cause and the fix); ATTEMPT 2 (run_b.sh + one line: build A2 after that checkout) RUNNING HERE since 22:23Z -> attempt2/
+- running job: deform-ws681a-b2 HERE
+- last progress: 22:34Z deform-ws681a-b FAILED as written (job fault); b2 (corrected) running
+- queue: deform-ws681a-b2 (* A0 REDS, A0's FIRST priority: the corrected run_b.sh at d49b58929c): RUNNING HERE since 22:34Z (~1.5 h)
 ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): PAUSED 22:13Z for deform: branch side WHOLE (15 PASS / 2 FAIL of 17); left: base ALTIPORT, ROUTE on e1957d192a
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
@@ -170,6 +170,7 @@ engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS l
 - truex-rb-1 (* A0 REDS; 3fb9546422; 17:47-17:54Z): PLANELISTS/REALREFS/REALBAND PASS, the same 2 c172v2 figures; a SECOND run - another worker had run it 16:20-16:28Z (DONE 393a0d3); my pushes from 17:46Z were rejected unlogged; my run put on top in w7_second_run/ (7a411f328), json byte-identical
 - t28-touched-A (* A0 REDS; 19:10-19:23Z): DONE 15 PASS / 1 FAIL - UISMOKE-PHONE FAIL on labswap c5ec33c7f0 (#phFly rule reaches desktop) NEW (master d33acdc92a PASS alone); ws633 4686b9ee99 11/11 PASS; out 5c004b3b2
 - ws635-3 (* A0 REDS, World; 02741aa41a, 80 node gates; 19:26-21:51Z): DONE 77 PASS / 3 FAIL - DMGSCAR (2 of 111), CONTACT, TERRAINMATCH SAME as master d33acdc92a row for row; 3 OOM-killed gates (PAVEXACT, PATCHWORKER, PARKED) PASS alone; out f51a5c43d
+- deform-ws681a-b (* A0 REDS; 52cfefe6f2; 22:14-22:21Z): FAILED as written - run_b.sh left tools/flight_core.js = base after its restore checkout -> STALE CORE (careful, eqv 0/264, 7 of 8 crash dumps); referee landings + softShell IDENTICAL; attempt 2 (+build A2) stopped after careful (clean) when b2 came; out 498199a7b
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
