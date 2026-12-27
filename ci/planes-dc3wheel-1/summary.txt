@@ -1,0 +1,10 @@
+RUNNING planes-dc3wheel-1: started 14:04 UTC
+-- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
+-- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
+
+
+== step 4: spec.gear.twR per plane (list != legacy, with a .json file): OLD -> NEW, flagged where they differ
+  flagged: none
+
+== step 1: dc3r --quick, every figure (OLD = q_old.json, NEW = q_new.json)
+  (missing: OLD none, NEW none)
