@@ -211,12 +211,21 @@ function checkPage(over) {
   if (offF('', 'animals') === null || offF('', 'pier') !== null) bad.push('a trial family (PERF-MEM, animals) is on without ?mem=tex');
   // MEM-PRESETS (20 Dec 2026): THE MEMORY SAVINGS ARE ON FOR '1 laptop' AND '2 retro' AND NO OTHER PRESET, ?mem=0 turns them off, ?mem=<names> picks
   // them anywhere, and a page with no GFX has none. The law is lifted from assets.js, the table from gfx_settings.js
-  { const aj = fs.readFileSync(path.join(ROOT, 'src/viewer/assets.js'), 'utf8'), gj = fs.readFileSync(path.join(ROOT, 'src/viewer/gfx_settings.js'), 'utf8');
+  { let aj = fs.readFileSync(path.join(ROOT, 'src/viewer/assets.js'), 'utf8'), gj = fs.readFileSync(path.join(ROOT, 'src/viewer/gfx_settings.js'), 'utf8');
+    if (over && over.assetsjs) aj = over.assetsjs(aj); if (over && over.gfxjs) gj = over.gfxjs(gj);   // (MEM-COPY: the self-test's breaks)
     const law = (/const MEM_TRIAL = \(\(\) => \{[\s\S]*?\n\}\)\(\);/.exec(aj) || [''])[0], of = (/const MEM_OF = (\{[^}]*\});/.exec(gj) || [])[1];
     if (!law || !of) bad.push('MEM_TRIAL or MEM_OF not found'); else {
       const mem = (search, build, name) => { const c = { location: { search } }; c.window = build === null ? {} : { GFX: { mem: () => !!vm.runInNewContext('(' + of + ')')[build] } }; vm.runInNewContext(law + '\nthis.Z = MEM_TRIAL(' + JSON.stringify(name) + ');', c); return c.Z; };
       for (const p of ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra']) { const want = p === 'potato' || p === 'retro';
         if (mem('', p, 'tex') !== want) bad.push('memory savings on ' + p + ': ' + !want); if (mem('?mem=0', p, 'tex')) bad.push('?mem=0 ignored on ' + p); if (!mem('?mem=index,tex', p, 'tex') || mem('?mem=index', p, 'tex')) bad.push('?mem=<names> does not pick on ' + p); }
+      // MEM-COPY (WS-695, A0 27 Dec): the no-pixel savings (albedo, index, share) on for EVERY preset - unless the player chose 'lighter
+      // pictures: off' (GFX.memCopy false) or ?mem=0 - while tex and levels stay by preset; none without GFX
+      const memC = (search, build, copy, name) => { const c = { location: { search } }; c.window = { GFX: { mem: () => !!vm.runInNewContext('(' + of + ')')[build], memCopy: () => copy } }; vm.runInNewContext(law + '\nthis.Z = MEM_TRIAL(' + JSON.stringify(name) + ');', c); return c.Z; };
+      for (const p of ['laptop', 'potato', 'retro', 'current', 'gamer', 'ultra']) { const byP = p === 'potato' || p === 'retro';
+        for (const n of ['albedo', 'index', 'share']) { if (!memC('', p, true, n)) bad.push('MEM-COPY: ' + n + ' off on ' + p); if (memC('', p, false, n) !== byP) bad.push('MEM-COPY: ' + n + ' with lighter pictures off on ' + p + ' is not the preset\'s'); if (memC('?mem=0', p, true, n)) bad.push('MEM-COPY: ?mem=0 leaves ' + n + ' on (' + p + ')'); }
+        for (const n of ['tex', 'levels']) if (memC('', p, true, n) !== byP) bad.push('MEM-COPY: ' + n + ' (it changes the picture) left its preset on ' + p); }
+      if (mem('', null, 'albedo')) bad.push('MEM-COPY: a saving on without GFX');
+      if (!/BOOT_COPY = copyRung\(\)/.test(gj) || !/memCopy: \(\) => BOOT_COPY/.test(gj) || !/copyRung\(\) !== BOOT_COPY/.test(gj)) bad.push('MEM-COPY: the load does not fix its no-pixel choice, or the row does not reload on it');
       if (mem('', null, 'tex')) bad.push('memory savings on without GFX'); if (!/BOOT_MEM = memRung\(\)/.test(gj)) bad.push('the load does not fix its memory choice'); } }
   return { bad, src };
 }
@@ -535,6 +544,11 @@ async function main() {
     // AS6 (G937): the characters' budget
     cases.push(['a character\'s file swapped for another\'s', () => ({ over: { charBytes: (u, b) => { const T0 = loadCharTable(); const fs0 = Object.keys(T0[Object.keys(T0)[0]].files); return u === fs0[0] ? fs.readFileSync(abs(fs0[1])) : null; } } }), /^FAIL 10 /]);
     cases.push(['the characters\' ?ktx2=0 ignored', () => ({ over: { cagechar: s => s.replace("if (KTX2.off('chars')) return null;", '') } }), /^FAIL 10 /]);
+    // MEM-COPY (WS-695): the no-pixel savings on every preset, ?mem=0 still the A/B, the picture-changing ones by preset, the row reloads
+    cases.push(['MEM-COPY: share left to the preset', () => ({ over: { assetsjs: s => s.replace("const MEM_COPY = ['albedo', 'index', 'share'];", "const MEM_COPY = ['albedo', 'index'];") } }), /^FAIL 7 .*MEM-COPY/]);
+    cases.push(['MEM-COPY: tex (compressed pictures) on for every preset', () => ({ over: { assetsjs: s => s.replace("const MEM_COPY = ['albedo', 'index', 'share'];", "const MEM_COPY = ['albedo', 'index', 'share', 'tex'];") } }), /^FAIL 7 .*MEM-COPY/]);
+    cases.push(['MEM-COPY: ?mem=0 ignored by the no-pixel savings', () => ({ over: { assetsjs: s => s.replace("if (on) return on.includes('1') || on.includes(name);", "if (on && !MEM_COPY.includes(name)) return on.includes('1') || on.includes(name);") } }), /^FAIL 7 .*MEM-COPY/]);
+    cases.push(['MEM-COPY: the row does not reload on lighter pictures off', () => ({ over: { gfxjs: s => s.replace(' || copyRung() !== BOOT_COPY', '') } }), /^FAIL 7 .*MEM-COPY/]);
     cases.push(['a stale character row taken', () => ({ over: { cagechar: s => s.replace("if ((m[k] ? c.texs[m[k]] : undefined) !== b.src[k]) return null;", '') } }), /^FAIL 10 /]);
     let bad = 0;
     for (const [name, mut, re, needsEnc] of cases) {
