@@ -1,4 +1,4 @@
-RUNNING bootreads-1 (WORKER-6): P11 done 2026-12-27T14:17:34Z
+DONE bootreads-1 (WORKER-6) 2026-12-27T14:17:36Z: 3 refs x cub, cessna (totals per JSON; every bucket in the JSONs, the stdout beside them)
 P8 96ec1b2c build rc 0
 P8 96ec1b2c cub rc 0: {"terrainH":109}
 P8 96ec1b2c cessna rc 0: {"terrainH":129}
