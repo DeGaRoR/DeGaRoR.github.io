@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-27T19:23:26Z
+2026-12-27T19:36:18Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-2 (A0 REDS, the 28 Dec trial merge 3851d94799 = trial-1 minus skinflip-1, COMMITHYGIENE + build + 60 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-3 (A0 REDS, the 28 Dec trial merge 954fd2dd0d = trial-1 minus skinflip-1 and labswap-1, COMMITHYGIENE + build + 60 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -58,3 +58,4 @@ truexg-2b STOPPED 15:26Z by A0 REDS (wrong list), card side ~49 min, no verdicts
 truexg-2c DONE 17:14Z (a3589c505d): card = master on all 16 gates; 15 PASS both sides, UNIFY FAIL both sides with the same 5 FAIL rows (no card-only, no master-only)
 planes-wbstudy-2 DROPPED 18:27Z by A0 REDS (never started here; to be re-placed elsewhere from a committed input; nothing pushed to its branch)
 t28-trial-1 REPLACED 19:23Z by t28-trial-2 (A0 REDS), never started
+t28-trial-2 REPLACED 19:36Z by t28-trial-3 (A0 REDS), never started
