@@ -1,5 +1,11 @@
 DONE w15to-2: GATE ALTIPORT: FAIL (2) GATE ALTIPORT: PASS GATE APSMOOTH: PASS GATE DESTTO: PASS GATE LINEUP: FAIL (1) GATE MISSIONFEAS: FAIL (2) GATE ONEWAYLAND: PASS GATE PILOTCANFLY: PASS GATE PLAN: PASS GATE PROFILE: PASS GATE RADIALDIV: PASS GATE ROUTE: PASS GATE SLOPETO: FAIL (6) [shard 0/2] GATE SLOPETO: FAIL (7) [shard 1/2] GATE TAILWHEEL: FAIL (1) GATE TAKEOFF: PASS GATE TOUR: PASS GATE UNIFY: FAIL GATE UNIFY: PASS GATE W15PRESET: FAIL (1) 
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
+-- WORKER-2's reading (the GATE lines and FAIL rows below are the logs' own, word for word):
+   A1: SLOPETO FAIL (6) shard 0/2 + FAIL (7) shard 1/2 (T-RUEX and tail at nv_strip 150 m, w18 151 m, w16 176 m: no lift-off; tail @ w16 broke); W15PRESET FAIL (1): (c) 0 of 21 moved
+   A2: SLOPETO selftest FAIL (the cure off still passes - the gate cannot see it), exit 1; W15PRESET selftest printed GATE W15PRESET: FAIL (1) (the same (c) row), exit 1
+   A3: PILOTCANFLY, TAKEOFF, TOUR x4, PLAN, PROFILE PASS; ALTIPORT FAIL (2) on 2 of 4 shards; UNIFY FAIL on 1 of 4 shards; LINEUP FAIL (1)
+   A3b: ONEWAYLAND, RADIALDIV, APSMOOTH, DESTTO x3, ROUTE x3 PASS; TAILWHEEL FAIL (1); MISSIONFEAS FAIL (2) (3d: no TAXI-HOME after the roll-out, not on the stand, 920 m)
+   A4/B1: the two traces are THE SAME on both trees (the CSVs are byte-identical, 51 lines): rejected-takeoff at t 5 s, phases ABORT@0 STOPPED@0: 'out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed' (run needed 407 m of 746.1)
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
 Tree A: build rc 0 (testing only, never committed)
