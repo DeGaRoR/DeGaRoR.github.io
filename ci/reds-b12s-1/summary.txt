@@ -1,5 +1,5 @@
 RUNNING reds-b12s-1: batch 4 of 8 since 2026-12-27T12:05:38Z
-CRASHCAM (not run yet)
+CRASHCAM PASS
 CABINFAR (not run yet)
 DMGWALL (not run yet)
 DMGSKIN (not run yet)
@@ -15,4 +15,4 @@ DMGPOD (not run yet)
 DMGGLASS SKIPPED SKIPPED-BROWSER (_dmg_glass_check.js opens Chrome; node-only worker)
 DMGHEAL SKIPPED NOT RUN on A0's word (27 Dec ~11:5xZ): deform-b12c already read GATE DMGHEAL and its --selftest (claude/ci-results-deform-b12c)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 / not run yet 13 of 15
+totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 / not run yet 12 of 15
