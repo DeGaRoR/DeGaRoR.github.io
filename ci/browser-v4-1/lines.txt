@@ -1,0 +1,2 @@
+LINE 1/13 start 13:46:10: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-4
+LINE 1 exit 0 | memory kills 0 | GATE lines: 0
