@@ -1,0 +1,5 @@
+  the user's Cub: ok   HOME > tw_ski          576 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 1536.8 m / 778 m, clear 13.6 m (ground) | td sink 1.44 m/s, 13.6 m/s, run 9 m, off -0.6 m | fuel 26.8 L (313 s)
+  6 the user's Cub HOME > w17: ok   HOME > w17             872 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 373.7 m / 379.1 m, clear 44.3 m (ground) | td sink -0.09 m/s, 15.7 m/s, run 0 m, off -0.5 m | fuel 26.3 L (384 s)
+  ([shard 0/4])
+GATE ALTIPORT: PASS
+SHARD 0/4: 2 of 6 heavy jobs

@@ -1,0 +1,7 @@
+  doctored: ok   HOME > tw_ski          574 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 1536.5 m / 704.6 m, clear 13.6 m (ground) | td sink 1.45 m/s, 13.7 m/s, run 9 m, off -0.5 m | fuel 26.8 L (312 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  6 the user's Cub HOME > w11: FAIL HOME > w11             975 s | dep: turned 147.6 deg, roll 911.6 m in, lift-off 89.7 m | final 337.2 m / 363 m, clear 10.6 m (ground) | td sink 1.08 m/s, 14.1 m/s, run 48 m, off -0.3 m | fuel 25.9 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (436 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+  ([shard 1/4])
+GATE ALTIPORT: FAIL (2)
+SHARD 1/4: 2 of 6 heavy jobs
