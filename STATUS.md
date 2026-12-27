@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 13:53Z
+# WORKER-2 status, 2026-12-27 14:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,6 +10,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
+- **planes-dc3wheel-1**, started 14:04Z: PARTIAL planes-dc3wheel-1 14:24:06: steps 1, 4, 5 done (+ the step-5 extension); step 3 (full dc3r) running on OLD, then NEW; -- WORKER-2's reading: dc3r --quick OLD (clamp 0.25) height 5.48283, V75 min 316.163, Vmax min 351.635; NEW height 5.40006, V75 312.881, Vmax 348.088 (the moved numbers). Ste
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1197,6 +1198,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:25 reds-v3c-2: lines 1-4 done (BUILT FAIL expected, COMMITHYGIENE PASS; TOUR PASS (4 shards), FLIGHTSCRIPT, COMPSTEPS, WETFX-PAGE, LINKFLEX PASS; TAILWHEEL FAIL (1)). Its chain task's timer was about to end, so I stopped that task at line 5's start and restarted v3c-2 at line 5 in a fresh task
 - 13:48 DONE reds-v3c-2 (41bb2d940): REDS V3C 2 DONE: 40 PASS / 4 FAIL / 0 NO VERDICT. FAILs: BUILT (expected), TAILWHEEL (1), DMGTYRE (3), UPDATE (4: the P9 build-tag rows; this build ran in my test worktree). DERIVED list:113 PASS. My queue here is now EMPTY. Held from before, waiting on A0 REDS: reds-full4b-2, reds-fullt4-3/4, deform-v6d, ws641-1
 - 13:53 NEW from A0 REDS: (1) planes-dc3wheel-1 (to come from * Planes; runs first), (2) twbig-ab-1, second half only (v3 a5d7d649b: build, grep -c FLYDIY_BUILD, UPDATE; read). If (1) hasn't come by ~14:03, (2) runs first
+- 14:04 twbig-ab-1 CANCELLED (A0 REDS; never started, branch marked). NEW planes-dc3wheel-1 (* Planes, URGENT for A0: NEW 1f54c4e35 v4 vs OLD 07f051f5d, which is NEW plus the 0.25 tail wheel clamp) STARTED 14:04: steps 1, 4, 5 on both trees, a PARTIAL push, then the two full dc3r runs. Step 2 skipped (REALBAND's --only needs --write)
+- 14:24 planes-dc3wheel-1 PARTIAL pushed: dc3r --quick OLD (0.25 clamp) height 5.483 / V75 316.2 / Vmax 351.6; NEW 5.400 / 312.9 / 348.1. Step 4's twR is read before the clamp (no flags), so the extension ran step 5 on twR > 0.25: Cessna STOL unmoved; Twin Otter v2 moved (V75 -5, Vmax -5). Full dc3r runs (step 3) going
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
