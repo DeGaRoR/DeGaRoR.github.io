@@ -23,7 +23,14 @@
 //      onAfterRender restores matrixWorld bit for bit; the hooks go when the rise ends; the bench (o.game false)
 //      hooks nothing; the stream calls it, the prewarm does not.
 //
-//   node tools/_fades_check.js   -> "GATE FADES: PASS|FAIL", exit 1 on FAIL
+//   6. THE DISCS GO WITH THEIR MODEL (DISCFREE, WS-695, A0 27 Dec: LIVE held 634 MB of old models on the 1060). 20 builds, a model
+//      of 1-4 props each, the one before dropped as app.js's swap drops it (PROP_DISC.drop) unless a cache holds it: after every
+//      build LIVE holds no disc of a dropped model, a dropped disc holds no blades and no raster, a disc LIVE let go of holds no
+//      raster but stays on its (cached) model, a cached model's disc still turns; app.js's swap calls drop for a model no cache
+//      holds, before the new one is built. --selftest: three mutants (drop a no-op, the shift without forget, the swap's call
+//      gone), each must be red.
+//
+//   node tools/_fades_check.js [--selftest]   -> "GATE FADES: PASS|FAIL", exit 1 on FAIL
 'use strict';
 const fs = require('fs');
 const path = require('path');
@@ -242,6 +249,46 @@ const batchMats = CR => { const out = []; CR.root.traverse(o => { if (!o.isBatch
   ok(!!st && /riseAdd\(h\.grp\)/.test(st) && !!stW && /riseAdd\(h\.grp\)/.test(stW), '5 the stream raises what it builds (inline and from the house worker)');
   ok(!!pw && !/riseAdd/.test(pw) && !!pwW && !/riseAdd/.test(pwW), '5 the prewarm (under the roll-out screen) does not (either way)');
 }
+
+// ---- 6. the discs go with their model (DISCFREE) ------------------------------------------------------------------
+function discFree(pdSrc, appSrc, say) {
+  const rq = p => require(p.charAt(0) === '.' ? path.join(ROOT, 'src', 'viewer', p) : p);   // (prop_disc's own require: matlib beside it)
+  const m = { exports: {} }; new Function('module', 'require', 'window', pdSrc)(m, rq, undefined);
+  const P = m.exports, bad = [];
+  const mat = new THREE.MeshBasicMaterial();
+  const bladeMesh = a => { const b = blade(a, 0.1, 0.95, 0.12, null), g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(b.pos, 3)); g.setIndex(b.idx); return new THREE.Mesh(g, mat); };
+  const rootOf = o => { while (o && o.parent) o = o.parent; return o; };
+  const dropped = new Set(), cached = [], made = [];
+  let prev = null;
+  for (let i = 0; i < 20; i++) {
+    const grp = new THREE.Group(); grp.name = 'model' + i; const n = 1 + (i % 4);
+    for (let k = 0; k < n; k++) { const pg = new THREE.Group(); pg.add(bladeMesh(0), bladeMesh(Math.PI)); grp.add(pg);
+      const c = P.make(THREE, pg, null, [1, 0, 0]); if (c) { pg.userData.disc = c; made.push({ c, grp }); } }
+    if (prev) { if (cached.includes(prev)) {} else { P.drop(prev); dropped.add(prev); } }
+    if (i % 5 === 0) cached.push(grp);   // a key's model: built once, kept, never dropped
+    prev = grp;
+    for (const c of P.live()) { const r = rootOf(c.mesh); if (!c.mesh.parent || dropped.has(r)) { bad.push('build ' + i + ': LIVE holds a disc of a dropped model (' + (r && r.name) + ')'); break; } }
+  }
+  for (const { c, grp } of made) { const h = c.held ? c.held() : { data: true, blades: 1, live: true };
+    if (dropped.has(grp)) { if (h.blades || h.data || h.live) { bad.push('a dropped model\'s disc still holds ' + JSON.stringify(h) + ' (' + grp.name + ')'); break; } }
+    else if (!h.live && h.data) { bad.push('a disc LIVE let go of still holds its raster (' + grp.name + ')'); break; }
+    else if (!h.live && !c.mesh.parent) { bad.push('a disc LIVE let go of left its (kept) model (' + grp.name + ')'); break; } }
+  { const k = made.find(x => x.grp === cached[0]); if (!k || !k.c.mesh.parent) bad.push('the first cached model lost its disc');
+    else { k.c.update(2400, 1.0, 1, 0); if (!k.c.mesh.visible) bad.push('a cached model\'s disc no longer turns after LIVE let go of it'); } }
+  const sw = lift(appSrc, '    if (model) {\n      if (window.CABIN_FAR) CABIN_FAR.drop(model);', '    model = buildModel(key, def);');
+  if (!sw || !/PROP_DISC\.drop\(model\.grp\)/.test(sw) || !/!Object\.keys\(modelCache\)\.some\(k => modelCache\[k\] === model\)/.test(sw)) bad.push('app.js\'s model swap does not drop the discs of a model no cache holds, before the new build');
+  if (say) { ok(!bad.length, '6 20 builds (1-4 props each, every 5th cached): LIVE never holds a disc of a dropped model; a dropped disc holds no blades or raster; a disc LIVE let go of keeps no raster and stays on its kept model, still turning; app.js\'s swap drops a model no cache holds', bad[0] || (made.length + ' discs, ' + dropped.size + ' models dropped, LIVE ' + P.live().length)); }
+  return bad;
+}
+{ const pdSrc = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'prop_disc.js'), 'utf8'), appSrc = read('app.js');
+  discFree(pdSrc, appSrc, true);
+  if (process.argv.includes('--selftest')) {
+    const M = [['drop a no-op', s => s.replace('if (c && c.dispose) c.dispose(); }', '}'), null],
+               ['the shift without forget', s => s.replace('LIVE.shift().forget();', 'LIVE.shift();'), null],
+               ['the swap\'s call gone', null, s => s.replace(/      if \(typeof PROP_DISC !== 'undefined' && PROP_DISC\.drop[^\n]*\n/, '')]];
+    for (const [name, mp, ma] of M) { const p2 = mp ? mp(pdSrc) : pdSrc, a2 = ma ? ma(appSrc) : appSrc;
+      const inert = (mp && p2 === pdSrc) || (ma && a2 === appSrc), r = inert ? [] : discFree(p2, a2, false);
+      ok(!inert && r.length > 0, '6 selftest: ' + name + ' is red', inert ? 'INERT: the mutant changed nothing' : r[0]); } } }
 
 console.log('GATE FADES: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

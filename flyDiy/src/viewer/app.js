@@ -10081,6 +10081,11 @@
     curKey = key;
     if (model) {
       if (window.CABIN_FAR) CABIN_FAR.drop(model);
+      // DISCFREE (WS-695, A0 27 Dec): the model that goes takes its propeller discs with it - PROP_DISC kept each control, and by its
+      // blades the WHOLE model, alive (the 1060's heap: 634 MB, up to 16 old aeroplanes). A cached model (a key's, built once, shown
+      // again) keeps its discs: only a model no cache holds is gone for good. This swap is every path a model leaves by (a garage
+      // load, a roll-out, back to the shed, a respawn: all setAircraft); the parked planes make no disc
+      if (typeof PROP_DISC !== 'undefined' && PROP_DISC.drop && !Object.keys(modelCache).some(k => modelCache[k] === model)) PROP_DISC.drop(model.grp);
       craft.remove(model.grp);
       // G2400 (FREIGHT-STRAP): the strapped load's group is not the model's to give back (fsSync hangs it on the new one)
       try { if (FST.flight && FST.flight.parent) FST.flight.parent.remove(FST.flight); } catch (e) {}
