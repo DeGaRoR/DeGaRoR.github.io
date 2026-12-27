@@ -1,4 +1,4 @@
-RUNNING ws546w-1: branch 8fee50c6ff (ws546-world-test-2): 6 PASS / 2 FAIL / 0 NO VERDICT of 17 gates (4 of 13 of the rest run)
+RUNNING ws546w-1: branch 8fee50c6ff (ws546-world-test-2): 7 PASS / 2 FAIL / 0 NO VERDICT of 17 gates (5 of 13 of the rest run)
   RWYKIT re-run on 8fee50c6ff (6e8065ce50 + the gate moved to WS-546's 2-12 deg slope); the 12 not yet run, all on 8fee50c6ff, --jobs=1 each alone, COMMITHYGIENE before the build; EDITFAST, UILAYER, ALTIPORT, ROUTE stand from 6e8065ce50 (26 Dec; the new commit changes only _rwykit_check.js), their base runs on e1957d192a say NEW or same.
 
 == GATE lines, branch 8fee50c6ff (the rest):
@@ -6,7 +6,7 @@ GATE COMMITHYGIENE: PASS
 GATE RWYKIT: PASS
 GATE APPROACH: PASS
 GATE PREMISES: PASS
-ZONES: pending
+GATE ZONES: PASS
 PREMCOOK: pending
 CITYCOOK: pending
 CONTRACTS: pending
