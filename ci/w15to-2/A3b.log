@@ -1,0 +1,400 @@
+===== LINE A3b (Tree A, budget 6900s) 2026-12-27T18:52:39Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONFEAS,ONEWAYLAND,APSMOOTH,DESTTO,ROUTE,TAILWHEEL,RADIALDIV
+[run_gates] 0/11 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 330 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 360 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 390 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 420 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 450 s
+[run_gates] 0/11 jobs done · running TAILWHEEL 480 s
+[run_gates] 1/11 jobs done · running RADIALDIV 14 s, MISSIONFEAS 14 s
+[run_gates] 1/11 jobs done · running RADIALDIV 44 s, MISSIONFEAS 44 s
+[run_gates] 1/11 jobs done · running RADIALDIV 74 s, MISSIONFEAS 74 s
+[run_gates] 1/11 jobs done · running RADIALDIV 104 s, MISSIONFEAS 104 s
+[run_gates] 1/11 jobs done · running RADIALDIV 134 s, MISSIONFEAS 134 s
+[run_gates] 1/11 jobs done · running RADIALDIV 164 s, MISSIONFEAS 164 s
+[run_gates] 1/11 jobs done · running RADIALDIV 194 s, MISSIONFEAS 194 s
+[run_gates] 1/11 jobs done · running RADIALDIV 224 s, MISSIONFEAS 224 s
+[run_gates] 1/11 jobs done · running RADIALDIV 254 s, MISSIONFEAS 254 s
+[run_gates] 2/11 jobs done · running RADIALDIV 284 s, DESTTO/0 19 s
+[run_gates] 2/11 jobs done · running RADIALDIV 314 s, DESTTO/0 49 s
+[run_gates] 2/11 jobs done · running RADIALDIV 344 s, DESTTO/0 79 s
+[run_gates] 2/11 jobs done · running RADIALDIV 374 s, DESTTO/0 109 s
+[run_gates] 2/11 jobs done · running RADIALDIV 404 s, DESTTO/0 139 s
+[run_gates] 2/11 jobs done · running RADIALDIV 434 s, DESTTO/0 170 s
+[run_gates] 2/11 jobs done · running RADIALDIV 464 s, DESTTO/0 200 s
+[run_gates] 2/11 jobs done · running RADIALDIV 494 s, DESTTO/0 230 s
+[run_gates] 2/11 jobs done · running RADIALDIV 525 s, DESTTO/0 260 s
+[run_gates] 2/11 jobs done · running RADIALDIV 555 s, DESTTO/0 290 s
+[run_gates] 2/11 jobs done · running RADIALDIV 585 s, DESTTO/0 320 s
+[run_gates] 2/11 jobs done · running RADIALDIV 615 s, DESTTO/0 350 s
+[run_gates] 2/11 jobs done · running RADIALDIV 645 s, DESTTO/0 380 s
+[run_gates] 2/11 jobs done · running RADIALDIV 675 s, DESTTO/0 410 s
+[run_gates] 2/11 jobs done · running RADIALDIV 705 s, DESTTO/0 440 s
+[run_gates] 2/11 jobs done · running RADIALDIV 735 s, DESTTO/0 470 s
+[run_gates] 2/11 jobs done · running RADIALDIV 765 s, DESTTO/0 500 s
+[run_gates] 2/11 jobs done · running RADIALDIV 795 s, DESTTO/0 530 s
+[run_gates] 3/11 jobs done · running RADIALDIV 825 s, DESTTO/1 29 s
+[run_gates] 3/11 jobs done · running RADIALDIV 855 s, DESTTO/1 59 s
+[run_gates] 3/11 jobs done · running RADIALDIV 885 s, DESTTO/1 89 s
+=== RADIALDIV ===
+GATE RADIALDIV: PASS
+[run_gates] 4/11 jobs done · running DESTTO/1 119 s, DESTTO/2 25 s
+[run_gates] 4/11 jobs done · running DESTTO/1 149 s, DESTTO/2 55 s
+[run_gates] 4/11 jobs done · running DESTTO/1 179 s, DESTTO/2 85 s
+[run_gates] 4/11 jobs done · running DESTTO/1 209 s, DESTTO/2 115 s
+[run_gates] 4/11 jobs done · running DESTTO/1 239 s, DESTTO/2 145 s
+[run_gates] 4/11 jobs done · running DESTTO/1 270 s, DESTTO/2 175 s
+[run_gates] 4/11 jobs done · running DESTTO/1 300 s, DESTTO/2 205 s
+[run_gates] 4/11 jobs done · running DESTTO/1 330 s, DESTTO/2 235 s
+[run_gates] 4/11 jobs done · running DESTTO/1 360 s, DESTTO/2 265 s
+[run_gates] 4/11 jobs done · running DESTTO/1 390 s, DESTTO/2 295 s
+[run_gates] 4/11 jobs done · running DESTTO/1 420 s, DESTTO/2 325 s
+[run_gates] 4/11 jobs done · running DESTTO/1 450 s, DESTTO/2 355 s
+[run_gates] 4/11 jobs done · running DESTTO/1 480 s, DESTTO/2 385 s
+[run_gates] 4/11 jobs done · running DESTTO/1 510 s, DESTTO/2 415 s
+[run_gates] 4/11 jobs done · running DESTTO/1 540 s, DESTTO/2 445 s
+[run_gates] 5/11 jobs done · running DESTTO/1 570 s, ROUTE/0 8 s
+[run_gates] 5/11 jobs done · running DESTTO/1 600 s, ROUTE/0 38 s
+[run_gates] 5/11 jobs done · running DESTTO/1 630 s, ROUTE/0 68 s
+[run_gates] 5/11 jobs done · running DESTTO/1 660 s, ROUTE/0 98 s
+[run_gates] 5/11 jobs done · running DESTTO/1 690 s, ROUTE/0 128 s
+[run_gates] 5/11 jobs done · running DESTTO/1 720 s, ROUTE/0 158 s
+[run_gates] 5/11 jobs done · running DESTTO/1 750 s, ROUTE/0 188 s
+[run_gates] 5/11 jobs done · running DESTTO/1 780 s, ROUTE/0 218 s
+[run_gates] 5/11 jobs done · running DESTTO/1 810 s, ROUTE/0 248 s
+[run_gates] 5/11 jobs done · running DESTTO/1 840 s, ROUTE/0 278 s
+[run_gates] 5/11 jobs done · running DESTTO/1 870 s, ROUTE/0 308 s
+[run_gates] 6/11 jobs done · running ROUTE/0 339 s, ROUTE/1 28 s
+[run_gates] 6/11 jobs done · running ROUTE/0 369 s, ROUTE/1 58 s
+[run_gates] 7/11 jobs done · running ROUTE/1 88 s, ROUTE/2 8 s
+[run_gates] 7/11 jobs done · running ROUTE/1 118 s, ROUTE/2 38 s
+[run_gates] 7/11 jobs done · running ROUTE/1 148 s, ROUTE/2 68 s
+[run_gates] 7/11 jobs done · running ROUTE/1 178 s, ROUTE/2 98 s
+[run_gates] 7/11 jobs done · running ROUTE/1 208 s, ROUTE/2 128 s
+[run_gates] 7/11 jobs done · running ROUTE/1 238 s, ROUTE/2 158 s
+[run_gates] 7/11 jobs done · running ROUTE/1 268 s, ROUTE/2 188 s
+[run_gates] 7/11 jobs done · running ROUTE/1 298 s, ROUTE/2 218 s
+[run_gates] 7/11 jobs done · running ROUTE/1 328 s, ROUTE/2 248 s
+[run_gates] 7/11 jobs done · running ROUTE/1 358 s, ROUTE/2 278 s
+[run_gates] 7/11 jobs done · running ROUTE/1 388 s, ROUTE/2 308 s
+[run_gates] 9/11 jobs done · running ONEWAYLAND 27 s
+[run_gates] 9/11 jobs done · running ONEWAYLAND 57 s
+=== ONEWAYLAND ===
+4680 of 4680 land the named way
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 2 back the way it came, 8 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== TAILWHEEL ===
+A. THE STEERABLE WHEEL (law 1)
+  ok   A1 the Cub pivots 180 deg on the brake in 4.73 s, the CG within 0.19 spans (<= 2), broken out at 1.25 s
+  ok   A1 ...released, it re-locks (4.52 s) and rolls straight (7.9 deg < 10)
+  ok   A2 cub: a brake-free 180 deg on full rudder and power in 4.28 s (< 20), the circle 2.07 m
+  ok   A2 jodel: a brake-free 180 deg on full rudder and power in 4.2 s (< 20), the circle 1.98 m
+  ok   A2 rufus: a brake-free 180 deg on full rudder and power in 3.35 s (< 20), the circle 1.66 m
+  ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.33 deg, the roll-out 6.74 deg, the touchdown 1 m/s
+  ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.92 deg, the roll-out 4.73 deg, the touchdown 1.49 m/s
+  ok   A3 rufus: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.75 deg, the roll-out 0.99 deg, the touchdown 0.37 m/s
+B. THE LOCKABLE WHEEL (law 2, the DC-3)
+  ok   B locked: the DC-3's full-power roll holds 0.24 deg / 0.27 m (< 2, < 2), never castoring
+  ok   B unlocked: the brake pivot turns 180 deg in 16.37 s (< 40)
+C. FIXED AND THE SKID (laws 3, 4), the Tiger Moth-alike
+  ok   C the skid build stands on its shoe (law 4)
+  ok   C the skid stops it from 12 m/s on grass, no brake, in 62.43 m / 13.5 s (the wheel's 123.2 m / 21.18 s)
+  ok   C ...on pavement in 65.36 m (its wheel's 228.36 m: the mains roll further there, the shoe drags harder)
+  ok   C fixed: the take-off roll 7.23 deg (< 10)
+D. TWIN BOOMS, A TAILWHEEL A BOOM
+  ok   D it stands on both tail contacts (clear [0,0] m) and both mains, deck 4.58 deg
+  ok   D it rolls straight at full power (0.04 deg)
+  ok   D it turns 180 deg on the brake in 4.52 s within 0.25 spans
+  ok   D it flies HOME's circuit and lands (1.43 m/s), the roll-out 0.56 deg
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 1.29 deg tail-down
+  ok   E it turns 180 deg on the brake in 5.85 s within 0.24 spans
+  ok   E it takes off, flies HOME's circuit and lands (2.14 m/s), the roll-out 0.53 deg (< 20)
+F. THE INVERTED V'S CONTROLS AND VOLUMES
+  ok   F 25 deg: dYaw/dr 8142 (twin conv 5478), dPitch/de 16133 (11398), x-talk 1.0 %
+  ok   F 25 deg: S 5.99 m2, the design check's Vh 0.922 (pass) Vv 0.032 (pass) on its projections
+  ok   F 35 deg: dYaw/dr 10768 (twin conv 5478), dPitch/de 14097 (11398), x-talk 0.5 %
+  ok   F 35 deg: S 3.58 m2, the design check's Vh 0.45 (pass) Vv 0.035 (pass) on its projections
+  ok   F 45 deg: dYaw/dr 17057 (twin conv 5478), dPitch/de 15576 (11398), x-talk 0.3 %
+  ok   F 45 deg: S 4.81 m2, the design check's Vh 0.45 (pass) Vv 0.072 (pass) on its projections
+  ok   F 55 deg: dYaw/dr 27611 (twin conv 5478), dPitch/de 17551 (11398), x-talk 0.1 %
+  ok   F 55 deg: S 7.30 m2, the design check's Vh 0.45 (pass) Vv 0.147 (pass) on its projections
+G. OLD SAVES
+  ok   G a spec's twSwivel: true clamps to twMode 'lock' (lock)
+  ok   G no key: the steerable wheel (params.twMode absent = law 1)
+  ok   G the Cub saved with s2Steer 0 / 1 / 2 loads as steerable / steerable / lock
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  ok   I down & out: turns 180 deg on the brake in 6.25 s within 0.24 spans
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & in: turns 180 deg on the brake in 15.63 s within 0.37 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (2.12 m/s), the roll-out 0.42 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & out: turns 180 deg on the brake in 6.67 s within 0.26 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (2 m/s), the roll-out 0.52 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+J. THE PUSHER WITH THE A (the chooser's path)
+  ok   J the A on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.35 m, Vv 0.031 Vh 0.489, the deck 6.33 deg (named, not counted: join: prop: through the wing (15 of 288 points) | stance: three-point deck 6.33 deg (7-17))
+  ok   J the inverted V on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.41 m, Vv 0.031 Vh 0.489, the deck 9.82 deg (named, not counted: join: prop: through the wing (15 of 288 points))
+H. THE INVERTED V'S HARDWARE
+  ok   H down & in build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & in Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & in build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 19 mm
+  ok   H down & out build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & out Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & out build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 19 mm / 18 mm
+  ok   H up & in build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & in Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 34 mm
+  ok   H up & in build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+  ok   H up & out build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & out Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 34 mm / 33 mm
+  ok   H up & out build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+K. THE V HUNG DOWN ON A SINGLE BOOM (LAZAIR)
+  ok   K1 the drawn V at -25 deg: the panels mirrored true, the tips 0.826,-0.465,-1.834 / -0.826,-0.465,-1.834 under the root (-0.047), a wheel contact under each true (-0.826,-0.595,-1.834 / 0.826,-0.595,-1.834), the fin layer stood down
+  ok   K1 the join: tail.type v, vAngle -25, Svt 1.6589 m2 = the drawn panels' 1.6589 m2 
+  ok   K1 the drawn ruddervators' trailing edges to port on dr > 0: 19 mm / 19 mm
+  ok   K2 the V at +30 deg: dPitchUp/de 22008 (> 0), dYawLeft/dr 13844 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw 0.0e+0 roll 2.3e-13
+  ok   K2 the V at -30 deg: dPitchUp/de 21811 (> 0), dYawLeft/dr 14089 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw -5.7e-14 roll 8.0e-13
+  ok   K2 the tail's sideslip roll couple at 30 deg: up -182.8, hung down 222.8 N m (opposite signs)
+  ok   K2 the V at +55 deg: dPitchUp/de 23841 (> 0), dYawLeft/dr 36843 (> 0), the rudder's pitch 1.3 % (< 2), at zero input yaw -5.7e-14 roll 6.3e-13
+  ok   K2 the V at -55 deg: dPitchUp/de 23036 (> 0), dYawLeft/dr 37216 (> 0), the rudder's pitch 1.6 % (< 2), at zero input yaw 0.0e+0 roll 5.7e-13
+  ok   K2 the tail's sideslip roll couple at 55 deg: up -612.8, hung down 784.3 N m (opposite signs)
+  ok   K3 off: no tip contact - the Chinook's one tailwheel on the centreline (z 0.000), no vTip, no tw2, no extra wheels
+  ok   K3 as the tail wheel: the tail contacts are the two tips (z -0.826 / 0.826, drawn x -0.826 / 0.826), 2 tail nodes, no other
+  ok   K3 as the tail wheel: it stands on its mains and both tip wheels, clear 0.000 / -0.000 / -0.000 / -0.000 m (< 0.03), nothing else down (none)
+  ok   K3 extra wheels on the Cessna's tricycle: two more contacts at the tips (5.50,0.49,-0.82 / 5.50,0.49,0.82), castoring, the nose wheel and the mains where they were
+  ok   K4 vtD 0.30 / vtFork 0.10: the drawn wheel R 0.15 / 0.15, its hub -120 mm, the flown contact R 0.15, -120 mm (-120 each)
+  ok   K5 the Chinook as a Lazair: it stands on its two tip wheels (the V at -25 deg, clear [0,0] m), deck 1.34 deg tail-down
+  ok   K5 it turns 180 deg on the brake in 7.1 s within 0.19 spans
+  ok   K5 it takes off, flies HOME's circuit and lands (0.85 m/s), the roll-out 0.58 deg (< 20)
+K9-K10. THE SWIVEL ON ITS AXIS (WS-076)
+  ok   K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out 2x (1.18 s), re-engaged 2x (4.59 s), -182 deg, 120 substeps
+  ok   K9 the wheel on its cylinder's line after every substep: 0 mm off (< 1; the hold's worst correction 0.053899999999999997 mm), the stroke 189.56 mm
+  ok   K9 the fork's angle (out.twAng) steps under 2 deg a substep: 1.7127000000000001 deg worst, 1.7127000000000001 at the breakout and the re-engage
+  ok   K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (3 of 3), the slider and the collar turn by the solver's fork (2 of 2)
+  ok   K10 the Cub's take-off roll never castors (no breakout): the castor's own constants (wRl, E) cannot touch it - b3727dd2133a848a = b3727dd2133a848a
+  ok   K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - a481009f43bb1191 = a481009f43bb1191
+L. THE FLOWN TAIL WHEEL IS THE DRAWN ONE (b11)
+  ok   L list:1 Piper Cub: the flown tail wheel 0.08 m = the drawn tyre 0.08 m
+  ok   L list:2 Jodel D112: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:8 Chinook: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:9 Stearman-alike: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:10 Tiger Moth-alike: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:11 Camel-alike: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:12 DC-3-alike: the flown tail wheel 0.385 m = the drawn tyre 0.385 m
+  ok   L list:53 Ruckus Solo 103: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:54 Ruckus Back-Country: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:47 Carbon Cub SS: the flown tail wheel 0.1 m = the drawn tyre 0.1 m
+  ok   L list:7 Rufus: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:26 Client Cub: the flown tail wheel 0.08 m = the drawn tyre 0.08 m
+  ok   L list:13 STOL Cub: the flown tail wheel 0.11 m = the drawn tyre 0.11 m
+  ok   L list:17 ugly bi: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:18 mosquito: the flown tail wheel 0.08 m = the drawn tyre 0.08 m
+  ok   L list:48 Piper Cub, J-3 chord: the flown tail wheel 0.08 m = the drawn tyre 0.08 m
+  ok   L list:90 Jodel D112, the D.112 wing (jodel_geo): the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:57 PC-6 Turbo Porter: the flown tail wheel 0.17 m = the drawn tyre 0.17 m
+  ok   L list:97 LS4-alike: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:103 Christen Eagle: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:105 Mini-Max: the flown tail wheel 0.07 m = the drawn tyre 0.07 m
+  ok   L list:106 Spitfire (WIP): the flown tail wheel 0.13 m = the drawn tyre 0.13 m
+  ok   L list:107 Chinook STOL: the flown tail wheel 0.135 m = the drawn tyre 0.135 m
+  ok   L list:125 The Bee: the flown tail wheel 0.125 m = the drawn tyre 0.125 m
+  ok   L list:129 Beaver C-IYUK: the flown tail wheel 0.2 m = the drawn tyre 0.2 m
+  ok   L list:131 race Jojo: the flown tail wheel 0.135 m = the drawn tyre 0.135 m
+  ok   L at least ten listed taildraggers read (26)
+(496 s)
+GATE TAILWHEEL: FAIL (1)
+(exit code 1)
+=== DESTTO ===
+--- shard 0/3 (530.6 s) ---
+ltd:cub: ok (308 s) [shard 0/3]
+  air:cub: ok (61 s) [shard 0/3]
+  air:metal: ok (154 s) [shard 0/3]
+DESTTO: 0 failure(s), 530 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (872.3 s) ---
+ltd:metal: ok (458 s) [shard 1/3]
+  ltd:jodel: ok (334 s) [shard 1/3]
+  store:cub: ok (79 s) [shard 1/3]
+DESTTO: 0 failure(s), 872 s [shard 1/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+--- shard 2/3 (467.1 s) ---
+ltd:floats: ok (251 s) [shard 2/3]
+  ltd:twinFloats: ok (216 s) [shard 2/3]
+DESTTO: 0 failure(s), 467 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+=== ROUTE ===
+--- shard 0/3 (390.8 s) ---
+model: ok
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 978 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:cub: ok (134 s) [shard 0/3]
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest: ok (131 s) [shard 0/3]
+  fly:cub/student: WP1 62 m of 150, +3.5 m
+  fly:cub/student: WP2 157 m of 249, -5.6 m
+  fly:cub/student: WP3 33 m of 150, +0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.1 m
+  fly:cub/student: WP5 0 m of 150, +1.5 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 989 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.18 m/s past); route 80-669 s, min 151 m agl, reversals 53.5/45.0
+  persona:student: ok (111 s) [shard 0/3]
+ROUTE: 0 failure(s), 390 s [shard 0/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (408.0 s) ---
+fly:jodel: WP1 48 m of 150, +3.0 m
+  fly:jodel: WP2 134 m of 225, -5.9 m
+  fly:jodel: WP3 30 m of 150, -0.3 m
+  fly:jodel: WP4 19 m of 150, -0.5 m
+  fly:jodel: WP5 0 m of 150, +1.3 m
+  fly:jodel: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>LOITER in 794 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.56 m/s past); route 102-644 s, min 151 m agl, reversals 1.7/1.9
+  fly:jodel: ok (174 s) [shard 1/3]
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest-air: ok (126 s) [shard 1/3]
+  fly:cub/hamfist: WP1 52 m of 150, +1.5 m
+  fly:cub/hamfist: WP2 109 m of 195, -5.5 m
+  fly:cub/hamfist: WP3 24 m of 150, -1.1 m
+  fly:cub/hamfist: WP4 17 m of 150, -1.9 m
+  fly:cub/hamfist: WP5 0 m of 150, +0.7 m
+  fly:cub/hamfist: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 980 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.36 m/s past); route 82-666 s, min 149 m agl, reversals 104.7/87.5
+  persona:hamfist: ok (108 s) [shard 1/3]
+ROUTE: 0 failure(s), 408 s [shard 1/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+--- shard 2/3 (311.4 s) ---
+fly:metal: WP1 103 m of 174, +4.9 m
+  fly:metal: WP2 307 m of 414, -9.3 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 728 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.58 m/s past); route 84-446 s, min 151 m agl, reversals 2.2/3.5
+  fly:metal: ok (198 s) [shard 2/3]
+  fly:cub/club: WP1 52 m of 150, +3.0 m
+  fly:cub/club: WP2 121 m of 209, -5.5 m
+  fly:cub/club: WP3 27 m of 150, -0.4 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 981 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-665 s, min 151 m agl, reversals 5.3/4.3
+  persona:club: ok (113 s) [shard 2/3]
+ROUTE: 0 failure(s), 311 s [shard 2/3]
+GATE ROUTE: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+[run_gates] 10/11 jobs done · running APSMOOTH 4 s
+[run_gates] 10/11 jobs done · running APSMOOTH 34 s
+[run_gates] 10/11 jobs done · running APSMOOTH 64 s
+[run_gates] 10/11 jobs done · running APSMOOTH 95 s
+[run_gates] 10/11 jobs done · running APSMOOTH 125 s
+[run_gates] 10/11 jobs done · running APSMOOTH 155 s
+[run_gates] 10/11 jobs done · running APSMOOTH 185 s
+[run_gates] 10/11 jobs done · running APSMOOTH 215 s
+[run_gates] 10/11 jobs done · running APSMOOTH 245 s
+[run_gates] 10/11 jobs done · running APSMOOTH 275 s
+[run_gates] 10/11 jobs done · running APSMOOTH 305 s
+[run_gates] 10/11 jobs done · running APSMOOTH 335 s
+[run_gates] 10/11 jobs done · running APSMOOTH 365 s
+[run_gates] 10/11 jobs done · running APSMOOTH 395 s
+[run_gates] 10/11 jobs done · running APSMOOTH 425 s
+[run_gates] 10/11 jobs done · running APSMOOTH 455 s
+[run_gates] 10/11 jobs done · running APSMOOTH 485 s
+[run_gates] 10/11 jobs done · running APSMOOTH 515 s
+[run_gates] 10/11 jobs done · running APSMOOTH 545 s
+[run_gates] 10/11 jobs done · running APSMOOTH 575 s
+[run_gates] 10/11 jobs done · running APSMOOTH 605 s
+[run_gates] 10/11 jobs done · running APSMOOTH 635 s
+[run_gates] 10/11 jobs done · running APSMOOTH 665 s
+[run_gates] 10/11 jobs done · running APSMOOTH 695 s
+[run_gates] 10/11 jobs done · running APSMOOTH 725 s
+[run_gates] 10/11 jobs done · running APSMOOTH 755 s
+[run_gates] 10/11 jobs done · running APSMOOTH 785 s
+[run_gates] 10/11 jobs done · running APSMOOTH 815 s
+[run_gates] 10/11 jobs done · running APSMOOTH 845 s
+[run_gates] 10/11 jobs done · running APSMOOTH 875 s
+[run_gates] 10/11 jobs done · running APSMOOTH 905 s
+[run_gates] 10/11 jobs done · running APSMOOTH 935 s
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.9 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  ok   cub level          HOME,w3: completed, h rms 1.07 m (peak 5), hands da/dr/de 2.5/4/3.75 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.28 s (worst 8.34 m; closing judged), past the plan 4.13 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.5 deg
+  ok   jodel club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.4 deg (tail-up -> lift-off) | air 15 s   2.5 deg (KNOWN: the persona air weave)
+  ok   jodel level        HOME,HOME: completed, h rms 0.73 m (peak 4.99), hands da/dr/de 1.23/1.23/0.62 /min, touch 1.06 Vs, go-arounds 0 | before the capture 48.52 s (worst 121.94 m; closing judged), past the plan 0.55 m (<= 10)
+  ok   c172 expert        roll   3.7 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.7 deg (whole roll) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.8 deg (whole roll) | air 15 s   2.8 deg (KNOWN: the persona air weave)
+  ok   c172 level         HOME,w3: completed, h rms 1.16 m (peak 5), hands da/dr/de 3.45/5.02/2.2 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.42 s (worst 9.03 m; closing judged), past the plan 3.11 m (<= 10)
+  ok   rufus expert       roll   0.4 deg (tail-up -> lift-off) | air 15 s   3.5 deg
+  ok   rufus club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   4.4 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.1 deg (KNOWN: the persona air weave)
+  ok   rufus level        HOME,w3: completed, h rms 1.35 m (peak 4.12), hands da/dr/de 2.88/3.3/0.41 /min, touch 1.21 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 4.12 m (<= 10)
+  ok   mosquito expert    roll   0.9 deg (tail-up -> lift-off) | air 15 s   2.1 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   2.1 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.1 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  ok   mosquito level     HOME,w3: completed, h rms 0.98 m (peak 2.81), hands da/dr/de 1.97/2.76/1.58 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.81 m (<= 10)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 1.43 m, hands da/dr/de 5.87/4.61/0 /min, go-arounds 0, touch 1.07 Vs (never judged)
+GATE APSMOOTH: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+  (265 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+RADIALDIV PASS   889.9 s
+ONEWAYLAND PASS    82.2 s
+TAILWHEEL FAIL   496.4 s
+DESTTO    PASS   872.3 s  [3 shards]
+ROUTE     PASS   408.0 s  [3 shards]
+APSMOOTH  PASS   949.4 s
+MISSIONFEAS FAIL   264.9 s
+total           3963.1 s
+wall            3587.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-27T19:52:26Z

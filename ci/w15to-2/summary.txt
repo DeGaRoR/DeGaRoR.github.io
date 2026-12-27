@@ -1,4 +1,4 @@
-w15to-2: line A3 done 18:52:25
+w15to-2: line A3b done 19:52:26
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
@@ -58,3 +58,19 @@ GATE LINEUP: FAIL (1)
 GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
 GATE PROFILE: PASS
 ===== EXIT 1 2026-12-27T18:52:25Z
+== A3b: ===== LINE A3b (Tree A, budget 6900s) 2026-12-27T18:52:39Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONFEAS,ONEWAYLAND,APSMOOTH,DESTTO,ROUTE,TAILWHEEL,RADIALDIV
+GATE RADIALDIV: PASS
+GATE ONEWAYLAND: PASS
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+GATE DESTTO: PASS
+GATE ROUTE: PASS
+GATE ROUTE: PASS
+GATE ROUTE: PASS
+GATE APSMOOTH: PASS
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+GATE MISSIONFEAS: FAIL (2)
+===== EXIT 1 2026-12-27T19:52:26Z
