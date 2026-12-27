@@ -1,10 +1,10 @@
 # WORKER-8 STATUS
 
 - state: busy: reds-plk-3 line 9 of 13; then floatcg2-2 and truexg-1 (A0 REDS) while plk-3 pauses before line 10
-- updated: 2026-12-27T05:23:33Z (UTC)
+- updated: 2026-12-27T05:23:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-plk-3 (from * A0 REDS) line 4 of 13 (WETFX-PAGE)
+- running job: reds-plk-3 (from * A0 REDS) line 9 of 13 (NIGHTEXPOSURE..LINKFLEX); pauses before line 10 for floatcg2-2 then truexg-1
 - last progress: 05:23Z truexg-1 queued (QUEUED @ 75ca49e3c) after floatcg2-2, ahead of plk-3's lines 10-13; GARAGEBUGS SKIPPED-BROWSER
 - queue: 0a. floatcg2-2 (from * Planes · fleet fixes: floatcg2-1 again on the fixed tree, FCG_SETTLE): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-2 42ef02509 (~70 min); out claude/ci-results-floatcg2-2 - QUEUED @ 494d004e6; moved up by A0 REDS (truexg-1 right after it, ahead of plk-3): starts when reds-plk-3 reaches its hold before line 10
 0a2. truexg-1 (from * A0 REDS): claude/ci-input-truex-g1 9fe28289a (master 129e7b9ce3 + planes-truex-1), A0's strike of 17 gates then ci_input/truexg/job.sh part 1 of 3 (37 gates, card | master); GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js, Chrome); out claude/ci-results-truexg-1 - QUEUED @ 75ca49e3c; right after floatcg2-2; then reds-plk-3 resumes at line 10
