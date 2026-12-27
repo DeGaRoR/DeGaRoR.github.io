@@ -1,9 +1,13 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 2 of 13 lines done; updated 00:46:36Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 13 lines done; updated 01:15:39Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
-DERIVED (7 aeroplanes) pending
+DERIVED list:25 PASS  | GATE DERIVED: PASS
+DERIVED list:6 PASS  | GATE DERIVED: PASS
+DERIVED list:85 PASS  | GATE DERIVED: PASS
+DERIVED list:109 PASS  | GATE DERIVED: PASS
+DERIVED list:131 PASS  | GATE DERIVED: PASS
 WINGFLEX pending (line 03)
 UNIFY pending (line 03)
 WS109 pending (line 03)
@@ -65,4 +69,4 @@ STRESS pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   CLOUDSOFT SKIPPED-BROWSER
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 5 / FAIL 0 / NO VERDICT 0 / SKIPPED 1
