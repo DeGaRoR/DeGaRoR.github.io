@@ -22,3 +22,5 @@ LINE 11/15 start 11:07:39: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 11 exit 0 | memory kills 0 | GATE lines: 6
 LINE 12/15 start 11:08:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTRACTS,FLAPS,CARDFUTURE,GROUNDLIB,UILAYER,REALREFS
 LINE 12 exit 0 | memory kills 0 | GATE lines: 6
+LINE 13/15 start 11:08:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEO,PROPS,SOILWET,MISSIONPROPS,PACE,PICFRESH
+LINE 13 exit 0 | memory kills 0 | GATE lines: 7
