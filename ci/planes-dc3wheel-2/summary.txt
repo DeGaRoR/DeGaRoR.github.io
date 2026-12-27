@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T14:56Z
+PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T14:57Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
@@ -468,62 +468,62 @@ Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && nod
 === STEPS B + C: dc3r --quick at each point (V4 = STEP A's run; C = v4 with that merge reverted alone, git revert -m 1, not pushed) ===
                                 P0            P1            P2            P3            P4            V4            P5            P6            C1            C2            C3
 sha                     b143c9e492    a46ab3b2b2    a664e2272c    97f60c686e    4d9dceeeb9    1f54c4e357     07f051f5d    bf6e2ceba9 rev 6d1d06f83 rev 3e08ce89e rev 44fa965e2
-state                           ok       not run       not run       not run       not run            ok       not run       not run       not run       not run       not run
-height m                     5.483                                                                 5.400                                                                      
-deckDeg                      9.068                                                                 8.699                                                                      
-empty kg                    7889.5                                                                7897.9                                                                      
-V75 min                     316.16                                                                312.88                                                                      
-Vmax min                    351.64                                                                348.09                                                                      
-LD min                       14.55                                                                 14.33                                                                      
-TOgrass min                    214                                                                   214                                                                      
-V75 typ                     315.04                                                                311.75                                                                      
-Vmax typ                    350.90                                                                347.34                                                                      
-LD typ                       14.55                                                                 14.33                                                                      
-TOgrass typ                    236                                                                   235                                                                      
-V75 mtow                    311.24                                                                307.92                                                                      
-Vmax mtow                   348.39                                                                344.81                                                                      
-LD mtow                      14.55                                                                 14.33                                                                      
-TOgrass mtow                   344                                                                   365                                                                      
-gear legDrop                  0.66                                                                  0.66                                                                      
-gear twLeg                       -                                                                     -                                                                      
-gear sink                   absent                                                                absent                                                                      
-gear wheelR                   0.57                                                                  0.57                                                                      
-gear twR                      0.25                                                                 0.385                                                                      
-gear gen.drag.gear        0.671483                                                              0.743149                                                                      
-gear gen.gearDCdA         0.413059                                                              0.484725                                                                      
+state                           ok            ok       not run       not run       not run            ok       not run       not run       not run       not run       not run
+height m                     5.483         5.483                                                   5.400                                                                      
+deckDeg                      9.068         9.068                                                   8.699                                                                      
+empty kg                    7889.5        7889.5                                                  7897.9                                                                      
+V75 min                     316.16        316.16                                                  312.88                                                                      
+Vmax min                    351.64        351.64                                                  348.09                                                                      
+LD min                       14.55         14.55                                                   14.33                                                                      
+TOgrass min                    214           214                                                     214                                                                      
+V75 typ                     315.04        315.04                                                  311.75                                                                      
+Vmax typ                    350.90        350.90                                                  347.34                                                                      
+LD typ                       14.55         14.55                                                   14.33                                                                      
+TOgrass typ                    236           236                                                     235                                                                      
+V75 mtow                    311.24        311.24                                                  307.92                                                                      
+Vmax mtow                   348.39        348.39                                                  344.81                                                                      
+LD mtow                      14.55         14.55                                                   14.33                                                                      
+TOgrass mtow                   344           344                                                     365                                                                      
+gear legDrop                  0.66          0.66                                                    0.66                                                                      
+gear twLeg                       -             -                                                       -                                                                      
+gear sink                   absent        absent                                                  absent                                                                      
+gear wheelR                   0.57          0.57                                                    0.57                                                                      
+gear twR                      0.25          0.25                                                   0.385                                                                      
+gear gen.drag.gear        0.671483      0.671483                                                0.743149                                                                      
+gear gen.gearDCdA         0.413059      0.413059                                                0.484725                                                                      
 
 Cub --quick:
-height m                     2.086                                                                 2.086                                                                      
-deckDeg                      7.224                                                                 7.224                                                                      
-empty kg                     354.9                                                                 354.9                                                                      
-V75 min                     127.45                                                                127.45                                                                      
-Vmax min                    144.45                                                                144.45                                                                      
-LD min                        9.39                                                                  9.39                                                                      
-TOgrass min                     87                                                                    87                                                                      
-V75 typ                     126.90                                                                126.90                                                                      
-Vmax typ                    144.13                                                                144.13                                                                      
-LD typ                        9.39                                                                  9.39                                                                      
-TOgrass typ                     91                                                                    91                                                                      
-V75 mtow                    123.12                                                                123.12                                                                      
-Vmax mtow                   142.04                                                                142.04                                                                      
-LD mtow                       9.39                                                                  9.39                                                                      
-TOgrass mtow                   118                                                                   118                                                                      
+height m                     2.086         2.086                                                   2.086                                                                      
+deckDeg                      7.224         7.224                                                   7.224                                                                      
+empty kg                     354.9         354.9                                                   354.9                                                                      
+V75 min                     127.45        127.45                                                  127.45                                                                      
+Vmax min                    144.45        144.45                                                  144.45                                                                      
+LD min                        9.39          9.39                                                    9.39                                                                      
+TOgrass min                     87            87                                                      87                                                                      
+V75 typ                     126.90        126.90                                                  126.90                                                                      
+Vmax typ                    144.13        144.13                                                  144.13                                                                      
+LD typ                        9.39          9.39                                                    9.39                                                                      
+TOgrass typ                     91            91                                                      91                                                                      
+V75 mtow                    123.12        123.12                                                  123.12                                                                      
+Vmax mtow                   142.04        142.04                                                  142.04                                                                      
+LD mtow                       9.39          9.39                                                    9.39                                                                      
+TOgrass mtow                   118           118                                                     118                                                                      
 
 Beaver (ref dc3) --quick:
-height m                     3.005                                                                                                                                            
-deckDeg                      8.882                                                                                                                                            
-empty kg                    1308.4                                                                                                                                            
-V75 min                     247.47                                                                                                                                            
-Vmax min                    274.53                                                                                                                                            
-LD min                       11.22                                                                                                                                            
-TOgrass min                    147                                                                                                                                            
-V75 typ                     247.09                                                                                                                                            
-Vmax typ                    274.24                                                                                                                                            
-LD typ                       11.22                                                                                                                                            
-TOgrass typ                    155                                                                                                                                            
-V75 mtow                         -                                                                                                                                            
-Vmax mtow                        -                                                                                                                                            
-LD mtow                      11.22                                                                                                                                            
-TOgrass mtow                 20006                                                                                                                                            
+height m                     3.005         3.005                                                                                                                              
+deckDeg                      8.882         8.882                                                                                                                              
+empty kg                    1308.4        1308.4                                                                                                                              
+V75 min                     247.47        247.47                                                                                                                              
+Vmax min                    274.53        274.53                                                                                                                              
+LD min                       11.22         11.22                                                                                                                              
+TOgrass min                    147           147                                                                                                                              
+V75 typ                     247.09        247.09                                                                                                                              
+Vmax typ                    274.24        274.24                                                                                                                              
+LD typ                       11.22         11.22                                                                                                                              
+TOgrass typ                    155           155                                                                                                                              
+V75 mtow                         -             -                                                                                                                              
+Vmax mtow                        -             -                                                                                                                              
+LD mtow                      11.22         11.22                                                                                                                              
+TOgrass mtow                 20006         20006                                                                                                                              
 
 PARTIAL planes-dc3wheel-2 (more points follow)
