@@ -30,3 +30,7 @@
 21:53:43Z b GAMEPREM END GATE GAMEPREM: PASS kills 0
 21:53:45Z b PARKING START
 21:53:51Z b PARKING END GATE PARKING: PASS kills 0
+21:54:07Z HEAD base e1957d192a46e09ff299bcc73bb32e49b884e126
+21:54:10Z build base exit 0 HEAD e1957d192a46e09ff299bcc73bb32e49b884e126
+21:54:10Z base ALTIPORT START
+22:13:04Z PAUSED again for * A0 REDS' deform-ws681a-b ('NOW, A0's first priority'); the branch side is WHOLE (all 13 of the rest run); base ALTIPORT was cut ~24 min in and runs again whole on resume, then base ROUTE
