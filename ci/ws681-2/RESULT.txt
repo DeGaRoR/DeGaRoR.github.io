@@ -1,14 +1,10 @@
-ws681-2 INTERIM (RUNNING): the frames after each impact (count_table.txt; container-only hooked copies of the cores, the ws681-1 scenarios and certificate;
-master's counts are ws681-1's, the same master core and scenarios). Share of the 60 s armed / the flat pass ran, branch (b301fad) - master and armOld:true
-are armed 100 %, the flat pass 0 %, in every impact case:
-              (a) yields, no break     (b) NASA 7/18                      (c) the breaking drop
-  C172R       armed 0 %, flat 100 %    armed 0 %, flat 100 %              armed 0 %, flat 100 %
-  Cub         armed 0 %, flat 100 %    armed 100 % (LOAD), flat 0 %       armed 1 % (scrape), flat 99 %
-  DC-3        armed 0 %, flat 100 %    armed 2 % (scrape), flat 98 %      armed 0 %, flat 100 %
-  postLive (branch): 100 % on C172R (b), (c) and Cub (b), (c) (nSup && breaks); 0 % elsewhere.
-  The end state after the 60 s (positions hash, damage list): branch = master = armOld:true, every case.
-  The Cub (b), ARMLOAD's red row: armed by the LOAD pass, every frame - member #137 wing WR-S1TR, whole (not yielded, not broken), held at 0.544 of its
-  compression cap (Fs -2750.7 N, FC 5059.2 N) on 3595 of 3600 frames: the wreck rests on that wing (cub_b_member.txt). The rule works as written; the
-  gate's "9 of 9" does not allow for a wreck that loads a whole member past ARM_FRAC.
-  (The ms in count_table.txt are from hooked cores beside gate jobs: not the timing - step 3.)
-Step 2 (the DMG set) is running.
+ws681-2 STEP 2 INTERIM (RUNNING), 23 of 40 gates done (step2_sofar.txt):
+- A NEW RED: GATE DMGSKINGPU, its line 72 in dmgskingpu_branch_g3.log:
+    "FAIL  the tear on the read-back places: 92 torn (the CPU's full tear 125): 33 it tore that this still draws (0 more gone here by an event instead), 92 later
+     (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 13.3 mm (the CPU's 8.7 mm) ..."
+  On master (e1957d192a, the same container) DMGSKINGPU PASSES (dmgskingpu_master.log); rerun on the branch it fails again with the same numbers
+  (dmgskingpu_branch_rerun.log): deterministic, from b301fad. (ws681-1's branch 5a89964, part 1 only, passed it: part 2's arm rule is the change.)
+- TREECRASH: the same two checks red as on master (cub/trunk25, metal/trunk0) but their numbers MOVED (master and ws681-1's branch gave the same bits):
+  cub/trunk25 broken 48 -> 54 MOVED on master, "broken p 0.013" (not MOVED) here, work 13668.2 -> 13577.15; metal/trunk0 broken median 142 -> 142.5.
+  The branch changes the trunk crashes' outcome (the arm rule), though no new check goes red there.
+- DMGGEAR, DMGCLUSTERS, DMGDAMP: master's red rows, row for row. 18 PASS.

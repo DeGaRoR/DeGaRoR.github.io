@@ -1,0 +1,10 @@
+=== DMGSKINGPU ===
+  ok    TF-BOUND: three's last ARRAY_BUFFER a drawer's own: no feedback draw writes a buffer bound elsewhere, and three's binding is given back - [{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true},{"n":2,"bad":[],"err":null,"back":true}]
+  58/58 checks
+GATE DMGSKINGPU: PASS
+
+──────── summary ────────
+DMGSKINGPU PASS   103.3 s
+total            103.3 s
+
+BATTERY: PASS
