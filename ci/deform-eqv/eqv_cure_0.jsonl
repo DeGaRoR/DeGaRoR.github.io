@@ -52,3 +52,16 @@
 {"n":106,"f":"spitfire_wip_2026-12-04.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"45c80b51bbf644f4","fin":true}
 {"n":106,"f":"spitfire_wip_2026-12-04.json","c":"cert","m":"tilt","y":7348,"b":2,"br":["MNTTL-S0BL","MNTBR-S0BR"],"h":"5578ebdcc9f2c4c9","fin":true}
 {"n":106,"f":"spitfire_wip_2026-12-04.json","c":"cert","m":"crash","y":18140,"b":12,"br":["MNTTL-CGE","MNTTR-CGE","MNTBL-CGE","MNTBR-CGE","MNTTL-ENGL","MNTBL-ENGL","MNTTR-ENGR","MNTBR-ENGR","VSNL-S0BL","VSNL-S0BR","VSNR-S0BL","VSNR-S0BR"],"h":"0f6e0b38feb61c3c","fin":true}
+{"n":113,"f":"cessna_stol_2026-12-07.json","c":"raw","m":"stand","y":361,"b":0,"br":[],"h":"447847bcd0c21037","fin":true}
+{"n":113,"f":"cessna_stol_2026-12-07.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"f3c4ea1c8eadb371","fin":true}
+{"n":113,"f":"cessna_stol_2026-12-07.json","c":"raw","m":"crash","y":795,"b":13,"br":["S2BL-S3BL","S2BR-S3BR","S2TL-S3TL","S2TR-S3TR","S2TL-S3BL","S2TR-S3BR","S2TL-S3TR","S2TR-S3TL","S2BL-S3BR","S2BR-S3BL","HTL-S6BL","HTR-S6BR","HB-HB"],"h":"9c61725967e35cd2","fin":true}
+{"n":113,"f":"cessna_stol_2026-12-07.json","c":"cert","m":"stand","y":361,"b":0,"br":[],"h":"447847bcd0c21037","fin":true}
+{"n":113,"f":"cessna_stol_2026-12-07.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"f3c4ea1c8eadb371","fin":true}
+{"n":113,"f":"cessna_stol_2026-12-07.json","c":"cert","m":"crash","y":25875,"b":100,"br":["S1BL-S2TL","S1BR-S2TR","S2BL-S3BL","S2BR-S3BR","S2TL-S3TL","S2TR-S3TR","S2TL-S3BL","S2TR-S3BR","S2TL-S3TR","S2TR-S3TL","S2BL-S3BR","S2BR-S3BL","MNTTL-ENGL","MNTBL-ENGL","MNTTR-ENGR","MNTBR-ENGR","MNTBL-S0BR","MNTBR-S0BL","WF-S1TR","WF-S0TR","WF-S1BR","WF-S1TL","WR-S2TR","WR-S1TR","WR-S2BR","WR-S2TL","WR-WF","WR-WR","WF-WR","SFTR-WF","SFTR-WR","SFTR-WF","SFTR-WR","SFTR-WB","SFTR-WB","WF-S1TL","WF-S0TL","WF-S1BL","WF-S1TR","WR-S2TL","+60"],"h":"0f6572b97b080c7c","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"1c0ae7b640e83345","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"8e33d40881abac6b","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"raw","m":"crash","y":451,"b":0,"br":[],"h":"d46c2778fec21f4f","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"1c0ae7b640e83345","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"8e33d40881abac6b","fin":true}
+{"n":126,"f":"baron_2026-12-20.json","c":"cert","m":"crash","y":3384,"b":6,"br":["TW-S0BL","TW-S0BR","TW-S0TL","TW-S0TR","TW-S1BL","TW-S1BR"],"h":"9d7d10474621c2c2","fin":true}
+{"done":true,"shard":" [shard 0/4]"}
