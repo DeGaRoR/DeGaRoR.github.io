@@ -1,0 +1,7 @@
+RUNNING PERF WS637 RECUT 1 (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+perf-ws637-recut-1: ref f9a42c5593f93ee3b32ca56052aeb401334f97f5; perf-ws637-recut-1 (A0 / Perf Lead via A0 REDS, needs Chromium): claude/perf-ws637-recut-1 f9a42c559, a fresh detached worktree, built (never committed); CLOUD,GARAGEFIRST --jobs=1; on any FAIL the same gate again on a211f6c89 (claude/scratch-reds-t28-trial-1) in its own fresh worktree, built; a SKIP is listed as a skip; 2 gates in 2 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L02.log (one per line), R_<gate>.log (retries).
+
+
+# one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
+  CLOUD            NOT RUN YET
+  GARAGEFIRST      NOT RUN YET
