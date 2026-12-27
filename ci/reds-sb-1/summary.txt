@@ -1,4 +1,4 @@
-RUNNING reds-sb-1 on WORKER-4: line 03 of 8 done; so far PASS 4 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-sb-1 on WORKER-4: line 04 of 8 done; so far PASS 9 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
 ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -7,11 +7,11 @@ COCKPITCTL               GATE COCKPITCTL: PASS   [line03.log]
 COOL                     GATE COOL: PASS   [line03.log]
 DASH                     GATE DASH: PASS   [line03.log]
 DMGDETERMINISM           GATE DMGDETERMINISM: FAIL   [line03.log]
-ELEC                     (not run yet)
-ENGCONFIG                (not run yet)
-ENGINEDIALS              (not run yet)
-ENGN                     (not run yet)
-FLOATSCLASSIC            (not run yet)
+ELEC                     GATE ELEC: PASS   [line04.log]
+ENGCONFIG                GATE ENGCONFIG: PASS   [line04.log]
+ENGINEDIALS              GATE ENGINEDIALS: PASS   [line04.log]
+ENGN                     GATE ENGN: PASS   [line04.log]
+FLOATSCLASSIC            GATE FLOATSCLASSIC: PASS   [line04.log]
 FLOATSCLASSIC-WATER      (not run yet)
 FLOWNBAKE                (not run yet)
 GAUGECULL                (not run yet)
