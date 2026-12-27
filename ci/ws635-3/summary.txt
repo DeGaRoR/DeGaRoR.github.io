@@ -1,33 +1,34 @@
-RUNNING ws635-3: 31 PASS / 3 FAIL / 0 SKIP / 46 NO VERDICT or not yet printed of 80 node gates (ref 02741aa41a)
+RUNNING ws635-3: 74 PASS / 5 FAIL / 0 SKIP / 1 NO VERDICT or not yet printed of 80 node gates (ref 02741aa41a)
   run as written in t28/ws635-3.txt @ c9566c6a22 (claude/reds-full-jobs): a fresh detached worktree, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
 
 == part (g) ws635-3 (claude/ready/ws635-3; ws635-2 merged onto master d33acdc92a): ref 02741aa41a8cb3321f106caf013ca285500d3208
   19:26:14Z HEAD 02741aa41a8cb3321f106caf013ca285500d3208 (fresh detached worktree)
   19:26:18Z build exit 0 HEAD 02741aa41a8cb3321f106caf013ca285500d3208
+  20:42:17Z gates done, OOM kills 3
 GATE SOILWET: PASS
 GATE RAIN: PASS
 GATE TREEHIT: PASS
 GATE COVER: PASS
-GATE PIERS: NO VERDICT (no GATE line)
-GATE HITBOX: NO VERDICT (no GATE line)
-GATE OBSTFRAME: NO VERDICT (no GATE line)
-GATE SCENES: NO VERDICT (no GATE line)
+GATE PIERS: PASS
+GATE HITBOX: PASS
+GATE OBSTFRAME: PASS
+GATE SCENES: PASS
 GATE CLIMATE: PASS
 GATE ATMO: PASS
 GATE FMIST: PASS
 GATE CLOUDGHOST: PASS
 GATE PROGRAMS: PASS
-GATE SHADOWSKY: NO VERDICT (no GATE line)
-GATE HANGARVIEW: NO VERDICT (no GATE line)
+GATE SHADOWSKY: PASS
+GATE HANGARVIEW: PASS
 GATE DMGSCAR: FAIL (2 of 111)
 GATE ROADLOD: PASS
-GATE CONTACT: NO VERDICT (no GATE line)
-GATE TERRAINMATCH: NO VERDICT (no GATE line)
-GATE GROUNDLIB: NO VERDICT (no GATE line)
-GATE LIGHT: NO VERDICT (no GATE line)
-GATE WATERRAMP: NO VERDICT (no GATE line)
-GATE SCENERYED: NO VERDICT (no GATE line)
-GATE MUDLADDER: NO VERDICT (no GATE line)
+GATE CONTACT: FAIL
+GATE TERRAINMATCH: FAIL
+GATE GROUNDLIB: PASS
+GATE LIGHT: PASS
+GATE WATERRAMP: PASS
+GATE SCENERYED: PASS
+GATE MUDLADDER: PASS
 GATE DRIVE-TRIP: PASS
 GATE DRIVETRAFFIC: PASS
 GATE WINCH: PASS
@@ -36,21 +37,21 @@ GATE SMALLFAR: PASS
 GATE PATCHWORKER: FAIL
 GATE COMPSTEPS: PASS
 GATE FADES: PASS
-GATE RWYKIT: NO VERDICT (no GATE line)
-GATE LODS: NO VERDICT (no GATE line)
-GATE BLDLIGHT: NO VERDICT (no GATE line)
-GATE FENCES: NO VERDICT (no GATE line)
-GATE ROCKS: NO VERDICT (no GATE line)
-GATE PATCHFAR: NO VERDICT (no GATE line)
-GATE PREMCOOK: NO VERDICT (no GATE line)
-GATE TARR: NO VERDICT (no GATE line)
-GATE KITHOST: NO VERDICT (no GATE line)
-GATE CITYHOST: NO VERDICT (no GATE line)
-GATE METKIT: NO VERDICT (no GATE line)
+GATE RWYKIT: PASS
+GATE LODS: PASS
+GATE BLDLIGHT: PASS
+GATE FENCES: PASS
+GATE ROCKS: PASS
+GATE PATCHFAR: PASS
+GATE PREMCOOK: PASS
+GATE TARR: PASS
+GATE KITHOST: PASS
+GATE CITYHOST: PASS
+GATE METKIT: PASS
 GATE PARKED: NO VERDICT (no GATE line)
-GATE OBSTACLE: NO VERDICT (no GATE line)
-GATE AFB0220: NO VERDICT (no GATE line)
-GATE LIFE: NO VERDICT (no GATE line)
+GATE OBSTACLE: PASS
+GATE AFB0220: PASS
+GATE LIFE: PASS
 GATE NIGHTVISIBILITY: PASS
 GATE NIGHTEXPOSURE: PASS
 GATE PATCHBOUNDS: PASS
@@ -64,29 +65,52 @@ GATE GREENGRASS: PASS
 GATE LAWN: PASS
 GATE STRIPWORKER: PASS
 GATE STAND: PASS
-GATE RWYLIGHTS: NO VERDICT (no GATE line)
-GATE LAKEBED: NO VERDICT (no GATE line)
-GATE MATLIB: NO VERDICT (no GATE line)
-GATE GARAGEVIEW: NO VERDICT (no GATE line)
-GATE SITE: NO VERDICT (no GATE line)
-GATE GROUNDBOX: NO VERDICT (no GATE line)
-GATE WATER: NO VERDICT (no GATE line)
-GATE MIRROWN: NO VERDICT (no GATE line)
-GATE COVERBOOT: NO VERDICT (no GATE line)
-GATE TREEWALK: NO VERDICT (no GATE line)
-GATE ROCKDARK: NO VERDICT (no GATE line)
-GATE IMPHOLD: NO VERDICT (no GATE line)
-GATE GAMEPREM: NO VERDICT (no GATE line)
-GATE PREMISES: NO VERDICT (no GATE line)
+GATE RWYLIGHTS: PASS
+GATE LAKEBED: PASS
+GATE MATLIB: PASS
+GATE GARAGEVIEW: PASS
+GATE SITE: PASS
+GATE GROUNDBOX: PASS
+GATE WATER: PASS
+GATE MIRROWN: PASS
+GATE COVERBOOT: PASS
+GATE TREEWALK: PASS
+GATE ROCKDARK: PASS
+GATE IMPHOLD: PASS
+GATE GAMEPREM: PASS
+GATE PREMISES: PASS
 GATE PAVEXACT: FAIL
-GATE PAVEMENT: NO VERDICT (no GATE line)
-GATE LOOKS: NO VERDICT (no GATE line)
-GATE DUST: NO VERDICT (no GATE line)
+GATE PAVEMENT: PASS
+GATE LOOKS: PASS
+GATE DUST: PASS
 GATE FLIGHTREC: PASS
-GATE ASSETS: NO VERDICT (no GATE line)
+GATE ASSETS: PASS
 -- every FAIL row, part (g):
   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
   FAIL the inline child: exit null
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+  FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
 
 logs: g_gates.log, g_build.log, master_build.log, master_<GATE>.log, steps.txt

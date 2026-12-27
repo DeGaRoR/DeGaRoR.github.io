@@ -3,3 +3,4 @@
 19:55:47Z NOTE: an OOM kill at ~19:55Z (a node process at ~7.9 GB anon; run_gates was at 5/80, DMGSCAR then STRIPWORKER+AFB0220) - the gate it belonged to is reread at the end; a NO VERDICT gate is rerun alone --jobs=1 once
 20:05:16Z NOTE: a second OOM kill at ~20:03Z (node ~7.1 GB anon) while STRIPWORKER (its 6 GB-heap worker) ran beside AFB0220/PAVEXACT/PATCHWORKER
 20:14:57Z NOTE: a third OOM kill at ~20:07Z (node ~7.4 GB) around PREMCOOK/TERRAINMATCH; every gate whose verdict was lost is rerun alone --jobs=1 after the batch
+20:42:17Z g gates done, OOM kills 3
