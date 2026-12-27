@@ -1,4 +1,4 @@
-RUNNING dp-pair-1 - PASS 4 / FAIL 2 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
+RUNNING dp-pair-1 - PASS 4 / FAIL 4 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
 == run 1 on master: HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2
   build rc 0 14:54:17Z
   FLYPOSE    GATE FLYPOSE: PASS
@@ -13,3 +13,9 @@ RUNNING dp-pair-1 - PASS 4 / FAIL 2 / NO VERDICT 0 over all runs (each GATE line
   build rc 0 15:02:09Z
   FLYPOSE    GATE FLYPOSE: PASS
   ROLLANIM   GATE ROLLANIM: PASS
+== run 4 on d46a: HEAD d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71
+  build rc 0 15:05:53Z
+  FLYPOSE    GATE FLYPOSE: FAIL (1)
+      FAIL 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (f79d751ed9979aa094eb / ef52f6e04205ecb434ec; crew b84dad9be0f95f15f810 / b84dad9be0f95f15f810)
+  ROLLANIM   GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+      FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll

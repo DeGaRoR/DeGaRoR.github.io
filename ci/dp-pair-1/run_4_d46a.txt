@@ -1,0 +1,28 @@
+HEAD d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71
+build rc 0 15:05:53Z
+=== FLYPOSE ===
+fly-pose on: the two captures differ at ["v.parts.10.groups.c991106Lpbeacon.pos[3474] 0.17889483273029327/0.1788523942232132","v.parts.10.groups.c991106Lpbeacon.nrm[3474] -0.6068775057792664/-0.666826605796814","v.parts.10.groups.c9aa1a9Lcbeacon.pos[0] 0.1855510026216507/0.18639500439167023","v.parts.10.groups.c9aa1a9Lcbeacon.nrm[0] -0.06349845230579376/0.013622325845062733"]
+  the still pair (people from the left, the clip at 0.8 s vs the dressed pose): {"nIdle":4,"nRest":4,"diff":39594,"diffPax":24978,"diffPilot":14616,"px":"1000x507"}
+  fly-pose on: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures f79d751ed9979aa094eb / ef52f6e04205ecb434ec, crew matrices b84dad9be0f95f15f810 / b84dad9be0f95f15f810, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 4 / 4
+  fly-pose off: the two captures differ at ["v.groups.cffffffIHch01.0.pos[936] -1.2202332019805908/-1.2117822170257568","v.groups.cffffffIHch01.0.nrm[936] 0.19311650097370148/0.189824178814888","v.groups.cffffffIHch01.1.pos[0] -1.079105019569397/-1.0530827045440674","v.groups.cffffffIHch01.1.nrm[0] -0.792208194732666/-0.8213111758232117","v.groups.cffffffIHch42.0.pos[0] -1.055914282798767/-1.03117835521698","v.groups.cffffffIHch42.0.nrm[0] -0.7678351402282715/-0.7906624674797058","v.groups.cffffffIHch42.1.pos[5058] -1.1836313009262085/-1.181857705116272","v.groups.cffffffIHch42.1.nrm[5058] -0.11081025004386902/-0.11934694647789001","v.parts.10.groups.c991106Lpbeacon.pos[3474] 0.17889483273029327/0.1788523942232132","v.parts.10.groups.c991106Lpbeacon.nrm[3474] -0.6068775057792664/-0.666826605796814","v.parts.10.groups.c9aa1a9Lcbeacon.pos[0] 0.1855510026216507/0.18639500439167023","v.parts.10.groups.c9aa1a9Lcbeacon.nrm[0] -0.06349845230579376/0.013622325845062733"]
+  fly-pose off: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures 6415fc4c4bedef126d7a / 0a96955a88f4c5c4d4d9, crew matrices edf5ee70bb0561e59286 / f60d70f8d394322d85fe, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 0 / 0
+FAIL 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (f79d751ed9979aa094eb / ef52f6e04205ecb434ec; crew b84dad9be0f95f15f810 / b84dad9be0f95f15f810)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (6415fc4c4bedef126d7a / 0a96955a88f4c5c4d4d9; crew edf5ee70bb0561e59286 / f60d70f8d394322d85fe)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: FAIL (1)
+(exit code 1)
+=== ROLLANIM ===
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+  rolls 18.7-35.1 m, shots 5.98-6.00 s; the eye's worst plan: club 0, works 0, field 10 bad samples of 49 (clamped per frame)
+  FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+(exit code 1)
+
+──────── summary ────────
+FLYPOSE   FAIL   138.3 s
+ROLLANIM  FAIL    77.3 s
+total            215.6 s
+
+BATTERY: FAIL — never deliver red.
+[WORKER-5] gates rc 1 15:09:29Z
