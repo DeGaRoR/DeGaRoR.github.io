@@ -144,6 +144,7 @@ const GATES = [
   // WS-224 (World, 6 Dec): the world boots and flies at ZERO samples on software GL (SwiftShader, no GPU slot, potato + the player's AA off - gamer and retro by hand: --cases all) without one page exception - the clouds' depth copy ran
   { id: 'CLOUDSOFT', file: '_cloudsoft_check.js', tier: 'core', wall: 1200 },
   { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
+  { id: 'SMALLSKIN', file: '_smallskin_check.js', tier: 'core' },   // b04 (A0 26 Dec, the user's demo: the co-pilot's face jitters, worse with flight time): the crew's skin sent small to the GPU; a flight at 10 km in float32
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
   { id: 'SWAY', file: '_sway_check.js', tier: 'core' },   // LOOK-1, the user 2 Dec: the trees' sway is ONE law (trees.js SWAY_DECL), continuous across the phase wrap and a block rebuild, the mesh and its card together at the LOD edge (1 cm)
