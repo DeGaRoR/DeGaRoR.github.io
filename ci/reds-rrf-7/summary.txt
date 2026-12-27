@@ -1,4 +1,4 @@
-reds-rrf-7: line 14/14 done 00:35:04
+REDS RRF 7 DONE: 52 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below)
 so far: 52 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] of 14; not run yet: -
 
 job: reds-rrf-7 (* A0 REDS, A0's assignment)
@@ -7,6 +7,7 @@ git rev-parse HEAD: 3774b173dfda0b20123646bda30abf49dc4914f7
 list: rrf/reds-rrf-7.txt from claude/reds-full-jobs aa731691d (14 lines); README.txt (rrf/) beside it
 start: 2026-12-26T21:44:21Z
 each line run with bash from /workspace/wtrrf/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+end: 2026-12-27T00:35:07Z
 
 -- one row per gate (its own GATE line; a rerun alone after)
 DERIVED list:12: exit 0 | GATE DERIVED: PASS
@@ -72,3 +73,5 @@ PILOTMATRIX      PASS       (line 14) GATE PILOTMATRIX: PASS
 FLIGHTQ
     FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null:
 
+
+REDS RRF 7 DONE: 52 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b)
