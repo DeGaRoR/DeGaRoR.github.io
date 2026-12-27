@@ -6,3 +6,4 @@ L05 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,TUTORLOCK,PERFBENCH,REF,STARTER,ASSETBUDGET,PROPFIT,REALREFS,ELEC
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
 L08 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME
+L09 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
