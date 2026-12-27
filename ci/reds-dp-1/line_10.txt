@@ -1,0 +1,123 @@
+[run_gates] 1/6 jobs done · running WINGSTRUCT 30 s, PODEDITOR 18 s
+[run_gates] 2/6 jobs done · running WINGSTRUCT 60 s, WINGROWS 29 s
+=== WEATHER ===
+layers 25, colours 8, substrates 37, benches 37
+GATE WEATHER: PASS
+=== WINGROWS ===
+WINGROWS - the wing row is the wing that is drawn and flown (G3050, CONFIGURATIONS §9)
+S9 - the three §9 rows and their siblings, both planes
+  ok     §9.1 tip 0.55 on a 2.10 root (flew 0.945): row 0.9450 (want 0.9450); note "held at 0.945 (asked 0.55) — the tip is held to 0.45–1 × the root chord"
+  ok     the ceiling: tip 1.75 on a 1.70 root (the user's Cub): row 1.7000 (want 1.7000); note "held at 1.7 (asked 1.75) — the tip is held to 0.45–1 × the root chord"
+  ok     §9.3 span 6.5 on a 2.10 chord (4 x chord): row 8.4000 (want 8.4000); note "held at 8.4 (asked 6.5) — the span is held to 6.5–18 m and 4–20 × the root chord"
+  ok     span 18 on a 0.80 chord (20 x chord): row 16.0000 (want 16.0000); note "held at 16 (asked 18) — the span is held to 6.5–18 m and 4–20 × the root chord"
+  ok     the sail seed 15 x 1.00 untouched: row 15.0000 (want 15.0000); note ""
+  ok     tip offset 2.5 on a 6.5 m span (tan 30 deg): row 1.7032 (want 1.7032); note "held at 1.703 (asked 2.5) — the tip offset is held to tan 30° of the semispan"
+  ok     a crank at 10 % is no crank: row 0.0000 (want 0.0000); note "held at 0 (asked 0.1) — a crank inboard of 15 % of the semispan is no crank"
+  ok     a 0.10 m centre section flies 0.20: row 0.2000 (want 0.2000); note "held at 0.2 (asked 0.1) — the narrowest centre section is 0.20 m"
+  ok     a 0.60 flap beside a 0.55 aileron: row 0.4100 (want 0.4100); note "held at 0.41 (asked 0.6) — the flap ends 4 % of the semispan short of the aileron"
+  ok     the second plane: tip 0.55 on a 2.10 root: row 0.9450 (want 0.9450); note "held at 0.945 (asked 0.55) — the tip is held to 0.45–1 × the root chord"
+  ok     the second plane: span 3.5 on a 2.10 chord: row 4.2000 (want 4.2000); note "held at 4.2 (asked 3.5) — the span is held to 2–18 m and 2–20 × the root chord"
+SWEEP - 400 seeded random wings over every wing row's range, both planes
+  ok     every live wing row = the flown wing on 400/400 random builds (384 had a row the resolver overruled)
+  ok     the write-back is a fixed point: a second coerce moves nothing (0 moved)
+KEPT - the validated builds: the rows the write-back moves, the flown wing bit-identical
+  ok     cub: flown wing + controls bit-identical; rows moved: wgChordTip 1.75 -> 1.7
+  ok     jodel: flown wing + controls bit-identical; rows moved: none
+  ok     cessna: flown wing + controls bit-identical; rows moved: none
+  ok     cessna floats: flown wing + controls bit-identical; rows moved: none
+  ok     twin on floats: flown wing + controls bit-identical; rows moved: wgChordTip 1.6 -> 1.5
+  ok     mosquito: flown wing + controls bit-identical; rows moved: none
+STATION - the fore / aft and up / down rows at their ends, through the page chain headless (the game path)
+  ok     jodel, fore / aft at the aft end -1.5 (inside): drawn dx -1.500 dy -0.160; xLE 1.938 yRoot 0.070; geoparity mean 0.015/-0.000 worst 0.061/0.002
+  ok     jodel, fore / aft at the forward end 1.8 (§9.2: drawn 1.16 m ahead of the flown): drawn dx 1.800 dy -0.160; xLE -1.362 yRoot 0.070; geoparity mean 0.015/-0.000 worst 0.061/0.002
+  ok     cub, fore / aft 1.8: drawn dx 1.800 dy -0.100; xLE -1.515 yRoot 1.215; geoparity mean 0.008/-0.002 worst 0.034/-0.003
+  ok     jodel, fore / aft at the new forward end 3.0 (SPIT-FIX: the window holds it at the FIREWALL-REACH): drawn dx 2.938 dy -0.160; xLE -2.500 yRoot 0.070; geoparity mean 0.015/-0.000 worst 0.061/0.002
+  ok     cessna, fore / aft 1.8: drawn dx 1.800 dy -0.077; xLE -0.845 yRoot 1.228; geoparity mean 0.016/-0.001 worst 0.049/-0.001
+  ok     cessna, parasol 1.20 m + up 1.0 (drawn 3.72 m over the keel, flew 3.00): drawn dx 0.352 dy 0.495; xLE 0.603 yRoot 3.000; geoparity mean 0.016/-0.001 worst 0.049/-0.001
+  ok     cub, low wing down 1.0 (inside): drawn dx 0.000 dy -1.000; xLE 0.285 yRoot -0.713; geoparity mean 0.008/-0.002 worst 0.034/-0.003
+  ok     cub biplane, upper parasol 1.20 m + up 0.6 (drawn 3.39, flew 3.00): drawn dx 0.000 dy -0.100 w2Dy 0.208; xLE 0.285/- yRoot 0.187/3.000
+SELF-TEST - each rule broken must go red
+S9 - the three §9 rows and their siblings, both planes (coerce removed)
+  ok     the write-back removed: S9 goes red
+  ok     the write-back removed: SWEEP goes red
+  ok     the drawn window removed: the Jodel at fore / aft 3.0 goes red (drawn past the flown wing)
+
+WINGROWS: 30/30 ok
+GATE WINGROWS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  PRODUCT: 480 files of the game read, 0 naming an archetype
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== SPITFIX ===
+FORE
+  ok     the FIREWALL-REACH floor is -2.5 m (xLE, the big box, placeDx)
+  ok     a leading edge 2.4 m ahead of the firewall flies there (-2.4)
+  ok     one 2.6 m ahead is held at the floor (-2.5)
+  ok     the Spitfire's 1.6 m ahead (the old floor's 1.2 held it) flies there
+  ok     the editor's fore / aft row reaches 3.0 m forward
+SHAFT
+  ok     the stock build is a nose engine (the fixture)
+  ok     absent and 0 resolve to no key
+  ok     shaftDy 0 builds the absent build to the bit
+  ok     the flange pair (thrust nodes, blades) rides the shaft 0.15 m up (0.360,0.360 -> 0.510,0.510)
+  ok     the thrust is applied on those nodes (refs.engine)
+  ok     the engine's own mass stays on the crank (CGE 0.360, 90.4 kg)
+  ok     the CG does not move fore / aft (only the bearers' length: 0.16 kg, -0.3 mm)
+  ok     the disc's ground clearance rises with the hub (0.300 -> 0.450 m)
+  ok     the thrust aid's line stands on the shaft (0.360 -> 0.510)
+  ok     a pusher entry drops it (the single nose mount's row)
+  ok     held to 0.4 m
+  ok     the editor's row (-0.4..0.4 m) and its default 0
+  ok     the row has its home in the parts table
+  ok     the join writes engines[0].shaftDy
+  ok     the cone, the blades, the reduction case and the flange are drawn on it
+WHEELS
+  ok     mains drawn 1.017 m ahead of the firewall fly there (was held at -0.50)
+  ok     past the FIREWALL-REACH they are held at it (-2.5)
+  ok     the frame's axles stand where the wheels are drawn (-1.000,-1.000 / -1.430,-1.430)
+  ok     the wheels 0.43 m forward move the CG -20.3 mm (the axles' 14.8 kg x 0.43 m / 463 kg = -13.8 mm; the legs and braces lengthen with them) - centimetres, not a metre
+BALLAST
+  ok     the water is billed as payload, capacity x fill (180.0 kg)
+  ok     the flown mass carries it (460 -> 675 kg: the water and its tanks)
+  ok     the aids' corners and the shakedown's envelope both answer
+  ok     every corner within 3.0 % of the chord of the envelope's (solo · full fuel 0.953/0.953, solo · reserves 0.998/0.998, full cabin · full fuel 1.000/0.953, full cabin · reserves 1.043/0.998)
+  ok     the drawn loading's corner (solo · full fuel) weighs what flies (675 / 675 kg)
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== WINGSTRUCT ===
+cub plane 0R cub 8532t
+  cub plane 0L cub 8532t
+  jodel plane 0R dbox 5798t
+  jodel plane 0L dbox 5798t
+  metal plane 0R alloy 10488t
+  metal plane 0L alloy 10488t
+  floats plane 0R alloy 11064t
+  floats plane 0L alloy 11064t
+  twinFloats plane 0R cub 10146t
+  twinFloats plane 0L cub 10146t
+  petrel plane 0R carbon 1224t
+  petrel plane 0L carbon 1224t
+  petrel plane 1R carbon 1176t
+  petrel plane 1L carbon 1176t
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (19 s)
+GATE PODEDITOR: PASS
+
+──────── summary ────────
+WEATHER   PASS    10.0 s
+WINGROWS  PASS    29.3 s
+DESIGN    PASS    16.6 s
+SPITFIX   PASS    11.6 s
+WINGSTRUCT PASS    72.2 s
+PODEDITOR PASS    19.7 s
+total            159.4 s
+wall              87.3 s  (jobs 2)
+
+BATTERY: PASS
+[WORKER-5] rc 0 at 09:17:43Z

@@ -1,4 +1,4 @@
-RUNNING reds-dp-1 - PASS 21 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+RUNNING reds-dp-1 - PASS 27 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -31,3 +31,10 @@ RUNNING reds-dp-1 - PASS 21 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows 
   FRAMES          GATE FRAMES: PASS   [line_9]
   FIT             GATE FIT: PASS   [line_9]
   PARTS           GATE PARTS: PASS   [line_9]
+== line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHER,WINGSTRUCT,SPITFIX,PODEDITOR,DESIGN,WINGROWS
+  WEATHER         GATE WEATHER: PASS   [line_10]
+  WINGSTRUCT      GATE WINGSTRUCT: PASS   [line_10]
+  SPITFIX         GATE SPITFIX: PASS   [line_10]
+  PODEDITOR       GATE PODEDITOR: PASS   [line_10]
+  DESIGN          GATE DESIGN: PASS   [line_10]
+  WINGROWS        GATE WINGROWS: PASS   [line_10]
