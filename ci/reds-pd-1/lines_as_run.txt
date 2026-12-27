@@ -19,3 +19,4 @@ L18 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,SC
 L19 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY
 L20 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLANETHUMB,PROGRAMS,UPDATE
 L21 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST
+L22 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HANGARVIEW,PACE,PACECADENCE,ROUTES,FADES
