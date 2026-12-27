@@ -12,3 +12,7 @@ fix derived done 02:15:09Z
 base HEAD e1957d192a46e09ff299bcc73bb32e49b884e126
 base build rc 0 02:15:14Z
 base gates rc 0 02:42:36Z
+worker restart ~02:44Z cut the base DERIVED; re-run from 02:44:55Z
+base HEAD e1957d192a46e09ff299bcc73bb32e49b884e126 (after restart)
+base build rc 0 02:45:02Z (after restart)
+base derived done 03:00:34Z
