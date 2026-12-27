@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T10:40:26Z (UTC)
+- updated: 2026-12-27T11:24:55Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-b4c-9 (THE BRUTUS-4 MERGED COUNT) since 08:52:20Z, one lane. Queue after it: reds-b12r-2 -> w15preset-1 (from its top) -> steer-table-1 (LOW; stops at 14:55Z).
+- state: ALIVE. BUSY: reds-b4c-9 (resumed at line 07, 11:20Z, after a worker restart that rolled the container's disk back to ~02:44Z: the scratch files were lost, the pushed results were not). Queue: tak-ab-1 -> reds-v2r-2 -> w15preset-1 -> steer-table-1.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -51,7 +51,7 @@
     - GEAR, RETRACT, COWL, PANELGEAR, GEARFALL, UISMOKE, GARAGEBUGS, COMMITHYGIENE PASS. DMGGEAR FAIL, its 6 rows word for word master 8dec759d6's (pre-existing).
   - ws554b-g4 DONE on 4e81e849 -> claude/ci-results-ws554b-g4 (d0a42aacf); boot spec 9be11eea3290a355 in all 3 steps. --fastoff: 'GATE DIAG: FAIL (1 row(s) differ)' (DIFFER 48, the same 13 paths). --afmemo0: identical FAIL. --nokeep (sheetKeep off): 'GATE DIAG: PASS', but only 'previews 1/4 (deformed 0) ... [the cage did not move]', so this PASS may not have exercised the drag.
 
-## Running
+## Earlier notes (25-26 Dec; all of these are finished, stopped or superseded: see Finished)
 - deform-sp (from * Deform via A0 REDS, A0's word; the Super Petrel) RUNNING here since 20:24:57Z (RESTARTED from its top: a worker restart at ~20:23Z killed the first run, started 19:52Z, cut at round 5/5; its partial files are under restart1/), own container, no helper: ref f62377ad9a, bash ci_tools/deform-sp/run.sh (read: build, size_cards cut, probe.js; node) -> claude/ci-results-deform-sp. WORKER-7's stopped run is kept under worker7/ (QUEUED pushed)
 - reds-fullt4-9 (from * A0 REDS) RUNNING here since 18:03:45Z, ONE lane; PAUSED at 19:01Z by A0 REDS's order (pause, run 7m2 NOW): line 05 was interrupted (2 of 5 jobs done) and re-runs whole on resume, after the four jobs below; own tree at 62f3d143a (claude/physics-trial-4); list claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-9.txt -> claude/ci-results-reds-fullt4-9.
   - SKIPPED-VOID (4b), by A0's order: UNIFY, APSMOOTH, POSEBACK, DMGSKIN, SKIS, FLOATSCLASSIC, PILOTPAGE, DESTTO, ARCHETYPES.
@@ -64,15 +64,15 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- reds-b4c-9 (from * A0 REDS, the Brutus-4 merged count) ref 856f1b8187 (claude/ci-input-brutus4-1), list b4c/reds-b4c-9.txt on claude/reds-full-jobs 7477f2b352, 14 lines -> claude/ci-results-reds-b4c-9. SKIPPED-BROWSER: DMGDETERMINISM. No timing skip (every other gate's clocks only print).
+- reds-b4c-9 (from * A0 REDS, THE BRUTUS-4 MERGED COUNT) ref 856f1b8187 (claude/ci-input-brutus4-1), list b4c/reds-b4c-9.txt on 7477f2b352, 14 lines -> claude/ci-results-reds-b4c-9. Lines 00-06 pushed (10:51Z). A worker restart (~11:08Z, disk rolled back to ~02:44Z) cut line 07; resumed 11:20Z with a fresh worktree and build, line 07 re-run whole. SKIPPED-BROWSER: DMGDETERMINISM.
 ## Queue (in order)
-- (order: reds-b12r-2, w15preset-1, steer-table-1)
-- reds-b12r-2 (from * A0 REDS, Brutus-4 candidate, by 14:00Z) ref 96dac4b3f4 (claude/scratch-reds-b4b12), list b4c/reds-b12r-2.txt on f0cf64d9f3, 7 lines -> claude/ci-results-reds-b12r-2 (QUEUED pushed). SKIPPED-BROWSER: DMGGLASS.
-- steer-table-1 (from * A0 REDS, LOW, no gate) ref 4243ef3888 (claude/pilot-steer-probe-1): `node tools/_steer_table_probe.js . 0.8 ...` (read: reads builds, writes one JSON) -> claude/ci-results-steer-table-1 (QUEUED pushed). It STOPS at 14:55Z wherever it is.
-- w15preset-1 (from * A0 REDS) after reds-rr-9, from its top (it was STOPPED at 18:5xZ, ~12 min into the branch tree's gate line, when A0 REDS put rr-9 first; partial under stopped1/).
-- wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
-- AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
+- (order: tak-ab-1, reds-v2r-2, w15preset-1, steer-table-1; at 15:00Z a merged-count list, per A0 REDS)
+- tak-ab-1 (from * A0 REDS, URGENT: may block the Brutus-4 publish) TAKEOFF,FLIGHTQ,LINEUP,PILOTMATRIX on master 129e7b9ce3 -> 856f1b8187 -> 4d9dceeeb9, one worktree, push after each tree -> claude/ci-results-tak-ab-1 (QUEUED pushed). Nothing skipped. Note: TAKEOFF has a CPU-time row (cpu < 60 s); it is not wall-clock, so it runs, flagged in the summary.
+- reds-v2r-2 (from * A0 REDS) ref 4d9dceeeb9 (claude/ci-input-brutus4-2 = Brutus-4 v2), list b4c/reds-v2r-2.txt on 58f4e508af, 10 lines -> claude/ci-results-reds-v2r-2 (QUEUED pushed). Nothing skipped.
+- w15preset-1 (from * A0 REDS) ref 0fb8f8a715, then base d99873f0c9, from its top -> claude/ci-results-w15preset-1.
+- steer-table-1 (from * A0 REDS, LOW, no gate) ref 4243ef3888 -> claude/ci-results-steer-table-1. STOPS at 14:55Z wherever it is.
 ## Finished
+- reds-b12r-2: DROPPED ~11:30Z, never started (A0 REDS: moved to W5); DROPPED line pushed.
 - reds-gcc-2 (from * A0 REDS, 7867fcfd3b) STOPPED 08:50Z in line 04 (A0 REDS: the merged count replaces it) -> claude/ci-results-reds-gcc-2, PARTIAL: 4 of 7 lines, GROUNDCEIL PASS, DMGUPLOAD PASS; line 04 cut (partial kept), lines 05-06 not run.
 - reds-eg-1: DROPPED ~08:10Z, never started (A0 REDS: W6 takes it); DROPPED line pushed. noseanchor-3: off the queue (W6 ran it and then STOPPED it on A0's word: '3a-cut replaces it').
 - reds-gc-4 (from * A0 REDS, d589807eee) STOPPED 07:31Z after line 02 (A0 REDS's GROUND-CEIL cut) -> claude/ci-results-reds-gc-4, PARTIAL: 3 of 27 lines, PASS 9 / FAIL 2 (DERIVED list:27, list:58) / NO VERDICT 0; lines 03-26 not run.
