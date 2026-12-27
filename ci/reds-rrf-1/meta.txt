@@ -1,3 +1,4 @@
 job reds-rrf-1 (* A0 REDS, frozen tree, top priority); WORKER-4 own container, nproc 4, 15 GiB, alone; start 2026-12-26T21:26:06Z
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 HEAD 3774b173dfda0b20123646bda30abf49dc4914f7 (checkout -f)
 each non-# line of list.txt run with bash from flyDiy/, in order; a gate with no GATE line (OOM, cut, throw) gets one run alone with --jobs=1 right after its line (tools/run_gates_long.js once it exists, else run_gates.js)
+end 2026-12-27T01:20:50Z; kernel kills 0
