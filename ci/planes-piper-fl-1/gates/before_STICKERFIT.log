@@ -1,0 +1,54 @@
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Skymaster (skymaster_2026-12-21.json): 4256 fin faces (fin 0.19-2.04 m up), 3 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Dart 20 (blue_plane_2026-12-20.json): 3168 fin faces (fin -0.35-1.16 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 3168 fin faces (fin -0.32-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   The Bee (the_bee_2026-12-21.json): 1328 fin faces (fin -0.06-1.75 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Baron (baron_2026-12-20.json): 1248 fin faces (fin 0.34-1.67 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin Otter v2 (twin_otter_v2_2026-12-24.json): 1328 fin faces (fin 0.07-4.11 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver C-IYUK (beaver_c-iyuk_2026-12-10.json): 1664 fin faces (fin 0.28-2.12 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   race Jojo (race_jojo_2026-12-24.json): 1472 fin faces (fin -0.04-1.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 44 cards, 44 with every cell on the fin; FULL: 44 at 120 mm for every count
+GATE STICKERFIT: PASS
+
+──────── summary ────────
+STICKERFIT PASS   255.2 s
+total            255.2 s
+
+BATTERY: PASS
+## exit 0

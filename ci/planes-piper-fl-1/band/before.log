@@ -1,0 +1,26 @@
+[pa28_cherokee_2026-12-04] min   692 kg  Vs 84  V75 228  Vmax 253  ROC 8.76 @152  L/D 11.8  TO(grass) 127  CG 38% SM 19%  de(appr, flap 0.75) 0.387
+[pa28_cherokee_2026-12-04] typ   713 kg  Vs 86  V75 228  Vmax 253  ROC 8.45 @150  L/D 11.8  TO(grass) 132  CG 38% SM 19%  de(appr, flap 0.75) 0.411
+[pa28_cherokee_2026-12-04] mtow  1111 kg  Vs 107  V75 221  Vmax 248  ROC 4.54 @160  L/D 11.8  TO(grass) 286  CG 52% SM 4%  de(appr, flap 0.75) -0.093
+
+### pa28_cherokee_2026-12-04 — against the Cessna 172R (IO-360-L2A 160 hp)
+
+Build `builds/player/pa28_cherokee_2026-12-04.json` through the load door; 180 hp Lycoming IO-360-L2A, S 12.7 m², empty 610 kg, as baked 777 kg, fuel 47 kg, 4 seats. Reference: Cessna 172R POH (1996+), section 4-5: Vs1 44 KIAS / 51 KCAS flaps up at 2450 lb, Vs0 47 KCAS, Vr 55 KIAS, Vy 79 KIAS, 720 fpm, ground roll 945 ft / 50 ft 1685 ft (flaps 0-10, paved), landing roll 550 ft / 50 ft 1295 ft (flaps 30, max braking, paved); 75 % cruise ~118 KTAS at SL.
+
+| load | mass kg | CG % MAC | SM % | Vs | Vs0 | V75 | Vmax | ROC m/s (Vy) | L/D | CdS | TO grass (analytic) | approach trim de (flap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| min | 692 | 38 | 19 | 84 | 74 | 228 | 253 | 8.76 (152) | 11.8 | 0.49 | 127 | 0.387 (0.75) |
+| typ | 713 | 38 | 19 | 86 | 75 | 228 | 253 | 8.45 (150) | 11.8 | 0.49 | 132 | 0.411 (0.75) |
+| mtow | 1111 | 52 | 4 | 107 | 93 | 221 | 248 | 4.54 (160) | 11.8 | 0.49 | 286 | -0.093 (0.75) |
+
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 721–744 (707–759) | — | 610 | **outside** | — |
+| Vs1 km/h | airframe | 94 (92–97) | 1111 | 107 | **near** | 881 kg (between solo and gross) |
+| V75 km/h | airframe | 204–207 (194–218) | 1111 | 221 | **near** | — |
+| Vmax km/h | airframe | 228 (216–239) | 1111 | 248 | **near** | — |
+| roc m/s | airframe | 3.66 (3.55–3.77) | 1111 | 4.54 | **outside** | 1200 kg (above gross) |
+| LD  | airframe | 9.0 (8.1–9.9) | 1111 | 8.8 | **inside** | — |
+| TO m | airframe (grass) | 288 (279–297) | 1111 | 286 | **inside** | 1118 kg (≈ gross) |
+
+[pa28_cherokee_2026-12-04] done in 17 s
+## exit 0

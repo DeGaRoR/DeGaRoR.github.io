@@ -425,6 +425,60 @@ total              8.8 s
 
 BATTERY: PASS
 ## exit 0
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Skymaster (skymaster_2026-12-21.json): 4256 fin faces (fin 0.19-2.04 m up), 3 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Dart 20 (blue_plane_2026-12-20.json): 3168 fin faces (fin -0.35-1.16 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 3168 fin faces (fin -0.32-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   The Bee (the_bee_2026-12-21.json): 1328 fin faces (fin -0.06-1.75 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Baron (baron_2026-12-20.json): 1248 fin faces (fin 0.34-1.67 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin Otter v2 (twin_otter_v2_2026-12-24.json): 1328 fin faces (fin 0.07-4.11 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver C-IYUK (beaver_c-iyuk_2026-12-10.json): 1664 fin faces (fin 0.28-2.12 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   race Jojo (race_jojo_2026-12-24.json): 1472 fin faces (fin -0.04-1.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 44 cards, 44 with every cell on the fin; FULL: 44 at 120 mm for every count
+GATE STICKERFIT: PASS
+
+──────── summary ────────
+STICKERFIT PASS   254.3 s
+total            254.3 s
+
+BATTERY: PASS
+## exit 0
 === TIPROW ===
 GATE TIPROW
   PASS the core holds certTipKeys (the keys of the same wing)
@@ -878,6 +932,60 @@ total              8.5 s
 
 BATTERY: PASS
 ## exit 0
+=== STICKERFIT ===
+ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook (chinook_modified_2026-12-04.json): 1248 fin faces (fin -0.05-1.42 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Stearman-alike (stearman_2026-10.json): 1344 fin faces (fin -0.11-1.38 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Tiger Moth-alike (tigermoth_2026-10.json): 1376 fin faces (fin 0.02-1.34 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Camel-alike (camel_2026-10.json): 1376 fin faces (fin -0.05-0.92 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   DC-3-alike (dc3_2026-10.json): 1760 fin faces (fin 0.35-3.60 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-18 on floats (pa18_floats_2026-10-23.json): 1744 fin faces (fin -0.36-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Super Petrel LS (superpetrel_V4_2.json): 1328 fin faces (fin 0.27-1.85 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Solo 103 (ruckus_std_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ruckus Back-Country (ruckus_2026-11-09.json): 1232 fin faces (fin -0.20-0.78 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Carbon Cub SS (carbon_cub_ss.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Cessna 172 (cessna172r_2026-11-08.json): 1968 fin faces (fin 0.21-1.95 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Electric trainer (electric_trainer.json): 1536 fin faces (fin -0.23-1.11 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Rufus (rufus_2026-10-18_certified.json): 1232 fin faces (fin -0.30-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Client Cub (cub_2026-09-20.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin busher floats 4b (Twin_busher_floats_4b.json): 2976 fin faces (fin 0.19-1.77 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   STOL Cub (stol_cub_showcase.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   ugly bi (ugly_bi.json): 1360 fin faces (fin -0.06-1.54 m up), 0 fin marking(s), nose; cells:rows x cols 1:nose 2:nose
+  ok   mosquito (mosquito.json): 1488 fin faces (fin -0.06-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   pusherLight (build_v8_pusher_2026-09-11.json): 1232 fin faces (fin -0.45-0.79 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   twinBoomFail (flydiy-build (4).json): 4256 fin faces (fin -0.12-1.17 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   B-ITES (B-ITES.json): 1872 fin faces (fin -0.06-1.36 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Ultralight twin on floats (build_v7_ultralight_2026-09-05_floats.json): 1488 fin faces (fin -0.72-1.08 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Skymaster (skymaster_2026-12-21.json): 4256 fin faces (fin 0.19-2.04 m up), 3 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Archaeopteryx-alike (archaeopteryx_2026-11-10.json): 1376 fin faces (fin 0.50-2.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 Turbo Porter (pc6_drafting_2026-11-11.json): 1888 fin faces (fin -0.36-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PC-6 on Wiplines (pc6_floats_2026-11-13.json): 2400 fin faces (fin -0.84-2.35 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   LS4-alike (ls4_2026-11.json): 1328 fin faces (fin 0.06-1.14 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Christen Eagle (christen_eagle_2026-12-04.json): 1328 fin faces (fin -0.31-0.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Lazair (lazair_2026-12-04.json): 0 fin faces (no fin span), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Mini-Max (minimax_2026-12-04.json): 1248 fin faces (fin 0.20-1.42 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Spitfire (WIP) (spitfire_wip_2026-12-04.json): 1328 fin faces (fin -0.29-1.47 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Chinook STOL (chinook_stol_2026-12-04.json): 1376 fin faces (fin -0.07-1.55 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   PA-28 Cherokee (pa28_cherokee_2026-12-04.json): 1248 fin faces (fin 0.34-1.67 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Risen (risen_2026-12-04.json): 0 fin faces (no fin span), 0 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Cessna STOL (cessna_stol_2026-12-07.json): 2000 fin faces (fin 0.20-1.99 m up), 1 fin marking(s), aft; cells:rows x cols 1:aft 2:aft
+  ok   Dart 20 (blue_plane_2026-12-20.json): 3168 fin faces (fin -0.35-1.16 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Dart 40 (blue_plane_4_2026-12-20.json): 3168 fin faces (fin -0.32-1.18 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   The Bee (the_bee_2026-12-21.json): 1328 fin faces (fin -0.06-1.75 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Baron (baron_2026-12-20.json): 1248 fin faces (fin 0.34-1.67 m up), 2 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Twin Otter v2 (twin_otter_v2_2026-12-24.json): 1328 fin faces (fin 0.07-4.11 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   Beaver C-IYUK (beaver_c-iyuk_2026-12-10.json): 1664 fin faces (fin 0.28-2.12 m up), 1 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  ok   race Jojo (race_jojo_2026-12-24.json): 1472 fin faces (fin -0.04-1.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 44 cards, 44 with every cell on the fin; FULL: 44 at 120 mm for every count
+GATE STICKERFIT: PASS
+
+──────── summary ────────
+STICKERFIT PASS   255.2 s
+total            255.2 s
+
+BATTERY: PASS
+## exit 0
 === TIPROW ===
 GATE TIPROW
   PASS the core holds certTipKeys (the keys of the same wing)
@@ -1044,3 +1152,89 @@ GATE PIPERFL: PASS
 ## exit 0 2026-12-27T16:58:25Z
 === /workspace/pip-out/ci/planes-piper-fl-1/fly/before_seed4.log
 start 2026-12-27T16:58:25Z
+t=   0.0 -> ROLL V=0.0 alt=0.9 x=1 z=1.0
+t=  13.2 -> LIFTOFF V=30.6 alt=1.0 x=-204 z=0.2
+t=  20.6 -> CLIMB V=36.8 alt=23.9 x=-463 z=2.4
+t=  44.3 -> CROSSWIND V=39.1 alt=183.9 x=-1346 z=-0.6
+t=  85.2 -> DOWNWIND V=40.9 alt=306.7 x=-1825 z=-1340.8
+t= 179.5 -> BASE V=40.5 alt=261.7 x=1841 z=-1777.5
+t= 226.4 -> FINAL V=35.9 alt=133.8 x=2267 z=-333.3
+t= 305.2 -> FLARE V=31.4 alt=6.7 x=-16 z=0.5
+t= 313.5 -> ROLLOUT V=30.1 alt=1.0 x=-270 z=-1.1
+t= 340.4 -> STOPPED V=0.4 alt=0.9 x=-694 z=-0.0
+TOUCHDOWN: sink=0.23 m/s x=-376 z=-1.1 V=108 km/h
+STOP: x=-694 z=0.0 rolloutPitchMin=2.0 strain ch=1.0% gr=1%
+WING: flap 7.3..9.0 deg | chatter 0.1 deg/s
+GATE PIPERFL: PASS
+## exit 0 2026-12-27T16:59:39Z
+=== /workspace/pip-out/ci/planes-piper-fl-1/fly/before_seed5.log
+start 2026-12-27T16:59:39Z
+t=   0.0 -> ROLL V=0.0 alt=0.9 x=1 z=1.2
+t=  13.2 -> LIFTOFF V=30.6 alt=1.0 x=-204 z=0.2
+t=  20.6 -> CLIMB V=36.8 alt=24.0 x=-464 z=2.4
+t=  44.2 -> CROSSWIND V=39.0 alt=183.9 x=-1345 z=-0.7
+t=  85.1 -> DOWNWIND V=40.9 alt=306.7 x=-1822 z=-1340.9
+t= 179.4 -> BASE V=40.5 alt=261.7 x=1841 z=-1777.5
+t= 226.3 -> FINAL V=35.9 alt=133.8 x=2267 z=-333.7
+t= 305.1 -> FLARE V=31.4 alt=6.7 x=-17 z=0.5
+t= 313.4 -> ROLLOUT V=30.1 alt=1.0 x=-270 z=-1.1
+t= 340.3 -> STOPPED V=0.4 alt=0.9 x=-694 z=-0.0
+TOUCHDOWN: sink=0.24 m/s x=-376 z=-1.1 V=108 km/h
+STOP: x=-694 z=0.0 rolloutPitchMin=2.0 strain ch=1.0% gr=1%
+WING: flap 7.3..9.0 deg | chatter 0.1 deg/s
+GATE PIPERFL: PASS
+## exit 0 2026-12-27T17:00:51Z
+=== /workspace/pip-out/ci/planes-piper-fl-1/band/after.log
+[pa28_cherokee_2026-12-04] min   696 kg  Vs 84  V75 228  Vmax 253  ROC 8.70 @152  L/D 11.8  TO(grass) 129  CG 39% SM 18%  de(appr, flap 0.75) 0.362
+[pa28_cherokee_2026-12-04] typ   717 kg  Vs 86  V75 228  Vmax 253  ROC 8.39 @150  L/D 11.8  TO(grass) 133  CG 39% SM 18%  de(appr, flap 0.75) 0.388
+[pa28_cherokee_2026-12-04] mtow  1111 kg  Vs 107  V75 221  Vmax 248  ROC 4.54 @160  L/D 11.8  TO(grass) 286  CG 52% SM 4%  de(appr, flap 0.75) -0.116
+
+### pa28_cherokee_2026-12-04 — against the Cessna 172R (IO-360-L2A 160 hp)
+
+Build `builds/player/pa28_cherokee_2026-12-04.json` through the load door; 180 hp Lycoming IO-360-L2A, S 12.7 m², empty 614 kg, as baked 781 kg, fuel 47 kg, 4 seats. Reference: Cessna 172R POH (1996+), section 4-5: Vs1 44 KIAS / 51 KCAS flaps up at 2450 lb, Vs0 47 KCAS, Vr 55 KIAS, Vy 79 KIAS, 720 fpm, ground roll 945 ft / 50 ft 1685 ft (flaps 0-10, paved), landing roll 550 ft / 50 ft 1295 ft (flaps 30, max braking, paved); 75 % cruise ~118 KTAS at SL.
+
+| load | mass kg | CG % MAC | SM % | Vs | Vs0 | V75 | Vmax | ROC m/s (Vy) | L/D | CdS | TO grass (analytic) | approach trim de (flap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| min | 696 | 39 | 18 | 84 | 74 | 228 | 253 | 8.70 (152) | 11.8 | 0.49 | 129 | 0.362 (0.75) |
+| typ | 717 | 39 | 18 | 86 | 75 | 228 | 253 | 8.39 (150) | 11.8 | 0.49 | 133 | 0.388 (0.75) |
+| mtow | 1111 | 52 | 4 | 107 | 93 | 221 | 248 | 4.54 (160) | 11.8 | 0.49 | 286 | -0.116 (0.75) |
+
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 721–744 (707–759) | — | 614 | **outside** | — |
+| Vs1 km/h | airframe | 94 (92–97) | 1111 | 107 | **near** | 882 kg (between solo and gross) |
+| V75 km/h | airframe | 204–207 (194–218) | 1111 | 221 | **near** | — |
+| Vmax km/h | airframe | 228 (216–239) | 1111 | 248 | **near** | — |
+| roc m/s | airframe | 3.66 (3.55–3.77) | 1111 | 4.54 | **outside** | 1200 kg (above gross) |
+| LD  | airframe | 9.0 (8.1–9.9) | 1111 | 8.8 | **inside** | — |
+| TO m | airframe (grass) | 288 (279–297) | 1111 | 286 | **inside** | 1116 kg (≈ gross) |
+
+[pa28_cherokee_2026-12-04] done in 18 s
+## exit 0
+=== /workspace/pip-out/ci/planes-piper-fl-1/band/before.log
+[pa28_cherokee_2026-12-04] min   692 kg  Vs 84  V75 228  Vmax 253  ROC 8.76 @152  L/D 11.8  TO(grass) 127  CG 38% SM 19%  de(appr, flap 0.75) 0.387
+[pa28_cherokee_2026-12-04] typ   713 kg  Vs 86  V75 228  Vmax 253  ROC 8.45 @150  L/D 11.8  TO(grass) 132  CG 38% SM 19%  de(appr, flap 0.75) 0.411
+[pa28_cherokee_2026-12-04] mtow  1111 kg  Vs 107  V75 221  Vmax 248  ROC 4.54 @160  L/D 11.8  TO(grass) 286  CG 52% SM 4%  de(appr, flap 0.75) -0.093
+
+### pa28_cherokee_2026-12-04 — against the Cessna 172R (IO-360-L2A 160 hp)
+
+Build `builds/player/pa28_cherokee_2026-12-04.json` through the load door; 180 hp Lycoming IO-360-L2A, S 12.7 m², empty 610 kg, as baked 777 kg, fuel 47 kg, 4 seats. Reference: Cessna 172R POH (1996+), section 4-5: Vs1 44 KIAS / 51 KCAS flaps up at 2450 lb, Vs0 47 KCAS, Vr 55 KIAS, Vy 79 KIAS, 720 fpm, ground roll 945 ft / 50 ft 1685 ft (flaps 0-10, paved), landing roll 550 ft / 50 ft 1295 ft (flaps 30, max braking, paved); 75 % cruise ~118 KTAS at SL.
+
+| load | mass kg | CG % MAC | SM % | Vs | Vs0 | V75 | Vmax | ROC m/s (Vy) | L/D | CdS | TO grass (analytic) | approach trim de (flap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| min | 692 | 38 | 19 | 84 | 74 | 228 | 253 | 8.76 (152) | 11.8 | 0.49 | 127 | 0.387 (0.75) |
+| typ | 713 | 38 | 19 | 86 | 75 | 228 | 253 | 8.45 (150) | 11.8 | 0.49 | 132 | 0.411 (0.75) |
+| mtow | 1111 | 52 | 4 | 107 | 93 | 221 | 248 | 4.54 (160) | 11.8 | 0.49 | 286 | -0.093 (0.75) |
+
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 721–744 (707–759) | — | 610 | **outside** | — |
+| Vs1 km/h | airframe | 94 (92–97) | 1111 | 107 | **near** | 881 kg (between solo and gross) |
+| V75 km/h | airframe | 204–207 (194–218) | 1111 | 221 | **near** | — |
+| Vmax km/h | airframe | 228 (216–239) | 1111 | 248 | **near** | — |
+| roc m/s | airframe | 3.66 (3.55–3.77) | 1111 | 4.54 | **outside** | 1200 kg (above gross) |
+| LD  | airframe | 9.0 (8.1–9.9) | 1111 | 8.8 | **inside** | — |
+| TO m | airframe (grass) | 288 (279–297) | 1111 | 286 | **inside** | 1118 kg (≈ gross) |
+
+[pa28_cherokee_2026-12-04] done in 17 s
+## exit 0
