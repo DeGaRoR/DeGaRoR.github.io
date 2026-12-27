@@ -1,0 +1,60 @@
+[run_gates] 0/2 jobs done · running SKISEL 30 s
+[run_gates] 0/2 jobs done · running SKISEL 60 s
+[run_gates] 0/2 jobs done · running SKISEL 90 s
+[run_gates] 0/2 jobs done · running SKISEL 120 s
+[run_gates] 0/2 jobs done · running SKISEL 150 s
+[run_gates] 0/2 jobs done · running SKISEL 180 s
+[run_gates] 0/2 jobs done · running SKISEL 210 s
+[run_gates] 0/2 jobs done · running SKISEL 240 s
+[run_gates] 0/2 jobs done · running SKISEL 270 s
+[run_gates] 0/2 jobs done · running SKISEL 300 s
+[run_gates] 0/2 jobs done · running SKISEL 330 s
+[run_gates] 0/2 jobs done · running SKISEL 360 s
+[run_gates] 0/2 jobs done · running SKISEL 390 s
+[run_gates] 0/2 jobs done · running SKISEL 420 s
+[run_gates] 0/2 jobs done · running SKISEL 450 s
+[run_gates] 0/2 jobs done · running SKISEL 480 s
+[run_gates] 0/2 jobs done · running SKISEL 511 s
+[run_gates] 0/2 jobs done · running SKISEL 541 s
+[run_gates] 0/2 jobs done · running SKISEL 571 s
+[run_gates] 0/2 jobs done · running SKISEL 601 s
+[run_gates] 0/2 jobs done · running SKISEL 631 s
+[run_gates] 0/2 jobs done · running SKISEL 661 s
+[run_gates] 0/2 jobs done · running SKISEL 691 s
+[run_gates] 0/2 jobs done · running SKISEL 721 s
+=== SKISEL ===
+GATE SKISEL: PASS
+=== WIPLINE ===
+CATALOGUE
+PASS 15 catalogue rows (bound 14: the Wipline line 1450 to 13000)
+PASS every row: the fineness fitted to its flotation inside [-0.7, 1], then scaled to its displacement (length x0.955-0.965, width x its square, the height the row's)
+
+DRAWN
+PASS the drawn hull is closed and wound outward on every preset
+PASS the drawn hull's volume matches the physics loft within 1 %
+PASS the keel bar, the sister keelsons and the chine straps are closed strips
+PASS the water rudder blade is the hull's own area, its foot wrDepth under the stern keel
+PASS the paddle lies along the inboard flank of the forebody
+
+REFERENCE (FLOAT_GEN.REF: RULE = design rule, INF = inferred; the catalogue rows above are CAT)
+   the 2350 afterbody, step -> stern (u = fraction of its length): u 0.0: 0.246 m2 (0.82), 0.43 m deep, 0.68 m wide; u 0.1: 0.228 m2 (0.76), 0.40 m deep, 0.68 m wide; u 0.2: 0.211 m2 (0.70), 0.38 m deep, 0.68 m wide; u 0.3: 0.193 m2 (0.64), 0.35 m deep, 0.68 m wide; u 0.4: 0.172 m2 (0.58), 0.32 m deep, 0.66 m wide; u 0.5: 0.151 m2 (0.50), 0.30 m deep, 0.64 m wide; u 0.6: 0.129 m2 (0.43), 0.27 m deep, 0.60 m wide; u 0.7: 0.107 m2 (0.36), 0.25 m deep, 0.56 m wide; u 0.8: 0.086 m2 (0.29), 0.22 m deep, 0.51 m wide; u 0.9: 0.066 m2 (0.22), 0.19 m deep, 0.44 m wide; u 1.0: 0.047 m2 (0.16), 0.17 m deep, 0.37 m wide
+PASS every row inside the reference: sternpost 7-9 deg on a straight keel, stern >= 0.25 of the step's depth and 0.45-0.65 of the width, the deck held to the aft bar, mid-afterbody >= 0.45 of the step section, afterbody 0.3-0.45 of the volume
+
+FIXTURE (the Cessna 172 on Wipline 2350s, joined)
+PASS the frame flies the spec's own Wipline record: Wipline 2350, L 5.97 m, 55.2 kg a hull (gross 957 kg)
+   at rest: L/W 1.000, draft at the step 0.317 m, trim 0.05 deg, roll 0.12 deg
+PASS the settle stays finite
+PASS the water carries the 172: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.317 m (bound 0.15-0.45)
+PASS trim 0.05 deg at rest, level or nose-up (bound -1..10)
+PASS level in roll (0.12 deg)
+
+GATE WIPLINE: PASS
+
+──────── summary ────────
+SKISEL    PASS   737.5 s
+WIPLINE   PASS     6.6 s
+total            744.1 s
+wall             744.1 s  (jobs 2)
+
+BATTERY: PASS

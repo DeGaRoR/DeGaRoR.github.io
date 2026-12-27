@@ -1,4 +1,4 @@
-RUNNING reds-sb-1 on WORKER-4: line 07 of 8 done; so far PASS 22 / FAIL 3 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-sb-1 on WORKER-4: line 08 of 8 done; so far PASS 24 / FAIL 3 / NO VERDICT 0 / SKIPPED 0
 ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -27,8 +27,8 @@ RECDIVERGE               GATE RECDIVERGE: PASS   [line07.log]
 RPM                      GATE RPM: PASS   [line07.log]
 SIMDIVERGE               GATE SIMDIVERGE: PASS   [line07.log]
 SIMWORKER                GATE SIMWORKER: PASS   [line07.log]
-SKISEL                   (not run yet)
-WIPLINE                  (not run yet)
+SKISEL                   GATE SKISEL: PASS   [line08.log]
+WIPLINE                  GATE WIPLINE: PASS   [line08.log]
 
 DERIVED (not in this list), each list exit and FAIL rows:
    (not run yet)
