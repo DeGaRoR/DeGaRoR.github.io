@@ -102,7 +102,9 @@ if (BASE) {
   // one of these that shrinks into it, turns the row red until this list says so.
   const NOFIT = { 4: 'the career C172 on floats: nose 2.5 m (its float bows)', 12: 'the DC-3-alike: 29 m span, 17.2 m tail',
     24: 'the Pawnee: nose 2.3 m', 57: 'the PC-6: nose 3.0 m, tail 7.5 m', 58: 'the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m',
-    102: 'the Beaver: tail 7.6 m', 106: 'the Spitfire (WIP): nose 2.8 m' };
+    102: 'the Beaver: tail 7.6 m', 106: 'the Spitfire (WIP): nose 2.8 m',
+    // (TAXICLEAR-FEET, 28 Dec: the two big cards that joined the shown set after T2, named for A0 as a finding - no number moved)
+    128: 'the Twin Otter v2: 19.8 m span (half 9.9), tail 12.1 m', 129: 'the Beaver C-IYUK: tail 8.0 m' };
   // a card joined or left the shown set: the table is REFRESHED by the tool, never hand-typed, and never as the cure for any other red
   const REFRESH = 'if a card joined/left the shown set: re-run node tools/parked_feet.js --write and name the card in the commit';
   let worst = null, n = 0;
