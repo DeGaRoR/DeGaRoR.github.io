@@ -8,3 +8,4 @@ out: claude/ci-results-reds-v3c-6b
 13:29:36 line 5 exit 0 0 s
 13:29:39 line 6 exit 0 1 s
 13:49:41 line 7 exit 1 1199 s
+13:52:41 line 8 exit 1 177 s
