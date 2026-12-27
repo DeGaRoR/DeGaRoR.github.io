@@ -1,0 +1,4 @@
+===== LINE 2/8 2026-12-27T14:58:04Z: grep -c "window.FLYDIY_MEDIA_H" index.html dev.html
+index.html:1
+dev.html:1
+===== EXIT 0 2026-12-27T14:58:04Z
