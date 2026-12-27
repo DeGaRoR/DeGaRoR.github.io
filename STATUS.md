@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T07:55:36Z (UTC)
+- updated: 2026-12-27T07:55:38Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: retro2x-gfx (* A0 REDS (27 Dec ~07:5xZ, A0's order: first, minutes); ref e520c7b22)
-- last progress: 2026-12-27T07:55:36Z retro2x-gfx: DONE
+- running: none
+- last progress: 2026-12-27T07:55:38Z retro2x-gfx finished
 
 ## Queue (in order)
 RUNNING: cabinfx-1 (* Game; A0's Brutus-4 order puts it right after plk-5: card 72b9b9275 then base e1957d192a, 488 of 534 gates a side) -> stripsky-1 (* A0 for * World, Brutus-4 late ref: 09498c055 then base e1957d192, 10 gates a side, CLOUDSOFT SKIPPED-BROWSER) -> reds-plk-5 (its rest: line 10 again, then 11-14)  -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
@@ -119,6 +119,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - reds-rc-1 (* A0 REDS, landing: claude/a0-reds-1b abd3a0faf): REDS RC 1 DONE 02:3xZ 27 Dec: gates 15/0/0, nothing skipped; DERIVED 14 PASS / 1 FAIL (list:58 PC-6 on Wiplines, NOT the same after 6 builds) -> claude/ci-results-reds-rc-1 @5e96c2a
 - noseanchor-3 (* Planes / A0 REDS): STOPPED 05:57Z 27 Dec on A0's word after proof A on 12 of 27 cards: 12 same, 0 differ, 0 errors (two passes at once were OOM-killed; then one at a time) -> claude/ci-results-noseanchor-3 @07aa405
 - noseanchor-3a-cut (* A0 REDS, land by 12:00Z): DONE 07:0xZ: proof A 3 of 3 same (STOL 113, Cherokee 109, Twin Otter v2 128), 0 errors; its gates step gave no GATE line (empty output, exit 1), rerun alone on * Planes' word: GATE NOSELEG: PASS (from its file), GATE COMMITHYGIENE: PASS; JOINPARITY left out (Planes: a box gate) -> claude/ci-results-noseanchor-3a-cut @d8b1b24
+- retro2x-gfx: DONE retro2x-gfx on e520c7b22: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 -> claude/ci-results-retro2x-gfx
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
