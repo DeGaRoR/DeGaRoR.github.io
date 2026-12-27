@@ -4,3 +4,5 @@ LINE 2/21 start 07:29:47: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 LINE 3/21 start 07:29:50: for n in 9 53 26 22 58 107 125 2 25 61 18 85 105 123 131 11 47 13 27 103 111 128; do echo '## DERIVED list:n'; node --max-old-space-size=6144 tools/_derived_check.js --planes list:n; echo '## exit ?';
 PAUSED in line 3 (planes done: 7 of 22) for plk12-trees (07:59:23); resumes with the remaining planes
+LINE 3/21 start 08:03:02: for n in 9 53 26 22 58 107 125 2 25 61 18 85 105 123 131 11 47 13 27 103 111 128; do echo '## DERIVED list:n'; node --max-old-space-size=6144 tools/_derived_check.js --planes list:n; echo '## exit ?';
+PAUSED in line 3 (planes done: 18 of 22) for reds-b4c-1 (08:49:29); resumes with the remaining planes
