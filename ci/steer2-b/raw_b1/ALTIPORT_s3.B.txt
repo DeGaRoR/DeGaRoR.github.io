@@ -1,0 +1,5 @@
+  5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 152.2 m; the law 209 m (flat 246 m): measured ratio 0.618 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 295.1 m; the law 493 m (flat 580 m): measured ratio 0.509 vs altiK 0.85
+  ([shard 3/4])
+GATE ALTIPORT: PASS
+SHARD 3/4: 1 of 6 heavy jobs
