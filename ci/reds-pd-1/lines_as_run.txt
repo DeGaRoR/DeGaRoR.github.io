@@ -32,3 +32,4 @@ L31 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOT,SHADO
 L32 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGINELESS
 L33 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE,POD,DRIVE-TRIP
 L34 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKING,PROJECTS,LAWN,HULLOVER
+L35 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
