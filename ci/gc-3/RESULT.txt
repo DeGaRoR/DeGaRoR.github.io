@@ -1,0 +1,9 @@
+gc-3: GATE GROUNDCEIL at f90490211dcfdab02490bf0022c0645e8cfede11 (claude/perf-groundceil-3): FAIL, 1 row of 23 (groundceil_f904902.log, line 20):
+  "the deliberately low bound (the skip 0.5 m under the ceiling, or the strip's largest gap + 10 cm) leaves the exact flight in 1 of the 2 wheeled cases"
+  - C172 at w15: the bound 0.67 m low leaves the exact flight at frame 1844 (seen).
+  - C172 on w21, wear 2.5: the bound 0.92 m low gives "the same" - the mutant does not leave the exact flight (line 19). (Cub on skis: 0.50 m low, the same;
+    not counted, its skis are never skipped.)
+  Every other row PASS, including row 8's w21 flight: rolled 738 m, lift-off frame 2154 at 30.2 m/s, touchdown 2314 at 29.0 m/s, the exact ground's bits
+  (the same frames as the box run of cccc4a1).
+Build: local only, ae6234a5f26a; tools/flight_core.js sha256 91e572eb35960d97c4f19546ab8e3934b8ab41e7d95d03136c524d73cf6c0c8f (= 2a9af94's). Node v22.24.0.
+Start 2026-12-27T06:03:19Z, end 2026-12-27T06:13:26Z.
