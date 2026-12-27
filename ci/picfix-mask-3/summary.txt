@@ -1,4 +1,4 @@
-DONE picfix-mask-2 - PASS 3 / FAIL 0 / NO VERDICT 1 / SKIPPED-BROWSER 0
+DONE picfix-mask-3 - PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0
 build rc 0
 timer copy rc 0
 batch 1 rc 0
@@ -17,7 +17,4 @@ batch 1 rc 0
           ok   the mutant: the mask without WS-405's near read (picfix-mask-1, W2 26 Dec 22:44) fails TAXI (67 of 82 post rays off)
           ok   the mutant: CRAFT-RP without the mask (26 Dec eve's sphere test) fails TAXI (51 of 82 post rays off) - the gate sees what the mask is for
   COMMITHYGIENE GATE COMMITHYGIENE: PASS   [b1.log]
-
-== b2.log ()
-                NO VERDICT (no GATE line in b2.log)
 
