@@ -1,0 +1,2 @@
+# JOB tak-ab-1 (* A0 REDS, A0 27 Dec: the Expert AP can't lift the C172 off w15 on v2 / 856f, on the 1060): the take-off gates on 3 trees, ONE container, in this order: master 129e7b9ce3 -> 856f1b8187 (B4 v1) -> 4d9dceeeb9 (B4 v2). Per tree: checkout -f <sha>; HEAD check; node tools/build.js (testing only); then the line below; label each block with its tree.
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF,FLIGHTQ,LINEUP,PILOTMATRIX
