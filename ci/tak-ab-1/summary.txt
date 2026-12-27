@@ -1,1 +1,1 @@
-QUEUED 2026-12-27T11:24:33Z - tak-ab-1 at [CLOUD] WORKER-9: URGENT, right after reds-b4c-9 (resumed after a worker restart, now at line 07 of 14; ~12:30Z), before reds-v2r-2. Trees: master 129e7b9ce3, B4-v1 856f1b8187, B4-v2 4d9dceeeb9 (all fetched).
+RUNNING since 2026-12-27T11:46:34Z - tak-ab-1 at [CLOUD] WORKER-9 (three trees, in order)

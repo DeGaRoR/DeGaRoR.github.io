@@ -1,0 +1,7 @@
+id: tak-ab-1 (from * A0 REDS)
+list: claude/reds-full-jobs d2c9f65279 b4c/tak-ab-1.txt
+trees in order: master 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2, B4-v1 856f1b81872336c6a593effb90cf6253c927c7d4, B4-v3 a5d7d649bee8e0d25db41dbf9ed3c306165183da (list re-read on d2c9f65279: v3 = v2 minus deform-spawngrace-2)
+start UTC: 2026-12-27T11:46:34Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+per tree: git checkout -f <sha>; HEAD check; cd flyDiy; node tools/build.js; node tools/run_gates.js --no-build --jobs=2 --verbose --only=TAKEOFF,FLIGHTQ,LINEUP,PILOTMATRIX
