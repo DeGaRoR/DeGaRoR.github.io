@@ -14,3 +14,5 @@ LINE 6/14 start 12:50:56: for n in 17; do echo '## DERIVED list:n'; node --max-o
 LINE 6 exit 0 | memory kills 0 | GATE lines: 1
 LINE 7/14 start 12:56:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
 LINE 7 exit 1 | memory kills 0 | GATE lines: 3
+LINE 8/14 start 13:17:22: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOFTGPU,WATERTANK,LIGHTWING,RECDIVERGE,DMGHULL,BENCHTORN
+LINE 8 exit 0 | memory kills 0 | GATE lines: 6
