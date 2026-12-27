@@ -1,0 +1,12 @@
+  ok     selftest: no autosave before the navigation -> red (2 checks)
+  ok     selftest: the pill on the same build -> red (1 checks)
+  ok     selftest: a failed check keeps the last answer -> red (1 checks)
+  ok     selftest: no cache-buster -> red (2 checks)
+  ok     selftest: the cache-buster never stripped -> red (2 checks)
+  ok     selftest: a navigation without the press -> red (6 checks)
+  ok     selftest: checked on every regain -> red (2 checks)
+  ok     selftest: the rigs see it -> red (1 checks)
+  ok     selftest: the build tag made inert (text/x-flydiy) -> red (4 checks)
+  ok     selftest: the build tag without its date -> red (4 checks)
+  FAIL   selftest: the build tag left open past update_now.js -> GREEN
+GATE UPDATE selftest: FAIL (1)
