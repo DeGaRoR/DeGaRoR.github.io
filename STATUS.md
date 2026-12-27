@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-plk-3 line 9 of 13; then floatcg2-2 and truexg-1 (A0 REDS) while plk-3 pauses before line 10
-- updated: 2026-12-27T05:23:40Z (UTC)
+- state: busy: floatcg2-2; then truexg-1; reds-plk-3 paused before line 10
+- updated: 2026-12-27T05:51:48Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-plk-3 (from * A0 REDS) line 9 of 13 (NIGHTEXPOSURE..LINKFLEX); pauses before line 10 for floatcg2-2 then truexg-1
-- last progress: 05:23Z truexg-1 queued (QUEUED @ 75ca49e3c) after floatcg2-2, ahead of plk-3's lines 10-13; GARAGEBUGS SKIPPED-BROWSER
-- queue: 0a. floatcg2-2 (from * Planes · fleet fixes: floatcg2-1 again on the fixed tree, FCG_SETTLE): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-2 42ef02509 (~70 min); out claude/ci-results-floatcg2-2 - QUEUED @ 494d004e6; moved up by A0 REDS (truexg-1 right after it, ahead of plk-3): starts when reds-plk-3 reaches its hold before line 10
+- running job: floatcg2-2 (from * Planes · fleet fixes) on 42ef02509 since 05:26Z; reds-plk-3 paused before line 10 (lines 1-9 run)
+- last progress: 05:51Z floatcg2-2: build ok, twin bytes ok (ski:false), FLOATCG exit 0; derived and gates running
+- queue: 0a. floatcg2-2 (from * Planes · fleet fixes: floatcg2-1 again on the fixed tree, FCG_SETTLE): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-2 42ef02509 (~70 min); out claude/ci-results-floatcg2-2 - RUNNING since 05:26Z (moved up by A0 REDS; truexg-1 right after it)
 0a2. truexg-1 (from * A0 REDS): claude/ci-input-truex-g1 9fe28289a (master 129e7b9ce3 + planes-truex-1), A0's strike of 17 gates then ci_input/truexg/job.sh part 1 of 3 (37 gates, card | master); GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js, Chrome); out claude/ci-results-truexg-1 - QUEUED @ 75ca49e3c; right after floatcg2-2; then reds-plk-3 resumes at line 10
 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; lines 1-9 run; PAUSED before line 10 for floatcg2-2 and truexg-1 (A0 REDS), resumes after them
 0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE [due 12:00: at risk if truexg-1 runs long; W8 estimate ~11:00-11:30; A0 REDS can move it ahead of plk-3's last 4 lines]
