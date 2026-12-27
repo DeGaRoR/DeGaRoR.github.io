@@ -45,7 +45,8 @@ const SELF = process.argv.includes('--selftest');
 const CLASSES = {
   "Piper Cub": ["reproduction", "builds/cub_2026-09-20_corrected.json", "F-BCUB"],
   "Jodel D112": ["reproduction", "builds/jodel_2026-09-20_corrected.json", "F-PJDL"],
-  "Cessna 172": ["reproduction", "builds/cessna172r_2026-11-08.json", "T-RUEX"],   // the user 16 + 18 Nov: "T-RUEX"
+  "Cessna 172": ["reproduction", "builds/cessna172r_2026-12-26.json", "T-RUEX"],   // the user 16 + 18 Nov: "T-RUEX"; the FILE since 27 Dec
+  // (T-RUEX, A0 (A) 27 Dec): the user's own card of 26 Dec - the user 26 Dec, relayed by A0 27 Dec: "replace our truex with this one", "I have only changed the looks ... not necessary to fully recertification"; REAL-FIGURES' c172v2 tests it (real_refs.js)
   "PA-18 on floats": ["reproduction", "builds/pa18_floats_2026-10-23.json", "F-AMOR"],
   "Carbon Cub SS": ["reproduction", "builds/candidates/carbon_cub_ss.json", "N340SS"],
   // USER 4 Dec: the beta set includes the red Chinook and the authored cards.
@@ -262,6 +263,7 @@ const TEST_COPIES = 'tools/fixtures/test_copies/';
 const HELD = {
   'tools/fixtures/build_v7_ultralight_2026-09-05.json': "the career's twin floatplane (CONTRACT_DESIGNS.twinf) - until the career flies list:27",
   'builds/chinook_2026-09-21_corrected.json': 'the benchmark retained by REAL-FIGURES and the flight gates after the user replaced list:8',
+  'builds/cessna172r_2026-11-08.json': 'the T-RUEX of 8 Nov, read by name by ~124 tools and gates (NOSELEG, ANGLEDLEG, the load door\'s list:50 fixture...) after the user replaced list:50 with the card of 26 Dec (27 Dec) - a hidden test copy, never the player\'s',
   'bugReports/cessnaFloatsWOrks.json': "the career's float Cessna (CONTRACT_DESIGNS.c172f, the Market's until the re-derived float Cessna replaces it - A0 24 Dec) and ~80 tools read it by name; list:4 is a test plane since the user 24 Dec (\"Keep this one only for test purposes, not as a selectable plane\")",
 };
 // a file the career reads BY NAME, the same aeroplane as a list row's (declared, not a copy): the Client Cub's base - src/core/79_story.js
