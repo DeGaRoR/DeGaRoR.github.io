@@ -1,0 +1,2 @@
+RUNNING reds-v3c-5 - PASS 0 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+

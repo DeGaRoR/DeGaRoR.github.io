@@ -1,0 +1,5 @@
+JOB reds-v3c-5 (* A0 REDS, the Brutus-4 v3 count); list b4c/reds-v3c-5.txt on claude/reds-full-jobs d2c9f6527943b694e492d4842f118be56a516e4d (copied: list.txt); ref a5d7d649bee8e0d25db41dbf9ed3c306165183da ; HEAD in its own worktree: not yet
+start 2026-12-27T11:59:52Z; RUNNING
+each line from flyDiy/ in order; the build is never committed; stop at 9999Z (9999 = none)
+line_<n>.txt = output of list line n (line 1 is the list's header comment); a gate killed or without a GATE line: once more alone --jobs=1 (rerun_<G>.txt)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
