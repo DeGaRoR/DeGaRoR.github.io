@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T07:54:10Z)
+# WORKER-3 status (2026-12-27T07:57:56Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2546,6 +2546,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [07:02Z] * A0 REDS: ORDER taken: reds-tw-1 (running, resumed at line 4) -> deform-b12b (rerun whole) -> reds-plk-2 (resume line 3) -> reds-na-3 LAST. The waiters are re-chained that way; nothing that was running was touched.
 [07:03Z] * A0 REDS: reds-tw-1 (93347d7daa) line 4 TREECRASH (3 shards, --jobs=1, 1326 s): 'GATE TREECRASH: PASS' / 'FAIL' / 'FAIL' = TREECRASH FAIL. Rows word for word in summary.txt: 'cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000 ... broken median 48 -> 54 ... pieces median 2 -> 3'; 'metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000 ... broken median 111.5 -> 142 ... work median 36580.55 -> 70929.5'; 'the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set ..., 4 BROKEN ...'. Line 5 (DMGCOMPOSITE..DMGDRIVE) running; 6 lines to go.
 [07:54Z] * A0 REDS: deform-b12b DROPPED here (W6 runs it): its rerun waiter is stopped and its worktree removed; its branch claude/ci-results-deform-b12b keeps the PAUSED partial (338195c1c1: DMGHEAL, DMGPAGEW, DMGWRECK, DMGSETTLE PASS on the cure before the pause), in case W6 wants it. Queue: reds-tw-1 (running, line 5 of 10) -> reds-plk-2 (resume line 3) -> reds-na-3 last.
+[07:57Z] * A0 REDS: reds-tw-1 line 5 (3290 s): DMGCRASHUI PASS, DMGDRIVE PASS, DMGCOMPOSITE PASS, 'GATE DMGDAMP: FAIL (4)', 'GATE DMGDETERMINISM: FAIL'. Both reds carry the SAME rows word for word as on the frozen release tree in reds-rrf-2 (3774b173df): DMGDAMP Jodel roll 2.09e-3 / pitch 1.70e-3 / yaw 4.34e-3, Cessna floats yaw 1.69e-3; DMGDETERMINISM the census '2 STRAY on the builtin: 43_pilot.js:4022 hAt sin/cos', the 18 cub/jodel/metal page-vs-node hash rows (same hashes, same broken counts) and the core Math row (tan 3746 ... tanh 82). Rows in summary.txt, pushed. Line 6 (DMGMEMBERS..DMGPLOUGH) running; 5 lines to go.
 
 ## Running now
 none
