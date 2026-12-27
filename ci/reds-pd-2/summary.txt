@@ -1,5 +1,5 @@
 reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 20 of 22 lines done; updated 06:17:33Z
+RUNNING (WORKER-10, its own container, one lane): 21 of 22 lines done; updated 06:18:06Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -53,13 +53,13 @@ FLOWNBAKE PASS  | GATE FLOWNBAKE: PASS
 FLEET PASS  | GATE FLEET: PASS
 SAVE PASS  | GATE SAVE: PASS
 STORAGE PASS  | GATE STORAGE: PASS
-SKIN pending (line 21)
-WEATHER pending (line 21)
-WEATHERPLAN pending (line 21)
-WINGSTRUCT pending (line 21)
-PARTS pending (line 21)
-STORYPACK pending (line 21)
-AA pending (line 21)
+SKIN PASS  | GATE SKIN: PASS
+WEATHER PASS  | GATE WEATHER: PASS
+WEATHERPLAN PASS  | GATE WEATHERPLAN: PASS
+WINGSTRUCT PASS  | GATE WINGSTRUCT: PASS
+PARTS PASS  | GATE PARTS: PASS
+STORYPACK PASS  | GATE STORYPACK: PASS
+AA PASS  | GATE AA: PASS
 CARDESC pending (line 22)
 CRASHCAM pending (line 22)
 
@@ -70,4 +70,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   LIVERYFRAME SKIPPED-BROWSER
   UILAYER SKIPPED-BROWSER
 
-counts so far: PASS 46 / FAIL 2 / NO VERDICT 0 / SKIPPED 5
+counts so far: PASS 53 / FAIL 2 / NO VERDICT 0 / SKIPPED 5
