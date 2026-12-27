@@ -1,0 +1,56 @@
+RUNNING reds-v3c-7: 0 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 44 PENDING of 45 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (1 listed); lines 0 of 12
+
+ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649be = the Brutus-4 v3 count (v2 minus the spawn grace); L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (testing only, never committed)), HEAD checked before every line. List: b4c/reds-v3c-7.txt @ d2c9f65279 (claude/reds-full-jobs); NOCONES (L06) drives the real page via page_rig = SKIPPED-BROWSER, not run; node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
+SKIPPED-BROWSER (this runner is node only: no Chrome here): NOCONES (drives the real page via page_rig.js (async page(), always called)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
+OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
+
+== one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
+  BUILT              | PENDING         | 
+  COMMITHYGIENE      | PENDING         | 
+  DMGOCCUPANT        | PENDING         | 
+  APHONEST           | PENDING         | 
+  WALKSKIP           | PENDING         | 
+  STICKERFIT         | PENDING         | 
+  FLEX               | PENDING         | 
+  HANDLE             | PENDING         | 
+  TUTORFLY           | PENDING         | 
+  DESTTO             | PENDING         | 
+  DMGSCAR            | PENDING         | 
+  NOCONES            | SKIPPED-BROWSER | drives the real page via page_rig.js (async page(), always called)
+  DMGWALL            | PENDING         | 
+  PROPCLEAR          | PENDING         | 
+  STAGES             | PENDING         | 
+  INTROSTATE         | PENDING         | 
+  CERTPACE           | PENDING         | 
+  PHONEFX            | PENDING         | 
+  WXMENU             | PENDING         | 
+  DMGINTEGRITY       | PENDING         | 
+  ENGTORQUE          | PENDING         | 
+  CREWSEATS          | PENDING         | 
+  GEOPARITY          | PENDING         | 
+  HEATNET            | PENDING         | 
+  CTXRESTORE         | PENDING         | 
+  SUBSTEP            | PENDING         | 
+  WHEELSIZE          | PENDING         | 
+  WINGROWS           | PENDING         | 
+  RWYKIT             | PENDING         | 
+  PODEDITOR          | PENDING         | 
+  WEATHER            | PENDING         | 
+  FIT                | PENDING         | 
+  WIPLINE            | PENDING         | 
+  STRIPGROUND        | PENDING         | 
+  ROCKDARK           | PENDING         | 
+  IDLEPROP           | PENDING         | 
+  TARR               | PENDING         | 
+  HANGAR             | PENDING         | 
+  PANEL              | PENDING         | 
+  PROJECTS           | PENDING         | 
+  WINGSMITH          | PENDING         | 
+  PACE               | PENDING         | 
+  REFBLOCK           | PENDING         | 
+  GLLOSS             | PENDING         | 
+  HISTORY            | PENDING         | 
+
+== DERIVED (tools/_derived_check.js --planes list:N, one process each)
+
+== every FAIL row, word for word, by gate
