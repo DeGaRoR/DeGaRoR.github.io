@@ -1,1 +1,7 @@
 tools/flight_core.js (5415.4 KB), index.html (22084.0 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 351ffc7e4de0 (512 named inputs), 2514 ms
+[run_gates] 0/21 jobs done · running PHONETRIP 30 s, COCKPITCTL 30 s
+[run_gates] 0/21 jobs done · running PHONETRIP 60 s, COCKPITCTL 60 s
+[run_gates] 0/21 jobs done · running PHONETRIP 90 s, COCKPITCTL 90 s
+[run_gates] 0/21 jobs done · running PHONETRIP 120 s, COCKPITCTL 120 s
+[run_gates] 0/21 jobs done · running PHONETRIP 150 s, COCKPITCTL 150 s
+[run_gates] 0/21 jobs done · running PHONETRIP 180 s, COCKPITCTL 180 s
