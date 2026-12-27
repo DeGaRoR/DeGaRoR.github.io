@@ -1,68 +1,69 @@
-RUNNING t28-trial-6 - line 3: PASS 0 / FAIL 0 / NO VERDICT 0 of 62 gates
+RUNNING t28-trial-6 - line 3: PASS 60 / FAIL 1 / NO VERDICT 1 of 62 gates
 HEAD 5a234fac4df5bc8212981251a8bfde059a3420fd
 line 1 (BEFORE the build) COMMITHYGIENE: GATE COMMITHYGIENE: PASS   1.8 s
 line 2 build: exit 0 at 19:51:33Z | build id line: (none matched in the build log; its last line: tools/flight_core.js (5446.8 KB), index.html (22287.8 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build)
 
 == line 3: the 62 gates (--jobs=2); gate, verdict, seconds
-  COVERIDLE        (running)
-  FADES            (running)
-  UISMOKE-PHONE    (running)
-  EDITFAST         (running)
-  INTROSCENE       (running)
-  INTROSTATE       (running)
-  PACKINPUTS       (running)
-  HULLWARM         (running)
-  WINDRASTER       (running)
-  SCENERYLIGHTS    (running)
-  FOG              (running)
-  PHONELAND        (running)
-  BOOT             (running)
-  CERTPACE         (running)
-  BACKGUARD        (running)
-  PLANETHUMB       (running)
-  HISTPENDING      (running)
-  REFLOCK          (running)
-  WORKBENCH        (running)
-  VIEW             (running)
-  FLOATLETTERS     (running)
-  SNAPSHOTS        (running)
-  NIGHTVISIBILITY  (running)
-  NIGHTEXPOSURE    (running)
-  FLIGHTEVIDENCE   (running)
-  EVENWAIT         (running)
-  STEADY20         (running)
-  AA               (running)
-  NAV              (running)
-  HWCOV            (running)
-  TOTEM            (running)
-  WORKSHOP         (running)
-  CUTFOLD          (running)
-  WORLDRAIL        (running)
-  TREEPACKJS       (running)
-  SMALLFAR         (running)
-  STAND            (running)
-  UPDATE           (running)
-  LIVERYREACH      (running)
-  HISTORY          (running)
-  HANGARVIEW       (running)
-  CAGEFIT          (running)
-  BENCHREPORT      (running)
-  BAY              (running)
-  BEACON           (running)
-  BLUEPRINT        (running)
-  PATCHFAR         (running)
-  IMPHOLD          (running)
-  WS156            (running)
-  POSTFX           (running)
-  PACE             (running)
-  CLOUDGHOST       (running)
-  SWAY             (running)
-  EXPERIENCE       (running)
-  GARAGEFIRST      (running)
-  PICFRESH         (running)
-  CARDDRAG         (running)
-  SHADOWSKY        (running)
-  LIVERYTEXT       (running)
-  BUGPILL          (running)
-  ENGID            (running)
-  REFBLOCK         (running)
+  COVERIDLE        GATE COVERIDLE: PASS   0.0 s   [l3]
+  FADES            GATE FADES: PASS   0.9 s   [l3]
+  UISMOKE-PHONE    GATE UISMOKE-PHONE: PASS   19.8 s   [l3]
+  EDITFAST         GATE EDITFAST: PASS   0.0 s   [l3]
+  INTROSCENE       GATE INTROSCENE: PASS   0.0 s   [l3]
+  INTROSTATE       GATE INTROSTATE: PASS   0.0 s   [l3]
+  PACKINPUTS       GATE PACKINPUTS: PASS   0.0 s   [l3]
+  HULLWARM         GATE HULLWARM: PASS   0.0 s   [l3]
+  WINDRASTER       GATE WINDRASTER: PASS   0.0 s   [l3]
+  SCENERYLIGHTS    GATE SCENERYLIGHTS: PASS   0.0 s   [l3]
+  FOG              GATE FOG: PASS   0.0 s   [l3]
+  PHONELAND        GATE PHONELAND: PASS   0.0 s   [l3]
+  BOOT             GATE BOOT: PASS   0.1 s   [l3]
+  CERTPACE         GATE CERTPACE: PASS   0.0 s   [l3]
+  BACKGUARD        GATE BACKGUARD: PASS   0.0 s   [l3]
+  PLANETHUMB       GATE PLANETHUMB: PASS   0.0 s   [l3]
+  HISTPENDING      GATE HISTPENDING: PASS   0.0 s   [l3]
+  REFLOCK          GATE REFLOCK: PASS   0.0 s   [l3]
+  WORKBENCH        GATE WORKBENCH: PASS   0.0 s   [l3]
+  VIEW             GATE VIEW: PASS   0.0 s   [l3]
+  FLOATLETTERS     GATE FLOATLETTERS: PASS   0.0 s   [l3]
+  SNAPSHOTS        GATE SNAPSHOTS: PASS   0.0 s   [l3]
+  NIGHTVISIBILITY  GATE NIGHTVISIBILITY: PASS   0.1 s   [l3]
+  NIGHTEXPOSURE    GATE NIGHTEXPOSURE: PASS   0.1 s   [l3]
+  FLIGHTEVIDENCE   GATE FLIGHTEVIDENCE: PASS   0.1 s   [l3]
+  EVENWAIT         GATE EVENWAIT: PASS   0.1 s   [l3]
+  STEADY20         GATE STEADY20: PASS   0.2 s   [l3]
+  AA               GATE AA: PASS   0.0 s   [l3]
+  NAV              GATE NAV: PASS   0.2 s   [l3]
+  HWCOV            GATE HWCOV: PASS   0.1 s   [l3]
+  TOTEM            GATE TOTEM: PASS   0.1 s   [l3]
+  WORKSHOP         GATE WORKSHOP: PASS   0.1 s   [l3]
+  CUTFOLD          GATE CUTFOLD: PASS   0.1 s   [l3]
+  WORLDRAIL        GATE WORLDRAIL: PASS   0.1 s   [l3]
+  TREEPACKJS       GATE TREEPACKJS: PASS   0.1 s   [l3]
+  SMALLFAR         GATE SMALLFAR: PASS   0.1 s   [l3]
+  STAND            GATE STAND: PASS   0.1 s   [l3]
+  UPDATE           GATE UPDATE: PASS   0.1 s   [l3]
+  LIVERYREACH      GATE LIVERYREACH: PASS   0.1 s   [l3]
+  HISTORY          GATE HISTORY: PASS   0.1 s   [l3]
+  HANGARVIEW       GATE HANGARVIEW: PASS   0.1 s   [l3]
+  CAGEFIT          NO VERDICT (no GATE line) - red   [l3]
+  BENCHREPORT      GATE BENCHREPORT: PASS   0.1 s   [l3]
+  BAY              GATE BAY: PASS   0.1 s   [l3]
+  BEACON           GATE BEACON: PASS   0.1 s   [l3]
+  BLUEPRINT        GATE BLUEPRINT: PASS   0.1 s   [l3]
+  PATCHFAR         GATE PATCHFAR: PASS   0.1 s   [l3]
+  IMPHOLD          GATE IMPHOLD: FAIL   0.0 s   [l3]
+      FAIL 9 three's readRenderTargetPixelsAsync / its probe found in vendor/three.min.js (a new three: re-check the pool against its read)
+  WS156            GATE WS156: PASS   0.2 s   [l3]
+  POSTFX           GATE POSTFX: PASS   0.2 s   [l3]
+  PACE             GATE PACE: PASS   0.2 s   [l3]
+  CLOUDGHOST       GATE CLOUDGHOST: PASS   0.2 s   [l3]
+  SWAY             GATE SWAY: PASS   0.1 s   [l3]
+  EXPERIENCE       GATE EXPERIENCE: PASS   0.2 s   [l3]
+  GARAGEFIRST      GATE GARAGEFIRST: PASS   0.2 s   [l3]
+  PICFRESH         GATE PICFRESH: PASS   0.2 s   [l3]
+  CARDDRAG         GATE CARDDRAG: PASS   0.2 s   [l3]
+  SHADOWSKY        GATE SHADOWSKY: PASS   0.2 s   [l3]
+  LIVERYTEXT       GATE LIVERYTEXT: PASS   0.2 s   [l3]
+  BUGPILL          GATE BUGPILL: PASS   0.1 s   [l3]
+  ENGID            GATE ENGID: PASS   0.1 s   [l3]
+  REFBLOCK         GATE REFBLOCK: PASS   0.2 s   [l3]
