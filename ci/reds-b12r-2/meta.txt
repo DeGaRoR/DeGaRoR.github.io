@@ -3,3 +3,4 @@ start 2026-12-27T11:27:17Z; RUNNING
 each line from flyDiy/ in order; the build is never committed; stop at 9999Z (9999 = none)
 line_<n>.txt = output of list line n (line 1 is the list's header comment); a gate killed or without a GATE line: once more alone --jobs=1 (rerun_<G>.txt)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+STOPPED by WORKER-5 after line 5 at 2026-12-27T11:59:43Z: * A0 REDS' new order (Brutus-4 v3, the spawn grace left the release): 'finish and push the current line, then STOP it (its tree has the grace; b12 gets a short list on v3 later)'. Lines 6-8 not run.
