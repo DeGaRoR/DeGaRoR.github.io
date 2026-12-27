@@ -201,6 +201,15 @@ const ALLOW = [
   { key: 'boot/garage:frames/bytes.uniforms', build: '*', rise: 30000, why: 'the contact tier\'s draw in the garage step\'s frames', g: 'G2118' },
   { key: 'boot/garage:world/world.terrainH', build: '*', rise: 75000, why: 'the pavement rows refined where the ground curves (REFINE\'s tested midpoints) and the over-runs\' chunks', g: 'G2117' },
   { key: 'boot/garage:world/world.grHeight', build: '*', rise: 240000, why: 'the same reads through the premises raster', g: 'G2117' },
+  // PILOT-REDS recut-5 (DESTTO, 97f60c686e; REDS' bisect + JOB bootreads-1 on W6, 96ec1b2c -> 97f60c68): HOME's declared way out
+  // meets the centreline past hold0, so out[0] now backtracks to the end's U-turn (stand>tx0>tx1>tx2>c0>l0a>l0b>l0c>d0>hold0,
+  // was ...>c0>hold0). The boot's applyRoute builds the pattern overlay (app.js patternVisFor, hidden by default), which
+  // samples every route at 1 m and reads world.terrainH once a sample: 2689 -> 2873 samples, +184, Cub and Cessna alike;
+  // the pilot's own plan reads are unchanged (109 / 129 on both trees). Once per route plan, never per frame (~0.03 ms in
+  // node). The grHeight rise is the memo misses of those same reads (the raster asked). A lazy overlay (built when a layer
+  // is turned on) would drop the whole ~2900: on the small-wins pile (A0 27 Dec)
+  { key: 'boot/garage:aircraft/world.terrainH', build: '*', rise: 184, why: 'the hidden pattern overlay samples HOME\'s longer way out (DESTTO: out[0] backtracks to the U-turn) at 1 m', g: 'DESTTO' },
+  { key: 'boot/garage:aircraft/world.grHeight', build: '*', rise: 37, why: 'the memo misses of the same overlay reads (the raster asked)', g: 'DESTTO' },
   // G1710 (SND-BOOMBOX, train 34 2026-10-05): the garage radio - the boombox prop and its halo in the shed - drawn at the
   // editor step: +56 GL calls, +328 B of uniforms (Cub and Cessna alike)
   { key: 'boot/garage:editor/gl.calls', build: '*', rise: 60, why: 'the boombox prop and its halo in the shed', g: 'G1710' },
