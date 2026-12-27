@@ -1,0 +1,275 @@
+[run_gates] 0/6 jobs done · running MONOWHEEL 30 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 60 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 90 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 120 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 150 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 180 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 210 s
+[run_gates] 0/6 jobs done · running MONOWHEEL 240 s
+=== MONOWHEEL ===
+A. THE SPEC
+  ok   A mono kept on a taildragger and a tricycle (true, true), gone on floats and when false
+  ok   A a monowheel keeps its retraction (one kit, WS-558) and drops the trailing link (retract true, oleo)
+  ok   A the tip skid clamps (0.5 -> 0.3, 0.001 -> 0.02) and goes when 0 or not a number
+  ok   A the default (two wheels, no skid) carries neither key: two mains, no skids
+B. THE FRAME
+  ok   B one axle node on the centreline (AXLEC z 0), refs.mains [106], no degenerate member
+  ok   B one wheel billed: the gear 9.6 kg / 5594 (the pair's 16.7 kg / 6759)
+  ok   B two skid shoes, mirrored (1.17,0.822,-6.365)
+  ok   B the shoe at genTipSkidZ's station (6.365 m, 6.365)
+  ok   B the drawn hoop's underside on the shoe's contact (worst 0.4 mm < 5)
+C. THE CERT AND THE DRAG
+  ok   C the ground loads on one main: gSideR gSideL gBrake gTailObs gTailSideR gTailSideL
+  ok   C a monowheel's gear drag counts one wheel (0.0580 m2, the pair's 0.1044)
+D. THE MOTOR GLIDER ON ONE WHEEL AND A TAIL SKID
+  ok   D parked: the wheel, the tail skid and one wingtip skid on the ground (AXLEC TW SK)
+  ok   D the take-off roll: 25.05 m/s in 6.55 s, the heading 8.62 deg (< 15), no crash
+  ok   D HOME's circuit on the autopilot: HOLD@0 ROLL@2 LIFTOFF@8 CLIMB@12 CROSSWIND@28 DOWNWIND@55 BASE@199 FINAL@227 FLARE@346 ROLLOUT@351 STOPPED@386, the touchdown 0.43 m/s
+E. THE NOSE SKID
+  ok   E the tile's Monowheel: a tricycle on one wheel, the nose unit ahead flying the skid's law (twMode 4)
+  ok   E parked on the wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+G. THE FAIRED SKID IS THE BODY GROWN DOWN
+  ok   G one fairing, from the skin (-0.372 m, the keel -0.417) down to just above the shoe's sole (-0.634, the sole -0.649) - no spat
+H. THE BICYCLE WHEEL
+  ok   H the main weighs the bicycle wheel's law: 3.74 kg (the aircraft wheel's 6.31; 16" 1.30 kg)
+  ok   H narrower and cheaper: gear drag 0.0482 m2 (0.0580), gear 4964 (5594)
+  ok   H drawn narrow: the wheel 120 mm across (a 0.20 m wheel)
+I. THE SUNK WHEEL
+  ok   I the mains sunk half (gear.sink 0.5), a square cut through the skin (4 corners), no well (0 well faces)
+  ok   I the drag counts what stands out (0.0177 m2, unsunk 0.0551)
+  ok   I parked on the sunk wheel, the nose skid and one wingtip skid (AXLEC TW SK)
+F. THE EDITOR
+  ok   F the Undercarriage tile reads 'mono' on a centreline main (mono)
+  ok   F leaving the single wheel for a pair brings the pair's half track back (0 -> 0.86), a pair keeps its own
+(243 s)
+GATE MONOWHEEL: PASS
+[run_gates] 1/6 jobs done · running PHONETRIP 26 s, SKISFLY 26 s
+[run_gates] 1/6 jobs done · running PHONETRIP 56 s, SKISFLY 56 s
+[run_gates] 1/6 jobs done · running PHONETRIP 86 s, SKISFLY 86 s
+[run_gates] 1/6 jobs done · running PHONETRIP 116 s, SKISFLY 116 s
+[run_gates] 1/6 jobs done · running PHONETRIP 146 s, SKISFLY 146 s
+[run_gates] 1/6 jobs done · running PHONETRIP 176 s, SKISFLY 176 s
+[run_gates] 1/6 jobs done · running PHONETRIP 206 s, SKISFLY 206 s
+[run_gates] 2/6 jobs done · running PHONETRIP 236 s, DMGINST 21 s
+[run_gates] 2/6 jobs done · running PHONETRIP 266 s, DMGINST 51 s
+[run_gates] 2/6 jobs done · running PHONETRIP 296 s, DMGINST 81 s
+[run_gates] 2/6 jobs done · running PHONETRIP 326 s, DMGINST 111 s
+=== PHONETRIP ===
+PASS the phone profile, trip page (?phtrip=1)
+PASS the garage page boots on the test field (FLYDIY_WORLD testfield)
+PASS the garage is up first, in the studio
+PASS the world is HELD for the first Test, not built behind the garage (held for the first Test (no parallel shader compile))
+PASS the garage keeps its resolution at the first garage (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS Test 1 rolls out IN THE PAGE (trip 17 ms, wall 15411 ms; steps shedWarm)
+PASS after the first Test the world is built (garage first ran 425 ms, under the roll-out's screen)
+PASS the flight draws at the phone's render scale (0.5) on Test 1 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6000000000000261 -> 4.599999999999851)
+PASS the way back 1 rolls in to the garage (trip 51 ms, wall 87 ms)
+PASS the garage keeps its resolution after the way back 1 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS Test 2 rolls out IN THE PAGE (trip 0 ms, wall 97 ms; steps )
+PASS the flight draws at the phone's render scale (0.5) on Test 2 (draw scale 0.5, the GFX scale 0.5, buffer 150x75)
+PASS the aeroplane flies on the test field (sim t 0.6166666666666937 -> 4.633333333333137)
+PASS the way back 2 rolls in to the garage (trip 51 ms, wall 82 ms)
+PASS the garage keeps its resolution after the way back 2 (the world built behind it) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 300x150)
+PASS the garage keeps its resolution after a graphics row changed in it (GFX.set scale 0.67) (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS nothing reloaded the page (reload 0, replace 0, a stored intent false)
+PASS the default trip: the garage alone (FLYDIY_WORLD none)
+PASS the garage keeps its resolution on the reload trip's garage page (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.5, buffer 375x188)
+PASS the garage keeps its resolution on the reload trip's garage page after a graphics row changed in it (pixel ratio 1 of 1, draw scale 1, the GFX scale 0.67, buffer 300x150)
+PASS its Test stores the intent and reloads, as since G3791 (reload 1)
+PASS WS-451: the desktop page on the Phone preset stands its garage in the studio (studio true, the phone's false)
+PASS WS-451: its world is HELD for Go, nothing built behind the garage (held for Go (the Phone preset's garage, WS-451))
+PASS WS-451: Go builds the world under the roll-out's screen and rolls out (trip 20 ms; garage first 5199 ms, joined)
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+[run_gates] 3/6 jobs done · running DMGINST 141 s, ROOMMERGE 29 s
+[run_gates] 4/6 jobs done · running ROOMMERGE 59 s, TREEHIT 19 s
+[run_gates] 4/6 jobs done · running ROOMMERGE 89 s, TREEHIT 49 s
+[run_gates] 4/6 jobs done · running ROOMMERGE 120 s, TREEHIT 79 s
+[run_gates] 4/6 jobs done · running ROOMMERGE 150 s, TREEHIT 109 s
+[run_gates] 4/6 jobs done · running ROOMMERGE 180 s, TREEHIT 140 s
+[run_gates] 4/6 jobs done · running ROOMMERGE 210 s, TREEHIT 170 s
+[run_gates] 5/6 jobs done · running TREEHIT 200 s
+[run_gates] 5/6 jobs done · running TREEHIT 230 s
+[run_gates] 5/6 jobs done · running TREEHIT 260 s
+[run_gates] 5/6 jobs done · running TREEHIT 290 s
+[run_gates] 5/6 jobs done · running TREEHIT 320 s
+=== TREEHIT ===
+1. the island's collidable woodland
+  ok   Jolene composes in node
+  ok   trees rooted over the analytic treeline (165 m) are collidable: 5417 of 24636
+  ok   every collidable tree stands on the tree map's TREE class (0 off it)
+  ok   HOME stands over 24 m (31.7 m): the case the old altitude gate missed
+2. the solver meets a trunk at any elevation
+  ok   the three runs finite and rolling (8.5 m/s at the most)
+  ok   with no tree the aeroplane rolls through the place (83.4 m)
+  ok   at 0 m the trunk stops it (the CG got to 58.3 m of 60)
+  ok   at 300 m the trunk stops it too (58.3 m of 60) - the altitude gate is gone
+  ok   with the woodland cylinders off (world.woodSolid false: the game page and its worker) the same tree is not met (83.4 m)
+3. the trunk rule, the bins, the worker's world
+  ok   a 15 m realistic fir (crown 0.28 H): r 0.3 m, the trunk to 10.05 m
+  ok   a 25 m maple (crown 0.45 H): r 0.5 m, the trunk splits at 12.5 m
+  ok   20 000 points (half beside a trunk) against the brute force: 0 differ; 3400 trunks in 2 sets, the island-wide set on 64 m cells
+  ok   a set dropped goes whole (400 left)
+  ok   the worker's world takes the page's tset / tdrop (3000 trunks, version 1)
+  ok   and its tclear
+  ok   the worker world takes wsolid (woodSolid false); a world no viewer stands on keeps its cylinders
+4. a flight into a forest-fill trunk
+  ok   the fill's rule, a 15 m fir: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the fill's rule, a 15 m fir: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the fill's rule, a 15 m fir: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+5. the census: every tree drawn within 1 km of the aeroplane on HOME's stand (the page in node)
+  ok   the page booted and rolled out (273 s)
+       kind       drawn   collidable now   before
+       fill       44403            44403        3
+       wood           0                0        0
+       prem          30               30        0
+  ok   every fill tree drawn is collidable (44403 of 44403; before: 3)
+  ok   every woodland tree drawn - its neighbours and the placed ones too - is collidable (0 of 0; before: 0)
+  ok   every premises tree drawn is collidable (30 of 30; before: 0)
+  ok   the world holds 163565 trunks in 376 sets (20 fill chunk parts round the aeroplane, the premises)
+  ok   no woodland cylinder collides unseen (112 physics seeds within 1000 m, woodSolid false, 0 woodland trees drawn)
+  ok   no page error
+       the page's fill trunk nearest the stand (59 m): r 0.30 m, 3.7 m long
+  ok   a fill trunk of 8 m or more round the stand
+       the nearest of 8 m or more (76 m): r 0.30 m, 8.0 m long
+  ok   the page's own fill trunk: taxied at it, the trunk stops the aeroplane (the CG to 58.8 m of 60; 83.2 m with none)
+  ok   the page's own fill trunk: across the span, 0.7 m -> 60, 1.5 m -> 62, 2.5 m -> 69 (the wing broke on it: 3 members, a crash), 3.5 m -> 63, 4.5 m -> 63 m (the CG past the trunk's line by 5 m at most, or the wing broken on it)
+  ok   the page's own 8.0 m fill trunk: flown at it (4 m AGL, 30 m/s): 23825 beam contacts, 18.3 m/s lost passing it; with no trunk it flies on past at 32.0 m/s, nothing touched
+  30/30 checks
+GATE TREEHIT: PASS
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=   9.7 LIFTOFF   V=19.8 alt=1.5 x=-82 skis=1.00
+  t=  15.1 CLIMB     V=27.2 alt=17.3 x=-217 skis=1.00
+  t=  38.6 CROSSWIND V=27.5 alt=184.3 x=-852 skis=1.00
+  t=  68.8 DOWNWIND  V=27.5 alt=305.3 x=-1091 skis=1.00
+  t= 154.1 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 189.7 FINAL     V=23.8 alt=136.9 x=1294 skis=1.00
+  t= 259.0 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 267.0 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 277.3 STOPPED   V=0.4 alt=1.3 x=-281 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.30, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.4 x=0 skis=1.00
+  t=   7.1 LIFTOFF   V=28.4 alt=1.7 x=-85 skis=1.00
+  t=  11.5 CLIMB     V=39.3 alt=20.6 x=-239 skis=1.00
+  t=  24.0 CROSSWIND V=41.2 alt=184.5 x=-717 skis=1.00
+  t=  65.7 DOWNWIND  V=33.2 alt=307.1 x=-1260 skis=1.00
+  t= 150.4 BASE      V=32.9 alt=222.9 x=1406 skis=1.00
+  t= 194.2 FINAL     V=29.2 alt=125.9 x=1694 skis=1.00
+  t= 267.6 FLARE     V=25.5 alt=7.6 x=-33 skis=1.00
+  t= 272.4 ROLLOUT   V=22.7 alt=1.7 x=-148 skis=1.00
+  t= 288.2 STOPPED   V=0.4 alt=1.4 x=-342 skis=1.00
+  touchdown 0.57 m/s, deepest ski 19.5 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.5 x=0 skis=0.00
+  t=   6.4 LIFTOFF   V=28.3 alt=1.6 x=-81 skis=0.00
+  t=  10.8 CLIMB     V=39.3 alt=20.6 x=-235 skis=0.00
+  t=  23.3 CROSSWIND V=41.2 alt=184.7 x=-713 skis=0.00
+  t=  64.9 DOWNWIND  V=33.2 alt=307.1 x=-1256 skis=0.00
+  t= 149.5 BASE      V=32.9 alt=222.9 x=1406 skis=0.00
+  t= 193.3 FINAL     V=29.2 alt=125.9 x=1694 skis=0.00
+  t= 266.7 FLARE     V=25.5 alt=7.6 x=-33 skis=0.00
+  t= 271.2 ROLLOUT   V=22.7 alt=1.5 x=-140 skis=0.00
+  t= 292.3 STOPPED   V=0.4 alt=1.5 x=-392 skis=0.00
+  touchdown 1.24 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+=== DMGINST ===
+1. G1800: sim-diverged (the numbers) vs broke-up (the structure)
+  ok    the page's watchdog ends a NaN / guarded flight 'sim-diverged' (the message "SIM DIVERGED — RESET" stays); 'broke-up' only when the structure's refs part (DMG.brokeUp)
+  ok    the load test's NaN verdict is 'SIM DIVERGED' (65_gen_loadtest.js); 'BROKE UP' only on the damage layer's breaks (1)
+  ok    the crosswind probe's NaN ending is 'sim-diverged' (42_crosswind.js)
+  ok    no code writes 'broke-up' but the structure's ending (DMG.brokeUp): none of the 11 readers / writers
+  ok    the Cub's load test with a 1e300 kick in its ramp: 'SIM DIVERGED'
+  ok    the bench card: SIM DIVERGED - "the simulation diverged before the ultimate load (a numerical fault, not a member)"
+  ok    a BROKE UP (the structure, D1b / D2) still reads as a member that let go: "A part let go before the 5.7 g it must hold"
+2. G1801: the velocity guard (150 m/s off the CG)
+  ok    every k x 5 in flight (past the integrator's limit): first past 150 m/s at frame 1, tripped at frame 1 (the same, within 3) as 'speed' (node 65 at 494.33 m/s off the CG), every number finite, stats().bad; it never went NaN in 600 frames - the old watchdog would have flown it on (at rest the fastest node read 0.16 m/s)
+  ok    reset() clears it
+  ok    damage OFF, every k x 5: no speed fault, the guard not run (G1898.10: the layer off runs the master path)
+  ok    a 1e300 kick (GATE SIMWORKER-EDGES' divergence): tripped the first frame ('nan')
+  ok    the whole aeroplane at 194.81 m/s (200 m/s true at 20 km): not tripped - the fastest node 4.21 m/s off the CG
+  ok    the worker host's diverged() (its snapshot's F_DIVERGED, the page's sw.diverged): false, then true on the frame the guard trips (frame 1, within 3) on the blown lattice with p still finite
+        Cub: a flown 3.8 g pull: the fastest node 10.00 m/s off the CG
+        Cub: a 10 ft/s drop: the fastest node 2.99 m/s off the CG
+        Jodel: a flown 3.8 g pull: the fastest node 12.69 m/s off the CG
+        Jodel: a 10 ft/s drop: the fastest node 3.36 m/s off the CG
+        metal Cessna: a flown 3.8 g pull: the fastest node 21.03 m/s off the CG
+        metal Cessna: a 10 ft/s drop: the fastest node 3.00 m/s off the CG
+        Cessna floats: a flown 3.8 g pull: the fastest node 8.65 m/s off the CG
+        Cessna floats: a 10 ft/s drop: the fastest node 2.33 m/s off the CG
+        twin floatplane: a flown 3.8 g pull: the fastest node 9.85 m/s off the CG
+        twin floatplane: a 10 ft/s drop: the fastest node 2.00 m/s off the CG
+        Super Petrel: a flown 3.8 g pull: the fastest node 7.21 m/s off the CG
+        Super Petrel: a 10 ft/s drop: the fastest node 2.29 m/s off the CG
+        the Cub: a circuit with the pilot: the fastest node 1.81 m/s off the CG
+        the Cub: 30 m/s into a trunk (crash): the fastest node 17.97 m/s off the CG
+        the metal Cessna: 30 m/s into a trunk (crash): the fastest node 37.92 m/s off the CG
+        the Cub: 30 m/s, the wing 2.5 m out (crash): the fastest node 23.72 m/s off the CG
+        the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water: the fastest node 76.95 m/s off the CG
+        the twin: SEVERE 150 km/h, 10 m/s, 60 deg float nose-in: the fastest node 36.22 m/s off the CG
+  ok    the census: 18 runs, never tripped; the worst 76.95 m/s (the Cub: SEVERE 180 km/h, 10 m/s, 60 deg into the water), under 3/4 of the guard
+3. G1802: the plastic work per beam
+  ok    DMG.wB: a Float64Array, one per beam (404), on sim.damage()
+  ok    the Cub at 30 m/s into a trunk: the beams' work sums to the total (62364.506 J against 62364.506 J)
+  ok    109 beams carry work, every one of them yielded or bent; none negative
+        by section: fuselage 31.9 kJ, wings 15.7 kJ, engines 8.0 kJ, gear 3.7 kJ, vessel 3.1 kJ
+  ok    the metal Cessna's: 72435.201 J against 72435.201 J
+  ok    reset() after a crash zeroes every beam's work
+4. G1803: every beam carries its ledger section
+  ok    Cub: 404 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 52, wing > bracing 12, tail > tail 180, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    Jodel: 502 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 68, wing > bracing 118, tail > tail 156, wire > tail 4, gear > gear 15, fus > vessel 9
+  ok    metal Cessna: 495 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, fus > wings 9, wing > bracing 74, tail > tail 199, wire > tail 4, gear > gear 15
+  ok    Cessna floats: 543 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, fus > engines 23, wing > wings 62, wing > bracing 74, tail > tail 156, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    twin floatplane: 500 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 52, wing > bracing 12, fus > engines 28, tail > tail 180, wire > tail 4, gear > gear 106, fus > vessel 9
+  ok    Super Petrel: 845 beams, every one stamped (the def's and the solver's copy), every section a ledger row: fus > fuselage 109, wing > wings 118, cabane > wings 35, wing > bracing 218, interplane > bracing 6, fus > engines 15, tail > tail 189, wire > tail 4, gear > gear 151
+5. G1804: the damage view's colours (src/viewer/dmg_overlay.js)
+  ok    calm: |F| / limit up to 0.25 draws the frame's neutral [0.34,0.49,0.69]
+  ok    stress: ramps to amber [1,0.78,0.12] at the limit, held past it; between the ends in between
+  ok    set: from 0.01 % (orange stretched, cyan crushed), full at 3 %; under it no set
+  ok    the precedence: broken > set > stress > calm
+  ok    the Cub's 30 m/s crash drawn: {"calm":291,"stress":0,"set":24,"broken":89} - every broken member red, every set member orange / cyan
+  ok    a member stretched to its yield reads 1.000000, crushed to its crush load 1.000000
+  ok    the layer off (params.damage false): all 3289 members of the five builds calm
+  ok    under the probe (sim.damagePeak()) the ratio is the member's peak, tension or compression
+  ok    app.js: the view is off unless ?dmgview=1 or the overlays pill; off, sync() is the strain colouring; dmg_overlay.js is in the page (build.js) before app.js
+        the legend:
+          calm   |F| / limit <= 0.25    rgb 0.340 0.490 0.690  #577db0
+          stress |F| / limit = 0.625    rgb 0.670 0.635 0.405  #aba267
+          stress |F| / limit >= 1       rgb 1.000 0.780 0.120  #ffc71f
+          set    stretched 0.01 %       rgb 0.737 0.556 0.419  #bc8e6b
+          set    stretched >= 3 %       rgb 1.000 0.600 0.240  #ff993d
+          set    crushed 0.01 %         rgb 0.322 0.706 0.822  #52b4d2
+          set    crushed >= 3 %         rgb 0.310 0.850 0.910  #4fd9e8
+          broken k = 0                  rgb 0.890 0.180 0.170  #e32e2b
+  34/34 checks
+GATE DMGINST: PASS
+=== ROOMMERGE ===
+PASS the garage has its room
+  PASS 1 the shell merged  [{"sources":715,"meshes":16,"kept":78}]
+  PASS 2 THE SAME TRIANGLES: the merged room == its sources (oriented, world space, material, casts, order)  [843401 vs 843401 tris, 0 unmatched ]
+  PASS 3 the garage frame: at least 300 fewer draws outside the shadow maps  [1097 -> 770]
+  PASS 3 the shadow cache bakes the merged shell (fewer, bigger casters; no more live)  [baked 1330 -> 631, live 3 -> 3]
+  PASS 4 every dressable part's material is still worn by a visible mesh  [14 parts]
+  PASS 5 off and on again: the same soup  [0 unmatched]
+  PASS 5 the exterior build carries no room merge (render_world merges it its own way)
+  PASS 5 opts.merge false: the room built unmerged  [null]
+GATE ROOMMERGE: PASS
+
+──────── summary ────────
+MONOWHEEL PASS   244.3 s
+PHONETRIP PASS   326.7 s
+TREEHIT   PASS   335.5 s
+SKISFLY   PASS   214.9 s
+DMGINST   PASS   151.8 s
+ROOMMERGE PASS   211.8 s
+total           1485.0 s
+wall             946.6 s  (jobs 2)
+
+BATTERY: PASS
