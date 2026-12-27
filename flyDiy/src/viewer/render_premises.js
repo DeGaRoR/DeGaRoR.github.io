@@ -729,6 +729,14 @@ function make(THREE, scene, world, rec0, opts) {
   const PATCH_OVERRUN = { len: 100, m: 64 };
   const overrunBox = r => { const E = PG.runwayEnds(r), L = PATCH_OVERRUN.len, hw = r.wid / 2, a = [E.end0[0] - E.d[0] * L, E.end0[1] - E.d[1] * L], b = [E.end1[0] + E.d[0] * L, E.end1[1] + E.d[1] * L];
     return [[a[0] + E.n[0] * hw, a[1] + E.n[1] * hw], [b[0] + E.n[0] * hw, b[1] + E.n[1] * hw], [b[0] - E.n[0] * hw, b[1] - E.n[1] * hw], [a[0] - E.n[0] * hw, a[1] - E.n[1] * hw]]; };
+  // ...AND INSIDE ITS BOUNDS (20 Dec): the record's extent holds the strips' own boxes, not their over-runs. At the record's edge the
+  // bounds cut the over-run's chunks and the border's laws stood on it (w17, Barely A Strip, the easternmost strip since rev 39: 0.3 m
+  // from the border at its start +99 m, drawn up to 187 mm off the solver's ground). The PATCH's bounds reach PATCH_OVERRUN.m past
+  // every over-run; the extent itself (the cook, the core's raster, the material map) is as it was
+  const patchExtent = () => { const b = extentWorld(), m = PATCH_OVERRUN.m;
+    for (const r of O.runways || []) { if (PG.runwayIsWater && PG.runwayIsWater(r)) continue;
+      for (const q of overrunBox(r)) { const w = O.frame.toWorld(q[0], q[1]); b.x0 = Math.min(b.x0, w[0] - m); b.x1 = Math.max(b.x1, w[0] + m); b.z0 = Math.min(b.z0, w[1] - m); b.z1 = Math.max(b.z1, w[1] + m); } }
+    return b; };
   function activeChunks(b, skip) {
     const F = O.frame, rec = O.rec, L = rec.layers, act = new Set(), key = (i, j) => i + ',' + j, sk = e => !!(skip && e && skip(e));
     const i0 = Math.floor(b.x0 / PCH), i1 = Math.floor(b.x1 / PCH), j0 = Math.floor(b.z0 / PCH), j1 = Math.floor(b.z1 / PCH);
@@ -963,7 +971,7 @@ function make(THREE, scene, world, rec0, opts) {
     const c = [F.toWorld(b.x0 - pad, b.z0 - pad), F.toWorld(b.x1 + pad, b.z0 - pad), F.toWorld(b.x1 + pad, b.z1 + pad), F.toWorld(b.x0 - pad, b.z1 + pad)];
     const W = { x0: Math.min(c[0][0], c[1][0], c[2][0], c[3][0]), z0: Math.min(c[0][1], c[1][1], c[2][1], c[3][1]), x1: Math.max(c[0][0], c[1][0], c[2][0], c[3][0]), z1: Math.max(c[0][1], c[1][1], c[2][1], c[3][1]) };
     if (!isFinite(W.x0) || !isFinite(W.x1)) return null;
-    const A = activeChunks(extentWorld(), null), blocks = new Set();
+    const A = activeChunks(patchExtent(), null), blocks = new Set();
     for (const k of A.act) {
       const [ci, cj] = k.split(',').map(Number), x0 = ci * PCH, z0 = cj * PCH;
       if (x0 > W.x1 || x0 + PCH < W.x0 || z0 > W.z1 || z0 + PCH < W.z0) continue;
@@ -1085,7 +1093,7 @@ function make(THREE, scene, world, rec0, opts) {
   }
   function* buildPatchSteps(part) {
     const patchDue = () => { const Bd = part || typeof window === 'undefined' ? null : window.FLYDIY_WORLD_BUDGET; return !!(Bd && typeof Bd.left === 'function' && Bd.left() <= 0); };   // (PERF-WORLDBUILD: the roll-out's build under a host's budget)
-    const b = extentWorld();
+    const b = patchExtent();
     const A = part ? part.A : activeChunks(b, GEO.split ? geoLater : null);
     let list = [...A.act].sort();
     const key = [b.x0, b.z0, b.x1, b.z1].join(',') + '|' + list.join(';');
@@ -5449,7 +5457,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (!GEO.pending || !patch || !patchAct) return null;
     // the whole record's active set: a chunk is active when ANY feature marks it, so it is the base set (built) and the
     // town's own features' marks - only those are walked here (the same set activeChunks(b, null) gives)
-    const ep = GEO.epoch, b = extentWorld(), old = patchAct, A = activeChunks(b, e => !isTown(e));
+    const ep = GEO.epoch, b = patchExtent(), old = patchAct, A = activeChunks(b, e => !isTown(e));
     for (const k of old.act) A.act.add(k);
     yield 'town chunks';
     if (ep !== GEO.epoch) return null;
@@ -5758,7 +5766,7 @@ function make(THREE, scene, world, rec0, opts) {
     patchWarm,   // (PERF-WORLDBUILD: the patch program's stand-in, above)
     patchActive: () => !!patchAct,   // (PERF-WORLDBUILD: the patch's active set is known - patchCovers answers)
     patchDepth, ringSink, tuck: PATCH_TUCK,   // G752: metres inside the patch (0 outside); the rings' sink by it (0 at the border); the two laws' dials
-    patchBounds: () => (patch ? extentWorld() : null),
+    patchBounds: () => (patch ? patchExtent() : null),
     // PERF-WORLDBUILD (22 Nov): what the premises still owe besides their queue - the far town's cells to merge, the obstacles
     // waiting for their registration, the life's stand (the settle gate's ledger, render_world settleStat)
     owed: () => ({ hlod: HLOD.todo ? HLOD.todo.length : 0, hit: PENDING_HIT.filter(q => q.grp.parent).length, life: LIFE && LIFE.owedN ? LIFE.owedN() : 0 }),
