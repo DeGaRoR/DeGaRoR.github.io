@@ -1,4 +1,4 @@
-RUNNING ktx2inert-1 at [CLOUD] WORKER-9 on 7dd17e9374 - verdicts from the gates' own GATE lines; nothing skipped (node only, no gate here drives a browser or judges a wall-clock time).
+DONE ktx2inert-1 at [CLOUD] WORKER-9 on 7dd17e9374 - verdicts from the gates' own GATE lines; nothing skipped (node only, no gate here drives a browser or judges a wall-clock time).
 
 COMMITHYGIENE          GATE COMMITHYGIENE: PASS
 build                  exit 0
@@ -27,3 +27,4 @@ step 3 start 18:06:14Z: node tools/_ktx2_check.js --selftest
 step 3 exit 0 18:21:15Z
 step 4 start 18:21:17Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=KTX2
 step 4 exit 0 18:23:41Z
+DONE-SUM

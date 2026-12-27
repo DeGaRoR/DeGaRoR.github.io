@@ -8,3 +8,4 @@ commands (in flyDiy/):
  2 node tools/build.js   (never committed)
  3 node tools/_ktx2_check.js --selftest
  4 node tools/run_gates.js --no-build --jobs=1 --verbose --only=KTX2
+end UTC: 2026-12-27T18:23:44Z
