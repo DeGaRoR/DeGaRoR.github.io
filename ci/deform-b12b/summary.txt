@@ -1,6 +1,8 @@
-RUNNING deform-b12b (WORKER-3 box, own container, no helper) on 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f (claude/scratch-deform-b12b; cure 1ef02a4e56, base master 129e7b9ce3)
+PARTIAL (  build rc 0 06:06:02) deform-b12b (WORKER-3 box, own container, no helper) on 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f (claude/scratch-deform-b12b; cure 1ef02a4e56, base master 129e7b9ce3)
 
 == steps.txt:
+HEAD 1ef02a4e56
+  build rc 0 06:06:02
 
 == meta:
 sha: 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f
