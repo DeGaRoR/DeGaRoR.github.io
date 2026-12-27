@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T18:51:03Z (UTC)
+- updated: 2026-12-27T18:58:09Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T18:51:03Z planes-wbstudy-2 DONE @f940e0a1; standing by
+- running: t28-touched-B (alone)
+- last progress: 2026-12-27T18:58:09Z t28-touched-B starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 18:49Z 27 Dec).
