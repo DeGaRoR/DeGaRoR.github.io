@@ -1,4 +1,4 @@
-RUNNING REDS V3C 1 (so far: PASS 5 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS V3C 1 (so far: PASS 11 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-v3c-1: ref a5d7d649bee8e0d25db41dbf9ed3c306165183da; reds-v3c-1 (A0 REDS: the Brutus-4 v3 count): claude/ci-input-brutus4-3 a5d7d649b, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs d2c9f6527 b4c/reds-v3c-1.txt in its order (BUILT,COMMITHYGIENE before the build, build, then the priority lines first); a crash or timeout = a NO VERDICT row, never omitted; 47 gates in 13 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
 LINE 1/14 start 11:36:20: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
 LINE 1 exit 1 | memory kills 0 | GATE lines: 2
@@ -10,6 +10,8 @@ LINE 4/14 start 11:36:37: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 4 exit 1 | memory kills 0 | GATE lines: 12
 LINE 5/14 start 12:33:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,HYDRO,SETTLE,PHONEBENCH,TECH,OBSTFRAME
 PAUSED after line 4 of 14 (12:33:27) for A0 REDS' SHORT cloudsoft-v4; resumes at line 5
+LINE 5/14 start 12:50:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,HYDRO,SETTLE,PHONEBENCH,TECH,OBSTFRAME
+LINE 5 exit 0 | memory kills 0 | GATE lines: 6
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   BUILT            FAIL   GATE: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
@@ -25,12 +27,12 @@ PAUSED after line 4 of 14 (12:33:27) for A0 REDS' SHORT cloudsoft-v4; resumes at
       FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":288,"needShort":242,"room":175,"grade":0.067}
   DMGDRIVE         PASS
   LOAD             PASS
-  RWYLIGHTS        NOT RUN YET
-  HYDRO            NOT RUN YET
-  SETTLE           NOT RUN YET
-  PHONEBENCH       NOT RUN YET
-  TECH             NOT RUN YET
-  OBSTFRAME        NOT RUN YET
+  RWYLIGHTS        PASS
+  HYDRO            PASS
+  SETTLE           PASS
+  PHONEBENCH       PASS
+  TECH             PASS
+  OBSTFRAME        PASS
   TREECRASH        NOT RUN YET
   SOFTGPU          NOT RUN YET
   WATERTANK        NOT RUN YET
