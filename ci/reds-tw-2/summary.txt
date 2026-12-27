@@ -1,1 +1,1 @@
-DROPPED reds-tw-2 at 2026-12-27T06:50:44Z on WORKER-7 before it started (* A0 REDS: W10 takes it). Nothing run here.
+RUNNING reds-tw-2: queued 10:25 UTC, read (tw/reds-tw-2.txt from 7477f2b35: build, 15 DERIVED planes, 37 gates); starts the moment reds-b4c-2 ends (b4c-2 on line 5/13 now, TOUR slow). The 14:00Z deadline is at risk if b4c-2 runs past ~12:00
