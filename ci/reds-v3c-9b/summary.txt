@@ -1,4 +1,4 @@
-RUNNING reds-v3c-9b on WORKER-4: line 01 of 12 done; so far PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-9b on WORKER-4: line 02 of 12 done; so far PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-9b.txt @ 85a2f8e988 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)

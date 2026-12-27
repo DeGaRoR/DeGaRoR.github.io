@@ -1,1 +1,2 @@
 line 01 exit 0 start 2026-12-27T14:01:21Z end 2026-12-27T14:01:21Z; kills during it 0: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3
+line 02 exit 0 start 2026-12-27T14:01:24Z end 2026-12-27T14:01:24Z; kills during it 0: git checkout -q -f --detach a5d7d649bee8e0d25db41dbf9ed3c306165183da
