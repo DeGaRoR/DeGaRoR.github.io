@@ -1,5 +1,5 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 10 of 13 lines done; updated 02:49:01Z
+RUNNING (WORKER-10, its own container, one lane): 11 of 13 lines done; updated 04:16:07Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -49,10 +49,17 @@ CARDFUTURE PASS  | GATE CARDFUTURE: PASS
 ENGHEADS PASS  | GATE ENGHEADS: PASS
 TREEWALK PASS  | GATE TREEWALK: PASS
 RECDIVERGE PASS  | GATE RECDIVERGE: PASS
-LINEUP pending (line 11)
-DMGSCAR pending (line 11)
-RADIALDIV pending (line 11)
-TOUR pending (line 11)
+LINEUP FAIL  | GATE LINEUP: FAIL (3)
+    FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+    FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+    FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+DMGSCAR FAIL  | GATE DMGSCAR: FAIL (2 of 111)
+    FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+    FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+RADIALDIV FAIL  | GATE RADIALDIV: FAIL (2)
+    FAIL mosquito: FLIGHT airborne inside 300 s
+    FAIL mosquito_1: FLIGHT airborne inside 300 s
+TOUR PASS  | GATE TOUR: PASS ; GATE TOUR: PASS ; GATE TOUR: PASS ; GATE TOUR: PASS
 BUGPILL pending (line 12)
 SKINMAT pending (line 12)
 TIPROW pending (line 12)
@@ -82,4 +89,4 @@ STRESS pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   CLOUDSOFT SKIPPED-BROWSER
 
-counts so far: PASS 29 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 30 / FAIL 7 / NO VERDICT 0 / SKIPPED 1
