@@ -1,1 +1,1 @@
-QUEUED truex-1 on WORKER-10 (refreshed 04:02Z 27 Dec): NOT started yet. A container restart at ~02:27Z cost one line of reds-plk-8; plk-8 is now on line 11 of 14 (its TOUR shard is slow). Ahead: reds-plk-8 -> water-mirror-b4-1 (~1-1.5 h) -> truex-1. Rough start ~06:15-07:00Z, done ~07:15-08:00Z (still before the 10:00Z picture turn).
+RUNNING truex-1 (WORKER-10, 04:24:14Z): HEAD ee8e672c2c5b712e1dd68756703d52632a5e4ec0

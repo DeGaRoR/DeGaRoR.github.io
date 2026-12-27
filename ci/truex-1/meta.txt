@@ -1,0 +1,5 @@
+truex-1 (* Planes · fleet fixes, A0 batch 2), WORKER-10, its own container, no helper
+ref ee8e672c2c5b712e1dd68756703d52632a5e4ec0, HEAD ee8e672c2c5b712e1dd68756703d52632a5e4ec0
+start 2026-12-27T04:24:14Z; nproc 4; node v22.24.0
+(ee8e672c2c = claude/planes-truex-1 970ac5069b + the ci input commit: the ref A0 REDS names, with the job files)
+command: cd flyDiy && bash ci_input/truex/job.sh /tmp/truex (node only: rederive.js uses tools/_page_node.js, no browser)
