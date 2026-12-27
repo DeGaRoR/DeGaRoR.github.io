@@ -1,4 +1,4 @@
-RUNNING reds-dp-1 - PASS 15 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+RUNNING reds-dp-1 - PASS 21 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -24,3 +24,10 @@ RUNNING reds-dp-1 - PASS 15 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows 
   LIVERYSTROKE    GATE LIVERYSTROKE: PASS   [line_8]
   PROCURE         GATE PROCURE: PASS   [line_8]
   LIVERY10        GATE LIVERY10: PASS   [line_8]
+== line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIVERYSTICKERS,WATER,STABILATOR,FRAMES,FIT,PARTS
+  LIVERYSTICKERS  GATE LIVERYSTICKERS: PASS   [line_9]
+  WATER           GATE WATER: PASS   [line_9]
+  STABILATOR      GATE STABILATOR: PASS   [line_9]
+  FRAMES          GATE FRAMES: PASS   [line_9]
+  FIT             GATE FIT: PASS   [line_9]
+  PARTS           GATE PARTS: PASS   [line_9]
