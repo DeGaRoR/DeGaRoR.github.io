@@ -1,0 +1,11 @@
+# JOB reds-tw-1: ref=93347d7daa04f2610e9749f83c41121993b5a3eb cmd= (planes-twbig-1 BRANCH side only, base = the Brutus-3 count: the gates that read 60_gen_spec/clampSpec/twR + gear, damage, tail-wheel families + DERIVED; BUILD first)
+node tools/build.js   # testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 1 53 17 58 113 2 54 18 97 123 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCOMPOSITE,DMGCRASHUI,DMGDAMP,DMGDETERMINISM,DMGDRIVE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGMEMBERS,DMGNOSE,DMGNOSEOVER,DMGOCCUPANT,DMGPLOUGH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,GEOPARITY,GPSFACE,GROUNDBOX,GROUNDLIB
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ONEWAYLAND,PANEL,PANELGEAR,PARKED,PARKING
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPECFIX,STABILATOR,STAND,STOL,STRIPGROUND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILSKIN,TAILWHEEL,TAKEOFF,TECH,ULTRALIGHT
