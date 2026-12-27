@@ -1,0 +1,7 @@
+JOB deform-mount4 (* Deform, sent by * A0 REDS): ref claude/scratch-deform-mount4 = ba6c2860892e9ae4fb80c1c496c2237abeb4b5df; git rev-parse HEAD in its own worktree before the run: ba6c2860892e9ae4fb80c1c496c2237abeb4b5df
+cmd: bash ci_tools/deform-mount4/run.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-mount4/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-mount4/
+origin/master (fetched when the job started; used only if run.sh names it): 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2
+start 2026-12-27T17:10:24Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
