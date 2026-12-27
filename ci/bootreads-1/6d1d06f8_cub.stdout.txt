@@ -1,0 +1,4 @@
+BOOTREADS cub HOME > CIRCUIT: terrainH 109
+    105  terrainH <- clr:30093
+      4  terrainH <- gap:30148
+OVERLAY samples (terrainH reads on the page) 2873; out[0] stand>tx0>tx1>tx2>c0>l0a>l0b>l0c>d0>hold0
