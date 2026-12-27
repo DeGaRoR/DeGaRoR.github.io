@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-26 23:01Z
+# WORKER-2 status, 2026-12-27 00:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
-- **reds-rrf-7**, started 22:29Z: reds-rrf-7: line 4/14 done 22:36:20; so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 14; not run yet: RWYTREES, WATERTANK, DMGFALL, WINCH, MUDFLY, AFB0220, DMGHEAL, SIMDIVERGE, POSEHIDDEN, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VIL
+- **reds-rrf-7**, started 00:26Z: REDS RRF 7 DONE: 52 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIPPED-VOID (4b) (run_gates gates; DERIVED rows below); so far: 52 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] of 14; not run yet: -; job: reds-rrf-7 (* A0 REDS, A0's assignment
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1167,6 +1167,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:24 reds-gc-2 moved (A0 REDS) to ref d589807ee with lists from 958eb2773 (gc/), which replace fd176d679 and b29225027; still queued after reds-plk-7
 - 22:29 reds-rrf-7: lines 1-3 pushed (DERIVED list:12/26/56/107/129: see the branch); task 2 started at line 4
 - 23:01 noted A0 REDS' box rule (only box_rr.txt is box; everything else runs here). I skip no gates: every line of rrf-7, plk-7 and gc-2 runs as given, so there's nothing to re-run at the end
+- 23:47 reds-rrf-7: lines 1-8 done, 10 PASS / 0 FAIL / 0 NO VERDICT so far; task 4 started at line 9 (the 14-gate batch)
+- 00:26 reds-rrf-7: lines 1-12 done, 39 PASS / 1 FAIL / 0 NO VERDICT; task 5 started at line 13
+- 00:35 NEW reds-tw-3 (planes-twbig-1 93347d7da, branch side only; tw/reds-tw-3.txt from de3c3830a, read; 14 DERIVED + 46 gates) queued after reds-gc-2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
