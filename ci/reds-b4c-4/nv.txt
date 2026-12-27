@@ -1,2 +1,2 @@
 OPENORDER shard 0/4 was killed by the kernel OOM in line 05 (exit code null, no GATE line of its own); run_gates' own table says OPENORDER FAIL [4 shards]; per A0's rule one rerun alone, unsharded, --jobs=1, runs as an extra 14th line at the end of the list (WORKER-4 added it at 11:11Z)
-ENGHEADS-PAGE no GATE line in line 05 (exit 1, OOM kill(s) 2)
+OPENORDER shard 0/4 was killed by the kernel OOM in line 05 (exit code null, no GATE line of its own); run_gates' own table says OPENORDER FAIL [4 shards]; its one rerun alone was queued as a 14th line, then dropped with the stop (moved to reds-v3c-4)

@@ -1,0 +1,152 @@
+[run_gates] 0/6 jobs done · running RECDIVERGE 30 s
+[run_gates] 0/6 jobs done · running RECDIVERGE 60 s
+[run_gates] 0/6 jobs done · running RECDIVERGE 90 s
+[run_gates] 0/6 jobs done · running RECDIVERGE 120 s
+[run_gates] 0/6 jobs done · running RECDIVERGE 150 s
+[run_gates] 0/6 jobs done · running RECDIVERGE 180 s
+[run_gates] 0/6 jobs done · running RECDIVERGE 210 s
+=== RECDIVERGE ===
+kicked node {"node":28,"tag":"TPB","t":0}; the recorder on; events flight, diverged
+PASS 1 ENDING: the flight ended "sim-diverged" (sim-diverged)
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"33c112ce","chars":23422,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":539.3330829227698,"t":0.01666666666666668,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+[run_gates] 1/6 jobs done · running LINKFLEX 7 s, WATERTANK 7 s
+[run_gates] 1/6 jobs done · running LINKFLEX 37 s, WATERTANK 37 s
+[run_gates] 1/6 jobs done · running LINKFLEX 67 s, WATERTANK 67 s
+[run_gates] 1/6 jobs done · running LINKFLEX 97 s, WATERTANK 97 s
+[run_gates] 1/6 jobs done · running LINKFLEX 127 s, WATERTANK 127 s
+[run_gates] 1/6 jobs done · running LINKFLEX 157 s, WATERTANK 157 s
+[run_gates] 1/6 jobs done · running LINKFLEX 187 s, WATERTANK 187 s
+[run_gates] 1/6 jobs done · running LINKFLEX 217 s, WATERTANK 217 s
+[run_gates] 1/6 jobs done · running LINKFLEX 248 s, WATERTANK 248 s
+[run_gates] 1/6 jobs done · running LINKFLEX 278 s, WATERTANK 278 s
+[run_gates] 2/6 jobs done · running WATERTANK 308 s, STRIPINC 13 s
+[run_gates] 2/6 jobs done · running WATERTANK 338 s, STRIPINC 43 s
+[run_gates] 2/6 jobs done · running WATERTANK 368 s, STRIPINC 73 s
+=== WATERTANK ===
+A. LATENT
+  ok   A only the Archaeopteryx and the LS4-alike carry water (none other)
+B. THE BILL
+  ok   B the shell 1.602 kg, the airframe's (genVesselResolve: 1.602)
+  ok   B the water 10.00 kg a payload at 0.300 m (20 L at half, at 0.3)
+  ok   B the empty mass +4.32 kg (the shell and the structure for 20 kg more)
+  ok   B the clamps: {"bay":"cabin","capacity":400,"fill":1} (one tank kept: the empty one dropped)
+  ok   B nothing listed: no water key
+C. THE DUMP
+  ok   C the params: 10.00 kg, 1 outlet, 1.670 L/s (a 40 mm hole, Torricelli)
+  ok   C the valve's key on a build with water, shut, the tanks full
+  ok   C shut 2 s: 0.000 kg gone
+  ok   C open 3 s: 5.010 kg out (the rate says 5.010); the aeroplane 5.010 kg lighter; the flow 1.670 kg/s
+  ok   C empty: 0.000 kg left, the flow 0, 10.000 kg gone
+  ok   C a burn after the dump (the Cub, 4 nodes holding both): 10.121 kg lighter = 10.000 kg of water + 0.121 kg of fuel
+  ok   C reset: the tanks full, the valve shut, the mass to the bit
+  ok   C the snapshot carries the dump (8.330 kg, back: 8.330)
+  ok   C a build without water: no valve key, no water state
+D. THE CARD
+  ok   D the Archaeopteryx through the join: {"bay":"nose","capacity":5,"fill":1,"along":-0.06}
+  ok   D 5 kg of water at -0.060 m, ahead of the pilot (1.117)
+  ok   D the dump empties it (0.000 kg left after 10 s)
+E. THE GARAGE
+  ok   E a fuel list seeded alone: the water unknown (the join leaves the spec's)
+  ok   E seeded with the spec: 3 vessels (the water tank among them), the energy's own 2
+  ok   E toWater: [["nose",5,1]]
+  ok   E drawn: the shell, the water, the outlet and its valve (edVessel_2_shell edVessel_2_hard edVessel_2_seal edVessel_2_mark edFuel_2 edVessel_2_outlet edVessel_2_valve)
+  ok   E the outlet's run judged: {"ok":true,"len":"0.090","why":null}
+  ok   E the shell blue polyethylene (#2f6fd0)
+GATE WATERTANK: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+[run_gates] 3/6 jobs done · running STRIPINC 103 s, CANDIDATES 25 s
+[run_gates] 3/6 jobs done · running STRIPINC 133 s, CANDIDATES 55 s
+[run_gates] 3/6 jobs done · running STRIPINC 163 s, CANDIDATES 85 s
+[run_gates] 3/6 jobs done · running STRIPINC 193 s, CANDIDATES 115 s
+[run_gates] 3/6 jobs done · running STRIPINC 223 s, CANDIDATES 145 s
+[run_gates] 3/6 jobs done · running STRIPINC 253 s, CANDIDATES 175 s
+[run_gates] 3/6 jobs done · running STRIPINC 283 s, CANDIDATES 205 s
+[run_gates] 3/6 jobs done · running STRIPINC 313 s, CANDIDATES 235 s
+[run_gates] 4/6 jobs done · running STRIPINC 343 s, LOAD 8 s
+[run_gates] 4/6 jobs done · running STRIPINC 373 s, LOAD 38 s
+[run_gates] 4/6 jobs done · running STRIPINC 403 s, LOAD 68 s
+=== STRIPINC ===
+GATE STRIPINC - build 4d4ef4ee54f3; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+  a strip's length (w2): the material map kept, the same as a full paint
+  a strip's length (w2): incremental yes, 3 of 27 strips stood in 8824 ms; the full repaint 45963 ms; 27 of 27 strips the same
+  a road point near a strip (r_taxi_e): the material map kept, the same as a full paint
+  a road point near a strip (r_taxi_e): incremental yes, 3 of 27 strips stood in 10183 ms; the full repaint 39585 ms; 27 of 27 strips the same
+GATE STRIPINC: PASS
+=== CANDIDATES ===
+GATE CANDIDATES - the pool: 23 planes offered, 23 read as builds; review/: 0 planes (not offered)
+  stearman_2026-10.json: loaded (chain, join errors 0), built 157 nodes, 1207 kg, wing 27.9 m2, 1 engine(s) (6.5 s)
+  tigermoth_2026-10.json: loaded (chain, join errors 0), built 151 nodes, 768 kg, wing 23.8 m2, 1 engine(s) (7.5 s)
+  camel_2026-10.json: loaded (chain, join errors 0), built 145 nodes, 729 kg, wing 22.1 m2, 1 engine(s) (9.2 s)
+  dc3_2026-10.json: loaded (chain, join errors 0), built 140 nodes, 10990 kg, wing 97.1 m2, 2 engine(s) (16.6 s)
+  NAMED stol_cub_showcase.json: join findings ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+  stol_cub_showcase.json: loaded (chain, join errors 1), built 97 nodes, 501 kg, wing 17.8 m2, 1 engine(s) (9.1 s)
+  Twin_busher_floats_4b.json: loaded (chain, join errors 0), built 158 nodes, 815 kg, wing 14.0 m2, 1 engine(s) (12.3 s)
+  superpetrel_V4_2.json: loaded (chain, join errors 0), built 184 nodes, 599 kg, wing 14.5 m2, 1 engine(s) (11.2 s)
+  ruckus_std_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 250 kg, wing 11.3 m2, 1 engine(s) (4.6 s)
+  ruckus_2026-11-09.json: loaded (chain, join errors 0), built 93 nodes, 309 kg, wing 11.3 m2, 1 engine(s) (4.7 s)
+  ugly_bi.json: loaded (chain, join errors 0), built 161 nodes, 673 kg, wing 20.2 m2, 1 engine(s) (8.7 s)
+  mosquito.json: loaded (chain, join errors 0), built 111 nodes, 680 kg, wing 12.2 m2, 1 engine(s) (8.7 s)
+  build_v8_pusher_2026-09-11.json: loaded (chain, join errors 0), built 93 nodes, 340 kg, wing 11.7 m2, 1 engine(s) (8.8 s)
+  flydiy-build (4).json: loaded (chain, join errors 0), built 141 nodes, 435 kg, wing 10.5 m2, 1 engine(s) (8.8 s)
+  B-ITES.json: loaded (chain, join errors 0), built 107 nodes, 552 kg, wing 12.6 m2, 1 engine(s) (10.6 s)
+  build_v7_ultralight_2026-09-05_floats.json: loaded (chain, join errors 0), built 123 nodes, 475 kg, wing 17.7 m2, 2 engine(s) (14.3 s)
+  carbon_cub_ss.json: loaded (chain, join errors 0), built 95 nodes, 562 kg, wing 16.2 m2, 1 engine(s) (22.7 s)
+  cub_chord160.json: loaded (chain, join errors 0), built 97 nodes, 476 kg, wing 16.6 m2, 1 engine(s) (11.6 s)
+  pa18_floats_chord160.json: loaded (chain, join errors 0), built 122 nodes, 728 kg, wing 16.6 m2, 1 engine(s) (10.4 s)
+  jodel_geo.json: loaded (chain, join errors 0), built 115 nodes, 463 kg, wing 12.8 m2, 1 engine(s) (11.2 s)
+  pc6_drafting_2026-11-11.json: loaded (chain, join errors 0), built 124 nodes, 1704 kg, wing 30.3 m2, 1 engine(s) (12.3 s)
+  pc6_floats_2026-11-13.json: loaded (chain, join errors 0), built 152 nodes, 2117 kg, wing 30.3 m2, 1 engine(s) (20.1 s)
+  ls4_2026-11.json: loaded (chain, join errors 0), built 110 nodes, 488 kg, wing 10.6 m2, 1 engine(s) (15.5 s)
+  electric_trainer.json: loaded (chain, join errors 0), built 115 nodes, 580 kg, wing 9.6 m2, 1 engine(s) (10.8 s)
+  review/ (reported, never red):
+  selftest a listed file missing: red (ok)
+  selftest an orphan file: red (ok)
+  selftest a car file gone from vehicles.json: red (ok)
+  selftest a car listed in the pool too: red (ok)
+  selftest a vehicles row naming no file: red (ok)
+  selftest a car that is not a build: red (ok)
+  selftest a plaque: red (ok)
+  selftest not a build: red (ok)
+  selftest a path in the index: red (ok)
+  selftest the candidate opened with its plaque: red (ok)
+  selftest the candidate opened without its reference: red (ok)
+  selftest a career's row keeps the note: red (ok)
+  selftest a tooltip reads the file: red (ok)
+  selftest the chooser lists the pool again: red (ok)
+  selftest a map row without its picture: red (ok)
+  selftest the Fleet pool group gone: red (ok)
+  selftest the core names the pool: red (ok)
+  selftest a review plane offered: red (ok)
+  selftest a review plane with no REVIEW.md row: red (ok)
+  selftest a pool tile without its picture: red (ok)
+  selftest the export all button back while parked (WS-551): red (ok)
+  FAIL garage: the index is fetched from the repo folder
+GATE CANDIDATES: FAIL
+(exit code 1)
+[run_gates] 5/6 jobs done · running LOAD 98 s
+[run_gates] 5/6 jobs done · running LOAD 128 s
+[run_gates] 5/6 jobs done · running LOAD 158 s

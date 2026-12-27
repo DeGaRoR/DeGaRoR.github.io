@@ -1,16 +1,1 @@
-PROGRESS reds-b4c-4 at 10:52Z (asked by A0 REDS): line 05 of 13 RUNNING since 09:52:57Z (~59 min): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OPENORDER,SIMWORKER-PLACE,SKISEL,ENGHEADS-PAGE,UNIFY,SIMWORKER-FLOAT
-Lines 1-4 done and pushed at 09:52Z (BUILT FAIL before the build, COMMITHYGIENE PASS; build 0; DERIVED lists 41 13 57 111 all exit 0). run_gates holds GATE lines to its end, so nothing per gate is in yet for line 5.
-NOT hung: its progress line moves (6 of 12 jobs done; OPENORDER shards 2 and 3 running, each under its 3 h wall).
-TWO KERNEL OOM KILLS during line 5 (15 GiB box; OPENORDER shards grow past 6-7 GB each, two at once):
-   [27582.539580] Memory cgroup out of memory: Killed process 21759 (node) total-vm:113271680kB, anon-rss:7506744kB, file-rss:33424kB, shmem-rss:0kB, 
-   [27922.202587] Memory cgroup out of memory: Killed process 21760 (node) total-vm:60839384kB, anon-rss:7632856kB, file-rss:33160kB, shmem-rss:0kB, U
-   pid 21760 was OPENORDER --shard=0/4 (seen in ps before the kill); pid 21759 was a gate process running beside it (its name was not captured).
-When line 5 ends: any of its gates without a GATE line gets ONE rerun alone (--jobs=1, unsharded, 3 h wall); still none = NO VERDICT with the reason. Then line 6 goes on.
-
-Tail of line05.log:
-   [run_gates] 6/12 jobs done · running OPENORDER/2 452 s, OPENORDER/3 38 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 482 s, OPENORDER/3 68 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 512 s, OPENORDER/3 98 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 542 s, OPENORDER/3 128 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 572 s, OPENORDER/3 158 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 602 s, OPENORDER/3 188 s
+STOP ORDER 11:36Z (* A0 REDS, Brutus-4 v3): line 06 (running) finishes and is pushed, then reds-b4c-4 STOPS; lines 07-13 and the OPENORDER rerun move to reds-v3c-4.
