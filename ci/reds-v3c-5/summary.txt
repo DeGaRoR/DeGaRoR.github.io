@@ -1,4 +1,4 @@
-RUNNING reds-v3c-5 - PASS 1 / FAIL 1 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+RUNNING reds-v3c-5 - PASS 7 / FAIL 1 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
   BUILT           GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)   [line_2]
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
@@ -6,3 +6,10 @@ RUNNING reds-v3c-5 - PASS 1 / FAIL 1 / NO VERDICT 0 (every GATE line, FAIL rows 
   (not a gate line) - the tail: tools/flight_core.js (5442.8 KB), index.html (22231.9 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build a3d1a229138d (575 named inputs), 3156 ms / [WORKER-5] rc 0 at 12:00:38Z
 == line 4: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
   (not a gate line) - the tail: [WORKER-5] rc 0 at 12:00:42Z
+== line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAKEOFF,MUDFLY,AUDIO,FINALCLEAR,SLOPE,AUDIOENG
+  TAKEOFF         GATE TAKEOFF: PASS   [line_5]
+  MUDFLY          GATE MUDFLY: PASS   [line_5]
+  AUDIO           GATE AUDIO: PASS   [line_5]
+  FINALCLEAR      GATE FINALCLEAR: PASS   [line_5]
+  SLOPE           GATE SLOPE: PASS   [line_5]
+  AUDIOENG        GATE AUDIOENG: PASS   [line_5]
