@@ -1,0 +1,7 @@
+ref: claude/perf-ws681-1
+sha: 5a89964cc73230469915615deed54d946a25bbe5
+master: e1957d192a46e09ff299bcc73bb32e49b884e126
+cmd: node tools/build.js; run_gates.js --only=<the 42 gates> --jobs=3 (browser --jobs=1) --no-build, branch; master on the branch's reds, one gate per run; ws.js timing/count
+start: 2026-12-26T22:26:33Z
+end: 2026-12-27T05:13:54Z
+node: v22.24.0

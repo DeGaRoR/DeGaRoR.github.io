@@ -1,0 +1,7 @@
+== TREECRASH: branch 3 FAIL rows, master 3; identical rows 3
+== DMGGEAR: branch 6 FAIL rows, master 6; identical rows 6
+== DMGCLUSTERS: branch 3 FAIL rows, master 3; identical rows 3
+== DMGDAMP: branch 4 FAIL rows, master 4; identical rows 4
+== DMGTYRE: branch 4 FAIL rows, master 4; identical rows 4
+== DMGSCAR: branch 2 FAIL rows, master 2; identical rows 2
+== DMGDETERMINISM: branch 20 FAIL rows, master 20; identical rows 20 (sorted diff empty)

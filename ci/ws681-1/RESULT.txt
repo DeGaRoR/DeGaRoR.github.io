@@ -1,13 +1,30 @@
-ws681-1 INTERIM 3 (RUNNING): the TIMING (time_table.txt). Each tree's own core with no hooks, one run at a time on a quiet box, median ms per step over the 60 s
-after the impact (throttle 0.2, brakes off, flat ground, the certificate stamped), master / branch / branch flatPost:false:
+ws681-1 FINAL: FAIL (GATE FLATPOST red; the red is its own scenario, not the core). claude/perf-ws681-1 = 5a89964cc73230469915615deed54d946a25bbe5 on master
+e1957d192a46e09ff299bcc73bb32e49b884e126. Build OK, local only (8f4beb60fa97).
+
+1. GATES (FLATPOST, BEAMSIMD and every run_gates.js row matching /DMG|TREECRASH|CRASH|DEFORM|TETHER|BREAK|SKIN/: 42 gates, 37 core + 5 full, three
+   reaching a browser; core gates with GATES_CORE=1). Branch: 34 PASS, 8 FAIL (count.txt):
+   - FLATPOST (new, branch only): its 4 bit-identity rows PASS (crash and drop, Cub and C172: the flat loop after the break = the old rule, the same hashes, the
+     same damage). Its 2 red rows are "<plane>, drop: the post passes live after the impact (floors + ties + tethers 0) - the case the rule is for": the drop
+     (1.5 m up, 7 m/s down) leaves no floor, tie or tether (Cub 0 breaks, C172 10 breaks, 0 floors), so that case doesn't test the rule. A GATE fix:
+     a drop that leaves floors or ties (the crash cases leave 25 and 16 floors).
+   - TREECRASH, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGTYRE, DMGSCAR, DMGDETERMINISM: red on master too, ROW FOR ROW (reds_vs_master.txt; master ran each
+     red, one gate per run, on the same container). Known reds.
+   Master was run on the branch's reds only, not on all 42 (each takes 1-21 min, one at a time; a full master pass is ~3 h). So the master total is not given.
+2. TIMING and the frames (time_table.txt, count_table.txt). Scenarios, the certificate stamped (C.genCertAttach): (a) the lowest sink at Vso forward that yields
+   and breaks nothing, searched by 0.25 m/s (C172 4.5, Cub 4.25, DC-3 4.25 m/s); (b) 7 m/s down, 18 forward; (c) the first of drop 1.5 m / flat 5 / 7 / 9 m/s
+   that breaks (Cub: 1.5 m; C172 and DC-3: flat 7 m/s). Each then 60 s at throttle 0.2, brakes off, engine running, flat ground; the baseline is no impact.
+   Median ms per step over the 60 s, master / branch / branch flatPost:false (each tree's own core, alone on a quiet box, one run each):
               no impact            (a) yields, no break    (b) NASA 7/18           (c) the breaking drop
-  C172R    4.27 / 4.23 / 4.16    12.72 / 12.68 / 11.61    10.42 / 10.08 / 9.87    10.35 /  9.92 /  9.70
-  Cub      2.04 / 1.95 / 1.91     3.64 /  3.60 /  3.58     3.01 /  2.85 / 2.87     2.88 /  2.86 /  3.09
-  DC-3     5.12 / 4.48 / 4.71    14.83 / 13.40 / 14.38    12.45 / 10.84 / 12.07    13.11 / 12.22 / 13.16
-  => no gain: the three agree within run-to-run noise (single runs; the spread between the branch and flatPost:false, which fly the same loop here, is
-     the noise: up to ~1.5 ms on the DC-3). The reason is in count_table.txt (interim 1): after every impact every frame is ARMED (DMG.yields after a yield,
-     scrape after a crash), so BEAM-FLAT is off whatever postLive says; the branch's rule never comes into play in (a)-(c).
-  The end state after the 60 s (positions hash, damage list) is the same on all three, every case. The hooked count cores give the same bits as these
-  plain runs (hook_check.txt).
-Gates: the branch's reds (TREECRASH, DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGTYRE, DMGSCAR, DMGDETERMINISM; FLATPOST is new) are being run on master, one gate per
-run (the container restarted twice during the batch runs).
+     C172R    4.27 / 4.23 / 4.16    12.72 / 12.68 / 11.61    10.42 / 10.08 / 9.87    10.35 /  9.92 /  9.70
+     Cub      2.04 / 1.95 / 1.91     3.64 /  3.60 /  3.58     3.01 /  2.85 / 2.87     2.88 /  2.86 /  3.09
+     DC-3     5.12 / 4.48 / 4.71    14.83 / 13.40 / 14.38    12.45 / 10.84 / 12.07    13.11 / 12.22 / 13.16
+   Frames after the impact (a container-only copy of each core with hooks; the same bits as the plain cores, hook_check.txt):
+   - armed 100 % after EVERY impact, every card, every side: (a) by DMG.yields (and occRec 100 %), (b) and (c) by scrape (the crash; the first true term in
+     armFrame's order: DMG.yields is > 0 too). So BEAM-FLAT is off whatever postLive says, and the flat pass ran 0 % on the branch too.
+   - postLive 100 % on the C172 and the Cub (nSup && (armed || DMG.breaks); nFlr / nTieL 0), 0 % on the DC-3.
+   - no impact: armed 0 %, postLive 0 %, the flat pass 100 %.
+   => in these scenarios the branch changes nothing: the time is within run-to-run noise (single runs; the branch and flatPost:false fly the same loop here,
+      and they differ by up to ~1.5 ms on the DC-3). What stops the fast pass after a damaging impact is `armed` (DMG.yields / scrape), stepprof-7's try (i).
+   - The end state after the 60 s (positions hash, damage list, yielded and broken members): branch = master = branch flatPost:false, every case.
+   - Note: at throttle 0.2 the C172 and the Cub creep (0.1-0.2 m/s after 60 s); the DC-3 rolls (4 m/s; 19 m/s after its landing at Vso).
+The container restarted twice during the gates (the batch then in flight was rerun from the start; partial logs kept as browser_partial.log).

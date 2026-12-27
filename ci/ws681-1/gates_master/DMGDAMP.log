@@ -1,0 +1,16 @@
+[run_gates] 0/1 jobs done · running DMGDAMP 30 s
+[run_gates] 0/1 jobs done · running DMGDAMP 60 s
+=== DMGDAMP ===
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+DMGDAMP   FAIL    79.0 s
+total             79.0 s
+wall              79.0 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
