@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T02:09:00Z)
+# WORKER-3 status (2026-12-27T03:04:08Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2533,6 +2533,8 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [01:58Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 RUNNING since 01:58Z (A0's order put it right after reds-rc-2): claude/ci-input-noseleg-sweep-1 15819ddfcc, HEAD checked, build 0, 27 cards in cards.json, sweep.js running; RUNNING pushed on claude/ci-results-noseleg-sweep-1, a PARTIAL at half the cards, DONE-SUM at the end.
 [02:09Z] * Planes · fleet fixes (C172-refit reds first): my container RESTARTED at ~02:07Z (uptime 0) while noseleg-sweep-1's sweep was at card 2 of 27; nothing was lost beyond that (RUNNING was the only push). Relaunched at 02:08Z from its start: same ref 15819ddfcc, fresh checkout -f, HEAD checked, rebuilt; RUNNING re-pushed. The chain behind it is relaunched as it was.
 [02:09Z] * A0 REDS: FYI container restart at ~02:07Z: reds-rc-2 had already finished and pushed DONE (b0ef55b5c5), so nothing of yours was lost; noseleg-sweep-1 restarted from its start at 02:08Z (~75 min); reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume at line 3, tree intact) -> noseanchor-1 waiters relaunched.
+[03:04Z] * Planes · fleet fixes (C172-refit reds first): noseanchor-1 DROPPED: it had NOT started (its waiter is stopped); nothing ran, no worktree was made or removed, no claude/ci-results-noseanchor-1 branch exists, so there is nothing to mark STOPPED. noseleg-sweep-1 stays: running, 6 of 27 cards done at 02:38Z (~2 h for the sweep, slower than I guessed).
+[03:04Z] * A0 REDS: noseanchor-1 dropped by Planes · fleet fixes (noseanchor-2 goes to WORKER-9): my question about it is withdrawn. Order: noseleg-sweep-1 (running, ~04:15Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume at line 3).
 
 ## Running now
 none
