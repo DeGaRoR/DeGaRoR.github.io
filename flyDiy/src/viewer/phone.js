@@ -5,7 +5,7 @@
 // phone.css re-lays those columns as ONE SHEET under the view (portrait) or beside it (landscape), with a tab bar in
 // the thumb zone. What this file adds, all of it per futureDesigns/MOBILE-GARAGE-2026-10-04.md §2:
 //
-// THE SHEET'S TABS. Parts (the tree) / Edit (the properties column) / Plaque (the information panel) - one surface at a
+// THE SHEET'S TABS. Parts (the tree) / Edit (the properties column; its views structure / finish / plaque) / History - one surface at a
 //   time on a phone's width; picking a part in the tree or in the view opens Edit.
 // THE FINGER KNOB (R4-R13, the user's ruling: "move sliders only by dragging the knob, NOT by touching the position on
 //   the scale, otherwise it conflicts with simply scrolling through the slider list"):
@@ -66,17 +66,45 @@
   } catch (e) {}
 
   // ---- THE SHEET'S TABS ------------------------------------------------------------------------------------------
-  const TABS = [['parts', 'Parts'], ['props', 'Edit'], ['info', 'Plaque']];
+  // LAB-SWAP (the user 26 Dec: "swap plaque and history in the lab UI"; corrected: "the two buttons on top of Edit are structure
+  // and finish, plus history where wear was: history's place goes to the PLAQUE"): the sheet's tabs are Parts | Edit | History,
+  // and the Plaque (the information panel) is Edit's third view - structure | finish | plaque. History is the editor's own view
+  // (editor.js 'history': the steps, undo, x; the rail's long press keeps its sheet), shown under the History tab with no view
+  // bar; the plaque shows #edInfo under Edit's view bar (body.ph-plq: #edWrap keeps only #edViewTabs, #edInfo below it).
+  // THE TEST FLIGHT stays one tap away whatever the tab: #phFly at the tab bar's right end presses the plaque's own #pqFly and
+  // shows when its row does (app.js: a phone garage whose profile has the test field). A tab stored as 'info' (the Plaque tab of
+  // an older visit) opens Edit on the plaque. The desktop never runs this file.
+  const TABS = [['parts', 'Parts'], ['props', 'Edit'], ['hist', 'History']];
   const LS_TAB = 'flydiy.phTab';
-  let tab = 'props';
-  try { const t = W.sessionStorage.getItem(LS_TAB); if (TABS.some(x => x[0] === t)) tab = t; } catch (e) {}
+  let tab = 'props', plq = false, editView = 'shape';   // plq: Edit shows the plaque; editView: Edit's last editor view
+  try {
+    const t = W.sessionStorage.getItem(LS_TAB);
+    if (t === 'info') plq = true;                        // (an older visit's Plaque tab: Edit, on the plaque)
+    else if (TABS.some(x => x[0] === t)) tab = t;
+  } catch (e) {}
+  const wrapView = () => { const w = $('edWrap'); return !w ? '' : w.classList.contains('his') ? 'history' : w.classList.contains('fin') ? 'finish' : 'shape'; };
+  const setView = v => { if (typeof W.EDITOR_SET_VIEW === 'function') try { W.EDITOR_SET_VIEW(v); } catch (e) {} };
+  // the view bar's height, for #edInfo under it (read when the plaque opens: one layout read a tap)
+  const vtHeight = () => { const n = $('edViewTabs'); D.documentElement.style.setProperty('--ph-vt', ((n && n.offsetHeight) || 48) + 'px'); };
+  const markPlaque = () => {
+    const p = $('edTabPlaque');
+    if (p) p.classList.toggle('on', plq && tab === 'props');
+    if (plq && tab === 'props') for (const id of ['edTabShape', 'edTabFinish', 'edTabDesign', 'edTabWear', 'edTabHist']) { const b = $(id); if (b) b.classList.remove('on'); }
+  };
   const setTab = k => {
+    if (k === 'info') { k = 'props'; plq = true; }     // (PHONE_UI.setTab('info') from an older tool: the plaque)
     tab = k;
+    // History is the editor's view; Edit puts back its own (a selection that left History, editor.js, comes back here too)
+    if (k === 'hist') { if (wrapView() !== 'history') setView('history'); }
+    else if (k === 'props' && wrapView() === 'history') setView(editView);
     const b = D.body; if (!b) return;
     for (const [t] of TABS) b.classList.toggle('ph-' + t, t === k);
+    if (plq && k === 'props') vtHeight();
+    b.classList.toggle('ph-plq', plq && k === 'props');
+    markPlaque();
     const nav = $('phTabs');
     if (nav) for (const btn of nav.children) btn.classList.toggle('on', btn.dataset.t === k);
-    try { W.sessionStorage.setItem(LS_TAB, k); } catch (e) {}
+    try { W.sessionStorage.setItem(LS_TAB, k === 'props' && plq ? 'info' : k); } catch (e) {}
     W.requestAnimationFrame(placeAll);
   };
   function buildTabs() {
@@ -89,7 +117,44 @@
       nav.appendChild(b);
     }
     host.appendChild(nav);
+    // the test flight, beside the tabs (not one of them: a tab switches the sheet, this leaves the garage)
+    const fly = D.createElement('button'); fly.type = 'button'; fly.id = 'phFly'; fly.textContent = 'Test flight';
+    fly.title = 'A circuit on the pilot, on the flat test field';
+    fly.onclick = () => { const p = $('pqFly'); if (p) p.click(); };
+    host.appendChild(fly);
     setTab(tab);
+  }
+  // THE PLAQUE'S VIEW BUTTON, in the editor's own view bar (in History's old place, which the History tab took); Edit's
+  // structure / finish leave the plaque
+  function hookViews() {
+    const vt = $('edViewTabs');
+    if (vt && !$('edTabPlaque')) {
+      const b = D.createElement('button'); b.type = 'button'; b.id = 'edTabPlaque'; b.className = 'edTab'; b.textContent = 'plaque';
+      b.title = 'The aeroplane as built - its figures, the certificate, the test flight';
+      b.onclick = () => { plq = true; setTab('props'); };
+      vt.appendChild(b);
+      for (const id of ['edTabShape', 'edTabFinish', 'edTabDesign', 'edTabWear'])
+        { const t = $(id); if (t) t.addEventListener('click', () => { if (plq) { plq = false; setTab(tab === 'hist' ? 'props' : tab); } }); }
+    }
+    const w = $('edWrap');
+    if (w && !w.__phv && typeof MutationObserver === 'function') {
+      w.__phv = true;
+      // the editor's view moved by itself (a selection leaves History, a door's EDITOR_SET_VIEW): the tabs follow it
+      new MutationObserver(() => {
+        const v = wrapView();
+        if (v !== 'history') editView = v;
+        if (v === 'history' && tab !== 'hist') { plq = false; setTab('hist'); }
+        else if (v !== 'history' && tab === 'hist') setTab('props');
+        else markPlaque();
+      }).observe(w, { attributes: true, attributeFilter: ['class'] });
+    }
+    const row = $('pqFlyRow'), fly = $('phFly');
+    if (row && fly && !row.__phf && typeof MutationObserver === 'function') {
+      row.__phf = true;
+      const sync = () => { fly.hidden = !!row.hidden; D.body.classList.toggle('ph-fly', !row.hidden); };
+      new MutationObserver(sync).observe(row, { attributes: true, attributeFilter: ['hidden'] });
+      sync();
+    }
   }
   // a part picked - in the tree, or by a tap on the aeroplane - opens its rows
   function hookSelection() {
@@ -99,14 +164,14 @@
       tree.addEventListener('click', e => {
         const t = e.target;
         if (!t || !t.closest || t.closest('u.fold') || !t.closest('.edN')) return;
-        setTimeout(() => setTab('props'), 0);
+        setTimeout(() => { plq = false; setTab('props'); }, 0);
       });
     }
     const name = $('edPartName');
     if (name && !name.__ph && typeof MutationObserver === 'function') {
       name.__ph = true;
       let last = name.textContent;
-      new MutationObserver(() => { const now = name.textContent; if (now !== last) { last = now; if (tab === 'parts') setTab('props'); } })
+      new MutationObserver(() => { const now = name.textContent; if (now !== last) { last = now; if (tab === 'parts') { plq = false; setTab('props'); } } })
         .observe(name, { childList: true, characterData: true, subtree: true });
     }
   }
@@ -553,6 +618,7 @@
       W.addEventListener('orientationchange', () => setTimeout(applySplit, 200));
     }
     hookSelection();
+    hookViews();
     trimRail();
     return true;
   }
