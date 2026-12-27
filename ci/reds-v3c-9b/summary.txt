@@ -1,4 +1,4 @@
-RUNNING reds-v3c-9b on WORKER-4: line 07 of 12 done; so far PASS 12 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-9b on WORKER-4: line 08 of 12 done; so far PASS 18 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-9b.txt @ 85a2f8e988 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -14,12 +14,12 @@ FOG                      GATE FOG: PASS   [line07.log]
 VIEW                     GATE VIEW: PASS   [line07.log]
 BUGBATCH                 GATE BUGBATCH: PASS   [line07.log]
 ONEWAYLAND               GATE ONEWAYLAND: PASS   [line07.log]
-POSEBACK                 (not run yet)
-INPUT                    (not run yet)
-HINGE                    (not run yet)
-MUDLADDER                (not run yet)
-SAILPLANE                (not run yet)
-STRUTOPT                 (not run yet)
+POSEBACK                 GATE POSEBACK: PASS   [line08.log]
+INPUT                    GATE INPUT: PASS   [line08.log]
+HINGE                    GATE HINGE: PASS   [line08.log]
+MUDLADDER                GATE MUDLADDER: PASS   [line08.log]
+SAILPLANE                GATE SAILPLANE: PASS   [line08.log]
+STRUTOPT                 GATE STRUTOPT: PASS   [line08.log]
 MIXLEAD                  (not run yet)
 CERTGATES                (not run yet)
 FIN                      (not run yet)
