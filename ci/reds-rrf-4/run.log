@@ -79,3 +79,5 @@ run_gates_long.js deleted (never committed); run_gates.js changed: no
 rrf-4 add: TREESHEETS (A0 REDS, same build) - LINE 16/16 start 00:55:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
 same tree checked: 3774b173dfda0b20123646bda30abf49dc4914f7 + only my ci/ commits; the build of line 1 kept (flyDiy/ untouched since)
 rrf-4 add: TREESHEETS exit 0 | memory kills 0 | GATE TREESHEETS: PASS
+pushed (rrf-4 add: TREESHEETS): 612acec567
+=== CMD exit=0 2026-12-27T01:12:52Z
