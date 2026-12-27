@@ -1,4 +1,5 @@
 DONE t28-touched-A: 15 PASS / 1 FAIL / 0 NO VERDICT or SKIP of 16 gates (a: labswap c5ec33c7f0, b: ws633 4686b9ee99)
+VERDICT (WORKER-7): the only red, UISMOKE-PHONE on labswap c5ec33c7f0 ('phone.css: rules that are not the phone's alone (they would reach the desktop): #phFly'), is NEW: rerun ALONE on master d33acdc92a it is GATE UISMOKE-PHONE: PASS. Part (b) ws633: 11 of 11 PASS. 0 OOM kills; no gate skipped.
   run as written in t28/touched-A.txt @ e28cf20f49 (claude/reds-full-jobs): fresh detached worktree per part, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
 
 == part (a) labswap-1 d8f633e9f4 (claude/scratch-reds-t28-labswap): ref c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6
