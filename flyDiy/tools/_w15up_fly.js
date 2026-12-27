@@ -18,13 +18,19 @@
 // touch back on the wheels before 15 m, the height over the ground at the far end, the top, the damage, the pilot's verdicts,
 // and the profile from the roll (1 s: metres along, height over the ground, speed, pitch, phase).
 //
-//   node tools/_w15up_fly.js [--only=cure|runup|off]
+// --gameday: the game's own first day (tools/_tour_lib.js gameDay: DAY_CLOCK's spec - the wind every player gets by default)
+// in place of calm air (A0 27 Dec: it counts more than calm). The broken gear of the report is from * Game's own page runs
+// (jm2, master 129e), not from a user's log.
+//
+//   node tools/_w15up_fly.js [--only=cure|runup|off[,..]] [--gameday]
 'use strict';
 const path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
 const PT = require(path.join(T, 'pilot_trace.js'));
 const C = require(process.env.PILOT_CORE ? path.resolve(process.env.PILOT_CORE) : path.join(T, 'flight_core.js'));
-const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7);
+const ONLY = (process.argv.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
+const GAMEDAY = process.argv.includes('--gameday') ? require(path.join(T, '_tour_lib.js')).gameDay(C) : null;
+if (GAMEDAY) console.log('the game\'s day: ' + JSON.stringify(GAMEDAY));
 const RUEX = path.join(ROOT, 'builds', 'cessna172r_2026-11-08.json');
 const r1 = v => v == null ? null : Math.round(v * 10) / 10;
 
@@ -51,7 +57,7 @@ function flight(mut) {
   let offT = 0, u = null, end = null, tRoll = null, tEnd = null, lastP = -1;
   try {
     PT.runTrace({ key: RUEX, world: 'jolene', from: 'w15', to: 'w15', stand: true, maxS: 400, quiet: true, probeEvery: true,
-      worldMod: W0 => { W = wall(W0); a = W.aerodromes.find(x => x.id === 'w15'); return W; },
+      worldMod: W0 => { if (GAMEDAY && W0.setDay) W0.setDay(JSON.parse(JSON.stringify(GAMEDAY))); W = wall(W0); a = W.aerodromes.find(x => x.id === 'w15'); return W; },
       defMod: d => { d.params = Object.assign({}, d.params, { damage: true }); if (mut) d.params.ap = Object.assign({}, d.params.ap, { slopeToMut: mut }); },
       probe: (ap, sim, t) => {
         const cg = sim.cgPos(), onG = sim.wheelsOnGround();
@@ -89,8 +95,8 @@ function flight(mut) {
 }
 
 for (const [name, mut, what] of [['cure', false, 'THE CURE'], ['runup', 'charge', "THE RUN-UP LAW ALONE (ap.slopeToMut 'charge')"], ['off', true, 'THE CURE OFF (ap.slopeToMut true)']]) {
-  if (ONLY && ONLY !== name) continue;
-  console.log('\n== T-RUEX from w15\'s stand, the wall past the downhill end, ' + what);
+  if (ONLY.length && !ONLY.includes(name)) continue;
+  console.log('\n== T-RUEX from w15\'s stand, the wall past the downhill end, ' + what + (GAMEDAY ? ', THE GAME\'S DAY' : ', calm'));
   const R = flight(mut);
   const prof = R.prof; delete R.prof;
   console.log('  ' + JSON.stringify(R));
