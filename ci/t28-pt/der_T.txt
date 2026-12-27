@@ -5,3 +5,5 @@
   T/4 | exit 0 | GATE DERIVED: PASS
   T/5 | exit 1 | GATE DERIVED: FAIL
       FAIL list:27 Ultralight twin on floats
+  T/6 | exit 0 | GATE DERIVED: PASS
+  T/7 | exit 0 | GATE DERIVED: PASS
