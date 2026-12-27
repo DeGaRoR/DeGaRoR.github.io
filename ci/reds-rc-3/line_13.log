@@ -1,0 +1,12 @@
+[run_gates] 0/1 jobs done · running WEARPRICE 30 s
+[run_gates] 0/1 jobs done · running WEARPRICE 60 s
+=== WEARPRICE ===
+GATE WEARPRICE: PASS
+
+──────── summary ────────
+WEARPRICE PASS    61.9 s
+total             61.9 s
+wall              61.9 s  (jobs 2)
+
+BATTERY: PASS
+exit 0
