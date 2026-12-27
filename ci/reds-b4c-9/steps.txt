@@ -23,3 +23,5 @@ line 08 start 11:35:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 08 exit 0 11:43:26Z
 line 09 start 11:43:28Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,FLIGHTQ,NEWPLANE,TOWNKIT,PICHEAL,CREWSYM
 line 09 exit 1 11:46:18Z
+line 10 start 11:46:21Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CITYCOOK,RWYKIT,ANIMOTION,SPITFIX,FARSLOTS,FRAMES
+STOPPED at 11:46:30Z after line 09, by A0 REDS's order (Brutus-4 v3: the remaining lines move to reds-v3c-9). Lines 10-13 not run.

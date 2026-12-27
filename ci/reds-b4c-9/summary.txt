@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (10 of 14 lines done) - PASS 35 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 856f1b81872336c6a593effb90cf6253c927c7d4, claude/ci-input-brutus4-1, built here, never committed)
+STOPPED (A0 REDS: Brutus-4 v3, the rest moves to reds-v3c-9) - PARTIAL (10 of 14 lines done) - PASS 35 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (by [CLOUD] WORKER-9; ref 856f1b81872336c6a593effb90cf6253c927c7d4, claude/ci-input-brutus4-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: it drives a browser: DMGDETERMINISM.
 
