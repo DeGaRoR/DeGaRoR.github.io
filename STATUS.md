@@ -1,15 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T10:28:31Z (UTC)
+- updated: 2026-12-27T10:47:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: truex-rf-1 HERE
-- last progress: 10:28Z re-order: truexg-3 paused (card pushed), truex-rf-1 running; b4c-7 moved to W10
+- running job: truexg-3 master HERE
+- last progress: 10:47Z truex-rf-1 DONE (REALBAND FAIL); truexg-3 master side resumed
 - queue: ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
-truex-rf-1 (* A0 REDS: 9910100de5, real_check both cards + PLANELISTS,REALREFS,REALBAND; for a 14:00 ready): RUNNING HERE since 10:27Z (A0 needs it ~12:00Z)
-truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED 10:27Z - card side whole (36 GATE lines, WINGFLEX FAIL (1)), pushed; the master side 129e7b9ce3 runs whole after truex-rf-1
+truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): master side 129e7b9ce3 RUNNING HERE since 10:47Z (card side whole (36 GATE lines, WINGFLEX FAIL (1)), pushed); needed by 13:30Z
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
@@ -160,6 +159,7 @@ engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the 
 - reds-pd-1 (* A0 REDS; propdisc-1 card a5cafac844; 04:21Z-07:00Z): REDS PD 1 DONE 79 PASS / 3 FAIL (DESTTO - base PASS/FAIL/PASS; PROGRAMS - base FAIL (1); CONTACT - base FAIL) / 0 NO VERDICT / 1 SKIPPED-BROWSER (DMGGLASS); out af917969d
 - standyield2-proof (* A0 REDS; 07:00Z-07:07Z): DONE live e1957d192a 4 PASS / 1 FAIL (list:12 dc3 parked 1066 yields), 689abf256a 5 PASS; all NEG rows ok; out 96d89c7ee
 - reds-b4c-7: MOVED to W10 by REDS before start
+- truex-rf-1 (* A0 REDS; 9910100de5; 10:27Z-10:46Z): DONE PLANELISTS PASS, REALREFS PASS, REALBAND FAIL (c172v2 moved: height 2.97626 -> 2.91089, length 8.04 -> 7.93); 161 numbers move > 0.5 %; out df073d239
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
