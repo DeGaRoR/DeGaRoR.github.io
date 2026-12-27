@@ -8,3 +8,4 @@ GATES, per tree, one at a time, short ones first (lanes after/before side by sid
   last, one tree at a time: node --max-old-space-size=4096 tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DERIVED
 FLIGHTS: node /workspace/w8state/pip/fly.js <1-5|parked> <out.json> from flyDiy/ (in ci/planes-piper-fl-1/fly.js): circuit_harness runCircuit HOME settleS 10 maxS 420, perturb {z: 0.25k, v: 0.001k}; collectors only
 BAND: node tools/real_check.js --build=builds/player/pa28_cherokee_2026-12-04.json --ref=c172r --quick --json=<f> (no pa28, no c172v2 ref on either tree)
+W8 17:32Z: PARKED was killed (exit code null, the kernel's OOM killer) on both trees while both lanes ran it at once, and BEFORE's first retry too; per A0's default a gate with no GATE line is run once more ALONE after both lanes (pip/alone.sh: one at a time, nothing else running), then the full DERIVED
