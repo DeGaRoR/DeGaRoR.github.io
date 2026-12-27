@@ -1,5 +1,5 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 9 of 13 lines done; updated 02:44:32Z
+RUNNING (WORKER-10, its own container, one lane): 10 of 13 lines done; updated 02:49:01Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -48,7 +48,7 @@ LIVERYSTROKE PASS  | GATE LIVERYSTROKE: PASS
 CARDFUTURE PASS  | GATE CARDFUTURE: PASS
 ENGHEADS PASS  | GATE ENGHEADS: PASS
 TREEWALK PASS  | GATE TREEWALK: PASS
-RECDIVERGE pending (line 10)
+RECDIVERGE PASS  | GATE RECDIVERGE: PASS
 LINEUP pending (line 11)
 DMGSCAR pending (line 11)
 RADIALDIV pending (line 11)
@@ -82,4 +82,4 @@ STRESS pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   CLOUDSOFT SKIPPED-BROWSER
 
-counts so far: PASS 28 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 29 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
