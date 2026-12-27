@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-27T08:56:21Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 2.62 3.31 3.23
+- State: ALIVE. Updated: 2026-12-27T08:57:11Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.25 2.83 3.07
 
 ## Running now (here)
 - A0 REDS rule (23:0xZ, box set = box_rr.txt only): in reds-rrf-8, reds-plk-8 and reds-pd-2 NO gate was skipped as timing; the only skips are true browser gates (rrf-8: FLIGHTSCRIPT; plk-8: CLOUDSOFT; pd-2: CLOUD, GLLOSS, GARAGEBUGS, LIVERYFRAME, UILAYER). This worker's own brief still refuses a gate whose verdict is a wall-clock limit (BENCHTIME, DMGCERTCOST, BIPLANE): none is in these lists.
