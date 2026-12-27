@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-27T14:37:25Z
-RUNNING: truexg-2b (A0 REDS) since 14:37Z
+2026-12-27T15:27:39Z
+RUNNING: truexg-2c (A0 REDS) since 15:27Z
 QUEUE PLACES: 1 truexg-2b RUNNING since 14:37Z (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6) / 2 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 3 then FREE; planes-wbstudy-2 not before 08:00Z / 4 then planes-dartgear-1 / 5 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 6 PARKED reds-c2-4 / 7 PARKED planes-ws657-g2 ARCHETYPES rerun / 8 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
@@ -56,3 +56,4 @@ reds-b4c-4 STOPPED 11:41Z by A0 (5089454db7): PASS 10 / FAIL 3 (BUILT, UNIFY, CA
 ws652-3h DROPPED 13:27Z (owner: moved to WORKER-8 as ws652-3h-w8)
 reds-v3c-4 DONE 14:00Z (6e704dd779): PASS 43 / FAIL 2 (BUILT before the build; WINGFLEX 1: arch chinook 1.12 % > 1 % NEW) / NO VERDICT 0 / SKIPPED 0; DERIVED list 53 exit 0
 reds-v3c-9b DONE 14:37Z: PASS 38 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
+truexg-2b STOPPED 15:26Z by A0 REDS (wrong list), card side ~49 min, no verdicts; replaced by truexg-2c
