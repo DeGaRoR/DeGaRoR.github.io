@@ -1,4 +1,4 @@
-RUNNING reds-v3c-7: 6 PASS / 2 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 36 PENDING of 45 run_gates gates; DERIVED planes 1 PASS / 0 FAIL / 0 NO VERDICT of 1 run (1 listed); lines 5 of 12
+RUNNING reds-v3c-7: 11 PASS / 2 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 31 PENDING of 45 run_gates gates; DERIVED planes 1 PASS / 0 FAIL / 0 NO VERDICT of 1 run (1 listed); lines 6 of 12
 
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649be = the Brutus-4 v3 count (v2 minus the spawn grace); L01 BUILT,COMMITHYGIENE on the tree as committed, L02 the build (testing only, never committed)), HEAD checked before every line. List: b4c/reds-v3c-7.txt @ d2c9f65279 (claude/reds-full-jobs); NOCONES (L06) drives the real page via page_rig = SKIPPED-BROWSER, not run; node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): NOCONES (drives the real page via page_rig.js (async page(), always called)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -7,18 +7,18 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
 == one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
   BUILT              | FAIL            | FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
   COMMITHYGIENE      | PASS            | PASS
-  DMGOCCUPANT        | FAIL            | FAIL
+  DMGOCCUPANT        | PASS            | batch: FAIL ; rerun alone (L04_rerun_DMGOCCUPANT.log): PASS
   APHONEST           | PASS            | PASS
   WALKSKIP           | PASS            | PASS
   STICKERFIT         | PASS            | PASS
   FLEX               | PASS            | PASS/PASS/PASS
   HANDLE             | PASS            | PASS
-  TUTORFLY           | PENDING         | 
-  DESTTO             | PENDING         | 
-  DMGSCAR            | PENDING         | 
+  TUTORFLY           | PASS            | PASS
+  DESTTO             | PASS            | PASS/PASS/PASS
+  DMGSCAR            | FAIL            | FAIL (2 of 111)
   NOCONES            | SKIPPED-BROWSER | drives the real page via page_rig.js (async page(), always called)
-  DMGWALL            | PENDING         | 
-  PROPCLEAR          | PENDING         | 
+  DMGWALL            | PASS            | PASS
+  PROPCLEAR          | PASS            | PASS
   STAGES             | PENDING         | 
   INTROSTATE         | PENDING         | 
   CERTPACE           | PENDING         | 
@@ -57,10 +57,6 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
 == every FAIL row, word for word, by gate
 -- BUILT (FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js))
    (no FAIL row printed; see its GATE line)
--- DMGOCCUPANT (FAIL)
-   FAIL  cub: child exit 1
-   FAIL  jodel: child exit 1
-   FAIL  metal: child exit 1
-   FAIL  floats: child exit 1
-   FAIL  twinFloats: child exit 1
-   FAIL  cubFull: child exit 1
+-- DMGSCAR (FAIL (2 of 111))
+   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
