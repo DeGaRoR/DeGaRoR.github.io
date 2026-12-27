@@ -1,0 +1,10 @@
+job memcopy-1 (from * A0 REDS, for Garage; WORKER-8, own container, no helper; right after listed-1)
+ref 42155f71074ae1faa434d208a5f204cf555a208c (claude/memcopy-1, on master 129e7b9ce3); git rev-parse HEAD after checkout -f: 42155f71074ae1faa434d208a5f204cf555a208c
+HEAD check: OK
+start 2026-12-27T13:59:55Z; nproc 4; node v22.24.0
+commands, from flyDiy/, in order:
+  1. node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   (before the build)
+  2. node tools/build.js   (testing only, never committed)
+  3. node tools/run_gates.js --no-build --jobs=2 --verbose --only=KTX2,GFX
+  4. node tools/_ktx2_check.js --selftest; echo "## KTX2 selftest exit $?"
+  all node only, none skipped
