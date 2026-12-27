@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy: truexg-1; then reds-gc-3, reds-tw-3, seedfix-2-cloud, the rest of reds-plk-3 (A0 REDS's order)
-- updated: 2026-12-27T06:49:29Z (UTC)
+- updated: 2026-12-27T06:49:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: truexg-1 (from * A0 REDS) part 1 of 3 on 9fe28289a since 06:33Z (card gates)
-- last progress: 06:49Z A0 REDS's order applied; reds-tw-3 QUEUED @ 7699ed772 (fresh start); disk was full ~06:45-06:47Z (a W8 worktree add), freed; truexg-1 had no GATE line yet and is checked for ENOSPC at its end
+- last progress: 06:49Z A0 REDS's order applied; reds-tw-3 QUEUED @ 7699ed772 (fresh start). TIME WARNING for A0 REDS: on this box reds-rrf-3 (56 gates) took 2.6 h, so reds-gc-3 (125 gates + 11 DERIVED) is ~5-6 h; with truexg-1 ending ~08:00Z, reds-tw-3 would start ~13:30-14:00Z and end ~16:00-16:30Z: twbig by 13:30Z is NOT met in this order, and seedfix-2-cloud (was due 12:00) lands ~17:00Z. W8 keeps A0's order unless A0 REDS changes it (e.g. reds-tw-3 before reds-gc-3, or a helper session for one of them). Disk was full ~06:45-06:47Z (a W8 worktree add), freed; truexg-1 had no GATE line yet and is checked for ENOSPC at its end
 - queue: 0a2. truexg-1 (from * A0 REDS): claude/ci-input-truex-g1 9fe28289a (master 129e7b9ce3 + planes-truex-1), A0's strike of 17 gates then ci_input/truexg/job.sh part 1 of 3 (37 gates, card | master); GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js, Chrome); out claude/ci-results-truexg-1 - RUNNING since 06:33Z; then reds-plk-3 resumes at line 10
 0b. reds-gc-3 = GROUND-CEIL-2 (from * A0 REDS, A0's Brutus-4 #1): gc/reds-gc-3.txt @ reds-full-jobs 958eb27732 on claude/perf-groundceil-2 d589807ee (re-stamped by A0 REDS; was b29225027, fd176d679), 28 lines, 125 gates + 11 DERIVED (SPLAT, DMGGLASS, SOFTGPU, IMPSHARE SKIPPED-BROWSER) - next after truexg-1 (A0 REDS 06:4xZ: GROUND-CEIL first; claude/ci-results-gc-3 holds only another run's single GROUNDCEIL gate on f904902, not this count's DONE, so it runs); out claude/ci-results-reds-gc-3; it no longer releases the held jobs
 0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after reds-gc-3
