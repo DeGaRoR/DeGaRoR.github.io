@@ -1,6 +1,6 @@
 reds-rc-3 (WORKER-8, from * A0 REDS, the release RE-CHECK after floatcg came out): ref abd3a0faf48c41520bb94ec28166c90b1dcdd844 (claude/a0-reds-1b, sources only: built by line 1, never committed; HEAD in meta.txt), list rc/reds-rc-3.txt @ a69080f038 (claude/reds-full-jobs; no rc/README: the rules of A0's message and of rrf/README). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-DMGCLUSTERS, the twin (A0: 0.927 on the frozen tree with floatcg, 0.913 on Brutus-3): not run yet
-STATUS: DONE
+DMGCLUSTERS, the twin (A0: 0.927 on the frozen tree with floatcg, 0.913 on Brutus-3): FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+STATUS: RUNNING (lines done: 14 of 15; updated 2026-12-27T02:36Z)
 CLOUDSOFT (A0: "if your container has a browser"): NOT RUN - this worker runs node gates only, by its standing rule (no browser gates), whatever the container holds.
 SKIPPED-BROWSER: none.
 
@@ -17,7 +17,7 @@ line 10: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --o
 line 11: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REFBLOCK
 line 12: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARTS
 line 13: exit 0 | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEARPRICE
-line 14: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS   # W8: added at the end by A0 REDS (27 Dec), on the same build: the twin's worst 
+line 14: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS   # W8: added at the end by A0 REDS (27 Dec), on the same build: the twin's worst cut (0.927 frozen tree with floatcg, 0.9
 line 15: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STOL   # W8: added at the end by A0 REDS (27 Dec), on the same build: twinFloats DIFFERS on th
 
 Per gate (its own GATE line; FAIL rows word for word under it):
@@ -57,7 +57,9 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE REFBLOCK: PASS
   GATE PARTS: PASS
   GATE WEARPRICE: PASS
+  GATE DMGCLUSTERS: FAIL
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
 
-counts so far: PASS 30 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
-by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 29 = PASS 27 / FAIL 2 (DERIVED list:27, ARCHETYPES) / NO VERDICT 0 / SKIPPED-BROWSER 0
-REDS RC 3 DONE - by gate: PASS 27 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0; by GATE line (shards apart): PASS 30 / FAIL 2 / NO VERDICT 0
+counts so far: PASS 30 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
