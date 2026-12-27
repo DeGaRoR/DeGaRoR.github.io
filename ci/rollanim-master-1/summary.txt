@@ -11,3 +11,9 @@ HEAD: 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2; build rc 0 16:20:57Z
 == run 2
   GATE ROLLANIM: PASS
   every bytes-per-frame line (FAIL rows word for word):
+    (none: the gate prints its bytes-per-frame figure only on a FAIL; run 2 passed, so its G1115 figure was within the bound of 64 and is not shown. The "64.1 s" in run 2's run_gates table is the gate's run time, not bytes.)
+
+== beside dp-pair-2 (G1115, THE FIXED ROLL, bound 64 bytes / frame)
+  bee7d57c6a (dp-pair-2):  run 1 64.1 FAIL | run 2 64.1 FAIL
+  master 129e7b9ce3c6:     run 1 64.1 FAIL | run 2 PASS (figure not printed, <= 64)
+  (dp-pair-1 on this machine earlier: master run 1 FAIL G1037 96.1 B/frame, run 2 PASS; d46a run 2 PASS, run 4 FAIL G1115 64.1)
