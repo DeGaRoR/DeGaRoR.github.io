@@ -1,0 +1,171 @@
+JOB ws681-2
+GATE BEAMSIMD: PASS
+GATE FLATPOST: PASS
+GATE ARMLOAD: FAIL
+GATE SKIN: PASS
+GATE TREECRASH: PASS
+GATE TREECRASH: FAIL
+GATE TREECRASH: FAIL
+GATE DMGMEMBERS: PASS
+GATE DMGCERT: PASS
+GATE DMGGEAR: FAIL
+GATE DMGWIND: PASS
+GATE DMGNOSE: PASS
+GATE DMGFALL: PASS
+GATE DMGCLUSTERS: FAIL
+GATE DMGINST: PASS
+GATE DMGFPS: PASS
+GATE DMGINTEGRITY: PASS
+GATE DMGSKIN: PASS
+GATE DMGSETTLE: PASS
+GATE DMGDRIVE: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGSKINGPU: FAIL
+GATE DMGPAGEW: PASS
+GATE DMGWRECK: PASS
+GATE DMGWALL: PASS
+GATE DMGLOOK: PASS
+GATE DMGHEAL: PASS
+GATE DMGDAMP: FAIL (4)
+GATE DMGTYRE: FAIL (4)
+GATE DMGFABRIC: PASS
+GATE DMGCOMPOSITE: PASS
+GATE DMGSCAR: FAIL (2 of 111)
+GATE DMGOCCUPANT: PASS
+GATE DMGSCUFF: PASS
+GATE SKINMAT: PASS
+GATE TAILSKIN: PASS
+GATE DMGPOD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD: PASS
+GATE DMGCRASHUI: PASS
+GATE DMGHULL: PASS
+GATE DMGPLOUGH: PASS
+GATE DMGFLOATTO: PASS
+GATE DMGCERTCOST: PASS
+GATE DMGGLASS: PASS
+GATE DMGDETERMINISM: FAIL
+FAIL rows (verbatim):
+  FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded
+  FAIL  cub/trunk25 against the reference: broken p 0.013, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13577.150000000001 (pooled p10-p90 spread 982.4)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142.5 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  FAIL  the tear on the read-back places: 92 torn (the CPU's full tear 125): 33 it tore that this still draws (0 more gone here by an event instead), 92 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 13.3 mm (the CPU's 8.7 mm) [the GPU path's worst: {"frameFromFirstBreak":88,"simT":1.55,"mesh":"skin","tri":2261,"excessMm":13.3,"worldCentroid":[-43.92,2.11,-0.75],"cpuSameFrame":"torn (dead 2)","runFramesGpu":0}]; the longest live edge at the end (the CPU path, any kind): {"over":0.036,"len":0.57,"rest":0.533,"mesh":"members","tri":9747,"noTear":false,"fabric":false,"held":false,"cov":false} (before the reach fix: {"over":0.045,"len":0.057,"rest":0.012,"mesh":"members","tri":9158,"noTear":false,"fabric":false,"held":false,"cov":false}); the longest a live edge stood past the bound: GPU path 3 frames, CPU 2 (one GPU sampling period: 4); THE FLOAT32 TOLERANCE (A0, train 41: a tear later than one period, the CPU having torn it within float32's reach of the bound - its margin at most twice the case's own place drift - the mirror's - and 0.01 mm at least: here 0.0184 mm; at most max(3, 1 %)): 0 exempted; misses (transients between the read-backs, past the bound at most 3 frames on the GPU path) [{"mesh":"members","t":996,"frame":240,"overFramesGpu":1},{"mesh":"members","t":1010,"frame":240,"overFramesGpu":1},{"mesh":"members","t":1192,"frame":240,"overFramesGpu":2},{"mesh":"members","t":1202,"frame":240,"overFramesGpu":3},{"mesh":"members","t":1203,"frame":240,"overFramesGpu":3},{"mesh":"members","t":1204,"frame":240,"overFramesGpu":2}]
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 20 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  FAIL  the census: 626 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4022 hAt sin, 43_pilot.js:4022 hAt cos (node tools/_core_math_sites.js --apply)
+  FAIL  cub/taxi/on: Chromium 159.0.8154.112 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+  FAIL  cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node 49a00993687b87a2 (24)
+  FAIL  cub/trunk0/on: Chromium 159.0.8154.112 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+  FAIL  cub/trunk25/on: Chromium 159.0.8154.112 d77ce55c59a01a66 (47 broken, 12936.7 J) - node 9683e7c076eecd71 (47)
+  FAIL  cub/trunk0/off: Chromium 159.0.8154.112 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+  FAIL  cub/flight/off: Chromium 159.0.8154.112 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+  FAIL  jodel/taxi/on: Chromium 159.0.8154.112 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+  FAIL  jodel/noseover/on: Chromium 159.0.8154.112 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+  FAIL  jodel/trunk0/on: Chromium 159.0.8154.112 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+  FAIL  jodel/trunk25/on: Chromium 159.0.8154.112 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+  FAIL  jodel/trunk0/off: Chromium 159.0.8154.112 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+  FAIL  jodel/flight/off: Chromium 159.0.8154.112 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+  FAIL  metal/taxi/on: Chromium 159.0.8154.112 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+  FAIL  metal/noseover/on: Chromium 159.0.8154.112 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+  FAIL  metal/trunk0/on: Chromium 159.0.8154.112 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+  FAIL  metal/trunk25/on: Chromium 159.0.8154.112 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+  FAIL  metal/trunk0/off: Chromium 159.0.8154.112 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+  FAIL  metal/flight/off: Chromium 159.0.8154.112 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+  FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 38948 differ
+times:
+──────── summary ────────
+BEAMSIMD  PASS   200.8 s
+FLATPOST  PASS   220.7 s
+ARMLOAD   FAIL   577.3 s
+total            998.8 s
+wall             577.3 s  (jobs 2)
+──────── summary ────────
+SKIN      PASS     2.9 s
+TREECRASH FAIL   624.1 s  [3 shards]
+DMGMEMBERS PASS    44.3 s
+DMGCERT   PASS   484.3 s
+DMGGEAR   FAIL  1409.1 s
+total           2564.7 s
+wall            3356.2 s  (jobs 3)
+──────── summary ────────
+DMGWIND   PASS   652.5 s
+DMGNOSE   PASS   386.3 s
+DMGFALL   PASS   146.5 s
+DMGCLUSTERS FAIL   557.3 s
+DMGINST   PASS   131.5 s
+total           1874.1 s
+wall            1874.2 s  (jobs 3)
+──────── summary ────────
+DMGFPS    PASS   122.5 s
+DMGINTEGRITY PASS    86.5 s
+DMGSKIN   PASS    94.2 s
+DMGSETTLE PASS    87.8 s
+DMGDRIVE  PASS   563.7 s
+total            954.7 s
+wall             954.7 s  (jobs 3)
+──────── summary ────────
+DMGNOSEOVER PASS    65.9 s
+DMGSKINGPU FAIL    95.0 s
+DMGPAGEW  PASS   276.6 s
+total            437.5 s
+wall             437.5 s  (jobs 3)
+──────── summary ────────
+DMGWRECK  PASS   116.9 s
+DMGWALL   PASS   503.0 s
+DMGLOOK   PASS    42.9 s
+DMGHEAL   PASS   274.5 s
+DMGDAMP   FAIL    77.9 s
+total           1015.2 s
+wall            1015.2 s  (jobs 3)
+──────── summary ────────
+DMGTYRE   FAIL   144.3 s
+DMGFABRIC PASS    85.1 s
+DMGCOMPOSITE PASS   100.5 s
+DMGSCAR   FAIL   652.7 s
+DMGOCCUPANT PASS   359.2 s
+total           1341.8 s
+wall            1342.0 s  (jobs 3)
+──────── summary ────────
+DMGSCUFF  PASS    77.4 s
+SKINMAT   PASS     3.4 s
+TAILSKIN  PASS   188.3 s
+DMGPOD    PASS    45.8 s
+total            314.9 s
+wall             188.3 s  (jobs 3)
+──────── summary ────────
+DMGUPLOAD PASS   998.3 s  [3 shards]
+DMGCRASHUI PASS  1212.3 s
+DMGHULL   PASS   165.1 s
+DMGPLOUGH PASS   121.9 s
+DMGFLOATTO PASS   124.5 s
+total           2622.1 s
+wall            3839.3 s  (jobs 3)
+──────── summary ────────
+DMGCERTCOST PASS   278.8 s
+DMGGLASS  PASS   109.2 s
+DMGDETERMINISM FAIL  1250.7 s
+total           1638.7 s
+
+BATTERY: FAIL — never deliver red.
+exit: 1
+sha: b301fad3b97fb8d1c4b92eee6802d2689142c10b
+build: 684e7667c546 (local only)

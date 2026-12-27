@@ -1,13 +1,13 @@
-ws681-2 STEP 3 (RUNNING: ws681-3's last gates follow): the timing table. Median ms per step over the 60 s after the impact (throttle 0.2, brakes off,
-flat ground, the certificate stamped, ws681-1's scenarios), master / branch b301fad / branch armOld:true; then the branch's armed share and flat-pass share
-(armOld:true and master: armed 100 %, flat 0 % after every impact):
-              no impact             (a) yields, no break           (b) NASA 7/18                  (c) the breaking drop
-  C172R    4.27 / 4.91 / 4.83    12.72 /  6.50 / 14.44  0 % / 100 %   10.42 / 3.86 / 11.56  0 % / 100 %   10.35 / 3.81 / 11.66  0 % / 100 %
-  Cub      2.04 / 2.19 / 2.16     3.64 /  2.54 /  3.88  0 % / 100 %    3.01 / 3.22 /  3.18 100 % / 0 %    2.88 / 1.69 /  3.20  1 % / 99 %
-  DC-3     5.12 / 4.93 / 4.87    14.83 /  5.55 / 14.87  0 % / 100 %   12.45 / 3.90 / 12.53  2 % / 98 %    13.11 / 4.69 / 13.09  0 % / 100 %
-  => after an impact the branch's step is 0.3-0.5x master's in 8 of 9 cases (C172R 12.7 -> 6.5 ms after the hard landing, DC-3 14.8 -> 5.6); the Cub (b)
-     stays armed by the load pass (a whole wing member at 0.544 of its cap, the wreck on that wing) and is unchanged. armOld:true = master within noise.
-  - The end state after the 60 s (positions hash, damage list) is the same bits on all three sides, every case (time_table.txt: 0 DIFFERS).
-  - Master's column is ws681-1's run of the same master core and scenarios on this container (another day); the no-impact column shows that run-to-run
-    spread (C172R 4.27 there, 4.91 / 4.83 here for the same loop).
-  - Each tree's own core with no hooks, one run at a time on a quiet box; the shares from the hooked count cores (the same bits, ws681-1's hook check).
+ws681-2 FINAL: FAIL. claude/perf-ws681-2 = b301fad3b97fb8d1c4b92eee6802d2689142c10b on master e1957d192a; build OK, local only (684e7667c546).
+1. ARMLOAD FAIL (1 row: "the rule bites ... 8 of the 9 cases" - the Cub (b) stays armed by the load pass: member #137 wing WR-S1TR, whole, at 0.544 of its
+   compression cap, the wreck lying on that wing; every bit row PASS). FLATPOST PASS. BEAMSIMD PASS. (step1.log)
+2. The other 40 gates of ws681-1's set: 32 PASS, 8 FAIL (step2_rows.txt, gates/):
+   - master's red rows, row for row: DMGGEAR, DMGCLUSTERS, DMGDAMP, DMGTYRE, DMGSCAR.
+   - NEW red: DMGSKINGPU, gates/g3.log line 72 ("the tear on the read-back places: 92 torn (the CPU's full tear 125) ... the worst live edge past the bound
+     on any frame 13.3 mm (the CPU's 8.7 mm)"); PASS on master, red again on a rerun of the branch (deterministic).
+   - master's red checks with OTHER NUMBERS (the arm rule changes these crashes): TREECRASH cub/trunk25 + metal/trunk0; DMGDETERMINISM cub/noseover/on (a
+     new node hash, 24 broken both) and cub/trunk25/on (54 broken, 13699.4 J on master -> 47 broken, 12936.7 J).
+3. The timing (time_table.txt, summary_table.txt): after an impact the branch's step is 0.3-0.5x master's in 8 of 9 cases (the flat pass 98-100 % of the
+   60 s), e.g. C172R hard landing 12.72 -> 6.50 ms, DC-3 14.83 -> 5.55; the Cub (b) unchanged (armed 100 %, load). armOld:true = master within noise. The
+   end state after the 60 s is the same bits on all three sides in every case.
+ws681-3 (4a5cce5, the tree to be ready): ci/ws681-3/ - ARMLOAD as here; STANDYIELD's red is the base's (5297af921); the other five PASS.

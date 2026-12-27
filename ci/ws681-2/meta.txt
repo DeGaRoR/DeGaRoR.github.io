@@ -1,0 +1,7 @@
+ref: claude/perf-ws681-2
+sha: b301fad3b97fb8d1c4b92eee6802d2689142c10b
+master: e1957d192a46e09ff299bcc73bb32e49b884e126 (DMGSKINGPU tried here; other master rows from ws681-1)
+cmd: node tools/build.js; run_gates.js --only=ARMLOAD,FLATPOST,BEAMSIMD; the 40 gates in groups of 5 (browser --jobs=1); ws.js count/time
+start: 2026-12-27T06:26:15Z
+end: 2026-12-27T11:27:09Z
+node: v22.24.0
