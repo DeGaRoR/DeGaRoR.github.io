@@ -1,0 +1,7 @@
+build exit 0
+rederive exit 0
+fly old exit 0
+fly new exit 0
+propclear old exit 0
+propclear new exit 0
+listed card restored

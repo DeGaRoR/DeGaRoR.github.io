@@ -1,0 +1,112 @@
+
+== the listed card as filed -> opened and saved in today's garage (the derived rows only): 17 paths
+  controls.rudder.chord: 0.44672560644532583 -> 0.4529284522435215
+  cabin.seatsX.0: 0.49859999999999965 -> 1.14675
+  cabin.seatsX.1: 0.49859999999999965 -> 1.14675
+  cabin.seatsX.2: 1.5231 -> 1.9775500000000001
+  cabin.seatsX.3: 1.5231 -> 1.9775500000000001
+  finish.decals.regW: 1.369 -> undefined
+  tail.Sv: 1.507622129968726 -> 1.4869752760388797
+  tail.vChord: 0.8726764510948722 -> 0.8607251651223412
+  cabin.glazedM2: undefined -> 2.107
+  cabin.seatsKg.0: undefined -> 14
+  cabin.seatsKg.1: undefined -> 14
+  cabin.seatsKg.2: undefined -> 14
+  cabin.seatsKg.3: undefined -> 14
+  cooling.units.0.ring: undefined -> 0.02224
+  cooling.units.0.band: undefined -> 0
+  cooling.ring: undefined -> 0.02224
+  cooling.band: undefined -> 0
+
+== today's save of the listed card -> the user's card (the derived rows only; what is left is the user's change, or a cowl/nose row's effect): 33 paths
+  wings.0.yRoot: 1.228481252249992 -> 1.2150111010290163
+  engines.0.x: -0.6035106668015553 -> -0.6035106572139926
+  engines.0.y: 0.5939630234316491 -> 0.49944599525615
+  cabin.halfW: 0.5452242950715709 -> 0.5452901490077244
+  cabin.h: 1.295481252249992 -> 1.282011101029016
+  cabin.glazedM2: 2.107 -> 2.043
+  gear.y: -0.26524066147246317 -> -0.2658466655661712
+  gear.twY: -0.44186117071137554 -> -0.46564990123053607
+  fuselage.tailBot: 0.6889067155384313 -> 0.6754363052956602
+  fuselage.tailTop: 1.0241277724956848 -> 1.0106573622529138
+  fuselage.profile.0.yb: 0.14744232703117177 -> 0.1339719167884007
+  fuselage.profile.0.yt: 1.160491621965408 -> 1.1470212117226368
+  fuselage.profile.1.yb: 0.21991770927278537 -> 0.2064472990300143
+  fuselage.profile.1.yt: 1.0577587609179506 -> 1.0442883506751797
+  fuselage.profile.2.yb: 0.2887939808229692 -> 0.27532357058019813
+  fuselage.profile.2.yt: 1.0288407281251248 -> 1.0153703178823539
+  fuselage.profile.3.yb: 0.35555313323949544 -> 0.3420827229967244
+  fuselage.profile.3.yt: 1.0280543674424991 -> 1.014583957199728
+  fuselage.profile.4.yb: 0.42231228565602164 -> 0.40884187541325057
+  fuselage.profile.4.yt: 1.0272680067598734 -> 1.0137975965171022
+  fuselage.profile.5.yb: 0.4890714380725479 -> 0.4756010278297768
+  fuselage.profile.5.yt: 1.0264816460772477 -> 1.0130112358344765
+  fuselage.profile.6.yb: 0.555830590489074 -> 0.542360180246303
+  fuselage.profile.6.yt: 1.025695285394622 -> 1.0122248751518508
+  fuselage.profile.7.yb: 0.6225897429056002 -> 0.6091193326628291
+  fuselage.profile.7.yt: 1.0249089247119962 -> 1.011438514469225
+  fuselage.profile.8.yb: 0.6889067155384312 -> 0.6754363052956601
+  fuselage.profile.8.yt: 1.0241277724956848 -> 1.0106573622529138
+  fuselage.cowlDeck: 0.6780604099799514 -> 0.6366289279173583
+  cooling.face: 0.07612 -> 0.12772
+  cooling.units.0.ring: 0.02224 -> 0.03054
+  cooling.ring: 0.02224 -> 0.03054
+  finish.decals.regW: undefined -> 1.1703341287962148
+
+== the listed card as filed -> today's save (every row): 51 paths
+  cage.hgFinish: -1 -> 0
+  cage.li_flood: 0 -> 1
+  cage.leanPaxDeg: 0 -> undefined
+  cage.leanCabDeg: 0 -> undefined
+  cage.leanPivot: "floor" -> undefined
+  cage.taperW: 0.84 -> undefined
+  cage.ringCabW: 0 -> undefined
+  cage.ringWinW: 0 -> undefined
+  cage.ringScrW: 0 -> undefined
+  cage.ringNoseBot: 0 -> undefined
+  cage.ringScrBot: 0 -> undefined
+  cage.ringWinTop: 0 -> undefined
+  cage.ringWinBot: 0.04 -> undefined
+  cage.ringCabTop: 0 -> undefined
+  cage.ringCabBot: 0 -> undefined
+  cage.ringNoseTop: 0 -> undefined
+  cage.dumOn: 1 -> undefined
+  cage.dumSize: 1 -> undefined
+  cage.dumElbows: 0.08 -> undefined
+  cage.dumKnees: 0 -> undefined
+  cage.dumRecline: 0 -> undefined
+  cage.dumMarkers: 1 -> undefined
+  cage.pilotWho: 2 -> undefined
+  cage.copWho: 5 -> undefined
+  cage.dumFist: 0.5 -> undefined
+  cage.dumIdle: 0.5 -> undefined
+  cage.dumHandGrip: 0.075 -> undefined
+  cage.paxSize: 1 -> undefined
+  controls.rudder.chord: 0.44672560644532583 -> 0.4529284522435215
+  cabin.seatsX.0: 0.49859999999999965 -> 1.14675
+  cabin.seatsX.1: 0.49859999999999965 -> 1.14675
+  cabin.seatsX.2: 1.5231 -> 1.9775500000000001
+  cabin.seatsX.3: 1.5231 -> 1.9775500000000001
+  finish.decals.regW: 1.369 -> undefined
+  finish.wear: 0 -> undefined
+  tail.Sv: 1.507622129968726 -> 1.4869752760388797
+  tail.vChord: 0.8726764510948722 -> 0.8607251651223412
+  cage.fltKitPrevDrop: undefined -> 0
+  bracing.wireSection: undefined -> null
+  cabin.glazedM2: undefined -> 2.107
+  cabin.seatsKg.0: undefined -> 14
+  cabin.seatsKg.1: undefined -> 14
+  cabin.seatsKg.2: undefined -> 14
+  cabin.seatsKg.3: undefined -> 14
+  tail.ctl: undefined -> null
+  tail.stabUp: undefined -> null
+  tail.stabDn: undefined -> null
+  cooling.units.0.ring: undefined -> 0.02224
+  cooling.units.0.band: undefined -> 0
+  cooling.ring: undefined -> 0.02224
+  cooling.band: undefined -> 0
+
+== the user's card as filed -> opened and saved again (every row; empty = it stands to itself): 1 paths
+  finish.decals.regW: 1.1703341287962148 -> undefined
+
+DONE

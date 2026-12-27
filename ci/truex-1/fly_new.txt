@@ -1,0 +1,7 @@
+T-RUEX new: cessna172r_2026-12-26.json
+  ok   HOME > HOME            657 s | dep: turned 260 deg (U-turn), roll 313.9 m in, lift-off 260.7 m | final 992.2 m / 127.7 m, clear 40.9 m (forest) | td sink 1.13 m/s, 23.5 m/s, run 237 m, off -0.4 m | fuel 208.2 L
+  HOME > HOME: DONE, 1 legs, 1 ok, fuel left 208.2 L (515 s)
+  ok   HOME > w15             860 s | dep: turned 260 deg (U-turn), roll 313.9 m in, lift-off 260.7 m | final 1392.1 m / 311.8 m, clear 12.4 m (ground) | td sink 1.14 m/s, 23.6 m/s, run 220 m, off -0.4 m | fuel 206 L
+  ok   w15 > HOME             494 s | dep: turned 219.4 deg (U-turn), roll 109.4 m in, lift-off 257.9 m | final 1076.3 m / 106.1 m, clear 41.2 m (forest) | td sink 1.13 m/s, 23.5 m/s, run 237 m, off -0.2 m | fuel 202.6 L
+  HOME > w15 > HOME: DONE, 2 legs, 2 ok, fuel left 202.6 L (1509 s)
+DONE
