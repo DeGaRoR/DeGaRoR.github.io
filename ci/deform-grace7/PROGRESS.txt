@@ -1,0 +1,14 @@
+PROGRESS 21:42:57Z (job started 18:40:25Z, elapsed 182 min): run.sh's LAST step running - eqv on the BASE (d33acdc92a's 30_solver laid over, rebuilt: base build rc 0 21:29:58, solver d3164fd002); then the compare (cure vs base) and summ DONE.
+running now: node /workspace/wt-job-deform-grace7/ci_tools/deform-grace7/eqv.js --shard=2/4;node /workspace/wt-job-deform-grace7/ci_tools/deform-grace7/eqv.js --shard=3/4
+steps.txt:
+HEAD a74990388f parent 31a86fb580 solver 1f6a672692
+build rc 0 18:40:42
+  P1 gates rc 1 19:25:30
+  eqv cure 1/4 rc 0 19:32:26 67 lines
+  eqv cure 0/4 rc 0 19:33:42 67 lines
+  eqv cure 3/4 rc 0 19:39:31 67 lines
+  eqv cure 2/4 rc 0 19:40:23 67 lines
+  P2 gates rc 1 21:29:55
+base build rc 0 21:29:58 solver d3164fd002
+  eqv base 1/4 rc 0 21:38:36 67 lines
+  eqv base 0/4 rc 0 21:39:47 67 lines
