@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T10:40:26Z)
+# WORKER-3 status (2026-12-27T10:52:38Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2554,6 +2554,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [09:59Z] * A0 REDS: reds-b4c-3 line 5 'GATE NOSELEG: PASS' (924 s); line 6 TOW (3 shards, --jobs=1, 989 s): 'GATE TOW: FAIL' / 'PASS' / 'PASS' = TOW FAIL, one row word for word: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left'. Line 7 (CLOUD,TERRAINMATCH,DMGCLUSTERS,CONTACT,RODROW,SOFTGPU, --jobs=2 as listed) running; 8 lines to go.
 [10:25Z] * A0 REDS: CHANGE taken. Queue: reds-b4c-3 (running, line 7 of 14) -> reds-b4c-5 (b4c/reds-b4c-5.txt from 7477f2b352, 14 lines, ref 856f1b8187, same tree; at its start it checks ls-remote claude/ci-results-reds-b4c-5 and SKIPS if the branch exists (W5); else pushes RUNNING first, then the lines, push after every line) -> reds-na-3 -> truexg-2a LAST (read: job.sh part 2 of 6 on 9fe28289a6; not set up yet, will be before na-3 ends). ls-remote at 10:24Z: no claude/ci-results-reds-b4c-5 yet.
 [10:40Z] * A0 REDS: reds-b4c-3 line 7 (--jobs=2, 2437 s, no OOM): CLOUD PASS, RODROW PASS, SOFTGPU PASS; 'GATE DMGCLUSTERS: FAIL' (the FIN pulled sideways x2: fin root broken at 1.45 s / 4.27 s, 16 members broken; SEVERE for the twin: worst cut 0.913 ROD root, 'damage on: no cluster parts'), 'GATE CONTACT: FAIL', 'GATE TERRAINMATCH: FAIL' (Jolene strip gravel/grass p5 -10.2/-11.4 mm, Jolene apron/grass edge counts 797>749, 2050>1977, 100>20, 02/20's band 11449 of 38764, w5 tyres at the stand, gamer w16/w17/w18 strip p95 6.3/9.7/9.4 mm, w17 overrun start p95 76.9 mm). 26 FAIL rows word for word in summary.txt, pushed. Line 8 (TREEHIT..DMGINST) running; 7 lines to go (b4c-3 runs long: ~11:55Z).
+[10:52Z] * A0 REDS: CHANGE taken (replaces the b4c-5 message). reds-b4c-5 DROPPED here (never started; W5 and W7 have its halves). Queue: reds-b4c-3 (running, line 8 of 14) -> reds-b4c-7b (b4c/reds-b4c-7b.txt from 58f4e508af: setup 4 lines + 5 gate lines, ref 856f1b8187, same tree; RUNNING pushed first to claude/ci-results-reds-b4c-7b, push after every line, DONE with every GATE line + FAIL rows word for word) -> reds-na-3 -> truexg-2a last.
 
 ## Running now
 none
