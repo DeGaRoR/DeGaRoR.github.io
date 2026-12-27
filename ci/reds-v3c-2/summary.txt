@@ -1,5 +1,5 @@
-reds-v3c-2: line 8/11 done 13:47:38
-so far: 23 PASS / 3 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8] of 11; not run yet: GRASSSIDES, ENGHEADS, FRAMES, STABILATOR, PROGRAMS, AERO, STORAGE, ROADLOD, DRIVETRAFFIC, RAYINDEX, CARDESC, PILOTS, ENGINEDIALS, CARDDRAG, NIGHTVISIBILITY, AA, UPDATE, IMPHOLD
+reds-v3c-2: line 9/11 done 13:48:06
+so far: 29 PASS / 3 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 11; not run yet: STORAGE, ROADLOD, DRIVETRAFFIC, RAYINDEX, CARDESC, PILOTS, ENGINEDIALS, CARDDRAG, NIGHTVISIBILITY, AA, UPDATE, IMPHOLD
 
 job: reds-v3c-2 (* A0 REDS, A0's assignment)
 ref: a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtv3c
@@ -36,6 +36,12 @@ TUTORWALK        PASS       (line 8) GATE TUTORWALK: PASS
 PILOTCANFLY      PASS       (line 8) GATE PILOTCANFLY: PASS
 BATTPLACE        PASS       (line 8) GATE BATTPLACE: PASS
 HEADING          PASS       (line 8) GATE HEADING: PASS
+GRASSSIDES       PASS       (line 9) GATE GRASSSIDES: PASS
+ENGHEADS         PASS       (line 9) GATE ENGHEADS: PASS
+FRAMES           PASS       (line 9) GATE FRAMES: PASS
+STABILATOR       PASS       (line 9) GATE STABILATOR: PASS
+PROGRAMS         PASS       (line 9) GATE PROGRAMS: PASS
+AERO             PASS       (line 9) GATE AERO: PASS
 
 -- every FAIL row, word for word
 TAILWHEEL
@@ -45,4 +51,18 @@ DMGTYRE
     FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
     FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
     FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+
+ENGHEADS
+    FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+    FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+    FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+    FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+    FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
 
