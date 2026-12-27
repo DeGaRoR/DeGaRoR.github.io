@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-27T22:00:48Z
+2026-12-27T22:26:58Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; side M running) / 2 glareseat-1 (A0 REDS priority, World, b523ed346c, 7 gates) / 3 surfid-2 (A0 REDS priority, Engines heat, 0067729ec0, ~30-40 min; replaces surfid-1s) / 4 pickmeasure-1 (A0 REDS, World measurement, a8250aac9f, nothing beside it) / 5 planes-dc3name-g1 OPENORDER rerun alone (a shard OOM-killed on each side) / 6 planes-dartgear-1 / 7 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 8 PARKED reds-c2-4 / 9 PARKED planes-ws657-g2 ARCHETYPES rerun / 10 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; side M running) / 2 pickmeasure-1 (A0 REDS, World measurement, a8250aac9f, nothing beside it) / 3 planes-dc3name-g1 OPENORDER rerun alone (a shard OOM-killed on each side) / 4 planes-dartgear-1 / 5 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 6 PARKED reds-c2-4 / 7 PARKED planes-ws657-g2 ARCHETYPES rerun / 8 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-dmgm2 FAILED (WORKER-4, Deform): DMGMEMBERS FAIL 94/96: half-strength bench red on Cub (14.91 g) and Jodel (8.36 g); metal Cessna now ok (5.13 g)
-- 13:50Z deform-v6c CANCELLED before start (Deform/A0: moved to WORKER-2)
 - 13:58Z relrules-2 (Garage phone UI, A0, due 16:30Z) given to NEW helper 27 (WORKER-4 busy with ws629-2); P3 added
 - 13:58Z relrules-2 CANCELLED (Garage/A0: moved to WORKER-3); helper 27 told to stop and push nothing more
 - 14:27Z overrun-2 moved to helper 27 (free); engmix-1 now next after ws629-2
@@ -56,3 +54,5 @@ t28-trial-3 REPLACED 19:48Z by t28-trial-4 (A0 REDS), never started
 t28-trial-4 REPLACED 19:49Z by t28-trial-5 (A0 REDS), never started
 t28-trial-5 DROPPED 19:50Z by A0 REDS (moved to W5 as t28-trial-6), never started
 surfid-1s DROPPED 22:00Z by A0 REDS (harness broken; replaced by surfid-2), never started
+glareseat-1 MOVED 22:26Z to W2 (A0 REDS), never started
+surfid-2 MOVED 22:26Z to W2 (A0 REDS), never started
