@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:29:38Z (UTC)
+- updated: 2026-12-27T16:33:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T16:29:38Z A0 cancelled truex-rb-1 after it had ended: its branch holds W6's DONE 393a0d322 (16:27:56Z) on QUEUED, no W7 commit; W6 pushes nothing more there; standing by
+- running: livery-ws665-2 (alone)
+- last progress: 2026-12-27T16:33:48Z livery-ws665-2 starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 16:28Z 27 Dec).
