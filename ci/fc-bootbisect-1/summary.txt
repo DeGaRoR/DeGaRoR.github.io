@@ -1,3 +1,5 @@
-RUNNING fc-bootbisect-1 (WORKER-6): 2 points read
+RUNNING fc-bootbisect-1 (WORKER-6): 3 points read
 P1 3e08ce89 terrainH 2952 grHeight 505  (333 s; Merge claude/ready/groundceil-1 (Perf Lead): GROUND-CEIL - the tight p)
 P22 4d9dceee terrainH 3136 grHeight 542  (347 s; Merge claude/ready/planes-noseanchor-1-2 (fleet fixes): NOSE-ANCHOR - )
+row paths: terrainH boot/garage:aircraft/world.terrainH | grHeight boot/garage:aircraft/world.grHeight
+P11 6d1d06f8 terrainH 3136 grHeight 542  (362 s; Merge claude/ready/pilot-amphgear-1-1 (Pilot): AMPH-GEAR - under the p)
