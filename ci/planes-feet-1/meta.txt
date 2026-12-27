@@ -1,0 +1,4 @@
+planes-feet-1 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci-input-planes-feet-1 c485b3379037f8e01d0a0c9e416b29334d4cef36, HEAD c485b3379037f8e01d0a0c9e416b29334d4cef36
+start 2026-12-27T23:10:05Z; nproc 4; node v22.24.0
+command: cd flyDiy && node tools/build.js && bash ci_input/planes-feet/job.sh ../ci/planes-feet-1/res

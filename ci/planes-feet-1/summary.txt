@@ -1,1 +1,1 @@
-QUEUED planes-feet-1 on WORKER-10 (22:16Z 27 Dec): runs right after deform-ws681a-arm, before t28-pt resumes (A0 REDS).
+RUNNING planes-feet-1 (WORKER-10, 23:10:05Z): HEAD c485b3379037f8e01d0a0c9e416b29334d4cef36
