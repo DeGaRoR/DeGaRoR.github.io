@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-27T07:37:42Z
+2026-12-27T07:38:04Z
 RUNNING: reds-sb-1 (A0 REDS, slipball-1 branch side) since 07:37Z
-QUEUE PLACES: 1 recut4-merge-2 RUNNING (A0 REDS, abcc5959d5, destto selftest + 12 gates; Pilot needs it by 09:00) / 2 reds-sb-1 (A0 REDS, slipball-1 312ae396c8 branch side, 27 gates; replaces slipball-1's full battery, which is DROPPED) / 3 reds-plk-1 (A0 REDS, plant-look-1 7d8ae4b918; by ~08:00 is enough) / 4 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 5 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 6 then FREE; planes-wbstudy-2 not before 08:00Z / 7 then planes-dartgear-1 / 8 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 9 PARKED reds-c2-4 / 10 PARKED planes-ws657-g2 ARCHETYPES rerun / 11 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 reds-sb-1 RUNNING (A0 REDS, slipball-1 312ae396c8 branch side, 27 gates; replaces slipball-1's full battery, which is DROPPED) / 2 reds-plk-1 (A0 REDS, plant-look-1 7d8ae4b918; by ~08:00 is enough) / 3 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 4 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 5 then FREE; planes-wbstudy-2 not before 08:00Z / 6 then planes-dartgear-1 / 7 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 8 PARKED reds-c2-4 / 9 PARKED planes-ws657-g2 ARCHETYPES rerun / 10 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws632-3 (helper 26): towngeo ran to timeout 7200 (exit 124, 10:01Z; only A's ERROR line) before the stop landed; told again: no retry, towngeo line 'stopped on World's word (superseded by ws632-4)'; step 2 running on A
 - fmcut-1 (WORKER-4): FMIST/CLOUD/CLOUDGHOST PASS, CEIL SAME; retro DIFFERENT (STILL held; forced +1200 m: 2375-2738 px differ, max 168); cloudy ERROR (page-call time-out after Chrome OOM 7.5 GB) -> one retry chained after ws635-air-2
 - 10:23Z regroup-oo-a received (* Garage, A0 go): refs checked; QUEUED note (meta.txt) fffe11f8a; chained after ws629-1
 - ws635-air-2 FAILED (WORKER-4): 5/1 of 6; GARAGEFIRST 1c NEW ('... and no other (8 sites)'; base PASS); RAIN and ROUNDTRIP fixed; FRAMECOST PASS
@@ -56,3 +55,4 @@ Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 - reds-rr-1 DROPPED 21:26Z (A0 REDS: replaced by reds-rrf-1); never started
 reds-rrf-1 DONE 01:21Z (0407a650c8): PASS 52 / FAIL 9 / NO VERDICT 0
 noseleg-flown-1 DONE 06:02Z (31719c4e46): DONE-SUM; stol all ok on pre/fix/cowl; cherokee cowl FAIL ground-loop
+recut4-merge-2 DONE 07:38Z (16f784c9b7): PASS 8 / FAIL 4 / NO VERDICT 0; selftest PASS
