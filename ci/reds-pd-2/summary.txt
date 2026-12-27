@@ -1,5 +1,5 @@
 reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 12 of 22 lines done; updated 05:55:56Z
+RUNNING (WORKER-10, its own container, one lane): 13 of 22 lines done; updated 06:10:17Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -32,7 +32,8 @@ INTROSCENE PASS  | GATE INTROSCENE: PASS
 CLOUDGHOST PASS  | GATE CLOUDGHOST: PASS
 CLIMATE PASS  | GATE CLIMATE: PASS
 LIVERY PASS  | GATE LIVERY: PASS
-TOW pending (line 13)
+TOW FAIL  | GATE TOW: FAIL ; GATE TOW: PASS ; GATE TOW: PASS
+    FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
 DMGWRECK pending (line 14)
 CERTPACE pending (line 15)
 EXPERIENCE pending (line 15)
@@ -69,4 +70,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   LIVERYFRAME SKIPPED-BROWSER
   UILAYER SKIPPED-BROWSER
 
-counts so far: PASS 27 / FAIL 1 / NO VERDICT 0 / SKIPPED 5
+counts so far: PASS 27 / FAIL 2 / NO VERDICT 0 / SKIPPED 5
