@@ -1,0 +1,1 @@
+reds-v3c-8 (WORKER-8, from * A0 REDS NEW ORDER, Brutus-4 v3): QUEUED 11:36Z. It starts when reds-b4c-8's line 8 (running since 11:26Z) has ended and been pushed, and b4c-8 is stopped there (est. ~12:00-12:15Z); the list is ~75 min. Ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, list b4c/reds-v3c-8.txt @ d2c9f65279, 13 lines, 46 gates + DERIVED list:61, all node only.
