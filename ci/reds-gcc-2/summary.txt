@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (0 of 7 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 7867fcfd3bd1e019c5560d451d51222202397845, claude/ready/groundceil-1, built here, never committed)
+RUNNING - IN PROGRESS (1 of 7 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 7867fcfd3bd1e019c5560d451d51222202397845, claude/ready/groundceil-1, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: DMGDETERMINISM drives a browser; DMGCERT has a verdict that judges a wall-clock time (needs a PC or box session): DMGCERT, DMGDETERMINISM.
 
