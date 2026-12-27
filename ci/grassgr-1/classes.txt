@@ -1,0 +1,14 @@
+TREE core NODE test_tree.js 
+TREES core NODE _tree_check.js 
+PROGRAMS core BROWSER _program_check.js _program_check.js>_progid_check.js>program_report.js>master_bench.js
+COVER core NODE _cover_check.js 
+COVERGROW core NODE _covergrow_check.js 
+COVERBLOCKS core NODE _coverblocks_check.js 
+GRASSSIDES core NODE _grass_sides_check.js 
+GREENGRASS core NODE _greengrass_check.js 
+STAND core NODE _stand_check.js 
+MATLIB core NODE _matlib_check.js 
+COMMITHYGIENE core NODE _commit_hygiene.js 
+ROCKS core NODE _rocks_check.js 
+ROCKMAP core NODE _rockmap_check.js 
+ROCKDARK core NODE _rockdark_check.js 

@@ -1,1 +1,1 @@
-QUEUED grassgr-1 on WORKER-10 (refreshed 08:13Z 27 Dec): moved AHEAD of reds-tw-2, right after truexg-2 (running; card side slower than planned, est. done ~15:00Z). Reason: behind reds-tw-2 (~4 h) it would miss batch 2 (18:00Z); reds-tw-2 misses A0's 13:30Z either way, and this costs it ~30 min. Rough start ~15:00Z, done ~15:30Z.
+RUNNING grassgr-1 (WORKER-10, 13:54:11Z): HEAD 1f9745aa226f9a59de742d4e606f0341b1cbb1b9
