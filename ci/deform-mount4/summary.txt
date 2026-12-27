@@ -1,1 +1,1 @@
-RESTARTED on 277772e7db (REDS swap) at 17:20:30Z: the run on ba6c286089 (started 17:10Z) was stopped near its start (build, probe, ENGUNITS --selftest-bearer done; gates running) - stopped_partial_ba6c286089/ is not a result. The new ref adds ENGUNITS-SELFTEST to run.sh's run_gates list (and the gate itself in tools/_engunits_check.js + tools/run_gates.js).
+RUNNING since 2026-12-27T17:20:50Z (WORKER-5)
