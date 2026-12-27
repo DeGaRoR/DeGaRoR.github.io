@@ -19,6 +19,7 @@ ASSETS        GATE ASSETS: FAIL
 
 == (ws565) ws565-b3-1 f024437eb0 on 833e9d6242 ==
   ws565 HEAD 833e9d6242f41544aac34907d5c29c0138c60436 19:11:36Z
+  ws565 build exit 0 19:11:42Z
 CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
 STOL          not run yet
 PILOT         SKIPPED-TIMING (check(... dtq < 40): 'the first ap.stol read' timed by two Date.now() reads, test_pilot.js:697)
@@ -50,3 +51,4 @@ hideck gates exit 1 19:10:13Z
 hideck: master d33acdc92add8539aa7f694afcf668b2d31b4bf0 build exit 0 19:10:38Z
 hideck: master rerun ASSETS exit 0 19:11:14Z
 ws565 HEAD 833e9d6242f41544aac34907d5c29c0138c60436 19:11:36Z
+ws565 build exit 0 19:11:42Z
