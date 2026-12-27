@@ -242,3 +242,43 @@
 05:03:02 14520       01:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
 05:03:32 14521       02:07  154 3500744 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
 05:03:32 14520       02:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:04:02 14521       02:37  153 4160608 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:04:02 14520       02:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:04:32 14521       03:07  159 4799740 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:04:32 14520       03:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:05:02 14521       03:37  158 5348224 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:05:02 14520       03:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:05:32 14521       04:07  159 7759544 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:05:32 14520       04:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:06:02 14521       04:37  158 7945616 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:06:02 14520       04:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:06:32 14521       05:07  160 8085748 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:06:32 14520       05:07  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:07:02 14521       05:37  159 8107664 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:07:02 14520       05:37  0.0  1812 timeout 2400 node --max-old-space-size=6000 /tmp/claude-0/s/227682572163/scratchpad/b12/t/b12probe.js --old=1
+05:07:32 14871       00:04  139 1223804 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:07:32 14864       00:04  0.4 39376 node tools/_dmg_heal_check.js
+05:08:03 14871       00:34  154 2087044 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:08:03 14864       00:34  0.0 39376 node tools/_dmg_heal_check.js
+05:08:33 14871       01:04  150 2478132 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:08:33 14864       01:04  0.0 39376 node tools/_dmg_heal_check.js
+05:09:03 14871       01:34  157 2717008 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:09:03 14864       01:34  0.0 39376 node tools/_dmg_heal_check.js
+05:09:33 14871       02:04  157 3399668 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:09:33 14864       02:04  0.0 39376 node tools/_dmg_heal_check.js
+05:10:03 14871       02:34  151 3535732 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:10:03 14864       02:34  0.0 39376 node tools/_dmg_heal_check.js
+05:10:33 14871       03:04  157 4750304 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:10:33 14864       03:04  0.0 39376 node tools/_dmg_heal_check.js
+05:11:03 14871       03:34  157 5203388 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:11:03 14864       03:34  0.0 39376 node tools/_dmg_heal_check.js
+05:11:33 14871       04:04  161 7694776 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:11:33 14864       04:04  0.0 39376 node tools/_dmg_heal_check.js
+05:12:03 14871       04:34  156 7981892 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:12:03 14864       04:34  0.0 39376 node tools/_dmg_heal_check.js
+05:12:33 14871       05:04  159 8242212 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_heal_check.js --child=1 --out=/tmp/dmgheal_14864.json
+05:12:33 14864       05:04  0.0 39376 node tools/_dmg_heal_check.js
+05:13:03 15076       00:20  142 1896616 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_page_worker_check.js --child=1 --out=/tmp/dmgpagew_15069.json --secs=5 --rest=7
+05:13:03 15069       00:20  0.0 39360 node tools/_dmg_page_worker_check.js
+05:13:33 15076       00:50  150 2448348 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_page_worker_check.js --child=1 --out=/tmp/dmgpagew_15069.json --secs=5 --rest=7
+05:13:33 15069       00:50  0.0 39360 node tools/_dmg_page_worker_check.js

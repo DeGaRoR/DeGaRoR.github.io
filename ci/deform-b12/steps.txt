@@ -12,3 +12,5 @@ fix HEAD e1957d192a
 patched; CR 0
   build rc 0 04:55:34
   probe rc 0 05:01:25
+  probe --old rc 0 05:07:28
+  _dmg_heal_check.js rc 0 GATE DMGHEAL: PASS 05:12:42
