@@ -14,6 +14,8 @@ SHADOWSKY     GATE SHADOWSKY: PASS
 HANGARVIEW    GATE HANGARVIEW: PASS
 ASSETS        GATE ASSETS: FAIL
       FAIL mats: src/viewer/clouds.js has 8 (allowed 7) - a `new THREE.*Material` site: materials are made in src/viewer/matlib.js (AS4a)
+    -- the same gate ALONE on master d33acdc92a (own fresh worktree, built) --
+    ASSETS        GATE ASSETS: PASS
 
 == (ws565) ws565-b3-1 f024437eb0 on 833e9d6242 ==
 CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
@@ -44,3 +46,5 @@ hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
 hideck build exit 0 19:09:37Z
 hideck gates start 19:09:39Z: --only=ATMO,FMIST,CLOUDGHOST,RAIN,PROGRAMS,SHADOWSKY,HANGARVIEW,ASSETS
 hideck gates exit 1 19:10:13Z
+hideck: master d33acdc92add8539aa7f694afcf668b2d31b4bf0 build exit 0 19:10:38Z
+hideck: master rerun ASSETS exit 0 19:11:14Z
