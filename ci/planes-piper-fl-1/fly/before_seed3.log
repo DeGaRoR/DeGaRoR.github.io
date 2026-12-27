@@ -1,0 +1,16 @@
+start 2026-12-27T16:57:14Z
+t=   0.0 -> ROLL V=0.0 alt=0.9 x=1 z=0.7
+t=  13.2 -> LIFTOFF V=30.6 alt=1.0 x=-204 z=0.2
+t=  20.6 -> CLIMB V=36.8 alt=23.9 x=-463 z=2.4
+t=  44.3 -> CROSSWIND V=39.0 alt=184.0 x=-1345 z=-0.7
+t=  85.1 -> DOWNWIND V=40.9 alt=306.7 x=-1823 z=-1340.9
+t= 179.5 -> BASE V=40.5 alt=261.7 x=1841 z=-1777.6
+t= 226.3 -> FINAL V=35.9 alt=133.8 x=2267 z=-333.5
+t= 305.1 -> FLARE V=31.4 alt=6.7 x=-16 z=0.5
+t= 313.4 -> ROLLOUT V=30.1 alt=1.0 x=-270 z=-1.1
+t= 340.4 -> STOPPED V=0.4 alt=0.9 x=-694 z=-0.0
+TOUCHDOWN: sink=0.23 m/s x=-376 z=-1.1 V=108 km/h
+STOP: x=-694 z=0.0 rolloutPitchMin=2.0 strain ch=1.0% gr=1%
+WING: flap 7.3..9.0 deg | chatter 0.1 deg/s
+GATE PIPERFL: PASS
+## exit 0 2026-12-27T16:58:25Z
