@@ -1,0 +1,7 @@
+id: reds-b4c-9
+ref: 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged count)
+list: claude/reds-full-jobs 7477f2b352 b4c/reds-b4c-9.txt
+start UTC: 2026-12-27T08:52:18Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids DMGDETERMINISM are taken out of their --only lists (browser/timing: the cloud node-only rule)
