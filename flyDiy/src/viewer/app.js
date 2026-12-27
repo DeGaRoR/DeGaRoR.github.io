@@ -6519,6 +6519,7 @@
     // index edits then reached nothing, neither the member nor the fold's copy)
     R.geo = geo; R.geos = [geo];
     if (noPush) owner.scR = R; else { owner.brkR = R; BRK.recs.push(R); }   // (G2004: a scuff's record waits on owner.scR until the break path makes it - brkMakeRec)
+    wreckRecBorn(R);                                      // b12: made after a debris part took triangles of its index
     { const K = model.brk; if (K) { (K.allRecs || (K.allRecs = [])).push(R); K.recLive = true; } }   // (G1859.8: every record, for the heal)
     model.grp.traverse(m => { if (m.geometry && m.geometry.index && m.geometry.index.array === geo.index.array && R.geos.indexOf(m.geometry) < 0) R.geos.push(m.geometry); });
     return R;
@@ -7847,14 +7848,42 @@
   function wreckCollapse(g, T) {
     if (!window.FLYDIY_WRECK_NODETACH) brkDetach(null, g, null, ['idx']);
     const ix = g.index.array, saved = new (ix.constructor)(T.length * 3);
-    T.forEach((t, j) => { saved[j*3] = ix[t*3]; saved[j*3+1] = ix[t*3+1]; saved[j*3+2] = ix[t*3+2]; ix[t*3+1] = ix[t*3+2] = ix[t*3]; });
+    // b12 (A0 27 Dec, the cowl that stays off after a crash): EVERY RECORD ON THIS INDEX TAKES ITS AS-BUILT INDEX BEFORE THE
+    // DEBRIS' TRIANGLES COLLAPSE. A record takes idx0 at its first event with a break that touches it (skin_break.js event);
+    // a cowl panel released first (crushed past TORN) collapsed its triangles in the shared index, and a record on that
+    // bucket touched later took the HOLE as its "as built": every heal after (skin_break's idx.set(idx0), brkRestore) wrote
+    // the hole back - the cowl gone on every flight after, the shed and Fly again alike. And a record healed (dead null)
+    // and touched after a release drew the released triangles back on the aeroplane beside the flying panel. So every
+    // record of the model on this index (held or let go: K.allRecs), idx0 from the index as it stands NOW, before the
+    // collapse; a dead array if it has none; the marks as ever. window.FLYDIY_B12_OLD = true: the collapse as it was (the
+    // gate's selftest)
     const marks = [];
-    // a skin_break record on the same index keeps them gone through its next event (dead 5: the debris took them; any
-    // dead >= 2 stays gone - DMG-WALL's convention) - the marks
-    // kept, so a heal gives them back to it
-    for (const R of BRK.recs) if (R.idx === ix && R.dead && R.idx0) { const was = T.map(t => R.dead[t]); for (const t of T) R.dead[t] = 5; marks.push([R, was]); }
+    { const K = model && model.brk, RS = new Set(BRK.recs); if (K && K.allRecs) for (const R of K.allRecs) RS.add(R);
+      for (const R of RS) { if (R.idx !== ix) continue;
+        if (window.FLYDIY_B12_OLD === true) { if (R.dead && R.idx0 && BRK.recs.indexOf(R) >= 0) { const was = T.map(t => R.dead[t]); for (const t of T) R.dead[t] = 5; marks.push([R, was]); } continue; }
+        if (!R.idx0) R.idx0 = ix.slice();
+        if (!R.dead || R.dead.length !== R.nt) R.dead = new Uint8Array(R.nt);
+        const was = T.map(t => R.dead[t]); for (const t of T) R.dead[t] = 5; marks.push([R, was]); } }
+    T.forEach((t, j) => { saved[j*3] = ix[t*3]; saved[j*3+1] = ix[t*3+1]; saved[j*3+2] = ix[t*3+2]; ix[t*3+1] = ix[t*3+2] = ix[t*3]; });
+    // (a skin_break record on the same index keeps them gone through its next event (dead 5: the debris took them; any
+    // dead >= 2 stays gone - DMG-WALL's convention) - the marks kept, so a heal gives them back to it)
     WK.idx.push({ g, T, saved, marks });
     g.index.needsUpdate = true; idxMirror(g);
+  }
+  // b12 (part 2): A RECORD MADE AFTER THE COLLAPSE. Records are made as the breaks reach their buckets, so a cowl panel
+  // released before its bucket's record exists left the record to be made from the collapsed index - idx0 holding the
+  // hole (the cloud's probe, deform-b12: 2 of the Cub's 5 cowl records, 7210 triangles, still off on every flight after the
+  // second crash with part 1 alone). Its idx0 takes every collapsed triangle back from the collapse's saved copy, they stay
+  // gone through its events (dead 5), and its marks go on the collapse's entry: the heal gives them back
+  function wreckRecBorn(R) {
+    if (window.FLYDIY_B12_OLD === true || !R || !R.idx || !WK.idx.length) return;
+    for (const q of WK.idx) { if (q.g.index.array !== R.idx) continue;
+      if (!R.idx0) R.idx0 = R.idx.slice();
+      if (!R.dead || R.dead.length !== R.nt) R.dead = new Uint8Array(R.nt);
+      const was = q.T.map(t => R.dead[t]);
+      q.T.forEach((t, k) => { R.dead[t] = 5; const a = q.saved[k*3], b = q.saved[k*3+1], c = q.saved[k*3+2];
+        if (!(a === b && b === c)) { R.idx0[t*3] = a; R.idx0[t*3+1] = b; R.idx0[t*3+2] = c; } });   // (a triangle two parts took: the first collapse saved it whole)
+      (q.marks || (q.marks = [])).push([R, was]); }
   }
   function wreckHide(o) {
     if (WK.hid.some(h => h.o === o)) return;

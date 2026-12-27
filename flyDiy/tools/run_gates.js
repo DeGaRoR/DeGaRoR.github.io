@@ -600,7 +600,7 @@ const GATES = [
   // (released members whole, unparted kinks), the member pool's plan and its pose (the vertex shader's JS mirror) on the
   // validated land builds' crashes. Three builds at once
   { id: 'DMGLOOK', file: '_dmg_look_check.js', tier: 'core', weight: 3, wall: 900 },
-  { id: 'DMGHEAL', file: '_dmg_heal_check.js', tier: 'core', weight: 4, wall: 300 },   // G1859.8 (DMG-WALL): a wreck's tears never reach the next flight (node page)
+  { id: 'DMGHEAL', file: '_dmg_heal_check.js', tier: 'core', weight: 4, wall: 900 },   // G1859.8 (DMG-WALL): a wreck's tears never reach the next flight (node page); b12 (27 Dec): + the cowl's case C (three nose strikes, Fly again, the shed) ~4 min more on a worker: wall 300 -> 900
   // G1886 (DMG-DAMP): the deformation damper takes deformation, not rotation - in vacuum the five validated builds spun
   // about roll, pitch and yaw keep L about the CG (<= 1e-3 over 10 s, the damper's own share <= 1e-5), the pre-G1885
   // damper as the control reproduces exp(-0.5 t), and a plucked wingtip still rings down as before; ~3.5 min
