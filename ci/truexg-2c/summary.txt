@@ -1,6 +1,7 @@
-RUNNING truexg-2c on WORKER-4, partial at 16:08Z; job.sh's steps so far:
+RUNNING truexg-2c on WORKER-4, partial at 16:25Z; job.sh's steps so far:
 15:28:07 HEAD 7afcdc7362b760df4e4183059c36ba2293923894, part 1 of 1: BRAKEDRAW,COCKPITCTL,CTXRESTORE,DESIGNSIM,ENGINEDIALS,FLEX,GAUGECULL,HITBOX,LINKFLEX,ONEWAYLAND,PHONETRIP,PLAN,PROFILE,SHEDSHADOW,STRUTOPT,UNIFY
 15:28:10 build card exit 0
 15:28:30 build master exit 0
+16:24:55 gates card exit 1
 
 (gates_card_tail.txt / gates_master_tail.txt: the last 40 lines; run_gates prints its GATE lines only at its end)

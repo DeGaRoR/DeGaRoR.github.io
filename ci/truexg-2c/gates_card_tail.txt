@@ -1,40 +1,40 @@
-ok   TABLE   Bryce (hamfist): STOL no, glider no
-FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
-ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 4.5 m off, sink 1.72, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
-GATE UNIFY: FAIL
-[stderr]
-SHARD 3/4: 2 of 10 heavy jobs
-(exit code 1)
-=== PLAN ===
-stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
-  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
-GATE PLAN: PASS
-[run_gates] 9/21 jobs done · running FLEX/0 62 s, FLEX/1 2 s
-[run_gates] 9/21 jobs done · running FLEX/0 92 s, FLEX/1 32 s
-[run_gates] 9/21 jobs done · running FLEX/0 122 s, FLEX/1 62 s
-[run_gates] 9/21 jobs done · running FLEX/0 152 s, FLEX/1 93 s
-[run_gates] 9/21 jobs done · running FLEX/0 182 s, FLEX/1 123 s
-[run_gates] 11/21 jobs done · running FLEX/2 17 s, CTXRESTORE 14 s
-[run_gates] 12/21 jobs done · running FLEX/2 47 s, DESIGNSIM 5 s
-[run_gates] 12/21 jobs done · running FLEX/2 77 s, DESIGNSIM 35 s
-[run_gates] 12/21 jobs done · running FLEX/2 107 s, DESIGNSIM 65 s
-[run_gates] 13/21 jobs done · running FLEX/2 137 s, HITBOX 2 s
-[run_gates] 13/21 jobs done · running FLEX/2 167 s, HITBOX 32 s
-[run_gates] 14/21 jobs done · running HITBOX 62 s, SHEDSHADOW 17 s
-[run_gates] 14/21 jobs done · running HITBOX 92 s, SHEDSHADOW 47 s
-[run_gates] 14/21 jobs done · running HITBOX 122 s, SHEDSHADOW 77 s
-[run_gates] 14/21 jobs done · running HITBOX 152 s, SHEDSHADOW 107 s
-[run_gates] 14/21 jobs done · running HITBOX 182 s, SHEDSHADOW 137 s
-[run_gates] 14/21 jobs done · running HITBOX 212 s, SHEDSHADOW 167 s
-[run_gates] 14/21 jobs done · running HITBOX 242 s, SHEDSHADOW 197 s
-[run_gates] 15/21 jobs done · running HITBOX 272 s, ONEWAYLAND 23 s
-[run_gates] 15/21 jobs done · running HITBOX 302 s, ONEWAYLAND 53 s
-[run_gates] 15/21 jobs done · running HITBOX 332 s, ONEWAYLAND 83 s
-=== ONEWAYLAND ===
-  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
-  180 of 180 leave by the strip's own way out
-GATE ONEWAYLAND: PASS
-[run_gates] 16/21 jobs done · running HITBOX 362 s, STRUTOPT 2 s
-[run_gates] 18/21 jobs done · running HITBOX 392 s
-[run_gates] 19/21 jobs done · running PROFILE 6 s
-[run_gates] 19/21 jobs done · running PROFILE 36 s
+GATE HITBOX: PASS
+=== FLEX ===
+--- shard 0/3 (198.1 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (135.4 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (180.7 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+UNIFY     FAIL   879.7 s  [4 shards]
+PLAN      PASS   451.5 s
+ONEWAYLAND PASS   111.4 s
+PROFILE   PASS   431.0 s
+CTXRESTORE PASS    39.1 s
+PHONETRIP PASS   382.5 s
+GAUGECULL PASS   616.3 s
+COCKPITCTL PASS   216.3 s
+SHEDSHADOW PASS   203.7 s
+DESIGNSIM PASS    92.7 s
+ENGINEDIALS PASS     0.3 s
+BRAKEDRAW PASS   101.6 s
+STRUTOPT  PASS     8.0 s
+HITBOX    PASS   416.5 s
+FLEX      PASS   198.1 s  [3 shards]
+LINKFLEX  PASS   391.2 s
+total           4539.9 s
+wall            3383.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
