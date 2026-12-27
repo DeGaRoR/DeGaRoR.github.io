@@ -1,0 +1,1 @@
+job deform-ws681a-b (* A0 REDS); ref 52cfefe6f244aa202e0a0996cbb2dcb5920ecf9d (claude/scratch-deform-ws681a); fresh detached worktree, HEAD 52cfefe6f244aa202e0a0996cbb2dcb5920ecf9d; ATTEMPT 2: bash /tmp/claude-0/s/037449165271/scratchpad/dfm/run_b2.sh = run_b.sh + ONE line (build A2 after the restore checkout; see run_b2.diff); nproc 4; start 2026-12-27T22:23:15Z; WORKER-7

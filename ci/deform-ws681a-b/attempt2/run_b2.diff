@@ -1,0 +1,6 @@
+10c10
+< R=$(pwd); O=$R/ci/deform-ws681a-b; CI=$R/ci_tools/deform-ws681a; CO=$O/cores; mkdir -p $O $CO; : > $O/steps.txt
+---
+> R=$(pwd); O=$R/ci/deform-ws681a-b-attempt2; CI=$R/ci_tools/deform-ws681a; CO=$O/cores; mkdir -p $O $CO; : > $O/steps.txt
+23a24
+> build A2   # WORKER-7's ONE added line (attempt 2): tools/flight_core.js = A's sources again, so _core_fresh does not refuse it; the flown cores are still FLYDIY_CORE's
