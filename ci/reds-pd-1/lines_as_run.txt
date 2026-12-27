@@ -4,3 +4,4 @@ L03 node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','
 L04 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 L05 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGINST
 L06 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO

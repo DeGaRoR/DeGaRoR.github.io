@@ -1,0 +1,75 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO
+# HEAD a5cafac844c93d34bde7fa01ff684d70f7bf5890 checked; UTC start 2026-12-27T04:45:20Z
+[run_gates] 0/3 jobs done · running DESTTO/0 30 s, DESTTO/1 30 s
+[run_gates] 0/3 jobs done · running DESTTO/0 60 s, DESTTO/1 60 s
+[run_gates] 0/3 jobs done · running DESTTO/0 90 s, DESTTO/1 90 s
+[run_gates] 0/3 jobs done · running DESTTO/0 120 s, DESTTO/1 120 s
+[run_gates] 0/3 jobs done · running DESTTO/0 150 s, DESTTO/1 150 s
+[run_gates] 0/3 jobs done · running DESTTO/0 180 s, DESTTO/1 180 s
+[run_gates] 0/3 jobs done · running DESTTO/0 210 s, DESTTO/1 210 s
+[run_gates] 0/3 jobs done · running DESTTO/0 240 s, DESTTO/1 240 s
+[run_gates] 0/3 jobs done · running DESTTO/0 270 s, DESTTO/1 270 s
+[run_gates] 0/3 jobs done · running DESTTO/0 300 s, DESTTO/1 300 s
+[run_gates] 0/3 jobs done · running DESTTO/0 330 s, DESTTO/1 330 s
+[run_gates] 0/3 jobs done · running DESTTO/0 360 s, DESTTO/1 360 s
+[run_gates] 0/3 jobs done · running DESTTO/0 390 s, DESTTO/1 390 s
+[run_gates] 0/3 jobs done · running DESTTO/0 420 s, DESTTO/1 420 s
+[run_gates] 1/3 jobs done · running DESTTO/1 450 s, DESTTO/2 27 s
+[run_gates] 1/3 jobs done · running DESTTO/1 480 s, DESTTO/2 57 s
+[run_gates] 1/3 jobs done · running DESTTO/1 510 s, DESTTO/2 87 s
+[run_gates] 1/3 jobs done · running DESTTO/1 541 s, DESTTO/2 117 s
+[run_gates] 1/3 jobs done · running DESTTO/1 571 s, DESTTO/2 147 s
+[run_gates] 1/3 jobs done · running DESTTO/1 601 s, DESTTO/2 177 s
+[run_gates] 1/3 jobs done · running DESTTO/1 631 s, DESTTO/2 207 s
+[run_gates] 1/3 jobs done · running DESTTO/1 661 s, DESTTO/2 237 s
+[run_gates] 1/3 jobs done · running DESTTO/1 691 s, DESTTO/2 267 s
+[run_gates] 1/3 jobs done · running DESTTO/1 721 s, DESTTO/2 297 s
+[run_gates] 1/3 jobs done · running DESTTO/1 751 s, DESTTO/2 327 s
+[run_gates] 1/3 jobs done · running DESTTO/1 781 s, DESTTO/2 357 s
+[run_gates] 1/3 jobs done · running DESTTO/1 811 s, DESTTO/2 387 s
+[run_gates] 1/3 jobs done · running DESTTO/1 841 s, DESTTO/2 417 s
+[run_gates] 1/3 jobs done · running DESTTO/1 871 s, DESTTO/2 447 s
+[run_gates] 2/3 jobs done · running DESTTO/1 901 s
+[run_gates] 2/3 jobs done · running DESTTO/1 931 s
+[run_gates] 2/3 jobs done · running DESTTO/1 961 s
+[run_gates] 2/3 jobs done · running DESTTO/1 991 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1021 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1051 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1081 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1111 s
+[run_gates] 2/3 jobs done · running DESTTO/1 1141 s
+=== DESTTO ===
+--- shard 0/3 (423.4 s) ---
+ltd:cub: ok (232 s) [shard 0/3]
+  air:cub: ok (57 s) [shard 0/3]
+  air:metal: ok (127 s) [shard 0/3]
+DESTTO: 0 failure(s), 423 s [shard 0/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 0/3: 3 of 8 heavy jobs
+--- shard 1/3 (1160.6 s) ---
+ltd:metal: ok (772 s) [shard 1/3]
+  ltd:jodel: ok (253 s) [shard 1/3]
+  store:cub: 1 failed (134 s) [shard 1/3]
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 1160 s [shard 1/3]
+GATE DESTTO: FAIL
+[stderr]
+SHARD 1/3: 3 of 8 heavy jobs
+(exit code 1)
+--- shard 2/3 (448.4 s) ---
+ltd:floats: ok (224 s) [shard 2/3]
+  ltd:twinFloats: ok (224 s) [shard 2/3]
+DESTTO: 0 failure(s), 448 s [shard 2/3]
+GATE DESTTO: PASS
+[stderr]
+SHARD 2/3: 2 of 8 heavy jobs
+
+──────── summary ────────
+DESTTO    FAIL  1160.6 s  [3 shards]
+total           1160.6 s
+wall            1160.6 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+# rc=1 end 2026-12-27T05:04:41Z; OOM kills during: 0
