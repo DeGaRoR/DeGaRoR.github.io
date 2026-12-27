@@ -50,3 +50,6 @@ ANGLEDLEG      FAIL
   FAIL the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 900b1761bba8 (pin 6c9ace20333a))
 PROPCLEAR      PASS
 COMMITHYGIENE  PASS
+DERIVED list:50   GATE DERIVED: PASS (exit 0)
+DERIVED list:109  GATE DERIVED: PASS (exit 0)
+DERIVED list:113  GATE DERIVED: PASS (exit 0)
