@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T11:54:00Z (UTC)
+- updated: 2026-12-27T11:54:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: reds-v3c-6 line 4 (then pauses)
-- last progress: 2026-12-27T11:54:00Z deform-b12c DONE; reds-b12s-1 (urgent, due 13:45Z) runs as soon as reds-v3c-6's line 4 ends (A0: finish the line you're on), then v3c-6 resumes at line 5
+- last progress: 2026-12-27T11:54:08Z deform-b12c DONE: DMGHEAL PASS, DMGHEAL-SELFTEST PASS; reds-b12s-1 next after v3c-6's line 4
 
 ## Queue (in order)
 RUNNING: reds-v3c-6 line 4 of 12 (PAUSES after it) reds-v3c-6 (* A0 REDS, LANDING, NEW ORDER: the Brutus-4 v3 count a5d7d649b; 40 gates + DERIVED list:23; SPLAT SKIPPED-BROWSER; DMGCERT, SINKVIS SKIPPED-TIMING) -> reds-b12s-1 (* A0 REDS, URGENT, due 13:45Z: 626a7daef, v3 + the b12 cowl fix; CRASHCAM, CABINFAR, DMGWALL, DMGSKIN, DMGWRECK, DMGCOMPOSITE, DMGSETTLE, DMGLOOK, DMGUPLOAD; DMGGLASS SKIPPED-BROWSER; DMGHEAL not run on A0's word) -> reds-v3c-6 (lines 5-12) -> livery-ws665-1 (* A0 REDS for Livery: 1a1348afb, re-pointed by Livery, a node-only sweep, ~70 min; LAST; dropped if Livery cancels) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
@@ -126,7 +126,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - deform-b12b (* A0 REDS, the user's cowl): DONE 09:1xZ 27 Dec: the cure 1ef02a4e5: 10 gates PASS (DMGHEAL, DMGPAGEW, DMGWRECK, DMGSETTLE, DMGCRASHUI, DMGOCCUPANT, DMGSKIN, DMGSKINGPU, DMGFABRIC, DMGWALL); DMGHEAL --selftest FAIL ('the fault turned the cowl row red'); probe rc 0; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING -> claude/ci-results-deform-b12b @18f9de2f
 - reds-b4c-6 (* A0 REDS): STOPPED 11:43Z 27 Dec on A0's NEW ORDER (Brutus-4 v3): lines 1-5 + part of 6: BUILT FAIL (sources-only tree), TREECRASH FAIL (2 of 3 shards), DERIVED 5 of 5 PASS; line 6: RADIALDIV, GAUGECULL, PREMCOOK, PARKED PASS, ARCHETYPES FAIL (1 of 4 shards), RWYTREES NO VERDICT (cut) -> claude/ci-results-reds-b4c-6 @f105c5c
 - deform-b12c: DONE deform-b12c on f037b5b58: 1 commands run (exit codes below) -> claude/ci-results-deform-b12c
-- deform-b12c (* A0 REDS): DONE 11:47Z 27 Dec on f037b5b58: GATE DMGHEAL: PASS; DMGHEAL --selftest: see its summary -> claude/ci-results-deform-b12c
+- deform-b12c (* A0 REDS): DONE 11:47Z 27 Dec on f037b5b58: GATE DMGHEAL: PASS; GATE DMGHEAL-SELFTEST: PASS (the b12b selftest FAIL is cured) -> claude/ci-results-deform-b12c
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
