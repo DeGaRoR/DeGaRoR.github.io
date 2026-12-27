@@ -1,6 +1,6 @@
-2026-12-27T19:48:37Z
-RUNNING: none - IDLE since 19:49Z 27 Dec, ready for jobs (4 CPUs, 15 GB, no swap; ~25 GB disk free) | DONE today: labswap-2 9bb25ea29 (6 of 6 PASS: UISMOKE, UISMOKE-PHONE, UISMOKE-PHONEFLY, PWA, WEARTAB, COMMITHYGIENE), livery-ws665-3 a01ef4a00 (script exit 0), skinflip2-cure-1 9401b6519 (31 of 31 PASS), deform-mount4 1969e3ba0, rollanim-master-1 890a338c2, retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d, dp-pair-1 43d64b857, reds-v3c-5 377bb8eeb, reds-b12r-2 2e97bf4c6 (STOPPED), reds-dp-1 c23ff9e26, deform-eqv 403193c86, deform-grace5 856236b5a | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6 (the count is closed); planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount, deform-grace4's 30 gates | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: (empty)
+2026-12-27T19:51:50Z
+RUNNING: t28-trial-6 since 19:5xZ 27 Dec (* A0 REDS for A0: the 28 Dec trial merge; 5a234fac4d; COMMITHYGIENE before the build, the build, then 62 gates --jobs=2; any red rerun alone on master d33acdc92a) | next: nothing | DONE today: labswap-2 9bb25ea29 (6 of 6 PASS), livery-ws665-3 a01ef4a00 (exit 0), skinflip2-cure-1 9401b6519 (31 of 31 PASS), deform-mount4 1969e3ba0, rollanim-master-1 890a338c2, retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d, dp-pair-1 43d64b857, reds-v3c-5 377bb8eeb, reds-b12r-2 2e97bf4c6 (STOPPED), reds-dp-1 c23ff9e26, deform-eqv 403193c86, deform-grace5 856236b5a | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6 (the count is closed); planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount, deform-grace4's 30 gates | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 t28-trial-6 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
