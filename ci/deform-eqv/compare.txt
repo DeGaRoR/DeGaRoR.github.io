@@ -1,0 +1,8 @@
+rows live 264 -4 264 | identical 257 | differ 7
+  cured? list:12 dc3_2026-10.json [cert stand] live y 1066 b 0 | -4 y 0 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [cert stand] live y 12015 b 0 | -4 y 9713 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [raw stand] live y 12015 b 0 | -4 y 9713 b 0
+  cured? list:129 beaver_c-iyuk_2026-12-10.json [cert stand] live y 698 b 0 | -4 y 0 b 0
+  cured? list:13 stol_cub_showcase.json [cert stand] live y 203 b 0 | -4 y 0 b 0
+  cured? list:47 carbon_cub_ss.json [cert stand] live y 50 b 0 | -4 y 0 b 0
+  cured? list:54 ruckus_2026-11-09.json [cert stand] live y 19 b 0 | -4 y 0 b 0
