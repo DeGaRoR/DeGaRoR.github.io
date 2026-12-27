@@ -8,3 +8,4 @@ L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS
 L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HUB,COWL,QSCUT,WORLDRENDER,TUTORLOCK,GARAGEVIEW
 L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PIERS,PLOTQUERY,GROUNDQUERY,SEATS,SAVE,MISSIONLIVE
 L10 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PERFBENCH,SCENEDETAIL,ENERGYBASE,LIVERYTEXT,FLIGHTEVIDENCE,HWCOV
+L11 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HANGARVIEW
