@@ -33,5 +33,9 @@ RUNNING skis-bisect
     FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def ba231b723347, sheet eac0dc44c385, 300 steps da4c17d77447 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)
 
 == 3774b173df
-  not run yet
+  HEAD 3774b173dfda0b20123646bda30abf49dc4914f7; build rc 0
+  _skis_check.js rc 1
+  GATE SKIS: FAIL (1)
+  build_v7_ultralight row: FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def ba231b723347, sheet eac0dc44c385, 300 steps da4c17d77447 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)|ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski|
+    FAIL tools/fixtures/build_v7_ultralight_2026-09-05.json: def ba231b723347, sheet eac0dc44c385, 300 steps da4c17d77447 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)
 
