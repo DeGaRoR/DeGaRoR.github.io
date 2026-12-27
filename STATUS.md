@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:59:54Z (UTC)
+- updated: 2026-12-27T16:20:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T14:59:54Z ringprobe-1 DONE @f14053d; standing by
+- running: truex-rb-1 (alone)
+- last progress: 2026-12-27T16:20:25Z truex-rb-1 starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 14:58Z 27 Dec).
