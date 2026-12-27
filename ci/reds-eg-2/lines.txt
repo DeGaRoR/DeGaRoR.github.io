@@ -1,0 +1,2 @@
+LINE 1/21 start 07:29:42: node tools/build.js   # testing only, NEVER commit the build
+LINE 1 exit 0 | memory kills 0 | GATE lines: 0
