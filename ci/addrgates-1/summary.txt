@@ -1,1 +1,12 @@
-QUEUED addrgates-1 on WORKER-10 (14:07Z 27 Dec): next, right after grassgr-1 (running, ~10 min left), before deform-mount3-2. Tree bd71051ffc (worktree made, HEAD confirmed); list claude/reds-full-jobs 4e9a65b06b b4c/addrgates-1.txt, every line as written from flyDiy/. UPDATE, CANDIDATES, PLANETHUMB, MEDIA are all node: nothing skipped.
+addrgates-1 on bd71051ffc22597367b28a527b849e4bb3c9af26 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 10 lines done; updated 14:17:08Z
+
+line 03 (node tools/build.js   # testing only, NE): pending
+UPDATE pending (line 05)
+CANDIDATES pending (line 05)
+PLANETHUMB pending (line 05)
+MEDIA pending (line 05)
+
+SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
