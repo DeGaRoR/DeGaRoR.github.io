@@ -1,4 +1,5 @@
-RUNNING reds-v3c-5 - PASS 8 / FAIL 1 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+RUNNING reds-v3c-5 - PASS 11 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+(status 13:35:45Z: line 7 still running - 6/10 jobs done · running RWYTREES/1 241 s; its blocks print in list order, so only CABINFAR's is out yet; an OOM kill hit a node (8.4 GB) at 13:10Z during this line - any gate it cut is rerun alone. Then this list STOPS: lines 8-13 are reds-v3c-5b on W7)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
   BUILT           GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)   [line_2]
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
@@ -19,3 +20,17 @@ RUNNING reds-v3c-5 - PASS 8 / FAIL 1 / NO VERDICT 0 (every GATE line, FAIL rows 
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
   GATE DERIVED: PASS
   ## exit 0
+== line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYTREES,CABINFAR,ENGHEADS-PAGE,PREMCOOK,CONTACT,HITBOX
+  RWYTREES        (its line is still running)
+  CABINFAR        GATE CABINFAR: PASS   [line_7]
+  ENGHEADS-PAGE   (its line is still running)
+  PREMCOOK        GATE PREMCOOK: PASS   [line_7]
+  CONTACT         GATE CONTACT: FAIL   [line_7]
+      FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+      FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+      FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+      FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+      FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+      FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+      FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+  HITBOX          GATE HITBOX: PASS   [line_7]

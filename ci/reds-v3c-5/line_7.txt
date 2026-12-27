@@ -1,0 +1,467 @@
+[run_gates] 0/10 jobs done · running CABINFAR 30 s
+[run_gates] 0/10 jobs done · running CABINFAR 60 s
+[run_gates] 0/10 jobs done · running CABINFAR 90 s
+[run_gates] 0/10 jobs done · running CABINFAR 120 s
+[run_gates] 0/10 jobs done · running CABINFAR 150 s
+[run_gates] 0/10 jobs done · running CABINFAR 180 s
+[run_gates] 0/10 jobs done · running CABINFAR 210 s
+[run_gates] 0/10 jobs done · running CABINFAR 240 s
+[run_gates] 0/10 jobs done · running CABINFAR 270 s
+[run_gates] 0/10 jobs done · running CABINFAR 300 s
+[run_gates] 0/10 jobs done · running CABINFAR 330 s
+[run_gates] 0/10 jobs done · running CABINFAR 360 s
+[run_gates] 0/10 jobs done · running CABINFAR 390 s
+[run_gates] 0/10 jobs done · running CABINFAR 420 s
+[run_gates] 0/10 jobs done · running CABINFAR 450 s
+[run_gates] 0/10 jobs done · running CABINFAR 480 s
+[run_gates] 0/10 jobs done · running CABINFAR 510 s
+[run_gates] 0/10 jobs done · running CABINFAR 540 s
+[run_gates] 0/10 jobs done · running CABINFAR 570 s
+[run_gates] 0/10 jobs done · running CABINFAR 600 s
+[run_gates] 0/10 jobs done · running CABINFAR 631 s
+[run_gates] 0/10 jobs done · running CABINFAR 661 s
+[run_gates] 0/10 jobs done · running CABINFAR 691 s
+[run_gates] 0/10 jobs done · running CABINFAR 721 s
+[run_gates] 0/10 jobs done · running CABINFAR 751 s
+[run_gates] 0/10 jobs done · running CABINFAR 781 s
+[run_gates] 0/10 jobs done · running CABINFAR 811 s
+[run_gates] 0/10 jobs done · running CABINFAR 841 s
+[run_gates] 0/10 jobs done · running CABINFAR 871 s
+[run_gates] 0/10 jobs done · running CABINFAR 901 s
+[run_gates] 0/10 jobs done · running CABINFAR 931 s
+[run_gates] 0/10 jobs done · running CABINFAR 961 s
+[run_gates] 0/10 jobs done · running CABINFAR 991 s
+[run_gates] 0/10 jobs done · running CABINFAR 1021 s
+[run_gates] 0/10 jobs done · running CABINFAR 1051 s
+[run_gates] 0/10 jobs done · running CABINFAR 1081 s
+[run_gates] 0/10 jobs done · running CABINFAR 1111 s
+[run_gates] 0/10 jobs done · running CABINFAR 1141 s
+[run_gates] 0/10 jobs done · running CABINFAR 1171 s
+[run_gates] 0/10 jobs done · running CABINFAR 1201 s
+[run_gates] 0/10 jobs done · running CABINFAR 1231 s
+[run_gates] 0/10 jobs done · running CABINFAR 1261 s
+[run_gates] 0/10 jobs done · running CABINFAR 1291 s
+[run_gates] 0/10 jobs done · running CABINFAR 1321 s
+[run_gates] 0/10 jobs done · running CABINFAR 1351 s
+[run_gates] 0/10 jobs done · running CABINFAR 1381 s
+[run_gates] 0/10 jobs done · running CABINFAR 1411 s
+[run_gates] 0/10 jobs done · running CABINFAR 1441 s
+[run_gates] 0/10 jobs done · running CABINFAR 1471 s
+[run_gates] 0/10 jobs done · running CABINFAR 1501 s
+[run_gates] 0/10 jobs done · running CABINFAR 1531 s
+=== CABINFAR ===
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+-- cub_2026-09-20_corrected: chase main ON 893 / OFF 956, shadow 283 / 283; {"simple":true,"hurt":null,"poses":46,"draws":1,"tris":26464,"verts":14744,"controls":["stick","pedalR","pedalL","throttle"],"fixed":["flap","trim","doorL","doorR"],"ctlVerts":2837,"seatTris":1816,"backTris":5488,"live":105,"dash":true,"onDash":158,"furniture":27,"gone":175,"colours":15,"ms":0}
+ok   C1 cub_2026-09-20_corrected the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 104, of them the gauge cull's already 41, so OFF - ON 63; simple cabin 1 draws, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected no program ON that OFF does not hold | 426 / 426
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 964 / 964; 5 frames main 985 / 985
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C5 cub_2026-09-20_corrected the glass mark put on while simple: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2700 the same blocks
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 104 (was 104), culled in OFF 41 (was 41)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cub_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 828.00 / 828.00; 41 / 41, draws 828.00 / 828.00; after the crash (member 47 bent 4.1 cm) culled 41
+ok   C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 765.00 / 828.00 shadow 424.00 / 424.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 828.00 / 828.00 shadow 378.00 / 378.00 redraws {} / {} by {} / {}, simple 765.00 / 828.00 shadow 424.00 / 424.00 redraws {} / {} by {} / {}, full 828.00 / 828.00 shadow 378.00 / 378.00 redraws {} / {} by {} / {}
+ok   C9 cub_2026-09-20_corrected a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 158 objects on it, seats 1816 triangles, controls stick pedalR pedalL throttle (2837 vertices), made in 0 ms
+ok   C15 cub_2026-09-20_corrected every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: doorL doorR; at rest: flap trim doorL doorR, back triangles 5488
+ok   C10 cub_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.48],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C13 cub_2026-09-20_corrected the controls move in the one mesh, and are written only when they moved | {"n":4,"before":0.00161,"moved":0.089,"after":0,"wrote":4,"again":0}
+ok   C11 cub_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":301,"changes":1,"start":true,"br":101,"hurt":"member 47 bent 4.1 cm","sS":"22035:7297","end":false,"secs":5.02,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9498:1486","end":false,"secs":["wings","bracing"],"torn":509,"fuselageBroken":0}
+ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1867:0","end":false,"secs":["gear","wings"],"torn":140,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: chase main ON 897 / OFF 960, shadow 288 / 288; {"simple":true,"hurt":null,"poses":77,"draws":1,"tris":31462,"verts":18252,"controls":["yoke","pedalR","pedalL","yoke#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim"],"ctlVerts":4098,"seatTris":4968,"backTris":4470,"live":123,"dash":true,"onDash":231,"furniture":34,"gone":227,"colours":14,"ms":0}
+ok   C1 cessna172r_2026-11-08 the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 122, of them the gauge cull's already 59, so OFF - ON 63; simple cabin 1 draws, shadow 288 / 288
+ok   C2 cessna172r_2026-11-08 no program ON that OFF does not hold | 429 / 429
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 1011 / 1011; 5 frames main 1022.2 / 1022.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C5 cessna172r_2026-11-08 the glass mark put on while simple: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2345 the same blocks
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 122 (was 122), culled in OFF 59 (was 59)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 861.00 / 861.00; 59 / 59, draws 861.00 / 861.00; after the crash (member 138 broken) culled 59
+ok   C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 798.00 / 861.00 shadow 432.00 / 432.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 861.00 / 861.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, simple 798.00 / 861.00 shadow 432.00 / 432.00 redraws {} / {} by {} / {}, full 861.00 / 861.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}
+ok   C9 cessna172r_2026-11-08 a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 231 objects on it, seats 4968 triangles, controls yoke pedalR pedalL yoke#2 pedalR#2 pedalL#2 throttle (4098 vertices), made in 0 ms
+ok   C15 cessna172r_2026-11-08 every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: none; at rest: trim, back triangles 4470
+ok   C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+ok   C13 cessna172r_2026-11-08 the controls move in the one mesh, and are written only when they moved | {"n":7,"before":0.00102,"moved":0.039,"after":0,"wrote":7,"again":0}
+ok   C11 cessna172r_2026-11-08 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cessna172r_2026-11-08 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":174,"hurt":"member 138 broken","sS":"30543:6041","end":false,"secs":5,"culled":59}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":3,"hurt":"member 238 broken","sS":"5743:88","end":false,"secs":["wings","bracing"],"torn":593,"fuselageBroken":0}
+ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":151,"changes":1,"start":true,"br":6,"hurt":"8 triangles torn","sS":"5568:0","end":false,"secs":["gear"],"torn":175,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: PASS
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 11 s, PREMCOOK 11 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 41 s, PREMCOOK 41 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 72 s, PREMCOOK 72 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 102 s, PREMCOOK 102 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 132 s, PREMCOOK 132 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 162 s, PREMCOOK 162 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 192 s, PREMCOOK 192 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 222 s, PREMCOOK 222 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 252 s, PREMCOOK 252 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 282 s, PREMCOOK 282 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 312 s, PREMCOOK 312 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 342 s, PREMCOOK 342 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 372 s, PREMCOOK 372 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 402 s, PREMCOOK 402 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 432 s, PREMCOOK 432 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 462 s, PREMCOOK 462 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 492 s, PREMCOOK 492 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 522 s, PREMCOOK 522 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 552 s, PREMCOOK 552 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 582 s, PREMCOOK 582 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 612 s, PREMCOOK 612 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 642 s, PREMCOOK 642 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 672 s, PREMCOOK 672 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 702 s, PREMCOOK 702 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 732 s, PREMCOOK 732 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 762 s, PREMCOOK 762 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 792 s, PREMCOOK 792 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 822 s, PREMCOOK 822 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 852 s, PREMCOOK 852 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 882 s, PREMCOOK 882 s
+[run_gates] 1/10 jobs done · running ENGHEADS-PAGE 912 s, PREMCOOK 912 s
+[run_gates] 2/10 jobs done · running PREMCOOK 942 s, HITBOX 15 s
+[run_gates] 2/10 jobs done · running PREMCOOK 972 s, HITBOX 45 s
+[run_gates] 2/10 jobs done · running PREMCOOK 1002 s, HITBOX 75 s
+[run_gates] 2/10 jobs done · running PREMCOOK 1032 s, HITBOX 105 s
+[run_gates] 2/10 jobs done · running PREMCOOK 1062 s, HITBOX 135 s
+[run_gates] 3/10 jobs done · running HITBOX 165 s, CONTACT 17 s
+[run_gates] 3/10 jobs done · running HITBOX 195 s, CONTACT 47 s
+[run_gates] 3/10 jobs done · running HITBOX 225 s, CONTACT 77 s
+[run_gates] 3/10 jobs done · running HITBOX 255 s, CONTACT 107 s
+[run_gates] 3/10 jobs done · running HITBOX 285 s, CONTACT 137 s
+[run_gates] 3/10 jobs done · running HITBOX 315 s, CONTACT 167 s
+[run_gates] 3/10 jobs done · running HITBOX 345 s, CONTACT 197 s
+[run_gates] 3/10 jobs done · running HITBOX 375 s, CONTACT 227 s
+[run_gates] 3/10 jobs done · running HITBOX 405 s, CONTACT 257 s
+[run_gates] 3/10 jobs done · running HITBOX 435 s, CONTACT 287 s
+[run_gates] 3/10 jobs done · running HITBOX 465 s, CONTACT 317 s
+[run_gates] 3/10 jobs done · running HITBOX 495 s, CONTACT 347 s
+[run_gates] 3/10 jobs done · running HITBOX 525 s, CONTACT 377 s
+[run_gates] 3/10 jobs done · running HITBOX 555 s, CONTACT 407 s
+[run_gates] 3/10 jobs done · running HITBOX 585 s, CONTACT 437 s
+[run_gates] 3/10 jobs done · running HITBOX 615 s, CONTACT 468 s
+[run_gates] 3/10 jobs done · running HITBOX 645 s, CONTACT 498 s
+[run_gates] 3/10 jobs done · running HITBOX 675 s, CONTACT 528 s
+[run_gates] 3/10 jobs done · running HITBOX 705 s, CONTACT 558 s
+[run_gates] 4/10 jobs done · running CONTACT 588 s
+[run_gates] 4/10 jobs done · running CONTACT 618 s
+[run_gates] 4/10 jobs done · running CONTACT 648 s
+[run_gates] 4/10 jobs done · running CONTACT 678 s
+[run_gates] 4/10 jobs done · running CONTACT 708 s
+[run_gates] 4/10 jobs done · running CONTACT 738 s
+[run_gates] 4/10 jobs done · running CONTACT 768 s
+[run_gates] 4/10 jobs done · running CONTACT 798 s
+=== CONTACT ===
+ok   SINK.liftIn is a metre or two  (1.5)
+  ok   the side and the edge keep the whole lift
+  ok   from liftIn in the lift is 0 on every class (concrete, grass, gravel)
+  ok   the ground sinks at least what the pavement lost (SINK.pre by the same law), 0..liftIn
+  ok   the deep sink still reaches S past d0 + ramp
+  ok   a strip on the patch pins a row at liftIn inside its edge
+  ok   every strip vertex from liftIn in is AT heightAt  (6.4e-8)
+  ok   off the patch (no sinkD0) a strip keeps its constant lift  (0.0700)
+  ok   Jolene road past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 389992, mean 0, p5 -2.8, p95 2.9 mm)
+  ok   Jolene apron past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 360260, mean 0.5, p5 -5.7, p95 9.2 mm)
+  ok   Jolene strip:concrete past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 117872, mean -0.2, p5 -3.4, p95 1.4 mm)
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+  ok   Jolene road band: pavement points within 5 mm of the ground no more than rev 28's 196 (+ slack)  (212 of 2402694 <= 236)
+  ok   Jolene road edge: pavement points within 5 mm of the ground no more than rev 28's 331 (+ slack)  (302 of 982044 <= 384)
+  ok   Jolene road side: pavement points within 5 mm of the ground no more than rev 28's 7528 (+ slack)  (380 of 1473174 <= 8301)
+  ok   Jolene concrete edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (5 of 26498 <= 20)
+  ok   Jolene concrete band: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (1 of 244668 <= 20)
+  ok   Jolene concrete side: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (0 of 39793 <= 20)
+  ok   Jolene gravel edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (9 of 30015 <= 20)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  ok   at rest: a blob under each wheel and one under the body  (4 for 3 wheels)
+  ok   at rest the wheels' blobs are at full strength (halo and core, G2055)  (0.80/0.90 0.80/0.90 0.80/0.90 0.24/0.00)
+  ok   each wheel's blob is straight under its node, on the ground
+  ok   20 cm up the blobs are fainter  (0.398)
+  ok   lifted past coreReach: the core is gone, the halo stays  (0.000 / 0.706)
+  ok   lifted, the halo spreads  (0.675 -> 0.703 m)
+  ok   pressed 2 cm in, the footprint lengthens  (0.179 -> 0.266 m)
+  ok   the core is as wide as the drawn tyre
+  ok   past reach: no blob
+  ok   on a floor 3 m up: the same blobs, on the floor  (4)
+  ok   past `reach` the wheels cast no blob  (1 left (the body's fades by bodyReach))
+  ok   on floats (sim.hydro) no blob
+  ok   over drawn water no wheel blob
+  ok   one InstancedMesh, transparent, no depth write, after the pavement (renderOrder 4), casting nothing
+  ok   the shader: pulled toward the eye on its ray, halo and core composed as occlusions, black (the ground multiplied)
+  ok   update writes one instance a blob  (4)
+  ok   the first blob sits on the sloped ground, on its plane  (y 0.0454, tilt 0.000 deg)
+  ok   every instance right-handed, its front face up the normal (G1002's were mirrored and culled)  (4/4 unmirrored, 4 facing up)
+  ok   its halo, core and footprint ride the instance attribute
+  ok   no blob: nothing drawn
+  ok   app.js poses the contact shadows right after poseModel in the frame
+  ok   contact negative: moving contact shadow before pose is rejected
+  ok   contact: removing optional pose timing preserves the wiring
+  ok   build.js ships contact_shadow.js before app.js
+  ok   app.js makes the world's and the shed's blob meshes at load, in their scenes
+  ok   in the shed: the cage's contacts or the flown wheels, on the floor
+  ok   the premises answer pavedNear
+  ok   13/31's centre is 13/31  (HOME)
+  ok   skipped by its own id, 13/31 does not answer for itself  (null)
+  ok   0.3 m off its edge: near within 0.5 m, not on it
+  ok   ...and its own band stones there are not refused by their own strip
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  ok   13/31's gravel shoulders are gone (rev 28): no y_sh surface shipped
+  ok   the pad (a PAVED surface polygon and its look polygon) answers
+  ok   render_world standRocks refuses a stone on or within its size + 0.5 m of another pavement
+  ok   scenery_life: litter never lies on a pavement
+  ok   scenery_life: a road's things keep off every pavement but their road, an apron's off every pavement
+  ok   scenery_life: the apron's clutter and cones stand outside it
+  ok   render_premises hands the life its pavedNear
+GROUND DRAWN: the patch's drop at w3's stand (open grass) 0 mm, its grid 2 m; FINE.step 5 m; TW_DRAW_DROP 0 mm; terrainH analytic (FLYDIY_GROUND_RASTER unset); 232 pavement meshes, 4987 patch chunks
+  ok   app.js TW_DRAW_DROP is 0 (G1543: the drawn tail gear on its node)
+  ok   render_premises.js drops the patch by patchDrop (G1541), not a flat 2 cm
+  ok   the patch at terrainH on the open grass round Jolene's aerodromes (no drop 3 m and more off a pavement)  (2641 points, 0 dropped)
+  ok   ...and 2 cm under a pavement, where its interior and side are drawn over it (none under a grass road: its own 1 cm, G2115)  (1202 points, 0 not)
+  ok   inside a residential zone (z_village) the lots keep the patch 2 cm under them (G434.2)  (20.0 mm)
+  ok   no pothole of a bumpy strip shows the ground: points of the opaque ones within 5 mm of the drawn patch or under it (231 before sinkBumpy)  (29 of 1274889 on 15 strips (w2 9, w6 17, w8 3) <= 30)
+  ok   mn_strip's stand is the start of mn_stand_lane  (0.00 m)
+  ok   mn_strip's stand stands on its drawn pad (mn_y_stand_d)  (paved true)
+  ok   the pad has an open edge (grass 1.5 m out)
+  ok   G1542: 1.5 m off the stand pad's open edge nothing is paved, nothing sunk, the drawn patch within 3 cm of the ground (the side tuck, no pit at the pad's edge)  (-21.2 mm)
+  ok   ...1 m inside the pad the patch takes the edge's 7 cm, not the deep sink  (5.2 cm)
+  ok   ...6 m inside, the deep sink  (0.80 m)
+  ok   HOME: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.7/0.0, apron:concrete 0.5/0.0, apron:concrete -1.3/0.0)
+  ok   w3: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -1.5/2.0, patch -1.6/2.1, patch -1.2/0.1)
+  ok   mn_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/0.0, apron:gravel -1.3/0.0)
+  ok   nv_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 2.3/-1.6, apron:grass 2.4/-2.0, road -1.3/-0.0)
+  ok   tw_ski: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:grass 0.7/0.0, apron:grass 0.4/0.1, apron:grass -1.4/0.0)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+  ok   w6: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.7/-0.0, patch 0.5/-0.0, patch -1.3/-0.0)
+  ok   w4: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.9/-0.2, apron:gravel 0.9/-0.3, apron:gravel -1.2/-0.2)
+  ok   w8: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.7/0.0, patch 0.5/0.0, patch -1.3/0.0)
+  ok   w1: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:gravel 0.7/0.0, apron:gravel 0.5/-0.0, apron:gravel -1.3/0.0)
+  ok   mt_strip: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:snow 0.7/0.0, apron:snow 0.5/-0.0, apron:snow -1.3/-0.0)
+  ok   w9: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -0.6/1.3, patch 0.3/0.1, patch -3.0/1.8)
+  ok   w11: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:dirt 0.7/-0.0, apron:dirt 0.5/-0.0, apron:dirt -1.3/-0.0)
+  ok   w12: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.6/-0.0, patch 0.5/-0.0, patch -1.3/-0.0)
+  ok   w13: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.7/-0.0, patch 0.5/-0.0, patch -1.3/-0.0)
+  ok   w14: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.7/0.0, patch 0.5/0.0, patch -1.3/0.0)
+  ok   w15: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.5/-0.2, patch 0.9/-0.0, patch -1.3/0.0)
+  ok   w16: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch -0.2/0.0, patch 2.5/-1.0, patch -1.3/0.0)
+  ok   w18: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:sand 0.7/0.0, apron:sand 0.5/0.0, apron:sand -1.3/0.0)
+  ok   w20: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (apron:concrete 0.8/-0.3, apron:concrete 0.9/-0.5, apron:concrete -0.5/-0.4)
+  ok   w21: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1.7/-0.6, patch 2.3/-1.7, patch 0.2/-2.1)
+  ok   w23: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.2/-0.1, patch 1.2/-0.0, patch -1.3/-0.0)
+  ok   w24: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 0.4/0.0, patch 0.9/0.0, patch -1.3/0.0)
+  ok   the metal Cessna (tricycle): stance turns the airframe onto its three wheels (not refused)  (-4.57 deg)
+  ok   the metal Cessna (tricycle): the stance holds - parked 2 s, the third wheel where it stood against the mains  (9.8 mm)
+  ok   the metal Cessna (tricycle): nothing but a wheel within 10 cm of the ground  (48.1 cm the lowest)
+  ok   the metal Cessna (tricycle): the lowest contact no higher than reset left it (no drop at the first step)  (0.0 mm)
+  ok   the Cub (taildragger): stance turns the airframe onto its three wheels (not refused)  (-11.41 deg)
+  ok   the Cub (taildragger): the stance holds - parked 2 s, the third wheel where it stood against the mains  (13.3 mm)
+  ok   the Cub (taildragger): nothing but a wheel within 10 cm of the ground  (28.9 cm the lowest)
+  ok   the Cub (taildragger): the lowest contact no higher than reset left it (no drop at the first step)  (-15.7 mm)
+GATE CONTACT: FAIL
+(exit code 1)
+=== ENGHEADS-PAGE ===
+PASS 8 the engine part claims the heads' section
+  PASS 8 the Finish page's engine block has the heads' own row (engHead), on screen
+  PASS 8 boot 1: the build the page writes back carries the heads' colour
+(exit code null)
+=== PREMCOOK ===
+GATE PREMCOOK
+1. the manifest
+  ok   src/core/premises_packs.json names jolene (tools/premises_cook.js --island jolene)
+  ok   its fixture tools/fixtures/island_jolene.json is on disk
+  ok   both variants cooked (default, town)
+  ok   G841: every variant ships its tallies (default 568, town 1052 entries)
+  ok   1160 cell files named, all on disk
+     raster 973 cells 131.49 MB; places default 78 cells 299.2 KB, town 107 cells 1067.9 KB (total 136014 KB)
+2. the cook is fresh
+     re-cooked in memory in 681.8 s
+  ok   the page's placement code (lifted from render_premises.js) is the one cooked (58cfcffdd1ed0fca / 58cfcffdd1ed0fca)
+  ok   default: the record is the one cooked (cce3edfc75b95c83 / cce3edfc75b95c83)
+  ok   default: the placements hash as cooked - 568 things, 6dfbde7032a14c0d / 6dfbde7032a14c0d
+  ok   default: every place cell as cooked, byte for byte (78 cells, 0 differ)
+  ok   default: the tallies as cooked, byte for byte (568 entries, 23585ec7ddb089d2)
+  ok   town: the record is the one cooked (538f07f31cfe05a7 / 538f07f31cfe05a7)
+  ok   town: the placements hash as cooked - 1052 things, 9679979898db5dc0 / 9679979898db5dc0
+  ok   town: every place cell as cooked, byte for byte (107 cells, 0 differ)
+  ok   town: the tallies as cooked, byte for byte (1052 entries, d8023805598c60b0)
+  ok   every raster cell as cooked: its signature and its bytes (973 cells, 0 differ)
+3. the raster, loaded
+     compose + load: 7099 ms with the cook, 7392 ms without (the difference: the cells' signatures and indexes)
+  ok   default: every cooked cell of the variant taken (776 taken, 115 refused; 776 cooked, 115 of the other variant's to refuse)
+  ok   under the cooked cells the ground is the lazy raster's: worst 0.0397 mm on 931200 points
+  PARKED (the user, 20 Dec) inside a bumpy strip: worst 142.0 mm at (731.9, -404.1) (<= 120 mm: the bumpiness's named cost)
+  ok   ...and the analytic ground's within PREMRASTER's tolerances: p99 0.95 mm, p99.9 3.6 mm, worst 47.0 mm at (49.3, -10603.4))
+  ok   nothing baked under the cook, only decoded (49568 tiles decoded in 4874 ms, 0.098 ms a tile; 0 baked)
+     the lazy raster on the same points: 49568 tiles baked in 170272 ms (3.435 ms a tile)
+  ok   the stand's pad reads its level under the cook (30.600 m): 0.0e+0 m at 400 points
+  ok   the ceiling bounds the cooked ground: 44 rectangles, 52555 points, 0 above it
+4. a stale cook is detected
+  ok   a flatten under a cooked cell (t_pad)
+  ok   the edited cells are refused, the rest load (769 taken, 122 refused)
+  ok   the refused cells read the lazy bake of the edited record, exactly (2000 points on the edited pad, 0 differ)
+  ok   a fixture edit (the record's seed) changes the places' hash
+  ok   a generator edit (HOUSE_GEN.randomHouse, +1 cm) changes the places' hash
+  ok   a page edit (buildHouse's seed, premises_build.js genHouse) changes the places' hash
+  ok   ...and the unedited cook gives it back, twice (977f90f09e1bcf46)
+5. the flag
+  ok   off by default: no option, no environment - the analytic ground (the same bits as before)
+  ok   the page's island loader reads ?raster / flydiy.raster and fetches the raster cells only under the flag (ON unless 0 since 2026-09-27); the places' tallies whatever it says (G841)
+6. the cook's tallies (G841)
+  ok   default: the tallies read back (568 entries)
+  ok   default: the queue built BACKWARDS on the cooked tallies gives the cooked placements (568 things, hash 6dfbde7032a14c0d / 6dfbde7032a14c0d, 0 cells differ; 43.5 s)
+  ok   default: makeTallies.at(rank) is the running sum at every rank (568 ranks, 0 differ)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMCOOK: PASS
+[stderr]
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s83/i1 Cannot read properties of null (reading '0')
+premises dress site:s68/i1 Cannot read properties of null (reading '0')
+premises dress site:s67/i1 Cannot read properties of null (reading '0')
+premises dress site:s58/i1 Cannot read properties of null (reading '0')
+premises dress site:s57/i1 Cannot read properties of null (reading '0')
+premises dress site:s56/i1 Cannot read properties of null (reading '0')
+premises dress site:s54/i1 Cannot read properties of null (reading '0')
+premises dress site:s41/i1 Cannot read properties of null (reading '0')
+premises dress site:s36/i1 Cannot read properties of null (reading '0')
+=== HITBOX ===
+1. the pieces
+  ok   a cube's hull is its six faces  (6 faces)
+  ok   a flat set is no piece
+  ok   a point by the shared face goes UP (its own nearest external face), not into the next piece  (0.000,0.250,0.000)
+  ok   a point by the end goes out through the end  (0.150,0.000,0.000)
+  ok   outside, under and over are free
+  ok   a piece clear of the ground pushes a point just under its floor DOWN  (0.000,-0.100,0.000)
+  ok   a piece on the ground never pushes a node into it  (0.850,0.000,0.000)
+  ok   the yaw carries the push into the world frame  (0.115,0.000,-0.097)
+2. every archetype from its spec
+  ok   cub stands a shape  (62 pieces, 122 ms)
+  ok   pietenpol stands a shape  (68 pieces, 101 ms)
+  ok   tigermoth stands a shape  (84 pieces, 82 ms)
+  ok   stearman stands a shape  (102 pieces, 160 ms)
+  ok   camel stands a shape  (112 pieces, 197 ms)
+  ok   pittsAlike stands a shape  (87 pieces, 127 ms)
+  ok   sesqui stands a shape  (104 pieces, 150 ms)
+  ok   jodel stands a shape  (44 pieces, 51 ms)
+  ok   c172 stands a shape  (45 pieces, 33 ms)
+  ok   chinook stands a shape  (61 pieces, 53 ms)
+  ok   caravan stands a shape  (50 pieces, 63 ms)
+  ok   rv stands a shape  (43 pieces, 53 ms)
+  ok   savannah stands a shape  (44 pieces, 41 ms)
+  ok   ul1 stands a shape  (48 pieces, 44 ms)
+  --   floatplane: floats (no mains: the mesh raster stands it)
+  ok   pusherPod stands a shape  (61 pieces, 62 ms)
+  ok   motorglider stands a shape  (52 pieces, 81 ms)
+  ok   radial stands a shape  (52 pieces, 100 ms)
+  ok   etrainer stands a shape  (57 pieces, 77 ms)
+  ok   ttail stands a shape  (43 pieces, 34 ms)
+  ok   vtail stands a shape  (53 pieces, 72 ms)
+  ok   mw5 stands a shape  (49 pieces, 45 ms)
+  ok   archaeopteryx stands a shape  (35 pieces, 71 ms)
+  ok   ls4 stands a shape  (53 pieces, 93 ms)
+  ok   da62 stands a shape  (48 pieces, 57 ms)
+  ok   twinBush stands a shape  (51 pieces, 41 ms)
+  ok   skymaster stands a shape  (54 pieces, 66 ms)
+  ok   p38 stands a shape  (60 pieces, 95 ms)
+  ok   pushPull stands a shape  (56 pieces, 59 ms)
+  ok   trimotor stands a shape  (49 pieces, 37 ms)
+  ok   fourEngine stands a shape  (51 pieces, 70 ms)
+  ok   beaver stands a shape  (45 pieces, 38 ms)
+  ok   31 archetypes stand an analytic shape
+  ok   the wing's reach is the spec's half-span on every one (to 2 mm: a bowed tip's last loft row stands at sin(0.965 x 90 deg) of its radius, as drawn)  (worst 1.7 mm, camel)
+  time each in a fraction of a second  (slowest 197 ms, first calls pay the JIT; 400 ms was the limit)
+3. the captures (the page in node)
+  ok   list:1 captured
+  ok   list:1 stands its spec shape  (63 pieces)
+  --   list:1: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   list:1 a: every wing vertex inside the shape  (17292 vertices, worst 0.1 cm)
+  ok   list:1 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 1.8 cm)
+  ok   list:1 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (191850 samples, worst 1.8 cm at 0.881,1.642,0.629)
+  ok   list:1 b: the tip reaches 5.349 m against the drawn tip's 5.349 (-0.0 cm)  (the old 0.5 m raster reached 5.500: 15.1 cm past it)
+  ok   list:1 c: tail within 45.0 cm of the shape  (28500 vertices, worst 13.0 cm at -3.388,0.357,0.200)
+  ok   list:1 c: fuselage within 30.0 cm of the shape  (45504 vertices, worst 10.3 cm at 1.979,1.833,0.000)
+  ok   list:1 c: hardware within 45.0 cm of the shape  (138522 vertices, worst 22.9 cm at -0.116,1.596,0.000)
+  ok   list:1 c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 1.980,0.254,0.995)
+  ok   list:1 c: legs within 35.0 cm of the shape  (60936 vertices, worst 20.6 cm at 1.993,0.457,-0.198)
+  ok   list:1 c: struts within 45.0 cm of the shape  (20856 vertices, worst 6.9 cm at 1.229,0.583,-0.520)
+  ok   list:1 c: engine within 20.0 cm of the shape  (133032 vertices, worst 0.6 cm at 3.175,2.490,-0.001)
+  time list:1 e: the spec shape against the raster it replaces  (65 ms against 205 ms (walk + 0.5 m raster, 175560 tris); 25.4 KB against 5.4 KB)
+  ok   list:50 captured
+  ok   list:50 stands its spec shape  (47 pieces)
+  --   list:50: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   list:50 a: every wing vertex inside the shape  (11898 vertices, worst 0.1 cm)
+  ok   list:50 a: the ailerons' and flaps' parts inside to 6 cm (their horns hang off the skin) - the generator's horn rule, 0.085 m reach, on its section: true to type, validated card, not edited  (worst 5.8 cm)
+  ok   list:50 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (984329 samples, worst 1.7 cm at 1.165,1.906,5.461)
+  ok   list:50 b: the tip reaches 5.500 m against the drawn tip's 5.500 (-0.0 cm)  (the old 0.5 m raster reached 6.000: 50.0 cm past it)
+  ok   list:50 c: tail within 45.0 cm of the shape  (29196 vertices, worst 20.3 cm at -1.738,1.439,0.000)
+  ok   list:50 c: fuselage within 30.0 cm of the shape  (85644 vertices, worst 10.9 cm at 2.647,1.743,-0.000)
+  ok   list:50 c: hardware within 45.0 cm of the shape  (146700 vertices, worst 20.9 cm at 0.824,1.819,0.000)
+  ok   list:50 c: wheels within 5.0 cm of the shape  (71280 vertices, worst 0.7 cm at 1.601,0.263,1.199)
+  ok   list:50 c: legs within 35.0 cm of the shape  (48462 vertices, worst 30.9 cm at 1.134,0.305,1.078)
+  ok   list:50 c: struts within 45.0 cm of the shape  (12912 vertices, worst 6.7 cm at 2.414,1.626,-2.271)
+  ok   list:50 c: engine within 20.0 cm of the shape  (124368 vertices, worst 18.9 cm at 4.472,1.313,0.000)
+  time list:50 e: the spec shape against the raster it replaces  (28 ms against 206 ms (walk + 0.5 m raster, 179690 tris); 20.2 KB against 6.9 KB)
+  ok   list:2 captured
+  ok   list:2 stands its spec shape  (45 pieces)
+  --   list:2: not cooked in this page (a stale or missing parked cook): the cooked shape is not checked
+  ok   list:2 a: every wing vertex inside the shape  (12048 vertices, worst 0.1 cm)
+  ok   list:2 a: the ailerons' and flaps' parts inside to 5 cm (their horns hang off the skin)  (worst 4.2 cm)
+  ok   list:2 b: the shape's outboard wing surface within 5 cm of the wing mesh everywhere  (608156 samples, worst 1.1 cm at 1.376,1.161,-4.119)
+  ok   list:2 b: the tip reaches 4.150 m against the drawn tip's 4.150 (-0.0 cm)  (the old 0.5 m raster reached 4.500: 35.0 cm past it)
+  ok   list:2 c: tail within 45.0 cm of the shape  (31824 vertices, worst 39.7 cm at -1.088,1.348,0.000)
+  ok   list:2 c: fuselage within 30.0 cm of the shape  (38712 vertices, worst 16.5 cm at 2.147,1.791,0.000)
+  ok   list:2 c: hardware within 45.0 cm of the shape  (145500 vertices, worst 22.8 cm at 1.360,1.838,0.002)
+  ok   list:2 c: wheels within 5.0 cm of the shape  (63852 vertices, worst 0.6 cm at 2.498,0.230,1.076)
+  ok   list:2 c: legs within 35.0 cm of the shape  (36072 vertices, worst 16.5 cm at 2.450,0.573,0.883)
+  ok   list:2 c: engine within 20.0 cm of the shape  (130692 vertices, worst 5.2 cm at 3.417,1.033,-0.079)
+  time list:2 e: the spec shape against the raster it replaces  (198 ms against 191 ms (walk + 0.5 m raster, 157598 tris); 20.8 KB against 4.3 KB)
+  ok   stock build d: its wingtip node rides at 2.128 m, in a parked wing's band  (list:1's drawn wing reaches 4.857 m out at that height (that band stood 0.071 m up to meet the tip: the nearest parked wing))
+  ok   stock build d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 100 (the user's bug))
+  ok   stock build d: 1 cm into list:1's drawn wing - contact  (10 node-steps)
+  ok   Cub d: its wingtip node rides at 1.853 m, in a parked wing's band  (list:1's drawn wing reaches 5.319 m out at that height)
+  ok   Cub d: its wingtip's track 10 cm clear of list:1's drawn wing - NO contact  (0 node-steps in contact; the old raster: 150 (the user's bug))
+  ok   Cub d: 1 cm into list:1's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+[run_gates] 5/10 jobs done · running RWYTREES/0 19 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 49 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 79 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 109 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 139 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 169 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 199 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 229 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 259 s
+[run_gates] 5/10 jobs done · running RWYTREES/0 289 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 1 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 31 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 61 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 91 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 121 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 151 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 181 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 211 s
+[run_gates] 6/10 jobs done · running RWYTREES/1 241 s
