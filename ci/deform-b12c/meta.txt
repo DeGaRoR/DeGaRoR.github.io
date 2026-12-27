@@ -7,3 +7,4 @@ S1-fetch: 2026-12-27T11:24:31Z -> 2026-12-27T11:24:49Z exit 0: git fetch -q orig
 S2-head: 2026-12-27T11:24:49Z -> 2026-12-27T11:24:49Z exit 0: test "$(git rev-parse HEAD)" = "f037b5b5831b0984535428ff0220ac3e61c32ad5" && echo "HEAD f037b5b5831b0984535428ff0220ac3e61c32ad5, checked" || { echo WRONG HEAD; exit 9; }
 HEAD f037b5b5831b0984535428ff0220ac3e61c32ad5, checked
 G1: 2026-12-27T11:24:57Z -> 2026-12-27T11:47:25Z exit 0: git checkout -f && [ "$(git rev-parse HEAD)" = f037b5b5831b0984535428ff0220ac3e61c32ad5 ] && bash ci_tools/deform-b12c/run.sh
+end 2026-12-27T11:47:29Z

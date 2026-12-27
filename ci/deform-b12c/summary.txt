@@ -1,4 +1,4 @@
-RUNNING deform-b12c: batch 1 of 1 since 2026-12-27T11:24:53Z
+DONE deform-b12c on f037b5b58: 1 commands run (exit codes below)
 G1 exit 0: git checkout -f && [ "$(git rev-parse HEAD)" = f037b5b5831b0984535428ff0220ac3e61c32ad5 ] && bash ci_tools/deform-b12c/run.sh
    GATE DMGHEAL: PASS
    GATE DMGHEAL: PASS
