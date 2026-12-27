@@ -1,4 +1,4 @@
-PARTIAL (line 9 done) reds-v3c-6b (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-6b.txt from claude/reds-full-jobs c7e3fb966b, run line by line from flyDiy/
+PARTIAL (line 10 done) reds-v3c-6b (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-6b.txt from claude/reds-full-jobs c7e3fb966b, run line by line from flyDiy/
 line 1: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3   [running]
 line 2: git checkout -q -f --detach a5d7d649bee8e0d25db41dbf9ed3c306165183da   [running]
 line 3: test "$(git rev-parse HEAD)" = a5d7d649bee8e0d25db41dbf9ed3c306165183da   [running]
@@ -8,7 +8,7 @@ line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DEFAUL
 line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TANKMOUNT,WS087,CLOCKBAKE,FLOATSCLASSIC-WATER,TAILSKIN,SEAPLANE   [running]
 line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=EDITFAST,PHONELAND,SNAPSHOTS,DMGDAMP,NACELLE,BRAKEDRAW   [running]
 line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NAMES,CARDFUZZ,FLIGHTQ,MOUNT,PICADDR,LIVERY   [running]
-line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,CITYCOOK,SIMWORKER-START,MIRROWN,VEHICLE,WATER   [not run yet]
+line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,CITYCOOK,SIMWORKER-START,MIRROWN,VEHICLE,WATER   [running]
 line 11: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPLAT,TIPROW,SINKVIS,ELEC,WINGSPLIT,WIRES   [not run yet]
 line 12: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BEACON   [not run yet]
 
@@ -37,8 +37,14 @@ FLIGHTQ: FAIL (1)
 MOUNT: PASS
 PICADDR: PASS
 LIVERY: PASS
+SITE: PASS
+CITYCOOK: PASS
+SIMWORKER-START: PASS
+MIRROWN: PASS
+VEHICLE: PASS
+WATER: PASS
 
-count so far: PASS 21 / FAIL 3 / NO VERDICT 0
+count so far: PASS 27 / FAIL 3 / NO VERDICT 0
 
 FAIL rows FLOATSCLASSIC-WATER:
   FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
@@ -250,4 +256,5 @@ out: claude/ci-results-reds-v3c-6b
 13:49:41 line 7 exit 1 1199 s
 13:52:41 line 8 exit 1 177 s
 13:55:10 line 9 exit 1 146 s
+13:56:12 line 10 exit 0 60 s
 
