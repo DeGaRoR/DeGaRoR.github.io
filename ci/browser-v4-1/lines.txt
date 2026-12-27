@@ -13,3 +13,5 @@ LINE 6 exit 0 | memory kills 0 | GATE lines: 2
 LINE 7/13 start 13:48:46: node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
 NOTE 13:51:48: the list's own line 2 (git checkout -q -f --detach <ref>) ran in this job's worktree, where my RUNNING/line-1 pushes had committed ci/browser-v4-1/; checking out the bare ref removed those committed files (gates.txt, head.txt, meta.txt, L01.log, the first part of lines.txt and run.log). All put back from the line-1 push b9fc283e03; no gate verdict was touched (the gates start at line 6).
 LINE 7 exit 1 | memory kills 0 | GATE lines: 1
+LINE 8/13 start 14:08:32: node tools/run_gates.js --no-build --jobs=1 --verbose --only=SPLAT
+LINE 8 exit 0 | memory kills 0 | GATE lines: 1
