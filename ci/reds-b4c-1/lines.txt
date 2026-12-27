@@ -1,2 +1,4 @@
 LINE 1/15 start 08:49:46: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
 LINE 1 exit 1 | memory kills 0 | GATE lines: 2
+LINE 2/15 start 08:49:54: node tools/build.js   # testing only, NEVER commit
+LINE 2 exit 0 | memory kills 0 | GATE lines: 0
