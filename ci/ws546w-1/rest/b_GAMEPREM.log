@@ -1,0 +1,11 @@
+$ (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=GAMEPREM   [HEAD 8fee50c6ff744ba8d9bc2615730e99efe924929a]
+=== GAMEPREM ===
+696 checks
+GATE GAMEPREM: PASS
+
+──────── summary ────────
+GAMEPREM  PASS    14.8 s
+total             14.8 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T21:53:43Z
