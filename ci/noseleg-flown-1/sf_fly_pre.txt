@@ -3,3 +3,9 @@ STAND stol__pre | settled pitch 2.292 deg | disc 0.479 m over the ground (PROPCL
 FLY   stol__pre ok   HOME > HOME            457 s | dep: turned 130.7 deg, roll 553 m in, lift-off 125.5 m | final 1367.6 m / 169.3 m, clear 5.8 m (ground) | td sink 1.56 m/s, 18.4 m/s, run 84 m, off 1 m | fuel 208 L
 FLY   stol__pre HOME > HOME: DONE, 1 legs, 1 ok (252 s)
 FLY   stol__pre ok   HOME > w15             676 s | dep: turned 130.7 deg, roll 553 m in, lift-off 125.5 m | final 1371.6 m / 352.5 m, clear 6 m (ground) | td sink 1.57 m/s, 18.4 m/s, run 84 m, off 0.9 m | fuel 205 L
+FLY   stol__pre ok   w15 > HOME             604 s | dep: turned 216.6 deg (U-turn), roll 109.6 m in, lift-off 115.8 m | final 1439.7 m / 144.6 m, clear 6.3 m (ground) | td sink 1.58 m/s, 18.3 m/s, run 89 m, off 0.6 m | fuel 200.1 L
+FLY   stol__pre HOME > w15 > HOME: DONE, 2 legs, 2 ok (1735 s)
+GEOM  cherokee__pre | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988 y -0.299 (twX -0.988, twY -0.299, twR 0.240) | deck at rest 3.610 deg | tail strike at 12.008 deg about the mains
+STAND cherokee__pre | settled pitch 2.749 deg | disc 0.277 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   cherokee__pre ok   HOME > HOME            463 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 1896.2 m / 173.9 m, clear 31.4 m (ground) | td sink 0.47 m/s, 30.1 m/s, run 478 m, off -1 m | fuel 62.3 L
+FLY   cherokee__pre HOME > HOME: DONE, 1 legs, 1 ok (376 s)
