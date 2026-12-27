@@ -1,5 +1,7 @@
-RUNNING discfree-1: step 2 done
+RUNNING discfree-1: step 3 done
 HEAD 11e4f12a194fb3df7767837ee9a87833df3d7bf5 (claude/discfree-1; parent d33acdc92a)
 
 step 1 (COMMITHYGIENE, before the build): exit 0; GATE COMMITHYGIENE: PASS
 step 2 (build): exit 0
+step 3 (_fades_check.js --selftest): exit 0; GATE FADES: PASS
+  mutant / INERT lines, word for word:
