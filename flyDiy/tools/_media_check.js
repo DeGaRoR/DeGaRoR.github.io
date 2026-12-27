@@ -548,8 +548,12 @@ const refs = collectRefs(files.filter(f => fs.existsSync(f)));
 const present = walkMedia(MEDIA);
 // SCENERY VERSIONS (ED-2, 25 Oct): media/scenery/<island>/index.json is the scenery editor's list of named versions - world_boot.js
 // fetches it by the island's id (no literal path to scan) - and it names its own version files (tools/scenery_version.js add)
-{ const WB = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'world_boot.js'), 'utf8');
-  const fetches = /getSync\('media\/scenery\/' \+ ISL_ID \+ '\/index\.json'\)/.test(WB);
+// (MEDIA-ADDR, 27 Dec: or through the build's content address, getSync(window.FLYDIY_ADDR('media/scenery/' + ISL_ID + '/index.json')))
+const sceneryIndexRead = WB => /getSync\('media\/scenery\/' \+ ISL_ID \+ '\/index\.json'\)/.test(WB) ||
+  /getSync\(\(window\.FLYDIY_ADDR \? window\.FLYDIY_ADDR\('media\/scenery\/' \+ ISL_ID \+ '\/index\.json'\) : 'media\/scenery\/' \+ ISL_ID \+ '\/index\.json'\)\)/.test(WB);
+const WB_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'world_boot.js'), 'utf8');
+{ const WB = WB_SRC;
+  const fetches = sceneryIndexRead(WB);
   for (const rel of present.filter(r => /^media\/scenery\/[a-z0-9_-]+\/index\.json$/.test(r))) {
     if (fetches && !refs.has(rel)) refs.set(rel, 'src/viewer/world_boot.js (SCN.versions)');
     let J = null; try { J = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) {}
@@ -559,20 +563,35 @@ const present = walkMedia(MEDIA);
 // (tools/thumb_bake.js { thumbs | heroes: { key: file } }), fetched by plane_thumb.js through a constant + 'index.json' (no
 // literal media/ path to scan), naming the folder's files; thumb_bake's whole bake prunes the folder to its list. Red since
 // THUMBS-ROUND3 (5 Nov) for want of this reading: 43 'orphans', every one of them named by the index
-{ const PT = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'plane_thumb.js'), 'utf8');
+// MEDIA-ADDR (27 Dec, PICADDR + PICHEAL): the lists' indexes stay at media/<dir>/index.json, and the game asks for them through
+// the build's content address (window.FLYDIY_ADDR: the same file, ?h=<8 hex>) - plane_thumb.js by its loadIndex(<CONST> +
+// 'index.json', ...) whose fetch is fetch(addr(file)), fiche_board.js by fetch(window.FLYDIY_ADDR(BAKED + 'index.json')).
+// The plain fetch(<CONST> + 'index.json') is read too. A reader that fetches the index by none of these reads nothing, and its
+// pictures are orphans (the selftest's two rows)
+function thumbsIndexRead(PT, dir) {
+  if (!PT.includes("'media/" + dir + "/'")) return false;
+  return /fetch\([A-Z]+ \+ 'index\.json'/.test(PT) || (/loadIndex\([A-Z]+ \+ 'index\.json'/.test(PT) && /function loadIndex\([^)]*\) \{\s*fetch\(addr\(file\)/.test(PT));
+}
+function fichesIndexRead(FB) {
+  if (!FB.includes("'media/fiches/'")) return false;
+  return /fetch\(BAKED \+ 'index\.json'\)/.test(FB) || /fetch\(\(window\.FLYDIY_ADDR \? window\.FLYDIY_ADDR\(BAKED \+ 'index\.json'\) : BAKED \+ 'index\.json'\)\)/.test(FB);
+}
+const PT_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'plane_thumb.js'), 'utf8');
+const FB_SRC = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'fiche_board.js'), 'utf8');
+{ const PT = PT_SRC;
   for (const dir of ['thumbs', 'heroes']) {
     const rel = 'media/' + dir + '/index.json';
     if (!present.includes(rel)) continue;
-    const fetched = PT.includes("'media/" + dir + "/'") && /fetch\([A-Z]+ \+ 'index\.json'/.test(PT);
+    const fetched = thumbsIndexRead(PT, dir);
     if (fetched && !refs.has(rel)) refs.set(rel, 'src/viewer/plane_thumb.js');
     let J = null; try { J = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) {}
     check(!!(J && J[dir] && typeof J[dir] === 'object'), `${rel} is a plane-picture index ({${dir}: {key: file}})`);
     if (fetched) for (const f of Object.values((J && J[dir]) || {})) { const r = 'media/' + dir + '/' + f; if (!refs.has(r)) refs.set(r, rel); } } }
 // PLANE-RENDERS R3: media/fiches/index.json, the official planes' baked fiches (tools/fiche_bake.js { fiches: { key: { pics: { view:
 // file } } } }), fetched by fiche_board.js the same way; its pictures are named by it
-{ const FB = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'fiche_board.js'), 'utf8'), rel = 'media/fiches/index.json';
+{ const FB = FB_SRC, rel = 'media/fiches/index.json';
   if (present.includes(rel)) {
-    const fetched = FB.includes("'media/fiches/'") && /fetch\(BAKED \+ 'index\.json'\)/.test(FB);
+    const fetched = fichesIndexRead(FB);
     if (fetched && !refs.has(rel)) refs.set(rel, 'src/viewer/fiche_board.js');
     let J = null; try { J = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8')); } catch (e) {}
     check(!!(J && J.fiches && typeof J.fiches === 'object'), `${rel} is a fiche index ({fiches: {key: {pics}}})`);
@@ -683,6 +702,22 @@ if (process.argv.includes('--selftest')) {
       const caught = fail.length > before;
       fail.length = before;
       return caught; }],
+    // MEDIA-ADDR: with the addressed reading in, a true orphan beside the lists' pictures is still red ...
+    ['an orphan dropped among the lists\' pictures (media/thumbs, media/fiches)', () => {
+      const before = fail.length;
+      checkStore(refs, present.concat(['media/thumbs/planted_orphan.webp', 'media/fiches/planted_orphan.webp']));
+      const caught = fail.length >= before + 2;
+      fail.length = before;
+      return caught; }],
+    // ... and a reader that stops asking for the index (no plain fetch, no loadIndex through addr, no FLYDIY_ADDR) reads nothing
+    ['the lists\' readers asking for no index (the pictures would be orphans)', () => {
+      const PT0 = PT_SRC.replace(/fetch\(addr\(file\)/g, 'fetch(file + 1').replace(/loadIndex\(([A-Z]+) \+ 'index\.json'/g, 'loadIndex($1 + \'x.json\'');
+      const FB0 = FB_SRC.replace(/FLYDIY_ADDR\(BAKED \+ 'index\.json'\)/g, 'FLYDIY_ADDR(BAKED)').replace(/fetch\(BAKED \+ 'index\.json'\)/g, 'fetch(BAKED)');
+      const live = thumbsIndexRead(PT_SRC, 'thumbs') && thumbsIndexRead(PT_SRC, 'heroes') && fichesIndexRead(FB_SRC);
+      return live && !thumbsIndexRead(PT0, 'thumbs') && !thumbsIndexRead(PT0, 'heroes') && !fichesIndexRead(FB0); }],
+    ['the scenery versions asked for by no index (its index would be an orphan)', () => {
+      const WB0 = WB_SRC.split("'/index.json'").join("'/versions.json'");
+      return sceneryIndexRead(WB_SRC) && !sceneryIndexRead(WB0); }],
     ['a scan that finds nothing at all', () => {
       const before = fail.length;
       checkStore(new Map(), []);
