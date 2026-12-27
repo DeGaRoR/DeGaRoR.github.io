@@ -7,3 +7,5 @@ line 1 start 2026-12-27T14:13:52Z
 line 1 end 2026-12-27T14:13:56Z exit 0
 line 2 start 2026-12-27T14:13:58Z
 line 2 end 2026-12-27T14:13:58Z exit 0
+line 3 start 2026-12-27T14:14:00Z
+line 3 STOPPED 2026-12-27T14:49:38Z after 2 of its 14 DERIVED planes (list:12, list:26 PASS) on * A0 REDS's order (Planes' jobs first, planes-dc3wheel-2 urgent); its log kept as line_3_part1_stopped.log; line 3 reruns whole when the job resumes (START=3)
