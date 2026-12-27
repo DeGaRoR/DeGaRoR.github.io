@@ -1,1 +1,24 @@
-RUNNING noseanchor-3a-cut since 2026-12-27T05:57:33Z at [CLOUD] WORKER-6: job.sh on 8edc0ff7d83e642966fa6192a69662aa2a2af126 as written (fix, then na_as_is, on STOL 113, Cherokee 109, Twin Otter v2 128; then NOSELEG, JOINPARITY, COMMITHYGIENE on 02d9334d9). steps.txt and xtree_*.txt fill as it goes.
+DONE noseanchor-3a-cut on 02d9334d9f0eea902cc5353b957df58dbebbdca2 (noseanchor) | d1b1d023449fed35a2f058e7794ad3df43c53deb (noseleg-1) | a9410bcc04208021e5d9afa1729c089bd654f63a (gate tree, COWL-FRAME)
+
+05:58:24 tree fix d1b1d023449fed35a2f058e7794ad3df43c53deb build exit 0
+05:58:44 tree na 02d9334d9f0eea902cc5353b957df58dbebbdca2 build exit 0
+06:13:10 xtree fix exit 0
+06:26:55 xtree na_as_is exit 0
+06:27:00 gates na exit 1
+
+== (1) the absent row changes nothing: noseanchor as is = noseleg-1
+  na_as_is vs fix: 3 same, 0 differ
+  cards: na_as_is 3, fix 3; errors: 0+0
+
+== gates, noseanchor:
+
+== NOSELEG rows:
+
+== xtree lines:
+SIG 113 34b19d467a1bc1dc | Cessna STOL | vertices 17522, pitch -0.1313, gy -1.0010, nose skin z 3.2100 axle [0.0000, -1.1499, 3.2820], noseCowl undefined, anchor undefined (fix, 272 s)
+SIG 109 afb50b0ffcda37f6 | PA-28 Cherokee | vertices 22261, pitch -0.0630, gy -0.9230, nose skin z 3.0000 axle [0.0000, -0.8927, 3.3020], noseCowl undefined, anchor undefined (fix, 282 s)
+SIG 128 7a74f3c4988f6977 | Twin Otter v2 | vertices 19800, pitch 0.0376, gy -1.5884, nose skin z 3.3800 axle [0.0000, -1.0539, 3.3320], noseCowl undefined, anchor undefined (fix, 312 s)
+SIG 113 34b19d467a1bc1dc | Cessna STOL | vertices 17522, pitch -0.1313, gy -1.0010, nose skin z 3.2100 axle [0.0000, -1.1499, 3.2820], noseCowl true, anchor undefined (na_as_is, 268 s)
+SIG 109 afb50b0ffcda37f6 | PA-28 Cherokee | vertices 22261, pitch -0.0630, gy -0.9230, nose skin z 3.0000 axle [0.0000, -0.8927, 3.3020], noseCowl true, anchor undefined (na_as_is, 262 s)
+SIG 128 7a74f3c4988f6977 | Twin Otter v2 | vertices 19800, pitch 0.0376, gy -1.5884, nose skin z 3.3800 axle [0.0000, -1.0539, 3.3320], noseCowl false, anchor undefined (na_as_is, 294 s)
+DONE-SUM
