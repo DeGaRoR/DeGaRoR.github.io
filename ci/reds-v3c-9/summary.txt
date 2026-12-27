@@ -1,13 +1,36 @@
-RUNNING - IN PROGRESS (4 of 5 lines done) - PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
+REDS V3C 9 DONE - PASS 5 / FAIL 4 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Scope (A0 REDS, 13:50 their time): file lines 1-6 of b4c/reds-v3c-9.txt only, up to the DMGGEAR line; lines 7+ (TREEWALK...) are reds-v3c-9b on another worker. Nothing skipped in this scope.
 
 BUILT              FAIL   | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
 COMMITHYGIENE      PASS
 DERIVED list:58    PASS
-DMGGEAR            not run yet
-SIMWORKER-PAGE     not run yet
-TERRAINMATCH       not run yet
-SKISARDENT         not run yet
-PARKED             not run yet
-PATCHWORKER        not run yet
+DMGGEAR            FAIL   | GATE DMGGEAR: FAIL
+    FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+    FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+    FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+    FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+    FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+SIMWORKER-PAGE     PASS
+TERRAINMATCH       FAIL   | GATE TERRAINMATCH: FAIL
+    FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+    FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+    FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+    FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+    FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+    FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+    FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+    FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+    FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+    FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+SKISARDENT         FAIL   | GATE SKISARDENT: FAIL (1)
+    FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+PARKED             PASS
+PATCHWORKER        PASS
