@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T20:41:02Z (UTC)
+- updated: 2026-12-27T20:48:07Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T20:41:02Z deform-archab DONE @3c9d338 (4 identical runs: shard 2 FAIL (3), others PASS); standing by
+- running: deform-mount5 (alone)
+- last progress: 2026-12-27T20:48:07Z deform-mount5 starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 20:40Z 27 Dec).
