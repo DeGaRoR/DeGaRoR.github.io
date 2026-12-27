@@ -1,9 +1,13 @@
 #!/bin/bash
 # lanes serialized after the OOM kills: BEFORE's rest after the AFTER lane; then every gate with no own GATE line or an OOM-killed child is run ONCE MORE ALONE; then the full DERIVED
 S=/workspace/w8state; G=/workspace/pip-out/ci/planes-piper-fl-1/gates
-while [ ! -f $S/pip/lane_after_done ] || [ ! -f $S/pip/fl_done ]; do sleep 30; done
 cd /workspace/wt-pip-before/flyDiy
-for g in STANDYIELD ENGUNITS NOSELEG; do echo "$g start $(date -u +%FT%TZ) (serialized)" >> $G/before_times.txt
+# STANDYIELD is light (~400 MB a shard): beside the AFTER lane's STANDYIELD; the heavy rest waits for the AFTER lane
+for g in STANDYIELD; do echo "$g start $(date -u +%FT%TZ) (beside the AFTER lane's STANDYIELD: light, ~400 MB)" >> $G/before_times.txt
+  node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=$g > $G/before_$g.log 2>&1; echo "## exit $?" >> $G/before_$g.log
+  echo "$g end $(date -u +%FT%TZ)" >> $G/before_times.txt; touch $S/pip/changed; done
+while [ ! -f $S/pip/lane_after_done ] || [ ! -f $S/pip/fl_done ]; do sleep 30; done
+for g in ENGUNITS NOSELEG; do echo "$g start $(date -u +%FT%TZ) (serialized)" >> $G/before_times.txt
   node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=$g > $G/before_$g.log 2>&1; echo "## exit $?" >> $G/before_$g.log
   echo "$g end $(date -u +%FT%TZ)" >> $G/before_times.txt; touch $S/pip/changed; done
 echo "## DERIVED list:109 (the card alone)" > $G/before_DERIVED109.log; node --max-old-space-size=6144 tools/_derived_check.js --planes list:109 >> $G/before_DERIVED109.log 2>&1; echo "## exit $?" >> $G/before_DERIVED109.log
