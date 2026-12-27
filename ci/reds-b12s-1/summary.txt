@@ -8,11 +8,11 @@ DMGCOMPOSITE PASS
 DMGSETTLE PASS
 DMGLOOK PASS
 DMGUPLOAD PASS [3 shards: PASS,PASS,PASS]
-DMGFALL (not run yet)
-DMGINST (not run yet)
-DMGOCCUPANT (not run yet)
-DMGPOD (not run yet)
+DMGFALL PASS
+DMGINST PASS
+DMGOCCUPANT PASS
+DMGPOD PASS
 DMGGLASS SKIPPED SKIPPED-BROWSER (_dmg_glass_check.js opens Chrome; node-only worker)
 DMGHEAL SKIPPED NOT RUN on A0's word (27 Dec ~11:5xZ): deform-b12c already read GATE DMGHEAL and its --selftest (claude/ci-results-deform-b12c)
 
-totals: PASS 9 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 / not run yet 4 of 15
+totals: PASS 13 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 of 15
