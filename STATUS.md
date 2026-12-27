@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
-- state: busy: truexg-1; then reds-tw-3, seedfix-2-cloud, the rest of reds-plk-3 (A0 REDS's order)
-- updated: 2026-12-27T07:22:47Z (UTC)
+- state: busy: truexg-1 (master side); then reds-tw-3, seedfix-2-cloud, the rest of reds-plk-3
+- updated: 2026-12-27T07:52:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: truexg-1 (from * A0 REDS) part 1 of 3 on 9fe28289a since 06:33Z (card gates)
-- last progress: 07:22Z reds-gc-3 DROPPED by A0 REDS (DROPPED @ b3c99fbdf); reds-tw-3 now right after truexg-1: estimate start ~08:00Z, end ~10:30-11:00Z (twbig by 13:30Z met); seedfix-2-cloud ~11:30Z
+- running job: truexg-1 (from * A0 REDS) part 1 of 3 on 9fe28289a since 06:33Z: card side done 07:45Z, master side running
+- last progress: 07:52Z truexg-1 card gates done (71 min, 37 GATE lines, no ENOSPC); master side ~70 min more -> ~09:00Z; then reds-tw-3 ~09:00-11:30Z (twbig by 13:30Z still met); seedfix-2-cloud ~11:30-12:15Z (may pass its 12:00 by a few minutes)
 - queue: 0a2. truexg-1 (from * A0 REDS): claude/ci-input-truex-g1 9fe28289a (master 129e7b9ce3 + planes-truex-1), A0's strike of 17 gates then ci_input/truexg/job.sh part 1 of 3 (37 gates, card | master); GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js, Chrome); out claude/ci-results-truexg-1 - RUNNING since 06:33Z; then reds-plk-3 resumes at line 10
 0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; right after truexg-1 (A0 REDS dropped reds-gc-3)
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after reds-tw-3 (A0 REDS's order) [due 12:00 was the Garage ask; A0 REDS put it third]
