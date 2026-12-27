@@ -1,1 +1,1 @@
-QUEUED 2026-12-27T19:20:27Z - turnpads-2 at [CLOUD] WORKER-9, right after t28-touched-C (running since 19:09Z; part ws565 now). SKIPPED-TIMING: PREMISES, PAVEMENT (each judges a wall-clock time). A RUNNING line will replace this when it starts.
+RUNNING turnpads-2 (PERF-LEAD WORKER, started 2026-12-27T19:51:10Z; ref 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0, job text t28/turnpads-2.txt at 0cb68e783)
