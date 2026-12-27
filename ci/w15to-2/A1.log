@@ -1,0 +1,148 @@
+===== LINE A1 (Tree A, budget 6784s) 2026-12-27T16:24:31Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SLOPETO,W15PRESET
+[run_gates] 0/3 jobs done · running W15PRESET 30 s, SLOPETO/0 30 s
+[run_gates] 0/3 jobs done · running W15PRESET 60 s, SLOPETO/0 60 s
+[run_gates] 0/3 jobs done · running W15PRESET 90 s, SLOPETO/0 90 s
+[run_gates] 0/3 jobs done · running W15PRESET 120 s, SLOPETO/0 120 s
+[run_gates] 0/3 jobs done · running W15PRESET 150 s, SLOPETO/0 150 s
+[run_gates] 0/3 jobs done · running W15PRESET 180 s, SLOPETO/0 180 s
+[run_gates] 0/3 jobs done · running W15PRESET 210 s, SLOPETO/0 210 s
+[run_gates] 0/3 jobs done · running W15PRESET 240 s, SLOPETO/0 240 s
+[run_gates] 0/3 jobs done · running W15PRESET 270 s, SLOPETO/0 270 s
+[run_gates] 0/3 jobs done · running W15PRESET 300 s, SLOPETO/0 300 s
+[run_gates] 0/3 jobs done · running W15PRESET 330 s, SLOPETO/0 330 s
+[run_gates] 0/3 jobs done · running W15PRESET 360 s, SLOPETO/0 360 s
+[run_gates] 0/3 jobs done · running W15PRESET 390 s, SLOPETO/0 390 s
+[run_gates] 0/3 jobs done · running W15PRESET 420 s, SLOPETO/0 420 s
+[run_gates] 0/3 jobs done · running W15PRESET 450 s, SLOPETO/0 450 s
+[run_gates] 0/3 jobs done · running W15PRESET 480 s, SLOPETO/0 480 s
+[run_gates] 0/3 jobs done · running W15PRESET 511 s, SLOPETO/0 510 s
+[run_gates] 0/3 jobs done · running W15PRESET 541 s, SLOPETO/0 541 s
+[run_gates] 0/3 jobs done · running W15PRESET 571 s, SLOPETO/0 571 s
+[run_gates] 0/3 jobs done · running W15PRESET 601 s, SLOPETO/0 601 s
+[run_gates] 0/3 jobs done · running W15PRESET 631 s, SLOPETO/0 631 s
+[run_gates] 0/3 jobs done · running W15PRESET 661 s, SLOPETO/0 661 s
+[run_gates] 0/3 jobs done · running W15PRESET 691 s, SLOPETO/0 691 s
+[run_gates] 0/3 jobs done · running W15PRESET 721 s, SLOPETO/0 721 s
+[run_gates] 0/3 jobs done · running W15PRESET 751 s, SLOPETO/0 751 s
+[run_gates] 0/3 jobs done · running W15PRESET 781 s, SLOPETO/0 781 s
+[run_gates] 0/3 jobs done · running W15PRESET 811 s, SLOPETO/0 811 s
+[run_gates] 0/3 jobs done · running W15PRESET 841 s, SLOPETO/0 841 s
+[run_gates] 0/3 jobs done · running W15PRESET 871 s, SLOPETO/0 871 s
+[run_gates] 0/3 jobs done · running W15PRESET 901 s, SLOPETO/0 901 s
+[run_gates] 0/3 jobs done · running W15PRESET 931 s, SLOPETO/0 931 s
+[run_gates] 0/3 jobs done · running W15PRESET 961 s, SLOPETO/0 961 s
+[run_gates] 0/3 jobs done · running W15PRESET 991 s, SLOPETO/0 991 s
+[run_gates] 0/3 jobs done · running W15PRESET 1021 s, SLOPETO/0 1021 s
+[run_gates] 0/3 jobs done · running W15PRESET 1051 s, SLOPETO/0 1051 s
+[run_gates] 0/3 jobs done · running W15PRESET 1081 s, SLOPETO/0 1081 s
+[run_gates] 1/3 jobs done · running W15PRESET 1111 s, SLOPETO/1 12 s
+[run_gates] 1/3 jobs done · running W15PRESET 1141 s, SLOPETO/1 42 s
+[run_gates] 1/3 jobs done · running W15PRESET 1171 s, SLOPETO/1 72 s
+[run_gates] 1/3 jobs done · running W15PRESET 1201 s, SLOPETO/1 102 s
+[run_gates] 1/3 jobs done · running W15PRESET 1231 s, SLOPETO/1 132 s
+[run_gates] 1/3 jobs done · running W15PRESET 1261 s, SLOPETO/1 162 s
+[run_gates] 1/3 jobs done · running W15PRESET 1291 s, SLOPETO/1 192 s
+[run_gates] 1/3 jobs done · running W15PRESET 1321 s, SLOPETO/1 222 s
+[run_gates] 1/3 jobs done · running W15PRESET 1351 s, SLOPETO/1 252 s
+[run_gates] 1/3 jobs done · running W15PRESET 1381 s, SLOPETO/1 282 s
+=== SLOPETO ===
+--- shard 0/2 (1098.8 s) ---
+SLOPETO: T-RUEX (list:50) and the heaviest listed taildragger: Spitfire (WIP) RA   GE (list:106), 2488 kg
+  fields: w15 746 m, nv_strip 150 m, w18 151 m, w16 176 m
+  T-RUEX @ nv_strip (150 m): rejected on the ground - though the end it chose fits (null)
+  FAIL T-RUEX @ nv_strip (150 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL T-RUEX @ nv_strip (150 m) b: at least 2.5 m over the ground at the far end  (over the end null m (+hdg, the roll from [10044.5,-11714.3]))
+  T-RUEX @ w18 (151 m): rejected on the ground - though the end it chose fits (null)
+  FAIL T-RUEX @ w18 (151 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL T-RUEX @ w18 (151 m) b: at least 2.5 m over the ground at the far end  (over the end null m (-hdg, the roll from [8125.6,117.6]))
+  T-RUEX @ w16 (176 m): rejected on the ground - though the end it chose fits (null)
+  FAIL T-RUEX @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase TAXI)
+  FAIL T-RUEX @ w16 (176 m) b: at least 2.5 m over the ground at the far end  (over the end null m (null, the roll from null))
+GATE SLOPETO: FAIL (6) [shard 0/2]
+[stderr]
+SHARD 0/2: 4 of 8 heavy jobs
+(exit code 1)
+--- shard 1/2 (283.8 s) ---
+tail @ nv_strip (150 m): rejected on the ground - though the end it chose fits (null)
+  FAIL tail @ nv_strip (150 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL tail @ nv_strip (150 m) b: at least 2.5 m over the ground at the far end  (over the end null m (+hdg, the roll from [10044.2,-11712.8]))
+  tail @ w18 (151 m): rejected on the ground - though the end it chose fits (null)
+  FAIL tail @ w18 (151 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL tail @ w18 (151 m) b: at least 2.5 m over the ground at the far end  (over the end null m (-hdg, the roll from [8142.7,94.1]))
+  FAIL tail @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase ABORT)
+  FAIL tail @ w16 (176 m) b: at least 2.5 m over the ground at the far end  (over the end null m (-hdg, the roll from [-582.4,-17165.3]))
+  FAIL tail @ w16 (176 m) c: whole (no structural failure, no propeller strike)  (broke true, prop false)
+GATE SLOPETO: FAIL (7) [shard 1/2]
+[stderr]
+SHARD 1/2: 4 of 8 heavy jobs
+(exit code 1)
+[run_gates] 2/3 jobs done · running W15PRESET 1411 s
+[run_gates] 2/3 jobs done · running W15PRESET 1441 s
+[run_gates] 2/3 jobs done · running W15PRESET 1471 s
+[run_gates] 2/3 jobs done · running W15PRESET 1501 s
+[run_gates] 2/3 jobs done · running W15PRESET 1531 s
+[run_gates] 2/3 jobs done · running W15PRESET 1561 s
+[run_gates] 2/3 jobs done · running W15PRESET 1591 s
+[run_gates] 2/3 jobs done · running W15PRESET 1622 s
+[run_gates] 2/3 jobs done · running W15PRESET 1652 s
+[run_gates] 2/3 jobs done · running W15PRESET 1682 s
+[run_gates] 2/3 jobs done · running W15PRESET 1712 s
+[run_gates] 2/3 jobs done · running W15PRESET 1742 s
+[run_gates] 2/3 jobs done · running W15PRESET 1772 s
+[run_gates] 2/3 jobs done · running W15PRESET 1802 s
+[run_gates] 2/3 jobs done · running W15PRESET 1832 s
+[run_gates] 2/3 jobs done · running W15PRESET 1862 s
+[run_gates] 2/3 jobs done · running W15PRESET 1892 s
+[run_gates] 2/3 jobs done · running W15PRESET 1922 s
+[run_gates] 2/3 jobs done · running W15PRESET 1952 s
+[run_gates] 2/3 jobs done · running W15PRESET 1982 s
+[run_gates] 2/3 jobs done · running W15PRESET 2012 s
+[run_gates] 2/3 jobs done · running W15PRESET 2042 s
+[run_gates] 2/3 jobs done · running W15PRESET 2072 s
+[run_gates] 2/3 jobs done · running W15PRESET 2102 s
+[run_gates] 2/3 jobs done · running W15PRESET 2132 s
+[run_gates] 2/3 jobs done · running W15PRESET 2162 s
+[run_gates] 2/3 jobs done · running W15PRESET 2192 s
+=== W15PRESET ===
+W15PRESET: 27 land strips of jolene, the C172 (the cooked world vs + a drawn set past the departure end)
+  ok (a) w2: the same line-up with a drawn set past its departure end  (roll at 943,-901 vs 943,-901, way -0.39,0.92 vs -0.39,0.92)
+  ok (a) xw_rough: the same line-up with a drawn set past its departure end  (roll at 824,-593 vs 824,-593, way -0.39,0.92 vs -0.39,0.92)
+  ok (a) HOME: the same line-up with a drawn set past its departure end  (roll at -153,617 vs -153,617, way 0.95,-0.31 vs 0.95,-0.31)
+  ok (a) w3: the same line-up with a drawn set past its departure end  (roll at -680,-2381 vs -680,-2381, way -0.97,-0.23 vs -0.97,-0.23)
+  ok (a) mn_strip: the same line-up with a drawn set past its departure end  (roll at 7278,-15317 vs 7278,-15317, way -0.54,-0.84 vs -0.54,-0.84)
+  ok (a) nv_strip: the same line-up with a drawn set past its departure end  (roll at 10066,-11738 vs 10066,-11738, way 0.95,-0.31 vs 0.95,-0.31)
+  -- tw_ski: no plain roll (never rolled), not judged
+  -- w5: no plain roll (never rolled), not judged
+  ok (a) w6: the same line-up with a drawn set past its departure end  (roll at -4122,-22132 vs -4122,-22132, way -0.86,0.52 vs -0.86,0.52)
+  ok (a) w7: the same line-up with a drawn set past its departure end  (roll at -3088,-23820 vs -3088,-23820, way -0.98,0.22 vs -0.98,0.22)
+  ok (a) w4: the same line-up with a drawn set past its departure end  (roll at -1316,-17598 vs -1316,-17598, way -0.66,-0.75 vs -0.66,-0.75)
+  ok (a) w8: the same line-up with a drawn set past its departure end  (roll at 4449,-16190 vs 4449,-16190, way 0.57,0.82 vs 0.57,0.82)
+  -- w1: no plain roll (never rolled), not judged
+  -- mt_strip: no plain roll (never rolled), not judged
+  ok (a) w9: the same line-up with a drawn set past its departure end  (roll at 4737,-20270 vs 4737,-20270, way -0.98,0.22 vs -0.98,0.22)
+  ok (a) w11: the same line-up with a drawn set past its departure end  (roll at 217,-15936 vs 217,-15936, way -0.27,0.96 vs -0.27,0.96)
+  ok (a) w12: the same line-up with a drawn set past its departure end  (roll at -3892,-15739 vs -3892,-15739, way -0.41,0.91 vs -0.41,0.91)
+  ok (a) w13: the same line-up with a drawn set past its departure end  (roll at 3201,-6056 vs 3201,-6056, way 0.14,-0.99 vs 0.14,-0.99)
+  ok (a) w14: the same line-up with a drawn set past its departure end  (roll at -4804,-13486 vs -4804,-13486, way 0.99,-0.14 vs 0.99,-0.14)
+  -- w15: no plain roll (never rolled), not judged
+  -- w16: no plain roll (never rolled), not judged
+  ok (a) w17: the same line-up with a drawn set past its departure end  (roll at 10957,-5630 vs 10957,-5630, way 0.57,0.82 vs 0.57,0.82)
+  ok (a) w18: the same line-up with a drawn set past its departure end  (roll at 8064,171 vs 8064,171, way 0.67,-0.74 vs 0.67,-0.74)
+  ok (a) w20: the same line-up with a drawn set past its departure end  (roll at -8439,-19265 vs -8439,-19265, way -0.99,-0.11 vs -0.99,-0.11)
+  ok (a) w21: the same line-up with a drawn set past its departure end  (roll at -8556,-19196 vs -8556,-19196, way -0.08,-1.00 vs -0.08,-1.00)
+  ok (a) w23: the same line-up with a drawn set past its departure end  (roll at -1568,-8151 vs -1568,-8151, way 0.08,-1.00 vs 0.08,-1.00)
+  ok (a) w24: the same line-up with a drawn set past its departure end  (roll at -4690,-15554 vs -4690,-15554, way -1.00,-0.09 vs -1.00,-0.09)
+  ok (b) w15 from the stand (the Gamer report): the same line-up point with the drawn set  (roll at 1040,-9049 vs 1040,-9049 (t 51 / 51 s))
+  FAIL (c) the same clutter as COOKED solids moves the line-up on at least one strip (the drawn set would have moved the old planner)  (0 of 21 moved)
+W15PRESET: 22 ok, 1 failed
+GATE W15PRESET: FAIL (1)
+(exit code 1)
+
+──────── summary ────────
+SLOPETO   FAIL  1098.8 s  [2 shards]
+W15PRESET FAIL  2196.2 s
+total           3295.0 s
+wall            2196.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+===== EXIT 1 2026-12-27T17:01:07Z

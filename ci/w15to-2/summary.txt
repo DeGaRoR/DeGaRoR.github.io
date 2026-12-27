@@ -1,4 +1,4 @@
-w15to-2: line A0 done 16:24:29
+w15to-2: line A1 done 17:01:07
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
@@ -6,3 +6,22 @@ Tree A: build rc 0 (testing only, never committed)
 
 == A0: ===== LINE A0 (Tree A, budget 6787s) 2026-12-27T16:24:28Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f
 ===== EXIT 0 2026-12-27T16:24:29Z
+== A1: ===== LINE A1 (Tree A, budget 6784s) 2026-12-27T16:24:31Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SLOPETO,W15PRESET
+  FAIL T-RUEX @ nv_strip (150 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL T-RUEX @ nv_strip (150 m) b: at least 2.5 m over the ground at the far end  (over the end null m (+hdg, the roll from [10044.5,-11714.3]))
+  FAIL T-RUEX @ w18 (151 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL T-RUEX @ w18 (151 m) b: at least 2.5 m over the ground at the far end  (over the end null m (-hdg, the roll from [8125.6,117.6]))
+  FAIL T-RUEX @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase TAXI)
+  FAIL T-RUEX @ w16 (176 m) b: at least 2.5 m over the ground at the far end  (over the end null m (null, the roll from null))
+GATE SLOPETO: FAIL (6) [shard 0/2]
+  FAIL tail @ nv_strip (150 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL tail @ nv_strip (150 m) b: at least 2.5 m over the ground at the far end  (over the end null m (+hdg, the roll from [10044.2,-11712.8]))
+  FAIL tail @ w18 (151 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED)
+  FAIL tail @ w18 (151 m) b: at least 2.5 m over the ground at the far end  (over the end null m (-hdg, the roll from [8142.7,94.1]))
+  FAIL tail @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase ABORT)
+  FAIL tail @ w16 (176 m) b: at least 2.5 m over the ground at the far end  (over the end null m (-hdg, the roll from [-582.4,-17165.3]))
+  FAIL tail @ w16 (176 m) c: whole (no structural failure, no propeller strike)  (broke true, prop false)
+GATE SLOPETO: FAIL (7) [shard 1/2]
+  FAIL (c) the same clutter as COOKED solids moves the line-up on at least one strip (the drawn set would have moved the old planner)  (0 of 21 moved)
+GATE W15PRESET: FAIL (1)
+===== EXIT 1 2026-12-27T17:01:07Z
