@@ -1,5 +1,5 @@
 reds-rrf-8 on 3774b173dfda0b20123646bda30abf49dc4914f7 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 11 of 14 lines done; updated 00:23:27Z
+RUNNING (WORKER-10, its own container, one lane): 12 of 14 lines done; updated 00:24:47Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -49,19 +49,19 @@ SKISEL PASS  | GATE SKISEL: PASS
 FREIGHT PASS  | GATE FREIGHT: PASS
 CESSNAVREF PASS  | GATE CESSNAVREF: PASS ; GATE CESSNAVREF: PASS
 MONOWHEEL PASS  | GATE MONOWHEEL: PASS
-BUGPILL pending (line 11)
-SKINMAT pending (line 11)
-TIPROW pending (line 11)
-FARSLOTS pending (line 11)
-FIT pending (line 11)
-DRYHULL pending (line 11)
-DRAFTING pending (line 11)
-SPITFIX pending (line 11)
-IDLEPROP pending (line 11)
-NAMES pending (line 11)
-WORLD pending (line 11)
-INTROSTATE pending (line 11)
-EVENWAIT pending (line 11)
+BUGPILL PASS  | GATE BUGPILL: PASS
+SKINMAT PASS  | GATE SKINMAT: PASS
+TIPROW PASS  | GATE TIPROW: PASS
+FARSLOTS PASS  | GATE FARSLOTS: PASS
+FIT PASS  | GATE FIT: PASS
+DRYHULL PASS  | GATE DRYHULL: PASS
+DRAFTING PASS  | GATE DRAFTING: PASS
+SPITFIX PASS  | GATE SPITFIX: PASS
+IDLEPROP PASS  | GATE IDLEPROP: PASS
+NAMES PASS  | GATE NAMES: PASS
+WORLD PASS  | GATE WORLD: PASS
+INTROSTATE PASS  | GATE INTROSTATE: PASS
+EVENWAIT PASS  | GATE EVENWAIT: PASS
 SKIN pending (line 12)
 WEATHER pending (line 12)
 RWYLIGHTS pending (line 12)
@@ -79,4 +79,4 @@ SIMWORKER-PLACE pending (line 13)
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
   FLIGHTSCRIPT SKIPPED-BROWSER
 
-counts so far: PASS 33 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+counts so far: PASS 46 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
