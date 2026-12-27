@@ -1,4 +1,4 @@
-RUNNING reds-b4c-6: batch 3 of 14 since 2026-12-27T09:07:19Z
+RUNNING reds-b4c-6: batch 4 of 14 since 2026-12-27T09:07:27Z
 BUILT FAIL | (no FAIL-shaped row; see G1.log)
 COMMITHYGIENE PASS
 TREECRASH (not run yet)
