@@ -26,3 +26,5 @@ Cessna STOL (builds/cessna_stol_2026-12-07.json)
   ok    CHOICE Cessna STOL: on the cowl with the cowl hidden = the fuselage's with it hidden, to the bit (largest difference 0.00e+0 m)
   ok    CHOICE Cessna STOL: and built again, the same, to the bit
   ok    KEPT  Cessna STOL: on the cowl the save writes s2Anchor 1 (1)
+  ok    KEPT  Cessna STOL: opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
+PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
