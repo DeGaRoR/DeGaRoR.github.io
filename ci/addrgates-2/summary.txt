@@ -119,3 +119,4 @@ GATE PLANETHUMB selftest: PASS (15 of 15 caught)
 GATE MEDIA: FAIL
 ===== EXIT 1 2026-12-27T15:01:49Z
 -- WORKER-2: end 2026-12-27T15:01:52Z; OOM kills: 0
+-- WORKER-2's note: MEDIA's one FAIL row names handbook.d79f29c5.js, the chunk THIS test build wrote (the tree as committed holds: flyDiy/handbook.77c5e16d.js ); a tree committed without its (built) commit reads this red after a local build, as BUILT does
