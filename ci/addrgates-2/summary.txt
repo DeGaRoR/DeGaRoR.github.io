@@ -1,4 +1,4 @@
-addrgates-2: line 7/8 done 15:01:43
+addrgates-2: line 8/8 done 15:01:49
 -- JOB addrgates-2 (A0 REDS): b4c/addrgates-2.txt from claude/reds-full-jobs d9f2580d7, its lines after the checkout and HEAD check, in order
 -- ref 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed
 
@@ -98,3 +98,23 @@ GATE CANDIDATES: PASS
 == L07.log: ===== LINE 7/8 2026-12-27T15:01:43Z: node tools/_plane_thumb_check.js --selftest
 GATE PLANETHUMB selftest: PASS (15 of 15 caught)
 ===== EXIT 0 2026-12-27T15:01:43Z
+== L08.log: ===== LINE 8/8 2026-12-27T15:01:46Z: node tools/_media_check.js --selftest
+  --selftest: breaking each rule in turn
+  selftest caught  an official plane with no fiche (WS-073)
+  selftest caught  an official plane with no picture (WS-073)
+  selftest caught  a manifest referencing a file that is not on disk
+  selftest caught  an orphan file no manifest references
+  selftest caught  an orphan dropped among the lists' pictures (media/thumbs, media/fiches)
+  selftest caught  the lists' readers asking for no index (the pictures would be orphans)
+  selftest caught  the scenery versions asked for by no index (its index would be an orphan)
+  selftest caught  a scan that finds nothing at all
+  selftest caught  base64 creeping back into a manifest
+  selftest caught  an artifact too heavy on the wire
+  selftest caught  one build step that grows the page too much
+  selftest caught  the gzip measure on a real page
+  selftest caught  a chunk index.html names removed from the tree
+  selftest caught  a data: payload past what the fonts cost
+  5279 references from 121 manifests, 5279 files in media/ · index.html 21.73 MiB, 7.32 MiB gzipped (budget 7.5), +150.8 KB over HEAD (budget 307.2 KB), data: 118 KB (budget 400)
+  FAIL index.html names handbook.d79f29c5.js: not tracked by git (git add it with the (built) commit - quote the glob so the old chunk's deletion goes in too)
+GATE MEDIA: FAIL
+===== EXIT 1 2026-12-27T15:01:49Z
