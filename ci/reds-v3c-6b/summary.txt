@@ -1,4 +1,4 @@
-PARTIAL (line 12 done) reds-v3c-6b (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-6b.txt from claude/reds-full-jobs c7e3fb966b, run line by line from flyDiy/
+DONE reds-v3c-6b (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-6b.txt from claude/reds-full-jobs c7e3fb966b, run line by line from flyDiy/
 line 1: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3   [running]
 line 2: git checkout -q -f --detach a5d7d649bee8e0d25db41dbf9ed3c306165183da   [running]
 line 3: test "$(git rev-parse HEAD)" = a5d7d649bee8e0d25db41dbf9ed3c306165183da   [running]
@@ -249,6 +249,8 @@ FAIL rows BRAKEDRAW:
 
 FAIL rows FLIGHTQ:
   FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+
+REDS V3C 6B DONE: PASS 34 / FAIL 3 / NO VERDICT 0
 
 == meta:
 sha: a5d7d649bee8e0d25db41dbf9ed3c306165183da
