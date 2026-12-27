@@ -2,3 +2,4 @@ tree A HEAD e794746babfa5c2f2dcdc1a4ec8e3b4f420ab020 22:25:03Z
 tree B HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0 22:25:16Z
 L1 build A exit 0 22:25:20Z
 L2 build B exit 0 22:25:25Z
+L3 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad/w_st2A/flyDiy --b=/tmp/claude-0/s/877877209957/scratchpad/w_st2B/flyDiy --tier=core --ids=ROUTE,DESTTO,FLIGHTQ,ALTIPORT,GLIDE,SLOPE,ONEWAYLAND,MONOWHEEL,SAILPLANE,STRIPSURF,SOFTGROUND,PILOTACT,FINALCLEAR,PLAN,SPAWNSEAT,GEN,SPECFIX,JOINPARITY,GENPAIRS,SAVE,PARKED,FLEX,FLOATS,WATER --jobs=2 --out=/tmp/claude-0/s/877877209957/scratchpad/out_st2/ci/steer2-b/raw_b1 22:25:27Z
