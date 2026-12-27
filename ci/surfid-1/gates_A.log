@@ -214,3 +214,147 @@ sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky
 GATE LIGHT: PASS
 [run_gates] 23/28 jobs done · running PREMISES 36 s, SCENERYED 18 s
 [run_gates] 23/28 jobs done · running PREMISES 66 s, SCENERYED 48 s
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== WATERRAMP ===
+1 THE ROW
+  ok   the catalogue has marine/seaplane ramp  (marine/trestle pier, marine/trestle pier, long, marine/landing float, marine/seaplane float, marine/boat harbour floats, marine/breakwater, marine/breakwater, light, marine/wharf deck, marine/wharf deck, small, marine/net pens, marine/net pens, large, marine/seaplane ramp)
+  ok   its ground is a slip (the world cut to its deck)
+  ok   its knobs reach the editor (width, platform, height, slope, toe, material)
+  ok   it takes no lot dressing (no fence round a ramp)
+  ok   the defaults: a 15 x 12 m platform 1.2 m over the water, 1 in 9 to 1.0 m under it  (slope 19.80 m)
+  ok   concrete: it builds, no NaN, a lamp list  (152 triangles in steel + slab)
+  ok   concrete: only the slab and the steel bollards draw  (steel, slab)
+  ok   concrete: two draws, a few hundred triangles at most  (2 draws, 152 tris)
+  ok   timber: it builds, no NaN, a lamp list  (384 triangles in steel + slab + planks)
+  ok   timber: only the slab, the planks and the steel bollards draw  (steel, slab, planks)
+  ok   the ramp's concrete (the house kit's scanned set) is as bright as the island's aprons, within 15 %  (luma: aprons 104, ramp 103, its flat stand-in 106 (the old flat 159))
+  ok   the deck's materials are the world's ground (hitGround) - and the pontoons' are not
+  ok   both obstacle rasters (shapeOf, packedShape) skip the world's ground
+  ok   the island (jolene) loads
+  ok   the island's record ships one seaplane ramp (site ws131_ramp)  (-2739.2, -2748.5)
+2 THE SURFACE
+  ok   the ramp is placed and its ground is cut  ()
+  ok   no issue (the toe is in the water)  ()
+  ok   the ramp reads the sea (level 0)  (0.000)
+  ok   the cut: the platform 1.2 m over the water, the toe 1.0 m under  (1.200 / -1.000)
+  ok   the ground under the deck IS the drawn deck (207 points on three lines; drawn 2 cm over it)  (worst 2.0 cm at u -2.6 v 5.5)
+  ok   the platform is level and the slope 1 in 9  (flat 0.0000000 m, slope 1 in 9.00)
+  ok   the deck is PAVED to the wheels  (207 of 207)
+  ok   the water stands over the toe and past it, the platform is dry  (water 0.00 at the toe, -Infinity on the platform)
+  ok   the solver's ceiling over the ramp is never under its ground (300 rectangles)  (least margin 0.0000 m)
+  ok   2c the island's ramp has room: nothing of the record within 40 m of its deck (the town on), a road within 60 m, no issue  (nearest 1281 m, road 58 m)
+2b THE DRAWN GROUND AND THE FIRST WORLD
+  ok   (a) the drawn ground (2 m and 0.5 m lattices, both phases) never stands over the deck: the cut is flat 3.0 m past it  (7280 points, 0 over; the highest -2.0 cm vs the deck at lattice 0.5 / 0 / 16.6 / 6.2)
+  FAIL (b) composed with NO generator (the boot's first world, the lazy kit not in), the ground is the same cut  (largest difference 6.0031 mm)
+  ok   (b) ...and the item itself waits for its kit (nothing drawn without it)
+  ok   (b) the core's slipway profile and the kit's are twins (the preset and two wild ones)
+  ok   (d) with the island's own record round it (the stills' spot, town plots beside it), no plot stands on the deck or its apron  (2 plots within 80 m, 0 on it)
+  ok   (c) nothing grows on the deck: the cover is killed on every point of it (both of the query's laws)  (455 points, 0 where it may grow)
+3 INTO THE WATER
+  ok   the card is an amphibian: floats with four wheels (mains on the steps, one in each bow)
+  ok   the amphibian rolls from the platform down the slope and floats off past the toe  (afloat 12.0 m past the toe at 19.0 s)
+  ok   upright all the way, nothing broken  (roll 1.2 deg, pitch -7.3..2.1 deg, 2.87 m/s at most on the ramp)
+4 OUT OF THE WATER
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.3 deg)
+GATE WATERRAMP: FAIL (1)
+(exit code 1)
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (5.8 s)
+  318 checks
+GATE SCENERYED: PASS
+[run_gates] 25/28 jobs done · running PREMRASTER 21 s, GROUNDCEIL 4 s
+[run_gates] 25/28 jobs done · running PREMRASTER 51 s, GROUNDCEIL 34 s
+[run_gates] 25/28 jobs done · running PREMRASTER 81 s, GROUNDCEIL 64 s
+[run_gates] 25/28 jobs done · running PREMRASTER 111 s, GROUNDCEIL 94 s
+[run_gates] 25/28 jobs done · running PREMRASTER 141 s, GROUNDCEIL 124 s
+[run_gates] 25/28 jobs done · running PREMRASTER 171 s, GROUNDCEIL 154 s
+=== PREMRASTER ===
+PASS the raster is on when asked for (groundRaster)
+FAIL and off by default (the analytic ground, the same bits)
+PASS the raster and the analytic ground both answer, a number at every one of 178941 points
+PARKED (the user, 20 Dec) the raster against the analytic ground (limits 2 / 10 / 60 mm), 178941 points: p50 0.000 mm, p99 2.42 mm, p99.9 10.0 mm, worst 106.1 mm (ramp w6:standpad)
+PASS the stand's pad reads its level (30.600 m): 0.0e+0 m at 400 points round it
+  the raster: 3875 tiles baked (1 m 1421, 0.25 m 692, 0.5 m 273, 0.2222222222222222 m 1320, 0.8888888888888888 m 152, 0.4444444444444444 m 17), 59644 tiles the ground itself, 50.3 MB, 18564 evicted, 3.21 ms a tile
+PASS the ceiling bounds the raster's ground: 284 rectangles, 509940 points, 0 above it
+PASS a composition takes its own cap (rasterCap 2097152 B)
+PASS the 2 MB cache answers as the 48 MB one, bit for bit: 66792 reads, 0 differ (24865 evicted, 2.04 MB held)
+PASS the cache is an LRU: the stand's OWN tile, read between every two of a sweep's reads (15180 reads, 7162 evictions), is made 1 time(s) (at most once: its first read)
+PASS and the row sees the old cache: oldest-in first (the core's hit path without its move to the head), the stand's tile is made 149 time(s) (> 10)
+  (advisory) the sweep alone makes 7262 tiles, with the stand's reads 7266: 4 more (live 00457e2f31: 0 more of 7120; the stand's first make + 3 moved evictions since zones-1 dd4e5fe868's 13 strip stands)
+PASS the surface and exclude indexes answer as the scans on 1336025 points (0 surface, 0 exclude differ)
+  surfaceAt 185 -> 32 ms, excludeAt 504 -> 26 ms (90 k points, 4 m round the stand)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMRASTER: FAIL
+(exit code 1)
+[run_gates] 27/28 jobs done · running GROUNDCEIL 184 s
+[run_gates] 27/28 jobs done · running GROUNDCEIL 214 s
+[run_gates] 27/28 jobs done · running GROUNDCEIL 244 s
+[run_gates] 27/28 jobs done · running GROUNDCEIL 274 s
+[run_gates] 27/28 jobs done · running GROUNDCEIL 304 s
+[run_gates] 27/28 jobs done · running GROUNDCEIL 334 s
+[run_gates] 27/28 jobs done · running GROUNDCEIL 364 s
+=== GROUNDCEIL ===
+FAIL the raster on in one world, off in the other
+PASS raster on: the ceiling bounds the ground: 1731 boxes, 4322969 points, 0 above it
+PASS raster on: the bound lowered by 1 cm is red on 81 boxes (the check sees a centimetre)
+PASS raster on: the new ceiling is never above the old one (1304 boxes lower, 427 the same)
+PASS raster on: the tight ceiling is lower on 1304 of 1731 boxes
+PASS raster off: the ceiling bounds the ground: 1731 boxes, 4322969 points, 0 above it
+PASS raster off: the bound lowered by 1 cm is red on 81 boxes (the check sees a centimetre)
+PASS raster off: the new ceiling is never above the old one (1304 boxes lower, 427 the same)
+FAIL raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)
+PASS w15, a C172's box along the strip: the ceiling over the ground median 0.27 m (the old 3.65 m), at most 0.59 m
+PASS every bush strip's stoneMax bounds its stones: 26 strips, the tallest sampled 0.174 m, 0 over
+PASS a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames and every node at the end the same bits with the tight ceiling as with the old (0 differ; cg 1109.9688, 281.3597, -9084.5274)
+PASS and it reads the ground less: 338850 node reads against 7004436 (5 %), 5738 ms against 11318 ms
+PASS a C172 at w15: full power, lift-off (frame 1397, 31.1 m/s), the throttle closed, touchdown (frame 1552, 29.7 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low: leaves it at frame 1844; the skip at the ceiling itself, no 3 cm: the same)
+PASS a Cub on skis at tw_ski: full power, lift-off (frame 944, 19.4 m/s), the throttle closed, touchdown (frame 1153, 20.2 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the skis never skipped: the same)
+(exit code null)
+=== COOKRETRY ===
+  ok   the missing cell's ground 1 cm off is seen (worst 10.01 mm, step 10.01 mm)
+  ok   the old rule (no catch of a cell's own) loses every cell to one refusal, and is seen (page 0, flight worker 0 cells)
+GATE COOKRETRY: PASS
+=== DUST ===
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 6.3 s
+GATE DUST: PASS
+=== MUDLADDER ===
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (43 s, 57 checks)
+GATE MUDLADDER: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   542.2 s  [4 shards]
+TOUR      PASS  1293.9 s  [4 shards]
+VEHICLE   PASS     9.8 s
+TOW       FAIL   328.8 s  [3 shards]
+TRAILER   PASS   260.0 s
+TESTFIELD PASS   130.4 s
+DMGDRIVE  PASS   611.8 s
+DMGNOSEOVER PASS    71.8 s
+GRASSSIDES PASS    19.6 s
+LOOKS     PASS    10.5 s
+LIGHT     PASS    11.8 s
+PREMISES  PASS    92.7 s
+WATERRAMP FAIL    54.0 s
+SCENERYED PASS    57.4 s
+PREMRASTER FAIL   172.0 s  [1 row PARKED]
+GROUNDCEIL FAIL   389.7 s
+COOKRETRY PASS   218.5 s
+DUST      PASS     6.4 s
+MUDLADDER PASS    43.1 s
+FLOATSCLASSIC PASS    25.8 s
+total           4350.2 s
+wall            3808.8 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
