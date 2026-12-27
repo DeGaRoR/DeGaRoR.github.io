@@ -1,0 +1,1 @@
+QUEUED floatcg2-2 (WORKER-8, from * Planes · fleet fixes, 2026-12-27T03:52:55Z): claude/ci-input-floatcg2-2 @ 42ef0250930f9dbbd77ee9a1c2fea36db211f390, from flyDiy/: bash ci_input/floatcg2/job.sh /tmp/fcg2_out (~70 min). Starts after reds-plk-3 (running, line 4 of 13) and seedfix-2-cloud (A0 REDS, short, due 12:00); reds-gc-3 then waits for it. A0 REDS can move it.
