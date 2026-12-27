@@ -6,3 +6,4 @@
 14:13:29 old: step 4 twR list rc 0 (55 planes)
 14:14:05 new: step 1 real_check dc3r --quick rc 0
 14:21:37 new: step 4 twR list rc 0 (55 planes)
+14:21:40 step 5: flagged files: none

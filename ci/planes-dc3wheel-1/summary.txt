@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-1: steps 1 and 4 done 14:21:37
+PARTIAL planes-dc3wheel-1: steps 1, 4, 5 done 14:21:40; step 3 (the full dc3r runs) next
 -- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
 -- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
 
@@ -10,6 +10,7 @@ PARTIAL planes-dc3wheel-1: steps 1 and 4 done 14:21:37
 14:13:29 old: step 4 twR list rc 0 (55 planes)
 14:14:05 new: step 1 real_check dc3r --quick rc 0
 14:21:37 new: step 4 twR list rc 0 (55 planes)
+14:21:40 step 5: flagged files: none
 
 == step 4: spec.gear.twR per plane (list != legacy, with a .json file): OLD -> NEW, flagged where they differ
      1 Piper Cub                          0.08       -> 0.08      
