@@ -1,0 +1,6 @@
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"510bdeacf99031a0","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"acb2e842b596194a","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"5c88e07bf4bc0e54","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"510bdeacf99031a0","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"cert","m":"tilt","y":840,"b":19,"br":["WB-WF","WB-WF","WF-S0BL","WR-WB","WF-WB","WR-WB","WR-WB","WB-WR","WB-WB","WB-WB","AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR"],"h":"ececc3713b99dc20","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"cert","m":"crash","y":1896,"b":9,"br":["AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR"],"h":"142ef25170114107","fin":true}
