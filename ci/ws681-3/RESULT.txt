@@ -1,0 +1,7 @@
+ws681-3 (RUNNING): claude/perf-ws681-3 = 4a5cce514ecaa3c51cf73086686fc934dc1355d4 (on claude/ready/deform-spawngrace-2 = 5297af921). Build OK, local only
+(a708737699a7). GATE ARMLOAD: FAIL, 1 row (armload_4a5cce5.log line 20), the same as b301fad's:
+  "FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded" - the Cub (b) (the NASA point) armed 1800 / 1800 new and old.
+  Every case's bit row PASSES with the same hashes as b301fad (C172R a dc831a75a69b8bed ... DC-3 c 114d23957e55bdc5); the mutant differs 9 of 9.
+  Why the Cub (b) stays armed (from b301fad's count core, ci/ws681-2/cub_b_member.txt): the load pass, member #137 wing WR-S1TR, whole, at 0.544 of its
+  compression cap on 3595 of 3600 frames - the wreck rests on that wing.
+STANDYIELD (4 shards) is running; then FLATPOST, BEAMSIMD, DMGOCCUPANT, DMGHULL, DMGPLOUGH.
