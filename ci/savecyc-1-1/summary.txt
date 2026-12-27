@@ -1,2 +1,5 @@
-RUNNING savecyc-1-1: started 21:03 UTC
+RUNNING savecyc-1-1: 21:03:55 build exit 0 (21:04:21; census rows so far: 0)
 -- JOB savecyc-1 shard 1 of 6 (A0 REDS): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e; fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); bash ci_input/savecyc/job.sh ../ci/savecyc-1-1/res 1 6 (whole job under timeout 6600 s)
+
+21:03:51 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 1 of 6
+21:03:55 build exit 0
