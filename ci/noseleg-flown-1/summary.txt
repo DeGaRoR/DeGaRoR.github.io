@@ -1,1 +1,1 @@
-QUEUED noseleg-flown-1 (* Planes · fleet fixes) on WORKER-4: at 01:14Z A0's new order put it FIRST after reds-rrf-1 (running, line 13 of 15), ahead of recut4-merge-2, reds-sb-1, reds-plk-1, reds-na-1, planes-dc3name-g1. Own container, no helper. Input 7f9b783704, job.sh read.
+RUNNING noseleg-flown-1 (* Planes · fleet fixes, Brutus-4) on WORKER-4 since 01:21Z; partials every 10 min
