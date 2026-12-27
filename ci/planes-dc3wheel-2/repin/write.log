@@ -1,1 +1,14 @@
 ### node tools/_realband_check.js --write --only="dc3r" --reason="dc3r only, two parts (A0 + REDS, 27 Dec): (1) an older drift already on live 129e7b9ce3 since the 23 Dec baseline (d280d41971): L/D 14.68 -> 14.55, Vmax -1.6 km/h, TO grass 208 -> 214 m at min; cause being bisected (planes-dc3wheel-2); (2) b11 twbig-1: the tail wheel flown at its drawn 0.385 m (the 0.25 clamp lifted for big planes): L/D 14.55 -> 14.33, Vmax -3.6 km/h, TO +21 m at gross, height -8.3 cm, empty +8.5 kg. pc6 not touched."
+wrote 11 figures:
+  dc3r height 5.48791 -> 5.40006
+  dc3r min.V75 317.739 -> 312.881
+  dc3r typ.V75 316.648 -> 311.75
+  dc3r mtow.V75 312.755 -> 307.917
+  dc3r min.Vmax 353.28 -> 348.088
+  dc3r typ.Vmax 352.564 -> 347.342
+  dc3r mtow.Vmax 349.993 -> 344.813
+  dc3r min.LD 14.6824 -> 14.3297
+  dc3r typ.LD 14.6824 -> 14.3297
+  dc3r mtow.LD 14.6824 -> 14.3297
+  dc3r mtow.TOgrass 345 -> 365
+## write exit 0

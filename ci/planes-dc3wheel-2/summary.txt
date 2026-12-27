@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:16Z
+PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:18Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
@@ -494,46 +494,46 @@ gear gen.drag.gear        0.671483      0.671483      0.671483      0.671483    
 gear gen.gearDCdA         0.413059      0.413059      0.413059      0.413059      0.413059      0.413059      0.413059      0.413059      0.484725      0.484725      0.413059      0.413059      0.484725      0.484725      0.484725
 
 PC-6 (pc6) --quick:
-height m                     3.664         3.664         3.623         3.623         3.623         3.623         3.623                                     3.623                                                                      
-Vs min                       73.36         73.36         73.72         73.72         73.72         73.72         73.72                                     73.72                                                                      
-V75 min                     262.26        262.26        261.42        261.42        261.42        261.42        261.42                                    261.42                                                                      
-Vmax min                    290.92        290.92        290.01        290.01        290.01        290.01        290.01                                    290.01                                                                      
-roc min                     16.665        16.665        16.476        16.476        16.476        16.476        16.476                                    16.476                                                                      
-LD min                      11.819        11.819        11.778        11.778        11.778        11.778        11.778                                    11.778                                                                      
-TOgrass min                     52            52            53            53            53            53            53                                        53                                                                      
-Vs typ                       76.26         76.26         76.60         76.60         76.60         76.60         76.60                                     76.60                                                                      
-V75 typ                     261.84        261.84        261.00        261.00        261.00        261.00        261.00                                    261.00                                                                      
-Vmax typ                    290.63        290.63        289.72        289.72        289.72        289.72        289.72                                    289.72                                                                      
-roc typ                     15.279        15.279        15.117        15.117        15.117        15.117        15.117                                    15.117                                                                      
-LD typ                      11.819        11.819        11.778        11.778        11.778        11.778        11.778                                    11.778                                                                      
-TOgrass typ                     59            59            62            62            62            62            62                                        62                                                                      
-Vs mtow                     105.78        105.78        105.82        105.82        105.82        105.82        105.82                                    105.82                                                                      
-V75 mtow                    252.69        252.69        251.95        251.95        251.95        251.95        251.95                                    251.95                                                                      
-Vmax mtow                   284.42        284.42        283.59        283.59        283.59        283.59        283.59                                    283.59                                                                      
-roc mtow                     6.565         6.565         6.552         6.552         6.552         6.552         6.552                                     6.552                                                                      
-LD mtow                     11.819        11.819        11.778        11.778        11.778        11.778        11.778                                    11.778                                                                      
-TOgrass mtow                   267           267           275           275           275           275           275                                       275                                                                      
+height m                     3.664         3.664         3.623         3.623         3.623         3.623         3.623         3.623                       3.623                                                                      
+Vs min                       73.36         73.36         73.72         73.72         73.72         73.72         73.72         73.72                       73.72                                                                      
+V75 min                     262.26        262.26        261.42        261.42        261.42        261.42        261.42        261.42                      261.42                                                                      
+Vmax min                    290.92        290.92        290.01        290.01        290.01        290.01        290.01        290.01                      290.01                                                                      
+roc min                     16.665        16.665        16.476        16.476        16.476        16.476        16.476        16.476                      16.476                                                                      
+LD min                      11.819        11.819        11.778        11.778        11.778        11.778        11.778        11.778                      11.778                                                                      
+TOgrass min                     52            52            53            53            53            53            53            53                          53                                                                      
+Vs typ                       76.26         76.26         76.60         76.60         76.60         76.60         76.60         76.60                       76.60                                                                      
+V75 typ                     261.84        261.84        261.00        261.00        261.00        261.00        261.00        261.00                      261.00                                                                      
+Vmax typ                    290.63        290.63        289.72        289.72        289.72        289.72        289.72        289.72                      289.72                                                                      
+roc typ                     15.279        15.279        15.117        15.117        15.117        15.117        15.117        15.117                      15.117                                                                      
+LD typ                      11.819        11.819        11.778        11.778        11.778        11.778        11.778        11.778                      11.778                                                                      
+TOgrass typ                     59            59            62            62            62            62            62            62                          62                                                                      
+Vs mtow                     105.78        105.78        105.82        105.82        105.82        105.82        105.82        105.82                      105.82                                                                      
+V75 mtow                    252.69        252.69        251.95        251.95        251.95        251.95        251.95        251.95                      251.95                                                                      
+Vmax mtow                   284.42        284.42        283.59        283.59        283.59        283.59        283.59        283.59                      283.59                                                                      
+roc mtow                     6.565         6.565         6.552         6.552         6.552         6.552         6.552         6.552                       6.552                                                                      
+LD mtow                     11.819        11.819        11.778        11.778        11.778        11.778        11.778        11.778                      11.778                                                                      
+TOgrass mtow                   267           267           275           275           275           275           275           275                         275                                                                      
 
 PA-18 floats (pa18f) --quick:
-height m                     3.435         3.435         3.435         3.435         3.435         3.435         3.435                                     3.435                                                                      
-Vs min                       66.37         66.37         66.37         66.37         66.37         66.37         66.37                                     66.37                                                                      
-V75 min                     155.90        155.90        155.90        155.90        155.90        155.90        155.90                                    155.90                                                                      
-Vmax min                    177.39        177.39        177.39        177.39        177.39        177.39        177.39                                    177.39                                                                      
-roc min                      5.376         5.376         5.376         5.376         5.376         5.376         5.376                                     5.376                                                                      
-LD min                       8.341         8.341         8.341         8.341         8.341         8.341         8.341                                     8.341                                                                      
-TOgrass min                    105           105           105           105           105           105           105                                       105                                                                      
-Vs typ                       68.13         68.13         68.13         68.13         68.13         68.13         68.13                                     68.13                                                                      
-V75 typ                     155.16        155.16        155.16        155.16        155.16        155.16        155.16                                    155.16                                                                      
-Vmax typ                    176.97        176.97        176.97        176.97        176.97        176.97        176.97                                    176.97                                                                      
-roc typ                      4.981         4.981         4.981         4.981         4.981         4.981         4.981                                     4.981                                                                      
-LD typ                       8.341         8.341         8.341         8.341         8.341         8.341         8.341                                     8.341                                                                      
-TOgrass typ                    112           112           112           112           112           112           112                                       112                                                                      
-Vs mtow                      74.40         74.40         74.40         74.40         74.40         74.40         74.40                                     74.40                                                                      
-V75 mtow                    151.81        151.81        151.81        151.81        151.81        151.81        151.81                                    151.81                                                                      
-Vmax mtow                   175.06        175.06        175.06        175.06        175.06        175.06        175.06                                    175.06                                                                      
-roc mtow                     3.752         3.752         3.752         3.752         3.752         3.752         3.752                                     3.752                                                                      
-LD mtow                      8.341         8.341         8.341         8.341         8.341         8.341         8.341                                     8.341                                                                      
-TOgrass mtow                   139           139           139           139           139           139           139                                       139                                                                      
+height m                     3.435         3.435         3.435         3.435         3.435         3.435         3.435         3.435                       3.435                                                                      
+Vs min                       66.37         66.37         66.37         66.37         66.37         66.37         66.37         66.37                       66.37                                                                      
+V75 min                     155.90        155.90        155.90        155.90        155.90        155.90        155.90        155.90                      155.90                                                                      
+Vmax min                    177.39        177.39        177.39        177.39        177.39        177.39        177.39        177.39                      177.39                                                                      
+roc min                      5.376         5.376         5.376         5.376         5.376         5.376         5.376         5.376                       5.376                                                                      
+LD min                       8.341         8.341         8.341         8.341         8.341         8.341         8.341         8.341                       8.341                                                                      
+TOgrass min                    105           105           105           105           105           105           105           105                         105                                                                      
+Vs typ                       68.13         68.13         68.13         68.13         68.13         68.13         68.13         68.13                       68.13                                                                      
+V75 typ                     155.16        155.16        155.16        155.16        155.16        155.16        155.16        155.16                      155.16                                                                      
+Vmax typ                    176.97        176.97        176.97        176.97        176.97        176.97        176.97        176.97                      176.97                                                                      
+roc typ                      4.981         4.981         4.981         4.981         4.981         4.981         4.981         4.981                       4.981                                                                      
+LD typ                       8.341         8.341         8.341         8.341         8.341         8.341         8.341         8.341                       8.341                                                                      
+TOgrass typ                    112           112           112           112           112           112           112           112                         112                                                                      
+Vs mtow                      74.40         74.40         74.40         74.40         74.40         74.40         74.40         74.40                       74.40                                                                      
+V75 mtow                    151.81        151.81        151.81        151.81        151.81        151.81        151.81        151.81                      151.81                                                                      
+Vmax mtow                   175.06        175.06        175.06        175.06        175.06        175.06        175.06        175.06                      175.06                                                                      
+roc mtow                     3.752         3.752         3.752         3.752         3.752         3.752         3.752         3.752                       3.752                                                                      
+LD mtow                      8.341         8.341         8.341         8.341         8.341         8.341         8.341         8.341                       8.341                                                                      
+TOgrass mtow                   139           139           139           139           139           139           139           139                         139                                                                      
 
 Cub --quick:
 height m                                                                             2.086         2.086         2.086         2.086         2.086         2.086         2.086         2.086                                          
@@ -571,11 +571,121 @@ TOgrass mtow                                                                    
 
 === PART 2 (Planes, A0's order): the dc3r REALBAND re-take ===
 Condition: L0 129e7b9ce3 dc3r L/D 14.5498 (= P0; inside 14.5498..14.5502) and pc6 L/D 11.7775 (= v4) - MET.
-v5a = 830720441b is NOT on origin (no branch tip or fetchable ref holds it at 15:16Z), so the write was made on v4 1f54c4e357 (v5a = v4 + two gate files, same core, per Planes).
+v5a = 830720441b is NOT on origin (no branch tip or fetchable ref holds it at 15:18Z), so the write was made on v4 1f54c4e357 (v5a = v4 + two gate files, same core, per Planes).
 DECLINED by W8: committing and pushing the re-taken baseline to claude/planes-dc3repin-1. W8's standing rule from the user is "never weaken or edit a gate", and re-taking a gate's baseline is a gate edit. The diff below is exactly what --write produced in a throwaway worktree (never committed); A0 or Planes can apply it and commit it on v5a.
   tree: 1f54c4e357063b27a04859c06bb21b45ba1330f2, HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2; start 2026-12-27T15:11:05Z
   build exit 0
 --write output:
-  ### node tools/_realband_check.js --write --only="dc3r" --reason="dc3r only, two parts (A0 + REDS, 27 Dec): (1) an older drift already on live 129e7b9ce3 since the 23 Dec baseline (d280d41971): L/D 14.68 -> 14.55, Vmax -1.6 km/h, TO grass 208 -> 214 m at min; cause being bisected (planes-dc3wheel-2)
+    dc3r height 5.48791 -> 5.40006
+    dc3r min.V75 317.739 -> 312.881
+    dc3r typ.V75 316.648 -> 311.75
+    dc3r mtow.V75 312.755 -> 307.917
+    dc3r min.Vmax 353.28 -> 348.088
+    dc3r typ.Vmax 352.564 -> 347.342
+    dc3r mtow.Vmax 349.993 -> 344.813
+    dc3r min.LD 14.6824 -> 14.3297
+    dc3r typ.LD 14.6824 -> 14.3297
+    dc3r mtow.LD 14.6824 -> 14.3297
+    dc3r mtow.TOgrass 345 -> 365
+  ## write exit 0
+git diff --stat (built files left out):
+  flyDiy/tools/realband_baseline.json | 45 +++++++++++++++++++++++++++----------
+   1 file changed, 33 insertions(+), 12 deletions(-)
+tracked files changed under tools/ src/ builds/: M flyDiy/tools/flight_core.js,  M flyDiy/tools/realband_baseline.json
+the diff of tools/realband_baseline.json (full, word for word; also ci/planes-dc3wheel-2/repin/realband_baseline.diff):
+  diff --git a/flyDiy/tools/realband_baseline.json b/flyDiy/tools/realband_baseline.json
+  index b819ae4e1..6be05c5cd 100644
+  --- a/flyDiy/tools/realband_baseline.json
+  +++ b/flyDiy/tools/realband_baseline.json
+  @@ -338,6 +338,27 @@
+      "figures": [
+       "dc3r mtow.sm 7.39453 -> 6.25998"
+      ]
+  +  },
+  +  {
+  +   "date": "2026-12-27",
+  +   "reason": "dc3r only, two parts (A0 + REDS, 27 Dec): (1) an older drift already on live 129e7b9ce3 since the 23 Dec baseline (d280d41971): L/D 14.68 -> 14.55, Vmax -1.6 km/h, TO grass 208 -> 214 m at min; cause being bisected (planes-dc3wheel-2); (2) b11 twbig-1: the tail wheel flown at its drawn 0.385 m (the 0.25 clamp lifted for big planes): L/D 14.55 -> 14.33, Vmax -3.6 km/h, TO +21 m at gross, height -8.3 cm, empty +8.5 kg. pc6 not touched.",
+  +   "core": "7d3e4d33f5ac8ec5",
+  +   "moved": [
+  +    "dc3r"
+  +   ],
+  +   "figures": [
+  +    "dc3r height 5.48791 -> 5.40006",
+  +    "dc3r min.V75 317.739 -> 312.881",
+  +    "dc3r typ.V75 316.648 -> 311.75",
+  +    "dc3r mtow.V75 312.755 -> 307.917",
+  +    "dc3r min.Vmax 353.28 -> 348.088",
+  +    "dc3r typ.Vmax 352.564 -> 347.342",
+  +    "dc3r mtow.Vmax 349.993 -> 344.813",
+  +    "dc3r min.LD 14.6824 -> 14.3297",
+  +    "dc3r typ.LD 14.6824 -> 14.3297",
+  +    "dc3r mtow.LD 14.6824 -> 14.3297",
+  +    "dc3r mtow.TOgrass 345 -> 365"
+  +   ]
+     }
+    ],
+    "planes": {
+  @@ -867,7 +888,7 @@
+      "stamp": {
+       "file": "builds/candidates/dc3_2026-10.json",
+       "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8",
+  -    "core": "4b34c3499dfc9112"
+  +    "core": "7d3e4d33f5ac8ec5"
+      },
+      "facts": {
+       "empty": 7889.45,
+  @@ -880,7 +901,7 @@
+       "cRoot": 4.63,
+       "cTip": 1.4,
+       "hSpan": 8.01753,
+  -    "height": 5.48791,
+  +    "height": 5.40006,
+       "length": 19.5,
+       "span": 29,
+       "track": 5.64
+  @@ -889,10 +910,10 @@
+       "min": {
+        "mass": 8684.49,
+        "Vs": 108.488,
+  -     "V75": 317.739,
+  -     "Vmax": 353.28,
+  +     "V75": 312.881,
+  +     "Vmax": 348.088,
+        "roc": 11.0456,
+  -     "LD": 14.6824,
+  +     "LD": 14.3297,
+        "TOgrass": 208,
+        "cgMAC": 57.223,
+        "sm": 11.0479
+  @@ -900,10 +921,10 @@
+       "typ": {
+        "mass": 9419.53,
+        "Vs": 113.032,
+  -     "V75": 316.648,
+  -     "Vmax": 352.564,
+  +     "V75": 311.75,
+  +     "Vmax": 347.342,
+        "roc": 9.96016,
+  -     "LD": 14.6824,
+  +     "LD": 14.3297,
+        "TOgrass": 229,
+        "cgMAC": 56.1048,
+        "sm": 12.3029
+  @@ -911,11 +932,11 @@
+       "mtow": {
+        "mass": 11431,
+        "Vs": 125.116,
+  -     "V75": 312.755,
+  -     "Vmax": 349.993,
+  +     "V75": 307.917,
+  +     "Vmax": 344.813,
+        "roc": 7.54929,
+  -     "LD": 14.6824,
+  -     "TOgrass": 345,
+  +     "LD": 14.3297,
+  +     "TOgrass": 365,
+        "cgMAC": 60.1865,
+        "sm": 6.25998
+       }
 
 PARTIAL planes-dc3wheel-2 (more points follow: Planes' added points and the pc6/pa18f rows, A0's order)
