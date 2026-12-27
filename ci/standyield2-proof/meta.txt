@@ -3,3 +3,4 @@ tree e1957d192a: HEAD e1957d192a46e09ff299bcc73bb32e49b884e126 (want e1957d192a4
 tree e1957d192a: build rc 0; HEAD after e1957d192a46e09ff299bcc73bb32e49b884e126
 tree e1957d192a plane 1 done 07:01:19Z kills 0
 tree e1957d192a plane 2 done 07:01:58Z kills 0
+tree e1957d192a plane 8 done 07:02:26Z kills 0
