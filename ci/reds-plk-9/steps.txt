@@ -28,3 +28,5 @@ line 09 start 04:43:56Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 09 exit 0 05:00:34Z
 line 10 start 05:00:37Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
 line 10 exit 0 05:37:51Z
+line 11 start 05:37:53Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PATCHWORKER,DMGWALL
+line 11 exit 0 05:54:13Z
