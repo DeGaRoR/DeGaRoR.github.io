@@ -182,6 +182,21 @@ const station = (i, name) => [name, [
   // NEW-SHAPES-1: the legs' root - no default (an old file keeps the rule it was built by)
   ['s' + i + 'Root',  'legs root on', 0, 1, 1, ['auto (a wing under the body)', 'the fuselage'],
    { when: P => +P['s' + i + 'On'] && Math.round(P['s' + i + 'Leg']) !== 3 }],
+  // NOSE-ANCHOR (the user 26 Dec, through A0: "for the front leg, I'd like an option 'anchor on fuselage' (previous option, to
+  // be used for the piper cherokee and the cessna stol) and 'anchored to the cowl', which corresponds to the new behaviour"):
+  // where a tricycle's nose leg ahead of the firewall roots. 0 ON THE FUSELAGE (absent: NOSE-ON-THE-FRAME, b01 - the leg
+  // roots on the frame and runs through the cowl); 1 ON THE COWL (COWL-FRAME's page of 23-26 Dec: the gear reads the
+  // airframe with the cowl - ahead of the body's front the leg pads onto the cowl's belly and hangs its wheel from it).
+  // Shown where it changes something: a nose leg (not the tail's, not a skid) with a cowl drawn ahead of the body (the gear
+  // layer's CAGE_GEAR.noseCowl), or on a card that chose the cowl. ABSENT AT 0 in every key (CAGE_DEFAULT_ABSENT,
+  // GEN_CAGE_ROW_NEUTRAL). The physics: the flown leg hangs on the firewall's lower corners and the engine mount in both
+  // (61_gen_frame, the tricycle's TW node); the flown wheel stands where the wheel is drawn (the join measures gear.twX /
+  // twY off the drawn axle), so the cowl's choice moves the flown wheel with the drawn one. GATE NOSELEG holds both
+  ...(i === 2 ? [['s2Anchor', 'nose leg anchor', 0, 1, 1, ['on the fuselage', 'on the cowl'],
+                  { when: P => +P.s2On && Math.round(+P.s2Leg) !== 3
+                           && (+P.s2Anchor > 0 || !!(typeof window !== 'undefined' && window.CAGE_GEAR && window.CAGE_GEAR.noseCowl)),
+                    absent: 0,
+                    note: () => 'the picture of the leg\'s root: in the air and on the ground the leg hangs on the firewall and the engine mount in both; the wheel flies where it is drawn' }]] : []),
   ['s' + i + 'AxZ',   'wheel fore / aft (from fitting)', -1.2, 1.2, 0.01,
    { when: P => +P['s' + i + 'On'] && Math.round(P['s' + i + 'Leg']) !== 3,
      dim: 'm' }],
@@ -3533,7 +3548,11 @@ PAGE.post = ctx => {
   // the page read the cowl as node did. The legs, their mounts, the fold's fit and the doors read AFl / AFxl; the
   // PUBLISHED table (CAGE_GEAR.AF: the join's cowl deck, the fitting sites) keeps the cowl, so the page and node still
   // agree (GATE JOINPARITY). Behind the firewall the two tables are the same to the bit. GATE NOSELEG holds it.
-  const AFl = AFbody, AFxl = AFxb;
+  // NOSE-ANCHOR (the user 26 Dec: the row s2Anchor, "on the cowl"): the card that asks for it gets COWL-FRAME's gear back -
+  // the legs read the airframe WITH the cowl (AF / AFx), every read as it was from 23 to 26 Dec; the tables differ only
+  // ahead of the body's front (withCowl), so only a leg there - the nose leg - sees it. Absent (0): the frame, as above
+  const noseOnCowl = Math.round(+P.s2Anchor || 0) === 1;
+  const AFl = noseOnCowl ? AF : AFbody, AFxl = noseOnCowl ? AFx : AFxb;
 
   group = new THREE.Group();
   // NAMED for the editor (G76/G77): the part table says which layer a
@@ -4650,7 +4669,15 @@ PAGE.post = ctx => {
     if (hit) { const why = 'at full stroke the tyre meets the body (a longer leg, or less swing)';
       leverBad = Object.assign(leverBad || {}, { s1Drop: why, s1_lvComp: why }); }
   }
-  window.CAGE_GEAR = { AF, contacts, pitch, gy, saddles: saddlesOut, group,   // (CAR-1: `group` - the join's mount walk starts from the wing layer's group, and a wingless build has none)
+  // NOSE-ANCHOR: does the nose leg's anchor row change anything here - a cowl drawn ahead of the body and a single contact
+  // ahead of the mains (a tricycle's nose wheel, a twin's too where a cowl stands ahead of its body)
+  const noseCowl = (() => {
+    if (AF === AFbody) return false;
+    const one = contacts.find(c => c.st && (c.st.single != null ? !!c.st.single : c.st.x <= 0.01));
+    const mn = contacts.filter(c => c.st && c !== one && !(c.st.single != null ? !!c.st.single : c.st.x <= 0.01));
+    return !!one && one.st.id === 2 && mn.length > 0 && one.p[2] > mn.reduce((s, c) => s + c.p[2], 0) / mn.length;
+  })();
+  window.CAGE_GEAR = { AF, contacts, pitch, gy, saddles: saddlesOut, group, noseCowl,   // (CAR-1: `group` - the join's mount walk starts from the wing layer's group, and a wingless build has none)
     // SKIS: the drawn skis (the join's spec.gear.ski and its flown parts): per unit its axle, its dimensions as drawn
     ...(skiUnits.length ? { skis: skiUnits.map(u => ({ kind: u.kind, axle: u.axle, dims: u.dims, fittings: u.rec.fittings, yBottom: u.rec.yBottom,
                                                         links: (u.links || []).map(l => ({ name: l.name, pin: l.pin, tip: l.tip })) })) } : {}),

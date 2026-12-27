@@ -323733,3 +323733,28 @@ CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another plac
   FLOATCG PASS (the PC-6: 0.87260 one-step, 0.86978 one-step, 0.8691623345819 fixpoint g 0.1797, then settled to the bit; saved and
   reopened where it stood; the PA-18's 0.99093689 kept); DERIVED list:58 PASS (cured), 25 / 6 / 4 PASS, 27 FAIL (base, named above);
   FLOATS, FLOATSCLASSIC, FLOATKIT, SEAPLANE, JOINPARITY, SAVE, HULL, COMMITHYGIENE PASS. Results: claude/ci-results-floatcg2-2.
+
+### NOSE-ANCHOR: THE USER'S "NOSE LEG ANCHOR" ROW (27 Dec 2026, * Planes - fleet fixes, claude/ready/planes-noseanchor-1-1, on top of NOSELEG)
+
+- the user (26 Dec, via A0): "for the front leg, I'd like an option 'anchor on fuselage' (previous option, to be used for the piper
+  cherokee and the cessna stol) and 'anchored to the cowl', which corresponds to the new behaviour".
+- the row: s2Anchor (the third wheel's station group, _cage_gear.js station(); _cage_parts.js), 0 'on the fuselage' / 1 'on the
+  cowl'. ABSENT = 0 = the fuselage = NOSELEG's legs, neutral in every key (CAGE_DEFAULT_ABSENT, GEN_CAGE_ROW_NEUTRAL). It shows only
+  where it changes something: a nose wheel (s2On, not a skid) and CAGE_GEAR.noseCowl - a cowl drawn ahead of the body and the single
+  wheel ahead of the mains' mean - or the row already set. On the cowl, the legs read the published table with the cowl (AF / AFx:
+  COWL-FRAME's gear of 23-26 Dec, a code branch, not a copy); on the fuselage, the body's own (AFl / AFxl).
+- GATE NOSELEG (its rows added): ROW (noseCowl true, false with the cowl hidden), ABSENT (the fuselage's save writes no s2Anchor),
+  CHOICE (on the cowl the gear reads the cowl - > 1 mm from the fuselage's; with the cowl hidden the fuselage's to the bit; built
+  again the same), KEPT (the save writes s2Anchor 1; opened again the cowl's gear to the bit). Wall 2400 s (it runs long: run it
+  straight from its file when timing matters).
+- proofs (on 02d9334d9f; noseleg-1 d1b1d0234; the gate tree a9410bcc0 = COWL-FRAME's page): PROOF A, the row absent = noseleg-1 to
+  the bit, 12 of 12 nose-wheel cards (noseanchor-3 chunks A1/A2 + noseanchor-3a-cut: T-RUEX 50, Electric trainer 61, Skymaster 56,
+  Super Petrel 41, B-CESS 40, twinBoomFail 22, Wilga host 3, flydiy-build 3 31, four-engine 65, the STOL 113, the Cherokee 109,
+  Twin Otter v2 128); PROOF B, s2Anchor 1 = the gate tree's gear to the bit, the STOL and the Cherokee (noseanchor-3b-cut: pitch
+  -0.3622 / -0.2613, the 23 Dec stance). NOSELEG PASS (every row, the three cards), COMMITHYGIENE PASS (WORKER-6 by hand). JOINPARITY
+  and ROUNDTRIP: the box (Assist, 27 Dec). The other 15 nose-wheel cards' proof runs after Brutus-4.
+- the flown rows (noseleg-flown-1): the Cherokee ON THE COWL rests at 15.0 deg, past its 12.0 deg tail-strike angle, and
+  GROUND-LOOPS on both TOUR landings (0 of 2); on the fuselage 3 of 3. The STOL on the cowl 16.0 deg (tail strike 19.4), 3 of 3,
+  lift-off 152 m (125 on the fuselage). The T-RUEX of 26 Dec, the Twin Otter v2 and the Pipistrel: the same in both choices.
+- next (A0, after Brutus-4): the row's hint shows the resting angle for the chosen anchor and warns past the tail-strike angle
+  ("stands tail-heavy, will be hard to land"), from the design, no plane names (planes-noseanchor-2).
