@@ -1,4 +1,5 @@
-DONE t28-trial-6 - line 3: PASS 60 / FAIL 1 / NO VERDICT 1 of 62 gates
+DONE t28-trial-6 - line 3: PASS 61 / FAIL 1 / NO VERDICT 0 of 62 gates
+(re-pushed by WORKER-5 at 19:53:23Z: the first DONE, 136e7cc9c, read CAGEFIT as NO VERDICT because the gate prints its own '=== STEP n vs ... ===' lines, which WORKER-5's summarizer took for a gate header; its GATE line reads PASS. That error also sent CAGEFIT to a master rerun it did not need (PASS there too).)
 HEAD 5a234fac4df5bc8212981251a8bfde059a3420fd
 line 1 (BEFORE the build) COMMITHYGIENE: GATE COMMITHYGIENE: PASS   1.8 s
 line 2 build: exit 0 at 19:51:33Z | build id line: build ec25ffd0be72 (575 named inputs), 2710 ms
@@ -45,7 +46,7 @@ line 2 build: exit 0 at 19:51:33Z | build id line: build ec25ffd0be72 (575 named
   LIVERYREACH      GATE LIVERYREACH: PASS   0.1 s   [l3]
   HISTORY          GATE HISTORY: PASS   0.1 s   [l3]
   HANGARVIEW       GATE HANGARVIEW: PASS   0.1 s   [l3]
-  CAGEFIT          NO VERDICT (no GATE line) - red   [l3]
+  CAGEFIT          GATE CAGEFIT: PASS   0.1 s   [l3]
   BENCHREPORT      GATE BENCHREPORT: PASS   0.1 s   [l3]
   BAY              GATE BAY: PASS   0.1 s   [l3]
   BEACON           GATE BEACON: PASS   0.1 s   [l3]
@@ -70,6 +71,53 @@ line 2 build: exit 0 at 19:51:33Z | build id line: build ec25ffd0be72 (575 named
 
 == each red gate rerun ALONE on master d33acdc92add8539aa7f694afcf668b2d31b4bf0
  (build rc 0)
-  CAGEFIT          NO VERDICT (no GATE line) - red
+  CAGEFIT          GATE CAGEFIT: PASS   0.1 s   [b_CAGEFIT.log]
   IMPHOLD          GATE IMPHOLD: PASS   0.1 s   [b_IMPHOLD.log]
-  build            (running)
+
+== IMPHOLD's whole block, word for word: the trial (l3_gates.log)
+=== IMPHOLD ===
+ok   1 a forced EMPTY bake: hidden from its copy, still hidden on the verdict (uniform -1, diameter 0), the retry scheduled at 2 s, a tree event  [pending true, verdict retry, uniform -1, diameter 0, scheduled 2000, log tree: impostor layer 3 EMPTY (drawn 0.00 %, mean byte 0.0): hidden, retry 1 in 2 s]
+ok   1 the scheduled retry bakes the layer again  [1 rebake(s)]
+ok   2 a forced BLACK bake: hidden, the retry scheduled  [verdict retry, uniform -1, diameter 0]
+ok   3 four failed retries (2 / 4 / 8 / 16 s), then the layer STAYS hidden and nothing more is scheduled - never black cards  [retry,retry,retry,retry,hidden; {"held":1,"retries":4,"gaveUp":1}]
+ok   3 the retries' delays are BAKE-RETRY's 2 / 4 / 8 / 16 s  [2000/4000/8000/16000]
+ok   4 good after a retry: shown (the uniform back to its layer, the diameter restored), logged  [verdict shown, uniform 7, diameter 14]
+ok   4 a good first bake: shown, no retry, no log  [verdict shown]
+ok   5 no read-back (or a failed one): shown as before  [verdict unknown]
+ok   6 retry off (FLYDIY_BAKE_RETRY = false): no retry, the layer STAYS hidden  [verdict hidden]
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+FAIL 9 three's readRenderTargetPixelsAsync / its probe found in vendor/three.min.js (a new three: re-check the pool against its read)
+GATE IMPHOLD: FAIL
+(exit code 1)
+
+== IMPHOLD's whole block, word for word: master d33acdc92a alone (b_IMPHOLD.log)
+=== IMPHOLD ===
+ok   1 a forced EMPTY bake: hidden from its copy, still hidden on the verdict (uniform -1, diameter 0), the retry scheduled at 2 s, a tree event  [pending true, verdict retry, uniform -1, diameter 0, scheduled 2000, log tree: impostor layer 3 EMPTY (drawn 0.00 %, mean byte 0.0): hidden, retry 1 in 2 s]
+ok   1 the scheduled retry bakes the layer again  [1 rebake(s)]
+ok   2 a forced BLACK bake: hidden, the retry scheduled  [verdict retry, uniform -1, diameter 0]
+ok   3 four failed retries (2 / 4 / 8 / 16 s), then the layer STAYS hidden and nothing more is scheduled - never black cards  [retry,retry,retry,retry,hidden; {"held":1,"retries":4,"gaveUp":1}]
+ok   3 the retries' delays are BAKE-RETRY's 2 / 4 / 8 / 16 s  [2000/4000/8000/16000]
+ok   4 good after a retry: shown (the uniform back to its layer, the diameter restored), logged  [verdict shown, uniform 7, diameter 14]
+ok   4 a good first bake: shown, no retry, no log  [verdict shown]
+ok   5 no read-back (or a failed one): shown as before  [verdict unknown]
+ok   6 retry off (FLYDIY_BAKE_RETRY = false): no retry, the layer STAYS hidden  [verdict hidden]
+ok   8 the per-series floor: a thin snag / dead_* sheet (0.46 %, as the user read layers 33 / 57) is shown; a live series at 0.46 %, a 0 % snag, a black snag (mean < 8) and a dead_* under 0.1 % stay held  [{"snag":"shown shown","lampi":"shown shown","dead":"shown shown","live":"retry held","none":"retry held","snagEmpty":"retry held","snagBlack":"retry held","deadEmpty":"retry held"}]
+ok   7 wired in render_world.js and build.js (10 source rows)  [10 of 10]
+ok   9 the pool reads what three's own readRenderTargetPixelsAsync reads: the same floats in the same order, the same GL calls bar the buffer's making and deleting, polls every 4 ms, three's current target bound back  [floats true, calls true, polls 4,4 / 4,4, bound fb7>cur]
+ok   9 ten checks one after another make ONE buffer (nine reused); a batch of six in flight keeps four (two deleted), the next batch reuses them; rbStats { pool, made, reused, kept }  [{"pool":"on","made":1,"reused":9,"kept":1} {"pool":"on","made":6,"reused":10,"kept":4} {"pool":"on","made":8,"reused":14,"kept":4}]
+ok   9 ?rbpool=0 calls three's readRenderTargetPixelsAsync(rt, 0, 0, w, h, px) and nothing of its own; so do no fenceSync, a lost context, an UnsignedByte target, a read out of bounds  [off true, fallbacks true,true,true,true]
+ok   9 another gl object starts an empty pool (the old buffer not reused); webglcontextlost empties it, and the read in flight across the loss deletes its buffer  [1 {"pool":"on","made":2,"reused":0,"kept":1} at loss 0 {"pool":"on","made":3,"reused":0,"kept":0} {"pool":"on","made":4,"reused":0,"kept":1}]
+ok   9 WAIT_FAILED: the fence and the buffer deleted, rejected as three rejects, nothing kept  [rejected, deleteSync,deleteBuffer]
+ok   9 wired in render_world.js (6 source rows)  [6 of 6]
+GATE IMPHOLD: PASS
+
+──────── summary ────────
+IMPHOLD   PASS     0.1 s
+total              0.1 s
+wall               0.1 s  (jobs 2)
+
+BATTERY: PASS
+[WORKER-5] rc 0 19:52:20Z
+
+WORKER-5: IMPHOLD is red on the trial only (PASS alone on master) - a NEW red, not a known one. CAGEFIT PASSES on both: its master run was not needed (the summarizer slip above).
