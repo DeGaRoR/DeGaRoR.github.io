@@ -1,5 +1,8 @@
-RUNNING surfid-1
+A 1f52ff30f52d6658f5c6fc369148131d0a210bde
+COMMITHYGIENE exit 0
+COMMITHYGIENE PASS     3.2 s
 
+== WORKER-3 meta:
 sha: 1f52ff30f52d6658f5c6fc369148131d0a210bde
 out: claude/ci-results-surfid-1
 21:52:17 fresh detached worktree /workspace/wt-surfid HEAD 1f52ff30f52d6658f5c6fc369148131d0a210bde
