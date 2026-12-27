@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-27T11:42:03Z
+2026-12-27T11:43:07Z
 RUNNING: reds-v3c-4 (A0 REDS, the Brutus-4 v3 count) since 11:42Z
-QUEUE PLACES: 1 reds-b4c-4 RUNNING line 06, then STOPS (A0 REDS: the rest moves to v3) / 2 reds-v3c-4 (A0 REDS, THE BRUTUS-4 V3 COUNT, a5d7d649be, 12 lines, 45 gates + DERIVED 53) / 3 truexg-2b (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6) / 4 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 5 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 6 then FREE; planes-wbstudy-2 not before 08:00Z / 7 then planes-dartgear-1 / 8 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 9 PARKED reds-c2-4 / 10 PARKED planes-ws657-g2 ARCHETYPES rerun / 11 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 reds-v3c-4 RUNNING since 11:42Z (A0 REDS, THE BRUTUS-4 V3 COUNT, a5d7d649be, 12 lines, 45 gates + DERIVED 53) / 2 truexg-2b (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6) / 3 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 4 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 5 then FREE; planes-wbstudy-2 not before 08:00Z / 6 then planes-dartgear-1 / 7 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 8 PARKED reds-c2-4 / 9 PARKED planes-ws657-g2 ARCHETYPES rerun / 10 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- ws635-air-2 FAILED (WORKER-4): 5/1 of 6; GARAGEFIRST 1c NEW ('... and no other (8 sites)'; base PASS); RAIN and ROUNDTRIP fixed; FRAMECOST PASS
-- 10:28Z ws635-air-3 received (* World airfields): ref checked; QUEUED line pushed; chained after regroup-oo-a
 - fmcut-1 DONE (WORKER-4): FMIST/CLOUD/CLOUDGHOST PASS, CEIL SAME; retro DIFFERENT; cloudy DIFFERENT on its one retry (first ERROR after Chrome OOM 7.5 GB); both DIFFERENT only at forced +1200 m
 - ws632-3 (helper 26): step 2 done both sides (b4b58304d): A PATCHWORKER and B COMPSTEPS lost to OOM kills at --jobs=2 (other 9 PASS each side); reruns alone running; told a 3rd time: NO towngeo retry
 - ws632-3 DONE (helper 26; summary fixed by WORKER-4, 11788872d): towngeo stopped on World's word (superseded by ws632-4; had timed out, exit 124, A's ERROR only; a 43 s retry was stopped, nothing committed); A 10/0, B 10/0 (PATCHWORKER on A, COMPSTEPS on B OOM-killed at --jobs=2, PASS on reruns alone); OBSTACLE 'placed car' ok both sides
@@ -57,3 +55,4 @@ recut4-merge-2 DONE 07:38Z (16f784c9b7): PASS 8 / FAIL 4 / NO VERDICT 0; selftes
 reds-amph-1 DROPPED 08:48Z (A0 REDS, for reds-b4c-4) / reds-plk-1 DROPPED 08:48Z (A0 REDS, for reds-b4c-4)
 reds-sb-1 DONE 09:21Z (e2051c60b9): PASS 24 / FAIL 3 / NO VERDICT 0
 reds-v2r-4 DROPPED 11:36Z (A0 REDS: inside reds-v3c-4)
+reds-b4c-4 STOPPED 11:41Z by A0 (5089454db7): PASS 10 / FAIL 3 (BUILT, UNIFY, CANDIDATES) / NO VERDICT 1 (OPENORDER) / NOT RUN 41 (moved to v3c-4)
