@@ -1,0 +1,17 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST
+# as listed: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST
+# HEAD a5cafac844c93d34bde7fa01ff684d70f7bf5890 checked; UTC start 2026-12-27T05:49:42Z
+=== EDITFAST ===
+ok   1a the loop's 0.1 s tick lays the flight screen out only outside the garage
+  ok   1b the roll-out lays the flight screen out as the garage is left
+  ok   1c the panels flLayout places sit in #ui, and the shed hides #ui (body.mode-ws #ui visibility:hidden)
+  ok   2a the floor's rays walk the station's bucket, with the switch back to the full walk and the full-walk check
+  ok   2b the fillet's sections walk the station's bucket (wfDraw passes its index), with the switch and the full-walk check
+GATE EDITFAST: PASS
+
+──────── summary ────────
+EDITFAST  PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T05:49:42Z; OOM kills during: 0
