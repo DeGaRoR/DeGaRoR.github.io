@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T20:48:33Z (UTC)
+- updated: 2026-12-27T20:50:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T20:48:33Z deform-mount5 ended; standing by
+- running: deform-mount5 (alone)
+- last progress: 2026-12-27T20:50:17Z deform-mount5 starts (again: a check of mine stopped the first try)
 
 ## Queue (in order)
 RUNNING: deform-mount5 (* A0 REDS for Deform: 253a223c7, run.sh from the root, ~3.5 h; DMGCERT SKIPPED-TIMING) -> then STANDING BY for A0's next job.
