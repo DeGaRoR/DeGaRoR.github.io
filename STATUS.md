@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T14:15:01Z (UTC)
+- updated: 2026-12-27T14:55:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-tw-3 (from * A0 REDS) on 93347d7da since 14:12Z: line 3 of 13. Its pushes go on top of another runner's 06:49Z 'DROPPED here (W8 takes it)' commit 3ca6361ca, no force; the RUNNING push was lost to that, then line 2 was pushed @ 61966cde7
-- last progress: 14:15Z: listed-1 DONE (PASS 2 / FAIL 0; 65 of 65 PLANEFICHE breaks caught; BETA SKIPPED-BROWSER). memcopy-1 DONE: COMMITHYGIENE, KTX2 and GFX PASS; the KTX2 self-test is FAIL on one MISSED, a non-MEM-COPY break, and its 4 MEM-COPY breaks are all red. reds-tw-3 is RUNNING since 14:12Z
-- queue: 0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - RUNNING since 14:12Z (est. DONE ~16:45Z)
+- running job: planes-dc3wheel-2 (from * Planes, placed by A0 REDS, urgent) since 14:58Z: STEP A on v4 (11 planes, 3 at a time); reds-tw-3 paused at line 3
+- last progress: 14:55Z: A0 REDS said Planes' jobs go first. reds-tw-3 is PAUSED: its line 3 (DERIVED, about 4 h here) was stopped after 2 of 14 planes, and the line reruns whole later. planes-dc3wheel-2 is RUNNING (RUNNING pushed @ 486a98420), with a push after every step. seedfix-2-cloud and ws652-3h-w8 wait behind the Planes jobs and reds-tw-3
+- queue: 0a. planes-dc3wheel-2 (from * Planes, placed by A0 REDS, URGENT for A0): STEP A v4 1f54c4e357 real_check --quick of 11 planes, EXACT against realband_baseline; STEP B dc3r/cub/beaver --quick at P0-P6; STEP C v4 minus AMPH-GEAR / GROUND-CEIL / SLIPBALL alone; out claude/ci-results-planes-dc3wheel-2 - RUNNING since 14:58Z (est. ~45-60 min)
+0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - PAUSED at line 3 (14:52Z, A0 REDS: Planes' jobs first): line 3 (14 DERIVED planes, ~17 min each here) was stopped after 2 planes and its log kept; it restarts from line 3 (START=3, line 3 whole) when the Planes jobs are done
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after reds-tw-3; its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
