@@ -1,15 +1,33 @@
-RUNNING t28-touched-A: 4 PASS / 1 FAIL / 0 NO VERDICT or SKIP of 16 gates (a: labswap c5ec33c7f0, b: ws633 4686b9ee99)
+RUNNING t28-touched-A: 15 PASS / 1 FAIL / 0 NO VERDICT or SKIP of 16 gates (a: labswap c5ec33c7f0, b: ws633 4686b9ee99)
   run as written in t28/touched-A.txt @ e28cf20f49 (claude/reds-full-jobs): fresh detached worktree per part, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
 
 == part (a) labswap-1 d8f633e9f4 (claude/scratch-reds-t28-labswap): ref c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6
+  19:10:35Z HEAD c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6 (fresh detached worktree)
+  19:10:38Z build exit 0 HEAD c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6
+  19:12:53Z gates done, OOM kills 0
 GATE UISMOKE: PASS
 GATE UISMOKE-PHONE: FAIL
 GATE UISMOKE-PHONEFLY: PASS
 GATE PWA: PASS
 GATE WEARTAB: PASS
--- every FAIL row, part (a): none
+-- every FAIL row, part (a):
+[UISMOKE-PHONE] Error: phone.css: rules that are not the phone's alone (they would reach the desktop): #phFly
 
 == part (b) perf-ws633-1 12a134fdcf (claude/scratch-reds-t28-ws633): ref 4686b9ee9949be8125180f1916b99379ac56f5c2
-  pending
+  19:13:19Z HEAD 4686b9ee9949be8125180f1916b99379ac56f5c2 (fresh detached worktree)
+  19:13:22Z build exit 0 HEAD 4686b9ee9949be8125180f1916b99379ac56f5c2
+  19:22:17Z gates done, OOM kills 0
+GATE CLOCK: PASS
+GATE CLIMATE: PASS
+GATE FOG: PASS
+GATE ATMO: PASS
+GATE FMIST: PASS
+GATE CUTFOLD: PASS
+GATE SHADOWSKY: PASS
+GATE MEDIA: PASS
+GATE ASSETS: PASS
+GATE LIGHT: PASS
+GATE PARKED: PASS
+-- every FAIL row, part (b): none
 
 logs: a_gates.log, b_gates.log, a_build.log, b_build.log, master_<GATE>.log, steps.txt
