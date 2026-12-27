@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 13 of 15 done; so far PASS 37 / FAIL 9 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 14 of 15 done; so far PASS 40 / FAIL 9 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -48,9 +48,9 @@ LINEUP                   GATE LINEUP: FAIL (3)   [line13.log]
 DMGSCAR                  GATE DMGSCAR: FAIL (2 of 111)   [line13.log]
 RADIALDIV                GATE RADIALDIV: FAIL (2)   [line13.log]
 TOUR                     GATE TOUR: PASS  (4 shards: GATE TOUR: PASS, GATE TOUR: PASS, GATE TOUR: PASS, GATE TOUR: PASS)   [line13.log]
-CARDNAME                 (not run yet)
-FLYPOSE                  (not run yet)
-WXMENU                   (not run yet)
+CARDNAME                 GATE CARDNAME: PASS   [line14.log]
+FLYPOSE                  GATE FLYPOSE: PASS   [line14.log]
+WXMENU                   GATE WXMENU: PASS   [line14.log]
 QUADWIN                  (not run yet)
 PARKING                  (not run yet)
 PROJECTS                 (not run yet)
