@@ -3,3 +3,4 @@ start 2026-12-27T11:59:52Z; RUNNING
 each line from flyDiy/ in order; the build is never committed; stop at 9999Z (9999 = none)
 line_<n>.txt = output of list line n (line 1 is the list's header comment); a gate killed or without a GATE line: once more alone --jobs=1 (rerun_<G>.txt)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+end 2026-12-27T14:53:00Z: DONE after line 7 on * A0 REDS' split order - lines 8-13 are reds-v3c-5b on W7. OOM kill at 13:10Z of a node (8.4 GB) during line 7; a gate killed or without a GATE line was rerun alone (rerun_<G>.txt).
