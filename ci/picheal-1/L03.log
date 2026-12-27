@@ -1,0 +1,70 @@
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+=== PLANETHUMB ===
+36 checks
+GATE PLANETHUMB: PASS
+=== PICFRESH ===
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  SWR: 98 other un-hashed files from the cache at once, the cache refreshed behind
+  OFFLINE: the same 697 from the cache with no network
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  SHOWN: 52 player rows, each with its build file, its picture and its hero
+  OFFLINE: the same 697 from the cache with no network
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  selftest: "the old worker: all media cache-first" -> FRESH red
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  SWR: 98 other un-hashed files from the cache at once, the cache refreshed behind
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  selftest: "no offline fallback" -> OFFLINE red
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  OFFLINE: the same 697 from the cache with no network
+  selftest: "network-first for everything" -> HASHED red
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  selftest: "the refresh waited on" -> SWR red
+  selftest: row 1's picture dropped from the index -> SHOWN red
+GATE PICFRESH: PASS
+=== PICADDR ===
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+  ok  ADDR: mapped -> ?h= (an asset base too), unmapped -> ?v=<build>, unbuilt -> plain, data:/blob:/query untouched
+  ok  STALE: the grown index and the re-baked picture miss the old cache (the network answers on visit 1); the unchanged picture keeps its address
+  ok  BUILDERS: 199 files read: every picture / index / list address through PLANE_THUMB.addr
+  ok  BUILD: 690 files hashed (thumbs 92, heroes 86, fiches 421, scenery 1, garage_view 38, handbook 52), 8 hex each, matching the bytes; in the BOOT slot's line
+  ok  WORKER: the garage idle -> registration.update(); the worker tells its build; one 'worker' log line (page / before / after)
+  selftest: "addr that leaves every path plain (the old address)" -> red (ADDR, STALE)
+  selftest: "the scenery index read raw" -> red (BUILDERS)
+  selftest: "no idle update of the worker" -> red (WORKER)
+  selftest: "the thumbs index fetched raw again" -> red (BUILDERS)
+  selftest: "a fiche picture built raw" -> red (BUILDERS)
+  selftest: "build.js without the map in the pages" -> red (BUILD)
+GATE PICADDR: PASS
+=== PICHEAL ===
+GATE PICHEAL: every way a plane picture goes missing, closed or said (one 'thumb' log line)
+  ok  INDEX: two failures then the index: list:7 -> media/thumbs/list_7.webp after 3 asks; four 404s -> given up (4 asks), each said
+  ok  TWIN: Save as "New name" of the same build: the picture copied at once, the lists told
+  ok  QUOTA: storage full: the copy shown for the page, one line
+  ok  SECOND: Alpha then Bravo before a draw: Alpha said owed
+  ok  HEAL: a failed baked tile -> media/thumbs/list_7.webp?h=aaaa1111&r=1 once, then the glyph, said; an undecodable stored picture dropped, the lists told
+  ok  MISS: an own plane with no picture: one line
+  selftest: "a failed index taken as empty (the old way)" -> red (INDEX)
+  selftest: "no copy for a renamed plane" -> red (TWIN, QUOTA)
+  selftest: "a failed tile never asked again" -> red (HEAL)
+  selftest: "storage full said nowhere" -> red (QUOTA)
+GATE PICHEAL: PASS
+=== PLANEFICHE ===
+selftest: 64 of 64 caught
+GATE PLANEFICHE: PASS
+
+──────── summary ────────
+UILAYER   PASS     1.5 s
+PLANETHUMB PASS     0.0 s
+PICFRESH  PASS     0.2 s
+PICADDR   PASS     1.4 s
+PICHEAL   PASS     0.0 s
+PLANEFICHE PASS    18.4 s
+total             21.5 s
+wall              20.0 s  (jobs 2)
+
+BATTERY: PASS
