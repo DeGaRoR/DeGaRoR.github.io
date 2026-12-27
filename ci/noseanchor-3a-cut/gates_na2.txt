@@ -1,0 +1,3 @@
+# gates rerun, alone (2026-12-27T06:29:10Z, WORKER-6): the job's gates step wrote an empty gates_na.txt and exited 1 at 06:27:00Z (no GATE line = NO VERDICT).
+# worktree /workspace/wt-na3a-gates at 02d9334d9f0eea902cc5353b957df58dbebbdca2, checkout -f, node tools/build.js exit 0 (06:4xZ)
+# cmd: cd flyDiy && node tools/run_gates.js --only=NOSELEG,JOINPARITY,COMMITHYGIENE --jobs=1 2>&1
