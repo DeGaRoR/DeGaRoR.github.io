@@ -1,4 +1,5 @@
 STOPPED reds-b4c-6 (2026-12-27T11:43:06Z, WORKER-6) on * A0 REDS' NEW ORDER (Brutus-4 v3: its remaining lines move to reds-v3c-6). Ran: lines 1-5 whole and line 6 in part (it paused at 11:25Z for deform-b12c and never resumed). Line 6: RADIALDIV, GAUGECULL, PREMCOOK, PARKED PASS; ARCHETYPES FAIL (shard 3 of 4: 'Archaeopteryx-alike: the circuit completes — rejected-takeoff'); RWYTREES NO VERDICT (cut in shard 1 of 5). Lines 7-14 never ran.
+DERIVED (line 4): list:12, 26, 56, 107, 129: GATE DERIVED: PASS, 5 of 5. Line 6's gates are in G6.log (copied here); its per-gate rows below were never written because the line was cut, so the totals line counts lines 1-5 only.
 BUILT FAIL | (no FAIL-shaped row; see G1.log)
 COMMITHYGIENE PASS
 TREECRASH FAIL [3 shards: PASS,FAIL,FAIL] | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7) (+2 more FAIL rows in G5.log)
