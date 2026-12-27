@@ -825,6 +825,7 @@ total              0.8 s
 
 BATTERY: PASS
 ## exit 0
+[run_gates] 0/18 jobs done · running DERIVED/0 30 s, DERIVED/1 30 s
 === ENGHEADS ===
 PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
   PASS the makers' plates are on their presets (Lycoming, Continental, Rotax)
