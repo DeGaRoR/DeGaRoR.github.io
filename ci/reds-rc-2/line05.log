@@ -1,0 +1,10 @@
+=== LIVERY ===
+292 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+
+──────── summary ────────
+LIVERY    PASS    29.3 s
+total             29.3 s
+wall              29.3 s  (jobs 2)
+
+BATTERY: PASS
