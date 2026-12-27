@@ -1,4 +1,4 @@
-PARTIAL tak-ab-1 (the trees done so far) at [CLOUD] WORKER-9 - every GATE line per tree, then every FAIL row and every c172 row word for word.
+STOPPED on A0's word 27 Dec (12:53:21Z, its question answered) - tak-ab-1: master and B4-v1 complete, B4-v3 cut; at [CLOUD] WORKER-9 - every GATE line per tree, then every FAIL row and every c172 row word for word.
 NOTE: TAKEOFF holds a CPU-time row (check cpu < 60 s, _takeoff_check.js:207); it is not a wall-clock row, so it ran here, but that row depends on the machine.
 
 11:46Z start was cut at 11:47:58Z and restarted: the disk filled (a worktree checkout) during its gate run, so it ran again on a clean disk. Cut logs kept (not on the branch: no verdict).
@@ -8,6 +8,9 @@ master gates rc 1 12:15:59Z
 B4-v1 HEAD 856f1b81872336c6a593effb90cf6253c927c7d4 12:16:02Z
 B4-v1 build rc 0 12:16:06Z
 B4-v1 gates rc 1 12:41:37Z
+B4-v3 HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da 12:41:40Z
+B4-v3 build rc 0 12:41:44Z
+B4-v3 gates STOPPED 12:53:21Z (A0's word): cut ~11.5 min in, no GATE line - NO VERDICT for its 4 gates; the cut log is B4-v3/gates_CUT.txt
 
 == master 129e7b9ce3 ==
 TAKEOFF      GATE TAKEOFF: FAIL
@@ -45,5 +48,4 @@ PILOTMATRIX  GATE PILOTMATRIX: PASS
       c172:HOME:calm:rh             completed          0       30 m    0.9/min   legs 6.8      2.1 m   0.67 m/s   1.16 m/s       1.09       35 m      0.1 m    2.3 deg          0 361.8
 
 == B4-v3 a5d7d649be ==
-  not run yet
-
+TAKEOFF, FLIGHTQ, LINEUP, PILOTMATRIX: NO VERDICT (STOPPED on A0's word mid-run, no GATE line; cut log B4-v3/gates_CUT.txt)
