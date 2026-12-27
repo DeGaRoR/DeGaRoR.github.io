@@ -10,3 +10,5 @@ line 3 start 2026-12-27T11:50:35Z
 line 3 end 2026-12-27T11:50:35Z exit 0
 line 4 start 2026-12-27T11:50:37Z
 line 4 end 2026-12-27T11:55:34Z exit 0
+line 5 start 2026-12-27T11:55:36Z
+line 5 end 2026-12-27T12:34:07Z exit 1

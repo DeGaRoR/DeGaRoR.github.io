@@ -1,12 +1,12 @@
 reds-v3c-8 (WORKER-8, from * A0 REDS: NEW ORDER, the Brutus-4 v3 count): ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (claude/ci-input-brutus4-3; line 1 runs BUILT,COMMITHYGIENE on the tree as committed, line 2 builds, never committed; HEAD in meta.txt), list b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 (13 lines, 46 gates + DERIVED list:61, all node only). One lane, own container, no helper; lines after the list's own (marked # W8 retry) are one retry alone with --jobs=1 of a gate with no GATE line (a crash, kill or timeout).
-STATUS: RUNNING (lines done: 4 of 13; updated 2026-12-27T11:55Z)
+STATUS: RUNNING (lines done: 5 of 13; updated 2026-12-27T12:34Z)
 SKIPPED-BROWSER: none.
 
 line 1: exit 1 | node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
 line 2: exit 0 | node tools/build.js   # testing only, NEVER commit
 line 3: exit 0 | node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gat
 line 4: exit 0 | for n in 61; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
-line 5: not run yet | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+line 5: exit 1 | node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
 line 6: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUD,COVERBLOCKS,WS109,POSEHIDDEN,RODROW,LINEUP
 line 7: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TREEHIT,GLIDE,WINCH,SKIS,COOKRETRY,POD
 line 8: not run yet | node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PACKINPUTS,CRASHCAM,DMGWRECK,PILOTACT,PANELRULES,FLYPOSE
@@ -20,5 +20,14 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
   GATE COMMITHYGIENE: PASS
   DERIVED list:61: GATE DERIVED: PASS
+  GATE TAXICLEAR: FAIL (5)
+      FAIL 1 list:128 (Twin Otter v2) has a footprint row
+      FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+      FAIL 1 list:131 (race Jojo) has a footprint row
+      FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+      FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+  GATE TAXICLEAR: PASS
+  GATE TAXICLEAR: PASS
+  GATE TAXICLEAR: PASS
 
-counts so far: PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+counts so far: PASS 5 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
