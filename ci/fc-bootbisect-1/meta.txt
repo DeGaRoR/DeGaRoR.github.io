@@ -2,3 +2,4 @@ SHA list: b4c/fc-bootbisect-1.txt at claude/reds-full-jobs cd1000da93 (P1..P22)
 per point: git checkout -f <sha>; HEAD check; node tools/build.js (testing only, never committed); node --max-old-space-size=6144 tools/_framecost_check.js --census cub > p_<sha8>.json
 driver: WORKER-6's bisect.js (copied here): the two ends, then a binary search on boot garage:aircraft world.terrainH, then world.grHeight (a point counts BAD past the ends' midpoint); --compare last good vs first bad
 nproc 4, node v22.24.0, start 2026-12-27T13:36:59Z
+end 2026-12-27T14:12:04Z
