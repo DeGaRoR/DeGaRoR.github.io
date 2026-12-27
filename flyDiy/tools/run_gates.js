@@ -483,6 +483,11 @@ const GATES = [
   // a crosswind circuit, taxis on grass / a rough field / the water / a chop, touchdowns at 1.0 and 1.5 m/s: at most
   // 2/3 of the certified yield) and §7.4's gear rows (the ground loop, the porpoise, the float dig-in). Three at once
   { id: 'DMGGEAR', file: '_dmg_gear_check.js', tier: 'core', weight: 3, wall: 1800 },
+  // STANDYIELD (A0 + the user's demo, 26 Dec: 'no plane may yield or break by standing'): EVERY LISTED PLANE (the player
+  // lists, as DERIVED reads them), loaded the game's way, raw and with its certificate stamped: parked 12 s from its spawn and one
+  // normal landing (1.0 m/s at V_S0), zero yields and breaks; its NEG (the certificate's loads cut to 1 %) every run. Brutus-3
+  // shipped five taildraggers yielding at the spawn touchdown and no gate saw it: the damage gates flew the validated five only
+  { id: 'STANDYIELD', file: '_standyield_check.js', tier: 'core', shards: 4, weight: 2, wall: 900 },
   { id: 'GEARFALL', file: '_gear_fall_check.js', tier: 'core', weight: 1, wall: 120 },
   // WILGA-GEAR (futureDesigns/WILGA-GEAR-STUDY-2026-11.md): the trailing-link oleo leg - the researched geometry, the
   // static deflection at gross, a 23.725-style limit drop with no bottoming and the reserve drop, no pogo, the trailing
