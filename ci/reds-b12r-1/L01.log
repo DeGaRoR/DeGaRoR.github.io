@@ -1,0 +1,14 @@
+$ (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+# as listed: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+# HEAD 96dac4b3f4405edb48d7cfa4783885db269e7c81 checked; UTC start 2026-12-27T11:00:07Z
+=== COMMITHYGIENE ===
+note: 299 commit(s) since origin/master (merge-base 88761dc5a)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     5.6 s
+total              5.6 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T11:00:13Z; OOM kills during: 0

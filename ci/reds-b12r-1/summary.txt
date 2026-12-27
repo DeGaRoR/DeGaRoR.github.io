@@ -1,1 +1,31 @@
-reds-b12r-1 (WORKER-8): DROPPED 10:53Z on * A0 REDS's word (reds-b12r-1 moved to W7). Never started here; no gate ran on this worker.
+STOPPED reds-b12r-1 at 2026-12-27T11:40:46Z after L04 (A0 REDS NEW ORDER: Brutus-4 v3 - the spawn grace left the release; this tree 96dac4b3f4 has it). L01-L04 ran and are pushed; L05-L07 NOT RUN; DMGDETERMINISM's no-browser run NOT RUN. Counts at the stop: 2 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 15 PENDING of 18 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 4 of 7
+
+ref 96dac4b3f4405edb48d7cfa4783885db269e7c81 (claude/scratch-reds-b4b12 96dac4b3f4 (Brutus-4 856f1b8187 + deform b12 fcad180e22: the cowl fix readers); L01 COMMITHYGIENE, L02 the build (testing only, never committed)), HEAD checked before every line. List: b4c/reds-b12r-1.txt @ 58f4e508af (claude/reds-full-jobs); DMGDETERMINISM (L05) taken out of its line (browser page part), run alone after the list in its no-browser mode; node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
+SKIPPED-BROWSER (this runner is node only: no Chrome here): DMGDETERMINISM (its page part launches a browser via playwright; run after the list alone with the launch pointed at a missing path (its own no-browser mode, node part only)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
+OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
+
+== one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
+  COMMITHYGIENE      | PASS            | PASS
+  DMGUPLOAD          | PASS            | PASS/PASS/PASS
+  DMGDETERMINISM     | SKIPPED-BROWSER | its page part launches a browser via playwright; run after the list alone with the launch pointed at a missing path (its own no-browser mode, node part only)
+  DMGSCAR            | PENDING         | 
+  DMGCLUSTERS        | PENDING         | 
+  DMGWALL            | PENDING         | 
+  DMGCERT            | PENDING         | 
+  TREEHIT            | PENDING         | 
+  DMGHULL            | PENDING         | 
+  DMGTYRE            | PENDING         | 
+  DMGINST            | PENDING         | 
+  DMGFLOATTO         | PENDING         | 
+  DMGSKIN            | PENDING         | 
+  DMGCOMPOSITE       | PENDING         | 
+  DMGSETTLE          | PENDING         | 
+  DMGPOD             | PENDING         | 
+  DMGMEMBERS         | PENDING         | 
+  DMGLOOK            | PENDING         | 
+
+== DERIVED (tools/_derived_check.js --planes list:N, one process each)
+
+== every FAIL row, word for word, by gate
+
+(note: this branch held another worker's commit 748adf59c6 at 10:53Z: "reds-b12r-1 (WORKER-8): DROPPED 10:53Z on * A0 REDS's word (reds-b12r-1 moved to W7). Never started here; no gate ran on this worker. " - WORKER-7 ran it from 10:59Z; its per-line pushes were rejected behind that commit and were put on top of it at 11:47:55Z, no force-push)
