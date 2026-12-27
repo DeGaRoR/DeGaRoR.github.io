@@ -1,0 +1,89 @@
+PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T14:52Z
+Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
+
+=== STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
+
+-- cub: not run yet
+
+-- jodelg: not run yet
+
+-- pa18f: not run yet
+
+-- carboncubss: not run yet
+
+-- ruckus: not run yet
+
+-- ruckusbc: not run yet
+
+-- tigermothm: not run yet
+
+-- camelm: not run yet
+
+-- stearman: not run yet
+
+-- pc6: not run yet
+
+-- dc3r: not run yet
+
+=== STEPS B + C: dc3r --quick at each point (V4 = STEP A's run; C = v4 with that merge reverted alone, git revert -m 1, not pushed) ===
+                                P0            P1            P2            P3            P4            V4            P5            P6            C1            C2            C3
+sha                     b143c9e492    a46ab3b2b2    a664e2272c    97f60c686e    4d9dceeeb9    1f54c4e357     07f051f5d    bf6e2ceba9 rev 6d1d06f83 rev 3e08ce89e rev 44fa965e2
+state                      not run       not run       not run       not run       not run       not run       not run       not run       not run       not run       not run
+height m                                                                                                                                                                      
+deckDeg                                                                                                                                                                       
+empty kg                                                                                                                                                                      
+V75 min                                                                                                                                                                       
+Vmax min                                                                                                                                                                      
+LD min                                                                                                                                                                        
+TOgrass min                                                                                                                                                                   
+V75 typ                                                                                                                                                                       
+Vmax typ                                                                                                                                                                      
+LD typ                                                                                                                                                                        
+TOgrass typ                                                                                                                                                                   
+V75 mtow                                                                                                                                                                      
+Vmax mtow                                                                                                                                                                     
+LD mtow                                                                                                                                                                       
+TOgrass mtow                                                                                                                                                                  
+gear legDrop                                                                                                                                                                  
+gear twLeg                                                                                                                                                                    
+gear sink                                                                                                                                                                     
+gear wheelR                                                                                                                                                                   
+gear twR                                                                                                                                                                      
+gear gen.drag.gear                                                                                                                                                            
+gear gen.gearDCdA                                                                                                                                                             
+
+Cub --quick:
+height m                                                                                                                                                                      
+deckDeg                                                                                                                                                                       
+empty kg                                                                                                                                                                      
+V75 min                                                                                                                                                                       
+Vmax min                                                                                                                                                                      
+LD min                                                                                                                                                                        
+TOgrass min                                                                                                                                                                   
+V75 typ                                                                                                                                                                       
+Vmax typ                                                                                                                                                                      
+LD typ                                                                                                                                                                        
+TOgrass typ                                                                                                                                                                   
+V75 mtow                                                                                                                                                                      
+Vmax mtow                                                                                                                                                                     
+LD mtow                                                                                                                                                                       
+TOgrass mtow                                                                                                                                                                  
+
+Beaver (ref dc3) --quick:
+height m                                                                                                                                                                      
+deckDeg                                                                                                                                                                       
+empty kg                                                                                                                                                                      
+V75 min                                                                                                                                                                       
+Vmax min                                                                                                                                                                      
+LD min                                                                                                                                                                        
+TOgrass min                                                                                                                                                                   
+V75 typ                                                                                                                                                                       
+Vmax typ                                                                                                                                                                      
+LD typ                                                                                                                                                                        
+TOgrass typ                                                                                                                                                                   
+V75 mtow                                                                                                                                                                      
+Vmax mtow                                                                                                                                                                     
+LD mtow                                                                                                                                                                       
+TOgrass mtow                                                                                                                                                                  
+
+PARTIAL planes-dc3wheel-2 (more points follow)
