@@ -1,0 +1,10 @@
+=== AMPHGEARPAGE ===
+AMPHGEARPAGE: the listed float Cessna on amphibian floats, flown on the page under the physics worker; the handle up, then down
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+AMPHGEARPAGE FAIL  1800.0 s
+total           1800.0 s
+
+BATTERY: FAIL — never deliver red.

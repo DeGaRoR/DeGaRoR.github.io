@@ -1,0 +1,4 @@
+build rc 0
+run_gates rc 1
+rerun alone AMPHGEARPAGE rc 1
+copied files restored: 2 changes left

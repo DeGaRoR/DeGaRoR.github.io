@@ -1,1 +1,19 @@
-RUNNING since 2026-12-27T00:13:39Z (WORKER-5)
+DONE amphgear-1 - gates PASS 2 / FAIL 0 / NO VERDICT 2 (a gate counted once per side)
+FAIL rows are copied whole, from the gate's own block; a gate split in shards prints one GATE line per shard.
+
+== side (a) claude/pilot-amphgear-1 7063fbe93838d997503dd5b495207f24feab8d64
+  build rc 0
+  run_gates rc 1
+  selftest NOT RUN: the job's && chain stops at run_gates rc 1
+  rerun alone AMPHGEARPAGE rc 1
+  AMPHGEARPAGE   NO VERDICT (no GATE line in a_gates.log, a_rerun_AMPHGEARPAGE.log)
+  SEAPLANE       GATE SEAPLANE: PASS   [a_gates.log]
+  COMMITHYGIENE  GATE COMMITHYGIENE: PASS   [a_gates.log]
+
+== side (b) d99873f0c9d704122ad291e5aefc232ecc959616 + flyDiy/tools/_amphgear_page_check.js flyDiy/tools/run_gates.js from 7063fbe938
+  build rc 0
+  run_gates rc 1
+  rerun alone AMPHGEARPAGE rc 1
+  copied files restored: 2 changes left
+  AMPHGEARPAGE   NO VERDICT (no GATE line in b_gates.log, b_rerun_AMPHGEARPAGE.log)
+
