@@ -3,3 +3,5 @@ branch build rc 0
 branch gates rc 1 16:54:27Z
 branch w15preset --show rc 1
 base HEAD d99873f0c9d704122ad291e5aefc232ecc959616 17:51:41Z
+base build rc 0
+STOPPED 18:04:19Z by REDS (Pilot: superseded by w15to-3): base tree gates cut mid-run (NO VERDICT, log base/gates_CUT.log); W15PRESET re-run alone not started
