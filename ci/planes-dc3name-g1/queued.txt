@@ -1,0 +1,8 @@
+QUEUED planes-dc3name-g1 (* Planes) on WORKER-4 since 18:28Z: third, after planes-ws657-g2 (running) and planes-wbstudy-2.
+18:29Z Planes moved B on by one commit: B = 4924952b14 (claude/planes-dc3name-1; one more list row, list:112 takes C-ICHR) in place of 7b3996d590; M unchanged e1957d192a. Still QUEUED third.
+ORDER 01:14Z (A0's new order via A0 REDS): WORKER-4 after reds-rrf-1 runs noseleg-flown-1, recut4-merge-2, reds-sb-1 (replaces slipball-1), reds-plk-1, reds-na-1, planes-dc3name-g1.
+ORDER 07:01Z (* A0 REDS): reds-na-1 moved to the end; planes-dc3name-g1 now runs right after reds-plk-1.
+ORDER 08:48Z (A0 REDS): planes-dc3name-g1 now runs right after reds-b4c-4 (the Brutus-4 merged count), which follows reds-sb-1.
+ORDER 10:25Z (A0 REDS): planes-dc3name-g1 runs right after reds-b4c-4 again (truexg-2b moved to last).
+ORDER 11:36Z (A0 REDS, Brutus-4 v3): planes-dc3name-g1 now runs after reds-v3c-4 and truexg-2b.
+ORDER 15:28Z (A0 REDS): truexg-2b stopped (wrong list); truexg-2c runs in its place, then planes-dc3name-g1.
