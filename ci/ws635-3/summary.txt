@@ -1,4 +1,4 @@
-RUNNING ws635-3: 18 PASS / 0 FAIL / 0 SKIP / 62 NO VERDICT or not yet printed of 80 node gates (ref 02741aa41a)
+RUNNING ws635-3: 31 PASS / 3 FAIL / 0 SKIP / 46 NO VERDICT or not yet printed of 80 node gates (ref 02741aa41a)
   run as written in t28/ws635-3.txt @ c9566c6a22 (claude/reds-full-jobs): a fresh detached worktree, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
 
 == part (g) ws635-3 (claude/ready/ws635-3; ws635-2 merged onto master d33acdc92a): ref 02741aa41a8cb3321f106caf013ca285500d3208
@@ -6,8 +6,8 @@ RUNNING ws635-3: 18 PASS / 0 FAIL / 0 SKIP / 62 NO VERDICT or not yet printed of
   19:26:18Z build exit 0 HEAD 02741aa41a8cb3321f106caf013ca285500d3208
 GATE SOILWET: PASS
 GATE RAIN: PASS
-GATE TREEHIT: NO VERDICT (no GATE line)
-GATE COVER: NO VERDICT (no GATE line)
+GATE TREEHIT: PASS
+GATE COVER: PASS
 GATE PIERS: NO VERDICT (no GATE line)
 GATE HITBOX: NO VERDICT (no GATE line)
 GATE OBSTFRAME: NO VERDICT (no GATE line)
@@ -16,11 +16,11 @@ GATE CLIMATE: PASS
 GATE ATMO: PASS
 GATE FMIST: PASS
 GATE CLOUDGHOST: PASS
-GATE PROGRAMS: NO VERDICT (no GATE line)
+GATE PROGRAMS: PASS
 GATE SHADOWSKY: NO VERDICT (no GATE line)
 GATE HANGARVIEW: NO VERDICT (no GATE line)
-GATE DMGSCAR: NO VERDICT (no GATE line)
-GATE ROADLOD: NO VERDICT (no GATE line)
+GATE DMGSCAR: FAIL (2 of 111)
+GATE ROADLOD: PASS
 GATE CONTACT: NO VERDICT (no GATE line)
 GATE TERRAINMATCH: NO VERDICT (no GATE line)
 GATE GROUNDLIB: NO VERDICT (no GATE line)
@@ -32,10 +32,10 @@ GATE DRIVE-TRIP: PASS
 GATE DRIVETRAFFIC: PASS
 GATE WINCH: PASS
 GATE ANIMALS: PASS
-GATE SMALLFAR: NO VERDICT (no GATE line)
-GATE PATCHWORKER: NO VERDICT (no GATE line)
-GATE COMPSTEPS: NO VERDICT (no GATE line)
-GATE FADES: NO VERDICT (no GATE line)
+GATE SMALLFAR: PASS
+GATE PATCHWORKER: FAIL
+GATE COMPSTEPS: PASS
+GATE FADES: PASS
 GATE RWYKIT: NO VERDICT (no GATE line)
 GATE LODS: NO VERDICT (no GATE line)
 GATE BLDLIGHT: NO VERDICT (no GATE line)
@@ -58,12 +58,12 @@ GATE FOG: PASS
 GATE FARSLOTS: PASS
 GATE SWAY: PASS
 GATE WORLDRENDER: PASS
-GATE GFX: NO VERDICT (no GATE line)
-GATE COVERGROW: NO VERDICT (no GATE line)
-GATE GREENGRASS: NO VERDICT (no GATE line)
-GATE LAWN: NO VERDICT (no GATE line)
-GATE STRIPWORKER: NO VERDICT (no GATE line)
-GATE STAND: NO VERDICT (no GATE line)
+GATE GFX: PASS
+GATE COVERGROW: PASS
+GATE GREENGRASS: PASS
+GATE LAWN: PASS
+GATE STRIPWORKER: PASS
+GATE STAND: PASS
 GATE RWYLIGHTS: NO VERDICT (no GATE line)
 GATE LAKEBED: NO VERDICT (no GATE line)
 GATE MATLIB: NO VERDICT (no GATE line)
@@ -78,12 +78,15 @@ GATE ROCKDARK: NO VERDICT (no GATE line)
 GATE IMPHOLD: NO VERDICT (no GATE line)
 GATE GAMEPREM: NO VERDICT (no GATE line)
 GATE PREMISES: NO VERDICT (no GATE line)
-GATE PAVEXACT: NO VERDICT (no GATE line)
+GATE PAVEXACT: FAIL
 GATE PAVEMENT: NO VERDICT (no GATE line)
 GATE LOOKS: NO VERDICT (no GATE line)
 GATE DUST: NO VERDICT (no GATE line)
 GATE FLIGHTREC: PASS
 GATE ASSETS: NO VERDICT (no GATE line)
--- every FAIL row, part (g): none
+-- every FAIL row, part (g):
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+  FAIL the inline child: exit null
 
 logs: g_gates.log, g_build.log, master_build.log, master_<GATE>.log, steps.txt
