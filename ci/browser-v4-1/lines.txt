@@ -1,0 +1,1 @@
+LINE 2 exit 0 | memory kills 0 | GATE lines: 0

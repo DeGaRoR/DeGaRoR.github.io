@@ -1,0 +1,6 @@
+RUNNING BROWSER V4 1 (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+
+LINE 2 exit 0 | memory kills 0 | GATE lines: 0
+
+# one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
+
