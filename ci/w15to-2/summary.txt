@@ -1,8 +1,10 @@
-w15to-2: line A4 done 19:53:14
+w15to-2: line B1 done 19:54:17
 -- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
 
 Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
 Tree A: build rc 0 (testing only, never committed)
+Tree B: /workspace/w15_B HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da (checked = a5d7d649bee8e0d25db41dbf9ed3c306165183da)
+Tree B: build rc 0 (testing only, never committed)
 
 == A0: ===== LINE A0 (Tree A, budget 6787s) 2026-12-27T16:24:28Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f
 ===== EXIT 0 2026-12-27T16:24:29Z
@@ -76,6 +78,11 @@ GATE MISSIONFEAS: FAIL (2)
 ===== EXIT 1 2026-12-27T19:52:26Z
 == A4: ===== LINE A4 (Tree A, budget 6900s) 2026-12-27T19:52:45Z: node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w15 --to w15 --csv ci/w15to-2/trace_A.csv
 ===== EXIT 0 2026-12-27T19:53:14Z
+== B1: ===== LINE B1 (Tree B, budget 6846s) 2026-12-27T19:53:39Z: node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w15 --to w15 --csv ci/w15to-2/trace_B.csv
+===== EXIT 0 2026-12-27T19:54:17Z
 
 == trace_A.csv: 51 lines; the trace's summary (its last stdout line, the JSON):
 {"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"w15","to":"w15","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":5,"phases":["ABORT@0","STOPPED@0"],"goArounds":0,"verdicts":["0s rejected-takeoff: out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":0,"da":0,"dr":0,"de":0},"landing":{"s":5,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":26.4,"VsLanding":21.8,"VAppr":28.4,"appr":null,"dep":{"technique":"short","Vx":31.7,"runNeed":407,"len":746.1,"surface":0},"circuit":null,"mass":1069,"sheet":{"Vs":25.8,"Vs0":21.84,"Vref":28.4,"Vrot":26.1,"Vx":31.67,"Vy":36.4,"Vbg":38.67,"Vms":29.39,"Vcruise":53.4,"climbMax":3.64,"sinkMin":2.94,"LDbest":11.52,"TORun":407,"LDGrun":242.41,"mass":1069.48},"tecs":true,"path":true,"wall":29,"csv":"ci/w15to-2/trace_A.csv"}
+
+== trace_B.csv: 51 lines; the trace's summary (its last stdout line, the JSON):
+{"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"w15","to":"w15","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":5,"phases":["ABORT@0","STOPPED@0"],"goArounds":0,"verdicts":["0s rejected-takeoff: out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":0,"da":0,"dr":0,"de":0},"landing":{"s":5,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":26.4,"VsLanding":21.8,"VAppr":28.4,"appr":null,"dep":{"technique":"short","Vx":31.7,"runNeed":407,"len":746.1,"surface":0},"circuit":null,"mass":1069,"sheet":{"Vs":25.8,"Vs0":21.84,"Vref":28.4,"Vrot":26.1,"Vx":31.67,"Vy":36.4,"Vbg":38.67,"Vms":29.39,"Vcruise":53.4,"climbMax":3.64,"sinkMin":2.94,"LDbest":11.52,"TORun":407,"LDGrun":242.41,"mass":1069.48},"tecs":true,"path":true,"wall":38,"csv":"ci/w15to-2/trace_B.csv"}
