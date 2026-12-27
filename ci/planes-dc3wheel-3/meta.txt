@@ -1,0 +1,2 @@
+job planes-dc3wheel-3 (from * Planes; WORKER-8, own container, no helper; run beside reds-tw-3's DERIVED line 3: these are light single node processes, ~12 GB free)
+start 2026-12-27T15:35:27Z; nproc 4; node v22.24.0
