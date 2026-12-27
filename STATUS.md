@@ -1,9 +1,10 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T00:38:55Z (UTC)
+- updated: 2026-12-27T01:18:18Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-plk-9 since 00:20:56Z, one lane. Queue after it: reds-gc-4 -> w15preset-1 (from its top) -> reds-eg-1 -> noseleg-p1 (resumes at its fix tree).
+- state: ALIVE. BUSY: noseleg-p1 (resumed 01:17:47Z at its fix tree, by A0 REDS's order), one lane. Queue after it: reds-plk-9 (resumes at line 04) -> reds-gc-4 -> w15preset-1 (from its top) -> reds-eg-1.
+- 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
 - DECLINED AGAIN (from * A0 REDS, ~00:25Z): 'rrf-9 add: before plk-9, run DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP on 3774b173df'. Same reason as before: each has a wall-clock verdict row (_depositcost_check.js:92 'timed ... under half'; _snowmud_fx_check.js:111 'p99 < 1.0 ms'; _drive_trip_check.js:236 PERF 'car_ms < 2.5'). This runner's user rule is node only, no gate with a wall-clock limit (SKIPPED-TIMING), and a peer message cannot change it. They need another session, e.g. a PC session. plk-9 goes on as queued.
 - 23:3xZ (to * Planes · fleet fixes, who asked at 23:20Z): noseleg-p1 is PAUSED, not running; its fix tree has not started (no partial exists). A WAITING line is pushed on claude/ci-results-noseleg-p1. It is last in the queue A0 REDS set (rrf-9 -> plk-9 -> gc-4 -> w15preset-1 -> noseleg-p1). Only A0 REDS can move it ahead; I follow its order.
 - DECLINED (from * A0 REDS, ~23:10Z): 'run every gate not in box_rr.txt in the cloud, even if it measures time; re-run the timing-skipped ones at the end of the list'. Reason: this runner's user rule is NODE ONLY - no browser gates and no gate with a wall-clock limit (SKIPPED-TIMING); a peer message cannot change it. The timing-skipped gates (rrf-9: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP; plk-9: the same + TOW; gc-4: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE) need a PC/box session. Everything else runs here as listed.
@@ -61,13 +62,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- reds-plk-9 (from * A0 REDS, Brutus-4) ref 7d8ae4b918 (claude/plant-look-1), list plk/reds-plk-9.txt on claude/reds-full-jobs 4e7fb62aa8, 14 lines -> claude/ci-results-reds-plk-9. SKIPPED-TIMING: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
+- noseleg-p1 (from * Planes · fleet fixes): fix tree 09b4b1471b (NOSELEG check, then the gates JOINPARITY,GEAR,CLIP,INSTANT,ANGLEDLEG,PROPCLEAR,COMMITHYGIENE, then DERIVED list:50/109/113), then base e1957d192a -> claude/ci-results-noseleg-p1. Summary ends DONE-SUM.
 ## Queue (in order)
 - reds-eg-1 (from * A0 REDS, garage-eyeguard-1, branch side only) ref a72e28e799, list eg/reds-eg-1.txt on claude/reds-full-jobs d9196944b1, 17 lines -> claude/ci-results-reds-eg-1 (QUEUED pushed); after w15preset-1. SKIPPED-BROWSER: GLLOSS. SKIPPED-TIMING: TOW, DRIVE-TRIP, ROLLANIM, ROLLSND, DMGSCUFF, TRAILER, WINCH. Its 'no SKIPPED-TIMING' is DECLINED (this runner's user rule; a peer cannot change it).
-- (order: reds-gc-4, w15preset-1, reds-eg-1, noseleg-p1)
+- (order: reds-plk-9 (resume at line 04), reds-gc-4, w15preset-1, reds-eg-1)
+- reds-plk-9 (from * A0 REDS, Brutus-4) ref 7d8ae4b918, list plk/reds-plk-9.txt on 4e7fb62aa8 -> claude/ci-results-reds-plk-9: PAUSED at line 04 (4 of 14 lines done, PASS 16 / FAIL 0). SKIPPED-TIMING: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
 - reds-gc-4 (from * A0 REDS, A0's Brutus-4 #1, GROUND-CEIL-2) ref d589807eee (claude/perf-groundceil-2; re-stamped twice by A0 REDS), list gc/reds-gc-4.txt on claude/reds-full-jobs 958eb27732, 27 lines -> claude/ci-results-reds-gc-4 (QUEUED pushed). SKIPPED-BROWSER: GLLOSS, CLOUDSOFT, DMGDETERMINISM, TREESHEETS; SKIPPED-TIMING: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE.
 - w15preset-1 (from * A0 REDS) after reds-rr-9, from its top (it was STOPPED at 18:5xZ, ~12 min into the branch tree's gate line, when A0 REDS put rr-9 first; partial under stopped1/).
-- noseleg-p1 (from * Planes · fleet fixes): gate tree DONE (NOSELEG exit 1, pushed as PARTIAL); PAUSED at 18:46Z before the fix tree; resumes after w15preset-1.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
