@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 21:28Z
+# WORKER-2 status, 2026-12-27 22:00Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,7 +10,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
-- **savecyc-1-1**, started 21:03Z: RUNNING savecyc-1-1: sub 1 of 36 started 21:28:25 (budget 6800s); -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six s
+- **savecyc-1-1**, started 21:03Z: RUNNING savecyc-1-1: sub 7 of 36 started 22:00:15 (budget 6800s); -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six s
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1213,6 +1213,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:28 NEW noseleg-diag-1 (A0 REDS, fleet fixes, read only, for the Cherokee ready at 08:00): 0bcf0d10e, job.sh read (build, then 2 diags at a 6 GB heap). STARTED 20:28. Removed the dropped jobs' worktrees /workspace/wt and wt4b
 - 21:03 DONE noseleg-diag-1 (ee6c24182): both diags exit 0 (new 17 min, master 17 min); res/ pushed whole. savecyc-1 (A0 REDS, read only; job.sh and census.js read) shard 1 of 6 STARTED; shard 2 next
 - 21:28 savecyc-1 shard 1: the whole-shard run measured 716 s for its first card and 23+ min for its second; about 18 cards a shard would take 4-5 h, past a task's 2 h cap, and census.js can't resume. I stopped it (my processes) and RESTARTED shard 1 as its six round-robin sub-shards of 36 (1, 7, 13, 19, 25, 31: exactly the same cards; job.sh unchanged, one sub per pass where needed). Each sub's results get pushed; the shard's summary is job.sh's own block on the joined subs. ETA: shard 1 ~4-5 h, then shard 2 the same way
+- 22:00 savecyc-1 shard 1: sub 1 of 36 DONE (3 cards, about 10 min each: cessnaFloatsWOrks, chinook, ... STABLE); pass 2 running (subs 7 and 13). ETA: shard 1 about 01:00 UTC, shard 2 about 04:00 UTC
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
