@@ -1,0 +1,634 @@
+# line 06 (as given): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=APSMOOTH,ARCHETYPES,CESSNAVREF,DMGCERT
+# start 2026-12-27T13:55:01Z
+[run_gates] 0/8 jobs done · running APSMOOTH 30 s
+[run_gates] 0/8 jobs done · running APSMOOTH 60 s
+[run_gates] 0/8 jobs done · running APSMOOTH 90 s
+[run_gates] 0/8 jobs done · running APSMOOTH 120 s
+[run_gates] 0/8 jobs done · running APSMOOTH 150 s
+[run_gates] 0/8 jobs done · running APSMOOTH 180 s
+[run_gates] 0/8 jobs done · running APSMOOTH 210 s
+[run_gates] 0/8 jobs done · running APSMOOTH 240 s
+[run_gates] 0/8 jobs done · running APSMOOTH 270 s
+[run_gates] 0/8 jobs done · running APSMOOTH 300 s
+[run_gates] 0/8 jobs done · running APSMOOTH 330 s
+[run_gates] 0/8 jobs done · running APSMOOTH 360 s
+[run_gates] 0/8 jobs done · running APSMOOTH 390 s
+[run_gates] 0/8 jobs done · running APSMOOTH 420 s
+[run_gates] 0/8 jobs done · running APSMOOTH 450 s
+[run_gates] 0/8 jobs done · running APSMOOTH 480 s
+[run_gates] 0/8 jobs done · running APSMOOTH 510 s
+[run_gates] 0/8 jobs done · running APSMOOTH 541 s
+[run_gates] 0/8 jobs done · running APSMOOTH 571 s
+[run_gates] 0/8 jobs done · running APSMOOTH 601 s
+[run_gates] 0/8 jobs done · running APSMOOTH 631 s
+[run_gates] 0/8 jobs done · running APSMOOTH 661 s
+[run_gates] 0/8 jobs done · running APSMOOTH 691 s
+[run_gates] 0/8 jobs done · running APSMOOTH 721 s
+[run_gates] 0/8 jobs done · running APSMOOTH 751 s
+[run_gates] 0/8 jobs done · running APSMOOTH 781 s
+[run_gates] 0/8 jobs done · running APSMOOTH 811 s
+[run_gates] 0/8 jobs done · running APSMOOTH 841 s
+[run_gates] 0/8 jobs done · running APSMOOTH 871 s
+[run_gates] 0/8 jobs done · running APSMOOTH 901 s
+[run_gates] 0/8 jobs done · running APSMOOTH 931 s
+[run_gates] 0/8 jobs done · running APSMOOTH 961 s
+[run_gates] 0/8 jobs done · running APSMOOTH 991 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1021 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1051 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1081 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1111 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1141 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1171 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1201 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1231 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1261 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1291 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1321 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1351 s
+[run_gates] 0/8 jobs done · running APSMOOTH 1381 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 16 s, ARCHETYPES/1 16 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 46 s, ARCHETYPES/1 46 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 76 s, ARCHETYPES/1 76 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 106 s, ARCHETYPES/1 106 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 136 s, ARCHETYPES/1 136 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 166 s, ARCHETYPES/1 166 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 196 s, ARCHETYPES/1 196 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 226 s, ARCHETYPES/1 226 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 256 s, ARCHETYPES/1 256 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 286 s, ARCHETYPES/1 286 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 316 s, ARCHETYPES/1 316 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 346 s, ARCHETYPES/1 346 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 376 s, ARCHETYPES/1 376 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 406 s, ARCHETYPES/1 406 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 436 s, ARCHETYPES/1 436 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 466 s, ARCHETYPES/1 466 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 496 s, ARCHETYPES/1 496 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 526 s, ARCHETYPES/1 526 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 556 s, ARCHETYPES/1 556 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 586 s, ARCHETYPES/1 586 s
+[run_gates] 1/8 jobs done · running ARCHETYPES/0 616 s, ARCHETYPES/1 616 s
+[run_gates] 2/8 jobs done · running ARCHETYPES/0 646 s, ARCHETYPES/2 3 s
+[run_gates] 2/8 jobs done · running ARCHETYPES/0 676 s, ARCHETYPES/2 33 s
+[run_gates] 2/8 jobs done · running ARCHETYPES/0 706 s, ARCHETYPES/2 63 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 93 s, ARCHETYPES/3 28 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 123 s, ARCHETYPES/3 58 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 153 s, ARCHETYPES/3 88 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 183 s, ARCHETYPES/3 118 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 213 s, ARCHETYPES/3 148 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 243 s, ARCHETYPES/3 178 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 273 s, ARCHETYPES/3 208 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 303 s, ARCHETYPES/3 238 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 333 s, ARCHETYPES/3 268 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 363 s, ARCHETYPES/3 298 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 393 s, ARCHETYPES/3 328 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 423 s, ARCHETYPES/3 358 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 453 s, ARCHETYPES/3 388 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 483 s, ARCHETYPES/3 418 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 513 s, ARCHETYPES/3 448 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 543 s, ARCHETYPES/3 478 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 573 s, ARCHETYPES/3 508 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 603 s, ARCHETYPES/3 538 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 633 s, ARCHETYPES/3 568 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 663 s, ARCHETYPES/3 598 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 693 s, ARCHETYPES/3 628 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 723 s, ARCHETYPES/3 658 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 753 s, ARCHETYPES/3 688 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 783 s, ARCHETYPES/3 718 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 813 s, ARCHETYPES/3 748 s
+[run_gates] 3/8 jobs done · running ARCHETYPES/2 843 s, ARCHETYPES/3 778 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 808 s, CESSNAVREF/0 28 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 838 s, CESSNAVREF/0 58 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 868 s, CESSNAVREF/0 88 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 898 s, CESSNAVREF/0 118 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 928 s, CESSNAVREF/0 148 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 958 s, CESSNAVREF/0 178 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 989 s, CESSNAVREF/0 208 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 1019 s, CESSNAVREF/0 238 s
+[run_gates] 4/8 jobs done · running ARCHETYPES/3 1049 s, CESSNAVREF/0 268 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 298 s, CESSNAVREF/1 8 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 328 s, CESSNAVREF/1 38 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 358 s, CESSNAVREF/1 68 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 388 s, CESSNAVREF/1 98 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 418 s, CESSNAVREF/1 128 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 448 s, CESSNAVREF/1 158 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 478 s, CESSNAVREF/1 188 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 508 s, CESSNAVREF/1 218 s
+[run_gates] 5/8 jobs done · running CESSNAVREF/0 538 s, CESSNAVREF/1 248 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 278 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 308 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 338 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 368 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 398 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 428 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 458 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 488 s
+[run_gates] 6/8 jobs done · running CESSNAVREF/1 518 s
+=== CESSNAVREF ===
+--- shard 0/2 (553.2 s) ---
+the metal Cessna (the load door's): ok   HOME > w3             1026 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 2296.5 m / 156 m, clear 11 m (ground) | td sink 0.42 m/s, 29.8 m/s, run 218 m, off -0.6 m | fuel 16.9 L | warnings gave-up at 802.8 s
+    verdicts: rotate-pull: the nose will not come up at 27.9 m/s on the stop - full back stick | vx-climb: ground ahead above the aeroplane — climbing at Vx 30.7 m/s until clear | leg-timeout: ENROUTE took 204 s — moving to DOWNWIND | leg-timeout: DOWNWIND took 363 s — moving to BASE | gave-up: still in BASE at t=803 s — out of patience, not out of sky | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 28.7 m/s at this power — flying the approach faster | held-speed-short-field: the elevator holds 30.4 m/s on this final: the stop from it needs 336 m, 387 m of Fishing Village Strip are left past the aim and the float - landing short-field (aim 33 m in, the brakes from the touch) | slope: rolling up a 3.4 % grade - power on to the top, 160 m | slope-top: at the top of the strip
+    the build: Vs 22.34, Vs0 22.34, landing flap 0 (genTrim: lands flapless), approach trim 0.259 over the 0.18 budget; mass 878.8 kg, 553 s wall
+CESSNAVREF [shard 0/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (523.7 s) ---
+the C172 file build (the control): ok   HOME > w3              563 s | dep: turned 145.9 deg, roll 950.9 m in, lift-off 259.9 m | final 1445.6 m / 131.3 m, clear 15.7 m (ground) | td sink 1.1 m/s, 24.4 m/s, run 194 m, off -0.5 m | fuel 208.1 L
+    verdicts: slope: rolling up a 3.4 % grade - power on to the top, 150 m | slope-top: at the top of the strip
+    the build: Vs 26.41, Vs0 21.84, landing flap 1; mass 1069.5 kg, 523 s wall
+CESSNAVREF [shard 1/2]: 0 failed
+GATE CESSNAVREF: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+[run_gates] 7/8 jobs done · running DMGCERT 25 s
+[run_gates] 7/8 jobs done · running DMGCERT 55 s
+[run_gates] 7/8 jobs done · running DMGCERT 85 s
+[run_gates] 7/8 jobs done · running DMGCERT 115 s
+[run_gates] 7/8 jobs done · running DMGCERT 145 s
+[run_gates] 7/8 jobs done · running DMGCERT 175 s
+[run_gates] 7/8 jobs done · running DMGCERT 205 s
+[run_gates] 7/8 jobs done · running DMGCERT 235 s
+[run_gates] 7/8 jobs done · running DMGCERT 265 s
+[run_gates] 7/8 jobs done · running DMGCERT 295 s
+[run_gates] 7/8 jobs done · running DMGCERT 325 s
+[run_gates] 7/8 jobs done · running DMGCERT 355 s
+[run_gates] 7/8 jobs done · running DMGCERT 385 s
+[run_gates] 7/8 jobs done · running DMGCERT 415 s
+[run_gates] 7/8 jobs done · running DMGCERT 445 s
+[run_gates] 7/8 jobs done · running DMGCERT 475 s
+[run_gates] 7/8 jobs done · running DMGCERT 505 s
+=== DMGCERT ===
+(510 s, 6 builds)
+the rules: kappa 0.1, m 1.05, a joint at 1.5 F_l m x 1, a member at 1.5 F_l m x 1.15, the first set at 1.01 x F_l, the controls' cases x 2
+Cub:
+1. the certificate (47 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, dropLevel, dropOne, drop473, taxiRough, gSideR, gSideL, gBrake, gTailObs, gTailSideR, gTailSideL, flown, flownElev, flownRud, flownElevF)
+  ok    389 members certified (the gear's 15 apart), every one with an envelope, none past its physics; tension: 46 on the certificate, 343 on the floor; compression: 108 / 277
+  ok    the gear's 15 members: its 15 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (11054 ms in node: flight cases 1173.66, bench 10.05, the dynamic ones 9342.69); a second build of the same spec takes it from the cache in 1 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): HELD, 0 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 47 members broken, the first group wing0R:strut, the first member a fitting (S1BR-WF, tension)
+3. to destruction
+  REPORT  in the band: BROKE AT 6.01 g (wing0R:strut, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 6.01 g
+  REPORT  the first member broken: fitting (wing S1BR-WF, tubeFabric, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 6.01 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.01 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.87 W, the CG reading 2.77 g): nothing yields; the worst member 0.82 of its certified limit
+  ok    parked 10 s on its wheels and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (6 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (12 members) built at half the section their certificate asks (x 0.06 and less), certified as built: the bench BROKE UP (first broken at 2.94 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 2.94 g: FLAGGED (a wing a lot too weak)
+  REPORT  the drawn lift struts in compression: member 156 certified 4.5 kN (elevDownDuL) -> crushes at 8.2 kN (physics 36.6); member 157 certified 1.9 kN (flownElev) -> crushes at 3.7 kN (physics 36.6); member 158 certified 2.9 kN (elevDownD) -> crushes at 5.3 kN (physics 36.6); member 159 certified 1.9 kN (flownElevF) -> crushes at 3.7 kN (physics 36.6)
+Jodel:
+1. the certificate (47 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, dropLevel, dropOne, drop473, taxiRough, gSideR, gSideL, gBrake, gTailObs, gTailSideR, gTailSideL, flown, flownElev, flownRud, flownElevF)
+  ok    487 members certified (the gear's 15 apart), every one with an envelope, none past its physics; tension: 70 on the certificate, 417 on the floor; compression: 141 / 342
+  ok    the gear's 15 members: its 15 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (18687 ms in node: flight cases 1619.55, bench 18.36, the dynamic ones 16455.62); a second build of the same spec takes it from the cache in 1 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): HELD, 0 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 106 members broken, the first group wing0R:root, the first member a bond (WB-WF, tension)
+3. to destruction
+  REPORT  in the band: BROKE AT 6.09 g (wing0R:root, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 6.01 g
+  REPORT  the first member broken: bond (wing WB-WF, wood, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 6.01 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.09 g (the right wing's root, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.95 W, the CG reading 2.25 g): nothing yields; the worst member 0.63 of its certified limit
+  ok    parked 10 s on its wheels and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (5 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the wing root (20 members) built at half the section their certificate asks (x 0.05 and less), certified as built: the bench BROKE UP (first broken at 4.01 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 4.01 g: not flagged (above 3.99 g)
+  REPORT  the Jodel's first member broken on the bench to destruction: bond WB-WF (wood, tension); its first group wing0R:root
+metal Cessna:
+1. the certificate (48 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, dropNoseUp, dropOne, drop473, taxiRough, gSideR, gSideL, gBrake, gNoseAft, gNoseFwd, gNoseSideR, gNoseSideL, flown, flownElev, flownRud, flownElevF)
+  ok    480 members certified (the gear's 15 apart), every one with an envelope, none past its physics; tension: 185 on the certificate, 295 on the floor; compression: 248 / 228
+  ok    the gear's 15 members: its 15 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (20698 ms in node: flight cases 1245.87, bench 13.78, the dynamic ones 18878.96); a second build of the same spec takes it from the cache in 1 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 22 members set (the largest 0.12 %), nothing broken - the first set is just past the limit
+  REPORT  to the ultimate (5.70 g): HELD — over yield, 32 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 0 members broken, the first group none, the first member a -
+3. to destruction
+  REPORT  OFF the band (information, WS-234): BROKE AT 6.50 g (wing0R:strut, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 3.85 g
+  REPORT  the first member broken: fitting (wing WR-S2TL, alloy, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 6.46 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.50 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 4.13 W, the CG reading 1.59 g): nothing yields; the worst member 0.94 of its certified limit
+  ok    parked 10 s on its wheels and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (8 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (12 members) built at half the section their certificate asks (x 0.05 and less), certified as built: the bench BROKE UP (first broken at 2.42 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 2.42 g: FLAGGED (a wing a lot too weak)
+  REPORT  the drawn lift struts in compression: member 164 certified 22.8 kN (flownElev) -> crushes at 41.4 kN (physics 71.7); member 165 certified 33.6 kN (flownElev) -> crushes at 60.9 kN (physics 71.7); member 166 certified 4.8 kN (flownElev) -> crushes at 8.6 kN (physics 71.7); member 167 certified 3.4 kN (flownElevF) -> crushes at 7.2 kN (physics 71.7)
+Cessna floats:
+1. the certificate (49 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, bow, dropStep, dropOne, dropDriftR, dropDriftL, drop473, wWeave, wStep, wUnsymR, wUnsymL, wOneL, wOneR, flown, flownElev, flownRud, flownElevF)
+  ok    437 members certified (the gear's 106 apart), every one with an envelope, none past its physics; tension: 166 on the certificate, 271 on the floor; compression: 219 / 214
+  ok    the gear's 106 members: its 20 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (44720 ms in node: flight cases 1134.21, bench 25.12, the dynamic ones 28869.68); a second build of the same spec takes it from the cache in 2 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 8 members set (the largest 0.07 %), nothing broken - the first set is just past the limit
+  REPORT  to the ultimate (5.70 g): HELD, 16 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 0 members broken, the first group none, the first member a -
+3. to destruction
+  REPORT  OFF the band (information, WS-234): BROKE AT - g (null, null) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 3.85 g
+  REPORT  the first member broken: fitting (wing S1BR-WF, alloy, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 7.20 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT none (BROKE UP) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.81 W, the CG reading 2.55 g): nothing yields; the worst member 0.84 of its certified limit
+  ok    parked 10 s on the water and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (33 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (28 members) built at half the section their certificate asks (x 0.05 and less), certified as built: the bench BROKE UP (first broken at 2.97 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 2.97 g: FLAGGED (a wing a lot too weak)
+  REPORT  the drawn lift struts in compression: member 161 certified 30.2 kN (dropDriftL) -> crushes at 54.8 kN (physics 68.3); member 162 certified 31.2 kN (dropDriftL) -> crushes at 56.6 kN (physics 68.3); member 163 certified 4.1 kN (dropDriftL) -> crushes at 7.5 kN (physics 68.3); member 164 certified 4.1 kN (flownElevF) -> crushes at 7.4 kN (physics 68.3)
+twin floatplane:
+1. the certificate (47 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, bow, dropStep, dropOne, dropDriftR, dropDriftL, drop473, wWeave, wStep, wUnsymR, wUnsymL, wOneL, wOneR, flown, flownElev, flownRud, flownElevF)
+  ok    394 members certified (the gear's 106 apart), every one with an envelope, none past its physics; tension: 187 on the certificate, 207 on the floor; compression: 162 / 228
+  ok    the gear's 106 members: its 20 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (33613 ms in node: flight cases 2262.01, bench 21.69, the dynamic ones 17353.69); a second build of the same spec takes it from the cache in 2 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): HELD, 0 set, nothing broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): it holds - its first member (S1BR-WF, certified by rudRA) is stamped to 8.91 g and broke to destruction at 8.44 g (0 broken)
+3. to destruction
+  REPORT  in the band: BROKE AT 8.44 g (wing0R:strut, fitting) - within [5.70, 9.54] g (its first member by its own certificate: S1BR-WF, certified by rudRA, stamped to break at 8.91 g on the bench, x 1.07 redistribution, capped by the group whole 25.56 g; the bench case 5.99) (+2.5 % for the ramp's lag); first set 6.90 g
+  REPORT  the first member broken: fitting (wing S1BR-WF, tubeFabric, tension) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 8.39 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 8.44 g (the right wing's strut, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.84 W, the CG reading 2.85 g): nothing yields; the worst member 0.70 of its certified limit
+  ok    parked 10 s on the water and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (29 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (28 members) built at half the section their certificate asks (x 0.03 and less), certified as built: the bench BROKE UP (first broken at 4.46 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 4.46 g: not flagged (above 3.99 g)
+  REPORT  the drawn lift struts in compression: member 133 certified 5.5 kN (flownElev) -> crushes at 9.9 kN (physics 36.3); member 134 certified 3.5 kN (drop) -> crushes at 6.3 kN (physics 36.3); member 135 certified 22.7 kN (bow) -> crushes at 36.3 kN (physics 36.3); member 136 certified 3.8 kN (flownElevF) -> crushes at 6.9 kN (physics 36.3)
+Super Petrel:
+1. the certificate (51 cases: pullA, pullD, negC, pullAq, pullDq, rollR, rollL, flapF, elevUpD, elevUpDuL, elevUpDuR, elevDownD, elevDownDuL, elevDownDuR, rudRA, rudLA, crashFwd, crashUp, crashDown, crashSideR, crashSideL, impactNose, impactNoseL, impactNoseR, torque361, side363R, side363L, gyro371a, gyro371b, gyro371c, gyro371d, bench, drop, bow, dropStep, dropOne, dropDriftR, dropDriftL, drop473, wWeave, gSideR, gSideL, gBrake, gNoseAft, gNoseFwd, gNoseSideR, gNoseSideL, flown, flownElev, flownRud, flownElevF)
+  ok    694 members certified (the gear's 151 apart), every one with an envelope, none past its physics; tension: 577 on the certificate, 117 on the floor; compression: 370 / 320
+  ok    the gear's 151 members: its 35 joints stamped by the gear bracket (DMG-D2b, GATE DMGGEAR), the rest (a float's hull) on D1a's limits
+  ok    with the layer off nothing is stamped (every limit infinite, the stamp refused); a garage build carries no certificate
+  ok    computed once per build (67638 ms in node: flight cases 8637.98, bench 78.16, the dynamic ones 45574.54); a second build of the same spec takes it from the cache in 2 ms
+2. the card on the bench (LIMIT 3.80 g / ULTIMATE 5.70 g)
+  ok    to the limit x 1.0 (3.80 g): HELD, no set
+  ok    to the limit x 1.2 (4.56 g): 0 set, nothing broken
+  REPORT  a brittle wing (spruce, its joints fittings): no member of it can take a set - past its limit it holds until it breaks
+  REPORT  to the ultimate (5.70 g): BROKE UP, 4 set, 4 broken (WS-234: information)
+  REPORT  to the ultimate x 1.1 (6.27 g): 4 members broken, the first group none, the first member a plain wing member (WF-WF, kink)
+3. to destruction
+  REPORT  OFF the band (information, WS-234): BROKE AT 6.49 g (wing1L:root, fitting) - within [5.70, 5.99] g (+2.5 % for the ramp's lag); first set 5.41 g
+  REPORT  the first member broken: a plain member (wing WF-WF, carbon, kink) - a joint
+  ok    the breaking load, a rough indicator (the user 6 Dec, WS-234): first break at 5.41 g - not flagged (the flag is under 0.7 x the ultimate, 3.99 g)
+  ok    the page's bench thread (bench_worker.js benchLoadRun, the roll-out's certificate handed in) reads the same: the card reads "LIMIT 3.8 g · ULTIMATE 5.7 g · BROKE AT 6.49 g (the left wing's root, a fitting, let go first) — the test to destruction, free"
+4. the flight
+  ok    the flown pull to the limit (the wing's load 3.82 W, the CG reading 3.01 g): nothing yields; the worst member 0.85 of its certified limit
+  ok    parked 10 s on the water and 10 s in the air (1.6 Vs, 0.75 throttle): nothing yields, no frame armed once settled (31 armed while it settled) - the quiet path stays quiet on the certificate's limits
+5. a bad design
+  ok    the lift struts (20 members) built at half the section their certificate asks (x 0.04 and less), certified as built: the bench BROKE UP (first broken at 5.41 g, under its 5.70 g ultimate)
+  REPORT  the bad design's first break 5.41 g: not flagged (above 3.99 g)
+  REPORT  the drawn lift struts in compression: member 804 certified 6.7 kN (dropDriftL) -> crushes at 7.9 kN (physics 88.3); member 805 certified 6.8 kN (dropDriftR) -> crushes at 8.0 kN (physics 88.3); member 806 certified 5.0 kN (wWeave) -> crushes at 5.9 kN (physics 88.3); member 807 certified 3.8 kN (wWeave) -> crushes at 4.5 kN (physics 88.3)
+  ok    WS-234: the flag is alive - 3 of the 3 bad designs that break under 0.7 x the ultimate raise it (at least one)
+  67/67 checks
+GATE DMGCERT: PASS
+=== ARCHETYPES ===
+--- shard 0/4 (708.5 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Cub-alike: flies the DRAWN tail
+  ok     Cub-alike: clamp did not bite the declared span
+  ok     Cub-alike: clamp did not bite the declared chord
+  ok     Cub-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 158.0/180 · Vs 16.0/13 · climbGrad 0.1/0.12
+  ok     Cub-alike: no NaN in flight
+  ok     Cub-alike: the circuit completes
+  ok     Cub-alike: full stop inside 700 s
+  Camel-alike: flies the DRAWN tail
+  ok     Camel-alike: clamp did not bite the declared span
+  ok     Camel-alike: clamp did not bite the declared chord
+  ok     Camel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 43.3/50 · LD 7.3/12 · TORun 198.0/420
+  ok     Camel-alike: no NaN in flight
+  ok     Camel-alike: the circuit completes
+  ok     Camel-alike: full stop inside 700 s
+  C172-alike: flies the DRAWN tail
+  ok     C172-alike: clamp did not bite the declared span
+  ok     C172-alike: clamp did not bite the declared chord
+  ok     C172-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 8.8/12 · TORun 309.0/420
+  ok     C172-alike: no NaN in flight
+  ok     C172-alike: the circuit completes
+  ok     C172-alike: full stop inside 700 s
+  SKIP   Spitfire-alike (WIP) — WIP: the Spitfire is half-matched (tools/REF_MATCH.md section 10) and not flown
+  SKIP   Boat-tail roadster (car, WIP) — WIP: a car (CAR-1) - it drives on the ground vehicle's physics (tools/car_sheet.js), it does not fly
+  Savannah-alike: flies the DRAWN tail
+  ok     Savannah-alike: clamp did not bite the declared span
+  ok     Savannah-alike: clamp did not bite the declared chord
+  ok     Savannah-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 168.0/180 · Vs 18.6/13 · climbGrad 0.2/0.12
+  ok     Savannah-alike: no NaN in flight
+  ok     Savannah-alike: the circuit completes
+  ok     Savannah-alike: full stop inside 700 s
+  Motorglider: flies the DRAWN tail
+  ok     Motorglider: clamp did not bite the declared span
+  ok     Motorglider: clamp did not bite the declared chord
+  ok     Motorglider: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 10.5/22 · Vs 15.3/16 · wingLoad 23.6/34
+  ok     Motorglider: no NaN in flight
+  ok     Motorglider: the circuit completes
+  ok     Motorglider: full stop inside 900 s
+  V-tail tourer: flies the DRAWN tail
+  ok     V-tail tourer: clamp did not bite the declared span
+  ok     V-tail tourer: clamp did not bite the declared chord
+  ok     V-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.8/50 · LD 8.0/12 · TORun 104.0/420
+  ok     V-tail tourer: no NaN in flight
+  ok     V-tail tourer: the circuit completes
+  ok     V-tail tourer: full stop inside 700 s
+  DA62-alike: flies the DRAWN tail
+  ok     DA62-alike: clamp did not bite the declared span
+  ok     DA62-alike: clamp did not bite the declared chord
+  ok     DA62-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.7/50 · LD 8.4/12 · TORun 104.0/420
+  ok     DA62-alike: no NaN in flight
+  ok     DA62-alike: the circuit completes
+  ok     DA62-alike: full stop inside 700 s
+  Push-pull starter: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Push-pull starter: clamp did not bite the declared span
+  ok     Push-pull starter: clamp did not bite the declared chord
+  ok     Push-pull starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.0/50 · LD 6.5/12 · TORun 103.0/420
+  ok     Push-pull starter: no NaN in flight
+  ok     Push-pull starter: the circuit completes
+  ok     Push-pull starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 0/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 0/4: 8 of 32 heavy jobs
+--- shard 1/4 (643.4 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Air Camper-alike: flies the DRAWN tail
+  ok     Air Camper-alike: clamp did not bite the declared span
+  ok     Air Camper-alike: clamp did not bite the declared chord
+  ok     Air Camper-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 37.7/50 · LD 7.5/12 · TORun 237.0/420
+  ok     Air Camper-alike: no NaN in flight
+  ok     Air Camper-alike: the circuit completes
+  ok     Air Camper-alike: full stop inside 700 s
+  aerobatic biplane: flies the DRAWN tail
+  ok     aerobatic biplane: clamp did not bite the declared span
+  ok     aerobatic biplane: clamp did not bite the declared chord
+  ok     aerobatic biplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 45.6/50 · LD 5.2/12 · TORun 206.0/420
+  ok     aerobatic biplane: no NaN in flight
+  ok     aerobatic biplane: the circuit completes
+  ok     aerobatic biplane: full stop inside 700 s
+  Chinook-alike: flies the DRAWN tail
+  ok     Chinook-alike: clamp did not bite the declared span
+  ok     Chinook-alike: clamp did not bite the declared chord
+  ok     Chinook-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.7/15 · TORun 169.0/300 · staticMargin 0.1/0.15
+  ok     Chinook-alike: no NaN in flight
+  ok     Chinook-alike: the circuit completes
+  ok     Chinook-alike: full stop inside 700 s
+  Single-seat ultralight: flies the DRAWN tail
+  ok     Single-seat ultralight: clamp did not bite the declared span
+  ok     Single-seat ultralight: clamp did not bite the declared chord
+  ok     Single-seat ultralight: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 16.3/15 · TORun 135.0/300 · staticMargin 0.2/0.15
+  ok     Single-seat ultralight: no NaN in flight
+  ok     Single-seat ultralight: the circuit completes
+  ok     Single-seat ultralight: full stop inside 700 s
+  Radial tourer: flies the DRAWN tail
+  ok     Radial tourer: clamp did not bite the declared span
+  ok     Radial tourer: clamp did not bite the declared chord
+  ok     Radial tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 46.9/50 · LD 10.1/12 · TORun 147.0/420
+  ok     Radial tourer: no NaN in flight
+  ok     Radial tourer: the circuit completes
+  ok     Radial tourer: full stop inside 700 s
+  ok     Radial tourer at full tanks: no NaN in flight
+  ok     Radial tourer at full tanks: the circuit completes
+  ok     Radial tourer at full tanks: full stop inside 700 s
+  Whittaker-alike: flies the DRAWN tail
+  ok     Whittaker-alike: clamp did not bite the declared span
+  ok     Whittaker-alike: clamp did not bite the declared chord
+  ok     Whittaker-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 15.5/15 · TORun 107.0/300 · staticMargin 0.1/0.15
+  ok     Whittaker-alike: no NaN in flight
+  ok     Whittaker-alike: the circuit completes
+  ok     Whittaker-alike: full stop inside 700 s
+  Twin bush hauler: flies the DRAWN tail
+  ok     Twin bush hauler: clamp did not bite the declared span
+  ok     Twin bush hauler: clamp did not bite the declared chord
+  ok     Twin bush hauler: the shakedown clears it for a circuit
+           role targets (measured/declared): payload 206.4/350 · TORun 74.0/500 · VCruise 42.0/42
+  ok     Twin bush hauler: no NaN in flight
+  ok     Twin bush hauler: the circuit completes
+  ok     Twin bush hauler: full stop inside 700 s
+  Trimotor: flies the DRAWN tail
+  ok     Trimotor: clamp did not bite the declared span
+  ok     Trimotor: clamp did not bite the declared chord
+  ok     Trimotor: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 50.0/50 · LD 7.8/12 · TORun 88.0/420
+  ok     Trimotor: no NaN in flight
+  ok     Trimotor: the circuit completes
+  ok     Trimotor: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 1/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 1/4: 8 of 32 heavy jobs
+--- shard 2/4 (845.5 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Tiger Moth-alike: flies the DRAWN tail
+  ok     Tiger Moth-alike: clamp did not bite the declared span
+  ok     Tiger Moth-alike: clamp did not bite the declared chord
+  ok     Tiger Moth-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.6/15 · TORun 170.0/300 · staticMargin 0.1/0.15
+  ok     Tiger Moth-alike: no NaN in flight
+  ok     Tiger Moth-alike: the circuit completes
+  ok     Tiger Moth-alike: full stop inside 700 s
+  sesquiplane: flies the DRAWN tail
+  ok     sesquiplane: clamp did not bite the declared span
+  ok     sesquiplane: clamp did not bite the declared chord
+  ok     sesquiplane: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 32.7/50 · LD 7.9/12 · TORun 320.0/420
+  ok     sesquiplane: no NaN in flight
+  ok     sesquiplane: the circuit completes
+  ok     sesquiplane: full stop inside 700 s
+  Caravan-alike: flies the DRAWN tail
+  ok     Caravan-alike: clamp did not bite the declared span
+  ok     Caravan-alike: clamp did not bite the declared chord
+  ok     Caravan-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 62.0/50 · LD 11.0/12 · TORun 118.0/420
+  ok     Caravan-alike: no NaN in flight
+  ok     Caravan-alike: the circuit completes
+  ok     Caravan-alike: full stop inside 700 s
+  Twin-582 floatplane: flies the DRAWN tail
+  ok     Twin-582 floatplane: clamp did not bite the declared span
+  ok     Twin-582 floatplane: clamp did not bite the declared chord
+  ok     Twin-582 floatplane: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 73.0/300 · staticMargin 0.1/0.15
+  ok     Twin-582 floatplane: no NaN in flight
+  ok     Twin-582 floatplane: the circuit completes
+  ok     Twin-582 floatplane: full stop inside 700 s
+  Electric trainer: flies the DRAWN tail
+  ok     Electric trainer: clamp did not bite the declared span
+  ok     Electric trainer: clamp did not bite the declared chord
+  ok     Electric trainer: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.3/15 · TORun 77.0/300 · staticMargin 0.3/0.15
+  ok     Electric trainer: no NaN in flight
+  ok     Electric trainer: the circuit completes
+  ok     Electric trainer: full stop inside 700 s
+  Archaeopteryx-alike: flies the DRAWN tail
+  ok     Archaeopteryx-alike: clamp did not bite the declared span
+  ok     Archaeopteryx-alike: clamp did not bite the declared chord
+  ok     Archaeopteryx-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.2/22 · Vs 12.9/16 · wingLoad 16.6/34
+  ok     Archaeopteryx-alike: no NaN in flight
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  ok     Archaeopteryx-alike: full stop inside 900 s
+  Skymaster-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     Skymaster-alike: clamp did not bite the declared span
+  ok     Skymaster-alike: clamp did not bite the declared chord
+  ok     Skymaster-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 55.8/50 · LD 5.9/12 · TORun 108.0/420
+  ok     Skymaster-alike: no NaN in flight
+  ok     Skymaster-alike: the circuit completes
+  ok     Skymaster-alike: full stop inside 700 s
+  Four-engine starter: flies the DRAWN tail
+  ok     Four-engine starter: clamp did not bite the declared span
+  ok     Four-engine starter: clamp did not bite the declared chord
+  ok     Four-engine starter: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 53.5/50 · LD 7.0/12 · TORun 85.0/420
+  ok     Four-engine starter: no NaN in flight
+  ok     Four-engine starter: the circuit completes
+  ok     Four-engine starter: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 2/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: FAIL (1)
+[stderr]
+SHARD 2/4: 8 of 32 heavy jobs
+(exit code 1)
+--- shard 3/4 (1070.5 s) ---
+ok     the stock 'chinook' is its file, verbatim (cage and build)
+  Stearman-alike: flies the DRAWN tail
+  ok     Stearman-alike: clamp did not bite the declared span
+  ok     Stearman-alike: clamp did not bite the declared chord
+  ok     Stearman-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 20.4/15 · TORun 177.0/300 · staticMargin 0.1/0.15
+  ok     Stearman-alike: no NaN in flight
+  ok     Stearman-alike: the circuit completes
+  ok     Stearman-alike: full stop inside 700 s
+  Jodel-alike: flies the DRAWN tail
+  ok     Jodel-alike: clamp did not bite the declared span
+  ok     Jodel-alike: clamp did not bite the declared chord
+  ok     Jodel-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 36.0/50 · LD 7.6/12 · TORun 183.0/420
+  ok     Jodel-alike: no NaN in flight
+  ok     Jodel-alike: the circuit completes
+  ok     Jodel-alike: full stop inside 700 s
+  RV-alike: flies the DRAWN tail
+  ok     RV-alike: clamp did not bite the declared span
+  ok     RV-alike: clamp did not bite the declared chord
+  ok     RV-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 52.6/50 · LD 9.5/12 · TORun 147.0/420
+  ok     RV-alike: no NaN in flight
+  ok     RV-alike: the circuit completes
+  ok     RV-alike: full stop inside 700 s
+  Pod-and-boom pusher: flies the DRAWN tail
+  ok     Pod-and-boom pusher: clamp did not bite the declared span
+  ok     Pod-and-boom pusher: clamp did not bite the declared chord
+  ok     Pod-and-boom pusher: the shakedown clears it for a circuit
+           role targets (measured/declared): Vs 17.5/15 · TORun 132.0/300 · staticMargin 0.1/0.15
+  ok     Pod-and-boom pusher: no NaN in flight
+  ok     Pod-and-boom pusher: the circuit completes
+  ok     Pod-and-boom pusher: full stop inside 700 s
+  T-tail tourer: flies the DRAWN tail
+  ok     T-tail tourer: clamp did not bite the declared span
+  ok     T-tail tourer: clamp did not bite the declared chord
+  ok     T-tail tourer: the shakedown clears it for a circuit
+           role targets (measured/declared): VCruise 47.1/50 · LD 7.9/12 · TORun 109.0/420
+  ok     T-tail tourer: no NaN in flight
+  ok     T-tail tourer: the circuit completes
+  ok     T-tail tourer: full stop inside 700 s
+  LS4-alike: flies the DRAWN tail
+  ok     LS4-alike: clamp did not bite the declared span
+  ok     LS4-alike: clamp did not bite the declared chord
+  ok     LS4-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): LD 9.8/22 · Vs 24.5/16 · wingLoad 60.4/34
+           the game birth (no engine): winch-launched on HOME, released at 31 s (the top of the launch (the back-release: the line 70° up))
+  ok     LS4-alike: no NaN in flight
+  ok     LS4-alike: the circuit completes
+  ok     LS4-alike: full stop inside 900 s
+  P-38-alike: flies the rule tail — fin: twin-boom deck (rooted on the fuselage centreline); stab: twin-boom deck (seated on the fuselage centreline)
+  ok     P-38-alike: clamp did not bite the declared span
+  ok     P-38-alike: clamp did not bite the declared chord
+  ok     P-38-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): climbRate 9.3/8 · wingLoad 45.0/60 · staticMargin 0.0/0.08
+  ok     P-38-alike: no NaN in flight
+  ok     P-38-alike: the circuit completes
+  ok     P-38-alike: full stop inside 700 s
+  Beaver-alike: flies the DRAWN tail
+  ok     Beaver-alike: clamp did not bite the declared span
+  ok     Beaver-alike: clamp did not bite the declared chord
+  ok     Beaver-alike: the shakedown clears it for a circuit
+           role targets (measured/declared): TORun 134.0/180 · Vs 23.7/13 · climbGrad 0.3/0.12
+  ok     Beaver-alike: no NaN in flight
+  ok     Beaver-alike: the circuit completes
+  ok     Beaver-alike: full stop inside 700 s
+  ok     at least five archetypes are live
+  8 archetypes flown [shard 3/4], 2 skipped with reasons (the backlog above)
+GATE ARCHETYPES: PASS
+[stderr]
+SHARD 3/4: 8 of 32 heavy jobs
+=== APSMOOTH ===
+APSMOOTH - the game's flight, the game's day; thresholds: roll <= 6 deg (tail-up to lift-off), air (expert) <= 10 deg, level h rms <= 5 m (from the capture; past the plan <= 10 m), hands <= 15 /min, touch <= 1.35 Vs
+  ok   cub expert         roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.6 deg
+  ok   cub club           roll   1.1 deg (tail-up -> lift-off) | air 15 s   0.9 deg (KNOWN: the persona air weave)
+  ok   cub student        roll   1.0 deg (tail-up -> lift-off) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  ok   cub level          HOME,w3: completed, h rms 1.07 m (peak 5), hands da/dr/de 2.5/4/3.75 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.28 s (worst 8.34 m; closing judged), past the plan 4.13 m (<= 10)
+  ok   jodel expert       roll   0.5 deg (tail-up -> lift-off) | air 15 s   1.5 deg
+  ok   jodel club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   1.7 deg (KNOWN: the persona air weave)
+  ok   jodel student      roll   0.4 deg (tail-up -> lift-off) | air 15 s   2.5 deg (KNOWN: the persona air weave)
+  ok   jodel level        HOME,HOME: completed, h rms 0.73 m (peak 4.99), hands da/dr/de 1.23/1.23/0.62 /min, touch 1.06 Vs, go-arounds 0 | before the capture 48.52 s (worst 121.94 m; closing judged), past the plan 0.55 m (<= 10)
+  ok   c172 expert        roll   3.7 deg (whole roll) | air 15 s   1.2 deg
+  ok   c172 club          roll   3.7 deg (whole roll) | air 15 s   1.6 deg (KNOWN: the persona air weave)
+  ok   c172 student       roll   3.8 deg (whole roll) | air 15 s   2.8 deg (KNOWN: the persona air weave)
+  ok   c172 level         HOME,w3: completed, h rms 1.16 m (peak 5), hands da/dr/de 3.45/5.02/2.2 /min, touch 1.12 Vs, go-arounds 0 | before the capture 2.42 s (worst 9.03 m; closing judged), past the plan 3.11 m (<= 10)
+  ok   rufus expert       roll   0.4 deg (tail-up -> lift-off) | air 15 s   3.5 deg
+  ok   rufus club         roll   0.4 deg (tail-up -> lift-off) | air 15 s   4.4 deg (KNOWN: the persona air weave)
+  ok   rufus student      roll   0.6 deg (tail-up -> lift-off) | air 15 s   6.1 deg (KNOWN: the persona air weave)
+  ok   rufus level        HOME,w3: completed, h rms 1.35 m (peak 4.12), hands da/dr/de 2.88/3.3/0.41 /min, touch 1.21 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 4.12 m (<= 10)
+  ok   mosquito expert    roll   0.9 deg (tail-up -> lift-off) | air 15 s   2.1 deg
+  ok   mosquito club      roll   1.0 deg (tail-up -> lift-off) | air 15 s   2.1 deg (KNOWN: the persona air weave)
+  ok   mosquito student   roll   1.1 deg (tail-up -> lift-off) | air 15 s   2.3 deg (KNOWN: the persona air weave)
+  ok   mosquito level     HOME,w3: completed, h rms 0.98 m (peak 2.81), hands da/dr/de 1.97/2.76/1.58 /min, touch 1.34 Vs, go-arounds 0 | before the capture 0 s (worst 0 m; closing judged), past the plan 2.81 m (<= 10)
+  INFO jodel HOME,w2      (w2 into the tailwind): completed, h rms 1.5 m, hands da/dr/de 6.41/5.03/0 /min, go-arounds 0, touch 1.1 Vs (never judged)
+GATE APSMOOTH: PASS
+
+──────── summary ────────
+CESSNAVREF PASS   553.2 s  [2 shards]
+DMGCERT   PASS   509.8 s
+ARCHETYPES FAIL  1070.5 s  [4 shards]
+APSMOOTH  PASS  1395.8 s
+total           3529.3 s
+wall            4208.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+# exit 1, 4209 s, end 2026-12-27T15:05:10Z
