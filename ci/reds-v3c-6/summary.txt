@@ -1,4 +1,4 @@
-RUNNING reds-v3c-6: batch 1 of 12 since 2026-12-27T11:48:15Z
+RUNNING reds-v3c-6: batch 2 of 12 since 2026-12-27T11:48:29Z
 BUILT FAIL | (no FAIL-shaped row; see G1.log)
 COMMITHYGIENE PASS
 SIMWORKER-EDGES (not run yet)
