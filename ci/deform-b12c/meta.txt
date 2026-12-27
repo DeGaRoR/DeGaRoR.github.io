@@ -1,0 +1,5 @@
+job deform-b12c from * A0 REDS (27 Dec ~09:1xZ: right after reds-b4c-6; must be pushed by 13:30Z)
+ref f037b5b5831b0984535428ff0220ac3e61c32ad5 (f037b5b58 (claude/scratch-deform-b12c: b12 wip-2))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-27T11:24:27Z
+NOTE: A0's command 'cd flyDiy && bash ci_tools/deform-b12c/run.sh' run from the repo root instead: run.sh's own first line refuses any other place ([ -f flyDiy/tools/build.js ] || 'run from the repo root'). It builds, then runs GATE DMGHEAL and DMGHEAL --selftest (node only); its files are in run/ (steps.txt, heal.txt, selftest.txt, summary.txt).

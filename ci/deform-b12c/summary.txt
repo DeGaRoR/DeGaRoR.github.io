@@ -1,0 +1,5 @@
+RUNNING deform-b12c
+G1 (not run yet)
+NOTE: A0's command 'cd flyDiy && bash ci_tools/deform-b12c/run.sh' run from the repo root instead: run.sh's own first line refuses any other place ([ -f flyDiy/tools/build.js ] || 'run from the repo root'). It builds, then runs GATE DMGHEAL and DMGHEAL --selftest (node only); its files are in run/ (steps.txt, heal.txt, selftest.txt, summary.txt).
+(no run_gates verdicts: raw commands; the lines above are the commands' own output lines matching ^GATE )
+files: run/ (0 files, from /workspace/wt-deform-b12c/ci/deform-b12c)
