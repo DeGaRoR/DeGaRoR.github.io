@@ -20,11 +20,16 @@
   const PREF = 'flydiy.thumb.', BAKED = 'media/thumbs/', HEROES = 'media/heroes/';
   const cache = new Map();   // key -> url (the session's)
   let bgTex = null, pending = null, bakedLoading = false, heroesLoading = false;
+  // PICADDR (A0 27 Dec, THE RETURNING PLAYER): ONE address for the lists' pictures, their indexes and the plane lists -
+  // window.FLYDIY_ADDR, written by build.js (mediaAddr) into the BOOT slot's line with the files' content hashes: ?h=<8 hex>
+  // (or ?v=<build>), an address no older cache has seen, so an old cache-first worker cannot serve an old index or picture.
+  // An unbuilt page has none: the plain path.
+  const addr = p => { try { return window.FLYDIY_ADDR ? window.FLYDIY_ADDR(p) : p; } catch (e) { return p; } };
   const tell = key => { try { window.dispatchEvent(new CustomEvent('plane-thumb', { detail: { key } })); } catch (e) {} };
   function loadBaked() {
     if (bakedLoading || typeof fetch !== 'function') return;
     bakedLoading = true;
-    fetch(BAKED + 'index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    fetch(addr(BAKED + 'index.json'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
       .then(j => { api.baked = (j && j.thumbs) || {}; tell('*'); });
   }
   // THE HEROES (PLANE-RENDERS R2, 8 Nov): the wider lists' picture - the take-off three-quarter under the studio's light,
@@ -34,7 +39,7 @@
   function loadHeroes() {
     if (heroesLoading || typeof fetch !== 'function') return;
     heroesLoading = true;
-    fetch(HEROES + 'index.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
+    fetch(addr(HEROES + 'index.json'), { cache: 'no-cache' }).then(r => r.ok ? r.json() : {}).catch(() => ({}))
       .then(j => { api.heroes = (j && j.heroes) || {}; tell('hero:*'); });
   }
   const prefs = () => { try { return window.localStorage; } catch (e) { return null; } };
@@ -236,7 +241,7 @@
       { const o = own(key); if (o) return o; }
       if (api.baked == null) { loadBaked(); return null; }
       const f = api.baked[key];
-      return f ? BAKED + f : null;
+      return f ? addr(BAKED + f) : null;
     },
     forget(name) { cache.delete('mine:' + name); const L = prefs(); try { L && L.removeItem(PREF + 'mine:' + name); } catch (e) {} },
     // the hero of a baked key ('stock:', 'cand:', 'design:', 'list:'): a URL, or null (none, or its index not landed yet)
@@ -245,11 +250,12 @@
       { const o = own(key); if (o) return o; }   // RETAKE-PICTURE: the player's shot over the baked hero (it is the newer)
       if (api.heroes == null) { loadHeroes(); return null; }
       const f = api.heroes[key];
-      return f ? HEROES + f : null;
+      return f ? addr(HEROES + f) : null;
     },
     heroes: null,  // { key: file } from media/heroes/index.json, loaded on the first hero() ask
     baked: null,   // { key: file } from media/thumbs/index.json (the bake), loaded at boot
     draw, warm, encode, hashOf,
+    addr,   // PICADDR: the one address of a list picture, index or plane list (above)
   };
   window.PLANE_THUMB = api;
 })();

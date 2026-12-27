@@ -770,7 +770,7 @@ function garageInit(api) {
   const candidates = () => {
     if (isBeta()) return Promise.resolve([]);   // (BETA: the beta's own plane list only, no candidates)
     if (!candP) {
-      candP = (typeof fetch === 'function' ? fetch(CAND_DIR + 'index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+      candP = (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(CAND_DIR + 'index.json') : CAND_DIR + 'index.json')).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
         .then(j => (j && Array.isArray(j.planes) ? j.planes.filter(p => p && !p.official && !p.hide && labOk(p) && typeof p.file === 'string' && /^[\w .()-]+\.json$/.test(p.file)) : []),   // official: true = on the Official list, not a candidate (All planes opens it)
               () => []);
       candP.then(l => { if (!l.length) candP = null; });
@@ -778,7 +778,7 @@ function garageInit(api) {
     return candP.then(l => l.map(candRow));
   };
   // the pool's official rows, on the chooser in their own group (the user 4 Nov: "yes, both on the chooser"); the same door as a candidate
-  const officialPool = () => (typeof fetch === 'function' ? fetch(CAND_DIR + 'index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+  const officialPool = () => (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(CAND_DIR + 'index.json') : CAND_DIR + 'index.json')).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
     .then(j => (isBeta() ? [] : ((j && j.planes) || []).filter(p => p && p.official && labOk(p)).map(c => Object.assign(candRow(c), { tip: 'official' }))), () => []);   // (BETA: none)
   const loadCandidate = c => { const w = waitOn(c.name || c.file); return fetch(CAND_DIR + encodeURIComponent(c.file))
     .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); })
@@ -801,7 +801,7 @@ function garageInit(api) {
     return /[?&]beta=1(&|$)/.test(q); } catch (e) { return false; } };
   let officialP = null;
   const officialRows = () => {
-    if (!officialP) officialP = (typeof fetch === 'function' ? fetch(OFFICIAL_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+    if (!officialP) officialP = (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(OFFICIAL_FILE) : OFFICIAL_FILE)).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
       .then(j => (j && Array.isArray(j.rows) ? j.rows.map(Number).filter(Number.isFinite) : null), () => null);
     return officialP;
   };
@@ -814,7 +814,7 @@ function garageInit(api) {
   let listsP = null;
   const planeLists = () => {
     if (!listsP) {
-      listsP = (typeof fetch === 'function' ? fetch(LISTS_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+      listsP = (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(LISTS_FILE) : LISTS_FILE)).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
         .then(j => (j && Array.isArray(j.planes) ? j.planes : []), () => []);
       listsP.then(l => { if (!l.length) listsP = null; });
     }
@@ -843,7 +843,7 @@ function garageInit(api) {
     if (!vehP) {
       // (the layers and the switches: VEHICLE_KIND.layers, src/viewer/vehicle_kind.js - the list is validated then candidate,
       // each row carrying its layer as `layer`)
-      vehP = (typeof fetch === 'function' ? fetch(VEHICLES_FILE).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+      vehP = (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(VEHICLES_FILE) : VEHICLES_FILE)).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
         .then(j => { const L = window.VEHICLE_KIND && window.VEHICLE_KIND.layers ? window.VEHICLE_KIND.layers(j) : { validated: [], candidate: [] };
           return L.validated.map(v => Object.assign({ layer: 'validated' }, v)).concat(L.candidate.map(v => Object.assign({ layer: 'candidate' }, v))); }, () => []);
       vehP.then(l => { if (!l.length) vehP = null; });
@@ -1673,7 +1673,7 @@ function garageInit(api) {
     return { off: 'Save it first: a fiche is kept with a saved plane' };
   };
   let bakedIdxP = null, ficheAt = null;
-  const bakedIdx = () => bakedIdxP || (bakedIdxP = (typeof fetch === 'function' ? fetch('media/fiches/index.json').then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+  const bakedIdx = () => bakedIdxP || (bakedIdxP = (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR('media/fiches/index.json') : 'media/fiches/index.json')).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
     .then(j => (j && j.fiches) || {}, () => { bakedIdxP = null; return {}; }));
   // the baked fiche's key for the list row on the stand: its own key, or a newer bake that names its row (listRow), as the Fleet's bakedOf
   const bakedKeyOf = (row, B, FB) => {
