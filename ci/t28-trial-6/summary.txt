@@ -71,4 +71,5 @@ line 2 build: exit 0 at 19:51:33Z | build id line: build ec25ffd0be72 (575 named
 == each red gate rerun ALONE on master d33acdc92add8539aa7f694afcf668b2d31b4bf0
  (build rc 0)
   CAGEFIT          NO VERDICT (no GATE line) - red
+  IMPHOLD          GATE IMPHOLD: PASS   0.1 s   [b_IMPHOLD.log]
   build            (running)
