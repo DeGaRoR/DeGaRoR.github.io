@@ -11,3 +11,5 @@ build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
   eqv base 0/4 rc 0 22:56:40 67 lines
   eqv base 3/4 rc 0 23:07:33 67 lines
   eqv base 2/4 rc 0 23:07:42 67 lines
+  eqv A 1/4 rc 0 23:17:18 67 lines
+  eqv A 0/4 rc 0 23:19:49 67 lines
