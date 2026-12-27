@@ -141,5 +141,44 @@ ok(/row\('lab', [^\n]*\n?[^\n]*takeExp\('phone'\); done\('garage'\);/.test(wsrc)
     '5d only lab/index.html sets FLYDIY_LAB_SITE; the welcome and the profile never read the perf lab\'s FLYDIY_LAB');
 }
 
+// ---- 6. LAB-TRIP (the user, 25 Dec: "now when I get to the lab garage, the test flight, it pops the main menu in between and I need to
+// reselect lab"): the Lab's test flight is two page loads (profile.js trip 'reload'); neither shows the menu, the next start does ----
+{
+  const tab = {}, ls = { 'flydiy.experience': 'phone' };   // one tab: its sessionStorage outlives the loads
+  const NAV = { userAgent: 'Mozilla/5.0 Chrome/148' };
+  const wipe = () => { for (const k of Object.keys(tab)) delete tab[k]; };
+  const load = src => {
+    const loc = { search: '', pathname: '/flyDiy/index.html', hash: '', reload() {}, replace() {} };
+    const W = { location: loc, navigator: {}, localStorage: { getItem: k => (k in ls ? ls[k] : null), setItem: (k, v) => { ls[k] = String(v); } },
+      sessionStorage: { getItem: k => (k in tab ? tab[k] : null), setItem: (k, v) => { tab[k] = String(v); }, removeItem: k => { delete tab[k]; } },
+      document: { documentElement: { classList: { toggle: () => {} } }, createElement: () => ({ style: {} }), addEventListener: () => {} }, addEventListener: () => {}, matchMedia: () => ({ matches: false }) };
+    W.window = W;
+    vm.runInNewContext(src || psrc, { window: W, URL });
+    // the menu's decision with this load's profile (welcome.js with no document: decided, nothing shown)
+    const w2 = { navigator: {}, PROFILE: W.PROFILE }; w2.window = w2;
+    vm.runInNewContext(wsrc, Object.assign({ window: w2 }, w2));
+    return { P: W.PROFILE, md: q => w2.WELCOME.decideMode(q || '', NAV, 'degaror.github.io').mode };
+  };
+  const trip = src => {
+    wipe();
+    const g0 = load(src), m0 = g0.md();                                  // the start: the menu
+    const went = g0.P.flyStart(null), f = load(src), mf = f.md();        // out: the flight page
+    f.P.flyEnd(); const g1 = load(src), m1 = g1.md();                    // back: the garage page
+    const m2 = load(src).md();                                           // the next start: the menu again
+    g1.P.flyStart(null); load(src); const m3 = load(src).md(), m4 = load(src).md();   // a reload in flight: the garage; then a start
+    g1.P.flyStart(null); const f2 = load(src); f2.P.tripEnd(); const m5 = load(src).md();   // Main menu, pressed on the flight page
+    return { ok: m0 === null && went && !!f.P.flight && mf === 'garage' && !g1.P.flight && m1 === 'garage' && m2 === null && m3 === 'garage' && m4 === null && m5 === null,
+      t: [m0, mf, m1, m2, m3, m4, m5].map(String).join(' > ') };
+  };
+  const r = trip();
+  ok(r.ok, '6a the Lab\'s test flight shows no menu on the way out, on the way back, or after a reload in flight; a start does, and so does Main menu pressed in flight', r.t);
+  wipe(); load().P.flyStart(null);
+  const f = load(), c = f.md('?career=1'), s = f.md('?mode=sandbox'), w = f.md('?welcome=1');
+  ok(c === 'career' && s === 'sandbox' && w === null, '6b an address that names its mode still wins over the trip', [c, s, String(w)].join(', '));
+  ok(/function gmMainMenu\(\) \{\n[^\n]*PROFILE\.tripEnd\(\)/.test(rd('src/viewer/app.js')), '6c the game\'s own Main menu ends the trip before it loads the page');
+  const line = "P.inTrip = on && P.name === 'phone';", was = trip(psrc.replace(line, 'P.inTrip = false;'));
+  ok(psrc.includes(line) && !was.ok, '6d selftest: without the mark the menu is back in between', was.t);
+}
+
 console.log('GATE EXPERIENCE: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
 process.exit(bad ? 1 : 0);

@@ -833,6 +833,10 @@ function makeDriver(car, G, tune) {
         if (f < 1 && poly.length > 2) { poly.pop(); wv.pop(); continue; }
         break;
       }
+      // (WS-541 zones: a car-park zone's stop can stand on the road a metre from the place it serves - the town hall's zc_mk_hall
+      // at its own site - and a node that close before the end left a span of nothing: its normal and its turn read noise and
+      // the stop came out of its lane, DRIVE-TRIP's LANE 1.15 m for 1.60. A last node within 2 m of the end is dropped)
+      while (poly.length > 2 && Math.hypot(poly[poly.length - 1][0] - endPt[0], poly[poly.length - 1][1] - endPt[1]) < 2) { poly.pop(); wv.pop(); }
       poly.push(endPt); wv.push(wEnd != null ? wEnd : null);
     }
     return laneOf ? laneShift(poly, wv) : poly;

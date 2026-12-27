@@ -23321,6 +23321,7 @@
   }
   const gmFlying = () => (!inGarage && started) || !!driveOn();   // (TOW-LAUNCH: driving is a run the menu pauses and restarts)
   function gmMainMenu() {
+    try { if (window.PROFILE && window.PROFILE.tripEnd) window.PROFILE.tripEnd(); } catch (e) {}   // LAB-TRIP: pressed on the Lab's flight page, the menu is what was asked
     try { if (window.UPDATE_NOW && window.UPDATE_NOW.saveAll) window.UPDATE_NOW.saveAll(); } catch (e) {}
     try {
       const u = new URL(window.location.href);

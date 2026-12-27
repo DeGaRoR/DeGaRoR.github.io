@@ -742,6 +742,10 @@ const GATES = [
   // the classes (reproduction / story / original / wip for the player, next / legacy / archive for the dev), one row per plane, nothing deleted; the pool agrees, the Market's files stay; the All planes screen's source rows, internal for the dev only;
   // the empty stand's R1 and R2 (EMPTY-STAND-RELOOK). ~1 s
   { id: 'PLANELISTS', file: '_planelists_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
+  // PICFRESH (b08, the user 26 Dec: "many planes in the picker have no picture"): sw.js answers every media file whose name carries
+  // no content hash (the pictures index.json, thumbs/, heroes/, fiches/) from the network first, its cache only offline; every
+  // player list row has its build file, its picture and its hero (reads the BUILT sw.js: after build.js)
+  { id: 'PICFRESH', file: '_picfresh_check.js', argv: ['--selftest'], tier: 'core', wall: 10 },
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
   { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 300 },   // (A0-BOATHULL B4: a snapshot per card, each in its own process)
@@ -1038,6 +1042,7 @@ const GATES = [
   { id: 'CARDFUTURE', file: '_cardfuture_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
   { id: 'CARDFUZZ', file: '_cardfuzz_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
   { id: 'CARDNAME', file: '_cardname_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
+  { id: 'CARDESC', file: '_cardesc_check.js', argv: ['--selftest'], tier: 'core', wall: 20 },   // a card's text is text: the logbook, the plaque, the bench's stored results, the banner (plan 8.8)
   // G208: the test section explains itself (every plaque row has its
   // explanation, the band bar stays on the bar), keeps its word (the
   // fingerprint ignores paint/finish/meta and nothing else) and wears its

@@ -79,6 +79,9 @@
   function placeNear(x, z, maxD) {
     let best = null, bd = maxD || 400;
     for (const id in G.places) { const p = G.places[id]; const d = Math.hypot(p.x - x, p.z - z); if (d < bd) { bd = d; best = p; } }
+    // (WS-541 zone mode: an old car place - car:village and the rest, kept off the menus - stands on its zone's own stop; the
+    // zone's id is the one the menus show and the loop comes back to, so a zone place within 2 m of the nearest wins)
+    if (best && G.zones && !best.zone) { let zb = null, zd = bd + 2; for (const id in G.places) { const p = G.places[id]; if (!p.zone) continue; const d = Math.hypot(p.x - x, p.z - z); if (d <= zd) { zd = d; zb = p; } } if (zb) best = zb; }
     return best;
   }
   const placeName = id => (G && G.places[id] && G.places[id].name) || (typeof fieldName === 'function' ? fieldName(id) : id);
