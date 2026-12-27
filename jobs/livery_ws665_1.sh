@@ -2,13 +2,13 @@
 # livery-ws665-1 (* Livery, 27 Dec, WS-665, A0 for the 28 Dec release): the Cherokee with the two bulges gone (cw_lobeN 0)
 # and nothing of the engine outside its cowl - which existing garage row, by how many cm, gets GATE COWLCLIP's reader to 0
 # (jobs/ws665_sweep.js: the cowl wider at the cylinders, the engine stand, engY with the propeller's drop, then mixes).
-# On origin/master 129e7b9ce3 (built), the player card UNCHANGED on disk: every value goes in as the reader's over-JSON;
+# On * Planes' claude/planes-piper-1 45da8518e2 (Brutus-4 v2 + the all-moving tail; built), the player card UNCHANGED on disk: every value goes in as the reader's over-JSON;
 # the reader = GATE COWLCLIP's --clip mode, its file taken from claude/cherokee-cowl-onb3-wip 0d607ec04 into the tree.
 # Writes only ci/livery-ws665-1/; never commits. Usage from the repo root, on claude/livery-jobs: bash jobs/livery_ws665_1.sh
 set -u
 REPO=$(pwd); J=$REPO/jobs; OUT=$REPO/ci/livery-ws665-1; mkdir -p "$OUT"; LOG=$OUT/summary.txt
-C=129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2; GATEC=0d607ec04d95d1ae91320fe433a4fff0c9a3d091
-git fetch -q origin master claude/cherokee-cowl-onb3-wip || true
+C=45da8518e2bf59dbea7c9990e6bf09be567b0c9b; GATEC=0d607ec04d95d1ae91320fe433a4fff0c9a3d091
+git fetch -q origin claude/planes-piper-1 claude/cherokee-cowl-onb3-wip || true
 WT=$REPO/../livery-ws665-wt
 : > "$LOG"
 [ -d "$WT" ] || git worktree add -q --detach "$WT" "$C"
