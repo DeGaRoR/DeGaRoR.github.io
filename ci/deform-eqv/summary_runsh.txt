@@ -1,0 +1,38 @@
+DONE deform-eqv
+cure HEAD 5050103373
+  build rc 0 08:07:24
+  eqv 1/4 rc 0 08:21:55 67 lines
+  eqv 0/4 rc 0 08:24:14 67 lines
+  eqv 3/4 rc 0 08:36:30 67 lines
+  eqv 2/4 rc 0 08:36:54 67 lines
+e1957d192a HEAD e1957d192a
+  build rc 0 08:36:58
+  eqv 1/4 rc 0 08:51:07 67 lines
+  eqv 0/4 rc 0 08:53:09 67 lines
+  eqv 3/4 rc 0 09:05:04 67 lines
+  eqv 2/4 rc 0 09:05:25 67 lines
+== compare
+rows live 264 -4 264 | identical 257 | differ 7
+  cured? list:12 dc3_2026-10.json [cert stand] live y 1066 b 0 | -4 y 0 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [cert stand] live y 12015 b 0 | -4 y 9713 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [raw stand] live y 12015 b 0 | -4 y 9713 b 0
+  cured? list:129 beaver_c-iyuk_2026-12-10.json [cert stand] live y 698 b 0 | -4 y 0 b 0
+  cured? list:13 stol_cub_showcase.json [cert stand] live y 203 b 0 | -4 y 0 b 0
+  cured? list:47 carbon_cub_ss.json [cert stand] live y 50 b 0 | -4 y 0 b 0
+  cured? list:54 ruckus_2026-11-09.json [cert stand] live y 19 b 0 | -4 y 0 b 0
+== eqv_cure_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_cure_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_cure_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_cure_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_e1957d192a_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_e1957d192a_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_e1957d192a_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_e1957d192a_3.err
+SHARD 3/4: 11 of 44 heavy jobs
