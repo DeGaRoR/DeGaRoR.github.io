@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-27T10:25:15Z
+2026-12-27T10:53:39Z
 RUNNING: reds-b4c-4 (A0 REDS, the Brutus-4 merged count) since 09:21Z
-QUEUE PLACES: 1 reds-b4c-4 RUNNING (A0 REDS, THE BRUTUS-4 MERGED COUNT, 856f1b8187, 55 gates + DERIVED 4 lists, ~121 min; reds-amph-1 and reds-plk-1 DROPPED for it) / 2 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 3 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 4 then FREE; planes-wbstudy-2 not before 08:00Z / 5 then planes-dartgear-1 / 6 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 7 truexg-2b (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6; LAST: T-RUEX moved to 28 Dec) / 8 PARKED reds-c2-4 / 9 PARKED planes-ws657-g2 ARCHETYPES rerun / 10 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 reds-b4c-4 RUNNING (A0 REDS, THE BRUTUS-4 MERGED COUNT, 856f1b8187, 55 gates + DERIVED 4 lists, ~121 min; reds-amph-1 and reds-plk-1 DROPPED for it) / 2 reds-v2r-4 (A0 REDS, Brutus-4 v2 4d9dceeeb9, 10 lines) / 3 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 4 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 5 then FREE; planes-wbstudy-2 not before 08:00Z / 6 then planes-dartgear-1 / 7 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 8 truexg-2b (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6; LAST: T-RUEX moved to 28 Dec) / 9 PARKED reds-c2-4 / 10 PARKED planes-ws657-g2 ARCHETYPES rerun / 11 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
