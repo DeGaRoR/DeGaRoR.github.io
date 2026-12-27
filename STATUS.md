@@ -1,7 +1,7 @@
 # WORKER-10 STATUS (cloud gate runner)
 
-- State: ALIVE. Updated: 2026-12-27T23:10:23Z
-- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.14 1.07 1.22
+- State: ALIVE. Updated: 2026-12-27T23:23:37Z
+- nproc: 4, node v22.24.0, 15 GiB RAM, load 1.45 1.44 1.34
 
 ## Running now (here)
 - A0 REDS rule (23:0xZ, box set = box_rr.txt only): in reds-rrf-8, reds-plk-8 and reds-pd-2 NO gate was skipped as timing; the only skips are true browser gates (rrf-8: FLIGHTSCRIPT; plk-8: CLOUDSOFT; pd-2: CLOUD, GLLOSS, GARAGEBUGS, LIVERYFRAME, UILAYER). This worker's own brief still refuses a gate whose verdict is a wall-clock limit (BENCHTIME, DMGCERTCOST, BIPLANE): none is in these lists.
@@ -94,6 +94,7 @@
 - labmenu2-tip, dragsame-a/b, cc2-m/cc3-b, engrows-2-ab: jobs-moved-to-w10.md is still NOT on claude/ci-results-worker4-status nor worker5-status (checked 06:50Z). a0-sound-2 came by message and is done.
 
 ## Finished jobs
+- planes-feet-1 DONE 23:23Z (c485b33790): build 0; job.sh exit 0, its res/exit.txt: exit 0; summary = res/table.txt + exit.txt + feet.json; res/ pushed whole. -> claude/ci-results-planes-feet-1
 - deform-ws681a-arm DONE 23:10Z (a6f196991f): build 0; GATE ARMLOAD: PASS (15 ok rows, no FAIL); every row word for word in summary.txt. -> claude/ci-results-deform-ws681a-arm
 - t28-terrain-1 DONE 22:57Z (trial-6 5a234fac4d): build 0; GATE TERRAINMATCH: FAIL (11 FAIL rows: gamer/potato w16, w17, w18 strip p95 over 5 mm, ...); every ok and FAIL row word for word in summary.txt. -> claude/ci-results-t28-terrain-1
 - water-hullwalk-1 DONE 19:29Z (d42c88775f): COMMITHYGIENE PASS (before the build); WATER, MIRROWN, HULL, HULLOVER, DRYHULL, ATMO, MATONCE, SHADOWSKY, LOOKS, LIGHT all PASS, BATTERY PASS; ASSETS: GATE ASSETS: PASS (run on the same build: the classifier's BROWSER mark was false); no FAIL, so no master re-run. -> claude/ci-results-water-hullwalk-1
