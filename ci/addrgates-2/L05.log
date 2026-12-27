@@ -1,0 +1,14 @@
+===== LINE 5/8 2026-12-27T15:01:31Z: node tools/_update_check.js --selftest --pages=.
+  ok     selftest: no autosave before the navigation -> red (2 checks)
+  ok     selftest: the pill on the same build -> red (1 checks)
+  ok     selftest: a failed check keeps the last answer -> red (1 checks)
+  ok     selftest: no cache-buster -> red (2 checks)
+  ok     selftest: the cache-buster never stripped -> red (2 checks)
+  ok     selftest: a navigation without the press -> red (6 checks)
+  ok     selftest: checked on every regain -> red (2 checks)
+  ok     selftest: the rigs see it -> red (1 checks)
+  ok     selftest: the build tag made inert (text/x-flydiy) -> red (5 checks)
+  ok     selftest: the build tag without its date -> red (5 checks)
+  ok     selftest: the build tag left open (its close dropped) -> red (1 checks)
+GATE UPDATE selftest: PASS
+===== EXIT 0 2026-12-27T15:01:33Z
