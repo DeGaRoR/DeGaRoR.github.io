@@ -1,0 +1,6 @@
+Auto-merging flyDiy/src/core/30_solver.js
+Auto-merging flyDiy/tools/run_gates.js
+[detached HEAD 0f71abbc6] Revert "Merge claude/ready/groundceil-1 (Perf Lead): GROUND-CEIL - the tight proven ground ceiling under the raster, the flight the same to the bit; GATE GROUNDCEIL (Brutus-4 1, the user's yes via A0)"
+ Date: Sun Dec 27 15:05:21 2026 +0000
+ 6 files changed, 5 insertions(+), 316 deletions(-)
+ delete mode 100644 flyDiy/tools/_groundceil_check.js
