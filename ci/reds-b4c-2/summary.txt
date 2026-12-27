@@ -1,5 +1,5 @@
-RUNNING reds-b4c-2: started 08:50:03, line 1/13 next
-so far: 0 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [] of 13; not run yet: BUILT, COMMITHYGIENE, DERIVED (line 4), TOUR, CABINFAR, DMGSCAR, NOCONES, DMGDRIVE, COMPSTEPS, ROUTE, TREEWALK, APHONEST, GEN, WINCH, AUDIO, FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN, SOFTGROUND, FREIGHT, FLYPOSE, POSEBACK, HINGE, ENGDRAWN, LODS, WEIGHT, FLOATSCLASSIC, KITHOST, LIVERYFRAME, ROCKS, PRICE, DRAFTING, MIRROWN, LEAVES, RWYLIGHTS, SHOULDER, PIERS, STORY, PHONEBENCH, STARTCHOOSER, ELEC, OBSTFRAME, MISSIONLIVE, BOOMBOX, CHARS, CARS, GROUNDBOX, ENGID, EVENWAIT, HWCOV, LIVERYREACH, IMPHOLD
+reds-b4c-2: line 1/13 done 08:50:16
+so far: 1 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1] of 13; not run yet: DERIVED (line 4), TOUR, CABINFAR, DMGSCAR, NOCONES, DMGDRIVE, COMPSTEPS, ROUTE, TREEWALK, APHONEST, GEN, WINCH, AUDIO, FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN, SOFTGROUND, FREIGHT, FLYPOSE, POSEBACK, HINGE, ENGDRAWN, LODS, WEIGHT, FLOATSCLASSIC, KITHOST, LIVERYFRAME, ROCKS, PRICE, DRAFTING, MIRROWN, LEAVES, RWYLIGHTS, SHOULDER, PIERS, STORY, PHONEBENCH, STARTCHOOSER, ELEC, OBSTFRAME, MISSIONLIVE, BOOMBOX, CHARS, CARS, GROUNDBOX, ENGID, EVENWAIT, HWCOV, LIVERYREACH, IMPHOLD
 
 job: reds-b4c-2 (* A0 REDS, A0's assignment)
 ref: 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtb4c
@@ -9,6 +9,8 @@ start: 2026-12-27T08:50:03Z
 each line run with bash from /workspace/wtb4c/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
 
 -- one row per gate (its own GATE line; a rerun alone after)
+BUILT            FAIL       (line 1) GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
+COMMITHYGIENE    PASS       (line 1) GATE COMMITHYGIENE: PASS
 
 -- every FAIL row, word for word
 (none)
