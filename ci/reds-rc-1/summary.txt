@@ -1,4 +1,4 @@
-RUNNING reds-rc-1: batch 2 of 13 since 2026-12-27T00:31:49Z
+RUNNING reds-rc-1: batch 3 of 13 since 2026-12-27T00:31:57Z
 WATERRAMP (not run yet)
 BENCH (not run yet)
 BOATLAB (not run yet)
