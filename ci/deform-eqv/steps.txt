@@ -2,3 +2,4 @@ cure HEAD 5050103373
   build rc 0 08:07:24
   eqv 1/4 rc 0 08:21:55 67 lines
   eqv 0/4 rc 0 08:24:14 67 lines
+  eqv 3/4 rc 0 08:36:30 67 lines
