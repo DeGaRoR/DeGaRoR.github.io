@@ -1,5 +1,4 @@
 RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED 3 (shards counted one by one)
-PROGRESS 22:21:37Z, ws565: [run_gates] 32/33 jobs done · running APHONEST 375 s (the GATE lines print when its run ends)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
@@ -45,7 +44,8 @@ DMGINST       GATE DMGINST: PASS
 DESIGNCHECK   GATE DESIGNCHECK: FAIL
       FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
     -- the same gate ALONE on master d33acdc92a (own fresh worktree, built) --
-    DESIGNCHECK   NO VERDICT (no section)
+    DESIGNCHECK   GATE DESIGNCHECK: FAIL
+          FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
 DESIGNSIM     GATE DESIGNSIM: PASS
 BENCH         GATE BENCH: PASS
 APHONEST      GATE APHONEST: PASS
@@ -70,3 +70,4 @@ ws565 gates start 19:11:44Z: --only=STOL,TAKEOFF,TAXICLEAR,GLIDE,PLAN,FLIGHTQ,DE
 ws565 gates exit 1 22:18:51Z
 ws565: master d33acdc92add8539aa7f694afcf668b2d31b4bf0 build exit 0 22:19:16Z
 ws565: master rerun FLIGHTQ exit 1 22:20:53Z
+ws565: master rerun DESIGNCHECK exit 1 22:24:38Z
