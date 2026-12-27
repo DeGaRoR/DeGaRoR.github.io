@@ -2,3 +2,4 @@ t28-pt (A0 REDS for A0), WORKER-10, its own container, no helper
 job text: claude/reds-full-jobs 512ba86abd t28/pt.txt (copy: pt.txt), run as written
 start 2026-12-27T19:38:14Z; nproc 4; node v22.24.0
 tree T 954fd2dd0d07db76d456d162b8ed95446029929c HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
+tree M d33acdc92add8539aa7f694afcf668b2d31b4bf0 HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0

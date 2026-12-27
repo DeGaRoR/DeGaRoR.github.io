@@ -1,4 +1,4 @@
-RUNNING t28-pt: step 1 on T done
+RUNNING t28-pt: step 1 on T and M done; DERIVED next
 
 == tree T
 HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
@@ -16,3 +16,16 @@ PARKED,TAXICLEAR: run_gates exit 1
     === PARKED === BATTERY: FAIL — never deliver red.
 
 == tree M
+HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0
+build exit 0
+PARKED,TAXICLEAR: run_gates exit 1
+  PARKED | GATE PARKED: PASS
+  TAXICLEAR | GATE TAXICLEAR: FAIL (5);GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS
+  FAIL rows, word for word (with the shard header above them):
+    === TAXICLEAR ===   FAIL 1 list:128 (Twin Otter v2) has a footprint row
+    === TAXICLEAR ===   FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+    === TAXICLEAR ===   FAIL 1 list:131 (race Jojo) has a footprint row
+    === TAXICLEAR ===   FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+    === TAXICLEAR ===   FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+    === PARKED === TAXICLEAR FAIL   852.6 s  [4 shards]
+    === PARKED === BATTERY: FAIL — never deliver red.
