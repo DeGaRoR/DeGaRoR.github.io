@@ -1,0 +1,141 @@
+[run_gates] 0/6 jobs done · running PILLAR 30 s, FREIGHT 30 s
+[run_gates] 0/6 jobs done · running PILLAR 60 s, FREIGHT 60 s
+[run_gates] 0/6 jobs done · running PILLAR 90 s, FREIGHT 90 s
+[run_gates] 1/6 jobs done · running PILLAR 120 s, ROLLSND 24 s
+[run_gates] 1/6 jobs done · running PILLAR 150 s, ROLLSND 54 s
+=== SUNHZ ===
+ok   0 the walk stops at the ground's own ceiling (the header has no hMax)
+  ok   0 the horizon walks the world's cells by their true ceiling
+  ok   0 the glare: its rays judge the meshes, the horizon the ground
+  ok   0 the old terrain walk only when the horizon is off
+  ok   0 the halo reads the same walk; app hands the glare the world (none in the shed)
+  ok   0 ?sunhz=0 keeps the old walks
+  ok   1 the module answers horizon / sunClear / HZ
+  ok   2 the shipped island, its Plateau Wild Strip (w15) and the ground's ceiling
+  ok   2 the ground's ceiling over the world stands over the strip (1114.3 m)
+  2: 360 azimuths over 2 eyes; the walk vs the dense one, worst 0.00015 (tangent); the old walk let a sun a disc under the ridge through at 337 (the most: the strip, the eye 2 m up, az 16 deg, 100 % of the fan)
+  ok   2 the azimuths judged (360)
+  ok   2 the horizon within 0.0015 (~0.09 deg) of the dense walk at every azimuth (0.00015)
+  ok   2 a sun a disc under the ridge: hidden whole, everywhere (0 leaks)
+  ok   2 the old walk let it through somewhere - the user's report, on this island (337 azimuths)
+  ok   2 half a sun over the ridge gives half, +-0.15 (0 off)
+  3: 60 frames, the eye 1.2 m sideways: new share 0.250..0.276 (0 jumps > 0.1), old 1.00..1.00 (0 jumps)
+  ok   3 the new share steady over 60 frames of eye motion (range 0.026, no frame-to-frame jump over 0.1)
+  4: ground reads a walk median 280, p95 631, max 1008; ms (node, cells cold then warm) median 0.775, p95 2.465; cells read 7416
+  ok   4 a walk reads the ground a few hundred times (median 280 <= 600, p95 631 <= 2500)
+  ok   4 a still eye and sun: no new walk (the cache, 5 cm)
+  ok   5 no ceiling: the dense walk sees a thin wall the old walk stepped over (share 0.000)
+GATE SUNHZ: PASS
+[run_gates] 3/6 jobs done · running ROLLSND 85 s, CABINLAMP 18 s
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 104.4 s
+GATE ROLLSND: PASS
+[run_gates] 5/6 jobs done · running CABINLAMP 48 s
+[run_gates] 5/6 jobs done · running CABINLAMP 78 s
+=== CABINLAMP ===
+cub        flood:roof@cloth pax:roof@cloth
+jodel      flood:roof@plywood pax:roof@plywood
+metal      flood:roof@headliner pax:roof@headliner pax:roof@headliner pax:roof@headliner
+floats     flood:bulkhead@bulkhead pax:bulkhead@bulkhead pax:roof@toele pax:roof@toele
+twinFloats flood:roof@cloth
+rufus      flood:roof@cloth
+bubble     flood:bulkhead@bulkhead
+skylight   flood:bulkhead@bulkhead pax:bulkhead@bulkhead pax:roof@toele pax:roof@toele
+twin2      flood:roof@toele pax:roof@toele pax:roof@toele pax:roof@toele
+twin2con   flood:console@headliner pax:console@headliner pax:roof@headliner pax:roof@headliner
+GATE CABINLAMP: PASS
+=== PILLAR ===
+ok     RULER: a post 26 mm past the door's arc reads 26 mm  [26 mm @45 deg]
+  ok     RULER: ...at the angle it stands at (45 deg)  [45]
+  ok     RULER: a post standing on the panel reads 0  [0 mm @0]
+  ok     RULER: ...and is named as ON the closed door  [{"float strut":"post"}]
+  ok     RULER: the door's own fitting is not in its way  [60]
+  ok     KEEP-OUT: a point on the swing's arc is in the door's way
+  ok     KEEP-OUT: a point ahead of the hinge is not
+  ok     IDENTITY Cub: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cub: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cub: loads with the snap on  [1]
+  draw   Cub: the snap moves 5 of 90 meshes - wing , access edAcc_static_paint, access edAcc_static_metal
+  ok     IDENTITY Cub: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Jodel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Jodel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Jodel: loads with the snap on  [1]
+  draw   Jodel: the snap moves 1 of 88 meshes - access edAcc_static_metal
+  ok     IDENTITY Jodel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY metal Cessna: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY metal Cessna: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY metal Cessna: loads with the snap on  [1]
+  draw   metal Cessna: the snap moves 4 of 95 meshes - wing , access edAcc_static_metal
+  ok     IDENTITY metal Cessna: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Cessna floats: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Cessna floats: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Cessna floats: loads with the snap on  [1]
+  draw   Cessna floats: the snap moves 7 of 89 meshes - wing , float , access edAcc_static_metal
+  ok     IDENTITY Cessna floats: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY twin floatplane: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY twin floatplane: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY twin floatplane: loads with the snap on  [1]
+  draw   twin floatplane: the snap moves 6 of 81 meshes - wing , float 
+  ok     IDENTITY twin floatplane: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     IDENTITY Super Petrel: no pilSnap in its saved cage (it loads at the default, on)
+  ok     IDENTITY Super Petrel: the flown spec is the same with the snap on or off (the physics is the build's own)
+  ok     IDENTITY Super Petrel: loads with the snap on  [1]
+  draw   Super Petrel: the snap moves 0 of 101 meshes
+  ok     IDENTITY Super Petrel: snap off, every layer's vertices the same with the pillar module removed  []
+  ok     BIRTH C172-alike: the card carries no pilSnap (the default, on)
+  ok     PILLARS C172-alike: the B and C pillars are published  [C 0.608..0.682, B 1.427..1.502, A 2.421..2.455]
+  ok     PILLARS C172-alike: no pillar inside a door
+  ok     PILLARS C172-alike: the firewall's station (the join's rule)  [2.455364295]
+  ok     SNAP C172-alike: the lift struts are drawn  [2]
+  ok     SNAP C172-alike: every lift strut's foot on a pillar with a frame ring  [2.435 2.435 | strut: snap 285 mm · 2.83 m · 2/2 on wing · off 157 mm · on the windscreen (A) post · fwd 0.15!]
+  ok     SNAP C172-alike: no lift strut foot on a door
+  ok     SNAP C172-alike: the status line says which pillar
+  ok     SNAP C172-alike: no step or grab handle on a door's panel  []
+  ok     SNAP C172-alike: a handle on every door side  [2 / 2]
+  ok     SNAP C172-alike: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP C172-alike: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP C172-alike: swept to the 75 deg door stop  [75]
+  table  C172-alike  pilot:P 0 mm at 13 deg (wing)  RED  wing 0, anchor 72, wing strut 29
+  table  C172-alike  pilot:M 0 mm at 13 deg (wing)  RED  wing 0, anchor 5, wing strut 29
+  ok     P4 auto: the spec states no strutAt
+  ok     P4 picked B: the join writes its station, the frame roots the strut on its ring (S1)  [0.9536 S1BR]
+  ok     P4 picked B: the foot drawn on the B pillar  [1.466]
+  ok     SNAP Cessna floats: the lift struts are drawn  [4]
+  ok     SNAP Cessna floats: every lift strut's foot on a pillar with a frame ring  [1.467 1.467 | strut: snap 243 mm · 2.68 m · 4/4 on wing · off 186 mm · on the centre (B) pillar · fwd 0.18!]
+  ok     SNAP Cessna floats: no lift strut foot on a door
+  ok     SNAP Cessna floats: the status line says which pillar
+  ok     SNAP Cessna floats: the float struts are drawn  [14]
+  ok     SNAP Cessna floats: the float struts root on pillars  [{"fwd":"B","aft":null}]
+  ok     SNAP Cessna floats: no float strut root on a door's panel  []
+  ok     SNAP Cessna floats: no step or grab handle on a door's panel  [step,step]
+  ok     SNAP Cessna floats: a handle on every door side  [2 / 2]
+  ok     SNAP Cessna floats: the U handle drawn (smoothed, < 700 triangles)  [644 644]
+  ok     SNAP Cessna floats: each handle's centre within 0.20 m of its latch edge  [0.092 0.092]
+  ok     STOP Cessna floats: swept to the 75 deg door stop  [75]
+  table  Cessna floats  pilot:P 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 20, wing strut 0, float strut 52
+  table  Cessna floats  pilot:M 0 mm at 0 deg (wing), on the closed door: wing  RED  wing 0, anchor 8, wing strut 0, float strut 52
+GATE PILLAR: PASS
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+=== FREIGHT ===
+2570 checks (cards measured)
+GATE FREIGHT: PASS
+
+──────── summary ────────
+SUNHZ     PASS    10.1 s
+ROLLSND   PASS   104.9 s
+CABINLAMP PASS    85.8 s
+PILLAR    PASS   152.0 s
+FLOATLETTERS PASS     0.0 s
+FREIGHT   PASS    95.6 s
+total            448.4 s
+wall             247.8 s  (jobs 2)
+
+BATTERY: PASS

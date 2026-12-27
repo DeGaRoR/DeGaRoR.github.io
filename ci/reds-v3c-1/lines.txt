@@ -16,3 +16,5 @@ LINE 7/14 start 12:56:03: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 7 exit 1 | memory kills 0 | GATE lines: 3
 LINE 8/14 start 13:17:22: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOFTGPU,WATERTANK,LIGHTWING,RECDIVERGE,DMGHULL,BENCHTORN
 LINE 8 exit 0 | memory kills 0 | GATE lines: 6
+LINE 9/14 start 13:37:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PILLAR,ROLLSND,SUNHZ,FLOATLETTERS,CABINLAMP,FREIGHT
+LINE 9 exit 0 | memory kills 0 | GATE lines: 6
