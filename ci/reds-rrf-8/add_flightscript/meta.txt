@@ -1,0 +1,6 @@
+rrf-8 add: FLIGHTSCRIPT (A0 REDS, 01:0xZ 27 Dec), WORKER-10, its own container, between two reds-plk-8 lines (nothing beside it)
+ref claude/a0-reds-1b abd3a0faf48c41520bb94ec28166c90b1dcdd844, HEAD abd3a0faf48c41520bb94ec28166c90b1dcdd844
+start 2026-12-27T01:15:42Z
+commands: cd flyDiy && node tools/build.js && node -e <make run_gates_long.js> && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLIGHTSCRIPT
+why it runs: my classifier marked it BROWSER only because flight_script.js requires page_rig.js inside its 'page' runner; the gate (_flightscript_check.js) uses the node runner. A Chrome watcher ran beside it (chrome_seen.txt).
+end 2026-12-27T01:25:07Z
