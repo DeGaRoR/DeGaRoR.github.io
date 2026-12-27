@@ -1,5 +1,6 @@
+reds-v3c-8 (WORKER-8) by gate: PASS 44 / FAIL 3 / NO VERDICT 0 / SKIPPED 0 (a sharded gate red if any shard is red; DERIVED one per aeroplane) - REDS V3C 8 DONE
 reds-v3c-8 (WORKER-8, from * A0 REDS: NEW ORDER, the Brutus-4 v3 count): ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (claude/ci-input-brutus4-3; line 1 runs BUILT,COMMITHYGIENE on the tree as committed, line 2 builds, never committed; HEAD in meta.txt), list b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 (13 lines, 46 gates + DERIVED list:61, all node only). One lane, own container, no helper; lines after the list's own (marked # W8 retry) are one retry alone with --jobs=1 of a gate with no GATE line (a crash, kill or timeout).
-STATUS: RUNNING (lines done: 13 of 13; updated 2026-12-27T13:58Z)
+STATUS: DONE
 SKIPPED-BROWSER: none.
 
 line 1: exit 1 | node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed
@@ -81,3 +82,5 @@ Per gate (its own GATE line; FAIL rows word for word under it):
   GATE BENCHREPORT: PASS
 
 counts so far: PASS 53 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0  (DERIVED counts one per aeroplane)
+by gate (a sharded gate counted once, FAIL if any shard fails; DERIVED one per aeroplane): 47 = PASS 44 / FAIL 3 (BUILT, TAXICLEAR, LINEUP) / NO VERDICT 0 / SKIPPED-BROWSER 0
+REDS V3C 8 DONE - by gate: PASS 44 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 0; by GATE line (shards apart): PASS 53 / FAIL 3 / NO VERDICT 0
