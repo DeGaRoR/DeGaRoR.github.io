@@ -6,3 +6,5 @@ W8 change, local only, never committed: one line added to job.sh after its LIST 
 gates.txt after the strike: 110 lines; part 1: ACCEPT,APSMOOTH,BEAMSIMD,BOATLAB,CABINFAR,CLIP,COOL,CREWSYM,DEFAULT,DESIGNCHECK,DMGSETTLE,ENGCONFIG,FETCHQUIET,FITMANUAL,FLOATKIT,GARAGEBUGS,GPSFACE,HINGE,INTERIORCUT,LINEUP,LIVERYFRAME,LOAD,MUDCOAT,NAMES,PANELRULES,PHONEFX,PICFRESH,PILOTCANFLY,PLANELISTS,PROCURE,QSCUT,SCENERYED,SNOWFLY,STOL,TAILWHEEL,TIPROW,WINGROWS
 10:LIST=$(echo "$LIST" | tr , "\n" | grep -vx GARAGEBUGS | paste -sd, -)   # W8 local: GARAGEBUGS SKIPPED-BROWSER
 W8 note 2026-12-27T06:48:06Z: the container's disk was full for about 2 minutes (~06:45-06:47Z, a worktree add by W8 for the next job), while this job's card gates ran; space was freed at 06:47Z. At the end W8 checks the logs for ENOSPC.
+job.sh exit 0 2026-12-27T09:05:11Z
+end 2026-12-27T09:05:34Z
