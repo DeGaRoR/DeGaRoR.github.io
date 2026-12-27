@@ -1,0 +1,15 @@
+# JOB twbig-ab-1 (* A0 REDS 27 Dec, A0: decides whether planes-twbig-1 stays in Brutus-4; FIRST on the worker). REALBAND on v3 reads dc3r moved (height 5.48791 -> 5.40006, V75 317.739 -> 312.881, Vmax 353.28 -> 348.088, LD 14.6824 -> 14.3297).
+# A = v3 with twbig-1 (c17aa84f8e) REVERTED = eca656440e3cbf4825abf46e4f725cde6d03fac0 (claude/scratch-reds-v3-notwbig). If dc3r reads last night's numbers on A, the whole move is twbig-1's.
+# Then UPDATE alone on a FRESH v3 build: v3c-2 line 11 read P9 FAIL (4), "index.html has no build tag" - a fresh tree tells whether an earlier gate in that line rewrote the pages.
+git -c gc.auto=0 fetch -q origin claude/scratch-reds-v3-notwbig claude/ci-input-brutus4-3
+git checkout -q -f --detach eca656440e3cbf4825abf46e4f725cde6d03fac0
+test "$(git rev-parse HEAD)" = eca656440e3cbf4825abf46e4f725cde6d03fac0
+node tools/build.js   # testing only, NEVER commit
+head -2 tools/flight_core.js | grep body-sha256
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=REALBAND
+git checkout -q -f --detach a5d7d649bee8e0d25db41dbf9ed3c306165183da
+test "$(git rev-parse HEAD)" = a5d7d649bee8e0d25db41dbf9ed3c306165183da
+node tools/build.js   # testing only, NEVER commit
+grep -c FLYDIY_BUILD index.html dev.html
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=UPDATE
+# out=claude/ci-results-twbig-ab-1: push after EVERY line. NO HELPER, OWN CONTAINER. ~15 min.
