@@ -6,3 +6,5 @@ LINE 3/14 start 11:36:34: node -e 'const f=require('fs');const a=f.readFileSync(
 LINE 3 exit 0 | memory kills 0 | GATE lines: 0
 LINE 4/14 start 11:36:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGETAPS,DMGCRASHUI,ALTIPORT,UNIFY,DMGDRIVE,LOAD
 LINE 4 exit 1 | memory kills 0 | GATE lines: 12
+LINE 5/14 start 12:33:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RWYLIGHTS,HYDRO,SETTLE,PHONEBENCH,TECH,OBSTFRAME
+PAUSED after line 4 of 14 (12:33:27) for A0 REDS' SHORT cloudsoft-v4; resumes at line 5
