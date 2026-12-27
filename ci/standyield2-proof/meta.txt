@@ -5,3 +5,4 @@ tree e1957d192a plane 1 done 07:01:19Z kills 0
 tree e1957d192a plane 2 done 07:01:58Z kills 0
 tree e1957d192a plane 8 done 07:02:26Z kills 0
 tree e1957d192a plane 9 done 07:03:08Z kills 0
+tree e1957d192a plane 12 done 07:04:09Z kills 0
