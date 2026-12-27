@@ -4,6 +4,7 @@ step1 exit 0
 step2 exit premises_cook 0, city_cook 0
 step3 exit 24 files, 1.4M
 step4 exit 1
+step5 exit 0
 build dc5628b42e4d (local only, never committed)
 
 GATE lines:
@@ -28,6 +29,7 @@ GATE CITYCOOK: PASS
 GATE PAVEMENT: PASS
 GATE AFB0220: PASS
 GATE STRIPGROUND: PASS
+GATE TURNPAD: PASS
 
 SKIP rows:
 
@@ -58,6 +60,10 @@ gates.log:   FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (
 gates.log:   FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
 gates.log:   FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
 gates.log:   FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
+turnpad_verbose.log:   FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+turnpad_verbose.log:   FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
+turnpad_verbose.log:   FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+turnpad_verbose.log:   FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
 
 time table:
 ──────── summary ────────
