@@ -1,0 +1,10 @@
+$ (flyDiy/) node --max-old-space-size=6144 tools/_standyield_check.js --planes 9
+STANDYIELD: 1 listed planes (the player lists, files present, not rides)
+  ok     list:9 stearman_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+  ok     every listed plane of this run was flown: 1 of 1
+GATE STANDYIELD: PASS
+exit 0
