@@ -68,7 +68,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  5.07002        5.07002        5.07002        5.07002
    tail.vX                  5.26617        5.26617        5.26617        5.26617
    profile max yt           1.53129        1.53129        1.53129        1.53129
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 2.155->2.223 | min.V75 452.69->453.18 | min.Vmax 452.69->453.18 | min.LD 11.76->11.7 | min.TOgrass 111->111 | typ.V75 458.88->456.6 | typ.Vmax 465.13->459.81 | typ.LD 11.76->11.7 | typ.TOgrass 115->115 | mtow.V75 -->- | mtow.Vmax 424.71->422.02 | mtow.LD 11.76->11.7 | mtow.TOgrass 6148->6210
 
 -- list:114 Boat lab: Aft blade pusher (builds/boatlab/aftBlade.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
    field              before (good)   before (bad)   clamped good    clamped bad
