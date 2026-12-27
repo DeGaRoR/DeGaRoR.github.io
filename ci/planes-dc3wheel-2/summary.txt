@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:31Z
+DONE planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:31Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
@@ -954,5 +954,10 @@ PC-6 BISECT start 2026-12-27T15:26:27Z: 57 first-parent commits after CF1 d4c6a8
   [52/57] 89b05eb641 23 21:11 brutus-1: merge garage-car-5 (6016e9342, Garage's 25 car commits rebased on brutus-1; replaces car-3/: pc6 typ L/D 11.818513817153748 -> good
   [54/57] b1bf1f6a8d 23 21:15 brutus-1: merge ws553-dash-a-3 (343e87c28, Garage phone UI WS-553 Part A rebased; replaces -1/-2): pc6 typ L/D 11.818513817153748 -> good
   [55/57] 8b03a3c537 23 21:16 CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, g: pc6 typ L/D 11.777539452962632 -> bad
+FIRST BAD first-parent commit: 8b03a3c5372e88780762ed67fe27e6bd9c1a430f - 2026-12-23 21:16:17 +0100 DeGaRoR: CABIN-1 on brutus-1 7dd1884f5: claude/planes-cabin-1-2 merged onto the batch's new tip (newcards-7, garage-car-5 ...)
+its parents: b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26 16bd96f0b171e112ff0876d13f185ff30c969091; the last good: b1bf1f6a8d05f3cac25a79a4e9e0e1033bebaf26
+ flyDiy/src/core/60_gen_spec.js | 28 ++++++++++++++++++----------
+ 1 file changed, 18 insertions(+), 10 deletions(-)
+PC-6 BISECT end 2026-12-27T15:31:49Z
 
-PARTIAL planes-dc3wheel-2 (more points follow)
+DONE planes-dc3wheel-2
