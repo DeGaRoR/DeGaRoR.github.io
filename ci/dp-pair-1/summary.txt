@@ -1,2 +1,6 @@
-RUNNING dp-pair-1 - PASS 0 / FAIL 0 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
-
+RUNNING dp-pair-1 - PASS 1 / FAIL 1 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
+== run 1 on master: HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2
+  build rc 0 14:54:17Z
+  FLYPOSE    GATE FLYPOSE: PASS
+  ROLLANIM   GATE ROLLANIM: FAIL (1 of 941: G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0))
+      FAIL   G1037 no allocation a frame, THE CHECK: 96.1 bytes / frame over 3000 hooked frames (bound 64 + the linkage's snap 0.0) — 96.1 check
