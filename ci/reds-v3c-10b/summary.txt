@@ -10,6 +10,7 @@ line 07 exit 1
 line 08 exit 0
 line 09 exit 0
 line 10 exit 0
+line 11 exit 0
 
 GATE verdicts:
 GATE PILOT: PASS
@@ -41,6 +42,12 @@ GATE STRUT: PASS
 GATE FENCES: PASS
 GATE MUDCOAT: PASS
 GATE HULLOVER: PASS
+GATE STEADY20: PASS
+GATE POSTFX: PASS
+GATE CARS: PASS
+GATE FADES: PASS
+GATE ENGINE: PASS
+GATE ENGID: PASS
 COOKWAIT SKIPPED-BROWSER
 DMGGLASS SKIPPED-BROWSER
 
@@ -106,5 +113,17 @@ MUDCOAT   PASS     7.9 s
 HULLOVER  PASS     1.2 s
 total             28.9 s
 wall              14.7 s  (jobs 2)
+
+BATTERY: PASS
+line_11.log:
+──────── summary ────────
+STEADY20  PASS     0.2 s
+POSTFX    PASS     0.2 s
+CARS      PASS     0.3 s
+FADES     PASS     1.0 s
+ENGINE    PASS     0.9 s
+ENGID     PASS     0.2 s
+total              2.8 s
+wall               1.4 s  (jobs 2)
 
 BATTERY: PASS
