@@ -1,0 +1,2 @@
+19:10:35Z a HEAD c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6 (fresh detached worktree)
+19:10:38Z a build exit 0 HEAD c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6

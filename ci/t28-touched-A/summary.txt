@@ -1,1 +1,10 @@
-QUEUED t28-touched-A on WORKER-7 2026-12-27T19:08:08Z: starts when ws546w-1's running gate (EDITFASTEQ, last shard) has pushed; ws546w-1 then pauses
+RUNNING t28-touched-A: 0 PASS / 0 FAIL / 0 NO VERDICT or SKIP of 16 gates (a: labswap c5ec33c7f0, b: ws633 4686b9ee99)
+  run as written in t28/touched-A.txt @ e28cf20f49 (claude/reds-full-jobs): fresh detached worktree per part, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
+
+== part (a) labswap-1 d8f633e9f4 (claude/scratch-reds-t28-labswap): ref c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6
+  pending
+
+== part (b) perf-ws633-1 12a134fdcf (claude/scratch-reds-t28-ws633): ref 4686b9ee9949be8125180f1916b99379ac56f5c2
+  pending
+
+logs: a_gates.log, b_gates.log, a_build.log, b_build.log, master_<GATE>.log, steps.txt
