@@ -4,3 +4,5 @@ line 01 start 06:34:34Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 01 exit 0 06:34:34Z
 line 02 start 06:34:36Z: for n in 9 25 47 26 18 27 58 105 111 125 131; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
 line 02 exit 0 07:31:27Z
+line 03 start 07:31:29Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+STOPPED at 07:31:37Z after line 02, by A0 REDS's order (the GROUND-CEIL cut: reds-gcc-2 replaces the rest). Lines 03-26 not run.
