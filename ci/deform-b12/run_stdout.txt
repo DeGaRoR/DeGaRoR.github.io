@@ -1,2 +1,0 @@
-cp: cannot create regular file '/tmp/claude-0/s/227682572163/scratchpad/b12/t/claude-0/s/227682572163/scratchpad/b12/t/b12_run.sh': No such file or directory
-bash: /tmp/claude-0/s/227682572163/scratchpad/b12/t/claude-0/s/227682572163/scratchpad/b12/t/b12_run.sh: No such file or directory
