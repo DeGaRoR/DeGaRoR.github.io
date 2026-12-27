@@ -1,0 +1,55 @@
+PARTIAL (the gates + eqv on the cure done; the base running) deform-mount5
+HEAD a74c60d3a6 parent c64c26664b
+build rc 0 20:53:40
+  probe done 20:56:16
+  gates rc 0 22:07:51
+  eqv cure 1/4 rc 0 22:16:45 67 lines
+  eqv cure 0/4 rc 0 22:18:18 67 lines
+  eqv cure 3/4 rc 0 22:25:50 67 lines
+  eqv cure 2/4 rc 0 22:26:43 67 lines
+== probe
+CARD twin_otter_v2_2026-12-24.json | FLIGHT n 114 nb 484 m 3811.269 k 5.653872083e+9 L0 0.000000 | lumped 26
+  stamped A spawn  : past 1.0 0 | 0.44c AXLEL-S2BL gear/fitting lim 17699 ; 0.44c AXLER-S2BR gear/fitting lim 17699 ; 0.35c MNTR-WR fus/fitting lim 95274 ; 0.35c MNTL-WR fus/fitting lim 95274
+  stamped B settled: past 1.0 0 | 
+  stamped C 1 m/s  : past 1.0 0 | 0.37c MNTL-WR fus/fitting lim 95274 ; 0.37c MNTR-WR fus/fitting lim 95274 ; 0.36c AXLER-S3BR gear/fitting lim 30459 ; 0.36c AXLEL-S3BL gear/fitting lim 30459
+  raw     B settled: past 1.0 0 | 
+CARD baron_2026-12-20.json | FLIGHT n 118 nb 530 m 1264.626 k 2.265130565e+9 L0 0.000000 | lumped 26
+  stamped A spawn  : past 1.0 0 | 0.32c AXLER-S2BR gear/fitting lim 18573 ; 0.32c AXLEL-S2BL gear/fitting lim 18573
+  stamped B settled: past 1.0 0 | 
+  stamped C 1 m/s  : past 1.0 0 | 0.38c AXLER-S2BR gear/fitting lim 18573 ; 0.38c AXLEL-S2BL gear/fitting lim 18573 ; 0.33c AXLER-S1TR gear/fitting lim 29404 ; 0.33c AXLEL-S1TL gear/fitting lim 29404
+  raw     B settled: past 1.0 0 | 
+CARD be103.json | FLIGHT n 142 nb 674 m 1010.192 k 3.962669987e+9 L0 0.000000 | lumped 16
+  stamped A spawn  : past 1.0 0 | 
+  stamped B settled: past 1.0 0 | 
+  stamped C 1 m/s  : past 1.0 0 | 0.30c SPD-WF gear/fitting lim 3266 ; 0.30c SPD-WF gear/fitting lim 3266
+  raw     B settled: past 1.0 0 | 
+== gates
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE GEN: PASS
+GATE ULTRALIGHT: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE DMGHULL: PASS
+PASS 6 MOUNT-2 (A0 27 Dec): a PLACED wing engine's bearer is as strong as its engine is heavy: PT6A-27 218.0 / Rotax 503 73.9 mm2
+PASS 6 MOUNT-2 (A0 27 Dec): a FIXED layout's wing engine bearer is as strong as its engine is heavy: PT6A-27 218.0 / Rotax 503 73.9 mm2
+GATE ENGUNITS: PASS
+GATE ENGUNITS-SELFTEST: PASS
+GATE MOUNTMATCH: PASS
+GATE FLEET: PASS
+  softShell cantilever: folds, as built (39.4 %): the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE MOUNT: PASS
+== eqv_cure_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_cure_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_cure_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_cure_3.err
+SHARD 3/4: 11 of 44 heavy jobs
