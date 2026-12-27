@@ -10531,19 +10531,19 @@
     "nEngines": 1,
     "seats": 4,
     "specs": {
-     "empty": 632.2459264798058,
-     "allUp": 799.0459264798064,
-     "Vs": 24.947988234248008,
-     "VCruise": 56.8,
-     "climb": 6.888412753493747,
-     "TORun": 218,
+     "empty": 610.0672370735275,
+     "allUp": 776.8672370735275,
+     "Vs": 24.601198547266122,
+     "VCruise": 56,
+     "climb": 7.0460546897916645,
+     "TORun": 205,
      "engine": "Lycoming IO-360-L2A",
      "propD": 1.91,
      "propBlades": 2,
-     "landing": "10 % flap (more will not trim)",
-     "Vmax": 69.346,
-     "rangeKm": 350.9,
-     "cost": 120171
+     "landing": "15 % flap (more will not trim)",
+     "Vmax": 69.351,
+     "rangeKm": 350.3,
+     "cost": 120045
     },
     "sea": false,
     "heroProp": "disc",
@@ -10555,7 +10555,7 @@
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 94.07,
+       "kg": 93.42,
        "x": 1.592,
        "payload": false
       },
@@ -10563,7 +10563,7 @@
        "key": "engine",
        "name": "Engine",
        "cat": "engine",
-       "kg": 138,
+       "kg": 121.6,
        "x": -1.114,
        "payload": false
       },
@@ -10571,7 +10571,7 @@
        "key": "install",
        "name": "Installation",
        "cat": "engine",
-       "kg": 17.94,
+       "kg": 15.81,
        "x": -1.114,
        "payload": false
       },
@@ -10595,7 +10595,7 @@
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 97.09,
+       "kg": 96.08,
        "x": 0.756,
        "payload": false
       },
@@ -10603,7 +10603,7 @@
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 26.02,
+       "kg": 25.73,
        "x": 0.727,
        "payload": false
       },
@@ -10611,7 +10611,7 @@
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 19.78,
+       "kg": 19.62,
        "x": 4.666,
        "payload": false
       },
@@ -10619,16 +10619,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 40.57,
-       "x": 0.868,
+       "kg": 40,
+       "x": 0.872,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Nose gear",
        "cat": "gear",
-       "kg": 17.08,
-       "x": -1.021,
+       "kg": 15.98,
+       "x": -1.014,
        "payload": false
       },
       {
@@ -10691,8 +10691,8 @@
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 87.06,
-       "x": 0.973,
+       "kg": 85.68,
+       "x": 0.969,
        "payload": false
       },
       {
@@ -10712,48 +10712,48 @@
        "payload": true
       }
      ],
-     "M": 800.55,
-     "cg": 0.4093,
+     "M": 776.86,
+     "cg": 0.4438,
      "steps": [
       [
        "empty",
        {
-        "m": 633.75,
-        "x": 0.39
+        "m": 610.06,
+        "x": 0.4332
        }
       ],
       [
        "+ crew",
        {
-        "m": 713.75,
-        "x": 0.3986
+        "m": 690.06,
+        "x": 0.4371
        }
       ],
       [
        "+ fuel",
        {
-        "m": 760.55,
-        "x": 0.3558
+        "m": 736.86,
+        "x": 0.3904
        }
       ],
       [
        "+ cargo",
        {
-        "m": 800.55,
-        "x": 0.4093
+        "m": 776.86,
+        "x": 0.4438
        }
       ]
      ],
      "noFuel": {
-      "m": 753.75,
-      "x": 0.4532
+      "m": 730.06,
+      "x": 0.4913
      },
-     "mtow": 1040.6,
+     "mtow": 1016.9,
      "bal": {
-      "npX": 0.7111,
+      "npX": 0.7121,
       "cBar": 1.625,
-      "sm": 0.1858,
-      "cgX": 0.4092
+      "sm": 0.1651,
+      "cgX": 0.4437
      },
      "bands": {
       "comfy": 0.05,
@@ -10768,7 +10768,7 @@
      ],
      "v": 1
     },
-    "price": 138200
+    "price": 138100
    },
    "pics": {
     "hero": "list_109/hero.webp",
@@ -11306,18 +11306,18 @@
     "nEngines": 1,
     "seats": 4,
     "specs": {
-     "empty": 779.8098598797955,
-     "allUp": 1132.4498598797945,
-     "Vs": 21.348594701669448,
-     "VCruise": 47.8,
-     "climb": 4.7420085371972185,
-     "TORun": 168,
+     "empty": 769.6611921696201,
+     "allUp": 1122.3011921696186,
+     "Vs": 21.253390984148957,
+     "VCruise": 47.6,
+     "climb": 4.786984914144794,
+     "TORun": 165,
      "engine": "Lycoming O-540-B2C5",
      "propD": 1.85,
      "propBlades": 3,
-     "Vmax": 59.657,
+     "Vmax": 59.669,
      "rangeKm": 743.6,
-     "cost": 156335
+     "cost": 156156
     },
     "sea": false,
     "heroProp": "disc",
@@ -11329,7 +11329,7 @@
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 101.74,
+       "kg": 101.45,
        "x": 1.814,
        "payload": false
       },
@@ -11337,7 +11337,7 @@
        "key": "engine",
        "name": "Engine",
        "cat": "engine",
-       "kg": 176,
+       "kg": 168.7,
        "x": -0.45,
        "payload": false
       },
@@ -11345,7 +11345,7 @@
        "key": "install",
        "name": "Installation",
        "cat": "engine",
-       "kg": 22.88,
+       "kg": 21.93,
        "x": -0.45,
        "payload": false
       },
@@ -11369,7 +11369,7 @@
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 128.42,
+       "kg": 127.88,
        "x": 1.281,
        "payload": false
       },
@@ -11377,7 +11377,7 @@
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 33.6,
+       "kg": 33.44,
        "x": 1.154,
        "payload": false
       },
@@ -11393,7 +11393,7 @@
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 31.46,
+       "kg": 31.36,
        "x": 5.531,
        "payload": false
       },
@@ -11401,16 +11401,16 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 41.35,
-       "x": 1.574,
+       "kg": 41.02,
+       "x": 1.577,
        "payload": false
       },
       {
        "key": "gearAux",
        "name": "Nose gear",
        "cat": "gear",
-       "kg": 16.64,
-       "x": -0.215,
+       "kg": 15.01,
+       "x": -0.21,
        "payload": false
       },
       {
@@ -11473,8 +11473,8 @@
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 93.83,
-       "x": 1.507,
+       "kg": 93.13,
+       "x": 1.508,
        "payload": false
       },
       {
@@ -11494,48 +11494,48 @@
        "payload": true
       }
      ],
-     "M": 1134.3,
-     "cg": 1.0461,
+     "M": 1122.3,
+     "cg": 1.058,
      "steps": [
       [
        "empty",
        {
-        "m": 781.66,
-        "x": 0.9621
+        "m": 769.66,
+        "x": 0.9782
        }
       ],
       [
        "+ crew",
        {
-        "m": 941.66,
-        "x": 0.9935
+        "m": 929.66,
+        "x": 1.0072
        }
       ],
       [
        "+ fuel",
        {
-        "m": 1094.3,
-        "x": 1.0186
+        "m": 1082.3,
+        "x": 1.0306
        }
       ],
       [
        "+ cargo",
        {
-        "m": 1134.3,
-        "x": 1.0461
+        "m": 1122.3,
+        "x": 1.058
        }
       ]
      ],
      "noFuel": {
-      "m": 981.66,
-      "x": 1.0264
+      "m": 969.66,
+      "x": 1.0399
      },
-     "mtow": 1294.3,
+     "mtow": 1282.3,
      "bal": {
-      "npX": 1.4915,
+      "npX": 1.4901,
       "cBar": 1.496,
-      "sm": 0.2975,
-      "cgX": 1.0463
+      "sm": 0.2887,
+      "cgX": 1.0581
      },
      "bands": {
       "comfy": 0.05,
@@ -11550,7 +11550,7 @@
      ],
      "v": 1
     },
-    "price": 179800
+    "price": 179600
    },
    "pics": {
     "hero": "list_113/hero.webp",
