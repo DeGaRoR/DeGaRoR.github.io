@@ -5,3 +5,4 @@ nproc 4
 node v22.24.0
 input 97e140ff36c93e05d762d30c2a53a763261ecc6d, HEAD after checkout -f: 97e140ff36c93e05d762d30c2a53a763261ecc6d
 cmd: cd flyDiy && bash <job.sh with the passes paired: fix+na_as_is, then gate+na_cowl> /workspace/worker6/out-noseanchor-3/ci/noseanchor-3   (diff in job_diff.txt; nothing else changed)
+RESTART 2026-12-27T04:04:57Z: the paired passes (fix+na_as_is, then gate+na_cowl) were OOM-killed by the box's memory cgroup (dmesg: node anon-rss 6.9 GB and 6.8 GB, killed 04:00:46Z). Rerun with na3seq.sh: one xtree process at a time, 3 cards a process, the same three built trees, the same xtree.js and cards.json; proof A chunk by chunk, then proof B with 50.1, 50, 113, 109, 98, 99 first.

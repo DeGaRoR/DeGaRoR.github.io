@@ -3,3 +3,9 @@
 03:55:01 tree na 02d9334d9f0eea902cc5353b957df58dbebbdca2 build exit 0
 04:00:46 xtree fix exit 137
 04:00:47 xtree na_as_is exit 137
+04:04:59 tree gate HEAD a9410bcc04208021e5d9afa1729c089bd654f63a (kept from 03:5xZ)
+04:04:59 tree fix HEAD d1b1d023449fed35a2f058e7794ad3df43c53deb (kept from 03:5xZ)
+04:04:59 tree na HEAD 02d9334d9f0eea902cc5353b957df58dbebbdca2 (kept from 03:5xZ)
+04:04:59 the paired passes were OOM-killed (exit 137) at 04:00Z after 1 card each; their lines are in chunks/paired_*.txt; from here one process at a time, 3 cards each
+04:19:55 xtree fix chunk A1 (41 50 61) exit 0
+04:35:06 xtree na_as_is chunk A1 (41 50 61) exit 0

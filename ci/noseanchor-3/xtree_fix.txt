@@ -1,1 +1,3 @@
-SIG 41 9726abe3c92ba445 | Super Petrel LS | vertices 19700, pitch -0.0033, gy -0.6584, nose skin z 2.8800 axle [0.0000, -0.5477, 2.8320], noseCowl undefined, anchor undefined (fix, 336 s)
+SIG 41 9726abe3c92ba445 | Super Petrel LS | vertices 19700, pitch -0.0033, gy -0.6584, nose skin z 2.8800 axle [0.0000, -0.5477, 2.8320], noseCowl undefined, anchor undefined (fix, 339 s)
+SIG 50 4b88f42c5d47957e | Cessna 172 (T-RUEX of 8 Nov, list 50 on this tree) | vertices 21396, pitch -0.0821, gy -0.8375, nose frame z 3.0900 axle [0.0000, -0.9297, 3.2820], noseCowl undefined, anchor undefined (fix, 290 s)
+SIG 61 6e0d62995f316808 | Electric trainer | vertices 17490, pitch 0.0107, gy -1.2020, nose skin z 2.6360 axle [0.0000, -1.0304, 2.9590], noseCowl undefined, anchor undefined (fix, 267 s)
