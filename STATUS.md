@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-27T17:15:25Z
+2026-12-27T18:27:30Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 then FREE; planes-wbstudy-2 not before 08:00Z / 3 then planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 then planes-dartgear-1 / 3 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
@@ -56,3 +56,4 @@ reds-v3c-4 DONE 14:00Z (6e704dd779): PASS 43 / FAIL 2 (BUILT before the build; W
 reds-v3c-9b DONE 14:37Z: PASS 38 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 truexg-2b STOPPED 15:26Z by A0 REDS (wrong list), card side ~49 min, no verdicts; replaced by truexg-2c
 truexg-2c DONE 17:14Z (a3589c505d): card = master on all 16 gates; 15 PASS both sides, UNIFY FAIL both sides with the same 5 FAIL rows (no card-only, no master-only)
+planes-wbstudy-2 DROPPED 18:27Z by A0 REDS (never started here; to be re-placed elsewhere from a committed input; nothing pushed to its branch)
