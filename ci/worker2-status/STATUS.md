@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 02:47Z
+# WORKER-2 status, 2026-12-27 03:58Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -8,7 +8,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **ws641-1**, started 13:25Z: RUNNING ws641-1: started 13:25 UTC (step 1 A: finedup_ab, then the gates A and B)
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
-- **reds-plk-7**, started 02:40Z: reds-plk-7: line 7/14 done 02:40:06; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AUDIOENG, DMGINTEGRITY, DMGWRECK, TAILSKIN, DMGFLOATTO, FREIGH
+- **reds-plk-7**, started 03:49Z: reds-plk-7: line 12/14 done 03:58:21; so far: 26 PASS / 7 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] of 14; not run yet: SPAWNSEAT, HONEST, SCENEDETAIL, FOG, BACKGUARD, SHOULDER, BC7, ECON, SIMWORKER-START, STRIPSURF, DESIGN, PODEDITOR, HEADING, B
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1175,6 +1175,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:19 reds-plk-7: lines 1-3 pushed (DERIVED list:12/26/56/107/129 all PASS); task 2 started at line 4
 - 02:03 reds-plk-7: line 4 DMGCLUSTERS FAIL, TAILWHEEL FAIL (1), PROPCLEAR and DMGWIND PASS (as in the rr-7 preview); line 5 done; line 6 running
 - 02:47 reds-plk-7: lines 1-7 done, 5 PASS / 5 FAIL / 0 NO VERDICT; task 4 at line 8
+- 03:49 reds-plk-7: lines 1-11 done; task 6 at line 12
+- 03:58 NEW deform-b12 (A0 REDS, A0's #2 for Brutus-4: claude/scratch-deform-b12 360a13af6; ci_tools/deform-b12/run.sh, patch and probe read). It runs a copy of run.sh whose /tmp paths point at my scratch folder, in a fresh worktree. reds-plk-7 gives way after line 13 (lines 1-12 done, 25 PASS / 7 FAIL after line 11); then plk-7's line 14, then gc-2, then tw-3
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
