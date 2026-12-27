@@ -16,3 +16,4 @@ probe done 14:31:21
 base build rc 0 18:34:27
   base gates rc 2 18:34:27
   eqv base 1/4 rc 0 18:45:00 67 lines
+  eqv base 0/4 rc 0 18:46:35 67 lines
