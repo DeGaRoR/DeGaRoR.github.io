@@ -1,4 +1,4 @@
-RUNNING REDS GC 1 (so far: PASS 29 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS GC 1 (so far: PASS 42 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-gc-1: ref d589807eeec4d6b45063b7bacefa792458a2518a; reds-gc-1 (A0 REDS, A0's Brutus-4 #1 GROUND-CEIL-2): claude/perf-groundceil-2 d589807ee (replacing b29225027 and fd176d679), SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs 958eb2773 gc/reds-gc-1.txt (rules: gc/README.txt; 123 gates + DERIVED 11 of 44; line 1 BUILT,COMMITHYGIENE before the build, BUILT expected red); 125 gates in 27 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L27.log (one per line), R_<gate>.log (retries).
 LINE 1/28 start 03:08:41: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   # BEFORE the build: the tree as committed (sources only: BUILT is expected red until Assist builds)
 LINE 1 exit 1 | memory kills 0 | GATE lines: 2
@@ -16,6 +16,8 @@ LINE 7/28 start 04:37:55: node tools/run_gates_long.js --no-build --jobs=1 --ver
 LINE 7 exit 0 | memory kills 0 | GATE lines: 1
 LINE 8/28 start 04:45:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
 LINE 8 exit 1 | memory kills 0 | GATE lines: 7
+LINE 9/28 start 05:11:59: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
+LINE 9 exit 0 | memory kills 0 | GATE lines: 14
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   BUILT            FAIL   GATE: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js)
@@ -47,19 +49,19 @@ LINE 8 exit 1 | memory kills 0 | GATE lines: 7
       FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
       FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (gro
       FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
-  FLOATLETTERS     NOT RUN YET
-  HYDRO            NOT RUN YET
-  PIERS            NOT RUN YET
-  PWA              NOT RUN YET
-  LAKEBED          NOT RUN YET
-  FRAMES           NOT RUN YET
-  DRAG             NOT RUN YET
-  STARTCHOOSER     NOT RUN YET
-  PLANELISTS       NOT RUN YET
-  GAMEPREM         NOT RUN YET
-  HULLWARM         NOT RUN YET
-  POSTFX           NOT RUN YET
-  CHARS            NOT RUN YET
+  FLOATLETTERS     PASS
+  HYDRO            PASS
+  PIERS            PASS
+  PWA              PASS
+  LAKEBED          PASS
+  FRAMES           PASS
+  DRAG             PASS
+  STARTCHOOSER     PASS
+  PLANELISTS       PASS
+  GAMEPREM         PASS
+  HULLWARM         PASS
+  POSTFX           PASS
+  CHARS            PASS
   CABINFAR         NOT RUN YET
   DMGHEAL          NOT RUN YET
   SIMDIVERGE       NOT RUN YET
