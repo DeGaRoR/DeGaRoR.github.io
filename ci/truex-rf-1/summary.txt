@@ -1,1 +1,1 @@
-QUEUED truex-rf-1 on WORKER-7 (2026-12-27T10:27:35Z): NOW, truexg-3 paused for it (A0 REDS)
+RUNNING truex-rf-1: started 2026-12-27T10:27:38Z on WORKER-7; ref 9910100de599b06efe87b7ed0f194df236f826be (HEAD 9910100de599b06efe87b7ed0f194df236f826be); bash ci_input/truexrf/job.sh (the two real_checks in parallel as the job has them; if either is killed for memory, both again one after the other)
