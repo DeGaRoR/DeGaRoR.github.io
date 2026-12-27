@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T13:29:54Z)
+# WORKER-3 status (2026-12-27T13:49:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2560,6 +2560,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [12:51Z] * A0 REDS: reds-v3c-6b queued right after reds-v3c-3, BEFORE truexg-2a: b4c/reds-v3c-6b.txt from c7e3fb966b (13 lines: its own fetch/checkout/HEAD-test lines, build, long runner, 7 gate lines), tree a5d7d649be (same worktree; my checkout -f + HEAD check first too), out claude/ci-results-reds-v3c-6b, push after every line. reds-v3c-3 so far: line 1 'GATE COMMITHYGIENE: PASS', 'GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)' (same as on 856f); build 0; DERIVED list:126 PASS; NOSELEG PASS (2004 s); line 6 of 12 (DMGCLUSTERS..GEN) running. Queue: v3c-3 -> v3c-6b -> truexg-2a -> na-3.
 [13:11Z] * A0 REDS: reds-v3c-3 (a5d7d649be) line 6 (2875 s): PROFILE, COVERGROW, STRIPINC, GROUNDCEIL, GEN (4 shards) PASS; 'GATE DMGCLUSTERS: FAIL' with the same 3 rows as on 856f in reds-b4c-3 (the FIN pulled sideways x2: FIN root by member at 1.45 s / by twist at 4.27 s, 16 members broken; SEVERE for the twin: worst cut 0.913 ROD root, 'damage on: no cluster parts'), word for word in summary.txt. Line 7 (SKISFLY..BOOT) running; 6 lines to go.
 [13:29Z] * A0 REDS: REDS V3C 3 DONE: PASS 44 / FAIL 2 / NO VERDICT 0 on a5d7d649be, claude/ci-results-reds-v3c-3 da642745e8 (ls-remote checked). 46 rows = DERIVED list:126 + 45 gates. FAIL: BUILT (the tree as committed: stale built files, stray handbook.77c5e16d.js; COMMITHYGIENE PASS) and DMGCLUSTERS (3 rows, the same as on 856f). Lines 7-12 all PASS (lines 10-12 are quick gates, 34 s / 6 s / 1 s, each with its own GATE line). No alone re-runs needed. reds-v3c-6b RUNNING since 13:29Z (HEAD a5d7d649be checked; its own fetch/checkout/test lines 1-3 exit 0, build 0); line 6 PASS (DEFAULT, NAVAID, LOADS, EXPERIENCE, LIFE, TREEPACKJS); line 7 running. Then truexg-2a, then reds-na-3.
+[13:49Z] * A0 REDS: reds-v3c-6b (a5d7d649be) line 7 (1199 s): CLOCKBAKE, TAILSKIN, WS087, SEAPLANE, TANKMOUNT PASS; 'GATE FLOATSCLASSIC-WATER: FAIL', one row word for word: 'FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s'. Line 8 (EDITFAST..BRAKEDRAW) running; 5 lines to go.
 
 ## Running now
 none
