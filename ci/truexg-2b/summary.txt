@@ -1,1 +1,6 @@
-RUNNING truexg-2b (* A0 REDS, truex-g1 part 5 of 6) on WORKER-4 since 14:37Z; steps.txt + the gates_card.txt tail every 20 min
+RUNNING truexg-2b on WORKER-4, partial at 14:57Z; job.sh's steps so far:
+14:37:38 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8, part 5 of 6: AUDIO,BETA,CARDS,COWL,DERIVED,DMGSETTLE,FETCHQUIET,FLOATDUP,GARAGEBUGS,HINGE,JOIN,LIVERYFRAME,MISSIONFEAS,NAMES,PHONEFX,PILOT,PODEDITOR,ROLLSND,SIMWORKER,TAILSKIN,WINGFLEX
+14:37:41 build card exit 0
+14:37:59 build master exit 0
+
+(gates_card_tail.txt / gates_master_tail.txt: the last 40 lines; run_gates prints its GATE lines only at its end)
