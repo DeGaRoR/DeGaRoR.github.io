@@ -1,0 +1,12 @@
+$ (flyDiy/) node tools/run_gates.js --no-build --jobs=1 --verbose --only=RWYKIT   [HEAD 8fee50c6ff744ba8d9bc2615730e99efe924929a]
+=== RWYKIT ===
+GATE RWYKIT - the runway kit (WS-138)
+  53 ok, 0 failed
+GATE RWYKIT: PASS
+
+──────── summary ────────
+RWYKIT    PASS    13.7 s
+total             13.7 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T17:57:32Z
