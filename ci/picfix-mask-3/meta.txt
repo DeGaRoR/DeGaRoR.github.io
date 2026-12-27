@@ -1,0 +1,8 @@
+JOB picfix-mask-3 (* A0 REDS); ref 7264f234f9e3ec66c17316ed4cd56bd493369173 (world/picfix); HEAD in its own worktree: not yet
+start 2026-12-27T03:17:15Z; RUNNING
+1. node tools/build.js (sources only: built here, never committed)
+2. the 3 h timer copy, as in the rrf lists: node -e "...replace('job.gate.timeout || 1800_000','10800_000')... > tools/run_gates_long.js"
+3. node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RAIN,CLOUDCRAFT,COMMITHYGIENE
+a gate killed or without a GATE line: once more alone --jobs=1 (A0 rule 3)
+nproc 4; 15 GB, no swap; node v22.23.5; Chromium pre-installed (/opt/pw-browsers); alone on this machine
+OOM kills since start: none
