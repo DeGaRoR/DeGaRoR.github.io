@@ -1,0 +1,233 @@
+# line 02 (as given): node tools/_w15preset_probe.js --fly=w15,w13 2>&1 | tee probe.txt
+# start 2026-12-27T18:03:10Z
+W.obstacles: yes, 0 records, treeHits yes
+
+w2 (1758 m, takeoffHdg,landHdg)
+  plain:   k0 u[0.41,-0.91] grade -0.05% reqClimb 5.03% | k1 u[-0.41,0.91] grade 0.05% reqClimb 8.57%
+           scores -21.86,-1022.46 -> k0
+  settle past the +hdg end: k0 u[0.41,-0.91] grade -0.05% reqClimb 5.03% | k1 u[-0.41,0.91] grade 0.05% reqClimb 24.49%
+           scores -21.86,-1249.89 -> k0 (climb-out 5.0%)
+  settle past the -hdg end: k0 u[0.41,-0.91] grade -0.05% reqClimb 25.51% | k1 u[-0.41,0.91] grade 0.05% reqClimb 8.57%
+           scores -1264.43,-1022.46 -> k1 (uphill 0.1%, climb-out needs 8.6% climb)
+
+xw_rough (1000 m, landHdg)
+  plain:   k0 u[0.41,-0.91] grade -0.05% reqClimb 2.44% | k1 u[-0.41,0.91] grade 0.05% reqClimb 1.35%
+           scores 0,-0.03 -> k0
+  settle past the +hdg end: k0 u[0.41,-0.91] grade -0.05% reqClimb 2.44% | k1 u[-0.41,0.91] grade 0.05% reqClimb 25.34%
+           scores 0,-1262.03 -> k0 ()
+  settle past the -hdg end: k0 u[0.41,-0.91] grade -0.05% reqClimb 24% | k1 u[-0.41,0.91] grade 0.05% reqClimb 1.35%
+           scores -1242.86,-0.03 -> k1 (uphill 0.1%)
+
+HOME (2325 m, -)
+  plain:   k0 u[-0.75,-0.66] grade 0.44% reqClimb 6.31% | k1 u[0.75,0.66] grade -0.44% reqClimb 2.7%
+           scores -40.41,0 -> k1
+  settle past the +hdg end: k0 u[-0.75,-0.66] grade 0.44% reqClimb 6.31% | k1 u[0.75,0.66] grade -0.44% reqClimb 22.71%
+           scores -40.41,-1224.43 -> k0 (uphill 0.4%, climb-out 6.3%)
+  settle past the -hdg end: k0 u[-0.75,-0.66] grade 0.44% reqClimb 22.38% | k1 u[0.75,0.66] grade -0.44% reqClimb 2.7%
+           scores -1219.98,0 -> k1 ()
+
+w3 (543 m, landHdg)
+  plain:   k0 u[0.97,-0.26] grade -2.64% reqClimb 0% | k1 u[-0.97,0.26] grade 2.64% reqClimb 7.07%
+           scores 0,-1040.6 -> k0
+  settle past the +hdg end: k0 u[0.97,-0.26] grade -2.64% reqClimb 0% | k1 u[-0.97,0.26] grade 2.64% reqClimb 26.93%
+           scores 0,-1324.31 -> k0 ()
+  settle past the -hdg end: k0 u[0.97,-0.26] grade -2.64% reqClimb 11.09% | k1 u[-0.97,0.26] grade 2.64% reqClimb 7.07%
+           scores -1058.43,-1040.6 -> k1 (uphill 2.6%, climb-out needs 7.1% climb)
+
+mn_strip (250 m, landHdg)
+  plain:   k0 u[0.09,1] grade 0% reqClimb 48.38% | k1 u[-0.09,-1] grade 0% reqClimb 9.27%
+           scores -1591.14,-1032.43 -> k1
+  settle past the +hdg end: k0 u[0.09,1] grade 0% reqClimb 48.38% | k1 u[-0.09,-1] grade 0% reqClimb 21.52%
+           scores -1591.14,-1207.43 -> k1 (strip 250 m for a 250 m take-off, climb-out needs 21.5% climb)
+  settle past the -hdg end: k0 u[0.09,1] grade 0% reqClimb 48.38% | k1 u[-0.09,-1] grade 0% reqClimb 9.27%
+           scores -1591.14,-1032.43 -> k1 (strip 250 m for a 250 m take-off, climb-out needs 9.3% climb)
+
+nv_strip (150 m, takeoffHdg,landHdg)
+  plain:   k0 u[0.26,-0.97] grade 0.1% reqClimb 15.94% | k1 u[-0.26,0.97] grade -0.1% reqClimb 1.9%
+           scores -1127.77,0 -> k1
+  settle past the +hdg end: k0 u[0.26,-0.97] grade 0.1% reqClimb 15.94% | k1 u[-0.26,0.97] grade -0.1% reqClimb 21.15%
+           scores -1127.77,-1202.14 -> k0 (strip 150 m for a 250 m take-off, uphill 0.1%, climb-out needs 15.9% climb)
+  settle past the -hdg end: k0 u[0.26,-0.97] grade 0.1% reqClimb 21.43% | k1 u[-0.26,0.97] grade -0.1% reqClimb 1.9%
+           scores -1206.2,0 -> k1 (strip 150 m for a 250 m take-off)
+
+tw_ski (334 m, landHdg,altiport)
+  plain:   k0 u[-0.51,0.86] grade -6.65% reqClimb 0% | k1 u[0.51,-0.86] grade 6.65% reqClimb 0%
+           scores 0,-99.75 -> k0
+  settle past the +hdg end: k0 u[-0.51,0.86] grade -6.65% reqClimb 0% | k1 u[0.51,-0.86] grade 6.65% reqClimb 0%
+           scores 0,-99.75 -> k0 ()
+  settle past the -hdg end: k0 u[-0.51,0.86] grade -6.65% reqClimb 1.68% | k1 u[0.51,-0.86] grade 6.65% reqClimb 0%
+           scores 0,-99.75 -> k0 ()
+
+w5 (310 m, takeoffHdg,landHdg)
+  plain:   k0 u[0.95,0.31] grade 0% reqClimb 42.75% | k1 u[-0.95,-0.31] grade 0% reqClimb 6.12%
+           scores -1510.71,-37.43 -> k1
+  settle past the +hdg end: k0 u[0.95,0.31] grade 0% reqClimb 42.75% | k1 u[-0.95,-0.31] grade 0% reqClimb 20.01%
+           scores -1510.71,-1185.86 -> k1 (climb-out needs 20.0% climb)
+  settle past the -hdg end: k0 u[0.95,0.31] grade 0% reqClimb 42.75% | k1 u[-0.95,-0.31] grade 0% reqClimb 6.12%
+           scores -1510.71,-37.43 -> k1 (climb-out 6.1%)
+
+w6 (294 m, -)
+  plain:   k0 u[1,0.02] grade -2.23% reqClimb 4.67% | k1 u[-1,-0.02] grade 2.23% reqClimb 21.38%
+           scores -16.71,-1238.88 -> k0
+  settle past the +hdg end: k0 u[1,0.02] grade -2.23% reqClimb 4.67% | k1 u[-1,-0.02] grade 2.23% reqClimb 32.18%
+           scores -16.71,-1393.16 -> k0 (climb-out 4.7%)
+  settle past the -hdg end: k0 u[1,0.02] grade -2.23% reqClimb 16.78% | k1 u[-1,-0.02] grade 2.23% reqClimb 21.38%
+           scores -1139.71,-1238.88 -> k0 (climb-out needs 16.8% climb)
+
+w7 (1020 m, -)
+  plain:   k0 u[0.98,-0.21] grade -0.02% reqClimb 7.17% | k1 u[-0.98,0.21] grade 0.02% reqClimb 12.22%
+           scores -1002.43,-1074.58 -> k0
+  settle past the +hdg end: k0 u[0.98,-0.21] grade -0.02% reqClimb 7.17% | k1 u[-0.98,0.21] grade 0.02% reqClimb 28.19%
+           scores -1002.43,-1302.73 -> k0 (climb-out needs 7.2% climb)
+  settle past the -hdg end: k0 u[0.98,-0.21] grade -0.02% reqClimb 25.17% | k1 u[-0.98,0.21] grade 0.02% reqClimb 12.22%
+           scores -1259.57,-1074.58 -> k1 (uphill 0.0%, climb-out needs 12.2% climb)
+
+w4 (216 m, landHdg,altiport)
+  plain:   k0 u[0.66,0.75] grade 21.1% reqClimb 18.66% | k1 u[-0.66,-0.75] grade -21.1% reqClimb 9.48%
+           scores -1483.07,-1035.43 -> k1
+  settle past the +hdg end: k0 u[0.66,0.75] grade 21.1% reqClimb 18.66% | k1 u[-0.66,-0.75] grade -21.1% reqClimb 9.48%
+           scores -1483.07,-1035.43 -> k1 (strip 216 m for a 250 m take-off, climb-out needs 9.5% climb)
+  settle past the -hdg end: k0 u[0.66,0.75] grade 21.1% reqClimb 39.93% | k1 u[-0.66,-0.75] grade -21.1% reqClimb 9.48%
+           scores -1786.93,-1035.43 -> k1 (strip 216 m for a 250 m take-off, climb-out needs 9.5% climb)
+
+w8 (390 m, -)
+  plain:   k0 u[-0.7,-0.72] grade 0% reqClimb 4.96% | k1 u[0.7,0.72] grade 0% reqClimb 10.84%
+           scores -20.86,-1054.86 -> k0
+  settle past the +hdg end: k0 u[-0.7,-0.72] grade 0% reqClimb 4.96% | k1 u[0.7,0.72] grade 0% reqClimb 36.86%
+           scores -20.86,-1426.57 -> k0 (climb-out 5.0%)
+  settle past the -hdg end: k0 u[-0.7,-0.72] grade 0% reqClimb 28.31% | k1 u[0.7,0.72] grade 0% reqClimb 10.84%
+           scores -1304.43,-1054.86 -> k1 (climb-out needs 10.8% climb)
+
+w1 (383 m, takeoffHdg,landHdg)
+  plain:   k0 u[-0.41,-0.91] grade -3.96% reqClimb 1.84% | k1 u[0.41,0.91] grade 3.96% reqClimb 30.45%
+           scores 0,-1394.4 -> k0
+  settle past the +hdg end: k0 u[-0.41,-0.91] grade -3.96% reqClimb 1.84% | k1 u[0.41,0.91] grade 3.96% reqClimb 38.71%
+           scores 0,-1512.4 -> k0 ()
+  settle past the -hdg end: k0 u[-0.41,-0.91] grade -3.96% reqClimb 13.81% | k1 u[0.41,0.91] grade 3.96% reqClimb 30.45%
+           scores -1097.29,-1394.4 -> k0 (climb-out needs 13.8% climb)
+
+mt_strip (210 m, landHdg,altiport)
+  plain:   k0 u[1,0] grade -9% reqClimb 0% | k1 u[-1,0] grade 9% reqClimb 73.31%
+           scores 0,-2082.29 -> k0
+  settle past the +hdg end: k0 u[1,0] grade -9% reqClimb 0% | k1 u[-1,0] grade 9% reqClimb 73.31%
+           scores 0,-2082.29 -> k0 (strip 210 m for a 250 m take-off)
+  settle past the -hdg end: k0 u[1,0] grade -9% reqClimb 0% | k1 u[-1,0] grade 9% reqClimb 73.31%
+           scores 0,-2082.29 -> k0 (strip 210 m for a 250 m take-off)
+
+w9 (1566 m, -)
+  plain:   k0 u[0.91,0.41] grade 0% reqClimb 2.29% | k1 u[-0.91,-0.41] grade 0% reqClimb 7.56%
+           scores 0,-1008 -> k0
+  settle past the +hdg end: k0 u[0.91,0.41] grade 0% reqClimb 2.29% | k1 u[-0.91,-0.41] grade 0% reqClimb 27.32%
+           scores 0,-1290.29 -> k0 ()
+  settle past the -hdg end: k0 u[0.91,0.41] grade 0% reqClimb 23.55% | k1 u[-0.91,-0.41] grade 0% reqClimb 7.56%
+           scores -1236.43,-1008 -> k1 (climb-out needs 7.6% climb)
+
+w11 (235 m, landHdg,altiport)
+  plain:   k0 u[-0.13,-0.99] grade -5.04% reqClimb 13.99% | k1 u[0.13,0.99] grade 5.04% reqClimb 18.44%
+           scores -1099.86,-1239.03 -> k0
+  settle past the +hdg end: k0 u[-0.13,-0.99] grade -5.04% reqClimb 13.99% | k1 u[0.13,0.99] grade 5.04% reqClimb 31.96%
+           scores -1099.86,-1432.17 -> k0 (strip 235 m for a 250 m take-off, climb-out needs 14.0% climb)
+  settle past the -hdg end: k0 u[-0.13,-0.99] grade -5.04% reqClimb 23.87% | k1 u[0.13,0.99] grade 5.04% reqClimb 18.44%
+           scores -1241,-1239.03 -> k1 (strip 235 m for a 250 m take-off, uphill 5.0%, climb-out needs 18.4% climb)
+
+w12 (324 m, landHdg)
+  plain:   k0 u[-0.01,1] grade -0.61% reqClimb 0% | k1 u[0.01,-1] grade 0.61% reqClimb 42.35%
+           scores 0,-1505.37 -> k0
+  settle past the +hdg end: k0 u[-0.01,1] grade -0.61% reqClimb 0% | k1 u[0.01,-1] grade 0.61% reqClimb 42.35%
+           scores 0,-1505.37 -> k0 ()
+  settle past the -hdg end: k0 u[-0.01,1] grade -0.61% reqClimb 0.64% | k1 u[0.01,-1] grade 0.61% reqClimb 42.35%
+           scores 0,-1505.37 -> k0 ()
+
+w13 (344 m, landHdg)
+  plain:   k0 u[-0.69,0.72] grade 0% reqClimb 11.56% | k1 u[0.69,-0.72] grade 0% reqClimb 13.63%
+           scores -1065.14,-1094.71 -> k0
+  settle past the +hdg end: k0 u[-0.69,0.72] grade 0% reqClimb 11.56% | k1 u[0.69,-0.72] grade 0% reqClimb 39.83%
+           scores -1065.14,-1469 -> k0 (climb-out needs 11.6% climb)
+  settle past the -hdg end: k0 u[-0.69,0.72] grade 0% reqClimb 37.7% | k1 u[0.69,-0.72] grade 0% reqClimb 13.63%
+           scores -1438.57,-1094.71 -> k1 (climb-out needs 13.6% climb)
+
+w14 (1629 m, landHdg)
+  plain:   k0 u[-0.97,0.25] grade 0% reqClimb 9.68% | k1 u[0.97,-0.25] grade 0% reqClimb 34.79%
+           scores -1038.29,-1397 -> k0
+  settle past the +hdg end: k0 u[-0.97,0.25] grade 0% reqClimb 9.68% | k1 u[0.97,-0.25] grade 0% reqClimb 44.71%
+           scores -1038.29,-1538.71 -> k0 (climb-out needs 9.7% climb)
+  settle past the -hdg end: k0 u[-0.97,0.25] grade 0% reqClimb 23.92% | k1 u[0.97,-0.25] grade 0% reqClimb 34.79%
+           scores -1241.71,-1397 -> k0 (climb-out needs 23.9% climb)
+
+w15 (746 m, landHdg)
+  plain:   k0 u[-0.98,0.18] grade -1.62% reqClimb 3.27% | k1 u[0.98,-0.18] grade 1.62% reqClimb 15.23%
+           scores 0,-1141.87 -> k0
+  settle past the +hdg end: k0 u[-0.98,0.18] grade -1.62% reqClimb 3.27% | k1 u[0.98,-0.18] grade 1.62% reqClimb 36.65%
+           scores 0,-1447.87 -> k0 ()
+  settle past the -hdg end: k0 u[-0.98,0.18] grade -1.62% reqClimb 16.68% | k1 u[0.98,-0.18] grade 1.62% reqClimb 15.23%
+           scores -1138.29,-1141.87 -> k0 (climb-out needs 16.7% climb)
+
+w16 (176 m, landHdg,altiport)
+  plain:   k0 u[-0.43,-0.9] grade -4.77% reqClimb 0% | k1 u[0.43,0.9] grade 4.77% reqClimb 0.33%
+           scores 0,-71.55 -> k0
+  settle past the +hdg end: k0 u[-0.43,-0.9] grade -4.77% reqClimb 0% | k1 u[0.43,0.9] grade 4.77% reqClimb 0.33%
+           scores 0,-71.55 -> k0 (strip 176 m for a 250 m take-off)
+  settle past the -hdg end: k0 u[-0.43,-0.9] grade -4.77% reqClimb 0% | k1 u[0.43,0.9] grade 4.77% reqClimb 0.33%
+           scores 0,-71.55 -> k0 (strip 176 m for a 250 m take-off)
+
+w17 (217 m, -)
+  plain:   k0 u[0.82,0.57] grade -19.04% reqClimb 7.62% | k1 u[-0.82,-0.57] grade 19.04% reqClimb 60.46%
+           scores -1008.86,-2049.31 -> k0
+  settle past the +hdg end: k0 u[0.82,0.57] grade -19.04% reqClimb 7.62% | k1 u[-0.82,-0.57] grade 19.04% reqClimb 60.46%
+           scores -1008.86,-2049.31 -> k0 (strip 217 m for a 250 m take-off, climb-out needs 7.6% climb)
+  settle past the -hdg end: k0 u[0.82,0.57] grade -19.04% reqClimb 13.53% | k1 u[-0.82,-0.57] grade 19.04% reqClimb 60.46%
+           scores -1093.29,-2049.31 -> k0 (strip 217 m for a 250 m take-off, climb-out needs 13.5% climb)
+
+w18 (151 m, -)
+  plain:   k0 u[-0.59,0.81] grade 0% reqClimb 7.38% | k1 u[0.59,-0.81] grade 0% reqClimb 23.21%
+           scores -1005.43,-1231.57 -> k0
+  settle past the +hdg end: k0 u[-0.59,0.81] grade 0% reqClimb 7.38% | k1 u[0.59,-0.81] grade 0% reqClimb 33.62%
+           scores -1005.43,-1380.29 -> k0 (strip 151 m for a 250 m take-off, climb-out needs 7.4% climb)
+  settle past the -hdg end: k0 u[-0.59,0.81] grade 0% reqClimb 27.98% | k1 u[0.59,-0.81] grade 0% reqClimb 23.21%
+           scores -1299.71,-1231.57 -> k1 (strip 151 m for a 250 m take-off, climb-out needs 23.2% climb)
+
+w20 (1335 m, -)
+  plain:   k0 u[0.51,0.86] grade 0.42% reqClimb 5.84% | k1 u[-0.51,-0.86] grade -0.42% reqClimb 1.02%
+           scores -33.68,0 -> k1
+  settle past the +hdg end: k0 u[0.51,0.86] grade 0.42% reqClimb 5.84% | k1 u[-0.51,-0.86] grade -0.42% reqClimb 23.53%
+           scores -33.68,-1236.14 -> k0 (uphill 0.4%, climb-out 5.8% turning right)
+  settle past the -hdg end: k0 u[0.51,0.86] grade 0.42% reqClimb 26.63% | k1 u[-0.51,-0.86] grade -0.42% reqClimb 1.02%
+           scores -1280.68,0 -> k1 ()
+
+w21 (1002 m, -)
+  plain:   k0 u[0.51,0.86] grade 0.05% reqClimb 5.4% | k1 u[-0.51,-0.86] grade -0.05% reqClimb 14.08%
+           scores -27.17,-1101.14 -> k0
+  settle past the +hdg end: k0 u[0.51,0.86] grade 0.05% reqClimb 5.4% | k1 u[-0.51,-0.86] grade -0.05% reqClimb 20.7%
+           scores -27.17,-1195.71 -> k0 (uphill 0.1%, climb-out 5.4% turning right)
+  settle past the -hdg end: k0 u[0.51,0.86] grade 0.05% reqClimb 24.05% | k1 u[-0.51,-0.86] grade -0.05% reqClimb 14.08%
+           scores -1243.6,-1101.14 -> k1 (climb-out needs 14.1% climb)
+
+w23 (378 m, landHdg)
+  plain:   k0 u[0.11,-0.99] grade -2.08% reqClimb 3.65% | k1 u[-0.11,0.99] grade 2.08% reqClimb 17.46%
+           scores -2.14,-1180.63 -> k0
+  settle past the +hdg end: k0 u[0.11,-0.99] grade -2.08% reqClimb 3.65% | k1 u[-0.11,0.99] grade 2.08% reqClimb 36.05%
+           scores -2.14,-1446.2 -> k0 (climb-out 3.6%)
+  settle past the -hdg end: k0 u[0.11,-0.99] grade -2.08% reqClimb 4.36% | k1 u[-0.11,0.99] grade 2.08% reqClimb 17.46%
+           scores -12.29,-1180.63 -> k0 (climb-out 4.4%)
+
+w24 (248 m, landHdg)
+  plain:   k0 u[-1,0.02] grade -2.23% reqClimb 0% | k1 u[1,-0.02] grade 2.23% reqClimb 21.48%
+           scores 0,-1240.31 -> k0
+  settle past the +hdg end: k0 u[-1,0.02] grade -2.23% reqClimb 0% | k1 u[1,-0.02] grade 2.23% reqClimb 29.16%
+           scores 0,-1350.02 -> k0 (strip 248 m for a 250 m take-off)
+  settle past the -hdg end: k0 u[-1,0.02] grade -2.23% reqClimb 0% | k1 u[1,-0.02] grade 2.23% reqClimb 21.48%
+           scores 0,-1240.31 -> k0 (strip 248 m for a 250 m take-off)
+
+FLOWN w15 (no stand) plain: {"err":"never rolled","why":null,"verd":["rejected-takeoff: out of runway: 36 m left, Vr in no distance (not accelerating), V=0.0 of 24.8 needed"]}
+
+FLOWN w15 from the stand plain: {"p0":[1040,-9049],"t":51,"takeoffDir":[-0.98,0.18],"u":[-0.98,0.21],"why":"wind 0.0, one-way, taxi 129 m","verd":[]}
+FLOWN w15 from the stand settle past its end: {"p0":[522,-8952],"t":336,"takeoffDir":[0.98,-0.18],"u":[0.98,-0.19],"why":"wind 0.0, uphill 1.6%, climb-out needs 15.2% climb, taxi 800 m","verd":[]}
+
+FLOWN w13 (no stand) plain: {"p0":[3201,-6056],"t":0,"takeoffDir":null,"u":[0.15,-0.99],"why":null,"verd":[]}
+FLOWN w13 (no stand) settle past its end: {"p0":[3201,-6056],"t":0,"takeoffDir":null,"u":[0.15,-0.99],"why":null,"verd":[]}
+
+FLOWN w13 from the stand plain: {"p0":[3225,-6122],"t":32,"takeoffDir":[0.69,-0.72],"u":[0.7,-0.71],"why":"wind 0.0, strip 344 m for a 309 m take-off, climb-out needs 13.6% climb, taxi 87 m","verd":[]}
+FLOWN w13 from the stand settle past its end: {"p0":[3225,-6122],"t":32,"takeoffDir":[0.69,-0.72],"u":[0.7,-0.71],"why":"wind 0.0, strip 344 m for a 309 m take-off, climb-out needs 39.6% climb, taxi 87 m","verd":[]}
+
+W15PRESET PROBE: done
+# exit 0, 1253 s, end 2026-12-27T18:24:03Z

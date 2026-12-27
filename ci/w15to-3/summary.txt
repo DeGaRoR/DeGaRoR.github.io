@@ -1,6 +1,7 @@
 JOB w15to-3 - tree 92fb884e3f2713cb5c0c85359f314149ca8b8de1 (claude/pilot-w15to-3), lines from the message of A0 REDS (A1 probe, A3 selftest, A2 slopeto show, A4 w15preset show); node v22.24.0
 line 01 exit 0
   build f3b39b28e74e (local only, never committed)
+line 02 exit 0
 
 GATE verdicts:
 
