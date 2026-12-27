@@ -1,0 +1,403 @@
+  16  builds/cub_2026-09-20_corrected.json
+        cabin.glazing: saved "bubble" -> loaded "glass"
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        controls.elevator.chord: saved 0.41824692581388634 -> loaded 0.4149985942286983
+        engines: saved [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8919589349855195,"sense":1}] -> loaded [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8919589349855195,"y":0.5956767555921711,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":2.8},"sense":1}]
+        wings: saved [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687}] -> loaded [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"plan":null,"planAxis":null,"beam":"on","tipShape":null,"stol":null,"material":null}]
+        tail.vAngle: saved 33 -> loaded null
+        tail.hChord: saved 0.866395108782037 -> loaded 0.8728657960055439
+        tail.hX: saved 5.0700244207547005 -> loaded 5.066873528497009
+        tail.hTaper: saved 0.5564609794929307 -> loaded 0.5515186373063896
+        tail.vSweep: saved 0 -> loaded 5.030838230919224
+        tail.stabH: saved 0 -> loaded -0.03939881684299512
+        tail.vX: saved 5.068657629029541 -> loaded 5.009629253510773
+        tail.Sh: saved 2.459813535026787 -> loaded 2.478184696004003
+        tail.vTaper: saved 0.5881591308812331 -> loaded 0.5910730848771861
+        v: saved 8 -> loaded 10
+        energy.vessels: saved [{"bay":"nose","capacity":45,"along":null,"lv":0.9,"rot":0,"form":"box","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":45,"along":-0.17,"lv":0.5999,"rot":0,"form":"deck","dims":{"L":0.275,"W":0.606,"H":0.354,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0.681,0.663]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+  17  builds/jodel_2026-09-20_corrected.json
+        v: saved 8 -> loaded 10
+        cabin.glazing: saved "bubble" -> loaded "glass"
+        cabin.seatsX: saved [0.46624999999999955,0.46624999999999955,1.1158009413370966,1.1158009413370966] -> loaded [0.3917499999999993,0.3917499999999993]
+        fuel.litres: saved 45 -> loaded 50
+        controls.elevator.chord: saved 0.4487992316570134 -> loaded 0.4272417373079081
+        engines: saved [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.9855131445824625,"sense":1}] -> loaded [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.9855131445824625,"y":0.32569034897172605,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":2.8},"sense":1}]
+        wings: saved [{"span":8.3,"chord":1.8,"taper":0.6111111111111112,"dihedral":0,"incidence":-1,"washout":1.5,"naca":2414,"panels":3,"position":"low","sweep":0,"tip":"square","crankAt":0.55,"dihedralOut":17.5,"crankChord":1.8,"crankX":0,"tipX":0,"centre":"solid","xLE":-0.012250000000000372,"place":{"dx":0,"dy":0},"cuts":[1.241,1.581],"cabaneH":null,"y":0.08639259204344141,"centreW":null,"yRoot":0.07030417919845383}] -> loaded [{"span":8.3,"chord":1.8,"taper":0.6111111111111112,"dihedral":0,"incidence":-1,"washout":1.5,"naca":2414,"panels":3,"position":"low","sweep":0,"tip":"square","crankAt":0.55,"dihedralOut":17.5,"crankChord":1.8,"crankX":0,"tipX":0,"centre":"solid","xLE":-0.012250000000000372,"place":{"dx":0,"dy":0},"cuts":[1.241,1.581],"cabaneH":null,"y":0.08639259204344141,"centreW":null,"yRoot":0.07030417919845383,"plan":null,"planAxis":null,"beam":"on","tipShape":null,"stol":null,"material":null}]
+        tail.vAngle: saved 33 -> loaded null
+        tail.hChord: saved 0.8329211702360629 -> loaded 0.8135936487174477
+        tail.hX: saved 3.940170714062614 -> loaded 3.9387011153520772
+        tail.hTaper: saved 0.9754593174589672 -> loaded 0.9654961194316305
+        tail.vSweep: saved 0 -> loaded 14.182338977753796
+        tail.stabH: saved 0.17861247896892268 -> loaded 0.17979693148895004
+        tail.vX: saved 4.4933750937403865 -> loaded 3.942802813155811
+        tail.Sh: saved 2.260293971716863 -> loaded 2.2078449742152473
+        tail.vTaper: saved 0.6861910821140647 -> loaded 0.6934710605427677
+        energy.vessels: saved [{"bay":"nose","capacity":45,"along":null,"lv":0.9,"rot":0,"form":"box","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":50,"along":-0.2569,"lv":0.6464,"rot":0,"form":"deck","dims":{"L":0.313,"W":0.825,"H":0.269,"profile":[1,0.985,0.97,0.943,0.905,0.866,0.679,0.618,0.52]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+   2  builds/player/chinook_modified_2026-12-04.json
+        fuselage.profile: saved [{"t":0,"w":0.3062743338661259,"yb":0.11925049432130208,"yt":1.2380961701524216},{"t":0.125,"w":0.1661053124518535,"yb":0.19042123784136078,"yt":0.6604333175954642},{"t":0.25,"w":0.055985019235900865,"yb":0.2470073860457429,"yt":0.35899581347972787},{"t":0.375,"w":0.055985019235900865,"yb":0.2904077064293633,"yt":0.4023961338633482},{"t":0.5,"w":0.05598501923590087,"yb":0.3338080268129837,"yt":0.4457964542469686},{"t":0.625,"w":0.055985019235900865,"yb":0.3772083471966041,"yt":0.489196774630589},{"t":0.75,"w":0.05598501923590086,"yb":0.4206086675802245,"yt":0.5325970950142095},{"t":0.875,"w":0.055985019235900865,"yb":0.464008987963845,"yt":0.5759974153978299},{"t":1,"w":0.055985019235900865,"yb":0.5074093083474653,"yt":0.6193977357814503}] -> loaded [{"t":0,"w":0.30577959107044006,"yb":0.11925049432130208,"yt":1.2380961701524216},{"t":0.125,"w":0.1623433810053846,"yb":0.19308539903449634,"yt":0.6845296029497474},{"t":0.25,"w":0.055985019235900865,"yb":0.2470073860457429,"yt":0.35899581347972787},{"t":0.375,"w":0.055985019235900865,"yb":0.2904077064293633,"yt":0.4023961338633482},{"t":0.5,"w":0.05598501923590087,"yb":0.3338080268129837,"yt":0.4457964542469686},{"t":0.625,"w":0.055985019235900865,"yb":0.3772083471966041,"yt":0.489196774630589},{"t":0.75,"w":0.05598501923590086,"yb":0.4206086675802245,"yt":0.5325970950142095},{"t":0.875,"w":0.055985019235900865,"yb":0.464008987963845,"yt":0.5759974153978299},{"t":1,"w":0.055985019235900865,"yb":0.5074093083474653,"yt":0.6193977357814503}]
+        systems.noRoom: saved ["asi","alt","tacho"] -> loaded ["alt","tacho"]
+   2  builds/candidates/stearman_2026-10.json
+        wings: saved [{"span":9.8,"chord":1.52,"taper":1,"sweep":null,"dihedral":0.5,"position":"parasol","tip":"hoerner","naca":2412,"incidence":1.5,"washout":1.5,"cabaneH":0.44,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":[1.006,1.346],"centre":"cutout","centreW":null,"beam":"on","xLE":0.10109999999999997,"yRoot":1.5103195816927053,"material":null},{"span":9.5,"chord":1.52,"taper":1,"dihedral":0.5,"incidence":1.5,"position":"low","stagger":0.66,"controls":{"aileron":{"span":0.38,"chord":0.22},"flap":{"type":"none","span":0.5,"chord":0.2}},"tip":"rounded","washout":1.5,"naca":2412,"panels":3,"sweep":0,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":null,"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":null,"yRoot":0.11999999999999988,"place":{"dx":0,"dy":0},"material":null}] -> loaded [{"span":9.8,"chord":1.52,"taper":1,"sweep":null,"dihedral":0.5,"position":"parasol","tip":"hoerner","naca":2412,"incidence":1.5,"washout":1.5,"cabaneH":0.44,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":[1.006,1.346],"centre":"cutout","centreW":null,"beam":"on","xLE":0.10109999999999997,"yRoot":1.5103195816927053,"material":null,"tipShape":null,"stol":null},{"span":9.5,"chord":1.52,"taper":1,"dihedral":0.5,"incidence":1.5,"position":"low","stagger":0.66,"controls":{"aileron":{"span":0.38,"chord":0.22},"flap":{"type":"none","span":0.5,"chord":0.2}},"tip":"rounded","washout":1.5,"naca":2412,"panels":3,"sweep":0,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":null,"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":null,"yRoot":0.11999999999999988,"place":{"dx":0,"dy":0},"material":null}]
+        tail.vTaper: saved 0.5128815270401282 -> loaded 0.5120006909634501
+  19  builds/candidates/tigermoth_2026-10.json
+        controls.elevator.chord: saved 0.4 -> loaded 0.2764297144789811
+        controls.rudder.chord: saved 0.42 -> loaded 0.4875357498988571
+        wings: saved [{"span":8.94,"chord":1.37,"taper":1,"sweep":null,"dihedral":3,"position":"parasol","tip":"clipped","naca":2412,"incidence":1.5,"washout":1.5,"cabaneH":0.58,"place":{"dx":-0.35,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0.37,"plan":null,"planAxis":null,"cuts":[0.9028,1.2428],"centre":"cutout","centreW":null,"beam":"on","xLE":null,"yRoot":null,"material":null},{"span":8.94,"chord":1.37,"taper":1,"dihedral":4,"incidence":1.5,"position":"low","stagger":0.56,"controls":{"aileron":{"span":0.38,"chord":0.22},"flap":{"type":"none","span":0.5,"chord":0.2}},"tip":"clipped","washout":1.5,"naca":2412,"panels":3,"sweep":0,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0.415,"plan":null,"planAxis":null,"cuts":null,"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":null,"yRoot":null,"place":{"dx":0,"dy":0.07},"material":null}] -> loaded [{"span":8.94,"chord":1.37,"taper":1,"sweep":null,"dihedral":3,"position":"parasol","tip":"clipped","naca":2412,"incidence":1.5,"washout":1.5,"cabaneH":0.58,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0.37,"plan":null,"planAxis":null,"cuts":[0.9028,1.2428],"centre":"cutout","centreW":null,"beam":"on","xLE":-0.11595000000000011,"yRoot":1.5166116097035016,"material":null,"tipShape":null,"stol":null},{"span":8.94,"chord":1.37,"taper":1,"dihedral":4,"incidence":1.5,"position":"low","stagger":0.56,"controls":{"aileron":{"span":0.38,"chord":0.22},"flap":{"type":"none","span":0.5,"chord":0.2}},"tip":"clipped","washout":1.5,"naca":2412,"panels":3,"sweep":0,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0.415,"plan":null,"planAxis":null,"cuts":null,"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":null,"yRoot":-0.020000000000000295,"place":{"dx":0,"dy":0},"material":null}]
+        engines: saved [{"type":"gipsymajor1_wood","mount":"nose","place":{"dx":0,"dy":0},"sound":{"cyl":4,"arch":"inline","twoStroke":0,"dispL":6.12},"sense":1}] -> loaded [{"type":"gipsymajor1_wood","mount":"nose","place":{"dx":0,"dy":0},"x":-1.0621578703704153,"y":0.6260496693744578,"sound":{"cyl":4,"arch":"inline","twoStroke":0,"dispL":6.12},"sense":1}]
+        fuselage.shape: saved "straight" -> loaded "waisted"
+        fuselage.postGap: saved 0.67 -> loaded 0.12641217500000002
+        fuselage.tailW: saved 0.1 -> loaded 0.09040904425803187
+        fuselage.tailBot: saved 0.2 -> loaded 0.4567607410427796
+        fuselage.tailTop: saved 0.38 -> loaded 0.7222962789035923
+        cabin.noseGap: saved 0.62 -> loaded 1.21435
+        gear.legFair: saved "none" -> loaded "fair"
+        gear.wheelR: saved 0.2 -> loaded 0.22
+        gear.twR: saved 0.1 -> loaded 0.07
+        tail.vAngle: saved 33 -> loaded null
+        tail.hTaper: saved 1 -> loaded 0.6332922424037076
+        tail.stabH: saved 0 -> loaded 0.13569242660191158
+        tail.vTaper: saved 1 -> loaded 0.5914896584222642
+        tail.boomIncl: saved 0 -> loaded null
+        tail.boomDy: saved 0 -> loaded null
+  20  builds/candidates/camel_2026-10.json
+        wings: saved [{"span":8.53,"chord":1.37,"taper":1,"sweep":null,"dihedral":0,"position":"parasol","tip":"elliptic","naca":2412,"incidence":1.5,"washout":1.5,"cabaneH":0.58,"place":{"dx":-0.4,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":[0.8536,1.1936],"centre":"solid","centreW":null,"beam":"on","xLE":null,"yRoot":null,"material":null},{"span":8.53,"chord":1.37,"taper":1,"dihedral":3,"incidence":1.5,"position":"low","stagger":0.48,"controls":{"aileron":{"span":0.38,"chord":0.22},"flap":{"type":"none","span":0.5,"chord":0.2}},"tip":"elliptic","washout":1.5,"naca":2412,"panels":3,"sweep":0,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":null,"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":null,"yRoot":null,"place":{"dx":0,"dy":0.15},"material":null}] -> loaded [{"span":8.53,"chord":1.37,"taper":1,"sweep":null,"dihedral":0,"position":"parasol","tip":"elliptic","naca":2412,"incidence":1.5,"washout":1.5,"cabaneH":0.58,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":[0.8536,1.1936],"centre":"solid","centreW":null,"beam":"on","xLE":-0.2330000000000002,"yRoot":1.572484959941972,"material":null,"tipShape":null,"stol":null},{"span":8.53,"chord":1.37,"taper":1,"dihedral":3,"incidence":1.5,"position":"low","stagger":0.48,"controls":{"aileron":{"span":0.38,"chord":0.22},"flap":{"type":"none","span":0.5,"chord":0.2}},"tip":"elliptic","washout":1.5,"naca":2412,"panels":3,"sweep":0,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":null,"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":null,"yRoot":0.060000000000000275,"place":{"dx":0,"dy":0},"material":null}]
+        controls.elevator.chord: saved 0.4 -> loaded 0.37041123806343085
+        controls.rudder.chord: saved 0.42 -> loaded 0.6064840306371365
+        engines: saved [{"type":"clerget9b_wood","mount":"nose","place":{"dx":0,"dy":0},"sound":{"cyl":9,"arch":"radial","twoStroke":0,"dispL":16.29},"sense":1}] -> loaded [{"type":"clerget9b_wood","mount":"nose","place":{"dx":0,"dy":0},"x":-0.6093178703703428,"y":0.48022886614712784,"sound":{"cyl":9,"arch":"radial","twoStroke":0,"dispL":16.29},"sense":1}]
+        fuselage.shape: saved "straight" -> loaded "waisted"
+        fuselage.postGap: saved 0.67 -> loaded 0.12641217499999957
+        fuselage.tailW: saved 0.1 -> loaded 0.04561365213455551
+        fuselage.tailBot: saved 0.2 -> loaded 0.27620108390903453
+        fuselage.tailTop: saved 0.38 -> loaded 0.6215980863070285
+        cabin.noseGap: saved 0.62 -> loaded 1.1547499999999997
+        gear.legFair: saved "none" -> loaded "fair"
+        gear.wheelR: saved 0.2 -> loaded 0.35
+        gear.twR: saved 0.1 -> loaded 0.07
+        fuel.litres: saved 136 -> loaded 100
+        energy.vessels: saved [{"bay":"nose","capacity":45,"along":null,"lv":null,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":100,"along":0.1282,"lv":0.6603,"rot":0,"form":"deck","dims":{"L":0.578,"W":0.587,"H":0.401,"profile":[1,0.995,0.977,0.945,0.899,0.822,0.778,0.703,0.605]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+        tail.vAngle: saved 33 -> loaded null
+        tail.stabH: saved 0 -> loaded 0.27271743384544844
+        tail.vTaper: saved 1 -> loaded 0.63289608504141
+        tail.boomIncl: saved 0 -> loaded null
+        tail.boomDy: saved 0 -> loaded null
+   1  builds/candidates/dc3_2026-10.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]
+   3  builds/pa18_floats_2026-10-23.json
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        wings: saved [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","material":null}] -> loaded [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","material":null,"plan":null,"planAxis":null,"tipShape":null,"stol":null}]
+        tail.vTaper: saved 0.5881591308812331 -> loaded 0.5910730848771861
+  10  builds/candidates/superpetrel_V4_2.json
+        wings: saved [{"span":8.88,"chord":1,"taper":1,"sweep":null,"dihedral":1.5,"position":"parasol","tip":"upturned","incidence":2,"washout":1.5,"naca":2412,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[0.8956,1.2356],"centre":"solid","cabaneH":0.6,"xLE":0.9789499999999997,"place":{"dx":0,"dy":0},"centreW":1.1,"yRoot":1.605127321816454,"plan":null,"planAxis":null,"beam":"on","tipShape":{"bow":0.45,"droop":0.08,"full":null},"stol":null,"material":"aluFabric"},{"span":7.38,"chord":0.8,"taper":1,"tipX":0,"plan":null,"planAxis":null,"dihedral":2.2,"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"position":"mid","cabaneH":null,"stagger":0.38,"place":{"dx":0,"dy":0},"tip":"upturned","crankAt":0,"crankChord":null,"crankX":null,"dihedralOut":null,"centre":"solid","centreW":null,"beam":"on","controls":{"flap":{"type":"none","span":0.5,"chord":0.2},"aileron":{"span":0.38,"chord":0.22}},"material":"aluFabric","yRoot":0.564563660908227}] -> loaded [{"span":8.88,"chord":1,"taper":1,"sweep":null,"dihedral":1.5,"position":"parasol","tip":"upturned","incidence":2,"washout":1.5,"naca":2412,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[0.8956,1.2356],"centre":"solid","cabaneH":0.6,"xLE":0.9789499999999997,"place":{"dx":0,"dy":0},"centreW":1.1,"yRoot":1.605127321816454,"plan":null,"planAxis":null,"beam":"on","tipShape":{"bow":0.45,"droop":0.08,"full":null},"stol":null,"material":"aluFabric"},{"span":7.38,"chord":0.8,"taper":1,"tipX":0,"plan":null,"planAxis":null,"dihedral":2.2,"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"position":"mid","cabaneH":null,"stagger":0.38,"place":{"dx":0,"dy":0},"tip":"upturned","crankAt":0,"crankChord":null,"crankX":null,"dihedralOut":null,"centre":"solid","centreW":null,"beam":"on","controls":{"flap":{"type":"none","span":0.5,"chord":0.2},"aileron":{"span":0.38,"chord":0.22}},"material":"aluFabric","yRoot":0.564563660908227,"sweep":0,"cuts":null,"xLE":null}]
+        controls.rudder.chord: saved 0.3217940268666654 -> loaded 0.3236109390087317
+        engines: saved [{"type":"rotax912is_warp","mount":"wingTop","place":{"dx":0,"dy":0},"x":2.3042510151447084,"y":1.446012589024,"z":0,"pylon":0.15,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"sense":1}] -> loaded [{"type":"rotax912is_warp","mount":"wingTop","place":{"dx":0,"dy":0},"x":2.3042510145238273,"y":1.4460126988305029,"z":0,"pylon":0.15,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"sense":1}]
+        cabin.seatsX: saved [0.42409999999999964,0.42409999999999964] -> loaded [0.8175899999999997,0.8175899999999997]
+        cabin.glazedM2: saved 1.375 -> loaded 2.006
+        energy.vessels: saved [{"along":null,"lv":0.65,"rot":0,"form":"cyl","finish":null,"hue":null,"tint":null,"bay":"wing2LE","capacity":25},{"along":null,"lv":0.65,"rot":0,"form":"cyl","finish":null,"hue":null,"tint":null,"bay":"wing2Root","capacity":66},{"along":null,"lv":0,"rot":0,"form":"box","finish":null,"hue":null,"tint":null,"bay":"aftCabin","capacity":4}] -> loaded [{"bay":"wing2LE","capacity":25,"along":null,"lv":0.65,"rot":0,"form":"cyl","dims":null,"finish":null,"hue":null,"tint":null},{"bay":"wing2Root","capacity":66,"along":null,"lv":0.65,"rot":0,"form":"cyl","dims":null,"finish":null,"hue":null,"tint":null},{"bay":"aftCabin","capacity":4,"along":2.565772016665136,"lv":0.21428571428571427,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}]
+        tail.Sv: saved 1.1737138007101169 -> loaded 1.1671239899257433
+        tail.hTaper: saved 0.8551908693112228 -> loaded 0.7299356318158275
+        tail.vChord: saved 0.6995439665813026 -> loaded 0.6956163801694091
+        tail.vTaper: saved 0.526792777862099 -> loaded 0.23466627801798332
+   6  builds/candidates/ruckus_std_2026-11-09.json
+        engines: saved [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8381664938091133,"y":0.5894480511168608,"custom":{"mass":20.004025355819472,"powerW":28389.73243445612,"rpm":7500,"gear":1,"torque":36.14692999999999,"aspiration":"na","family":"two","cooling":"liquid","cgAft":0.116,"name":"custom Inline 1-cyl 0.3 L"},"sound":{"cyl":1,"arch":"inline","twoStroke":1,"dispL":0.28},"sense":1}] -> loaded [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8381664938091133,"y":0.5894480511168608,"custom":{"mass":20.52872535581947,"powerW":28389.73243445612,"rpm":7500,"gear":1,"torque":36.14692999999999,"aspiration":"na","family":"two","cooling":"liquid","cyl":1,"cgAft":0.116,"name":"custom Inline 1-cyl 0.3 L"},"sound":{"cyl":1,"arch":"inline","twoStroke":1,"dispL":0.28},"sense":1}]
+        fuselage.shape: saved "straight" -> loaded "boom"
+        cabin.seatsX: saved [0.6911499999999997] -> loaded [0.6941299999999999]
+        cabin.glazedM2: saved 0.502 -> loaded 0.459
+        energy.vessels: saved [{"bay":"wingRoot","capacity":19,"along":-0.0176971539671197,"lv":0.65,"rot":0,"form":"cyl","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"wingRoot","capacity":19,"along":-0.0176971539671197,"lv":0.65,"rot":0,"form":"cyl","dims":null,"finish":null,"hue":null,"tint":null}]
+        tail.stabH: saved 0.07550302377758733 -> loaded 0.0790262668145238
+   5  builds/candidates/ruckus_2026-11-09.json
+        fuselage.shape: saved "straight" -> loaded "boom"
+        cabin.seatsX: saved [0.6911499999999997] -> loaded [0.6941299999999999]
+        cabin.glazedM2: saved 0.502 -> loaded 0.459
+        energy.vessels: saved [{"bay":"wingRoot","capacity":19,"along":-0.0176971539671197,"lv":0.65,"rot":0,"form":"cyl","finish":null,"hue":null,"tint":null},{"bay":"wingPanel","capacity":19,"along":-0.0176971539671197,"lv":0.65,"rot":0,"form":"cyl","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"wingRoot","capacity":19,"along":-0.0176971539671197,"lv":0.65,"rot":0,"form":"cyl","dims":null,"finish":null,"hue":null,"tint":null},{"bay":"wingPanel","capacity":19,"along":-0.0176971539671197,"lv":0.65,"rot":0,"form":"cyl","dims":null,"finish":null,"hue":null,"tint":null}]
+        tail.stabH: saved 0.07550302377758733 -> loaded 0.0790262668145238
+  15  builds/candidates/carbon_cub_ss.json
+        cabin.halfW: saved 0.371911655568052 -> loaded 0.3719089224953644
+        cabin.h: saved 1.3048818182739685 -> loaded 1.3049193735685662
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        cabin.glazedM2: saved 1.876 -> loaded 1.589
+        fuselage.tailBot: saved 0.5717755395722337 -> loaded 0.5718130948668314
+        fuselage.tailTop: saved 0.964955688448873 -> loaded 0.9649932437434707
+        fuselage.profile: saved [{"t":0,"w":0.3752804623131992,"yb":0.18516342924926094,"yt":1.085347639067249},{"t":0.125,"w":0.33423479000000006,"yb":0.23335626327396836,"yt":1.0707590932739686},{"t":0.25,"w":0.29167886,"yb":0.2817356282739685,"yt":1.0556337682739685},{"t":0.375,"w":0.24912293000000008,"yb":0.3301149932739684,"yt":1.0405084432739686},{"t":0.5,"w":0.2055661869686438,"yb":0.3784943582739684,"yt":1.0253831182739686},{"t":0.625,"w":0.16225743794287772,"yb":0.42687372327396844,"yt":1.0102577932739685},{"t":0.75,"w":0.11930762519927884,"yb":0.47525308827396845,"yt":0.9951324682739686},{"t":0.875,"w":0.07721732340563646,"yb":0.5236324532739685,"yt":0.9800071432739685},{"t":1,"w":0.03653992300985376,"yb":0.5717755395722337,"yt":0.964955688448873}] -> loaded [{"t":0,"w":0.3752804623131992,"yb":0.18520098454385864,"yt":1.0853851943618467},{"t":0.125,"w":0.33423479000000006,"yb":0.23339381856856606,"yt":1.0707966485685663},{"t":0.25,"w":0.29167886,"yb":0.2817731835685662,"yt":1.0556713235685662},{"t":0.375,"w":0.24912293000000008,"yb":0.33015254856856613,"yt":1.0405459985685663},{"t":0.5,"w":0.2055661869686438,"yb":0.3785319135685661,"yt":1.0254206735685663},{"t":0.625,"w":0.16225743794287772,"yb":0.42691127856856614,"yt":1.0102953485685662},{"t":0.75,"w":0.11930762519927884,"yb":0.47529064356856615,"yt":0.9951700235685663},{"t":0.875,"w":0.07721732340563646,"yb":0.5236700085685662,"yt":0.9800446985685662},{"t":1,"w":0.03653992300985376,"yb":0.5718130948668314,"yt":0.9649932437434707}]
+        fuselage.cowlDeck: saved 0.707739400386603 -> loaded 0.7077478115828347
+        engines: saved [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.9806159849855196,"y":0.5956767555921711,"custom":{"mass":120.49251275161791,"powerW":134059.5652438947,"rpm":2700,"gear":1,"torque":474.1387217181398,"aspiration":"na","family":"four","cooling":"air","cgAft":0.243,"name":"custom Flat (boxer) 4-cyl 5.6 L"},"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":5.58},"sense":1}] -> loaded [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.9806159999020787,"y":0.5634787793554884,"custom":{"mass":120.49251275161791,"powerW":134059.56524389467,"rpm":2700,"gear":1,"torque":474.1387217181397,"aspiration":"na","family":"four","cooling":"air","cyl":4,"cgAft":0.243,"name":"custom Flat (boxer) 4-cyl 5.6 L"},"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":5.58},"sense":1}]
+        wings: saved [{"span":10.44,"chord":1.6,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.29975339999999995,"place":{"dx":0,"dy":0},"cuts":null,"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","stol":{"vg":1},"material":"fabricAlu","plan":null,"planAxis":null}] -> loaded [{"span":10.44,"chord":1.6,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.29975339999999995,"place":{"dx":0,"dy":0},"cuts":null,"cabaneH":null,"centreW":null,"yRoot":1.2149193735685664,"beam":"on","stol":{"vg":1},"material":"fabricAlu","plan":null,"planAxis":null,"tipShape":null}]
+        gear.suspension: saved "spring" -> loaded "bungee"
+        gear.x: saved 0.32571204158038625 -> loaded 0.32568406947722806
+        gear.y: saved -0.5330995196467613 -> loaded -0.5333586391107573
+        gear.twY: saved 0.4161345006233944 -> loaded 0.4161720559179921
+        energy.vessels: saved [{"bay":"wingRoot","capacity":91,"along":null,"lv":null,"rot":0,"form":"box","finish":null,"hue":null,"tint":null,"dims":null}] -> loaded [{"bay":"wingRoot","capacity":91,"along":null,"lv":null,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}]
+   6  builds/cessna172r_2026-11-08.json
+        controls.rudder.chord: saved 0.44672560644532583 -> loaded 0.4529284522435215
+        cabin.seatsX: saved [0.49859999999999965,0.49859999999999965,1.5231,1.5231] -> loaded [1.14675,1.14675,1.9775500000000001,1.9775500000000001]
+        energy.vessels: saved [{"bay":"wingRoot","capacity":212,"along":null,"lv":null,"rot":0,"form":"box","finish":null,"hue":null,"tint":null,"dims":null}] -> loaded [{"bay":"wingRoot","capacity":212,"along":null,"lv":null,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}]
+        tail.Sv: saved 1.507622129968726 -> loaded 1.4869752760388797
+        tail.vChord: saved 0.8726764510948722 -> loaded 0.8607251651223412
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.02224,"band":0}]
+  47  builds/candidates/electric_trainer.json
+        wings: saved [{"span":9,"chord":1.4,"taper":0.6214285714285714,"sweep":null,"dihedral":0,"position":"high","tip":"hoerner","place":{"dx":0,"dy":0},"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"crankAt":0.2,"dihedralOut":7,"crankChord":1.45,"crankX":0,"tipX":0,"cuts":[1.495,1.835],"centre":"solid","cabaneH":null,"xLE":0.18699999999999986,"yRoot":1.1505343334563964,"centreW":null,"plan":null,"planAxis":null,"beam":"on","tipShape":null,"stol":null,"material":null}] -> loaded [{"span":10.7,"chord":0.95,"taper":0.7473684210526316,"sweep":null,"dihedral":2,"position":"high","tip":"drooped","place":{"dx":0,"dy":0},"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"crankAt":0.56,"dihedralOut":2,"crankChord":0.95,"crankX":0,"tipX":0.204,"cuts":null,"centre":"open","cabaneH":null,"xLE":0.3514999999999998,"yRoot":0.9966922027940599,"centreW":null,"plan":null,"planAxis":null,"beam":"on","tipShape":{"bow":0.3,"droop":0.2,"full":null},"stol":null,"material":null,"tipTE":1}]
+        controls.elevator.chord: saved 0.3933109471186932 -> loaded 0.2718422323448854
+        controls.rudder.chord: saved 0.2688491495385734 -> loaded 0.48625831230864686
+        engines: saved [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"x":-0.746510633781392,"y":0.46727497271132773,"sense":1}] -> loaded [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8434651318186881,"y":0.3244323943347181,"sense":1}]
+        cabin.pilots: saved 1 -> loaded 2
+        cabin.halfW: saved 0.41454561324969014 -> loaded 0.5177234286039557
+        cabin.h: saved 1.1405343334563964 -> loaded 1.01469220279406
+        cabin.len: saved 0.14900000000000024 -> loaded 0.08940000000000015
+        cabin.noseGap: saved 1.1398499999999998 -> loaded 0.9275249999999999
+        cabin.seatsX: saved [0.6848499999999997,0.6848499999999997] -> loaded [0.672525,0.672525]
+        cabin.occupied: saved [1,0] -> loaded [1,1]
+        cabin.glazedM2: saved 1.394 -> loaded 1.732
+        gear.suspension: saved "oleo" -> loaded "spring"
+        gear.fairing: saved "spat" -> loaded "none"
+        gear.twFairing: saved "spat" -> loaded "none"
+        gear.twLegFair: saved "none" -> loaded "fair"
+        gear.x: saved 1.2934142949999998 -> loaded 0.820214295
+        gear.y: saved -0.33895607918945314 -> loaded -0.41691695417143637
+        gear.twX: saved -0.17858570500000015 -> loaded -0.5855857050000002
+        gear.twY: saved -0.4667927041127641 -> loaded -0.4618626283700782
+        energy.vessels: saved [{"bay":"nose","capacity":11,"along":-0.15,"lv":0.5,"rot":0,"form":"box","dims":{"L":0.25,"W":0.45,"H":0.32},"finish":null,"hue":null,"tint":null},{"bay":"aftCabin","capacity":11,"along":1.228,"lv":0.6,"rot":0,"form":"box","dims":{"L":0.28,"W":0.4,"H":0.32},"finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":10.7,"along":-0.15,"lv":0.5,"rot":0,"form":"box","dims":{"L":0.25,"W":0.45,"H":0.32},"finish":null,"hue":null,"tint":null},{"bay":"aftCabin","capacity":10.7,"along":1.228,"lv":0.6,"rot":0,"form":"box","dims":{"L":0.28,"W":0.4,"H":0.32},"finish":null,"hue":null,"tint":null}]
+        fuselage.tailArm: saved 4.2166999999999994 -> loaded 4.600375
+        fuselage.tailW: saved 0.049571804495326714 -> loaded 0.06691121605709091
+        fuselage.tailBot: saved 0.6235697043521219 -> loaded 0.4103342878391846
+        fuselage.tailTop: saved 0.9052114886678366 -> loaded 0.5696953520962114
+        fuselage.profile: saved [{"t":0,"w":0.4568547936956528,"yb":0.059628024224985365,"yt":1.1218819853557556},{"t":0.125,"w":0.3693667229900909,"yb":0.17075697652922206,"yt":1.0391506825228294},{"t":0.25,"w":0.28694568151767513,"yb":0.27584559952559895,"yt":0.964309246621743},{"t":0.375,"w":0.21439921487352914,"yb":0.36986024843366927,"yt":0.9048095607291238},{"t":0.5,"w":0.15606202213291004,"yb":0.4480865943104873,"yt":0.8671827992475492},{"t":0.625,"w":0.11415302405769827,"yb":0.5076266996600551,"yt":0.8554437297978599},{"t":0.75,"w":0.08512527285591835,"yb":0.5537227291416765,"yt":0.8623299207484718},{"t":0.875,"w":0.06483331256855505,"yb":0.5912767429333197,"yt":0.8810501171102427},{"t":1,"w":0.049571804495326714,"yb":0.6235697043521219,"yt":0.9052114886678366}] -> loaded [{"t":0,"w":0.5235135986507431,"yb":0.06072014021409178,"yt":0.9871801305376557},{"t":0.125,"w":0.41433832319841374,"yb":0.15574665712449948,"yt":0.9140421045983516},{"t":0.25,"w":0.3097741000424452,"yb":0.23862187343246233,"yt":0.8139162161336715},{"t":0.375,"w":0.2235775500573914,"yb":0.30383624604786486,"yt":0.7271764219290531},{"t":0.5,"w":0.16198342991957465,"yb":0.3482081009997489,"yt":0.6613940750991281},{"t":0.625,"w":0.1221008767822096,"yb":0.3761799952102927,"yt":0.6207185297419864},{"t":0.75,"w":0.09637436089178959,"yb":0.39334519960079506,"yt":0.5957729454830111},{"t":0.875,"w":0.07944874512261213,"yb":0.4036907057943702,"yt":0.580528544083654},{"t":1,"w":0.06691121605709091,"yb":0.4103342878391846,"yt":0.5696953520962114}]
+        fuselage.cowlDeck: saved 0.6491227730649249 -> loaded 0.783315104722002
+        prop.blades: saved 2 -> loaded 3
+        tail.Sh: saved 1.2822536156353115 -> loaded 0.7201675286321458
+        tail.Sv: saved 0.7738736911018275 -> loaded 0.7945496247650237
+        tail.hSpan: saved 2.299873358011246 -> loaded 2.04002450466156
+        tail.hChord: saved 0.5575322707090734 -> loaded 0.3530190578527495
+        tail.hX: saved 4.349675134104652 -> loaded 4.720506199282569
+        tail.hTaper: saved 0.9275158346154206 -> loaded 0.7954127120702303
+        tail.vSweep: saved 19.00148773461643 -> loaded 6.915512416966049
+        tail.stabH: saved 0.12991089346017973 -> loaded 0.9757147472585387
+        tail.dorsal.area: saved 0.11673058724642053 -> loaded 0
+        tail.vHeight: saved 1.2528112803982632 -> loaded 1.3423351009088516
+        tail.vChord: saved 0.6177097087246983 -> loaded 0.5919160008756829
+        tail.vX: saved 4.021473298808512 -> loaded 4.731180402266939
+        tail.vTaper: saved 0.5446158343231902 -> loaded 0.7803994338758703
+        tail.vRootDrop: saved 0.027816973887083707 -> loaded 0
+        tail.hInc: saved 0 -> loaded -2.5
+        cooling.face: saved 0 -> loaded 0.02546
+        cooling.scoop: saved 0.00307 -> loaded 0.00907
+        cooling.scoopAlt: saved 0 -> loaded 0.00907
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.00542,"band":0}]
+   1  builds/rufus_2026-10-18_certified.json
+        wings: saved [{"span":9.8,"chord":1.65,"taper":1,"sweep":null,"dihedral":4.5,"position":"high","tip":"square","incidence":1.5,"washout":1.5,"naca":4414,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.3102499999999997,"place":{"dx":0,"dy":0},"cuts":[1.79,2.13],"centreW":null,"beam":"on","cabaneH":null,"yRoot":1.2035248749999998,"material":null,"plan":null,"planAxis":null,"stol":null}] -> loaded [{"span":9.8,"chord":1.65,"taper":1,"sweep":null,"dihedral":4.5,"position":"high","tip":"square","incidence":1.5,"washout":1.5,"naca":4414,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.3102499999999997,"place":{"dx":0,"dy":0},"cuts":[1.79,2.13],"centreW":null,"beam":"on","cabaneH":null,"yRoot":1.2035248749999998,"material":null,"plan":null,"planAxis":null,"stol":null,"tipShape":null}]
+  16  builds/cub_2026-09-20.json
+        cabin.glazing: saved "bubble" -> loaded "glass"
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        controls.elevator.chord: saved 0.41824692581388634 -> loaded 0.4149985942286983
+        engines: saved [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8919589349855195,"sense":1}] -> loaded [{"type":"a65_sensenich74","mount":"nose","place":{"dx":0,"dy":0},"x":-0.8919589349855195,"y":0.5956767555921711,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":2.8},"sense":1}]
+        wings: saved [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687}] -> loaded [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"plan":null,"planAxis":null,"beam":"on","tipShape":null,"stol":null,"material":null}]
+        tail.vAngle: saved 33 -> loaded null
+        tail.hChord: saved 0.866395108782037 -> loaded 0.8728657960055439
+        tail.hX: saved 5.0700244207547005 -> loaded 5.066873528497009
+        tail.hTaper: saved 0.5564609794929307 -> loaded 0.5515186373063896
+        tail.vSweep: saved 0 -> loaded 5.030838230919224
+        tail.stabH: saved 0 -> loaded -0.03939881684299512
+        tail.vX: saved 5.068657629029541 -> loaded 5.009629253510773
+        tail.Sh: saved 2.459813535026787 -> loaded 2.478184696004003
+        tail.vTaper: saved 0.5881591308812331 -> loaded 0.5910730848771861
+        v: saved 8 -> loaded 10
+        energy.vessels: saved [{"bay":"nose","capacity":45,"along":null,"lv":0.9,"rot":0,"form":"box","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":45,"along":-0.17,"lv":0.5999,"rot":0,"form":"deck","dims":{"L":0.275,"W":0.606,"H":0.354,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0.681,0.663]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+   2  builds/candidates/Twin_busher_floats_4b.json
+        wings: saved [{"span":10.7,"chord":1.8,"taper":0.5555555555555556,"sweep":null,"dihedral":0,"position":"high","tip":"drooped","naca":2412,"incidence":-0.5,"washout":1.5,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0.5,"cuts":[1.0605,1.4005],"centre":"cutout","centreW":2.8,"beam":"on","cabaneH":null,"xLE":0.9877499999999997,"yRoot":1.3047109709799514,"stol":null,"material":null,"plan":null,"planAxis":null}] -> loaded [{"span":10.7,"chord":1.8,"taper":0.5555555555555556,"sweep":null,"dihedral":0,"position":"high","tip":"drooped","naca":2412,"incidence":-0.5,"washout":1.5,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0.5,"cuts":[1.649,1.989],"centre":"cutout","centreW":2.8,"beam":"on","cabaneH":null,"xLE":0.9877499999999997,"yRoot":1.3047109709799514,"stol":null,"material":null,"plan":null,"planAxis":null,"tipShape":null}]
+        tail.vTaper: saved 0.6882789218383687 -> loaded 0.6910037486078349
+   3  builds/candidates/stol_cub_showcase.json
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        wings: saved [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"drooped","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":null,"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","stol":{"slat":"slot","slatSpan":1,"vg":1,"droop":0.25},"material":null}] -> loaded [{"span":10.7,"chord":1.7,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"drooped","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.28475339999999993,"place":{"dx":0,"dy":0},"cuts":null,"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","stol":{"slat":"slot","slatSpan":1,"vg":1,"droop":0.25},"material":null,"plan":null,"planAxis":null,"tipShape":null}]
+        tail.vTaper: saved 0.5881591308812331 -> loaded 0.5910730848771861
+   5  builds/candidates/ugly_bi.json
+        controls.rudder.chord: saved 0.4816062072123608 -> loaded 0.4856046595215029
+        wings: saved [{"span":6.5,"chord":1.6,"taper":1,"dihedral":3,"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"position":"low","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[1.26,1.6],"centre":"removed","centreW":null,"cabaneH":null,"xLE":0.11774999999999969,"yRoot":0.10457547249999999,"place":{"dx":0,"dy":0},"beam":"on","material":null,"stol":null},{"span":8,"chord":1.6,"taper":1,"tipX":0,"dihedral":3,"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"position":"parasol","cabaneH":0.34,"stagger":0.22,"place":{"dx":0,"dy":0},"tip":"rounded","crankAt":0,"crankChord":null,"crankX":null,"dihedralOut":null,"centre":"solid","centreW":null,"beam":"on","controls":{"flap":{"type":"plain","span":0.5,"chord":0.2},"aileron":{"span":0.38,"chord":0.22}},"material":null,"yRoot":1.5881003475000002,"sweep":0,"cuts":null,"xLE":null}] -> loaded [{"span":6.5,"chord":1.6,"taper":1,"dihedral":3,"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"position":"low","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[1.26,1.6],"centre":"removed","centreW":null,"cabaneH":null,"xLE":0.11774999999999969,"yRoot":0.10457547249999999,"place":{"dx":0,"dy":0},"beam":"on","material":null,"stol":null,"plan":null,"planAxis":null,"tipShape":null},{"span":8,"chord":1.6,"taper":1,"tipX":0,"dihedral":3,"incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"position":"parasol","cabaneH":0.34,"stagger":0.22,"place":{"dx":0,"dy":0},"tip":"rounded","crankAt":0,"crankChord":null,"crankX":null,"dihedralOut":null,"centre":"solid","centreW":null,"beam":"on","controls":{"flap":{"type":"plain","span":0.5,"chord":0.2},"aileron":{"span":0.38,"chord":0.22}},"material":null,"yRoot":1.5881003475000002,"sweep":0,"cuts":null,"xLE":null,"plan":null,"planAxis":null}]
+        tail.Sv: saved 1.5730126692361412 -> loaded 1.5600605362277502
+        tail.vChord: saved 0.9791747390380573 -> loaded 0.9711122474214855
+        tail.vTaper: saved 0.536759334787543 -> loaded 0.5497296549370072
+  17  builds/candidates/mosquito.json
+        cabin.len: saved 1.31356348 -> loaded 1.0072710800000002
+        controls.rudder.chord: saved 0.5681044869729585 -> loaded 0.5806826145953236
+        fuselage.tailArm: saved 4.674603944999999 -> loaded 4.482582009
+        fuselage.postGap: saved 0.11537419999999976 -> loaded 0.19202193599999973
+        fuselage.tailW: saved 0.02058710705995882 -> loaded 0.041287146785128945
+        fuselage.tailBot: saved 0.5717969771109955 -> loaded 0.5162033514677076
+        fuselage.tailTop: saved 0.9649573111989074 -> loaded 0.9300071969598257
+        fuselage.profile: saved [{"t":0,"w":0.3766515881630276,"yb":0.1849824394273562,"yt":1.1008498566271998},{"t":0.125,"w":0.3322418800000001,"yb":0.23335626327396836,"yt":1.0838818182739682},{"t":0.25,"w":0.28769304000000007,"yb":0.28173562827396836,"yt":1.0668818182739683},{"t":0.375,"w":0.24306624689505923,"yb":0.3301149932739683,"yt":1.0498818182739684},{"t":0.5,"w":0.19729396799578375,"yb":0.3784943582739683,"yt":1.0328818182739685},{"t":0.625,"w":0.15210751403272393,"yb":0.4268737232739683,"yt":1.0158818182739684},{"t":0.75,"w":0.10724341616896611,"yb":0.4752530882739683,"yt":0.9988818182739685},{"t":0.875,"w":0.06323890444623699,"yb":0.5236324532739683,"yt":0.9818818182739684},{"t":1,"w":0.02058710705995882,"yb":0.5717969771109955,"yt":0.9649573111989074}] -> loaded [{"t":0,"w":0.347748388590726,"yb":0.05460099391446993,"yt":0.933665177397632},{"t":0.125,"w":0.2895540369001926,"yb":0.14344374241498525,"yt":0.8069156191196427},{"t":0.25,"w":0.2533024571064947,"yb":0.19805434634995384,"yt":0.823584933290731},{"t":0.375,"w":0.21752463468524053,"yb":0.2510791805362461,"yt":0.8413219772355802},{"t":0.5,"w":0.18222864010035786,"yb":0.30410401472253845,"yt":0.8590590211804292},{"t":0.625,"w":0.14702225663989743,"yb":0.3571288489088308,"yt":0.8767960651252783},{"t":0.75,"w":0.11179669507455466,"yb":0.410153683095123,"yt":0.8945331090701273},{"t":0.875,"w":0.07655173609371439,"yb":0.46317851728141535,"yt":0.9122701530149765},{"t":1,"w":0.041287146785128945,"yb":0.5162033514677076,"yt":0.9300071969598257}]
+        engines: saved [{"type":"m14p_v530","mount":"nose","place":{"dx":0,"dy":0},"x":-0.7808295399115877,"sound":{"cyl":9,"arch":"radial","twoStroke":0,"dispL":10.13},"sense":1}] -> loaded [{"type":"m14p_v530","mount":"nose","place":{"dx":0,"dy":0},"x":-0.7808295399115877,"y":0.42100858298513566,"sound":{"cyl":9,"arch":"radial","twoStroke":0,"dispL":10.13},"sense":1}]
+        wings: saved [{"span":9.3,"chord":1.45,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"low","sweep":0,"tip":"square","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"removed","xLE":-0.17774660000000006,"place":{"dx":0,"dy":0},"cuts":[0.946,1.286],"cabaneH":null,"centreW":null,"yRoot":0.16800246327349722,"beam":"on","material":null}] -> loaded [{"span":9.3,"chord":1.45,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"low","sweep":0,"tip":"square","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"removed","xLE":-0.17774660000000006,"place":{"dx":0,"dy":0},"cuts":[0.946,1.286],"cabaneH":null,"centreW":null,"yRoot":0.16800246327349722,"beam":"on","material":null,"plan":null,"planAxis":null,"tipShape":null,"stol":null}]
+        tail.vSweep: saved 0 -> loaded 1.88815255366251
+        tail.stabH: saved 0 -> loaded -0.0255844319697433
+        tail.vHeight: saved 1.2084635466258578 -> loaded 1.0335828996637741
+        tail.vChord: saved 0.8127547649289317 -> loaded 0.9067352313126334
+        tail.vX: saved 5.2291580982373045 -> loaded 4.596930625394073
+        tail.Sv: saved 0.9579358137696736 -> loaded 0.9371860296074147
+        tail.vTaper: saved 0.5779682528747314 -> loaded 0.5871691207535316
+   9  builds/candidates/build_v8_pusher_2026-09-11.json
+        wings: saved [{"span":9.2,"chord":1.35,"taper":1,"sweep":null,"dihedral":3,"position":"high","tip":"rounded","incidence":3.8,"washout":1.5,"naca":2412,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[0.934,1.274],"centre":"cutout","cabaneH":null,"xLE":0.4413499999999997,"place":{"dx":0,"dy":0}}] -> loaded [{"span":9.2,"chord":1.35,"taper":1,"sweep":null,"dihedral":3,"position":"high","tip":"rounded","incidence":3.8,"washout":1.5,"naca":2412,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[0.934,1.274],"centre":"cutout","cabaneH":null,"xLE":0.4413499999999997,"place":{"dx":0,"dy":0},"plan":null,"planAxis":null,"centreW":null,"beam":"on","yRoot":1.2552947155608696,"tipShape":null,"stol":null,"material":null}]
+        engines: saved [{"type":"rotax582_ivo","mount":"pusher","place":{"dx":0,"dy":0},"x":1.7684258703703664,"y":1.0523572155608698,"z":0,"sense":1}] -> loaded [{"type":"rotax582_ivo","mount":"pusher","place":{"dx":0,"dy":0},"x":1.7684258703703664,"y":1.0543572155608696,"z":0,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1}]
+        cabin.glazing: saved "bubble" -> loaded "glass"
+        v: saved 8 -> loaded 10
+        fuselage.tailW: saved 0.1 -> loaded 0.044788015388720674
+        fuselage.tailBot: saved 0.2 -> loaded 0.10907434458727572
+        fuselage.tailTop: saved 0.38 -> loaded 0.1986650865344638
+        tail.vAngle: saved 33 -> loaded null
+        tail.stabH: saved 0 -> loaded 0.20033889276159653
+ERR builds/candidates/flydiy-build read ENOENT: no such file or directory, open '/workspace/wt-planes-specvcage-1/flyDiy/builds/candidates/flydiy-build'
+ERR (4).json read ENOENT: no such file or directory, open '/workspace/wt-planes-specvcage-1/flyDiy/(4).json'
+  10  builds/candidates/B-ITES.json
+        wings: saved [{"span":9.8,"chord":1.55,"taper":0.6193548387096773,"sweep":null,"dihedral":3,"position":"low","tip":"clipped","incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[1.006,1.346],"centre":"solid","cabaneH":null,"xLE":0.4752499999999997,"place":{"dx":0,"dy":0}}] -> loaded [{"span":9.8,"chord":1.55,"taper":0.6193548387096773,"sweep":null,"dihedral":3,"position":"low","tip":"clipped","incidence":1.5,"washout":1.5,"naca":2412,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"cuts":[1.006,1.346],"centre":"solid","cabaneH":null,"xLE":0.4752499999999997,"place":{"dx":0,"dy":0},"plan":null,"planAxis":null,"centreW":null,"beam":"on","yRoot":0.2556771730047041,"tipShape":null,"stol":null,"material":null}]
+        engines: saved [{"type":"io360_mccauley","mount":"nose","place":{"dx":0,"dy":0},"sense":1}] -> loaded [{"type":"io360_mccauley","mount":"nose","place":{"dx":0,"dy":0},"x":-0.9851803401560915,"y":0.46362764253155153,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":5.92},"sense":1}]
+        cabin.glazing: saved "bubble" -> loaded "glass"
+        cabin.seatsX: saved [0.5719999999999998,0.5719999999999998] -> loaded [0.5976999999999998,0.5976999999999998]
+        v: saved 8 -> loaded 10
+        fuselage.material: saved "tubeFabric" -> loaded "alloy"
+        tail.vAngle: saved 33 -> loaded null
+        tail.vSweep: saved 0 -> loaded 22.710708666007232
+        tail.vX: saved 4.27673648337738 -> loaded 3.9842238271232024
+        tail.vTaper: saved 0.48672961324321884 -> loaded 0.5238104774477322
+  12  builds/candidates/build_v7_ultralight_2026-09-05_floats.json
+        wings: saved [{"span":11.8,"chord":1.5,"taper":1,"sweep":null,"dihedral":1,"position":"high","tip":"square","incidence":1.5,"washout":1.5,"naca":4414,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.4827499999999997,"place":{"dx":0,"dy":0}}] -> loaded [{"span":11.8,"chord":1.5,"taper":1,"sweep":null,"dihedral":1,"position":"high","tip":"square","incidence":1.5,"washout":1.5,"naca":4414,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.4827499999999997,"place":{"dx":0,"dy":0},"plan":null,"planAxis":null,"cuts":[0.656,0.996],"centreW":null,"beam":"on","cabaneH":null,"yRoot":1.2035248749999998,"tipShape":null,"stol":null,"material":null}]
+        controls.elevator.chord: saved 0.4 -> loaded 0.4488420110276415
+        controls.rudder.chord: saved 0.42 -> loaded 0.484865963861375
+        engines: saved [{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.42465499433493914,"y":1.1929540771980356,"z":1.6520000000000004},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.42465499433493914,"y":1.1929540771980356,"z":1.6520000000000004}] -> loaded [{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.42449364083624186,"y":1.1929643049337038,"z":1.6520000000000004,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.42449364083624186,"y":1.1929643049337073,"z":1.6520000000000004,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1}]
+        fuselage.tailW: saved 0.1 -> loaded 0.05673148615904622
+        fuselage.tailBot: saved 0.2 -> loaded 0.2794590717667811
+        fuselage.tailTop: saved 0.38 -> loaded 0.39294067823321904
+        v: saved 7 -> loaded 10
+        energy.vessels: saved [{"bay":"nose","capacity":8,"along":-0.104,"lv":0.6,"rot":90,"form":"cyl","dims":{"L":0.285,"W":0.2318,"H":0.1875}}] -> loaded [{"bay":"nose","capacity":8,"along":-0.104,"lv":0.6,"rot":90,"form":"cyl","dims":{"L":0.285,"W":0.2318,"H":0.1875},"finish":null,"hue":null,"tint":null}]
+        tail.vAngle: saved 33 -> loaded null
+        tail.hTaper: saved 1 -> loaded 0.9901581750190116
+        tail.stabH: saved 0 -> loaded 0.17008982485383578
+   2  builds/player/skymaster_2026-12-21.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0},{"aft":1,"k":1,"turned":0,"own":{"face":0.16151,"scoop":0.06669,"scoopAlt":0.06218,"scoopRev":1,"nacInlet":0,"exit":0,"gills":0}}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.01055,"band":0},{"aft":1,"k":1,"turned":0,"own":{"face":0.16151,"scoop":0.06669,"scoopAlt":0.06218,"scoopRev":1,"nacInlet":0,"exit":0,"gills":0},"ring":0.01055,"band":0}]
+        cooling.headsAll: saved 0.26756 -> loaded 0.21828
+   4  builds/candidates/cub_chord160.json
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        wings: saved [{"span":10.7,"chord":1.6,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.29975339999999995,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"plan":null,"planAxis":null,"beam":"on","stol":null,"material":null}] -> loaded [{"span":10.7,"chord":1.6,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.29975339999999995,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"plan":null,"planAxis":null,"beam":"on","stol":null,"material":null,"tipShape":null}]
+        v: saved 8 -> loaded 10
+        energy.vessels: saved [{"bay":"nose","capacity":45,"along":null,"lv":0.9,"rot":0,"form":"box","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":45,"along":-0.17,"lv":0.5999,"rot":0,"form":"deck","dims":{"L":0.275,"W":0.606,"H":0.354,"profile":[1,0.987,0.974,0.948,0.915,0.878,0.83,0.681,0.663]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+   2  builds/candidates/pa18_floats_chord160.json
+        cabin.seatsX: saved [0.6202989600000002,2.00283456] -> loaded [0.6202989600000002,2.03253456]
+        wings: saved [{"span":10.7,"chord":1.6,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.29975339999999995,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","material":null,"plan":null,"planAxis":null,"stol":null}] -> loaded [{"span":10.7,"chord":1.6,"taper":1,"dihedral":1,"incidence":2.4,"washout":0,"naca":5412,"panels":3,"position":"high","sweep":0,"tip":"rounded","crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"centre":"open","xLE":0.29975339999999995,"place":{"dx":0,"dy":0},"cuts":[1.114,1.454],"cabaneH":null,"centreW":null,"yRoot":1.2148818182739687,"beam":"on","material":null,"plan":null,"planAxis":null,"stol":null,"tipShape":null}]
+   3  builds/archaeopteryx_2026-11-10.json
+        wings: saved [{"span":13,"chord":1.19,"taper":0.4706,"sweep":null,"dihedral":1,"position":"high","tip":"winglet","naca":2412,"incidence":1.5,"washout":1.5,"place":{"dx":-0.3,"dy":0},"material":"dtube"}] -> loaded [{"span":13,"chord":1.19,"taper":0.4705882352941177,"sweep":null,"dihedral":1,"position":"high","tip":"winglet","naca":2412,"incidence":1.5,"washout":1.5,"place":{"dx":0,"dy":0},"material":"dtube","panels":3,"crankAt":0.48,"dihedralOut":1,"crankChord":1.09,"crankX":0.08,"tipX":0.52,"plan":null,"planAxis":null,"cuts":[0.2235,0.2533,0.2831,0.3203,0.365,0.4172,0.4768],"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":0.8252500000000002,"yRoot":1.0483618996856645,"tipShape":null,"tipSkid":0.1,"centreRows":25,"stol":null}]
+        engines: saved [{"type":"eppg_direct_130","mount":"pusher"}] -> loaded [{"type":"eppg_direct_130","mount":"pusher","place":{"dx":0,"dy":0},"x":2.1379111894549565,"y":0.39822142939184174,"z":0,"sense":1}]
+        energy.vessels: saved [{"bay":"cabin","capacity":1,"along":0.85,"lv":0.35},{"bay":"cabin","capacity":1,"along":0.85,"lv":0.35}] -> loaded [{"bay":"cabin","capacity":1,"along":0.85,"lv":0.35,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null},{"bay":"cabin","capacity":1,"along":0.85,"lv":0.35,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}]
+   4  builds/candidates/jodel_geo.json
+        v: saved 8 -> loaded 10
+        cabin.seatsX: saved [0.46624999999999955,0.46624999999999955,1.1158009413370966,1.1158009413370966] -> loaded [0.3917499999999993,0.3917499999999993]
+        fuel.litres: saved 60 -> loaded 59
+        energy.vessels: saved [{"bay":"nose","capacity":45,"along":null,"lv":0.9,"rot":0,"form":"box","finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"nose","capacity":59,"along":-0.2867,"lv":0.6764,"rot":0,"form":"deck","dims":{"L":0.373,"W":0.808,"H":0.27,"profile":[1,0.986,0.971,0.946,0.908,0.872,0.686,0.633,0.537]},"finish":null,"hue":null,"tint":null,"fit":"auto"}]
+   5  builds/candidates/pc6_drafting_2026-11-11.json
+        wings: saved [{"span":14,"chord":1.9,"taper":0.7895,"sweep":null,"dihedral":3,"position":"high","tip":"square","naca":2412,"incidence":1.5,"washout":1.5,"place":{"dx":-0.1,"dy":0}}] -> loaded [{"span":15.87,"chord":1.91,"taper":1,"sweep":null,"dihedral":1,"position":"high","tip":"square","naca":3414,"incidence":1.5,"washout":1.5,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0.42,"dihedralOut":1,"crankChord":1.91,"crankX":0,"tipX":0,"plan":null,"planAxis":null,"cuts":[1.7344,2.0744],"centre":"open","centreW":null,"beam":"on","cabaneH":null,"xLE":0.4130499999999999,"yRoot":1.469663000782253,"tipShape":null,"stol":null,"material":null}]
+        bracing.struts: saved 2 -> loaded 1
+        engines: saved [{"mount":"nose"}] -> loaded [{"type":"pt6a27_hartzell3","mount":"nose","place":{"dx":0,"dy":0},"x":-2.604676240338533,"y":0.47248071014174753,"sense":1}]
+        energy.vessels: saved [{"bay":"wingRoot","capacity":492,"along":null,"lv":null,"rot":0,"form":"box","finish":null,"hue":null,"tint":null,"dims":null}] -> loaded [{"bay":"wingRoot","capacity":492,"along":null,"lv":null,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}]
+        prop.D: saved 2.7 -> loaded 2.54
+   6  builds/candidates/pc6_floats_2026-11-13.json
+        wings: saved [{"span":14,"chord":1.9,"taper":0.7895,"sweep":null,"dihedral":3,"position":"high","tip":"square","naca":2412,"incidence":1.5,"washout":1.5,"place":{"dx":-0.1,"dy":0}}] -> loaded [{"span":15.87,"chord":1.91,"taper":1,"sweep":null,"dihedral":1,"position":"high","tip":"square","naca":3414,"incidence":1.5,"washout":1.5,"place":{"dx":0,"dy":0},"panels":3,"crankAt":0.42,"dihedralOut":1,"crankChord":1.91,"crankX":0,"tipX":0,"plan":null,"planAxis":null,"cuts":[1.7344,2.0744],"centre":"open","centreW":null,"beam":"on","cabaneH":null,"xLE":0.4130499999999999,"yRoot":1.469663000782253,"tipShape":null,"stol":null,"material":null}]
+        bracing.struts: saved 2 -> loaded 1
+        engines: saved [{"mount":"nose"}] -> loaded [{"type":"pt6a27_hartzell3","mount":"nose","place":{"dx":0,"dy":0},"x":-2.604676240338533,"y":0.47248071014174753,"sense":1}]
+        gear.type: saved "taildragger" -> loaded "floats"
+        energy.vessels: saved [{"bay":"wingRoot","capacity":492,"along":null,"lv":null,"rot":0,"form":"box","finish":null,"hue":null,"tint":null,"dims":null}] -> loaded [{"bay":"wingRoot","capacity":492,"along":null,"lv":null,"rot":0,"form":"box","dims":null,"finish":null,"hue":null,"tint":null}]
+        prop.D: saved 2.7 -> loaded 2.54
+   3  builds/candidates/ls4_2026-11.json
+        wings: saved [{"span":15,"chord":0.9,"taper":0.4,"sweep":null,"dihedral":3,"position":"mid","tip":"rounded","naca":2415,"incidence":1.5,"washout":2.1,"place":{"dx":1.04,"dy":0},"material":"glass","airbrake":{"z0":0.3,"z1":0.46,"h":0.2}}] -> loaded [{"span":15,"chord":0.9,"taper":0.39999999999999997,"sweep":null,"dihedral":3,"position":"mid","tip":"rounded","naca":2415,"incidence":1.5,"washout":2.1,"place":{"dx":0,"dy":0},"material":"glass","airbrake":{"z0":0.3,"z1":0.45999999999999996,"h":0.2},"panels":3,"crankAt":0.6,"dihedralOut":6,"crankChord":0.72,"crankX":0.05,"tipX":0.09,"plan":null,"planAxis":null,"cuts":[1.63,1.97],"centre":"solid","centreW":null,"beam":"on","cabaneH":null,"xLE":1.47025,"yRoot":0.4833344551725982,"tipShape":null,"tipSkid":0.06,"stol":null}]
+        engines: saved [{"type":"e811_velis","mount":"nose"}] -> loaded [{"type":"e811_velis","mount":"nose","place":{"dx":0,"dy":0},"sense":1,"none":true}]
+        gear.suspension: saved "spring" -> loaded "oleo"
+   3  builds/player/christen_eagle_2026-12-04.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.03971,"band":0}]
+        cooling.headsOut: saved 0.05203 -> loaded 0.00303
+        cooling.headsAll: saved 0.26756 -> loaded 0.21828
+   0  builds/player/lazair_2026-12-04.json
+   2  builds/player/minimax_2026-12-04.json
+        fuselage.cowlDeck: saved 0.8439715064612382 -> loaded 0.842803944898462
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.00047,"band":0}]
+   1  builds/player/spitfire_wip_2026-12-04.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.06357,"band":0}]
+  17  builds/player/chinook_stol_2026-12-04.json
+        gear.twMode: saved "lock" -> loaded null
+        gear.twOleo.rake: saved 8 -> loaded null
+        gear.twOleo.hd: saved 0.085 -> loaded null
+        gear.twOleo.Lc: saved 0.31663654935256946 -> loaded null
+        gear.twOleo.S: saved 0 -> loaded null
+        gear.twOleo.sSt: saved 0 -> loaded null
+        gear.twOleo.dPiston: saved 0.0504 -> loaded null
+        gear.twOleo.stab: saved 1 -> loaded null
+        gear.twOleo.bill: saved [{"part":"oleo cylinder","at":"cyl","kg":1.794,"usd":1900},{"part":"oleo charge (oil, gas valve, seals)","at":"cyl","kg":0.08,"usd":400},{"part":"clamps and bulkhead plates (2)","at":"frame","kg":3.05,"usd":600},{"part":"stabiliser tubes (3, 4130)","at":"frame","kg":0.746,"usd":450},{"part":"belly doublers, clevises, link band","at":"frame","kg":1.192,"usd":250},{"part":"oleo piston (chromed)","at":"slider","kg":0.274,"usd":1100},{"part":"steering collar and ears","at":"cyl","kg":0.999,"usd":450},{"part":"crosshead (forged)","at":"slider","kg":1.914,"drawnKg":0.7503559875000002,"src":"McFarlane XPM1-5 14 in assembly 17.4 lb (the group with the wheel)","usd":350},{"part":"fork legs and axle","at":"slider","kg":0.828,"drawnKg":0.3246359838400001,"src":"McFarlane XPM1-5 14 in assembly 17.4 lb (the group with the wheel)","usd":300},{"part":"V upper arm and hinge pin (forged alloy)","at":"slider","kg":1.427,"drawnKg":0.5595032806908815,"src":"McFarlane XPM1-5 14 in assembly 17.4 lb (the group with the wheel)","usd":500},{"part":"V bands (2, forged alloy)","at":"slider","kg":1.229,"drawnKg":0.482074916637361,"src":"McFarlane XPM1-5 14 in assembly 17.4 lb (the group with the wheel)","usd":350},{"part":"steering arm, cables and springs","at":"slider","kg":1.331,"drawnKg":0.521775549086885,"src":"McFarlane XPM1-5 14 in assembly 17.4 lb (the group with the wheel)","usd":300},{"part":"mudguard, strap and doubler","at":"slider","kg":2.7,"drawnKg":0.24937597957468163,"src":"TCDS F 56-10 2.96-15: debris guard 2.7 kp","usd":250}] -> loaded null
+        gear.twOleo.kgCyl: saved 2.873527215113989 -> loaded null
+        gear.twOleo.kgSlider: saved 9.702386825384835 -> loaded null
+        gear.twOleo.kgStab: saved 0 -> loaded null
+        gear.twOleo.kgFrame: saved 4.987672958942737 -> loaded null
+        gear.twOleo.usd: saved 7200 -> loaded null
+        fuel.litres: saved 54 -> loaded 47
+        systems.noRoom: saved ["asi","alt","tacho"] -> loaded ["alt","tacho"]
+        energy.vessels: saved [{"bay":"cabin","capacity":54,"along":1.24,"lv":0.557,"rot":90,"form":"ogive","dims":{"L":0.74,"W":0.28,"H":0.58},"finish":"plastic","hue":2,"tint":"#a9725d"}] -> loaded [{"bay":"cabin","capacity":47,"along":1.24,"lv":0.557,"rot":90,"form":"box","dims":{"L":0.74,"W":0.28,"H":0.28},"finish":"plastic","hue":2,"tint":"#a9725d"}]
+   6  builds/player/pa28_cherokee_2026-12-04.json
+        tail.ctl: saved "stabilator" -> loaded null
+        tail.stabUp: saved 18 -> loaded null
+        tail.stabDn: saved 4 -> loaded null
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.07408,"band":0}]
+        cooling.headsOut: saved 0.03716 -> loaded 0.00152
+        cooling.headsAll: saved 0.26756 -> loaded 0.21828
+   3  builds/player/risen_2026-12-04.json
+        wings: saved [{"span":9,"chord":1.15,"taper":0.5673913043478261,"sweep":null,"dihedral":5,"position":"low","tip":"hoerner","naca":2412,"incidence":1.5,"washout":1.5,"panels":3,"crankAt":0.7,"dihedralOut":5,"crankChord":0.95,"crankX":0.05,"tipX":0.2,"plan":null,"planAxis":null,"cuts":[0.98,1.18],"centre":"removed","centreW":0.9,"beam":"off","cabaneH":null,"xLE":0.5352499999999997,"yRoot":0.09458793814377231,"place":{"dx":0,"dy":0},"tipShape":null,"stol":null,"material":"carbon"}] -> loaded [{"span":9,"chord":1.15,"taper":0.5673913043478261,"sweep":null,"dihedral":5,"position":"low","tip":"hoerner","naca":2412,"incidence":1.5,"washout":1.5,"panels":3,"crankAt":0.7,"dihedralOut":5,"crankChord":0.95,"crankX":0.05,"tipX":0.2,"plan":null,"planAxis":null,"cuts":[0.98,1.18],"centre":"removed","centreW":0.9,"beam":"off","cabaneH":null,"xLE":0.5352499999999997,"yRoot":0.0945879381437722,"place":{"dx":0,"dy":0},"tipShape":null,"stol":null,"material":"carbon"}]
+        systems.noRoom: saved ["com","xpdr","nav","gear"] -> loaded ["com","xpdr","nav"]
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.01489,"band":0}]
+   6  builds/cessna_stol_2026-12-07.json
+        controls.rudder.chord: saved 0.4712720691186347 -> loaded 0.47133919602751523
+        fuselage.cowlDeck: saved 0.6208555672752603 -> loaded 0.6009227350111458
+        tail.Sv: saved 1.503126500372521 -> loaded 1.5029124289851277
+        tail.vChord: saved 0.8485356541312897 -> loaded 0.8484148078787038
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.08577,"band":0}]
+        cooling.headsAll: saved 0.40134 -> loaded 0.32741
+   2  builds/boatlab/aftBlade.json
+        engines: saved [{"type":"rotax915_carbon","mount":"wingTop","place":{"dx":0,"dy":0},"x":2.2142263827238113,"y":2.2197933968631745,"z":0,"pylon":0.75,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"pylonForm":"blade","sense":1}] -> loaded [{"type":"rotax915_carbon","mount":"wingTop","place":{"dx":0,"dy":0},"x":2.2142263827238113,"y":2.219793387087414,"z":0,"pylon":0.75,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"pylonForm":"blade","sense":1}]
+        cooling.units: saved [{"aft":1,"k":1,"turned":0}] -> loaded [{"aft":1,"k":1,"turned":0,"ring":0,"band":0}]
+   1  builds/boatlab/seawind.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]
+   3  builds/boatlab/pylonTractor.json
+        engines: saved [{"type":"o540_hartzell","mount":"wingTop","place":{"dx":0,"dy":0},"aim":"puller","x":0.13510600896557445,"y":2.4697732809502764,"z":0,"pylon":1,"sound":{"cyl":6,"arch":"flat","twoStroke":0,"dispL":8.87},"sense":1}] -> loaded [{"type":"o540_hartzell","mount":"wingTop","place":{"dx":0,"dy":0},"aim":"puller","x":0.13510600772381132,"y":2.469773290490009,"z":0,"pylon":1,"sound":{"cyl":6,"arch":"flat","twoStroke":0,"dispL":8.87},"sense":1}]
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]
+        cooling.headsAll: saved 0.40134 -> loaded 0.32741
+   2  builds/boatlab/be103.json
+        engines: saved [{"type":"rotax915_carbon","mount":"wing","place":{"dx":0,"dy":0},"x":2.019836381482048,"y":2.2319388786225782,"z":1.6383223418587955,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"pylonAt":"body","sense":1},{"type":"rotax915_carbon","mount":"wing","place":{"dx":0,"dy":0},"x":2.019836381482048,"y":2.2319388786225782,"z":1.6383223418587955,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"pylonAt":"body","sense":-1}] -> loaded [{"type":"rotax915_carbon","mount":"wing","place":{"dx":0,"dy":0},"x":2.0198363821029295,"y":2.2319388782422123,"z":1.6383223417898864,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"pylonAt":"body","mountX":2.824531382102929,"sense":1},{"type":"rotax915_carbon","mount":"wing","place":{"dx":0,"dy":0},"x":2.0198363821029295,"y":2.2319388782422123,"z":1.6383223417898864,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"pylonAt":"body","mountX":2.824531382102929,"sense":-1}]
+        cooling.units: saved [{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]
+   2  builds/boatlab/tandem.json
+        engines: saved [{"type":"rotax912_warp","mount":"wingTop","place":{"dx":0,"dy":0},"aim":"puller","x":0.3798853839655747,"y":2.719793639411561,"z":0,"pylon":1.25,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.21},"sense":1},{"type":"rotax912_warp","mount":"wingTop","place":{"dx":0,"dy":0},"aim":"pusher","x":1.5391773839655747,"y":2.719793639411561,"z":0,"pylon":1.25,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.21},"sense":1}] -> loaded [{"type":"rotax912_warp","mount":"wingTop","place":{"dx":0,"dy":0},"aim":"puller","x":0.37988538210292955,"y":2.719793648411054,"z":0,"pylon":1.25,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.21},"sense":1},{"type":"rotax912_warp","mount":"wingTop","place":{"dx":0,"dy":0},"aim":"pusher","x":1.5391773821029295,"y":2.719793648411054,"z":0,"pylon":1.25,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.21},"sense":1}]
+        cooling.units: saved [{"aft":0,"k":1,"turned":0},{"aft":1,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":1,"k":1,"turned":0,"ring":0,"band":0}]
+   2  builds/boatlab/rodBoat.json
+        engines: saved [{"type":"rotax915_carbon","mount":"wingTop","place":{"dx":0,"dy":0},"x":1.7642263827238114,"y":2.2697561876939183,"z":0,"pylon":0.8,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"sense":1}] -> loaded [{"type":"rotax915_carbon","mount":"wingTop","place":{"dx":0,"dy":0},"x":1.764226383344693,"y":2.2697562476101076,"z":0,"pylon":0.8,"sound":{"cyl":4,"arch":"flat","twoStroke":0,"dispL":1.35},"sense":1}]
+        cooling.units: saved [{"aft":1,"k":1,"turned":0}] -> loaded [{"aft":1,"k":1,"turned":0,"ring":0,"band":0}]
+   3  builds/boatlab/twoStep.json
+        engines: saved [{"type":"o540_hartzell","mount":"wingTop","place":{"dx":0,"dy":0},"x":1.7839567577238116,"y":2.4697933968631745,"z":0,"pylon":1,"sound":{"cyl":6,"arch":"flat","twoStroke":0,"dispL":8.87},"sense":1}] -> loaded [{"type":"o540_hartzell","mount":"wingTop","place":{"dx":0,"dy":0},"x":1.7839567577238116,"y":2.469793387087414,"z":0,"pylon":1,"sound":{"cyl":6,"arch":"flat","twoStroke":0,"dispL":8.87},"sense":1}]
+        cooling.units: saved [{"aft":1,"k":1,"turned":0}] -> loaded [{"aft":1,"k":1,"turned":0,"ring":0,"band":0}]
+        cooling.headsAll: saved 0.40134 -> loaded 0.32741
+   1  builds/boatlab/fourBare.json
+        engines: saved [{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.46413185891428776,"y":2.07125440232524,"z":1.65,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.4879413827238115,"y":2.07125440232524,"z":1.65,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":-1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.46463304643093606,"y":2.1400740804340423,"z":3.41,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.5626790234424304,"y":2.1400740804340423,"z":3.41,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":-1}] -> loaded [{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.46413185891428776,"y":2.071254411230614,"z":1.65,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.4879413827238115,"y":2.0712544112306213,"z":1.65,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":-1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.46463304643093606,"y":2.1400741185122407,"z":3.41,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":1},{"type":"rotax582_ivo","mount":"wing","place":{"dx":0,"dy":0},"x":0.5626790234424304,"y":2.1400741185122407,"z":3.41,"sound":{"cyl":2,"arch":"inline","twoStroke":1,"dispL":0.58},"sense":-1}]
+   2  builds/player/blue_plane_2026-12-20.json
+        systems.noRoom: saved ["gear"] -> loaded []
+        cooling.units: saved [{"aft":1,"k":1,"turned":0}] -> loaded [{"aft":1,"k":1,"turned":0,"ring":0.01945,"band":0}]
+   3  builds/player/blue_plane_4_2026-12-20.json
+        cooling.scoopAlt: saved 0.2614 -> loaded 0.26131
+        cooling.units: saved [{"aft":1,"k":1,"turned":0}] -> loaded [{"aft":1,"k":1,"turned":0,"ring":0.01275,"band":0}]
+        cooling.headsAll: saved 0.41428 -> loaded 0.34527
+   1  builds/player/the_bee_2026-12-21.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.04413,"band":0}]
+   1  builds/player/baron_2026-12-20.json
+        cooling.units: saved [{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]
+   2  builds/player/twin_otter_v2_2026-12-24.json
+        engines: saved [{"type":"pt6a20_hartzell3","mount":"wing","place":{"dx":0,"dy":0},"x":1.0153461823379826,"y":2.0598865185252304,"z":2.758,"sense":1},{"type":"pt6a20_hartzell3","mount":"wing","place":{"dx":0,"dy":0},"x":1.0153461823379826,"y":2.059886518525227,"z":2.758,"sense":1}] -> loaded [{"type":"pt6a20_hartzell3","mount":"wing","place":{"dx":0,"dy":0},"x":1.0170318044861983,"y":2.0600787400979303,"z":2.758,"sense":1},{"type":"pt6a20_hartzell3","mount":"wing","place":{"dx":0,"dy":0},"x":1.0170318044861983,"y":2.0600787400979303,"z":2.758,"sense":1}]
+        cooling.units: saved [{"aft":0,"k":1,"turned":0},{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0,"band":0},{"aft":0,"k":1,"turned":0,"ring":0,"band":0}]
+   9  builds/player/beaver_c-iyuk_2026-12-10.json
+        wings: saved [{"span":14.63,"chord":1.6,"taper":1,"sweep":null,"dihedral":2,"position":"high","tip":"rounded","naca":3416,"incidence":1.5,"washout":1.5,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":[1.5856,1.9256],"centre":"removed","centreW":null,"beam":"on","cabaneH":null,"xLE":0.6177499999999997,"yRoot":1.6845508570504082,"place":{"dx":0,"dy":0},"tipShape":null,"stol":null,"material":null}] -> loaded [{"span":14.63,"chord":1.6,"taper":1,"sweep":null,"dihedral":2,"position":"high","tip":"rounded","naca":3416,"incidence":1.5,"washout":1.5,"panels":3,"crankAt":0,"dihedralOut":null,"crankChord":null,"crankX":null,"tipX":0,"plan":null,"planAxis":null,"cuts":[1.5856,1.9256],"centre":"removed","centreW":null,"beam":"on","cabaneH":null,"xLE":0.6177499999999997,"yRoot":1.6845508570504084,"place":{"dx":0,"dy":0},"tipShape":null,"stol":null,"material":null}]
+        gear.lever.piv: saved [-0.187789,0.353179,-0.268] -> loaded null
+        gear.lever.horn: saved [0.06032,0.060619,-0.173] -> loaded null
+        gear.lever.top: saved [0.278632,1.225699,-0.179252] -> loaded null
+        gear.lever.w: saved 0.06 -> loaded null
+        gear.lever.comp: saved 0.872665 -> loaded null
+        gear.lever.dSt: saved 0.07 -> loaded null
+        energy.vessels: saved [{"bay":"underFloor","capacity":126,"along":0.55045,"lv":0.24,"rot":0,"form":"box","dims":{"L":1.01,"W":0.92,"H":0.16},"finish":null,"hue":null,"tint":null},{"bay":"underFloor","capacity":87,"along":1.74045,"lv":0.23,"rot":0,"form":"box","dims":{"L":1.2,"W":0.78,"H":0.11},"finish":null,"hue":null,"tint":null},{"bay":"aftCabin","capacity":105,"along":3.25335,"lv":0.14,"rot":0,"form":"deck","dims":{"L":1.09,"W":0.87,"H":0.13},"finish":null,"hue":null,"tint":null}] -> loaded [{"bay":"underFloor","capacity":126,"along":0.55045,"lv":0.24,"rot":0,"form":"box","dims":{"L":1.01,"W":0.92,"H":0.16},"finish":null,"hue":null,"tint":null},{"bay":"underFloor","capacity":87,"along":1.74045,"lv":0.23,"rot":0,"form":"box","dims":{"L":1.2,"W":0.78,"H":0.11},"finish":null,"hue":null,"tint":null},{"bay":"aftCabin","capacity":105,"along":3.25335,"lv":0.14,"rot":0,"form":"box","dims":{"L":1.09,"W":0.87,"H":0.13},"finish":null,"hue":null,"tint":null}]
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.29978,"band":0}]
+   2  builds/player/race_jojo_2026-12-24.json
+        bracing.strutAt: saved 1.043 -> loaded null
+        cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.02825,"band":0}]
