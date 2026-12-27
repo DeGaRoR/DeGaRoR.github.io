@@ -1,3 +1,5 @@
+DROPPED by * A0 REDS at 16:20Z 27 Dec ('the count is closed'): the lines that were HELD are not run. The earlier summary follows, unchanged.
+
 RUNNING
 REDS FULL T4 5 (job reds-fullt4-5) on 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4, sources only), built here for testing only; list fullt4/reds-fullt4-5.txt
 One row per gate = its own GATE line(s), one per shard; no GATE line = NO VERDICT with the reason (CUT, THROW, OOM, SKIP).
