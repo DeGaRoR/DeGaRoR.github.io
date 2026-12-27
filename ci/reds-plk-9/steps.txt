@@ -8,3 +8,6 @@ line 03 start 00:55:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 03 exit 0 00:55:54Z
 line 04 start 00:55:56Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ULTRALIGHT,SKISARDENT,FINALCLEAR,ALTIPORT
 PAUSED at 01:17:38Z by A0 REDS's order (noseleg-p1 goes first). Lines 00-03 done; line 04 was cut ~27 min in (its partial is paused1/l04_CUT_paused.log). It resumes at line 04, re-run whole, on the same build.
+worker restart ~02:44Z (while paused): lines 00-01 (build, run_gates_long.js) will run again before line 04 resumes; the first build's logs are under prerestart/
+line 00 start 03:00:41Z: node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+line 00 exit 0 03:00:51Z
