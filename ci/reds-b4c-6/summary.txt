@@ -1,4 +1,4 @@
-RUNNING reds-b4c-6
+RUNNING reds-b4c-6: batch 1 of 14 since 2026-12-27T09:06:55Z
 BUILT (not run yet)
 COMMITHYGIENE (not run yet)
 TREECRASH (not run yet)
