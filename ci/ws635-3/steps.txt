@@ -1,2 +1,3 @@
 19:26:14Z g HEAD 02741aa41a8cb3321f106caf013ca285500d3208 (fresh detached worktree)
 19:26:18Z g build exit 0 HEAD 02741aa41a8cb3321f106caf013ca285500d3208
+19:55:47Z NOTE: an OOM kill at ~19:55Z (a node process at ~7.9 GB anon; run_gates was at 5/80, DMGSCAR then STRIPWORKER+AFB0220) - the gate it belonged to is reread at the end; a NO VERDICT gate is rerun alone --jobs=1 once
