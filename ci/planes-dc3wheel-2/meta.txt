@@ -1,3 +1,9 @@
 job planes-dc3wheel-2 (from * Planes, placed on W8 by A0 REDS; node only, own container, no helper)
 start 2026-12-27T14:52:53Z; nproc 4; node v22.24.0
 commands per tree: git worktree add -f --detach <dir> <sha>; HEAD check; cd flyDiy && node tools/build.js; node tools/real_check.js <key> --quick --quiet --json=<file> (beaver: --build=builds/player/beaver_c-iyuk_2026-12-10.json --ref=dc3); gear numbers: dcw/gear.js (C.buildGen(_load_build.loadBuild(PLANES.dc3r.file).spec)); STEP C: git -c user.name=worker8 revert -m 1 --no-edit <merge> in the detached worktree, never pushed
+V4: 1f54c4e357063b27a04859c06bb21b45ba1330f2 HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 OK (worktree made fresh at 2026-12-27 14:50:13)
+ M flyDiy/dev.html
+ D flyDiy/handbook.77c5e16d.js
+ M flyDiy/index.html
+V4 build exit 0
+STEP A end 2026-12-27T14:55:00Z

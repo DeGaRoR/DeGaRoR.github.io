@@ -1,0 +1,350 @@
+{
+ "key": "carboncubss",
+ "stamp": {
+  "build": {
+   "file": "builds/candidates/carbon_cub_ss.json",
+   "blob": "193406687ddaadc954b2118ed8b0c458e8a1b794"
+  },
+  "core": "7d3e4d33f5ac8ec5",
+  "harness": "f5676ba874fb292c4487df0ba442b4cbf9b611a9",
+  "ref": {
+   "key": "carboncub",
+   "hash": "f8692b8afe5b5a57"
+  },
+  "plane": {
+   "key": "carboncubss",
+   "hash": "5327f2961b1e1e02"
+  },
+  "at": "2026-12-27T14:53:57.875Z"
+ },
+ "label": "Carbon Cub SS (CC340, built to the type)",
+ "file": "builds/candidates/carbon_cub_ss.json",
+ "ref": "carboncub",
+ "refName": "CubCrafters Carbon Cub SS (CC340 180 hp)",
+ "official": false,
+ "engineNote": null,
+ "provisional": false,
+ "note": "REAL-FIGURES-3, the user 9 Nov: the CC340 built from the engine dials (the O-320 chassis on the CC340 stroke, 340 in3, 2700 rpm, the new tune 1.09 and build 0.88 dials: 180 hp, 120 kg), a 2-blade carbon 2.03 m, VGs only (no slot, droop or drooped tips), the new STOL flap (plain, to 50 deg), a Super Cub-sized tail, 29 in tundras, 91 L in the wing roots, one 7 in glass PFD/MFD with round ASI / ALT / VSI (builds/candidates/carbon_cub_ss.edits.json)",
+ "group": null,
+ "card": null,
+ "shape": {
+  "drawn": {
+   "span": 10.44,
+   "length": 7.050000000000001,
+   "height": 2.2672335941487427,
+   "heightLevel": 2.8600000000000003,
+   "deckDeg": 9.445080995166135,
+   "points": 55460
+  },
+  "dims": {
+   "span": 10.44,
+   "length": 7.050000000000001,
+   "height": 2.2672335941487427,
+   "S": 16.15461929829747,
+   "cRoot": 1.6,
+   "cTip": 1.6,
+   "hSpan": 3.1865959930419923,
+   "Sh": 2.7856667319093047,
+   "Sv": 0.9828581159674606,
+   "track": 1.78
+  },
+  "nodes": {
+   "span": 10.44,
+   "length": 6.890401298596422,
+   "height": 2.058477919087155
+  },
+  "specs": {
+   "engine": "custom Flat (boxer) 4-cyl 5.6 L",
+   "hp": 179.77680735402262,
+   "nE": 1,
+   "propD": 2.03,
+   "blades": 2,
+   "empty": 406.5625404592603,
+   "mtow": 642.0825404592604,
+   "fuelL": 91,
+   "seats": 2
+  }
+ },
+ "joinErrors": [],
+ "facts": {
+  "empty": 406.5625404592603,
+  "baked": 562.0825404592598,
+  "fuelKg": 65.52,
+  "seats": 2,
+  "occupied": [
+   true,
+   false
+  ],
+  "baggage": 10,
+  "engine": "custom Flat (boxer) 4-cyl 5.6 L",
+  "hp": 179.77680735402262,
+  "S": 16.15461929829747,
+  "flapsGame": {
+   "to": 0.25,
+   "ldg": 1
+  },
+  "landsFlapless": false,
+  "tail": {
+   "Sh": 2.7856667319093047,
+   "hSpan": 3.1865959930419923,
+   "Sv": 0.9828581159674606
+  }
+ },
+ "cases": [
+  {
+   "id": "min",
+   "label": "MIN: 70 kg pilot, 1/4 fuel",
+   "fuel": 0.25,
+   "mass": 492.9425404592603,
+   "W": 4835.766321905344,
+   "Vs": 57.1800671030439,
+   "VsTO": 50.78269718510264,
+   "Vs0": 51.21873752497742,
+   "V75": 173.19265080142495,
+   "Vmax": 195.2260924526884,
+   "roc": 10.001497901306482,
+   "Vy": 117.21913756124003,
+   "LD": 8.131976062842293,
+   "Vbg": 77.19309058910927,
+   "CdS": 1.0370804872884283,
+   "TOgrass": 43,
+   "T0": 2491.5308215141567,
+   "cgMAC": 16.49934041957462,
+   "sm": 28.25424336231437,
+   "stabTrim": -2.9067828945244005,
+   "deAppr": 0.3558003050640393,
+   "deApprClean": 0.31563621176965295,
+   "flapLdg": 0.9,
+   "flapTO": 1
+  },
+  {
+   "id": "typ",
+   "label": "TYP: 80 kg pilot, 1/2 fuel",
+   "fuel": 0.5,
+   "mass": 519.3225404592603,
+   "W": 5094.554121905344,
+   "Vs": 58.690133538847576,
+   "VsTO": 52.12381569761874,
+   "Vs0": 52.571371411910896,
+   "V75": 172.90568741776863,
+   "Vmax": 195.04657610678996,
+   "roc": 9.402834748323126,
+   "Vy": 117.38026707769515,
+   "LD": 8.131976062842291,
+   "Vbg": 79.23168027744423,
+   "CdS": 1.0373405947149852,
+   "TOgrass": 45,
+   "T0": 2491.5308215141567,
+   "cgMAC": 17.15093619747475,
+   "sm": 27.566856165564875,
+   "stabTrim": -2.9067828945244005,
+   "deAppr": 0.32255787836794786,
+   "deApprClean": 0.305746587950618,
+   "flapLdg": 0.9,
+   "flapTO": 1
+  },
+  {
+   "id": "mtow",
+   "label": "MTOW 599 kg: every seat, full fuel, baggage to gross",
+   "fuel": 0.3424520686926159,
+   "mass": 599,
+   "W": 5876.1900000000005,
+   "Vs": 63.031830905510134,
+   "VsTO": 55.979759102568785,
+   "Vs0": 56.46042347327409,
+   "V75": 171.885994677138,
+   "Vmax": 194.4290661940111,
+   "roc": 7.887687563663988,
+   "Vy": 119.76047872046935,
+   "LD": 8.13197606284229,
+   "Vbg": 85.09297172243872,
+   "CdS": 1.037360998177291,
+   "TOgrass": 53,
+   "T0": 2491.5308215141567,
+   "cgMAC": 30.67990455551452,
+   "sm": 14.323411485623986,
+   "stabTrim": -2.9067828945244005,
+   "deAppr": -0.5023656202155891,
+   "deApprClean": 0.0893264960541951,
+   "flapLdg": 0.9,
+   "flapTO": 1
+  }
+ ],
+ "flights": {},
+ "sweep": null,
+ "water": {},
+ "t": {
+  "airframe": 58.98,
+  "total": 58.982
+ },
+ "verdicts": [
+  {
+   "k": "empty",
+   "src": "ledger",
+   "ref": [
+    408,
+    408
+   ],
+   "refBand": [
+    387.59999999999997,
+    428.40000000000003
+   ],
+   "kg": null,
+   "ours": [
+    406.5625404592603,
+    406.5625404592603
+   ],
+   "verdict": "inside",
+   "mAt": null
+  },
+  {
+   "k": "Vs1",
+   "src": "airframe",
+   "ref": [
+    64.82000000000001,
+    64.82000000000001
+   ],
+   "refBand": [
+    61.579,
+    68.061
+   ],
+   "kg": [
+    494.38,
+    599
+   ],
+   "ours": [
+    57.26235138679284,
+    63.031830905510134
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 631.4049849040456,
+   "series": [
+    {
+     "m": 492.9425404592603,
+     "v": 57.1800671030439
+    },
+    {
+     "m": 519.3225404592603,
+     "v": 58.690133538847576
+    },
+    {
+     "m": 599,
+     "v": 63.031830905510134
+    }
+   ]
+  },
+  {
+   "k": "V75",
+   "src": "airframe",
+   "ref": [
+    177.02784000000003,
+    192.608
+   ],
+   "refBand": [
+    168.17644800000002,
+    202.2384
+   ],
+   "kg": [
+    494.38,
+    599
+   ],
+   "ours": [
+    171.885994677138,
+    173.17701402152807
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": null,
+   "series": [
+    {
+     "m": 492.9425404592603,
+     "v": 173.19265080142495
+    },
+    {
+     "m": 519.3225404592603,
+     "v": 172.90568741776863
+    },
+    {
+     "m": 599,
+     "v": 171.885994677138
+    }
+   ]
+  },
+  {
+   "k": "roc",
+   "src": "airframe",
+   "ref": [
+    7.62,
+    10.668000000000001
+   ],
+   "refBand": [
+    7.239,
+    11.201400000000001
+   ],
+   "kg": [
+    494.38,
+    599
+   ],
+   "ours": [
+    7.887687563663988,
+    9.968876443347982
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 532.4034173805313,
+   "series": [
+    {
+     "m": 492.9425404592603,
+     "v": 10.001497901306482
+    },
+    {
+     "m": 519.3225404592603,
+     "v": 9.402834748323126
+    },
+    {
+     "m": 599,
+     "v": 7.887687563663988
+    }
+   ]
+  },
+  {
+   "k": "TO",
+   "src": "airframe (grass)",
+   "ref": [
+    40,
+    50
+   ],
+   "refBand": [
+    38,
+    52.5
+   ],
+   "kg": [
+    494.38,
+    599
+   ],
+   "ours": [
+    43.108981011428334,
+    53
+   ],
+   "verdict": "inside",
+   "extrap": false,
+   "mAt": 519.1227192981087,
+   "series": [
+    {
+     "m": 492.9425404592603,
+     "v": 43
+    },
+    {
+     "m": 519.3225404592603,
+     "v": 45
+    },
+    {
+     "m": 599,
+     "v": 53
+    }
+   ]
+  }
+ ],
+ "wall": 58.983
+}

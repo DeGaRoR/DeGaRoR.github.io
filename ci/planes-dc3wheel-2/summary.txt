@@ -1,73 +1,513 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T14:52Z
+PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T14:55Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
 
--- cub: not run yet
+-- cub: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob fd15d05055; v4 core 7d3e4d33f5ac8ec5, blob fb28f5d7d4)
+   field                  baseline           v4   diff
+   facts.empty             354.899      354.899   =
+   facts.fuelKg               32.4         32.4   =
+   dims.S                  17.5698      17.5698   =
+   dims.Sh                 2.47818      2.47818   =
+   dims.Sv                0.982858     0.982858   =
+   dims.cRoot                  1.7          1.7   =
+   dims.cTip                   1.7          1.7   =
+   dims.hSpan              2.83914      2.83914   =
+   dims.height              2.0864       2.0864   =
+   dims.length                6.93         6.93   =
+   dims.span                  10.7         10.7   =
+   dims.track                 1.78         1.78   =
+   min.mass                432.999      432.999   =
+   min.Vs                  54.5906      54.5906   =
+   min.V75                 127.446      127.446   =
+   min.Vmax                144.447      144.447   =
+   min.roc                 3.59372      3.59372   =
+   min.LD                   9.3917       9.3917   =
+   min.TOgrass                  87           87   =
+   min.cgMAC               23.9075      23.9075   =
+   min.sm                  16.1374      16.1374   =
+   typ.mass                451.099      451.099   =
+   typ.Vs                  55.7199      55.7199   =
+   typ.V75                 126.902      126.902   =
+   typ.Vmax                144.129      144.129   =
+   typ.roc                 3.37504      3.37504   =
+   typ.LD                   9.3917       9.3917   =
+   typ.TOgrass                  91           91   =
+   typ.cgMAC               22.9055      22.9055   =
+   typ.sm                  17.1666      17.1666   =
+   mtow.mass                   550          550   =
+   mtow.Vs                 61.5255      61.5255   =
+   mtow.V75                123.121      123.121   =
+   mtow.Vmax               142.037      142.037   =
+   mtow.roc                2.38468      2.38468   =
+   mtow.LD                  9.3917       9.3917   =
+   mtow.TOgrass                118          118   =
+   mtow.cgMAC              35.3224      35.3224   =
+   mtow.sm                 5.03248      5.03248   =
 
--- jodelg: not run yet
+-- jodelg: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob 78513f734e; v4 core 7d3e4d33f5ac8ec5, blob 78513f734e)
+   field                  baseline           v4   diff
+   facts.empty              331.02       331.02   =
+   facts.fuelKg              42.48        42.48   =
+   dims.S                  12.7649      12.7649   =
+   dims.Sh                 2.20784      2.20784   =
+   dims.Sv                 1.02731      1.02731   =
+   dims.cRoot                 1.72         1.72   =
+   dims.cTip                   1.2          1.2   =
+   dims.hSpan              2.71369      2.71369   =
+   dims.height             1.99653      1.99653   =
+   dims.length                6.21         6.21   =
+   dims.span                   8.2          8.2   =
+   dims.track                 1.96         1.96   =
+   min.mass                 411.64       411.64   =
+   min.Vs                  65.6364      65.6364   =
+   min.V75                 156.678      156.678   =
+   min.Vmax                177.892      177.892   =
+   min.roc                 3.84556      3.84556   =
+   min.LD                  9.92957      9.92957   =
+   min.TOgrass                 127          127   =
+   min.cgMAC               29.2315      29.2315   =
+   min.sm                  3.16876      3.16876   =
+   typ.mass                 432.26       432.26   =
+   typ.Vs                  67.2603      67.2603   =
+   typ.V75                 155.663      155.663   =
+   typ.Vmax                177.291      177.291   =
+   typ.roc                  3.5503       3.5503   =
+   typ.LD                  9.92957      9.92957   =
+   typ.TOgrass                 136          136   =
+   typ.cgMAC               27.9633      27.9633   =
+   typ.sm                   4.4064       4.4064   =
+   mtow.mass                   530          530   =
+   mtow.Vs                 74.4774      74.4774   =
+   mtow.V75                149.385      149.385   =
+   mtow.Vmax                173.84       173.84   =
+   mtow.roc                2.40007      2.40007   =
+   mtow.LD                 9.92957      9.92957   =
+   mtow.TOgrass                193          193   =
+   mtow.cgMAC              27.3068      27.3068   =
+   mtow.sm                 5.53941      5.53941   =
 
--- pa18f: not run yet
+-- pa18f: 13 figures differ, 26 identical  (stamp: baseline core 0db1318ab11277d6, blob c111111888; v4 core 7d3e4d33f5ac8ec5, blob 8807ea5c27)
+   field                  baseline           v4   diff
+   facts.empty             546.971      546.971   =
+   facts.fuelKg              97.92        97.92   =
+   dims.S                  17.5698      17.5698   =
+   dims.Sh                 2.47818      2.47818   =
+   dims.Sv                 1.05777      1.05777   =
+   dims.cRoot                  1.7          1.7   =
+   dims.cTip                   1.7          1.7   =
+   dims.hSpan              2.83914      2.83914   =
+   dims.height             3.44794      3.43466   -0.01328
+   dims.length                7.72         7.72   =
+   dims.span                  10.7         10.7   =
+   dims.track                 1.78         1.78   =
+   min.mass                641.451      641.451   =
+   min.Vs                  66.3736      66.3736   =
+   min.V75                 154.932        155.9   0.968
+   min.Vmax                176.551      177.394   0.843
+   min.roc                 5.37563      5.37563   =
+   min.LD                  8.31301      8.34127   0.02826
+   min.TOgrass                 105          105   =
+   min.cgMAC                21.112       21.112   =
+   min.sm                  19.5149      19.5149   =
+   typ.mass                675.931      675.931   =
+   typ.Vs                  68.1341      68.1341   =
+   typ.V75                 154.163      155.164   1.001
+   typ.Vmax                176.116      176.974   0.858
+   typ.roc                   4.981        4.981   =
+   typ.LD                  8.31301      8.34127   0.02826
+   typ.TOgrass                 112          112   =
+   typ.cgMAC               21.5947      21.5947   =
+   typ.sm                  18.9481      18.9481   =
+   mtow.mass                   806          806   =
+   mtow.Vs                 74.4762      74.4014   -0.0748
+   mtow.V75                151.215      151.812   0.597
+   mtow.Vmax               174.441      175.058   0.617
+   mtow.roc                3.73486      3.75165   0.01679
+   mtow.LD                 8.31301      8.34127   0.02826
+   mtow.TOgrass                143          139   -4
+   mtow.cgMAC              31.4289      31.4289   =
+   mtow.sm                  9.0928       9.0928   =
 
--- carboncubss: not run yet
+-- carboncubss: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob f442f51c6a; v4 core 7d3e4d33f5ac8ec5, blob 193406687d)
+   field                  baseline           v4   diff
+   facts.empty             406.563      406.563   =
+   facts.fuelKg              65.52        65.52   =
+   dims.S                  16.1546      16.1546   =
+   dims.Sh                 2.78567      2.78567   =
+   dims.Sv                0.982858     0.982858   =
+   dims.cRoot                  1.6          1.6   =
+   dims.cTip                   1.6          1.6   =
+   dims.hSpan               3.1866       3.1866   =
+   dims.height             2.26723      2.26723   =
+   dims.length                7.05         7.05   =
+   dims.span                 10.44        10.44   =
+   dims.track                 1.78         1.78   =
+   min.mass                492.943      492.943   =
+   min.Vs                  57.1801      57.1801   =
+   min.V75                 173.193      173.193   =
+   min.Vmax                195.226      195.226   =
+   min.roc                 10.0015      10.0015   =
+   min.LD                  8.13198      8.13198   =
+   min.TOgrass                  43           43   =
+   min.cgMAC               16.4993      16.4993   =
+   min.sm                  28.2542      28.2542   =
+   typ.mass                519.323      519.323   =
+   typ.Vs                  58.6901      58.6901   =
+   typ.V75                 172.906      172.906   =
+   typ.Vmax                195.047      195.047   =
+   typ.roc                 9.40283      9.40283   =
+   typ.LD                  8.13198      8.13198   =
+   typ.TOgrass                  45           45   =
+   typ.cgMAC               17.1509      17.1509   =
+   typ.sm                  27.5669      27.5669   =
+   mtow.mass                   599          599   =
+   mtow.Vs                 63.0318      63.0318   =
+   mtow.V75                171.886      171.886   =
+   mtow.Vmax               194.429      194.429   =
+   mtow.roc                7.88769      7.88769   =
+   mtow.LD                 8.13198      8.13198   =
+   mtow.TOgrass                 53           53   =
+   mtow.cgMAC              30.6799      30.6799   =
+   mtow.sm                 14.3234      14.3234   =
 
--- ruckus: not run yet
+-- ruckus: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob 05cbd817a0; v4 core 7d3e4d33f5ac8ec5, blob 5b1eb136c2)
+   field                  baseline           v4   diff
+   facts.empty             156.118      156.118   =
+   facts.fuelKg              13.68        13.68   =
+   dims.S                  11.3446      11.3446   =
+   dims.Sh                 1.63978      1.63978   =
+   dims.Sv                0.690931     0.690931   =
+   dims.cRoot                 1.31         1.31   =
+   dims.cTip                  1.31         1.31   =
+   dims.hSpan              2.17401      2.17401   =
+   dims.height             2.21514      2.21514   =
+   dims.length                5.33         5.33   =
+   dims.span                  8.72         8.72   =
+   dims.track                  1.6          1.6   =
+   min.mass                229.538      229.538   =
+   min.Vs                  43.1752      43.1752   =
+   min.V75                 82.3166      82.3166   =
+   min.Vmax                92.1779      92.1779   =
+   min.roc                 3.49906      3.49906   =
+   min.LD                  5.26353      5.26353   =
+   min.TOgrass                  35           35   =
+   min.cgMAC               35.0661      35.0661   =
+   min.sm                  14.5364      14.5364   =
+   typ.mass                242.958      242.958   =
+   typ.Vs                  44.4194      44.4194   =
+   typ.V75                 81.7018      81.7018   =
+   typ.Vmax                91.8025      91.8025   =
+   typ.roc                 3.17453      3.17453   =
+   typ.LD                  5.26353      5.26353   =
+   typ.TOgrass                  41           41   =
+   typ.cgMAC               35.3268      35.3268   =
+   typ.sm                  15.3432      15.3432   =
+   mtow.mass                   249          249   =
+   mtow.Vs                 44.9683      44.9683   =
+   mtow.V75                81.4056      81.4056   =
+   mtow.Vmax               91.6246      91.6246   =
+   mtow.roc                 3.0372       3.0372   =
+   mtow.LD                 5.26353      5.26353   =
+   mtow.TOgrass                 43           43   =
+   mtow.cgMAC              35.3189      35.3189   =
+   mtow.sm                 15.5258      15.5258   =
 
--- ruckusbc: not run yet
+-- ruckusbc: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob 5626d2ca8d; v4 core 7d3e4d33f5ac8ec5, blob ef0545b861)
+   field                  baseline           v4   diff
+   facts.empty             201.862      201.862   =
+   facts.fuelKg              27.36        27.36   =
+   dims.S                  11.3446      11.3446   =
+   dims.Sh                 2.41022      2.41022   =
+   dims.Sv                0.690931     0.690931   =
+   dims.cRoot                 1.31         1.31   =
+   dims.cTip                  1.31         1.31   =
+   dims.hSpan              2.61592      2.61592   =
+   dims.height             2.32219      2.32219   =
+   dims.length                5.45         5.45   =
+   dims.span                  8.72         8.72   =
+   dims.track                  1.6          1.6   =
+   min.mass                278.702      278.702   =
+   min.Vs                  47.2772      47.2772   =
+   min.V75                 98.1198      98.1198   =
+   min.Vmax                112.696      112.696   =
+   min.roc                 4.84406      4.84406   =
+   min.LD                  5.14245      5.14245   =
+   min.TOgrass                  34           34   =
+   min.cgMAC                26.586       26.586   =
+   min.sm                  26.4411      26.4411   =
+   typ.mass                295.542      295.542   =
+   typ.Vs                  48.6846      48.6846   =
+   typ.V75                 97.5071      97.5071   =
+   typ.Vmax                112.353      112.353   =
+   typ.roc                 4.42497      4.42497   =
+   typ.LD                  5.14245      5.14245   =
+   typ.TOgrass                  39           39   =
+   typ.cgMAC               27.2828      27.2828   =
+   typ.sm                  26.5628      26.5628   =
+   mtow.mass               288.702      288.702   =
+   mtow.Vs                 48.1179      48.1179   =
+   mtow.V75                97.7589      97.7589   =
+   mtow.Vmax               112.534      112.534   =
+   mtow.roc                4.58973      4.58973   =
+   mtow.LD                 5.14245      5.14245   =
+   mtow.TOgrass                 37           37   =
+   mtow.cgMAC              27.0999      27.0999   =
+   mtow.sm                  26.605       26.605   =
 
--- tigermothm: not run yet
+-- tigermothm: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob 95b53b8ab9; v4 core 7d3e4d33f5ac8ec5, blob 93f94849b6)
+   field                  baseline           v4   diff
+   facts.empty             524.888      524.888   =
+   facts.fuelKg              62.64        62.64   =
+   dims.S                  23.8497      23.8497   =
+   dims.Sh                 2.80256      2.80256   =
+   dims.Sv                 0.99241      0.99241   =
+   dims.cRoot                 1.37         1.37   =
+   dims.cTip                  1.37         1.37   =
+   dims.hSpan              3.18812      3.18812   =
+   dims.height             2.58407      2.58407   =
+   dims.length                7.24         7.24   =
+   dims.span                  8.98         8.98   =
+   dims.track                 1.38         1.38   =
+   min.mass                610.548      610.548   =
+   min.Vs                  59.8692      59.8692   =
+   min.V75                 158.753      158.753   =
+   min.Vmax                179.524      179.524   =
+   min.roc                 5.18218      5.18218   =
+   min.LD                  8.93711      8.93711   =
+   min.TOgrass                  79           79   =
+   min.cgMAC                29.717       29.717   =
+   min.sm                  3.68042      3.68042   =
+   typ.mass                636.208      636.208   =
+   typ.Vs                  61.1143      61.1143   =
+   typ.V75                 158.148      158.148   =
+   typ.Vmax                179.204      179.204   =
+   typ.roc                 4.88219      4.88219   =
+   typ.LD                  8.93711      8.93711   =
+   typ.TOgrass                  87           87   =
+   typ.cgMAC               29.9624      29.9624   =
+   typ.sm                  3.44886      3.44886   =
+   mtow.mass                   828          828   =
+   mtow.Vs                 69.7202      69.7202   =
+   mtow.V75                152.255      152.255   =
+   mtow.Vmax               176.072      176.072   =
+   mtow.roc                3.14144      3.14144   =
+   mtow.LD                 8.93711      8.93711   =
+   mtow.TOgrass                164          164   =
+   mtow.cgMAC              36.2152      36.2152   =
+   mtow.sm                 -1.8083      -1.8083   =
 
--- camelm: not run yet
+-- camelm: 26 figures differ, 13 identical  (stamp: baseline core 3fce445188586285, blob f4919ced30; v4 core 7d3e4d33f5ac8ec5, blob f4919ced30)
+   field                  baseline           v4   diff
+   facts.empty             557.178      557.166   -0.012
+   facts.fuelKg                 72           72   =
+   dims.S                  22.0833      22.0833   =
+   dims.Sh                 2.20222      2.20222   =
+   dims.Sv                0.698785     0.696855   -0.00193
+   dims.cRoot                 1.37         1.37   =
+   dims.cTip                  1.37         1.37   =
+   dims.hSpan              2.45854      2.45854   =
+   dims.height              2.7358       2.7358   =
+   dims.length                5.73         5.73   =
+   dims.span                  8.56         8.56   =
+   dims.track                 1.05         1.05   =
+   min.mass                645.178      645.166   -0.012
+   min.Vs                  64.5303      64.5298   -0.0005
+   min.V75                 161.662      161.663   0.001
+   min.Vmax                182.276      182.278   0.002
+   min.roc                 5.29576      5.29595   0.00019
+   min.LD                  8.70991         8.71   0.00009
+   min.TOgrass                  88           88   =
+   min.cgMAC               28.1931      28.1885   -0.0046
+   min.sm                  2.03722      2.04178   0.00456
+   typ.mass                673.178      673.166   -0.012
+   typ.Vs                  65.9157      65.9153   -0.0004
+   typ.V75                 160.996      160.998   0.002
+   typ.Vmax                181.876      181.877   0.001
+   typ.roc                 4.97147      4.97166   0.00019
+   typ.LD                  8.70991         8.71   0.00009
+   typ.TOgrass                  97           97   =
+   typ.cgMAC               28.0081      28.0038   -0.0043
+   typ.sm                  2.34403      2.34839   0.00436
+   mtow.mass               675.178      675.166   -0.012
+   mtow.Vs                 66.0136      66.0131   -0.0005
+   mtow.V75                160.945      160.946   0.001
+   mtow.Vmax               181.848       181.85   0.002
+   mtow.roc                4.94891       4.9491   0.00019
+   mtow.LD                 8.70991         8.71   0.00009
+   mtow.TOgrass                 98           98   =
+   mtow.cgMAC              30.2685      30.2642   -0.0043
+   mtow.sm                 0.22225     0.226566   0.004316
 
--- stearman: not run yet
+-- stearman: every figure identical, 39 identical  (stamp: baseline core 3fce445188586285, blob 4a5a438591; v4 core 7d3e4d33f5ac8ec5, blob f40ce10000)
+   field                  baseline           v4   diff
+   facts.empty             881.988      881.988   =
+   facts.fuelKg             125.28       125.28   =
+   dims.S                  27.9157      27.9157   =
+   dims.Sh                 3.60257      3.60257   =
+   dims.Sv                 1.06395      1.06395   =
+   dims.cRoot                 1.52         1.52   =
+   dims.cTip                  1.52         1.52   =
+   dims.hSpan              3.93757      3.93757   =
+   dims.height             2.58869      2.58869   =
+   dims.length                7.73         7.73   =
+   dims.span                  9.84         9.84   =
+   dims.track                 1.74         1.74   =
+   min.mass                983.308      983.308   =
+   min.Vs                  70.9989      70.9989   =
+   min.V75                 165.885      165.885   =
+   min.Vmax                188.541      188.541   =
+   min.roc                 5.54208      5.54208   =
+   min.LD                  7.76012      7.76012   =
+   min.TOgrass                 115          115   =
+   min.cgMAC               26.1379      26.1379   =
+   min.sm                  7.66782      7.66782   =
+   typ.mass                1024.63      1024.63   =
+   typ.Vs                  72.4752      72.4752   =
+   typ.V75                 165.101      165.101   =
+   typ.Vmax                188.124      188.124   =
+   typ.roc                 5.20174      5.20174   =
+   typ.LD                  7.76012      7.76012   =
+   typ.TOgrass                 127          127   =
+   typ.cgMAC               26.6979      26.6979   =
+   typ.sm                  7.10158      7.10158   =
+   mtow.mass                  1195         1195   =
+   mtow.Vs                 78.2691      78.2691   =
+   mtow.V75                161.261      161.261   =
+   mtow.Vmax               186.095      186.095   =
+   mtow.roc                3.99852      3.99852   =
+   mtow.LD                 7.76012      7.76012   =
+   mtow.TOgrass                183          183   =
+   mtow.cgMAC              31.1692      31.1692   =
+   mtow.sm                  3.2519       3.2519   =
 
--- pc6: not run yet
+-- pc6: 18 figures differ, 21 identical  (stamp: baseline core 4b34c3499dfc9112, blob 7fec3f5d04; v4 core 7d3e4d33f5ac8ec5, blob 7fec3f5d04)
+   field                  baseline           v4   diff
+   facts.empty             1190.34      1190.34   =
+   facts.fuelKg              393.6        393.6   =
+   dims.S                  30.3117      30.3117   =
+   dims.Sh                  5.9488       5.9488   =
+   dims.Sv                 2.49679      2.49679   =
+   dims.cRoot                 1.91         1.91   =
+   dims.cTip                  1.91         1.91   =
+   dims.hSpan              5.14269      5.14269   =
+   dims.height              3.6232       3.6232   =
+   dims.length               10.83        10.83   =
+   dims.span                 15.94        15.94   =
+   dims.track                    3            3   =
+   min.mass                1358.74      1358.74   =
+   min.Vs                  73.3613      73.7177   0.3564
+   min.V75                 262.259      261.421   -0.838
+   min.Vmax                290.922      290.009   -0.913
+   min.roc                 16.6648      16.4762   -0.1886
+   min.LD                  11.8185      11.7775   -0.041
+   min.TOgrass                  52           53   1
+   min.cgMAC               37.4249      37.4249   =
+   min.sm                  12.2225      12.2225   =
+   typ.mass                1467.14      1467.14   =
+   typ.Vs                  76.2565      76.6018   0.3453
+   typ.V75                 261.837      260.999   -0.838
+   typ.Vmax                 290.63      289.718   -0.912
+   typ.roc                 15.2785       15.117   -0.1615
+   typ.LD                  11.8185      11.7775   -0.041
+   typ.TOgrass                  59           62   3
+   typ.cgMAC               36.9667      36.9667   =
+   typ.sm                   12.905       12.905   =
+   mtow.mass                  2800         2800   =
+   mtow.Vs                 105.778      105.823   0.045
+   mtow.V75                 252.69      251.954   -0.736
+   mtow.Vmax               284.415      283.592   -0.823
+   mtow.roc                6.56527      6.55244   -0.01283
+   mtow.LD                 11.8185      11.7775   -0.041
+   mtow.TOgrass                267          275   8
+   mtow.cgMAC              35.8518      35.8518   =
+   mtow.sm                  19.465       19.465   =
 
--- dc3r: not run yet
+-- dc3r: 28 figures differ, 11 identical  (stamp: baseline core 4b34c3499dfc9112, blob 14fa34d9f0; v4 core 7d3e4d33f5ac8ec5, blob 14fa34d9f0)
+   field                  baseline           v4   diff
+   facts.empty             7889.45      7897.94   8.49
+   facts.fuelKg            2900.16      2900.16   =
+   dims.S                  97.1352      97.1352   =
+   dims.Sh                  18.662       18.662   =
+   dims.Sv                 8.99984      8.99984   =
+   dims.cRoot                 4.63         4.63   =
+   dims.cTip                   1.4          1.4   =
+   dims.hSpan              8.01753      8.01753   =
+   dims.height             5.48791      5.40006   -0.08785
+   dims.length                19.5         19.5   =
+   dims.span                    29           29   =
+   dims.track                 5.64         5.64   =
+   min.mass                8684.49      8692.98   8.49
+   min.Vs                  108.488      108.914   0.426
+   min.V75                 317.739      312.881   -4.858
+   min.Vmax                 353.28      348.088   -5.192
+   min.roc                 11.0456      10.7847   -0.2609
+   min.LD                  14.6824      14.3297   -0.3527
+   min.TOgrass                 208          214   6
+   min.cgMAC                57.223      57.4504   0.2274
+   min.sm                  11.0479      10.8353   -0.2126
+   typ.mass                9419.53      9428.02   8.49
+   typ.Vs                  113.032      113.425   0.393
+   typ.V75                 316.648       311.75   -4.898
+   typ.Vmax                352.564      347.342   -5.222
+   typ.roc                 9.96016      9.72444   -0.23572
+   typ.LD                  14.6824      14.3297   -0.3527
+   typ.TOgrass                 229          235   6
+   typ.cgMAC               56.1048      56.3156   0.2108
+   typ.sm                  12.3029      12.0339   -0.269
+   mtow.mass                 11431        11431   =
+   mtow.Vs                 125.116      124.894   -0.222
+   mtow.V75                312.755      307.917   -4.838
+   mtow.Vmax               349.993      344.813   -5.18
+   mtow.roc                7.54929      7.45422   -0.09507
+   mtow.LD                 14.6824      14.3297   -0.3527
+   mtow.TOgrass                345          365   20
+   mtow.cgMAC              60.1865      60.3691   0.1826
+   mtow.sm                 6.25998      6.07245   -0.18753
 
 === STEPS B + C: dc3r --quick at each point (V4 = STEP A's run; C = v4 with that merge reverted alone, git revert -m 1, not pushed) ===
                                 P0            P1            P2            P3            P4            V4            P5            P6            C1            C2            C3
 sha                     b143c9e492    a46ab3b2b2    a664e2272c    97f60c686e    4d9dceeeb9    1f54c4e357     07f051f5d    bf6e2ceba9 rev 6d1d06f83 rev 3e08ce89e rev 44fa965e2
-state                      not run       not run       not run       not run       not run       not run       not run       not run       not run       not run       not run
-height m                                                                                                                                                                      
-deckDeg                                                                                                                                                                       
-empty kg                                                                                                                                                                      
-V75 min                                                                                                                                                                       
-Vmax min                                                                                                                                                                      
-LD min                                                                                                                                                                        
-TOgrass min                                                                                                                                                                   
-V75 typ                                                                                                                                                                       
-Vmax typ                                                                                                                                                                      
-LD typ                                                                                                                                                                        
-TOgrass typ                                                                                                                                                                   
-V75 mtow                                                                                                                                                                      
-Vmax mtow                                                                                                                                                                     
-LD mtow                                                                                                                                                                       
-TOgrass mtow                                                                                                                                                                  
-gear legDrop                                                                                                                                                                  
-gear twLeg                                                                                                                                                                    
-gear sink                                                                                                                                                                     
-gear wheelR                                                                                                                                                                   
-gear twR                                                                                                                                                                      
-gear gen.drag.gear                                                                                                                                                            
-gear gen.gearDCdA                                                                                                                                                             
+state                      not run       not run       not run       not run       not run            ok       not run       not run       not run       not run       not run
+height m                                                                                           5.400                                                                      
+deckDeg                                                                                            8.699                                                                      
+empty kg                                                                                          7897.9                                                                      
+V75 min                                                                                           312.88                                                                      
+Vmax min                                                                                          348.09                                                                      
+LD min                                                                                             14.33                                                                      
+TOgrass min                                                                                          214                                                                      
+V75 typ                                                                                           311.75                                                                      
+Vmax typ                                                                                          347.34                                                                      
+LD typ                                                                                             14.33                                                                      
+TOgrass typ                                                                                          235                                                                      
+V75 mtow                                                                                          307.92                                                                      
+Vmax mtow                                                                                         344.81                                                                      
+LD mtow                                                                                            14.33                                                                      
+TOgrass mtow                                                                                         365                                                                      
+gear legDrop                                                                                        0.66                                                                      
+gear twLeg                                                                                             -                                                                      
+gear sink                                                                                         absent                                                                      
+gear wheelR                                                                                         0.57                                                                      
+gear twR                                                                                           0.385                                                                      
+gear gen.drag.gear                                                                              0.743149                                                                      
+gear gen.gearDCdA                                                                               0.484725                                                                      
 
 Cub --quick:
-height m                                                                                                                                                                      
-deckDeg                                                                                                                                                                       
-empty kg                                                                                                                                                                      
-V75 min                                                                                                                                                                       
-Vmax min                                                                                                                                                                      
-LD min                                                                                                                                                                        
-TOgrass min                                                                                                                                                                   
-V75 typ                                                                                                                                                                       
-Vmax typ                                                                                                                                                                      
-LD typ                                                                                                                                                                        
-TOgrass typ                                                                                                                                                                   
-V75 mtow                                                                                                                                                                      
-Vmax mtow                                                                                                                                                                     
-LD mtow                                                                                                                                                                       
-TOgrass mtow                                                                                                                                                                  
+height m                                                                                           2.086                                                                      
+deckDeg                                                                                            7.224                                                                      
+empty kg                                                                                           354.9                                                                      
+V75 min                                                                                           127.45                                                                      
+Vmax min                                                                                          144.45                                                                      
+LD min                                                                                              9.39                                                                      
+TOgrass min                                                                                           87                                                                      
+V75 typ                                                                                           126.90                                                                      
+Vmax typ                                                                                          144.13                                                                      
+LD typ                                                                                              9.39                                                                      
+TOgrass typ                                                                                           91                                                                      
+V75 mtow                                                                                          123.12                                                                      
+Vmax mtow                                                                                         142.04                                                                      
+LD mtow                                                                                             9.39                                                                      
+TOgrass mtow                                                                                         118                                                                      
 
 Beaver (ref dc3) --quick:
 height m                                                                                                                                                                      
