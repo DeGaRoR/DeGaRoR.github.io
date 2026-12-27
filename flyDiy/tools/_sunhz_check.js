@@ -15,6 +15,7 @@ const end = () => { console.log('GATE SUNHZ: ' + (fails ? 'FAIL' : 'PASS')); pro
 const SG = fs.readFileSync(path.join(SRC, 'sky_glare.js'), 'utf8'), APP = fs.readFileSync(path.join(SRC, 'app.js'), 'utf8');
 
 // ---- 0 the sources
+ok(/HZ\.cap = hzCap\(W\)/.test(SG) && /W\.groundMaxRect\(B\.x0, B\.z0, B\.x1, B\.z1\)/.test(SG), '0 the walk stops at the ground\'s own ceiling (the header has no hMax)');
 ok(/function horizon\(o, dir, W\)/.test(SG) && /W\.groundMaxRect\(ix \* S, iz \* S, ix \* S \+ S, iz \* S \+ S\)/.test(SG), '0 the horizon walks the world\'s cells by their true ceiling');
 ok(/seen\[k\] = rayClear\(camera\.position, _d, !!hzW\) \? 1 : 0;/.test(SG) && /\* \(hzW \? sunClear\(camera\.position, dir, hzW, 0\.006\) : 1\);/.test(SG), '0 the glare: its rays judge the meshes, the horizon the ground');
 ok(/if \(terrainH && dir\.y < 0\.35 && !noTerrain\)/.test(SG), '0 the old terrain walk only when the horizon is off');
@@ -34,7 +35,8 @@ const txt = fs.readFileSync(path.join(TOOLS, 'fixtures', 'island_jolene.json'), 
 try { W = IN.islandWorld('jolene', { premises: txt }); } catch (e) { ok(false, '2 the island builds (' + e.message + ')'); end(); }
 const w15 = (REC.layers.runways || []).find(r => r.id === 'w15');
 if (!ok(w15 && w15.c && typeof W.groundMaxRect === 'function' && W.island, '2 the shipped island, its Plateau Wild Strip (w15) and the ground\'s ceiling')) end();
-const CAP = W.island.hMax + 80, B = W.bounds;
+const B = W.bounds, CAP = W.groundMaxRect(B.x0, B.z0, B.x1, B.z1);   // (the ground's own ceiling: the island header has no hMax, island.hMax reads 0)
+if (!ok(CAP < Infinity && CAP > W.terrainH(w15.c[0], w15.c[1]), '2 the ground\'s ceiling over the world stands over the strip (' + CAP.toFixed(1) + ' m)')) end();
 const tEndOf = (o, ux, uz) => { let t = 40000;
   if (ux > 1e-9) t = Math.min(t, (B.x1 - o.x) / ux); else if (ux < -1e-9) t = Math.min(t, (B.x0 - o.x) / ux);
   if (uz > 1e-9) t = Math.min(t, (B.z1 - o.z) / uz); else if (uz < -1e-9) t = Math.min(t, (B.z0 - o.z) / uz); return t; };

@@ -76,7 +76,7 @@ var SKY_GLARE = (function () {
   // power of two: where the reads fall moves with the eye continuously, never in jumps), to the world's edge or where nothing higher
   // than the island's summit could still show. The light's disc share over that horizon is continuous in the eye: half a sun over a
   // ridge gives half, and a still eye a still answer. Trees on the ridge do not count (the terrain only, steadily). ?sunhz=0: as before.
-  const HZ = { on: 1, W: null, ver: -1, cells: new Map(), ox: NaN, oy: NaN, oz: NaN, ux: NaN, uz: NaN, fl: NaN, s: -Infinity, n: 0, reads: 0, cellsRead: 0, ms: 0 };
+  const HZ = { on: 1, W: null, ver: -1, cap: NaN, cells: new Map(), ox: NaN, oy: NaN, oz: NaN, ux: NaN, uz: NaN, fl: NaN, s: -Infinity, n: 0, reads: 0, cellsRead: 0, ms: 0 };
   try { if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('sunhz') === '0') HZ.on = 0; } catch (e) {}
   const HZ_C0 = 256, HZ_C1 = 32, HZ_T0 = 12, HZ_TMAX = 40000, HZ_BAND = 0.0125;   // (the band: under the light, the widest half of a ray fan - the halo's 0.0087 - and some)
   function hzCell(W, lv, ix, iz) {
@@ -86,6 +86,13 @@ var SKY_GLARE = (function () {
     if (!(m < Infinity)) m = Infinity;
     if (HZ.cells.size > 250000) HZ.cells.clear();
     HZ.cells.set(k, m); return m;
+  }
+  // the highest the ground can stand anywhere: its ceiling over the whole world (the island header carries hMin, not hMax: island.hMax
+  // reads 0 on Jolene), else a declared summit + 80, else 2580 m (the analytic world)
+  function hzCap(W) {
+    const B = W.bounds;
+    if (B && typeof W.groundMaxRect === 'function') { const m = W.groundMaxRect(B.x0, B.z0, B.x1, B.z1); if (m < Infinity) return m; }
+    return (W.island && W.island.hMax > 0 ? W.island.hMax : 2500) + 80;
   }
   // the S-cells along the ray from ta to tb, near to far: fn(ix, iz, t0, t1); false from fn stops the walk
   function hzCells(o, ux, uz, S, ta, tb, fn) {
@@ -106,12 +113,12 @@ var SKY_GLARE = (function () {
     const hl = Math.hypot(dir.x, dir.z); if (hl < 1e-6) return -Infinity;
     const ux = dir.x / hl, uz = dir.z / hl, fl = dir.y / hl - HZ_BAND;
     const ver = typeof W.groundVer === 'function' ? W.groundVer() : 0;
-    if (W !== HZ.W || ver !== HZ.ver) { HZ.W = W; HZ.ver = ver; HZ.cells.clear(); HZ.ox = NaN; }
+    if (W !== HZ.W || ver !== HZ.ver) { HZ.W = W; HZ.ver = ver; HZ.cells.clear(); HZ.ox = NaN; HZ.cap = hzCap(W); }
     if (Math.abs(o.x - HZ.ox) < 0.05 && Math.abs(o.y - HZ.oy) < 0.05 && Math.abs(o.z - HZ.oz) < 0.05 && Math.abs(ux - HZ.ux) < 2e-5 && Math.abs(uz - HZ.uz) < 2e-5 && Math.abs(fl - HZ.fl) < 2e-5) return HZ.s;
     const T0 = typeof performance !== 'undefined' ? performance.now() : 0;
     const TH = W.terrainH, oy = o.y, B = W.bounds;
     let best = fl, reads = 0;
-    const CAP = (W.island && W.island.hMax > 0 ? W.island.hMax : 2500) + 80;
+    const CAP = HZ.cap;
     let tEnd = HZ_TMAX;
     if (B) {
       if (ux > 1e-9) tEnd = Math.min(tEnd, (B.x1 - o.x) / ux); else if (ux < -1e-9) tEnd = Math.min(tEnd, (B.x0 - o.x) / ux);
