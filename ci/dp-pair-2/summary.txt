@@ -1,2 +1,7 @@
-RUNNING dp-pair-2 - PASS 0 / FAIL 0 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
-
+RUNNING dp-pair-2 - PASS 2 / FAIL 1 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
+== run 1 on bee7d57c6a: HEAD bee7d57c6a8b99a262ffe5d45c1b50354917de6e
+  build rc 0 15:10:21Z
+  FLYPOSE    GATE FLYPOSE: PASS
+  ROLLANIM   GATE ROLLANIM: FAIL (1 of 941: G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64))
+      FAIL   G1115 no allocation a frame, THE FIXED ROLL: 64.1 bytes / frame (bound 64) — 64.1 roll
+  DRAGPAUSE  GATE DRAGPAUSE: PASS
