@@ -323664,3 +323664,22 @@ hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved 
 - NOT this fix (named red, both columns): DERIVED list:27 (Ultralight twin on floats) - the engNacAt slider walk differs by ~7e-5 m
   where the crew ran 0/3 on, 3/3 off; on master it differs at the 0.59 stop, here at 0.15/0.42: the crew's settle in the drag,
   not the float step.
+
+### FLOATCG-FIX-2 (27 Dec 2026, claude/ready/planes-floatcg-1-2 - REPLACES the -1's cure above; the -1 was pulled from the 26 Dec tree)
+
+- why the -1 went: GATE SKIS red on planes-floatcg-1-1 - the validated twin floatplane (the ultralight fixture with gearFloats patched
+  on, tools/_load_build.js VALIDATED.twinFloats) moved its def, sheet and flown steps (ba231b723347 / eac0dc44c385 / da4c17d77447).
+  The -1's height held per configuration moved the step on the load door's CG handshake build - a one-step build - so a floatplane
+  loaded without a station no longer stood where it always had; GATE STOL's twinFloats keys and DMGCLUSTERS' twin row (0.913 ->
+  0.927) moved with it.
+- the cure (_cage_float.js floatCgStand): THE SECANT RUNS ON THE STATION ITSELF - zA the one-step rule's station of the CG stood on,
+  zB the one of the CG measured after it (the 12 deg rule folds the CG's length and height into the one number the floats ride; the
+  map is one line in the station). No held height (fcgY gone), no cgIn (garage.js back to F.cgM, empty diff). A build with fewer
+  than two pairs of its configuration, or whose last pair still moves more than 1 mm (FCG_NEAR: the load door's rounds and its
+  handshake), is the one-step rule, its station to the bit the old one. A pending move under a micron is SETTLED (FCG_SETTLE 1e-6:
+  floatcg2-1 showed the secant's own rounding, 9e-9 m, re-running on the fourth build).
+- proof floatcg2-2 (WORKER-8, on 42ef025093 = this branch merged onto 186e652de6): SKIS PASS with the twin at the BASE bytes
+  (2c3738deac86 / 388c961209c3 / d3aee65b3f44, 123 nodes - no re-bless); STOL PASS; DMGCLUSTERS' twin SEVERE 0.913 (red as on base);
+  FLOATCG PASS (the PC-6: 0.87260 one-step, 0.86978 one-step, 0.8691623345819 fixpoint g 0.1797, then settled to the bit; saved and
+  reopened where it stood; the PA-18's 0.99093689 kept); DERIVED list:58 PASS (cured), 25 / 6 / 4 PASS, 27 FAIL (base, named above);
+  FLOATS, FLOATSCLASSIC, FLOATKIT, SEAPLANE, JOINPARITY, SAVE, HULL, COMMITHYGIENE PASS. Results: claude/ci-results-floatcg2-2.
