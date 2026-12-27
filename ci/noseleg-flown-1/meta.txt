@@ -1,0 +1,3 @@
+job noseleg-flown-1 (* Planes · fleet fixes); WORKER-4 own container, nproc 4, alone; start 2026-12-27T01:23:01Z
+input claude/ci-input-noseleg-flown-1 = 7f9b783704509d336c546b7f27cbc5480c58fd31 (asked 7f9b783704), HEAD 7f9b783704509d336c546b7f27cbc5480c58fd31
+cmd: cd <input>/flyDiy && bash ci_input/flown/job.sh /tmp/fl_out (it makes, builds and removes its own worktrees /tmp/fl_wt_pre|fix|na and checks their HEADs); /tmp/fl_out copied here every 10 min and at the end

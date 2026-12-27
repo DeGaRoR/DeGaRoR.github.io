@@ -1,0 +1,1 @@
+STANCE cherokee cowl | drawn ground line CAGE_GEAR.pitch -0.2613 rad = -14.9690 deg (deck at rest 14.9690 deg) | nose axle [0.0000, -1.2771, 3.3020] R 0.2400 mount skin | saved gear.type tricycle, twX -0.9882, twY -0.6832, twR 0.2400, y -0.1800, contactR undefined | noseCowl true, anchor 1 -> cherokee__cowl.json

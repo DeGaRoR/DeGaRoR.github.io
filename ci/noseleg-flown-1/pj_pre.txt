@@ -1,0 +1,1 @@
+STANCE cherokee pre | drawn ground line CAGE_GEAR.pitch -0.0630 rad = -3.6096 deg (deck at rest 3.6096 deg) | nose axle [0.0000, -0.8927, 3.3020] R 0.2400 mount null | saved gear.type tricycle, twX -0.9882, twY -0.2987, twR 0.2400, y -0.1800, contactR undefined | noseCowl undefined, anchor undefined -> cherokee__pre.json
