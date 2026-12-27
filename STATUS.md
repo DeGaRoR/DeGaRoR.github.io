@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-rrf-3
-- updated: 2026-12-26T22:59:22Z (UTC)
+- state: busy: reds-plk-3 (SKIPPED-BROWSER: SPLAT, DMGGLASS, GARAGETAPS)
+- updated: 2026-12-27T00:03:15Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-rrf-3 (from * A0 REDS, top priority)
-- last progress: 22:59Z rrf-3 line 7 of 14; A0's timing rule: nothing to redo (no timing skips), see DECLINED (2)
-- queue: 0. reds-rrf-3 (from * A0 REDS, TOP PRIORITY: the full count of the FROZEN reds release tree): rrf/reds-rrf-3.txt @ reds-full-jobs aa731691d5 on 3774b173d, 14 lines (CLOUDSOFT SKIPPED-BROWSER) - RUNNING since 21:26Z
-0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - armed right after rrf-3's DONE
+- running job: reds-plk-3 (from * A0 REDS, Brutus-4)
+- last progress: 00:03Z reds-rrf-3 DONE (PASS 51 / FAIL 4 / NV 0 / SKIP 1); plk-3 line 3
+- queue: 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z
 0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
 0d. reds-gc-3 = GROUND-CEIL-2 (from * A0 REDS, A0's Brutus-4 #1): gc/reds-gc-3.txt @ reds-full-jobs 958eb27732 on claude/perf-groundceil-2 d589807ee (re-stamped by A0 REDS; was b29225027, fd176d679), 28 lines, 125 gates + 11 DERIVED (SPLAT, DMGGLASS, SOFTGPU, IMPSHARE SKIPPED-BROWSER) - armed right after seedfix-2-cloud; the held jobs below start after its DONE
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
@@ -120,6 +119,7 @@
 - reds-standyield (from * A0 REDS; claude/scratch-reds-standyield b9417e61d, SY_PLANES=12,47,13,113,129,128): old live 00457e2f31 GATE STANDYIELD FAIL (5) - dc3 [cert] 1066 yields, carbon_cub_ss [cert] 50, stol_cub_showcase [cert] 203, cessna_stol [raw]+[cert] 361; Brutus-3 e1957d192a FAIL (8) - the same five + beaver [cert] 698, twin_otter [raw]+[cert] 12015; 0 breaks everywhere - DONE. out: claude/ci-results-reds-standyield @ cc05aa1cf
 - deform-grace2 (from * A0 REDS for A0's 23:00 line; claude/scratch-deform-grace2 652c36d71, HEADs checked): cure (SPAWN-GRACE -2) and live e1957d192a give the SAME verdicts and the same FAIL rows - TAKEOFF FAIL (turn-around cub East Point), TOW FAIL (1 of 3 shards), DMGCLUSTERS FAIL (the FIN pulled sideways x2, SEVERE for the twin), DESIGNCHECK FAIL (200 N sideways 4.2 vs 1.8); HUB, TRAILER, WINCH, DMGINST, TOWNKIT, LINKFLEX, GENPAIRS PASS; DMGDETERMINISM SKIPPED-BROWSER - DONE. out: claude/ci-results-deform-grace2 @ 15c0d6d65
 - reds-rr-3 (from * A0 REDS; 186e652de, list rr/reds-rr-3.txt): STOPPED after line 7 of 13 (A0 REDS dropped the preview: the tree is FROZEN, the count moved to reds-rrf-3) - lines 1-7: build ok, 5 DERIVED planes PASS, 27 gates PASS (WETFX-PAGE, GEARFALL..COOKRETRY, STRIPWORKER, FLOATLETTERS..CHARS), 0 FAIL, 0 NV; line 8 cut, no verdict; SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER. out: claude/ci-results-reds-rr-3 @ 9284e0534
+- reds-rrf-3 (from * A0 REDS; FROZEN reds tree 3774b173d, rrf/reds-rrf-3.txt @ aa731691d5): REDS RRF 3 DONE - by gate PASS 51 / FAIL 4 (AUDIO (4): RADIO_BUDGET; DESTTO 1 of 3 shards: store:cub outside took off; ARCHETYPES (3) 1 of 4 shards: Caravan-alike circuit / 700 s, Archaeopteryx-alike rejected-takeoff; ROUTE 2 shards: jodel/metal hands reversals, metal WP1 2.6 > 2.5) / NO VERDICT 0 / SKIPPED-BROWSER 1 (CLOUDSOFT); 5 DERIVED planes PASS. out: claude/ci-results-reds-rrf-3 @ 60c05b0aa
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
