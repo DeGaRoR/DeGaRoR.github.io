@@ -1,0 +1,4 @@
+job: reds-v3c-5b (* A0 REDS, A0's order: Brutus-4 v3, after reds-v3c-7, before truexg-3)
+ref: a5d7d649bee8e0d25db41dbf9ed3c306165183da; git rev-parse HEAD in the worktree = a5d7d649bee8e0d25db41dbf9ed3c306165183da
+list: b4c/reds-v3c-5b.txt @ 413f0dd30670c7528ee9959a9b5289b54ad84a67
+utc start 2026-12-27T13:34:02Z; nproc 4; node v22.24.0; runner WORKER-7 (cloud), one lane, nothing beside it, no helper

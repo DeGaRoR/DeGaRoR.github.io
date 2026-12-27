@@ -1,0 +1,42 @@
+RUNNING reds-v3c-5b: 0 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 31 PENDING of 31 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 0 of 11
+
+ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649be = the Brutus-4 v3 tree; the list itself fetches, checks out -f and tests HEAD (L01-L03), then builds (L04, testing only, never committed)), HEAD checked before every line. List: b4c/reds-v3c-5b.txt @ 413f0dd306 (claude/reds-full-jobs; the back of reds-v3c-5, its file lines 8-13); no browser gate found in the list; node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
+SKIPPED-BROWSER (this runner is node only: no Chrome here):  - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
+OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
+
+== one row per gate: id | verdict | its GATE line(s) (per shard joined by /)
+  HULLWARM           | PENDING         | 
+  BACKGUARD          | PENDING         | 
+  DMGSKIN            | PENDING         | 
+  SOFTGROUND         | PENDING         | 
+  DMGSETTLE          | PENDING         | 
+  DMGFABRIC          | PENDING         | 
+  CARDCORPUS         | PENDING         | 
+  DMGLOOK            | PENDING         | 
+  BIPLANE            | PENDING         | 
+  FETCHQUIET         | PENDING         | 
+  FLOATSCLASSIC      | PENDING         | 
+  CREWSYM            | PENDING         | 
+  HUB                | PENDING         | 
+  COWL               | PENDING         | 
+  QSCUT              | PENDING         | 
+  WORLDRENDER        | PENDING         | 
+  TUTORLOCK          | PENDING         | 
+  GARAGEVIEW         | PENDING         | 
+  PIERS              | PENDING         | 
+  PLOTQUERY          | PENDING         | 
+  GROUNDQUERY        | PENDING         | 
+  SEATS              | PENDING         | 
+  SAVE               | PENDING         | 
+  MISSIONLIVE        | PENDING         | 
+  PERFBENCH          | PENDING         | 
+  SCENEDETAIL        | PENDING         | 
+  ENERGYBASE         | PENDING         | 
+  LIVERYTEXT         | PENDING         | 
+  FLIGHTEVIDENCE     | PENDING         | 
+  HWCOV              | PENDING         | 
+  HANGARVIEW         | PENDING         | 
+
+== DERIVED (tools/_derived_check.js --planes list:N, one process each)
+
+== every FAIL row, word for word, by gate
