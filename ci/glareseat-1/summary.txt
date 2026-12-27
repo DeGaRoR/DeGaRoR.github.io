@@ -1,4 +1,4 @@
-glareseat-1: 3_gates done 23:17:12
+DONE glareseat-1: GATE ASSETS: PASS GATE ATMO: PASS GATE CABINFAR: PASS GATE COMMITHYGIENE: PASS GATE GAUGECULL: PASS GATE GLARESEAT: PASS GATE LIGHT: PASS GATE SUNHZ: PASS 
 -- JOB glareseat-1 (A0 REDS for World; moved from W4): claude/ready/glareseat-1 at b523ed346cba899b57130f5d53f3b8a1ed8076a2 (master for the FAIL reruns: d33acdc92add8539aa7f694afcf668b2d31b4bf0); a fresh detached worktree, HEAD checked, COMMITHYGIENE BEFORE the build, built (never committed)
 
 HEAD b523ed346cba899b57130f5d53f3b8a1ed8076a2 (checked = b523ed346cba899b57130f5d53f3b8a1ed8076a2; git rev-parse the remote tip of claude/ready/glareseat-1 = b523ed346cba899b57130f5d53f3b8a1ed8076a2)
@@ -18,3 +18,10 @@ GATE GAUGECULL: PASS
 GATE ASSETS: PASS
 GATE LIGHT: PASS
 ===== EXIT 0 2026-12-27T23:17:12Z
+
+== GLARESEAT's full rows (3_gates.log, from its === GLARESEAT header to its GATE line):
+=== GLARESEAT ===
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+
+-- WORKER-2: end 2026-12-27T23:17:16Z; OOM kills: 0
+DONE glareseat-1
