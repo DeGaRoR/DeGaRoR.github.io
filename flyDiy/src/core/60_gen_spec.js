@@ -7462,7 +7462,7 @@ function clampSpec(spec) {
   // b11 (the user 26 Dec, the DC-3's tail wheel half in the ground, Screenshot 171829): A BIG AEROPLANE'S TAIL WHEEL
   // TO 0.45 m, as its mains above. The flat 0.25 m flew the user's DC-3 (s2R 0.385) and Twin Otter v2 (0.41) on a
   // smaller wheel than the one drawn, the drawn tyre 13.5 / 16 cm into the ground; a light aeroplane keeps 0.25 to the bit
-  S.gear.twR = genClamp(S.gear.twR, 0.05, bigG ? 0.45 : 0.25);
+  S.gear.twR = genClamp(S.gear.twR, 0.05, 0.25);
   // Leg lengths: generous, because a stilt-legged bush aeroplane and a squatting
   // racer are both aeroplanes somebody builds. The floor is rule 5 (a leg this
   // short has no vertical stiffness whatever its k) and the shakedown says so.
