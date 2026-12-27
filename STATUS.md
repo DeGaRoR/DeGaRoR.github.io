@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T11:49:12Z (UTC)
+- updated: 2026-12-27T12:54:45Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: tak-ab-1 (since 11:48Z). Queue: reds-v3c-9 -> steer-table-1 -> w15preset-1. A worker restart at ~11:08Z rolled the container's disk back to ~02:44Z: scratch files were lost, pushed results were not. At ~11:47Z the disk filled; stale worktrees were cleared (25 GB free).
+- state: ALIVE. BUSY: reds-v3c-9, lines 1-6 (since 12:53Z). Queue: steer-table-1 -> w15preset-1.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,12 +64,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- tak-ab-1 (from * A0 REDS, URGENT) TAKEOFF,FLIGHTQ,LINEUP,PILOTMATRIX on master 129e7b9ce3 -> 856f1b8187 (B4 v1) -> a5d7d649be (B4 v3; list re-read on d2c9f65279), one worktree, push after each tree -> claude/ci-results-tak-ab-1. RUNNING since 11:48:02Z (its 11:46Z start was cut and restarted: the container's disk filled for a minute during its gate run). Nothing skipped. TAKEOFF has a CPU-time row (cpu < 60 s), not wall-clock: it runs, flagged.
-## Queue (in order: A0 REDS's Brutus-4 v3 order, ~11:45Z)
-- reds-v3c-9 (from * A0 REDS) ref a5d7d649be (Brutus-4 v3 = v2 minus deform-spawngrace-2), list b4c/reds-v3c-9.txt on d2c9f65279, 12 lines -> claude/ci-results-reds-v3c-9 (QUEUED pushed). Own container, no helper. SKIPPED-TIMING: ACCEPT (row 'every static kind on six builds' needs ms < 50, _accept_check.js:216).
-- steer-table-1 (from * A0 REDS; Pilot, the user's goal 2) ref 4243ef3888 -> claude/ci-results-steer-table-1. FIRST after v3c; the 14:55Z stop was lifted.
+- reds-v3c-9 (from * A0 REDS) ref a5d7d649be (Brutus-4 v3), list b4c/reds-v3c-9.txt on d2c9f65279: ONLY file lines 1-6 (to the DMGGEAR line), by A0's word at 13:50 their time; lines 7+ are reds-v3c-9b on another worker -> claude/ci-results-reds-v3c-9. RUNNING since 12:53:48Z. Line 00 (the tree as committed): COMMITHYGIENE PASS, BUILT FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js). Nothing skipped in this scope.
+## Queue (in order)
+- steer-table-1 (from * A0 REDS; Pilot, the user's goal 2) ref 4243ef3888 -> claude/ci-results-steer-table-1. No time stop.
 - w15preset-1 (from * A0 REDS) ref 0fb8f8a715, then base d99873f0c9, from its top -> claude/ci-results-w15preset-1.
 ## Finished
+- tak-ab-1: STOPPED on A0's word 27 Dec, 12:53:21Z -> claude/ci-results-tak-ab-1 (ce650d828). master 129e7b9ce3: TAKEOFF FAIL, FLIGHTQ FAIL (1), LINEUP FAIL (3), PILOTMATRIX PASS. B4-v1 856f1b8187: TAKEOFF PASS, FLIGHTQ FAIL (1), LINEUP FAIL (1), PILOTMATRIX PASS. B4-v3 a5d7d649be: cut mid-run, NO VERDICT for all 4.
 - reds-b4c-9: STOPPED 11:46:30Z after line 09 (A0 REDS: Brutus-4 v3, the remaining lines 10-13 move to reds-v3c-9). PARTIAL 10 of 14 lines: PASS 35 / FAIL 2 / NO VERDICT 0 / SKIPPED 1 (DMGDETERMINISM, browser) -> claude/ci-results-reds-b4c-9 (4a5caea75).
 - reds-v2r-2: DROPPED ~11:50Z, never started (A0 REDS: inside reds-v3c-9); DROPPED line pushed.
 - reds-b12r-2: DROPPED ~11:30Z, never started (A0 REDS: moved to W5); DROPPED line pushed.
