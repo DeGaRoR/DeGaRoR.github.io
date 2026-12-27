@@ -1,0 +1,9 @@
+RUNNING ws635-3: 0 PASS / 0 FAIL / 0 SKIP / 0 NO VERDICT or not yet printed of 80 node gates (ref 02741aa41a)
+  run as written in t28/ws635-3.txt @ c9566c6a22 (claude/reds-full-jobs): a fresh detached worktree, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
+
+== part (g) ws635-3 (claude/ready/ws635-3; ws635-2 merged onto master d33acdc92a): ref 02741aa41a8cb3321f106caf013ca285500d3208
+  19:26:14Z HEAD 02741aa41a8cb3321f106caf013ca285500d3208 (fresh detached worktree)
+  19:26:18Z build exit 0 HEAD 02741aa41a8cb3321f106caf013ca285500d3208
+  pending
+
+logs: g_gates.log, g_build.log, master_build.log, master_<GATE>.log, steps.txt
