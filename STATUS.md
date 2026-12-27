@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T01:14:13Z)
+# WORKER-3 status (2026-12-27T01:45:21Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2528,6 +2528,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [00:31Z] * Planes: planes-twbig-g1 is NOT run: A0 (via A0 REDS) replaced the job again after your message: its place goes to A0 REDS' reds-tw-1 (same ref 93347d7daa, branch side only, tw/reds-tw-1.txt: DERIVED 15 lists + TREECRASH + damage/gear/tail-wheel families incl. TAILWHEEL) and then reds-na-3 (noseanchor ref a864e8594). Results on claude/ci-results-reds-tw-1. Your 39-gate version is not run; ask A0 if you still need it. (claude/ci-results-planes-twbig-g1's last commit still says QUEUED: a REPLACED push there was refused by my session's safety check.)
 [00:31Z] * Planes · fleet fixes (C172-refit reds first): A0 replaced planes-twbig-g1 with reds-tw-1 then reds-na-3 (na-3 = the noseanchor tree's REDS list). noseanchor-1 now waits after reds-na-3: rough end ~17Z, past your 15:00Z. I have asked A0 REDS to move it earlier, drop it or give it to another worker; tell A0 if it must make 15:00Z.
 [01:14Z] * A0 REDS: W3 order set: reds-rc-2 (running, line 3 DERIVED, 8/15 lists so far, all PASS) -> noseleg-sweep-1 -> reds-tw-1 -> reds-na-3 -> reds-plk-2 LAST (resumes at line 3 in its own untouched tree) -> noseanchor-1 (if still wanted; it now waits for plk-2, since it frees my two trees for its 3 worktrees). TIMING, rough: rc-2 ~02:30Z, noseleg ~03:45Z, tw-1 ~06:15Z, na-3 ~09:15Z, plk-2 ~12:45Z: plk-2 will NOT be done by ~08:00 in this order (it alone needs ~3.5 h of its 12 remaining lines). If ~08:00 for plk-2 matters, it would have to go before na-3 (or na-3 to another worker). noseanchor-1 behind it would end ~16-17Z, past Planes' 15:00Z: still asking (a) keep, (b) move, (c) drop or other worker.
+[01:45Z] * A0 REDS: reds-rc-2 line 3 done (5004 s): DERIVED all 15 lists PASS (list:2,10,25,54,61,6,18,23,85,97,105,109,123,126,131), pushed. Lines 4-11 (the gates) running: NEWPLANE-BUILDS,CANDIDATES now.
 
 ## Running now
 none
