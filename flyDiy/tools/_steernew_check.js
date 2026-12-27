@@ -7,7 +7,8 @@
 //      C172 10.5 (a real 172's pedal-only ~10), the Archaeopteryx 8.1, the Cub in the tailwheel band (Scott 25-30) - each
 //      within 0.6 deg of the plan's table (a moved wheelbase or span reads here first); the clamp holds on a made-up span
 //   2  THE CURVE: steerMax(def, v) for v 0..45 m/s in 0.05 steps - the walking-pace angle (today's, or HIGH when larger) up to
-//      3 m/s, never rising with speed, no step over 0.2 deg between samples, HIGH reached by 40 m/s, never under HIGH
+//      3 m/s, never rising with speed, no step over 0.4 deg between samples (continuous: the knee's slope at 3 m/s is ~6 deg
+//      per m/s on the C172, 0.3 a sample), HIGH (the computed, never above today's) reached by 40 m/s, never under HIGH
 //   3  THE GARAGE'S ROW: spec.gear.steerDeg (the row s2SteerDeg) is the HIGH angle; clampSpec keeps 2-45 and drops nonsense;
 //      the join writes it only when set (absent = computed: no key, every card as it was)
 //   4  THE SWITCH: steerNewOn false with no env / 'live', true with 'new'; the solver's four readings of the steering
@@ -16,8 +17,9 @@
 //      under 'new' the same taxi DIFFERS (the switch is live, the mutant is seen)
 //   5  THE AUTOPILOT UNDER NEW: from HOME's stand to the climb, live and new, the C172, the Cub, the Archaeopteryx and the
 //      Trimotor (a tail twin+): under new it reaches the climb whenever live does, says no taxi / line-up / strip fault live
-//      did not, and the third wheel never turns past steerMax at its speed (+ the castor's own break-out, read from twState)
-// --quick: 1-4 only (seconds); the flights are the cloud's half B.
+//      did not, and a steered tail wheel never turns past steerMax x pedal at its speed (+ 0.02 rad: the springs' give)
+// --quick: 1-4 only (~75 s). --shard=i/N (run_gates' shards: 4): 1-4 in shard 0, one aeroplane's two flights a shard (~14 min each
+// on the box: HOME's stand to the climb, ~193 s flown, twice).
 'use strict';
 const path = require('path'), fs = require('fs');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -26,12 +28,14 @@ let fails = 0; const t0 = Date.now();
 const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); };
 const envSet = v => { if (v == null) delete process.env.FLYDIY_STEER; else process.env.FLYDIY_STEER = v; };
 envSet(null);
+const SHD = require(path.join(T, '_shard.js'));
 const PT = require(path.join(T, 'pilot_trace.js'));
 PT.loadPanel();
 const C = require(path.join(T, 'flight_core.js'));
 const D = (Math.PI / 180), r2 = v => Math.round(v * 100) / 100;
 const defOf = key => C.buildGen(PT.specOf(key).spec);
 
+if (SHD.first) {
 // ---- 1 the rule against the plan's table
 const CARDS = [
   { key: path.join(ROOT, 'builds', 'cessna172r_2026-11-08.json'), name: 'C172', want: 10.5 },
@@ -53,7 +57,7 @@ for (const c of CARDS) {
 
 // ---- 2 the curve
 for (const name of Object.keys(defs)) {
-  const def = defs[name], today = Math.abs(def.params.twSteer), hi = C.steerAutoDeg(def) * D, lo = Math.max(today, hi);
+  const def = defs[name], today = Math.abs(def.params.twSteer), hi = Math.min(today, C.steerAutoDeg(def) * D), lo = Math.max(today, hi);
   let prev = null, rise = 0, jump = 0, under = 0, walk = 0;
   for (let v = 0; v <= 45.0001; v += 0.05) {
     const a = C.steerMax(def, v);
@@ -63,7 +67,7 @@ for (const name of Object.keys(defs)) {
     prev = a;
   }
   const at40 = C.steerMax(def, 40);
-  verdict(!walk && !rise && jump <= 0.2 && !under && Math.abs(at40 - hi) < 1e-9,
+  verdict(!walk && !rise && jump <= 0.4 && !under && Math.abs(at40 - hi) < 1e-9,
     `2 ${name}: lo ${r2(lo / D)} deg to 3 m/s (${walk} off), hi ${r2(hi / D)}; ${rise} rises, biggest step ${r2(jump)} deg, ${under} under hi, at 40 m/s ${r2(at40 / D)}`);
 }
 
@@ -96,11 +100,11 @@ for (const name of Object.keys(defs)) {
     const W = C.makeWorld(0), sim = C.makeSim(def, W);
     sim.reset(0); if (sim.stance) sim.stance();
     if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
-    const h = []; let maxAng = 0;
+    const h = []; let maxAng = 0, h0 = null;
     for (let f = 0; f < 900; f++) {
       sim.ctl.thr = f < 60 ? 0 : 0.55; sim.ctl.brake = 0; sim.ctl.dr = Math.sin(f / 40) * (f > 300 ? 1 : 0.5);
       sim.step(1 / 60);
-      if (sim.out && sim.out.twAng) maxAng = Math.max(maxAng, Math.abs(sim.out.twAng[0] || 0));
+      { const a = sim.axes()[0], h = Math.atan2(-a[2], -a[0]); if (h0 == null) h0 = h; maxAng = Math.max(maxAng, Math.abs(Math.atan2(Math.sin(h - h0), Math.cos(h - h0)))); }   // (the heading's swing off the start: the nose = -aft)
       const e = sim.cgPos(); h.push(e[0], e[1], e[2]);
     }
     const cv = sim.cgVel(); envSet(null);
@@ -108,9 +112,11 @@ for (const name of Object.keys(defs)) {
   };
   const n0 = taxi(null), nl = taxi('live'), nn = taxi('new');
   const same = (p, q) => { if (p.length !== q.length) return 'length'; for (let i = 0; i < p.length; i++) if (!Object.is(p[i], q[i])) return 'frame ' + Math.floor(i / 3); return null; };
-  { const d = same(n0.h, nl.h); verdict(!d, `4 a 15 s C172 taxi, the CG every frame: 'live' = no switch to the bit (${d ? 'first diff at ' + d : 'identical'}; V ${r2(n0.V)} m/s, max wheel ${r2(n0.maxAng / D)} deg)`); }
-  verdict(same(n0.h, nn.h) != null, `4 the same taxi under 'new' differs (the mutant is seen; max wheel ${r2(nn.maxAng / D)} deg against ${r2(n0.maxAng / D)})`);
+  { const d = same(n0.h, nl.h); verdict(!d, `4 a 15 s C172 taxi, the CG every frame: 'live' = no switch to the bit (${d ? 'first diff at ' + d : 'identical'}; V ${r2(n0.V)} m/s, heading swing ${r2(n0.maxAng / D)} deg)`); }
+  verdict(same(n0.h, nn.h) != null, `4 the same taxi under 'new' differs (the mutant is seen; the heading swung ${r2(nn.maxAng / D)} deg against ${r2(n0.maxAng / D)} live)`);
 }
+
+}   // (1-4: shard 0 / unsharded)
 
 // ---- 5 the autopilot under new
 if (!QUICK) {
@@ -122,6 +128,7 @@ if (!QUICK) {
     { key: 'trimotor', name: 'Trimotor' },
   ];
   for (const F of FLY) {
+    if (!SHD.take()) continue;
     const runs = {};
     for (const mode of ['live', 'new']) {
       envSet(mode === 'new' ? 'new' : null);
@@ -132,10 +139,9 @@ if (!QUICK) {
           probeEvery: true, probe: (ap, sim, t) => {
             if (climbT == null && (ap.phase === 'CLIMB' || ap.phase === 'CROSSWIND')) climbT = t;
             const o = sim.out; if (!o || !o.twAng || !defR) return;
-            const st = o.twState ? o.twState[0] : 0;   // (a castoring or broken-out fork turns past the arm by its own track)
-            if (st && st !== 1) return;
+            if (!o.twState || o.twState[0] !== 0) return;   // (a tail wheel's steered state only: castoring, locked or fixed it follows its own track; a nose wheel IS the arm, by construction)
             const cv = sim.cgVel(), lim = (mode === 'new' ? C.steerMax(defR, Math.hypot(cv[0], cv[2])) : Math.abs(defR.params.twSteer)) * Math.abs(sim.ctl.dr || 0);
-            const ex = Math.abs(o.twAng[0] || 0) - lim; if (ex > 1e-6) { over++; worst = Math.max(worst, ex); }
+            const ex = Math.abs(o.twAng[0] || 0) - lim - 0.02; if (ex > 0) { over++; worst = Math.max(worst, ex); }
           } });
         const bad = r.verdicts.map(v => v.split(' ')[1].replace(':', '')).filter(c => BAD.test(c));
         runs[mode] = { climbT, bad, over, worst, outcome: r.outcome, phases: r.phases.slice(0, 8).join(' ') };
@@ -153,5 +159,5 @@ if (!QUICK) {
 }
 
 console.log(`(${Math.round((Date.now() - t0) / 1000)} s)`);
-console.log('GATE STEERNEW: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
+console.log('GATE STEERNEW' + SHD.tag + ': ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
