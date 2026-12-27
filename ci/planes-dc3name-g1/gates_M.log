@@ -160,3 +160,1121 @@
 [run_gates] 12/40 jobs done · running DERIVED/2 991 s, DERIVED/3 769 s
 [run_gates] 12/40 jobs done · running DERIVED/2 1021 s, DERIVED/3 799 s
 [run_gates] 12/40 jobs done · running DERIVED/2 1051 s, DERIVED/3 829 s
+[run_gates] 13/40 jobs done · running DERIVED/2 1081 s, DERIVED/4 6 s
+[run_gates] 13/40 jobs done · running DERIVED/2 1111 s, DERIVED/4 36 s
+[run_gates] 14/40 jobs done · running DERIVED/4 66 s, DERIVED/5 19 s
+[run_gates] 14/40 jobs done · running DERIVED/4 96 s, DERIVED/5 49 s
+[run_gates] 14/40 jobs done · running DERIVED/4 127 s, DERIVED/5 79 s
+[run_gates] 14/40 jobs done · running DERIVED/4 157 s, DERIVED/5 109 s
+[run_gates] 14/40 jobs done · running DERIVED/4 187 s, DERIVED/5 139 s
+[run_gates] 14/40 jobs done · running DERIVED/4 217 s, DERIVED/5 169 s
+[run_gates] 14/40 jobs done · running DERIVED/4 247 s, DERIVED/5 199 s
+[run_gates] 14/40 jobs done · running DERIVED/4 277 s, DERIVED/5 229 s
+[run_gates] 14/40 jobs done · running DERIVED/4 307 s, DERIVED/5 259 s
+[run_gates] 14/40 jobs done · running DERIVED/4 337 s, DERIVED/5 289 s
+[run_gates] 14/40 jobs done · running DERIVED/4 367 s, DERIVED/5 320 s
+[run_gates] 14/40 jobs done · running DERIVED/4 397 s, DERIVED/5 350 s
+[run_gates] 14/40 jobs done · running DERIVED/4 427 s, DERIVED/5 380 s
+[run_gates] 14/40 jobs done · running DERIVED/4 457 s, DERIVED/5 410 s
+[run_gates] 14/40 jobs done · running DERIVED/4 487 s, DERIVED/5 440 s
+[run_gates] 14/40 jobs done · running DERIVED/4 517 s, DERIVED/5 470 s
+[run_gates] 14/40 jobs done · running DERIVED/4 547 s, DERIVED/5 500 s
+[run_gates] 14/40 jobs done · running DERIVED/4 577 s, DERIVED/5 530 s
+[run_gates] 14/40 jobs done · running DERIVED/4 607 s, DERIVED/5 560 s
+[run_gates] 14/40 jobs done · running DERIVED/4 637 s, DERIVED/5 590 s
+[run_gates] 14/40 jobs done · running DERIVED/4 667 s, DERIVED/5 620 s
+[run_gates] 14/40 jobs done · running DERIVED/4 697 s, DERIVED/5 650 s
+[run_gates] 14/40 jobs done · running DERIVED/4 727 s, DERIVED/5 680 s
+[run_gates] 14/40 jobs done · running DERIVED/4 757 s, DERIVED/5 710 s
+[run_gates] 14/40 jobs done · running DERIVED/4 787 s, DERIVED/5 740 s
+[run_gates] 14/40 jobs done · running DERIVED/4 817 s, DERIVED/5 770 s
+[run_gates] 14/40 jobs done · running DERIVED/4 847 s, DERIVED/5 800 s
+[run_gates] 14/40 jobs done · running DERIVED/4 877 s, DERIVED/5 830 s
+[run_gates] 14/40 jobs done · running DERIVED/4 907 s, DERIVED/5 860 s
+[run_gates] 14/40 jobs done · running DERIVED/4 937 s, DERIVED/5 890 s
+[run_gates] 14/40 jobs done · running DERIVED/4 967 s, DERIVED/5 920 s
+[run_gates] 14/40 jobs done · running DERIVED/4 997 s, DERIVED/5 950 s
+[run_gates] 14/40 jobs done · running DERIVED/4 1027 s, DERIVED/5 980 s
+[run_gates] 14/40 jobs done · running DERIVED/4 1057 s, DERIVED/5 1010 s
+[run_gates] 14/40 jobs done · running DERIVED/4 1087 s, DERIVED/5 1040 s
+[run_gates] 14/40 jobs done · running DERIVED/4 1117 s, DERIVED/5 1070 s
+[run_gates] 14/40 jobs done · running DERIVED/4 1147 s, DERIVED/5 1100 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1130 s, DERIVED/6 27 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1160 s, DERIVED/6 57 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1190 s, DERIVED/6 87 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1220 s, DERIVED/6 117 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1250 s, DERIVED/6 147 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1280 s, DERIVED/6 177 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1310 s, DERIVED/6 207 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1340 s, DERIVED/6 237 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1370 s, DERIVED/6 267 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1401 s, DERIVED/6 297 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1431 s, DERIVED/6 327 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1461 s, DERIVED/6 357 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1491 s, DERIVED/6 387 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1521 s, DERIVED/6 417 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1551 s, DERIVED/6 447 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1581 s, DERIVED/6 477 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1611 s, DERIVED/6 507 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1641 s, DERIVED/6 537 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1671 s, DERIVED/6 567 s
+[run_gates] 15/40 jobs done · running DERIVED/5 1701 s, DERIVED/6 597 s
+[run_gates] 16/40 jobs done · running DERIVED/6 627 s, DERIVED/7 22 s
+[run_gates] 16/40 jobs done · running DERIVED/6 657 s, DERIVED/7 52 s
+[run_gates] 16/40 jobs done · running DERIVED/6 687 s, DERIVED/7 82 s
+[run_gates] 16/40 jobs done · running DERIVED/6 717 s, DERIVED/7 112 s
+[run_gates] 16/40 jobs done · running DERIVED/6 747 s, DERIVED/7 142 s
+[run_gates] 16/40 jobs done · running DERIVED/6 777 s, DERIVED/7 172 s
+[run_gates] 16/40 jobs done · running DERIVED/6 807 s, DERIVED/7 202 s
+[run_gates] 16/40 jobs done · running DERIVED/6 837 s, DERIVED/7 232 s
+[run_gates] 16/40 jobs done · running DERIVED/6 867 s, DERIVED/7 262 s
+[run_gates] 16/40 jobs done · running DERIVED/6 897 s, DERIVED/7 292 s
+[run_gates] 16/40 jobs done · running DERIVED/6 927 s, DERIVED/7 322 s
+[run_gates] 16/40 jobs done · running DERIVED/6 957 s, DERIVED/7 352 s
+[run_gates] 16/40 jobs done · running DERIVED/6 987 s, DERIVED/7 382 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1017 s, DERIVED/7 412 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1047 s, DERIVED/7 442 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1078 s, DERIVED/7 472 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1108 s, DERIVED/7 502 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1138 s, DERIVED/7 532 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1168 s, DERIVED/7 562 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1198 s, DERIVED/7 592 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1228 s, DERIVED/7 622 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1258 s, DERIVED/7 652 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1288 s, DERIVED/7 682 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1318 s, DERIVED/7 712 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1348 s, DERIVED/7 742 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1378 s, DERIVED/7 772 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1408 s, DERIVED/7 802 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1438 s, DERIVED/7 833 s
+[run_gates] 16/40 jobs done · running DERIVED/6 1468 s, DERIVED/7 863 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1498 s, DERIVED/8 0 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1528 s, DERIVED/8 31 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1558 s, DERIVED/8 61 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1588 s, DERIVED/8 91 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1618 s, DERIVED/8 121 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1648 s, DERIVED/8 151 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1678 s, DERIVED/8 181 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1708 s, DERIVED/8 211 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1738 s, DERIVED/8 241 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1768 s, DERIVED/8 271 s
+[run_gates] 17/40 jobs done · running DERIVED/6 1798 s, DERIVED/8 301 s
+[run_gates] 18/40 jobs done · running DERIVED/8 331 s, DERIVED/9 28 s
+[run_gates] 18/40 jobs done · running DERIVED/8 361 s, DERIVED/9 58 s
+[run_gates] 18/40 jobs done · running DERIVED/8 391 s, DERIVED/9 88 s
+[run_gates] 18/40 jobs done · running DERIVED/8 421 s, DERIVED/9 118 s
+[run_gates] 18/40 jobs done · running DERIVED/8 451 s, DERIVED/9 148 s
+[run_gates] 18/40 jobs done · running DERIVED/8 481 s, DERIVED/9 178 s
+[run_gates] 18/40 jobs done · running DERIVED/8 511 s, DERIVED/9 208 s
+[run_gates] 18/40 jobs done · running DERIVED/8 541 s, DERIVED/9 238 s
+[run_gates] 18/40 jobs done · running DERIVED/8 571 s, DERIVED/9 268 s
+[run_gates] 18/40 jobs done · running DERIVED/8 601 s, DERIVED/9 298 s
+[run_gates] 18/40 jobs done · running DERIVED/8 631 s, DERIVED/9 328 s
+[run_gates] 18/40 jobs done · running DERIVED/8 661 s, DERIVED/9 359 s
+[run_gates] 18/40 jobs done · running DERIVED/8 691 s, DERIVED/9 389 s
+[run_gates] 18/40 jobs done · running DERIVED/8 721 s, DERIVED/9 419 s
+[run_gates] 18/40 jobs done · running DERIVED/8 751 s, DERIVED/9 449 s
+[run_gates] 18/40 jobs done · running DERIVED/8 781 s, DERIVED/9 479 s
+[run_gates] 18/40 jobs done · running DERIVED/8 811 s, DERIVED/9 509 s
+[run_gates] 18/40 jobs done · running DERIVED/8 841 s, DERIVED/9 539 s
+[run_gates] 18/40 jobs done · running DERIVED/8 871 s, DERIVED/9 569 s
+[run_gates] 18/40 jobs done · running DERIVED/8 901 s, DERIVED/9 599 s
+[run_gates] 18/40 jobs done · running DERIVED/8 931 s, DERIVED/9 629 s
+[run_gates] 18/40 jobs done · running DERIVED/8 961 s, DERIVED/9 659 s
+[run_gates] 19/40 jobs done · running DERIVED/8 991 s, DERIVED/10 28 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1021 s, DERIVED/10 58 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1052 s, DERIVED/10 88 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1082 s, DERIVED/10 118 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1112 s, DERIVED/10 148 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1142 s, DERIVED/10 178 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1172 s, DERIVED/10 208 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1202 s, DERIVED/10 238 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1232 s, DERIVED/10 268 s
+[run_gates] 19/40 jobs done · running DERIVED/8 1262 s, DERIVED/10 298 s
+[run_gates] 20/40 jobs done · running DERIVED/10 328 s, DERIVED/11 4 s
+[run_gates] 20/40 jobs done · running DERIVED/10 358 s, DERIVED/11 34 s
+[run_gates] 20/40 jobs done · running DERIVED/10 388 s, DERIVED/11 64 s
+[run_gates] 20/40 jobs done · running DERIVED/10 418 s, DERIVED/11 94 s
+[run_gates] 20/40 jobs done · running DERIVED/10 448 s, DERIVED/11 124 s
+[run_gates] 20/40 jobs done · running DERIVED/10 478 s, DERIVED/11 154 s
+[run_gates] 20/40 jobs done · running DERIVED/10 508 s, DERIVED/11 184 s
+[run_gates] 20/40 jobs done · running DERIVED/10 538 s, DERIVED/11 214 s
+[run_gates] 20/40 jobs done · running DERIVED/10 568 s, DERIVED/11 244 s
+[run_gates] 20/40 jobs done · running DERIVED/10 598 s, DERIVED/11 274 s
+[run_gates] 21/40 jobs done · running DERIVED/11 304 s, DERIVED/12 20 s
+[run_gates] 21/40 jobs done · running DERIVED/11 334 s, DERIVED/12 50 s
+[run_gates] 21/40 jobs done · running DERIVED/11 364 s, DERIVED/12 80 s
+[run_gates] 21/40 jobs done · running DERIVED/11 394 s, DERIVED/12 110 s
+[run_gates] 21/40 jobs done · running DERIVED/11 424 s, DERIVED/12 140 s
+[run_gates] 21/40 jobs done · running DERIVED/11 454 s, DERIVED/12 170 s
+[run_gates] 21/40 jobs done · running DERIVED/11 484 s, DERIVED/12 200 s
+[run_gates] 21/40 jobs done · running DERIVED/11 515 s, DERIVED/12 230 s
+[run_gates] 21/40 jobs done · running DERIVED/11 545 s, DERIVED/12 260 s
+[run_gates] 21/40 jobs done · running DERIVED/11 575 s, DERIVED/12 291 s
+[run_gates] 21/40 jobs done · running DERIVED/11 605 s, DERIVED/12 321 s
+[run_gates] 21/40 jobs done · running DERIVED/11 635 s, DERIVED/12 351 s
+[run_gates] 21/40 jobs done · running DERIVED/11 665 s, DERIVED/12 381 s
+[run_gates] 22/40 jobs done · running DERIVED/12 411 s, DERIVED/13 4 s
+[run_gates] 22/40 jobs done · running DERIVED/12 441 s, DERIVED/13 34 s
+[run_gates] 22/40 jobs done · running DERIVED/12 471 s, DERIVED/13 64 s
+[run_gates] 22/40 jobs done · running DERIVED/12 501 s, DERIVED/13 94 s
+[run_gates] 22/40 jobs done · running DERIVED/12 531 s, DERIVED/13 124 s
+[run_gates] 22/40 jobs done · running DERIVED/12 561 s, DERIVED/13 154 s
+[run_gates] 22/40 jobs done · running DERIVED/12 591 s, DERIVED/13 184 s
+[run_gates] 22/40 jobs done · running DERIVED/12 621 s, DERIVED/13 214 s
+[run_gates] 22/40 jobs done · running DERIVED/12 651 s, DERIVED/13 244 s
+[run_gates] 22/40 jobs done · running DERIVED/12 681 s, DERIVED/13 274 s
+[run_gates] 22/40 jobs done · running DERIVED/12 711 s, DERIVED/13 304 s
+[run_gates] 23/40 jobs done · running DERIVED/13 334 s, DERIVED/14 3 s
+[run_gates] 23/40 jobs done · running DERIVED/13 364 s, DERIVED/14 33 s
+[run_gates] 23/40 jobs done · running DERIVED/13 394 s, DERIVED/14 63 s
+[run_gates] 23/40 jobs done · running DERIVED/13 424 s, DERIVED/14 93 s
+[run_gates] 23/40 jobs done · running DERIVED/13 454 s, DERIVED/14 123 s
+[run_gates] 24/40 jobs done · running DERIVED/14 153 s, DERIVED/15 2 s
+[run_gates] 24/40 jobs done · running DERIVED/14 183 s, DERIVED/15 32 s
+[run_gates] 24/40 jobs done · running DERIVED/14 214 s, DERIVED/15 62 s
+[run_gates] 24/40 jobs done · running DERIVED/14 244 s, DERIVED/15 92 s
+[run_gates] 24/40 jobs done · running DERIVED/14 274 s, DERIVED/15 122 s
+[run_gates] 24/40 jobs done · running DERIVED/14 304 s, DERIVED/15 152 s
+[run_gates] 24/40 jobs done · running DERIVED/14 334 s, DERIVED/15 182 s
+[run_gates] 24/40 jobs done · running DERIVED/14 364 s, DERIVED/15 212 s
+[run_gates] 24/40 jobs done · running DERIVED/14 394 s, DERIVED/15 242 s
+[run_gates] 24/40 jobs done · running DERIVED/14 424 s, DERIVED/15 272 s
+[run_gates] 24/40 jobs done · running DERIVED/14 454 s, DERIVED/15 302 s
+[run_gates] 24/40 jobs done · running DERIVED/14 484 s, DERIVED/15 332 s
+[run_gates] 24/40 jobs done · running DERIVED/14 514 s, DERIVED/15 362 s
+[run_gates] 24/40 jobs done · running DERIVED/14 544 s, DERIVED/15 392 s
+[run_gates] 24/40 jobs done · running DERIVED/14 574 s, DERIVED/15 422 s
+[run_gates] 24/40 jobs done · running DERIVED/14 604 s, DERIVED/15 452 s
+[run_gates] 24/40 jobs done · running DERIVED/14 634 s, DERIVED/15 482 s
+[run_gates] 24/40 jobs done · running DERIVED/14 664 s, DERIVED/15 512 s
+[run_gates] 24/40 jobs done · running DERIVED/14 694 s, DERIVED/15 542 s
+[run_gates] 24/40 jobs done · running DERIVED/14 724 s, DERIVED/15 572 s
+[run_gates] 25/40 jobs done · running DERIVED/15 602 s, DERIVED/16 2 s
+[run_gates] 26/40 jobs done · running DERIVED/16 32 s, DERIVED/17 4 s
+[run_gates] 26/40 jobs done · running DERIVED/16 62 s, DERIVED/17 34 s
+[run_gates] 26/40 jobs done · running DERIVED/16 92 s, DERIVED/17 64 s
+[run_gates] 26/40 jobs done · running DERIVED/16 122 s, DERIVED/17 94 s
+[run_gates] 26/40 jobs done · running DERIVED/16 152 s, DERIVED/17 124 s
+[run_gates] 26/40 jobs done · running DERIVED/16 182 s, DERIVED/17 154 s
+[run_gates] 26/40 jobs done · running DERIVED/16 212 s, DERIVED/17 184 s
+[run_gates] 26/40 jobs done · running DERIVED/16 242 s, DERIVED/17 214 s
+[run_gates] 26/40 jobs done · running DERIVED/16 272 s, DERIVED/17 244 s
+[run_gates] 26/40 jobs done · running DERIVED/16 303 s, DERIVED/17 274 s
+[run_gates] 26/40 jobs done · running DERIVED/16 333 s, DERIVED/17 304 s
+[run_gates] 26/40 jobs done · running DERIVED/16 363 s, DERIVED/17 334 s
+[run_gates] 26/40 jobs done · running DERIVED/16 393 s, DERIVED/17 364 s
+[run_gates] 26/40 jobs done · running DERIVED/16 423 s, DERIVED/17 394 s
+[run_gates] 26/40 jobs done · running DERIVED/16 453 s, DERIVED/17 424 s
+[run_gates] 26/40 jobs done · running DERIVED/16 483 s, DERIVED/17 454 s
+[run_gates] 26/40 jobs done · running DERIVED/16 513 s, DERIVED/17 484 s
+[run_gates] 26/40 jobs done · running DERIVED/16 543 s, DERIVED/17 514 s
+[run_gates] 26/40 jobs done · running DERIVED/16 573 s, DERIVED/17 544 s
+[run_gates] 26/40 jobs done · running DERIVED/16 603 s, DERIVED/17 575 s
+[run_gates] 26/40 jobs done · running DERIVED/16 633 s, DERIVED/17 605 s
+[run_gates] 27/40 jobs done · running DERIVED/17 635 s, TAILSKIN 3 s
+[run_gates] 28/40 jobs done · running TAILSKIN 33 s, STICKERFIT 28 s
+[run_gates] 28/40 jobs done · running TAILSKIN 63 s, STICKERFIT 58 s
+[run_gates] 28/40 jobs done · running TAILSKIN 93 s, STICKERFIT 88 s
+[run_gates] 28/40 jobs done · running TAILSKIN 123 s, STICKERFIT 118 s
+[run_gates] 28/40 jobs done · running TAILSKIN 153 s, STICKERFIT 148 s
+[run_gates] 31/40 jobs done · running STICKERFIT 178 s, DEFAULT 0 s
+=== DEFAULT ===
+GATE DEFAULT: PASS
+[run_gates] 35/40 jobs done · running JOIN 6 s, PLANELISTS 4 s
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== BOATLAB ===
+  ok   superpetrel_V4_2: B4 the drawn keel -0.0 cm from the keel the water floats (median of 36 stations, p10 -1.0, p90 +101.2; within 3 cm)
+BOATLAB: 81 ok, 0 failed
+GATE BOATLAB: PASS
+=== MEDIA ===
+  5279 references from 121 manifests, 5279 files in media/ · index.html 21.58 MiB, 7.27 MiB gzipped (budget 7.5), +3.2 KB over 07a2942a (budget 307.2 KB), data: 118 KB (budget 400)
+  index.html 22630403 B (22100.0 KB, 7448.0 KB gzipped) · the career core career_core.8d89651d.js 688.9 KB (218.8 KB gzipped; budget 720 KB), fetched by a career / ?map=1 / ?freight=1 boot alone · the route drawing route_draw.551be74d.js 32.5 KB (10.7 KB gzipped; budget 64 KB), fetched when the drawing is opened or a route is armed · the handbook handbook.77c5e16d.js 184.0 KB (53.0 KB gzipped; budget 224 KB), fetched by an async tag on the loading screen, never while the lessons are hidden
+GATE MEDIA: PASS
+=== TAILSKIN ===
+  ok   race Jojo (race_jojo_2026-12-24.json): 3 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric
+  MEMBER: 44 cards, 180 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== LIVERYFRAME ===
+  the Super Petrel LS: the old flown frame put the livery up to 18 mm along and 348 mm up from the garage's - this card's side / plan livery MOVES with WS-105
+LIVERYFRAME: 73 ok, 0 failed
+GATE LIVERYFRAME: PASS
+=== STICKERFIT ===
+  ok   race Jojo (race_jojo_2026-12-24.json): 1472 fin faces (fin -0.04-1.37 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
+  FIT: 44 cards, 44 with every cell on the fin; FULL: 44 at 120 mm for every count
+GATE STICKERFIT: PASS
+=== DERIVED ===
+--- shard 0/18 (974.6 s) ---
+GATE DERIVED [shard 0/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:1 Piper Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 681/681  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (270 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:1 Piper Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:17 ugly bi  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 729/729  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (334 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:17 ugly bi: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:113 Cessna STOL  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 973/973  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (369 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:113 Cessna STOL: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 0/18: 3 of 44 heavy jobs
+--- shard 1/18 (1078.1 s) ---
+GATE DERIVED [shard 1/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:2 Jodel D112  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 693/693  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (301 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:2 Jodel D112: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:18 mosquito  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 666/666  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (315 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:18 mosquito: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:123 Dart 20  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 6, over 0
+     the stand   objects 948/948  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 913/913  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 948/948  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 948/948  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (461 s, peak memory 5.5 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:123 Dart 20: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 1/18: 3 of 44 heavy jobs
+--- shard 2/18 (1122.0 s) ---
+GATE DERIVED [shard 2/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:8 Chinook  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 432/432  same  layers that read every row: on [access], off [crew access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 24.2     objects 432/432  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 432/432  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 432/432  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 432/432  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (360 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:8 Chinook: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:21 pusherLight  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 650/650  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (273 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:21 pusherLight: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:124 Dart 40  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 6, over 0
+     the stand   objects 1002/1002  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 973/973  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1002/1002  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1002/1002  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (488 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:124 Dart 40: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 2/18: 3 of 44 heavy jobs
+--- shard 3/18 (852.9 s) ---
+GATE DERIVED [shard 3/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:9 Stearman-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 763/763  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (297 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:9 Stearman-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:22 twinBoomFail  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 517/517  same  layers that read every row: on [cowl], off [cowl]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (271 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:22 twinBoomFail: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:125 The Bee  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 675/675  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (283 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:125 The Bee: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 3/18: 3 of 44 heavy jobs
+--- shard 4/18 (1150.9 s) ---
+GATE DERIVED [shard 4/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:10 Tiger Moth-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 617/617  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (308 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:10 Tiger Moth-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:23 B-ITES  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 714/714  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (279 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:23 B-ITES: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:126 Baron  derived reads on: engOn engFree engMount engAim engNacAt engNacOver s1X
+     called in one plain build: derived 6, over 0
+     the stand   objects 1300/1300  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 1278/1278  DIFFER 461  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @5 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@950: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@950: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @6 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@946: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@946: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+     engNacAt   -> 0.42     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @5 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@950: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@950: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @6 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@946: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@946: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+     engNacAt   -> 0.59     objects 1278/1278  DIFFER 479  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @1 on:  Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh #  # true # 0 # 0,0,0.745,0,0.0109,0.74492,0, ..@1307: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @5 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@950: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@950: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       @6 on:  Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@946: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.53063,1.54434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+       off: Mesh # edSeatMesh # true # 0 # 0,0,1,0,0.01462,0.9 ..@946: 332,0.1453,0.52622,0.52622],[3.15,0.16,0.52622,0.52622],[3.55063,1.53434,0.06,0.06],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0
+     engNacOver (no slider)
+     s1X        -> 0        objects 1241/1241  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1278/1278  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1278/1278  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (563 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 3 failures; crew runs saved in the ticks: 17
+  FAIL list:126 Baron
+  3 aeroplanes here: 2 the same in both modes, 1 differ (list:126), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 4/18: 3 of 44 heavy jobs
+(exit code 1)
+--- shard 5/18 (1709.0 s) ---
+GATE DERIVED [shard 5/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:11 Camel-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 494/494  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (304 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:11 Camel-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:27 Ultralight twin on floats  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 683/683  DIFFER 3  (noise 3)  (spec noise)  layers that read every row: on [access], off [access]
+       @581 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 239:1326:589.05834:2355.89306:1034989:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDA
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 239:1326:589.05834:2355.89307:1034989:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDA
+       @582 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@87: 0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 164:732:26.71965:110.22152:347113:aCav,normal,position: # MeshPhysicalMaterial||2e3135|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDAR
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@87: 0,0,1,0,0,-1,0,0,0,0,1.11962,0,1 # 164:732:26.71965:110.22153:347113:aCav,normal,position: # MeshPhysicalMaterial||2e3135|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDAR
+       @583 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1789:9228:211.02915:844.03025:58171134:aCav,normal,position: # MeshPhysicalMaterial||c6ccd3|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STA
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1. ..@90: ,1,0,0,-1,0,0,0,0,1.11962,0,1 # 1789:9228:211.02915:844.03028:58171134:aCav,normal,position: # MeshPhysicalMaterial||c6ccd3|000000|1|false|2|true|true|false|0|true|0.9|0.26|0|{"STA
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 683/683  DIFFER 112  (noise 505)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off planned
+       @0 on:  Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1 ..@55: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11143,0,1 #  # 
+       off: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1 ..@55: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.1114,0,1 #  # 
+       @2 on:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0, ..@69: ageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11143,0,1 #  # 
+       off: Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0, ..@69: ageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.1114,0,1 #  # 
+       @3 on:  Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0, ..@62: oup # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11143,0,1 #  # 
+       off: Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0, ..@62: oup # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.1114,0,1 #  # 
+     engNacAt   -> 0.42     objects 683/683  same  (noise 617)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 683/683  DIFFER 216  (noise 401)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+       @0 on:  Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1 ..@54: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11939,0,1 #  # 
+       off: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1 ..@54: Group #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+       @2 on:  Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0, ..@68: cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11939,0,1 #  # 
+       off: Group # cageLayer:crew # true # 0 # 0,0,1,0,0,1,0, ..@68: cageLayer:crew # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+       @3 on:  Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0, ..@61: roup # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11939,0,1 #  # 
+       off: Group # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0, ..@61: roup # edSeat1 # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11926,0,1 #  # 
+     engNacOver (no slider)
+     (551 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 3 failures; crew runs saved in the ticks: 9
+  FAIL list:27 Ultralight twin on floats
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:128 Twin Otter v2  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 21
+     the stand   objects 1320/1320  same  layers that read every row: on [], off [crew]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     wgSpan     -> 33.3     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1320/1320  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (853 s, peak memory 5.8 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 7 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 9
+  list:128 Twin Otter v2: ok
+  3 aeroplanes here: 2 the same in both modes, 1 differ (list:27), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 5/18: 3 of 44 heavy jobs
+(exit code 1)
+--- shard 6/18 (1800.0 s) ---
+GATE DERIVED [shard 6/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:12 DC-3-alike  derived reads on: engOn engFree engMount engAim engNacAt engNacOver s1X
+     called in one plain build: derived 6, over 21
+     the stand   objects 1249/1249  same  layers that read every row: on [], off [crew]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1247/1247  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1247/1247  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     s1X        -> 0        objects 1212/1212  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 1247/1247  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     wgSpan     -> 33.3     objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1249/1249  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1249/1249  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (971 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 9 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 17
+  list:12 DC-3-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:56 Skymaster  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 7
+     the stand   objects 921/921  same  layers that read every row: on [cowl], off [cowl eng]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 32       objects 921/921  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 921/921  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 921/921  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 921/921  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (543 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:56 Skymaster: ok
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 7/18 (892.0 s) ---
+GATE DERIVED [shard 7/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:25 PA-18 on floats  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 693/693  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (296 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:25 PA-18 on floats: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:85 Archaeopteryx-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 335/335  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (314 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:85 Archaeopteryx-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:131 race Jojo  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 904/904  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (281 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:131 race Jojo: ok
+  3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 7/18: 3 of 44 heavy jobs
+--- shard 8/18 (1287.7 s) ---
+GATE DERIVED [shard 8/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:41 Super Petrel LS  derived reads on: engOn engFree engMount engAim engPylonAt engPylonForm s1X
+     called in one plain build: derived 6, over 1
+     (settled: NOT the same after 6 builds)
+     the stand   objects 1019/1019  same  (noise 2)  layers that read every row: on [access], off [wing access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engPylonAt (no slider)
+     engPylonForm (no slider)
+     s1X        -> 0.86     objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 0.86     objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 0.86     objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     wgSpan     -> 20       objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on whole (the wing moved under its engines), off whole (the wing moved under its engines)
+     stSpan     -> 2.1      objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off whole (the wing moved under its engines)
+     seatH      -> 1.2      objects 1019/1019  same  (noise 2)  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (1002 s, peak memory 6.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 6 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:41 Super Petrel LS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:57 PC-6 Turbo Porter  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 845/845  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (285 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:57 PC-6 Turbo Porter: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 8/18: 2 of 44 heavy jobs
+--- shard 9/18 (660.9 s) ---
+GATE DERIVED [shard 9/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:53 Ruckus Solo 103  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 486/486  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (241 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:53 Ruckus Solo 103: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:58 PC-6 on Wiplines  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 868/868  DIFFER 14  (noise 19)  (spec noise)  layers that read every row: on [], off []
+       @705 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 30:156:-29.23058:-99.23981:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"STANDA
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@87: 0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 30:156:-29.23058:-99.2398:16292:aCav,normal,position: # MeshPhysicalMaterial||98a2ad|000000|1|false|2|true|true|false|0|true|0.8|0.48|0|{"STANDAR
+       @707 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@85: 1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 36:192:11.01316:45.38016:24262:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDARD
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@85: 1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 36:192:11.01316:45.38017:24262:aCav,normal,position: # MeshPhysicalMaterial||3a4048|000000|1|false|2|true|true|false|0|true|0|0.94|0|{"STANDARD
+       @710 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@81: 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 560:2880:-1306.75232:-5227.23696:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,0,2. ..@81: 0,0,1,0,0,1,0,0,-1,0,0,0,0,2.86454,0,1 # 560:2880:-1306.75231:-5227.23692:5631244:aCav,normal,position: # MeshPhysicalMaterial||6e757e|000000|1|false|2|true|true|false|0|true|0.8|0
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (420 s, peak memory 5.6 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 0
+  FAIL list:58 PC-6 on Wiplines
+  2 aeroplanes here: 1 the same in both modes, 1 differ (list:58), 0 without a verdict
+GATE DERIVED: FAIL
+[stderr]
+SHARD 9/18: 2 of 44 heavy jobs
+(exit code 1)
+--- shard 10/18 (608.2 s) ---
+GATE DERIVED [shard 10/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 515/515  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (239 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:97 LS4-alike  derived reads on: engOn s1X
+     called in one plain build: derived 3, over 0
+     the stand   objects 568/568  same  layers that read every row: on [gear], off [gear]
+     engOn      (no slider)
+     s1X        -> 2        objects 593/593  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 593/593  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (369 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 4
+  list:97 LS4-alike: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 10/18: 2 of 44 heavy jobs
+--- shard 11/18 (691.1 s) ---
+GATE DERIVED [shard 11/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:47 Carbon Cub SS  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 641/641  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (264 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:47 Carbon Cub SS: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:103 Christen Eagle  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 638/638  same  layers that read every row: on [], off [wing]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 19.2     objects 638/638  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     stSpan     -> 2.1      objects 638/638  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     s1X        -> 3.2      objects 638/638  same  crew runs in the ticks: on 0/3, off 0/3  release: on planned, off planned
+     seatH      -> 1.2      objects 638/638  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (427 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:103 Christen Eagle: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 11/18: 2 of 44 heavy jobs
+--- shard 12/18 (737.6 s) ---
+GATE DERIVED [shard 12/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:50 Cessna 172  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 943/943  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (288 s, peak memory 5.5 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:50 Cessna 172: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:104 Lazair  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 0
+     the stand   objects 333/333  same  layers that read every row: on [gear access], off [gear access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.42     objects 333/333  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 333/333  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     (449 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 2 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 6
+  list:104 Lazair: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 12/18: 2 of 44 heavy jobs
+--- shard 13/18 (482.4 s) ---
+GATE DERIVED [shard 13/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:61 Electric trainer  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 562/562  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (255 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:61 Electric trainer: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:105 Mini-Max  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 334/334  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (227 s, peak memory 5.1 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:105 Mini-Max: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 13/18: 2 of 44 heavy jobs
+--- shard 14/18 (751.8 s) ---
+GATE DERIVED [shard 14/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:7 Rufus  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 535/535  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (250 s, peak memory 5.0 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:7 Rufus: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:106 Spitfire (WIP)  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 6, over 0
+     (settled: NOT the same after 6 builds)
+     the stand   objects 776/776  same  (noise 4)  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 747/747  same  (noise 4)  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 776/776  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 776/776  same  (noise 4)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (502 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:106 Spitfire (WIP): ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 14/18: 2 of 44 heavy jobs
+--- shard 15/18 (628.1 s) ---
+GATE DERIVED [shard 15/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:26 Client Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 681/681  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (262 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:26 Client Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:107 Chinook STOL  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 322/322  same  layers that read every row: on [access], off [crew access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 23       objects 322/322  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 322/322  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 322/322  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 322/322  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (365 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:107 Chinook STOL: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 15/18: 2 of 44 heavy jobs
+--- shard 16/18 (659.5 s) ---
+GATE DERIVED [shard 16/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:6 Twin busher floats 4b  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 755/755  same  layers that read every row: on [float], off [float]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (351 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:6 Twin busher floats 4b: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:109 PA-28 Cherokee  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 807/807  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (308 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:109 PA-28 Cherokee: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 16/18: 2 of 44 heavy jobs
+--- shard 17/18 (636.7 s) ---
+GATE DERIVED [shard 17/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:13 STOL Cub  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 1, over 0
+     the stand   objects 548/548  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (243 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:13 STOL Cub: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:111 Risen  derived reads on: engOn engFree engMount engAim s1X
+     called in one plain build: derived 3, over 0
+     the stand   objects 768/768  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     s1X        -> 0        objects 740/740  same  crew runs in the ticks: on 1/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 2        objects 762/762  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 762/762  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (393 s, peak memory 5.4 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 8
+  list:111 Risen: ok
+  2 aeroplanes here: 2 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+[stderr]
+SHARD 17/18: 2 of 44 heavy jobs
+(shard partition disagrees: 3/44 3/44 3/44 3/44 3/44 3/44 none 3/44 2/44 2/44 2/44 2/44 2/44 2/44 2/44 2/44 2/44 2/44 — a heavy job was dropped or flown twice)
+=== COCKPITCTL ===
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 195 s)
+GATE COCKPITCTL: PASS
+=== COMMITHYGIENE ===
+note: 0 commit(s) since origin/master (merge-base e1957d192)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== JOIN ===
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+  ok     STAB-TYPE: the garage tag's type off the join's measured stabH, as loaded, and off the stored card: the Super Petrel (test copy) cruci (stabH stored 0.2981, joined 0.2978, delta 3.6e-4); a Cub conv (stabH stored 0.0000, joined -0.0394, delta 3.9e-2); a T-tail on the fin-tip seat (the Electric trainer) t (stabH stored 0.1299, joined 0.9757, delta 8.5e-1)
+GATE JOIN: PASS
+=== TIPROW ===
+  PASS the career: a maker's Cub signed at 1.75 and saved at 1.7 keeps its certificate, unbilled, re-signed (re-signed: the tip row as the wing flies it (WS-274))
+  PASS the career: the same Cub saved with its tip really cut to 1.60 is modified
+GATE TIPROW: PASS
+=== OPENORDER ===
+--- shard 0/4 (732.8 s) ---
+GATE OPENORDER [shard 0/4]: 40 rows
+  the page up, 229 s
+      1 Piper Cub after the page's own: 19 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 26 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 25 s, 0 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 26 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 33 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 47 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 41 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 63 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 28 s, 0 errors, 11 layers drawn
+     50 Cessna 172 after Carbon Cub SS: 35 s, 0 errors, 12 layers drawn
+  PASS 50 Cessna 172: the same after Carbon Cub SS and after Cessna 172
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Cessna 172
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+(exit code null)
+--- shard 1/4 (839.3 s) ---
+GATE OPENORDER [shard 1/4]: 40 rows
+  the page up, 218 s
+     53 Ruckus Solo 103 after the page's own: 21 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 18 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 27 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 31 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 26 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 64 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 28 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 38 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 32 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 20 s, 0 errors, 11 layers drawn
+  PASS 21 pusherLight: the same after mosquito and after pusherLight
+  PASS 18 mosquito: the same after ugly bi and after pusherLight
+  PASS 17 ugly bi: the same after STOL Cub and after mosquito
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  PASS 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  PASS 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer
+  PASS 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (20 visits)
+  839 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (864.6 s) ---
+GATE OPENORDER [shard 2/4]: 40 rows
+  the page up, 233 s
+     22 twinBoomFail after the page's own: 22 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 29 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 35 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 23 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 35 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 66 s, 0 errors, 12 layers drawn
+    103 Christen Eagle after PC-6 on Wiplines: 30 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 37 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 24 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 32 s, 0 errors, 13 layers drawn
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Spitfire (WIP)
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  PASS 104 Lazair: the same after Christen Eagle and after Mini-Max
+  PASS 103 Christen Eagle: the same after PC-6 on Wiplines and after Lazair
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Christen Eagle
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after the page's own and after B-ITES
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (14 visits)
+  864 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (879.2 s) ---
+GATE OPENORDER [shard 3/4]: 40 rows
+  the page up, 236 s
+    107 Chinook STOL after the page's own: 28 s, 0 errors, 10 layers drawn
+    109 PA-28 Cherokee after Chinook STOL: 40 s, 0 errors, 12 layers drawn
+    111 Risen after PA-28 Cherokee: 29 s, 0 errors, 11 layers drawn
+    123 Dart 20 after Risen: 38 s, 0 errors, 13 layers drawn
+    124 Dart 40 after Dart 20: 35 s, 0 errors, 13 layers drawn
+    125 The Bee after Dart 40: 23 s, 0 errors, 12 layers drawn
+    126 Baron after The Bee: 36 s, 0 errors, 12 layers drawn
+    128 Twin Otter v2 after Baron: 49 s, 0 errors, 12 layers drawn
+    129 Beaver C-IYUK after Twin Otter v2: 36 s, 0 errors, 12 layers drawn
+    131 race Jojo after Beaver C-IYUK: 33 s, 0 errors, 12 layers drawn
+  PASS 131 race Jojo: the same after Beaver C-IYUK and after race Jojo
+  PASS 129 Beaver C-IYUK: the same after Twin Otter v2 and after race Jojo
+  PASS 128 Twin Otter v2: the same after Baron and after Beaver C-IYUK
+  PASS 126 Baron: the same after The Bee and after Twin Otter v2
+  PASS 125 The Bee: the same after Dart 40 and after Baron
+  PASS 124 Dart 40: the same after Dart 20 and after The Bee
+  PASS 123 Dart 20: the same after Risen and after Dart 40
+  PASS 111 Risen: the same after PA-28 Cherokee and after Dart 20
+  PASS 109 PA-28 Cherokee: the same after Chinook STOL and after Risen
+  PASS 107 Chinook STOL: the same after the page's own and after PA-28 Cherokee
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (16 visits)
+  879 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (29) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== ENGUNITS ===
+PASS 5 no card's spec carries a cage engUnits
+
+GATE ENGUNITS: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+=== PLANEFICHE ===
+selftest: 64 of 64 caught
+GATE PLANEFICHE: PASS
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (923.8 m)
+  (405 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+=== STORY ===
+  ok   a landing whose story effects lift the hangar's lock (T1 done) opens the roll-in there: the go-to again after storyOnFlightEnd (B'1, the 26 Oct page run: The shed opened the cabin's garage)
+all story rows hold
+GATE STORY: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest the export all button back while parked (WS-551): red (ok)
+GATE CANDIDATES: PASS
+
+──────── summary ────────
+DEFAULT   PASS     0.7 s
+PLANELISTS PASS     7.1 s
+BOATLAB   PASS   265.8 s
+MEDIA     PASS     1.7 s
+TAILSKIN  PASS   175.7 s
+LIVERYFRAME PASS    22.1 s
+STICKERFIT PASS   203.9 s
+DERIVED   FAIL  1800.0 s  [18 shards]
+COCKPITCTL PASS   195.7 s
+COMMITHYGIENE PASS     0.7 s
+JOIN      PASS    20.9 s
+TIPROW    PASS     4.0 s
+OPENORDER FAIL   879.2 s  [4 shards]
+ENGINEDIALS PASS     0.3 s
+ENGUNITS  PASS   936.8 s
+PARKED    PASS   637.2 s
+PLANEFICHE PASS    12.5 s
+MISSIONFEAS FAIL   405.6 s
+STORY     PASS     3.7 s
+CANDIDATES PASS    38.6 s
+total           5612.2 s
+wall            11486.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
