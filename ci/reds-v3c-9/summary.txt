@@ -1,10 +1,10 @@
-RUNNING - IN PROGRESS (3 of 5 lines done) - PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
+RUNNING - IN PROGRESS (4 of 5 lines done) - PASS 2 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Scope (A0 REDS, 13:50 their time): file lines 1-6 of b4c/reds-v3c-9.txt only, up to the DMGGEAR line; lines 7+ (TREEWALK...) are reds-v3c-9b on another worker. Nothing skipped in this scope.
 
 BUILT              FAIL   | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
 COMMITHYGIENE      PASS
-DERIVED (its planes) not run yet
+DERIVED list:58    PASS
 DMGGEAR            not run yet
 SIMWORKER-PAGE     not run yet
 TERRAINMATCH       not run yet
