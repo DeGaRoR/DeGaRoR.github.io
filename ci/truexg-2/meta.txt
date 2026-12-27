@@ -1,0 +1,5 @@
+truexg-2 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci-input-truex-g1 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8, HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
+start 2026-12-27T06:18:15Z; nproc 4; node v22.24.0
+commands (from flyDiy/): grep -vxE 'BENCHTIME|BETA|CARDS|DMGCERTCOST|FLOATDUP|FLYTANK|FRAMECOST|HONESTY|INSTANT|JOINPARITY|MEDIA|MICRO|NACLAG|PHONETAP|RETRACT|ROUNDTRIP|SHEETWORKER' ci_input/truexg/gates.txt > /tmp/tg_g.txt && cp /tmp/tg_g.txt ci_input/truexg/gates.txt && timeout 14400 bash ci_input/truexg/job.sh /tmp/tg2_out 2 3   (the gates.txt edit is restored after, never committed)
+part 2 of 3 = 37 gates, every one node by this worker's classifier: nothing skipped

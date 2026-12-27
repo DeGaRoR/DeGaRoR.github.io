@@ -1,1 +1,1 @@
-QUEUED truexg-2 on WORKER-10 (05:28Z 27 Dec): right after reds-pd-2 (running since 05:16Z, ~22 lines), before grassgr-1 and parks-1. Ref 9fe28289a6 (worktree made, HEAD confirmed). Part 2 of 3 = 37 gates (part2_gates.txt), all node by this worker's classifier: nothing skipped. Rough start ~09:00-10:00Z.
+RUNNING truexg-2 (WORKER-10, 06:18:15Z): HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; part 2 of 3 (37 gates), card then master (129e7b9ce3); steps.txt is pushed as it goes
