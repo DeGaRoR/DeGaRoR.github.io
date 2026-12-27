@@ -1,4 +1,1 @@
-QUEUED truexg-2b (* A0 REDS: truex-g1 part 5 of 6) on WORKER-4 since 10:23Z: right after reds-b4c-4 (running, line 5 of 13), ahead of planes-dc3name-g1 and reds-na-1. Ref 9fe28289a6 checked; job.sh read. WORKER-4 skips no box gates, so no grep filter is needed and gates.txt stays as committed. Push steps.txt + the gates_card.txt tail every 20 min. Target 14:00Z: b4c-4 is estimated ~121 min (from 09:21Z), so this starts ~11:30Z.
-ORDER 10:25Z (* A0 REDS; A0: T-RUEX moved to 28 Dec): truexg-2b moves to LAST in WORKER-4's queue, after planes-dc3name-g1, ws652-3h, planes-wbstudy-2, planes-dartgear-1 and reds-na-1. The 14:00Z target no longer applies.
-ORDER 11:36Z (A0 REDS, Brutus-4 v3): truexg-2b now runs right after reds-v3c-4, ahead of planes-dc3name-g1 and reds-na-1.
-ORDER 13:28Z (A0 REDS): reds-v3c-9b runs right after reds-v3c-4, before truexg-2b.
+RUNNING truexg-2b (* A0 REDS, truex-g1 part 5 of 6) on WORKER-4 since 14:37Z; steps.txt + the gates_card.txt tail every 20 min
