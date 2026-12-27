@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T05:21:43Z
+# WORKER-1 status, 2026-12-27T06:35:50Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- picheal-1  ref=c62230d6f7c7a156c7c1c784ce7ed6e9de28ee5d
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -922,6 +923,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:08Z A0 REDS: REDS RRB BROWSER DONE: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-rrb-browser b70837e60; claude/a0-reds-1b abd3a0faf built, never committed; Chromium started for all three): CLOUDSOFT PASS (13 min, after the restart's re-run), IMPSHARE PASS, GARAGETAPS PASS; run_gates_long deleted, run_gates.js unchanged. Now reds-gc-1 (since 03:06:17Z, d589807ee), then eg-2, fullt4-8.
 - 04:22Z A0 REDS: reds-gc-1 (d589807ee) lines 1-4 pushed: BUILT FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js - before the build, as the README expects), COMMITHYGIENE PASS; DERIVED 10 of 11 PASS, list:126 Baron FAIL: the two modes differ on the drag walks - engNacAt -> 0.15 / 0.42 / 0.59: objects 1278/1278, DIFFER 461 / 479 / 479, crew runs in the ticks on 0/3 off 3/3 (3 failures). Line 5 (DMGCRASHUI) running; 23 lines to go.
 - 05:21Z A0 REDS: reds-gc-1 to line 9 (pushed): PASS 42 / FAIL 4 - BUILT (expected), DERIVED list:126 Baron, ALTIPORT FAIL in 3 shards (1)+(2)+(3): the user's Cub HOME > tw_skib final at 823.2 m MSL under the circuit height >= 946 m; the doctored arrival guard (calibration); Cub HOME > w11a obstacle: a node inside an obstacle on 8 steps; metal Cessna HOME > tw_ski off-strip (the landing roll left the box), > tw_skia faults off-strip (td sink 2.38, run 289), > tw_skib final at 850.8 m MSL; SKISARDENT FAIL (1): PACKED LANDING overran into the bank, 6073 member yields, run null. Line 10 (CABINFAR) running.
+- 06:35Z A0 REDS: picheal-1 taken (claude/ready/garage-picheal-1 c62230d6f; COMMITHYGIENE before the build, build, PICHEAL,PICADDR,PICFRESH,PLANETHUMB,UILAYER,PLANEFICHE --jobs=2; out claude/ci-results-picheal-1). NOTE: reds-plk-4 already ENDED at 02:30Z (REDS PLK 4 DONE 50/1/0); the list I am on is reds-gc-1 (line 20 of 28: LINEUP,DMGSCAR,RADIALDIV,TOUR) - so gc-1 gives way: it pauses when line 20 ends (PAUSED line + where, pushed), picheal-1 runs, then gc-1 goes on from line 21, then eg-2, fullt4-8. gc-1 so far PASS 93 / FAIL 4.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
