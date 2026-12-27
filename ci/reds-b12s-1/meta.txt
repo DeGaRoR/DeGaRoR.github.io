@@ -12,3 +12,4 @@ G3: 2026-12-27T12:05:33Z -> 2026-12-27T12:05:33Z exit 0: cd flyDiy && node -e "c
 G4: 2026-12-27T12:05:42Z -> 2026-12-27T12:05:43Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CRASHCAM
 G5: 2026-12-27T12:05:51Z -> 2026-12-27T12:37:48Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CABINFAR,DMGWALL,DMGSKIN,DMGWRECK,DMGCOMPOSITE
 G6: 2026-12-27T12:37:56Z -> 2026-12-27T12:40:47Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSETTLE,DMGLOOK
+G7: 2026-12-27T12:40:55Z -> 2026-12-27T13:23:01Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
