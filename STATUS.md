@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T03:17:36Z)
+# WORKER-3 status (2026-12-27T04:29:02Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2537,6 +2537,8 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [03:04Z] * A0 REDS: noseanchor-1 dropped by Planes · fleet fixes (noseanchor-2 goes to WORKER-9): my question about it is withdrawn. Order: noseleg-sweep-1 (running, ~04:15Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume at line 3).
 [03:10Z] * A0 REDS: reds-na-3 RE-POINTED before it started (it had not started): now ref 02d9334d9f0eea902cc5353b957df58dbebbdca2 (fetched; Merge claude/planes-noseleg-1 fix-up into noseanchor-1, on a864e85946), list tw/reds-na-3.txt from claude/reds-full-jobs 3c80086290 (its command lines are identical to de3c3830a9's; only the header ref changed). Same place: after reds-tw-1. Order: noseleg-sweep-1 (12/27 cards at 03:09Z, ~04:30Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume).
 [03:17Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 PARTIAL pushed at half (14 of 27 cards; claude/ci-results-noseleg-sweep-1 aa2264f3b8): 11 DIFF, 3 SAME, 0 ERROR, 0 NOGEAR so far; each card's line is in summary.txt. Rest ~1 h.
+[04:29Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 DONE-SUM (claude/ci-results-noseleg-sweep-1 bc122be5ac; 15819ddfcc, HEAD checked, build 0; sweep exit 0, 8224 s, run after the 02:07Z container restart): 'count: 11 SAME, 16 DIFF, 0 ERROR, 0 NOGEAR'. SAME: list:41, 65, 88, 100, 104, 110, 113, 123, 124, 126, 127. DIFF: list:50, 61, 40, 22, 56, 3, 31, 66, 67, 70, 98, 99, 109, 111, 128, 50.1. Every card's line (vertices, largest move, pitch) is in summary.txt and sweep.txt.
+[04:29Z] * A0 REDS: reds-tw-1 RUNNING since 04:28Z (RUNNING pushed, claude/ci-results-reds-tw-1): tw/reds-tw-1.txt (de3c3830a9, 10 lines), ref 93347d7daa fetched, checkout -f, HEAD = ref checked (meta.txt), THEN build (exit 0), run_gates_long.js made (never committed); line 3 DERIVED 15 lists running. Then reds-na-3 (02d9334d9f) -> reds-plk-2 (resume line 3).
 
 ## Running now
 none
