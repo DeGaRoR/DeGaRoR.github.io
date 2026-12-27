@@ -1,1 +1,25 @@
-QUEUED AGAIN recut4-merge-2 on WORKER-4 at 01:22Z: try 1 started 01:21Z only because noseleg-flown-1's slot failed on MY wrong tree; I STOPPED it at 01:22Z during the selftest (build only, no verdict) to put back A0's order: noseleg-flown-1 first (~2-3 h), then this. It reruns whole from the start; try 1's files are in try1_stopped/. Pilot's 09:00 should still hold.
+RUNNING recut4-merge-2 on WORKER-4 (started 06:02Z)
+ref abcc5959d5 (claude/scratch-reds-recut4-merge-2 = live e1957d192a + pilotreds-1-recut-4 ae70eb6b71 + pilotreds-route-172r-1; HEAD in meta.txt); no base side; logs selftest.log, gates.log
+
+(1) node tools/_destto_check.js --selftest, its lines:
+   (not run yet)
+
+(2) the 12 gates, every GATE line (one per shard):
+DESTTO         (not in yet)
+ROUTE          (not in yet)
+UNIFY          (not in yet)
+LINEUP         (not in yet)
+APSMOOTH       (not in yet)
+TAKEOFF        (not in yet)
+RADIALDIV      (not in yet)
+PILOT          (not in yet)
+PILOTMATRIX    (not in yet)
+ALTIPORT       (not in yet)
+TAILWHEEL      (not in yet)
+COMMITHYGIENE  (not in yet)
+
+FAIL rows, word for word:
+   (none)
+
+steps:
+

@@ -1,0 +1,1 @@
+QUEUED AGAIN recut4-merge-2 on WORKER-4 at 01:22Z: try 1 started 01:21Z only because noseleg-flown-1's slot failed on MY wrong tree; I STOPPED it at 01:22Z during the selftest (build only, no verdict) to put back A0's order: noseleg-flown-1 first (~2-3 h), then this. It reruns whole from the start; try 1's files are in try1_stopped/. Pilot's 09:00 should still hold.
