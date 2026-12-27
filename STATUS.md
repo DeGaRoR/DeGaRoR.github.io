@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T22:48:02Z (UTC)
+- updated: 2026-12-27T22:55:06Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T22:48:02Z deform-mount5 ended; standing by
+- last progress: 2026-12-27T22:55:06Z deform-mount5 DONE @86f6baf (gates all PASS; eqv 256 identical, 8 differ: Twin Otter + Baron only); standing by
 
 ## Queue (in order)
-RUNNING: deform-mount5 (* A0 REDS for Deform: RESTARTED on A0's corrected ref a74c60d3a (DMGCERT out of its gates line); run.sh from the root, ~3.5 h; PARTIAL after P1, then DONE) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 22:48Z 27 Dec).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -140,6 +140,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - t28-touched-B (* A0 REDS): DONE 19:2xZ 27 Dec: (a) garage-ws638-1 9bf03c7f3: 26 of 26 PASS; (b) skinflip-1 03fac47ce: 30 PASS, FLOWNBAKE FAIL ('FAIL 7 the flown factory's arguments: ONE list in app.js, parked.js and flown_bake.js': app.js has flip, parked.js and flown_bake.js do not); FLOWNBAKE alone on master d33acdc92a: PASS (the first master try failed on a full disk; redone at 19:23Z) -> claude/ci-results-t28-touched-B @d33eae9
 - deform-archab (* A0 REDS for Deform): DONE 20:39Z 27 Dec: ARCHETYPES 4 runs (G1, G1b on 5297af921; G2, G2b on ea0b30ebe): all four identical, shards 0, 1, 3 PASS, shard 2 FAIL (3): 'Caravan-alike: the circuit completes — null', 'Caravan-alike: full stop inside 700 s — FINAL at 700 s', 'Archaeopteryx-alike: the circuit completes — rejected-takeoff' -> claude/ci-results-deform-archab @3c9d338; worktrees removed
 - deform-mount5 first try (253a223c7): STOPPED 20:50Z by WORKER-6 (its own over-strict check); superseded by A0's corrected ref a74c60d3a (restarted 20:53Z)
+- deform-mount5 (* A0 REDS for Deform): DONE 22:48Z 27 Dec on a74c60d3a (restarted; DMGCERT out of its gates line): gates rc 0, 18 GATE lines all PASS (STANDYIELD x4, ENGUNITS, ENGUNITS-SELFTEST, MOUNT, MOUNTMATCH, GEN x4, DMGHULL, FLEET, FLEX x3, ULTRALIGHT); eqv 264 / 264 rows: identical 256, differ 8, all on the Twin Otter (list:128) and the Baron (list:126), the two the job allows -> claude/ci-results-deform-mount5 @86f6baf
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
