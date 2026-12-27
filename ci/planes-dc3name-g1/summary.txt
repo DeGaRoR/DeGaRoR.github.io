@@ -3,3 +3,4 @@ QUEUED planes-dc3name-g1 (* Planes) on WORKER-4 since 18:28Z: third, after plane
 ORDER 01:14Z (A0's new order via A0 REDS): WORKER-4 after reds-rrf-1 runs noseleg-flown-1, recut4-merge-2, reds-sb-1 (replaces slipball-1), reds-plk-1, reds-na-1, planes-dc3name-g1.
 ORDER 07:01Z (* A0 REDS): reds-na-1 moved to the end; planes-dc3name-g1 now runs right after reds-plk-1.
 ORDER 08:48Z (A0 REDS): planes-dc3name-g1 now runs right after reds-b4c-4 (the Brutus-4 merged count), which follows reds-sb-1.
+ORDER 10:25Z (A0 REDS): planes-dc3name-g1 runs right after reds-b4c-4 again (truexg-2b moved to last).
