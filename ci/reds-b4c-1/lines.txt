@@ -10,3 +10,5 @@ LINE 5/15 start 09:13:53: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 5 exit 1 | memory kills 3 | GATE lines: 7
 LINE 6/15 start 10:00:07: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS,STRIPWORKER,SKIP-AMPHIB,PILOTMATRIX,SOAR,TAILWHEEL
 LINE 6 exit 1 | memory kills 0 | GATE lines: 7
+LINE 7/15 start 10:43:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,GPSFACE,COVERBOOT,STOL,SNOWFLY,BEAMSIMD
+LINE 7 exit 1 | memory kills 0 | GATE lines: 6
