@@ -1,5 +1,4 @@
-RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 18 / FAIL 3 / NO VERDICT 7 / SKIPPED 3 (shards counted one by one)
-PROGRESS 22:14:31Z, ws565: [run_gates] 32/33 jobs done · running APHONEST 135 s (the GATE lines print when its run ends)
+RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED 3 (shards counted one by one)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
@@ -43,13 +42,14 @@ DESIGNCHECK   GATE DESIGNCHECK: FAIL
       FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
 DESIGNSIM     GATE DESIGNSIM: PASS
 BENCH         GATE BENCH: PASS
-APHONEST      NO VERDICT (no section)
-ARCHETYPES    NO VERDICT (no section)
-MUDLADDER     NO VERDICT (no section)
-HULL          NO VERDICT (no section)
-SEAPLANE      NO VERDICT (no section)
-NAMES         NO VERDICT (no section)
-PILOTS        NO VERDICT (no section)
+APHONEST      GATE APHONEST: PASS
+ARCHETYPES    GATE ARCHETYPES: PASS
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+MUDLADDER     GATE MUDLADDER: PASS
+HULL          GATE HULL: PASS
+SEAPLANE      GATE SEAPLANE: PASS
+NAMES         GATE NAMES: PASS
+PILOTS        GATE PILOTS: PASS
 
 -- steps --
 hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
@@ -61,3 +61,4 @@ hideck: master rerun ASSETS exit 0 19:11:14Z
 ws565 HEAD 833e9d6242f41544aac34907d5c29c0138c60436 19:11:36Z
 ws565 build exit 0 19:11:42Z
 ws565 gates start 19:11:44Z: --only=STOL,TAKEOFF,TAXICLEAR,GLIDE,PLAN,FLIGHTQ,DESTTO,ROUTE,SKISEL,DMGINST,DESIGNCHECK,DESIGNSIM,BENCH,APHONEST,ARCHETYPES,MUDLADDER,HULL,SEAPLANE,NAMES,PILOTS
+ws565 gates exit 1 22:18:51Z
