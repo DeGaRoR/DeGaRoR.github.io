@@ -1,0 +1,62 @@
+[run_gates] 0/5 jobs done · running DMGDRIVE 30 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 60 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 90 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 120 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 150 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 180 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 210 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 240 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 270 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 300 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 330 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 360 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 390 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 420 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 450 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 480 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 510 s
+[run_gates] 0/5 jobs done · running DMGDRIVE 540 s
+[run_gates] 1/5 jobs done · running DMGFPS 7 s
+[run_gates] 1/5 jobs done · running DMGFPS 37 s
+[run_gates] 1/5 jobs done · running DMGFPS 67 s
+[run_gates] 1/5 jobs done · running DMGFPS 97 s
+=== DMGFPS ===
+  ok    worker host, turns of 4, the page reading every 2: ends at step 240 (its first read at or after 240); bitwise the 60 fps run there, the same verdict (0.0 J, 0 broken, 0 yields; past the 60 fps end +0.000 J, +0 broken)
+  145/145 checks
+GATE DMGFPS: PASS
+[run_gates] 2/5 jobs done · running DMGSETTLE 4 s
+[run_gates] 2/5 jobs done · running DMGSETTLE 34 s
+[run_gates] 2/5 jobs done · running DMGSETTLE 64 s
+[run_gates] 3/5 jobs done · running DMGSKIN 7 s
+[run_gates] 3/5 jobs done · running DMGSKIN 37 s
+[run_gates] 3/5 jobs done · running DMGSKIN 67 s
+[run_gates] 4/5 jobs done · running DMGINTEGRITY 2 s
+[run_gates] 4/5 jobs done · running DMGINTEGRITY 33 s
+[run_gates] 4/5 jobs done · running DMGINTEGRITY 63 s
+=== DMGINTEGRITY ===
+Broke up (the flight over at once): metal Cessna, a trunk at 30 m/s, the centreline: at 1.29 s (TPB); metal Cessna, a trunk at 30 m/s, the wing 2.5 m out: at 1.43 s (TPB); metal Cessna, a severe nose-in on the ground (180 km/h, 10 m/s, 60 deg): at 0.12 s (TPB); Cessna floats, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.15 s (TPB); twin floatplane, a severe float nose-in (150 km/h, 10 m/s, 60 deg): at 0.13 s (TPB)
+  64/64 checks
+GATE DMGINTEGRITY: PASS
+=== DMGSKIN ===
+  ok    app.js: the skin's break path (38 calls) runs only through brkGen / brkCage, each returning at once unless the damage state holds a broken member
+  160/160 checks
+GATE DMGSKIN: PASS
+=== DMGSETTLE ===
+  ok    metal pane: every drop at rest, held, on the ground
+51 checks, 0 failed
+GATE DMGSETTLE: PASS
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+
+──────── summary ────────
+DMGFPS    PASS   122.5 s
+DMGINTEGRITY PASS    86.5 s
+DMGSKIN   PASS    94.2 s
+DMGSETTLE PASS    87.8 s
+DMGDRIVE  PASS   563.7 s
+total            954.7 s
+wall             954.7 s  (jobs 3)
+
+BATTERY: PASS

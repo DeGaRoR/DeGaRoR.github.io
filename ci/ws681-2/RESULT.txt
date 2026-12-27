@@ -1,10 +1,12 @@
-ws681-2 STEP 2 INTERIM (RUNNING), 23 of 40 gates done (step2_sofar.txt):
-- A NEW RED: GATE DMGSKINGPU, its line 72 in dmgskingpu_branch_g3.log:
-    "FAIL  the tear on the read-back places: 92 torn (the CPU's full tear 125): 33 it tore that this still draws (0 more gone here by an event instead), 92 later
-     (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 13.3 mm (the CPU's 8.7 mm) ..."
-  On master (e1957d192a, the same container) DMGSKINGPU PASSES (dmgskingpu_master.log); rerun on the branch it fails again with the same numbers
-  (dmgskingpu_branch_rerun.log): deterministic, from b301fad. (ws681-1's branch 5a89964, part 1 only, passed it: part 2's arm rule is the change.)
-- TREECRASH: the same two checks red as on master (cub/trunk25, metal/trunk0) but their numbers MOVED (master and ws681-1's branch gave the same bits):
-  cub/trunk25 broken 48 -> 54 MOVED on master, "broken p 0.013" (not MOVED) here, work 13668.2 -> 13577.15; metal/trunk0 broken median 142 -> 142.5.
-  The branch changes the trunk crashes' outcome (the arm rule), though no new check goes red there.
-- DMGGEAR, DMGCLUSTERS, DMGDAMP: master's red rows, row for row. 18 PASS.
+ws681-2 STEP 2 (RUNNING; step 3 next): the 40 other gates of ws681-1's set at b301fad: 32 PASS, 8 FAIL (step2_rows.txt; logs gates/g0-g8.log).
+Against master's red rows (ws681-1, the same container):
+  - row for row the same: DMGGEAR (6), DMGCLUSTERS (3), DMGDAMP (4), DMGTYRE (4), DMGSCAR (2).
+  - NEW red: DMGSKINGPU (master PASS; the branch red twice, the same numbers): "FAIL the tear on the read-back places: 92 torn (the CPU's full tear 125):
+    33 it tore that this still draws (0 more gone here by an event instead), 92 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any
+    frame 13.3 mm (the CPU's 8.7 mm) ..." (gates/g3.log line 72).
+  - the same checks red as master but with OTHER NUMBERS - the arm rule changes these crashes' outcome:
+      TREECRASH cub/trunk25 (broken 54 MOVED on master -> "broken p 0.013" here, work 13668.2 -> 13577.15) and metal/trunk0 (broken median 142 -> 142.5);
+      DMGDETERMINISM cub/noseover/on (24 broken both, node hash bcea26cb3899473d -> 49a00993687b87a2) and cub/trunk25/on (54 broken, 13699.4 J ->
+      47 broken, 12936.7 J). Its other 18 red rows are master's.
+  So the claim "every member the same bits new vs old" (ARMLOAD's 9 cases) does not hold for every crash: the tree-trunk and nose-over crashes and the
+  GPU skin's tear differ from master.

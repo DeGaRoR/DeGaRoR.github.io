@@ -1,0 +1,67 @@
+[run_gates] 0/5 jobs done · running DMGWALL 30 s
+[run_gates] 0/5 jobs done · running DMGWALL 60 s
+[run_gates] 0/5 jobs done · running DMGWALL 90 s
+[run_gates] 0/5 jobs done · running DMGWALL 120 s
+[run_gates] 0/5 jobs done · running DMGWALL 150 s
+[run_gates] 0/5 jobs done · running DMGWALL 180 s
+[run_gates] 0/5 jobs done · running DMGWALL 210 s
+[run_gates] 0/5 jobs done · running DMGWALL 240 s
+[run_gates] 0/5 jobs done · running DMGWALL 270 s
+[run_gates] 0/5 jobs done · running DMGWALL 300 s
+[run_gates] 0/5 jobs done · running DMGWALL 330 s
+[run_gates] 0/5 jobs done · running DMGWALL 360 s
+[run_gates] 0/5 jobs done · running DMGWALL 390 s
+[run_gates] 0/5 jobs done · running DMGWALL 420 s
+[run_gates] 0/5 jobs done · running DMGWALL 450 s
+[run_gates] 0/5 jobs done · running DMGWALL 480 s
+[run_gates] 1/5 jobs done · running DMGLOOK 7 s
+[run_gates] 1/5 jobs done · running DMGLOOK 38 s
+[run_gates] 2/5 jobs done · running DMGHEAL 25 s
+[run_gates] 2/5 jobs done · running DMGHEAL 55 s
+[run_gates] 2/5 jobs done · running DMGHEAL 85 s
+[run_gates] 2/5 jobs done · running DMGHEAL 115 s
+[run_gates] 2/5 jobs done · running DMGHEAL 145 s
+[run_gates] 2/5 jobs done · running DMGHEAL 175 s
+[run_gates] 2/5 jobs done · running DMGHEAL 205 s
+[run_gates] 2/5 jobs done · running DMGHEAL 235 s
+[run_gates] 2/5 jobs done · running DMGHEAL 265 s
+[run_gates] 3/5 jobs done · running DMGDAMP 20 s
+[run_gates] 3/5 jobs done · running DMGDAMP 50 s
+[run_gates] 4/5 jobs done · running DMGWRECK 3 s
+[run_gates] 4/5 jobs done · running DMGWRECK 33 s
+[run_gates] 4/5 jobs done · running DMGWRECK 63 s
+[run_gates] 4/5 jobs done · running DMGWRECK 93 s
+=== DMGWRECK ===
+  ok    app.js: the wreck path (debris, the strike's drawing, the cockpit rule) only through wreckFrame, returning at once unless the damage state holds damage or an engine has seized
+  153/153 checks
+GATE DMGWRECK: PASS
+=== DMGWALL ===
+
+112 checks, 0 failed, 503 s
+GATE DMGWALL: PASS
+=== DMGLOOK ===
+PASS metal taxi (6 s, broken 0, 0 event frames, slots 0 max 0) e. nothing broken: no plan
+(43 s)
+GATE DMGLOOK: PASS
+=== DMGHEAL ===
+  path B (crash -> the shed -> roll out): {"sameModel":true,"live":true,"oldRecsStale":0,"rollResets":0,"recs":135,"deadRecs":0,"deadTris":0,"cutIdx":0,"held":0,"torn":0,"healLetGo":135}
+  ok    the wing strike tore covering; the skin let go and Fly again: the fresh flight holds none of it
+GATE DMGHEAL: PASS
+=== DMGDAMP ===
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+(exit code 1)
+
+──────── summary ────────
+DMGWRECK  PASS   116.9 s
+DMGWALL   PASS   503.0 s
+DMGLOOK   PASS    42.9 s
+DMGHEAL   PASS   274.5 s
+DMGDAMP   FAIL    77.9 s
+total           1015.2 s
+wall            1015.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.

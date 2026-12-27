@@ -1,0 +1,18 @@
+step 2: 40 gates, 32 PASS, 8 FAIL; NEW red rows: 5
+== DMGCLUSTERS: RED, branch 3 FAIL rows, master 3; identical 3, new 0, master's not here 0
+== DMGDAMP: RED, branch 4 FAIL rows, master 4; identical 4, new 0, master's not here 0
+== DMGDETERMINISM: RED, branch 20 FAIL rows, master 20; identical 18, new 2, master's not here 2
+   NEW: FAIL cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node 49a00993687b87a2 (24)
+   NEW: FAIL cub/trunk25/on: Chromium 159.0.8154.112 d77ce55c59a01a66 (47 broken, 12936.7 J) - node 9683e7c076eecd71 (47)
+   master only: FAIL cub/noseover/on: Chromium 159.0.8154.112 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+   master only: FAIL cub/trunk25/on: Chromium 159.0.8154.112 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+== DMGGEAR: RED, branch 6 FAIL rows, master 6; identical 6, new 0, master's not here 0
+== DMGSCAR: RED, branch 2 FAIL rows, master 2; identical 2, new 0, master's not here 0
+== DMGSKINGPU: RED, 1 FAIL rows - master has no red log for it (it was PASS on ws681-1's branch): every row NEW
+   NEW: FAIL the tear on the read-back places: 92 torn (the CPU's full tear 125): 33 it tore that this still draws (0 more gone here by an event instead), 92 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any frame 13.3 mm (the CPU's 8.7 mm) [the GPU path's worst: {"frameFromFirstB
+== DMGTYRE: RED, branch 4 FAIL rows, master 4; identical 4, new 0, master's not here 0
+== TREECRASH: RED, branch 3 FAIL rows, master 3; identical 1, new 2, master's not here 2
+   NEW: FAIL cub/trunk25 against the reference: broken p 0.013, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13577.150000000001 (pooled p10-p90 spread 982.4)
+   NEW: FAIL metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142.5 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+   master only: FAIL cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.
+   master only: FAIL metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)

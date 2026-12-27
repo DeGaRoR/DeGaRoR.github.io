@@ -1,0 +1,31 @@
+[run_gates] 0/4 jobs done · running DMGSCUFF 30 s, TAILSKIN 30 s
+[run_gates] 0/4 jobs done · running DMGSCUFF 60 s, TAILSKIN 60 s
+=== DMGSCUFF ===
+  ok    the solver records the slide only behind DMG_ON (3 call sites)
+(117/117 checks, 77 s)
+GATE DMGSCUFF: PASS
+[run_gates] 1/4 jobs done · running TAILSKIN 90 s, DMGPOD 13 s
+[run_gates] 1/4 jobs done · running TAILSKIN 120 s, DMGPOD 43 s
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
+[run_gates] 3/4 jobs done · running TAILSKIN 150 s
+[run_gates] 3/4 jobs done · running TAILSKIN 180 s
+=== TAILSKIN ===
+  ok   race Jojo (race_jojo_2026-12-24.json): 3 tail skin(s) finSkin:fabric finRud:fabric stabSkin:fabric
+  MEMBER: 44 cards, 180 tail skins; the alloy stab's member print 0.0011,0.03,0.12,0.3 (the wing's 0.0011,0.03,0.12,0.3)
+GATE TAILSKIN: PASS
+=== DMGPOD ===
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (46 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+DMGSCUFF  PASS    77.4 s
+SKINMAT   PASS     3.4 s
+TAILSKIN  PASS   188.3 s
+DMGPOD    PASS    45.8 s
+total            314.9 s
+wall             188.3 s  (jobs 3)
+
+BATTERY: PASS
