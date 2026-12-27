@@ -7,3 +7,4 @@
 20:42:40Z master HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0
 20:42:43Z master build exit 0
 20:49:41Z master CONTACT: GATE CONTACT: FAIL
+21:02:16Z master DMGSCAR: GATE DMGSCAR: FAIL (2 of 111)
