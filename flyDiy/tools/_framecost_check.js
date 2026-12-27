@@ -605,6 +605,15 @@ const ALLOW = [
   { key: 'stand/cb.onAfterRender', build: 'cessna', rise: 9, why: 'SMALL-SKIN (b04): the crew\'s bind inverse put back after each body part\'s draw - 2 people', g: 'G4183' },
   { key: 'taxi/cb.onBeforeRender', build: 'cessna', rise: 10, why: 'SMALL-SKIN (b04): the crew\'s bind inverse in the root around each body part\'s draw - 2 people, 10 parts', g: 'G4183' },
   { key: 'taxi/cb.onAfterRender', build: 'cessna', rise: 9, why: 'SMALL-SKIN (b04): the crew\'s bind inverse put back after each body part\'s draw - 2 people', g: 'G4183' },
+  // GROUND-CEIL (Perf Lead 27 Dec, A0 + REDS: v2's boot rises): the tight ceiling (27_premises.js grLatticeMax) reads every raster tile under
+  // the airframe's box at the first ground ceiling and bakes the ones not cooked yet (grTileAt -> grBake): 9 terrainH a baked tile (the centre +
+  // 8 relief points; an empty tile returns before them) -> +188 = ~21 tiles, the same for the Cub and the Cessna. Once per boot per tile (grTiles,
+  // the 48 MB LRU): not per reset, not per plane unless its box reaches new tiles. The grHeight +40/+41 is not read from grLatticeMax by name: these
+  // rows stand on the counter-run FLYDIY_GROUNDCEIL=0 (Assist) taking all of it away; its cost there: the premises overlay's raster.bakeMs on vs off
+  { key: 'boot/garage:aircraft/world.terrainH', build: '*', rise: 188, why: 'GROUND-CEIL (Brutus-4 step 1, the user\'s yes 26 Dec): the tight ground ceiling (27_premises grLatticeMax) reads the raster tiles under the airframe\'s box at its first ceiling and bakes the uncooked ones (grTileAt -> grBake: 9 terrainH a baked tile, the centre and 8 relief points) - ~21 tiles, once per boot (the raster LRU keeps them; not per reset or plane)', g: 'GROUND-CEIL' },
+  { key: 'boot/garage:scripts/world.terrainH', build: '*', rise: 188, why: 'GROUND-CEIL (Brutus-4 step 1, the user\'s yes 26 Dec): the tight ground ceiling (27_premises grLatticeMax) reads the raster tiles under the airframe\'s box at its first ceiling and bakes the uncooked ones (grTileAt -> grBake: 9 terrainH a baked tile, the centre and 8 relief points) - ~21 tiles, once per boot (the raster LRU keeps them; not per reset or plane)', g: 'GROUND-CEIL' },
+  { key: 'boot/garage:aircraft/world.grHeight', build: 'cub', rise: 40, why: 'GROUND-CEIL: the same first ceiling (shown with the terrainH by the counter-run FLYDIY_GROUNDCEIL=0)', g: 'GROUND-CEIL' },
+  { key: 'boot/garage:aircraft/world.grHeight', build: 'cessna', rise: 41, why: 'GROUND-CEIL: the same first ceiling (shown with the terrainH by the counter-run FLYDIY_GROUNDCEIL=0)', g: 'GROUND-CEIL' },
 ];
 
 // ---- the census: one build, the page in node ---------------------------------------------------------------
