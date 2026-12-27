@@ -105,7 +105,9 @@ function sourceRows(S) {
   const bad = [];
   const need = (src, re, what) => { if (!re.test(S[src])) bad.push(src + ': ' + what); };
   need('garage', /const CAND_DIR = 'builds\/candidates\/'/, 'the pool is read from builds/candidates/');
-  need('garage', /fetch\(CAND_DIR \+ 'index\.json'\)/, 'the index is fetched from the repo folder');
+  // (PICADDR 27 Dec: the same file through the build's content address - fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(X) : X)),
+  // the plain path on an unbuilt page; the folder and the file unchanged)
+  need('garage', /fetch\((?:CAND_DIR \+ 'index\.json'|\(window\.FLYDIY_ADDR \? window\.FLYDIY_ADDR\(CAND_DIR \+ 'index\.json'\) : CAND_DIR \+ 'index\.json'\))\)/, 'the index is fetched from the repo folder');
   // PC6-LIVERIES (18 Nov): and with the card's own liveries, if it carries any (loadSpec's 6th argument)
   // RE-PINNED (REDS 6 Dec; LOAD-WAIT 76b1fd236, 2 Dec, the user's "wait feedback when loading a plane"): the candidate's load
   // opens the wait card first (c => { const w = waitOn(..); return fetch(..) }) and runs inside its go() - the same fetch, the
@@ -241,6 +243,7 @@ if (SELF) {
   red('the chooser lists the pool again', () => sourceRows(Object.assign({}, S, { np: S.np + '\ng.candidates().then(l => l.forEach(c => g.openCandidate(c)));' })));
   red('a map row without its picture', () => sourceRows(Object.assign({}, S, { map: S.map.replace("planeIc('design:' + L.design, ", "planeIc('', ") })));
   red('the Fleet pool group gone', () => sourceRows(Object.assign({}, S, { fleet: S.fleet.replace("'Candidates: built here, not yet certified'", "''") })));
+  red('the index fetched from no file (PICADDR: neither the plain nor the addressed read)', () => sourceRows(Object.assign({}, S, { garage: S.garage.split("CAND_DIR + 'index.json'").join("CAND_DIR + 'x.json'") })));
   red('the core names the pool', () => sourceRows(Object.assign({}, S, { core: S.core + "\nconst X = 'builds/candidates/a.json';" })));
   // (CANON-CLEAN 13 Nov: review/ may hold no plane - the breaks then run on a stand-in, so they are never inert)
   const RS = Object.keys(R.files).length ? R : { files: { 'stand_in.json': P.files[first] }, md: R.md + '\n| stand_in.json | a stand-in |\n' };
