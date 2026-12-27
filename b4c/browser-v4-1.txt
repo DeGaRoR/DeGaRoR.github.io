@@ -1,0 +1,15 @@
+# JOB browser-v4-1 (* A0 REDS 27 Dec, A0's order): the gates the node-only workers skipped because they LAUNCH THEIR OWN CHROME (playwright / CDP / headless), on Brutus-4 v4 = 1f54c4e357063b27a04859c06bb21b45ba1330f2 (claude/ci-input-brutus4-4). Only W1 has a Chrome. One gate at a time (--jobs=1), DMGGLASS first.
+# A gate that cannot read under SwiftShader must say so (NO VERDICT / N/A with its own line) - never a pass. Print each gate's whole GATE line and its FAIL/THREW rows.
+git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-4
+git checkout -q -f --detach 1f54c4e357063b27a04859c06bb21b45ba1330f2
+test "$(git rev-parse HEAD)" = 1f54c4e357063b27a04859c06bb21b45ba1330f2
+node tools/build.js   # testing only, NEVER commit
+head -2 tools/flight_core.js | grep body-sha256   # expect 7d3e4d33f5ac8ec5
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGGLASS
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=SPLAT
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COOKWAIT
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=LIVERYFRAME
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=PROGRAMS
+# out=claude/ci-results-browser-v4-1: push after EVERY gate. NO HELPER, OWN CONTAINER.
