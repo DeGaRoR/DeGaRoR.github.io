@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T13:56:00Z (UTC)
+- updated: 2026-12-27T14:12:16Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: fc-bootbisect-1 (alone)
-- last progress: 2026-12-27T13:56:00Z A0's CHANGE: reds-v3c-6 handed over (W7/W3); after the bisect, stand by; livery-ws665-1, eg-1, na-2 held
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T14:12:16Z fc-bootbisect-1 ended; standing by (A0)
 
 ## Queue (in order)
 RUNNING: fc-bootbisect-1 (* A0 REDS: which merge of P1..P22 adds the Cub's boot rise in terrainH / grHeight; a node census on the virtual clock) -> then STANDING BY for A0's next job (A0's CHANGE, 27 Dec ~14:0xZ).
