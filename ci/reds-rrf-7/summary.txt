@@ -1,5 +1,5 @@
-reds-rrf-7: line 12/14 done 00:26:12
-so far: 39 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] of 14; not run yet: BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME, PILOTMATRIX
+reds-rrf-7: line 13/14 done 00:26:40
+so far: 51 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] of 14; not run yet: PILOTMATRIX
 
 job: reds-rrf-7 (* A0 REDS, A0's assignment)
 ref: 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, the FROZEN reds release, sources only: line 1 builds, never committed) in /workspace/wtrrf
@@ -54,6 +54,18 @@ PODEDITOR        PASS       (line 11) GATE PODEDITOR: PASS
 HEADING          PASS       (line 11) GATE HEADING: PASS
 PATCHWORKER      PASS       (line 12) GATE PATCHWORKER: PASS
 DMGWALL          PASS       (line 12) GATE DMGWALL: PASS
+BOOT             PASS       (line 13) GATE BOOT: PASS
+STAND            PASS       (line 13) GATE STAND: PASS
+BEACON           PASS       (line 13) GATE BEACON: PASS
+SHADOWSKY        PASS       (line 13) GATE SHADOWSKY: PASS
+WS156            PASS       (line 13) GATE WS156: PASS
+RAIN             PASS       (line 13) GATE RAIN: PASS
+ENGINEDIALS      PASS       (line 13) GATE ENGINEDIALS: PASS
+COWL             PASS       (line 13) GATE COWL: PASS
+STOREDRAW        PASS       (line 13) GATE STOREDRAW: PASS
+PANEL            PASS       (line 13) GATE PANEL: PASS
+HANGAR           PASS       (line 13) GATE HANGAR: PASS
+OBSTFRAME        PASS       (line 13) GATE OBSTFRAME: PASS
 
 -- every FAIL row, word for word
 FLIGHTQ
