@@ -100,7 +100,8 @@ function check(app, say) {
   ok(!!(cpS && chS && turnM && dialM), '5 crashPose, chaseHdg, CHASE_TURN and the crash camera\'s dials found');
   if (cpS && chS && turnM && dialM) {
     const F = new Function('const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));\n' + cpS + '\n' + chS + '\nreturn { crashPose, chaseHdg, wrapPi };')();
-    const P = { k: +dialM[1], azMax: +dialM[2], elMax: +dialM[3], distK: +dialM[4], el0: +dialM[5], elTop: +dialM[6], clear: +dialM[7], pk: +dialM[8], drift: +dialM[9], still: +dialM[10] };
+    const treeM = /elTree: ([\d.]+), cutPad: ([\d.]+)/.exec(app);
+    const P = { elTree: treeM ? +treeM[1] : NaN, cutPad: treeM ? +treeM[2] : NaN, k: +dialM[1], azMax: +dialM[2], elMax: +dialM[3], distK: +dialM[4], el0: +dialM[5], elTop: +dialM[6], clear: +dialM[7], pk: +dialM[8], drift: +dialM[9], still: +dialM[10] };
     const TURN = +turnM[1], dt = 1 / 60, W = F.wrapPi;
     // the chase: the old (atan2 of the tail, every frame) against the new (held past 70 deg, the turn limited as flCamera does)
     const chase = att => { let H = null, po = null, mo = 0, mn = 0, jumps = 0;
@@ -136,9 +137,31 @@ function check(app, say) {
       const qx = px + dx * u - 10, qz = pz + dz * u, qy = py + (y - py) * u; return u > 0.08 && qx * qx + qz * qz < 4 * 4 && qy > 0 && qy < 12; };
     const Tr = { p: [0, 1, 0], az: 0, el: 0.32, dist: P.distK * D, dir: 0, stillT: 0 }; let blockedAt = 0, tm = 0;
     for (let i = 0; i < 300; i++) { tm += dt; const ask = tm >= 0.2; if (ask) tm = 0;
-      F.crashPose(Tr, { p: [0, 1, 0], sp: 0, r: 4, D, g: G, block: ask ? tree(0, 1, 0) : null, hand: false }, P, dt);
+      F.crashPose(Tr, { p: [0, 1, 0], sp: 1, r: 4, D, g: G, block: ask ? tree(0, 1, 0) : null, hand: false }, P, dt);   // (sp 1: still settling - no drift carrying the eye off the tree's line)
       if (i > 260 && tree(0, 1, 0)(Tr.p[0] + Tr.dist * Math.cos(Tr.el) * Math.cos(Tr.az), Tr.p[1] + Tr.dist * Math.sin(Tr.el), Tr.p[2] + Tr.dist * Math.cos(Tr.el) * Math.sin(Tr.az))) blockedAt++; }
-    ok(blockedAt === 0 && Tr.el > 0.5, '5 a tree between the eye and the wreck: the eye slides up until it sees past the crown (asked ~5 Hz, held between)', 'el ' + Tr.el.toFixed(2) + ', frames still behind the crown ' + blockedAt);
+    ok(Number.isFinite(P.elTree) && P.elTree < P.elTop && Tr.el > P.el0 + 0.2 && Tr.el <= P.elTree + 1e-6 && Tr.cut === true,
+      '5 a tree between the eye and the wreck: the eye rises to elTree at most (not over the canopy) and asks the cut (B22b: a wreck under the crowns is not seen from above them)',
+      'el ' + Tr.el.toFixed(2) + ' (elTree ' + P.elTree + '), cut ' + Tr.cut + ', frames behind the crown ' + blockedAt);
+    // the same tree 20 m off to the side: no rise, no cut
+    const side = (px, py, pz) => (x, y, z) => { const dx = x - px, dz = z - pz, L2 = dx * dx + dz * dz, u = Math.max(0, Math.min(1, ((10 - px) * dx + (20 - pz) * dz) / L2));
+      const qx = px + dx * u - 10, qz = pz + dz * u - 20, qy = py + (y - py) * u; return u > 0.08 && qx * qx + qz * qz < 4 * 4 && qy > 0 && qy < 12; };
+    const Ts = { p: [0, 1, 0], az: 0, el: 0.32, dist: P.distK * D, dir: 0, stillT: 0 }; tm = 0;
+    for (let i = 0; i < 300; i++) { tm += dt; const ask = tm >= 0.2; if (ask) tm = 0; F.crashPose(Ts, { p: [0, 1, 0], sp: 1, r: 4, D, g: G, block: ask ? side(0, 1, 0) : null, hand: false }, P, dt); }
+    ok(Math.abs(Ts.el - P.el0) < 0.01 && !Ts.cut, '5 a tree off to the side: no rise, no cut', 'el ' + Ts.el.toFixed(2) + ', cut ' + Ts.cut);
+    // a 6 m bank AND a tree: the ground still lifts the eye past elTree (the cut is for the crowns only)
+    const Gb = { p: [0, 1, 0], az: 0, el: 0.1, dist: D, dir: 0, stillT: 0 }; tm = 0;
+    for (let i = 0; i < 300; i++) { tm += dt; const ask = tm >= 0.2; if (ask) tm = 0; F.crashPose(Gb, { p: [0, 1, 0], sp: 0, r: 4, D, g: x => (x > 4 ? 8 : 0), block: ask ? side(0, 1, 0) : null, hand: false }, P, dt); }
+    ok(Gb.p[1] + Gb.dist * Math.sin(Gb.el) >= 8 + P.clear - 0.3, '5 a bank behind the wreck still lifts the eye over it (to elTop if need be)', 'el ' + Gb.el.toFixed(2));
+  }
+  // 5b. the near plane: set by the crash camera only above CAM_NEAR, given back only if it set it
+  const cnS = grabFn('function crashNear(');
+  ok(!!cnS, '5b crashNear found');
+  if (cnS) {
+    const N = new Function('let near = 0.5; const CAM_NEAR = 0.5, CRASH_CAM = { near: 0 }; const setNear = n => { near = n; };\n' + cnS + '\nreturn { crashNear, get near() { return near; }, set near(v) { near = v; }, C: CRASH_CAM };')();
+    N.crashNear(7.2); const a1 = N.near; N.crashNear(7.6); const a2 = N.near; N.crashNear(0); const a3 = N.near;
+    N.near = 0.06; N.crashNear(0); const a4 = N.near; N.crashNear(0.3); const a5 = N.near;
+    ok(a1 === 7.2 && a2 === 7.6 && a3 === 0.5 && a4 === 0.06 && a5 === 0.06, '5b the cut set and followed, CAM_NEAR given back; a near the wheel set (0.06) left alone, none under CAM_NEAR',
+      [a1, a2, a3, a4, a5].join(' / '));
   }
   // 6. the wiring
   const cf = bodyAt(app, 'function crashCamFrame(yU, D)'), fc = bodyAt(app, 'function flCamera()');
@@ -152,6 +175,8 @@ function check(app, say) {
   ok(/if \(cam\.mode === 'chase' \|\| cam\.mode === 'wing'\) azT = az \+ wrapPi\(azT - az\);/.test(app) && /flChaseH = flChaseH == null \? h : flChaseH \+ Math\.max\(-CHASE_TURN/.test(app), '6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN');
   const tb = bodyAt(app, 'function crashTreeBlock(px, py, pz)');
   ok(!!tb && /world\.treeHits/.test(tb) && /R = Math\.max\(1\.5, \(top - foot\) \/ 3\)/.test(tb) && /block: askTrees \? crashTreeBlock\(/.test(app) && /S\.treeT >= 0\.2/.test(app), '6 the trees: world.treeHits\' drawn trunks as crown cylinders, asked ~5 Hz');
+  ok(!!cf && /crashNear\(S\.cut && !C\.hand \? S\.dist - r - C\.cutPad : 0\);/.test(cf), '6 B22b: the cut while S.cut and the eye its own, short of the wreck by its half size and cutPad');
+  ok(!!cf && /'tower'\) \{ crashNear\(0\); return false; \}/.test(cf) && /C\.hand = null; crashNear\(0\); return false; \}/.test(cf) && /if \(!C\.S\) crashNear\(0\);/.test(cf), '6 B22b: CAM_NEAR given back on a view of its own, on flying on, with no crash camera');
   return fails;
 }
 
@@ -177,13 +202,19 @@ if (SELF) {
   trial('a chase that follows the tail through the vertical', a => a.replace('if (Math.abs(xA[1]) > 0.94 && prev != null && Number.isFinite(prev)) return prev;', ''));
   trial('a chase turn without its limit', a => a.replace('const CHASE_TURN = 2.5;', 'const CHASE_TURN = 250;'));
   trial('a crash eye without its speed limit', a => a.replace('const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = vmax * dt;', 'const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = 1e9;'));
-  trial('a crash eye that ignores the ground', a => a.replace('if ((!I.g || y >= I.g(x, z) + P.clear)', 'if ((true)'));
+  trial('a crash eye that ignores the ground', a => a.replace('const gnd = !!I.g && y < I.g(x, z) + P.clear,', 'const gnd = false,'));
   trial('a crash eye that turns under the hand', a => a.replace('if (!I.hand) { S.az = lim(', '{ S.az = lim('));
   trial('the crash camera after the chase', a => a.replace("    if (!DMc && crashCamFrame(yU, D)) return;   // B22: the calm crash camera\n", ''));
   trial('a crash eye that rolls', a => a.replace('dist = distT = S.dist; camera.up.set(0, 1, 0); }', 'dist = distT = S.dist; }'));
   trial('the hand that leaves the crash camera on', a => a.replace(' if (CRASH_CAM.S && !CRASH_CAM.hand) CRASH_CAM.hand = kind;', ''));
-  trial('a crash eye that ignores the trees', a => a.replace('&& !(I.block && I.block(x, y, z))) break;', ') break;'));
+  trial('a crash eye that ignores the trees', a => a.replace('tree = !gnd && !!I.block && I.block(x, y, z);', 'tree = false;'));
   trial('a tree floor forgotten between the tree frames', a => a.replace('let elT = I.block ? P.el0 : Math.max(P.el0, S.elTree || 0);', 'let elT = P.el0;'));
+  trial('a tree that never asks the cut', a => a.replace('if (tree && elT >= P.elTree) { cut = true; break; }', 'if (tree && elT >= P.elTree) { break; }'));
+  trial('a tree that lifts the eye over the canopy again', a => a.replace('elT = Math.min(gnd ? P.elTop : Math.max(P.elTree, elT), elT + 0.12);', 'elT = Math.min(P.elTop, elT + 0.12);'));
+  trial('the near kept on a view of its own', a => a.replace("'tower') { crashNear(0); return false; }", "'tower') { return false; }"));
+  trial('the cut under the hand', a => a.replace('crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);', 'crashNear(S.cut ? S.dist - r - C.cutPad : 0);'));
+  trial('a cut that eats the wreck', a => a.replace('crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);', 'crashNear(S.cut && !C.hand ? S.dist + r : 0);'));
+  trial('a crashNear that gives back a near it never set', a => a.replace('if (want === C.near) return;\n    if (want) setNear(want); else if (C.near) setNear(CAM_NEAR);', 'if (want) setNear(want); else setNear(CAM_NEAR);'));
   console.log(missed ? '  SELFTEST FAILED (' + missed + ' missed)' : '  selftest: every rule discriminates');
   if (missed) fails++;
 }

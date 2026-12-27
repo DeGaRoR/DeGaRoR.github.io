@@ -7575,7 +7575,8 @@
   // over 1.5 s. ?crashcam=0 = the camera as before. crashPose and chaseHdg are pure (GATE CRASHCAM runs them on tumbles)
   const CRASH_CAM = { on: !(typeof location !== 'undefined' && /[?&]crashcam=0(&|$)/.test(location.search || '')),
     k: 2.2, azMax: 0.5, elMax: 0.5, distK: 1.5, el0: 0.32, elTop: 1.2, clear: 2.5, pk: 4, drift: 0.14, still: 0.6, blend: 1.5,
-    S: null, hand: null, travel: null, out: 0, outT: 0, from: null };
+    elTree: 0.75, cutPad: 0.5,
+    S: null, hand: null, travel: null, out: 0, outT: 0, from: null, near: 0 };
   const wrapPi = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
   // the pose: S { p (the eye's point), az, el, dist, dir (the held direction), stillT }, I { p (the piece's centre), sp (its
   // speed), r (its half size), D (the chase distance), g(x, z) (the ground, or null), block(x, y, z) (a tree in the way, or
@@ -7588,12 +7589,15 @@
     const lim = (x, x0, vmax) => { const d = (x - x0) * (1 - Math.exp(-P.k * dt)), m = vmax * dt; return x0 + Math.max(-m, Math.min(m, d)); };
     const distT = Math.max(P.distK * I.D, 3 * I.r);
     let elT = I.block ? P.el0 : Math.max(P.el0, S.elTree || 0);        // (the trees are asked ~5 Hz: between, their last answer is the floor)
+    let cut = I.block ? false : !!S.cut;
     for (let k = 0; k < 8; k++) {                                       // the ground or a tree between: higher, a step at a time
       const c = Math.cos(elT), x = S.p[0] + distT * c * Math.cos(S.az), y = S.p[1] + distT * Math.sin(elT), z = S.p[2] + distT * c * Math.sin(S.az);
-      if ((!I.g || y >= I.g(x, z) + P.clear) && !(I.block && I.block(x, y, z))) break;
-      elT = Math.min(P.elTop, elT + 0.12);
+      const gnd = !!I.g && y < I.g(x, z) + P.clear, tree = !gnd && !!I.block && I.block(x, y, z);
+      if (!gnd && !tree) break;
+      if (tree && elT >= P.elTree) { cut = true; break; }              // B22b: a wreck under the crowns is not seen from over them - the near plane cuts them
+      elT = Math.min(gnd ? P.elTop : Math.max(P.elTree, elT), elT + 0.12);
     }
-    if (I.block) S.elTree = elT;
+    if (I.block) { S.elTree = elT; S.cut = cut; }
     if (!I.hand) { S.az = lim(S.az + wrapPi(S.dir - S.az), S.az, P.azMax); S.el = lim(elT, S.el, P.elMax); S.dist = lim(distT, S.dist, P.distK * 6); }
     return S;
   }
@@ -23051,10 +23055,21 @@
       return false;
     };
   }
+  // B22b (the user's trees, A0 27 Dec: 'from 3 s on the player sees nothing but leaves'): a wreck under the crowns, the eye
+  // risen to elTree and a tree still between - THE NEAR PLANE CUTS THE CROWNS AWAY: nothing nearer than the wreck's front (its
+  // distance less its half size less cutPad) is drawn while the crash camera holds the eye; CAM_NEAR given back on every way
+  // out (a view of its own, the hand, it flies on, a new flight) - and only a near this camera set (C.near)
+  function crashNear(n) {
+    const C = CRASH_CAM, want = n > CAM_NEAR ? n : 0;
+    if (want === C.near) return;
+    if (want) setNear(want); else if (C.near) setNear(CAM_NEAR);
+    C.near = want;
+  }
   function crashCamFrame(yU, D) {
     const C = CRASH_CAM, fd = frameDt() > 1e-4 ? frameDt() : 1 / 60;
     if (C.S && sim.t < C.S.t0 - 0.05) { C.S = null; C.hand = null; C.out = 0; }      // a new flight (the clock went back): no camera of the old crash
-    if (!C.on || driveOn() || cam.mode === 'cockpit' || cam.mode === 'free' || cam.mode === 'tower') return false;
+    if (!C.on || driveOn() || cam.mode === 'cockpit' || cam.mode === 'free' || cam.mode === 'tower') { crashNear(0); return false; }
+    if (!C.S) crashNear(0);
     const crashed = !!(flDmg && flDmg.crashed), agl = hudAgl(), onBack = agl < 6 && yU[1] < 0.2;
     if (!C.S) {
       const v = sim.cgVel ? sim.cgVel() : null;   // the travel BEFORE the hit: kept every frame it was flying
@@ -23068,11 +23083,12 @@
     const sp = Math.hypot(ccP[0] - S.last[0], ccP[1] - S.last[1], ccP[2] - S.last[2]) / fd; S.last[0] = ccP[0]; S.last[1] = ccP[1]; S.last[2] = ccP[2];
     // it flies on (no crash verdict, upright, 10 m up for a second): the chase back over C.blend s
     S.fly = (!crashed && yU[1] > 0.5 && agl > 10) ? S.fly + fd : 0;
-    if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; return false; }
+    if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; crashNear(0); return false; }
     const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
     S.treeT = (S.treeT || 0) + fd; const askTrees = S.treeT >= 0.2; if (askTrees) S.treeT = 0;   // the trees ~5 Hz
     crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
     target.set(S.p[0], S.p[1], S.p[2]);
+    crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);                                         // B22b: the crowns between cut away (the eye stays)
     if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
     else { S.az = az; S.el = el; S.dist = dist; }                                                    // the player's: it only follows the piece
     return true;
