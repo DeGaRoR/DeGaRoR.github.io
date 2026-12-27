@@ -4,3 +4,5 @@ LINE 2/5 start 07:59:46: node tools/build.js   # testing only, never commit
 LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 LINE 3/5 start 07:59:51: node tools/run_gates.js --no-build --jobs=2 --verbose --only=TREES,COVER
 LINE 3 exit 0 | memory kills 0 | GATE lines: 2
+LINE 4/5 start 08:00:45: node tools/run_gates.js --no-build --jobs=1 --verbose --only=WATERDAMP   # ALONE (a timing row): nothing else running
+LINE 4 exit 0 | memory kills 0 | GATE lines: 1
