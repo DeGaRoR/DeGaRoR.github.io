@@ -1,2 +1,2 @@
-NO VERDICT noseleg-flown-1: job.sh exit 127 wrote no summary (see job_stdout.txt, steps.txt)
-DONE-SUM
+QUEUED AGAIN noseleg-flown-1 on WORKER-4 at 01:22Z: try 1 (01:21Z) was MY FAULT and is void. My script took the input SHA from FETCH_HEAD, which another fetch on this machine had just set to an unrelated branch (0407a650c8), so job.sh was not on that tree (exit 127 at once, nothing ran). Its files are in try1_wrong_tree/. The rerun pins the input to 7f9b783704509d336c546b7f27cbc5480c58fd31 and checks HEAD.
+recut4-merge-2 had already started (Pilot needs it by 09:00), so this runs right after it, ahead of reds-sb-1, reds-plk-1, reds-na-1, planes-dc3name-g1.
