@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T03:20:57Z (UTC)
+- updated: 2026-12-27T03:48:26Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-plk-6 HERE
-- last progress: 03:20Z standyield2-proof queued after pd-1
+- last progress: 03:48Z container restarted 03:46Z: plk-6 resumed at L12 (same build); chains re-armed
 - queue: reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): RUNNING HERE since 02:22Z; IMPSHARE = SKIPPED-BROWSER
 reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on a5cafac844 (moved from c0b8791023; lists 1c743c701f), 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
