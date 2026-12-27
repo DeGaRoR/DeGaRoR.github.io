@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-27T19:48:36Z
+2026-12-27T19:49:30Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-4 (A0 REDS, the 28 Dec trial merge 290ea1bc4f = d33a + 20 readies, the last swap tonight, COMMITHYGIENE + build + 60 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-5 (A0 REDS, the 28 Dec trial merge c77e549432 = d33a + 21 readies, COMMITHYGIENE + build + 61 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 13:06Z ws629-1 retry DROPPED (World), replaced by ws629-2 (cb75104780) in its place
 - 13:24Z boxlive-1 CANCELLED before start (World water/A0: moved to WORKER-10)
 - undo26-1 DONE (WORKER-4, Garage phone UI): card = base on all 7 gates (PHONETAP FAIL 2 both: no GPU); HISTPENDING NO VERDICT (check prints PASS, exit 0, but no GATE line), raw check exit 0
 - deform-dmgm2 FAILED (WORKER-4, Deform): DMGMEMBERS FAIL 94/96: half-strength bench red on Cub (14.91 g) and Jodel (8.36 g); metal Cessna now ok (5.13 g)
@@ -56,3 +55,4 @@ planes-wbstudy-2 DROPPED 18:27Z by A0 REDS (never started here; to be re-placed 
 t28-trial-1 REPLACED 19:23Z by t28-trial-2 (A0 REDS), never started
 t28-trial-2 REPLACED 19:36Z by t28-trial-3 (A0 REDS), never started
 t28-trial-3 REPLACED 19:48Z by t28-trial-4 (A0 REDS), never started
+t28-trial-4 REPLACED 19:49Z by t28-trial-5 (A0 REDS), never started
