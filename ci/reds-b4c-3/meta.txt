@@ -10,3 +10,4 @@ out: claude/ci-results-reds-b4c-3
 10:40:13 line 7 exit 1 2437 s
 10:56:02 line 8 exit 0 947 s
 11:39:24 line 9 exit 1 2599 s
+11:39:34 STOPPED after line 9 by A0 REDS (NEW ORDER, Brutus-4 v3: the spawn grace left the release); lines 10-14 not run here: they move to v3
