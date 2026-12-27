@@ -1,0 +1,1385 @@
+{
+ "builds/cub_2026-09-20_corrected.json": {
+  "name": "piperCub",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  },
+  "post": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  }
+ },
+ "builds/jodel_2026-09-20_corrected.json": {
+  "name": "jodelD112",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5334078811410423,
+   "cabin.h": 1.04683717817479,
+   "cabin.len": 0.1625545524645866,
+   "fuselage.tailArm": 3.97380467,
+   "tail.hX": 3.9387011153520772,
+   "tail.vX": 3.942802813155811,
+   "maxYt": 1.04683717817479
+  },
+  "post": {
+   "cabin.halfW": 0.5334078811410423,
+   "cabin.h": 1.04683717817479,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 3.97380467,
+   "tail.hX": 3.9387011153520772,
+   "tail.vX": 3.942802813155811,
+   "maxYt": 1.04683717817479
+  }
+ },
+ "builds/player/chinook_modified_2026-12-04.json": {
+  "name": "chinook_modified_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.4057451652319368,
+   "cabin.h": 1.2380961701524216,
+   "cabin.len": 0.8791,
+   "fuselage.tailArm": 4.790112174999999,
+   "tail.hX": 4.53936199950592,
+   "tail.vX": 4.327829304659348,
+   "maxYt": 1.2380961701524216
+  },
+  "post": {
+   "cabin.halfW": 0.4057451652319368,
+   "cabin.h": 1.2380961701524216,
+   "cabin.len": 0.8791,
+   "fuselage.tailArm": 4.790112174999999,
+   "tail.hX": 4.53936199950592,
+   "tail.vX": 4.327829304659348,
+   "maxYt": 1.2380961701524216
+  }
+ },
+ "builds/candidates/stearman_2026-10.json": {
+  "name": "Stearman (round body, open cockpits)",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5427172826020066,
+   "cabin.h": 1.0603195816927053,
+   "cabin.len": 1.0653500000000002,
+   "fuselage.tailArm": 5.922750000000001,
+   "tail.hX": 5.524422888058586,
+   "tail.vX": 5.856051557352693,
+   "maxYt": 1.041053573829605
+  },
+  "post": {
+   "cabin.halfW": 0.5427172826020066,
+   "cabin.h": 1.0603195816927053,
+   "cabin.len": 1.0653500000000002,
+   "fuselage.tailArm": 5.922750000000001,
+   "tail.hX": 5.524422888058586,
+   "tail.vX": 5.856051557352693,
+   "maxYt": 1.041053573829605
+  }
+ },
+ "builds/candidates/tigermoth_2026-10.json": {
+  "name": "Tiger Moth (round body, open cockpits)",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.38821547863660627,
+   "cabin.h": 0.9266116097035018,
+   "cabin.len": 0.9387000000000001,
+   "fuselage.tailArm": 5.140499999999999,
+   "tail.hX": 5.1872629097403715,
+   "tail.vX": 5.20328215716556,
+   "maxYt": 0.9345840583288929
+  },
+  "post": {
+   "cabin.halfW": 0.38821547863660627,
+   "cabin.h": 0.9266116097035018,
+   "cabin.len": 0.9387000000000001,
+   "fuselage.tailArm": 5.140499999999999,
+   "tail.hX": 5.1872629097403715,
+   "tail.vX": 5.20328215716556,
+   "maxYt": 0.9345840583288929
+  }
+ },
+ "builds/candidates/camel_2026-10.json": {
+  "name": "Camel (round body, open cockpit)",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.4264802750206217,
+   "cabin.h": 0.9824849599419718,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 4.1869,
+   "tail.hX": 4.293749804955883,
+   "tail.vX": 4.24744614837342,
+   "maxYt": 0.9875463516336893
+  },
+  "post": {
+   "cabin.halfW": 0.4264802750206217,
+   "cabin.h": 0.9824849599419718,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.1869,
+   "tail.hX": 4.293749804955883,
+   "tail.vX": 4.24744614837342,
+   "maxYt": 0.9875463516336893
+  }
+ },
+ "builds/candidates/dc3_2026-10.json": {
+  "name": "DC-3 (full size)",
+  "loadErrors": 0,
+  "genBigPre": true,
+  "genBigPost": true,
+  "pre": {
+   "cabin.halfW": 1.0060981277536192,
+   "cabin.h": 2.626498887000386,
+   "cabin.len": 8.904,
+   "fuselage.tailArm": 16.695999999999998,
+   "tail.hX": 15.88380154970703,
+   "tail.vX": 14.873354062588058,
+   "maxYt": 2.317607903499457
+  },
+  "post": {
+   "cabin.halfW": 1.0060981277536192,
+   "cabin.h": 2.626498887000386,
+   "cabin.len": 8.904,
+   "fuselage.tailArm": 16.695999999999998,
+   "tail.hX": 15.88380154970703,
+   "tail.vX": 14.873354062588058,
+   "maxYt": 2.317607903499457
+  }
+ },
+ "builds/pa18_floats_2026-10-23.json": {
+  "name": "build",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  },
+  "post": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  }
+ },
+ "builds/candidates/superpetrel_V4_2.json": {
+  "name": "superpetrel_V4_2.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5854075446782073,
+   "cabin.h": 1.0951273218164541,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 4.924212174999999,
+   "tail.hX": 5.003132289999885,
+   "tail.vX": 4.576663449261395,
+   "maxYt": 1.085186339058808
+  },
+  "post": {
+   "cabin.halfW": 0.5854075446782073,
+   "cabin.h": 1.0951273218164541,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.924212174999999,
+   "tail.hX": 5.003132289999885,
+   "tail.vX": 4.576663449261395,
+   "maxYt": 1.085186339058808
+  }
+ },
+ "builds/candidates/ruckus_std_2026-11-09.json": {
+  "name": "Ruckus (standard)",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.1944941020104683,
+   "cabin.h": 1.2795172607555951,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 3.767227175,
+   "tail.hX": 3.77174338732378,
+   "tail.vX": 3.6145999189775355,
+   "maxYt": 0.9742897092445695
+  },
+  "post": {
+   "cabin.halfW": 0.28,
+   "cabin.h": 1.2795172607555951,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 3.767227175,
+   "tail.hX": 3.77174338732378,
+   "tail.vX": 3.6145999189775355,
+   "maxYt": 0.9742897092445695
+  }
+ },
+ "builds/candidates/ruckus_2026-11-09.json": {
+  "name": "Ruckus",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.1944941020104683,
+   "cabin.h": 1.2795172607555951,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 3.767227175,
+   "tail.hX": 3.765919744414253,
+   "tail.vX": 3.6145999189775355,
+   "maxYt": 0.9742897092445695
+  },
+  "post": {
+   "cabin.halfW": 0.28,
+   "cabin.h": 1.2795172607555951,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 3.767227175,
+   "tail.hX": 3.765919744414253,
+   "tail.vX": 3.6145999189775355,
+   "maxYt": 0.9742897092445695
+  }
+ },
+ "builds/candidates/carbon_cub_ss.json": {
+  "name": "STOL Cub",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.3719089224953644,
+   "cabin.h": 1.3049193735685662,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.047923590676575,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.0853851943618467
+  },
+  "post": {
+   "cabin.halfW": 0.3719089224953644,
+   "cabin.h": 1.3049193735685662,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.047923590676575,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.0853851943618467
+  }
+ },
+ "builds/cessna172r_2026-11-08.json": {
+  "name": "Cessna 172",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5452242950715709,
+   "cabin.h": 1.295481252249992,
+   "cabin.len": 0.7003000000000001,
+   "fuselage.tailArm": 5.6396500000000005,
+   "tail.hX": 5.602366055482788,
+   "tail.vX": 5.616821826395668,
+   "maxYt": 1.160491621965408
+  },
+  "post": {
+   "cabin.halfW": 0.5452242950715709,
+   "cabin.h": 1.295481252249992,
+   "cabin.len": 0.7003000000000001,
+   "fuselage.tailArm": 5.6396500000000005,
+   "tail.hX": 5.602366055482788,
+   "tail.vX": 5.616821826395668,
+   "maxYt": 1.160491621965408
+  }
+ },
+ "builds/candidates/electric_trainer.json": {
+  "name": "Electric trainer",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5177234286039557,
+   "cabin.h": 1.01469220279406,
+   "cabin.len": 0.08940000000000015,
+   "fuselage.tailArm": 4.600375,
+   "tail.hX": 4.720506199282569,
+   "tail.vX": 4.731180402266939,
+   "maxYt": 0.9871801305376557
+  },
+  "post": {
+   "cabin.halfW": 0.5177234286039557,
+   "cabin.h": 1.01469220279406,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.600375,
+   "tail.hX": 4.720506199282569,
+   "tail.vX": 4.731180402266939,
+   "maxYt": 0.9871801305376557
+  }
+ },
+ "bugReports/cessnaFloatsWOrks.json": {
+  "name": "cessnaFloatsWOrks",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5924077779078879,
+   "cabin.h": 1.5103374513171193,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.340068190527831,
+   "maxYt": 1.501328981758137
+  },
+  "post": {
+   "cabin.halfW": 0.5924077779078879,
+   "cabin.h": 1.5103374513171193,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.340068190527831,
+   "maxYt": 1.501328981758137
+  }
+ },
+ "builds/rufus_2026-10-18_certified.json": {
+  "name": "build",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.28403255528280336,
+   "cabin.h": 1.293524875,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 4.536812175,
+   "tail.hX": 4.529883575838966,
+   "tail.vX": 4.303398549082497,
+   "maxYt": 1.292116567530547
+  },
+  "post": {
+   "cabin.halfW": 0.28403255528280336,
+   "cabin.h": 1.293524875,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.536812175,
+   "tail.hX": 4.529883575838966,
+   "tail.vX": 4.303398549082497,
+   "maxYt": 1.292116567530547
+  }
+ },
+ "builds/cub_2026-09-20.json": {
+  "name": "Client Cub",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  },
+  "post": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  }
+ },
+ "builds/candidates/Twin_busher_floats_4b.json": {
+  "name": "Twin busher floats 4b",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.49541891522448667,
+   "cabin.h": 1.2947109709799514,
+   "cabin.len": 0.8269500000000003,
+   "fuselage.tailArm": 1.8475,
+   "tail.hX": 6.064282020133896,
+   "tail.vX": 6.0753179315747445,
+   "maxYt": 1.2894240465033229
+  },
+  "post": {
+   "cabin.halfW": 0.49541891522448667,
+   "cabin.h": 1.2947109709799514,
+   "cabin.len": 0.8269500000000003,
+   "fuselage.tailArm": 2,
+   "tail.hX": 6.064282020133896,
+   "tail.vX": 6.0753179315747445,
+   "maxYt": 1.2894240465033229
+  }
+ },
+ "builds/candidates/stol_cub_showcase.json": {
+  "name": "STOL Cub",
+  "loadErrors": 1,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.034847590462952,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  },
+  "post": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.034847590462952,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  }
+ },
+ "builds/candidates/ugly_bi.json": {
+  "name": "ugly bi",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5892489495163247,
+   "cabin.h": 1.293524875,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 4.063204669999999,
+   "tail.hX": 4.05142664114849,
+   "tail.vX": 3.960115512191961,
+   "maxYt": 1.2701029580079113
+  },
+  "post": {
+   "cabin.halfW": 0.5892489495163247,
+   "cabin.h": 1.293524875,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.063204669999999,
+   "tail.hX": 4.05142664114849,
+   "tail.vX": 3.960115512191961,
+   "maxYt": 1.2701029580079113
+  }
+ },
+ "builds/candidates/mosquito.json": {
+  "name": "mosquito",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.43156763333340437,
+   "cabin.h": 1.2181930148795326,
+   "cabin.len": 1.0072710800000002,
+   "fuselage.tailArm": 4.482582009,
+   "tail.hX": 4.613143584267883,
+   "tail.vX": 4.596930625394073,
+   "maxYt": 0.933665177397632
+  },
+  "post": {
+   "cabin.halfW": 0.43156763333340437,
+   "cabin.h": 1.2181930148795326,
+   "cabin.len": 1.0072710800000002,
+   "fuselage.tailArm": 4.482582009,
+   "tail.hX": 4.613143584267883,
+   "tail.vX": 4.596930625394073,
+   "maxYt": 0.933665177397632
+  }
+ },
+ "builds/candidates/build_v8_pusher_2026-09-11.json": {
+  "name": "pusherLight",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.2854079593035035,
+   "cabin.h": 1.2452947155608696,
+   "cabin.len": 0.1192000000000002,
+   "fuselage.tailArm": 4.790112174999999,
+   "tail.hX": 4.752297137636108,
+   "tail.vX": 4.4337256544701695,
+   "maxYt": 0.3583752164192203
+  },
+  "post": {
+   "cabin.halfW": 0.2854079593035035,
+   "cabin.h": 1.2452947155608696,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.790112174999999,
+   "tail.hX": 4.752297137636108,
+   "tail.vX": 4.4337256544701695,
+   "maxYt": 0.3583752164192203
+  }
+ },
+ "builds/candidates/flydiy-build": {
+  "error": "file missing on this tree"
+ },
+ "(4).json": {
+  "error": "file missing on this tree"
+ },
+ "builds/candidates/B-ITES.json": {
+  "name": "B-ITES",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.531128574462324,
+   "cabin.h": 1.1621689682032006,
+   "cabin.len": 0.14900000000000002,
+   "fuselage.tailArm": 4.30905467,
+   "tail.hX": 4.403842051428718,
+   "tail.vX": 3.9842238271232024,
+   "maxYt": 1.1629981033140933
+  },
+  "post": {
+   "cabin.halfW": 0.531128574462324,
+   "cabin.h": 1.1621689682032006,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.30905467,
+   "tail.hX": 4.403842051428718,
+   "tail.vX": 3.9842238271232024,
+   "maxYt": 1.1629981033140933
+  }
+ },
+ "builds/candidates/build_v7_ultralight_2026-09-05_floats.json": {
+  "name": "flydiy-build",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.29315267330704287,
+   "cabin.h": 1.293524875,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 4.536812175,
+   "tail.hX": 4.529883575838966,
+   "tail.vX": 4.303398549082497,
+   "maxYt": 1.27463766974335
+  },
+  "post": {
+   "cabin.halfW": 0.29315267330704287,
+   "cabin.h": 1.293524875,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.536812175,
+   "tail.hX": 4.529883575838966,
+   "tail.vX": 4.303398549082497,
+   "maxYt": 1.27463766974335
+  }
+ },
+ "builds/candidates/pawnee": {
+  "error": "file missing on this tree"
+ },
+ "(1).json": {
+  "error": "file missing on this tree"
+ },
+ "builds/candidates/sailPlane.json": {
+  "name": "sailPlane",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.36701495431335873,
+   "cabin.h": 0.9933377401018542,
+   "cabin.len": 0.8151499999999998,
+   "fuselage.tailArm": 4.300956356274999,
+   "tail.hX": 4.463813520432968,
+   "tail.vX": 4.02987814119105,
+   "maxYt": 0.9623151726223615
+  },
+  "post": {
+   "cabin.halfW": 0.36701495431335873,
+   "cabin.h": 0.9933377401018542,
+   "cabin.len": 0.8151499999999998,
+   "fuselage.tailArm": 4.300956356274999,
+   "tail.hX": 4.463813520432968,
+   "tail.vX": 4.02987814119105,
+   "maxYt": 0.9623151726223615
+  }
+ },
+ "builds/cessna172r_floats_2026-11-08.json": {
+  "error": "file missing on this tree"
+ },
+ "builds/player/skymaster_2026-12-21.json": {
+  "name": "Russian Skymaster",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5783344353773346,
+   "cabin.h": 1.375297102812601,
+   "cabin.len": 0.85675,
+   "fuselage.tailArm": 1.8996499999999998,
+   "tail.hX": 5.242572209042473,
+   "tail.vX": 4.1135401068245745,
+   "maxYt": "no profile"
+  },
+  "post": {
+   "cabin.halfW": 0.5783344353773346,
+   "cabin.h": 1.375297102812601,
+   "cabin.len": 0.85675,
+   "fuselage.tailArm": 2,
+   "tail.hX": 5.242572209042473,
+   "tail.vX": 4.1135401068245745,
+   "maxYt": "no profile"
+  }
+ },
+ "builds/candidates/cub_chord160.json": {
+  "name": "piperCub",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  },
+  "post": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  }
+ },
+ "builds/candidates/pa18_floats_chord160.json": {
+  "name": "build",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  },
+  "post": {
+   "cabin.halfW": 0.371911655568052,
+   "cabin.h": 1.3048818182739685,
+   "cabin.len": 1.31356348,
+   "fuselage.tailArm": 5.01295932,
+   "tail.hX": 5.066873528497009,
+   "tail.vX": 5.009629253510773,
+   "maxYt": 1.085347639067249
+  }
+ },
+ "builds/archaeopteryx_2026-11-10.json": {
+  "name": "Archaeopteryx",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.2891882838078095,
+   "cabin.h": 1.0383618996856645,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 5.114932175,
+   "tail.hX": 4.788059488994046,
+   "tail.vX": 5.084058049036313,
+   "maxYt": 1.137586984376251
+  },
+  "post": {
+   "cabin.halfW": 0.2891882838078095,
+   "cabin.h": 1.0383618996856645,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 5.114932175,
+   "tail.hX": 4.788059488994046,
+   "tail.vX": 5.084058049036313,
+   "maxYt": 1.137586984376251
+  }
+ },
+ "builds/candidates/jodel_geo.json": {
+  "name": "jodelD112",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5337008337921904,
+   "cabin.h": 1.048077362277796,
+   "cabin.len": 0.1625545524645866,
+   "fuselage.tailArm": 4.23905,
+   "tail.hX": 4.203943455916805,
+   "tail.vX": 4.208043326007488,
+   "maxYt": 1.048077362277796
+  },
+  "post": {
+   "cabin.halfW": 0.5337008337921904,
+   "cabin.h": 1.048077362277796,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.23905,
+   "tail.hX": 4.203943455916805,
+   "tail.vX": 4.208043326007488,
+   "maxYt": 1.048077362277796
+  }
+ },
+ "builds/candidates/pc6_drafting_2026-11-11.json": {
+  "name": "PC-6/B2-H4",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.6332456525605534,
+   "cabin.h": 1.5096630007822531,
+   "cabin.len": 2.3705900000000004,
+   "fuselage.tailArm": 7.1073,
+   "tail.hX": 7.066143302530213,
+   "tail.vX": 6.012764497833872,
+   "maxYt": 1.4447122582096898
+  },
+  "post": {
+   "cabin.halfW": 0.6332456525605534,
+   "cabin.h": 1.5096630007822531,
+   "cabin.len": 2.3705900000000004,
+   "fuselage.tailArm": 7.1073,
+   "tail.hX": 7.066143302530213,
+   "tail.vX": 6.012764497833872,
+   "maxYt": 1.4447122582096898
+  }
+ },
+ "builds/candidates/pc6_floats_2026-11-13.json": {
+  "name": "PC-6 Turbo Porter on Wipline 6100 amphibians",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.6332456525605534,
+   "cabin.h": 1.5096630007822531,
+   "cabin.len": 2.3705900000000004,
+   "fuselage.tailArm": 7.1073,
+   "tail.hX": 7.066143302530213,
+   "tail.vX": 6.012764497833872,
+   "maxYt": 1.4447122582096898
+  },
+  "post": {
+   "cabin.halfW": 0.6332456525605534,
+   "cabin.h": 1.5096630007822531,
+   "cabin.len": 2.3705900000000004,
+   "fuselage.tailArm": 7.1073,
+   "tail.hX": 7.066143302530213,
+   "tail.vX": 6.012764497833872,
+   "maxYt": 1.4447122582096898
+  }
+ },
+ "builds/candidates/ls4_2026-11.json": {
+  "name": "LS4-alike",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.31561888080475703,
+   "cabin.h": 0.878789918495633,
+   "cabin.len": 0.8151499999999998,
+   "fuselage.tailArm": 5.481169367874999,
+   "tail.hX": 5.8178393290057375,
+   "tail.vX": 5.580278443551657,
+   "maxYt": 0.8427181083029017
+  },
+  "post": {
+   "cabin.halfW": 0.31561888080475703,
+   "cabin.h": 0.878789918495633,
+   "cabin.len": 0.8151499999999998,
+   "fuselage.tailArm": 5.481169367874999,
+   "tail.hX": 5.8178393290057375,
+   "tail.vX": 5.580278443551657,
+   "maxYt": 0.8427181083029017
+  }
+ },
+ "builds/player/beaver_2026-12-04.json": {
+  "name": "beaver_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.6800532945862376,
+   "cabin.h": 1.637881088428605,
+   "cabin.len": 1.8029,
+   "fuselage.tailArm": 7.2265,
+   "tail.hX": 7.133528915447158,
+   "tail.vX": 6.518222995354177,
+   "maxYt": 1.632711954392867
+  },
+  "post": {
+   "cabin.halfW": 0.6800532945862376,
+   "cabin.h": 1.637881088428605,
+   "cabin.len": 1.8029,
+   "fuselage.tailArm": 7.2265,
+   "tail.hX": 7.133528915447158,
+   "tail.vX": 6.518222995354177,
+   "maxYt": 1.632711954392867
+  }
+ },
+ "builds/player/christen_eagle_2026-12-04.json": {
+  "name": "christen_eagle_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.37708159000639563,
+   "cabin.h": 1.1443632705342575,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 2.6447499999999997,
+   "tail.hX": 2.7825499587775893,
+   "tail.vX": 2.263331350030775,
+   "maxYt": 1.0377132808714602
+  },
+  "post": {
+   "cabin.halfW": 0.37708159000639563,
+   "cabin.h": 1.1443632705342575,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 2.6447499999999997,
+   "tail.hX": 2.7825499587775893,
+   "tail.vX": 2.263331350030775,
+   "maxYt": 1.0377132808714602
+  }
+ },
+ "builds/player/lazair_2026-12-04.json": {
+  "name": "lazair_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.28065989267611013,
+   "cabin.h": 1.171723430607568,
+   "cabin.len": 0.19038671052631573,
+   "fuselage.tailArm": 3.2927999999999997,
+   "tail.hX": 2.9161049869926403,
+   "tail.vX": 5.1269507811488335,
+   "maxYt": 1.186105314464287
+  },
+  "post": {
+   "cabin.halfW": 0.28065989267611013,
+   "cabin.h": 1.171723430607568,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 3.2927999999999997,
+   "tail.hX": 2.9161049869926403,
+   "tail.vX": 5.1269507811488335,
+   "maxYt": 1.186105314464287
+  }
+ },
+ "builds/player/minimax_2026-12-04.json": {
+  "name": "minimax_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.2608264206968056,
+   "cabin.h": 0.7179905934856468,
+   "cabin.len": 0.14900000000000013,
+   "fuselage.tailArm": 3.5387500000000003,
+   "tail.hX": 3.681597443086071,
+   "tail.vX": 3.3698622746348046,
+   "maxYt": 0.5959496554016885
+  },
+  "post": {
+   "cabin.halfW": 0.28,
+   "cabin.h": 0.75,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 3.5387500000000003,
+   "tail.hX": 3.681597443086071,
+   "tail.vX": 3.3698622746348046,
+   "maxYt": 0.5959496554016885
+  }
+ },
+ "builds/player/spitfire_wip_2026-12-04.json": {
+  "name": "spitfire_wip_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.4103405199927617,
+   "cabin.h": 1.5477271016458145,
+   "cabin.len": 0.14900000000000002,
+   "fuselage.tailArm": 5.19265,
+   "tail.hX": 5.070016622108383,
+   "tail.vX": 5.2661652706543185,
+   "maxYt": 1.5312893595139687
+  },
+  "post": {
+   "cabin.halfW": 0.4103405199927617,
+   "cabin.h": 1.5477271016458145,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 5.19265,
+   "tail.hX": 5.070016622108383,
+   "tail.vX": 5.2661652706543185,
+   "maxYt": 1.5312893595139687
+  }
+ },
+ "builds/player/chinook_stol_2026-12-04.json": {
+  "name": "chinook_stol_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.3998633887746254,
+   "cabin.h": 1.302381884438136,
+   "cabin.len": 0.8791,
+   "fuselage.tailArm": 4.790112174999999,
+   "tail.hX": 4.556837724024219,
+   "tail.vX": 4.2980916872108255,
+   "maxYt": 1.2382942857510923
+  },
+  "post": {
+   "cabin.halfW": 0.3998633887746254,
+   "cabin.h": 1.302381884438136,
+   "cabin.len": 0.8791,
+   "fuselage.tailArm": 4.790112174999999,
+   "tail.hX": 4.556837724024219,
+   "tail.vX": 4.2980916872108255,
+   "maxYt": 1.2382942857510923
+  }
+ },
+ "builds/player/garage_touring_prototype_2026-12-04.json": {
+  "name": "garage_touring_prototype_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.6797669850249399,
+   "cabin.h": 1.2931561526692468,
+   "cabin.len": 0.85675,
+   "fuselage.tailArm": 4.86780467,
+   "tail.hX": 5.126797493499679,
+   "tail.vX": 4.579000670012996,
+   "maxYt": 1.2860048062116551
+  },
+  "post": {
+   "cabin.halfW": 0.6797669850249399,
+   "cabin.h": 1.2931561526692468,
+   "cabin.len": 0.85675,
+   "fuselage.tailArm": 4.86780467,
+   "tail.hX": 5.126797493499679,
+   "tail.vX": 4.579000670012996,
+   "maxYt": 1.2860048062116551
+  }
+ },
+ "builds/player/pa28_cherokee_2026-12-04.json": {
+  "name": "pa28_cherokee_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5611626666986029,
+   "cabin.h": 1.3843847523563635,
+   "cabin.len": 0.85675,
+   "fuselage.tailArm": 4.9468,
+   "tail.hX": 4.700297395056648,
+   "tail.vX": 4.3713749932558175,
+   "maxYt": 1.289941379182406
+  },
+  "post": {
+   "cabin.halfW": 0.5611626666986029,
+   "cabin.h": 1.3843847523563635,
+   "cabin.len": 0.85675,
+   "fuselage.tailArm": 4.9468,
+   "tail.hX": 4.700297395056648,
+   "tail.vX": 4.3713749932558175,
+   "maxYt": 1.289941379182406
+  }
+ },
+ "builds/player/pipistrel_starter_2026-12-04.json": {
+  "name": "pipistrel_starter_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.41454561324969014,
+   "cabin.h": 1.1405343334563964,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 4.2166999999999994,
+   "tail.hX": 4.349675134104652,
+   "tail.vX": 4.021473298808511,
+   "maxYt": 1.1218819853557556
+  },
+  "post": {
+   "cabin.halfW": 0.41454561324969014,
+   "cabin.h": 1.1405343334563964,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 4.2166999999999994,
+   "tail.hX": 4.349675134104652,
+   "tail.vX": 4.021473298808511,
+   "maxYt": 1.1218819853557556
+  }
+ },
+ "builds/player/risen_2026-12-04.json": {
+  "name": "risen_2026-12-04.json",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5355886271634517,
+   "cabin.h": 0.8844906279262374,
+   "cabin.len": 0.2305775,
+   "fuselage.tailArm": 5.8854999999999995,
+   "tail.hX": 5.871721116107864,
+   "tail.vX": null,
+   "maxYt": 0.9394019014247261
+  },
+  "post": {
+   "cabin.halfW": 0.5355886271634517,
+   "cabin.h": 0.8844906279262374,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 5.8854999999999995,
+   "tail.hX": 5.871721116107864,
+   "tail.vX": null,
+   "maxYt": 0.9394019014247261
+  }
+ },
+ "builds/cessna_stol_2026-12-07.json": {
+  "name": "cessna STOL",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5448755048287173,
+   "cabin.h": 1.2820114353581045,
+   "cabin.len": 0.7003000000000001,
+   "fuselage.tailArm": 5.6396500000000005,
+   "tail.hX": 5.589470265740318,
+   "tail.vX": 5.552890195335263,
+   "maxYt": 1.1470218050735204
+  },
+  "post": {
+   "cabin.halfW": 0.5448755048287173,
+   "cabin.h": 1.2820114353581045,
+   "cabin.len": 0.7003000000000001,
+   "fuselage.tailArm": 5.6396500000000005,
+   "tail.hX": 5.589470265740318,
+   "tail.vX": 5.552890195335263,
+   "maxYt": 1.1470218050735204
+  }
+ },
+ "builds/boatlab/aftBlade.json": {
+  "name": "Boat lab: Aft blade pusher",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954288576264551,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.1365806330524535,
+   "maxYt": 1.4782706614848768
+  },
+  "post": {
+   "cabin.halfW": 0.5954288576264551,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.1365806330524535,
+   "maxYt": 1.4782706614848768
+  }
+ },
+ "builds/boatlab/seawind.json": {
+  "name": "Boat lab: Fin tractor on tip floats",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954422076339002,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.127375528447522,
+   "maxYt": 1.4782706614848768
+  },
+  "post": {
+   "cabin.halfW": 0.5954422076339002,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.127375528447522,
+   "maxYt": 1.4782706614848768
+  }
+ },
+ "builds/boatlab/pylonTractor.json": {
+  "name": "Boat lab: Pylon tractor",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954126186935951,
+   "cabin.h": 1.4912544413506184,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.175789232723702,
+   "maxYt": 1.4868488594254878
+  },
+  "post": {
+   "cabin.halfW": 0.5954126186935951,
+   "cabin.h": 1.4912544413506184,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.175789232723702,
+   "maxYt": 1.4868488594254878
+  }
+ },
+ "builds/boatlab/be103.json": {
+  "name": "Boat lab: Twin on the hull",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954313894551357,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.133486881966856,
+   "maxYt": 1.4782706614848766
+  },
+  "post": {
+   "cabin.halfW": 0.5954313894551357,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.133486881966856,
+   "maxYt": 1.4782706614848766
+  }
+ },
+ "builds/boatlab/tandem.json": {
+  "name": "Boat lab: Tandem pylon push-pull",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954256469216594,
+   "cabin.h": 1.4912747702382618,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.157108473328223,
+   "maxYt": 1.4906472939716786
+  },
+  "post": {
+   "cabin.halfW": 0.5954256469216594,
+   "cabin.h": 1.4912747702382618,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.157108473328223,
+   "maxYt": 1.4906472939716786
+  }
+ },
+ "builds/boatlab/rodBoat.json": {
+  "name": "Boat lab: Rod boat",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954290426517969,
+   "cabin.h": 1.4912373785899447,
+   "cabin.len": 0.26075000000000004,
+   "fuselage.tailArm": 6.742012175,
+   "tail.hX": 6.35472908472435,
+   "tail.vX": 6.288972903602172,
+   "maxYt": 1.4839824474280605
+  },
+  "post": {
+   "cabin.halfW": 0.5954290426517969,
+   "cabin.h": 1.4912373785899447,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 6.742012175,
+   "tail.hX": 6.35472908472435,
+   "tail.vX": 6.288972903602172,
+   "maxYt": 1.4839824474280605
+  }
+ },
+ "builds/boatlab/twoStep.json": {
+  "name": "Boat lab: Two-step hull",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.59542887682351,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.17434966681154,
+   "maxYt": 1.4782706614848768
+  },
+  "post": {
+   "cabin.halfW": 0.59542887682351,
+   "cabin.h": 1.4912745678206965,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.17434966681154,
+   "maxYt": 1.4782706614848768
+  }
+ },
+ "builds/boatlab/fourBare.json": {
+  "name": "Boat lab: Four bare engines",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954226805837559,
+   "cabin.h": 1.4912419522683469,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.173578806774321,
+   "maxYt": 1.4781007761055056
+  },
+  "post": {
+   "cabin.halfW": 0.5954226805837559,
+   "cabin.h": 1.4912419522683469,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 5.7514,
+   "tail.hX": 5.490528843158645,
+   "tail.vX": 5.173578806774321,
+   "maxYt": 1.4781007761055056
+  }
+ },
+ "builds/boatlab/pushAft.json": {
+  "name": "Boat lab: Twin-boom pusher",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5954247393698232,
+   "cabin.h": 1.491301759843164,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 1.8474999999999997,
+   "tail.hX": 5.476145292872353,
+   "tail.vX": 4.948958516472739,
+   "maxYt": 1.501328981758137
+  },
+  "post": {
+   "cabin.halfW": 0.5954247393698232,
+   "cabin.h": 1.491301759843164,
+   "cabin.len": 0.894,
+   "fuselage.tailArm": 2,
+   "tail.hX": 5.476145292872353,
+   "tail.vX": 4.948958516472739,
+   "maxYt": 1.501328981758137
+  }
+ },
+ "builds/player/blue_plane_2026-12-20.json": {
+  "name": "Dart 20",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.37232568312212994,
+   "cabin.h": 0.9548533327967694,
+   "cabin.len": 1.2590500000000002,
+   "fuselage.tailArm": 2.2796,
+   "tail.hX": 5.973453048867149,
+   "tail.vX": 5.570671722096367,
+   "maxYt": 1.3469213358090153
+  },
+  "post": {
+   "cabin.halfW": 0.37232568312212994,
+   "cabin.h": 0.9548533327967694,
+   "cabin.len": 1.2590500000000002,
+   "fuselage.tailArm": 2.2796,
+   "tail.hX": 5.973453048867149,
+   "tail.vX": 5.570671722096367,
+   "maxYt": 1.3469213358090153
+  }
+ },
+ "builds/player/blue_plane_4_2026-12-20.json": {
+  "name": "Dart 40",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5851072355123658,
+   "cabin.h": 1.0009259112188127,
+   "cabin.len": 1.2590500000000002,
+   "fuselage.tailArm": 2.2796,
+   "tail.hX": 6.197327884239121,
+   "tail.vX": 5.808699376982612,
+   "maxYt": 1.3469213358090153
+  },
+  "post": {
+   "cabin.halfW": 0.5851072355123658,
+   "cabin.h": 1.0009259112188127,
+   "cabin.len": 1.2590500000000002,
+   "fuselage.tailArm": 2.2796,
+   "tail.hX": 6.197327884239121,
+   "tail.vX": 5.808699376982612,
+   "maxYt": 1.3469213358090153
+  }
+ },
+ "builds/player/the_bee_2026-12-21.json": {
+  "name": "The Bee",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.38188692294580645,
+   "cabin.h": 1.0829071242451802,
+   "cabin.len": 0.14900000000000024,
+   "fuselage.tailArm": 1.9816999999999996,
+   "tail.hX": 2.59065349365489,
+   "tail.vX": 2.1077637682658716,
+   "maxYt": 1.0825816818449234
+  },
+  "post": {
+   "cabin.halfW": 0.38188692294580645,
+   "cabin.h": 1.0829071242451802,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 2,
+   "tail.hX": 2.59065349365489,
+   "tail.vX": 2.1077637682658716,
+   "maxYt": 1.0825816818449234
+  }
+ },
+ "builds/player/baron_2026-12-20.json": {
+  "name": "baron",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.5621172359622708,
+   "cabin.h": 1.4033455182674444,
+   "cabin.len": 1.639,
+   "fuselage.tailArm": 5.72905,
+   "tail.hX": 5.480164384907646,
+   "tail.vX": 5.153705728844621,
+   "maxYt": 1.2907986591387717
+  },
+  "post": {
+   "cabin.halfW": 0.5621172359622708,
+   "cabin.h": 1.4033455182674444,
+   "cabin.len": 1.639,
+   "fuselage.tailArm": 5.72905,
+   "tail.hX": 5.480164384907646,
+   "tail.vX": 5.153705728844621,
+   "maxYt": 1.2907986591387717
+  }
+ }
+}

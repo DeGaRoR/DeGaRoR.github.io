@@ -1,7 +1,176 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:37Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:55Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
-(probe not run yet)
+=== FLAGGED (a clamped value differs good -> bad): 15 of 57 planes ===
+
+-- list:12 DC-3 (full size) (builds/candidates/dc3_2026-10.json)  genBig before/after: good true/true, bad true/true   CLAMPED VALUE DIFFERS: maxYt
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW               1.0061         1.0061         1.0061         1.0061
+   cabin.h                   2.6265         2.6265         2.6265         2.6265
+   cabin.len                  8.904          8.904          8.904          8.904
+   fuselage.tailArm          16.696         16.696         16.696         16.696
+   tail.hX                  15.8838        15.8838        15.8838        15.8838
+   tail.vX                  14.8734        14.8734        14.8734        14.8734
+   profile max yt           2.31761        2.31761            1.6        2.31761   <- differs
+   real_check good -> bad: undefined
+
+-- list:4 cessnaFloatsWOrks (bugReports/cessnaFloatsWOrks.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.592408       0.592408       0.592408       0.592408
+   cabin.h                  1.51034        1.51034           1.45        1.51034   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.34007        5.34007        5.34007        5.34007
+   profile max yt           1.50133        1.50133        1.50133        1.50133
+   real_check good -> bad: undefined
+
+-- list:57 PC-6/B2-H4 (builds/candidates/pc6_drafting_2026-11-11.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.633246       0.633246       0.633246       0.633246
+   cabin.h                  1.50966        1.50966           1.45        1.50966   <- differs
+   cabin.len                2.37059        2.37059        2.37059        2.37059
+   fuselage.tailArm          7.1073         7.1073            6.5         7.1073   <- differs
+   tail.hX                  7.06614        7.06614        7.06614        7.06614
+   tail.vX                  6.01276        6.01276        6.01276        6.01276
+   profile max yt           1.44471        1.44471        1.44471        1.44471
+   real_check good -> bad: undefined
+
+-- list:58 PC-6 Turbo Porter on Wipline 6100 amphibians (builds/candidates/pc6_floats_2026-11-13.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.633246       0.633246       0.633246       0.633246
+   cabin.h                  1.50966        1.50966           1.45        1.50966   <- differs
+   cabin.len                2.37059        2.37059        2.37059        2.37059
+   fuselage.tailArm          7.1073         7.1073            6.5         7.1073   <- differs
+   tail.hX                  7.06614        7.06614        7.06614        7.06614
+   tail.vX                  6.01276        6.01276        6.01276        6.01276
+   profile max yt           1.44471        1.44471        1.44471        1.44471
+   real_check good -> bad: undefined
+
+-- list:102 beaver_2026-12-04.json (builds/player/beaver_2026-12-04.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm, maxYt
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.680053       0.680053       0.680053       0.680053
+   cabin.h                  1.63788        1.63788           1.45        1.63788   <- differs
+   cabin.len                 1.8029         1.8029         1.8029         1.8029
+   fuselage.tailArm          7.2265         7.2265            6.5         7.2265   <- differs
+   tail.hX                  7.13353        7.13353        7.13353        7.13353
+   tail.vX                  6.51822        6.51822        6.51822        6.51822
+   profile max yt           1.63271        1.63271            1.6        1.63271   <- differs
+   real_check good -> bad: undefined
+
+-- list:106 spitfire_wip_2026-12-04.json (builds/player/spitfire_wip_2026-12-04.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.410341       0.410341       0.410341       0.410341
+   cabin.h                  1.54773        1.54773           1.45        1.54773   <- differs
+   cabin.len                  0.149          0.149            0.6            0.6
+   fuselage.tailArm         5.19265        5.19265        5.19265        5.19265
+   tail.hX                  5.07002        5.07002        5.07002        5.07002
+   tail.vX                  5.26617        5.26617        5.26617        5.26617
+   profile max yt           1.53129        1.53129        1.53129        1.53129
+   real_check good -> bad: undefined
+
+-- list:114 Boat lab: Aft blade pusher (builds/boatlab/aftBlade.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595429       0.595429       0.595429       0.595429
+   cabin.h                  1.49127        1.49127           1.45        1.49127   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.13658        5.13658        5.13658        5.13658
+   profile max yt           1.47827        1.47827        1.47827        1.47827
+   real_check good -> bad: undefined
+
+-- list:115 Boat lab: Fin tractor on tip floats (builds/boatlab/seawind.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595442       0.595442       0.595442       0.595442
+   cabin.h                  1.49127        1.49127           1.45        1.49127   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.12738        5.12738        5.12738        5.12738
+   profile max yt           1.47827        1.47827        1.47827        1.47827
+   real_check good -> bad: undefined
+
+-- list:116 Boat lab: Pylon tractor (builds/boatlab/pylonTractor.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595413       0.595413       0.595413       0.595413
+   cabin.h                  1.49125        1.49125           1.45        1.49125   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.17579        5.17579        5.17579        5.17579
+   profile max yt           1.48685        1.48685        1.48685        1.48685
+   real_check good -> bad: undefined
+
+-- list:117 Boat lab: Twin on the hull (builds/boatlab/be103.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595431       0.595431       0.595431       0.595431
+   cabin.h                  1.49127        1.49127           1.45        1.49127   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.13349        5.13349        5.13349        5.13349
+   profile max yt           1.47827        1.47827        1.47827        1.47827
+   real_check good -> bad: undefined
+
+-- list:118 Boat lab: Tandem pylon push-pull (builds/boatlab/tandem.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595426       0.595426       0.595426       0.595426
+   cabin.h                  1.49127        1.49127           1.45        1.49127   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.15711        5.15711        5.15711        5.15711
+   profile max yt           1.49065        1.49065        1.49065        1.49065
+   real_check good -> bad: undefined
+
+-- list:119 Boat lab: Rod boat (builds/boatlab/rodBoat.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595429       0.595429       0.595429       0.595429
+   cabin.h                  1.49124        1.49124           1.45        1.49124   <- differs
+   cabin.len                0.26075        0.26075            0.6            0.6
+   fuselage.tailArm         6.74201        6.74201            6.5        6.74201   <- differs
+   tail.hX                  6.35473        6.35473        6.35473        6.35473
+   tail.vX                  6.28897        6.28897        6.28897        6.28897
+   profile max yt           1.48398        1.48398        1.48398        1.48398
+   real_check good -> bad: undefined
+
+-- list:120 Boat lab: Two-step hull (builds/boatlab/twoStep.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595429       0.595429       0.595429       0.595429
+   cabin.h                  1.49127        1.49127           1.45        1.49127   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.17435        5.17435        5.17435        5.17435
+   profile max yt           1.47827        1.47827        1.47827        1.47827
+   real_check good -> bad: undefined
+
+-- list:121 Boat lab: Four bare engines (builds/boatlab/fourBare.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595423       0.595423       0.595423       0.595423
+   cabin.h                  1.49124        1.49124           1.45        1.49124   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          5.7514         5.7514         5.7514         5.7514
+   tail.hX                  5.49053        5.49053        5.49053        5.49053
+   tail.vX                  5.17358        5.17358        5.17358        5.17358
+   profile max yt            1.4781         1.4781         1.4781         1.4781
+   real_check good -> bad: undefined
+
+-- list:122 Boat lab: Twin-boom pusher (builds/boatlab/pushAft.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.595425       0.595425       0.595425       0.595425
+   cabin.h                   1.4913         1.4913           1.45         1.4913   <- differs
+   cabin.len                  0.894          0.894          0.894          0.894
+   fuselage.tailArm          1.8475         1.8475              2              2
+   tail.hX                  5.47615        5.47615        5.47615        5.47615
+   tail.vX                  4.94896        4.94896        4.94896        4.94896
+   profile max yt           1.50133        1.50133        1.50133        1.50133
+   real_check good -> bad: undefined
+
+unflagged (42): list:1 piperCub; list:2 jodelD112; list:8 chinook_modified_2026-12-04.json; list:9 Stearman (round body, open cockpits); list:10 Tiger Moth (round body, open cockpits); list:11 Camel (round body, open cockpit); list:25 build; list:41 superpetrel_V4_2.json; list:53 Ruckus (standard); list:54 Ruckus; list:47 STOL Cub; list:50 Cessna 172; list:61 Electric trainer; list:7 build; list:26 Client Cub; list:6 Twin busher floats 4b; list:13 STOL Cub; list:17 ugly bi; list:18 mosquito; list:21 pusherLight; list:23 B-ITES; list:27 flydiy-build; list:38 sailPlane; list:56 Russian Skymaster; list:48 piperCub; list:49 build; list:85 Archaeopteryx; list:90 jodelD112; list:97 LS4-alike; list:103 christen_eagle_2026-12-04.json; list:104 lazair_2026-12-04.json; list:105 minimax_2026-12-04.json; list:107 chinook_stol_2026-12-04.json; list:108 garage_touring_prototype_2026-12-04.json; list:109 pa28_cherokee_2026-12-04.json; list:110 pipistrel_starter_2026-12-04.json; list:111 risen_2026-12-04.json; list:113 cessna STOL; list:123 Dart 20; list:124 Dart 40; list:125 The Bee; list:126 baron
+
+skipped: builds/candidates/flydiy-build (file missing on this tree); (4).json (file missing on this tree); builds/candidates/pawnee (file missing on this tree); (1).json (file missing on this tree); builds/cessna172r_floats_2026-11-08.json (file missing on this tree)
 
 PARTIAL planes-dc3wheel-4

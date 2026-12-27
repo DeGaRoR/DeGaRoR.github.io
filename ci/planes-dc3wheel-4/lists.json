@@ -1,0 +1,302 @@
+{
+ "builds/cub_2026-09-20_corrected.json": {
+  "n": 1,
+  "list": "reproduction",
+  "name": "Piper Cub"
+ },
+ "builds/jodel_2026-09-20_corrected.json": {
+  "n": 2,
+  "list": "reproduction",
+  "name": "Jodel D112"
+ },
+ "builds/player/chinook_modified_2026-12-04.json": {
+  "n": 8,
+  "list": "original",
+  "name": "Chinook"
+ },
+ "builds/candidates/stearman_2026-10.json": {
+  "n": 9,
+  "list": "reproduction",
+  "name": "Stearman-alike"
+ },
+ "builds/candidates/tigermoth_2026-10.json": {
+  "n": 10,
+  "list": "reproduction",
+  "name": "Tiger Moth-alike"
+ },
+ "builds/candidates/camel_2026-10.json": {
+  "n": 11,
+  "list": "reproduction",
+  "name": "Camel-alike"
+ },
+ "builds/candidates/dc3_2026-10.json": {
+  "n": 12,
+  "list": "reproduction",
+  "name": "DC-3-alike"
+ },
+ "builds/pa18_floats_2026-10-23.json": {
+  "n": 25,
+  "list": "reproduction",
+  "name": "PA-18 on floats"
+ },
+ "builds/candidates/superpetrel_V4_2.json": {
+  "n": 41,
+  "list": "reproduction",
+  "name": "Super Petrel LS"
+ },
+ "builds/candidates/ruckus_std_2026-11-09.json": {
+  "n": 53,
+  "list": "reproduction",
+  "name": "Ruckus Solo 103"
+ },
+ "builds/candidates/ruckus_2026-11-09.json": {
+  "n": 54,
+  "list": "reproduction",
+  "name": "Ruckus Back-Country"
+ },
+ "builds/candidates/carbon_cub_ss.json": {
+  "n": 47,
+  "list": "reproduction",
+  "name": "Carbon Cub SS"
+ },
+ "builds/cessna172r_2026-11-08.json": {
+  "n": 50,
+  "list": "reproduction",
+  "name": "Cessna 172"
+ },
+ "builds/candidates/electric_trainer.json": {
+  "n": 61,
+  "list": "reproduction",
+  "name": "Electric trainer"
+ },
+ "bugReports/cessnaFloatsWOrks.json": {
+  "n": 4,
+  "list": "story",
+  "name": "Cessna 172 floats (career)"
+ },
+ "builds/rufus_2026-10-18_certified.json": {
+  "n": 7,
+  "list": "story",
+  "name": "Rufus"
+ },
+ "builds/cub_2026-09-20.json": {
+  "n": 26,
+  "list": "story",
+  "name": "Client Cub"
+ },
+ "builds/candidates/Twin_busher_floats_4b.json": {
+  "n": 6,
+  "list": "original",
+  "name": "Twin busher floats 4b"
+ },
+ "builds/candidates/stol_cub_showcase.json": {
+  "n": 13,
+  "list": "original",
+  "name": "STOL Cub"
+ },
+ "builds/candidates/ugly_bi.json": {
+  "n": 17,
+  "list": "original",
+  "name": "ugly bi"
+ },
+ "builds/candidates/mosquito.json": {
+  "n": 18,
+  "list": "original",
+  "name": "mosquito"
+ },
+ "builds/candidates/build_v8_pusher_2026-09-11.json": {
+  "n": 21,
+  "list": "original",
+  "name": "pusherLight"
+ },
+ "builds/candidates/flydiy-build (4).json": {
+  "n": 22,
+  "list": "original",
+  "name": "twinBoomFail"
+ },
+ "builds/candidates/B-ITES.json": {
+  "n": 23,
+  "list": "original",
+  "name": "B-ITES"
+ },
+ "builds/candidates/build_v7_ultralight_2026-09-05_floats.json": {
+  "n": 27,
+  "list": "original",
+  "name": "Ultralight twin on floats"
+ },
+ "builds/candidates/pawnee (1).json": {
+  "n": 24,
+  "list": "wip",
+  "name": "Pawnee"
+ },
+ "builds/candidates/sailPlane.json": {
+  "n": 38,
+  "list": "wip",
+  "name": "sailPlane"
+ },
+ "builds/cessna172r_floats_2026-11-08.json": {
+  "n": 52,
+  "list": "wip",
+  "name": "Cessna 172 on floats (draft)"
+ },
+ "builds/player/skymaster_2026-12-21.json": {
+  "n": 56,
+  "list": "wip",
+  "name": "Skymaster"
+ },
+ "builds/candidates/cub_chord160.json": {
+  "n": 48,
+  "list": "next",
+  "name": "Piper Cub, J-3 chord"
+ },
+ "builds/candidates/pa18_floats_chord160.json": {
+  "n": 49,
+  "list": "next",
+  "name": "PA-18 floats, PA-18 chord"
+ },
+ "builds/archaeopteryx_2026-11-10.json": {
+  "n": 85,
+  "list": "reproduction",
+  "name": "Archaeopteryx-alike"
+ },
+ "builds/candidates/jodel_geo.json": {
+  "n": 90,
+  "list": "next",
+  "name": "Jodel D112, the D.112 wing (jodel_geo)"
+ },
+ "builds/candidates/pc6_drafting_2026-11-11.json": {
+  "n": 57,
+  "list": "wip",
+  "name": "PC-6 Turbo Porter"
+ },
+ "builds/candidates/pc6_floats_2026-11-13.json": {
+  "n": 58,
+  "list": "wip",
+  "name": "PC-6 on Wiplines"
+ },
+ "builds/candidates/ls4_2026-11.json": {
+  "n": 97,
+  "list": "reproduction",
+  "name": "LS4-alike"
+ },
+ "builds/player/beaver_2026-12-04.json": {
+  "n": 102,
+  "list": "original",
+  "name": "Beaver"
+ },
+ "builds/player/christen_eagle_2026-12-04.json": {
+  "n": 103,
+  "list": "original",
+  "name": "Christen Eagle"
+ },
+ "builds/player/lazair_2026-12-04.json": {
+  "n": 104,
+  "list": "original",
+  "name": "Lazair"
+ },
+ "builds/player/minimax_2026-12-04.json": {
+  "n": 105,
+  "list": "original",
+  "name": "Mini-Max"
+ },
+ "builds/player/spitfire_wip_2026-12-04.json": {
+  "n": 106,
+  "list": "wip",
+  "name": "Spitfire (WIP)"
+ },
+ "builds/player/chinook_stol_2026-12-04.json": {
+  "n": 107,
+  "list": "original",
+  "name": "Chinook STOL"
+ },
+ "builds/player/garage_touring_prototype_2026-12-04.json": {
+  "n": 108,
+  "list": "original",
+  "name": "Garage Touring Prototype"
+ },
+ "builds/player/pa28_cherokee_2026-12-04.json": {
+  "n": 109,
+  "list": "original",
+  "name": "PA-28 Cherokee"
+ },
+ "builds/player/pipistrel_starter_2026-12-04.json": {
+  "n": 110,
+  "list": "original",
+  "name": "Pipistrel Starter"
+ },
+ "builds/player/risen_2026-12-04.json": {
+  "n": 111,
+  "list": "wip",
+  "name": "Risen"
+ },
+ "builds/cessna_stol_2026-12-07.json": {
+  "n": 113,
+  "list": "story",
+  "name": "Cessna STOL"
+ },
+ "builds/boatlab/aftBlade.json": {
+  "n": 114,
+  "list": "boatlab",
+  "name": "Boat lab: Aft blade pusher"
+ },
+ "builds/boatlab/seawind.json": {
+  "n": 115,
+  "list": "boatlab",
+  "name": "Boat lab: Fin tractor on tip floats"
+ },
+ "builds/boatlab/pylonTractor.json": {
+  "n": 116,
+  "list": "boatlab",
+  "name": "Boat lab: Pylon tractor"
+ },
+ "builds/boatlab/be103.json": {
+  "n": 117,
+  "list": "boatlab",
+  "name": "Boat lab: Twin on the hull"
+ },
+ "builds/boatlab/tandem.json": {
+  "n": 118,
+  "list": "boatlab",
+  "name": "Boat lab: Tandem pylon push-pull"
+ },
+ "builds/boatlab/rodBoat.json": {
+  "n": 119,
+  "list": "boatlab",
+  "name": "Boat lab: Rod boat"
+ },
+ "builds/boatlab/twoStep.json": {
+  "n": 120,
+  "list": "boatlab",
+  "name": "Boat lab: Two-step hull"
+ },
+ "builds/boatlab/fourBare.json": {
+  "n": 121,
+  "list": "boatlab",
+  "name": "Boat lab: Four bare engines"
+ },
+ "builds/boatlab/pushAft.json": {
+  "n": 122,
+  "list": "boatlab",
+  "name": "Boat lab: Twin-boom pusher"
+ },
+ "builds/player/blue_plane_2026-12-20.json": {
+  "n": 123,
+  "list": "original",
+  "name": "Dart 20"
+ },
+ "builds/player/blue_plane_4_2026-12-20.json": {
+  "n": 124,
+  "list": "original",
+  "name": "Dart 40"
+ },
+ "builds/player/the_bee_2026-12-21.json": {
+  "n": 125,
+  "list": "original",
+  "name": "The Bee"
+ },
+ "builds/player/baron_2026-12-20.json": {
+  "n": 126,
+  "list": "original",
+  "name": "Baron"
+ }
+}
