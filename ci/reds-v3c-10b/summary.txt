@@ -6,6 +6,7 @@ line 04 exit 0
   build a3d1a229138d (local only, never committed)
 line 05 exit 0
 line 06 exit 1
+line 07 exit 1
 
 GATE verdicts:
 GATE PILOT: PASS
@@ -14,10 +15,18 @@ GATE DMGINST: PASS
 GATE DESIGNCHECK: FAIL
 GATE PREMRASTER: PASS
 GATE CANDIDATES: FAIL
+GATE PLANETHUMB: PASS
+GATE REALBAND: FAIL
+GATE ROUGHWHEEL: PASS
+GATE HH-GEN: PASS
+GATE HOTHIGH: PASS
+COOKWAIT SKIPPED-BROWSER
+DMGGLASS SKIPPED-BROWSER
 
 FAIL rows (verbatim):
 line_06.log: FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
 line_06.log: FAIL garage: the index is fetched from the repo folder
+line_07.log: FAIL dc3r moved, the core changed (4b34c3499dfc9112 -> 7d3e4d33f5ac8ec5): height 5.48791 -> 5.40006; min V75 317.739 -> 312.881; min Vmax 353.28 -> 348.088; min LD 14.6824 -> 14.3297; typ V75 316.648 -> 311.75; typ Vmax 352.564 -> 347.342; typ LD 14.6824 -> 14.3297; mtow V75 312.755 -> 307.917; mtow Vmax 349.993 -> 344.813; mtow LD 14.6824 -> 14.3297; mtow TOgrass 345 -> 365
 
 time tables:
 line_06.log:
@@ -30,5 +39,15 @@ PREMRASTER PASS   443.3 s  [1 row PARKED]
 CANDIDATES FAIL   289.9 s
 total           1923.8 s
 wall            1663.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+line_07.log:
+──────── summary ────────
+PLANETHUMB PASS     0.1 s
+REALBAND  FAIL   223.2 s
+ROUGHWHEEL PASS   119.4 s
+HOTHIGH   PASS   135.5 s
+total            478.2 s
+wall             358.7 s  (jobs 2)
 
 BATTERY: FAIL — never deliver red.
