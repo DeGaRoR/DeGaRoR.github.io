@@ -1,0 +1,4 @@
+build rc 0
+_sunhz_check.js rc 0
+timer copy rc 0
+run_gates_long rc 0
