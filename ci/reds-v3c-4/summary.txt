@@ -1,4 +1,4 @@
-RUNNING reds-v3c-4 on WORKER-4: line 08 of 12 done; so far PASS 19 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-4 on WORKER-4: line 09 of 12 done; so far PASS 25 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-4.txt @ d2c9f65279 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -23,12 +23,12 @@ NEWPLANE-BUILDS          GATE NEWPLANE-BUILDS: PASS   [line08.log]
 LIVERYSET                GATE LIVERYSET: PASS   [line08.log]
 VILLAGE                  GATE VILLAGE: PASS   [line08.log]
 COVER                    GATE COVER: PASS   [line08.log]
-WATERRAMP                (not run yet)
-TANKBAYS                 (not run yet)
-WEARPRICE                (not run yet)
-PICHEAL                  (not run yet)
-WETFX                    (not run yet)
-ROCKS                    (not run yet)
+WATERRAMP                GATE WATERRAMP: PASS   [line09.log]
+TANKBAYS                 GATE TANKBAYS: PASS   [line09.log]
+WEARPRICE                GATE WEARPRICE: PASS   [line09.log]
+PICHEAL                  GATE PICHEAL: PASS   [line09.log]
+WETFX                    GATE WETFX: PASS   [line09.log]
+ROCKS                    GATE ROCKS: PASS   [line09.log]
 WORLD                    (not run yet)
 KNIFE                    (not run yet)
 PLANEFICHE               (not run yet)
