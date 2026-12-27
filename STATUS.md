@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T19:32:07Z (UTC)
+- updated: 2026-12-27T20:39:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-archab (alone; G1)
-- last progress: 2026-12-27T19:32:07Z deform-archab G1 running (ARCHETYPES, 4 shards)
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T20:39:17Z deform-archab ended; standing by
 
 ## Queue (in order)
 RUNNING: deform-archab (* A0 REDS for Deform: ARCHETYPES on 5297af921 (G1) and ea0b30ebe (G2), then each again without a rebuild (G1b, G2b); ~1 h+) -> then STANDING BY for A0's next job.
