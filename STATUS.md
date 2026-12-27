@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T21:44:31Z (UTC)
+- updated: 2026-12-27T21:56:00Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: t28-touched-C (part ws565; 12/33 gate jobs at 20:56Z, progress pushed). Queue: savecyc-1-3, savecyc-1-4.
+- state: ALIVE. BUSY: t28-touched-C (part ws565, 27/33 gate jobs at 22:00Z). Queue: steer2-b (priority), then savecyc-1-3, savecyc-1-4. (The IDLE wait is not needed: the priority job came before t28 ended.)
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -66,7 +66,7 @@
 ## Running
 - t28-touched-C (from * A0 REDS) list t28/touched-C.txt on c9566c6a22, run as written: (a) hideck 919a153bca, then (b) ws565 833e9d6242, each a fresh worktree, built; any FAIL re-run alone on master d33acdc92a -> claude/ci-results-t28-touched-C. SKIPPED-TIMING: CLIMATE (both parts; yes(R.ms < 6000)) and PILOT (ws565; check(... dtq < 40) on two Date.now() reads, test_pilot.js:697). PILOT needs a PC or box session. Part (a) hideck done: ATMO, FMIST, CLOUDGHOST, RAIN, PROGRAMS, SHADOWSKY, HANGARVIEW PASS; ASSETS FAIL ('src/viewer/clouds.js has 8 (allowed 7)'), and PASS alone on master d33acdc92a, so NEW on hideck. Part (b) ws565 running since 19:11:44Z.
 ## Queue (in order)
-- (A0 REDS's order) after t28-touched-C: IDLE, waiting up to 45 min for a priority job (steering or Deform); if none, then:
+- steer2-b (from * A0 REDS, the PRIORITY job: Pilot's steering, read by 08:45 A0's time) tree A e794746bab, tree B master d33acdc92a, A2 c70926e368 for L5-L6 -> claude/ci-results-steer2-b (QUEUED pushed). SKIPPED-BROWSER: DMGDETERMINISM (L3), CARDS (L6). L6 cut at 06:45Z (A0's 07:45, UTC+1).
 - savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor page census, no browser) -> claude/ci-results-savecyc-1-3 and -4 (QUEUED pushed).
 ## Finished
 - turnpads-2: DROPPED ~20:15Z, never started at W9 (A0 REDS: it runs on the PERF-LEAD WORKER). W9 pushed only a QUEUED line to its branch earlier and pushes nothing more there.
