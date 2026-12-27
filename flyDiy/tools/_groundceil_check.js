@@ -173,20 +173,30 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   const cases = [['a C172 at w15', c172, 'w15', null], ['a Cub on skis at tw_ski', cub, 'tw_ski', null], ['a C172 on w21, its wear at 2.5', c172, 'w21', W25]];
   // (the low bound: LOW under the ceiling - the flights see a bound once it is under the ground a wheel stands on, which the tight
   //  ceiling sits 0.1-0.6 m over on these strips; the centimetre itself is rows 1-2's, sampled)
+  // (27 Dec: at the wear 2.5 the ceiling stands more than 0.5 m over w21's ground - worker-free box run: the 0.5 m mutant never bit -
+  //  so each wheeled case's mutant goes LOW or the largest gap measured along its strip + 10 cm, whichever is more: always under the wheels)
   const LOW = 0.5;
+  const gapOf = (id, sc) => {
+    const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true }); if (sc) W.setWearScales(sc);
+    const a = W.aerodromes.find(q => q.id === id), ux = Math.cos(a.hdg), uz = Math.sin(a.hdg); let g = 0;
+    for (let k = 0; k <= 40; k++) { const t = (k / 40 - 0.5) * a.len * 0.9, x = a.x + ux * t, z = a.z + uz * t;
+      const d = W.groundMaxRect(x - 6, z - 6, x + 6, z + 6) - W.terrainH(x, z); if (d > g) g = d; }
+    return g;
+  };
   let lowRed = 0, zeroRed = 0; const timing = [];
   for (const [name, spec, id, sc] of cases) {
     // (the mutants run against the exact flight and stop at their first frame off it; the margin-free one on the first case only)
-    const X = hop(spec, id, sc, 'exact'), N = hop(spec, id, sc), L = hop(spec, id, sc, 'new', -LOW, X), Z = name === cases[0][0] ? hop(spec, id, sc, 'new', 0, X) : X;
+    const low = spec === cub ? LOW : Math.max(LOW, gapOf(id, sc) + 0.1);
+    const X = hop(spec, id, sc, 'exact'), N = hop(spec, id, sc), L = hop(spec, id, sc, 'new', -low, X), Z = name === cases[0][0] ? hop(spec, id, sc, 'new', 0, X) : X;
     const flew = sc ? N.cg.length >= 3 * 600 && Math.hypot(N.cg[N.cg.length - 3] - N.cg[0], N.cg[N.cg.length - 1] - N.cg[2]) > 100 : N.up > 0 && N.down > N.up;
     verdict(same(N, X) && flew, `${name}: ${sc ? 'rolled ' + Math.hypot(N.cg[N.cg.length - 3] - N.cg[0], N.cg[N.cg.length - 1] - N.cg[2]).toFixed(0) + ' m over the worn strip (no lift-off asked), ' : ''}full power, lift-off (frame ${N.up}, ${N.vUp.toFixed(1)} m/s), the throttle closed, touchdown (frame ${N.down}, ${N.vDown.toFixed(1)} m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (${same(N, X) ? 'the same' : 'differ from frame ' + firstDiff(N, X)})`);
     // (the skis never skipped: the Cub on skis stands on nodes no bound touches)
     if (spec !== cub && (L.off >= 0 || !same(L, X))) lowRed++;
     if (Z !== X && (Z.off >= 0 || !same(Z, X))) zeroRed++;
-    console.log(`     (the bound ${LOW} m low: ${L.off < 0 && same(L, X) ? 'the same' : 'leaves it at frame ' + (L.off >= 0 ? L.off : firstDiff(L, X))}${Z !== X ? '; the skip at the ceiling itself, no 3 cm: ' + (Z.off < 0 && same(Z, X) ? 'the same' : 'leaves it at frame ' + (Z.off >= 0 ? Z.off : firstDiff(Z, X))) : ''})`);
+    console.log(`     (the bound ${low.toFixed(2)} m low: ${L.off < 0 && same(L, X) ? 'the same' : 'leaves it at frame ' + (L.off >= 0 ? L.off : firstDiff(L, X))}${Z !== X ? '; the skip at the ceiling itself, no 3 cm: ' + (Z.off < 0 && same(Z, X) ? 'the same' : 'leaves it at frame ' + (Z.off >= 0 ? Z.off : firstDiff(Z, X))) : ''})`);
     timing.push(`${name} ${N.reads}/${X.reads} reads, ${N.ms}/${X.ms} ms`);
   }
-  verdict(lowRed === cases.length - 1, `the deliberately low bound (the skip ${LOW} m under the ceiling) leaves the exact flight in ${lowRed} of the ${cases.length - 1} wheeled cases (the comparison is live)`);
+  verdict(lowRed === cases.length - 1, `the deliberately low bound (the skip ${LOW} m under the ceiling, or the strip's largest gap + 10 cm) leaves the exact flight in ${lowRed} of the ${cases.length - 1} wheeled cases (the comparison is live)`);
   console.log(`     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: ${zeroRed ? 'leaves it' : 'the same'})`);
   console.log('     (ground reads and ms, the ceiling / the exact ground: ' + timing.join('; ') + ')');
 }
