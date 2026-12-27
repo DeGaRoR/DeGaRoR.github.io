@@ -4,3 +4,5 @@ line 01 start 07:31:47Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 01 exit 0 07:31:47Z
 line 02 start 07:31:49Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GROUNDCEIL
 line 02 exit 0 07:38:46Z
+line 03 start 07:38:48Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+line 03 exit 0 08:14:12Z
