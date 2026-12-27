@@ -10,3 +10,4 @@ HEAD 1ef02a4e56
   cure _dmg_skingpu_check.js rc 0 GATE DMGSKINGPU: PASS 08:40:36
   cure _dmg_fabric_check.js rc 0 GATE DMGFABRIC: PASS 08:41:54
   cure _dmg_wall_check.js rc 0 GATE DMGWALL: PASS 08:49:17
+  cure DMGHEAL --selftest rc 1 GATE DMGHEAL-SELFTEST: FAIL 09:00:13
