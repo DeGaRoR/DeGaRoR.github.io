@@ -1,0 +1,10 @@
+marker check (WORKER-2, read from the answers file itself, not the log): M_shared_shoulders_SYN.json info.mut = "shared_shoulders"
+marker check (WORKER-2, read from the answers file itself, not the log): M_stale_trig_SYN.json info.mut = "stale_trig"
+marker check (WORKER-2, read from the answers file itself, not the log): M_tight_cut_SYN.json info.mut = "tight_cut"
+A_REAL.json
+A_SYN.json
+B_REAL.json
+B_SYN.json
+M_shared_shoulders_SYN.json
+M_stale_trig_SYN.json
+M_tight_cut_SYN.json
