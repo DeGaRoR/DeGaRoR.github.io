@@ -1,1 +1,1 @@
-RUNNING truex-rb-1 (WORKER-6) since 2026-12-27T16:20:48Z
+RUNNING truex-rb-1 (WORKER-6): last step: 16:20:53 build exit 0
