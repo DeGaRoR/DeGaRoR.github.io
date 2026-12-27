@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T16:54:30Z (UTC)
+- updated: 2026-12-27T17:03:52Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
-- last progress: 16:54Z: reds-tw-3 STOPPED by REDS (count closed) @ bb35c067f, wt-tw3 removed; planes-piper-fl-1 RUNNING @ aba0128b9 in its place (7 short gates PASS on both trees; flights, band, the other gates under way; full DERIVED last)
+- last progress: 17:03Z: planes-piper-fl-1: 14 of 33 gates PASS on both trees so far; 10 of 10 circuits completed, none crashed (worst sink 0.40 m/s AFTER vs 0.24 BEFORE; disc roll-out 23.8 vs 25.6 cm; parked 25.8 vs 27.7 cm); band in; the long gates then the full DERIVED (--jobs=2) go on
 - queue: 0. planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING (see running job)
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after planes-piper-fl-1 (reds-tw-3 STOPPED by REDS: count closed); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
