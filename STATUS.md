@@ -1,15 +1,16 @@
 # WORKER-8 STATUS
 
-- state: busy: reds-plk-3 (resumed at line 4 after reds-rc-3 and floatcg2-1)
-- updated: 2026-12-27T03:53:16Z (UTC)
+- state: busy: reds-plk-3 line 9 of 13; then floatcg2-2 and truexg-1 (A0 REDS) while plk-3 pauses before line 10
+- updated: 2026-12-27T05:23:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-plk-3 (from * A0 REDS) line 4 of 13 (WETFX-PAGE)
-- last progress: 03:53Z floatcg2-2 queued (QUEUED @ 494d004e6), armed after seedfix-2-cloud; reds-gc-3 re-armed after floatcg2-2
-- queue: 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; resumed at line 4 at 03:50Z after reds-rc-3 and floatcg2-1
-0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE
-0c2. floatcg2-2 (from * Planes · fleet fixes, 03:5xZ: floatcg2-1 again on the fixed tree, FCG_SETTLE): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-2 42ef02509 (~70 min); out claude/ci-results-floatcg2-2 - QUEUED line pushed @ 494d004e6; armed after seedfix-2-cloud (Planes: after the current job; seedfix-2-cloud is A0's short job due 12:00, so it stays first); reds-gc-3 now waits for it; A0 REDS can move it
-0d. reds-gc-3 = GROUND-CEIL-2 (from * A0 REDS, A0's Brutus-4 #1): gc/reds-gc-3.txt @ reds-full-jobs 958eb27732 on claude/perf-groundceil-2 d589807ee (re-stamped by A0 REDS; was b29225027, fd176d679), 28 lines, 125 gates + 11 DERIVED (SPLAT, DMGGLASS, SOFTGPU, IMPSHARE SKIPPED-BROWSER) - armed right after floatcg2-2; the held jobs below start after its DONE
+- last progress: 05:23Z truexg-1 queued (QUEUED @ 75ca49e3c) after floatcg2-2, ahead of plk-3's lines 10-13; GARAGEBUGS SKIPPED-BROWSER
+- queue: 0a. floatcg2-2 (from * Planes · fleet fixes: floatcg2-1 again on the fixed tree, FCG_SETTLE): ci_input/floatcg2/job.sh on claude/ci-input-floatcg2-2 42ef02509 (~70 min); out claude/ci-results-floatcg2-2 - QUEUED @ 494d004e6; moved up by A0 REDS (truexg-1 right after it, ahead of plk-3): starts when reds-plk-3 reaches its hold before line 10
+0a2. truexg-1 (from * A0 REDS): claude/ci-input-truex-g1 9fe28289a (master 129e7b9ce3 + planes-truex-1), A0's strike of 17 gates then ci_input/truexg/job.sh part 1 of 3 (37 gates, card | master); GARAGEBUGS SKIPPED-BROWSER (spawns tools/plane_shot.js, Chrome); out claude/ci-results-truexg-1 - QUEUED @ 75ca49e3c; right after floatcg2-2; then reds-plk-3 resumes at line 10
+0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; lines 1-9 run; PAUSED before line 10 for floatcg2-2 and truexg-1 (A0 REDS), resumes after them
+0c. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - armed right after plk-3's DONE [due 12:00: at risk if truexg-1 runs long; W8 estimate ~11:00-11:30; A0 REDS can move it ahead of plk-3's last 4 lines]
+0d. reds-gc-3 = GROUND-CEIL-2 (from * A0 REDS, A0's Brutus-4 #1): gc/reds-gc-3.txt @ reds-full-jobs 958eb27732 on claude/perf-groundceil-2 d589807ee (re-stamped by A0 REDS; was b29225027, fd176d679), 28 lines, 125 gates + 11 DERIVED (SPLAT, DMGGLASS, SOFTGPU, IMPSHARE SKIPPED-BROWSER) - armed right after seedfix-2-cloud; the held jobs below start after its DONE
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
 2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
