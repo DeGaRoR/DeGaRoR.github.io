@@ -1,0 +1,13 @@
+W15PRESET: 27 land strips of jolene, the C172 (the cooked world vs + a drawn set past the departure end)
+  ok (a) w2: the same line-up with a drawn set past its departure end  (roll at 943,-901 vs 943,-901, way -0.39,0.92 vs -0.39,0.92)
+     w2 cooked clutter: roll at 943,-901 way -0.39,0.92
+  ok (a) xw_rough: the same line-up with a drawn set past its departure end  (roll at 824,-593 vs 824,-593, way -0.39,0.92 vs -0.39,0.92)
+     xw_rough cooked clutter: roll at 824,-593 way -0.39,0.92
+  ok (a) HOME: the same line-up with a drawn set past its departure end  (roll at -153,617 vs -153,617, way 0.95,-0.31 vs 0.95,-0.31)
+     HOME cooked clutter: roll at -153,617 way 0.95,-0.31
+  ok (a) w3: the same line-up with a drawn set past its departure end  (roll at -680,-2381 vs -680,-2381, way -0.97,-0.23 vs -0.97,-0.23)
+     w3 cooked clutter: roll at -680,-2381 way -0.97,-0.23
+  ok (a) mn_strip: the same line-up with a drawn set past its departure end  (roll at 7278,-15317 vs 7278,-15317, way -0.54,-0.84 vs -0.54,-0.84)
+     mn_strip cooked clutter: roll at 7278,-15317 way -0.54,-0.84
+  ok (a) nv_strip: the same line-up with a drawn set past its departure end  (roll at 10066,-11738 vs 10066,-11738, way 0.95,-0.31 vs 0.95,-0.31)
+     nv_strip cooked clutter: roll at 10066,-11738 way 0.95,-0.31
