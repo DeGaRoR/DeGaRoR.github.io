@@ -1,13 +1,13 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:36:09Z (UTC)
+- updated: 2026-12-27T16:38:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T16:36:09Z livery-ws665-2 ended; standing by
+- last progress: 2026-12-27T16:38:00Z livery-ws665-2 DONE @7ae131e; ../livery-ws665-wt removed; standing by
 
 ## Queue (in order)
-RUNNING: livery-ws665-2 (* A0 REDS for Livery: 27ebeeadd, the fine cowl pass on planes-piper-1 45da8518e2; node only, ~25 min) -> then STANDING BY for A0's next job.
-HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
+STANDING BY for A0's next job (since 16:36Z 27 Dec).
+HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
 - a0-sound-3 WITHDRAWN at 04:13Z, not started here: A0's sound fork moved it to WORKER-5
@@ -134,6 +134,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPE
 - bootreads-1 (* A0 REDS): DONE 14:17Z 27 Dec: Pilot's probe on P8, P9, P11: totals equal on all three (cub terrainH 109, cessna terrainH 129; no surface/grHeight bucket counted) -> claude/ci-results-bootreads-1 @a47a495
 - ringprobe-1 (* A0 REDS): DONE 14:57Z 27 Dec: census + ring probe, P8 -> P9: cub garage:aircraft terrainH 2952 -> 3136, grHeight 505 -> 542, garage:ring terrainH 986490 -> 1363326; cessna garage:aircraft 2972 -> 3156 / 526 -> 563, garage:ring unchanged (1360190 / 1144733); the probe's lines in each .err -> claude/ci-results-ringprobe-1 @f14053d
 - truex-rb-1 (* A0 REDS for Planes): DONE 16:28Z (A0 CANCELLED it at ~16:3xZ, after it ended: it was said to have run DONE on W7 at 16:27Z, but at 16:3xZ claude/ci-results-truex-rb-1 held only W6's commits on A0's QUEUED 7b6e219b4 (RUNNING 16:20:48 .. DONE 393a0d322 16:27:56) and no W7 commit; W7's push may have been refused as non-fast-forward. Nothing more pushed there; no force; nothing running, worktree removed) 27 Dec on 3fb954642: REALBAND --write wrote c172v2 height 2.97626 -> 2.91089, length 8.04 -> 7.93 (realband_baseline.json, in this worktree only, never committed); GATE REALBAND: PASS, GATE REALREFS: PASS, GATE PLANELISTS: PASS -> claude/ci-results-truex-rb-1 @393a0d3 (summary, write.txt, baseline.diff, gates.txt)
+- livery-ws665-2 (* A0 REDS for Livery): DONE 16:36Z 27 Dec on 27ebeeadd (the script's tree 45da8518e2, HEAD checked): COWLCLIP reader 0 at engY 0.16 with cw_taperW 0.78, 0.79, 0.80, and with no engY over-JSON at cw_taperW 0.90; engY 0.17 best 1 vertex / 0 mm at 0.80; widths and PROP in the summary -> claude/ci-results-livery-ws665-2 @7ae131e; ../livery-ws665-wt removed
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
