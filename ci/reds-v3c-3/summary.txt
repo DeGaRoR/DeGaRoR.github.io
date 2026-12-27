@@ -1,7 +1,7 @@
-PARTIAL (line 2 done) reds-v3c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-3.txt from claude/reds-full-jobs d2c9f65279, run line by line from flyDiy/
+PARTIAL (line 3 done) reds-v3c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-3.txt from claude/reds-full-jobs d2c9f65279, run line by line from flyDiy/
 line 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   [running]
 line 2: node tools/build.js   [running]
-line 3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [not run yet]
+line 3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
 line 4: for n in 126; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   [not run yet]
 line 5: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG   [not run yet]
 line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,COVERGROW,PROFILE,STRIPINC,GROUNDCEIL,GEN   [not run yet]
@@ -24,4 +24,5 @@ out: claude/ci-results-reds-v3c-3
 11:39:48 HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da (tree /workspace/wt-planes-ws332-r1-b3)
 11:39:58 line 1 exit 1 8 s
 11:40:04 line 2 exit 0 4 s
+11:40:06 line 3 exit 0 0 s
 
