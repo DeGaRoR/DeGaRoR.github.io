@@ -9,3 +9,4 @@ GEOM  cherokee__fix | gear tricycle, mains x 0.894 y -0.180 | nose axle x -0.988
 STAND cherokee__fix | settled pitch 2.749 deg | disc 0.277 m over the ground (PROPCLEAR needs >= 0.10)
 FLY   cherokee__fix ok   HOME > HOME            463 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 1896.2 m / 173.9 m, clear 31.4 m (ground) | td sink 0.47 m/s, 30.1 m/s, run 478 m, off -1 m | fuel 62.3 L
 FLY   cherokee__fix HOME > HOME: DONE, 1 legs, 1 ok (351 s)
+FLY   cherokee__fix ok   HOME > w15             685 s | dep: turned 129.6 deg, roll 552.8 m in, lift-off 194.7 m | final 2060.2 m / 413.7 m, clear 9.6 m (ground) | td sink 0.23 m/s, 30 m/s, run 322 m, off 0.3 m | fuel 60.1 L
