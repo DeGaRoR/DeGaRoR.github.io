@@ -1,0 +1,1 @@
+QUEUED truex-rf-1 on WORKER-7 (2026-12-27T08:00:16Z): right after truexg-3 (running now; card side ~07:10Z-, then master), ahead of everything else (A0 REDS)
