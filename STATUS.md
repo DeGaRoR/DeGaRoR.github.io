@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T19:33:01Z
+# WORKER-1 status, 2026-12-27T19:43:27Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -955,6 +955,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:28Z A0 REDS + Deform: deform-grace7 taken: claude/scratch-deform-grace7 fetched, a fresh detached worktree at 31a86fb58 (HEAD test = the ref, else stop); ci_tools/deform-grace7/run.sh read: grace6's run with O=ci/deform-grace7 and the base = d33acdc92a's 30_solver (eqv.js unchanged); run from the repo root as written; P1 pushed at PARTIAL, then DONE; out=claude/ci-results-deform-grace7. grace6's worktree was already removed (disk 13 GB free). reds-eg-2 (resumed 18:17Z, line 6 of 21 running, PASS 30 / FAIL 2 so far) pauses when that line ends and goes on after grace7 (~4 h).
 - 18:42Z A0 REDS + Deform: deform-grace7 STARTED 18:40:25Z (RUNNING pushed; HEAD a74990388f = my RUNNING commit on the ref, parent 31a86fb580; solver 1f6a672692; build rc 0 18:40:42; P1 running). reds-eg-2 PAUSED after its line 6 of 21 (18:40Z; lines 4-6 all PASS, so far PASS 35-ish / FAIL 2 = DERIVED list:58 + list:27 and BUILT); resumes at line 7 after grace7.
 - 19:33Z A0 REDS: perf-ws637-recut-1 queued AFTER deform-grace7 (not interrupting it), before eg-2: claude/perf-ws637-recut-1 f9a42c559, fresh detached worktree, HEAD test, built (never committed), CLOUD,GARAGEFIRST --jobs=1 (Chromium); on any FAIL the same gate again on a211f6c89 (claude/scratch-reds-t28-trial-1) in its own fresh worktree, built; summary.txt = HEAD, every GATE line, every FAIL row word for word, a SKIP listed as a skip. deform-grace7 now: P1 gates rc 1 (19:25Z): ULTRALIGHT, DMGDRIVE, FLEX PASS; STANDYIELD FAIL (2) in 1 shard: list:128 twin_otter_v2 [raw] and [certificate]: parked 12 s from its spawn - 8290 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s) (grace6: 12015); eqv cure running.
+- 19:43Z A0 REDS + Deform: deform-grace7 P1 PARTIAL pushed (claude/ci-results-deform-grace7 fefe48243, 19:40Z): P1 as posted (ULTRALIGHT, DMGDRIVE, FLEX PASS; STANDYIELD FAIL (2): list:128 twin_otter_v2 raw + cert, 8290 yields parked 12 s); eqv cure 4/4 shards rc 0, 67 lines each, no err rows. P2 (the 30 gates, ~2 h) running, then the base (d33acdc92a's solver) eqv + the compare.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
