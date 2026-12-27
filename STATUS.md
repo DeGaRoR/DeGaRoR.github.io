@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 13:48Z
+# WORKER-2 status, 2026-12-27 13:53Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1196,6 +1196,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:11 reds-b4c-2 STOPPED after line 6 (06f3303e8): 12 PASS / 2 FAIL / 0 NO VERDICT (FAILs: see branch; BUILT expected). reds-v3c-2 STARTED 12:10 (a5d7d649b; 11 lines), in /workspace/wtv3c
 - 13:25 reds-v3c-2: lines 1-4 done (BUILT FAIL expected, COMMITHYGIENE PASS; TOUR PASS (4 shards), FLIGHTSCRIPT, COMPSTEPS, WETFX-PAGE, LINKFLEX PASS; TAILWHEEL FAIL (1)). Its chain task's timer was about to end, so I stopped that task at line 5's start and restarted v3c-2 at line 5 in a fresh task
 - 13:48 DONE reds-v3c-2 (41bb2d940): REDS V3C 2 DONE: 40 PASS / 4 FAIL / 0 NO VERDICT. FAILs: BUILT (expected), TAILWHEEL (1), DMGTYRE (3), UPDATE (4: the P9 build-tag rows; this build ran in my test worktree). DERIVED list:113 PASS. My queue here is now EMPTY. Held from before, waiting on A0 REDS: reds-full4b-2, reds-fullt4-3/4, deform-v6d, ws641-1
+- 13:53 NEW from A0 REDS: (1) planes-dc3wheel-1 (to come from * Planes; runs first), (2) twbig-ab-1, second half only (v3 a5d7d649b: build, grep -c FLYDIY_BUILD, UPDATE; read). If (1) hasn't come by ~14:03, (2) runs first
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
