@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# ci input noseanchor-3 (XTREE ONLY - REDS 27 Dec: the gates run in reds-na-1/2/3 on 02d9334d9) (after noseleg-p1: mountKind not enumerable, NOSELEG declared to JOINPARITY) (not for merging): the nose leg's anchor row (claude/planes-noseanchor-1).
+# ci input noseanchor-3b (PROOF B ONLY, REDS 27 Dec: s2Anchor 1 = the gate tree; T-RUEX, STOL, Cherokee first) (XTREE ONLY - REDS 27 Dec: the gates run in reds-na-1/2/3 on 02d9334d9) (after noseleg-p1: mountKind not enumerable, NOSELEG declared to JOINPARITY) (not for merging): the nose leg's anchor row (claude/planes-noseanchor-1).
 # From flyDiy/ of THIS branch: bash ci_input/noseanchor/job.sh <out>      (~3-4 h on 4 cores; trees in git worktrees)
 #  (1) xtree, the gear's signature per card (27 nose-wheel cards): gate tree (COWL-FRAME, a9410bcc0) as is, noseleg-1
 #      (d1b1d0234) as is, noseanchor as is and with s2Anchor 1. PROOF: noseanchor as is = noseleg-1 on every card (the
@@ -13,17 +13,14 @@ mk() { local n=$1 sha=$2 d=/tmp/na_wt_$1; git worktree remove -f "$d" 2>/dev/nul
        local h; h=$(git -C "$d" rev-parse HEAD); [ "$h" = "$sha" ] || { st "TREE $n HEAD $h != $sha - STOP"; exit 1; }
        ( cd "$d/flyDiy" && node tools/build.js > "$OUT/build_$n.txt" 2>&1 ); st "tree $n $sha build exit $?"; }
 xt() { local n=$1 lab=$2 an=$3; ( cd /tmp/na_wt_$n/flyDiy && node --max-old-space-size=6144 "$IN/xtree.js" "$lab" $an > "$OUT/xtree_$lab.txt" 2>&1 ); st "xtree $lab exit $?"; }
-mk gate $GATE; mk fix $FIX; mk na $NA
-xt gate gate & xt fix fix & xt na na_cowl 1 & wait
-xt na na_as_is
+mk gate $GATE; mk na $NA
+xt gate gate & xt na na_cowl 1 & wait
 # the comparison
 cmpx() { local a=$1 b=$2; join -j1 <(grep '^SIG ' "$OUT/xtree_$a.txt" | awk '{print $2, $3}' | sort) <(grep '^SIG ' "$OUT/xtree_$b.txt" | awk '{print $2, $3}' | sort) |
          awk -v A="$a" -v B="$b" '{ if ($2 == $3) s++; else { d++; print "  DIFF list:" $1 " (" A " " $2 " / " B " " $3 ")" } } END { print "  " A " vs " B ": " s+0 " same, " d+0 " differ" }';
          echo "  cards: $a $(grep -c '^SIG ' "$OUT/xtree_$a.txt"), $b $(grep -c '^SIG ' "$OUT/xtree_$b.txt"); errors: $(grep -hc '^ERROR\|^NOGEAR' "$OUT/xtree_$a.txt" "$OUT/xtree_$b.txt" | paste -sd+)"; }
-{ echo "DONE noseanchor-3 (xtree only) on $NA (noseanchor) | $FIX (noseleg-1) | $GATE (gate tree, COWL-FRAME)"; echo; cat "$OUT/steps.txt"; echo
-  echo "== (1) the absent row changes nothing: noseanchor as is = noseleg-1"; cmpx na_as_is fix
+{ echo "DONE noseanchor-3b (proof B, xtree only) on $NA (noseanchor) | $FIX (noseleg-1) | $GATE (gate tree, COWL-FRAME)"; echo; cat "$OUT/steps.txt"; echo
   echo "== (1) the cowl's choice IS 23 Dec's gear: noseanchor with s2Anchor 1 = the gate tree"; cmpx na_cowl gate
-  echo "== (1) which cards the choice changes: noseanchor on the cowl vs as is"; cmpx na_cowl na_as_is
   echo; echo "== xtree lines, noseanchor on the cowl:"; grep -E '^(SIG|ERROR|NOGEAR) ' "$OUT/xtree_na_cowl.txt" | cut -c1-260
   echo DONE-SUM; } > "$OUT/summary.txt"
-for n in gate fix na; do git worktree remove -f /tmp/na_wt_$n; done; git worktree prune
+for n in gate na; do git worktree remove -f /tmp/na_wt_$n; done; git worktree prune
