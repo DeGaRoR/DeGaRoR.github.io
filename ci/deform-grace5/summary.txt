@@ -1,1 +1,55 @@
-RUNNING since 2026-12-27T03:28:14Z (WORKER-5)
+RUNNING (STANDYIELD done, the 30 gates next) - DONE deform-grace5 - the 30 gates: PASS 0 / FAIL 0 / NO VERDICT 30; STANDYIELD per shard below
+(WORKER-5's full summary: FAIL rows whole; run.sh's own cut summary is summary_runsh.txt)
+
+== steps.txt (run.sh)
+  HEAD ff0d48a4b7b96d87221045f2b0414842f68ef183
+  STANDYIELD-2 copied in, rc 0
+  build rc 0 03:28:47
+    STANDYIELD 1/4 rc 1 GATE STANDYIELD: FAIL (2)
+    STANDYIELD 0/4 rc 0 GATE STANDYIELD: PASS
+    STANDYIELD 3/4 rc 0 GATE STANDYIELD: PASS
+    STANDYIELD 2/4 rc 0 GATE STANDYIELD: PASS
+
+== STANDYIELD (the file copied in for the job), shards 0..3 of 4 - FAIL rows and every NEG line
+  shard 0/4: GATE STANDYIELD: PASS
+      ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+  shard 1/4: GATE STANDYIELD: FAIL (2)
+      ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+      FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+      FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+  shard 2/4: GATE STANDYIELD: PASS
+      ok     NEG list:8 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (1714 yields after frame 240, first at frame 254 S1BL-S2TL (fus, opening))
+  shard 3/4: GATE STANDYIELD: PASS
+      ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+
+== the 30 gates (run_gates --jobs=2; a gate killed or without a GATE line: once more alone --jobs=1, rerun_<G>.txt)
+  DMGMEMBERS      NO VERDICT (no GATE line) - red
+  DMGCERT         NO VERDICT (no GATE line) - red
+  DMGGEAR         NO VERDICT (no GATE line) - red
+  GEARFALL        NO VERDICT (no GATE line) - red
+  DMGSETTLE       NO VERDICT (no GATE line) - red
+  SETTLE          NO VERDICT (no GATE line) - red
+  STAND           NO VERDICT (no GATE line) - red
+  DMGINTEGRITY    NO VERDICT (no GATE line) - red
+  DMGSCAR         NO VERDICT (no GATE line) - red
+  DMGFALL         NO VERDICT (no GATE line) - red
+  DMGNOSE         NO VERDICT (no GATE line) - red
+  DMGNOSEOVER     NO VERDICT (no GATE line) - red
+  TREECRASH       NO VERDICT (no GATE line) - red
+  DMGDETERMINISM  NO VERDICT (no GATE line) - red
+  DMGTYRE         NO VERDICT (no GATE line) - red
+  DMGDAMP         NO VERDICT (no GATE line) - red
+  TAILWHEEL       NO VERDICT (no GATE line) - red
+  TAKEOFF         NO VERDICT (no GATE line) - red
+  DMGPLOUGH       NO VERDICT (no GATE line) - red
+  DMGFLOATTO      NO VERDICT (no GATE line) - red
+  TOW             NO VERDICT (no GATE line) - red
+  WINCH           NO VERDICT (no GATE line) - red
+  TRAILER         NO VERDICT (no GATE line) - red
+  TOWNKIT         NO VERDICT (no GATE line) - red
+  HUB             NO VERDICT (no GATE line) - red
+  LINKFLEX        NO VERDICT (no GATE line) - red
+  DESIGNCHECK     NO VERDICT (no GATE line) - red
+  DMGCLUSTERS     NO VERDICT (no GATE line) - red
+  DMGINST         NO VERDICT (no GATE line) - red
+  GENPAIRS        NO VERDICT (no GATE line) - red

@@ -1,4 +1,4 @@
-JOB deform-grace5 (* A0 REDS for * Deform; replaces grace4's dropped 30 gates); ref ff0d48a4b7b96d87221045f2b0414842f68ef183 (claude/scratch-reds-grace5-nl); HEAD in its own worktree: not yet
+JOB deform-grace5 (* A0 REDS for * Deform; replaces grace4's dropped 30 gates); ref ff0d48a4b7b96d87221045f2b0414842f68ef183 (claude/scratch-reds-grace5-nl); HEAD in its own worktree: ff0d48a4b7b96d87221045f2b0414842f68ef183
 start 2026-12-27T03:28:14Z; RUNNING
 from the repo root: git show 6a0a19478070845236d898957a457e5d7839006c:flyDiy/tools/_standyield_check.js > flyDiy/tools/_standyield_check.js (STANDYIELD-2); rm -rf flyDiy/tools/.joincache; cd flyDiy; node tools/build.js (never committed)
 STANDYIELD: node tools/_standyield_check.js --shard=$s/4 > sy_$s.txt for s in 0 1 2 3, two at a time (0,1 then 2,3)
