@@ -7,3 +7,4 @@ L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,RE
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
 L08 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST,EDITFASTEQ,SNAPSAME
 L09 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
+L10 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COOKWAIT,WORLDRAIL,CAGEFIT,SWAY,REFBLOCK,CARDDRAG,SCENERY,ROADLOD,WINGSPLIT,SURF,WIRES,UILAYER,ANIMALS
