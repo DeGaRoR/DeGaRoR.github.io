@@ -23082,13 +23082,16 @@
       C.hand = null; C.out = 0;
     }
     const S = C.S, r = crashPiece(D);
-    const sp = Math.hypot(ccP[0] - S.last[0], ccP[1] - S.last[1], ccP[2] - S.last[2]) / fd; S.last[0] = ccP[0]; S.last[1] = ccP[1]; S.last[2] = ccP[2];
-    // it flies on (no crash verdict, upright, 10 m up for a second): the chase back over C.blend s
-    S.fly = (!crashed && yU[1] > 0.5 && hudAgl() > 10) ? S.fly + fd : 0;
-    if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; crashNear(0); return false; }
-    const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
-    S.treeT = (S.treeT || 0) + fd; const askTrees = S.treeT >= 0.2; if (askTrees) S.treeT = 0;   // the trees ~5 Hz
-    crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
+    if (running) {   // B22d: A PAUSE HOLDS THE CRASH CAMERA (G441's rule: pressing Pause never moves the eye) - held, the wreck read
+                     //  as still and the drift (and the ease to its bearing) went on turning the eye round it
+      const sp = Math.hypot(ccP[0] - S.last[0], ccP[1] - S.last[1], ccP[2] - S.last[2]) / fd; S.last[0] = ccP[0]; S.last[1] = ccP[1]; S.last[2] = ccP[2];
+      // it flies on (no crash verdict, upright, 10 m up for a second): the chase back over C.blend s
+      S.fly = (!crashed && yU[1] > 0.5 && hudAgl() > 10) ? S.fly + fd : 0;
+      if (S.fly > 1) { C.from = { p: S.p.slice(), az: S.az, el: S.el, dist: S.dist }; C.outT = 0; C.out = C.blend; C.S = null; C.hand = null; crashNear(0); return false; }
+      const g = world && typeof world.terrainH === 'function' ? (x, z) => { let h = world.terrainH(x, z); if (typeof world.waterH === 'function') { const w = world.waterH(x, z); if (Number.isFinite(w) && w > h) h = w; } return h; } : null;
+      S.treeT = (S.treeT || 0) + fd; const askTrees = S.treeT >= 0.2; if (askTrees) S.treeT = 0;   // the trees ~5 Hz
+      crashPose(S, { p: ccP, sp, r, D: D * 0.62, g, block: askTrees ? crashTreeBlock(S.p[0], S.p[1], S.p[2]) : null, hand: !!C.hand }, C, fd);
+    }
     target.set(S.p[0], S.p[1], S.p[2]);
     crashNear(S.cut && !C.hand ? S.dist - r - C.cutPad : 0);                                         // B22b: the crowns between cut away (the eye stays)
     if (!C.hand) { az = azT = S.az; el = elT = S.el; dist = distT = S.dist; camera.up.set(0, 1, 0); }   // its own spring: the eye is its pose
