@@ -26,3 +26,5 @@ LINE 13/28 start 05:43:25: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 13 exit 0 | memory kills 0 | GATE lines: 14
 LINE 14/28 start 05:44:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-FLOAT
 LINE 14 exit 0 | memory kills 0 | GATE lines: 1
+LINE 15/28 start 05:52:44: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,MOUNTMATCH,EXPERIENCE
+LINE 15 exit 0 | memory kills 0 | GATE lines: 4
