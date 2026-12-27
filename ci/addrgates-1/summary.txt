@@ -1,7 +1,7 @@
 addrgates-1 on bd71051ffc22597367b28a527b849e4bb3c9af26 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 3 of 10 lines done; updated 14:17:14Z
+RUNNING (WORKER-10, its own container, one lane): 4 of 10 lines done; updated 14:17:20Z
 
-line 03 (node tools/build.js   # testing only, NE): pending
+line 03 (node tools/build.js   # testing only, NE): exit 0
 UPDATE pending (line 05)
 CANDIDATES pending (line 05)
 PLANETHUMB pending (line 05)
