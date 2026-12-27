@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 10:25Z
+# WORKER-2 status, 2026-12-27 10:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -9,7 +9,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
-- **reds-b4c-2**, started 08:49Z: reds-b4c-2: line 4/13 done 09:17:45; so far: 1 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 13; not run yet: TOUR, CABINFAR, DMGSCAR, NOCONES, DMGDRIVE, COMPSTEPS, ROUTE, TREEWALK, APHONEST, GEN, WINCH, AUDIO, FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS,
+- **reds-b4c-2**, started 10:43Z: reds-b4c-2: line 5/13 done 10:43:49; so far: 3 PASS / 2 FAIL / 3 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 13; not run yet: ROUTE, TREEWALK, APHONEST, GEN, WINCH, AUDIO, FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN, SOFTGROUND, FREIGHT, FLYPOSE,
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1189,6 +1189,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 08:49 reds-gcc-1 STOPPED after line 4 (A0 REDS: the merged count reads its gates): 12 PASS / 2 FAIL (TAKEOFF; DMGDAMP (4)). reds-plk-7: was already DONE (A0 REDS now calls it dropped). NEW reds-b4c-2 (the Brutus-4 merged count: claude/ci-input-brutus4-1 856f1b818, b4c/ from 7477f2b35, 14 lines, read) STARTED 08:49
 - 10:17 reds-b4c-2: lines 1-4 done (BUILT FAIL as expected, COMMITHYGIENE PASS; DERIVED list:25/6/85/109/131 PASS); line 5 running (TOUR's shard 1 is the long one)
 - 10:25 NEW reds-tw-2 (A0 REDS: right after b4c-2, DONE by 14:00Z; planes-twbig-1 93347d7da, tw/reds-tw-2.txt from 7477f2b35: build + 15 DERIVED + 37 gates, read). A chain starts it the moment b4c-2 is DONE. RISK: b4c-2 is on line 5/13 at 10:25 (TOUR shard 1 is long), so if it runs past ~12:00, tw-2 (~2 h) may miss 14:00
+- 10:48 reds-b4c-2 line 5: TOUR PASS (4 shards), DMGDRIVE PASS, DMGSCAR FAIL (2 of 111); CABINFAR, NOCONES, COMPSTEPS NO VERDICT (CUT: the line hit the task's cap at 10:44 and run_gates' batch output was lost), each rerunning alone now
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
