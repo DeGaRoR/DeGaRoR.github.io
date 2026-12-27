@@ -1,0 +1,7 @@
+job noseanchor-3a-cut (* A0 REDS, on A0's order: land by 12:00Z)
+worker [CLOUD] WORKER-6, alone, own container
+start 2026-12-27T05:57:33Z
+nproc 4
+node v22.24.0
+input 8edc0ff7d83e642966fa6192a69662aa2a2af126, HEAD after checkout -f: 8edc0ff7d83e642966fa6192a69662aa2a2af126
+cmd: cd flyDiy && bash ci_input/noseanchor/job.sh /workspace/worker6/out-noseanchor-3a-cut/ci/noseanchor-3a-cut   (as written: serial, one xtree at a time; out dir = this folder in place of /tmp/na3a_out)
