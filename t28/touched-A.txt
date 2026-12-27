@@ -1,0 +1,5 @@
+JOB t28-touched-A (REDS for A0: the touched node gates of two readies with no results, each re-cut by a merge on master d33acdc92a). out=claude/ci-results-t28-touched-A.
+(a) labswap-1 d8f633e9f4: ref claude/scratch-reds-t28-labswap = c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6; --only=UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,PWA,WEARTAB
+(b) perf-ws633-1 12a134fdcf: ref claude/scratch-reds-t28-ws633 = 4686b9ee9949be8125180f1916b99379ac56f5c2; --only=CLOCK,CLIMATE,FOG,ATMO,FMIST,CUTFOLD,SHADOWSKY,MEDIA,ASSETS,LIGHT,PARKED
+summary.txt = per part: HEAD, build exit, every GATE line, every FAIL row.
+Every step: git fetch origin <ref>; a FRESH detached worktree at the full SHA (git checkout -q -f --detach); test "$(git rev-parse HEAD)" = <sha> || stop; cd flyDiy && node tools/build.js (never commit); node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list> (= with no space). Push after every line. NO HELPER, OWN CONTAINER. On ANY gate FAIL: rerun that gate alone on master d33acdc92add8539aa7f694afcf668b2d31b4bf0 (its own fresh worktree, built) and push both FAIL blocks word for word. Remove each worktree when done (disk).
