@@ -6,3 +6,4 @@ HEAD 1ef02a4e56
   cure _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 08:11:03
   cure _dmg_crash_ui_check.js rc 0 GATE DMGCRASHUI: PASS 08:32:15
   cure _dmg_occupant_check.js rc 0 GATE DMGOCCUPANT: PASS 08:37:51
+  cure _dmg_skin_check.js rc 0 GATE DMGSKIN: PASS 08:39:15
