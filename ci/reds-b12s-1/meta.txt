@@ -6,3 +6,4 @@ NOTE: List: b4c/reds-b12s-1.txt at claude/reds-full-jobs 6072a5190e: every non-#
 S1-fetch: 2026-12-27T12:04:53Z -> 2026-12-27T12:05:07Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 626a7daeffd569a106bc100ce686a9ca7c014588 && (git worktree remove --force /workspace/wt-reds-b12s-1 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-b12s-1 626a7daeffd569a106bc100ce686a9ca7c014588)
 S2-head: 2026-12-27T12:05:07Z -> 2026-12-27T12:05:07Z exit 0: test "$(git rev-parse HEAD)" = "626a7daeffd569a106bc100ce686a9ca7c014588" && echo "HEAD 626a7daeffd569a106bc100ce686a9ca7c014588, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 626a7daeffd569a106bc100ce686a9ca7c014588, checked
+G1: 2026-12-27T12:05:15Z -> 2026-12-27T12:05:18Z exit 0: cd flyDiy && node tools/build.js   # testing only, NEVER commit

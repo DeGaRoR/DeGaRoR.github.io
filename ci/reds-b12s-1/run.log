@@ -8,3 +8,8 @@
 HEAD 626a7daeffd569a106bc100ce686a9ca7c014588, checked
 
 ##### S2-head exit 0 (2026-12-27T12:05:07Z)
+
+##### G1 (2026-12-27T12:05:15Z): cd /workspace/wt-reds-b12s-1 && cd flyDiy && node tools/build.js   # testing only, NEVER commit
+tools/flight_core.js (5442.8 KB), index.html (22234.7 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build d8cda2b08469 (575 named inputs), 3016 ms
+
+##### G1 exit 0 (2026-12-27T12:05:18Z)
