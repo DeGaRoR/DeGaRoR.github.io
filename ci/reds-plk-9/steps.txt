@@ -26,3 +26,5 @@ line 08 start 04:40:33Z: node tools/run_gates_long.js --no-build --jobs=2 --verb
 line 08 exit 0 04:43:54Z
 line 09 start 04:43:56Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS
 line 09 exit 0 05:00:34Z
+line 10 start 05:00:37Z: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+line 10 exit 0 05:37:51Z
