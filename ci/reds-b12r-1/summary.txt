@@ -1,1 +1,1 @@
-reds-b12r-1 (WORKER-8, from * A0 REDS): QUEUED 10:39Z - starts right after reds-b4c-8 (est. ~11:15-11:30Z; this list ~62 min, est. DONE ~12:30Z), ahead of reds-tw-3 and seedfix-2-cloud. Ref 96dac4b3f4405edb48d7cfa4783885db269e7c81, list b4c/reds-b12r-1.txt @ f0cf64d9f3. DMGDETERMINISM will be SKIPPED-BROWSER (its part 4 launches Chromium).
+reds-b12r-1 (WORKER-8): DROPPED 10:53Z on * A0 REDS's word (reds-b12r-1 moved to W7). Never started here; no gate ran on this worker.
