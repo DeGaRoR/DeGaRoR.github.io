@@ -3245,6 +3245,22 @@
         return d;
       };
       const crew = mkCrew(frame, 'flCrew'), sCrew = mkCrew(sFrame, 'flSolve');
+      // EYE-GUARD (b09, 26 Dec; the user's Cessna STOL: the inside view 0.3-0.4 m off its seated pilot, the crew log's
+      // seat-to-camera 1.0-1.1 m where every other plane reads 0.7): THE SEATED PILOT'S OWN EYE, AT REST, IN THE FLOWN
+      // MODEL'S FRAME. The record's figure and bones are in the CAGE's frame - no mount in them - so this eye cannot be
+      // carried off by a sit that turned after the crew layer published its WORLD eye (CAGE_CREW_EYE). Taken once, here,
+      // before a grip or an animation moves a bone (stepPeople): the drawn pilot's head as it sits, fixed to the plane.
+      // `band` is this crew's own size: how far its eye sits from its head bone - flyEyeAt's check reads both.
+      let eyeRest = null, eyeBand = 0;
+      try {
+        const hd = crew.bones && crew.bones.Head;
+        if (rig.eye && hd) {
+          grp.updateMatrixWorld(true); hd.updateWorldMatrix(true, false);
+          const w = new THREE.Vector3().fromArray(rig.eye).applyMatrix4(hd.matrixWorld);
+          eyeBand = w.distanceTo(new THREE.Vector3().setFromMatrixPosition(hd.matrixWorld));
+          eyeRest = grp.worldToLocal(w);
+        }
+      } catch (e) { eyeRest = null; }
       const jobs = [];
       for (const j of r.jobs) {
         const cm = (ctlMoves || []).find(m => m.c && m.c.name === j.ctl);
@@ -3264,7 +3280,7 @@
                     ctx: { s: r.s, palm: r.palm, palmL: r.palmL, palmR: r.palmR, stickFwd: r.stickFwd || 0, base: null, notes: null,
                            poleFig: new THREE.Vector3().fromArray(j.poleFig) } });
       }
-      const P = { key: r.key, crew, sCrew, jobs, inst: null, fist: r.fist, fistL: r.fistL, fistR: r.fistR,
+      const P = { key: r.key, role: r.role, eyeRest, eyeBand, crew, sCrew, jobs, inst: null, fist: r.fist, fistL: r.fistL, fistR: r.fistR,
                   anim: (r.anim && r.anim.amp > 0) ? r.anim : null };
       out.push(P);
       const go = () => {
@@ -23317,7 +23333,7 @@
     devCam.yaw = Math.atan2(dx, -dz); devCam.pitch = Math.atan2(dy, Math.hypot(dx, dz));
     return true;
   };
-  let flHdg0 = 0, flYawRate = 0, flEyeLoc = null, flEyeSrc = null;
+  let flHdg0 = 0, flYawRate = 0, flEyeLoc = null, flEyeSrc = null, flEyeModel = null;
   const hyP = new THREE.Vector3(), hyV = new THREE.Vector2();   // the hybrid's point and drawing buffer (FLOWN_BAKE.nearT)
   function flCamMode(m) {
     // B8: picked in the shed (the setup screen), the framing is stored for the flight - the shed's camera is the editor's
@@ -23358,11 +23374,23 @@
   // mapping, with the snapshot's own `pitch` — so this is not a second
   // implementation of the crew layer, it is the same point read in the frame
   // the model is drawn in.
+  // EYE-GUARD (b09, 26 Dec): THE EYE MUST STAND IN ITS PILOT'S HEAD. The eye below is the crew layer's WORLD point walked
+  // through the shed mount as it stands NOW; a sit that turned after the layer published it (a gear row, a load onto a
+  // steeper stand: the STOL sits at -20.7 deg, the 172 at -4.7) moves it by that angle times the lever. The flown pilot's
+  // own rest eye (buildPeople's eyeRest, the cage-frame record: no mount in it) is the check: further from it than this
+  // crew's own head-to-eye distance (its band, 5 cm at least) and the rest eye is taken, with a flight-log line saying so.
+  // Pure: GATE EYEGUARD lifts it as written.
+  function eyeGuardPick(p, people) {
+    const P = people && people.find(q => q && q.role === 'pilot' && q.eyeRest);
+    if (!P) return null;
+    const d = p.distanceTo(P.eyeRest), band = Math.max(P.eyeBand || 0, 0.05);
+    return d > band ? { p: P.eyeRest.clone(), d, band } : null;
+  }
   function flyEyeAt() {
     const E = window.CAGE_CREW_EYE, V = window.CAGE_VISUAL;
     if (!E || !E.p || !V || !model || !model.grp) return null;
-    if (flEyeSrc !== E) {
-      flEyeSrc = E;
+    if (flEyeSrc !== E || flEyeModel !== model) {   // (EYE-GUARD: a new flown model is a new pilot - its rest eye is checked again)
+      flEyeSrc = E; flEyeModel = model;
       edSitP.updateMatrixWorld(true);
       const v = edSitP.worldToLocal(new THREE.Vector3().fromArray(E.p));
       const f = new THREE.Vector3().fromArray(E.fwd || [0, 0, 1]);
@@ -23374,6 +23402,17 @@
         return new THREE.Vector3(px * cB - py * sB, px * sB + py * cB, x);
       };
       flEyeLoc = { p: map(v.x, v.y, v.z), f: map(f.x, f.y, f.z).normalize() };
+      const g = eyeGuardPick(flEyeLoc.p, model.people);
+      if (g) {
+        flEyeLoc.p.copy(g.p); flEyeLoc.guard = g;
+        try {
+          const FR = window.FLIGHT_REC, mt = (genSpec && genSpec.meta) || {}, G = window.CAGE_GEAR;
+          // (A0: the stand's pitch rides along - an error that grows with the stance reads at once: the STOL's -0.362 rad)
+          if (FR && FR.event) FR.event('eyeguard', null, { key: curKey || null, reg: mt.reg || null, name: mt.name || null,
+            d: +g.d.toFixed(3), band: +g.band.toFixed(3), stand: G && Number.isFinite(+G.pitch) ? +(+G.pitch).toFixed(4) : null,
+            why: 'the published eye stood off the seated pilot: the rest eye taken instead' });
+        } catch (e) {}
+      }
     }
     if (!flEyeLoc) return null;
     model.grp.updateMatrixWorld(true);
