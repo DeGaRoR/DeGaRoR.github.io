@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T10:53:50Z (UTC)
+- updated: 2026-12-27T11:37:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-b4c-8 (from * A0 REDS, the Brutus-4 merged count) on 856f1b818 since 09:05Z, line 7 of 15 (started 10:37Z; lines 1-6 took 92 min, so est. end ~11:45Z)
-- last progress: 10:53Z: change from A0 REDS taken. reds-b12r-1 is dropped (moved to W7) and its DROPPED line is pushed @ 748adf59c. reds-v2r-1 (Brutus-4 v2, 4d9dceeeb, 33 node gates) is armed right after reds-b4c-8, then reds-tw-3, then seedfix-2-cloud. reds-b4c-8 is on line 7/15
-- queue: 0b. reds-b4c-8 (from * A0 REDS: THE BRUTUS-4 MERGED COUNT): b4c/reds-b4c-8.txt @ claude/reds-full-jobs 7477f2b352 on claude/ci-input-brutus4-1 856f1b818, 15 lines, 56 gates + 5 DERIVED (~127 min; GARAGEBUGS SKIPPED-BROWSER); out claude/ci-results-reds-b4c-8 - RUNNING since 09:05Z
-0b2. reds-v2r-1 (from * A0 REDS: Brutus-4 v2; replaces reds-b12r-1, which moved to W7): b4c/reds-v2r-1.txt @ claude/reds-full-jobs 58f4e508af on claude/ci-input-brutus4-2 4d9dceeeb, 9 lines, 33 gates, all node only (~61 min); out claude/ci-results-reds-v2r-1 (RUNNING pushed at its start) - armed right after reds-b4c-8 (est. start ~11:45Z, DONE ~12:50Z)
-0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after reds-v2r-1 (A0 REDS put v2r ahead of it; est. start ~12:50Z, so twbig ~15:20Z, later than the 13:30Z A0 asked)
+- running job: reds-b4c-8 on 856f1b818 since 09:05Z: line 8 of 15 (since 11:26Z); it stops when line 8 is pushed (A0 REDS NEW ORDER), then reds-v3c-8 starts
+- last progress: 11:37Z: A0 REDS NEW ORDER (Brutus-4 v3) taken. reds-b4c-8 finishes and pushes line 8 (the line it was on when the order was read; lines 1-7 are pushed @ 96d2da724), then STOPS, with lines 9-15 not run. reds-v2r-1 is dropped. reds-v3c-8 (a5d7d649b) is armed next (QUEUED @ 11c7d2adc), then reds-tw-3, then seedfix-2-cloud
+- queue: 0b. reds-b4c-8 (from * A0 REDS: THE BRUTUS-4 MERGED COUNT) on 856f1b818, out claude/ci-results-reds-b4c-8 - RUNNING line 8 of 15 (since 11:26Z); on A0 REDS's NEW ORDER it STOPS when line 8 is pushed, and lines 9-15 move to v3
+0b2. reds-v3c-8 (from * A0 REDS NEW ORDER: the Brutus-4 v3 count): b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 on claude/ci-input-brutus4-3 a5d7d649b, 13 lines (BUILT,COMMITHYGIENE before the build), 46 gates + DERIVED list:61, all node only (~75 min); out claude/ci-results-reds-v3c-8 - QUEUED @ 11c7d2adc; armed for when b4c-8 stops (est. start ~12:00-12:15Z, DONE ~13:30Z)
+0c. reds-tw-3 (from * A0 REDS; A0: twbig by 13:30Z): tw/reds-tw-3.txt @ claude/reds-full-jobs 3c80086290 on planes-twbig-1 93347d7da, 13 lines, 41 gates + 14 DERIVED, all node only; out claude/ci-results-reds-tw-3 (FRESH START over another runner's 00:35Z queued line f6256f0ed) - QUEUED @ 7699ed772; after reds-v3c-8 (A0 REDS NEW ORDER; est. start ~13:30Z, twbig ~16:00Z)
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after reds-tw-3; its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
 2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
@@ -150,3 +150,4 @@
 - skisdiag-1 (* Planes): DROPPED before it started - Planes found the cause and replaced it with floatcg2-1 - DROPPED line on claude/ci-results-skisdiag-1 @ 20436ae4d
 - reds-gc-3 (from * A0 REDS, GROUND-CEIL-2's count on d589807ee): DROPPED by A0 REDS before it started (A0 cut GROUND-CEIL's count; covered by two other lists). Not run. DROPPED @ b3c99fbdf on claude/ci-results-reds-gc-3
 - reds-b12r-1 (from * A0 REDS): DROPPED 10:55Z on A0 REDS's word (moved to W7) before it started; DROPPED line @ 748adf59c on claude/ci-results-reds-b12r-1
+- reds-v2r-1 (from * A0 REDS): DROPPED 11:40Z on A0 REDS's NEW ORDER (it is inside v3c) before it started; no gate ran, nothing pushed to its out branch
