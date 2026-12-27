@@ -1,0 +1,50 @@
+{
+ "builds/candidates/pc6_drafting_2026-11-11.json": {
+  "name": "PC-6/B2-H4",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.6332456525605534,
+   "cabin.h": 1.5096630007822531,
+   "cabin.len": 2.3705900000000004,
+   "fuselage.tailArm": 7.1073,
+   "tail.hX": 7.066143302530213,
+   "tail.vX": 6.012764497833872,
+   "maxYt": 1.4447122582096898
+  },
+  "post": {
+   "cabin.halfW": 0.6332456525605534,
+   "cabin.h": 1.45,
+   "cabin.len": 2.3705900000000004,
+   "fuselage.tailArm": 6.5,
+   "tail.hX": 7.066143302530213,
+   "tail.vX": 6.012764497833872,
+   "maxYt": 1.4447122582096898
+  }
+ },
+ "builds/candidates/dc3_2026-10.json": {
+  "name": "DC-3 (full size)",
+  "loadErrors": 0,
+  "genBigPre": true,
+  "genBigPost": true,
+  "pre": {
+   "cabin.halfW": 1.0060981277536192,
+   "cabin.h": 2.626498887000386,
+   "cabin.len": 8.904,
+   "fuselage.tailArm": 16.695999999999998,
+   "tail.hX": 15.88380154970703,
+   "tail.vX": 14.873354062588058,
+   "maxYt": 2.317607903499457
+  },
+  "post": {
+   "cabin.halfW": 1.0060981277536192,
+   "cabin.h": 2.626498887000386,
+   "cabin.len": 8.904,
+   "fuselage.tailArm": 16.695999999999998,
+   "tail.hX": 15.88380154970703,
+   "tail.vX": 14.873354062588058,
+   "maxYt": 1.6
+  }
+ }
+}

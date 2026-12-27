@@ -1,7 +1,25 @@
-PARTIAL planes-dc3wheel-3 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:35Z
+DONE planes-dc3wheel-3 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:37Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
-(probe not run yet)
+-- PC-6/B2-H4 (builds/candidates/pc6_drafting_2026-11-11.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW             0.633246       0.633246       0.633246       0.633246
+   cabin.h                  1.50966        1.50966           1.45        1.50966   <- differs
+   cabin.len                2.37059        2.37059        2.37059        2.37059
+   fuselage.tailArm          7.1073         7.1073            6.5         7.1073   <- differs
+   tail.hX                  7.06614        7.06614        7.06614        7.06614
+   tail.vX                  6.01276        6.01276        6.01276        6.01276
+   profile max yt           1.44471        1.44471        1.44471        1.44471
 
-PARTIAL planes-dc3wheel-3
+-- DC-3 (full size) (builds/candidates/dc3_2026-10.json)  genBig before/after: good true/true, bad true/true   CLAMPED VALUE DIFFERS: maxYt
+   field              before (good)   before (bad)   clamped good    clamped bad
+   cabin.halfW               1.0061         1.0061         1.0061         1.0061
+   cabin.h                   2.6265         2.6265         2.6265         2.6265
+   cabin.len                  8.904          8.904          8.904          8.904
+   fuselage.tailArm          16.696         16.696         16.696         16.696
+   tail.hX                  15.8838        15.8838        15.8838        15.8838
+   tail.vX                  14.8734        14.8734        14.8734        14.8734
+   profile max yt           2.31761        2.31761            1.6        2.31761   <- differs
+
+DONE planes-dc3wheel-3
