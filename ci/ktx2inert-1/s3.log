@@ -1,0 +1,13 @@
+  red   a byte flipped in a colour file  <- FAIL 4 every file decodes (every level, three@0.186's transcoder in node): 116 files, 34.9 MiB on the wire, 38
+  red   two sets' colour swapped  <- FAIL 3 the names: 116 files, each named by its raw plane + role + basisu 1.16.4  (concreteA.kA, concreteB.kA)
+  red   the splat pointed at the sRGB-mip variant  <- FAIL 3 the names: 116 files, each named by its raw plane + role + basisu 1.16.4  (beach.kAl)
+  skip  a normal plane encoded as ETC1S (no encoder)
+  red   a kN dropped  <- FAIL 2 the table: 115 KTX2 planes, every cooked set its kN, the pavement's its kA, the splat's its kAl; the vi
+  red   ?ktx2=0 ignored  <- FAIL 7 the page: on by default where it can be; ?ktx2=<families> picks them; ?ktx2=0 / flydiy.ktx2 = 0 / no Wo
+  red   a twin swapped for another map's  <- FAIL 9 the twins (animals, camp, cars, floor, house, pier, props, scenery, trees, walls): 790 (334 ETC1S, 454 
+  red   a map without its twin  <- FAIL 9 the twins (animals, camp, cars, floor, house, pier, props, scenery, trees, walls): 789 (335 ETC1S, 454 
+  red   GROUND_LIB keeps a half-compressed pack  <- FAIL 7 the page: on by default where it can be; ?ktx2=<families> picks them; ?ktx2=0 / flydiy.ktx2 = 0 / no Wo
+  red   a character's file swapped for another's  <- FAIL 10 the characters' budget: 15 characters, 35 materials, 58 files (every plane re-cut from its 2048 maps: 
+  red   the characters' ?ktx2=0 ignored  <- FAIL 10 the characters' page: the budget set by default, upgraded in place; ?ktx2=0 = the 2048 maps (the old t
+  red   a stale character row taken  <- FAIL 10 the characters' page: the budget set by default, upgraded in place; ?ktx2=0 = the 2048 maps (the old t
+GATE KTX2 --selftest: PASS (900.0 s)
