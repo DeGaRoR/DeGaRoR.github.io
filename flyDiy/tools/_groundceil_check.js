@@ -18,7 +18,7 @@
 //      the old: every node's position after every frame the same bits; and fewer ground reads (out.gndSampled)
 //   7  THE SOURCE: hMaxRect returns the lower of the two only under the raster; FLYDIY_GROUNDCEIL=0 is the off switch
 //   8  AGAINST THE EXACT GROUND (Astra's review): lift-off, the flare and touchdown, a ski hop, a high-wear strip - every frame
-//      the bits of the flight with no skip at all (FLYDIY_EXACT_GROUND=1); a bound 0.5 m low leaves it in every case
+//      the bits of the flight with no skip at all (FLYDIY_EXACT_GROUND=1); a bound 0.5 m low leaves it wherever the skip can reach a tyre
 //   9  THE WEAR'S MARGIN: the weather's scale at 2.5 and 0.3, the ceiling still over the ground
 'use strict';
 const path = require('path'), fs = require('fs');
@@ -129,7 +129,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 //      20+ m/s: the ground pass's 3 cm touch sets the next frame's aero cadence); a Cub on skis hopping at tw_ski (its skis
 //      never skipped); a C172 the same on w21 with its wear at 2.5 (code 22, the weather's deepest rut, past the old 0.35 margin;
 //      w21 is 1002 m: on w18, the same code but 151 m x 5 m, the pilot rightly rejects the take-off after 34 m - worker gc-2, 27 Dec);
-//      and a deliberately LOW bound (the skip 0.5 m under the ceiling) must leave the exact flight in both wheeled cases
+//      and a deliberately LOW bound (the skip 0.5 m under the ceiling) must leave the exact flight where the skip can reach a tyre (w15)
 {
   const { loadBuild } = require(path.join(__dirname, '_load_build.js'));
   const specOf = f => JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', f)).spec));
@@ -173,30 +173,24 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   const cases = [['a C172 at w15', c172, 'w15', null], ['a Cub on skis at tw_ski', cub, 'tw_ski', null], ['a C172 on w21, its wear at 2.5', c172, 'w21', W25]];
   // (the low bound: LOW under the ceiling - the flights see a bound once it is under the ground a wheel stands on, which the tight
   //  ceiling sits 0.1-0.6 m over on these strips; the centimetre itself is rows 1-2's, sampled)
-  // (27 Dec: at the wear 2.5 the ceiling stands more than 0.5 m over w21's ground - worker-free box run: the 0.5 m mutant never bit -
-  //  so each wheeled case's mutant goes LOW or the largest gap measured along its strip + 10 cm, whichever is more: always under the wheels)
+  // (27 Dec: on the worn strip the tyres ride the rough strip's cams, which the solver never skips (row 7's third source row) - no bound,
+  //  however low, reaches them there: the box run and worker gc-3, the mutant 0.5 and 0.92 m low the same. The mutant is asked where the
+  //  tyres are subject to the skip: the graded strip (w15). The worn case proves the wear's margin with the airframe's nodes)
   const LOW = 0.5;
-  const gapOf = (id, sc) => {
-    const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true }); if (sc) W.setWearScales(sc);
-    const a = W.aerodromes.find(q => q.id === id), ux = Math.cos(a.hdg), uz = Math.sin(a.hdg); let g = 0;
-    for (let k = 0; k <= 40; k++) { const t = (k / 40 - 0.5) * a.len * 0.9, x = a.x + ux * t, z = a.z + uz * t;
-      const d = W.groundMaxRect(x - 6, z - 6, x + 6, z + 6) - W.terrainH(x, z); if (d > g) g = d; }
-    return g;
-  };
   let lowRed = 0, zeroRed = 0; const timing = [];
   for (const [name, spec, id, sc] of cases) {
     // (the mutants run against the exact flight and stop at their first frame off it; the margin-free one on the first case only)
-    const low = spec === cub ? LOW : Math.max(LOW, gapOf(id, sc) + 0.1);
-    const X = hop(spec, id, sc, 'exact'), N = hop(spec, id, sc), L = hop(spec, id, sc, 'new', -low, X), Z = name === cases[0][0] ? hop(spec, id, sc, 'new', 0, X) : X;
+    const X = hop(spec, id, sc, 'exact'), N = hop(spec, id, sc), L = hop(spec, id, sc, 'new', -LOW, X), Z = name === cases[0][0] ? hop(spec, id, sc, 'new', 0, X) : X;
     const flew = sc ? N.cg.length >= 3 * 600 && Math.hypot(N.cg[N.cg.length - 3] - N.cg[0], N.cg[N.cg.length - 1] - N.cg[2]) > 100 : N.up > 0 && N.down > N.up;
     verdict(same(N, X) && flew, `${name}: ${sc ? 'rolled ' + Math.hypot(N.cg[N.cg.length - 3] - N.cg[0], N.cg[N.cg.length - 1] - N.cg[2]).toFixed(0) + ' m over the worn strip (no lift-off asked), ' : ''}full power, lift-off (frame ${N.up}, ${N.vUp.toFixed(1)} m/s), the throttle closed, touchdown (frame ${N.down}, ${N.vDown.toFixed(1)} m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (${same(N, X) ? 'the same' : 'differ from frame ' + firstDiff(N, X)})`);
     // (the skis never skipped: the Cub on skis stands on nodes no bound touches)
-    if (spec !== cub && (L.off >= 0 || !same(L, X))) lowRed++;
+    if (spec !== cub && !sc && (L.off >= 0 || !same(L, X))) lowRed++;
     if (Z !== X && (Z.off >= 0 || !same(Z, X))) zeroRed++;
-    console.log(`     (the bound ${low.toFixed(2)} m low: ${L.off < 0 && same(L, X) ? 'the same' : 'leaves it at frame ' + (L.off >= 0 ? L.off : firstDiff(L, X))}${Z !== X ? '; the skip at the ceiling itself, no 3 cm: ' + (Z.off < 0 && same(Z, X) ? 'the same' : 'leaves it at frame ' + (Z.off >= 0 ? Z.off : firstDiff(Z, X))) : ''})`);
+    console.log(`     (the bound ${LOW} m low${spec === cub ? ', the skis never skipped' : sc ? ', the tyres on the rough strip cams never skipped' : ''}: ${L.off < 0 && same(L, X) ? 'the same' : 'leaves it at frame ' + (L.off >= 0 ? L.off : firstDiff(L, X))}${Z !== X ? '; the skip at the ceiling itself, no 3 cm: ' + (Z.off < 0 && same(Z, X) ? 'the same' : 'leaves it at frame ' + (Z.off >= 0 ? Z.off : firstDiff(Z, X))) : ''})`);
     timing.push(`${name} ${N.reads}/${X.reads} reads, ${N.ms}/${X.ms} ms`);
   }
-  verdict(lowRed === cases.length - 1, `the deliberately low bound (the skip ${LOW} m under the ceiling, or the strip's largest gap + 10 cm) leaves the exact flight in ${lowRed} of the ${cases.length - 1} wheeled cases (the comparison is live)`);
+  const skipCases = cases.filter(q => q[1] !== cub && !q[3]).length;
+  verdict(lowRed === skipCases, `the deliberately low bound (the skip ${LOW} m under the ceiling) leaves the exact flight in ${lowRed} of the ${skipCases} cases whose tyres the skip can reach (the comparison is live)`);
   console.log(`     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: ${zeroRed ? 'leaves it' : 'the same'})`);
   console.log('     (ground reads and ms, the ceiling / the exact ground: ' + timing.join('; ') + ')');
 }
