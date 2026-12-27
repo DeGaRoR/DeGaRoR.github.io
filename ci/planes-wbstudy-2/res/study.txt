@@ -504,3 +504,65 @@
    payload cabin          160.0 kg at    90.6 % MAC
    payload fuel           125.3 kg at    13.5 % MAC
    payload cargo           40.0 kg at   114.3 % MAC
+== builds/candidates/camel_2026-10.json [unsized] xLE 7.0 mm cBar 1370.0 mm | EMPTY 633.2 kg 28.7 % | drawn 728.5 kg 28.5 % SM 2.1
+   corner solo · full fuel          728.5 kg 28.5 % SM 2.1
+   corner solo · reserves           667.3 kg 30.3 % SM 0.4
+   corner full cabin · full fuel    728.5 kg 28.5 % SM 2.1
+   corner full cabin · reserves     667.3 kg 30.3 % SM 0.4
+   empty row engines        209.5 kg at   -35.1 % MAC  (moment -100.8 kg.m about the MAC LE)
+   empty row wings          119.3 kg at    38.6 % MAC  (moment 63.0 kg.m about the MAC LE)
+   empty row cabin           80.0 kg at    50.6 % MAC  (moment 55.4 kg.m about the MAC LE)
+   empty row bracing         65.7 kg at    37.6 % MAC  (moment 33.9 kg.m about the MAC LE)
+   empty row gear            53.4 kg at    56.3 % MAC  (moment 41.2 kg.m about the MAC LE)
+   empty row fuselage        42.8 kg at   112.6 % MAC  (moment 66.1 kg.m about the MAC LE)
+   empty row outfit          27.9 kg at    31.9 % MAC  (moment 12.2 kg.m about the MAC LE)
+   empty row tail            15.9 kg at   308.0 % MAC  (moment 67.2 kg.m about the MAC LE)
+   empty row vessel           7.0 kg at     8.8 % MAC  (moment 0.9 kg.m about the MAC LE)
+   empty row paint            6.6 kg at    85.9 % MAC  (moment 7.7 kg.m about the MAC LE)
+   empty row furnish          3.0 kg at    50.6 % MAC  (moment 2.1 kg.m about the MAC LE)
+   empty row panel            2.1 kg at    -0.5 % MAC  (moment -0.0 kg.m about the MAC LE)
+   payload cabin           80.0 kg at    50.6 % MAC
+   payload fuel            72.0 kg at     8.8 % MAC
+   payload cargo           20.0 kg at    87.1 % MAC
+== builds/candidates/camel_2026-10.json [sized] xLE 7.0 mm cBar 1370.0 mm | EMPTY 633.4 kg 28.7 % | drawn 728.7 kg 28.5 % SM 2.1
+   corner solo · full fuel          728.7 kg 28.5 % SM 2.1
+   corner solo · reserves           667.5 kg 30.3 % SM 0.4
+   corner full cabin · full fuel    728.7 kg 28.5 % SM 2.1
+   corner full cabin · reserves     667.5 kg 30.3 % SM 0.4
+   empty row engines        209.5 kg at   -35.1 % MAC  (moment -100.8 kg.m about the MAC LE)
+   empty row wings          119.4 kg at    38.6 % MAC  (moment 63.1 kg.m about the MAC LE)
+   empty row cabin           80.0 kg at    50.6 % MAC  (moment 55.4 kg.m about the MAC LE)
+   empty row bracing         65.7 kg at    37.6 % MAC  (moment 33.9 kg.m about the MAC LE)
+   empty row gear            53.4 kg at    56.3 % MAC  (moment 41.2 kg.m about the MAC LE)
+   empty row fuselage        42.8 kg at   112.6 % MAC  (moment 66.1 kg.m about the MAC LE)
+   empty row outfit          27.9 kg at    31.9 % MAC  (moment 12.2 kg.m about the MAC LE)
+   empty row tail            16.0 kg at   308.0 % MAC  (moment 67.4 kg.m about the MAC LE)
+   empty row vessel           7.0 kg at     8.8 % MAC  (moment 0.9 kg.m about the MAC LE)
+   empty row paint            6.6 kg at    85.9 % MAC  (moment 7.7 kg.m about the MAC LE)
+   empty row furnish          3.0 kg at    50.6 % MAC  (moment 2.1 kg.m about the MAC LE)
+   empty row panel            2.1 kg at    -0.5 % MAC  (moment -0.0 kg.m about the MAC LE)
+   payload cabin           80.0 kg at    50.6 % MAC
+   payload fuel            72.0 kg at     8.8 % MAC
+   payload cargo           20.0 kg at    87.1 % MAC
+== builds/candidates/superpetrel_V4_2.json [unsized] xLE 1131.9 mm cBar 919.7 mm | EMPTY 445.8 kg 35.9 % | drawn 599.4 kg 28.2 % SM 11.5
+   corner solo · full fuel          519.4 kg 37.8 % SM 1.1
+   corner solo · reserves           461.3 kg 35.6 % SM 3.0
+   corner full cabin · full fuel    599.4 kg 28.2 % SM 11.5
+   corner full cabin · reserves     541.3 kg 25.3 % SM 14.2
+   empty row cabin           80.0 kg at   -34.2 % MAC  (moment -25.1 kg.m about the MAC LE)
+   empty row engines         74.9 kg at   102.5 % MAC  (moment 70.7 kg.m about the MAC LE)
+   empty row wings           63.8 kg at    29.4 % MAC  (moment 17.2 kg.m about the MAC LE)
+   empty row gear            56.0 kg at     4.9 % MAC  (moment 2.6 kg.m about the MAC LE)
+   empty row fuselage        38.6 kg at    34.5 % MAC  (moment 12.2 kg.m about the MAC LE)
+   empty row outfit          36.2 kg at    40.0 % MAC  (moment 13.3 kg.m about the MAC LE)
+   empty row bracing         23.7 kg at    32.7 % MAC  (moment 7.1 kg.m about the MAC LE)
+   empty row elec            21.9 kg at   -12.2 % MAC  (moment -2.5 kg.m about the MAC LE)
+   empty row tail            12.9 kg at   433.5 % MAC  (moment 51.5 kg.m about the MAC LE)
+   empty row vessel          12.7 kg at    71.4 % MAC  (moment 8.4 kg.m about the MAC LE)
+   empty row panel            8.6 kg at  -123.1 % MAC  (moment -9.7 kg.m about the MAC LE)
+   empty row furnish          5.4 kg at    -5.8 % MAC  (moment -0.3 kg.m about the MAC LE)
+   empty row paint            5.2 kg at    93.2 % MAC  (moment 4.5 kg.m about the MAC LE)
+   empty row avionics         3.3 kg at  -123.1 % MAC  (moment -3.7 kg.m about the MAC LE)
+   empty row stol             2.4 kg at    43.2 % MAC  (moment 1.0 kg.m about the MAC LE)
+   payload cabin          160.0 kg at   -34.2 % MAC
+   payload fuel            68.4 kg at    54.8 % MAC
