@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-26T23:22:58Z
+# WORKER-1 status, 2026-12-27T00:32:45Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -55,6 +55,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - reds-plk-4  ref=7d8ae4b9188664a39cbaecbaeda25fe208c19350
 - reds-gc-1  ref=d589807eeec4d6b45063b7bacefa792458a2518a
+- reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -914,6 +915,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:24Z A0 REDS: reds-gc-1 re-stamped again: ref d589807ee (replacing b29225027), list 958eb2773 gc/ (only the ref line changed); same place, after reds-plk-4. reds-rrf-4: line 5 CLOUD PASS (1136 s); line 6 running; 0 reds so far.
 - 23:03Z A0 REDS: box-set rule noted: this worker skips NOTHING as timing or browser - every gate on each list runs here as written (Chromium runs the page gates: SOFTGPU, GFX, PAGERIG, CLOUD, NOCONES etc. all ran in rr-4 and rrf-4); none to make up. reds-rrf-4 on line 11 of 15 (TOW), 0 reds so far.
 - 23:22Z A0 REDS: rrf-4 add: TREESHEETS taken - appended as the list's last line (16, after the retries), on the SAME build of 3774b173d (tree checked: the ref + only my ci/ commits), --jobs=1 --verbose, wall 1 h; its GATE line goes in summary.txt and lines.txt as rrf-4 add: TREESHEETS; no GATE line = NO VERDICT with the error, never PASS. reds-rrf-4 so far PASS 47 / FAIL 1: TOW FAIL (shard 1 of 3): ALTIPORT pushed off Skyline Altiport, landed OFF Glider Field 334 m in, -125 m left (completed); PERF the glider's frame 3.808 ms without the line, 6.042 ms with it. Line 12 (GARAGEIDS) running. Then plk-4, gc-1.
+- 00:32Z A0 REDS: reds-eg-2 taken (d9196944b eg/reds-eg-2.txt read; ref a72e28e79 garage-eyeguard-1, branch side only; build, DERIVED 22 planes, 83 gates in 18 lines, + retries; nothing skipped as timing). NOTE: eg-2 does not name EYEGUARD itself (only its header line does; it is in eg-1). Order: reds-rrf-4 (line 14 of 15, then TREESHEETS) > reds-plk-4 > reds-gc-1 > reds-eg-2 > reds-fullt4-8.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
