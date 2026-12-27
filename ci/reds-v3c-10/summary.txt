@@ -1,1 +1,20 @@
-QUEUED reds-v3c-10 on WORKER-10 (12:58Z 27 Dec), SPLIT at A0 REDS word (13:50): only file lines 2-7 here (BUILT/COMMITHYGIENE, build, run_gates_long, STAND+PATCHFAR, DERIVED list:105, RADIALDIV ...); lines 8+ = reds-v3c-10b elsewhere. Starts the moment reds-b4c-7a's line 04 ends (its last job is running). SKIPPED-BROWSER here: DMGDETERMINISM.
+reds-v3c-10 on a5d7d649bee8e0d25db41dbf9ed3c306165183da (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 6 lines done; updated 13:00:11Z
+
+BUILT pending (line 00)
+COMMITHYGIENE pending (line 00)
+line 01 (node tools/build.js   # testing only, NE): pending
+line 02 (node -e "const f=require('fs');const a=f): pending
+STAND pending (line 03)
+PATCHFAR pending (line 03)
+DERIVED (7 aeroplanes) pending
+RADIALDIV pending (line 05)
+ENGUNITS pending (line 05)
+GAUGECULL pending (line 05)
+PILOTMATRIX pending (line 05)
+MISSIONFEAS pending (line 05)
+
+SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
+  DMGDETERMINISM SKIPPED-BROWSER
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 1
