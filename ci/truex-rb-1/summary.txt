@@ -1,1 +1,1 @@
-RUNNING truex-rb-1 (WORKER-6): last step: 16:20:53 build exit 0
+RUNNING truex-rb-1 (WORKER-6): last step: 16:24:46 write exit 0
