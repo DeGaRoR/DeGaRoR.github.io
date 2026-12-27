@@ -1,0 +1,327 @@
+[run_gates] 0/6 jobs done · running LABEND 30 s, DMGNOSEOVER 30 s
+[run_gates] 1/6 jobs done · running LABEND 60 s, DESIGNSIM 15 s
+=== LABEND ===
+GATE LABEND: the Lab test field, the take-off way from the stand
+  cub:calm: wind 0.0 m/s -> toward -x (near end), roll from x -79, taxi 152 m (turn 0 m in), lift-off at 53 s, CLIMB [calm 0.0 m/s, taxi 152 m] (7 s wall)
+  ok   cub:calm a: the take-off toward -x, from the end beside the parking
+  ok   cub:calm b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   cub:calm c: it climbs away  (CLIMB)
+  cub:1.0: wind 1.0 m/s -> toward -x (near end), roll from x -79, taxi 152 m (turn 0 m in), lift-off at 54 s, CLIMB [calm 1.0 m/s, taxi 152 m] (6 s wall)
+  ok   cub:1.0 a: the take-off toward -x, from the end beside the parking
+  ok   cub:1.0 b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   cub:1.0 c: it climbs away  (CLIMB)
+  cub:1.4d: wind 1.4 m/s -> toward -x (near end), roll from x -79, taxi 152 m (turn 0 m in), lift-off at 54 s, CLIMB [calm 1.4 m/s, taxi 152 m] (6 s wall)
+  ok   cub:1.4d a: the take-off toward -x, from the end beside the parking
+  ok   cub:1.4d b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   cub:1.4d c: it climbs away  (CLIMB)
+  cub:3.0: wind 3.0 m/s -> toward +x (far end), roll from x -771, taxi 1033 m (turn 1415 m in), lift-off at 178 s, CLIMB [wind 3.0, taxi 1035 m] (19 s wall)
+  ok   cub:3.0 a: the take-off toward +x, into the wind from the far end
+  ok   cub:3.0 b: the roll starts short of the far end, the run ahead to spare  (1524 m from the far end, 801 m ahead, turn 1415 m in)
+  ok   cub:3.0 c: it climbs away  (CLIMB)
+  cub:1.6: wind 1.6 m/s -> toward +x (far end), roll from x -771, taxi 1033 m (turn 1415 m in), lift-off at 179 s, CLIMB [wind 1.6, taxi 1035 m] (20 s wall)
+  ok   cub:1.6 a: the take-off toward +x, into the wind from the far end
+  ok   cub:1.6 b: the roll starts short of the far end, the run ahead to spare  (1524 m from the far end, 801 m ahead, turn 1415 m in)
+  ok   cub:1.6 c: it climbs away  (CLIMB)
+  c172:1.0: wind 1.0 m/s -> toward -x (near end), roll from x -79, taxi 149 m (turn 0 m in), lift-off at 60 s, CLIMB [calm 1.0 m/s, taxi 153 m] (18 s wall)
+  ok   c172:1.0 a: the take-off toward -x, from the end beside the parking
+  ok   c172:1.0 b: the roll starts at the end beside the parking  (109 m from the +x end)
+  ok   c172:1.0 c: it climbs away  (CLIMB)
+GATE LABEND: PASS
+=== DMGNOSEOVER ===
+1. THE ALLOWANCE BY SURFACE (the user: 10 cm on grass and trees, 1 cm over hard ground)
+  ok    GRASS (0): 10 cm (want 10)
+  ok    ROCK (1): 1 cm (want 1)
+  ok    SCREE (2): 5 cm (want 5)
+  ok    FOREST_FLOOR (3): 10 cm (want 10)
+  ok    WATER (4): 0 cm (want 0)
+  ok    PAVED (5): 1 cm (want 1)
+  ok    GRAVEL (6): 5 cm (want 5)
+  ok    SAND (7): 10 cm (want 10)
+  ok    no surface known: the soft default 10 cm
+2. PARKED (10 s, brakes on, idle)
+  ok    cub home: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    cub flat: no strike, no nose contact, not damaged - the disc 0.24 m clear (surface 0, allowance 10 cm)
+  ok    stol home: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    stol flat: no strike, no nose contact, not damaged - the disc 0.59 m clear (surface 0, allowance 10 cm)
+  ok    metal home: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    metal flat: no strike, no nose contact, not damaged - the disc 0.22 m clear (surface 0, allowance 10 cm)
+  ok    jodel home: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+  ok    jodel flat: no strike, no nose contact, not damaged - the disc 0.19 m clear (surface 0, allowance 10 cm)
+3. THE HELD BRAKE (the user's repro: idle, full brake held to the stop, the stick neutral)
+  cub flat 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 12 m/s: it noses over
+  ok    cub flat 12 m/s: the propeller strikes
+  ok    cub flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub home 12 m/s: pitch 7.22 -> min -88.00 deg, past 12 deg below parked at 4.80 s; strike stoppage; noseAt prop @5.05 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub home 12 m/s: it noses over
+  ok    cub home 12 m/s: the propeller strikes
+  ok    cub home 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub home 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub home 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub home 12 m/s: a nose contact at or before the strike (noseAt prop @5.05, propAt @5.13)
+  cub flat 18 m/s: pitch 7.22 -> min -88.65 deg, past 12 deg below parked at 4.68 s; strike stoppage; noseAt prop @4.93 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    cub flat 18 m/s: it noses over
+  ok    cub flat 18 m/s: the propeller strikes
+  ok    cub flat 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.25 s after the pitch passed 12 deg below parked)
+  ok    cub flat 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    cub flat 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    cub flat 18 m/s: a nose contact at or before the strike (noseAt prop @4.93, propAt @5.03)
+  stol flat 12 m/s: pitch 9.88 -> min -88.53 deg, past 12 deg below parked at 5.08 s; strike stoppage; noseAt prop @5.90 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol flat 12 m/s: it noses over
+  ok    stol flat 12 m/s: the propeller strikes
+  ok    stol flat 12 m/s: DMG.noseAt names the prop before the nose is fully down (0.82 s after the pitch passed 12 deg below parked)
+  ok    stol flat 12 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol flat 12 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol flat 12 m/s: a nose contact at or before the strike (noseAt prop @5.90, propAt @5.97)
+  stol home 18 m/s: pitch 9.88 -> min -89.72 deg, past 12 deg below parked at 4.63 s; strike stoppage; noseAt prop @5.38 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"}
+  ok    stol home 18 m/s: it noses over
+  ok    stol home 18 m/s: the propeller strikes
+  ok    stol home 18 m/s: DMG.noseAt names the prop before the nose is fully down (0.75 s after the pitch passed 12 deg below parked)
+  ok    stol home 18 m/s: DAMAGED - "the propeller struck: a teardown before the next flight"
+  ok    stol home 18 m/s: the strike reads damaged ("the propeller struck: a teardown before the next flight")
+  ok    stol home 18 m/s: a nose contact at or before the strike (noseAt prop @5.38, propAt @5.45)
+4. THE NEGATIVES
+  REPORT cub flat 18 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -51.82 deg, past 12 deg below parked at 8.13 s; strike stoppage; noseAt prop @8.38 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -47.05 deg
+  REPORT cub flat 18 m/s, brake 0.8 (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null} - margin above the tip point 11.37 deg
+  REPORT cub flat 15 m/s, brake 1 (taildragger, stick back): pitch 7.22 -> min -60.26 deg, past 12 deg below parked at 6.28 s; strike stoppage; noseAt prop @6.57 (soft, tier 3); structural {"damaged":true,"why":"the propeller struck: a teardown before the next flight"} - margin above the tip point -55.48 deg
+  cub flat 18 m/s at 0.8 brake (taildragger, stick back): pitch 7.22 -> min 6.59 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): no strike, no nose contact, not damaged
+  ok    cub flat 18 m/s at 0.8 brake (taildragger, stick back): clear of the tip point by 11.37 deg (at least 6)
+  stol flat 18 m/s (taildragger, stick back): pitch 9.88 -> min 9.18 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    stol flat 18 m/s (taildragger, stick back): no strike, no nose contact, not damaged
+  metal flat 18 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.38 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal flat 18 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  metal home 12 m/s (the 172 on its nosewheel): pitch 1.12 -> min -0.40 deg; strike -; noseAt -; structural {"damaged":false,"why":null}
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+[run_gates] 2/6 jobs done · running DESIGNSIM 45 s, SIMWORKER 14 s
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  ok     cub: trimmed level at VCruise 31.3 m/s before the hands-off flight (right steady after 46.3 s, left steady after 46.3 s)
+  ok     cub: predicted spiral root 0.0457 /s, flown 0.0504 /s (bank doubling 15.2 s vs 13.7 s)
+  ok     cub: mutant - the prediction's sign flipped (-0.0457 /s) is refused against the same flight
+  ok     mosquito_3: trimmed level at VCruise 39 m/s before the hands-off flight (right steady after 28.9 s, left steady after 28.9 s)
+  ok     mosquito_3: predicted spiral root -0.0475 /s, flown -0.0211 /s (bank doubling stable vs stable)
+  ok     mosquito_3: mutant - the prediction's sign flipped (0.0475 /s) is refused against the same flight
+
+DESIGNCHECK: 6/6 ok
+GATE DESIGNSIM: PASS
+[run_gates] 3/6 jobs done · running SIMWORKER 44 s, AIDS 5 s
+[run_gates] 4/6 jobs done · running AIDS 35 s, OBSTACLE 21 s
+=== AIDS ===
+THE TWIN (_2): what would have helped
+  ok     pitch.sm fail (-0.155), safe tier (GEN_CERT_TIER; the sheet's rows carry no tier: master's bytes)
+  ok     aid.step: the step -3.05 deg (ahead of the CG) -> move the floats aft 0.46 m (the step to 12 deg)
+  ok     aid.reserve: 1.61 x -> floats 10 % too small: scale them 4 % (length, beam and depth), or 82 kg lighter
+  ok     aid.prop: 0.03 m from the flap, down 35 deg
+  ok     the lift: wing 0.83 of the area at x 0.96, stab at 5.69
+  ok     the thrust line 0.23 m above the CG: nose-down 542 N m
+  ok     tiers: airworthiness fail (pitch.sm, pitch.short, aid.step, aid.reserve, aid.prop, cool.climb), commercial fail
+  ok     key issue 1: Static margin (CG ahead of the neutral point) -> move the wing aft ~0.53 m, or the stabiliser alone cannot (it would take +356 %), or move ~123 kg forward 2 m (or 0.31 m of CG) - to a margin of 5 %
+  ok     key issues: pitch.sm, aid.step, aid.reserve, aid.prop, cool.climb
+  ok     the floats moved 0.46 m aft: the step 11.9 deg (pass)
+CORNERS: the ledger against the envelope
+  ok     the Cub: every corner within 0.0 % of the chord (solo · full fuel 0.67/0.67, solo · reserves 0.72/0.72, full cabin · full fuel 0.86/0.86, full cabin · reserves 0.92/0.92)
+  ok     the Cub: airworthiness warn, commercial warn (pitch.sm, roll.spiral, aid.range)
+TIERS: as the user ruled
+  ok     the Cub's fin at 30 %: yaw.Vv fail is commercial; airworthiness warn
+  ok     the design check's safe fails are a subset of the old fails (yaw.Vv)
+  ok     D3: the elevator at the forward CG and the flare are commercial (the tail volumes too)
+  ok     D5: _4b's sheet (climb 5.68 m/s, take-off 1134 m) flies a circuit on floats (the hydroplane test judges the take-off), not on wheels
+PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-TWIN, 24 Nov)
+  ok     the Cub: 1 disc(s) for 1 engine(s), R 0.96 at [-1.06, 0.6, 0] pass -> aid.prop pass
+  ok     the metal Cessna: 1 disc(s) for 1 engine(s), R 0.95 at [-1.02, 0.59, 0] pass -> aid.prop pass
+  ok     the twin on floats: 2 disc(s) for 2 engine(s), port R 0.96 at [0.36, 1.19, -1.65] pass; stbd R 0.96 at [0.36, 1.19, 1.65] pass -> aid.prop pass
+  ok     the twin-boom pusher (_2): 1 disc(s) for 1 engine(s), R 0.96 at [2.51, 0.99, 0] fail -> aid.prop fail
+  ok     the Lazair: 2 disc(s) for 2 engine(s), port R 0.53 at [0.14, 1.25, -0.95] pass; stbd R 0.53 at [0.14, 1.25, 0.95] pass -> aid.prop pass
+  ok     the Minimax: 1 disc(s) for 1 engine(s), R 0.86 at [-0.61, 0.5, 0] warn -> aid.prop warn
+  ok     the Lazair: two discs, mirrored at the frame's engines (port z -0.95 at ENGL -0.95, starboard 0.95 at ENGR 0.95)
+  ok     the Lazair: each disc's radius the drawn blade's (0.53 / 0.53 m, the editor's 0.53 / 0.53)
+  ok     the Lazair: each disc square to its own thrust axis (no tilt: the y-z plane)
+  ok     the Lazair: aid.prop judges every disc (pass, pass -> pass): the starboard disc (the worst of 2) is 0.85 m over the ground, 0.23 m from the wing's leading edge
+  ok     the Lazair: the stance a taildragger's on its tips, the nose wheel a bumper (pass: the mains 6.77 deg; it rests on the mains and the tail's tip wheels, -0.8 deg tail-down, the nose wheel a bumper 4 cm off the ground)
+  ok     the Lazair, the nacelles 0.4 m out: the discs meet (fail) -> the discs 1.1 m apart centre to centre (now 0.8 m): each nacelle 16 cm further out, or a smaller propeller
+  ok     the Lazair, the nacelles 0.62 m out: the discs clear each other (pass the wing's leading edge, pass the wing's leading edge)
+  ok     the Minimax: one disc on the centreline at the drawn hub (x -0.61, y 0.5), its radius the drawn 0.86 m
+  ok     the Minimax as built: the prop clears (warn: the disc is 0.3 m over the ground on its three points (0.17 m tail up, level), 0.94 m from the wing's leading edge)
+  ok     the Minimax, a 1.0 m drawn propeller: pass (the disc is 0.66 m over the ground on its three points (0.53 m tail up, level), 3.92 m from the stabiliser)
+  ok     the Minimax, the drawn disc 10 cm into the ground: fail -> raise the disc 41 cm (or a smaller propeller, or longer legs)
+UI
+  ok     the quick bar: the indicators' button, no reference-cut button
+  ok     the menu carries the reference's cut
+  ok     the aids: cg, lift, thrust, floats, range, tails, prop, stance, doors
+  ok     the toggles persist (flydiy.aids)
+  ok     the key-issue card renders the remedy and the tiers (the margin and the three promoted rows: not safe to fly)
+SIM STEPS (WS-092): the build the simulation cannot step
+  ok     the PC-6, its tail oleo strokeless: 120 substeps, aid.sim pass (120 substeps per frame)
+  ok     the PC-6 as drawn: aid.sim pass, 120 substeps, tier safe
+  ok     a NaN member: aid.sim fail (1 member(s) not a number: S0BR-S0TR; the substep count is NaN: the flight would stand still)
+  ok     the sim with a NaN substep count: stats().bad true
+THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name
+  ok     the Lazair: aid.thrust warn - the thrust line 0.57 m above the CG: full power at 21.5 m/s pitches the nose DOWN 649 N m, 35 % of the stick left after the approach trim (1 of the travel 1); the tail volume Vh 0.18 (under 0.3: x1.68, 59 %) - a bigger tail (Vh 0.22 or more), or the thrust line 0.19 m lower; a gentle throttle on the go-around in the meantime
+  ok     the v7 floats (Vh 0.32): aid.thrust pass - the thrust line 0.52 m above the CG: full power pitches the nose DOWN 1266 N m (40 % of the elevator at 1.3 Vs)
+  ok     the tail grown from Vh 0.18 to 0.22 (the remedy's 0.22): warn -> pass
+  ok     the moment x4: 141 % of the stick left - fail
+MOUNT (WS-068): the engine mount braced along the thrust line
+  ok     the Chinook as drawn: aid.mount pass, 25.8 % of the bearers' stiffness fore-aft (ENGL: fore-aft 25.8 %, up-down 62.2 %, sideways 12 %)
+  ok     the engine pair bolted to two rings (at x 2.68, 1.98)
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== SIMWORKER ===
+0 THE ROUTE (the worker's divert on the page)
+  ok   the worker's divert is the page's route (the world's own aerodromes: Jumbo Mine Street -> Strip 13); the same ids twice leave a page setTo alone; an unknown id changes nothing
+  ok   the mirror copies it every snapshot (route still out of the field merge), the host sends the two ids every snapshot
+1 THE BLOB (simHostSource in a worker-like global)
+  ok   the Blob imports sim_host.js and the built core by URL next to the page, versioned (src/viewer/sim_host.js?v=B1, tools/flight_core.js?v=c0re)
+  ok   the Blob's host flies 120 steps of the analytic world to the page's bits
+1b THE STALL (the Blob's host on a fake clock: a 60 Hz page, a 60 s freeze, the page back)
+  at the freeze: step 359, 2.064 m/s (60 s of that is 124 m); held after 15 steps, 0.525 m on; the page back: 58 steps in its first second (at most 1 a turn), stalls 1, 59.767 s let go
+  ok   a 60 s page freeze: the host HOLDS 250 ms past the last beat (15 steps), the aeroplane 0.525 m from where the page last drew it (< 3; 124 m unheld)
+  ok   the page back: the flight goes on from where it held at real time (58 steps in the first second, at most 1 a turn) - the 59.767 s lost not owed, no teleport
+the page's world (the whole boot): 5186 ms
+2 LOCKSTEP (600 steps a build, Jolene + premises, HOME's stand)
+  the host: init 4958 ms, the trimmed boot 79.0 MiB
+  ok   stock: the host's aeroplane is the page's (97:cc32d81a, 97 nodes, 70 substeps)
+  ok   stock: every step's FNV(p, v) equal, 0..600 (final 5eae9614, page 3161 ms)
+  ok   stock: the view's p at the newest snapshot is the page's, bit for bit
+  ok   stock: cgPos / cgVel / totalM are the solver's (-147.297, 31.592, 586.648; 497.25 kg)
+  ok   stock: axes and bodyOrigin are the solver's
+  ok   stock: wheels (3) and the strain are the solver's
+  ok   stock: out is the solver's (V 4.273 m/s, thrust -1.576 N)
+  ok   stock: fuel, eng and the levers are the solver's (fuel 32.384 kg, engine running)
+  ok   stock: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   stock: the world-version counter moved with the day (0 -> 1), no command late, step index 600
+  ok   the view interpolates at T less its delay (1.50 steps) in its ring of 5: alpha 0.500 halfway between the two newest, 0.750 between the 4th and 3rd newest 2.25 steps back, clamped to the ring's oldest and the newest snapshot
+  ok   cessnaMetal: the host's aeroplane is the page's (117:5fa5f20c, 117 nodes, 135 substeps)
+  ok   cessnaMetal: every step's FNV(p, v) equal, 0..600 (final d46691bb, page 5458 ms)
+  ok   cessnaMetal: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cessnaMetal: cgPos / cgVel / totalM are the solver's (-147.787, 31.738, 589.334; 1069.44 kg)
+  ok   cessnaMetal: axes and bodyOrigin are the solver's
+  ok   cessnaMetal: wheels (3) and the strain are the solver's
+  ok   cessnaMetal: out is the solver's (V 3.717 m/s, thrust 1845.073 N)
+  ok   cessnaMetal: fuel, eng and the levers are the solver's (fuel 152.601 kg, engine running)
+  ok   cessnaMetal: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cessnaMetal: the world-version counter moved with the day (1 -> 2), no command late, step index 600
+  ok   cubPod: the host's aeroplane is the page's (101:d259ec85, 101 nodes, 76 substeps)
+  ok   cubPod: every step's FNV(p, v) equal, 0..600 (final 9664dba0, page 3424 ms)
+  ok   cubPod: the view's p at the newest snapshot is the page's, bit for bit
+  ok   cubPod: cgPos / cgVel / totalM are the solver's (-152.094, 31.750, 617.510; 492.00 kg)
+  ok   cubPod: axes and bodyOrigin are the solver's
+  ok   cubPod: wheels (2) and the strain are the solver's
+  ok   cubPod: the pod's 4 nodes are flown (r 0: not wheels) and its lowest is on the ground the mains stand on (-0.017 m)
+  ok   cubPod: out is the solver's (V 0.024 m/s, thrust 597.749 N)
+  ok   cubPod: fuel, eng and the levers are the solver's (fuel 32.383 kg, engine running)
+  ok   cubPod: the pilot's snapshot is the pilot's (TAXI, t 9.500 s)
+  ok   cubPod: the world-version counter moved with the day (2 -> 3), no command late, step index 600
+2c THE LOAD (cessnaMetal, 60 kg of mail + a passenger: 16 nodes, +20.0 kg)
+  ok   cessnaMetal loaded, aboard: every step's FNV(p, v) equal, 0..600 (final 9487c06a)
+  ok   cessnaMetal loaded, aboard: the view's cgPos and totalM are the solver's (1089.44 kg, the load aboard)
+  ok   cessnaMetal loaded, delivered at step 300: every step's FNV(p, v) equal, 0..600 (final 37c077d1)
+  ok   cessnaMetal loaded, delivered at step 300: the view's cgPos and totalM are the solver's (1069.44 kg, nothing aboard)
+3 REAL TIME (3.5 s on the host's own clock, a 60 Hz render loop busy 8 ms a frame)
+  the page frozen 1.5 s: 14 steps while it was (held), 30 in the half second after; 1 stall, 1.269 s let go
+  ok   the worker thread holds through a 1.5 s page freeze (14 steps, <= 21) and goes on after it (30 steps in 0.5 s, 1.269 s let go)
+  transport: a 4.8 KB snapshot buffer there and back (transferred) p50 0.037 / p99 1.309 ms
+  a snapshot's one-way latency (published -> taken; the render loop is busy 8 ms of each frame) p50 0.818 / p90 7.068 / max 11.104 ms
+  the pose age at the render (now less when the host held the drawn state; interpolated at T - 1 step) p50 14.957 / p90 18.188 ms
+  the render thread's physics: take 0.040 / max 0.628 ms a snapshot, frame 0.053 / max 0.167 ms a frame
+  the host: 254 steps in 3.5 s + the freeze, step 4.928 ms (eased), dilation 0.991, dropped 0.000 s (0 turns), 255 snapshots, buffers allocated 0 (0 after the first second), 240 frames drawn
+  ok   the host's clock ran (254 steps, 255 snapshots)
+  ok   every action applied once and logged with its step (start@18, impulse@60, manual@90, hand@90, manual@138, setDay@168)
+  ok   the view: no stray step, the same aeroplane, not diverged
+  ok   the host's log replayed inline reproduces all 255 published snapshots to the bit
+4 THE BOOT
+  ok   the page's fetch path (the manifest, gzip through DecompressionStream) gives island_node's bytes, key for key (592 ms)
+  NB the page's own boot after its makeWorld: grid.ttype stamped in place (27_premises stampTtype) - never hand the host a boot a world was made on
+  ok   the trimmed boot: the height tree + cover / canopy / coast / lake / ttype, no albedo, tint, ori1, ndvi or far tree
+  decoded: trimmed 79.0 MiB of the whole boot's 180.9 MiB (ARCH §1.6 estimated 70-80 MB)
+5 THE BUILD
+  ok   tools/build.js MANIFEST.viewer.scripts carries sim_host.js and sim_view.js
+  ok   index.html publishes SIM_HOST (the starter, the Blob's source) and SIM_VIEW
+  ok   the host's thread raised nothing
+
+52 checks, 0 failed, 53.3 s
+GATE SIMWORKER: PASS
+[run_gates] 5/6 jobs done · running OBSTACLE 51 s
+[run_gates] 5/6 jobs done · running OBSTACLE 81 s
+=== OBSTACLE ===
+1. the shape
+  ok   a 4.5 x 1.8 x 1.5 box at 0.5 m is 4 x 10 occupied cells, top 1.5 (40, 1.5)
+  ok   a point near the roof goes UP 0.25
+  ok   a point deep in a grounded box goes UP, never into the ground (1.05)
+  ok   a point by the side wall goes SIDEWAYS, outward, in the world frame (0.76,0.00,-0.24)
+  ok   a point by the nose goes out through the nose
+  ok   outside, above and below are free
+  ok   under a deck on posts the air is free
+  ok   just under its underside a point goes DOWN (-0.10)
+  ok   WS-193: a point near the roof that came from above goes UP 0.25
+  ok   WS-193: ...and so does one riding the roof (the solver's +Infinity) 0.25
+  ok   WS-193: the same height come in through the side wall goes SIDEWAYS, outward, never up (0.76,0.00,-0.24)
+  ok   WS-193: deep in a grounded box, come from above, goes UP, never into the ground (1.05)
+  ok   WS-193: deep in a grounded box, come in through the side, goes SIDEWAYS, never into the ground (1.24,0.00,-0.38)
+  ok   WS-193: just under a deck's underside, come from below, goes DOWN (-0.10)
+  ok   WS-193: ...come in through its edge, goes SIDEWAYS, out over the edge (1.30,0.00,0.00)
+2. the registry
+  ok   two added, maxTop the taller
+  ok   near() answers by bin
+  ok   move re-bins and turns
+  ok   remove drops the bins and re-reads maxTop
+  ok   a thing astride a bin edge is in both bins
+3. the discrepancy against the baked meshes
+  ok   101 baked props rasterised from their own geometry
+  ok   every vertex of every mesh lies inside its shape (worst miss 0.0000 m)
+  ok   no shape reaches more than a cell (0.5 m) outside its mesh's box (worst 0.000 m) - the 1 m rule holds by construction
+  ok   no prop off the rule
+3b. a vehicle: no contact further than 0.1 m from the car (CAR-SHAPE)
+  ok   59 vehicle models, cell 0.07 m
+  ok   no contact further than 0.1 m from any of them (0.2 from the four with a sloping arm or ladder): worst machine_crane 0.171, machine_loader 0.136, truck_fire 0.122, machine_excavator 0.117 m; median 0.072; 4 models over
+  ok   no hole: every 2 cm of every model lies in its shape
+  ok   the planner's plan distance is the nearest cell's, on 2360 points (0 differ)
+  the cost: the raster 2.7 ms a model at the median, 36 at most; 27 KB at the median, 149 at most
+  ok   the page gives a placed car and a traffic car 0.07 m, a boat and a house their own cell
+  ok   a car parked along a street: its box at the same cell, at most 6.0 cm past the car
+4. the solver stops at a wall
+  ok   both runs finite and rolling (8.8 m/s at the most)
+  ok   with no wall the aeroplane rolls through the place (86.2 m)
+  ok   against the wall the solver reports nodes in contact (5 at the most)
+  ok   the nose never passes the far face of the wall (70.2 m of 78)
+  ok   the CG stays this side of the wall (65.1 m of 70)
+  ok   against the wall under a third of throttle the aeroplane neither rebounds nor pushes on (1.48 m/s into / off the wall; along its face 0.46 m/s, reported)
+  (read, WS-189 part 2: no limit yet; the target 1.5) the wall throws it back: in at 8.00 m/s, the worst speed back 2.91 m/s
+  (read, no limit) the nose crushed 43.2 cm on obstacle
+5. the world
+  ok   the analytic world registers its 132 settlement buildings (132)
+  ok   a settlement building answers near() at its own place
+6. WS-193: a seaplane at a float pier
+  ok   a node come in through the float's flank (y -0.3 .. +0.35 about the water) goes out SIDEWAYS through the flank, never up (worst vertical 0.00 m, worst cosine to the flank's normal 1.00)
+  ok   a node riding the float's deck stays on it (UP 0.17 m)
+  ok   the trestle walk's pile (its column 0.1 m from the fixture's point, battered 4.0 deg: out along its own face) pushes a node 5 cm inside it SIDEWAYS, never up, with and without the way in (-0.083,-0.007,-0.055)
+  ok   bow: 1.5 m/s into the float - the hull meets it (3 nodes in contact at the most), the simulation finite
+  ok   bow: it stays upright (the worst roll 1.1 deg, < 20)
+  ok   bow: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint -0.08 m about its top, < 0)
+  ok   bow: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint never over it, < 0.25; master 0.79 beam on)
+  ok   bow: it bumps, it does not ride up (the CG rises 0.02 m at the most, < 0.15; back off the float 1.46 m/s, reported)
+  ok   beam: 1.5 m/s into the float - the hull meets it (4 nodes in contact at the most), the simulation finite
+  ok   beam: it stays upright (the worst roll 5.3 deg, < 20)
+  ok   beam: no hull node climbs onto the deck (the highest of 61 low nodes over the float's footprint never over it, < 0)
+  ok   beam: the lower wing passes over the deck at its own height, it is not lifted onto it (its highest over the footprint 0.01 m, < 0.25; master 0.79 beam on)
+  ok   beam: it bumps, it does not ride up (the CG rises 0.01 m at the most, < 0.15; back off the float 0.37 m/s, reported)
+51 checks, 0 failed
+GATE OBSTACLE: PASS
+
+──────── summary ────────
+LABEND    PASS    75.8 s
+DMGNOSEOVER PASS    45.2 s
+DESIGNSIM PASS    69.4 s
+AIDS      PASS    46.8 s
+SIMWORKER PASS    53.5 s
+OBSTACLE  PASS    86.3 s
+total            377.0 s
+wall             215.6 s  (jobs 2)
+
+BATTERY: PASS
