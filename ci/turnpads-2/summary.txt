@@ -3,12 +3,80 @@ turnpads-2 on 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0 (claude/turnpads-test-4, 
 step1 exit 0
 step2 exit premises_cook 0, city_cook 0
 step3 exit 24 files, 1.4M
+step4 exit 1
 build dc5628b42e4d (local only, never committed)
 
 GATE lines:
+GATE TAXICLEAR: FAIL (5)
+GATE TAXICLEAR: FAIL (1)
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE ONEWAYLAND: PASS
+GATE FINALCLEAR: PASS
+GATE TERRAINMATCH: FAIL
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE TURNPAD: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE PREMISES: PASS
+GATE ZONES: PASS
+GATE PREMRASTER: PASS
+GATE PREMCOOK
+GATE CITYCOOK
+GATE CITYCOOK: PASS
+GATE PAVEMENT: PASS
+GATE AFB0220: PASS
+GATE STRIPGROUND: PASS
 
 SKIP rows:
 
 FAIL rows (whole):
+gates.log:   FAIL 1 list:128 (Twin Otter v2) has a footprint row
+gates.log:   FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+gates.log:   FAIL 1 list:131 (race Jojo) has a footprint row
+gates.log:   FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+gates.log:   FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+gates.log:   FAIL 10 the page's fleet pack (src/viewer/fleet_spots_pack.js) is this census  (STALE - re-cook: node tools/fleet_spots.js --cook)
+gates.log:   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+gates.log:   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+gates.log:   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+gates.log:   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+gates.log:   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+gates.log:   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+gates.log:   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+gates.log:   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+gates.log:   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+gates.log:   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+gates.log:   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+gates.log:   FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+gates.log:   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3584678 (patch 473776, pavement 3102710, tier 8192))
+gates.log:   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811186 (patch 455840, pavement 3347154, tier 8192))
+gates.log:   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362838 (patch 1251936, pavement 3102710, tier 8192))
+gates.log:   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643778 (patch 1288432, pavement 3347154, tier 8192))
+gates.log:   FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+gates.log:   FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
+gates.log:   FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+gates.log:   FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
 
 time table:
+──────── summary ────────
+TAXICLEAR FAIL   921.8 s  [4 shards]
+TOUR      FAIL  3600.2 s
+ONEWAYLAND PASS    82.0 s
+FINALCLEAR PASS    78.0 s
+TERRAINMATCH FAIL   782.2 s
+RWYKIT    PASS    18.1 s
+TURNPAD   PASS   266.7 s
+GARAGEVIEW PASS     8.0 s
+PREMISES  PASS    96.4 s
+ZONES     PASS    11.9 s
+PREMRASTER PASS   411.1 s  [1 row PARKED]
+PREMCOOK  FAIL   599.6 s
+CITYCOOK  PASS    26.1 s
+PAVEMENT  PASS    75.4 s
+AFB0220   PASS   339.6 s
+STRIPGROUND PASS     6.3 s
+total           7323.4 s
+
+BATTERY: FAIL — never deliver red.
