@@ -3,3 +3,6 @@ ref 626a7daeffd569a106bc100ce686a9ca7c014588 (626a7daef (claude/scratch-reds-v3b
 worker WORKER-6, nproc 4, node v22.24.0
 start 2026-12-27T12:04:49Z
 NOTE: List: b4c/reds-b12s-1.txt at claude/reds-full-jobs 6072a5190e: every non-# line one command, bash from flyDiy/, in order (fetch, checkout -f, HEAD = ref, build, flight_core's body-sha256); A0 took out DMGHEAL and its --selftest (deform-b12c read them); DMGGLASS SKIPPED-BROWSER. Run in its own worktree while reds-v3c-6 is paused after its line 4. Last line added by A0 (27 Dec ~12:0xZ): DMGFALL, DMGINST, DMGOCCUPANT, DMGPOD.
+S1-fetch: 2026-12-27T12:04:53Z -> 2026-12-27T12:05:07Z exit 0: git fetch -q origin master:refs/remotes/origin/master && git rev-parse origin/master && git fetch -q origin 626a7daeffd569a106bc100ce686a9ca7c014588 && (git worktree remove --force /workspace/wt-reds-b12s-1 2>/dev/null; git worktree add -q --detach /workspace/wt-reds-b12s-1 626a7daeffd569a106bc100ce686a9ca7c014588)
+S2-head: 2026-12-27T12:05:07Z -> 2026-12-27T12:05:07Z exit 0: test "$(git rev-parse HEAD)" = "626a7daeffd569a106bc100ce686a9ca7c014588" && echo "HEAD 626a7daeffd569a106bc100ce686a9ca7c014588, checked" || { echo WRONG HEAD; exit 9; }
+HEAD 626a7daeffd569a106bc100ce686a9ca7c014588, checked
