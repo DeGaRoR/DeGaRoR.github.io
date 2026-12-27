@@ -8,3 +8,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
      4	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STAND,PATCHFAR
      5	for n in 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done
      6	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=RADIALDIV,ENGUNITS,GAUGECULL,PILOTMATRIX,MISSIONFEAS
+end 2026-12-27T13:53:41Z
