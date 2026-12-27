@@ -1,5 +1,5 @@
-reds-v3c-2: line 9/11 done 13:48:06
-so far: 29 PASS / 3 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9] of 11; not run yet: STORAGE, ROADLOD, DRIVETRAFFIC, RAYINDEX, CARDESC, PILOTS, ENGINEDIALS, CARDDRAG, NIGHTVISIBILITY, AA, UPDATE, IMPHOLD
+reds-v3c-2: line 10/11 done 13:48:13
+so far: 35 PASS / 3 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] of 11; not run yet: ENGINEDIALS, CARDDRAG, NIGHTVISIBILITY, AA, UPDATE, IMPHOLD
 
 job: reds-v3c-2 (* A0 REDS, A0's assignment)
 ref: a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtv3c
@@ -42,6 +42,12 @@ FRAMES           PASS       (line 9) GATE FRAMES: PASS
 STABILATOR       PASS       (line 9) GATE STABILATOR: PASS
 PROGRAMS         PASS       (line 9) GATE PROGRAMS: PASS
 AERO             PASS       (line 9) GATE AERO: PASS
+STORAGE          PASS       (line 10) GATE STORAGE: PASS
+ROADLOD          PASS       (line 10) GATE ROADLOD: PASS
+DRIVETRAFFIC     PASS       (line 10) GATE DRIVETRAFFIC: PASS
+RAYINDEX         PASS       (line 10) GATE RAYINDEX: PASS
+CARDESC          PASS       (line 10) GATE CARDESC: PASS
+PILOTS           PASS       (line 10) GATE PILOTS: PASS
 
 -- every FAIL row, word for word
 TAILWHEEL
