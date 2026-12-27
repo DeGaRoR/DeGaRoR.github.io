@@ -1,0 +1,6 @@
+RUNNING surfid-1
+
+sha: 1f52ff30f52d6658f5c6fc369148131d0a210bde
+out: claude/ci-results-surfid-1
+21:52:17 fresh detached worktree /workspace/wt-surfid HEAD 1f52ff30f52d6658f5c6fc369148131d0a210bde
+21:52:17 cmd (from the worktree root): bash ci/surfid1/run.sh "$PWD/out-surfid-1"   (read first; it builds A and a fresh worktree B = d33acdc92a at ../surf_B itself)
