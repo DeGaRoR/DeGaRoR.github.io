@@ -1,2 +1,3 @@
 job truexg-3 (* A0 REDS); ref 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; HEAD before 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; nproc 4; UTC start 2026-12-27T07:08:26Z
 out dir: /tmp/claude-0/s/037449165271/scratchpad/tg/run (the job's /tmp/tg3_out)
+job.sh rc 1 end 2026-12-27T07:08:28Z; HEAD after 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; OOM kills during 0
