@@ -1,0 +1,4 @@
+job reds-rc-3 (from * A0 REDS, NEXT, before plk-3: the release re-check of claude/a0-reds-1b after floatcg came out; list rc/reds-rc-3.txt @ claude/reds-full-jobs a69080f038; WORKER-8, own container, no helper)
+ref abd3a0faf48c41520bb94ec28166c90b1dcdd844; git rev-parse HEAD: abd3a0faf48c41520bb94ec28166c90b1dcdd844
+start 2026-12-27T00:30:39Z; nproc 4; node v22.24.0
+commands: each line of rc3_run.txt (the list's lines, unchanged: none of its gates needs a browser) with bash from flyDiy/
