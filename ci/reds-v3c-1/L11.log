@@ -1,0 +1,173 @@
+[run_gates] 3/6 jobs done · running DESIGN 3 s, ECON 3 s
+=== PLANELISTS ===
+GATE PLANELISTS - 123 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 57, boatlab 8, archive 10
+  NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
+  selftest a sheet number deleted: red (ok)
+  selftest class: a shown row loses its cls: red (ok)
+  selftest class: Real turned Fantasy against the user: red (ok)
+  selftest class: a WIP class back: red (ok)
+  selftest class: reference to add dropped: red (ok)
+  selftest class: a test plane with a class: red (ok)
+  selftest a file not there: red (ok)
+  selftest a reproduction names another file: red (ok)
+  selftest a test plane back on a player class: red (ok)
+  selftest a reproduction off to legacy: red (ok)
+  selftest one plane on two rows: red (ok)
+  selftest a hidden next version back on the rack: red (ok)
+  selftest the Client Cub row off the story (bare again): red (ok)
+  selftest a player plane reading review/: red (ok)
+  selftest a Market file gone: red (ok)
+  selftest the filter shows internal to a player: red (ok)
+  selftest the garage fetches a rides row again (WS-498): red (ok)
+  selftest the Fleet offers a rides row as loadable (WS-498): red (ok)
+  selftest the stock shelf back: red (ok)
+  selftest the Fleet without its All planes tab: red (ok)
+  selftest R1 undone: red (ok)
+  selftest R2 undone: red (ok)
+  selftest canon (a): a reproduction REAL-FIGURES does not test: red (ok)
+  selftest canon (a): a pending Ruckus is named, not red: ok
+  selftest canon (a): a plane REAL-FIGURES tests on no row: red (ok)
+  selftest canon (b): two player planes, one registration: red (ok)
+  selftest canon (b): a player plane without its registration: red (ok)
+  selftest canon (c): "Metal" back on a player plane: red (ok)
+  selftest canon (c): a test plane not called a test copy: red (ok)
+  selftest chooser: a shape opening two rows: red (ok)
+  selftest chooser: a real plane without its shape: red (ok)
+  selftest chooser: an alike on the wrong plane: red (ok)
+  selftest a shape row back: red (ok)
+  selftest chooser: a shape row with a file too: red (ok)
+  selftest chooser: a shape tile back on the start page: red (ok)
+  selftest garage: a shape door built again: red (ok)
+  selftest files: a plane file on no row: red (ok)
+  selftest files: two files, one aeroplane: red (ok)
+  selftest files: a test plane outside test_copies: red (ok)
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== PARTS ===
+selftest caught  taper eye test, the inner skin pushed outside the outer (rod + taper panels)
+  selftest caught  taper eye test, the inner skin pushed outside the outer (the Chinook)
+  WS-103 ok   follow = the corners, bit for bit (the Chinook, derived top 0.905)
+  WS-103 ok   top set to 0.655: 154 -> 155 members, 1 across at that height
+  WS-103 ok   the lowered cover faces out: 196 rays, 0 met a back face
+  9 assemblies, 52 parts, 1787 rows, 88 sections over 18 shapes
+  body by zone: tail 752, boom 552, pax 480, cabin 856, nose 544, aftCabin 32, aftDeck 24, front 128
+  joint by zone: pax 30050, cabin 55046, nose 5432, aftCabin 731, aftDeck 411
+  waistband by zone: tail 240, boom 120, pax 168, cabin 292, nose 136, taper 8, aftCabin 16, aftDeck 8, front 36
+  ceilingLoop by zone: tail 240, boom 120, pax 16, taper 8, cabin 12, front 36
+  floorLoop by zone: tail 256, boom 144, pax 168, cabin 292, nose 272, taper 8, aftCabin 16, aftDeck 8, front 36
+GATE PARTS: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  PRODUCT: 481 files of the game read, 0 naming an archetype
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== DRYHULL ===
+PASS the Super Petrel V4.2 has its hull record (table 13 + 7 rows, tetra 157,151,158,159)
+   the hull: 4.02 m, stations -2.59 .. 1.43 m (aft of the step), beam 1.25 m, gunwale 0.51 m over the step keel; inset 0.02 m, 16 stations
+
+1-3. THE BOAT AT REST (the frame builder's nodes)
+PASS rest: setHullMask took the hull
+PASS rest INSIDE: 45 of 45 cabin points dropped
+PASS rest OUTSIDE: 250 of 250 sea points kept
+PASS rest COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+4. MOVED (heeled 20 deg, pitched 10, turned 37, 12 km off)
+PASS moved: setHullMask took the hull
+PASS moved INSIDE: 45 of 45 cabin points dropped
+PASS moved OUTSIDE: 250 of 250 sea points kept
+PASS moved COVER: 92.5 % of the hull's waterline footprint at 0.25 m dropped (3731 of 4032; >= 85 %)
+
+5. OFF
+PASS a null table from another owner leaves it (true), the owner's own clears it (true -> false)
+PASS an owner silent for 2 s is dropped by frame()
+PASS a degenerate tetra (all nodes on one point) is refused
+
+6. THE DRAWN SKIN
+PASS the drawn sheet registers on the table's keel (37172 triangles, z0 0.825, y0 -0.456, rms 3.2 mm < 6)
+PASS no sea outside the drawn skin is dropped (207504 points, over 5 mm outside: 0)
+PASS and the hull is still dry: 99.9 % of the points 4 cm and more inside the drawn skin dropped (>= 95 %)
+PASS CONTROL: the straight V of hotfix 56 put back drops 5334 points of sea outside the skin, the worst by 258 mm - this row sees it
+PASS the table keeps its bow rows without a ridge (the mask fills them in its own copy, the hydro's table is untouched)
+
+7. THE CABIN ON REAL WATERPLANES
+PASS heeled 6 deg to one side: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 6 trim -6 depth 0.12 (<= 40; 135436 points)
+PASS heeled 6 deg to one side: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS heeled 6 deg to the other: the cabin's bottom is dry to the pilot's eye, the worst film 4 cm2 at heel -6 trim -6 depth 0.12 (<= 40; 135440 points)
+PASS heeled 6 deg to the other: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS level: the cabin's bottom is dry to the pilot's eye, the worst film 8 cm2 at heel 0 trim 6 depth 0.16 (<= 40; 138038 points)
+PASS level: no hole in the sea from outside, the worst 0 cm2 (<= 40)
+PASS CONTROL: with the outside eye's margin the cabin shows a film of 2692 cm2 at heel 6 trim -3 depth 0.16 - this row sees it
+
+8. A PLAIN V (the ridges taken out of the table)
+PASS the bottom is the straight V: 0 of 20284 points under it dropped, 10711 of 10711 over it by 20 mm dropped
+
+9. RULES
+PASS the fragment declares the dry hull's uniforms at DRY_N 16
+PASS the shader's station range is DRY_N's
+PASS the shader and its CPU twin hold the same bottom margins: an inset down for an eye aboard, three quarters of one up from outside
+PASS and round the ridge alike
+PASS and call the same eye aboard
+PASS the water pass discards on wDryIn(vWP) (the drawn, displaced point)
+PASS the uniforms are made at DRY_N
+PASS app.js feeds the flown hull every frame and clears it when there is none
+
+GATE DRYHULL: PASS
+=== FLOATS ===
+BUILD
+   123 nodes, 500 beams, gross 474.6 kg; floats: L 4.60 m, beam 0.64 m, scale 1.000, 27.2 kg each, the pair displaces 1448 kg to the deck (3.05 x gross); step at x 1.22, keel y -0.46, track 1.60 m; substeps 103
+PASS two floats, two rigid clusters of 15 nodes (five stations, G451)
+PASS the step keels are the mains' refs, no third wheel
+PASS the pair displaces 3.05 x the gross (bound 1.5; the rule is 1.8)
+PASS the sea at (0, 1600): level 0, bed -44.5 m
+
+SETTLE (dropped from 0.3 m, throttle 0)
+   at rest: L/W 1.000, draft at the step 0.264 m, trim 2.39 deg, roll 0.14 deg (max 0.16 through the drop), max beam strain 0.0038
+PASS the settle stays finite
+PASS the water carries the weight: L/W 1.000 (bound +-3 %)
+PASS draft at the step 0.264 m (bound 0.15-0.40)
+PASS trim 2.39 deg nose-up at rest (bound 0.5-10)
+PASS level in roll: 0.14 deg at rest, 0.16 max
+PASS the frame's max strain 0.0038 (bound 0.06)
+
+TAKEOFF (full throttle from rest, stick back, the planing attitude held from 9 m/s)
+   hump R/W 0.154 at 6.9 m/s; steps ventilated to 1.00 before lift-off; airborne at 7.9 s, 25.6 m/s; max roll 2.32 deg
+PASS the take-off stays finite
+PASS a hump of R/W 0.154 at 6.9 m/s (bound 0.10-0.45, under 14 m/s)
+PASS on the step: R/W 0.145 at most (at 14.5 m/s; bound 0.35), the trim between 3.1 and 4.3 deg (bound -1..12)
+PASS the steps ventilate before lift-off (1.00)
+PASS airborne inside 30 s (7.9 s)
+PASS roll under 5 deg through the run (2.32)
+
+LANDING (trimmed approach at 1.3 Vs, quarter throttle, 1 m/s down; throttle to idle at the touch)
+   Vs 16.4 -> approach 21.3 m/s; elevator 0.182 trims -0.93 m/s down
+   touch at 13.55 s, sinking 1.08 m/s; the water's lift frame by frame: 0.03 0.17 0.37 0.57 0.77 0.89 0.97 1.01 1.03 1.00 ... first peak 1.025 W after 9 frames; largest one-frame change 0.204 W; peak 1.025 W (the first contact); 20 s on: V 2.9 m/s; the aileron held wings level (|da| <= 0.109)
+   skips after the touch (the stick held at the approach's, throttle 0.1): 3
+     re-touch 1 at 17.75 s: 18.7 m/s, sinking 2.14 m/s, trim 2.1 deg; one-frame 1.017 W, peak 2.210 W
+     re-touch 2 at 20.30 s: 16.1 m/s, sinking 2.80 m/s, trim -0.6 deg; one-frame 1.311 W, peak 3.153 W
+     re-touch 3 at 21.45 s: 13.3 m/s, sinking 1.47 m/s, trim 23.9 deg; one-frame 0.477 W, peak 1.965 W
+OWED the hands-off arrival skips 3 time(s) and 3 re-touch(es) pass the touchdown's bounds (worst: 1.311 W in a frame, 3.153 W) - a fast (1.3 Vs) touch with no pilot: the landing is not flown after the touch (HANDOVER G2030-G2034, FLOATS)
+PASS the landing stays finite
+PASS the touch at 1.08 m/s down (bound 0.35-1.6)
+PASS the water's lift climbs over 9 frames to its first peak (bound 3)
+PASS no frame adds more than 0.204 W (bound 0.35)
+PASS the touchdown peaks at 1.025 W (bound 2)
+PASS an idle taxi 20 s after the touch: 2.9 m/s (bound 5)
+
+GATE FLOATS: PASS
+[run_gates] 5/6 jobs done · running ECON 33 s
+=== ECON ===
+154 checks
+GATE ECON: PASS
+
+──────── summary ────────
+PLANELISTS PASS     8.9 s
+PARTS     PASS    10.5 s
+DESIGN    PASS    16.7 s
+DRYHULL   PASS    16.8 s
+FLOATS    PASS    26.8 s
+ECON      PASS    33.6 s
+total            113.3 s
+wall              61.0 s  (jobs 2)
+
+BATTERY: PASS
