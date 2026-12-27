@@ -21,6 +21,12 @@
 //             through the arch's dash, and the box's count > 0 (the test is
 //             not vacuous: the box's slanted bottom stood through them)
 //   physics   the joined card flies the same mass and CG with either dash
+//   spread    CROWN SPREAD (26 Dec, the user: "a slider controlling the spread, until it gets almost squarish"):
+//             ABSENT - no saved build carries dashCrownS, and 0 draws today's sheet byte for byte with nothing new on
+//             it; SHAPE - at a spread the ends stay at 0, the middle at the crown, no point under today's lift, the
+//             shoulders filled (1: >= 85 % of the crown between u 0.1 and 0.9); GLASS - no crown point within the
+//             clearance of the first face above it; SMOOTH - the top line turns <= 35 deg between segments (its wall
+//             segment at each end aside). --selftest breaks each row once
 // One child process per (build, style) for the energy layer: the layers keep
 // module state across builds (GATE TANKMOUNT's measured trap).
 //
@@ -215,6 +221,83 @@ for (const key of ['cub', 'c172']) {
   const [m0, c0] = mc(0), [m1, c1] = mc(1);
   check(Math.abs(m0 - m1) < 1e-9 && c0.every((v, k) => Math.abs(v - c1[k]) < 1e-9), 'physics: ' + key + ' flies the same mass and CG with either dash',
     m0.toFixed(4) + ' vs ' + m1.toFixed(4) + ' kg');
+}
+
+// ---- spread: the crown's spread row (dashCrownS), ABSENT at 0
+const SPREAD = {
+  absent(files, hash0, hashS0, rec0) {
+    const bad = [];
+    if (files.length) bad.push('saved builds carry dashCrownS: ' + files.slice(0, 3).join(', '));
+    if (hash0 !== hashS0) bad.push('spread 0 moves the sheet');
+    if (rec0) bad.push('spread 0 publishes a crown record');
+    return bad;
+  },
+  shape(R, full) {
+    const bad = [], P = (R && R.pts) || [];
+    if (P.length < 5) return ['no crown record at a spread'];
+    const e0 = P[0], e1 = P[P.length - 1];
+    if (Math.abs(e0.lift) > 1e-9 || Math.abs(e1.lift) > 1e-9) bad.push('an end lifted: ' + e0.lift.toFixed(5) + ' / ' + e1.lift.toFixed(5));
+    const mid = P.reduce((a, p) => Math.abs(p.u - 0.5) < Math.abs(a.u - 0.5) ? p : a, P[0]);
+    if (Math.abs(mid.lift - mid.want) > 1e-9 && mid.yc == null) bad.push('the middle moved off the crown');
+    if (P.some(p => p.lift > R.crown + 1e-9)) bad.push('a point above the crown');
+    if (P.some(p => p.lift < p.today - 1e-9)) bad.push('a point cut under today\'s crown');
+    if (full) {
+      const sh = P.filter(p => p.u >= 0.1 && p.u <= 0.9), fill = sh.reduce((a, p) => a + p.lift, 0) / Math.max(1, sh.length) / R.crown;
+      if (!(fill >= 0.85)) bad.push('the shoulders are not filled: ' + (fill * 100).toFixed(0) + ' % of the crown');
+    }
+    return bad;
+  },
+  glass(R) {
+    const P = (R && R.pts) || [], over = P.filter(p => p.yc != null && p.y0 + p.lift > p.yc - R.clr + 1e-9);
+    return over.length ? [over.length + ' crown points within ' + (R.clr * 1000).toFixed(0) + ' mm of the face above'] : [];
+  },
+  smooth(R) {
+    const P = (R && R.pts) || [], q = P.map(p => [p.x, p.y0 + p.lift]);
+    let worst = 0;
+    for (let i = 2; i + 2 < q.length; i++) {
+      const a = Math.atan2(q[i][1] - q[i - 1][1], q[i][0] - q[i - 1][0]), b = Math.atan2(q[i + 1][1] - q[i][1], q[i + 1][0] - q[i][0]);
+      let d = Math.abs(b - a); if (d > Math.PI) d = 2 * Math.PI - d;
+      worst = Math.max(worst, d * 180 / Math.PI);
+    }
+    return worst > 35 ? ['the top line breaks by ' + worst.toFixed(0) + ' deg'] : [];
+  },
+};
+{
+  const files = [];
+  const scan = dir => { for (const e of fs.readdirSync(dir, { withFileTypes: true })) { const p = path.join(dir, e.name);
+    if (e.isDirectory()) scan(p); else if (e.name.endsWith('.json') && fs.readFileSync(p, 'utf8').includes('"dashCrownS"')) files.push(path.relative(path.join(T, '..'), p)); } };
+  scan(path.join(T, '..', 'builds'));
+  const SPR = [['jodel', SH.loadFixture(BUILDS[1]).spec, null], ['c172', SH.loadFixture(BUILDS[2]).spec, 0.12]];
+  const recs = [];
+  for (const [nm, spec, crown] of SPR) {
+    const base = crown != null ? { dashCrown: crown } : {};
+    const r0 = SH.sceneBuild(spec, { over: base }), rS0 = SH.sceneBuild(spec, { over: Object.assign({ dashCrownS: 0 }, base) });
+    const bad = SPREAD.absent(nm === 'jodel' ? files : [], hashOf(r0.built.sheet), hashOf(rS0.built.sheet), rS0.built.sheet.dashCrownRec);
+    check(!bad.length, 'spread ABSENT: ' + nm + ' - no saved build carries it, 0 draws today\'s sheet byte for byte', bad.join('; '));
+    for (const sp of [0.5, 1]) {
+      const R = SH.sceneBuild(spec, { over: Object.assign({ dashCrownS: sp }, base) }).built.sheet.dashCrownRec;
+      recs.push([nm, sp, R]);
+      const shp = SPREAD.shape(R, sp === 1);
+      check(!shp.length, 'spread SHAPE: ' + nm + ' at ' + sp + ' - ends at 0, the middle at the crown, nothing under today' + (sp === 1 ? ', the shoulders filled' : ''), shp.join('; '));
+      const gl = SPREAD.glass(R);
+      check(!gl.length, 'spread GLASS: ' + nm + ' at ' + sp + ' - nothing within the clearance of the glass above', gl.join('; '));
+      const sm = SPREAD.smooth(R);
+      check(!sm.length, 'spread SMOOTH: ' + nm + ' at ' + sp + ' - the top line turns <= 35 deg', sm.join('; '));
+      if (R) console.log('  spread ' + nm + ' ' + sp + ': ' + R.pts.length + ' top points, ' + R.pts.filter(p => p.lift < p.want - 1e-9).length + ' held under the glass, crown ' + (R.crown * 1000).toFixed(0) + ' mm');
+    }
+  }
+  if (argv.includes('--selftest')) {
+    const R1 = (recs.find(r => r[0] === 'c172' && r[1] === 1) || [])[2];
+    const cp = () => JSON.parse(JSON.stringify(R1 || { pts: [] }));
+    const red = (what, bad) => check(bad.length > 0, 'selftest ' + what + ': red', 'stayed green');
+    red('a saved build with a spread', SPREAD.absent(['builds/x.json'], 'a', 'a', null));
+    red('spread 0 moving the sheet', SPREAD.absent([], 'a', 'b', null));
+    red('an end lifted', SPREAD.shape((r => { r.pts[0].lift = 0.01; return r; })(cp()), true));
+    red('a point under today\'s crown', SPREAD.shape((r => { const p = r.pts[Math.floor(r.pts.length / 2)]; p.lift = p.today - 0.01; return r; })(cp()), true));
+    red('the shoulders left as the ellipse', SPREAD.shape((r => { r.pts.forEach(p => { p.lift = p.today; }); return r; })(cp()), true));
+    red('a point through the glass', SPREAD.glass((r => { const p = r.pts[3]; p.yc = p.y0 + p.lift; return r; })(cp())));
+    red('a kink in the top line', SPREAD.smooth((r => { const p = r.pts[Math.floor(r.pts.length / 2)]; p.lift += 0.05; return r; })(cp())));
+  }
 }
 
 Promise.all(kids).then(res => {
