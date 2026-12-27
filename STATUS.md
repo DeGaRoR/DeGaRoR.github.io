@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T01:17:45Z
+# WORKER-1 status, 2026-12-27T02:27:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-rrb-browser  ref=abd3a0faf48c41520bb94ec28166c90b1dcdd844
 - reds-gc-1  ref=d589807eeec4d6b45063b7bacefa792458a2518a
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
@@ -917,6 +918,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:32Z A0 REDS: reds-eg-2 taken (d9196944b eg/reds-eg-2.txt read; ref a72e28e79 garage-eyeguard-1, branch side only; build, DERIVED 22 planes, 83 gates in 18 lines, + retries; nothing skipped as timing). NOTE: eg-2 does not name EYEGUARD itself (only its header line does; it is in eg-1). Order: reds-rrf-4 (line 14 of 15, then TREESHEETS) > reds-plk-4 > reds-gc-1 > reds-eg-2 > reds-fullt4-8.
 - 00:57Z A0 REDS: reds-rrf-4's 15 list lines DONE (00:55Z; 3774b173d; memory kills 0; no retries needed; run_gates_long deleted, run_gates.js unchanged): PASS 50 / FAIL 4 / NO VERDICT 0 before TREESHEETS. Reds: TOW FAIL (shard 1 of 3: ALTIPORT landed OFF Glider Field 334 m in, -125 m left; PERF glider frame 3.808 -> 6.042 ms with the line); STOL FAIL (twinFloats ultralight fixture joined to master's spec DIFFERS + the STOL rows at their defaults); TAXICLEAR FAIL (13) (list:128 Twin Otter v2, 129 Beaver C-IYUK, 131 race Jojo have a footprint row; table checked against 49 of 52 cards; rows for cards the list does not show list:4, 24, 38, 102, 108, 110, 122; 11a w11 the Cessna 172 F-HCSN turn-around drawn 3.09 m off, driven -1.24 m, x8 ends); DMGGEAR FAIL (touchdowns: normal sink 1.0 m/s 0.78 gear FLD-S2TR, firm 1.5 m/s 1.06 gear + 0.69 tail VF-S4TR, FAR 23.473 limit 2.27 m/s airframe 0.91 VF-S4TL, gear 0.75). TREESHEETS (rrf-4 add) running since 00:55Z on the same build (tree checked).
 - 01:17Z A0 REDS: REDS RRF 4 DONE: PASS 51 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-rrf-4 acf4a6162; frozen ref 3774b173d; 49 gates + DERIVED 5 + rrf-4 add: TREESHEETS; 21:28-01:12Z; memory kills 0; no retries). rrf-4 add: TREESHEETS: PASS (exit 0, Chromium started; same build, tree checked). The 4 reds as posted: TOW (shard 1 of 3), STOL, TAXICLEAR (13), DMGGEAR; DERIVED list:9, 50, 22, 104, 125 all PASS. Now: reds-plk-4 (since 01:12:59Z), then reds-gc-1, reds-eg-2, reds-fullt4-8.
+- 02:27Z A0 REDS: reds-rrb-browser taken (claude/a0-reds-1b abd3a0faf checked to exist, the three ids registered there; build, run_gates_long, CLOUDSOFT, IMPSHARE, GARAGETAPS, each --jobs=1 --verbose; SKIPPED-BROWSER with the exact error if Chromium cannot start, never PASS; out claude/ci-results-reds-rrb-browser). ONE DEVIATION, said plainly: your message came when reds-plk-4 was already on its line 12 of 14 (NOCONES, ~7 min; then CARDESC,HISTPENDING ~3 s) - pausing it would re-run NOCONES for nothing, so plk-4 ends first (~5 min) and rrb-browser starts right after, ahead of gc-1 and eg-2. plk-4 so far PASS 47 / FAIL 1 (DMGDETERMINISM).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
