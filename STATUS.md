@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 22:33Z
+# WORKER-2 status, 2026-12-27 23:17Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -11,7 +11,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
 - **savecyc-1-1**, started 21:03Z: PAUSED (A0 priority), resume later: savecyc-1-1 stopped 22:32:06 UTC on A0 REDS's word; -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORK
-- **glareseat-1**, started 22:33Z
+- **surfid-2**, started 23:17Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1216,6 +1216,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:28 savecyc-1 shard 1: the whole-shard run measured 716 s for its first card and 23+ min for its second; about 18 cards a shard would take 4-5 h, past a task's 2 h cap, and census.js can't resume. I stopped it (my processes) and RESTARTED shard 1 as its six round-robin sub-shards of 36 (1, 7, 13, 19, 25, 31: exactly the same cards; job.sh unchanged, one sub per pass where needed). Each sub's results get pushed; the shard's summary is job.sh's own block on the joined subs. ETA: shard 1 ~4-5 h, then shard 2 the same way
 - 22:00 savecyc-1 shard 1: sub 1 of 36 DONE (3 cards, about 10 min each: cessnaFloatsWOrks, chinook, ... STABLE); pass 2 running (subs 7 and 13). ETA: shard 1 about 01:00 UTC, shard 2 about 04:00 UTC
 - 22:33 savecyc-1-1 PAUSED on A0 REDS's word (944d3ae02): sub 1 of 36 DONE (3 cards), sub 7 stopped (it reruns whole); worktree /workspace/sc1 kept. savecyc-1-2 not started. NEW glareseat-1 (World; moved from W4) STARTED 22:33; then surfid-2 (Engines · heat; ci/surfid2/run.sh read: it makes ../surf2_B itself and runs 3 NEGs side by side at 6 GB heaps, which I'll watch for OOM); then savecyc resumes
+- 23:17 DONE glareseat-1: COMMITHYGIENE, GLARESEAT, ATMO, SUNHZ, LIGHT, ASSETS, CABINFAR, GAUGECULL all PASS on b523ed346 (no master rerun). surfid-2 STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1224,6 +1225,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| glareseat-1 | 23:17 | end | DONE glareseat-1: GATE ASSETS: PASS GATE ATMO: PASS GATE CABINFAR: PASS GATE COMMITHYGIENE: PASS GATE GAUGECULL: PASS GATE GLARESEAT: PASS GATE LIGHT: PASS GATE SUNHZ: PASS; -- JOB glareseat-1 (A0 REDS for World; moved from W4): claude/ready/glareseat-1 at b523ed346cba899b57130f5d53f3b8a1ed8076a2 (master for the FAIL reruns: d33acdc92add8539aa7f694afcf668b2d31b4bf0); a fresh detached worktree, HEAD checked, COMMITHYGIENE BEFORE the build, built (never committed); HEAD b523ed346cba899b57130f5d53f3b8a1ed8076a2 (checked = b523ed346cba899b57130f5d53f3b8a1ed8076a2; git rev-parse the remote tip of c |
 | noseleg-diag-1 | 21:03 | end | DONE noseleg-diag-1; 20:29:08 HEAD 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c; 20:29:12 build exit 0; 20:46:20 diag new exit 0; 21:02:57 diag master exit 0; #### new; #### master; DONE-SUM; -- WORKER-2: HEAD 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c (checked = 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c); res/ pushed whole beside this file; job.sh exit 0; end 2026-12-27T21:03:18Z; OOM kills: 0; DONE noseleg-diag-1 |
 | perf-lightkey-2 | 20:12 | end | DONE perf-lightkey-2: GATE COMMITHYGIENE: PASS GATE IMPHOLD: PASS GATE LIGHTKEY: PASS GATE PROGRAMS: PASS; -- JOB perf-lightkey-2 (A0 REDS for Perf Lead): claude/perf-lightkey-2 at e1bb51bd0b56762702736644a17808616db62968 (parent of its 5 commits d33acdc92add8539aa7f694afcf668b2d31b4bf0); a fresh detached worktree, HEAD checked, COMMITHYGIENE BEFORE the build, built (never committed); -- WORKER-2: all four gates PASS on the tip (COMMITHYGIENE before the build; IMPHOLD, PROGRAMS, LIGHTKEY), so no master rerun. imphold_full.log: 22 lines, all ok; this IMPHOLD prints row 9's checks as nine '9' ro |
 | flytank-v4 | 15:12 | end | DONE flytank-v4: GATE FLYTANK: PASS; -- JOB flytank-v4 (A0 REDS): Brutus-4 v4 (claude/ci-input-brutus4-4), build, then FLYTANK alone (--jobs=1); -- ref 1f54c4e357063b27a04859c06bb21b45ba1330f2 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed; HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 (checked = 1f54c4e357063b27a04859c06bb21b45ba1330f2); GATE FLYTANK: PASS; -- WORKER-2: end 2026-12-27T15:12:21Z; OOM kills: 0 |
