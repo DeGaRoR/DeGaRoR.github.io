@@ -1,0 +1,4 @@
+  ltd:metal: 1 failed (184 s)
+  air:cub: 3 failed (77 s)
+selftest: 4 failures under the doctored chain / re-plan; caught: the From is DERIVED, re-plans from here, the new path starts at the aeroplane, no heading step
+GATE DESTTO: PASS (selftest)

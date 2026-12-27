@@ -1,8 +1,11 @@
-RUNNING recut4-merge-2 on WORKER-4 (started 06:02Z)
+RUNNING recut4-merge-2 on WORKER-4 (selftest done, gates running)
 ref abcc5959d5 (claude/scratch-reds-recut4-merge-2 = live e1957d192a + pilotreds-1-recut-4 ae70eb6b71 + pilotreds-route-172r-1; HEAD in meta.txt); no base side; logs selftest.log, gates.log
 
 (1) node tools/_destto_check.js --selftest, its lines:
-   (not run yet)
+     ltd:metal: 1 failed (184 s)
+     air:cub: 3 failed (77 s)
+   selftest: 4 failures under the doctored chain / re-plan; caught: the From is DERIVED, re-plans from here, the new path starts at the aeroplane, no heading step
+   GATE DESTTO: PASS (selftest)
 
 (2) the 12 gates, every GATE line (one per shard):
 DESTTO         (not in yet)
@@ -22,4 +25,5 @@ FAIL rows, word for word:
    (none)
 
 steps:
-
+build exit 0 start 2026-12-27T06:04:04Z end 2026-12-27T06:04:07Z
+(1) selftest exit 0 start 2026-12-27T06:04:07Z end 2026-12-27T06:08:28Z
