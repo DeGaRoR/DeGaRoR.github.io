@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T21:53:02Z (UTC)
+- updated: 2026-12-27T22:24:14Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws546w-1 rest HERE
-- last progress: 21:53Z ws635-3 DONE 77/3 (3 reds same as master); ws546w-1 rest resumed
-- queue: ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): RESUMED 21:53Z - SCENERYED,ROUTES,GAMEPREM,PARKING then base ALTIPORT,ROUTE
+- running job: deform-ws681a-b attempt 2 HERE
+- last progress: 22:24Z deform as written FAILED (job-script STALE CORE, cause+fix pushed); attempt 2 with the one-line fix running
+- queue: deform-ws681a-b (* A0 REDS, A0's FIRST priority): as written FAILED 22:21Z (run_b.sh leaves tools/flight_core.js = the base build after its restore checkout -> STALE CORE in careful, eqv, 7 crash dumps; pushed with the cause and the fix); ATTEMPT 2 (run_b.sh + one line: build A2 after that checkout) RUNNING HERE since 22:23Z -> attempt2/
+ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): PAUSED 22:13Z for deform: branch side WHOLE (15 PASS / 2 FAIL of 17); left: base ALTIPORT, ROUTE on e1957d192a
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
