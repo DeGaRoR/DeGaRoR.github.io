@@ -2,6 +2,8 @@ RUNNING PICHEAL 1 (so far: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 picheal-1: ref c62230d6f7c7a156c7c1c784ce7ed6e9de28ee5d; picheal-1 (A0 REDS, for the Brutus-4 merge): claude/ready/garage-picheal-1 c62230d6f (on picaddr 3b0702ebd2 on master 129e7b9ce3), SOURCES ONLY: built here, testing only, never committed; the 3 steps as sent (COMMITHYGIENE before the build, the build, the 6 gates --jobs=2); PLANEFICHE reds on list:50 (T-RUEX unbaked fiche) are a known in-flight item, reported as-is; 7 gates in 3 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L03.log (one per line), R_<gate>.log (retries).
 LINE 1/4 start 07:28:48: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # before the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 1
+LINE 2/4 start 07:28:53: node tools/build.js   # testing only, never commit
+LINE 2 exit 0 | memory kills 0 | GATE lines: 0
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   COMMITHYGIENE    PASS
