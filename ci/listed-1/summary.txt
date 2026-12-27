@@ -1,1 +1,83 @@
-listed-1 (WORKER-8): RUNNING since 13:58Z
+LISTED-1 DONE - PASS 2 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 1 (BETA)
+listed-1 (WORKER-8, from * A0 REDS for Garage, the 28 Dec release): ref c1b3a4a0fd75cb15a4609b424809d17ca1a7f089 (claude/listed-1), HEAD checked (meta.txt); COMMITHYGIENE before the build, then the build (never committed), then PLANEFICHE.
+
+Per gate (its own GATE line; FAIL rows word for word under it):
+  GATE COMMITHYGIENE: PASS
+  GATE PLANEFICHE: PASS
+  BETA: SKIPPED-BROWSER (it boots a Chrome page through tools/plane_shot.js, SwiftShader; this worker runs node only - PLANEFICHE ran alone, as A0 allowed)
+  (build: exit 0)
+
+PLANEFICHE's self-test breaks, word for word (its --selftest run inside run_gates):
+  selftest: 65 of 65 caught
+
+the 65 breaks of its BREAKS list (tools/_plane_fiche_check.js on this ref), each with what the run said (the gate prints a break only when it is NOT caught or did not apply):
+  the inverse hero from below -> caught
+  the shader step dropped -> caught
+  a fiche without a certificate -> caught
+  stored before it is drawn -> caught
+  a stale fiche removed -> caught
+  the matte upside down -> caught
+  the target linear -> caught
+  the top view on the below lights -> caught
+  the room left dim -> caught
+  the room at full on a top view -> caught
+  the frame check off -> caught
+  the file's name first -> caught
+  R3: the shed drawn under the studio -> caught
+  R3: no programs before the pictures -> caught
+  R3: the cutaway uncompiled -> caught
+  R3: one picture in one task -> caught
+  R3: the award drawn at the call -> caught
+  R3: the award over the certificate's card -> caught
+  R3: drawn without its certificate -> caught
+  R3: a save draws -> caught
+  R3: drawn out of the garage -> caught
+  R3: the bench's call gone -> caught
+  RULE: the hero's blades still -> caught
+  RULE: the disc left on for every view -> caught
+  RULE: the cutaway from the old height -> caught
+  CUT TAKES: no first small draw -> caught
+  CUT TAKES: an uncut cutaway saved -> caught
+  CUT PINNED: a write from outside takes -> caught
+  RULE: no wing line -> caught
+  RULE: the wing line from the left band -> caught
+  RULE: the file key as the title -> caught
+  RULE: titleOf a no-op -> caught
+  RULE: the old signature -> caught
+  RULE: no game name in the table -> caught
+  RULE: no frame on the share -> caught
+  ROWFIT: a value drawn whole -> caught
+  ROWFIT: no two lines -> caught
+  RULE: the cutaway blind to the hero -> caught
+  RULE: the cutaway always top right -> caught
+  R3 freeze: no compile after the build-back -> caught
+  R3 freeze: the compile after the hold lifts -> caught
+  FIGURES: a fiche's fuel from an older bake -> caught
+  FIGURES: a listed plane without its figures -> caught
+  RULE: the shared index without files -> caught
+  FICHE-WATER: the land roll on floats -> caught
+  FICHE-WATER: a hull on its land figure -> caught
+  FICHE-WATER: the board prints the land figure -> caught
+  FICHE-WATER: no lift numbers -> caught
+  FLAPLESS-SAID: the shakedown keeps it quiet -> caught
+  FLAPLESS-SAID: the sheet does not print it -> caught
+  FLAPLESS-SAID: the fiche drops the words -> caught
+  FLAPLESS-SAID: the board drops the rows -> caught
+  PAGES: the log shown -> caught
+  PAGES: an unknown id first -> caught
+  PAGES: a throwing visible() shows its button -> caught
+  PAGES: no fallback to Main -> caught
+  PAGES: the baked record without its row -> caught
+  MASS: the engine in one piece -> caught
+  MASS: the gear in one piece -> caught
+  MASS: the callouts not pushed apart -> caught
+  MASS: the seats check without the fuel -> caught
+  LISTED: GARAGE_SPEC.listed inside a comment -> caught
+  MENU: an official plane's fiche greyed -> caught
+  MENU: a saved plane gets the baked fiche -> caught
+  MENU: the old "no certificate" for a changed plane -> caught
+
+lines naming LISTED (the new break "LISTED: GARAGE_SPEC.listed inside a comment"):
+  (none in the log)
+
+LISTED-1 DONE - PASS 2 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 1 (BETA)
