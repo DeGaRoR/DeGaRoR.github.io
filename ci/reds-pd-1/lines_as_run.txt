@@ -1,1 +1,2 @@
 L01 node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+L02 node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
