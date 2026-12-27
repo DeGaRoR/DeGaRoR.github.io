@@ -1,4 +1,4 @@
-RUNNING reds-v3c-4 on WORKER-4: line 11 of 12 done; so far PASS 37 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-4 on WORKER-4: line 12 of 12 done; so far PASS 43 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-4.txt @ d2c9f65279 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -41,12 +41,12 @@ GENPAIRS                 GATE GENPAIRS: PASS   [line11.log]
 QUADWIN                  GATE QUADWIN: PASS   [line11.log]
 PROPFIT                  GATE PROPFIT: PASS   [line11.log]
 CHARS                    GATE CHARS: PASS   [line11.log]
-ROUTES                   (not run yet)
-PLAYER                   (not run yet)
-BUGPILL                  (not run yet)
-EVENWAIT                 (not run yet)
-TOTEM                    (not run yet)
-CAGEFIT                  (not run yet)
+ROUTES                   GATE ROUTES: PASS   [line12.log]
+PLAYER                   GATE PLAYER: PASS   [line12.log]
+BUGPILL                  GATE BUGPILL: PASS   [line12.log]
+EVENWAIT                 GATE EVENWAIT: PASS   [line12.log]
+TOTEM                    GATE TOTEM: PASS   [line12.log]
+CAGEFIT                  GATE CAGEFIT: PASS   [line12.log]
 
 DERIVED, 1 of its 44 lists (53) (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
    ## DERIVED list:53
