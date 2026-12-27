@@ -1,0 +1,24 @@
+[twin_otter_v2_2026-12-24] min   3129 kg  Vs 93  V75 272  Vmax 302  ROC 13.86 @159  L/D 11.2  TO(grass) 104  CG 32% SM 21%  de(appr, flap 0.86) -0.349
+[twin_otter_v2_2026-12-24] typ   3296 kg  Vs 96  V75 271  Vmax 302  ROC 13.02 @158  L/D 11.2  TO(grass) 110  CG 32% SM 22%  de(appr, flap 0.86) -0.326
+[twin_otter_v2_2026-12-24] mtow  11431 kg  Vs 179  V75 —  Vmax —  ROC 0.00 @0  L/D 11.2  TO(grass) 1950  CG 73% SM 3%  de(appr, flap 0.86) -3.323
+
+### twin_otter_v2_2026-12-24 — against the Douglas DC-3A (2 x P&W R-1830-S1C3-G 1200 hp)
+
+Build `builds/player/twin_otter_v2_2026-12-24.json` through the load door; 550 hp P&W PT6A-20, S 39.1 m², empty 2702 kg, as baked 3811 kg, fuel 630 kg, 23 seats. Reference: A-669 via CAA NZ TAR 16/21B/17 [0.9]: 25,200 lb max (26,200 / 26,900 lb under notes 12 / 10, 13); Francillon (Wikipedia) [0.5]: 95 ft, 64 ft 5 in, 987 ft2, 16,865 lb empty, 822 US gal, 230 mph at 8,500 ft, 1,130-1,140 fpm; AOPA Pilot 6/1994 [0.6] (extract): empty as tested 16,822 lb, Vs1 67 KIAS, Vs0 62 KIAS, Vmc 77 KIAS, single-engine 200 fpm, 157 kt at 50 % / 10,000 ft; C-47 manual climb table at 25,000 lb [0.6 pending] (extract): 1,220 fpm METO, 1,410 fpm take-off power, 425 fpm one engine.
+
+| load | mass kg | CG % MAC | SM % | Vs | Vs0 | V75 | Vmax | ROC m/s (Vy) | L/D | CdS | TO grass (analytic) | approach trim de (flap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| min | 3129 | 32 | 21 | 93 | 82 | 272 | 302 | 13.86 (159) | 11.2 | 1.75 | 104 | -0.349 (0.86) |
+| typ | 3296 | 32 | 22 | 96 | 84 | 271 | 302 | 13.02 (158) | 11.2 | 1.75 | 110 | -0.326 (0.86) |
+| mtow | 11431 | 73 | 3 | 179 | 157 | — | — | 0.00 (0) | 11.2 | 1.75 | 1950 | -3.323 (0.86) |
+Read at the row's own conditions: Vmax at 2591 m, roc at 88 % power.
+
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 7630–7650 (7401–7880) | — | 2702 | **outside** | — |
+| Vs1 km/h | airframe | 124 (117–132) | 11431 | 179 | **outside** | 6064 kg (between solo and gross) |
+| Vmax km/h | airframe | 370 (355–385) | 11431 | 300 | **outside** (extrap.) | — |
+| roc m/s | airframe | 5.74–6.20 (5.45–6.51) | 11431 | 0.00 | **outside** | 6973 kg (between solo and gross) |
+| LD  | airframe | 14.7 (13.5–15.9) | 8280–11431 | 11.2 | **outside** | — |
+
+[twin_otter_v2_2026-12-24] done in 22 s

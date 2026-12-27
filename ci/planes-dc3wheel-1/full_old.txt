@@ -1,0 +1,5 @@
+[dc3r] min   8684 kg  Vs 109  V75 316  Vmax 352  ROC 10.87 @185  L/D 14.5  TO(grass) 214  CG 57% SM 11%  de(appr, flap 0.67) -0.046
+[dc3r] typ   9420 kg  Vs 113  V75 315  Vmax 351  ROC 9.80 @187  L/D 14.5  TO(grass) 236  CG 56% SM 12%  de(appr, flap 0.67) -0.031
+[dc3r] mtow  11431 kg  Vs 125  V75 311  Vmax 348  ROC 7.51 @194  L/D 14.5  TO(grass) 344  CG 60% SM 6%  de(appr, flap 0.67) -0.089
+[dc3r] min   flown  game: TO 253 m (131 km/h), 50ft 425 m, climb 7.22 m/s @191 thr 0.97, LDG 410 m (50ft 772, flap 1.00, td 109 km/h), stopped [53 s]
+             POH:  TO 272 m (141 km/h), 50ft 485 m, climb 8.58 m/s @180 thr 0.97, LDG 247 m (50ft 450, flap 0.67, td 108 km/h), stopped [48 s]

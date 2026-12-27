@@ -7,3 +7,7 @@
 14:14:05 new: step 1 real_check dc3r --quick rc 0
 14:21:37 new: step 4 twR list rc 0 (55 planes)
 14:21:40 step 5: flagged files: none
+14:22:47 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/cessna_stol_2026-12-07.json --ref=dc3 --quick rc 0
+14:23:08 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/cessna_stol_2026-12-07.json --ref=dc3 --quick rc 0
+14:23:31 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
+14:23:54 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0

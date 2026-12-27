@@ -1,0 +1,24 @@
+[cessna_stol_2026-12-07] min   895 kg  Vs 68  V75 200  Vmax 219  ROC 7.90 @138  L/D 9.2  TO(grass) 87  CG 25% SM 32%  de(appr, flap 0.60) 0.326
+[cessna_stol_2026-12-07] typ   939 kg  Vs 69  V75 199  Vmax 219  ROC 7.39 @138  L/D 9.2  TO(grass) 92  CG 26% SM 32%  de(appr, flap 0.60) 0.311
+[cessna_stol_2026-12-07] mtow  11431 kg  Vs 241  V75 —  Vmax —  ROC 0.00 @0  L/D 9.2  TO(grass) 14394  CG 75% SM 1%  de(appr, flap 0.60) -0.527
+
+### cessna_stol_2026-12-07 — against the Douglas DC-3A (2 x P&W R-1830-S1C3-G 1200 hp)
+
+Build `builds/cessna_stol_2026-12-07.json` through the load door; 235 hp Lycoming O-540-B2C5, S 16.2 m², empty 770 kg, as baked 1122 kg, fuel 153 kg, 4 seats. Reference: A-669 via CAA NZ TAR 16/21B/17 [0.9]: 25,200 lb max (26,200 / 26,900 lb under notes 12 / 10, 13); Francillon (Wikipedia) [0.5]: 95 ft, 64 ft 5 in, 987 ft2, 16,865 lb empty, 822 US gal, 230 mph at 8,500 ft, 1,130-1,140 fpm; AOPA Pilot 6/1994 [0.6] (extract): empty as tested 16,822 lb, Vs1 67 KIAS, Vs0 62 KIAS, Vmc 77 KIAS, single-engine 200 fpm, 157 kt at 50 % / 10,000 ft; C-47 manual climb table at 25,000 lb [0.6 pending] (extract): 1,220 fpm METO, 1,410 fpm take-off power, 425 fpm one engine.
+
+| load | mass kg | CG % MAC | SM % | Vs | Vs0 | V75 | Vmax | ROC m/s (Vy) | L/D | CdS | TO grass (analytic) | approach trim de (flap) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| min | 895 | 25 | 32 | 68 | 60 | 200 | 219 | 7.90 (138) | 9.2 | 0.83 | 87 | 0.326 (0.60) |
+| typ | 939 | 26 | 32 | 69 | 62 | 199 | 219 | 7.39 (138) | 9.2 | 0.83 | 92 | 0.311 (0.60) |
+| mtow | 11431 | 75 | 1 | 241 | 215 | — | — | 0.00 (0) | 9.2 | 0.83 | 14394 | -0.527 (0.60) |
+Read at the row's own conditions: Vmax at 2591 m, roc at 88 % power.
+
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 7630–7650 (7401–7880) | — | 770 | **outside** | — |
+| Vs1 km/h | airframe | 124 (117–132) | 11431 | 241 | **outside** | 4297 kg (between solo and gross) |
+| Vmax km/h | airframe | 370 (355–385) | 11431 | 214 | **outside** (extrap.) | — |
+| roc m/s | airframe | 5.74–6.20 (5.45–6.51) | 11431 | 0.00 | **outside** | 931 kg (≈ solo, half fuel) |
+| LD  | airframe | 14.7 (13.5–15.9) | 8280–11431 | 9.2 | **outside** | — |
+
+[cessna_stol_2026-12-07] done in 21 s

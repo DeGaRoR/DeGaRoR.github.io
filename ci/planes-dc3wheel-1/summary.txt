@@ -1,6 +1,5 @@
-PARTIAL planes-dc3wheel-1: steps 1, 4, 5 done 14:21:40; step 3 (the full dc3r runs) next
--- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
--- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
+PARTIAL planes-dc3wheel-1 14:24:06: steps 1, 4, 5 done (+ the step-5 extension); step 3 (full dc3r) running on OLD, then NEW
+-- WORKER-2's reading: dc3r --quick OLD (clamp 0.25) height 5.48283, V75 min 316.163, Vmax min 351.635; NEW height 5.40006, V75 312.881, Vmax 348.088 (the moved numbers). Step 4 flagged none: the load door's spec.gear.twR is read BEFORE 60_gen_spec's clamp (dc3r 0.385 on both), so as an extension step 5 ran on the planes above the old 0.25 cap: Cessna STOL (list:113, twR 0.29): no figure moved; Twin Otter v2 (list:128, twR 0.41): moved (V75 277->272, Vmax 307->302, L/D 11.5->11.2 at min/typ; its 'mtow' row is the dummy dc3 ref's 11431 kg, meaningless)
 
 14:04:57 old: worktree /workspace/dcw_old HEAD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (checked)
 14:05:01 old: build rc 0
@@ -11,6 +10,10 @@ PARTIAL planes-dc3wheel-1: steps 1, 4, 5 done 14:21:40; step 3 (the full dc3r ru
 14:14:05 new: step 1 real_check dc3r --quick rc 0
 14:21:37 new: step 4 twR list rc 0 (55 planes)
 14:21:40 step 5: flagged files: none
+14:22:47 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/cessna_stol_2026-12-07.json --ref=dc3 --quick rc 0
+14:23:08 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/cessna_stol_2026-12-07.json --ref=dc3 --quick rc 0
+14:23:31 old: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
+14:23:54 new: step 5 (extension: twR above the old 0.25 cap; step 4's gameSpec twR is read before 60_gen_spec's clamp, so it flagged none) builds/player/twin_otter_v2_2026-12-24.json --ref=dc3 --quick rc 0
 
 == step 4: spec.gear.twR per plane (list != legacy, with a .json file): OLD -> NEW, flagged where they differ
      1 Piper Cub                          0.08       -> 0.08      
@@ -283,3 +286,421 @@ PARTIAL planes-dc3wheel-1: steps 1, 4, 5 done 14:21:40; step 3 (the full dc3r ru
   verdicts[4].series[2].v                                             14.5498 -> 14.3297          MOVED
   wall                                                                 35.428 -> 35.126           MOVED
   (211 fields, 105 moved)
+
+== step 5: cessna_stol_2026-12-07 --ref=dc3 --quick (OLD = b_old_cessna_stol_2026-12-07.json, NEW = b_new_cessna_stol_2026-12-07.json)
+  key                                                          cessna_stol_2026-12-07 -> cessna_stol_2026-12-07
+  stamp.build.file                                             builds/cessna_stol_2026-12-07.json -> builds/cessna_stol_2026-12-07.json
+  stamp.core                                                   060f3c68a6a008e5 -> 7d3e4d33f5ac8ec5   MOVED
+  stamp.ref.key                                                           dc3 -> dc3           
+  stamp.ref.hash                                               b4e481b8af4c09be -> b4e481b8af4c09be
+  stamp.plane.key                                              cessna_stol_2026-12-07 -> cessna_stol_2026-12-07
+  stamp.plane.hash                                             d2d174cea7879440 -> d2d174cea7879440
+  stamp.at                                                     2026-12-27T14:22:26.659Z -> 2026-12-27T14:22:48.030Z   MOVED
+  label                                                        cessna_stol_2026-12-07 -> cessna_stol_2026-12-07
+  file                                                         builds/cessna_stol_2026-12-07.json -> builds/cessna_stol_2026-12-07.json
+  ref                                                                     dc3 -> dc3           
+  shape.drawn.span                                                      10.92 -> 10.92         
+  shape.drawn.length                                                     7.88 -> 7.88          
+  shape.drawn.height                                                  3.24533 -> 3.24533       
+  shape.drawn.heightLevel                                                3.49 -> 3.49          
+  shape.drawn.deckDeg                                                 2.17517 -> 2.17517       
+  shape.drawn.points                                                    53446 -> 53445            MOVED
+  shape.dims.span                                                       10.92 -> 10.92         
+  shape.dims.length                                                      7.88 -> 7.88          
+  shape.dims.height                                                   3.24533 -> 3.24533       
+  shape.dims.S                                                        16.2282 -> 16.2282       
+  shape.dims.cRoot                                                       1.63 -> 1.63          
+  shape.dims.cTip                                                        1.12 -> 1.12          
+  shape.dims.hSpan                                                    3.63814 -> 3.63814       
+  shape.dims.Sh                                                       4.04326 -> 4.04326       
+  shape.dims.Sv                                                       1.50291 -> 1.50291       
+  shape.dims.track                                                      2.184 -> 2.184         
+  shape.nodes.span                                                         11 -> 11            
+  shape.nodes.length                                                   7.0974 -> 7.0974        
+  shape.nodes.height                                                   2.6593 -> 2.6593        
+  shape.specs.engine                                           Lycoming O-540-B2C5 -> Lycoming O-540-B2C5
+  shape.specs.hp                                                      234.679 -> 234.679       
+  shape.specs.nE                                                            1 -> 1             
+  shape.specs.propD                                                      1.85 -> 1.85          
+  shape.specs.blades                                                        3 -> 3             
+  shape.specs.empty                                                   769.661 -> 769.661       
+  shape.specs.mtow                                                     1282.3 -> 1282.3        
+  shape.specs.fuelL                                                       212 -> 212           
+  shape.specs.seats                                                         4 -> 4             
+  facts.empty                                                         769.661 -> 769.661       
+  facts.baked                                                          1122.3 -> 1122.3        
+  facts.fuelKg                                                         152.64 -> 152.64        
+  facts.seats                                                               4 -> 4             
+  facts.baggage                                                            40 -> 40            
+  facts.engine                                                 Lycoming O-540-B2C5 -> Lycoming O-540-B2C5
+  facts.hp                                                            234.679 -> 234.679       
+  facts.S                                                             16.2282 -> 16.2282       
+  facts.flapsGame.to                                                     0.25 -> 0.25          
+  facts.flapsGame.ldg                                                       1 -> 1             
+  facts.tail.Sh                                                       4.04326 -> 4.04326       
+  facts.tail.hSpan                                                    3.63814 -> 3.63814       
+  facts.tail.Sv                                                       1.50291 -> 1.50291       
+  cases[0].id                                                             min -> min           
+  cases[0].label                                               MIN: 70 kg pilot, 1/4 fuel -> MIN: 70 kg pilot, 1/4 fuel
+  cases[0].fuel                                                          0.25 -> 0.25          
+  cases[0].mass                                                       894.739 -> 894.739       
+  cases[0].W                                                          8777.39 -> 8777.39       
+  cases[0].Vs                                                         67.5478 -> 67.5478       
+  cases[0].VsTO                                                       67.5478 -> 67.5478       
+  cases[0].Vs0                                                        60.2776 -> 60.2776       
+  cases[0].V75                                                        199.912 -> 199.912       
+  cases[0].Vmax                                                       219.111 -> 219.111       
+  cases[0].roc                                                        7.89557 -> 7.89557       
+  cases[0].Vy                                                         138.473 -> 138.473       
+  cases[0].LD                                                         9.18621 -> 9.18621       
+  cases[0].Vbg                                                        111.454 -> 111.454       
+  cases[0].CdS                                                       0.829958 -> 0.829958      
+  cases[0].TOgrass                                                         87 -> 87            
+  cases[0].T0                                                         3279.09 -> 3279.09       
+  cases[0].cgMAC                                                      25.2787 -> 25.2787       
+  cases[0].sm                                                         32.3784 -> 32.3784       
+  cases[0].stabTrim                                                  -1.82096 -> -1.82096      
+  cases[0].deAppr                                                    0.326196 -> 0.326196      
+  cases[0].deApprClean                                               0.384499 -> 0.384499      
+  cases[0].flapLdg                                                        0.6 -> 0.6           
+  cases[0].flapTO                                                           0 -> 0             
+  cases[0].atRow.Vmax                                                 216.775 -> 216.775       
+  cases[0].atRow.roc                                                  6.34165 -> 6.34165       
+  cases[1].id                                                             typ -> typ           
+  cases[1].label                                               TYP: 80 kg pilot, 1/2 fuel -> TYP: 80 kg pilot, 1/2 fuel
+  cases[1].fuel                                                           0.5 -> 0.5           
+  cases[1].mass                                                       939.269 -> 939.269       
+  cases[1].W                                                          9214.23 -> 9214.23       
+  cases[1].Vs                                                         69.2083 -> 69.2083       
+  cases[1].VsTO                                                       69.2083 -> 69.2083       
+  cases[1].Vs0                                                        61.7594 -> 61.7594       
+  cases[1].V75                                                        199.316 -> 199.316       
+  cases[1].Vmax                                                       218.713 -> 218.713       
+  cases[1].roc                                                        7.39189 -> 7.39189       
+  cases[1].Vy                                                         138.417 -> 138.417       
+  cases[1].LD                                                         9.18621 -> 9.18621       
+  cases[1].Vbg                                                        114.194 -> 114.194       
+  cases[1].CdS                                                       0.830019 -> 0.830019      
+  cases[1].TOgrass                                                         92 -> 92            
+  cases[1].T0                                                         3279.09 -> 3279.09       
+  cases[1].cgMAC                                                      26.1719 -> 26.1719       
+  cases[1].sm                                                         31.6468 -> 31.6468       
+  cases[1].stabTrim                                                  -1.82096 -> -1.82096      
+  cases[1].deAppr                                                    0.311184 -> 0.311184      
+  cases[1].deApprClean                                               0.371226 -> 0.371226      
+  cases[1].flapLdg                                                        0.6 -> 0.6           
+  cases[1].flapTO                                                           0 -> 0             
+  cases[1].atRow.Vmax                                                 216.082 -> 216.082       
+  cases[1].atRow.roc                                                  5.90857 -> 5.90857       
+  cases[2].id                                                            mtow -> mtow          
+  cases[2].fuel                                                             1 -> 1             
+  cases[2].mass                                                         11431 -> 11431         
+  cases[2].W                                                           112138 -> 112138        
+  cases[2].Vs                                                         241.438 -> 241.438       
+  cases[2].VsTO                                                       241.438 -> 241.438       
+  cases[2].Vs0                                                        215.452 -> 215.452       
+  cases[2].roc                                                              0 -> 0             
+  cases[2].Vy                                                               0 -> 0             
+  cases[2].LD                                                         9.18621 -> 9.18621       
+  cases[2].Vbg                                                        398.372 -> 398.372       
+  cases[2].CdS                                                       0.829955 -> 0.829955      
+  cases[2].TOgrass                                                      14394 -> 14394         
+  cases[2].T0                                                         3279.09 -> 3279.09       
+  cases[2].cgMAC                                                      75.3128 -> 75.3128       
+  cases[2].sm                                                         1.43075 -> 1.43075       
+  cases[2].stabTrim                                                  -1.82096 -> -1.82096      
+  cases[2].deAppr                                                    -0.52705 -> -0.52705      
+  cases[2].deApprClean                                              -0.244989 -> -0.244989     
+  cases[2].flapLdg                                                        0.6 -> 0.6           
+  cases[2].flapTO                                                           0 -> 0             
+  cases[2].atRow.roc                                                        0 -> 0             
+  t.airframe                                                           21.263 -> 20.685           MOVED
+  t.total                                                              21.265 -> 20.686           MOVED
+  verdicts[0].k                                                         empty -> empty         
+  verdicts[0].src                                                      ledger -> ledger        
+  verdicts[0].ref[0]                                                     7630 -> 7630          
+  verdicts[0].ref[1]                                                     7650 -> 7650          
+  verdicts[0].refBand[0]                                               7401.1 -> 7401.1        
+  verdicts[0].refBand[1]                                               7879.5 -> 7879.5        
+  verdicts[0].ours[0]                                                 769.661 -> 769.661       
+  verdicts[0].ours[1]                                                 769.661 -> 769.661       
+  verdicts[0].verdict                                                 outside -> outside       
+  verdicts[1].k                                                           Vs1 -> Vs1           
+  verdicts[1].src                                                    airframe -> airframe      
+  verdicts[1].ref[0]                                                  124.084 -> 124.084       
+  verdicts[1].ref[1]                                                  124.084 -> 124.084       
+  verdicts[1].refBand[0]                                              116.639 -> 116.639       
+  verdicts[1].refBand[1]                                              131.529 -> 131.529       
+  verdicts[1].kg[0]                                                     11431 -> 11431         
+  verdicts[1].kg[1]                                                     11431 -> 11431         
+  verdicts[1].ours[0]                                                 241.438 -> 241.438       
+  verdicts[1].ours[1]                                                 241.438 -> 241.438       
+  verdicts[1].verdict                                                 outside -> outside       
+  verdicts[1].mAt                                                     4296.75 -> 4296.75       
+  verdicts[1].series[0].m                                             894.739 -> 894.739       
+  verdicts[1].series[0].v                                             67.5478 -> 67.5478       
+  verdicts[1].series[1].m                                             939.269 -> 939.269       
+  verdicts[1].series[1].v                                             69.2083 -> 69.2083       
+  verdicts[1].series[2].m                                               11431 -> 11431         
+  verdicts[1].series[2].v                                             241.438 -> 241.438       
+  verdicts[2].k                                                          Vmax -> Vmax          
+  verdicts[2].src                                                    airframe -> airframe      
+  verdicts[2].ref[0]                                                  370.149 -> 370.149       
+  verdicts[2].ref[1]                                                  370.149 -> 370.149       
+  verdicts[2].refBand[0]                                              355.343 -> 355.343       
+  verdicts[2].refBand[1]                                              384.955 -> 384.955       
+  verdicts[2].kg[0]                                                     11431 -> 11431         
+  verdicts[2].kg[1]                                                     11431 -> 11431         
+  verdicts[2].ours[0]                                                 213.891 -> 213.891       
+  verdicts[2].ours[1]                                                 213.891 -> 213.891       
+  verdicts[2].verdict                                                 outside -> outside       
+  verdicts[2].series[0].m                                             894.739 -> 894.739       
+  verdicts[2].series[0].v                                             216.775 -> 216.775       
+  verdicts[2].series[1].m                                             939.269 -> 939.269       
+  verdicts[2].series[1].v                                             216.082 -> 216.082       
+  verdicts[2].series[2].m                                               11431 -> 11431         
+  verdicts[3].k                                                           roc -> roc           
+  verdicts[3].src                                                    airframe -> airframe      
+  verdicts[3].ref[0]                                                   5.7404 -> 5.7404        
+  verdicts[3].ref[1]                                                   6.1976 -> 6.1976        
+  verdicts[3].refBand[0]                                              5.45338 -> 5.45338       
+  verdicts[3].refBand[1]                                              6.50748 -> 6.50748       
+  verdicts[3].kg[0]                                                     11431 -> 11431         
+  verdicts[3].kg[1]                                                     11431 -> 11431         
+  verdicts[3].ours[0]                                                       0 -> 0             
+  verdicts[3].ours[1]                                                       0 -> 0             
+  verdicts[3].verdict                                                 outside -> outside       
+  verdicts[3].mAt                                                     930.739 -> 930.739       
+  verdicts[3].series[0].m                                             894.739 -> 894.739       
+  verdicts[3].series[0].v                                             6.34165 -> 6.34165       
+  verdicts[3].series[1].m                                             939.269 -> 939.269       
+  verdicts[3].series[1].v                                             5.90857 -> 5.90857       
+  verdicts[3].series[2].m                                               11431 -> 11431         
+  verdicts[3].series[2].v                                                   0 -> 0             
+  verdicts[4].k                                                            LD -> LD            
+  verdicts[4].src                                                    airframe -> airframe      
+  verdicts[4].ref[0]                                                     14.7 -> 14.7          
+  verdicts[4].ref[1]                                                     14.7 -> 14.7          
+  verdicts[4].refBand[0]                                               13.524 -> 13.524        
+  verdicts[4].refBand[1]                                               15.876 -> 15.876        
+  verdicts[4].kg[0]                                                   8279.98 -> 8279.98       
+  verdicts[4].kg[1]                                                     11431 -> 11431         
+  verdicts[4].ours[0]                                                 9.18621 -> 9.18621       
+  verdicts[4].ours[1]                                                 9.18621 -> 9.18621       
+  verdicts[4].verdict                                                 outside -> outside       
+  verdicts[4].series[0].m                                             894.739 -> 894.739       
+  verdicts[4].series[0].v                                             9.18621 -> 9.18621       
+  verdicts[4].series[1].m                                             939.269 -> 939.269       
+  verdicts[4].series[1].v                                             9.18621 -> 9.18621       
+  verdicts[4].series[2].m                                               11431 -> 11431         
+  verdicts[4].series[2].v                                             9.18621 -> 9.18621       
+  wall                                                                 21.266 -> 20.687           MOVED
+  (207 fields, 6 moved)
+
+== step 5: twin_otter_v2_2026-12-24 --ref=dc3 --quick (OLD = b_old_twin_otter_v2_2026-12-24.json, NEW = b_new_twin_otter_v2_2026-12-24.json)
+  key                                                          twin_otter_v2_2026-12-24 -> twin_otter_v2_2026-12-24
+  stamp.core                                                   060f3c68a6a008e5 -> 7d3e4d33f5ac8ec5   MOVED
+  stamp.ref.key                                                           dc3 -> dc3           
+  stamp.ref.hash                                               b4e481b8af4c09be -> b4e481b8af4c09be
+  stamp.plane.key                                              twin_otter_v2_2026-12-24 -> twin_otter_v2_2026-12-24
+  stamp.plane.hash                                             b558a8b4a99cdcfd -> b558a8b4a99cdcfd
+  stamp.at                                                     2026-12-27T14:23:09.041Z -> 2026-12-27T14:23:32.041Z   MOVED
+  label                                                        twin_otter_v2_2026-12-24 -> twin_otter_v2_2026-12-24
+  ref                                                                     dc3 -> dc3           
+  shape.drawn.span                                                      19.74 -> 19.74         
+  shape.drawn.length                                                    15.11 -> 15.11         
+  shape.drawn.height                                                   6.8431 -> 6.40567          MOVED
+  shape.drawn.heightLevel                                                 5.8 -> 5.8           
+  shape.drawn.deckDeg                                                -5.57532 -> -3.66044         MOVED
+  shape.drawn.points                                                    60947 -> 60944            MOVED
+  shape.dims.span                                                       19.74 -> 19.74         
+  shape.dims.length                                                     15.11 -> 15.11         
+  shape.dims.height                                                    6.8431 -> 6.40567          MOVED
+  shape.dims.S                                                        39.1425 -> 39.1425       
+  shape.dims.cRoot                                                          2 -> 2             
+  shape.dims.cTip                                                           2 -> 2             
+  shape.dims.hSpan                                                    6.65407 -> 6.65407       
+  shape.dims.Sh                                                       8.32391 -> 8.32391       
+  shape.dims.Sv                                                        7.1337 -> 7.1337        
+  shape.dims.track                                                       3.72 -> 3.72          
+  shape.nodes.span                                                       19.7 -> 19.7          
+  shape.nodes.length                                                  13.7964 -> 13.9859          MOVED
+  shape.nodes.height                                                  6.27134 -> 6.00661          MOVED
+  shape.specs.engine                                              P&W PT6A-20 -> P&W PT6A-20   
+  shape.specs.hp                                                      549.953 -> 549.953       
+  shape.specs.nE                                                            2 -> 2             
+  shape.specs.propD                                                      2.38 -> 2.38          
+  shape.specs.blades                                                        3 -> 3             
+  shape.specs.empty                                                   2691.55 -> 2701.67          MOVED
+  shape.specs.mtow                                                     5841.2 -> 5851.32          MOVED
+  shape.specs.fuelL                                                       787 -> 787           
+  shape.specs.seats                                                        23 -> 23            
+  facts.empty                                                         2691.55 -> 2701.67          MOVED
+  facts.baked                                                         3801.15 -> 3811.27          MOVED
+  facts.fuelKg                                                          629.6 -> 629.6         
+  facts.seats                                                              23 -> 23            
+  facts.baggage                                                            40 -> 40            
+  facts.engine                                                    P&W PT6A-20 -> P&W PT6A-20   
+  facts.hp                                                            549.953 -> 549.953       
+  facts.S                                                             39.1425 -> 39.1425       
+  facts.flapsGame.to                                                     0.25 -> 0.25          
+  facts.flapsGame.ldg                                                     0.5 -> 1                MOVED
+  facts.tail.Sh                                                       8.32391 -> 8.32391       
+  facts.tail.hSpan                                                    6.65407 -> 6.65407       
+  facts.tail.Sv                                                        7.1337 -> 7.1337        
+  cases[0].id                                                             min -> min           
+  cases[0].label                                               MIN: 70 kg pilot, 1/4 fuel -> MIN: 70 kg pilot, 1/4 fuel
+  cases[0].fuel                                                          0.25 -> 0.25          
+  cases[0].mass                                                       3118.95 -> 3129.07          MOVED
+  cases[0].W                                                          30596.9 -> 30696.2          MOVED
+  cases[0].Vs                                                         93.2986 -> 93.4629          MOVED
+  cases[0].VsTO                                                       93.2986 -> 93.4629          MOVED
+  cases[0].Vs0                                                        82.0942 -> 82.2365          MOVED
+  cases[0].V75                                                        276.892 -> 271.885          MOVED
+  cases[0].Vmax                                                       307.448 -> 302.025          MOVED
+  cases[0].roc                                                        14.0697 -> 13.8638          MOVED
+  cases[0].Vy                                                         163.272 -> 158.887          MOVED
+  cases[0].LD                                                         11.5013 -> 11.2018          MOVED
+  cases[0].Vbg                                                        135.283 -> 130.848          MOVED
+  cases[0].CdS                                                        1.66228 -> 1.74997          MOVED
+  cases[0].TOgrass                                                        103 -> 104              MOVED
+  cases[0].T0                                                         16785.2 -> 16785.2       
+  cases[0].cgMAC                                                      32.3671 -> 31.8001          MOVED
+  cases[0].sm                                                          20.698 -> 21.2657          MOVED
+  cases[0].stabTrim                                                   1.12695 -> 1.08078          MOVED
+  cases[0].deAppr                                                   -0.380626 -> -0.348512        MOVED
+  cases[0].deApprClean                                               0.227731 -> 0.232443         MOVED
+  cases[0].flapLdg                                                   0.857143 -> 0.857143      
+  cases[0].flapTO                                                           0 -> 0             
+  cases[0].atRow.Vmax                                                  307.96 -> 302.438          MOVED
+  cases[0].atRow.roc                                                  11.7988 -> 11.6119          MOVED
+  cases[1].id                                                             typ -> typ           
+  cases[1].label                                               TYP: 80 kg pilot, 1/2 fuel -> TYP: 80 kg pilot, 1/2 fuel
+  cases[1].fuel                                                           0.5 -> 0.5           
+  cases[1].mass                                                       3286.35 -> 3296.47          MOVED
+  cases[1].W                                                          32239.1 -> 32338.4          MOVED
+  cases[1].Vs                                                         95.7696 -> 95.9304          MOVED
+  cases[1].VsTO                                                       95.7696 -> 95.9304          MOVED
+  cases[1].Vs0                                                        84.2685 -> 84.4076          MOVED
+  cases[1].V75                                                        276.477 -> 271.454          MOVED
+  cases[1].Vmax                                                       307.182 -> 301.751          MOVED
+  cases[1].roc                                                        13.2218 -> 13.0223          MOVED
+  cases[1].Vy                                                         162.808 -> 158.285          MOVED
+  cases[1].LD                                                         11.5013 -> 11.2018          MOVED
+  cases[1].Vbg                                                        138.866 -> 134.303          MOVED
+  cases[1].CdS                                                        1.66334 -> 1.75102          MOVED
+  cases[1].TOgrass                                                        109 -> 110              MOVED
+  cases[1].T0                                                         16785.2 -> 16785.2       
+  cases[1].cgMAC                                                      32.0777 -> 31.5404          MOVED
+  cases[1].sm                                                         21.0132 -> 21.5599          MOVED
+  cases[1].stabTrim                                                   1.12695 -> 1.08078          MOVED
+  cases[1].deAppr                                                    -0.35705 -> -0.326493        MOVED
+  cases[1].deApprClean                                                0.23057 -> 0.23497          MOVED
+  cases[1].flapLdg                                                   0.857143 -> 0.857143      
+  cases[1].flapTO                                                           0 -> 0             
+  cases[1].atRow.Vmax                                                 307.448 -> 301.911          MOVED
+  cases[1].atRow.roc                                                  11.0617 -> 10.8793          MOVED
+  cases[2].id                                                            mtow -> mtow          
+  cases[2].fuel                                                             1 -> 1             
+  cases[2].mass                                                         11431 -> 11431            MOVED
+  cases[2].W                                                           112138 -> 112138           MOVED
+  cases[2].Vs                                                         178.613 -> 178.638          MOVED
+  cases[2].VsTO                                                       178.613 -> 178.638          MOVED
+  cases[2].Vs0                                                        157.163 -> 157.181          MOVED
+  cases[2].roc                                                              0 -> 0             
+  cases[2].Vy                                                               0 -> 0             
+  cases[2].LD                                                         11.5013 -> 11.2018          MOVED
+  cases[2].Vbg                                                        258.989 -> 250.093          MOVED
+  cases[2].CdS                                                        1.66228 -> 1.74889          MOVED
+  cases[2].TOgrass                                                       1923 -> 1950             MOVED
+  cases[2].T0                                                         16785.2 -> 16785.2       
+  cases[2].cgMAC                                                      73.2769 -> 73.0559          MOVED
+  cases[2].sm                                                          3.1075 -> 3.24468          MOVED
+  cases[2].stabTrim                                                   1.12695 -> 1.08078          MOVED
+  cases[2].deAppr                                                    -3.30026 -> -3.32319         MOVED
+  cases[2].deApprClean                                              -0.284719 -> -0.284455        MOVED
+  cases[2].flapLdg                                                   0.857143 -> 0.857143      
+  cases[2].flapTO                                                           0 -> 0             
+  cases[2].atRow.roc                                                        0 -> 0             
+  t.airframe                                                           22.949 -> 22.446           MOVED
+  t.total                                                              22.951 -> 22.448           MOVED
+  verdicts[0].k                                                         empty -> empty         
+  verdicts[0].src                                                      ledger -> ledger        
+  verdicts[0].ref[0]                                                     7630 -> 7630          
+  verdicts[0].ref[1]                                                     7650 -> 7650          
+  verdicts[0].refBand[0]                                               7401.1 -> 7401.1        
+  verdicts[0].refBand[1]                                               7879.5 -> 7879.5        
+  verdicts[0].ours[0]                                                 2691.55 -> 2701.67          MOVED
+  verdicts[0].ours[1]                                                 2691.55 -> 2701.67          MOVED
+  verdicts[0].verdict                                                 outside -> outside       
+  verdicts[1].k                                                           Vs1 -> Vs1           
+  verdicts[1].src                                                    airframe -> airframe      
+  verdicts[1].ref[0]                                                  124.084 -> 124.084       
+  verdicts[1].ref[1]                                                  124.084 -> 124.084       
+  verdicts[1].refBand[0]                                              116.639 -> 116.639       
+  verdicts[1].refBand[1]                                              131.529 -> 131.529       
+  verdicts[1].kg[0]                                                     11431 -> 11431         
+  verdicts[1].kg[1]                                                     11431 -> 11431         
+  verdicts[1].ours[0]                                                 178.613 -> 178.638          MOVED
+  verdicts[1].ours[1]                                                 178.613 -> 178.638          MOVED
+  verdicts[1].verdict                                                 outside -> outside       
+  verdicts[1].mAt                                                      6060.3 -> 6064.41          MOVED
+  verdicts[1].series[0].m                                             3118.95 -> 3129.07          MOVED
+  verdicts[1].series[0].v                                             93.2986 -> 93.4629          MOVED
+  verdicts[1].series[1].m                                             3286.35 -> 3296.47          MOVED
+  verdicts[1].series[1].v                                             95.7696 -> 95.9304          MOVED
+  verdicts[1].series[2].m                                               11431 -> 11431            MOVED
+  verdicts[1].series[2].v                                             178.613 -> 178.638          MOVED
+  verdicts[2].k                                                          Vmax -> Vmax          
+  verdicts[2].src                                                    airframe -> airframe      
+  verdicts[2].ref[0]                                                  370.149 -> 370.149       
+  verdicts[2].ref[1]                                                  370.149 -> 370.149       
+  verdicts[2].refBand[0]                                              355.343 -> 355.343       
+  verdicts[2].refBand[1]                                              384.955 -> 384.955       
+  verdicts[2].kg[0]                                                     11431 -> 11431         
+  verdicts[2].kg[1]                                                     11431 -> 11431         
+  verdicts[2].ours[0]                                                  305.94 -> 300.352          MOVED
+  verdicts[2].ours[1]                                                  305.94 -> 300.352          MOVED
+  verdicts[2].verdict                                                 outside -> outside       
+  verdicts[2].series[0].m                                             3118.95 -> 3129.07          MOVED
+  verdicts[2].series[0].v                                              307.96 -> 302.438          MOVED
+  verdicts[2].series[1].m                                             3286.35 -> 3296.47          MOVED
+  verdicts[2].series[1].v                                             307.448 -> 301.911          MOVED
+  verdicts[2].series[2].m                                               11431 -> 11431            MOVED
+  verdicts[3].k                                                           roc -> roc           
+  verdicts[3].src                                                    airframe -> airframe      
+  verdicts[3].ref[0]                                                   5.7404 -> 5.7404        
+  verdicts[3].ref[1]                                                   6.1976 -> 6.1976        
+  verdicts[3].refBand[0]                                              5.45338 -> 5.45338       
+  verdicts[3].refBand[1]                                              6.50748 -> 6.50748       
+  verdicts[3].kg[0]                                                     11431 -> 11431         
+  verdicts[3].kg[1]                                                     11431 -> 11431         
+  verdicts[3].ours[0]                                                       0 -> 0             
+  verdicts[3].ours[1]                                                       0 -> 0             
+  verdicts[3].verdict                                                 outside -> outside       
+  verdicts[3].mAt                                                     7034.47 -> 6973.21          MOVED
+  verdicts[3].series[0].m                                             3118.95 -> 3129.07          MOVED
+  verdicts[3].series[0].v                                             11.7988 -> 11.6119          MOVED
+  verdicts[3].series[1].m                                             3286.35 -> 3296.47          MOVED
+  verdicts[3].series[1].v                                             11.0617 -> 10.8793          MOVED
+  verdicts[3].series[2].m                                               11431 -> 11431            MOVED
+  verdicts[3].series[2].v                                                   0 -> 0             
+  verdicts[4].k                                                            LD -> LD            
+  verdicts[4].src                                                    airframe -> airframe      
+  verdicts[4].ref[0]                                                     14.7 -> 14.7          
+  verdicts[4].ref[1]                                                     14.7 -> 14.7          
+  verdicts[4].refBand[0]                                               13.524 -> 13.524        
+  verdicts[4].refBand[1]                                               15.876 -> 15.876        
+  verdicts[4].kg[0]                                                   8279.98 -> 8279.98       
+  verdicts[4].kg[1]                                                     11431 -> 11431         
+  verdicts[4].ours[0]                                                 11.5013 -> 11.2018          MOVED
+  verdicts[4].ours[1]                                                 11.5013 -> 11.2018          MOVED
+  verdicts[4].verdict                                                 outside -> outside       
+  verdicts[4].series[0].m                                             3118.95 -> 3129.07          MOVED
+  verdicts[4].series[0].v                                             11.5013 -> 11.2018          MOVED
+  verdicts[4].series[1].m                                             3286.35 -> 3296.47          MOVED
+  verdicts[4].series[1].v                                             11.5013 -> 11.2018          MOVED
+  verdicts[4].series[2].m                                               11431 -> 11431            MOVED
+  verdicts[4].series[2].v                                             11.5013 -> 11.2018          MOVED
+  wall                                                                 22.951 -> 22.448           MOVED
+  (205 fields, 102 moved)
