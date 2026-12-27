@@ -1,0 +1,10 @@
+git -c gc.auto=0 fetch -q origin claude/garage-addrgates-1
+git checkout -q -f --detach bd71051ffc22597367b28a527b849e4bb3c9af26
+test "$(git rev-parse HEAD)" = bd71051ffc22597367b28a527b849e4bb3c9af26
+node tools/build.js   # testing only, NEVER commit
+grep -c "window.FLYDIY_MEDIA_H" index.html dev.html
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=UPDATE,CANDIDATES,PLANETHUMB,MEDIA
+node tools/_update_check.js --selftest
+node tools/_candidates_check.js --selftest
+node tools/_plane_thumb_check.js --selftest
+node tools/_media_check.js --selftest

@@ -1,0 +1,1 @@
+QUEUED addrgates-1 on WORKER-10 (14:07Z 27 Dec): next, right after grassgr-1 (running, ~10 min left), before deform-mount3-2. Tree bd71051ffc (worktree made, HEAD confirmed); list claude/reds-full-jobs 4e9a65b06b b4c/addrgates-1.txt, every line as written from flyDiy/. UPDATE, CANDIDATES, PLANETHUMB, MEDIA are all node: nothing skipped.
