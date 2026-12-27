@@ -1,14 +1,13 @@
-2026-12-27T16:21:07Z
-RUNNING: rollanim-master-1 since 16:1xZ 27 Dec (* A0 REDS for Garage; master 129e7b9ce3c6, built once, ROLLANIM twice, beside dp-pair-2's 64.1 / 64.1) | next: nothing | DONE today: retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d (bee7d57c6a: ROLLANIM FAIL x2 at 64.1 B/frame), dp-pair-1 43d64b857, reds-v3c-5 377bb8eeb, reds-b12r-2 2e97bf4c6 (STOPPED), reds-dp-1 c23ff9e26, deform-eqv 403193c86, deform-grace5 856236b5a, deform-grace5-30 8cf14175e | DROPPED: reds-full4b-3 6d48a5ea4, reds-fullt4-5 29038424c, reds-fullt4-6 (no branch) - the count is closed; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount, deform-grace4's 30 gates | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 rollanim-master-1 (here)
+2026-12-27T16:23:58Z
+RUNNING: none - IDLE since 16:24Z 27 Dec, ready for jobs (4 CPUs, 15 GB, no swap; ~25 GB disk free) | DONE today: rollanim-master-1 890a338c2 (master 129e7b9ce3c6: ROLLANIM run 1 FAIL G1115 64.1 B/frame, run 2 PASS - figure not printed on a pass; dp-pair-2 on bee7d57c6a was 64.1 / 64.1 FAIL), retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d, dp-pair-1 43d64b857, reds-v3c-5 377bb8eeb, reds-b12r-2 2e97bf4c6 (STOPPED), reds-dp-1 c23ff9e26, deform-eqv 403193c86, deform-grace5 856236b5a, deform-grace5-30 8cf14175e | DROPPED: reds-full4b-3 6d48a5ea4, reds-fullt4-5 29038424c, reds-fullt4-6 (no branch) - the count is closed; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount, deform-grace4's 30 gates | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 233; every result is on its claude/ci-results-<id> branch)
-reds-fullph-2a
+(last 36 of 234; every result is on its claude/ci-results-<id> branch)
 reds-d58bis-1
 deform-trim
 ws632-4
@@ -44,3 +43,4 @@ reds-v3c-5
 dp-pair-1
 dp-pair-2
 retro2x-ready
+rollanim-master-1
