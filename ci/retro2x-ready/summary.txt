@@ -1,1 +1,10 @@
-RUNNING since 2026-12-27T15:36:22Z (WORKER-5)
+DONE retro2x-ready - gates PASS 3 / FAIL 0 / NO VERDICT 0 (a gate counted once per side)
+FAIL rows are copied whole, from the gate's own block; a gate split in shards prints one GATE line per shard.
+
+== side claude/ready/retro2x-1 e520c7b22bc62650dc67ac15601ab9c0fe587571
+  build rc 0
+  run_gates rc 0
+  GFX            GATE GFX: PASS   [a_gates.log]
+  AA             GATE AA: PASS   [a_gates.log]
+  COMMITHYGIENE  GATE COMMITHYGIENE: PASS   [a_gates.log]
+

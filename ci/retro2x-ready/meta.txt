@@ -1,6 +1,6 @@
 JOB retro2x-ready (A0's ready ref, sent by * A0 REDS); out claude/ci-results-retro2x-ready
-start 2026-12-27T15:36:22Z; RUNNING
-ref claude/ready/retro2x-1 = e520c7b22bc62650dc67ac15601ab9c0fe587571; HEAD in its worktree (full): not yet
+start 2026-12-27T15:36:22Z; end 2026-12-27T15:37:08Z
+ref claude/ready/retro2x-1 = e520c7b22bc62650dc67ac15601ab9c0fe587571; HEAD in its worktree (full): e520c7b22bc62650dc67ac15601ab9c0fe587571
 cmd: cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --verbose --only=GFX,AA,COMMITHYGIENE
 a gate killed or without a GATE line: once more alone --jobs=1 (A0 rule 3)
 own detached worktree (testing only, build never committed); nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
