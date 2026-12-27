@@ -1696,7 +1696,7 @@ function makeSim(def, world) {
   // the wheels down (a drop far past the gear's limit): it yields from the next frame. Measured: the compare a substep
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
-  const ARM_FRAC = 0.5;
+  const ARM_FRAC = typeof P_.armFrac === 'number' ? P_.armFrac : 0.5;   // (params.armFrac: a gate's mutant only)
   // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
   // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
   // DRAWN, undeflected gear (the wheels' contact radii carry their static share, G661; the legs, the bungees and the
@@ -1715,6 +1715,14 @@ function makeSim(def, world) {
   // does not yield at its spawn flies exactly as before
   const SPAWN_GRACE_F = 180;
   let spawnGrace = 0, spawnGraceF = 0;
+  // WS-681 part 2 (Perf Lead 27 Dec; A0, the user asking twice why it is needed; Deform reviews): AN AIRFRAME ALREADY DAMAGED NO
+  // LONGER ARMS EVERY FRAME. A yield or a dent armed every frame after it for the rest of the flight (DMG.yields || DMG.dents), and a
+  // wreck resting on its belly armed by its scrape every frame: the 4-hour log's step went ~10 -> ~25 ms on the ground after every
+  // damaging landing, and the flat members' loop never ran again (worker ws681-1: armed 100 % after every impact). A bent or set
+  // member's own caps are already lowered (kinkCaps: FY / FC at its bend's M_p / dk, its hardened fyM), so the load pass below arms
+  // the frame by them as for a whole member; a scrape arms while the node SLIDES (over SCR_SLIDE) or CLOSES on the ground (over
+  // SCR_CLOSE), not while a wreck rests or creeps. params.armOld true = the old rule (a gate's control)
+  const ARM_OLD = P_.armOld === true, SCR_SLIDE = 0.5, SCR_CLOSE = 0.1;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -1734,7 +1742,7 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false;
     if (!DMG_ON) return;
-    const arm0 = PEAK || _prN || _obstRecs.length || scrape || DMG.yields || DMG.dents || waterDynamic();
+    const arm0 = PEAK || _prN || _obstRecs.length || scrape || (ARM_OLD && (DMG.yields || DMG.dents)) || waterDynamic();   // (WS-681: a yield or a dent arms every frame only under params.armOld)
     if (spawnGrace > 0 && !arm0) {               // SPAWN-GRACE: settling onto the drawn gear, the load alone arms nothing
       // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
       // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
@@ -5217,10 +5225,10 @@ function makeSim(def, world) {
           f[i3] -= kf * vx; f[i3+1] -= kf * vy; f[i3+2] -= kf * vz;
         }
       } else {
-        scrape = true;                               // G1470: something other than a wheel on the ground (arms the yield)
-        let vx=v[i3], vz=v[i3+2], vy = 0;
-        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
+        let vx=v[i3], vz=v[i3+2], vy = 0, vc = v[i3+1];
+        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vc = vn; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
         const sp = flat ? hyp2(vx, vz) : Math.sqrt(vx * vx + vy * vy + vz * vz);
+        if (ARM_OLD || sp > SCR_SLIDE || vc < -SCR_CLOSE) scrape = true;   // G1470: something other than a wheel on the ground arms the yield (WS-681: while it slides or closes)
         if (sp > 1e-6) {
           const kf = Math.min(0.8 * Fn / sp, m[i]/dt);
           f[i3] -= kf*vx; f[i3+2] -= kf*vz;
