@@ -1,0 +1,2 @@
+job pickmeasure-1 (* A0 REDS); WORKER-4 own container, nproc 4, alone (no other job, no helper); no GPU (software rendering); start 2026-12-27T23:46:21Z
+ref world/pickmeasure = a8250aac9f2b97fed1fd75b97b119576dba89e9c, HEAD a8250aac9f2b97fed1fd75b97b119576dba89e9c (fresh detached worktree)
