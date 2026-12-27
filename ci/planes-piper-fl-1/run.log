@@ -4626,6 +4626,7 @@ total           1814.5 s
 
 BATTERY: FAIL — never deliver red.
 ## exit 1
+## W8 ALONE RETRY 2026-12-27T23:10:00Z: once more ALONE, nothing else running (A0's default; Planes' order), tools/run_gates_long.js --jobs=1; the verdict is this run's GATE line
 === STICKERFIT ===
 ok   Piper Cub (cub_2026-09-20_corrected.json): 1488 fin faces (fin -0.06-1.33 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2
   ok   Jodel D112 (jodel_2026-09-20_corrected.json): 1360 fin faces (fin -0.05-1.39 m up), 0 fin marking(s), fin; cells:rows x cols 1:1x1 2:1x2

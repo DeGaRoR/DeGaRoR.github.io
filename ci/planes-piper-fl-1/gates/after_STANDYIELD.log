@@ -364,3 +364,4 @@ total           1814.5 s
 
 BATTERY: FAIL — never deliver red.
 ## exit 1
+## W8 ALONE RETRY 2026-12-27T23:10:00Z: once more ALONE, nothing else running (A0's default; Planes' order), tools/run_gates_long.js --jobs=1; the verdict is this run's GATE line
