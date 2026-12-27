@@ -376,6 +376,18 @@
     "dc3r mtow.cgMAC 60.1865 -> 60.3691",
     "dc3r mtow.sm 6.25998 -> 6.07245"
    ]
+  },
+  {
+   "date": "2026-12-27",
+   "reason": "T-RUEX (27 Dec): REAL-FIGURES c172v2 is the user's card of 26 Dec (builds/cessna172r_2026-12-26.json, A0 (A)); USER 27 Dec, via * Planes: \"ok for the new cessna figures\" - the looks: height 2.976 -> 2.911, length 8.04 -> 7.93; the REAL-FIGURES verdicts 17/17 the same (truex-rf-1); no other figure taken",
+   "core": "fd69409157c58d72",
+   "moved": [
+    "c172v2"
+   ],
+   "figures": [
+    "c172v2 height 2.97626 -> 2.91089",
+    "c172v2 length 8.04 -> 7.93"
+   ]
   }
  ],
  "planes": {
@@ -1367,9 +1379,9 @@
   },
   "c172v2": {
    "stamp": {
-    "file": "builds/cessna172r_2026-11-08.json",
-    "blob": "9d37d4caf97b624cfcf13109e1dad868f0a8b856",
-    "core": "ea7daad8996024c8"
+    "file": "builds/cessna172r_2026-12-26.json",
+    "blob": "6a85a7b212c9cab567c6bd63f25056f046dfab75",
+    "core": "fd69409157c58d72"
    },
    "facts": {
     "empty": 716.973,
@@ -1382,8 +1394,8 @@
     "cRoot": 1.63,
     "cTip": 1.12,
     "hSpan": 3.38922,
-    "height": 2.97626,
-    "length": 8.04,
+    "height": 2.91089,
+    "length": 7.93,
     "span": 11.02,
     "track": 2.184
    },
