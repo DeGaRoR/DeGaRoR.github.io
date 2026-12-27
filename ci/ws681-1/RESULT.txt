@@ -1,14 +1,56 @@
-ws681-1 INTERIM (RUNNING): claude/perf-ws681-1 = 5a89964cc73230469915615deed54d946a25bbe5 on master e1957d192a. Build OK (8f4beb60fa97), local only.
-Gates (FLATPOST, BEAMSIMD, and the 40 others matching /DMG|TREECRASH|CRASH|DEFORM|TETHER|BREAK|SKIN/: selected.txt): running, branch then master.
-2. The frames after each impact (count_table.txt; ws.js with a container-only doctored copy of each core that reports armed, armFrame's FIRST true term in
-   its own order, postLive's term, occRec and whether the flat pass ran; the certificate stamped, C.genCertAttach; then 60 s at throttle 0.2, brakes off,
-   flat ground; the scenarios found on the branch and flown the same on master and flatPost:false):
-   - after EVERY impact, on all three cards, all three sides: armed 100 % of the 60 s, so the flat pass ran 0 % - on the branch too. The rule the branch
-     changes (postLive) is never the one that stops it:
-       (a) the hard landing that yields, breaks nothing (172 4.5 m/s, Cub 4.25, DC-3 4.25, at Vso forward): armed by DMG.yields 100 %, occRec 100 % too;
-       (b) the NASA point and (c) the breaking drop: crashed, armed by scrape 100 % (the first term in armFrame's order; DMG.yields is also > 0).
-     postLive 100 % on the 172 and the Cub (nSup && (armed || breaks)), 0 % on the DC-3.
-   - no impact: armed 0 %, postLive 0 %, the flat pass 100 %.
-   - the end state (positions hash, damage list) after the 60 s: branch = master = branch flatPost:false, every case.
-   - the ms in count_table.txt are from the doctored cores beside gate jobs: NOT the timing. The clean timing (each tree's own core, alone) follows.
-   - note: at throttle 0.2 the 172 and the Cub barely move (0.1-0.2 m/s after 60 s); the DC-3 rolls (4 m/s, 19 m/s after its landing at Vso).
+ws681-1 INTERIM 2 (RUNNING): the branch's gates (5a89964cc7), 41 of 42 done (the container restarted during DMGDETERMINISM: rerunning it).
+GATE lines, branch:
+        1 GATE BEAMSIMD: PASS
+        1 GATE DMGCERT: PASS
+        1 GATE DMGCERTCOST: PASS
+        1 GATE DMGCLUSTERS: FAIL
+        1 GATE DMGCOMPOSITE: PASS
+        1 GATE DMGCRASHUI: PASS
+        1 GATE DMGDAMP: FAIL (4)
+        1 GATE DMGDRIVE: PASS
+        1 GATE DMGFABRIC: PASS
+        1 GATE DMGFALL: PASS
+        1 GATE DMGFLOATTO: PASS
+        1 GATE DMGFPS: PASS
+        1 GATE DMGGEAR: FAIL
+        1 GATE DMGGLASS: PASS
+        1 GATE DMGHEAL: PASS
+        1 GATE DMGHULL: PASS
+        1 GATE DMGINST: PASS
+        1 GATE DMGINTEGRITY: PASS
+        1 GATE DMGLOOK: PASS
+        1 GATE DMGMEMBERS: PASS
+        1 GATE DMGNOSE: PASS
+        1 GATE DMGNOSEOVER: PASS
+        1 GATE DMGOCCUPANT: PASS
+        1 GATE DMGPAGEW: PASS
+        1 GATE DMGPLOUGH: PASS
+        1 GATE DMGPOD: PASS
+        1 GATE DMGSCAR (301 s, 3 builds, the certificate stamped)
+        1 GATE DMGSCAR: FAIL (2 of 111)
+        1 GATE DMGSCUFF: PASS
+        1 GATE DMGSETTLE: PASS
+        1 GATE DMGSKIN: PASS
+        1 GATE DMGSKINGPU: PASS
+        1 GATE DMGTYRE: FAIL (4)
+        3 GATE DMGUPLOAD: PASS
+        1 GATE DMGWALL: PASS
+        1 GATE DMGWIND: PASS
+        1 GATE DMGWRECK: PASS
+        1 GATE FLATPOST: FAIL
+        1 GATE SKIN: PASS
+        1 GATE SKINMAT: PASS
+        1 GATE TAILSKIN: PASS
+        2 GATE TREECRASH: FAIL
+        1 GATE TREECRASH: PASS
+Time-table reds:
+  FLATPOST  FAIL   171.6 s
+  TREECRASH FAIL   531.6 s  [3 shards]
+  DMGGEAR   FAIL  1264.6 s
+  DMGCLUSTERS FAIL   509.4 s
+  DMGDAMP   FAIL    78.7 s
+  DMGTYRE   FAIL   134.7 s
+  DMGSCAR   FAIL   667.6 s
+Red rows (verbatim) are in gates/*.log. Notes:
+  - FLATPOST: the 4 bit-identity rows PASS (the flat loop after a break = the old rule, the same hashes and damage); red are its two 'drop: the post passes live after the impact (floors + ties + tethers 0)' rows - the drop case never makes the post passes live (Cub 0 breaks, 172 10 breaks but 0 floors/ties/tethers): the GATE's scenario, not the core.
+  - every other red is being tried on master next (master only on the branch's reds; a full master pass of these 42 serial, sharded gates is ~3 h a side).
