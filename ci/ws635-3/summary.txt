@@ -1,4 +1,14 @@
-DONE ws635-3: 74 PASS / 5 FAIL / 0 SKIP / 1 NO VERDICT of 80 node gates (ref 02741aa41a)
+DONE ws635-3: 77 PASS / 3 FAIL / 0 SKIP / 0 NO VERDICT of 80 node gates (ref claude/ready/ws635-3 02741aa41a); the 3 FAILs - DMGSCAR (2 of 111), CONTACT, TERRAINMATCH - are the SAME on master d33acdc92a, row for row (2/2, 7/7, 16/16 FAIL rows word for word identical): nothing NEW.
+  The batch (--jobs=2, as written) had 3 OOM kills on this 15 GB box (~19:55, ~20:03, ~20:07Z), which cost 3 gates their verdict: PAVEXACT ('the old child: exit null'), PATCHWORKER ('the inline child: exit null'), PARKED ('(exit code null)', no GATE line). Each was rerun ALONE --jobs=1 on a fresh built worktree of 02741aa41a: GATE PAVEXACT: PASS, GATE PATCHWORKER: PASS, GATE PARKED: PASS (0 kills). (PAVEXACT and PATCHWORKER were also rerun on master: PASS.)
+  No gate SKIPped; no gate needed a browser.
+
+== the reruns alone (they replace the batch's killed rows):
+GATE PAVEXACT: PASS   (g_rerun_PAVEXACT.log)
+GATE PATCHWORKER: PASS   (g_rerun_PATCHWORKER.log)
+GATE PARKED: PASS   (g_rerun_PARKED.log)
+
+== the batch as printed (below; its PAVEXACT/PATCHWORKER FAIL and PARKED NO VERDICT are the OOM kills above):
+  (the batch's own count) DONE ws635-3: 74 PASS / 5 FAIL / 0 SKIP / 1 NO VERDICT of 80 node gates (ref 02741aa41a)
   run as written in t28/ws635-3.txt @ c9566c6a22 (claude/reds-full-jobs): a fresh detached worktree, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
 
 == part (g) ws635-3 (claude/ready/ws635-3; ws635-2 merged onto master d33acdc92a): ref 02741aa41a8cb3321f106caf013ca285500d3208
