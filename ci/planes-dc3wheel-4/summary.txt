@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:56Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:57Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
@@ -35,7 +35,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  7.06614        7.06614        7.06614        7.06614
    tail.vX                  6.01276        6.01276        6.01276        6.01276
    profile max yt           1.44471        1.44471        1.44471        1.44471
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 3.664->3.623 | min.V75 262.26->261.42 | min.Vmax 290.92->290.01 | min.LD 11.82->11.78 | min.TOgrass 52->53 | typ.V75 261.84->261 | typ.Vmax 290.63->289.72 | typ.LD 11.82->11.78 | typ.TOgrass 59->62 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 11.82->11.78 | mtow.TOgrass 15593->16040
 
 -- list:58 PC-6 Turbo Porter on Wipline 6100 amphibians (builds/candidates/pc6_floats_2026-11-13.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
    field              before (good)   before (bad)   clamped good    clamped bad
