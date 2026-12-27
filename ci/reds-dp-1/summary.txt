@@ -1,4 +1,4 @@
-RUNNING reds-dp-1 - PASS 37 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+RUNNING reds-dp-1 - PASS 43 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -54,3 +54,10 @@ RUNNING reds-dp-1 - PASS 37 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows 
   REFLOCK         GATE REFLOCK: PASS   [line_12]
   VIEW            GATE VIEW: PASS   [line_12]
   COCKPITCTL      GATE COCKPITCTL: PASS   [line_12]
+== line 13: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIS,SKISFLY,ENGCONFIG,STOL,ENGINELESS,JOIN
+  SKIS            GATE SKIS: PASS   [line_13]
+  SKISFLY         GATE SKISFLY: PASS   [line_13]
+  ENGCONFIG       GATE ENGCONFIG: PASS   [line_13]
+  STOL            GATE STOL: PASS   [line_13]
+  ENGINELESS      GATE ENGINELESS: PASS   [line_13]
+  JOIN            GATE JOIN: PASS   [line_13]
