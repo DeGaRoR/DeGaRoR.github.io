@@ -1,0 +1,7 @@
+{"stage":"rolled out","sameModel":true,"ranges":27,"tris":14206,"cut":0,"recs":3,"recNull":3,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash 1","sameModel":true,"br":87,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"fly again 1","sameModel":true,"live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash 2","sameModel":true,"br":90,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"fly again 2","sameModel":true,"live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"crash 3","sameModel":true,"br":90,"ranges":27,"tris":14206,"cut":14206,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
+{"stage":"fly again 3","sameModel":true,"live":true,"over":false,"br":0,"ranges":27,"tris":14206,"cut":0,"recs":5,"recNull":0,"recPoison":0,"recPoisonTris":0,"recIdxCut":0,"wb":true}
