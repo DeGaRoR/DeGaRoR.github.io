@@ -4,3 +4,5 @@ line 01 start 00:21:04Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 01 exit 0 00:21:04Z
 line 02 start 00:21:06Z: for n in 41 13 57 111; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
 line 02 exit 0 00:55:10Z
+line 03 start 00:55:12Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,PLOTQUERY,GEO,SETTLE,BLDLIGHT,WINGSMITH,WATER,CLOCK,CGBAND,LEAVES,ANIMOTION
+line 03 exit 0 00:55:54Z
