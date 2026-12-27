@@ -10,9 +10,9 @@ ENGCONFIG PASS
 ECON PASS
 DESIGN PASS
 PODEDITOR PASS
-PROCURE (not run yet)
+PROCURE PASS
 FLOATKIT (not run yet)
 CARDESC (not run yet)
 PICFRESH (not run yet)
 
-totals: PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 15
+totals: PASS 12 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 3 of 15

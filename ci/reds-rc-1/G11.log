@@ -1,0 +1,10 @@
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+PROCURE   PASS     4.6 s
+total              4.6 s
+wall               4.6 s  (jobs 2)
+
+BATTERY: PASS

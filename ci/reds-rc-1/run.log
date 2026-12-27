@@ -990,3 +990,17 @@ wall              71.0 s  (jobs 2)
 BATTERY: PASS
 
 ##### G10 exit 0 (2026-12-27T02:34:12Z)
+
+##### G11 (2026-12-27T02:34:20Z): cd /workspace/wt-reds-rc-1 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PROCURE
+=== PROCURE ===
+3170 checks, 33 shakedowns (cached by content)
+GATE PROCURE: PASS
+
+──────── summary ────────
+PROCURE   PASS     4.6 s
+total              4.6 s
+wall               4.6 s  (jobs 2)
+
+BATTERY: PASS
+
+##### G11 exit 0 (2026-12-27T02:34:25Z)
