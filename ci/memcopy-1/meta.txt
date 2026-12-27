@@ -14,3 +14,6 @@ step 2 start 2026-12-27T14:00:01Z
 step 2 end 2026-12-27T14:00:05Z exit 0
 step 3 start 2026-12-27T14:00:07Z
 step 3 end 2026-12-27T14:01:53Z exit 0
+step 4 start 2026-12-27T14:01:56Z
+step 4 end 2026-12-27T14:12:31Z exit 0
+end 2026-12-27T14:12:31Z
