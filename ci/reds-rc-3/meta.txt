@@ -2,3 +2,5 @@ job reds-rc-3 (from * A0 REDS, NEXT, before plk-3: the release re-check of claud
 ref abd3a0faf48c41520bb94ec28166c90b1dcdd844; git rev-parse HEAD: abd3a0faf48c41520bb94ec28166c90b1dcdd844
 start 2026-12-27T00:30:39Z; nproc 4; node v22.24.0
 commands: each line of rc3_run.txt (the list's lines, unchanged: none of its gates needs a browser) with bash from flyDiy/
+line 1 start 2026-12-27T00:30:41Z
+line 1 end 2026-12-27T00:30:43Z exit 0
