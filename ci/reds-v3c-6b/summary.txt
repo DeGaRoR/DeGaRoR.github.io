@@ -1,7 +1,7 @@
-PARTIAL (line 2 done) reds-v3c-6b (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-6b.txt from claude/reds-full-jobs c7e3fb966b, run line by line from flyDiy/
+PARTIAL (line 3 done) reds-v3c-6b (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-6b.txt from claude/reds-full-jobs c7e3fb966b, run line by line from flyDiy/
 line 1: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3   [running]
 line 2: git checkout -q -f --detach a5d7d649bee8e0d25db41dbf9ed3c306165183da   [running]
-line 3: test "$(git rev-parse HEAD)" = a5d7d649bee8e0d25db41dbf9ed3c306165183da   [not run yet]
+line 3: test "$(git rev-parse HEAD)" = a5d7d649bee8e0d25db41dbf9ed3c306165183da   [running]
 line 4: node tools/build.js   [not run yet]
 line 5: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [not run yet]
 line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DEFAULT,NAVAID,LOADS,EXPERIENCE,LIFE,TREEPACKJS   [not run yet]
@@ -22,4 +22,5 @@ out: claude/ci-results-reds-v3c-6b
 13:29:19 HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da (tree /workspace/wt-planes-ws332-r1-b3)
 13:29:22 line 1 exit 0 1 s
 13:29:25 line 2 exit 0 1 s
+13:29:27 line 3 exit 0 0 s
 
