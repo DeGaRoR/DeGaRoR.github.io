@@ -93,7 +93,7 @@ function make(THREE) {
     for (const k of Object.keys(LIGHT_AMPS)) CK.sw['sw_' + k] = L[k] != null ? +L[k] : 0;
     CK.sw.sw_master = 1; CK.sw.sw_alt = 1; CK.key = 'both'; CK.sw.key = 3;
     // G318: the avionics master on, the fuel selector on BOTH, the brake off
-    CK.sw.sw_avionics = 1; CK.sw.fuel = 3; CK.park = false;
+    CK.sw.sw_avionics = 1; CK.sw.fuel = 3; CK.park = false; CK.parkT = null;
     CK.sw.engSel = 0;                              // ENGUNITS E3: the engine dials on engine 1
     // G2814: each GPS display's power button ON in flight (in the shed the panel stands OFF: the button out)
     CK.sw.sw_gps = 1; CK.sw.sw_gps2 = 1;
@@ -283,6 +283,15 @@ function make(THREE) {
   };
   // ---- the readings, once per frame ----------------------------------------
   // ctx: { ap (its clock), out (sim.out), fuel (sim.fuel), eng (sim.eng) }
+  // PARK-TAG: THE PARKING BRAKE'S ONE DOOR - the dash's knob, the bound key or button, a reset. Let go, the wheels are free
+  // at once (the bound step did that; the knob's click left the last brake=1 on the linkage till the hand wrote again), and
+  // every change is on the flight recorder as a 'park' event: { on, how } (how: knob | key | reset), so a log says who set it
+  CK.setPark = (on, how) => {
+    on = !!on; if (on === !!CK.park) return;
+    CK.park = on;
+    if (!on && CK.sim && CK.sim.ctl) CK.sim.ctl.brake = 0;
+    try { const R = typeof window !== 'undefined' ? window.FLIGHT_REC : null; if (R && R.event && !R.off) R.event('park', null, null, { on, how: how || null }); } catch (e) {}
+  };
   CK.frame = (dt, sim, ap, ctx) => {
     if (!sim) return;
     ctx = ctx || {};
@@ -333,6 +342,11 @@ function make(THREE) {
     // the wheels through ctl.brake after the hand's write; the trim wheel
     // shows the input's bias; the fuel selector its position. OFF stops the
     // engine (the fuel valve), and it stays stopped until the key starts it.
+    // PARK-TAG (b10, the user's Cherokee 26 Dec: the hand drove 2.3 min against a parking brake nobody saw): A RESET
+    // RELEASES IT, every reset alike - the aeroplane starts with the brake off (G318). Only a rebuild cleared it: the R
+    // key, a re-placement or a flight restart kept a brake set before them. The flight clock running back is the reset
+    { const tN = +sim.t; if (CK.park && CK.parkT != null && Number.isFinite(tN) && tN < CK.parkT - 0.5) CK.setPark(false, 'reset');
+      CK.parkT = Number.isFinite(tN) ? tN : null; }
     if (sim.ctl) {
       if (CK.park) sim.ctl.brake = 1;
       const W2 = typeof window !== 'undefined' ? window : {};
@@ -678,7 +692,7 @@ function make(THREE) {
         did = true;
       }
       else if (g.pick === 'ski' && INP3 && INP3.fire) { INP3.fire('ski'); did = true; }   // SKIS: the selector's click
-      else if (g.pick === 'brake') { CK.park = !CK.park; did = true; }
+      else if (g.pick === 'brake') { CK.setPark(!CK.park, 'knob'); did = true; }
       else if (g.pick === 'fuel' && !(CK.energy && CK.energy.kind === 'battery')) { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }
       else if (g.pick === 'trim' && INP3 && INP3.setTrim) { INP3.setTrim((INP3.trim() || 0) + 0.05); did = true; }
       else if (g.pick === 'thr') did = true;               // G364: a click holds it; the drag moves it
@@ -840,7 +854,7 @@ function make(THREE) {
       else i = id === 'keyPrev' ? Math.max(0, i - 1) : Math.min(4, i + 1);
       CK.setKey(KEY_STEPS[i]); did = true;
     }
-    else if (id === 'park') { CK.park = !CK.park; if (!CK.park && CK.sim && CK.sim.ctl) CK.sim.ctl.brake = 0; did = true; }
+    else if (id === 'park') { CK.setPark(!CK.park, 'key'); did = true; }
     else if (id === 'fuelSel' && !(CK.energy && CK.energy.kind === 'battery')) { const i = clamp(Math.round(+CK.sw.fuel || 0), 0, 3); CK.sw.fuel = (i + 1) % 4; did = true; }   // (WS-494: no valve on a pack)
     if (did) CK.glow(0);
     return did;
