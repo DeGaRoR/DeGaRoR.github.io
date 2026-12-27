@@ -403,4 +403,5 @@ ERR (4).json read ENOENT: no such file or directory, open '/workspace/wt-planes-
         cooling.units: saved [{"aft":0,"k":1,"turned":0}] -> loaded [{"aft":0,"k":1,"turned":0,"ring":0.02825,"band":0}]
 
 exit 0
+NOTE (WORKER-6): the two ERR lines are ONE card, "builds/candidates/flydiy-build (4).json" (cards.txt line with a space): job.sh passes $(cat cards.txt) unquoted, so the shell split it in two; that card was not scanned. Everything else as job.sh wrote it.
 DONE planes-specvcage-1
