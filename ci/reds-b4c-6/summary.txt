@@ -1,4 +1,4 @@
-RUNNING reds-b4c-6: batch 5 of 14 since 2026-12-27T09:47:14Z
+RUNNING reds-b4c-6: batch 6 of 14 since 2026-12-27T10:08:22Z
 BUILT FAIL | (no FAIL-shaped row; see G1.log)
 COMMITHYGIENE PASS
 TREECRASH FAIL [3 shards: PASS,FAIL,FAIL] | FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7) (+2 more FAIL rows in G5.log)
