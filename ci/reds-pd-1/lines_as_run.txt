@@ -5,3 +5,4 @@ L04 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=
 L05 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGINST
 L06 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO
+L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY,WINGSMITH,WATER,CGBAND,SNOWMUDFX
