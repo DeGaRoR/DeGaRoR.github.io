@@ -1,4 +1,4 @@
-RUNNING - IN PROGRESS (1 of 5 lines done) - PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
+RUNNING - IN PROGRESS (2 of 5 lines done) - PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 0 (by [CLOUD] WORKER-9; ref a5d7d649bee8e0d25db41dbf9ed3c306165183da, Brutus-4 v3, built here, never committed)
 
 One row per gate: its own GATE line, then every FAIL row word for word. Scope (A0 REDS, 13:50 their time): file lines 1-6 of b4c/reds-v3c-9.txt only, up to the DMGGEAR line; lines 7+ (TREEWALK...) are reds-v3c-9b on another worker. Nothing skipped in this scope.
 
