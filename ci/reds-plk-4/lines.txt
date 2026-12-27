@@ -20,3 +20,5 @@ LINE 10/14 start 02:15:40: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 4
 LINE 11/14 start 02:17:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
 LINE 11 exit 0 | memory kills 0 | GATE lines: 1
+LINE 12/14 start 02:22:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
+LINE 12 exit 0 | memory kills 0 | GATE lines: 1
