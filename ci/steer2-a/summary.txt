@@ -15,6 +15,7 @@ L6_BUILD_A2 build: build 1c63b3377d01 (575 named inputs), 2872 ms
 
 == L3 steer_ident, A vs B (every line it printed)
 steer_ident: A /tmp/claude-0/s/667929134728/scratchpad/w_stA/flyDiy, B /tmp/claude-0/s/667929134728/scratchpad/w_stB/flyDiy; tier core, 10 gates, 18 runs, 2 at a time
+PILOT shard 0/3  identical  (exit 0, PASS)
 
 == L4 _steernew_check --shard=2/4: its GATE line and rows
 
