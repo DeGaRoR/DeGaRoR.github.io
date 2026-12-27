@@ -28,3 +28,5 @@ LINE 14/28 start 05:44:19: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 14 exit 0 | memory kills 0 | GATE lines: 1
 LINE 15/28 start 05:52:44: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,CERTPACE,MOUNTMATCH,EXPERIENCE
 LINE 15 exit 0 | memory kills 0 | GATE lines: 4
+LINE 16/28 start 05:54:08: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=NIGHTVISIBILITY,PACKINPUTS,TOTEM,HANGARVIEW,PACE,LIVERYTEXT,PACECADENCE,ROUTES,PATCHBOUNDS,HYPOT,BOOMBOX,FADES,DAY,LIVERYSTROKE
+LINE 16 exit 0 | memory kills 0 | GATE lines: 14
