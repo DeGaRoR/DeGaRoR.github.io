@@ -11,3 +11,5 @@
 04:35:06 xtree na_as_is chunk A1 (41 50 61) exit 0
 04:48:40 xtree fix chunk A2 (40 22 56) exit 0
 05:03:02 xtree na_as_is chunk A2 (40 22 56) exit 0
+05:17:14 xtree fix chunk A2 (3 31 65) exit 0
+05:31:22 xtree na_as_is chunk A2 (3 31 65) exit 0

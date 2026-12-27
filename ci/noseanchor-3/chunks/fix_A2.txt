@@ -1,4 +1,4 @@
-SIG 40 1f0078b5dd6ee1d9 | Test copy: B-CESS, the aluminium C172 (2026-09-26) | vertices 21333, pitch 0.0123, gy -1.2871, nose skin z 2.6000 axle [0.0000, -1.1129, 2.7920], noseCowl undefined, anchor undefined (fix, 272 s)
-SIG 22 dbdd43dbcfe96f6f | twinBoomFail | vertices 22353, pitch -0.0373, gy -1.0551, nose skin z 2.6000 axle [0.0000, -1.0109, 2.5520], noseCowl undefined, anchor undefined (fix, 261 s)
-SIG 56 5d24e205230387d2 | Skymaster | vertices 18168, pitch 0.0413, gy -1.3979, nose skin z 3.0300 axle [0.0000, -1.1357, 2.9820], noseCowl undefined, anchor undefined (fix, 279 s)
+SIG 3 7af874c59e9147ea | Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA) | vertices 21999, pitch 0.0138, gy -1.2914, nose skin z 2.6000 axle [0.0000, -1.1129, 2.7920], noseCowl undefined, anchor undefined (fix, 287 s)
+SIG 31 dbdd43dbcfe96f6f | Test copy: flydiy-build 3 | vertices 22353, pitch -0.0373, gy -1.0551, nose skin z 2.6000 axle [0.0000, -1.0109, 2.5520], noseCowl undefined, anchor undefined (fix, 267 s)
+SIG 65 79688eb54d4d0e39 | Test copy: four-engine starter | vertices 21255, pitch -0.0084, gy -1.2081, nose skin z 2.6000 axle [0.0000, -1.0895, 2.5520], noseCowl undefined, anchor undefined (fix, 295 s)
 DONE fix
