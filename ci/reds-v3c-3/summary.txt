@@ -1,4 +1,4 @@
-PARTIAL (line 12 done) reds-v3c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-3.txt from claude/reds-full-jobs d2c9f65279, run line by line from flyDiy/
+DONE reds-v3c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-3.txt from claude/reds-full-jobs d2c9f65279, run line by line from flyDiy/
 line 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   [running]
 line 2: node tools/build.js   [running]
 line 3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
@@ -66,6 +66,8 @@ FAIL rows DMGCLUSTERS:
   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
   FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
   FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+
+REDS V3C 3 DONE: PASS 44 / FAIL 2 / NO VERDICT 0
 
 == meta:
 sha: a5d7d649bee8e0d25db41dbf9ed3c306165183da
