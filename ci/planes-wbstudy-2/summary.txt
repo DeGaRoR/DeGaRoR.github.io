@@ -1,1 +1,1 @@
-RUNNING planes-wbstudy-2 (WORKER-6): res/study.txt has 399 lines at 18:45:32
+RUNNING planes-wbstudy-2 (WORKER-6): res/study.txt has 506 lines at 18:46:35
