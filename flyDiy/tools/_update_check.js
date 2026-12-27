@@ -75,13 +75,13 @@ if (process.argv.includes('--selftest')) {
     if (!red) bad++;
   }
   // (PICADDR 27 Dec) the built pages: a copy of index.html / dev.html / version.json / sw.js with ONE break, read through --pages=
-  const page = n => fs.readFileSync(path.join(ROOT, n), 'utf8');
+  const page = n => fs.readFileSync(path.join(PAGES, n), 'utf8');   // (--selftest --pages=<dir>: the breaks on that copy's pages)
   const tagAt = page('index.html').indexOf("<script>window.FLYDIY_BUILD='");
   const PSAB = [
     ['the build tag made inert (text/x-flydiy)', 'index.html', t => t.slice(0, tagAt) + '<script type="text/x-flydiy">' + t.slice(tagAt + 8)],
     ['the build tag without its date', 'index.html', t => t.slice(0, tagAt) + t.slice(tagAt).replace("';window.FLYDIY_BUILD_DATE='", "';window.FLYDIY_BUILD_DAT='")],
-    ['the build tag left open past update_now.js', 'index.html', t => { const c = t.indexOf('</script>', tagAt), u = t.indexOf('W.UPDATE_NOW = {');
-      return c < 0 || u < 0 ? t : t.slice(0, c) + ';' + t.slice(c + 9, u + 16) + '</script>' + t.slice(u + 16); }],
+    // (its close dropped: the browser reads on to the NEXT script's close, the tag's script no longer parses and the build is lost)
+    ['the build tag left open (its close dropped)', 'index.html', t => { const c = t.indexOf('</script>', tagAt); return c < 0 ? t : t.slice(0, c) + ';' + t.slice(c + 9); }],
   ];
   for (const [what, file, fn] of PSAB) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'update_pages_'));
@@ -347,8 +347,11 @@ function boot(opt) {
     check(!!coreLine && coreLine[1] === ver.build, 'P9 the CORE slot\'s line agrees (storage.js, the parked cook read that one)');
     const iTag = mi ? mi.index : -1, iUpd = idx.indexOf("W.UPDATE_NOW = {"), iWel = idx.indexOf('W.WELCOME = {'),
           iVendor = idx.indexOf('<!--ISLAND-LOADER-->') >= 0 ? idx.indexOf('<!--ISLAND-LOADER-->') : idx.indexOf('window.FLYDIY_BOOT = Promise.resolve()');
-    const iClose = iTag >= 0 ? idx.indexOf('</script>', iTag) : -1;
+    const iClose = iTag >= 0 ? idx.indexOf('</script>', iTag) : -1, tagBody = iClose > iTag ? idx.slice(iTag + 8, iClose) : '';
     check(iClose > iTag && iClose < iUpd, 'P9 index.html: the tag\'s script closes ahead of update_now.js (its address, when it carries one, inside it)', iClose + ' < ' + iUpd);
+    // the tag's script is whole: it parses on its own and opens no other script inside it (a dropped close runs it into the next)
+    let tagParses = false; try { new vm.Script(tagBody); tagParses = true; } catch (e) {}
+    check(tagParses && tagBody.indexOf('<script') < 0 && /^window\.FLYDIY_BUILD='/.test(tagBody), 'P9 index.html: the tag\'s script is whole (it parses on its own, no other script inside it)', tagBody.length + ' chars');
     check(iTag >= 0 && iTag < iUpd && iUpd < iWel && iWel < iVendor, 'P9 index.html: the tag, then update_now.js, then welcome.js, all before the vendor / the island loader',
       [iTag, iUpd, iWel, iVendor].join(' < '));
     const upTag = idx.lastIndexOf('<script', iUpd);
