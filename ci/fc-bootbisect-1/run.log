@@ -1,3 +1,5 @@
 2026-12-27T13:37:01Z rows: 22 points P1..P22
 2026-12-27T13:37:01Z P1 3e08ce89: checkout
 2026-12-27T13:42:34Z P1 3e08ce89 terrainH 2952 grHeight 505  (333 s; Merge claude/ready/groundceil-1 (Perf Lead): GROUND-CEIL - the tight p)
+2026-12-27T13:42:36Z P22 4d9dceee: checkout
+2026-12-27T13:48:23Z P22 4d9dceee terrainH 3136 grHeight 542  (347 s; Merge claude/ready/planes-noseanchor-1-2 (fleet fixes): NOSE-ANCHOR - )
