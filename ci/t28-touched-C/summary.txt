@@ -3,6 +3,7 @@ SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rul
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
   hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
+  hideck build exit 0 19:09:37Z
 CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
 ATMO          not run yet
 FMIST         not run yet
@@ -39,3 +40,4 @@ PILOTS        not run yet
 
 -- steps --
 hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
+hideck build exit 0 19:09:37Z
