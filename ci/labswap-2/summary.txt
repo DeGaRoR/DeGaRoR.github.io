@@ -1,7 +1,8 @@
-RUNNING labswap-2 - side A: PASS 6 / FAIL 0 / NO VERDICT 0 of 6 gates (every GATE line, every FAIL row word for word)
+DONE labswap-2 - side A: PASS 6 / FAIL 0 / NO VERDICT 0 of 6 gates (every GATE line, every FAIL row word for word)
 == side A: claude/labswap-2 HEAD 7cfb85ce5a529ed9b2e0696156306d28b5e0ac7b
 build rc 0 19:45:06Z
 run_gates rc 0 19:48:09Z
+red on A: none
   UISMOKE         GATE UISMOKE: PASS   [a_gates.log]
   UISMOKE-PHONE   GATE UISMOKE-PHONE: PASS   [a_gates.log]
   UISMOKE-PHONEFLY GATE UISMOKE-PHONEFLY: PASS   [a_gates.log]
