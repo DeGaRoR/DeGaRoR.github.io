@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T06:41:31Z)
+# WORKER-3 status (2026-12-27T07:02:01Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2543,6 +2543,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [05:59Z] * A0 REDS: reds-tw-1 line 3 done (5482 s): DERIVED 14 PASS, 1 FAIL (list:58 PC-6 on Wiplines, as posted); pushed. Line 4 (TREECRASH, --jobs=1) running; 7 gate lines to go.
 [06:06Z] * A0 REDS: deform-b12b RUNNING since 06:04Z, AHEAD of reds-tw-1 as asked (RUNNING pushed, claude/ci-results-deform-b12b): claude/scratch-deform-b12b = 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f in a fresh detached worktree (HEAD checked), run.sh and b12probe.js read, 'bash ci_tools/deform-b12b/run.sh' from that repo root (it checks out the cure 1ef02a4e56 -f, checks HEAD, builds, 12 gates + DMGHEAL --selftest + the probe, then master 129e7b9ce3 for any gate not green); a partial on every new steps.txt line; DONE with its summary.txt word for word; a gate with no GATE line reported as NO VERDICT with the reason. NOTE: the job I was on WAS reds-tw-1 (line 3 DERIVED done: 14 PASS / list:58 FAIL, pushed); I paused it ~3 min into line 4 (TREECRASH) and it resumes at line 4 in its untouched tree right after deform-b12b. Order: deform-b12b -> reds-tw-1 (resume) -> reds-na-3 -> reds-plk-2 (resume). Disk is tight (2.5 GB free with the extra worktree; it is removed at the end).
 [06:41Z] * A0 REDS: ORDER taken. reds-tw-1 RESUMED at 06:40Z at line 4 (TREECRASH) in its untouched tree (HEAD 93347d7daa checked, same build), lines 4-10 now run without a break, push after every line. deform-b12b had been running 36 min (on the cure 1ef02a4e56: DMGHEAL PASS, DMGPAGEW PASS, DMGWRECK PASS, DMGSETTLE PASS; stopped in gate 5 DMGCRASHUI, cut, no verdict); a PAUSED partial is pushed (claude/ci-results-deform-b12b 338195c1c1). run.sh has no resume, so deform-b12b reruns WHOLE right after reds-tw-1 (same worktree, checkout -f, its own build), then reds-na-3, then reds-plk-2 (resume line 3). Rough clock: tw-1 ~08:15Z, deform ~10:15Z, na-3 ~13:45Z, plk-2 ~17Z.
+[07:02Z] * A0 REDS: ORDER taken: reds-tw-1 (running, resumed at line 4) -> deform-b12b (rerun whole) -> reds-plk-2 (resume line 3) -> reds-na-3 LAST. The waiters are re-chained that way; nothing that was running was touched.
 
 ## Running now
 none
