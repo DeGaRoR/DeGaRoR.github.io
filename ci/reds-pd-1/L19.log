@@ -1,0 +1,58 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY
+# HEAD a5cafac844c93d34bde7fa01ff684d70f7bf5890 checked; UTC start 2026-12-27T05:46:32Z
+[run_gates] 0/1 jobs done · running SKISFLY 30 s
+[run_gates] 0/1 jobs done · running SKISFLY 60 s
+[run_gates] 0/1 jobs done · running SKISFLY 90 s
+[run_gates] 0/1 jobs done · running SKISFLY 120 s
+[run_gates] 0/1 jobs done · running SKISFLY 150 s
+[run_gates] 0/1 jobs done · running SKISFLY 180 s
+=== SKISFLY ===
+the Carbon Cub on straight skis, off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.3 x=0 skis=1.00
+  t=   9.7 LIFTOFF   V=19.8 alt=1.5 x=-82 skis=1.00
+  t=  15.1 CLIMB     V=27.2 alt=17.3 x=-217 skis=1.00
+  t=  38.6 CROSSWIND V=27.5 alt=184.3 x=-852 skis=1.00
+  t=  68.8 DOWNWIND  V=27.5 alt=305.3 x=-1091 skis=1.00
+  t= 154.1 BASE      V=26.8 alt=200.9 x=1107 skis=1.00
+  t= 189.6 FINAL     V=23.8 alt=136.9 x=1294 skis=1.00
+  t= 258.9 FLARE     V=20.7 alt=8.7 x=-44 skis=1.00
+  t= 266.9 ROLLOUT   V=17.1 alt=1.5 x=-189 skis=1.00
+  t= 277.2 STOPPED   V=0.4 alt=1.3 x=-281 skis=1.00
+  touchdown 0.73 m/s, deepest ski 16.7 cm, brake asked 0.30, crashed false
+  ok   the Carbon Cub: a circuit on skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis down), off and onto powder
+  t=   0.0 ROLL      V=0.0 alt=1.4 x=0 skis=1.00
+  t=   7.1 LIFTOFF   V=28.4 alt=1.7 x=-85 skis=1.00
+  t=  11.5 CLIMB     V=39.3 alt=20.6 x=-239 skis=1.00
+  t=  24.0 CROSSWIND V=41.2 alt=184.5 x=-717 skis=1.00
+  t=  65.6 DOWNWIND  V=33.2 alt=307.1 x=-1260 skis=1.00
+  t= 150.3 BASE      V=32.9 alt=222.9 x=1406 skis=1.00
+  t= 194.1 FINAL     V=29.2 alt=125.9 x=1694 skis=1.00
+  t= 267.5 FLARE     V=25.5 alt=7.6 x=-34 skis=1.00
+  t= 272.3 ROLLOUT   V=22.7 alt=1.7 x=-148 skis=1.00
+  t= 288.1 STOPPED   V=0.4 alt=1.4 x=-342 skis=1.00
+  touchdown 0.58 m/s, deepest ski 19.5 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its skis, landed and stopped on the snow
+the PC-6 on wheel-skis (skis up: on its wheels), off and onto the grass
+  t=   0.0 ROLL      V=0.0 alt=1.5 x=0 skis=0.00
+  t=   6.4 LIFTOFF   V=28.3 alt=1.6 x=-81 skis=0.00
+  t=  10.8 CLIMB     V=39.3 alt=20.6 x=-235 skis=0.00
+  t=  23.3 CROSSWIND V=41.2 alt=184.7 x=-713 skis=0.00
+  t=  64.9 DOWNWIND  V=33.2 alt=307.1 x=-1256 skis=0.00
+  t= 149.5 BASE      V=32.9 alt=222.9 x=1406 skis=0.00
+  t= 193.3 FINAL     V=29.2 alt=125.9 x=1694 skis=0.00
+  t= 266.6 FLARE     V=25.5 alt=7.6 x=-34 skis=0.00
+  t= 271.1 ROLLOUT   V=22.7 alt=1.6 x=-140 skis=0.00
+  t= 292.2 STOPPED   V=0.4 alt=1.5 x=-391 skis=0.00
+  touchdown 1.25 m/s, deepest ski 0.0 cm, brake asked 0.30, crashed false
+  ok   the PC-6: a circuit on its wheels with the skis up
+GATE SKISFLY: PASS
+
+──────── summary ────────
+SKISFLY   PASS   181.2 s
+total            181.2 s
+wall             181.2 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T05:49:33Z; OOM kills during: 0

@@ -16,3 +16,4 @@ L15 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GPSFACE,TR
 L16 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
 L17 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,MIRROWN,MISSIONS,MUDCOAT,PLANEFICHE
 L18 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,SCENES,TUTORLOCK,REF,ASSETBUDGET
+L19 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY
