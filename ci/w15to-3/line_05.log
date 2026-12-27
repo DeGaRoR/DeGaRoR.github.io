@@ -1,0 +1,56 @@
+# line 05 (as given): node tools/_w15preset_check.js --show
+# start 2026-12-27T19:06:16Z
+W15PRESET: 27 land strips of jolene, the C172 (the cooked world vs + a drawn set past the departure end)
+  ok (a) w2: the same line-up with a drawn set past its departure end  (roll at 943,-901 vs 943,-901, way -0.39,0.92 vs -0.39,0.92)
+     w2 cooked clutter: roll at 943,-901 way -0.39,0.92
+  ok (a) xw_rough: the same line-up with a drawn set past its departure end  (roll at 824,-593 vs 824,-593, way -0.39,0.92 vs -0.39,0.92)
+     xw_rough cooked clutter: roll at 824,-593 way -0.39,0.92
+  ok (a) HOME: the same line-up with a drawn set past its departure end  (roll at -153,617 vs -153,617, way 0.95,-0.31 vs 0.95,-0.31)
+     HOME cooked clutter: roll at -153,617 way 0.95,-0.31
+  ok (a) w3: the same line-up with a drawn set past its departure end  (roll at -680,-2381 vs -680,-2381, way -0.97,-0.23 vs -0.97,-0.23)
+     w3 cooked clutter: roll at -680,-2381 way -0.97,-0.23
+  ok (a) mn_strip: the same line-up with a drawn set past its departure end  (roll at 7278,-15317 vs 7278,-15317, way -0.54,-0.84 vs -0.54,-0.84)
+     mn_strip cooked clutter: roll at 7278,-15317 way -0.54,-0.84
+  ok (a) nv_strip: the same line-up with a drawn set past its departure end  (roll at 10066,-11738 vs 10066,-11738, way 0.95,-0.31 vs 0.95,-0.31)
+     nv_strip cooked clutter: roll at 10066,-11738 way 0.95,-0.31
+  -- tw_ski: no plain roll (never rolled), not judged
+  -- w5: no plain roll (never rolled), not judged
+  ok (a) w6: the same line-up with a drawn set past its departure end  (roll at -4122,-22132 vs -4122,-22132, way -0.86,0.52 vs -0.86,0.52)
+     w6 cooked clutter: roll at -4122,-22132 way -0.86,0.52
+  ok (a) w7: the same line-up with a drawn set past its departure end  (roll at -3088,-23820 vs -3088,-23820, way -0.98,0.22 vs -0.98,0.22)
+     w7 cooked clutter: roll at -3088,-23820 way -0.98,0.22
+  ok (a) w4: the same line-up with a drawn set past its departure end  (roll at -1316,-17598 vs -1316,-17598, way -0.66,-0.75 vs -0.66,-0.75)
+     w4 cooked clutter: roll at -1316,-17598 way -0.66,-0.75
+  ok (a) w8: the same line-up with a drawn set past its departure end  (roll at 4449,-16190 vs 4449,-16190, way 0.57,0.82 vs 0.57,0.82)
+     w8 cooked clutter: roll at 4449,-16190 way 0.57,0.82
+  -- w1: no plain roll (never rolled), not judged
+  -- mt_strip: no plain roll (never rolled), not judged
+  ok (a) w9: the same line-up with a drawn set past its departure end  (roll at 4737,-20270 vs 4737,-20270, way -0.98,0.22 vs -0.98,0.22)
+     w9 cooked clutter: roll at 4737,-20270 way -0.98,0.22
+  ok (a) w11: the same line-up with a drawn set past its departure end  (roll at 217,-15936 vs 217,-15936, way -0.27,0.96 vs -0.27,0.96)
+     w11 cooked clutter: roll at 217,-15936 way -0.27,0.96
+  ok (a) w12: the same line-up with a drawn set past its departure end  (roll at -3892,-15739 vs -3892,-15739, way -0.41,0.91 vs -0.41,0.91)
+     w12 cooked clutter: roll at -3892,-15739 way -0.41,0.91
+  ok (a) w13: the same line-up with a drawn set past its departure end  (roll at 3201,-6056 vs 3201,-6056, way 0.14,-0.99 vs 0.14,-0.99)
+     w13 cooked clutter: roll at 3201,-6056 way 0.14,-0.99
+  ok (a) w14: the same line-up with a drawn set past its departure end  (roll at -4804,-13486 vs -4804,-13486, way 0.99,-0.14 vs 0.99,-0.14)
+     w14 cooked clutter: roll at -4804,-13486 way 0.99,-0.14
+  -- w15: no plain roll (never rolled), not judged
+  -- w16: no plain roll (never rolled), not judged
+  ok (a) w17: the same line-up with a drawn set past its departure end  (roll at 10957,-5630 vs 10957,-5630, way 0.57,0.82 vs 0.57,0.82)
+     w17 cooked clutter: roll at 10957,-5630 way 0.57,0.82
+  ok (a) w18: the same line-up with a drawn set past its departure end  (roll at 8064,171 vs 8064,171, way 0.67,-0.74 vs 0.67,-0.74)
+     w18 cooked clutter: roll at 8064,171 way 0.67,-0.74
+  ok (a) w20: the same line-up with a drawn set past its departure end  (roll at -8439,-19265 vs -8439,-19265, way -0.99,-0.11 vs -0.99,-0.11)
+     w20 cooked clutter: roll at -8439,-19265 way -0.99,-0.11
+  ok (a) w21: the same line-up with a drawn set past its departure end  (roll at -8556,-19196 vs -8556,-19196, way -0.08,-1.00 vs -0.08,-1.00)
+     w21 cooked clutter: roll at -8556,-19196 way -0.08,-1.00
+  ok (a) w23: the same line-up with a drawn set past its departure end  (roll at -1568,-8151 vs -1568,-8151, way 0.08,-1.00 vs 0.08,-1.00)
+     w23 cooked clutter: roll at -1568,-8151 way 0.08,-1.00
+  ok (a) w24: the same line-up with a drawn set past its departure end  (roll at -4690,-15554 vs -4690,-15554, way -1.00,-0.09 vs -1.00,-0.09)
+     w24 cooked clutter: roll at -4690,-15554 way -1.00,-0.09
+  ok (b) w15 from the stand (the Gamer report): the same line-up point with the drawn set  (roll at 1040,-9049 vs 1040,-9049 (t 51 / 51 s))
+  FAIL (c) the same clutter as COOKED solids moves the line-up on at least one strip (the drawn set would have moved the old planner)  (0 of 21 moved)
+W15PRESET: 22 ok, 1 failed
+GATE W15PRESET: FAIL (1)
+# exit 1, 2516 s, end 2026-12-27T19:48:12Z

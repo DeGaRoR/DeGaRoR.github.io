@@ -4,9 +4,11 @@ line 01 exit 0
 line 02 exit 0
 line 03 exit 1
 line 04 exit 1
+line 05 exit 1
 
 GATE verdicts:
 GATE SLOPETO: FAIL
+GATE W15PRESET: FAIL
 
 FAIL rows (verbatim):
 line_03.log: FAIL T-RUEX @ w15 UP (746 m) u: the roll IS uphill (the wall turned the pilot's own choice round; else the case proves nothing)  (roll -hdg from [1041.4,-9048.7], why null)
@@ -20,5 +22,6 @@ line_04.log: FAIL T-RUEX @ w16 (176 m) b: at least 2.5 m over the ground at the 
 line_04.log: FAIL tail @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase ABORT, said "rejected-takeoff: out of runway: 177 m left, Vr in 210 m, V=11.7 of 33.3 needed", why null)
 line_04.log: FAIL tail @ w16 (176 m) b: at least 2.5 m over the ground at the far end, or a clean refusal stopped short of it  (over the end null m (-hdg, the roll from [-582.4,-17165.3]))
 line_04.log: FAIL tail @ w16 (176 m) c: whole (no structural failure, no propeller strike)  (broke true, prop false)
+line_05.log: FAIL (c) the same clutter as COOKED solids moves the line-up on at least one strip (the drawn set would have moved the old planner)  (0 of 21 moved)
 
 time tables:
