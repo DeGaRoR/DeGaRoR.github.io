@@ -7,3 +7,5 @@
 01:49:00 WORKER-4: pj fix was killed by the kernel (out of memory, 3 joins of ~4.7 GB at once on 15 GB); per A0 rule split and retry once: pj fix alone, the four flights two at a time
 02:13:58 pj fix exit 0
 02:58:38 WORKER-4: the container restarted at 02:56Z, during sf fly_pre and sf fly_fix (their cut outputs kept as *_cut_by_restart.txt); the three joins were done, so this resumes at the flights (two at a time), stand_3 and the summary
+04:16:59 sf fly_fix exit 0
+04:17:06 sf fly_pre exit 0
