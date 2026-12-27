@@ -1,4 +1,4 @@
-RUNNING t28-touched-A: 15 PASS / 1 FAIL / 0 NO VERDICT or SKIP of 16 gates (a: labswap c5ec33c7f0, b: ws633 4686b9ee99)
+DONE t28-touched-A: 15 PASS / 1 FAIL / 0 NO VERDICT or SKIP of 16 gates (a: labswap c5ec33c7f0, b: ws633 4686b9ee99)
   run as written in t28/touched-A.txt @ e28cf20f49 (claude/reds-full-jobs): fresh detached worktree per part, HEAD test, build (never committed), run_gates --no-build --jobs=2 --verbose; any FAIL rerun alone on master d33acdc92a.
 
 == part (a) labswap-1 d8f633e9f4 (claude/scratch-reds-t28-labswap): ref c5ec33c7f085b7dfeae5f81b739e4c34f43c4fe6
