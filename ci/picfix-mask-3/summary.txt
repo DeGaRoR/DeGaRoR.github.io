@@ -1,1 +1,23 @@
-RUNNING since 2026-12-27T03:17:15Z (WORKER-5)
+DONE picfix-mask-2 - PASS 3 / FAIL 0 / NO VERDICT 1 / SKIPPED-BROWSER 0
+build rc 0
+timer copy rc 0
+batch 1 rc 0
+
+== b1.log (RAIN,CLOUDCRAFT,COMMITHYGIENE)
+  RAIN          GATE RAIN: PASS   [b1.log]
+  CLOUDCRAFT    GATE CLOUDCRAFT: PASS   [b1.log]
+      CLOUDCRAFT TAXI / PARKED lines, in full:
+          ok   CRAFT-MASK (2): the craft not on the ray, a near texel that was not the craft keeps WS-405's plain read (W2 26 Dec 22:44: without it TAXI 72/88 post rays on the hill)
+          TAXI   new: 16 wrong of 14400 rays (921 on the craft now, 6 off 0.6-5 m); old (WS-405): 95 wrong; the static thing (82 rays, 6 on the craft's silhouette set aside): new 4 off, without the mask 51, old 4 off
+          PARKED new: 13 wrong of 14400 rays (921 on the craft now, 6 off 0.6-5 m); old (WS-405): 90 wrong; the static thing (184 rays, 0 on the craft's silhouette set aside): new 10 off, without the mask 80, old 10 off
+          ok   TAXI: the clouds read this frame's craft (16 wrong by > 5 m or craft for sky, <= 5 % of 921: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+          ok   PARKED: the clouds read this frame's craft (13 wrong by > 5 m or craft for sky, <= 5 % of 921: texels on its silhouette, and points it hid from itself last frame - no frame before knows them)
+          ok   TAXI (Astra): a hangar door's post inside the craft's sphere is read where it stands (4 of 82 rays off by > 2 m / 10 %; the old read 4) - it does not ride with the craft
+          ok   PARKED (Astra): a parked plane's wing inside the craft's sphere is read where it stands (10 of 184 rays off by > 2 m / 10 %; the old read 10) - it does not ride with the craft
+          ok   the mutant: the mask without WS-405's near read (picfix-mask-1, W2 26 Dec 22:44) fails TAXI (67 of 82 post rays off)
+          ok   the mutant: CRAFT-RP without the mask (26 Dec eve's sphere test) fails TAXI (51 of 82 post rays off) - the gate sees what the mask is for
+  COMMITHYGIENE GATE COMMITHYGIENE: PASS   [b1.log]
+
+== b2.log ()
+                NO VERDICT (no GATE line in b2.log)
+
