@@ -368,7 +368,10 @@ async function run(S) {
     }
     ok(/if \(!ids\.includes\(pageId\)\) pageId = ids\.includes\('main'\) \? 'main'/.test(FB), 'PAGES an open page no longer visible falls back to Main');
     ok(/return \{ spec, title, propOff, listFile: r\.listFile \|\| '', listRow: r\.listRow \|\| '', urlOf, layout \};/.test(FB) && /const p = pg\.mount\(sh, r, ctx\);/.test(FB), 'PAGES ctx goes whole to the page');
-    ok(/listed: \(\) => \(listedRow && listedRow\.spec === spec \?/.test(S.G) && /listedRow = \{ file: p\.file, row: p\.thumb \|\| /.test(S.G), 'PAGES garage.js: the listed row only while the plane on the stand is the one opened from it');
+    // LISTED-1 (A0 27 Dec): matched on LIVE code only - a line's text after its '//' is a comment. The raw-text match passed for 24
+    // days while b1d2216c5f had left `listed:` inside a line comment and GARAGE_SPEC.listed was undefined (fiche_board.js:375 skipped).
+    const live = (src, re) => src.split('\n').some(l => { const m = re.exec(l); if (!m) return false; const c = l.indexOf('//'); return c < 0 || c > m.index; });
+    ok(live(S.G, /listed: \(\) => \(listedRow && listedRow\.spec === spec \?/) && live(S.G, /listedRow = \{ file: p\.file, row: p\.thumb \|\| /), 'PAGES garage.js: the listed row only while the plane on the stand is the one opened from it (GARAGE_SPEC.listed live, not in a comment)');
     ok(/'plane_fiche\.js', 'fiche_board\.js', 'fiche_mass\.js'/.test(B), 'PAGES build.js loads fiche_mass.js after fiche_board.js');
   }
   // ---- THE MASS PAGE (fiche_mass.js) on the Cub
@@ -505,6 +508,8 @@ async function run(S) {
     ['MASS: the gear in one piece', 'M', S.M.replace("if (k === 'gear' && Array.isArray(e.nodeM) && e.nodeM.length) {", 'if (0) {')],
     ['MASS: the callouts not pushed apart', 'M', S.M.replace('if (hit(Pl[i], Pl[j])) { L2[i].th -= 0.012; L2[j].th += 0.012; moved = true; }', 'if (0) moved = true;')],
     ['MASS: the seats check without the fuel', 'M', S.M.replace('base = emptyKg + (D.fuelFull || 0)', 'base = emptyKg')],
+    // LISTED-1: the exact 3 Dec slip - the property pushed back into the line comment before it
+    ['LISTED: GARAGE_SPEC.listed inside a comment', 'G', S.G.replace(/(Fleet\))\n\s*\/\/ LISTED-1[\s\S]*?\n(\s*)(listed: \(\) =>)/, '$1 $3')],
     ['MENU: an official plane\'s fiche greyed', 'G', S.G.replace("if (o.baked) return { open: 'baked', key: o.baked, title: 'The fiche of this aeroplane' };", '')],
     ['MENU: a saved plane gets the baked fiche', 'G', S.G.replace("    if (o.slot) {\n      if (o.passed", "    if (o.slot && !o.baked) {\n      if (o.passed")],
     ['MENU: the old "no certificate" for a changed plane', 'G', S.G.replace("o.plaque ? 'Changed since its certificate: certify it again and its fiche is drawn' : ", '')],
