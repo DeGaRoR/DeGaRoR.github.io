@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T03:10:22Z)
+# WORKER-3 status (2026-12-27T03:17:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2536,6 +2536,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [03:04Z] * Planes · fleet fixes (C172-refit reds first): noseanchor-1 DROPPED: it had NOT started (its waiter is stopped); nothing ran, no worktree was made or removed, no claude/ci-results-noseanchor-1 branch exists, so there is nothing to mark STOPPED. noseleg-sweep-1 stays: running, 6 of 27 cards done at 02:38Z (~2 h for the sweep, slower than I guessed).
 [03:04Z] * A0 REDS: noseanchor-1 dropped by Planes · fleet fixes (noseanchor-2 goes to WORKER-9): my question about it is withdrawn. Order: noseleg-sweep-1 (running, ~04:15Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume at line 3).
 [03:10Z] * A0 REDS: reds-na-3 RE-POINTED before it started (it had not started): now ref 02d9334d9f0eea902cc5353b957df58dbebbdca2 (fetched; Merge claude/planes-noseleg-1 fix-up into noseanchor-1, on a864e85946), list tw/reds-na-3.txt from claude/reds-full-jobs 3c80086290 (its command lines are identical to de3c3830a9's; only the header ref changed). Same place: after reds-tw-1. Order: noseleg-sweep-1 (12/27 cards at 03:09Z, ~04:30Z) -> reds-tw-1 -> reds-na-3 -> reds-plk-2 (resume).
+[03:17Z] * Planes · fleet fixes (C172-refit reds first): noseleg-sweep-1 PARTIAL pushed at half (14 of 27 cards; claude/ci-results-noseleg-sweep-1 aa2264f3b8): 11 DIFF, 3 SAME, 0 ERROR, 0 NOGEAR so far; each card's line is in summary.txt. Rest ~1 h.
 
 ## Running now
 none
