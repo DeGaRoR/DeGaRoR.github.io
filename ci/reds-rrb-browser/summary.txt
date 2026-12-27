@@ -1,4 +1,4 @@
-RUNNING REDS RRB BROWSER (so far: PASS 2 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS RRB BROWSER (so far: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-rrb-browser: ref abd3a0faf48c41520bb94ec28166c90b1dcdd844; reds-rrb-browser (A0 REDS, the browser gates the node-only workers skipped): the NEW release tree claude/a0-reds-1b abd3a0faf (floatcg out), SOURCES ONLY: built here, testing only, never committed; the 5 lines as A0 REDS sent them (build, run_gates_long.js as in the rrf lists, CLOUDSOFT, IMPSHARE, GARAGETAPS, each --jobs=1 --verbose); a gate that cannot start Chromium = SKIPPED-BROWSER with the exact error, never PASS; 3 gates in 5 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L05.log (one per line), R_<gate>.log (retries).
 LINE 1/6 start 02:30:46: node tools/build.js   # testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -9,8 +9,10 @@ LINE 3/6 start 02:43:05: node tools/run_gates_long.js --no-build --jobs=1 --verb
 LINE 3 exit 0 | memory kills 0 | GATE lines: 1
 LINE 4/6 start 02:56:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
 LINE 4 exit 0 | memory kills 0 | GATE lines: 1
+LINE 5/6 start 03:03:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS
+LINE 5 exit 0 | memory kills 0 | GATE lines: 1
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CLOUDSOFT        PASS
   IMPSHARE         PASS
-  GARAGETAPS       NOT RUN YET
+  GARAGETAPS       PASS
