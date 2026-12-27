@@ -1606,6 +1606,17 @@ window.FLYDIY_BOOT.then(function () {
   const BUILD_ID = BUILD_SLOT;
   // G1535: the boot slot's line - the id and the date, known on the welcome and loading screens (swapBuild, below)
   const BUILD_TAG = `<script>window.FLYDIY_BUILD='${BUILD_SLOT}';window.FLYDIY_BUILD_DATE='${DATE_SLOT}';</script>`;
+  // PICADDR (A0 27 Dec, THE RETURNING PLAYER): the lists' pictures and their indexes addressed by their CONTENT - every file
+  // under media/thumbs, heroes and fiches as { 'media/<dir>/<file>': <8 hex of its bytes> }, window.FLYDIY_MEDIA_H, read by
+  // PLANE_THUMB.addr ('?h='). An old worker that answers media cache-first has never seen that address, so a re-baked
+  // picture or a grown index reaches the player on the first visit; an unchanged one keeps its address (no re-download).
+  const MEDIA_H = {};
+  (function mediaHashes() {
+    const walk = rel => { const abs = path.join(ROOT, rel); let ents = []; try { ents = fs.readdirSync(abs, { withFileTypes: true }); } catch (e) { return; }
+      for (const e of ents.sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0))) { const r = rel + '/' + e.name;
+        if (e.isDirectory()) walk(r); else if (/\.(webp|png|jpg|json)$/i.test(e.name)) MEDIA_H[r] = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, r))).digest('hex').slice(0, 8); } };
+    for (const d of ['media/thumbs', 'media/heroes', 'media/fiches']) walk(d);
+  })();
   const AUDIO_SRC = {};   // G1600: the served audio modules, stem -> content-versioned url (MANIFEST.audio)
   for (const f of MANIFEST.audio.modules) AUDIO_SRC[f.replace(/\.js$/, '')] = 'src/viewer/audio/' + f + ver(path.join(VIEW_DIR, 'audio', f));
   // G1673: the music catalogue (a manifest, inlined - never fetched, so never stale under sw.js's cache-first media rule)
@@ -1616,7 +1627,7 @@ window.FLYDIY_BOOT.then(function () {
   const SFX_CAT = path.join(VIEW_DIR, 'audio', 'sfx_catalogue.json');
   const SFX = {};
   if (fs.existsSync(SFX_CAT)) for (const r of JSON.parse(fs.readFileSync(SFX_CAT, 'utf8'))) (SFX[r.key] = SFX[r.key] || []).push(r.file);
-  const CORE_SHA = `<script>window.FLYDIY_CORE_SHA='${sha(coreBody).slice(0, 12)}';window.FLYDIY_BUILD='${BUILD_ID}';window.FLYDIY_AUDIO_SRC=${JSON.stringify(AUDIO_SRC)};window.FLYDIY_MUSIC=${MUSIC};window.FLYDIY_AUDIO_MEDIA=${JSON.stringify(SFX).replace(/</g, '\\u003c')};window.FLYDIY_VOICE=${fs.existsSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json')) ? JSON.stringify(JSON.parse(fs.readFileSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json'), 'utf8'))).replace(/</g, '\\u003c') : '{"clips":{}}'}</script>`;   // G1627: Radio Jolene's voice catalogue, inlined like the music's
+  const CORE_SHA = `<script>window.FLYDIY_CORE_SHA='${sha(coreBody).slice(0, 12)}';window.FLYDIY_BUILD='${BUILD_ID}';window.FLYDIY_MEDIA_H=${JSON.stringify(MEDIA_H)};window.FLYDIY_AUDIO_SRC=${JSON.stringify(AUDIO_SRC)};window.FLYDIY_MUSIC=${MUSIC};window.FLYDIY_AUDIO_MEDIA=${JSON.stringify(SFX).replace(/</g, '\\u003c')};window.FLYDIY_VOICE=${fs.existsSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json')) ? JSON.stringify(JSON.parse(fs.readFileSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json'), 'utf8'))).replace(/</g, '\\u003c') : '{"clips":{}}'}</script>`;   // G1627: Radio Jolene's voice catalogue, inlined like the music's
   // THE MEDIA CACHE'S WORKER (LOADING S4): media/ only, cache-first - every file
   // there is named by its content hash, so a hit can never be stale; scripts,
   // pages and everything else are never touched. One cache for every

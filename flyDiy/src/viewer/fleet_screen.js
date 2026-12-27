@@ -101,7 +101,7 @@
     // the vehicles: the garage's door when it has one, else the car session's file itself
     const vOk = l => (l || []).filter(v => v && typeof v.file === 'string');
     if (g.vehicleLists) g.vehicleLists().then(l => { vehicles = vOk(l); redraw(); }, () => { vehicles = []; redraw(); });
-    else if (typeof fetch === 'function') fetch('builds/lists/vehicles.json').then(r => (r.ok ? r.json() : null))
+    else if (typeof fetch === 'function') fetch((window.PLANE_THUMB && window.PLANE_THUMB.addr ? window.PLANE_THUMB.addr('builds/lists/vehicles.json') : 'builds/lists/vehicles.json')).then(r => (r.ok ? r.json() : null))
       .then(j => { vehicles = vOk(j && j.vehicles); redraw(); }, () => { vehicles = []; redraw(); });
     else vehicles = [];
   }
@@ -109,7 +109,7 @@
   // a newer bake also names its row: listRow) and the player's own (PLANE_FICHE.names)
   function askFiches() {
     if (ficheAsked) return; ficheAsked = true;
-    if (typeof fetch === 'function') fetch('media/fiches/index.json').then(r => (r.ok ? r.json() : null)).then(j => { fiches = (j && j.fiches) || {}; if (isOpen()) render(); }, () => { fiches = {}; });
+    if (typeof fetch === 'function') fetch((window.PLANE_THUMB && window.PLANE_THUMB.addr ? window.PLANE_THUMB.addr('media/fiches/index.json') : 'media/fiches/index.json')).then(r => (r.ok ? r.json() : null)).then(j => { fiches = (j && j.fiches) || {}; if (isOpen()) render(); }, () => { fiches = {}; });
     try { if (W.PLANE_FICHE && W.PLANE_FICHE.names) W.PLANE_FICHE.names().then(a => { mineFiches = new Set(a || []); if (isOpen()) render(); }, () => {}); } catch (e) {}
   }
   const listKey = p => p.thumb || 'list:' + p.n;
