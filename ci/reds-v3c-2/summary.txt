@@ -1,5 +1,5 @@
-reds-v3c-2: line 10/11 done 13:48:13
-so far: 35 PASS / 3 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] of 11; not run yet: ENGINEDIALS, CARDDRAG, NIGHTVISIBILITY, AA, UPDATE, IMPHOLD
+reds-v3c-2: line 11/11 done 13:48:17
+so far: 40 PASS / 4 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 11; not run yet: -
 
 job: reds-v3c-2 (* A0 REDS, A0's assignment)
 ref: a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 count, sources only: line 1 is COMMITHYGIENE before the build, line 2 builds, never committed) in /workspace/wtv3c
@@ -48,6 +48,12 @@ DRIVETRAFFIC     PASS       (line 10) GATE DRIVETRAFFIC: PASS
 RAYINDEX         PASS       (line 10) GATE RAYINDEX: PASS
 CARDESC          PASS       (line 10) GATE CARDESC: PASS
 PILOTS           PASS       (line 10) GATE PILOTS: PASS
+ENGINEDIALS      PASS       (line 11) GATE ENGINEDIALS: PASS
+CARDDRAG         PASS       (line 11) GATE CARDDRAG: PASS
+NIGHTVISIBILITY  PASS       (line 11) GATE NIGHTVISIBILITY: PASS
+AA               PASS       (line 11) GATE AA: PASS
+UPDATE           FAIL       (line 11) GATE UPDATE: FAIL (4)
+IMPHOLD          PASS       (line 11) GATE IMPHOLD: PASS
 
 -- every FAIL row, word for word
 TAILWHEEL
@@ -71,4 +77,10 @@ ENGHEADS
     FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
     FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
     FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+
+UPDATE
+    FAIL   P9 both pages carry the build tag (FLYDIY_BUILD + FLYDIY_BUILD_DATE) as a plain script
+    FAIL   P9 index.html, dev.html and version.json name the same build and date
+    FAIL   P9 index.html: the tag, then update_now.js, then welcome.js, all before the vendor / the island loader - -1 < 639316 < 766682 < 1574592
+    FAIL   P9 dev.html: the tag, then update_now.js (a src ref), then welcome.js
 
