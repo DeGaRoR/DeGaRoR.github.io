@@ -1,16 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T02:22:32Z (UTC)
+- updated: 2026-12-27T03:20:57Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-plk-6 HERE
-- last progress: 02:22Z REDS RRF 6 DONE 44/1/0/1skip; plk-6 running
+- last progress: 03:20Z standyield2-proof queued after pd-1
 - queue: reds-plk-6 (* A0 REDS, Brutus-4: claude/plant-look-1 7d8ae4b918; 14 lines): RUNNING HERE since 02:22Z; IMPSHARE = SKIPPED-BROWSER
 reds-pd-1 (* A0 REDS, Brutus-4: propdisc-1's wider card list on a5cafac844 (moved from c0b8791023; lists 1c743c701f), 145 gates; 36 lines): after plk-6, chained; DMGGLASS = SKIPPED-BROWSER
 ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
-reds-tw-2 (* A0 REDS: planes-twbig-1 93347d7daa branch side; 11 lines): after pd-1, chained; DMGGLASS = SKIPPED-BROWSER
+standyield2-proof (* A0 REDS: _standyield_check.js @ 6a0a194780 on live e1957d192a and 689abf256a, planes 1 2 8 9 12): after pd-1, before tw-2, chained
+reds-tw-2 (* A0 REDS: planes-twbig-1 93347d7daa branch side; 11 lines): after standyield2-proof, chained; DMGGLASS = SKIPPED-BROWSER
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
