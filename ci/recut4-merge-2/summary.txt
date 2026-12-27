@@ -1,2 +1,25 @@
-QUEUED recut4-merge-2 (* A0 REDS, Brutus-4: Pilot's recut-4 + ROUTE-172R) on WORKER-4 since 22:32Z: right after slipball-1 as asked. Before it: reds-rrf-1 (running, line 6 of 15 done), reds-plk-1, planes-dc3name-g1, slipball-1 (two --all batteries, many hours). Ref abcc5959d5 checked: it holds recut-4 ae70eb6b71 and sits on e1957d192a. Own container, no helper.
-ORDER 01:14Z (A0's new order via A0 REDS): WORKER-4 after reds-rrf-1 runs noseleg-flown-1, recut4-merge-2, reds-sb-1 (replaces slipball-1), reds-plk-1, reds-na-1, planes-dc3name-g1.
+RUNNING recut4-merge-2 on WORKER-4 (started 01:21Z)
+ref abcc5959d5 (claude/scratch-reds-recut4-merge-2 = live e1957d192a + pilotreds-1-recut-4 ae70eb6b71 + pilotreds-route-172r-1; HEAD in meta.txt); no base side; logs selftest.log, gates.log
+
+(1) node tools/_destto_check.js --selftest, its lines:
+   (not run yet)
+
+(2) the 12 gates, every GATE line (one per shard):
+DESTTO         (not in yet)
+ROUTE          (not in yet)
+UNIFY          (not in yet)
+LINEUP         (not in yet)
+APSMOOTH       (not in yet)
+TAKEOFF        (not in yet)
+RADIALDIV      (not in yet)
+PILOT          (not in yet)
+PILOTMATRIX    (not in yet)
+ALTIPORT       (not in yet)
+TAILWHEEL      (not in yet)
+COMMITHYGIENE  (not in yet)
+
+FAIL rows, word for word:
+   (none)
+
+steps:
+
