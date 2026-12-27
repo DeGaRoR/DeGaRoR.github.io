@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 16:22Z
+# WORKER-2 status, 2026-12-27 19:52Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1203,6 +1203,9 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:57 NEW from A0 REDS (A0's priority): addrgates-2 (claude/garage-addrgates-2 988c9efe4; b4c/addrgates-2.txt from d9f2580d7, read; build, 4 gates, 5 selftests) STARTED 14:57; then flytank-v4 (v4 1f54c4e35: build, FLYTANK alone)
 - 15:12 DONE addrgates-2 (ee758fec3): UPDATE, CANDIDATES, PLANETHUMB PASS, and all their selftests PASS (UPDATE both plain and --pages=.). MEDIA FAIL (gate and selftest), one row naming handbook.d79f29c5.js, the chunk my test build wrote (the committed tree has handbook.77c5e16d.js). DONE flytank-v4: GATE FLYTANK: PASS . Queue EMPTY
 - 16:22 Held jobs DROPPED (A0 REDS: their count is closed). NEW w15to-2 (A0 REDS for Pilot, A0's priority 1 for 28 Dec; taken off W10's list): b4c/w15to-2.txt from d9f2580d7, read. Tree A 8d69ede63: A0-A4; Tree B a5d7d649b: B1. STARTED 16:22, multi-pass
+- 17:40 w15to-2 pass 1 done, lines A0-A2 pushed. A1: SLOPETO FAIL (6)+(7) (T-RUEX and tail at nv_strip/w18/w16: no lift-off); W15PRESET FAIL (1) ((c) 0 of 21 moved). A2: SLOPETO selftest FAIL (the cure off still passes); W15PRESET selftest exit 1. Pass 2 (A3...) STARTED
+- 18:52 w15to-2 A3 pushed: PILOTCANFLY, TAKEOFF, TOUR (4), PLAN, PROFILE PASS; ALTIPORT FAIL (2)x2 of 4 shards, UNIFY FAIL on 1 of 4 shards, LINEUP FAIL (1). Pass 3 (A3b, A4, B1) STARTED
+- 19:52 w15to-2 A3b pushed: ONEWAYLAND, RADIALDIV, APSMOOTH, DESTTO (3), ROUTE (3) PASS; TAILWHEEL FAIL (1), MISSIONFEAS FAIL (2). Pass 4 (traces A4, B1) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
