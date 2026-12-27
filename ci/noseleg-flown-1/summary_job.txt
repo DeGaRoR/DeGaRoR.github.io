@@ -1,1 +1,5 @@
-RUNNING noseleg-flown-1 (* Planes · fleet fixes, Brutus-4) on WORKER-4 since 01:22Z; partials every 10 min
+RUNNING noseleg-flown-1 on WORKER-4, partial at 01:33Z; job.sh's steps so far:
+01:23:23 tree pre 30bc6dbc9c454b9a806e1f44de43fb22984d394e build exit 0
+01:23:39 tree fix 09b4b1471b759abdfcc24f743ca9dc5b7d2fe502 build exit 0
+01:23:55 tree na a864e8594670e899203e6b4b540c3af4a6f8588f build exit 0
+01:27:56 pj fix exit 137

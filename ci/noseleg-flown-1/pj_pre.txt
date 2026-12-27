@@ -1,1 +1,6 @@
 STANCE cherokee pre | drawn ground line CAGE_GEAR.pitch -0.0630 rad = -3.6096 deg (deck at rest 3.6096 deg) | nose axle [0.0000, -0.8927, 3.3020] R 0.2400 mount null | saved gear.type tricycle, twX -0.9882, twY -0.2987, twR 0.2400, y -0.1800, contactR undefined | noseCowl undefined, anchor undefined -> cherokee__pre.json
+STANCE stol pre | drawn ground line CAGE_GEAR.pitch -0.1313 rad = -7.5231 deg (deck at rest 7.5231 deg) | nose axle [0.0000, -1.1499, 3.2820] R 0.2900 mount null | saved gear.type tricycle, twX -0.1561, twY -0.6755, twR 0.2900, y -0.3585, contactR undefined | noseCowl undefined, anchor undefined -> stol__pre.json
+STANCE truex26 pre | drawn ground line CAGE_GEAR.pitch -0.0962 rad = -5.5119 deg (deck at rest 5.5119 deg) | nose axle [0.0000, -0.9401, 3.2820] R 0.1800 mount null | saved gear.type tricycle, twX -0.1561, twY -0.4656, twR 0.1800, y -0.2658, contactR undefined | noseCowl undefined, anchor undefined -> truex26__pre.json
+ERROR twinotter2 pre: Error: ENOENT: no such file or directory, open '/tmp/fl_wt_pre/flyDiy/builds/player/twin_otter_v2_2026-12-24.json'
+ERROR pipistrel pre: Error: ENOENT: no such file or directory, open '/tmp/fl_wt_pre/flyDiy/tools/fixtures/test_copies/pipistrel_starter_2026-12-04.json'
+DONE pre
