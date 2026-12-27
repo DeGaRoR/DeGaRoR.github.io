@@ -1,17 +1,13 @@
 # WORKER-4 status
-2026-12-27T19:36:18Z
+2026-12-27T19:48:36Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-3 (A0 REDS, the 28 Dec trial merge 954fd2dd0d = trial-1 minus skinflip-1 and labswap-1, COMMITHYGIENE + build + 60 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-4 (A0 REDS, the 28 Dec trial merge 290ea1bc4f = d33a + 20 readies, the last swap tonight, COMMITHYGIENE + build + 60 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 11:52Z CANCELLED before start: regroup-oo-a (Garage/A0: moved to WORKER-8; CANCELLED line pushed); ws635-air-3 and hideck-1 (World airfields/A0: moved as ws635-air-3b/hideck-1b; nothing pushed)
-- 12:40Z deform-keydiff CANCELLED before start (Deform: superseded by deform-v6 on W2); deform-dmgm moved next, ahead of undo26-1
-- ws629-1 DONE (WORKER-4, World): cook exit 0, 789 cells/789 files (4120037 B) committed; proof NO VERDICT (timeout 5400; A: TypeError PR.record is not a function; B cut); one uncapped retry queued after undo26-1
-- deform-dmgm FAILED (WORKER-4, Deform): DMGMEMBERS FAIL 94/96: 'NEG the sized bench at half strength' red on Cub (28.17 g) and metal Cessna (9.59 g); 66 s
 - 13:06Z ws629-1 retry DROPPED (World), replaced by ws629-2 (cb75104780) in its place
 - 13:24Z boxlive-1 CANCELLED before start (World water/A0: moved to WORKER-10)
 - undo26-1 DONE (WORKER-4, Garage phone UI): card = base on all 7 gates (PHONETAP FAIL 2 both: no GPU); HISTPENDING NO VERDICT (check prints PASS, exit 0, but no GATE line), raw check exit 0
@@ -59,3 +55,4 @@ truexg-2c DONE 17:14Z (a3589c505d): card = master on all 16 gates; 15 PASS both 
 planes-wbstudy-2 DROPPED 18:27Z by A0 REDS (never started here; to be re-placed elsewhere from a committed input; nothing pushed to its branch)
 t28-trial-1 REPLACED 19:23Z by t28-trial-2 (A0 REDS), never started
 t28-trial-2 REPLACED 19:36Z by t28-trial-3 (A0 REDS), never started
+t28-trial-3 REPLACED 19:48Z by t28-trial-4 (A0 REDS), never started
