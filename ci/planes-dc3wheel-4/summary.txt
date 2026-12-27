@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:03Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:04Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
@@ -123,7 +123,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  5.49053        5.49053        5.49053        5.49053
    tail.vX                  5.15711        5.15711        5.15711        5.15711
    profile max yt           1.49065        1.49065        1.49065        1.49065
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 2.582->2.582 | min.V75 196.53->195.76 | min.Vmax 214.59->213.85 | min.LD 10.04->9.99 | min.TOgrass 94->94 | typ.V75 196.39->195.63 | typ.Vmax 214.54->213.75 | typ.LD 10.04->9.99 | typ.TOgrass 96->96 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 10.04->9.99 | mtow.TOgrass 22122->22298
 
 -- list:119 Boat lab: Rod boat (builds/boatlab/rodBoat.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
    field              before (good)   before (bad)   clamped good    clamped bad
