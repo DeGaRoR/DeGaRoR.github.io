@@ -1,2 +1,4 @@
 GEOM  stol__pre | gear tricycle, mains x 1.677 y -0.358 | nose axle x -0.156 y -0.676 (twX -0.156, twY -0.676, twR 0.250) | deck at rest 6.291 deg | tail strike at 19.443 deg about the mains
 STAND stol__pre | settled pitch 2.292 deg | disc 0.479 m over the ground (PROPCLEAR needs >= 0.10)
+FLY   stol__pre ok   HOME > HOME            631 s | dep: turned 260.4 deg (U-turn), roll 347.3 m in, lift-off 126.4 m | final 1369.7 m / 167.4 m, clear 6.6 m (ground) | td sink 1.61 m/s, 18.3 m/s, run 89 m, off 0.7 m | fuel 207.4 L | warnings lineup-timeout at 285.5 s
+FLY   stol__pre HOME > HOME: DONE, 1 legs, 1 ok (524 s)
