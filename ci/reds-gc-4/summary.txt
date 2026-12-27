@@ -1,1 +1,119 @@
-QUEUED 2026-12-26T22:22:27Z - reds-gc-4 at [CLOUD] WORKER-9: after reds-rrf-9 and reds-plk-9, before w15preset-1. REF NOW d589807eeec4d6b45063b7bacefa792458a2518a (A0 REDS's re-stamp, list on claude/reds-full-jobs 958eb27732; it replaces fd176d6794 and b29225027f), checked out in its own worktree. SKIPPED under the node-only rule: GLLOSS, CLOUDSOFT, DMGDETERMINISM, TREESHEETS (browser); WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE (timing).
+RUNNING - IN PROGRESS (0 of 27 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 8 (by [CLOUD] WORKER-9; ref d589807eeec4d6b45063b7bacefa792458a2518a, claude/perf-groundceil-2, built here, never committed)
+
+One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: GLLOSS, CLOUDSOFT, DMGDETERMINISM and TREESHEETS drive a page; WATERDAMP, AUDIOENG, ROLLANIM and BIPLANE judge a time, so they belong with the BOX set:  DECLINED (A0 REDS, 26 Dec ~23:10Z, asked to run these timing gates in the cloud at the end of the list): this cloud runner's own user rule is node only, no gate with a wall-clock limit, written SKIPPED-TIMING; a peer message cannot change that rule. They need a PC or box session. Skipped: AUDIOENG, BIPLANE, CLOUDSOFT, DMGDETERMINISM, GLLOSS, ROLLANIM, TREESHEETS, WATERDAMP.
+
+DERIVED (its planes) not run yet
+CLOUD              not run yet
+GEARFALL           not run yet
+WATERRAMP          not run yet
+AIDS               not run yet
+WHEELSIZE          not run yet
+SIMWORKER          not run yet
+BENCH              not run yet
+WATERDAMP          SKIPPED-TIMING (a frame-time row: the Cub's median frame sinking within 2x floating, ms)
+STAGES             not run yet
+KTX2               not run yet
+BOATLAB            not run yet
+OBSTACLE           not run yet
+COOKRETRY          not run yet
+RWYTREES           not run yet
+GFX                not run yet
+ATMO               not run yet
+GLLOSS             SKIPPED-BROWSER (page_rig.js)
+GARAGEBUGS         not run yet
+PHONEFX            not run yet
+DMGOCCUPANT        not run yet
+WINGFLEX           not run yet
+UNIFY              not run yet
+WS109              not run yet
+APSMOOTH           not run yet
+CLOUDSOFT          SKIPPED-BROWSER (page_rig.js)
+DMGDETERMINISM     SKIPPED-BROWSER (require('playwright'), chromium.launch)
+NIGHTEXPOSURE      not run yet
+FMIST              not run yet
+LIGHT              not run yet
+ROLLANIM           SKIPPED-TIMING (a wall-clock row: 'a hooked frame costs < 200 us', _rollanim_check.js:655)
+DMGSETTLE          not run yet
+SHEDSHADOW         not run yet
+LINKFLEX           not run yet
+CARDFUZZ           not run yet
+FETCHQUIET         not run yet
+LABEND             not run yet
+WORKSHOP           not run yet
+BOOTLIFT           not run yet
+SKISFLY            not run yet
+TERRAINMATCH       not run yet
+PREMCOOK           not run yet
+DMGNOSE            not run yet
+EDITFAST           not run yet
+EDITFASTEQ         not run yet
+SNAPSAME           not run yet
+METKIT             not run yet
+HINGE              not run yet
+LIVERYFRAME        not run yet
+HULL               not run yet
+COVER              not run yet
+DASH               not run yet
+FLIGHTQ            not run yet
+BIPLANE            SKIPPED-TIMING (a wall-clock row: 'a biplane builds in under 3x the stock', test_biplane.js:549)
+VILLAGE            not run yet
+AUDIOENG           SKIPPED-TIMING (a wall-clock row: 'ms per 128-frame block (< 1.0)', audio/_engine_check.js)
+DMGINTEGRITY       not run yet
+DMGWRECK           not run yet
+TAILSKIN           not run yet
+DMGFLOATTO         not run yet
+HITBOX             not run yet
+GARAGEIDS          not run yet
+PHONETRIP          not run yet
+BENCHTORN          not run yet
+COCKPITCTL         not run yet
+PANELRULES         not run yet
+ENGN               not run yet
+COOKWAIT           not run yet
+WORLDRAIL          not run yet
+CAGEFIT            not run yet
+SWAY               not run yet
+REFBLOCK           not run yet
+CARDDRAG           not run yet
+SCENERY            not run yet
+ROADLOD            not run yet
+WINGSPLIT          not run yet
+SURF               not run yet
+WIRES              not run yet
+UILAYER            not run yet
+ANIMALS            not run yet
+CARDFUTURE         not run yet
+ENGHEADS           not run yet
+TREEWALK           not run yet
+TREESHEETS         SKIPPED-BROWSER (page_rig.js)
+STEADY20           not run yet
+TREEPACKJS         not run yet
+ENGID              not run yet
+HWCOV              not run yet
+FLOWNBAKE          not run yet
+FLEET              not run yet
+CARS               not run yet
+ENGINE             not run yet
+PROPS              not run yet
+SEATS              not run yet
+SAVE               not run yet
+WORKBENCH          not run yet
+STORAGE            not run yet
+FLAPS              not run yet
+SKIN               not run yet
+WEATHER            not run yet
+RWYLIGHTS          not run yet
+WEATHERPLAN        not run yet
+WINGSTRUCT         not run yet
+PARTS              not run yet
+QSCUT              not run yet
+STORYPACK          not run yet
+SITE               not run yet
+WETFX              not run yet
+AA                 not run yet
+STRESS             not run yet
+STABILATOR         not run yet
+PROCURE            not run yet
+RODROW             not run yet
+ENGINELESS         not run yet
+SIMWORKER-PLACE    not run yet

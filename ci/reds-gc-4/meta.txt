@@ -1,0 +1,7 @@
+id: reds-gc-4
+ref: d589807eeec4d6b45063b7bacefa792458a2518a (claude/perf-groundceil-2, GROUND-CEIL-2 for Brutus-4)
+list: claude/reds-full-jobs 958eb27732 gc/reds-gc-4.txt
+start UTC: 2026-12-27T06:34:20Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids GLLOSS|CLOUDSOFT|DMGDETERMINISM|TREESHEETS|WATERDAMP|AUDIOENG|ROLLANIM|BIPLANE are taken out of their --only lists (browser/timing: the cloud node-only rule)
