@@ -1,6 +1,6 @@
 RUNNING t28-trial-6 - line 3: PASS 0 / FAIL 0 / NO VERDICT 0 of 62 gates
-HEAD 
-line 1 (BEFORE the build) COMMITHYGIENE: (running)   -
+HEAD 5a234fac4df5bc8212981251a8bfde059a3420fd
+line 1 (BEFORE the build) COMMITHYGIENE: GATE COMMITHYGIENE: PASS   1.8 s
 line 2 build: (not yet) | build id line: (none matched in the build log; its last line: -)
 
 == line 3: the 62 gates (--jobs=2); gate, verdict, seconds
