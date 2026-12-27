@@ -1,0 +1,23 @@
+RUNNING reds-v3c-3 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on a5d7d649bee8e0d25db41dbf9ed3c306165183da (THE BRUTUS-4 v3 COUNT); list = b4c/reds-v3c-3.txt from claude/reds-full-jobs d2c9f65279, run line by line from flyDiy/
+line 1: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT,COMMITHYGIENE   [not run yet]
+line 2: node tools/build.js   [not run yet]
+line 3: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [not run yet]
+line 4: for n in 126; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   [not run yet]
+line 5: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG   [not run yet]
+line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCLUSTERS,COVERGROW,PROFILE,STRIPINC,GROUNDCEIL,GEN   [not run yet]
+line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,SHEDSHADOW,DMGFALL,COOL,INTROSCENE,BOOT   [not run yet]
+line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNAPSAME,PETRELTRIM,MOUNTMATCH,DMGPOD,SIMWORKER,MUDDEPOSIT   [not run yet]
+line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROLLANIM,NEWPLANE,ENERGY,CITYHOST,QSPARITY,STORYPACK   [not run yet]
+line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAFTING,LAKEBED,FARSLOTS,MASS,TREE,SKIN   [not run yet]
+line 11: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTCHOOSER,ATMO,ASSETBUDGET,STARTER,REF,NODUMMY   [not run yet]
+line 12: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GROUNDBOX,SHADOWSKY,NIGHTEXPOSURE,NAV,LIVERYREACH,WS156   [not run yet]
+
+== one row per gate (its own GATE line; a sharded gate: every shard's line; 'alone' = the re-run alone, --jobs=1):
+
+count so far: PASS 0 / FAIL 0 / NO VERDICT 0
+
+== meta:
+sha: a5d7d649bee8e0d25db41dbf9ed3c306165183da
+out: claude/ci-results-reds-v3c-3
+11:39:48 HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da (tree /workspace/wt-planes-ws332-r1-b3)
+
