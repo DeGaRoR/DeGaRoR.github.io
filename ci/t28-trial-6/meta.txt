@@ -1,0 +1,5 @@
+JOB t28-trial-6 (* A0 REDS for A0: the 28 Dec trial merge); the job text: t28/trial-6.txt @ eb8b26f561 (copied: trial-6.txt); out claude/ci-results-t28-trial-6
+start 2026-12-27T19:50:55Z; RUNNING
+fresh detached worktree at 5a234fac4df5bc8212981251a8bfde059a3420fd (claude/scratch-reds-t28-trial-6), HEAD checked; from flyDiy/: line 1 COMMITHYGIENE --jobs=1 BEFORE the build (l1_commithygiene.log); line 2 node tools/build.js (l2_build.log, never committed); line 3 the 62 gates --jobs=2 (l3_gates.log); a gate killed or without a GATE line: once more alone --jobs=1 (l3_rerun_<G>.log, A0 rule 3)
+each gate that FAILED (or gave no verdict) in line 3: rerun ALONE (--jobs=2) on master d33acdc92add8539aa7f694afcf668b2d31b4bf0, its own fresh worktree, built (b_<G>.log)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
