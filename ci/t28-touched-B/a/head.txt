@@ -1,0 +1,2 @@
+(a) garage-ws638-1: ref claude/scratch-reds-t28-ws638 = 9bf03c7f3889f9b12a24f8ea5ff077878763d046; HEAD 9bf03c7f3889f9b12a24f8ea5ff077878763d046
+build exit 0
