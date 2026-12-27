@@ -508,6 +508,17 @@ console.log('\n3. THE LAWS');
           && has('wCapO = max(wCapO, smoothstep(0.06, 0.35, hr.a)')
           && has('if (uWSunMir > 0.5) reflectedLight.directSpecular -= mix(wSunShd, wSunSp * wCapO, clamp(wCapK, 0.0, 1.0));'),
           'sun-mirror: the glint unshadowed, dimmed by the mirror\'s scene and the hull\'s aeroplane on the reflected ray, the shadow by the mirror\'s missing weight; the column keeps its shadow; ?sunmir=0 = before'); }
+      // HULL-SHORE (A0 27 Dec: the PC-6 on floats, dry to wet - 34 frames with no reflection where it already lay on the water): neither the centre nor the eye over the
+      // drawn water, the hull asks the level where the reflection lies (the ring at its radius, the eye-to-aircraft line), as hullWet asks for the water; ?hullshore=0 = before
+      { const app = src('src/viewer/app.js'), i0 = w.indexOf('const hullShoreC'), i1 = w.indexOf('function hullOff('); let fn = false;
+        try { const mk = new Function('HULL', w.slice(i0, i1 > i0 ? w.indexOf('\n  }\n', w.indexOf('function hullShore(')) + 4 : i0) + ' return hullShore;'), H = { shoreN: 0 }, hs = mk(H);
+          const lake = (x, z) => x > 10 ? 12.5 : null, e = { x: -40, z: 0 };   // the water east of x = 10 at 12.5 m; the aircraft's centre at x = 4 (dry), radius 7
+          const y1 = hs(lake, e, { x: 4, z: 0 }, 7, 0), y2 = hs(lake, e, { x: 4.5, z: 0 }, 7, 100), n2 = H.shoreN, y3 = hs(lake, e, { x: -30, z: 0 }, 7, 400);
+          fn = y1 === 12.5 && y2 === 12.5 && n2 === 1 && y3 === null; } catch (er) { fn = false; }
+        verdict(fn && w.indexOf('if (!finY(waterY)) { waterY = hullShore(opts.levelAt, camera.position, C, HULL.r, t0);') >= 0
+          && w.indexOf("(!finY(waterY) && !(HULL.shore && typeof opts.levelAt === 'function'))") >= 0 && /\[\?&\]hullshore=0/.test(w)
+          && app.indexOf('levelAt: WF.waterDrawY || null') >= 0,
+          'hull-shore: no level under the centre or the eye - the hull asks it where its reflection lies (ring + eye line), kept under 2 m / 0.25 s; dry far from the water stays off; ?hullshore=0 = before'); }
       // LAKE-REACH (the user, 20 Dec: "105 m ok for now. Have an option in the UI"): the menu's row moves the lake's inland fade alone, live
       { const M = W.mirror, l0 = M.lakeIn, r0 = M.ringIn; W.set({ lakeReach: 'far' }); const far = M.lakeIn; W.set({ lakeReach: 'near' }); const near = M.lakeIn;
         W.set({ mirror: M.mode }); const kept = M.lakeIn; M.lakeInQ = true; W.set({ lakeReach: 'far' }); const named = M.lakeIn; M.lakeInQ = false;

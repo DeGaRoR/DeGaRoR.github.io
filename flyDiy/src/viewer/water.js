@@ -2119,7 +2119,19 @@ const WATER = (() => {
   // so the shader keeps the sky (or the lake's mirror) there. Weighted by the aircraft's height over the water (full under
   // nearAgl, gone by farAgl: a speck the wind smears out) and, per pixel, by (1 - roughness)^2.
   const HULL = { res: 1, margin: 0.12, nearAgl: 30, farAgl: 200, perturb: 0.15, lod: 5.0, maxPx: 2048,   // (PLANE EVERY FRAME: res 1, maxPx 2048 - was 0.5 / 1024)
-    w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0 };
+    w: 0, on: false, ms: 0, calls: 0, rt: null, cam: null, r: 0, rAt: -1e9, c: null, overBox: false, dry: 0, behind: 0, shore: true, shoreN: 0 };
+  // HULL-SHORE (A0 27 Dec, the PC-6 on floats walked dry to wet: 34 frames with no reflection of it where its reflection already lay on the water - neither its centre
+  // nor the eye over the drawn water, so no level was handed in). The level is then asked where the reflection lies: the ring at the aircraft's radius and the line
+  // from the eye to it, as hullWet asks for the water itself; kept while the aircraft moves under 2 m in 0.25 s. ?hullshore=0 = before (the centre or the eye only)
+  if (typeof location !== 'undefined' && /[?&]hullshore=0(?:&|$)/.test(location.search || '')) HULL.shore = false;
+  const hullShoreC = { x: 1e9, z: 1e9, t: -1e9, y: null };
+  function hullShore(at, e, C, r, t) {
+    const S = hullShoreC, ok = v => v !== null && v !== undefined && Number.isFinite(v); if (Math.hypot(C.x - S.x, C.z - S.z) < 2 && t - S.t < 250) return S.y;
+    let y = null; HULL.shoreN++;
+    for (let k = 0; k < 8 && !ok(y); k++) { const a = k * Math.PI / 4; y = at(C.x + r * Math.cos(a), C.z + r * Math.sin(a)); }
+    for (let i = 1; i <= 6 && !ok(y); i++) { const f = i / 7; y = at(e.x + (C.x - e.x) * f, e.z + (C.z - e.z) * f); }
+    S.x = C.x; S.z = C.z; S.t = t; S.y = ok(y) ? y : null; return S.y;
+  }
   if (!MIR.craftHull) { HULL.res = 0.5; HULL.maxPx = 1024; }   // (?mirhullcraft=0: the hull capture as before PLANE EVERY FRAME)
   // WS-730 THE HULL WHERE WATER IS DRAWN (A0 28 Dec: the aeroplane's own capture drew whenever the aeroplane was low and near water - on the grass beside a
   // pond, behind a bank, the seat's whole frame). CLIP (ON BY DEFAULT, ?hullclip=0 = before): over a lake its rectangle is cut to the lakes at its level
@@ -2166,7 +2178,8 @@ const WATER = (() => {
   }
   function hullRender(THREE, renderer, scene, camera, waterY, root, opts) {
     opts = opts || {};
-    if (!PROTO.hull || MIR.mode === 'off' || !U || !root || !root.parent || !(waterY !== null && waterY !== undefined && Number.isFinite(waterY))) { if (HULL.on) hullOff(); return false; }
+    const finY = v => v !== null && v !== undefined && Number.isFinite(v);
+    if (!PROTO.hull || MIR.mode === 'off' || !U || !root || !root.parent || (!finY(waterY) && !(HULL.shore && typeof opts.levelAt === 'function'))) { if (HULL.on) hullOff(); return false; }
     const t0 = performance.now();
     // the aircraft's sphere: its local box re-read every 2 s (a build can change), its centre every frame
     const M = opts.model || root;
@@ -2187,6 +2200,7 @@ const WATER = (() => {
       HULL.c = M.worldToLocal(c.clone()); HULL.rAt = t0;
     }
     const C = (hullTmp.cw || (hullTmp.cw = new THREE.Vector3())).copy(HULL.c); M.localToWorld(C);
+    if (!finY(waterY)) { waterY = hullShore(opts.levelAt, camera.position, C, HULL.r, t0); if (!finY(waterY)) { if (HULL.on) hullOff(); return false; } }   // (HULL-SHORE)
     const agl = C.y - HULL.r * 0.3 - waterY;
     const w = agl <= HULL.nearAgl ? 1 : Math.max(0, 1 - (agl - HULL.nearAgl) / Math.max(1, HULL.farAgl - HULL.nearAgl));
     if (w <= 0.001 || camera.position.y - waterY <= 0.1) { if (HULL.on) hullOff(); return false; }

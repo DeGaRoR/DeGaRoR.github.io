@@ -25986,7 +25986,7 @@
       if (WATER.proto && WATER.proto.hull && WATER.hullRender) {
         let hy = WF.waterDrawY ? WF.waterDrawY(cgM[0], cgM[2]) : null;
         if (hy == null && WF.waterDrawY) hy = WF.waterDrawY(camera.position.x, camera.position.z);
-        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { overAt: WF.overWaterDraw || null, hideMaterials: wDrops, model: model && model.grp });
+        WATER.hullRender(THREE, renderer, scene, camera, Number.isFinite(hy) ? hy : null, craft, { overAt: WF.overWaterDraw || null, levelAt: WF.waterDrawY || null, hideMaterials: wDrops, model: model && model.grp });   // (HULL-SHORE: levelAt - the level where the reflection lies when neither the centre nor the eye is over the water)
       }
     }
     if (FR) FR.lap(FR.S.mirror);
