@@ -3,11 +3,22 @@ line 01 exit 0
   build f3b39b28e74e (local only, never committed)
 line 02 exit 0
 line 03 exit 1
+line 04 exit 1
 
 GATE verdicts:
 GATE SLOPETO: FAIL
 
 FAIL rows (verbatim):
 line_03.log: FAIL T-RUEX @ w15 UP (746 m) u: the roll IS uphill (the wall turned the pilot's own choice round; else the case proves nothing)  (roll -hdg from [1041.4,-9048.7], why null)
+line_04.log: FAIL T-RUEX @ w15 UP (746 m) u: the roll IS uphill (the wall turned the pilot's own choice round; else the case proves nothing)  (roll -hdg from [1041.4,-9048.7], why null)
+line_04.log: FAIL tail @ nv_strip (150 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED, said "rejected-takeoff: out of runway: 58 m left, Vr in 1232 m, V=9.8 of 33.3 needed", why null)
+line_04.log: FAIL tail @ nv_strip (150 m) b: at least 2.5 m over the ground at the far end, or a clean refusal stopped short of it  (over the end null m (+hdg, the roll from [10044.2,-11712.8]))
+line_04.log: FAIL tail @ w18 (151 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED, said "rejected-takeoff: out of runway: 57 m left, Vr in 709 m, V=9.2 of 33.3 needed", why null)
+line_04.log: FAIL tail @ w18 (151 m) b: at least 2.5 m over the ground at the far end, or a clean refusal stopped short of it  (over the end null m (-hdg, the roll from [8142.7,94.1]))
+line_04.log: FAIL T-RUEX @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase STOPPED, said null, why null)
+line_04.log: FAIL T-RUEX @ w16 (176 m) b: at least 2.5 m over the ground at the far end, or a clean refusal stopped short of it  (over the end null m (null, the roll from null))
+line_04.log: FAIL tail @ w16 (176 m) a: off cleanly (no bounce before 15 m), or rejected on the ground where no end fits  (lift-off null, back on the wheels false, top 0 m, last phase ABORT, said "rejected-takeoff: out of runway: 177 m left, Vr in 210 m, V=11.7 of 33.3 needed", why null)
+line_04.log: FAIL tail @ w16 (176 m) b: at least 2.5 m over the ground at the far end, or a clean refusal stopped short of it  (over the end null m (-hdg, the roll from [-582.4,-17165.3]))
+line_04.log: FAIL tail @ w16 (176 m) c: whole (no structural failure, no propeller strike)  (broke true, prop false)
 
 time tables:
