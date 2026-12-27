@@ -1,5 +1,5 @@
-reds-rrf-7: line 11/14 done 00:11:24
-so far: 37 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11] of 14; not run yet: PATCHWORKER, DMGWALL, BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME, PILOTMATRIX
+reds-rrf-7: line 12/14 done 00:26:12
+so far: 39 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12] of 14; not run yet: BOOT, STAND, BEACON, SHADOWSKY, WS156, RAIN, ENGINEDIALS, COWL, STOREDRAW, PANEL, HANGAR, OBSTFRAME, PILOTMATRIX
 
 job: reds-rrf-7 (* A0 REDS, A0's assignment)
 ref: 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, the FROZEN reds release, sources only: line 1 builds, never committed) in /workspace/wtrrf
@@ -52,6 +52,8 @@ STRIPSURF        PASS       (line 11) GATE STRIPSURF: PASS
 DESIGN           PASS       (line 11) GATE DESIGN: PASS
 PODEDITOR        PASS       (line 11) GATE PODEDITOR: PASS
 HEADING          PASS       (line 11) GATE HEADING: PASS
+PATCHWORKER      PASS       (line 12) GATE PATCHWORKER: PASS
+DMGWALL          PASS       (line 12) GATE DMGWALL: PASS
 
 -- every FAIL row, word for word
 FLIGHTQ
