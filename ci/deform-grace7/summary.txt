@@ -1,0 +1,1 @@
+RUNNING deform-grace7 (started 18:40:36): claude/scratch-deform-grace7 31a86fb58 (gear-only SPAWN-GRACE, the ready deform-spawngrace-3, base d33acdc92a), bash ci_tools/deform-grace7/run.sh as written, from the repo root, built in place (never committed); P1 pushed at PARTIAL, then DONE
