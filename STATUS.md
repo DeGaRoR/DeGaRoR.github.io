@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T14:12:16Z (UTC)
+- updated: 2026-12-27T14:15:24Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T14:12:16Z fc-bootbisect-1 ended; standing by (A0)
+- running: bootreads-1 (alone)
+- last progress: 2026-12-27T14:15:24Z bootreads-1 starts
 
 ## Queue (in order)
 RUNNING: fc-bootbisect-1 (* A0 REDS: which merge of P1..P22 adds the Cub's boot rise in terrainH / grHeight; a node census on the virtual clock) -> then STANDING BY for A0's next job (A0's CHANGE, 27 Dec ~14:0xZ).
@@ -130,6 +130,7 @@ HELD by A0 (until the count closes / A0's word): livery-ws665-1 (Livery's 1a1348
 - reds-b12s-1: REDS B12S 1 DONE on 626a7daef: PASS 13 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 of 15 -> claude/ci-results-reds-b12s-1
 - reds-b12s-1 (* A0 REDS, urgent): DONE 13:37Z 27 Dec on 626a7daef (v3 + the b12 cowl fix; flight_core body-sha256 7d3e4d33f5ac8ec5): PASS 13 / FAIL 0 / NO VERDICT 0 (CRASHCAM, CABINFAR, DMGWALL, DMGSKIN, DMGWRECK, DMGCOMPOSITE, DMGSETTLE, DMGLOOK, DMGUPLOAD, DMGFALL, DMGINST, DMGOCCUPANT, DMGPOD); DMGGLASS SKIPPED-BROWSER; DMGHEAL not run (A0: deform-b12c read it) -> claude/ci-results-reds-b12s-1 @dbf2c5b
 - reds-v3c-6 (* A0 REDS): HANDED OVER 13:56Z 27 Dec (A0: W7 runs the front as reds-v3c-6f, W3 the back as 6b): BUILT FAIL (sources-only tree), COMMITHYGIENE PASS; gate line 4 cut with no verdict -> claude/ci-results-reds-v3c-6
+- fc-bootbisect-1 (* A0 REDS): DONE 14:13Z 27 Dec, 6 points: boot/garage:aircraft world.terrainH 2952 -> 3136 and world.grHeight 505 -> 542 both first at P9 97f60c686e (Merge claude/ready/pilotreds-1-recut-5, Pilot); last good P8 96ec1b2c78; --compare P8 P9 pushed -> claude/ci-results-fc-bootbisect-1 @2bf32c5
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
