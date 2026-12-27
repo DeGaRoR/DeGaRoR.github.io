@@ -1,0 +1,7 @@
+HEAD b48dfb27fc parent 9c70e2515b solver 71042388c6
+build rc 0 14:50:45
+  P1 gates rc 1 15:41:02
+  eqv cure 1/4 rc 0 15:49:47 67 lines
+  eqv cure 0/4 rc 0 15:51:05 67 lines
+  eqv cure 3/4 rc 0 15:59:13 67 lines
+  eqv cure 2/4 rc 0 16:00:16 67 lines

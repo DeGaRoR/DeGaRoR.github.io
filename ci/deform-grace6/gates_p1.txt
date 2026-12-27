@@ -1,0 +1,746 @@
+[run_gates] 0/9 jobs done · running DMGDRIVE 30 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 60 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 90 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 120 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 150 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 180 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 210 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 240 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 270 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 300 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 330 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 360 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 390 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 420 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 450 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 480 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 510 s
+[run_gates] 0/9 jobs done · running DMGDRIVE 541 s
+[run_gates] 1/9 jobs done · running ULTRALIGHT 8 s, FLEX/0 8 s
+[run_gates] 1/9 jobs done · running ULTRALIGHT 38 s, FLEX/0 38 s
+[run_gates] 1/9 jobs done · running ULTRALIGHT 68 s, FLEX/0 68 s
+[run_gates] 1/9 jobs done · running ULTRALIGHT 98 s, FLEX/0 98 s
+[run_gates] 1/9 jobs done · running ULTRALIGHT 128 s, FLEX/0 128 s
+[run_gates] 2/9 jobs done · running ULTRALIGHT 158 s, FLEX/1 16 s
+[run_gates] 2/9 jobs done · running ULTRALIGHT 188 s, FLEX/1 46 s
+[run_gates] 2/9 jobs done · running ULTRALIGHT 218 s, FLEX/1 76 s
+[run_gates] 3/9 jobs done · running ULTRALIGHT 248 s, FLEX/2 5 s
+[run_gates] 3/9 jobs done · running ULTRALIGHT 278 s, FLEX/2 35 s
+[run_gates] 3/9 jobs done · running ULTRALIGHT 308 s, FLEX/2 65 s
+[run_gates] 3/9 jobs done · running ULTRALIGHT 338 s, FLEX/2 95 s
+[run_gates] 3/9 jobs done · running ULTRALIGHT 368 s, FLEX/2 125 s
+[run_gates] 4/9 jobs done · running ULTRALIGHT 398 s
+[run_gates] 4/9 jobs done · running ULTRALIGHT 428 s
+[run_gates] 4/9 jobs done · running ULTRALIGHT 458 s
+[run_gates] 4/9 jobs done · running ULTRALIGHT 488 s
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27921 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: {"time":3,"act":"manual"}, ul false)
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+[run_gates] 5/9 jobs done · running STANDYIELD/0 20 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 50 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 80 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 110 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 140 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 170 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 200 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 230 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 260 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 290 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 320 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 350 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 380 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 410 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 440 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 470 s
+[run_gates] 5/9 jobs done · running STANDYIELD/0 500 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 17 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 47 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 78 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 108 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 138 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 168 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 198 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 228 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 258 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 288 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 318 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 348 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 378 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 408 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 438 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 468 s
+[run_gates] 6/9 jobs done · running STANDYIELD/1 498 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 29 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 59 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 89 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 119 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 149 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 179 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 209 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 239 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 269 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 299 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 329 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 359 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 389 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 419 s
+[run_gates] 7/9 jobs done · running STANDYIELD/2 449 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 4 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 34 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 64 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 94 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 124 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 154 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 184 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 214 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 244 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 274 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 304 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 334 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 364 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 394 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 424 s
+[run_gates] 8/9 jobs done · running STANDYIELD/3 454 s
+=== STANDYIELD ===
+--- shard 0/4 (512.8 s) ---
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 0/4]
+  ok     list:1 cub_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:1 cub_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+  ok     list:10 tigermoth_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.76 m/s) - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:10 tigermoth_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.76 m/s) - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.24 m/s) - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:41 superpetrel_V4_2.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.24 m/s) - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-11-08.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-11-08.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.84 m/s) - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-11-08.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:50 cessna172r_2026-11-08.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.84 m/s) - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.57 m/s) - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:6 Twin_busher_floats_4b.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.57 m/s) - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.98 m/s) - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:21 build_v8_pusher_2026-09-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.98 m/s) - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [raw]: a normal landing (1.0 m/s sink at V_S0 27.84 m/s) - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:56 skymaster_2026-12-21.json [certificate]: a normal landing (1.0 m/s sink at V_S0 27.84 m/s) - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.36 m/s) - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:97 ls4_2026-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.36 m/s) - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.90 m/s) - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:106 spitfire_wip_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.90 m/s) - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.28 m/s) - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:113 cessna_stol_2026-12-07.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.28 m/s) - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:126 baron_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 0/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 0/4: 11 of 44 heavy jobs
+--- shard 1/4 (499.3 s) ---
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 1/4]
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+  ok     list:11 camel_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 12015 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+  ok     list:128 twin_otter_v2_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.70 m/s) - 0 yields, 0 breaks (first ENGL-WR (fus, fitting) at 12.13 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 12015 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+  ok     list:128 twin_otter_v2_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.70 m/s) - 0 yields, 0 breaks (first ENGL-WR (fus, fitting) at 12.13 s)
+  ok     every listed plane of this run was flown: 11 of 11 [shard 1/4]
+GATE STANDYIELD: FAIL (2)
+[stderr]
+SHARD 1/4: 11 of 44 heavy jobs
+(exit code 1)
+--- shard 2/4 (475.2 s) ---
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 2/4]
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:8 chinook_modified_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.80 m/s) - 0 yields, 0 breaks
+  ok     NEG list:8 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (1714 yields after frame 240, first at frame 254 S1BL-S2TL (fus, opening))
+  ok     list:12 dc3_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 30.67 m/s) - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:12 dc3_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 30.67 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:54 ruckus_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 12.70 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:7 rufus_2026-10-18_certified.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.88 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:17 ugly_bi.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.98 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:23 B-ITES.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.59 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [raw]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:57 pc6_drafting_2026-11-11.json [certificate]: a normal landing (1.0 m/s sink at V_S0 21.10 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:104 lazair_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.39 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.13 m/s) - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:109 pa28_cherokee_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.13 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:124 blue_plane_4_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 29.29 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 2/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 2/4: 11 of 44 heavy jobs
+--- shard 3/4 (468.6 s) ---
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 3/4]
+  ok     list:9 stearman_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:9 stearman_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.00 m/s) - 0 yields, 0 breaks
+  ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:25 pa18_floats_2026-10-23.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.71 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [raw]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:47 carbon_cub_ss.json [certificate]: a normal landing (1.0 m/s sink at V_S0 15.28 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:26 cub_2026-09-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.38 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:18 mosquito.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.93 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [raw]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:27 build_v7_ultralight_2026-09-05_floats.json [certificate]: a normal landing (1.0 m/s sink at V_S0 14.10 m/s) - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [raw]: a normal landing (1.0 m/s sink at V_S0 23.44 m/s) - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:58 pc6_floats_2026-11-13.json [certificate]: a normal landing (1.0 m/s sink at V_S0 23.44 m/s) - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 16.62 m/s) - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:105 minimax_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 16.62 m/s) - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.07 m/s) - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:111 risen_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.07 m/s) - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.91 m/s) - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:125 the_bee_2026-12-21.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.91 m/s) - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 3/4]
+GATE STANDYIELD: PASS
+[stderr]
+SHARD 3/4: 11 of 44 heavy jobs
+=== DMGDRIVE ===
+1. THE BANDS AND THE TIERS (the laws, 33_drive.js)
+  ok    the engine 8.0 % over its maximum for 30 s reaches 'logged' (want 'logged'; dose 0.00) - SB 369: up to 10 % - no action, a logbook entry [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 2 s reaches 'inspect' (want 'inspect'; dose 0.00) - SB 369: 10-20 % - the prop off, the flange's run-out, the valve train [as recalled - A0 to open]
+  ok    the engine 15.0 % over its maximum for 0.5 s reaches 'none' (want 'none'; dose 0.00) - the 1 s filter (a frame's tick is not an overspeed: nothing logged, the peak kept) [GAME - no source]
+  ok    the engine 25.0 % over its maximum for 1.5 s reaches 'overhaul' (want 'overhaul'; dose 0.00) - SB 369: past 20 % - the engine overhauled [as recalled - A0 to open]
+  ok    the engine 35.0 % over its maximum for 2 s reaches 'overhaul' (want 'overhaul'; dose 0.20) - the failure dose 0.20 < 0.25 [GAME - no source]
+  ok    the engine 35.0 % over its maximum for 3 s reaches 'failed' (want 'failed'; dose 0.30) - the failure dose 0.30 >= 0.25: a thrown rod / valve [GAME - no source]
+  ok    the engine 50.0 % over its maximum for 1.05 s reaches 'failed' (want 'failed'; dose 0.26) - 50 % over for 1 s [GAME - no source]
+  (Lycoming Service Bulletin No. 369 family (engine inspection after overspeed; current letter not recalled))
+  ok    23.361(c): 4 cylinders -> limit torque = mean x 2 [as recalled - A0 to open]
+  ok    23.361(c): 3 cylinders -> limit torque = mean x 3 [as recalled - A0 to open]
+  ok    23.361(c): 2 cylinders -> limit torque = mean x 4 [as recalled - A0 to open]
+  ok    23.361(c): 6 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): 9 cylinders -> limit torque = mean x 1.33 [as recalled - A0 to open]
+  ok    23.361(c): a turboprop -> limit torque = mean x 1.25 [as recalled - A0 to open]
+  ok    a strike 2 % into the disc (soft, tip 200 m/s, the blade's 120): brush - tips dressed on the ground (no separation on a soft brush) [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 80 m/s, the blade's 120): bent - a bite of 10 % into the ground at idle: bent [GAME - no source]
+  ok    a strike 30 % into the disc (soft, tip 80 m/s, the blade's 120): stoppage - 30 %: the prop stopped (SB 533's sudden stoppage) [GAME - no source]
+  ok    a strike 10 % into the disc (rigid, tip 80 m/s, the blade's 120): stoppage - a trunk 10 % into the disc stops it [GAME - no source]
+  ok    a strike 20 % into the disc (water, tip 80 m/s, the blade's 120): bent - the water gives: bent at 20 % [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 211 m/s, the blade's 120): separation - a wood tip grazing a trunk at full power breaks off [GAME - no source]
+  ok    a strike 3 % into the disc (rigid, tip 150 m/s, the blade's 200): brush - an alloy tip at 150 m/s only dents [GAME - no source]
+  ok    a strike 10 % into the disc (soft, tip 211 m/s, the blade's 120): separation - wood into the ground at full power: a blade breaks [GAME - no source]
+  ok    a strike 5 % into the disc (water, tip 150 m/s, the blade's 120): bent - carbon into the water at 150 m/s bends (the water gives: 1.6 x the tip speed) [GAME - no source]
+  ok    a strike 100 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): separation - a wood prop at idle into a trunk: its blades break (the engine stops; the hub stays on its flange) [as recalled - A0 to open]
+  ok    a strike 100 % into the disc (rigid, tip 13 m/s, the blade's 120, eR 0.5): stoppage - a wood prop barely turning (eR 0.5) into a trunk stops whole [as recalled - A0 to open]
+  ok    a strike 3 % into the disc (rigid, tip 65 m/s, the blade's 120, eR 24.7): brush - a wood tip grazing a trunk at idle: a brush still (the energy grades past the brush only) [as recalled - A0 to open]
+  ok    a strike 6 % into the disc (hard, tip 80 m/s, the blade's 200): stoppage - an alloy prop 6 % into the paving at idle: stopped (soft ground: bent) [GAME - no source]
+  ok    a strike 3 % into the disc (hard, tip 236 m/s, the blade's 200): brush - a tip grazing the paving: a brush [GAME - no source]
+  ok    a strike 6 % into the disc (hard, tip 236 m/s, the blade's 200): separation - the 172 at full power 6 % into the runway: a blade lost - and it stops (the stop at 4 % on hard ground) [GAME - no source]
+(563 s, 6 builds; damage on, on the certificate)
+Cub:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.17 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.71 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.76 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.72 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.17 m/s, throttle 0.68): 2085 rpm against 2300 (-9.4 %), tip Mach 0.65 -> 'none' - no exceedance
+  ok    VNE idle (52.17 m/s, throttle 0.00): 1298 rpm against 2300 (-43.6 %), tip Mach 0.42 -> 'none' - no exceedance
+  ok    VNE off (52.17 m/s, throttle 0.00): 1133 rpm against 2300 (-50.8 %), tip Mach 0.38 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.08 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.18 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.20 R, tip 111 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 128 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 212 m/s): a blade breaks off and the prop turns on short of it - 30.73 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 2.28 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 64 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.14 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.14 of its yield, MNTTR-S0TR) and lets go at 7.37 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTBL-S0BL) and lets go at 23.27 x it (MNTBL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTBR-S0BR) and lets go at 23.27 x it (MNTBR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 11.83 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 11.83 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0TL) and lets go at 7.98 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0TR) and lets go at 7.98 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.38, pitch 2.10 rad/s (2.10 x 23.371's) - the mount at 0.14 of its certified yield (MNTTR-S0TR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2194 rpm, the disc's least clearance 0.24 m
+  ok    a 4.07 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.24 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.16 R), the engine stopped, a teardown owed)
+Jodel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (60.79 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.69 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (74.30 m/s, throttle 1.00): 2300 rpm against 2300 (0.0 %), tip Mach 0.70 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (60.79 m/s, throttle 0.69): 2049 rpm against 2300 (-10.9 %), tip Mach 0.62 -> 'none' - no exceedance
+  ok    VNE idle (60.79 m/s, throttle 0.00): 1227 rpm against 2300 (-46.7 %), tip Mach 0.40 -> 'none' - no exceedance
+  ok    VNE off (60.79 m/s, throttle 0.00): 1051 rpm against 2300 (-54.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.03 s in, the strike 0.10 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.16 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.05 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.19 R, tip 106 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 107 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'separation' (tip 122 m/s: the blades broke off), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2116 rpm, tip 203 m/s): a blade breaks off and the prop turns on short of it - 26.46 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 3.43 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (644 rpm, tip 62 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 402.73 N m (mean 201.37 x 1 through the reduction x 2, 4 cylinders); the prop's I 0.94 kg m2 at 240.86 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.12 of its yield, MNTTR-S0TR) and lets go at 8.58 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.04 of its yield, MNTTL-S0TL) and lets go at 24.03 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.04 of its yield, MNTTR-S0TR) and lets go at 24.03 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.52 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.52 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0TL) and lets go at 9.29 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0TR) and lets go at 9.29 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.20, pitch 2.61 rad/s (2.61 x 23.371's) - the mount at 0.13 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2175 rpm, the disc's least clearance 0.19 m
+  ok    a 3.92 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.19 m
+  ok    (and the classic: FULL brakes from 12 m/s stand the taildragger on its nose - 'stoppage' (bite 0.17 R), the engine stopped, a teardown owed)
+metal Cessna:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (84.33 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.78 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (103.07 m/s, throttle 1.00): 2450 rpm against 2450 (0.0 %), tip Mach 0.80 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (84.33 m/s, throttle 0.70): 2265 rpm against 2450 (-7.6 %), tip Mach 0.73 -> 'none' - no exceedance
+  ok    VNE idle (84.33 m/s, throttle 0.00): 1421 rpm against 2450 (-42.0 %), tip Mach 0.50 -> 'none' - no exceedance
+  ok    VNE off (84.33 m/s, throttle 0.00): 1249 rpm against 2450 (-49.0 %), tip Mach 0.45 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    a nose-over at 2 m/s: the disc meets the ground 0.02 s in, the strike 0.07 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.17 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 4 m/s: the disc meets the ground 0.02 s in, the strike 0.03 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.21 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a nose-over at 8 m/s: the disc meets the ground 0.02 s in, the strike 0.02 s (the base: only once the nose's nodes did; the window + the surface allowance, 10 cm dug at V) - 'stoppage' (bite 0.26 R, tip 118 m/s), the engine stopped, a teardown owed
+  ok    a brush (2 cm of soil past the turf's 10 cm, the surface allowance): 'brush', the engine runs on, a teardown still owed (SB 533: any strike that needs the prop repaired)
+  ok    a trunk in the disc at 3 m/s (0.75 m across the nose, clear of the spinner - G2035): 'stoppage' (tip 136 m/s), the engine stopped (a sudden stoppage)
+  ok    a trunk grazing the tips (3 cm) at full power (2254 rpm, tip 225 m/s): a blade breaks off and the prop turns on short of it - 60.47 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 8.92 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (686 rpm, tip 68 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 922.71 N m (mean 461.35 x 1 through the reduction x 2, 4 cylinders); the prop's I 1.97 kg m2 at 256.56 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.09 of its yield, MNTTR-S0BR) and lets go at 11.56 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.02 of its yield, MNTTL-S0BL) and lets go at 45.38 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.02 of its yield, MNTTR-S0BR) and lets go at 45.38 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TL) and lets go at 12.56 x it (MNTTR-S0TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TR) and lets go at 12.56 x it (MNTTL-S0TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.08 of its yield, MNTTL-S0TL) and lets go at 12.27 x it (MNTTL-S0TL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.08 of its yield, MNTTR-S0TR) and lets go at 12.27 x it (MNTTR-S0TR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.05, pitch 3.27 rad/s (3.27 x 23.371's) - the mount at 0.15 of its certified yield (MNTBL-S0BL; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2331 rpm, the disc's least clearance 0.22 m
+  ok    a 4.62 g pull at full power: no strike, no exceedance
+  ok    half brakes from 12 m/s (the nose dips): no strike - the disc's least clearance 0.22 m
+Cessna floats:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (79.19 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.87 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (96.78 m/s, throttle 1.00): 2575 rpm against 2575 (0.0 %), tip Mach 0.88 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (79.19 m/s, throttle 0.69): 2330 rpm against 2575 (-9.5 %), tip Mach 0.79 -> 'none' - no exceedance
+  ok    VNE idle (79.19 m/s, throttle 0.00): 1430 rpm against 2575 (-44.5 %), tip Mach 0.52 -> 'none' - no exceedance
+  ok    VNE off (79.19 m/s, throttle 0.00): 1242 rpm against 2575 (-51.8 %), tip Mach 0.47 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc clears the water by 0.36 m - no strike, the engine running
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the Cessna on floats, a trunk grazing the tips at full power (2369 rpm): a blade breaks off, 87.83 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398; opened 2026-10-25 by HYDRO-TRIM G3448]
+  ok    the same graze at idle (721 rpm, tip 78 m/s): 'brush', the engine runs, the mount holds
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 863.15 N m (mean 648.98 x 1 through the reduction x 1.33, 6 cylinders); the prop's I 2.80 kg m2 at 269.65 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, MNTTR-S0BR) and lets go at 6.54 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.05 of its yield, MNTTL-S0BL) and lets go at 20.86 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.05 of its yield, MNTTR-S0BR) and lets go at 20.86 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.13 of its yield, MNTTL-S0BL) and lets go at 7.45 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.13 of its yield, MNTTR-S0BR) and lets go at 7.45 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.11 of its yield, MNTTL-S0BL) and lets go at 8.80 x it (MNTTL-S0BL: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.11 of its yield, MNTTR-S0BR) and lets go at 8.80 x it (MNTTR-S0BR: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.40, pitch 1.57 rad/s (1.57 x 23.371's) - the mount at 0.11 of its certified yield (MNTTR-S0BR; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 2450 rpm, the disc's least clearance 0.50 m
+  ok    a 4.74 g pull at full power: no strike, no exceedance
+twin floatplane:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (52.25 m/s, throttle 1.00): 6495 rpm against 6800 (-4.5 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (63.86 m/s, throttle 1.00): 6500 rpm against 6800 (-4.4 %), tip Mach 0.77 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (52.25 m/s, throttle 0.55): 5307 rpm against 6800 (-22.0 %), tip Mach 0.63 -> 'none' - no exceedance
+  ok    VNE idle (52.25 m/s, throttle 0.00): 3299 rpm against 6800 (-51.5 %), tip Mach 0.41 -> 'none' - no exceedance
+  ok    VNE off (52.25 m/s, throttle 0.00): 2769 rpm against 6800 (-59.3 %), tip Mach 0.35 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'bent', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  OPEN  the twin on floats, a trunk grazing the tips at full power (2282 rpm): a blade breaks off, 23.84 kN of imbalance, the mount holds; first to go: nothing [owner Deform G2398, opened 2026-10-08]
+  ok    the same graze at idle (695 rpm, tip 69 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (9860 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 739.03 N m (mean 70.52 x 2.62 through the reduction x 4, 2 cylinders); the prop's I 0.76 kg m2 at 259.80 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.25 of its yield, CGE-WF) and lets go at 3.96 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.06 of its yield, CGE-WF) and lets go at 17.82 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.22 of its yield, CGE-WF) and lets go at 4.49 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.20 of its yield, CGE-WF) and lets go at 4.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.86, pitch 3.10 rad/s (3.10 x 23.371's) - the mount at 0.40 of its certified yield (MNTR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 6164 rpm, the disc's least clearance 0.40 m
+  ok    a 5.00 g pull at full power: no strike, no exceedance
+Super Petrel:
+2. THE DIVES (Lycoming Service Bulletin No. 369 family)
+  ok    VNE full (64.76 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.63 -> 'none' [as recalled - A0 to open]
+  ok    1.1 VD full (79.15 m/s, throttle 1.00): 5800 rpm against 5800 (0.0 %), tip Mach 0.65 -> 'none' [as recalled - A0 to open]
+  ok    VNE cruise (64.76 m/s, throttle 0.68): 5071 rpm against 5800 (-12.6 %), tip Mach 0.56 -> 'none' - no exceedance
+  ok    VNE idle (64.76 m/s, throttle 0.00): 2949 rpm against 5800 (-49.2 %), tip Mach 0.36 -> 'none' - no exceedance
+  ok    VNE off (64.76 m/s, throttle 0.00): 2476 rpm against 5800 (-57.3 %), tip Mach 0.32 -> 'none' - no exceedance
+3. THE STRIKES (Lycoming Service Bulletin No. 533 family: any strike -> a teardown) [as recalled - A0 to open]
+  ok    the bow digging in at 90 km/h, 5 m/s, 20 deg (the ordinary water case): the disc strikes the WATER (the base: no strike on water at all) - 'stoppage', the engine stopped
+  ok    the bow digging in at 150 km/h, 10 m/s, 60 deg (TREECRASH's severe nose-in): the disc strikes the WATER - 'stoppage', the engine stopped
+  ok    a trunk grazing the tips (3 cm) at full power (2196 rpm, tip 184 m/s): a blade breaks off and the prop turns on short of it - 11.87 kN of imbalance (m e w^2) - the mount holds, the engine shakes (ENGINE-LUMP) [GAME - no source]
+  ok      ... and the prop never turns on through the trunk: after the blade breaks (3.00 cm bite) the trunk reaching past it + 1 cm (deepest 1.34 cm, one frame of the shaking hub) stops it 1 frame(s) later (the next frame at the latest)
+  ok    the same graze at idle (668 rpm, tip 56 m/s): 'brush', the engine runs, the mount holds
+  ok    4. the gearbox (Rotax 582 (B / C / E gearbox) and 912 Maintenance Manuals [as recalled - A0 to open]): a stoppage at full power shears the drive - the engine runs away unloaded (8410 rpm, 45.0 %) and throws a rod 1.27 s later [GAME - no source]
+  ok    4. a stoppage at idle: the engine stops ('separation'), the gearbox marked for its inspection (Rotax's manual after a strike) [as recalled - A0 to open]
+5. THE MOUNT (23.361 / .363 / .371 as certificate cases; the stamped members) [as recalled - A0 to open]
+  --    the limit torque 588.12 N m (mean 121.01 x 2.43 through the reduction x 2, 4 cylinders); the prop's I 0.51 kg m2 at 249.95 rad/s; the drive cases govern none of the mount members' limits
+  ok    torque361: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.72 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    side363R: the mount holds it with no set (worst 0.03 of its yield, CGE-WF) and lets go at 30.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    side363L: the mount holds it with no set (worst 0.03 of its yield, CGE-WF) and lets go at 30.90 x it (CGE-WF: past the ultimate, 1.5)
+  ok    gyro371a: the mount holds it with no set (worst 0.07 of its yield, ENGL-S3TL) and lets go at 15.04 x it (ENGL-S3TL: past the ultimate, 1.5)
+  ok    gyro371b: the mount holds it with no set (worst 0.07 of its yield, ENGR-S3TR) and lets go at 15.04 x it (ENGR-S3TR: past the ultimate, 1.5)
+  ok    gyro371c: the mount holds it with no set (worst 0.15 of its yield, ENGL-WF) and lets go at 6.46 x it (ENGL-WF: past the ultimate, 1.5)
+  ok    gyro371d: the mount holds it with no set (worst 0.15 of its yield, ENGR-WF) and lets go at 6.46 x it (ENGR-WF: past the ultimate, 1.5)
+  ok    the snap-roll entry (the controls full at V_A): yaw 1.18, pitch 2.77 rad/s (2.77 x 23.371's) - the mount at 0.20 of its certified yield (ENGR-WF; no gyroscopic couple in the flown sim: the certificate carries it)
+6. NORMAL OPERATIONS NEVER TOUCH IT
+  ok    the circuit (null, 340 s; the take-off at full power): no strike, no exceedance - the engine's peak 5477 rpm, the disc's least clearance 0.17 m
+  ok    a 3.66 g pull at full power: no strike, no exceedance
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+=== FLEX ===
+--- shard 0/3 (142.3 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 4130 tube + fabric semispan 5.00 m
+    tip deflection      0.28 % of semispan at 1 g      1.29 % at 3.8 g (EXTRAP)   slope   0.36 %/g   (n measured to 1.4)
+    cruise hold         0.28 % at n=0.98   peak-to-peak 0.02 %   twist 0.14 deg
+    torsion (static)    0.20 deg @200 N.m     0.40 @400   doubling 1.98x  linear
+    torsion (flight)    0.07 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.50 kN   peak strain   0.53 %   A 0.74 cm2   soft x  19 (x11..x149)   load/yield   10.3 %
+    gear     peak load     0.12 kN   peak strain   0.52 %   A 1.34 cm2   soft x 806 (x528..x3384)   load/yield    0.2 %
+    tail     peak load     0.72 kN   peak strain   0.51 %   A 0.16 cm2   soft x  16 (x5..x335)   load/yield    9.9 %
+    wing     peak load     4.12 kN   peak strain   0.16 %   A 0.79 cm2   soft x   3 (x1..x43)   load/yield   11.3 %
+    wire     peak load     2.92 kN   peak strain   0.17 %   A 0.20 cm2   soft x   2 (x2..x2)   load/yield   31.1 %
+  GEN carbon + epoxy     semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      0.97 % at 3.8 g (EXTRAP)   slope   0.25 %/g   (n measured to 1.3)
+    cruise hold         0.25 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -1.13 deg @200 N.m    -2.38 @400   doubling 2.11x  linear
+    torsion (flight)    0.06 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.29 kN   peak strain   0.70 %   A 1.10 cm2   soft x  25 (x12..x205)   load/yield    2.0 %
+    gear     peak load     0.19 kN   peak strain   0.21 %   A 2.45 cm2   soft x 377 (x245..x1571)   load/yield    0.1 %
+    tail     peak load     0.51 kN   peak strain   0.33 %   A 0.26 cm2   soft x  10 (x3..x213)   load/yield    1.3 %
+    wing     peak load     4.05 kN   peak strain   0.10 %   A 1.29 cm2   soft x   1 (x0..x27)   load/yield    2.1 %
+    wire     peak load     0.55 kN   peak strain   0.04 %   A 0.26 cm2   soft x   2 (x2..x2)   load/yield    1.4 %
+  GEN poles + ripstop: never reached cruise
+  softShell: does not reach cruise, as built: the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  stock                    semi  5.00 m  p3  tors   0.20 /   0.40  bend    0.1 %  doubling 1.98x
+  high cantilever          semi  5.00 m  p3  tors   0.40 /   0.82  bend    1.7 %  doubling 2.01x
+  low cantilever           semi  5.00 m  p3  tors   0.41 /   0.83  bend    1.7 %  doubling 1.99x
+  jodel crank              semi  5.00 m  p3  tors   0.23 /   0.47  bend    0.7 %  doubling 2.00x
+  c172ish hybrid           semi  5.00 m  p3  tors   0.36 /   0.72  bend    0.9 %  doubling 2.00x
+  strut panels 2           semi  6.50 m  p2  tors   0.30 /   0.60  bend    0.2 %  doubling 1.99x
+  cantilever span 14       semi  7.00 m  p3  tors   0.83 /   1.73  bend    2.0 %  doubling 2.08x
+  tubeFabric cantilever    semi  6.50 m  p3  tors   0.82 /   1.60  bend    1.9 %  doubling 1.95x
+  carbon cantilever        semi  6.50 m  p3  tors   0.72 /   1.42  bend    1.0 %  doubling 1.99x
+  softShell cantilever     semi  6.50 m  p3  tors  43.07 /  52.26  bend   39.4 %  doubling 1.21x
+  biplane I cantilever     semi  4.50 m  p3  tors   0.11 /   0.22  bend    0.8 %  doubling 2.01x
+  biplane flying wires only semi  4.50 m  p3  tors   0.10 /   0.20  bend    0.6 %  doubling 2.04x
+  12 of 12 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 0/3].
+  softShell cantilever: folds, as built (39.4 %): the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+  negative: 4 strut lower chords cut -> bend 90.6% (must exceed 8%)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the bending net can catch the hinge (strut chords cut -> fold)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (100.7 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN spruce + ply       semispan 5.00 m
+    tip deflection      0.60 % of semispan at 1 g      2.21 % at 3.8 g (EXTRAP)   slope   0.58 %/g   (n measured to 1.4)
+    cruise hold         0.57 % at n=0.98   peak-to-peak 0.00 %   twist 0.11 deg
+    torsion (static)    0.03 deg @200 N.m     0.05 @400   doubling 2.01x  linear
+    torsion (flight)    0.08 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.80 kN   peak strain   1.64 %   A 11.11 cm2   soft x  37 (x13..x343)   load/yield    8.8 %
+    gear     peak load     0.25 kN   peak strain   0.26 %   A 26.67 cm2   soft x 271 (x178..x1143)   load/yield    0.2 %
+    tail     peak load     0.44 kN   peak strain   0.58 %   A 2.58 cm2   soft x  10 (x3..x217)   load/yield    4.3 %
+    wing     peak load     4.59 kN   peak strain   0.28 %   A 12.89 cm2   soft x   2 (x0..x56)   load/yield    9.1 %
+    wire     peak load     0.53 kN   peak strain   0.05 %   A 2.58 cm2   soft x   2 (x2..x2)   load/yield    5.3 %
+  GEN 6061 tube + Dacron semispan 5.00 m
+    tip deflection      0.79 % of semispan at 1 g      2.97 % at 3.8 g (EXTRAP)   slope   0.78 %/g   (n measured to 1.3)
+    cruise hold         0.73 % at n=0.99   peak-to-peak 0.01 %   twist 0.37 deg
+    torsion (static)    0.42 deg @200 N.m     0.83 @400   doubling 1.96x  linear
+    torsion (flight)    0.36 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.45 kN   peak strain   1.03 %   A 1.56 cm2   soft x  23 (x9..x209)   load/yield    8.0 %
+    gear     peak load     0.13 kN   peak strain   0.92 %   A 2.78 cm2   soft x1130 (x761..x4621)   load/yield    0.2 %
+    tail     peak load     0.63 kN   peak strain   1.17 %   A 0.30 cm2   soft x  20 (x6..x418)   load/yield    7.8 %
+    wing     peak load     3.72 kN   peak strain   0.47 %   A 1.48 cm2   soft x   6 (x2..x107)   load/yield    9.1 %
+    wire     peak load     2.90 kN   peak strain   0.20 %   A 0.30 cm2   soft x   1 (x1..x1)   load/yield   35.5 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  cargo bay + 60 kg        semi  5.00 m  p3  tors   0.17 /   0.34  bend    0.1 %  doubling 1.98x
+  mid wing                 semi  5.00 m  p3  tors   0.41 /   0.82  bend    1.7 %  doubling 2.01x
+  parasol                  semi  5.00 m  p3  tors  -0.01 /  -0.03  bend    0.0 %  the root turns with the ring: the box, not the wing — not rated
+  crank + cantilever       semi  5.00 m  p3  tors   0.38 /   0.75  bend    1.7 %  doubling 1.99x
+  strut span 7             semi  3.50 m  p3  tors  -0.21 /  -0.43  bend    0.1 %  the root turns with the ring: the box, not the wing — not rated
+  strut panels 5           semi  6.50 m  p5  tors   0.59 /   1.18  bend    0.3 %  doubling 1.99x
+  cantilever panels 2      semi  6.50 m  p2  tors   1.22 /   2.45  bend    1.9 %  doubling 2.01x
+  wood cantilever          semi  6.50 m  p3  tors   0.17 /   0.34  bend    1.7 %  doubling 2.04x
+  aluTube cantilever       semi  6.50 m  p3  tors   1.87 /   3.76  bend    6.0 %  doubling 2.01x
+  biplane N + wires        semi  4.50 m  p3  tors   0.05 /   0.10  bend    0.2 %  doubling 2.00x
+  biplane panels 5         semi  4.50 m  p5  tors   0.03 /   0.06  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  8 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 1/3].
+  negative: 12 wires cut -> bend 0.81% (was 0.21%, must be 3x or more)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the wires carry the wing (wires cut -> bend x3 or more)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (131.0 s) ---
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 2024 alloy sheet   semispan 5.00 m
+    tip deflection      0.33 % of semispan at 1 g      1.19 % at 3.8 g (EXTRAP)   slope   0.31 %/g   (n measured to 1.4)
+    cruise hold         0.32 % at n=0.99   peak-to-peak 0.00 %   twist 0.03 deg
+    torsion (static)   -0.37 deg @200 N.m    -0.74 @400   doubling 2.01x  linear
+    torsion (flight)    0.04 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.85 kN   peak strain   1.05 %   A 1.80 cm2   soft x  31 (x20..x235)   load/yield    6.2 %
+    gear     peak load     0.17 kN   peak strain   0.22 %   A 3.96 cm2   soft x 313 (x202..x1328)   load/yield    0.1 %
+    tail     peak load     0.50 kN   peak strain   0.27 %   A 0.40 cm2   soft x   7 (x2..x138)   load/yield    3.6 %
+    wing     peak load     4.93 kN   peak strain   0.10 %   A 1.98 cm2   soft x   1 (x0..x18)   load/yield    7.2 %
+    wire     peak load     0.20 kN   peak strain   0.03 %   A 0.40 cm2   soft x   4 (x4..x4)   load/yield    1.5 %
+  GEN glass + epoxy      semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      1.01 % at 3.8 g (EXTRAP)   slope   0.26 %/g   (n measured to 1.4)
+    cruise hold         0.26 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -0.16 deg @200 N.m    -0.31 @400   doubling 2.02x  linear
+    torsion (flight)    0.05 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.68 kN   peak strain   0.75 %   A 2.00 cm2   soft x   6 (x3..x53)   load/yield    6.1 %
+    gear     peak load     0.25 kN   peak strain   0.14 %   A 4.37 cm2   soft x  47 (x30..x200)   load/yield    0.2 %
+    tail     peak load     0.39 kN   peak strain   0.69 %   A 0.45 cm2   soft x   3 (x1..x53)   load/yield    2.9 %
+    wing     peak load     4.74 kN   peak strain   0.11 %   A 2.26 cm2   soft x   0 (x0..x7)   load/yield    7.0 %
+    wire     peak load     0.47 kN   peak strain   0.03 %   A 0.45 cm2   soft x   1 (x1..x1)   load/yield    3.5 %
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  tricycle                 semi  5.00 m  p3  tors   0.21 /   0.41  bend    0.2 %  doubling 1.98x
+  low wing                 semi  5.00 m  p3  tors   0.19 /   0.38  bend    0.1 %  doubling 2.02x
+  winglet                  semi  5.00 m  p3  tors   0.25 /   0.49  bend    0.1 %  doubling 1.99x
+  crank + strut stations   semi  5.00 m  p3  tors   0.34 /   0.69  bend    0.8 %  doubling 2.00x
+  strut span 14            semi  7.00 m  p3  tors   0.64 /   1.28  bend    0.3 %  doubling 1.99x
+  cantilever span 7        semi  3.50 m  p3  tors  -0.10 /  -0.20  bend    1.2 %  the root turns with the ring: the box, not the wing — not rated
+  cantilever panels 5      semi  6.50 m  p5  tors   0.34 /   0.66  bend    2.6 %  doubling 1.94x
+  alloy cantilever         semi  6.50 m  p3  tors  -0.15 /  -0.11  bend    0.8 %  the root turns with the ring: the box, not the wing — not rated
+  glass cantilever         semi  6.50 m  p3  tors  -0.01 /  -0.01  bend    0.9 %  the root turns with the ring: the box, not the wing — not rated
+  sesquiplane              semi  4.50 m  p3  tors   0.00 /   0.00  bend    0.2 %  below the 0.05 deg floor — too stiff to rate
+  biplane 14 m             semi  7.00 m  p3  tors   0.31 /   0.63  bend    0.2 %  doubling 2.00x
+  7 of 11 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 2/3].
+
+TAIL ARM — the stab tips under the stab's 1 g share, the rest of the aeroplane on trestles
+  stock (conventional)               sag     4 mm   rise   1.55 % of 4.01 m   roll  2.88 deg   76 substeps
+  twin boom (matrix row)             sag     3 mm   rise   0.17 % of 3.58 m   roll  0.27 deg   103 substeps
+  twin boom (the user's fixture)     sag     4 mm   rise   0.26 % of 3.49 m   roll  0.43 deg   101 substeps
+  twin boom (the fixture, drawn root) sag     4 mm   rise   0.24 % of 4.04 m   roll  0.47 deg   100 substeps
+    negative: twin boom as a truss, twinBoomK 1, no tube sag   357 mm   rise  18.69 % of 3.58 m   roll 32.07 deg   103 substeps
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    tail arm: the stock tail is measured
+  ok    tail arm: the twin boom holds its tail (sag <= 40 mm, rise <= 2.5 %, roll <= 4 deg)
+  ok    tail arm: the twin boom does not buy its stiffness past 130 substeps
+  ok    tail arm: the tube factor is live (K 1 reads 3x softer in rise or roll)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+
+──────── summary ────────
+ULTRALIGHT PASS   498.5 s
+STANDYIELD FAIL   512.8 s  [4 shards]
+DMGDRIVE  PASS   562.8 s
+FLEX      PASS   142.3 s  [3 shards]
+total           1716.4 s
+wall            3017.1 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
