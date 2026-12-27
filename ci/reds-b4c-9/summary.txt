@@ -22,12 +22,12 @@ TANKMOUNT          PASS
 DMGHEAL            PASS
 BOATLAB            PASS
 WILGAGEAR          PASS
-DMGHULL            not run yet
-COOKRETRY          not run yet
-BENCHTORN          not run yet
-COVERIDLE          not run yet
-INTROSCENE         not run yet
-PHONELAND          not run yet
+DMGHULL            RUNNING
+COOKRETRY          RUNNING
+BENCHTORN          RUNNING
+COVERIDLE          RUNNING
+INTROSCENE         RUNNING
+PHONELAND          RUNNING
 VIEW               not run yet
 PILOTACT           not run yet
 PANELRULES         not run yet
