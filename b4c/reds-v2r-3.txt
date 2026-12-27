@@ -1,0 +1,10 @@
+# JOB reds-v2r-3: ref=4d9dceeeb906bd21095ee9be6b35cc4225ed1cac (claude/ci-input-brutus4-2 = Brutus-4 v2: 856f + slipball, twbig, retro2x, sunhz, crashcam+propdisc, 2 picture commits, noseanchor) - the gates that read the files v2 changes (solver, gen_spec, cage gear/gen/parts, cockpit, gps_face, gfx_settings, aa_resolve, prop_disc, sky_glare, dev_panel + the 6 changed gate files), re-read ON v2 ~61 min
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+node tools/build.js   # testing only, NEVER commit
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUD,SKISEL,TERRAINMATCH,COVERGROW,POSEHIDDEN,JOIN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGNOSE,GPSFACE,INTROSCENE,STOL,BEAMSIMD,DMGFALL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SLOPE,DMGGLASS,BUGBATCH,KTX2,DMGFABRIC,DASH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEOPARITY,HULL,SAILPLANE,FIN,KNIFE,SPITFIX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FRAMES,SHOULDER,STRUT,PROPFIT,PANEL,NODUMMY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOWNBAKE,EVENWAIT,WORKSHOP
