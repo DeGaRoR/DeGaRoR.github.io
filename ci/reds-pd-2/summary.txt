@@ -1,5 +1,5 @@
 reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 5 of 22 lines done; updated 05:41:00Z
+RUNNING (WORKER-10, its own container, one lane): 6 of 22 lines done; updated 05:47:14Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -10,9 +10,9 @@ STAGES PASS  | GATE STAGES: PASS
 TAILWHEEL FAIL  | GATE TAILWHEEL: FAIL (1)
     FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
 STRIPWORKER PASS  | GATE STRIPWORKER: PASS
-GFX pending (line 06)
-ATMO pending (line 06)
-DMGOCCUPANT pending (line 06)
+GFX PASS  | GATE GFX: PASS
+ATMO PASS  | GATE ATMO: PASS
+DMGOCCUPANT PASS  | GATE DMGOCCUPANT: PASS
 DRIVETRAFFIC pending (line 07)
 MUDLADDER pending (line 08)
 CONTRACTS pending (line 08)
@@ -69,4 +69,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   LIVERYFRAME SKIPPED-BROWSER
   UILAYER SKIPPED-BROWSER
 
-counts so far: PASS 5 / FAIL 1 / NO VERDICT 0 / SKIPPED 5
+counts so far: PASS 8 / FAIL 1 / NO VERDICT 0 / SKIPPED 5
