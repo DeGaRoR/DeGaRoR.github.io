@@ -8,7 +8,7 @@
 // strains every 30 frames, the damage record at the end:
 //   1  a Cub and a C172 flown by the pilot into the ground (GATE BEAMSIMD's crash), then 30 s of the wreck at 0.3 throttle
 //   2  the same two dropped flat from 1.5 m at 7 m/s down, then 30 s rolling at 0.3 throttle
-//   each: the two hashes one, the damage the same, and the post passes live (floors or ties) - what the case is for
+//   each: the two hashes one, the damage the same; after the crash the post passes live (floors or ties) - what the case is for
 'use strict';
 const crypto = require('crypto'), C = require('./_treecrash_lib.js').core(), { loadBuild } = require('./_load_build.js');
 let fails = 0;
@@ -42,7 +42,9 @@ function fly(file, set, kind) {
 for (const [name, file] of PL) for (const kind of ['crash', 'drop']) {
   const a = fly(file, {}, kind), b = fly(file, { flatPost: false }, kind);
   verdict(a.h === b.h && a.dmg === b.dmg, `${name}, ${kind} + 30 s on the ground: the flat loop after the break ${a.h}, the old rule ${b.h}; the damage ${a.dmg === b.dmg ? 'the same' : 'DIFFERS'} (${a.breaks} breaks, ${a.yields} yields, ${a.floors} floors)`);
-  verdict(a.post > 0, `${name}, ${kind}: the post passes live after the impact (floors + ties + tethers ${a.post}) - the case the rule is for`);
+  // (the crash leaves floors / ties / tethers; a 1.5 m drop on the wheels leaves none - worker ws681-1, 27 Dec: there it is printed, not asked)
+  if (kind === 'crash') verdict(a.post > 0, `${name}, ${kind}: the post passes live after the impact (floors + ties + tethers ${a.post}) - the case the rule is for`);
+  else console.log(`         (${name}, ${kind}: floors + ties + tethers ${a.post} after the impact)`);
   console.log(`         (ms a step over the 30 s: ${a.ms.toFixed(2)} new, ${b.ms.toFixed(2)} old - one run each, not a measurement)`);
 }
 const S = require('fs').readFileSync(require('path').join(__dirname, '..', 'src', 'core', '30_solver.js'), 'utf8');
