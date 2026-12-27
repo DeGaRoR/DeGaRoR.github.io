@@ -21,3 +21,4 @@ L20 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLANETHUMB
 L21 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFAST
 L22 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HANGARVIEW,PACE,PACECADENCE,ROUTES,FADES
 L23 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,ENGUNITS
+L24 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGSCUFF,SOFTGROUND
