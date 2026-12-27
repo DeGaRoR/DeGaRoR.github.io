@@ -1,3 +1,4 @@
 sha: 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f
 out: claude/ci-results-deform-b12b
 06:05:56 fresh detached worktree /workspace/wt-deform HEAD 1d23a62919fe2a3a3f5b660cc7dd7a2a7503d81f (run.sh itself checks out the cure 1ef02a4e56 -f, checks HEAD, then builds)
+06:40:11 PAUSED by A0 REDS' order (reds-tw-1 first, without a break): run.sh stopped during gate 5 (_dmg_crash_ui_check.js, cut, no verdict); deform-b12b reruns WHOLE from its start right after reds-tw-1 (run.sh has no resume), same worktree
