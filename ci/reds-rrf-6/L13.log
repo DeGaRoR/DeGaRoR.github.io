@@ -1,0 +1,17 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+# as listed: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS,COVERBOOT
+# HEAD 3774b173dfda0b20123646bda30abf49dc4914f7 checked; UTC start 2026-12-27T02:17:12Z
+=== COVERBOOT ===
+ok   1 nothing held till after the build threw (WORLD.afterBuildErrs() empty, no 'world: after the build' / 'cover ring:' line)  [0 recorded]
+ok   2 the cover ring's boot block ran to its end (the cliffs' api made) and the stand cards stay off by default (?stands=1 only)  [stand cards off, cliffs made]
+ok   3 the graphics menu reached the ring: GFX.reapply ran once the cover ring was made (G1460)  [1 call(s) after the ring]
+ok   4 no rock drawn twice: the cover ring keeps only the rocks under the rocks' ring's split  [rocks' ring on true, its split 0.6 m, the cover ring's 0.6 m]
+  at the start: cover ring 24515 inst, 201 live cells; rocks' ring 1149 inst, 577 live cells; stand cards none
+GATE COVERBOOT: PASS
+
+──────── summary ────────
+COVERBOOT PASS   275.6 s
+total            275.6 s
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T02:21:48Z; OOM kills during: 0
