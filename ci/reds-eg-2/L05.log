@@ -1,0 +1,448 @@
+[run_gates] 0/5 jobs done · running BENCHTORN 30 s, BENCH 30 s
+=== ATMO ===
+1. transmittance against numpy
+  ok   cell (0,0) r 6360.006 mu 0.9798: 0.9364 0.8628 0.7567 vs 0.9364 0.8628 0.7567 (0.000 %)
+  ok   cell (64,0) r 6360.006 mu 0.2497: 0.7761 0.5675 0.3407 vs 0.7761 0.5675 0.3407 (0.000 %)
+  ok   cell (128,0) r 6360.006 mu 0.1129: 0.5905 0.3128 0.1058 vs 0.5905 0.3128 0.1058 (0.000 %)
+  ok   cell (200,0) r 6360.006 mu 0.0381: 0.3137 0.0857 7.08e-3 vs 0.3137 0.0857 7.08e-3 (0.000 %)
+  ok   cell (255,0) r 6360.006 mu -0.0011: 0.0628 5.37e-3 2.56e-5 vs 0.0628 5.37e-3 2.56e-5 (0.000 %)
+  ok   cell (0,32) r 6385.937 mu 0.9582: 0.9937 0.9828 0.9887 vs 0.9937 0.9828 0.9887 (0.000 %)
+  ok   cell (128,32) r 6385.937 mu 0.0134: 0.8369 0.6138 0.7447 vs 0.8369 0.6138 0.7447 (0.000 %)
+  ok   cell (255,32) r 6385.937 mu -0.0897: 7.16e-3 7.14e-5 2.59e-9 vs 7.16e-3 7.14e-5 2.59e-9 (0.000 %)
+  ok   cell (0,63) r 6458.455 mu 0.2593: 1.0000 1.0000 1.0000 vs 1.0000 1.0000 1.0000 (0.000 %)
+  ok   cell (128,63) r 6458.455 mu -0.0864: 0.9997 0.9993 0.9983 vs 0.9997 0.9993 0.9983 (0.000 %)
+  ok   cell (255,63) r 6458.455 mu -0.1736: 9.28e-3 9.27e-5 4.63e-9 vs 9.28e-3 9.27e-5 4.63e-9 (0.000 %)
+  ok   cell (192,8) r 6361.778 mu 0.0224: 0.3533 0.0919 7.26e-3 vs 0.3533 0.0919 7.26e-3 (0.000 %)
+  ok   cell (40,16) r 6366.695 mu 0.2855: 0.9026 0.7728 0.6707 vs 0.9026 0.7728 0.6707 (0.000 %)
+  ok   sun at 90 deg: 0.9365 0.8629 0.7569 vs numpy 0.9377 0.8655 0.7610 (0.55 %, through the LUT)
+  ok   sun at 58.4 deg: 0.9273 0.8441 0.7259 vs numpy 0.9273 0.8440 0.7258 (0.01 %, through the LUT)
+  ok   sun at 33.4 deg: 0.8901 0.7699 0.6098 vs numpy 0.8900 0.7698 0.6097 (0.02 %, through the LUT)
+  ok   sun at 10.6 deg: 0.7129 0.4706 0.2369 vs numpy 0.7128 0.4704 0.2368 (0.06 %, through the LUT)
+  ok   sun at 5 deg: 0.5207 0.2393 0.0614 vs numpy 0.5205 0.2392 0.0613 (0.13 %, through the LUT)
+  ok   sun at 2 deg: 0.2961 0.0765 5.57e-3 vs numpy 0.2958 0.0764 5.55e-3 (0.39 %, through the LUT)
+  ok   sun at 0.5 deg: 0.1281 0.0168 2.37e-4 vs numpy 0.1278 0.0168 2.33e-4 (1.39 %, through the LUT, 5 % on the horizon row)
+  ok   sun at 0 deg: 0.0699 6.34e-3 3.53e-5 vs numpy 0.0697 6.29e-3 3.44e-5 (2.60 %, through the LUT, 5 % on the horizon row)
+2. single scatter along rays (multi-scatter off)
+  ok   16 rays within 3 % of numpy (worst 0.176 %)
+3. physical sanity
+  ok   zenith transmittance is red > green > blue and high: 0.9365 0.8629 0.7569
+  ok   a 2 deg sun path is red (R/B 53.1)
+  ok   the noon zenith is blue: 6.27e-3 0.0132 0.0307
+  ok   the noon horizon is brighter and whiter than the zenith: 0.0422 0.0640 0.0818
+  ok   the sky irradiance at noon is a tenth-ish of the sun on the ground: 7.9 %
+  ok   civil dusk is 9.8 stops under noon (7..12)
+  ok   astronomical night is dark: 2.75e-9
+  ok   multi-scatter is blue and bounded: 0.0178 0.0230 0.0337
+  ok   every LUT texel is finite
+  ok   turbidity 10 dims a low sun against 2.5: 0.264 vs 0.505
+4. the calibration
+  ok   sky_light calibrates
+  ok   alps 33.4 deg: sun x exposure = 2.576 vs the row's 2.8 x 0.92 = 2.576
+  ok   sunset 10.6 deg: sun x exposure = 3.127 vs the row's 2.75 x 1.12 = 3.080 (12 %)
+  ok   the 10.6 deg key is the sunset row's orange: 1.0000 0.6600 0.3323 (ffa652 = 1 0.65 0.32)
+  ok   the alps hemisphere 0.274 is reproduced
+  ok   the exposure schedule is monotone in elevation and 0 stops at 33 deg and above
+  ok   astronomical night opens 12..18 stops (NIGHT-BRIGHT, the user 4 Nov; was 12..16): 17.75
+5. the sources
+  ok   the dome is tone-mapped and encoded by three's own chunks
+  ok   the ground under the sky takes the multiple scattering at the sun's true cosine (a night ground is dark)
+  ok   the atmosphere overrides exactly the five fog/tonemapping chunks, in install(): SC.fog_pars_vertex SC.fog_vertex SC.fog_pars_fragment SC.fog_fragment SC.tonemapping_fragment
+  ok   the aerial perspective is spliced at the HEAD of tonemapping_fragment (before the tone map, in linear radiance)
+  ok   the aerial perspective is gated on the flag (it needs a sky to be under)
+  ok   the legacy display-space fog is GONE - no second path through the fog chunks
+  ok   fog_fragment is emptied rather than replaced
+  ok   mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it
+  ok   the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+  ok   a material's own hook runs after inject and the shader carries the atlas sampler
+  ok   a material with no hook of its own still takes the sampler
+  ok   the program cache key still tells one hook from another
+  ok   a hook copied from another material runs once and injects once
+  ok   the bare inject-only hook copied to another material stays one key (no atmo.inject+atmo.inject, one source linked twice)
+  ok   install() took the stand-in THREE
+  ok   the atmosphere's own programs are standalone (no hook of their own)
+  ok   the mist GLSL exists ONCE (the dome interpolates it, it does not carry a copy): 1
+  ok   the dome shader interpolates MIST_GLSL
+  ok   the field has a declared side: 256
+  ok   the field starts at x = AP_TILE: the columns BESIDE the clouds' tile, never over it
+  ok   the field sits in the tile's rows (y = AP_TILE_Y)
+  ok   the field fits the atlas's width
+  ok   the field fits the atlas's height
+  ok   the march is a function, not a sixth chunk
+  ok   mistODField lives INSIDE MIST_GLSL, so the dome and the cloud march inherit it
+  ok   mistApply takes the CLOSED FORM unless the march is asked for
+  ok   the step count is ZERO unless a field is baked AND relief is on - a missing field never takes the march
+  ok   uMist carries F2's three extra lanes
+  ok   every uApAtlas declaration is guarded, so a shader carrying both blocks declares it once (2 declarations, 2 guards)
+  ok   the dome binds the atlas it now samples
+  ok   the field dies with height (the boundary layer): the mist POOLS instead of draping over every shoulder
+  ok   render_world.js injects the aerial-perspective sampler in its own hooks (8 of 8)
+  ok   render_premises.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   props.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   lot_tex.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   site_ground.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   trees.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   cabin.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   aeroskin.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   the glass pane (an additive pass) takes no aerial perspective
+  ok   the world's fog is a sentinel under the atmosphere (USE_FOG on, the walls gone)
+  ok   the world sets the flag, the shed clears it
+  ok   render_world takes the atmosphere and applies the day through sky_light
+  ok   the exposure goes through light_rig's schedule and GFX.setExposure (a base, never read back)
+  ok   sky_light never compounds an exposure
+  ok   the T2.8 day draws its own 48 km: k 3.33 (3.33 = the pick of the user)
+  ok   a hazier day draws hazier: T4 4.47, T10 7.62
+  ok   humid air draws hazier (the column visibility of the day falls with rh): rh 0.95 8.12
+  ok   the dial: gain 1.5 is the ~5x summer (4.99)
+  ok   apK(1) on a rig forces the old picture
+  ok   apK('auto') gives it back to the weather
+  ok   seeT (the far plane, the quadrant cull, the visibility on the panel) sees the air the shader draws
+  ok   the splice takes the scaled haze
+  ok   the clouds take the same scale
+  ok   all three cloud passes wire uApK (an unwired uniform reads 0: no haze at all)
+  ok   the runway lights dim through the same air
+  ok   no reader left on the unscaled atlas
+9. NIGHT-SUN: the light seen
+  ok   the sun's light is whole down to -12 deg and none from -18 (the astronomical twilight), monotone: -15 deg 0.500
+  ok   the model's tail at -19.7 deg IS a red residual on the horizon (exposed 0.0038, red / blue 64): what the weight is for
+  ok   x the twilight's weight the sun adds nothing to the night sky at -19.7 deg
+  ok   the weight halves it at -15 deg and leaves the dusk alone (-9 deg: 0.501 as it was)
+  ok   skyIrradiance(.., E): 1 is the old number to the bit, the night's weight gives 0
+  ok   the hemisphere takes the sun's sky light through the twilight
+  ok   with no sun and no moon in the sky the floor keeps the night's own colour (a black hemisphere lit nothing)
+  ok   the mist's colour and the probe's cap take it
+  ok   the clouds' ambient and the veil take it
+  ok   the sky-view and the aerial-perspective tables take the sun's illuminance from the same weight (uESun, both passes wired)
+  ok   a disc is whole a radius over the horizon, half on it, gone a radius under; from 2 km the horizon dips 1.44 deg and the disc with it
+  ok   the dome draws each disc and its corona x the light seen (no ramp of its own through the horizon)
+  ok   the probe's dome holds the discs the EYE sees (its scene has no terrain) and re-bakes when the answer moves
+  ok   the screen's dome leaves its discs to the terrain drawn over them; the probe's takes the terrain's share
+  ok   the moon's key goes through the horizon on the sun's ramp (no moonlight from under it, no cut)
+  ok   the moon's key falls through the horizon and is 0 under -1.5 deg: 2.58e-7 > 5.47e-8 > 1.67e-8 > 0.00e+0
+  ok   the eye's terrain share and the glitter path's are walked for the moon too, the path x the disc over the water's horizon
+  ok   a key light under the water's horizon draws no glitter path (it answered 1: "nothing to hide")
+  ok   the water's direct highlight takes the key's visibility at every hour (the directional loop only: a lamp keeps 1)
+  ok   the flare takes the disc's share over the eye's horizon
+  ok   at night the sea reflects the moon's disc once, by its direct highlight: the probe's lookup round the moon is held to the sky's, never raised (0 by day: the branch is not taken)
+  ok   the night sea's sheen is at the user's pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye
+  ok   the probe's moon is at the moonlight's own level and colour (the user's pick); ?nightsun=0 keeps the dome's own disc
+  ok   the aurora is in the water's planar mirror: a second sphere of the SAME program (no added shader), in the mirror's sky pass for the one draw
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+=== BACKGUARD ===
+GATE BACKGUARD
+  ok   a player's browser: the guard is installed (on)
+  ok   no push at boot (Chrome's intervention skips a pre-input entry on Back)
+  ok   the first input pushes ONE sentinel on top of the game's entry
+  ok   later inputs push nothing more (1)
+  ok   before the game is up (no FLIGHT_PROBE: the welcome, the loading screen) nothing is armed
+  ok   a reload that kept the page on its sentinel adds none
+  ok   Back pops the sentinel and the box shows (popstate)
+  ok   Stay is the default (focused)
+  ok   the flight holds: the player's own Pause pressed (pause)
+  ok   the sentinel is back on top (Back once more lands here too)
+  ok   Stay hides the box
+  ok   Stay keeps the state: the flight resumes where it was (pause,resume)
+  ok   Stay leaves nothing: still on the game, no history move
+  ok   Back again opens it again
+  ok   Back once more while it is open = Stay (never a silent leave)
+  ok   the box again
+  ok   a key while it is open stops at the box (the flight never sees it)
+  ok   Esc = Stay
+  ok   keys reach the game again once it is closed
+  ok   Leave goes back past the sentinel and the game's entry to the page before (-2 -> back)
+  ok   the first-page fallback does not fire once the page has gone
+  ok   after Leave nothing asks any more (beforeunload passes)
+  ok   a game that was the tab's first page: Back still asks
+  ok   Leave on a first page replaces it with the referrer (https://degaror.github.io/)
+  ok   no referrer: the site's root (/)
+  ok   a flight the player paused: the box presses nothing
+  ok   ... and Stay leaves it paused
+  ok   the garage (Pause hidden: nothing runs): the box asks, presses nothing
+  ok   armed, no in-page click lately: beforeunload asks (the browser's own prompt)
+  ok   within 3 s of an in-page click (a settings reload, the update pill): it passes
+  ok   ... and asks again after
+  ok   Ctrl+R is never an in-page intent
+  ok   F5 is never an in-page intent
+  ok   never before the player's first input (not armed)
+  ok   NEGATIVE WELCOME.RIG: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE navigator.webdriver without welcome.js: no guard (off on a rig), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?nogate=1: no guard (off by ?nogate), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE ?backguard=0: no guard (off by ?backguard=0), 0 listeners, no push, Back leaves as before
+  ok   NEGATIVE a frame: no guard (off in a frame), 0 listeners, no push, Back leaves as before
+  ok   ?backguard=1 forces it on a rig that wants to test it
+  ok   a look-alike flag (?nogatex) is not ?nogate
+  ok   build.js: back_guard.js in the viewer scripts, before app.js (4 / 138)
+  ok   a top-edge card (fixed, under the safe area), never a centre card
+  ok   the garage's --ed-* tokens
+  ok   IBM Plex Sans upright: no serif, no italics
+  ok   the phone layout: the width inside 16 px gutters, 48 px buttons under html.phone
+  ok   draggable by its title line without card_drag.js
+  ok   a drag moves it (200px, 312px)
+  ok   with card_drag.js on the page: FLYDIY_DRAG.card(box, 'backGuard', its title line)
+  ok   no device test in the module (it asks WELCOME.RIG and html.phone - GATE GFX's rule)
+GATE BACKGUARD: PASS
+=== BENCH ===
+THE SHEET
+  ok   drawPlaque prints 71 literal rows
+  ok   every row has an explanation
+  ok   every section heading has its line
+  ok   the energy section's two headings are explained
+  ok   climb bound 0.5 m/s, red below it
+  ok   take-off run 500 / 1100 m
+  ok   static margin 0.05 / 0
+  ok   crosswind 4 / 2 m/s
+  ok   prop clearance 0.12 / 0.05 m
+  ok   the four loading corners left the plaque
+  ok   the bench check runs without the corners
+  ok   judge: climb
+  ok   judge: take-off run
+  ok   judge: static margin
+  ok   the band bar's marker stays on the bar and its zone is the judge's
+  ok   the marker moves monotonically with the value
+  ok   the sheet renders headings and rows
+  ok   a red row carries its fix in the hover text
+  ok   a judged row carries its band bar
+  ok   no row went unexplained
+THE WORD
+  ok   a new colour, a new finish and a new name keep the fingerprint
+  ok   a longer wing changes it
+  ok   a cage row changes it
+  ok   the hash is eight hex digits and stable
+  ok   FNV-1a reference values
+  ok   the cosmetic set is paint, finish, meta (+ ENGINE-COOLING's measured cooling)
+  ok   a tank hue, tint or finish keeps it
+  ok   the panel bezel keeps it
+  ok   the lights, who is aboard, a view toggle and a look row keep it
+  ok   a light switched on (the cabin flood, the nav lights) keeps it (G3449)
+  ok   a lamp taken out (li_floodFit) keeps it (G3780 R2: lamps fitted are minor)
+  ok   a smooth tundra tread (whSlick) keeps it (G3852: drawing only)
+  ok   whTread off its default still changes it (G3852: every file signed it)
+  ok   a cage row added at its default keeps it
+  ok   the key order keeps it
+  ok   a float printed to the last digit keeps it
+  ok   a cage row moved off its default changes it
+  ok   a row put back to its default changes it (it was moved)
+  ok   a vessel capacity changes it
+  ok   the systems fit keeps it (G3780 R2: avionics and instruments are minor)
+  ok   without defaults every row counts (a core-only caller)
+  ok   a box build switched to the arch hashes as it was certified on the box (G3451)
+  ok   an arch build through the switch hashes as before
+  ok   after the switch the dash is a look: the box picked again, or other legs, keep it
+  ok   a build born after the switch hashes as an arch build did, whatever dash it wears
+  ok   a cage from before the switch (no dashV) still hashes as it is (the box is not the arch there)
+  ok   through the switch a real cage row still changes it
+  ok   the scheme is named in the tag
+  ok   canonical JSON sorts keys at every depth
+  ok   fpNow reads the default aeroplane garage.js publishes
+  ok   another PHYSICS_V is the same f3 fingerprint (R3: an update never withdraws - the row is held and said older, USER 2 Dec: on demand only)
+  ok   the OLD f2 still folds the versions in
+  ok   M1: an f2 certificate of this body under ANY past version is recognised (and not one of another body)
+  ok   the dirty hook compares the major fingerprint, and an undone change restores (G3780 R4)
+  ok   the restore: held on the same aeroplane, held and said under another version (older: the press confirms it - USER 2 Dec: on demand only), an f2 of this body re-stamped (M1), an unstamped one withdrawn (M2)
+  ok   a withdrawn certificate is kept, struck through
+  ok   every settled result is dated
+  ok   BENCH_STATE carries the advised trim only from a live, accepted flight
+  ok   roll-out seeds the hand from the advised trim
+  ok   the pilot publishes the trim it held
+  ok   trim words in clicks of 0.02
+THE RULE
+  ok   f3: the major fingerprint and its five groups (4b6e77f7)
+  ok   keeps: a passenger aboard (T4)
+  ok   keeps: another pilot, the crew hidden (T5)
+  ok   keeps: a GPS and a radio (T6)
+  ok   keeps: the cargo and the fuel aboard
+  ok   keeps: the glazed area and the seats' stations (measured)
+  ok   keeps: the name, the registration and the paint
+  ok   keeps: the floats' station the join measures off the CG (T3) - and another float model is a change
+  ok   keeps: the belly pod fitted, resized and removed (a bolt-on, outside the certificate)
+  ok   the weight & balance line names no pod (the tanks or the seats changed)
+  ok   M1 with a pod: an f2 taken with the pod fitted, or before it was, is still this aeroplane
+  ok   M3 with a pod: the factory p1 signature, taken before or after the pod, still names this airframe
+  ok   withdraws and names it: the wing or the structure changed (structure)
+  ok   withdraws and names it: the engine or the propeller changed (engine)
+  ok   withdraws and names it: the landing gear changed (gear)
+  ok   withdraws and names it: the tail or the controls changed (tail)
+  ok   withdraws and names it: the tanks or the seats changed (wb)
+  ok   M3: procureFp is the bench's f3; a p1 signature of this spec under any version is recognised, another spec's is not
+  ok   DASH x f3: a cage saved after the dash switch hashes its certified dash on both paths (procureFp = the bench's f3; another dash keeps both)
+  ok   M4: an acceptance leg under the live f3 or one of its f2 aliases counts, another build's does not
+THE STRIP
+  ok   the phase strip knows all 24 pilot phases
+  ok   the crosswind leg is cruise, taxi and stopped map to their steps (A9: the ladder has its own card)
+  ok   every roundel of the strip draws on a stub context (RE-PINNED 6 Dec: two - USER 6 Dec: one bench check, two stickers)
+  ok   the master roundel still draws (an old save's; RETIRED 6 Dec - USER 6 Dec: one bench check, two stickers - never worn now): AIRWORTHY, 120 mm, on page 7
+  ok   USER 6 Dec: one bench check, two stickers - the AIRWORTHY master is retired: never placed on the aeroplane, its card never shown
+  ok   the master is dated by the last GATING certificate (a rating does not date it)
+  ok   a roundel is a disc with lettering round it
+  ok   USER 6 Dec: one bench check, two stickers - the strip is the bench check and the test flight; the four retired rows are no test of their own
+  ok   one sticker per declared test, and every test has one (two since USER 6 Dec: one bench check, two stickers; the belly pod's G2410 row, an option measured, wears none)
+  ok   120 mm roundels 15 mm apart: six make a 0.795 m strip, the two worn since USER 6 Dec: one bench check, two stickers a 0.255 m one
+  ok   no decal block = the rear fuselage under the registration
+  ok   the fin place (box side frame), fine-tuned, smaller, turned
+  ok   with a measured fin, the strip is centred on its chord 0.35 m under the top
+  ok   without a chord, hung short of the top's station
+  ok   the fin's fit: three worn stickers in one row, six in two rows of three, full size, every one inside the chord (3: 1 row(s); 6: 2 x 3)
+  ok   one row asked of a fin too short for it: the roundels shrink to fit, never past the edge
+  ok   no decal block = the master in the sticker row; on a place of its own, 120 mm, one roundel wide
+  ok   the master on the fin, fine-tuned, bigger, turned — on its own keys
+  ok   the master off hides the master and not the strip
+  ok   with a measured wing, the strip lies across the span on its chord station
+  ok   stickers shown off = no strip
+  ok   five named places, each with surfaces and a projection
+  ok   the sticker keys are decal defaults, so they ride finish.decals — the default place the fin, the spacing and the rows with their panel rows (WS-071)
+  ok   the master keys are decal defaults too (in the sticker row, 120 mm - WS-071), with their panel rows
+  ok   the panel has a stickers block and the finish view a heading for it
+  ok   the strip lives on atlas page 6 (0 reg, 1-2 images, 3-5 the kit)
+  ok   the shader has the strip's and the master's slots (22: LIVERY-10's ten layers, four texts, two stickers - GATE LIVERY10)
+  ok   aeroDecalsFor takes the stickers through the hook, with the decal block and the markings already placed (WS-071: kept clear of)
+  ok   the manifest carries plaque.js, stickers.js, bench_worker.js, bench.js and bench.css
+  ok   the editor can be asked to rebuild its decal list
+THE THREAD
+  ok   the worker imports this module and the core bundle, and names the rig and the ladder
+  ok   the page backend steps under a frame's budget
+  ok   the rig's thread is killed at every way out (5 sites), with terminate()
+  ok   the certificate fails on a break-up or the tip cap, never on the yield proxy
+  ok   WING-WORDS: no "yield proxy" and no "reported, not failed" on the plaque; one function says the load test
+  ok   WING-WORDS: a wing that bends 26.9 % reads 56 % of the stiffness it needs, 1.8 times stiffer (whole %, one decimal)
+  ok   WING-WORDS: a break reads the g it held as a share of the 5.7 g, and the part that went first
+  ok   WING-WORDS: a wing that gives way as a whole says so, and its stiffness share with it
+  ok   WING-WORDS: a held wing says both shares; over the old proxy it still asks the advisor, silently
+  ok   the fix line names rows that exist (fixation, construction, span), not a deeper spar
+  ok   the advisor's levers are the wing page's rows; thickness and spar stations are not offered (measured useless / worse)
+  ok   a cantilever aluminium wing is offered struts, carbon and a metre off — not aluminium again
+  ok   a wing that follows an aluminium fuselage is not offered aluminium either (genSurfKey decides)
+  ok   the advisor runs after the verdict through the bridge, line by line
+  ok   a lever line names the row and the share of what is required it buys (WING-WORDS)
+  ok   the test flight is a flown card: it hands off to the game
+  ok   an arrival on the pilot awards, with the landing run and the trim
+  ok   a refusal is a failed test with its reason
+  ok   an arrival by hand awards, and carries no trim reading
+  ok   logFlight hands every flight to the bench; the offscreen circuit is gone
+  ok   the game pilot publishes the trim it held (the advisor reads the real flight now)
+  ok   the director cuts on the phases and a framing pick ends it
+  ok   2x steps twice a frame (twice what the real time owes, G586), refuses floats, drops itself
+  ok   no watched test left: the crosswind ladder is gone, nothing is live (G3780)
+  ok   the crosswind line is the design check's rudder row against the plaque's bar, said and never withholding
+  ok   USER 6 Dec: one bench check, two stickers - the bench check is one press: quick (it waits for the hydroplane's run on a float build, settles at once otherwise)
+  ok   the wing line reads the solved case with the rig's own verdict rule (HELD, its numbers)
+  ok   a member that lets go still fails the bench check, its why said
+  ok   a tip past the 15 % cap at ultimate fails it, as the wing loading did
+  ok   the crosswind and the hot day are said (advisory): they never withhold the certificate
+  ok   on floats, the water take-off gates the bench check, and the fiche still finds it (results.hydro)
+  ok   the page runs the rig unpaced on the bench's thread (page fallback) and the water run to its end
+  ok   the probe publishes its rungs as they land (read-only)
+  ok   the plaque has the crosswind section, from the card's sheet
+  ok   the worker's run is the rig: same verdict, same tip (HELD, 1.022 %)
+THE FLIGHT
+  ok   the default garage build leaves LIFTOFF for CLIMB within 40 s of lifting off (10 s)
+  ok   it flies the whole circuit and stops: completed — ROLL LIFTOFF CLIMB CROSSWIND DOWNWIND BASE FINAL FLARE ROLLOUT STOPPED
+  ok   with a landing run (211 m)
+THE FIRST FLIGHT
+  ok   an unarmed arrival settles the flight certificate on the roll-out's fingerprint (4b6e77f7)
+  ok   the first arrival awards the flight quietly and a second changes nothing (0, then 0 cards)
+  ok   the reload restores it valid, with its first day
+  ok   R6: even an arrival fingerprinted out in the world (pre-G700) keeps its flight across the reload - the flight is the airframe's
+  ok   Rufus ships used: its flight awarded 2009-05-16, built 2009-04-25, 5 logged flights, 4.1 h
+  ok   ...restored, its flight holds (2009-05-16) and the player's first landing awards nothing (2009-05-16, 0 cards)
+  ok   a rebuild out in the world (the story's skip onto the final) supersedes nothing, and back in the garage the aeroplane holds (1, 1, 1 of 1 held)
+  ok   the guard is not vacuous: the same engine and propeller rows hashed in the garage supersede it (0 held)
+  ok   app.js hands the bench whether the page is in the garage
+  ok   under the roll-out screen a rebuild is fingerprinted only once the screen goes (1 held while held, 0 at rest), and nothing runs after it (0 running, 1 superseded)
+  ok   a major edit then the garage idle: 0 bench passes and every row outdated, the change named - USER 2 Dec: on demand only (0 passes, 1 outdated: "the aeroplane changed", timers left 0)
+  ok   the outdated row says so and asks for the press; an older version's row says so too (USER 2 Dec: on demand only)
+  ok   no re-run left in the bench (no scheduleRecheck, no recheckUpdate - USER 2 Dec: on demand only); the run queue still waits for a garage at rest
+  ok   an f2 stamp of THIS game version restores as it is; an older version's is held and marked older (USER 2 Dec: on demand only)
+  ok   in the garage the belly pod fitted, resized and removed supersedes nothing (1, 1, 1 of 1 held); a tank change does (0 held)
+  ok   app.js rollOut fingerprints the aeroplane before it closes the editor
+  ok   builds/rufus_2026-10-18_certified.json: its bench check holds, the design not failed (FLIES A CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: the test flight held too, so the page reads it passed - RE-PINNED 6 Dec, USER 6 Dec: one bench check, two stickers (the wing loading a line of the bench check) (FLEW THE CIRCUIT)
+  ok   builds/rufus_2026-10-18_certified.json: stamped under this game (f3, spec 10, physics 11; now 10, 11)
+  ok   builds/rufus_2026-10-18_certified.json: the plaque is the stamp recorded here (a2a02271, recorded a2a02271; flight awarded under 58f5a348)
+  ok   builds/rufus_2026-10-18_certified.json: the load door still builds the body that was stamped (1a66f8b1, recorded 1a66f8b1)
+
+170/170 checks
+GATE BENCH: PASS
+[run_gates] 4/5 jobs done · running BENCHTORN 60 s
+[run_gates] 4/5 jobs done · running BENCHTORN 90 s
+[run_gates] 4/5 jobs done · running BENCHTORN 120 s
+[run_gates] 4/5 jobs done · running BENCHTORN 150 s
+[run_gates] 4/5 jobs done · running BENCHTORN 180 s
+=== BENCHTORN ===
+builds/cub_2026-09-20_corrected.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/jodel_2026-09-20_corrected.json               HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/cessna172r_2026-11-08.json                    HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  bugReports/cessnaFloatsWOrks.json                    HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/build_v7_ultralight_2026-09-05.json   HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/superpetrel_V4_1.json     BROKE UP at 5.5 g, #280 wing compression; at 5.7 g 1 members past their limits (elastic)
+  builds/candidates/electric_trainer.json              BROKE UP at 4.5 g, #319 wing tension; at 5.7 g 5 members past their limits (elastic)
+  builds/candidates/pc6_drafting_2026-11-11.json       HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pc6_floats_2026-11-13.json         HELD — over yield; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/cub_chord160.json                  HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/jodel_geo.json                     HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/pa18_floats_chord160.json          HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/pa18_floats_2026-10-23.json                   HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/chinook_2026-09-21_corrected.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_std_2026-11-09.json         HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/ruckus_2026-11-09.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/dc3_2026-10.json                   HELD — over yield; at 5.7 g 4 members past their limits (elastic)
+  builds/candidates/tigermoth_2026-10.json             BROKE UP at 5.5 g, #475 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/camel_2026-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stearman_2026-10.json              BROKE UP at 4.1 g, #477 wire fitting tension; at 5.7 g 2 members past their limits (elastic)
+  builds/candidates/ls4_2026-11.json: no static answer (the static equilibrium did not converge (a mechanism in the wing: a slack or missing member)), not judged
+  tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/archaeopteryx_2026-11-10.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/superpetrel_V4_2.json              BROKE UP at 5.7 g, #348 wing bond compression; at 5.7 g 1 members past their limits (elastic)
+  tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/carbon_cub_ss.json                 HELD; at 5.7 g 0 members past their limits (elastic)
+  builds/candidates/stol_cub_showcase.json             HELD; at 5.7 g 0 members past their limits (elastic)
+  tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json HELD; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g, #0 planted fitting tension; at 5.7 g 0 members past their limits (elastic)
+  SELFTEST builds/cub_2026-09-20_corrected.json                 BROKE UP at 1 g; at 5.7 g 0 members past their limits (elastic)
+  selftest: the planted tear and collapse at 1 g caught
+  THREAD builds/cub_2026-09-20_corrected.json             HELD
+  THREAD builds/jodel_2026-09-20_corrected.json           HELD
+  THREAD builds/cessna172r_2026-11-08.json                HELD — over yield
+  THREAD bugReports/cessnaFloatsWOrks.json                HELD
+  THREAD tools/fixtures/build_v7_ultralight_2026-09-05.json HELD
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  THREAD tools/fixtures/test_copies/superpetrel_V4_1.json BROKE UP at 5.5 g
+  40 checks, 28 cards, 187 s
+GATE BENCHTORN: PASS
+=== BENCHREPORT ===
+ok   M1 the fixes are what withholds the certificate (safe fail, not proposed; a failed gating line); the rest are notes  [pitch.sm,line.load | aid.prop,aid.thrust,ctl.rudder]
+ok   M2 the head counts the fixes; a pass reads Ready for first flight  [2 fixes before first flight | Ready for first flight]
+ok   M3 the remedy is the model's own: the sized stabiliser first, its result split off, the options kept; the wing's hero a lever that held  [Grow the stabiliser ~42 % / margin 5 % / move the wing aft ~0.31 m | move ~18 kg forward 2 m (or 0.09 m of CG) ; Lift struts / held, the tip bends 4.1 %]
+ok   M4 every "Show me" names an editor part that exists
+ok   M5 the markup escapes what it prints, carries its buttons, and shows the fixes alone when there are any
+ok   S1 the card opens from settle() only after a press (the row button, run the tests, the dev shot); runQuiet and BENCH_RUN never set it  [pressed sets 3]
+ok   S2 ?shot=bench is read on a dev page only
+ok   S3 the card is docked at the top between the columns, at most a third of the height, never centred; none on the phone
+ok   S4 the framing is a view offset (eased, cleared at 0) that resize() keeps
+ok   S5 the card is placed from the canvas box (#c), never from the column vars
+ok   S6 a click outside the card closes it (a drag does not; a click inside does not)
+ok   selftest M1 goes red on its break
+ok   selftest M2 goes red on its break
+ok   selftest M3 goes red on its break
+ok   selftest M4 goes red on its break
+ok   selftest M5 goes red on its break
+ok   selftest S1 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S2 goes red on its break
+ok   selftest S3 goes red on its break
+ok   selftest S5 goes red on its break
+ok   selftest S6 goes red on its break
+ok   selftest S4 goes red on its break
+GATE BENCHREPORT: PASS
+
+──────── summary ────────
+ATMO      PASS     1.4 s
+BACKGUARD PASS     0.0 s
+BENCH     PASS    35.0 s
+BENCHTORN PASS   187.5 s
+BENCHREPORT PASS     0.1 s
+total            224.0 s
+wall             187.5 s  (jobs 2)
+
+BATTERY: PASS

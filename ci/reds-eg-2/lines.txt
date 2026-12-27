@@ -12,3 +12,5 @@ LINE 4/21 start 14:50:19: node tools/run_gates_long.js --no-build --jobs=2 --ver
 PAUSED after line 3 of 21 (14:50:23) for A0 REDS' deform-grace6 (A0's next); resumes at line 4
 LINE 4/21 start 18:17:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,ACCEPT,AIDS,ANIMALS,ASSETBUDGET
 LINE 4 exit 0 | memory kills 0 | GATE lines: 5
+LINE 5/21 start 18:21:57: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ATMO,BACKGUARD,BENCH,BENCHREPORT,BENCHTORN
+LINE 5 exit 0 | memory kills 0 | GATE lines: 5

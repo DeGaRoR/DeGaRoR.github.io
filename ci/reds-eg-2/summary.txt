@@ -1,4 +1,4 @@
-RUNNING REDS EG 2 (so far: PASS 25 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS EG 2 (so far: PASS 30 / FAIL 2 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-eg-2: ref a72e28e79952366a7367d66624ad63c8dbf42fe4; reds-eg-2 (A0 REDS): garage-eyeguard-1, BRANCH side only, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs d9196944b eg/reds-eg-2.txt (no README in eg/; DERIVED 22 planes + the gates as listed); 83 gates in 20 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L20.log (one per line), R_<gate>.log (retries).
 LINE 1/21 start 07:29:42: node tools/build.js   # testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -14,6 +14,8 @@ LINE 4/21 start 14:50:19: node tools/run_gates_long.js --no-build --jobs=2 --ver
 PAUSED after line 3 of 21 (14:50:23) for A0 REDS' deform-grace6 (A0's next); resumes at line 4
 LINE 4/21 start 18:17:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,ACCEPT,AIDS,ANIMALS,ASSETBUDGET
 LINE 4 exit 0 | memory kills 0 | GATE lines: 5
+LINE 5/21 start 18:21:57: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ATMO,BACKGUARD,BENCH,BENCHREPORT,BENCHTORN
+LINE 5 exit 0 | memory kills 0 | GATE lines: 5
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   AA               PASS
@@ -21,11 +23,11 @@ LINE 4 exit 0 | memory kills 0 | GATE lines: 5
   AIDS             PASS
   ANIMALS          PASS
   ASSETBUDGET      PASS
-  ATMO             NOT RUN YET
-  BACKGUARD        NOT RUN YET
-  BENCH            NOT RUN YET
-  BENCHREPORT      NOT RUN YET
-  BENCHTORN        NOT RUN YET
+  ATMO             PASS
+  BACKGUARD        PASS
+  BENCH            PASS
+  BENCHREPORT      PASS
+  BENCHTORN        PASS
   CERTPACE         NOT RUN YET
   CGBAND           NOT RUN YET
   CLIMATE          NOT RUN YET
