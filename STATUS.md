@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-27T23:46:16Z
+2026-12-27T23:46:54Z
 RUNNING: pickmeasure-1 (A0 REDS) since 23:46Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; side M running) / 2 pickmeasure-1 (A0 REDS, World measurement, a8250aac9f, nothing beside it) / 3 planes-dc3name-g1 OPENORDER rerun alone (a shard OOM-killed on each side) / 4 planes-dartgear-1 / 5 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 6 PARKED reds-c2-4 / 7 PARKED planes-ws657-g2 ARCHETYPES rerun / 8 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 pickmeasure-1 RUNNING since 23:46Z (A0 REDS, World measurement, alone) / 2 planes-dc3name-g1 OPENORDER rerun alone (a shard OOM-killed on each side) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 13:58Z relrules-2 (Garage phone UI, A0, due 16:30Z) given to NEW helper 27 (WORKER-4 busy with ws629-2); P3 added
 - 13:58Z relrules-2 CANCELLED (Garage/A0: moved to WORKER-3); helper 27 told to stop and push nothing more
 - 14:27Z overrun-2 moved to helper 27 (free); engmix-1 now next after ws629-2
 - 14:48Z World/A0 rule noted: REDS lists have the right of way over ws629-2 (stop at a boundary, restart after ~22:00)
@@ -56,3 +55,4 @@ t28-trial-5 DROPPED 19:50Z by A0 REDS (moved to W5 as t28-trial-6), never starte
 surfid-1s DROPPED 22:00Z by A0 REDS (harness broken; replaced by surfid-2), never started
 glareseat-1 MOVED 22:26Z to W2 (A0 REDS), never started
 surfid-2 MOVED 22:26Z to W2 (A0 REDS), never started
+planes-dc3name-g1 both sides run 23:46Z: B = M on 19 gates (DERIVED, MISSIONFEAS FAIL on both, same rows); OPENORDER rerun pending
