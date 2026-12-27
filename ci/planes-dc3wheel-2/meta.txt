@@ -79,3 +79,7 @@ C1: 1f54c4e357063b27a04859c06bb21b45ba1330f2 HEAD 1f54c4e357063b27a04859c06bb21b
 C1 (phase 2): reverted 6d1d06f831 (AMPH-GEAR) alone on v4 again -> local c1b4d28e81826bfa69cc807fb2b506f9cca1e925
 C1b build exit 0
 C1 pc6/pa18f end 2026-12-27T15:23:21Z
+C2: 1f54c4e357063b27a04859c06bb21b45ba1330f2 HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 OK 2026-12-27T15:23:44Z
+C2 (phase 2): reverted 3e08ce89ef (GROUND-CEIL) alone on v4 again -> local fcff7d878e8c925c9884faa3ebf372d3d77b3338
+C2b build exit 0
+C2 pc6/pa18f end 2026-12-27T15:24:38Z
