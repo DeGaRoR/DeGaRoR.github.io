@@ -1,4 +1,4 @@
-RUNNING retro2x-gfx: batch 1 of 1 since 2026-12-27T07:55:21Z
+DONE retro2x-gfx on e520c7b22: PASS 1 / FAIL 0 / NO VERDICT 0 of 1
 GFX PASS
 
 totals: PASS 1 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 of 1
