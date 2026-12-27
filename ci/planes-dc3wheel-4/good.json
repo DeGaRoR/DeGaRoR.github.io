@@ -527,12 +527,6 @@
    "maxYt": 0.3583752164192203
   }
  },
- "builds/candidates/flydiy-build": {
-  "error": "file missing on this tree"
- },
- "(4).json": {
-  "error": "file missing on this tree"
- },
  "builds/candidates/B-ITES.json": {
   "name": "B-ITES",
   "loadErrors": 0,
@@ -580,12 +574,6 @@
    "tail.vX": 4.303398549082497,
    "maxYt": 1.27463766974335
   }
- },
- "builds/candidates/pawnee": {
-  "error": "file missing on this tree"
- },
- "(1).json": {
-  "error": "file missing on this tree"
  },
  "builds/candidates/sailPlane.json": {
   "name": "sailPlane",
@@ -1380,6 +1368,54 @@
    "tail.hX": 5.480164384907646,
    "tail.vX": 5.153705728844621,
    "maxYt": 1.2907986591387717
+  }
+ },
+ "builds/candidates/flydiy-build (4).json": {
+  "name": "flydiy-build",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.3757604769557107,
+   "cabin.h": 1.1615704820453736,
+   "cabin.len": 0.13032832192733212,
+   "fuselage.tailArm": 2.0039499999999997,
+   "tail.hX": 4.721800689500732,
+   "tail.vX": 3.51172169904129,
+   "maxYt": 1.1538914927765387
+  },
+  "post": {
+   "cabin.halfW": 0.3757604769557107,
+   "cabin.h": 1.1615704820453736,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 2.0039499999999997,
+   "tail.hX": 4.721800689500732,
+   "tail.vX": 3.51172169904129,
+   "maxYt": 1.1538914927765387
+  }
+ },
+ "builds/candidates/pawnee (1).json": {
+  "name": "pawnee",
+  "loadErrors": 0,
+  "genBigPre": false,
+  "genBigPost": false,
+  "pre": {
+   "cabin.halfW": 0.23981925100261933,
+   "cabin.h": 1.279927621804356,
+   "cabin.len": 0.5364,
+   "fuselage.tailArm": 2.9626289816250004,
+   "tail.hX": 3.128525068408413,
+   "tail.vX": 2.9172014364065357,
+   "maxYt": 1.023046777645088
+  },
+  "post": {
+   "cabin.halfW": 0.28,
+   "cabin.h": 1.279927621804356,
+   "cabin.len": 0.6,
+   "fuselage.tailArm": 2.9626289816250004,
+   "tail.hX": 3.128525068408413,
+   "tail.vX": 2.9172014364065357,
+   "maxYt": 1.023046777645088
   }
  }
 }

@@ -2,7 +2,7 @@ PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
-=== FLAGGED (a clamped value differs good -> bad): 15 of 57 planes ===
+=== FLAGGED (a clamped value differs good -> bad): 15 of 59 planes ===
 
 -- list:12 DC-3 (full size) (builds/candidates/dc3_2026-10.json)  genBig before/after: good true/true, bad true/true   CLAMPED VALUE DIFFERS: maxYt
    field              before (good)   before (bad)   clamped good    clamped bad
@@ -24,7 +24,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  5.49053        5.49053        5.49053        5.49053
    tail.vX                  5.34007        5.34007        5.34007        5.34007
    profile max yt           1.50133        1.50133        1.50133        1.50133
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 3.337->3.332 | min.V75 206->205.58 | min.Vmax 230.84->230.43 | min.LD 9.45->9.43 | min.TOgrass 117->118 | typ.V75 205.84->205.42 | typ.Vmax 230.78->230.34 | typ.LD 9.45->9.43 | typ.TOgrass 120->121 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 9.45->9.43 | mtow.TOgrass 24681->25004
 
 -- list:57 PC-6/B2-H4 (builds/candidates/pc6_drafting_2026-11-11.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h, fuselage.tailArm
    field              before (good)   before (bad)   clamped good    clamped bad
@@ -169,8 +169,8 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    profile max yt           1.50133        1.50133        1.50133        1.50133
    real_check good -> bad: undefined
 
-unflagged (42): list:1 piperCub; list:2 jodelD112; list:8 chinook_modified_2026-12-04.json; list:9 Stearman (round body, open cockpits); list:10 Tiger Moth (round body, open cockpits); list:11 Camel (round body, open cockpit); list:25 build; list:41 superpetrel_V4_2.json; list:53 Ruckus (standard); list:54 Ruckus; list:47 STOL Cub; list:50 Cessna 172; list:61 Electric trainer; list:7 build; list:26 Client Cub; list:6 Twin busher floats 4b; list:13 STOL Cub; list:17 ugly bi; list:18 mosquito; list:21 pusherLight; list:23 B-ITES; list:27 flydiy-build; list:38 sailPlane; list:56 Russian Skymaster; list:48 piperCub; list:49 build; list:85 Archaeopteryx; list:90 jodelD112; list:97 LS4-alike; list:103 christen_eagle_2026-12-04.json; list:104 lazair_2026-12-04.json; list:105 minimax_2026-12-04.json; list:107 chinook_stol_2026-12-04.json; list:108 garage_touring_prototype_2026-12-04.json; list:109 pa28_cherokee_2026-12-04.json; list:110 pipistrel_starter_2026-12-04.json; list:111 risen_2026-12-04.json; list:113 cessna STOL; list:123 Dart 20; list:124 Dart 40; list:125 The Bee; list:126 baron
+unflagged (44): list:1 piperCub; list:2 jodelD112; list:8 chinook_modified_2026-12-04.json; list:9 Stearman (round body, open cockpits); list:10 Tiger Moth (round body, open cockpits); list:11 Camel (round body, open cockpit); list:25 build; list:41 superpetrel_V4_2.json; list:53 Ruckus (standard); list:54 Ruckus; list:47 STOL Cub; list:50 Cessna 172; list:61 Electric trainer; list:7 build; list:26 Client Cub; list:6 Twin busher floats 4b; list:13 STOL Cub; list:17 ugly bi; list:18 mosquito; list:21 pusherLight; list:23 B-ITES; list:27 flydiy-build; list:38 sailPlane; list:56 Russian Skymaster; list:48 piperCub; list:49 build; list:85 Archaeopteryx; list:90 jodelD112; list:97 LS4-alike; list:103 christen_eagle_2026-12-04.json; list:104 lazair_2026-12-04.json; list:105 minimax_2026-12-04.json; list:107 chinook_stol_2026-12-04.json; list:108 garage_touring_prototype_2026-12-04.json; list:109 pa28_cherokee_2026-12-04.json; list:110 pipistrel_starter_2026-12-04.json; list:111 risen_2026-12-04.json; list:113 cessna STOL; list:123 Dart 20; list:124 Dart 40; list:125 The Bee; list:126 baron; list:22 flydiy-build; list:24 pawnee
 
-skipped: builds/candidates/flydiy-build (file missing on this tree); (4).json (file missing on this tree); builds/candidates/pawnee (file missing on this tree); (1).json (file missing on this tree); builds/cessna172r_floats_2026-11-08.json (file missing on this tree)
+skipped: builds/cessna172r_floats_2026-11-08.json (file missing on this tree)
 
 PARTIAL planes-dc3wheel-4
