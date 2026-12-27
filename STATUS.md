@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-27T07:38:04Z
+2026-12-27T08:00:14Z
 RUNNING: reds-sb-1 (A0 REDS, slipball-1 branch side) since 07:37Z
-QUEUE PLACES: 1 reds-sb-1 RUNNING (A0 REDS, slipball-1 312ae396c8 branch side, 27 gates; replaces slipball-1's full battery, which is DROPPED) / 2 reds-plk-1 (A0 REDS, plant-look-1 7d8ae4b918; by ~08:00 is enough) / 3 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 4 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 5 then FREE; planes-wbstudy-2 not before 08:00Z / 6 then planes-dartgear-1 / 7 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 8 PARKED reds-c2-4 / 9 PARKED planes-ws657-g2 ARCHETYPES rerun / 10 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 reds-sb-1 RUNNING (A0 REDS, slipball-1 312ae396c8 branch side, 27 gates; replaces slipball-1's full battery, which is DROPPED) / 2 reds-amph-1 (A0 REDS, pilot-amphgear-1-1 1a7d24265a, 46 gates; STOP at 14:00Z with what is done) / 3 reds-plk-1 (A0 REDS, plant-look-1 7d8ae4b918; by ~08:00 is enough) / 4 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 5 ws652-3h (Planes seaplanes, c8d0fac01b, job3.sh ~15 min) / 6 then FREE; planes-wbstudy-2 not before 08:00Z / 7 then planes-dartgear-1 / 8 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 9 PARKED reds-c2-4 / 10 PARKED planes-ws657-g2 ARCHETYPES rerun / 11 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
