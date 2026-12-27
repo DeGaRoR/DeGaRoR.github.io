@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T20:45:09Z (UTC)
+- updated: 2026-12-27T21:53:02Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws635-3 reruns HERE
-- last progress: 20:45Z ws635-3 batch done (74 PASS; 3 real reds + 3 OOM-killed gates); master reruns, then the 3 killed gates alone
-- queue: ws635-3 (* A0 REDS, World: claude/ready/ws635-3 02741aa41a, 80 node gates; t28/ws635-3.txt @ c9566c6a22): RUNNING HERE since 19:26Z (one run_gates line as written, --jobs=2; progress pushed every ~8 min)
-ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): PAUSED 19:10Z (11 PASS / 2 FAIL, 9 of 13 of the rest); resumes after ws635-3 with: SCENERYED,ROUTES,GAMEPREM,PARKING + base reruns
+- running job: ws546w-1 rest HERE
+- last progress: 21:53Z ws635-3 DONE 77/3 (3 reds same as master); ws546w-1 rest resumed
+- queue: ws546w-1 REST (* World · airfields; 8fee50c6ff + base e1957d192a): RESUMED 21:53Z - SCENERYED,ROUTES,GAMEPREM,PARKING then base ALTIPORT,ROUTE
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
@@ -169,6 +168,7 @@ engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS l
 - truexg-3 (* A0 REDS; 9fe28289a6 part 3/3, 36 gates; card 07:10-09:22Z, master 15:13-17:45Z): DONE card 35/1, master 35/1, 0 NV; WINGFLEX FAIL (1) same row both sides (arch chinook 1 g 1.12 % > 1 %); out 8766fd2d4
 - truex-rb-1 (* A0 REDS; 3fb9546422; 17:47-17:54Z): PLANELISTS/REALREFS/REALBAND PASS, the same 2 c172v2 figures; a SECOND run - another worker had run it 16:20-16:28Z (DONE 393a0d3); my pushes from 17:46Z were rejected unlogged; my run put on top in w7_second_run/ (7a411f328), json byte-identical
 - t28-touched-A (* A0 REDS; 19:10-19:23Z): DONE 15 PASS / 1 FAIL - UISMOKE-PHONE FAIL on labswap c5ec33c7f0 (#phFly rule reaches desktop) NEW (master d33acdc92a PASS alone); ws633 4686b9ee99 11/11 PASS; out 5c004b3b2
+- ws635-3 (* A0 REDS, World; 02741aa41a, 80 node gates; 19:26-21:51Z): DONE 77 PASS / 3 FAIL - DMGSCAR (2 of 111), CONTACT, TERRAINMATCH SAME as master d33acdc92a row for row; 3 OOM-killed gates (PAVEXACT, PATCHWORKER, PARKED) PASS alone; out f51a5c43d
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
