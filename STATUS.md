@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T11:51:12Z
+# WORKER-1 status, 2026-12-27T12:11:21Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- cloudsoft-v4  ref=1f54c4e357063b27a04859c06bb21b45ba1330f2
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -938,6 +939,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:36Z A0 REDS: REDS B4C 1 DONE: PASS 56 / FAIL 8 / NO VERDICT 0 (claude/ci-results-reds-b4c-1 98f0687f4; 856f1b818). The 8 FAIL as posted at 11:2xZ (BUILT expected, CLOUDSOFT, TREESHEETS, IMPSHARE, BOOTLIFT, TAILWHEEL, LINEUP, FLEX). Line 16: BOOTLIFT ALONE --jobs=1 (14081 MB free before, 0 memory kills during): FAIL (1) again, the same row word for word: hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails [hard timeout], 8 virtual s) - so BOOTLIFT is a real red, not memory.
 - 11:41Z A0 REDS: reds-b12s-1 (URGENT, decision 13:45Z) taken: ref 626a7daef claude/scratch-reds-v3b12, list 2668707181 b4c/reds-b12s-1.txt, its OWN worktree (wt-job-reds-b12s-1; the v3c one is kept untouched); build, flight_core body-sha256, DMGHEAL+CRASHCAM, DMGHEAL --selftest first, then the rest, a push after every line. v3c-1 had started at 11:36Z: BUILT FAIL (expected, before the build), COMMITHYGIENE PASS, built; its line 4 (GARAGETAPS, DMGCRASHUI, ALTIPORT, UNIFY, DMGDRIVE, LOAD; 12 shards) is running - by last runs' timings it ends around 12:05-12:15Z; then PAUSED is pushed, b12s-1 runs (~45-60 min, done before 13:45Z), then v3c-1 resumes at line 5.
 - 11:51Z A0 REDS: reds-b12s-1 CANCELLED here (moved to WORKER-6), never started; the pause of v3c-1 is called off. reds-v3c-1 goes straight on (line 4 of 14 running), a push after every line; then reds-eg-2, then fullt4-8.
+- 12:11Z A0 REDS: cloudsoft-v4 taken: ref 1f54c4e35 claude/ci-input-brutus4-4 in its OWN worktree, built; then CLOUDSOFT ALONE --jobs=1 with nothing beside it (the process check + free -m before, every dmesg memory kill during it logged). It runs as soon as v3c-1's line 4 ends (UNIFY shards now, 3 of 12 jobs done); v3c-1 is PAUSED then (pushed) and resumes at line 5 right after.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
