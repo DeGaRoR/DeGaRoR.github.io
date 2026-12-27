@@ -1,0 +1,8 @@
+node tools/build.js
+grep -c "window.FLYDIY_MEDIA_H" index.html dev.html
+node tools/run_gates.js --no-build --jobs=2 --verbose --only=UPDATE,CANDIDATES,PLANETHUMB,MEDIA
+node tools/_update_check.js --selftest
+node tools/_update_check.js --selftest --pages=.
+node tools/_candidates_check.js --selftest
+node tools/_plane_thumb_check.js --selftest
+node tools/_media_check.js --selftest
