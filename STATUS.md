@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T08:03:43Z
+# WORKER-1 status, 2026-12-27T08:49:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-b4c-1  ref=856f1b81872336c6a593effb90cf6253c927c7d4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -928,6 +929,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 07:31Z A0 REDS: reds-gc-1 STOPPED after line 20 of 28 (07:28Z; claude/ci-results-reds-gc-1 21175f76f, STOPPED line + STOPPED.txt; worktree removed): PASS 94 / FAIL 7 / NO VERDICT 0. Line 20: TOUR 4 shards PASS; RADIALDIV FAIL (2) (mosquito_1: FLIGHT airborne inside 300 s); LINEUP FAIL (3) (jolene HOME cub calm air by the V's right arm for 31, stand to roll 281 s > 190 s, the skip's roll 94.42 m / 3.53 deg from the taxi's - the same 3 rows as arm1 and Brutus-2); DMGSCAR FAIL (2 of 111): a drop onto the wheels at 10 ft/s (FAR 23.473) and a severe 6 m/s drop - only the wheels touch, nothing recorded, no scar. Lines 21-28 not run (covered elsewhere).
 - 07:56Z A0 REDS: plk12-trees taken (+ the WATERDAMP add): claude/ready/plant-look-1-2 575025db1; COMMITHYGIENE before the build, build, TREES,COVER --jobs=2, then WATERDAMP --jobs=1 ALONE (nothing else running). eg-2's line 3 is its 22-plane DERIVED loop (7 done; list:58 PC-6 on Wiplines FAIL so far), ~1.5 h left, so instead of waiting for the line's end it pauses at the NEXT PLANE boundary, keeps the finished planes (L03_part1.log), and on resume runs only the remaining planes. Each job has its own worktree, so eg-2's checkout and build stay as they were (HEAD re-checked on resume, no re-build needed). Then eg-2 on, then fullt4-8.
 - 08:03Z A0 REDS: PLK12 TREES DONE: PASS 4 / FAIL 0 / NO VERDICT 0 (claude/ci-results-plk12-trees 42c4e4985; claude/ready/plant-look-1-2 575025db1, HEAD checked, built, never committed; 07:59-08:03Z): COMMITHYGIENE PASS (before the build), TREES PASS, COVER PASS, WATERDAMP PASS run ALONE (only its own node process running; e.g. the Cub's sinking median frame 2.55 ms within 2 x the ditch's 1.43 ms, the Cessna's 4.10 within 2 x 3.31). reds-eg-2 resumed 08:03Z: HEAD = a72e28e79 + only my result commits, its build kept; line 3 carries the 7 finished planes and flies the 15 left (list:2 now).
+- 08:49Z A0 REDS: reds-b4c-1 (THE BRUTUS-4 MERGED COUNT) taken FIRST: 7477f2b35 b4c/reds-b4c-1.txt read (no README in b4c/); ref 856f1b818 claude/ci-input-brutus4-1; BUILT,COMMITHYGIENE before the build, build, DERIVED list:8, 47, 21, 103, 124, then 59 gates incl. CLOUDSOFT, GARAGETAPS, TREESHEETS, IMPSHARE, PAGERIG, BOOTLIFT on Chromium; push after every line; crash/timeout = NO VERDICT row. plk12-trees was already DONE (08:03Z, 4/4 PASS). reds-eg-2 pauses at its next DERIVED plane boundary (17 of 22 planes done, all kept) and goes on after b4c-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
