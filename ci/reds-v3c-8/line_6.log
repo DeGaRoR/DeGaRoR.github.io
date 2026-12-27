@@ -1,0 +1,518 @@
+[run_gates] 0/9 jobs done · running RODROW 30 s, POSEHIDDEN 30 s
+[run_gates] 0/9 jobs done · running RODROW 60 s, POSEHIDDEN 60 s
+[run_gates] 0/9 jobs done · running RODROW 90 s, POSEHIDDEN 90 s
+[run_gates] 0/9 jobs done · running RODROW 120 s, POSEHIDDEN 120 s
+[run_gates] 0/9 jobs done · running RODROW 150 s, POSEHIDDEN 150 s
+[run_gates] 0/9 jobs done · running RODROW 180 s, POSEHIDDEN 180 s
+[run_gates] 0/9 jobs done · running RODROW 210 s, POSEHIDDEN 210 s
+[run_gates] 0/9 jobs done · running RODROW 240 s, POSEHIDDEN 240 s
+[run_gates] 0/9 jobs done · running RODROW 270 s, POSEHIDDEN 270 s
+[run_gates] 0/9 jobs done · running RODROW 300 s, POSEHIDDEN 300 s
+[run_gates] 0/9 jobs done · running RODROW 330 s, POSEHIDDEN 330 s
+[run_gates] 0/9 jobs done · running RODROW 360 s, POSEHIDDEN 360 s
+[run_gates] 0/9 jobs done · running RODROW 390 s, POSEHIDDEN 390 s
+[run_gates] 0/9 jobs done · running RODROW 420 s, POSEHIDDEN 420 s
+[run_gates] 0/9 jobs done · running RODROW 450 s, POSEHIDDEN 450 s
+[run_gates] 0/9 jobs done · running RODROW 480 s, POSEHIDDEN 480 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 510 s, WS109/0 24 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 540 s, WS109/0 54 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 571 s, WS109/0 84 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 601 s, WS109/0 114 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 631 s, WS109/0 144 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 661 s, WS109/0 174 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 691 s, WS109/0 204 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 721 s, WS109/0 234 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 751 s, WS109/0 264 s
+[run_gates] 1/9 jobs done · running POSEHIDDEN 781 s, WS109/0 294 s
+[run_gates] 3/9 jobs done · running WS109/1 21 s, WS109/2 17 s
+[run_gates] 3/9 jobs done · running WS109/1 51 s, WS109/2 47 s
+[run_gates] 3/9 jobs done · running WS109/1 81 s, WS109/2 77 s
+[run_gates] 3/9 jobs done · running WS109/1 111 s, WS109/2 107 s
+[run_gates] 3/9 jobs done · running WS109/1 141 s, WS109/2 137 s
+[run_gates] 3/9 jobs done · running WS109/1 171 s, WS109/2 167 s
+[run_gates] 3/9 jobs done · running WS109/1 201 s, WS109/2 197 s
+[run_gates] 3/9 jobs done · running WS109/1 231 s, WS109/2 227 s
+[run_gates] 3/9 jobs done · running WS109/1 262 s, WS109/2 257 s
+[run_gates] 3/9 jobs done · running WS109/1 292 s, WS109/2 287 s
+[run_gates] 3/9 jobs done · running WS109/1 322 s, WS109/2 317 s
+[run_gates] 3/9 jobs done · running WS109/1 352 s, WS109/2 347 s
+[run_gates] 3/9 jobs done · running WS109/1 382 s, WS109/2 377 s
+[run_gates] 3/9 jobs done · running WS109/1 412 s, WS109/2 407 s
+[run_gates] 3/9 jobs done · running WS109/1 442 s, WS109/2 437 s
+[run_gates] 3/9 jobs done · running WS109/1 472 s, WS109/2 467 s
+[run_gates] 3/9 jobs done · running WS109/1 502 s, WS109/2 497 s
+[run_gates] 3/9 jobs done · running WS109/1 532 s, WS109/2 527 s
+[run_gates] 3/9 jobs done · running WS109/1 562 s, WS109/2 557 s
+[run_gates] 3/9 jobs done · running WS109/1 592 s, WS109/2 587 s
+[run_gates] 4/9 jobs done · running WS109/1 622 s, WS109/3 4 s
+[run_gates] 4/9 jobs done · running WS109/1 652 s, WS109/3 34 s
+[run_gates] 4/9 jobs done · running WS109/1 682 s, WS109/3 64 s
+[run_gates] 4/9 jobs done · running WS109/1 712 s, WS109/3 94 s
+[run_gates] 4/9 jobs done · running WS109/1 742 s, WS109/3 124 s
+[run_gates] 4/9 jobs done · running WS109/1 772 s, WS109/3 154 s
+[run_gates] 4/9 jobs done · running WS109/1 802 s, WS109/3 184 s
+[run_gates] 5/9 jobs done · running WS109/3 214 s, LINEUP 5 s
+[run_gates] 5/9 jobs done · running WS109/3 244 s, LINEUP 35 s
+[run_gates] 5/9 jobs done · running WS109/3 274 s, LINEUP 65 s
+[run_gates] 5/9 jobs done · running WS109/3 304 s, LINEUP 95 s
+[run_gates] 5/9 jobs done · running WS109/3 334 s, LINEUP 125 s
+[run_gates] 5/9 jobs done · running WS109/3 364 s, LINEUP 155 s
+[run_gates] 6/9 jobs done · running LINEUP 185 s, CLOUD 4 s
+[run_gates] 6/9 jobs done · running LINEUP 215 s, CLOUD 34 s
+[run_gates] 6/9 jobs done · running LINEUP 245 s, CLOUD 64 s
+[run_gates] 6/9 jobs done · running LINEUP 275 s, CLOUD 94 s
+[run_gates] 6/9 jobs done · running LINEUP 305 s, CLOUD 124 s
+[run_gates] 6/9 jobs done · running LINEUP 335 s, CLOUD 154 s
+[run_gates] 7/9 jobs done · running CLOUD 184 s, COVERBLOCKS 5 s
+[run_gates] 7/9 jobs done · running CLOUD 214 s, COVERBLOCKS 35 s
+[run_gates] 7/9 jobs done · running CLOUD 244 s, COVERBLOCKS 65 s
+[run_gates] 7/9 jobs done · running CLOUD 274 s, COVERBLOCKS 95 s
+[run_gates] 7/9 jobs done · running CLOUD 305 s, COVERBLOCKS 125 s
+[run_gates] 7/9 jobs done · running CLOUD 335 s, COVERBLOCKS 155 s
+[run_gates] 7/9 jobs done · running CLOUD 365 s, COVERBLOCKS 185 s
+[run_gates] 7/9 jobs done · running CLOUD 395 s, COVERBLOCKS 215 s
+[run_gates] 7/9 jobs done · running CLOUD 425 s, COVERBLOCKS 245 s
+[run_gates] 7/9 jobs done · running CLOUD 455 s, COVERBLOCKS 275 s
+[run_gates] 7/9 jobs done · running CLOUD 485 s, COVERBLOCKS 305 s
+[run_gates] 7/9 jobs done · running CLOUD 515 s, COVERBLOCKS 335 s
+[run_gates] 7/9 jobs done · running CLOUD 545 s, COVERBLOCKS 365 s
+[run_gates] 7/9 jobs done · running CLOUD 575 s, COVERBLOCKS 395 s
+[run_gates] 7/9 jobs done · running CLOUD 605 s, COVERBLOCKS 425 s
+[run_gates] 7/9 jobs done · running CLOUD 635 s, COVERBLOCKS 455 s
+[run_gates] 7/9 jobs done · running CLOUD 665 s, COVERBLOCKS 485 s
+[run_gates] 7/9 jobs done · running CLOUD 695 s, COVERBLOCKS 515 s
+[run_gates] 7/9 jobs done · running CLOUD 725 s, COVERBLOCKS 545 s
+[run_gates] 7/9 jobs done · running CLOUD 755 s, COVERBLOCKS 575 s
+[run_gates] 7/9 jobs done · running CLOUD 785 s, COVERBLOCKS 605 s
+[run_gates] 7/9 jobs done · running CLOUD 815 s, COVERBLOCKS 635 s
+[run_gates] 7/9 jobs done · running CLOUD 845 s, COVERBLOCKS 665 s
+[run_gates] 7/9 jobs done · running CLOUD 875 s, COVERBLOCKS 695 s
+[run_gates] 7/9 jobs done · running CLOUD 905 s, COVERBLOCKS 725 s
+[run_gates] 7/9 jobs done · running CLOUD 935 s, COVERBLOCKS 755 s
+[run_gates] 7/9 jobs done · running CLOUD 965 s, COVERBLOCKS 785 s
+[run_gates] 7/9 jobs done · running CLOUD 995 s, COVERBLOCKS 815 s
+[run_gates] 8/9 jobs done · running CLOUD 1025 s
+[run_gates] 8/9 jobs done · running CLOUD 1055 s
+[run_gates] 8/9 jobs done · running CLOUD 1085 s
+[run_gates] 8/9 jobs done · running CLOUD 1115 s
+[run_gates] 8/9 jobs done · running CLOUD 1145 s
+[run_gates] 8/9 jobs done · running CLOUD 1175 s
+[run_gates] 8/9 jobs done · running CLOUD 1205 s
+[run_gates] 8/9 jobs done · running CLOUD 1235 s
+[run_gates] 8/9 jobs done · running CLOUD 1265 s
+[run_gates] 8/9 jobs done · running CLOUD 1295 s
+[run_gates] 8/9 jobs done · running CLOUD 1325 s
+[run_gates] 8/9 jobs done · running CLOUD 1356 s
+=== CLOUD ===
+1. the cover is the cover
+  ok   st cover 0.1: covered fraction 0.100
+  ok   st cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.3: covered fraction 0.300
+  ok   st cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.5: covered fraction 0.500
+  ok   st cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.7: covered fraction 0.700
+  ok   st cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   st cover 0.9: covered fraction 0.900
+  ok   st cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   sc cover 0.1: covered fraction 0.100
+  ok   sc cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.3: covered fraction 0.300
+  ok   sc cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.5: covered fraction 0.500
+  ok   sc cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.7: covered fraction 0.700
+  ok   sc cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   sc cover 0.9: covered fraction 0.900
+  ok   sc cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   cuh cover 0.1: covered fraction 0.100
+  ok   cuh cover 0.1: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.3: covered fraction 0.300
+  ok   cuh cover 0.3: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.5: covered fraction 0.500
+  ok   cuh cover 0.5: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.7: covered fraction 0.700
+  ok   cuh cover 0.7: coverage in [0,1], height in [0.55,1]
+  ok   cuh cover 0.9: covered fraction 0.900
+  ok   cuh cover 0.9: coverage in [0,1], height in [0.55,1]
+  ok   cu cover 0.1: covered fraction 0.100
+  ok   cu cover 0.1: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.3: covered fraction 0.300
+  ok   cu cover 0.3: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.5: covered fraction 0.500
+  ok   cu cover 0.5: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.7: covered fraction 0.700
+  ok   cu cover 0.7: coverage in [0,1], height in [0.5,1]
+  ok   cu cover 0.9: covered fraction 0.900
+  ok   cu cover 0.9: coverage in [0,1], height in [0.5,1]
+  ok   cb cover 0.1: covered fraction 0.100
+  ok   cb cover 0.1: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.3: covered fraction 0.300
+  ok   cb cover 0.3: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.5: covered fraction 0.500
+  ok   cb cover 0.5: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.7: covered fraction 0.700
+  ok   cb cover 0.7: coverage in [0,1], height in [0.6,1]
+  ok   cb cover 0.9: covered fraction 0.900
+  ok   cb cover 0.9: coverage in [0,1], height in [0.6,1]
+  ok   ac cover 0.1: covered fraction 0.100
+  ok   ac cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.3: covered fraction 0.300
+  ok   ac cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.5: covered fraction 0.500
+  ok   ac cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.7: covered fraction 0.700
+  ok   ac cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   ac cover 0.9: covered fraction 0.900
+  ok   ac cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.1: covered fraction 0.100
+  ok   as cover 0.1: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.3: covered fraction 0.300
+  ok   as cover 0.3: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.5: covered fraction 0.500
+  ok   as cover 0.5: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.7: covered fraction 0.700
+  ok   as cover 0.7: coverage in [0,1], height in [0.7,1]
+  ok   as cover 0.9: covered fraction 0.900
+  ok   as cover 0.9: coverage in [0,1], height in [0.7,1]
+  ok   cover 0: no cloud anywhere
+  ok   cover 1: cloud everywhere
+  ok   the mean coverage rises with the cover
+2. the profile
+  ok   st: the profile is 0 at the base and the top, in [0,1] between
+  ok   st: the profile fills the column somewhere (peak 1.00)
+  ok   st: a half-height column is nowhere fuller than a full one
+  ok   st: the mean fill is a sane constant (0.725)
+  ok   sc: the profile is 0 at the base and the top, in [0,1] between
+  ok   sc: the profile fills the column somewhere (peak 1.00)
+  ok   sc: a half-height column is nowhere fuller than a full one
+  ok   sc: the mean fill is a sane constant (0.820)
+  ok   cuh: the profile is 0 at the base and the top, in [0,1] between
+  ok   cuh: the profile fills the column somewhere (peak 1.00)
+  ok   cuh: a half-height column is nowhere fuller than a full one
+  ok   cuh: the mean fill is a sane constant (0.850)
+  ok   cu: the profile is 0 at the base and the top, in [0,1] between
+  ok   cu: the profile fills the column somewhere (peak 1.00)
+  ok   cu: a half-height column is nowhere fuller than a full one
+  ok   cu: the mean fill is a sane constant (0.870)
+  ok   cb: the profile is 0 at the base and the top, in [0,1] between
+  ok   cb: the profile fills the column somewhere (peak 1.00)
+  ok   cb: a half-height column is nowhere fuller than a full one
+  ok   cb: the mean fill is a sane constant (0.910)
+  ok   ac: the profile is 0 at the base and the top, in [0,1] between
+  ok   ac: the profile fills the column somewhere (peak 1.00)
+  ok   ac: a half-height column is nowhere fuller than a full one
+  ok   ac: the mean fill is a sane constant (0.775)
+  ok   as: the profile is 0 at the base and the top, in [0,1] between
+  ok   as: the profile fills the column somewhere (peak 1.00)
+  ok   as: a half-height column is nowhere fuller than a full one
+  ok   as: the mean fill is a sane constant (0.750)
+  ok   the types thicken st < sc < cu < cb
+3. the layer
+  ok   the day's base, the type's thickness
+  ok   the base is clamped to 120..5000 m
+  ok   an unknown type (or no day) is cumulus
+  ok   the overrides are honoured
+4. the column
+  ok   the summed column optical depth rises with the cover
+  ok   a clear map has no column
+  ok   the map tiles over the span
+  ok   a drift of one span is the same map
+  ok   a full column's optical depth is the profile's fill x the height x sigma (47.4)
+5. determinism
+  ok   the same seed, cover and type is the same map to the bit
+  ok   a different seed is a different map
+6. the splice rules
+  ok   clouds.js has no hook of its own (the shadow rides ATMO.inject)
+  ok   the shadow is spliced into exactly the two lights chunks, in install(): SC.lights_pars_begin SC.lights_fragment_begin
+  ok   the sun's colour is multiplied by the cloud transmittance under the CLOUD_SHADOW define
+  ok   the shadow tile is read from the aerial-perspective atlas - no sampler added to the world's programs
+  ok   the atlas carries the tile above the AP rows and publishes its geometry
+  ok   ATMO.inject hands the shadow its scalars; the AP pass writes only its own rows
+  ok   the trees' own leaf terms take the cloud shadow
+  ok   the resolve pass has the PRE hook (G436.7): the march runs before the scene, off the previous frame's depth, with THIS frame's camera (G650)
+  ok   app.js marches before the scene and dims the flare by the column
+  ok   the composite is a quad IN the world scene at the cloud's depth (reversed float or log, as the renderer runs - PERF 2026-09-23), last, tested per MSAA sample (the 1-px line round the aeroplane)
+  ok   the composite filters premultiplied (an empty texel must not darken its neighbour)
+  ok   the pass carries its own GPU timer
+  ok   one march text serves the fullscreen pass and the dome (the probe, the shed)
+  ok   the world's probe bakes the layer and re-bakes as it drifts (the water reflects the clouds)
+  ok   ATMO.makeProbe takes the decorator and the dirty test (with the live cap beside it - the ground under the craft, 2026-09-22)
+  ok   the hemisphere rises under the cloud at the eye and whitens (sky_light cloudT)
+  ok   the shed sees the layer on its backdrop, depth-tested behind its walls (G436.2), and its key takes the column (the dome keeps its scale)
+  ok   the clouds update every frame, before the sun-move gate (the drift, the eye, the shadow's scalars)
+  ok   the dome carries the cirrus veil
+  ok   the mist takes the in-cloud slab (the ONE copy of the mist GLSL)
+  ok   clouds.js writes the veil and the slab from the day (the slab: the deck the eye is in)
+  ok   ?cloud=<cover>[,<type>][;<cover>,<type>[,<base>]]* on the URL
+  ok   the weather menu carries the low deck's cover and type (the field's own type order) and writes them as the day's
+  ok   the day slot draws no cover, the cloud look has none either: the weather menu is the one keeper
+  ok   the WORLD editor carries the cover and the type
+  ok   the OVERCAST mood follows the day's cover (moodFor), it does not set it
+  ok   the march is GLSL3 (a sampler3D needs it)
+  ok   the composite is tone-mapped and encoded by three's own chunks (the target is display-space)
+  ok   the march takes the aerial perspective and the mist from ATMO (one splice, shared)
+  ok   and applies them at the cloud's own mean distance
+  ok   no wall clock: the drift is the day's seconds
+  ok   the pass samples the core's maps and layers (one field)
+  ok   the GLSL profile is the core's profile, verbatim (per deck)
+  ok   render_world retired the billboard puffs and hands the day to the clouds
+  ok   the GRAPHICS menu has the clouds row in every preset
+  ok   the resolve pass carries the depth texture and the overlay hook
+  ok   both files are in the build
+7. several decks (A6): the field
+  ok   layers(): the low deck first, the upper decks after, in order
+  ok   the first deck is layer(day): the dewpoint base, the day's cover
+  ok   an upper deck without a base takes its type's alt
+  ok   the decks never overlap: each base above the deck below plus the gap (a base of 100 m is lifted)
+  ok   at most MAX_LAYERS decks
+  ok   no cloudUpper: one deck, layer() itself
+  ok   a deck over a cumulonimbus rides above its 4 km top, under 12 km
+  ok   type st carries erode, period and alt
+  ok   type sc carries erode, period and alt
+  ok   type cuh carries erode, period and alt
+  ok   type cu carries erode, period and alt
+  ok   type cb carries erode, period and alt
+  ok   type ac carries erode, period and alt
+  ok   type as carries erode, period and alt
+  ok   the sheets erode less than the heaps (stratus < stratocumulus < cumulus)
+  ok   altocumulus and altostratus are types (the upper decks' own)
+  ok   upperWith() births a missing deck and patches the named one
+  ok   upperWith() on no decks
+  ok   the day publishes cloudUpper (sanitised, two at most) and cloudLayers
+7a. the sky you see is the effective one (WEATHER-FIXES F1, 2026-11-03)
+  ok   no effective fields: the declared cover and type, exactly
+  ok   an effective cover equal to the declared: the declared, exactly
+  ok   a front's overcast and its cumulonimbus are the drawn low deck (0.37 cuh -> 0.97 cb)
+  ok   a 0.37 -> 0.95 ramp in 0.001s draws 13 covers, 0.05 apart (the map re-fits on each)
+  ok   a front barely begun leaves the declared deck alone
+  ok   clamped to 1
+  ok   clouds.js draws CLOUD_FIELD.layers(day) - the effective sky
+7b. several decks + the look: the march (static)
+  ok   the weather maps are one 2D array texture, a slice a deck
+  ok   the per-deck numbers are arrays of MAXL
+  ok   density and weather take the deck
+  ok   the march walks the decks' segments in the order of their entry
+  ok   a deck stands in the softened shadow of the decks above it
+  ok   the shadow tile bakes every deck, an upper deck shifted along the sun to the first deck's middle
+  ok   the array sampler declares its precision (ESSL 3.00 has no default for it)
+  ok   the noise bake is stretched to the byte by its measured percentiles (the slab's cause)
+  ok   the worley fbm erodes by subtraction (the type's erode), never from lf - 1
+  ok   the cover fit: the map inflated until the sky's share (four hemispheres from the ground) is the deck's cover - one step a frame, the read asynchronous
+  ok   the fit waits 300 ms for a slider and runs even with the clock paused
+  ok   erode and period are the type's, scaled / overridden by the dials (G460.4: rounded to divide the span, so the shadow tile wraps without a seam)
+  ok   the deck noise and the detail noise tile over the span (no seam at the shadow tile's wrap)
+  ok   the ambient falls with the depth toward the sun (a core darker than a fringe)
+  ok   sunT sums the column over the decks above the point
+  ok   the probe reports the noise's percentiles (the instrument that found the slab)
+  ok   the weather menu carries the upper deck (cover, type, base) and writes it as the day's cloudUpper
+  ok   the flight rail has the cloud look (DEV) and mounts the panel with the day clock
+  ok   the cloud look: the base override, the veil, the look, the motion, the render - and no presets of its own (the weather menu's are the only ones)
+  ok   the look is saved as flydiy.clouds and applied at load; the weather is saved with the day (WEATHER-SEASON: its DECLARED decks, never a plan's)
+  ok   clouds_ui.js is in the build
+  ok   the clock through DAY_CLOCK: the weather menu's time group, the career's clock and the time card; #selCond the scripts' keeper
+  ok   the flight rail's day slot mounts it, the plate refreshed, the clouds a flyout away
+  ok   the shed's night flyout mounts it, the clouds in a fold beside it, the borrowed light rows in their own (the tree's mood select not borrowed)
+  ok   the clouds and the day share the rail's row vocabulary (railRows)
+  ok   #selTime is gone: the presets are pills, DAY_CLOCK the one state
+  ok   the quick bar's time button opens the time menu on the clock, not the mood
+  ok   day_ui.js is in the build
+  ok   a mood picked by hand moves the hour only - the weather stays the day's (no OVERCAST preset)
+  ok   the tree's OVERCAST mood is offered greyed - it follows the clouds (hangar.moodFor)
+  ok   the flight rail has NIGHT: the day panel, the aeroplane's switches, the world's sources
+  ok   the lights rule: nav, beacon and the panel at night, the landing light low and moving, the taxi light low and slow
+  ok   the rule runs by hand too; a switch the hand set is the hand's until the next sunset or sunrise
+  ok   the pilot no longer carries its own lights (one rule, the cockpit's)
+  ok   the light layer publishes drive(levels) and re-applies it after a rebuild
+  ok   the drive restores the DESIGN's level (recorded from the rows, not from a cached material the night may have driven); the dial faces keep their base
+  ok   the shed applies the pilot's rule (nav, beacon, the panel - no beam from a stand) at night and takes it off at sunrise
+  ok   every land strip stands its lights (standStrip) and the analytic HOME too
+  ok   white lenses down both edges every 60 m, six green ones across each threshold (the core's places, none on another strip or a pavement)
+  ok   the lights are declared on the world switchboard and honour its mute
+  ok   on from two degrees of sun down through the horizon, the level divided back through the exposure schedule, every frame before the sun-moved guard
+  ok   a light is a sharp core of the lens's angular size (1.5 px at least) whose brightness falls with the distance; the fixtures keep their true size and are frustum-culled
+  ok   one instanced fixture mesh and one glow layer a strip; a repainted strip takes both out of the drive
+  ok   a CONSTANT pool of eight point lights on the premises root, assigned within 500 m
+  ok   the pool is re-assigned every 30 frames to the nearest published lamps; the level is the bench's night divided by the live exposure base
+  ok   every built thing publishes its lamps, its finish's lit panes and its smoke to the pool
+  ok   declared on the world switchboard as lamps, driven each frame by the day (the runway lights' fade), reachable for the F8 dial
+  ok   the chimney smoke is a haze lit by the sky (an unlit column no more)
+  ok   the overlays keep their own colour through the exposure, and the PAPI is no overlay any more
+  ok   the PAPI's lenses take the runway lights' level (and a day level), their colour the eye's angle, muted with the runway lights
+  ok   props.js publishes propSetGlowOf: the author's intensity kept, the levels of detail with it, a prop built later takes the last k
+  ok   the pool drives the published fixtures' glow by the day (the lenses' law) and the mute takes it to nothing
+  ok   the WORLD editor carries the upper decks
+  ok   F8 carries the upper decks, erode and the cover fit
+  ok   the rig that judges the sky (tools/cloud_shot.js) is there
+8. the drift is wrapped to the span before it is uploaded (G1050: the rims re-dealt every clock step)
+  ok   clouds.js defines wrapSpan (drift mod span)
+  ok   the uploaded drift is in [0, span) after a long day (secs 1e7, 3e7)
+  ok   the wrap moves the drift by whole spans only (the field the GPU draws is unchanged)
+  ok   the uploaded drift keeps under 1 cm of float32 (worst 1.19 mm; unwrapped it was 1-16 m)
+  ok   the wrap is ON by default (S.driftWrap 1; 0 = the old upload, an A/B dial)
+  ok   the decks' drift uniforms (uDriftA) are wrapped
+  ok   the shadow tile's drift (uCloudP) is wrapped
+  ok   the wrap's premise: the noise periods divide the span, the shadow tile wraps (fract)
+9. the composite never samples the depth it draws into (G1532: 'current' drew no cloud from train 25 to 38)
+  ok   clouds.js: the clouds' depth is depthFor(r, target) (a null one skips the frame), never the target's depth texture directly
+  ok   depthFor: the attachment only when multisampled (the resolve is what is read - the MSAA path unchanged); at zero samples a blitted copy (S.depthCopy 1 by default; 0 = the old read, an A/B dial)
+  ok   the feedback tracker: own depth at 0 samples 3/3 draws, at 4 samples 0, a blitted copy 0 ({"own0":3,"own4":0,"copy0":0})
+  ok   9d WS-224: a swapped / disposed depth texture (the source's or the copy's) makes three's copy throw the weak-map key error; bound once it copies; a healthy target copies ({"swapped":"THROW Invalid value used as weak map key","swapped+bind":"ok","disposed":"THROW Invalid value used as weak map key","disposed+bind":"ok","healthy":"ok","destDisposed":"THROW Invalid value used as weak map key","destDisposed+bind":"ok"})
+  ok   the shipped presets with clouds on, read from gfx_settings.js: potato, retro, current, gamer, ultra
+  ok   potato: the clouds live, the composite drawn, no feedback draw (samples 4, composite 6 draws, feedbacks 0, 262 s)
+  ok   retro: the clouds live, the composite drawn, no feedback draw (samples 2, composite 6 draws, feedbacks 0, 269 s)
+  ok   current: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 266 s)
+  ok   gamer: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 290 s)
+  ok   ultra: the clouds live, the composite drawn, no feedback draw (samples 8, composite 6 draws, feedbacks 0, 286 s)
+  ok   the history is dropped only on a new size and when the clouds were not drawn (no target, or WS-224's failed depth copy): never on a camera move
+  ok   the current frame's weight reads the depth step only, not the camera's motion
+  ok   the jitter moves per frame only when the history is on
+  ok   the reprojection reads the previous frame's matrix: it is written after the draw
+  ok   only the main view takes the history: the mirror keeps its own march
+  ok   the mipped noise is read at a named level (a ray has no derivatives)
+  ok   no level chain on the noise by default: generateMipmap on the 3D target froze the taxi 1-9 s (L32f)
+  ok   the resolve is in the warm list
+257 checks, 0 failed
+GATE CLOUD: PASS
+=== LINEUP ===
+FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
+GATE LINEUP: FAIL (1)
+(exit code 1)
+=== RODROW ===
+A. LATENT
+  ok   A the 6 rod cards carry no rod keys and build the same at the row's default; a lofted boom (the Cub) drops them
+B. THE ROW WRITES
+  ok   B carbon at 0.8 mm -> fuselage.rodMat 'carbon', rodWall 0.0008
+C. THE SECTION GOVERNS
+  ok   C the pusher pod's rod: EI x0.42 at 0.5 mm (t), x0.66 in carbon (E); empty 318.63 -> 311.34 kg (0.5 mm), 308.62 kg (carbon)
+D. THE ARCHAEOPTERYX HOLDS
+  ok   D the Archaeopteryx on carbon 0.8 mm: first break tail/kink at 6.23 g (1.2 mm: tail/kink at 6.22 g) - not the rod; empty 81.14 -> 80.89 kg
+E. A LIGHT ROD ON A HEAVIER AEROPLANE PARTS
+  ok   E the pusher pod (W0 657.90 kg) on a 0.5 mm rod cracks at its root at 0.81 g (fus/root-bend) against the standard's 2.37 g (fus/root-bend)
+F. THE MINIMUM WALL
+  ok   F at the row's least (0.3 mm) the pusher pod breaks cleanly: fus/root-bend at 0.38 g, BROKE UP; the build's substeps 95 (1.2 mm: 83)
+GATE RODROW: PASS
+=== COVERBLOCKS ===
+GATE COVERBLOCKS
+  ok   1 5 m/s, cover: what is drawn is what a fresh planting shows  (shown 122354, missing 0.00, extra 0)
+  ok   1 5 m/s, grass: what is drawn is what a fresh planting shows  (shown 4019507, missing 0.00, extra 0)
+  ok   1 5 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1364396, missing 0.00, extra 0)
+  ok   1 20 m/s, cover: what is drawn is what a fresh planting shows  (shown 122349, missing 0.00, extra 0)
+  ok   1 20 m/s, grass: what is drawn is what a fresh planting shows  (shown 3974616, missing 0.00, extra 0)
+  ok   1 20 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1363197, missing 0.00, extra 0)
+  ok   1 40 m/s, cover: what is drawn is what a fresh planting shows  (shown 122063, missing 0.00, extra 0)
+  ok   1 40 m/s, grass: what is drawn is what a fresh planting shows  (shown 3980539, missing 0.00, extra 0)
+  ok   1 40 m/s, lawn: what is drawn is what a fresh planting shows  (shown 1337432, missing 0.00, extra 0)
+  ok   2 the memory is steady over 480 m  (173.9..192.6 MB)
+  ok   2 no block left behind  (0)
+  ok   1 descent, cover: what is drawn is what a fresh planting shows  (shown 81744, missing 0.00, extra 0)
+  ok   1 descent, grass: what is drawn is what a fresh planting shows  (shown 1773273, missing 0.00, extra 0)
+  ok   1 descent, lawn: what is drawn is what a fresh planting shows  (shown 330410, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, cover: what is drawn is what a fresh planting shows  (shown 21563, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, grass: what is drawn is what a fresh planting shows  (shown 58695, missing 0.00, extra 0)
+  ok   1 20 m/s on lean, lawn: what is drawn is what a fresh planting shows  (shown 906038, missing 0.00, extra 0)
+  ok   2 the memory is steady on the budgets of the game at 40 m/s  (165 MB at first, at most 135)
+  ok   2 frames where cells only leave write no instance  (54 frames, 59 cells gone, 0 instances written; reach 220, cells 196)
+  ok   3 a standing eye settles: nothing queued or dirty, no rebuild  (0/0/0 0/0/3 0/0/2)
+  ok   4 a cell in the making is in no block; every plant drawn has its birth  (343 frames mid-cell, up to 13050 plants drawn, 0 without)
+  ok   5 a block let go frees its own buffers alone  (1017 wrappers, 0 with the prototype's)
+  ok   6 a shed's floor: no block keeps a far cell's grass under it  (0)
+  ok   6 ...and back there, cover is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, grass is a fresh planting's  (missing 0.00, extra 0)
+  ok   6 ...and back there, lawn is a fresh planting's  (missing 0.00, extra 0)
+  ok   7 25 m/s, late: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, late: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: the field's planting does run late here  (58898 plants)
+  ok   7 25 m/s, a simulated slow machine: no plant of the cover appears whole  (0 popped, the most in a frame 0)
+  ok   7 ...and there too a rebuilt block starts no grow again (cover)  (0 shrank)
+  ok   7 25 m/s, a simulated slow machine: no plant of the grass appears whole  (3 popped, the most in a frame 1)
+  ok   7 ...and there too a rebuilt block starts no grow again (grass)  (0 shrank)
+  ok   8 planted finer again and again before the rebuild: every plant drawn has its birth  (88983 drawn, 0 without, 120 cells planted meanwhile)
+  ok   8 the control: the first swap forgotten, and plants are drawn with no birth  (249 of 88983)
+GATE COVERBLOCKS: PASS
+=== POSEHIDDEN ===
+(reference: the hidden model posed every frame; the game: skipped)
+  PASS 1 the flown model stands hidden behind the cage in the garage  [hidden true / true]
+  PASS 1 the idle garage uploads no more than before (buffer bytes over 120 frames)  [0.16 MB -> 0.16 MB]
+  PASS 2 shown for a call: the reference skin within the pose thresholds (positions 1 mm, normals 0.01)  [max position diff 0.00e+0 m, normal 1.88e-3]
+  PASS 3 rolled out: the same skin on the stand, frame for frame (10 frames)  [01107fbd01aa8a87 (576 arrays)]
+  PASS   no new page errors  [0 vs 0]
+  PASS NEGATIVE CONTROL: without the catch-up pose the shown skin diverges and the comparison catches it  [max position diff 8.39e-2 m, normal 1.45e-1]
+GATE POSEHIDDEN: PASS
+=== WS109 ===
+--- shard 0/4 (307.5 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. chinook:w2:expert:w2: completed, 0 GA (137 s)
+  .. chinook:w2:student:w2: rejected-takeoff, 0 GA (55 s)
+  .. pa18f:SEA:student:SEA: completed, 0 GA (115 s)
+  ok   1 chinook:w2:expert:w2 down first time  (completed, 0 GA)
+  ok   1 chinook:w2:expert:w2 touched within -30..80 m of the aim  (49 m)
+  ok   1 chinook:w2:expert:w2 flared: touchdown sink under 1 m/s  (0.75 m/s)
+  note chinook:w2:student:w2: the take-off was rejected (11.5s rejected-takeoff: nose-over: 13 deg nose-down on the wheels at V=18.3 — the thrust line is pushing the nose into the ground (a high pu) - its landing not judged
+  ok   1 at least one Chinook persona flew the approach to 02/20  (1 of 2)
+  ok   2 pa18f:SEA:student:SEA every final rolled out 30 s or more from the aim  (43.8 s)
+  ok   3 pa18f:SEA:student:SEA landed first time  (completed, 0 GA)
+  ([shard 0/4])
+GATE WS109: PASS
+[stderr]
+SHARD 0/4: 2 of 8 heavy jobs
+--- shard 1/4 (827.2 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. c172:HOME:student: completed, 0 GA (176 s)
+  .. jodel:w4:expert: completed, 0 GA (321 s)
+  .. jodel:w4:student: completed, 0 GA (330 s)
+  ok   2 c172:HOME:student every final rolled out 30 s or more from the aim  (41.8 s)
+  ok   3 c172:HOME:student landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Mountainside  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Mountainside or parks on the brakes  ({"end":"parked-back","short":82}, completed)
+  ok   4 jodel:w4:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:w4:expert completed (no capsize)  (completed)
+  ok   4 jodel:w4:student never rolls back more than 3 m  (3 m)
+  ok   4 jodel:w4:student completed (no capsize)  (completed)
+  ([shard 1/4])
+GATE WS109: PASS
+[stderr]
+SHARD 1/4: 2 of 8 heavy jobs
+--- shard 2/4 (613.6 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. jodel:HOME:expert: completed, 0 GA (182 s)
+  .. jodel:tw_ski:expert: completed, 0 GA (215 s)
+  .. jodel:tw_ski:student: completed, 0 GA (217 s)
+  ok   2 jodel:HOME:expert every final rolled out 30 s or more from the aim  (53.1 s)
+  ok   3 jodel:HOME:expert landed first time  (completed, 0 GA)
+  ok   4 the Expert Jodel rolls on power to the top of Skyline  ({"end":"top","short":2}, completed)
+  ok   4 the Student Jodel reaches the top of Skyline or parks on the brakes  ({"end":"parked-loop","short":79}, completed)
+  ok   4 jodel:tw_ski:expert never rolls back more than 3 m  (0 m)
+  ok   4 jodel:tw_ski:expert completed (no capsize)  (completed)
+  ok   4 jodel:tw_ski:student never rolls back more than 3 m  (1 m)
+  ok   4 jodel:tw_ski:student completed (no capsize)  (completed)
+  ([shard 2/4])
+GATE WS109: PASS
+[stderr]
+SHARD 2/4: 2 of 8 heavy jobs
+--- shard 3/4 (389.8 s) ---
+WS109: the approach (the Chinook onto 02/20, the fleet's finals) and the landing roll up Mountainside
+  .. cub:HOME:expert: completed, 0 GA (80 s)
+  .. jodel:w4:expert:HOME:cap0.12: completed, 0 GA (309 s)
+  ok   2 cub:HOME:expert every final rolled out 30 s or more from the aim  (65 s)
+  ok   3 cub:HOME:expert landed first time  (completed, 0 GA)
+  ok   5 the roll held to 0.12 of throttle parks on the brakes, no roll-back  ({"end":"parked-back","short":81}, back 0 m)
+  ([shard 3/4])
+GATE WS109: PASS
+[stderr]
+SHARD 3/4: 2 of 8 heavy jobs
+
+──────── summary ────────
+CLOUD     PASS  1375.9 s
+LINEUP    FAIL   360.5 s
+RODROW    PASS   486.5 s
+COVERBLOCKS PASS   840.6 s
+POSEHIDDEN PASS   789.5 s
+WS109     PASS   827.2 s  [4 shards]
+total           4680.2 s
+wall            3173.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
+exit 1
