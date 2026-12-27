@@ -1,0 +1,21 @@
+=== COMMITHYGIENE ===
+note: 82 commit(s) since origin/master (merge-base 129e7b9ce)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+=== BUILT ===
+fresh build a3d1a229138d (575 named inputs) in /tmp/flydiy-built-vIScOi
+  the working tree's outputs are NOT this source's build: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js (run node tools/build.js)
+  a superseded career core / route drawing / handbook in the working tree: handbook.77c5e16d.js (run node tools/build.js: it sweeps them)
+  HEAD a5d7d649be's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js differ from the fresh build
+  the outputs were last committed in 129e7b9ce "reds release 26-27 Dec (built): index.html, dev.html, sw.js, version.json, tools/flight_core.js, lab"
+  build inputs moved since 129e7b9ce: 40 committed (flyDiy/src/core/20_world.js, flyDiy/src/core/25_airfield.js, flyDiy/src/core/26b_strip_micro.js, flyDiy/src/core/27_premises.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE PASS     3.1 s
+BUILT     FAIL     4.9 s
+total              8.0 s
+
+BATTERY: FAIL — never deliver red.
