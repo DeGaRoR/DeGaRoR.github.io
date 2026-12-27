@@ -1,0 +1,2 @@
+LINE 1/5 start 11:34:05: node tools/build.js   # testing only, never commit (own worktree at the same ref)
+LINE 1 exit 0 | memory kills 0 | GATE lines: 0

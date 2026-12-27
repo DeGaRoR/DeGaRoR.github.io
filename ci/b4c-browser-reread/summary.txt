@@ -1,6 +1,7 @@
 RUNNING B4C BROWSER REREAD (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 b4c-browser-reread: ref 856f1b81872336c6a593effb90cf6253c927c7d4; b4c-browser-reread (A0 REDS): claude/ci-input-brutus4-1 856f1b818 (b4c-1's ref), built here, never committed; CLOUDSOFT, TREESHEETS, IMPSHARE ONE AT A TIME, each its own run_gates process --jobs=1, after a check that no other node or Chromium runs, free -m before each, every memory kill (dmesg) during each logged; 3 gates in 4 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L04.log (one per line), R_<gate>.log (retries).
-
+LINE 1/5 start 11:34:05: node tools/build.js   # testing only, never commit (own worktree at the same ref)
+LINE 1 exit 0 | memory kills 0 | GATE lines: 0
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CLOUDSOFT;       NOT RUN YET
