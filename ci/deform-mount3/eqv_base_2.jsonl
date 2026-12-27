@@ -61,3 +61,7 @@
 {"n":129,"f":"beaver_c-iyuk_2026-12-10.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"752f7afd448b919a","fin":true}
 {"n":129,"f":"beaver_c-iyuk_2026-12-10.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"77cc4da563b6a072","fin":true}
 {"n":129,"f":"beaver_c-iyuk_2026-12-10.json","c":"raw","m":"crash","y":577,"b":0,"br":[],"h":"6f1d9462fde23206","fin":true}
+{"n":129,"f":"beaver_c-iyuk_2026-12-10.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"752f7afd448b919a","fin":true}
+{"n":129,"f":"beaver_c-iyuk_2026-12-10.json","c":"cert","m":"tilt","y":4133,"b":33,"br":["MNTTL-S0TL","MNTTR-S0TR","WF-S1TR","WF-S0TR","WF-S1BR","WF-S1TL","WR-S1TR","WR-S2TR","WR-S1BR","WR-S1TL","S1BR-WF","S1BR-WR","WF-S1TL","WF-S0TL","WF-S1BL","WF-S1TR","WR-S1TL","WR-S2TL","WR-S1BL","WR-S1TR","WF-WF","WR-WR","WF-WR","WF-WR","AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR"],"h":"a447226dc1e3f641","fin":true}
+{"n":129,"f":"beaver_c-iyuk_2026-12-10.json","c":"cert","m":"crash","y":5534,"b":18,"br":["MNTTL-S0TL","WR-S1TL","WR-S1TR","AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR","TW-TPB","TW-S7BL","TW-S7BR","TW-TPT","TW-HTL","TW-HTR"],"h":"3b7310b344560f75","fin":true}
+{"done":true,"shard":" [shard 2/4]"}

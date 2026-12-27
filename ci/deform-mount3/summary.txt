@@ -1,4 +1,4 @@
-PARTIAL (P1 done, P2 running) deform-mount3
+DONE deform-mount3
 HEAD 81a0bd08ff parent ea0b30ebe9
 build rc 0 14:22:30
 probe done 14:31:21
@@ -12,6 +12,14 @@ probe done 14:31:21
   STANDYIELD 3/4 rc 0 GATE STANDYIELD: PASS
   STANDYIELD 2/4 rc 0 GATE STANDYIELD: PASS
   P1 gates rc 1 16:37:15
+  P2 gates rc 1 18:34:23
+  not PASS outside the known 11: ARCHETYPES,ENGUNITS,GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m),GATE DMGSCAR (356 s, 3 builds, the certificate stamped),GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand),GATE STAND
+base build rc 0 18:34:27
+  base gates rc 2 18:34:27
+  eqv base 1/4 rc 0 18:45:00 67 lines
+  eqv base 0/4 rc 0 18:46:35 67 lines
+  eqv base 3/4 rc 0 18:56:48 67 lines
+  eqv base 2/4 rc 0 18:57:12 67 lines
 == probe
 CARD twin_otter_v2_2026-12-24.json | FLIGHT n 114 nb 484 m 3801.147 k 5.641105850e+9 L0 0.000000 | lumped 26
   stamped A spawn  : past 1.0 0 | 0.55c TW-S0TL gear/fitting lim 31738 ; 0.55c TW-S0TR gear/fitting lim 31738 ; 0.47c AXLEL-S2BL gear/fitting lim 16488 ; 0.47c AXLER-S2BR gear/fitting lim 16488
@@ -54,6 +62,16 @@ MASS dc3_2026-10.json | bearer members 36, 92.96 m, largest A 1112.1 mm2 | steel
 MASS baron_2026-12-20.json | bearer members 36, 31.29 m, largest A 112.9 mm2 | steel past the 74 mm2 tube: 9.55 kg (the build 1264.6 kg)
 MASS lazair_2026-12-04.json | bearer members 28, 28.51 m, largest A 73.9 mm2 | steel past the 74 mm2 tube: 0.00 kg (the build 275.8 kg)
 MASS build_v7_ultralight_2026-09-05_floats.json | bearer members 28, 28.57 m, largest A 73.9 mm2 | steel past the 74 mm2 tube: 0.00 kg (the build 474.6 kg)
+== compare (crash rows: a wing engine that tore off on the base must tear off here)
+rows base 264 mount-2 264 | identical 256 | differ 8
+  BREACH (power/crash must be identical) list:126 baron_2026-12-20.json [cert crash] base y 3384 b 6 | mount-2 y 2945 b 6
+  BREACH (power/crash must be identical) list:126 baron_2026-12-20.json [raw crash] base y 451 b 0 | mount-2 y 0 b 0
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [cert crash] base y 21911 b 28 | mount-2 y 9786 b 34 | broken differ: base ENGL-MNTL,CGE-WR,ENGR-MNTR,VF-TPT,VF-TPB,VF-S8TL / mount-2 VF-TPT,VF-TPB,VF-S8TL,VF-S8TR,VR-TPT,VR-TPB
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [cert tilt] base y 13474 b 0 | mount-2 y 151 b 0
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [raw crash] base y 12401 b 10 | mount-2 y 1882 b 0 | broken differ: base ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WR,CGE-WR,ENGR-WR / mount-2 
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [raw tilt] base y 13474 b 0 | mount-2 y 151 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [cert stand] base y 9713 b 0 | mount-2 y 0 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [raw stand] base y 9713 b 0 | mount-2 y 0 b 0
 == sy_0
   ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
 GATE STANDYIELD: PASS
@@ -94,4 +112,72 @@ GATE TANKMOUNT: PASS
 GATE MOUNT: PASS
 GATE GENPAIRS: PASS
 ENGUNITS  FAIL   711.1 s
+== gates_p2.txt
+  FAIL turn-around (cub, East Point): never off the strip — 7.5 s, -5.7 m past an end
+GATE TAKEOFF: FAIL
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+GATE HUB: PASS
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (complete
+GATE TOW: FAIL
+GATE TOW: PASS
+GATE TOW: PASS
+GATE TRAILER: PASS
+GATE WINCH: PASS
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 145
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+GATE TREECRASH: FAIL
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing me
+GATE DMGGEAR: FAIL
+GATE GEARFALL: PASS
+GATE DMGNOSE: PASS
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+GATE DMGFALL: PASS
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload land
+GATE DMGCLUSTERS: FAIL
+GATE DMGINST: PASS
+GATE DMGINTEGRITY: PASS
+GATE DMGSETTLE: PASS
+GATE DMGNOSEOVER: PASS
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+GATE DMGPLOUGH: PASS
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+FAIL the Cub's crosswind roll-out at 5 m/s across: completed, the heading's largest error 20 deg (<= 15), 0 reversals (<= 3), touchdown 0.5 m off the centre line (<= 3) at 0.78 m/s, rudder peak 0.95
+GATE DMGTYRE: FAIL (4)
+GATE DMGFLOATTO: PASS
+GATE DMGSCAR (356 s, 3 builds, the certificate stamped)
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+GATE STAND
+GATE STAND: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE TOWNKIT: PASS
+GATE SETTLE: PASS
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+GATE LINKFLEX: PASS
+TAKEOFF   FAIL   356.8 s
+TOW       FAIL   376.2 s  [3 shards]
+DMGGEAR   FAIL  1419.5 s
+DMGDAMP   FAIL    77.3 s
+DMGTYRE   FAIL   139.3 s
+DMGSCAR   FAIL   740.4 s
+== base.txt
 SKIPPED here: DMGCERTCOST (TIMING), DMGDETERMINISM (BROWSER); node-only worker

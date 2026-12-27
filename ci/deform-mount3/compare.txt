@@ -1,0 +1,9 @@
+rows base 264 mount-2 264 | identical 256 | differ 8
+  BREACH (power/crash must be identical) list:126 baron_2026-12-20.json [cert crash] base y 3384 b 6 | mount-2 y 2945 b 6
+  BREACH (power/crash must be identical) list:126 baron_2026-12-20.json [raw crash] base y 451 b 0 | mount-2 y 0 b 0
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [cert crash] base y 21911 b 28 | mount-2 y 9786 b 34 | broken differ: base ENGL-MNTL,CGE-WR,ENGR-MNTR,VF-TPT,VF-TPB,VF-S8TL / mount-2 VF-TPT,VF-TPB,VF-S8TL,VF-S8TR,VR-TPT,VR-TPB
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [cert tilt] base y 13474 b 0 | mount-2 y 151 b 0
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [raw crash] base y 12401 b 10 | mount-2 y 1882 b 0 | broken differ: base ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WR,CGE-WR,ENGR-WR / mount-2 
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [raw tilt] base y 13474 b 0 | mount-2 y 151 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [cert stand] base y 9713 b 0 | mount-2 y 0 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [raw stand] base y 9713 b 0 | mount-2 y 0 b 0
