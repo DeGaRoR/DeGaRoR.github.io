@@ -22,3 +22,5 @@ LINE 11/28 start 05:23:51: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 11 exit 0 | memory kills 0 | GATE lines: 2
 LINE 12/28 start 05:35:05: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEHIDDEN
 LINE 12 exit 0 | memory kills 0 | GATE lines: 1
+LINE 13/28 start 05:43:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SINKVIS,STRUT,AERO,MIRROWN,DERELICT,STRIPGROUND,DEFAULT,MISSIONS,MUDCOAT,KNIFE,RWYKIT,WORLDRENDER,VEHICLE,PLANEFICHE
+LINE 13 exit 0 | memory kills 0 | GATE lines: 14
