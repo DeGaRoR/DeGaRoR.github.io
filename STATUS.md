@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T11:43:32Z (UTC)
+- updated: 2026-12-27T11:47:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-b12c (* A0 REDS; alone; its selftest)
-- last progress: 2026-12-27T11:43:32Z A0's NEW ORDER (Brutus-4 v3): reds-b4c-6 STOPPED (@f105c5c); reds-v3c-6 next, then livery-ws665-1, reds-eg-1, reds-na-2
+- running: deform-b12c (* A0 REDS (27 Dec ~09:1xZ: right after reds-b4c-6; must be pushed by 13:30Z); ref f037b5b58)
+- last progress: 2026-12-27T11:47:27Z deform-b12c: batch 1 done
 
 ## Queue (in order)
 RUNNING: deform-b12c (* A0 REDS: f037b5b58, DMGHEAL PASS, its selftest running; by 13:30Z) -> reds-v3c-6 (* A0 REDS, LANDING, NEW ORDER: the Brutus-4 v3 count a5d7d649b; 40 gates + DERIVED list:23; SPLAT SKIPPED-BROWSER; DMGCERT, SINKVIS SKIPPED-TIMING) -> livery-ws665-1 (* A0 REDS for Livery: 1a1348afb, re-pointed by Livery, a node-only sweep, ~70 min; LAST; dropped if Livery cancels) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
