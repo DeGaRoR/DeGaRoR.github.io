@@ -323587,6 +323587,7 @@ THE USER, 15 Dec: "we already have the mechanics that sets the right propeller w
 - GATE FLOATKIT: ROWS, HEIGHT and SAVED sections are new; three old expectations ("a model with no certified propeller moves nothing") changed on purpose with the ruling. tutorial_cubs.js: its page proof ignores cage.fltKit*.
 - Node flights on mk_sea, full throttle (floatkit-3, WORKER-5): the chooser's Cub on floats airborne in 18 s, the tutorial Cub's own tile with the kit 29 s, the client's Cub 12 s; the disc never under 0.31 m from the water, the engine never stops.
 - 24 Dec: floatkit-props-1 3186d8f4a merged onto brutus-1 c6ff5cd98 clean (A0: the next train, after brutus-1). The four engine card re-baked on this base for the one new default leaf cage.fltKitPrevDrop 0 (floatkit-props-3 on the older e3848d64a carried genfuel-4's tank and was withdrawn); gates vs the brutus tip in the cloud (floatkit-r6).
+- 25 Dec (floatkit-tpl-1, a TOOL cure on brutus-3 d99873f0c9): GATE FLOATKIT threw "the chooser's bake said nothing: [eval]:3" on Brutus-3 - its child process read D.ARCHETYPES, which the archetypes' retirement emptied (the table is _test_planes.js now). The child reads TPL.of(D).TEST_PLANES; the page (src/viewer/new_plane.js) never read the archetypes, so a player choosing floats was never touched.
 
 ## WS-541 ZONES: every menu place is a named zone (23 Dec 2026, * World)
 
@@ -323645,6 +323646,20 @@ hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved 
 - ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
 - the profile's other costs, for the next pass (Cub, whole run): the WASM beams 17 %, aeroPass 11 % self (21 % incl), substep 8 %,
   integrate 5 %, GC 3 %, applyInduction 2 %; on the flat field giveWay returns at once (no island) - PHYS-WAY saves nothing in the Lab.
+
+## WS-404: THE BARON'S CERTIFICATE STICKERS ARE PLACED AFTER THE LAYERS (26 Dec 2026, * Planes - fleet fixes, claude/ready/planes-ws404-decals-1)
+GATE DERIVED list:126 (the Baron) read engNacAt 0.15 / 0.42 / 0.59 as DIFFER 461 / 479 / 479 between the derived mode and the
+whole one. The cause: decal slot 10, the certification sticker strip (stickers.js stickerPlacements, atlas page 6, through
+window.AERO_EXTRA_DECALS), is placed by stickerLandmarks, which walks CAGE_UI_SCENE's aStruct meshes in scene order and caches on
+that order. applyDecals ran BEFORE the layer chain, so it read the PREVIOUS run's crew in the previous run's order. Under
+CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another place in the scene's order than in the whole build.
+- tools/_cage_ui.js: applyDecals leaves the early finish-panel blocks (decRange / decApplyRanges stay there). It runs in the
+  release's tail before applyWeather, after the preview's layers (before previewDraw), and in the whole build before the
+  weathering. The markings now read the scene this run built.
+- Proof ws404-proof-1 (W3, on aed5799b4): DERIVED list:126 PASS ("same" at all three slider stops); LIVERY, LIVERY10,
+  LIVERYSTICKERS, LIVERYTEXT, STICKERFIT, INSTANTREL (3 shards), INSTANT, PARKED, COMMITHYGIENE PASS; DERIVED's 18 shards PASS
+  but for list:27 (Ultralight twin on floats) and list:58 (PC-6 on Wiplines), both red on the base 4ca2120cbf too (the PC-6's
+  is FLOATCG-FIX's, planes-floatcg-1). Merges clean onto master e1957d192a.
 
 ## FLOATCG: THE PC-6's FLOATS STAND STILL ON PLAIN BUILDS (26 Dec 2026, * Planes - fleet fixes, claude/ready/planes-floatcg-1-1)
 

@@ -117,6 +117,9 @@ async function flow(fleetSrc, opt) {
     t(!/Cand C/.test(names()) && names().indexOf('Piper Cub') === 0, "the player's All planes: no candidate, the Real one first: " + names());
     t(HP.indexOf('>Real<') >= 0 && HP.indexOf('>Real<') < HP.indexOf('>Fantasy<'), "the player's headings: Real, then Fantasy");
     t(!/>(Reproductions|Story|Originals|Work in progress|Boat lab)<|Candidates: built here/.test(HP), "the player's page: no other group (no Story, Originals, Work in progress, Boat lab or Candidates)");
+    // (A0 25 Dec) the developer's "reference to add" stays on the developer's page: the player's peek names the class alone
+    F._act('list:1', null); await tick();
+    t(/Real · #1/.test(F._peek()) && !/reference to add/.test(F._peek()), "the player's peek: the class without the developer's note: " + ((F._peek().match(/<dt>Class<\/dt><dd>[^<]*/) || [''])[0]));
     return bad;
   }
   const tile = (k) => { const h = F._html(), i = h.indexOf('data-k="' + k + '"'); if (i < 0) return ''; const s = h.lastIndexOf('<div class="flTile', i), j = h.indexOf('<div class="flTile', i); return h.slice(s, j < 0 ? h.length : j); };
@@ -201,6 +204,12 @@ async function flow(fleetSrc, opt) {
   F._act('list:7', null);
   t(/<dt>Price<\/dt><dd>not priced yet<\/dd>/.test(F._peek()) && /<dt>Max speed<\/dt><dd>not flown yet<\/dd>/.test(F._peek()) && /<dt>Range<\/dt><dd>not flown yet<\/dd>/.test(F._peek()),
     'a fiche without the figures: "not flown yet" / "not priced yet", no number made up');
+  // FIGURES-1 (25 Dec): figures made, but none the core can give (the LS4: a sailplane) - said as such, not "not flown yet"
+  { const keep = FICHES['list:7'].data; FICHES['list:7'].data = { specs: { engine: 'none (sailplane)', Vmax: null, rangeKm: null, cost: 39318 }, price: 45200 };
+    F._act('list:1', null); F._act('list:7', null);
+    t(/<dt>Max speed<\/dt><dd>none \(a glider\)<\/dd>/.test(F._peek()) && /<dt>Range<\/dt><dd>none \(a glider\)<\/dd>/.test(F._peek()) && /<dt>Price<\/dt><dd>45 200<\/dd>/.test(F._peek()),
+      'a sailplane\'s fiche: top speed and range "none (a glider)", its price shown: ' + (F._peek().match(/<dt>(Price|Max speed|Range)<\/dt><dd>[^<]*/g) || []).join(' | '));
+    FICHES['list:7'].data = keep; }
   F._act('list:1', null);
   F._facet('cand');
   t(!/Cand C/.test(names()), 'the class filter hides the candidates');
@@ -302,8 +311,10 @@ async function flow(fleetSrc, opt) {
     await red('no spinner before the load', S.fleet.replace('    if (typeof requestAnimationFrame === \'function\') requestAnimationFrame(() => requestAnimationFrame(go)); else go();', '    fn(); busy = false; sp.hidden = true; close();'));
     await red('the candidates first', S.fleet.replace("['fantasy', 'Fantasy'],\n    ['cand', 'Candidates'],", "['fantasy', 'Fantasy'],\n    ['cand0', 'Candidates'],"));
     await red('the figures computed in the page', S.fleet.replace("s2.Vmax != null ? Math.round(s2.Vmax * 3.6) + ' km/h' : nf", "Math.round((s2.Vmax || 30) * 3.6) + ' km/h'"));
+    await red('a sailplane read as "not flown yet"', S.fleet.replace("const none = k => (k in s2", "const none = k => (false && k in s2"));
     // (REGROUP: the player's page)
     const pr = async (what, src) => { const r = await flow(src, { dev: false }); console.log('  selftest ' + what + ': ' + (r.length ? 'red (ok)' : 'GREEN')); if (!r.length) bad.push('selftest inert: ' + what); };
+    await pr('"reference to add" on the player\'s page', S.fleet.replace("t.p.refToAdd && devPage() ?", "t.p.refToAdd ?"));
     await pr('the candidates back on the player\'s page', S.fleet.replace('if (g.candidates && g.isDev && g.isDev()) g.candidates()', 'if (g.candidates) g.candidates()'));
     await pr('a tile grouped by its list again (the old classes)', S.fleet.replace("cls: groupOf(p),", "cls: p.list,").replace("const CLASSES = [['real', 'Real'], ['fantasy', 'Fantasy'],", "const CLASSES = [['reproduction', 'Reproductions'], ['story', 'Story'], ['original', 'Originals'], ['real', 'Real'], ['fantasy', 'Fantasy'],"));
     await red('a confirm() back', null, () => sourceRows(Object.assign({}, S, { fleet: S.fleet + '\nconfirm("x");' })));

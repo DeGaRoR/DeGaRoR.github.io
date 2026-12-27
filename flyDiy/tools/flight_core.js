@@ -1,5 +1,5 @@
 // GENERATED FILE - DO NOT EDIT. Built from src/core/ by tools/build.js.
-// body-sha256: c6a8d4aef75439aa
+// body-sha256: fd69409157c58d72
 // ============================================================
 // CUB FLIGHT CORE — M1
 // node-beam chassis + strip-theory aero + prop + ground
@@ -8270,9 +8270,9 @@ const GP_LANE_ROUGH = 1.0;   // STRIP-LANE: a rough strip's backtrack lane, m of
 // of every parked footprint.
 // A FOOTPRINT is the parked aeroplane's plan-view box in its own frame (parked.js: nose +x, right +z,
 // the record's yaw is rotation.y; origin the engine mount): half the span across, the nose (and the
-// propeller) ahead of the origin, the tail behind it, per archetype key - the numbers are designBake's
-// own nodes, rounded UP (GATE TAXICLEAR holds this table against them, so it cannot drift); any other
-// key ('stock:', 'mine:') gets the default, an 12 m-span single. The world's obstacle registry holds
+// propeller) ahead of the origin, the tail behind it, per default-list card ('list:<n>', GP_PARKED_FOOT) - the
+// numbers are the card's own nodes as the game loads it, rounded UP (GATE TAXICLEAR holds the table against them,
+// so it cannot drift); any other key ('stock:', 'mine:') gets the default, an 12 m-span single. The world's obstacle registry holds
 // the real meshes in the browser only; the core plans from these.
 const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // (ENGINE-CONFIGS-2: the Skymaster-alike's rear pusher, then its wing and booms 0.5 m aft (25 Oct) - 6.16 m: 6.2)
@@ -8280,7 +8280,10 @@ const GP_CLEAR = 1.5, GP_HALF_DEFAULT = 6.0;
 // 5.93, the Four-engine starter 0.51 / 6.01; all inside the table's envelope, so FLEET_SPOT_FOOT does not move)
 // (the Archaeopteryx to 6.5 (L40c, 15 Nov): its 13 m wing since the weight path - 6.50 m drawn; inside the table's
 // envelope, FLEET_SPOT_FOOT does not move)
-const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
+// (ARCHETYPES RETIRED, 24 Dec: this was the footprint table, a row per archetype from designBake's nodes. It is FROZEN here as
+//  the set of footprints the tie-down spots were cooked and censused against - fleetSpots' flatness test reads it, GATE
+//  TAXICLEAR 10 the same - so no spot moves; the parked footprints are GP_PARKED_FOOT below, a row per default-list card)
+const FLEET_SPOT_FEET = {   // [half-span, nose + prop ahead of the mount, tail behind it], metres
   cub: [5.4, 1.3, 5.5], pietenpol: [4.4, 0.9, 5.6], tigermoth: [4.5, 0.9, 5.6], stearman: [4.9, 1.0, 5.5], pittsAlike: [3.3, 0.9, 4.4],
   sesqui: [5.0, 0.9, 5.6], jodel: [4.2, 1.4, 4.5], c172: [5.5, 1.5, 6.1], chinook: [4.9, 0.4, 5.2], caravan: [7.0, 2.1, 6.6],
   rv: [4.9, 0.9, 5.7], savannah: [4.6, 0.9, 5.4], ul1: [4.7, 0.9, 5.4], floatplane: [5.9, 1.2, 5.8], pusherPod: [4.6, 0.6, 5.7],
@@ -8291,10 +8294,47 @@ const GP_PARKED_FOOT = {   // [half-span, nose + prop ahead of the mount, tail b
   camel: [4.3, 0.9, 5.1],      // NEW-SHAPES-1 (the Stearman's tail to 5.5: its re-matched boom, 5.45 m)
   ls4: [7.5, 0.8, 5.1],        // (MASTER-GREEN 23 Nov: the LS4-alike, L40K - its designBake nodes 7.50 / 0.74 / 5.01 m; inside the envelope)
 };
+// THE PARKED FOOTPRINTS (ARCHETYPES RETIRED, 24 Dec): a row per default-list card, 'list:<n>', off the card's own nodes AS THE GAME
+// LOADS IT (tools/parked_feet.js: loadBuild, then buildGen; half-span, nose + 0.3 m of propeller, tail; each rounded UP to
+// 0.1 m). GATE TAXICLEAR 1 holds it against the same numbers, so it cannot drift; any other key ('stock:', 'mine:') gets the
+// default, a 12 m-span single.
+const GP_PARKED_FOOT = {
+  'list:1': [5.4, 1.2, 5.5], 'list:2': [4.2, 1.3, 4.4], 'list:4': [5.5, 2.5, 6.3], 'list:6': [5.4, 0.8, 6.4],
+  'list:7': [4.9, 1.1, 5.3], 'list:8': [5.3, 0.3, 5.5], 'list:9': [4.9, 1.3, 6.3], 'list:10': [4.5, 1.4, 5.7],
+  'list:11': [4.3, 1.0, 4.7], 'list:12': [14.5, 0.3, 17.2], 'list:13': [5.4, 1.2, 5.5], 'list:17': [4.0, 1.4, 4.5],
+  'list:18': [4.7, 1.1, 5.1], 'list:21': [4.6, 0.6, 5.5], 'list:22': [4.5, 1.1, 5.0], 'list:23': [4.9, 1.3, 4.7],
+  'list:24': [4.9, 2.3, 3.4], 'list:25': [5.4, 2.1, 5.4], 'list:26': [5.4, 1.2, 5.5], 'list:27': [5.9, 1.5, 5.3],
+  'list:38': [5.0, 1.4, 4.9], 'list:41': [4.5, 1.1, 5.3], 'list:47': [5.3, 1.3, 5.5], 'list:50': [5.5, 1.0, 6.4],
+  'list:53': [4.4, 1.2, 4.5], 'list:54': [4.4, 1.3, 4.5], 'list:56': [5.5, 1.3, 5.6], 'list:57': [8.0, 3.0, 7.5],
+  'list:58': [8.0, 3.7, 7.5], 'list:61': [5.4, 1.2, 5.0], 'list:85': [6.5, 0.4, 5.8], 'list:97': [7.5, 0.8, 6.1],
+  'list:102': [7.4, 1.2, 7.6], 'list:103': [3.3, 1.7, 3.1], 'list:104': [5.6, 0.3, 4.0], 'list:105': [3.9, 0.9, 4.0],
+  'list:106': [5.7, 2.8, 5.6], 'list:107': [5.3, 0.3, 5.5], 'list:108': [5.5, 1.4, 5.4], 'list:109': [4.5, 1.7, 5.3],
+  'list:110': [4.5, 1.1, 4.6], 'list:111': [4.5, 1.2, 6.3], 'list:113': [5.5, 1.1, 6.3], 'list:114': [5.5, 1.1, 6.4],
+  'list:115': [5.5, 1.0, 6.5], 'list:116': [5.5, 1.6, 6.4], 'list:117': [5.5, 1.1, 6.4], 'list:118': [5.5, 1.1, 6.4],
+  'list:119': [5.5, 1.1, 7.1], 'list:120': [5.5, 1.1, 6.4], 'list:121': [5.5, 1.6, 6.4], 'list:122': [5.5, 0.8, 5.8],
+  'list:123': [4.7, 0.5, 6.0], 'list:124': [5.0, 0.5, 6.2], 'list:125': [3.3, 1.2, 3.3], 'list:126': [4.5, 1.2, 6.1],
+};
 const GP_PARKED_DEFAULT = [6.0, 1.6, 6.6];
+// ARCHETYPES RETIRED (the user 24 Dec 2026: "only new plane, or pick a plane from the default list. Nothing in between"):
+// a parked aeroplane's key is 'list:<n>', a row of the default list (the garage's list file under builds/lists/ - rows are only ever
+// added, so n is stable), and the table above is keyed by it. THE LEGACY ALIAS, ON READ ONLY: a record written before
+// (the user's saves keep their archetype keys, never rewritten) reads as the row that IS that aeroplane - the four
+// Jolene parks (cub, c172, jodel, chinook), then each archetype's `alike` row as the list named it on 24 Dec - and any
+// other old key as the Cub's row (the table's bare prefix entry), with a note. ARCH_TO_LIST is the one place an archetype's
+// key survives in the product (GATE DESIGN's PRODUCT row excepts it by name); parkedKey reads the old prefix off it.
+const ARCH_TO_LIST = { 'arch:cub': 'list:1', 'arch:c172': 'list:50', 'arch:jodel': 'list:2', 'arch:chinook': 'list:8',
+  'arch:archaeopteryx': 'list:85', 'arch:camel': 'list:11', 'arch:floatplane': 'list:27', 'arch:ls4': 'list:97',
+  'arch:stearman': 'list:9', 'arch:tigermoth': 'list:10', 'arch:': 'list:1' };
+const PARKED_OLD = Object.keys(ARCH_TO_LIST).find(k => k.slice(-1) === ':');
+const parkedNoted = {};
+function parkedKey(key) {
+  if (typeof key !== 'string' || key.indexOf(PARKED_OLD) !== 0) return key;
+  if (ARCH_TO_LIST[key] && key !== PARKED_OLD) return ARCH_TO_LIST[key];
+  if (!parkedNoted[key] && typeof console !== 'undefined') { parkedNoted[key] = 1; console.log('parked: ' + key + ' (a retired archetype with no list row) stands as ' + ARCH_TO_LIST[PARKED_OLD] + ', the Piper Cub'); }
+  return ARCH_TO_LIST[PARKED_OLD];
+}
 function parkedFoot(p) {
-  const m = /^arch:(.+)$/.exec((p && p.key) || '');
-  const d = (m && GP_PARKED_FOOT[m[1]]) || GP_PARKED_DEFAULT;
+  const d = GP_PARKED_FOOT[parkedKey((p && p.key) || '')] || GP_PARKED_DEFAULT;
   return { half: d[0], fwd: d[1], aft: d[2] };
 }
 // the signed distance from (x, z) to a parked record's footprint (negative inside), and the way out of it
@@ -8771,11 +8811,10 @@ function stripLandable(gear, aerodromes, from, to) {
 //   opts: { pave: [{ id, poly: [[x, z]...] world, yaw: world, stands }], solid, ground, wet, pattern, taxiHalf, max }
 const FLEET_SPOT = { margin: 3.0, taxiHalf: 5.5, gap: 1.5, rwyClr: 25, rwyNarrow: 8, waterClr: 40, across: 110, standR: 150, endIn: 30, rowGap: 4, rows: 2, flatTol: 0.6, max: 12, step: 0.25,
                      apronR: [22, 34, 46, 58, 70], apronStep: 15 };
-const FLEET_SPOT_FOOT = (() => {
-  let h = GP_PARKED_DEFAULT[0], f = GP_PARKED_DEFAULT[1], a = GP_PARKED_DEFAULT[2];
-  for (const k in GP_PARKED_FOOT) { const d = GP_PARKED_FOOT[k]; h = Math.max(h, d[0]); f = Math.max(f, d[1]); a = Math.max(a, d[2]); }
-  return { half: h, fwd: f, aft: a };
-})();
+// (ARCHETYPES RETIRED, 24 Dec: HELD at the archetype table's envelope as it stood - the Twin busher's half-span 8.0 and
+//  tail 7.1, the Caravan's nose 2.1 - a constant, so no tie-down spot moves; GATE TAXICLEAR holds every default-list card
+//  inside it)
+const FLEET_SPOT_FOOT = { half: 8.0, fwd: 2.1, aft: 7.1 };
 // the signed plan distance from (x, z) to a spot's box (negative inside) - gpParkedDist's frame
 function fleetSpotDist(sp, x, z) {
   const c = CORE_MATH.cos(sp.ry), s = CORE_MATH.sin(sp.ry), dx = x - sp.x, dz = z - sp.z;
@@ -8863,7 +8902,7 @@ function fleetSpots(aero, site, opts) {
     //  the altiport's bumpy grass, a Cub's footprint inside it 0.81 m: GATE TAXICLEAR 10 tests every archetype footprint that fits the spot,
     //  its corners and the mount - so does the cook now, the same points, and a spot it stands is flat for every one of them)
     if (o.ground && !water) { const P = C.concat([[sp.x, sp.z]]);
-      for (const ft of Object.values(GP_PARKED_FOOT).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
+      for (const ft of Object.values(FLEET_SPOT_FEET).concat([GP_PARKED_DEFAULT])) if (ft[0] <= sp.half + 1e-9 && ft[1] <= sp.fwd + 1e-9 && ft[2] <= sp.aft + 1e-9)
         for (const q of fleetSpotPts({ x: sp.x, z: sp.z, ry: sp.ry, half: ft[0], fwd: ft[1], aft: ft[2] }, 1e9)) P.push(q);
       const h = P.map(q => o.ground(q[0], q[1])); const d = Math.max(...h) - Math.min(...h); if (d > F.flatTol) return no(sp, 'flat', d); }
     const pts = fleetSpotPts(sp, F.step, true);
@@ -12572,6 +12611,26 @@ function standPadOf(r, E, pr, elev, T1, covered) {
   const hdg = Math.atan2(E.d[0], E.d[1]) * 180 / Math.PI;   // the ramp's 0 = +z, 90 = +x, rising along the strip's d
   return { id: r.id + ':standpad', kind: 'ramp', poly, level: +level.toFixed(3), slope: +slope.toFixed(5), hdg: +hdg.toFixed(3), falloff: fall, abs: true, derived: true };
 }
+// ZONES-FLAT (WS-541): a stand's LEAD-IN, standPadOf's rectangle whether or not a pad is built there - from the strip's edge to
+// the stand's far side across, the pad's length along, centred on the stand (the premises frame); null without a stand
+function standLeadIn(r, E) {
+  const st = r.stand, P = st && st.pad;
+  if (!st || !isFinite(+st.x) || !isFinite(+st.z)) return null;
+  const custom = P && typeof P === 'object';
+  const W2 = (custom && +P.w > 0 ? +P.w : STAND_PAD.w) / 2, L2 = (custom && +P.l > 0 ? +P.l : STAND_PAD.l) / 2;
+  const du = +st.x - E.end0[0], dv = +st.z - E.end0[1];
+  const u = du * E.d[0] + dv * E.d[1], v = du * E.n[0] + dv * E.n[1], sg = v >= 0 ? 1 : -1;
+  const v0 = sg * r.wid / 2, v1 = v + sg * W2, uA = u - L2, uB = u + L2;
+  const at = (a, b) => [E.end0[0] + E.d[0] * a + E.n[0] * b, E.end0[1] + E.d[1] * a + E.n[1] * b];
+  return [at(uA, v0), at(uB, v0), at(uB, v1), at(uA, v1)];
+}
+// the points of a convex quad every `step` m (its corners' bilinear grid, ends included)
+function polyGrid(Q, step) {
+  const nu = Math.max(1, Math.ceil(Math.hypot(Q[1][0] - Q[0][0], Q[1][1] - Q[0][1]) / step)), nv = Math.max(1, Math.ceil(Math.hypot(Q[3][0] - Q[0][0], Q[3][1] - Q[0][1]) / step)), out = [];
+  for (let i = 0; i <= nu; i++) for (let j = 0; j <= nv; j++) { const a = i / nu, b = j / nv;
+    out.push([(1 - a) * (1 - b) * Q[0][0] + a * (1 - b) * Q[1][0] + a * b * Q[2][0] + (1 - a) * b * Q[3][0], (1 - a) * (1 - b) * Q[0][1] + a * (1 - b) * Q[1][1] + a * b * Q[2][1] + (1 - a) * b * Q[3][1]]); }
+  return out;
+}
 // (v1.33) a stage's `sock: false` / `ties: false` onto the aerodrome (render_world's windsock, 25_airfield fleetSpots);
 // absent - the record never says it - the aerodrome is untouched
 function stageAero(a, r) {
@@ -13349,7 +13408,7 @@ function plotGroundOff(zone, plotId) {
 // came from (GATE PREMISES: every fixture and Jolene, sample for sample), and nothing past compose knows areas exist.
 // The v1 -> v2 migrator folds every polygon entry not on a stage, the same `poly` exactly into one area (one entry of a
 // layer an area); a terrain grade (a line), a zone that sows, a staged entry stay what they were.
-const AREA_PROPS = ['terraform', 'wheels', 'draw', 'marks', 'exclude', 'cover', 'roadside'];   // (v1.37: roadside - an apron's junction, G2953)
+const AREA_PROPS = ['terraform', 'wheels', 'draw', 'marks', 'exclude', 'cover', 'roadside', 'zone'];   // (v1.37: roadside - an apron's junction, G2953; v1.43: zone - a place's zone, WS-541, composes nothing)
 const AREA_LAYERS = ['terrain', 'surface', 'material', 'exclude', 'ttype', 'zones'];
 const AREA_SLOT = { terrain: 'terraform', surface: 'wheels', material: 'draw', exclude: 'exclude', zones: 'exclude', ttype: 'cover' };
 const AREA_SUFFIX = { terrain: '~t', surface: '~w', material: '~d', exclude: '~x', zones: '~x', ttype: '~c' };
@@ -13359,6 +13418,105 @@ const MARK_KINDS = ['parking', 'dock', 'hatch'];
 const MARK_DEF = { parking: { bay: 2.7, depth: 5.5, aisle: 6.5, inset: 1, line: 0.12, colour: 'white', rows: 0 },
                    dock: { inset: 0.6, line: 0.2, colour: 'yellow', bollard: 9, edge: null },
                    hatch: { pitch: 1.4, bar: 0.45, inset: 0.6, colour: 'yellow' } };
+// THE PLACES' ZONES (WS-541, contract v1.43 - record v2 unchanged; the user, 23 Dec: "a flexible parking zone ... an area, round or square, with
+// or without markings ... several possible types ... placeable with the editor, with a name. These places will be the base
+// for the car", and "All reachable areas in the menus should have a parking spot, even if it's a small invisible circle.
+// That's how we will define the locations, and the parking areas will give the location their names"). A zone is an AREA
+// whose props carry `zone` { type, hangar?, spots? }; its name is the area's own top-level `name`; its shape the area's
+// `round` / `rect` (a migrated lot keeps its polygon); its markings the area's own `marks` (paint on its `draw`), none = an
+// invisible circle. A zone alone composes nothing (areaEntries reads no `zone`) and is kept out of the cooks' record hash
+// (recordForCook), so placing, moving or naming one never stales a cook. Readers (the car, the pilot, the hangars, the
+// menus) read zonesOf, never the raw areas. A lot drawn before zones (marks.kind 'parking', no zone) reads as a car_park.
+const PARK_ZONE_TYPES = ['car_park', 'plane_park', 'pax', 'freight', 'fuel', 'hangar_spawn'];
+const PARK_ZONE_MARK = { car_park: 'parking', plane_park: 'parking', pax: 'hatch', freight: 'hatch', fuel: 'hatch', hangar_spawn: null };   // the marks a zone's "markings on" paints
+// the menu's groups (the user, 23 Dec: "Categorize the car possible locations because it becomes a lot"): `cat`, an aerodrome's
+// zones airfield when unsaid
+const PARK_ZONE_CATS = ['airfield', 'town', 'harbour', 'utilities', 'landmark'];
+const zoneCatOf = z => (z && PARK_ZONE_CATS.indexOf(z.cat) >= 0 ? z.cat : z && (z.type === 'plane_park' || z.type === 'hangar_spawn') ? 'airfield' : null);
+const PARK_ZONE_R = 10;   // m: a new zone's circle (the editor's default)
+// A ZONE'S SPOTS (ZONES-EDIT, the user via A0 24 Dec: "Ensure I can manually modify using the editor"): { x, z, yaw, kind? } in the
+// record's frame, placed and dragged in the editor; `kind` says what stands there - a car or an aeroplane - and is left out when it
+// is the zone type's own (zoneSpotKind: a plane park's and a hangar spawn's are aeroplanes, every other zone's cars)
+const PARK_ZONE_SPOT_KINDS = ['car', 'plane'];
+const zoneSpotKind = type => (type === 'plane_park' || type === 'hangar_spawn' ? 'plane' : 'car');
+const PARK_ZONE_SPOT_GAP = { car: 3, plane: 12 };   // m: the editor's next spot from the last (then dragged where it belongs)
+const zoneOfArea = a => {
+  const P = (a && a.props) || {}, z = P.zone;
+  if (z && typeof z === 'object' && PARK_ZONE_TYPES.indexOf(z.type) >= 0) return z;
+  if (!z && P.marks && P.marks.kind === 'parking') return { type: 'car_park', legacy: true };   // (a lot from before WS-541)
+  return null;
+};
+// every hangar a hangar_spawn may name: each runway's plots (its `hangar` as plot <runway id>, its authored plots, slips
+// left out) and each site whose items hold a hangar
+function zoneHangars(rec) {
+  const L = rec.layers, out = new Map();
+  for (const r of L.runways || []) if (r) for (const p of runwayPlots(r)) if (!p.slip) out.set(p.id, { id: p.id, runway: r.id, x: +p.x, z: +p.z, kind: 'plot' });
+  for (const s of L.sites || []) if (s && s.at && (s.items || []).some(i => /^hangar\//.test(i && i.key || ''))) {
+    const it = s.items.find(i => /^hangar\//.test(i.key)); out.set(s.id, { id: s.id, x: +s.at.x, z: +s.at.z, kind: 'site', key: it.key, name: s.name || null });
+  }
+  return out;
+}
+// zonesOf(record, type?, O?): [{ id, name, type, cat, shape, poly, centre, r, rect, marks, spots, hangar, legacy }] in the record's order
+// THE GAME'S RECORD IS THE COMPOSED ONE (* Garage, 23 Dec, DRIVE-TRIP): compose folds the areas into the v1 layers (expandAreas) and
+// leaves layers.areas empty - world.premises.rec has no zones; the overlay keeps the record's own areas as O.areas (the same key the
+// car reads, vehicle_island viAreas). So: the record's areas when it has any, else O.areas. ONCE PER LOAD: the overlay's answer is
+// kept with its areas (a WeakMap on the array), so a reader may call it every frame for nothing; the editor's raw record is not cached
+const ZONES_OF_O = typeof WeakMap === 'function' ? new WeakMap() : null;
+function zonesOf(rec0, type, O) {
+  const own = rec0 && rec0.layers && Array.isArray(rec0.layers.areas) && rec0.layers.areas.length ? null : (O && Array.isArray(O.areas) ? O.areas : null);
+  if (own && ZONES_OF_O) { let all = ZONES_OF_O.get(own); if (!all) { all = zonesFrom(own); ZONES_OF_O.set(own, all); } return type ? all.filter(z => z.type === type) : all.slice(); }
+  return own ? zonesFrom(own, type) : zonesFrom(normalise(rec0).layers.areas || [], type);
+}
+function zonesFrom(areas, type) {
+  const out = [];
+  for (const a of areas) {
+    const z = a && zoneOfArea(a); if (!z || (type && z.type !== type)) continue;
+    const shape = roundOk(a.round) ? 'round' : rectOk(a.rect) ? 'rect' : 'poly';
+    const centre = shape === 'round' ? [+a.round.c[0], +a.round.c[1]] : shape === 'rect' ? [+a.rect.c[0], +a.rect.c[1]] : polyCentroid(a.poly);
+    const spots = Array.isArray(z.spots) ? z.spots.filter(s => s && isFinite(+s.x) && isFinite(+s.z)).map(s => ({ x: +s.x, z: +s.z, yaw: +s.yaw || 0, kind: PARK_ZONE_SPOT_KINDS.indexOf(s.kind) >= 0 ? s.kind : zoneSpotKind(z.type) })) : [];
+    out.push({ id: a.id, name: typeof a.name === 'string' && a.name.trim() ? a.name.trim() : null, type: z.type, cat: zoneCatOf(z), shape, poly: a.poly, centre,
+      r: shape === 'round' ? +a.round.r : null, rect: shape === 'rect' ? a.rect : null, marks: !!(a.props.marks && a.props.draw), spots,
+      hangar: z.type === 'hangar_spawn' ? (z.hangar || null) : null, legacy: !!z.legacy });
+  }
+  return out;
+}
+// the record as the cooks hash it: a zone's `zone` and its area's `name` left out (an area with no zone keeps its name), an area that was a
+// zone and nothing else dropped - so a zone (its place, shape, name, type) never stales a cook; everything a cook reads is kept byte for byte
+function recordForCook(rec) {
+  const A = rec && rec.layers && rec.layers.areas;
+  const isZ = a => !!(a && a.props && a.props.zone !== undefined);
+  if (!Array.isArray(A) || !A.some(isZ)) return rec;
+  const areas = [];
+  for (const a of A) {
+    if (!isZ(a)) { areas.push(a); continue; }
+    const props = Object.assign({}, a.props); delete props.zone;
+    if (!Object.keys(props).length) continue;
+    const b = Object.assign({}, a, { props }); delete b.name; areas.push(b);
+  }
+  return Object.assign({}, rec, { layers: Object.assign({}, rec.layers, { areas }) });
+}
+function zoneIssues(recA) {
+  const out = [], H = zoneHangars(recA), seen = new Map();
+  for (const a of recA.layers.areas || []) {
+    const z = a && a.props && a.props.zone; if (z === undefined) continue;
+    const w = 'zone ' + a.id;
+    if (!z || typeof z !== 'object' || PARK_ZONE_TYPES.indexOf(z.type) < 0) { out.push(w + ': type is ' + PARK_ZONE_TYPES.join(' | ')); continue; }
+    for (const k of Object.keys(z)) if (['type', 'cat', 'hangar', 'spots'].indexOf(k) < 0) out.push(w + ': no field `' + k + '` (type, cat, hangar, spots)');
+    if (z.cat !== undefined && PARK_ZONE_CATS.indexOf(z.cat) < 0) out.push(w + ': its category is ' + PARK_ZONE_CATS.join(' | '));
+    // (a lone area checked by the editor's inspector has no runways or sites: its hangar is checked only against a record that has some)
+    if (z.type === 'hangar_spawn' && !(typeof z.hangar === 'string' && (H.has(z.hangar) || (!H.size && z.hangar)))) out.push(w + ': a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar site)');
+    if (z.type !== 'hangar_spawn' && z.hangar !== undefined) out.push(w + ': only a hangar spawn names a hangar');
+    if (z.spots !== undefined && (!Array.isArray(z.spots) || z.spots.some(s => !s || !isFinite(+s.x) || !isFinite(+s.z)))) out.push(w + ': spots are [{ x, z, yaw, kind? }]');
+    else if (Array.isArray(z.spots)) for (const s of z.spots) {
+      for (const k of Object.keys(s)) if (['x', 'z', 'yaw', 'kind'].indexOf(k) < 0) out.push(w + ': a spot has no field `' + k + '` (x, z, yaw, kind)');
+      if (s.kind !== undefined && PARK_ZONE_SPOT_KINDS.indexOf(s.kind) < 0) out.push(w + ': a spot is for ' + PARK_ZONE_SPOT_KINDS.join(' | ') + ', not ' + JSON.stringify(s.kind));
+      if (s.yaw !== undefined && !isFinite(+s.yaw)) out.push(w + ': a spot\'s yaw is a number');
+    }
+    if (a.name !== undefined && !(typeof a.name === 'string' && a.name.trim())) out.push(w + ': its name is a word or none');
+    if (typeof a.name === 'string' && a.name.trim()) { const k = z.type + '|' + a.name.trim().toLowerCase(); if (seen.has(k)) out.push(w + ': the name "' + a.name.trim() + '" is ' + seen.get(k) + '\'s already (one ' + z.type + ' a name)'); else seen.set(k, a.id); }
+  }
+  return out;
+}
 // a ROUNDED RECTANGLE (the shape of a parking lot, a dock's quay): its polygon, counter-clockwise like roundPoly's
 function rectPoly(Q) {
   const hw = Math.max(0.5, +Q.hw || 5), hd = Math.max(0.5, +Q.hd || 5), r = clamp(+Q.radius || 0, 0, Math.min(hw, hd) * 0.999);
@@ -13681,7 +13839,18 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // (it goes in BEFORE the strip's grade - the grade applies after it, so the strip keeps its own heights inside its width)
     { const covered = (x0, z0, x1, z1) => mods.slice(0, nAuth).some(Q => Q.bbox && x1 >= Q.bbox.x0 && x0 <= Q.bbox.x1 && z1 >= Q.bbox.z0 && z0 <= Q.bbox.z1);
       const pd = r.site && r.site.stand ? standPadOf(r, E, pr, elev, T1, covered) : null; const PM = pd ? makeModifier(pd, F.y0) : null;
-      if (PM) { const gi = M ? mods.indexOf(M) : -1; if (gi >= 0) mods.splice(gi, 0, PM); else mods.push(PM); r.site.standPad = { level: pd.level, slope: pd.slope }; } }
+      if (PM) { const gi = M ? mods.indexOf(M) : -1; if (gi >= 0) mods.splice(gi, 0, PM); else mods.push(PM); r.site.standPad = { level: pd.level, slope: pd.slope }; }
+      // ZONES-FLAT (WS-541, 24 Dec): a stand OUTSIDE its strip's graded box (a zone's patch beside a narrow strip: w18, w24) walks
+      // to the strip over its LEAD-IN - standPadOf's own rectangle, the strip's edge to the stand's far side. siteOnFlat counts
+      // that ground as flat only where it IS graded: the pad built there, or its grade measured at or under STAND_PAD.grade
+      // (every 3 m). No ground is made here, the pad rule is unchanged (A0 24 Dec: "lead-in only where the ground is already
+      // graded"); a stand beside steep ground the pad stepped aside from stays off the flat, as before
+      if (r.site && r.site.stand && !inPoly(runwayBox(r, fall), +r.stand.x, +r.stand.z)) {
+        const lead = standLeadIn(r, E), A = aerodromes[aerodromes.length - 1];
+        let level = !!pd;
+        if (!level && lead) { const B = STAND_PAD.base / 2, gr = (x, z) => Math.hypot((T1(x + B, z) - T1(x - B, z)) / (2 * B), (T1(x, z + B) - T1(x, z - B)) / (2 * B));
+          level = true; for (const q of polyGrid(lead, 3)) if (gr(q[0], q[1]) > STAND_PAD.grade) { level = false; break; } }
+        if (level && lead && A && typeof A.flat === 'function') { const f0 = A.flat, W = lead.map(q => F.toWorld(q[0], q[1])); A.flat = (x, z) => f0(x, z) || inPoly(W, x, z); r.site.leadFlat = true; } } }
     // G710: THE PARKED AEROPLANES the way out must clear (25_airfield.js gpClearWay): every `aircraft`
     // object within 400 m of the stand or a taxi point, in the world (x, z, and `ry` = rotation.y, the
     // record's yaw plus the frame's - render_premises' own placement), its key naming the footprint
@@ -13868,9 +14037,12 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   // fading over `fade` metres (half in, half out) into what lies under it, composited in priority order
   // THE PAVED POLYGONS (v1.16): a material polygon with a `look` (a pavement class) instead of a set is an
   // apron, a turnaround, a pad - the pavement module draws it, the map never sees it
+  // LIFT-CUT's scope (World + A0, 24 Dec): the pavement a PLANE PARK draws (an area, props.zone.type 'plane_park', with a draw: the zones
+  // parks' r10 discs) carries park: true - the cut re-lays its lattice at liftIn; every other pavement keeps its lattice to the byte
+  const parkDraws = new Set(); for (const a of areasRaw) { const Pz = a && a.props; if (Pz && Pz.zone && Pz.zone.type === 'plane_park' && Pz.draw) for (const q of areaEntries(a)) if (q.layer === 'material') parkDraws.add(q.entry.id); }
   const pavePolys = rec.layers.material.filter(m => m.poly && m.poly.length >= 3 && m.look && RUNWAY_LOOKS[m.look] && RUNWAY_LOOKS[m.look].cls)
-    .map(m => ({ id: m.id, poly: m.poly, bbox: polyBBox(m.poly), look: m.look, band: m.band === undefined ? null : m.band, pav: m.pav || null, yaw: +m.yaw || 0, z: +m.z || 0, stands: m.stands || null, parking: m.parking && typeof m.parking === 'object' ? m.parking : null,
-                 marks: m.marks && MARK_KINDS.indexOf(m.marks.kind) >= 0 ? m.marks : null }));
+    .map(m => Object.assign({ id: m.id, poly: m.poly, bbox: polyBBox(m.poly), look: m.look, band: m.band === undefined ? null : m.band, pav: m.pav || null, yaw: +m.yaw || 0, z: +m.z || 0, stands: m.stands || null, parking: m.parking && typeof m.parking === 'object' ? m.parking : null,
+                 marks: m.marks && MARK_KINDS.indexOf(m.marks.kind) >= 0 ? m.marks : null }, parkDraws.has(m.id) ? { park: true } : {}));
   // (v1.36, G2912) A DOCK'S WATER: for a pavement wearing dock marks, how much of each edge's outside is water - three
   // points 4 m out from the edge, water standing 20 cm over the ground there (areaMarks puts the quay's line on that edge)
   for (const pp of pavePolys) if (pp.marks && pp.marks.kind === 'dock' && world.waterH) {
@@ -15248,7 +15420,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     // composed ground (tilted to it when `on` is 'ground'), a billboard a painted sign's key on its
     // posts at the width given; both in the premises frame, their y the ground plus `dy`
     // ...and the PARKED AEROPLANES (G411, contract v1.12): kind 'aircraft', its key naming a build
-    // ('arch:cub', 'stock:<name>', 'mine:<slot>' - src/viewer/parked.js), stood on its wheels on the
+    // ('list:1' a default-list row, 'stock:<name>', 'mine:<slot>' - src/viewer/parked.js), stood on its wheels on the
     // composed ground, nose along its yaw. Same record shape as a prop; the renderer tells them apart.
     O.records.objects = [];
     for (const ob of rec.layers.objects) if (ob.kind === 'prop' || ob.kind === 'billboard' || ob.kind === 'aircraft') {
@@ -15311,6 +15483,7 @@ function issues(rec0) {
     if (P.draw && !P.draw.set && !P.draw.look) out.push('area ' + a.id + ': draw has neither a set nor a look');
     if (P.roadside && (!P.roadside.node || !junctionIds(recA).has(P.roadside.node))) out.push('area ' + a.id + ': a roadside apron names a junction of a road (`roadside.node`)');
   }
+  out.push.apply(out, zoneIssues(recA));   // (WS-541: the places' zones)
   for (const k of ['terrain', 'surface', 'material', 'exclude', 'zones']) for (const e of rec.layers[k]) {
     if (e.kind === 'grade') { if (!e.pts || e.pts.length < 2) out.push(k + ' ' + e.id + ': a grade needs two points'); continue; }
     if (!e.poly || e.poly.length < 3) { out.push(k + ' ' + e.id + ': a polygon needs three points'); continue; }
@@ -15708,6 +15881,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   laneOff, laneFits, polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
+  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, PARK_ZONE_SPOT_KINDS, zoneSpotKind, PARK_ZONE_SPOT_GAP, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };
@@ -29562,7 +29736,16 @@ function makeServos(sim, def, opts) {
     // yaw on the roll; P-D alone held it with a standing error: the metal Cessna rotated 4.1 deg off its heading),
     // forgotten when the steer was not flown a step ago, and handed to the air's slip trim so the lift-off is bumpless
     const t = now();
-    if (t - S.gIT > 0.1) S.gI = 0;
+    // FLARE-RISE 5 (the Pilot's reds: cub:HOME x2 / x4 / hamfist, the roll-out's swing): ...AND AT THE TOUCH THE AIR'S RUDDER
+    // CARRIES ON. The loop is P-D on the heading error, and it started from 0: the decrab's 0.15 that held the Cub straight in
+    // 4 m/s across (x4) was dropped in one step (0.148 -> 0.065 -> -0.026) and came back only as the weathervane built an
+    // error - 15.6 deg of it, the whole crosswind angle (atan 4 / 15), the rudder on its stop 1.8 s late. The landing hands its
+    // rudder over (43 at the touch: gHand) as a feed-forward that fades in 1 s (gFF), never into the trim above: under power
+    // that trim is G2080's integral, held and wound, and the handed rudder stood on the roll (flare-2's WS109 4: the Expert
+    // Jodel touched Mountainside's 31 % on the push's full power, hopped, swung 37 deg at 4.6 m/s and parked on its loop)
+    if (t - S.gIT > 0.1) { S.gI = 0; S.gFF = 0; }
+    if (S.gHand != null) { S.gFF = clamp(S.gHand, -g('drTrimMax'), g('drTrimMax')); S.gHand = null; }
+    else if (S.gFF) S.gFF -= S.gFF * Math.min(1, S.dt / 1.0);
     S.gIT = t;
     // G2450 (EAST-POINT-DEPART): ...UNDER POWER ONLY. The swirl and the P-factor it trims scale with the power; on a
     // landing's roll-out (the throttle closed) there is no standing yaw, and the integral only lagged the heading loop:
@@ -29577,7 +29760,7 @@ function makeServos(sim, def, opts) {
     if ((c.thr || 0) > 0.3) { if (!hold) S.gI = clamp(S.gI + g('steerI') * e * S.dt, -g('steerIMax'), g('steerIMax')); }
     else S.gI -= S.gI * Math.min(1, S.dt / 1.0);
     S.drTrim = clamp(-S.gI, -g('drTrimMax'), g('drTrimMax'));
-    c.dr = clamp(-kP * e - kD * S.eR - S.gI, -drMax, drMax);
+    c.dr = clamp(-kP * e - kD * S.eR - S.gI + (S.gFF || 0), -drMax, drMax);
     // G3077 (TORQUE-RETUNE-66): THE TOE BRAKE WHEN THE RUDDER RUNS OUT (FAA-H-8083-3: differential braking where the rudder
     // alone cannot hold the direction). Under power on the wheels, the heading demand past the rudder's stop goes to the
     // brake on the side the nose must turn to (G1938's brakeD: > 0 yaws as dr > 0 does), brakeDK per unit of rudder
@@ -31103,7 +31286,10 @@ function makePilot(sim, def, world, opts) {
   // water lane: surface 4 / water, stripAllows' own test); on the surface, the one under the aeroplane (the world's
   // water over its terrain). Every other build - a fixed gear, a land retract - is untouched (AMPHG false)
   const AMPHG = GEAR && !!(def.parts && def.parts.amph);
-  const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);   // SKIS-PC6: a hydraulic wheel-ski
+  const SKISEL = !!(def.parts && def.parts.ski && def.parts.ski.kind === 'retract' && sim.ctl && 'ski' in sim.ctl);
+  // SKI-HOLD 5: deep snow under (x, z) - a GROUND_SOFT row that bulldozes (powder, wet): HOLD takes no backtrack there
+  const deepAt = (x, z) => { if (typeof GROUND_SOFT === 'undefined' || !world || typeof world.surface !== 'function') return false;
+    const r = GROUND_SOFT[world.surface(x, z)]; return !!(r && r.bull); };   // SKIS-PC6: a hydraulic wheel-ski
   // WS-247 REOPENED (the user 15 Dec: "the skis were also never retracting or extending"): the selector last WRITTEN by this
   // pilot - it writes ctl.ski only when its own choice changes (or nobody has chosen: a reset left null), so the player's
   // press under the autopilot (app.js skiKeyUnderAP, the key and the cockpit's selector) holds until the pilot's next decision
@@ -32542,10 +32728,20 @@ function makePilot(sim, def, world, opts) {
       const onC = (x, z) => { const s = (x - from.x) * ux + (z - from.z) * uz; return [from.x + ux * s, from.z + uz * s]; };
       // ALTI-LINEUP: where HOLD's backtrack takes a taildragger on an altiport under 300 m - the turn's spot at the upper end (8 m or more
       // of strip behind the pose): applied to EVERY answer below, so the skip is the taxi's end, never a different start (LINEUP w4)
+      // LINEUP-SHORT (World, WS-541 zones: w17 / w24 given stands with a taxiOut; w18 red on master): ...AND EVERY SHORT STRIP, BY HOLD'S
+      // OWN TEST. PILOT-UNIFY backtracks a taildragger under 300 m from the hold whose take-off does not fit ahead (0.85 of the sheet's
+      // run + the reserve over the strip left) with 20 m or more to gain - the skip handed it the hold where the stand's route meets
+      // the strip, and HOLD went straight back to TAXI ('straight onto the hold' and 'roll inside 8 s' red). The pose takes HOLD's
+      // condition to the letter (an altiport's top always, with 8 m; not in deep snow when the run fits - A0-SKIS), so the skip lands
+      // where the taxi ends
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && from.altiport && (from.len || 1100) < 300 && tD) {
-          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2;
-          if (behind - spot >= 8) return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
+        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
+          const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2, left = from.len - behind;
+          const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
+          const cS = world && world.surface ? world.surface(q[0], q[1]) : -1;
+          const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
+          if ((fitTO > left || (from.altiport && !deepS)) && behind - spot >= (from.altiport ? 8 : 20))
+            return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
       };
@@ -32654,7 +32850,7 @@ function makePilot(sim, def, world, opts) {
     if (ap.trackHold) {
       const L = ap.phase === 'ROLL' || ap.phase === 'ROLLOUT' || ap.phase === 'ABORT' ? (A.lookRoll ?? 25)
               : ap.phase === 'FINAL' || ap.phase === 'FLARE' ? lookA
-              : (ap.phase === 'LINEUP' && trike && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
+              : (ap.phase === 'LINEUP' && (trike || (SKISEL && ap.stopAfterLineup)) && ap.route && ap.route.from && (ap.route.from.len || 1100) < 300) ? (ap.route.from.altiport ? (A.altiLook ?? 10) : 20)   // G1949: a tricycle's line-up after its turn on a short strip merges in metres (150 m of look: 2 deg toward a centreline 6 m away); ALTI-LINEUP: on an altiport in 10 (below)
               : (ap.phase === 'LINEUP' && SWIV) ? 60   // G3578: a full swivel's line-up merges on its own circle (the DC-3's 58 m at the line-up's rudder; 150 m crawled 5 m in 30 s)
               : lookC;
       const fx = ap.dirX * L, fz = -sCr;
@@ -33329,7 +33525,30 @@ function makePilot(sim, def, world, opts) {
         // is the elevator's alone
         const cap = highThrust ? 0 : cap0;
         const tight = ap.shortFld && flLeft < stopDistShort(V) + 40, sinkNow = -vcg[1];
-        pAsst = clamp(pAsst + (sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
+        // FLARE-RISE (Planes' reds-shapefit-1, 24 Dec: the Skymaster-alike's game birth, 1009 kg, Vs 27.1, a push-pull twin): THE
+        // CUSHION NEVER HOLDS THE AEROPLANE UP. Its hold-off sat on 0.22-0.29 of elevator - neither past 0.30 nor under 0.22 - at
+        // 31.4 m/s, on the 1.15 Vs0 floor, so the assist wound up to its 0.30 and nothing took it off: two IO-360s at 0.30 climbed
+        // it +0.3 to +1.0 m/s from 1.4 m and it floated to 'go-around floating with 428 m left', twice. Rising in the flare the
+        // assist comes off (1/s), as on a tight strip
+        // (flr-2, the Push-pull starter's fitted birth - flap 0.85, 1001 kg, 25-29 m/s: the round-out ballooned to 6 m and the
+        //  assist, under 1.15 Vs0 at 0.40, then HELD it level at 4-6 m for 15 s, sawing 0-0.40 on the rise alone - vs 0 +- 0.3,
+        //  the hold-off asking -1.2: 'floating with 534 m left' again. The cushion is for a sink FASTER than the hold-off asks:
+        //  sinking slower than that by 0.3 m/s, or rising, it comes off)
+        // (flr-3 / flr-1, the gate table: the sink clause took the Cub's cushion away in its last metre at HOME - calm, sand, club,
+        //  bush and A3: sink 0.73-0.87 -> 1.63-1.80 m/s, five PILOTMATRIX cells. The hold-off over the ground is the elevator's
+        //  and the cushion's together; the HOVER it was for sat at 4-6 m. So the sink clause only from 2 m up: under that the
+        //  cushion stays the one every landing had, and only a real rise takes it off)
+        // FLARE-RISE 4 (the Pilot's reds: cub:HOME:calm:bush went true -> warn on FLARE-RISE 3 alone, sink 1.24 -> 1.57 m/s, aim
+        // 33 -> -2 m): "SLOWER THAN ASKED" IS READ AGAINST THE HOLD-OFF'S OWN ASK, NOT THE SLOW ARRIVAL'S FLOOR. Under 1.15 Vs0 the
+        // ask carries G970's 1.0 m/s floor, and that floor is already the answer to a float on the assist (its own words above).
+        // Read against it, every slow cushioned hold-off looked like the hover: the bush Cub at 2.50 m, sinking 0.47 of the 1.00
+        // asked (0.68 of it the law's, h / flTau), lost its cushion (0.32 -> 0.09), the sink rebuilt to 1.97 m/s, the assist wound
+        // back to 0.40 in the last metre and it touched short at 1.57. Against the law's ask without the floor (vsE): 1.09 m/s,
+        // aim 3; hamfist's balloon at 2.25 m (an ask of 0.98, all the law's) still takes it off at once (0.32 m/s, as FLARE-RISE
+        // 3); and the Push-pull starter's hover at 4-6 m (an ask of 1.3-2.0, the law's) still lands (STOPPED 266 s)
+        const slowSink = aglG > 2 && flDbg && Number.isFinite(flDbg.vsE) && vcg[1] > flDbg.vsE + 0.3;
+        const rising = vcg[1] > 0.15 || slowSink;
+        pAsst = clamp(pAsst + (rising ? -1.0 : sat && !(tight && sinkNow < 1.0) ? (A.apAssistRate ?? 0.50) : (tight && sinkNow < 0.9) ? -1.0 : free ? -0.25 : 0) * dt, 0, cap);
         if (pAsst > 0) c.thr = clamp(c.thr + pAsst, 0, 1);
       } else pAsst = 0;
       AF.fd = { pitch: SV.thCA, bank: SV.phCA };
@@ -34140,7 +34359,13 @@ function makePilot(sim, def, world, opts) {
       const fr = ap.route && ap.route.from;
       let want = null;
       if (ph === 'DEPART' || ph === 'TAXI' || ph === 'STOP' || ph === 'LINEUP') want = 0;
-      else if ((ph === 'HOLD' || ph === 'ROLL' || ph === 'LIFTOFF') && fr && Number.isFinite(fr.x)) want = skiOn(fr.x, fr.z);
+      // SKI-HOLD (skis-4, 24 Dec: the PC-6 at Ardent's packed hold, 5 m off the centreline, lowered its skis, waited the cycle,
+      // was not lined up - LINEUP, on its wheels: the skis up - HOLD: down again ... four times in 150 s, never rolled): AT THE
+      // HOLD THE SKIS COME DOWN ONLY FOR THE ROLL - once the hold has judged the line-up and the run good (ap.skiHold, set by
+      // the HOLD and kept till the aeroplane leaves the hold for a line-up or a taxi); before that it holds on its wheels
+      if (ph === 'DEPART' || ph === 'TAXI' || ph === 'STOP' || ph === 'LINEUP') ap.skiHold = false;
+      else if (((ph === 'HOLD' && ap.skiHold) || ph === 'ROLL' || ph === 'LIFTOFF') && fr && Number.isFinite(fr.x)) want = skiOn(fr.x, fr.z);
+      else if (ph === 'HOLD') want = 0;
       else if (ph === 'GLIDE' && agl < 150) want = skiOn(cg[0], cg[2]);
       else if (to && Number.isFinite(to.x) && (ph === 'DOWNWIND' || ph === 'BASE' || ph === 'FINAL' || ph === 'CROSSWIND' ||
                ph === 'FLARE' || (ph === 'INBOUND' && Math.hypot(to.x - cg[0], to.z - cg[2]) < 6000))) want = skiOn(to.x, to.z);
@@ -34709,14 +34934,33 @@ function makePilot(sim, def, world, opts) {
           break;
         }
         const trikeMerge = trikePiv && ap.stopAfterLineup;   // G1949: (below)
+        // SKI-HOLD 3 (brutus-1's packed take-off at Ardent): A WHEEL-SKI LINES UP ON ITS WHEELS ONTO THE CENTRELINE, as the
+        // tricycle's merge (G1949). Content within 8 m, its line-up stopped 5.3 m off the 12 m strip, the HOLD (onStrip: 5 m)
+        // could not roll, lined up again - already aligned, done at once - and replanned; then 11.2 m off. It walks on
+        // (2.4 m/s, 1.2 on an altiport, the short strip's look) and stops lined up as HOLD wants it - the tricycle's own test
+        // (SKI-HOLD 4: stopped within half the width - 1.5 m, brutus's powder roll ran 2.8 m off and struck: 18 yields)
+        // SKI-HOLD 5 (skihold-3's B4: brutus's packed take-off never lifted off in 150 s): the walk only where the HOLD
+        // will roll from where it stops - deep snow, where it takes no backtrack (A0-SKIS). Elsewhere (packed, an
+        // altiport's top) the backtrack follows and its pivot at the end lines it up; walked there, the PC-6 crept 48 m
+        // down Ardent's slope at 1.2 m/s for 40 s and was committed at 148 s. There it lines up within half the width
+        // - 1.5 m, at the usual pace (SKI-HOLD 3)
+        const skiMerge = !trikeMerge && SKISEL && ap.stopAfterLineup && deepAt(cg[0], cg[2]);
+        const skiEdge = !trikeMerge && !skiMerge && SKISEL && ap.stopAfterLineup;
         // ALTI-LINEUP (SKYLINE-RESORT via A0, 16 Nov: "lines up 30-47 m below the top end"): ON AN ALTIPORT THE MERGE IS WALKED.
         // The C172 on Skyline's 190 x 9 m strip (d48b4501a) set its turn up 6.2 m from the upper end, swung 3.8 m off the
         // centreline in the pivot and walked back to it at 2.4 m/s on a 20 m look - downhill, 18 m of the flat top gone and
         // the hold 29.5 m down. On an altiport the walk is 1.2 m/s on a 10 m look (ap's altiLook): every metre there is the
         // flat run before the slope
-        const altiM = trikeMerge && !!ap.route.from.altiport;
+        // SKI-HOLD 7 (skihold-3's H6/B6: the backtrack straight from the hold, 41 deg off, turned off the strip's edge and down the
+        // side slope - SKI-HOLD 6 withdrawn): a wheel-ski's line-up from the HOLD walks on the short strip's look on EVERY snow
+        // (SKI-HOLD 3: brutus's packed take-off off in 52 m, master's rows the same); only the test it stops on depends on the
+        // snow - lined up as HOLD wants it in deep snow, where the HOLD rolls from where it stops (SKI-HOLD 4: brutus's powder),
+        // within half the width - 1.5 m elsewhere, where the backtrack's pivot lines it up (SKI-HOLD 5: the tight test crept
+        // 48 m down the packed slope; the merge at the usual pace and look, SKI-HOLD 5, ran 143 m down it)
+        const skiWalk = skiMerge || skiEdge;
+        const altiM = (trikeMerge || skiWalk) && !!ap.route.from.altiport;
         engage('TAXI', 'DE', 'TAXI', { dr: SV.taxiRudder(0, 0.45), de: A.taxiDe ?? 0.30,
-                                        gsp: alig > 0.5 && !trikeMerge && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
+                                        gsp: alig > 0.5 && !trikeMerge && !skiWalk && !(!trike && stripRoughOf(ap.route.from)) ? 4.5 : altiM ? (A.altiWalk ?? 1.2) : 2.4 });   // (TAIL-DOWN: a taildragger lines up on a rough strip at a walk, not 4.5 m/s - East Point's Cub)
         ap.trackHold = true;
         setStatus('lining up on the centreline', [
           cond('off centre', Math.abs(sCr), 8, Math.abs(sCr) < 8, 'm'),
@@ -34724,8 +34968,8 @@ function makePilot(sim, def, world, opts) {
         // G1949: A TRICYCLE THAT TURNED ON A SHORT STRIP walks on along it back to the centreline (2.4 m/s, a 20 m look)
         // and stops lined up as HOLD wants it (within 2 m and 6 deg): stopped where LINEUP was content (6.8 m off, then
         // 2 m off at 6 deg) the C172's replanning at East Point taxied a full circle round the strip's end, twice
-        if (trikeMerge ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
-                       : (alig > 0.988 && Math.abs(sCr) < 8 && Math.abs(eR) < 0.15)) {
+        if ((trikeMerge || skiMerge) ? (alig > 0.9945 && Math.abs(sCr) < 2.0 && Math.abs(eR) < 0.10)
+                       : (alig > 0.988 && Math.abs(sCr) < (skiEdge ? Math.min(8, (ap.route.from.wid || 30) / 2 - 1.5) : 8) && Math.abs(eR) < 0.15)) {
           if (ap.stopAfterLineup) { go('STOP'); break; }
           go('ROLL'); ap.t = Math.max(ap.t, 1); rollS0 = null;
         } else if (phaseT > (RgMin > (A.taxiBsRg ?? 13) ? 120 : 60)) { say('lineup-timeout', 'could not line up in ' + Math.round(phaseT) + ' s — stopping to replan'); go('STOP'); }   // (G3480: a big airframe's turn on the spot, 120 s)
@@ -34757,7 +35001,10 @@ function makePilot(sim, def, world, opts) {
       }
       case 'HOLD': {
         engage('NONE', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0.3 * taxiFF() });
-        c.brake = 0.5;
+        // HOLD-GRADE (LINEUP w17, 25 Dec): HELD ON A GRADE IS HELD ON THE BRAKES - STOPPED's own law (WS-112). Barely A's spawn
+        // sits on its bowl's 27-32 % end, nose up the strip: half the brakes let the Cub roll back 1.2 m/s in HOLD's 2 s (the
+        // CG falling 0.39 m/s down the grade, GATE LINEUP's 'no drop'). Over 2 % the brakes are full; on the level the old 0.5
+        c.brake = Math.abs(gGrade) > 0.02 ? 1 : 0.5;
         const alig = -(nose[0] * F.ux + nose[1] * F.uz);
         const lined = alig > 0.9945 && Math.abs(sCr) < 2.5;
         const left = runwayLeft();
@@ -34868,14 +35115,28 @@ function makePilot(sim, def, world, opts) {
           }
           // SKIS-PC6-2: a wheel-ski rolls only with its skis where the hold set them (the kit's ~15 s cycle: the selector's
           // own position, out.ski) - none: the line as it was
+          // SKI-HOLD: the roll is judged on the wheels; judged good, the skis come down (the selector, next step) and the hold
+          // waits out their cycle - lined up when they started, it rolls when they are set even if the soles let it slew a
+          // little (no brakes on skis): still on the strip, within 18 deg (0.95), the run still ahead
+          const rollOK = (lined || (holdN >= 2 && onStrip && alig > 0.95)) && left >= need;
+          if (SKISEL && rollOK) ap.skiHold = true;
+          if (SKISEL && ap.skiHold) {   // (the selector writes the choice on the next step: until then, wait)
+            const fr2 = ap.route.from, cW = world && world.surface ? world.surface(fr2.x, fr2.z) : -1;
+            const wantS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cW] && GROUND_SOFT[cW].skis ? 1 : 0;
+            if (sim.ctl.ski !== wantS) { setStatus('holding: lined up - the wheel-skis ' + (wantS ? 'coming down for the snow' : 'going up for the wheels'), []); break; }
+          }
           if (SKISEL && sim.ctl.ski != null && Math.abs((sim.out.ski != null ? sim.out.ski : sim.ctl.ski) - sim.ctl.ski) > 0.02) {
             setStatus('holding: the wheel-skis ' + (sim.ctl.ski ? 'coming down for the snow' : 'going up for the wheels'), []);
             break;
           }
-          if ((lined || (holdN >= 2 && onStrip && alig > 0.95)) && left >= need) {
+          if (rollOK || (SKISEL && ap.skiHold && onStrip && alig > 0.95 && left >= need)) {
             go('ROLL'); ap.t = Math.max(ap.t, 1);
             ap.trackHold = true; thrRoll = GP.cap; thRest = null; rollS0 = null;
-          } else if (holdN < 2 && onStrip && left >= need) {
+          // SKI-HOLD 2 (skihold-1: master's PC-6 at Ardent's packed hold, 5.3 m off the centreline of a 12 m strip - onStrip asks
+          // half - 1 = 5 m - could neither line up nor roll and replanned to the same hold; on master the skis lowered at the hold
+          // let it creep inside 5 m by luck, braked on its wheels it never did): A HOLD AT THE STRIP'S EDGE LINES UP. Within the
+          // strip's half-width + 3 m the line-up turn (on its wheels) brings it onto the centreline
+          } else if (holdN < 2 && (onStrip || (SKISEL && Math.abs(sCr) <= half + 3)) && left >= need) {
             holdN++;
             ap.stopAfterLineup = true; ap.trackHold = true;
             go('LINEUP');
@@ -36281,7 +36542,8 @@ function makePilot(sim, def, world, opts) {
           // WS-109 (ws109-final-2, 2 Dec): ...AND ON A HIGH THRUST LINE THE HOLD-OFF ASKS 0.1 LESS (flareSinkHT): nothing floats it,
           // so the ask is the touch plus the hand's lag - the Chinook touched at 0.94 (Expert) and 1.05 m/s (the Student, who flares
           // late by design) against the user's "well under 1 m/s"
-          const sinkF = Math.max((A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1),
+          const sinkF0 = (A.flareSink ?? (highThrust ? (A.flareSinkHT ?? 0.25) : 0.35)) + 0.35 * clamp((1.15 * vr - V) / (0.10 * vr), 0, 1);
+          const sinkF = Math.max(sinkF0,
                                  !highThrust && V < (A.flareFloorK ?? 1.15) * (sheetOf() && sheetOf().Vs0 ? sheetOf().Vs0 : vr / 0.99) ? 1.0 : 0);
           // WS-109: ...BUT NOT ON A HIGH THRUST LINE. The floor is the power's (the float G970 measured was a float on the assist's
           // 0.40); a high thrust line has no assist (the cap 0, below), so nothing floats it - and the 1.0 asked of a sink flown at
@@ -36310,6 +36572,8 @@ function makePilot(sim, def, world, opts) {
           const hFl = upF ? Math.min(aglG, aglG - (groundH(cg[0] + ux * 0.75 * Vh, cg[2] + uz * 0.75 * Vh) - gH0)) : hLine;
           const vsC = upF ? Math.max(ap.flVs0 ?? -9, -Math.max(A.altiSink ?? 0.8, Math.max(0, hFl) / (A.altiTau ?? 2.0)) + gAh * Vh)   // (never more sink than it arrived with: armed early, over lower ground)
                           :-Math.max(sinkF, Math.max(0, hFl) / flTau) + altG * Vh;
+          // FLARE-RISE 4: the ask without the slow arrival's 1.0 floor (sinkF, above), for the assist's hover test
+          const vsE = upF ? vsC : -Math.max(sinkF0, Math.max(0, hFl) / flTau) + altG * Vh;
           const ev = vsC - flVsF;
           // the elevator has no more to give: stop winding the demand up
           const deSat = SV.aDe > ((ap.stolFld || ap.feelFld) ? (A.deStol ?? 0.70) : (A.deFlare ?? 0.70)) - 0.05;   // STOL-PILOT + G2813 + the FEEL ARRIVAL (PILOT-UNIFY): the stick's whole travel is the flare's
@@ -36369,7 +36633,7 @@ function makePilot(sim, def, world, opts) {
           // (gain 4: 1.37 m/s calm, 1.65 breeze; 10: 1.24 / 1.60. Fired whenever the nose was slow to close the gap it pulled the
           // sink to -0.4 at 3.5 m, floated and bled the speed: 1.41-1.82 - the pull alone does not land it: flareNoPushHi above)
           if (highThrust && q <= 0 && th < thC - (A.flareSagTh ?? 0.017) && ev > 0.2) SV.IthGain = Math.max(SV.IthGain ?? 0, A.flareSagIth ?? 10);
-          flDbg = { vsC, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
+          flDbg = { vsC, vsE, thC, sinkF, cap: flCap };   // the trace's FLARE columns (pilot_trace: hdotC = vsC, thC)
           if (altG > 0) engage(decrab ? 'DECRAB' : 'LOC', 'PITCH', 'SPD', { pitch: thC, bank: 0.10, ias: 0.95 * ap.VAppr });   // GTRAM: the round-out onto the slope is flown on power
           else if (sim.hydro) {
             // G3079 (FLOATS-FIX; PERSONA-2 G2462's law, alone): ON THE WATER THE FLARE IS FLOWN ON POWER (FAA-H-8083-23, the
@@ -36407,6 +36671,10 @@ function makePilot(sim, def, world, opts) {
         }
         if (onG > 0) {
           go('ROLLOUT'); bounceT = 0; bounceOn = false;
+          // FLARE-RISE 5: the decrab's rudder - the crosswind's - handed to the ground's heading law (39b groundSteer). Only the
+          // decrab's: any other rudder at the touch holds no wind (flare-2's WS109 4, the Expert Jodel's hop into Mountainside's
+          // 31 % on the push's power: whatever rudder the hop held, handed on, tipped it into a 37 deg swing and a park 78 m short)
+          if (AF.lat === 'DECRAB' && Number.isFinite(c.dr)) SV.gHand = c.dr;
           SV.pitchK = SV.pitchDK = 1; SV.IthMaxT = 0.15; SV.IthGain = null;
           // G381: a three-point arrival (the attitude at or above the rest
           // attitude, less 3 deg) is pinned from the first frame
@@ -36459,7 +36727,16 @@ function makePilot(sim, def, world, opts) {
             // drove it on off the strip into the trees and it broke up; master closed the throttle there and stopped)
             const nh = Math.hypot(nose[0], nose[1]) || 1, loop = (nose[0] * flatRoll.ux + nose[1] * flatRoll.uz) / nh < CORE_MATH.cos((A.slopeLoopDeg ?? 20) * Math.PI / 180);
             const back = vAl < -0.2, stuck = flatRoll.capT > 2;
-            if ((back || stuck || loop) && dRem >= 3) {
+            // PILOT-REDS (23 Dec, GATE WS109 jodel:w4:student 'capsized, 0 GA'): ...AND JUDGED ON ITS WHEELS ONLY. The push comes in
+            // at the first wheel down (ALTI-ENERGY), and a touch at 16 m/s into Mountainside's 31 % throws the Jodel off it again
+            // (vs +8 m/s at the touch, 2.9 m over the slope, the pitch to 48-51 deg on the wheels' own kick). In that hop the nose
+            // swings with the bank, and the park read it as a ground loop: the throttle shut 2.7 m up at 9 m/s, the stalled wing
+            // dropped the nose with no wash over the elevator, it met the 17 deg grade nose first (9.5 deg against it) and went over
+            // on its back. Off its wheels the push flies the hop down onto the rising ground (WS-112's own word for a hop off an
+            // altiport); the loop, the roll back and the stall are judged once a wheel is down again. (Bisected: b180fa2d6's
+            // continuous path tangent moved the flight's touch by 0.8 s and exposed it; the control parked in its hop too, banked
+            // 19 deg, and survived by luck - 'parked-loop', 94 m short)
+            if ((back || stuck || loop) && dRem >= 3 && onG >= 1) {
               ap.slopePark = true; ap.report.slopeRoll = { end: loop ? 'parked-loop' : back ? 'parked-back' : 'parked-stuck', short: Math.round(dRem) };
               engage('RWY', 'DE', 'SET', { de: A.taxiDe ?? 0.30, thr: 0 }); c.brake = 1;
               say('slope-parked', (loop ? 'the nose swung off the roll' : back ? 'rolling back down the grade' : 'full power will not climb the grade') + ' - stopped on the brakes ' + Math.round(dRem) + ' m short of the top');
@@ -40508,6 +40785,43 @@ const GEN_COOL = {
   engines: { merlin66_rotol4: { Tlim: 125, climbK: 0.8 } },
   // the oil's red line, C (a light aero engine's 118 C / 245 F): the cockpit's needle reaches it at exactly enough air
   oilRed: 118,
+  // HEAT-NET (H1, GEN_RULES.heatNet; the plan's 3.3 and 3.5b, solved as one fixed sequence): every opening an orifice between the bay and the air AT ITS OWN
+  // local pressure, p = p_local + q_local x Cp(facing); starting values from the NACA cowling reports and Hoerner, to be
+  // replaced per engine by the makers' cooling data (H1c):
+  //   Cd        an opening's discharge coefficient (sharp to rounded edges 0.6-0.8)
+  //   etaR      a mouth facing the local flow recovers etaR of its dynamic pressure (clean lip 0.8-0.95)
+  //   cpFlush   a flush opening along the mid-body, Cp (-0.05 to -0.15)
+  //   cpShoulder a flush opening on the cowl's propeller-end shoulder, the forward 30 % (-0.3 to -0.6)
+  //   cpBase    an opening facing aft, the base pressure (-0.1 to -0.25)
+  //   cpGill    the gills' hoods add their own suction over a flush opening (Cp - kf sin(theta))
+  //   dpNeed    (H1a's one figure, kept for an engine the law below cannot read) the fins' pressure drop, Pa
+  //   gap       the propeller's disc stands this far ahead of the cowl's propeller end, m
+  // H1c, THE FINS' PRESSURE DROP PER ENGINE (genHeatDpNeed), at the air the HOT climb needs (the installation figure is what
+  // the airframe must give in its certification cooling test, judged hot-day corrected; impact table 2, 22 Dec):
+  //   an engine's own GEN_COOL.engines row's dpNeed when a maker gives one; else
+  //   AIR-COOLED HEADS: dpRef x (power per cylinder / cylRef) ^ dpExp - anchored on Lycoming's installation figure for
+  //     the O-320, 5.5 in H2O = 1370 Pa at 40 hp a cylinder (the O-360's 6.5 in at 45 hp a cylinder gives the exponent
+  //     between 1.1 and 1.4; 1.1 is what the fins' own scaling gives - heat per cylinder over a fin area growing with
+  //     the cylinder - and reads the O-360 at 6.3 in, the A-65 at ~2 in). FLAGGED ESTIMATE off the anchor ('law').
+  //   LIQUID (the radiator in the cowl, no duct): dpLiquid, a radiator core's drop at its design flow (~2 in), FLAGGED
+  // H1f, THE ANCHOR ON THE MAKERS' OWN FIGURES (the real-type check, 23 Dec, plans/heat/realtype-check_2026-12-23.md;
+  // advisory network only - today's law and every certificate read none of these):
+  //   needAir   the network's air need for AIR-COOLED heads x this. Lycoming's IO-360-N1A Installation and Operation
+  //             Manual (Feb 2016), Fig. C-4 "Cooling Air Requirements": 180 bhp on a 100 F day holding 500 F CHT takes
+  //             1.8 lb/s = 0.8165 kg/s; the heat sheet (cool.air 0.45 x 134 kW) over cp x the air path's rise (36.7 K
+  //             at 38 C) reads 1.64 kg/s - the air leaves the fins about twice as warm as the path's eps says, so the
+  //             need is 0.8165 / 1.64 = 0.50 of it (the product decides; which of heat or rise is off, the chart does not)
+  //   dpRef/dpExp/cylKnee/dpExpHi  the fins' drop at RATED power per cylinder, carried down the fins' own square law to
+  //             the hot climb's air (the drop goes with the air squared, and the air with the power): the same chart,
+  //             4.7 in H2O = 1170 Pa at 1.8 lb/s for 180 hp on 4 cylinders (33.5 kW each) - so dpRef 1030 at cylRef
+  //             with the law's exponent 1.1 below that cylinder (the A-65 / O-320 side keeps its shape, scaled), and
+  //             above it the growth flattened (dpExpHi) to NACA ARR 3H16 (Silverstein & Kinghorn, 1943): an R-1830-43
+  //             (14 cylinders, 64 kW each) cooled on 4.5 in = 1120 Pa near its rating. (The old anchor - AOPA's 5.5 /
+  //             6.5 in quoting Lycoming for the O-320 / O-360 - sits on the same chart's 435 F CHT, 135 bhp curve: the
+  //             cooler cruise CHT, not the climb's limit.)
+  net: { Cd: 0.65, etaR: 0.85, cpFlush: -0.10, cpShoulder: -0.40, cpBase: -0.20, cpGill: -0.15, dpNeed: 1250, gap: 0.10,
+         dpRef: 1030, cylRef: 29830, dpExp: 1.1, cylKnee: 33500, dpExpHi: -0.066, dpLiquid: 500, finZ: 0.5,
+         needAir: 0.50 },
 };
 
 const GEN_GAUGE = {
@@ -41574,12 +41888,24 @@ const GEN_PROP_PITCH = {
 };
 // G3445 THE CERTIFIED SEAPLANE PROPELLER, per float model: what the float's STC fits with it (Wipaire's Wipline 2350
 // page, the 172R / 172S row: McCauley 1A200/WFA8243, fixed pitch; McCauley's naming = 82 in diameter x 43 in pitch).
-// A float model with no row here fits no propeller: the aeroplane keeps its own (the user: other planes left alone).
+// A float model with no row here has no propeller we could SOURCE (an STC, a TCDS or the maker's own page: never invented):
+// the aeroplane keeps its own and the kit sets the pitch alone (WS-270, the user 15 Dec: "we already have the mechanics
+// that sets the right propeller when fitting floats ... Let's use this, and if broken, fix it").
+//   2100      Wipaire's Cessna 172/175 page, its 2100 table: the 172I-N at 2,300 lb and the 172P at 2,400 lb carry the
+//             McCauley 1A200/DFA8243 (https://www.wipaire.com/aircraft_page/cessna-172-175-skyhawk/, read 15 Dec 2026)
+//   EDO 1320  FAA TCDS A-691 rev 34 (the J3C-65), propeller item 2: McCauley 1A90CF / 1B90CM, with its own seaplane
+//             static limits (2050-2250 rpm), 72.5 to 74 in
+//   none found on Wipaire's pages for the 1450 (Carbon Cub), 3000, 3450, 6000 and up: the 82 / 84 in Hartzell
+//             Trailblazers there belong to an engine conversion, not to the floats
 // Read by the editor's float layer (tools/_cage_float.js) when floats are fitted; `D` m, `blades`, `material` the
 // cowl page's blade rows, `pitch` a GEN_PROP_PITCH class.
 const GEN_SEAPLANE_PROPS = {
   'Wipline 2350': { name: 'McCauley 1A200/WFA8243 (82 x 43 in)', D: 2.083, blades: 2, material: 'alu', pitch: 'seaplane',
                     for: 'Cessna 172 / 172R / 172S on Wipline 2350 (Wipaire STC)' },
+  'Wipline 2100': { name: 'McCauley 1A200/DFA8243 (82 x 43 in)', D: 2.083, blades: 2, material: 'alu', pitch: 'seaplane',
+                    for: 'Cessna 172I-N / 172P on Wipline 2100 (Wipaire\'s 172 page)' },
+  'EDO 1320': { name: 'McCauley 1A90CF / 1B90CM (74 in)', D: 1.880, blades: 2, material: 'alu', pitch: 'seaplane',
+                for: 'Piper J3C-65S on Edo 60-1320 (FAA TCDS A-691, propeller item 2)' },
 };
 
 // COWL INTAKES. Texture only, deliberately (and still: ENGINE-COOLING measures the cowl's DRAWN openings - its
@@ -42121,8 +42447,12 @@ const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK:
                                finRudBelow: 0, bpCabPyAt: 0.4, bpCabPyLen: 0.55, wgTipSkid: 0, wgTipSkidH: 0.1,
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
-                               vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
+                               vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,
+                               fltKitPrevDrop: 0 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
                                // (LAZAIR, 24 Nov: the V hung down's tip wheels' rows, off - the vt* keys)
+                               // (BRUTUS-3, 25 Dec: the float kit's undo memory fltKitPrevDrop - the keel height it gives back when the floats
+                               //  come off, _cage_float.js PAGE.defaults 0 - the join writes it into every cage; at 0 it is absent from every key,
+                               //  or GATE STOL saw the six validated builds' certificates withdrawn by a field nobody set)
 // STRUT-OPTIONS (2026-11-10): THE LIFT STRUT'S OPTIONS - the figures the frame (61_gen_frame, the jury strut's members)
 // and the aero (62_gen_aero genStrutOptCdA, the drag of a round strut and of the jury) read. None is read by a build
 // without bracing.section / bracing.jury.
@@ -42559,6 +42889,12 @@ const GEN_RULES = {
   // the tailplane lends the fin at its root, by tail type (Raymer's
   // figures); a V-tail has no fin to plate
   finEndPlate: { conv: 1.55, cruci: 1.4, t: 1.7, v: 1.0 },
+  // WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+  // position, not require to choose"): THE TAIL TYPE IS READ OFF WHERE THE STAB SITS (genStabType below), on the
+  // join's measured tail.stabH = (stab - tail cone mid) / (fin top - cone mid). cruci: the 68 stored cards split
+  // cleanly - every stab seated on its cone measures 0.10-0.224, the Super Petrel 0.287-0.298 (the user's photos
+  // ~0.27). t: the stab at the fin's top. (62_gen_aero's own end-plate bands, 0.3 / 0.8, are not this yet.)
+  stabType: { cruci: 0.25, t: 0.8 },
   // THE TAIL'S SECTION, as a fraction of the wing row's (lin, k and c all
   // scale with it — k and c by the same factor as the mass, the way a
   // smaller tube of the same wall is stiffer and heavier in proportion): a
@@ -42827,7 +43163,29 @@ const GEN_RULES = {
   // featherweight build: no construction row for it yet). reports/evidence/MASS-SCALE-2026-11-09/biplane_sweep.txt
   trussSparK:  [0.35, 1],
   trussBoxK:   1,
+  // HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md): the cowl as an AIR NETWORK
+  // (62_gen_aero genHeatSolve / genHeatField / genHeatOpenings, GEN_COOL.net). OFF: the series law as it was, bit for
+  // bit; on only after the impact table has gone to the user. DECISIVE: the network decides the certificate - OFF until
+  // the plane roster is validated (the user, 23 Dec: "advisory only for now, with the new model. I don't want to roughly
+  // add many intakes. We'll do that proper once we validate the plane roster")
+  heatNet:     false,
+  // ADVISORY (23 Dec): with heatNet off, genCooling also solves the network and hangs its verdict on the answer
+  // (C.advice: margin, what limits, the hint; genCoolRows' cool.climb row carries it as row.advice) - it never moves a
+  // level, a value, a margin, a drag or a certificate (GATE HEATNET ADVISORY); the join measures the ring and band for it
+  heatAdvice:  true,
 };
+
+// WS-503 follow-up (24 Dec, the user: "The stabs can be moved freely and the config should deduce it from their
+// position, not require to choose"): THE ONE DEDUCTION of the ordinary tail's type from the stab's position - 't' on
+// the fin-tip seat (the cage's stMount 2) or at and above GEN_RULES.stabType.t, 'cruci' at and above .cruci, else
+// 'conv'; null when nothing says (no finite stabH and not on the fin tip). READ ONLY: a label the garage shows, never
+// written into a card (spec.tail.type keeps 'conventional' / 'v' / 'twinBoom'). A V or twin booms are the caller's.
+function genStabType(stabH, seat) {
+  const R = GEN_RULES.stabType;
+  if (seat === 2) return 't';
+  if (typeof stabH !== 'number' || !isFinite(stabH)) return null;
+  return stabH >= R.t ? 't' : stabH >= R.cruci ? 'cruci' : 'conv';
+}
 
 // SECTIONS (G3). The spec is organised the way the aeroplane is, and the way
 // the editor presents it: one block per component, each with its discrete
@@ -44895,6 +45253,11 @@ function clampSpec(spec) {
   // STRUT-FOOT (16 Nov, the 172): the lift strut's foot at its own station, metres aft of the firewall (absent: its ring)
   if (S.bracing.strutFoot != null && Number.isFinite(+S.bracing.strutFoot) && +S.bracing.strutFoot > 0)
     S.bracing.strutFoot = genClamp(+S.bracing.strutFoot, 0.05, 8); else delete S.bracing.strutFoot;
+  // WS-610a (24 Dec, the user on the Twin Otter: "more freedom for the foot placement ... anchor to every passenger section
+  // intermediate pillar"): the foot stands on a FITTING of its own - a local frame stub and its lug, drawn and weighed
+  // (61_gen_frame) - when the strut pillar row put it on a mid pillar, the main gear's station or a free station. 1 or
+  // absent, and only with a foot station (the A post's foot, every build before, stays the massless node it was)
+  if (S.bracing.strutFit && S.bracing.strutFoot > 0) S.bracing.strutFit = 1; else delete S.bracing.strutFit;
   // STRUT-AXLE (24 Nov): the lift struts' feet on the main axles (61_gen_frame) - 1 or absent
   if (S.bracing.strutAxle) S.bracing.strutAxle = 1; else delete S.bracing.strutAxle;
   if (S.bracing.jury !== 'wing' && S.bracing.jury !== 'cabin') delete S.bracing.jury;
@@ -49369,6 +49732,12 @@ function genLattice(S, gearX, track, kScale, gross, gauge) {
         if (up != null) B(nf, up, 'fus', false, 'inner', false, { noMass: true });
         strutRoot = nf;
         sftFoot[sd] = { nf, i1 };
+        // WS-610a: A FOOT OF ITS OWN IS A FITTING OF ITS OWN (bracing.strutFit: a mid pillar, the main gear's station, a free
+        // station - the A post's foot keeps the stand-ins above, massless, the bytes it built). Where no ring stands, the
+        // generator puts real structure there: the local frame stub (the tie up the side to the upper longeron) and the
+        // lug fitting, billed at the node - GEN_RULES-free 0.45 kg a side (INFERRED: a 4130 lug and doubler ~0.2 kg, a
+        // 25 x 1 mm alloy stub ~0.6 m at 0.2 kg/m plus its clips). On a ring (tt at either end) the ring is the structure
+        if (S.bracing.strutFit) pt(nf, 0.45);
       }
     }
     if (STRUT_AXLE && k === 0 && !cabane && !hangK) strutRoot = axlePre()[s > 0 ? 1 : 0];   // STRUT-AXLE: the foot on the axle
@@ -53822,9 +54191,192 @@ function genCoolOpen(S, k) {
   const capOut = pushes ? outA : kf * n(C.exit);
   return { kind: 'measured', k: ki, pushes, nEng, nBody, inA, outA, bareA, radA: radA / nEng, exitSized: !(capOut > 0), parts };
 }
+// ---- HEAT-NET (H1, * Engines · heat, 22 Dec 2026; plans/HEAT-SYSTEM-REVAMP-2026-12-22.md, GEN_RULES.heatNet) ----
+// THE ENGINE BAY AS A SMALL AIR NETWORK. Every opening is an orifice between the bay and the outside air at ITS OWN local
+// pressure, read from where it sits and which way it faces; the cylinders' fins a resistance in series between the inlets
+// and the outlets. Each opening comes out an inlet or an outlet from its own pressure against the others'. No 'puller' or
+// 'pusher' law: the propeller enters as a pressure field (an actuator disc), and what a tractor and a pusher do follows
+// from where the openings sit against it. The cowl's own frame (the WS-520 openings, agreed with * Planes 22 Dec): x
+// starboard, y up, z = 0 at the firewall end and +z towards the propeller, metres; the disc stands GEN_COOL.net.gap ahead
+// of the propeller end. What the engine's mounting says is only which way the flight comes along that frame (u, the
+// downstream direction): from +z on a tractor, from -z on a pusher whose cowl is turned round - geometry, not a preset.
+
+// THE SOLVER (pure, for the gate), A FIXED SEQUENCE IN CLOSED FORM (the user, 22 Dec ~14:40: "Ok for a very simple
+// network, but warning to performance, and non PQ linking and complex solving. Sequential approach please, fast,
+// reliable."; the plan's 3.5b). o = { open: [{ A, n, Cd, p, rho }], kCore, rhoCore }:
+//   1. each opening's outside pressure p_i (the caller: genHeatOpenP on the propeller's field);
+//   2. WHICH SIDE OF THE FINS (H1d, 23 Dec): an opening carrying `side` (+1 ahead of the fins, the pressure plenum; -1
+//      behind them, the drain) sits there - where it is on the cowl decides, so one big opening can no longer drag the
+//      split towards its own pressure (table 4: an outlet added to a C172 could turn the others round); an opening
+//      without one (the gate's bare networks) is still split at p_ref = the Cd A n-weighted mean of the p_i;
+//   3. the inlets in parallel: their Cd A summed and their pressure the Cd A-weighted mean; the outlets the same;
+//   4. ONE series flow through inlet, fins and outlet: m = sqrt(2 rho (p_in - p_out) / (1/(CdA_in)^2 + k + 1/(CdA_out)^2)),
+//      0 when p_in <= p_out or a side is missing (no free way out); each opening carries its Cd A share of it.
+// Three passes over the openings and nothing else: no loop that waits on a value, the same numbers bit for bit, `ops` the
+// count of passes (3 n + 1). Returns m (+ into the bay), the drops across the inlets, the fins and the outlets, Pa.
+function genHeatSolve(o) {
+  const open = o.open || [], k = o.kCore > 0 ? o.kCore : 0, rho = o.rhoCore;
+  let ops = 1, W = 0, Wp = 0;
+  for (const B of open) { const w = B.Cd * B.A * (B.n || 1); W += w; Wp += w * B.p; ops++; }
+  const pRef = W > 0 ? Wp / W : 0;
+  let Wi = 0, Wip = 0, Wo = 0, Wop = 0;
+  const sd = open.map(B => B.side > 0 ? 1 : B.side < 0 ? -1 : B.p > pRef ? 1 : B.p < pRef ? -1 : 0);
+  open.forEach((B, i) => { const w = B.Cd * B.A * (B.n || 1); if (sd[i] > 0) { Wi += w; Wip += w * B.p; } else if (sd[i] < 0) { Wo += w; Wop += w * B.p; } ops++; });
+  const pIn = Wi > 0 ? Wip / Wi : pRef, pOut = Wo > 0 ? Wop / Wo : pRef;
+  const R = Wi > 0 && Wo > 0 ? 1 / (Wi * Wi) + k + 1 / (Wo * Wo) : Infinity;
+  const m = pIn > pOut && isFinite(R) ? Math.sqrt(2 * rho * (pIn - pOut) / R) : 0;
+  const mm = [];
+  open.forEach((B, i) => { const w = B.Cd * B.A * (B.n || 1); mm.push(sd[i] > 0 ? m * w / Wi : sd[i] < 0 ? -m * w / Wo : 0); ops++; });
+  const q = x => x * x / (2 * rho);
+  return { m, mCore: m, pRef, pIn, pOut, CdAin: Wi, CdAout: Wo, m_i: mm, side: sd,
+           dIn: Wi > 0 ? q(m / Wi) : 0, dEng: k * q(m), dOut: Wo > 0 ? q(m / Wo) : 0, ops };
+}
+
+// WHICH SIDE OF THE FINS AN OPENING FEEDS (H1d): +1 the pressure plenum ahead of them, -1 the drain behind - by where it sits
+// along the flight (the fins at mid-cowl, GEN_COOL.net.finZ x the cowl's length), and for a mouth at the fins' own station
+// (a scoop's default place) by which way it faces: into the flight -> ahead, else behind. A tractor's face and forward
+// scoops feed the fins and its firewall end drains them; a pusher's turned cowl the other way round - the same law
+// (uz from the mounting, geometry). An opening that names its own (o.dir 'in' / 'out', the cabin's heat) keeps it.
+function genHeatSide(B, uz, L) {
+  if (B.dir === 'in') return 1;
+  if (B.dir === 'out') return -1;
+  const K = GEN_COOL.net || {}, zf = (K.finZ != null ? K.finZ : 0.5) * L, tol = 0.05 * L;
+  const s = -uz * (B.pos[2] - zf);                                 // + upstream of the fins along the flight
+  if (s > tol) return 1;
+  if (s < -tol) return -1;
+  return (B.normal[2] * -uz) > 0.3 ? 1 : -1;                       // at the fins' station: a mouth into the flight feeds them
+}
+
+// THE PROPELLER'S PRESSURE FIELD (an actuator disc; pressures over the free stream's static, Pa): e = { V, rho, T, R, zd, uz }
+// - V the free stream, rho its density, T the thrust, R the disc's radius, zd its station on the cowl's z, uz the
+//   downstream direction along z (-1: the flight comes from +z, a tractor; +1: from -z, a pusher's turned cowl);
+// - the induced velocity w from T = 2 rho A w (V + w); along the axis the flow is V + w (1 + d / sqrt(d^2 + R^2)), d the
+//   distance downstream of the disc (Froude's disc: V far ahead, V + w at the disc, V + 2w far behind), inside the stream
+//   tube's radius at d (continuity), with a soft edge 0.1 R wide;
+// - behind the disc the total pressure carries the disc's jump T/A (a soft step 0.1 R thick), ahead of it the free
+//   stream's; the static is the total less the local dynamic pressure: the inflow's SUCTION ahead of the disc, the
+//   slipstream's higher total behind it, both from one law.
+// Returns at(z, r) = { p, q, v }.
+function genHeatField(e) {
+  const V = Math.max(0, e.V), rho = e.rho, R = Math.max(0.05, e.R), A = Math.PI * R * R, T = Math.max(0, e.T);
+  const w = T > 0 ? 0.5 * (-V + Math.sqrt(V * V + 2 * T / (rho * A))) : 0;
+  const dP = T / A, q0 = 0.5 * rho * V * V;
+  return (z, r) => {
+    const d = (z - e.zd) * e.uz;
+    const f = 1 + d / Math.sqrt(d * d + R * R);                   // 0 far ahead, 1 at the disc, 2 far behind
+    const vax = V + w * f;
+    const Rs = vax > 1e-9 ? R * Math.sqrt((V + w) / vax) : R;     // the stream tube through the disc
+    const chi = Math.max(0, Math.min(1, (Rs + 0.05 * R - Math.abs(r)) / (0.1 * R)));
+    const v = V + chi * w * f;
+    const step = Math.max(0, Math.min(1, 0.5 + d / (0.1 * R)));
+    const p0 = q0 + chi * step * dP;
+    const q = 0.5 * rho * v * v;
+    return { p: p0 - q, q, v };
+  };
+}
+
+// THE OPENINGS, as the network takes them: spec.cooling.openings when the cowl layer writes it (WS-520 6b: { what, A, end,
+// n, item, dir, pos, normal }; one item = the starboard mouth, mirrored to -x when n is 2), else today's fixed keys read
+// as openings (face, scoop, the nacelle's inlet, the lowered bottom, the gills), each at its usual place and facing on
+// the cowl. `cutout` (WS-522, the cowl's cut-outs, H4) and `ring` / `band` (WS-520, H1b) are openings like any other.
+function genHeatOpenings(S, op) {
+  const C = S.cooling && typeof S.cooling === 'object' ? S.cooling : {}, cw = S.cowl || {};
+  const L = cw.len > 0 ? cw.len : 0.6, hw = cw.halfW > 0 ? cw.halfW : 0.3, hh = (cw.top > 0 ? cw.top : 0.3) + (cw.bot > 0 ? cw.bot : 0.3);
+  const Rc = Math.sqrt(hw * hh / 2);                              // the cowl's equivalent radius
+  const U = (Array.isArray(C.units) && C.units[op.k]) || {}, kf = +U.k > 0 ? +U.k : 1, turned = !!+U.turned;
+  const n0 = v => Math.max(0, +v || 0);
+  const nrm = v => { const l = Math.hypot(v[0], v[1], v[2]) || 1; return [v[0] / l, v[1] / l, v[2] / l]; };
+  // where each kind sits and looks when the drawing gives no pos / normal (cowl frame)
+  const AT = {
+    face:     { pos: [0, 0, L], normal: [0, 0, 1], r: 0.5 * Rc },
+    scoopFwd: { pos: [0, -Rc, 0.5 * L], normal: [0, 0, 1] },
+    scoopAft: { pos: [0, -Rc, 0.5 * L], normal: [0, 0, -1] },
+    nacInlet: { pos: [0, 0, 0], normal: [0, 0, -1], r: 0.5 * Rc },
+    exit:     { pos: [0, -Rc, 0], normal: [0, 0, -1] },
+    ring:     { pos: [0, -Rc, 0], normal: [0, 0, -1] },
+    band:     { pos: [Rc, 0, 0], normal: nrm([1, 0, -1]) },
+    gills:    { pos: [Rc, 0, 0.1 * L], normal: nrm([0.5, 0, -0.87]), dir: 'out' },
+    cutout:   { pos: [Rc, 0, 0.5 * L], normal: [1, 0, 0] },
+    cabinHeat:{ pos: [0, 0.5 * Rc, 0], normal: [0, 0, -1], dir: 'out' },
+  };
+  const list = [];
+  const add = (what, A, n, base, o) => {
+    if (!(A > 0)) return;
+    const pos = o && Array.isArray(o.pos) ? o.pos.map(Number) : base.pos, normal = nrm(o && Array.isArray(o.normal) ? o.normal.map(Number) : base.normal);
+    const r = o && Array.isArray(o.pos) ? Math.hypot(pos[0], pos[1]) : (base.r != null ? base.r : Math.hypot(pos[0], pos[1]));
+    // (H1e, the user 23 Dec: "Be generous with the gills. Do not require that they face any direction for extracting":
+    // a gill plate always drains the fins, whatever way it is drawn or listed)
+    list.push({ what, A, n: n > 0 ? n : 1, pos, normal, r, gill: what === 'gills',
+                dir: what === 'gills' ? 'out' : (o && o.dir) || base.dir || null, item: o && o.item != null ? o.item : null });
+  };
+  // THE LIST AND THE FIXED KEYS, KIND BY KIND (WS-520 6b + WS-522): an entry of spec.cooling.openings (unit 0's sizes, scaled
+  // by the unit's area factor) or of units[k].openings (that unit's own sizes) stands for its KIND - a kind the list
+  // names is never read from the fixed keys too (never both); a kind it does not name still is. So Garage's cut-outs
+  // (kinds of their own) add to today's face / scoop / ring, and Planes' full scoop list replaces the scoop keys.
+  const OPu = Array.isArray(U.openings) ? U.openings : null, OP = OPu || (Array.isArray(C.openings) ? C.openings : []);
+  const named = new Set(OP.map(o => o && o.what));
+  for (const o of OP) {
+    if (!o || typeof o !== 'object') continue;
+    const base = AT[o.what] || (o.what === 'scoop' ? (o.end === 'firewall' ? AT.scoopAft : AT.scoopFwd) : o.end === 'prop' ? AT.face : AT.exit);
+    add(o.what, (OPu ? 1 : kf) * n0(o.A), +o.n || 1, base, o);
+  }
+  if (!named.has('face')) add('face', kf * n0(C.face), 1, AT.face);
+  const rev = turned ? !+C.scoopRev : !!+C.scoopRev;
+  if (!named.has('scoop')) {
+    add('scoop', kf * n0(turned ? C.scoopAlt : C.scoop), 1, rev ? AT.scoopAft : AT.scoopFwd);
+    // (WS-518: the scoop list's mouths facing the other way from scoop 1 - the cowl layer's scoopOpp, absent before it)
+    add('scoop', kf * n0(turned ? C.scoopOppAlt : C.scoopOpp), 1, rev ? AT.scoopFwd : AT.scoopAft, { item: 1 });
+  }
+  if (!named.has('nacInlet')) add('nacInlet', kf * n0(C.nacInlet), 1, AT.nacInlet);
+  // (H1b: a measured ring holds the lowered bottom - the exit strip is inside it, never counted twice; a unit's own
+  // ring and band are already its own size, the cowl's are scaled by its area factor)
+  // (H1f: a ring MEASURED AT 0 holds nothing - a nacelle cowl that runs on into its cone has no aft edge, coolRing writes
+  // ring = band = 0 by its own rule, and its way out is the lowered bottom, cw_exitGap, measured as the exit strip (Garage,
+  // WS-563 follow-up); on a cowl that has an aft edge a lowered bottom always makes the ring > 0, so reading the exit
+  // only when the ring is 0 never counts it twice)
+  const ringA = U.ring != null ? n0(U.ring) : C.ring != null ? n0(C.ring) : 0;
+  const hasRing = ringA > 0 || named.has('ring');
+  if (!hasRing && !named.has('exit')) add('exit', kf * n0(C.exit), 1, AT.exit);
+  if (hasRing && !named.has('ring')) add('ring', U.ring != null ? n0(U.ring) : kf * n0(C.ring), 1, AT.ring);
+  if (!named.has('band')) add('band', U.band != null ? n0(U.band) : kf * n0(C.band), 1, AT.band);
+  // (H1e: the gills' WHOLE PLATE when the cowl layer measured it - "consider the whole plate area as an extraction
+  // surface" - else the slots as before)
+  if (!named.has('gills')) add('gills', kf * n0(+C.gillsPlate > 0 ? C.gillsPlate : C.gills), 1, AT.gills);
+  return { list, L, Rc };
+}
+
+// ONE OPENING'S OUTSIDE PRESSURE: the local static + the local dynamic pressure x Cp by facing. c = how much the mouth
+// looks into the local flow (1 into it, 0 flush, -1 aft): into it, Cp rises to etaR (the ram); aft, it falls to the
+// base pressure; flush, the surface's own (the cowl's shoulder at the propeller end, else the mid-body), the gills' hoods
+// adding their suction
+// H1c: THE FINS' PRESSURE DROP an engine needs at the makers' condition (GEN_COOL.net, its comment): its own row's figure,
+// else the air-cooled law off Lycoming's O-320 anchor by power per cylinder, else the liquid radiator's; { dp Pa, src }
+function genHeatDpNeed(EN, eng, path, EF) {
+  const KN = GEN_COOL.net || {};
+  if (EF && EF.dpNeed > 0) return { dp: EF.dpNeed, src: 'maker' };
+  if (path === 'liquid') return { dp: KN.dpLiquid > 0 ? KN.dpLiquid : KN.dpNeed, src: 'liquid' };
+  const custom = !!(EN && EN.custom);
+  const row = custom || typeof GEN_DRIVE === 'undefined' ? {} : (GEN_DRIVE.eng[genEngineRowKey(GEN_DRIVE.eng, EN && EN.type, eng)] || {});
+  const fam = typeof GEN_DRIVE !== 'undefined' ? GEN_DRIVE.famCyl : { four: 4, two: 2 };
+  const cyl = (custom && eng.cyl > 0 ? eng.cyl : row.cyl) || (eng.layout === 'radial' ? 7 : fam[eng.family] || 4);
+  if (!(eng.powerW > 0) || !(KN.dpRef > 0)) return { dp: KN.dpNeed, src: 'default' };
+  // (H1f: below the knee the law's own shape; above it, flattened to NACA ARR 3H16's R-1830 - GEN_COOL.net's notes)
+  const w = eng.powerW / cyl, knee = KN.cylKnee > 0 && w > KN.cylKnee;
+  const dp = knee ? KN.dpRef * CORE_MATH.pow(KN.cylKnee / KN.cylRef, KN.dpExp) * CORE_MATH.pow(w / KN.cylKnee, KN.dpExpHi || 0)
+                  : KN.dpRef * CORE_MATH.pow(w / KN.cylRef, KN.dpExp);
+  return { dp, src: 'law', cyl, rated: true };
+}
+function genHeatOpenP(B, at, uz, K, L) {
+  const flush = (B.pos[2] > 0.7 * L ? K.cpShoulder : K.cpFlush) + (B.gill ? K.cpGill : 0);
+  if (B.gill) return at.p + at.q * flush;                         // (H1e: a gill plate extracts whatever its facing - its skin's suction + the gills')
+  const c = -B.normal[2] * uz;
+  const cp = c >= 0 ? flush + (K.etaR - flush) * c * c : flush + (K.cpBase - flush) * (-c);
+  return at.p + at.q * cp;
+}
 function genCooling(S, o) {
   const ks = genCoolBodyEngines(S);
   const per = ks.map(k => genCoolingOne(S, o, k));
+  const oo = o || {};
   // the worst engine answers; the drag is every body engine's (wing nacelles: engine 0's alone, as the body row always
   // paid one)
   let w = per[0];
@@ -53834,7 +54386,41 @@ function genCooling(S, o) {
     out.cdA = per.reduce((s, p) => s + (p.cdA || 0), 0);
     out.engines = per.map(p => ({ k: p.k, pushes: p.pushes, margin: p.hot ? p.hot.margin : null, limit: p.hot ? p.hot.limit : null }));
   }
+  // HEAT-NET ADVISORY (GEN_RULES.heatAdvice, the user 23 Dec): the network's verdict BESIDE today's, never instead of it -
+  // at the bench only (no cockpit case), on its own copy; nothing above reads it
+  if (GEN_RULES.heatAdvice && !GEN_RULES.heatNet && oo.net == null && !oo.at && out.hot && out.kind === 'measured') {
+    const A = genCooling(S, Object.assign({}, oo, { net: true })), H = A.hot;
+    if (H && H.net) out.advice = genHeatAdvice(A);
+  }
   return out;
+}
+// the advisory's few words: the hot climb's margin and what binds, the taxi's, the fins' drop and where it came from, and
+// the hint (what a drawing would change - an outlet at the right end, the inlets, or nothing a hole can do)
+// HEAT-NET ADVISORY, THE KEY STAYS (the user 23 Dec: "advisory only for now"): the keys the join measures for the new air
+// model alone - the ring, the gap's band, the gill plate (the whole cowl's and each unit's own). While GEN_RULES.heatNet
+// is off no certified number reads them (today's law never does), so the certificate store's key (genCertKeySpec) leaves
+// them out and a build keeps its stored certificate; the fixtures that compare a joined spec to master's drop them the
+// same way, through this one function (GATE STOL found the key moving on the six validated builds, heatnet-8)
+const GEN_HEAT_ADVICE_KEYS = ['ring', 'band', 'gillsPlate'];
+function genHeatAdviceOff(cooling) {
+  if (!cooling || typeof cooling !== 'object' || GEN_RULES.heatNet) return cooling;
+  const drop = o => { const v = Object.assign({}, o); for (const k of GEN_HEAT_ADVICE_KEYS) delete v[k]; return v; };
+  const c = drop(cooling);
+  if (Array.isArray(c.units)) c.units = c.units.map(u => u && typeof u === 'object' ? drop(u) : u);
+  return c;
+}
+function genHeatAdvice(A) {
+  const K = GEN_COOL, H = A.hot, r2 = v => Math.round(v * 100) / 100, r3 = v => Math.round(v * 1000) / 1000;
+  const m = H.margin, ok = m >= K.pass, fin = v => v != null && isFinite(v);
+  let hint = '';
+  if (!ok) {
+    if (H.limit === 'engine') hint = 'the fins bind (' + Math.round(H.net.dpNeed) + ' Pa across them, ' + H.net.dpSrc + '): more openings will not do it - a faster cooling climb or a gentler engine';
+    else if (H.limit === 'outlet') hint = (!(H.flow > 0) ? 'no way out for the air: ' : 'the way out is too small' + (fin(H.outPass) ? ' (about ' + r3(H.outPass) + ' m2 needed)' : '') + ': ') +
+      'add gills - their whole plate extracts, whichever way they face - or ' + (A.pushes ? 'open the face round the spinner (a pusher\'s way out)' : 'lower the cowl\'s bottom at the firewall end');
+    else hint = 'the inlets are too small' + (fin(H.inPass) ? ': about ' + r3(H.inPass) + ' m2 facing the air' : '');
+  }
+  return { margin: r2(m), limit: H.limit, level: m < K.pass ? 'fail' : m < K.warn ? 'warn' : 'pass', taxi: A.taxi ? r2(A.taxi.margin) : null,
+           dpNeed: Math.round(H.net.dpNeed), dpSrc: H.net.dpSrc, hint };
 }
 function genCoolingOne(S, o, k) {
   const K = GEN_COOL, oo = o || {};
@@ -53853,6 +54439,8 @@ function genCoolingOne(S, o, k) {
   const bareA = op.kind === 'bare' ? (path === 'turbine' || path === 'electric' ? 0 : op.bareA) : (path === 'air' ? op.bareA : 0);
   const out = { kind: op.kind, k: op.k, path, coolKW: th.coolKW, pushes: op.pushes, nEng: op.nEng,
                 inA: op.inA + op.radA, outA: op.outA, bareA, radA: op.radA, exitSized: op.exitSized, parts: op.parts };
+  const NETON = oo.net != null ? !!oo.net : GEN_RULES.heatNet;    // (o.net: the advisory's own solve, GEN_RULES.heatAdvice)
+  if (NETON && op.kind === 'measured') out.exitSized = false;   // (HEAT-NET: no outlet is sized for you)
   if (op.kind === 'legacy' && !(op.radA > 0)) return out;
   if (op.kind === 'legacy') out.kind = 'measured';                // the radiators are measured whatever the cowl
   const duct = op.radA > 0 && op.radA >= op.inA;                  // the air goes through a radiator duct
@@ -53889,7 +54477,60 @@ function genCoolingOne(S, o, k) {
   const h0 = air(HOT, K.hot.h, climbK, VC, false);
   const Aeng = K.passages * h0.need / (h0.rho * h0.Vin);
   const inv2 = f => f > 0 && isFinite(f) ? 1 / (f * f) : (f === Infinity ? 0 : Infinity);
-  const caseAt = (A, h, pFrac, Veas, ground) => {
+  // HEAT-NET (H1, GEN_RULES.heatNet; off = the series below, bit for bit): a measured cowl that is no radiator duct is
+  // solved as the bay's air network. The fins' resistance from the pressure drop the makers give at the air the hot
+  // climb needs (GEN_COOL.net.dpNeed: one figure until H1c gives each engine its own); no outlet is sized for you
+  const KN = K.net || {};
+  const NET = NETON && op.kind === 'measured' && !duct && path !== 'turbine' && path !== 'electric' ? genHeatOpenings(S, op) : null;
+  // (H1c: the engine's own drop, genHeatDpNeed, at the air the HOT climb needs - the makers' installation figure is what
+  // the airframe must give in its certification cooling test, judged corrected to the hot day; table 2 showed that setting it
+  // at the standard day's smaller need counts the hot day twice)
+  const DP = NET ? genHeatDpNeed(EN, eng, path, EF) : null;
+  // (H1f: an air-cooled head's need x GEN_COOL.net.needAir, Lycoming's chart; the law's drop is the maker's at RATED
+  // power, carried down the fins' square law to the hot climb's air - the air goes with the power, the drop with the air
+  // squared - so at the hot climb it is dp x (Q_hot / Q_rated)^2; a maker's own figure and a radiator's stay as given)
+  const nk = path === 'air' && KN.needAir > 0 ? KN.needAir : 1;
+  const prHot = DP && DP.rated && th.coolKW > 0 ? Math.min(1, h0.Q / (th.coolKW * 1000)) : 1;
+  const dpHot = DP ? DP.dp * prHot * prHot : 0;
+  const kCore = NET && h0.need > 0 ? 2 * h0.rho * dpHot / (h0.need * nk * h0.need * nk) : 0;
+  const uz = op.pushes ? 1 : -1;                                  // which way the flight comes along the cowl (its mounting)
+  const netCase = (A, h, pFrac, Veas, ground, size) => {
+    const rho = A.rho(h), sig = A.sigma(h), Tc = A.T(h) - 273.15;
+    const pr = pFrac * atmosPowerRatio(sig, asp, eng.flatK || 1, crit);
+    const Q = th.coolKW * pr * 1000, need = nk * Q / (K.cp * dT(Tc)), P = pr * kW * 1000;
+    const V = ground ? K.taxi.V : Veas / Math.sqrt(sig);
+    const T = ground ? CORE_MATH.pow(K.FM * P, 2 / 3) * CORE_MATH.pow(2 * rho * Adisc, 1 / 3) : K.etaClimb * P / Math.max(1, V);
+    const F = genHeatField({ V, rho, T, R: D / 2, zd: NET.L + KN.gap, uz });
+    const base = NET.list.map(B => ({ A: B.A, n: B.n, Cd: KN.Cd, rho, p: genHeatOpenP(B, F(B.pos[2], B.r), uz, KN, NET.L), side: genHeatSide(B, uz, NET.L) }));
+    const Vin = F(NET.L, 0.5 * NET.Rc).v, Vh = F(0.5 * NET.L, NET.Rc).v;
+    const bare = K.kappaBare * rho * Vh * bareA;
+    const sol = genHeatSolve({ open: base, kCore, rhoCore: rho }), flow = sol.m, pass = flow + bare;
+    // what binds: the largest drop - across the inlets, the fins or the outlets (none drawn: that side)
+    const limit = !(sol.CdAout > 0) ? 'outlet' : !(sol.CdAin > 0) ? 'inlet'
+      : sol.dOut >= sol.dIn && sol.dOut >= sol.dEng ? 'outlet' : sol.dEng > sol.dIn ? 'engine' : 'inlet';
+    const r = { rho, oatC: Tc, Q: Q / 1000, dT: dT(Tc), need, pass, flow, bare, margin: need > 0 ? pass / need : Infinity, Vin, limit,
+                inNeed: null, inPass: null, outNeed: null, outPass: null,
+                net: { pRef: sol.pRef, pIn: sol.pIn, pOut: sol.pOut, m: sol.m, ops: sol.ops, V, rho, dpNeed: dpHot, dpSrc: DP.src, needK: nk,
+                       open: base.map((B, i) => ({ what: NET.list[i].what, A: B.A, n: B.n, p: B.p, m: sol.m_i[i], nz: NET.list[i].normal[2], side: sol.side[i] })) } };
+    if (size) {
+      // the inlets (or the outlets) as drawn x s that pass m x the need, in closed form: scaling one side keeps its mean
+      // pressure (a weighted mean) and which openings are on it; its area then (Infinity: never, the rest binds)
+      const sizeAt = (mul, side) => {
+        const t = mul * need - bare; if (!(t > 0)) return 0;
+        if (!(sol.pIn > sol.pOut) || !(sol.CdAin > 0) || !(sol.CdAout > 0)) return Infinity;
+        const other = side > 0 ? 1 / (sol.CdAout * sol.CdAout) : 1 / (sol.CdAin * sol.CdAin);
+        const rhs = 2 * rho * (sol.pIn - sol.pOut) / (t * t) - kCore - other;
+        if (!(rhs > 0)) return Infinity;
+        const cda = 1 / Math.sqrt(rhs), now = side > 0 ? sol.CdAin : sol.CdAout;
+        const A0 = base.reduce((a, B, i) => a + (sol.side[i] === side ? B.A * B.n : 0), 0);
+        return A0 * cda / now;
+      };
+      r.inNeed = sizeAt(1, 1); r.inPass = sizeAt(K.warn, 1); r.outNeed = sizeAt(1, -1); r.outPass = sizeAt(K.warn, -1);
+    }
+    return r;
+  };
+  const caseAt = (A, h, pFrac, Veas, ground, noSize) => {
+    if (NET) return netCase(A, h, pFrac, Veas, ground, !noSize);
     const { rho, Tc, Q, need, Vin } = air(A, h, pFrac, Veas, ground);
     const fIn = K.ivr * rho * Vin * out.inA, fEng = rho * Vin * Aeng;
     const fOut = op.exitSized ? Infinity : K.ivr * rho * Vin * op.outA / K.outRatio;
@@ -53918,7 +54559,7 @@ function genCoolingOne(S, o, k) {
   // the case the caller is IN (the cockpit's needle: o.at = { air: an atmosphere, h, pFrac, Veas, ground })
   if (oo.at && oo.at.air) {
     const a = oo.at;
-    out.at = caseAt(a.air, a.h || 0, Math.max(0, Math.min(1, +a.pFrac || 0)), Math.max(0, +a.Veas || 0), !!a.ground);
+    out.at = caseAt(a.air, a.h || 0, Math.max(0, Math.min(1, +a.pFrac || 0)), Math.max(0, +a.Veas || 0), !!a.ground, true);
     if (oo.atOnly) return out;
   }
   out.hot = caseAt(HOT, K.hot.h, climbK, VC, false);
@@ -53933,10 +54574,20 @@ function genCoolingOne(S, o, k) {
   // Equivalent free-stream areas (m2): the air over rho V_inlet
   const H = out.hot;
   const needEq = Math.max(0, H.need - H.bare) / (H.rho * H.Vin), flowEq = H.flow / (H.rho * H.Vin);
-  const Aeff = op.exitSized ? needEq : Math.max(needEq, flowEq);
+  const Aeff = NET ? needEq : op.exitSized ? needEq : Math.max(needEq, flowEq);
   // the cruise's dynamic pressure over the inlet's: the flow rides the slipstream, the momentum is lost on the free stream
   const fC = out.cruise.Vin / (VCr / Math.sqrt(ATMOS_ISA.sigma(0)));
   let cda = 2 * Aeff * fC * (1 - r);
+  // HEAT-NET: the momentum each outlet loses at the cruise, D = sum m (V - Ve cos), Ve the jet through its mouth and cos
+  // how much it points downstream (a jet aft gives some back; one blown sideways or forward loses all and more); never
+  // less than the needed air's figure above (a starved engine overheats - its margin says so - and does not fly faster)
+  if (NET && out.cruise.net) {
+    const Nc = out.cruise.net, V = Nc.V;
+    let Dn = 0;
+    for (const B of Nc.open) if (B.m < 0) { const m = -B.m, Ve = m / (Nc.rho * KN.Cd * B.A * B.n); Dn += m * (V - Ve * B.nz * uz); }
+    const q = 0.5 * Nc.rho * V * V;
+    if (q > 0) cda = Math.max(cda, Math.max(0, Dn) / q);          // (the jet's own recovery is in Ve cos: no r here)
+  }
   // MEREDITH: a radiator duct's heat as thrust, k M^2 Q at the cruise (a cowl gets none)
   let meredithN = 0;
   if (duct) {
@@ -57050,31 +57701,90 @@ function genWingInto(def, out) {
       }
       // FENCES: a chordwise plate over the upper skin at each fence station,
       // h tall at the nose easing to a third of it at 75 % chord, wrapped
-      // a little round the leading edge
+      // a little round the leading edge.
+      // FENCE GEOMETRY (the user, 24 Dec, on the Twin Otter v2: "They are too thin, and they tend to have clipping/shading
+      // issues. Ensure they get proper geometry"): A CLOSED PLATE. It was two open faces 3 mm apart with their base ON the
+      // upper skin (a seam coplanar with nothing but standing on it: the skin and the plate's foot fought) and no edge at
+      // all. Now: the plate is THICK (0.35 % of the local chord, 5 to 10 mm - 7 mm on the Twin Otter's 2 m chord), its foot
+      // SUNK into the wing along the skin's own normal (half the thickness, 3 mm at least: nothing of it lies on the skin),
+      // and RIMMED on every edge the eye can reach - the top, the trailing edge, the front down round the nose and the wrap's
+      // foot - each rim quad on its own vertices, so the faces stay flat and the edges crisp (no normal smoothed across the
+      // plate's edge). The foot's rim is inside the wing and is not drawn. Only the mesh moved: the stations
+      // (genStolFences), the mass and price (61_gen_frame K.fence) and the drag (62_gen_aero) read none of this
       if (ST && ST.fences) {
-        const CTk = CTL;
+        const CTk = CTL, fenceV0 = skin.pos.length / 3;
         for (const zf of genStolFences(ST, semiK, PP.zRoot, aStart, CTk.aileron.span)) {
           if (zf < zIn || zf > zOut) continue;
-          const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3);
+          const F = fr3(zf), H = (GEN_STOL.fence.h || 0.12), n = 12, inf = F.infl(0.3), c = F.f.chord;
+          const T2 = 0.5 * Math.max(0.005, Math.min(0.010, 0.0035 * c)), sink = Math.max(0.003, T2) / c;   // (sink in chords)
           const xs = []; for (let i = 0; i <= n; i++) xs.push(0.75 * (1 - CORE_MATH.cos(Math.PI * i / n)) / 2);
-          for (const off of [-0.0015, 0.0015]) {
-            const lo = [], hi = [];
-            const lw = E.lo(0.03), lwP = F.at(lw[0], lw[1]);
-            for (const x of xs) {
-              const u = E.up(Math.max(0.0005, x)), base = F.at(u[0], u[1]);
-              const h = H * F.f.chord * (1 - 0.66 * x / 0.75);
-              lo.push(skin.v(B([base[0], base[1], base[2] + off]), x, genUVPanel(spanV(zf)), inf));
-              const top = genV3.add(base, genV3.mul(F.up, h));
-              hi.push(skin.v(B([top[0], top[1], top[2] + off]), x, genUVPanel(spanV(zf)), inf));
-            }
-            // the wrap: from the lower skin forward of the nose up to the plate's front
-            const w0 = skin.v(B([lwP[0] - 0.02 * F.ch[0] * F.f.chord, lwP[1], lwP[2] + off]), 0, genUVPanel(spanV(zf)), inf);
-            const fw = (off > 0) !== flip;
-            if (fw) skin.tri(w0, lo[0], hi[0]); else skin.tri(w0, hi[0], lo[0]);
-            for (let i = 0; i < n; i++)
-              if (fw) skin.quad(lo[i], lo[i + 1], hi[i + 1], hi[i]); else skin.quad(lo[i], hi[i], hi[i + 1], lo[i + 1]);
+          // the outline in the section's own (x, y) in chords: the foot on the upper contour pushed in along its normal, the
+          // top over the UNSUNK contour by h, the wrap's foot ahead of the lower skin at 3 % (as before)
+          // (the normal OUTWARD - away from the section's middle at quarter chord: at the nose it points forward, so the foot
+          // goes aft into the nose and never pokes out ahead of the leading edge)
+          const ups = xs.map(x => E.up(Math.max(0.0005, x))), mid = [0.25, 0.5 * (E.up(0.25)[1] + E.lo(0.25)[1])];
+          const foot = ups.map((u, i) => { const a = ups[Math.max(0, i - 1)], b = ups[Math.min(n, i + 1)];
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+            if (nx * (u[0] - mid[0]) + ny * (u[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
+            return [u[0] - nx * sink, u[1] - ny * sink]; });
+          const top = ups.map((u, i) => [u[0], u[1] + H * (1 - 0.66 * xs[i] / 0.75)]);
+          // THE FRONT, AHEAD OF THE FOOT (the stills, 24 Dec: a band down the plate's front on the Cessna STOL): the old wrap
+          // point (2 % chord ahead of the LOWER skin at 3 %) still lay 1 % chord BEHIND the foot at the nose, so the wrap's
+          // triangle folded back over the face's first column, wound the other way - two coplanar triangles facing opposite
+          // ways, the band (the old fence had the same fold). Now the front runs from the top's first point down to a point
+          // just ahead of the nose at the lower skin's 3 % height (the wrap), back under the nose to the lower skin at 1 %
+          // (sunk, the hug) and up to the foot: no triangle overlaps another
+          const lw = E.lo(0.03), wrap = [-0.005, lw[1]];
+          const hug = (() => { const a = E.lo(0.005), b = E.lo(0.015), q = E.lo(0.01);
+            let nx = -(b[1] - a[1]), ny = b[0] - a[0]; const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L;
+            if (nx * (q[0] - mid[0]) + ny * (q[1] - mid[1]) < 0) { nx = -nx; ny = -ny; }
+            return [q[0] - nx * sink, q[1] - ny * sink]; })();
+          const P3 = (q, dz) => { const p = F.at(q[0], q[1]); return B([p[0], p[1], p[2] + dz]); };
+          // THE PLATE'S CHORD COORDINATE IS ITS OWN, NOT THE WING'S (the band, 24 Dec: * Planes on the Cessna STOL's stills): the
+          // skin shader prints the wing's structure off it - the D-skin's aft edge, the spars - so a fence carrying the
+          // wing's chord fraction drew the D-skin's edge as a dark band top to foot at ~20 % chord. Held at one value the
+          // band went and the face sparkled (no gradient for the shader's footprint). So it runs, front to back, over
+          // 0.30-0.60 of the chord: aft of any D-skin edge, clear of both spars' integer rails, and still a gradient
+          // ...AND ITS PAINT IS LAID ON ITS SIDE, NOT FROM ABOVE (24 Dec, the user: "are they properly mapped on the sides?
+          // There's a stray line, suggesting top mapping"): the wing's surface field is (span, chord), the same all the way up a
+          // plate standing at one station - a projection from above, every vertical line on the face one point of the wing.
+          // Each fence vertex reports its HEIGHT up the plate (metres over the unsunk skin, 0 at and under the foot), and the
+          // wing layer lays the plate's field out on its side: along the chord, and up it
+          const hOf = q => Math.max(0, q[1] - E.up(Math.max(0.0005, Math.min(1, q[0])))[1]) * c;
+          const V = (q, dz, x) => { if (out.fenceH) out.fenceH.push(hOf(q));
+            return skin.v(P3(q, dz), 0.30 + 0.30 * Math.max(0, Math.min(1, x / 0.75)), genUVPanel(spanV(zf)), inf); };
+          // EVERY TRIANGLE WOUND BY WHERE IT FACES, not by the side's flag: its normal as drawn against the way out (the
+          // face's side off the midplane, a rim's outward normal in the section) - no mirror or fold can turn one in
+          const S3 = genV3.sub, faces = (pa, pb, pc, out) => genV3.dot(genV3.cross(S3(pb, pa), S3(pc, pa)), out) >= 0;
+          // the two faces: each its own vertices (one an outline point), the front's two triangles and the strip foot->top
+          const pts = [[wrap, 0], [hug, 0.01], ...foot.map((q, i) => [q, xs[i]]), ...top.map((q, i) => [q, xs[i]])];
+          for (const off of [-T2, T2]) {
+            const out = S3(P3(top[0], off), P3(top[0], 0)), id = new Map(pts.map(([q, x]) => [q, V(q, off, x)]));
+            const T = (a, b, c) => { if (faces(P3(a, off), P3(b, off), P3(c, off), out)) skin.tri(id.get(a), id.get(b), id.get(c));
+                                     else skin.tri(id.get(a), id.get(c), id.get(b)); };
+            T(top[0], wrap, foot[0]); T(wrap, hug, foot[0]);
+            for (let i = 0; i < n; i++) { T(foot[i], foot[i + 1], top[i + 1]); T(foot[i], top[i + 1], top[i]); }
           }
+          // the rim, on its own four vertices a quad: the top aft to front, the front down to the wrap, under the nose to
+          // the hug (sunk), and the trailing edge; the foot's run is inside the wing and is not drawn
+          const ring = [...top.slice().reverse(), wrap, hug, ...foot];
+          let area = 0;
+          for (let i = 0; i < ring.length; i++) { const p = ring[i], q = ring[(i + 1) % ring.length]; area += p[0] * q[1] - q[0] * p[1]; }
+          const rim = (p, q) => {
+            // the way out of the edge p->q in the section: its right for a counter-clockwise outline, its left otherwise
+            const dx = q[0][0] - p[0][0], dy = q[0][1] - p[0][1], sg = area > 0 ? 1 : -1, m2 = [p[0][0] + 0.5 * dx, p[0][1] + 0.5 * dy];
+            const out = S3(P3([m2[0] + sg * dy, m2[1] - sg * dx], 0), P3(m2, 0));
+            const pP = V(p[0], T2, p[1]), qP = V(q[0], T2, q[1]), pM = V(p[0], -T2, p[1]), qM = V(q[0], -T2, q[1]);
+            if (faces(P3(p[0], T2), P3(q[0], T2), P3(q[0], -T2), out)) skin.quad(pP, qP, qM, pM); else skin.quad(pP, pM, qM, qP); };
+          const loop = [];
+          for (let i = n; i >= 0; i--) loop.push([top[i], xs[i]]);
+          loop.push([wrap, 0], [hug, 0.01]);
+          for (let i = 0; i + 1 < loop.length; i++) rim(loop[i], loop[i + 1]);
+          rim([foot[n], xs[n]], [top[n], xs[n]]);   // the trailing edge, foot to top
         }
+        // (the fences' own vertex range, reported beside the STOL devices': the wing layer leaves them out of its surface
+        // probes - a fence places no nacelle, no pylon, no strut fitting)
+        if (out.fenceV && skin.pos.length / 3 > fenceV0) out.fenceV.push([fenceV0, skin.pos.length / 3]);
       }
       // THE ENDPLATE: a flat plate at the tip, `plate` tip chords tall
       // (55 % above / 45 % below the chord line) and long (from 5 % ahead of
@@ -57286,8 +57996,8 @@ function genWing(def) {
   const skin = genMesh(), canopy = genMesh(), pitot = genMesh(),
         liftstrut = genMesh(), cabane = genMesh(), interplane = genMesh(),
         wire = genMesh(), longeron = genMesh();               // G274
-  const CTRL_MESH = [], stolV = [];
-  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV });
+  const CTRL_MESH = [], stolV = [], fenceV = [], fenceH = [];
+  genWingInto(def, { B, skin, pitot, canopy, ctrl: CTRL_MESH, plane: 0, longeron, stolV, fenceV, fenceH });
   // G185: THE SECOND PLANE, into its own meshes — plane 0's groups are the
   // groups they always were, so a monoplane's payload is byte-identical
   const skin2 = genMesh(), canopy2 = genMesh();
@@ -57328,7 +58038,8 @@ function genWing(def) {
     v: 5, generated: true, wingOnly: true,
     // G2829: the first plane's skin vertex ranges [from, to) that are STOL devices (the slat, the cuff, the VGs, the
     // fences, the endplates) - the wing layer's own livery section; absent on a wing without them
-    ...(stolV.length ? { stol: { skin: stolV } } : {}),
+    // (fenceH: each fence vertex's height up its plate, in the ranges' order - the wing layer's side field for the plate)
+    ...(stolV.length ? { stol: fenceV.length ? { skin: stolV, fence: fenceV, fenceH } : { skin: stolV } } : {}),
     linTex: ['bump', 'mr'],
     cover: ['skin', 'canopy'].concat(groups.skin2 ? ['skin2', 'canopy2'] : [], moving.map(m => m.group)),
     groups, moving,
@@ -59582,6 +60293,8 @@ function genCoolRows(def) {
   const lim = 'FAR 23.1043\'s climb cooling day: 38 C at sea level, full power at Vy. Fail under ' + K.pass.toFixed(2) +
               ' x the air the engine needs, warn under ' + K.warn.toFixed(2);
   const H = C.hot, T = C.taxi, m = H.margin;
+  // (HEAT-NET ADVISORY: the network's verdict rides on the climb row as row.advice - shown, never the row's level)
+  const adv = rows => { if (C.advice) for (const r of rows) if (r.id === 'cool.climb') r.advice = C.advice; return rows; };
   const lvlOf = v => v < K.pass ? 'fail' : v < K.warn ? 'warn' : 'pass';
   // ENGINE-COOLING 3 (the user: "check Rufus ... completely open engines, what kind of figure we get"): a bare engine's
   // own figure - its cylinders' frontal in the wind
@@ -59657,7 +60370,7 @@ function genCoolRows(def) {
               limit: 'the hot strip (38 C), 5 m/s at 20 % power, the slipstream doing the work: a warning under ' + K.pass.toFixed(2),
               why: (C.pushes ? 'a pusher\'s inlets get only the propeller\'s inflow on the ground' : 'the slipstream alone') + ': ' + r2(T.margin) + ' x the ' + r2(T.need) + ' kg/s needed',
               fix: tl === 'pass' ? '' : 'it runs hot waiting at the hold: a bigger inlet, or keep ground runs short' });
-  return rows;
+  return adv(rows);
 }
 
 function genDesignAids(def, bal, opts) {
@@ -60803,6 +61516,9 @@ function genCertKeySpec(spec) {
   const c = {};
   for (const k of Object.keys(spec)) if (GEN_CERT_KEY_LOOK.indexOf(k) < 0) c[k] = spec[k];
   if (spec.paint && typeof spec.paint === 'object' && spec.paint.job != null) c.paint = { job: spec.paint.job };
+  // (HEAT-NET ADVISORY: the keys the join measures for the advisory air model alone are not the certificate's - 62_gen_aero
+  // genHeatAdviceOff, a no-op while nothing advisory is written or once the network decides)
+  if (c.cooling && typeof genHeatAdviceOff === 'function') c.cooling = genHeatAdviceOff(c.cooling);
   return c;
 }
 // ---- the build's key: the spec, else the frame's own numbers -----------------------------------------------------
@@ -63676,10 +64392,13 @@ const PREM_STORE = {
   // (map rev 40, 14 Dec, the user's AFB (41) save as cooked: w4 12 -> 11 - their new gravel road r66 runs 13 m past an apron row's
   //  spot; w1 3 -> 4 - r46's bed as they re-drew it frees a ring spot; w11 12 -> 9 - Cabin Lake Meadow made an altiport, its apron
   //  re-cut, and the cook's flat test now the census's (25_airfield fleetSpots: every footprint's corners); w24 Deer's Bar new, 1)
-  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 7, w6: 3, w7: 12, w8: 12, w4: 11, w1: 4, cb_sea: 12, mt_strip: 0,
-           w9: 12, w10: 0, w11: 9, w12: 0, w13: 12, w14: 12, w15: 3, w16: 1, w17: 0, w18: 12, w19: 0, xw_rough: 0,
+  // (ZONES, World 25 Dec, brutus-3's STORAGE red: zones-1's cook (zones-fix-2, 591c53b14) undrew the 14 plane parks - no disc,
+  //  no wheels surface - and the fleet cook stands its spots on what is left: w5 7 -> 8, w12 0 -> 1, w15 3 -> 8, w16 1 -> 4,
+  //  w18 12 -> 11, w24 1 -> 2; this table had not followed. T2's re-cook (archetypes retired) keeps every count)
+  spots: { w2: 12, HOME: 12, w3: 12, SEA: 12, mk_sea: 12, nv_strip: 3, mn_strip: 0, tw_ski: 0, w5: 8, w6: 3, w7: 12, w8: 12, w4: 11, w1: 4, cb_sea: 12, mt_strip: 0,
+           w9: 12, w10: 0, w11: 9, w12: 1, w13: 12, w14: 12, w15: 8, w16: 4, w17: 0, w18: 11, w19: 0, xw_rough: 0,
            // (AFB39, 10 Dec, the user's AFB (39) save as cooked: Skyline's one spot went with its car park; w11, w13 and w15 reshaped; w20-w23 new)
-           w20: 12, w21: 12, w22: 0, w23: 12, w24: 1 },
+           w20: 12, w21: 12, w22: 0, w23: 12, w24: 2 },
   kinds: ['floor', 'inside', 'outside', 'long', 'away'],
 };
 // THE OUTSIDE WEAR (GQ7): visible chalking and streaks after ~10 flown hours
@@ -75877,7 +76596,7 @@ const techOptionOk = (doc, modelId, opts, row, val) => {
   return s != null && s <= careerTechSeg(doc);
 };
 if (typeof module !== 'undefined')
-  module.exports = { beamSimd, STORY_GRANT, STORY_T6_FEE, TERRAIN_CODEC, ISLAND_GEN, OBSTACLES, TREE_HITS, PREMISES_GEN, AIRFIELD_SITE, AIRFIELD_SITES, siteOf, standFor, siteOnFlat, AIRFIELD_PAD, siteToLocal, siteToWorld, siteRunway, siteRunwayModel, siteScoreDirections, siteMarkers, RWY_LIGHTS, runwayLightStrips, runwayLightSite, runwayLightPoints, STRIP_SURFACES, stripSurface, stripGear, stripAllows, stripFallback, stripLandable, sitePaintStrip, siteOnPad, siteMaxHD, siteHangarBox, sitePattern, sitePatternIssues, patternPath, pathLocate, pathLook, pathSpeed, groundRmin, ATM, makeAtmos, atmosWater, ATMOS_ISA, SOLAR, DAY, CLOUD_FIELD, CLIMATE, atmosPowerRatio, atmosPropScale, decodeProp, decodePropPart, registerPropPack, propList, PROP_REG, decodeChar, registerChar, charList, CHAR_REG, decodeCharAnim, registerCharAnim, CHAR_ANIMS, decodeAnimal, decodeAnimalClips, registerAnimal, animalList, animalClips, animalClip, ANIMAL_REG, makeSim, HYDRO, makeBus, vortexKernel, makePilot, machineSheet, PILOT_STYLES, PILOT_PHASES, PILOT_UNITS, navMake, navLegGeom, navDeg, navRad, navDiff, NAV_FULL_SCALE, makeCrosswindProbe, genCrosswindLimit, placeAtAerodrome, placeAtStand, seatOnGround, placeStart, placeAtLineup, makeWorld, bakeHydrology, POWERPLANTS, GEN_ENG_THERMO, genEngineThermo, GEN_SHAFT, genShaftRpm, genEngineRpm, genEnginePrice, GEN_DRIVE, GEN_DRIVE_OS, GEN_DRIVE_STRIKE, genDriveTurf, genDriveSpec, genDriveState, genDriveOverspeed, genDriveStrikeTier, genDriveTorqueFactor, GEN_NOSE, genNoseSpec, genNoseF, genNoseWork, genNoseLayer, genNoseShell, POLARS, PAR, RHO, hyp2, hyp3, GROUND_SURF, decodeModel, decodeB64, defCG, defOrigin, defBodyProject, makeSkinBinding, sparDeltas, applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, buildGen, resolveSpec, clampSpec, genPlanePair, genNormaliseSpec, genIsSectioned, GEN_SPEC_V, PHYSICS_V, GEN_MIGRATORS, GEN_MIGRATE_CAGE_DEFAULTS, genMigrateSpec, genFrame, genShakedown, genDesignCheck, genDesignDerivs, genSpecAtFuel, genDensityAlt, genClimbAt, genTORunAt, GEN_DA_CASES, genPolar, genThinAirfoil, GEN_DEFAULT, GEN_PRESETS, GEN_MATERIALS, GEN_CRASH, GEN_CRASH_TUBE_DT, genPhysKey, GEN_BUILD_GRAMMAR, GEN_SURF_MATERIALS, GEN_SURF_DEFAULT, GEN_SURF_DEFAULT_TAIL, GEN_TAIL_ENVELOPE, genTailEnv, GEN_SURF_LEGACY, genSurfKey, genSurfMaterial, GEN_ACCESS, genAccessNeeds, genAccessNeedsCage, genAccessList, GEN_SHAPES, GEN_FLAPS, GEN_TRAVEL, GEN_FLAP_TRAVEL, genTravel, GEN_HINGE, GEN_EDGE, GEN_HINGE_KIT, genHingeFamily, genHingeCount, genHingeStations, GEN_TANKS, GEN_BAYS, GEN_FUELS, GEN_CELLS, GEN_VESSELS, genVesselResolve, genEnergyResolve, genBayResolve, genBayList, GEN_BAY_WALL, GEN_SEATS, GEN_SEAT_TYPES, GEN_OUTFIT, GEN_GAUGE, GEN_DRAG, genNacaT, genAerofoilArea, genWingBay, GEN_SYSTEMS, GEN_INSTR, GEN_ELEC, GEN_AVIONICS, GEN_COMMS, GEN_SYSTEMS_UNITS, GEN_SYSTEMS_SIDES, genSystemsResolve, GEN_SEATING, GEN_TIPS, GEN_INTAKES, GEN_FINISH, GEN_PRICES, GEN_PROP_MATS, GEN_PROP_PITCH, genPropSynth, genPropAuto, GEN_SUSPENSION, GEN_RULES, genWing, GEN_INFL, poseSkinGen, genNodeBody, genMesh, genBeamInto, genRestFrame, genAirfoil, makeLoadTest, genLoadStations, genLoadCarried, genGroundPowerCap, genTrueBox, genNetEig, genRigidFloatOf, GEN_BOX_N, GEN_BOX_KMIN, GEN_NET_MAX, GEN_LOAD_LIMIT, GEN_LOAD_ULT, GEN_LOAD_LIFT, GEN_CERT, GEN_CERT_V, genDamageOn, GEN_CERT_CACHE, genCertKey, genCertify, genCertifySteps, genCertAttach, genCertSystem, genCertForces, genCertBench, genCertBenchPose, genCertDrop, genCertDropSim, genCertSettled, genCertCombine, genCertMirror, GEN_CERT_HOOK, genCertBow, genCertFlown, genCertAeroLoads, genCertProbeSim, genCertSpeeds, genCertSink, genCertDrive, genSect, genSuper, genCrownToN, genCrownScale, genMonoSpline, genBodyCurve, genBodyRows, GEN_N_ELL, GEN_N_BOX, GEN_LSTEP, SHELLS, shellLims, HANGAR_CAPS, HANGAR_KITS, HANGAR_KITS_DEFAULT, hangarFootprint, hangarFit, hangarBay, hangarFitRing, hangarCaps, hangarWants, PLAYER_V, PLAYER_MIGRATORS, playerMigrate, playerDefault, playerNormalise, playerLift, playerShedDims, meshDecimate, MESH_DECIMATE_SRC, GP_PARKED_FOOT, GP_PARKED_DEFAULT, GP_CLEAR, GP_HALF_DEFAULT, parkedFoot, gpParkedDist, gpClearWay, GEN_WING_ENVELOPE, GEN_FIELDS, genFieldClamp, genNullToDefault, genSpecMerge, SERVO_GAINS, makeServos, SERVO_TUNE, servoWrapPi, servoCrossWind, servoRestHeight, FLIGHT_BASES, FLIGHT_BASE_DEFAULT, flightBases, flightBase, flightWhere, flightCanDepart, flightStripGeom, flightToChoices, flightToRecord, flightLeg, flightRouteMigrate, FLIGHT_FIELD_R, servoStepHold, PILOT_PROFILES, pilotProfile, GEN_DMG_GROUP, GEN_CERT_FLOOR, TYRE_CN, genCertMirrorAll, genCertMountKinds, GEN_COVER, SCAR, SCAR_SURF, scarSurf, scarMake, scarHit, scarStrike, scarReset, scarFrame, scarSeal, scarSegD, scarSimplify, scarSweepIn, scarIn, scarBox, CORE_MATH, fsin: CORE_MATH.sin, fcos: CORE_MATH.cos, fpow: CORE_MATH.pow, BASE_OFFERS, PREM_RATES, KIT_PRICES, PARK_CLR, PARK_DOOR_CLR, PARK_STEP, hangarDims, hangarDoor, hangarDoorWhy, hangarObstacles, parkFoot, hangarPark, hangarRoomFor, playerHangarsAt, playerBaseIds, playerResidents, playerFootOf, playerWhere, playerPack, playerCharge, playerFleetReconcile, playerStore, playerWheelOut, playerArrive, playerRecover, shellPrice, plotPrice, playerOffers, playerAcquire, playerRelease, playerUpgradeCost, playerUpgrade, playerGoTo, playerClock, playerLabourFactor, FLEET_SPOT, FLEET_SPOT_FOOT, fleetSpots, fleetSpotDist, fleetSpotPts, fleetField, PREM_MAIN, PREM_SIDE_MAX, PREM_SLOTS, PREM_WEAR, playerLedger, playerIsMain, playerSideIds, playerSlots, playerFits, playerWearNow, playerWearReset, playerWearMacro, playerWearSpec, playerFootOfDef, playerPlace, playerHangarWord, playerBringHome, playerRollFrom, flightBasesOf, playerPilot, PILOT_PROFILE_KNOBS, pilotProfileSpec, ACCEPT_RULES, ACCEPT_KINDS, acceptEvidence, acceptStatic, acceptDesignRow, acceptLegMeasure, makeAcceptRecorder, acceptSampleOf, acceptLoadOfSim, makeAcceptLeg, acceptLegStart, acceptCanon, acceptHash, acceptSign, acceptSigned, acceptStopAt, acceptVerdict, acceptPlaqueLeg, acceptFpOk, CONTRACT_FIELDS, CONTRACT_DESIGNS, CONTRACT_TRACKS, CONTRACT_PROVIDERS, CONTRACT_TEXT, CONTRACT_KINDS, CONTRACT_DO, CONTRACT_OPS, CONTRACT_CRIT_KINDS, CONTRACT_CONFIG_WORDS, CONTRACT_FIT, CONTRACT_PAY, CONTRACT_GEN, CONTRACT_DUSK_H, CONTRACT_FOLLOW_MAX, CONTRACT_JOB_CLASSES, contractHash, contractRng, contractKm, contractFieldsOf, contractText, contractTextOk, contractLoadWords, contractKeys, contractNormalise, contractCritWhy, contractConfigWord, contractValidate, contractCrit, contractAuthored, contractGearOk, contractTakeoffM, contractSubFit, contractCanDo, contractDoers, contractSubsOf, contractClasses, contractPay, contractEpoch, contractJob, contractJobs, contractJobById, contractVars, contractFollowUp, contractFollowById, contractCritDiff, contractSubOnStop, contractPayTotal, contractImportPack, contractCritWords, contractFollowLine, CAREER_V, CAREER_KEY, CAREER_GRANT, CAREER_VOUCHER, careerKey, careerNew, careerNormalise, careerContract, careerNeedsOk, careerOfferIds, careerRefresh, careerOffers, careerAccept, careerTrack, careerAbandon, contractOnStop, careerComplete, careerOnStop, contractCertUlt, contractCertifiable, CAREER_MAP_LOOK, CAREER_MAP_V, careerDesignCert, careerDesignOfShake, careerMapContract, careerMapRecord, careerOverflewAdd, careerStopRecord, careerTrackedLoad, careerLegCrit, careerAcceptHook, careerEventLines, STAGE_REVEALS, STAGE_SHOT, STAGE_PHASES, stageMaxes, stageTracksOf, stageKey, stageRevealsBetween, stageElementsAt, stagePointOf, stageReveal, stageHost, contractStoryBase, ECON_V, ECON_BOOK, econRound, econRefPrice, econShellPrice, econLedgerCost, econAirframePrice, econCatalogPrice, econSignOn, econRepairCost, ECON_LEDGER, econLedgerClass, econAfford, econBuy, econMaterialise, econAcquire, econUpgrade, econFlyable, econRepair, ECON_TEXT, econLoans, econLoanOffer, econLoanPay, econLoanJob, ECON_BANDS, ECON_REF, econRefPick, econRefFly, econReference, econCalibration, PROCURE_V, PROCURE_MARGIN, PROCURE_USED_MAX, PROCURE_USED_EVERY, PROCURE_COND, PROCURE_DELIVERY, PROCURE_COSMETIC, PROCURE_LOOK, PROCURE_STATE_ROWS, PROCURE_TEXT, procureText, PROCURE_MAKERS, PROCURE_ENGINES, PROCURE_TINTS, PROCURE_FINISH, PROCURE_MODELS, PROCURE_EFF_KEYS, procureValidated, procureCatalogue, procureModelIds, procureDefaults, procureDesignOf, procureRegOk, procureOpts, procureBaseSpec, procureSpec, procureCert, procureFp, procureFpP1, procureP1Matches, procureLedgerOf, procureEditBill, procureEconStub, procureEcon, procureEconSource, procurePrice, procureOptWord, procureSheet, procureBoard, procureBuildDesign, procureSaveDesign, procureAirframeSlots, procureEnvelope, procureBuyModel, procureUsedCert, procureFlyableAt, procureUsedEpoch, PROCURE_REPAIRS, procureUsedListing, procureMarket, procureUsedById, procureMarketOf, procureSold, procureUsedWords, procureUsedSpec, procureBuyUsed, procureOnSave, procureAnchor, PROCURE_READOUTS, PROCURE_ENG_BASE, PROCURE_ENG_DIALS, PREM_WORLD, playerWorldSheds, playerClosedSheds, premResidentsDrawn, playerRollHangar, playerPlotSite, careerMapMark, FREIGHT_V, FREIGHT_KINDS, FREIGHT_BAG, FREIGHT_GOODS, FREIGHT_GENERIC, FREIGHT_STRETCHER, FREIGHT_FLOOR, FREIGHT_SEAT, FREIGHT_PACK, FREIGHT_DOOR_GRID, FREIGHT_CARDS, freightItem, freightSplit, freightItems, freightKg, freightRestY, freightHoldFits, freightDoorPass, freightDoorAny, freightNoDoor, freightSeats, freightObstacles, freightSpaces, freightReport, freightPack, freightCardPod, freightPodDoor, freightFits, freightCardOf, freightSubItems, freightMark, GEN_POD, genPodOn, genPodKeel, genPodResolve, genPodStraddle, genPodSpace, genPodCdA, genPodClearance, genPodBalance, genCertPodMounts, genPodShell, PILOTS_V, PILOTS_ORDER, PILOTS_COMPANION, PILOTS_RESERVED, PILOTS_MARKET, PILOTS_GROW, PILOTS_WEATHER, PILOTS_SHORT_M, PILOTS_PAVED, PILOTS_SIGNON_STUB, PILOTS_TRAITS, PILOTS_REFUSALS, PILOTS_ROSTER, PILOTS_TEXT, PILOTS_KNOB_SEC, pilotsText, pilotsName, pilotsKnobs, pilotsBaseFlat, pilotsProfile, pilotsLandings, pilotsGrowth, pilotsFlatOf, pilotsProfileOf, pilotsFliesLike, pilotsSignOn, pilotsBlock, pilotsCompanion, pilotsHired, pilotsOffers, pilotsHire, pilotsFire, pilotsPick, pilotsPicked, pilotsPlace, pilotsBoatHome, pilotsRefusal, pilotsCanFly, pilotsOnFlightEnd, pilotsRepairK, pilotsCard, pilotsImportPack, FREIGHT_LOAD_V, freightLoadNew, freightLoadPropose, freightLoadAshore, freightLoadReport, freightLoadTarget, freightLoadMove, freightLoadUnload, freightLoadSeat, freightLoadRecord, freightLoadAccept, freightAccepted, freightLoadFromRecord, freightLoadCard, freightLoadJob, freightStopItems, freightLoadSettle, contractSites, contractStops, contractDests, CONTRACT_SHAPES, CONTRACT_THEN, HANGAR_LAYOUTS, hangarLayout, hangarRows, CAREER_MAIN, careerMainShed, jsonFinite, jsonReadFinite, DAY_WAIT_TARGETS, DAY_WAIT_MIN_S, DAY_MOON_WORDS, dayAbs, dayFromAbs, dayProbe, dayPresetUtc, dayWaitUntil, dayNextFullMoon, dayMoonAt, dayMoonWord, dayLocalAbs, dayDuskDawnH, CONTRACT_DAWN_H, CONTRACT_WHEN_KINDS, contractWhenWhy, contractWhenWords, contractWhenOk, CAREER_DAY0, careerDayOk, careerDayNorm, careerDay, careerDaySet, careerCrashReset, CONTRACT_NIGHT, contractWhenSpan, contractWhenMid, contractWhenNight, contractWhenWait, contractSky, contractMoonAt, contractMoonWords, contractFlyable, careerOfferSky, careerLocalDate, careerNightLine, careerTrackedWhen, careerWaitWindow, careerWindowNight, FREIGHT_STRAP_V, FREIGHT_LOOK, FREIGHT_STRAP, freightLookGoods, freightLookKey, freightStrapGenY, freightStrapShares, freightStrapSeats, freightStrapSeatBill, freightStrapBaggage, freightStrapAdds, freightStrapFlags, freightStrapFor, freightStrapStacks, freightStrapBands, freightStrapMesh, freightStrapNext, VPROFILE, ROUTE_V, ROUTE_MARGIN, ROUTE_AGL_DEFAULT, ROUTE_MAX_PTS, ROUTE_ENDS, routeGroundAt, routeSafeAlt, routeAltMSL, routeSetRef, routeNew, routeAddPt, routeNormalise, routePerf, routeSpeedOf, routeCaptureR, routeProfile, routeLegs, routeVPerf, routeVLegs, FLARE_ARM_MAX, NAV_FIXES, PREM_STORE, playerStoreSlots, playerBaseOutside, playerStoreWhere, playerStoreSettle, playerMove, playerFloorSync, playerFlyStart, playerStoreView, playerResidentsShown, playerCardOf, PILOT_STAB, STORY_V, STORY_ROLES, STORY_CHECKS, STORY_BEATS, storySite, storyChecklist, storyNew, storyNormalise, storyOf, storyStart, storyJobsOpen, storyMask, storyStep, playerShedLocked, playerShedsOpen, playerSendTo, storyGrantCabin, STORY_FILES, STORY_SLOTS, STORY_CABIN_SHED, STORY_NO_CABIN, STORY_JOBS, STORY_OCCASIONS, storyCabinShed, storyNewCareer, storyClientSpec, storyApply, storyOccasionListings, storyJobIds, storyJobHeld, storyCard, STORY_TIM, storyTimLines, STORY_LADDER, STORY_LADDER_RULE, storyLadderNew, storyLadderStep, ROUTES_V, ROUTES_PAY, routesList, routesActive, routeOfPlane, routeOfPilot, routeNow, routeDesignOf, routeTerms, routeOffer, routeSign, routeSettle, routeEnd, routesBlock, routePos, routeWords, routeAeroName, routeSettleLines, routesMapOf, routeOfferWords, pilotsOnRoute, storyRoutePilot, storyRouteLine, storyRoute, genMarginBand, GEN_MARGIN_BANDS, CERT_FP_SCHEME, CERT_GROUPS, CERT_GROUP_KEYS, CERT_STATE_ROWS, CERT_MINOR_BLOCKS, certStrip, certMajorOf, certMajor, certTipKeys, certGroupsChanged, certChangeLine, certCanon, certHash, genEnvBig, genWingEnv, genBig, scarBoxes, scarChains, scarBowl, scarHulls, scarHull, scarHullIn, GEN_OCC, genOccSpec, genOccSpaceOf, genOccSeries, genOccJudge, genOccDRI, genOccEiband, genOccCFC, genOccWire, TECH_V, TECH_MAX, TECH_SEGS, TECH_TABLE, TECH_GEAR_TYPES, TECH_CANOPY_STYLES, TECH_FAMILIES, techName, techWhy, techSegOf, techKeysOfSpec, techKeysOfSystems, techStolOn, techStageOfSpec, techOver, techNew, techNormalise, careerTechOf, careerTechSeg, careerTechAllows, careerTechStageOk, careerTechUnlock, TECH_SURF_ROW, TECH_ROWS, techRowKeys, techKeysOfPatch, TECH_DESIGNS, techKeysOfModel, techStageOfKeys, techStageOfModel, techListingOk, techModelOk, techOptionOk, GAME_NAMES, fieldName, placeWord, careerOwnSlots, careerImportable, careerCopyName, careerSaveKey, careerSlotTag, CAREER_SLOT_TAG, careerImport, GEN_ENG_LAYOUTS, genEngLayoutOf, genEngLayoutEngines, GAME_PEOPLE, PEOPLE_FACES, PEOPLE_BGS, PEOPLE_BG, PEOPLE_BG_SCENES, PEOPLE_BG_PILOT, PEOPLE_BG_PX, peopleBg, PEOPLE_V, PEOPLE_IDS, PEOPLE_ROLES, PEOPLE_FACE_PX, PEOPLE_FACE_DIR, PEOPLE_FROM_PACK, peopleOf, peopleName, peopleClientOf, peopleFace, peoplePool, pilotsWage, pilotsPayroll, pilotsDay, pilotsId, PILOTS_WAGE_STUB, PILOTS_LEVEL, PILOTS_DAY_S, PILOTS_PAY_UT_S, CONTRACT_DO_NEXT, CONTRACT_CRIT_NEXT, contractPlaceXZ, contractPlaceKm, CONTRACT_RUNTIME_PENDING, contractRuntimeOk, pilotCanFly, CONTRACT_RUNTIME_WAITS, MISSION_PACK_WHAT, MISSION_PACK_V, MISSION_DO, MISSION_PLACE_KINDS, MISSION_PLACES_OF, MISSION_RULES, MISSION_RULES_NEW, MISSION_PREF_KINDS, MISSION_TEXT, missionText, missionOrder, missionPlaceKind, missionPlaceNorm, missionPlaceWhy, missionPersonWhy, missionNormalise, missionPackNormalise, missionToContract, missionFromContract, missionStrip, missionCanon, missionWhy, missionPackValidate, missionPackContracts, missionPackInstall, missionReward, missionRallyDerive, missionTutorial, missionPackFromContracts, MISSION_RUN_V, MISSION_FLIGHT_KINDS, missionInFlight, missionPrefOf, missionPrefsJudge, missionHandoverWired, contractDelivery, contractProfit, missionBlueprintName, missionRulesJudge, missionTimerTarget, missionTimerOnSub, missionTimerGroups, missionTimersOnStop, missionHitTest, missionObjectives, missionTrackNew, missionTrackStep, missionTrackEvidence, missionStepOnStop, missionMarkers, careerHandover, careerFail, careerRestart, careerOrderBind, ACCEPT_LOAD_LAWS, missionStopChecks, missionLegDone, careerOnDone, CONTRACT_ONDONE, MISSION_PROP_DIMS, MISSION_GATE_PROP, missionStrikeRule, missionStrikeTest, STORY_REG, STORY_TUTOR, storyTutorSteps, storyTutorTick, storyTutorNext, storyFinalPose, storyFinalWay, GEN_SEAPLANE_PROPS, hangarSignSpot, GEN_SLATS, GEN_STOL, GEN_STOL_ROWS, genStolOf, genStolCage, genStolLocked, genStolStrip, genStolFences, genStallAngle, GEN_STOL_ROW_OFF, genStolCageOff, genStolGain, GEN_TRIM, genFurnK, GEN_ELEC_PARTS, GEN_LIGHT_AMPS, GEN_LIGHT_BREAKER, genBreakerSize, GEN_POD_UI, genPodLD, genPodShapeOf, genPodFromVolume, genPodReadout, GEN_POD_NODE_Z, genPodNodesAt, GEN_POD_DMG, genPodDamage, genPodFloorAt, genPodGearKeep, GEN_GPS_SIDES, careerSkyCover, genDesignAids, genAidPropOff, genKeyIssues, genAidLevers, genAidBalance, GEN_CERT_TIER, genCertTierOf, genCertTiers, genAidCorners, GEN_AIDS, CERT_NEED_WORDS, contractCertNeed, careerCertOf, careerFleetHolds, careerCertLine, careerSignOfBench, careerSign, ECON_SHADY, ECON_SHADY_TEXT, econShadyOffer, econShadyJob, WEATHER_DAYS, WEATHER_PLAN, SOIL_WET, careerSeasonLand, CAREER_SEASON, TW_SCOTT, TW_SKID_MU, genIvDir, genIvReach, freightLoadBest, freightStrapChairKg, GEN_AGING, genAgingOf, careerGrant, econPayScale, econPay, econAgeFactor, econZeroValue, econNewPrice, econUsedValue, econSaleWhy, econSaleValue, econSell, econDeliveredValue, ECON_WEAR, econPowerPrices, econGroupSection, econRepairBill, econWorkFreeWhy, econAgingNow, econAgingSettle, ECON_CARE, econCareK, econAgingSpec, econAgingStart, econAgingFlown, ECON_RESTORES, ECON_STRUCT_SECS, econRestoreCost, econRestore, playerBreakBill, playerBreak, playerBroken, playerRepairFree, GEN_TIP_SHAPE, genTipOf, genTipBend, genTipFat, genTipJoint, genTipBuoyTable, genTipJointOf, genTipFit, pilotGearDice, GEAR_MECH, gearFoldPose, gearMechPose, gearWarnOf, gearAdvisoryOf, GEAR_ADV, GEAR_LEVER, STRIP_MICRO, GEN_CAGE_ROW_NEUTRAL, GEN_TIP_SKID, genTipSkidZ, GEN_HANG, genGearCdA, genCertGroundLoads, GEN_BRAKES, genBrakeOf, GEN_FICHE_PAGES_V, genFichePages, genFicheModel, genFicheLoad, genFicheDestroy, genFicheDrag, genFicheGearTerms, genFicheElec, genFicheTanks, GEN_COOL, genCooling, genCoolOpen, genCoolOilC, genCoolSummary, genHeadsFrontal, genCoolRows, genCoolVy, genRadMouth, genFicheCooling, RESTORE_WORDS, RESTORE_STEPS, restoreStage, playerRestoreState, playerRestoreStart, playerRestoreSettle, STORY_JOB, STORY_DAY1, STORY_CHECKPOINT, storyCheckpoint, storySkip, STORY_EDIT_SKIP, storyEditDiff, storyEditDone, STORY_BUILDS, storyBuildDone, storyBuildList, storyBuildSteps, storyBuildEntries, missionPackUse, missionProjectNormalise, missionProjectsWhy, missionProjectNeeds, careerProjectsTick, MISSION_DAY_S, missionPackRules, MISSION_PACK_RULES, missionPackRulesWhy, missionAbilityWhy, careerAbilityGrant, missionClientNormalise, missionClientsWhy, missionProvidersWith, careerBest, missionScored, careerPackAdopt, missionStartWhy, careerProjectsBoard, missionPackId, GEN_ELEC_SETS, GEN_ELEC_AS_BUILT, genElecSetOf, genHarnessKg, genRingCabSub, genRingXs, genRingST, genBattPlace, GEN_BATT_PLACE, GEN_STRUT_OPT, genStrutOpts, genStrutOptCdA, GROUND_SOFT, GROUND_SKI_MU, TYRE_SOFT, tyreFootprint, GROUND_SINK, groundSinkWheel, groundBullWheel, groundSinkPlate, groundSinkPose, groundSinkMatrix, genCertKeySpec, GEN_CERT_KEY_LOOK, liveryOf, liveryApply, liverySame, liveriesClean, liveryState, liveryModified, LIVERY_OPS, liveryEnvelope, LIVERY_MAX, GROUND_WX, SKI_RULES, SKI_SOFT, skiResolve, skiSimMake, skiHeight, skiPlan, skiTyreW, SKI_LAT, SKI_ALU_MU, SKI_WATER_MU, GEN_WATER, genWaterClamp, GEN_CATEGORY, GEN_CATEGORY_KEYS, genCatNz, genPropFit, genPropGovern, genPropDiscT, genPropVtop, GEN_PROP_FIT, genPropIdleK, GEN_PROP_IDLE, genTailBraced, GEN_TAIL_CANTILEVER, playerSandboxHangars, genRudderHold, pilotFqSummary, PILOT_FQ, GEN_FILLET, genFilletLeft, genAidThrustTail, GEN_STABILATOR, genStabilatorOf, RWY_AIDS, approachAidPlaces, RWY_KIT_DEF, runwayKitClass, runwayKitOf, runwayDesignators, linkRidesWingFlex, liverySwatch, genLoadStatic, STORY_STORAGE_PARKED, GEN_PERF_V, GEN_PERF, genPerfAlpha, genPerfLevel, genPerfEngine, genPerfCharts, CARD_LIMITS, CARD_TAG, cardParse, cardLimitsWhy, cardVersionOf, cardSpecOf, cardClean, cardUnknown, cardRead, cardNeedsNote, cardNeedsAsk, cardNote, cardImportName };
+  module.exports = { beamSimd, STORY_GRANT, STORY_T6_FEE, TERRAIN_CODEC, ISLAND_GEN, OBSTACLES, TREE_HITS, PREMISES_GEN, AIRFIELD_SITE, AIRFIELD_SITES, siteOf, standFor, siteOnFlat, AIRFIELD_PAD, siteToLocal, siteToWorld, siteRunway, siteRunwayModel, siteScoreDirections, siteMarkers, RWY_LIGHTS, runwayLightStrips, runwayLightSite, runwayLightPoints, STRIP_SURFACES, stripSurface, stripGear, stripAllows, stripFallback, stripLandable, sitePaintStrip, siteOnPad, siteMaxHD, siteHangarBox, sitePattern, sitePatternIssues, patternPath, pathLocate, pathLook, pathSpeed, groundRmin, ATM, makeAtmos, atmosWater, ATMOS_ISA, SOLAR, DAY, CLOUD_FIELD, CLIMATE, atmosPowerRatio, atmosPropScale, decodeProp, decodePropPart, registerPropPack, propList, PROP_REG, decodeChar, registerChar, charList, CHAR_REG, decodeCharAnim, registerCharAnim, CHAR_ANIMS, decodeAnimal, decodeAnimalClips, registerAnimal, animalList, animalClips, animalClip, ANIMAL_REG, makeSim, HYDRO, makeBus, vortexKernel, makePilot, machineSheet, PILOT_STYLES, PILOT_PHASES, PILOT_UNITS, navMake, navLegGeom, navDeg, navRad, navDiff, NAV_FULL_SCALE, makeCrosswindProbe, genCrosswindLimit, placeAtAerodrome, placeAtStand, seatOnGround, placeStart, placeAtLineup, makeWorld, bakeHydrology, POWERPLANTS, GEN_ENG_THERMO, genEngineThermo, GEN_SHAFT, genShaftRpm, genEngineRpm, genEnginePrice, GEN_DRIVE, GEN_DRIVE_OS, GEN_DRIVE_STRIKE, genDriveTurf, genDriveSpec, genDriveState, genDriveOverspeed, genDriveStrikeTier, genDriveTorqueFactor, GEN_NOSE, genNoseSpec, genNoseF, genNoseWork, genNoseLayer, genNoseShell, POLARS, PAR, RHO, hyp2, hyp3, GROUND_SURF, decodeModel, decodeB64, defCG, defOrigin, defBodyProject, makeSkinBinding, sparDeltas, applySkinDeform, makeHingeBinding, applyHinges, makeLinkage, buildGen, resolveSpec, clampSpec, genPlanePair, genNormaliseSpec, genIsSectioned, GEN_SPEC_V, PHYSICS_V, GEN_MIGRATORS, GEN_MIGRATE_CAGE_DEFAULTS, genMigrateSpec, genFrame, genShakedown, genDesignCheck, genDesignDerivs, genSpecAtFuel, genDensityAlt, genClimbAt, genTORunAt, GEN_DA_CASES, genPolar, genThinAirfoil, GEN_DEFAULT, GEN_PRESETS, GEN_MATERIALS, GEN_CRASH, GEN_CRASH_TUBE_DT, genPhysKey, GEN_BUILD_GRAMMAR, GEN_SURF_MATERIALS, GEN_SURF_DEFAULT, GEN_SURF_DEFAULT_TAIL, GEN_TAIL_ENVELOPE, genTailEnv, GEN_SURF_LEGACY, genSurfKey, genSurfMaterial, GEN_ACCESS, genAccessNeeds, genAccessNeedsCage, genAccessList, GEN_SHAPES, GEN_FLAPS, GEN_TRAVEL, GEN_FLAP_TRAVEL, genTravel, GEN_HINGE, GEN_EDGE, GEN_HINGE_KIT, genHingeFamily, genHingeCount, genHingeStations, GEN_TANKS, GEN_BAYS, GEN_FUELS, GEN_CELLS, GEN_VESSELS, genVesselResolve, genEnergyResolve, genBayResolve, genBayList, GEN_BAY_WALL, GEN_SEATS, GEN_SEAT_TYPES, GEN_OUTFIT, GEN_GAUGE, GEN_DRAG, genNacaT, genAerofoilArea, genWingBay, GEN_SYSTEMS, GEN_INSTR, GEN_ELEC, GEN_AVIONICS, GEN_COMMS, GEN_SYSTEMS_UNITS, GEN_SYSTEMS_SIDES, genSystemsResolve, GEN_SEATING, GEN_TIPS, GEN_INTAKES, GEN_FINISH, GEN_PRICES, GEN_PROP_MATS, GEN_PROP_PITCH, genPropSynth, genPropAuto, GEN_SUSPENSION, GEN_RULES, genStabType, genWing, GEN_INFL, poseSkinGen, genNodeBody, genMesh, genBeamInto, genRestFrame, genAirfoil, makeLoadTest, genLoadStations, genLoadCarried, genGroundPowerCap, genTrueBox, genNetEig, genRigidFloatOf, GEN_BOX_N, GEN_BOX_KMIN, GEN_NET_MAX, GEN_LOAD_LIMIT, GEN_LOAD_ULT, GEN_LOAD_LIFT, GEN_CERT, GEN_CERT_V, genDamageOn, GEN_CERT_CACHE, genCertKey, genCertify, genCertifySteps, genCertAttach, genCertSystem, genCertForces, genCertBench, genCertBenchPose, genCertDrop, genCertDropSim, genCertSettled, genCertCombine, genCertMirror, GEN_CERT_HOOK, genCertBow, genCertFlown, genCertAeroLoads, genCertProbeSim, genCertSpeeds, genCertSink, genCertDrive, genSect, genSuper, genCrownToN, genCrownScale, genMonoSpline, genBodyCurve, genBodyRows, GEN_N_ELL, GEN_N_BOX, GEN_LSTEP, SHELLS, shellLims, HANGAR_CAPS, HANGAR_KITS, HANGAR_KITS_DEFAULT, hangarFootprint, hangarFit, hangarBay, hangarFitRing, hangarCaps, hangarWants, PLAYER_V, PLAYER_MIGRATORS, playerMigrate, playerDefault, playerNormalise, playerLift, playerShedDims, meshDecimate, MESH_DECIMATE_SRC, GP_PARKED_FOOT, GP_PARKED_DEFAULT, GP_CLEAR, GP_HALF_DEFAULT, parkedFoot, parkedKey, ARCH_TO_LIST, FLEET_SPOT_FEET, gpParkedDist, gpClearWay, GEN_WING_ENVELOPE, GEN_FIELDS, genFieldClamp, genNullToDefault, genSpecMerge, SERVO_GAINS, makeServos, SERVO_TUNE, servoWrapPi, servoCrossWind, servoRestHeight, FLIGHT_BASES, FLIGHT_BASE_DEFAULT, flightBases, flightBase, flightWhere, flightCanDepart, flightStripGeom, flightToChoices, flightToRecord, flightLeg, flightRouteMigrate, FLIGHT_FIELD_R, servoStepHold, PILOT_PROFILES, pilotProfile, GEN_DMG_GROUP, GEN_CERT_FLOOR, TYRE_CN, genCertMirrorAll, genCertMountKinds, GEN_COVER, SCAR, SCAR_SURF, scarSurf, scarMake, scarHit, scarStrike, scarReset, scarFrame, scarSeal, scarSegD, scarSimplify, scarSweepIn, scarIn, scarBox, CORE_MATH, fsin: CORE_MATH.sin, fcos: CORE_MATH.cos, fpow: CORE_MATH.pow, BASE_OFFERS, PREM_RATES, KIT_PRICES, PARK_CLR, PARK_DOOR_CLR, PARK_STEP, hangarDims, hangarDoor, hangarDoorWhy, hangarObstacles, parkFoot, hangarPark, hangarRoomFor, playerHangarsAt, playerBaseIds, playerResidents, playerFootOf, playerWhere, playerPack, playerCharge, playerFleetReconcile, playerStore, playerWheelOut, playerArrive, playerRecover, shellPrice, plotPrice, playerOffers, playerAcquire, playerRelease, playerUpgradeCost, playerUpgrade, playerGoTo, playerClock, playerLabourFactor, FLEET_SPOT, FLEET_SPOT_FOOT, fleetSpots, fleetSpotDist, fleetSpotPts, fleetField, PREM_MAIN, PREM_SIDE_MAX, PREM_SLOTS, PREM_WEAR, playerLedger, playerIsMain, playerSideIds, playerSlots, playerFits, playerWearNow, playerWearReset, playerWearMacro, playerWearSpec, playerFootOfDef, playerPlace, playerHangarWord, playerBringHome, playerRollFrom, flightBasesOf, playerPilot, PILOT_PROFILE_KNOBS, pilotProfileSpec, ACCEPT_RULES, ACCEPT_KINDS, acceptEvidence, acceptStatic, acceptDesignRow, acceptLegMeasure, makeAcceptRecorder, acceptSampleOf, acceptLoadOfSim, makeAcceptLeg, acceptLegStart, acceptCanon, acceptHash, acceptSign, acceptSigned, acceptStopAt, acceptVerdict, acceptPlaqueLeg, acceptFpOk, CONTRACT_FIELDS, CONTRACT_DESIGNS, CONTRACT_TRACKS, CONTRACT_PROVIDERS, CONTRACT_TEXT, CONTRACT_KINDS, CONTRACT_DO, CONTRACT_OPS, CONTRACT_CRIT_KINDS, CONTRACT_CONFIG_WORDS, CONTRACT_FIT, CONTRACT_PAY, CONTRACT_GEN, CONTRACT_DUSK_H, CONTRACT_FOLLOW_MAX, CONTRACT_JOB_CLASSES, contractHash, contractRng, contractKm, contractFieldsOf, contractText, contractTextOk, contractLoadWords, contractKeys, contractNormalise, contractCritWhy, contractConfigWord, contractValidate, contractCrit, contractAuthored, contractGearOk, contractTakeoffM, contractSubFit, contractCanDo, contractDoers, contractSubsOf, contractClasses, contractPay, contractEpoch, contractJob, contractJobs, contractJobById, contractVars, contractFollowUp, contractFollowById, contractCritDiff, contractSubOnStop, contractPayTotal, contractImportPack, contractCritWords, contractFollowLine, CAREER_V, CAREER_KEY, CAREER_GRANT, CAREER_VOUCHER, careerKey, careerNew, careerNormalise, careerContract, careerNeedsOk, careerOfferIds, careerRefresh, careerOffers, careerAccept, careerTrack, careerAbandon, contractOnStop, careerComplete, careerOnStop, contractCertUlt, contractCertifiable, CAREER_MAP_LOOK, CAREER_MAP_V, careerDesignCert, careerDesignOfShake, careerMapContract, careerMapRecord, careerOverflewAdd, careerStopRecord, careerTrackedLoad, careerLegCrit, careerAcceptHook, careerEventLines, STAGE_REVEALS, STAGE_SHOT, STAGE_PHASES, stageMaxes, stageTracksOf, stageKey, stageRevealsBetween, stageElementsAt, stagePointOf, stageReveal, stageHost, contractStoryBase, ECON_V, ECON_BOOK, econRound, econRefPrice, econShellPrice, econLedgerCost, econAirframePrice, econCatalogPrice, econSignOn, econRepairCost, ECON_LEDGER, econLedgerClass, econAfford, econBuy, econMaterialise, econAcquire, econUpgrade, econFlyable, econRepair, ECON_TEXT, econLoans, econLoanOffer, econLoanPay, econLoanJob, ECON_BANDS, ECON_REF, econRefPick, econRefFly, econReference, econCalibration, PROCURE_V, PROCURE_MARGIN, PROCURE_USED_MAX, PROCURE_USED_EVERY, PROCURE_COND, PROCURE_DELIVERY, PROCURE_COSMETIC, PROCURE_LOOK, PROCURE_STATE_ROWS, PROCURE_TEXT, procureText, PROCURE_MAKERS, PROCURE_ENGINES, PROCURE_TINTS, PROCURE_FINISH, PROCURE_MODELS, PROCURE_EFF_KEYS, procureValidated, procureCatalogue, procureModelIds, procureDefaults, procureDesignOf, procureRegOk, procureOpts, procureBaseSpec, procureSpec, procureCert, procureFp, procureFpP1, procureP1Matches, procureLedgerOf, procureEditBill, procureEconStub, procureEcon, procureEconSource, procurePrice, procureOptWord, procureSheet, procureBoard, procureBuildDesign, procureSaveDesign, procureAirframeSlots, procureEnvelope, procureBuyModel, procureUsedCert, procureFlyableAt, procureUsedEpoch, PROCURE_REPAIRS, procureUsedListing, procureMarket, procureUsedById, procureMarketOf, procureSold, procureUsedWords, procureUsedSpec, procureBuyUsed, procureOnSave, procureAnchor, PROCURE_READOUTS, PROCURE_ENG_BASE, PROCURE_ENG_DIALS, PREM_WORLD, playerWorldSheds, playerClosedSheds, premResidentsDrawn, playerRollHangar, playerPlotSite, careerMapMark, FREIGHT_V, FREIGHT_KINDS, FREIGHT_BAG, FREIGHT_GOODS, FREIGHT_GENERIC, FREIGHT_STRETCHER, FREIGHT_FLOOR, FREIGHT_SEAT, FREIGHT_PACK, FREIGHT_DOOR_GRID, FREIGHT_CARDS, freightItem, freightSplit, freightItems, freightKg, freightRestY, freightHoldFits, freightDoorPass, freightDoorAny, freightNoDoor, freightSeats, freightObstacles, freightSpaces, freightReport, freightPack, freightCardPod, freightPodDoor, freightFits, freightCardOf, freightSubItems, freightMark, GEN_POD, genPodOn, genPodKeel, genPodResolve, genPodStraddle, genPodSpace, genPodCdA, genPodClearance, genPodBalance, genCertPodMounts, genPodShell, PILOTS_V, PILOTS_ORDER, PILOTS_COMPANION, PILOTS_RESERVED, PILOTS_MARKET, PILOTS_GROW, PILOTS_WEATHER, PILOTS_SHORT_M, PILOTS_PAVED, PILOTS_SIGNON_STUB, PILOTS_TRAITS, PILOTS_REFUSALS, PILOTS_ROSTER, PILOTS_TEXT, PILOTS_KNOB_SEC, pilotsText, pilotsName, pilotsKnobs, pilotsBaseFlat, pilotsProfile, pilotsLandings, pilotsGrowth, pilotsFlatOf, pilotsProfileOf, pilotsFliesLike, pilotsSignOn, pilotsBlock, pilotsCompanion, pilotsHired, pilotsOffers, pilotsHire, pilotsFire, pilotsPick, pilotsPicked, pilotsPlace, pilotsBoatHome, pilotsRefusal, pilotsCanFly, pilotsOnFlightEnd, pilotsRepairK, pilotsCard, pilotsImportPack, FREIGHT_LOAD_V, freightLoadNew, freightLoadPropose, freightLoadAshore, freightLoadReport, freightLoadTarget, freightLoadMove, freightLoadUnload, freightLoadSeat, freightLoadRecord, freightLoadAccept, freightAccepted, freightLoadFromRecord, freightLoadCard, freightLoadJob, freightStopItems, freightLoadSettle, contractSites, contractStops, contractDests, CONTRACT_SHAPES, CONTRACT_THEN, HANGAR_LAYOUTS, hangarLayout, hangarRows, CAREER_MAIN, careerMainShed, jsonFinite, jsonReadFinite, DAY_WAIT_TARGETS, DAY_WAIT_MIN_S, DAY_MOON_WORDS, dayAbs, dayFromAbs, dayProbe, dayPresetUtc, dayWaitUntil, dayNextFullMoon, dayMoonAt, dayMoonWord, dayLocalAbs, dayDuskDawnH, CONTRACT_DAWN_H, CONTRACT_WHEN_KINDS, contractWhenWhy, contractWhenWords, contractWhenOk, CAREER_DAY0, careerDayOk, careerDayNorm, careerDay, careerDaySet, careerCrashReset, CONTRACT_NIGHT, contractWhenSpan, contractWhenMid, contractWhenNight, contractWhenWait, contractSky, contractMoonAt, contractMoonWords, contractFlyable, careerOfferSky, careerLocalDate, careerNightLine, careerTrackedWhen, careerWaitWindow, careerWindowNight, FREIGHT_STRAP_V, FREIGHT_LOOK, FREIGHT_STRAP, freightLookGoods, freightLookKey, freightStrapGenY, freightStrapShares, freightStrapSeats, freightStrapSeatBill, freightStrapBaggage, freightStrapAdds, freightStrapFlags, freightStrapFor, freightStrapStacks, freightStrapBands, freightStrapMesh, freightStrapNext, VPROFILE, ROUTE_V, ROUTE_MARGIN, ROUTE_AGL_DEFAULT, ROUTE_MAX_PTS, ROUTE_ENDS, routeGroundAt, routeSafeAlt, routeAltMSL, routeSetRef, routeNew, routeAddPt, routeNormalise, routePerf, routeSpeedOf, routeCaptureR, routeProfile, routeLegs, routeVPerf, routeVLegs, FLARE_ARM_MAX, NAV_FIXES, PREM_STORE, playerStoreSlots, playerBaseOutside, playerStoreWhere, playerStoreSettle, playerMove, playerFloorSync, playerFlyStart, playerStoreView, playerResidentsShown, playerCardOf, PILOT_STAB, STORY_V, STORY_ROLES, STORY_CHECKS, STORY_BEATS, storySite, storyChecklist, storyNew, storyNormalise, storyOf, storyStart, storyJobsOpen, storyMask, storyStep, playerShedLocked, playerShedsOpen, playerSendTo, storyGrantCabin, STORY_FILES, STORY_SLOTS, STORY_CABIN_SHED, STORY_NO_CABIN, STORY_JOBS, STORY_OCCASIONS, storyCabinShed, storyNewCareer, storyClientSpec, storyApply, storyOccasionListings, storyJobIds, storyJobHeld, storyCard, STORY_TIM, storyTimLines, STORY_LADDER, STORY_LADDER_RULE, storyLadderNew, storyLadderStep, ROUTES_V, ROUTES_PAY, routesList, routesActive, routeOfPlane, routeOfPilot, routeNow, routeDesignOf, routeTerms, routeOffer, routeSign, routeSettle, routeEnd, routesBlock, routePos, routeWords, routeAeroName, routeSettleLines, routesMapOf, routeOfferWords, pilotsOnRoute, storyRoutePilot, storyRouteLine, storyRoute, genMarginBand, GEN_MARGIN_BANDS, CERT_FP_SCHEME, CERT_GROUPS, CERT_GROUP_KEYS, CERT_STATE_ROWS, CERT_MINOR_BLOCKS, certStrip, certMajorOf, certMajor, certTipKeys, certGroupsChanged, certChangeLine, certCanon, certHash, genEnvBig, genWingEnv, genBig, scarBoxes, scarChains, scarBowl, scarHulls, scarHull, scarHullIn, GEN_OCC, genOccSpec, genOccSpaceOf, genOccSeries, genOccJudge, genOccDRI, genOccEiband, genOccCFC, genOccWire, TECH_V, TECH_MAX, TECH_SEGS, TECH_TABLE, TECH_GEAR_TYPES, TECH_CANOPY_STYLES, TECH_FAMILIES, techName, techWhy, techSegOf, techKeysOfSpec, techKeysOfSystems, techStolOn, techStageOfSpec, techOver, techNew, techNormalise, careerTechOf, careerTechSeg, careerTechAllows, careerTechStageOk, careerTechUnlock, TECH_SURF_ROW, TECH_ROWS, techRowKeys, techKeysOfPatch, TECH_DESIGNS, techKeysOfModel, techStageOfKeys, techStageOfModel, techListingOk, techModelOk, techOptionOk, GAME_NAMES, fieldName, placeWord, careerOwnSlots, careerImportable, careerCopyName, careerSaveKey, careerSlotTag, CAREER_SLOT_TAG, careerImport, GEN_ENG_LAYOUTS, genEngLayoutOf, genEngLayoutEngines, GAME_PEOPLE, PEOPLE_FACES, PEOPLE_BGS, PEOPLE_BG, PEOPLE_BG_SCENES, PEOPLE_BG_PILOT, PEOPLE_BG_PX, peopleBg, PEOPLE_V, PEOPLE_IDS, PEOPLE_ROLES, PEOPLE_FACE_PX, PEOPLE_FACE_DIR, PEOPLE_FROM_PACK, peopleOf, peopleName, peopleClientOf, peopleFace, peoplePool, pilotsWage, pilotsPayroll, pilotsDay, pilotsId, PILOTS_WAGE_STUB, PILOTS_LEVEL, PILOTS_DAY_S, PILOTS_PAY_UT_S, CONTRACT_DO_NEXT, CONTRACT_CRIT_NEXT, contractPlaceXZ, contractPlaceKm, CONTRACT_RUNTIME_PENDING, contractRuntimeOk, pilotCanFly, CONTRACT_RUNTIME_WAITS, MISSION_PACK_WHAT, MISSION_PACK_V, MISSION_DO, MISSION_PLACE_KINDS, MISSION_PLACES_OF, MISSION_RULES, MISSION_RULES_NEW, MISSION_PREF_KINDS, MISSION_TEXT, missionText, missionOrder, missionPlaceKind, missionPlaceNorm, missionPlaceWhy, missionPersonWhy, missionNormalise, missionPackNormalise, missionToContract, missionFromContract, missionStrip, missionCanon, missionWhy, missionPackValidate, missionPackContracts, missionPackInstall, missionReward, missionRallyDerive, missionTutorial, missionPackFromContracts, MISSION_RUN_V, MISSION_FLIGHT_KINDS, missionInFlight, missionPrefOf, missionPrefsJudge, missionHandoverWired, contractDelivery, contractProfit, missionBlueprintName, missionRulesJudge, missionTimerTarget, missionTimerOnSub, missionTimerGroups, missionTimersOnStop, missionHitTest, missionObjectives, missionTrackNew, missionTrackStep, missionTrackEvidence, missionStepOnStop, missionMarkers, careerHandover, careerFail, careerRestart, careerOrderBind, ACCEPT_LOAD_LAWS, missionStopChecks, missionLegDone, careerOnDone, CONTRACT_ONDONE, MISSION_PROP_DIMS, MISSION_GATE_PROP, missionStrikeRule, missionStrikeTest, STORY_REG, STORY_TUTOR, storyTutorSteps, storyTutorTick, storyTutorNext, storyFinalPose, storyFinalWay, GEN_SEAPLANE_PROPS, hangarSignSpot, GEN_SLATS, GEN_STOL, GEN_STOL_ROWS, genStolOf, genStolCage, genStolLocked, genStolStrip, genStolFences, genStallAngle, GEN_STOL_ROW_OFF, genStolCageOff, genStolGain, GEN_TRIM, genFurnK, GEN_ELEC_PARTS, GEN_LIGHT_AMPS, GEN_LIGHT_BREAKER, genBreakerSize, GEN_POD_UI, genPodLD, genPodShapeOf, genPodFromVolume, genPodReadout, GEN_POD_NODE_Z, genPodNodesAt, GEN_POD_DMG, genPodDamage, genPodFloorAt, genPodGearKeep, GEN_GPS_SIDES, careerSkyCover, genDesignAids, genAidPropOff, genKeyIssues, genAidLevers, genAidBalance, GEN_CERT_TIER, genCertTierOf, genCertTiers, genAidCorners, GEN_AIDS, CERT_NEED_WORDS, contractCertNeed, careerCertOf, careerFleetHolds, careerCertLine, careerSignOfBench, careerSign, ECON_SHADY, ECON_SHADY_TEXT, econShadyOffer, econShadyJob, WEATHER_DAYS, WEATHER_PLAN, SOIL_WET, careerSeasonLand, CAREER_SEASON, TW_SCOTT, TW_SKID_MU, genIvDir, genIvReach, freightLoadBest, freightStrapChairKg, GEN_AGING, genAgingOf, careerGrant, econPayScale, econPay, econAgeFactor, econZeroValue, econNewPrice, econUsedValue, econSaleWhy, econSaleValue, econSell, econDeliveredValue, ECON_WEAR, econPowerPrices, econGroupSection, econRepairBill, econWorkFreeWhy, econAgingNow, econAgingSettle, ECON_CARE, econCareK, econAgingSpec, econAgingStart, econAgingFlown, ECON_RESTORES, ECON_STRUCT_SECS, econRestoreCost, econRestore, playerBreakBill, playerBreak, playerBroken, playerRepairFree, GEN_TIP_SHAPE, genTipOf, genTipBend, genTipFat, genTipJoint, genTipBuoyTable, genTipJointOf, genTipFit, pilotGearDice, GEAR_MECH, gearFoldPose, gearMechPose, gearWarnOf, gearAdvisoryOf, GEAR_ADV, GEAR_LEVER, STRIP_MICRO, GEN_CAGE_ROW_NEUTRAL, GEN_TIP_SKID, genTipSkidZ, GEN_HANG, genGearCdA, genCertGroundLoads, GEN_BRAKES, genBrakeOf, GEN_FICHE_PAGES_V, genFichePages, genFicheModel, genFicheLoad, genFicheDestroy, genFicheDrag, genFicheGearTerms, genFicheElec, genFicheTanks, GEN_COOL, genCooling, genCoolOpen, genCoolOilC, genCoolSummary, genHeadsFrontal, genCoolRows, genCoolVy, genRadMouth, genFicheCooling, RESTORE_WORDS, RESTORE_STEPS, restoreStage, playerRestoreState, playerRestoreStart, playerRestoreSettle, STORY_JOB, STORY_DAY1, STORY_CHECKPOINT, storyCheckpoint, storySkip, STORY_EDIT_SKIP, storyEditDiff, storyEditDone, STORY_BUILDS, storyBuildDone, storyBuildList, storyBuildSteps, storyBuildEntries, missionPackUse, missionProjectNormalise, missionProjectsWhy, missionProjectNeeds, careerProjectsTick, MISSION_DAY_S, missionPackRules, MISSION_PACK_RULES, missionPackRulesWhy, missionAbilityWhy, careerAbilityGrant, missionClientNormalise, missionClientsWhy, missionProvidersWith, careerBest, missionScored, careerPackAdopt, missionStartWhy, careerProjectsBoard, missionPackId, GEN_ELEC_SETS, GEN_ELEC_AS_BUILT, genElecSetOf, genHarnessKg, genRingCabSub, genRingXs, genRingST, genBattPlace, GEN_BATT_PLACE, GEN_STRUT_OPT, genStrutOpts, genStrutOptCdA, GROUND_SOFT, GROUND_SKI_MU, TYRE_SOFT, tyreFootprint, GROUND_SINK, groundSinkWheel, groundBullWheel, groundSinkPlate, groundSinkPose, groundSinkMatrix, genCertKeySpec, GEN_CERT_KEY_LOOK, liveryOf, liveryApply, liverySame, liveriesClean, liveryState, liveryModified, LIVERY_OPS, liveryEnvelope, LIVERY_MAX, GROUND_WX, SKI_RULES, SKI_SOFT, skiResolve, skiSimMake, skiHeight, skiPlan, skiTyreW, SKI_LAT, SKI_ALU_MU, SKI_WATER_MU, GEN_WATER, genWaterClamp, GEN_CATEGORY, GEN_CATEGORY_KEYS, genCatNz, genPropFit, genPropGovern, genPropDiscT, genPropVtop, GEN_PROP_FIT, genPropIdleK, GEN_PROP_IDLE, genTailBraced, GEN_TAIL_CANTILEVER, playerSandboxHangars, genRudderHold, pilotFqSummary, PILOT_FQ, GEN_FILLET, genFilletLeft, genAidThrustTail, GEN_STABILATOR, genStabilatorOf, RWY_AIDS, approachAidPlaces, RWY_KIT_DEF, runwayKitClass, runwayKitOf, runwayDesignators, linkRidesWingFlex, liverySwatch, genLoadStatic, STORY_STORAGE_PARKED, GEN_PERF_V, GEN_PERF, genPerfAlpha, genPerfLevel, genPerfEngine, genPerfCharts, CARD_LIMITS, CARD_TAG, cardParse, cardLimitsWhy, cardVersionOf, cardSpecOf, cardClean, cardUnknown, cardRead, cardNeedsNote, cardNeedsAsk, cardNote, cardImportName, genHeatSolve, genHeatField, genHeatOpenings, genHeatOpenP, genHeatDpNeed, genHeatSide, genHeatAdviceOff, GEN_HEAT_ADVICE_KEYS };
 // WS-548 (Deform, 23 Dec): THE STRICT SWITCH (FLYDIY_CERT_STRICT=1, node only; GATE CERTATTACH runs the migrated flyers under
 // it). The game stamps a certificate on every flight of a drawn build (app.js certKick), so a TOOL's flight with damage on and
 // no def.cert breaks where the game does not: the exported makeSim (what tools call) refuses one. The core's own inner sims

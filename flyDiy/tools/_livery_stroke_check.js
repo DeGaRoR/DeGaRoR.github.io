@@ -21,12 +21,18 @@
 //      (the canvas transform every pattern uses) and is in the page signature
 //   6  OLD SAVES: every saved build in the repo (builds/, bugReports/, fixtures - any `decals` with a kit layer) and a
 //      sweep of every older pattern at its old knob ranges resolve and draw BYTE-IDENTICAL to the base (pre-stroke
-//      master 06a71cedc; --base= to change it, with a written reason)
+//      master 06a71cedc; --base= to change it, with a written reason). A saved layer on a pattern NEWER than the base
+//      (its index at or past the base's AERO_KIT length: the base cannot draw it) is held to its OWN PIN instead - its
+//      recipe and its draw ops, hashed per file and layer (PIN_NEW, with its reason). A newer-pattern layer with no pin
+//      is RED, so the next new pattern cannot ride in unpinned; a pin no saved layer uses is RED too. Self-tests (each must
+//      come out red): (a) an older-pattern layer altered, against the base; (b) a stroke knob changed on a pinned layer,
+//      against its pin; (c) a newer-pattern layer with no pin.
 //   7  the chequer 64 x 32 and bands 64 draw that many cells; the old defaults are unchanged
 'use strict';
 const fs = require('fs');
 const path = require('path');
 const os = require('os');
+const crypto = require('crypto');
 const { execFileSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
@@ -62,6 +68,18 @@ function rec() {
   return g;
 }
 const drawOps = (M, L) => { const g = rec(); M.AERO_KIT[L.pat].draw(g, 256, M.aeroKitArgs(L)); return g.ops; };
+// ROW 6's PINS (25 Dec, * A0 REDS' spec, A0's yes): a saved layer on a pattern newer than the base, held to its own picture -
+// sha1 of its recipe (every resolved field the draw reads: the knobs `k` and the formula `fx` too) and of its draw ops. Key:
+// the file (repo-relative, '/') + ' layer ' + its index in aeroKitLayers. Pinned from d99873f0c9 (Brutus-3), each layer
+// checked first against the card's own values (every knob as saved, nothing clamped). A pin moves only with a written reason.
+const PIN_WHY = 'the stroke (pattern 15), user-approved, the first saved build to use it came with REGROUP R1 492d56376a';
+const PIN_NEW = {
+  'builds/player/twin_otter_v2_2026-12-24.json layer 0': '2509c93fd562e7f50835ca610e7a14b900262633',   // PIN_WHY
+  'builds/player/twin_otter_v2_2026-12-24.json layer 3': 'e1af0089cd60d2a86c439392aa0d4f3cec429108',   // PIN_WHY
+};
+const pinOf = L => crypto.createHash('sha1').update(JSON.stringify({ page: L.page, pat: L.pat, name: L.name, a: L.a, b: L.b,
+  d: L.d, p: L.p, q: L.q, r: L.r, s: L.s, k: L.k, fx: L.fx, clr: L.clr, asp: L.asp, flip: L.flip, place: L.place }) + '\n' +
+  JSON.stringify(drawOps(A, L))).digest('hex');
 
 // ---- 1 THE ORDER --------------------------------------------------------------------------------------------------
 const OLD = ['cheat line', 'twin stripe', 'sweep', 'flash', 'chequer', 'fade', 'gradient', 'sunburst', 'roundel',
@@ -261,19 +279,31 @@ if (check(!!B, '6 the base aeroskin (' + BASE + ') loads from git - the old-save
     for (const e of ents) {
       const p = path.join(dir, e.name);
       if (e.isDirectory()) { if (e.name !== 'node_modules' && e.name[0] !== '.') scan(p); }
-      else if (e.name.endsWith('.json')) { try { walk(JSON.parse(fs.readFileSync(p, 'utf8')), path.relative(ROOT, p)); } catch (x) {} }
+      else if (e.name.endsWith('.json')) { try { walk(JSON.parse(fs.readFileSync(p, 'utf8')), path.relative(ROOT, p).split(path.sep).join('/')); } catch (x) {} }
     }
   };
   for (const d of ['builds', 'bugReports', 'tools', 'src']) scan(path.join(ROOT, d));
-  let layers = 0; const diff = [];
+  // one layer against its reference: '' when it holds, else why. A pattern the base knows (index < its AERO_KIT length):
+  // the base, byte for byte - the recipe, then the draw ops - as always. A newer pattern: its own pin (PIN_NEW); none = red.
+  const NB = B.AERO_KIT.length;
+  const cmpLayer = (key, Ln, Lo, pins) => {
+    if (Ln.pat >= NB) { const want = pins[key];
+      return !want ? ' (pattern ' + Ln.pat + ' is newer than the base and has NO PIN)' : pinOf(Ln) !== want ? ' (pattern ' + Ln.pat + ': moved from its pin)' : ''; }
+    if (!Lo || strip(Ln) !== strip(Lo)) return ' (recipe)';
+    if (JSON.stringify(drawOps(A, Ln)) !== JSON.stringify(drawOps(B, Lo))) return ' (draw)';
+    return '';
+  };
+  let layers = 0, nOld = 0, nNew = 0; const diff = [], seenPins = new Set(), held = { old: null, pin: null };
   for (const [f, dec] of found) {
     const ln = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: dec } }));
     const lo = B.aeroKitLayers(B.aeroDecalMerge({ finish: { decals: dec } }));
     if (ln.length !== lo.length) { diff.push(f + ' (count)'); continue; }
     for (let i = 0; i < ln.length; i++) {
       layers++;
-      if (strip(ln[i]) !== strip(lo[i])) { diff.push(f + ' layer ' + i + ' (recipe)'); continue; }
-      if (JSON.stringify(drawOps(A, ln[i])) !== JSON.stringify(drawOps(B, lo[i]))) diff.push(f + ' layer ' + i + ' (draw)');
+      const key = f + ' layer ' + i, why = cmpLayer(key, ln[i], lo[i], PIN_NEW);
+      if (ln[i].pat >= NB) { nNew++; seenPins.add(key); if (!why && !held.pin) held.pin = { key, f, i, dec }; }
+      else { nOld++; if (!why && !held.old) held.old = { key, Ln: ln[i], Lo: lo[i] }; }
+      if (why) diff.push(key + why);
       // the whole decal list too: the placement the shader gets
     }
     const dn = JSON.stringify(A.aeroDecalMerge({ finish: { decals: dec } }), (k, v) => v);
@@ -281,7 +311,34 @@ if (check(!!B, '6 the base aeroskin (' + BASE + ') loads from git - the old-save
     for (const k in doo) if (JSON.stringify(doo[k]) !== JSON.stringify(JSON.parse(dn)[k])) { diff.push(f + ' merge ' + k); break; }
   }
   check(found.length >= 20 && layers >= 20, '6 the repo\'s saved builds with kit layers are found (' + found.length + ' saves, ' + layers + ' layers)');
-  check(diff.length === 0, '6 every saved build\'s kit layers resolve and draw byte-identical to the base', diff.slice(0, 4).join(' | '));
+  check(diff.length === 0, '6 every saved build\'s kit layers hold: ' + nOld + ' layers vs the base (byte-identical), ' + nNew +
+    ' layers on newer patterns vs their pin', diff.slice(0, 4).join(' | '));
+  const unused = Object.keys(PIN_NEW).filter(k => !seenPins.has(k));
+  check(unused.length === 0, '6 every pin names a saved layer on a newer pattern (' + Object.keys(PIN_NEW).length + ' pins: ' + PIN_WHY + ')', unused.join(' | '));
+  // THE SELF-TESTS: each a change the row must catch
+  {
+    // (a) an older-pattern layer altered (its first knob one step up, or its colour) still fails against the base
+    const o = held.old; let a = '';
+    if (o) { const Lm = JSON.parse(JSON.stringify(o.Ln)); const kd = (A.AERO_KIT[Lm.pat].k || [])[0];
+      if (kd) Lm.p = +(Lm.p + (Lm.p + kd.st <= kd.hi ? kd.st : -kd.st)).toFixed(6); else Lm.a = (Lm.a ^ 0x010101);
+      a = cmpLayer(o.key, Lm, o.Lo, PIN_NEW); }
+    check(!!o && a !== '', '6 self-test (a): an older-pattern layer altered fails against the base', o ? o.key + (a || ' held') : 'no older-pattern layer found');
+    // (b) a stroke knob changed on a pinned layer (the saved card's own key, through the same resolve) fails against its pin
+    const p = held.pin; let b = '';
+    if (p) { const dec2 = JSON.parse(JSON.stringify(p.dec)); const ln0 = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: p.dec } }));
+      // the layer's own slot: the i-th layer that is on (aeroKitLayers keeps the slots' order and skips the off ones)
+      const slots = []; for (let m = 1; m <= 32; m++) if (dec2['m' + m + 'On']) slots.push(m);
+      const q = 'm' + slots[p.i], k6 = +(dec2[q + 'K6'] != null ? dec2[q + 'K6'] : (ln0[p.i].k || [])[6] || 0);
+      dec2[q + 'K6'] = +(k6 + (k6 + 0.05 <= 0.95 ? 0.05 : -0.05)).toFixed(3);
+      const ln2 = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: dec2 } }));
+      b = ln2[p.i] ? cmpLayer(p.key, ln2[p.i], null, PIN_NEW) : ' (no layer)'; }
+    // (only 'moved from its pin' proves it: a dropped or re-slotted layer (' (no layer)') fails the row)
+    check(!!p && /moved from its pin/.test(b), '6 self-test (b): a stroke knob changed on a pinned layer fails against its pin', p ? p.key + (b || ' held') : 'no pinned layer found');
+    // (c) a newer-pattern layer with no pin fails
+    let c = '';
+    if (p) { const ln3 = A.aeroKitLayers(A.aeroDecalMerge({ finish: { decals: p.dec } })); c = cmpLayer('selftest/unpinned.json layer ' + p.i, ln3[p.i], null, PIN_NEW); }
+    check(!!p && /NO PIN/.test(c), '6 self-test (c): a newer-pattern layer with no pin fails', p ? c || 'held' : 'no newer-pattern layer found');
+  }
   // the sweep: every older pattern at knob values inside its OLD range (the base's table), colours and transparency
   let sw = 0; const sd = [];
   const rnd = (() => { let x = 12345; return () => ((x = (x * 1103515245 + 12345) & 0x7fffffff) / 0x7fffffff); })();

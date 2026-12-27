@@ -189,7 +189,10 @@ if (PURE) { console.log((n - bad) + '/' + n + ' checks (--pure)'); console.log('
   // (ARCHETYPES RETIRED, 24 Dec: the default list's cards, seeded as the page's list door hands them)
   const KEYS = ['list:1', 'list:50', 'list:2'];
   const CARD = { 1: 'builds/cub_2026-09-20_corrected.json', 50: 'builds/cessna172r_2026-11-08.json', 2: 'builds/jodel_2026-09-20_corrected.json' };
-  for (const n in CARD) PK.listSpec(+n, JSON.parse(require('fs').readFileSync(path.join(T, '..', CARD[n]), 'utf8')).spec);
+  // (JOINPARITY 25 Dec, REDS: through the load door - tools/_load_build.js runs the page's own chain on the card, as the game's
+  // GARAGE_SPEC.listSpec hands a list card to PARKED; the raw file's .spec was neither the game's nor the lint's)
+  const LB = require(path.join(T, '_load_build.js'));
+  for (const n in CARD) PK.listSpec(+n, LB.loadBuild(CARD[n]).spec);
   const PARKS = [];
   for (const key of KEYS) {
     // G1063: the page may hold the key COOKED (the shipped parked cook, no mesh): the checks below need the live

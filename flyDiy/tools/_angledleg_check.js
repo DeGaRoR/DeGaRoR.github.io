@@ -62,10 +62,18 @@ if (PINS) { for (const [k, hs, hg] of fixHashes()) console.log("  ['" + k + "', 
 // (planes-brutusreds-2). Before -> after: cub d92d1422205a -> 9e384aa7b439, c172r c2871a28a89f -> 61fae3ee70d3,
 // c172r-retract 4243cc8915e8 -> 9769a935e5cb. The door on master prints ce63164cd629 / b8d1931e43b6 / 1298a6a49630; the
 // gap to brutus-1 is its own core (CABIN-1's drawn cabin and the merges with it), not the leg, which draws the same.)
+// RE-PINNED 25 Dec (brutus-3 d99873f0c, A0's grant, NAMED by REDS: reds-skisb3-1 + reds-angledpins-1): TWO CAUSES, the
+// joined spec only, both inert for flight. (1) floatkit-props-4 (merged at b6e680b924) writes the float kit's undo memory
+// cage.fltKitPrevDrop = 0 into every joined spec, read only by the editor's float page. (2) engines-heat-6 (merged at
+// 51c5dc1548, HEAT-NET H1) writes the ADVISORY cooling net spec.cooling.ring / .band (and units[].ring / .band, gillsPlate
+// when set) while GEN_RULES.heatAdvice is on: heatNet stays false, genHeatAdviceOff strips them from the certificate,
+// GATE HEATNET holds that no level, value, drag or certificate moves (the user, 23 Dec: advisory only). Before -> after:
+// cub 9e384aa7b439 -> 1092943d9a09, c172r 61fae3ee70d3 -> 7a87678e72ea, c172r-retract 9769a935e5cb -> 49f771d56d66; the
+// drawn gear records unchanged (83930e1c2fc0, 2f48ef863f1c, 6c9ace20333a).
 const PIN = [
-  ['cub', '9e384aa7b439', '83930e1c2fc0'],
-  ['c172r', '61fae3ee70d3', '2f48ef863f1c'],
-  ['c172r-retract', '9769a935e5cb', '6c9ace20333a'],
+  ['cub', '1092943d9a09', '83930e1c2fc0'],
+  ['c172r', '7a87678e72ea', '2f48ef863f1c'],
+  ['c172r-retract', '49f771d56d66', '6c9ace20333a'],
 ];
 
 // (the fixtures FIRST: the layers keep their module state across builds in one process, as the page does across drags -

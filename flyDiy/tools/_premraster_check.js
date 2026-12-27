@@ -83,21 +83,39 @@ let s = 20260926; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>>
   for (let pass = 0; pass < 2; pass++) for (const M of mods) { const b = M.bbox; for (let k = 0; k < 120; k++) { const w = F.toWorld(b.x0 + rnd() * (b.x1 - b.x0), b.z0 + rnd() * (b.z1 - b.z0)); read(w[0], w[1]); if (k % 10 === 0) read(st.x + rnd() * 4, st.z + rnd() * 4); } }
   const R2 = O2.raster;
   verdict(differ === 0 && R2.evicted > 500 && R2.bytes <= CAP, `the 2 MB cache answers as the 48 MB one, bit for bit: ${n} reads, ${differ} differ (${R2.evicted} evicted, ${(R2.bytes / 1e6).toFixed(2)} MB held)`);
-  // the LRU: the same sweep (60 reads in every modifier's box: past the 2 MB cap many times), alone and with the stand's
-  // tile read between every two reads. An LRU makes the stand's tile ONCE (it is never the least recently read); the old
-  // cache, oldest-in first, evicted it whenever it came round to the front and made it again, tens of times
-  const sweep = hot => {
-    const Wx = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(boot), premises: PREM, groundRaster: true });
+  // the LRU (sharpened 25 Dec, A0 + REDS: the old row counted ALL the tiles the hot sweep made more than the cold one - one
+  // tile held hot takes a slot and moves the sweep's other evictions by a few, so a record's new modifiers turned 3 into 4
+  // while the stand's tile was never remade). The same sweep (60 reads in every modifier's box: past the 2 MB cap many times),
+  // with the stand's tile read between every two reads: a read MAKES a tile when the cache's baked + decoded count goes up
+  // during it. An LRU makes the stand's tile at most ONCE (it is never the least recently read): every later stand read is a
+  // hit. The old cache, oldest-in first, evicted it whenever it came round to the front and made it again, tens of times -
+  // the row is run on that cache too (the core with a hit no longer moving its tile to the head) and must go red there.
+  const st0 = C.siteOf('HOME').stand;
+  const sweep = (Cx, hot) => {
+    const Wx = Cx.makeWorld(0, { island: Cx.ISLAND_GEN.makeIsland(boot), premises: PREM, groundRaster: true });
     Wx.premises.set(PREM, { rasterCap: CAP });
-    const Ox = Wx.premises.overlay; let q = 20260929; const r = () => { q = (Math.imul(q, 1103515245) + 12345) >>> 0; return q / 4294967296; };
-    for (const M of mods) { const b = M.bbox; for (let k = 0; k < 60; k++) { const w = F.toWorld(b.x0 + r() * (b.x1 - b.x0), b.z0 + r() * (b.z1 - b.z0)); Ox.terrainFast(w[0], w[1], base.terrainH(w[0], w[1])); if (hot) Ox.terrainFast(st.x, st.z, base.terrainH(st.x, st.z)); } }
-    const R = Ox.raster; return { made: R.baked + R.decoded, evicted: R.evicted };
+    const Ox = Wx.premises.overlay, bx = Wx.premises.base; let q = 20260929; const r = () => { q = (Math.imul(q, 1103515245) + 12345) >>> 0; return q / 4294967296; };
+    const mk = () => { const R = Ox.raster; return R.baked + R.decoded; };
+    let standMade = 0, standReads = 0;
+    for (const M of mods) { const b = M.bbox; for (let k = 0; k < 60; k++) { const w = F.toWorld(b.x0 + r() * (b.x1 - b.x0), b.z0 + r() * (b.z1 - b.z0)); Ox.terrainFast(w[0], w[1], bx.terrainH(w[0], w[1]));
+      if (hot) { const m0 = mk(); Ox.terrainFast(st0.x, st0.z, bx.terrainH(st0.x, st0.z)); standReads++; if (mk() > m0) standMade++; } } }
+    const R = Ox.raster; return { made: R.baked + R.decoded, evicted: R.evicted, standMade, standReads };
   };
-  const cold = sweep(false), warm = sweep(true), extra = warm.made - cold.made;
-  // (G3014: the stand's tile may already be the sweep's own - the user's rev 26 / 27 areas reach it, so the sweep alone makes it and
-  //  it is never evicted: 0 extra; the LRU's claim is that it is never made more than a few times, where the old cache made it tens)
-  verdict(cold.evicted > 500 && extra >= 0 && extra <= 3,
-    `the cache is an LRU: the stand's tile, read between every two of a sweep's reads (${cold.evicted} evictions), is made ${extra} time(s) - the sweep alone makes ${cold.made} tiles, with the stand's reads ${warm.made}`);
+  const cold = sweep(C, false), warm = sweep(C, true);
+  // the old cache: the same core with the hit path's move to the head taken out (a mutant, compiled from flight_core.js's text)
+  let fifo = null;
+  { const Module = require('module'), cf = path.join(__dirname, 'flight_core.js'), src = fs.readFileSync(cf, 'utf8'), A = '} else if (T !== grHead && T !== null) grFront(T);';
+    if (src.split(A).length === 2) { const m = new Module(cf, module); m.filename = cf; m.paths = Module._nodeModulePaths(__dirname); m._compile(src.replace(A, '}'), cf); fifo = sweep(m.exports, true); } }
+  verdict(cold.evicted > 500 && warm.standReads > 1000 && warm.standMade <= 1,
+    `the cache is an LRU: the stand's OWN tile, read between every two of a sweep's reads (${warm.standReads} reads, ${warm.evicted} evictions), is made ${warm.standMade} time(s) (at most once: its first read)`);
+  verdict(!!fifo && fifo.standMade > 10,
+    `and the row sees the old cache: oldest-in first (the core's hit path without its move to the head), the stand's tile is made ${fifo ? fifo.standMade : 'n/a (the anchor in grHeight was not found once)'} time(s) (> 10)`);
+  // (advisory) the whole sweep's makes with the stand held hot, against alone: the old row's number. A tile held hot moves the
+  // sweep's other evictions by a few, so this moves with the record's modifiers (live 00457e2f31: 0 extra, 7120 tiles alone;
+  // Brutus-3 d99873f0c9: 4, 7262 alone). The cause, dumped 25 Dec: zones-1 dd4e5fe868 gave 13 land strips a stand, so 13 stand-pad
+  // modifiers more, and the sweep's points moved - the sweep no longer makes the stand's tile itself, so its first hot read does (1 of
+  // the 4), and 3 other tiles (grades by mk_sa29/r1, mk_sa00/r1, nv_strip) are evicted once more. Printed, it fails nothing
+  console.log(`  (advisory) the sweep alone makes ${cold.made} tiles, with the stand's reads ${warm.made}: ${warm.made - cold.made} more (live 00457e2f31: 0 more of 7120; the stand's first make + 3 moved evictions since zones-1 dd4e5fe868's 13 strip stands)`);
 }
 // ---- 3. the indexes answer as the scans
 {

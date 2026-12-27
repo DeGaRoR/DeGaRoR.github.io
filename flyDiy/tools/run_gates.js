@@ -742,6 +742,10 @@ const GATES = [
   // the classes (reproduction / story / original / wip for the player, next / legacy / archive for the dev), one row per plane, nothing deleted; the pool agrees, the Market's files stay; the All planes screen's source rows, internal for the dev only;
   // the empty stand's R1 and R2 (EMPTY-STAND-RELOOK). ~1 s
   { id: 'PLANELISTS', file: '_planelists_check.js', argv: ['--selftest'], tier: 'core', wall: 3 },
+  // PICFRESH (b08, the user 26 Dec: "many planes in the picker have no picture"): sw.js answers every media file whose name carries
+  // no content hash (the pictures index.json, thumbs/, heroes/, fiches/) from the network first, its cache only offline; every
+  // player list row has its build file, its picture and its hero (reads the BUILT sw.js: after build.js)
+  { id: 'PICFRESH', file: '_picfresh_check.js', argv: ['--selftest'], tier: 'core', wall: 10 },
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
   { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 300 },   // (A0-BOATHULL B4: a snapshot per card, each in its own process)
@@ -845,6 +849,7 @@ const GATES = [
   { id: 'GARAGEBUGS-PAGE', file: '_garagebugs_check.js', argv: ['--only=page'], tier: 'core', wall: 720 },   // (TANK-LOOP 2 Dec: + its own garage, ~4 min)   // WS-147 (1 Dec): in the real garage (plane_shot's page, SwiftShader) no view toggle moves on select / edit / livery tab / rebuild, all on and all off (~2-4 min)
   { id: 'BETA', file: '_beta_check.js', tier: 'core', wall: 900 },   // BETA (3 Dec; BETA-TRIAGE 3 Dec: the list's row 1 on a fresh profile in both modes, every picker, the beta rows' pictures current and resolving, the plaque's Retake picture): the beta testers' game (beta.html / ?beta=1) - the menu trimmed to Sandbox + Settings, the plane list = builds/lists/official_planes.json in order, no candidates, a fresh profile's canon Cub; the normal page unchanged (two real-garage boots, ~3-4 min)
   { id: 'HISTORY', file: '_history_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // HISTORY (EDITOR-WINS 1a, the user 6 Dec): the garage's undo / redo / History - the 50-step cap, a group = one step, the merge, remove-middle keeps the later steps, a conflict asks, one build per undo / jump / removal, no timer; the wiring (build list, top bar, garage load / commit, Ctrl+Z)
+  { id: 'HISTPENDING', file: '_history_pending_check.js', tier: 'core', wall: 2 },   // HISTPENDING (Astra, the Undo fix, 25 Dec): Undo right after an edit (before the recording timer), redo dropped by a new edit, the QUICK item's state; ONE toolbar repaint an edit (a 60-tick drag repaints once)
   { id: 'PRECISE', file: '_precise_check.js', tier: 'core', wall: 120 },   // PRECISE (EDITOR-WINS 1b, the user 6 Dec): Shift = a tenth of the drag, the arrow keys one step, a typed value past the range accepted amber + listed by the bench, the hard limits (no negative from 0, no 0 from above 0); one real-garage boot
   { id: 'BUGPILL', file: '_bugpill_check.js', argv: ['--selftest'], tier: 'core', wall: 2 },   // BUGPILL (EDITOR-WINS 1d, the user 6 Dec): the bug pill - zero cost until clicked, one mark a click + its note, the FPS meter, Export my log
   { id: 'GARAGETAPS', file: '_garagetaps_check.js', tier: 'core', wall: 300 },   // GARAGETAPS (WS-239, the user 6 Dec: 'the button issue is the case for all garage UI' - 1c's second setView shadowed the tabs'): two real-garage boots (phone with touch, desktop); every kind of control tapped at its centre acts, no page error, no layer over a control
@@ -1040,6 +1045,7 @@ const GATES = [
   { id: 'CARDFUTURE', file: '_cardfuture_check.js', argv: ['--selftest'], tier: 'core', wall: 60 },
   { id: 'CARDFUZZ', file: '_cardfuzz_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
   { id: 'CARDNAME', file: '_cardname_check.js', argv: ['--selftest'], tier: 'core', wall: 30 },
+  { id: 'CARDESC', file: '_cardesc_check.js', argv: ['--selftest'], tier: 'core', wall: 20 },   // a card's text is text: the logbook, the plaque, the bench's stored results, the banner (plan 8.8)
   // G208: the test section explains itself (every plaque row has its
   // explanation, the band bar stays on the bar), keeps its word (the
   // fingerprint ignores paint/finish/meta and nothing else) and wears its
