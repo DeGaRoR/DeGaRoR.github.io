@@ -1,1 +1,17 @@
-RUNNING truex-rb-1 (WORKER-6): last step: 16:24:46 write exit 0
+DONE truex-rb-1
+16:20:50 HEAD 3fb95464227462ea74aa8e0f3bf0d0bc6740d277
+16:20:53 build exit 0
+16:24:46 write exit 0
+16:27:34 gates exit 0
+
+wrote 2 figures:
+  c172v2 height 2.97626 -> 2.91089
+  c172v2 length 8.04 -> 7.93
+
+ flyDiy/tools/realband_baseline.json | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+GATE PLANELISTS: PASS
+GATE REALREFS: PASS
+GATE REALBAND: PASS
+DONE-SUM
