@@ -1,44 +1,44 @@
 RUNNING cabinfx-1-card: batch 2 of 29 since 2026-12-27T07:09:38Z
-COVERIDLE (not run yet)
-EDITFAST (not run yet)
-NIGHTVISIBILITY (not run yet)
-NIGHTEXPOSURE (not run yet)
-INTROSCENE (not run yet)
-INTROSTATE (not run yet)
-PACKINPUTS (not run yet)
-HULLWARM (not run yet)
-COOKWAIT (not run yet)
-FLIGHTEVIDENCE (not run yet)
-WINDRASTER (not run yet)
-GROUNDQUERY (not run yet)
-PLOTQUERY (not run yet)
-PATCHBOUNDS (not run yet)
-PACECADENCE (not run yet)
-EVENWAIT (not run yet)
-STEADY20 (not run yet)
-SCENERYLIGHTS (not run yet)
-AA (not run yet)
-POSTFX (not run yet)
-INPUT (not run yet)
-ATMOS (not run yet)
-HYPOT (not run yet)
-BEAMSIMD (not run yet)
-SUBSTEP (not run yet)
-PACE (not run yet)
-FLIGHTREC (not run yet)
-RECDIVERGE (not run yet)
-AUDIO (not run yet)
-BOOMBOX (not run yet)
-MIXLEAD (not run yet)
-DAY (not run yet)
-CLOCK (not run yet)
-CLOCKBAKE (not run yet)
-WEATHERPLAN (not run yet)
-WXMENU (not run yet)
-FOG (not run yet)
-ATMO (not run yet)
-FMIST (not run yet)
-CLOUD (not run yet)
+COVERIDLE PASS
+EDITFAST PASS
+NIGHTVISIBILITY PASS
+NIGHTEXPOSURE PASS
+INTROSCENE PASS
+INTROSTATE PASS
+PACKINPUTS PASS
+HULLWARM PASS
+COOKWAIT PASS
+FLIGHTEVIDENCE PASS
+WINDRASTER PASS
+GROUNDQUERY PASS
+PLOTQUERY PASS
+PATCHBOUNDS PASS
+PACECADENCE PASS
+EVENWAIT PASS
+STEADY20 PASS
+SCENERYLIGHTS PASS
+AA PASS
+POSTFX PASS
+INPUT PASS
+ATMOS PASS
+HYPOT PASS
+BEAMSIMD PASS
+SUBSTEP PASS
+PACE PASS
+FLIGHTREC PASS
+RECDIVERGE PASS
+AUDIO PASS
+BOOMBOX PASS
+MIXLEAD PASS
+DAY PASS
+CLOCK PASS
+CLOCKBAKE PASS
+WEATHERPLAN PASS
+WXMENU PASS
+FOG PASS
+ATMO PASS
+FMIST PASS
+CLOUD PASS
 CLOUDGHOST (not run yet)
 FARSLOTS (not run yet)
 RAIN (not run yet)
@@ -534,4 +534,4 @@ ROCKMAP SKIPPED SKIPPED-TIMING (a verdict row on a measured time: ms / p99 / CPU
 ACCEPT SKIPPED SKIPPED-TIMING (tools/_accept_check.js:216 ok(ms < 50) on a process.hrtime measurement; timing gates are refused on this node-only worker)
 BIOME SKIPPED SKIPPED-TIMING (test_biome.js:133 checks['surface perf<5us'] = us < 5)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 46 / not run yet 488 of 534
+totals: PASS 40 / FAIL 0 / NO VERDICT 0 / SKIPPED 46 / not run yet 448 of 534
