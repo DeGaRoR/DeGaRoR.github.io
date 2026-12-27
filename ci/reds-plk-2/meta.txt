@@ -3,3 +3,4 @@ out: claude/ci-results-reds-plk-2
 23:56:47 HEAD 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (tree /workspace/wt-planes-ws332-r1-b3)
 23:56:52 line 1 exit 0 3 s
 23:56:54 line 2 exit 0 0 s
+00:21:31 PAUSED by A0 REDS during line 3 (reds-rc-2 runs first); line 3 restarts from its start afterwards, same tree, no rebuild
