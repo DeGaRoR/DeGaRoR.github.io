@@ -1,0 +1,4 @@
+job truexg-2c (* A0 REDS); WORKER-4 own container, nproc 4, alone; start 2026-12-27T15:28:07Z
+ref claude/ci-input-truex-g2c = 7afcdc7362b760df4e4183059c36ba2293923894 (branch now 7afcdc7362), HEAD 7afcdc7362b760df4e4183059c36ba2293923894 (checkout -f)
+cmd: cd flyDiy && bash ci_input/truexg/job.sh /tmp/truexg2c
+no box filter: WORKER-4 runs every gate a list names (it skips no box gates), so gates.txt is used as committed
