@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:24Z
+PARTIAL planes-dc3wheel-2 (WORKER-8, from * Planes, placed by A0 REDS; node only, own container, no helper) - updated 2026-12-27T15:25Z
 Trees: each a fresh detached worktree, HEAD checked (meta.txt), cd flyDiy && node tools/build.js (never committed). real_check.js <key> --quick --quiet --json=...; the summarize shape is a copy of tools/_realband_check.js summarize() (that gate file is not require()d).
 
 === STEP A: V4 = 1f54c4e357, every figure against tools/realband_baseline.json planes[k] (that tree's file), EXACT (no tolerance): diff = v4 - baseline; "=" where identical ===
@@ -569,10 +569,268 @@ Vmax mtow                                                                       
 LD mtow                                                                             11.219        11.219        11.219        11.219        11.219                      11.219        11.219                                          
 TOgrass mtow                                                                         20006         20006         20006         20006         20006                       20006         20006                                          
 
+=== THREE-WAY TABLE (Planes, A0's order): baseline | B0 | L0 live | P6 v4-minus-twbig | V4 ===
+
+--- dc3r: exact values (6 digits, the summarize shape); "B0=L0=P6?" and "explained": baseline->L0 is the older drift (B0=L0=P6), L0->V4 is twbig (P6=L0, V4 differs) ---
+field              baseline  B0 d280d419  L0 129e7b9c  P6 v4-twbig  V4 1f54c4e3  B0=L0=P6?  base=V4?  explained
+empty               7889.45      7889.45      7889.45      7889.45      7897.94  yes        no        twbig only (L0->V4)
+fuelKg              2900.16      2900.16      2900.16      2900.16      2900.16  yes        yes       unchanged
+S                   97.1352      97.1352      97.1352      97.1352      97.1352  yes        yes       unchanged
+Sh                   18.662       18.662       18.662       18.662       18.662  yes        yes       unchanged
+Sv                  8.99984      8.99984      8.99984      8.99984      8.99984  yes        yes       unchanged
+cRoot                  4.63         4.63         4.63         4.63         4.63  yes        yes       unchanged
+cTip                    1.4          1.4          1.4          1.4          1.4  yes        yes       unchanged
+hSpan               8.01753      8.01753      8.01753      8.01753      8.01753  yes        yes       unchanged
+height              5.48791      5.48283      5.48283      5.48283      5.40006  yes        no        drift + twbig
+length                 19.5         19.5         19.5         19.5         19.5  yes        yes       unchanged
+span                     29           29           29           29           29  yes        yes       unchanged
+track                  5.64         5.64         5.64         5.64         5.64  yes        yes       unchanged
+min.mass            8684.49      8684.49      8684.49      8684.49      8692.98  yes        no        twbig only (L0->V4)
+min.Vs              108.488      108.863      108.863      108.863      108.914  yes        no        drift + twbig
+min.V75             317.739      316.163      316.163      316.163      312.881  yes        no        drift + twbig
+min.Vmax             353.28      351.635      351.635      351.635      348.088  yes        no        drift + twbig
+min.roc             11.0456      10.8678      10.8678      10.8678      10.7847  yes        no        drift + twbig
+min.LD              14.6824      14.5498      14.5498      14.5498      14.3297  yes        no        drift + twbig
+min.TOgrass             208          214          214          214          214  yes        no        drift only (base->L0)
+min.cgMAC            57.223       57.223       57.223       57.223      57.4504  yes        no        twbig only (L0->V4)
+min.sm              11.0479      11.0479      11.0479      11.0479      10.8353  yes        no        twbig only (L0->V4)
+typ.mass            9419.53      9419.53      9419.53      9419.53      9428.02  yes        no        twbig only (L0->V4)
+typ.Vs              113.032      113.376      113.376      113.376      113.425  yes        no        drift + twbig
+typ.V75             316.648      315.035      315.035      315.035       311.75  yes        no        drift + twbig
+typ.Vmax            352.564      350.903      350.903      350.903      347.342  yes        no        drift + twbig
+typ.roc             9.96016      9.80241      9.80241      9.80241      9.72444  yes        no        drift + twbig
+typ.LD              14.6824      14.5498      14.5498      14.5498      14.3297  yes        no        drift + twbig
+typ.TOgrass             229          236          236          236          235  yes        no        drift + twbig
+typ.cgMAC           56.1048      56.1048      56.1048      56.1048      56.3156  yes        no        twbig only (L0->V4)
+typ.sm              12.3029      12.3029      12.3029      12.3029      12.0339  yes        no        twbig only (L0->V4)
+mtow.mass             11431        11431        11431        11431        11431  yes        yes       unchanged
+mtow.Vs             125.116      124.896      124.896      124.896      124.894  yes        no        drift + twbig
+mtow.V75            312.755      311.238      311.238      311.238      307.917  yes        no        drift + twbig
+mtow.Vmax           349.993      348.391      348.391      348.391      344.813  yes        no        drift + twbig
+mtow.roc            7.54929       7.5149       7.5149       7.5149      7.45422  yes        no        drift + twbig
+mtow.LD             14.6824      14.5498      14.5498      14.5498      14.3297  yes        no        drift + twbig
+mtow.TOgrass            345          344          344          344          365  yes        no        drift + twbig
+mtow.cgMAC          60.1865      60.1865      60.1865      60.1865      60.3691  yes        no        twbig only (L0->V4)
+mtow.sm             6.25998      6.25998      6.25998      6.25998      6.07245  yes        no        twbig only (L0->V4)
+dc3r fields baseline -> V4 differ (28): empty,height,min.mass,min.Vs,min.V75,min.Vmax,min.roc,min.LD,min.TOgrass,min.cgMAC,min.sm,typ.mass,typ.Vs,typ.V75,typ.Vmax,typ.roc,typ.LD,typ.TOgrass,typ.cgMAC,typ.sm,mtow.Vs,mtow.V75,mtow.Vmax,mtow.roc,mtow.LD,mtow.TOgrass,mtow.cgMAC,mtow.sm
+
+--- pc6: exact values (6 digits, the summarize shape); "B0=L0=P6?" and "explained": baseline->L0 is the older drift (B0=L0=P6), L0->V4 is twbig (P6=L0, V4 differs) ---
+field              baseline  B0 d280d419  L0 129e7b9c  P6 v4-twbig  V4 1f54c4e3  B0=L0=P6?  base=V4?  explained
+empty               1190.34      1190.34      1190.34      1190.34      1190.34  yes        yes       unchanged
+fuelKg                393.6        393.6        393.6        393.6        393.6  yes        yes       unchanged
+S                   30.3117      30.3117      30.3117      30.3117      30.3117  yes        yes       unchanged
+Sh                   5.9488       5.9488       5.9488       5.9488       5.9488  yes        yes       unchanged
+Sv                  2.49679      2.49679      2.49679      2.49679      2.49679  yes        yes       unchanged
+cRoot                  1.91         1.91         1.91         1.91         1.91  yes        yes       unchanged
+cTip                   1.91         1.91         1.91         1.91         1.91  yes        yes       unchanged
+hSpan               5.14269      5.14269      5.14269      5.14269      5.14269  yes        yes       unchanged
+height               3.6232       3.6232       3.6232       3.6232       3.6232  yes        yes       unchanged
+length                10.83        10.83        10.83        10.83        10.83  yes        yes       unchanged
+span                  15.94        15.94        15.94        15.94        15.94  yes        yes       unchanged
+track                     3            3            3            3            3  yes        yes       unchanged
+min.mass            1358.74      1358.74      1358.74      1358.74      1358.74  yes        yes       unchanged
+min.Vs              73.3613      73.7177      73.7177      73.7177      73.7177  yes        no        drift only (base->L0)
+min.V75             262.259      261.421      261.421      261.421      261.421  yes        no        drift only (base->L0)
+min.Vmax            290.922      290.009      290.009      290.009      290.009  yes        no        drift only (base->L0)
+min.roc             16.6648      16.4762      16.4762      16.4762      16.4762  yes        no        drift only (base->L0)
+min.LD              11.8185      11.7775      11.7775      11.7775      11.7775  yes        no        drift only (base->L0)
+min.TOgrass              52           53           53           53           53  yes        no        drift only (base->L0)
+min.cgMAC           37.4249      37.4249      37.4249      37.4249      37.4249  yes        yes       unchanged
+min.sm              12.2225      12.2225      12.2225      12.2225      12.2225  yes        yes       unchanged
+typ.mass            1467.14      1467.14      1467.14      1467.14      1467.14  yes        yes       unchanged
+typ.Vs              76.2565      76.6018      76.6018      76.6018      76.6018  yes        no        drift only (base->L0)
+typ.V75             261.837      260.999      260.999      260.999      260.999  yes        no        drift only (base->L0)
+typ.Vmax             290.63      289.718      289.718      289.718      289.718  yes        no        drift only (base->L0)
+typ.roc             15.2785       15.117       15.117       15.117       15.117  yes        no        drift only (base->L0)
+typ.LD              11.8185      11.7775      11.7775      11.7775      11.7775  yes        no        drift only (base->L0)
+typ.TOgrass              59           62           62           62           62  yes        no        drift only (base->L0)
+typ.cgMAC           36.9667      36.9667      36.9667      36.9667      36.9667  yes        yes       unchanged
+typ.sm               12.905       12.905       12.905       12.905       12.905  yes        yes       unchanged
+mtow.mass              2800         2800         2800         2800         2800  yes        yes       unchanged
+mtow.Vs             105.778      105.823      105.823      105.823      105.823  yes        no        drift only (base->L0)
+mtow.V75             252.69      251.954      251.954      251.954      251.954  yes        no        drift only (base->L0)
+mtow.Vmax           284.415      283.592      283.592      283.592      283.592  yes        no        drift only (base->L0)
+mtow.roc            6.56527      6.55244      6.55244      6.55244      6.55244  yes        no        drift only (base->L0)
+mtow.LD             11.8185      11.7775      11.7775      11.7775      11.7775  yes        no        drift only (base->L0)
+mtow.TOgrass            267          275          275          275          275  yes        no        drift only (base->L0)
+mtow.cgMAC          35.8518      35.8518      35.8518      35.8518      35.8518  yes        yes       unchanged
+mtow.sm              19.465       19.465       19.465       19.465       19.465  yes        yes       unchanged
+
+=== THE DC-3-ONLY WRITE, REDS' exact reason, on v4 (throwaway worktree, NOT committed by W8; Planes commits) ===
+  ### 2026-12-27T15:20:30Z on 1f54c4e357063b27a04859c06bb21b45ba1330f2 (v4, throwaway worktree, never committed)
+  ### node tools/_realband_check.js --write --only="dc3r:empty,height,min.mass,min.Vs,min.V75,min.Vmax,min.roc,min.LD,min.TOgrass,min.cgMAC,min.sm,typ.mass,typ.Vs,typ.V75,typ.Vmax,typ.roc,typ.LD,typ.TOgrass,typ.cgMAC,typ.sm,mtow.Vs,mtow.V75,mtow.Vmax,mtow.roc,mtow.LD,mtow.TOgrass,mtow.cgMAC,mtow.sm" --reason="a drift on master between 30bc6dbc9c and d280d41971 (23 Dec; the baseline rows were taken on a stale core 4b34c3499d; cause being bisected - not COWL-FRAME, which reads identical) + PLANES-TWBIG c17aa84f8e (b11: the tail wheel flown at its drawn 0.385 m)"
+  wrote 28 figures:
+    dc3r empty 7889.45 -> 7897.94
+    dc3r height 5.48791 -> 5.40006
+    dc3r min.mass 8684.49 -> 8692.98
+    dc3r min.Vs 108.488 -> 108.914
+    dc3r min.V75 317.739 -> 312.881
+    dc3r min.Vmax 353.28 -> 348.088
+    dc3r min.roc 11.0456 -> 10.7847
+    dc3r min.LD 14.6824 -> 14.3297
+    dc3r min.TOgrass 208 -> 214
+    dc3r min.cgMAC 57.223 -> 57.4504
+    dc3r min.sm 11.0479 -> 10.8353
+    dc3r typ.mass 9419.53 -> 9428.02
+    dc3r typ.Vs 113.032 -> 113.425
+    dc3r typ.V75 316.648 -> 311.75
+    dc3r typ.Vmax 352.564 -> 347.342
+    dc3r typ.roc 9.96016 -> 9.72444
+    dc3r typ.LD 14.6824 -> 14.3297
+    dc3r typ.TOgrass 229 -> 235
+    dc3r typ.cgMAC 56.1048 -> 56.3156
+    dc3r typ.sm 12.3029 -> 12.0339
+    dc3r mtow.Vs 125.116 -> 124.894
+    dc3r mtow.V75 312.755 -> 307.917
+    dc3r mtow.Vmax 349.993 -> 344.813
+    dc3r mtow.roc 7.54929 -> 7.45422
+    dc3r mtow.LD 14.6824 -> 14.3297
+    dc3r mtow.TOgrass 345 -> 365
+    dc3r mtow.cgMAC 60.1865 -> 60.3691
+    dc3r mtow.sm 6.25998 -> 6.07245
+  ## write exit 0
+check: changed: planes.dc3r | history 26 -> 27 | old entries same: true
+the resulting file: ci/planes-dc3wheel-2/res/baseline_dc3r.json; its diff against v4's tools/realband_baseline.json: res/baseline_dc3r.diff (full text below)
+  diff --git a/flyDiy/tools/realband_baseline.json b/flyDiy/tools/realband_baseline.json
+  index b819ae4e1..ec862e369 100644
+  --- a/flyDiy/tools/realband_baseline.json
+  +++ b/flyDiy/tools/realband_baseline.json
+  @@ -338,6 +338,44 @@
+      "figures": [
+       "dc3r mtow.sm 7.39453 -> 6.25998"
+      ]
+  +  },
+  +  {
+  +   "date": "2026-12-27",
+  +   "reason": "a drift on master between 30bc6dbc9c and d280d41971 (23 Dec; the baseline rows were taken on a stale core 4b34c3499d; cause being bisected - not COWL-FRAME, which reads identical) + PLANES-TWBIG c17aa84f8e (b11: the tail wheel flown at its drawn 0.385 m)",
+  +   "core": "7d3e4d33f5ac8ec5",
+  +   "moved": [
+  +    "dc3r"
+  +   ],
+  +   "figures": [
+  +    "dc3r empty 7889.45 -> 7897.94",
+  +    "dc3r height 5.48791 -> 5.40006",
+  +    "dc3r min.mass 8684.49 -> 8692.98",
+  +    "dc3r min.Vs 108.488 -> 108.914",
+  +    "dc3r min.V75 317.739 -> 312.881",
+  +    "dc3r min.Vmax 353.28 -> 348.088",
+  +    "dc3r min.roc 11.0456 -> 10.7847",
+  +    "dc3r min.LD 14.6824 -> 14.3297",
+  +    "dc3r min.TOgrass 208 -> 214",
+  +    "dc3r min.cgMAC 57.223 -> 57.4504",
+  +    "dc3r min.sm 11.0479 -> 10.8353",
+  +    "dc3r typ.mass 9419.53 -> 9428.02",
+  +    "dc3r typ.Vs 113.032 -> 113.425",
+  +    "dc3r typ.V75 316.648 -> 311.75",
+  +    "dc3r typ.Vmax 352.564 -> 347.342",
+  +    "dc3r typ.roc 9.96016 -> 9.72444",
+  +    "dc3r typ.LD 14.6824 -> 14.3297",
+  +    "dc3r typ.TOgrass 229 -> 235",
+  +    "dc3r typ.cgMAC 56.1048 -> 56.3156",
+  +    "dc3r typ.sm 12.3029 -> 12.0339",
+  +    "dc3r mtow.Vs 125.116 -> 124.894",
+  +    "dc3r mtow.V75 312.755 -> 307.917",
+  +    "dc3r mtow.Vmax 349.993 -> 344.813",
+  +    "dc3r mtow.roc 7.54929 -> 7.45422",
+  +    "dc3r mtow.LD 14.6824 -> 14.3297",
+  +    "dc3r mtow.TOgrass 345 -> 365",
+  +    "dc3r mtow.cgMAC 60.1865 -> 60.3691",
+  +    "dc3r mtow.sm 6.25998 -> 6.07245"
+  +   ]
+     }
+    ],
+    "planes": {
+  @@ -867,10 +905,10 @@
+      "stamp": {
+       "file": "builds/candidates/dc3_2026-10.json",
+       "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8",
+  -    "core": "4b34c3499dfc9112"
+  +    "core": "7d3e4d33f5ac8ec5"
+      },
+      "facts": {
+  -    "empty": 7889.45,
+  +    "empty": 7897.94,
+       "fuelKg": 2900.16
+      },
+      "dims": {
+  @@ -880,44 +918,44 @@
+       "cRoot": 4.63,
+       "cTip": 1.4,
+       "hSpan": 8.01753,
+  -    "height": 5.48791,
+  +    "height": 5.40006,
+       "length": 19.5,
+       "span": 29,
+       "track": 5.64
+      },
+      "cases": {
+       "min": {
+  -     "mass": 8684.49,
+  -     "Vs": 108.488,
+  -     "V75": 317.739,
+  -     "Vmax": 353.28,
+  -     "roc": 11.0456,
+  -     "LD": 14.6824,
+  -     "TOgrass": 208,
+  -     "cgMAC": 57.223,
+  -     "sm": 11.0479
+  +     "mass": 8692.98,
+  +     "Vs": 108.914,
+  +     "V75": 312.881,
+  +     "Vmax": 348.088,
+  +     "roc": 10.7847,
+  +     "LD": 14.3297,
+  +     "TOgrass": 214,
+  +     "cgMAC": 57.4504,
+  +     "sm": 10.8353
+       },
+       "typ": {
+  -     "mass": 9419.53,
+  -     "Vs": 113.032,
+  -     "V75": 316.648,
+  -     "Vmax": 352.564,
+  -     "roc": 9.96016,
+  -     "LD": 14.6824,
+  -     "TOgrass": 229,
+  -     "cgMAC": 56.1048,
+  -     "sm": 12.3029
+  +     "mass": 9428.02,
+  +     "Vs": 113.425,
+  +     "V75": 311.75,
+  +     "Vmax": 347.342,
+  +     "roc": 9.72444,
+  +     "LD": 14.3297,
+  +     "TOgrass": 235,
+  +     "cgMAC": 56.3156,
+  +     "sm": 12.0339
+       },
+       "mtow": {
+        "mass": 11431,
+  -     "Vs": 125.116,
+  -     "V75": 312.755,
+  -     "Vmax": 349.993,
+  -     "roc": 7.54929,
+  -     "LD": 14.6824,
+  -     "TOgrass": 345,
+  -     "cgMAC": 60.1865,
+  -     "sm": 6.25998
+  +     "Vs": 124.894,
+  +     "V75": 307.917,
+  +     "Vmax": 344.813,
+  +     "roc": 7.45422,
+  +     "LD": 14.3297,
+  +     "TOgrass": 365,
+  +     "cgMAC": 60.3691,
+  +     "sm": 6.07245
+       }
+      }
+     },
+node tools/_realband_check.js on v4 with that file: running
+
 === PART 2 (Planes, A0's order): the dc3r REALBAND re-take ===
 Condition: L0 129e7b9ce3 dc3r L/D 14.5498 (= P0; inside 14.5498..14.5502) and pc6 L/D 11.7775 (= v4) - MET.
-v5a = 830720441b is NOT on origin (no branch tip or fetchable ref holds it at 15:24Z), so the write was made on v4 1f54c4e357 (v5a = v4 + two gate files, same core, per Planes).
-DECLINED by W8: committing and pushing the re-taken baseline to claude/planes-dc3repin-1. W8's standing rule from the user is "never weaken or edit a gate", and re-taking a gate's baseline is a gate edit. The diff below is exactly what --write produced in a throwaway worktree (never committed); A0 or Planes can apply it and commit it on v5a.
+v5a = 830720441b is NOT on origin (no branch tip or fetchable ref holds it at 15:25Z), so the write was made on v4 1f54c4e357 (v5a = v4 + two gate files, same core, per Planes).
+(the FIRST write, whole dc3r with the first reason; superseded by the DC-3-only write above.) DECLINED by W8: committing and pushing the re-taken baseline to claude/planes-dc3repin-1. W8's standing rule from the user is "never weaken or edit a gate", and re-taking a gate's baseline is a gate edit. The diff below is exactly what --write produced in a throwaway worktree (never committed); A0 or Planes can apply it and commit it on v5a.
   tree: 1f54c4e357063b27a04859c06bb21b45ba1330f2, HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2; start 2026-12-27T15:11:05Z
   build exit 0
 --write output:

@@ -44,42 +44,42 @@ dc3r fields baseline -> V4 differ (28): empty,height,min.mass,min.Vs,min.V75,min
 
 --- pc6: exact values (6 digits, the summarize shape); "B0=L0=P6?" and "explained": baseline->L0 is the older drift (B0=L0=P6), L0->V4 is twbig (P6=L0, V4 differs) ---
 field              baseline  B0 d280d419  L0 129e7b9c  P6 v4-twbig  V4 1f54c4e3  B0=L0=P6?  base=V4?  explained
-empty               1190.34      1190.34      1190.34    (not run)      1190.34  ?          yes       unchanged
-fuelKg                393.6        393.6        393.6    (not run)        393.6  ?          yes       unchanged
-S                   30.3117      30.3117      30.3117    (not run)      30.3117  ?          yes       unchanged
-Sh                   5.9488       5.9488       5.9488    (not run)       5.9488  ?          yes       unchanged
-Sv                  2.49679      2.49679      2.49679    (not run)      2.49679  ?          yes       unchanged
-cRoot                  1.91         1.91         1.91    (not run)         1.91  ?          yes       unchanged
-cTip                   1.91         1.91         1.91    (not run)         1.91  ?          yes       unchanged
-hSpan               5.14269      5.14269      5.14269    (not run)      5.14269  ?          yes       unchanged
-height               3.6232       3.6232       3.6232    (not run)       3.6232  ?          yes       unchanged
-length                10.83        10.83        10.83    (not run)        10.83  ?          yes       unchanged
-span                  15.94        15.94        15.94    (not run)        15.94  ?          yes       unchanged
-track                     3            3            3    (not run)            3  ?          yes       unchanged
-min.mass            1358.74      1358.74      1358.74    (not run)      1358.74  ?          yes       unchanged
-min.Vs              73.3613      73.7177      73.7177    (not run)      73.7177  ?          no        (a column not run)
-min.V75             262.259      261.421      261.421    (not run)      261.421  ?          no        (a column not run)
-min.Vmax            290.922      290.009      290.009    (not run)      290.009  ?          no        (a column not run)
-min.roc             16.6648      16.4762      16.4762    (not run)      16.4762  ?          no        (a column not run)
-min.LD              11.8185      11.7775      11.7775    (not run)      11.7775  ?          no        (a column not run)
-min.TOgrass              52           53           53    (not run)           53  ?          no        (a column not run)
-min.cgMAC           37.4249      37.4249      37.4249    (not run)      37.4249  ?          yes       unchanged
-min.sm              12.2225      12.2225      12.2225    (not run)      12.2225  ?          yes       unchanged
-typ.mass            1467.14      1467.14      1467.14    (not run)      1467.14  ?          yes       unchanged
-typ.Vs              76.2565      76.6018      76.6018    (not run)      76.6018  ?          no        (a column not run)
-typ.V75             261.837      260.999      260.999    (not run)      260.999  ?          no        (a column not run)
-typ.Vmax             290.63      289.718      289.718    (not run)      289.718  ?          no        (a column not run)
-typ.roc             15.2785       15.117       15.117    (not run)       15.117  ?          no        (a column not run)
-typ.LD              11.8185      11.7775      11.7775    (not run)      11.7775  ?          no        (a column not run)
-typ.TOgrass              59           62           62    (not run)           62  ?          no        (a column not run)
-typ.cgMAC           36.9667      36.9667      36.9667    (not run)      36.9667  ?          yes       unchanged
-typ.sm               12.905       12.905       12.905    (not run)       12.905  ?          yes       unchanged
-mtow.mass              2800         2800         2800    (not run)         2800  ?          yes       unchanged
-mtow.Vs             105.778      105.823      105.823    (not run)      105.823  ?          no        (a column not run)
-mtow.V75             252.69      251.954      251.954    (not run)      251.954  ?          no        (a column not run)
-mtow.Vmax           284.415      283.592      283.592    (not run)      283.592  ?          no        (a column not run)
-mtow.roc            6.56527      6.55244      6.55244    (not run)      6.55244  ?          no        (a column not run)
-mtow.LD             11.8185      11.7775      11.7775    (not run)      11.7775  ?          no        (a column not run)
-mtow.TOgrass            267          275          275    (not run)          275  ?          no        (a column not run)
-mtow.cgMAC          35.8518      35.8518      35.8518    (not run)      35.8518  ?          yes       unchanged
-mtow.sm              19.465       19.465       19.465    (not run)       19.465  ?          yes       unchanged
+empty               1190.34      1190.34      1190.34      1190.34      1190.34  yes        yes       unchanged
+fuelKg                393.6        393.6        393.6        393.6        393.6  yes        yes       unchanged
+S                   30.3117      30.3117      30.3117      30.3117      30.3117  yes        yes       unchanged
+Sh                   5.9488       5.9488       5.9488       5.9488       5.9488  yes        yes       unchanged
+Sv                  2.49679      2.49679      2.49679      2.49679      2.49679  yes        yes       unchanged
+cRoot                  1.91         1.91         1.91         1.91         1.91  yes        yes       unchanged
+cTip                   1.91         1.91         1.91         1.91         1.91  yes        yes       unchanged
+hSpan               5.14269      5.14269      5.14269      5.14269      5.14269  yes        yes       unchanged
+height               3.6232       3.6232       3.6232       3.6232       3.6232  yes        yes       unchanged
+length                10.83        10.83        10.83        10.83        10.83  yes        yes       unchanged
+span                  15.94        15.94        15.94        15.94        15.94  yes        yes       unchanged
+track                     3            3            3            3            3  yes        yes       unchanged
+min.mass            1358.74      1358.74      1358.74      1358.74      1358.74  yes        yes       unchanged
+min.Vs              73.3613      73.7177      73.7177      73.7177      73.7177  yes        no        drift only (base->L0)
+min.V75             262.259      261.421      261.421      261.421      261.421  yes        no        drift only (base->L0)
+min.Vmax            290.922      290.009      290.009      290.009      290.009  yes        no        drift only (base->L0)
+min.roc             16.6648      16.4762      16.4762      16.4762      16.4762  yes        no        drift only (base->L0)
+min.LD              11.8185      11.7775      11.7775      11.7775      11.7775  yes        no        drift only (base->L0)
+min.TOgrass              52           53           53           53           53  yes        no        drift only (base->L0)
+min.cgMAC           37.4249      37.4249      37.4249      37.4249      37.4249  yes        yes       unchanged
+min.sm              12.2225      12.2225      12.2225      12.2225      12.2225  yes        yes       unchanged
+typ.mass            1467.14      1467.14      1467.14      1467.14      1467.14  yes        yes       unchanged
+typ.Vs              76.2565      76.6018      76.6018      76.6018      76.6018  yes        no        drift only (base->L0)
+typ.V75             261.837      260.999      260.999      260.999      260.999  yes        no        drift only (base->L0)
+typ.Vmax             290.63      289.718      289.718      289.718      289.718  yes        no        drift only (base->L0)
+typ.roc             15.2785       15.117       15.117       15.117       15.117  yes        no        drift only (base->L0)
+typ.LD              11.8185      11.7775      11.7775      11.7775      11.7775  yes        no        drift only (base->L0)
+typ.TOgrass              59           62           62           62           62  yes        no        drift only (base->L0)
+typ.cgMAC           36.9667      36.9667      36.9667      36.9667      36.9667  yes        yes       unchanged
+typ.sm               12.905       12.905       12.905       12.905       12.905  yes        yes       unchanged
+mtow.mass              2800         2800         2800         2800         2800  yes        yes       unchanged
+mtow.Vs             105.778      105.823      105.823      105.823      105.823  yes        no        drift only (base->L0)
+mtow.V75             252.69      251.954      251.954      251.954      251.954  yes        no        drift only (base->L0)
+mtow.Vmax           284.415      283.592      283.592      283.592      283.592  yes        no        drift only (base->L0)
+mtow.roc            6.56527      6.55244      6.55244      6.55244      6.55244  yes        no        drift only (base->L0)
+mtow.LD             11.8185      11.7775      11.7775      11.7775      11.7775  yes        no        drift only (base->L0)
+mtow.TOgrass            267          275          275          275          275  yes        no        drift only (base->L0)
+mtow.cgMAC          35.8518      35.8518      35.8518      35.8518      35.8518  yes        yes       unchanged
+mtow.sm              19.465       19.465       19.465       19.465       19.465  yes        yes       unchanged

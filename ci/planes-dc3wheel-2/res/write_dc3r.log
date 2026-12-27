@@ -1,2 +1,32 @@
 ### 2026-12-27T15:20:30Z on 1f54c4e357063b27a04859c06bb21b45ba1330f2 (v4, throwaway worktree, never committed)
 ### node tools/_realband_check.js --write --only="dc3r:empty,height,min.mass,min.Vs,min.V75,min.Vmax,min.roc,min.LD,min.TOgrass,min.cgMAC,min.sm,typ.mass,typ.Vs,typ.V75,typ.Vmax,typ.roc,typ.LD,typ.TOgrass,typ.cgMAC,typ.sm,mtow.Vs,mtow.V75,mtow.Vmax,mtow.roc,mtow.LD,mtow.TOgrass,mtow.cgMAC,mtow.sm" --reason="a drift on master between 30bc6dbc9c and d280d41971 (23 Dec; the baseline rows were taken on a stale core 4b34c3499d; cause being bisected - not COWL-FRAME, which reads identical) + PLANES-TWBIG c17aa84f8e (b11: the tail wheel flown at its drawn 0.385 m)"
+wrote 28 figures:
+  dc3r empty 7889.45 -> 7897.94
+  dc3r height 5.48791 -> 5.40006
+  dc3r min.mass 8684.49 -> 8692.98
+  dc3r min.Vs 108.488 -> 108.914
+  dc3r min.V75 317.739 -> 312.881
+  dc3r min.Vmax 353.28 -> 348.088
+  dc3r min.roc 11.0456 -> 10.7847
+  dc3r min.LD 14.6824 -> 14.3297
+  dc3r min.TOgrass 208 -> 214
+  dc3r min.cgMAC 57.223 -> 57.4504
+  dc3r min.sm 11.0479 -> 10.8353
+  dc3r typ.mass 9419.53 -> 9428.02
+  dc3r typ.Vs 113.032 -> 113.425
+  dc3r typ.V75 316.648 -> 311.75
+  dc3r typ.Vmax 352.564 -> 347.342
+  dc3r typ.roc 9.96016 -> 9.72444
+  dc3r typ.LD 14.6824 -> 14.3297
+  dc3r typ.TOgrass 229 -> 235
+  dc3r typ.cgMAC 56.1048 -> 56.3156
+  dc3r typ.sm 12.3029 -> 12.0339
+  dc3r mtow.Vs 125.116 -> 124.894
+  dc3r mtow.V75 312.755 -> 307.917
+  dc3r mtow.Vmax 349.993 -> 344.813
+  dc3r mtow.roc 7.54929 -> 7.45422
+  dc3r mtow.LD 14.6824 -> 14.3297
+  dc3r mtow.TOgrass 345 -> 365
+  dc3r mtow.cgMAC 60.1865 -> 60.3691
+  dc3r mtow.sm 6.25998 -> 6.07245
+## write exit 0

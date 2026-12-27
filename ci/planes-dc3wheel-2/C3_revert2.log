@@ -1,0 +1,4 @@
+Auto-merging flyDiy/src/core/30_solver.js
+[detached HEAD 54d6c0747] Revert "Merge claude/slipball-1 (Pilot/Game): B17 - the slip ball is an accelerometer, the apparent gravity across the body (Brutus-4 v2, REDS: every FAIL row base)"
+ Date: Sun Dec 27 15:25:02 2026 +0000
+ 3 files changed, 4 insertions(+), 17 deletions(-)
