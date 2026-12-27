@@ -1,5 +1,5 @@
 # JOB fc-bootbisect-1 (* A0 REDS, A0 27 Dec): WHICH MERGE adds the boot rise boot/garage:aircraft/world.terrainH 2948 -> 3136 (and world.grHeight 502 -> 542) on the Cub. A node census, no browser: node tools/_framecost_check.js --census cub > p_<sha8>.json (~3-5 min a build).
-# GOOD = 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 (expect 2948 / 502). BAD = 4d9dceeeb906bd21095ee9be6b35cc4225ed1cac (expect 3136 / 542). The first-parent points between them, in order:
+# A0 27 Dec 13:2x, Assist census on 3e08ce89ef (live + GROUND-CEIL): garage:aircraft terrainH 2952, grHeight 505 -> GROUND-CEIL owns +4/+3; the other +184/+37 come LATER. LOW = P1 3e08ce89ef270f3a27bcd5ed2f4d166c14bb66fb (expect ~2952 / 505). BAD = 4d9dceeeb906bd21095ee9be6b35cc4225ed1cac (expect 3136 / 542). The first-parent points between them, in order:
 #   P1 3e08ce89ef270f3a27bcd5ed2f4d166c14bb66fb Merge claude/ready/groundceil-1 (Perf Lead): GROUND-CEIL - the tight p
 #   P2 f01458b840baaee41f001c08c8d4586e69c9906f Merge claude/ready/garage-picaddr-1 (Garage): PICADDR - the lists' pic
 #   P3 b143c9e4928fe6f3ad0f65de0943bb9653bf478b Merge claude/ready/garage-picheal-1 (Garage): PICHEAL - every way a pl
@@ -23,6 +23,6 @@
 #   P21 82f91cb086c0d9bb8a96b32d31239e3d6929e12a Merge claude/planes-pics-twbig-2 (Planes): the DC-3 (cand) and Twin Ot
 #   P22 4d9dceeeb906bd21095ee9be6b35cc4225ed1cac Merge claude/ready/planes-noseanchor-1-2 (fleet fixes): NOSE-ANCHOR - 
 # Per point: git checkout -f <sha>; HEAD check; node tools/build.js (testing only); node tools/_framecost_check.js --census cub > ci/fc-bootbisect-1/p_<sha8>.json; read the two boot rows (garage:aircraft terrainH and grHeight) out of the JSON and print "P<i> <sha8> terrainH=<n> grHeight=<n>".
-# FIRST the two ends (confirm 2948/502 and 3136/542 on THIS harness; if the ends don't differ, STOP and push that), THEN binary search over P1..P22 (~5 points). If terrainH and grHeight flip at DIFFERENT points, find both.
+# FIRST the two ends: P1 3e08 and BAD 4d9d (confirm ~2952/505 and ~3136/542 on THIS harness; if the ends don't differ, STOP and push that), THEN binary search over P2..P22 (~5 points). If terrainH and grHeight flip at DIFFERENT points, find both.
 # At the end: node tools/_framecost_check.js --compare p_<last good>.json p_<first bad>.json  (all counts that differ), pushed.
 # out=claude/ci-results-fc-bootbisect-1: push after EVERY point. NO HELPER, OWN CONTAINER. Never a FRAMECOST_QUERY (hold the defaults equal).
