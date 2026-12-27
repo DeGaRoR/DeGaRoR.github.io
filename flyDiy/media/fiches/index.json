@@ -3752,15 +3752,15 @@
   },
   "list:50": {
    "name": "Cessna 172",
-   "file": "Cessna 172",
-   "listFile": "builds/cessna172r_2026-11-08.json",
+   "file": "Cessna 172 nose 3b",
+   "listFile": "builds/cessna172r_2026-12-26.json",
    "listRow": "list:50",
    "data": {
     "name": "Cessna 172",
     "reg": "T-RUEX",
     "dims": {
      "span": 11.02,
-     "length": 8,
+     "length": 7.89,
      "height": 3.11
     },
     "wings": 1,
@@ -3770,18 +3770,18 @@
     "nEngines": 1,
     "seats": 4,
     "specs": {
-     "empty": 716.9456789104324,
-     "allUp": 1069.5856789104314,
-     "Vs": 25.803451719117817,
-     "VCruise": 53.4,
-     "climb": 3.6399426659350005,
-     "TORun": 407,
+     "empty": 715.4039245780775,
+     "allUp": 1068.0439245780772,
+     "Vs": 25.788430354388264,
+     "VCruise": 53.5,
+     "climb": 3.6554018372766035,
+     "TORun": 408,
      "engine": "custom Flat (boxer) 4-cyl 5.9 L",
      "propD": 1.905,
      "propBlades": 2,
-     "Vmax": 64.301,
-     "rangeKm": 1233.4,
-     "cost": 121824
+     "Vmax": 64.415,
+     "rangeKm": 1235.7,
+     "cost": 121723
     },
     "sea": false,
     "heroProp": "disc",
@@ -3793,8 +3793,8 @@
        "key": "fuselage",
        "name": "Fuselage",
        "cat": "structure",
-       "kg": 100.81,
-       "x": 1.803,
+       "kg": 100.37,
+       "x": 1.811,
        "payload": false
       },
       {
@@ -3825,7 +3825,7 @@
        "key": "mount",
        "name": "Engine mount",
        "cat": "engine",
-       "kg": 3.52,
+       "kg": 3.41,
        "x": -0.372,
        "payload": false
       },
@@ -3833,7 +3833,7 @@
        "key": "wings",
        "name": "Wings",
        "cat": "structure",
-       "kg": 136.42,
+       "kg": 136.35,
        "x": 1.289,
        "payload": false
       },
@@ -3841,7 +3841,7 @@
        "key": "bracing",
        "name": "Struts & bracing",
        "cat": "structure",
-       "kg": 32.81,
+       "kg": 32.74,
        "x": 1.154,
        "payload": false
       },
@@ -3849,7 +3849,7 @@
        "key": "tail",
        "name": "Tail",
        "cat": "structure",
-       "kg": 26.85,
+       "kg": 26.84,
        "x": 5.602,
        "payload": false
       },
@@ -3857,7 +3857,7 @@
        "key": "gearMain",
        "name": "Main gear",
        "cat": "gear",
-       "kg": 34.72,
+       "kg": 34.67,
        "x": 1.416,
        "payload": false
       },
@@ -3865,8 +3865,8 @@
        "key": "gearAux",
        "name": "Nose gear",
        "cat": "gear",
-       "kg": 12.78,
-       "x": -0.195,
+       "kg": 12.67,
+       "x": -0.192,
        "payload": false
       },
       {
@@ -3921,15 +3921,15 @@
        "key": "outfit",
        "name": "Cowl, windows, controls",
        "cat": "outfit",
-       "kg": 50.95,
-       "x": 0.656,
+       "kg": 50.45,
+       "x": 0.659,
        "payload": false
       },
       {
        "key": "furnish",
        "name": "Seats & trim",
        "cat": "interior",
-       "kg": 98.06,
+       "kg": 97.97,
        "x": 1.514,
        "payload": false
       },
@@ -3937,8 +3937,8 @@
        "key": "paint",
        "name": "Paint",
        "cat": "finish",
-       "kg": 6.96,
-       "x": 2.257,
+       "kg": 6.95,
+       "x": 2.259,
        "payload": false
       },
       {
@@ -3950,48 +3950,48 @@
        "payload": true
       }
      ],
-     "M": 1069.49,
-     "cg": 1.0899,
+     "M": 1068.03,
+     "cg": 1.0909,
      "steps": [
       [
        "empty",
        {
-        "m": 716.85,
-        "x": 1.0199
+        "m": 715.39,
+        "x": 1.0212
        }
       ],
       [
        "+ crew",
        {
-        "m": 876.85,
-        "x": 1.0431
+        "m": 875.39,
+        "x": 1.0442
        }
       ],
       [
        "+ fuel",
        {
-        "m": 1029.49,
-        "x": 1.0623
+        "m": 1028.03,
+        "x": 1.0634
        }
       ],
       [
        "+ cargo",
        {
-        "m": 1069.49,
-        "x": 1.0899
+        "m": 1068.03,
+        "x": 1.0909
        }
       ]
      ],
      "noFuel": {
-      "m": 916.85,
-      "x": 1.0761
+      "m": 915.39,
+      "x": 1.0773
      },
-     "mtow": 1229.5,
+     "mtow": 1228,
      "bal": {
-      "npX": 1.4079,
+      "npX": 1.4097,
       "cBar": 1.496,
-      "sm": 0.2125,
-      "cgX": 1.0899
+      "sm": 0.2131,
+      "cgX": 1.0909
      },
      "bands": {
       "comfy": 0.05,
@@ -4006,7 +4006,7 @@
      ],
      "v": 1
     },
-    "price": 140100
+    "price": 140000
    },
    "pics": {
     "hero": "list_50/hero.webp",
