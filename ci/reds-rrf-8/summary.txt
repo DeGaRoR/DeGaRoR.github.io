@@ -1,5 +1,4 @@
 reds-rrf-8 on 3774b173dfda0b20123646bda30abf49dc4914f7 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 14 of 14 lines done; updated 00:46:23Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
@@ -80,3 +79,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   FLIGHTSCRIPT SKIPPED-BROWSER
 
 counts so far: PASS 59 / FAIL 4 / NO VERDICT 0 / SKIPPED 1
+REDS RRF 8 DONE: PASS 59 / FAIL 4 / NO VERDICT 0 (SKIPPED 1)

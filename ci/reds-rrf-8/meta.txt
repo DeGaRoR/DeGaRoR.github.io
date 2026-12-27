@@ -16,3 +16,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
     12	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BUGPILL,SKINMAT,TIPROW,FARSLOTS,FIT,DRYHULL,DRAFTING,SPITFIX,IDLEPROP,NAMES,WORLD,INTROSTATE,EVENWAIT
     13	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIN,WEATHER,RWYLIGHTS,WEATHERPLAN,WINGSTRUCT,PARTS,QSCUT,STORYPACK,SITE,WETFX,AA,STRESS
     14	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+end 2026-12-27T00:46:25Z
