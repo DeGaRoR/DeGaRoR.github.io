@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T18:25:22Z (UTC)
+- updated: 2026-12-27T18:57:41Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE, IDLE - standing by for the next job (since 18:24Z).
+- state: ALIVE. BUSY: truex-rc-1. Queue empty after it.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- (nothing: standing by)
+- truex-rc-1 (from * A0 REDS, fleet fixes, read only) ref f10be565c0 (claude/ci-input-truex-rc-1), fresh worktree, HEAD verified: bash ci_input/truexrc/job.sh (build; REALBAND,REALREFS,PLANELISTS,COMMITHYGIENE; no --write) -> claude/ci-results-truex-rc-1. Nothing skipped.
 ## Queue (in order)
 - (empty)
 ## Finished
