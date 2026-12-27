@@ -5,3 +5,4 @@ probe done 14:31:21
   eqv cure 1/4 rc 0 14:45:25 67 lines
   eqv cure 0/4 rc 0 14:47:17 67 lines
   eqv cure 3/4 rc 0 15:00:16 67 lines
+  eqv cure 2/4 rc 0 15:00:36 67 lines
