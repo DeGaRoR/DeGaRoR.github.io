@@ -1,7 +1,16 @@
-RUNNING discfree-1: step 3 done
+RUNNING discfree-1: step 4 done
 HEAD 11e4f12a194fb3df7767837ee9a87833df3d7bf5 (claude/discfree-1; parent d33acdc92a)
 
 step 1 (COMMITHYGIENE, before the build): exit 0; GATE COMMITHYGIENE: PASS
 step 2 (build): exit 0
 step 3 (_fades_check.js --selftest): exit 0; GATE FADES: PASS
-  mutant / INERT lines, word for word:
+  mutant lines, word for word:
+    ok   6 selftest: drop a no-op is red  (build 2: LIVE holds a disc of a dropped model (model1))
+    ok   6 selftest: the shift without forget is red  (a disc LIVE let go of still holds its raster (model0))
+    ok   6 selftest: the swap's call gone is red  (app.js's model swap does not drop the discs of a model no cache holds, before the new build)
+    (3 mutants, each red; none INERT: no line of the selftest says INERT)
+step 4 (FADES,PLANEFICHE,UISMOKE,GARAGEFIRST): exit 0
+  FADES | GATE FADES: PASS
+  PLANEFICHE | GATE PLANEFICHE: PASS
+  UISMOKE | GATE UISMOKE: PASS
+  GARAGEFIRST | GATE GARAGEFIRST: PASS
