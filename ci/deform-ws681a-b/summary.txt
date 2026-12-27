@@ -1,4 +1,4 @@
-PARTIAL (careful seconds done; the referee, then eqv) deform-ws681a-b
+DONE deform-ws681a-b
 HEAD 52cfefe6f2 parent b26670a200
 build A rc 0 22:14:06 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
 build W rc 0 22:14:09 solver 3e2c4a02f978a8943dbf6373a68ef1528c8e223b
@@ -6,6 +6,19 @@ build base rc 0 22:14:12 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
   careful base rc 0 22:14:13
   careful A rc 0 22:14:14
   careful W rc 0 22:14:15
+  referee done 22:21:14
+  eqv base 0/4 rc 0 22:21:14 12 lines
+  eqv base 1/4 rc 0 22:21:14 12 lines
+  eqv base 3/4 rc 0 22:21:15 12 lines
+  eqv base 2/4 rc 0 22:21:15 12 lines
+  eqv A 1/4 rc 0 22:21:16 12 lines
+  eqv A 0/4 rc 0 22:21:16 12 lines
+  eqv A 3/4 rc 0 22:21:17 12 lines
+  eqv A 2/4 rc 0 22:21:17 12 lines
+  eqv W 1/4 rc 0 22:21:18 12 lines
+  eqv W 0/4 rc 0 22:21:18 12 lines
+  eqv W 2/4 rc 0 22:21:19 12 lines
+  eqv W 3/4 rc 0 22:21:19 12 lines
 == careful_base
 {"plane":"DC-3","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
 {"plane":"DC-3","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
@@ -39,3 +52,89 @@ build base rc 0 22:14:12 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
 {"plane":"Cub","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
 {"plane":"Cub","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
 {"done":true}
+== referee (base -> cand: the first differing step)
+cub/trunk25/0 base DUMP rc 1 Node.js v22.24.0
+cub/trunk25/0 A DUMP rc 1 Node.js v22.24.0
+cub/trunk25/0 W DUMP rc 1 Node.js v22.24.0
+cub/trunk25/0 base -> A: node:fs:560
+cub/trunk25/0 base -> W: node:fs:560
+cub/trunk25/1 base DUMP rc 1 Node.js v22.24.0
+cub/trunk25/1 A DUMP rc 1 Node.js v22.24.0
+cub/trunk25/1 W DUMP rc 1 Node.js v22.24.0
+cub/trunk25/1 base -> A: node:fs:560
+cub/trunk25/1 base -> W: node:fs:560
+cub/trunk0/0 base DUMP rc 1 Node.js v22.24.0
+cub/trunk0/0 A DUMP rc 1 Node.js v22.24.0
+cub/trunk0/0 W DUMP rc 1 Node.js v22.24.0
+cub/trunk0/0 base -> A: node:fs:560
+cub/trunk0/0 base -> W: node:fs:560
+cub/trunk0/1 base DUMP rc 1 Node.js v22.24.0
+cub/trunk0/1 A DUMP rc 1 Node.js v22.24.0
+cub/trunk0/1 W DUMP rc 1 Node.js v22.24.0
+cub/trunk0/1 base -> A: node:fs:560
+cub/trunk0/1 base -> W: node:fs:560
+metal/trunk0/0 base DUMP rc 1 Node.js v22.24.0
+metal/trunk0/0 A DUMP rc 1 Node.js v22.24.0
+metal/trunk0/0 W DUMP rc 1 Node.js v22.24.0
+metal/trunk0/0 base -> A: node:fs:560
+metal/trunk0/0 base -> W: node:fs:560
+metal/trunk0/1 base DUMP rc 1 Node.js v22.24.0
+metal/trunk0/1 A DUMP rc 1 Node.js v22.24.0
+metal/trunk0/1 W DUMP rc 1 Node.js v22.24.0
+metal/trunk0/1 base -> A: node:fs:560
+metal/trunk0/1 base -> W: node:fs:560
+metal/nosein base DUMP rc 1 Node.js v22.24.0
+metal/nosein A DUMP rc 1 Node.js v22.24.0
+metal/nosein W DUMP rc 1 Node.js v22.24.0
+metal/nosein base -> A: node:fs:560
+metal/nosein base -> W: node:fs:560
+softShell/flex base -> A: IDENTICAL  armed ref 774 / cand 774  ms 3406 / 2941
+softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 3406 / 2999
+c172/land/a base -> A: IDENTICAL  armed ref 7 / cand 7  ms 15900 / 16173
+c172/land/a base -> W: IDENTICAL  armed ref 7 / cand 7  ms 15900 / 15980
+c172/land/b base -> A: IDENTICAL  armed ref 3 / cand 3  ms 14951 / 15312
+c172/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 14951 / 15256
+c172/land/c base -> A: IDENTICAL  armed ref 26 / cand 22  ms 13952 / 14201
+c172/land/c base -> W: IDENTICAL  armed ref 26 / cand 22  ms 13952 / 13644
+cub/land/a base -> A: IDENTICAL  armed ref 0 / cand 0  ms 7914 / 8055
+cub/land/a base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7914 / 9445
+cub/land/b base -> A: IDENTICAL  armed ref 3 / cand 3  ms 7915 / 7745
+cub/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 7915 / 7594
+cub/land/c base -> A: IDENTICAL  armed ref 0 / cand 0  ms 7503 / 7319
+cub/land/c base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7503 / 7421
+dc3/land/a base -> A: IDENTICAL  armed ref 8 / cand 8  ms 17654 / 16703
+dc3/land/a base -> W: IDENTICAL  armed ref 8 / cand 8  ms 17654 / 17390
+dc3/land/b base -> A: IDENTICAL  armed ref 3656 / cand 75  ms 26686 / 16630
+dc3/land/b base -> W: IDENTICAL  armed ref 3656 / cand 75  ms 26686 / 18265
+dc3/land/c base -> A: IDENTICAL  armed ref 3656 / cand 70  ms 25045 / 14407
+dc3/land/c base -> W: IDENTICAL  armed ref 3656 / cand 70  ms 25045 / 15313
+== eqv base vs A
+base vs A: rows 0 / 0 | identical 0 | differ 0 (crash: a little 0, NOT a little 0)
+  FAIL ROWS: base 0 / A 0 of 264 expected: a crashed shard is red, never identical
+== eqv base vs W
+base vs W: rows 0 / 0 | identical 0 | differ 0 (crash: a little 0, NOT a little 0)
+  FAIL ROWS: base 0 / W 0 of 264 expected: a crashed shard is red, never identical
+== eqv_A_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_A_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_A_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_A_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_W_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_W_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_W_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_W_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs

@@ -5,3 +5,16 @@ build base rc 0 22:14:12 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
   careful base rc 0 22:14:13
   careful A rc 0 22:14:14
   careful W rc 0 22:14:15
+  referee done 22:21:14
+  eqv base 0/4 rc 0 22:21:14 12 lines
+  eqv base 1/4 rc 0 22:21:14 12 lines
+  eqv base 3/4 rc 0 22:21:15 12 lines
+  eqv base 2/4 rc 0 22:21:15 12 lines
+  eqv A 1/4 rc 0 22:21:16 12 lines
+  eqv A 0/4 rc 0 22:21:16 12 lines
+  eqv A 3/4 rc 0 22:21:17 12 lines
+  eqv A 2/4 rc 0 22:21:17 12 lines
+  eqv W 1/4 rc 0 22:21:18 12 lines
+  eqv W 0/4 rc 0 22:21:18 12 lines
+  eqv W 2/4 rc 0 22:21:19 12 lines
+  eqv W 3/4 rc 0 22:21:19 12 lines

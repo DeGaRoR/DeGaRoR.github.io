@@ -34,3 +34,22 @@ metal/nosein W DUMP rc 1 Node.js v22.24.0
 metal/nosein base -> A: node:fs:560
 metal/nosein base -> W: node:fs:560
 softShell/flex base -> A: IDENTICAL  armed ref 774 / cand 774  ms 3406 / 2941
+softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 3406 / 2999
+c172/land/a base -> A: IDENTICAL  armed ref 7 / cand 7  ms 15900 / 16173
+c172/land/a base -> W: IDENTICAL  armed ref 7 / cand 7  ms 15900 / 15980
+c172/land/b base -> A: IDENTICAL  armed ref 3 / cand 3  ms 14951 / 15312
+c172/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 14951 / 15256
+c172/land/c base -> A: IDENTICAL  armed ref 26 / cand 22  ms 13952 / 14201
+c172/land/c base -> W: IDENTICAL  armed ref 26 / cand 22  ms 13952 / 13644
+cub/land/a base -> A: IDENTICAL  armed ref 0 / cand 0  ms 7914 / 8055
+cub/land/a base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7914 / 9445
+cub/land/b base -> A: IDENTICAL  armed ref 3 / cand 3  ms 7915 / 7745
+cub/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 7915 / 7594
+cub/land/c base -> A: IDENTICAL  armed ref 0 / cand 0  ms 7503 / 7319
+cub/land/c base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7503 / 7421
+dc3/land/a base -> A: IDENTICAL  armed ref 8 / cand 8  ms 17654 / 16703
+dc3/land/a base -> W: IDENTICAL  armed ref 8 / cand 8  ms 17654 / 17390
+dc3/land/b base -> A: IDENTICAL  armed ref 3656 / cand 75  ms 26686 / 16630
+dc3/land/b base -> W: IDENTICAL  armed ref 3656 / cand 75  ms 26686 / 18265
+dc3/land/c base -> A: IDENTICAL  armed ref 3656 / cand 70  ms 25045 / 14407
+dc3/land/c base -> W: IDENTICAL  armed ref 3656 / cand 70  ms 25045 / 15313

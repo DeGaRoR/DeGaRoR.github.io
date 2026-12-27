@@ -1,0 +1,2 @@
+base vs W: rows 0 / 0 | identical 0 | differ 0 (crash: a little 0, NOT a little 0)
+  FAIL ROWS: base 0 / W 0 of 264 expected: a crashed shard is red, never identical
