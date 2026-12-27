@@ -1,0 +1,7 @@
+ref: claude/perf-ws681-3
+sha: 4a5cce514ecaa3c51cf73086686fc934dc1355d4
+base tried: 5297af921ae36db1845174202d53954f58ccf2ec (STANDYIELD)
+cmd: node tools/build.js; GATES_CORE=1 run_gates.js --only=ARMLOAD,STANDYIELD / FLATPOST,BEAMSIMD,DMGOCCUPANT --jobs=3 --no-build; run_gates.js --only=DMGHULL,DMGPLOUGH --jobs=3 --no-build
+start: 2026-12-27T06:26:15Z
+end: 2026-12-27T11:26:49Z
+node: v22.24.0

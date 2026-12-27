@@ -1,0 +1,39 @@
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 30 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 60 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 90 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 120 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 150 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 180 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 210 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 240 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 270 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 300 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 330 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 360 s
+[run_gates] 1/3 jobs done · running FLATPOST 27 s, BEAMSIMD 27 s
+[run_gates] 1/3 jobs done · running FLATPOST 57 s, BEAMSIMD 57 s
+[run_gates] 1/3 jobs done · running FLATPOST 87 s, BEAMSIMD 87 s
+[run_gates] 1/3 jobs done · running FLATPOST 117 s, BEAMSIMD 117 s
+[run_gates] 1/3 jobs done · running FLATPOST 147 s, BEAMSIMD 147 s
+[run_gates] 1/3 jobs done · running FLATPOST 177 s, BEAMSIMD 177 s
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+=== FLATPOST ===
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+=== DMGOCCUPANT ===
+  Cub, the rear seat filled taxi: Unharmed | far473: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Light injuries
+  (wall 363 s)
+GATE DMGOCCUPANT: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   200.3 s
+FLATPOST  PASS   193.7 s
+DMGOCCUPANT PASS   363.3 s
+total            757.3 s
+wall             563.7 s  (jobs 3)
+
+BATTERY: PASS

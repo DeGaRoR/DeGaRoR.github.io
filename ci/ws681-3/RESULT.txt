@@ -1,15 +1,8 @@
-ws681-3 (RUNNING): claude/perf-ws681-3 = 4a5cce514ecaa3c51cf73086686fc934dc1355d4 (on claude/ready/deform-spawngrace-2 = 5297af921). Build OK, local only
-(a708737699a7). GATE ARMLOAD: FAIL, 1 row (armload_4a5cce5.log line 20), the same as b301fad's:
-  "FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded" - the Cub (b) (the NASA point) armed 1800 / 1800 new and old.
-  Every case's bit row PASSES with the same hashes as b301fad (C172R a dc831a75a69b8bed ... DC-3 c 114d23957e55bdc5); the mutant differs 9 of 9.
-  Why the Cub (b) stays armed (from b301fad's count core, ci/ws681-2/cub_b_member.txt): the load pass, member #137 wing WR-S1TR, whole, at 0.544 of its
-  compression cap on 3595 of 3600 frames - the wreck rests on that wing.
-STANDYIELD (4 shards) is running; then FLATPOST, BEAMSIMD, DMGOCCUPANT, DMGHULL, DMGPLOUGH.
-
-GATE STANDYIELD (4 shards) at 4a5cce5: FAIL, shard 2 of 4 (3 PASS), 2 rows (armload_standyield_4a5cce5.log lines 154, 156):
-  "FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)"
-  "FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)"
-  (the first yield at 3.08 s: just past SPAWN-GRACE's 3 s.) Running now: STANDYIELD on Deform's base 5297af921 alone, to tell whether WS-681 brings it.
-
-STANDYIELD on Deform's base 5297af921 (built here, 12cf951eb39c): FAIL, the same shard, the SAME 2 rows word for word (standyield_base_5297af9.log lines
-132, 134; sorted diff of the red rows: 0 lines). The Twin Otter v2 parked red is the base's, not WS-681's.
+ws681-3 FINAL: FAIL. claude/perf-ws681-3 = 4a5cce514ecaa3c51cf73086686fc934dc1355d4 (WS-681's three commits on claude/ready/deform-spawngrace-2 = 5297af921).
+Build OK, local only (a708737699a7). Seven gates asked; 5 PASS, 2 FAIL:
+  ARMLOAD     FAIL  1 row, the same as b301fad's: "the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded" - the Cub (b), the
+                    NASA point, stays armed 1800 / 1800 by the load pass (member #137 wing WR-S1TR, whole, at 0.544 of its compression cap: the wreck lies
+                    on that wing; ci/ws681-2/cub_b_member.txt). Every bit row PASSES with b301fad's hashes; the mutant differs 9 of 9.
+  STANDYIELD  FAIL  shard 2 of 4: "list:128 twin_otter_v2_2026-12-24.json [raw] / [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first
+                    ENGL-MNTL (fus) at 3.08 s)". THE BASE'S RED: Deform's 5297af921 alone gives the same 2 rows word for word (standyield_base_5297af9.log).
+  FLATPOST, BEAMSIMD, DMGOCCUPANT, DMGHULL, DMGPLOUGH: PASS.

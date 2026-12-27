@@ -1,0 +1,35 @@
+JOB ws681-3
+GATE ARMLOAD: FAIL
+GATE STANDYIELD: PASS
+GATE STANDYIELD: FAIL (2)
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE DMGHULL: PASS
+GATE DMGPLOUGH: PASS
+GATE BEAMSIMD: PASS
+GATE FLATPOST: PASS
+GATE DMGOCCUPANT: PASS
+FAIL rows (verbatim):
+  FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+times:
+──────── summary ────────
+ARMLOAD   FAIL   570.3 s
+STANDYIELD FAIL   684.2 s  [4 shards]
+total           1254.5 s
+wall            2365.2 s  (jobs 3)
+──────── summary ────────
+DMGHULL   PASS   167.5 s
+DMGPLOUGH PASS   120.5 s
+total            288.0 s
+wall             288.0 s  (jobs 3)
+──────── summary ────────
+BEAMSIMD  PASS   200.3 s
+FLATPOST  PASS   193.7 s
+DMGOCCUPANT PASS   363.3 s
+total            757.3 s
+wall             563.7 s  (jobs 3)
+exit: 1
+sha: 4a5cce514ecaa3c51cf73086686fc934dc1355d4
+build: a708737699a7 (local only)

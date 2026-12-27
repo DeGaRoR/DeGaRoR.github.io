@@ -1,0 +1,242 @@
+[run_gates] 0/5 jobs done · running ARMLOAD 30 s, STANDYIELD/0 30 s
+[run_gates] 0/5 jobs done · running ARMLOAD 60 s, STANDYIELD/0 60 s
+[run_gates] 0/5 jobs done · running ARMLOAD 90 s, STANDYIELD/0 90 s
+[run_gates] 0/5 jobs done · running ARMLOAD 120 s, STANDYIELD/0 120 s
+[run_gates] 0/5 jobs done · running ARMLOAD 150 s, STANDYIELD/0 150 s
+[run_gates] 0/5 jobs done · running ARMLOAD 180 s, STANDYIELD/0 180 s
+[run_gates] 0/5 jobs done · running ARMLOAD 210 s, STANDYIELD/0 210 s
+[run_gates] 0/5 jobs done · running ARMLOAD 240 s, STANDYIELD/0 240 s
+[run_gates] 0/5 jobs done · running ARMLOAD 270 s, STANDYIELD/0 270 s
+[run_gates] 0/5 jobs done · running ARMLOAD 300 s, STANDYIELD/0 300 s
+[run_gates] 0/5 jobs done · running ARMLOAD 330 s, STANDYIELD/0 330 s
+[run_gates] 0/5 jobs done · running ARMLOAD 360 s, STANDYIELD/0 360 s
+[run_gates] 0/5 jobs done · running ARMLOAD 390 s, STANDYIELD/0 390 s
+[run_gates] 0/5 jobs done · running ARMLOAD 420 s, STANDYIELD/0 420 s
+[run_gates] 0/5 jobs done · running ARMLOAD 450 s, STANDYIELD/0 450 s
+[run_gates] 0/5 jobs done · running ARMLOAD 480 s, STANDYIELD/0 480 s
+[run_gates] 0/5 jobs done · running ARMLOAD 510 s, STANDYIELD/0 510 s
+[run_gates] 0/5 jobs done · running ARMLOAD 541 s, STANDYIELD/0 541 s
+=== ARMLOAD ===
+ok   C172R (a) {sink:4.5,fwd:21.84246987012844,gap:0.02}: impact y241 b0, after 30 s y241 b0; every member new dc831a75a69b8bed / old dc831a75a69b8bed, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 6.01 / old 15.05, one run each; the mutant differs)
+  ok   C172R (b) {sink:7,fwd:18,gap:0.02}: impact y5214 b6, after 30 s y5214 b6; every member new c0e57d12aba90f66 / old c0e57d12aba90f66, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.11 / old 11.72, one run each; the mutant differs)
+  ok   C172R (c) {sink:7,fwd:0,gap:0.02}: impact y4782 b6, after 30 s y4782 b6; every member new 89e1805464aeb00b / old 89e1805464aeb00b, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.85 / old 12.67, one run each; the mutant differs)
+  ok   Cub (a) {sink:4.25,fwd:14.375656672173617,gap:0.02}: impact y48 b0, after 30 s y48 b0; every member new 8f77485e7bc19b45 / old 8f77485e7bc19b45, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 2.61 / old 6.35, one run each; the mutant differs)
+  ok   Cub (b) {sink:7,fwd:18,gap:0.02}: impact y1748 b17, after 30 s y1748 b17; every member new 0f6ed16f1d834268 / old 0f6ed16f1d834268, the counts the same
+         (positions the same; armed frames over the 30 s new 1800 / old 1800 of 1800; ms a step new 5.48 / old 5.15, one run each; the mutant differs)
+  ok   Cub (c) {sink:0,fwd:0,gap:1.5}: impact y1453 b16, after 30 s y1453 b16; every member new a2393944fbf94514 / old a2393944fbf94514, the counts the same
+         (positions the same; armed frames over the 30 s new 29 / old 1800 of 1800; ms a step new 1.93 / old 5.21, one run each; the mutant differs)
+  ok   DC-3 (a) {sink:4.25,fwd:30.671877192553726,gap:0.02}: impact y27 b0, after 30 s y27 b0; every member new fba758d9fd34d22f / old fba758d9fd34d22f, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 6.04 / old 14.67, one run each; the mutant differs)
+  ok   DC-3 (b) {sink:7,fwd:18,gap:0.02}: impact y9110 b33, after 30 s y9110 b33; every member new 6dbca9a8ab17d8bc / old 6dbca9a8ab17d8bc, the counts the same
+         (positions the same; armed frames over the 30 s new 60 / old 1800 of 1800; ms a step new 4.62 / old 12.49, one run each; the mutant differs)
+  ok   DC-3 (c) {sink:7,fwd:0,gap:0.02}: impact y10803 b6, after 30 s y10803 b6; every member new 114d23957e55bdc5 / old 114d23957e55bdc5, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.90 / old 13.06, one run each; the mutant differs)
+  FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded
+  ok   the load pass holds it: with the arm fraction at 2 the members leave the old rule's in 9 of 9 cases
+  ok   armFrame: a yield or a dent arms every frame only under params.armOld
+  ok   the scrape arms while the node slides or closes on the ground
+  (ms a step after the impact, new / old: C172R a 6.01/15.05, C172R b 4.11/11.72, C172R c 3.85/12.67, Cub a 2.61/6.35, Cub b 5.48/5.15, Cub c 1.93/5.21, DC-3 a 6.04/14.67, DC-3 b 4.62/12.49, DC-3 c 4.90/13.06)
+(569.9 s)
+GATE ARMLOAD: FAIL
+(exit code 1)
+[run_gates] 1/5 jobs done · running STANDYIELD/0 571 s
+[run_gates] 1/5 jobs done · running STANDYIELD/0 601 s
+[run_gates] 1/5 jobs done · running STANDYIELD/0 631 s
+[run_gates] 1/5 jobs done · running STANDYIELD/0 661 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 6 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 36 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 66 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 96 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 127 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 157 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 187 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 217 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 247 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 277 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 307 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 337 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 367 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 397 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 427 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 457 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 487 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 517 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 547 s
+[run_gates] 2/5 jobs done · running STANDYIELD/1 577 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 22 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 52 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 82 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 112 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 142 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 172 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 202 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 232 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 263 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 293 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 323 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 353 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 383 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 413 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 443 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 473 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 503 s
+[run_gates] 3/5 jobs done · running STANDYIELD/2 533 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 13 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 44 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 74 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 104 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 134 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 164 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 194 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 224 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 254 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 284 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 314 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 344 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 374 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 404 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 434 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 464 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 494 s
+[run_gates] 4/5 jobs done · running STANDYIELD/3 524 s
+=== STANDYIELD ===
+--- shard 0/4 (684.2 s) ---
+  ok     list:126 baron_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.92 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 0/4]
+GATE STANDYIELD: PASS
+--- shard 1/4 (584.7 s) ---
+STANDYIELD: 44 listed planes (the player lists, files present, not rides) [shard 1/4]
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [raw]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:2 jodel_2026-09-20_corrected.json [certificate]: a normal landing (1.0 m/s sink at V_S0 17.14 m/s) - 0 yields, 0 breaks
+  ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+  ok     list:11 camel_2026-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:11 camel_2026-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.99 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:53 ruckus_std_2026-11-09.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.49 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [raw]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:61 electric_trainer.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.97 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:13 stol_cub_showcase.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.80 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [raw]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:22 flydiy-build (4).json [certificate]: a normal landing (1.0 m/s sink at V_S0 18.77 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:85 archaeopteryx_2026-11-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.58 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:103 christen_eagle_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.34 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [raw]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:107 chinook_stol_2026-12-04.json [certificate]: a normal landing (1.0 m/s sink at V_S0 11.96 m/s) - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:123 blue_plane_2026-12-20.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.83 m/s) - 0 yields, 0 breaks
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+  ok     list:128 twin_otter_v2_2026-12-24.json [raw]: a normal landing (1.0 m/s sink at V_S0 26.70 m/s) - 0 yields, 0 breaks (first ENGL-MNTL (fus) at 12.12 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 9713 yields, 0 breaks (first ENGL-MNTL (fus) at 3.08 s)
+  ok     list:128 twin_otter_v2_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 26.70 m/s) - 0 yields, 0 breaks (first ENGL-MNTL (fus) at 12.12 s)
+  ok     every listed plane of this run was flown: 11 of 11 [shard 1/4]
+GATE STANDYIELD: FAIL (2)
+[stderr]
+SHARD 1/4: 11 of 44 heavy jobs
+(exit code 1)
+--- shard 2/4 (549.3 s) ---
+  ok     list:129 beaver_c-iyuk_2026-12-10.json [certificate]: a normal landing (1.0 m/s sink at V_S0 24.68 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 2/4]
+GATE STANDYIELD: PASS
+--- shard 3/4 (547.0 s) ---
+  ok     list:131 race_jojo_2026-12-24.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.83 m/s) - 0 yields, 0 breaks
+  ok     every listed plane of this run was flown: 11 of 11 [shard 3/4]
+GATE STANDYIELD: PASS
+
+──────── summary ────────
+ARMLOAD   FAIL   570.3 s
+STANDYIELD FAIL   684.2 s  [4 shards]
+total           1254.5 s
+wall            2365.2 s  (jobs 3)
+
+BATTERY: FAIL — never deliver red.
+[run_gates] 0/2 jobs done · running DMGHULL 30 s
+[run_gates] 0/2 jobs done · running DMGHULL 60 s
+[run_gates] 0/2 jobs done · running DMGHULL 90 s
+[run_gates] 0/2 jobs done · running DMGHULL 120 s
+[run_gates] 0/2 jobs done · running DMGHULL 150 s
+=== DMGHULL ===
+
+(42 runs in 167 s on 4 processes)
+GATE DMGHULL: PASS
+[run_gates] 1/2 jobs done · running DMGPLOUGH 13 s
+[run_gates] 1/2 jobs done · running DMGPLOUGH 43 s
+[run_gates] 1/2 jobs done · running DMGPLOUGH 73 s
+[run_gates] 1/2 jobs done · running DMGPLOUGH 103 s
+=== DMGPLOUGH ===
+
+(37 runs in 120 s on 4 processes)
+GATE DMGPLOUGH: PASS
+
+──────── summary ────────
+DMGHULL   PASS   167.5 s
+DMGPLOUGH PASS   120.5 s
+total            288.0 s
+wall             288.0 s  (jobs 3)
+
+BATTERY: PASS
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 30 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 60 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 90 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 120 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 150 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 180 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 210 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 240 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 270 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 300 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 330 s
+[run_gates] 0/3 jobs done · running DMGOCCUPANT 360 s
+[run_gates] 1/3 jobs done · running FLATPOST 27 s, BEAMSIMD 27 s
+[run_gates] 1/3 jobs done · running FLATPOST 57 s, BEAMSIMD 57 s
+[run_gates] 1/3 jobs done · running FLATPOST 87 s, BEAMSIMD 87 s
+[run_gates] 1/3 jobs done · running FLATPOST 117 s, BEAMSIMD 117 s
+[run_gates] 1/3 jobs done · running FLATPOST 147 s, BEAMSIMD 147 s
+[run_gates] 1/3 jobs done · running FLATPOST 177 s, BEAMSIMD 177 s
+=== BEAMSIMD ===
+  ok   Cessna 172, crash (495 members): two at a time 94f94a148ae42a70, flat 94f94a148ae42a70, plain 94f94a148ae42a70
+  ok   Cessna 172: the crash broke parts (54)
+GATE BEAMSIMD: PASS
+=== FLATPOST ===
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+=== DMGOCCUPANT ===
+  Cub, the rear seat filled taxi: Unharmed | far473: Unharmed | trunk0: Pilot Fatal injuries | trunk25: Pilot Light injuries
+  (wall 363 s)
+GATE DMGOCCUPANT: PASS
+
+──────── summary ────────
+BEAMSIMD  PASS   200.3 s
+FLATPOST  PASS   193.7 s
+DMGOCCUPANT PASS   363.3 s
+total            757.3 s
+wall             563.7 s  (jobs 3)
+
+BATTERY: PASS

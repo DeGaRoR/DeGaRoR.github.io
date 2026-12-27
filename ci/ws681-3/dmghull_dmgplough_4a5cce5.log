@@ -1,0 +1,25 @@
+[run_gates] 0/2 jobs done · running DMGHULL 30 s
+[run_gates] 0/2 jobs done · running DMGHULL 60 s
+[run_gates] 0/2 jobs done · running DMGHULL 90 s
+[run_gates] 0/2 jobs done · running DMGHULL 120 s
+[run_gates] 0/2 jobs done · running DMGHULL 150 s
+=== DMGHULL ===
+
+(42 runs in 167 s on 4 processes)
+GATE DMGHULL: PASS
+[run_gates] 1/2 jobs done · running DMGPLOUGH 13 s
+[run_gates] 1/2 jobs done · running DMGPLOUGH 43 s
+[run_gates] 1/2 jobs done · running DMGPLOUGH 73 s
+[run_gates] 1/2 jobs done · running DMGPLOUGH 103 s
+=== DMGPLOUGH ===
+
+(37 runs in 120 s on 4 processes)
+GATE DMGPLOUGH: PASS
+
+──────── summary ────────
+DMGHULL   PASS   167.5 s
+DMGPLOUGH PASS   120.5 s
+total            288.0 s
+wall             288.0 s  (jobs 3)
+
+BATTERY: PASS
