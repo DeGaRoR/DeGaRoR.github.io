@@ -150,3 +150,6 @@ GATE DERIVED: PASS
 ## exit 0
 ## DERIVED list:109
   GATE DERIVED: 1 aeroplanes, a process each
+  (W8: list:109 was killed by the stop, 16:2xZ; no verdict)
+## exit 137
+exit 137
