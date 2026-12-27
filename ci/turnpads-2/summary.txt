@@ -1,1 +1,12 @@
-RUNNING turnpads-2 (PERF-LEAD WORKER, started 2026-12-27T19:51:10Z; ref 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0, job text t28/turnpads-2.txt at 0cb68e783)
+RUNNING
+turnpads-2 on 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0 (claude/turnpads-test-4, parent d33acdc92a); node v22.24.0
+step1 exit 0
+build dc5628b42e4d (local only, never committed)
+
+GATE lines:
+
+SKIP rows:
+
+FAIL rows (whole):
+
+time table:
