@@ -1,1 +1,25 @@
-QUEUED 2026-12-27T07:23:29Z - reds-gcc-2 at [CLOUD] WORKER-9: starts when reds-gc-4's line 02 ends (DERIVED, 9 of 11 planes done), by A0 REDS's order. Ref 7867fcfd3bd1e019c5560d451d51222202397845 checked out in its own worktree (HEAD verified). SKIPPED under the node-only rule: DMGDETERMINISM (browser), DMGCERT (a wall-clock verdict, cacheMs < 50).
+RUNNING - IN PROGRESS (0 of 7 lines done) - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 2 (by [CLOUD] WORKER-9; ref 7867fcfd3bd1e019c5560d451d51222202397845, claude/ready/groundceil-1, built here, never committed)
+
+One row per gate: its own GATE line, then every FAIL row word for word. Skipped under this cloud runner's node-only rule (no browser, no wall-clock limit; its user's standing rule), taken out of their lines: DMGDETERMINISM drives a browser; DMGCERT has a verdict that judges a wall-clock time (needs a PC or box session): DMGCERT, DMGDETERMINISM.
+
+GROUNDCEIL         not run yet
+DMGUPLOAD          not run yet
+DMGGEAR            not run yet
+DMGDETERMINISM     SKIPPED-BROWSER (require('playwright'), chromium.launch)
+SKISEL             not run yet
+DMGWIND            not run yet
+DMGCLUSTERS        not run yet
+DMGCERT            SKIPPED-TIMING (a wall-clock verdict: 'computed once per build' needs cacheMs < 50, _dmg_cert_check.js:211)
+CONTACT            not run yet
+LINEUP             not run yet
+PREMRASTER         not run yet
+DMGHULL            not run yet
+DMGTYRE            not run yet
+DMGFALL            not run yet
+DMGPLOUGH          not run yet
+DMGSKIN            not run yet
+DMGCOMPOSITE       not run yet
+DMGINTEGRITY       not run yet
+DMGFABRIC          not run yet
+DMGNOSEOVER        not run yet
+DMGLOOK            not run yet

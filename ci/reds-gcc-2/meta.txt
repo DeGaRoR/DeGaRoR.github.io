@@ -1,0 +1,7 @@
+id: reds-gcc-2
+ref: 7867fcfd3bd1e019c5560d451d51222202397845 (claude/ready/groundceil-1 = GROUND-CEIL-3, A0's cut)
+list: claude/reds-full-jobs 665baf74c7 gcc/reds-gcc-2.txt
+start UTC: 2026-12-27T07:31:39Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+commands: each non-# line of the list, with bash from flyDiy/; the ids DMGDETERMINISM|DMGCERT are taken out of their --only lists (browser/timing: the cloud node-only rule)
