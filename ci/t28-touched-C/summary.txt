@@ -1,0 +1,40 @@
+RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 3 (shards counted one by one)
+SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
+
+== (hideck) hideck-1 a52d1ead75 on 919a153bca ==
+CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
+ATMO          not run yet
+FMIST         not run yet
+CLOUDGHOST    not run yet
+RAIN          not run yet
+PROGRAMS      not run yet
+SHADOWSKY     not run yet
+HANGARVIEW    not run yet
+ASSETS        not run yet
+
+== (ws565) ws565-b3-1 f024437eb0 on 833e9d6242 ==
+CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
+STOL          not run yet
+PILOT         SKIPPED-TIMING (check(... dtq < 40): 'the first ap.stol read' timed by two Date.now() reads, test_pilot.js:697)
+TAKEOFF       not run yet
+TAXICLEAR     not run yet
+GLIDE         not run yet
+PLAN          not run yet
+FLIGHTQ       not run yet
+DESTTO        not run yet
+ROUTE         not run yet
+SKISEL        not run yet
+DMGINST       not run yet
+DESIGNCHECK   not run yet
+DESIGNSIM     not run yet
+BENCH         not run yet
+APHONEST      not run yet
+ARCHETYPES    not run yet
+MUDLADDER     not run yet
+HULL          not run yet
+SEAPLANE      not run yet
+NAMES         not run yet
+PILOTS        not run yet
+
+-- steps --
+

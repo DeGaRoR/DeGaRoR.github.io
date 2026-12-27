@@ -1,0 +1,8 @@
+id: t28-touched-C (from * A0 REDS)
+list: claude/reds-full-jobs c9566c6a22 t28/touched-C.txt, run as written
+start UTC: 2026-12-27T19:09:10Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+per part: fresh detached worktree at the full SHA, HEAD check; cd flyDiy; node tools/build.js; node tools/run_gates.js --no-build --jobs=2 --verbose --only=<list minus SKIPPED-TIMING>
+SKIPPED-TIMING (node-only rule): CLIMATE (yes(R.ms < 6000), test_climate.js), PILOT (check(... dtq < 40) on two Date.now() reads, test_pilot.js:697)
+on a FAIL: node tools/run_gates.js --no-build --jobs=2 --verbose --only=<gate> alone on master d33acdc92add8539aa7f694afcf668b2d31b4bf0, own fresh worktree, built
