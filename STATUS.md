@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-27T06:35:50Z
+# WORKER-1 status, 2026-12-27T06:50:52Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -924,6 +924,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:22Z A0 REDS: reds-gc-1 (d589807ee) lines 1-4 pushed: BUILT FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js - before the build, as the README expects), COMMITHYGIENE PASS; DERIVED 10 of 11 PASS, list:126 Baron FAIL: the two modes differ on the drag walks - engNacAt -> 0.15 / 0.42 / 0.59: objects 1278/1278, DIFFER 461 / 479 / 479, crew runs in the ticks on 0/3 off 3/3 (3 failures). Line 5 (DMGCRASHUI) running; 23 lines to go.
 - 05:21Z A0 REDS: reds-gc-1 to line 9 (pushed): PASS 42 / FAIL 4 - BUILT (expected), DERIVED list:126 Baron, ALTIPORT FAIL in 3 shards (1)+(2)+(3): the user's Cub HOME > tw_skib final at 823.2 m MSL under the circuit height >= 946 m; the doctored arrival guard (calibration); Cub HOME > w11a obstacle: a node inside an obstacle on 8 steps; metal Cessna HOME > tw_ski off-strip (the landing roll left the box), > tw_skia faults off-strip (td sink 2.38, run 289), > tw_skib final at 850.8 m MSL; SKISARDENT FAIL (1): PACKED LANDING overran into the bank, 6073 member yields, run null. Line 10 (CABINFAR) running.
 - 06:35Z A0 REDS: picheal-1 taken (claude/ready/garage-picheal-1 c62230d6f; COMMITHYGIENE before the build, build, PICHEAL,PICADDR,PICFRESH,PLANETHUMB,UILAYER,PLANEFICHE --jobs=2; out claude/ci-results-picheal-1). NOTE: reds-plk-4 already ENDED at 02:30Z (REDS PLK 4 DONE 50/1/0); the list I am on is reds-gc-1 (line 20 of 28: LINEUP,DMGSCAR,RADIALDIV,TOUR) - so gc-1 gives way: it pauses when line 20 ends (PAUSED line + where, pushed), picheal-1 runs, then gc-1 goes on from line 21, then eg-2, fullt4-8. gc-1 so far PASS 93 / FAIL 4.
+- 06:50Z A0 REDS: order read - picheal-1 next, then gc-1, then eg-2. gc-1 was already running (since 03:06Z, line 20 of 28 now); per your picheal message (right after the line you are on) gc-1 pauses as soon as line 20 ends - its TOUR shards are 3 of 7 jobs done (RADIALDIV FAIL (2) there), maybe ~25 min - then picheal-1 starts at once, then gc-1 from line 21, then eg-2. Say if you want line 20 cut now instead (it would run again from its start).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
