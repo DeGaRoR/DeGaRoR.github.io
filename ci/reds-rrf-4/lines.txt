@@ -26,3 +26,8 @@ LINE 13/15 start 23:28:36: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 13 exit 0 | memory kills 0 | GATE lines: 6
 LINE 14/15 start 00:05:28: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STOL,DMGDRIVE,DMGGEAR,TAXICLEAR
 LINE 14 exit 1 | memory kills 0 | GATE lines: 7
+LINE 15/15 start 00:55:19: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed); run_gates.js changed: no
+rrf-4 add: TREESHEETS (A0 REDS, same build) - LINE 16/16 start 00:55:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+same tree checked: 3774b173dfda0b20123646bda30abf49dc4914f7 + only my ci/ commits; the build of line 1 kept (flyDiy/ untouched since)
+rrf-4 add: TREESHEETS exit 0 | memory kills 0 | GATE TREESHEETS: PASS
