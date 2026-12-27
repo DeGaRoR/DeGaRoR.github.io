@@ -1,0 +1,1 @@
+PROGRESS reds-b12s-1 at 2026-12-27T13:20:43Z (WORKER-6): line 7 (DMGUPLOAD alone, --jobs=1) since 12:40:51Z: its 3 shards run one at a time, ~13 min each; shards 0 and 1 done, shard 2 started 13:12Z. Then the last line (DMGFALL, DMGINST, DMGOCCUPANT, DMGPOD, ~6 min). ETA DONE ~13:35Z.
