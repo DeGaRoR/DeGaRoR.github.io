@@ -78,3 +78,49 @@
 04:20:21 21056       03:46  0.0 39660 node tools/_dmg_crash_ui_check.js
 04:20:52 21063       04:16  152 8035284 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_21056_worker.json --mode=worker
 04:20:52 21056       04:16  0.0 39660 node tools/_dmg_crash_ui_check.js
+04:21:22 21344       00:20  153 2085048 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_21056_inline.json --mode=inline
+04:21:22 21056       04:46  0.0 40116 node tools/_dmg_crash_ui_check.js
+04:21:52 21344       00:50  154 2702460 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_21056_inline.json --mode=inline
+04:21:52 21056       05:16  0.0 40116 node tools/_dmg_crash_ui_check.js
+04:22:22 21344       01:20  157 3385468 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_21056_inline.json --mode=inline
+04:22:22 21056       05:46  0.0 40116 node tools/_dmg_crash_ui_check.js
+04:24:01 12642       00:29 62.4 1636320 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:24:01 12633       00:29  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:24:31 12642       00:59 92.2 2076908 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:24:31 12633       00:59  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:25:02 12642       01:29  104 2453872 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:25:02 12633       01:29  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:25:32 12642       01:59  119 2681436 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:25:32 12633       01:59  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:26:02 12642       02:29  125 3318524 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:26:02 12633       02:29  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:26:32 12642       02:59  124 3442396 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:26:32 12633       02:59  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:27:02 12642       03:29  125 4112264 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:27:02 12633       03:29  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:27:32 12642       03:59  133 4732416 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:27:32 12633       03:59  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:28:02 12642       04:29  134 5183700 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:28:02 12633       04:30  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:28:32 12642       04:59  140 7681392 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:28:32 12633       05:00  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:29:02 12642       05:29  138 7881956 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:29:02 12633       05:30  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:29:32 12642       05:59  137 7939736 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:29:32 12633       06:00  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:30:02 12642       06:29  137 7991056 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:30:02 12633       06:30  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:30:32 12642       06:59  136 7999332 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:30:32 12633       07:00  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:31:02 12642       07:29  136 8074768 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:31:02 12633       07:30  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:31:32 12642       07:59  136 8078048 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:31:32 12633       08:00  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:32:02 12642       08:29  135 8078652 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_worker.json --mode=worker
+04:32:02 12633       08:30  0.0 37804 node tools/_dmg_crash_ui_check.js
+04:32:32 12995       00:16  136 1739164 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_inline.json --mode=inline
+04:32:32 12633       09:00  0.0 38288 node tools/_dmg_crash_ui_check.js
+04:33:02 12995       00:46  151 2388892 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_inline.json --mode=inline
+04:33:02 12633       09:30  0.0 38288 node tools/_dmg_crash_ui_check.js
+04:33:32 12995       01:16  151 2639232 /opt/node22/bin/node --max-old-space-size=6000 /workspace/b12_wt/flyDiy/tools/_dmg_crash_ui_check.js --child=1 --out=/tmp/dmgcrashui_12633_inline.json --mode=inline
+04:33:32 12633       10:00  0.0 38288 node tools/_dmg_crash_ui_check.js
