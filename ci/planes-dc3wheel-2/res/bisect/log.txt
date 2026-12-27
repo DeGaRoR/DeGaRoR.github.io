@@ -1,3 +1,4 @@
 PC-6 BISECT start 2026-12-27T15:26:27Z: 57 first-parent commits after CF1 d4c6a89cf8 up to B0 d280d41971 (git log --first-parent d4c6a89cf8..d280d41971); good = CF1's pc6 cases (L/D 11.8185), bad = B0's (11.7775); the test: the pc6 --quick cases (Vs V75 Vmax roc LD TOgrass at min/typ/mtow) equal to one or the other, exactly
   [27/57] b99c86aa45 23 20:59 brutus-1: merge planes-ws498-1 (34c7780b5): pc6 typ L/D 11.818513817153748 -> good
   [41/57] 020b98c996 23 21:01 brutus-1: merge wx-menu-1 (7ae02843d): pc6 typ L/D 11.818513817153748 -> good
+  [48/57] a08c64eaf9 23 21:08 brutus-1: merge origin/claude/ready/enggarage-3 (903fb0e19, rebased on brutus-1 by its owner): pc6 typ L/D 11.818513817153748 -> good
