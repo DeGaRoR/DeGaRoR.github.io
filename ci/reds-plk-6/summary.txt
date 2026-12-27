@@ -1,4 +1,4 @@
-RUNNING reds-plk-6: 48 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER / 1 PENDING of 50 run_gates gates; DERIVED planes 4 PASS / 1 FAIL / 0 NO VERDICT of 5 run (5 listed); lines 13 of 14
+RUNNING reds-plk-6: 49 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER of 50 run_gates gates; DERIVED planes 4 PASS / 1 FAIL / 0 NO VERDICT of 5 run (5 listed); lines 14 of 14
 
 ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (claude/plant-look-1 (World rocks for Brutus-4, 7d8ae4b918); SOURCES ONLY: L01 the build (never committed), L02 the 3 h timer copy (never committed)), HEAD checked before every line. List: plk/reds-plk-6.txt @ 4e7fb62aa8 (claude/reds-full-jobs); IMPSHARE (L08) drives the real page = SKIPPED-BROWSER, not run; the rest node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here): IMPSHARE (drives the real page (require ./page_rig.js)) - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -54,7 +54,7 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   PROCURE            | PASS            | PASS
   RODROW             | PASS            | PASS
   ENGINELESS         | PASS            | PASS
-  GAUGECULL          | PENDING         | 
+  GAUGECULL          | PASS            | PASS
 
 == DERIVED (tools/_derived_check.js --planes list:N, one process each)
   list:11   | exit 0 | PASS

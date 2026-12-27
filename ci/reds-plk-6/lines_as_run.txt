@@ -1,2 +1,3 @@
 L12 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERIDLE,GARAGEVIEW,APHONEST,CLOCKBAKE,ROOMMERGE,COMPSTEPS
 L13 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STABILATOR,PROCURE,RODROW,ENGINELESS
+L14 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
