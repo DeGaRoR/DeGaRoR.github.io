@@ -1,0 +1,41 @@
+  cub stand (a -> b, what moved)
+    stand/tris.main                                15727828   15892719  RED
+  cub taxi (a -> b, what moved)
+  cub craftsh (a -> b, what moved)
+  cub boot (a -> b, what moved)
+    boot/garage:aircraft/world.grHeight                 505        542  RED
+    boot/garage:aircraft/world.terrainH                2952       3136  RED
+    boot/garage:ring/world.grHeight                  781150    1147703  RED
+    boot/garage:ring/world.terrainH                  986490    1363326  RED
+    boot/garage:scripts/world.grHeight                 2712       2805  RED
+    boot/garage:scripts/world.terrainH                 2953       3137  RED
+    boot/garage:settle/bytes.uniforms               2338316    2368908  RED
+    boot/garage:settle/draws.total                    20069      20304  RED
+    boot/garage:settle/three.updateMatrixWorld        75375      76934  RED
+    boot/garage:settle/world.grHeight              10903064   10538536  down
+    boot/garage:settle/world.terrainH               8051866    7676074  down
+    boot/garage:spec/world.grHeight                    2717       2810  RED
+    boot/garage:spec/world.terrainH                    2979       3163  RED
+    boot/rollout:click/world.grHeight                  2684       2740  RED
+    boot/rollout:click/world.terrainH                  5520       5704  RED
+  cub KTX2 (a -> b): {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23619476,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null} -> {"packs":0,"fetched":0,"lent":0,"failed":0,"bytes":0,"ktx2Packs":3,"ktx2Layers":94,"ktx2Bytes":23619476,"ktx2Lent":0,"ktx2Shared":18,"ktx2Fallbacks":0,"ktx2Why":null}; loader {"files":446,"bytes":74754675,"failed":0,"fallbacks":0,"target":36492,"off":null,"workers":4,"skipped":0}; worker messages 896
+  cub texture upload MiB by step (a -> b): total 1283.2 -> 1283.2
+  cub crew at the stand (a -> b): 1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)  ->  1 character(s) (ch20), 1 materials (1 on the budget set), 2 textures (2 KTX2, 0 images, 0 pending): 2.7 MiB on the GPU (ch20 2.7)
+  cub memory after rollout (MiB, a -> b): heapUsed 1252.8 -> 1202.7, arrayBuffers 3613.1 -> 3612.1, external 3680.4 -> 3679.4, rss 5117.3 -> 5067.8
+  cub memory after end (MiB, a -> b): heapUsed 953.6 -> 953.2, arrayBuffers 3753.3 -> 3753.3, external 3820.6 -> 3820.6, rss 5551.7 -> 5490.2
+  cub the aeroplane at stand (a -> b)
+    craft.stand/draws.main                              156        156  
+    craft.stand/draws.other                               0          0  
+    craft.stand/draws.shadow                              0          0  
+    craft.stand/materials                               105        105  
+    craft.stand/meshes                                  289        289  
+    craft.stand/programs                                 13         13  
+    craft.stand/skinnedDraws                              1          1  
+  cub the aeroplane at taxi (a -> b)
+    craft.taxi/draws.main                               156        156  
+    craft.taxi/draws.other                                0          0  
+    craft.taxi/draws.shadow                               0          0  
+    craft.taxi/materials                                105        105  
+    craft.taxi/meshes                                   289        289  
+    craft.taxi/programs                                  13         13  
+    craft.taxi/skinnedDraws                               1          1  
