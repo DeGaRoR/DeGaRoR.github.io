@@ -1,8 +1,8 @@
-IN PROGRESS noseanchor-3 (2026-12-27T05:31:22Z): proof A chunk 2 of 9. One xtree process at a time, 3 cards each (two at once were OOM-killed at 04:00Z). Proof A first (fix and na_as_is chunk by chunk), then proof B (T-RUEX 50.1/50, STOL 113, Cherokee 109, STOL kits 98/99 first).
+IN PROGRESS noseanchor-3 (2026-12-27T05:57:24Z): proof A chunk 2 of 9. One xtree process at a time, 3 cards each (two at once were OOM-killed at 04:00Z). Proof A first (fix and na_as_is chunk by chunk), then proof B (T-RUEX 50.1/50, STOL 113, Cherokee 109, STOL kits 98/99 first).
 
 == (1) the absent row changes nothing: noseanchor as is = noseleg-1 (so far)
-  na_as_is vs fix: 9 same, 0 differ
-  cards: na_as_is 9, fix 9; errors: 0+0
+  na_as_is vs fix: 12 same, 0 differ
+  cards: na_as_is 12, fix 12; errors: 0+0
 == (1) the cowl's choice IS 23 Dec's gear: noseanchor with s2Anchor 1 = the gate tree (so far)
   na_cowl vs gate: 0 same, 0 differ
   cards: na_cowl 0, gate 0; errors: 0+0
@@ -22,3 +22,5 @@ IN PROGRESS noseanchor-3 (2026-12-27T05:31:22Z): proof A chunk 2 of 9. One xtree
 05:03:02 xtree na_as_is chunk A2 (40 22 56) exit 0
 05:17:14 xtree fix chunk A2 (3 31 65) exit 0
 05:31:22 xtree na_as_is chunk A2 (3 31 65) exit 0
+05:44:30 xtree fix chunk A2 (66 67 70) exit 0
+05:57:24 xtree na_as_is chunk A2 (66 67 70) exit 0

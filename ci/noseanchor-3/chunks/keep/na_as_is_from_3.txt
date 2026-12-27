@@ -1,0 +1,4 @@
+SIG 3 7af874c59e9147ea | Test copy: Wilga-class host (the Sep corrected C172; GATE WILGAGEAR only - its other readers move to list:50 in ONE-CESSNA) | vertices 21999, pitch 0.0138, gy -1.2914, nose skin z 2.6000 axle [0.0000, -1.1129, 2.7920], noseCowl true, anchor undefined (na_as_is, 276 s)
+SIG 31 dbdd43dbcfe96f6f | Test copy: flydiy-build 3 | vertices 22353, pitch -0.0373, gy -1.0551, nose skin z 2.6000 axle [0.0000, -1.0109, 2.5520], noseCowl true, anchor undefined (na_as_is, 291 s)
+SIG 65 79688eb54d4d0e39 | Test copy: four-engine starter | vertices 21255, pitch -0.0084, gy -1.2081, nose skin z 2.6000 axle [0.0000, -1.0895, 2.5520], noseCowl false, anchor undefined (na_as_is, 280 s)
+DONE na_as_is
