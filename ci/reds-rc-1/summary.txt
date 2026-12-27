@@ -6,7 +6,7 @@ CTXRESTORE PASS
 SKIS PASS
 NEWPLANE PASS
 PLANEFICHE PASS
-ENGCONFIG (not run yet)
+ENGCONFIG PASS
 ECON (not run yet)
 DESIGN (not run yet)
 PODEDITOR (not run yet)
@@ -15,4 +15,4 @@ FLOATKIT (not run yet)
 CARDESC (not run yet)
 PICFRESH (not run yet)
 
-totals: PASS 7 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 8 of 15
+totals: PASS 8 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 7 of 15
