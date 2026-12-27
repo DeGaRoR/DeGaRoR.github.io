@@ -33,3 +33,5 @@ the KTX2 self-test (node tools/_ktx2_check.js --selftest):
     MISSED a stale character row taken
 
 MEMCOPY-1 DONE - PASS 3 / FAIL 1 / NO VERDICT 0 (the self-test counted as one); MEM-COPY breaks red 4 of 4
+
+W8 note (from the diff, NOT a run): the self-test's one MISSED break, "a stale character row taken", is what turns GATE KTX2 --selftest red; all 4 MEM-COPY breaks are red. That break edits tools/_cage_char.js and is read by checkCharPage. memcopy-1 changes only assets.js, gfx_settings.js, _gfx_check.js and the MEM-COPY block of _ktx2_check.js over master 129e7b9ce3 (an ancestor). So the MISSED is most likely the same on master. Not run on master here; A0 can order that run (~11 min).
