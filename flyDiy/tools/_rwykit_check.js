@@ -307,7 +307,7 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
 {
   const UI = rd(path.join(ROOT, 'src', 'viewer', 'premises_ui.js')), PR = rd(path.join(ROOT, 'src', 'core', '27_premises.js')), CT = rd(path.join(ROOT, 'src', 'core', '73_contracts.js'));
   const rowsOf = ['edge lights', 'edge markers', 'windsock', 'approach bars', 'hold signs', 'beacon'].filter(l => UI.includes("rows.pills(insp, '" + l + "'"));
-  ok(rowsOf.length === 6 && /rows\.check\(insp, 'slope at end ' \+ k \+ ' set by hand'/.test(UI) && /rows\.slider\(insp, 'slope at end ' \+ k \+ ' \(deg\)', 2\.5, 6, 0\.1/.test(UI) && /\['apapi', 'APAPI'/.test(UI) && /\['auto', 'auto', 'the strip\\'s class decides'\]\]/.test(UI) && /if \(!WATER\) kitRows\(insp, e, id, ed\);/.test(UI),
+  ok(rowsOf.length === 6 && /rows\.check\(insp, 'slope at end ' \+ k \+ ' set by hand'/.test(UI) && /rows\.slider\(insp, 'slope at end ' \+ k \+ ' \(deg\)', 2, 12, 0\.1/.test(UI) && /\['apapi', 'APAPI'/.test(UI) && /\['auto', 'auto', 'the strip\\'s class decides'\]\]/.test(UI) && /if \(!WATER\) kitRows\(insp, e, id, ed\);/.test(UI),
     'EDITOR every switch of the kit is a row of the runway inspector (' + rowsOf.join(', ') + ', the two slopes, the aids with APAPI and auto)');
   ok(/e\.kit = \{ lights: 'auto' \}; e\.papi = \['auto', 'auto'\];/.test(UI), 'EDITOR a new strip says auto (its class\'s kit); the strips stood before keep theirs');
   ok(/\.\.\.\(r\.kit \? \{ kit: JSON\.parse\(JSON\.stringify\(r\.kit\)\) \} : \{\}\)/.test(PR), 'EDITOR the record\'s kit rides into the aerodrome');
@@ -316,8 +316,8 @@ console.log('GATE RWYKIT - the runway kit (WS-138)');
   const recOf = o => { const r = JSON.parse(JSON.stringify(base)); const rec = r.record || r; const L = rec.layers || (rec.premises && rec.premises.layers); const rw = L.runways.find(q => q.id === 'w3'); Object.assign(rw, o); return r; };
   const errs = o => { try { const r = recOf(o); return PREMISES_GEN.issues(r.record || r) || []; } catch (e) { return ['threw: ' + e.message]; } };
   const good = errs({ papi: ['apapi', 'auto'], kit: { lights: 'auto', edge: 'cones', sock: 2, approach: 'off', beacon: 'on', signs: 'auto', papiGs: [3.2, null] } }).filter(m => /w3/.test(m));
-  const badK = errs({ kit: { lights: 'maybe' } }).filter(m => /w3/.test(m)), badN = errs({ kit: { cones: true } }).filter(m => /w3/.test(m)), badG = errs({ kit: { papiGs: [12, null] } }).filter(m => /w3/.test(m)), badP = errs({ papi: ['pappi', true] }).filter(m => /w3/.test(m));
-  ok(!good.length && badK.length && badN.length && badG.length && badP.length, 'EDITOR the validator takes the kit\'s words and names a bad switch, an unknown one, a wild slope, a bad aid', [good.join('|'), badK[0], badN[0], badG[0], badP[0]].join(' / '));
+  const badK = errs({ kit: { lights: 'maybe' } }).filter(m => /w3/.test(m)), badN = errs({ kit: { cones: true } }).filter(m => /w3/.test(m)), badG = errs({ kit: { papiGs: [13, null] } }).filter(m => /w3/.test(m)), badG2 = errs({ kit: { papiGs: [1.5, null] } }).filter(m => /w3/.test(m)), badP = errs({ papi: ['pappi', true] }).filter(m => /w3/.test(m));
+  ok(!good.length && badK.length && badN.length && badG.length && badG2.length && badP.length, 'EDITOR the validator takes the kit\'s words and names a bad switch, an unknown one, a wild slope (13 and 1.5 deg: WS-546 opened 2 to 12), a bad aid', [good.join('|'), badK[0], badN[0], badG[0], badG2[0], badP[0]].join(' / '));
   ok(/if \(KO && !KO\.lights\) row\.lit = false;/.test(CT) && /pp\.includes\('apapi'\)/.test(CT), 'EDITOR the night jobs read the kit: a strip switched unlit takes none, an APAPI is a glideslope (a record that never says: as before)');
 }
 
