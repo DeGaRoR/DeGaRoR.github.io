@@ -208,10 +208,16 @@
 // MEM_TRIAL(name) - PERF-MEM (19 Dec 2026): THE GRAPHICS-MEMORY SAVINGS. ON for the presets GFX.mem() names (gfx_settings.js MEM_OF:
 // '1 laptop' and '2 retro'), off on the others. ?mem=0 turns them all off (the A/B).
 // ?mem=1 turns them all on, ?mem=albedo,index,tex the named ones (render_world.js: albedo, index; ktx2.js: tex).
+// MEM-COPY (WS-695, A0 27 Dec): MEM_COPY's names change no pixel (the hidden albedo, one index for the 16 quadrant rows, one copy a
+// picture) and are ON FOR EVERY PRESET (GFX.memCopy: off only on the player's 'lighter pictures: off'); ?mem= still rules them like
+// the rest (?mem=0 the A/B). 'tex' (compressed pictures) and 'levels' (the 2 m level near the eye) change the picture: by preset.
 const MEM_TRIAL = (() => {
   // (asked at the call, never at eval: this file runs before gfx_settings.js, and the preset's choice is that file's, fixed for the load)
   const m = typeof location !== 'undefined' && /[?&]mem=([a-z0-9,]+)(?:&|$)/.exec(location.search || ''), on = m ? m[1].split(',') : null;
-  return name => { if (on) return on.includes('1') || on.includes(name); const G = typeof window !== 'undefined' && window.GFX; return !!(G && G.mem && G.mem()); };
+  const MEM_COPY = ['albedo', 'index', 'share'];
+  return name => { if (on) return on.includes('1') || on.includes(name); const G = typeof window !== 'undefined' && window.GFX;
+    if (MEM_COPY.includes(name) && G && G.memCopy && G.memCopy()) return true;
+    return !!(G && G.mem && G.mem()); };
 })();
 if (typeof window !== 'undefined') window.MEM_TRIAL = MEM_TRIAL;
 // GPU_ONLY_GEO(geometry) - G1200 (MEM-DIET): A GEOMETRY THAT IS ONLY DRAWN GIVES ITS CPU COPY BACK ONCE UPLOADED. Each
