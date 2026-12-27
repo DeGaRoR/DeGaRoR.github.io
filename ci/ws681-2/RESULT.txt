@@ -1,12 +1,13 @@
-ws681-2 STEP 2 (RUNNING; step 3 next): the 40 other gates of ws681-1's set at b301fad: 32 PASS, 8 FAIL (step2_rows.txt; logs gates/g0-g8.log).
-Against master's red rows (ws681-1, the same container):
-  - row for row the same: DMGGEAR (6), DMGCLUSTERS (3), DMGDAMP (4), DMGTYRE (4), DMGSCAR (2).
-  - NEW red: DMGSKINGPU (master PASS; the branch red twice, the same numbers): "FAIL the tear on the read-back places: 92 torn (the CPU's full tear 125):
-    33 it tore that this still draws (0 more gone here by an event instead), 92 later (up to 1 frames), 0 earlier; the worst live edge past the bound on any
-    frame 13.3 mm (the CPU's 8.7 mm) ..." (gates/g3.log line 72).
-  - the same checks red as master but with OTHER NUMBERS - the arm rule changes these crashes' outcome:
-      TREECRASH cub/trunk25 (broken 54 MOVED on master -> "broken p 0.013" here, work 13668.2 -> 13577.15) and metal/trunk0 (broken median 142 -> 142.5);
-      DMGDETERMINISM cub/noseover/on (24 broken both, node hash bcea26cb3899473d -> 49a00993687b87a2) and cub/trunk25/on (54 broken, 13699.4 J ->
-      47 broken, 12936.7 J). Its other 18 red rows are master's.
-  So the claim "every member the same bits new vs old" (ARMLOAD's 9 cases) does not hold for every crash: the tree-trunk and nose-over crashes and the
-  GPU skin's tear differ from master.
+ws681-2 STEP 3 (RUNNING: ws681-3's last gates follow): the timing table. Median ms per step over the 60 s after the impact (throttle 0.2, brakes off,
+flat ground, the certificate stamped, ws681-1's scenarios), master / branch b301fad / branch armOld:true; then the branch's armed share and flat-pass share
+(armOld:true and master: armed 100 %, flat 0 % after every impact):
+              no impact             (a) yields, no break           (b) NASA 7/18                  (c) the breaking drop
+  C172R    4.27 / 4.91 / 4.83    12.72 /  6.50 / 14.44  0 % / 100 %   10.42 / 3.86 / 11.56  0 % / 100 %   10.35 / 3.81 / 11.66  0 % / 100 %
+  Cub      2.04 / 2.19 / 2.16     3.64 /  2.54 /  3.88  0 % / 100 %    3.01 / 3.22 /  3.18 100 % / 0 %    2.88 / 1.69 /  3.20  1 % / 99 %
+  DC-3     5.12 / 4.93 / 4.87    14.83 /  5.55 / 14.87  0 % / 100 %   12.45 / 3.90 / 12.53  2 % / 98 %    13.11 / 4.69 / 13.09  0 % / 100 %
+  => after an impact the branch's step is 0.3-0.5x master's in 8 of 9 cases (C172R 12.7 -> 6.5 ms after the hard landing, DC-3 14.8 -> 5.6); the Cub (b)
+     stays armed by the load pass (a whole wing member at 0.544 of its cap, the wreck on that wing) and is unchanged. armOld:true = master within noise.
+  - The end state after the 60 s (positions hash, damage list) is the same bits on all three sides, every case (time_table.txt: 0 DIFFERS).
+  - Master's column is ws681-1's run of the same master core and scenarios on this container (another day); the no-impact column shows that run-to-run
+    spread (C172R 4.27 there, 4.91 / 4.83 here for the same loop).
+  - Each tree's own core with no hooks, one run at a time on a quiet box; the shares from the hooked count cores (the same bits, ws681-1's hook check).
