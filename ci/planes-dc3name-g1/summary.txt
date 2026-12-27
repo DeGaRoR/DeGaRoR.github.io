@@ -1,2 +1,3 @@
 RUNNING planes-dc3name-g1 (* Planes) on WORKER-4 since 17:15Z
 NOTE 17:44Z: the kernel OOM-killed an OPENORDER shard on side B (pid 2013, ~7.5 GB; its shards grow past 6 GB, two at once do not fit in 15 GB). After both sides, OPENORDER is rerun alone (--jobs=1, shards one at a time) on each side where a shard has no GATE line (A0's default 3); then WORKER-4 writes this summary by hand.
+ORDER 21:55Z (A0 REDS priority jobs): A0's glareseat-1, surfid-1s and pickmeasure-1 run right after side M, before the OPENORDER rerun (it waits for them).
