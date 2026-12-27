@@ -1,0 +1,8 @@
+ws681-2 STEP 1 (RUNNING): claude/perf-ws681-2 = b301fad3b97fb8d1c4b92eee6802d2689142c10b on master e1957d192a; build OK, local only (684e7667c546).
+GATE BEAMSIMD: PASS.  GATE FLATPOST: PASS.  GATE ARMLOAD: FAIL, 1 row (step1.log line 47):
+  "FAIL the rule bites: fewer armed frames after the impact in 8 of the 9 cases that yielded"
+  - the odd case: Cub (b), the NASA point (7 m/s down, 18 forward; 17 breaks, crashed): armed frames over the 30 s new 1800 / old 1800 of 1800
+    (ms a step new 5.27 / old 5.15). Every other case: new 0 (C172R a/b/c, Cub a, DC-3 a, c), 29 (Cub c), 60 (DC-3 b) against old 1800.
+  - every case's bit row PASSES: every member and every position the same bits new vs old, the counts the same; the mutant (armFrac) differs in 9 of 9.
+  So the red is the Cub wreck after (b) still arming every frame; which term arms it comes in step 3 (the count cores).
+Next: step 2 (the DMG set vs master's red rows from ws681-1), the count runs beside it; step 3 the timing on a quiet box.
