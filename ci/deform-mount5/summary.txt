@@ -1,5 +1,5 @@
 RESTARTED on a74c60d3a6 (WORKER-6, 2026-12-27T20:53:34Z)
-PARTIAL (the gates + eqv on the cure done; the base running) deform-mount5
+DONE deform-mount5
 HEAD a74c60d3a6 parent c64c26664b
 build rc 0 20:53:40
   probe done 20:56:16
@@ -8,6 +8,11 @@ build rc 0 20:53:40
   eqv cure 0/4 rc 0 22:18:18 67 lines
   eqv cure 3/4 rc 0 22:25:50 67 lines
   eqv cure 2/4 rc 0 22:26:43 67 lines
+base build rc 0 22:26:47
+  eqv base 1/4 rc 0 22:36:48 67 lines
+  eqv base 0/4 rc 0 22:38:19 67 lines
+  eqv base 3/4 rc 0 22:47:23 67 lines
+  eqv base 2/4 rc 0 22:47:40 67 lines
 == probe
 CARD twin_otter_v2_2026-12-24.json | FLIGHT n 114 nb 484 m 3811.269 k 5.653872083e+9 L0 0.000000 | lumped 26
   stamped A spawn  : past 1.0 0 | 0.44c AXLEL-S2BL gear/fitting lim 17699 ; 0.44c AXLER-S2BR gear/fitting lim 17699 ; 0.35c MNTR-WR fus/fitting lim 95274 ; 0.35c MNTL-WR fus/fitting lim 95274
@@ -46,6 +51,31 @@ GATE FLEX: PASS
 GATE FLEX: PASS
 GATE FLEX: PASS
 GATE MOUNT: PASS
+== THE TWIN OTTER, before (the grace ready) / after (MOUNT-2), every eqv row
+  raw stand   before y 8290 b 0  |  after y 0 b 0
+  cert stand  before y 8290 b 0  |  after y 0 b 0
+  raw tilt    before y 13863 b 0  |  after y 156 b 0
+  cert tilt   before y 13863 b 0  |  after y 156 b 0
+  raw crash   before y 12810 b 12 (ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WF,CGE-WR,CGE-WR,ENGR-WR,ENGR-WR)  |  after y 1713 b 0
+  cert crash  before y 14415 b 10 (ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WR,CGE-WR,ENGR-WR,ENGR-WR,ENGR-MNTR)  |  after y 4100 b 0
+== compare
+rows base 264 mount-2 264 | identical 256 | differ 8
+  BREACH (power/crash must be identical) list:126 baron_2026-12-20.json [cert crash] base y 3384 b 6 | mount-2 y 2945 b 6
+  BREACH (power/crash must be identical) list:126 baron_2026-12-20.json [raw crash] base y 451 b 0 | mount-2 y 0 b 0
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [cert crash] base y 14415 b 10 | mount-2 y 4100 b 0 | broken differ: base ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WR,CGE-WR,ENGR-WR / mount-2 
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [cert tilt] base y 13863 b 0 | mount-2 y 156 b 0
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [raw crash] base y 12810 b 12 | mount-2 y 1713 b 0 | broken differ: base ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WF,CGE-WR,CGE-WR / mount-2 
+  BREACH (power/crash must be identical) list:128 twin_otter_v2_2026-12-24.json [raw tilt] base y 13863 b 0 | mount-2 y 156 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [cert stand] base y 8290 b 0 | mount-2 y 0 b 0
+  cured? list:128 twin_otter_v2_2026-12-24.json [raw stand] base y 8290 b 0 | mount-2 y 0 b 0
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs
 == eqv_cure_0.err
 SHARD 0/4: 11 of 44 heavy jobs
 == eqv_cure_1.err

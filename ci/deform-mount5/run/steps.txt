@@ -9,3 +9,5 @@ build rc 0 20:53:40
 base build rc 0 22:26:47
   eqv base 1/4 rc 0 22:36:48 67 lines
   eqv base 0/4 rc 0 22:38:19 67 lines
+  eqv base 3/4 rc 0 22:47:23 67 lines
+  eqv base 2/4 rc 0 22:47:40 67 lines

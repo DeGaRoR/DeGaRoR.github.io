@@ -1,0 +1,6 @@
+  raw stand   before y 8290 b 0  |  after y 0 b 0
+  cert stand  before y 8290 b 0  |  after y 0 b 0
+  raw tilt    before y 13863 b 0  |  after y 156 b 0
+  cert tilt   before y 13863 b 0  |  after y 156 b 0
+  raw crash   before y 12810 b 12 (ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WF,CGE-WR,CGE-WR,ENGR-WR,ENGR-WR)  |  after y 1713 b 0
+  cert crash  before y 14415 b 10 (ENGL-WR,ENGL-WR,ENGL-MNTL,CGE-WR,CGE-WR,ENGR-WR,ENGR-WR,ENGR-MNTR)  |  after y 4100 b 0
