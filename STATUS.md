@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-27T01:21:43Z
-RUNNING: recut4-merge-2 (A0 REDS, Brutus-4) since 01:21Z
+2026-12-27T01:22:42Z
+RUNNING: noseleg-flown-1 (Planes fleet fixes, Brutus-4) since 01:22Z
 QUEUE PLACES: 1 noseleg-flown-1 RUNNING (Planes fleet fixes, input 7f9b783704, job.sh ~2-3 h; A0's order: first after rrf-1) / 2 recut4-merge-2 (A0 REDS, abcc5959d5, destto selftest + 12 gates; Pilot needs it by 09:00) / 3 reds-sb-1 (A0 REDS, slipball-1 312ae396c8 branch side, 27 gates; replaces slipball-1's full battery, which is DROPPED) / 4 reds-plk-1 (A0 REDS, plant-look-1 7d8ae4b918; by ~08:00 is enough) / 5 reds-na-1 (A0 REDS, noseanchor a864e85946 branch side) / 6 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 7 then FREE; planes-wbstudy-2 not before 08:00Z / 8 then planes-dartgear-1 / 9 PARKED reds-c2-4 / 10 PARKED planes-ws657-g2 ARCHETYPES rerun / 11 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
