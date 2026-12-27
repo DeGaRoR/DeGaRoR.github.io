@@ -1,3 +1,6 @@
-RUNNING turnpads-5a (WORKER-10, 23:18:50Z)
+RUNNING turnpads-5a: step 1 done
 HEAD c88c5399aa9398fb9c7d2a0329e75d300c3cb861 (claude/turnpads-test-5)
 
+step 1 (COMMITHYGIENE, before the build): exit 0
+  COMMITHYGIENE | GATE COMMITHYGIENE: PASS
+  FAIL rows, word for word:
