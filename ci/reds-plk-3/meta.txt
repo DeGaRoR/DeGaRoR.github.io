@@ -23,3 +23,6 @@ line 7 start 2026-12-27T04:25:12Z
 line 7 end 2026-12-27T04:25:55Z exit 0
 line 8 start 2026-12-27T04:25:57Z
 line 8 end 2026-12-27T05:16:08Z exit 0
+line 9 start 2026-12-27T05:16:10Z
+hold armed 2026-12-27T05:22:31Z: this list pauses before line 10 for floatcg2-2 then truexg-1 (A0 REDS: truexg-1 right after floatcg2-2, ahead of plk-3)
+line 9 end 2026-12-27T05:26:40Z exit 0

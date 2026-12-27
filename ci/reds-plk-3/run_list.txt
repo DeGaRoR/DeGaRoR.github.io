@@ -7,7 +7,7 @@ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,FMIST,LIGHT,ROLLANIM,DMGSETTLE,SHEDSHADOW,LINKFLEX
-node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
+bash /workspace/w8state/plk3_hold.sh; node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,TERRAINMATCH,PREMCOOK,DMGNOSE
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HITBOX
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-EDGES
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT   # W8: GARAGETAPS SKIPPED-BROWSER (it boots tools/plane_shot.js in Chrome; this cloud worker runs node gates only)
