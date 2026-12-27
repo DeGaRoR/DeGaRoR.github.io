@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T18:06:03Z (UTC)
+- updated: 2026-12-27T18:06:40Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: ktx2inert-1 (since ~18:10Z). Queue empty after it.
+- state: ALIVE. BUSY: ktx2inert-1 (since 18:06Z). Queue empty after it.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- ktx2inert-1 (from * A0 REDS, Garage-phone, for 29 Dec) ref 7dd17e9374 (claude/ktx2inert-1), fresh worktree, HEAD verified: COMMITHYGIENE (before the build), build, _ktx2_check.js --selftest (break list word for word), KTX2 -> claude/ci-results-ktx2inert-1, push after each step. RUNNING since ~18:10Z. Nothing skipped.
+- ktx2inert-1 (from * A0 REDS, Garage-phone, for 29 Dec) ref 7dd17e9374 (claude/ktx2inert-1), fresh worktree, HEAD verified: COMMITHYGIENE (before the build), build, _ktx2_check.js --selftest (break list word for word), KTX2 -> claude/ci-results-ktx2inert-1, push after each step. RUNNING since 18:06:06Z. Nothing skipped.
 ## Queue (in order)
 - (empty: stand by after ktx2inert-1)
 ## Finished
