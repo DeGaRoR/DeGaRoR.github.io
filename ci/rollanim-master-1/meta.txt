@@ -1,4 +1,4 @@
 JOB rollanim-master-1 (* A0 REDS for Garage); out claude/ci-results-rollanim-master-1
 start 2026-12-27T16:20:07Z; RUNNING
-git checkout -q -f --detach 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 (own worktree); HEAD not yet; cd flyDiy; node tools/build.js once (never committed); then twice: node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROLLANIM (run_1.txt, run_2.txt)
+git checkout -q -f --detach 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 (own worktree); HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2; cd flyDiy; node tools/build.js once (never committed); then twice: node tools/run_gates.js --no-build --jobs=1 --verbose --only=ROLLANIM (run_1.txt, run_2.txt)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (the machine of dp-pair-2)
