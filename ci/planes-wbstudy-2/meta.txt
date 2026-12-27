@@ -2,3 +2,4 @@ SHA eb11c8ac2e5c3b6ba2ca87520d28b2ef17446d89 (want eb11c8ac2e5c3b6ba2ca87520d28b
 cmds: cd flyDiy && node tools/build.js (never committed); bash ci_input/planes-wbstudy/job.sh ../ci/planes-wbstudy-2/res
 nproc 4, node v22.24.0, start 2026-12-27T18:41:17Z
 build exit 0 18:41:24
+job.sh exit 0; end 2026-12-27T18:48:41Z
