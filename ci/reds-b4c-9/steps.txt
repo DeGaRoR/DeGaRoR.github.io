@@ -15,3 +15,5 @@ line 06 exit 0 10:51:42Z
 worker restart ~11:08Z cut line 07 (its log was lost with the container's disk). Resumed 11:20:30Z: fresh worktree on the same ref, lines 01-02 (build, run_gates_long.js) again, then line 07 re-run whole. The first build's logs are under prerestart/.
 line 01 start 11:20:31Z: node tools/build.js   # testing only, NEVER commit
 line 01 exit 0 11:20:35Z
+line 02 start 11:20:37Z: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+line 02 exit 0 11:20:37Z
