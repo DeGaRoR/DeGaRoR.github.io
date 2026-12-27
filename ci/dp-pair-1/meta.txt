@@ -1,0 +1,5 @@
+JOB dp-pair-1 (* A0 REDS); master/d46a A-B for FLYPOSE and ROLLANIM (red on reds-dp-1). master = 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2: the job's 129e7b9ce3fe names no object; origin/master is 129e7b9ce3c6 (the same first 10 characters), and the job says 'rev-parse it; master' - WORKER-5's reading
+start 2026-12-27T14:53:19Z; RUNNING
+runs, in order, in ONE worktree: master=129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 d46a=d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71 master=129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2 d46a=d46a076cbe58cff2b4fce0bb5590f0aa7eb89e71
+each run: git checkout -q -f <SHA>; git rev-parse HEAD = <SHA> or MISMATCH (skipped); cd flyDiy; node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=FLYPOSE,ROLLANIM (run_<k>_<label>.txt)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine

@@ -1,0 +1,2 @@
+RUNNING dp-pair-1 - PASS 0 / FAIL 0 / NO VERDICT 0 over all runs (each GATE line, FAIL rows word for word, per run)
+
