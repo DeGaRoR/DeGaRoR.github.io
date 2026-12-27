@@ -6,3 +6,4 @@ L05 node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','
 L06 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLWARM,BACKGUARD,DMGSKIN,SOFTGROUND,DMGSETTLE,DMGFABRIC
 L07 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDCORPUS,DMGLOOK,BIPLANE,FETCHQUIET,FLOATSCLASSIC,CREWSYM
 L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HUB,COWL,QSCUT,WORLDRENDER,TUTORLOCK,GARAGEVIEW
+L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PIERS,PLOTQUERY,GROUNDQUERY,SEATS,SAVE,MISSIONLIVE
