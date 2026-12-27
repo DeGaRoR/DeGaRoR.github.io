@@ -4,3 +4,5 @@ start 2026-12-27T11:50:17Z; nproc 4; node v22.24.0
 commands: each line of b4c/reds-v3c-8.txt @ claude/reds-full-jobs d2c9f65279 (13 lines, comment line left out), with bash from flyDiy/, in order: BUILT,COMMITHYGIENE on the tree as committed, then the build (never committed), then the gates; all 46 gates and DERIVED list:61 are node only, none skipped
 line 1 start 2026-12-27T11:50:19Z
 line 1 end 2026-12-27T11:50:27Z exit 1
+line 2 start 2026-12-27T11:50:28Z
+line 2 end 2026-12-27T11:50:33Z exit 0
