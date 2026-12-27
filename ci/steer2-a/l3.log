@@ -2,3 +2,4 @@ steer_ident: A /tmp/claude-0/s/667929134728/scratchpad/w_stA/flyDiy, B /tmp/clau
 PILOT shard 0/3  identical  (exit 0, PASS)
 LINEUP  identical  (exit 1, FAIL (1))
 PILOT shard 1/3  identical  (exit 0, PASS)
+PILOTCANFLY  identical  (exit 0, PASS)
