@@ -1,7 +1,12 @@
-RUNNING reds-dp-1 - PASS 1 / FAIL 0 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+RUNNING reds-dp-1 - PASS 3 / FAIL 0 / NO VERDICT 1 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
   (not a gate line) - the tail: tools/flight_core.js (5415.4 KB), index.html (22086.5 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 8c9a9cfb5dcd (512 named inputs), 2421 ms / [WORKER-5] rc 0 at 09:06:33Z
 == line 4: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
   (not a gate line) - the tail: [WORKER-5] rc 0 at 09:06:36Z
+== line 5: node --max-old-space-size=4096 tools/_dragpause_check.js --selftest   # GATE DRAGPAUSE (+ its selftest)
+  NO VERDICT (no GATE line) - red
+== line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRAGPAUSE,HISTORY
+  DRAGPAUSE       GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo | GATE DRAGPAUSE: PASS   [line_6]
+  HISTORY         GATE HISTORY: PASS   [line_6]

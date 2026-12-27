@@ -1,0 +1,63 @@
+=== HISTORY ===
+ok   the core is published (window.EDIT_HISTORY_CORE.makeHistory)
+  ok   THE CAP: 60 edits keep 50 steps  (steps 50)
+  ok   THE CAP: undoing all 50 is the state after edit 10 (the oldest folded into the base)  ({"k0":1,"k9":10,"k10":0,"k59":0})
+  ok   THE CAP: one build per undo  (50 builds for 50 undos)
+  ok   A GROUP: five rows moved by one press are ONE step, named by the press  (1 steps, "Preset Cub (5 rows)")
+  ok   A GROUP: one undo puts all five back  ({"a":1,"b":2,"c":3,"d":4,"e":5,"f":6})
+  ok   A GROUP: ...in ONE build  (1 builds)
+  ok   THE MERGE: the same row three times inside MERGE_MS is one step (0 -> 3)  (1 steps, "row x 0 → 3")
+  ok   THE MERGE: ...and again later is a second step  (2 steps)
+  ok   THE MERGE: another row between them is never merged  (4 steps)
+  ok   REMOVE-MIDDLE: only its row goes back, the later step is kept  ({"k1":1,"k2":0,"k3":3}, 2 steps)
+  ok   REMOVE-MIDDLE: ONE build  (1 builds)
+  ok   REMOVE-MIDDLE: the later step still undoes  ({"k1":1,"k2":0,"k3":0})
+  ok   A CONFLICT: asked (naming the row), refused = nothing moves, no build  (asked "Remove \"row k 1 → 2\"? A later step changed row k again: that row keeps the later value, the rest go back to before this step.", P.k 3)
+  ok   A CONFLICT: accepted = the step goes, the row keeps the later value  (P.k 3, 1 steps)
+  ok   THE JUMP: to the loaded design from 3 steps in ONE build  ({"a":0,"b":0,"c":0}, 1 builds)
+  ok   REDO: forward one step, the rest still to redo  ({"a":1,"b":0,"c":0})
+  ok   A NEW EDIT drops the redo  (2 steps, redo false)
+  ok   VIEW KEYS: the explode is never a step  (0 steps)
+  ok   NO TIMER: the history arms nothing (no interval, no frame callback; one timeout per press only in the page)  (0 timers)
+  ok   THE WIRING: build.js loads edit_history.js right after editor.js
+  ok   THE WIRING: the top bar's undo / redo (QUICK), the long press on undo opens the sheet
+  ok   THE WIRING: the bar repaints when the steps change (EDITOR_QUICK_SYNC)
+  ok   THE WIRING: garage.js - a load starts a fresh history, its commit is the catch-all
+  ok   THE WIRING: Ctrl+Z is never taken from a text field
+  ok   ONE NAME, ONE DECLARATION: no function declared twice in editorInit (the later one wins the hoisting) - the Finish tab reaches the tabs' setView
+  selftest: 12 of 12 caught
+GATE HISTORY: PASS
+[run_gates] 1/2 jobs done · running DRAGPAUSE 30 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 60 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 90 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 120 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 150 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 180 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 210 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 240 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 270 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 300 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 330 s
+[run_gates] 1/2 jobs done · running DRAGPAUSE 360 s
+=== DRAGPAUSE ===
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+  ok  CALLERS: saveAs true, loadSlot true, snapshotAt true, blur + export true, the tick no pause under a hand true
+  ok  HELD: deformed 4/4, the rest built [], the stand's sheet kept true, the drag owed true
+  ok  SETTLE: settle() with the hand down -> roof y 1.040, objects 943/943, same (3 noise)
+  ok  RELEASE: roof y 1.000 (the hand left it at 1.000), objects 943/943, same (3 noise)
+  ok  UNDO: one undo -> roof y 1.040 (before that drag 1.040), objects 943/943, same (3 noise)
+  ok  OLD: ?dragpause=1 (CAGE_UI.dragPause): deformed 4/4, the rest built [pause], the stand's sheet kept false, the drag owed true
+  selftest: "the HELD verdict on the old way" -> red
+  selftest: "saveAs without settle" -> red
+  selftest: "the flight capture without settle" -> red
+  selftest: "the pause under a hand back" -> red
+GATE DRAGPAUSE: PASS
+
+──────── summary ────────
+HISTORY   PASS     0.1 s
+DRAGPAUSE PASS   363.2 s
+total            363.3 s
+wall             363.2 s  (jobs 2)
+
+BATTERY: PASS
+[WORKER-5] rc 0 at 09:12:42Z
