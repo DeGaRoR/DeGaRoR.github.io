@@ -8,3 +8,10 @@ line 2 start 2026-12-27T00:02:25Z
 line 2 end 2026-12-27T00:02:25Z exit 0
 line 3 start 2026-12-27T00:02:27Z
 line 3 end 2026-12-27T00:30:37Z exit 0
+line 4 start 2026-12-27T00:30:39Z
+paused before line 4 2026-12-27T00:30:39Z for reds-rc-3 (A0 REDS: NEXT, before plk-3), then skisdiag-1
+note 2026-12-27T00:55:48Z: the order changed after the line above - reds-rc-3, then floatcg2-1 (skisdiag-1 was dropped by Planes), then this list resumes at line 4
+container restart ~02:27Z: this list's driver was lost while line 4 waited in its hold (no gate had started); resumed 2026-12-27T02:29:00Z from line 4, same ref and build (tools/run_gates_long.js still in place)
+line 4 start 2026-12-27T02:29:00Z
+resumed 2026-12-27T03:50:28Z after reds-rc-3 and floatcg2-1
+line 4 end 2026-12-27T03:57:27Z exit 0
