@@ -1,1 +1,1 @@
-HEAD e1bb51bd0b56762702736644a17808616db62968 (checked = e1bb51bd0b56762702736644a17808616db62968; git rev-parse origin/claude/perf-lightkey-2 = f4aed481f9e2084479d2f3d12aed09c2b4c5aa69)
+HEAD e1bb51bd0b56762702736644a17808616db62968 (checked = e1bb51bd0b56762702736644a17808616db62968; the remote tip of claude/perf-lightkey-2 = e1bb51bd0b56762702736644a17808616db62968 (git ls-remote; the first run's line read a FETCH_HEAD overwritten by my status push))
