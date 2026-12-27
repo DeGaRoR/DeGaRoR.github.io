@@ -1,0 +1,13 @@
+=== MISSIONFEAS ===
+FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+  (291 s)
+GATE MISSIONFEAS: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+MISSIONFEAS FAIL   291.0 s
+total            291.0 s
+
+BATTERY: FAIL — never deliver red.
+## exit 1
