@@ -1,5 +1,6 @@
+REDS PLK 3 STOPPED (WORKER-8, 2026-12-27T08:49:05Z): * A0 REDS dropped the rest (plant-look is merged). Lines 1-9 of 13 ran (below, every GATE line and FAIL row); lines 10-13 not run, no verdict for them.
 reds-plk-3 (WORKER-8, from * A0 REDS, A0's ask for Brutus-4: the full count of claude/plant-look-1): ref 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (claude/plant-look-1, sources only: built by line 1, never committed; HEAD in meta.txt), list plk/reds-plk-3.txt @ 4e7fb62aa8 (claude/reds-full-jobs; README plk/README.txt). One lane, nothing beside it; lines after the list's own (marked # W8 retry) are the README's one retry alone with --jobs=1 of a gate with no GATE line.
-STATUS: RUNNING (lines done: 9 of 13; updated 2026-12-27T05:26Z)
+STATUS: RUNNING (lines done: 9 of 13; updated 2026-12-27T08:49Z)
 SKIPPED-BROWSER: SPLAT, DMGGLASS, GARAGETAPS - this worker runs node only (no browser in the cloud box); each other gate of their lines ran.
 
 line 1: exit 0 | node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
