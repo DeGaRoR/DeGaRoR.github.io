@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T19:12:28Z (UTC)
+- updated: 2026-12-27T19:12:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T19:12:28Z t28-touched-B ended; standing by
+- running: deform-archab (alone)
+- last progress: 2026-12-27T19:12:37Z deform-archab starts
 
 ## Queue (in order)
 RUNNING: t28-touched-B (* A0 REDS: (a) garage-ws638-1 9bf03c7f3, 26 gates; (b) skinflip-1 03fac47ce, 31 gates; any FAIL rerun alone on master d33acdc92a; node only) -> deform-archab (* A0 REDS for Deform: ARCHETYPES twice on 5297af921 and on ea0b30ebe; ~1 h) -> then STANDING BY for A0's next job.
