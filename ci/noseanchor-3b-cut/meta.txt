@@ -1,0 +1,6 @@
+id: noseanchor-3b-cut
+ref: 1909840cad30029c9fd4741df3606576962f20bd (claude/ci-input-noseanchor-3b-cut)
+start UTC: 2026-12-27T05:54:24Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+command: git checkout -f --detach 1909840cad && cd flyDiy && bash ci_input/noseanchor/job.sh /tmp/claude-0/s/877877209957/scratchpad/na3bc_out   (serial, as written)
