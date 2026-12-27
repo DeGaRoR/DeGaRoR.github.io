@@ -1,4 +1,4 @@
-PARTIAL (careful + referee done; eqv running) deform-ws681a-b2
+DONE deform-ws681a-b2
 HEAD d49b58929c parent a6f196991f
 build base rc 0 22:34:05 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
 build W rc 0 22:34:09 solver 2f45fc709598ec8243bed5a154e6cf50eac6d5ae
@@ -8,6 +8,18 @@ build A rc 0 22:34:12 solver e6dd947ae471919db0dcc519f09bc7352b290090
   careful A rc 0 22:40:17
   careful W rc 0 22:42:31
   referee done 22:44:21
+  eqv base 1/4 rc 0 22:55:00 67 lines
+  eqv base 0/4 rc 0 22:56:40 67 lines
+  eqv base 3/4 rc 0 23:07:33 67 lines
+  eqv base 2/4 rc 0 23:07:42 67 lines
+  eqv A 1/4 rc 0 23:17:18 67 lines
+  eqv A 0/4 rc 0 23:19:49 67 lines
+  eqv A 3/4 rc 0 23:27:54 67 lines
+  eqv A 2/4 rc 0 23:29:21 67 lines
+  eqv W 1/4 rc 0 23:38:13 67 lines
+  eqv W 0/4 rc 0 23:40:50 67 lines
+  eqv W 3/4 rc 0 23:48:43 67 lines
+  eqv W 2/4 rc 0 23:49:50 67 lines
 == careful_base
 {"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
 {"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
@@ -58,3 +70,209 @@ metal/nosein base -> A: IDENTICAL  armed ref 239 / cand 239  ms 4292 / 5040
 metal/nosein base -> W: DIFFERS at step 14  armed ref 239 / cand 237  ms 4292 / 4428
 softShell/flex base -> A: IDENTICAL  armed ref 774 / cand 774  ms 2888 / 2587
 softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 2888 / 2621
+== eqv base vs A
+base vs A: rows 264 / 264 | identical 263 | differ 1 (crash: a little 1, NOT a little 0)
+  IDENTICAL  1 raw crash cub_2026-09-20_corrected.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  1 cert crash cub_2026-09-20_corrected.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  10 raw crash tigermoth_2026-10.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  10 cert crash tigermoth_2026-10.json: b 9 / 9, y 567 / 567, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  41 raw crash superpetrel_V4_2.json: b 24 / 24, y 399 / 399, groups 0 / 0, cuts 2 / 2, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  41 cert crash superpetrel_V4_2.json: b 24 / 24, y 399 / 399, groups 0 / 0, cuts 2 / 2, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  50 raw crash cessna172r_2026-11-08.json: b 12 / 12, y 954 / 954, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  50 cert crash cessna172r_2026-11-08.json: b 6 / 6, y 4103 / 4103, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  6 raw crash Twin_busher_floats_4b.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  6 cert crash Twin_busher_floats_4b.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  21 raw crash build_v8_pusher_2026-09-11.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  21 cert crash build_v8_pusher_2026-09-11.json: b 0 / 0, y 462 / 462, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  56 raw crash skymaster_2026-12-21.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  56 cert crash skymaster_2026-12-21.json: b 6 / 6, y 5647 / 5647, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  97 raw crash ls4_2026-11.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  97 cert crash ls4_2026-11.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  106 raw crash spitfire_wip_2026-12-04.json: b 12 / 12, y 1916 / 1916, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  106 cert crash spitfire_wip_2026-12-04.json: b 17 / 17, y 24392 / 24392, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  113 raw crash cessna_stol_2026-12-07.json: b 0 / 0, y 257 / 257, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  113 cert crash cessna_stol_2026-12-07.json: b 15 / 15, y 3302 / 3302, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  126 raw crash baron_2026-12-20.json: b 0 / 0, y 451 / 451, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  126 cert crash baron_2026-12-20.json: b 6 / 6, y 3384 / 3384, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  2 raw crash jodel_2026-09-20_corrected.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  2 cert crash jodel_2026-09-20_corrected.json: b 9 / 9, y 1896 / 1896, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  11 raw crash camel_2026-10.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  11 cert crash camel_2026-10.json: b 0 / 0, y 366 / 366, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 1
+  IDENTICAL  53 raw crash ruckus_std_2026-11-09.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  53 cert crash ruckus_std_2026-11-09.json: b 13 / 13, y 3353 / 3353, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  61 raw crash electric_trainer.json: b 0 / 0, y 14 / 14, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  61 cert crash electric_trainer.json: b 15 / 15, y 2277 / 2277, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  13 raw crash stol_cub_showcase.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  13 cert crash stol_cub_showcase.json: b 0 / 0, y 798 / 798, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  22 raw crash flydiy-build (4).json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  22 cert crash flydiy-build (4).json: b 6 / 6, y 2273 / 2273, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  LITTLE     85 raw crash archaeopteryx_2026-11-10.json: b 10 / 10, y 4192 / 3859, groups 0 / 0, cuts 0 / 0, rest apart 0.02 m, occ same, careful lying on (last 2 s, frames) 120 / 31
+  IDENTICAL  85 cert crash archaeopteryx_2026-11-10.json: b 28 / 28, y 6941 / 6941, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 33
+  IDENTICAL  103 raw crash christen_eagle_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  103 cert crash christen_eagle_2026-12-04.json: b 13 / 13, y 10869 / 10869, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  107 raw crash chinook_stol_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  107 cert crash chinook_stol_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  123 raw crash blue_plane_2026-12-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  123 cert crash blue_plane_2026-12-20.json: b 0 / 0, y 7299 / 7299, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  128 raw crash twin_otter_v2_2026-12-24.json: b 12 / 12, y 12810 / 12810, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  128 cert crash twin_otter_v2_2026-12-24.json: b 10 / 10, y 14415 / 14415, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  8 raw crash chinook_modified_2026-12-04.json: b 14 / 14, y 699 / 699, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  8 cert crash chinook_modified_2026-12-04.json: b 22 / 22, y 13405 / 13405, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  12 raw crash dc3_2026-10.json: b 0 / 0, y 912 / 912, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  12 cert crash dc3_2026-10.json: b 0 / 0, y 5813 / 5813, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  54 raw crash ruckus_2026-11-09.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  54 cert crash ruckus_2026-11-09.json: b 19 / 19, y 1154 / 1154, groups 2 / 2, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  7 raw crash rufus_2026-10-18_certified.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  7 cert crash rufus_2026-10-18_certified.json: b 0 / 0, y 874 / 874, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  17 raw crash ugly_bi.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  17 cert crash ugly_bi.json: b 27 / 27, y 2102 / 2102, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  23 raw crash B-ITES.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  23 cert crash B-ITES.json: b 6 / 6, y 3692 / 3692, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  57 raw crash pc6_drafting_2026-11-11.json: b 10 / 10, y 1953 / 1953, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  57 cert crash pc6_drafting_2026-11-11.json: b 28 / 28, y 15381 / 15381, groups 1 / 1, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  104 raw crash lazair_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  104 cert crash lazair_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  109 raw crash pa28_cherokee_2026-12-04.json: b 2 / 2, y 497 / 497, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  109 cert crash pa28_cherokee_2026-12-04.json: b 18 / 18, y 1810 / 1810, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  124 raw crash blue_plane_4_2026-12-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  124 cert crash blue_plane_4_2026-12-20.json: b 15 / 15, y 5220 / 5220, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  129 raw crash beaver_c-iyuk_2026-12-10.json: b 0 / 0, y 577 / 577, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  129 cert crash beaver_c-iyuk_2026-12-10.json: b 18 / 18, y 5534 / 5534, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  9 raw crash stearman_2026-10.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  9 cert crash stearman_2026-10.json: b 10 / 10, y 8229 / 8229, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  25 raw crash pa18_floats_2026-10-23.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  25 cert crash pa18_floats_2026-10-23.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  47 raw crash carbon_cub_ss.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  47 cert crash carbon_cub_ss.json: b 11 / 11, y 2642 / 2642, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  26 raw crash cub_2026-09-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  26 cert crash cub_2026-09-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  18 raw crash mosquito.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  18 cert crash mosquito.json: b 12 / 12, y 1560 / 1560, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  27 raw crash build_v7_ultralight_2026-09-05_floats.json: b 10 / 10, y 1456 / 1456, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  27 cert crash build_v7_ultralight_2026-09-05_floats.json: b 16 / 16, y 1619 / 1619, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  58 raw crash pc6_floats_2026-11-13.json: b 0 / 0, y 486 / 486, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  58 cert crash pc6_floats_2026-11-13.json: b 0 / 0, y 486 / 486, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  105 raw crash minimax_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  105 cert crash minimax_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  111 raw crash risen_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  111 cert crash risen_2026-12-04.json: b 6 / 6, y 2360 / 2360, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  125 raw crash the_bee_2026-12-21.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  125 cert crash the_bee_2026-12-21.json: b 11 / 11, y 1303 / 1303, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  131 raw crash race_jojo_2026-12-24.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  131 cert crash race_jojo_2026-12-24.json: b 12 / 12, y 1707 / 1707, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+== eqv base vs W
+base vs W: rows 264 / 264 | identical 257 | differ 7 (crash: a little 5, NOT a little 0)
+  IDENTICAL  1 raw crash cub_2026-09-20_corrected.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  1 cert crash cub_2026-09-20_corrected.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  10 raw crash tigermoth_2026-10.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  10 cert crash tigermoth_2026-10.json: b 9 / 9, y 567 / 567, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  41 raw crash superpetrel_V4_2.json: b 24 / 24, y 399 / 399, groups 0 / 0, cuts 2 / 2, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 66
+  IDENTICAL  41 cert crash superpetrel_V4_2.json: b 24 / 24, y 399 / 399, groups 0 / 0, cuts 2 / 2, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 66
+  IDENTICAL  50 raw crash cessna172r_2026-11-08.json: b 12 / 12, y 954 / 954, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  50 cert crash cessna172r_2026-11-08.json: b 6 / 6, y 4103 / 4103, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  6 raw crash Twin_busher_floats_4b.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  6 cert crash Twin_busher_floats_4b.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  21 raw crash build_v8_pusher_2026-09-11.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  21 cert crash build_v8_pusher_2026-09-11.json: b 0 / 0, y 462 / 462, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  56 raw crash skymaster_2026-12-21.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  56 cert crash skymaster_2026-12-21.json: b 6 / 6, y 5647 / 5647, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  97 raw crash ls4_2026-11.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  97 cert crash ls4_2026-11.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  106 raw crash spitfire_wip_2026-12-04.json: b 12 / 12, y 1916 / 1916, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  106 cert crash spitfire_wip_2026-12-04.json: b 17 / 17, y 24392 / 24392, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 24
+  IDENTICAL  113 raw crash cessna_stol_2026-12-07.json: b 0 / 0, y 257 / 257, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  113 cert crash cessna_stol_2026-12-07.json: b 15 / 15, y 3302 / 3302, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  126 raw crash baron_2026-12-20.json: b 0 / 0, y 451 / 451, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  126 cert crash baron_2026-12-20.json: b 6 / 6, y 3384 / 3384, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  2 raw crash jodel_2026-09-20_corrected.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  2 cert crash jodel_2026-09-20_corrected.json: b 9 / 9, y 1896 / 1896, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  11 raw crash camel_2026-10.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  11 cert crash camel_2026-10.json: b 0 / 0, y 366 / 366, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 1
+  IDENTICAL  53 raw crash ruckus_std_2026-11-09.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  53 cert crash ruckus_std_2026-11-09.json: b 13 / 13, y 3353 / 3353, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 9
+  IDENTICAL  61 raw crash electric_trainer.json: b 0 / 0, y 14 / 14, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  61 cert crash electric_trainer.json: b 15 / 15, y 2277 / 2277, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  13 raw crash stol_cub_showcase.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  13 cert crash stol_cub_showcase.json: b 0 / 0, y 798 / 798, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  22 raw crash flydiy-build (4).json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  22 cert crash flydiy-build (4).json: b 6 / 6, y 2273 / 2273, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  LITTLE     85 raw crash archaeopteryx_2026-11-10.json: b 10 / 10, y 4192 / 3528, groups 0 / 0, cuts 0 / 0, rest apart 0.01 m, occ same, careful lying on (last 2 s, frames) 120 / 26
+  IDENTICAL  85 cert crash archaeopteryx_2026-11-10.json: b 28 / 28, y 6941 / 6941, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 33
+  IDENTICAL  103 raw crash christen_eagle_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  103 cert crash christen_eagle_2026-12-04.json: b 13 / 13, y 10869 / 10869, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  107 raw crash chinook_stol_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  107 cert crash chinook_stol_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  123 raw crash blue_plane_2026-12-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  123 cert crash blue_plane_2026-12-20.json: b 0 / 0, y 7299 / 7299, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  LITTLE     128 raw crash twin_otter_v2_2026-12-24.json: b 12 / 12, y 12810 / 12423, groups 0 / 0, cuts 0 / 0, rest apart 0.02 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  128 cert crash twin_otter_v2_2026-12-24.json: b 10 / 10, y 14415 / 14415, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  8 raw crash chinook_modified_2026-12-04.json: b 14 / 14, y 699 / 699, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 23
+  IDENTICAL  8 cert crash chinook_modified_2026-12-04.json: b 22 / 22, y 13405 / 13405, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  12 raw crash dc3_2026-10.json: b 0 / 0, y 912 / 912, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  12 cert crash dc3_2026-10.json: b 0 / 0, y 5813 / 5813, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  54 raw crash ruckus_2026-11-09.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  54 cert crash ruckus_2026-11-09.json: b 19 / 19, y 1154 / 1154, groups 2 / 2, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 13
+  IDENTICAL  7 raw crash rufus_2026-10-18_certified.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  7 cert crash rufus_2026-10-18_certified.json: b 0 / 0, y 874 / 874, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  17 raw crash ugly_bi.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  LITTLE     17 cert crash ugly_bi.json: b 27 / 27, y 2102 / 2095, groups 2 / 2, cuts 0 / 0, rest apart 0.01 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  23 raw crash B-ITES.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  23 cert crash B-ITES.json: b 6 / 6, y 3692 / 3692, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 10
+  IDENTICAL  57 raw crash pc6_drafting_2026-11-11.json: b 10 / 10, y 1953 / 1953, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  57 cert crash pc6_drafting_2026-11-11.json: b 28 / 28, y 15381 / 15381, groups 1 / 1, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  104 raw crash lazair_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  104 cert crash lazair_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  109 raw crash pa28_cherokee_2026-12-04.json: b 2 / 2, y 497 / 497, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  109 cert crash pa28_cherokee_2026-12-04.json: b 18 / 18, y 1810 / 1810, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  124 raw crash blue_plane_4_2026-12-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  124 cert crash blue_plane_4_2026-12-20.json: b 15 / 15, y 5220 / 5220, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  129 raw crash beaver_c-iyuk_2026-12-10.json: b 0 / 0, y 577 / 577, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  DIFF 129 cert tilt beaver_c-iyuk_2026-12-10.json: base y 4133 b 33 | W y 4123 b 33  (NOT A CRASH: must be identical)
+  IDENTICAL  129 cert crash beaver_c-iyuk_2026-12-10.json: b 18 / 18, y 5534 / 5534, groups 3 / 3, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  9 raw crash stearman_2026-10.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  LITTLE     9 cert crash stearman_2026-10.json: b 10 / 10, y 8229 / 8229, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  25 raw crash pa18_floats_2026-10-23.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  25 cert crash pa18_floats_2026-10-23.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  DIFF 47 raw tilt carbon_cub_ss.json: base y 871 b 1 | W y 771 b 1  (NOT A CRASH: must be identical)
+  IDENTICAL  47 raw crash carbon_cub_ss.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  47 cert crash carbon_cub_ss.json: b 11 / 11, y 2642 / 2642, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  26 raw crash cub_2026-09-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  26 cert crash cub_2026-09-20.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  18 raw crash mosquito.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  18 cert crash mosquito.json: b 12 / 12, y 1560 / 1560, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  27 raw crash build_v7_ultralight_2026-09-05_floats.json: b 10 / 10, y 1456 / 1456, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 56
+  IDENTICAL  27 cert crash build_v7_ultralight_2026-09-05_floats.json: b 16 / 16, y 1619 / 1619, groups 0 / 0, cuts 1 / 1, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 120
+  IDENTICAL  58 raw crash pc6_floats_2026-11-13.json: b 0 / 0, y 486 / 486, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  58 cert crash pc6_floats_2026-11-13.json: b 0 / 0, y 486 / 486, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  105 raw crash minimax_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  105 cert crash minimax_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  111 raw crash risen_2026-12-04.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  111 cert crash risen_2026-12-04.json: b 6 / 6, y 2360 / 2360, groups 1 / 1, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  125 raw crash the_bee_2026-12-21.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  LITTLE     125 cert crash the_bee_2026-12-21.json: b 11 / 11, y 1303 / 1223, groups 2 / 2, cuts 0 / 0, rest apart 0.08 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+  IDENTICAL  131 raw crash race_jojo_2026-12-24.json: b 0 / 0, y 0 / 0, groups 0 / 0, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 0 / 0
+  IDENTICAL  131 cert crash race_jojo_2026-12-24.json: b 12 / 12, y 1707 / 1707, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, careful lying on (last 2 s, frames) 120 / 0
+== eqv_A_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_A_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_A_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_A_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_W_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_W_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_W_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_W_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs
