@@ -17,3 +17,5 @@ patched; CR 0
   _dmg_page_worker_check.js rc 0 GATE DMGPAGEW: PASS 05:17:33
   _dmg_wreck_check.js rc 0 GATE DMGWRECK: PASS 05:19:55
   _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 05:21:22
+  _dmg_crash_ui_check.js rc 0 GATE DMGCRASHUI: PASS 05:44:54
+  _dmg_occupant_check.js rc 0 GATE DMGOCCUPANT: PASS 05:51:05
