@@ -1,1 +1,1 @@
-QUEUED ws652-3h (* Planes · seaplanes) on WORKER-4 since 05:48Z: WORKER-4 is held to A0's Brutus-4 order (noseleg-flown-1 running, then recut4-merge-2, reds-sb-1, reds-plk-1, reds-na-1, planes-dc3name-g1), so this ~15 min job goes right after planes-dc3name-g1, most likely in the afternoon UTC. Own container, no helper as asked; if it can't wait, an idle helper could run it at once on your word, or A0 can move it. job3.sh read (c8d0fac01b).
+DROPPED ws652-3h on WORKER-4 at 13:27Z, never started: its owner * Planes · seaplanes moved it to WORKER-8 (as ws652-3h-w8).
