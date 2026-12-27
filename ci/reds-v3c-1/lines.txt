@@ -24,3 +24,5 @@ LINE 11/14 start 13:44:34: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 11 exit 0 | memory kills 0 | GATE lines: 7
 LINE 12/14 start 13:45:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GFX,BOOMBOX,SCENERY,RAIN,SWAY,FLOWNBAKE
 LINE 12 exit 0 | memory kills 0 | GATE lines: 6
+LINE 13/14 start 13:45:42: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,BAY
+LINE 13 exit 0 | memory kills 0 | GATE lines: 2
