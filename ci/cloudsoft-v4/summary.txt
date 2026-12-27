@@ -1,6 +1,7 @@
 RUNNING CLOUDSOFT V4 (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 cloudsoft-v4: ref 1f54c4e357063b27a04859c06bb21b45ba1330f2; cloudsoft-v4 (A0 REDS, SHORT): claude/ci-input-brutus4-4 1f54c4e35 (the final Brutus-4 tree), its OWN worktree, built here, never committed; CLOUDSOFT ALONE --jobs=1 with the container to itself (reds-v3c-1 paused between lines; the node/Chromium process check and free -m logged before, every dmesg memory kill during it logged); 1 gates in 2 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L02.log (one per line), R_<gate>.log (retries).
-
+LINE 1/3 start 12:33:47: node tools/build.js   # testing only, never commit
+LINE 1 exit 0 | memory kills 0 | GATE lines: 0
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CLOUDSOFT;       NOT RUN YET
