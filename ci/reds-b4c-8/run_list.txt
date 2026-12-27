@@ -6,7 +6,7 @@ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-PAGE,COVERBLOCKS,ULTRALIGHT,FLIGHTSCRIPT,PROFILE,MISSIONFEAS
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WETFX-PAGE,PREMRASTER,AFB0220,GLIDE,GE,FLOATSCLASSIC-WATER
-touch /workspace/w8state/b4c8_stop; sleep 86400   # W8 STOP marker: A0 REDS NEW ORDER (Brutus-4 v3) - stop after line 8
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILSKIN,DMGPLOUGH,WATERDAMP,HULLWARM,CERTPACE,SNAPSAME
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CABINLAMP,NACELLE,DMGFABRIC,COVER,DMGMEMBERS   # W8: GARAGEBUGS SKIPPED-BROWSER (it boots tools/plane_shot.js, a Chrome page; this worker runs node only)
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROLLANIM,CTXRESTORE,HOUSE,MIXLEAD,FLOATS,CERTGATES
 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FIN,SIMWORKER-START,WORLDRENDER,WEATHER,PLANELISTS,BLDLIGHT

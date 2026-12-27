@@ -18,3 +18,4 @@ line 7 start 2026-12-27T10:37:02Z
 line 7 end 2026-12-27T11:26:31Z exit 1
 line 8 start 2026-12-27T11:26:33Z
 line 8 end 2026-12-27T11:49:46Z exit 1
+stopped 2026-12-27T11:49:54Z after line 8, on * A0 REDS's NEW ORDER (Brutus-4 v3: the spawn grace left the release; b4c-8's remaining lines 9-15 move to v3). No retry pass (it comes after the last line).
