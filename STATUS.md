@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-27T15:27:39Z
+2026-12-27T15:28:06Z
 RUNNING: truexg-2c (A0 REDS) since 15:27Z
-QUEUE PLACES: 1 truexg-2b RUNNING since 14:37Z (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6) / 2 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 3 then FREE; planes-wbstudy-2 not before 08:00Z / 4 then planes-dartgear-1 / 5 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 6 PARKED reds-c2-4 / 7 PARKED planes-ws657-g2 ARCHETYPES rerun / 8 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 truexg-2c RUNNING since 15:28Z (A0 REDS, truex-g2c 7afcdc7362, all 16 gates card | master; replaces truexg-2b) / 2 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 3 then FREE; planes-wbstudy-2 not before 08:00Z / 4 then planes-dartgear-1 / 5 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 6 PARKED reds-c2-4 / 7 PARKED planes-ws657-g2 ARCHETYPES rerun / 8 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
