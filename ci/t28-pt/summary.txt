@@ -1,4 +1,4 @@
-RUNNING t28-pt: DERIVED T shards 0-3 read; resumed 21:3xZ at shard 4 (this worker fixed its own summary bug: shards 2-3 had been filed as M; refiled as T, the logs are T s)
+RUNNING t28-pt: DERIVED tree T shards up to 5 read
 
 == tree T
 HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
@@ -35,3 +35,6 @@ PARKED,TAXICLEAR: run_gates exit 1
   T/1 | exit 0 | GATE DERIVED: PASS
   T/2 | exit 0 | GATE DERIVED: PASS
   T/3 | exit 0 | GATE DERIVED: PASS
+  T/4 | exit 0 | GATE DERIVED: PASS
+  T/5 | exit 1 | GATE DERIVED: FAIL
+      FAIL list:27 Ultralight twin on floats

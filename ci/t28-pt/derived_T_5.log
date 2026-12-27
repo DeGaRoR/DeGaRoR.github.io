@@ -1,1 +1,56 @@
   GATE DERIVED [shard 5/18]: 44 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:11 Camel-alike  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 494/494  same  layers that read every row: on [], off []
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (407 s, peak memory 5.3 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:11 Camel-alike: ok
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:27 Ultralight twin on floats  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 0
+     (settled: two builds the same after 4 builds)
+     the stand   objects 683/683  same  layers that read every row: on [float access], off [float access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 683/683  DIFFER 460  (noise 157)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off planned
+       @11 on:  Group # edCtl_stick # true # 0 # 0,0,1,0,0,1,0,0,- ..@72: l_stick # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 #  # 
+       off: Group # edCtl_stick # true # 0 # 0,0,1,0,0,1,0,0,- ..@72: l_stick # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 #  # 
+       @12 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 # 136:708:2.23699:8.97516:316541:aCav,normal,position: # MeshPhysicalMaterial||8e949a|000000|1|false|2|true|true|
+       @13 on:  Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52912,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|f
+       off: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.4 ..@60: Mesh #  # true # 0 # 0,0,1,0,0,1,0,0,-1,0,0,0,-2.40301,0.52908,0,1 # 40:120:6.81723:27.58284:16057:aCav,normal,position: # MeshPhysicalMaterial||6f7a86|000000|1|false|2|true|true|f
+     engNacAt   -> 0.42     objects 683/683  same  (noise 617)  (spec noise)  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 683/683  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     (679 s, peak memory 5.7 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 3 walks compared (1 aeroplanes with a derived read), 1 failures; crew runs saved in the ticks: 9
+  FAIL list:27 Ultralight twin on floats
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:128 Twin Otter v2  derived reads on: engOn engFree engMount engAim engNacAt engNacOver
+     called in one plain build: derived 4, over 21
+     the stand   objects 1320/1320  same  layers that read every row: on [], off [crew]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     engNacAt   -> 0.15     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.42     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacAt   -> 0.59     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     engNacOver (no slider)
+     wgSpan     -> 33.3     objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on whole (the wing moved under its engines), off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 1320/1320  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 1320/1320  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (943 s, peak memory 5.9 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 7 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 9
+  list:128 Twin Otter v2: ok
+  3 aeroplanes here: 2 the same in both modes, 1 differ (list:27), 0 without a verdict
+GATE DERIVED: FAIL
+SHARD 5/18: 3 of 44 heavy jobs
