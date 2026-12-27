@@ -8,7 +8,10 @@ RUNNING skis-bisect
   build_v7_ultralight row: ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)|ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski|
 
 == 65dffa1d53
-  not run yet
+  HEAD 65dffa1d5397c6802dcc53b0887f05a95c7468a1; build rc 0
+  _skis_check.js rc 0
+  GATE SKIS: PASS
+  build_v7_ultralight row: ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: def 2c3738deac86, sheet 388c961209c3, 300 steps d3aee65b3f44 (base 2c3738deac86 / 388c961209c3 / d3aee65b3f44)|ok   tools/fixtures/build_v7_ultralight_2026-09-05.json: no ski key, no parts.ski|
 
 == 3ad5a5b22f
   not run yet
