@@ -1,4 +1,31 @@
-DONE planes-dc3wheel-1: see the tables below
+DONE planes-dc3wheel-1 (all steps; step 2 skipped as allowed). WORKER-2's reading:
+- dc3r --quick: OLD (clamp 0.25) height 5.48283, V75 min/typ/mtow 316.163/315/311, Vmax 351.635/351/348, L/D 14.55; NEW (v4) height 5.40006, V75 312.881/312/308, Vmax 348.088/347/345, L/D 14.33 (the numbers REALBAND read moved on v3). Empty 7889 -> 7898 kg; TO(grass) mtow 344 -> 365 m.
+- step 4 flagged none: the load door's spec.gear.twR is read BEFORE 60_gen_spec.js's clamp (dc3r 0.385, Twin Otter v2 0.41 on both trees). Extension: step 5 on every plane whose twR is above the old 0.25 cap: Cessna STOL (list:113, 0.29): no figure moved (not big gear); Twin Otter v2 (list:128, 0.41): moved, V75 277->272, Vmax 307->302, L/D 11.5->11.2 at min/typ (its 'mtow' row is the dummy dc3 ref's 11431 kg: meaningless).
+- step 3 (full, flights) verdicts vs the real DC-3: the same on both trees except roc POH: OLD 6.48 m/s INSIDE -> NEW 6.69 m/s NEAR. Vmax 360 -> 357, roc airframe 6.12 -> 6.06, roc game 5.92 -> 5.87, L/D 14.5 -> 14.3, empty kg near on both.
+- (a push label read '(3 new)' after OLD's full run: my summary function reused the loop variable; it was OLD's)
+
+== step 3 verdict table, OLD
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 7630–7650 (7401–7880) | — | 7889 | **near** | — |
+| Vs1 km/h | airframe | 124 (117–132) | 11431 | 125 | **inside** | 11290 kg (between solo and gross) |
+| Vmax km/h | airframe | 370 (355–385) | 11431 | 360 | **inside** | — |
+| roc m/s | airframe | 5.74–6.20 (5.45–6.51) | 11431 | 6.12 | **inside** | 11579 kg (above gross) |
+| roc m/s | POH | 5.74–6.20 (5.45–6.51) | 11431 | 6.48 | **inside** | 12086 kg (above gross) |
+| roc m/s | game | 5.74–6.20 (5.45–6.51) | 11431 | 5.92 | **inside** | 11338 kg (between solo and gross) |
+| LD  | airframe | 14.7 (13.5–15.9) | 8280–11431 | 14.5 | **inside** (extrap.) | — |
+
+== step 3 verdict table, NEW
+| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
+|---|---|---|---|---|---|---|
+| empty kg | ledger | 7630–7650 (7401–7880) | — | 7898 | **near** | — |
+| Vs1 km/h | airframe | 124 (117–132) | 11431 | 125 | **inside** | 11292 kg (between solo and gross) |
+| Vmax km/h | airframe | 370 (355–385) | 11431 | 357 | **inside** | — |
+| roc m/s | airframe | 5.74–6.20 (5.45–6.51) | 11431 | 6.06 | **inside** | 11533 kg (above gross) |
+| roc m/s | POH | 5.74–6.20 (5.45–6.51) | 11431 | 6.69 | **near** | 12449 kg (above gross) |
+| roc m/s | game | 5.74–6.20 (5.45–6.51) | 11431 | 5.87 | **inside** | 11219 kg (between solo and gross) |
+| LD  | airframe | 14.7 (13.5–15.9) | 8280–11431 | 14.3 | **inside** (extrap.) | — |
+
 -- trees: NEW 1f54c4e357063b27a04859c06bb21b45ba1330f2 (Brutus-4 v4), OLD 07f051f5dfabf0c04987ccf5f5183da1a50978c2 (NEW + 60_gen_spec.js: the tail wheel clamp back at 0.25 for every plane); fresh detached worktrees, built, never committed
 -- step 2 skipped: _realband_check.js reads --only only with --write; without it, it would re-measure the whole live set (Planes: skip it, 1) is enough)
 
@@ -1328,10 +1355,6 @@ DONE planes-dc3wheel-1: see the tables below
   wall                                                                 839.44 -> 729.961          MOVED
   (617 fields, 357 moved)
 
-== step 3 verdict table, OLD (real_check dc3r, its own output: the rows with INSIDE / NEAR / OUTSIDE)
-| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
 
-== step 3 verdict table, NEW (real_check dc3r, its own output: the rows with INSIDE / NEAR / OUTSIDE)
-| indicator | reading | reference (band) | at kg | ours at those kg | verdict | ours equals theirs at |
 -- WORKER-2: end 2026-12-27T14:48:00Z; OOM kills: 0
 DONE planes-dc3wheel-1
