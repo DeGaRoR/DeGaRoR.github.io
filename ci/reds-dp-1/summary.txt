@@ -1,5 +1,4 @@
-RUNNING reds-dp-1 - PASS 43 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
-(status 10:58:00Z: line 14, the last, still running - 7/10 jobs done · running ARCHETYPES/2 606 s, ARCHETYPES/3 184 s; no gate over its wall: run_gates_long allows 10800 s a gate)
+RUNNING reds-dp-1 - PASS 46 / FAIL 5 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
@@ -63,9 +62,21 @@ RUNNING reds-dp-1 - PASS 43 / FAIL 2 / NO VERDICT 0 (every GATE line, FAIL rows 
   ENGINELESS      GATE ENGINELESS: PASS   [line_13]
   JOIN            GATE JOIN: PASS   [line_13]
 == line 14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,DMGCLUSTERS,ARCHETYPES,GARAGEIDS,CLOUD,DMGGEAR
-  PARKED          (its line is still running)
-  DMGCLUSTERS     (its line is still running)
-  ARCHETYPES      (its line is still running)
-  GARAGEIDS       (its line is still running)
-  CLOUD           (its line is still running)
-  DMGGEAR         (its line is still running)
+  PARKED          GATE PARKED: PASS   [line_14]
+  DMGCLUSTERS     GATE DMGCLUSTERS: FAIL   [line_14]
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+      FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+      FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+  ARCHETYPES      GATE ARCHETYPES: PASS | GATE ARCHETYPES: PASS | GATE ARCHETYPES: FAIL (3) | GATE ARCHETYPES: PASS   [line_14]
+      FAIL   Caravan-alike: the circuit completes — null
+      FAIL   Caravan-alike: full stop inside 700 s — FINAL at 700 s
+      FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+  GARAGEIDS       GATE GARAGEIDS: PASS | GATE GARAGEIDS: PASS   [line_14]
+  CLOUD           GATE CLOUD: PASS   [line_14]
+  DMGGEAR         GATE DMGGEAR: FAIL   [line_14]
+      FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+      FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+      FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+      FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+      FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
