@@ -1,5 +1,3 @@
-RUNNING - noseleg-p1 RESUMED 01:17:47Z at [CLOUD] WORKER-9 (A0 REDS's order: ahead of plk-9). The fix tree is checked out (HEAD 09b4b1471b759abdfcc24f743ca9dc5b7d2fe502 verified) and built (rc 0, 01:17:52Z); its NOSELEG check is running, then the gates, then DERIVED, then the base tree.
-
 PARTIAL - noseleg-p1 at [CLOUD] WORKER-9, running since 2026-12-26T18:31:56Z; the trees done so far are below
 
 == gate ==
@@ -21,3 +19,23 @@ PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
   ok    FRAME PA-28 Cherokee: the nose leg is drawn - its mount: null, station 3.0000 m (the body's front 2.7921), axle [0.0000, -1.2771, 3.3020], wheel radius 0.2400
 GATE NOSELEG: FAIL
 exit 1
+
+== fix ==
+-- NOSELEG (_noseleg_check.js), every line:
+T-RUEX (8 Nov) (builds/cessna172r_2026-11-08.json)
+  ok    COWL  T-RUEX (8 Nov): the cowl is drawn ahead of the body (the published front 4.0567 past the body's 3.1274)
+  ok    SAME  T-RUEX (8 Nov): the gear with the cowl drawn = the gear on the body alone, to the bit (21396 / 21396 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  T-RUEX (8 Nov): and the cowl shown again draws it again, to the bit
+  ok    FRAME T-RUEX (8 Nov): the nose leg is drawn - its mount: frame, station 3.0900 m (the body's front 3.1274), axle [0.0000, -0.9297, 3.2820], wheel radius 0.1800
+Cessna STOL (builds/cessna_stol_2026-12-07.json)
+  ok    COWL  Cessna STOL: the cowl is drawn ahead of the body (the published front 4.0167 past the body's 3.1274)
+  ok    SAME  Cessna STOL: the gear with the cowl drawn = the gear on the body alone, to the bit (17522 / 17522 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  Cessna STOL: and the cowl shown again draws it again, to the bit
+  ok    FRAME Cessna STOL: the nose leg is drawn - its mount: skin, station 3.2100 m (the body's front 3.1274), axle [0.0000, -1.1499, 3.2820], wheel radius 0.2900
+PA-28 Cherokee (builds/player/pa28_cherokee_2026-12-04.json)
+  ok    COWL  PA-28 Cherokee: the cowl is drawn ahead of the body (the published front 3.8716 past the body's 2.7921)
+  ok    SAME  PA-28 Cherokee: the gear with the cowl drawn = the gear on the body alone, to the bit (22261 / 22261 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  PA-28 Cherokee: and the cowl shown again draws it again, to the bit
+  ok    FRAME PA-28 Cherokee: the nose leg is drawn - its mount: skin, station 3.0000 m (the body's front 2.7921), axle [0.0000, -0.8927, 3.3020], wheel radius 0.2400
+GATE NOSELEG: PASS
+exit 0
