@@ -9,3 +9,4 @@ tree e1957d192a plane 12 done 07:04:09Z kills 0
 tree 689abf256a: HEAD 689abf256ac3b7f5b2397bbc603b0678a6d4f2b5 (want 689abf256ac3b7f5b2397bbc603b0678a6d4f2b5)
 tree 689abf256a: build rc 0; HEAD after 689abf256ac3b7f5b2397bbc603b0678a6d4f2b5
 tree 689abf256a plane 1 done 07:04:40Z kills 0
+tree 689abf256a plane 2 done 07:05:19Z kills 0
