@@ -1,2 +1,5 @@
 shard 1/36: 3 of 105 cards
 bugReports/cessnaFloatsWOrks.json | fus STABLE (0/-) | cowl - | 689 s
+builds/chinook_2026-09-21_corrected.json | fus STABLE (0/-) | cowl - | 526 s
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | fus STABLE (0/-) | cowl - | 540 s
+CENSUS-END
