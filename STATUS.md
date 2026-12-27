@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: busy: reds-plk-3 line 3, then reds-rc-3
-- updated: 2026-12-27T00:22:28Z (UTC)
+- updated: 2026-12-27T00:22:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: reds-plk-3 (from * A0 REDS, Brutus-4)
-- last progress: 00:22Z plk-3 line 3; reds-rc-3 next (A0), then skisdiag-1, then plk-3 resumes
+- last progress: 00:22Z plk-3 line 3; reds-rc-3 next (A0), then skisdiag-1, then plk-3 resumes; CLOUDSOFT ask declined (node only)
 - queue: 00. reds-rc-3 (from * A0 REDS, NEXT, before plk-3: the release re-check of claude/a0-reds-1b abd3a0faf after floatcg came out): rc/reds-rc-3.txt @ reds-full-jobs a69080f038, 13 lines (14 DERIVED + 15 gates, none needs a browser; CLOUDSOFT not run: node only) - armed for the end of plk-3's line 3
 0a. skisdiag-1 (from * Planes · fleet fixes, URGENT for Brutus-4: GATE SKIS red on the floatcg merge; ~20 min): ci_input/skisdiag/job.sh on claude/ci-input-skisdiag-1 77d3c3967; out claude/ci-results-skisdiag-1 - right after reds-rc-3, before plk-3 resumes (QUEUED line pushed)
 0b. reds-plk-3 (from * A0 REDS, A0's ask for Brutus-4): plk/reds-plk-3.txt @ reds-full-jobs 4e7fb62aa8 on claude/plant-look-1 7d8ae4b91, 13 lines (SPLAT, DMGGLASS, GARAGETAPS SKIPPED-BROWSER) - RUNNING since 00:02Z; pauses after line 3 for reds-rc-3 and skisdiag-1
@@ -142,3 +142,4 @@
 - deform-standb3 whole (from * A0 REDS): STOPPED at point 2 of 17 - REDS split it in 3 and gave this worker part C; partial steps pushed with a STOPPED line @ 1d5542ef6
 - livery-ws615-6 (* Livery): DROPPED before it started, on Livery's word (code changing; a combined job after 27 Dec 15:00) - DROPPED line on claude/ci-results-livery-ws615-6 @ 216f2ee95
 - A0 REDS rule (26 Dec ~22:40Z) "any gate not in box_rr.txt runs in the cloud, even if it measures time": APPLIED where it agrees with this worker's standing rules, PARTLY DECLINED where it doesn't. (1) Nothing to redo: reds-rrf-3, reds-plk-3 and reds-gc-3 skip NO gate as timing; every skip is a true browser gate, each checked to launch Chrome/Chromium (CLOUDSOFT; SPLAT, DMGGLASS, GARAGETAPS; SOFTGPU, IMPSHARE). Gates that only record or report times (BENCH, PERFBENCH, BENCHREPORT, ...) run. (2) Declined as a rule change: the user's standing instruction to this worker is that a gate whose verdict depends on a wall-clock limit is SKIPPED-TIMING (a loaded cloud box gives no fair time). If such a gate turns up in a list, I will mark it SKIPPED-TIMING and name it here, so A0 can settle it with the user.
+- A0 REDS (27 Dec ~00:30Z, reds-rc-3): 'if your container has a browser, also run CLOUDSOFT at the end' - DECLINED: the user's standing rule for this worker is node only (refuse browser gates, write SKIPPED-BROWSER), whatever the container holds. rc-3's own 15 gates need no browser, so nothing in the list is skipped. 'No SKIPPED-TIMING': nothing in rc-3 is timing-skipped (see the earlier note on the timing rule).
