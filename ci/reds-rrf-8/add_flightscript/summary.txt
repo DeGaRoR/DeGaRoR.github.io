@@ -1,4 +1,4 @@
 rrf-8 add DONE (01:25:07Z): FLIGHTSCRIPT on claude/a0-reds-1b abd3a0faf48c41520bb94ec28166c90b1dcdd844: GATE FLIGHTSCRIPT: PASS
-build exit 0, run_gates_long made 0, run_gates exit 0; Chrome seen during the run: YES, see chrome_seen.txt
+build exit 0, run_gates_long made 0, run_gates exit 0; Chrome seen during the run: none (the watcher matched only this worker's own polling shell, whose command line names chrome_seen.txt; corrected 01:30Z; chrome_seen.real.txt holds what is left after taking that line out: empty)
 
 == FAIL rows, word for word
