@@ -1,4 +1,4 @@
-RUNNING reds-v3c-5b: 12 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 19 PENDING of 31 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 7 of 11
+RUNNING reds-v3c-5b: 18 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIPPED-BROWSER / 13 PENDING of 31 run_gates gates; DERIVED planes 0 PASS / 0 FAIL / 0 NO VERDICT of 0 run (0 listed); lines 8 of 11
 
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (a5d7d649be = the Brutus-4 v3 tree; the list itself fetches, checks out -f and tests HEAD (L01-L03), then builds (L04, testing only, never committed)), HEAD checked before every line. List: b4c/reds-v3c-5b.txt @ 413f0dd306 (claude/reds-full-jobs; the back of reds-v3c-5, its file lines 8-13); no browser gate found in the list; node-only, every line in order from flyDiy/, one lane, nothing beside it. Runner: WORKER-7 (cloud, 4 CPUs / 15 GB, node only).
 SKIPPED-BROWSER (this runner is node only: no Chrome here):  - taken out of their --only lists, every other id run as written (lines_as_run.txt beside lines.txt). Not skipped, checked node-only: SPLAT (Chrome only with --gpu), LIVERYFRAME (reads plane_shot.js as text), GLLOSS (a mocked rig).
@@ -17,12 +17,12 @@ OOM or no GATE line -> run once more alone (--jobs=1), both runs reported.
   FETCHQUIET         | PASS            | PASS
   FLOATSCLASSIC      | PASS            | PASS
   CREWSYM            | PASS            | PASS
-  HUB                | PENDING         | 
-  COWL               | PENDING         | 
-  QSCUT              | PENDING         | 
-  WORLDRENDER        | PENDING         | 
-  TUTORLOCK          | PENDING         | 
-  GARAGEVIEW         | PENDING         | 
+  HUB                | PASS            | PASS
+  COWL               | PASS            | PASS
+  QSCUT              | PASS            | PASS
+  WORLDRENDER        | PASS            | PASS
+  TUTORLOCK          | PASS            | PASS
+  GARAGEVIEW         | PASS            | PASS
   PIERS              | PENDING         | 
   PLOTQUERY          | PENDING         | 
   GROUNDQUERY        | PENDING         | 
