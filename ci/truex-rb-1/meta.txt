@@ -1,0 +1,4 @@
+SHA 3fb95464227462ea74aa8e0f3bf0d0bc6740d277 (want 3fb95464227462ea74aa8e0f3bf0d0bc6740d277); fetched claude/ci-input-truex-rb-1
+cmd (from the worktree root): git checkout -q -f --detach 3fb95464227462ea74aa8e0f3bf0d0bc6740d277; test HEAD; cd flyDiy && bash ci_input/truexrb/job.sh /workspace/truex-rb-1
+out dir /workspace/truex-rb-1 (outside the tree), its files synced here at every change; REALBAND's --write lands in this worktree only, nothing committed or pushed to a source branch
+nproc 4, node v22.24.0, start 2026-12-27T16:20:48Z

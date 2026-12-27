@@ -1,1 +1,1 @@
-QUEUED truex-rb-1 on WORKER-7 (2026-12-27T11:09:45Z): LAST, after truexg-3 (LOW priority) (A0 REDS)
+RUNNING truex-rb-1 (WORKER-6) since 2026-12-27T16:20:48Z
