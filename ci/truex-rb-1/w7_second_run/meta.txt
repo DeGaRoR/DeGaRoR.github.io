@@ -1,0 +1,2 @@
+job truex-rb-1 (* A0 REDS); ref 3fb95464227462ea74aa8e0f3bf0d0bc6740d277; HEAD before 3fb95464227462ea74aa8e0f3bf0d0bc6740d277; nproc 4; UTC start 2026-12-27T17:46:57Z; out dir /tmp/claude-0/s/037449165271/scratchpad/rb1/run (the job's /tmp/truexrb_out)
+job.sh rc 0 end 2026-12-27T17:53:59Z; HEAD after 3fb95464227462ea74aa8e0f3bf0d0bc6740d277; OOM kills during 0

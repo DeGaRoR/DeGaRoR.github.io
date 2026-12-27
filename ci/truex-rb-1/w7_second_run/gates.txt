@@ -1,0 +1,21 @@
+tools/flight_core.js (5415.4 KB), index.html (22082.4 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build efc336a6ee27 (512 named inputs), 3139 ms
+=== PLANELISTS ===
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== REALREFS ===
+  selftest red on a plane on a missing reference: PLANES.x: ref nope is no REFS row
+  note: 14 references still without their trail (url, date read, quality per source): cub d112 c172r c172f pa18f petrel chinook dc3 ruckus camel tigermoth stearman skymaster carboncub
+GATE REALREFS: PASS
+=== REALBAND ===
+  note: the report's evidence is not fresh for etrainer (never flown), pc6 (never flown), pc6f (never flown), cub (unstamped), jodelg (never flown), pa18f (unstamped), ruckus (never flown), ruckusbc (never flown), dc3r (never flown), chinookm (never flown), tigermothm (never flown), camelm (never flown), stearman (unstamped), ls4 (never flown), archaeo (never flown), petrel42 (never flown), carboncubss (unstamped), c172v2 (unstamped) - re-fly them (real_check --all)
+  18 planes in 138 s
+GATE REALBAND: PASS
+
+──────── summary ────────
+PLANELISTS PASS     9.4 s
+REALREFS  PASS     0.1 s
+REALBAND  PASS   138.5 s
+total            148.0 s
+
+BATTERY: PASS

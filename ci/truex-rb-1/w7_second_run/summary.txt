@@ -1,0 +1,21 @@
+SECOND RUN by WORKER-7 (17:47-17:54Z), the same result: GATE PLANELISTS: PASS, GATE REALREFS: PASS, GATE REALBAND: PASS; wrote the same 2 figures (c172v2 height 2.97626 -> 2.91089, length 8.04 -> 7.93); its realband_baseline.json is byte-identical to ../out/realband_baseline.json (baseline.diff differs only in the index line's hash abbreviation).
+  Why two runs: this job was queued on WORKER-7 (after truexg-3) and also run by another worker at 16:20-16:28Z; W7's QUEUED push 7b6e219 was there, but its later pushes from 17:46Z were rejected (the branch had moved), which W7's runner did not log. The first run's DONE (393a0d3) is left as it is, above.
+
+== the job's own summary (word for word):
+DONE truex-rb-1
+17:47:50 HEAD 3fb95464227462ea74aa8e0f3bf0d0bc6740d277
+17:47:54 build exit 0
+17:51:27 write exit 0
+17:53:59 gates exit 0
+
+wrote 2 figures:
+  c172v2 height 2.97626 -> 2.91089
+  c172v2 length 8.04 -> 7.93
+
+ flyDiy/tools/realband_baseline.json | 22 +++++++++++++++++-----
+ 1 file changed, 17 insertions(+), 5 deletions(-)
+
+GATE PLANELISTS: PASS
+GATE REALREFS: PASS
+GATE REALBAND: PASS
+DONE-SUM
