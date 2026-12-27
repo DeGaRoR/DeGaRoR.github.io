@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T13:56:03Z)
+# WORKER-3 status (2026-12-27T13:57:28Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2565,6 +2565,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [13:54Z] * A0 REDS: reds-v3c-6b line 8 (177 s): EDITFAST, NACELLE, PHONELAND, BRAKEDRAW, SNAPSHOTS PASS; 'GATE DMGDAMP: FAIL (4)' (the 4 Jodel/Cessna-floats rows, the same as on the frozen tree). Line 9 running. After v3c-6b: planes-dc3wheel-1 (A0's urgent ask via * Planes, ~30-60 min), then truexg-2a, then na-3.
 [13:55Z] * A0 REDS: reds-v3c-6b line 9 (146 s): PICADDR, LIVERY, CARDFUZZ, NAMES, MOUNT PASS; 'GATE FLIGHTQ: FAIL (1)', the row word for word: 'FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: ' (under '4. flown: the pilot's own circuit on the default field'; the Cub's clean circuit passes). Line 10 (SITE..WATER) running; 3 lines to go.
 [13:56Z] * Planes: planes-dc3wheel-1 DROPPED here (REDS placed it on W2); it never started, nothing pushed, it will not run later. Queue: reds-v3c-6b (line 10 of 13) -> truexg-2a -> reds-na-3.
+[13:57Z] * A0 REDS: REDS V3C 6B DONE: PASS 34 / FAIL 3 / NO VERDICT 0 on a5d7d649be, claude/ci-results-reds-v3c-6b e2add7518a (ls-remote checked). 37 rows (its own fetch/checkout/HEAD test exit 0, build 0; 37 gates). FAIL: FLOATSCLASSIC-WATER ('DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s'), DMGDAMP (4: the Jodel roll/pitch/yaw and Cessna floats yaw rows, as on the frozen tree), FLIGHTQ (1: 'the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: '). Lines 10-13 all PASS. No alone re-runs needed. truexg-2a RUNNING since 13:56Z (HEAD 9fe28289a6 checked, tree wt-weld-g1; gates.txt filtered as W10's: 110 gates, part 2 of 6 = 19 gates: AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT). Then reds-na-3 last.
 
 ## Running now
 none
