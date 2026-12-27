@@ -1,0 +1,1 @@
+QUEUED skisdiag-1 on WORKER-8 (2026-12-27T00:22:26Z): not dropped. A0 REDS put reds-rc-3 NEXT (the release re-check of claude/a0-reds-1b: floatcg came OUT of the release tree); skisdiag-1 runs right after reds-rc-3 (likely a few hours: 14 DERIVED planes + 15 gates), before reds-plk-3 resumes. A RUNNING line will replace this.
