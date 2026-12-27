@@ -201,6 +201,25 @@ const ALLOW = [
   { key: 'boot/garage:frames/bytes.uniforms', build: '*', rise: 30000, why: 'the contact tier\'s draw in the garage step\'s frames', g: 'G2118' },
   { key: 'boot/garage:world/world.terrainH', build: '*', rise: 75000, why: 'the pavement rows refined where the ground curves (REFINE\'s tested midpoints) and the over-runs\' chunks', g: 'G2117' },
   { key: 'boot/garage:world/world.grHeight', build: '*', rise: 240000, why: 'the same reads through the premises raster', g: 'G2117' },
+  // PILOT-REDS recut-5 (DESTTO, 97f60c686e) + GROUND-CEIL (28428f22f7 / 2a9af94182): THE PATTERN OVERLAY'S LONGER WAY OUT.
+  // HOME's declared way out meets the centreline past hold0, so out[0] now backtracks to the end's U-turn (stand>tx0>tx1>tx2>c0
+  // >l0a>l0b>l0c>d0>hold0, was ...>c0>hold0). app.js patternVisFor (hidden by default) samples every route at 1 m, one
+  // world.terrainH a sample: 2689 -> 2873, +184 (JOB bootreads-1, W6). It is built at every applyRoute: at script load (app.js
+  // 24045 setAircraft -> applyRoute, the census's 'scripts' phase), in the 'aircraft' step (25505), and in 'spec' and the
+  // roll-out's 'click' (both rows already open: G1021, G1027). Counted by JOB ringprobe-1 (W6) on 96ec1b2c (P8) -> 97f60c68 (P9),
+  // P9 = v4 to the read; GROUND-CEIL's share = P8 - this baseline:
+  //   aircraft terrainH  cub 2948 -> 2952 (GROUND-CEIL +4) -> 3136 (DESTTO +184); cessna 2968 -> 2972 (+4) -> 3156 (+184)
+  //   aircraft grHeight  cub  502 ->  505 (GROUND-CEIL +3) ->  542 (DESTTO +37);  cessna  522 ->  526 (+4) ->  563 (+37)
+  //   scripts  terrainH  cub and cessna 2949 -> 2953 (GROUND-CEIL +4) -> 3137 (DESTTO +184)
+  // The grHeight rise is the memo misses of those reads. Once per applyRoute, never per frame. Not admitted here because already
+  // open, and named so they are not hidden: garage:ring +376,836 terrainH is MOVED, not added (garage:settle -375,792: the last
+  // grant of the ring's fill ends one unit later on the harness's virtual clock, the Cub now as the Cessna always was); the
+  // Cub's stand tris.main +164,891 is that cover ring one step further grown at the census (coverRing 2,565,560 -> 2,731,726, the
+  // Cessna's 2,736,038 unchanged). Small wins on the pile (A0 27 Dec): the overlay built only when a layer is on, and once a boot
+  { key: 'boot/garage:aircraft/world.terrainH', build: '*', rise: 188, why: 'the hidden pattern overlay at 1 m on HOME\'s longer way out (DESTTO +184) and GROUND-CEIL\'s +4', g: 'DESTTO + GROUND-CEIL' },
+  { key: 'boot/garage:aircraft/world.grHeight', build: 'cub', rise: 40, why: 'the memo misses of those reads (DESTTO +37) and GROUND-CEIL\'s +3', g: 'DESTTO + GROUND-CEIL' },
+  { key: 'boot/garage:aircraft/world.grHeight', build: 'cessna', rise: 41, why: 'the memo misses of those reads (DESTTO +37) and GROUND-CEIL\'s +4', g: 'DESTTO + GROUND-CEIL' },
+  { key: 'boot/garage:scripts/world.terrainH', build: '*', rise: 188, why: 'the same overlay built at script load (setAircraft -> applyRoute, app.js 24045): DESTTO +184 and GROUND-CEIL\'s +4', g: 'DESTTO + GROUND-CEIL' },
   // G1710 (SND-BOOMBOX, train 34 2026-10-05): the garage radio - the boombox prop and its halo in the shed - drawn at the
   // editor step: +56 GL calls, +328 B of uniforms (Cub and Cessna alike)
   { key: 'boot/garage:editor/gl.calls', build: '*', rise: 60, why: 'the boombox prop and its halo in the shed', g: 'G1710' },
