@@ -25,7 +25,22 @@ if (spin.length && blade.length) {
   const s = box(spin), cx = (s[0] + s[3]) / 2, cy = (s[1] + s[4]) / 2;
   let R = 0; for (const p of blade) R = Math.max(R, Math.hypot(p[0] - cx, p[1] - cy));
   out.hubY = +cy.toFixed(4); out.tipR = +R.toFixed(4);
-  if (gear.length) { const g = box(gear); out.wheelBot = +g[1].toFixed(4); out.tipClear = +(cy - R - g[1]).toFixed(4); }
+  if (gear.length) {
+    const g = box(gear); out.wheelBot = +g[1].toFixed(4); out.tipClearFrame = +(cy - R - g[1]).toFixed(4);
+    // IN THE STANCE (* Planes: the Cherokee sits on noseleg-1's geometry, read it there): the ground is the line under
+    // both gear groups in the side view (y over z) - the forward group (the nose wheel) and the aft group (the mains),
+    // split at the middle of the gear's length; th = the pitch at which both groups touch it. Clearance = the hub's
+    // height over that line less the tip radius (x cos th: the disc tilts with the airframe).
+    const zm = (g[2] + g[5]) / 2, fw = gear.filter(p => p[2] > zm), af = gear.filter(p => p[2] <= zm);
+    const h = (p, th) => p[1] * Math.cos(th) - p[2] * Math.sin(th);   // height along the ground's normal, nose-down th > 0
+    const lo = (S, th) => { let m = 1e9; for (const p of S) m = Math.min(m, h(p, th)); return m; };
+    if (fw.length && af.length) {
+      let a = -0.4, b = 0.4; const f = th => lo(fw, th) - lo(af, th);
+      if (f(a) * f(b) < 0) { for (let i = 0; i < 60; i++) { const c = (a + b) / 2; if (f(a) * f(c) <= 0) b = c; else a = c; } }
+      const th = (a + b) / 2, g0 = lo(af, th), sz = (spin.reduce((s, p) => s + p[2], 0) / spin.length);
+      out.stanceDeg = +(th * 180 / Math.PI).toFixed(2); out.tipClear = +(h([cx, cy, sz], th) - g0 - R * Math.cos(th)).toFixed(4);
+    }
+  }
   if (cowl.length) {
     const c = box(cowl), zf = c[5], fr = cowl.filter(p => p[2] > zf - 0.02), b = box(fr);
     out.cowlFrontY = +((b[1] + b[4]) / 2).toFixed(4); out.spinOffCowl = +(cy - (b[1] + b[4]) / 2).toFixed(4);

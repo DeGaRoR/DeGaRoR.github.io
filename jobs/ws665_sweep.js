@@ -68,6 +68,6 @@ const cm = (row, v) => row === 'cw_aftW' ? ' (half width ' + ((v - aw0) * 100).t
 console.log('\n==== TABLE (cw_lobeN 0; base with the cheeks ' + base.n + ' out / ' + base.worst + ' mm; cheeks gone ' + b0.n + ' out / ' + b0.worst + ' mm ' + b0.at + ')');
 console.log('propeller as the card stands: ' + JSON.stringify(p0));
 for (const row of Object.keys(steps)) for (const s of steps[row])
-  console.log(row + ' ' + s.v + cm(row, s.v) + ' -> ' + s.r.n + ' out, worst ' + s.r.worst + ' mm ' + s.r.at + (row === 'engY' && props[s.v] ? '  prop hubY ' + props[s.v].hubY + ' tipClear ' + props[s.v].tipClear + ' spinOffCowl ' + props[s.v].spinOffCowl : ''));
+  console.log(row + ' ' + s.v + cm(row, s.v) + ' -> ' + s.r.n + ' out, worst ' + s.r.worst + ' mm ' + s.r.at + (row === 'engY' && props[s.v] ? '  prop hubY ' + props[s.v].hubY + ' tipClear(stance ' + props[s.v].stanceDeg + ' deg) ' + props[s.v].tipClear + ' (frame ' + props[s.v].tipClearFrame + ')' + ' spinOffCowl ' + props[s.v].spinOffCowl : ''));
 for (const m of mixes) console.log('MIX ' + JSON.stringify(m.o) + ' -> ' + m.r.n + ' out, worst ' + m.r.worst + ' mm ' + m.r.at);
 console.log('ws665 sweep DONE ' + runs.length + ' runs');
