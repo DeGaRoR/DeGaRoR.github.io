@@ -24,3 +24,5 @@ LINE 12/15 start 11:08:14: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 12 exit 0 | memory kills 0 | GATE lines: 6
 LINE 13/15 start 11:08:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEO,PROPS,SOILWET,MISSIONPROPS,PACE,PICFRESH
 LINE 13 exit 0 | memory kills 0 | GATE lines: 7
+LINE 14/15 start 11:08:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LIFE,WORLDRAIL,BENCHREPORT
+LINE 14 exit 0 | memory kills 0 | GATE lines: 3
