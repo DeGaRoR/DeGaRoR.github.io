@@ -1,0 +1,4 @@
+list: b4c/bootreads-1.txt at claude/reds-full-jobs fd9f6b7a1f; probe: 5af7d1d035d6d6df128781293cb67efd26ccee8a:flyDiy/tools/_bootreads_probe.js (Pilot, read-only), copied in after each build, removed after the run, never committed
+per ref, from flyDiy/: git checkout -q -f --detach <sha>; HEAD check; node tools/build.js > /dev/null; cp the probe into tools/; node tools/_bootreads_probe.js cub ../../bootreads-1/<sha8>_cub.json; the same for cessna; rm the probe
+(A0's message asks cub + cessna each with their JSONs; the list's lines name neither, so both are run with an out file)
+nproc 4, node v22.24.0, start 2026-12-27T14:15:45Z
