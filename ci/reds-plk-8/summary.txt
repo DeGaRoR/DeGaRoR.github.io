@@ -1,8 +1,8 @@
 reds-plk-8 on 7d8ae4b9188664a39cbaecbaeda25fe208c19350 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 1 of 13 lines done; updated 00:46:33Z
+RUNNING (WORKER-10, its own container, one lane): 2 of 13 lines done; updated 00:46:36Z
 
 line 00 (node tools/build.js   # the release tree): exit 0
-line 01 (node -e "const f=require('fs');const a=f): pending
+line 01 (node -e "const f=require('fs');const a=f): exit 0
 DERIVED (7 aeroplanes) pending
 WINGFLEX pending (line 03)
 UNIFY pending (line 03)
