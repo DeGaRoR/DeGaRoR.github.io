@@ -11,3 +11,4 @@ G2: 2026-12-26T22:57:30Z -> 2026-12-26T22:57:30Z exit 0: cd flyDiy && node -e "c
 G3: 2026-12-26T22:57:37Z -> 2026-12-26T23:26:37Z exit 0: cd flyDiy && for n in 10 61 23 105 126; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
 G4: 2026-12-26T23:26:45Z -> 2026-12-26T23:46:09Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
 G5: 2026-12-26T23:46:17Z -> 2026-12-27T00:30:50Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESTTO,ARCHETYPES
+RESUME 2026-12-27T02:37:55Z: paused 27 Dec ~00:4xZ after line 5 for reds-rc-1 (A0's landing re-check); resumed in the same worktree and build; the worktree /workspace/wt-reds-plk-5 kept as it was (its built files included), HEAD checked again; batches before 6 not rerun, batch 6 rerun whole

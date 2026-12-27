@@ -1,4 +1,4 @@
-PAUSED reds-plk-5 (2026-12-27T00:31:08Z) after line 5 of 14 for reds-rc-1 (A0 REDS: the release re-check runs first); line 6 on resumes in the same worktree and build right after it.
+RUNNING reds-plk-5
 SIMWORKER-PAGE PASS
 DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)

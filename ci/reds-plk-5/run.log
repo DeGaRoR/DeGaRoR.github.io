@@ -571,3 +571,6 @@ wall            2673.1 s  (jobs 2)
 BATTERY: FAIL — never deliver red.
 
 ##### G5 exit 1 (2026-12-27T00:30:50Z)
+
+##### G6 (2026-12-27T00:30:57Z): cd /workspace/wt-reds-plk-5 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+##### PAUSED 2026-12-27T00:31:08Z by WORKER-6 for reds-rc-1 (A0 REDS' landing re-check); line 6 resumes after it
