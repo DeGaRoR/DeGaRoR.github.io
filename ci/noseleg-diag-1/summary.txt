@@ -1,2 +1,5 @@
-RUNNING noseleg-diag-1: started 20:29 UTC
+RUNNING noseleg-diag-1: 20:29:12 build exit 0 (20:29:38)
 -- HEAD 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c (checked = 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c)
+
+20:29:08 HEAD 0bcf0d10ec87da4fdc5650748bfaa8f21163a98c
+20:29:12 build exit 0
