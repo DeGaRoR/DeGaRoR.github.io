@@ -1,1 +1,1 @@
-RUNNING truexg-2 (WORKER-10, 06:18:15Z): HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8; part 2 of 3 (37 gates), card then master (129e7b9ce3); steps.txt is pushed as it goes
+NO DONE: job.sh exit 143 (timeout 14400 s = 124), no summary from job.sh; see steps.txt

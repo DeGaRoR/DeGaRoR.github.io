@@ -4,3 +4,4 @@ start 2026-12-27T06:18:15Z; nproc 4; node v22.24.0
 commands (from flyDiy/): grep -vxE 'BENCHTIME|BETA|CARDS|DMGCERTCOST|FLOATDUP|FLYTANK|FRAMECOST|HONESTY|INSTANT|JOINPARITY|MEDIA|MICRO|NACLAG|PHONETAP|RETRACT|ROUNDTRIP|SHEETWORKER' ci_input/truexg/gates.txt > /tmp/tg_g.txt && cp /tmp/tg_g.txt ci_input/truexg/gates.txt && timeout 14400 bash ci_input/truexg/job.sh /tmp/tg2_out 2 3   (the gates.txt edit is restored after, never committed)
 part 2 of 3 = 37 gates, every one node by this worker's classifier: nothing skipped
 note 06:42Z: at 64 shard-jobs a side the 14400 s wrapper would cut the master side; the wrapper was paused (SIGSTOP) and resumed when job.sh ended, so job.sh ran whole; job.sh and its gates were never touched
+end 2026-12-27T08:55:45Z; job.sh exit 143
