@@ -1,0 +1,4 @@
+G1: fetch claude/ready/deform-spawngrace-2; fresh detached worktree at 5297af921ae36db1845174202d53954f58ccf2ec; HEAD test; cd flyDiy && node tools/build.js && node tools/run_gates.js --no-build --jobs=2 --verbose --only=ARCHETYPES
+G2: the same on claude/deform-mount-wip-1 = ea0b30ebe9df9d5a8ec20686e692697d710e9d40
+G1b, G2b: ARCHETYPES again in the same trees, no rebuild
+nproc 4, node v22.24.0, start 2026-12-27T19:12:40Z
