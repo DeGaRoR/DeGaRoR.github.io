@@ -8,3 +8,4 @@ line 07 exit 0 start 2026-12-27T13:41:57Z end 2026-12-27T13:54:09Z; kills during
 line 08 exit 0 start 2026-12-27T13:54:20Z end 2026-12-27T13:57:46Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,REFLOCK,NEWPLANE-BUILDS,LIVERYSET,VILLAGE,COVER
 line 09 exit 0 start 2026-12-27T13:57:49Z end 2026-12-27T13:59:47Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WATERRAMP,TANKBAYS,WEARPRICE,PICHEAL,WETFX,ROCKS
 line 10 exit 0 start 2026-12-27T13:59:49Z end 2026-12-27T14:00:32Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WORLD,KNIFE,PLANEFICHE,RPM,SHOULDER,LIVERYSTICKERS
+line 11 exit 0 start 2026-12-27T14:00:35Z end 2026-12-27T14:00:40Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORY,ATMOS,GENPAIRS,QUADWIN,PROPFIT,CHARS

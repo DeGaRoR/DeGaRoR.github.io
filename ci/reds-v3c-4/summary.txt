@@ -1,4 +1,4 @@
-RUNNING reds-v3c-4 on WORKER-4: line 10 of 12 done; so far PASS 31 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-v3c-4 on WORKER-4: line 11 of 12 done; so far PASS 37 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref a5d7d649bee8e0d25db41dbf9ed3c306165183da (the Brutus-4 v3 tree: v2 minus deform-spawngrace-2), list b4c/reds-v3c-4.txt @ d2c9f65279 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -35,12 +35,12 @@ PLANEFICHE               GATE PLANEFICHE: PASS   [line10.log]
 RPM                      GATE RPM: PASS   [line10.log]
 SHOULDER                 GATE SHOULDER: PASS   [line10.log]
 LIVERYSTICKERS           GATE LIVERYSTICKERS: PASS   [line10.log]
-STORY                    (not run yet)
-ATMOS                    (not run yet)
-GENPAIRS                 (not run yet)
-QUADWIN                  (not run yet)
-PROPFIT                  (not run yet)
-CHARS                    (not run yet)
+STORY                    GATE STORY: PASS   [line11.log]
+ATMOS                    GATE ATMOS: PASS   [line11.log]
+GENPAIRS                 GATE GENPAIRS: PASS   [line11.log]
+QUADWIN                  GATE QUADWIN: PASS   [line11.log]
+PROPFIT                  GATE PROPFIT: PASS   [line11.log]
+CHARS                    GATE CHARS: PASS   [line11.log]
 ROUTES                   (not run yet)
 PLAYER                   (not run yet)
 BUGPILL                  (not run yet)
