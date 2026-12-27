@@ -1,0 +1,9 @@
+job listed-1 (from * A0 REDS, for Garage, the 28 Dec release; WORKER-8, own container, no helper; after reds-v3c-8, before reds-tw-3)
+ref c1b3a4a0fd75cb15a4609b424809d17ca1a7f089 (claude/listed-1, on master 129e7b9ce3); git rev-parse HEAD after checkout -f: c1b3a4a0fd75cb15a4609b424809d17ca1a7f089
+HEAD check: OK
+start 2026-12-27T13:58:36Z; nproc 4; node v22.24.0
+commands, from flyDiy/, in order:
+  1. node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   (before the build)
+  2. node tools/build.js   (testing only, never committed)
+  3. node tools/run_gates.js --no-build --jobs=1 --verbose --only=PLANEFICHE
+  BETA (asked beside PLANEFICHE in step 3) is SKIPPED-BROWSER: it boots a Chrome page (tools/plane_shot.js, SwiftShader); this worker runs node only, so step 3 runs PLANEFICHE alone, as A0 allowed
