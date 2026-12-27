@@ -1145,14 +1145,14 @@ ${STAR_FIELD_GLSL}
       vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }',
       fragmentShader: 'uniform sampler2D uSrc; varying vec2 vUv; void main() { gl_FragColor = texture2D(uSrc, vUv); }',
       depthTest: false, depthWrite: false });
-    const prevRT = renderer.getRenderTarget(), ac = renderer.autoClear;
+    const prevRT = renderer.getRenderTarget(), ac = renderer.autoClear, pm = G.quad.material;   // WS-633: the quad's material put back, as blit does
     const vp = new THREE.Vector4(), sc = new THREE.Vector4(); renderer.getViewport(vp); renderer.getScissor(sc);
     const st = renderer.getScissorTest();
     G.quad.material = mat; renderer.setRenderTarget(G.rtAP); renderer.autoClear = false;
     renderer.setViewport(MIST_X, MIST_Y, N, N); renderer.setScissor(MIST_X, MIST_Y, N, N); renderer.setScissorTest(true);
     renderer.render(G.scene, G.cam);
     renderer.setScissorTest(st); renderer.setViewport(vp); renderer.setScissor(sc);
-    renderer.setRenderTarget(prevRT); renderer.autoClear = ac;
+    renderer.setRenderTarget(prevRT); renderer.autoClear = ac; G.quad.material = pm;
     mat.dispose(); tex.dispose();
     MIST.field = { x0: b.x0, z0: b.z0, inv: 1 / size, yHi: yHi + 5 * H0 * 1.25, N,
                    ms: ((typeof performance !== 'undefined') ? performance.now() : 0) - t0 };
@@ -1236,6 +1236,10 @@ ${STAR_FIELD_GLSL}
     apScalars[3] = U.lutGain.value;
     const prev = renderer.getRenderTarget(), ac = renderer.autoClear;
     renderer.autoClear = true;
+    // WS-633 (Perf Lead 25 Dec, the HP freeze): the sky-view pass names its own material. bakeField left the quad on its disposed
+    // copy material: the next update drew the sky-view table with the copy shader (one wrong table) and re-linked that program
+    // at once - on the HP behind the world's compile wave, 9.4 s blocked in one frame (fz2: PROGRAMS n80 'LUT tile copy', rollout:ring)
+    G.quad.material = G.skyMat;
     renderer.setRenderTarget(G.rtSky); renderer.render(G.scene, G.cam);
     if (installed && G.rtAP) {   // the AP pass writes its own rows of the shared atlas (the clouds' tile keeps the rest)
       G.quad.material = G.apMat; renderer.setRenderTarget(G.rtAP);
