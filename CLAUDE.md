@@ -17,7 +17,7 @@ the cards they built (Camel, Stearman, Tiger Moth, Spitfire, Chinook) stay cards
 ## The cockpit with the pilot in it
 
 Seat, pedals, stick and dash poking through, clashing or out of reach, on any card: `flyDiy/tools/crew_cut/` (`check.sh`, see its
-README); GATE CREWSKIN holds its poke rule.
+README). Until GATE CREWSKIN returns (brutus-1 reverted it), `check.sh` is the only check of the poke rule.
 
 ## The world out of a hangar's door (the garage-view toolset)
 
