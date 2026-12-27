@@ -16,3 +16,9 @@ T-RUEX (8 Nov) (builds/cessna172r_2026-11-08.json)
   ok    KEPT  T-RUEX (8 Nov): on the cowl the save writes s2Anchor 1 (1)
   ok    KEPT  T-RUEX (8 Nov): opened again, the cowl's gear, to the bit (largest difference 0.00e+0 m; anchor 1)
 Cessna STOL (builds/cessna_stol_2026-12-07.json)
+  ok    COWL  Cessna STOL: the cowl is drawn ahead of the body (the published front 4.0167 past the body's 3.1274)
+  ok    SAME  Cessna STOL: the gear with the cowl drawn = the gear on the body alone, to the bit (17522 / 17522 vertices, largest difference 0.00e+0 m; axles same, pose same)
+  ok    SAME  Cessna STOL: and the cowl shown again draws it again, to the bit
+  ok    FRAME Cessna STOL: the nose leg is drawn - its mount: skin, station 3.2100 m (the body's front 3.1274), axle [0.0000, -1.1499, 3.2820], wheel radius 0.2900
+  ok    ROW   Cessna STOL: the anchor row has something to change (noseCowl true, with the cowl hidden false)
+  ok    ABSENT Cessna STOL: on the fuselage the save writes no s2Anchor (undefined)
