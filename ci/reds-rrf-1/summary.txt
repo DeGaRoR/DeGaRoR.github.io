@@ -1,4 +1,4 @@
-RUNNING reds-rrf-1 on WORKER-4: line 12 of 15 done; so far PASS 36 / FAIL 6 / NO VERDICT 0
+RUNNING reds-rrf-1 on WORKER-4: line 13 of 15 done; so far PASS 37 / FAIL 9 / NO VERDICT 0
 ref 3774b173dfda0b20123646bda30abf49dc4914f7 (claude/a0-reds-1, frozen), list rrf/reds-rrf-1.txt @ aa731691d5 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -44,10 +44,10 @@ TARR                     GATE TARR: PASS   [line12.log]
 GENPAIRS                 GATE GENPAIRS: PASS   [line12.log]
 ATMOS                    GATE ATMOS: PASS   [line12.log]
 SNAPSHOTS                GATE SNAPSHOTS: PASS   [line12.log]
-LINEUP                   (not run yet)
-DMGSCAR                  (not run yet)
-RADIALDIV                (not run yet)
-TOUR                     (not run yet)
+LINEUP                   GATE LINEUP: FAIL (3)   [line13.log]
+DMGSCAR                  GATE DMGSCAR: FAIL (2 of 111)   [line13.log]
+RADIALDIV                GATE RADIALDIV: FAIL (2)   [line13.log]
+TOUR                     GATE TOUR: PASS  (4 shards: GATE TOUR: PASS, GATE TOUR: PASS, GATE TOUR: PASS, GATE TOUR: PASS)   [line13.log]
 CARDNAME                 (not run yet)
 FLYPOSE                  (not run yet)
 WXMENU                   (not run yet)
@@ -94,3 +94,13 @@ TREECRASH (line08.log):
      FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
 BOOTLIFT (line10.log):
      FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+LINEUP (line13.log):
+   FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>hold0 | calm 0.0 m/s, taxi 1529 m
+     FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 281 s
+     FAIL jolene HOME cub: the skip's roll begins where the taxi's did (inside HOLD's gate: < 3 m, < 6 deg) - 94.42 m, 3.53 deg
+DMGSCAR (line13.log):
+     FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+     FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+RADIALDIV (line13.log):
+   FAIL mosquito: FLIGHT airborne inside 300 s
+     FAIL mosquito_1: FLIGHT airborne inside 300 s

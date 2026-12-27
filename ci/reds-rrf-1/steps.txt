@@ -10,3 +10,4 @@ line 09 exit 0 start 2026-12-26T23:02:33Z end 2026-12-26T23:04:15Z; kills during
 line 10 exit 1 start 2026-12-26T23:04:18Z end 2026-12-26T23:33:50Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
 line 11 exit 0 start 2026-12-26T23:33:52Z end 2026-12-26T23:42:02Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
 line 12 exit 0 start 2026-12-26T23:42:05Z end 2026-12-26T23:42:09Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYLIGHTS,LIVERYREACH,BENCHREPORT,GARAGEFIRST,ENERGYBASE,FLIGHTEVIDENCE,GROUNDBO
+line 13 exit 1 start 2026-12-26T23:42:11Z end 2026-12-27T01:15:11Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LINEUP,DMGSCAR,RADIALDIV,TOUR
