@@ -277,9 +277,9 @@ html.phone #pfBoard .pfSpecs { width:auto; }
   // the official planes' fiches, baked (the list's keys: design:cub, list:5, cand:<file>, stock:<name>)
   const BAKED = 'media/fiches/';
   let bakedP = null, bakedIdx = {};
-  const baked = () => bakedP || (bakedP = (typeof fetch === 'function' ? fetch((window.PLANE_THUMB && window.PLANE_THUMB.addr ? window.PLANE_THUMB.addr(BAKED + 'index.json') : BAKED + 'index.json')).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
+  const baked = () => bakedP || (bakedP = (typeof fetch === 'function' ? fetch((window.FLYDIY_ADDR ? window.FLYDIY_ADDR(BAKED + 'index.json') : BAKED + 'index.json')).then(r => (r.ok ? r.json() : null)) : Promise.resolve(null))
     .then(j => (bakedIdx = (j && j.fiches) || {}), () => ({})));
-  const bakedRec = (key, B) => { const b = B[key]; if (!b) return null; const pics = {}; for (const v in b.pics || {}) pics[v] = (window.PLANE_THUMB && window.PLANE_THUMB.addr ? window.PLANE_THUMB.addr(BAKED + b.pics[v]) : BAKED + b.pics[v]);
+  const bakedRec = (key, B) => { const b = B[key]; if (!b) return null; const pics = {}; for (const v in b.pics || {}) pics[v] = (window.FLYDIY_ADDR ? window.FLYDIY_ADDR(BAKED + b.pics[v]) : BAKED + b.pics[v]);
     return Object.assign({ name: key, baked: true, data: b.data || { name: b.name }, pics, listRow: key, listFile: b.listFile || '' },
       b.physicsAt ? { physicsAt: BAKED + b.physicsAt } : {}); };   // (PHYSICS-AUDIT 1d: the same aeroplane's page, held once)
   // the All planes screen's tile: a small door in its corner (a span: a button cannot hold a button); a click opens the board, not the plane

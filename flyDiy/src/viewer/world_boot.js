@@ -26,11 +26,12 @@ window.FLYDIY_WORLD_COMPOSE = function () {
   // The test doors stay a rig's, never the player's: ?premises=<name> (a premises_v1_ fixture) and the rigs' localStorage
   // 'flydiy.premises.bootWip' = '1' (boot the seeded working copy: rollout_perf's variants, editor_perf's candidate)
   const ISL_ID = (typeof window !== 'undefined' && window.ISLAND_BOOT) ? window.ISLAND_BOOT.id : null;
+  // (PICADDR, A0 27 Dec: the versions index and its records through window.FLYDIY_ADDR - an old index with new files is the dangerous one)
   const getSync = url => { try { const x = new XMLHttpRequest(); x.open('GET', url, false); x.send(); return x.status === 200 ? x.responseText : null; } catch (e) { return null; } };
   const SCN = { id: 'master', name: 'Master', island: ISL_ID, master: null,
     // the named versions (the index, read when the editor asks - never at boot) and one version's record text
-    versions() { if (!ISL_ID) return []; const t = getSync('media/scenery/' + ISL_ID + '/index.json'); try { const J = t ? JSON.parse(t) : null; return J && Array.isArray(J.versions) ? J.versions.map(v => ({ id: v.id, name: v.name || v.id, date: v.date || null, file: v.file })) : []; } catch (e) { return []; } },
-    versionText(v) { return v && v.file && ISL_ID ? getSync('media/scenery/' + ISL_ID + '/' + v.file) : null; } };
+    versions() { if (!ISL_ID) return []; const t = getSync((window.FLYDIY_ADDR ? window.FLYDIY_ADDR('media/scenery/' + ISL_ID + '/index.json') : 'media/scenery/' + ISL_ID + '/index.json')); try { const J = t ? JSON.parse(t) : null; return J && Array.isArray(J.versions) ? J.versions.map(v => ({ id: v.id, name: v.name || v.id, date: v.date || null, file: v.file })) : []; } catch (e) { return []; } },
+    versionText(v) { return v && v.file && ISL_ID ? getSync((window.FLYDIY_ADDR ? window.FLYDIY_ADDR('media/scenery/' + ISL_ID + '/' + v.file) : 'media/scenery/' + ISL_ID + '/' + v.file)) : null; } };
   const premisesAtBoot = (() => {
     try {
       const q = new URLSearchParams(location.search).get('premises');

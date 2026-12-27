@@ -78,7 +78,7 @@
   function prepare(i, low) {
     const p = PAGES[i], im = {}, el = doc.createElement('div'), c = { i, el, ready: false, dead: false };
     el.className = 'bootHbPage';
-    for (const k in (p.images || {})) im[k] = BASE + p.images[k];
+    for (const k in (p.images || {})) im[k] = (window.FLYDIY_ADDR ? window.FLYDIY_ADDR(BASE + p.images[k]) : BASE + p.images[k]);   // (PICADDR: the one address)
     // each file once, first and by itself: the masks are css (no <img> of their own), and the priority is said here
     const first = Object.keys(im).map(k => { const m = new W.Image(); m.decoding = 'async'; try { m.fetchPriority = low ? 'low' : 'high'; } catch (e) {} m.src = im[k]; return m; });
     c.keep = first;

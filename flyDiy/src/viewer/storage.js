@@ -34,12 +34,38 @@
         S.sw = r.active ? 'active' : 'installing';
         r.addEventListener('updatefound', () => { const had = !!r.active; const w = r.installing; S.sw = had ? 'updating' : 'installing';
           if (w) w.addEventListener('statechange', () => { if (w.state === 'activated') S.sw = 'active'; }); });
+        if (!LAB) selfUpdate(r);
       })
         .catch(e => { S.sw = 'failed'; S.error = String(e && e.message || e); });
     };
     // AS0a's find (G902): this script can run after the page's `load` has fired, and a listener added then
     // never runs - the worker never registered. Register at once when the load is behind us.
     if (W.document && W.document.readyState === 'complete') go(); else W.addEventListener('load', go);
+  }
+  // PICADDR part 2 (A0 27 Dec, THE RETURNING PLAYER): THE WORKER TAKES OVER BY ITSELF. register() with the same script url
+  // starts no update job, and the browser's own check after a navigation did not swap Brutus-3's worker for the live one in
+  // four live visits (the picjourney on the box). So, once the garage is idle (the boot cover gone, then the browser idle),
+  // the registration is asked to update - sw.js's skipWaiting + clients.claim put a new worker in charge at once - and ONE
+  // log line ('worker') says the worker's build against the page's, before and after: the next user log tells who is in
+  // charge. A worker older than this asks nothing back: 'older (no answer)'.
+  function workerBuild() {
+    const c = W.navigator.serviceWorker && W.navigator.serviceWorker.controller;
+    if (!c || typeof MessageChannel !== 'function') return Promise.resolve(c ? 'unknown' : 'none');
+    return new Promise(ok => { const ch = new MessageChannel(); const t = setTimeout(() => ok('older (no answer)'), 1500);
+      ch.port1.onmessage = e => { clearTimeout(t); ok((e.data && e.data.build) || 'unknown'); };
+      try { c.postMessage({ flydiy: 'build?' }, [ch.port2]); } catch (e) { clearTimeout(t); ok('unknown'); } });
+  }
+  const wlog = d => { try { const FR = W.FLIGHT_REC; if (FR && FR.event) FR.event('worker', null, Object.assign({ page: S.build }, d)); } catch (e) {} };
+  function selfUpdate(r) {
+    let done = false;
+    const go = () => { if (done) return; done = true;
+      workerBuild().then(before => Promise.resolve().then(() => r.update()).then(() => 'asked', e => 'failed: ' + String(e && e.message || e))
+        .then(upd => new Promise(ok => setTimeout(ok, 5000)).then(workerBuild).then(after => wlog({ before, after, update: upd }))));
+    };
+    try { W.navigator.serviceWorker.addEventListener('controllerchange', () => { workerBuild().then(w => wlog({ now: w, why: 'a new worker took charge' })); }); } catch (e) {}
+    const idle = () => (typeof W.requestIdleCallback === 'function' ? W.requestIdleCallback(go, { timeout: 15000 }) : setTimeout(go, 3000));
+    const wait = () => { if (W.BOOT && W.BOOT.state && W.BOOT.state !== 'gone') return void setTimeout(wait, 2000); setTimeout(idle, 10000); };
+    wait();
   }
   // the server's build: version.json, never from a cache. G1535: update_now.js (the BOOT slot) owns the one check -
   // it also bypasses the CDN (?t=) and shows the "Update" pill; this asks it, and fetches itself only without it

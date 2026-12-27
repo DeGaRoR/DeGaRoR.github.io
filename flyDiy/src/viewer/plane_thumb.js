@@ -21,19 +21,10 @@
   const cache = new Map();   // key -> url (the session's)
   let bgTex = null, pending = null, bakedLoading = false, heroesLoading = false;
   // PICADDR (A0 27 Dec, THE RETURNING PLAYER): ONE address for the lists' pictures, their indexes and the plane lists -
-  // market, fiche, fleet, rewards and the phone list all ask through addr(). A worker that answered media cache-first kept
-  // the first copy it ever saw: on the box (picjourney run2) Brutus-3's worker served Brutus-2's picture index for good
-  // (11 list rows on their glyph), and the live worker's network-first rule never took over. An address that carries the
-  // file's content hash (?h=, build.js's FLYDIY_MEDIA_H) - or the build id (?v=) for a file that map lacks - is one no
-  // older cache has ever seen, so the network answers on the FIRST visit, whichever worker is in charge. Untouched: a
-  // data: / blob: url, one that already has a query, and an unbuilt page (no map, no id: the plain path).
-  function addr(p) {
-    if (!p || typeof p !== 'string' || /^(data|blob):/.test(p) || p.indexOf('?') >= 0) return p;
-    let MH = null, b = null; try { MH = window.FLYDIY_MEDIA_H; b = window.FLYDIY_BUILD; } catch (e) {}
-    const h = MH && MH[p];
-    if (h) return p + '?h=' + h;
-    return b && typeof b === 'string' && !/^@@/.test(b) ? p + '?v=' + b : p;
-  }
+  // window.FLYDIY_ADDR, written by build.js (mediaAddr) into the BOOT slot's line with the files' content hashes: ?h=<8 hex>
+  // (or ?v=<build>), an address no older cache has seen, so an old cache-first worker cannot serve an old index or picture.
+  // An unbuilt page has none: the plain path.
+  const addr = p => { try { return window.FLYDIY_ADDR ? window.FLYDIY_ADDR(p) : p; } catch (e) { return p; } };
   const tell = key => { try { window.dispatchEvent(new CustomEvent('plane-thumb', { detail: { key } })); } catch (e) {} };
   function loadBaked() {
     if (bakedLoading || typeof fetch !== 'function') return;

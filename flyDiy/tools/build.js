@@ -906,6 +906,20 @@ const sha = s => crypto.createHash('sha256').update(s).digest('hex').slice(0, 16
 // (DYNAMIC_INPUTS). Media is named by content hash already (sw.js's cache-first rule rests on it), and the manifests
 // that name it are in the closure, so a re-bake moves the id through them.
 const BUILD_SLOT = '@@FLYDIY_BUILD_ID@@', DATE_SLOT = '@@FLYDIY_BUILD_DATE@@';
+// PICADDR (A0 27 Dec, THE RETURNING PLAYER): THE ONE ADDRESS of a media file that is rewritten in place (no hash in its
+// name): the lists' pictures and indexes, the fiches, the scenery index, the garage-view scenes, the handbook's pictures, and
+// the plane lists. The picjourney (the box, one kept profile, localhost): Brutus-3's cache-first worker served Brutus-2's
+// picture index for good and the live worker never replaced it. path?h=<8 hex of its bytes> (MEDIA_H, below) - or ?v=<build>
+// for a file the map lacks - is an address no older cache has seen: the network answers on the FIRST visit, whichever worker
+// is in charge; an unchanged file keeps its address. Written into the BOOT slot's line as window.FLYDIY_ADDR (its source,
+// self-contained); PLANE_THUMB.addr is the same function. Untouched: data:/blob:, a url with a query, an unbuilt page.
+function mediaAddr(p) {
+  if (!p || typeof p !== 'string' || /^(data|blob):/.test(p) || p.indexOf('?') >= 0) return p;
+  var W = typeof window !== 'undefined' ? window : {}, MH = W.FLYDIY_MEDIA_H, b = W.FLYDIY_BUILD, AB = W.FLYDIY_ASSET_BASE;
+  var k = AB && typeof AB === 'string' && p.indexOf(AB) === 0 ? p.slice(AB.length) : p, h = MH && MH[k];
+  if (h) return p + '?h=' + h;
+  return b && typeof b === 'string' && !/^@@/.test(b) ? p + '?v=' + b : p;
+}
 const PATH_LIT = /['"`]((?:src|tools|vendor|media)\/[\w.\/-]+\.(?:js|mjs|json|wasm|css|html))(?:\?[^'"`\s]*)?['"`]/g;
 const SCAN_EXT = /\.(?:js|mjs|json|css|html)$/;
 // generated files are hashed through the pages (flight_core.js is the inlined core, byte for byte, behind its header);
@@ -1604,19 +1618,20 @@ window.FLYDIY_BOOT.then(function () {
   // every ?v= content hash they carry) and every file the shipped code names by path (shippedInputs); until then the
   // pages carry BUILD_SLOT for the id and DATE_SLOT for the date (the date is not hashed: it is the id's).
   const BUILD_ID = BUILD_SLOT;
-  // G1535: the boot slot's line - the id and the date, known on the welcome and loading screens (swapBuild, below)
-  const BUILD_TAG = `<script>window.FLYDIY_BUILD='${BUILD_SLOT}';window.FLYDIY_BUILD_DATE='${DATE_SLOT}';</script>`;
   // PICADDR (A0 27 Dec, THE RETURNING PLAYER): the lists' pictures and their indexes addressed by their CONTENT - every file
-  // under media/thumbs, heroes and fiches as { 'media/<dir>/<file>': <8 hex of its bytes> }, window.FLYDIY_MEDIA_H, read by
-  // PLANE_THUMB.addr ('?h='). An old worker that answers media cache-first has never seen that address, so a re-baked
+  // under media/thumbs, heroes, fiches, scenery, garage_view and handbook as { 'media/<dir>/<file>': <8 hex of its bytes> },
+  // window.FLYDIY_MEDIA_H, written with FLYDIY_ADDR (mediaAddr, above) into the BOOT slot's line - the first script of the
+  // page, so the loading screen's handbook asks through it too. An old worker that answers media cache-first has never seen that address, so a re-baked
   // picture or a grown index reaches the player on the first visit; an unchanged one keeps its address (no re-download).
   const MEDIA_H = {};
   (function mediaHashes() {
     const walk = rel => { const abs = path.join(ROOT, rel); let ents = []; try { ents = fs.readdirSync(abs, { withFileTypes: true }); } catch (e) { return; }
       for (const e of ents.sort((x, y) => (x.name < y.name ? -1 : x.name > y.name ? 1 : 0))) { const r = rel + '/' + e.name;
-        if (e.isDirectory()) walk(r); else if (/\.(webp|png|jpg|json)$/i.test(e.name)) MEDIA_H[r] = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, r))).digest('hex').slice(0, 8); } };
-    for (const d of ['media/thumbs', 'media/heroes', 'media/fiches']) walk(d);
+        if (e.isDirectory()) walk(r); else if (/\.(webp|png|jpg|json|bin|ktx2)$/i.test(e.name)) MEDIA_H[r] = crypto.createHash('sha256').update(fs.readFileSync(path.join(ROOT, r))).digest('hex').slice(0, 8); } };
+    for (const d of ['media/thumbs', 'media/heroes', 'media/fiches', 'media/scenery', 'media/garage_view', 'media/handbook']) walk(d);
   })();
+  // G1535: the boot slot's line - the id and the date, known on the welcome and loading screens (swapBuild, below)
+  const BUILD_TAG = `<script>window.FLYDIY_BUILD='${BUILD_SLOT}';window.FLYDIY_BUILD_DATE='${DATE_SLOT}';window.FLYDIY_MEDIA_H=${JSON.stringify(MEDIA_H)};window.FLYDIY_ADDR=${mediaAddr.toString()};</script>`;
   const AUDIO_SRC = {};   // G1600: the served audio modules, stem -> content-versioned url (MANIFEST.audio)
   for (const f of MANIFEST.audio.modules) AUDIO_SRC[f.replace(/\.js$/, '')] = 'src/viewer/audio/' + f + ver(path.join(VIEW_DIR, 'audio', f));
   // G1673: the music catalogue (a manifest, inlined - never fetched, so never stale under sw.js's cache-first media rule)
@@ -1627,7 +1642,7 @@ window.FLYDIY_BOOT.then(function () {
   const SFX_CAT = path.join(VIEW_DIR, 'audio', 'sfx_catalogue.json');
   const SFX = {};
   if (fs.existsSync(SFX_CAT)) for (const r of JSON.parse(fs.readFileSync(SFX_CAT, 'utf8'))) (SFX[r.key] = SFX[r.key] || []).push(r.file);
-  const CORE_SHA = `<script>window.FLYDIY_CORE_SHA='${sha(coreBody).slice(0, 12)}';window.FLYDIY_BUILD='${BUILD_ID}';window.FLYDIY_MEDIA_H=${JSON.stringify(MEDIA_H)};window.FLYDIY_AUDIO_SRC=${JSON.stringify(AUDIO_SRC)};window.FLYDIY_MUSIC=${MUSIC};window.FLYDIY_AUDIO_MEDIA=${JSON.stringify(SFX).replace(/</g, '\\u003c')};window.FLYDIY_VOICE=${fs.existsSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json')) ? JSON.stringify(JSON.parse(fs.readFileSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json'), 'utf8'))).replace(/</g, '\\u003c') : '{"clips":{}}'}</script>`;   // G1627: Radio Jolene's voice catalogue, inlined like the music's
+  const CORE_SHA = `<script>window.FLYDIY_CORE_SHA='${sha(coreBody).slice(0, 12)}';window.FLYDIY_BUILD='${BUILD_ID}';window.FLYDIY_AUDIO_SRC=${JSON.stringify(AUDIO_SRC)};window.FLYDIY_MUSIC=${MUSIC};window.FLYDIY_AUDIO_MEDIA=${JSON.stringify(SFX).replace(/</g, '\\u003c')};window.FLYDIY_VOICE=${fs.existsSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json')) ? JSON.stringify(JSON.parse(fs.readFileSync(path.join(VIEW_DIR, 'audio', 'voice_catalogue.json'), 'utf8'))).replace(/</g, '\\u003c') : '{"clips":{}}'}</script>`;   // G1627: Radio Jolene's voice catalogue, inlined like the music's
   // THE MEDIA CACHE'S WORKER (LOADING S4): media/ only, cache-first - every file
   // there is named by its content hash, so a hit can never be stale; scripts,
   // pages and everything else are never touched. One cache for every
@@ -1675,6 +1690,7 @@ const GEO_KEEP = ${GEO_KEEP};
 // stale. Precached on install when a career page is open (?career=1 / ?map=1 / ?freight=1), and on the career loader's
 // word (a page that fetched it), so a career boots offline after one visit; a sandbox never asks and never caches it.
 // Any other career_core.*.js in the cache is a superseded build's and is swept on activate.
+const WORKER_BUILD = '${BUILD_ID}';   // (PICADDR part 2: told to the page that asks - its 'worker' log line)
 const CAREER_KEEP = ${JSON.stringify([CAREER.name])};
 const CAREER_RE = /\\/career_core\\.[0-9a-f]{8}\\.js$/;
 const CAREER_URL = /[?&](career|map|freight)=1(&|$)/;
@@ -1705,6 +1721,8 @@ self.addEventListener('install', e => {
     .then(list => (list.some(c => CAREER_URL.test(new URL(c.url).search)) ? careerCache() : null)).catch(() => {}));
 });
 self.addEventListener('message', e => {
+  // PICADDR part 2: the page asks which build is in charge (storage.js workerBuild - its 'worker' log line)
+  if (e.data && e.data.flydiy === 'build?' && e.ports && e.ports[0]) { try { e.ports[0].postMessage({ build: WORKER_BUILD }); } catch (err) {} }
   if (e.data && e.data.flydiy === 'career-core') { const p = careerCache(); if (e.waitUntil) e.waitUntil(p); }
   if (e.data && e.data.flydiy === 'route-draw') { const p = routeCache(); if (e.waitUntil) e.waitUntil(p); }
   if (e.data && e.data.flydiy === 'handbook') { const p = hbCache(); if (e.waitUntil) e.waitUntil(p); }
@@ -1969,9 +1987,10 @@ window.FLYDIY_BOOT.then(function () {
   // browser can fetch from this build.
   const inputs = shippedInputs([art, dev, swText]);
   const ID = sha([art, dev, swText].join('\0') + '\0' + inputs.map(r => r.rel + ' ' + r.sha).join('\n')).slice(0, 12);
-  // each page carries the id twice (the boot slot's BUILD_TAG, the core's sha line) and the date once; sw.js the id once
+  // each page carries the id twice (the boot slot's BUILD_TAG, the core's sha line) and the date once; sw.js the id twice
+  // (its header line, and WORKER_BUILD: PICADDR part 2)
   const slotN = (t, k) => t.split(k).length - 1;
-  const want = [[art, 'index.html', 2, 1], [dev, 'dev.html', 2, 1], [swText, 'sw.js', 1, 0]];
+  const want = [[art, 'index.html', 2, 1], [dev, 'dev.html', 2, 1], [swText, 'sw.js', 2, 0]];
   for (const [t, name, nId, nDate] of want) if (slotN(t, BUILD_SLOT) !== nId || slotN(t, DATE_SLOT) !== nDate) {
     console.error(`POST-BUILD ASSERTION FAILED: ${name} carries the id's slot ${slotN(t, BUILD_SLOT)} times and the date's ${slotN(t, DATE_SLOT)} (${nId} and ${nDate}; a source may not carry ${BUILD_SLOT} or ${DATE_SLOT})`);
     process.exit(1);

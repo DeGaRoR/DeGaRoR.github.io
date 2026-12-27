@@ -1176,7 +1176,7 @@
     if (refsP) return refsP;
     if (typeof fetch !== 'function') return (refsP = Promise.resolve(null));
     // (PICADDR: the one address - a FICHE_REFS_URL given by a tool is taken as it is: it has a query or is a path of its own)
-    const u = refsUrl(), ua = root && root.PLANE_THUMB && root.PLANE_THUMB.addr ? root.PLANE_THUMB.addr(u) : u;
+    const u = refsUrl(), ua = root && root.FLYDIY_ADDR ? root.FLYDIY_ADDR(u) : u;
     return (refsP = fetch(ua).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => (REFS = j)));
   }
   function refOf(rec, ctx) {
