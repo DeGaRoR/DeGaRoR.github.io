@@ -1,6 +1,9 @@
 A 1f52ff30f52d6658f5c6fc369148131d0a210bde
 COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     3.2 s
+B d33acdc92add8539aa7f694afcf668b2d31b4bf0
+build A exit 0
+build B exit 0
 
 == WORKER-3 meta:
 sha: 1f52ff30f52d6658f5c6fc369148131d0a210bde
