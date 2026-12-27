@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:02Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:03Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
@@ -112,7 +112,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  5.49053        5.49053        5.49053        5.49053
    tail.vX                  5.13349        5.13349        5.13349        5.13349
    profile max yt           1.47827        1.47827        1.47827        1.47827
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 2.270->2.270 | min.V75 238.82->237.88 | min.Vmax 260.83->259.86 | min.LD 10.52->10.46 | min.TOgrass 84->85 | typ.V75 238.71->237.78 | typ.Vmax 260.69->259.77 | typ.LD 10.52->10.46 | typ.TOgrass 86->86 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 10.52->10.46 | mtow.TOgrass 19604->19762
 
 -- list:118 Boat lab: Tandem pylon push-pull (builds/boatlab/tandem.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
    field              before (good)   before (bad)   clamped good    clamped bad
