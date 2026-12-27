@@ -1,4 +1,4 @@
-PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T15:59Z
+PARTIAL planes-dc3wheel-4 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T16:00Z
 Trees: good = b1bf1f6a8d, bad = 8b03a3c537 (each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js, never committed; meta.txt).
 Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.buildGen) = BEFORE; C.clampSpec(a deep copy) = AFTER; C.genBig on both. "max yt" = the largest yt among spec.fuselage.profile rows (clampSpec's P2).
 
@@ -79,7 +79,7 @@ Path: tools/_load_build.js loadBuild(file).spec (the spec real_check hands to C.
    tail.hX                  5.49053        5.49053        5.49053        5.49053
    tail.vX                  5.13658        5.13658        5.13658        5.13658
    profile max yt           1.47827        1.47827        1.47827        1.47827
-   real_check good -> bad: undefined
+   real_check --build --ref=dc3 --quick, good -> bad: height 2.468->2.468 | min.V75 186.68->185.9 | min.Vmax 207.82->207.04 | min.LD 10.2->10.15 | min.TOgrass 114->114 | typ.V75 186.47->185.7 | typ.Vmax 207.71->206.94 | typ.LD 10.2->10.15 | typ.TOgrass 117->117 | mtow.V75 -->- | mtow.Vmax -->- | mtow.LD 10.2->10.15 | mtow.TOgrass 22080->22251
 
 -- list:115 Boat lab: Fin tractor on tip floats (builds/boatlab/seawind.json)  genBig before/after: good false/false, bad false/false   CLAMPED VALUE DIFFERS: cabin.h
    field              before (good)   before (bad)   clamped good    clamped bad
