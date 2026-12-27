@@ -1,0 +1,4 @@
+$ (flyDiy/) git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3
+# as listed: git -c gc.auto=0 fetch -q origin claude/ci-input-brutus4-3
+# HEAD a5d7d649bee8e0d25db41dbf9ed3c306165183da checked; UTC start 2026-12-27T13:34:04Z
+# rc=0 end 2026-12-27T13:34:05Z; OOM kills during: 0
