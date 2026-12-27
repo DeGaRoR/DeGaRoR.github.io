@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T09:59:44Z)
+# WORKER-3 status (2026-12-27T10:25:50Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2552,6 +2552,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [08:59Z] * A0 REDS: reds-b4c-3 RUNNING since 08:59Z (RUNNING pushed, claude/ci-results-reds-b4c-3): b4c/reds-b4c-3.txt (7477f2b352, 14 lines), ref 856f1b81872336c6a593effb90cf6253c927c7d4 fetched, checkout -f, HEAD = ref checked (meta.txt); line 1 BUILT,COMMITHYGIENE (before the build) running. Then reds-na-3 last.
 [09:28Z] * A0 REDS: reds-b4c-3 (856f1b8187) lines 1-4: line 1 (before the build, the tree as committed): 'GATE COMMITHYGIENE: PASS', 'GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)'. I checked it is the commit, not my tree: handbook.77c5e16d.js is a TRACKED file at 856f1b8187 (a superseded handbook chunk committed there) and the committed built files differ from a fresh build, so the ref needs its (built) commit. Line 2 build 0, line 3 run_gates_long.js, line 4 DERIVED list:9,50,22,104,125 all PASS (1661 s). Line 5 NOSELEG (alone) running; 10 lines to go.
 [09:59Z] * A0 REDS: reds-b4c-3 line 5 'GATE NOSELEG: PASS' (924 s); line 6 TOW (3 shards, --jobs=1, 989 s): 'GATE TOW: FAIL' / 'PASS' / 'PASS' = TOW FAIL, one row word for word: 'FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left'. Line 7 (CLOUD,TERRAINMATCH,DMGCLUSTERS,CONTACT,RODROW,SOFTGPU, --jobs=2 as listed) running; 8 lines to go.
+[10:25Z] * A0 REDS: CHANGE taken. Queue: reds-b4c-3 (running, line 7 of 14) -> reds-b4c-5 (b4c/reds-b4c-5.txt from 7477f2b352, 14 lines, ref 856f1b8187, same tree; at its start it checks ls-remote claude/ci-results-reds-b4c-5 and SKIPS if the branch exists (W5); else pushes RUNNING first, then the lines, push after every line) -> reds-na-3 -> truexg-2a LAST (read: job.sh part 2 of 6 on 9fe28289a6; not set up yet, will be before na-3 ends). ls-remote at 10:24Z: no claude/ci-results-reds-b4c-5 yet.
 
 ## Running now
 none
