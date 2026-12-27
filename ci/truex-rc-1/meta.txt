@@ -1,0 +1,6 @@
+id: truex-rc-1 (from * A0 REDS, fleet fixes, read only)
+ref: f10be565c00909aa8987fe6b242ba80213d5bf4e (claude/ci-input-truex-rc-1), fresh detached worktree, HEAD verified
+start UTC: 2026-12-27T18:57:40Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+command: cd flyDiy && bash ci_input/truexrc/job.sh ../ci/truex-rc-1/res   (builds; run_gates --only=REALBAND,REALREFS,PLANELISTS,COMMITHYGIENE --jobs=1; never REALBAND --write)
