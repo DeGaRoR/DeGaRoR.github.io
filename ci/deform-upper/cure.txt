@@ -1,0 +1,14 @@
+CARD twin_otter_v2_2026-12-24.json | engine station z 2.76 m, semi-span 9.85 m, ENG nodes 2
+  trunk at the engine  45 m/s | breaks  40 yields  10887 | engine side 2.10 s CGE-WF | wing 2.13 s S1BL-WF | engines left 0/2 | groups engL:mount@2.11 wing0L:strut@2.12
+  trunk at 0.75 semi   45 m/s | breaks  12 yields   9764 | engine side 3.42 s ENGL-WR | wing 2.13 s WF-WF | engines left 0/2 | groups wing0L:strut@2.17
+  cartwheel 40 deg      45 m/s | breaks  39 yields   7998 | engine side 2.63 s ENGL-WF | wing never | engines left 0/2 | groups fin:attach@0.20 tw:gear@0.76 gearL:gear@0.90
+  trunk at the engine  60 m/s | breaks  37 yields   8447 | engine side 2.08 s CGE-WF | wing 2.10 s S1BL-WF | engines left 0/2 | groups engL:mount@2.08 wing0L:strut@2.09
+  trunk at 0.75 semi   60 m/s | breaks  12 yields   8526 | engine side never | wing 2.10 s WF-WF | engines left 0/2 | groups wing0L:strut@2.12
+  cartwheel 40 deg      60 m/s | breaks  42 yields  14239 | engine side never | wing never | engines left 0/2 | groups fin:attach@0.22 tw:gear@0.90 gearL:gear@1.67 gearR:gear@1.94
+CARD baron_2026-12-20.json | engine station z 1.29 m, semi-span 4.45 m, ENG nodes 2
+  trunk at the engine  45 m/s | breaks  72 yields  19850 | engine side 2.12 s CGE-WF | wing 2.12 s WR-S1BL | engines left 0/2 | groups engL:mount@2.14 gearL:gear@2.14 gearR:gear@3.76 tw:gear@4.15
+  trunk at 0.75 semi   45 m/s | breaks  15 yields   2413 | engine side never | wing 2.13 s WF-WB | engines left 0/2 | groups none
+  cartwheel 40 deg      45 m/s | breaks  16 yields   2318 | engine side never | wing 0.85 s WR-S1BL | engines left 0/2 | groups gearL:gear@0.43 gearR:gear@0.43 tw:gear@0.47
+  trunk at the engine  60 m/s | breaks  88 yields  13799 | engine side 2.10 s CGE-WF | wing 2.10 s WR-S1BL | engines left 1/2 | groups engL:mount@2.10 gearL:gear@2.10 tw:gear@2.89 gearR:gear@3.77
+  trunk at 0.75 semi   60 m/s | breaks  20 yields   6930 | engine side never | wing 2.10 s WF-WB | engines left 0/2 | groups tw:gear@5.42
+  cartwheel 40 deg      60 m/s | breaks  18 yields  15284 | engine side never | wing 3.18 s WB-WR | engines left 0/2 | groups gearR:gear@0.43 gearL:gear@0.44 tw:gear@3.56

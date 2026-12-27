@@ -2,3 +2,4 @@ deform-upper (A0 REDS for Deform), WORKER-10, its own container, no helper
 ref claude/scratch-deform-upper fcd5f1470cbdce593a31e9d71fde4771ed65152c, HEAD fcd5f1470cbdce593a31e9d71fde4771ed65152c
 start 2026-12-27T19:18:48Z; nproc 4; node v22.24.0
 command (repo root): bash ci_tools/deform-upper/run.sh
+end 2026-12-27T19:23:33Z; run.sh exit 0

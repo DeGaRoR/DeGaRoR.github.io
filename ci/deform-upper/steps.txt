@@ -1,0 +1,5 @@
+HEAD fcd5f1470c parent 67a7e17a81
+build rc 0 19:18:55
+  MOUNT-2 probe rc 0 19:21:13
+base build rc 0 19:21:16
+  master's rule probe rc 0 19:23:33
