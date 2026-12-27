@@ -1,15 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T08:00:33Z (UTC)
+- updated: 2026-12-27T08:49:46Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: truexg-3 HERE
-- last progress: 08:00Z truexg-3 card side running; truex-rf-1 queued next
+- last progress: 08:49Z reds-b4c-7 queued after truex-rf-1
 - queue: ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 truexg-3 (* A0 REDS: 9fe28289a6, part 3 of 3 = 36 gates, card | master 129e7b9ce3): RUNNING HERE since 07:09Z; NEEDED BY 13:30Z
 truex-rf-1 (* A0 REDS: 9910100de5, real_check both cards + PLANELISTS,REALREFS,REALBAND; for a 14:00 ready): right after truexg-3, ahead of everything else, chained
+reds-b4c-7 (* A0 REDS: THE BRUTUS-4 MERGED COUNT, claude/ci-input-brutus4-1 856f1b8187, ~127 min; 13 lines): after truex-rf-1, chained; no browser gate in the list
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
