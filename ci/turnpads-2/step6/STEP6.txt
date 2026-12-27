@@ -8,5 +8,6 @@ TERRAINMATCH red on both, the same 16 checks: 12 rows word for word; the 4 budge
 PREMCOOK    NO real red: in step 4 it was killed by the kernel for lack of memory ("(exit code null)", 5.4 GB) - this worker's fault, it ran extra
             jobs beside the battery. Rerun ALONE on the same cooked tree: GATE PREMCOOK: PASS (premcook_retry.log).
 TOUR        "[spawn error] ETIMEDOUT after 3600000 ms" in step 4 (its own row's timeout; the user's Cub tour itself printed DONE, 6 legs, 1743 s).
-            Retrying once alone with that row's timeout raised to 10800 s in a local copy (run_gates_long.js, never committed), and on the base the
-            same way: RUNNING.
+            Its 4 tours ran as ONE process with --jobs=1 (the row is built for 4 shards, ~20 min each), so the 60 min ran out mid-tour. Retried once
+            ALONE with that row's timeout raised to 10800 s in a local copy (run_gates_long.js, never committed): GATE TOUR: PASS (6591.7 s; the Cub
+            DONE 6 legs, the C172 DONE 4 legs, the float Cessna DONE 2 legs + its KNOWN red by name). The base the same way: GATE TOUR: PASS (6695.2 s).

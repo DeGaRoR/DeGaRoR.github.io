@@ -1,0 +1,8 @@
+ref: claude/turnpads-test-4
+sha: 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0
+base: master d33acdc92add8539aa7f694afcf668b2d31b4bf0 (step 6)
+job text: t28/turnpads-2.txt at claude/reds-full-jobs 0cb68e78368991c8d15eaba17b088554fefb17eb
+cmd: steps 1-6 as written (build, the two jolene cooks, cook/ copy, the 16 gates --jobs=1 --verbose, _turnpad_check.js --verbose --selftest, each red alone on the base); retries: PREMCOOK alone, TOUR alone with its row timeout 10800 s (local run_gates_long.js)
+start: 2026-12-27T19:51:10Z
+end: 2026-12-27T23:38:46Z
+node: v22.24.0
