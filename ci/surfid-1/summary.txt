@@ -7,6 +7,8 @@ build B exit 0
 Node.js v22.23.5
 Node.js v22.23.5
 SURF exit 1
+NEG tight_cut (doctored x1): RED as it must - 0 probes differ, e.g. 
+NEG stale_trig (doctored x1): RED as it must - 0 probes differ, e.g. 
 
 == WORKER-3 meta:
 sha: 1f52ff30f52d6658f5c6fc369148131d0a210bde
