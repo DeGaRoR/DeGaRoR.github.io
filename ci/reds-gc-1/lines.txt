@@ -16,3 +16,5 @@ LINE 8/28 start 04:45:45: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 8 exit 1 | memory kills 0 | GATE lines: 7
 LINE 9/28 start 05:11:59: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,HYDRO,PIERS,PWA,LAKEBED,FRAMES,DRAG,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX,CHARS
 LINE 9 exit 0 | memory kills 0 | GATE lines: 14
+LINE 10/28 start 05:12:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+LINE 10 exit 0 | memory kills 0 | GATE lines: 1
