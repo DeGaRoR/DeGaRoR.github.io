@@ -6,3 +6,4 @@ line 05 exit 1 start 2026-12-27T09:52:58Z end 2026-12-27T11:10:18Z; kills during
 [27582.539580] Memory cgroup out of memory: Killed process 21759 (node) total-vm:113271680kB, anon-rss:7506744kB, file-rss:33424kB, shmem-rss:0kB, UID:0 pgtables:60156kB oom_score_adj:0
 [27922.202587] Memory cgroup out of memory: Killed process 21760 (node) total-vm:60839384kB, anon-rss:7632856kB, file-rss:33160kB, shmem-rss:0kB, UID:0 pgtables:77708kB oom_score_adj:0
 line 05 rerun ENGHEADS-PAGE alone --jobs=1 (tools/run_gates_long.js) exit 0 start 2026-12-27T11:10:18Z end 2026-12-27T11:19:13Z
+line 06 exit 1 start 2026-12-27T11:19:15Z end 2026-12-27T11:41:36Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LOAD,STRIPINC,WATERTANK,LINKFLEX,CANDIDATES,RECDIVERGE

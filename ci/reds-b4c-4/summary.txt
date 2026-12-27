@@ -1,62 +1,62 @@
-RUNNING reds-b4c-4 on WORKER-4: line 05 of 13 done; so far PASS 5 / FAIL 2 / NO VERDICT 1 / SKIPPED 0
+RUNNING reds-b4c-4 on WORKER-4: line 06 of 13 done; so far PASS 10 / FAIL 3 / NO VERDICT 1 / SKIPPED 0
 ref 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged tree), list b4c/reds-b4c-4.txt @ 7477f2b352 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
 BUILT                    GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)   [line01.log]
 COMMITHYGIENE            GATE COMMITHYGIENE: PASS   [line01.log]
-OPENORDER                NO VERDICT (shard 0/4 ended with no GATE line (exit code null: the kernel OOM kill); the other shards: GATE OPENORDER: PASS  (3 shards: GATE OPENORDER: PASS, GATE OPENORDER: PASS, GATE OPENORDER: PASS); shard 0/4 was killed by the kernel OOM in line 05 (exit code null, no GATE line of its own); run_gates' own table says OPENORDER FAIL [4 shards]; per A0's rule one rerun alone, unsharded, --jobs=1, runs as an extra 14th line at the end of the list (WORKER-4 added it at 11:11Z))   [line05.log]
+OPENORDER                NO VERDICT (shard 0/4 ended with no GATE line (exit code null: the kernel OOM kill); the other shards: GATE OPENORDER: PASS  (3 shards: GATE OPENORDER: PASS, GATE OPENORDER: PASS, GATE OPENORDER: PASS); shard 0/4 was killed by the kernel OOM in line 05 (exit code null, no GATE line of its own); run_gates' own table says OPENORDER FAIL [4 shards]; its one rerun alone was queued as a 14th line, then dropped with the stop (moved to reds-v3c-4))   [line05.log]
 SIMWORKER-PLACE          GATE SIMWORKER-PLACE: PASS   [line05.log]
 SKISEL                   GATE SKISEL: PASS   [line05.log]
 ENGHEADS-PAGE            GATE ENGHEADS-PAGE: PASS   [line05_rerun_ENGHEADS-PAGE.log]
 UNIFY                    GATE UNIFY: FAIL  (4 shards: GATE UNIFY: FAIL, GATE UNIFY: PASS, GATE UNIFY: PASS, GATE UNIFY: PASS)   [line05.log]
 SIMWORKER-FLOAT          GATE SIMWORKER-FLOAT: PASS   [line05.log]
-LOAD                     (not run yet)
-STRIPINC                 (not run yet)
-WATERTANK                (not run yet)
-LINKFLEX                 (not run yet)
-CANDIDATES               (not run yet)
-RECDIVERGE               (not run yet)
-TRAILER                  (not run yet)
-SLOPE                    (not run yet)
-SPECFIX                  (not run yet)
-EDITFAST                 (not run yet)
-INTROSTATE               (not run yet)
-BOOT                     (not run yet)
-FLOATLETTERS             (not run yet)
-BUGBATCH                 (not run yet)
-MOUNTMATCH               (not run yet)
-HYDROTRIM                (not run yet)
-BRAKEDRAW                (not run yet)
-CARDFUZZ                 (not run yet)
-LAWN                     (not run yet)
-TANKBAYS                 (not run yet)
-WEARPRICE                (not run yet)
-STRUTOPT                 (not run yet)
-PICADDR                  (not run yet)
-WHEELSIZE                (not run yet)
-HONEST                   (not run yet)
-HEADING                  (not run yet)
-QSCUT                    (not run yet)
-ENGHEADS                 (not run yet)
-ZONES                    (not run yet)
-WATER                    (not run yet)
-GARAGEVIEW               (not run yet)
-MUDCOAT                  (not run yet)
-SKINMAT                  (not run yet)
-FMIST                    (not run yet)
-ATMO                     (not run yet)
-CGBAND                   (not run yet)
-HANGAR                   (not run yet)
-SURF                     (not run yet)
-DEFAULT                  (not run yet)
-FADES                    (not run yet)
-WINGSMITH                (not run yet)
-PLAYER                   (not run yet)
-REFBLOCK                 (not run yet)
-STEADY20                 (not run yet)
-TOTEM                    (not run yet)
-HISTORY                  (not run yet)
-WS156                    (not run yet)
+LOAD                     GATE LOAD: PASS   [line06.log]
+STRIPINC                 GATE STRIPINC: PASS   [line06.log]
+WATERTANK                GATE WATERTANK: PASS   [line06.log]
+LINKFLEX                 GATE LINKFLEX: PASS   [line06.log]
+CANDIDATES               GATE CANDIDATES: FAIL   [line06.log]
+RECDIVERGE               GATE RECDIVERGE: PASS   [line06.log]
+TRAILER                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+SLOPE                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+SPECFIX                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+EDITFAST                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+INTROSTATE               NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+BOOT                     NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+FLOATLETTERS             NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+BUGBATCH                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+MOUNTMATCH               NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+HYDROTRIM                NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+BRAKEDRAW                NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+CARDFUZZ                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+LAWN                     NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+TANKBAYS                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+WEARPRICE                NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+STRUTOPT                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+PICADDR                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+WHEELSIZE                NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+HONEST                   NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+HEADING                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+QSCUT                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+ENGHEADS                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+ZONES                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+WATER                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+GARAGEVIEW               NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+MUDCOAT                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+SKINMAT                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+FMIST                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+ATMO                     NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+CGBAND                   NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+HANGAR                   NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+SURF                     NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+DEFAULT                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+FADES                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+WINGSMITH                NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+PLAYER                   NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+REFBLOCK                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+STEADY20                 NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+TOTEM                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+HISTORY                  NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
+WS156                    NOT RUN: moved to reds-v3c-4 (A0 REDS, Brutus-4 v3; b4c-4 stopped after line 06)
 
 DERIVED, 4 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
    ## DERIVED list:41
@@ -73,3 +73,5 @@ BUILT (line01.log):
    (no FAIL row printed; see the log)
 UNIFY (line05.log):
    FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":288,"needShort":242,"room":175,"grade":0.067}
+CANDIDATES (line06.log):
+     FAIL garage: the index is fetched from the repo folder
