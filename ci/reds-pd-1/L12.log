@@ -1,0 +1,36 @@
+$ (flyDiy/) node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,ROLLSND
+# as listed: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,ROLLSND
+# HEAD a5cafac844c93d34bde7fa01ff684d70f7bf5890 checked; UTC start 2026-12-27T05:24:32Z
+[run_gates] 0/2 jobs done · running ROLLSND 30 s, SCENERYED 30 s
+[run_gates] 1/2 jobs done · running ROLLSND 60 s
+=== ROLLSND ===
+THE SHOT'S PHASES (the club shed, the garage's own framing: the app's front shot), seconds:
+    the user's Cub (A-65)                start 2.10 + check 3.30 + roll 5.59 = 10.99  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Jodel D112 (A-65)                start 2.10 + check 3.30 + roll 5.39 = 10.79  (1 engine, crank 266 rpm, idle 644, the roll's 0.14 throttle 992 rpm)
+    the Cessna 172 (flat four 5.9 L)     start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 229 rpm, idle 686, the roll's 0.14 throttle 1056 rpm)
+    the twin-582 (two Rotax 582)         start 4.30 + check 3.30 + roll 5.55 = 13.15  (2 engines, crank 290 rpm, idle 1820, the roll's 0.14 throttle 2803 rpm)
+    a turboprop (the metal Cessna on a PT6A-114A) start 2.10 + check 3.30 + roll 5.67 = 11.07  (1 engine, crank 250 rpm, idle 1900, the roll's 0.14 throttle 1900 rpm)
+  20 / 20 mutations caught; 84.1 s
+GATE ROLLSND: PASS
+=== SCENERYED ===
+9 two island roads (4779 + 4400 drawn points): compose 92 ms; 25000 cover / surface / tree samples 92 ms (the walk 9743 ms); the drag's edit 52 ms
+     10 placed past the composed extent (they stand on the world ground, as in the editor): objects:a5
+     10 the user scenery: load 55 ms, traffic changed 39 ms, a point dragged 28 ms (headless: the record and its composition)
+     12 the user's rev 23 (sha256 277abdfa66b254bd): r1 244 points + handles bit for bit through load, compose + road graph (1 span), save; town put back (60 streets, 144 junction ids): r1's ground over 1979 samples differs by 0 m from the town without junctions
+     14 PLACER-FAST: an object released 0.2 ms (editor) vs 24 ms (editor + the composition a rebuild runs); road keys 29 ms for 138 roads
+     15 the user's scenery_user_jolene_afb41.json shipped: 137 roads in the save; the removals the save makes and the user has not confirmed (kept): r57, r58, r59, r60, r61, r62, w20, w21, w22, w23, s67, s64, s65, s66, s68, s69, s70, s71, s72, s73, s74, s75, s76, s77, s78, o212, o222, o230, o232, o213, o214, o215, o216, o217, o218, o219, o220, o221, o223, o224, o225, o226, o227, o228, o229, o231, o233, o234, o235, o236, o237, o238, o239, o240, o241, o242, o243, o244, o245, o246, o247, o249, o248, o250, o251, o252, o253, o254, o255, o256, o257, o258, o259, o260, o261, o262, o263, a46, a47, a48, a49, a50, a51, a52, a53, a54, a55, a56, a57, a58, a59, a60, a61, a62, a63, a64, a65, a66, a67, a68, a69, a71, a72, zp_w2, zc_w2, zp_xw_rough, zc_xw_rough, zp_HOME, zc_HOME, zp_w3, zc_w3, zp_SEA, zp_mk_sea, zp_mn_strip, zc_mn_strip, zp_nv_strip, zc_nv_strip, zp_tw_ski, zc_tw_ski, zp_w5, zc_w5, zp_w6, zc_w6, zp_w7, zc_w7, zp_w4, zc_w4, zp_w8, zc_w8, zp_w1, zc_w1, zp_cb_sea, zp_mt_strip, zp_w9, zc_w9, zp_w10, zp_w11, zc_w11, zp_w12, zc_w12, zp_w13, zp_w14, zc_w14, zp_w15, zc_w15, zp_w16, zc_w16, zp_w17, zp_w18, zp_w19, zp_w20, zp_w21, zc_w21, zp_w22, zp_w23, zc_w23, zp_w24, zc_w24, zh_HOME, zh_HOME_2, zh_w1, zc_mk_hall, zc_mk_cafe_als, zc_mk_store_acc, zc_mk_mp_west, zc_mk_coffee, zc_mk_mw_cannery, zc_mk_harbormaster, zc_tw_s_valley, zc_s7, zc_mk_minimart, zc_mk_gas, zc_mk_social, zc_s_vor_ann, zc_s11, zc_s29, zc_s30, zc_hy_s_upper, zc_hy_s_bayside, zc_s44, zc_s47, zc_s50, zc_s49, zc_ws131_ramp, zc_s77, zc_z_village, zc_s42, jd50
+     16 the lone road's patch (the town off): 3738 -> 2545 chunks of 64 m (1.30 M fewer 2 m samples); 598 of 1341 segments lone
+  reports only (the user, 20 Dec 2026): 20b with Metlakatla put back 2618 ms, the old limit 2500 ms [over, printed only] (3.95 s before G3081 on the flight world)
+     20 EDITOR-PERF on the user's rev 26: 12732 roadDist + 38196 roadDistNear queries and 6802 polygons exact; compose 106 ms, with the town 2618 ms; load 139, select 7, roadDrag 99, areaDrag 100, siteDrag 95, objectDrag 0, traffic 85, rotate 0, deleteUndo 0, undo 0, redo 0 ms (headless)
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (4.2 s)
+  318 checks
+GATE SCENERYED: PASS
+
+──────── summary ────────
+ROLLSND   PASS    84.4 s
+SCENERYED PASS    46.9 s
+total            131.3 s
+wall              84.4 s  (jobs 2)
+
+BATTERY: PASS
+# rc=0 end 2026-12-27T05:25:57Z; OOM kills during: 0

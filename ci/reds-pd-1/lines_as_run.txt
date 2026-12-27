@@ -9,3 +9,4 @@ L08 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TECH,STORY
 L09 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,PWA,STARTCHOOSER,PLANELISTS,GAMEPREM,HULLWARM,POSTFX
 L10 node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
 L11 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GLIDE
+L12 node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SCENERYED,ROLLSND
