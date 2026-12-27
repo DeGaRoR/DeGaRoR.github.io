@@ -1,4 +1,4 @@
-// GENERATED FILE - DO NOT EDIT. THE LAB'S WORKER (lab/, LAB-MENU): sw.js over its own cache. Written by tools/build.js (LOADING S4). Build 351ffc7e4de0.
+// GENERATED FILE - DO NOT EDIT. THE LAB'S WORKER (lab/, LAB-MENU): sw.js over its own cache. Written by tools/build.js (LOADING S4). Build 77b680bfd90a.
 // The media cache: cache-first for media/ files named by their content hash (immutable), nothing else.
 // SW-FRESH (b08, the user 26 Dec: "many planes in the picker have no picture"): a media file WITHOUT a hash in its name is
 // rewritten in place by its bake, and cache-first kept the FIRST copy a browser ever saw - the pictures' index.json of a
