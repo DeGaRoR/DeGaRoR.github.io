@@ -123,6 +123,9 @@ function bearerRows(C) {
 }
 if (process.argv.includes('--selftest-bearer')) {
   // the built core with the rule broken: each break must turn a row red; the core as built must be green
+  // a stale built core (its body-sha256 not its src/core's) is NO VERDICT, never a pass: the breaks patch the BUILT text
+  { const FR = require(path.join(T, '_core_fresh.js')).fresh(path.join(T, 'flight_core.js'));
+    if (!FR.judged || !FR.ok) { console.log('GATE ENGUNITS-SELFTEST: NO VERDICT - ' + (FR.judged ? 'tools/flight_core.js is STALE (body-sha256 ' + FR.header + ', its src/core now ' + FR.now + '): run node tools/build.js' : 'tools/flight_core.js cannot be judged (no src/core or build.js beside it)')); process.exit(2); } }
   const src = fs.readFileSync(path.join(T, 'flight_core.js'), 'utf8');
   const LINE = 'const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg || 59)) ? mSide / (R.mountRefKg || 59) : 1;';
   const BREAKS = [
