@@ -2,7 +2,9 @@ RUNNING steer2-b at [CLOUD] WORKER-9 - tree A e794746bab, tree B master d33acdc9
 SKIPPED-BROWSER under the node-only rule (the user's standing rule): DMGDETERMINISM (L3; require('playwright'), chromium.launch) and CARDS (L6; --headless, remote debugging), taken out of their --ids lists. They need a PC or box session.
 
 -- HEADs and exits --
-
+tree A HEAD e794746babfa5c2f2dcdc1a4ec8e3b4f420ab020 22:25:03Z
+tree B HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0 22:25:16Z
+L1 build A exit 0 22:25:20Z
 
 -- L3 steer_ident (A vs B, core, 24 ids) --
   not run yet
