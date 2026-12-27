@@ -1,1 +1,2 @@
-RUNNING fc-bootbisect-1 (WORKER-6) since 2026-12-27T13:36:59Z: the two ends first
+RUNNING fc-bootbisect-1 (WORKER-6): 1 points read
+P1 3e08ce89 terrainH 2952 grHeight 505  (333 s; Merge claude/ready/groundceil-1 (Perf Lead): GROUND-CEIL - the tight p)
