@@ -1,7 +1,27 @@
-RUNNING truexg-2c on WORKER-4, partial at 17:08Z; job.sh's steps so far:
+DONE truex-g1 part 1 of 1 (card = master + planes-truex-1 | master 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2)
 15:28:07 HEAD 7afcdc7362b760df4e4183059c36ba2293923894, part 1 of 1: BRAKEDRAW,COCKPITCTL,CTXRESTORE,DESIGNSIM,ENGINEDIALS,FLEX,GAUGECULL,HITBOX,LINKFLEX,ONEWAYLAND,PHONETRIP,PLAN,PROFILE,SHEDSHADOW,STRUTOPT,UNIFY
 15:28:10 build card exit 0
 15:28:30 build master exit 0
 16:24:55 gates card exit 1
+17:14:54 gates master exit 1
 
-(gates_card_tail.txt / gates_master_tail.txt: the last 40 lines; run_gates prints its GATE lines only at its end)
+== gate | card | master
+BRAKEDRAW | PASS | PASS
+COCKPITCTL | PASS | PASS
+CTXRESTORE | PASS | PASS
+DESIGNSIM | PASS | PASS
+ENGINEDIALS | PASS | PASS
+FLEX | PASS | PASS
+GAUGECULL | PASS | PASS
+HITBOX | PASS | PASS
+LINKFLEX | PASS | PASS
+ONEWAYLAND | PASS | PASS
+PHONETRIP | PASS | PASS
+PLAN | PASS | PASS
+PROFILE | PASS | PASS
+SHEDSHADOW | PASS | PASS
+STRUTOPT | PASS | PASS
+UNIFY | FAIL | FAIL
+
+== FAIL lines on the card only (not on master):
+DONE-SUM

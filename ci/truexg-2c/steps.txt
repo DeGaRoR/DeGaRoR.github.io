@@ -2,3 +2,4 @@
 15:28:10 build card exit 0
 15:28:30 build master exit 0
 16:24:55 gates card exit 1
+17:14:54 gates master exit 1

@@ -1,0 +1,242 @@
+tools/flight_core.js (5415.4 KB), index.html (22084.0 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 351ffc7e4de0 (512 named inputs), 2514 ms
+[run_gates] 0/21 jobs done · running PHONETRIP 30 s, COCKPITCTL 30 s
+[run_gates] 0/21 jobs done · running PHONETRIP 60 s, COCKPITCTL 60 s
+[run_gates] 0/21 jobs done · running PHONETRIP 90 s, COCKPITCTL 90 s
+[run_gates] 0/21 jobs done · running PHONETRIP 120 s, COCKPITCTL 120 s
+[run_gates] 0/21 jobs done · running PHONETRIP 150 s, COCKPITCTL 150 s
+[run_gates] 0/21 jobs done · running PHONETRIP 180 s, COCKPITCTL 180 s
+[run_gates] 1/21 jobs done · running PHONETRIP 210 s, BRAKEDRAW 25 s
+[run_gates] 1/21 jobs done · running PHONETRIP 240 s, BRAKEDRAW 55 s
+[run_gates] 2/21 jobs done · running PHONETRIP 270 s, PLAN 9 s
+[run_gates] 2/21 jobs done · running PHONETRIP 300 s, PLAN 39 s
+[run_gates] 3/21 jobs done · running PLAN 69 s, LINKFLEX 17 s
+[run_gates] 3/21 jobs done · running PLAN 99 s, LINKFLEX 47 s
+[run_gates] 3/21 jobs done · running PLAN 129 s, LINKFLEX 77 s
+[run_gates] 3/21 jobs done · running PLAN 159 s, LINKFLEX 107 s
+[run_gates] 3/21 jobs done · running PLAN 189 s, LINKFLEX 138 s
+[run_gates] 3/21 jobs done · running PLAN 219 s, LINKFLEX 168 s
+[run_gates] 3/21 jobs done · running PLAN 249 s, LINKFLEX 198 s
+[run_gates] 3/21 jobs done · running PLAN 279 s, LINKFLEX 228 s
+[run_gates] 3/21 jobs done · running PLAN 309 s, LINKFLEX 258 s
+[run_gates] 5/21 jobs done · running UNIFY/0 20 s, UNIFY/1 8 s
+[run_gates] 5/21 jobs done · running UNIFY/0 50 s, UNIFY/1 38 s
+[run_gates] 5/21 jobs done · running UNIFY/0 80 s, UNIFY/1 68 s
+[run_gates] 5/21 jobs done · running UNIFY/0 110 s, UNIFY/1 98 s
+[run_gates] 5/21 jobs done · running UNIFY/0 140 s, UNIFY/1 128 s
+[run_gates] 5/21 jobs done · running UNIFY/0 170 s, UNIFY/1 158 s
+[run_gates] 5/21 jobs done · running UNIFY/0 200 s, UNIFY/1 188 s
+[run_gates] 5/21 jobs done · running UNIFY/0 230 s, UNIFY/1 218 s
+[run_gates] 5/21 jobs done · running UNIFY/0 260 s, UNIFY/1 248 s
+[run_gates] 6/21 jobs done · running UNIFY/0 290 s, UNIFY/2 4 s
+[run_gates] 6/21 jobs done · running UNIFY/0 320 s, UNIFY/2 34 s
+[run_gates] 6/21 jobs done · running UNIFY/0 350 s, UNIFY/2 64 s
+[run_gates] 6/21 jobs done · running UNIFY/0 380 s, UNIFY/2 94 s
+[run_gates] 6/21 jobs done · running UNIFY/0 410 s, UNIFY/2 124 s
+[run_gates] 7/21 jobs done · running UNIFY/0 440 s, UNIFY/3 15 s
+[run_gates] 7/21 jobs done · running UNIFY/0 470 s, UNIFY/3 45 s
+[run_gates] 7/21 jobs done · running UNIFY/0 500 s, UNIFY/3 75 s
+[run_gates] 7/21 jobs done · running UNIFY/0 530 s, UNIFY/3 105 s
+[run_gates] 7/21 jobs done · running UNIFY/0 560 s, UNIFY/3 135 s
+[run_gates] 8/21 jobs done · running UNIFY/0 590 s, FLEX/0 10 s
+=== UNIFY ===
+--- shard 0/4 (608.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [normal] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged NO
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.3 m off, sink 1.65, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (273.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.4 m off, sink 0.48, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.0 m off, sink 0.39, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: FAIL
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 2/4 (139.0 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.32, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+(exit code 1)
+--- shard 3/4 (155.3 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+FAIL STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [normal] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 4.5 m off, sink 1.72, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+(exit code 1)
+=== PLAN ===
+stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
+  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
+GATE PLAN: PASS
+[run_gates] 9/21 jobs done · running FLEX/0 40 s, FLEX/1 12 s
+[run_gates] 9/21 jobs done · running FLEX/0 70 s, FLEX/1 42 s
+[run_gates] 9/21 jobs done · running FLEX/0 100 s, FLEX/1 72 s
+[run_gates] 9/21 jobs done · running FLEX/0 130 s, FLEX/1 102 s
+[run_gates] 10/21 jobs done · running FLEX/0 160 s, FLEX/2 11 s
+[run_gates] 11/21 jobs done · running FLEX/2 41 s, CTXRESTORE 9 s
+[run_gates] 12/21 jobs done · running FLEX/2 71 s, DESIGNSIM 1 s
+[run_gates] 12/21 jobs done · running FLEX/2 101 s, DESIGNSIM 31 s
+[run_gates] 12/21 jobs done · running FLEX/2 132 s, DESIGNSIM 61 s
+[run_gates] 12/21 jobs done · running FLEX/2 162 s, DESIGNSIM 91 s
+[run_gates] 14/21 jobs done · running HITBOX 24 s, SHEDSHADOW 15 s
+[run_gates] 14/21 jobs done · running HITBOX 54 s, SHEDSHADOW 45 s
+[run_gates] 14/21 jobs done · running HITBOX 84 s, SHEDSHADOW 76 s
+[run_gates] 14/21 jobs done · running HITBOX 114 s, SHEDSHADOW 106 s
+[run_gates] 14/21 jobs done · running HITBOX 144 s, SHEDSHADOW 136 s
+[run_gates] 14/21 jobs done · running HITBOX 174 s, SHEDSHADOW 166 s
+[run_gates] 14/21 jobs done · running HITBOX 204 s, SHEDSHADOW 196 s
+[run_gates] 15/21 jobs done · running HITBOX 234 s, ONEWAYLAND 24 s
+[run_gates] 15/21 jobs done · running HITBOX 264 s, ONEWAYLAND 54 s
+[run_gates] 15/21 jobs done · running HITBOX 294 s, ONEWAYLAND 84 s
+=== ONEWAYLAND ===
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+[run_gates] 16/21 jobs done · running HITBOX 324 s, STRUTOPT 6 s
+[run_gates] 18/21 jobs done · running HITBOX 354 s
+[run_gates] 18/21 jobs done · running HITBOX 384 s
+[run_gates] 19/21 jobs done · running PROFILE 19 s
+[run_gates] 19/21 jobs done · running PROFILE 49 s
+[run_gates] 19/21 jobs done · running PROFILE 79 s
+[run_gates] 19/21 jobs done · running PROFILE 109 s
+[run_gates] 19/21 jobs done · running PROFILE 139 s
+[run_gates] 19/21 jobs done · running PROFILE 169 s
+[run_gates] 19/21 jobs done · running PROFILE 199 s
+[run_gates] 19/21 jobs done · running PROFILE 229 s
+[run_gates] 19/21 jobs done · running PROFILE 259 s
+[run_gates] 19/21 jobs done · running PROFILE 289 s
+[run_gates] 19/21 jobs done · running PROFILE 319 s
+[run_gates] 19/21 jobs done · running PROFILE 349 s
+[run_gates] 19/21 jobs done · running PROFILE 379 s
+[run_gates] 19/21 jobs done · running PROFILE 409 s
+[run_gates] 19/21 jobs done · running PROFILE 439 s
+[run_gates] 19/21 jobs done · running PROFILE 469 s
+=== PROFILE ===
+  PASS  3 on final the lowest node >= 10 m over every tree top within 15 m of the track - 63.4 m (610 m before the threshold); the approach {"technique":"short","gs":0.099,"reqGs":0.046,"aimIn":10,"displaced":null}
+(476 s)
+GATE PROFILE: PASS
+=== CTXRESTORE ===
+PASS after the pause the autosave holds it (wgSpan 16.55)
+PASS a move followed AT ONCE by pagehide is in the autosave (wgSpan 29.95, moved to 29.95)
+GATE CTXRESTORE: PASS
+=== PHONETRIP ===
+PASS WS-451: and flies (sim t 0 -> 3.000000000000161)
+PASS WS-451 (the other arm, ?litegarage=0): the shed, and the world built behind the garage as before (studio false, held undefined, running true, done false)
+GATE PHONETRIP: PASS
+[run_gates] 20/21 jobs done · running GAUGECULL 23 s
+[run_gates] 20/21 jobs done · running GAUGECULL 53 s
+[run_gates] 20/21 jobs done · running GAUGECULL 83 s
+[run_gates] 20/21 jobs done · running GAUGECULL 113 s
+[run_gates] 20/21 jobs done · running GAUGECULL 143 s
+[run_gates] 20/21 jobs done · running GAUGECULL 173 s
+[run_gates] 20/21 jobs done · running GAUGECULL 203 s
+[run_gates] 20/21 jobs done · running GAUGECULL 233 s
+[run_gates] 20/21 jobs done · running GAUGECULL 263 s
+[run_gates] 20/21 jobs done · running GAUGECULL 293 s
+[run_gates] 20/21 jobs done · running GAUGECULL 323 s
+[run_gates] 20/21 jobs done · running GAUGECULL 353 s
+[run_gates] 20/21 jobs done · running GAUGECULL 383 s
+[run_gates] 20/21 jobs done · running GAUGECULL 413 s
+[run_gates] 20/21 jobs done · running GAUGECULL 443 s
+[run_gates] 20/21 jobs done · running GAUGECULL 473 s
+[run_gates] 20/21 jobs done · running GAUGECULL 503 s
+[run_gates] 20/21 jobs done · running GAUGECULL 533 s
+[run_gates] 20/21 jobs done · running GAUGECULL 563 s
+[run_gates] 20/21 jobs done · running GAUGECULL 593 s
+[run_gates] 20/21 jobs done · running GAUGECULL 623 s
+=== GAUGECULL ===
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== COCKPITCTL ===
+  ok    a size row (trimS 1.5) grows the trim wheel by half | 1.500
+  (cards built in 184 s)
+GATE COCKPITCTL: PASS
+=== SHEDSHADOW ===
+  PASS 9 the eye on a pane: the full transmission pass  [why "eye in a pane's box: Mesh"]
+  PASS 8 retro's shed frame: the cache draws under 40 % of the full pass  [792 vs 4052 draws (20 %)]
+GATE SHEDSHADOW: PASS
+=== DESIGNSIM ===
+
+DESIGNCHECK: 6/6 ok
+GATE DESIGNSIM: PASS
+=== ENGINEDIALS ===
+  ok     every official / candidate / validated build (29) carries a stiffness on the row and the constants
+  ok     the row's writer moves the row and writes spec.prop.pitch (GARAGE_SPEC.update, the design tiles' and the kit's call)
+GATE ENGINEDIALS: PASS
+=== BRAKEDRAW ===
+  ok    mutant "the line's port low on the wheel": 19 failures
+SELFTEST: 7/7 mutants red
+GATE BRAKEDRAW: PASS
+=== STRUTOPT ===
+  ok   genStolCageOff drops the strut rows at 0
+  ok   ...and keeps them when set
+GATE STRUTOPT: PASS
+=== HITBOX ===
+  ok   Cub d: 1 cm into list:1's drawn wing - contact  (8 node-steps)
+85/85 checks
+GATE HITBOX: PASS
+=== FLEX ===
+--- shard 0/3 (180.9 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 1/3 (120.4 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+--- shard 2/3 (176.1 s) ---
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+=== LINKFLEX ===
+  PASS NEGATIVE CONTROL: without the binding the aileron rods part from the bent wing by > 1 cm  [ailR 6.4 cm flapR 0.2 cm ailL 6.3 cm flapL 0.2 cm]
+  PASS no page error
+GATE LINKFLEX: PASS
+
+──────── summary ────────
+UNIFY     FAIL   608.4 s  [4 shards]
+PLAN      PASS   319.7 s
+ONEWAYLAND PASS   108.3 s
+PROFILE   PASS   476.5 s
+CTXRESTORE PASS    38.0 s
+PHONETRIP PASS   312.9 s
+GAUGECULL PASS   647.2 s
+COCKPITCTL PASS   184.9 s
+SHEDSHADOW PASS   201.3 s
+DESIGNSIM PASS    97.6 s
+ENGINEDIALS PASS     0.3 s
+BRAKEDRAW PASS    76.1 s
+STRUTOPT  PASS     8.6 s
+HITBOX    PASS   395.3 s
+FLEX      PASS   180.9 s  [3 shards]
+LINKFLEX  PASS   279.8 s
+total           3935.8 s
+wall            2996.4 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
