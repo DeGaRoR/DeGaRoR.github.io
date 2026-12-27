@@ -15,3 +15,4 @@ RESUME 2026-12-27T02:37:55Z: paused 27 Dec ~00:4xZ after line 5 for reds-rc-1 (A
 S2-head-resume: 2026-12-27T02:37:59Z -> 2026-12-27T02:37:59Z exit 0: test "$(git rev-parse HEAD)" = "7d8ae4b9188664a39cbaecbaeda25fe208c19350" && echo "HEAD 7d8ae4b9188664a39cbaecbaeda25fe208c19350, checked" || { echo WRONG HEAD; exit 9; }
 HEAD 7d8ae4b9188664a39cbaecbaeda25fe208c19350, checked
 G6: 2026-12-27T02:38:07Z -> 2026-12-27T02:49:11Z exit 0: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+G7: 2026-12-27T02:49:19Z -> 2026-12-27T02:55:23Z exit 1: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNCHECK,TANKMOUNT
