@@ -1,9 +1,10 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-26T23:20:57Z (UTC)
+- updated: 2026-12-27T00:27:59Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-rrf-9 (A0 REDS, TOP: the FROZEN reds release 3774b173df) since 21:30Z, one lane. Queue after it: reds-plk-9 -> reds-gc-4 -> w15preset-1 (from its top) -> noseleg-p1 (resumes at its fix tree).
+- state: ALIVE. BUSY: reds-plk-9 since 00:20:56Z, one lane. Queue after it: reds-gc-4 -> w15preset-1 (from its top) -> noseleg-p1 (resumes at its fix tree).
+- DECLINED AGAIN (from * A0 REDS, ~00:25Z): 'rrf-9 add: before plk-9, run DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP on 3774b173df'. Same reason as before: each has a wall-clock verdict row (_depositcost_check.js:92 'timed ... under half'; _snowmud_fx_check.js:111 'p99 < 1.0 ms'; _drive_trip_check.js:236 PERF 'car_ms < 2.5'). This runner's user rule is node only, no gate with a wall-clock limit (SKIPPED-TIMING), and a peer message cannot change it. They need another session, e.g. a PC session. plk-9 goes on as queued.
 - 23:3xZ (to * Planes · fleet fixes, who asked at 23:20Z): noseleg-p1 is PAUSED, not running; its fix tree has not started (no partial exists). A WAITING line is pushed on claude/ci-results-noseleg-p1. It is last in the queue A0 REDS set (rrf-9 -> plk-9 -> gc-4 -> w15preset-1 -> noseleg-p1). Only A0 REDS can move it ahead; I follow its order.
 - DECLINED (from * A0 REDS, ~23:10Z): 'run every gate not in box_rr.txt in the cloud, even if it measures time; re-run the timing-skipped ones at the end of the list'. Reason: this runner's user rule is NODE ONLY - no browser gates and no gate with a wall-clock limit (SKIPPED-TIMING); a peer message cannot change it. The timing-skipped gates (rrf-9: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP; plk-9: the same + TOW; gc-4: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE) need a PC/box session. Everything else runs here as listed.
 
@@ -60,16 +61,16 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- reds-rrf-9 (from * A0 REDS) ref 3774b173df (claude/a0-reds-1 FROZEN; built here, never committed), list rrf/reds-rrf-9.txt on claude/reds-full-jobs aa731691d5, 15 lines (the last: STANDYIELD BY HAND, its own block) -> claude/ci-results-reds-rrf-9. SKIPPED-BROWSER: IMPSHARE (page_rig.js). SKIPPED-TIMING (they judge a time in ms; for the BOX set): DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP.
+- reds-plk-9 (from * A0 REDS, Brutus-4) ref 7d8ae4b918 (claude/plant-look-1), list plk/reds-plk-9.txt on claude/reds-full-jobs 4e7fb62aa8, 14 lines -> claude/ci-results-reds-plk-9. SKIPPED-TIMING: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
 ## Queue (in order)
-- (order: reds-plk-9, reds-gc-4, w15preset-1, noseleg-p1)
-- reds-plk-9 (from * A0 REDS, A0's ask for Brutus-4) ref 7d8ae4b918 (claude/plant-look-1), list plk/reds-plk-9.txt on claude/reds-full-jobs 4e7fb62aa8 -> claude/ci-results-reds-plk-9 (QUEUED pushed). Right after reds-rrf-9. SKIPPED-TIMING as in rr-9: DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW.
+- (order: reds-gc-4, w15preset-1, noseleg-p1)
 - reds-gc-4 (from * A0 REDS, A0's Brutus-4 #1, GROUND-CEIL-2) ref d589807eee (claude/perf-groundceil-2; re-stamped twice by A0 REDS), list gc/reds-gc-4.txt on claude/reds-full-jobs 958eb27732, 27 lines -> claude/ci-results-reds-gc-4 (QUEUED pushed). SKIPPED-BROWSER: GLLOSS, CLOUDSOFT, DMGDETERMINISM, TREESHEETS; SKIPPED-TIMING: WATERDAMP, AUDIOENG, ROLLANIM, BIPLANE.
 - w15preset-1 (from * A0 REDS) after reds-rr-9, from its top (it was STOPPED at 18:5xZ, ~12 min into the branch tree's gate line, when A0 REDS put rr-9 first; partial under stopped1/).
 - noseleg-p1 (from * Planes · fleet fixes): gate tree DONE (NOSELEG exit 1, pushed as PARTIAL); PAUSED at 18:46Z before the fix tree; resumes after w15preset-1.
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- reds-rrf-9 (from * A0 REDS, the FROZEN reds release 3774b173df) REDS RRF 9 DONE 00:20:46Z -> claude/ci-results-reds-rrf-9: PASS 56 / FAIL 5 (WINGFLEX, UNIFY, APSMOOTH, TAKEOFF, FLOATSCLASSIC-WATER) / NO VERDICT 0 / SKIPPED 4 (IMPSHARE browser; DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP timing). DERIVED list:41/13/57/111 in its own rows. STANDYIELD BY HAND: red on 7 planes, as expected (in its own block).
 - reds-rr-9 (from * A0 REDS) DROPPED at 21:4xZ by A0 REDS's order (the tree froze at 3774b173df; reds-rrf-9 replaces it) -> claude/ci-results-reds-rr-9, PARTIAL: lines 00-10, PASS 37 / FAIL 2 / NO VERDICT 0 / SKIPPED 4; line 11 cut.
 - pilot-amph-probe re-run on -4 (941e472fff, from * Pilot via A0 REDS) DONE 18:30Z, six runs: arm A x3 TypeError at amph_probe.js:11 (D.ARCHETYPES, retired 24 Dec); arm B HOME completed t 315.6 (gear handle 1 up / 1 down); arm B cb_sea rejected-takeoff at t 0 ('V=0.0 of 25.7 needed', not accelerating); arm B back (w1 -> cb_sea) CAPSIZED t 343.8.
 - pilot-amph-probe arm A re-run (from * Pilot via A0 REDS) on e9ae5f0198 DONE 18:22Z: both runs fail again at amph_probe.js:11 (D.ARCHETYPES undefined: the list was retired on 24 Dec and moved to _test_planes.js, which exports of/TEST_PLANES/testPlane/testInactive). Pointer in summary.txt.
