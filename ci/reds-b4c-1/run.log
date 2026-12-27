@@ -81,3 +81,5 @@ free -m before BOOTLIFT:                total        used        free      share
 free -m before BOOTLIFT: Mem:           16087         646       14081          16        1700       15440
 free -m before BOOTLIFT: Swap:              0           0           0
 retry alone BOOTLIFT exit 1 | memory kills 0: GATE BOOTLIFT: FAIL (1)
+pushed (line 16: BOOTLIFT alone): 39ad58a767
+=== CMD exit=0 2026-12-27T11:33:41Z
