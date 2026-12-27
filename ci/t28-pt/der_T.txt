@@ -1,2 +1,4 @@
   T/0 | exit 0 | GATE DERIVED: PASS
   T/1 | exit 0 | GATE DERIVED: PASS
+  T/2 | exit 0 | GATE DERIVED: PASS
+  T/3 | exit 0 | GATE DERIVED: PASS

@@ -1,4 +1,4 @@
-RUNNING t28-pt: DERIVED tree M shards up to 3 read
+RUNNING t28-pt: DERIVED T shards 0-3 read; resumed 21:3xZ at shard 4 (this worker fixed its own summary bug: shards 2-3 had been filed as M; refiled as T, the logs are T s)
 
 == tree T
 HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
@@ -33,7 +33,5 @@ PARKED,TAXICLEAR: run_gates exit 1
 == DERIVED tree T (shard | exit | GATE line | FAIL rows)
   T/0 | exit 0 | GATE DERIVED: PASS
   T/1 | exit 0 | GATE DERIVED: PASS
-
-== DERIVED tree M (shard | exit | GATE line | FAIL rows)
-  M/2 | exit 0 | GATE DERIVED: PASS
-  M/3 | exit 0 | GATE DERIVED: PASS
+  T/2 | exit 0 | GATE DERIVED: PASS
+  T/3 | exit 0 | GATE DERIVED: PASS
