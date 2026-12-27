@@ -1,3 +1,9 @@
+FAILED deform-ws681a-b (run as written, 22:14-22:21Z, rc 0, 0 OOM kills): eqv has 0 of 264 rows per core (cmp.js: 'FAIL ROWS: base 0 / A 0 of 264 expected: a crashed shard is red, never identical'; the same for W); careful: 9 of 9 rows per core are errors; referee: 7 of the 8 crash cases have no dump on any core. All one cause, in run_b.sh itself:
+  CAUSE: after 'build base', run_b.sh does 'git -C $R checkout -q -- flyDiy', which puts back A's sources but LEAVES tools/flight_core.js = the base build. Every path that loads tools/flight_core.js then throws 'STALE CORE: .../tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 0e74407b84eed444)' (tools/_core_fresh.js): _load_build.js's card join (careful.js, eqv2.js) and the crash cases' builds in diverge.js. FLYDIY_CORE itself works (the flown cores are right: the landings dumped).
+  FIX (one line, the job's): rebuild once after that checkout, e.g. 'build A2' (= node tools/build.js on A's sources) before the careful loop - the flown cores still come from FLYDIY_CORE.
+  WHAT IS VALID from this run - the referee where it dumped: softShell/flex and all 9 landings (c172, cub, dc3 x a/b/c) are IDENTICAL base -> A and base -> W (first differing step: none). The 3 builds: A rc 0 solver 83a1db92, W rc 0 solver 3e2c4a02 (the latch patch checked), base rc 0 solver 1f6a6726.
+
+== run_b.sh's own summary (word for word):
 DONE deform-ws681a-b
 HEAD 52cfefe6f2 parent b26670a200
 build A rc 0 22:14:06 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
