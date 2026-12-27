@@ -2,7 +2,7 @@ RUNNING reds-plk-5: batch 6 of 14 since 2026-12-27T02:38:03Z
 SIMWORKER-PAGE PASS
 DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)
-ENGHEADS-PAGE (not run yet)
+ENGHEADS-PAGE PASS
 DESIGNCHECK (not run yet)
 TANKMOUNT (not run yet)
 INTROSCENE (not run yet)
@@ -55,7 +55,7 @@ TESTFIELD SKIPPED SKIPPED-TIMING (tools/_testfield_check.js:134 check(msF < 100)
 DMGSCUFF SKIPPED SKIPPED-TIMING (tools/_dmg_scuff_check.js:239 yes(r.placeUs < 3 && r.tick2000.worst < 25) by hrtime; plk/README.txt puts timing gates in the box set)
 TUTORFLY SKIPPED SKIPPED-BROWSER (_tutorfly_check.js > story_run.js > flight_script.js > page_rig.js opens Chrome; node-only worker)
 
-totals: PASS 1 / FAIL 2 / NO VERDICT 0 / SKIPPED 5 / not run yet 47 of 55
+totals: PASS 2 / FAIL 2 / NO VERDICT 0 / SKIPPED 5 / not run yet 46 of 55
 
 == every FAIL / NO VERDICT row, word for word:
 --- DESTTO: FAIL
