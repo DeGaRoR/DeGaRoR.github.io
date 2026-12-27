@@ -1,0 +1,144 @@
+[run_gates] 0/5 jobs done · running GPSFACE 30 s, GEARFALL 30 s
+=== GEARFALL ===
+1. the flight's case: the brace kinks on a tail-high, sliding touch, the leg goes
+  ok    the brace kinks and its leg lets go: lean 0.1 deg, CG down 0.51 m, low tip -0.02 m, 0.1 m/s left, 10 broken, first AXLER-S1BR kink, groups [gearR:gear, gearL:gear], "the landing gear broke"
+  ok    it comes down: the wing tip on the ground (19.8 deg at most, tip under 15 cm), the CG over 30 cm lower, the aeroplane stopped (under 3 m/s)
+  ok    the crash says what happened: a gear member broke / the landing gear broke
+2. a firm touch at the same speed and attitude
+  ok    nothing breaks: lean 0.9 deg, CG down -0.02 m, low tip 1.48 m, 7.5 m/s left, 0 broken, first null, groups [], "null"
+3. each member alone, rolling at 15 m/s
+  ok    AXLEL-S0BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S1BL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S1BL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0TL (a load member): the left leg goes: lean 19.2 deg, CG down 0.39 m, low tip -0.02 m, 0.0 m/s left, 7 broken, first AXLEL-S0TL tension, groups [gearL:gear], "the landing gear broke"
+  ok    AXLEL-S0BR (a wire): it snaps, the leg stands, no crash: lean 0.1 deg, CG down -0.03 m, low tip 1.68 m, 10.6 m/s left, 1 broken, first AXLEL-S0BR tension, groups [], "a bracing wire snapped"
+  ok    AXLER-S0BL (a wire): it snaps, the leg stands, no crash: lean 0.0 deg, CG down -0.03 m, low tip 1.69 m, 10.6 m/s left, 1 broken, first AXLER-S0BL tension, groups [], "a bracing wire snapped"
+  ok    AXLEL-AXLER (the axle bar): a leg goes: lean 19.8 deg, CG down 0.41 m, low tip -0.02 m, 0.1 m/s left, 7 broken, first AXLEL-AXLER tension, groups [gearR:gear], "the landing gear broke"
+  ok    TW-TPB (the tailwheel): it goes: lean 0.0 deg, CG down -0.01 m, low tip 1.61 m, 10.6 m/s left, 6 broken, first TW-TPB tension, groups [tw:gear], "the landing gear broke"
+  ok    the Cub's gear joints: gearL:gear, gearR:gear, tw:gear
+4. the metal Cessna's nose leg
+  ok    tw:gear, one load member: it goes, the nose comes down: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-S0BL tension, groups [tw:gear], "the landing gear broke"
+  ok    a nose strut drawn as a wire, kinked: the leg goes, the crash says the gear: lean 0.0 deg, CG down 0.19 m, low tip 1.58 m, 0.0 m/s left, 6 broken, first TW-MNTBL kink, groups [tw:gear], "the landing gear broke"
+5. a snapped wire's ends drawn
+  ok    a wire alone: two ends, the belly's the longer: 0.12, 0.35
+  ok    its leg gone: the belly's end alone
+  ok    a load member draws no wire
+  17/17 checks
+GATE GEARFALL: PASS
+[run_gates] 1/5 jobs done · running GPSFACE 60 s, GEOPARITY 3 s
+[run_gates] 1/5 jobs done · running GPSFACE 90 s, GEOPARITY 33 s
+=== GROUNDLIB ===
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+PASS 1 every file the table names is on disk (67 sets)
+PASS 1 every cooked file (58) is one gzip stream of two 512^2 RGBA planes, named by the raw bytes' hash
+PASS 2 splat: every key's two cooked planes are the texels the old code packed in Chrome (23 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 pavement: every key's two cooked planes are the texels the old code packed in Chrome (35 keys x 2 planes, accepted by node tools/_groundlib_check.js --update (2026-12-22); the Chrome proof of the migration: git log tools/perf/ground_layers_before.json)
+PASS 2 lot: every map file is byte for byte the old manifest's (15 maps; bound as plain textures)
+PASS 2 site: every map file is byte for byte the old manifest's (30 maps; bound as plain textures)
+PASS 2 splat: every map file is byte for byte the old manifest's (92 maps; the previews)
+PASS 2 pavement: every map file is byte for byte the old manifest's (140 maps; the bench)
+PASS 3 splat: the same 23 keys, in the same order
+PASS 3 pavement: the same 35 keys, in the same order
+PASS 3 lot: the same 5 keys, in the same order
+PASS 3 site: the same 10 keys, in the same order
+PASS 3 the splat's rows are RECIPE.library's order (a row's index is its layer)
+PASS 3 every set the splat's codes name has a cooked layer (15)
+PASS 3 every set the pavement's classes name has a cooked layer (24)
+PASS 4 every cooked file is what the cook makes from the table's maps now (58 re-cooked in memory)
+PASS 5 no canvas in the ground's array path (pavement.js library, splat_ground.js, ground_lib.js)
+  67 sets (58 cooked), aliases: splat 23, pavement 35, lot 5, site 10; 14.7 s
+GATE GROUNDLIB: PASS
+=== GEOPARITY ===
+GEOPARITY - every flown strip against the drawn sheet at its station
+  tolerance: mean |dx| 0.05 m (fin 0.05), mean |dh| 0.03 m, worst |dx| 0.15 m, worst |dh| 0.05 m
+  ok     cub: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.046/+0.157
+  ok     cub: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.184
+  ok     jodel: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           cessna fin position: retired 8 Dec (the dorsal strip, WS-238)
+  ok     cessna: the surfaces - fin 1.49 m2 (rudder 0.45), stab 3.18 m2 (elevator 0.47): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.015/-0.008 stab +0.018/-0.000 fin +0.299/+0.160
+  ok     cessna: wing mean +0.016/-0.001 worst +0.049/-0.001 chord +0.017 | stab mean +0.001/-0.000 worst +0.060/-0.000 chord -0.198 | fin mean +0.059/+0.000 worst +0.192/+0.000 chord -0.326
+  ok     floats: the surfaces - fin 1.55 m2 (rudder 0.55), stab 2.65 m2 (elevator 0.27): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.031/+0.008 stab +0.026/+0.000 fin +0.174/+0.232
+  ok     floats: wing mean +0.031/-0.003 worst +0.075/-0.005 chord +0.015 | stab mean -0.006/+0.000 worst -0.086/+0.000 chord -0.192 | fin mean -0.034/+0.000 worst -0.074/+0.000 chord +0.274
+  ok     twinFloats: the surfaces - fin 1.71 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/-0.000 fin +0.034/+0.091
+  ok     twinFloats: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/-0.000 worst +0.124/-0.000 chord -0.154 | fin mean +0.011/+0.000 worst +0.042/+0.000 chord -0.167
+  ok     mosquito2: the surfaces - fin 0.93 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.003/-0.001 stab +0.066/+0.000 fin -0.042/+0.111
+  ok     mosquito2: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.011 | stab mean +0.015/+0.000 worst +0.135/+0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.051/+0.000 chord +0.158
+  ok     mosquito3: the surfaces - fin 1.43 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.054/+0.124
+  ok     mosquito3: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.003/+0.000 worst -0.058/+0.000 chord -0.173
+  ok     cub boom +0.8: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.045/+0.158
+  ok     cub boom +0.8: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.055/+0.000 chord +0.186
+  ok     cub boom -0.6: the surfaces - fin 0.98 m2 (rudder 0.61), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin -0.048/+0.157
+  ok     cub boom -0.6: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.020/+0.000 worst -0.055/+0.000 chord +0.183
+  ok     cub fin swept 25: the surfaces - fin 0.99 m2 (rudder 0.60), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.005/+0.002 stab +0.066/-0.000 fin +0.011/+0.156
+  ok     cub fin swept 25: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.021/+0.000 worst -0.057/+0.000 chord +0.189
+  ok     cub turtledeck: the surfaces - fin 0.94 m2 (rudder 0.58), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.007/+0.002 stab +0.066/+0.000 fin -0.044/+0.111
+  ok     cub turtledeck: wing mean +0.008/-0.002 worst +0.034/-0.003 chord +0.020 | stab mean +0.015/+0.000 worst +0.134/+0.000 chord -0.350 | fin mean -0.006/+0.000 worst -0.051/+0.000 chord +0.160
+  ok     mosquito boom 3.6: the surfaces - fin 1.44 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.064/+0.123
+  ok     mosquito boom 3.6: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean +0.001/+0.000 worst +0.059/+0.000 chord -0.197
+  ok     mosquito boom 6.0: the surfaces - fin 1.42 m2 (rudder 0.49), stab 2.48 m2 (elevator 0.41): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.022/+0.007 stab +0.066/-0.000 fin +0.055/+0.127
+  ok     mosquito boom 6.0: wing mean +0.021/-0.000 worst +0.062/+0.002 chord +0.018 | stab mean +0.015/-0.000 worst +0.135/-0.000 chord -0.350 | fin mean -0.005/+0.000 worst -0.059/+0.000 chord +0.168
+  ok     jodel fin upright: the surfaces - fin 1.03 m2 (rudder 0.53), stab 2.21 m2 (elevator 0.43): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.014/-0.011 stab +0.026/+0.000 fin +0.002/+0.139
+  ok     jodel fin upright: wing mean +0.015/-0.000 worst +0.061/+0.002 chord +0.012 | stab mean +0.020/+0.000 worst +0.026/+0.000 chord -0.113 | fin mean -0.009/+0.000 worst -0.028/+0.000 chord +0.128
+           join errors: prop: through the wing (21 of 288 points) / prop: through the wing (21 of 288 points)
+  ok     twin rod inclined: the surfaces - fin 1.74 m2 (rudder 0.48), stab 3.33 m2 (elevator 0.45): areas, control fractions and aspect ratios the drawn ones
+           aero centres (readout) flown - drawn: wing +0.002/-0.001 stab +0.041/+0.002 fin +0.036/+0.082
+  ok     twin rod inclined: wing mean +0.002/-0.001 worst +0.002/-0.001 chord +0.008 | stab mean +0.041/+0.002 worst +0.124/+0.002 chord -0.154 | fin mean +0.010/+0.000 worst +0.041/+0.000 chord -0.213
+SELF-TEST
+  ok     cub, fin moved 0.5 m aft after the join: the doctored build goes RED (fin mean dx +0.480; fin worst dx +0.515)
+  ok     cub, stab raised 0.15 m after the join: the doctored build goes RED (stab mean dh +0.175; stab worst dh +0.175)
+
+GEOPARITY: 32/32 ok
+GATE GEOPARITY: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+[run_gates] 4/5 jobs done · running GPSFACE 120 s
+[run_gates] 4/5 jobs done · running GPSFACE 150 s
+[run_gates] 4/5 jobs done · running GPSFACE 180 s
+[run_gates] 4/5 jobs done · running GPSFACE 210 s
+[run_gates] 4/5 jobs done · running GPSFACE 240 s
+[run_gates] 4/5 jobs done · running GPSFACE 270 s
+[run_gates] 4/5 jobs done · running GPSFACE 300 s
+=== GPSFACE ===
+E G2813 bytes a call: the PFD 1.45 (plain 1.45), a PFD key 0.50, a tap 0.54; G2815 the pair 1.13
+  E bytes a call: bus.step 0.12, bus.powered 0.08, GPS tick 0.08, GPS repaint 0.31 (track-up 0.31, nav 0.31), a key 0.08
+  F cub + glass: GPS plate at 0.002, 0.136 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cub + portable: GPS plate at -0.002, 0.160 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  F cessna + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + glass: GPS plate at 0.179, 0.282 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F metal + portable: GPS plate at -0.180, 0.311 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F jodel + portable: GPS plate at 0.214, 0.111 (pilot 0.215); 11 dials; 10 breakers in 1 row(s)
+  F jodel + glass: GPS plate at 0.108, 0.127 (pilot 0.215); 10 dials, no room: com; 9 breakers in 2 row(s)
+  F rufus + glass: GPS plate at 0.002, -0.044 (pilot 0.000); 6 dials; 7 breakers in 1 row(s)
+  F metal + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cessna + flat: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flat:copilot: GPS plate at -0.037, 0.280 (pilot 0.180); 17 dials; 15 breakers in 1 row(s)
+  F cessna + flatPair: GPS plate at 0.038, 0.280 (pilot 0.180); 17 dials; 15 breakers in 2 row(s)
+  F cub + flat: GPS plate at 0.001, 0.079 (pilot 0.000); 11 dials; 10 breakers in 1 row(s)
+  443 checks, 0 failed
+GATE GPSFACE: PASS
+
+──────── summary ────────
+GEARFALL  PASS    57.1 s
+GROUNDLIB PASS    14.8 s
+GEOPARITY PASS    40.0 s
+GROUNDBOX PASS     0.3 s
+GPSFACE   PASS   329.1 s
+total            441.3 s
+wall             329.1 s  (jobs 2)
+
+BATTERY: PASS

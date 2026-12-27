@@ -1,11 +1,11 @@
-PARTIAL (line 6 done) reds-tw-1 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 93347d7daa04f2610e9749f83c41121993b5a3eb (claude/planes-twbig-1, BRANCH side only, base = the Brutus-3 count); list = tw/reds-tw-1.txt from claude/reds-full-jobs de3c3830a9, run line by line from flyDiy/
+PARTIAL (line 7 done) reds-tw-1 (WORKER-3 box, OWN CONTAINER, NO HELPER, one lane) on 93347d7daa04f2610e9749f83c41121993b5a3eb (claude/planes-twbig-1, BRANCH side only, base = the Brutus-3 count); list = tw/reds-tw-1.txt from claude/reds-full-jobs de3c3830a9, run line by line from flyDiy/
 line 1: node tools/build.js   [running]
 line 2: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)proces   [running]
 line 3: for n in 1 53 17 58 113 2 54 18 97 123 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; e   [running]
 line 4: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH   [running]
 line 5: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCOMPOSITE,DMGCRASHUI,DMGDAMP,DMGDETERMINISM,DMGDRIVE   [running]
 line 6: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGMEMBERS,DMGNOSE,DMGNOSEOVER,DMGOCCUPANT,DMGPLOUGH   [running]
-line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,GEOPARITY,GPSFACE,GROUNDBOX,GROUNDLIB   [not run yet]
+line 7: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GEARFALL,GEOPARITY,GPSFACE,GROUNDBOX,GROUNDLIB   [running]
 line 8: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ONEWAYLAND,PANEL,PANELGEAR,PARKED,PARKING   [not run yet]
 line 9: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SPECFIX,STABILATOR,STAND,STOL,STRIPGROUND   [not run yet]
 line 10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILSKIN,TAILWHEEL,TAKEOFF,TECH,ULTRALIGHT   [not run yet]
@@ -37,8 +37,13 @@ DMGNOSE: PASS
 DMGNOSEOVER: PASS
 DMGOCCUPANT: PASS
 DMGPLOUGH: PASS
+GEARFALL: PASS
+GEOPARITY: PASS
+GPSFACE: PASS
+GROUNDBOX: PASS
+GROUNDLIB: PASS
 
-count so far: PASS 22 / FAIL 4 / NO VERDICT 0
+count so far: PASS 27 / FAIL 4 / NO VERDICT 0
 
 FAIL rows DERIVED list:58:
   FAIL list:58 PC-6 on Wiplines
@@ -88,4 +93,5 @@ out: claude/ci-results-reds-tw-1
 07:02:52 line 4 exit 1 1326 s
 07:57:45 line 5 exit 1 3290 s
 08:13:37 line 6 exit 0 949 s
+08:19:08 line 7 exit 0 329 s
 
