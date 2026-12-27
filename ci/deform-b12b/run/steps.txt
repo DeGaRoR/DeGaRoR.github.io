@@ -4,3 +4,4 @@ HEAD 1ef02a4e56
   cure _dmg_page_worker_check.js rc 0 GATE DMGPAGEW: PASS 08:07:29
   cure _dmg_wreck_check.js rc 0 GATE DMGWRECK: PASS 08:09:45
   cure _dmg_settle_check.js rc 0 GATE DMGSETTLE: PASS 08:11:03
+  cure _dmg_crash_ui_check.js rc 0 GATE DMGCRASHUI: PASS 08:32:15
