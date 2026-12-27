@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T07:58:05Z (UTC)
+- updated: 2026-12-27T08:56:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-b12b (* A0 REDS; alone)
-- last progress: 2026-12-27T07:58:05Z cabinfx-1 STOPPED; stripsky-1 DROPPED; retro2x-gfx DONE (GFX PASS); deform-b12b running; reds-eg-1 next
+- running: deform-b12b (* A0 REDS; alone; its last two steps)
+- last progress: 2026-12-27T08:56:03Z reds-b4c-6 (landing) queued right after deform-b12b (<= ~1 h left, all 10 cure gates PASS); plk-5 DROPPED (plant-look merged)
 
 ## Queue (in order)
-RUNNING: deform-b12b (* A0 REDS: the user's cowl, rerun whole on W6; ~2 h; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-plk-5 (its rest: line 10 again, then 11-14)  -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
+RUNNING: deform-b12b (* A0 REDS: the user's cowl, rerun whole on W6; ~2 h; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) -> reds-b4c-6 (* A0 REDS, LANDING: the Brutus-4 merged count, 856f1b818, ~127 min; 54 gates + 5 DERIVED; SPLAT SKIPPED-BROWSER, PILOT SKIPPED-TIMING; it runs when deform-b12b ends: b12b is 1 h into 2, every cure gate PASS, only the DMGHEAL selftest and the probe left, and run.sh cannot resume, so a stop now would cost a whole rerun) -> reds-eg-1 (* A0 REDS: garage-eyeguard-1 a72e28e79, branch side; 62 gates + 22 DERIVED; GARAGEBUGS SKIPPED-BROWSER; TOW, DRIVE-TRIP, DMGSCUFF SKIPPED-TIMING) -> reds-na-2 (* A0 REDS: planes-noseanchor-1 + fix-up 02d9334d9 (re-pointed), branch side; 47 gates + 15 DERIVED; DMGGLASS SKIPPED-BROWSER, DMGSCUFF SKIPPED-TIMING) (moved to the end by A0) -> then FREE for A0's late Brutus-4 refs. HELD until 09:00 local (08:00Z 27 Dec) if nothing comes: regroup-oo-b's lone reruns (OPENORDER 3/4; DERIVED 5, 6, 8 uncapped) -> Deform's pair (dsk-b-fix's reruns, A-fix2 on 044452ac9) -> the deform comparison (by hand) . PARKED (not queued): reds-c2-3 (A0 took WS-464 out of Brutus-4).
 RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE master 9bc7a13a5; out claude/ci-results-deform-skiplough-gates): here, one after another: A-fix (10 snow/mud gates, each alone, --jobs=1; SNOWMUDFX SKIPPED-TIMING), A-base, B-fix (424 core gates, 18 batches, --jobs=2). B-base (the same batches on master): DONE by helper 6d 02:05Z 25 Dec, PASS 392 / FAIL 29 / NO VERDICT 3 (STRIPINC, INSTANT killed: alone PASS, PASS; JOINPARITY 'threw', to be read from its own GATE line) / SKIPPED 38, memory reruns alone: ROUNDTRIP still FAIL, HOUSEWORKER, STRIPWORKER, COMPSTEPS PASS; @bbaa3ae (kit jobs-h, f38b12b; out claude/ci-results-deform-skiplough-gates-base). THEN (* Deform 13:0xZ: FIX moved to 044452ac9 = f57a00a72 + SKI-TOE + SKI-RUT; the f57a00a72 run is finished as started) part A only on 044452ac9 as a second section (A-fix2). Then memory-killed gates rerun alone, and the combined summary.
 
 ## Finished jobs
@@ -122,6 +122,7 @@ RUNNING: deform-skiplough-gates (* Deform, 12:2xZ 24 Dec; FIX f57a00a72 vs BASE 
 - retro2x-gfx: DONE retro2x-gfx on e520c7b22: PASS 1 / FAIL 0 / NO VERDICT 0 of 1 -> claude/ci-results-retro2x-gfx
 - retro2x-gfx (* A0 REDS, claude/ready/retro2x-1 e520c7b22): DONE 07:56Z 27 Dec: GATE GFX: PASS -> claude/ci-results-retro2x-gfx @9a54bbd
 - cabinfx-1 (* Game): STOPPED 07:54Z 27 Dec on A0's word (out of Brutus-4): card side lines 1-2 of 29, PASS 40 / FAIL 0 / NV 0; base side not run -> claude/ci-results-cabinfx-1 @823534b
+- reds-plk-5 (* A0 REDS): DROPPED 08:55Z 27 Dec (plant-look merged; its count is in reds-b4c): lines 1-9 of 14 counted, PASS 25 / FAIL 6 (DESTTO, ARCHETYPES, DESIGNCHECK, NODUMMY, PROGRAMS, TREES) -> claude/ci-results-reds-plk-5 @c633590
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
