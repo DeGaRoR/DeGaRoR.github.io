@@ -1,1 +1,1 @@
-STOPPED deform-mount5: could not take DMGCERT out
+RUNNING deform-mount5 (WORKER-6) since 2026-12-27T20:50:38Z
