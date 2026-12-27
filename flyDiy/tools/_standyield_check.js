@@ -12,8 +12,12 @@
 //       frames at 1/60 s from the spawn - zero yields, zero breaks;
 //   (2) ONE NORMAL LANDING: from there, lifted 2 cm and dropped at the normal sink, 1.0 m/s (DMGGEAR's ordinary touchdown),
 //       with its V_S0 along the strip, 180 frames - zero NEW yields, zero breaks.
-// ITS NEG, every run (never only under --selftest): the first plane of the shard with its certificate's loads cut to 1 %,
-//   parked the same way - the row must count its yields (a probe that cannot see a yield is red).
+// ITS NEG, every run (never only under --selftest): the first plane of the shard, its certificate as stamped, parked the
+//   same way, and at frame 240 (any spawn grace over, the plane at rest) every node made NEG_K = 8 times its mass
+//   (sim.setNodeMass): a STATIC load eight times its weight on members certified for its limit load factor. The row must
+//   count yields AFTER frame 240 (a probe that cannot see a plane overloaded at rest is red). (Deform + REDS 27 Dec: the old
+//   NEG, the certificate cut to 1 % from the spawn, only ever saw the spawn's drop - certStamp floors a cut member at what
+//   carries the plane's own weight - so a spawn grace that removes the drop turned it to 0 without hiding anything.)
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, ROOT = path.join(T, '..');
@@ -48,13 +52,20 @@ function place(d) {
 const tagOf = (d, sim, i) => (d.nodes[sim.beams[i].a].tag || sim.beams[i].a) + '-' + (d.nodes[sim.beams[i].b].tag || sim.beams[i].b);
 function firstYield(d, sim) { for (let i = 0; i < sim.beams.length; i++) { const b = sim.beams[i]; if (b.yielded || b.ep || b.ec) return tagOf(d, sim, i) + ' (' + b.cls + (b.seam ? ', ' + b.seam : '') + ')'; } return '-'; }
 // one mode: parked 720 frames, then the normal landing
-function fly(d0, cert, doctor) {
+function fly(d0, cert, doctor, doctorAt) {
   const d = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }) }); d.cert = cert;
   const { sim, strip } = place(d);
-  if (doctor) doctor(sim);
-  let parkFirst = null, yPrev = 0;
-  for (let f = 0; f < 720; f++) { sim.step(1 / 60); const D = sim.damage(); if (D.yields > yPrev && !parkFirst) parkFirst = { t: +sim.t.toFixed(2), at: firstYield(d, sim) }; yPrev = D.yields; }
-  const P = sim.damage(), park = { yields: P.yields, breaks: P.breaks, first: parkFirst };
+  const at = doctorAt || 0;
+  if (doctor && !at) doctor(sim);
+  let parkFirst = null, yPrev = 0, yAt = 0, after = null;
+  for (let f = 0; f < 720; f++) {
+    if (doctor && at && f === at) { doctor(sim); yAt = sim.damage().yields; }
+    sim.step(1 / 60); const D = sim.damage();
+    if (D.yields > yPrev && !parkFirst) parkFirst = { t: +sim.t.toFixed(2), at: firstYield(d, sim) };
+    if (at && f >= at && D.yields > yAt && !after) after = { f: f + 1, at: firstYield(d, sim) };
+    yPrev = D.yields;
+  }
+  const P = sim.damage(), park = { yields: P.yields, breaks: P.breaks, first: parkFirst, after: at ? { yields: P.yields - yAt, first: after } : null };
   const g = d0.params.gen || {}, vso = g.VsFlap || g.Vs || 0;
   for (let i = 0; i < sim.n; i++) { sim.p[i * 3 + 1] += 0.02; sim.v[i * 3] = 0; sim.v[i * 3 + 1] = -1.0; sim.v[i * 3 + 2] = 0; }
   if (vso > 0) { const fx = Math.cos(strip.hdg), fz = Math.sin(strip.hdg); for (let i = 0; i < sim.n; i++) { sim.v[i * 3] = vso * fx; sim.v[i * 3 + 2] = vso * fz; } }
@@ -86,10 +97,14 @@ for (const p of PLANES) {
   flown++;
   if (!negDone) {
     negDone = true;
-    // (the certificate's loads cut to 1 %: certStamp sets every member's yield from them, so the plane must yield parked)
-    const cut = cert ? { nb: cert.nb, Ft: Float64Array.from(cert.Ft, x => 0.01 * x), Fc: Float64Array.from(cert.Fc, x => 0.01 * x) } : null;
-    const r = cut ? fly(d0, cut, null) : { park: { yields: 0 } };
-    yes(r.park.yields > 0, 'NEG list:' + p.n + ' with its certificate\'s loads cut to 1 %: the row sees it parked (' + r.park.yields + ' yields' + (r.park.first ? ', first ' + r.park.first.at : '') + ')');
+    // (a static overload at rest: every node NEG_K x its mass at frame NEG_AT, the certificate as stamped - the plane must
+    //  yield AFTER NEG_AT, where no spawn drop and no grace can be the cause)
+    const NEG_K = 8, NEG_AT = 240;
+    let r = null, negErr = '';
+    try { r = cert ? fly(d0, cert, sim => { for (let i = 0; i < sim.n; i++) sim.setNodeMass(i, sim.m[i] * NEG_K); }, NEG_AT) : null; } catch (e) { negErr = String(e && e.message || e).slice(0, 160); }
+    const A = r && r.park.after;
+    yes(!!(A && A.yields > 0 && A.first && A.first.f > NEG_AT), 'NEG list:' + p.n + ' with every node ' + NEG_K + 'x its mass from frame ' + NEG_AT + ' (its certificate as stamped): the row sees it overloaded at rest ('
+      + (A ? A.yields + ' yields after frame ' + NEG_AT + (A.first ? ', first at frame ' + A.first.f + ' ' + A.first.at : '') : cert ? 'CRASHED: ' + negErr : 'no certificate') + ')');
   }
 }
 yes(flown === mine && mine > 0, 'every listed plane of this run was flown: ' + flown + ' of ' + mine + SH.tag);
