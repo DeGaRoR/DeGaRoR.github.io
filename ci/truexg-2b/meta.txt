@@ -2,3 +2,4 @@ job truexg-2b (* A0 REDS); WORKER-4 own container, nproc 4, alone; start 2026-12
 ref claude/ci-input-truex-g1 = 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8 (branch now 9fe28289a6), HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8 (checkout -f)
 cmd: cd flyDiy && bash ci_input/truexg/job.sh /tmp/truexg2b 5 6
 no box filter: WORKER-4 runs every gate a list names (it skips no box gates), so gates.txt is used as committed
+job.sh STOPPED 2026-12-27T15:26:49Z by WORKER-4 on A0 REDS' order (killed by pid: the wrapper, job.sh, run_gates and its gate processes); start 2026-12-27T14:37:37Z

@@ -1,0 +1,273 @@
+tools/flight_core.js (5415.4 KB), index.html (22084.0 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 351ffc7e4de0 (512 named inputs), 3259 ms
+[run_gates] 0/40 jobs done · running BETA 30 s, FETCHQUIET 30 s
+[run_gates] 1/40 jobs done · running BETA 60 s, MISSIONFEAS 8 s
+[run_gates] 1/40 jobs done · running BETA 90 s, MISSIONFEAS 38 s
+[run_gates] 1/40 jobs done · running BETA 120 s, MISSIONFEAS 68 s
+[run_gates] 1/40 jobs done · running BETA 150 s, MISSIONFEAS 98 s
+[run_gates] 1/40 jobs done · running BETA 180 s, MISSIONFEAS 128 s
+[run_gates] 1/40 jobs done · running BETA 210 s, MISSIONFEAS 158 s
+[run_gates] 1/40 jobs done · running BETA 240 s, MISSIONFEAS 188 s
+[run_gates] 1/40 jobs done · running BETA 270 s, MISSIONFEAS 218 s
+[run_gates] 1/40 jobs done · running BETA 300 s, MISSIONFEAS 248 s
+[run_gates] 1/40 jobs done · running BETA 330 s, MISSIONFEAS 278 s
+[run_gates] 1/40 jobs done · running BETA 360 s, MISSIONFEAS 309 s
+[run_gates] 1/40 jobs done · running BETA 390 s, MISSIONFEAS 339 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 369 s, WINGFLEX 28 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 399 s, WINGFLEX 58 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 429 s, WINGFLEX 88 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 459 s, WINGFLEX 118 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 489 s, WINGFLEX 148 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 519 s, WINGFLEX 178 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 549 s, WINGFLEX 208 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 579 s, WINGFLEX 238 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 609 s, WINGFLEX 268 s
+[run_gates] 2/40 jobs done · running MISSIONFEAS 639 s, WINGFLEX 298 s
+[run_gates] 3/40 jobs done · running WINGFLEX 328 s, PILOT/0 12 s
+[run_gates] 3/40 jobs done · running WINGFLEX 358 s, PILOT/0 43 s
+[run_gates] 3/40 jobs done · running WINGFLEX 388 s, PILOT/0 73 s
+[run_gates] 3/40 jobs done · running WINGFLEX 418 s, PILOT/0 103 s
+[run_gates] 3/40 jobs done · running WINGFLEX 448 s, PILOT/0 133 s
+[run_gates] 3/40 jobs done · running WINGFLEX 478 s, PILOT/0 163 s
+[run_gates] 3/40 jobs done · running WINGFLEX 508 s, PILOT/0 193 s
+[run_gates] 3/40 jobs done · running WINGFLEX 538 s, PILOT/0 223 s
+[run_gates] 3/40 jobs done · running WINGFLEX 569 s, PILOT/0 253 s
+[run_gates] 3/40 jobs done · running WINGFLEX 599 s, PILOT/0 283 s
+[run_gates] 4/40 jobs done · running WINGFLEX 629 s, PILOT/1 20 s
+[run_gates] 5/40 jobs done · running PILOT/1 50 s, PILOT/2 13 s
+[run_gates] 5/40 jobs done · running PILOT/1 80 s, PILOT/2 43 s
+[run_gates] 5/40 jobs done · running PILOT/1 110 s, PILOT/2 73 s
+[run_gates] 5/40 jobs done · running PILOT/1 140 s, PILOT/2 103 s
+[run_gates] 5/40 jobs done · running PILOT/1 170 s, PILOT/2 133 s
+[run_gates] 5/40 jobs done · running PILOT/1 200 s, PILOT/2 163 s
+[run_gates] 6/40 jobs done · running PILOT/2 193 s, PHONEFX 10 s
+[run_gates] 6/40 jobs done · running PILOT/2 223 s, PHONEFX 40 s
+[run_gates] 6/40 jobs done · running PILOT/2 253 s, PHONEFX 70 s
+[run_gates] 6/40 jobs done · running PILOT/2 283 s, PHONEFX 100 s
+[run_gates] 7/40 jobs done · running PHONEFX 130 s, FLOATDUP 20 s
+[run_gates] 8/40 jobs done · running FLOATDUP 50 s, ROLLSND 9 s
+[run_gates] 8/40 jobs done · running FLOATDUP 80 s, ROLLSND 39 s
+[run_gates] 8/40 jobs done · running FLOATDUP 110 s, ROLLSND 69 s
+[run_gates] 8/40 jobs done · running FLOATDUP 140 s, ROLLSND 99 s
+[run_gates] 9/40 jobs done · running FLOATDUP 170 s, AUDIO 2 s
+[run_gates] 9/40 jobs done · running FLOATDUP 200 s, AUDIO 32 s
+[run_gates] 10/40 jobs done · running AUDIO 62 s, DERIVED/0 11 s
+[run_gates] 10/40 jobs done · running AUDIO 92 s, DERIVED/0 41 s
+[run_gates] 10/40 jobs done · running AUDIO 122 s, DERIVED/0 71 s
+[run_gates] 10/40 jobs done · running AUDIO 152 s, DERIVED/0 101 s
+[run_gates] 10/40 jobs done · running AUDIO 182 s, DERIVED/0 131 s
+[run_gates] 10/40 jobs done · running AUDIO 212 s, DERIVED/0 161 s
+[run_gates] 10/40 jobs done · running AUDIO 243 s, DERIVED/0 191 s
+[run_gates] 10/40 jobs done · running AUDIO 273 s, DERIVED/0 221 s
+=== AUDIO ===
+ok   STALL
+  ok   CEILING
+  ok   MENUMUSIC
+  ok   MIX
+  ok   NUMBERS
+  ok   CONTACTS
+  ok   BUDGET
+  ok   GESTURE
+  ok   SILENCE
+  ok   SETTINGS
+  ok   SOURCES
+  ok   WIRING
+  ok   MUSIC_CAT
+  ok   MUSIC_CTX
+  ok   MUSIC_SHUFFLE
+  ok   MUSIC_GAPS
+  ok   MUSIC_XFADE
+  ok   MUSIC_DUCK
+  ok   MUSIC_BUDGET
+  ok   MUSIC_CREDITS
+  FAIL MUSIC_WIRING: 1 failure(s)
+         the loading music on the Go screen: welcome, 2 streaming, 0 new start(s) (want the same song on)
+  ok   RADIO_STATIONS
+  ok   RADIO_PICKER
+  ok   RADIO_TALK
+  ok   RADIO_BUDGET
+  ok   RADIO_WIRING
+  ok   RADIO_CLIPS
+  ok   RADIO_LIVE
+  ok   RADIO_LINT
+  ok   RADIO_HORIZON
+  ok   RADIO_WX
+  ok   RADIO_XFADE
+  ok   VOICE_LICENCE
+  ok   AFMODEL
+  ok   AFVOICE
+  ok   AFALLOC
+  ok   AFFLOWN
+  ok   AFSOURCE
+  ok   CRASH
+  ok   SAMPLES
+  ok   INERT
+  ok   SP_CABIN
+  ok   SP_DOPPLER
+  ok   SP_ABSORB
+  ok   SP_XFADE
+  ok   SP_IR
+  ok   SP_GRAPH
+  ok   SP_BUDGET
+  ok   SP_CRAFT
+  ok   AMBPLACES
+  ok   AMBJOLENE
+  ok   AMBSMOOTH
+  ok   AMBAGL
+  ok   AMBLUFS
+  ok   AMBGESTURE
+  ok   AMBBUDGET
+  ok   AMBALLOC
+  ok   AMBMUFFLE
+  ok   AMBSAMPLES
+  ok   AMBWIRING
+  ok   AMBDRAWN
+  ok   AMBRECORD
+  ok   AMBINERT
+  ok   AMBEDITOR
+  ok   EMITHABITAT
+  ok   EMITRATE
+  ok   EMITAGL
+  ok   EMITOBJECTS
+  ok   EMITGESTURE
+  ok   EMITPLAY
+  ok   EMITBUDGET
+  ok   EMITALLOC
+  ok   EMITWIRING
+  ok   EMITSAMPLES
+  ok   ANIMAP
+  ok   ANIBLOW
+  ok   ANIELK
+  ok   ANILAND
+  ok   ANIGULL
+  ok   ANIMILL
+  ok   ANIPLAY
+  ok   ANIALLOC
+  ok   VOICE_CAT
+  ok   VOICE_PLAY
+  ok   VOICE_WIRING
+  ok   SHUTTER
+  info update(): heap +4968 B over 10 000 frames (0.50 B a frame), 0 GC in the window
+  info update(): 5.22 us mean, 177 us worst over 10 000 frames (node, two sources; budget 300 us)
+  info the INLINE solver (the Cub): 1131.8 B a frame - its wheelContacts() object at 30 Hz, not AUDIO's (the worker, on by default: 0)
+  info RADIO_HORIZON: repeat-free for 2.20 h (the worst of 12 runs: four weathers x three seeds, 22 Radio Jolene tracks, a break every 2), repeat rate over six hours 55 %
+  info wind (ext): 15 m/s -64.6 dB 1857 Hz | 30 m/s -47.8 dB 2539 Hz | 50 m/s -35.0 dB 3308 Hz | 70 m/s -26.6 dB 3987 Hz | 90 m/s -20.4 dB 4591 Hz
+  info the cabin at 50 m/s: open cockpit +15.0 dB over a closed cabin (interior wind)
+  info ground at 15 m/s (row dB): 0 -38.4, 1 -33.5, 2 -33.4, 3 -36.4, 5 -42.5, 6 -34.8, 7 -38.2; the closest pair 0/2 at 2.2 dB
+  info touchdown energy at severity 0.2 / 0.5 / 0.9: -49.7 / -43.7 / -38.1 dB
+  info airframe process(): every layer on 45.6 us per 128-frame block (1.71 % of real time), heap 0.02 B a block, 0 GC
+  info the Cub's firm landing (the real solver): mains touch at 0.58 s, severity 0.65 (sink -1.88 m/s)
+  info cub_firm_landing ext: peak 0.154, -36.8 dB rms, DC 3.5e-5
+  info cub_firm_landing int: peak 0.063, -46.1 dB rms, DC 7.2e-6
+  info cessna_paved_landing ext: peak 0.317, -35.0 dB rms, DC 2.8e-5
+  info cessna_paved_landing int: peak 0.131, -41.9 dB rms, DC 6.1e-6
+  info floats_water_landing ext: peak 0.454, -23.3 dB rms, DC 1.0e-5
+  info floats_water_landing int: peak 0.238, -29.3 dB rms, DC 8.4e-6
+  info the Cessna's stall (the real solver): the reed on at 11.06 s, alpha 0.229 rad, stall 0.304 (band from 0.229)
+  info cessna_stall ext: peak 0.047, -42.9 dB rms, DC -8.9e-8
+  info cessna_stall int: peak 0.034, -44.2 dB rms, DC -1.2e-7
+  info the airframe source in AUDIO.update: 0.03 B a steady frame, 0 GC, 0 params scheduled
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process): heap +6888 B over 10 000 frames (0.69 B a frame), 0 GC, 17.4 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the aeroplane passing the eye at 60 m/s (a fresh process (TurboFan alone, --no-maglev)): heap +6888 B over 10 000 frames (0.69 B a frame), 0 GC, 29.7 us a frame (with the test's own node shift), 7.9 params scheduled a frame
+  info update() with the three sources + space.js, the roll-out shot's aeroplane rolling to and fro by the door at walking pace (a fresh process (THE ROLL-OUT SHOT: in the shed, rolling out of the door)): heap +176648 B over 10 000 frames (17.66 B a frame; the shed's own room mode, the same process: 7.39 B a frame), 0 GC, 14.0 us a frame (with the test's own node shift), 6.3 params scheduled a frame
+  info the ambience on gamer: peak 21.3 / 24 MB decoded, 6 / 6 beds at once, 62 fetches, 54 loops, 51 releases over 3 min
+  info the ambience on potato: peak 5.5 / 8 MB decoded, 3 / 3 beds at once, 49 fetches, 43 loops, 40 releases over 3 min
+  info the ambience in AUDIO.update: 4.90 B a moving frame (~1522 gains scheduled in the window), 0 GC; 0 params scheduled standing still
+  info the emitters over 2 h of walk (gamer): crow 114, eagle 16, gull 48, owl 8, loon 2, dog 4, door 4, pickup 0, creak 0, bell 0, whaleblow 0, orcablow 0, elk 0, bear 0, doe 0, thrush 5; at most 3 at once; the dog 4 in 1440 s of village by day
+  info the emitters on gamer: peak 7.46 / 8 MB decoded (one-shots), 5 releases in 7.5 min, procedural 0 KB
+  info the emitters on potato: peak 2.79 / 3 MB decoded (one-shots), 2 releases in 7.5 min, procedural 0 KB
+  info the emitters in AUDIO.update: 1.98 B a frame over the page without them (47 params, 9 calls in the window; their own after those: -1.94 B a frame), 0 GC
+  info the animals: the reader 2.2 us for 47 rows, 0.00 B a read over a loop doing nothing; the model with them 18.5 us a frame vs 6.1 us without (+12.4 us), 0.37 B a frame over the twin, 2 calls
+  info VOICE_CAT: 352 takes, 34.8 min, 12.15 MB of voice (aim 12 MB)
+  info the music's update(): heap +5096 B over 100 000 frames in the shed with a track playing (0.051 B a frame), 0 GC, 0.186 us a frame
+  info the radio's update() under a talk: heap +7176 B over 100 000 frames, 0 GC
+  info the radio's update() under a talk of TAKES: heap +5320 B over 100 000 frames, 0 GC
+  info engine at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info engine at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info prop at pitch 1.212: 70.00 -> 84.84 Hz (x1.2120)
+  info prop at pitch 0.85: 70.00 -> 59.50 Hz (x0.8500)
+  info the 60 m/s pass: the ring's doppler within 0.001 % of c/(c - v_r(te)), the delay within 0.07 ms
+  info club 30 x 25 x 7 m: RT60 500 Hz measured 3.12 s, Sabine 3.13 s
+  info club 30 x 25 x 7 m: RT60 1000 Hz measured 3.12 s, Sabine 3.22 s
+  info field 14 x 18 x 3.6 m: RT60 500 Hz measured 2.24 s, Sabine 2.15 s
+  info field 14 x 18 x 3.6 m: RT60 1000 Hz measured 2.28 s, Sabine 2.31 s
+  info a baked craft (the Cub's A-65): 5 loops of 0.85 s at 644 / 1472 / 1815 / 2078 / 2300 rpm; tiers 3 km engine-only, 200 m full, 8 km silent
+  info doppler across a 1 s block (50 m/s toward a still listener, 40 m off): x1.1692; vs the same flight with no block, before swung 11.29 %, now within 0.007 %
+  info the chase camera (riding along 40 m aside): before swung 2.18 %, now within 0.000 %; the travel time held within 2.82 ms
+  info cub (the user's)         prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.622
+  info jodel                    prop 2116 / engine 2116 rpm, firing 70.5 Hz (4 cyl), BPF 70.5 Hz (2 blades), tip M 0.596
+  info cessna (custom flat-4)   prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna metal (O-540)     prop 2254 / engine 2254 rpm, firing 75.1 Hz (4 cyl), BPF 75.1 Hz (2 blades), tip M 0.661
+  info cessna on floats         prop 2369 / engine 2369 rpm, firing 79.0 Hz (4 cyl), BPF 79.0 Hz (2 blades), tip M 0.751
+  info twin 582                 prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671 | prop 2283 / engine 5981 rpm, firing 199.4 Hz (2 cyl, 2-stroke), BPF 76.1 Hz (2 blades), tip M 0.671
+  FAIL SELF-TEST "the loading screen read a frame late": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the loading music drops behind the garage": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the loading button never shown": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the loading setting ignored": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the build loses music.js": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the build forgets the catalogue": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "sw.js cuts no range": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the engine emits no start": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "no garage setting": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the shipped start back on lo-fi": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "no join: every launch from the top": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the skip row gone": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  ok   SELF-TEST the sources are byte-identical after 425 mutations (a8c5ae860fff)
+  FAIL SELF-TEST the restored sources are the ones checked green - red: MUSIC_WIRING
+  FAIL SELF-TEST 413 / 425 mutations caught
+GATE AUDIO: FAIL (15)
+(exit code 1)
+=== PILOT ===
+--- shard 0/3 (292.9 s) ---
+  ok     STOL: the gain rides the shakedown and the sheet (the first read 0 ms: no probe sims at the roll's start)
+   [STOL-QUAL part: 66 s wall]
+GATE PILOT: PASS
+--- shard 1/3 (220.2 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+--- shard 2/3 (293.6 s) ---
+-- STOL-QUAL: who flies the STOL law - a STOL sheet and a STOL-qualified pilot --
+   (flown in another shard)
+GATE PILOT: PASS
+=== PHONEFX ===
+PASS ?pscale=0.67: the render scale 0.67
+PASS the desktop: fx full, no glass bake, no studio
+GATE PHONEFX: PASS
+[run_gates] 11/40 jobs done · running DERIVED/0 251 s, DERIVED/1 5 s
+[run_gates] 11/40 jobs done · running DERIVED/0 281 s, DERIVED/1 35 s
+[run_gates] 11/40 jobs done · running DERIVED/0 311 s, DERIVED/1 65 s
+[run_gates] 11/40 jobs done · running DERIVED/0 341 s, DERIVED/1 95 s
+[run_gates] 11/40 jobs done · running DERIVED/0 372 s, DERIVED/1 125 s
+[run_gates] 11/40 jobs done · running DERIVED/0 402 s, DERIVED/1 155 s
+[run_gates] 11/40 jobs done · running DERIVED/0 432 s, DERIVED/1 186 s
+[run_gates] 11/40 jobs done · running DERIVED/0 462 s, DERIVED/1 216 s
+[run_gates] 11/40 jobs done · running DERIVED/0 492 s, DERIVED/1 246 s
+[run_gates] 11/40 jobs done · running DERIVED/0 522 s, DERIVED/1 276 s
+[run_gates] 11/40 jobs done · running DERIVED/0 552 s, DERIVED/1 306 s
+[run_gates] 11/40 jobs done · running DERIVED/0 582 s, DERIVED/1 336 s
+[run_gates] 11/40 jobs done · running DERIVED/0 612 s, DERIVED/1 366 s
+[run_gates] 11/40 jobs done · running DERIVED/0 642 s, DERIVED/1 396 s
+[run_gates] 11/40 jobs done · running DERIVED/0 672 s, DERIVED/1 426 s
+[run_gates] 11/40 jobs done · running DERIVED/0 702 s, DERIVED/1 456 s
+[run_gates] 11/40 jobs done · running DERIVED/0 732 s, DERIVED/1 486 s
+[run_gates] 11/40 jobs done · running DERIVED/0 762 s, DERIVED/1 516 s
+[run_gates] 11/40 jobs done · running DERIVED/0 792 s, DERIVED/1 546 s
+[run_gates] 11/40 jobs done · running DERIVED/0 822 s, DERIVED/1 576 s
+[run_gates] 11/40 jobs done · running DERIVED/0 852 s, DERIVED/1 606 s
+[run_gates] 11/40 jobs done · running DERIVED/0 882 s, DERIVED/1 636 s
+[run_gates] 11/40 jobs done · running DERIVED/0 912 s, DERIVED/1 666 s
+[run_gates] 11/40 jobs done · running DERIVED/0 942 s, DERIVED/1 696 s
+[run_gates] 11/40 jobs done · running DERIVED/0 972 s, DERIVED/1 726 s
+[run_gates] 11/40 jobs done · running DERIVED/0 1002 s, DERIVED/1 756 s
+[run_gates] 11/40 jobs done · running DERIVED/0 1032 s, DERIVED/1 786 s
+[run_gates] 11/40 jobs done · running DERIVED/0 1062 s, DERIVED/1 816 s
+[run_gates] 11/40 jobs done · running DERIVED/0 1092 s, DERIVED/1 846 s
+[run_gates] 12/40 jobs done · running DERIVED/1 876 s, DERIVED/2 8 s
+[run_gates] 12/40 jobs done · running DERIVED/1 906 s, DERIVED/2 38 s
+[run_gates] 12/40 jobs done · running DERIVED/1 936 s, DERIVED/2 68 s
+[run_gates] 12/40 jobs done · running DERIVED/1 966 s, DERIVED/2 98 s
+[run_gates] 12/40 jobs done · running DERIVED/1 996 s, DERIVED/2 128 s
+[run_gates] 12/40 jobs done · running DERIVED/1 1026 s, DERIVED/2 158 s
+[run_gates] 12/40 jobs done · running DERIVED/1 1056 s, DERIVED/2 188 s
+[run_gates] 12/40 jobs done · running DERIVED/1 1086 s, DERIVED/2 218 s
+[run_gates] 12/40 jobs done · running DERIVED/1 1116 s, DERIVED/2 248 s

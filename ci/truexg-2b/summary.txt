@@ -1,6 +1,2 @@
-RUNNING truexg-2b on WORKER-4, partial at 15:17Z; job.sh's steps so far:
-14:37:38 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8, part 5 of 6: AUDIO,BETA,CARDS,COWL,DERIVED,DMGSETTLE,FETCHQUIET,FLOATDUP,GARAGEBUGS,HINGE,JOIN,LIVERYFRAME,MISSIONFEAS,NAMES,PHONEFX,PILOT,PODEDITOR,ROLLSND,SIMWORKER,TAILSKIN,WINGFLEX
-14:37:41 build card exit 0
-14:37:59 build master exit 0
-
-(gates_card_tail.txt / gates_master_tail.txt: the last 40 lines; run_gates prints its GATE lines only at its end)
+STOPPED by REDS: wrong list
+truexg-2b ran the unfiltered part 5 of 6 (it duplicates truexg-1/-3). A0 REDS stopped it at 2026-12-27T15:26:49Z after ~49 min, card side only: the master side never started. run_gates holds its GATE lines to its end, so the partial log has no verdicts: NO VERDICT for all 21 gates. What there was is here as is (gates_card.txt, steps.txt, build_*.txt, job_stdout.txt). Replaced by truexg-2c (claude/ci-results-truexg-2c).
