@@ -3,3 +3,4 @@
 # a first rerun through run_gates (NOSELEG,JOINPARITY,COMMITHYGIENE) was stopped at 06:4xZ in JOINPARITY on * Planes' change: NOSELEG straight from its file (no run_gates timer), COMMITHYGIENE through run_gates, JOINPARITY left out (a box gate).
 # cmd 1: cd flyDiy && node --max-old-space-size=6144 tools/_noseleg_check.js 2>&1
 # cmd 2: cd flyDiy && node tools/run_gates.js --only=COMMITHYGIENE --jobs=1 2>&1
+T-RUEX (8 Nov) (builds/cessna172r_2026-11-08.json)
