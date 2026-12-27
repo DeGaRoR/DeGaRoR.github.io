@@ -1,0 +1,5 @@
+10:27:40 HEAD 9910100de599b06efe87b7ed0f194df236f826be
+10:27:44 build exit 0
+10:42:36 real_check new exit 0
+10:42:53 real_check old exit 0
+10:46:31 gates exit 1
