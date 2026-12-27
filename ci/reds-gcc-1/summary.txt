@@ -1,4 +1,4 @@
-reds-gcc-1: line 1/7 done 07:39:18
+STOPPED reds-gcc-1: line 2 (the long copy) failed
 so far: 1 PASS / 0 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1] of 7; not run yet: TOUR, DMGNOSE, TAKEOFF, SKISFLY, SKIS, DMGINST, DMGFLOATTO, DMGWRECK, DMGGLASS, DMGDAMP, DMGSETTLE, DMGPOD, TOWNKIT, TAXICLEAR, TOW, DMGSCAR, DMGDRIVE, DMGWALL, DMGOCCUPANT
 
 job: reds-gcc-1 (* A0 REDS, A0's assignment)
