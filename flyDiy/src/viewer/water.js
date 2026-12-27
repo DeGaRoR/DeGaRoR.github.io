@@ -1327,6 +1327,7 @@ const WATER = (() => {
     MIR.cull = !/[?&]mircull=0(?:&|$)/.test(S); MIR.perLake = !/[?&]mirperlake=0(?:&|$)/.test(S);   // PER LAKE (mirrorCull)
     MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
+    MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
     // resolution): MIRROR PARTS draws a capture over 2..5 frames, the aeroplane in it - a stale copy under the hull's fresh one (hullRender, every frame),
@@ -1803,8 +1804,12 @@ const WATER = (() => {
     // low over the sea - and the main pass walked them all last frame and walks them again this one). The capture uses those: the aeroplane's own
     // subtree (it moves 0.7 m a frame on the run) is walked here, and a mesh the cull's walk meets for the first time (new since the last main pass:
     // a tile streamed in) is placed by its own chain (mirrorCull, MIR_SEEN). Everything else is at most one frame old in the reflection. ?mirmat=0 = before
+    // HULL-WALK (A0 27 Dec, Astra's part 4; the 3080's ABBA at home, PC-6 floats, every capture: mirror -0.65 ms, work -1.05 ms): when the scene
+    // comes in HELD (app.js MATONCE walked it after every writer of the frame, matrixWorldAutoUpdate off), the aeroplane's matrices are already this
+    // frame's and nothing in here before the draw moves it, so its second walk is skipped - the same matrices, bit for bit. A scene that walks
+    // itself (?matonce=0, the shed) still has its aeroplane walked here. ?mirwalk=1 = before
     const mwa = scene.matrixWorldAutoUpdate, once = MIR.matOnce && MIR.cull;
-    if (once) { for (const c of scene.children) if (/^craft/.test(c.name || '')) c.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false; }
+    if (once) { if (mwa || MIR.craftWalk) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.updateMatrixWorld(true); scene.matrixWorldAutoUpdate = false; }
     if (MIR.cull) mirrorCull(scene, camera, mc, waterY, G, h, RB);
     const rest = halves ? mirrorHalf(scene, partsN) : null; MIR.rt.texture.generateMipmaps = !rest;
     MIR.capturing = true;
