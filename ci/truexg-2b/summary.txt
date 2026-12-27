@@ -1,2 +1,26 @@
 STOPPED by REDS: wrong list
-truexg-2b ran the unfiltered part 5 of 6 (it duplicates truexg-1/-3). A0 REDS stopped it at 2026-12-27T15:26:49Z after ~49 min, card side only: the master side never started. run_gates holds its GATE lines to its end, so the partial log has no verdicts: NO VERDICT for all 21 gates. What there was is here as is (gates_card.txt, steps.txt, build_*.txt, job_stdout.txt). Replaced by truexg-2c (claude/ci-results-truexg-2c).
+truexg-2b ran the unfiltered part 5 of 6 (it duplicates truexg-1/-3). A0 REDS stopped it at 15:26Z after ~49 min. Card side only; the master side never ran, so there is no card | master comparison.
+GATE lines printed before the stop (card side, from gates_card.txt):
+   AUDIO      GATE AUDIO: FAIL (15)
+   PILOT      GATE PILOT: PASS (3 of 3 shards)
+   PHONEFX    GATE PHONEFX: PASS
+   the other 18 (BETA,CARDS,COWL,DERIVED,DMGSETTLE,FETCHQUIET,FLOATDUP,GARAGEBUGS,HINGE,JOIN,LIVERYFRAME,MISSIONFEAS,NAMES,PODEDITOR,ROLLSND,SIMWORKER,TAILSKIN,WINGFLEX): NO VERDICT (stopped before they printed)
+
+AUDIO's FAIL rows, word for word:
+  FAIL MUSIC_WIRING: 1 failure(s)
+  FAIL SELF-TEST "the loading screen read a frame late": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the loading music drops behind the garage": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the loading button never shown": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the loading setting ignored": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the build loses music.js": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the build forgets the catalogue": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "sw.js cuts no range": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the engine emits no start": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "no garage setting": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the shipped start back on lo-fi": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "no join: every launch from the top": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST "the skip row gone": MUSIC_WIRING is already red on the pristine sources - nothing to prove
+  FAIL SELF-TEST the restored sources are the ones checked green - red: MUSIC_WIRING
+  FAIL SELF-TEST 413 / 425 mutations caught
+
+What there was is here as is (gates_card.txt, steps.txt, build_*.txt, job_stdout.txt). Replaced by truexg-2c (claude/ci-results-truexg-2c).
