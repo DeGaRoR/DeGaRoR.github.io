@@ -1,0 +1,5 @@
+job retro2x-gfx from * A0 REDS (27 Dec ~07:5xZ, A0's order: first, minutes)
+ref e520c7b22bc62650dc67ac15601ab9c0fe587571 (e520c7b22 (claude/ready/retro2x-1))
+worker WORKER-6, nproc 4, node v22.24.0
+start 2026-12-27T07:54:57Z
+NOTE: * A0 REDS' command: fetch; checkout -f e520c7b22; HEAD check; cd flyDiy; node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=1 --verbose --only=GFX. GFX is node only, no wall-clock row.
