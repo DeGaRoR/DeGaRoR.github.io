@@ -7,12 +7,12 @@ SKIS PASS
 NEWPLANE PASS
 PLANEFICHE PASS
 ENGCONFIG PASS
-ECON (not run yet)
-DESIGN (not run yet)
-PODEDITOR (not run yet)
+ECON PASS
+DESIGN PASS
+PODEDITOR PASS
 PROCURE (not run yet)
 FLOATKIT (not run yet)
 CARDESC (not run yet)
 PICFRESH (not run yet)
 
-totals: PASS 8 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 7 of 15
+totals: PASS 11 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 4 of 15

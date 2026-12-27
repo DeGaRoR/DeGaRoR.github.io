@@ -963,3 +963,30 @@ wall             239.3 s  (jobs 2)
 BATTERY: PASS
 
 ##### G9 exit 0 (2026-12-27T02:32:53Z)
+
+##### G10 (2026-12-27T02:33:01Z): cd /workspace/wt-reds-rc-1 && cd flyDiy && node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ECON,DESIGN,PODEDITOR
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  PRODUCT: 480 files of the game read, 0 naming an archetype
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+[run_gates] 1/3 jobs done · running PODEDITOR 30 s, ECON 7 s
+=== PODEDITOR ===
+cub:  belly pod fitted volume hold volume 120 L shape 0.61 nose fairing 22 % tail fairing 30 % position fore / aft auto 1.07 m door left side right side mounting bolted strapped dimensions length 2.00 m width 0.56 m depth 0.28 m what it does hold 120 L · floor 0.50 m² (73 kg rated) weight · price +9.9 kg empty · 2,901 cr cost take-off +5 m · climb −0.14 m/s · cruise −1.0 km/h drag 0.024 m² · cruise −1.0 km/h · range −3 km CG empty +27 mm (24.8 % MAC) CG full +167 mm with 73 kg · margin 0.06 level, tail up 0.46 m three-p
+  40 checks, 0 failed (38 s)
+GATE PODEDITOR: PASS
+[run_gates] 2/3 jobs done · running ECON 37 s
+=== ECON ===
+154 checks
+GATE ECON: PASS
+
+──────── summary ────────
+DESIGN    PASS    22.5 s
+PODEDITOR PASS    38.7 s
+ECON      PASS    48.5 s
+total            109.7 s
+wall              71.0 s  (jobs 2)
+
+BATTERY: PASS
+
+##### G10 exit 0 (2026-12-27T02:34:12Z)
