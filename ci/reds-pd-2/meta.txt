@@ -1,0 +1,27 @@
+job reds-pd-2, WORKER-10
+ref a5cafac844c93d34bde7fa01ff684d70f7bf5890 (git rev-parse HEAD: a5cafac844c93d34bde7fa01ff684d70f7bf5890)
+list: claude/reds-full-jobs 1c743c701f pd/reds-pd-2.txt; start 2026-12-27T05:16:10Z; nproc 4; node v22.24.0
+commands run, in order, from flyDiy/ (the list's lines; browser and timing ids taken out of their --only lists, see skipped.txt):
+     1	node tools/build.js   # the release tree is SOURCES ONLY: build here, testing only, NEVER commit the build
+     2	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+     3	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+     4	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AIDS,BENCH,WATERDAMP,STAGES
+     5	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TAILWHEEL
+     6	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+     7	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GFX,ATMO,DMGOCCUPANT
+     8	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DRIVETRAFFIC
+     9	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MUDLADDER,CONTRACTS,POSEBACK,DMGSKIN,INPUT,SKIS
+    10	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PLAYER,ENERGY,CREWSEATS,DMGPOD
+    11	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=LIGHT,ROLLANIM
+    12	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PATCHFAR,CERTGATES
+    13	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,CLOUDGHOST,CLIMATE,LIVERY
+    14	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOW
+    15	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGWRECK
+    16	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CERTPACE,EXPERIENCE
+    17	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ACCEPT
+    18	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDDRAG,SCENERY,ANIMALS
+    19	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEVIEW
+    20	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKINMAT,DRYHULL,NAMES,INTROSTATE,EVENWAIT
+    21	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,HWCOV,FLOWNBAKE,FLEET,SAVE,STORAGE
+    22	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIN,WEATHER,WEATHERPLAN,WINGSTRUCT,PARTS,STORYPACK,AA
+    23	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDESC,CRASHCAM

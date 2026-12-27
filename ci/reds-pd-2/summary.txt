@@ -1,1 +1,71 @@
-QUEUED reds-pd-2 on WORKER-10 (22:18Z 26 Dec): MOVED to ref a5cafac844 (list re-stamped on claude/reds-full-jobs 1c743c701f; only its header line changes), worktree checked out -f, HEAD confirmed. Order unchanged: reds-rrf-8 (running) -> reds-plk-8 -> water-mirror-b4-1 -> truex-1 -> reds-pd-2. SKIPPED-BROWSER: CLOUD, GLLOSS, GARAGEBUGS, LIVERYFRAME, UILAYER.
+reds-pd-2 on a5cafac844c93d34bde7fa01ff684d70f7bf5890 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 22 lines done; updated 05:16:10Z
+
+line 00 (node tools/build.js   # the release tree): pending
+line 01 (node -e "const f=require('fs');const a=f): pending
+AIDS pending (line 03)
+BENCH pending (line 03)
+WATERDAMP pending (line 03)
+STAGES pending (line 03)
+TAILWHEEL pending (line 04)
+STRIPWORKER pending (line 05)
+GFX pending (line 06)
+ATMO pending (line 06)
+DMGOCCUPANT pending (line 06)
+DRIVETRAFFIC pending (line 07)
+MUDLADDER pending (line 08)
+CONTRACTS pending (line 08)
+POSEBACK pending (line 08)
+DMGSKIN pending (line 08)
+INPUT pending (line 08)
+SKIS pending (line 08)
+PLAYER pending (line 09)
+ENERGY pending (line 09)
+CREWSEATS pending (line 09)
+DMGPOD pending (line 09)
+LIGHT pending (line 10)
+ROLLANIM pending (line 10)
+PATCHFAR pending (line 11)
+CERTGATES pending (line 11)
+INTROSCENE pending (line 12)
+CLOUDGHOST pending (line 12)
+CLIMATE pending (line 12)
+LIVERY pending (line 12)
+TOW pending (line 13)
+DMGWRECK pending (line 14)
+CERTPACE pending (line 15)
+EXPERIENCE pending (line 15)
+ACCEPT pending (line 16)
+CARDDRAG pending (line 17)
+SCENERY pending (line 17)
+ANIMALS pending (line 17)
+GARAGEVIEW pending (line 18)
+SKINMAT pending (line 19)
+DRYHULL pending (line 19)
+NAMES pending (line 19)
+INTROSTATE pending (line 19)
+EVENWAIT pending (line 19)
+STEADY20 pending (line 20)
+HWCOV pending (line 20)
+FLOWNBAKE pending (line 20)
+FLEET pending (line 20)
+SAVE pending (line 20)
+STORAGE pending (line 20)
+SKIN pending (line 21)
+WEATHER pending (line 21)
+WEATHERPLAN pending (line 21)
+WINGSTRUCT pending (line 21)
+PARTS pending (line 21)
+STORYPACK pending (line 21)
+AA pending (line 21)
+CARDESC pending (line 22)
+CRASHCAM pending (line 22)
+
+SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
+  CLOUD SKIPPED-BROWSER
+  GLLOSS SKIPPED-BROWSER
+  GARAGEBUGS SKIPPED-BROWSER
+  LIVERYFRAME SKIPPED-BROWSER
+  UILAYER SKIPPED-BROWSER
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 5
