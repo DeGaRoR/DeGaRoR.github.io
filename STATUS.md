@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T08:22:37Z (UTC)
+- updated: 2026-12-27T08:52:51Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: reds-gcc-2 since 07:31:39Z, one lane. Queue after it: w15preset-1 (from its top) -> steer-table-1 (LOW; stops at 14:55Z). At 15:00Z: a merged-count list (A0 REDS).
+- state: ALIVE. BUSY: reds-b4c-9 (THE BRUTUS-4 MERGED COUNT) since 08:52:20Z, one lane. Queue after it: w15preset-1 (from its top) -> steer-table-1 (LOW; stops at 14:55Z).
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- reds-gcc-2 (from * A0 REDS, GROUND-CEIL cut) ref 7867fcfd3b (claude/ready/groundceil-1), list gcc/reds-gcc-2.txt on 665baf74c7, 7 lines -> claude/ci-results-reds-gcc-2. SKIPPED-BROWSER: DMGDETERMINISM; SKIPPED-TIMING: DMGCERT.
+- reds-b4c-9 (from * A0 REDS, the Brutus-4 merged count) ref 856f1b8187 (claude/ci-input-brutus4-1), list b4c/reds-b4c-9.txt on claude/reds-full-jobs 7477f2b352, 14 lines -> claude/ci-results-reds-b4c-9. SKIPPED-BROWSER: DMGDETERMINISM. No timing skip (every other gate's clocks only print).
 ## Queue (in order)
 - (order: w15preset-1, steer-table-1)
 - steer-table-1 (from * A0 REDS, LOW, no gate) ref 4243ef3888 (claude/pilot-steer-probe-1): `node tools/_steer_table_probe.js . 0.8 ...` (read: reads builds, writes one JSON) -> claude/ci-results-steer-table-1 (QUEUED pushed). It STOPS at 14:55Z wherever it is.
@@ -72,6 +72,7 @@
 - wallride-s1 (from * Planes, A0's placement; moved from W4) after deform-sp, BEFORE the rest of fullt4-9 (A0 REDS's order). HEAD d9c28f5b2 is checked out; cmd job.sh <res> sized -> claude/ci-results-wallride-s1 (QUEUED pushed). Memory risk: 3 processes x 6 GiB cap on 15 GB.
 - AFTER the REDS lane, this worker's own leftovers: deform F batch 25 (re-run), then the deform F+M merge. (The gliders merge is DONE, 20:58Z.)
 ## Finished
+- reds-gcc-2 (from * A0 REDS, 7867fcfd3b) STOPPED 08:50Z in line 04 (A0 REDS: the merged count replaces it) -> claude/ci-results-reds-gcc-2, PARTIAL: 4 of 7 lines, GROUNDCEIL PASS, DMGUPLOAD PASS; line 04 cut (partial kept), lines 05-06 not run.
 - reds-eg-1: DROPPED ~08:10Z, never started (A0 REDS: W6 takes it); DROPPED line pushed. noseanchor-3: off the queue (W6 ran it and then STOPPED it on A0's word: '3a-cut replaces it').
 - reds-gc-4 (from * A0 REDS, d589807eee) STOPPED 07:31Z after line 02 (A0 REDS's GROUND-CEIL cut) -> claude/ci-results-reds-gc-4, PARTIAL: 3 of 27 lines, PASS 9 / FAIL 2 (DERIVED list:27, list:58) / NO VERDICT 0; lines 03-26 not run.
 - reds-plk-9 (from * A0 REDS, claude/plant-look-1 7d8ae4b918) REDS PLK 9 DONE 06:34:15Z -> claude/ci-results-reds-plk-9: PASS 54 / FAIL 2 (SKISARDENT, ALTIPORT) / NO VERDICT 0 / SKIPPED 4 (DEPOSITCOST, SNOWMUDFX, DRIVE-TRIP, TOW: timing). It was paused three times (for noseleg-p1, noseleg-p2-1, noseanchor-3b-cut) and rebuilt once after the worker restart; each cut line was re-run whole, and the cut logs are kept.
