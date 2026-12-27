@@ -1,0 +1,336 @@
+[run_gates] 0/7 jobs done · running TAILWHEEL 30 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 60 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 90 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 120 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 150 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 180 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 210 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 240 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 270 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 300 s
+[run_gates] 0/7 jobs done · running TAILWHEEL 330 s
+=== TAILWHEEL ===
+A. THE STEERABLE WHEEL (law 1)
+  ok   A1 the Cub pivots 180 deg on the brake in 4.73 s, the CG within 0.19 spans (<= 2), broken out at 1.25 s
+  ok   A1 ...released, it re-locks (4.52 s) and rolls straight (7.9 deg < 10)
+  ok   A2 cub: a brake-free 180 deg on full rudder and power in 4.28 s (< 20), the circle 2.07 m
+  ok   A2 jodel: a brake-free 180 deg on full rudder and power in 4.2 s (< 20), the circle 1.98 m
+  ok   A2 rufus: a brake-free 180 deg on full rudder and power in 3.35 s (< 20), the circle 1.66 m
+  ok   A3 cub: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 1.33 deg, the roll-out 6.74 deg, the touchdown 1 m/s
+  ok   A3 jodel: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.92 deg, the roll-out 4.73 deg, the touchdown 1.49 m/s
+  ok   A3 rufus: HOME's circuit on the autopilot - no breakout on the runway (none), the roll 0.75 deg, the roll-out 0.99 deg, the touchdown 0.37 m/s
+B. THE LOCKABLE WHEEL (law 2, the DC-3)
+  ok   B locked: the DC-3's full-power roll holds 0.24 deg / 0.28 m (< 2, < 2), never castoring
+  ok   B unlocked: the brake pivot turns 180 deg in 16.13 s (< 40)
+C. FIXED AND THE SKID (laws 3, 4), the Tiger Moth-alike
+  ok   C the skid build stands on its shoe (law 4)
+  ok   C the skid stops it from 12 m/s on grass, no brake, in 62.43 m / 13.5 s (the wheel's 123.2 m / 21.18 s)
+  ok   C ...on pavement in 65.36 m (its wheel's 228.36 m: the mains roll further there, the shoe drags harder)
+  ok   C fixed: the take-off roll 7.23 deg (< 10)
+D. TWIN BOOMS, A TAILWHEEL A BOOM
+  ok   D it stands on both tail contacts (clear [0,0] m) and both mains, deck 4.58 deg
+  ok   D it rolls straight at full power (0.04 deg)
+  ok   D it turns 180 deg on the brake in 4.52 s within 0.25 spans
+  ok   D it flies HOME's circuit and lands (1.43 m/s), the roll-out 0.56 deg
+E. THE INVERTED V ON TWIN BOOMS, ON ITS TIP WHEELS
+  ok   E it stands on its two tip wheels (the V at 30 deg, clear [0,0] m), deck 1.29 deg tail-down
+  ok   E it turns 180 deg on the brake in 5.85 s within 0.24 spans
+  ok   E it takes off, flies HOME's circuit and lands (2.14 m/s), the roll-out 0.53 deg (< 20)
+F. THE INVERTED V'S CONTROLS AND VOLUMES
+  ok   F 25 deg: dYaw/dr 8142 (twin conv 5478), dPitch/de 16133 (11398), x-talk 1.0 %
+  ok   F 25 deg: S 5.99 m2, the design check's Vh 0.922 (pass) Vv 0.032 (pass) on its projections
+  ok   F 35 deg: dYaw/dr 10768 (twin conv 5478), dPitch/de 14097 (11398), x-talk 0.5 %
+  ok   F 35 deg: S 3.58 m2, the design check's Vh 0.45 (pass) Vv 0.035 (pass) on its projections
+  ok   F 45 deg: dYaw/dr 17057 (twin conv 5478), dPitch/de 15576 (11398), x-talk 0.3 %
+  ok   F 45 deg: S 4.81 m2, the design check's Vh 0.45 (pass) Vv 0.072 (pass) on its projections
+  ok   F 55 deg: dYaw/dr 27611 (twin conv 5478), dPitch/de 17551 (11398), x-talk 0.1 %
+  ok   F 55 deg: S 7.30 m2, the design check's Vh 0.45 (pass) Vv 0.147 (pass) on its projections
+G. OLD SAVES
+  ok   G a spec's twSwivel: true clamps to twMode 'lock' (lock)
+  ok   G no key: the steerable wheel (params.twMode absent = law 1)
+  ok   G the Cub saved with s2Steer 0 / 1 / 2 loads as steerable / steerable / lock
+I. THE V FROM THE BOOMS, THE OTHER THREE WAYS
+  ok   I down & out: stands on its two tip wheels (clear [0,0] m), deck 0.31 deg tail-down
+  ok   I down & out: turns 180 deg on the brake in 6.25 s within 0.24 spans
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+  ok   I up & in: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & in: turns 180 deg on the brake in 15.63 s within 0.37 spans
+  ok   I up & in: takes off, flies HOME's circuit and lands (2.12 m/s), the roll-out 0.42 deg (< 20)
+  ok   I up & out: stands on its two boom tailwheels (clear [0,0] m), deck 4.58 deg tail-down
+  ok   I up & out: turns 180 deg on the brake in 6.67 s within 0.26 spans
+  ok   I up & out: takes off, flies HOME's circuit and lands (2 m/s), the roll-out 0.52 deg (< 20)
+  ok   I downOut 25 deg: dYaw/dr 8518, dPitch/de 16152 (the conventional's signs), x-talk 0.9 % (< 4)
+  ok   I downOut 40 deg: dYaw/dr 13915, dPitch/de 14836 (the conventional's signs), x-talk 0.4 % (< 4)
+  ok   I downOut 55 deg: dYaw/dr 28244, dPitch/de 17723 (the conventional's signs), x-talk 0.2 % (< 4)
+  ok   I upIn 25 deg: dYaw/dr 7941, dPitch/de 15726 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upIn 40 deg: dYaw/dr 13118, dPitch/de 14419 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upIn 55 deg: dYaw/dr 26548, dPitch/de 17240 (the conventional's signs), x-talk 3.0 % (< 4)
+  ok   I upOut 25 deg: dYaw/dr 7902, dPitch/de 15708 (the conventional's signs), x-talk 1.9 % (< 4)
+  ok   I upOut 40 deg: dYaw/dr 13047, dPitch/de 14450 (the conventional's signs), x-talk 1.7 % (< 4)
+  ok   I upOut 55 deg: dYaw/dr 26869, dPitch/de 17599 (the conventional's signs), x-talk 2.9 % (< 4)
+  ok   I the clamp: an unknown way drops (undefined), an inward V keeps no reach (undefined), an outward one's 5 m reads 2
+J. THE PUSHER WITH THE A (the chooser's path)
+  ok   J the A on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.35 m, Vv 0.031 Vh 0.489, the deck 6.33 deg (named, not counted: join: prop: through the wing (15 of 288 points) | stance: three-point deck 6.33 deg (7-17))
+  ok   J the inverted V on the chooser's twin-boom pusher taildragger: the disc clears the tail by 3.41 m, Vv 0.031 Vh 0.489, the deck 9.82 deg (named, not counted: join: prop: through the wing (15 of 288 points))
+H. THE INVERTED V'S HARDWARE
+  ok   H down & in build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & in Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & in build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 19 mm
+  ok   H down & out build_v8_twin-boom_2026-09-11: the links 0.09 / 0.09 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 15 mm / 15 mm
+  ok   H down & out Twin_busher_floats_2: the links 0.10 / 0.10 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 33 mm
+  ok   H down & out build_v10_engcfg_pushpull_2026-10-22: the links 0.14 / 0.14 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 19 mm / 18 mm
+  ok   H up & in build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & in Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 33 mm / 34 mm
+  ok   H up & in build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+  ok   H up & out build_v8_twin-boom_2026-09-11: the links 0.11 / 0.11 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 16 mm / 16 mm
+  ok   H up & out Twin_busher_floats_2: the links 0.12 / 0.12 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 34 mm / 33 mm
+  ok   H up & out build_v10_engcfg_pushpull_2026-10-22: the links 0.15 / 0.15 m (< 0.3), the straps on their panels true / true, the hinge declared / declared, the TE to port on dr > 0 18 mm / 18 mm
+K. THE V HUNG DOWN ON A SINGLE BOOM (LAZAIR)
+  ok   K1 the drawn V at -25 deg: the panels mirrored true, the tips 0.826,-0.465,-1.834 / -0.826,-0.465,-1.834 under the root (-0.047), a wheel contact under each true (-0.826,-0.595,-1.834 / 0.826,-0.595,-1.834), the fin layer stood down
+  ok   K1 the join: tail.type v, vAngle -25, Svt 1.6589 m2 = the drawn panels' 1.6589 m2 
+  ok   K1 the drawn ruddervators' trailing edges to port on dr > 0: 19 mm / 19 mm
+  ok   K2 the V at +30 deg: dPitchUp/de 22008 (> 0), dYawLeft/dr 13844 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw 0.0e+0 roll 2.3e-13
+  ok   K2 the V at -30 deg: dPitchUp/de 21811 (> 0), dYawLeft/dr 14089 (> 0), the rudder's pitch 0.5 % (< 2), at zero input yaw -5.7e-14 roll 8.0e-13
+  ok   K2 the tail's sideslip roll couple at 30 deg: up -182.8, hung down 222.8 N m (opposite signs)
+  ok   K2 the V at +55 deg: dPitchUp/de 23841 (> 0), dYawLeft/dr 36843 (> 0), the rudder's pitch 1.3 % (< 2), at zero input yaw -5.7e-14 roll 6.3e-13
+  ok   K2 the V at -55 deg: dPitchUp/de 23036 (> 0), dYawLeft/dr 37216 (> 0), the rudder's pitch 1.6 % (< 2), at zero input yaw 0.0e+0 roll 5.7e-13
+  ok   K2 the tail's sideslip roll couple at 55 deg: up -612.8, hung down 784.3 N m (opposite signs)
+  ok   K3 off: no tip contact - the Chinook's one tailwheel on the centreline (z 0.000), no vTip, no tw2, no extra wheels
+  ok   K3 as the tail wheel: the tail contacts are the two tips (z -0.826 / 0.826, drawn x -0.826 / 0.826), 2 tail nodes, no other
+  ok   K3 as the tail wheel: it stands on its mains and both tip wheels, clear 0.000 / -0.000 / -0.000 / -0.000 m (< 0.03), nothing else down (none)
+  ok   K3 extra wheels on the Cessna's tricycle: two more contacts at the tips (5.50,0.49,-0.82 / 5.50,0.49,0.82), castoring, the nose wheel and the mains where they were
+  ok   K4 vtD 0.30 / vtFork 0.10: the drawn wheel R 0.15 / 0.15, its hub -120 mm, the flown contact R 0.15, -120 mm (-120 each)
+  ok   K5 the Chinook as a Lazair: it stands on its two tip wheels (the V at -25 deg, clear [0,0] m), deck 1.34 deg tail-down
+  ok   K5 it turns 180 deg on the brake in 7.1 s within 0.19 spans
+  ok   K5 it takes off, flies HOME's circuit and lands (0.85 m/s), the roll-out 0.58 deg (< 20)
+K9-K10. THE SWIVEL ON ITS AXIS (WS-076)
+  ok   K9 the PC-6 (its oleo tail) pivots on the brake and is released: broken out 2x (1.18 s), re-engaged 2x (4.59 s), -182 deg, 120 substeps
+  ok   K9 the wheel on its cylinder's line after every substep: 0 mm off (< 1; the hold's worst correction 0.053899999999999997 mm), the stroke 189.56 mm
+  ok   K9 the fork's angle (out.twAng) steps under 2 deg a substep: 1.7127000000000001 deg worst, 1.7127000000000001 at the breakout and the re-engage
+  ok   K9 the drawn rig coaxial: the slider, the V's bands and the cables' ears ride the travel along the axis only (3 of 3), the slider and the collar turn by the solver's fork (2 of 2)
+  ok   K10 the Cub's take-off roll never castors (no breakout): the castor's own constants (wRl, E) cannot touch it - b3727dd2133a848a = b3727dd2133a848a
+  ok   K10 the DC-3's locked roll never castors: the lock's settling rate cannot touch it - 1a37876491928fa9 = 1a37876491928fa9
+(347 s)
+GATE TAILWHEEL: FAIL (1)
+(exit code 1)
+[run_gates] 1/7 jobs done · running PILOTMATRIX 13 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 43 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 73 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 103 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 133 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 163 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 193 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 223 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 253 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 283 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 313 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 343 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 373 s
+[run_gates] 1/7 jobs done · running PILOTMATRIX 403 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 14 s, GARAGEIDS/1 14 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 44 s, GARAGEIDS/1 44 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 74 s, GARAGEIDS/1 74 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 104 s, GARAGEIDS/1 104 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 134 s, GARAGEIDS/1 134 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 164 s, GARAGEIDS/1 164 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 194 s, GARAGEIDS/1 194 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 224 s, GARAGEIDS/1 224 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 254 s, GARAGEIDS/1 254 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 284 s, GARAGEIDS/1 284 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 314 s, GARAGEIDS/1 314 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 344 s, GARAGEIDS/1 344 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 374 s, GARAGEIDS/1 374 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 404 s, GARAGEIDS/1 404 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 434 s, GARAGEIDS/1 434 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 464 s, GARAGEIDS/1 464 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 494 s, GARAGEIDS/1 494 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 524 s, GARAGEIDS/1 524 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 554 s, GARAGEIDS/1 554 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 584 s, GARAGEIDS/1 584 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 614 s, GARAGEIDS/1 614 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 644 s, GARAGEIDS/1 644 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 674 s, GARAGEIDS/1 674 s
+[run_gates] 2/7 jobs done · running GARAGEIDS/0 704 s, GARAGEIDS/1 704 s
+[run_gates] 3/7 jobs done · running GARAGEIDS/0 734 s, STRIPWORKER 19 s
+[run_gates] 3/7 jobs done · running GARAGEIDS/0 764 s, STRIPWORKER 49 s
+[run_gates] 3/7 jobs done · running GARAGEIDS/0 794 s, STRIPWORKER 79 s
+[run_gates] 3/7 jobs done · running GARAGEIDS/0 824 s, STRIPWORKER 109 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 139 s, SOAR 21 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 169 s, SOAR 51 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 199 s, SOAR 81 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 229 s, SOAR 111 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 259 s, SOAR 141 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 289 s, SOAR 171 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 319 s, SOAR 201 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 349 s, SOAR 231 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 379 s, SOAR 261 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 409 s, SOAR 291 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 439 s, SOAR 321 s
+[run_gates] 4/7 jobs done · running STRIPWORKER 469 s, SOAR 351 s
+[run_gates] 5/7 jobs done · running STRIPWORKER 499 s
+[run_gates] 5/7 jobs done · running STRIPWORKER 529 s
+[run_gates] 5/7 jobs done · running STRIPWORKER 559 s
+=== STRIPWORKER ===
+GATE STRIPWORKER
+THE LOAD (?stripw=1) - the page booted in 226 s (build 4d4ef4ee54f3)
+1. asked 27 (asked), stood from the worker 27, built on the page 0, missed 0; the worker 29735 ms; strips of the island 27
+2. compared 27 strips, 5359084 vertices: 27 equal byte for byte
+2b. the stand-in: aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0; the scene draws 45 meshes on its material: 45 x aPav,aPavId,aPavT,normal,position | receiveShadow true | morph 0
+2c. island-ring [island-ring:gs-v2s2:norock:v2s2] text cac0a3737681 (49990 chars): normal,position,uv | receiveShadow true | morph 0; drawn 1: 1 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. island-fine [island-fine:gs-v2s2:norock:v2s2] text f9e33085dcef (50229 chars): normal,position,uv | receiveShadow true | morph 0; drawn 83: 83 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aCoarse,aCoarseN (the stand-in: aCoarse,aCoarseN)
+2c. island-outer [island-outer:gs-v2s2:norock:v2s2] text 8bc03cf87350 (31383 chars): normal,position,uv | receiveShadow true | morph 0; drawn 16: 16 x normal,position,uv | receiveShadow true | morph 0; their own attributes: - (the stand-in: -)
+2c. premises-patch [premises-patch-materials-s2|island-twin:gs-v2s2:norock:v2s2] text 08f31d5cd79b (29042 chars): normal,position,uv | receiveShadow true | morph 0; drawn 291: 291 x normal,position,uv | receiveShadow true | morph 0; their own attributes: aPav (the stand-in: -)
+2c. drawn ground-family meshes whose key no stand-in carries: none
+3. the ground held soft (scales {"20":1.3,"21":1,"22":0.9}): 27 strips asked again, 5 differ from the boot's rung
+3. the ground held dry (scales {"20":0.85,"21":1,"22":1}): 27 strips asked again, 0 differ from the boot's rung
+   equal 54 of 54; weather strips with a worn relief on the island: 8
+4. the worker: {"strips":81,"stripMs":87179,"moved":8706,"kept":0,"mb":1612.4}
+CHILD load: PASS
+NEAR FIRST (?nearfirst=1, held) - the page booted in 190 s (build 4d4ef4ee54f3)
+5. asked 27 (asked), stood coarse at the load 27, refined at the load 0 (the strip the aeroplane stands on, if any); at the end of the loading 27 landed, 0 still coarse
+6. landed 27, lost 0, asked again 0; compared 27 strips, 5359084 vertices: 27 equal byte for byte
+7b. the far rule (pavlod auto, lazy; auto 5000 m, far 5000 m): 22 strips held coarse past 4500 m with their refined forms kept; the nearest, HOME at 179 m, refined
+7. the end state: 27 strip meshes, 0 merged, 5 on their refined vertices; 27 landings, 673 ms in all, the longest 80.7 ms (w2) on this machine
+7c. the far strips set full (from auto): 27 of 27 on their refined vertices, 0 still coarse (1 world ticks, 22 swaps back, mode full, err -)
+CHILD near: PASS
+GATE STRIPWORKER: PASS
+=== GARAGEIDS ===
+--- shard 0/2 (833.2 s) ---
+PASS piston (the Christen Eagle, Lycoming IO-360): the page flies the piston engine
+  PASS piston (the Christen Eagle, Lycoming IO-360): the walk reached the garage pages (216 view x part pages)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 1 no id is held by two elements, on any of the 216 pages
+  PASS piston (the Christen Eagle, Lycoming IO-360): 2 no two shared sections on screen share a fold key, on any page
+  PASS piston (the Christen Eagle, Lycoming IO-360): 3 at the root, each of 288 section headings folds its own section only
+  PASS piston (the Christen Eagle, Lycoming IO-360): the engine keys drawn twice are read off the editor (at least six)
+  PASS piston (the Christen Eagle, Lycoming IO-360): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate id is caught by 1
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a shared section is on screen to copy
+  PASS piston (the Christen Eagle, Lycoming IO-360): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 0/2: 1 of 2 heavy jobs
+--- shard 1/2 (715.3 s) ---
+PASS electric (the Pipistrel starter): the page flies the electric engine
+  PASS electric (the Pipistrel starter): the walk reached the garage pages (196 view x part pages)
+  PASS electric (the Pipistrel starter): 1 no id is held by two elements, on any of the 196 pages
+  PASS electric (the Pipistrel starter): 2 no two shared sections on screen share a fold key, on any page
+  PASS electric (the Pipistrel starter): 3 at the root, each of 271 section headings folds its own section only
+  PASS electric (the Pipistrel starter): the engine keys drawn twice are read off the editor (at least six)
+  PASS electric (the Pipistrel starter): 4 each engine key drawn twice gives its id to the family flown (eng_bmepK, eng_massK, eng_rpm, eng_leads, eng_plumb, eng_liquid, eng_geared, eng_gearRatio)
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate id is caught by 1
+  PASS electric (the Pipistrel starter): selftest - a shared section is on screen to copy
+  PASS electric (the Pipistrel starter): selftest - a planted duplicate section ("craft/livery") is caught by 2
+GATE GARAGEIDS: PASS
+[stderr]
+SHARD 1/2: 1 of 2 heavy jobs
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 17 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 47 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 77 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 107 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 137 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 167 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 197 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 228 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 258 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 288 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 318 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 348 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 378 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 408 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 438 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 468 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 498 s
+[run_gates] 6/7 jobs done · running SKIP-AMPHIB 528 s
+=== SKIP-AMPHIB ===
+== LAND: builds/candidates/superpetrel_V4_2.json at HOME (go ok), the button pressed on the taxi
+  before: phase TAXI, wheels 3, hydro true, button hidden false disabled false; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 1 SHOWN: the button on the stand - hidden false, disabled false (phase TAXI, 3 wheels down)
+  after:  phase ROLL, moved 310.6 m; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+  later:  phase ROLL, t 15.0 s; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":2,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 2 SKIPPED: the aeroplane went from the stand to the line-up, 310.6 m (> 20)
+PASS 3 WORKER KEPT IT: live true/true, flights dropped to the page 0, placement true, strays 0
+PASS 4 LINED UP: phase ROLL after the skip, ROLL 600 frames on (t 5.0 -> 15.0 s, 109.8 m)
+== WATER: builds/candidates/superpetrel_V4_2.json at SEA (go ok)
+  phase ROLL -> ROLL, wheels 1, button hidden true/true; the worker {"phase":"live","reason":null,"live":true,"flightInline":null,"inline":0,"flights":1,"placeOk":true,"placeDiff":null,"strays":0,"dead":null}
+PASS 5 WATER: the button hidden on the water (true, true), the worker flies it (live true)
+GATE SKIP-AMPHIB: PASS
+=== PILOTMATRIX ===
+PILOT MATRIX: 18 cells, 2 at a time (quick) on core_1798365955670.js
+  ok cub:HOME:calm               completed 349.3 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.6
+  ok c172:HOME:calm              completed 361.4 s · sink 1.16 · 1.09 Vs · aim 34 · swing 2.1
+  X  stearman:HOME:calm          completed 319.2 s · sink 0.9 · 1.15 Vs · aim 33 · swing 1.5
+  ok cub:HOME:x2                 completed 341.5 s · sink 0.88 · 1.14 Vs · aim 29 · swing 5.3
+  X  stearman:HOME:x2            completed 321.6 s · sink 0.9 · 1.15 Vs · aim 23 · swing 2
+  ok c172:HOME:x2                completed 359.6 s · sink 1.19 · 1.08 Vs · aim 26 · swing 2.5
+  ~  cub:HOME:calm:up4           completed 293.3 s · sink 1.51 · 1.14 Vs · aim 8 · swing 3.1
+  ok cub:HOME-A3:calm            completed 493.8 s · sink 0.83 · 1.1 Vs · aim 27 · swing 3.6
+  ok cub:HOME:calm:dn4           completed 295.7 s · sink 1.01 · 1.14 Vs · aim 7 · swing 3.2
+  ~  cub:HOME:x4                 completed 354.8 s · sink 0.92 · 1.15 Vs · aim 35 · swing 7.2
+  ok cub:HOME-A5:calm            completed 626 s · sink 0.85 · 1.05 Vs · aim 22 · swing 3.3
+  X  stearman:HOME:x4            completed 328.1 s · sink 1.38 · 1.14 Vs · aim 25 · swing 4.6
+  ok cub:HOME:calm:sand          completed 351.4 s · sink 0.83 · 1.1 Vs · aim 30 · swing 3.5
+  ok cub:HOME:calm:club          completed 351.3 s · sink 0.86 · 1.11 Vs · aim 23 · swing 2.8
+  ok c172:HOME:calm:rh           completed 361.8 s · sink 1.16 · 1.09 Vs · aim 35 · swing 2.3
+  ok cub:HOME:calm:student       completed 361.2 s · sink 0.83 · 1.14 Vs · aim 10 · swing 0.8
+  ok cub:HOME:calm:bush          completed 379.8 s · sink 1.04 · 1.08 Vs · aim 4 · swing 1.4
+  ~  cub:HOME:calm:hamfist       completed 350.9 s · sink 0.39 · 1.14 Vs · aim -1 · swing 7.4
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  cub:HOME:calm                 completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.6 deg          0 349.3
+  c172:HOME:calm                completed          0       16 m    0.6/min   legs 6.9      2.1 m   0.66 m/s   1.16 m/s       1.09       34 m      0.7 m    2.1 deg          0 361.4
+ Xstearman:HOME:calm            completed          0       10 m    0.6/min*takeoff 130      0.9 m   0.25 m/s    0.9 m/s       1.15       33 m      0.1 m    1.5 deg          0 319.2
+  cub:HOME:x2                   completed          0        4 m    1.7/min    legs 10      1.2 m   0.45 m/s   0.88 m/s       1.14       29 m      0.2 m    5.3 deg          0 341.5
+ Xstearman:HOME:x2              completed          0        3 m    1.1/min*takeoff 114      0.7 m   0.21 m/s    0.9 m/s       1.15       23 m      0.5 m      2 deg          0 321.6
+  c172:HOME:x2                  completed          0        4 m    0.9/min   legs 6.7      1.4 m   0.47 m/s   1.19 m/s       1.08       26 m      0.5 m    2.5 deg          1 359.6
+  cub:HOME-A3:calm              completed          0        4 m      0/min takeoff 14      0.9 m   0.32 m/s   0.83 m/s        1.1       27 m        0 m    3.6 deg          0 493.8
+ ~cub:HOME:calm:up4             completed          0       15 m    0.9/min    legs 10      0.7 m   0.31 m/s  ~1.51 m/s       1.14        8 m        0 m    3.1 deg          0 293.3
+  cub:HOME:calm:dn4             completed          0       14 m    0.9/min    legs 12      0.6 m   0.31 m/s   1.01 m/s       1.14        7 m        0 m    3.2 deg          0 295.7
+ ~cub:HOME:x4                   completed          0        3 m    0.9/min~final 22.8      1.2 m   0.46 m/s   0.92 m/s       1.15       35 m      0.2 m   ~7.2 deg          0 354.8   Δ sink 0.64->0.92, swing 15->7.2
+ Xstearman:HOME:x4              completed          0        3 m    1.2/min*takeoff 116      0.8 m   0.29 m/s   1.38 m/s       1.14       25 m      0.3 m    4.6 deg          0 328.1   Δ sink 1.03->1.38
+  cub:HOME-A5:calm              completed          0        3 m    0.8/min takeoff 14      0.6 m    0.6 m/s   0.85 m/s       1.05       22 m        0 m    3.3 deg          0   626   Δ sink 1.06->0.85
+  cub:HOME:calm:sand            completed          0        6 m    0.9/min    legs 10      0.7 m   0.32 m/s   0.83 m/s        1.1       30 m        0 m    3.5 deg          0 351.4
+  c172:HOME:calm:rh             completed          0       30 m    0.9/min   legs 6.8      2.1 m   0.67 m/s   1.16 m/s       1.09       35 m      0.1 m    2.3 deg          0 361.8
+  cub:HOME:calm:club            completed          0        6 m    1.6/min          —      0.7 m   0.36 m/s   0.86 m/s       1.11       23 m      0.3 m    2.8 deg          0 351.3
+  cub:HOME:calm:student         completed          0       10 m    4.7/min          —      0.9 m   0.43 m/s   0.83 m/s       1.14       10 m      0.3 m    0.8 deg          0 361.2   Δ sink 1.1->0.83
+  cub:HOME:calm:bush            completed          0        4 m    1.1/min          —      0.4 m   0.11 m/s   1.04 m/s       1.08        4 m        0 m    1.4 deg          0 379.8
+ ~cub:HOME:calm:hamfist         completed          0        5 m    7.7/min          —      1.2 m   0.52 m/s   0.39 m/s       1.14       -1 m      2.3 m   ~7.4 deg          0 350.9
+
+18 cells: 12 good, 3 warn, 3 bad
+wall 419 s
+  ratchet: no cell worse than pilot_baseline.json; 3 known bad, 3 warn
+GATE PILOTMATRIX: PASS
+=== SOAR ===
+the motorglider: mass 273 kg, Vs 15.1, Vbg 20.2 m/s, L/D 17.2, sinkBg 1.18 m/s, sinkMin 1.03
+S1. still air
+  ok   the sim stays finite
+  ok   flown sink 1.36 m/s at 20.6 m/s vs the sheet's 1.18 (within 25 %)
+S2. the ridge
+  the face at (8700, -5900) slope 0.247, ground 91 m, the crest 400 m east at 290 m
+  the band at 80 m over the face: (8700, -6050) ground 86 m, 3.98 m/s in the 8 m/s ridge day; the beat flies it at 206 m (2.93 m/s there against 1.18 of sink)
+  ok   both runs stay finite
+  ok   on the ridge the energy height goes 233 -> 259 m over 230 s (26 m, mean vs 0.06, mean updraft 1.51)
+  ok   with the terrain term off it goes 188 -> 66 m (-122 m, mean vs -0.47) and is down at 64 m, the surface under it 119 m (water), on the face's own 86
+  ok   and it is still flying the face (231 m, the ground under it 86)
+S3. the thermal
+  the column at (-5868, -5942) tops at 2071 m, peaks 4.75 m/s; 5.72 m/s where the glider is put in, against 1.03 of sink at Vms
+  circling at 41° and 15.4 m/s: a 27 m radius inside a 128 m core
+  ok   both runs stay finite
+  ok   it stays on the column: never more than 151 m off its axis (the core is 128)
+  ok   in the thermal it climbs 0.53 m/s (the air under it averaging 2.81)
+  ok   with the thermals off the same circle sinks -2.36 m/s - a banked turn's own polar
+  ok   the column is worth 2.89 m/s of climb
+  ok   and it GAINS 66 m in 200 s (899 -> 965) where the same circle without the columns loses 476
+  ok   the netto vario reads the AIR to -0.58 m/s of the field itself on the mean of 169 samples (the instantaneous spread 2.07: a turn's load factor is not on a wings-level polar)
+GATE SOAR: PASS
+
+──────── summary ────────
+TAILWHEEL FAIL   347.7 s
+STRIPWORKER PASS   572.0 s
+GARAGEIDS PASS   833.2 s  [2 shards]
+SKIP-AMPHIB PASS   548.8 s
+PILOTMATRIX PASS   419.4 s
+SOAR      PASS   371.8 s
+total           3092.9 s
+wall            2603.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

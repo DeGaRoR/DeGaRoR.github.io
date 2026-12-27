@@ -8,3 +8,5 @@ LINE 4/15 start 08:50:02: for n in 8 47 21 103 124; do echo '## DERIVED list:n';
 LINE 4 exit 0 | memory kills 0 | GATE lines: 5
 LINE 5/15 start 09:13:53: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CLOUDSOFT,GARAGETAPS,TREESHEETS,IMPSHARE,PAGERIG,BOOTLIFT
 LINE 5 exit 1 | memory kills 3 | GATE lines: 7
+LINE 6/15 start 10:00:07: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=GARAGEIDS,STRIPWORKER,SKIP-AMPHIB,PILOTMATRIX,SOAR,TAILWHEEL
+LINE 6 exit 1 | memory kills 0 | GATE lines: 7
