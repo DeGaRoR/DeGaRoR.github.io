@@ -1,7 +1,7 @@
-RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T23:19Z
+RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-27T23:39Z
 Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js (never committed). Card: builds/player/pa28_cherokee_2026-12-04.json (list:109).
 
-== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 29 of 32 read on both trees
+== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 30 of 32 read on both trees
    gate             after        before       note / first failing line (after; before if only before)
    PLANELISTS       PASS         PASS         
    PLANEFICHE       PASS         PASS         
@@ -32,11 +32,11 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    BRAKEDRAW        PASS         PASS         
    MISSIONFEAS      FAIL         FAIL         red on BEFORE too: the same 2 FAIL rows on both (not the change). FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
    ROUNDTRIP        FAIL         FAIL         red on BEFORE too: AFTER adds 1 FAIL row(s), drops 1 (first added: FAIL cub: the page booted and made its five trips  (exit null: )). FAIL cub: the page booted and made its five trips  (exit null: ) [a process of this run was killed (exit null: the OOM killer, both lanes up) - a retry ALONE comes; read this verdict as provisional]
-   STANDYIELD       running      FAIL         retry ALONE running [verdict from the ALONE retry; the run(s) beside the other lane: GATE STANDYIELD: FAIL (2), a process killed (exit null, OOM)]
+   STANDYIELD       FAIL         FAIL         red on BEFORE too: the same 2 FAIL rows on both (not the change). FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 10746 yields, 0 breaks (first ENGL-MNTL (fus) at 3.02 s) [verdict from the ALONE retry; the run(s) beside the other lane: GATE STANDYIELD: FAIL (2), a process killed (exit null, OOM)]
    ENGUNITS         PASS         not run yet  
    NOSELEG          FAIL         not run yet  FAIL  KEPT  PA-28 Cherokee: opened again, the cowl's gear, to the bit (largest difference 2.22e-16 m; anchor 1) [verdict from the second run (run_gates_long, 3 h timeout); the first: CUT at run_gates' 1800 s timeout, no GATE line]
    DERIVED          FAIL         not run yet  FAIL list:27 Ultralight twin on floats (the full gate, 18 shards, run_gates --jobs=2; red if any shard is red) | AFTER: the Cherokee's own row list:109: ok; the red row is list:27 Ultralight twin on floats (its stand: the stick 0.04 mm apart on/off, layers [float access]) - the same plane was DERIVED's one red on reds-b4c-8's tree too (W8, 27 Dec)
-   totals: after PASS 26 / FAIL 6 / running 1 | before PASS 25 / FAIL 5 / not run yet 3
+   totals: after PASS 26 / FAIL 7 | before PASS 25 / FAIL 5 / not run yet 3
    ORDER since 20:0xZ (Planes: the ready is cut by 07:00Z): AFTER NOSELEG to its end -> BEFORE PARKED alone -> AFTER DERIVED (--jobs=2) -> STANDYIELD / ROUNDTRIP lone retries (both trees) -> BEFORE NOSELEG, then BEFORE DERIVED, each only if it can end by 06:30Z (else "BEFORE skipped (time)": master's verdicts are known from the release battery) -> BEFORE ENGUNITS (not in the order) if time. W8's card-alone DERIVED list:109 read was dropped for time.
    DERIVED: the full gate runs, --jobs=2 (Planes' cap), one tree at a time, through tools/run_gates_long.js (a copy of run_gates.js with only its per-gate timeout raised to 3 h; no gate touched). Its shards' own GATE lines are read; the card-alone row comes first as an early read.
 
