@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 11:51Z
+# WORKER-2 status, 2026-12-27 12:11Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -9,7 +9,8 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-full4b-2**, started 21:37Z: HELD (saving mode, A0 REDS): lines 1-4 done; the rest (from line 5) resumes after 26 Dec 19:00 local; so far: 7 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4] of 6; not run yet: SNOWFLY, STOL, FLIGHTQ, ACCEPT, HOTHIGH, DMGINST, SKIS, POD, PILOTCANFLY, PETRELTRIM, FLOAT
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
-- **reds-b4c-2**, started 11:41Z: reds-b4c-2: rerun of NOCONES alone done 11:40:56; so far: 6 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 13; not run yet: ROUTE, TREEWALK, APHONEST, GEN, WINCH, AUDIO, FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN, SOFTGROUND, FREI
+- **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
+- **reds-v3c-2**, started 12:10Z: reds-v3c-2: line 3/11 done 12:11:36; so far: 1 PASS / 1 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3] of 11; not run yet: TOUR, FLIGHTSCRIPT, COMPSTEPS, TAILWHEEL, WETFX-PAGE, LINKFLEX, DERIVED (line 5), STOL, TRAILER, DMGTYRE, DMGPLOUGH, WATERDAMP, WINDRASTER, HISTPENDING, DMGCO
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1193,6 +1194,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:26 WARNING for A0 REDS: reds-tw-2 (due DONE 14:00Z) cannot make it here. b4c-2 is still on line 5/13 (the alone-reruns: CABINFAR PASS in ~40 min; COMPSTEPS running, NOCONES next), then lines 6-13, so tw-2 starts ~14:00 or later. It needs another worker if 14:00 holds. Also queued after tw-2: reds-v2r-3 (b4c/reds-v2r-3.txt from 58f4e508a, ref 4d9dceeeb)
 - 11:43 NEW ORDER (A0 REDS, Brutus-4 v3): reds-b4c-2 stops after the line it's on (line 6; lines 1-5 done, and line 5's three alone-reruns all PASS: CABINFAR, COMPSTEPS, NOCONES). reds-v2r-3 DROPPED (inside v3c). Then reds-tw-2 (twbig, 14:00Z: will be late, see above), then NEW reds-v3c-2 (a5d7d649b, b4c/reds-v3c-2.txt from d2c9f6527, 13 lines, read)
 - 11:51 reds-tw-2 STOPPED before it started (A0 REDS: covered by the v3c count): its branch gets the note the moment b4c-2's line 6 ends, and v3c-2 follows right away
+- 12:11 reds-b4c-2 STOPPED after line 6 (06f3303e8): 12 PASS / 2 FAIL / 0 NO VERDICT (FAILs: see branch; BUILT expected). reds-v3c-2 STARTED 12:10 (a5d7d649b; 11 lines), in /workspace/wtv3c
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
