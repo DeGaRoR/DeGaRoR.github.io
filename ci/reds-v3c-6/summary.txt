@@ -1,4 +1,4 @@
-RUNNING reds-v3c-6
+RUNNING reds-v3c-6: batch 1 of 12 since 2026-12-27T11:48:15Z
 BUILT (not run yet)
 COMMITHYGIENE (not run yet)
 SIMWORKER-EDGES (not run yet)
