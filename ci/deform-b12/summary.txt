@@ -1,1 +1,5 @@
-RUNNING deform-b12: started 04:00 UTC (HEAD 360a13af6e4ffa0cc05f857fcd3ba37a75bbd9be); the job's run.sh as a copy whose /tmp paths are this worker's scratch folder
+CUT or STOPPED deform-b12 (exit 127): NO VERDICT for what didn't finish
+
+
+-- WORKER-2's verdict per gate per side: only the gate's own 'GATE X: PASS/FAIL' line counts; none = NO VERDICT (rc 124 = the 2400 s timer)
+-- WORKER-2: claude/scratch-deform-b12 HEAD 360a13af6e4ffa0cc05f857fcd3ba37a75bbd9be; the run.sh copy exit 127 (0 s); end 2026-12-27T04:00:11Z; OOM kills (whole night): 0
