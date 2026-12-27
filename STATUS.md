@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-27T17:15:10Z
+2026-12-27T17:15:25Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 truexg-2c RUNNING since 15:28Z (A0 REDS, truex-g2c 7afcdc7362, all 16 gates card | master; replaces truexg-2b) / 2 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 3 then FREE; planes-wbstudy-2 not before 08:00Z / 4 then planes-dartgear-1 / 5 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 6 PARKED reds-c2-4 / 7 PARKED planes-ws657-g2 ARCHETYPES rerun / 8 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 then FREE; planes-wbstudy-2 not before 08:00Z / 3 then planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 11:03Z ws635-air-3 moved to helper 26 (free); WORKER-4 keeps ws629-1, then regroup-oo-a
-- 11:04Z helper 26 on hold (its permission check blocks resuming on another session's word after my interrupt); ws635-air-3 back on WORKER-4 after regroup-oo-a
 - 11:52Z CANCELLED before start: regroup-oo-a (Garage/A0: moved to WORKER-8; CANCELLED line pushed); ws635-air-3 and hideck-1 (World airfields/A0: moved as ws635-air-3b/hideck-1b; nothing pushed)
 - 12:40Z deform-keydiff CANCELLED before start (Deform: superseded by deform-v6 on W2); deform-dmgm moved next, ahead of undo26-1
 - ws629-1 DONE (WORKER-4, World): cook exit 0, 789 cells/789 files (4120037 B) committed; proof NO VERDICT (timeout 5400; A: TypeError PR.record is not a function; B cut); one uncapped retry queued after undo26-1
@@ -57,3 +55,4 @@ ws652-3h DROPPED 13:27Z (owner: moved to WORKER-8 as ws652-3h-w8)
 reds-v3c-4 DONE 14:00Z (6e704dd779): PASS 43 / FAIL 2 (BUILT before the build; WINGFLEX 1: arch chinook 1.12 % > 1 % NEW) / NO VERDICT 0 / SKIPPED 0; DERIVED list 53 exit 0
 reds-v3c-9b DONE 14:37Z: PASS 38 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
 truexg-2b STOPPED 15:26Z by A0 REDS (wrong list), card side ~49 min, no verdicts; replaced by truexg-2c
+truexg-2c DONE 17:14Z (a3589c505d): card = master on all 16 gates; 15 PASS both sides, UNIFY FAIL both sides with the same 5 FAIL rows (no card-only, no master-only)
