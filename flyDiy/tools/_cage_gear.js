@@ -166,9 +166,10 @@ const station = (i, name) => [name, [
   // STEER-2 (A0 27 Dec; the user: "well initialized, then a slider in the garage if required to adjust manually"): THE STEERING
   // ANGLE at full pedal, at speed (39_ground_path steerMax: the walking-pace angle stays today's, or this when larger). Ticked =
   // absent = computed from the wheelbase and the span (steerAutoDeg, the row shows it); untick to set it by hand
-  // (spec.gear.steerDeg, _cage_join). Shown ONLY under ?steer=new - live flies today's constant and a row that did nothing would
-  // confuse everyone. A steering third wheel only (a tricycle's nose, a steerable or lockable tail; not fixed, not a skid)
-  ...(i === 2 ? [['s2SteerDeg', 'steering angle at full pedal (deg)', 2, 45, 0.5,
+  // (spec.gear.steerDeg, _cage_join). REGISTERED ONLY under ?steer=new (REDS 27 Dec: live's row lists stay byte for byte - the
+  // panel, GATE PARTS, GARAGEIDS), read off the URL at load (the page's app.js sets FLYDIY_STEER later); live flies today's constant.
+  // A steering third wheel only (a tricycle's nose, a steerable or lockable tail; not fixed, not a skid)
+  ...(i === 2 && ((typeof window !== 'undefined' && window.FLYDIY_STEER === 'new') || (typeof location !== 'undefined' && /[?&]steer=new(&|$)/.test(location.search || ''))) ? [['s2SteerDeg', 'steering angle at full pedal (deg)', 2, 45, 0.5,
                   { when: P => typeof window !== 'undefined' && window.FLYDIY_STEER === 'new' && +P.s2On && Math.round(+P.s2Steer || 1) <= 2,
                     follow: () => (typeof window !== 'undefined' && typeof window.FLYDIY_STEER_AUTO === 'function' ? window.FLYDIY_STEER_AUTO() : null),
                     followTitle: 'auto - from the wheelbase and the span (the pedal-only turn about 0.8 spans wide); untick to set it by hand' }]] : []),
