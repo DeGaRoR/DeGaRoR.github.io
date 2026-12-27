@@ -1,6 +1,6 @@
 RUNNING ktx2inert-1 at [CLOUD] WORKER-9 on 7dd17e9374 - verdicts from the gates' own GATE lines; nothing skipped (node only, no gate here drives a browser or judges a wall-clock time).
 
-COMMITHYGIENE          not run yet
+COMMITHYGIENE          GATE COMMITHYGIENE: PASS
 build                  not run yet
 KTX2 --selftest        not run yet
 KTX2                   not run yet
@@ -9,4 +9,5 @@ KTX2                   not run yet
   (none yet)
 
 -- steps --
-
+step 1 start 18:06:06Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
+step 1 exit 0 18:06:07Z
