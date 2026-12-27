@@ -1,15 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T07:00:55Z (UTC)
+- updated: 2026-12-27T07:09:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: standyield2-proof HERE
-- last progress: 07:00Z REDS PD 1 DONE 79/3/0/1skip; standyield2-proof running
+- running job: truexg-3 HERE
+- last progress: 07:09Z standyield2-proof DONE; truexg-3 running (needed 13:30Z)
 - queue: ws546w-1 REST (* World · airfields; 6e8065ce5): PAUSED 22:07Z for rrf-6 with 5 of 17 done (pushed); the other 12 + base reruns after reds-tw-2
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
-standyield2-proof (* A0 REDS: _standyield_check.js @ 6a0a194780 on live e1957d192a and 689abf256a, planes 1 2 8 9 12): RUNNING HERE since 07:00Z
-truexg-3 (* A0 REDS: 9fe28289a6, part 3 of 3 = 36 gates, card | master 129e7b9ce3): after standyield2-proof, chained; NEEDED BY 13:30Z
+truexg-3 (* A0 REDS: 9fe28289a6, part 3 of 3 = 36 gates, card | master 129e7b9ce3): RUNNING HERE since 07:09Z; NEEDED BY 13:30Z
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the Brutus-4 refs are through
 (DROPPED/cancelled tonight before start: reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
@@ -158,6 +157,7 @@ engmix-5 (* Engines · heat; ef5ce6c6f): held - not auto-started; runs when the 
 - reds-plk-6 (* A0 REDS; claude/plant-look-1 7d8ae4b918; 02:22Z-04:20Z, container restart 03:46Z during L12, resumed at L12 on the same build): REDS PLK 6 DONE 49 PASS / 0 FAIL / 0 NO VERDICT / 1 SKIPPED-BROWSER (IMPSHARE); DERIVED 4 PASS / 1 FAIL; out f6ad5df5c
 - reds-tw-2: DROPPED 06:50Z before start (REDS: W10 takes it)
 - reds-pd-1 (* A0 REDS; propdisc-1 card a5cafac844; 04:21Z-07:00Z): REDS PD 1 DONE 79 PASS / 3 FAIL (DESTTO - base PASS/FAIL/PASS; PROGRAMS - base FAIL (1); CONTACT - base FAIL) / 0 NO VERDICT / 1 SKIPPED-BROWSER (DMGGLASS); out af917969d
+- standyield2-proof (* A0 REDS; 07:00Z-07:07Z): DONE live e1957d192a 4 PASS / 1 FAIL (list:12 dc3 parked 1066 yields), 689abf256a 5 PASS; all NEG rows ok; out 96d89c7ee
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
