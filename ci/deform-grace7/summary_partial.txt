@@ -1,0 +1,46 @@
+PARTIAL (P1 + eqv on the cure done; P2 and the base running) deform-grace7
+HEAD a74990388f parent 31a86fb580 solver 1f6a672692
+build rc 0 18:40:42
+  P1 gates rc 1 19:25:30
+  eqv cure 1/4 rc 0 19:32:26 67 lines
+  eqv cure 0/4 rc 0 19:33:42 67 lines
+  eqv cure 3/4 rc 0 19:39:31 67 lines
+  eqv cure 2/4 rc 0 19:40:23 67 lines
+== gates_p1.txt
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+GATE ULTRALIGHT: PASS
+  ok     NEG list:1 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (16665 yields after frame 240, first at frame 251 TW-TPT (gear, fitting))
+GATE STANDYIELD: PASS
+  ok     NEG list:2 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (49872 yields after frame 240, first at frame 247 AXLEL-S0BR (gear, fitting))
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 8290 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 8290 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+GATE STANDYIELD: FAIL (2)
+  ok     NEG list:8 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (1714 yields after frame 240, first at frame 254 S1BL-S2TL (fus, opening))
+GATE STANDYIELD: PASS
+  ok     NEG list:9 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (64320 yields after frame 240, first at frame 250 AXLEL-S0BL (gear, fitting))
+GATE STANDYIELD: PASS
+GATE DMGDRIVE: PASS
+  softShell: does not reach cruise, as built: the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+  softShell cantilever     semi  6.50 m  p3  tors  43.07 /  52.26  bend   39.4 %  doubling 1.21x
+  softShell cantilever: folds, as built (39.4 %): the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the bending net can catch the hinge (strut chords cut -> fold)
+  ok    a material built to fold does not fly the stock airframe to cruise
+GATE FLEX: PASS
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    a material built to fold does not fly the stock airframe to cruise
+GATE FLEX: PASS
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    a material built to fold does not fly the stock airframe to cruise
+GATE FLEX: PASS
+== eqv_cure_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_cure_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_cure_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_cure_3.err
+SHARD 3/4: 11 of 44 heavy jobs

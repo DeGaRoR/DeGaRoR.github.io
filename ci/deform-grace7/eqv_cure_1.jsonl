@@ -1,0 +1,67 @@
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"510bdeacf99031a0","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"acb2e842b596194a","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"5c88e07bf4bc0e54","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"510bdeacf99031a0","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"cert","m":"tilt","y":840,"b":19,"br":["WB-WF","WB-WF","WF-S0BL","WR-WB","WF-WB","WR-WB","WR-WB","WB-WR","WB-WB","WB-WB","AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR"],"h":"ececc3713b99dc20","fin":true}
+{"n":2,"f":"jodel_2026-09-20_corrected.json","c":"cert","m":"crash","y":1896,"b":9,"br":["AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR"],"h":"142ef25170114107","fin":true}
+{"n":11,"f":"camel_2026-10.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"550539f19cd5b0c7","fin":true}
+{"n":11,"f":"camel_2026-10.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"2a354978e67e0db4","fin":true}
+{"n":11,"f":"camel_2026-10.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"b3034e3bb5d294fc","fin":true}
+{"n":11,"f":"camel_2026-10.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"550539f19cd5b0c7","fin":true}
+{"n":11,"f":"camel_2026-10.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"2a354978e67e0db4","fin":true}
+{"n":11,"f":"camel_2026-10.json","c":"cert","m":"crash","y":366,"b":0,"br":[],"h":"d896b0a24110bfc6","fin":true}
+{"n":53,"f":"ruckus_std_2026-11-09.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"cdf52908fc8395b1","fin":true}
+{"n":53,"f":"ruckus_std_2026-11-09.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"b2a0fe4345963198","fin":true}
+{"n":53,"f":"ruckus_std_2026-11-09.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"0f7a37b6104e8637","fin":true}
+{"n":53,"f":"ruckus_std_2026-11-09.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"cdf52908fc8395b1","fin":true}
+{"n":53,"f":"ruckus_std_2026-11-09.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"b2a0fe4345963198","fin":true}
+{"n":53,"f":"ruckus_std_2026-11-09.json","c":"cert","m":"crash","y":189,"b":0,"br":[],"h":"c834e5b5e3169236","fin":true}
+{"n":61,"f":"electric_trainer.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"5c3fbbab2ff49e58","fin":true}
+{"n":61,"f":"electric_trainer.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"e91630c58757395e","fin":true}
+{"n":61,"f":"electric_trainer.json","c":"raw","m":"crash","y":14,"b":0,"br":[],"h":"77bff2fe6b651b0f","fin":true}
+{"n":61,"f":"electric_trainer.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"5c3fbbab2ff49e58","fin":true}
+{"n":61,"f":"electric_trainer.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"e91630c58757395e","fin":true}
+{"n":61,"f":"electric_trainer.json","c":"cert","m":"crash","y":2277,"b":15,"br":["AXLEL-AXLER","AXLEL-S0BL","AXLEL-S1BL","AXLEL-S0BR","AXLER-S0BR","AXLER-S1BR","AXLER-S0BL","AXLEL-S0TL","AXLER-S0TR","TW-S0BL","TW-S0BR","TW-MNTBL","TW-MNTBR","TW-S1BL","TW-S1BR"],"h":"2a2f128c83645309","fin":true}
+{"n":13,"f":"stol_cub_showcase.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"493f9fefa28d142b","fin":true}
+{"n":13,"f":"stol_cub_showcase.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"c0ea74a9b8c82829","fin":true}
+{"n":13,"f":"stol_cub_showcase.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"99a4634b5f97bb6e","fin":true}
+{"n":13,"f":"stol_cub_showcase.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"493f9fefa28d142b","fin":true}
+{"n":13,"f":"stol_cub_showcase.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"c0ea74a9b8c82829","fin":true}
+{"n":13,"f":"stol_cub_showcase.json","c":"cert","m":"crash","y":798,"b":0,"br":[],"h":"121ce4b655506073","fin":true}
+{"n":22,"f":"flydiy-build (4).json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"e5128c308a71b010","fin":true}
+{"n":22,"f":"flydiy-build (4).json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"018226b68137311d","fin":true}
+{"n":22,"f":"flydiy-build (4).json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"cb2f50980d61236e","fin":true}
+{"n":22,"f":"flydiy-build (4).json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"e5128c308a71b010","fin":true}
+{"n":22,"f":"flydiy-build (4).json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"018226b68137311d","fin":true}
+{"n":22,"f":"flydiy-build (4).json","c":"cert","m":"crash","y":2273,"b":6,"br":["TW-S0BL","TW-S0BR","TW-MNTBL","TW-MNTBR","TW-S1BL","TW-S1BR"],"h":"96812eb0e3a947e8","fin":true}
+{"n":85,"f":"archaeopteryx_2026-11-10.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"03a22e5a77e579d1","fin":true}
+{"n":85,"f":"archaeopteryx_2026-11-10.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"9df2d79efa99bac0","fin":true}
+{"n":85,"f":"archaeopteryx_2026-11-10.json","c":"raw","m":"crash","y":2609,"b":0,"br":[],"h":"5fef06625500729d","fin":true}
+{"n":85,"f":"archaeopteryx_2026-11-10.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"03a22e5a77e579d1","fin":true}
+{"n":85,"f":"archaeopteryx_2026-11-10.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"9df2d79efa99bac0","fin":true}
+{"n":85,"f":"archaeopteryx_2026-11-10.json","c":"cert","m":"crash","y":2609,"b":0,"br":[],"h":"5fef06625500729d","fin":true}
+{"n":103,"f":"christen_eagle_2026-12-04.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"5e426ec8ca8df535","fin":true}
+{"n":103,"f":"christen_eagle_2026-12-04.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"f8b5887507f238a2","fin":true}
+{"n":103,"f":"christen_eagle_2026-12-04.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"80172355f6e93c7c","fin":true}
+{"n":103,"f":"christen_eagle_2026-12-04.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"5e426ec8ca8df535","fin":true}
+{"n":103,"f":"christen_eagle_2026-12-04.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"f8b5887507f238a2","fin":true}
+{"n":103,"f":"christen_eagle_2026-12-04.json","c":"cert","m":"crash","y":10869,"b":13,"br":["WF-WF","WB-WF","WF-WF","WR-WR","WF-WR","WF-WF","WR-WR","WR-WR","AXLEL-AXLER","AXLER-ENGR","AXLER-S0BR","AXLER-ENGL","AXLER-S0TR"],"h":"a3a38a3a2038c04f","fin":true}
+{"n":107,"f":"chinook_stol_2026-12-04.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"84ae01dedf5cf76f","fin":true}
+{"n":107,"f":"chinook_stol_2026-12-04.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"5463c764b09d7eab","fin":true}
+{"n":107,"f":"chinook_stol_2026-12-04.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"d083dc6b2d28abab","fin":true}
+{"n":107,"f":"chinook_stol_2026-12-04.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"84ae01dedf5cf76f","fin":true}
+{"n":107,"f":"chinook_stol_2026-12-04.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"5463c764b09d7eab","fin":true}
+{"n":107,"f":"chinook_stol_2026-12-04.json","c":"cert","m":"crash","y":0,"b":0,"br":[],"h":"d083dc6b2d28abab","fin":true}
+{"n":123,"f":"blue_plane_2026-12-20.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"42984ac92ad97b08","fin":true}
+{"n":123,"f":"blue_plane_2026-12-20.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"00516224247b6c9c","fin":true}
+{"n":123,"f":"blue_plane_2026-12-20.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"b1f6985aaa0aa4bc","fin":true}
+{"n":123,"f":"blue_plane_2026-12-20.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"42984ac92ad97b08","fin":true}
+{"n":123,"f":"blue_plane_2026-12-20.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"00516224247b6c9c","fin":true}
+{"n":123,"f":"blue_plane_2026-12-20.json","c":"cert","m":"crash","y":7299,"b":0,"br":[],"h":"1f934e8261632cdf","fin":true}
+{"n":128,"f":"twin_otter_v2_2026-12-24.json","c":"raw","m":"stand","y":8290,"b":0,"br":[],"h":"9413600fda8aa4fc","fin":true}
+{"n":128,"f":"twin_otter_v2_2026-12-24.json","c":"raw","m":"tilt","y":13863,"b":0,"br":[],"h":"69f207da00dd6bad","fin":true}
+{"n":128,"f":"twin_otter_v2_2026-12-24.json","c":"raw","m":"crash","y":12810,"b":12,"br":["ENGL-WR","ENGL-WR","ENGL-MNTL","CGE-WF","CGE-WR","CGE-WR","ENGR-WR","ENGR-WR","ENGR-MNTR","CGE-WF","CGE-WR","CGE-WR"],"h":"e738744a6a1d1826","fin":true}
+{"n":128,"f":"twin_otter_v2_2026-12-24.json","c":"cert","m":"stand","y":8290,"b":0,"br":[],"h":"9413600fda8aa4fc","fin":true}
+{"n":128,"f":"twin_otter_v2_2026-12-24.json","c":"cert","m":"tilt","y":13863,"b":0,"br":[],"h":"69f207da00dd6bad","fin":true}
+{"n":128,"f":"twin_otter_v2_2026-12-24.json","c":"cert","m":"crash","y":14415,"b":10,"br":["ENGL-WR","ENGL-WR","ENGL-MNTL","CGE-WR","CGE-WR","ENGR-WR","ENGR-WR","ENGR-MNTR","CGE-WR","CGE-WR"],"h":"9224d1d071d812f2","fin":true}
+{"done":true,"shard":" [shard 1/4]"}
