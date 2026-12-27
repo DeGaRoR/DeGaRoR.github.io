@@ -1,0 +1,8 @@
+JOB reds-v3c-10b - tree a5d7d649bee8e0d25db41dbf9ed3c306165183da (claude/ci-input-brutus4-3), list b4c/reds-v3c-10b.txt at c7e3fb966b; node v22.24.0
+line 01 exit 0
+
+GATE verdicts:
+
+FAIL rows (verbatim):
+
+time tables:
