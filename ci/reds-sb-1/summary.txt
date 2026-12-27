@@ -1,4 +1,4 @@
-RUNNING reds-sb-1 on WORKER-4: line 05 of 8 done; so far PASS 13 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-sb-1 on WORKER-4: line 06 of 8 done; so far PASS 18 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -17,11 +17,11 @@ FLOWNBAKE                GATE FLOWNBAKE: PASS   [line05.log]
 GAUGECULL                GATE GAUGECULL: PASS   [line05.log]
 GPSFACE                  GATE GPSFACE: PASS   [line05.log]
 HULL                     GATE HULL: PASS   [line05.log]
-HYDRODYN                 (not run yet)
-LIGHT                    (not run yet)
-PANEL                    (not run yet)
-PANELGEAR                (not run yet)
-PANELRULES               (not run yet)
+HYDRODYN                 GATE HYDRODYN: PASS   [line06.log]
+LIGHT                    GATE LIGHT: PASS   [line06.log]
+PANEL                    GATE PANEL: PASS   [line06.log]
+PANELGEAR                GATE PANELGEAR: PASS   [line06.log]
+PANELRULES               GATE PANELRULES: PASS   [line06.log]
 RADIALDIV                (not run yet)
 RECDIVERGE               (not run yet)
 RPM                      (not run yet)
