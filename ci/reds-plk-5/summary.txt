@@ -1,4 +1,4 @@
-PAUSED reds-plk-5 (2026-12-27T03:51:54Z) during line 10 of 14 (the container restarted ~03:51Z; EDITFAST PASS, EDITFASTEQ cut); noseanchor-3 runs first (A0 REDS' order), then line 10 runs again whole and the rest in the same worktree right after it.
+DROPPED reds-plk-5 (2026-12-27T08:55:32Z, WORKER-6) on * A0 REDS' word: plant-look is merged, so its count is in the Brutus-4 merged count (reds-b4c). Lines 1-9 of 14 ran whole (below); line 10 was cut by a container restart at ~03:51Z; lines 11-14 never ran.
 SIMWORKER-PAGE PASS
 DESTTO FAIL [3 shards: PASS,FAIL,PASS] | FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
 ARCHETYPES FAIL [4 shards: PASS,PASS,FAIL,PASS] | FAIL   Caravan-alike: the circuit completes — null (+2 more FAIL rows in G5.log)
