@@ -1,9 +1,9 @@
 RUNNING w15up-1
-HEAD 
-line 1 (l1_build.log): (not yet / running)
+HEAD df255e9aa866dad138725820935a5d49e2a65b1f
+line 1 (l1_build.log): [WORKER-5] exit 0 at 19:55:58Z
 line 2 (l2_fly.log): (not yet / running)
 line 3 (l3_fly_mastercore.log): (not yet / running)
-build: 
+build: build f3b39b28e74e (575 named inputs), 2608 ms
 
 == l2_fly.log: its verdict lines (every line that is not a 1 s profile row; the profile rows are in the log)
 
