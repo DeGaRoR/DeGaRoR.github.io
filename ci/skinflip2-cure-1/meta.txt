@@ -1,0 +1,5 @@
+JOB skinflip2-cure-1 (* Livery via * A0 REDS, for the 28 Dec trial); out claude/ci-results-skinflip2-cure-1
+start 2026-12-27T19:30:11Z; RUNNING
+A: fresh detached worktree at 55862bcbbdc6e15c62f495d80f918588eb48a7b2 (claude/ready/skinflip-2); git rev-parse HEAD = 55862bcbbdc6e15c62f495d80f918588eb48a7b2 or stop; cd flyDiy; node tools/build.js (never committed); node tools/run_gates.js --no-build --jobs=2 --verbose --only=FLOWNBAKE,SKINMAT,PARKED,ATMO,RAIN,SKIN,PHONEFX,ASSETS,BUILD,TAILSKIN,LIVERYREACH,LIVERY,LIVERYSET,LIVERYTEXT,LIVERYSTICKERS,LIVERYSTROKE,LIVERY10,WEATHER,EDBUGS,BENCH,PARTS,DESIGN,FLOATLETTERS,WINGSTRUCT,PODEDITOR,PANEL,PROGRAMS,GFX,DMGSKIN,MATONCE,PLANETHUMB (a_gates.log); a gate killed or without a GATE line: once more alone --jobs=1 (a_rerun_<G>.log, A0 rule 3)
+B: each gate that FAILED (or gave no verdict) on A, rerun ALONE (one run_gates call each, --jobs=2) on master d33acdc92add8539aa7f694afcf668b2d31b4bf0, own fresh worktree, built (b_<G>.log)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
