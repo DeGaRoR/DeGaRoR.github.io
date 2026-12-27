@@ -1,0 +1,23 @@
+=== BEACON ===
+=== BEACON ===
+  ok    the flash law is lifted from _cage_light.js
+  ok    the beacon declares a rotation rate
+  ok    and it is a sane one for the type (20..90 rpm, got 45)
+  ok    at 45 rpm there is one flash per revolution (6 in 8 s, expected 6)
+  ok    at 30 rpm there is one flash per revolution (4 in 8 s, expected 4)
+  ok    at 90 rpm there is one flash per revolution (12 in 8 s, expected 12)
+  ok    four observers a quarter turn apart see the flash at four different moments (0.75, 0.50, 0.25, 0.00 turns)
+  ok    and each of them sees a full-brightness flash (1.00, 1.00, 1.00, 1.00)
+  ok    the beam points at the observer at the moment of the flash (8 bearings, within 2 degrees)
+  ok    it is bright for a short part of the turn (8.0% above half)
+  ok    the dome never goes black (floor 0.120)
+  ok    an observer directly above the beacon sees no sweep, only the dome
+  ok    rpm 0 holds the phase still (no flash)
+GATE BEACON: PASS
+
+──────── summary ────────
+BEACON    PASS     0.1 s
+total              0.1 s
+wall               0.1 s  (jobs 2)
+
+BATTERY: PASS
