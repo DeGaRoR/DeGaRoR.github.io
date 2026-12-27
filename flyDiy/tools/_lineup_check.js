@@ -47,6 +47,26 @@ const rwy = a => { const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
 const noseHdg = sim => { const [xA] = sim.axes(); return Math.atan2(-xA[2], -xA[0]); };
 const wrap = a => a - 2 * Math.PI * Math.round(a / (2 * Math.PI));
 const cgOverGround = (sim, W) => { const c = sim.cgPos(); return c[1] - W.terrainH(c[0], c[2]); };
+// PILOT-REDS (22 Dec; A0's call, via the Pilot coordinator: "measure the rest height against the ground under the wheels at rest,
+// not against the strip's nominal plane. The strip stays bumpy (user rule). Keep the same tolerance and write the reason in the
+// gate"): THE REST HEIGHT IS THE CG OVER THE GROUND THE WHEELS STAND ON. cgOverGround read the terrain at the CG's own point, so
+// a bumpy strip's wave under the CG between the wheels read as the gear: Jolene's w18 (the backtrack pose, first reached by
+// PILOT-REDS) read +12.0 cm with the gear at rest - the CG over the mains' ground 1.135 m at the spawn, 1.140 at the roll, the
+// terrain at the CG +-6 cm between the two. Here: the plane through the ground under each wheel (the mains and refs.tw - the
+// tail or nose wheel, wheelGap's own set) read at the CG's x, z; the same 6 cm bar
+const cgOverGear = (sim, def, W) => {
+  const c = sim.cgPos(), ids = (def.refs.mains || []).concat(def.refs.tw != null && def.refs.tw >= 0 ? [def.refs.tw] : []);
+  const P = ids.map(i => [sim.p[i * 3], sim.p[i * 3 + 2], W.terrainH(sim.p[i * 3], sim.p[i * 3 + 2])]);
+  if (P.length < 3) return cgOverGround(sim, W);
+  // the least-squares plane y = a + b x + d z through the wheels' ground (exact through three)
+  const n = P.length, mx = P.reduce((s, q) => s + q[0], 0) / n, mz = P.reduce((s, q) => s + q[1], 0) / n, my = P.reduce((s, q) => s + q[2], 0) / n;
+  let sxx = 0, sxz = 0, szz = 0, sxy = 0, szy = 0;
+  for (const [x, z, y] of P) { const dx = x - mx, dz = z - mz, dy = y - my; sxx += dx * dx; sxz += dx * dz; szz += dz * dz; sxy += dx * dy; szy += dz * dy; }
+  const det = sxx * szz - sxz * sxz;
+  if (!(Math.abs(det) > 1e-9)) return cgOverGround(sim, W);
+  const b = (sxy * szz - szy * sxz) / det, d = (szy * sxx - sxy * sxz) / det;
+  return c[1] - (my + b * (c[0] - mx) + d * (c[2] - mz));
+};
 const wheelGap = (sim, def, W) => {
   const ids = def.refs.mains.concat(def.refs.tw != null && def.refs.tw >= 0 ? [def.refs.tw] : []);
   let lo = Infinity, all = Infinity;
@@ -84,7 +104,7 @@ function poseFor(def, W, a, site) {
       const v = sim.cgVel(); still = Math.hypot(v[0], v[1], v[2]) < 0.005 ? still + 1 : 0;
       if (i >= 179 && still >= 30) break;
     } }
-  return { pose: ap.lineupPose(), restH: cgOverGround(sim, W), sim };
+  return { pose: ap.lineupPose(), restH: cgOverGear(sim, def, W), sim };
 }
 // skip: a fresh reset onto the pose, a fresh pilot on the hold; `doctor` bends the placement (selftest)
 function skipTo(def, W, a, site, pose, doctor) {
@@ -120,7 +140,7 @@ function oneStrip(def, W, a, tag, doctor) {
     if (ap.phase === 'ROLL') {
       const c = sim.cgPos();
       roll = { t: s / 60, cr: R.cr(c[0], c[2]), e: Math.abs(wrap(noseHdg(sim) - pose.hdg)), x: c[0], z: c[2] };
-      onRoll = sim.wheelsOnGround(); hRoll = cgOverGround(sim, W);
+      onRoll = sim.wheelsOnGround(); hRoll = cgOverGear(sim, def, W);
     }
   }
   // straight to the hold: DEPART hands over to STOP / HOLD and HOLD to ROLL - no taxi, no line-up turn, no replan
@@ -130,7 +150,7 @@ function oneStrip(def, W, a, tag, doctor) {
     check(Math.abs(roll.cr) < 2.5 && roll.e < 6 / 57.3, tag + 'the roll begins lined up (< 2.5 m, < 6 deg)',
           roll.cr.toFixed(2) + ' m, ' + (roll.e * 57.3).toFixed(1) + ' deg');
     check(onRoll >= 2, tag + 'on its wheels when the roll begins', onRoll + ' contacts');
-    check(Math.abs(hRoll - P.restH) < 0.06, tag + 'the gear at rest height (the CG over the ground as on its stand)',
+    check(Math.abs(hRoll - P.restH) < 0.06, tag + 'the gear at rest height (the CG over the ground under its wheels, as on its stand)',
           (hRoll - P.restH >= 0 ? '+' : '') + ((hRoll - P.restH) * 100).toFixed(1) + ' cm');
   }
   check(maxVy < 0.35, tag + 'no drop and no bounce after the first second', maxVy.toFixed(2) + ' m/s');
