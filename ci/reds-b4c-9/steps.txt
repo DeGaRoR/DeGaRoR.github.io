@@ -19,3 +19,5 @@ line 02 start 11:20:37Z: node -e "const f=require('fs');const a=f.readFileSync('
 line 02 exit 0 11:20:37Z
 line 07 start 11:20:39Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGHULL,COOKRETRY,BENCHTORN,COVERIDLE,INTROSCENE,PHONELAND
 line 07 exit 0 11:35:26Z
+line 08 start 11:35:29Z: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=VIEW,PILOTACT,PANELRULES,ROUGHWHEEL,NAMES,DASH
+line 08 exit 0 11:43:26Z

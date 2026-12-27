@@ -1,0 +1,138 @@
+[run_gates] 0/6 jobs done · running PILOTACT 30 s
+[run_gates] 0/6 jobs done · running PILOTACT 60 s
+[run_gates] 0/6 jobs done · running PILOTACT 90 s
+[run_gates] 0/6 jobs done · running PILOTACT 120 s
+[run_gates] 0/6 jobs done · running PILOTACT 150 s
+[run_gates] 0/6 jobs done · running PILOTACT 180 s
+[run_gates] 0/6 jobs done · running PILOTACT 210 s
+=== PILOTACT ===
+PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798371329114.js
+  ok stock:HOME:calm:stand       completed 440.7 s · sink 0.62 · 1.19 Vs · aim 73 · swing 0.5
+  ok c172:HOME:calm:stand        completed 405.9 s · sink 1.16 · 1.09 Vs · aim 35 · swing 2
+  ok ../builds/cessna172r_2026-11-08.json:HOME:calm:standcompleted 416.5 s · sink 1.13 · 1.09 Vs · aim 45 · swing 2.3
+
+cell                              outcome go-arounds  overshoot   roll rev    ctl rev  slope rms  speed rms       sink       V/Vs        aim        off      swing  reversals   t
+  stock:HOME:calm:stand         completed          0        8 m    0.9/min  taxi 17.2        1 m   0.25 m/s   0.62 m/s       1.19       73 m      0.1 m    0.5 deg          0 440.7
+  c172:HOME:calm:stand          completed          0       16 m    0.6/min  taxi 16.8      2.1 m   0.66 m/s   1.16 m/s       1.09       35 m      0.6 m      2 deg          0 405.9
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand  completed          0       10 m    0.5/min  taxi 19.4      2.2 m   0.66 m/s   1.13 m/s       1.09       45 m      0.4 m    2.3 deg          0 416.5
+
+3 cells: 3 good, 0 warn, 0 bad
+wall 223 s
+  stock:HOME:calm:stand                                taxi 4.8/17.2  takeoff 4/10  climb 0/0  legs 6/10  downwind 0.4/0.4  base 2/6  final 0.6/1.9  landing 0/0
+  c172:HOME:calm:stand                                 taxi 0/16.8  takeoff 0/7.9  climb 0/0  legs 2.7/6.9  downwind 0.5/0.5  base 3.6/3.6  final 1.1/3.3  landing 2/2
+  ../builds/cessna172r_2026-11-08.json:HOME:calm:stand taxi 0/19.4  takeoff 1.4/2.8  climb 0/0  legs 4.3/7.1  downwind 0.5/0.5  base 1.3/3.8  final 1.1/3.3  landing 0/0
+GATE PILOTACT: PASS
+[run_gates] 1/6 jobs done · running PANELRULES 17 s, ROUGHWHEEL 17 s
+[run_gates] 1/6 jobs done · running PANELRULES 47 s, ROUGHWHEEL 47 s
+[run_gates] 1/6 jobs done · running PANELRULES 77 s, ROUGHWHEEL 77 s
+[run_gates] 1/6 jobs done · running PANELRULES 107 s, ROUGHWHEEL 107 s
+[run_gates] 2/6 jobs done · running PANELRULES 137 s, NAMES 4 s
+=== VIEW ===
+ok     the editor shows 19 controls that draw the build
+  ok     every display control is either neutralised or exempt
+  ok     no control is both neutralised and exempt
+  ok     no control is neutralised twice
+  ok     every decided control is one the editor really shows, or says why not
+  ok     and a control marked as not offered really is not in the rail
+  ok     and it says WHY it is not offered
+  ok     every neutralised control has a get, a set and a constant neutral
+  ok     the editor declares its quick actions
+  ok     every quick action presses a row the rail also offers
+  ok     and one that presses no row says what state it drives, and why
+  ok     every exemption carries its reason
+  ok     the capture forces the WHOLE table to its neutrals, not named knobs
+  ok     ...and puts the whole table back
+  ok     ...in a finally AROUND the whole capture, so a throw cannot strand the builder in a neutralised view
+  ok     the capture asks for the neutral state
+  ok     ...and NEVER restores inside itself — that is where the prop pivot was read out of a scene that had already been put back
+
+14 controls neutralised, 7 exempt, over 19 the editor shows
+GATE VIEW: PASS
+=== ROUGHWHEEL ===
+the Cub (list:1), its main wheels changed; one of the strip's stones under each main 6 m ahead, from rest at a fixed
+  throttle: the share of its speed a wheel keeps over the stone, and the CG's peak vertical acceleration there (m/s^2)
+  stone, throttle         0.15 m standard           0.22 m standard (built)   0.30 m standard           0.36 m tundra             
+  15 cm, 0.3              STOPPED                   keeps 39 %, jolt 7.3      keeps 52 %, jolt 5.3      keeps 69 %, jolt 3.5      
+  20 cm, 0.4              keeps 39 %, jolt 11.7     keeps 57 %, jolt 13.3     keeps 67 %, jolt 9.2      keeps 78 %, jolt 8.2      
+  15 cm, 0.3 OLD LAW      keeps 82 %, jolt 9.1      keeps 78 %, jolt 10.0     keeps 73 %, jolt 11.7     keeps 72 %, jolt 11.3     
+  a 10 m/s taxi over a row of 15 cm stones: the CG's peak vertical acceleration and the gear's peak strain
+    0.15 m standard           16.6 m/s^2, 9.86 %
+    0.22 m standard (built)   17.1 m/s^2, 9.36 %
+    0.30 m standard           18.2 m/s^2, 8.30 %
+    0.36 m tundra             13.6 m/s^2, 8.50 %
+  the strip's own field (STRIP_MICRO chaos 0.8, seed 9), a 10 m/s taxi of 380 m:
+    0.15 m standard           41 s, jolt 8.6 m/s^2, gear 6.98 %; the cams read the ground 49.0 times a frame, the solver 14040 us a frame
+    0.36 m tundra             41 s, jolt 8.6 m/s^2, gear 6.88 %; the cams read the ground 77.0 times a frame, the solver 18111 us a frame
+  (133 s)
+GATE ROUGHWHEEL: PASS
+[run_gates] 4/6 jobs done · running NAMES 34 s, DASH 19 s
+[run_gates] 4/6 jobs done · running NAMES 64 s, DASH 49 s
+[run_gates] 4/6 jobs done · running NAMES 94 s, DASH 79 s
+=== NAMES ===
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:582: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 3:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  caught 6 a new strip of the editor, not named yet (6 the runway w99 ("strip 33" in the record) has no name in the table (01_names.js fields))
+  caught 6 a runway named by its id (6 the runway w11 is named by an id: "w11")
+  caught 6 a runway carrying the editor's number (6 the runway w11 carries the editor's number, not a name: "strip 20")
+  caught 6 two runways with one name (6 the contract fields name w11 "Cabin Lake Meadow", the table "The Ridge")
+  caught 6 the map a name behind the table (6 the map names w12 "Ridge Strip", the table "The Ridge")
+  caught 7 the autopilot prints the field id (7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3"))
+  caught 7 the autopilot prints the plot id (7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)"))
+  caught 7 the loading screen prints the strip id (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the loading screen adds the builder's word ("Cove Land (coarse)") (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the empty stand prints the hangar id (7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2"))
+  caught 7 a fallback to the raw id (7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id))
+  caught 7 a job lands at the hill (7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate waits at Ridgeback.")
+  caught 8 the old radio line back on the air (8 the station plays the held line wx.softStrip.1)
+  caught 8 another line of the radio names the old town (8 the radio speaks an old name (wx.softStrip.2: Metlakatla): "The Metlakatla strips will be mushy after the rain, so mind your wheels.")
+  caught 8 the line recorded again, its hold left (8 the held line wx.softStrip.1 names nothing old any more: take it off radio_talk.js HELD)
+  caught 7 a line of the story says HOME (7 src/core/79_story.js:485 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the s)
+  caught 7 the hangar refusal prints its id (7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet")
+  green  a real name in a COMMENT (never shown)
+  selftest: 28 of 28 as they must be
+(120.9 s)
+GATE NAMES: PASS
+=== DASH ===
+cub: plate bottom -0.127 m, feet -0.127 m, forward edge 2.298 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  jodel: plate bottom 0.009 m, feet 0.009 m, forward edge 2.607 m; skin: box 58 @ 25.7 mm, arch 0 @ 0 mm
+  cessna172r: plate bottom -0.015 m, feet -0.015 m, forward edge 2.455 m; skin: box 116 @ 19 mm, arch 48 @ 9.3 mm
+  ls4 (birth): plate bottom -0.025 m, feet -0.296 m, forward edge 2.018 m; skin: box 0 @ 0 mm, arch 0 @ 0 mm
+  chinook (birth): plate bottom -0.170 m, feet -0.170 m, forward edge 2.823 m; skin: box 54 @ 8.1 mm, arch 0 @ 0 mm
+  cub tanks: box nose 37 L 1 pts / arch nose 37 L 0 pts
+  jodel tanks: box nose 45 L 1 pts / arch nose 45 L 0 pts
+83 checks
+GATE DASH: PASS
+=== PANELRULES ===
+cub_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost []
+  jodel_2026-09-20_corrected: v1 12d/12s/0g lost []  v2 12d/12s/0g lost [] two-seat
+  cessna172r_2026-11-08: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat
+  cessna_stol_2026-12-07: v1 10d/13s/2g lost []  v2 10d/13s/2g lost [] two-seat
+  cessna172r+navigator: v1 18d/13s/1g lost []  v2 18d/13s/1g lost [] two-seat
+  dc3_2026-10: v1 18d/13s/0g lost []  v2 18d/13s/0g lost [] two-seat wide
+  cessna172r+engine selector: v1 18d/14s/0g lost []  v2 18d/14s/0g lost [] two-seat
+  ran in 145.2 s
+GATE PANELRULES: PASS
+
+──────── summary ────────
+PILOTACT  PASS   222.9 s
+VIEW      PASS     0.1 s
+ROUGHWHEEL PASS   133.2 s
+NAMES     PASS   121.0 s
+DASH      PASS   102.7 s
+PANELRULES PASS   148.2 s
+total            728.1 s
+wall             477.1 s  (jobs 2)
+
+BATTERY: PASS
