@@ -1,7 +1,7 @@
 RUNNING reds-rc-1: batch 4 of 13 since 2026-12-27T02:17:05Z
-WATERRAMP (not run yet)
-BENCH (not run yet)
-BOATLAB (not run yet)
+WATERRAMP PASS
+BENCH PASS
+BOATLAB PASS
 CTXRESTORE (not run yet)
 SKIS (not run yet)
 NEWPLANE (not run yet)
@@ -15,4 +15,4 @@ FLOATKIT (not run yet)
 CARDESC (not run yet)
 PICFRESH (not run yet)
 
-totals: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 15 of 15
+totals: PASS 3 / FAIL 0 / NO VERDICT 0 / SKIPPED 0 / not run yet 12 of 15
