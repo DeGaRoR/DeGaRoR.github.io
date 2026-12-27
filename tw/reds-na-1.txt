@@ -1,0 +1,11 @@
+# JOB reds-na-1: ref=a864e8594670e899203e6b4b540c3af4a6f8588f cmd= (planes-noseanchor-1 BRANCH side only, base = the Brutus-3 count: NOSELEG + the gates that read _cage_gear/_cage_gen/_cage_parts/60_gen_spec + gear, damage, tail-wheel families + DERIVED; BUILD first)
+node tools/build.js   # testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 1 53 17 58 113 2 54 18 97 123 8 47 21 103 124; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCOMPOSITE,DMGCRASHUI,DMGDAMP,DMGDETERMINISM,DMGDRIVE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGMEMBERS,DMGNOSE,DMGNOSEOVER,DMGOCCUPANT,DMGPLOUGH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FIN,FIT,FLOATKIT,FLOATLETTERS,FLOATS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,NODUMMY,OBSTACLE,ONEWAYLAND,PANEL
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHOULDER,SIMWORKER,SIMWORKER-FLOAT,SKIN,SKINMAT
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTER,STOL,STRIPGROUND,SUBSTEP,SURF

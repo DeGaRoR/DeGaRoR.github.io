@@ -1,0 +1,14 @@
+# JOB reds-na-2: ref=a864e8594670e899203e6b4b540c3af4a6f8588f cmd= (planes-noseanchor-1 BRANCH side only, base = the Brutus-3 count: NOSELEG + the gates that read _cage_gear/_cage_gen/_cage_parts/60_gen_spec + gear, damage, tail-wheel families + DERIVED; BUILD first)
+node tools/build.js   # testing only, NEVER commit the build
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+for n in 9 50 22 104 125 10 61 23 105 126 11 7 27 106 128; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ANGLEDLEG,ARCHETYPES,BATTPLACE,BENCHREPORT,BRAKEDRAW
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGFABRIC,DMGFALL,DMGFLOATTO,DMGGEAR,DMGGLASS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGPOD,DMGSCAR,DMGSCUFF,DMGSETTLE,DMGSKIN
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENGCONFIG,ENGINEDIALS,ENGINELESS,ENGN,ENGUNITS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATSCLASSIC,FLOATSCLASSIC-WATER,FRAMES,GEARFALL,GEOPARITY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HITBOX,HULL,IDLEPROP,KNIFE,LIGHTWING
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PANELGEAR,PARKED,PARKING,PARTS,PHONELAND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKIP-AMPHIB,SKIS,SKISARDENT,SKISEL,SKISFLY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WALKSKIP,WATERTANK,WHEELSIZE,WILGAGEAR
