@@ -1,1 +1,36 @@
 STANDYIELD: 8 listed planes (the player lists, files present, not rides)
+  ok     list:114 aftBlade.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first CGE-WR (fus, fitting) at 12.9 s)
+  ok     list:114 aftBlade.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:114 aftBlade.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first CGE-WR (fus, fitting) at 12.9 s)
+  ok     NEG list:114 with every node 8x its mass from frame 240 (its certificate as stamped): the row sees it overloaded at rest (39089 yields after frame 240, first at frame 528 S0BR-S1BR (fus))
+  ok     list:115 seawind.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [raw]: a normal landing (1.0 m/s sink at V_S0 23.77 m/s) - 0 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 12.92 s)
+  ok     list:115 seawind.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:115 seawind.json [certificate]: a normal landing (1.0 m/s sink at V_S0 23.77 m/s) - 0 yields, 0 breaks (first HTL-S6BL (tail, fitting) at 12.92 s)
+  ok     list:116 pylonTractor.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.96 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.03 s)
+  ok     list:116 pylonTractor.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:116 pylonTractor.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.96 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.03 s)
+  FAIL   list:117 be103.json [raw]: parked 12 s from its spawn - 9772 yields, 0 breaks (first CGE-S3BL (fus, fitting) at 0.2 s)
+  ok     list:117 be103.json [raw]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first ENGL-S3BL (fus, fitting) at 12.02 s)
+  FAIL   list:117 be103.json [certificate]: parked 12 s from its spawn - 9772 yields, 0 breaks (first CGE-S3BL (fus, fitting) at 0.2 s)
+  ok     list:117 be103.json [certificate]: a normal landing (1.0 m/s sink at V_S0 25.67 m/s) - 0 yields, 0 breaks (first ENGL-S3BL (fus, fitting) at 12.02 s)
+  ok     list:118 tandem.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.27 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.02 s)
+  ok     list:118 tandem.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:118 tandem.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.27 m/s) - 0 yields, 0 breaks (first ENGL-S0TL (fus, fitting) at 12.02 s)
+  ok     list:119 rodBoat.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [raw]: a normal landing (1.0 m/s sink at V_S0 19.15 m/s) - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:119 rodBoat.json [certificate]: a normal landing (1.0 m/s sink at V_S0 19.15 m/s) - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [raw]: a normal landing (1.0 m/s sink at V_S0 22.06 m/s) - 0 yields, 0 breaks (first CGE-WF (fus, fitting) at 12.02 s)
+  ok     list:120 twoStep.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:120 twoStep.json [certificate]: a normal landing (1.0 m/s sink at V_S0 22.06 m/s) - 0 yields, 0 breaks (first CGE-WF (fus, fitting) at 12.02 s)
+  ok     list:121 fourBare.json [raw]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [raw]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first HB-HB (tail) at 12.93 s)
+  ok     list:121 fourBare.json [certificate]: parked 12 s from its spawn - 0 yields, 0 breaks
+  ok     list:121 fourBare.json [certificate]: a normal landing (1.0 m/s sink at V_S0 20.97 m/s) - 0 yields, 0 breaks (first HB-HB (tail) at 12.93 s)
+  ok     every listed plane of this run was flown: 8 of 8
+GATE STANDYIELD: FAIL (2)
