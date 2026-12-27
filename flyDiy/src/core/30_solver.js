@@ -2302,6 +2302,8 @@ function makeSim(def, world) {
   // take, so the trajectory is the same bits. A node that leaves the box samples as before. Measured on
   // the Jolene roll-out: ~45 % of the solver was this pass.
   let hbLive = false, hbH = 0, hbX0 = 0, hbX1 = 0, hbZ0 = 0, hbZ1 = 0;
+  // (GROUND-CEIL: the skip starts GC_MARGIN over the ceiling - the ground pass's 3 cm touch; params.gcMargin is GATE GROUNDCEIL's mutant only)
+  const GC_MARGIN = typeof P_.gcMargin === 'number' ? P_.gcMargin : 0.03;
   out.gndSampled = 0; out.gndSkipped = 0;
   function setGroundCone(on) { coneOn = !!on; }
   // THE FLOATS (H1, G382): a build on floats carries parts.floats — two
@@ -5004,7 +5006,7 @@ function makeSim(def, world) {
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
         if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
-      } else if (hbLive && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
+      } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
         out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
@@ -5371,7 +5373,12 @@ function makeSim(def, world) {
       const mg = 0.5 + 2 * Math.sqrt(v2) * dtFrame;
       hbX0 = x0 - mg; hbX1 = x1 + mg; hbZ0 = z0 - mg; hbZ1 = z1 + mg;
       const H = GM(hbX0, hbZ0, hbX1, hbZ1);
-      if (Number.isFinite(H)) { hbH = H + 1e-6; hbLive = true; }
+      // GROUND-CEIL (Astra's review, 26 Dec): a node within 3 cm OVER the ground still sets gTouch (the ground pass: pen > -0.03, the
+      // next frame's aero cadence) - so the skip starts 3 cm over the ceiling: a skipped node is one the ground pass would have let go
+      // without touching anything, the flight the no-skip flight's (FLYDIY_EXACT_GROUND=1) to the bit
+      // (and never a ski node - a skipped ski was skiAir'd, its sink let go at once - nor a tyre riding the rough strip's cams: the
+      //  cams read the profile up to 0.7 m round the axle, past the box's margin)
+      if (Number.isFinite(H)) { hbH = H + GC_MARGIN + 1e-6; hbLive = true; }
     }
     obstFrame();
     trunkFrame(dtFrame);
