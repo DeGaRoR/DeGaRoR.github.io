@@ -1,1 +1,1 @@
-memcopy-1 (WORKER-8): RUNNING, step 2 of 4 done (exit 0) 14:00Z
+memcopy-1 (WORKER-8): RUNNING, step 3 of 4 done (exit 0) 14:01Z
