@@ -323646,3 +323646,38 @@ hot lines; `--metasize` the snapshot's biggest keys per phase; `ab` interleaved 
 - ?phys2=0 (FLYDIY_PHYS2 false, page and worker through the init): the old snapshot and the old sweeps, for the A/B on one page.
 - the profile's other costs, for the next pass (Cub, whole run): the WASM beams 17 %, aeroPass 11 % self (21 % incl), substep 8 %,
   integrate 5 %, GC 3 %, applyInduction 2 %; on the flat field giveWay returns at once (no island) - PHYS-WAY saves nothing in the Lab.
+
+## NOSELEG: THE NOSE LEG STANDS ON THE FRAME AND RUNS THROUGH THE COWL AGAIN (27 Dec 2026, * Planes - fleet fixes, claude/ready/planes-noseleg-1-1)
+
+- the fault (b01, the user 26 Dec, the Cherokee K96NR and the Cessna STOL in the garage: the nose wheel's leg ENDED ON THE COWL - a
+  very long leg, a huge wheel, the nose high): COWL-FRAME (d4c6a89cf, 23 Dec) made the page read the cowl's shells in the layers'
+  frame, as node always had, so NOSE-ON-COWL's table (15 Nov: ahead of the body's front the airframe is the cowl) reached the LEGS
+  on the page for the first time; the nose leg, ahead of the firewall, padded onto the cowl's belly instead of rooting on the
+  nearest frame member (openMount). Drawn pitch at rest: STOL -0.3622 rad (20.8 deg nose-up) vs -0.1313 (7.5 deg) before, the
+  Cherokee -0.2613 (15.0 deg) vs -0.0630 (3.6 deg).
+- the cure (_cage_gear.js NOSE-ON-THE-FRAME): the legs, their mounts, the fold's fit and the doors read the BODY's own airframe
+  (AFl = AFbody, AFxl = exact(AFbody)); the PUBLISHED table (CAGE_GEAR.AF: the join's cowl deck, the fitting sites) keeps the cowl,
+  so the page and node still agree (GATE JOINPARITY). Behind the firewall the two tables are the same to the bit. The station's
+  st.mountKind (what the leg stands on, for the gate) is NOT enumerable: the contacts every gate hashes stay master's (GATE
+  ANGLEDLEG's Cub / 172R / 172R-retract records). Cards untouched.
+- GATE NOSELEG (new, _noseleg_check.js; JOINPARITY: declared on the flydiy.wip page list): the T-RUEX of 8 Nov, the STOL and the
+  Cherokee on the editor page - the cowl drawn ahead of the body, and the gear with the cowl drawn = the gear with the cowl's shells
+  hidden (the old page's table), every vertex, the axles and the pose, to the bit.
+- the flown wheel: the join measures gear.twX / twY off the drawn single contact (_cage_join), so the flown nose wheel stands at the
+  drawn axle; 61_gen_frame's tricycle node hangs on the firewall's lower corners and the mount's lower cups, never on the cowl.
+- proofs: noseleg-p1 (WORKER-9; gate tree a9410bcc04 / fix 09b4b1471 / master e1957d192a): NOSELEG FAIL on the gate tree as designed
+  (8.08e-2 / 0.472 / 0.868 m), PASS on the fix; GEAR, CLIP, PROPCLEAR, COMMITHYGIENE, DERIVED list:50 / 109 / 113 PASS; ANGLEDLEG and
+  JOINPARITY red on 09b4b1471 (mountKind enumerable, the gate undeclared) -> d1b1d0234. noseleg-p2-1 (WORKER-9, on d1b1d0234):
+  ANGLEDLEG, JOINPARITY, NOSELEG, GEAR, PROPCLEAR, COMMITHYGIENE PASS (the 172R / 172R-retract records on master's pins).
+- the flown rows (noseleg-flown-1, WORKER-4; the card as the game's load door joins it, flown on each tree's physics; PRE = d4c6a89cf^
+  30bc6dbc9c, the page before COWL-FRAME; FIX = 09b4b1471, the same geometry as d1b1d0234):
+  - the STOL: drawn deck 7.52 deg, nose axle y -1.1499, twY -0.6755 on PRE and on FIX, identical; settled pitch 2.292 | 2.171 deg;
+    prop disc 0.479 | 0.479 m over the ground (PROPCLEAR >= 0.10); tail strike 19.44 deg about the mains; TOUR HOME>HOME ok | ok
+    (lift-off 125.5 | 124.8 m, touchdown 1.56 | 1.55 m/s, run 84 | 83 m), HOME>w15>HOME 2/2 ok | 2/2 ok.
+  - the Cherokee: drawn deck 3.61 deg, nose axle y -0.8927, twY -0.2987, identical; settled pitch 2.749 | 2.749 deg; disc 0.277 |
+    0.277 m; tail strike 12.01 deg; TOUR every number the same (lift-off 194.7 m, touchdown 0.47 m/s, run 478 m), 2/2 ok | 2/2 ok.
+  - on the cowl (COWL-FRAME's gear, 23-26 Dec) for comparison: the STOL's deck 16.0 deg at rest (tail strike at 19.4), settled 12.1
+    deg, lift-off 152.4 m.
+- Deform (via A0): noseleg-1 alone takes the STOL's standing yields from 361 to 0 and the Cherokee's tail at 2.5 m/s from 1.08 to 0.74.
+- the cowl's gear comes back as the user's own choice, the row "Nose leg anchor" (s2Anchor, absent = on the fuselage): branch
+  claude/planes-noseanchor-1 on top of this, its own ready.
