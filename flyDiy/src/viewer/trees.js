@@ -769,8 +769,11 @@
     const p = SC.lights_physical_pars_fragment.replace('reflectedLight.directSpecular += irradiance * specularBRDF * material.multiScatteringCompensation;', '')
       .replace('reflectedLight.indirectSpecular += indirectSpecular;', '');
     if (p === SC.lights_physical_pars_fragment) console.warn('PLANT-NOSPEC: the light chunk did not match'); return fs.replace('#include <lights_physical_pars_fragment>', p); };
-  const U_TONE1 = { value: new THREE.Vector4(1, 0, 1, 0) }, U_GTONE = { value: new THREE.Vector4(0.99, 0.01, 1, 0) };
-  for (const k in PLANT) PLANT[k].tone = { value: new THREE.Vector4(1, 0, 1, 0) };
+  // (THREE may be absent when this file loads, e.g. GATE TREES' node load: the file's guarded Vector4, with a set() of its own)
+  const V4 = (x, y, z, w) => (typeof THREE !== 'undefined' && THREE.Vector4) ? new THREE.Vector4(x, y, z, w)
+    : { x, y, z, w, set(a, b, c, d) { this.x = a; this.y = b; this.z = c; this.w = d; return this; } };
+  const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(0.99, 0.01, 1, 0) };
+  for (const k in PLANT) PLANT[k].tone = { value: V4(1, 0, 1, 0) };
   PLANT.shrub.tone.value.set(1.06, 0, 1, 0);   // (the user's look, above)
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
   const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif\n' +

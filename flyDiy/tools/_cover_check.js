@@ -1165,13 +1165,13 @@ try { const rd = n => require('fs').readFileSync(path.join(__dirname, '..', n), 
   const pl = /const PLANT = \{ shrub: \{ spec: \{ value: ([0-9.]+) \}, wrapK: \{ value: ([0-9.]+) \}, sssK: \{ value: ([0-9.-]+) \}[^}]*\} \}, tree: \{ spec: \{ value: ([0-9.]+) \}, wrapK: \{ value: ([0-9.]+) \}, sssK: \{ value: ([0-9.-]+) \}/.exec(T) || [];
   const code = {
     grass: { spec: num(T, /const U_GSPEC = \{ value: ([0-9.]+) \}/), wrap: num(T, /U_GWRAPK = \{ value: ([0-9.-]+) \}/), glow: num(T, /const U_GSSSK = \{ value: ([0-9.-]+) \}/), ground: num(T, /const U_GGROUND = \{ value: ([0-9.]+) \}/),
-      bri: v4(T, /U_GTONE = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(T, /U_GTONE = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(T, /U_GTONE = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] },
+      bri: v4(T, /U_GTONE = \{ value: (?:new THREE\.Vector4|V4)\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(T, /U_GTONE = \{ value: (?:new THREE\.Vector4|V4)\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(T, /U_GTONE = \{ value: (?:new THREE\.Vector4|V4)\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] },
     bushes: { spec: +pl[1], wrap: +pl[2], glow: +pl[3], bri: v4(T, /PLANT\.shrub\.tone\.value\.set\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(T, /PLANT\.shrub\.tone\.value\.set\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(T, /PLANT\.shrub\.tone\.value\.set\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] },
     trees: { spec: +pl[4], wrap: +pl[5], glow: +pl[6], bri: 1, warm: 0, sat: 1 },
     distant: { spec: num(RW, /const uISpec = \{ value: ([0-9.]+) \}/), glow: num(RW, /uIWrapK = \{ value: ([0-9.]+) \}/), bri: v4(RW, /uITone = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[0], warm: v4(RW, /uITone = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[1], sat: v4(RW, /uITone = \{ value: new THREE\.Vector4\(([0-9.-]+), ([0-9.-]+), ([0-9.-]+)/)[2] } };
   if (!G) bad.push('no GAME table in plant_desk.js');
   else for (const g in G) for (const k in G[g]) { const c = code[g] && code[g][k]; if (!(Math.abs(c - G[g][k]) < 1e-9)) bad.push(g + '.' + k + ' code ' + c + ' panel ' + G[g][k]); }
-  if (!/PLANT\.tree\.tone|for \(const k in PLANT\) PLANT\[k\]\.tone = \{ value: new THREE\.Vector4\(1, 0, 1, 0\) \}/.test(T)) bad.push('the trees\' tone is not neutral');
+  if (!/PLANT\.tree\.tone|for \(const k in PLANT\) PLANT\[k\]\.tone = \{ value: (?:new THREE\.Vector4|V4)\(1, 0, 1, 0\) \}/.test(T)) bad.push('the trees\' tone is not neutral');
   if (!/\(NOSPEC \|\| \(!DESK && \(kind \|\| 'tree'\) === 'tree'\)\)\) sh\.fragmentShader = noSpecFS\(/.test(T)) bad.push('the trees\' leaves do not compile their specular out');
   if (!/get\('plantdesk'\) === '1'; \} catch \(e\) \{\}\n  if \(!on\) return;/.test(PD)) bad.push('the panel is not inert without ?plantdesk=1');
   if (!/'plant_desk\.js'/.test(BJ)) bad.push('the build does not load plant_desk.js');
