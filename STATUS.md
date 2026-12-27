@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-27T13:55:51Z (UTC)
+- updated: 2026-12-27T14:48:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: reds-v3c-6f HERE
-- last progress: 13:55Z REDS V3C 5B DONE 31/0/0; v3c-6f (front of v3c-6) running
-- queue: reds-v3c-6f (* A0 REDS: the FRONT of reds-v3c-6 on v3 a5d7d649be, its gate line cut to SIMWORKER-EDGES,ROUTE): RUNNING HERE since 13:55Z
-truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): PAUSED; card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed; the master side 129e7b9ce3 runs whole after v3c-6f, chained
+- running job: truexg-3 master HERE
+- last progress: 14:48Z REDS V3C 6F DONE; truexg-3 master side running
+- queue: truexg-3 (* A0 REDS: 9fe28289a6 part 3 of 3): master side 129e7b9ce3 RUNNING HERE since 14:48Z (card side whole (36 GATE lines, WINGFLEX FAIL (1)) pushed)
 truex-rb-1 (* A0 REDS: 3fb9546422, REALBAND c172v2 re-take, ~10 min; LOW): after truexg-3, chained
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6e8065ce50 + the RWYKIT slope fix): RWYKIT again + the 12 not run (APPROACH,PREMISES,ZONES,PREMCOOK,CITYCOOK,CONTRACTS,EDITFASTEQ,SCENERYED,ROUTES,GAMEPREM,PARKING,COMMITHYGIENE) --jobs=1, then base e1957d192a runs for ALTIPORT and ROUTE (NEW or same); behind Brutus-4 and REDS items - after truex-rb-1
@@ -166,6 +165,7 @@ ws546w-1 REST (* World · airfields): NEW REF 8fee50c6ff (ws546-world-test-2 = 6
 - reds-b12r-1 (* A0 REDS; 96dac4b3f4; 10:59Z-11:40Z): STOPPED after L04 (Brutus-4 v3): COMMITHYGIENE PASS, DMGUPLOAD PASS; L05-L07 not run. Its pushes had been rejected behind WORKER-8's DROPPED commit 748adf59c6 (push.sh hid it); results put on top at 11:5xZ, no force: aadfbbad2
 - reds-v3c-7 (* A0 REDS; Brutus-4 v3 a5d7d649be; 11:40Z-13:28Z): REDS V3C 7 DONE 42 PASS / 2 FAIL (BUILT - expected, sources-only; DMGSCAR FAIL (2 of 111)) / 0 NO VERDICT / 1 SKIPPED-BROWSER (NOCONES); DMGOCCUPANT batch FAIL in the disk-full window, rerun alone PASS; DERIVED list:1 PASS; out 4504c8b14
 - reds-v3c-5b (* A0 REDS; v3 a5d7d649be; 13:34Z-13:46Z): REDS V3C 5B DONE 31 PASS / 0 FAIL / 0 NO VERDICT; out 80826c356
+- reds-v3c-6f (* A0 REDS; front of v3c-6 on v3 a5d7d649be; 13:55Z-14:47Z): REDS V3C 6F DONE 3 PASS / 1 FAIL (BUILT - expected, sources-only) - SIMWORKER-EDGES PASS, ROUTE PASS x3 shards, COMMITHYGIENE PASS; out dc99963b0
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
