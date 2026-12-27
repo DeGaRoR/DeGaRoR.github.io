@@ -1,33 +1,15 @@
-PROGRESS reds-b4c-4 at 10:52Z (asked by A0 REDS): line 05 of 13 RUNNING since 09:52:57Z (~59 min): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=OPENORDER,SIMWORKER-PLACE,SKISEL,ENGHEADS-PAGE,UNIFY,SIMWORKER-FLOAT
-Lines 1-4 done and pushed at 09:52Z (BUILT FAIL before the build, COMMITHYGIENE PASS; build 0; DERIVED lists 41 13 57 111 all exit 0). run_gates holds GATE lines to its end, so nothing per gate is in yet for line 5.
-NOT hung: its progress line moves (6 of 12 jobs done; OPENORDER shards 2 and 3 running, each under its 3 h wall).
-TWO KERNEL OOM KILLS during line 5 (15 GiB box; OPENORDER shards grow past 6-7 GB each, two at once):
-   [27582.539580] Memory cgroup out of memory: Killed process 21759 (node) total-vm:113271680kB, anon-rss:7506744kB, file-rss:33424kB, shmem-rss:0kB, 
-   [27922.202587] Memory cgroup out of memory: Killed process 21760 (node) total-vm:60839384kB, anon-rss:7632856kB, file-rss:33160kB, shmem-rss:0kB, U
-   pid 21760 was OPENORDER --shard=0/4 (seen in ps before the kill); pid 21759 was a gate process running beside it (its name was not captured).
-When line 5 ends: any of its gates without a GATE line gets ONE rerun alone (--jobs=1, unsharded, 3 h wall); still none = NO VERDICT with the reason. Then line 6 goes on.
-
-Tail of line05.log:
-   [run_gates] 6/12 jobs done · running OPENORDER/2 452 s, OPENORDER/3 38 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 482 s, OPENORDER/3 68 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 512 s, OPENORDER/3 98 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 542 s, OPENORDER/3 128 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 572 s, OPENORDER/3 158 s
-   [run_gates] 6/12 jobs done · running OPENORDER/2 602 s, OPENORDER/3 188 s
-
------ the summary as of line 04:
-RUNNING reds-b4c-4 on WORKER-4: line 04 of 13 done; so far PASS 1 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-b4c-4 on WORKER-4: line 05 of 13 done; so far PASS 5 / FAIL 2 / NO VERDICT 1 / SKIPPED 0
 ref 856f1b81872336c6a593effb90cf6253c927c7d4 (claude/ci-input-brutus4-1, the Brutus-4 merged tree), list b4c/reds-b4c-4.txt @ 7477f2b352 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
 BUILT                    GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, handbook.d79f29c5.js; stray handbook.77c5e16d.js)   [line01.log]
 COMMITHYGIENE            GATE COMMITHYGIENE: PASS   [line01.log]
-OPENORDER                (not run yet)
-SIMWORKER-PLACE          (not run yet)
-SKISEL                   (not run yet)
-ENGHEADS-PAGE            (not run yet)
-UNIFY                    (not run yet)
-SIMWORKER-FLOAT          (not run yet)
+OPENORDER                NO VERDICT (shard 0/4 ended with no GATE line (exit code null: the kernel OOM kill); the other shards: GATE OPENORDER: PASS  (3 shards: GATE OPENORDER: PASS, GATE OPENORDER: PASS, GATE OPENORDER: PASS); shard 0/4 was killed by the kernel OOM in line 05 (exit code null, no GATE line of its own); run_gates' own table says OPENORDER FAIL [4 shards]; per A0's rule one rerun alone, unsharded, --jobs=1, runs as an extra 14th line at the end of the list (WORKER-4 added it at 11:11Z))   [line05.log]
+SIMWORKER-PLACE          GATE SIMWORKER-PLACE: PASS   [line05.log]
+SKISEL                   GATE SKISEL: PASS   [line05.log]
+ENGHEADS-PAGE            GATE ENGHEADS-PAGE: PASS   [line05_rerun_ENGHEADS-PAGE.log]
+UNIFY                    GATE UNIFY: FAIL  (4 shards: GATE UNIFY: FAIL, GATE UNIFY: PASS, GATE UNIFY: PASS, GATE UNIFY: PASS)   [line05.log]
+SIMWORKER-FLOAT          GATE SIMWORKER-FLOAT: PASS   [line05.log]
 LOAD                     (not run yet)
 STRIPINC                 (not run yet)
 WATERTANK                (not run yet)
@@ -89,3 +71,5 @@ DERIVED, 4 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red
 FAIL rows, word for word:
 BUILT (line01.log):
    (no FAIL row printed; see the log)
+UNIFY (line05.log):
+   FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":288,"needShort":242,"room":175,"grade":0.067}

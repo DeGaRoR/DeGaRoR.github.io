@@ -116,3 +116,253 @@
 [run_gates] 6/12 jobs done · running OPENORDER/2 542 s, OPENORDER/3 128 s
 [run_gates] 6/12 jobs done · running OPENORDER/2 572 s, OPENORDER/3 158 s
 [run_gates] 6/12 jobs done · running OPENORDER/2 602 s, OPENORDER/3 188 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 632 s, OPENORDER/3 218 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 662 s, OPENORDER/3 248 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 692 s, OPENORDER/3 278 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 722 s, OPENORDER/3 309 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 752 s, OPENORDER/3 339 s
+[run_gates] 6/12 jobs done · running OPENORDER/2 782 s, OPENORDER/3 369 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 399 s, UNIFY/0 25 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 429 s, UNIFY/0 55 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 459 s, UNIFY/0 85 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 489 s, UNIFY/0 115 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 519 s, UNIFY/0 145 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 549 s, UNIFY/0 175 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 579 s, UNIFY/0 205 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 609 s, UNIFY/0 235 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 639 s, UNIFY/0 265 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 669 s, UNIFY/0 295 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 699 s, UNIFY/0 325 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 729 s, UNIFY/0 355 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 759 s, UNIFY/0 385 s
+[run_gates] 7/12 jobs done · running OPENORDER/3 789 s, UNIFY/0 415 s
+[run_gates] 8/12 jobs done · running UNIFY/0 445 s, UNIFY/1 12 s
+[run_gates] 8/12 jobs done · running UNIFY/0 475 s, UNIFY/1 42 s
+[run_gates] 8/12 jobs done · running UNIFY/0 505 s, UNIFY/1 72 s
+[run_gates] 8/12 jobs done · running UNIFY/0 535 s, UNIFY/1 102 s
+[run_gates] 8/12 jobs done · running UNIFY/0 565 s, UNIFY/1 132 s
+[run_gates] 9/12 jobs done · running UNIFY/1 162 s, UNIFY/2 13 s
+[run_gates] 9/12 jobs done · running UNIFY/1 192 s, UNIFY/2 43 s
+[run_gates] 9/12 jobs done · running UNIFY/1 222 s, UNIFY/2 73 s
+[run_gates] 9/12 jobs done · running UNIFY/1 252 s, UNIFY/2 103 s
+[run_gates] 9/12 jobs done · running UNIFY/1 282 s, UNIFY/2 133 s
+[run_gates] 9/12 jobs done · running UNIFY/1 312 s, UNIFY/2 163 s
+[run_gates] 10/12 jobs done · running UNIFY/1 342 s, UNIFY/3 30 s
+[run_gates] 11/12 jobs done · running UNIFY/3 60 s
+[run_gates] 11/12 jobs done · running UNIFY/3 90 s
+[run_gates] 11/12 jobs done · running UNIFY/3 120 s
+[run_gates] 11/12 jobs done · running UNIFY/3 150 s
+=== UNIFY ===
+--- shard 0/4 (582.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the expert (Stig): HOME>tw_ski on tw_ski [short] | tw_ski>HOME on HOME [normal] (asked: short, normal)
+FAIL TAIL    the Cessna 172 (list:50) HOME>tw_ski, the game day with its own 8 kt / 250 deg breeze, the expert (asked: short+STOL, judged at the gate): HOME>tw_ski on tw_ski [normal] FAULTS off-strip | judged {"Vtd":28.5,"tail":4.3,"need":288,"needShort":242,"room":175,"grade":0.067}
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the student: Cannery Runway (right-hand); on the runway 9.3 m off, sink 1.65, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1383 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: FAIL
+[stderr]
+SHARD 0/4: 3 of 10 heavy jobs
+(exit code 1)
+--- shard 1/4 (343.8 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the archetype cub, the expert: HOME>tw_ski on tw_ski [short] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the expert (rated): Jolene AFB 13/31 (left-hand); on the runway 1.4 m off, sink 0.48, completed - "gliding (no engine running) at t=0 s, 279 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+ok   ARCH    the Archaeopteryx card, motor off 360 m over Jolene, the expert: Jolene AFB 13/31 (left-hand); on the runway 0.0 m off, sink 0.39, completed - "gliding (no engine running) at t=0 s, 359 m up — gliding to Jolene AFB 13/31, 0 m away - a glider's circuit, left-hand, landing heading 311 "
+GATE UNIFY: PASS
+[stderr]
+SHARD 1/4: 3 of 10 heavy jobs
+--- shard 2/4 (163.4 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the bush pilot (Megan): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   GLIDE   the motorglider, motor off 280 m over Jolene, sent to Jolene, the club pilot (unrated): Jolene AFB 13/31 (left-hand); on the runway 1.5 m off, sink 0.32, forced-landing - "no power at t=2 s, 278 m up — an emergency: gliding to Jolene AFB 13/31, 52 m away - a glider's circuit, left-hand, landing heading 311 deg"
+GATE UNIFY: PASS
+[stderr]
+SHARD 2/4: 2 of 10 heavy jobs
+--- shard 3/4 (165.7 s) ---
+ok   TABLE   Stig (expert): STOL yes, glider yes
+ok   TABLE   Megan (bush): STOL yes, glider yes
+ok   TABLE   Brian (club): STOL no, glider no
+ok   TABLE   Remy (student): STOL no, glider no
+ok   TABLE   Bryce (hamfist): STOL no, glider no
+ok   STRIP   the user's Cub, the club pilot (Brian): HOME>tw_ski on tw_ski [short] (asked: short)
+ok   EMERG   the Cessna 172 (list:50) 2.6 km out for East Point Clearing, the engine stops at 600 m, the expert: Cannery Runway (right-hand); on the runway 4.5 m off, sink 1.72, forced-landing - "the engine stopped at t=12 s, 608 m up — an emergency: gliding to Cannery Runway, 1382 m away - a glider's circuit, right-hand, landing head"
+GATE UNIFY: PASS
+[stderr]
+SHARD 3/4: 2 of 10 heavy jobs
+=== SKISEL ===
+GATE SKISEL: PASS
+=== ENGHEADS-PAGE ===
+PASS 8 the engine part claims the heads' section
+  PASS 8 the Finish page's engine block has the heads' own row (engHead), on screen
+  PASS 8 boot 1: the build the page writes back carries the heads' colour
+(exit code null)
+=== OPENORDER ===
+--- shard 0/4 (672.5 s) ---
+GATE OPENORDER [shard 0/4]: 40 rows
+  the page up, 204 s
+      1 Piper Cub after the page's own: 18 s, 0 errors, 12 layers drawn
+      2 Jodel D112 after Piper Cub: 25 s, 0 errors, 12 layers drawn
+      8 Chinook after Jodel D112: 24 s, 0 errors, 10 layers drawn
+      9 Stearman-alike after Chinook: 26 s, 0 errors, 13 layers drawn
+     10 Tiger Moth-alike after Stearman-alike: 32 s, 0 errors, 14 layers drawn
+     12 DC-3-alike after Tiger Moth-alike: 43 s, 0 errors, 12 layers drawn
+     25 PA-18 on floats after DC-3-alike: 30 s, 0 errors, 12 layers drawn
+     41 Super Petrel LS after PA-18 on floats: 58 s, 0 errors, 16 layers drawn
+     47 Carbon Cub SS after Super Petrel LS: 27 s, 0 errors, 11 layers drawn
+     50 Cessna 172 after Carbon Cub SS: 35 s, 0 errors, 12 layers drawn
+  PASS 50 Cessna 172: the same after Carbon Cub SS and after Cessna 172
+  PASS 47 Carbon Cub SS: the same after Super Petrel LS and after Cessna 172
+  PASS 41 Super Petrel LS: the same after PA-18 on floats and after Carbon Cub SS
+  PASS 25 PA-18 on floats: the same after DC-3-alike and after Super Petrel LS
+(exit code null)
+--- shard 1/4 (753.2 s) ---
+GATE OPENORDER [shard 1/4]: 40 rows
+  the page up, 212 s
+     53 Ruckus Solo 103 after the page's own: 20 s, 0 errors, 11 layers drawn
+     54 Ruckus Back-Country after Ruckus Solo 103: 17 s, 0 errors, 11 layers drawn
+     61 Electric trainer after Ruckus Back-Country: 27 s, 0 errors, 11 layers drawn
+     85 Archaeopteryx-alike after Electric trainer: 29 s, 0 errors, 12 layers drawn
+     97 LS4-alike after Archaeopteryx-alike: 27 s, 0 errors, 10 layers drawn
+      6 Twin busher floats 4b after LS4-alike: 47 s, 0 errors, 13 layers drawn
+     13 STOL Cub after Twin busher floats 4b: 26 s, 1 errors, 11 layers drawn
+     17 ugly bi after STOL Cub: 36 s, 0 errors, 14 layers drawn
+     18 mosquito after ugly bi: 32 s, 0 errors, 12 layers drawn
+     21 pusherLight after mosquito: 19 s, 0 errors, 11 layers drawn
+  PASS 21 pusherLight: the same after mosquito and after pusherLight
+  PASS 18 mosquito: the same after ugly bi and after pusherLight
+  PASS 17 ugly bi: the same after STOL Cub and after mosquito
+  PASS 13 STOL Cub: the same after Twin busher floats 4b and after ugly bi
+  PASS 6 Twin busher floats 4b: the same after LS4-alike and after STOL Cub
+  PASS 97 LS4-alike: the same after Archaeopteryx-alike and after Twin busher floats 4b
+  PASS 85 Archaeopteryx-alike: the same after Electric trainer and after LS4-alike
+  PASS 61 Electric trainer: the same after Ruckus Back-Country and after Archaeopteryx-alike
+  PASS 54 Ruckus Back-Country: the same after Ruckus Solo 103 and after Electric trainer
+  PASS 53 Ruckus Solo 103: the same after the page's own and after Ruckus Back-Country
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (20 visits)
+  753 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (787.3 s) ---
+GATE OPENORDER [shard 2/4]: 40 rows
+  the page up, 217 s
+     22 twinBoomFail after the page's own: 18 s, 0 errors, 13 layers drawn
+     23 B-ITES after twinBoomFail: 22 s, 0 errors, 12 layers drawn
+     27 Ultralight twin on floats after B-ITES: 29 s, 0 errors, 12 layers drawn
+     26 Client Cub after Ultralight twin on floats: 20 s, 0 errors, 12 layers drawn
+     57 PC-6 Turbo Porter after Client Cub: 29 s, 0 errors, 12 layers drawn
+     58 PC-6 on Wiplines after PC-6 Turbo Porter: 56 s, 0 errors, 12 layers drawn
+    103 Christen Eagle after PC-6 on Wiplines: 30 s, 0 errors, 14 layers drawn
+    104 Lazair after Christen Eagle: 34 s, 0 errors, 9 layers drawn
+    105 Mini-Max after Lazair: 21 s, 0 errors, 11 layers drawn
+    106 Spitfire (WIP) after Mini-Max: 30 s, 0 errors, 13 layers drawn
+  PASS 106 Spitfire (WIP): the same after Mini-Max and after Spitfire (WIP)
+  PASS 105 Mini-Max: the same after Lazair and after Spitfire (WIP)
+  PASS 104 Lazair: the same after Christen Eagle and after Mini-Max
+  PASS 103 Christen Eagle: the same after PC-6 on Wiplines and after Lazair
+  PASS 58 PC-6 on Wiplines: the same after PC-6 Turbo Porter and after Christen Eagle
+  PASS 57 PC-6 Turbo Porter: the same after Client Cub and after PC-6 on Wiplines
+  PASS 26 Client Cub: the same after Ultralight twin on floats and after PC-6 Turbo Porter
+  PASS 27 Ultralight twin on floats: the same after B-ITES and after Client Cub
+  PASS 23 B-ITES: the same after twinBoomFail and after Ultralight twin on floats
+  PASS 22 twinBoomFail: the same after the page's own and after B-ITES
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (14 visits)
+  787 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (806.9 s) ---
+GATE OPENORDER [shard 3/4]: 40 rows
+  the page up, 213 s
+    107 Chinook STOL after the page's own: 26 s, 0 errors, 10 layers drawn
+    109 PA-28 Cherokee after Chinook STOL: 34 s, 0 errors, 12 layers drawn
+    111 Risen after PA-28 Cherokee: 28 s, 0 errors, 11 layers drawn
+    123 Dart 20 after Risen: 30 s, 0 errors, 13 layers drawn
+    124 Dart 40 after Dart 20: 31 s, 0 errors, 13 layers drawn
+    125 The Bee after Dart 40: 23 s, 0 errors, 12 layers drawn
+    126 Baron after The Bee: 35 s, 0 errors, 12 layers drawn
+    128 Twin Otter v2 after Baron: 38 s, 0 errors, 12 layers drawn
+    129 Beaver C-IYUK after Twin Otter v2: 31 s, 0 errors, 12 layers drawn
+    131 race Jojo after Beaver C-IYUK: 31 s, 0 errors, 12 layers drawn
+  PASS 131 race Jojo: the same after Beaver C-IYUK and after race Jojo
+  PASS 129 Beaver C-IYUK: the same after Twin Otter v2 and after race Jojo
+  PASS 128 Twin Otter v2: the same after Baron and after Beaver C-IYUK
+  PASS 126 Baron: the same after The Bee and after Twin Otter v2
+  PASS 125 The Bee: the same after Dart 40 and after Baron
+  PASS 124 Dart 40: the same after Dart 20 and after The Bee
+  PASS 123 Dart 20: the same after Risen and after Dart 40
+  PASS 111 Risen: the same after PA-28 Cherokee and after Dart 20
+  PASS 109 PA-28 Cherokee: the same after Chinook STOL and after Risen
+  PASS 107 Chinook STOL: the same after the page's own and after PA-28 Cherokee
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (16 visits)
+  807 s
+GATE OPENORDER: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+(shard partition disagrees: none 1/4 1/4 1/4 — a heavy job was dropped or flown twice)
+=== SIMWORKER-PLACE ===
+== cub: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 7.9e-11 m off, end t 4.500 TAXI · wall 237 s, rss 5576 MB
+  simw   paused at t 2.000 (TAXI), placed 7.9e-11 m off, end t 4.500 TAXI · wall 235 s, rss 7539 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cub: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+== cessna: the pause, a placement and a kick - ?simw=0 against ?simw=1 (lockstep)
+  inline paused at t 2.000 (TAXI), placed 5.8e-11 m off, end t 4.500 TAXI · wall 278 s, rss 5550 MB
+  simw   paused at t 2.000 (TAXI), placed 5.8e-11 m off, end t 4.500 TAXI · wall 272 s, rss 7709 MB
+  simw: phase live, placement true, rig placements answered 2, strays 0, inline flights 0
+  ok   cessna: the pause held, the placement took on the sim that flies, 6 reads bit-identical across the two paths
+GATE SIMWORKER-PLACE: PASS
+=== SIMWORKER-FLOAT ===
+== THE START AS THE USER FLIES IT
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":1,"strays":0,"staleReady":0,"dead":null}
+  start: t 0.00 ROLL, cgPos 875.41,1.50,-3163.79, the drawn nodes' CG 875.41,1.50,-3163.79, gap 0.00 m
+  f100: t 1.65 ROLL, cgPos 875.18,1.16,-3164.06, the drawn nodes' CG 875.18,1.16,-3164.06, gap 0.00 m
+  f200: t 3.32 ROLL, cgPos 872.61,1.16,-3166.11, the drawn nodes' CG 872.61,1.16,-3166.11, gap 0.00 m
+  f300: t 4.98 ROLL, cgPos 866.99,1.17,-3171.32, the drawn nodes' CG 866.99,1.17,-3171.32, gap 0.00 m
+  f400: t 6.65 ROLL, cgPos 859.29,1.21,-3179.44, the drawn nodes' CG 859.29,1.21,-3179.44, gap 0.00 m
+  f500: t 8.32 ROLL, cgPos 849.17,1.26,-3188.92, the drawn nodes' CG 849.17,1.26,-3188.92, gap 0.00 m
+  f600: t 9.98 ROLL, cgPos 837.13,1.34,-3199.76, the drawn nodes' CG 837.13,1.34,-3199.76, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 9.98 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 52.53 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 0; flights begun: 1)
+== THE RACE FORCED: the first init's ready held until a second flight began (Restart), then both released in order
+builds/pa18_floats_2026-10-23.json at SEA (go ok); the worker: {"phase":"live","reason":null,"live":true,"inline":null,"flights":2,"strays":0,"staleReady":1,"dead":null}; held 3 -> 5 messages, flights 1 -> 2
+  start: t 0.00 ROLL, cgPos 875.41,1.50,-3163.79, the drawn nodes' CG 875.41,1.50,-3163.79, gap 0.00 m
+  f100: t 1.67 ROLL, cgPos 875.17,1.16,-3164.07, the drawn nodes' CG 875.17,1.16,-3164.07, gap 0.00 m
+  f200: t 3.33 ROLL, cgPos 872.57,1.16,-3166.15, the drawn nodes' CG 872.57,1.16,-3166.15, gap 0.00 m
+  f300: t 5.00 ROLL, cgPos 866.93,1.17,-3171.39, the drawn nodes' CG 866.93,1.17,-3171.39, gap 0.00 m
+  f400: t 6.67 ROLL, cgPos 859.21,1.22,-3179.54, the drawn nodes' CG 859.21,1.22,-3179.54, gap 0.00 m
+  f500: t 8.33 ROLL, cgPos 849.06,1.26,-3189.02, the drawn nodes' CG 849.06,1.26,-3189.02, gap 0.00 m
+  f600: t 10.00 ROLL, cgPos 837.00,1.34,-3199.88, the drawn nodes' CG 837.00,1.34,-3199.88, gap 0.00 m
+PASS 1 WORKER: the flight is the worker's - live true, inline null, strays 0
+PASS 2 TIME: the page's sim.t ran 10.00 s over 600 frames (>= 9.00)
+PASS 3 MIRROR: the page's cgPos is the drawn pose's CG - the worst gap 0.00 m over 7 reads (<= 0.5)
+PASS 4 RUN: the aeroplane moved 52.71 m (> 5: the reads are of a flight, not of the start twice)
+  (superseded readies refused: 1; flights begun: 2)
+PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
+GATE SIMWORKER-FLOAT: PASS
+
+──────── summary ────────
+UNIFY     FAIL   582.4 s  [4 shards]
+SKISEL    PASS   755.7 s
+ENGHEADS-PAGE FAIL   332.8 s
+OPENORDER FAIL   806.9 s  [4 shards]
+SIMWORKER-PLACE PASS  1021.9 s
+SIMWORKER-FLOAT PASS   491.3 s
+total           3991.0 s
+wall            4640.3 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
