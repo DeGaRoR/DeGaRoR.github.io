@@ -1,1 +1,6 @@
-QUEUED w15to-2 on WORKER-10 (11:45Z 27 Dec): after reds-v3c-10 (next, est. ~12:00-15:00Z), grassgr-1 (~30 min; batch 2 at 18:00Z would be missed behind deform-mount3) and deform-mount3 (~2-3 h); before water-shore-1. Rough start ~18:00Z. Tree A 8d69ede631 (A0-A4), then tree B a5d7d649be (B1), each checkout -f, HEAD check, build; browser/timing ids dropped from --only lists and named; both CSVs pushed.
+RUNNING w15to-2: started 16:24 UTC
+-- JOB w15to-2 (A0 REDS for Pilot): b4c/w15to-2.txt from claude/reds-full-jobs d9f2580d7, run as written: Tree A 8d69ede631415bb6ea64e6b36d8289962117e6e4 (claude/pilot-w15to-2) lines A0-A4, Tree B a5d7d649bee8e0d25db41dbf9ed3c306165183da (v3) line B1; each a fresh detached worktree (in place of checkout -f), HEAD checked, THEN built, never committed
+
+Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
+Tree A: build rc 0 (testing only, never committed)
+

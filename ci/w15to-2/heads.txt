@@ -1,0 +1,2 @@
+Tree A: /workspace/w15_A HEAD 8d69ede631415bb6ea64e6b36d8289962117e6e4 (checked = 8d69ede631415bb6ea64e6b36d8289962117e6e4)
+Tree A: build rc 0 (testing only, never committed)
