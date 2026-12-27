@@ -1,0 +1,6 @@
+job: reds-gc-2 (* A0 REDS, A0's assignment)
+ref: d589807eeec4d6b45063b7bacefa792458a2518a (claude/perf-groundceil-2, GROUND-CEIL-2 for Brutus-4, sources only: line 1 builds, never committed) in /workspace/wtgc
+git rev-parse HEAD: d589807eeec4d6b45063b7bacefa792458a2518a
+list: gc/reds-gc-2.txt from claude/reds-full-jobs 958eb2773 (27 lines); README.txt (gc/) beside it
+start: 2026-12-27T05:54:19Z
+each line run with bash from /workspace/wtgc/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
