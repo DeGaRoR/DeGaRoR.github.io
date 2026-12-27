@@ -1,0 +1,10 @@
+{"plane":"DC-3","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"done":true}

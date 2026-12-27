@@ -1,1 +1,41 @@
-RUNNING deform-ws681a-b: started 2026-12-27T22:14:00Z on WORKER-7 at 52cfefe6f244aa202e0a0996cbb2dcb5920ecf9d (HEAD checked); run_b.sh builds three cores (A, W, base), then careful seconds -> PARTIAL, the referee -> PARTIAL, eqv -> DONE (~2 h)
+PARTIAL (careful seconds done; the referee, then eqv) deform-ws681a-b
+HEAD 52cfefe6f2 parent b26670a200
+build A rc 0 22:14:06 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
+build W rc 0 22:14:09 solver 3e2c4a02f978a8943dbf6373a68ef1528c8e223b
+build base rc 0 22:14:12 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+  careful base rc 0 22:14:13
+  careful A rc 0 22:14:14
+  careful W rc 0 22:14:15
+== careful_base
+{"plane":"DC-3","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"done":true}
+== careful_A
+{"plane":"DC-3","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"done":true}
+== careful_W
+{"plane":"DC-3","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"DC-3","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"T-RUEX","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"spawn","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"land","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"plane":"Cub","case":"crash","err":"STALE CORE: /tmp/claude-0/s/037449165271/scratchpad/dfm/wt/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core "}
+{"done":true}

@@ -1,0 +1,7 @@
+HEAD 52cfefe6f2 parent b26670a200
+build A rc 0 22:14:06 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
+build W rc 0 22:14:09 solver 3e2c4a02f978a8943dbf6373a68ef1528c8e223b
+build base rc 0 22:14:12 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+  careful base rc 0 22:14:13
+  careful A rc 0 22:14:14
+  careful W rc 0 22:14:15

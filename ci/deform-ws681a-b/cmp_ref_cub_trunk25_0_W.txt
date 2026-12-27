@@ -1,0 +1,22 @@
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/tmp/claude-0/s/037449165271/scratchpad/dfm/wt/ci/deform-ws681a-b/dumps/base.bin'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at load (/tmp/claude-0/s/037449165271/scratchpad/dfm/wt/ci_tools/deform-ws681a/diverge.js:114:16)
+    at cmp (/tmp/claude-0/s/037449165271/scratchpad/dfm/wt/ci_tools/deform-ws681a/diverge.js:120:49)
+    at Object.<anonymous> (/tmp/claude-0/s/037449165271/scratchpad/dfm/wt/ci_tools/deform-ws681a/diverge.js:22:55)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/tmp/claude-0/s/037449165271/scratchpad/dfm/wt/ci/deform-ws681a-b/dumps/base.bin'
+}
+
+Node.js v22.24.0
