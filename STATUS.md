@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T16:33:48Z (UTC)
+- updated: 2026-12-27T16:36:09Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: livery-ws665-2 (alone)
-- last progress: 2026-12-27T16:33:48Z livery-ws665-2 starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-27T16:36:09Z livery-ws665-2 ended; standing by
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 16:28Z 27 Dec).
+RUNNING: livery-ws665-2 (* A0 REDS for Livery: 27ebeeadd, the fine cowl pass on planes-piper-1 45da8518e2; node only, ~25 min) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
