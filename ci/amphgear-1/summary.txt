@@ -1,6 +1,10 @@
 DONE amphgear-1 - gates PASS 2 / FAIL 0 / NO VERDICT 2 (a gate counted once per side)
 FAIL rows are copied whole, from the gate's own block; a gate split in shards prints one GATE line per shard.
 
+WORKER-5's notes:
+- AMPHGEARPAGE NO VERDICT on both sides = run_gates.js' own 1800 s timer, each time: '[spawn error] ETIMEDOUT after 1800000 ms' then 'AMPHGEARPAGE FAIL  1800.1 s' in the summary block (the run, then the rerun alone - A0 rule 3), --jobs=1 as the job says. Its worker node ran at ~117% CPU and ~8.5 GB RSS the whole time (busy, not stuck). After a timeout the worker outlived run_gates (orphaned): one such was killed by the kernel for memory at 01:51Z, another stopped by WORKER-5 at 02:18Z. A verdict here would need a longer timer (the rrf lists' 3 h run_gates_long.js copy) - say if wanted.
+- side (b) 'copied files restored: 2 changes left': _amphgear_page_check.js does not exist on d99873f0c9, so 'git checkout -- <both files>' refused and restored neither; the whole worktree was then deleted (git worktree remove --force), so nothing was left anywhere and nothing was committed.
+
 == side (a) claude/pilot-amphgear-1 7063fbe93838d997503dd5b495207f24feab8d64
   build rc 0
   run_gates rc 1
