@@ -12,3 +12,4 @@ commands run, in order, from flyDiy/ (the list's lines; browser and timing ids t
      8	node tools/_candidates_check.js --selftest
      9	node tools/_plane_thumb_check.js --selftest
     10	node tools/_media_check.js --selftest
+end 2026-12-27T14:22:05Z
