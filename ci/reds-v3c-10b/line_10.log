@@ -1,0 +1,86 @@
+# line 10 (as given): node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,MUDCOAT,SKINMAT,STRUT,CGBAND,HULLOVER
+# start 2026-12-27T13:38:00Z
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
+=== CGBAND ===
+BANDS
+  ok     genMarginBand and its edges are exported (0 / 5 % / 40 %)
+  ok     margin -0.176 -> red (want red)
+  ok     margin -0.0001 -> red (want red)
+  ok     margin 0 -> orange (want orange)
+  ok     margin 0.049 -> orange (want orange)
+  ok     margin 0.05 -> green (want green)
+  ok     margin 0.076 -> green (want green)
+  ok     margin 0.4 -> green (want green)
+  ok     margin 0.4001 -> orange (want orange)
+  ok     margin 0.6 -> orange (want orange)
+  ok     margin -0.1: "!" and its reasons and fix (unstable in pitch)
+  ok     margin 0.02: "!" and its reasons and fix (barely stable)
+  ok     margin 0.5: "!" and its reasons and fix (very nose-heavy)
+  ok     a green margin carries no "!" and no fix (stable)
+  ok     no margin, no band
+  ok     the red reason says how far the CG is behind (the centre of gravity is 18 % of the wing chord BEHIND the neutral poi...)
+BUILDS
+  ok     the corrected Cub: margin 17.0 % -> green
+  (birdman (1).json not in this tree: its row skipped)
+PAGE
+  ok     the indicator reads its band from genMarginBand
+  ok     both posts wear the band colour
+  ok     both labels wear the band colour
+  ok     the old red-below-5 % test is gone
+  ok     G3452: the CG readout opens on a warning sign on red and orange (the band's mark)
+  ok     the tooltip opens on a hover and on a tap
+  ok     the tooltip is styled per band (editor.css)
+24 checks, 0 failed
+GATE CGBAND: PASS
+=== STRUT ===
+24 seeds x 18 fitting rules · body 5.40 m with a chine
+GATE STRUT: PASS
+=== FENCES ===
+ok   a residential building in the catalogue  (house/shore cabin)
+1 AS BUILT
+  ok   the site's fence runs are built  (4 runs)
+  ok   the house's lot is fenced  (4 lot fence segments)
+2 FENCES: NONE
+  ok   PG.siteFencesOf exists (the one reader of a site's runs)
+  ok   no fence thing: the site's runs are not built  (none)
+  ok   the house's lot is not fenced (its item record says noFence)  (0 lot fence segments)
+  ok   ...so nothing is drawn there to hit (a fence is an obstacle only by its drawn mesh)
+3 THE ITEM ALONE
+  ok   its lot fence off: the runs stay, that lot alone unfenced  (4 runs, 0 lot segments)
+4 BACK TO AS BUILT
+  ok   the fences return, thing for thing
+5 THE SAVE AND THE EDITOR
+  ok   saved and loaded back: the site's none and the item's lot fence off
+  ok   no issue
+  ok   the site's inspector has the fences row, each item its lot's fence
+GATE FENCES: PASS
+=== MUDCOAT ===
+(8 s)
+GATE MUDCOAT: PASS
+=== HULLOVER ===
+PASS the new rule is the page's own
+PASS dry land in a lake's box, the pilot's seat, level and nose up: the old rule draws the aeroplane again every frame, the new one does not
+PASS and from the chase view, the weight at 0
+PASS wherever the water shows the aeroplane it is drawn: 3157 of 40000 random scenes, 0 lost
+PASS drawn, it is the old rule's picture: the same camera, rectangle and weight (11902 scenes)
+PASS no drawn water: never (0 of 6630); in all 28815 draws under the old rule, 11902 now
+PASS the eye 30 m over a lake looking down, the aeroplane behind and above: in the picture in 1 of 3 pitches, drawn there with the old rule's camera
+PASS the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+
+──────── summary ────────
+SKINMAT   PASS     4.0 s
+CGBAND    PASS     2.5 s
+STRUT     PASS     4.3 s
+FENCES    PASS     9.0 s
+MUDCOAT   PASS     7.9 s
+HULLOVER  PASS     1.2 s
+total             28.9 s
+wall              14.7 s  (jobs 2)
+
+BATTERY: PASS
+# exit 0, 15 s, end 2026-12-27T13:38:15Z

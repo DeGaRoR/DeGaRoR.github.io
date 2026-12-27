@@ -9,6 +9,7 @@ line 06 exit 1
 line 07 exit 1
 line 08 exit 0
 line 09 exit 0
+line 10 exit 0
 
 GATE verdicts:
 GATE PILOT: PASS
@@ -34,6 +35,12 @@ GATE LIVERYFRAME: PASS
 GATE CLIP: PASS
 GATE SPITFIX: PASS
 GATE PRICE: PASS
+GATE SKINMAT: PASS
+GATE CGBAND: PASS
+GATE STRUT: PASS
+GATE FENCES: PASS
+GATE MUDCOAT: PASS
+GATE HULLOVER: PASS
 COOKWAIT SKIPPED-BROWSER
 DMGGLASS SKIPPED-BROWSER
 
@@ -87,5 +94,17 @@ SPITFIX   PASS    15.0 s
 PRICE     PASS    29.1 s
 total            152.9 s
 wall              77.3 s  (jobs 2)
+
+BATTERY: PASS
+line_10.log:
+──────── summary ────────
+SKINMAT   PASS     4.0 s
+CGBAND    PASS     2.5 s
+STRUT     PASS     4.3 s
+FENCES    PASS     9.0 s
+MUDCOAT   PASS     7.9 s
+HULLOVER  PASS     1.2 s
+total             28.9 s
+wall              14.7 s  (jobs 2)
 
 BATTERY: PASS
