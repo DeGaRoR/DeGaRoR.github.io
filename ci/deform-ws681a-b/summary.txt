@@ -1,0 +1,1 @@
+RUNNING deform-ws681a-b: started 2026-12-27T22:14:00Z on WORKER-7 at 52cfefe6f244aa202e0a0996cbb2dcb5920ecf9d (HEAD checked); run_b.sh builds three cores (A, W, base), then careful seconds -> PARTIAL, the referee -> PARTIAL, eqv -> DONE (~2 h)
