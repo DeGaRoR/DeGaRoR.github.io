@@ -1,5 +1,18 @@
-RUNNING water-hullwalk-1: step 2 done
+RUNNING water-hullwalk-1: step 3 done
 HEAD d42c88775f6260538f13f2b047896f5d8e2071b9 (claude/water-hullwalk-1)
 
 step 1 (COMMITHYGIENE, before the build): exit 0; GATE COMMITHYGIENE: PASS
 step 2 (build): exit 0
+step 3: run_gates exit 0
+  WATER | GATE WATER: PASS
+  MIRROWN | GATE MIRROWN: PASS
+  HULL | GATE HULL: PASS
+  HULLOVER | GATE HULLOVER: PASS
+  DRYHULL | GATE DRYHULL: PASS
+  ATMO | GATE ATMO: PASS
+  MATONCE | GATE MATONCE: PASS
+  SHADOWSKY | GATE SHADOWSKY: PASS
+  LOOKS | GATE LOOKS: PASS
+  LIGHT | GATE LIGHT: PASS
+  ASSETS | NOT RUN (BROWSER, node-only worker)
+  BATTERY: PASS
