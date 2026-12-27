@@ -1,4 +1,4 @@
-RUNNING reds-dp-1 - PASS 46 / FAIL 5 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
+DONE reds-dp-1 - PASS 46 / FAIL 5 / NO VERDICT 0 (every GATE line, FAIL rows word for word below)
 == line 2: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE
   COMMITHYGIENE   GATE COMMITHYGIENE: PASS   [line_2]
 == line 3: node tools/build.js   # testing only, NEVER commit
