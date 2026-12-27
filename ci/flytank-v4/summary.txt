@@ -1,4 +1,4 @@
-flytank-v4: line 2/2 done 15:12:18
+DONE flytank-v4: GATE FLYTANK: PASS 
 -- JOB flytank-v4 (A0 REDS): Brutus-4 v4 (claude/ci-input-brutus4-4), build, then FLYTANK alone (--jobs=1)
 -- ref 1f54c4e357063b27a04859c06bb21b45ba1330f2 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed
 
@@ -9,3 +9,4 @@ HEAD 1f54c4e357063b27a04859c06bb21b45ba1330f2 (checked = 1f54c4e357063b27a04859c
 == L02.log: ===== LINE 2/2 2026-12-27T15:02:20Z: node tools/run_gates.js --no-build --jobs=1 --verbose --only=FLYTANK
 GATE FLYTANK: PASS
 ===== EXIT 0 2026-12-27T15:12:18Z
+-- WORKER-2: end 2026-12-27T15:12:21Z; OOM kills: 0
