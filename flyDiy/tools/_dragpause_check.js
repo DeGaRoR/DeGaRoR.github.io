@@ -29,7 +29,8 @@ function callers(src) {
   const ui = src.ui, gar = src.garage, join = src.join;
   const g1 = /const saveAs = name => \{\s*if \(!name\) return;\s*try \{ if \(window\.CAGE_UI && window\.CAGE_UI\.settle\) window\.CAGE_UI\.settle\(\); \}/.test(gar);
   const g2 = /const loadSlot = n => \{\s*try \{ if \(window\.CAGE_UI && window\.CAGE_UI\.settle\) window\.CAGE_UI\.settle\(\); \}/.test(gar);
-  const j1 = /const snapshotAt = spec => \{[\s\S]{0,400}?U\.settle\(\)/.test(join);
+  // (the capture settles, then flushes through the public CAGE_UI.sliceFlush - GATE FLYPOSE's harness hooks that door)
+  const j1 = /const snapshotAt = spec => \{[\s\S]{0,600}?U\.settle\(\); if \(U && typeof U\.sliceFlush === 'function'\) U\.sliceFlush\(\);/.test(join);
   const u1 = /window\.addEventListener\('blur', up\)/.test(ui) && /settle: settleNow/.test(ui);
   const u2 = /if \(DRAG_LATE && !\(DRAG_ON && \(bOn \|\| !pauseUnderHand\(\)\)\)\) dragSettleSoon\(\);/.test(ui);
   return { ok: g1 && g2 && j1 && u1 && u2, what: 'saveAs ' + g1 + ', loadSlot ' + g2 + ', snapshotAt ' + j1 + ', blur + export ' + u1 + ', the tick no pause under a hand ' + u2 };
@@ -113,7 +114,7 @@ const SRC = { ui: fs.readFileSync(path.join(__dirname, '_cage_ui.js'), 'utf8'), 
     mt('the HELD verdict on the old way', !heldOk(o));
     const mut = (k, a, b) => { const S = Object.assign({}, SRC); if (S[k].split(a).length !== 2) return false; S[k] = S[k].replace(a, b); return !callers(S).ok; };
     mt('saveAs without settle', mut('garage', "  const saveAs = name => {\n    if (!name) return;\n    try { if (window.CAGE_UI && window.CAGE_UI.settle) window.CAGE_UI.settle(); }", "  const saveAs = name => {\n    if (!name) return;\n    try { }"));
-    mt('the flight capture without settle', mut('join', 'if (U && typeof U.settle === \'function\') U.settle(); else ', ''));
+    mt('the flight capture without settle', mut('join', 'if (U && typeof U.settle === \'function\') U.settle(); ', ''));
     mt('the pause under a hand back', mut('ui', 'if (DRAG_LATE && !(DRAG_ON && (bOn || !pauseUnderHand()))) dragSettleSoon();', 'if (DRAG_LATE && !(bOn && DRAG_ON)) dragSettleSoon();'));
   }
   console.log('GATE DRAGPAUSE: ' + (red ? 'FAIL (' + red + ')' : 'PASS'));
