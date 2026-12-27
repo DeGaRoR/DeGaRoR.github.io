@@ -1,0 +1,7 @@
+job noseanchor-3 (* Planes · fleet fixes, on A0 REDS' order)
+worker [CLOUD] WORKER-6, alone, own container
+start 2026-12-27T03:52:02Z
+nproc 4
+node v22.24.0
+input 97e140ff36c93e05d762d30c2a53a763261ecc6d, HEAD after checkout -f: 97e140ff36c93e05d762d30c2a53a763261ecc6d
+cmd: cd flyDiy && bash <job.sh with the passes paired: fix+na_as_is, then gate+na_cowl> /workspace/worker6/out-noseanchor-3/ci/noseanchor-3   (diff in job_diff.txt; nothing else changed)

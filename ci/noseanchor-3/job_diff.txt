@@ -1,0 +1,6 @@
+17,18c17,18
+< xt gate gate & xt fix fix & xt na na_cowl 1 & wait
+< xt na na_as_is
+---
+> xt fix fix & xt na na_as_is & wait
+> xt gate gate & xt na na_cowl 1 & wait
