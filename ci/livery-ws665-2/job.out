@@ -1,0 +1,26 @@
+HEAD 45da8518e2bf59dbea7c9990e6bf09be567b0c9b (want 45da8518e2bf59dbea7c9990e6bf09be567b0c9b)
+WIDTH {"over":{"cw_lobeN":0,"cw_taperW":0.7},"z":[2.797,3.872],"hw@2.83":0.532,"hw@3.30":0.45,"hw@3.45":0.4209,"hw@3.55":0.4018,"hw@3.59":0.4024,"hw@3.63":0,"hw@3.70":0.3879,"hw@3.82":0.3606,"hw@3.85":0.3119}
+WIDTH {"over":{"cw_lobeN":0,"cw_taperW":0.76},"z":[2.797,3.872],"hw@2.83":0.5327,"hw@3.30":0.4661,"hw@3.45":0.442,"hw@3.55":0.4264,"hw@3.59":0.4286,"hw@3.63":0,"hw@3.70":0.4172,"hw@3.82":0.3923,"hw@3.85":0.3396}
+WIDTH {"over":{"cw_lobeN":0,"cw_taperW":0.78},"z":[2.797,3.872],"hw@2.83":0.5329,"hw@3.30":0.4715,"hw@3.45":0.4491,"hw@3.55":0.4346,"hw@3.59":0.4374,"hw@3.63":0,"hw@3.70":0.427,"hw@3.82":0.4028,"hw@3.85":0.3474}
+WIDTH {"over":{"cw_lobeN":0,"cw_taperW":0.8},"z":[2.797,3.872],"hw@2.83":0.5331,"hw@3.30":0.4768,"hw@3.45":0.4561,"hw@3.55":0.4427,"hw@3.59":0.4461,"hw@3.63":0,"hw@3.70":0.4368,"hw@3.82":0.4134,"hw@3.85":0.3585}
+WIDTH {"over":{"cw_lobeN":0,"cw_taperW":0.85},"z":[2.797,3.872],"hw@2.83":0.5337,"hw@3.30":0.4902,"hw@3.45":0.4737,"hw@3.55":0.4632,"hw@3.59":0.468,"hw@3.63":0,"hw@3.70":0.4613,"hw@3.82":0.4398,"hw@3.85":0.3809}
+CLIP {"cw_lobeN":0,"engY":0.18,"cw_taperW":0.76} -> engine verts outside the cowl: 36  worst mm: 12 @z3.55 42deg r0.484 skin0.473 p(0.36,0.24) c(0.00,-0.08), 10 @z3.55 42deg r0.483 skin0.473 p(0.36,0.24) c(0.00,-0.08), 10 @z3.55 42deg r0.482 skin0.473 
+CLIP {"cw_lobeN":0,"engY":0.18,"cw_taperW":0.77} -> engine verts outside the cowl: 16  worst mm: 9 @z3.55 42deg r0.484 skin0.475 p(0.36,0.24) c(0.00,-0.08), 8 @z3.55 42deg r0.483 skin0.475 p(0.36,0.24) c(0.00,-0.08), 7 @z3.55 42deg r0.482 skin0.475 p(0
+CLIP {"cw_lobeN":0,"engY":0.18,"cw_taperW":0.78} -> engine verts outside the cowl: 16  worst mm: 12 @z3.55 42deg r0.484 skin0.473 p(0.36,0.24) c(0.00,-0.08), 10 @z3.55 42deg r0.483 skin0.473 p(0.36,0.24) c(0.00,-0.08), 9 @z3.55 42deg r0.482 skin0.473 p
+CLIP {"cw_lobeN":0,"engY":0.18,"cw_taperW":0.79} -> engine verts outside the cowl: 11  worst mm: 9 @z3.55 42deg r0.484 skin0.475 p(0.36,0.24) c(0.00,-0.08), 8 @z3.55 42deg r0.483 skin0.475 p(0.36,0.24) c(0.00,-0.08), 7 @z3.55 42deg r0.482 skin0.475 p(0
+CLIP {"cw_lobeN":0,"engY":0.18,"cw_taperW":0.80} -> engine verts outside the cowl: 6  worst mm: 7 @z3.55 42deg r0.484 skin0.478 p(0.36,0.24) c(0.00,-0.08), 5 @z3.55 42deg r0.483 skin0.478 p(0.36,0.24) c(0.00,-0.08), 4 @z3.55 42deg r0.482 skin0.478 p(0.
+CLIP {"cw_lobeN":0,"engY":0.17,"cw_taperW":0.76} -> engine verts outside the cowl: 15  worst mm: 5 @z3.59 14deg r0.438 skin0.432 p(0.42,0.03) c(0.00,-0.08), 5 @z3.55 41deg r0.478 skin0.473 p(0.36,0.23) c(0.00,-0.08), 5 @z3.59 14deg r0.437 skin0.432 p(0
+CLIP {"cw_lobeN":0,"engY":0.17,"cw_taperW":0.77} -> engine verts outside the cowl: 5  worst mm: 3 @z3.55 41deg r0.478 skin0.475 p(0.36,0.23) c(0.00,-0.08), 1 @z3.59 14deg r0.438 skin0.436 p(0.42,0.03) c(0.00,-0.08), 1 @z3.55 41deg r0.476 skin0.475 p(0.
+CLIP {"cw_lobeN":0,"engY":0.17,"cw_taperW":0.78} -> engine verts outside the cowl: 3  worst mm: 5 @z3.55 41deg r0.478 skin0.473 p(0.36,0.23) c(0.00,-0.08), 3 @z3.55 41deg r0.476 skin0.473 p(0.36,0.23) c(0.00,-0.08), 3 @z3.55 41deg r0.476 skin0.473 p(0.
+CLIP {"cw_lobeN":0,"engY":0.17,"cw_taperW":0.79} -> engine verts outside the cowl: 3  worst mm: 3 @z3.55 41deg r0.478 skin0.475 p(0.36,0.23) c(0.00,-0.08), 1 @z3.55 41deg r0.476 skin0.475 p(0.36,0.23) c(0.00,-0.08), 0 @z3.55 41deg r0.476 skin0.475 p(0.
+CLIP {"cw_lobeN":0,"engY":0.17,"cw_taperW":0.80} -> engine verts outside the cowl: 1  worst mm: 0 @z3.55 41deg r0.478 skin0.478 p(0.36,0.23) c(0.00,-0.08)
+CLIP {"cw_lobeN":0,"engY":0.16,"cw_taperW":0.76} -> engine verts outside the cowl: 7  worst mm: 5 @z3.61 14deg r0.438 skin0.432 p(0.42,0.03) c(0.00,-0.08), 4 @z3.61 14deg r0.436 skin0.432 p(0.42,0.03) c(0.00,-0.08), 3 @z3.59 13deg r0.435 skin0.432 p(0.
+CLIP {"cw_lobeN":0,"engY":0.16,"cw_taperW":0.77} -> engine verts outside the cowl: 2  worst mm: 1 @z3.61 14deg r0.438 skin0.436 p(0.42,0.03) c(0.00,-0.08), 0 @z3.61 14deg r0.436 skin0.436 p(0.42,0.03) c(0.00,-0.08)
+CLIP {"cw_lobeN":0,"engY":0.16,"cw_taperW":0.78} -> engine verts outside the cowl: 0  worst mm: 
+CLIP {"cw_lobeN":0,"engY":0.16,"cw_taperW":0.79} -> engine verts outside the cowl: 0  worst mm: 
+CLIP {"cw_lobeN":0,"engY":0.16,"cw_taperW":0.80} -> engine verts outside the cowl: 0  worst mm: 
+CLIP {"cw_lobeN":0,"cw_taperW":0.86} -> engine verts outside the cowl: 2  worst mm: 2 @z3.55 42deg r0.484 skin0.482 p(0.36,0.24) c(0.00,-0.08), 1 @z3.55 42deg r0.483 skin0.482 p(0.36,0.24) c(0.00,-0.08)
+CLIP {"cw_lobeN":0,"cw_taperW":0.88} -> engine verts outside the cowl: 1  worst mm: 0 @z3.49 139deg r0.483 skin0.483 p(-0.36,0.23) c(0.00,-0.09)
+CLIP {"cw_lobeN":0,"cw_taperW":0.90} -> engine verts outside the cowl: 0  worst mm: 
+PROP {"over":{"cw_lobeN":0,"engY":0.17},"nBlade":1444,"nSpin":802,"nCowl":35438,"nGear":22261,"hubY":0.0814,"tipR":0.955,"wheelBot":-1.1326,"tipClearFrame":0.259,"stanceDeg":-3.61,"tipClear":0.3005,"cowlFrontY":-0.0445,"spinOffCowl":0.1259,"cowlZ":[2.797,3.872],"cowlHalfWmax":0.5331}
+livery-ws665-2 DONE
