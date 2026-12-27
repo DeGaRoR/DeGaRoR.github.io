@@ -269,7 +269,61 @@ PAGE.load = spec => {
   lastPreset = null;
   const f = spec && spec.gear && spec.gear.floats;
   held = f && typeof f.x === 'number' && isFinite(f.x) ? { x: f.x, rows: null } : null;
+  fcgHist = [];                                   // (FLOATCG-FIX: a new aeroplane starts its own pairs)
 };
+// FLOATCG-FIX (A0 25 Dec, WS-404's sister: GATE DERIVED list:58, the PC-6 on Wiplines): THE STEP STANDS ON THE CG IT WILL
+// MAKE. The station is put 12 deg aft of the CG the PREVIOUS build published (app.js FLYDIY_CG_MODEL), and the floats'
+// own weight then moves that CG - so the station was a fixpoint reached one build at a time: measured on Brutus-3
+// (ci-results-d58-diag-1) the PC-6's x fell by x0.18 a build, -5.1e-4 m, -9.1e-5, -1.6e-5 ... -9.9e-11 at the tenth,
+// every rebuild of a player's floatplane moving its floats a hair. The map from the station stood on (zA) to the station
+// the CG measured after it gives (zB, the one-step rule) is linear in the station (the floats ride it rigidly), so two
+// pairs of ONE configuration (the rows unchanged) give its fixpoint: z* = (zB1 - g zA1) / (1 - g), g = (zB1 - zB0) /
+// (zA1 - zA0) - the station lands on its third build after any change and stands there. Guards (A0): pairs that barely differ keep the last station rather than divide by almost
+// nothing; a g outside FCG_G (a big edit's non-linear jump) takes the one-step rule for that build; a build with one
+// pair or none (a new or loaded aeroplane, the first two after an edit) takes the one-step rule, its station to the bit
+// the one it always had (the load door's rounds, GATE SKIS's twin floatplane). A held station (a load's gear.floats.x, G3700) is untouched.
+// A CG not published again since the last build read it (a drag tick, a layer run twice in one build) measures nothing:
+// that build stands where the last one stood and records no pair.
+// fcgHist: [{ zA: the station this build stood its step on, rows, in: the CG it read, zB: the station the CG published
+// after it gives (the one-step rule's station, read by the next build) }]
+// (floatcg-p1, 26 Dec: the CG's HEIGHT moves the step too - zStep runs 12 deg aft of the CG by its height over the keel - so a
+// secant on the CG's length alone put each build's pair on a different line. FLOATCG-FIX-2 (REDS 27 Dec, GATE SKIS: the
+// validated twin floatplane - the ultralight fixture with gearFloats patched on, _load_build VALIDATED.twinFloats - moved
+// its def, sheet and flown steps): the -1 held the height per configuration, and that held height moved the step on the
+// load door's handshake build, a one-step build - a floatplane loaded without a station no longer stood where it always
+// had. THE SECANT NOW RUNS ON THE STATION ITSELF: the one-step rule's station of the CG stood on (zA) against the one of the
+// CG measured after it (zB) - the 12 deg rule folds the length and the height into the one number the floats ride, and
+// that map is one line in the station (the floats ride it rigidly). A build with fewer than two pairs of its configuration
+// is the one-step rule, its station exactly the old one (zOf of the CG read): the load door's two rounds and its handshake
+// stand where they always stood, to the bit.
+let fcgHist = [];
+// FCG_NEAR: the secant settles a CREEP - the last pair's pending move under a millimetre (the PC-6's first was 0.5 mm); a
+// bigger move (an edit, the load door's CG handshake: it builds again only when the CG moved more than 2 cm) takes the
+// one-step rule, as it always did
+const FCG_G = [-0.2, 0.6], FCG_FLAT = 1e-9, FCG_NEAR = 1e-3;
+// zOf: the one-step rule's station of a model-frame CG (the post's own expression); returns the station to stand on
+function floatCgStand(CGM, rows, zOf) {
+  const last = fcgHist[fcgHist.length - 1];
+  if (last && last.zB == null && last.in[0] === CGM[0] && last.in[1] === CGM[1]) { floatCgStand.how = 'not published again'; return last.zA; }
+  const z1 = zOf(CGM);
+  if (last && last.zB == null) last.zB = z1;
+  const same = fcgHist.filter(h => h.zB != null && h.rows === rows);
+  const q = same[same.length - 1], p = same[same.length - 2];
+  let z = z1, how = 'one-step';
+  if (p && q && Math.abs(q.zB - q.zA) > FCG_NEAR) how = 'one-step (moving ' + (q.zB - q.zA).toExponential(2) + ' m)';
+  else if (p && q) {
+    if (Math.abs(q.zB - q.zA) <= FCG_FLAT) { z = q.zA; how = 'settled'; }
+    else { const da = q.zA - p.zA;
+      if (Math.abs(da) <= FCG_FLAT) { z = q.zA; how = 'flat pairs'; }
+      else { const g = (q.zB - p.zB) / da;
+        if (g > FCG_G[0] && g < FCG_G[1]) { z = (q.zB - g * q.zA) / (1 - g); how = 'fixpoint g ' + g.toFixed(4); }
+        else how = 'one-step (g ' + g.toFixed(3) + ' out of range)'; } }
+  }
+  fcgHist.push({ zA: z, rows, in: [CGM[0], CGM[1]], zB: null });
+  if (fcgHist.length > 4) fcgHist.shift();
+  floatCgStand.how = how;
+  return z;
+}
 // ---- G3445 THE FLOAT KIT (the user 22 Oct: "4 yes" - fitting floats fits the certified seaplane propeller, other
 // planes are left alone; "have a popup or something when we choose floats, it says what else it changes") -----------
 // A float model with a row in GEN_SEAPLANE_PROPS (60_gen_spec.js: the 2350 -> the 172's McCauley 82 x 43) brings its
@@ -1120,6 +1174,13 @@ PAGE.post = ctx => {
   }
   const keelY0 = AF.keelAt(cgZ) - +P.fltDrop;
   let zStep = cgZ - Math.tan(12 * D2R) * Math.max(0.2, cgY - keelY0) + +P.fltZ;
+  // FLOATCG-FIX(-2): the station the floats' own weight leaves standing - floatCgStand above, a secant on this very rule's
+  // station once a configuration has two pairs (fewer: this station, as it always was). A held station is the load's own
+  let fcgHow = null;
+  if (DAT && DAT.fwOk && CGM && !held) {
+    const zOf = C2 => { const cz = DAT.zFw - C2[0]; return cz - Math.tan(12 * D2R) * Math.max(0.2, (C2[1] + DAT.yD) - (AF.keelAt(cz) - +P.fltDrop)) + +P.fltZ; };
+    zStep = floatCgStand(CGM, rowsOf(P), zOf); fcgHow = floatCgStand.how;
+  }
   // the load's station, while no row has changed since (the hold above)
   if (held) {
     const rows = rowsOf(P);
@@ -1166,7 +1227,9 @@ PAGE.post = ctx => {
   const rec = { P: HP, zStep: zc, keelY, track, tetraC: {}, members: [], deck: {}, rud: {}, vol: F.volDeck, cgZ, cgY,
                 cgFrom: (DAT && CGM) ? 'flown' : 'page', preset: HP.preset || null,
                 // FLOAT-CG (2 Nov): the model-frame CG this step was stood on - the CG handshake's reference (balanceApply)
-                cgM: (DAT && DAT.fwOk && CGM) ? [CGM[0], CGM[1]] : null };
+                cgM: (DAT && DAT.fwOk && CGM) ? [CGM[0], CGM[1]] : null,
+                // (FLOATCG-FIX: how the station was found - floatCgStand's rule, or the load's hold)
+                cgHow: held ? 'held' : fcgHow };
   const exG = Math.max(0, P.explodeD || 0) * FS;
   const paddleK = Math.round(P.fltPaddle || 0);
   const fits = {};                                 // per side: the deck fitting points (cage)
