@@ -115,6 +115,7 @@ const SRC = { ui: fs.readFileSync(path.join(__dirname, '_cage_ui.js'), 'utf8'), 
     const mut = (k, a, b) => { const S = Object.assign({}, SRC); if (S[k].split(a).length !== 2) return false; S[k] = S[k].replace(a, b); return !callers(S).ok; };
     mt('saveAs without settle', mut('garage', "  const saveAs = name => {\n    if (!name) return;\n    try { if (window.CAGE_UI && window.CAGE_UI.settle) window.CAGE_UI.settle(); }", "  const saveAs = name => {\n    if (!name) return;\n    try { }"));
     mt('the flight capture without settle', mut('join', 'if (U && typeof U.settle === \'function\') U.settle(); ', ''));
+    mt('the flight capture without the public flush (GATE FLYPOSE\'s door)', mut('join', 'if (U && typeof U.sliceFlush === \'function\') U.sliceFlush(); } catch', '} catch'));
     mt('the pause under a hand back', mut('ui', 'if (DRAG_LATE && !(DRAG_ON && (bOn || !pauseUnderHand()))) dragSettleSoon();', 'if (DRAG_LATE && !(bOn && DRAG_ON)) dragSettleSoon();'));
   }
   console.log('GATE DRAGPAUSE: ' + (red ? 'FAIL (' + red + ')' : 'PASS'));
