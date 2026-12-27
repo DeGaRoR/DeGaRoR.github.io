@@ -1,3 +1,16 @@
+DONE deform-ws681a-b2 (d49b58929c; 22:34-23:50Z; run_b.sh rc 0; 0 OOM kills; no STALE CORE; every dump made; eqv 264 of 264 rows per core, no crashed shard): A is NOT identical on every row (1 of 264 differs); W has 2 NON-crash (tilt) rows that differ.
+  A (step A) vs base:
+    eqv: 263 IDENTICAL / 1 differs - LITTLE     85 raw crash archaeopteryx_2026-11-10.json: b 10 / 10, y 4192 / 3859, groups 0 / 0, cuts 0 / 0, rest apart 0.02 m, occ same, careful lying on (last 2 s, frames) 120 / 31
+    referee: the 8 crash cases all IDENTICAL base -> A (the 9 landings were IDENTICAL in -b).
+    careful: the 9 rows the same as base (DC-3 / T-RUEX land and crash 29.8-30 s, Cub land 29.98 s, Cub crash 0.23 s, spawns 0).
+  W (A, latch never set) vs base:
+    eqv: 257 IDENTICAL / 7 differ - 5 crash rows 'a little' (0 'NOT a little'), and 2 tilt rows that must be identical:
+      DIFF 129 cert tilt beaver_c-iyuk_2026-12-10.json: base y 4133 b 33 | W y 4123 b 33  (NOT A CRASH: must be identical)
+      DIFF 47 raw tilt carbon_cub_ss.json: base y 871 b 1 | W y 771 b 1  (NOT A CRASH: must be identical)
+    referee: 6 of 8 crash cases IDENTICAL; DIFFERS: cub/trunk25/1 at step 153, metal/nosein at step 14.
+    careful: shorter where the latch held it - DC-3 land 29.98 -> 5.42 s, T-RUEX land 29.98 -> 2.73 s, T-RUEX crash 29.82 -> 3.7 s; the rest the same.
+
+== run_b.sh's own summary (word for word):
 DONE deform-ws681a-b2
 HEAD d49b58929c parent a6f196991f
 build base rc 0 22:34:05 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
