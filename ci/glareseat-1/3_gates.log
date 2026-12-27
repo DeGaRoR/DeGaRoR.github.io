@@ -1,0 +1,354 @@
+===== LINE 3_gates 2026-12-27T22:33:45Z: node tools/run_gates.js --no-build --jobs=2 --verbose --only=GLARESEAT,ATMO,SUNHZ,LIGHT,ASSETS,CABINFAR,GAUGECULL (in /workspace/gs1/flyDiy)
+[run_gates] 0/7 jobs done · running GLARESEAT 30 s
+[run_gates] 0/7 jobs done · running GLARESEAT 60 s
+[run_gates] 0/7 jobs done · running GLARESEAT 90 s
+[run_gates] 0/7 jobs done · running GLARESEAT 120 s
+[run_gates] 0/7 jobs done · running GLARESEAT 150 s
+[run_gates] 0/7 jobs done · running GLARESEAT 180 s
+[run_gates] 0/7 jobs done · running GLARESEAT 210 s
+[run_gates] 0/7 jobs done · running GLARESEAT 240 s
+[run_gates] 0/7 jobs done · running GLARESEAT 270 s
+[run_gates] 0/7 jobs done · running GLARESEAT 300 s
+[run_gates] 0/7 jobs done · running GLARESEAT 330 s
+[run_gates] 0/7 jobs done · running GLARESEAT 360 s
+[run_gates] 0/7 jobs done · running GLARESEAT 390 s
+[run_gates] 0/7 jobs done · running GLARESEAT 420 s
+[run_gates] 0/7 jobs done · running GLARESEAT 450 s
+[run_gates] 0/7 jobs done · running GLARESEAT 480 s
+[run_gates] 0/7 jobs done · running GLARESEAT 510 s
+[run_gates] 0/7 jobs done · running GLARESEAT 541 s
+[run_gates] 0/7 jobs done · running GLARESEAT 571 s
+[run_gates] 0/7 jobs done · running GLARESEAT 601 s
+[run_gates] 0/7 jobs done · running GLARESEAT 631 s
+[run_gates] 0/7 jobs done · running GLARESEAT 661 s
+[run_gates] 0/7 jobs done · running GLARESEAT 691 s
+[run_gates] 0/7 jobs done · running GLARESEAT 721 s
+[run_gates] 0/7 jobs done · running GLARESEAT 751 s
+[run_gates] 0/7 jobs done · running GLARESEAT 781 s
+[run_gates] 0/7 jobs done · running GLARESEAT 811 s
+[run_gates] 0/7 jobs done · running GLARESEAT 841 s
+[run_gates] 0/7 jobs done · running GLARESEAT 871 s
+[run_gates] 0/7 jobs done · running GLARESEAT 901 s
+[run_gates] 0/7 jobs done · running GLARESEAT 931 s
+[run_gates] 0/7 jobs done · running GLARESEAT 961 s
+[run_gates] 0/7 jobs done · running GLARESEAT 991 s
+[run_gates] 0/7 jobs done · running GLARESEAT 1021 s
+[run_gates] 1/7 jobs done · running CABINFAR 13 s
+[run_gates] 1/7 jobs done · running CABINFAR 43 s
+[run_gates] 1/7 jobs done · running CABINFAR 73 s
+[run_gates] 1/7 jobs done · running CABINFAR 103 s
+[run_gates] 1/7 jobs done · running CABINFAR 133 s
+[run_gates] 1/7 jobs done · running CABINFAR 163 s
+[run_gates] 1/7 jobs done · running CABINFAR 193 s
+[run_gates] 1/7 jobs done · running CABINFAR 223 s
+[run_gates] 1/7 jobs done · running CABINFAR 253 s
+[run_gates] 1/7 jobs done · running CABINFAR 283 s
+[run_gates] 1/7 jobs done · running CABINFAR 313 s
+[run_gates] 1/7 jobs done · running CABINFAR 343 s
+[run_gates] 1/7 jobs done · running CABINFAR 373 s
+[run_gates] 1/7 jobs done · running CABINFAR 403 s
+[run_gates] 1/7 jobs done · running CABINFAR 433 s
+[run_gates] 1/7 jobs done · running CABINFAR 463 s
+[run_gates] 1/7 jobs done · running CABINFAR 493 s
+[run_gates] 1/7 jobs done · running CABINFAR 523 s
+[run_gates] 1/7 jobs done · running CABINFAR 553 s
+[run_gates] 1/7 jobs done · running CABINFAR 583 s
+[run_gates] 1/7 jobs done · running CABINFAR 613 s
+[run_gates] 1/7 jobs done · running CABINFAR 643 s
+[run_gates] 1/7 jobs done · running CABINFAR 673 s
+[run_gates] 1/7 jobs done · running CABINFAR 703 s
+[run_gates] 1/7 jobs done · running CABINFAR 733 s
+[run_gates] 1/7 jobs done · running CABINFAR 763 s
+[run_gates] 1/7 jobs done · running CABINFAR 793 s
+[run_gates] 1/7 jobs done · running CABINFAR 823 s
+[run_gates] 1/7 jobs done · running CABINFAR 853 s
+[run_gates] 1/7 jobs done · running CABINFAR 884 s
+[run_gates] 2/7 jobs done · running GAUGECULL 17 s
+[run_gates] 2/7 jobs done · running GAUGECULL 47 s
+[run_gates] 2/7 jobs done · running GAUGECULL 77 s
+[run_gates] 2/7 jobs done · running GAUGECULL 107 s
+[run_gates] 2/7 jobs done · running GAUGECULL 137 s
+[run_gates] 2/7 jobs done · running GAUGECULL 167 s
+[run_gates] 2/7 jobs done · running GAUGECULL 197 s
+[run_gates] 2/7 jobs done · running GAUGECULL 227 s
+[run_gates] 2/7 jobs done · running GAUGECULL 257 s
+[run_gates] 2/7 jobs done · running GAUGECULL 287 s
+[run_gates] 2/7 jobs done · running GAUGECULL 317 s
+[run_gates] 2/7 jobs done · running GAUGECULL 347 s
+[run_gates] 2/7 jobs done · running GAUGECULL 377 s
+[run_gates] 2/7 jobs done · running GAUGECULL 407 s
+[run_gates] 2/7 jobs done · running GAUGECULL 437 s
+[run_gates] 2/7 jobs done · running GAUGECULL 467 s
+[run_gates] 2/7 jobs done · running GAUGECULL 497 s
+[run_gates] 2/7 jobs done · running GAUGECULL 527 s
+[run_gates] 2/7 jobs done · running GAUGECULL 557 s
+[run_gates] 2/7 jobs done · running GAUGECULL 587 s
+[run_gates] 2/7 jobs done · running GAUGECULL 617 s
+=== ATMO ===
+1. transmittance against numpy
+  ok   cell (0,0) r 6360.006 mu 0.9798: 0.9364 0.8628 0.7567 vs 0.9364 0.8628 0.7567 (0.000 %)
+  ok   cell (64,0) r 6360.006 mu 0.2497: 0.7761 0.5675 0.3407 vs 0.7761 0.5675 0.3407 (0.000 %)
+  ok   cell (128,0) r 6360.006 mu 0.1129: 0.5905 0.3128 0.1058 vs 0.5905 0.3128 0.1058 (0.000 %)
+  ok   cell (200,0) r 6360.006 mu 0.0381: 0.3137 0.0857 7.08e-3 vs 0.3137 0.0857 7.08e-3 (0.000 %)
+  ok   cell (255,0) r 6360.006 mu -0.0011: 0.0628 5.37e-3 2.56e-5 vs 0.0628 5.37e-3 2.56e-5 (0.000 %)
+  ok   cell (0,32) r 6385.937 mu 0.9582: 0.9937 0.9828 0.9887 vs 0.9937 0.9828 0.9887 (0.000 %)
+  ok   cell (128,32) r 6385.937 mu 0.0134: 0.8369 0.6138 0.7447 vs 0.8369 0.6138 0.7447 (0.000 %)
+  ok   cell (255,32) r 6385.937 mu -0.0897: 7.16e-3 7.14e-5 2.59e-9 vs 7.16e-3 7.14e-5 2.59e-9 (0.000 %)
+  ok   cell (0,63) r 6458.455 mu 0.2593: 1.0000 1.0000 1.0000 vs 1.0000 1.0000 1.0000 (0.000 %)
+  ok   cell (128,63) r 6458.455 mu -0.0864: 0.9997 0.9993 0.9983 vs 0.9997 0.9993 0.9983 (0.000 %)
+  ok   cell (255,63) r 6458.455 mu -0.1736: 9.28e-3 9.27e-5 4.63e-9 vs 9.28e-3 9.27e-5 4.63e-9 (0.000 %)
+  ok   cell (192,8) r 6361.778 mu 0.0224: 0.3533 0.0919 7.26e-3 vs 0.3533 0.0919 7.26e-3 (0.000 %)
+  ok   cell (40,16) r 6366.695 mu 0.2855: 0.9026 0.7728 0.6707 vs 0.9026 0.7728 0.6707 (0.000 %)
+  ok   sun at 90 deg: 0.9365 0.8629 0.7569 vs numpy 0.9377 0.8655 0.7610 (0.55 %, through the LUT)
+  ok   sun at 58.4 deg: 0.9273 0.8441 0.7259 vs numpy 0.9273 0.8440 0.7258 (0.01 %, through the LUT)
+  ok   sun at 33.4 deg: 0.8901 0.7699 0.6098 vs numpy 0.8900 0.7698 0.6097 (0.02 %, through the LUT)
+  ok   sun at 10.6 deg: 0.7129 0.4706 0.2369 vs numpy 0.7128 0.4704 0.2368 (0.06 %, through the LUT)
+  ok   sun at 5 deg: 0.5207 0.2393 0.0614 vs numpy 0.5205 0.2392 0.0613 (0.13 %, through the LUT)
+  ok   sun at 2 deg: 0.2961 0.0765 5.57e-3 vs numpy 0.2958 0.0764 5.55e-3 (0.39 %, through the LUT)
+  ok   sun at 0.5 deg: 0.1281 0.0168 2.37e-4 vs numpy 0.1278 0.0168 2.33e-4 (1.39 %, through the LUT, 5 % on the horizon row)
+  ok   sun at 0 deg: 0.0699 6.34e-3 3.53e-5 vs numpy 0.0697 6.29e-3 3.44e-5 (2.60 %, through the LUT, 5 % on the horizon row)
+2. single scatter along rays (multi-scatter off)
+  ok   16 rays within 3 % of numpy (worst 0.176 %)
+3. physical sanity
+  ok   zenith transmittance is red > green > blue and high: 0.9365 0.8629 0.7569
+  ok   a 2 deg sun path is red (R/B 53.1)
+  ok   the noon zenith is blue: 6.27e-3 0.0132 0.0307
+  ok   the noon horizon is brighter and whiter than the zenith: 0.0422 0.0640 0.0818
+  ok   the sky irradiance at noon is a tenth-ish of the sun on the ground: 7.9 %
+  ok   civil dusk is 9.8 stops under noon (7..12)
+  ok   astronomical night is dark: 2.75e-9
+  ok   multi-scatter is blue and bounded: 0.0178 0.0230 0.0337
+  ok   every LUT texel is finite
+  ok   turbidity 10 dims a low sun against 2.5: 0.264 vs 0.505
+4. the calibration
+  ok   sky_light calibrates
+  ok   alps 33.4 deg: sun x exposure = 2.576 vs the row's 2.8 x 0.92 = 2.576
+  ok   sunset 10.6 deg: sun x exposure = 3.127 vs the row's 2.75 x 1.12 = 3.080 (12 %)
+  ok   the 10.6 deg key is the sunset row's orange: 1.0000 0.6600 0.3323 (ffa652 = 1 0.65 0.32)
+  ok   the alps hemisphere 0.274 is reproduced
+  ok   the exposure schedule is monotone in elevation and 0 stops at 33 deg and above
+  ok   astronomical night opens 12..18 stops (NIGHT-BRIGHT, the user 4 Nov; was 12..16): 17.75
+5. the sources
+  ok   the dome is tone-mapped and encoded by three's own chunks
+  ok   the ground under the sky takes the multiple scattering at the sun's true cosine (a night ground is dark)
+  ok   the atmosphere overrides exactly the five fog/tonemapping chunks, in install(): SC.fog_pars_vertex SC.fog_vertex SC.fog_pars_fragment SC.fog_fragment SC.tonemapping_fragment
+  ok   the aerial perspective is spliced at the HEAD of tonemapping_fragment (before the tone map, in linear radiance)
+  ok   the aerial perspective is gated on the flag (it needs a sky to be under)
+  ok   the legacy display-space fog is GONE - no second path through the fog chunks
+  ok   fog_fragment is emptied rather than replaced
+  ok   mistApply runs OUTSIDE the flag (a room is a medium with no sky): the AP block closes before it
+  ok   the prototype hook is an accessor: every material's own hook comes back wrapped in inject (G432.2)
+  ok   a material's own hook runs after inject and the shader carries the atlas sampler
+  ok   a material with no hook of its own still takes the sampler
+  ok   the program cache key still tells one hook from another
+  ok   a hook copied from another material runs once and injects once
+  ok   the bare inject-only hook copied to another material stays one key (no atmo.inject+atmo.inject, one source linked twice)
+  ok   install() took the stand-in THREE
+  ok   the atmosphere's own programs are standalone (no hook of their own)
+  ok   the mist GLSL exists ONCE (the dome interpolates it, it does not carry a copy): 1
+  ok   the dome shader interpolates MIST_GLSL
+  ok   the field has a declared side: 256
+  ok   the field starts at x = AP_TILE: the columns BESIDE the clouds' tile, never over it
+  ok   the field sits in the tile's rows (y = AP_TILE_Y)
+  ok   the field fits the atlas's width
+  ok   the field fits the atlas's height
+  ok   the march is a function, not a sixth chunk
+  ok   mistODField lives INSIDE MIST_GLSL, so the dome and the cloud march inherit it
+  ok   mistApply takes the CLOSED FORM unless the march is asked for
+  ok   the step count is ZERO unless a field is baked AND relief is on - a missing field never takes the march
+  ok   uMist carries F2's three extra lanes
+  ok   every uApAtlas declaration is guarded, so a shader carrying both blocks declares it once (2 declarations, 2 guards)
+  ok   the dome binds the atlas it now samples
+  ok   the field dies with height (the boundary layer): the mist POOLS instead of draping over every shoulder
+  ok   render_world.js injects the aerial-perspective sampler in its own hooks (8 of 8)
+  ok   render_premises.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   props.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   lot_tex.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   site_ground.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   trees.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   cabin.js injects the aerial-perspective sampler in its own hooks (1 of 1)
+  ok   aeroskin.js injects the aerial-perspective sampler in its own hooks (2 of 2)
+  ok   the glass pane (an additive pass) takes no aerial perspective
+  ok   the world's fog is a sentinel under the atmosphere (USE_FOG on, the walls gone)
+  ok   the world sets the flag, the shed clears it
+  ok   render_world takes the atmosphere and applies the day through sky_light
+  ok   the exposure goes through light_rig's schedule and GFX.setExposure (a base, never read back)
+  ok   sky_light never compounds an exposure
+  ok   the T2.8 day draws its own 48 km: k 3.33 (3.33 = the pick of the user)
+  ok   a hazier day draws hazier: T4 4.47, T10 7.62
+  ok   humid air draws hazier (the column visibility of the day falls with rh): rh 0.95 8.12
+  ok   the dial: gain 1.5 is the ~5x summer (4.99)
+  ok   apK(1) on a rig forces the old picture
+  ok   apK('auto') gives it back to the weather
+  ok   seeT (the far plane, the quadrant cull, the visibility on the panel) sees the air the shader draws
+  ok   the splice takes the scaled haze
+  ok   the clouds take the same scale
+  ok   all three cloud passes wire uApK (an unwired uniform reads 0: no haze at all)
+  ok   the runway lights dim through the same air
+  ok   no reader left on the unscaled atlas
+9. NIGHT-SUN: the light seen
+  ok   the sun's light is whole down to -12 deg and none from -18 (the astronomical twilight), monotone: -15 deg 0.500
+  ok   the model's tail at -19.7 deg IS a red residual on the horizon (exposed 0.0038, red / blue 64): what the weight is for
+  ok   x the twilight's weight the sun adds nothing to the night sky at -19.7 deg
+  ok   the weight halves it at -15 deg and leaves the dusk alone (-9 deg: 0.501 as it was)
+  ok   skyIrradiance(.., E): 1 is the old number to the bit, the night's weight gives 0
+  ok   the hemisphere takes the sun's sky light through the twilight
+  ok   with no sun and no moon in the sky the floor keeps the night's own colour (a black hemisphere lit nothing)
+  ok   the mist's colour and the probe's cap take it
+  ok   the clouds' ambient and the veil take it
+  ok   the sky-view and the aerial-perspective tables take the sun's illuminance from the same weight (uESun, both passes wired)
+  ok   a disc is whole a radius over the horizon, half on it, gone a radius under; from 2 km the horizon dips 1.44 deg and the disc with it
+  ok   the dome draws each disc and its corona x the light seen (no ramp of its own through the horizon)
+  ok   the probe's dome holds the discs the EYE sees (its scene has no terrain) and re-bakes when the answer moves
+  ok   the screen's dome leaves its discs to the terrain drawn over them; the probe's takes the terrain's share
+  ok   the moon's key goes through the horizon on the sun's ramp (no moonlight from under it, no cut)
+  ok   the moon's key falls through the horizon and is 0 under -1.5 deg: 2.58e-7 > 5.47e-8 > 1.67e-8 > 0.00e+0
+  ok   the eye's terrain share and the glitter path's are walked for the moon too, the path x the disc over the water's horizon
+  ok   a key light under the water's horizon draws no glitter path (it answered 1: "nothing to hide")
+  ok   the water's direct highlight takes the key's visibility at every hour (the directional loop only: a lamp keeps 1)
+  ok   the flare takes the disc's share over the eye's horizon
+  ok   at night the sea reflects the moon's disc once, by its direct highlight: the probe's lookup round the moon is held to the sky's, never raised (0 by day: the branch is not taken)
+  ok   the night sea's sheen is at the user's pick (k 0.02 since 6 Dec, WS-191, far water at half), fading over 150 m to 1.5 km from the eye
+  ok   the probe's moon is at the moonlight's own level and colour (the user's pick); ?nightsun=0 keeps the dome's own disc
+  ok   the aurora is in the water's planar mirror: a second sphere of the SAME program (no added shader), in the mirror's sky pass for the one draw
+  ok   the mist's forward peak is the key light's and goes with its disc (by day: the sun's, x 1)
+121 checks, 0 failed
+GATE ATMO: PASS
+[run_gates] 4/7 jobs done · running ASSETS 2 s, SUNHZ 0 s
+=== SUNHZ ===
+ok   0 the walk stops at the ground's own ceiling (the header has no hMax)
+  ok   0 the horizon walks the world's cells by their true ceiling
+  ok   0 the glare: its rays judge the meshes, the horizon the ground
+  ok   0 the old terrain walk only when the horizon is off
+  ok   0 the halo reads the same walk; app hands the glare the world (none in the shed)
+  ok   0 ?sunhz=0 keeps the old walks
+  ok   1 the module answers horizon / sunClear / HZ
+  ok   2 the shipped island, its Plateau Wild Strip (w15) and the ground's ceiling
+  ok   2 the ground's ceiling over the world stands over the strip (1114.3 m)
+  2: 360 azimuths over 2 eyes; the walk vs the dense one, worst 0.00015 (tangent); the old walk let a sun a disc under the ridge through at 337 (the most: the strip, the eye 2 m up, az 16 deg, 100 % of the fan)
+  ok   2 the azimuths judged (360)
+  ok   2 the horizon within 0.0015 (~0.09 deg) of the dense walk at every azimuth (0.00015)
+  ok   2 a sun a disc under the ridge: hidden whole, everywhere (0 leaks)
+  ok   2 the old walk let it through somewhere - the user's report, on this island (337 azimuths)
+  ok   2 half a sun over the ridge gives half, +-0.15 (0 off)
+  3: 60 frames, the eye 1.2 m sideways: new share 0.250..0.276 (0 jumps > 0.1), old 1.00..1.00 (0 jumps)
+  ok   3 the new share steady over 60 frames of eye motion (range 0.026, no frame-to-frame jump over 0.1)
+  4: ground reads a walk median 280, p95 631, max 1008; ms (node, cells cold then warm) median 0.604, p95 1.960; cells read 7416
+  ok   4 a walk reads the ground a few hundred times (median 280 <= 600, p95 631 <= 2500)
+  ok   4 a still eye and sun: no new walk (the cache, 5 cm)
+  ok   5 no ceiling: the dense walk sees a thin wall the old walk stepped over (share 0.000)
+GATE SUNHZ: PASS
+=== CABINFAR ===
+ok   C7 cabinFar after the eye is placed, before the render; its material is the gauge faces' clone
+ok   C14 the cabin is made under the roll-out's screen, before the trip closes (in the browser its frames draw nothing until the screen has lifted)
+-- cub_2026-09-20_corrected: chase main ON 893 / OFF 956, shadow 283 / 283; {"simple":true,"hurt":null,"poses":46,"draws":1,"tris":26464,"verts":14744,"controls":["stick","pedalR","pedalL","throttle"],"fixed":["flap","trim","doorL","doorR"],"ctlVerts":2837,"seatTris":1816,"backTris":5488,"live":105,"dash":true,"onDash":158,"furniture":27,"gone":175,"colours":15,"ms":0}
+ok   C1 cub_2026-09-20_corrected the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 104, of them the gauge cull's already 41, so OFF - ON 63; simple cabin 1 draws, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected no program ON that OFF does not hold | 426 / 426
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 964 / 964; 5 frames main 985 / 985
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cub_2026-09-20_corrected the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 11 of 11
+ok   C5 cub_2026-09-20_corrected the glass mark put on while simple: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2700 the same blocks
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 104 (was 104), culled in OFF 41 (was 41)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cub_2026-09-20_corrected the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 41 / 41, draws 828.00 / 828.00; 41 / 41, draws 828.00 / 828.00; after the crash (member 47 bent 4.1 cm) culled 41
+ok   C8 cub_2026-09-20_corrected the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 765.00 / 828.00 shadow 424.00 / 424.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 828.00 / 828.00 shadow 378.00 / 378.00 redraws {} / {} by {} / {}, simple 765.00 / 828.00 shadow 424.00 / 424.00 redraws {} / {} by {} / {}, full 828.00 / 828.00 shadow 378.00 / 378.00 redraws {} / {} by {} / {}
+ok   C9 cub_2026-09-20_corrected a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 158 objects on it, seats 1816 triangles, controls stick pedalR pedalL throttle (2837 vertices), made in 0 ms
+ok   C15 cub_2026-09-20_corrected every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: doorL doorR; at rest: flap trim doorL doorR, back triangles 5488
+ok   C10 cub_2026-09-20_corrected the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[-0.33,2.48],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing","vessel"],"held":[true,true,false,false],"found":true}
+ok   C13 cub_2026-09-20_corrected the controls move in the one mesh, and are written only when they moved | {"n":4,"before":0.00161,"moved":0.089,"after":0,"wrote":4,"again":0}
+ok   C11 cub_2026-09-20_corrected a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cub_2026-09-20_corrected a crash switches the cabin to full once; the next flight is simple again | {"frames":301,"changes":1,"start":true,"br":101,"hurt":"member 47 bent 4.1 cm","sS":"22035:7297","end":false,"secs":5.02,"culled":41}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cub_2026-09-20_corrected a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":240,"changes":1,"start":true,"br":4,"hurt":"member 174 broken","sS":"9498:1486","end":false,"secs":["wings","bracing"],"torn":509,"fuselageBroken":0}
+ok   C19 cub_2026-09-20_corrected a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":150,"changes":1,"start":true,"br":17,"hurt":"member 134 broken","sS":"1867:0","end":false,"secs":["gear","wings"],"torn":140,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: chase main ON 897 / OFF 960, shadow 288 / 288; {"simple":true,"hurt":null,"poses":77,"draws":1,"tris":31462,"verts":18252,"controls":["yoke","pedalR","pedalL","yoke#2","pedalR#2","pedalL#2","throttle"],"fixed":["trim"],"ctlVerts":4098,"seatTris":4968,"backTris":4470,"live":123,"dash":true,"onDash":231,"furniture":34,"gone":227,"colours":14,"ms":0}
+ok   C1 cessna172r_2026-11-08 the chase saves 60 draws or more (the gauge cull's counted in), the simple cabin is one draw, the shadow pass unchanged | 122, of them the gauge cull's already 59, so OFF - ON 63; simple cabin 1 draws, shadow 288 / 288
+ok   C2 cessna172r_2026-11-08 no program ON that OFF does not hold | 429 / 429
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; nothing simple on it; 5 frames on the same counts | first frame 1011 / 1011; 5 frames main 1022.2 / 1022.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the simple frames and in the cockpit
+ok   C17 cessna172r_2026-11-08 the dash is there: a ray from the pilot's side at each dial meets the simple cabin's mesh where the dial stands | 17 of 17
+ok   C5 cessna172r_2026-11-08 the glass mark put on while simple: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac, from the cockpit uCrackN=1 (0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0; OFF 0 broken, yields:dents 0:0 -> 0 broken, yields:dents 0:0) | OFF point 2345 the same blocks
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit is simple again | OFF + its culled gauges - ON 122 (was 122), culled in OFF 59 (was 59)
+   the switch before each window: near redraws in its 2 frames ON 0 1 1 1 / OFF 0 0 0 0 (the first window follows no switch)
+ok   C16 cessna172r_2026-11-08 the whole cabin outside still has its gauges culled: with the option off, as many as without the simple cabin and the same draws; and from a hurt cabin | option off: culled 59 / 59, draws 861.00 / 861.00; 59 / 59, draws 861.00 / 861.00; after the crash (member 138 broken) culled 59
+ok   C8 cessna172r_2026-11-08 the option on a held world: full draws OFF's count, simple saves the chase's, over 48 frames each, twice; a frame with every sun map drawn has OFF's shadow draws, and the aeroplane asks for no redraw OFF does not | simple 798.00 / 861.00 shadow 432.00 / 432.00 redraws {"craft":1} / {"craft":1} by {"mixamorig6:HeadTop_End < mixamorig6:Head":1} / {"mixamorig6:HeadTop_End < mixamorig6:Head":1}, full 861.00 / 861.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}, simple 798.00 / 861.00 shadow 432.00 / 432.00 redraws {} / {} by {} / {}, full 861.00 / 861.00 shadow 386.00 / 386.00 redraws {} / {} by {} / {}
+ok   C9 cessna172r_2026-11-08 a dash picture, the low seats, the pedals, the throttle and the stick or yoke | dash true, 231 objects on it, seats 4968 triangles, controls yoke pedalR pedalL yoke#2 pedalR#2 pedalL#2 throttle (4098 vertices), made in 0 ms
+ok   C15 cessna172r_2026-11-08 every door handle the card has is in the mesh, and the open sheets have their backs (seen through the doors' gaps) | the card's: none; at rest: trim, back triangles 4470
+ok   C10 cessna172r_2026-11-08 the damage rule: the fuselage round the cabin, broken or lastingly bent, and any member but the gear's that the cabin's parts are tied to, broken; held until the repair | {"zone":64,"x":[0,2.44],"fus":109,"secs":["fuselage"],"keep":{"none":false,"gear":false,"wing":false,"tail":false,"gearBent":false,"small":false,"piece":false},"full":{"broken":true,"bent":true,"kink":true,"piece":true,"tied":true},"tiedSecs":["engines","wings","bracing"],"held":[true,true,false,false],"found":true}
+ok   C13 cessna172r_2026-11-08 the controls move in the one mesh, and are written only when they moved | {"n":7,"before":0.00102,"moved":0.039,"after":0,"wrote":7,"again":0}
+ok   C11 cessna172r_2026-11-08 a firm landing breaks nothing and keeps the simple cabin on every frame | {"frames":181,"changes":0,"start":true,"br":0,"hurt":null,"sS":"0:0","end":true,"secs":3.02}
+ok   C12 cessna172r_2026-11-08 a crash switches the cabin to full once; the next flight is simple again | {"frames":300,"changes":1,"start":true,"br":174,"hurt":"member 138 broken","sS":"30543:6041","end":false,"secs":5,"culled":59}, next flight {"frames":0,"over":false,"br":0,"simple":true}
+ok   C18 cessna172r_2026-11-08 a tree off to the side that tears the real cabin switches it to full once, whichever members broke | {"frames":241,"changes":1,"start":true,"br":3,"hurt":"member 238 broken","sS":"5743:88","end":false,"secs":["wings","bracing"],"torn":593,"fuselageBroken":0}
+ok   C19 cessna172r_2026-11-08 a drop hard enough to break the gear: the cabin is full, once, if the break tore it, the gear alone broken too; a softer one that breaks nothing keeps the simple cabin, unless it bent it | {"frames":151,"changes":1,"start":true,"br":6,"hurt":"8 triangles torn","sS":"5568:0","end":false,"secs":["gear"],"torn":175,"fuselageBroken":0,"v":7}, softer []
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+ok   C15 one of the cards at least has door handles to find
+GATE CABINFAR: PASS
+=== GLARESEAT ===
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+ok   S1 the module: from the seat no raycast and no glow, none with the glare off, the rays from outside | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts
+ok   S1 ?glareray=old: master's rays from the seat and with the glare off | outside 60 casts glow 0.98; seat 60 casts glow 1.00; outside again 60; glare off 60 casts
+ok   S2 the module without the GLARE-SEAT line fails S1 | outside 60 casts glow 0.98; seat 60 casts glow 1.00; outside again 60; glare off 60 casts
+ok   S3 app.js hands the glare seat: !inShed && cam.mode === 'cockpit'
+ok   S4 cub_2026-09-20_corrected in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     cub_2026-09-20_corrected: from the seat master's ray found the light clear in 2 of 300 directions over the view (1 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 cessna172r_2026-11-08 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     cessna172r_2026-11-08: from the seat master's ray found the light clear in 0 of 300 directions over the view (0 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 twin_otter_v2_2026-12-24 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     twin_otter_v2_2026-12-24: from the seat master's ray found the light clear in 1 of 300 directions over the view (0 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 dc3_2026-10 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     dc3_2026-10: from the seat master's ray found the light clear in 0 of 300 directions over the view (0 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 camel_2026-10 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     camel_2026-10: from the seat master's ray found the light clear in 30 of 300 directions over the view (10 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE GLARESEAT: PASS
+=== GAUGECULL ===
+ok   C7 gaugeCull after the eye is placed, before the render; it makes no material and no program
+-- cub_2026-09-20_corrected: 37 gauges; chase main ON 956 / OFF 997, shadow 283 / 283; hidden 30 groups (41 meshes); worst hidden 1.41 px on a 150-line buffer, fov 46
+ok   C1 cub_2026-09-20_corrected the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 41, hidden meshes 41, shadow 283 / 283
+ok   C2 cub_2026-09-20_corrected every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.406 px, lamps hidden 0
+ok   C3 cub_2026-09-20_corrected the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 964 / 964 draws; hidden on it 0 (were 30); 5 frames main 985 / 985
+ok   C4 cub_2026-09-20_corrected every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cub_2026-09-20_corrected the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2700 uCrackN=1 uCrackP=-1.421305191866718e-14,-2.2063069343566895,0.42570027709007263,1;0,0,0,0;0,0,0,0;0,0,0,0 uCr | OFF point 2700 the same block
+ok   C6 cub_2026-09-20_corrected the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 30 (were 30), main OFF - ON 41, meshes 41
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+-- cessna172r_2026-11-08: 49 gauges; chase main ON 960 / OFF 1019, shadow 288 / 288; hidden 42 groups (59 meshes); worst hidden 1.37 px on a 150-line buffer, fov 46
+ok   C1 cessna172r_2026-11-08 the chase hides gauges, by exactly their meshes in the main pass, the shadow pass unchanged | main OFF - ON = 59, hidden meshes 59, shadow 288 / 288
+ok   C2 cessna172r_2026-11-08 every hidden gauge covers under 4 px from its own centre; no lamp hidden | worst 1.373 px, lamps hidden 0
+ok   C3 cessna172r_2026-11-08 the cockpit's FIRST frame draws what OFF draws, draw for draw; no gauge hidden on it; 5 frames on the same counts | first frame 1011 / 1011 draws; hidden on it 0 (were 42); 5 frames main 1022.2 / 1022.2
+ok   C4 cessna172r_2026-11-08 every gauge's pose is OFF's to the bit after the hidden frames and in the cockpit
+ok   C5 cessna172r_2026-11-08 the glass mark put on while hidden: the crack block the same ON and OFF | ON point 2345 uCrackN=1 uCrackP=3.9359397597420794e-17,-2.726224660873413,0.6326168179512024,1;0,0,0,0;0,0,0,0;0,0,0,0 uCrac | OFF point 2345 the same block
+ok   C6 cessna172r_2026-11-08 the first chase frame after the cockpit hides gauges again, by exactly their meshes | hidden 42 (were 42), main OFF - ON 59, meshes 59
+   page errors: ON ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r | OFF ["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cedar_tree.glb|Cedar_LOD0 r
+GATE GAUGECULL: PASS
+=== ASSETS ===
+2030 images under media/ (10 in assets/, not gated), census 26143 ms
+  FLAT      0 (allowed 0)
+  DUPES     0 groups, 0 redundant files (allowed 0 / 0)
+  HUGE      0 over 4096 px (allowed 0)
+  JPGNOR    168 JPEG normal maps (allowed 168)
+  MATS      170 'new THREE.*Material' sites in 34 files (allowed 172 in 34)
+  WRITERS   writeMedia folds; write_media folds
+  note: mats can tighten (run --baseline): src/viewer/pattern_vis.js 2/3, src/viewer/rock_map.js 1/2
+  (26.4 s)
+GATE ASSETS: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+
+──────── summary ────────
+ATMO      PASS     1.4 s
+SUNHZ     PASS     8.5 s
+CABINFAR  PASS   896.9 s
+GLARESEAT PASS  1038.3 s
+GAUGECULL PASS   645.4 s
+ASSETS    PASS    26.5 s
+LIGHT     PASS    10.3 s
+total           2627.3 s
+wall            2607.0 s  (jobs 2)
+
+BATTERY: PASS
+===== EXIT 0 2026-12-27T23:17:12Z
