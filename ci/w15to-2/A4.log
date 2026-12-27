@@ -1,0 +1,9 @@
+===== LINE A4 (Tree A, budget 6900s) 2026-12-27T19:52:45Z: node tools/pilot_trace.js builds/cessna172r_2026-11-08.json --world jolene --from w15 --to w15 --csv ci/w15to-2/trace_A.csv
+Cessna 172 (file tail) w15 calm · normal
+  ABORT@0 STOPPED@0
+  departure: short · Vx 31.7 m/s · run needed 407 m of 746.1
+  control reversals /min (da dr de): takeoff 0 0 0 · landing 0 0 0
+  ! 0s rejected-takeoff: out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed
+  rejected-takeoff at 5 s (29 s wall)
+{"key":"builds/cessna172r_2026-11-08.json","name":"Cessna 172","from":"w15","to":"w15","style":"normal","profile":"expert","seed":null,"floats":false,"tail":"file","slope":0,"surface":null,"weather":null,"day":"2026-06-21 10:00:00 AKDT","outcome":"rejected-takeoff","phase":"STOPPED","t":5,"phases":["ABORT@0","STOPPED@0"],"goArounds":0,"verdicts":["0s rejected-takeoff: out of runway: 37 m left, Vr in no distance (not accelerating), V=0.0 of 26.1 needed"],"slopeRoll":null,"takeoff":null,"climb":{"hTurn":null,"vsMean":null},"legs":[],"final":null,"flare":null,"arrivals":[],"track":{"xtRms":null,"n":0},"bounces":0,"pitchMax":-99,"taxiIn":null,"stab":null,"landing":null,"activity":{"takeoff":{"s":0,"da":0,"dr":0,"de":0},"landing":{"s":5,"da":0,"dr":0,"de":0}},"rollout":null,"Vs":26.4,"VsLanding":21.8,"VAppr":28.4,"appr":null,"dep":{"technique":"short","Vx":31.7,"runNeed":407,"len":746.1,"surface":0},"circuit":null,"mass":1069,"sheet":{"Vs":25.8,"Vs0":21.84,"Vref":28.4,"Vrot":26.1,"Vx":31.67,"Vy":36.4,"Vbg":38.67,"Vms":29.39,"Vcruise":53.4,"climbMax":3.64,"sinkMin":2.94,"LDbest":11.52,"TORun":407,"LDGrun":242.41,"mass":1069.48},"tecs":true,"path":true,"wall":29,"csv":"ci/w15to-2/trace_A.csv"}
+===== EXIT 0 2026-12-27T19:53:14Z
