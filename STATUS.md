@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-27T14:01:16Z
-RUNNING: reds-v3c-9b (A0 REDS, the back half of reds-v3c-9, v3) since 14:00Z
+2026-12-27T14:37:12Z
+RUNNING: idle
 QUEUE PLACES: 1 reds-v3c-9b RUNNING since 14:00Z (A0 REDS, the back half of reds-v3c-9, v3 a5d7d649be, 12 lines, 38 gates) / 2 truexg-2b (A0 REDS, truex-g1 part 5 of 6, 9fe28289a6) / 3 planes-dc3name-g1 (Planes, two sides, 20 gates; last in A0's order) / 4 then FREE; planes-wbstudy-2 not before 08:00Z / 5 then planes-dartgear-1 / 6 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 7 PARKED reds-c2-4 / 8 PARKED planes-ws657-g2 ARCHETYPES rerun / 9 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
