@@ -1,5 +1,5 @@
 RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 9 / FAIL 1 / NO VERDICT 18 / SKIPPED 3 (shards counted one by one)
-PROGRESS 21:25:07Z, ws565: [run_gates] 22/33 jobs done · running ROUTE/0 496 s, ROUTE/1 480 s (the GATE lines print when its run ends)
+PROGRESS 21:34:43Z, ws565: [run_gates] 24/33 jobs done · running ROUTE/2 367 s, TAXICLEAR/0 297 s (the GATE lines print when its run ends)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
