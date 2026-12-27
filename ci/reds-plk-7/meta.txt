@@ -4,3 +4,4 @@ git rev-parse HEAD: 7d8ae4b9188664a39cbaecbaeda25fe208c19350
 list: plk/reds-plk-7.txt from claude/reds-full-jobs 4e7fb62aa (14 lines); README.txt (plk/) beside it
 start: 2026-12-27T00:37:49Z
 each line run with bash from /workspace/wtplk/flyDiy in order; a task runs the next line and chains on while under 1800 s have passed; a line is capped at what is left of the task's 2 h (timeout); logs L<NN>.log; a gate with no GATE line: once more alone --jobs=1 (L<NN>_rerun_<GATE>.log)
+PAUSED for deform-b12 (A0 REDS) after line 13 (2026-12-27T03:59:54Z); line 14 reruns whole on resume
