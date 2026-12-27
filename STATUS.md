@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-27T18:27:30Z
+2026-12-27T18:58:23Z
 RUNNING: planes-dc3name-g1 (Planes) since 17:15Z
-QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 then planes-dartgear-1 / 3 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 planes-dc3name-g1 RUNNING since 17:15Z (Planes, two sides, 20 gates; last in A0's order) / 2 t28-trial-1 (A0 REDS, the 28 Dec trial merge a211f6c89a, COMMITHYGIENE + build + 60 gates; NEXT, est. start ~00:00-01:00Z) / 3 planes-dartgear-1 / 4 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
