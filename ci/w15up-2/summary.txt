@@ -3,11 +3,31 @@ HEAD A ca34c1c0cda22e4166265b0f924e3eeaba763bfa
 HEAD B d33acdc92add8539aa7f694afcf668b2d31b4bf0
 line 1 (l1_build_A.log): [WORKER-5] exit 0 at 20:23:10Z
 line 2 (l2_build_B.log): [WORKER-5] exit 0 at 20:23:13Z
-line 3 (l3_fly.log): (not yet / running)
+line 3 (l3_fly.log): [WORKER-5] exit 0 at 21:07:30Z
 line 4 (l4_fly_mastercore.log): (not yet / running)
 l1_build_A: build 9116d23f7434 (575 named inputs), 2619 ms
 l2_build_B: build d8cda2b08469 (575 named inputs), 2690 ms
 
 == l3_fly.log: every line but the 1 s profile rows (those are in the log)
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[1040.8,-9048.6],"way":"-hdg","uphill":false,"why":"wind 0.0, climb-out needs 16.7% climb, one-way, taxi 130 m","lift":{"at":297.9,"V":29.3,"ahead":338.7,"t":18.1},"back":false,"endAgl":12.3,"top":68.75412924333199,"broke":false,"prop":false,"phase":"CLIMB","verdicts":["68.3 committed-takeoff: past the point of stopping at V=28.0 with 379 m left — continuing","87.6 vx-climb: ground ahead above the aeroplane — climbing at Vx 34.5 m/s until clear"],"t":95,"stripAhead":636.7,"endV":34.8}
+  verdict: roll DOWNHILL (proves nothing) | lift-off 297.9 m in at 29.3 m/s, 338.7 m of strip ahead | back on the wheels before 15 m: false | over the far end: 12.3 m at 34.8 m/s | top 68.8 m | broke false, prop false | last phase CLIMB at 95 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE RUN-UP LAW ALONE (ap.slopeToMut 'charge')
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[522,-8952],"way":"+hdg","uphill":true,"why":"wind 0.0, uphill 1.6%, climb-out needs 15.2% climb, taxi 801 m","lift":{"at":347.1,"V":29.1,"ahead":290.1,"t":22},"back":true,"endAgl":2.9,"top":3.108921997361165,"broke":false,"prop":false,"phase":"STOPPED","verdicts":["355.5 committed-takeoff: past the point of stopping at V=27.1 with 355 m left — continuing","381.4 wont-climb: airborne 25 s and still at 56.5 m with -445 m of strip left — cannot climb out, putting it back down"],"t":395,"stripAhead":637.2,"endV":33.2}
+  verdict: roll UPHILL | lift-off 347.1 m in at 29.1 m/s, 290.1 m of strip ahead | back on the wheels before 15 m: true | over the far end: 2.9 m at 33.2 m/s | top 3.1 m | broke false, prop false | last phase STOPPED at 395 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+
+== T-RUEX from w15's stand, the wall past the downhill end, THE CURE OFF (ap.slopeToMut true)
+  wall: 70 'settle' boxes past the downhill end (-hdg), grade end to end 1.62 %
+  {"roll":[522,-8952],"way":"+hdg","uphill":true,"why":"wind 0.0, uphill 1.6%, climb-out needs 15.2% climb, taxi 801 m","lift":{"at":668.8,"V":34.8,"ahead":-31.7,"t":32},"back":true,"endAgl":1.6,"top":3.4387423619234028,"broke":false,"prop":false,"phase":"STOPPED","verdicts":["355.5 committed-takeoff: past the point of stopping at V=27.1 with 355 m left — continuing","381.4 wont-climb: airborne 25 s and still at 60.9 m with -454 m of strip left — cannot climb out, putting it back down"],"t":394,"stripAhead":637.2,"endV":34.2}
+  verdict: roll UPHILL | lift-off 668.8 m in at 34.8 m/s, -31.7 m of strip ahead | back on the wheels before 15 m: true | over the far end: 1.6 m at 34.2 m/s | top 3.4 m | broke false, prop false | last phase STOPPED at 394 s
+  profile (s from the roll, m along, m over the ground, m/s, pitch deg, phase):
+
+W15UP FLY: done
 
 == l4_fly_mastercore.log: every line but the 1 s profile rows (those are in the log)
