@@ -1,0 +1,9 @@
+JOB turnpads-2 (World · airfields, A0: for the 28 Dec release, ready by 10:00; replaces the parked turnpads-1). out=claude/ci-results-turnpads-2.
+ref claude/turnpads-test-4 = 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0 (TEST, parent d33acdc92a). A FRESH detached worktree; test "$(git rev-parse HEAD)" = 4a6aebce9b2ab5670ad5d5887b2864b8f97235c0 || stop. Send/push a RUNNING line when it starts.
+1. cd flyDiy && node tools/build.js (never commit) && mkdir -p ../ci/turnpads-2
+2. node tools/premises_cook.js --island jolene > ../ci/turnpads-2/cook.log 2>&1 ; node tools/city_cook.js --island jolene > ../ci/turnpads-2/citycook.log 2>&1 ; git status --porcelain > ../ci/turnpads-2/cook_status.txt
+3. Copy every file the two cooks changed or added (media/world/jolene/premises/, src/core/premises_packs.json, media/city/, src/core/city_packs.json) into ../ci/turnpads-2/cook/ keeping their paths.
+4. On that cooked tree: node tools/run_gates.js --no-build --jobs=1 --verbose --only=TURNPAD,PREMCOOK,CITYCOOK,GARAGEVIEW,TERRAINMATCH,PREMISES,PREMRASTER,FINALCLEAR,TAXICLEAR,ONEWAYLAND,AFB0220,RWYKIT,PAVEMENT,ZONES,STRIPGROUND,TOUR > ../ci/turnpads-2/gates.log 2>&1
+5. node tools/_turnpad_check.js --verbose --selftest > ../ci/turnpads-2/turnpad_verbose.log 2>&1   (TURNPAD is new: keep its WHOLE verbose log)
+6. Any other gate red: run it alone on master d33acdc92add8539aa7f694afcf668b2d31b4bf0 (own fresh worktree, built, same cook steps) and say NEW or same on base. A SKIP is listed as a skip, never a pass.
+summary.txt: first line DONE or FAILED, every GATE line, every FAIL row whole; commit it with the logs and cook/; push after each step; check with ls-remote. NO HELPER, OWN CONTAINER. Remove the worktrees when done.
