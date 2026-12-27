@@ -1,0 +1,20 @@
+tools/flight_core.js (5415.4 KB), index.html (22083.8 KB), dev.html (176.2 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.77c5e16d.js (184.0 KB) — syntax OK, build 630b34397e4c (512 named inputs), 2685 ms
+[run_gates] 0/6 jobs done · running NOSELEG 30 s, ANGLEDLEG 30 s
+[run_gates] 0/6 jobs done · running NOSELEG 60 s, ANGLEDLEG 60 s
+[run_gates] 1/6 jobs done · running NOSELEG 90 s, PROPCLEAR 23 s
+[run_gates] 1/6 jobs done · running NOSELEG 120 s, PROPCLEAR 53 s
+[run_gates] 1/6 jobs done · running NOSELEG 150 s, PROPCLEAR 83 s
+[run_gates] 1/6 jobs done · running NOSELEG 180 s, PROPCLEAR 113 s
+[run_gates] 1/6 jobs done · running NOSELEG 210 s, PROPCLEAR 143 s
+[run_gates] 1/6 jobs done · running NOSELEG 240 s, PROPCLEAR 173 s
+[run_gates] 1/6 jobs done · running NOSELEG 270 s, PROPCLEAR 203 s
+[run_gates] 1/6 jobs done · running NOSELEG 300 s, PROPCLEAR 233 s
+[run_gates] 1/6 jobs done · running NOSELEG 330 s, PROPCLEAR 263 s
+[run_gates] 1/6 jobs done · running NOSELEG 360 s, PROPCLEAR 293 s
+[run_gates] 1/6 jobs done · running NOSELEG 390 s, PROPCLEAR 323 s
+[run_gates] 1/6 jobs done · running NOSELEG 420 s, PROPCLEAR 353 s
+[run_gates] 1/6 jobs done · running NOSELEG 450 s, PROPCLEAR 383 s
+[run_gates] 1/6 jobs done · running NOSELEG 480 s, PROPCLEAR 413 s
+[run_gates] 1/6 jobs done · running NOSELEG 510 s, PROPCLEAR 444 s
+[run_gates] 2/6 jobs done · running NOSELEG 540 s, JOINPARITY 29 s
+[run_gates] 2/6 jobs done · running NOSELEG 571 s, JOINPARITY 59 s
