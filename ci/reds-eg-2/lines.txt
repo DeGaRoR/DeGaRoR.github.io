@@ -10,3 +10,5 @@ LINE 3/21 start 14:11:13: for n in 9 53 26 22 58 107 125 2 25 61 18 85 105 123 1
 LINE 3 exit 0 | memory kills 0 | GATE lines: 22
 LINE 4/21 start 14:50:19: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,ACCEPT,AIDS,ANIMALS,ASSETBUDGET
 PAUSED after line 3 of 21 (14:50:23) for A0 REDS' deform-grace6 (A0's next); resumes at line 4
+LINE 4/21 start 18:17:35: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AA,ACCEPT,AIDS,ANIMALS,ASSETBUDGET
+LINE 4 exit 0 | memory kills 0 | GATE lines: 5
