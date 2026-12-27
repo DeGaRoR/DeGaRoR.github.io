@@ -1,4 +1,4 @@
-addrgates-2: line 3/8 done 15:01:23
+addrgates-2: line 4/8 done 15:01:28
 -- JOB addrgates-2 (A0 REDS): b4c/addrgates-2.txt from claude/reds-full-jobs d9f2580d7, its lines after the checkout and HEAD check, in order
 -- ref 988c9efe433b3b28270beef4fb4ff7c5bffbfca6 in a fresh detached worktree (checked out before the build; no checkout after it); the build never committed
 
@@ -41,3 +41,17 @@ GATE CANDIDATES - the pool: 23 planes offered, 23 read as builds; review/: 0 pla
   selftest the export all button back while parked (WS-551): red (ok)
 GATE CANDIDATES: PASS
 ===== EXIT 1 2026-12-27T15:01:23Z
+== L04.log: ===== LINE 4/8 2026-12-27T15:01:26Z: node tools/_update_check.js --selftest
+  ok     selftest: no autosave before the navigation -> red (2 checks)
+  ok     selftest: the pill on the same build -> red (1 checks)
+  ok     selftest: a failed check keeps the last answer -> red (1 checks)
+  ok     selftest: no cache-buster -> red (2 checks)
+  ok     selftest: the cache-buster never stripped -> red (2 checks)
+  ok     selftest: a navigation without the press -> red (6 checks)
+  ok     selftest: checked on every regain -> red (2 checks)
+  ok     selftest: the rigs see it -> red (1 checks)
+  ok     selftest: the build tag made inert (text/x-flydiy) -> red (5 checks)
+  ok     selftest: the build tag without its date -> red (5 checks)
+  ok     selftest: the build tag left open (its close dropped) -> red (1 checks)
+GATE UPDATE selftest: PASS
+===== EXIT 0 2026-12-27T15:01:28Z
