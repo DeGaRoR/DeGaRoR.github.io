@@ -1,0 +1,52 @@
+RUNNING REDS V3C 1 (so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+reds-v3c-1: ref a5d7d649bee8e0d25db41dbf9ed3c306165183da; reds-v3c-1 (A0 REDS: the Brutus-4 v3 count): claude/ci-input-brutus4-3 a5d7d649b, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs d2c9f6527 b4c/reds-v3c-1.txt in its order (BUILT,COMMITHYGIENE before the build, build, then the priority lines first); a crash or timeout = a NO VERDICT row, never omitted; 47 gates in 13 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L13.log (one per line), R_<gate>.log (retries).
+
+
+# one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
+  BUILT            NOT RUN YET
+  COMMITHYGIENE    NOT RUN YET
+  GARAGETAPS       NOT RUN YET
+  DMGCRASHUI       NOT RUN YET
+  ALTIPORT         NOT RUN YET
+  UNIFY            NOT RUN YET
+  DMGDRIVE         NOT RUN YET
+  LOAD             NOT RUN YET
+  RWYLIGHTS        NOT RUN YET
+  HYDRO            NOT RUN YET
+  SETTLE           NOT RUN YET
+  PHONEBENCH       NOT RUN YET
+  TECH             NOT RUN YET
+  OBSTFRAME        NOT RUN YET
+  TREECRASH        NOT RUN YET
+  SOFTGPU          NOT RUN YET
+  WATERTANK        NOT RUN YET
+  LIGHTWING        NOT RUN YET
+  RECDIVERGE       NOT RUN YET
+  DMGHULL          NOT RUN YET
+  BENCHTORN        NOT RUN YET
+  PILLAR           NOT RUN YET
+  ROLLSND          NOT RUN YET
+  SUNHZ            NOT RUN YET
+  FLOATLETTERS     NOT RUN YET
+  CABINLAMP        NOT RUN YET
+  FREIGHT          NOT RUN YET
+  HYDROTRIM        NOT RUN YET
+  GARAGEBUGS       NOT RUN YET
+  MATLIB           NOT RUN YET
+  MAPBAKE          NOT RUN YET
+  BENCH            NOT RUN YET
+  TOWNKIT          NOT RUN YET
+  ECON             NOT RUN YET
+  FLOATS           NOT RUN YET
+  DRYHULL          NOT RUN YET
+  DESIGN           NOT RUN YET
+  PARTS            NOT RUN YET
+  PLANELISTS       NOT RUN YET
+  GFX              NOT RUN YET
+  BOOMBOX          NOT RUN YET
+  SCENERY          NOT RUN YET
+  RAIN             NOT RUN YET
+  SWAY             NOT RUN YET
+  FLOWNBAKE        NOT RUN YET
+  CUTFOLD          NOT RUN YET
+  BAY              NOT RUN YET
