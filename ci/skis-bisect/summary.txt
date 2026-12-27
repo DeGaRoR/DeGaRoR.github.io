@@ -1,4 +1,4 @@
-RUNNING skis-bisect
+DONE skis-bisect
 (per point: HEAD, build rc, GATE SKIS, the build_v7_ultralight row first, then every FAIL row whole)
 
 == e1957d192a
