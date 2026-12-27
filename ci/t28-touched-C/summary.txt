@@ -1,4 +1,5 @@
-RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 7 / FAIL 1 / NO VERDICT 0 / SKIPPED 3 (shards counted one by one)
+RUNNING t28-touched-C at [CLOUD] WORKER-9 - PASS 8 / FAIL 1 / NO VERDICT 19 / SKIPPED 3 (shards counted one by one)
+PROGRESS 20:56:07Z, ws565: [run_gates] 12/33 jobs done · running TAKEOFF 105 s, DMGINST 100 s (the GATE lines print when its run ends)
 SKIPPED-TIMING under this cloud runner's node-only rule (the user's standing rule): CLIMATE in both parts and PILOT in ws565, because each has a row that judges a wall-clock time. They need a PC or box session; PILOT is the gate ws565 most needs.
 
 == (hideck) hideck-1 a52d1ead75 on 919a153bca ==
@@ -21,27 +22,27 @@ ASSETS        GATE ASSETS: FAIL
   ws565 HEAD 833e9d6242f41544aac34907d5c29c0138c60436 19:11:36Z
   ws565 build exit 0 19:11:42Z
 CLIMATE       SKIPPED-TIMING (yes(R.ms < 6000): 'the raster built in N ms', test_climate.js)
-STOL          not run yet
+STOL          GATE STOL: PASS
 PILOT         SKIPPED-TIMING (check(... dtq < 40): 'the first ap.stol read' timed by two Date.now() reads, test_pilot.js:697)
-TAKEOFF       not run yet
-TAXICLEAR     not run yet
-GLIDE         not run yet
-PLAN          not run yet
-FLIGHTQ       not run yet
-DESTTO        not run yet
-ROUTE         not run yet
-SKISEL        not run yet
-DMGINST       not run yet
-DESIGNCHECK   not run yet
-DESIGNSIM     not run yet
-BENCH         not run yet
-APHONEST      not run yet
-ARCHETYPES    not run yet
-MUDLADDER     not run yet
-HULL          not run yet
-SEAPLANE      not run yet
-NAMES         not run yet
-PILOTS        not run yet
+TAKEOFF       NO VERDICT (no section)
+TAXICLEAR     NO VERDICT (no section)
+GLIDE         NO VERDICT (no section)
+PLAN          NO VERDICT (no section)
+FLIGHTQ       NO VERDICT (no section)
+DESTTO        NO VERDICT (no section)
+ROUTE         NO VERDICT (no section)
+SKISEL        NO VERDICT (no section)
+DMGINST       NO VERDICT (no section)
+DESIGNCHECK   NO VERDICT (no section)
+DESIGNSIM     NO VERDICT (no section)
+BENCH         NO VERDICT (no section)
+APHONEST      NO VERDICT (no section)
+ARCHETYPES    NO VERDICT (no section)
+MUDLADDER     NO VERDICT (no section)
+HULL          NO VERDICT (no section)
+SEAPLANE      NO VERDICT (no section)
+NAMES         NO VERDICT (no section)
+PILOTS        NO VERDICT (no section)
 
 -- steps --
 hideck HEAD 919a153bcab4b63f802add4ab615165e5cd2c5bc 19:09:30Z
@@ -52,3 +53,4 @@ hideck: master d33acdc92add8539aa7f694afcf668b2d31b4bf0 build exit 0 19:10:38Z
 hideck: master rerun ASSETS exit 0 19:11:14Z
 ws565 HEAD 833e9d6242f41544aac34907d5c29c0138c60436 19:11:36Z
 ws565 build exit 0 19:11:42Z
+ws565 gates start 19:11:44Z: --only=STOL,TAKEOFF,TAXICLEAR,GLIDE,PLAN,FLIGHTQ,DESTTO,ROUTE,SKISEL,DMGINST,DESIGNCHECK,DESIGNSIM,BENCH,APHONEST,ARCHETYPES,MUDLADDER,HULL,SEAPLANE,NAMES,PILOTS
