@@ -1,4 +1,4 @@
-RUNNING water-hullwalk-1: step 3 done
+DONE water-hullwalk-1 (WORKER-10, 19:28:58Z): failed: none
 HEAD d42c88775f6260538f13f2b047896f5d8e2071b9 (claude/water-hullwalk-1)
 
 step 1 (COMMITHYGIENE, before the build): exit 0; GATE COMMITHYGIENE: PASS
@@ -16,3 +16,20 @@ step 3: run_gates exit 0
   LIGHT | GATE LIGHT: PASS
   ASSETS | NOT RUN (BROWSER, node-only worker)
   BATTERY: PASS
+
+== every GATE line
+  step1.log: GATE COMMITHYGIENE: PASS
+  step3.log: GATE ATMO: PASS
+  step3.log: GATE MATONCE: PASS
+  step3.log: GATE SHADOWSKY
+  step3.log: GATE SHADOWSKY: PASS
+  step3.log: GATE LOOKS
+  step3.log: GATE LOOKS: PASS
+  step3.log: GATE LIGHT: PASS
+  step3.log: GATE WATER: PASS
+  step3.log: GATE DRYHULL: PASS
+  step3.log: GATE MIRROWN: PASS
+  step3.log: GATE HULLOVER: PASS
+  step3.log: GATE HULL: PASS
+
+== FAIL rows, word for word
