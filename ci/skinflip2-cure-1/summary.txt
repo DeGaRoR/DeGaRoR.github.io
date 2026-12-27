@@ -1,33 +1,35 @@
-RUNNING skinflip2-cure-1 - side A: PASS 0 / FAIL 0 / NO VERDICT 0 of 31 gates (every GATE line, every FAIL row word for word)
-== side A: claude/ready/skinflip-2 ?
-  FLOWNBAKE       (running)
-  SKINMAT         (running)
-  PARKED          (running)
-  ATMO            (running)
-  RAIN            (running)
-  SKIN            (running)
-  PHONEFX         (running)
-  ASSETS          (running)
-  BUILD           (running)
-  TAILSKIN        (running)
-  LIVERYREACH     (running)
-  LIVERY          (running)
-  LIVERYSET       (running)
-  LIVERYTEXT      (running)
-  LIVERYSTICKERS  (running)
-  LIVERYSTROKE    (running)
-  LIVERY10        (running)
-  WEATHER         (running)
-  EDBUGS          (running)
-  BENCH           (running)
-  PARTS           (running)
-  DESIGN          (running)
-  FLOATLETTERS    (running)
-  WINGSTRUCT      (running)
-  PODEDITOR       (running)
-  PANEL           (running)
-  PROGRAMS        (running)
-  GFX             (running)
-  DMGSKIN         (running)
-  MATONCE         (running)
-  PLANETHUMB      (running)
+RUNNING skinflip2-cure-1 - side A: PASS 31 / FAIL 0 / NO VERDICT 0 of 31 gates (every GATE line, every FAIL row word for word)
+== side A: claude/ready/skinflip-2 HEAD 55862bcbbdc6e15c62f495d80f918588eb48a7b2
+build rc 0 19:30:46Z
+run_gates rc 0 19:43:01Z
+  FLOWNBAKE       GATE FLOWNBAKE: PASS   [a_gates.log]
+  SKINMAT         GATE SKINMAT: PASS   [a_gates.log]
+  PARKED          GATE PARKED: PASS   [a_gates.log]
+  ATMO            GATE ATMO: PASS   [a_gates.log]
+  RAIN            GATE RAIN: PASS   [a_gates.log]
+  SKIN            GATE SKIN: PASS   [a_gates.log]
+  PHONEFX         GATE PHONEFX: PASS   [a_gates.log]
+  ASSETS          GATE ASSETS: PASS   [a_gates.log]
+  BUILD           GATE BUILD: PASS   [a_gates.log]
+  TAILSKIN        GATE TAILSKIN: PASS   [a_gates.log]
+  LIVERYREACH     GATE LIVERYREACH: PASS   [a_gates.log]
+  LIVERY          GATE LIVERY: PASS   [a_gates.log]
+  LIVERYSET       GATE LIVERYSET: PASS   [a_gates.log]
+  LIVERYTEXT      GATE LIVERYTEXT: PASS   [a_gates.log]
+  LIVERYSTICKERS  GATE LIVERYSTICKERS: PASS   [a_gates.log]
+  LIVERYSTROKE    GATE LIVERYSTROKE: PASS   [a_gates.log]
+  LIVERY10        GATE LIVERY10: PASS   [a_gates.log]
+  WEATHER         GATE WEATHER: PASS   [a_gates.log]
+  EDBUGS          GATE EDBUGS: PASS   [a_gates.log]
+  BENCH           GATE BENCH: PASS   [a_gates.log]
+  PARTS           GATE PARTS: PASS   [a_gates.log]
+  DESIGN          GATE DESIGN: PASS   [a_gates.log]
+  FLOATLETTERS    GATE FLOATLETTERS: PASS   [a_gates.log]
+  WINGSTRUCT      GATE WINGSTRUCT: PASS   [a_gates.log]
+  PODEDITOR       GATE PODEDITOR: PASS   [a_gates.log]
+  PANEL           GATE PANEL: PASS   [a_gates.log]
+  PROGRAMS        GATE PROGRAMS: PASS   [a_gates.log]
+  GFX             GATE GFX: PASS   [a_gates.log]
+  DMGSKIN         GATE DMGSKIN: PASS   [a_gates.log]
+  MATONCE         GATE MATONCE: PASS   [a_gates.log]
+  PLANETHUMB      GATE PLANETHUMB: PASS   [a_gates.log]
