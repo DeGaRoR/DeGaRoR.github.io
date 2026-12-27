@@ -1,4 +1,4 @@
-RUNNING reds-sb-1 on WORKER-4: line 04 of 8 done; so far PASS 9 / FAIL 1 / NO VERDICT 0 / SKIPPED 0
+RUNNING reds-sb-1 on WORKER-4: line 05 of 8 done; so far PASS 13 / FAIL 2 / NO VERDICT 0 / SKIPPED 0
 ref 312ae396c80ef3ce4aecccb6b09b596caebbe5a3 (slipball-1, branch side only; replaces the full battery of slipball-1), list sb/reds-sb-1.txt @ 5003c98ab6 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
 
 gate | its own GATE line (from which log)
@@ -12,11 +12,11 @@ ENGCONFIG                GATE ENGCONFIG: PASS   [line04.log]
 ENGINEDIALS              GATE ENGINEDIALS: PASS   [line04.log]
 ENGN                     GATE ENGN: PASS   [line04.log]
 FLOATSCLASSIC            GATE FLOATSCLASSIC: PASS   [line04.log]
-FLOATSCLASSIC-WATER      (not run yet)
-FLOWNBAKE                (not run yet)
-GAUGECULL                (not run yet)
-GPSFACE                  (not run yet)
-HULL                     (not run yet)
+FLOATSCLASSIC-WATER      GATE FLOATSCLASSIC-WATER: FAIL   [line05.log]
+FLOWNBAKE                GATE FLOWNBAKE: PASS   [line05.log]
+GAUGECULL                GATE GAUGECULL: PASS   [line05.log]
+GPSFACE                  GATE GPSFACE: PASS   [line05.log]
+HULL                     GATE HULL: PASS   [line05.log]
 HYDRODYN                 (not run yet)
 LIGHT                    (not run yet)
 PANEL                    (not run yet)
@@ -55,3 +55,5 @@ DMGDETERMINISM (line03.log):
      FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
      FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
      FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+FLOATSCLASSIC-WATER (line05.log):
+     FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
