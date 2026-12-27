@@ -16,3 +16,5 @@ LINE 8/15 start 10:56:14: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 8 exit 1 | memory kills 0 | GATE lines: 8
 LINE 9/15 start 11:02:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LABEND,DESIGNSIM,OBSTACLE,SIMWORKER,DMGNOSEOVER,AIDS
 LINE 9 exit 0 | memory kills 0 | GATE lines: 7
+LINE 10/15 start 11:06:16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULL,SAILPLANE,ENGMESH,CLIP,INTERIORCUT,FITMANUAL
+LINE 10 exit 0 | memory kills 0 | GATE lines: 6
