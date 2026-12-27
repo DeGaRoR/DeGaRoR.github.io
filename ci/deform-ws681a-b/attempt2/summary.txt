@@ -1,12 +1,5 @@
-PARTIAL (careful seconds done; the referee, then eqv) deform-ws681a-b
-HEAD 52cfefe6f2 parent b26670a200
-build A rc 0 22:23:20 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
-build W rc 0 22:23:24 solver 3e2c4a02f978a8943dbf6373a68ef1528c8e223b
-build base rc 0 22:23:27 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
-build A2 rc 0 22:23:31 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
-  careful base rc 0 22:27:02
-  careful A rc 0 22:30:00
-  careful W rc 0 22:32:13
+STOPPED deform-ws681a-b ATTEMPT 2 at 2026-12-27T22:33:23Z (WORKER-7's own try: run_b.sh + ONE line, 'build A2' after the restore checkout - run_b2.diff): * A0 REDS sent the corrected job deform-ws681a-b2 (d49b58929c), which replaces it. Done before the stop: the 4 builds and the careful seconds for base, A, W - 9 of 9 rows each, no STALE CORE, no error (careful_*.jsonl below). The referee had started; nothing of it is kept.
+
 == careful_base
 {"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
 {"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
@@ -40,3 +33,12 @@ build A2 rc 0 22:23:31 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
 {"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.85,"careful_ends_s":30,"fin":true}
 {"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
 {"done":true}
+== steps
+HEAD 52cfefe6f2 parent b26670a200
+build A rc 0 22:23:20 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
+build W rc 0 22:23:24 solver 3e2c4a02f978a8943dbf6373a68ef1528c8e223b
+build base rc 0 22:23:27 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build A2 rc 0 22:23:31 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
+  careful base rc 0 22:27:02
+  careful A rc 0 22:30:00
+  careful W rc 0 22:32:13
