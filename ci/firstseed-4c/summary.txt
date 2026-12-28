@@ -1,1 +1,11 @@
-RUNNING firstseed-4c (started 15:19:34): claude/ci/firstseed-4c a61ab6f44, bash ci/firstseed-4c/run.sh "/workspace/wt-job-firstseed-4c/out-firstseed-4c" as written, from the repo root, alone (one lane); out-firstseed-4c/ copied to ci/firstseed-4c-out/ (PNGs and JSONs included) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) firstseed-4c
+JOB firstseed-4c
+HEAD f52536ad64b5052825f1119bd614084cb2eeca00
+node v22.23.5 nproc 4 start 2026-12-28T15:19:38Z
+end 2026-12-28T15:23:30Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BETA | exit 1 | 228 s | GATE BETA: FAIL;
+== FAIL rows, word for word
+BETA |   FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-27))
