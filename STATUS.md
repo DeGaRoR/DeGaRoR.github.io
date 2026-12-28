@@ -1,12 +1,15 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T18:41:30Z (UTC)
+- updated: 2026-12-28T19:22:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: planes-flexbis-3 HERE
-- last progress: 18:41Z planes-flexbis-3 running
-- queue: planes-flexbis-3 (* A0 REDS for Planes, read-only bisect, 12 points 30 Nov-16 Dec: 0495315784; ~45 min): RUNNING HERE since 18:41Z
+- running job: planes-flexbis-3 HERE; then camjit-2, ws808-programs b1, dec16
+- last progress: 19:22Z flexbis-3 6/12 points
+- queue: planes-flexbis-3 (0495315784): RUNNING HERE since 18:42Z (6/12 points at 19:21Z)
+camjit-2 (* A0 REDS, Game, WS-794: dbc8687fb1 -> claude/ci-results-game-camjit-2; ~40 min): next (asked for before flexbis-3, which was already half done)
+ws808-programs-b1 (d10fd14b90): then
+ws808-programs-dec16 (74183b7cf6): then
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
