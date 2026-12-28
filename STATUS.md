@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T10:02:47Z
+2026-12-28T10:34:04Z
 RUNNING: deform-ws681h-rc-a (A0 REDS) since 10:02Z
-QUEUE PLACES: 1 deform-ws681h-rc-a RUNNING since 10:02Z (A0 REDS, Deform H on the RC part A, 55611f7de3, ~2 h, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 deform-ws681h-rc-a RUNNING since 10:02Z (A0 REDS, Deform H on the RC part A, 55611f7de3, ~2 h, alone; then STANDYIELD once more alone uncapped: cut at 1800 s) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
