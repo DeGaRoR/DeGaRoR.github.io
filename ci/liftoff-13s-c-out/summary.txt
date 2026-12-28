@@ -4,3 +4,4 @@ BUILD | exit 0
 SHARD 12/24 | exit 1 | 674 s | GATE LIFTOFF: FAIL (2) | SHARD 12/24: 8 of 191 heavy jobs
   [12]   FAIL C172 w14 calm: A. touched again 0.6 s after the lift-off at 35.5 m/s
   [12]   FAIL Twin Otter w9 calm: B. the height fell 0.3 m at 78.8 m, 9.5 s after the lift-off
+SHARD 13/24 | exit 0 | 508 s | GATE LIFTOFF: PASS | SHARD 13/24: 8 of 191 heavy jobs
