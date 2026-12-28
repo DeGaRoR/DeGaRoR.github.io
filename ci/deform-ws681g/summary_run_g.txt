@@ -1,0 +1,95 @@
+DONE deform-ws681g
+HEAD 164e5292cf parent 41c90465b7
+build base rc 0 03:48:18 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build G rc 0 03:48:21 solver c5c7a1d3b8cad15124db95213e8ac64ac7711b80
+  the committed core is G's fresh build (sources clean)
+  careful base rc 0 03:51:35
+  careful G rc 0 03:53:51
+  referee done 03:59:27
+  det done 04:06:48
+  gates ARMLOAD,FLATPOST rc 0 04:14:09
+  eqv base 1/4 rc 0 04:24:19 67 lines
+  eqv base 0/4 rc 0 04:25:56 67 lines
+  eqv base 3/4 rc 0 04:35:16 67 lines
+  eqv base 2/4 rc 0 04:35:35 67 lines
+  eqv G 1/4 rc 0 04:43:27 67 lines
+  eqv G 0/4 rc 0 04:45:32 67 lines
+  eqv G 3/4 rc 0 04:52:39 67 lines
+  eqv G 2/4 rc 0 04:53:33 67 lines
+  differing rows: 0 04:53:33
+  row steps done 04:53:33
+== careful_base
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":29.82,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== careful_G
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":5.42,"careful_ends_s":6.27,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":2.73,"careful_ends_s":4.12,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":3.7,"careful_ends_s":5.03,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.85,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== referee (base -> G: the first differing step)
+cub/trunk25/0 base -> G: IDENTICAL  armed ref 284 / cand 239  ms 3462 / 3755
+cub/trunk25/1 base -> G: IDENTICAL  armed ref 284 / cand 236  ms 3523 / 3634
+cub/trunk0/0 base -> G: IDENTICAL  armed ref 285 / cand 285  ms 4196 / 4143
+cub/trunk0/1 base -> G: IDENTICAL  armed ref 285 / cand 285  ms 3422 / 3768
+metal/trunk0/0 base -> G: IDENTICAL  armed ref 287 / cand 287  ms 6034 / 5754
+metal/trunk0/1 base -> G: IDENTICAL  armed ref 288 / cand 288  ms 6375 / 6665
+metal/nosein base -> G: IDENTICAL  armed ref 239 / cand 237  ms 4619 / 4668
+softShell/flex base -> G: IDENTICAL  armed ref 774 / cand 774  ms 2642 / 2764
+c172/land/a base -> G: IDENTICAL  armed ref 7 / cand 7  ms 14021 / 14438
+c172/land/b base -> G: IDENTICAL  armed ref 3 / cand 3  ms 15056 / 14361
+c172/land/c base -> G: IDENTICAL  armed ref 26 / cand 22  ms 13182 / 13569
+cub/land/a base -> G: IDENTICAL  armed ref 0 / cand 0  ms 7951 / 7230
+cub/land/b base -> G: IDENTICAL  armed ref 3 / cand 3  ms 7461 / 7512
+cub/land/c base -> G: IDENTICAL  armed ref 0 / cand 0  ms 7049 / 7445
+dc3/land/a base -> G: IDENTICAL  armed ref 8 / cand 8  ms 16680 / 16540
+dc3/land/b base -> G: IDENTICAL  armed ref 3656 / cand 75  ms 25724 / 18998
+dc3/land/c base -> G: IDENTICAL  armed ref 3656 / cand 70  ms 23779 / 17450
+== DMGDETERMINISM's crashes (cert on), base -> G
+cub/taxi/on base -> G: IDENTICAL every frame (480), hash 01a9cb4758acf062
+cub/noseover/on base -> G: IDENTICAL every frame (360), hash bcea26cb3899473d
+cub/trunk0/on base -> G: IDENTICAL every frame (360), hash e98a055d9b5078ac
+cub/trunk25/on base -> G: IDENTICAL every frame (360), hash d465c0968e95d505
+jodel/taxi/on base -> G: IDENTICAL every frame (480), hash 3016e9419fd969a7
+jodel/noseover/on base -> G: IDENTICAL every frame (360), hash d0ff4f2e71eaf0d8
+jodel/trunk0/on base -> G: IDENTICAL every frame (360), hash 698de62e2f5cdd9f
+jodel/trunk25/on base -> G: IDENTICAL every frame (360), hash 1b4accb78be3acdf
+metal/taxi/on base -> G: IDENTICAL every frame (480), hash 36b21a93bd707873
+metal/noseover/on base -> G: IDENTICAL every frame (360), hash d8b91eaa9ab25f6d
+metal/trunk0/on base -> G: IDENTICAL every frame (360), hash 2789b85a9583bb38
+metal/trunk25/on base -> G: IDENTICAL every frame (360), hash 8d43ef740da205ed
+== gates
+GATE FLATPOST: PASS
+  OPEN  a broken case still armed as the old rule (the arm-term probe, Deform 28 Dec): Cub (b) armed 1800 / 1800
+GATE ARMLOAD: PASS
+== eqv base vs G
+base vs G: rows 264 / 264 | identical 264 | differ 0 (crash: a little 0, NOT a little 0)
+== eqv_G_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_G_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_G_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_G_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs

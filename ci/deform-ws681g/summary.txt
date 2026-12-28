@@ -1,3 +1,12 @@
+DONE deform-ws681g (164e5292cf = WS-681 W + GUARD on 41c90465b7, vs base 2447f1459d's solver; 03:48-04:53Z; run_g.sh rc 0; 0 OOM kills; no STALE CORE, no crashed probe or shard, no failed dump): THE PHYSICS IS BASE'S TO THE BIT on everything measured; only the careful-mode seconds differ.
+  eqv: 264 of 264 rows IDENTICAL base vs G (0 differ, 0 error rows; so no row needed the frame-by-frame steps: 'differing rows: 0').
+  referee: 17 of 17 IDENTICAL base -> G (the 8 crash cases and the 9 landings; 0 dump failures).
+  DMGDETERMINISM's 12 crashes (cub / jodel / metal x taxi / noseover / trunk0 / trunk25, cert on): 12 of 12 IDENTICAL every frame.
+  gates on G: GATE ARMLOAD: PASS, GATE FLATPOST: PASS.
+  careful (seconds in careful mode after the event; yields, breaks, dents the same on every row): spawns and DC-3 crash, Cub crash the same; shorter on G - DC-3 land 29.98 -> 5.42 s (ends 30 -> 6.27), T-RUEX land 29.98 -> 2.73 s (30 -> 4.12), T-RUEX crash 29.82 -> 3.7 s (30 -> 5.03), Cub land 29.98 -> 29.85 s.
+  The referee's 'armed' counts also differ where careful does (e.g. cub/trunk25 284 -> 239/236, dc3/land/b 3656 -> 75) with the positions and members IDENTICAL.
+
+== run_g.sh's own summary (word for word):
 DONE deform-ws681g
 HEAD 164e5292cf parent 41c90465b7
 build base rc 0 03:48:18 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
