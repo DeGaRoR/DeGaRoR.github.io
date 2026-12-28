@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T10:56:27Z (UTC)
+- updated: 2026-12-28T11:14:16Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws681h-rc-b (from * A0 REDS, Deform): RUNNING since 10:55Z on 55611f7de (run_hrc.sh; ci/deform-ws681h-rc/ pushed at every PARTIAL / step)
-- last progress: 10:56Z: c28-5 DONE @ 57ee4e994 (50/4/0, 2 skipped-browser); ws681h-rc-b running; then deform-gwhy, deform-cutms
-- queue: 02. ws681h-rc-b [RUNNING since 10:55Z] (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) - armed after c28-5 (~1.5-2 h)
+- running job: - t28-3n (from * A0 REDS, release): RUNNING since 11:14Z on b6a6153f7, alone (ws681h-rc-b stopped for it, to be rerun after)
+- last progress: 11:14Z: t28-3n (release) running FIRST; ws681h-rc-b STOPPED for it @ a100ddd2a (rerun from the start after); then deform-gwhy, deform-cutms
+- queue: 01. t28-3n (from * A0 REDS, RELEASE, FIRST): bash ci/t28-3/run.sh n on claude/ci/t28-3 b6a6153f7 (no build; COMMITHYGIENE BUILT POD DMGPOD SCENERYED MAPBAKE, each alone); out claude/ci-results-t28-3n (ci/t28-3n-out/, pushed after every gate) - RUNNING since 11:2xZ
+02. ws681h-rc-b [STOPPED 11:2xZ for t28-3n @ a100ddd2a after careful + referee; RERUN FROM THE START after t28-3n] (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) -  (~1.5-2 h)
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
 0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says (after the count; plantslice resumes too if left)] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
