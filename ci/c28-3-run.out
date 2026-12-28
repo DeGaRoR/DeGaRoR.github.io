@@ -1,0 +1,247 @@
+c28-3 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T07:16:42Z
+== line 1 start 07:16:42: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 1 exit 0 07:16:42
+== line 2 start 07:16:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+   line 2 exit 0 08:01:18
+GATE OPENORDER: 40 rows
+GATE OPENORDER: PASS
+OPENORDER PASS  2675.4 s
+== line 3 start 08:01:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR
+   line 3 exit 1 08:20:25
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GATE DMGGEAR: FAIL
+DMGGEAR   FAIL  1146.7 s
+== line 4 start 08:20:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+   line 4 exit 0 08:35:50
+GATE FLOATCG: PASS
+FLOATCG   PASS   925.2 s
+== line 5 start 08:35:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STORESPOT
+   line 5 exit 0 08:40:27
+GATE STORESPOT: PASS
+STORESPOT PASS   277.5 s
+== line 6 start 08:40:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+   line 6 exit 0 08:49:36
+GATE ENGHEADS-PAGE: PASS
+ENGHEADS-PAGE PASS   548.7 s
+== line 7 start 08:49:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
+   line 7 exit 1 08:57:33
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+GATE DMGCLUSTERS: FAIL
+DMGCLUSTERS FAIL   476.7 s
+== line 8 start 08:57:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 8 exit 0 09:01:38
+GATE COVERBOOT: PASS
+COVERBOOT PASS   245.1 s
+== line 9 start 09:01:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,MISSIONFEAS,PROPCLEAR,PLAN,TANKMOUNT,RECDIVERGE,GE,ROOMMERGE,FLOATSCLASSIC-WATER,BENCHTORN,PHYSPAGES,NEWPLANE-BUILDS
+   line 9 exit 1 09:29:47
+GATE RECDIVERGE: PASS
+GATE GE: PASS
+GATE PLAN: PASS
+GATE ROOMMERGE: PASS
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+GATE PROPCLEAR: PASS
+GATE BENCHTORN: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE PARKED: PASS
+GATE PHYSPAGES: PASS
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+GATE FLOATSCLASSIC-WATER: FAIL
+  FAIL 3d ...and stops on the stand  (920 m)
+GATE MISSIONFEAS: FAIL (2)
+GATE TANKMOUNT: PASS
+RECDIVERGE PASS   237.4 s
+GE        PASS   211.6 s
+PLAN      PASS   248.2 s
+ROOMMERGE PASS   203.3 s
+PROPCLEAR PASS   391.9 s
+BENCHTORN PASS   236.2 s
+NEWPLANE-BUILDS PASS    81.3 s
+PARKED    PASS   525.3 s
+PHYSPAGES PASS   110.4 s
+FLOATSCLASSIC-WATER FAIL   171.5 s
+MISSIONFEAS FAIL   254.8 s
+TANKMOUNT PASS   295.5 s
+== line 10 start 09:29:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PETRELTRIM,FREIGHT,OBSTACLE,METKIT,SCENERYED,HINGE,GREENGRASS,CTXRESTORE,PANELGEAR,ENERGY,CLIP,BATTPLACE
+   line 10 exit 1 09:34:51
+GATE CTXRESTORE: PASS
+GATE BATTPLACE: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE PANELGEAR: PASS
+GATE HINGE: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE SCENERYED: FAIL (1)
+GATE METKIT: PASS
+GATE OBSTACLE: PASS
+GATE PETRELTRIM: PASS
+GATE FREIGHT: PASS
+GATE ENERGY: PASS
+CTXRESTORE PASS    36.1 s
+BATTPLACE PASS    18.9 s
+GREENGRASS PASS    33.5 s
+PANELGEAR PASS    33.1 s
+HINGE     PASS    48.1 s
+CLIP      PASS    25.9 s
+SCENERYED FAIL    51.9 s
+METKIT    PASS    42.9 s
+OBSTACLE  PASS    87.2 s
+PETRELTRIM PASS    66.3 s
+FREIGHT   PASS    81.2 s
+ENERGY    PASS    27.5 s
+== line 11 start 09:34:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK,GAMEPREM,GRASSSIDES,WORLDRENDER,WINGSTRUCT,FRAMES,STABILATOR,TREE,LIVERY10,STORY,IDLEPROP,ATMO
+   line 11 exit 0 09:35:48
+GATE ATMO: PASS
+GATE STABILATOR: PASS
+GATE TREE: PASS
+GATE WORLDRENDER: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE LIVERY10: PASS
+GATE FRAMES: PASS
+GATE IDLEPROP: PASS
+GATE WINGSTRUCT: PASS
+GATE GAMEPREM: PASS
+GATE STORYPACK: PASS
+GATE STORY: PASS
+ATMO      PASS     1.5 s
+STABILATOR PASS     7.4 s
+TREE      PASS     5.1 s
+WORLDRENDER PASS    11.4 s
+GRASSSIDES PASS    13.7 s
+LIVERY10  PASS     4.8 s
+FRAMES    PASS     8.8 s
+IDLEPROP  PASS     2.9 s
+WINGSTRUCT PASS     8.9 s
+GAMEPREM  PASS    15.5 s
+STORYPACK PASS    15.2 s  [1 row PARKED]
+STORY     PASS     3.8 s
+== line 12 start 09:35:48: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UILAYER,CARDNAME,STARTER,HYPOT,PATCHBOUNDS,FADES,CARS,PWA,GARAGEFIRST,FLOWNBAKE,AA,SMALLFAR
+   line 12 exit 0 09:35:51
+GATE PATCHBOUNDS: PASS
+GATE AA: PASS
+GATE HYPOT: PASS
+GATE CARS: PASS
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+GATE GARAGEFIRST: PASS
+GATE PWA: PASS
+GATE UILAYER: PASS
+GATE FADES
+GATE FADES: PASS
+GATE STARTER: PASS
+GATE CARDNAME - the import’s slot name, sandbox and career
+GATE CARDNAME: PASS
+GATE FLOWNBAKE: PASS
+PATCHBOUNDS PASS     0.7 s
+AA        PASS     0.0 s
+HYPOT     PASS     0.7 s
+CARS      PASS     0.3 s
+SMALLFAR  PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+PWA       PASS     0.2 s
+UILAYER   PASS     1.5 s
+FADES     PASS     0.8 s
+STARTER   PASS     1.0 s
+CARDNAME  PASS     1.3 s
+FLOWNBAKE PASS     0.2 s
+== line 13 start 09:35:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BAY
+   line 13 exit 0 09:35:51
+GATE BAY: PASS
+BAY       PASS     0.0 s
+== line 14 start 09:35:51: for n in 97 125 8 17 85 109 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 14 exit 0 10:13:17
+## DERIVED list:97
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:125
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:17
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:85
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:109
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:47
+GATE DERIVED: PASS
+## exit 0
+== per gate (c28-3, 10:13:17)
+OPENORDER PASS       1 40 rows;      1 PASS;
+DMGGEAR FAIL       1 FAIL;
+FLOATCG PASS       1 PASS;
+STORESPOT PASS       1 PASS;
+ENGHEADS-PAGE PASS       1 PASS;
+DMGCLUSTERS FAIL       1 FAIL;
+COVERBOOT PASS       1 PASS;
+PARKED PASS       1 PASS;
+MISSIONFEAS FAIL       1 FAIL (2);
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+PLAN PASS       1 PASS;
+TANKMOUNT PASS       1 PASS;
+RECDIVERGE PASS       1 PASS;
+GE PASS       1 PASS;
+ROOMMERGE PASS       1 PASS;
+FLOATSCLASSIC-WATER FAIL       1 FAIL;
+BENCHTORN PASS       1 PASS;
+PHYSPAGES PASS       1 PASS;
+NEWPLANE-BUILDS PASS       1 PASS;
+PETRELTRIM PASS       1 PASS;
+FREIGHT PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+METKIT PASS       1 PASS;
+SCENERYED FAIL       1 FAIL (1);
+HINGE PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+PANELGEAR PASS       1 PASS;
+ENERGY PASS       1 PASS;
+CLIP PASS       1 PASS;
+BATTPLACE PASS       1 PASS;
+STORYPACK PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+FRAMES PASS       1 PASS;
+STABILATOR PASS       1 PASS;
+TREE PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+STORY PASS       1 PASS;
+IDLEPROP PASS       1 PASS;
+ATMO PASS       1 PASS;
+UILAYER PASS       1 PASS;
+CARDNAME PASS       1 PASS;
+STARTER PASS       1 PASS;
+HYPOT PASS       1 PASS;
+PATCHBOUNDS PASS       1 PASS;
+FADES PASS       1 PASS;
+CARS PASS       1 PASS;
+PWA PASS       1 PASS;
+GARAGEFIRST PASS       1 PASS;
+FLOWNBAKE PASS       1 PASS;
+AA PASS       1 PASS;
+SMALLFAR PASS       1 PASS;
+BAY PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:97 PASS
+list:125 PASS
+list:8 PASS
+list:17 PASS
+list:85 PASS
+list:109 PASS
+list:47 PASS
+REDS C28 3 DONE 10:13:17: PASS 51 / FAIL 5 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
