@@ -1,0 +1,8 @@
+{"dist":null,"err":null,"med":4.99,"p95":6,"mean":5.01,"armed":0,"of":480,"obstN":0,"obstCount":0,"hash":"41e035c7"}
+{"dist":8,"err":null,"med":7.5,"p95":15.42,"mean":8.86,"armed":480,"of":480,"obstN":1,"obstCount":1,"hash":"41e035c7"}
+{"dist":14,"err":null,"med":8.07,"p95":8.96,"mean":7.77,"armed":480,"of":480,"obstN":1,"obstCount":1,"hash":"41e035c7"}
+{"dist":20,"err":null,"med":6.58,"p95":10.88,"mean":7.56,"armed":0,"of":480,"obstN":0,"obstCount":1,"hash":"41e035c7"}
+{"dist":30,"err":null,"med":5.83,"p95":9.92,"mean":6.47,"armed":0,"of":480,"obstN":0,"obstCount":1,"hash":"41e035c7"}
+{"dist":8,"err":null,"med":8.36,"p95":9.78,"mean":8.41,"armed":480,"of":480,"obstN":1,"obstCount":1,"hash":"41e035c7"}
+probe {"steps":600,"cg":[1106.93,281.35,-9100.04],"obstN":1,"tkPairs":0,"gndSampled":405,"gndSkipped":15390,"gcCells":null,"dmg":{"armedN":600,"yields":0,"breaks":0},"memo":{"hits":244819,"misses":944303,"wearReads":256},"tiles":75857,"obstacles":[{"id":1,"tag":"car","d":8,"reach":17.7,"top":281.8}],"trunks25":0,"trunkNearest":null}
+obst 6 rows, 0 errors
