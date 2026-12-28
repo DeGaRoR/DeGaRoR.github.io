@@ -23199,6 +23199,78 @@
     const D = inGarage ? null : dmgNow();
     CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
   }
+  // SEAT-CULL (A0 28 Dec, part A of Astra's seat job; the user: "In interior view, the windows are really renderer windows for the world.
+  // Ideally, nothing is rendered outside of these areas"): FROM THE SEAT THE AEROPLANE'S RIGID PARTS WHOLLY OUTSIDE THE VIEW ARE NOT DRAWN.
+  // The flown model is never frustum-culled (buildModel: every node frustumCulled false - the flex and a wreck ride their vertices off the
+  // rest bounds), so all of it was sent every picture wherever the eye looked: Perf's seat count (D:/workspace/seatcull-count, the Plateau)
+  // 178 of the C172's 284 draws wholly outside the view, 157 of the Cub's 260. Now, for the MAIN picture from the seat only, a part is left
+  // out when its own box, grown 5 cm, lies wholly outside one side plane of this very picture's view (left, right, top, bottom: the near
+  // and far planes never reject) - tested right before the render with the camera and the aeroplane's matrices as they are drawn, so a part
+  // is there in the very picture it comes into view however fast the head turns. Taken back right after the render. Only a RIGID part:
+  // a plain Mesh with no children (no skinned, instanced, batched or morphed mesh - the crew stay on today's path), whose positions no rig
+  // writes (the shadow fold's `written` rule: the flex, the hinges, the struts, the links, the floats) and whose position attribute has not
+  // changed since the list was made (a wreck's riding takes a part off the list for good), casting no shadow of its own (a folded part
+  // casts through the fold, so the shadow pass is untouched), no depth material of its own, no draw range. A part is left out by its LAYERS
+  // (mask 0 for the render, its own back after), never by its visible: the shadow fold's bones read visible inside the same render and a
+  // hidden member would cast nothing. Shadows, the mirror, picking,
+  // the glare's rays, sound and the simulation see every part. ?seatcull=0 off; window.SEAT_CULL { on, set(b), stats() } at run time.
+  const SEAT_CULL = (() => {
+    const off = typeof location !== 'undefined' && /[?&]seatcull=0(&|$)/.test(location.search || '');
+    return { on: !off, model: null, list: [], hid: [], last: { tested: 0, hidden: 0 }, set(b) { this.on = !!b; },
+      stats() { return { on: this.on, parts: this.list.length, tested: this.last.tested, hidden: this.last.hidden, dropped: this.list.filter(e => e.gone).length }; } };
+  })();
+  if (typeof window !== 'undefined') window.SEAT_CULL = SEAT_CULL;
+  const scM = new THREE.Matrix4(), scV = new THREE.Vector3(), scP = [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()];
+  function seatCullList(m) {
+    const written = new Set();
+    for (const r of m.rigs || []) if (r.posAttr) written.add(r.posAttr);
+    for (const L of [m.strutRigs, m.stretchRigs, m.surfParts, m.floatRigs, m.anchorRigs, m.linkRigs]) for (const r of L || []) if (r.posAttr) written.add(r.posAttr);
+    const list = [];
+    m.grp.traverse(o => {
+      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || o.children.length || o.castShadow || o.userData.shadowFoldMesh) return;
+      const g = o.geometry, pa = g && g.attributes && g.attributes.position, mt = o.material;
+      if (!pa || pa.isInterleavedBufferAttribute || written.has(pa) || (g.morphAttributes && Object.keys(g.morphAttributes).length)) return;
+      if (o.customDepthMaterial || o.customDistanceMaterial || (g.drawRange && (g.drawRange.start !== 0 || g.drawRange.count !== Infinity))) return;
+      if (!mt || (Array.isArray(mt) ? mt.some(x => !x || x.displacementMap) : mt.displacementMap)) return;
+      if (/^dmglook|:cut$/.test(o.name || '') || /^dmglook/.test((g.name || ''))) return;
+      if (!g.boundingBox) g.computeBoundingBox();
+      if (!g.boundingBox || g.boundingBox.isEmpty()) return;
+      list.push({ o, pa, v: pa.version, box: g.boundingBox.clone(), gone: false });
+    });
+    SEAT_CULL.model = m; SEAT_CULL.list = list;
+  }
+  // the four side planes of this picture's view, in world space: rows of projection x view (w +- x, w +- y >= 0 inside)
+  function seatCullApply(inShed) {   // (inShed: the frame's own, handed in - it is a const of the frame, not of this scope)
+    const S = SEAT_CULL, m = model; S.last = { tested: 0, hidden: 0 };
+    if (!S.on || !m || !m.grp || m.gen || inShed || inGarage || cam.mode !== 'cockpit' || !camera.isPerspectiveCamera) return;
+    if (S.model !== m) seatCullList(m);
+    camera.updateMatrixWorld(); m.grp.updateMatrixWorld(true);
+    scM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse.copy(camera.matrixWorld).invert());
+    const e = scM.elements;   // (column-major: row r is e[r], e[4 + r], e[8 + r], e[12 + r])
+    for (let i = 0; i < 4; i++) { const r = i >> 1, s = i & 1 ? -1 : 1; scP[i].set(e[3] + s * e[r], e[7] + s * e[4 + r], e[11] + s * e[8 + r], e[15] + s * e[12 + r]); }
+    const G = 0.05;
+    for (const E of S.list) {
+      const o = E.o;
+      if (E.gone) continue;
+      if (E.pa.version !== E.v || o.geometry.attributes.position !== E.pa) { E.gone = true; continue; }   // (its vertices moved: today's path for good)
+      if (!o.visible || o.castShadow || !o.layers.mask) continue;   // (a part that left the fold casts its own shadow again: today's path)
+      let p = o.parent, shown = true; while (p && p !== m.grp) { if (!p.visible) { shown = false; break; } p = p.parent; } if (!shown || !p) continue;
+      S.last.tested++;
+      const b = E.box, w = o.matrixWorld.elements, sx = Math.hypot(w[0], w[1], w[2]) || 1, sy = Math.hypot(w[4], w[5], w[6]) || 1, sz = Math.hypot(w[8], w[9], w[10]) || 1;
+      const gx = G / sx, gy = G / sy, gz = G / sz;
+      let out = false;
+      for (let i = 0; i < 4 && !out; i++) {
+        const P = scP[i]; let all = true;
+        for (let c = 0; c < 8 && all; c++) {
+          scV.set(c & 1 ? b.max.x + gx : b.min.x - gx, c & 2 ? b.max.y + gy : b.min.y - gy, c & 4 ? b.max.z + gz : b.min.z - gz).applyMatrix4(o.matrixWorld);
+          if (P.x * scV.x + P.y * scV.y + P.z * scV.z + P.w >= 0) all = false;
+        }
+        if (all) out = true;
+      }
+      if (out) { E.mask = o.layers.mask; o.layers.mask = 0; S.hid.push(E); S.last.hidden++; }
+    }
+  }
+  function seatCullRestore() { const H = SEAT_CULL.hid; for (let i = 0; i < H.length; i++) H[i].o.layers.mask = H[i].mask; H.length = 0; }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
   // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
@@ -25589,9 +25661,12 @@
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
     solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);   // CABIN-FIRST (top of the file): the main picture only
-    if (relHold) framePresented = false;
-    else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
-    else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    seatCullApply(inShed);   // SEAT-CULL (above GAUGECULL): the main picture only
+    try {
+      if (relHold) framePresented = false;
+      else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+      else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    } finally { seatCullRestore(); }
     solidSort.cabin(null);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
