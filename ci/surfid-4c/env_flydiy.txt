@@ -1,0 +1,6 @@
+== env | grep FLYDIY in the job's fresh shell:
+(none)
+== env | grep FLYDIY in WORKER-2's runner shell (not passed on):
+(none)
+== other node processes on the box at start:
+366 /bin/sh -c \e\v\a\l \c\o\m\m\a\n\d\ \e\v\a\l\ \"\$\E\N\V\R\U\N\N\E\R\_\L\I\B\R\A\R\Y\_\S\W\A\P\"\ \<\&\-\ \>\&\-\ \2
