@@ -1,1 +1,22 @@
 THE ROUTE (the real app.js): open A, Fly, the shed; open B, Fly, the shed [count]; open C, Fly, the shed [count]
+  [+60s] real: the garage after 59 s
+  [+72s] real: route 1 Piper Cub, 50 Cessna 172, 41 Super Petrel LS
+  [+98s] real: open 1 Piper Cub ok (26 s)
+  [+283s] real: fly ok (176 s)
+  [+293s] real: shed ok (4 s)
+  [+311s] real: open 50 Cessna 172 ok (18 s)
+  [+357s] real: fly ok (36 s)
+  [+368s] real: shed ok (5 s)
+  [+372s] real: return 2: 10 noted, 10 generated (3 alive, 2 old), 0 cached (0 alive)
+  [+388s] real: open 41 Super Petrel LS ok (16 s)
+  [+997s] real: fly NOT DONE  (600 s)
+  ok     1 the hook noted the route's models (>= 3 generated)
+           10 noted, 10 generated
+  FAIL   2 every door of the route ran (3 opens loaded and settled, 6 trips done)
+           fly: not done
+  FAIL   3 after the 2nd return: 0 old generated planes alive (only the one on the stand)
+           2 held: #4 gen (built at: open 1 Piper Cub) | #5 gen (built at: fly) [3 of 10 generated alive; cached keys 0 of 0 alive, by design]
+  FAIL   4 after the 3rd return: 0 old generated planes alive (only the one on the stand)
+           no count
+4 checks, 3 failed (999 s)
+GATE MODELFREE: FAIL
