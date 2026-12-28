@@ -6,3 +6,10 @@ c28-7 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T07:23:23Z
 GATE STANDYIELD: PASS
 STANDYIELD PASS  2469.6 s
 == line 3 start 08:04:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
+   line 3 exit 0 08:22:11
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+STEERNEW  PASS   450.0 s  [4 shards]
+== line 4 start 08:22:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
