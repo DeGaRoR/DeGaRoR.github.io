@@ -11,3 +11,6 @@ M OPENORDER rerun (capped) stopped by WORKER-4 at 00:26Z: side B's capped rerun 
 B OPENORDER rerun uncapped build exit 0
 B uncapped copy made exit 0
 B OPENORDER rerun alone --jobs=1 uncapped exit 0 start 2026-12-28T00:27:12Z end 2026-12-28T01:11:48Z; kills 0
+M OPENORDER rerun uncapped build exit 0
+M uncapped copy made exit 0
+M OPENORDER rerun alone --jobs=1 uncapped exit 0 start 2026-12-28T01:12:10Z end 2026-12-28T01:57:20Z; kills 0

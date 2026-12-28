@@ -1,0 +1,10 @@
+=== OPENORDER ===
+  PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (68 visits)
+  2710 s
+GATE OPENORDER: PASS
+
+──────── summary ────────
+OPENORDER PASS  2710.2 s
+total           2710.2 s
+
+BATTERY: PASS
