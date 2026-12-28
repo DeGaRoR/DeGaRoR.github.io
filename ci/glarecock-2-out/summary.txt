@@ -1,1 +1,6 @@
-RUNNING since 2026-12-28T19:02:39Z (WORKER-5)
+glarecock-2 HEAD a40f8d4963b649ffcb1b617c3cad96483aa08db7
+RAN glarecock-2
+CHECK | exit 1
+STRINGS_A | exit 1
+STRINGS_B | exit 1
+DONE glarecock-2
