@@ -7,3 +7,5 @@ build G rc 0 03:48:21 solver c5c7a1d3b8cad15124db95213e8ac64ac7711b80
   referee done 03:59:27
   det done 04:06:48
   gates ARMLOAD,FLATPOST rc 0 04:14:09
+  eqv base 1/4 rc 0 04:24:19 67 lines
+  eqv base 0/4 rc 0 04:25:56 67 lines
