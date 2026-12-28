@@ -1,1 +1,6 @@
-RUNNING glarecock-1 18:36:38
+glarecock-1 HEAD cff750e2564b3d53ad6738d9d7ccc75c334a566d
+RAN glarecock-1
+CHECK | exit 1
+STRINGS_A | exit 1
+STRINGS_B | exit 1
+DONE glarecock-1
