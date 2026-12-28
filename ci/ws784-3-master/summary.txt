@@ -6,3 +6,42 @@ FLOATBITS(master, the before column) shard 1/4 1 GATE FLOATBITS: FAIL
 FLOATBITS(master, the before column) shard 2/4 1 GATE FLOATBITS: FAIL
 FLOATBITS(master, the before column) shard 3/4 1 GATE FLOATBITS: FAIL
 ALL DONE 2026-12-28T22:13:34Z
+
+== WORKER-5 (added 22:14:26Z): every FAIL row, word for word, by shard (the before column on master 4d5ce1961a):
+-- shard 0/4 (GATE FLOATBITS: FAIL):
+  FAIL  list:25 edited: the same rows built twice are the same bits (627 objects differ)
+  FAIL  list:25 edited: the step stands on the canon
+  FAIL  list:25 edited: three walks to the same rows are the same bits (A/B 627, A/C 627 objects differ)
+  FAIL  list:49 edited: the same rows built twice are the same bits (627 objects differ)
+  FAIL  list:49 edited: the step stands on the canon
+  FAIL  list:49 edited: three walks to the same rows are the same bits (A/B 627, A/C 627 objects differ)
+  FAIL  list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)
+  FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
+  FAIL  list:58 edited: the step stands on the canon
+  FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
+-- shard 1/4 (GATE FLOATBITS: FAIL):
+  FAIL  list:4 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:4 edited: the step stands on the canon
+  FAIL  list:4 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+  FAIL  list:33 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:33 edited: the step stands on the canon
+  FAIL  list:33 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+  FAIL  list:91 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:91 edited: the step stands on the canon
+  FAIL  list:91 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+-- shard 2/4 (GATE FLOATBITS: FAIL):
+  FAIL  list:6 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:6 edited: the step stands on the canon
+  FAIL  list:6 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+  FAIL  list:34 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:34 edited: the step stands on the canon
+  FAIL  list:34 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+  FAIL  list:64 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:64 edited: the step stands on the canon
+  FAIL  list:64 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+-- shard 3/4 (GATE FLOATBITS: FAIL):
+  FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+  FAIL  list:27 edited: the step stands on the canon
+  FAIL  list:51 edited: the same rows built twice are the same bits (19 objects differ)
+  FAIL  list:51 edited: the step stands on the canon
+  FAIL  list:51 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
