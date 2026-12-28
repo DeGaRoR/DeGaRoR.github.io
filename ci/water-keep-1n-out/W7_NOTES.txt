@@ -1,0 +1,1 @@
+GARAGEBUGS | SKIPPED-BROWSER (WORKER-7, node-only box): _garagebugs_check.js spawns tools/plane_shot.js twice (its lines 311, 387) to boot the garage in a real browser page and probe it (WS-147, TANK-LOOP). Taken out of this worktree's gates.txt before the run (never committed; COMMITHYGIENE reads commits only); never a pass. The other 12 gates and COMMITHYGIENE run as written.
