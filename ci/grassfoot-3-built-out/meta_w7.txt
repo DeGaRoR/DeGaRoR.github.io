@@ -1,1 +1,2 @@
 job grassfoot-3-built (* A0 REDS); ref b07c93e1a59cb27d9f548ca369c8f45ae2633ab1 (claude/ci/grassfoot-3); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/grassfoot-3-built/run.sh "$PWD/out-grassfoot-3-built" (read first, node only); one lane; WORKER-7 start 2026-12-28T22:01:10Z
+run.sh rc 0 end 2026-12-28T22:01:15Z; HEAD after b07c93e1a59cb27d9f548ca369c8f45ae2633ab1; tracked files changed after: 0; OOM kills during 0
