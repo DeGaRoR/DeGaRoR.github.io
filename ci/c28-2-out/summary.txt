@@ -6,3 +6,7 @@ c28-2 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T07:16:03Z
 GATE TOUR: PASS
 TOUR      PASS  5629.7 s
 == line 3 start 08:49:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS
+   line 3 exit 0 09:19:34
+GATE GARAGEIDS: PASS
+GARAGEIDS PASS  1781.2 s
+== line 4 start 09:19:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSCAR
