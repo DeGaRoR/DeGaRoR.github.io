@@ -1,0 +1,15 @@
+  BAD Jodel mn_strip calm: [+hdg (down 0.0 %)] stol k 1.1 Vr 18.9 | off at 20.0 m/s (1.17 Vs) in 200 m, 15 m in 681 m | CROSSWIND | TOUCH {"t":1,"V":20.7} | FALL {"t":6,"h":0.9,"by":0.31} | over the tops: record 1.1 m (at 228), canopy map -10.9 m (at 239) | stol-takeoff: short-field take-off: the normal run (250 m at 1.25 Vs) does not fit the 186 m it may use - full flap, full power on the brakes, off at 18.9 m/s (1.1 Vs), 172 m of run
+  BAD Beaver w8 along+3: [-hdg (down 0.0 %)] normal k 1.25 Vr 32.9 | off at 31.1 m/s (1.18 Vs) in 204 m, 15 m in 477 m | CROSSWIND | TOUCH {"t":1.3,"V":34} | over the tops: record 1.8 m (at 260), canopy map 1.8 m (at 260)
+  BAD Twin Otter mn_strip along+3: [+hdg (down 0.0 %)] stol k 1.1 Vr 27.5 | off at 32.0 m/s (1.28 Vs) in 150 m, 15 m in 305 m | BROKEN | TOUCH {"t":0.8,"V":34.1} | FALL {"t":8.3,"h":57.9,"by":0.3} | LEVEL {"t":9.8,"h":36.4} | over the tops: record 2.4 m (at 200), canopy map -8.4 m (at 236) | stol-takeoff: short-field take-off: the normal run (259 m at 1.25 Vs) does not fit the 186 m it may use - full flap, full power on the brakes, off at 27.5 m/s (1.1 Vs), 168 m of run
+  BAD DC-3 w20 calm: [-hdg (up 0.4 %)] plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: will not reach Vr: 1.81 m/s^2 needs 548 m more, 1183 m left
+  FAIL Jodel mn_strip calm: A. touched again 1 s after the lift-off at 20.7 m/s
+  FAIL Jodel mn_strip calm: B. the height fell 0.31 m at 0.9 m, 6 s after the lift-off
+  FAIL Beaver w8 along+3: A. touched again 1.3 s after the lift-off at 34 m/s
+  FAIL Twin Otter mn_strip along+3: A. touched again 0.8 s after the lift-off at 34.1 m/s
+  FAIL Twin Otter mn_strip along+3: B. the height fell 0.3 m at 57.9 m, 8.3 s after the lift-off
+  FAIL Twin Otter mn_strip along+3: C. levelled off at 36.4 m, 9.8 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Twin Otter mn_strip along+3: E. broken after the lift-off, tops: record 2.4 m / canopy map -8.4 m
+  FAIL DC-3 w20 calm: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 1.81 m/s^2 needs 548 m more, 1183 m left
+(1023 s) [shard 18/24]
+GATE LIFTOFF: FAIL (8)
+SHARD 18/24: 8 of 191 heavy jobs
