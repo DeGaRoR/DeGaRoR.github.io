@@ -35,3 +35,7 @@ HBPHONE   PASS   142.1 s
 GATE NOCONES: PASS
 NOCONES   PASS   431.6 s
 == line 10 start 08:48:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
+   line 10 exit 0 08:53:53
+GATE GARAGEBUGS-PAGE: PASS
+GARAGEBUGS-PAGE PASS   341.6 s
+== line 11 start 08:53:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
