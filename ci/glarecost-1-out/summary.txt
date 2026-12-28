@@ -1,1 +1,5 @@
 glarecost-1 HEAD 27cc574e0fa6ee3fc43637ee675d0b538ce5376c
+CHECK | exit 0
+STRINGS | exit 0
+GLARESTRINGS: PASS (514 strings compiled, page C)
+DONE glarecost-1
