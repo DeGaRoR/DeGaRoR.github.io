@@ -1,0 +1,3 @@
+WORKER-6: SHA 6ab499ce8497c6f95c48f548dc5691e26ba63f59 (want 6ab499ce8497c6f95c48f548dc5691e26ba63f59; claude/ci/cuts-1b), a fresh detached worktree
+cmd, from the repo root: bash ci/cuts-1b/run.sh "$PWD/out-cuts-1b"; out-cuts-1b/ copied here after every gate
+start 2026-12-28T16:41:04Z
