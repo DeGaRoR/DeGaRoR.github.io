@@ -4,3 +4,4 @@ CHECK | exit 0
 BUILD | exit 0
 BOOT | exit 0 | 0 s |       1 GATE BOOT: PASS 
 COMMITHYGIENE | exit 0 | 0 s |       1 GATE COMMITHYGIENE: PASS 
+BOOTSTALL | exit 0 | 36 s |       1 GATE BOOTSTALL: PASS 
