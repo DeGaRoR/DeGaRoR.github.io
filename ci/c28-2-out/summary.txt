@@ -21,3 +21,7 @@ DMGSCAR   FAIL   697.9 s
 GATE ULTRALIGHT: PASS
 ULTRALIGHT PASS   644.7 s
 == line 6 start 09:41:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GAUGECULL
+   line 6 exit 0 09:52:16
+GATE GAUGECULL: PASS
+GAUGECULL PASS   618.9 s
+== line 7 start 09:52:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
