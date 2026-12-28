@@ -1,13 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T20:22:56Z (UTC)
+- updated: 2026-12-28T20:41:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws794-1n HERE; then ws812-1n, worldorigin-1, ws808 b1, dec16
-- last progress: 20:22Z camjit-2 DONE 6/6 exit 0
+- running job: ws794-1n HERE; then ws812-2n, worldorigin-1, ws808 b1, dec16
+- last progress: 20:41Z ws794-1n 4/14 (COMMITHYGIENE rerun deeper PASS); ws812-1n dropped for ws812-2n
 - queue: ws794-1n (7566d4c6fb, 12 node gates, ~1 h): after camjit-2
-ws812-1n (4d76d672bf, 13 node gates, ~1 h): after ws794-1n
+ws812-2n (864f516fb0, 13 node gates, ~1 h; replaces ws812-1n, dropped unstarted): after ws794-1n
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
