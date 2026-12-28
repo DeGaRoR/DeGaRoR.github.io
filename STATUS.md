@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T14:27:47Z
+2026-12-28T14:29:25Z
 RUNNING: fseed2-rc (A0 REDS) since 14:27Z
-QUEUE PLACES: 1 fseed2-rc RUNNING since 14:27Z (A0 REDS, the control on the RC tree, 380079b239, ~5 min, alone) / 2 stolprobe-1 (A0 REDS, Pilot's STOL probe, bb2172f35d, ~2 min, alone; after fseed2-rc) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 fseed2-rc RUNNING since 14:27Z (A0 REDS, the control on the RC tree, 380079b239, ~5 min, alone) / 2 stolprobe-1 (A0 REDS, Pilot's STOL probe, bb2172f35d, ~2 min, alone; after fseed2-rc) / 3 deform-perfrest-a (A0 REDS, Deform, 2f4e606f1c, node, alone; after stolprobe-1) / 4 deform-perfrest-b (A0 REDS, Deform, 9db38c841c, node, alone; after perfrest-a) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
