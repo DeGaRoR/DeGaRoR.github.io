@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T21:03:53Z (UTC)
+- updated: 2026-12-28T21:33:41Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: liftoff-13s-d (A0: FIRST) beside liftoff-5's compare table + w14 trees. Then ws739-3, poseroll-3, savecyc-1 shard 4.
@@ -70,10 +70,12 @@
 ## Queue (in order)
 - ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
 - poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
+- poselist-probe-2 (from * A0 REDS, for Garage; in poselist-probe-1's place; poseroll-3's before/after) 735c16cffc: node, pose_roll_probe --n 12,50,128 -> claude/ci-results-poselist-probe-2
 - ceilgrid-6 (from * A0 REDS; in ceilgrid-5's place) 4957055b99: bash ci/ceilgrid6/run.sh "$PWD/ci/ceilgrid-6-out" (node, GROUNDCEIL straight + the job's own long run_gates copy) -> claude/ci-results-ceilgrid-6, ~1 h 10
 - savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4
 
 ## Finished
+- poselist-probe-1: DROPPED by REDS before it started (poselist-probe-2 in its place); nothing pushed for it.
 - ceilgrid-5: DROPPED by REDS before it started (ceilgrid-6 in its place); nothing pushed for it.
 - liftoff-8: STOPPED by REDS (19:5xZ, superseded) - it had NOT started (queued behind liftoff-5), no partial output (4adae98c5). NOTE: the process running then was liftoff-5's compare table, which was not stopped (the order named liftoff-8).
 - poseroll-1: DROPPED by REDS before it started (poseroll-3 in its place); nothing pushed for it.
