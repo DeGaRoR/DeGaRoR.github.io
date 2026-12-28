@@ -8,6 +8,8 @@ BUILD | exit 0
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 TERRAINMATCH | exit 1 | 572 s | GATE TERRAINMATCH: FAIL;
 PREMISES | exit 0 | 71 s | GATE PREMISES: PASS;
+PATCHWORKER | exit 0 | 404 s | GATE PATCHWORKER: PASS;
+SMALLFAR | exit 0 | 0 s | GATE SMALLFAR: PASS;
 == FAIL rows, word for word
 TERRAINMATCH |   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
 TERRAINMATCH |   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
