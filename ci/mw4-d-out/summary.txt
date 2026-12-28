@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CABIN | exit 0 | 1 s | GATE CABIN: PASS;
 SWAY | exit 0 | 0 s | GATE SWAY: PASS;
+STAGES | exit 0 | 173 s | GATE STAGES: PASS;
 == FAIL rows, word for word

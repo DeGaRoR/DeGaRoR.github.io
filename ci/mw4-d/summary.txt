@@ -1,4 +1,4 @@
-RUNNING mw4-d on WORKER-4, 17:29Z; run.sh's summary so far (ci/mw4-d-out/summary.txt):
+RUNNING mw4-d on WORKER-4, 17:31Z; run.sh's summary so far (ci/mw4-d-out/summary.txt):
 RUNNING mw4-d
 JOB mw4-d
 HEAD adf4e054622a76d96dcf48b07ad34049dd4b6e0c
@@ -8,4 +8,5 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CABIN | exit 0 | 1 s | GATE CABIN: PASS;
 SWAY | exit 0 | 0 s | GATE SWAY: PASS;
+STAGES | exit 0 | 173 s | GATE STAGES: PASS;
 == FAIL rows, word for word
