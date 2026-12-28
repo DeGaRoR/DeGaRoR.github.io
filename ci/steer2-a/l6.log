@@ -3,3 +3,6 @@ GARAGEIDS shard 1/2  identical  (exit 0, PASS)
 GARAGEIDS shard 0/2  identical  (exit 0, PASS)
 PANELGEAR  identical  (exit 0, PASS)
 PARTS  identical  (exit 0, PASS)
+JOIN  identical  (exit 0, PASS)
+steer_ident DONE: 5 identical, 0 diff, 0 only in one tree (5 lines)
+[WORKER-5] exit 0 at 02:59:33Z

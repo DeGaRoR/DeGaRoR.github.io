@@ -8,7 +8,7 @@ L3 (l3.log): [WORKER-5] exit 0 at 00:04:30Z
 L4 (l4.log): [WORKER-5] exit 0 at 00:17:08Z 
 L5 (l5.log): [WORKER-5] exit 0 at 02:17:47Z 
 L6_BUILD_A2 (l6_build_A2.log): [WORKER-5] exit 0 at 21:53:05Z 
-L6 (l6.log): 
+L6 (l6.log): [WORKER-5] exit 0 at 02:59:33Z 
 L1 build: build 2a963db44d29 (575 named inputs), 2828 ms
 L2 build: build d8cda2b08469 (575 named inputs), 2895 ms
 L6_BUILD_A2 build: build 1c63b3377d01 (575 named inputs), 2872 ms
@@ -69,3 +69,5 @@ GARAGEIDS shard 1/2  identical  (exit 0, PASS)
 GARAGEIDS shard 0/2  identical  (exit 0, PASS)
 PANELGEAR  identical  (exit 0, PASS)
 PARTS  identical  (exit 0, PASS)
+JOIN  identical  (exit 0, PASS)
+steer_ident DONE: 5 identical, 0 diff, 0 only in one tree (5 lines)
