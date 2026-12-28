@@ -1,2 +1,3 @@
 job ptmemo-1a (* A0 REDS, World - rocks); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T06:49:16Z; stop at 08:12Z if not done
 ref claude/ci/ptmemo-1a = 257a2ddf82bd656fafa187db8673b481316039ac, HEAD 257a2ddf82bd656fafa187db8673b481316039ac (fresh detached worktree); cmd from the repo root: bash ci/ptmemo-1a/run.sh "$PWD/out-ptmemo-1a"; its out copied whole to ci/ptmemo-1a-out/
+run.sh exit 1 start 2026-12-28T06:49:35Z end 2026-12-28T07:01:29Z; kernel kills 0
