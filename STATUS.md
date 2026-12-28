@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T07:28:17Z (UTC)
+- updated: 2026-12-28T09:56:25Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c28-6, the release count (since 07:27:50Z, ~3.2 h). savecyc PAUSED for the release count.
+- state: ALIVE. BUSY: c28-6 lines 1-8 (the release count, split), since 07:27:50Z. savecyc PAUSED for the release count.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c28-6 (from * A0 REDS, THE RELEASE COUNT) fresh worktree at ceaa830eee (the release's BUILT tree f408d481e1 + ci/c28/), bash ci/c28/run.sh 6 "$PWD/out-c28-6" from the repo root, one lane, nothing beside it -> claude/ci-results-c28-6 (out-c28-6/ copied to ci/c28-6-out/ after every line). RUNNING since 07:27:50Z (~3.2 h). SKIPPED-BROWSER: SOFTGPU (headless Chromium through tools/soft_still.js); its list line runs an echo instead, in the worktree only. At the end: a gate with no GATE line or killed for memory runs once more alone (--jobs=1, run_gates_long.js), both runs kept.
+- c28-6 (from * A0 REDS, THE RELEASE COUNT) fresh worktree at ceaa830eee (the release's BUILT tree f408d481e1 + ci/c28/), bash ci/c28/run.sh 6 "$PWD/out-c28-6" from the repo root, one lane, nothing beside it -> claude/ci-results-c28-6 (out-c28-6/ copied to ci/c28-6-out/ after every line). RUNNING since 07:27:50Z. SPLIT by REDS 09:5xZ: lines 1-8 only, then 'STOPPED after line 8 (split, REDS)'; lines 9-15 are c28-6b (another worker). So far: SIMWORKER-EDGES PASS, BOOTLIFT FAIL (1), DESTTO running (log silent since 09:01Z: run_gates holds the output; the process is alive; NOTE on the branch). SKIPPED-BROWSER: SOFTGPU (headless Chromium through tools/soft_still.js); its list line runs an echo instead, in the worktree only. 
 ## Queue (in order)
 - savecyc-1 shards 3 and 4 (PAUSED for the release count 07:25:5xZ): shard 3 had 17 of 18 cards done (pushed to claude/ci-results-savecyc-1-3); shard 4 not started (claude/ci-results-savecyc-1-4). The census cannot resume a part-done shard: both start from their top when savecyc resumes, after c28-6.
 
