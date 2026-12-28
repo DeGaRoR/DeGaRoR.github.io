@@ -4,3 +4,4 @@ node v22.24.0 nproc 4 start 2026-12-28T11:14:23Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS
 BUILT | exit 0 | 4 s | GATE BUILT: PASS
 POD | exit 0 | 131 s | GATE POD: PASS
+DMGPOD | exit 0 | 91 s | GATE DMGPOD: PASS
