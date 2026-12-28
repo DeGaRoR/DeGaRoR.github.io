@@ -1,0 +1,10 @@
+=== COMMITHYGIENE ===
+FAIL no merge-base between origin/master and HEAD
+GATE COMMITHYGIENE: FAIL
+(exit code 1)
+
+──────── summary ────────
+COMMITHYGIENE FAIL     0.1 s
+total              0.1 s
+
+BATTERY: FAIL — never deliver red.

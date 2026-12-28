@@ -1,1 +1,7 @@
-RUNNING seatcull-2j (WORKER-6) since 2026-12-28T15:40:51Z
+RUNNING seatcull-2j
+JOB seatcull-2j
+HEAD ceab7feb55440315318a30bbbafc252219636cdd
+node v22.24.0 nproc 4 start 2026-12-28T15:40:53Z
+== verdicts
+COMMITHYGIENE | exit 1 | 0 s | GATE COMMITHYGIENE: FAIL;
+== FAIL rows, word for word
