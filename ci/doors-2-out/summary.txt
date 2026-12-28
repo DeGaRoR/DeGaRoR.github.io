@@ -20,3 +20,7 @@ FAIL Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, w
 FAIL metal Cessna     node = page: n 111/117 nb 467/495 mass ? kg, worst 0.00e+0 - FIRST: n/nb differ
 FAIL no tool flies a validated build raw: _posetol_check.js, __selftest_raw_loader.js
 PASS selftest: the planted faults were caught (3 FAIL lines)
+
+== WORKER-5 (added 09:58:28Z): run.sh's 'FAIL rows' section above came out empty; the FAIL rows of each gate log, word for word:
+  JOINPARITY: FAIL no tool flies a validated build raw: _posetol_check.js
+  (DRAGPAUSE's first 'GATE DRAGPAUSE:' line in verdicts.txt is the gate's own header; its verdict line is: GATE DRAGPAUSE: PASS)
