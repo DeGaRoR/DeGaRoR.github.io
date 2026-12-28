@@ -1,1 +1,7 @@
 cg4 3ebc2a891022137f4219705af3bff6990ebaa7c1 build exit 0
+m4d 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d build exit 0
+c19f5cc31ff1e8d82caaf0e179eaa20fe71b8c492f6af59eb8f1708eb33e6fbe  core_cg4.js
+7b1dd32b5fe925a84769909ebb820cb97d58049f7cbad43c830a38ba212aa0a2  core_m4d.js
+core_cg4.js:3
+core_m4d.js:0
+DONE
