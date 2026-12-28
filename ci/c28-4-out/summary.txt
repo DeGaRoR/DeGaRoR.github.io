@@ -39,3 +39,8 @@ DRAGPAUSE PASS   339.2 s
 GATE DMGWALL: PASS
 DMGWALL   PASS   542.9 s
 == line 10 start 09:23:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+   line 10 exit 1 09:39:26
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+TAILWHEEL FAIL   958.9 s
+== line 11 start 09:39:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
