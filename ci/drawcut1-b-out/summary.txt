@@ -16,3 +16,27 @@ BENCH | exit 0 | 45 s | GATE BENCH: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+
+== WORKER-6: run_gates' own summary row for BENCH, word for word
+BENCH     PASS    44.4 s
+
+== WORKER-6: run_gates' own summary row for BOOT, word for word
+BOOT      PASS     0.1 s
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     2.7 s
+
+== WORKER-6: run_gates' own summary row for DMGSCAR, word for word
+DMGSCAR   FAIL   651.7 s
+
+== WORKER-6: run_gates' own summary row for DMGWRECK, word for word
+DMGWRECK  PASS   142.5 s
+
+== WORKER-6: run_gates' own summary row for FLOWNBAKE, word for word
+FLOWNBAKE PASS     0.2 s
+
+== WORKER-6: run_gates' own summary row for PROGRAMS, word for word
+PROGRAMS  PASS     4.8 s
+
+== WORKER-6: run_gates' own summary row for UISMOKE, word for word
+UISMOKE   PASS   130.2 s

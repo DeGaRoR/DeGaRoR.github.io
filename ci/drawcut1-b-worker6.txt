@@ -1,3 +1,4 @@
 WORKER-6: SHA 9a23ac307200a5099f0118b17f3cf324eb4e80e4 (want 9a23ac307200a5099f0118b17f3cf324eb4e80e4; claude/ci/drawcut1), a fresh detached worktree
 cmd, from the repo root: bash ci/drawcut1-b/run.sh "$PWD/out-drawcut1-b"; out-drawcut1-b/ copied here after every gate
 start 2026-12-28T14:08:53Z
+run.sh exit 1; end 2026-12-28T14:25:29Z
