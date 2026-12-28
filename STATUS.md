@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T15:52:16Z
+# WORKER-1 status, 2026-12-28T16:02:14Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1031,6 +1031,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:41Z A0 REDS + Garage-phone: bootstall-2 queued right after points36-2p (running since 15:31Z, now on FRAMECOST, its last gate): claude/garage-bootstall-2 fetched, FETCH_HEAD = 49d71bc54; fresh detached worktree + HEAD check; bash ci/bootstall-2/run.sh as written (1caec30089 and 80cca29619, each gfx=retro and gfx=laptop, each followed up to 900 s, one at a time); ci/bootstall-2/out/ pushed to claude/ci-results-bootstall-2 after each boot. Then firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1.
 - 15:47Z A0 REDS: points36-2p DONE (claude/ci-results-points36-2p 9eaf42459; c902c0061, HEAD checked; 15:31-15:44Z, alone): COMMITHYGIENE PASS; BUILD exit 0; CONTACT | exit 1 | 381 s | GATE CONTACT: FAIL; LOOKS PASS; MICRO PASS (106 s); FRAMECOST PASS (291 s). CONTACT's 7 FAIL rows are IDENTICAL to points36-2n's, numbers included (diff of the FAIL lines empty): strip:gravel / strip:grass p5 -10.2 / -11.4 mm, apron edge 797 <= 749, apron side 2050 <= 1977, grass edge 100 <= 20, 02/20's band 11449 of 38764, w5 tyres. bootstall-2 started 15:44Z.
 - 15:52Z A0 REDS: bootstall-note-1 queued right after bootstall-2, ahead of modelfree-1: claude/ci/bootstall-note-1 fetched, FETCH_HEAD = 5f71322e0; master fetched; the clone is NOT shallow (full history, no unshallow needed); fresh detached worktree + HEAD check; bash ci/bootstall-note-1/run.sh as written; the whole out dir -> ci/bootstall-note-1-out/ on claude/ci-results-bootstall-note-1, pushed after each step. bootstall-2 now: boot 1 of 4 (1caec30089 gfx=retro) at 432 s, garage step 12/12 done, world frac 0.95, still building the world.
+- 16:02Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 1 of 4 pushed to claude/ci-results-bootstall-2 ci/bootstall-2/out/): 1caec30089 gfx=retro rc=0: VERDICT GARAGE UP at 62 s, WORLD STALLED: step world unchanged since 62 s (followed to 900 s: garage step 12/12 world frac 0.95 from ~432 s on, phase world ticking every ~0.9 s to the cap). Boot 2 (1caec30089 gfx=laptop) at 132 s: garage step 12/12 done, world not begun yet. Then 80cca29619 retro + laptop (~30 min more).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
