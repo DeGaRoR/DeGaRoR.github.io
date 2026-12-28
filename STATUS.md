@@ -1,13 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T19:55:21Z (UTC)
+- updated: 2026-12-28T20:05:23Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: camjit-2 HERE; then worldorigin-1, ws808 b1, dec16
-- last progress: 19:55Z flexbis-3 DONE: WINGFLEX turns red between bb791078c8 and c1f012ff0a; DESIGNCHECK red at all 12
+- running job: camjit-2 + ws794-local-1-built HERE
+- last progress: 20:05Z ws794-local-1-built started beside camjit-2
 - queue: camjit-2 (dbc8687fb1 -> claude/ci-results-game-camjit-2): RUNNING HERE since 19:54Z
-worldorigin-1 (a41b8bfeb8 -> claude/ci-results-game-worldorigin-1; shard 0 expected to fail, a census): then
+ws794-local-1-built (7566d4c6fb; ~5 min, needed tonight): RUNNING HERE beside camjit-2 since 20:05Z (a build; camjit-2 counts, not timings)
+grassfoot-1-built (116e11b770; only if its results branch is not on origin): right after it
+ws794-1n (7566d4c6fb, 12 node gates, ~1 h): after camjit-2
+worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
 
