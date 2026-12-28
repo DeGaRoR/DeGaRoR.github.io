@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T16:16:11Z
+# WORKER-1 status, 2026-12-28T16:25:22Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,6 +63,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - bootstall-note-1  ref=5f71322e0a8bb059e6733b32765128446c9a725e
+- hbclear-1  ref=a5cc93412b347ab86cf3fd5368e7db8548f4b933
 - firstseed-4f  ref=9efa4a917c06296bb4bad9e614546f6603d2dbb6
 - defmap-2f  ref=495f899b4ba12159e4816af80febec1d209fc6e5
 - rc-p2  ref=5235b034bc8a0af31b3bb81fca3ec485368f0e00
@@ -1033,6 +1034,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:52Z A0 REDS: bootstall-note-1 queued right after bootstall-2, ahead of modelfree-1: claude/ci/bootstall-note-1 fetched, FETCH_HEAD = 5f71322e0; master fetched; the clone is NOT shallow (full history, no unshallow needed); fresh detached worktree + HEAD check; bash ci/bootstall-note-1/run.sh as written; the whole out dir -> ci/bootstall-note-1-out/ on claude/ci-results-bootstall-note-1, pushed after each step. bootstall-2 now: boot 1 of 4 (1caec30089 gfx=retro) at 432 s, garage step 12/12 done, world frac 0.95, still building the world.
 - 16:02Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 1 of 4 pushed to claude/ci-results-bootstall-2 ci/bootstall-2/out/): 1caec30089 gfx=retro rc=0: VERDICT GARAGE UP at 62 s, WORLD STALLED: step world unchanged since 62 s (followed to 900 s: garage step 12/12 world frac 0.95 from ~432 s on, phase world ticking every ~0.9 s to the cap). Boot 2 (1caec30089 gfx=laptop) at 132 s: garage step 12/12 done, world not begun yet. Then 80cca29619 retro + laptop (~30 min more).
 - 16:16Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 2 of 4 pushed): 1caec30089 gfx=laptop rc=0: VERDICT GARAGE UP at 35 s, WORLD STALLED: never began unchanged since 35 s (garage step 12/12 done, world not begun, to the 900-s cap). Boot 3 (80cca29619 = Brutus-2, gfx=retro) started 16:15Z.
+- 16:25Z A0 REDS: hbclear-1 queued right after bootstall-note-1, before the A/B group: claude/ci/hbclear-1 fetched, FETCH_HEAD = a5cc93412; clone not shallow; fresh detached worktree + HEAD check; bash ci/hbclear-1/run.sh as written; the whole out dir (shots/*.jpg included, git add -f) -> ci/hbclear-1-out/ on claude/ci-results-hbclear-1, pushed after each step. bootstall-2 now: boot 3 of 4 (80cca29619 = Brutus-2, gfx=retro) at 588 s: garage step 12/12, world frac 0.95, phase world still ticking - the same picture as live's retro boot so far.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
