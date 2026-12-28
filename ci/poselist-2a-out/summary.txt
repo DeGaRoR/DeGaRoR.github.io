@@ -1,0 +1,1 @@
+QUEUED poselist-2a on WORKER-10 (21:36Z 28 Dec): claude/ci/poselist-2 7f665c5715, runs right after rwysrc-6a (A0 REDS); its out goes to ci/poselist-2a-out/ here.
