@@ -1,3 +1,9 @@
+DONE ws794-1n (7566d4c6fb; WORKER-7, one lane; 20:22-21:19Z 28 Dec; 0 OOM kills; HEAD unchanged): 11 PASS / 2 FAIL of the 13 gate verdicts that count (COMMITHYGIENE by the rerun + 12 gates); BUILD exit 0 (never committed).
+  COMMITHYGIENE: run.sh's own run said 'FAIL no merge-base between origin/master and HEAD' (0 s) - a false red from a 3-deep shallow fetch = NO VERDICT; the rerun alone in a clean unbuilt worktree after a 140-deep fetch: PASS, 0 findings (merge base 4d5ce1961a, 2 ahead) - COMMITHYGIENE_rerun_deeper.log.
+  PASS: PAVEMENT, PAVEXACT, STRIPWORKER, STRIPINC, MICRO, PATCHWORKER, ROADLOD, GROUNDLIB, PREMISES, SNOWMUDFX.
+  FAIL: CONTACT (7 FAIL rows: Jolene strip gravel/grass, Jolene apron edge/side, Jolene grass edge, 02/20's band, w5 tyres at the stand) and TERRAINMATCH (11 FAIL rows) - word for word below; not read against a base run here.
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) ws794-1n
 JOB ws794-1n
 HEAD 7566d4c6fba4a2b39952198156f46cee34f71973
