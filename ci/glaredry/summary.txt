@@ -1,1 +1,8 @@
-RUNNING glaredry (started 16:45:51): claude/ci/glaredry 620e5a00a, bash ci/glaredry/run.sh "/workspace/wt-job-glaredry/out-glaredry" as written, from the repo root, alone (one lane); out-glaredry/ copied to ci/glaredry-out/ (PNGs and JSONs included) and pushed after every gate
+glaredry HEAD 027f8b5d96bdc6885af8233701b278c7e3c64d9f
+RAN glaredry
+BUILD | exit 0 | 3 s
+PAGE_B | exit 1 | 560 s
+[16:52:37] FAIL Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+PAGE_A | exit 143 | 493 s
+[17:02:18] FAIL Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+DONE glaredry
