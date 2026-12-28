@@ -1,0 +1,22 @@
+=== FLEET ===
+selftest the render not held: red (ok)
+  selftest a load over unsaved work without asking: red (ok)
+  selftest WS-550 a certified plane without a fiche greyed: red (ok)
+  selftest Load away without asking: red (ok)
+  selftest Sell without asking: red (ok)
+  selftest no spinner before the load: red (ok)
+  selftest the candidates first: red (ok)
+  selftest the figures computed in the page: red (ok)
+  selftest a sailplane read as "not flown yet": red (ok)
+  selftest "reference to add" on the player's page: red (ok)
+  selftest the candidates back on the player's page: red (ok)
+  selftest a tile grouped by its list again (the old classes): red (ok)
+  selftest a confirm() back: red (ok)
+  selftest the old popup back: red (ok)
+GATE FLEET: PASS
+
+──────── summary ────────
+FLEET     PASS     1.1 s
+total              1.1 s
+
+BATTERY: PASS
