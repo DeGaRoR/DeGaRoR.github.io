@@ -29,12 +29,18 @@
 // A0 28 Dec: if master is red on its first run, each holder it names becomes a story of its own; the gate lands strict once they are
 // cured (REDS keeps it on its own list until then, not a new red of a release). No count is pinned.
 //
-//   node tools/_modelfree_check.js [--selftest] [--cap=<s per route, 1800>] [--rows=<n,n,n>]   -> "GATE MODELFREE: PASS|FAIL|SKIP"
+// modelfree-2 (A0 28 Dec, WS-813/814): a float or hull build's Fly opens the launch card (#edLaunch, "On the water" / "From the
+// trailer"): the gate presses its highlighted choice, as a player does. --detail: for each held plane, WHAT holds it (the shortest
+// strong path from the GC root in a heap snapshot, streamed to a file: no 512-MB string) and what it KEEPS (its own geometry and
+// textures, those not shared with the plane on the stand: bytes in the page, and still uploaded = in video memory while three's
+// dispose listener is on them), plus the JS heap after each return. --route=<re,re,re>: the route by plane names (e.g. 172,dc-?3,cub).
+//   node tools/_modelfree_check.js [--selftest] [--detail] [--cap=<s per route, 1800>] [--rows=<n,n,n>] [--route=<re,re,re>]   -> "GATE MODELFREE: PASS|FAIL|SKIP"
 'use strict';
 const fs = require('fs'), path = require('path'), http = require('http'), os = require('os');
 const { spawn, execSync } = require('child_process');
 const T = __dirname, FLY = path.join(T, '..'), REPO = path.join(FLY, '..'), APP = path.join(FLY, 'src', 'viewer', 'app.js');
 const argv = process.argv.slice(2), opt = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
+const DETAIL = argv.includes('--detail'), ROUTE = opt('route', '') ? opt('route').split(',').map(x => new RegExp(x, 'i')) : null;
 const SELFTEST = argv.includes('--selftest'), CAP = +opt('cap', 1800) * 1000, ROWS = opt('rows', '') ? opt('rows').split(',').map(Number) : null;
 const CHROME = [process.env.CHROME, 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
   'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe', '/usr/bin/google-chrome', '/usr/bin/chromium', '/usr/bin/chromium-browser']
@@ -85,9 +91,35 @@ const PAGE = `(() => {
         const s = sig(); if (s === last) same++; else { last = s; same = 0; } }
       return { ok: same >= 2, err: same >= 2 ? '' : 'never settled', ms: Date.now() - t0, name: p.name }; },
     out: async ms => { const b = document.getElementById('bGo'); if (!b) return { ok: false, err: 'no #bGo' }; mark('fly');
-      const r = await trip('rollout', () => b.click(), ms); await sleep(8000); return r; },
+      // a float or hull build asks where to start (#edLaunch): its highlighted choice, pressed as a player does, once it shows
+      let asked = '';
+      const press = () => { b.click(); (async () => { for (let i = 0; i < 20 && !asked; i++) { await sleep(500); const L = document.getElementById('edLaunch');
+        if (L && !L.hidden && L.offsetParent !== null) { const c = L.querySelector('button[data-k].pri') || L.querySelector('button[data-k]'); if (c) { asked = c.dataset.k; c.click(); } } } })(); };
+      const r = await trip('rollout', press, ms); await sleep(8000); if (asked) r.launch = asked; return r; },
     back: async ms => { const b = document.getElementById('bHangar2'); if (!b) return { ok: false, err: 'no #bHangar2' }; mark('shed');
       const r = await trip('rollin', () => b.click(), ms); await sleep(4000); return r; },
+    heldObjs: () => { const L = W.FLYDIY_MODEL_WEAK || [], M = W.FLIGHT_PROBE && W.FLIGHT_PROBE.model && W.FLIGHT_PROBE.model(), cur = M && M.grp;
+      return L.filter(r => r.gen).map(r => r.ref.deref()).filter(g => g && g !== cur); },
+    sizes: () => { const L = W.FLYDIY_MODEL_WEAK || [], M = W.FLIGHT_PROBE && W.FLIGHT_PROBE.model && W.FLIGHT_PROBE.model(), cur = M && M.grp;
+      const own = new Set(); if (cur) cur.traverse(o => { if (o.geometry) own.add(o.geometry); const ms = o.material ? [].concat(o.material) : [];
+        for (const m of ms) for (const k in m) { const t = m[k]; if (t && t.isTexture) own.add(t); } });
+      const up = x => !!(x && x._listeners && x._listeners.dispose && x._listeners.dispose.length);   // three's WebGLGeometries / WebGLTextures listen until dispose
+      const geoB = g => { let b = 0; for (const k in g.attributes) { const a = g.attributes[k]; b += (a.array && a.array.byteLength) || (a.data && a.data.array && a.data.array.byteLength) || 0; }
+        if (g.morphAttributes) for (const k in g.morphAttributes) for (const a of g.morphAttributes[k]) b += (a.array && a.array.byteLength) || 0;
+        if (g.index && g.index.array) b += g.index.array.byteLength; return b; };
+      const texB = t => { const im = t.image || (t.source && t.source.data); const w = (im && (im.width || im.videoWidth)) || 0, h = (im && (im.height || im.videoHeight)) || 0;
+        return Math.round(w * h * 4 * (t.generateMipmaps !== false && !t.isDataTexture ? 4 / 3 : 1)); };
+      const out = [];
+      for (const r of L) { if (!r.gen) continue; const g = r.ref.deref(); if (!g || g === cur) continue;
+        const seenG = new Set(), seenT = new Set(); let meshes = 0, gB = 0, gUp = 0, tB = 0, tUp = 0, shared = 0;
+        g.traverse(o => { if (o.isMesh || o.isLine || o.isPoints) meshes++;
+          if (o.geometry && !seenG.has(o.geometry)) { seenG.add(o.geometry); if (own.has(o.geometry)) shared++; else { const b = geoB(o.geometry); gB += b; if (up(o.geometry)) gUp += b; } }
+          const ms = o.material ? [].concat(o.material) : [];
+          for (const m of ms) for (const k in m) { const t = m[k]; if (t && t.isTexture && !seenT.has(t)) { seenT.add(t); if (own.has(t)) shared++; else { const b = texB(t); tB += b; if (up(t)) tUp += b; } } } });
+        out.push({ n: r.n, key: r.key, meshes, geometries: seenG.size, textures: seenT.size, shared, geoMB: +(gB / 1048576).toFixed(1), geoGpuMB: +(gUp / 1048576).toFixed(1),
+          texMB: +(tB / 1048576).toFixed(1), texGpuMB: +(tUp / 1048576).toFixed(1) }); }
+      const info = (W.FLIGHT_PROBE && W.FLIGHT_PROBE.renderer && W.FLIGHT_PROBE.renderer()) || W.renderer || null;
+      return { held: out, gl: info && info.info ? { geometries: info.info.memory.geometries, textures: info.info.memory.textures, programs: (info.info.programs || []).length } : null }; },
     count: () => { const L = W.FLYDIY_MODEL_WEAK; if (!L || !L.push) return { noArray: true };
       const M = W.FLIGHT_PROBE && W.FLIGHT_PROBE.model && W.FLIGHT_PROBE.model(), cur = M && M.grp;
       const stepOf = n => { let s = 'boot'; for (const [l, k] of steps) if (n >= k) s = l; return s; };
@@ -99,6 +131,81 @@ const PAGE = `(() => {
   };
   return 'page half ready';
 })()`;
+
+// ---- --detail: what each held plane keeps, and what holds it ------------------------------------------------------------------
+// The held planes' heap ids come from the inspector (getHeapObjectId: stable across snapshots), the inspector's own handles are
+// released, then ONE snapshot is streamed to a file and parsed number by number (nodes, edges), a BFS from the root over the strong
+// edges (weak edges skipped) gives each held plane's shortest path; only the strings on those paths are kept.
+async function detail(cmd, ev, on, tag, c) {
+  const sz = await ev('__MF.sizes()');
+  for (const h of sz.held) log(tag + ': HELD #' + h.n + ' ' + h.key + ': ' + h.meshes + ' meshes, ' + h.geometries + ' geometries, ' + h.textures + ' textures (' + h.shared + ' shared with the stand)' +
+    ' | geometry ' + h.geoMB + ' MB in the page, ' + h.geoGpuMB + ' MB still uploaded | textures ' + h.texMB + ' MB, ' + h.texGpuMB + ' MB still uploaded');
+  if (sz.gl) log(tag + ': renderer memory: ' + sz.gl.geometries + ' geometries, ' + sz.gl.textures + ' textures, ' + sz.gl.programs + ' programs');
+  const arr = await cmd('Runtime.evaluate', { expression: '__MF.heldObjs()', objectGroup: 'mf', returnByValue: false });
+  const ids = [];
+  try { const props = await cmd('Runtime.getProperties', { objectId: arr.result.result.objectId, ownProperties: true });
+    for (const p of (props.result.result || [])) if (/^\d+$/.test(p.name) && p.value && p.value.objectId) {
+      const h = await cmd('HeapProfiler.getHeapObjectId', { objectId: p.value.objectId }); if (h.result && h.result.heapSnapshotObjectId) ids.push(+h.result.heapSnapshotObjectId); } }
+  finally { await cmd('Runtime.releaseObjectGroup', { objectGroup: 'mf' }); }
+  if (!ids.length) { log(tag + ': no heap ids for the held planes'); return; }
+  await cmd('HeapProfiler.collectGarbage');
+  const file = path.join(os.tmpdir(), 'mf_snap_' + process.pid + '_' + Date.now() + '.heapsnapshot'), fd = fs.openSync(file, 'w');
+  on['HeapProfiler.addHeapSnapshotChunk'] = p => fs.writeSync(fd, p.chunk);
+  const t0 = Date.now(); await cmd('HeapProfiler.takeHeapSnapshot', { reportProgress: false, captureNumericValue: false }); fs.closeSync(fd); delete on['HeapProfiler.addHeapSnapshotChunk'];
+  log(tag + ': heap snapshot ' + Math.round(fs.statSync(file).size / 1048576) + ' MB in ' + Math.round((Date.now() - t0) / 1000) + ' s');
+  try { for (const line of holders(file, ids)) log(tag + ': ' + line); }
+  catch (e) { log(tag + ': snapshot not read: ' + String(e.message || e).slice(0, 200)); }
+  finally { try { fs.unlinkSync(file); } catch (e) {} }
+}
+function holders(file, ids) {
+  const fd = fs.openSync(file, 'r'), BUF = 1 << 24, buf = Buffer.alloc(BUF); let len = 0, pos = 0, fpos = 0;
+  const fill = () => { if (pos < len) return true; len = fs.readSync(fd, buf, 0, BUF, fpos); fpos += len; pos = 0; return len > 0; };
+  const find = lit => { const L = Buffer.from(lit); let m = 0; while (fill()) { while (pos < len) { if (buf[pos++] === L[m]) { if (++m === L.length) return true; } else m = buf[pos - 1] === L[0] ? 1 : 0; } } return false; };
+  // the header: everything up to "nodes":[
+  let head = ''; { const L = Buffer.from('"nodes":['); let m = 0, done = false; while (!done && fill()) { const st = pos;
+      while (pos < len) { const ch = buf[pos++]; if (ch === L[m]) { if (++m === L.length) { done = true; break; } } else m = ch === L[0] ? 1 : 0; }
+      head += buf.toString('latin1', st, pos); if (head.length > 1 << 22) throw new Error('no nodes array'); } }
+  const meta = JSON.parse(head.slice(0, head.lastIndexOf('"nodes":[')).replace(/,\s*$/, '') + '}').snapshot;
+  const NF = meta.meta.node_fields, EF = meta.meta.edge_fields, nf = NF.length, ef = EF.length;
+  const readInts = n => { const a = new Uint32Array(n); let i = 0, v = 0, inNum = false;
+    while (i < n && fill()) { while (pos < len) { const ch = buf[pos++]; if (ch >= 48 && ch <= 57) { v = v * 10 + ch - 48; inNum = true; } else { if (inNum) { a[i++] = v; v = 0; inNum = false; if (i === n) break; } if (ch === 93) break; } } }
+    if (inNum && i < n) a[i++] = v; return a; };
+  const nodes = readInts(meta.node_count * nf); if (!find('"edges":[')) throw new Error('no edges array');
+  const edges = readInts(meta.edge_count * ef);
+  const iT = NF.indexOf('type'), iN = NF.indexOf('name'), iI = NF.indexOf('id'), iC = NF.indexOf('edge_count');
+  const eT = EF.indexOf('type'), eN = EF.indexOf('name_or_index'), eTo = EF.indexOf('to_node');
+  const nodeTypes = meta.meta.node_types[iT], edgeTypes = meta.meta.edge_types[eT];
+  const WEAK = edgeTypes.indexOf('weak'), N = meta.node_count;
+  const first = new Uint32Array(N + 1); for (let i = 0, e = 0; i < N; i++) { first[i] = e; e += nodes[i * nf + iC]; } first[N] = meta.edge_count;
+  const want = new Map(); for (let i = 0; i < N; i++) { const id = nodes[i * nf + iI]; if (ids.includes(id)) want.set(i, id); }
+  // BFS from the root (node 0) over strong edges
+  const par = new Int32Array(N).fill(-1), pe = new Int32Array(N).fill(-1), q = new Uint32Array(N); let qh = 0, qt = 0; q[qt++] = 0; par[0] = 0;
+  let found = 0;
+  while (qh < qt && found < want.size) { const u = q[qh++];
+    for (let e = first[u]; e < first[u + 1]; e++) { const t = edges[e * ef + eT]; if (t === WEAK) continue;
+      const v = edges[e * ef + eTo] / nf; if (par[v] !== -1) continue; par[v] = u; pe[v] = e; q[qt++] = v; if (want.has(v)) found++; } }
+  // the paths, then only their strings
+  const need = new Set(), paths = [];
+  for (const [v] of want) { if (par[v] === -1) { paths.push({ v, steps: null }); continue; }
+    const steps = []; for (let x = v; x !== 0; x = par[x]) { const e = pe[x]; steps.unshift({ node: x, e }); need.add(nodes[x * nf + iN]);
+      if (edgeTypes[edges[e * ef + eT]] !== 'element' && edgeTypes[edges[e * ef + eT]] !== 'hidden') need.add(edges[e * ef + eN]); }
+    paths.push({ v, steps }); }
+  const str = new Map(); if (find('"strings":[')) { let idx = 0, cur = null, esc = false;
+    while (fill() && str.size < need.size) { while (pos < len) { const ch = buf[pos++];
+        if (cur === null) { if (ch === 34) cur = []; else if (ch === 93) { pos = len; break; } continue; }
+        if (esc) { cur.push(ch); esc = false; continue; } if (ch === 92) { cur.push(ch); esc = true; continue; }
+        if (ch === 34) { if (need.has(idx)) { try { str.set(idx, JSON.parse('"' + Buffer.from(cur).toString('utf8') + '"')); } catch (e) { str.set(idx, '?'); } } idx++; cur = null; continue; }
+        if (need.has(idx) && cur.length < 400) cur.push(ch); } } }
+  fs.closeSync(fd);
+  const nm = x => { const t = nodeTypes[nodes[x * nf + iT]], s = String(str.get(nodes[x * nf + iN]) || '').slice(0, 60); return (t === 'object' || t === 'closure' ? s || t : t + (s ? ' ' + s : '')); };
+  const out = [];
+  for (const p of paths) { const id = want.get(p.v);
+    if (!p.steps) { out.push('HOLDER of @' + id + ': not reached from the root over strong edges (only weak holders left?)'); continue; }
+    out.push('HOLDER of @' + id + ' (' + p.steps.length + ' steps): ' + p.steps.map(({ node, e }) => { const t = edgeTypes[edges[e * ef + eT]], n = edges[e * ef + eN];
+      const lab = t === 'element' || t === 'hidden' ? '[' + n + ']' : (t === 'context' ? 'ctx:' : t === 'internal' ? 'int:' : '.') + String(str.get(n) || n).slice(0, 40);
+      return lab + ' -> ' + nm(node); }).join(' ')); }
+  return out;
+}
 
 // ---- one route in one fresh Chrome: the real app.js, or a mutant served in its place -----------------------------------------
 async function route(tag, appText, upTo) {
@@ -143,6 +250,7 @@ async function route(tag, appText, upTo) {
     await ev(PAGE);
     const rows = await ev('__MF.rows()');
     let pick = ROWS;
+    if (!pick && ROUTE) { pick = ROUTE.map(re => (rows.find(r => re.test(r.name || '')) || {}).n); if (pick.some(n => n == null)) throw new Error('--route: no row for ' + ROUTE.filter((re, i) => pick[i] == null).join(', ')); }
     if (!pick) { const by = re => (rows.find(r => re.test(r.name || '')) || {}).n;   // the Cub, the 172, the Petrel - else the list's first three
       pick = [by(/cub/i), by(/172/), by(/petrel/i)]; if (pick.some(n => n == null)) pick = rows.slice(0, 3).map(r => r.n); }
     R.rows = pick.map(n => n + ' ' + ((rows.find(r => r.n === n) || {}).name || '?'));
@@ -154,8 +262,11 @@ async function route(tag, appText, upTo) {
       if (!await door('open ' + R.rows[k], '__MF.open(' + n + ', ' + Math.min(180000, left()) + ')')) break;
       if (!await door('fly', '__MF.out(' + Math.min(600000, left()) + ')')) break;
       if (!await door('shed', '__MF.back(' + Math.min(600000, left()) + ')')) break;
-      if (k >= 1) { await gc(); R.counts[k + 1] = await ev('__MF.count()'); const c = R.counts[k + 1];
-        log(tag + ': return ' + (k + 1) + ': ' + (c.noArray ? 'NO ARRAY' : c.noted + ' noted, ' + c.gen + ' generated (' + c.genAlive + ' alive, ' + c.old.length + ' old), ' + c.cached + ' cached (' + c.cachedAlive + ' alive)')); }
+      if (DETAIL || k >= 1) await gc();
+      if (DETAIL) { const hu = await cmd('Runtime.getHeapUsage'); log(tag + ': return ' + (k + 1) + ': JS heap ' + Math.round(((hu.result || {}).usedSize || 0) / 1048576) + ' MB'); }
+      if (k >= 1) { R.counts[k + 1] = await ev('__MF.count()'); const c = R.counts[k + 1];
+        log(tag + ': return ' + (k + 1) + ': ' + (c.noArray ? 'NO ARRAY' : c.noted + ' noted, ' + c.gen + ' generated (' + c.genAlive + ' alive, ' + c.old.length + ' old), ' + c.cached + ' cached (' + c.cachedAlive + ' alive)'));
+        if (DETAIL && c.old && c.old.length) await detail(cmd, ev, on, tag + ' return ' + (k + 1), c); }
     }
   } catch (e) { R.err = String(e.message || e).slice(0, 300); log(tag + ': ERROR ' + R.err); }
   finally { try { ws && ws.close(); } catch (e) {} killTree(ch); killTree(srv); await sleep(1500); try { fs.rmSync(udd, { recursive: true, force: true }); } catch (e) {} }
