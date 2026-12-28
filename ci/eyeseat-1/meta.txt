@@ -1,5 +1,5 @@
 JOB eyeseat-1 (* World via * A0 REDS; a reading, no timing); out claude/ci-results-eyeseat-1
-start 2026-12-28T12:36:27Z; RUNNING
+start 2026-12-28T12:36:27Z; end 2026-12-28T13:07:35Z
 fresh detached worktree at c61d25c830cf47f47e46ba5d086c0b41e1469422 (world/eyeseat), HEAD c61d25c830cf47f47e46ba5d086c0b41e1469422; exactly: cd flyDiy && node tools/build.js && timeout 3600 node tools/perf/eye_seat.js --out /tmp/eye_seat.json > ../eyeseat.log 2>&1; echo "exit $?" >> ../eyeseat.log (the build's own output went to the runner's build.log; never committed)
 pushed: eyeseat.log and every /tmp/eye_seat*.json (copied as tmp_<name>)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
