@@ -1,0 +1,11 @@
+=== BUILT ===
+fresh build 84c41e0f5c0f (575 named inputs) in /tmp/flydiy-built-SWocaP
+  the working tree's outputs = the fresh build (10 files)
+  HEAD 7dc66ef3de's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     5.1 s
+total              5.1 s
+
+BATTERY: PASS
