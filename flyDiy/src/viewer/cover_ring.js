@@ -300,7 +300,7 @@ var COVER_RING = (() => {
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
-  const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
+  const ledgerOpen = (x = 0) => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS + x; };
   const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
   // PLANT-SLICE (A0 28 Dec, the user's first objective; the take-off climb at home, 3080: the cover's slot 3.9 ms a picture, p95 8.9, max 15 -
   // one 32 m cover cell ~8 ms, one 16 m grass cell ~1.8, a grass cell built whole in one picture and the cover cell's first step its whole
@@ -532,6 +532,7 @@ var COVER_RING = (() => {
     // string each, and split every live cell's key back into numbers to test its reach
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
+    let FEMA = 0;   // (PLANT-SLICE: the field's sliced cell's whole cost, a running mean - the room it may take past the budget, as a whole cell does)
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
     const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0, waitMax: 0, gapMin: Infinity };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
     const HM4 = new THREE.Matrix4(), HV4 = new THREE.Vector4();   // (hashInst's own: a cell's batched instances, matrix and colour, for hash() / cellHashes())
@@ -2363,9 +2364,15 @@ var COVER_RING = (() => {
       // ledger and the rocks come last, so while the cover and the field catch up they had nothing at all. A frame whose ledger is spent before
       // the rocks' turn gives them `shareMs` of their own, over the ledger - but none on the sun map's frame. 0 = before (?rockshare=0)
       const share = ROCKS && S.shareMs > 0 && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
-      const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen()) && sliceRoom(); };
-      const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
-        try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
+      // (PLANT-SLICE, row 9's second cloud run: the whole field cell STARTS under the budget and the ledger and then finishes, whatever it
+      //  costs - a picture plants the budget + about one cell; the sliced cell stopped AT the budget, so the sliced field planted less a
+      //  picture and fell behind (worst wait 17 s against 5.4 s). Its room is now the budget and the ledger + FEMA, the running mean of its
+      //  whole cells' cost: the same planting a picture on the mean, never one cell's spike past the frame's 22 ms)
+      const extra = SLICE.on && FIELD && !LAWN ? FEMA : 0;
+      const room = () => { const ms = performance.now() - t0; return ms < budget + extra && (share ? ms < S.shareMs : ledgerOpen(extra)) && sliceRoom(); };
+      const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true); const p = pend, s0 = performance.now(); let done = false;
+        try { do { const r = pend.g.next(); if (r.done) { pend = null; done = true; break; } } while (pend && room()); }
+        finally { if (hold) BIO.hold(false); p.ms = (p.ms || 0) + performance.now() - s0; if (done && p.f) FEMA = FEMA ? 0.8 * FEMA + 0.2 * p.ms : p.ms; } };
       // (PLANT-SLICE: the cell in the making takes at least one slice a picture whatever the room - every cell ends - and the field's
       //  cells and its tiers' swaps go through it as the cover's do; the lawn still builds whole)
       const sliceF = SLICE.on && FIELD && !LAWN;
@@ -2374,14 +2381,14 @@ var COVER_RING = (() => {
         if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }
         const dx = Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2);
         const dT = FIELD ? tierFor(Math.hypot(dx, dz, Math.max(0, ey - world.terrainH((cx + 0.5) * C, (cz + 0.5) * C) - 4))) : 0;
-        if (sliceF) { pend = { key: cellKey(cx, cz), g: fieldCellGen(cx, cz, dT) }; step(); continue; }
+        if (sliceF) { pend = { key: cellKey(cx, cz), g: fieldCellGen(cx, cz, dT), f: true }; step(); continue; }
         buildCell(cx, cz, dT); }   // (the cell's own ground, a hill's tufts are nearer than the AGL)
       if (FIELD && S.tier && performance.now() - t0 < budget) {
         const up = [];
         for (const cell of cells.values()) if (cell.dTier > 0) { const d = nearOf(cell); if (d < cell.dTier) up.push([d, cell]); }
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
         if (sliceF) { for (const [d, cell] of up) { if (pend || !room()) break; if (cell.making || cell.dead) continue; const born = cell.born, key = cellKey(cell.cx, cell.cz); dropCell(key, 'swap');
-            pend = { key, g: fieldCellGen(cell.cx, cell.cz, tierFor(d), born, cell) }; step(); } }   // (as many swaps as the room holds, one in the making at a time)
+            pend = { key, g: fieldCellGen(cell.cx, cell.cz, tierFor(d), born, cell), f: true }; step(); } }   // (as many swaps as the room holds, one in the making at a time)
         else for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
       }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
@@ -2575,7 +2582,7 @@ var COVER_RING = (() => {
           mix(new Uint8Array(new Float64Array([c.n]).buffer)); for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength));
           hashInst(c, mix); out[k] = h.toString(16); }
         return out; },
-      sliceStat: () => ({ on: SLICE.on, n: SLICE.n, frameMs: SLICE.frameMs, yields: SLICE.yields, cut: SLICE.cut, waitMax: +STAT.waitMax.toFixed(1), gapMin: +STAT.gapMin.toFixed(1), gap: STAT.gap }),
+      sliceStat: () => ({ on: SLICE.on, n: SLICE.n, frameMs: SLICE.frameMs, yields: SLICE.yields, cut: SLICE.cut, cellMs: +FEMA.toFixed(2), waitMax: +STAT.waitMax.toFixed(1), gapMin: +STAT.gapMin.toFixed(1), gap: STAT.gap }),
       sliceReset: () => { STAT.waitMax = 0; STAT.gapMin = Infinity; return 1; },
       dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
     };
