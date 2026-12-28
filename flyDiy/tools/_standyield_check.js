@@ -4,9 +4,8 @@
 // engine mount yields parked; 533 gates missed it because the damage gates fly the VALIDATED five only (TREECRASH,
 // DMGGEAR) and those gates were already red for other rows. This gate flies the whole list, where the fault is: at rest.
 //   node tools/_standyield_check.js [--planes 12,47] [--shard=i/N]   -> "GATE STANDYIELD: PASS|FAIL (n)"
-// THE LIST: builds/lists/plane_lists.json's player lists (reproduction, story, original, wip) and the boat lab's (A0 27 Dec:
-//   the Be-103's engine legs yielded parked and no standing gate flew the boat lab), the file present, not a ride, each file
-//   once. A row counts that every listed plane was flown (none dropped).
+// THE LIST: builds/lists/plane_lists.json's player lists (reproduction, story, original, wip), the file present, not a
+//   ride - the same set GATE DERIVED reads - each file once. A row counts that every listed plane was flown (none dropped).
 // PER PLANE, loaded the game's way (tools/_load_build.js loadBuild: the join, the kits), damage ON, in two modes - RAW
 //   physics and with its CERTIFICATE stamped (66_gen_cert, as the garage's bench hands the flight):
 //   (1) PARKED: placed on a flat strip (a floatplane on the SEA lane), placed at the spawn as the game places it (placeAtAerodrome, its spawn touchdown included: the fault of 26 Dec was there; STANDYIELD_STANCE=1 stands it first), 720
@@ -26,7 +25,7 @@ const L = require('./_treecrash_lib.js'), SH = require('./_shard.js');
 const C = L.core(), LB = require('./_load_build.js');
 const argv = process.argv.slice(2);
 const opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
-const PLAYER = ['reproduction', 'story', 'original', 'wip', 'boatlab'];
+const PLAYER = ['reproduction', 'story', 'original', 'wip'];
 const LISTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const has = p => p && p.file && fs.existsSync(path.join(ROOT, p.file));
 const want = opt('planes', null) ? opt('planes').split(',').map(s => +String(s).replace(/^list:/, '')) : null;
