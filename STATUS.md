@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T07:01:35Z
+2026-12-28T07:01:57Z
 RUNNING: idle
-QUEUE PLACES: 1 ptmemo-1a RUNNING since 06:50Z (A0 REDS, World rocks, 257a2ddf82, ~15-20 min; stopped at 08:12Z if not done) / 2 HOLD for the 08:15Z release count (A0 REDS, moved from 09:00) (A0 REDS; Assist may send a list). The OPENORDER/dartgear/na-1 remainder is already DONE (planes-dc3name-g1 01:58Z, planes-dartgear-1 02:02Z, reds-na-1 05:08Z), so after it there is nothing left to resume / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 HOLD for the 08:15Z release count (A0 REDS, moved from 09:00) (A0 REDS; Assist may send a list). The OPENORDER/dartgear/na-1 remainder is already DONE (planes-dc3name-g1 01:58Z, planes-dartgear-1 02:02Z, reds-na-1 05:08Z), so after it there is nothing left to resume / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 16:28Z reds-full4b-4 CANCELLED here (A0 REDS: another worker); never started
 - 16:39Z cardtrip-t1b DROPPED before start (Game: moved to WORKER-3); nothing more pushed
 - 17:14Z ws629-2 DONE as superseded/withdrawn (World/A0): proof exit 2 NO VERDICT, gates not run (6a125f822); ws629-3 withdrawn before start
 - tmbuilt-1 DONE (helper 27, b44131f61): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows); the w16/w17/w18 strip rows identical b vs m; no worst-points list in the json
@@ -56,3 +55,4 @@ solidsw15-1 DONE 05:19Z (A0 REDS; a reading): exit 0, 2 JSON (retro 57 solids, g
 pickmeasure-2 DONE 05:27Z (A0 REDS; a measurement): exit 0, 2 PICKHOVER lines (hitPts 36 / 31, same = pts on both)
 surfid-4d DONE 06:02Z (A0 REDS): run4d exit 0, 3 profiles exit 0; low50 HOME hash = A's (a1ee7f2261), marker low50 present; core restored; 0 ERROR (0afc9c5aee)
 surf3-1 STOPPED 06:18Z (A0 REDS: superseded, surf-3 rebased); PROBE + 2 NEGs ERROR (probe stack overflow on A and B), TRAJ IDENTICAL 5/5, PROFILE exit 0; gates not finished
+ptmemo-1a DONE 07:01Z (A0 REDS): COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (711 s); run.sh exit 1, its summary DONE ALL PASS (c65a7cfb9c)
