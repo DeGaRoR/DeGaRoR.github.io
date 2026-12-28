@@ -1,1 +1,10 @@
-RUNNING firstseed-4f (started 18:15:46): claude/ci/firstseed-4f 9efa4a917, bash ci/firstseed-4f/run.sh "/workspace/wt-job-firstseed-4f/out-firstseed-4f" as written, from the repo root, alone (one lane); out-firstseed-4f/ copied to ci/firstseed-4f-out/ (PNGs and JSONs included) and pushed after every gate
+DONE ALL PASS firstseed-4f
+JOB firstseed-4f
+HEAD 51146d404a3dbfbdbe2ec8cc3eb67c361d72fe13
+node v22.23.5 nproc 4 start 2026-12-28T18:15:50Z
+end 2026-12-28T18:20:22Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 268 s | GATE FRAMECOST: PASS;
+== FAIL rows, word for word
