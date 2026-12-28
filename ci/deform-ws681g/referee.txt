@@ -1,2 +1,15 @@
 cub/trunk25/0 base -> G: IDENTICAL  armed ref 284 / cand 239  ms 3462 / 3755
 cub/trunk25/1 base -> G: IDENTICAL  armed ref 284 / cand 236  ms 3523 / 3634
+cub/trunk0/0 base -> G: IDENTICAL  armed ref 285 / cand 285  ms 4196 / 4143
+cub/trunk0/1 base -> G: IDENTICAL  armed ref 285 / cand 285  ms 3422 / 3768
+metal/trunk0/0 base -> G: IDENTICAL  armed ref 287 / cand 287  ms 6034 / 5754
+metal/trunk0/1 base -> G: IDENTICAL  armed ref 288 / cand 288  ms 6375 / 6665
+metal/nosein base -> G: IDENTICAL  armed ref 239 / cand 237  ms 4619 / 4668
+softShell/flex base -> G: IDENTICAL  armed ref 774 / cand 774  ms 2642 / 2764
+c172/land/a base -> G: IDENTICAL  armed ref 7 / cand 7  ms 14021 / 14438
+c172/land/b base -> G: IDENTICAL  armed ref 3 / cand 3  ms 15056 / 14361
+c172/land/c base -> G: IDENTICAL  armed ref 26 / cand 22  ms 13182 / 13569
+cub/land/a base -> G: IDENTICAL  armed ref 0 / cand 0  ms 7951 / 7230
+cub/land/b base -> G: IDENTICAL  armed ref 3 / cand 3  ms 7461 / 7512
+cub/land/c base -> G: IDENTICAL  armed ref 0 / cand 0  ms 7049 / 7445
+dc3/land/a base -> G: IDENTICAL  armed ref 8 / cand 8  ms 16680 / 16540
