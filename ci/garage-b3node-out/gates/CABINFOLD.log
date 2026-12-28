@@ -1,0 +1,18 @@
+=== CABINFOLD ===
+GATE CABINFOLD
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   1 the live cabin's casters (the seats, the panel's dials under its group) in a fold of their own  (dial1,dial2,seatL,seatR)
+  ok   1 the rest in the outside fold, none in both, none lost  (skin,wheel,wing)
+  ok   1 the same casters and vertices as the one fold  (312 / 312)
+  ok   2 ?cabinfold=0: one fold, as before  (1)
+  ok   2 window.FLYDIY_CABIN_FOLD = 0: the same
+  ok   2 no CABIN-FAR cabin: one fold
+  ok   3 rollOutStand makes CABIN-FAR's cabin right before the fold (dial on, a fold to make)
+  ok   3 cabinFar() shows the cabin folds exactly when the whole cabin is drawn, right after CABIN-FAR decides
+GATE CABINFOLD: PASS
+
+──────── summary ────────
+CABINFOLD PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
