@@ -1,0 +1,2 @@
+job ws681h-sy4 (* A0 REDS, Deform, STANDYIELD in its 4 shards); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T12:48:38Z
+ref claude/ci/ws681h-sy4 = ba2f61874efb0e138f56316581fc1d0234b08164, HEAD ba2f61874efb0e138f56316581fc1d0234b08164 (fresh detached worktree); cmd from the repo root: bash ci/ws681h-sy4/run.sh "$PWD/out-ws681h-sy4"; its out copied whole to ci/ws681h-sy4-out/
