@@ -52,3 +52,7 @@ GATE PROFILE - the climb on speed, the planned vertical profile, the rough perce
 GATE PROFILE: PASS
 PROFILE   PASS   343.3 s
 == line 10 start 09:39:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
+   line 10 exit 0 09:51:48
+GATE GEN: PASS
+GEN       PASS   732.7 s
+== line 11 start 09:51:48: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
