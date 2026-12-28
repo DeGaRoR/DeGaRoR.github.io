@@ -1,2 +1,3 @@
 12:02:25 fresh detached worktree /workspace/wt-wrepin1n HEAD 7f1b016f06830d7aaf4945095a26ebc6f8a61531; out: claude/ci-results-wrepin-1n, files under ci/wrepin-1n-out/
 12:02:25 cmd from the root: bash ci/wrepin-1/run.sh n "$PWD/out-wrepin-1n" (read first: NO build; COMMITHYGIENE BUILT WORLD each alone, --jobs=1)
+12:03:13 run.sh exit 0; tree after: 0 changed paths under flyDiy/ (0 = put back)
