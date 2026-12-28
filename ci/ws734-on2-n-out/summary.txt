@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-28T11:08:17Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 DMGSKIN | exit 0 | 112 s | GATE DMGSKIN: PASS;
+DMGWALL | exit 0 | 486 s | GATE DMGWALL: PASS;
 == FAIL rows, word for word
