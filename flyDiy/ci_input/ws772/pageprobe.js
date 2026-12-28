@@ -12,7 +12,7 @@
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const ROOT = process.cwd(), argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i >= 0 ? argv[i + 1] : d; };
-const BUILDS = opt('build', 'builds/boatlab/be103.json,builds/boatlab/fourBare.json').split(',');
+const BUILDS = opt('build', 'builds/boatlab/be103.json').split(',');
 const r3 = v => v == null ? null : Math.round(v * 1000) / 1000;
 async function page(build) {
   const C = require(path.join(ROOT, 'tools', 'flight_core.js')), LB = require(path.join(ROOT, 'tools', '_load_build.js'));
@@ -68,6 +68,29 @@ async function page(build) {
   const noObst = (trees) => { const w = Object.create(pW); Object.defineProperty(w, 'obstacles', { value: null }); if (trees) Object.defineProperty(w, 'treeHits', { value: null }); return w; };
   rec.P5 = guard(() => run(pDef, noObst(false))); rec.P6 = guard(() => run(pDef, noObst(false), from));
   rec.P7 = guard(() => run(pDef, noObst(true), from));
+  // ws772-4: what the PAGE's sim holds that a fresh one (same def, same world, the page's p/v/ctl copied) does not - every own
+  // field of the two sims, numbers and number arrays compared, objects one level down (beams: every numeric field, all beams)
+  { const fsim = C.makeSim(Object.assign({}, pDef, { params: Object.assign({}, pDef.params, { damage: true }) }), pW); fsim.reset(0);
+    for (let i = 0; i < from.p.length; i++) { fsim.p[i] = from.p[i]; fsim.v[i] = from.v[i]; } Object.assign(fsim.ctl, ctl);
+    const diffs = [], isNumArr = x => x && typeof x === 'object' && typeof x.length === 'number' && x.length > 0 && typeof x[0] === 'number';
+    const cmpNum = (k, x, y) => { if (typeof x === 'number' && typeof y === 'number') { if (!(x === y || (x !== x && y !== y))) diffs.push(k + ' ' + r3(x) + ' / ' + r3(y)); return true; }
+      if (isNumArr(x) && isNumArr(y)) { if (x.length !== y.length) { diffs.push(k + ' len ' + x.length + '/' + y.length); return true; } let m = 0, at = -1; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); if (d > m || (d !== d && at < 0)) { m = d; at = i; } } if (m > 0 || at >= 0) diffs.push(k + ' maxdiff ' + m + ' at ' + at); return true; }
+      if (typeof x === 'boolean' || typeof x === 'string') { if (x !== y) diffs.push(k + ' ' + x + ' / ' + y); return true; } return false; };
+    const keys = new Set(Object.keys(s).concat(Object.keys(fsim)));
+    for (const k of keys) { const x = s[k], y = fsim[k]; if (typeof x === 'function' || typeof y === 'function') continue;
+      if (cmpNum(k, x, y)) continue;
+      if (x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x)) { for (const j of new Set(Object.keys(x).concat(Object.keys(y)))) if (typeof x[j] !== 'function') cmpNum(k + '.' + j, x[j], y[j]); continue; }
+      if (Array.isArray(x) && Array.isArray(y) && x.length && typeof x[0] === 'object') { if (x.length !== y.length) { diffs.push(k + ' len ' + x.length + '/' + y.length); continue; } let n = 0, first = null;
+        for (let i = 0; i < x.length; i++) for (const j of Object.keys(x[i] || {})) { const u = x[i][j], w = y[i] && y[i][j]; if (typeof u === 'number' && typeof w === 'number' && u !== w && !(u !== u && w !== w)) { n++; if (!first) first = k + '[' + i + '].' + j + ' ' + u + ' / ' + w; } else if ((typeof u === 'boolean' || typeof u === 'string') && u !== w) { n++; if (!first) first = k + '[' + i + '].' + j + ' ' + u + ' / ' + w; } }
+        if (n) diffs.push(k + ': ' + n + ' fields differ, first ' + first); continue; }
+      if ((x == null) !== (y == null)) diffs.push(k + ' ' + (x == null ? 'none' : typeof x) + ' / ' + (y == null ? 'none' : typeof y)); }
+    rec.simDiff = diffs.slice(0, 60);
+    const b = s.beams && s.beams[591], fb = fsim.beams && fsim.beams[591];
+    rec.b591 = b ? { page: Object.fromEntries(Object.entries(b).filter(e => typeof e[1] !== 'object' && typeof e[1] !== 'function')), fresh: Object.fromEntries(Object.entries(fb || {}).filter(e => typeof e[1] !== 'object' && typeof e[1] !== 'function')) } : null;
+    const D0 = s.damage && s.damage(); rec.pageDmg0 = D0 ? JSON.stringify(D0).slice(0, 400) : null; }
+  // the page's own sim stepped HERE, 40 steps of 1/60, with no page frame (its script, push, tow, pose) in between
+  { let first = null; for (let f = 0; f < 40; f++) { s.step(1 / 60); const D = s.damage(); if (D && D.breaks > 0 && first == null) first = (f + 1) / 60; }
+    const D = s.damage() || {}; rec.PAGESIM = { yields: D.yields || 0, breaks: D.breaks || 0, first: r3(first), fb: D.firstBreak ? D.firstBreak.beam + ':' + tag(pDef, D.firstBreak.beam) + ':' + D.firstBreak.how : null, cg: r3(s.cgPos()[1]) }; }
   await P.frames(40);
   const d = FP.damage ? FP.damage() : null;
   rec.PAGE = d ? { yields: d.yields, breaks: d.breaks, fb: d.firstBreak ? d.firstBreak.beam + ':' + tag(pDef, d.firstBreak.beam) + ':' + d.firstBreak.how + '@' + r3(d.firstBreak.t) : null, cg: r3(s.cgPos()[1]) } : null;
