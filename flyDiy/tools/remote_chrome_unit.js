@@ -119,8 +119,8 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(free === 'ok', 'with only blank pages, the run goes on');
 
     console.log('BEAT a page left behind blanks itself');
-    let s = { last: 1, quiet: 0, t: 0 }, n = 0; while (!s.blank && n < 20) { n++; s = RC.beatStep(s, n * 5000, 1); }
-    ok(n === 12, 'no beat: blank after 12 ticks of 5 s = 60 s (' + n + ')');
+    let s = { last: 1, quiet: 0, t: 0 }, ticks = 0; while (!s.blank && ticks < 20) { ticks++; s = RC.beatStep(s, ticks * 5000, 1); }
+    ok(ticks === 12, 'no beat: blank after 12 ticks of 5 s = 60 s (' + ticks + ')');
     s = RC.beatStep({ last: 1, quiet: 0, t: 0 }, 300000, 1);
     ok(!s.blank && s.quiet === 7500, 'a page busy for 5 min (one late tick) counts 7.5 s, not 300 (' + s.quiet + ')');
     s = RC.beatStep({ last: 1, quiet: 55000, t: 0 }, 5000, 2);
