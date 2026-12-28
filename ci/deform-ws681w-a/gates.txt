@@ -5,3 +5,248 @@
 [run_gates] 0/29 jobs done · running DMGGEAR 150 s
 [run_gates] 0/29 jobs done · running DMGGEAR 180 s
 [run_gates] 0/29 jobs done · running DMGGEAR 210 s
+[run_gates] 0/29 jobs done · running DMGGEAR 240 s
+[run_gates] 0/29 jobs done · running DMGGEAR 270 s
+[run_gates] 0/29 jobs done · running DMGGEAR 300 s
+[run_gates] 0/29 jobs done · running DMGGEAR 330 s
+[run_gates] 0/29 jobs done · running DMGGEAR 360 s
+[run_gates] 0/29 jobs done · running DMGGEAR 390 s
+[run_gates] 0/29 jobs done · running DMGGEAR 420 s
+[run_gates] 0/29 jobs done · running DMGGEAR 450 s
+[run_gates] 0/29 jobs done · running DMGGEAR 480 s
+[run_gates] 0/29 jobs done · running DMGGEAR 510 s
+[run_gates] 0/29 jobs done · running DMGGEAR 540 s
+[run_gates] 0/29 jobs done · running DMGGEAR 571 s
+[run_gates] 0/29 jobs done · running DMGGEAR 601 s
+[run_gates] 0/29 jobs done · running DMGGEAR 631 s
+[run_gates] 0/29 jobs done · running DMGGEAR 661 s
+[run_gates] 0/29 jobs done · running DMGGEAR 691 s
+[run_gates] 0/29 jobs done · running DMGGEAR 721 s
+[run_gates] 0/29 jobs done · running DMGGEAR 751 s
+[run_gates] 0/29 jobs done · running DMGGEAR 781 s
+[run_gates] 0/29 jobs done · running DMGGEAR 811 s
+[run_gates] 0/29 jobs done · running DMGGEAR 841 s
+[run_gates] 0/29 jobs done · running DMGGEAR 871 s
+[run_gates] 0/29 jobs done · running DMGGEAR 901 s
+[run_gates] 0/29 jobs done · running DMGGEAR 931 s
+[run_gates] 0/29 jobs done · running DMGGEAR 961 s
+[run_gates] 0/29 jobs done · running DMGGEAR 991 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1021 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1051 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1081 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1111 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1141 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1171 s
+[run_gates] 0/29 jobs done · running DMGGEAR 1201 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 24 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 54 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 84 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 114 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 144 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 174 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 204 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 234 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 264 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 294 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 324 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 354 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 384 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 414 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 444 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 474 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 504 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 534 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 564 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 594 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 624 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 654 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 684 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 714 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 744 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 774 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 804 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 834 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 864 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 894 s
+[run_gates] 1/29 jobs done · running DMGDETERMINISM 925 s
+[run_gates] 2/29 jobs done · running DMGNOSE 12 s
+[run_gates] 2/29 jobs done · running DMGNOSE 42 s
+[run_gates] 2/29 jobs done · running DMGNOSE 72 s
+[run_gates] 2/29 jobs done · running DMGNOSE 102 s
+[run_gates] 2/29 jobs done · running DMGNOSE 132 s
+[run_gates] 2/29 jobs done · running DMGNOSE 162 s
+[run_gates] 2/29 jobs done · running DMGNOSE 192 s
+[run_gates] 2/29 jobs done · running DMGNOSE 222 s
+[run_gates] 2/29 jobs done · running DMGNOSE 252 s
+[run_gates] 2/29 jobs done · running DMGNOSE 282 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 5 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 35 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 65 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 95 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 125 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 155 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 185 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 215 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 245 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 275 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 305 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 335 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 365 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 395 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 425 s
+[run_gates] 3/29 jobs done · running DMGDRIVE 455 s
+[run_gates] 4/29 jobs done · running DMGWALL 15 s
+[run_gates] 4/29 jobs done · running DMGWALL 45 s
+[run_gates] 4/29 jobs done · running DMGWALL 75 s
+[run_gates] 4/29 jobs done · running DMGWALL 105 s
+[run_gates] 4/29 jobs done · running DMGWALL 135 s
+[run_gates] 4/29 jobs done · running DMGWALL 165 s
+[run_gates] 4/29 jobs done · running DMGWALL 195 s
+[run_gates] 4/29 jobs done · running DMGWALL 225 s
+[run_gates] 4/29 jobs done · running DMGWALL 255 s
+[run_gates] 4/29 jobs done · running DMGWALL 285 s
+[run_gates] 4/29 jobs done · running DMGWALL 315 s
+[run_gates] 4/29 jobs done · running DMGWALL 345 s
+[run_gates] 4/29 jobs done · running DMGWALL 375 s
+[run_gates] 4/29 jobs done · running DMGWALL 406 s
+[run_gates] 4/29 jobs done · running DMGWALL 436 s
+[run_gates] 5/29 jobs done · running DMGSCAR 23 s
+[run_gates] 5/29 jobs done · running DMGSCAR 53 s
+[run_gates] 5/29 jobs done · running DMGSCAR 83 s
+[run_gates] 5/29 jobs done · running DMGSCAR 114 s
+[run_gates] 5/29 jobs done · running DMGSCAR 144 s
+[run_gates] 5/29 jobs done · running DMGSCAR 174 s
+[run_gates] 5/29 jobs done · running DMGSCAR 204 s
+[run_gates] 5/29 jobs done · running DMGSCAR 234 s
+[run_gates] 5/29 jobs done · running DMGSCAR 264 s
+[run_gates] 5/29 jobs done · running DMGSCAR 294 s
+[run_gates] 5/29 jobs done · running DMGSCAR 324 s
+[run_gates] 5/29 jobs done · running DMGSCAR 354 s
+[run_gates] 5/29 jobs done · running DMGSCAR 384 s
+[run_gates] 5/29 jobs done · running DMGSCAR 414 s
+[run_gates] 5/29 jobs done · running DMGSCAR 444 s
+[run_gates] 5/29 jobs done · running DMGSCAR 474 s
+[run_gates] 5/29 jobs done · running DMGSCAR 504 s
+[run_gates] 5/29 jobs done · running DMGSCAR 534 s
+[run_gates] 5/29 jobs done · running DMGSCAR 564 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 27 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 57 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 87 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 117 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 147 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 178 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 208 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 238 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 268 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 298 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 328 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 358 s
+[run_gates] 6/29 jobs done · running DMGCLUSTERS 388 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 5 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 35 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 65 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 95 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 125 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 155 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 185 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 215 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 245 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 276 s
+[run_gates] 7/29 jobs done · running DMGOCCUPANT 306 s
+[run_gates] 8/29 jobs done · running ARMLOAD 30 s, ULTRALIGHT 30 s
+[run_gates] 8/29 jobs done · running ARMLOAD 60 s, ULTRALIGHT 60 s
+[run_gates] 8/29 jobs done · running ARMLOAD 90 s, ULTRALIGHT 90 s
+[run_gates] 8/29 jobs done · running ARMLOAD 120 s, ULTRALIGHT 120 s
+[run_gates] 8/29 jobs done · running ARMLOAD 150 s, ULTRALIGHT 150 s
+[run_gates] 8/29 jobs done · running ARMLOAD 180 s, ULTRALIGHT 180 s
+[run_gates] 8/29 jobs done · running ARMLOAD 210 s, ULTRALIGHT 210 s
+[run_gates] 8/29 jobs done · running ARMLOAD 240 s, ULTRALIGHT 240 s
+[run_gates] 8/29 jobs done · running ARMLOAD 270 s, ULTRALIGHT 270 s
+[run_gates] 8/29 jobs done · running ARMLOAD 300 s, ULTRALIGHT 300 s
+[run_gates] 8/29 jobs done · running ARMLOAD 330 s, ULTRALIGHT 330 s
+[run_gates] 8/29 jobs done · running ARMLOAD 360 s, ULTRALIGHT 360 s
+[run_gates] 8/29 jobs done · running ARMLOAD 390 s, ULTRALIGHT 390 s
+[run_gates] 9/29 jobs done · running ULTRALIGHT 420 s, DMGNOSEOVER 14 s
+[run_gates] 9/29 jobs done · running ULTRALIGHT 450 s, DMGNOSEOVER 44 s
+[run_gates] 10/29 jobs done · running ULTRALIGHT 480 s, FLEX/0 19 s
+[run_gates] 11/29 jobs done · running FLEX/0 49 s, FLEX/1 4 s
+[run_gates] 11/29 jobs done · running FLEX/0 79 s, FLEX/1 34 s
+[run_gates] 11/29 jobs done · running FLEX/0 109 s, FLEX/1 64 s
+[run_gates] 12/29 jobs done · running FLEX/1 94 s, FLEX/2 1 s
+[run_gates] 13/29 jobs done · running FLEX/2 31 s, FLATPOST 22 s
+[run_gates] 13/29 jobs done · running FLEX/2 61 s, FLATPOST 52 s
+[run_gates] 13/29 jobs done · running FLEX/2 91 s, FLATPOST 82 s
+[run_gates] 13/29 jobs done · running FLEX/2 121 s, FLATPOST 113 s
+[run_gates] 14/29 jobs done · running FLATPOST 143 s, DMGDAMP 7 s
+=== FLATPOST ===
+ok   Cub, crash + 30 s on the ground: the flat loop after the break 8087ece669531784, the old rule 8087ece669531784; the damage the same (30 breaks, 4189 yields, 25 floors)
+  ok   Cub, crash: the post passes live after the impact (floors + ties + tethers 50) - the case the rule is for
+         (ms a step over the 30 s: 3.98 new, 4.47 old - one run each, not a measurement)
+  ok   Cub, drop + 30 s on the ground: the flat loop after the break 03cf54ef873980c6, the old rule 03cf54ef873980c6; the damage the same (0 breaks, 152 yields, 0 floors)
+         (Cub, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 1.61 new, 1.71 old - one run each, not a measurement)
+  ok   Cessna 172, crash + 30 s on the ground: the flat loop after the break b503c4bc41ef5b96, the old rule b503c4bc41ef5b96; the damage the same (54 breaks, 15315 yields, 16 floors)
+  ok   Cessna 172, crash: the post passes live after the impact (floors + ties + tethers 36) - the case the rule is for
+         (ms a step over the 30 s: 11.02 new, 12.55 old - one run each, not a measurement)
+  ok   Cessna 172, drop + 30 s on the ground: the flat loop after the break 69957dcb586da229, the old rule 69957dcb586da229; the damage the same (10 breaks, 288 yields, 0 floors)
+         (Cessna 172, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 10.62 new, 11.19 old - one run each, not a measurement)
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+=== ARMLOAD ===
+ok   C172R (a) {sink:4.5,fwd:21.84246987012844,gap:0.02}: impact y241 b0, after 30 s y241 b0; every member new dc831a75a69b8bed / old dc831a75a69b8bed, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.47 / old 10.95, one run each; the mutant differs)
+  ok   C172R (b) {sink:7,fwd:18,gap:0.02}: impact y5214 b6, after 30 s y5214 b6; every member new c0e57d12aba90f66 / old c0e57d12aba90f66, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.02 / old 8.86, one run each; the mutant differs)
+  ok   C172R (c) {sink:7,fwd:0,gap:0.02}: impact y4782 b6, after 30 s y4782 b6; every member new 89e1805464aeb00b / old 89e1805464aeb00b, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.03 / old 9.24, one run each; the mutant differs)
+  ok   Cub (a) {sink:4.25,fwd:14.375656672173617,gap:0.02}: impact y48 b0, after 30 s y48 b0; every member new 8f77485e7bc19b45 / old 8f77485e7bc19b45, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 1.87 / old 4.77, one run each; the mutant differs)
+  ok   Cub (b) {sink:7,fwd:18,gap:0.02}: impact y1748 b17, after 30 s y1748 b17; every member new 0f6ed16f1d834268 / old 0f6ed16f1d834268, the counts the same
+         (positions the same; armed frames over the 30 s new 1800 / old 1800 of 1800; ms a step new 4.02 / old 4.05, one run each; the mutant differs)
+  ok   Cub (c) {sink:0,fwd:0,gap:1.5}: impact y1453 b16, after 30 s y1453 b16; every member new a2393944fbf94514 / old a2393944fbf94514, the counts the same
+         (positions the same; armed frames over the 30 s new 29 / old 1800 of 1800; ms a step new 1.47 / old 4.12, one run each; the mutant differs)
+  ok   DC-3 (a) {sink:4.25,fwd:30.68511958589777,gap:0.02}: impact y0 b0, after 30 s y0 b0; every member new 266579224256c39e / old 266579224256c39e, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 0 of 1800; ms a step new 4.39 / old 4.67, one run each; the mutant the same)
+  ok   DC-3 (b) {sink:7,fwd:18,gap:0.02}: impact y9012 b33, after 30 s y9012 b33; every member new b5d696d1fb694897 / old b5d696d1fb694897, the counts the same
+         (positions the same; armed frames over the 30 s new 43 / old 1800 of 1800; ms a step new 3.50 / old 10.37, one run each; the mutant differs)
+  ok   DC-3 (c) {sink:7,fwd:0,gap:0.02}: impact y11363 b6, after 30 s y11363 b6; every member new d7d045610b5a7011 / old d7d045610b5a7011, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 3.81 / old 11.31, one run each; the mutant differs)
+  ok   the rule bites: at most a tenth of the old rule's armed frames after the impact in 2 of the 2 cases that yielded and broke nothing
+  ok   never more armed frames than the old rule: 0 of 9 cases arm more
+  ok   the cases that broke: fewer armed frames than the old rule in 5 of 6 (at least half)
+  OPEN  a broken case still armed as the old rule (the arm-term probe, Deform 28 Dec): Cub (b) armed 1800 / 1800
+  ok   the load pass holds it: with the arm fraction at 2 the members leave the old rule's in 8 of 9 cases
+  ok   armFrame: a yield or a dent arms every frame only under params.armOld
+  ok   the scrape arms while the node slides or closes on the ground
+  (ms a step after the impact, new / old: C172R a 4.47/10.95, C172R b 3.02/8.86, C172R c 3.03/9.24, Cub a 1.87/4.77, Cub b 4.02/4.05, Cub c 1.47/4.12, DC-3 a 4.39/4.67, DC-3 b 3.50/10.37, DC-3 c 3.81/11.31)
+(406.6 s)
+GATE ARMLOAD: PASS
+=== ULTRALIGHT ===
+A. THE ROWS
+  ok   A the Construction tile's 7th option (intCons 6) writes 'softShell' (0: 'carbon'); the row built for 250 kg, its own phys, its hard roles 'carbon'
+  ok   A the ultralight monowheel (s1Ul) writes gear.ul on the monowheel (true), nothing with it off (false) nor on a two-wheel gear (false)
+  ok   A latent: none of the 33 other cards flies either (none)
+B. LIGHT
+  ok   B the pod on the soft shell 3.8 kg against its moulded carbon's 18.0
+  ok   B the carry-through on the hub 3.1 kg (the fitting 1.5 + the box at 0.25) against the box billed whole 6.5
+  ok   B the gear on the ultralight monowheel 2.8 kg against the standard monowheel's 6.2
+  ok   B the Archaeopteryx empty 81.1 kg (L7 118.7)
+C. IT STANDS AND HOLDS
+  ok   C parked 10 s: 0 yields, 0 broken, the wing settles 1.4 cm
+  ok   C the wing's destroy bench: BROKE AT 6.21 g at wing0L:strut (the ultimate 5.7 g)
+  ok   C dropped at the limit sink (0.22 m): 0 broken (1987 yields: the poles take a set - a repair, not a wreck)
+D. THE MAST IS WHAT CARRIES IT
+  ok   D without the mast (the wing on the poles) parked 10 s: 80837 yields, 0 broken, the wing sinks 4.0 cm (on the mast 1.4)
+E. HEAVIER AEROPLANES COME DOWN AT REST
+  ok   E cub (W0 433 kg) on the soft shell parked: 15 broken by 0.20 s (27904 yields); on its own construction 0 broken
+  ok   E c172 (W0 673 kg) on the soft shell parked: 12 broken by 1.10 s (45138 yields); on its own construction 0 broken
+F. THE ULTRALIGHT WHEEL ON A HEAVIER AEROPLANE FOLDS
+  ok   F a Cub on one centreline main (W0 518 kg) dropped at the limit sink: the ultralight wheel's gear loses 6 members, the standard's 0
+G. THE ULTRALIGHT MONOWHEEL RETRACTS
+  ok   G gearRetract on the ultralight monowheel writes gear.retract ({"time":3,"act":"manual"}: the lever, no choice); none without it; the standard taildragger monowheel retracts too, built full weight (WS-558: {"time":3,"act":"manual"}, ul false)
+  ok   G the kit billed ultralight: +2.04 kg on the gear's row (GEN_RULES.ulGear.retractKg 2)
+  ok   G it flies as a retract: params.retract with the tail wheel fixed (fixedTw true), the sim's gear present
+GATE ULTRALIGHT: PASS
+[run_gates] 15/29 jobs done · running DMGDAMP 37 s
