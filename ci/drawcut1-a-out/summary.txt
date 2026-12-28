@@ -8,4 +8,6 @@ BUILD | exit 0
 BOXCRAFT | exit 0 | 0 s | GATE BOXCRAFT: PASS;
 FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
 CABINFOLD | exit 0 | 0 s | GATE CABINFOLD: PASS;
+CABINFAR | exit 0 | 752 s | GATE CABINFAR: PASS;
+SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
 == FAIL rows, word for word
