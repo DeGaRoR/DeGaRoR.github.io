@@ -33,3 +33,7 @@ MIRROWN   PASS    11.4 s
 
 == WORKER-6: run_gates' own summary row for WATER, word for word
 WATER     PASS     7.7 s
+
+== WORKER-6 note: EXTRA exit 1 above is extra.sh's own 'cd flyDiy' failing (run.sh already runs it from flyDiy/): its two node --check lines never ran, and run.sh's DONE line does not look at EXTRA. Run once more as written from the repo root (a clean worktree at the same SHA), where its cd works: extra_from_root.log
+CHECK ok src/viewer/water.js
+CHECK ok tools/_water_check.js
