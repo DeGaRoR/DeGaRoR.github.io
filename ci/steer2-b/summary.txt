@@ -47,6 +47,9 @@ PILOTACT  DIFF line 1: A <PILOT MATRIX: 3 cells, 3 at a time (activity) on core_
 PARKED  DIFF line 8: A <  the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (2a963db44d29): the page captures live until tools/parked_cook.js runs> | B <  the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (d8cda2b08469): the page captures live until tools/parked_cook.js runs>  (exit A 0 PASS, B 0 PASS)
 PLAN  identical  (exit 0, PASS)
 ROUTE shard 0/3  identical  (exit 0, PASS)
+ROUTE shard 1/3  identical  (exit 0, PASS)
+SAILPLANE  identical  (exit 0, PASS)
+SAVE  DIFF line 4: A <  ok     the whole panel is under test (1187 rows of 1768)> | B <  ok     the whole panel is under test (1187 rows of 1767)>  (exit A 0 PASS, B 0 PASS)
   (no "steer_ident DONE" line yet)
 
 -- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --
