@@ -1,0 +1,5 @@
+JOB deform-ws681h-a (* Deform, sent by * A0 REDS): ref claude/scratch-deform-ws681h-a = 3a46dccb6ede5dcb6d799e60212a1edcddd39a38; git rev-parse HEAD in its own worktree before the run: 3a46dccb6ede5dcb6d799e60212a1edcddd39a38
+cmd: bash ci_tools/deform-ws681a/run_ha.sh (from the worktree root, started from a fresh shell: env -i HOME PATH); it builds itself; the build never committed
+start 2026-12-28T05:29:4xZ; RUNNING
+WORKER-5: the first runner was started under env -i and its pushes failed (no proxy settings: push rc 128); at 05:39:58Z on 28 Dec its main loop was stopped and this script took over the pushes; run_ha.sh (pid 28328) ran on untouched
+nproc 4; 15 GB, no swap; node v22.23.5; ALONE on the machine (DMGCERT times a cache)
