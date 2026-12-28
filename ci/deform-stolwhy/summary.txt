@@ -1,1 +1,50 @@
-RUNNING deform-stolwhy-2 on WORKER-7 since 11:00:54
+DONE deform-stolwhy
+HEAD 453e9a841d parent 2cd9f6f185
+build new rc 0
+build base rc 0
+stolwhy base rc 0 11:01:24
+stolwhy new rc 0 11:01:41
+== cmp
+da62       fixture def/fly/draw 243d7396ad8229f2/acf7aac31b2597e5/7751683333718ad0
+           base    243d7396ad8229f2= acf7aac31b2597e5= 7751683333718ad0=  (= the fixture)
+           new     917d66004e4bc85f* a1ba8d551ad86d3f* 7751683333718ad0=  (* moved vs base)
+           damage OFF flight base vs new: SAME to the bit (240 steps)
+           damage ON  flight base vs new: DIFFER from step 10 | yields base 2433 new 0, breaks 0 / 0
+           base first yield {"step":10,"t":0.152,"m":"MNTL-WB","bi":274,"cls":"fus","cgY":0.856,"vy":-0.575,"V":0.73,"nzCG":1.459,"nzOut":0.9138687939710998,"aoa":null} lumped on new: false (on base: false) | new first null
+           base yielded: ["ENGL-MNTL#267","MNTL-WB#274","CGE-WR#279","ENGR-MNTR#285","MNTR-WB#292","CGE-WR#297"] | lumped base 16 new 26
+           PROOF FAILS
+twinBush   fixture def/fly/draw f415a9c692120d2c/403ac9b5a7a732ac/91a54b2512fd5e77
+           base    f415a9c692120d2c= 403ac9b5a7a732ac= 91a54b2512fd5e77=  (= the fixture)
+           new     ae6daf118e17d919* 98589761f328b418* 91a54b2512fd5e77=  (* moved vs base)
+           damage OFF flight base vs new: SAME to the bit (240 steps)
+           damage ON  flight base vs new: DIFFER from step 12 | yields base 972 new 0, breaks 0 / 0
+           base first yield {"step":12,"t":0.194,"m":"ENGL-MNTL","bi":209,"cls":"fus","cgY":1.389,"vy":-0.368,"V":0.54,"nzCG":1.574,"nzOut":1.0540084572032407,"aoa":null} lumped on new: true (on base: false) | new first null
+           base yielded: ["ENGL-MNTL#209","ENGR-MNTR#223"] | lumped base 16 new 26
+           PROOF HOLDS
+p38        fixture def/fly/draw c92295d7333c1850/2dd101acca85276c/fa5c77823eb3eece
+           base    c92295d7333c1850= 2dd101acca85276c= fa5c77823eb3eece=  (= the fixture)
+           new     d1845c2b08416115* 2dd101acca85276c= fa5c77823eb3eece=  (* moved vs base)
+           damage OFF flight base vs new: SAME to the bit (240 steps)
+           damage ON  flight base vs new: SAME | yields base 73 new 73, breaks 0 / 0
+           base first yield {"step":27,"t":0.434,"m":"HB-HB","bi":421,"cls":"tail","cgY":0.867,"vy":-0.674,"V":1.01,"nzCG":2.203,"nzOut":1.124983933356509,"aoa":null} lumped on new: false (on base: false) | new first {"step":27,"t":0.434,"m":"HB-HB","bi":421,"cls":"tail","cgY":0.867,"vy":-0.674,"V":1.01,"nzCG":2.203,"nzOut":1.124983933356509,"aoa":null}
+           base yielded: ["HB-HB#421"] | lumped base 16 new 26
+           PROOF HOLDS
+trimotor   fixture def/fly/draw 63f472ede18c4991/2402958b145bdd23/34ca53677a0b0569
+           base    63f472ede18c4991= 2402958b145bdd23= 34ca53677a0b0569=  (= the fixture)
+           new     fb08b382a795b5e7* 2402958b145bdd23= 34ca53677a0b0569=  (* moved vs base)
+           damage OFF flight base vs new: SAME to the bit (240 steps)
+           damage ON  flight base vs new: SAME | yields base 0 new 0, breaks 0 / 0
+           base first yield null | new first null
+           base yielded: [] | lumped base 16 new 26
+           PROOF HOLDS
+fourEngine fixture def/fly/draw ef66f94888d3256b/2502d98db85e7edd/eaac9abaa2af1e60
+           base    ef66f94888d3256b= 2502d98db85e7edd= eaac9abaa2af1e60=  (= the fixture)
+           new     a7fc0ba3af551ec9* 2502d98db85e7edd= eaac9abaa2af1e60=  (* moved vs base)
+           damage OFF flight base vs new: SAME to the bit (240 steps)
+           damage ON  flight base vs new: SAME | yields base 0 new 0, breaks 0 / 0
+           base first yield null | new first null
+           base yielded: [] | lumped base 32 new 52
+           PROOF HOLDS
+THE PROOF FAILS FOR ONE OR MORE: stop
+== re-pin values (new, STOL's own fpDef / fpFly / fpDraw)
+{"da62":{"def":"917d66004e4bc85f","fly":"a1ba8d551ad86d3f","draw":"7751683333718ad0"},"twinBush":{"def":"ae6daf118e17d919","fly":"98589761f328b418","draw":"91a54b2512fd5e77"},"p38":{"def":"d1845c2b08416115","fly":"2dd101acca85276c","draw":"fa5c77823eb3eece"},"trimotor":{"def":"fb08b382a795b5e7","fly":"2402958b145bdd23","draw":"34ca53677a0b0569"},"fourEngine":{"def":"a7fc0ba3af551ec9","fly":"2502d98db85e7edd","draw":"eaac9abaa2af1e60"}}
