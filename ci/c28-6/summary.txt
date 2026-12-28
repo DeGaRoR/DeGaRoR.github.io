@@ -1,0 +1,3 @@
+c28-6 at [CLOUD] WORKER-9 (own container, no helper, one lane, nothing beside it). HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5. SOFTGPU: SKIPPED-BROWSER (it boots the real page in headless Chromium through tools/soft_still.js / playwright; the user's rule: node only) - its list line runs an echo instead, in the worktree only.
+
+RUNNING since 2026-12-28T07:27:50Z

@@ -1,0 +1,11 @@
+id: c28-6 (from * A0 REDS, the release count)
+ref: ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (claude/ci/c28 = the release's BUILT tree f408d481e1 + ci/c28/), fresh detached worktree, HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5
+start UTC: 2026-12-28T07:27:50Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, one lane
+command (repo root): bash ci/c28/run.sh 6 "$PWD/out-c28-6"
+local change (uncommitted, worktree only): ci/c28/c28-6.txt's SOFTGPU line -> an echo (SKIPPED-BROWSER); nothing built, nothing under flyDiy/ touched by the runner
+re-run rule: a gate with no GATE line or killed for memory -> once more ALONE at the end: cd flyDiy && node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<ID>
+out: ci/c28-6-out/ = out-c28-6/ copied after every line; ci/c28-6/summary.txt = this runner's header + out-c28-6/summary.txt + the re-runs
+ ci/c28/c28-6.txt | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
