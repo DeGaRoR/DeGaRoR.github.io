@@ -1,0 +1,7 @@
+seatsweep2-4 HEAD 0d91c8db3d654c64f7acf95187fa45aa117a63fb
+RAN seatsweep2-4
+BUILD | exit 0
+SWEEP | exit 0 | 2290 s
+SWEEP SUMMARY {"n":13,"right":13,"wrong":[],"noReading":[],"todaysPath":[]}
+ROW lines: 13
+DONE seatsweep2-4 (a reading: exit 0)

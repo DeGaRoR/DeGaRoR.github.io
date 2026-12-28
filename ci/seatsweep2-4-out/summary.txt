@@ -1,3 +1,6 @@
+DONE seatsweep2-4 (a reading, not a gate; 0d91c8db3d = World's world/seatsweep-2 a4d7fb81c9 + ci/seatsweep2/; shard 4/4, alone on the box; 15:59-16:3xZ 28 Dec; run.sh rc 0, sweep exit 0; 0 OOM kills; build never committed): 13 ROW lines; seatsweep2-4.json and sweep.log here.
+
+== run.sh's summary.txt (word for word):
 seatsweep2-4 HEAD 0d91c8db3d654c64f7acf95187fa45aa117a63fb
 RAN seatsweep2-4
 BUILD | exit 0
