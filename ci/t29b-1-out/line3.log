@@ -1,0 +1,14 @@
+=== BUILT ===
+fresh build 3c3bb1341b37 (575 named inputs) in /tmp/flydiy-built-kJvrgr
+  the working tree's outputs = the fresh build (10 files)
+  HEAD 3da136bf97's committed index.html, dev.html, sw.js, version.json, lab/index.html, lab/sw.js, handbook.8a526809.js differ from the fresh build
+  the outputs were last committed in 1caec30089 "28 Dec small update: rebuild t28-7 with glareseat-2, the sun rays kept (built)"
+  build inputs moved since 1caec30089: 6 committed (flyDiy/src/viewer/app.js, flyDiy/src/viewer/boot.js, flyDiy/src/viewer/garage.js, flyDiy/src/viewer/handbook/boot_hb.js, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.3 s
+total              4.3 s
+
+BATTERY: PASS
