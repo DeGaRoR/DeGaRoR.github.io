@@ -36,4 +36,13 @@ DMGWRECK  PASS   131.4 s
    line 9 exit 0 10:02:09
 GATE DMGSKIN: PASS
 DMGSKIN   PASS    89.0 s
-== line 10 start 10:02:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+== lines 10-17 not run here: moved to c28-2b on another worker (A0 REDS ~08:50Z, to speed the release); run.sh stopped by WORKER-4 at 10:02:17 as line 10 began
+== per gate (c28-2 lines 1-9, 10:02:17)
+TOUR PASS       1 PASS;
+GARAGEIDS PASS       1 PASS;
+DMGSCAR FAIL       1 FAIL (2 of 111);
+ULTRALIGHT PASS       1 PASS;
+GAUGECULL PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+DMGSKIN PASS       1 PASS;
