@@ -1,9 +1,7 @@
 RUNNING ws734-off-c
 JOB ws734-off-c
-HEAD 25ce255cfa20e017292943ba0e40d439f1329b01
-node v22.23.5 nproc 4 start 2026-12-28T10:21:08Z
+HEAD 76cb55164a9c10f1cf75f87ed6986e7a3f533f53
+node v22.23.5 nproc 4 start 2026-12-28T10:30:53Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
-BUILD | exit 0
-DMGGLASS | exit 0 | 91 s | GATE DMGGLASS: PASS;
 == FAIL rows, word for word
