@@ -1,3 +1,4 @@
 WORKER-6: SHA e22bc605e5fc5a8cc187f62e23c629cfe32c3080 (want e22bc605e5fc5a8cc187f62e23c629cfe32c3080; claude/ci/garage-drawcut3), a fresh detached worktree
 cmd, from the repo root: bash ci/garage-drawcut3/run.sh "$PWD/out-garage-drawcut3"; out-garage-drawcut3/ copied here after every gate
 start 2026-12-28T05:24:26Z
+run.sh exit 1; end 2026-12-28T05:58:15Z
