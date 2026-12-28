@@ -15,3 +15,7 @@ COMMITHYGIENE PASS     0.9 s
 
 == WORKER-6: run_gates' own summary row for COVERBLOCKS, word for word
 COVERBLOCKS FAIL   747.4 s
+
+== WORKER-6 note on COVERBLOCKS' one red (the verdict stands as the gate printed it: GATE COVERBLOCKS: FAIL (1))
+The failing row is row 9 (PLANT-SLICE), lawn: 'the sliced cells wait no longer than the whole ones (x 1.5 + 0.5 s)'. Its flights (fly() -> flight(T, {v: 40, secs: 8, ...})) set neither CK.look nor CK.tick, so performance.now() = the frame's base + REAL hrtime elapsed (_coverblocks_check.js:39), and the rings plant on budgets in real ms.
+So its wait figures (whole worst 1561.5 ms, sliced 4091.4 ms) depend on this box's speed (4 vCPU cloud, node v22.24.0): a TIMING-SENSITIVE row. This worker does not judge timing; read this red again on the test box before taking it as the fix's. The other rows of the gate passed here.
