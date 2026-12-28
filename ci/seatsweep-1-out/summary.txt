@@ -1,1 +1,3 @@
-RUNNING seatsweep-1 13:51:52
+seatsweep-1 HEAD 29495bab8a8ff8c97ba6148ce0b5dd245e9f8ea1
+RUNNING seatsweep-1
+BUILD | exit 0
