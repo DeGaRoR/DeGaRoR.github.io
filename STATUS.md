@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-28T15:37:06Z)
+# WORKER-3 status (2026-12-28T15:38:12Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2609,6 +2609,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [14:33Z] * A0 REDS: defmap-2n QUEUED behind seatsweep-1 (it starts on 'side-run END seatsweep-1'): fetched claude/ci/defmap-2n = 1ea20acdf9245104522711dd2a29566d5ff7ad7c; run.sh is skipmat-1g's word for word (COMMITHYGIENE, build never committed, each gate alone --jobs=1), gates.txt 25: PROGRAMS SKINMAT SPLAT LIVERYSET SMALLSKIN SKIN DMGSKIN TAILSKIN LIVERYREACH LIVERY LIVERYFRAME LIVERYTEXT LIVERYSTICKERS LIVERYSTROKE LIVERY10 DMGUPLOAD DMGCRASHUI DMGHEAL CABINFAR GLARESEAT SHEDSHADOW ROOMMERGE CLOCKBAKE PHONEFX BOOTLIFT. Fresh detached worktree + HEAD check at its start; ci/defmap-2n-out/ on claude/ci-results-defmap-2n after each gate. seatsweep-1: 6 of 14 ROW lines at 14:33Z. seatsweep 2-4, if sent, go after defmap-2n.
 [14:36Z] * A0 REDS: seatsweep-1 STOPPED at 14:35Z: only its own process tree killed (no seat_sweep.js left), worktree removed; ci/seatsweep-1-out/summary.txt starts 'STOPPED (REDS: tool fault, replaced by seatsweep2)'; pushed what it had (summary.txt, sweep.log with 6 of 14 ROW lines, build.txt, w3_meta.txt; no seatsweep-1.json, the tool writes it only at the end) to claude/ci-results-seatsweep-1 ca4ef3bb8e (checked). defmap-2n RUNNING since 14:35Z: fresh detached worktree HEAD 1ea20acdf9245104522711dd2a29566d5ff7ad7c checked, bash ci/defmap-2n/run.sh "$PWD/out-defmap-2n", ci/defmap-2n-out/ on claude/ci-results-defmap-2n after each gate.
 [15:37Z] * A0 REDS: defmap-2n at 15:37Z: 16 of 25 gates PASS (PROGRAMS..LIVERY10, each one 'GATE <ID>: PASS'), and DMGUPLOAD PASS on all 3 of its shards in 2598 s (the long one). DMGCRASHUI running (8 min in); then DMGHEAL CABINFAR GLARESEAT (~20 min alone) SHEDSHADOW ROOMMERGE CLOCKBAKE PHONEFX BOOTLIFT. No red so far; partials pushed after each gate.
+[15:38Z] * A0 REDS: seatcull-2b QUEUED behind defmap-2n (starts on 'side-run END defmap-2n'): fetched claude/ci/seatcull-2b = 7774bbdcb5a4d13d00251442996cf6fd8efdf84d; run.sh is skipmat-1g's word for word (COMMITHYGIENE, build never committed, each gate alone --jobs=1), gates.txt: CABINFIRST. Fresh detached worktree + HEAD check at its start; ci/seatcull-2b-out/ on claude/ci-results-seatcull-2b after each gate.
 
 ## Running now
 none
