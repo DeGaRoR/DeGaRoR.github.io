@@ -62,6 +62,9 @@ const drawnTop = (x, z, r) => { let top = -Infinity, at = null; const i0 = Math.
   return { top, at }; };
 const LONG = new Set(['HOME', 'w9', 'w20']);
 const WINDS = [['calm', 0], ['x4', 4]];
+// (A0 28 Dec: the change of ends covered both ways at the mine, Hiking Strip and Forest Air Club - a 3 m/s wind along the strip each way, so
+// the planner and wayTO choose either end; a wind is [across, along +hdg] or a number across)
+const ALONG = new Set(['mn_strip', 'w8', 'w14']), WINDS_A = [['along+3', [0, 3]], ['along-3', [0, -3]]];
 const POH15 = { C172: 514 };   // the C172S POH's take-off distance over 50 ft (A0 22 Nov: GATE TAKEOFF's 794 m against it)
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
@@ -83,7 +86,8 @@ function fly(card, id, wind, old, patch) {
       a.altiport = true; a.landHdg = alongPlus ? a.hdg + Math.PI : a.hdg;
     }
     const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
-    W.setWeather({ wind: { base: [-uz * wind, 0, ux * wind], gust: wind ? 1 : 0, refH: 10 } });
+    const [wc, wa] = Array.isArray(wind) ? wind : [wind, 0];
+    W.setWeather({ wind: { base: [-uz * wc + ux * wa, 0, ux * wc + uz * wa], gust: (wc || wa) ? 1 : 0, refH: 10 } });
     const def = defOf(card, patch), site = C.siteOf(a.id);
     let sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     if (site && site.stand) C.placeAtStand(sim, a, site.stand); else C.placeAtAerodrome(sim, a);
@@ -94,6 +98,10 @@ function fly(card, id, wind, old, patch) {
     C.placeAtLineup(sim, a, pose, W, def.refs);
     ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
     const tx = Math.cos(pose.hdg), tz = Math.sin(pose.hdg);
+    // the way flown: along +hdg or -hdg, and the strip's fall that way end to end (+ downhill)
+    const wayS = (tx * Math.cos(a.hdg) + tz * Math.sin(a.hdg)) > 0 ? '+hdg' : '-hdg';
+    const fallPct = 100 * (W.terrainH(a.x - tx * a.len / 2, a.z - tz * a.len / 2) - W.terrainH(a.x + tx * a.len / 2, a.z + tz * a.len / 2)) / a.len;
+    const wayTxt = wayS + ' (' + (fallPct >= 0 ? 'down ' : 'up ') + Math.abs(fallPct).toFixed(1) + ' %)';
     let trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
     for (let s = 0; s < 150 * 60; s++) {
@@ -132,13 +140,13 @@ function fly(card, id, wind, old, patch) {
     const dep = ap.report.dep || {}, P = dep.plan || {};
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff|takeoff-way/.test(q.code)).map(q => q.code + ': ' + (q.note || q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC };
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt };
   } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
     if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
 
 const fails = [];
-const line = (r) => r.err ? r.err : (r.mode || '-') + (r.k ? ' k ' + r.k : '') + (r.vr ? ' Vr ' + r.vr : '') +
+const line = (r) => r.err ? r.err : (r.way ? '[' + r.way + '] ' : '') + (r.mode || '-') + (r.k ? ' k ' + r.k : '') + (r.vr ? ' Vr ' + r.vr : '') +
   (r.lift ? ' | off at ' + r.lift.V.toFixed(1) + ' m/s' + (r.vsF ? ' (' + (r.lift.V / r.vsF).toFixed(2) + ' Vs)' : '') + ' in ' + Math.round(r.lift.al) + ' m, 15 m in ' + (r.d15 != null ? Math.round(r.d15) + ' m' : '-') : ' | not airborne') +
   ' | ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.touch ? ' | TOUCH ' + JSON.stringify(r.touch) : '') + (r.fall ? ' | FALL ' + JSON.stringify(r.fall) : '') + (r.lvl ? ' | LEVEL ' + JSON.stringify(r.lvl) : '') +
   (r.trC ? ' | over the tops: record ' + r.trC.m + ' m (at ' + r.trC.at + '), canopy map ' + r.tmC.m + ' m (at ' + r.tmC.at + ')' : '') +
@@ -190,7 +198,7 @@ if (SELF) {
 }
 
 for (const [name, card] of PLANES) {
-  for (const id of STRIPS) for (const [wn, w] of WINDS) {
+  for (const id of STRIPS) for (const [wn, w] of (ALONG.has(id) ? WINDS.concat(WINDS_A) : WINDS)) {
     if (HARD.has(id) && !HEAVY.has(name)) continue;   // (the same skip in every shard, before take: the partition holds)
     if ((ONLY_S && !ONLY_S.includes(id.split('>')[0])) || (ONLY_P && !ONLY_P.includes(name))) continue;   // (--strip= / --plane=, by hand or a probe: never with --shard)
     if (!SHD.take()) continue;

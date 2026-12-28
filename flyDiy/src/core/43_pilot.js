@@ -643,8 +643,8 @@ function makePilot(sim, def, world, opts) {
   // start end (the whole strip less the turn's spot - where a short take-off begins), with the slope, the surface and the wind along it:
   // 0 the normal take-off fits (less the field's reserve), 1 the STOL one does (and its tenth), 2 neither. Where the way the planner chose
   // (wind, slope, climb-out - dirAt) is 1 or 2 and the other way is strictly better, the other is taken (planDeparture, so the taxi, the
-  // skip's pose and the hold all follow it). The obstacles are NOT in it yet: the climb-out bound is under review (A0: no verdict leans on
-  // it until it is understood). An altiport keeps its one way (downhill), the water its own
+  // skip's pose and the hold all follow it) - and only over a climb-out today's planner calls clear (below; the plan's own climb-out bound is
+  // under review and is not used here - A0: no verdict leans on it until it is understood). An altiport keeps its one way (downhill), the water its own
   const wayRank = (fr, tD) => {
     const spot = pivRoom(), L = fr.len - spot, sx = fr.x - tD[0] * (fr.len / 2 - spot), sz = fr.z - tD[1] * (fr.len / 2 - spot);
     const o = sim.out || {}, hw = -((o.windX || 0) * tD[0] + (o.windZ || 0) * tD[1]);
@@ -660,7 +660,13 @@ function makePilot(sim, def, world, opts) {
     if (r0 === 0) return t;
     const tb = [-t[0], -t[1]], r1 = wayRank(fr, tb);
     if (r1 >= r0) return t;
-    if (!ap.waySaid) say('takeoff-way', 'the other way: ' + (r1 === 0 ? 'the normal take-off fits' : 'the short-field take-off fits') + ' from the far end (the slope and the wind along it), not the way chosen' + (r0 === 2 ? ' - nothing fits that way' : ''));
+    // ...AND ONLY OVER A CLIMB-OUT TODAY'S PLANNER CALLS CLEAR (A0 28 Dec: "choosing the far end without looking at what stands there could
+    // send a plane into trees or a hill that today's planner avoids"): the runway model's own climb-out gradient that way (its cone past the
+    // far end, siteScoreDirections' reqClimb) within the aeroplane's go-around climb (gammaGA, dirLim's) - the very test that picks the way
+    // today. A strip with no runway model has no such test: its way is not changed
+    const Mw = siteModelOf(fr), Dw = Mw && Mw.dir ? Mw.dir.find(D => D.u[0] * tb[0] + D.u[1] * tb[1] > 0) : null;
+    if (!Dw || !(Dw.reqClimb <= gammaGA())) return t;
+    if (!ap.waySaid) say('takeoff-way', 'the other way: ' + (r1 === 0 ? 'the normal take-off fits' : 'the short-field take-off fits') + ' from the far end (the slope and the wind along it, its climb-out clear), not the way chosen' + (r0 === 2 ? ' - nothing fits that way' : ''));
     ap.waySaid = true;
     return tb;
   };
