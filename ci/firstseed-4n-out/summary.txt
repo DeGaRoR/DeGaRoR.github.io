@@ -36,4 +36,5 @@ GAMEPREM | exit 0 | 16 s | GATE GAMEPREM: PASS;
 ACCEPT | exit 0 | 256 s | GATE ACCEPT: PASS;
 PODEDITOR | exit 0 | 17 s | GATE PODEDITOR: PASS;
 STORY | exit 0 | 3 s | GATE STORY: PASS;
+NAMES | exit 0 | 51 s | GATE NAMES: PASS;
 == FAIL rows, word for word
