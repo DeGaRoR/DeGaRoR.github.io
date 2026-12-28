@@ -1,0 +1,1 @@
+QUEUED rwysrc-2 on WORKER-10 (19:41Z 28 Dec): runs right after ws808-programs-1 (A0 REDS); its out goes to ci/rwysrc-2-out/.
