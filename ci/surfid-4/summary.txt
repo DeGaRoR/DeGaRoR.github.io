@@ -43,6 +43,12 @@ GND shed:builds/cessna172r_2026-11-08.json | shed read 389/389 (nodes read a fra
 NEG low5: doctored (0.05 m low) + marker low5
 NEG low5 MR: CAUGHT | NEG_LOW5 SUMMARY RED 2 of 2 sets
 NEG low50: doctored (0.5 m low) + marker low50
+NEG low50 TRAJ: NOT CAUGHT (exit 0), marker low50 x3 | 0 of 3 flights differ
+home:builds/cessna172r_2026-11-08.json: IDENTICAL 30900 frames, hash a1ee7f22614954ff | phases parked@0 DEPART@900 TAXI@901 STOP@9980 HOLD@10017 ROLL@10138 LIFTOFF@11166 CLIMB@12460 CROSSWIND@15029 DOWNWIND@17552 BASE@25469 FINAL@28308 | INFO ms after/before: parked 4.595/4.496 ms (900), DEPART 49.0
+home+soil:builds/cessna172r_2026-11-08.json: IDENTICAL 30900 frames, hash a1ee7f22614954ff | phases parked@0 DEPART@900 TAXI@901 STOP@9980 HOLD@10017 ROLL@10138 LIFTOFF@11166 CLIMB@12460 CROSSWIND@15029 DOWNWIND@17552 BASE@25469 FINAL@28308 | INFO ms after/before: parked 4.492/4.541 ms (900), DEPART
+home+wear:builds/cessna172r_2026-11-08.json: IDENTICAL 30900 frames, hash a1ee7f22614954ff | phases parked@0 DEPART@900 TAXI@901 STOP@9980 HOLD@10017 ROLL@10138 LIFTOFF@11166 CLIMB@12460 CROSSWIND@15029 DOWNWIND@17552 BASE@25469 FINAL@28308 | INFO ms after/before: parked 4.555/4.45 ms (900), DEPART 
+TRAJ SUMMARY IDENTICAL 3 of 3
+A's core restored (d4cddce3a02472df8e8701478755e56f3ba3d05c)
 
 == WORKER-3 meta:
 sha: 981fa1ac0744cd8db40f66769822487d5134e4ca
