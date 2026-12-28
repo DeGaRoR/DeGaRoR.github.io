@@ -1,10 +1,13 @@
-PARTIAL (careful seconds done; the referee, eqv, the row steps running) deform-ws681h-rc
+PARTIAL (careful + referee + DMGDETERMINISM's crashes + 2 gates done; eqv, the row steps running) deform-ws681h-rc
 HEAD 55611f7de3 parent 8d4fea48ed
 build base rc 0 12:18:36 solver 800480264ca2d2d7a41e5d820f4984bc8f1ec62c
 build H rc 0 12:18:41 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
   the committed core is H's fresh build (sources clean)
   careful base rc 0 12:22:42
   careful H rc 0 12:25:09
+  referee done 12:31:13
+  det done 12:39:04
+  gates ARMLOAD,FLATPOST rc 0 12:48:34
 == careful_base
 {"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"guardN":0,"h":"fda6b840","fin":true}
 {"plane":"DC-3","case":"land","y":9011,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"guardN":0,"h":"5166592b","fin":true}
@@ -31,3 +34,37 @@ build H rc 0 12:18:41 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
 {"plane":"Cub","case":"crash@12","y":8266,"b":39,"dents":0,"careful_s":1.07,"careful_ends_s":2.97,"guardN":60,"h":"56605948","fin":true}
 {"plane":"Cub","case":"crash@15","y":6814,"b":71,"dents":0,"careful_s":1.12,"careful_ends_s":3.52,"guardN":64,"h":"a04ea22a","fin":true}
 {"done":true}
+== referee (base -> H: the first differing step)
+cub/trunk25/0 base -> H: IDENTICAL  armed ref 284 / cand 51  ms 3879 / 3174
+cub/trunk25/1 base -> H: IDENTICAL  armed ref 284 / cand 48  ms 4094 / 3627
+cub/trunk0/0 base -> H: IDENTICAL  armed ref 285 / cand 285  ms 4803 / 4358
+cub/trunk0/1 base -> H: IDENTICAL  armed ref 285 / cand 196  ms 4108 / 3802
+metal/trunk0/0 base -> H: IDENTICAL  armed ref 287 / cand 287  ms 6512 / 6722
+metal/trunk0/1 base -> H: IDENTICAL  armed ref 288 / cand 288  ms 6905 / 6880
+metal/nosein base -> H: IDENTICAL  armed ref 239 / cand 52  ms 5206 / 3753
+softShell/flex base -> H: IDENTICAL  armed ref 774 / cand 232  ms 3202 / 2617
+c172/land/a base -> H: IDENTICAL  armed ref 7 / cand 7  ms 16206 / 15911
+c172/land/b base -> H: IDENTICAL  armed ref 3 / cand 3  ms 16232 / 16364
+c172/land/c base -> H: IDENTICAL  armed ref 26 / cand 22  ms 14977 / 14731
+cub/land/a base -> H: IDENTICAL  armed ref 0 / cand 0  ms 7866 / 7902
+cub/land/b base -> H: IDENTICAL  armed ref 3 / cand 3  ms 8006 / 8178
+cub/land/c base -> H: IDENTICAL  armed ref 0 / cand 0  ms 7478 / 7664
+dc3/land/a base -> H: IDENTICAL  armed ref 8 / cand 8  ms 17959 / 18277
+dc3/land/b base -> H: IDENTICAL  armed ref 3656 / cand 11  ms 27853 / 19760
+dc3/land/c base -> H: IDENTICAL  armed ref 3656 / cand 13  ms 26180 / 18273
+== DMGDETERMINISM's crashes (cert on), base -> H
+cub/taxi/on base -> H: IDENTICAL every frame (480), hash 01a9cb4758acf062
+cub/noseover/on base -> H: IDENTICAL every frame (360), hash bcea26cb3899473d
+cub/trunk0/on base -> H: IDENTICAL every frame (360), hash e98a055d9b5078ac
+cub/trunk25/on base -> H: IDENTICAL every frame (360), hash d465c0968e95d505
+jodel/taxi/on base -> H: IDENTICAL every frame (480), hash 3016e9419fd969a7
+jodel/noseover/on base -> H: IDENTICAL every frame (360), hash d0ff4f2e71eaf0d8
+jodel/trunk0/on base -> H: IDENTICAL every frame (360), hash 698de62e2f5cdd9f
+jodel/trunk25/on base -> H: IDENTICAL every frame (360), hash 1b4accb78be3acdf
+metal/taxi/on base -> H: IDENTICAL every frame (480), hash 36b21a93bd707873
+metal/noseover/on base -> H: IDENTICAL every frame (360), hash d8b91eaa9ab25f6d
+metal/trunk0/on base -> H: IDENTICAL every frame (360), hash 2789b85a9583bb38
+metal/trunk25/on base -> H: IDENTICAL every frame (360), hash 8d43ef740da205ed
+== gates
+GATE FLATPOST: PASS
+GATE ARMLOAD: PASS

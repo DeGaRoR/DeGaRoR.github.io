@@ -1,0 +1,68 @@
+[run_gates] 0/2 jobs done · running ARMLOAD 30 s, FLATPOST 30 s
+[run_gates] 0/2 jobs done · running ARMLOAD 60 s, FLATPOST 60 s
+[run_gates] 0/2 jobs done · running ARMLOAD 90 s, FLATPOST 90 s
+[run_gates] 0/2 jobs done · running ARMLOAD 120 s, FLATPOST 120 s
+[run_gates] 0/2 jobs done · running ARMLOAD 214 s, FLATPOST 214 s
+=== FLATPOST ===
+ok   Cub, crash + 30 s on the ground: the flat loop after the break 8087ece669531784, the old rule 8087ece669531784; the damage the same (30 breaks, 4189 yields, 25 floors)
+  ok   Cub, crash: the post passes live after the impact (floors + ties + tethers 50) - the case the rule is for
+         (ms a step over the 30 s: 1.89 new, 5.07 old - one run each, not a measurement)
+  ok   Cub, drop + 30 s on the ground: the flat loop after the break 03cf54ef873980c6, the old rule 03cf54ef873980c6; the damage the same (0 breaks, 152 yields, 0 floors)
+         (Cub, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 2.37 new, 5.27 old - one run each, not a measurement)
+  ok   Cessna 172, crash + 30 s on the ground: the flat loop after the break b503c4bc41ef5b96, the old rule b503c4bc41ef5b96; the damage the same (54 breaks, 15315 yields, 16 floors)
+  ok   Cessna 172, crash: the post passes live after the impact (floors + ties + tethers 36) - the case the rule is for
+         (ms a step over the 30 s: 5.02 new, 11.40 old - one run each, not a measurement)
+  ok   Cessna 172, drop + 30 s on the ground: the flat loop after the break 69957dcb586da229, the old rule 69957dcb586da229; the damage the same (10 breaks, 288 yields, 0 floors)
+         (Cessna 172, drop: floors + ties + tethers 0 after the impact)
+         (ms a step over the 30 s: 6.02 new, 58.91 old - one run each, not a measurement)
+  ok   beamBreak hands the rest of its frame back to the old loop (bmFlat = false)
+  ok   the flat loop runs under the post passes; params.flatPost false is the old rule
+GATE FLATPOST: PASS
+[run_gates] 1/2 jobs done · running ARMLOAD 244 s
+[run_gates] 1/2 jobs done · running ARMLOAD 274 s
+[run_gates] 1/2 jobs done · running ARMLOAD 304 s
+[run_gates] 1/2 jobs done · running ARMLOAD 334 s
+[run_gates] 1/2 jobs done · running ARMLOAD 364 s
+[run_gates] 1/2 jobs done · running ARMLOAD 394 s
+[run_gates] 1/2 jobs done · running ARMLOAD 424 s
+[run_gates] 1/2 jobs done · running ARMLOAD 454 s
+[run_gates] 1/2 jobs done · running ARMLOAD 484 s
+[run_gates] 1/2 jobs done · running ARMLOAD 514 s
+[run_gates] 1/2 jobs done · running ARMLOAD 544 s
+=== ARMLOAD ===
+ok   C172R (a) {sink:4.5,fwd:21.84246987012844,gap:0.02}: impact y241 b0, after 30 s y241 b0; every member new dc831a75a69b8bed / old dc831a75a69b8bed, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 6.16 / old 13.69, one run each; the mutant differs)
+  ok   C172R (b) {sink:7,fwd:18,gap:0.02}: impact y5214 b6, after 30 s y5214 b6; every member new c0e57d12aba90f66 / old c0e57d12aba90f66, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.54 / old 11.02, one run each; the mutant differs)
+  ok   C172R (c) {sink:7,fwd:0,gap:0.02}: impact y4782 b6, after 30 s y4782 b6; every member new 89e1805464aeb00b / old 89e1805464aeb00b, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.34 / old 10.79, one run each; the mutant differs)
+  ok   Cub (a) {sink:4.25,fwd:14.375656672173617,gap:0.02}: impact y48 b0, after 30 s y48 b0; every member new 8f77485e7bc19b45 / old 8f77485e7bc19b45, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 2.63 / old 5.68, one run each; the mutant differs)
+  ok   Cub (b) {sink:7,fwd:18,gap:0.02}: impact y1748 b17, after 30 s y1748 b17; every member new 0f6ed16f1d834268 / old 0f6ed16f1d834268, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 1.91 / old 4.84, one run each; the mutant differs)
+  ok   Cub (c) {sink:0,fwd:0,gap:1.5}: impact y1453 b16, after 30 s y1453 b16; every member new a2393944fbf94514 / old a2393944fbf94514, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 1.99 / old 4.76, one run each; the mutant differs)
+  ok   DC-3 (a) {sink:4.25,fwd:30.68511958589777,gap:0.02}: impact y0 b0, after 30 s y0 b0; every member new 266579224256c39e / old 266579224256c39e, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 0 of 1800; ms a step new 4.99 / old 5.88, one run each; the mutant the same)
+  ok   DC-3 (b) {sink:7,fwd:18,gap:0.02}: impact y9011 b33, after 30 s y9011 b33; every member new a1183c098106749f / old a1183c098106749f, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 4.94 / old 12.27, one run each; the mutant differs)
+  ok   DC-3 (c) {sink:7,fwd:0,gap:0.02}: impact y11363 b6, after 30 s y11363 b6; every member new d7d045610b5a7011 / old d7d045610b5a7011, the counts the same
+         (positions the same; armed frames over the 30 s new 0 / old 1800 of 1800; ms a step new 6.26 / old 18.82, one run each; the mutant differs)
+  ok   the rule bites: at most a tenth of the old rule's armed frames after the impact in 2 of the 2 cases that yielded and broke nothing
+  ok   never more armed frames than the old rule: 0 of 9 cases arm more
+  ok   the cases that broke: fewer armed frames than the old rule in 6 of 6 (at least half)
+  ok   the load pass holds it: with the arm fraction at 2 the members leave the old rule's in 8 of 9 cases
+  ok   armFrame: a yield or a dent arms every frame only under params.armOld
+  ok   the scrape arms while the node slides or closes on the ground
+  (ms a step after the impact, new / old: C172R a 6.16/13.69, C172R b 4.54/11.02, C172R c 4.34/10.79, Cub a 2.63/5.68, Cub b 1.91/4.84, Cub c 1.99/4.76, DC-3 a 4.99/5.88, DC-3 b 4.94/12.27, DC-3 c 6.26/18.82)
+(569.3 s)
+GATE ARMLOAD: PASS
+
+──────── summary ────────
+FLATPOST  PASS   237.8 s
+ARMLOAD   PASS   569.6 s
+total            807.4 s
+wall             569.6 s  (jobs 2)
+
+BATTERY: PASS

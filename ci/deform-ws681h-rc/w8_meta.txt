@@ -1,3 +1,7 @@
 job ws681h-rc-b (from * A0 REDS; WORKER-8, node only, own container, no helper)
 start 2026-12-28T12:18:30Z; ref claude/ci/ws681h-rc-1 55611f7de3285004843e4ed71fc98a62ace09c9f; HEAD 55611f7de3285004843e4ed71fc98a62ace09c9f; nproc 4; node v22.24.0
 cmd (repo root): bash ci_tools/deform-ws681a/run_hrc.sh; pushed: ci/deform-ws681h-rc/ (txt)
+FROZE ws681h-rc-b at 2026-12-28T12:41:16Z: 23305 25473
+25480
+25481
+RESUMED ws681h-rc-b at 2026-12-28T12:42:38Z (SIGCONT) after t287_done
