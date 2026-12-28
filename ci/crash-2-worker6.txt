@@ -1,0 +1,5 @@
+WORKER-6: SHA 968872cdff514d3ebacf55e5edd5732be5306082 (want 968872cdff514d3ebacf55e5edd5732be5306082; claude/ci/crash-2), a fresh detached worktree; B = 00b93f32f8, C = D = 1733560589e44754bae9bb5dd2d105f3f3f625cc (fetched by full SHA from GitHub)
+cmd, from the repo root: bash ci/crash1/run.sh "$PWD/ci/crash-2-out"  (builds A, B, C, D in their worktrees, never committed)
+ALONE on this worker: no other job, no other node process, from start to end
+the numbers: a 4 vCPU shared cloud box (4 cores, node v22.24.0); read A against B, run A B A B on the same box; no verdict here (not a gate: the brief refuses timing GATES)
+start 2026-12-28T15:08:07Z
