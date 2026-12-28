@@ -1,0 +1,1 @@
+QUEUED cabinfirst-3 on WORKER-10 (11:49Z 28 Dec): runs right after cabinfirst-2 ends (A0 REDS); its out goes to ci/cabinfirst-3-out/.
