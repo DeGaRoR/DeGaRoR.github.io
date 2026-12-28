@@ -10,9 +10,11 @@
 //   LOADED  as loaded, four plain builds: the third and the fourth are the same scene to the fingerprint (GATE DERIVED's,
 //           tools/perf/garage_lag_same.js FP) and the station (the join's gear.floats x / y) to the bit - the load's
 //           rules, kept (the hold, FLOATCG-FIX's pairs).
-//   EDITED  the float row fltZ moved +5 cm three ways - straight there (A), by way of +15 cm (B), straight there again
-//           after B (C): A, B and C are the same scene to the fingerprint and the same station to the bit, stood on the
-//           canon (CAGE_FLOAT.cgHow 'canon').
+//   TWICE   the float row fltZ moved +5 cm, built, and the same rows built once more: 0 objects differ (the derprobe's
+//           PLAIN against PLAIN2: 617 of 683 on master, list:27).
+//   EDITED  that move reached three ways - straight there (A), by way of +15 cm (B), straight there again after B (C):
+//           A, B and C are the same scene to the fingerprint and the same station to the bit, stood on the canon
+//           (CAGE_FLOAT.cgHow 'canon').
 //   node --max-old-space-size=6144 tools/_floatbits_check.js [--only <n,n>]     -> "GATE FLOATBITS: PASS|FAIL"
 // (fleet's WS-752, "saved twice = the same bits", is the same family: its rows may live here)
 'use strict';
@@ -69,6 +71,9 @@ const ok = (c, label) => { if (!c) fails++; console.log((c ? '  ok    ' : '  FAI
       // EDITED
       const v0 = +U.P[ROW] || 0, v1 = Math.round((v0 + STEP) * 1e6) / 1e6;
       await build(v1); await build(null); const A = look();
+      // TWICE (REDS 28 Dec, the derprobe's PLAIN against PLAIN2 - list:27 on master: 617 of 683 objects): the same P built once more
+      await build(null); const A2 = look();
+      ok(same(A, A2), 'list:' + card.n + ' edited: the same rows built twice are the same bits (' + diff(A, A2) + ' objects differ)');
       await build(Math.round((v1 + 2 * STEP) * 1e6) / 1e6); await build(v1); await build(null); const B = look();
       await build(null); const C = look();
       console.log('    edited ' + ROW + ' ' + v0 + ' -> ' + v1 + ': ' + fmt([A, B, C]) + '  scene #' + hash(C.fp.join('\n')));

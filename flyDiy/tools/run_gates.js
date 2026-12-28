@@ -1065,7 +1065,7 @@ const GATES = [
   { id: 'FLOATCG', file: '_floatcg_check.js', tier: 'core', shardAlone: true, wall: 1800 },
   // WS-784 (A0 + * Planes 28 Dec): a floatplane built twice is the same bits - every floatplane of the plane list, as loaded
   // (the third and fourth builds) and after an edit reached three ways (the canon); one editor page a card (~5 GB, alone)
-  { id: 'FLOATBITS', file: '_floatbits_check.js', tier: 'core', shardAlone: true, wall: 3600 },
+  { id: 'FLOATBITS', file: '_floatbits_check.js', tier: 'core', shardAlone: true, timeout: 7200_000, wall: 3600 },   // (11 pages ~3 min each: past run_gates' 30 min default)
   // 2026-09-03: what you SAVE is what is on the stand. The shelf's spec was
   // a cache of the editor that only a roll-out refreshed.
   { id: 'SAVE', file: '_save_check.js', tier: 'core' },
