@@ -22,3 +22,42 @@ COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, without it, what is
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
 COVERBLOCKS |   FAIL 13 lawn: the whole cells the same with and without, on the squares both hold  (0 squares, 0 differ)
 COVERBLOCKS |   FAIL 13b cover: after the turn the cells past the reach lie along the new nose only  (past the reach (9.7 cells): along the old nose 18 before the turn, 1 after; along the new 149; planted ahead 245)
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     1.0 s
+
+== WORKER-6: run_gates' own summary row for COVER, word for word
+COVER     PASS    61.6 s
+
+== WORKER-6: run_gates' own summary row for COVERBLOCKS, word for word
+COVERBLOCKS FAIL   918.5 s
+
+== WORKER-6: run_gates' own summary row for COVERBOOT, word for word
+COVERBOOT PASS   272.2 s
+
+== WORKER-6: run_gates' own summary row for COVERGROW, word for word
+COVERGROW PASS   552.3 s
+
+== WORKER-6: run_gates' own summary row for COVERIDLE, word for word
+COVERIDLE PASS     0.0 s
+
+== WORKER-6: run_gates' own summary row for FADES, word for word
+FADES     PASS     0.9 s
+
+== WORKER-6: run_gates' own summary row for GRASSSIDES, word for word
+GRASSSIDES PASS    13.8 s
+
+== WORKER-6: run_gates' own summary row for GREENGRASS, word for word
+GREENGRASS PASS    36.9 s
+
+== WORKER-6: run_gates' own summary row for LAWN, word for word
+LAWN      PASS    40.9 s
+
+== WORKER-6: run_gates' own summary row for ROCKS, word for word
+ROCKS     PASS    15.5 s
+
+== WORKER-6: run_gates' own summary row for TREEWALK, word for word
+TREEWALK  PASS   390.3 s
+
+== WORKER-6: not run here
+SKIPPED-TIMING ROCKMAP: dropped from this worktree's ci/cuts-1/gates.txt (a local edit, never committed) - row 5 judges a measured time (the mean plan of a live cell <= 1.5 ms, performance.now, _rockmap_check.js:92-95); timing gates are refused here, as before
