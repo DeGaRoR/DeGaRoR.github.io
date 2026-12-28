@@ -15,8 +15,8 @@
 //             thresholds (never in an approach) and in no other strip's box
 //   WAY       the composed way out (the site's taxiOut: the road's when `taxiOutVia` names one) starts at the stand and ends on
 //             the centreline, and its ground climbs or falls 4 % at most between 2 m steps (stand -> runway)
-//   COST      the parks' and aprons' paint (pavement.js polyGeometry: a 2 m grid over the shape and 13 m round it), counted:
-//             50 000 triangles at most over the island, 0 new textures (every draw is a strip look already drawn)
+//   COST      each park's and apron's paint (pavement.js polyGeometry: its finest 2 m grid over the shape and 13 m round it),
+//             6 000 triangles at most a strip; the island's sum printed; 0 new textures (every draw is a strip look already drawn)
 //   node tools/_parkclear_check.js [--verbose] [--selftest]   -> "GATE PARKCLEAR: PASS|FAIL"
 //   --selftest: the record with its parks put back to master's bare zones (no clearing, no surface, no level, no apron, no
 //   way) must go red on PARK, CLEAR and LEVEL; a park pushed onto its runway must go red on CLEARANCE
@@ -31,7 +31,7 @@ const PC = require(path.join(T, 'park_clear.js'));
 const PG = C.PREMISES_GEN || global.PREMISES_GEN;
 const FX = path.join(T, 'fixtures', 'island_jolene.json');
 const r1 = v => Math.round(v * 10) / 10, r2 = v => Math.round(v * 100) / 100;
-const TRI_MAX = 50000, GRADE_MAX = 0.02, WAY_GRADE = 0.04, GRID = 3, EDGE = 3;
+const TRI_PARK = 6000, GRADE_MAX = 0.02, WAY_GRADE = 0.04, GRID = 3, EDGE = 3;
 let nOk = 0, fails = 0;
 const ok = (c, name, note) => { if (c) nOk++; else fails++; if (!c || VERBOSE) console.log('  ' + (c ? 'ok  ' : 'FAIL') + ' ' + name + (note ? '  (' + note + ')' : '')); return c; };
 
@@ -94,7 +94,7 @@ function check(txt, tag, quiet) {
       K.name + ': nearest spot ' + r1(vMin) + ' m from the centreline (wants ' + r1(need) + '), ' + (uOut > 0.01 ? r1(uOut) + ' m past a threshold' : 'between the thresholds') + (inOther.length ? ', in ' + inOther.join(' ') : '')) && rows.clearance;
     // WAY (a strip with a stand: the composed site's way out)
     if (st) {
-      const cr = CR && CR.layers && CR.layers.runways ? CR.layers.runways.find(q => q.id === r.id) : null, site = cr && cr.site;
+      const site = C.siteOf(r.id);   // (the composed site, in the world: what the pilot and the placer read - TAXICLEAR's way)
       const sw = site && site.stand ? [site.stand.x, site.stand.z] : null, tx = site && Array.isArray(site.taxiOut) ? site.taxiOut : [];
       let good = !!(sw && tx.length), why = !sw ? 'no composed stand' : !tx.length ? 'no way out' : '';
       if (good) {
@@ -112,9 +112,13 @@ function check(txt, tag, quiet) {
     }
     // COST: the park's paint and its apron's
     const ap = (L.areas || []).find(a => a && a.id === 'pk_apron_' + r.id);
-    triSum += (P.draw ? tris(poly) : 0) + (ap && ap.poly && ap.props && ap.props.draw ? tris(ap.poly) : 0);
+    const tr = (P.draw ? tris(poly) : 0) + (ap && ap.poly && ap.props && ap.props.draw ? tris(ap.poly) : 0);
+    triSum += tr;
+    rows.cost = say(tr <= TRI_PARK, tag + r.id + ': COST - its park and apron paint ' + TRI_PARK + ' triangles at most at the finest grid', tr + ' triangles') && rows.cost;
   }
-  rows.cost = say(triSum <= TRI_MAX, tag + 'COST - the parks\' and aprons\' paint, ' + TRI_MAX + ' triangles at most over the island', triSum + ' triangles over ' + n + ' strips, 0 new textures');
+  // (the island's sum, printed: the pavement draws its polygons by distance - PL.res 2 / 4 / 8 / 16 m - so a view pays the finest
+  //  grid for the parks near it only; what a cell pays is the bench's, after Brutus-5)
+  console.log('  ' + tag + 'the parks\' and aprons\' paint: ' + triSum + ' triangles at the finest grid over ' + n + ' strips, 0 new textures');
   return { rows, n, triSum };
 }
 

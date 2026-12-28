@@ -39,6 +39,8 @@ const FEATHER = 12;         // m: the levelled ground blends into the slope arou
 const APRON_K = 2.5;        // the apron's length along the runway edge, in way widths
 const CUT_MAX = 2.5;        // m: the deepest cut or fill a SET-BACK park may ask (the stand's own place is never refused for it)
 const SETBACK_STEP = 2.5;   // m
+const SLIDE_STEP = 5, SLIDE_MAX = 60;   // m: how far a blocked park may slide along its strip
+const BANK = 0.25;          // the feather's steepest bank: a park cut or filled d m feathers over max(FEATHER, d / BANK) m
 // the strips the rule leaves alone, each with its reason (no other strip is written by name)
 const SKIP = {
   HOME: 'its parks stand on its own apron (af_m_park) and taxiways already',
@@ -81,9 +83,9 @@ function plan(PG, rec, W, opts) {
     // the park's spread along: the plane span either side of its spots, the margin, clamped between the thresholds
     const along = (us) => [Math.min(...us) - S / 2 - MARGIN, Math.max(...us) + S / 2 + MARGIN];
     const fit = (us) => { const [a, b] = along(us); let sh = 0; if (a < -half) sh = -half - a; if (b + sh > half) sh = half - b; return us.map(u => u + sh); };
-    const build = (vStand, spotSide) => {
-      let us = zs.length ? zs.map(s => toUV(+s.x, +s.z)[0]) : [u0];
-      if (!zs.length) for (let k = 1; k < SPOTS; k++) us.push(u0 + spotSide * k * (S + SPOT_GAP));
+    const build = (vStand, spotSide, shift) => {
+      let us = zs.length ? zs.map(s => toUV(+s.x, +s.z)[0] + shift) : [u0 + shift];
+      if (!zs.length) for (let k = 1; k < SPOTS; k++) us.push(u0 + shift + spotSide * k * (S + SPOT_GAP));
       us = fit(us);   // (the stand is the first spot: today's stand, shifted only if the park would reach past a threshold)
       const [ua, ub] = along(us), uc = (ua + ub) / 2, hw = (ub - ua) / 2, hd = Lp / 2 + MARGIN;
       const vNear = vStand - hd, gap = vNear - r.wid / 2;
@@ -94,6 +96,10 @@ function plan(PG, rec, W, opts) {
     const hC = u => { const q = toXZ(Math.max(-half, Math.min(half, u)), 0); return H(q[0], q[1]); };
     const levelAt = (u) => { const uq = Math.max(-half + 10, Math.min(half - 10, u)); let s = 0; for (let k = -3; k <= 3; k++) s += hC(uq + k);
       return { level: s / 7, slope: (hC(uq + 10) - hC(uq - 10)) / 20 }; };
+    // the roads that come within reach of this strip's parks (its box + 250 m), read once
+    const reach = PG.runwayBox(r, 250), rb = PG.polyBBox(reach);
+    const nearRoads = (L.roads || []).filter(ro => ro && Array.isArray(ro.pts) && ro.pts.length >= 2 && !/^pk_/.test(ro.id || ''))
+      .map(ro => ({ ro, ln: PG.roadLine(ro) })).filter(q => q.ln.some(p => p[0] >= rb.x0 && p[0] <= rb.x1 && p[1] >= rb.z0 && p[1] <= rb.z1) || q.ln.length > 1 && (() => { const b = PG.polyBBox(q.ln); return !(b.x1 < rb.x0 || b.x0 > rb.x1 || b.z1 < rb.z0 || b.z0 > rb.z1); })());
     // the ground the park and its apron ask to cut or fill, the water, the buildings, the roads, the other strips in them
     const blocks = (P) => {
       const why = [], lv = levelAt(P.uS); let cut = 0;
@@ -106,9 +112,8 @@ function plan(PG, rec, W, opts) {
       for (const s of L.sites || []) if (s && s.at && inPark(+s.at.x, +s.at.z, 10)) why.push('site ' + s.id);
       for (const q of others) for (const p of PG.runwayPlots(q)) if (!p.slip && inPark(+p.x, +p.z, 10)) why.push('hangar plot ' + p.id);
       for (const q of others) if (q !== r) { const B = PG.runwayBox(q, 0); for (let u = P.ua; u <= P.ub; u += 3) for (let v = P.vNear; v <= P.vStand + P.hd; v += 3) { const g = toXZ(u, sg * v); if (PG.inPoly(B, g[0], g[1])) { if (why.indexOf('runway ' + q.id) < 0) why.push('runway ' + q.id); u = Infinity; break; } } }
-      for (const ro of L.roads || []) {
-        if (!ro || !Array.isArray(ro.pts) || ro.pts.length < 2 || /^pk_/.test(ro.id || '')) continue;
-        const ln = PG.roadLine(ro), w2 = (+ro.w || 6) / 2;
+      for (const { ro, ln } of nearRoads) {
+        const w2 = (+ro.w || 6) / 2;
         let hit = false;
         for (let u = P.ua; u <= P.ub && !hit; u += 3) for (let v = P.vNear; v <= P.vStand + P.hd && !hit; v += 3) { const g = toXZ(u, sg * v); for (let i = 0; i + 1 < ln.length; i++) if (PG.distPtSeg(g[0], g[1], ln[i], ln[i + 1]) < w2) { hit = true; break; } }
         if (hit) why.push('road ' + ro.id);
@@ -123,19 +128,27 @@ function plan(PG, rec, W, opts) {
       for (let v = want; v > vStand0 + 1e-6; v -= SETBACK_STEP) tries.push({ v, setback: true });
     }
     tries.push({ v: vStand0, setback: false });
-    let P = null, B = null, note = [];
+    // (a park something stands in - a road, a building, a fuel drum - SLIDES along the strip, SLIDE_STEP m at a time up to SLIDE_MAX,
+    //  the second spot on either side; still blocked at today's place, it is written there and named: the user moves it by hand)
+    let P = null, B = null, note = [], first = null;
+    const shifts = [0]; for (let s = SLIDE_STEP; s <= SLIDE_MAX + 1e-6; s += SLIDE_STEP) shifts.push(s, -s);
     for (const t of tries) {
-      for (const side of [towardMid, -towardMid]) {
-        const Q = build(t.v, side), BQ = blocks(Q);
-        const okQ = !BQ.why.length && (!t.setback || BQ.cut <= CUT_MAX);
-        if (okQ || (!t.setback && side === -towardMid && !P)) { P = Q; B = BQ; if (!okQ) note.push('blocked: ' + BQ.why.join(', ')); if (t.setback) note.push('set back to ' + rr(Q.vNear - r.wid / 2, 1) + ' m from the edge'); break; }
+      for (const sh of shifts) {
+        for (const side of [towardMid, -towardMid]) {
+          const Q = build(t.v, side, sh), BQ = blocks(Q);
+          if (!first && !t.setback && sh === 0 && side === towardMid) first = [Q, BQ];
+          if (!BQ.why.length && (!t.setback || BQ.cut <= CUT_MAX)) { P = Q; B = BQ; if (t.setback) note.push('set back to ' + rr(Q.vNear - r.wid / 2, 1) + ' m from the edge'); if (sh) note.push('slid ' + rr(sh, 1) + ' m along'); break; }
+        }
+        if (P) break;
       }
       if (P) break;
     }
+    if (!P) { if (!first) first = (() => { const Q = build(vStand0, towardMid, 0); return [Q, blocks(Q)]; })(); [P, B] = first; note.push('blocked: ' + B.why.join(', ')); }
     const lv = B.lv, hdgDeg = Math.atan2(d[0], d[1]) * 180 / Math.PI;
     const look = r.look && r.look !== 'none' ? r.look : 'grass';
     const LK = PG.RUNWAY_LOOKS[look] || {};
-    const ramp = (u) => ({ kind: 'ramp', level: rr(lv.level + lv.slope * (u - P.uS), 3), slope: rr(lv.slope, 5), hdg: rr(hdgDeg, 3), falloff: FEATHER, abs: true });
+    const fall = Math.max(FEATHER, Math.ceil(B.cut / BANK));
+    const ramp = (u) => ({ kind: 'ramp', level: rr(lv.level + lv.slope * (u - P.uS), 3), slope: rr(lv.slope, 5), hdg: rr(hdgDeg, 3), falloff: fall, abs: true });
     // the park: the zone's own area, now a rect (hw along the strip, hd across: rectPoly's x along yaw = the strip's d)
     const pc = toXZ(P.uc, sg * P.vStand);
     const stand = toXZ(P.uS, sg * P.vStand);
