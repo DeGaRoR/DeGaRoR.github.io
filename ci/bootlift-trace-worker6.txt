@@ -1,2 +1,3 @@
 WORKER-6: SHA be21799aa0674f366422a2394b192e53d9901825 (want be21799aa0674f366422a2394b192e53d9901825; claude/garage-bootlift-trace-data) start 2026-12-28T21:17:35Z nproc 4 node v22.24.0
 cmd, from the repo root: bash ci/bootlift-trace/run.sh ci/bootlift-trace-out  (node only; no build in the job)
+end 2026-12-28T21:42:42Z; run.sh exit 0
