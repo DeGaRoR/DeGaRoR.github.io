@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T01:19:51Z (UTC)
+- updated: 2026-12-28T01:27:08Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
-- last progress: 01:19Z: planes-piper-fl-1: ROUNDTRIP PASS alone on both trees (the reds were OOM kills); BEFORE NOSELEG running since 00:51Z, then BEFORE DERIVED if it ends by 06:30Z. Next: rockprobe1 (A0), then savecyc-1 5/6
+- last progress: 01:27Z: planes-piper-fl-1: NOSELEG RED ON AFTER ONLY - BEFORE PASS; AFTER's one row: KEPT PA-28 Cherokee, reopened on the cowl, 2.22e-16 m off 'to the bit'. ROUNDTRIP PASS alone on both; AFTER DERIVED red list:27 only (list:109 ok). BEFORE DERIVED running since 01:22Z (~04:00Z). Next: rockprobe1, savecyc-1 5/6
 - queue: 0. planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING (see running job)
 0a. rockprobe1 (from * A0 REDS, World · rocks): bash ci/rockprobe1/run.sh "$PWD/out-rockprobe1" (59 gates one at a time, TREECRASH last) on claude/ci/rockprobe1 d3168cca3; out claude/ci-results-rockprobe1 (ci/rockprobe1-out/, pushed after every gate) - armed right after planes-piper-fl-1's DONE, before savecyc-1
 0b. savecyc-1 shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
