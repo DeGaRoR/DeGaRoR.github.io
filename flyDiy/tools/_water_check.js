@@ -461,6 +461,16 @@ console.log('\n3. THE LAWS');
         verdict(M.split === false && M.everyN === 1 && M.nth === 1
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
+      // IMPOSTOR TREES (tree 2, the user 27 Dec: "impostor trees" in the reflected world): the 3D trees (render_world's two makers tag userData.tree3d) out of
+      // the capture and the trees' near edge (WORLD.treeLod.near) at 0 for the capture alone, put back in its finally; OFF by default (?mirimp=1 = on)
+      { const M = W.mirror, rw = src('src/viewer/render_world.js');
+        verdict(M.impTrees === false && typeof M.impN === 'number'
+          && w.indexOf('if (MIR.impTrees && o.userData.tree3d) { MIR.impN++; return out(o, 4); }') >= 0
+          && w.indexOf('const TN = MIR.impTrees ? mirrorTreeNear() : null, tn0 = TN ? TN.value : 0; if (TN) TN.value = 0;') >= 0
+          && w.indexOf('try { renderer.render(scene, mc); } finally { if (TN) TN.value = tn0;') >= 0
+          && /MIR\.impTrees = \/\[\?&\]mirimp=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+          && (rw.match(/m\.userData\.tree3d = true;/g) || []).length === 2 && /treeLod: \{ near: uNear,/.test(rw),
+          'impostor trees: the 3D trees out of the mirror\'s capture and every far picture drawn from the eye out, the near edge put back after it (off by default, ?mirimp=1 = on)'); }
       // SUN-MIRROR (the user 26 Dec: 'pixel thing unacceptable' - the craft's shadow map cut the sun glint in squares): the directional lights' specular is lit
       // UNSHADOWED and dimmed by what the mirror sees on the reflected ray (the capture's scene against its sky, the hull's aeroplane), falling back to the
       // shadow by the mirror's weight (wCapK 0 = exactly the shadowed glint of before); the column's diffuse keeps the shadow; ON by default, ?sunmir=0 = before

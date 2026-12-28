@@ -6725,6 +6725,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         m.position.set(ox, 0, oz); if (m.updateMatrix) { m.matrixAutoUpdate = false; m.updateMatrix(); }   // static (PERF 2026-09-23, as the fill's)
         m.renderOrder = -1;   // occluders first (ORDER_NOTE)
         if (shadow) { m.castShadow = true; m.receiveShadow = true; }
+        m.userData.tree3d = true;   // (IMPOSTOR TREES, water.js: a 3D tree's mesh - the mirror's capture may draw its far picture instead)
         return m;
       };
       const hd = CHW * Math.SQRT1_2;        // chunk half-diagonal
@@ -7527,6 +7528,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               for (const pq of R.parts) {
                 if (unitMark() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
                 const m = new THREE.InstancedMesh(pq.geo, pq.mat, cnt[si]); m.renderOrder = -1;   // occluders first (ORDER_NOTE)
+                m.userData.tree3d = true;   // (IMPOSTOR TREES, water.js: the fill's 3D tree)
                 m.instanceMatrix = sh.im; m.instanceColor = sh.ic;   // G1200: the rung's parts share them (rungShared)
                 // THE FILL CASTS (W0c.17). "Canopies only - no trunks, no
                 // shadows" was the cone's rule, and the fill is the tree line
