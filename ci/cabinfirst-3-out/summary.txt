@@ -1,7 +1,10 @@
-RUNNING cabinfirst-3
+DONE ALL PASS cabinfirst-3
 JOB cabinfirst-3
 HEAD bdab2d9f205c06b8bb460dcfbee9d8c5698c4db5
 node v22.24.0 nproc 4 start 2026-12-28T12:16:44Z
+end 2026-12-28T12:21:51Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CABINFIRST | exit 0 | 301 s | GATE CABINFIRST: PASS;
 == FAIL rows, word for word
