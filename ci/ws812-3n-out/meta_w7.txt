@@ -1,0 +1,1 @@
+job ws812-3n (* A0 REDS); ref ea8938dc62e6d118cc636fcc71a4442ed85f53db (claude/ci/ws812-3); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws812-3n/run.sh "$PWD/out-ws812-3n" (read first, node only); one lane; WORKER-7 start 2026-12-28T22:23:16Z
