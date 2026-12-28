@@ -6,3 +6,9 @@ stand {"phase":"TAXI","steps":0,"obstN":null,"tkPairs":null,"armedN":0,"obst":""
 taxi  {"phase":"TAXI","steps":1202,"obstN":null,"tkPairs":null,"armedN":7,"obst":"","trunks25":6,"trunkNearest":21.3}
 armed share over 1200 frames: 0.006
 == tw_ski start 19:20:33
+exit 0 19:28:37
+go ok | boot 319.759 s | wall 483.134 s | worker {"phase":"live","reason":null,"live":true,"inline":null}
+stand {"phase":"TAXI","steps":0,"obstN":null,"tkPairs":null,"armedN":0,"obst":"item@14m(r24.2) item@15.6m(r24.2) item@19.5m(r22.8) prop@20.9m(r17.1) item@23.7m(r20.8) prop@23.9m(r17.1) item@28.9m(r27) item@40.6m(r70.8)","trunks25":0,"trunkNearest":null}
+taxi  {"phase":"TAXI","steps":1202,"obstN":null,"tkPairs":null,"armedN":1151,"obst":"item@30.7m(r22.8) item@32.1m(r24.2) item@70.9m(r70.8)","trunks25":26,"trunkNearest":15.6}
+armed share over 1200 frames: 0.958
+== w20 start 19:28:37
