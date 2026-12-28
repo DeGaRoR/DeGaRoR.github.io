@@ -1,1 +1,0 @@
-STOPPED ws785-2b (WORKER-8) at 19:22Z on A0's word: ws772-4 and the two ws808-programs jobs go before it (A0's message came after it had started: COMMITHYGIENE PASS and the build done, LINEUP in progress). It will be RERUN FROM THE START after them, on this branch.

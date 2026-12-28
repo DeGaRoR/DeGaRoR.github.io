@@ -1,6 +1,5 @@
 job ws785-2b (from * A0 REDS; WORKER-8, node only, own container, no helper)
-start 2026-12-28T19:17:44Z; ref claude/ci/ws785-2b 8ddd6725e91c56b73b3e3e6d5458654602d40f29; HEAD 8ddd6725e91c56b73b3e3e6d5458654602d40f29; master fetched 4d5ce1961a; nproc 4; node v22.24.0
+start 2026-12-28T19:36:20Z; ref claude/ci/ws785-2b 8ddd6725e91c56b73b3e3e6d5458654602d40f29; HEAD 8ddd6725e91c56b73b3e3e6d5458654602d40f29; master fetched 4d5ce1961a; nproc 4; node v22.24.0
 cmd (worktree root): bash ci/ws785-2b/run.sh "$PWD/out-ws785-2b"
-the owner's candidate 3; W8's clone is not shallow (git rev-parse --is-shallow-repository = false), so the full history COMMITHYGIENE reads is there
-W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU) the whole time
-STOPPED 2026-12-28T19:22:39Z for ws772-4, ws808-programs-b4, -b2 (A0); rerun from the start after
+the owner's candidate 3; RERUN FROM THE START (the first run was stopped at 19:2xZ, @ acf623eef, for ws772-4 and ws808-programs on A0's word); W8's clone is not shallow (git rev-parse --is-shallow-repository = false), so the full history COMMITHYGIENE reads is there
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
