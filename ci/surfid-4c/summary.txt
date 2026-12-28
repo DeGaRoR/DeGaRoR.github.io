@@ -3,3 +3,4 @@ B f307ca888b682fc253dfd591af3c0f96196cce99
 build A exit 0
 build B exit 0
 FLOAT A1: hash ae250af3a69f2dcf | ms {"afloat":{"n":300,"med":13.526},"taxi":{"n":2700,"med":18.852}} | gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} | groundMaxRect {"calls":3000,"usPerCall":19540.71,"msTotal":58622.1,"areaM2":34896389.5}
+FLOAT B1: hash ae250af3a69f2dcf | ms {"afloat":{"n":300,"med":10.721},"taxi":{"n":2700,"med":11.146}} | gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} | groundMaxRect {"calls":3000,"usPerCall":13124.91,"msTotal":39374.7,"areaM2":34896389.5}
