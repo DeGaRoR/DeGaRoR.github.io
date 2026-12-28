@@ -1,0 +1,3 @@
+WORKER-6: SHA 8b446cf1e9cfc591fac9c187e48bf534b321ca0c (want 8b446cf1e9cfc591fac9c187e48bf534b321ca0c; claude/ci/glare2), a fresh detached worktree
+cmd, from the repo root: bash ci/glare2-a/run.sh "$PWD/out-glare2-a"; out-glare2-a/ copied here after every gate
+start 2026-12-28T12:28:20Z
