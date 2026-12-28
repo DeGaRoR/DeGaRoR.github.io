@@ -279,6 +279,12 @@ const DOORS = {
     // (GAUGECULL, WS-299: GATE GAUGECULL boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain)
     '_gaugecull_check',
+    // (GLARE-SEAT, World 28 Dec; declared on A0's word, JOINPARITY red on the 933949d592 release: GATE GLARESEAT's S4 boots the page
+    // under node (_page_node.js) with each validated file as its autosave (flydiy.wip) and counts the glare rays from the cockpit
+    // eye the page's OWN load door made of it - GAUGECULL's and CABINFAR's case. Through _load_build the page would be handed an
+    // already-joined spec and join it again: not the file through the page's door any more. Its node rows (S1-S3) load
+    // sky_glare.js and three alone, no card. Never flown)
+    '_glareseat_check',
     // (NOSELEG, b01 26 Dec: GATE NOSELEG boots the page under node (_page_node.js) with the file as its autosave (flydiy.wip) -
     // the page's own load chain - and judges the gear layer it draws, its save opened again the same way; never flown)
     '_noseleg_check'],
