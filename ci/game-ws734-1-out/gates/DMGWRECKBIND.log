@@ -1,0 +1,46 @@
+=== DMGWRECKBIND ===
+--- shard 0/3 (507.1 s) ---
+== GATE DMGWRECKBIND: the wreck's binding and queue pictures (WS-734) [shard 0/3] ==
+  (the Cub-page: 255 s, exit 0)
+  (the Cub-worker: 252 s, exit 0)
+  ok   the Cub, the binding on the page: the crash flown, the wall's binding done (110 pictures), no page error
+  ok   the Cub, on the page: C3's shell scan = the cube scan, bit for bit (cube 1973930440, shell 1973930440, shell 1973930440, cube 1973930440)
+  ok   the Cub, the binding on its own thread: the crash flown, the wall's binding done (84 pictures), no page error
+  ok   the Cub, on its own thread: C3's shell scan = the cube scan, bit for bit (cube 1973930440, shell 1973930440, shell 1973930440, cube 1973930440)
+  ok   the Cub: C4's worker answered (got 1, fell 0)
+  ok   the Cub: the binding the game kept is the same bits on the page and on the worker (1973930440 / 1973930440)
+  6/6 checks
+GATE DMGWRECKBIND: PASS
+[stderr]
+SHARD 0/3: 1 of 3 heavy jobs
+--- shard 1/3 (680.6 s) ---
+== GATE DMGWRECKBIND: the wreck's binding and queue pictures (WS-734) [shard 1/3] ==
+  (the DC-3-page: 364 s, exit 0)
+  (the DC-3-worker: 317 s, exit 0)
+  ok   the DC-3, the binding on the page: the crash flown, the wall's binding done (161 pictures), no page error
+  ok   the DC-3, on the page: C3's shell scan = the cube scan, bit for bit (cube 1849046040, shell 1849046040, shell 1849046040, cube 1849046040)
+  ok   the DC-3, the binding on its own thread: the crash flown, the wall's binding done (74 pictures), no page error
+  ok   the DC-3, on its own thread: C3's shell scan = the cube scan, bit for bit (cube 1849046040, shell 1849046040, shell 1849046040, cube 1849046040)
+  ok   the DC-3: C4's worker answered (got 1, fell 0)
+  ok   the DC-3: the binding the game kept is the same bits on the page and on the worker (1849046040 / 1849046040)
+  6/6 checks
+GATE DMGWRECKBIND: PASS
+[stderr]
+SHARD 1/3: 1 of 3 heavy jobs
+--- shard 2/3 (309.8 s) ---
+== GATE DMGWRECKBIND: the wreck's binding and queue pictures (WS-734) [shard 2/3] ==
+  (cub-queue: 310 s, exit 0)
+  FAIL the Cub's queue pictures: the crash flown, the three moments reached, no page error (+1 s, +5 s)
+  FAIL at +1 s: what a queue picture keeps is a whole pose (266.434 mm against 244.689 mm between two whole poses, + 0.05; 342 meshes)
+  FAIL at +5 s: what a queue picture keeps is a whole pose (82.927 mm against 59.249 mm between two whole poses, + 0.05; 342 meshes)
+  0/3 checks
+GATE DMGWRECKBIND: FAIL
+[stderr]
+SHARD 2/3: 1 of 3 heavy jobs
+(exit code 1)
+
+──────── summary ────────
+DMGWRECKBIND FAIL   680.6 s  [3 shards]
+total            680.6 s
+
+BATTERY: FAIL — never deliver red.
