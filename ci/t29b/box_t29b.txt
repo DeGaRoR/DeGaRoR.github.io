@@ -1,0 +1,84 @@
+# BOX set for t29b (claude/a0assist/t29b-src 31ad2e1cfa; run on claude/a0assist/t29b-built once pushed): box_c28's 74 + the 4 new page gates (BOOTSTALL HBCLEAR HBENDS XRAYLATE) = 78.
+# FIRST = the gate file names a file t29b changed vs 4d5 or loads the page/garage/handbook (app.js boot.js garage.js handbook/* plane_lists fiches via the build); later = none of them. wall = run_gates' own wall estimate (box), s.
+# The cloud (W1 SwiftShader + node workers) runs these too as an early read; the box run is the one A0 counts for the timing/GPU rows.
+FIRST ASSETS tools/_asset_check.js wall 20 s reads: app.js
+FIRST BENCHTIME tools/_benchtime_check.js wall 120 s reads: app.js
+FIRST BETA tools/_beta_check.js wall 900 s reads: garage.js,index.html,plane_lists
+FIRST BOOTSTALL tools/_bootstall_check.js wall 900 s reads: boot.js,dev.html,served
+FIRST CANDIDATES tools/_candidates_check.js wall 300 s reads: garage.js,plane_lists
+FIRST CARDS tools/_cards_check.js wall 20 s reads: app.js,dev.html,handbook,index.html
+FIRST CLIMATE tools/test_climate.js wall ? s reads: app.js
+FIRST CLOUDSOFT tools/_cloudsoft_check.js wall 1200 s reads: index.html,page_rig,served
+FIRST CRASHCAM tools/_crashcam_check.js wall 5 s reads: app.js
+FIRST DEPOSITCOST tools/_depositcost_check.js wall 10 s reads: app.js
+FIRST DMGCERTCOST tools/_dmg_certcost_check.js wall 300 s reads: app.js
+FIRST DMGDETERMINISM tools/_dmg_determinism_check.js wall 1800 s reads: index.html
+FIRST DMGFPS tools/_dmgfps_check.js wall 400 s reads: app.js
+FIRST DMGGLASS tools/_dmg_glass_check.js wall 400 s reads: app.js
+FIRST DMGPAGEW tools/_dmg_page_worker_check.js wall 150 s reads: _page_,app.js,dev.html
+FIRST DMGSCUFF tools/_dmg_scuff_check.js wall 120 s reads: app.js
+FIRST DMGSKINGPU tools/_dmg_skingpu_check.js wall 240 s reads: app.js
+FIRST DRIVE-TRIP tools/_drive_trip_check.js wall 25 s reads: app.js,boot.js
+FIRST DUST tools/_dust_check.js wall ? s reads: app.js
+FIRST FLIGHTREC tools/_flightrec_check.js wall ? s reads: app.js
+FIRST FLOATDUP tools/_floatdup_check.js wall 300 s reads: app.js,dev.html,served
+FIRST FLYTANK tools/_flytank_check.js wall 3600 s reads: _page_,app.js
+FIRST FRAMECOST tools/_framecost_check.js wall 180 s reads: _page_,app.js,boot.js,dev.html
+FIRST GARAGEBUGS tools/_garagebugs_check.js wall 60 s reads: app.js
+FIRST GARAGEBUGS-PAGE tools/_garagebugs_check.js wall 720 s reads: app.js
+FIRST GARAGERES tools/_garageres_check.js wall 600 s reads: _page_,app.js
+FIRST HANDBOOK tools/_handbook_check.js wall 40 s reads: boot.js,handbook,index.html
+FIRST HBCLEAR tools/_hbclear_check.js wall 300 s reads: dev.html,handbook,served
+FIRST HBENDS tools/_hbends_check.js wall 300 s reads: dev.html,handbook,served
+FIRST HBPHONE tools/_hbphone_check.js wall 900 s reads: handbook,index.html,page_rig
+FIRST HONESTY tools/_honesty_check.js wall 40 s reads: app.js
+FIRST HOUSEWORKER tools/_houseworker_check.js wall 520 s reads: _page_,boot.js
+FIRST IMPSHARE tools/_impshare_check.js wall 1200 s reads: page_rig
+FIRST INSTANT tools/_instant_check.js wall 1400 s reads: _page_,app.js
+FIRST JOINPARITY tools/_joinparity_check.js wall 60 s reads: _page_,dev.html,garage.js,page_rig
+FIRST LAZY tools/_lazy_check.js wall 360 s reads: app.js,boot.js,dev.html,handbook,index.html,served
+FIRST MATONCE tools/_matonce_check.js wall ? s reads: app.js
+FIRST MEDIA tools/_media_check.js wall ? s reads: app.js,boot.js,dev.html,fiches,handbook,index.html,plane_lists,served
+FIRST NACLAG tools/_naclag_check.js wall 120 s reads: _page_
+FIRST NOCONES tools/_nocones_check.js wall 1200 s reads: index.html,page_rig,served
+FIRST PAVEXACT tools/_pavexact_check.js wall 300 s reads: _page_
+FIRST PHONETAP tools/_phonetap_check.js wall 600 s reads: index.html,page_rig,plane_lists
+FIRST PLANETHUMB tools/_plane_thumb_check.js wall 2 s reads: app.js,garage.js
+FIRST PREMISES tools/_premises_check.js wall ? s reads: app.js,boot.js
+FIRST RETRACT tools/_retract_check.js wall 600 s reads: app.js,handbook
+FIRST ROCKMAP tools/_rockmap_check.js wall 1200 s reads: _page_
+FIRST ROUNDTRIP tools/_roundtrip_check.js wall 800 s reads: _page_,app.js,dev.html
+FIRST SHEETWORKER tools/_sheetworker_check.js wall 150 s reads: _page_,app.js,dev.html,index.html
+FIRST SINKVIS tools/_sinkvis_check.js wall 10 s reads: app.js
+FIRST SNOWMUDFX tools/_snowmud_fx_check.js wall 10 s reads: app.js
+FIRST TANKTAIL tools/_tanktail_check.js wall 60 s reads: index.html
+FIRST TESTFIELD tools/_testfield_check.js wall 180 s reads: boot.js
+FIRST TOW tools/_tow_check.js wall 1800 s reads: app.js
+FIRST UISMOKE tools/test_ui_smoke.js wall 220 s reads: app.js,boot.js,fiches,garage.js,index.html,served
+FIRST UISMOKE-PHONE tools/test_ui_smoke.js wall 60 s reads: app.js,boot.js,fiches,garage.js,index.html,served
+FIRST UISMOKE-PHONEFLY tools/test_ui_smoke.js wall 120 s reads: app.js,boot.js,fiches,garage.js,index.html,served
+FIRST UPDATE tools/_update_check.js wall 5 s reads: app.js,dev.html,garage.js,index.html,served
+FIRST WEARTAB tools/_wear_tab_check.js wall 5 s reads: app.js,garage.js
+FIRST XRAYLATE tools/_xraylate_check.js wall 1500 s reads: app.js,dev.html,served
+later BIOME tools/test_biome.js wall ? s 
+later COOKWAIT tools/_cookwait_check.js wall ? s 
+later CREWLOAD tools/_crewload_check.js wall 25 s 
+later DMGCERT tools/_dmg_cert_check.js wall 240 s 
+later DRAGROWS tools/_dragrows_check.js wall 60 s 
+later EDBUGS tools/_edbugs_check.js wall ? s 
+later GARAGETAPS tools/_garagetaps_check.js wall 300 s 
+later GEAR tools/_gear_check.js wall ? s 
+later GFXLOOK tools/_gfxlook_check.js wall 10 s 
+later HYDRODYN tools/_hydro_check.js wall ? s 
+later INSTANTREL tools/_instant_rel_check.js wall 900 s 
+later LOOKS tools/_looks_check.js wall ? s 
+later MICRO tools/_micro_check.js wall 60 s 
+later PAVEMENT tools/_pavement_check.js wall ? s 
+later PILOT tools/test_pilot.js wall 1200 s 
+later PILOTPAGE tools/_pilotpage_check.js wall 2400 s 
+later PRECISE tools/_precise_check.js wall 120 s 
+later REALBAND tools/_realband_check.js wall 300 s 
+later TUTORFLY tools/_tutorfly_check.js wall 2400 s 
+# one line for run_gates_long, FIRST group then later:
+--only=ASSETS,BENCHTIME,BETA,BOOTSTALL,CANDIDATES,CARDS,CLIMATE,CLOUDSOFT,CRASHCAM,DEPOSITCOST,DMGCERTCOST,DMGDETERMINISM,DMGFPS,DMGGLASS,DMGPAGEW,DMGSCUFF,DMGSKINGPU,DRIVE-TRIP,DUST,FLIGHTREC,FLOATDUP,FLYTANK,FRAMECOST,GARAGEBUGS,GARAGEBUGS-PAGE,GARAGERES,HANDBOOK,HBCLEAR,HBENDS,HBPHONE,HONESTY,HOUSEWORKER,IMPSHARE,INSTANT,JOINPARITY,LAZY,MATONCE,MEDIA,NACLAG,NOCONES,PAVEXACT,PHONETAP,PLANETHUMB,PREMISES,RETRACT,ROCKMAP,ROUNDTRIP,SHEETWORKER,SINKVIS,SNOWMUDFX,TANKTAIL,TESTFIELD,TOW,UISMOKE,UISMOKE-PHONE,UISMOKE-PHONEFLY,UPDATE,WEARTAB,XRAYLATE
+--only=BIOME,COOKWAIT,CREWLOAD,DMGCERT,DRAGROWS,EDBUGS,GARAGETAPS,GEAR,GFXLOOK,HYDRODYN,INSTANTREL,LOOKS,MICRO,PAVEMENT,PILOT,PILOTPAGE,PRECISE,REALBAND,TUTORFLY
