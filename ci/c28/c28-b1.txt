@@ -1,0 +1,15 @@
+# JOB c28-b1 (W1, cloud Chromium): the release's browser gates that passed on a cloud Chromium since Brutus-4 (A0 28 Dec, box cpu_token refuses browser gates); short first, each alone, ref=f408d481e1
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # an uncommitted 3 h-timer copy, made the same way on every worker; never committed
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CARDS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGLASS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PRECISE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HBPHONE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS-PAGE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BETA
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDETERMINISM
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
