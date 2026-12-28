@@ -698,6 +698,10 @@ const GATES = [
   { id: 'FRAMECOST', file: '_framecost_check.js', tier: 'core', weight: 2, wall: 180 },
   // CABIN-FAR (WS-299): the cabin simplified outside the cockpit; the cockpit view draws what it did (node pages, on and ?cabinfar=0)
   { id: 'CABINFAR', file: '_cabinfar_check.js', tier: 'core', weight: 2, wall: 600 },
+  // STILL-MERGE (WS-771 part 1, A0 28 Dec): the still airframe is one draw per look (scuffMat's one copy per source material,
+  // G576's fold) on the DC-3-alike, the C172 and the Twin Otter v2; the same triangles by material whole and wrecked, no new
+  // program, and the copy per bucket (?scuffpool=0) caught (node pages, two at a time)
+  { id: 'STILLMERGE', file: '_stillmerge_check.js', tier: 'core', weight: 2, wall: 900 },
   // GLARE-SEAT (A0 27 Dec, the user's first subject - performance): from the seat, and with the glare off, the glare casts no ray (its pair walked the cabin: +7 ms a cockpit frame); the module in a vm, a mutant, five aeroplanes' pages
   { id: 'GLARESEAT', file: '_glareseat_check.js', tier: 'core', weight: 2, wall: 900 },
   // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)

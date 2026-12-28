@@ -3701,9 +3701,24 @@
     // views leave the graph. With the layer off nothing here runs: no copy, no attribute, no program (scuffMat returns
     // the material it was given)
     const SCUFF = data.cage ? scuffFor(curDef) : null;
+    // WS-771 part 1 (SCUFF-POOL, A0 28 Dec): ONE SCUFFED COPY PER SOURCE MATERIAL AND KIND, for this build. AEROSKIN
+    // pools its materials on LOOK (aeroskin.js's key: finish, side, flip, class, every dial), so two sections that look
+    // alike are one material - and G576's still merge folds the buckets of one material into one draw. A copy per BUCKET
+    // (as since the damage went on by default, 18 Oct) gave every bucket its own uuid and the merge folded nothing: the
+    // DC-3-alike's 157 skin draws. The copy carries nothing of its bucket (its class is its finish's, its records are
+    // per vertex: aDmg / aDmgD), so the buckets of one look share it, as they shared the pooled material before.
+    // ?scuffpool=0 is the copy per bucket, for an A/B
+    const SCUFF_POOL = LABQ('scuffpool=0') ? null : new Map();
     const scuffMat = (m, kind) => {
       if (!SCUFF || !m || !m.isMaterial || (m.userData && m.userData.aeroInside)) return m;
       const k = kind || (m.userData && m.userData.aeroFinish === 'glass' ? 'glass' : 'live');
+      const pk = SCUFF_POOL && SCUFF_POOL.get(m), hit = pk && pk[k];
+      if (hit) return hit;
+      const c = scuffCopy(m, k);
+      if (SCUFF_POOL) { const e = pk || {}; e[k] = c; if (!pk) SCUFF_POOL.set(m, e); }
+      return c;
+    };
+    const scuffCopy = (m, k) => {
       const ud = m.userData; m.userData = {};
       let c; try { c = new m.constructor(); c.copy(m); } finally { m.userData = ud; }
       const scClass = SCUFF.S.OPT.specialize && k === 'live' ? SCUFF.S.clsOf(ud && ud.aeroFinish || '') : -1;
