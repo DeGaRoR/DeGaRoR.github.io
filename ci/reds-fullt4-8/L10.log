@@ -1,0 +1,12 @@
+=== RECDIVERGE ===
+kicked node {"node":28,"tag":"TPB","t":0}; the recorder on; events flight, diverged
+PASS 1 ENDING: the flight ended "sim-diverged" (sim-diverged)
+PASS 2 FLIGHT: the log has the flight - {"key":"gen","name":"Piper Cub","reg":"F-BCUB","v":10,"hash":"bcda9307","chars":24291,"stock":false}
+PASS 3 DIVERGED: the log says what diverged - {"name":"Piper Cub","fault":{"why":"speed","node":28,"v":582.9172901439914,"t":0.016666666666666677,"tag":"TPB"},"firstNaN":null}
+GATE RECDIVERGE: PASS
+
+──────── summary ────────
+RECDIVERGE PASS   289.4 s
+total            289.4 s
+
+BATTERY: PASS

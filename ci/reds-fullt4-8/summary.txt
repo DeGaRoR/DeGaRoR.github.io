@@ -1,4 +1,4 @@
-RUNNING REDS FULL T4 8 (so far: PASS 28 / FAIL 6 / NO VERDICT 1 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
+RUNNING REDS FULL T4 8 (so far: PASS 29 / FAIL 6 / NO VERDICT 1 / SKIPPED-BROWSER 0 / SKIPPED-VOID (4b) 9)
 reds-fullt4-8 (A0 REDS, physics-trial-4): ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (claude/physics-trial-4; SOURCES ONLY: built here, testing only, never committed); lists claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-8.txt (rules: fullt4/README.txt), every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; SKIPPED-VOID (4b), not run (A0 REDS 16:10Z, A0's order: every gate that flies the autopilot is VOID on trial-4 and runs on trial-4b; the 75-id list): DESIGNSIM, POD, SKISFLY, PILOT, ENGCONFIG, ONEWAYLAND, HOTHIGH, DMGPLOUGH, ROLLANIM; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L14.log (one per line), R_<gate>.log (retries).
 LINE 1/15 start 20:41:04: node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -22,6 +22,10 @@ LINE 8/15 start 20:32:22: node tools/run_gates_long.js --no-build --jobs=2 --ver
 PAUSED in line 8 of 15 for A0 Assist's garage-picfresh-1d (20:39:43); line 8 runs again
 LINE 8/15 start 21:01:50: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TERRAINMATCH,PREMCOOK,DMGNOSE   # SKIPPED-VOID (4b): SKISFLY
 LINE 8 exit 1 | memory kills 0 | GATE lines: 3
+LINE 9/15 start 21:21:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
+PAUSED in line 9 of 15 for reds-rrf-4 (21:28:01); line 9 runs again
+LINE 10/15 start 12:22:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+LINE 10 exit 0 | memory kills 0 | GATE lines: 1
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   CARDNAME         PASS
@@ -99,7 +103,7 @@ LINE 8 exit 1 | memory kills 0 | GATE lines: 3
   PREMCOOK         PASS
   DMGNOSE          PASS
   PARKED           NOT RUN YET
-  RECDIVERGE       NOT RUN YET
+  RECDIVERGE       PASS
   DMGCOMPOSITE     NOT RUN YET
   MAPBAKE          NOT RUN YET
   GREENGRASS       NOT RUN YET

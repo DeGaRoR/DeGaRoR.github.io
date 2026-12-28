@@ -22,3 +22,5 @@ LINE 8/15 start 21:01:50: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 8 exit 1 | memory kills 0 | GATE lines: 3
 LINE 9/15 start 21:21:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PARKED
 PAUSED in line 9 of 15 for reds-rrf-4 (21:28:01); line 9 runs again
+LINE 10/15 start 12:22:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RECDIVERGE
+LINE 10 exit 0 | memory kills 0 | GATE lines: 1
