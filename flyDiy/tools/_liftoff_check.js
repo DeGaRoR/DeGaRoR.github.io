@@ -107,14 +107,14 @@ function fly(card, id, wind, old, patch, mid) {
     const wayS = (tx * Math.cos(a.hdg) + tz * Math.sin(a.hdg)) > 0 ? '+hdg' : '-hdg';
     const fallPct = 100 * (W.terrainH(a.x - tx * a.len / 2, a.z - tz * a.len / 2) - W.terrainH(a.x + tx * a.len / 2, a.z + tz * a.len / 2)) / a.len;
     const wayTxt = wayS + ' (' + (fallPct >= 0 ? 'down ' : 'up ') + Math.abs(fallPct).toFixed(1) + ' %)';
-    let airT = 0, rollLeft = null, trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
+    let prof = {}, liftAgl = null, maxPit = -Infinity, minV = Infinity, airT = 0, rollLeft = null, trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
     for (let s = 0; s < 150 * 60; s++) {
       ap.update(1 / 60); sim.step(1 / 60);
       const t = s / 60, c = sim.cgPos(), v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
       if (ap.phase === 'ROLL' && !p0) { p0 = [c[0], c[2]]; h0 = c[1]; rollLeft = a.len / 2 - ((c[0] - a.x) * tx + (c[2] - a.z) * tz); }
       const al = p0 ? (c[0] - p0[0]) * tx + (c[2] - p0[1]) * tz : 0;
-      if (!lift && ap.phase === 'LIFTOFF') lift = { t, V, al, h: c[1] };
+      if (!lift && ap.phase === 'LIFTOFF') { lift = { t, V, al, h: c[1] }; liftAgl = c[1] - W.terrainH(c[0], c[2]); }
       if (lift) {
         const onG = sim.wheelsOnGround();
         // OFF = airborne half a second without a break (the pilot's own selfOff law): a wheel still settling at the rotation is not a
@@ -123,6 +123,14 @@ function fly(card, id, wind, old, patch, mid) {
         if (!off && airT >= 0.5) off = true;
         if (off && onG > 0 && !touch) touch = { t: +(t - lift.t).toFixed(1), V: +V.toFixed(1) };
         if (off && c[1] > peak) peak = c[1];
+        // PROFILE (A0 28 Dec: what the user would notice): the height over the ground 100 / 200 / 300 m past the lift-off (over the CG's at
+        // the lift-off), the highest nose angle and the lowest speed in the first 30 s airborne
+        if (off) {
+          const xA_ = sim.axes()[0], pit = Math.asin(Math.max(-1, Math.min(1, -xA_[1])));
+          if (t - lift.t < 30) { if (pit > maxPit) maxPit = pit; if (V < minV) minV = V; }
+          const dA = al - lift.al, hg = c[1] - W.terrainH(c[0], c[2]) - liftAgl;
+          for (const k of [100, 200, 300]) if (prof[k] == null && dA >= k) prof[k] = +hg.toFixed(1);
+        }
         if (off && !fall && c[1] < peak - 0.3) fall = { t: +(t - lift.t).toFixed(1), h: +(c[1] - h0).toFixed(1), by: +(peak - c[1]).toFixed(2) };
         if (d15 == null && c[1] - h0 >= 15) d15 = al;
         // THE TREES UNDER THE CLIMB-OUT (A0 28 Dec, w14): the CG over the tallest top within 15 m - the record (the woodland, houses, props)
@@ -149,7 +157,7 @@ function fly(card, id, wind, old, patch, mid) {
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const back = (ap.report.verdicts || []).some(q => q.code === 'backtrack');
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff|takeoff-way/.test(q.code)).map(q => q.code + ': ' + (q.note || q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft };
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft, prof, maxPitDeg: isFinite(maxPit) ? +(maxPit * 57.3).toFixed(1) : null, minVs: isFinite(minV) && vsF ? +(minV / vsF).toFixed(2) : null };
   } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
     if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
@@ -212,6 +220,23 @@ if (process.argv.includes('--plateau')) {
     }
   }
   console.log('GATE LIFTOFF (plateau): DONE');
+  process.exit(0);
+}
+
+// --profile (A0 28 Dec, for the user's table; not a row): the C172, the Cub, the DC-3 and the PC-6 at HOME, w9 and w15, calm, the old
+// law against the new: the height 100 / 200 / 300 m past the lift-off, 15 m at, the highest nose angle and the lowest V / Vs in the
+// first 30 s airborne (Vs in the take-off flap: the flaps come up later, so the margin is read early), any second touch, the end
+if (process.argv.includes('--profile')) {
+  const PP = [['C172', 'builds/cessna172r_2026-11-08.json'], ['Cub', 'builds/cub_2026-09-20_corrected.json'], ['DC-3', 'builds/dc3_2026-10.json'], ['PC-6', 'builds/pc6_drafting_2026-11-11.json']];
+  console.log('  plane strip law | mode, lift-off V/Vs at m | h +100 / +200 / +300 m | 15 m at | max nose | min V/Vs | touch | end');
+  for (const [nm, card] of PP) for (const id of ['HOME', 'w9', 'w15']) for (const old of [true, false]) {
+    const r = fly(card, id, 0, old);
+    const p = r.prof || {};
+    console.log('  ' + nm + ' ' + id + ' ' + (old ? 'old' : 'new') + ' | ' + (r.err ? r.err : (r.mode || '-') + ', ' + (r.lift ? (r.vsF ? (r.lift.V / r.vsF).toFixed(2) : '-') + ' Vs at ' + Math.round(r.lift.al) + ' m' : 'not airborne') +
+                ' | ' + [100, 200, 300].map(k => p[k] != null ? p[k] + ' m' : '-').join(' / ') + ' | ' + (r.d15 != null && r.lift ? Math.round(r.d15 - r.lift.al) + ' m past' : '-') +
+                ' | ' + (r.maxPitDeg != null ? r.maxPitDeg + ' deg' : '-') + ' | ' + (r.minVs != null ? r.minVs : '-') + ' | ' + (r.touch ? 'TOUCH ' + r.touch.t + ' s' : 'no') + ' | ' + r.end + (r.said && r.said.length ? ' | ' + r.said.join(' / ') : '')));
+  }
+  console.log('GATE LIFTOFF (profile): DONE');
   process.exit(0);
 }
 
