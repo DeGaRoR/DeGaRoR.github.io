@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T17:41:50Z (UTC)
+- updated: 2026-12-28T18:49:13Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: mw4-b (HEAD OF QUEUE, alone): DMGUPLOAD running (3 shards in series, one child ~9.6 GB)
-- last progress: 2026-12-28T17:41:50Z mw4-b WILL LIKELY MISS 18:05Z: DMGUPLOAD shard 0/3 at 12+ min; after it, DMGCRASHUI ~20 min, DMGHEAL ~5, DMGPAGEW ~5, MATONCE (earlier runs here) - est. end ~18:30-18:45Z; run as written (each alone; side by side would risk OOM); every gate pushed as it ends
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T18:49:13Z mw4-b ended; holding
 
 ## Queue (in order)
-RUNNING: mw4-b (HEAD OF QUEUE, deadline 18:05Z: 3f932b404, COMMITHYGIENE + build + DMGUPLOAD DMGCRASHUI DMGHEAL DMGPAGEW MATONCE alone) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1 were already DONE: nothing to stop.)
+RUNNING: mw4-b (3f932b404; DMGUPLOAD PASS, DMGCRASHUI running) -> grassfoot-1 (00d4d3cc1, COMMITHYGIENE + build + 7 gates) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1 already DONE.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
