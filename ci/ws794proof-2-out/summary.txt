@@ -1,0 +1,5 @@
+ws794proof-2 HEAD ba5c17a4a1b91e9c77d1099670bf9e055e595102
+RUNNING ws794proof-2
+before tree 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
+CHECK_before | exit 0 | 0 s
+BUILD_before | exit 0 | 4 s
