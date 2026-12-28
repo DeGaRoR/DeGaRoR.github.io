@@ -1,4 +1,5 @@
 DONE ws546w-1: branch 8fee50c6ff (ws546-world-test-2): 15 PASS / 2 FAIL / 0 NO VERDICT of 17 gates; base e1957d192a: ALTIPORT FAIL (6), ROUTE FAIL
+VERDICT (WORKER-7): on 8fee50c6ff the 13 gates of the rest all PASS (RWYKIT now PASS on WS-546's 2-12 deg range); the only reds, ALTIPORT FAIL (6) and ROUTE FAIL (from 6e8065ce50, unchanged by the one new commit), are the SAME on base e1957d192a, row for row (6/6 and 3/3, words alike): nothing NEW. (COMMITHYGIENE's first try 'no merge-base' was this clone being shallow; rerun after deepening to e1957d192a in a clean unbuilt worktree: PASS, '2 commit(s) since origin/master'.) The rest was paused twice for * A0 REDS' jobs; every gate here ran whole.
   RWYKIT re-run on 8fee50c6ff (6e8065ce50 + the gate moved to WS-546's 2-12 deg slope); the 12 not yet run, all on 8fee50c6ff, --jobs=1 each alone, COMMITHYGIENE before the build; EDITFAST, UILAYER, ALTIPORT, ROUTE stand from 6e8065ce50 (26 Dec; the new commit changes only _rwykit_check.js), their base runs on e1957d192a say NEW or same.
 
 == GATE lines, branch 8fee50c6ff (the rest):
