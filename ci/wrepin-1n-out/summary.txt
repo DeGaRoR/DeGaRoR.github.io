@@ -1,5 +1,6 @@
-RUNNING wrepin-1n
+DONE wrepin-1n
 HEAD 7f1b016f06830d7aaf4945095a26ebc6f8a61531 (parent 4fdffea999)
 node v22.23.5 nproc 4 start 2026-12-28T12:02:27Z
 COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS
 BUILT | exit 0 | 5 s | GATE BUILT: PASS
+WORLD | exit 0 | 20 s | GATE WORLD: PASS
