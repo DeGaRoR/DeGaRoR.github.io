@@ -13,3 +13,4 @@ cand build rc 0 21:50:46 solver ea40bea9b0
   eqv ctl 0/4 rc 0 22:35:13 113 lines
   eqv ctl 3/4 rc 0 22:45:00 111 lines
   eqv ctl 2/4 rc 0 22:46:52 113 lines
+  eqv mut 1/4 rc 0 22:55:25 24 lines
