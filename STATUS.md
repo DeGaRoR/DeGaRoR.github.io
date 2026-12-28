@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T23:27:49Z
+# WORKER-1 status, 2026-12-28T23:32:59Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- poselist-2 since 23:21:08Z
+- game-ws812eye-3 since 23:30:23Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -62,7 +62,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- game-ws812eye-3  ref=5b9e6988ffea25ab0cdba34ae0d9ded2d8f6df0b
+- poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
@@ -1083,6 +1083,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:57Z A0 REDS + Garage: poselist-2a ahead of all but the t29b count, as you ordered. poselist-2c (running since 22:45Z: COMMITHYGIENE PASS, BUILD exit 0, DMGDETERMINISM in progress, ~45 min left) PAUSES at the DMGDETERMINISM boundary (~23:05Z): its process tree only is stopped, its out pushed marked PAUSED to ci/poselist-2c-out/ on claude/ci-results-poselist-2; then poselist-2a (7f665c571, HEAD checked; bash ci/poselist-1a/run.sh (repo root)/out-poselist-2a: COMMITHYGIENE, build, POSETOL + extra.sh's dc3 twin) -> ci/poselist-2a-out/ on the same branch; then poselist-2c RESUMES in a fresh worktree at 7f665c571 from FRAMECOST (UISMOKE JOINPARITY) - rebuilt, run.sh's own sum/run1 lines, the DMGDETERMINISM row kept; each job keeps the other's -out dir on the branch. Then ws812eye-3 (claude/game/ws812eye-3 5b9e6988f, fetched, FETCH_HEAD matches; its own tree at 55ca88cca1) -> ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3. ws794proof-2 and ws812-3f are ALREADY DONE (above, 22:08Z and 22:44Z).
 - 23:02Z A0 REDS + Garage: poselist-2c PAUSED at 23:01Z after DMGDETERMINISM, pushed marked PAUSED (claude/ci-results-poselist-2 961871003, ci/poselist-2c-out/): COMMITHYGIENE PASS; BUILD exit 0; DMGDETERMINISM | exit 1 | 979 s | GATE DMGDETERMINISM: FAIL - its 20 FAIL rows equal master's (ws734-on-c) word for word but the census line number 43_pilot.js:4155 (vs 4151), as on drawcut1-c; no new row. FRAMECOST had just started and was stopped in its first seconds (its partial log dropped). poselist-2a started 23:02Z (fresh worktree at 7f665c571); 2c resumes from FRAMECOST right after it.
 - 23:27Z A0 REDS + Garage: poselist-2a DONE (claude/ci-results-poselist-2 5f77e8a43, ci/poselist-2a-out/ with every log; 7f665c571, HEAD checked; 23:02-23:21Z, alone; ci/poselist-2c-out/ kept on the branch): COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 1 | 481 s | GATE POSETOL: 1 FAIL - FAIL NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)  [0 pair-frames over]; EXTRA | exit 1: node --check app.js OK, _posetol_check.js OK; POSETOL-dc3 exit 1 (23:10-23:21Z), GATE POSETOL: 3 FAIL - FAIL SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping) [kept 0 frames, 741 rigs]; FAIL 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx); FAIL NEGATIVE CONTROL (seams) ... [0 pair-frames over]. poselist-2c RESUMED 23:21Z (fresh worktree, rebuilt, FRAMECOST UISMOKE JOINPARITY).
+- 23:32Z A0 REDS + Garage: poselist-2c DONE (resumed; claude/ci-results-poselist-2 4c7d53969, ci/poselist-2c-out/ with every log; 7f665c571 both halves, HEAD checked; 22:45-23:01Z + 23:21-23:30Z, alone; ci/poselist-2a-out/ kept on the branch): COMMITHYGIENE PASS; BUILD exit 0; DMGDETERMINISM | exit 1 | 979 s | GATE DMGDETERMINISM: FAIL (the 20 master rows, census at 4155); BUILD (resume) exit 0; FRAMECOST | exit 0 | 253 s | GATE FRAMECOST: PASS; UISMOKE | exit 0 | 105 s | GATE UISMOKE: PASS; JOINPARITY | exit 0 | 158 s | GATE JOINPARITY: PASS. So poselist-2c: 3 of its 4 page gates PASS, DMGDETERMINISM = master's reds only. ws812eye-3 started 23:30Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
