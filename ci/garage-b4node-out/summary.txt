@@ -6,4 +6,6 @@ node v22.24.0 nproc 4 start 2026-12-28T01:58:34Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
+ROUNDTRIP | exit 0 | 1183 s | GATE ROUNDTRIP: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 == FAIL rows, word for word
