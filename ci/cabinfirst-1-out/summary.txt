@@ -1,1 +1,7 @@
-RUNNING cabinfirst-1 (WORKER-10, 11:06:06Z): HEAD c064c7d4fa5679a2270be78dead95c583b052f20
+RUNNING cabinfirst-1
+JOB cabinfirst-1
+HEAD c064c7d4fa5679a2270be78dead95c583b052f20
+node v22.24.0 nproc 4 start 2026-12-28T11:06:08Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
