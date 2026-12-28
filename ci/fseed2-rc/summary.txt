@@ -1,11 +1,14 @@
-RUNNING fseed2-rc on WORKER-4, 14:28Z; run.sh's summary so far (ci/fseed2-rc-out/summary.txt):
-RUNNING fseed2-rc
+run.sh exit 1; its summary word for word (also ci/fseed2-rc-out/summary.txt):
+DONE ALL PASS fseed2-rc
 JOB fseed2-rc
 HEAD 380079b239a2feac4358de7d0c9613c1392d8a00
 node v22.23.5 nproc 4 start 2026-12-28T14:27:56Z
+end 2026-12-28T14:31:37Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 UPDATE | exit 0 | 0 s | GATE UPDATE: PASS;
 PLANETHUMB | exit 0 | 0 s | GATE PLANETHUMB: PASS;
+CANDIDATES | exit 0 | 212 s | GATE CANDIDATES: PASS;
+WEARTAB | exit 0 | 3 s | GATE WEARTAB: PASS;
 == FAIL rows, word for word

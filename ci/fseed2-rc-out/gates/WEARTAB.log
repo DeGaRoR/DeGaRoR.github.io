@@ -1,0 +1,9 @@
+=== WEARTAB ===
+physics: 12 saved builds - def x1 at 0 / 0, write-then-clear byte for byte, an age withdraws nothing
+GATE WEARTAB: PASS
+
+──────── summary ────────
+WEARTAB   PASS     3.9 s
+total              3.9 s
+
+BATTERY: PASS
