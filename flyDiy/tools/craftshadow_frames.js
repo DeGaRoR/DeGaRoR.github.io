@@ -23,7 +23,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   fs.mkdirSync(OUT, { recursive: true });
   const srv = spawn(process.execPath, [path.join(__dirname, '_serve.js'), String(PORT), path.join(__dirname, '..', '..')], { stdio: 'ignore' });
   await sleep(800);
-  const exe = ['/opt/pw-browsers/chromium-1194/chrome-linux/chrome', '/usr/bin/google-chrome'].find(p => fs.existsSync(p));
+  const exe = ['/opt/pw-browsers/chromium-1194/chrome-linux/chrome', '/usr/bin/google-chrome', 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe', 'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe'].find(p => fs.existsSync(p));   // (B2: the box's own Chrome too)
   const browser = await pw.chromium.launch({ executablePath: exe, headless: true, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist', '--js-flags=--max-old-space-size=8192'] });
   const page = await browser.newPage({ viewport: { width: SIZE[0], height: SIZE[1] } });
   const t0 = Date.now(), el = () => Math.round((Date.now() - t0) / 1000) + ' s';
@@ -87,7 +87,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
       const png = FLIGHT_PROBE.renderer().domElement.toDataURL('image/png');
       const s = [L.position.x - L.target.position.x, L.position.y - L.target.position.y, L.position.z - L.target.position.z], n = Math.hypot(...s);
       const M1 = THREE.ShaderLib.standard.uniforms.uNearM1.value.elements;
-      return JSON.stringify({ png, sun: s.map(v => v / n), tgt: [SN.C1.tgt.x, SN.C1.tgt.y, SN.C1.tgt.z], H: SN.C1.H, m1: Array.from(M1).slice(0, 4), drawn, label: DAY_CLOCK.label(), cg: FLIGHT_PROBE.sim().cgPos(), cache: SN.CACHE ? Object.assign({}, SN.CACHE.stat) : null }); })()`);
+      return JSON.stringify({ png, sun: s.map(v => v / n), tgt: [SN.C1.tgt.x, SN.C1.tgt.y, SN.C1.tgt.z], H: SN.C1.H, m1: Array.from(M1).slice(0, 4), drawn, label: DAY_CLOCK.label(), cg: FLIGHT_PROBE.sim().cgPos(), cache: SN.CACHE ? Object.assign({}, SN.CACHE.stat) : null, bc: SN.BC ? { why: SN.BC.why, need: SN.BC.need, auto: SN.S.boxCraftAuto } : null }); })()`);
     let o; try { o = JSON.parse(r); } catch (e) { console.log('frame', i, r.slice(0, 300)); continue; }
     fs.writeFileSync(path.join(OUT, `${TAG}_${HOUR}_${i}.png`), Buffer.from(o.png.split(',')[1], 'base64'));
     delete o.png; rows.push(o); console.log('frame', i, el(), JSON.stringify(o).slice(0, 400));

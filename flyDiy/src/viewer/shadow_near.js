@@ -293,7 +293,7 @@ var SHADOW_NEAR = (function () {
   function pruneBox() {
     const sc = C1.scene; if (!S.boxPrune || !HOOK.on || !sc || C1.hidden.length) return;
     if (!nearSpheres) { C1.boxFull++; return; }
-    const top = S.boxCraft ? craftTop() : null;
+    const top = (S.boxCraft && BC.need) ? craftTop() : null;   // B2 BOX-CRAFT: the craft only while a receiver can read it here (boxCheck)
     keep.clear(); keep.add(sc); if (top) keep.add(top);
     for (const q of nearSpheres) { if (!q[4]) { C1.boxFull++; return; } for (let o = q[4]; o && o !== sc; o = o.parent) keep.add(o); }
     hideRest(top);
@@ -475,13 +475,14 @@ var SHADOW_NEAR = (function () {
     return Number.isFinite(_aimP.x + _aimP.y + _aimP.z);
   }
   const _aimA = [0, 0, 0];
-  function follow(L, cg, sun, agl, snap, camera, hAt) {
+  function follow(L, cg, sun, agl, snap, camera, hAt, floor) {
     if (!L) return;
     unprune();   // (a pass that threw between getCamera(0) and getCamera(1) must not leave the world hidden)
     farUnhide();
     const live = apply(L);
     AIM.L = L; AIM.sun = sun; AIM.snap = snap; AIM.camera = camera; AIM.hAt = typeof hAt === 'function' ? hAt : null; AIM.agl = agl; AIM.live = live;
     AIM.cg[0] = cg[0]; AIM.cg[1] = cg[1]; AIM.cg[2] = cg[2];
+    if (floor !== undefined && floor !== BC.floorIn) setFloor(floor);   // B2: the world's floor (render_world)
     if (!live) return;
     if (S.aimDrawn && AIM.hAt && drawnCentre()) { _aimA[0] = _aimP.x; _aimA[1] = _aimP.y; _aimA[2] = _aimP.z; place(L, _aimA, Math.max(0, _aimP.y - AIM.hAt(_aimP.x, _aimP.z)), sun, snap, camera); AIM.drawn = 1; }
     else { place(L, cg, agl, sun, snap, camera); AIM.drawn = 0; }
@@ -507,7 +508,7 @@ var SHADOW_NEAR = (function () {
   // scene is the same map to the bit). Otherwise the map AND its lookup (uNearM1, three's box matrix: both taken when the
   // map is drawn) stand as they were: a parked aeroplane's shadow is bit-identical frame to frame. Only with the renderer's
   // pass hooked (hook(): what the far pass hides is shown again at the pass's end, drawn or not).
-  const CACHE = { mover: null, key: new Float64Array(32), cur: new Float64Array(32), parts: [], near: [], nearList: null, at: -1e9, partsAt: -1e9, group: null,
+  const CACHE = { boxNeed: true, mover: null, key: new Float64Array(32), cur: new Float64Array(32), parts: [], near: [], nearList: null, at: -1e9, partsAt: -1e9, group: null,
     stat: { frames: 0, drawn: 0, held: 0, why: '', whys: {} }, eps: 0 };
   // (PLANE-FOLD A, app.js shadowFoldBuild: a caster folded into the shadow fold casts through it - it still moves the map: userData.foldCast)
   function partsOf(g) {
@@ -558,6 +559,7 @@ var SHADOW_NEAR = (function () {
       if (!why) CACHE.nearList = nearSpheres;
     }
     const eps = CACHE.eps = Math.max(S.poseEps, S.poseEpsTx * 2 * (C1.H || S.half) / (S.size * craftK()));   // a quarter of the craft's texel (3.4 mm for a Cub on the ground at 1024)
+    if (!why && BC.need !== CACHE.boxNeed) why = 'boxCraft';   // B2: the box takes the craft in or leaves it out: its map changes
     if (!why && partMoved(CACHE.parts, false) > eps) why = 'craft';
     if (!why && partMoved(CACHE.near, false) > eps) why = 'nearMoved';
     // G3619 (the user 26 Oct: "make the idle shadows smooth if cheap"): a queue's people idle in place - their bones move,
@@ -566,7 +568,7 @@ var SHADOW_NEAR = (function () {
     // near map was redrawn every frame in every row already (nearDrawn = frames), so smooth idles added no pass
     if (!why && S.posedHz > 0 && now - POSED.at < 250 && now - CACHE.at >= 1000 / S.posedHz - 2) why = 'posed';
     if (why) {
-      CACHE.key.set(CACHE.cur); CACHE.at = now;
+      CACHE.key.set(CACHE.cur); CACHE.at = now; CACHE.boxNeed = BC.need;
       partMoved(CACHE.parts, true);
       if (nearSpheres !== CACHE.nearList || why === 'near' || why === 'age') { CACHE.nearList = nearSpheres; CACHE.near = (nearSpheres || []).filter(q => q[4]).map(q => ({ o: q[4], r: Math.max(0.01, q[3]), m: new Float64Array(16), v: true })); }
       partMoved(CACHE.near, true);
@@ -597,7 +599,7 @@ var SHADOW_NEAR = (function () {
     L.shadow.normalBias = S.normalBiasTx * texel;
     L.shadow.radius = Math.max(1, Math.min(S.radiusMax, (slant * S.penumbra / texel - 1) / 2));
     S.slant = slant;
-    if (C1.cam) { layout(L.shadow); fitCraft(cg, sun, slant, sy, snap); }
+    if (C1.cam) { layout(L.shadow); fitCraft(cg, sun, slant, sy, snap); boxCheck(L); }   // B2: does the box still need the craft?
   }
   // ---- G1410 THE SUN HELD, THE GRID ANCHORED ON THE AEROPLANE -----------------------------------------------------------
   // holdSun(sun): the direction the near map is drawn with - the given one only once it has turned past S.sunEps degrees
@@ -638,9 +640,11 @@ var SHADOW_NEAR = (function () {
   const _c1 = (typeof THREE !== 'undefined' && THREE.Vector3) ? new THREE.Vector3() : null;
   function fitCraft(cg, sun, slant, sy, snap) {
     let H = S.half;
+    C1.fitR = Infinity;   // B2: the craft's own disc in the cascade (its sphere + its centre's offset), Infinity while unknown
     if (S.craft && craftPose && S.craftR > 0) {
       _c1.copy(craftC).applyMatrix4(craftPose.matrixWorld);
       const off = Math.hypot(_c1.x - cg[0], _c1.y - cg[1], _c1.z - cg[2]);
+      C1.fitR = S.craftR + off;
       const fit = S.craftR + off + S.fitMargin, pen = slant * S.penumbra * S.size * craftK() / (2 * S.penFitTx);   // G1410: grown for the penumbra only past penFitTx texels (at height) - at the stand the craft's own sphere
       H = Math.min(S.half, Math.max(S.fitMin, fit, pen));
     }
@@ -672,6 +676,85 @@ var SHADOW_NEAR = (function () {
     nearWindow[2] = S.slopeK * (0.5 * nearScalars[2] + 1) / Math.max(0.1, S.biasTx);
     nearWindow[3] = S.normalGraze;
     S.craftHalf = Hh;
+  }
+  // ---- BOX-CRAFT (B2; * Garage, 28 Dec 2026 - A0 for the user's 30 fps on the 3080, plans/PLANE-DRAWING-LIST-2026-12-28.md) --
+  // The 60 m box (viewport 1) drew the craft's group whole (S.boxCraft, pruneBox above) for ONE reader: a receiver in the
+  // craft's shadow column DEEPER than the cascade's window (C1.dB) - the lookup sends it to the box. Every other receiver
+  // of the craft's shadow reads the cascade (its square holds the craft's sphere: the whole column, sideways). So the box
+  // needs the craft only while such a receiver can exist, and boxCheck() asks the ground along the column:
+  //   THE CRAFT INSIDE THE CASCADE: its disc (C1.fitR: its sphere + its centre's offset) within the lookup's square (in1's 1 %
+  //     inset each side, BC.edgeK) with the box's PCF reach and a texel's snap to spare (BC.edgeM) - else ('wide') kept: a
+  //     receiver in that edge band reads the box, and a craft wider than S.half overflows the cascade.
+  //   THE COLUMN, WIDENED: the cascade's square grown by BC.moveM on every side, walked down-sun from BC.moveM short of the
+  //     window's far plane to BC.moveM past the box's own far plane - so the verdict holds while the cascade's target stays
+  //     within BC.moveM of where it was asked (and its half, window and box depth within the same, the held sun unturned).
+  //   THE RAYS: BC.n x BC.n at most BC.lat m apart across it, stepped BC.step m down-sun. The craft stays OUT of the box only
+  //     if every ray, all the way, is under the GROUND (terrainH - BC.margin: BC.margin covers the drawn ground's own
+  //     departure from terrainH and the pavement's tuck; the carved bed under a lake or the sea counts too - a ray under the
+  //     water but over its bed would meet the bed, seen through the water, so the water never shelters it),
+  //     or under the world's floor (the lowest ground there is: the island's DEM minimum less BC.floorPad, from render_world).
+  //   THE COST: sliced, BC.budget surface reads a frame; until a walk has finished, the craft is IN the box, as before; a
+  //     ray still above the floor after BC.maxSteps steps keeps it in too. A verdict that changes redraws the map (due).
+  // Objects stand on the ground, so a column under the ground meets none of them either (buildings, trees, props, aircraft).
+  // The walk SAMPLES the ground (BC.step along, BC.lat across): the GPU pair (texel by texel where a receiver reads) proves it. On a flat field the box then draws
+  // its near casters alone - the craft's shadow triangles and depth draws once a redraw instead of twice - and its texels
+  // differ only under the craft, where no receiver reads them.
+  // Dials: ?boxcraft=1 (or S.boxCraftAuto = false): the craft in the box always, as before; window.SHADOW_NEAR.BC the counts.
+  const BC = { n: 5, lat: 4, step: 2, margin: 2, maxSteps: 160, moveM: 4, budget: 240, floor: -Infinity, floorPad: 5, edgeK: 0.025, edgeM: 0.25,
+               need: true, cur: null, pend: null, checks: 0, done: 0, reads: 0, out: 0, kept: 0, why: 'start' };
+  S.boxCraftAuto = !(typeof location !== 'undefined' && /[?&]boxcraft=1(?:&|$)/.test(location.search || ''));
+  // render_world: the world's floor - its lowest ground (an island's DEM minimum), -Infinity where unknown (no ray then ends early)
+  const setFloor = floor => { BC.floor = Number.isFinite(floor) ? floor - BC.floorPad : -Infinity; BC.cur = BC.pend = null; BC.floorIn = floor; };
+  // the column now: the cascade's target, its half, the window's and the box's far planes (down-sun of the target), the sun held
+  function bcNow(L) {
+    const sun = C1.dir, T = C1.tgt;
+    const bT = L.target.position;
+    return { T: [T.x, T.y, T.z], H: C1.H, tB: C1.dB - 2 * S.half,
+             tF: L.shadow.camera.far - 2 * S.half - ((bT.x - T.x) * sun.x + (bT.y - T.y) * sun.y + (bT.z - T.z) * sun.z), sunN: HOLD.n, s: [sun.x, sun.y, sun.z] };
+  }
+  // a walk covers the column now while its target is within `m` of the one it was asked at (half, window, box depth alike)
+  const bcHolds = (W, c, m) => !!W && Math.hypot(c.T[0] - W.c.T[0], c.T[1] - W.c.T[1], c.T[2] - W.c.T[2]) <= m && c.H <= W.c.H
+    && Math.abs(c.tB - W.c.tB) <= m && Math.abs(c.tF - W.c.tF) <= m && c.sunN === W.c.sunN;
+  function bcWalk(c) {
+    const s = c.s, up = Math.abs(s[1]) > 0.999 ? [0, 0, 1] : [0, 1, 0], M = BC.moveM;
+    const R = [up[1] * s[2] - up[2] * s[1], up[2] * s[0] - up[0] * s[2], up[0] * s[1] - up[1] * s[0]], rl = Math.hypot(R[0], R[1], R[2]);
+    R[0] /= rl; R[1] /= rl; R[2] /= rl;
+    const U = [s[1] * R[2] - s[2] * R[1], s[2] * R[0] - s[0] * R[2], s[0] * R[1] - s[1] * R[0]];
+    const Q = c.H + M, n = Math.max(BC.n, Math.ceil(2 * Q / BC.lat) + 1);
+    BC.checks++;
+    return { c, R, U, Q, n, t0: c.tB - M, t1: c.tF + M, i: 0, j: 0, t: c.tB - M, steps: 0, verdict: null };
+  }
+  // walk on, BC.budget surface reads at most; the verdict once every ray has ended: 'out' | 'receiver' | 'long'
+  function bcStep(W) {
+    const hAt = AIM.hAt, fl = BC.floor, s = W.c.s, o = W.c.T;
+    let left = BC.budget;
+    while (left > 0 && W.verdict === null) {
+      if (W.i >= W.n) { W.verdict = 'out'; break; }
+      const a = -W.Q + 2 * W.Q * W.i / (W.n - 1), b = -W.Q + 2 * W.Q * W.j / (W.n - 1), tt = Math.min(W.t, W.t1);
+      const x = o[0] + a * W.R[0] + b * W.U[0] - tt * s[0], y = o[1] + a * W.R[1] + b * W.U[1] - tt * s[1], z = o[2] + a * W.R[2] + b * W.U[2] - tt * s[2];
+      if (tt >= W.t1 || y < fl) { W.j++; if (W.j >= W.n) { W.j = 0; W.i++; } W.t = W.t0; W.steps = 0; continue; }   // the ray ends: the box's depth, or under the floor
+      const h = hAt(x, z); BC.reads++; left--;
+      if (!(y < h - BC.margin)) { W.verdict = 'receiver'; break; }                            // (a NaN ground keeps the craft too)
+      W.t += BC.step;
+      if (++W.steps > BC.maxSteps) { W.verdict = 'long'; break; }
+    }
+    if (W.verdict !== null) { BC.done++; if (W.verdict === 'out') BC.out++; else BC.kept++; }
+    return W.verdict;
+  }
+  // boxCheck(L), from place(): does the box need the craft this frame? The finished walk (cur) answers while it covers the
+  // column; a new one (pend) is begun at half that reach, so a taxiing aeroplane is always covered by a finished walk
+  function boxCheck(L) {
+    if (!S.boxCraftAuto || !AIM.hAt || !C1.cam || !L || !L.shadow || !L.target) { BC.need = true; BC.cur = BC.pend = null; BC.why = !S.boxCraftAuto ? 'dial' : 'no ground'; return true; }
+    // the craft wholly inside the cascade's LOOKUP square (in1: 1 % inset each side), with the box's PCF reach and a texel's
+    // snap to spare: else a receiver in that edge band (or past a craft wider than S.half) reads the box's craft - keep it
+    if (!(C1.fitR + BC.edgeK * C1.H + BC.edgeM <= C1.H)) { BC.need = true; BC.cur = BC.pend = null; BC.why = 'wide'; return true; }
+    const c = bcNow(L), M = BC.moveM;
+    if (BC.pend && !bcHolds(BC.pend, c, M)) BC.pend = null;                                    // outrun before it finished
+    if (!BC.pend && !bcHolds(BC.cur, c, M / 2)) BC.pend = bcWalk(c);
+    if (BC.pend && bcStep(BC.pend) !== null) { BC.cur = BC.pend; BC.pend = null; }
+    const ok = bcHolds(BC.cur, c, M);
+    BC.need = !(ok && BC.cur.verdict === 'out'); BC.why = ok ? BC.cur.verdict : 'walking';
+    return BC.need;
   }
   // the drawn aeroplane's sphere centre as [x, y, z] (render_world's far strip, the A/B), or null
   function drawnPoint() { return drawnCentre() ? [_aimP.x, _aimP.y, _aimP.z] : null; }
@@ -795,7 +878,7 @@ var SHADOW_NEAR = (function () {
       return um.apply(this, arguments);
     };
   }
-  const API = { S, pcf, C1, AIM, EYES, FARH, HOOK, PARKSH, POSED, posed, HOLD, CACHE, due, layout, NEAR_LAYER, FAR_LAYER, CRAFT_LAYER, install, inject, make, tag, tagCraft, follow, aim, aimPoint, drawnPoint, farLight, hook, eyes, apply, setNear, unprune, get installed() { return installed; } };
+  const API = { S, pcf, C1, AIM, BC, setFloor, boxCheck, EYES, FARH, HOOK, PARKSH, POSED, posed, HOLD, CACHE, due, layout, NEAR_LAYER, FAR_LAYER, CRAFT_LAYER, install, inject, make, tag, tagCraft, follow, aim, aimPoint, drawnPoint, farLight, hook, eyes, apply, setNear, unprune, get installed() { return installed; } };
   if (typeof window !== 'undefined') { window.SHADOW_NEAR = API; API.install(); eyesInit(); }
   return API;
 })();
