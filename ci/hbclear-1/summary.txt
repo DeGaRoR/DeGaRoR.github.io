@@ -1,0 +1,1 @@
+RUNNING hbclear-1 (started 17:08:47): claude/ci/hbclear-1 a5cc93412, bash ci/hbclear-1/run.sh "/workspace/wt-job-hbclear-1/out-hbclear-1" as written, from the repo root, alone (one lane); out-hbclear-1/ copied to ci/hbclear-1-out/ (PNGs and JSONs included) and pushed after every gate
