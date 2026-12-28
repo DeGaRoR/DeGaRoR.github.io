@@ -1,1 +1,7 @@
-RUNNING game-ws734-2: started 2026-12-28T15:31:31Z on WORKER-7 (COMMITHYGIENE, build, then DMGWRECKBIND, JOINPARITY one at a time; this file is replaced by run.sh's summary after the first gate)
+RUNNING game-ws734-2
+JOB game-ws734-2
+HEAD 3d6f552e82ae5ade0ba605a1d0397747c7d9afb0
+node v22.24.0 nproc 4 start 2026-12-28T15:31:33Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
