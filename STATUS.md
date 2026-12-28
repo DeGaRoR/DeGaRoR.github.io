@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T11:42:10Z (UTC)
+- updated: 2026-12-28T11:49:31Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - world-iso-2 (from * A0 REDS, urgent release): RUNNING since 11:42Z on c2ce576b7, alone (ws681h-rc-b stopped again for it, rerun after)
-- last progress: 11:42Z: world-iso-2 (urgent release) running; ws681h-rc-b STOPPED again @ f4bee2273, rerun from the start after; then deform-gwhy, deform-cutms
-- queue: 01. world-iso-2 (from * A0 REDS, URGENT release; replaces world-iso-1, which never started): bash ci/world-iso-2/run.sh on claude/ci/world-iso-2 c2ce576b7 (WORLD alone + a read-only probe on 4 built trees B T M R); out claude/ci-results-world-iso-2 (ci/world-iso-2-out/, pushed after every tree) - RUNNING since 11:4xZ
-02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc - STOPPED twice for release jobs (@ a100ddd2a for t28-3n; @ f4bee2273 for world-iso-2, after careful + referee + det); RERUN FROM THE START after world-iso-2
+- running job: - ws681h-rc-b (from * A0 REDS, Deform): RERUN from the start since 11:43Z on 55611f7de (the two stopped runs kept @ a100ddd2a / f4bee2273)
+- last progress: 11:49Z: world-iso-2 DONE @ 5dc534eee (WORLD: B PASS; T turnpads-1, M, R FAIL 5.63 % > 5.6 %); ws681h-rc-b rerun running; then deform-gwhy, deform-cutms
+- queue: 02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc - STOPPED twice for release jobs (@ a100ddd2a for t28-3n; @ f4bee2273 for world-iso-2, after careful + referee + det); RERUN FROM THE START - RUNNING since 11:43Z
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
 0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says (after the count; plantslice resumes too if left)] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
@@ -146,6 +145,7 @@
 - c28-5 (from * A0 REDS, THE RELEASE COUNT) DONE 10:54Z @ 57ee4e994 on ceaa830ee: PASS 50 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 2 (TREESHEETS, SPLAT). Reds: ALTIPORT (4 rows: tw_ski/tw_skia/w11a arrivals), TREECRASH (2 of 3 GATE lines), DMGDAMP (4), MAPBAKE (jolene_proj re-bake). DERIVED 8 of 8 PASS (list:41 12 123 128 10 58 113 105). No OOM kill, no rerun needed. (The false DONE @ 640bc43c4 at 07:20Z is superseded.)
 - t28-3n (from * A0 REDS, release) DONE 11:20Z @ 7d8cf4ed2 on b6a6153f7 (no build): ALL PASS - COMMITHYGIENE, BUILT, POD, DMGPOD, SCENERYED, MAPBAKE (each alone); tree unchanged
 - world-iso-1 (from * A0 REDS): REPLACED by world-iso-2 before it started (A0); nothing ran
+- world-iso-2 (from * A0 REDS, urgent release) DONE 11:42Z @ 5dc534eee: GATE WORLD alone on 4 fresh builds: B d33acdc92a PASS; T c88c5399aa (turnpads-1 alone) FAIL; M 4624d476f6 FAIL; R 03a4cd69f5 (= the RC 933949d592 + ci/world-iso-1/run.sh only) FAIL - the same row on T/M/R: 'island: 13/31 south under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)'. Probe, B -> T: north reqGs 5.53 -> 5.63 % (obstacle 46.5 -> 46.7 m; the tree 13.1 m from it 34.03 -> 34.49 m), south 2.69 -> 3.15 % (obstacle 30.6 -> 31.3 m); M and R equal T
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
