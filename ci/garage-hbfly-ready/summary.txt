@@ -4,6 +4,8 @@ LINE 1/5 start 00:32:37: node tools/run_gates.js --no-build --jobs=1 --verbose -
 LINE 1 exit 0 | memory kills 0 | GATE lines: 1
 LINE 2/5 start 00:32:41: node tools/_cards_check.js --selftest   # every selftest row printed
 LINE 2 exit 0 | memory kills 0 | GATE lines: 1
+LINE 3/5 start 00:32:44: node tools/build.js   # testing only, never commit
+LINE 3 exit 0 | memory kills 0 | GATE lines: 0
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   COMMITHYGIENE    PASS
