@@ -6,3 +6,5 @@ BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 UISMOKE | exit 0 | 120 s | GATE UISMOKE: PASS;
 PROGRAMS | exit 0 | 4 s | GATE PROGRAMS: PASS;
 DMGWRECK | exit 0 | 132 s | GATE DMGWRECK: PASS;
+DMGSCAR | exit 1 | 744 s | GATE DMGSCAR: FAIL (2 of 111);
+EXTRA | exit 0

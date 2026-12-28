@@ -1,0 +1,8 @@
+  ok   red: the written ones skipped always
+  ok   red: a write not copied
+  ok   red: no upload range
+  ok   red: one range a caster again (no union across frames)
+  ok   red: a replaced attribute stays folded
+  ok   red: the written ones not last
+  ok   red: the dial ignored
+GATE FOLDWRITTEN selftest: PASS (7/7 red)
