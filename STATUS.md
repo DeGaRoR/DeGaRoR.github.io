@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T01:50:02Z (UTC)
+- updated: 2026-12-28T01:58:15Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: garage-b2node (alone)
-- last progress: 2026-12-28T01:50:02Z garage-b2node starts
+- running: garage-b4node (alone)
+- last progress: 2026-12-28T01:58:15Z garage-b4node starts
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 01:14Z 28 Dec).
+RUNNING: garage-b2node (* A0 REDS: d90a036ae, COMMITHYGIENE + 9 gates + BOXCRAFT --selftest) -> garage-b4node (6e4f8cebb, COMMITHYGIENE + 7 gates + FOLDWRITTEN --selftest) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
