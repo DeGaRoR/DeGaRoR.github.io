@@ -1,0 +1,10 @@
+[dbg-taxi] depart {"id":"HOME","len":1100,"need":320.87937019588395,"out":[["stand","apronW","gate","edge","c0","hold0"],["stand","apronW","gate","edge","c1","l1a","l1b","l1c","d1","hold1"]],"back":[["l0a","l0b","l0c","d0","hold0"],["l1a","l1b","l1c","d1","hold1"]],"tl":[151.6603659493656,1225.0648243453456],"plain":[151.6603659493656,1225.0648243453456],"sb":[null,null],"nodes":[["hold0","hold",-80,0],["l0a","taxi",3,-12],["l0b","taxi",3,12],["l0c","taxi",-21,12],["d0","taxi",-60,0],["hold1","hold",-960,0],["l1a","taxi",-1043,-12],["l1b","taxi",-1043,12],["l1c","taxi",-1019,12],["d1","taxi",-980,0],["stand","stand",42,40],["apronW","apron",16,40],["gate","gate",16,26],["edge","entry",16,15],["c0","taxi",16,0],["c1","taxi",16,-12]]}
+[dbg-taxi] dirAt {"id":"HOME","t":0,"w":[0,0],"calmTO":true,"score":[-0.41,0.41],"s2":[-1.6350648243453456,0.25833963405063437],"k":1,"why":["calm 0.0 m/s","calm 0.0 m/s"],"taxiLen":[151.6603659493656,1225.0648243453456],"u":[[1,-1.2246467991473532e-16],[-1,1.2246467991473532e-16]],"reqClimb":[0.0286,0.0023],"grade":[0,0]}
+  analytic HOME: hold (-80.0, 0.0) hdg 180.0 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A0: lined (-4539.9, -502.6) hdg 112.5 | HOLD>ROLL @2.0 s, -0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A1: lined (4584.4, -11066.6) hdg 22.5 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A2: lined (-9797.1, 63.7) hdg 157.5 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A3: lined (-8638.3, 7159.2) hdg 0.0 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A4: lined (-1894.6, 8723.0) hdg 157.5 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A5: lined (1713.4, -9269.7) hdg 67.5 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
+  analytic A6: lined (9060.5, 11240.2) hdg 90.0 | HOLD>ROLL @2.0 s, 0.00 m | wheel 0.010 | rest 0.0 cm
