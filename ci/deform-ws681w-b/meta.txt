@@ -1,0 +1,4 @@
+SHA a355b6050c883f348f236365fdf3dccc100b2b63 (want a355b6050c883f348f236365fdf3dccc100b2b63; claude/scratch-deform-ws681w), a fresh detached worktree; git status lines: 0
+cmd, from the repo root: bash ci_tools/deform-ws681a/run_wb.sh, as written (node only; diverge.js reads hrtime for its logs only, DV_TIME unset, its verdict is IDENTICAL / DIFFERS by step data)
+builds stay in the worktree, never committed; run_wb.sh's work/ (cores, dumps, steps) is not pushed, as it says
+nproc 4, node v22.24.0, start 2026-12-28T00:15:04Z
