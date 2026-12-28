@@ -1,0 +1,5 @@
+planes-flexbis-2 (* A0 REDS for Planes, a read-only bisect), WORKER-7, its own container, no helper
+ref claude/ci-input-planes-flexbis-2 ecde0f3a1cc57dd916d56a3d628989daef8f4712, HEAD ecde0f3a1cc57dd916d56a3d628989daef8f4712; a SHALLOW clone: instead of 'git fetch --unshallow' (the whole history; a whole-history fetch once filled this session's disk), the 12 points were each fetched by full SHA at depth 1 (all 12 present before the start, so job.sh's 'fetch origin master' fallback never ran); origin/master = 4d5ce1961a
+start 2026-12-28T17:51:04Z; nproc 4; node v22.24.0
+command (from flyDiy/, a fresh login shell): bash ci_input/planes-flexbis/job.sh "$PWD/../out-planes-flexbis-2" (as flexbis-1 ran on WORKER-10; it adds and removes its own wt-flexbis-* worktrees beside this one)
+node-only: _wingflex_check.js and _designcheck_check.js
