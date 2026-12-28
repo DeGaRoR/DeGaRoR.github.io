@@ -1,3 +1,3 @@
-job surfid-4d (* A0 REDS, Engines - heat, profiles); WORKER-4 own container, nproc 4, alone (no other job, no helper); start 2026-12-28T05:53:21Z
+job surfid-4d (* A0 REDS, Engines - heat, profiles); WORKER-4 own container, nproc 4, alone (no other job, no helper); start 2026-12-28T05:54:05Z
 ref claude/ci/surfid-4d = 9625c9c319e381c2d9c9a78e2b58da0e93333353 (origin/claude/ci/surfid-4d, starts with 9625c9c319e3), HEAD 9625c9c319e381c2d9c9a78e2b58da0e93333353 (fresh detached worktree)
 cmd: a fresh shell (env -i HOME=/root PATH=<the usual PATH> bash, cwd the repo root): bash ci/surfid4/run4d.sh "$PWD/out-surfid-4d"
