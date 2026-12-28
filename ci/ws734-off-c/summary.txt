@@ -1,0 +1,1 @@
+RUNNING ws734-off-c (started 19:24:31): claude/ci/ws734-tip-1 31c409976, bash ci/ws734-off-c/run.sh "/workspace/wt-job-ws734-off-c/out-ws734-off-c" as written, from the repo root, alone (one lane); out-ws734-off-c/ copied to ci/ws734-off-c-out/ (PNGs and JSONs included) and pushed after every gate
