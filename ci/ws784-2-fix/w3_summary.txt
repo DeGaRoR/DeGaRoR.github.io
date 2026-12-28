@@ -1,3 +1,4 @@
-RUNNING ws784-2-fix (W3; the job's own exit.txt below)
+STOPPED ws784-2-fix (A0 REDS: replaced by ws784-3-fix; bootlift-hard-2 first)
 HEAD 5dbaa52875e1e5104b83d1c0186c22541fdd4056
 build 0
+FLOATBITS 124 
