@@ -1,0 +1,10 @@
+job c28-5 (from * A0 REDS, the release count; WORKER-8, node only, one lane, own container, no helper)
+W8 start 2026-12-28T07:20:00Z; ref claude/ci/c28 ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (the release's BUILT tree f408d481e1 + ci/c28/); HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5; nproc 4; node v22.24.0
+cmd (repo root, a fresh shell): bash ci/c28/run.sh 5 "$PWD/out-c28-5"; out copied to ci/c28-5-out/ after every line; build.js never run, nothing under flyDiy/ committed
+W8 SKIPPED-BROWSER: TREESHEETS (its page part: tools/page_rig.js; Chrome at /usr/bin/google-chrome here) and SPLAT (spawns headless Chrome) taken out of the list copy:
+  5d4
+  < node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+  16c15
+  < node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,MISSIONS,MASS,SPLAT,SKINMAT,SKIN,STARTCHOOSER,BUILD,OBSTFRAME,PROPFIT,ENGINE,PROPS
+  ---
+  > node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,MISSIONS,MASS,SKINMAT,SKIN,STARTCHOOSER,BUILD,OBSTFRAME,PROPFIT,ENGINE,PROPS
