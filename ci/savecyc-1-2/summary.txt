@@ -1,4 +1,4 @@
-RUNNING savecyc-1-2: sub 20 of 36 ended 04:43:55: job.sh sub 20 exit 0 04:43:41
+RUNNING savecyc-1-2: pass ended before sub 26 (04:43:58)
 -- JOB savecyc-1 shard 2 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked)
 -- WORKER-2: run as the six sub-shards of 36 that make shard 2 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 2 8 14 20 26 32; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-2/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.js cannot resume.
 
