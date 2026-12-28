@@ -8,3 +8,9 @@ COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 GLARESEAT | exit 1 | 982 s | GATE GLARESEAT: FAIL;
 == FAIL rows, word for word
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     3.0 s
+
+== WORKER-6: run_gates' own summary row for GLARESEAT, word for word
+GLARESEAT FAIL   981.9 s
