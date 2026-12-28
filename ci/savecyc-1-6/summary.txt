@@ -1,4 +1,4 @@
-RUNNING savecyc-1-6 (WORKER-8) - 8 of 105 cards done at 21:06Z (~11 min a card)
+RUNNING savecyc-1-6 (WORKER-8) - 10 of 105 cards done at 21:26Z (~11 min a card)
 builds/boatlab/pylonTractor.json | fus STABLE (0/-) | cowl - | 760 s
 builds/candidates/Twin_busher_floats_4b.json | fus STABLE (0/-) | cowl - | 704 s
 builds/candidates/dc3_2026-10.json | fus STABLE (0/-) | cowl - | 615 s
@@ -7,3 +7,5 @@ builds/candidates/stol_cub_showcase.json | fus STABLE (0/-) | cowl - | 523 s
 builds/cessna_stol_2026-12-07.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1259 s
 builds/player/baron_2026-12-20.json | fus STABLE (0/-) | cowl - | 664 s
 builds/player/lazair_2026-12-04.json | fus STABLE (0/-) | cowl - | 1271 s
+builds/player/spitfire_wip_2026-12-04.json | fus STABLE (0/-) | cowl - | 11590 s
+tools/fixtures/test_copies/Twin_busher_floats_3.json | fus STABLE (0/-) | cowl - | 694 s
