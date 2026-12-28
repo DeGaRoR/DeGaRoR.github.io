@@ -328,7 +328,7 @@ var COVER_RING = (() => {
   // runs whole, as before.
   //   the guard's numbers, per ring (ring.sliceStat(), ring.sliceReset()): the longest a cell waited from first queued to whole (waitMax, ms) and the
   //   nearest square the eye came to that was still unplanted (gapMin, m) - A0: nothing within 100 m empty at 60 m/s
-  const SLICE = { on: false, guard: false, n: 48, frameMs: 22, waitMax: 0, gapMin: Infinity, yields: 0, cut: 0 };   // (guard: the wait / gap kept with the switch off too - the A/B's other arm)
+  const SLICE = { on: false, guard: false, n: 48, frameMs: 22, minMs: 1, waitMax: 0, gapMin: Infinity, yields: 0, cut: 0 };   // (guard: the wait / gap kept with the switch off too - the A/B's other arm)
   try { if (/[?&]plantslice=1(?:&|$)/.test(location.search)) SLICE.on = true; } catch (e) {}
   const sliceRoom = () => { if (!SLICE.on) return true; const at = ledgerFrame(); if (at === null) return true; const o = performance.now() - at < SLICE.frameMs; if (!o) SLICE.cut++; return o; };
   // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
@@ -2392,7 +2392,13 @@ var COVER_RING = (() => {
       const extra = SLICE.on && FIELD && !LAWN ? FEMA : 0;
       const room = (x = 0) => { const ms = performance.now() - t0; return ms < budget + x && (share ? ms < S.shareMs : ledgerOpen(x)) && sliceRoom(); };
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true); const p = pend, s0 = performance.now(); let done = false;
-        try { do { const r = pend.g.next(); if (r.done) { pend = null; done = true; break; } } while (pend && room(p.f ? extra : 0)); }
+        // (round 4: the lawn starved again, 5.4 s against 1.6 - the sliced cell went on past the budget on EVERY picture, also those whose
+        //  ledger was already shut, where no whole cell would start; and a picture past 22 ms gave the cell one slice of a few rows only, the
+        //  cover's square left empty a moment. Now the room is read ONCE, as the step starts: open, the cell goes on as a whole one would
+        //  (the budget and the ledger, + FEMA for the field's); shut or past 22 ms, it takes SLICE.minMs only - every cell ends, and a
+        //  picture past 22 ms costs the rings their minimum slices, no more)
+        const x0 = room() ? (p.f ? extra : 0) : -1, min = SLICE.on ? SLICE.minMs : 0;
+        try { do { const r = pend.g.next(); if (r.done) { pend = null; done = true; break; } } while (pend && (performance.now() - s0 < min || (x0 >= 0 && room(x0)))); }
         finally { if (hold) BIO.hold(false); p.ms = (p.ms || 0) + performance.now() - s0; if (done && p.f) FEMA = FEMA ? 0.8 * FEMA + 0.2 * p.ms : p.ms; } };
       // (PLANT-SLICE: the cell in the making takes at least one slice a picture whatever the room - every cell ends - and the field's
       //  cells and its tiers' swaps go through it as the cover's do; the lawn still builds whole)
