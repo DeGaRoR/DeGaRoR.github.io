@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T16:30:12Z
+# WORKER-1 status, 2026-12-28T16:30:43Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1037,6 +1037,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:16Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 2 of 4 pushed): 1caec30089 gfx=laptop rc=0: VERDICT GARAGE UP at 35 s, WORLD STALLED: never began unchanged since 35 s (garage step 12/12 done, world not begun, to the 900-s cap). Boot 3 (80cca29619 = Brutus-2, gfx=retro) started 16:15Z.
 - 16:25Z A0 REDS: hbclear-1 queued right after bootstall-note-1, before the A/B group: claude/ci/hbclear-1 fetched, FETCH_HEAD = a5cc93412; clone not shallow; fresh detached worktree + HEAD check; bash ci/hbclear-1/run.sh as written; the whole out dir (shots/*.jpg included, git add -f) -> ci/hbclear-1-out/ on claude/ci-results-hbclear-1, pushed after each step. bootstall-2 now: boot 3 of 4 (80cca29619 = Brutus-2, gfx=retro) at 588 s: garage step 12/12, world frac 0.95, phase world still ticking - the same picture as live's retro boot so far.
 - 16:30Z A0 REDS: glaredry queued NEXT (ahead of bootstall-note-1 and hbclear-1): claude/ci/glaredry fetched, FETCH_HEAD = 620e5a00a; fresh detached worktree + HEAD check; bash ci/glaredry/run.sh as written; out -> ci/glaredry-out/ on claude/ci-results-glaredry, pushed after each step (B's part as soon as PAGE_B ends); PNGs over 2 MB left out. NOT run alongside: bootstall-2's world page holds ~8 GB (renderer 5.9 + GPU process 2.3 GB) with ~7 GB free, and pages of that size are what the memory cgroup has killed here 17 times - a second page would likely void one of them. So it starts when bootstall-2 ends: boot 3 (Brutus-2 retro) ends ~16:31Z, boot 4 (Brutus-2 laptop) ~16:46Z -> glaredry B pushed ~17:02Z, A ~17:17Z - past your 16:55Z. If B by 16:55 matters more than bootstall-2's 4th boot, say CUT BOOT 4 and I stop bootstall-2 after boot 3 (push its 3 boots) and start glaredry at once.
+- 16:30Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 3 of 4 pushed): 80cca29619 gfx=retro rc=0 [80cca29619-retro] VERDICT GARAGE UP at 63 s, WORLD STALLED: step world unchanged since 69 s - Brutus-2 (the 25 Dec load) stalls the world on retro just like live 1caec30089 did. Boot 4 (80cca29619 gfx=laptop) started 16:30Z, ends by ~16:46Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
