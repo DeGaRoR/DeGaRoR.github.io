@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T14:54:12Z (UTC)
+- updated: 2026-12-28T15:07:49Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: plantslice-5 (alone), then crash-2 (ALONE)
-- last progress: 2026-12-28T14:54:12Z plantslice-5 starts
+- running: crash-2 (Engines, a timing measurement, ALONE)
+- last progress: 2026-12-28T15:07:49Z plantslice-5 ended; crash-2 starts
 
 ## Queue (in order)
 RUNNING: plantslice-5 (World-rocks round 5: dc247c312, COMMITHYGIENE + build + COVERBLOCKS alone, ~15 min) -> crash-2 (Engines, ALONE: 968872cdf, 4 trees, ~35-45 min; a measurement, no verdict) -> then STANDING BY for A0's next job.
