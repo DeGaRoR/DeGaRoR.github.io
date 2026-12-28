@@ -1,4 +1,4 @@
 JOB ws785-6 (* A0 REDS for World-airfields (WS-785): seconds plus a build); out claude/ci-results-ws785-6, ci/ws785-6-out/ (out.meta.txt is WORKER-5's)
-start 2026-12-28T19:09:59Z; RUNNING
+start 2026-12-28T19:09:59Z; end 2026-12-28T19:11:00Z
 fresh detached worktree at ca2c4ed655aa2f1c52ed1540ec0befc96e8adae2, HEAD ca2c4ed655aa2f1c52ed1540ec0befc96e8adae2; from its root: bash ci/ws785-6/run.sh $PWD/out-ws785-6; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.12 1.16 1.41 load at start; alone
+nproc 4; 15 GB, no swap; node v22.23.5; 1.03 1.14 1.40 load at start; alone
