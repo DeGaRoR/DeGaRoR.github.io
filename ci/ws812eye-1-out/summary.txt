@@ -1,8 +1,10 @@
 ws812eye-1 HEAD 19761593245e23cc29e355fd73c2160b6b0861b3
-RUNNING ws812eye-1
+RAN ws812eye-1
 tree da079d9996b2b6b16b56db1cf198b00d65741726
 CHECK | exit 0 | 0 s
 BUILD | exit 0 | 3 s
 off_w20 | exit 0 | 264 s
 on_w20 | exit 0 | 295 s
 off_w7 | exit 0 | 290 s
+on_w7 | exit 0 | 293 s
+DONE ws812eye-1
