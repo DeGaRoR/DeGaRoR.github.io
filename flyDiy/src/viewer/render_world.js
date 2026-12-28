@@ -2748,8 +2748,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // the splat and the inspection out (the existing PLAIN ground's text, G1521), keyed as the plain state keys that text (so a plain page shares its
     // programs, three links one), linked at load with the family's stand-ins (groundWarm, unshadowed: the capture draws the ground without shadow
     // lookups). The mirror swaps a ground mesh's material for its twin during its capture only (water.js mirrorCull; groundMirPlain(m) below)
-    const MIR_PLAIN = new WeakMap();
-    const mirTwin = (m, base, hook, attrs) => { if (!hook || !m) return null; const c = m.clone(); c.onBeforeCompile = hook; c.customProgramCacheKey = groundMirKey(base);
+    // (OFF until the user has seen the pictures, A0 28 Dec: no twin is made, linked or listed unless the page asks, ?mirplain=1 - the load as before)
+    const MIR_PLAIN = new WeakMap(), MIR_PLAIN_ON = typeof location !== 'undefined' && /[?&]mirplain=1(?:&|$)/.test(location.search || '');
+    const mirTwin = (m, base, hook, attrs) => { if (!MIR_PLAIN_ON || !hook || !m) return null; const c = m.clone(); c.onBeforeCompile = hook; c.customProgramCacheKey = groundMirKey(base);
       c.userData = { progOwner: ((m.userData && m.userData.progOwner) || base) + ' (the mirror\'s plain twin)' }; c.groundFamily = GROUND_FAMILY; GROUND_FAMILY.add(c); c.groundCacheRole = 'mirror-plain'; MIR_PLAIN.set(m, c);   // (the role: never paired by ?groundcache=1's renderer)
      
       if (attrs) groundWarm(base + ':mir', () => c, attrs, false); return c; };
