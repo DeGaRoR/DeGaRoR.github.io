@@ -4,3 +4,4 @@ start 2026-12-28T17:14:26Z
 run.sh exit 0; end 2026-12-28T17:15:01Z; other node processes seen during the run: see glarestr-1-worker6.txt
 git status of flyDiy/ after the run (its run.sh restores it): 
 no Chrome process seen during the run (checked every 5 s)
+the stand-in rig's own leftovers were taken out of ci/glarestr-1-out/ (A0 asked for summary.txt and strings_A/B.txt only): 9 empty PNG stills (0 bytes) and glare_slot_A/B.json (the stand-in's placeholder readings, gpu 'stand-in'); check.txt kept
