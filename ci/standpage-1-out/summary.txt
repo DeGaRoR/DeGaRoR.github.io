@@ -18,3 +18,9 @@ stand {"phase":"TAXI","steps":0,"obstN":null,"tkPairs":null,"armedN":0,"obst":"i
 taxi  {"phase":"TAXI","steps":1202,"obstN":null,"tkPairs":null,"armedN":217,"obst":"","trunks25":0,"trunkNearest":null}
 armed share over 1200 frames: 0.181
 == HOME start 19:35:34
+exit 0 19:42:31
+go ok | boot 285.908 s | wall 416.133 s | worker {"phase":"live","reason":null,"live":true,"inline":null}
+stand {"got":true}
+taxi  {"phase":"TAXI","steps":1201,"obstN":null,"tkPairs":null,"armedN":422,"obst":"","trunks25":0,"trunkNearest":null}
+armed share over 1200 frames: undefined
+== w15 start 19:42:31

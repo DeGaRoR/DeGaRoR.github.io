@@ -1,0 +1,63 @@
+{
+ "start": "HOME",
+ "build": "builds/cessna172r_2026-11-08.json",
+ "frames": 1200,
+ "errors": [],
+ "bootS": 285.908,
+ "go": "ok",
+ "p1": {
+  "tag": "stand",
+  "phase": "TAXI",
+  "cgPage": [
+   -152.19,
+   31.76,
+   618.72
+  ],
+  "stand": null,
+  "gotProbe": true
+ },
+ "p2": {
+  "tag": "taxi",
+  "phase": "TAXI",
+  "cgPage": [
+   -97.74,
+   31.74,
+   636.93
+  ],
+  "stand": {
+   "steps": 1201,
+   "cg": [
+    -97.86,
+    31.74,
+    636.85
+   ],
+   "obstN": null,
+   "tkPairs": null,
+   "gndSampled": 405,
+   "gndSkipped": 15390,
+   "gcCells": null,
+   "dmg": {
+    "armedN": 422,
+    "yields": 0,
+    "breaks": 0
+   },
+   "memo": {
+    "hits": 347017,
+    "misses": 6876265,
+    "wearReads": 311
+   },
+   "tiles": 76425,
+   "obstacles": [],
+   "trunks25": 0,
+   "trunkNearest": null
+  },
+  "gotProbe": true
+ },
+ "simw": {
+  "phase": "live",
+  "reason": null,
+  "live": true,
+  "inline": null
+ },
+ "wallS": 416.133
+}
