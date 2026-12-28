@@ -1,13 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T20:07:57Z (UTC)
+- updated: 2026-12-28T20:18:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: camjit-2 HERE; then ws794-1n, worldorigin-1, ws808 b1, dec16
-- last progress: 20:07Z ws794-local-1-built and grassfoot-1-built DONE (build 0, 6 built files each)
+- running job: camjit-2 HERE; then ws794-1n, ws812-1n, worldorigin-1, ws808 b1, dec16
+- last progress: 20:18Z camjit-2 3/4 steps
 - queue: camjit-2 (dbc8687fb1 -> claude/ci-results-game-camjit-2): RUNNING HERE since 19:54Z
 ws794-1n (7566d4c6fb, 12 node gates, ~1 h): after camjit-2
+ws812-1n (4d76d672bf, 13 node gates, ~1 h): after ws794-1n
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
