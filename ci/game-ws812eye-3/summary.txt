@@ -1,1 +1,10 @@
-RUNNING game-ws812eye-3 (started 23:30:36): claude/game/ws812eye-3 5b9e6988f, bash ci/ws812eye-3/run.sh "/workspace/wt-job-game-ws812eye-3/out-ws812eye-3" as written, from the repo root, alone (one lane); out-game-ws812eye-3/ copied to ci/ws812eye-3-out/ (PNGs and JSONs included) and pushed after every gate
+ws812eye-3 HEAD d3604befcb45321910416a7ee9206913e9a0602e
+RAN ws812eye-3
+tree 55ca88cca119e099a1cfc40e1e08eedfb0e859a0
+CHECK | exit 0 | 0 s
+BUILD | exit 0 | 3 s
+off_w20 | exit 0 | 236 s
+on_w20 | exit 0 | 237 s
+off_w7 | exit 0 | 217 s
+on_w7 | exit 0 | 223 s
+DONE ws812eye-3
