@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T05:15:32Z (UTC)
+- updated: 2026-12-28T05:21:47Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T05:15:32Z garage-b3v2node ended; standing by
+- last progress: 2026-12-28T05:21:47Z garage-b3v2node DONE (only DMGSCAR 2 of 111 red); Garage queue empty; standing by
 
 ## Queue (in order)
-RUNNING: garage-b3v2node (4b02499a0; ROUNDTRIP running, then BOOT, UISMOKE, FLOWNBAKE, DMGWRECK, DMGSCAR, BENCH, CABINFOLD --selftest) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 05:21Z 28 Dec).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -146,6 +146,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - garage-b4node (* A0 REDS): DONE 02:3xZ 28 Dec on 6e4f8cebb: COMMITHYGIENE, FOLDWRITTEN, ROUNDTRIP, BOOT, UISMOKE, PROGRAMS, DMGWRECK PASS; DMGSCAR FAIL (2 of 111: the 10 ft/s and the 6 m/s drops onto the wheels record a scar); FOLDWRITTEN --selftest PASS (7/7 red) -> claude/ci-results-garage-b4node
 - garage-c1node (* A0 REDS): DONE 03:1xZ 28 Dec on 0818b3741: COMMITHYGIENE, ROUNDTRIP, BOOT, UISMOKE, DMGWRECK PASS; BONEDIRTY FAIL (2: 'the whole aeroplane moved (the bones are relative to it): kept', 'the counts kept (SHADOW_FOLD.sent / kept) (6 / 2)'); DMGSCAR FAIL (2 of 111, the same two wheel drops as b4node); BONEDIRTY --selftest PASS (5/5 red) -> claude/ci-results-garage-c1node
 - garage-b3node (* A0 REDS): DONE 04:0xZ 28 Dec on 5012a3618: COMMITHYGIENE, CABINFOLD, ROUNDTRIP, BOOT, UISMOKE, FLOWNBAKE, DMGWRECK, BENCH PASS; CABINFAR FAIL (4: C3 and C8 on the Cub and the C172; rows added by WORKER-6, run.sh's grep missed them); DMGSCAR FAIL (2 of 111, the same two wheel drops); CABINFOLD --selftest PASS (5/5 red) (REPLACED by garage-b3v2node after it ended; nothing to stop) -> claude/ci-results-garage-b3node
+- garage-b3v2node (* A0 REDS, replaces garage-b3node): DONE 05:2xZ 28 Dec on 4b02499a0: COMMITHYGIENE, CABINFOLD, CABINFAR (v1's 4 reds gone), ROUNDTRIP, BOOT, UISMOKE, FLOWNBAKE, DMGWRECK, BENCH PASS; DMGSCAR FAIL (2 of 111, the same two wheel drops); CABINFOLD --selftest PASS (7/7 red) -> claude/ci-results-garage-b3v2node @dfeca9b8
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
