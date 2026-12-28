@@ -45,3 +45,5 @@ LINE 14/21 start 11:46:15: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 14 exit 1 | memory kills 0 | GATE lines: 6
 LINE 15/21 start 11:55:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTES,SAVE,SCENERY,SCENERYED,SCENERYLIGHTS
 PAUSED after line 14 of 21 (11:55:31) - PAUSED for A0 REDS release job skipmat-1; resumes at line 15
+LINE 15/21 start 12:12:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTES,SAVE,SCENERY,SCENERYED,SCENERYLIGHTS
+LINE 15 exit 0 | memory kills 0 | GATE lines: 5

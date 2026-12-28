@@ -1,4 +1,4 @@
-RUNNING REDS EG 2 (so far: PASS 73 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS EG 2 (so far: PASS 78 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-eg-2: ref a72e28e79952366a7367d66624ad63c8dbf42fe4; reds-eg-2 (A0 REDS): garage-eyeguard-1, BRANCH side only, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs d9196944b eg/reds-eg-2.txt (no README in eg/; DERIVED 22 planes + the gates as listed); 83 gates in 20 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L20.log (one per line), R_<gate>.log (retries).
 LINE 1/21 start 07:29:42: node tools/build.js   # testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -47,6 +47,8 @@ LINE 14/21 start 11:46:15: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 14 exit 1 | memory kills 0 | GATE lines: 6
 LINE 15/21 start 11:55:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTES,SAVE,SCENERY,SCENERYED,SCENERYLIGHTS
 PAUSED after line 14 of 21 (11:55:31) - PAUSED for A0 REDS release job skipmat-1; resumes at line 15
+LINE 15/21 start 12:12:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ROUTES,SAVE,SCENERY,SCENERYED,SCENERYLIGHTS
+LINE 15 exit 0 | memory kills 0 | GATE lines: 5
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   AA               PASS
@@ -118,11 +120,11 @@ PAUSED after line 14 of 21 (11:55:31) - PAUSED for A0 REDS release job skipmat-1
   PROGRAMS         FAIL   GATE: FAIL (1)
       FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
   PROJECTS         PASS
-  ROUTES           NOT RUN YET
-  SAVE             NOT RUN YET
-  SCENERY          NOT RUN YET
-  SCENERYED        NOT RUN YET
-  SCENERYLIGHTS    NOT RUN YET
+  ROUTES           PASS
+  SAVE             PASS
+  SCENERY          PASS
+  SCENERYED        PASS
+  SCENERYLIGHTS    PASS
   SIMWORKER-START  NOT RUN YET
   SINKVIS          NOT RUN YET
   SKIN             NOT RUN YET
