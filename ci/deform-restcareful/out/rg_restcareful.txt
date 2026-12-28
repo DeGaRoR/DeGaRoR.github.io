@@ -1,1 +1,11 @@
 tools/flight_core.js (5465.0 KB), index.html (22323.8 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build e613f6029e77 (575 named inputs), 2779 ms
+=== RESTCAREFUL ===
+  ok   Twin Otter v2: the measure bites - the old rule (params.armOld) arms 600 of the 600 frames at rest
+(246.9 s)
+GATE RESTCAREFUL: PASS
+
+──────── summary ────────
+RESTCAREFUL PASS   247.2 s
+total            247.2 s
+
+BATTERY: PASS
