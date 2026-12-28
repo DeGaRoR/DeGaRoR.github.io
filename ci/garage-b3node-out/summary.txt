@@ -11,4 +11,5 @@ ROUNDTRIP | exit 0 | 1108 s | GATE ROUNDTRIP: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 UISMOKE | exit 0 | 115 s | GATE UISMOKE: PASS;
 FLOWNBAKE | exit 0 | 1 s | GATE FLOWNBAKE: PASS;
+DMGWRECK | exit 0 | 129 s | GATE DMGWRECK: PASS;
 == FAIL rows, word for word
