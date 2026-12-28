@@ -1,0 +1,3 @@
+  ok   1 feas.broken is BROKEN  (broken: validate: feas.broken 0.0: no field w99; leg 1 step 1 (land): to "w99" is no aerodrome of the game (not in the world))
+  ok   1 the bad place id is named  (validate: feas.broken 0.0: no field w99; leg 1 step 1 (land): to "w99" is no aerodrome of the game (not in the world))
+  ok   1 nothing flown
