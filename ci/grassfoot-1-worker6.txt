@@ -1,3 +1,4 @@
 WORKER-6: SHA 00d4d3cc1135623024e0dada53762ede8967293d (want 00d4d3cc1135623024e0dada53762ede8967293d; claude/ci/grassfoot-1), a fresh detached worktree
 cmd, from the repo root: bash ci/grassfoot-1/run.sh "$PWD/out-grassfoot-1"; out-grassfoot-1/ copied here after every gate
 start 2026-12-28T18:49:56Z
+run.sh exit 0; end 2026-12-28T18:57:54Z

@@ -15,3 +15,27 @@ GRASSSIDES | exit 0 | 13 s | GATE GRASSSIDES: PASS;
 COVERBOOT | exit 0 | 284 s | GATE COVERBOOT: PASS;
 == FAIL rows, word for word
 COVER |   FAIL 21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own  (fade-leaf-gh)
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     0.9 s
+
+== WORKER-6: run_gates' own summary row for COVER, word for word
+COVER     FAIL    63.4 s
+
+== WORKER-6: run_gates' own summary row for COVERBOOT, word for word
+COVERBOOT PASS   283.3 s
+
+== WORKER-6: run_gates' own summary row for FADES, word for word
+FADES     PASS     0.8 s
+
+== WORKER-6: run_gates' own summary row for GRASSSIDES, word for word
+GRASSSIDES PASS    13.6 s
+
+== WORKER-6: run_gates' own summary row for GREENGRASS, word for word
+GREENGRASS PASS    38.0 s
+
+== WORKER-6: run_gates' own summary row for LAWN, word for word
+LAWN      PASS    40.7 s
+
+== WORKER-6: run_gates' own summary row for TREES, word for word
+TREES     PASS    11.2 s
