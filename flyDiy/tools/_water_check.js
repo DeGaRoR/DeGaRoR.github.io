@@ -364,6 +364,64 @@ console.log('\n3. THE LAWS');
           && between.length > 0 && between.length < 8000 && !/craft[A-Za-z]*\.(position|quaternion|rotation|scale|matrix)\b|updateMatrixWorld|matOnceRelease/.test(between)
           && pre.length > 0 && !/craft|updateMatrixWorld\(/.test(pre.replace(/(mc|sky|cq)\.updateMatrixWorld\(true\)/g, '')),
           'hull-walk: the capture skips its walk of the aeroplane when the scene comes in held (MATONCE walked it after the writers, ' + between.length + ' chars before the capture, no write to the aeroplane there or in mirrorRender before the draw) - the same matrices; a scene that walks itself still walks it; ?mirwalk=1 = before'); }
+      // THE KEPT LIST (cut (a), A0 28 Dec; the census at SEA: the cull 2.4 ms of a 6.5 ms capture, ~1 100 meshes walked each capture): the tree laid out once
+      // in flatWalk's order and walked as a list - the same visits in the same order and the same entries as the walk, a hidden subtree skipped by index; an add
+      // anywhere (Object3D add / remove) builds it again; a top-level 'craft' child's meshes carry the aeroplane's mark. ON by default, ?mirkeep=0 = before,
+      // ?mirkeep=check runs the walk after the list each capture and counts a difference (keepBad)
+      { const M = W.mirror, cu = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorUncull('));
+        const P0 = { add(c) { c.parent = this; this.children.push(c); return this; }, remove(c) { const i = this.children.indexOf(c); if (i >= 0) this.children.splice(i, 1); c.parent = null; return this; } };
+        const on = { test: c => c === 1 }, off = { test: () => false };
+        const N = (n, o, k) => { const x = Object.assign(Object.create(P0), { n, name: n, visible: true, renderOrder: 0, layers: on, parent: null, userData: {} }, o, { children: k || [] }); for (const c of x.children) c.parent = x; return x; };
+        const m9 = N('m9', { isMesh: true }), m8 = N('m8', { isMesh: true }, [m9]);
+        const G0 = N('G0', { isGroup: true }, [N('m1', { isMesh: true }), N('G1', { isGroup: true, renderOrder: 2 }, [N('m2', { isMesh: true })]), N('H', { visible: false }, [N('m3', { isMesh: true })]),
+          N('m4', { isMesh: true, layers: off }, [N('m5', { isMesh: true })]), N('O', {}, [N('Lt', { isLight: true }, [N('m6', { isMesh: true })])]), N('LOD', { isLOD: true }, [N('m7', { isMesh: true })]), m8]);
+        const C0 = N('craft:body', { isGroup: true }, [N('wing', { isMesh: true }, [N('flap', { isMesh: true })])]);
+        const scene = N('scene', { isScene: true }, [G0, C0]);
+        const run = how => { m8.layers = on; const seen = []; const v = o => { seen.push(o.n); if (o === m8) o.layers = off; };
+          const L = how === 'walk' ? W.mirrorFlatList(scene, v, 1) : W.keepWalk(scene, W.keepList(scene), v, 1, true); return { seen: seen.join(), list: L.map(o => o.n).join() }; };
+        const b0 = M.keepB, a = run('walk'), k = run('keep'), b1 = M.keepB, k2 = run('keep'), b2 = M.keepB;
+        const KS = W.keepState, own = KS.o.filter((o, i) => KS.own[i] === 1).map(o => o.n).join();
+        const v0 = W.keepVer.v; G0.add(N('m10', { isMesh: true })); const v1 = W.keepVer.v, a3 = run('walk'), k3 = run('keep'), b3 = M.keepB;
+        H_hide: { G0.children[2].visible = true; } const a4 = run('walk'), k4 = run('keep'); G0.children[2].visible = false;
+        verdict(M.keep === true && M.keepCheck === false && /MIR\.keep = !\/\[\?&\]mirkeep=0\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+          && a.seen === k.seen && a.list === k.list && a.list === 'm1,G1,m5,Lt,LOD,m9,wing' && b1 === b0 + 1 && k2.list === a.list && b2 === b1
+          && own === 'wing,flap' && v1 > v0 && a3.list === k3.list && /m10/.test(k3.list) && b3 === b2 + 1 && a4.seen === k4.seen && a4.list === k4.list && /m3/.test(k4.seen)
+          && /if \(KP\) \{ MIR\.flatE = keepWalk\(scene, KP, visit, mc\.layers, craftOn\)\.length;/.test(cu) && /const CRAFT = craftOn && \(!KP \|\| MIR\.keepCheck\) \? new Set\(\) : null;/.test(cu)
+          && /else if \(MIR\.flat && MIR\.matOnce\) MIR\.flatE = mirrorFlatList\(scene, visit, mc\.layers\)\.length;/.test(cu),
+          'mirror kept list: ON by default (?mirkeep=0 = before, ?mirkeep=check = the walk after it, counted); the list visits ' + k.seen.split(',').length + ' nodes in the walk\'s order and lists ' + k.list.replace(/,/g, ' ') + ' as the walk does (a culled mesh gives way to its child, a hidden subtree skipped, shown again: read live); built once (' + (b1 - b0) + '), kept (' + (b2 - b1) + ' build on the next capture), built again after an add (m10 listed); the aeroplane\'s meshes marked (' + own + ')'); }
+      // WS-730 THE HULL WHERE WATER IS DRAWN (A0 28 Dec): over a lake the aeroplane's own capture is cut to the lakes at its level on the screen (the mirror's
+      // lakesRect + the ripples' margin) and not taken with none in view; the shader reads the target only inside it (huv in 0..1). ?hullclip=0 = before;
+      // ?hullseen=1 (off): no capture after 3 answered frames whose water queries saw none of its body. A camera at the origin looking down -z, fov 90:
+      // a pond 10 m below from 10 to 30 m ahead lies in the frame's lower middle
+      { const H = W.hull, hr = w.slice(w.indexOf('function hullRender('), w.indexOf('function hullRender(') + 9000);
+        const t = 1, n = 0.1, fa = 1000, P = [t, 0, 0, 0, 0, t, 0, 0, 0, 0, -(fa + n) / (fa - n), -1, 0, 0, -2 * fa * n / (fa - n), 0];
+        const cam = { aspect: 1, projectionMatrix: { elements: P }, matrixWorldInverse: { elements: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] } }, sz = { x: 1000, y: 1000 };
+        const q0 = W.own.quads; W.own.quads = [{ x0: -5, x1: 5, z0: -30, z1: -10, y: -10 }];
+        const full = W.hullClip(cam, -10, sz, [0, 0, 1000, 1000]), top = W.hullClip(cam, -10, sz, [0, 0, 1000, 100]), other = W.hullClip(cam, -30, sz, [0, 0, 1000, 1000]), part = W.hullClip(cam, -10, sz, [400, 700, 600, 800]);
+        W.own.quads = q0;
+        verdict(H.clip === true && H.seenSkip === false && full && full[0] > 150 && full[0] < 250 && full[2] > 750 && full[2] < 850 && full[1] > 550 && full[1] < 666 && full[3] === 1000
+          && top === null && other === null && part && part.join() === '400,700,600,800'
+          && /if \(HULL\.clip && OWN\.quads && Math\.abs\(waterY - MIR\.seaY\) >= OWN_M\) \{/.test(hr) && /HULL\.nolake\+\+; if \(HULL\.on\) hullOff\(\); HULL\.why = 'nolake'; return false;/.test(hr)
+          && /if \(HULL\.seenSkip && hullUnseen\(waterY\)\)/.test(hr) && hr.indexOf('hullClip(camera, waterY, size') < hr.indexOf('mc.setViewOffset(size.x, size.y, x0, y0, x1 - x0, y1 - y0)')
+          && /if \(huv\.x > 0\.0 && huv\.x < 1\.0 && huv\.y > 0\.0 && huv\.y < 1\.0\)/.test(w),
+          'hull where water is drawn (WS-730): ON by default (?hullclip=0 = before; ?hullseen=1 off); a full-frame rectangle over a pond below is cut to ' + JSON.stringify(full) + ' (the pond + the ripples\' margin), one above the horizon and one at another level get none (no capture), one inside the pond stays whole; the cut comes before the view offset and the target; the shader reads it only inside'); }
+      // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec, the user: "plain ground first ... the existing plain ground shader"): each drawn ground material has a
+      // twin made with it (render_world mirTwin: the same hook with the splat and the inspection out = the plain text, keyed as the plain state keys it,
+      // never in the scene, linked at load with the world's lights: app.js compileDepthVariants), swapped in for the capture only (mirrorCull's visit,
+      // unshadowed) and put back in mirrorUncull (the capture's finally). OFF by default until the user has seen the pictures (A0 28 Dec): ?mirplain=1 = on
+      { const rw = src('src/viewer/render_world.js'), ap = src('src/viewer/app.js'), mp = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function mirrorOff('));
+        const twins = (rw.match(/mirTwin\((gMat|FINE\.mat|oMat|m), '(island-ring|island-fine|island-outer)'/g) || []).length;
+        verdict(W.mirror.plainG === false && /MIR\.plainG = \/\[\?&\]mirplain=1\(\?:&\|\$\)\/\.test\(S\)/.test(w)
+          && /const GP = MIR\.plainG && scene\.userData && typeof scene\.userData\.groundMirPlain === 'function' \? scene\.userData\.groundMirPlain : null;/.test(w)
+          && /if \(GP && !Array\.isArray\(o\.material\)\) \{ const tw = GP\(o\.material\); if \(tw\) \{ SWAPPED\.push\(o, o\.material, o\.receiveShadow\); o\.material = tw; o\.receiveShadow = false;/.test(w)
+          && /for \(let i = 0; i < SWAPPED\.length; i \+= 3\) \{ SWAPPED\[i\]\.material = SWAPPED\[i \+ 1\]; SWAPPED\[i\]\.receiveShadow = SWAPPED\[i \+ 2\]; \} SWAPPED\.length = 0;/.test(w)
+          && /finally \{[^}]*mirrorUncull\(\);/.test(mp)
+          && /const SP = SPL && !mir && !SPL\.api\.plain\(\) \? SPL : null;/.test(rw) && /const full = !mir && groundFull\(\);/.test(rw)
+          && /groundMirKey = base => \(\) => \(GROUND_DISC_SHARED && \(base === 'island-ring' \|\| base === 'island-fine'\) \? 'island-disc-shared' : base\) \+ ':plain' \+ \(SPL && SPL\.api\.stripKey \? SPL\.api\.stripKey\(\) : ''\);/.test(rw)
+          && twins === 5 && /if \(attrs\) groundWarm\(base \+ ':mir', \(\) => c, attrs, false\)/.test(rw) && /m\.receiveShadow = e\.rs;/.test(rw)
+          && /c\.groundCacheRole = 'mirror-plain'/.test(rw) && /MIR_PLAIN_ON = typeof location !== 'undefined' && \/\[\?&\]mirplain=1\(\?:&\|\$\)\/\.test\(location\.search \|\| ''\);/.test(rw) && /const mirTwin = \(m, base, hook, attrs\) => \{ if \(!MIR_PLAIN_ON \|\| !hook \|\| !m\) return null;/.test(rw) && /scene\.userData\.groundMirPlain = groundMirPlain;/.test(rw)
+          && /filter\(e => \/:mir\$\/\.test\(e\.name\)\)/.test(ap) && /jobs\.push\(D\(\(\) => pass\(g, aa && aa\.target \? aa\.target\(\) : PLAIN_RT\(\), sc, false\)\)/.test(ap),
+          'the mirror\'s plain ground: OFF until the user has seen the pictures (?mirplain=1 = on; off, no twin is made, linked or listed: the load as before); ' + twins + ' twins made with their ground materials (the ring, the fine tiles and their tier, the outer ring twice), the plain text keyed as the plain state keys it, linked at load unshadowed with the world\'s lights; a ground mesh wears its twin for the capture alone and gets its own back in the capture\'s finally'); }
       // MIRROR CUT (WS-575, A0 24 Dec; Perf Lead: the mirror at 15-22 ms CPU a frame on the 3080, Cessna floats taxiing; the mirror stays every frame): a LOOK CHANGE,
       // ON BY DEFAULT (THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI ... priority to smoothness'). ?mircut=1: the small things (animals, life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover
       // ring and the grass, anything under cutPx and the aeroplane's parts under cutCraftPx out of the capture; ?mircut=2 keeps the cover and the grass (= the menu's
@@ -378,8 +436,8 @@ console.log('\n3. THE LAWS');
           && /if \('mirPlants' in o && !MIR\.cutQ\) MIR\.cutCover = o\.mirPlants !== 'on';/.test(w)
           && !!CUT && names.every(n => CUT.test(n)) && !kept.some(n => CUT.test(n))
           && /if \(MIR\.cut && MIR\.cutCover && !skipLean && !\(RG && MIR\.ringSkip\)\) for \(const o of scene\.children\) if \(o\.visible && \/\^\(coverRing\|patternVis\|grassField\|grass\)\/\.test\(o\.name \|\| ''\)\) \{ o\.visible = false; skipped\.push\(o\); \}/.test(mp6)
-          && /cut: MIR_CUT\.test\(o\.name\) \|\| !!o\.userData\.rwyLight \}\);/.test(cu) && /if \(MIR\.cut && K\.cut\) return out\(o, 4\);/.test(cu)
-          && /const CRAFT = \(L && MIR\.perLake\) \|\| MIR\.cut \? new Set\(\) : null;/.test(cu)
+          && /function mirKindOf\(o\) \{ return \{ n: o\.name, flat: MIR_FLAT\.test\(o\.name\), thin: MIR_THIN\.test\(o\.name\), cut: MIR_CUT\.test\(o\.name\) \|\| !!o\.userData\.rwyLight \}; \}/.test(w) && /if \(!K\) K = mirKind\(o\); else if \(K\.n !== o\.name\) Object\.assign\(K, mirKindOf\(o\)\);/.test(cu) && /if \(MIR\.cut && K\.cut\) return out\(o, 4\);/.test(cu)
+          && /const craftOn = !!\(\(L && MIR\.perLake\) \|\| MIR\.cut\)/.test(cu)
           && /if \(!o\.frustumCulled\) \{ if \(own && MIR\.cut\) \{ [^}]*MIR\.cutCraftPx \* [^}]*out\(o, 4\); \} return; \}/.test(cu)
           && /\(MIR\.cut \? Math\.max\(MIR\.smallPx, MIR\.cutPx\) : MIR\.smallPx\)/.test(cu),
           'mirror cut: ON by default (?mircut=1 = the small things, the cover and the grass, under 6 px, the aeroplane\'s parts under 2 px out of the capture; ?mircut=2 keeps the cover and the grass, ?mircut=0 = before); the menu\'s plants row moves the cover alone, live, and leaves a URL\'s ?mircut= alone; the list cuts ' + names.length + ' small kinds and keeps ' + kept.length + ' big ones; each line of the cull and the skip under MIR.cut');
@@ -390,7 +448,7 @@ console.log('\n3. THE LAWS');
       // source, one weight: no step at 30 m, dry to wet or the eye turning); the hull's capture at the frame's resolution (res 1, maxPx 2048); ?mirhullcraft=0 the kill switch (both as before)
       { const mc9 = w.slice(w.indexOf('function mirrorCull('), w.indexOf('function mirrorCull(') + 6000), H = W.hull;
         verdict(W.mirror.craftHull === true && H && H.res === 1 && H.maxPx === 2048
-          && /const own = CRAFT && CRAFT\.has\(o\); if \(own && MIR\.craftHull && PROTO\.hull\) return out\(o, 4\);/.test(mc9)
+          && /const own = own0 === undefined \? CRAFT && CRAFT\.has\(o\) : own0; if \(own && MIR\.craftHull && PROTO\.hull\) return out\(o, 4\);/.test(mc9)
           && mc9.indexOf('MIR.craftHull && PROTO.hull') < mc9.indexOf('if (!o.frustumCulled && !own) return;')
           && /if \(\/\[\?&\]mirhullcraft=0\(\?:&\|\$\)\/\.test\(S\)\) MIR\.craftHull = false;/.test(w)
           && /if \(!MIR\.craftHull\) \{ HULL\.res = 0\.5; HULL\.maxPx = 1024; \}/.test(w)
