@@ -14,4 +14,3 @@ TURNPAD   PASS   306.4 s
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 GATE ARCHETYPES: FAIL (1)
 ARCHETYPES FAIL  3473.5 s
-== line 5 start 10:55:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
