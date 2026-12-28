@@ -1,14 +1,13 @@
-2026-12-28T04:34:14Z
-RUNNING: deform-ws681h since 03:55Z 28 Dec (* Deform via A0 REDS, ~1.5 h, node only; e8a42032a1; run_h.sh: careful rc 0 x2; referee 17 of 17 IDENTICAL; DMGDETERMINISM's 12 crashes IDENTICAL every frame; ARMLOAD PASS, FLATPOST PASS; eqv2 per core running, then the differing rows frame by frame) | next: nothing | DONE: deform-armwhy 16dcef121, steer2-a 937c967c2 (L1-L6 exit 0; L3 17 identical/0 diff/1 only; L4 STEERNEW 2/4 PASS; L5 11 identical/6 diff; L6 5 identical), deform-mount5cert b024c5d83, w15up-2 8e7023ce4, w15up-1 1dc1b916f, t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: new), labswap-2 9bb25ea29, livery-ws665-3 a01ef4a00, skinflip2-cure-1 9401b6519, deform-mount4 1969e3ba0, rollanim-master-1 890a338c2 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 deform-ws681h (here)
+2026-12-28T05:30:03Z
+RUNNING: deform-ws681h-a since 05:31Z 28 Dec (* Deform via A0 REDS, node only, ALONE on the machine; 3a46dccb6e claude/scratch-deform-ws681h-a; bash ci_tools/deform-ws681a/run_ha.sh: build, ARMLOAD/FLATPOST/STANDYIELD/FLEX/ULTRALIGHT and the DMG gates --jobs=2, then DMGCERT alone --jobs=1) | next: nothing | DONE: deform-ws681h d29ae8d6f (base vs H: referee 17 of 17 identical, the 12 crashes identical every frame, ARMLOAD + FLATPOST PASS, eqv 264 of 264 identical, 0 differing rows), deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83, w15up-2 8e7023ce4, w15up-1 1dc1b916f, t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: new), labswap-2 9bb25ea29, livery-ws665-3 a01ef4a00, skinflip2-cure-1 9401b6519, deform-mount4 1969e3ba0 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 deform-ws681h-a (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 244; every result is on its claude/ci-results-<id> branch)
-deform-dmge-3
+(last 36 of 245; every result is on its claude/ci-results-<id> branch)
 deform-dmgint-2
 deform-scar2h-2
 deform-ccub-2
@@ -44,3 +43,4 @@ w15up-2
 deform-mount5cert
 steer2-a
 deform-armwhy
+deform-ws681h
