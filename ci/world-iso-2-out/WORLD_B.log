@@ -1,0 +1,10 @@
+=== WORLD ===
+perf: 1e6 terrainH calls in 882 ms (0.88 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 0 failed
+GATE WORLD: PASS
+
+──────── summary ────────
+WORLD     PASS    17.0 s
+total             17.0 s
+
+BATTERY: PASS
