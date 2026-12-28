@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-28T16:46:04Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-28T17:01:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 16:46Z planes-derprobe-1 DONE (build 0, probe 0); FREE, worktrees cleared
-- queue: (empty)
+- running job: water-wsmp-1n HERE; then camjit-1
+- last progress: 17:01Z water-wsmp-1n running
+- queue: water-wsmp-1n (* A0 REDS, World-water, WS-795: e5188bb39a, COMMITHYGIENE + 5 gates; ~25 min): RUNNING HERE since 17:01Z
+camjit-1 (* A0 REDS, Game, WS-794: 51a56f7936, build + 4 camjit runs; ~35 min) -> claude/ci-results-game-camjit-1: next (waits for water-wsmp-1n)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
