@@ -1,7 +1,8 @@
-RUNNING plantslice-1
+DONE ALL PASS plantslice-1
 JOB plantslice-1
 HEAD 371a117775cf0489501d16f963fda30b7cd82071
 node v22.24.0 nproc 4 start 2026-12-28T06:38:49Z
+end 2026-12-28T07:19:30Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -16,4 +17,5 @@ FADES | exit 0 | 1 s | GATE FADES: PASS;
 ROCKS | exit 0 | 16 s | GATE ROCKS: PASS;
 COVERBOOT | exit 0 | 267 s | GATE COVERBOOT: PASS;
 ROCKMAP | exit 0 | 335 s | GATE ROCKMAP: PASS;
+TREEWALK | exit 0 | 386 s | GATE TREEWALK: PASS;
 == FAIL rows, word for word
