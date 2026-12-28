@@ -1,3 +1,7 @@
+DONE ws812-3-built (ea8938dc62; WORKER-7; run.sh rc 0; BUILD exit 0; 0 OOM kills): 6 built files in built/ - flyDiy/{dev.html,index.html,sw.js,version.json,lab/index.html,lab/sw.js}; tools/flight_core.js not among them (left as committed).
+  Note: as in ws794-local-1-built, run.sh's list (9 rows) also names 3 files of the out dir itself (out-ws812-3-built/build.log, built_files.txt, summary.txt), so built/out-ws812-3-built/ holds copies of those: not built files.
+
+== run.sh's own summary (word for word):
 ws812-3-built HEAD ea8938dc62e6d118cc636fcc71a4442ed85f53db
 BUILD | exit 0
 FILES 9
