@@ -1,0 +1,32 @@
+=== MATONCE ===
+ok   1. matOnceHold and matOnceRelease found in app.js
+  ok   1a two renders in a frame walk the scene ONCE  (walks 1)
+  ok   1b the moved group lands right in both renders (x 5, y 1)  ([["mirror",1,5],["main",1,5]])
+  ok   1c a group added after the walk is placed by its own walk  (1,0,7)
+  ok   1d the flag is back after the main pass
+  ok   1e the next frame walks again and draws its own matrices  (walks 2)
+  ok   1f a hold a throw left behind is released at the next frame
+  ok   1g off: no hold
+  ok   1h off: the two renders walk twice, as before  (walks 2)
+  ok   1i a scene already held (the shed's shadow cache) is left alone
+  ok   1j ...and its flag stays its holder's to restore
+  ok   1k the shed's room, walked by pre(), is held without a second walk
+  ok   1l ...its main pass does not walk it again; the flag comes back  (walks 0)
+  ok   2a the switch: ?matonce=0 = the renders walk as before
+  ok   2b the walk stands right before the mirror block
+  ok   2c ...after the frame's writers (the visibility contract, the aurora, the hull mask, the clouds' near plane)
+  ok   2d the release follows the main pass
+  ok   2e no return between the walk and the release  (0 found)
+  ok   2f the frame's start releases any hold first
+  ok   2g syncLightLayout walks the stand-ins it adds under a hold
+  ok   2h the shed's room is held after SHED_SHADOW.pre walked it, before the main pass
+  ok   3a the vendored three's render walks the scene only when matrixWorldAutoUpdate is true
+  ok   3b the mirror's half capture saves and restores the flag (nesting with the hold)
+  ok   3c SHED_SHADOW.pre walks the room at its start (the shed hold's premise)
+GATE MATONCE: PASS
+
+──────── summary ────────
+MATONCE   PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS

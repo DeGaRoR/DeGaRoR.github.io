@@ -1,11 +1,15 @@
-RUNNING water-keep-6-on-4d5c
+DONE ALL PASS water-keep-6-on-4d5c
 JOB water-keep-6-on-4d5c
 HEAD ea516e25a0656f416e2862b6791ba4660cbf727d
 node v22.23.5 nproc 4 start 2026-12-28T14:12:14Z
+end 2026-12-28T14:13:04Z
 == verdicts
 COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 WATER | exit 0 | 9 s | GATE WATER: PASS;
 HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
 MIRROWN | exit 0 | 12 s | GATE MIRROWN: PASS;
+LAKEBED | exit 0 | 12 s | GATE LAKEBED: PASS;
+SPLAT | exit 0 | 5 s | GATE SPLAT: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
 == FAIL rows, word for word
