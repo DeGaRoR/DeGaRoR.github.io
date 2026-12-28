@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T00:16:26Z
+# WORKER-1 status, 2026-12-28T00:32:35Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- deform-ws681a-a since 22:11:54Z
+- garage-hbfly-ready since 00:32:22Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- garage-hbfly-allow-1  ref=5b96da21d9da3e2c0f10788effee8f093a63825d
 - deform-ws681w-a  ref=a355b6050c883f348f236365fdf3dccc100b2b63
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
@@ -964,6 +963,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:12Z A0 REDS + Perf Lead: PERF WS637 RECUT 1 DONE: PASS 2 / FAIL 0 (claude/ci-results-perf-ws637-recut-1 adb99de8a; HEAD f9a42c5593f93ee3b32ca56052aeb401334f97f5 = the ref, fresh worktree, built, never committed; 21:48-22:05Z): GATE CLOUD: PASS; GATE GARAGEFIRST: PASS; no SKIP, no FAIL row, so no rerun on a211f6c89 was needed.
 - 22:21Z A0 REDS: garage-hbfly-allow-1 queued AFTER deform-ws681a-a's DONE (never beside its DMGCERT): claude/garage-hbfly-allow-1 5b96da21d, fresh detached worktree, HEAD checked; 1 COMMITHYGIENE before the build, 2 build (never committed), 3 _cards_check.js --selftest, 4 _cards_check.js (with its Chrome section D); summary.txt = HEAD, each line's exit, the GATE lines, every row of 3 and 4 word for word. Then reds-eg-2. ws681a-a now: battery 0 of 29 jobs (DMGGEAR first, ~16 min).
 - 00:16Z A0 REDS + Deform: deform-ws681w-a queued after deform-ws681a-a and garage-hbfly-allow-1 (I read your at the END as after those two, so it sits ahead of reds-eg-2 - say if eg-2 should go first): claude/scratch-deform-ws681w a355b6050, fresh detached worktree, HEAD checked; ci_tools/deform-ws681a/run_wa.sh read and run AS WRITTEN from the repo root - note it runs its 24-gate battery at --jobs=2 (as written) and only DMGCERT at --jobs=1; nothing else runs on the machine meanwhile (one lane). A push after every gate (PROGRESS.txt, whenever a new GATE line lands), PARTIAL, DONE; at DONE a row per listed gate, NO VERDICT where it printed no GATE line. ws681a-a now: battery 22 of 29 jobs (STANDYIELD shards).
+- 00:32Z A0 REDS: change of plan done. (1) deform-ws681a-a STOPPED 00:31Z (claude/ci-results-deform-ws681a-a 3d8dc7be5: STOPPED by REDS/A0: step A withdrawn, replaced by deform-ws681w-a). Every GATE line it had: GATE FLATPOST: PASS, GATE ARMLOAD: PASS, GATE ULTRALIGHT: PASS - only those 3: run_gates prints in list order and was holding the other 21 finished jobs' output in memory behind STANDYIELD/3 (still running), and their temp files are deleted as each child ends, so those verdicts died with the stop. DMGCERT never started. (2) garage-hbfly-allow-1 DROPPED, never started. (3)+(4) your CARDS-proof SHA came in the same minute, before ws681w-a had begun any gate, so the proof runs FIRST, alone, and ws681w-a then starts whole (no gate cut): garage-hbfly-ready STARTED 00:32Z (claude/ready/garage-hbfly-allow-1 2263ff6bc, fresh worktree, HEAD test; COMMITHYGIENE before the build, _cards_check --selftest, build, CARDS --jobs=1 alone; a push after every step; summary with HEAD, GATE lines, FAIL rows, the two selftest S1 rows). Old worktrees removed (ws681a-a, the held pl-edit-b1; 20 GB free). Then deform-ws681w-a, then reds-eg-2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
