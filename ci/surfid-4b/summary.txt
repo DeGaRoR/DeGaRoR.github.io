@@ -1,1 +1,20 @@
-RUNNING surfid-4b: started 2026-12-28T05:21:49Z on WORKER-7 at b99e95d6075b1b204e6d59a8d0d9e7c83325620f (HEAD checked)
+DONE surfid-4b (b99e95d607; 05:2xZ 28 Dec; mr_only.sh rc 0; 0 OOM kills): MR SUMMARY OK 2 of 2 sets ('the ceiling bounds the ground, never above the old'); NEG low5 MR: CAUGHT (ground over the doctored ceiling in ISL 24000, WORLD 2751); A's core restored (sha1 checked by the script).
+  env | grep FLYDIY in the fresh login shell that ran it: (none). Build A exit 0 (never committed; the 7 tracked files it changes are the build's own outputs: flyDiy/dev.html flyDiy/index.html flyDiy/lab/index.html flyDiy/lab/sw.js flyDiy/sw.js flyDiy/tools/flight_core.js flyDiy/version.json ).
+  Out pushed under out-surfid-4b/ except files over 1 MB (omitted_over_1MB.txt: core_A.bak = the built core's backup); the script deletes its own mr_*.json.
+
+== mr_only.sh's summary.txt (word for word):
+A b99e95d6075b1b204e6d59a8d0d9e7c83325620f
+build A exit 0
+mr_probe maxrect=default mut=null | ISL 24000 rects (0 inf) 132255300 reads, bad 0 | WORLD 4000 rects (0 inf) 18210171 reads, bad 0
+mr_probe maxrect=old mut=null | ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m | WORLD 4000 rects (0 inf) 18210171 reads, bad 0
+MR exit 0
+MR ISL: OK - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD: 97 (worst 5.684e-14 m: rounding, under 1e-9 - the skip's own +1e-6 covers it; where, [ax, az, bx, bz, ceiling, highest]: [[1218.4875263934373,-18110.535588619183,1230.6876488859416,-18089.596155527164,103.14808130264282,103.14808130264284],[6450.052714892197,-6097.567178603786,6457.497806302737,-6074.239452074689,59.21810030937195,59.218100309371955],[4546.815342551388,-4044.5473238499835,4566.789922022901,-4037.604906815104,24.894590377807617,24.89459037780762]]); new > old: 1164 (1164 within the design's +1e-6, 0 past it; worst 1.0000e-6 m); new < old on 22836 of 24000 | slack (ceiling - highest reading) median new 0 / old 3.5407 m, p90 0 / 13.7825, max 0.0167 / 56.1619
+MR WORLD: OK - 4000 rectangles (0 no ceiling), 18210171 reads; ground over the NEW ceiling: 0; over the OLD: 0; new > old: 259 (259 within the design's +1e-6, 0 past it; worst 1.0000e-6 m); new < old on 3525 of 4000 | slack (ceiling - highest reading) median new 0.0001 / old 1.2111 m, p90 0.3757 / 5.1003, max 6.2979 / 14.2777
+MR SUMMARY OK 2 of 2 sets: the ceiling bounds the ground, never above the old
+NEG low5: doctored (0.05 m low) + marker low5
+NEG low5 MR: CAUGHT - ground over the doctored ceiling in: ISL 24000, WORLD 2751
+NEG_LOW5 ISL: RED - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 24000 (worst 5.000e-2 m, e.g. [576.6861498777871,2341.464409617707,582.8002072448726,2358.3509549368173,14.532073503438944,14.581960678240678]); over the OLD: 97 (worst 5.684e-14 m: rounding, under 1e-9 - the skip's own +1e-6 covers it; where, [ax, az, bx, bz, ceiling, highest]: [[1218.4875263934373,-18110.535588619183,1230.6876488859416,-18089.596155527164,103.14808130264282,103.14808130264284],[6450.052714892197,-6097.567178603786,6457.497806302737,-6074.239452074689,59.21810030937195,59.218100
+NEG_LOW5 WORLD: RED - 4000 rectangles (0 no ceiling), 18210171 reads; ground over the NEW ceiling: 2751 (worst 4.990e-2 m, e.g. [-355.3646522294148,74.55054889176972,-340.0572364945547,75.82994239474647,35.3543596089365,35.40425944253025]); over the OLD: 0; new > old: 0 (0 within the design's +1e-6, 0 past it; worst 0.0000e+0 m); new < old on 3784 of 4000 | slack (ceiling - highest reading) median new -0.0499 / old 1.2111 m, p90 0.3503 / 5.1003, max 6.2479 / 14.2777
+NEG_LOW5 SUMMARY RED 2 of 2 sets
+A's core restored
+DONE
