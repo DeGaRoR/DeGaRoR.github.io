@@ -213,13 +213,100 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   WR.setWearScales(null);
   verdict(bad === 0 && n > 30000, `the wear at 2.5 and at 0.3 (w18, w7): ${n} points, ${bad} above the ceiling${bad ? ' (by ' + worst.toFixed(3) + ' m)' : ''}`);
 }
+// ---- 10 CEIL-GRID (WS-791, * Engines · heat 28 Dec; A0's go): ONE ceiling over the box stood 2.3 m over the ground under a C172 on
+//      w17's slope and metres over a plane on the sea, so 84-117 of its 117 nodes read the ground every substep (stand-2b). Where the
+//      box's ceiling leaves more than a gear under it, the solver cuts the box into cells of ~2 m, each its own ceiling.
+//   10a THE CELLS' BOUND: boxes of a cell's size (1.2-2.6 m) round every aerodrome, the water ones too, both worlds: no point above
+//       groundMaxRect, and lowered 1 cm it is red (rows 1-2 at the grid's own size)
+//   10b TO THE BIT: a C172 standing (engine idle) at w17 (its slope), w5 and the sea (mk_sea), and a C172 crashing on w17 (dived
+//       in at 30 m/s: a breaking airframe, pieces that leave their cell and the box within a frame): every frame's cg and every
+//       node at the end the bits of the exact ground (FLYDIY_EXACT_GROUND=1, no skip) and of the box's one ceiling (FLYDIY_CEILGRID=0)
+//   10c THE GAIN: fewer ground reads than the box's one ceiling on each standing case
+//   10d THE MUTANT: every cell 0.5 m low (params.cgCellMut) leaves the exact flight standing at w17 (the comparison is live)
+//   10e NOTHING CUT WHERE NOTHING WAS LOST: the C172 at w15 (row 8's take-off and landing) and in the air - no frame cut
+{
+  // 10a
+  const cells = [];
+  for (const a of WR.aerodromes) for (let k = 0; k < 16; k++) {
+    const L = (a.len || 300) / 2 + 40, ux = Math.cos(a.hdg || 0), uz = Math.sin(a.hdg || 0);
+    const t = (rnd() * 2 - 1) * L, c = (rnd() * 2 - 1) * ((a.wid || 20) / 2 + 20), w = 1.2 + rnd() * 1.4, d = 1.2 + rnd() * 1.4;
+    const x = a.x + ux * t - uz * c, z = a.z + uz * t + ux * c;
+    cells.push({ tag: a.id, b: [x - w / 2, z - d / 2, x + w / 2, z + d / 2] });
+  }
+  for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
+    let bad = 0, n = 0, worst = 0, worstTag = '', seen1cm = 0, fin = 0;
+    for (const { tag, b } of cells) {
+      const [x0, z0, x1, z1] = b, H = W.groundMaxRect(x0, z0, x1, z1); if (Number.isFinite(H)) fin++;
+      let top = -Infinity; const at = (x, z) => { const h = W.terrainH(x, z); n++; if (h > top) top = h; };
+      for (let x = x0; x <= x1 + 1e-9; x += 0.1) for (let z = z0; z <= z1 + 1e-9; z += 0.1) at(x, z);
+      for (let k = 0; k < 60; k++) at(x0 + rnd() * (x1 - x0), z0 + rnd() * (z1 - z0));
+      if (top > H + 1e-6) { bad++; if (top - H > worst) { worst = top - H; worstTag = tag; } }
+      if (top > H - 0.01) seen1cm++;
+    }
+    verdict(bad === 0 && n > 50000 && fin > cells.length / 2, `10a ${name}: the ceiling bounds the ground over cells of 1.2-2.6 m: ${cells.length} cells (${fin} finite), ${n} points, ${bad} above it${bad ? ' (by ' + worst.toExponential(2) + ' m, ' + worstTag + ')' : ''}`);
+    verdict(seen1cm > 0, `10a ${name}: lowered by 1 cm it is red on ${seen1cm} cells`);
+  }
+  // 10b-e
+  const { loadBuild } = require(path.join(__dirname, '_load_build.js'));
+  const c172 = JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', 'cessna172r_2026-11-08.json')).spec));
+  const ENV = (k, v, fn) => { const was = process.env[k]; process.env[k] = v; try { return fn(); } finally { if (was === undefined) delete process.env[k]; else process.env[k] = was; } };
+  // a case: placed as the game starts it (placeStart: the stand, else the strip's spawn), engine at idle, brake on; `dive`: lifted 12 m
+  // and sent in at 30 m/s nose down (a crash - A0's edge: pieces leaving their cell); `mut`: params.cgCellMut
+  const run = (id, frames, dive, mut, ref) => {
+    const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(c172))));
+    if (mut !== undefined) def.params.cgCellMut = mut;
+    const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+    const a = W.aerodromes.find(q => q.id === id), st = C.siteOf(id);
+    const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
+    C.placeStart(sim, a, st && st.stand ? st.stand : null, W.terrainH, def.refs);
+    Object.assign(sim.ctl, { thr: 0, brake: dive ? 0 : 1 });
+    if (sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+    if (dive) { const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg); for (let i = 0; i < sim.n; i++) { sim.p[i*3+1] += 12; sim.v[i*3] = 26 * ux; sim.v[i*3+1] = -15; sim.v[i*3+2] = 26 * uz; } }
+    const cg = [], t = Date.now(); let reads = 0, cut = 0, off = -1;
+    for (let k = 0; k < frames; k++) {
+      sim.step(1 / 60); reads += sim.out.gndSampled || 0; if (sim.out.gcCells > 0) cut++;
+      const e = sim.cgPos(); cg.push(e[0], e[1], e[2]);
+      if (ref && !(Object.is(ref.cg[k * 3], e[0]) && Object.is(ref.cg[k * 3 + 1], e[1]) && Object.is(ref.cg[k * 3 + 2], e[2]))) { off = k; break; }
+    }
+    const dmg = sim.damage ? sim.damage() : null;
+    return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, cut, ms: Date.now() - t, off, breaks: dmg ? dmg.breaks : null };
+  };
+  const same = (A, B) => { if (A.cg.length !== B.cg.length || A.P.length !== B.P.length) return false; for (let i = 0; i < A.cg.length; i++) if (!Object.is(A.cg[i], B.cg[i])) return false; for (let i = 0; i < A.P.length; i++) if (!Object.is(A.P[i], B.P[i])) return false; return true; };
+  const timing = [];
+  for (const [name, id, frames, dive] of [['standing at w17', 'w17', 600, false], ['standing at w5', 'w5', 600, false], ['afloat at mk_sea', 'mk_sea', 600, false], ['crashing on w17', 'w17', 900, true]]) {
+    const N = run(id, frames, dive), X = ENV('FLYDIY_EXACT_GROUND', '1', () => run(id, frames, dive)), O = ENV('FLYDIY_CEILGRID', '0', () => run(id, frames, dive));
+    verdict(same(N, X) && same(N, O) && N.cut > 0, `10b a C172 ${name}, ${frames} frames${dive ? ' (' + N.breaks + ' members broken)' : ''}: every frame's cg and every node at the end the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the box's one ceiling (${same(N, O) ? 'the same' : 'DIFFER'}); ${N.cut} frames cut`);
+    if (!dive) verdict(N.reads < O.reads, `10c ${name}: ${N.reads} ground reads against the box's ${O.reads} (${(100 * N.reads / Math.max(1, O.reads)).toFixed(0)} %), ${N.ms} ms against ${O.ms} ms (the exact ground ${X.reads} reads, ${X.ms} ms)`);
+    else verdict(N.breaks > 0, `10b the crash broke the airframe (${N.breaks} members) - the case reaches the pieces`);
+    timing.push(`${name} ${N.ms}/${O.ms}/${X.ms} ms`);
+  }
+  {
+    const X = ENV('FLYDIY_EXACT_GROUND', '1', () => run('w17', 600, false)), M = run('w17', 600, false, 0.5, X);
+    verdict(M.off >= 0 || !same(M, X), `10d every cell 0.5 m low leaves the exact flight standing at w17 (${M.off >= 0 ? 'at frame ' + M.off : 'at the end'}) - the comparison is live`);
+  }
+  {
+    // 10e: row 8's flight at w15 (take-off, flight, landing) counted with the grid on - and the same flight standing in the air
+    const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(c172))));
+    const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+    const a = W.aerodromes.find(q => q.id === 'w15'), site = C.siteOf('w15');
+    const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeAtStand(sim, a, site.stand);
+    const ap = C.makePilot(sim, def, W, { style: 'normal' }); ap.setRoute(a, a); ap.departFrom(a, a, site);
+    let cut = 0, frames = 0, air = 0, maxH = 0;
+    for (let k = 0; k < 7200; k++) { ap.update(1 / 60); sim.step(1 / 60); frames++; if (sim.out.gcCells > 0) cut++; const c = sim.cgPos(), h = c[1] - W.terrainH(c[0], c[2]); if (h > 5) air++; if (h > maxH) maxH = h; }
+    verdict(cut === 0 && air > 300, `10e the C172 at w15, stand, taxi, take-off and climb (${frames} frames, ${air} over 5 m, up to ${maxH.toFixed(0)} m): ${cut} frames cut - the box's one ceiling wherever it already left only the gear`);
+  }
+  console.log('     (10: ms grid / the box\'s one ceiling / the exact ground: ' + timing.join('; ') + ')');
+}
 // ---- 7 the source
 {
   const S = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '27_premises.js'), 'utf8');
   verdict(/if \(!grOn \|\| groundCeilOff\(\)\) return old;\s*const t = grLatticeMax\(ax, az, bx, bz, B\);\s*return t < old \? t : old;/.test(S), 'hMaxRect: the lattice\'s ceiling only under the raster, the lower of the two, the off switch first');
   verdict(/process\.env\.FLYDIY_GROUNDCEIL === '0'/.test(S) && /globalThis\.FLYDIY_GROUNDCEIL === 0/.test(S), 'FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off');
   const V = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '30_solver.js'), 'utf8');
-  verdict(/hbH = H \+ GC_MARGIN \+ 1e-6/.test(V) && /P_\.gcMargin : 0\.03;/.test(V) && /hbLive && \(SKI === null \|\| SKI\.of\[i\] < 0\) && \(!envLive \|\| ENVK\[i\] < 0 \|\| ENVL\[ENVK\[i\]\] === 0\) && p\[i3\+1\] - rC\[i\] > hbH/.test(V), 'the solver: the skip 3 cm over the ceiling, never a ski node nor a tyre on the rough strip\'s cams');
+  // (CEIL-GRID, 28 Dec: the node in the box first, then over its cell's ceiling or the box's - the same exclusions, the same 3 cm)
+  verdict(/hbH = H \+ GC_MARGIN \+ 1e-6/.test(V) && /P_\.gcMargin : 0\.03;/.test(V) && /hbLive && \(SKI === null \|\| SKI\.of\[i\] < 0\) && \(!envLive \|\| ENVK\[i\] < 0 \|\| ENVL\[ENVK\[i\]\] === 0\) && p\[i3\] >= hbX0 && p\[i3\] <= hbX1 && p\[i3\+2\] >= hbZ0 && p\[i3\+2\] <= hbZ1 && p\[i3\+1\] - rC\[i\] > \(hbGrid \? hbCell\(p\[i3\], p\[i3\+2\]\) : hbH\)/.test(V), 'the solver: the skip 3 cm over the ceiling (the box\'s, or its cell\'s), never a ski node nor a tyre on the rough strip\'s cams');
+  verdict(/const Hc = GM\(ax - CG_EPS, az - CG_EPS, bx \+ CG_EPS, bz \+ CG_EPS\), hc = Hc \+ GC_MARGIN \+ 1e-6 - CG_MUT;\s*hbG\[j \* hbKx \+ k\] = Number\.isFinite\(Hc\) && hc < hbH \? hc : hbH;/.test(V) && /process\.env\.FLYDIY_CEILGRID === '0'/.test(V),
+    'CEIL-GRID: each cell\'s ceiling is groundMaxRect over the cell grown by CG_EPS, + the 3 cm, never above the box\'s; FLYDIY_CEILGRID=0 the off switch');
   const Wd = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '20_world.js'), 'utf8');
   verdict(/let dev = 0\.35; for \(const c of \[20, 21, 22\]\) \{ const d = Math\.abs\(wearScale\(c\) - 1\); if \(d > dev\) dev = d; \}/.test(Wd), 'the world: the wear margin is the live scales\' own, never under 0.35');
   const M = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '26b_strip_micro.js'), 'utf8');
