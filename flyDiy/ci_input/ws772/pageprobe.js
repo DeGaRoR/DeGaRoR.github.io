@@ -38,59 +38,21 @@ async function page(build) {
   let wind = null; try { const w = pW.wind && pW.wind(cg[0], cg[1] + 10, cg[2], 0); wind = w ? [r3(w[0]), r3(w[1]), r3(w[2])] : null; } catch (e) { wind = 'err ' + e.message; }
   const ctl = {}; for (const k of Object.keys(s.ctl || {})) { const v = s.ctl[k]; if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') ctl[k] = v; }
   rec.at0 = { cg: cg.map(r3), sea, wind, ctl, gear: s.out ? s.out.gear : null, retract: !!(pDef.params && pDef.params.retract), t: r3(s.t) };
-  const wet = a => a && (typeof C.stripSurface === 'function' ? C.stripSurface(a).cls === 'water' : a.kind === 'water');
-  const laneOf = Wd => (Wd.aerodromes || []).find(wet) || (Wd.aerodromes || []).find(a => a.id === 'SEA') || { hdg: Math.PI / 2, spawn: [0, 1285], elev: 0 };
-  const nW0 = C.makeWorld(); if (nW0.setWind) nW0.setWind(null);
-  const nW1 = C.makeWorld();
-  rec.nodeSea = { off: nW0.sea ? r3(nW0.sea.A) : null, dflt: nW1.sea ? { A: r3(nW1.sea.A), L: r3(nW1.sea.L) } : null };
-  const run = (d0, Wd, from) => {
-    const d = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true, damageProbe: false }) });
-    const sim = C.makeSim(d, Wd); sim.reset(0);
-    if (from) { for (let i = 0; i < from.p.length; i++) { sim.p[i] = from.p[i]; sim.v[i] = from.v[i]; } Object.assign(sim.ctl, from.ctl); } else { C.placeAtAerodrome(sim, laneOf(Wd)); sim.ctl.thr = 0; }
-    const c0 = sim.cgPos()[1]; let first = null;
-    for (let f = 0; f < 300; f++) { sim.step(1 / 60); const D = sim.damage(); if (D && D.breaks > 0 && first == null) first = (f + 1) / 60; }
-    const D = sim.damage() || {};
-    return { yields: D.yields || 0, breaks: D.breaks || 0, first: r3(first), fb: D.firstBreak ? D.firstBreak.beam + ':' + tag(d, D.firstBreak.beam) + ':' + D.firstBreak.how : null, cg: [r3(c0), r3(sim.cgPos()[1])] };
-  };
-  const guard = f => { try { return f(); } catch (e) { return { error: String(e && e.message || e).slice(0, 200) }; } };
-  const from = { p: Array.from(s.p), v: Array.from(s.v), ctl };
-  rec.N0 = guard(() => run(nDef, nW0)); rec.N1 = guard(() => run(nDef, nW1));
-  rec.P1 = guard(() => run(pDef, pW)); rec.P2 = guard(() => run(pDef, (() => { const w = C.makeWorld(); w.setWind(null); return w; })()));
-  rec.P3 = guard(() => run(nDef, pW)); rec.P4 = guard(() => run(pDef, pW, from));
-  // A0 28 Dec: what stands within 25 m of the start (world.obstacles: piers, posts, parked planes, cars), and does its circle
-  // overlap the aeroplane's (half the span round the CG); then the page's runs again with the obstacles off, and with the trees too
-  { let hs = 0; for (const n of pDef.nodes) hs = Math.max(hs, Math.abs(n.p[2]), Math.abs(n.p[0] - pDef.nodes[0].p[0]) / 2);
-    const OB = pW.obstacles, near = [];
-    if (OB && OB.list) for (const r of OB.list()) { const d = Math.hypot(r.x - cg[0], r.z - cg[2]), xr = r.shape ? r.shape.xr : 0; if (d - xr < 25) near.push({ tag: r.tag, d: r3(d), xr: r3(xr), y0: r3(r.y0), top: r3(r.y0 + (r.shape ? r.shape.top : 0)), overlap: d < xr + hs }); }
-    near.sort((x, y) => x.d - y.d);
-    rec.obst = { count: OB ? OB.count : null, maxTop: OB ? r3(OB.maxTop) : null, halfSpan: r3(hs), near: near.slice(0, 30) };
-    rec.treeHits = typeof pW.treeHits; }
-  const noObst = (trees) => { const w = Object.create(pW); Object.defineProperty(w, 'obstacles', { value: null }); if (trees) Object.defineProperty(w, 'treeHits', { value: null }); return w; };
-  rec.P5 = guard(() => run(pDef, noObst(false))); rec.P6 = guard(() => run(pDef, noObst(false), from));
-  rec.P7 = guard(() => run(pDef, noObst(true), from));
-  // ws772-4: what the PAGE's sim holds that a fresh one (same def, same world, the page's p/v/ctl copied) does not - every own
-  // field of the two sims, numbers and number arrays compared, objects one level down (beams: every numeric field, all beams)
-  { const fsim = C.makeSim(Object.assign({}, pDef, { params: Object.assign({}, pDef.params, { damage: true }) }), pW); fsim.reset(0);
-    for (let i = 0; i < from.p.length; i++) { fsim.p[i] = from.p[i]; fsim.v[i] = from.v[i]; } Object.assign(fsim.ctl, ctl);
-    const diffs = [], isNumArr = x => x && typeof x === 'object' && typeof x.length === 'number' && x.length > 0 && typeof x[0] === 'number';
-    const cmpNum = (k, x, y) => { if (typeof x === 'number' && typeof y === 'number') { if (!(x === y || (x !== x && y !== y))) diffs.push(k + ' ' + r3(x) + ' / ' + r3(y)); return true; }
-      if (isNumArr(x) && isNumArr(y)) { if (x.length !== y.length) { diffs.push(k + ' len ' + x.length + '/' + y.length); return true; } let m = 0, at = -1; for (let i = 0; i < x.length; i++) { const d = Math.abs(x[i] - y[i]); if (d > m || (d !== d && at < 0)) { m = d; at = i; } } if (m > 0 || at >= 0) diffs.push(k + ' maxdiff ' + m + ' at ' + at); return true; }
-      if (typeof x === 'boolean' || typeof x === 'string') { if (x !== y) diffs.push(k + ' ' + x + ' / ' + y); return true; } return false; };
-    const keys = new Set(Object.keys(s).concat(Object.keys(fsim)));
-    for (const k of keys) { const x = s[k], y = fsim[k]; if (typeof x === 'function' || typeof y === 'function') continue;
-      if (cmpNum(k, x, y)) continue;
-      if (x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x)) { for (const j of new Set(Object.keys(x).concat(Object.keys(y)))) if (typeof x[j] !== 'function') cmpNum(k + '.' + j, x[j], y[j]); continue; }
-      if (Array.isArray(x) && Array.isArray(y) && x.length && typeof x[0] === 'object') { if (x.length !== y.length) { diffs.push(k + ' len ' + x.length + '/' + y.length); continue; } let n = 0, first = null;
-        for (let i = 0; i < x.length; i++) for (const j of Object.keys(x[i] || {})) { const u = x[i][j], w = y[i] && y[i][j]; if (typeof u === 'number' && typeof w === 'number' && u !== w && !(u !== u && w !== w)) { n++; if (!first) first = k + '[' + i + '].' + j + ' ' + u + ' / ' + w; } else if ((typeof u === 'boolean' || typeof u === 'string') && u !== w) { n++; if (!first) first = k + '[' + i + '].' + j + ' ' + u + ' / ' + w; } }
-        if (n) diffs.push(k + ': ' + n + ' fields differ, first ' + first); continue; }
-      if ((x == null) !== (y == null)) diffs.push(k + ' ' + (x == null ? 'none' : typeof x) + ' / ' + (y == null ? 'none' : typeof y)); }
-    rec.simDiff = diffs.slice(0, 60);
-    const b = s.beams && s.beams[591], fb = fsim.beams && fsim.beams[591];
-    rec.b591 = b ? { page: Object.fromEntries(Object.entries(b).filter(e => typeof e[1] !== 'object' && typeof e[1] !== 'function')), fresh: Object.fromEntries(Object.entries(fb || {}).filter(e => typeof e[1] !== 'object' && typeof e[1] !== 'function')) } : null;
-    const D0 = s.damage && s.damage(); rec.pageDmg0 = D0 ? JSON.stringify(D0).slice(0, 400) : null; }
-  // the page's own sim stepped HERE, 40 steps of 1/60, with no page frame (its script, push, tow, pose) in between
-  { let first = null; for (let f = 0; f < 40; f++) { s.step(1 / 60); const D = s.damage(); if (D && D.breaks > 0 && first == null) first = (f + 1) / 60; }
-    const D = s.damage() || {}; rec.PAGESIM = { yields: D.yields || 0, breaks: D.breaks || 0, first: r3(first), fb: D.firstBreak ? D.firstBreak.beam + ':' + tag(pDef, D.firstBreak.beam) + ':' + D.firstBreak.how : null, cg: r3(s.cgPos()[1]) }; }
+  // ws772-5: the page's own first 30 frames, ONE AT A TIME, nothing stepped before them: the autopilot's phase, every control,
+  // the engines and the gear as the sim reports them, the damage - what the page does just before the break at 0.226 s
+  { const ap = FP.ap ? FP.ap() : null, T = [];
+    const num = o => { const r = {}; for (const k of Object.keys(o || {})) { const v = o[k]; if (typeof v === 'number') r[k] = r3(v); else if (typeof v === 'boolean' || typeof v === 'string') r[k] = v; } return r; };
+    const outKeys = ['V', 'thr', 'rpm', 'gear', 'flap', 'nz', 'aeroFy', 'propWet', 'wow', 'onWater'];
+    for (let f = 0; f < 30; f++) {
+      await P.frames(1);
+      const D = s.damage ? s.damage() : {}, o = {};
+      for (const k of outKeys) if (s.out && s.out[k] != null && typeof s.out[k] !== 'object') o[k] = typeof s.out[k] === 'number' ? r3(s.out[k]) : s.out[k];
+      if (s.out && Array.isArray(s.out.rpmEng)) o.rpmEng = s.out.rpmEng.map(r3);
+      T.push({ f, apT: ap ? r3(ap.t) : null, phase: ap ? ap.phase : null, mode: ap ? ap.mode : null, manual: FP.manual ? FP.manual() : undefined,
+        ctl: num(s.ctl), out: o, cg: r3(s.cgPos()[1]), y: D.yields || 0, b: D.breaks || 0, fb: D.firstBreak ? D.firstBreak.beam + '@' + r3(D.firstBreak.t) : null });
+    }
+    rec.frames = T; }
+  const PROBE_END = true;
   await P.frames(40);
   const d = FP.damage ? FP.damage() : null;
   rec.PAGE = d ? { yields: d.yields, breaks: d.breaks, fb: d.firstBreak ? d.firstBreak.beam + ':' + tag(pDef, d.firstBreak.beam) + ':' + d.firstBreak.how + '@' + r3(d.firstBreak.t) : null, cg: r3(s.cgPos()[1]) } : null;
