@@ -1,0 +1,6 @@
+id: savecyc-1 shard 3 sub-shard 33 of 36 (from * A0 REDS, fleet fixes, read only)
+ref: 3a17143c9effd78d817a7c8406c3846091eab51e (claude/ci-input-savecyc-1), fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e
+start UTC: 2026-12-28T14:31:06Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+command: cd flyDiy && bash ci_input/savecyc/job.sh ../ci/savecyc-1-3/res/sub_33of36 33 36
