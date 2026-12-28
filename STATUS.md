@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 12:19Z
+# WORKER-2 status, 2026-12-28 12:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -11,6 +11,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
 - **t28-2n**, started 10:43Z: DONE t28-2n; HEAD 46c9a1df58585df40b4d16024318e760f7163aee (parent a25170a07d); node v22.23.5 nproc 4 start 2026-12-28T10:44:00Z; COMMITHYGIENE | exit 0 | 9 s | GATE COMMITHYGIENE: PASS; BUILT | exit 0 | 4 s | GATE BUILT: PASS; JOINPARITY | exit 0 | 213 s | GATE JOINPARITY: PASS; POSETOL | exit 0 | 
+- **glare2-b**, started 12:28Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1237,6 +1238,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 11:24 DONE t28-2n: COMMITHYGIENE, BUILT, JOINPARITY, POSETOL, DRAGPAUSE, GLARESEAT all PASS; JOINPARITY selftest PASS. c28-2b RESUMED from line 6; then c28-b2
 - 12:12 DONE c28-2b: PASS 46 / FAIL 2 (LINEUP, WORLD) / NO VERDICT 0; DERIVED 5 of 6 PASS, list:27 (Ultralight twin on floats) FAIL. NEW c28-b2 (ba4e9bd68: JOINPARITY, UISMOKE, UISMOKE-PHONEFLY, UISMOKE-PHONE alone) STARTED 12:11
 - 12:19 DONE c28-b2: PASS 3 (UISMOKE, UISMOKE-PHONEFLY, UISMOKE-PHONE) / FAIL 1: JOINPARITY, whose own line reads 'GATE JOINPARITY: 1 FAIL' (row: no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js). On t28-2n's tree 46c9a1df5 JOINPARITY was PASS. Worktrees removed; box idle. HOLDING for A0 REDS's next job
+- 12:28 NEW glare2-b (A0 REDS, RELEASE; ci/glare2-b/run.sh read: COMMITHYGIENE, build (not committed), 10 gates alone) at 8b446cf1e STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
