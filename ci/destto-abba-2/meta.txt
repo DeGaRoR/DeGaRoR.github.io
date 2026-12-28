@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone on the machine
 command (repo root): bash ci/destto-abba-2/run.sh $PWD/out-destto-abba-2
 out: ci/destto-abba-2-out = the job's out-destto-abba-2/ copied; ci/destto-abba-2/summary.txt = its summary.txt
+end UTC: 2026-12-28T11:40:49Z
