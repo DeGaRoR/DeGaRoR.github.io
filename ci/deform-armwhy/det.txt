@@ -1,0 +1,18 @@
+cub/trunk25/on base -> W: parts at frame 112 (base y 1766 b 12 | W y 1706 b 12); the base's first break at frame 81 -> AFTER the first break
+  broken: base 54, W 47, both 41
+  only in base (13): S1BR-S1TR [fus], S1BL-S1TR [fus], S0TL-S1TL [fus], S1TR-S2TR [fus], S1TR-S2TL [fus], WF-S0TR [wing], WF-S1BR [wing], WR-S1TR [wing], WR-S2TR [wing], WR-S1BR [wing], WR-S1TL [wing], WF-WF [wing], WF-WF [wing]
+  only in W (6): WF-WF [wing], WR-WF [wing], WR-WR [wing], WF-WR [wing], S1BR-WF [wing], WF-WR [wing]
+  by class: base {"fus":13,"wing":36,"gear":5} | W {"fus":8,"wing":34,"gear":5}
+  groups DIFFER base ["gearL:gear","wing0L:root","wing0L:strut","wing0R:root"] | W ["gearL:gear","wing0L:root","wing0L:strut"]
+  cuts SAME []
+  occupants DIFFER base {"seats":[{"name":"Pilot","seat":0,"band":2,"crit":{"band":2,"by":"restraint","rows":{"dri":0,"eibandX":0,"eibandY":0,"far562":0,"restraint":2,"space":1,"cell":0,"parted":0},"dri":8.139211373120768,"xPk":23.97191405906179,"yPk":16.28202827614469,"zPk":14.271474919169895,"dvX":12.306598367201598,"dvZ":5.579256154594052,"eibX":{"vol":0.5590802196875511,"mod":0.3557783216193507,"wV":0.02,"wM":0.02}," | W {"seats":[{"name":"Pilot","seat":0,"band":1,"crit":{"band":1,"by":"space","rows":{"dri":0,"eibandX":0,"eibandY":0,"far562":0,"restraint":0,"space":1,"cell":0,"parted":0},"dri":5.900475791655124,"xPk":22.92854838550044,"yPk":15.439008496608363,"zPk":15.515595288920323,"dvX":11.596212047000128,"dvZ":5.232387750267135,"eibX":{"vol":0.5000172126769746,"mod":0.31819277170352933,"wV":0.02,"wM":0.02},"ei
+  CG apart 0.242 m; work 13700.3 / 12937 J; yields 6941 / 5735; crashed true / true
+cub/noseover/on base -> W: parts at frame 173 (base y 5700 b 24 | W y 5668 b 24); the base's first break at frame 61 -> AFTER the first break
+  broken: base 24, W 24, both 24
+  only in base (0): 
+  only in W (0): 
+  by class: base {"fus":6,"wing":2,"tail":1,"gear":15} | W {"fus":6,"wing":2,"tail":1,"gear":15}
+  groups SAME ["gearL:gear","gearR:gear","tw:gear"]
+  cuts SAME []
+  occupants SAME
+  CG apart 0.000 m; work 6222.5 / 6221.2 J; yields 9349 / 9311; crashed true / true
