@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T15:12:44Z (UTC)
+- updated: 2026-12-28T15:43:48Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-1-3 sub-shard 33/36, then shard 4. Free for a priority job (savecyc pauses on REDS's word).
+- state: ALIVE. BUSY: liftoff-5, then savecyc-1 shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- savecyc-1-3: the full re-run STOPPED 14:30:08Z (REDS: replaced by a sub-shard) at 8 of 18 cards, pushed (626082e22) as res_rerun2/. Now the missing card: sub-shard 33 of 36 on 3a17143c9e, fresh worktree, since 14:31:06Z (~35 min) -> ci/savecyc-1-3/sub_33of36/; then summary.txt = the paused run's 17 cards + the sub-shard's card.
-- then liftoff-5 (from * A0 REDS, for Pilot; replaces liftoff-1/-3/-4): c21d6bbd6c, bash ci/liftoff-5/run.sh (build, --mine, --selftest, LIFTOFF --jobs=1 146 flights 8 shards, 4 compare shards, the w14 drawn trees under node via _page_node.js) -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, ~70 min.
-- then savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4.
+- liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z (~70 min).
 ## Queue (in order)
-- (empty)
+- savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4, ~5 h.
 
 ## Finished
+- savecyc-1-3: DONE 15:43Z -> claude/ci-results-savecyc-1-3 (a6fd2b4da). 18 cards = the paused run's 17 + trailer_hull_classic_pylon.json from sub-shard 33 of 36 (fus STABLE (0/-) | cowl -). The sub-shard's other 2 cards repeat the paused run's, the same classes in both runs. The full re-run STOPPED at 8 cards (REDS), kept as res_rerun2/.
 - liftoff-1, liftoff-3, liftoff-4: DROPPED by REDS (15:0x-15:2xZ) before they started - liftoff-5 runs in their place; nothing pushed for them.
 - destto-abba-2: DONE 11:4xZ -> claude/ci-results-destto-abba-2 (d85ee7368), run 2 of the job (see the Running note above on the live SHA: B = e1957d192a46e09f). A = RC f408d481e1, B = live e1957d192a. A: GATE DESTTO PASS twice (runs 1, 4); B: GATE DESTTO FAIL twice (runs 2, 3), both 'FAIL store:cub outside: took off (30 m up), no crash - t 300 s'. SIMCLOCK (measurements, not verdicts): A 572.8 sim s, 384.83 / 406.93 ms per sim s; B 726.0 sim s, 479.77 / 498.78 ms per sim s.
 - deform-specs-rc: DONE 11:20Z on e9fcf8a91f -> claude/ci-results-deform-specs-rc (c0692e04c): build rc 0, dump rc 0, planes 44 specs 44 missing 0; one error row word for word: stol_cub_showcase.json tail elevChord 0.664 outside 0.15-0.65; the tree restored (only ci/ untracked).
