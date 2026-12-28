@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T15:44:45Z (UTC)
+- updated: 2026-12-28T15:45:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T15:44:45Z seatcull-2j ended; holding for World-rocks
+- running: hulleye-1 (alone)
+- last progress: 2026-12-28T15:45:17Z hulleye-1 starts
 
 ## Queue (in order)
 RUNNING: seatcull-2j (ceab7feb5, COMMITHYGIENE + build + JOINPARITY, ~10 min) -> hulleye-1 (ccf8fd47e, build + hull_eye.js, ~6 min; World-rocks first if its ref comes before it starts) -> then HOLDING for World-rocks' job.
