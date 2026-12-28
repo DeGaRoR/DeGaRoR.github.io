@@ -1,1 +1,1 @@
-QUEUED 2026-12-27T20:56:36Z - savecyc-1 shard 3 of 6 at [CLOUD] WORKER-9, after t28-touched-C (running; ws565 at 12/33 gate jobs at 20:56Z); shards 3 then 4, one after the other.
+RUNNING since 2026-12-28T02:45:57Z - savecyc-1 shard 3 of 6 at [CLOUD] WORKER-9 on 3a17143c9effd78d817a7c8406c3846091eab51e
