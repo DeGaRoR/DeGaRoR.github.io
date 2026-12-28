@@ -28,3 +28,4 @@ LIFE | exit 0 | 1 s | GATE LIFE: PASS;
 LOOKS | exit 0 | 7 s | GATE LOOKS: PASS;
 MATLIB | exit 0 | 46 s | GATE MATLIB: PASS;
 MEDIA | exit 0 | 2 s | GATE MEDIA: PASS;
+MICRO | exit 0 | 126 s | GATE MICRO: PASS;
