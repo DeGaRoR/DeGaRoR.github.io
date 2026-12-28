@@ -1,0 +1,1 @@
+QUEUED cabinfirst-2 on WORKER-10 (11:25Z 28 Dec): runs right after the release job stolrepin-1 (A0 REDS); its out goes to ci/cabinfirst-2-out/.
