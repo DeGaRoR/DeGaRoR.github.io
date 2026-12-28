@@ -10,3 +10,5 @@ tree A2 HEAD c70926e36865f5f4ed4393fc841a8b03f01aaabb 00:15:04Z
 A2 build exit 0 00:15:07Z
 L5 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad/w_st2A2/flyDiy --b=/tmp/claude-0/s/877877209957/scratchpad/w_st2B/flyDiy --tier=core --ids=CARDCORPUS,CERTGATES --jobs=2 --out=/tmp/claude-0/s/877877209957/scratchpad/out_st2/ci/steer2-b/raw_b2 00:15:09Z
 L5 exit 0 00:19:39Z
+L6 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad/w_st2A2/flyDiy --b=/tmp/claude-0/s/877877209957/scratchpad/w_st2B/flyDiy --tier=core --ids=CARDFUTURE --jobs=2 --out=/tmp/claude-0/s/877877209957/scratchpad/out_st2/ci/steer2-b/raw_b3 00:19:42Z
+L6 exit 0 00:19:52Z

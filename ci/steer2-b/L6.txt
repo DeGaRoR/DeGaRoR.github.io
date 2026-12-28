@@ -1,0 +1,3 @@
+steer_ident: A /tmp/claude-0/s/877877209957/scratchpad/w_st2A2/flyDiy, B /tmp/claude-0/s/877877209957/scratchpad/w_st2B/flyDiy; tier core, 1 gates, 1 runs, 2 at a time
+CARDFUTURE  identical  (exit 0, PASS)
+steer_ident DONE: 1 identical, 0 diff, 0 only in one tree (1 lines)
