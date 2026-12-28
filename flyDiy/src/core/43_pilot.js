@@ -638,6 +638,32 @@ function makePilot(sim, def, world, opts) {
     const hw = -((o.windX || 0) * tD[0] + (o.windZ || 0) * tD[1]);
     return toRunFn(x, z, tD, left, hw, fr)(TO_K.normal * vsAtFlap(FS_ ? (FS_.to ?? 0) : 0)) <= left - (fr.altiport ? 0 : reserveOf());
   };
+  // STOL-TO (A0 28 Dec: "does the STOL check try BOTH ends of a strip and take the one that fits (downhill, wind and obstacles counted)?
+  // On a short, sloping strip a pilot would go downhill even with a light tailwind"): THE WAY THAT FITS. Each way is judged from its own
+  // start end (the whole strip less the turn's spot - where a short take-off begins), with the slope, the surface and the wind along it:
+  // 0 the normal take-off fits (less the field's reserve), 1 the STOL one does (and its tenth), 2 neither. Where the way the planner chose
+  // (wind, slope, climb-out - dirAt) is 1 or 2 and the other way is strictly better, the other is taken (planDeparture, so the taxi, the
+  // skip's pose and the hold all follow it). The obstacles are NOT in it yet: the climb-out bound is under review (A0: no verdict leans on
+  // it until it is understood). An altiport keeps its one way (downhill), the water its own
+  const wayRank = (fr, tD) => {
+    const spot = pivRoom(), L = fr.len - spot, sx = fr.x - tD[0] * (fr.len / 2 - spot), sz = fr.z - tD[1] * (fr.len / 2 - spot);
+    const o = sim.out || {}, hw = -((o.windX || 0) * tD[0] + (o.windZ || 0) * tD[1]);
+    const run = toRunFn(sx, sz, tD, L, hw, fr), FS_ = def.params.flaps, ldg = FS_ ? (FS_.ldg ?? 1) : 1, fT = FS_ ? (FS_.to ?? 0) : 0;
+    const fS = FS_ ? (stolOn() ? Math.max(fT, (A.flapStolK ?? 0.5) * ldg) : ldg) : 0;
+    if (run(TO_K.normal * vsAtFlap(fT)) <= L - (fr.altiport ? 0 : reserveOf())) return 0;
+    if (run(TO_K.stol * vsAtFlap(fS)) * (1 + TO_STOL_RESV) <= L) return 1;
+    return 2;
+  };
+  const wayTO = (t, fr) => {
+    if (LIFTOFF_OLD || sim.hydro || !fr || fr.altiport || !(fr.len > 0) || fr.surface === 4) return t;
+    const r0 = wayRank(fr, t);
+    if (r0 === 0) return t;
+    const tb = [-t[0], -t[1]], r1 = wayRank(fr, tb);
+    if (r1 >= r0) return t;
+    if (!ap.waySaid) say('takeoff-way', 'the other way: ' + (r1 === 0 ? 'the normal take-off fits' : 'the short-field take-off fits') + ' from the far end (the slope and the wind along it), not the way chosen' + (r0 === 2 ? ' - nothing fits that way' : ''));
+    ap.waySaid = true;
+    return tb;
+  };
   // STRIP-LANE: a strip whose aerodrome carries `micro` (chaos > 0, DIRT-STRIP's bumps and stones) - its turns are made on
   // the centreline, in the rolled band (planDeparture, TAXI's pivots, LINEUP)
   // ALTI-ROUGH (the user's bumps on tw_ski 0.2, afb-0220-b2, 17 Nov; A0: 'the turn on the spot on Skyline's apron is the user's own altiport
@@ -827,7 +853,7 @@ function makePilot(sim, def, world, opts) {
     const site = (siteOrTaxiOut && !Array.isArray(siteOrTaxiOut)) ? siteOrTaxiOut : null;
     ap.site = site;
     ap.atHold = (opts && opts.atHold) || null;
-    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.pivSg = 0; ap.holdBack = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
+    ap.path = null; ap.pathI = 0; ap.stopAfterLineup = false; ap.taxiIn = false; holdN = 0; planN = 0; ap.pivSpot = null; ap.pivSpotT = null; ap.pivSg = 0; ap.holdBack = false; ap.waySaid = false; ap.valleyHdg = null; ap.valleyChecked = false; ap.climbHold = null; ap.toWaitT = null; ap.flareGuard = null; ap.flareGuardN = 0;
     ap.taxiOut = Array.isArray(siteOrTaxiOut) && siteOrTaxiOut.length ? siteOrTaxiOut
                : (site && site.taxiOut) || null;
     to = landable(from, to);
@@ -2424,6 +2450,7 @@ function makePilot(sim, def, world, opts) {
     else if (Math.hypot(w[0], w[1]) > 0.7) t = dirAt(from, nose[0], nose[1], 'takeoff');   // (G2080: a take-off - the torque's side on the water)
     else if (enough) t = [d0[0] * sgN, d0[1] * sgN];
     else t = [-d0[0] * sgN, -d0[1] * sgN];
+    t = wayTO(t, from);   // STOL-TO: the way that fits (wayTO; the planner's choice where both or neither do)
     const T = (t[0] * d0[0] + t[1] * d0[1]) >= 0 ? 0 : 1;
     setTakeoffDir(t);
     const sPos = rx * t[0] + rz * t[1];
