@@ -9,6 +9,7 @@ FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
 CABINFOLD | exit 0 | 0 s | GATE CABINFOLD: PASS;
 BONEDIRTY | exit 1 | 1 s | GATE BONEDIRTY: FAIL (2);
 BOXCRAFT | exit 0 | 0 s | GATE BOXCRAFT: PASS;
+CABINFAR | exit 0 | 841 s | GATE CABINFAR: PASS;
 == FAIL rows, word for word
 BONEDIRTY |   FAIL 2 the whole aeroplane moved (the bones are relative to it): kept
 BONEDIRTY |   FAIL 2 the counts kept (SHADOW_FOLD.sent / kept)  (6 / 2)
