@@ -16,11 +16,12 @@
 // A ROAD'S CARS OUT OF REACH (render_premises moveTraffic: hidden, their world matrix already held) are held out of the walk by
 // moveTraffic itself (hold) and walked again the frame they show.
 //
-//   ?mwfix=1            on (OFF by default: the user flies it first)
+//   ON BY DEFAULT (mwfix-2, A0 28 Dec: clean on the 3080 and the 1060 - CPU work -0.5 to -1.45 ms a frame, the same matrices);
+//   ?mwfix=0            off: three's own walk, as before the switch (the A/B's "before" arm); no page (no location): off, as before
 //   WALK_SKIP.set(b)    in a flight (the paired sweeps)      .stats { stops, under, held, released, sweeps }
 //   WALK_SKIP.check()   every matrix under a stop against three's own full walk (GATE WALKSKIP): { stops, under, wrong: [..] }
 const WALK_SKIP = (function () {
-  const S = { on: typeof location !== 'undefined' && /[?&]mwfix=1(&|$)/.test(location.search || ''), stats: { stops: 0, under: 0, held: 0, released: 0, sweeps: 0 } };
+  const S = { on: typeof location !== 'undefined' && !/[?&]mwfix=0(&|$)/.test(location.search || ''), stats: { stops: 0, under: 0, held: 0, released: 0, sweeps: 0 } };
   const own = Object.prototype.hasOwnProperty, STATIC = /^(groundRing$|rocks:)/;
   let T = null, hooked = false, list = [], at = 0, premises = null, names = null, scene = null, stops = 0, under = 0;
   // the stop: as three's own walk of a wholly frozen subtree - nothing - unless this object's flags came back on
