@@ -1,0 +1,1 @@
+tools/flight_core.js (5441.0 KB), index.html (22169.7 KB), dev.html (209.6 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build 4fca77a4a409 (574 named inputs), 2910 ms
