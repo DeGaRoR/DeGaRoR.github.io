@@ -1,1 +1,5 @@
-PAUSED eyeseat-1 at 12:10:46Z 28 Dec (WORKER-5): stopped about 2 aeroplanes in for A0 REDS' release-count job c28-9c (the count goes first); it runs again from its start after c28-9c. The stopped run's log and its two per-plane files are in stopped_run/ (NOT a result).
+RUNNING eyeseat-1
+HEAD (none yet)
+build: build d8cda2b08469 (575 named inputs), 3196 ms (build exit 0)
+eyeseat.log (0 lines), its last 40:
+json: 
