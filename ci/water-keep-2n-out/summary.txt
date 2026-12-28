@@ -1,3 +1,6 @@
+DONE water-keep-2n (2e05cd3934 = water-keep-2 5c630f48ff + ci/water-keep-2n/; 0 OOM kills): 7 PASS / 0 FAIL / 0 NO VERDICT / 0 SKIP of 7 (COMMITHYGIENE + HULLOVER, WATER, DRYHULL, HULLWARM, MIRROWN, MATONCE). Build exit 0 (never committed). (run.sh exits 1 on a clean run - its sum() ends with '[ -f extra.log ] && ...', false with no extra.sh - not a red.)
+
+== run.sh's own summary (word for word):
 DONE ALL PASS water-keep-2n
 JOB water-keep-2n
 HEAD 2e05cd39345d2ccb901ecaa9e439909fbd783163

@@ -1,0 +1,15 @@
+DONE ALL PASS water-keep-2n
+JOB water-keep-2n
+HEAD 2e05cd39345d2ccb901ecaa9e439909fbd783163
+node v22.24.0 nproc 4 start 2026-12-28T05:54:30Z
+end 2026-12-28T05:55:03Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
+WATER | exit 0 | 7 s | GATE WATER: PASS;
+DRYHULL | exit 0 | 10 s | GATE DRYHULL: PASS;
+HULLWARM | exit 0 | 0 s | GATE HULLWARM: PASS;
+MIRROWN | exit 0 | 11 s | GATE MIRROWN: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
+== FAIL rows, word for word
