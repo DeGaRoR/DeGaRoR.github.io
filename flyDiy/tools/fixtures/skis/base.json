@@ -32,7 +32,7 @@
    "ski": false
   },
   "tools/fixtures/build_v7_ultralight_2026-09-05.json": {
-   "def": "2c3738deac86",
+   "def": "9a67892f120b",
    "sh": "388c961209c3",
    "sim": "d3aee65b3f44",
    "nodes": 123,
