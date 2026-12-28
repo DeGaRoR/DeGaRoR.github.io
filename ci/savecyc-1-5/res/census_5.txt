@@ -7,3 +7,4 @@ builds/candidates/stearman_2026-10.json | fus STABLE (0/-) | cowl - | 500 s
 builds/cessna172r_floats_2026-11-08.json | fus - | cowl - | ERR no file | 0 s
 builds/pa18_floats_2026-10-23.json | fus STABLE (0/-) | cowl - | 544 s
 builds/player/christen_eagle_2026-12-04.json | fus STABLE (0/-) | cowl - | 509 s
+builds/player/skymaster_2026-12-21.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1086 s

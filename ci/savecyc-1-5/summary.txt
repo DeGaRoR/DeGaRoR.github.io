@@ -1,4 +1,4 @@
-RUNNING savecyc-1-5 (WORKER-8) - 8 of 105 cards done at 05:24Z (~11 min a card)
+RUNNING savecyc-1-5 (WORKER-8) - 9 of 105 cards done at 05:44Z (~11 min a card)
 builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 699 s
 builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1017 s
 builds/candidates/cub_chord160.json | fus STABLE (0/-) | cowl - | 473 s
@@ -7,3 +7,4 @@ builds/candidates/stearman_2026-10.json | fus STABLE (0/-) | cowl - | 500 s
 builds/cessna172r_floats_2026-11-08.json | fus - | cowl - | ERR no file | 0 s
 builds/pa18_floats_2026-10-23.json | fus STABLE (0/-) | cowl - | 544 s
 builds/player/christen_eagle_2026-12-04.json | fus STABLE (0/-) | cowl - | 509 s
+builds/player/skymaster_2026-12-21.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1086 s
