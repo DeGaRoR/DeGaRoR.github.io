@@ -1,0 +1,5 @@
+WORKER-6: SHA a1090aff7600e54658fd7672e93842beec40e887 (want a1090aff7600e54658fd7672e93842beec40e887; claude/ci/water-imptrees-1n), a fresh detached worktree
+cmd, from the repo root: bash ci/water-imptrees-1n/run.sh "$PWD/out-water-imptrees-1n"; out-water-imptrees-1n/ copied here after every gate
+start 2026-12-28T20:06:16Z
+SKIPPED-BROWSER TREESHEETS: dropped from this worktree's ci/water-imptrees-1n/gates.txt (a local edit, never committed) - _treesheets_check.js opens the served page through page_rig.js (Chrome); skipped here as SKIPPED-BROWSER before; this is a node-only worker
+gates run: WATER MIRROWN HULLOVER LAKEBED MATONCE IMPHOLD 
