@@ -1,0 +1,20 @@
+=== DRAGPAUSE ===
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+  ok  CALLERS: saveAs true, loadSlot true, snapshotAt true, blur + export true, the tick no pause under a hand true
+  ok  HELD: deformed 4/4, the rest built [], the stand's sheet kept true, the drag owed true
+  ok  SETTLE: settle() with the hand down -> roof y 1.040, objects 943/943, same (3 noise)
+  ok  RELEASE: roof y 1.000 (the hand left it at 1.000), objects 943/943, same (3 noise)
+  ok  UNDO: one undo -> roof y 1.040 (before that drag 1.040), objects 943/943, same (3 noise)
+  ok  OLD: ?dragpause=1 (CAGE_UI.dragPause): deformed 4/4, the rest built [pause], the stand's sheet kept false, the drag owed true
+  selftest: "the HELD verdict on the old way" -> red
+  selftest: "saveAs without settle" -> red
+  selftest: "the flight capture without settle" -> red
+  selftest: "the flight capture without the public flush (GATE FLYPOSE's door)" -> red
+  selftest: "the pause under a hand back" -> red
+GATE DRAGPAUSE: PASS
+
+──────── summary ────────
+DRAGPAUSE PASS   354.2 s
+total            354.2 s
+
+BATTERY: PASS

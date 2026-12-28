@@ -17,3 +17,4 @@ BOATLAB | exit 0 | 261 s | GATE BOATLAB: PASS;
 LIVERY | exit 0 | 26 s | GATE LIVERY: PASS;
 LIVERYSET | exit 0 | 93 s | GATE LIVERYSET: PASS;
 HISTORY | exit 0 | 1 s | GATE HISTORY: PASS;
+DRAGPAUSE | exit 0 | 354 s | GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;GATE DRAGPAUSE: PASS;
