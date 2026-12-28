@@ -2,3 +2,4 @@
 14:41:54 build card exit 0
 14:42:23 build master exit 0
 18:39:42 gates card exit 1
+01:18:33 build master exit 0 (run 2: the master half again)
