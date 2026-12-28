@@ -1,1 +1,1 @@
-QUEUED 2026-12-27T20:56:38Z - savecyc-1 shard 4 of 6 at [CLOUD] WORKER-9, after t28-touched-C (running; ws565 at 12/33 gate jobs at 20:56Z); shards 3 then 4, one after the other.
+PAUSED for the release count (07:25:58Z) - savecyc-1 shard 4 of 6 NOT started (shard 3 paused at 17 of 18 cards). It starts from its top when savecyc resumes.
