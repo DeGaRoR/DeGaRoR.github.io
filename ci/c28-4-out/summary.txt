@@ -48,3 +48,8 @@ TAILWHEEL FAIL   958.9 s
 GATE DMGTYRE: FAIL (3)
 DMGTYRE   FAIL   127.6 s
 == line 12 start 09:41:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 12 exit 0 09:41:52
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    17.8 s
+== line 13 start 09:41:52: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,SIMWORKER-FLOAT,LOAD,JOIN,LINKFLEX,ACCEPT,ENGUNITS-SELFTEST,WINCH,DESIGNCHECK,BEAMSIMD,DMGINST,SEAPLANE
