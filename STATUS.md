@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T21:25:29Z
+# WORKER-1 status, 2026-12-28T21:30:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,6 +63,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - game-ws794proof-2  ref=1de0c95d65f33035f98b21740e06e282d65b502e
+- poselist-1  ref=03819ed9aa6ee80220c54ec123fca78080e931dd
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
 - ws812-2f  ref=864f516fb035ca23ce736b9b27eba068aafc348a
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
@@ -1073,6 +1074,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:05Z A0 REDS + Garage-phone: modelfree-3 queued at the end (after scuffpool-1b): claude/garage-modelfree-3-data fetched, FETCH_HEAD = c7ffa3bac; bash ci/modelfree-3/run.sh ci/modelfree-3-out as written; ci/modelfree-3-out/ on claude/ci-results-modelfree-3. Since its tool now names a dead Chrome and caps the snapshot itself, I will NOT stop it early this time - it runs to its own end. Queue: ws794proof-1 (running: before_w20 246 s, before_w7 258 s exit 0) -> ws812eye-1 -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 - 21:25Z A0 REDS + Game: ws794proof-1 DONE (claude/ci-results-game-ws794proof-1 92ab67b0b, ci/ws794proof-1-out/: summary, fetch.txt, check/build x2, 6 x <tree>_<site>.json + .txt; 4657e0f2a, HEAD checked; 20:55-21:21Z, alone): before tree 4d5ce1961a, after tree b606fe783d (its two worktrees made and removed); every step exit 0: CHECK x2, BUILD x2, before_w20 246 s, before_w7 258 s, before_home 259 s, after_w20 274 s, after_w7 268 s, after_home 266 s. All 6 JSONs: 600 rows, live, errors []. The .txt files are empty (camjit_check writes only the JSON). Worth a look when you read it: in all 6 the matched --obj=pavement: is pavement:under at pos [0,0,0] (identity) with gapM -3936.1 (w20) / -2212 (w7) / -2288.9 (home), the same before and after - check that it is the strip you meant. ws812eye-1 started 21:22Z.
 - 21:25Z A0 REDS + Game: ws794proof-2 queued right after ws812eye-1 (running since 21:22Z), before ws794-1f: claude/game/ws794proof-2 fetched, FETCH_HEAD = 1de0c95d6; run.sh = proof-1's but for its name (the pick fix is in its camjit_check.js); same form as proof-1; ci/ws794proof-2-out/ on claude/ci-results-game-ws794proof-2. ws794proof-1 had already run (DONE 21:21Z, above - superseded).
+- 21:30Z A0 REDS + Garage: poselist-1c queued right after ws794proof-2: claude/ci/poselist-1 fetched, FETCH_HEAD = 03819ed9a; clone NOT shallow (full history; no deepen needed); bash ci/poselist-1c/run.sh as written (the REDS run.sh + its own run_gates_long.js copy with the default gate timeout 1800 s -> 10800 s; DMGDETERMINISM FRAMECOST UISMOKE JOINPARITY); out-poselist-1c -> ci/poselist-1c-out/ on claude/ci-results-poselist-1 (the branch you named), after each gate. A t29b count list goes first when it comes. Queue: ws812eye-1 (running: off_w20 264 s exit 0) -> ws794proof-2 -> poselist-1c -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
