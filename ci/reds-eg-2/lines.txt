@@ -53,3 +53,5 @@ LINE 17/21 start 12:15:37: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 17 exit 0 | memory kills 0 | GATE lines: 5
 LINE 18/21 start 12:19:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTCHOOSER,STEADY20,STORAGE,STOREDRAW,STORY
 LINE 18 exit 0 | memory kills 0 | GATE lines: 5
+LINE 19/21 start 12:19:31: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORLOCK,UILAYER,UPDATE,WATER,WATERDAMP
+LINE 19 exit 0 | memory kills 0 | GATE lines: 5

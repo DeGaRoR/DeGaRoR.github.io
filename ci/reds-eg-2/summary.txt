@@ -1,4 +1,4 @@
-RUNNING REDS EG 2 (so far: PASS 93 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS EG 2 (so far: PASS 98 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-eg-2: ref a72e28e79952366a7367d66624ad63c8dbf42fe4; reds-eg-2 (A0 REDS): garage-eyeguard-1, BRANCH side only, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs d9196944b eg/reds-eg-2.txt (no README in eg/; DERIVED 22 planes + the gates as listed); 83 gates in 20 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L20.log (one per line), R_<gate>.log (retries).
 LINE 1/21 start 07:29:42: node tools/build.js   # testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -55,6 +55,8 @@ LINE 17/21 start 12:15:37: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 17 exit 0 | memory kills 0 | GATE lines: 5
 LINE 18/21 start 12:19:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTCHOOSER,STEADY20,STORAGE,STOREDRAW,STORY
 LINE 18 exit 0 | memory kills 0 | GATE lines: 5
+LINE 19/21 start 12:19:31: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=TUTORLOCK,UILAYER,UPDATE,WATER,WATERDAMP
+LINE 19 exit 0 | memory kills 0 | GATE lines: 5
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   AA               PASS
@@ -146,11 +148,11 @@ LINE 18 exit 0 | memory kills 0 | GATE lines: 5
   STORAGE          PASS
   STOREDRAW        PASS
   STORY            PASS
-  TUTORLOCK        NOT RUN YET
-  UILAYER          NOT RUN YET
-  UPDATE           NOT RUN YET
-  WATER            NOT RUN YET
-  WATERDAMP        NOT RUN YET
+  TUTORLOCK        PASS
+  UILAYER          PASS
+  UPDATE           PASS
+  WATER            PASS
+  WATERDAMP        PASS
   WINGSTRUCT       NOT RUN YET
   WORKSHOP         NOT RUN YET
   WS156            NOT RUN YET
