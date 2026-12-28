@@ -1,4 +1,4 @@
-RUNNING planes-taxifeet-1: step 3 done
+DONE planes-taxifeet-1 (WORKER-10, 01:51:08Z): failed: none
 HEAD 76827df3f6ab9e1819069b504ccfb9be51149984 (claude/ready/planes-taxifeet-1)
 
 step 1 (COMMITHYGIENE, before the build): exit 0
@@ -18,3 +18,7 @@ step 3 (TAXICLEAR, shards one at a time): exit 0
       KNOWN list:129 parks on no tie-down spot: 7.4 / 1.3 / 8 over 8 / 2.1 / 7.1 (the Beaver C-IYUK: tail 8.0 m)
   per shard (run_gates' own table):
     TAXICLEAR PASS   834.8 s  [4 shards]
+step 4 (PARKED): exit 0
+  PARKED | GATE PARKED: PASS
+  FAIL rows, word for word:
+  KNOWN ... parks on no tie-down spot lines:
