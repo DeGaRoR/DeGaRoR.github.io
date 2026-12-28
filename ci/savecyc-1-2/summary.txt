@@ -1,4 +1,4 @@
-RUNNING savecyc-1-2: sub 32 of 36 (05:21:30)
+RUNNING savecyc-1-2: sub 32 of 36 (05:31:33)
 -- JOB savecyc-1 shard 2 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked)
 -- WORKER-2: run as the six sub-shards of 36 that make shard 2 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 2 8 14 20 26 32; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-2/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.js cannot resume.
 
@@ -7,7 +7,7 @@ sub  8 of 36: DONE (3 cards)
 sub 14 of 36: DONE (3 cards)
 sub 20 of 36: DONE (3 cards)
 sub 26 of 36: DONE (3 cards)
-sub 32 of 36: running or cut (1 cards so far; shard 32/36: 3 of 105 cards)
+sub 32 of 36: running or cut (2 cards so far; shard 32/36: 3 of 105 cards)
 
 builds/archaeopteryx_2026-11-10.json | fus STABLE (0/-) | cowl - | 493 s
 builds/cub_2026-09-20.json | fus STABLE (0/-) | cowl - | 462 s
@@ -25,3 +25,4 @@ builds/candidates/pc6_floats_2026-11-13.json | fus STABLE (0/-) | cowl - | 611 s
 tools/fixtures/test_copies/beaver_2026-12-04.json | fus STABLE (0/-) | cowl - | 485 s
 tools/fixtures/test_copies/rufus_2026-10-18.json | fus STABLE (0/-) | cowl - | 473 s
 builds/candidates/tigermoth_2026-10.json | fus STABLE (0/-) | cowl - | 495 s
+tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | fus STABLE (0/-) | cowl - | 444 s
