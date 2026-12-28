@@ -50,3 +50,4 @@ dc3 diag: hash rc-2 04b21de9 / diag 04b21de9 (SAME) | gw frames 54 restFrom 584
   {"m":"WB-WB","bi":188,"cls":"wing","tens":false,"broken":false,"kink":false,"n":5,"gT":5,"gC":0,"nRest":0,"gTRest":0,"gCRest":0,"rMax":1.008,"yCh":508,"yNone":0,"ySgn":"t","fy0":378000,"fc0":378000}
   {"m":"WB-WB","bi":213,"cls":"wing","tens":false,"broken":false,"kink":false,"n":5,"gT":5,"gC":0,"nRest":0,"gTRest":0,"gCRest":0,"rMax":1.022,"yCh":395,"yNone":0,"ySgn":"t","fy0":378000,"fc0":378000}
   {"m":"WB-WB","bi":276,"cls":"wing","tens":false,"broken":false,"kink":false,"n":5,"gT":3,"gC":2,"nRest":0,"gTRest":0,"gCRest":0,"rMax":1.003,"yCh":680,"yNone":0,"ySgn":"tc","fy0":378000,"fc0":378000}
+DONE
