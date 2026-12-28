@@ -1,0 +1,1 @@
+job deform-stolwhy (* A0 REDS); ref 407f6900bcfeef4fb1d265a50c4634fb6e15eb57 (claude/scratch-deform-stolwhy); fresh detached worktree, HEAD checked; from the repo root in a fresh login shell: bash ci_tools/deform-stolwhy/run.sh (read first, node only); WORKER-7 start 2026-12-28T10:55:35Z
