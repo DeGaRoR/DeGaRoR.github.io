@@ -1,0 +1,2 @@
+job deform-quietcut (* A0 REDS, Deform's analysis); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T19:03:40Z
+ref claude/scratch-deform-quietcut = 676c779f89235a6dbf3961de4be6cfc1d4384fec, HEAD 676c779f89235a6dbf3961de4be6cfc1d4384fec (fresh detached worktree); cmd from its root: bash ci_tools/deform-quietcut/run.sh; its out ci/deform-quietcut/ copied under out/ (files over 1 MB listed, not pushed; summary.txt also at the top); nothing under flyDiy/ committed
