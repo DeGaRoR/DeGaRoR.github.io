@@ -1,1 +1,4 @@
-RUNNING ws734-off-c (started 10:21:05): claude/ci/ws734-tip-1 31c409976, bash ci/ws734-off-c/run.sh "/workspace/wt-job-ws734-off-c/out-ws734-off-c" as written, from the repo root, alone (one lane); out-ws734-off-c/ copied to ci/ws734-off-c-out/ (PNGs and JSONs included) and pushed after every gate
+STOPPED (REDS, for the release) 10:25:01: cut ~6 min in by A0's order; app.js restored; runs again from its start after the release jobs
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+DMGGLASS | exit 0 | 91 s | GATE DMGGLASS: PASS;
