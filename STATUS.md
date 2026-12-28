@@ -1,6 +1,6 @@
-2026-12-28T16:01:27Z
-RUNNING: seatcull-2a since 16:01Z 28 Dec (* A0 REDS; 2b3beb1e32 claude/ci/seatcull-2a; COMMITHYGIENE, build, SEATCULL alone, 7 planes ~35-40 min; ci/seatcull-2a-out/) | next: nothing (a release job from A0 goes first) | DONE: stand-1 2956c60db (TIMING, alone; summary ends DONE: builds A, B exit 0; sweeps A and B exit 0, 66 rows and 0 errors each; the three dearest strips profiled on A and B), meshpool-5 a10af1dc6 (COVERBLOCKS FAIL (1)), polefar-2n 86f4eb163 (SCENERYED FAIL (1)), seatcull-1j 095021b49 (JOINPARITY 1 FAIL), seatcull-d5 0a60fd8d2 (ALL PASS), eyeseat-1 158893bb9, glare2-c 25a903791 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 seatcull-2a (here)
+2026-12-28T16:30:36Z
+RUNNING: seatcull-2a since 16:01Z 28 Dec (* A0 REDS; 2b3beb1e32; COMMITHYGIENE PASS, build exit 0, SEATCULL alone running; ci/seatcull-2a-out/) | next: shaderline-1 (592be7aac4; COMMITHYGIENE, build, BOOT; waits for seatcull-2a) | DONE: stand-1 2956c60db (TIMING, alone; ends DONE), meshpool-5 a10af1dc6 (COVERBLOCKS FAIL (1)), polefar-2n 86f4eb163 (SCENERYED FAIL (1)), seatcull-1j 095021b49 (JOINPARITY 1 FAIL), seatcull-d5 0a60fd8d2 (ALL PASS), eyeseat-1 158893bb9, glare2-c 25a903791 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 seatcull-2a (here) / 2 shaderline-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
