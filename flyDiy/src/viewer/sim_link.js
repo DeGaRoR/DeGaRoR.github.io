@@ -760,12 +760,17 @@ const SIM_LINK = (() => {
     // G3322 (FLIGHTREC-DETAIL): `ctl` - the page sim's OWN ctl object (the one this link mirrors the worker's published ctl
     // into every frame), a reference: the recorder's probe reads the controls off it, not through sim.ctl's proxy (a trap
     // a field, a frame). Null when no worker flight is live (then sim.ctl is the real object anyway)
-    const P = { live: false, stepMs: NaN, dil: NaN, droppedS: NaN, late: NaN, step: 0, maxMs: NaN, ctl: null };
+    // WS-681 (Deform 28 Dec): running / crashed - the newest snapshot's flags; ageMs - how old that snapshot is (a clock the
+    // page paused, or a wreck at rest, publishes nothing new: its stepMs / dil are then the last ones, not a reading); armedN /
+    // guardN - the solver's careful frames and the guard's fallbacks (sim_host meta.dmgArm, once a second at most; NaN until sent)
+    const P = { live: false, stepMs: NaN, dil: NaN, droppedS: NaN, late: NaN, step: 0, maxMs: NaN, ctl: null, running: false, crashed: false, ageMs: NaN, armedN: NaN, guardN: NaN };
     function perf() {
       const F = flight, f = F && F.live && F.view ? F.view.snapshot() : null;
       P.live = !!f;
-      if (f) { const S = F.ready.slots; P.stepMs = f[S.STEPMS]; P.dil = f[S.DIL]; P.droppedS = f[S.DROPPED]; P.late = f[S.LATE]; P.step = f[S.STEP]; P.maxMs = f[S.MAXMS]; P.ctl = F.realCtl || null; }
-      else { P.stepMs = P.dil = P.droppedS = P.late = P.maxMs = NaN; P.step = 0; P.ctl = null; }
+      if (f) { const S = F.ready.slots; P.stepMs = f[S.STEPMS]; P.dil = f[S.DIL]; P.droppedS = f[S.DROPPED]; P.late = f[S.LATE]; P.step = f[S.STEP]; P.maxMs = f[S.MAXMS]; P.ctl = F.realCtl || null;
+        P.running = !!(f[S.FLAGS] & S.F_RUNNING); P.crashed = !!(S.F_CRASHED && (f[S.FLAGS] & S.F_CRASHED)); P.ageMs = performance.timeOrigin + performance.now() - f[S.WALL];
+        const da = F.view.dmgArm; P.armedN = da ? da[0] : NaN; P.guardN = da ? da[1] : NaN; }
+      else { P.stepMs = P.dil = P.droppedS = P.late = P.maxMs = P.ageMs = P.armedN = P.guardN = NaN; P.step = 0; P.ctl = null; P.running = P.crashed = false; }
       return P;
     }
     const api = {
