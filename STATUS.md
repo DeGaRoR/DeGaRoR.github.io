@@ -1,12 +1,17 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T21:19:46Z (UTC)
+- updated: 2026-12-28T21:55:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws812-2n HERE; then worldorigin-1, ws808 b1, dec16
-- last progress: 21:19Z ws794-1n DONE: 11 PASS, CONTACT + TERRAINMATCH FAIL
-- queue: ws812-2n (864f516fb0, 13 node gates, ~1 h; replaces ws812-1n, dropped unstarted): after ws794-1n
+- running job: ws812-3-built HERE; then grassfoot-2-built, corebuild-1, bootlift-settle, t29b-4, ws812-3n, worldorigin-1, ws808 b1, dec16
+- last progress: 21:55Z ws812-2n STOPPED on order (pushed); short builds start
+- queue: ws812-3-built (ea8938dc62): RUNNING HERE since 21:55Z
+grassfoot-2-built (8f4c2a377c): next
+corebuild-1 (616c0cfc9c on claude/ci/corebuild-1): then
+bootlift-settle (06bf500692): then
+t29b-4 (3da136bf97, A0's release count, ~3.2 h, must end by 06:30Z): then, -> claude/ci-results-t29b-count ci/t29b-4-out/
+ws812-3n (ea8938dc62): then
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
@@ -206,6 +211,7 @@ ws808-programs-dec16 (74183b7cf6): then
 - grassfoot-1-built (* A0 REDS; 20:04-20:06Z 28 Dec): DONE build 0, 6 built files in built/; out fea409221
 - game-camjit-2 (* A0 REDS, Game WS-794; dbc8687fb1; 19:54-20:22Z 28 Dec): DONE 6/6 steps exit 0, 4 JSONs 0 errors; out cedb916f5
 - ws794-1n (* A0 REDS; 7566d4c6fb; 20:22-21:19Z 28 Dec): DONE 11 PASS / 2 FAIL (CONTACT 7 rows, TERRAINMATCH 11 rows); COMMITHYGIENE false no-merge-base, rerun deeper PASS; out 12f545723
+- ws812-2n (* A0 REDS; 864f516fb0; 21:19-21:51Z): STOPPED on order (superseded); 5 PASS (incl. COMMITHYGIENE), PAVEMENT + CONTACT FAIL, 7 not run; out 0937acb67
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
