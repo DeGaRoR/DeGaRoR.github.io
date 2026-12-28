@@ -1,0 +1,3 @@
+  stock, HOME (analytic)       legs CROSSWIND 305 m / DOWNWIND 163 m / BASE 113 m / FINAL 0 m · downwind 1.7 m off the plan · terrain lift 142 m
+  Cessna 172 (F-HCSN), Jolene HOME legs CROSSWIND 337 m / DOWNWIND 253 m / BASE 139 m / FINAL 35 m · downwind 0.6 m off the plan · terrain lift 101 m
+GATE PLAN: PASS
