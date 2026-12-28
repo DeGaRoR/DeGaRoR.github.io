@@ -1,1 +1,2 @@
 job camjit-1 (* A0 REDS, Game, WS-794: counts not timings); ref 51a56f79361b2d8c585bdc4fd2dca819900609dd (claude/ci/camjit-1 = Game's claude/game/camjit-1 e4c960656a + ci/camjit-1/); fresh detached worktree, HEAD checked; from the repo root in a fresh login shell: bash ci/camjit-1/run.sh "$PWD/out-camjit-1" (read first; camjit_check.js = the page in node, _page_node.js); alone on the box; WORKER-7 start 2026-12-28T17:02:03Z
+run.sh rc 0 end 2026-12-28T17:02:09Z; HEAD after 51a56f79361b2d8c585bdc4fd2dca819900609dd; tracked files changed after: 0; OOM kills during 0
