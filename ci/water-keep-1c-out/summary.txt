@@ -8,4 +8,5 @@ BUILD | exit 0
 ASSETS | exit 0 | 24 s | GATE ASSETS: PASS;
 LIGHT | exit 0 | 9 s | GATE LIGHT: PASS;
 FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;
+GARAGEBUGS | exit 0 | 56 s | GATE GARAGEBUGS: PASS;
 == FAIL rows, word for word
