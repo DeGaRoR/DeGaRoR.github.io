@@ -1,0 +1,2 @@
+  selftest, the old law, C172 w9 calm: normal | off at 26.4 m/s in 247 m, 15 m in 699 m | CROSSWIND | TOUCH {"t":0.1,"V":26.5} | FALL {"t":7.3,"h":1.1,"by":0.3} | LEVEL {"t":28.1,"h":48.9} | over the tops: record 1.2 m (at 350), canopy map 1.2 m (at 350)
+GATE LIFTOFF (selftest): PASS (the old run-up is caught)

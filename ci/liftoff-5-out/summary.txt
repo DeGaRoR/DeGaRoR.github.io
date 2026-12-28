@@ -2,3 +2,4 @@ liftoff-5 HEAD c21d6bbd6c9a2636f0b3e904e1a8d879e23344ca
 RUNNING liftoff-5
 BUILD | exit 0
 MINE | exit 0 | 45 s | 4 lines
+SELFTEST | exit 0 | 236 s | GATE LIFTOFF (selftest): PASS (the old run-up is caught)
