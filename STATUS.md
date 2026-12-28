@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T11:14:16Z (UTC)
+- updated: 2026-12-28T11:21:32Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - t28-3n (from * A0 REDS, release): RUNNING since 11:14Z on b6a6153f7, alone (ws681h-rc-b stopped for it, to be rerun after)
-- last progress: 11:14Z: t28-3n (release) running FIRST; ws681h-rc-b STOPPED for it @ a100ddd2a (rerun from the start after); then deform-gwhy, deform-cutms
-- queue: 01. t28-3n (from * A0 REDS, RELEASE, FIRST): bash ci/t28-3/run.sh n on claude/ci/t28-3 b6a6153f7 (no build; COMMITHYGIENE BUILT POD DMGPOD SCENERYED MAPBAKE, each alone); out claude/ci-results-t28-3n (ci/t28-3n-out/, pushed after every gate) - RUNNING since 11:2xZ
-02. ws681h-rc-b [STOPPED 11:2xZ for t28-3n @ a100ddd2a after careful + referee; RERUN FROM THE START after t28-3n] (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) -  (~1.5-2 h)
+- running job: - ws681h-rc-b (from * A0 REDS, Deform): RERUN from the start since 11:20Z on 55611f7de (the first run, stopped for t28-3n, kept @ a100ddd2a)
+- last progress: 11:21Z: t28-3n DONE ALL PASS @ 7d8cf4ed2; ws681h-rc-b rerun running; then deform-gwhy, deform-cutms
+- queue: 02. ws681h-rc-b [RERUN FROM THE START since 11:20Z (stopped 11:1xZ for t28-3n @ a100ddd2a)] (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) -  (~1.5-2 h)
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
 0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says (after the count; plantslice resumes too if left)] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
@@ -144,6 +143,7 @@
 - plantslice-1 (from * A0 REDS) DONE 07:23Z @ 95234bc6d: COMMITHYGIENE + 12 gates one at a time, ALL PASS (13 GATE PASS rows); ended before 08:10Z, so no pause was needed
 - pod-iso-1 (from * A0 REDS): DROPPED by A0 before it started (another job answers its question); nothing ran, nothing pushed
 - c28-5 (from * A0 REDS, THE RELEASE COUNT) DONE 10:54Z @ 57ee4e994 on ceaa830ee: PASS 50 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 2 (TREESHEETS, SPLAT). Reds: ALTIPORT (4 rows: tw_ski/tw_skia/w11a arrivals), TREECRASH (2 of 3 GATE lines), DMGDAMP (4), MAPBAKE (jolene_proj re-bake). DERIVED 8 of 8 PASS (list:41 12 123 128 10 58 113 105). No OOM kill, no rerun needed. (The false DONE @ 640bc43c4 at 07:20Z is superseded.)
+- t28-3n (from * A0 REDS, release) DONE 11:20Z @ 7d8cf4ed2 on b6a6153f7 (no build): ALL PASS - COMMITHYGIENE, BUILT, POD, DMGPOD, SCENERYED, MAPBAKE (each alone); tree unchanged
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
