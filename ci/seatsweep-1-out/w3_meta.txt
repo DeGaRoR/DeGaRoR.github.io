@@ -1,0 +1,2 @@
+13:51:52 fresh detached worktree /workspace/wt-seatsweep-1 HEAD 29495bab8a8ff8c97ba6148ce0b5dd245e9f8ea1; out: claude/ci-results-seatsweep-1, files under ci/seatsweep-1-out/
+13:51:52 cmd from the root: bash ci/seatsweep/run.sh 1 "$PWD/out-seatsweep-1" (read first with seat_sweep.js: build never committed, the sweep spawns only itself, writes its json)
