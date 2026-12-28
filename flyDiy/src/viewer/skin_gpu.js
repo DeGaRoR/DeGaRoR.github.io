@@ -394,6 +394,10 @@
       S.wReadMs = (S.wReadMs || 0) + dr; S.wReadMax = Math.max(S.wReadMax || 0, dr); S.wBytes = (S.wBytes || 0) + P.n * 12; S.wBytesMax = Math.max(S.wBytesMax || 0, P.n * 12);
       P.gen = G.wGen = (G.wGen | 0) + 1;
       G.stats.wReads = (G.stats.wReads || 0) + 1; G.stats.wLagMs = Math.max(G.stats.wLagMs || 0, performance.now() - P.t);
+      // WS-734 MEASURING (out with ?tfscr=2): each read's [recorder frame, ms, bytes, page ms], the first 400 - to line the
+      // reads up with the pass table's frames (is the scene lap's stall the read-back's?)
+      { let fr = -1; try { const FR = typeof window !== 'undefined' && window.FLIGHT_REC; fr = FR && FR.rec ? FR.rec.frame : -1; } catch (e) {}
+        const RG = S.wRing || (S.wRing = []); if (RG.length < 400) RG.push([fr, +dr.toFixed(2), P.n * 12, Math.round(tr)]); }
     }
     D.pend = null;
     const e = P.list.find(x => x.D === D);
