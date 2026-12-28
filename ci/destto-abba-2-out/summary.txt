@@ -2,3 +2,4 @@ RUNNING destto-abba-2
 A f408d481e1 (RC built)  B e1957d192a (live built)
 nproc 4 node v22.24.0
 run 1 A rc 0 |  air:cub: ok (110 s)  store:cub: ok (110 s)  | GATE DESTTO: PASS | SIMCLOCK sim 572.8 s, 34367 steps, wall 220.4 s, 384.83 ms per simulated second
+run 2 B rc 1 |  air:cub: ok (101 s)  store:cub: 1 failed (247 s)  | GATE DESTTO: FAIL | SIMCLOCK sim 726.0 s, 43563 steps, wall 348.3 s, 479.77 ms per simulated second

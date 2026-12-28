@@ -1,0 +1,6 @@
+  air:cub: ok (101 s)
+  store:cub: 1 failed (247 s)
+  FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF
+DESTTO: 1 failure(s), 348 s
+GATE DESTTO: FAIL
+SIMCLOCK sim 726.0 s, 43563 steps, wall 348.3 s, 479.77 ms per simulated second
