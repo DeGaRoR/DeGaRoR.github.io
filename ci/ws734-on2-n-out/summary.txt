@@ -1,7 +1,1 @@
-RUNNING ws734-on2-n
-JOB ws734-on2-n
-HEAD 2476dec95af625cdcd24fd1c44abb68c6efd7085
-node v22.24.0 nproc 4 start 2026-12-28T11:01:45Z
-== verdicts
-COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
-== FAIL rows, word for word
+STOPPED (REDS, for the release: URGENT deform-stoldef) ws734-on2-n at 11:04:02Z after 2 min: COMMITHYGIENE PASS, BUILD exit 0, DMGSKIN running 80 s (killed, no verdict). Only this job's own session was killed. It restarts FROM ITS START in a fresh worktree right after deform-stoldef; this try's files are in first_try_stopped/.
