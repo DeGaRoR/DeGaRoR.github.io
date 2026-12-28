@@ -1,0 +1,3 @@
+WORKER-6: SHA dc247c312ad5945a8e4b2fbc0df073dfcbe401da (want dc247c312ad5945a8e4b2fbc0df073dfcbe401da; claude/ci/plantslice-5), a fresh detached worktree
+cmd, from the repo root: bash ci/plantslice-5/run.sh "$PWD/out-plantslice-5"; out-plantslice-5/ copied here after every gate
+start 2026-12-28T14:54:34Z
