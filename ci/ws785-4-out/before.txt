@@ -1,0 +1,76 @@
+analytic  HOME  1100 m  calm  stand>apronW>gate>edge>c0>hold0 | 152 m | TAXI | calm 0.0 m/s, taxi 152 m
+analytic  HOME  1100 m  along+3  stand>apronW>gate>edge>c1>l1a>l1b>l1c>d1>hold1 | 1225 m | TAXI | wind 3.0, taxi 1225 m
+analytic  HOME  1100 m  against-3  stand>apronW>gate>edge>c0>hold0 | 152 m | TAXI | wind 3.0, taxi 152 m
+lab  HOME  2325 m  calm  stand>apronW>gate>edge>c0>hold0 | 152 m | TAXI | calm 0.0 m/s, taxi 152 m
+lab  HOME  2325 m  along+3  SLID stand>apronW>gate>edge>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 1035 m | TAXI | wind 3.0, taxi 1035 m
+lab  HOME  2325 m  against-3  stand>apronW>gate>edge>c0>hold0 | 152 m | TAXI | wind 3.0, taxi 152 m
+jolene  HOME  2325 m  calm  SLID stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | 404 m | TAXI | calm 0.0 m/s, taxi 404 m
+jolene  HOME  2325 m  along+3  SLID stand>ty0>ty1>ty2>ty3>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 499 m | TAXI | wind 3.0, uphill 0.4%, climb-out 6.9%, taxi 499 m
+jolene  HOME  2325 m  against-3  SLID stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | 404 m | TAXI | wind 3.0, taxi 404 m
+jolene  w3  543 m  calm  stand>tx0>c0>l0a>l0b>l0c>d0>hold0 | 251 m | TAXI | wind 0.0, uphill 2.6%, climb-out 7.1%, taxi 251 m
+jolene  w3  543 m  along+3  stand>tx0>c0>l0a>l0b>l0c>d0>hold0 | 251 m | TAXI | wind -3.0, tailwind, uphill 2.6%, climb-out 7.1%, taxi 251 m
+jolene  w3  543 m  against-3  stand>tx0>c0>l0a>l0b>l0c>d0>hold0 | 251 m | TAXI | wind 3.0, uphill 2.6%, climb-out 7.1%, taxi 251 m
+jolene  mn_strip  250 m  calm  stand>tx0>c0>hold0 | 50 m | TAXI | wind 0.0, climb-out 9.3%, one-way, taxi 50 m
+jolene  mn_strip  250 m  along+3  stand>tx0>c0>hold0 | 50 m | TAXI | wind -3.0, tailwind, climb-out 9.3%, one-way, taxi 50 m
+jolene  mn_strip  250 m  against-3  stand>tx0>c0>hold0 | 50 m | TAXI | wind 3.0, climb-out 9.3%, one-way, taxi 50 m
+jolene  nv_strip  150 m  calm  stand>tx0>c0>hold0s | 28 m | TAXI | wind 0.0, strip 150 m for a 158 m take-off, taxi 28 m
+jolene  nv_strip  150 m  along+3  stand>tx0>c0>hold0s | 28 m | TAXI | wind -3.0, tailwind, strip 150 m for a 158 m take-off, taxi 28 m
+jolene  nv_strip  150 m  against-3  stand>tx0>c0>hold0s | 28 m | TAXI | wind 3.0, strip 150 m for a 158 m take-off, taxi 28 m
+jolene  tw_ski  334 m  calm  stand>tx0>tx1>tx2>topV>holdT | 56 m | TAXI | 
+jolene  tw_ski  334 m  along+3  stand>tx0>tx1>tx2>topV>holdT | 56 m | TAXI | 
+jolene  tw_ski  334 m  against-3  stand>tx0>tx1>tx2>topV>holdT | 56 m | TAXI | 
+jolene  w5  310 m  calm  stand>tx0>c0>l0a>l0b>l0c>d0>hold0 | 341 m | TAXI | wind 0.0, taxi 341 m
+jolene  w5  310 m  along+3  stand>tx0>c0>l0a>l0b>l0c>d0>hold0 | 341 m | TAXI | wind -3.0, tailwind, taxi 341 m
+jolene  w5  310 m  against-3  stand>tx0>c0>l0a>l0b>l0c>d0>hold0 | 341 m | TAXI | wind 3.0, taxi 341 m
+jolene  w6  294 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 260 m | TAXI | wind 0.0, taxi 260 m
+jolene  w6  294 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 260 m | TAXI | wind 3.0, taxi 260 m
+jolene  w6  294 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 260 m | TAXI | wind -3.0, tailwind, taxi 260 m
+jolene  w4  216 m  calm  stand>tx0>topV>holdT | 35 m | TAXI | 
+jolene  w4  216 m  along+3  stand>tx0>topV>holdT | 35 m | TAXI | 
+jolene  w4  216 m  against-3  stand>tx0>topV>holdT | 35 m | TAXI | 
+jolene  w8  390 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 166 m | TAXI | wind 0.0, taxi 166 m
+jolene  w8  390 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 166 m | TAXI | wind 3.0, taxi 166 m
+jolene  w8  390 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 166 m | TAXI | wind -3.0, tailwind, taxi 166 m
+jolene  w1  383 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 144 m | TAXI | wind 0.0, taxi 144 m
+jolene  w1  383 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 144 m | TAXI | wind 3.0, taxi 144 m
+jolene  w1  383 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 144 m | TAXI | wind -3.0, tailwind, taxi 144 m
+jolene  mt_strip  210 m  calm  stand>topV>holdT | 21 m | TAXI | 
+jolene  mt_strip  210 m  along+3  stand>topV>holdT | 21 m | TAXI | 
+jolene  mt_strip  210 m  against-3  stand>topV>holdT | 21 m | TAXI | 
+jolene  w9  1566 m  calm  SLID stand>tx0>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 954 m | TAXI | calm 0.0 m/s, taxi 954 m
+jolene  w9  1566 m  along+3  SLID stand>tx0>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 954 m | TAXI | wind 3.0, taxi 954 m
+jolene  w9  1566 m  against-3  stand>tx0>c0>hold0 | 98 m | TAXI | wind 3.0, climb-out 7.6%, taxi 98 m
+jolene  w11  235 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 167 m | TAXI | 
+jolene  w11  235 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 167 m | TAXI | 
+jolene  w11  235 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 167 m | TAXI | 
+jolene  w12  324 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 302 m | TAXI | wind 0.0, one-way, taxi 302 m
+jolene  w12  324 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 302 m | TAXI | wind 3.0, one-way, taxi 302 m
+jolene  w12  324 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 302 m | TAXI | wind -3.0, tailwind, one-way, taxi 302 m
+jolene  w13  344 m  calm  stand>tx0>c0>hold0 | 87 m | TAXI | wind 0.0, climb-out needs 13.6% climb, taxi 87 m
+jolene  w13  344 m  along+3  stand>tx0>c0>hold0 | 87 m | TAXI | wind -3.0, tailwind, climb-out needs 13.6% climb, taxi 87 m
+jolene  w13  344 m  against-3  stand>tx0>c0>hold0 | 87 m | TAXI | wind 3.0, climb-out needs 13.6% climb, taxi 87 m
+jolene  w14  1629 m  calm  SLID stand>tx0>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 184 m | TAXI | climb-out 9.7%, one-way, calm 0.0 m/s, taxi 184 m
+jolene  w14  1629 m  along+3  SLID stand>tx0>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 184 m | TAXI | wind 3.0, climb-out 9.7%, one-way, taxi 184 m
+jolene  w14  1629 m  against-3  SLID stand>tx0>c1>@lbl1a>@lbl1b>@lbl1c>@lbd1>@lbhold1 | 184 m | TAXI | wind -3.0, tailwind, climb-out 9.7%, one-way, taxi 184 m
+jolene  w15  746 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 129 m | TAXI | one-way, calm 0.0 m/s, taxi 129 m
+jolene  w15  746 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 129 m | TAXI | wind 3.0, one-way, taxi 129 m
+jolene  w15  746 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 129 m | TAXI | wind -3.0, tailwind, one-way, taxi 129 m
+jolene  w16  176 m  calm  stand>tx0>topV>holdT | 41 m | TAXI | 
+jolene  w16  176 m  along+3  stand>tx0>topV>holdT | 41 m | TAXI | 
+jolene  w16  176 m  against-3  stand>tx0>topV>holdT | 41 m | TAXI | 
+jolene  w18  151 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 148 m | TAXI | wind 0.0, strip 151 m for a 158 m take-off, climb-out 7.4% turning left, taxi 148 m
+jolene  w18  151 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 148 m | TAXI | wind 3.0, strip 151 m for a 158 m take-off, climb-out 7.4% turning left, taxi 148 m
+jolene  w18  151 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 148 m | TAXI | wind -3.0, tailwind, strip 151 m for a 158 m take-off, climb-out 7.4% turning left, taxi 148 m
+jolene  w20  1335 m  calm  stand>tx0>tx1>c0>hold0 | 851 m | TAXI | calm 0.0 m/s, taxi 851 m
+jolene  w20  1335 m  along+3  stand>ty0>ty1>c1>l1a>l1b>l1c>d1>hold1 | 559 m | TAXI | wind 3.0, uphill 0.4%, climb-out 5.8% turning right, taxi 559 m
+jolene  w20  1335 m  against-3  stand>tx0>tx1>c0>hold0 | 851 m | TAXI | wind 3.0, taxi 851 m
+jolene  w21  1002 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 357 m | TAXI | uphill 0.1%, climb-out 5.4% turning right, calm 0.0 m/s, taxi 357 m
+jolene  w21  1002 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 357 m | TAXI | wind 3.0, uphill 0.1%, climb-out 5.4% turning right, taxi 357 m
+jolene  w21  1002 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 357 m | TAXI | wind -3.0, tailwind, uphill 0.1%, climb-out 5.4% turning right, taxi 357 m
+jolene  w23  378 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 387 m | TAXI | wind 0.0, one-way, taxi 387 m
+jolene  w23  378 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 387 m | TAXI | wind 3.0, one-way, taxi 387 m
+jolene  w23  378 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 387 m | TAXI | wind -3.0, tailwind, one-way, taxi 387 m
+jolene  w24  248 m  calm  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 135 m | TAXI | wind 0.0, one-way, taxi 135 m
+jolene  w24  248 m  along+3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 135 m | TAXI | wind 3.0, one-way, taxi 135 m
+jolene  w24  248 m  against-3  stand>tx0>c1>l1a>l1b>l1c>d1>hold1 | 135 m | TAXI | wind -3.0, tailwind, one-way, taxi 135 m
+strips x winds: 75, slid: 9, errors: 0
