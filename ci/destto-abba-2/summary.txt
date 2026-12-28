@@ -1,0 +1,1 @@
+destto-abba-2 at [CLOUD] WORKER-9, HEAD b377bf88c3d688c0f20eb67fd24290f7979ab871. The wall / ms-per-simulated-second figures are the job's measurements on this shared cloud box, not verdicts; a verdict is only a GATE line. - RUNNING since 11:04:23Z
