@@ -1,1 +1,55 @@
-RUNNING since 2026-12-28T05:29:4xZ: 2 step line(s) in steps.txt
+PARTIAL (the gates done; DMGCERT alone running) deform-ws681h-a
+HEAD 3a46dccb6e parent 00b93f32f8
+build rc 0 05:30:09 solver 38cbed6f05ce6bb13df72f53d8d659ce2432f586
+  gates rc 1 08:39:37
+== gates
+GATE FLATPOST: PASS
+GATE ARMLOAD: PASS
+GATE ULTRALIGHT: PASS
+GATE DMGMEMBERS: PASS
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing me
+GATE DMGGEAR: FAIL
+GATE STANDYIELD: PASS
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 8290 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+  FAIL   list:128 twin_otter_v2_2026-12-24.json [certificate]: parked 12 s from its spawn - 8290 yields, 0 breaks (first ENGL-MNTL (fus) at 0.15 s)
+GATE STANDYIELD: FAIL (2)
+GATE STANDYIELD: PASS
+GATE STANDYIELD: PASS
+GATE DMGNOSE: PASS
+GATE DMGFALL: PASS
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload land
+GATE DMGCLUSTERS: FAIL
+GATE DMGINTEGRITY: PASS
+GATE DMGSETTLE: PASS
+GATE DMGDRIVE: PASS
+GATE DMGNOSEOVER: PASS
+GATE DMGWRECK: PASS
+GATE DMGWALL: PASS
+FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+GATE DMGDAMP: FAIL (4)
+FAIL Jodel taxi turn, rudder 0.2: R 31.5 m at 2.93 m/s against the old law's 40.5 m (x0.779, 0.80-1.10; the kinematic bicycle 41.3 m)
+FAIL metal Cessna taxi turn, rudder 0.2: R 14.8 m at 3.23 m/s against the old law's 21.4 m (x0.689, 0.80-1.10; the kinematic bicycle 23.3 m)
+FAIL metal Cessna taxi turn, rudder 0.4: R 8.9 m at 3.00 m/s against the old law's 11.4 m (x0.780, 0.80-1.10; the kinematic bicycle 11.6 m)
+GATE DMGTYRE: FAIL (3)
+GATE DMGFABRIC: PASS
+GATE DMGCOMPOSITE: PASS
+  FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+  FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+GATE DMGSCAR: FAIL (2 of 111)
+GATE DMGOCCUPANT: PASS
+  FAIL  the census: 628 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4151 hAt sin, 43_pilot.js:4151 hAt cos (node tools/_core_math_sites.js --apply)
+GATE DMGDETERMINISM: FAIL
+GATE DMGPOD: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
+GATE FLEX: PASS
