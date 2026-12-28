@@ -1,0 +1,1 @@
+QUEUED planes-flexbis-1 on WORKER-10 (16:39Z 28 Dec): runs right after seatsweep2-3 (A0 REDS for Planes); its out goes to ci/planes-flexbis-1-out/.
