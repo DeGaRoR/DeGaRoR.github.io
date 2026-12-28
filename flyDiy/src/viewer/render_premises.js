@@ -80,6 +80,34 @@ function farWant(eye, need, shown) {
   for (const q of need) { const d = Math.hypot(eye.x - q[0], eye.y - q[1], eye.z - q[2]); if (!(d >= q[3] * (shown ? 1 : 1 + FAR_HYST))) return false; }
   return true;
 }
+// FAR-EACH (28 Dec, the user's home slowdown: 1060 census at HOME, 82 blocks + 37 merges drawn): a super-cell's merge
+// waited for EVERY block of it to be far, so round any strip the cell's far blocks stayed one draw each (61 at 16 m in
+// view at HOME). Now each block joins its cell's merge on its OWN, by the same rule (farWant on that block alone, its own
+// hysteresis); the merge draws only the joined blocks' triangles - its index rewritten (the vertices, the material, the
+// order as they were) - so the picture is the blocks' own. q: [x, y, z, d] as farWant's need; on: joined now.
+function farEachWant(eye, q, on) { return farWant(eye, [q], on); }
+// the joined members' triangles into out (each member: idx its own index, vb its first vertex in the merge) -> the count
+function farIndexInto(out, mem, on) {
+  let n = 0;
+  for (let j = 0; j < mem.length; j++) if (on[j]) { const ix = mem[j].idx, b = mem[j].vb; for (let k = 0; k < ix.length; k++) out[n + k] = ix[k] + b; n += ix.length; }
+  return n;
+}
+// a sphere holding every joined member's own sphere (sph[j]: [cx, cy, cz, r] in the merge's frame) -> [cx, cy, cz, r]
+function farSphere(sph, on) {
+  let x = 0, y = 0, z = 0, m = 0;
+  for (let j = 0; j < sph.length; j++) if (on[j]) { x += sph[j][0]; y += sph[j][1]; z += sph[j][2]; m++; }
+  if (!m) return [0, 0, 0, 0];
+  x /= m; y /= m; z /= m; let r = 0;
+  for (let j = 0; j < sph.length; j++) if (on[j]) r = Math.max(r, Math.hypot(sph[j][0] - x, sph[j][1] - y, sph[j][2] - z) + sph[j][3]);
+  return [x, y, z, r];
+}
+// a member's own sphere in the merge's frame: its vertices' box (block-local + its place less the origin)
+function farMemberSphere(q, origin) {
+  const p = q.pos; let x0 = Infinity, y0 = Infinity, z0 = Infinity, x1 = -Infinity, y1 = -Infinity, z1 = -Infinity;
+  for (let k = 0; k < p.length; k += 3) { if (p[k] < x0) x0 = p[k]; if (p[k] > x1) x1 = p[k]; if (p[k + 1] < y0) y0 = p[k + 1]; if (p[k + 1] > y1) y1 = p[k + 1]; if (p[k + 2] < z0) z0 = p[k + 2]; if (p[k + 2] > z1) z1 = p[k + 2]; }
+  if (!(x1 >= x0)) return [q.lp[0] - origin[0], q.lp[1] - origin[1], q.lp[2] - origin[2], 0];
+  return [(x0 + x1) / 2 + q.lp[0] - origin[0], (y0 + y1) / 2 + q.lp[1] - origin[1], (z0 + z1) / 2 + q.lp[2] - origin[2], Math.hypot(x1 - x0, y1 - y0, z1 - z0) / 2 * 1.0001 + 0.01];
+}
 // ---- PATCH FAR (G3088) END --------------------------------------------------------------------------------------------
 // ---- HIT BANK (WS-632) BEGIN (GATE HITBOX lifts it by these two lines) -------------------------------------------------
 // The next pending obstacle to register in flight (make's hitBankStep). c: the pending obstacles as { i, d }, NEAREST FIRST (d:
@@ -869,7 +897,8 @@ function make(THREE, scene, world, rec0, opts) {
   // to be painted over. First, the patch's depth turns the tiles' pixels away before they are shaded: 3.0-4.6 ms at 5120 x 1440 on a 3080 (the strip,
   // the hangar, east, the stand), the same picture (the depth test settles who shows, not the order). ?patchfirst=0: -0.3, as before
   const PATCH_ORDER = typeof location !== 'undefined' && /[?&]patchfirst=0(&|$)/.test(location.search || '') ? -0.3 : -0.42;
-  const FAR = { on: !(typeof location !== 'undefined' && /[?&]patchfar=0(&|$)/.test(location.search || '')), src: new Map(), cells: new Map(), group: null, n: 0 };
+  const FAR = { on: !(typeof location !== 'undefined' && /[?&]patchfar=0(&|$)/.test(location.search || '')), src: new Map(), cells: new Map(), group: null, n: 0,
+                each: !(typeof location !== 'undefined' && /[?&]fareach=0(&|$)/.test(location.search || '')) };   // FAR-EACH (28 Dec); ?fareach=0 the old all-or-nothing
   const PL = { res: [2, 4, 8, 16], block: 8, focal: 1160, minQuads: 25, skirt: [0.5, 1, 2, 3],
                tolPx: (typeof window !== 'undefined' && window.GFX && typeof window.GFX.budget === 'function' && window.GFX.budget().patchTolPx > 1) ? window.GFX.budget().patchTolPx : 1 };
   // ?patchtol=N (G1527, a rig's A/B): the patch's level error forced, whatever the budget - the still's before / after in one build
@@ -1432,14 +1461,25 @@ function make(THREE, scene, world, rec0, opts) {
       const A = farMergeArrays(mem.map(x => x[1]), origin), g = new THREE.BufferGeometry();
       g.setAttribute('position', new THREE.BufferAttribute(A.pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(A.nrm, 3)); g.setAttribute('uv', new THREE.BufferAttribute(A.uv, 2));
       if (A.pav) g.setAttribute('aPav', new THREE.BufferAttribute(A.pav, 1));
+      let each = null;
+      if (FAR.each) {
+        // FAR-EACH: the vertices go to the card once (released as before); the INDEX stays here, rewritten as blocks join
+        // (set after GPU_ONLY_GEO, so its upload never releases it), its draw range the joined triangles
+        g.computeBoundingSphere();
+        if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(g, true);
+        const ix = new THREE.BufferAttribute(A.idx, 1); ix.setUsage(THREE.DynamicDrawUsage); g.setIndex(ix); g.setDrawRange(0, 0);
+        let vb = 0; const part = mem.map(x => { const q = x[1], r = { idx: q.idx, vb }; vb += q.pos.length / 3; return r; });
+        each = { ix, part, sph: mem.map(x => farMemberSphere(x[1], origin)), on: mem.map(() => false), n: 0 };
+      } else {
       g.setIndex(new THREE.BufferAttribute(A.idx, 1)); g.computeBoundingSphere();
       if (typeof GPU_ONLY_GEO === 'function') GPU_ONLY_GEO(g, true);
+      }
       const mesh = new THREE.Mesh(g, mem[0][1].mat);
       mesh.receiveShadow = true; mesh.name = 'premises:patchfar'; mesh.renderOrder = PATCH_ORDER; mesh.visible = false;
       mesh.position.set(origin[0], origin[1], origin[2]); mesh.updateMatrix(); mesh.matrixAutoUpdate = false;
       FAR.group.add(mesh); THREE.Object3D.prototype.updateMatrixWorld.call(mesh, true); mesh.matrixWorldAutoUpdate = false;
       const need = mem.map(x => { const q = x[1]; W.set(q.lp[0], q.lp[1], q.lp[2]).applyMatrix4(patch.matrixWorld); return [W.x, W.y, W.z, q.d]; });
-      FAR.cells.set(ck, { mesh, lods: mem.map(x => lods.get(x[0])), need, shown: false });
+      FAR.cells.set(ck, { mesh, lods: mem.map(x => lods.get(x[0])), need, shown: false, each });
     }
     FAR.n = FAR.cells.size;
   }
@@ -1447,6 +1487,23 @@ function make(THREE, scene, world, rec0, opts) {
     if (!FAR.on || !FAR.cells.size || !eye) return;
     let shown = 0, hid = 0;
     for (const [, c] of FAR.cells) {
+      if (c.each) {   // FAR-EACH: each block joins (or leaves) on its own; two joined or more, the merge draws them and they hide
+        const E = c.each; let ch = false, cnt = 0;
+        for (let j = 0; j < c.need.length; j++) { const w = farEachWant(eye, c.need[j], E.on[j]); if (w !== E.on[j]) { E.on[j] = w; ch = true; } if (w) cnt++; }
+        if (ch) {
+          const use = cnt >= 2;
+          for (let j = 0; j < c.lods.length; j++) c.lods[j].visible = !(use && E.on[j]);
+          if (use) {
+            E.n = farIndexInto(E.ix.array, E.part, E.on);
+            if (E.ix.clearUpdateRanges) { E.ix.clearUpdateRanges(); E.ix.addUpdateRange(0, E.n); }
+            E.ix.needsUpdate = true; c.mesh.geometry.setDrawRange(0, E.n);
+            const s = farSphere(E.sph, E.on), bs = c.mesh.geometry.boundingSphere; bs.center.set(s[0], s[1], s[2]); bs.radius = s[3];
+          }
+          c.shown = use; c.mesh.visible = use;
+        }
+        if (c.shown) { shown++; hid += cnt; }
+        continue;
+      }
       const w = farWant(eye, c.need, c.shown);
       if (w !== c.shown) { c.shown = w; c.mesh.visible = w; for (const l of c.lods) l.visible = !w; }
       if (c.shown) { shown++; hid += c.lods.length; }
@@ -5970,7 +6027,7 @@ function make(THREE, scene, world, rec0, opts) {
     rebuild, rebuildSteps, preview, previewEnd, editEnd, step, dispose, ghost, ghostModel, hit, handles, pickHandle, scaleHandles, heightAt, tick, trams: () => Array.from(TRAMS.keys()),
     objectEdit, hitAll, grabAt,
     trafficReach: m => { if (m !== undefined) TRAFFIC_REACH.m = Math.max(0, +m || 0); return TRAFFIC_REACH.m; },   // (G3087)
-    patchFar: on => { if (on === false) { for (const [, c] of FAR.cells) { c.shown = false; c.mesh.visible = false; for (const l of c.lods) l.visible = true; } FAR.on = false; } else if (on === true) FAR.on = true; return { on: FAR.on, cells: FAR.cells.size, src: FAR.src.size }; },   // (G3088: the census's A/B; true again - the next tick merges)
+    patchFar: on => { if (on === false) { for (const [, c] of FAR.cells) { c.shown = false; c.mesh.visible = false; for (const l of c.lods) l.visible = true; if (c.each) c.each.on.fill(false); } FAR.on = false; } else if (on === true) FAR.on = true; return { on: FAR.on, cells: FAR.cells.size, src: FAR.src.size }; },   // (G3088: the census's A/B; true again - the next tick merges)
     snapHint, relineEntry,
     animals: () => (ANIM ? ANIM.list() : []),
     animalRun: () => ANIM,

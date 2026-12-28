@@ -14,6 +14,9 @@
 //      eye, nothing merged
 //   3  THE PAGE: the coarsest level kept per block before its upload, a super-cell merged again with its blocks (a part
 //      rebuild, a removed block), the switch in the tick, ?patchfar=0 the blocks alone, the merge in the block's material
+//   4  FAR-EACH (28 Dec): each block joins its super-cell's merge on its own - the merge draws exactly the joined blocks'
+//      triangles (its index rewritten from theirs, nothing else), only blocks three's LOD would draw at their coarsest level,
+//      its sphere holds every joined vertex; the tick hides a block only while the merge draws it; ?fareach=0 the old rule
 // Exits non-zero on any red; prints GATE PATCHFAR: PASS / FAIL.
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -26,7 +29,7 @@ const a = SRC.indexOf('// ---- PATCH FAR (G3088) BEGIN'), b = SRC.indexOf('// --
 if (!check(a >= 0 && b > a, '0 the page has the PATCH FAR helpers between their markers')) { for (const f of fail) console.log('  ! ' + f); console.log('GATE PATCHFAR: FAIL'); process.exit(1); }
 const ctx = { Math, Float32Array, Uint16Array, Uint32Array, isFinite };
 vm.createContext(ctx);
-vm.runInContext(SRC.slice(a, b) + '\n;this.H = { farMergeArrays, farWant, FAR_SC, FAR_HYST };', ctx);
+vm.runInContext(SRC.slice(a, b) + '\n;this.H = { farMergeArrays, farWant, FAR_SC, FAR_HYST, farEachWant, farIndexInto, farSphere, farMemberSphere };', ctx);
 const H = ctx.H;
 
 // 1 THE MERGE: blocks as the patch makes their coarsest level - a grid of chunks at 16 m with skirts, its own place
@@ -108,6 +111,44 @@ function block(nCh, lp, withPav) {
       R.info.render.frame = 2; L[3].geometry.boundingSphere.center.x = 5; const again = L.slice().sort(sort).map(q => q.n); let flat = true; for (const p of L) for (const q of L) if (Math.sign(sort(p, q)) !== -Math.sign(sort(q, p))) flat = false;
       check(got === 'first < tree < wall near < wall far < ground < decal < depthless < asked' && again.indexOf('wall far') < again.indexOf('wall near') && flat && /solidfirst=0\(&\|\$\)/.test(AP) && /setOpaqueSort\(/.test(AP), '3 SOLID-FIRST: the order is ' + got); } }
   check(/if \(mem\.length < 2\) continue;/.test(SRC) && /blocks: patch\.children\.filter\(c => c\.isLOD\)\.length/.test(SRC), '3 a super-cell of one block is left alone; the patch\'s block count counts blocks');
+}
+
+// 4 FAR-EACH: the merge draws the joined blocks' own triangles, and only blocks three would draw coarsest
+{
+  const origin = [3072, 41.5, -1024];
+  const B = [block(3, [2304, 38, -1280], true), block(5, [2816, 45.25, -1280], false), block(2, [2304, 40, -768], true), block(4, [3328, 39, -512], false)];
+  const M = H.farMergeArrays(B, origin);
+  let vb = 0; const part = B.map(q => { const r = { idx: q.idx, vb }; vb += q.pos.length / 3; return r; });
+  const ranges = []; { let i0 = 0; for (const q of B) { ranges.push([i0, q.idx.length]); i0 += q.idx.length; } }
+  let bad = 0, sets = 0, badS = 0;
+  const out = new M.idx.constructor(M.nI);
+  for (let m = 0; m < 16; m++) {
+    const on = B.map((_, j) => !!(m & (1 << j))); sets++;
+    const n = H.farIndexInto(out, part, on);
+    const want = []; for (let j = 0; j < B.length; j++) if (on[j]) for (let k = 0; k < ranges[j][1]; k++) want.push(M.idx[ranges[j][0] + k]);
+    if (n !== want.length) bad++; else for (let k = 0; k < n; k++) if (out[k] !== want[k]) { bad++; break; }
+    const sph = B.map(q => H.farMemberSphere(q, origin)), S = H.farSphere(sph, on);
+    for (let j = 0; j < B.length; j++) if (on[j]) { const q = B[j]; for (let k = 0; k < q.pos.length; k += 3) { const x = M.pos[(part[j].vb + k / 3) * 3], y = M.pos[(part[j].vb + k / 3) * 3 + 1], z = M.pos[(part[j].vb + k / 3) * 3 + 2]; if (Math.hypot(x - S[0], y - S[1], z - S[2]) > S[3]) badS++; } }
+  }
+  check(bad === 0, '4 the merge draws exactly the joined blocks\' triangles, as the full merge holds them (' + sets + ' sets)', bad + ' wrong');
+  check(badS === 0, '4 the merge\'s sphere holds every joined vertex (the frustum never drops a drawn block)', badS + ' outside');
+  // the per-block switch vs three's LOD.update: a joined block is always one three draws at its coarsest level; hysteresis as farWant
+  const lastLevel = (eye, q, levels) => { const d = Math.hypot(eye.x - q[0], eye.y - q[1], eye.z - q[2]); let i = 0; for (let k = 1; k < levels.length; k++) { if (d >= levels[k]) i = k; else break; } return i === levels.length - 1; };
+  const blocks = []; for (let k = 0; k < 12; k++) { const d1 = 300 + rnd() * 300, d2 = d1 + rnd() * 600, d3 = d2 + rnd() * 1500; blocks.push({ q: [rnd() * 2048, 30 + rnd() * 20, rnd() * 2048, d3], levels: [0, d1, d2, d3] }); }
+  let wrong = 0, joins = 0, partial = 0; const on = blocks.map(() => false);
+  for (let t = 0; t < 4000; t++) {
+    const eye = { x: -3000 + rnd() * 8000, y: 20 + rnd() * 600, z: -3000 + rnd() * 8000 };
+    let c = 0; for (let j = 0; j < blocks.length; j++) { on[j] = H.farEachWant(eye, blocks[j].q, on[j]); if (on[j]) { c++; joins++; if (!lastLevel(eye, blocks[j].q, blocks[j].levels)) wrong++; } }
+    if (c && c < blocks.length) partial++;
+  }
+  check(wrong === 0 && joins > 500 && partial > 200, '4 a block joins only where three\'s LOD draws it at its coarsest level (' + joins + ' joins, ' + partial + ' partly joined cells, ' + wrong + ' wrong)');
+  const q = [0, 0, 0, 1000], at = d => ({ x: d, y: 0, z: 0 });
+  check(!H.farEachWant(at(1010), q, false) && H.farEachWant(at(1031), q, false) && H.farEachWant(at(1000), q, true) && !H.farEachWant(at(999.9), q, true) && !H.farEachWant(null, q, false), '4 a block joins 3 % past its coarsest distance, leaves at it; no eye, nothing');
+  // the page
+  check(/each: !\(typeof location !== 'undefined' && \/\[\?&\]fareach=0\(&\|\$\)\//.test(SRC), '4 FAR-EACH on by default, ?fareach=0 the old all-or-nothing');
+  check(/GPU_ONLY_GEO\(g, true\);\s*const ix = new THREE\.BufferAttribute\(A\.idx, 1\); ix\.setUsage\(THREE\.DynamicDrawUsage\); g\.setIndex\(ix\); g\.setDrawRange\(0, 0\);/.test(SRC), '4 the index set after the upload hook (kept to be rewritten), drawn from nothing until blocks join');
+  check(/const use = cnt >= 2;\s*for \(let j = 0; j < c\.lods\.length; j\+\+\) c\.lods\[j\]\.visible = !\(use && E\.on\[j\]\);/.test(SRC) && /E\.n = farIndexInto\(E\.ix\.array, E\.part, E\.on\);/.test(SRC) && /c\.mesh\.geometry\.setDrawRange\(0, E\.n\);/.test(SRC), '4 the tick: two joined or more, the merge draws them and they hide; one, its block draws itself');
+  check(/if \(c\.each\) c\.each\.on\.fill\(false\);/.test(SRC), '4 the census\'s merge-off clears the joins (on again, the next tick joins afresh)');
 }
 
 if (fail.length) { for (const f of fail) console.log('  ! ' + f); console.log('GATE PATCHFAR: FAIL (' + fail.length + ')'); process.exit(1); }
