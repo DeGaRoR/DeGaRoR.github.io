@@ -1,4 +1,4 @@
-RUNNING t28-pt: DERIVED tree T shards up to 17 read
+RUNNING t28-pt: DERIVED tree M shards up to 1 read
 
 == tree T
 HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
@@ -50,3 +50,7 @@ PARKED,TAXICLEAR: run_gates exit 1
   T/15 | exit 0 | GATE DERIVED: PASS
   T/16 | exit 0 | GATE DERIVED: PASS
   T/17 | exit 0 | GATE DERIVED: PASS
+
+== DERIVED tree M (shard | exit | GATE line | FAIL rows)
+  M/0 | exit 0 | GATE DERIVED: PASS
+  M/1 | exit 0 | GATE DERIVED: PASS
