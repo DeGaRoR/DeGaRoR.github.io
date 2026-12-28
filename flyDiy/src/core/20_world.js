@@ -746,7 +746,7 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
         // (G614: past the box's corner radius no rotation can bring the point inside it - no trig; the same answer)
         const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6;
         if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) continue;
-        // (SURF-COST 3: the record's trig from runBoxTrig below - CORE_MATH's own cos / sin of a.hdg, remade whenever a.hdg moves)
+        // (SURF-COST 3: the record's trig from runBoxTrig above - CORE_MATH's own cos / sin of a.hdg, remade whenever a.hdg moves)
         const t = runBoxTrig(a), c = t.c, s = t.s;
         const u = (x - a.x) * c + (z - a.z) * s,
               v = -(x - a.x) * s + (z - a.z) * c;
