@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 14:13Z
+# WORKER-2 status, 2026-12-28 14:28Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1249,6 +1249,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:59 DONE meshpool-4: COMMITHYGIENE PASS, build exit 0, COVERBLOCKS FAIL (2): cover (sliced 969.6 ms worst, 0 m gap vs whole 837.2 ms, 10 m: the nearer gap) and lawn (sliced 5392 ms vs whole 1600.3 ms). Worktree removed; HOLDING
 - 14:11 NEW water-keep-6-on-4d5c (A0 REDS, BRUTUS-5 tree 1; same run.sh as glare2-b's; WATER HULLOVER MIRROWN LAKEBED SPLAT MATONCE alone) at ea516e25a STARTED
 - 14:13 DONE water-keep-6-on-4d5c: DONE ALL PASS (COMMITHYGIENE, build, WATER HULLOVER MIRROWN LAKEBED SPLAT MATONCE). Worktree removed; HOLDING
+- 14:28 NEW surf3-2 (A0 REDS for Engines, LOW priority, stops for any A0 job; ci/surf3/run.sh read) at 8d9588650: run as 2 parts (sections 1-5, then section 6), the script's own lines. Part 1 STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
