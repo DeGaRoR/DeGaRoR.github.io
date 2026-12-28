@@ -1,5 +1,7 @@
 modelfree-2 HEAD ec963582079e5b1632dd7be272f96e650d7f6955
-RUNNING modelfree-2
+RAN modelfree-2
 CHECK | exit 0
 ROUTE A  | exit 124 | 3000 s | 
 ROUTE B --route=172,dc-?3,cub | exit 0 | 702 s | 
+ROUTE C --route=dc-?3,172,cub | exit 143 | 641 s | 
+DONE modelfree-2
