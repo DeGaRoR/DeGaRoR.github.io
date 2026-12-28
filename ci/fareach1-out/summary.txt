@@ -44,6 +44,7 @@ ROCKS | exit 0 | 14 s | GATE ROCKS: PASS;
 METKIT | exit 0 | 40 s | GATE METKIT: PASS;
 MUDLADDER | exit 0 | 30 s | GATE MUDLADDER: PASS;
 WINCH | exit 0 | 204 s | GATE WINCH: PASS;
+DMGSCAR | exit 1 | 728 s | GATE DMGSCAR: FAIL (2 of 111);
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
@@ -52,6 +53,8 @@ CONTACT |   FAIL Jolene apron side: pavement points within 5 mm of the ground no
 CONTACT |   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
 CONTACT |   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
 CONTACT |   FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
 TERRAINMATCH |   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
 TERRAINMATCH |   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
 TERRAINMATCH |   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
