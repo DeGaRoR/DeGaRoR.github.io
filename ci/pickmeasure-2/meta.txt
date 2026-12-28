@@ -1,0 +1,4 @@
+job pickmeasure-2 (* A0 REDS); WORKER-4 own container, nproc 4, alone (no other job, no helper); no GPU (software rendering); start 2026-12-28T05:19:23Z
+ref world/pickmeasure2 = f0c4db70af7f5342ef6ed9ca42d35b09959442b9, HEAD f0c4db70af7f5342ef6ed9ca42d35b09959442b9 (fresh detached worktree)
+cmd, from the worktree root: cd flyDiy && node tools/build.js && timeout 2400 node tools/perf/pickhover_page.js --out /tmp/pickhover.json > ../pick.log 2>&1; echo "exit $?" >> ../pick.log
+start 2026-12-28T05:19:36Z end 2026-12-28T05:27:30Z
