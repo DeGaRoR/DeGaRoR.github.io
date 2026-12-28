@@ -54,5 +54,6 @@ PILOT shard 2/3  identical  (exit 0, PASS)
 TAKEOFF  DIFF line 1: A <  crosswind limit 4 m/s (band 12.5 m, roll 11.97 m at the limit; first failure 4.5 m/s, 19.94 m) in <t> CPU, <t> wall> | B <  crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in <t> CPU, <t> wall>  (exit A 0 PASS, B 0 PASS)
 TAILWHEEL  DIFF line 93: A <  ok   K5 it takes off, flies HOME's circuit and lands (0.85 m/s), the roll-out 0.52 deg (< 20)> | B <  ok   K5 it takes off, flies HOME's circuit and lands (0.85 m/s), the roll-out 0.58 deg (< 20)>  (exit A 1 FAIL (1), B 1 FAIL (1))
 TAXICLEAR shard 1/4  DIFF line 3: A <  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at <t>, the wing 3.20 m off (item mn_s_mine/mill at (7254.3, -15386...> | B <  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at <t>, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384...>  (exit A 0 PASS, B 0 PASS)
+TAXICLEAR shard 0/4  identical  (exit 1, FAIL (5))
 
 == L6 steer_ident, A2 vs B, --tier=all: PARTS,JOIN,PANELGEAR,GARAGEIDS (every line it printed)
