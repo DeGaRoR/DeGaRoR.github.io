@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:05:45Z (UTC)
+- updated: 2026-12-28T20:05:58Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: liftoff-13prof (alone), then water-imptrees-1n
-- last progress: 2026-12-28T20:05:45Z grassfoot-1-built: never started here (declined), now DROPPED by A0 (W7 has it); hulleye-1, eyewing-1, grassfoot-1 were already DONE (16:01Z, 17:1xZ, 18:58Z)
+- running: water-imptrees-1n (tree 2, alone)
+- last progress: 2026-12-28T20:05:58Z liftoff-13prof ended; water-imptrees-1n starts
 
 ## Queue (in order)
 RUNNING: liftoff-13prof (3c0b662bb, build + --profile, ~40 min) -> water-imptrees-1n (a1090aff7, tree 2: COMMITHYGIENE + build + 6 gates + extra; TREESHEETS SKIPPED-BROWSER) -> then HOLDING for World-rocks' job.
