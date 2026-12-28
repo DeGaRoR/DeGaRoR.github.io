@@ -1,1 +1,1 @@
-QUEUED poselist-1a on WORKER-10 (21:29Z 28 Dec): runs right after rwysrc-6a (A0 REDS); a t29b count list from A0 would go ahead of it; its out goes to ci/poselist-1a-out/ here.
+DROPPED poselist-1a at 03819ed9aa (21:36Z 28 Dec, A0 REDS: swapped for claude/ci/poselist-2 7f665c5715, out ci/poselist-2a-out/ on claude/ci-results-poselist-2): never started.
