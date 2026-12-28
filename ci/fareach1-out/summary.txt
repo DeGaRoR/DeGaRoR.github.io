@@ -41,6 +41,7 @@ FENCES | exit 0 | 5 s | GATE FENCES: PASS;
 PIERS | exit 0 | 5 s | GATE PIERS: PASS;
 WATERRAMP | exit 0 | 45 s | GATE WATERRAMP: PASS;
 ROCKS | exit 0 | 14 s | GATE ROCKS: PASS;
+METKIT | exit 0 | 40 s | GATE METKIT: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
