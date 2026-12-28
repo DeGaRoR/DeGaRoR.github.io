@@ -1,1 +1,5 @@
-RUNNING since 2026-12-28T17:53:29Z (WORKER-5)
+WORKER-5: job.sh ended 2026-12-28T19:01:10Z; exit.txt (job.sh's own step exits) follows:
+worktree 0 HEAD 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
+build(master) 0
+FLOATBITS(master, the before column) 124
+ALL DONE 2026-12-28T19:01:03Z
