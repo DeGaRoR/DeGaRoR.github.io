@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T16:25:22Z
+# WORKER-1 status, 2026-12-28T16:30:12Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,6 +62,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- glaredry  ref=620e5a00a8de1b769b8aeac64c9e93d8f6d49356
 - bootstall-note-1  ref=5f71322e0a8bb059e6733b32765128446c9a725e
 - hbclear-1  ref=a5cc93412b347ab86cf3fd5368e7db8548f4b933
 - firstseed-4f  ref=9efa4a917c06296bb4bad9e614546f6603d2dbb6
@@ -1035,6 +1036,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:02Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 1 of 4 pushed to claude/ci-results-bootstall-2 ci/bootstall-2/out/): 1caec30089 gfx=retro rc=0: VERDICT GARAGE UP at 62 s, WORLD STALLED: step world unchanged since 62 s (followed to 900 s: garage step 12/12 world frac 0.95 from ~432 s on, phase world ticking every ~0.9 s to the cap). Boot 2 (1caec30089 gfx=laptop) at 132 s: garage step 12/12 done, world not begun yet. Then 80cca29619 retro + laptop (~30 min more).
 - 16:16Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 2 of 4 pushed): 1caec30089 gfx=laptop rc=0: VERDICT GARAGE UP at 35 s, WORLD STALLED: never began unchanged since 35 s (garage step 12/12 done, world not begun, to the 900-s cap). Boot 3 (80cca29619 = Brutus-2, gfx=retro) started 16:15Z.
 - 16:25Z A0 REDS: hbclear-1 queued right after bootstall-note-1, before the A/B group: claude/ci/hbclear-1 fetched, FETCH_HEAD = a5cc93412; clone not shallow; fresh detached worktree + HEAD check; bash ci/hbclear-1/run.sh as written; the whole out dir (shots/*.jpg included, git add -f) -> ci/hbclear-1-out/ on claude/ci-results-hbclear-1, pushed after each step. bootstall-2 now: boot 3 of 4 (80cca29619 = Brutus-2, gfx=retro) at 588 s: garage step 12/12, world frac 0.95, phase world still ticking - the same picture as live's retro boot so far.
+- 16:30Z A0 REDS: glaredry queued NEXT (ahead of bootstall-note-1 and hbclear-1): claude/ci/glaredry fetched, FETCH_HEAD = 620e5a00a; fresh detached worktree + HEAD check; bash ci/glaredry/run.sh as written; out -> ci/glaredry-out/ on claude/ci-results-glaredry, pushed after each step (B's part as soon as PAGE_B ends); PNGs over 2 MB left out. NOT run alongside: bootstall-2's world page holds ~8 GB (renderer 5.9 + GPU process 2.3 GB) with ~7 GB free, and pages of that size are what the memory cgroup has killed here 17 times - a second page would likely void one of them. So it starts when bootstall-2 ends: boot 3 (Brutus-2 retro) ends ~16:31Z, boot 4 (Brutus-2 laptop) ~16:46Z -> glaredry B pushed ~17:02Z, A ~17:17Z - past your 16:55Z. If B by 16:55 matters more than bootstall-2's 4th boot, say CUT BOOT 4 and I stop bootstall-2 after boot 3 (push its 3 boots) and start glaredry at once.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
