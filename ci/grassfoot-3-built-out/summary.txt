@@ -1,3 +1,8 @@
+DONE grassfoot-3-built (b07c93e1a5; WORKER-7; run.sh rc 0; BUILD exit 0; 0 OOM kills): 6 built files in built/ - flyDiy/{dev.html,index.html,sw.js,version.json,lab/index.html,lab/sw.js}; tools/flight_core.js not among them (left as committed).
+  Note 1: this run.sh is grassfoot-2-built's with only its header changed: its summary lines below still say 'grassfoot-2-built', but the HEAD they print is this job's (b07c93e1a5).
+  Note 2: as in the other -built jobs, its list (9 rows) also names 3 files of the out dir itself, so built/out-grassfoot-3-built/ holds copies of those: not built files.
+
+== run.sh's own summary (word for word):
 grassfoot-2-built HEAD b07c93e1a59cb27d9f548ca369c8f45ae2633ab1
 BUILD | exit 0
 FILES 9
