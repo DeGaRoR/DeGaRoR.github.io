@@ -1295,7 +1295,7 @@ const PAVEMENT = (() => {
   // eye the projection is a small number's. ONE program (the table's: the tag is read, not keyed), no uniform (the mesh's own matrix, in
   // every pass - main, depth copy, mirror, shadow receive - the same in a picture by construction), no new geometry, the same draws. A
   // strip (WS-794: local vertices, a WHOLE-metre origin) and every untagged mesh never matches the tag: as before
-  const EYE = { on: !(typeof location !== 'undefined' && /[?&]paveye=0(?:&|$)/.test(location.search || '')), cell: 512, tag: 0.25, set: new Set(), O: [NaN, NaN], snaps: 0, placed: 0 };
+  const EYE = { on: !(typeof location !== 'undefined' && /[?&]paveye=0(?:&|$)/.test(location.search || '')), cell: 512, tag: 0.25, set: new Set(), O: [NaN, NaN], snaps: 0, placed: 0, written: 0 };
   const EYE_GLSL = `
   { vec2 pvMt = modelMatrix[3].xz; if (abs(fract(pvMt.x) - 0.25) < 0.001 && abs(fract(pvMt.y) - 0.25) < 0.001) transformed.xz -= pvMt; }   // WS-812: an eye-origin mesh's own translation off`;
   const GLSL = {};
@@ -3628,7 +3628,19 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   // the mesh at the origin, its sphere's centre in its own space (the world's, kept on the geometry, less the origin)
   function eyePlace(m) {
     const ox = EYE.O[0], oz = EYE.O[1];
-    if (m.position.x !== ox || m.position.z !== oz) { m.position.set(ox, 0, oz); if (!m.matrixAutoUpdate) m.updateMatrix(); EYE.placed++; }
+    if (m.position.x !== ox || m.position.z !== oz) { m.position.set(ox, 0, oz); EYE.placed++; }
+    // THE WORLD MATRIX, WRITTEN HERE (Game 28 Dec, ws812eye-1: the first cut was INERT): render_premises freezeStatic turns
+    // matrixWorldAutoUpdate off on every child of the roads group, and three r186 never recomputes a matrixWorld then - not even
+    // with updateMatrixWorld(true). The position moved, the sphere moved, modelMatrix stayed the identity: no tag in the program,
+    // and the culling sphere 24 km off its mesh at the far strips. So the mesh's world matrix and its children's (the depth copy:
+    // an identity child) are set from the position here, frozen or not (eyeAdd held its parent to the identity)
+    const E = m.matrixWorld.elements;
+    if (E[12] !== ox || E[14] !== oz || E[13] !== 0) {
+      m.updateMatrix();
+      if (m.parent) m.matrixWorld.multiplyMatrices(m.parent.matrixWorld, m.matrix); else m.matrixWorld.copy(m.matrix);
+      EYE.written++;
+    }
+    for (const c of m.children) { const C = c.matrixWorld.elements; if (C[12] !== E[12] || C[14] !== E[14]) { if (c.matrixAutoUpdate) c.updateMatrix(); c.matrixWorld.multiplyMatrices(m.matrixWorld, c.matrix); } }
     const g = m.geometry, S = g && g.boundingSphere; if (!S) return;
     const u = g.userData;   // (a new sphere, or one recomputed in place since: its centre is the world's again)
     if (u.pavEyeS !== S || !u.pavEyeSet || S.center.x !== u.pavEyeSet[0] || S.center.z !== u.pavEyeSet[1]) { u.pavEyeC0 = [S.center.x, S.center.z]; u.pavEyeS = S; }
@@ -3656,6 +3668,11 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
         let id = true; for (let i = 0; i < 12; i++) if (i % 4 !== 3 && E[i] !== (i % 5 ? 0 : 1)) id = false;
         if (!id || E[13] !== 0) out.bad.push(name + ': an eye mesh turned, scaled or lifted (the chunk takes only x and z off)');
         else if (!tagged && !(x === 0 && z === 0)) out.bad.push(name + ': an eye mesh off the tag');
+        else {   // (Game 28 Dec: the drawn matrix IS the origin, and the culling sphere sits on the world's vertices - a frozen matrix kept both apart)
+          const M = o.userData.pavEye ? o : P, S = M.geometry && M.geometry.boundingSphere, u = M.geometry && M.geometry.userData;
+          if (EYE.set.has(M) && EYE.O[0] === EYE.O[0] && (x !== EYE.O[0] || z !== EYE.O[1])) out.bad.push(name + ': its drawn matrix is not the eye origin (' + EYE.O.join(', ') + ') - the program sees no tag');
+          if (o === M && S && u && u.pavEyeC0 && (Math.abs(S.center.x + x - u.pavEyeC0[0]) > 1e-6 || Math.abs(S.center.z + z - u.pavEyeC0[1]) > 1e-6)) out.bad.push(name + ': its culling sphere is off its vertices (' + (S.center.x + x - u.pavEyeC0[0]).toFixed(1) + ' m)');
+        }
       } else if (!whole) out.bad.push(name + (tagged ? ': at the eye tag without being an eye mesh (the chunk would shift it)' : ': off whole metres'));
       else out.whole++;
     });

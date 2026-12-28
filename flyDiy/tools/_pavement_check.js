@@ -1190,6 +1190,22 @@ console.log('18. THE EYE ORIGIN (WS-812) - the island-wide roads and aprons stan
   const red = (pos, eye, why) => { const m = new THREE.Mesh(geo.clone(), tab); m.position.set(pos[0], 0, pos[1]); if (eye) { m.userData.pavEye = true; m.rotation.y = eye === 'turn' ? 0.1 : 0; } sc.add(m); const A = P.eyeAudit(sc); sc.remove(m); return A.bad.length === 1 ? '' : why + ' (' + A.bad.length + ')'; };
   const miss = [red([10.25, 3.25], false, 'a stray mesh at the tag'), red([10.3, 3], false, 'a mesh off whole metres'), red([512.25, 0.25], 'turn', 'a turned eye mesh'), red([512.5, 0.25], true, 'an eye mesh off the tag'), red([-7.75, 12.25], false, 'a stray mesh at the tag, negative')].filter(Boolean);
   verdict(A0.n === 3 && A0.eye === 2 && A0.whole === 1 && !A0.bad.length && !miss.length, 'eyeAudit: ' + A0.n + ' pavement meshes (' + A0.eye + ' eye, ' + A0.whole + ' whole), clean; ' + (miss.length ? 'NOT RED: ' + miss.join(', ') : 'each of five strays red'));
+  // (d) FROZEN, as render_premises freezes the roads group (freezeStatic: matrixAutoUpdate and matrixWorldAutoUpdate off on every
+  //     child - Game 28 Dec, the first cut inert there): the drawn matrix is the origin, the depth child's too, the mesh stays in a
+  //     camera's frustum at the eye, the audit clean; and a frozen eye mesh whose matrix lags (the first cut) is red
+  P.EYE.set.clear(); P.EYE.O = [NaN, NaN];
+  const fr = new THREE.Scene(), grp = new THREE.Group(); fr.add(grp);
+  const fg = geo.clone(); fg.computeBoundingSphere(); const fm = new THREE.Mesh(fg, tab); fm.name = 'road:merged'; grp.add(fm); const fu = new THREE.Mesh(fg, tab); fm.add(fu);
+  fr.updateMatrixWorld(true); fr.traverse(o => { o.matrixAutoUpdate = false; o.matrixWorldAutoUpdate = false; });
+  P.eyeAdd(fm); P.eyeTick({ x: W0[0], z: W0[1] }); fr.updateMatrixWorld(true);
+  const cam = new THREE.PerspectiveCamera(60, 1.5, 0.5, 5000); cam.position.set(W0[0], 30, W0[1] + 60); cam.lookAt(W0[0], 0, W0[1]); cam.updateMatrixWorld(true);
+  const fru = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+  const mw = fm.matrixWorld.elements, uw = fu.matrixWorld.elements, AF = P.eyeAudit(fr);
+  verdict(mw[12] === P.EYE.O[0] && mw[14] === P.EYE.O[1] && uw[12] === mw[12] && uw[14] === mw[14] && fru.intersectsObject(fm) && !AF.bad.length && AF.eye === 2,
+    'frozen as the roads group is: the drawn matrix is the origin (' + mw[12] + ', ' + mw[14] + '), the depth child\'s too, the mesh in the frustum at the eye, the audit clean' + (AF.bad.length ? ' - ' + AF.bad.join('; ') : ''));
+  mw[12] = 0; mw[14] = 0; const AL = P.eyeAudit(fr);   // (the first cut's state: the position moved, the matrix did not)
+  verdict(AL.bad.some(b => /not the eye origin/.test(b)) && AL.bad.some(b => /culling sphere is off/.test(b)), 'a frozen eye mesh whose drawn matrix lags the origin is red (the matrix and the sphere rows)', AL.bad.length + ' red');
+  P.eyeTick({ x: W0[0], z: W0[1] }); verdict(mw[12] === P.EYE.O[0] && !P.eyeAudit(fr).bad.length, 'the next tick writes it back');
   P.EYE.set.clear(); P.EYE.O = [NaN, NaN];
 }
 
