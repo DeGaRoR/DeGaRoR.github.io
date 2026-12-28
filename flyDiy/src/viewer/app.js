@@ -245,22 +245,35 @@
   // the nearest first, by the distance to its sphere: three's z is the mesh's ORIGIN, which is the world's for every merged mesh.
   // The depth test decides the picture, not the order: the same pixels. ?solidfirst=0 = before.
   const SOLID_FIRST = !(typeof location !== 'undefined' && /[?&]solidfirst=0(&|$)/.test(location.search || ''));
+  // CABIN-FIRST (A0 28 Dec, World's seat reading): FROM THE SEAT the aeroplane's own opaque parts draw before the world. SOLID-FIRST's
+  // key put them in one class (-1) with the trees, the cover, the houses and the stones, ordered by material id: whatever came before
+  // the cabin was shaded in full and then painted over by the panel, the roof, the floor and the pillars - about half the picture.
+  // Key -2 for an aeroplane part (under the 'craft' group) in SOLID-FIRST's occluder class -1 (renderOrder 0, or the -1 shadow_near.js gives
+  // the craft's opaque meshes) that tests and writes the depth and neither alpha-tests nor covers alpha: the depth test then rejects every
+  // world pixel behind the cabin before it is shaded. The depth test decides the picture,
+  // not the order: the same pixels. Nothing with an order of its own moves (the glass, the gauge covers, the clear lamps are
+  // transparent or 1 / 2 / 2e6; the propeller disc is transparent); the outside views and the mirror's capture are untouched
+  // (cabin(null)). ?cabinfirst=0 = before; FLYDIY_SOLIDFIRST.setCabinFirst(b) the same switch at run time (the paused A/B's pictures)
+  let CABIN_FIRST = !(typeof location !== 'undefined' && /[?&]cabinfirst=0(&|$)/.test(location.search || ''));
   const solidSort = (() => {
-    let eye = null, v = null;
+    let eye = null, v = null, cab = null;
+    const inCab = o => { for (let p = o; p; p = p.parent) if (p === cab) return true; return false; };
     const prep = s => {   // (a render item is pooled: read once a frame, per object)
       const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
-      s.sfF = renderer.info.render.frame; s.sfO = o;
+      s.sfF = renderer.info.render.frame; s.sfO = o; s.sfC = cab;
       s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
+      if (cab && s.sfK === -1 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false && !(m.alphaTest > 0) && !m.alphaToCoverage && !m.transparent && inCab(o)) s.sfK = -2;   // CABIN-FIRST, above
       if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
     };
     const sort = (s, t) => {
-      const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);
+      const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object || s.sfC !== cab) prep(s); if (t.sfF !== f || t.sfO !== t.object || t.sfC !== cab) prep(t);
       return s.groupOrder - t.groupOrder || s.sfK - t.sfK || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
     };
     sort.eye = p => { eye = p; };
+    sort.cabin = g => { cab = g || null; }; sort.cabinNow = () => cab;   // CABIN-FIRST: the aeroplane's group for the main picture from the seat, else null
     return sort;
   })();
-  if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
+  if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, get cabinFirst() { return CABIN_FIRST; }, setCabinFirst: b => { CABIN_FIRST = !!b; }, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
   if (typeof window !== 'undefined') { window.FLYDIY_TSL_ON = TSL_ON; window.FLYDIY_RENDERER = renderer; }   // the graphics menu's tone/exposure rows drive it
   // THE PERF LAB'S SWITCHES (PERF-LEAD, 22 Nov 2026). Each is OPT-IN by the URL and changes nothing without it: one
   // question each for a same-build A/B on the box (tools/perf/load_matrix.sh), not features.
@@ -23186,6 +23199,78 @@
     const D = inGarage ? null : dmgNow();
     CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
   }
+  // SEAT-CULL (A0 28 Dec, part A of Astra's seat job; the user: "In interior view, the windows are really renderer windows for the world.
+  // Ideally, nothing is rendered outside of these areas"): FROM THE SEAT THE AEROPLANE'S RIGID PARTS WHOLLY OUTSIDE THE VIEW ARE NOT DRAWN.
+  // The flown model is never frustum-culled (buildModel: every node frustumCulled false - the flex and a wreck ride their vertices off the
+  // rest bounds), so all of it was sent every picture wherever the eye looked: Perf's seat count (D:/workspace/seatcull-count, the Plateau)
+  // 178 of the C172's 284 draws wholly outside the view, 157 of the Cub's 260. Now, for the MAIN picture from the seat only, a part is left
+  // out when its own box, grown 5 cm, lies wholly outside one side plane of this very picture's view (left, right, top, bottom: the near
+  // and far planes never reject) - tested right before the render with the camera and the aeroplane's matrices as they are drawn, so a part
+  // is there in the very picture it comes into view however fast the head turns. Taken back right after the render. Only a RIGID part:
+  // a plain Mesh with no children (no skinned, instanced, batched or morphed mesh - the crew stay on today's path), whose positions no rig
+  // writes (the shadow fold's `written` rule: the flex, the hinges, the struts, the links, the floats) and whose position attribute has not
+  // changed since the list was made (a wreck's riding takes a part off the list for good), casting no shadow of its own (a folded part
+  // casts through the fold, so the shadow pass is untouched), no depth material of its own, no draw range. A part is left out by its LAYERS
+  // (mask 0 for the render, its own back after), never by its visible: the shadow fold's bones read visible inside the same render and a
+  // hidden member would cast nothing. Shadows, the mirror, picking,
+  // the glare's rays, sound and the simulation see every part. ?seatcull=0 off; window.SEAT_CULL { on, set(b), stats() } at run time.
+  const SEAT_CULL = (() => {
+    const off = typeof location !== 'undefined' && /[?&]seatcull=0(&|$)/.test(location.search || '');
+    return { on: !off, model: null, list: [], hid: [], last: { tested: 0, hidden: 0 }, set(b) { this.on = !!b; },
+      stats() { return { on: this.on, parts: this.list.length, tested: this.last.tested, hidden: this.last.hidden, dropped: this.list.filter(e => e.gone).length }; } };
+  })();
+  if (typeof window !== 'undefined') window.SEAT_CULL = SEAT_CULL;
+  const scM = new THREE.Matrix4(), scV = new THREE.Vector3(), scP = [new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4(), new THREE.Vector4()];
+  function seatCullList(m) {
+    const written = new Set();
+    for (const r of m.rigs || []) if (r.posAttr) written.add(r.posAttr);
+    for (const L of [m.strutRigs, m.stretchRigs, m.surfParts, m.floatRigs, m.anchorRigs, m.linkRigs]) for (const r of L || []) if (r.posAttr) written.add(r.posAttr);
+    const list = [];
+    m.grp.traverse(o => {
+      if (!o.isMesh || o.isSkinnedMesh || o.isInstancedMesh || o.isBatchedMesh || o.children.length || o.castShadow || o.userData.shadowFoldMesh) return;
+      const g = o.geometry, pa = g && g.attributes && g.attributes.position, mt = o.material;
+      if (!pa || pa.isInterleavedBufferAttribute || written.has(pa) || (g.morphAttributes && Object.keys(g.morphAttributes).length)) return;
+      if (o.customDepthMaterial || o.customDistanceMaterial || (g.drawRange && (g.drawRange.start !== 0 || g.drawRange.count !== Infinity))) return;
+      if (!mt || (Array.isArray(mt) ? mt.some(x => !x || x.displacementMap) : mt.displacementMap)) return;
+      if (/^dmglook|:cut$/.test(o.name || '') || /^dmglook/.test((g.name || ''))) return;
+      if (!g.boundingBox) g.computeBoundingBox();
+      if (!g.boundingBox || g.boundingBox.isEmpty()) return;
+      list.push({ o, pa, v: pa.version, box: g.boundingBox.clone(), gone: false });
+    });
+    SEAT_CULL.model = m; SEAT_CULL.list = list;
+  }
+  // the four side planes of this picture's view, in world space: rows of projection x view (w +- x, w +- y >= 0 inside)
+  function seatCullApply(inShed) {   // (inShed: the frame's own, handed in - it is a const of the frame, not of this scope)
+    const S = SEAT_CULL, m = model; S.last = { tested: 0, hidden: 0 };
+    if (!S.on || !m || !m.grp || m.gen || inShed || inGarage || cam.mode !== 'cockpit' || !camera.isPerspectiveCamera) return;
+    if (S.model !== m) seatCullList(m);
+    camera.updateMatrixWorld(); m.grp.updateMatrixWorld(true);
+    scM.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse.copy(camera.matrixWorld).invert());
+    const e = scM.elements;   // (column-major: row r is e[r], e[4 + r], e[8 + r], e[12 + r])
+    for (let i = 0; i < 4; i++) { const r = i >> 1, s = i & 1 ? -1 : 1; scP[i].set(e[3] + s * e[r], e[7] + s * e[4 + r], e[11] + s * e[8 + r], e[15] + s * e[12 + r]); }
+    const G = 0.05;
+    for (const E of S.list) {
+      const o = E.o;
+      if (E.gone) continue;
+      if (E.pa.version !== E.v || o.geometry.attributes.position !== E.pa) { E.gone = true; continue; }   // (its vertices moved: today's path for good)
+      if (!o.visible || o.castShadow || !o.layers.mask) continue;   // (a part that left the fold casts its own shadow again: today's path)
+      let p = o.parent, shown = true; while (p && p !== m.grp) { if (!p.visible) { shown = false; break; } p = p.parent; } if (!shown || !p) continue;
+      S.last.tested++;
+      const b = E.box, w = o.matrixWorld.elements, sx = Math.hypot(w[0], w[1], w[2]) || 1, sy = Math.hypot(w[4], w[5], w[6]) || 1, sz = Math.hypot(w[8], w[9], w[10]) || 1;
+      const gx = G / sx, gy = G / sy, gz = G / sz;
+      let out = false;
+      for (let i = 0; i < 4 && !out; i++) {
+        const P = scP[i]; let all = true;
+        for (let c = 0; c < 8 && all; c++) {
+          scV.set(c & 1 ? b.max.x + gx : b.min.x - gx, c & 2 ? b.max.y + gy : b.min.y - gy, c & 4 ? b.max.z + gz : b.min.z - gz).applyMatrix4(o.matrixWorld);
+          if (P.x * scV.x + P.y * scV.y + P.z * scV.z + P.w >= 0) all = false;
+        }
+        if (all) out = true;
+      }
+      if (out) { E.mask = o.layers.mask; o.layers.mask = 0; S.hid.push(E); S.last.hidden++; }
+    }
+  }
+  function seatCullRestore() { const H = SEAT_CULL.hid; for (let i = 0; i < H.length; i++) H[i].o.layers.mask = H[i].mask; H.length = 0; }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
   // and knobs (model.gauges, the join's 'gauge' parts), one draw each, and at the chase 49-69 of them cover under 4 px
@@ -25574,9 +25659,14 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
-    if (relHold) framePresented = false;
-    else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
-    else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);   // CABIN-FIRST (top of the file): the main picture only
+    seatCullApply(inShed);   // SEAT-CULL (above GAUGECULL): the main picture only
+    try {
+      if (relHold) framePresented = false;
+      else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
+      else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    } finally { seatCullRestore(); }
+    solidSort.cabin(null);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
