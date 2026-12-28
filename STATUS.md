@@ -1,24 +1,20 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T19:57:29Z (UTC)
+- updated: 2026-12-28T20:17:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - liftoff-13s-c (from * A0 REDS, A0's FIRST): RUNNING since 19:57Z on 3c0b662bb (shards 12-17 of 24, one after the other); then ws785-7, then ws785-2b again; savecyc-1-6 FROZEN
-- last progress: 19:57Z: ws772-5 DONE @ 312f61850; liftoff-9s-c DROPPED (A0); liftoff-13s-c running FIRST; then ws785-7, ws785-2b; then savecyc resumes
-- queue: 0a2a. liftoff-13s-c (from * A0 REDS, A0's FIRST): GATE LIFTOFF shards 12-17 of 24, ci/liftoff-13s/run.sh on claude/ci/liftoff-13s 3c0b662bb; out claude/ci-results-liftoff-13s-c (after each shard) - RUNNING since 20:0xZ (~1-1.3 h)
-0a2b. ws785-7 (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
-0a3. ws785-2b (from * A0 REDS, airfields, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e; out claude/ci-results-ws785-2b - STOPPED twice for A0's earlier jobs (@ acf623eef; @ 87845a222 after LINEUP FAIL (2), LABEND PASS, TESTFIELD PASS); RERUN FROM THE START after the three below
-     (savecyc-1-6 stays FROZEN for all three; then it resumes, then the chain)
-0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
-0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
-0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
-1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
-2. wallmirror-2 (from * Planes · fleet fixes): job.sh sized + unsized trunk-0 on claude/ci-input-wallmirror-2 0c1610dc0 - armed after wallguard-p2 (QUEUED line pushed)
-2b. ws546-1 (from * World · airfields): APPRFLY,APPROACH,FINALCLEAR,ONEWAYLAND,ALTIPORT,PILOTMATRIX,PILOTCANFLY,DESTTO,SKIS on claude/ws546-test-1 677d8477c (reds re-run alone on base e1957d192a); out claude/ci-results-ws546-1-r2 - QUEUED line pushed; after wallmirror-2
-4. ws6352-1 (from * World, REDS' OK): WORLDRENDER,PREMISES,PREMCOOK,HITBOX,LIFE,SCENES,CITYHOST,SCENERYED,TREEHIT,OBSTACLE,COMMITHYGIENE on A 7a589c777 / B e072acca1 - after the Brutus-3 lists ("FREE after fullb3-5" then goes up) [HELD: saving mode, until A0 REDS sends it]
-4b. ws632-6 (from * World, A0's OK): towngeo_ab.js part 1 (ws635-2 7a589c777 side B) + part 2 (ws632 7635a9a79, sides B then A, --par 1, fpdiff + tridiff); text only, never the .bin dumps - right after ws6352-1 [HELD: saving mode, until A0 REDS sends it]
-6. probematch-1 (from * Livery): core node battery on claude/slicelinks-wip f92cbe423 + base e9e748d82 - behind the lists (A0: Brutus-3 / trial-4 lists before every other job) [HELD: saving mode, until A0 REDS sends it]
+- running job: - liftoff-13s-c (from * A0 REDS, A0's FIRST): RUNNING since 20:0xZ on 3c0b662bb, shards 12-17 of 24 one after the other (12: FAIL (2)); savecyc-1-6 FROZEN, resumes after it
+- last progress: 20:17Z: A0's new order applied: liftoff-13s-c, then savecyc-1-6 finishes, then ws785-7, scuffpool-1a (DMGSCUFF SKIPPED-TIMING), ws785-2b; ws652-3h-w8 dropped
+- queue: A0's order of 20:1xZ (W8's reading: savecyc-1's shard 6 - frozen since 18:0xZ - finishes right after the running liftoff shards, then the rest in A0's order):
+1. liftoff-13s-c (from * A0 REDS, A0's FIRST): GATE LIFTOFF shards 12-17 of 24 on claude/ci/liftoff-13s 3c0b662bb; out claude/ci-results-liftoff-13s-c - RUNNING since 20:0xZ (shard 12 FAIL (2); 13 running)
+2. savecyc-1-6 (from * A0 REDS): FROZEN after card 7 of ~17 (SIGSTOP), resumes after liftoff and finishes (~1.7 h); then savecyc is done (shard 5 DONE @ 07a724712)
+3. ws785-7 (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
+4. scuffpool-1a (from * A0 REDS): 22 gates on claude/ci/scuffpool-1a f1848304a; out claude/ci-results-scuffpool-1a; DMGSCUFF SKIPPED-TIMING (it fails on wall-clock limits)
+5. ws785-2b (from * A0 REDS, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e - stopped twice for A0's earlier jobs (@ acf623eef, @ 87845a222); RERUN FROM THE START
+6. then the older items, in their order: seedfix-2-cloud, wallguard-p2, wallmirror-2, ws546-1 (none dropped; A0's list no longer names them)
+Held: ws6352-1, ws632-6, probematch-1
+(ws808-programs-b4/-b2 are DONE; ws652-3h-w8 DROPPED by A0 -> W3; liftoff-9s-c DROPPED by A0)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -165,6 +161,7 @@
 - ws808-programs-b2 (from * A0 REDS, Garage·phone) DONE 19:3xZ @ 5758d1559 on 5c1bdf0a6: CHECK 0, PROGRAMS 0 (field_programs.json 2117xx bytes), DONE
 - ws772-5 (from * A0 REDS for * Planes · seaplanes) DONE 19:56Z @ 312f61850 on 186cebe53: build 0, probe 0, ALL DONE (read-only)
 - liftoff-9s-c (from * A0 REDS): DROPPED by A0 before it started (replaced by liftoff-13s-c); nothing ran
+- ws652-3h-w8 (from * Planes · seaplanes): DROPPED by A0 before it started (moved to W3); nothing ran
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
