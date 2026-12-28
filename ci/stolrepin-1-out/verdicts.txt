@@ -3,3 +3,4 @@ BUILD | exit 0
 STOL | exit 0 | 311 s | GATE STOL: PASS;
 SKIS | exit 0 | 153 s | GATE SKIS: PASS;
 SKISFLY | exit 0 | 176 s | GATE SKISFLY: PASS;
+POD | exit 0 | 112 s | GATE POD: PASS;
