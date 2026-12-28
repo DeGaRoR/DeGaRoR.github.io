@@ -1,0 +1,4 @@
+== env | grep FLYDIY in the job's fresh shell:
+(none)
+== in WORKER-2's runner shell (not passed on):
+(none)
