@@ -1,14 +1,16 @@
 #!/usr/bin/env node
 // _cabinfold_check.js - GATE CABINFOLD (B3 CABIN-FOLD, * Garage 28 Dec 2026; A0 for the user's 30 fps on the 3080,
-// flydiy-notes/plans/PLANE-DRAWING-LIST-2026-12-28.md): the cabin's insides fold apart and are drawn only with the whole cabin.
+// flydiy-notes/plans/PLANE-DRAWING-LIST-2026-12-28.md): outside the cockpit the fold's outside prefix is drawn in its place.
 //
 // app.js's own shadowFold code (SHADOW_FOLD .. shadowFoldBuild, cut from the shipped source) on vendor three r186, over a
 // model whose CABIN-FAR live cabin (model.cabinFar.live) is two seats and a panel group:
-//   1. THE SPLIT: the live cabin's casters (a live object or under one) in folds of their own (out.cabin, userData.cabinInside),
-//      the rest in the outside fold, no caster in both, none lost; the same triangles in all (the vertex total unchanged).
-//   2. THE DIAL: ?cabinfold=0 (window.FLYDIY_CABIN_FOLD = 0): one fold, as before; no cabin model: one fold.
-//   3. THE WIRING: rollOutStand makes CABIN-FAR's cabin before the fold (its live list known), only where the fold is made and
-//      the dial is on; cabinFar() shows the cabin folds exactly when the whole cabin is drawn (!model.cabinFar.simple).
+//   1. THE FOLD IS MASTER'S: as many folds as with the dial off, each the same casters, vertices and indices (CABINFAR C3's
+//      cockpit draw for draw); the live cabin's casters (a live object or under one) LAST in their fold.
+//   2. THE PREFIX: a second mesh per fold with cabin casters (userData.cabinOut, out.cabin[i].out), its buffers and skeleton the
+//      fold's own, its drawRange exactly the outside casters' indices; hidden at the build (the cockpit's state).
+//   3. THE DIAL: ?cabinfold=0 (window.FLYDIY_CABIN_FOLD = 0): no second mesh, as before; no cabin model: none.
+//   4. THE WIRING: rollOutStand makes CABIN-FAR's cabin before the fold (its live list known), only where the fold is made and
+//      the dial is on; cabinFar() draws the fold with the whole cabin and the prefix when it is simple, right after CABIN-FAR decides.
 //
 //   node tools/_cabinfold_check.js              -> "GATE CABINFOLD: PASS|FAIL", exit 1 on FAIL
 //   node tools/_cabinfold_check.js --selftest   -> each sabotage of app.js must turn it red
@@ -21,10 +23,12 @@ const SRC = (process.argv.find(a => a.startsWith('--src=')) || '').slice(6) || p
 if (process.argv.includes('--selftest')) {
   const app = fs.readFileSync(path.join(ROOT, 'src/viewer/app.js'), 'utf8');
   const B = [
-    ['no split (the inside in the outside fold)', s => s.replace("const ins = inside(o), k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask + (ins ? '|in' : '');", "const ins = inside(o), k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask;")],
+    ['the cabin not last (no prefix to draw)', s => s.replace('if (inside(o)) G.cab.push(o); else G.list.push(o);', 'G.list.push(o);')],
     ['only the live objects themselves, not what is under them', s => s.replace('for (let q = o; q && q !== grp; q = q.parent) if (live.has(q)) return true; return false;', 'return live.has(o);')],
     ['the dial ignored', s => s.replace('const live = (!shadowCabinFoldOff() && mdl.cabinFar && mdl.cabinFar.live)', 'const live = (mdl.cabinFar && mdl.cabinFar.live)')],
-    ['the cabin folds always drawn', s => s.replace('for (const f of SF.cabin) f.visible = on;', '')],
+    ['the prefix one member short', s => s.replace('if (b < G.nOut) ioOut = io; else vCab += n;', 'if (b < G.nOut - 1) ioOut = io; else vCab += n;')],
+    ['the prefix its own buffers (a copy, not the fold\'s)', s => s.replace("for (const a of ['position', 'skinIndex', 'skinWeight']) g2.setAttribute(a, geo.attributes[a]);", "for (const a of ['position', 'skinIndex', 'skinWeight']) g2.setAttribute(a, geo.attributes[a].clone());")],
+    ['the fold drawn outside too', s => s.replace('c.full.visible = !simple;', 'c.full.visible = true;')],
     ['the cabin made after the fold', s => s.replace("    if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen && !model.fbBuilt && !shadowCabinFoldOff()) CABIN_FAR.ready(THREE, model);\n", '')],
   ];
   let red = 0;
@@ -63,25 +67,37 @@ function model(withCabin) {
   grp.updateMatrixWorld(true);
   return { grp, cabinFar: withCabin ? { live: [seatL, seatR, panel], simple: false } : undefined };
 }
-const names = f => f.skeleton.bones.map(o => o.name).sort().join(',');
+const names = f => f.skeleton.bones.map(o => o.name).join(',');
+const idxOf = (f, nm) => f.skeleton.bones.findIndex(o => o.name === nm);
 {
   const F = mk(''), m = model(true), out = F.shadowFoldBuild(m);
-  const cab = out.cabin || [], outer = out.folds.filter(f => !f.userData.cabinInside);
-  const inNames = cab.map(names).join('|'), outNames = outer.map(names).join('|');
-  ok(cab.length === 1 && inNames === 'dial1,dial2,seatL,seatR' && cab[0].userData.cabinInside === true, '1 the live cabin\'s casters (the seats, the panel\'s dials under its group) in a fold of their own', inNames);
-  ok(outer.length === 1 && outNames === 'skin,wheel,wing', '1 the rest in the outside fold, none in both, none lost', outNames);
   const F0 = mk('?cabinfold=0'), m0 = model(true), o0 = F0.shadowFoldBuild(m0);
-  ok(out.verts === o0.verts && out.from === o0.from, '1 the same casters and vertices as the one fold', out.verts + ' / ' + o0.verts);
-  ok(o0.folds.length === 1 && !o0.cabin, '2 ?cabinfold=0: one fold, as before', o0.folds.length);
+  const sorted = f => f.skeleton.bones.map(o => o.name).sort().join(',');
+  ok(out.folds.length === o0.folds.length && out.folds.length === 1, '1 as many folds as with the dial off', out.folds.length + ' / ' + o0.folds.length);
+  const fd = out.folds[0], f0 = o0.folds[0];
+  ok(sorted(fd) === sorted(f0) && fd.geometry.attributes.position.count === f0.geometry.attributes.position.count && fd.geometry.index.count === f0.geometry.index.count && out.verts === o0.verts,
+     '1 the fold is master\'s: the same casters, vertices, indices', sorted(fd) + ' ' + fd.geometry.index.count + ' / ' + f0.geometry.index.count);
+  ok(names(fd).endsWith('seatL,seatR,dial1,dial2') && names(fd).startsWith('skin,wing,wheel'), '1 the live cabin\'s casters last (the seats, the panel\'s dials under its group)', names(fd));
+  const C = out.cabin || [], fo = C[0] && C[0].out;
+  ok(C.length === 1 && C[0].full === fd && fo && fo.userData.cabinOut === true && fo.visible === false && fo.parent === m.grp, '2 one prefix mesh for the fold, hidden at the build, on the aeroplane');
+  if (fo) {
+    const g = fd.geometry, g2 = fo.geometry, at = ['position', 'skinIndex', 'skinWeight'].every(k => g2.attributes[k] === g.attributes[k]);
+    ok(at && g2.index === g.index && fo.skeleton === fd.skeleton && fo.material === fd.material, '2 its buffers, index, skeleton and material the fold\'s own (nothing new to send)');
+    const ix = g.index.array, si = g.attributes.skinIndex.array, nOut = 3; let lastOut = 0;
+    for (let i = 0; i < g.index.count; i++) if (si[ix[i] * 4] < nOut) lastOut = i + 1;
+    let firstIn = g.index.count; for (let i = 0; i < g.index.count; i++) if (si[ix[i] * 4] >= nOut) { firstIn = i; break; }
+    ok(g2.drawRange.start === 0 && g2.drawRange.count === lastOut && lastOut === firstIn, '2 its drawRange exactly the outside casters\' indices', g2.drawRange.count + ' = ' + lastOut + ' = ' + firstIn + ' of ' + g.index.count);
+  }
+  ok(!o0.cabin && !o0.folds.some(f => f.userData.cabinOut) && !m0.grp.children.some(c => c.userData.cabinOut), '3 ?cabinfold=0: no prefix mesh, as before');
   const F1 = mk('', { FLYDIY_CABIN_FOLD: 0 }), o1 = F1.shadowFoldBuild(model(true));
-  ok(o1.folds.length === 1 && !o1.cabin, '2 window.FLYDIY_CABIN_FOLD = 0: the same');
+  ok(!o1.cabin, '3 window.FLYDIY_CABIN_FOLD = 0: the same');
   const F2 = mk(''), o2 = F2.shadowFoldBuild(model(false));
-  ok(o2.folds.length === 1 && !o2.cabin, '2 no CABIN-FAR cabin: one fold');
+  ok(!o2.cabin && o2.folds.length === 1, '3 no CABIN-FAR cabin: none');
 }
 {
   const ro = app.slice(app.indexOf('function rollOutStand('), app.indexOf("shadowFoldUp(shadowFoldBuild(model))"));
-  ok(/if \(window\.CABIN_FAR && !PHONE_FLY && model && !model\.gen && !model\.fbBuilt && !shadowCabinFoldOff\(\)\) CABIN_FAR\.ready\(THREE, model\);\n    try \{ if \(model && !model\.fbBuilt\) $/.test(ro), '3 rollOutStand makes CABIN-FAR\'s cabin right before the fold (dial on, a fold to make)');
-  ok(/CABIN_FAR\.frame\(THREE, model, cam\.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld\);\n    \/\/ B3 CABIN-FOLD[^\n]*\n    const SF = model\.shadowFold; if \(SF && SF\.cabin\) \{ const on = !\(model\.cabinFar && model\.cabinFar\.simple\); for \(const f of SF\.cabin\) f\.visible = on; \}/.test(app), '3 cabinFar() shows the cabin folds exactly when the whole cabin is drawn, right after CABIN-FAR decides');
+  ok(/if \(window\.CABIN_FAR && !PHONE_FLY && model && !model\.gen && !model\.fbBuilt && !shadowCabinFoldOff\(\)\) CABIN_FAR\.ready\(THREE, model\);\n    try \{ if \(model && !model\.fbBuilt\) $/.test(ro), '4 rollOutStand makes CABIN-FAR\'s cabin right before the fold (dial on, a fold to make)');
+  ok(/CABIN_FAR\.frame\(THREE, model, cam\.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld\);\n    \/\/ B3 CABIN-FOLD[^\n]*\n    const SF = model\.shadowFold; if \(SF && SF\.cabin\) \{ const simple = !!\(model\.cabinFar && model\.cabinFar\.simple\); for \(const c of SF\.cabin\) \{ c\.full\.visible = !simple; if \(c\.out\) c\.out\.visible = simple; \} \}/.test(app), '4 cabinFar(): the fold with the whole cabin, the prefix when simple, right after CABIN-FAR decides');
 }
 console.log(fails ? `GATE CABINFOLD: FAIL (${fails})` : 'GATE CABINFOLD: PASS');
 process.exit(fails ? 1 : 0);
