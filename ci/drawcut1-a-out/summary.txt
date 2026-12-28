@@ -30,3 +30,5 @@ CONTACT |   FAIL w5: the stock build's tyres on the drawn ground at the stand (|
   ok   a control that does not repeat: RIG COMPARE: NO VERDICT (exit 2, want 2)
   ok   a control that repeats: RIG COMPARE: IDENTICAL (exit 0, want 0)
 RIG COMPARE SELFTEST: PASS
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
