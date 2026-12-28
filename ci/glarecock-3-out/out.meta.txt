@@ -1,0 +1,4 @@
+JOB glarecock-3 (* A0 REDS, URGENT, ~1 min, deadline 19:30Z); out claude/ci-results-glarecock-3, ci/glarecock-3-out/ (out.meta.txt is WORKER-5's)
+start 2026-12-28T19:20:45Z; RUNNING
+fresh detached worktree at c27749fb1a1d0fc7439621bce9eec8dfc093c783, HEAD ; from its root: bash ci/glarecock-3/run.sh $PWD/out-glarecock-3; nothing committed by WORKER-5
+nproc 4; 15 GB, no swap; node v22.23.5; 1.77 1.71 1.56 load at start; beside it: standpage-1 (the page in node, ~6 GB, not timing) - glarecock-3 is ~1 min, no build: run at once on A0's URGENT (deadline 19:30Z)
