@@ -1,3 +1,4 @@
 job ws681h-rc-b (from * A0 REDS; WORKER-8, node only, own container, no helper)
 start 2026-12-28T11:45:56Z; ref claude/ci/ws681h-rc-1 55611f7de3285004843e4ed71fc98a62ace09c9f; HEAD 55611f7de3285004843e4ed71fc98a62ace09c9f; nproc 4; node v22.24.0
 cmd (repo root): bash ci_tools/deform-ws681a/run_hrc.sh; pushed: ci/deform-ws681h-rc/ (txt)
+STOPPED 2026-12-28T11:58:09Z for t28-5n (A0: a release job first); rerun from the start after
