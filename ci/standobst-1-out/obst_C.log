@@ -1,0 +1,8 @@
+{"dist":null,"err":null,"med":5.35,"p95":9.55,"mean":5.71,"armed":0,"of":480,"obstN":-1,"obstCount":0,"hash":"41e035c7"}
+{"dist":8,"err":null,"med":11.96,"p95":19.97,"mean":12.8,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":14,"err":null,"med":9.77,"p95":13.21,"mean":10.33,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":20,"err":null,"med":4.94,"p95":7.22,"mean":5.29,"armed":0,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":30,"err":null,"med":4.91,"p95":6.62,"mean":5.22,"armed":0,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":8,"err":null,"med":7.34,"p95":14.12,"mean":8.31,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+probe null
+obst 6 rows, 0 errors
