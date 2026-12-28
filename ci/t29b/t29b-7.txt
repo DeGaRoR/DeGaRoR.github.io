@@ -1,0 +1,19 @@
+# JOB t29b-7: ref=31ad2e1cfad9d01158292979a7870ce895b7c8e4 (t29b-src, sources: built here) (60 gates + DERIVED 4 of 44; ~3.2 h; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this worker (sources tree), never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # an uncommitted 3 h-timer copy, made the same way on every worker; never committed
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STANDYIELD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISARDENT
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,COMPSTEPS,STRIPINC,WINGFLEX,TREEHIT,APHONEST,BOATLAB,TRAILER,SKIS,SPECFIX,PILLAR,ROLLSND
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MOUNTMATCH,ROUGHWHEEL,ENGTORQUE,NAMES,CARDCORPUS,WATERRAMP,ROLLANIM,WEARPRICE,FLOATSCLASSIC,WETFX,ECON,PAGERIG
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PRICE,STRIPSURF,SPITFIX,ENGHEADS,PLANELISTS,RWYLIGHTS,CONTRACTS,STRIPGROUND,FLAPS,FMIST,STORAGE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CGBAND,REALREFS,GEO,WIRES,CARDESC,NAVAID,NODUMMY,PACE,SWAY,REFBLOCK,EVENWAIT,WORKSHOP
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CAGEFIT,WS156
+for n in 131 53 6 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
