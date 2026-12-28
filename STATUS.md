@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T17:14:09Z (UTC)
+- updated: 2026-12-28T17:15:08Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: glarestr-1 (alone)
-- last progress: 2026-12-28T17:14:09Z glarestr-1 starts
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T17:15:08Z glarestr-1 ended; holding
 
 ## Queue (in order)
 RUNNING: eyewing-1 (1028241f3, 3 node pages) -> glarestr-1 (0f4c91a97, --strings, ~1 min) -> then HOLDING for World-rocks' job. (cuts-1b, stand-2b DONE; hulleye-1 DONE 16:01Z.)
