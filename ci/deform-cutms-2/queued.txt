@@ -1,0 +1,1 @@
+QUEUED deform-cutms-2 (* A0 REDS, Deform's analysis, ~10 min) on WORKER-4 since 14:02Z: right after deform-gwhy-2. Ref claude/scratch-deform-cutms-2 = 51c0eba966 (checked; fresh detached worktree, HEAD test or stop); from its root: bash ci_tools/deform-cutms/run.sh; its out ci/deform-cutms/ pushed here under out/. Own container, no helper.
