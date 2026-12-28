@@ -1,3 +1,5 @@
 shard 8/36: 3 of 105 cards
 builds/boatlab/seawind.json | fus STABLE (0/-) | cowl - | 743 s
 builds/player/blue_plane_4_2026-12-20.json | fus STABLE (0/-) | cowl - | 495 s
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1000 s
+CENSUS-END
