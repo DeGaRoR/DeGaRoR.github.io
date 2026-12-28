@@ -1,3 +1,4 @@
+DROPPED cabinfirst-1 (11:25Z 28 Dec, A0 REDS: the evening queue replaced; cabinfirst-2 instead). It was STOPPED during CABINFAR; no re-run. What it read stands below.
 STOPPED (REDS, for the release) cabinfirst-1 11:15:45Z 28 Dec: stopped during CABINFAR for the urgent release job stolrepin-1; it re-runs whole, fresh, right after it.
 read before the stop (these verdicts stand as read; the gate cut = no verdict):
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
