@@ -1,7 +1,10 @@
 hbclear-1 HEAD fcd82bb1429c28c819c8bfaa812e7bbf3c9fab98
-RUNNING hbclear-1
+RAN hbclear-1
 CHECK | exit 0 | 0 s
 COMMITHYGIENE | exit 0 | 5 s
 GATE COMMITHYGIENE: PASS
 HBCLEAR | exit 0 | 12 s
 GATE HBCLEAR: PASS
+SELFTEST | exit 0 | 16 s
+GATE HBCLEAR: PASS
+DONE hbclear-1
