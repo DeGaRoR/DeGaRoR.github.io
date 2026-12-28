@@ -1,3 +1,7 @@
+DONE corebuild-1 (616c0cfc9c, from claude/ci/corebuild-1 - the ref Engines named, claude/engines-corebuild-1, is not on origin; this one has the HEAD they gave; WORKER-7; 21:55-21:56Z 28 Dec; run.sh rc 0; 0 OOM kills): both builds exit 0; core_cg4.js and core_m4d.js here (copies of tools/flight_core.js, on this results branch only).
+  Note: run.sh labels the first build with HEAD^ (3ebc2a8910), but it builds the tree at HEAD 616c0cfc9c; HEAD^..HEAD changes 0 files outside ci/ ( 1 file changed, 12 insertions(+)), so the sources are CEIL-GRID 4's. CG_CELL count: core_cg4.js 3, core_m4d.js 0.
+
+== run.sh's own summary (word for word):
 cg4 3ebc2a891022137f4219705af3bff6990ebaa7c1 build exit 0
 m4d 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d build exit 0
 c19f5cc31ff1e8d82caaf0e179eaa20fe71b8c492f6af59eb8f1708eb33e6fbe  core_cg4.js
