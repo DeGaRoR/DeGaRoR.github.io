@@ -245,3 +245,6 @@ list:85 PASS
 list:109 PASS
 list:47 PASS
 REDS C28 3 DONE 10:13:17: PASS 51 / FAIL 5 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+
+== WORKER-6 reruns (each once, alone) - both runs kept: the first above, the rerun here
+(none needed: every gate has its GATE line; no DERIVED aeroplane killed)
