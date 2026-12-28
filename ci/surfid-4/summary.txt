@@ -1,5 +1,8 @@
-RUNNING surfid-1
+A 981fa1ac0744cd8db40f66769822487d5134e4ca  FLYDIY_GROUND_RASTER=unset
+COMMITHYGIENE exit 0
+COMMITHYGIENE PASS     3.1 s
 
+== WORKER-3 meta:
 sha: 981fa1ac0744cd8db40f66769822487d5134e4ca
 out: claude/ci-results-surfid-4
 05:14:28 fresh detached worktree /workspace/wt-surfid4 HEAD 981fa1ac0744cd8db40f66769822487d5134e4ca; origin/claude/ci/surfid-4 = 981fa1ac0744cd8db40f66769822487d5134e4ca
