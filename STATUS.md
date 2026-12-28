@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-28T05:09:16Z
-RUNNING: solidsw15-1 (A0 REDS) since 05:08Z
+2026-12-28T05:19:01Z
+RUNNING: idle
 QUEUE PLACES: 1 solidsw15-1 RUNNING since 05:08Z (A0 REDS, World reading) / 2 pickmeasure-2 (A0 REDS, World measurement, f0c4db70af, alone) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
