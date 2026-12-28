@@ -1,0 +1,5 @@
+seatcull-d4 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/seatcull-d4 06c9852ac7274792c1b96bcec64e9784980c76b8, HEAD 06c9852ac7274792c1b96bcec64e9784980c76b8
+start 2026-12-28T12:22:15Z; nproc 4; node v22.24.0
+command (repo root): bash ci/seatcull-d4/run.sh "$PWD/out-seatcull-d4"
+SEATCULL and CABINFIRST node-only (SEATCULL's page part is tools/_page_node.js: dev.html's scripts in a vm with a fake GL, no browser)
