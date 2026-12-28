@@ -1,1 +1,1 @@
-QUEUED plantahead-1 on WORKER-10 (15:09Z 28 Dec): runs right after seatsweep2-1 (A0 REDS); its out goes to ci/plantahead-1-out/.
+DROPPED plantahead-1 (15:26Z 28 Dec, A0 REDS: World - rocks withdrew it): never started.
