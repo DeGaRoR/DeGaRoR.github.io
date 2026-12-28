@@ -1,0 +1,1 @@
+RUNNING xraylate-1 (started 17:32:10): claude/ci/xraylate-1 67e78f885, bash ci/xraylate-1/run.sh "/workspace/wt-job-xraylate-1/out-xraylate-1" as written, from the repo root, alone (one lane); out-xraylate-1/ copied to ci/xraylate-1-out/ (PNGs and JSONs included) and pushed after every gate
