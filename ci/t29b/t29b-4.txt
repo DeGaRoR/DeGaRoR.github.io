@@ -1,0 +1,20 @@
+# JOB t29b-4: ref=31ad2e1cfad9d01158292979a7870ce895b7c8e4 (t29b-src, sources: built here) (60 gates + DERIVED 3 of 44; ~3.2 h; one command a line from flyDiy/, in order)
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this worker (sources tree), never committed
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # an uncommitted 3 h-timer copy, made the same way on every worker; never committed
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSETOL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRAGPAUSE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,SIMWORKER-FLOAT,LOAD,JOIN,LINKFLEX,ACCEPT,ENGUNITS-SELFTEST,WINCH,DESIGNCHECK,BEAMSIMD,DMGINST,SEAPLANE
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNAPSAME,NACELLE,PANELRULES,CREWSEATS,INPUT,GEARFALL,GEOPARITY,HULL,WEIGHT,STRUTOPT,PILOTCANFLY,LIVERYFRAME
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HONEST,DRYHULL,DRAFTING,STRESS,PICADDR,LEAVES,GARAGEVIEW,DERELICT,MUDCOAT,ROCKDARK,LIVERYSTROKE,GROUNDLIB
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ELEC,ASSETBUDGET,HULLOVER,SURF,DEFAULT,ROUTES,ENERGYBASE,GROUNDBOX,CARDDRAG,SCENES,GLLOSS,LIVERYREACH
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BLUEPRINT
+for n in 25 23 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red

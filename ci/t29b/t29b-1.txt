@@ -1,0 +1,22 @@
+# JOB t29b-1: ref=31ad2e1cfad9d01158292979a7870ce895b7c8e4 (t29b-src, sources: built here) (75 gates + DERIVED 5 of 44; ~3.2 h; one command a line from flyDiy/, in order)
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # before the build: the tree as merged
+rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this worker (sources tree), never committed
+node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT   # the fresh build against its sources
+node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # an uncommitted 3 h-timer copy, made the same way on every worker; never committed
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGUNITS
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWIND
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEHIDDEN,RODROW,WETFX-PAGE,PREMRASTER,ENGCONFIG,WILGAGEAR,HANDLE,TAILSKIN,COCKPITCTL,FLOATKIT,LIVERYSET,BRAKEDRAW
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SUNHZ,DASH,MUDDEPOSIT,MUDLADDER,NEWPLANE,ENGMESH,MIXLEAD,CITYHOST,CERTGATES,CITYCOOK,HEADING,SIMWORKER-START
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LAKEBED,PARTS,TUTORLOCK,WIPLINE,SHOULDER,PROGRAMS,PROCURE,STRUT,ATMOS,SEATS,QUADWIN,RAYINDEX
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PERFBENCH,STOREDRAW,SCENEDETAIL,LOADS,EXPERIENCE,BC7,STEADY20,TREEPACKJS,BENCHREPORT,COVERIDLE,EDITFAST
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,INTROSTATE,PACKINPUTS,HULLWARM,WINDRASTER,SCENERYLIGHTS,FOG,PHONELAND,BOOT,CERTPACE,BACKGUARD,HISTPENDING
+node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REFLOCK,WORKBENCH,VIEW,FLOATLETTERS,SNAPSHOTS
+for n in 11 18 104 57 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red

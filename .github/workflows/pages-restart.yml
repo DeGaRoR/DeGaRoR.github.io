@@ -1,0 +1,39 @@
+# A failed site update starts again by itself (the user, 10 Dec 2026: "failed updates should restart, but ensure you don't
+# get into a crazy infinite loop"). pages.yml already tries the deploy three times inside one run; this covers the run
+# that fails all the same (run #49, 9 Dec).
+# THE LIMIT: a run is started again at most TWICE. GitHub counts the attempts of a run itself (run_attempt), so nothing
+# here can lose count: the third attempt's failure starts nothing. The next push is a new run with its own count.
+# NEVER AN OLD BUILD: only the run of master's newest commit is started again (pages.yml cancels the run in progress, so
+# an older run started again would push a newer one aside). A cancelled run is left alone.
+name: pages-restart
+on:
+  workflow_run:
+    workflows: [pages]
+    types: [completed]
+permissions:
+  actions: write
+  contents: read
+jobs:
+  restart:
+    if: >-
+      github.event.workflow_run.head_branch == 'master' &&
+      (github.event.workflow_run.conclusion == 'failure' || github.event.workflow_run.conclusion == 'timed_out') &&
+      github.event.workflow_run.run_attempt < 3
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait 10 minutes, then start the failed run again if it is still master's newest
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          sleep 600
+          tip=$(gh api "repos/$REPO/commits/master" --jq .sha)
+          now=$(gh api "repos/$REPO/actions/runs/$RUN_ID" --jq '"\(.run_attempt) \(.status)"')
+          if [ "$tip" != "$SHA" ]; then echo "master has moved on to $tip: its own run deploys it"; exit 0; fi
+          if [ "$now" != "$ATTEMPT completed" ]; then echo "somebody started it again already ($now)"; exit 0; fi
+          echo "attempt $ATTEMPT of 3 failed: starting the run again" | tee -a "$GITHUB_STEP_SUMMARY"
+          gh api -X POST "repos/$REPO/actions/runs/$RUN_ID/rerun"

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!--
+  GROUND v2 PROBE (WS-216) - compiles and links ground_v2.js's stage text ALONE, on this machine's driver (ANGLE/D3D11 on
+  Windows: fxc sees it as the game's would), round a stand-in of the island ground hook's inputs (render_world
+  islandGroundHookFor: vWPi, vNormal, gA, can, lsd, gN, uGPackB, uGGrid, uGCell, gVnoise, gLuma, cameraPosition,
+  viewMatrix, three's sRGBTransferEOTF / inverseTransformDirection). One small program, no world, no load: a proof that
+  a stage's GLSL compiles before a GPU slot is spent on stills or timings. Open (served from the repo root):
+    flyDiy/tools/ground_v2_probe.html?stage=0
+  Prints the compile / link log and the time in #out; document.title = 'done ok' or 'done FAIL'.
+-->
+<meta charset="utf-8"><title>ground v2 probe</title>
+<pre id="out">probing...</pre>
+<script src="../src/viewer/ground_v2.js"></script>
+<script>
+(() => {
+  const out = document.getElementById('out'), say = s => { out.textContent += '\n' + s; };
+  const stage = +(new URLSearchParams(location.search).get('stage') || 0);
+  const gl = document.createElement('canvas').getContext('webgl2');
+  if (!gl) { say('no webgl2'); document.title = 'done FAIL'; return; }
+  const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+  say('renderer: ' + (dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER)));
+  const VS = `#version 300 es
+  in vec3 position; in vec3 normal; out vec3 vWPi; out vec3 vNormal;
+  uniform mat4 viewMatrix, projectionMatrix;
+  void main(){ vWPi = position; vNormal = normal; gl_Position = projectionMatrix * viewMatrix * vec4(position, 1.0); }`;
+  const HOOK = `#version 300 es
+  precision highp float; precision highp int; precision highp sampler2DArray;
+  in vec3 vWPi; in vec3 vNormal; out vec4 fragColor;
+  uniform vec3 cameraPosition; uniform mat4 viewMatrix;
+  uniform sampler2D uGPackA, uGPackB; uniform vec4 uGGrid; uniform float uGCell;
+  vec4 sRGBTransferEOTF(in vec4 value){ return vec4(mix(pow(value.rgb * 0.9478672986 + vec3(0.0521327014), vec3(2.4)), value.rgb * 0.0773993808, vec3(lessThanEqual(value.rgb, vec3(0.04045)))), value.a); }
+  vec3 inverseTransformDirection(in vec3 dir, in mat4 matrix){ return normalize((vec4(dir, 0.0) * matrix).xyz); }
+  float gLuma(vec3 c){ return dot(c, vec3(0.299, 0.587, 0.114)); }
+  float gHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
+  float gVnoise(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+    return mix(mix(gHash(i), gHash(i + vec2(1.0, 0.0)), f.x), mix(gHash(i + vec2(0.0, 1.0)), gHash(i + vec2(1.0, 1.0)), f.x), f.y); }
+  `;
+  const FS = HOOK + GROUND_V2.glslCommon(stage) + `
+  void main(){
+    vec2 guv = (vWPi.xz - uGGrid.xy) / uGGrid.zw;
+    vec4 gA = texture(uGPackA, guv); float can = gA.g * 255.0; float lsd = (gA.a * 255.0 - 128.0) * 4.0;
+    vec3 gN = normalize(cross(dFdx(vWPi), dFdy(vWPi))); gN *= sign(gN.y);
+    vec3 t = vec3(0.5);
+    float vPav = 0.0; bool gDeep = vWPi.y < -25.0;
+    if (!gDeep && vPav < 0.999) {` + GROUND_V2.glslMap(stage) + `}
+    fragColor = vec4(t, 1.0);
+  }`;
+  const t0 = performance.now();
+  const sh = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
+  const vs = sh(gl.VERTEX_SHADER, VS), fs = sh(gl.FRAGMENT_SHADER, FS);
+  const p = gl.createProgram(); gl.attachShader(p, vs); gl.attachShader(p, fs); gl.linkProgram(p);
+  const linked = gl.getProgramParameter(p, gl.LINK_STATUS); const ms = performance.now() - t0;
+  const fsOk = gl.getShaderParameter(fs, gl.COMPILE_STATUS);
+  say(`stage ${stage}: fragment compiled ${fsOk}, linked ${linked}, ${ms.toFixed(0)} ms (the text ${GROUND_V2.glslCommon(stage).length + GROUND_V2.glslMap(stage).length} chars)`);
+  const log = (gl.getShaderInfoLog(fs) || '') + (gl.getProgramInfoLog(p) || '');
+  if (log.trim()) say('log: ' + log.trim().slice(0, 3000));
+  if (!fsOk) { const lines = FS.split('\n'); const m = /ERROR: 0:(\d+)/.exec(log); if (m) say('line ' + m[1] + ': ' + (lines[+m[1] - 1] || '').trim()); }
+  window.__probe = { stage, fsOk, linked, ms, log };
+  document.title = 'done ' + (linked ? 'ok' : 'FAIL');
+})();
+</script>
