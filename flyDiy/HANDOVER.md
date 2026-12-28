@@ -323786,16 +323786,17 @@ CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another plac
   FLOATDUP FLYTANK FRAMECOST GARAGEBUGS HONESTY INSTANT JOINPARITY MEDIA MICRO NACLAG PHONETAP RETRACT ROUNDTRIP SHEETWORKER): Assist,
   28 Dec, in the merged tree.
 
-## WS-805 OPENORDER-SHARD: GATE OPENORDER IS NO LONGER CUT AT 1800 s UNDER --jobs=1 (28 Dec 2026, * Planes · seaplanes, claude/ready/openorder-shard-1)
+## WS-805 OPENORDER-SHARD: GATE OPENORDER IS NO LONGER CUT AT 1800 s UNDER --jobs=1 (28 Dec 2026, * Planes · seaplanes, claude/ready/openorder-shard-2, REPLACES -1)
 ONLY THE TIME LIMIT AND shardAlone CHANGE: no row, no bound, no file of the gate. tools/run_gates.js, OPENORDER's row:
-`shards: 4, wall: 1500` -> `shards: 4, shardAlone: true, timeout: 3600_000, wall: 1500`.
+`shards: 4, wall: 1500` -> `shards: 4, shardAlone: true, timeout: 5400_000, wall: 1500`. (-2: the cap 3600 -> 5400 s, A0: 3600 left
+10 % of air over the whole 3258 s and workers differ by more; only the number, the -1's proof stands.)
 - why: run_gates.js runs a sharded row whole, as ONE spawn, under --jobs=1 unless the row says shardAlone (`n = (jobs > 1 ||
   g.shardAlone) && g.shards > 1 ? g.shards : 1`), and a row without `timeout` gets the 1800 s default. OPENORDER whole takes
   2753-2969 s on the cloud (REDS openorder-ab, both PASS, 40 rows), so firstseed-4n's `--jobs=1 --only=OPENORDER` died
-  "ETIMEDOUT after 1800000 ms", NOT READ. Now the four shards run one after the other, ~750 s each, each capped at 3600 s
+  "ETIMEDOUT after 1800000 ms", NOT READ. Now the four shards run one after the other, ~750 s each, each capped at 5400 s
   (TOW's and TAXICLEAR's rule).
-- guard: the proof run itself, `run_gates.js --no-build --jobs=1 --only=OPENORDER` (job openorder-shard-1): four shard runs and a
-  plain GATE OPENORDER PASS line, 40 rows.
+- guard: the proof run itself, `run_gates.js --no-build --jobs=1 --only=OPENORDER` (REDS job openorder-shard-1b, on the -1 =
+  084b24c46f, W2): four shards PASS, 865.8 / 800.6 / 821.5 / 770.2 s, 40 rows each, partitions 1 of 4 each, 3258 s in all.
 - IDEA (no work now, A0; NOT MEASURED): each shard boots one node page and opens its ~10 rows twice (in order, then reversed),
   each visit waiting until it settles. A split of the 50 minutes (boot / open / settle) would show whether the in-order visits
   repeat work another gate already does (any gate opening every listed row through openListed), and so could be shared.
