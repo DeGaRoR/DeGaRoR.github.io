@@ -1,7 +1,8 @@
-RUNNING cuts-1
+DONE (reds: read against master d33acdc92a's base) cuts-1
 JOB cuts-1
 HEAD 33b0b7b277b02e58137a92f79bf975f9e9d324aa
 node v22.24.0 nproc 4 start 2026-12-28T16:01:49Z
+end 2026-12-28T16:40:17Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -15,6 +16,7 @@ GREENGRASS | exit 0 | 37 s | GATE GREENGRASS: PASS;
 FADES | exit 0 | 1 s | GATE FADES: PASS;
 ROCKS | exit 0 | 15 s | GATE ROCKS: PASS;
 COVERBOOT | exit 0 | 272 s | GATE COVERBOOT: PASS;
+TREEWALK | exit 0 | 390 s | GATE TREEWALK: PASS;
 == FAIL rows, word for word
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, without it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
