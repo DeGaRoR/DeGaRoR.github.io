@@ -108,3 +108,29 @@ TOW       FAIL   322.1 s  [3 shards]
 TRAILER   PASS   223.7 s
 VEHICLE   PASS    10.6 s
 WATERRAMP PASS    53.2 s
+gates B exit 1
+== reds on A (TAXICLEAR,TOW), the same gates on B:
+TAXICLEAR FAIL   754.0 s  [4 shards]
+TOW       FAIL   352.9 s  [3 shards]
+== TAXICLEAR FAIL rows A / B
+-- A
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+-- B
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+== TOW FAIL rows A / B
+-- A
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+-- B
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+TAXICLEAR FAIL   754.0 s  [4 shards]
+TOW       FAIL   352.9 s  [3 shards]
+BATTERY: FAIL — never deliver red.
+DONE
