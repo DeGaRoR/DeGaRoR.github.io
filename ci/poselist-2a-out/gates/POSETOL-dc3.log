@@ -2,3 +2,32 @@
   PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
   PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
   PASS 4 POSE-LIST: every other list keeps an item only when the rigs may (listForce: ?posetol=0, held, dmg, a break...; the 1 s net at the floor) and not with ?poselist=0
+  (game page live: true)
+  (reference page live: true)
+  (frames 910; the game page kept 0 frames and 741 rigs; damage moved on 4 frames; structural {"damaged":true,"broken":27})
+  (taxi: 144 frames, largest gap 2.893 mm / 0.037 px past the floors; forced 0 (largest 0.000 mm); why {"eye":1,"inside":143}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 2.968 mm / 0.131 px past the floors; forced 0 (largest 0.000 mm); why {"cockpit":60}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 0.299 mm / 0.000 px past the floors; forced 0 (largest 0.000 mm); why {"inside":96}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 0.299 mm / 0.000 px past the floors; forced 30 (largest 0.253 mm); why {"held":30,"inside":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 0.299 mm / 0.000 px past the floors; forced 30 (largest 0.270 mm); why {"held":30,"inside":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 3.000 mm / 0.011 px past the floors; forced 247 (largest 0.000 mm); why {"inside":5,"dmg":3,"not asked":244,"eye":58}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 13.472 mm / 0.994 px past the floors; forced 0 (largest 0.000 mm); why {"eye":1,"inside":179}; negative 10 over, 0.99 px)
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  FAIL SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 0 frames, 741 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.037 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.131 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.000 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.011 px]
+  FAIL 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)
+  PASS 1 SEAMS: no edge two meshes share opens past 1/4 px a side (0.5 px + the floors) against the exact page  [30000 pairs, largest 0.000 px]
+  FAIL NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)  [0 pair-frames over]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 4, broken 27]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"inside":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"inside":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS SEES (POSE-LIST) the game page keeps some items of the other lists on posed frames (struts, legs, surfaces, floats, tail parts)  [kept 3679 {"stretch":[1816,1073],"surf":[5792,2844]}]
+  PASS 4 ?posetol=0: no item of the other lists kept (POSE-LIST forced as the rigs are)  [kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [10 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: 3 FAIL

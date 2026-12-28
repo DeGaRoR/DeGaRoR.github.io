@@ -2,3 +2,8 @@
 app.js OK
 _posetol_check.js OK
 == _posetol_check.js --build dc3 start 23:09:57
+POSETOL-dc3 exit 1 23:20:55
+  FAIL SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 0 frames, 741 rigs]
+  FAIL 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)
+  FAIL NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)  [0 pair-frames over]
+GATE POSETOL: 3 FAIL
