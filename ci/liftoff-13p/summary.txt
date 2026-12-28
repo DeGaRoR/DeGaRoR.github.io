@@ -1,1 +1,3 @@
-RUNNING liftoff-13p (* A0 REDS) on WORKER-4 since 20:38Z, alone; its out lands in ci/liftoff-13p-out/
+RUNNING liftoff-13p on WORKER-4, 20:39Z; run.sh's summary so far:
+liftoff-13p HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262
+BUILD | exit 0
