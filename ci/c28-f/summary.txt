@@ -19,3 +19,7 @@ ROUTES    PASS     0.4 s
 GATE SITE: PASS
 SITE      PASS    13.2 s
 == line 6 start 09:54:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSE
+   line 6 exit 0 09:54:54
+GATE HOUSE: PASS
+HOUSE     PASS    27.9 s
+== line 7 start 09:54:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CONTRACTS
