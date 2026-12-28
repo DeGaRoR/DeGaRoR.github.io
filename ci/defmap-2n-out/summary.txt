@@ -1,1 +1,9 @@
-RUNNING defmap-2n 14:36:13
+RUNNING defmap-2n
+JOB defmap-2n
+HEAD 1ea20acdf9245104522711dd2a29566d5ff7ad7c
+node v22.23.5 nproc 4 start 2026-12-28T14:36:15Z
+== verdicts
+COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
+== FAIL rows, word for word
