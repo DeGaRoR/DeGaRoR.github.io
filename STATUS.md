@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T21:56:05Z (UTC)
+- updated: 2026-12-28T22:29:01Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: liftoff-13s-d (A0: FIRST) beside liftoff-5's compare table + w14 trees. Then ws739-3, poseroll-3, savecyc-1 shard 4.
+- state: ALIVE. BUSY: t29b-6 (the release count). Then ws739-3, poseroll-3, poselist-probe-2, ceilgrid-6, savecyc-1 shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,11 +64,9 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z. BUILD 0, MINE 0, SELFTEST PASS. NOTE FOR REDS (16:2xZ, on the branch: ci/liftoff-5/NOTE_for_REDS.txt): LIFTOFF shard 0/8 was CUT at run_gates' 1800 s per-shard timeout (shard 1/8 started exactly 1800 s after run_gates). If all shards take as long, ~4 h of NO VERDICT; liftoff-8 too. Nothing killed or changed; waiting for your word.
-- liftoff-13s-d (from * A0 REDS, FIRST) 3c0b662bb1, shards 18-23 of 24 -> ci/liftoff-13s-d-out/ on claude/ci-results-liftoff-13s-d, pushed after each shard. RUNNING since 20:3xZ BESIDE liftoff-5's last steps (liftoff-5 not stopped unasked; LIFTOFF has no wall-clock verdict). BUILD exit 0.
+- t29b-6 (from * A0 REDS, the release count; must end by 06:30Z) 3da136bf97, fresh worktree, bash ci/t29b/run.sh 6 -> ci/t29b-6-out/ on the shared claude/ci-results-t29b-count after every line. RUNNING since 22:28:33Z; line 1 (BUILD) exit 0. SKIPPED-BROWSER: SOFTGPU.
 
 ## Queue (in order)
-- t29b-6 (from * A0 REDS, the release count, HEAD OF THE QUEUE; must end by 06:30Z) 3da136bf97: bash ci/t29b/run.sh 6 "$PWD/out-t29b-6" -> ci/t29b-6-out/ on the shared claude/ci-results-t29b-count after every line (merge on reject, never force). SKIPPED-BROWSER: SOFTGPU. TIME NOTE: c28-6's lines 2-8 (the same gates) took 3.6 h here, so likely longer than ~3.2 h.
 - ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
 - poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
 - poselist-probe-2 (from * A0 REDS, for Garage; in poselist-probe-1's place; poseroll-3's before/after) 735c16cffc: node, pose_roll_probe --n 12,50,128 -> claude/ci-results-poselist-probe-2
@@ -76,6 +74,8 @@
 - savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4
 
 ## Finished
+- liftoff-13s-d: DONE 22:2xZ on 3c0b662bb1 -> claude/ci-results-liftoff-13s-d (1a1601fc1). BUILD 0; shards 18-23 of 24 each FAIL by their own GATE line: 18 FAIL (8), 19 FAIL (12), 20 FAIL (4), 21 FAIL (7), 22 FAIL (4), 23 FAIL (3). Ran beside liftoff-5's last steps.
+- liftoff-5: DONE 22:28Z on c21d6bbd6c -> claude/ci-results-liftoff-5 (aa5e81c41). BUILD 0, MINE 0, SELFTEST PASS; LIFTOFF: shard 0/8 NO VERDICT (ETIMEDOUT 1800 s), shards 1-7 FAIL (9) (16) (11) (12) (10) (13) (13), run_gates' row 'LIFTOFF   FAIL  1800.2 s  [8 shards]'; TABLE 255 lines; TREES exit 0; W14DRAWN exit 1, 'GATE LIFTOFF: FAIL (5)' (C172, DC-3 at w14). NOTE_for_REDS.txt on the branch.
 - poselist-probe-1: DROPPED by REDS before it started (poselist-probe-2 in its place); nothing pushed for it.
 - ceilgrid-5: DROPPED by REDS before it started (ceilgrid-6 in its place); nothing pushed for it.
 - liftoff-8: STOPPED by REDS (19:5xZ, superseded) - it had NOT started (queued behind liftoff-5), no partial output (4adae98c5). NOTE: the process running then was liftoff-5's compare table, which was not stopped (the order named liftoff-8).
