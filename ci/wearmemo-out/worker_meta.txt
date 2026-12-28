@@ -1,0 +1,5 @@
+wearmemo-1 (A0 REDS for Engines - heat; a TIMING job), WORKER-10, its own container, ALONE (nothing else ran beside it), no helper
+ref claude/ci/wearmemo-1 d5cbd32353748555755f0670f573b45300f694db, HEAD d5cbd32353748555755f0670f573b45300f694db; the repo is a full clone, master fetched
+start 2026-12-28T20:42:26Z; nproc 4; node v22.24.0
+command (repo root): bash ci/wearmemo/run.sh "$PWD/ci/wearmemo-out"
+no verdict here comes from a wall-clock limit (wm.js: its rows); the ms figures are a shared cloud container's, for information
