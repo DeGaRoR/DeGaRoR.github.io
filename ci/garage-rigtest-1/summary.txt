@@ -1,0 +1,1 @@
+RUNNING garage-rigtest-1 (started 07:10:39): claude/ci/garage-rigtest-1 78ebdf41b, bash ci/garage-rigtest-1/run.sh "/workspace/wt-job-garage-rigtest-1/out-garage-rigtest-1" as written, from the repo root, alone; out copied to ci/garage-rigtest-1-out/ (logs, JSONs, PNGs under 1 MB) and pushed after each step
