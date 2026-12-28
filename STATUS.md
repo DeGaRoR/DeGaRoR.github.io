@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 22:47Z
+# WORKER-2 status, 2026-12-28 23:03Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1271,6 +1271,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:05 SWAP: grassfoot-2n superseded by grassfoot-3n (b07c93e1a), still right after t29b-8
 - 22:20 deform-obstarm part 2 done (cand build rc 0, eqv cand 4/4 rc 0); part 3 (eqv ctl) STARTED
 - 22:47 deform-obstarm part 3 done (eqv ctl); part 4 (eqv mut, compares, PARTIAL) STARTED
+- 23:03 deform-obstarm part 4 done: base/control IDENTICAL; cand/mutant DIFFER; base/cand DIFFER with 4 rows outside nearcar (a breach: FAILS 1) and 1 nearcar row, a pure loss of yields. PARTIAL pushed. Part 5 (the gates) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
