@@ -3,3 +3,4 @@ BUILD | exit 0
 CONTACT | exit 1 | 381 s | GATE CONTACT: FAIL;
 LOOKS | exit 0 | 6 s | GATE LOOKS: PASS;
 MICRO | exit 0 | 106 s | GATE MICRO: PASS;
+FRAMECOST | exit 0 | 291 s | GATE FRAMECOST: PASS;
