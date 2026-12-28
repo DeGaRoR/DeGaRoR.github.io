@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T05:00:23Z (UTC)
+- updated: 2026-12-28T05:15:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: garage-b3v2node (alone)
-- last progress: 2026-12-28T05:00:23Z steer5-1b DROPPED by A0 before it started (W9 has it); garage-b3v2node carries on
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T05:15:32Z garage-b3v2node ended; standing by
 
 ## Queue (in order)
 RUNNING: garage-b3v2node (4b02499a0; ROUNDTRIP running, then BOOT, UISMOKE, FLOWNBAKE, DMGWRECK, DMGSCAR, BENCH, CABINFOLD --selftest) -> then STANDING BY for A0's next job.
