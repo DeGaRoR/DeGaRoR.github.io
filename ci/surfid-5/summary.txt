@@ -4,3 +4,9 @@ COMMITHYGIENE PASS     7.6 s
 B f307ca888b682fc253dfd591af3c0f96196cce99
 build A exit 0
 build B exit 0
+mr_probe maxrect=default mut=null | ISL 24000 rects (0 inf) 132255300 reads, bad 0 | WORLD 4000 rects (0 inf) 18210171 reads, bad 0
+mr_probe maxrect=old mut=null | ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m | WORLD 4000 rects (0 inf) 18210171 reads, bad 0
+MR exit 0
+MR ISL: OK - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD: 97 (worst 5.684e-14 m: rounding, under 1e-9 - the skip's own +1e-6 covers it; where, [ax, az, bx, bz, ceiling, highest]: [[1218.4875263934373,-18110.535588619183,1230.6876488859416,-18089.596155527164,103.14808130264282,103.14808130264284],[6450.052714892197,-6097.567178603786,6457.497806302737,-6074.239452074689,59.21810030937195,59.218100309371955],[4546.815342551388,-4044.5473238499835
+MR WORLD: OK - 4000 rectangles (0 no ceiling), 18210171 reads; ground over the NEW ceiling: 0; over the OLD: 0; new > old: 259 (259 within the design's +1e-6, 0 past it; worst 1.0000e-6 m); new < old on 3525 of 4000 | slack (ceiling - highest reading) median new 0.0001 / old 1.2111 m, p90 0.3757 / 5.1003, max 6.2979 / 14.2777
+MR SUMMARY OK 2 of 2 sets: the ceiling bounds the ground, never above the old
