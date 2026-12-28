@@ -29,3 +29,7 @@ ENGUNITS  PASS   808.0 s
 GATE DMGWIND: PASS
 DMGWIND   PASS   661.4 s
 == line 7 start 09:02:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+   line 7 exit 1 09:20:42
+GATE UNIFY: FAIL
+UNIFY     FAIL  1113.5 s
+== line 8 start 09:20:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
