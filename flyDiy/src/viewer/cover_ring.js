@@ -166,6 +166,45 @@ var COVER_RING = (() => {
   // FLOWER-CLUMPS (the user 8 Nov: "the flowers ... lack variation, in size, in value, in spread, in the way they clump"):
   // bedKeep's last outskirts reading (0 .. 1 out to about twice a bed's radius), for the strays the planting loop lets out
   const BED = { near: 0 };
+  // BED-TABLE (A0 28 Dec, the user's first objective; the take-off climb's profile: bedKeep 16 % of all the planting, nine beds' hashes
+  // and an oval each, asked again for every candidate of a flowering species): a cell's beds are drawn once - each bed of the patch
+  // lattice round the cell, its centre, size, reach, axis and outline phase, the very expressions bedKeep evaluates - and a candidate
+  // reads the nine round it from the table. The same numbers to the bit (the same operations on the same values, in the same order:
+  // only the per-bed constants move out of the candidate's loop), so the same flowers. ?bedtab=0 = bedKeep per candidate (the A/B;
+  // GATE COVERBLOCKS row 10 holds the two plantings to the byte)
+  const BEDTAB = { on: true };
+  try { if (/[?&]bedtab=0(?:&|$)/.test(location.search)) BEDTAB.on = false; } catch (e) {}
+  const bedTable = (patch, seed, frac, x0, z0, C) => {
+    const sp = patch * Math.sqrt(Math.PI / frac), i0 = Math.floor(x0 / sp) - 1, j0 = Math.floor(z0 / sp) - 1;
+    const ni = Math.floor((x0 + C) / sp) + 2 - i0, nj = Math.floor((z0 + C) / sp) + 2 - j0, beds = new Array(ni * nj);
+    for (let j = 0; j < nj; j++) for (let i = 0; i < ni; i++) {
+      const ci = i0 + i, cj = j0 + j;
+      const bx = (ci + 0.15 + 0.7 * hsh(ci * 3 + seed, cj * 5 - seed)) * sp;
+      const bz = (cj + 0.15 + 0.7 * hsh(ci * 7 - seed, cj * 11 + seed)) * sp;
+      const sc = 0.7 + 0.6 * hsh(ci * 13 + seed * 3, cj * 17 + 1);
+      const psi = hsh(ci * 29 + 3, cj * 31 - seed) * 3.1416, el = 1 + 0.6 * hsh(ci * 37 - 5, cj * 41 + seed), ph = hsh(ci * 19 + 7, cj * 23 + seed * 5) * 6.2832;
+      beds[j * ni + i] = { bx, bz, R2: (patch * sc * 2.4) * (patch * sc * 2.4), cs: Math.cos(psi), sn: Math.sin(psi), se: Math.sqrt(el), k0: patch * sc * BED_NORM, ph, ph17: ph * 1.7, ph23: ph * 2.3 };
+    }
+    return { sp, i0, j0, ni, beds, patch, seed };
+  };
+  const bedKeepT = (T, x, z) => {   // bedKeep(x, z, T.patch, T.seed, frac) from the cell's table
+    const sp = T.sp, cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp), patch = T.patch, seed = T.seed;
+    let best = 0, near = 0;
+    for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) {
+      const b = T.beds[(cz0 + j - T.j0) * T.ni + (cx0 + i - T.i0)];
+      const dx = x - b.bx, dz = z - b.bz;
+      if (dx * dx + dz * dz > b.R2) continue;
+      const cs = b.cs, sn = b.sn, u = (dx * cs + dz * sn) / b.se, v = (dz * cs - dx * sn) * b.se;
+      const d = Math.hypot(u, v), th = Math.atan2(v, u), ph = b.ph;
+      const r = b.k0 * (1 + 0.20 * Math.sin(2 * th + ph) + 0.12 * Math.sin(3 * th + b.ph17) + 0.07 * Math.sin(5 * th + b.ph23));
+      const rim = r * (1 + 0.5 * (vnoise(x, z, patch * 0.55, seed + 91) - 0.5));
+      const k = 1 - smooth(rim * 0.8, rim * 1.12, d);
+      if (k > best) best = k;
+      const nr = 1 - smooth(rim * 1.1, rim * 2.2, d);
+      if (nr > near) near = nr;
+    }
+    BED.near = near;
+    return best; };
 
   // ---- THE GRASS FIELD'S TABLES (GRASS-DENSE G2563; GRASS-STUDY §4.4) ---------------------------------------------------
   // the species the field plants (the reed, the one grass of every biome since G551) and, per MIX, the tuft's length: `h` its
@@ -494,8 +533,11 @@ var COVER_RING = (() => {
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
-    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0, waitMax: 0, gapMin: Infinity };
-    const QT = new Map();   // (PLANT-SLICE's guard) a missing cell's key -> when it was first queued (ms)   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
+    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0, waitMax: 0, gapMin: Infinity };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
+    const HM4 = new THREE.Matrix4(), HV4 = new THREE.Vector4();   // (hashInst's own: a cell's batched instances, matrix and colour, for hash() / cellHashes())
+    const hashInst = (c, mix) => { for (let k = 0; k < c.inst.length; k += 2) { const bm = c.inst[k], id = c.inst[k + 1]; bm.getMatrixAt(id, HM4); bm.getColorAt(id, HV4);
+      mix(new Uint8Array(Float32Array.from(HM4.elements).buffer)); mix(new Uint8Array(new Float32Array([HV4.x, HV4.y, HV4.z, HV4.w]).buffer)); } };
+    const QT = new Map();   // (PLANT-SLICE's guard) a missing cell's key -> when it was first queued (ms)
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
@@ -1803,6 +1845,7 @@ var COVER_RING = (() => {
           const n = Math.round(per * C * C * (patch ? 1 / bedFrac : 1) * (1 + G.bmax));   // (1 + bmax): the border's boost is drawn from this envelope
           const lift = place.lift === undefined ? 1 : place.lift, noTint = !!place.noTint || !!c.maps;
           const vary = place.vary === undefined ? 0.05 : place.vary;
+          const BT = patch && BEDTAB.on ? bedTable(patch, sSeed % 1000, bedFrac, x0, z0, C) : null;   // (BED-TABLE)
           for (let i = 0; i < n; i++) {
             if (SLICE.on && i && i % SLICE.n === 0) { const y0 = performance.now(); SLICE.yields++; yield; t0 += performance.now() - y0; }
             const x = x0 + R() * C, z = z0 + R() * C, r1 = R(), r2 = R(), r3 = R();
@@ -1814,7 +1857,7 @@ var COVER_RING = (() => {
             // master's: a flower master keeps draws from R() exactly as before (and is dropped only at the end, after its draws),
             // a stray master would not keep draws from its own position hash (RR) - so every other species' positions are untouched.
             let keepMine = true, mKeep = true, local = 1, hc = 0;
-            if (patch) { const kp = bedKeep(x, z, patch, sSeed % 1000, bedFrac), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
+            if (patch) { const kp = BT ? bedKeepT(BT, x, z) : bedKeep(x, z, patch, sSeed % 1000, bedFrac), near = BED.near, hv = hsh(Math.round(x * 13.7) + 5, Math.round(z * 11.3) - 3);
               mKeep = kp > 0 && hv <= kp;
               const kc = smooth(0.18, 0.6, vnoise(x, z, patch * 0.45, sSeed % 1000 + 307));
               keepMine = mKeep && hv <= kp * (0.1 + 0.9 * kc); local = kp * kc;
@@ -2519,18 +2562,18 @@ var COVER_RING = (() => {
       // PLANT-SLICE's checks: hash() = FNV-1a over every whole cell (sorted by square): its square, tier, count and each part's matrices,
       // colours and rands, byte for byte - two loads standing at the same spot, ?plantslice=0 and 1, must give the same; sliceStat() /
       // sliceReset(): the guard's worst wait (ms) and nearest unplanted square (m) since the reset, and the pauses taken
-      hash: () => { let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };
+      hash: () => { let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };   // (the batched ones too: hashInst)
         const keys = [...cells.keys()].sort(); let n = 0, making = 0;
         for (const k of keys) { const c = cells.get(k); if (c.making || c.lent) { making++; continue; } n++;
           mix(new Uint8Array(new Float64Array([c.cx, c.cz, c.dTier || 0, c.n]).buffer));
-          for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); }
+          for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); hashInst(c, mix); }
         return { hash: h.toString(16), cells: n, making }; },
       // per cell, for an on/off pair that flew (the eye's path differs by a picture or two, so the field's tiers may too): only the cells planted
       // whole (the cover's and the rocks' rings have no tiers; the field's tier 0) - { square: hash }, compared on the squares both loads hold
       cellHashes: () => { const out = {};
         for (const [k, c] of cells) { if (c.making || c.lent || (c.dTier || 0) > 0) continue; let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };
           mix(new Uint8Array(new Float64Array([c.n]).buffer)); for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength));
-          out[k] = h.toString(16); }
+          hashInst(c, mix); out[k] = h.toString(16); }
         return out; },
       sliceStat: () => ({ on: SLICE.on, n: SLICE.n, frameMs: SLICE.frameMs, yields: SLICE.yields, cut: SLICE.cut, waitMax: +STAT.waitMax.toFixed(1), gapMin: +STAT.gapMin.toFixed(1), gap: STAT.gap }),
       sliceReset: () => { STAT.waitMax = 0; STAT.gapMin = Infinity; return 1; },
@@ -2545,6 +2588,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, SLICE };   // (SLICE: GATE COVERBLOCKS row 9 turns it on)   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, SLICE, BEDTAB };   // (SLICE: GATE COVERBLOCKS row 9 turns it on; BEDTAB: row 10 turns it off)   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;

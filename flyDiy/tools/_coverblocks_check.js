@@ -17,6 +17,8 @@
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
 //   9. PLANT-SLICE (?plantslice=1, 28 Dec): every whole cell is the whole-cell planting's to the byte (each ring's hash, standing); flown at
 //      40 m/s on the frame's ledger with the cells over pictures, then standing, nothing missing or extra, no cell left in the making
+//  10. BED-TABLE (28 Dec): the game's own plants (trees_pack.js, its flowers' beds), standing - each ring's whole cells with the bed table and
+//      with bedKeep per candidate (?bedtab=0), the same to the byte
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -295,6 +297,12 @@ if (want('9')) {
   for (const n of NAMES) { const q = against(drawn(T, W, n), drawn(T, TR, n)), h = W.R[n].hash(), st = W.R[n].sliceStat();
     ok(q.tot > 0 && q.miss === 0 && q.extra === 0 && !h.making, n + ': flown sliced at 40 m/s, then standing: nothing missing or extra, none in the making', 'miss ' + q.miss.toFixed(2) + ' of ' + q.tot.toFixed(0) + ', extra ' + q.extra + ', making ' + h.making + ', settled in ' + i + ' frames, worst wait ' + st.waitMax + ' ms, nearest gap ' + st.gapMin + ' m'); }
   ok(T.K.SLICE.yields > 0, 'the cells paused (the sliced path ran)', T.K.SLICE.yields + ' pauses');
+}
+if (want('10')) {
+  console.log('10. BED-TABLE: the flowers from the cell\'s table are bedKeep\'s, to the byte');
+  const hashes = tab => { const T = stage(null, true); T.K.BEDTAB.on = tab; const W = T.set(true, true); W.eye(10, 2.5, 0); for (let i = 0; i < 6; i++) { T.frame(); W.update(); } return ['cover', 'grass'].map(n => W.R[n].hash()); };
+  const h0 = hashes(false), h1 = hashes(true);
+  ['cover', 'grass'].forEach((n, i) => ok(h1[i].cells > 0 && h0[i].hash === h1[i].hash && h0[i].cells === h1[i].cells, n + ': the game\'s plants standing, bedtab off and on, the same', h0[i].cells + ' cells ' + h0[i].hash + ' / ' + h1[i].cells + ' ' + h1[i].hash));
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
