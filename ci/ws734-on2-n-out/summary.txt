@@ -13,4 +13,5 @@ DMGWRECK | exit 0 | 116 s | GATE DMGWRECK: PASS;
 DMGLOOK | exit 0 | 41 s | GATE DMGLOOK: PASS;
 DMGHEAL | exit 0 | 555 s | GATE DMGHEAL: PASS;
 DMGSCUFF | exit 0 | 60 s | GATE DMGSCUFF: PASS;
+DMGFABRIC | exit 0 | 75 s | GATE DMGFABRIC: PASS;
 == FAIL rows, word for word
