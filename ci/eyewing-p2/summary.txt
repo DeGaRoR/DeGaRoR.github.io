@@ -1,1 +1,9 @@
-RUNNING eyewing-p2 (started 17:09:58): claude/ci/eyewing-p2 ac39f880c, bash ci/eyewing-p2/run.sh "/workspace/wt-job-eyewing-p2/out-eyewing-p2" as written, from the repo root, alone (one lane); out-eyewing-p2/ copied to ci/eyewing-p2-out/ (PNGs and JSONs included) and pushed after every gate
+eyewing-p2 HEAD 0dd0c79c2a19872e3743f4f11798d941ef5526ed
+RAN eyewing-p2
+BUILD | exit 0 | 4 s
+EYE | exit 130 | 1297 s
+EYEPIC c172 {"mode":"cockpit","eye":[-1.857,0.704,0.18],"fw":[-1,-0.002,0],"box":[[-4.477,-0.98,-5.511],[3.577,1.766,5.511]],"inside":true,"nearest":[["Mesh",0],["Mesh",0],["Mesh",0],["Mesh",0],["Mesh",0],["craftStill",0]],"wing":"high","seat":{"seatX":0,"seatY":0.1,"noseGap":1.60175,"len":0.7003000000000001,"h":1.295481252249992,"seating":"side2"}}
+EYEPIC c172 picture eye_c172.png
+EYEPIC c172-lowwing mod low
+EYEPIC c172-lowwing FAIL page_rig: not flying after 8 Go presses, the cover up 96 s (the free eye would be inert)
+DONE eyewing-p2
