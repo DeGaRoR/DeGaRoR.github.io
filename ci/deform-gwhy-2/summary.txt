@@ -1,1 +1,1 @@
-RUNNING deform-gwhy-2 (* A0 REDS) on WORKER-4 since 14:02Z, alone
+RUNNING deform-gwhy-2 on WORKER-4, 14:03Z; steps so far in out/steps.txt
