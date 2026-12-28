@@ -1,0 +1,1 @@
+QUEUED deform-gwhy-2 (* A0 REDS, Deform's analysis, ~10 min) on WORKER-4 since 14:02Z: first, now. Ref claude/scratch-deform-gwhy-2 = ed11e0824f (checked; fresh detached worktree, HEAD test or stop); from its root: bash ci_tools/deform-gwhy/run.sh; its out ci/deform-gwhy/ pushed here under out/. Own container, no helper.

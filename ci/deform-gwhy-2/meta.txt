@@ -1,0 +1,2 @@
+job deform-gwhy-2 (* A0 REDS, Deform's analysis); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T14:02:23Z
+ref claude/scratch-deform-gwhy-2 = ed11e0824f8085e31ab90195a4f00141bc496d63, HEAD ed11e0824f8085e31ab90195a4f00141bc496d63 (fresh detached worktree); cmd from its root: bash ci_tools/deform-gwhy/run.sh; its out ci/deform-gwhy/ copied under out/ (files over 1 MB listed, not pushed; summary.txt also at the top); nothing under flyDiy/ committed
