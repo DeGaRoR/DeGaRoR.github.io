@@ -1,0 +1,3 @@
+[17:10:05] eyewing-c172: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[17:10:05] eyewing-c172: SEEDED localStorage before the load: flydiy.wip (a failure must be retried without the seed)
+[17:10:05] eyewing-c172: load http://localhost:42255/flyDiy/index.html
