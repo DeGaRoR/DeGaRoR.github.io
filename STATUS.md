@@ -1,6 +1,6 @@
-2026-12-28T13:31:01Z
-RUNNING: seatcull-1j since 13:4xZ 28 Dec (* A0 REDS, an evening job; 361d3a9e05 claude/ci/seatcull-1j; COMMITHYGIENE, build, then JOINPARITY CABINFAR GAUGECULL GLARESEAT each alone, ~50 min; ci/seatcull-1j-out/) | next: nothing (a release job from A0 goes first) | DONE: seatcull-d5 0a60fd8d2 (ALL PASS), eyeseat-1 158893bb9 (exit 0, 5 of 5), glare2-c 25a903791 (JOINPARITY PASS; job's EXTRA did not run - NO VERDICT; WORKER-5's run: GATE GLARESEAT: FAIL (no page)), c28-9c fb6a44bec (SIMWORKER-PAGE PASS), c28-9 d8226637d, doors-2 5bc7b9011, dragdoor-1 affe845de, deform-ws681h-a eadbe7435, deform-ws681h d29ae8d6f | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 seatcull-1j (here)
+2026-12-28T14:36:03Z
+RUNNING: seatcull-1j since 13:3xZ 28 Dec (* A0 REDS; 361d3a9e05; COMMITHYGIENE PASS, build 0, JOINPARITY 1 FAIL ('FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js'), CABINFAR PASS, GAUGECULL PASS, now GLARESEAT) | next: polefar-2n (ad28055a91; BUILT SCENERYED PREMISES; waits for seatcull-1j) | DONE: seatcull-d5 0a60fd8d2 (ALL PASS), eyeseat-1 158893bb9, glare2-c 25a903791, c28-9c fb6a44bec, c28-9 d8226637d, doors-2 5bc7b9011, dragdoor-1 affe845de, deform-ws681h-a eadbe7435 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 seatcull-1j (here) / 2 polefar-2n
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
