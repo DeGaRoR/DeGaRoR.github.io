@@ -1,4 +1,4 @@
 JOB standpage-1 (* A0 REDS for Engines, WS-768: not timing, one page process at a time); out claude/ci-results-standpage-1, ci/standpage-1-out/
 start 2026-12-28T19:11:25Z; RUNNING
 fresh detached worktree at c6b8908cc858048fbc88bb8682c47e8f84801ccd, HEAD c6b8908cc858048fbc88bb8682c47e8f84801ccd; from its root: bash ci/standpage/run.sh $PWD/ci/standpage-1-out (no build, as the job says; nothing committed by WORKER-5)
-nproc 4; 15 GB, no swap; node v22.23.5; alone (load before start: 1.83 1.60 1.61)
+nproc 4; 15 GB, no swap; node v22.23.5; alone (load before start: 1.29 1.64 1.62)
