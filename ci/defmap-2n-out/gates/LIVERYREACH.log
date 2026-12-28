@@ -1,0 +1,14 @@
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 60 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 60 sections: every section right
+cessna: base #d2d6da -> #2255cc over 59 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 26 pass, 0 fail
+GATE LIVERYREACH: PASS
+
+──────── summary ────────
+LIVERYREACH PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
