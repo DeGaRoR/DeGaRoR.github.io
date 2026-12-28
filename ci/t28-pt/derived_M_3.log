@@ -7,7 +7,7 @@
      engFree    (no slider)
      engMount   (no slider)
      engAim     (no slider)
-     (316 s, peak memory 5.3 GB)
+     (263 s, peak memory 5.3 GB)
   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
   list:9 Stearman-alike: ok
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
@@ -18,7 +18,7 @@
      engFree    (no slider)
      engMount   (no slider)
      engAim     (no slider)
-     (308 s, peak memory 5.2 GB)
+     (246 s, peak memory 5.2 GB)
   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
   list:22 twinBoomFail: ok
   GATE DERIVED: 1 aeroplanes, the derived reads' own rows
@@ -29,7 +29,7 @@
      engFree    (no slider)
      engMount   (no slider)
      engAim     (no slider)
-     (337 s, peak memory 5.3 GB)
+     (261 s, peak memory 5.2 GB)
   1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
   list:125 The Bee: ok
   3 aeroplanes here: 3 the same in both modes, 0 differ, 0 without a verdict
