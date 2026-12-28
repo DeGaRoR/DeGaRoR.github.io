@@ -3,3 +3,4 @@ start 2026-12-28T19:01:55Z; ref claude/ci/ws785-5 2a293144283210265d9eb79f736c36
 cmd (worktree root): bash ci/ws785-5/run.sh "$PWD/out-ws785-5"
 A0: right after ws785-2
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU) the whole time
+end 2026-12-28T19:02:21Z; run.sh exit 0
