@@ -1,11 +1,16 @@
-RUNNING hbends-2
+DONE ALL PASS hbends-2
 JOB hbends-2
 HEAD d681df9205473d39a2e7c4265805f3e82a4bd166
 node v22.23.5 nproc 4 start 2026-12-28T19:26:41Z
+end 2026-12-28T19:30:00Z
 == verdicts
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 HBENDS | exit 0 | 13 s | GATE HBENDS: PASS;
 HANDBOOK | exit 0 | 34 s | GATE HANDBOOK: PASS;
+HBPHONE | exit 0 | 148 s | GATE HBPHONE: PASS;
+EXTRA | exit 1
 == FAIL rows, word for word
+== extra.log (tail 80)
+../ci/hbends-2/extra.sh: line 1: cd: flyDiy: No such file or directory

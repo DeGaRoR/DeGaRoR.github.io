@@ -3,3 +3,5 @@ BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 HBENDS | exit 0 | 13 s | GATE HBENDS: PASS;
 HANDBOOK | exit 0 | 34 s | GATE HANDBOOK: PASS;
+HBPHONE | exit 0 | 148 s | GATE HBPHONE: PASS;
+EXTRA | exit 1
