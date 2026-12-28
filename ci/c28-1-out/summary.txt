@@ -33,3 +33,7 @@ DMGWIND   PASS   661.4 s
 GATE UNIFY: FAIL
 UNIFY     FAIL  1113.5 s
 == line 8 start 09:20:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+   line 8 exit 0 09:28:50
+GATE PILOTMATRIX: PASS
+PILOTMATRIX PASS   487.4 s
+== line 9 start 09:28:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
