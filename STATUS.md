@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T14:15:53Z
+2026-12-28T14:16:17Z
 RUNNING: idle
-QUEUE PLACES: 1 deform-cutms-2 RUNNING since 14:10Z (A0 REDS, Deform analysis, 51c0eba966, ~10 min, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 HOLD: idle, waiting for a job from A0 REDS / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-sz2core DONE (helpers 9 F + 19 M; joint summary ae7621bd7): FAIL; F 430/50/1 (481), M 436/43/0 (479); 19 gates differ; SIZECORE/SIZING on F only (SIZING NO VERDICT)
 - tmsplit-1 DONE (helper 27, 19ce3c25e): TERRAINMATCH FAIL/FAIL; only on V1: 'grass one's cells round a strip split' row; w18 strip p95 9.43->8.66, creased 130->51; w16/w17 same; HOME rows same
 - reds-b3node-1 DONE 19:13Z (A0 REDS, 7136ece73+): PASS 9 / FAIL 1 (PILOTPAGE (4): 'no page target', a page that never came up) / NO VERDICT 0
 - 20:37Z engmix-1 DROPPED (Engines heat: moved to WORKER-10 as engmix-1b); never started; worktrees removed
@@ -56,3 +55,4 @@ c28-2 DONE 10:02Z (A0 REDS release count, lines 1-9): PASS 7 / FAIL 1 (DMGSCAR 2
 deform-ws681h-rc-a DONE 12:48Z (A0 REDS, Deform H on the RC part A): STANDYIELD NO VERDICT (1800 s cap; -> ws681h-sy4); damage gates 17 PASS / 7 FAIL; DMGCERT, COMMITHYGIENE, ARMLOAD, FLATPOST PASS; JOINPARITY FAIL (the 3 base rogues) (d6826d5cee)
 ws681h-sy4 DONE 13:14Z (A0 REDS, STANDYIELD in 4 shards): COMMITHYGIENE PASS, build 0, STANDYIELD PASS (4 shards, 1506 s); run.sh exit 1 though its summary says DONE ALL PASS (c285625e22)
 deform-gwhy-2 DONE 14:09Z (A0 REDS, Deform analysis): DONE, builds 0/0, plain and diag rc 0, all 4 end hashes SAME (f6b9c90bd1)
+deform-cutms-2 DONE 14:15Z (A0 REDS, Deform analysis): DONE, builds 0/0, 3 runs rc 0 (35eaa8aba3)
