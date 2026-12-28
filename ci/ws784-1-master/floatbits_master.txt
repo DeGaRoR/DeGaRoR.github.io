@@ -1,1 +1,41 @@
 list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)
+    loaded: 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held)  scene #e3fd1268
+    loaded fly x 0.9909368913883547 y -1.0015068788025938 spec #a8664da0
+  ok    list:25 as loaded: the third and fourth builds are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 0.9478593699353359 / -1.0012024047522177 (one-step) | 0.9454206151557567 / -1.00118040880049 (one-step (moving -5.45e-3 m)) | 0.9465511694263111 / -1.0011906056506894 (fixpoint g 0.1718)  scene #67f653f0
+    edited fly x 0.9465511694263111 y -1.0011906056506894 spec #917f3b
+  FAIL  list:25 edited: the step stands on the canon
+  FAIL  list:25 edited: three walks to the same rows are the same bits (A/B 627, A/C 627 objects differ)
+list:4 Test copy: Cessna 172 floats (career)  (bugReports/cessnaFloatsWOrks.json)
+    loaded: 1.2272033007786634 / -1.0904224458240612 (held) | 1.2272033007786634 / -1.0904224458240612 (held) | 1.2272033007786634 / -1.0904224458240612 (held) | 1.2272033007786634 / -1.0904224458240612 (held)  scene #733d0f98
+    loaded fly x 1.2272033007786634 y -1.0904224458240612 spec #8eb99cc0
+  ok    list:4 as loaded: the third and fourth builds are the same bits (0 objects differ)
+    edited fltZ -0.22 -> -0.17: 1.1793233903818092 / -1.0904224458240612 (one-step) | 1.178042884921716 / -1.0904224458240612 (one-step (moving -8.43e-3 m)) | 1.1789067668134159 / -1.0904224458240612 (fixpoint g 0.0929)  scene #a052ea91
+    edited fly x 1.1789067668134159 y -1.0904224458240612 spec #4f7eaa2d
+  FAIL  list:4 edited: the step stands on the canon
+  FAIL  list:4 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+list:6 Twin busher floats 4b  (builds/candidates/Twin_busher_floats_4b.json)
+    loaded: 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held)  scene #32b0d053
+    loaded fly x 2.1180686965658224 y -0.870194767216104 spec #671ee906
+  ok    list:6 as loaded: the third and fourth builds are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 2.0465121248766223 / -0.870194767216104 (one-step) | 2.043703719507341 / -0.870194767216104 (one-step (moving -1.49e-2 m)) | 2.045382610472014 / -0.870194767216104 (one-step (moving -1.68e-3 m))  scene #f1f4f7a0
+    edited fly x 2.045382610472014 y -0.870194767216104 spec #7c8f612f
+  FAIL  list:6 edited: the step stands on the canon
+  FAIL  list:6 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)
+    loaded: 1.2084903852159634 / -0.4570503215517262 (one-step (moving 1.12e-2 m)) | 1.2067676690110822 / -0.4573535288071505 (one-step (moving 1.72e-3 m)) | 1.2064541557871107 / -0.45740870880946927 (fixpoint g 0.1540) | 1.2064541557871107 / -0.45740870880946927 (settled)  scene #98f2ffc5
+    loaded fly x 1.2064541557871107 y -0.45740870880946927 spec #99cb7184
+  FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+    edited fltZ 0 -> 0.05: 1.2064541557871107 / -0.45740870880946927 (not published again) | 1.2064541557871107 / -0.45740870880946927 (not published again) | 1.2064541557871107 / -0.45740870880946927 (not published again)  scene #98f2ffc5
+    edited fly x 1.2064541557871107 y -0.45740870880946927 spec #7d0f73cb
+  FAIL  list:27 edited: the step stands on the canon
+  ok    list:27 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:49 PA-18 floats, PA-18 chord  (builds/candidates/pa18_floats_chord160.json)
+    loaded: 1.482199144854475 / -0.9376865730235061 (held) | 1.482199144854475 / -0.9376865730235061 (held) | 1.482199144854475 / -0.9376865730235061 (held) | 1.482199144854475 / -0.9376865730235061 (held)  scene #983491c8
+    loaded fly x 1.482199144854475 y -0.9376865730235061 spec #30b04
+  ok    list:49 as loaded: the third and fourth builds are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 0.939980179266191 / -1.0011313396746369 (one-step) | 0.9356737303411173 / -1.0010924983596077 (one-step (moving -5.51e-3 m)) | 0.9368224024217242 / -1.0011028586204453 (fixpoint g 0.1725)  scene #ea5514de
+    edited fly x 0.9368224024217242 y -1.0011028586204453 spec #c60b6d18
+  FAIL  list:49 edited: the step stands on the canon
+  FAIL  list:49 edited: three walks to the same rows are the same bits (A/B 627, A/C 627 objects differ)
+list:33 Test copy: Twin busher 2  (tools/fixtures/test_copies/Twin_busher_floats_2.json)
