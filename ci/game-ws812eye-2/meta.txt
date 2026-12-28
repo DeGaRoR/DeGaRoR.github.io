@@ -1,0 +1,9 @@
+job game-ws812eye-2
+ref 8252731bcc8ebc6003055f8ee2f5675e0a4f52a8 -> 8252731bcc8ebc6003055f8ee2f5675e0a4f52a8
+start 2026-12-28T22:22:54Z
+nproc 4
+build 0
+cwd /workspace/wt-job-game-ws812eye-2
+cmd:
+W=$PWD; ID=game-ws812eye-2; O=$W/ci/$ID; X=$W/out-ws812eye-2; C=$W/ci/ws812eye-2-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/game/ws812eye-2 8252731bc, bash ci/ws812eye-2/run.sh \"$X\" as written, from the repo root, alone (one lane); out-$ID/ copied to ci/ws812eye-2-out/ (PNGs and JSONs included) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/ws812eye-2/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(grep -c " | exit " $X/summary.txt 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; rsync -a --delete $X/ $C/ 2>/dev/null || { rm -rf $C; cp -a $X $C; }; git add -f ci/ws812eye-2-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; rm -rf $C; cp -a $X $C; git add -f ci/ws812eye-2-out; git status --short | grep -vE "^\?\?|^A " | head -5
+HEADCHECK git rev-parse HEAD = 8252731bcc8ebc6003055f8ee2f5675e0a4f52a8 = the job's ref 8252731bcc8ebc6003055f8ee2f5675e0a4f52a8
