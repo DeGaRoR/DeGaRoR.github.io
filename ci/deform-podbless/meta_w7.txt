@@ -1,0 +1,1 @@
+job deform-podbless (* A0 REDS); ref 35df9a3a05620a91e0600c1683ae6a1bfefd5375 (claude/scratch-deform-podbless); fresh detached worktree, HEAD checked; from the repo root in a fresh login shell: bash ci_tools/deform-podbless/run.sh (read first, node only); WORKER-7 start 2026-12-28T10:56:25Z
