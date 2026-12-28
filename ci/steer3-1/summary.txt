@@ -1,1 +1,7 @@
-RUNNING since 2026-12-28T03:02:54Z - steer3-1 at [CLOUD] WORKER-9 on a6e554da1f2d4676a4a0826f27ce3ee32d8717cd
+RUNNING steer3-1
+JOB steer3-1
+HEAD a6e554da1f2d4676a4a0826f27ce3ee32d8717cd
+node v22.24.0 nproc 4 start 2026-12-28T03:02:56Z
+== verdicts
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
