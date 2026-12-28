@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T16:09:47Z (UTC)
+- updated: 2026-12-28T16:19:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - savecyc-1-6 (from * A0 REDS): RUNNING since 15:39Z on 3a17143c9 (bash ci_input/savecyc/job.sh ../ci/savecyc-1-6/res 6 6; ~3 h; progress pushed every 20 min)
-- last progress: 16:09Z: stand-2 (A0, timing job alone) next: savecyc-1-6 (the whole shard 6, 2 of ~17 cards) freezes at its card boundary and resumes after
-- queue: 0a. stand-2 (from * A0 REDS, first-objective, a timing job ALONE): bash ci/stand1/run2.sh on claude/ci/stand-2 008a9c127; out claude/ci-results-stand-2 (ci/stand-2-out/) - starts when savecyc-1-6's card in progress ends (~16:2xZ); savecyc-1-6 then FROZEN (SIGSTOP) until stand-2 ends (it is the whole shard 6, ~2.5 h left, not a sub-shard; job.sh cannot resume). A measurement, not a gate: run; the ms columns are this box's
-0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
+- running job: - stand-2 (from * A0 REDS, timing job alone): RUNNING since 16:2xZ on 008a9c127 (second attempt: the first built B without the merge - ddd254ac36 was not in W8's clone, run2.sh's merge failed - so W8 stopped it and fetched claude/engines-surf-2; B now 86cf3c5b0). savecyc-1-6 FROZEN (SIGSTOP) after card 3 @ 08998c30d, resumes after
+- last progress: 16:19Z: stand-2 sweeps running alone (A, then B)
+- queue: 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
