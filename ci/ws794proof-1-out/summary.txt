@@ -8,3 +8,4 @@ before_w7 | exit 0 | 258 s
 before_home | exit 0 | 259 s
 after tree b606fe783dfc7a20925dc251bbe29244264a3cf3
 CHECK_after | exit 0 | 0 s
+BUILD_after | exit 0 | 3 s
