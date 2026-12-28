@@ -2,3 +2,4 @@ build exit 0
 1) exit 0 start 2026-12-28T01:57:59Z end 2026-12-28T02:00:22Z: node tools/tw_probe.js --build twiniv --case stand,pivot,circuit
 2) exit 0 start 2026-12-28T02:00:24Z end 2026-12-28T02:01:08Z: node tools/tw_probe.js --build twiniv --case stand,pivot,circuit --cage s1Z=0.38,s1X=0.66
 3) exit 0 start 2026-12-28T02:01:11Z end 2026-12-28T02:01:54Z: node tools/tw_probe.js --build twiniv --case stand,pivot,circuit --cage s1Z=0.38,s1X=0.66,s2Steer=3
+4) exit 0 start 2026-12-28T02:01:56Z end 2026-12-28T02:02:06Z: node /workspace/out-planes-dartgear-1/ci/planes-dartgear-1/part4.js
