@@ -1,3 +1,5 @@
+READ ([CLOUD] WORKER-9): shard 3's 18 cards = the paused run's 17 + trailer_hull_classic_pylon.json from sub-shard 33 of 36 (fus STABLE (0/-) | cowl -, 1323 s). Sub-shard 33/36 flew 3 cards; the other two (ugly_bi.json, build_v8_twin-boom) were in the paused run too, with the same classes in both runs.
+
 savecyc-1 shard 3 of 6, read from TWO runs (REDS): the paused run's 17 cards (res_paused1/, summary_paused1.txt) + the missing card from sub-shard 33 of 36 (15:43:15Z), below. (The full re-run, STOPPED at 8 cards: res_rerun2/.)
 
 == the paused run's cards, word for word
