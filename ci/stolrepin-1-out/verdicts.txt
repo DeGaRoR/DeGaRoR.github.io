@@ -1,3 +1,4 @@
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 STOL | exit 0 | 311 s | GATE STOL: PASS;
+SKIS | exit 0 | 153 s | GATE SKIS: PASS;
