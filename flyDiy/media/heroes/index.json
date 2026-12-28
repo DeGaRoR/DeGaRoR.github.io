@@ -140,6 +140,10 @@
   "list:121": {
    "file": "builds/boatlab/fourBare.json",
    "blob": "4156f7adcc02339224d010c517a1b1ede6541654"
+  },
+  "list:50": {
+   "file": "builds/cessna172r_2026-12-26.json",
+   "blob": "6a85a7b212c9cab567c6bd63f25056f046dfab75"
   }
  }
 }
