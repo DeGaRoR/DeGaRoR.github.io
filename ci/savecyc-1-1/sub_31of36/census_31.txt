@@ -1,3 +1,5 @@
 shard 31/36: 3 of 105 cards
 builds/candidates/superpetrel_V4_2.json | fus STABLE (0/-) | cowl - | 637 s
 tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1005 s
+tools/fixtures/test_copies/superpetrel_V4_1.json | fus STABLE (0/-) | cowl - | 620 s
+CENSUS-END

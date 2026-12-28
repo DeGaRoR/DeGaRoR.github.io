@@ -1,4 +1,4 @@
-RUNNING savecyc-1-1: sub 31 of 36 (02:24:07)
+RUNNING savecyc-1-1: sub 31 of 36 ended 02:32:11: job.sh sub 31 exit 0 02:31:45
 -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked)
 -- WORKER-2: run as the six sub-shards of 36 that make shard 1 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 1 7 13 19 25 31; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-1/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.js cannot resume.
 
@@ -7,7 +7,7 @@ sub  7 of 36: DONE (3 cards)
 sub 13 of 36: DONE (3 cards)
 sub 19 of 36: DONE (3 cards)
 sub 25 of 36: DONE (3 cards)
-sub 31 of 36: running or cut (2 cards so far; shard 31/36: 3 of 105 cards)
+sub 31 of 36: DONE (3 cards)
 
 bugReports/cessnaFloatsWOrks.json | fus STABLE (0/-) | cowl - | 689 s
 builds/chinook_2026-09-21_corrected.json | fus STABLE (0/-) | cowl - | 526 s
@@ -26,3 +26,4 @@ tools/fixtures/test_copies/_bench_fixture_build.json | fus STABLE (0/-) | cowl -
 tools/fixtures/test_copies/ruckus_struts_2026-11-10.json | fus STABLE (0/-) | cowl - | 469 s
 builds/candidates/superpetrel_V4_2.json | fus STABLE (0/-) | cowl - | 637 s
 tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1005 s
+tools/fixtures/test_copies/superpetrel_V4_1.json | fus STABLE (0/-) | cowl - | 620 s
