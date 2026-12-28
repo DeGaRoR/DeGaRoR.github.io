@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T12:44:05Z (UTC)
+- updated: 2026-12-28T13:21:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws681h-rc-b (from * A0 REDS, Deform): RERUN from the start since 12:18Z on 55611f7de (three stopped runs kept)
-- last progress: 12:44Z: t28-7n DONE ALL PASS @ 4fc33d506 (ws681h-rc-b frozen ~70 s for it, resumed, now in its gates step); then deform-gwhy, deform-cutms
+- running job: - ws681h-rc-b (from * A0 REDS, Deform): the rerun FROM THE START since 12:18Z on 55611f7de (A0 13:2xZ: 'rerun from the start' = this run; three stopped runs kept). Its only break: frozen ~70 s (SIGSTOP 12:41-12:42Z) for t28-7n during its ARMLOAD,FLATPOST step (rc 0; their GATE lines in gates.txt are the verdict; W8 can rerun those two alone on request). Now in eqv (base 4/4 done 13:13Z)
+- last progress: 13:21Z: release jobs done (A0); Deform's queue: ws681h-rc-b (the from-the-start rerun, in eqv), then deform-gwhy, deform-cutms; a release job from A0 still goes first
 - queue: 02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc - STOPPED three times for release jobs (t28-3n @ a100ddd2a, world-iso-2 @ f4bee2273, t28-5n @ 405add64d); RERUN FROM THE START - RUNNING since 12:18Z
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
