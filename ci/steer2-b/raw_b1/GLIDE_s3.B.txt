@@ -1,0 +1,4 @@
+ok   NEAREST  sent to New Community Runway (24.2 km, out of reach) from 280 m over Jolene: left-hand at Jolene AFB 02/20, heading 204 deg, the glide flown 13.7: downwind 203 m, base 115 m, final 82 m; landed on the runway 722 m in (350 past the aim), 0.7 m off the centreline, sink 0.52 m/s, 640 m left (completed)
+ok   ARRIVES  the LS4-alike (no engine), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 9.8: burn 342 m, downwind 148 m, base 98 m, final 80 m; landed on the runway 538 m in (24 past the aim), 5.0 m off the centreline, sink 0.74 m/s, 1510 m left (completed); the arrival counts, the timed challenge done, the no-damage mission passes
+GATE GLIDE: PASS
+SHARD 3/4: 2 of 8 heavy jobs
