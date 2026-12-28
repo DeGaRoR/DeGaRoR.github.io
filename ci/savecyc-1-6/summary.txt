@@ -1,1 +1,1 @@
-RUNNING savecyc-1-6 (WORKER-8) since 2026-12-28T15:39:49Z
+RUNNING savecyc-1-6 (WORKER-8) - 0 of 105 cards done at 15:51Z (~11 min a card)
