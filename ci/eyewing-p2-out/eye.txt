@@ -1,3 +1,61 @@
 [17:10:05] eyewing-c172: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
 [17:10:05] eyewing-c172: SEEDED localStorage before the load: flydiy.wip (a failure must be retried without the seed)
 [17:10:05] eyewing-c172: load http://localhost:42255/flyDiy/index.html
+[17:11:21] eyewing-c172: boot gone after 75 s
+[17:11:22] eyewing-c172: PAGE_RIG ok
+[17:11:27] eyewing-c172: Go pressed (1 of 8)
+[17:11:33] eyewing-c172: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[17:11:49] eyewing-c172: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[17:12:07] eyewing-c172: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+[17:12:23] eyewing-c172: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: pavement:copy"}
+[17:13:28] eyewing-c172: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield Gravel"}
+[17:14:28] eyewing-c172: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+[17:15:12] eyewing-c172: the cover is up (96 s): {"up":true,"state":"loading","busy":true,"current":"uploading the textures 77 / 278"}
+[17:16:20] eyewing-c172: fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+[17:16:23] eyewing-c172: Go pressed (2 of 8), the cover up 106 s so far
+[17:16:35] eyewing-c172: fly check after press 2: sim t 0.06666666666666611 -> 0.11666666666666768, body fl2 mode-fly
+[17:17:29] eyewing-c172: flying; the aircraft (cgPos) at [-152.18,31.74,618.64]; in the chase frame true {"x":0,"y":0,"z":0.0252,"front":true,"dist":19.85}
+EYEPIC c172 {"mode":"cockpit","eye":[-1.857,0.704,0.18],"fw":[-1,-0.002,0],"box":[[-4.477,-0.98,-5.511],[3.577,1.766,5.511]],"inside":true,"nearest":[["Mesh",0],["Mesh",0],["Mesh",0],["Mesh",0],["Mesh",0],["craftStill",0]],"wing":"high","seat":{"seatX":0,"seatY":0.1,"noseGap":1.60175,"len":0.7003000000000001,"h":1.295481252249992,"seating":"side2"}}
+EYEPIC c172 picture eye_c172.png
+[17:18:14] eyewing-c172-lowwing: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[17:18:14] eyewing-c172-lowwing: SEEDED localStorage before the load: flydiy.wip (a failure must be retried without the seed)
+[17:18:14] eyewing-c172-lowwing: load http://localhost:34561/flyDiy/index.html
+[17:19:21] eyewing-c172-lowwing: boot gone after 67 s
+[17:19:22] eyewing-c172-lowwing: PAGE_RIG ok
+EYEPIC c172-lowwing mod low
+[17:19:32] eyewing-c172-lowwing: Go pressed (1 of 8)
+[17:19:38] eyewing-c172-lowwing: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground colour"}
+[17:19:54] eyewing-c172-lowwing: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[17:21:11] eyewing-c172-lowwing: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch block"}
+[17:21:28] eyewing-c172-lowwing: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: houses"}
+[17:22:23] eyewing-c172-lowwing: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+[17:23:06] eyewing-c172-lowwing: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"the world settling round the stand · 7 to build"}
+[17:24:44] eyewing-c172-lowwing: fly check after press 1: sim t -1 -> -1, body fl2 mode-fly rollShot
+[17:24:47] eyewing-c172-lowwing: Go pressed (2 of 8), the cover up 96 s so far
+[17:24:59] eyewing-c172-lowwing: fly check after press 2: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:25:02] eyewing-c172-lowwing: Go pressed (3 of 8), the cover up 96 s so far
+[17:25:14] eyewing-c172-lowwing: fly check after press 3: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:25:17] eyewing-c172-lowwing: Go pressed (4 of 8), the cover up 96 s so far
+[17:25:29] eyewing-c172-lowwing: fly check after press 4: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:25:32] eyewing-c172-lowwing: Go pressed (5 of 8), the cover up 96 s so far
+[17:25:42] eyewing-c172-lowwing: fly check after press 5: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:25:45] eyewing-c172-lowwing: Go pressed (6 of 8), the cover up 96 s so far
+[17:25:56] eyewing-c172-lowwing: fly check after press 6: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:25:59] eyewing-c172-lowwing: Go pressed (7 of 8), the cover up 96 s so far
+[17:26:10] eyewing-c172-lowwing: fly check after press 7: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:26:13] eyewing-c172-lowwing: Go pressed (8 of 8), the cover up 96 s so far
+[17:26:26] eyewing-c172-lowwing: fly check after press 8: sim t 0.03333333333333347 -> 0.03333333333333347, body fl2 mode-fly
+[17:26:31] eyewing-c172-lowwing: WHY {"boot":"gone","body":"fl2 mode-fly","holds":{"holdRender":false,"rollHold":false,"craftAway":0,"inGarage":false,"running":false},"uiHolds":[],"visibility":"visible","rafPerS":2,"rafByName":{"tick":6,"loop":2},"rendererFramesPerS":38,"aaRenderPerS":2,"simT":0.03333333333333347,"url":"http://localhost:34561/flyDiy/index.html","errors":[],"ageS":498}
+EYEPIC c172-lowwing FAIL page_rig: not flying after 8 Go presses, the cover up 96 s (the free eye would be inert)
+[17:26:35] eyewing-chinook-stol: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[17:26:35] eyewing-chinook-stol: SEEDED localStorage before the load: flydiy.wip (a failure must be retried without the seed)
+[17:26:35] eyewing-chinook-stol: load http://localhost:40427/flyDiy/index.html
+[17:27:39] eyewing-chinook-stol: boot gone after 64 s
+[17:27:40] eyewing-chinook-stol: PAGE_RIG ok
+[17:27:43] eyewing-chinook-stol: Go pressed (1 of 8)
+[17:27:49] eyewing-chinook-stol: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ring: its plane"}
+[17:28:05] eyewing-chinook-stol: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[17:29:22] eyewing-chinook-stol: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: materials: the map"}
+[17:29:55] eyewing-chinook-stol: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: Pacific Airfield Gravel"}
+[17:30:21] eyewing-chinook-stol: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"building the field 0 / 58"}
+[17:30:50] eyewing-chinook-stol: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"the world's pictures"}
