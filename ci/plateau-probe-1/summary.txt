@@ -1,1 +1,10 @@
-RUNNING plateau-probe-1 (started 19:30:30): claude/ci/plateau-probe-1 2a58a0151, PLATEAU_SOFT=1 bash ci/plateau-probe-1/run.sh "/workspace/wt-job-plateau-probe-1/out-plateau-probe-1" (no GPU here, as the job says), from the repo root, alone (one lane); out-plateau-probe-1/ copied to ci/plateau-probe-1-out/ (PNGs and JSONs included) and pushed after every gate
+plateau-probe-1 HEAD c0b2004b4ff91c3db663c4e8005f1a794dd660e2
+RAN plateau-probe-1
+PROBE | exit 0 --soft
+plateau_gamer.json
+plateau_gamer.txt
+plateau_retro.json
+plateau_retro.txt
+run.log
+summary.txt
+DONE plateau-probe-1
