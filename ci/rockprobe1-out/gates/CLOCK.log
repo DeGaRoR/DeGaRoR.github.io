@@ -1,0 +1,9 @@
+=== CLOCK ===
+780 checks
+GATE CLOCK: PASS
+
+──────── summary ────────
+CLOCK     PASS    11.2 s
+total             11.2 s
+
+BATTERY: PASS
