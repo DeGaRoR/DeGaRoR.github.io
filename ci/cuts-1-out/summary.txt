@@ -7,6 +7,8 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COVERBLOCKS | exit 1 | 919 s | GATE COVERBLOCKS: FAIL (4);
 COVER | exit 0 | 62 s | GATE COVER: PASS;
+COVERGROW | exit 0 | 552 s | GATE COVERGROW: PASS;
+COVERIDLE | exit 0 | 0 s | GATE COVERIDLE: PASS;
 == FAIL rows, word for word
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, without it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
