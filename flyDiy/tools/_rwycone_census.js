@@ -20,7 +20,7 @@ const L = require(path.join(T, '_taxiclear_lib.js'));
 const arg = (k, d) => { const a = process.argv.find(s => s.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
 const VARIANT = arg('variant', 'town'), ALL = process.argv.includes('--all');
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
-const PLANES = [['C172', 'builds/cessna172r_2026-11-08.json'], ['DC-3', 'builds/dc3_2026-10.json']];
+const PLANES = [['C172', 'builds/cessna172r_2026-11-08.json'], ['DC-3', 'builds/candidates/dc3_2026-10.json']];
 const perf = {};
 for (const [nm, f] of PLANES) {
   const def = C.buildGen(C.genMigrateSpec(LB.loadBuild(path.join(FD, f)).spec)), S = C.machineSheet ? C.machineSheet(def, {}) : null;

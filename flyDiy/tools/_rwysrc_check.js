@@ -21,7 +21,7 @@ const SHOW = process.argv.includes('--show'), SELF = process.argv.includes('--se
 const t0 = Date.now();
 if (SELF) process.env.FLYDIY_RWYSRC = 'old'; else delete process.env.FLYDIY_RWYSRC;
 
-const PLANES = [['C172', 'builds/cessna172r_2026-11-08.json'], ['DC-3', 'builds/dc3_2026-10.json']];
+const PLANES = [['C172', 'builds/cessna172r_2026-11-08.json'], ['DC-3', 'builds/candidates/dc3_2026-10.json']];
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } });
 const defs = {};
