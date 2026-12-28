@@ -1,12 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-27T23:55:06Z (UTC)
+- updated: 2026-12-28T01:19:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING since 16:36Z, in reds-tw-3's place; 33 gates on AFTER b99ce858f7 / BEFORE 4d9dceeeb9 + 5 circuits each + parked + band; full DERIVED last (--jobs=2)
-- last progress: 23:55Z: turnpads-5b DROPPED (A0: TOUR read in turnpads-2 STEP 6) @ 5626b6091; planes-piper-fl-1 on its lone retries (STANDYIELD AFTER FAIL again alone, the same 2 rows); savecyc-1 5/6 next after its DONE
+- last progress: 01:19Z: planes-piper-fl-1: ROUNDTRIP PASS alone on both trees (the reds were OOM kills); BEFORE NOSELEG running since 00:51Z, then BEFORE DERIVED if it ends by 06:30Z. Next: rockprobe1 (A0), then savecyc-1 5/6
 - queue: 0. planes-piper-fl-1 (from * Planes, for the 28 Dec release): RUNNING (see running job)
+0a. rockprobe1 (from * A0 REDS, World · rocks): bash ci/rockprobe1/run.sh "$PWD/out-rockprobe1" (59 gates one at a time, TREECRASH last) on claude/ci/rockprobe1 d3168cca3; out claude/ci-results-rockprobe1 (ci/rockprobe1-out/, pushed after every gate) - armed right after planes-piper-fl-1's DONE, before savecyc-1
 0b. savecyc-1 shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after planes-piper-fl-1 (reds-tw-3 STOPPED by REDS: count closed); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
