@@ -1,1 +1,10 @@
-RUNNING game-ws812eye-2 (started 22:22:54): claude/game/ws812eye-2 8252731bc, bash ci/ws812eye-2/run.sh "/workspace/wt-job-game-ws812eye-2/out-ws812eye-2" as written, from the repo root, alone (one lane); out-game-ws812eye-2/ copied to ci/ws812eye-2-out/ (PNGs and JSONs included) and pushed after every gate
+ws812eye-2 HEAD baedd55648c1ba43b4d0ca5074a6d3bab1a99e30
+RAN ws812eye-2
+tree 55ca88cca119e099a1cfc40e1e08eedfb0e859a0
+CHECK | exit 0 | 0 s
+BUILD | exit 0 | 3 s
+off_w20 | exit 0 | 249 s
+on_w20 | exit 0 | 238 s
+off_w7 | exit 0 | 240 s
+on_w7 | exit 0 | 236 s
+DONE ws812eye-2
