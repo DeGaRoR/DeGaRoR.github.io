@@ -7,6 +7,9 @@ tree B HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0 22:25:16Z
 L1 build A exit 0 22:25:20Z
 L2 build B exit 0 22:25:25Z
 L3 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad/w_st2A/flyDiy --b=/tmp/claude-0/s/877877209957/scratchpad/w_st2B/flyDiy --tier=core --ids=ROUTE,DESTTO,FLIGHTQ,ALTIPORT,GLIDE,SLOPE,ONEWAYLAND,MONOWHEEL,SAILPLANE,STRIPSURF,SOFTGROUND,PILOTACT,FINALCLEAR,PLAN,SPAWNSEAT,GEN,SPECFIX,JOINPARITY,GENPAIRS,SAVE,PARKED,FLEX,FLOATS,WATER --jobs=2 --out=/tmp/claude-0/s/877877209957/scratchpad/out_st2/ci/steer2-b/raw_b1 22:25:27Z
+NOTE: L3 alone would end after 07:45Z (7 of 39 runs at 23:55Z, 2 of 4 cores busy): L4, then A2 + L5 + L6 now run BESIDE L3 on the free cores; L3 runs on untouched (same process) 00:06:05Z
+L4 start: node tools/_steernew_check.js --shard=3/4 00:06:05Z
+L4 exit 0 00:14:45Z
 
 -- L3 steer_ident (A vs B, core, 24 ids) --
 ALTIPORT shard 0/4  identical  (exit 0, PASS)
@@ -16,6 +19,7 @@ ALTIPORT shard 2/4  identical  (exit 1, FAIL (2))
 DESTTO shard 0/3  identical  (exit 0, PASS)
 DESTTO shard 2/3  identical  (exit 0, PASS)
 FINALCLEAR  identical  (exit 0, PASS)
+DESTTO shard 1/3  identical  (exit null, no verdict)
   (no "steer_ident DONE" line yet)
 
 -- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --
@@ -25,5 +29,5 @@ FINALCLEAR  identical  (exit 0, PASS)
   not run yet
 
 -- L4 _steernew_check.js --shard=3/4 --
-  not run yet
+GATE STEERNEW [shard 3/4]: PASS
 
