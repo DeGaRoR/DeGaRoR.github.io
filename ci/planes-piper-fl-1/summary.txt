@@ -1,7 +1,7 @@
-RUNNING planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-28T01:27Z
+DONE planes-piper-fl-1 (WORKER-8, from * Planes; node only, own container, no helper) - updated 2026-12-28T01:59Z
 Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); each a fresh detached worktree, HEAD checked, cd flyDiy && node tools/build.js (never committed). Card: builds/player/pa28_cherokee_2026-12-04.json (list:109).
 
-== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 31 of 32 read on both trees
+== 1) GATES (node tools/run_gates.js --no-build --jobs=1 --only=<ID>, one at a time, short ones first) - 33 of 33 read on both trees
    gate             after        before       note / first failing line (after; before if only before)
    PLANELISTS       PASS         PASS         
    PLANEFICHE       PASS         PASS         
@@ -33,10 +33,10 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    MISSIONFEAS      FAIL         FAIL         red on BEFORE too: the same 2 FAIL rows on both (not the change). FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
    ROUNDTRIP        PASS         PASS          [verdict from the ALONE retry; the run(s) beside the other lane: GATE ROUNDTRIP: FAIL (1), a process killed (exit null, OOM)]
    STANDYIELD       FAIL         FAIL         red on BEFORE too: the same 2 FAIL rows on both (not the change). FAIL   list:128 twin_otter_v2_2026-12-24.json [raw]: parked 12 s from its spawn - 10746 yields, 0 breaks (first ENGL-MNTL (fus) at 3.02 s) [verdict from the ALONE retry; the run(s) beside the other lane: GATE STANDYIELD: FAIL (2), a process killed (exit null, OOM)]
-   ENGUNITS         PASS         not run yet  
+   ENGUNITS         PASS         DROPPED      BEFORE dropped: not in Planes' order and the job ended at Planes' drop of BEFORE DERIVED; AFTER ENGUNITS PASS
    NOSELEG          FAIL         PASS         RED ON AFTER ONLY. FAIL  KEPT  PA-28 Cherokee: opened again, the cowl's gear, to the bit (largest difference 2.22e-16 m; anchor 1) [verdict from the second run (run_gates_long, 3 h timeout); the first: CUT at run_gates' 1800 s timeout, no GATE line]
-   DERIVED          FAIL         running      FAIL list:27 Ultralight twin on floats (the full gate, 18 shards, run_gates --jobs=2; red if any shard is red) | AFTER: the Cherokee's own row list:109: ok; the red row is list:27 Ultralight twin on floats (its stand: the stick 0.04 mm apart on/off, layers [float access]) - the same plane was DERIVED's one red on reds-b4c-8's tree too (W8, 27 Dec)
-   totals: after PASS 27 / FAIL 6 | before PASS 27 / FAIL 4 / not run yet 1 / running 1
+   DERIVED          FAIL         DROPPED      FAIL list:27 Ultralight twin on floats (the full gate, 18 shards, run_gates --jobs=2; red if any shard is red) | AFTER: the Cherokee's own row list:109: ok; the red row is list:27 Ultralight twin on floats (its stand: the stick 0.04 mm apart on/off, layers [float access]) - the same plane was DERIVED's one red on reds-b4c-8's tree too (W8, 27 Dec)
+   totals: after PASS 27 / FAIL 6 | before PASS 27 / FAIL 4 / DROPPED 2
    ORDER since 20:0xZ (Planes: the ready is cut by 07:00Z): AFTER NOSELEG to its end -> BEFORE PARKED alone -> AFTER DERIVED (--jobs=2) -> STANDYIELD / ROUNDTRIP lone retries (both trees) -> BEFORE NOSELEG, then BEFORE DERIVED, each only if it can end by 06:30Z (else "BEFORE skipped (time)": master's verdicts are known from the release battery) -> BEFORE ENGUNITS (not in the order) if time. W8's card-alone DERIVED list:109 read was dropped for time.
    DERIVED: the full gate runs, --jobs=2 (Planes' cap), one tree at a time, through tools/run_gates_long.js (a copy of run_gates.js with only its per-gate timeout raised to 3 h; no gate touched). Its shards' own GATE lines are read; the card-alone row comes first as an early read.
 
@@ -64,3 +64,4 @@ Trees: AFTER = b99ce858f7 (claude/planes-piper-1), BEFORE = 4d9dceeeb9 (v2); eac
    BEFORE -> AFTER (km/h, m/s, m): min.V75 228.3->228.3 | min.Vmax 253.1->253.1 | min.LD 11.77->11.77 | min.roc 8.76->8.70 | min.TOgrass 127->129 | typ.V75 228.0->228.0 | typ.Vmax 252.9->252.9 | typ.LD 11.77->11.77 | typ.roc 8.45->8.39 | typ.TOgrass 132->133 | mtow.V75 220.8->220.8 | mtow.Vmax 248.3->248.3 | mtow.LD 11.77->11.77 | mtow.roc 4.54->4.54 | mtow.TOgrass 286->286
    (real_check --json cases[min|typ|mtow]; the card's mass and CG per case are in the band logs)
 
+DONE planes-piper-fl-1 (BEFORE DERIVED dropped by Planes)

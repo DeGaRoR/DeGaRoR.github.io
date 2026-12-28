@@ -1,9 +1,1 @@
-[run_gates] 0/18 jobs done · running DERIVED/0 30 s, DERIVED/1 30 s
-[run_gates] 0/18 jobs done · running DERIVED/0 60 s, DERIVED/1 60 s
-[run_gates] 0/18 jobs done · running DERIVED/0 90 s, DERIVED/1 90 s
-[run_gates] 0/18 jobs done · running DERIVED/0 120 s, DERIVED/1 120 s
-[run_gates] 0/18 jobs done · running DERIVED/0 150 s, DERIVED/1 150 s
-[run_gates] 0/18 jobs done · running DERIVED/0 180 s, DERIVED/1 180 s
-[run_gates] 0/18 jobs done · running DERIVED/0 210 s, DERIVED/1 210 s
-[run_gates] 0/18 jobs done · running DERIVED/0 240 s, DERIVED/1 240 s
-[run_gates] 0/18 jobs done · running DERIVED/0 270 s, DERIVED/1 270 s
+BEFORE dropped by Planes (2026-12-28T01:56Z, via A0): the optional BEFORE DERIVED was stopped at 2 of 18 shards (log kept as before_DERIVED_stopped.log); master's DERIVED is known from the release battery
