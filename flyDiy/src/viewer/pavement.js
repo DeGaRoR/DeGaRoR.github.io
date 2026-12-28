@@ -1297,7 +1297,7 @@ const PAVEMENT = (() => {
   // strip (WS-794: local vertices, a WHOLE-metre origin) and every untagged mesh never matches the tag: as before
   const EYE = { on: !(typeof location !== 'undefined' && /[?&]paveye=0(?:&|$)/.test(location.search || '')), cell: 512, tag: 0.25, set: new Set(), O: [NaN, NaN], snaps: 0, placed: 0 };
   const EYE_GLSL = `
-  { vec2 pvMt = modelMatrix[3].xz; if (abs(fract(pvMt.x) - 0.25) < 0.01 && abs(fract(pvMt.y) - 0.25) < 0.01) transformed.xz -= pvMt; }   // WS-812: an eye-origin mesh's own translation off`;
+  { vec2 pvMt = modelMatrix[3].xz; if (abs(fract(pvMt.x) - 0.25) < 0.001 && abs(fract(pvMt.y) - 0.25) < 0.001) transformed.xz -= pvMt; }   // WS-812: an eye-origin mesh's own translation off`;
   const GLSL = {};
   GLSL.vertex = `
 attribute vec4 aPav; attribute vec4 aPavK; attribute vec3 aPavT;
@@ -3634,7 +3634,35 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     if (u.pavEyeS !== S || !u.pavEyeSet || S.center.x !== u.pavEyeSet[0] || S.center.z !== u.pavEyeSet[1]) { u.pavEyeC0 = [S.center.x, S.center.z]; u.pavEyeS = S; }
     S.center.x = u.pavEyeC0[0] - ox; S.center.z = u.pavEyeC0[1] - oz; u.pavEyeSet = [S.center.x, S.center.z];
   }
-  // every frame, before the first pass: the eye's cell, every eye mesh at it (one value for every pass of the picture)
+  // THE TAG IS A CONVENTION (A0 28 Dec): every mesh drawn with the table program (or the depth copy's) stands at WHOLE METRES, or is
+  // an eye mesh (eyeAdd's, or the identity child of one: its depth copy) at the tag, or at the world's 0 before the first tick, its
+  // basis the identity. Anything else is red: a stray mesh at a quarter-metre fraction would be shifted by the chunk; one off whole
+  // metres is outside the law. Every pass of the scene (the generator's roads, the editor's strips and aprons, the player's edits).
+  // GATE PAVEMENT 18 asks it of a built scene, GATE STRIPINC of the island at load and after every edit
+  function eyeAudit(scene) {
+    const out = { n: 0, eye: 0, whole: 0, bad: [] };
+    if (!scene || !scene.traverse) return out;
+    scene.updateMatrixWorld(true);
+    const fr = v => v - Math.floor(v), isTag = v => Math.abs(fr(v) - EYE.tag) < 0.002;
+    scene.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      if (!ms.some(m => isTable(m) || (UNDER.mat && m === UNDER.mat))) return;
+      out.n++;
+      const E = o.matrixWorld.elements, x = E[12], z = E[14], name = (o.name || o.type) + ' at ' + x.toFixed(3) + ',' + z.toFixed(3);
+      const P = o.parent, eye = !!(o.userData.pavEye || (P && P.userData && P.userData.pavEye && o.matrix.equals(new o.matrix.constructor())));
+      const whole = fr(x) === 0 && fr(z) === 0, tagged = isTag(x) && isTag(z);
+      if (eye) { out.eye++;
+        let id = true; for (let i = 0; i < 12; i++) if (i % 4 !== 3 && E[i] !== (i % 5 ? 0 : 1)) id = false;
+        if (!id || E[13] !== 0) out.bad.push(name + ': an eye mesh turned, scaled or lifted (the chunk takes only x and z off)');
+        else if (!tagged && !(x === 0 && z === 0)) out.bad.push(name + ': an eye mesh off the tag');
+      } else if (!whole) out.bad.push(name + (tagged ? ': at the eye tag without being an eye mesh (the chunk would shift it)' : ': off whole metres'));
+      else out.whole++;
+    });
+    return out;
+  }
+  // every frame, before the first pass: the eye's cell, every eye mesh at it (one value for every pass of the picture). (The eye is
+  // the camera as worldUpdate finds it - the loop places the camera after: the origin lags a picture, harmless, any origin is exact)
   function eyeTick(eye) {
     if (!EYE.on || !EYE.set.size || !eye) return;
     const C = EYE.cell, ox = Math.floor(eye.x / C + 0.5) * C + EYE.tag, oz = Math.floor(eye.z / C + 0.5) * C + EYE.tag;
@@ -4020,7 +4048,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, EYE, eyeAdd, eyeTick, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, EYE, eyeAdd, eyeTick, eyeAudit, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

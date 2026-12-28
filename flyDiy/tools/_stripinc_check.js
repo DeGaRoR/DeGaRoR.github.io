@@ -107,6 +107,14 @@ const bad = [];
     if (i >= 0) EDITS.push({ what: 'a material polygon corner (' + L.material[i].id + ')', layer: 'material', i, mat: true, edit: e => { e.poly[0][0] += 3; },
       box: e => { let x0 = Infinity, z0 = Infinity, x1 = -Infinity, z1 = -Infinity; for (const q of e.poly) { x0 = Math.min(x0, q[0]); z0 = Math.min(z0, q[1]); x1 = Math.max(x1, q[0]); z1 = Math.max(z1, q[1]); } return { x0: x0 - 10, z0: z0 - 10, x1: x1 + 10, z1: z1 + 10 }; } }); }
   if (EDITS.length < 2) bad.push('only ' + EDITS.length + ' edits found near a strip on the shipped island: the gate compared too little');
+  // THE EYE ORIGIN'S CONVENTION (WS-812, A0 28 Dec): every pavement-program mesh at whole metres, or an eye mesh at the tag - at load
+  // and after every player edit below (pavement.js eyeAudit; the island's roads and aprons must be eye meshes)
+  const eyeAudit = (when, need) => { const PV = W.PAVEMENT, A = PV && PV.eyeAudit ? PV.eyeAudit(W.WORLD.scene) : null;
+    if (!A) { bad.push(when + ': no PAVEMENT.eyeAudit'); return; }
+    console.log('  the eye origin, ' + when + ': ' + A.n + ' pavement meshes, ' + A.eye + ' at the eye, ' + A.whole + ' at whole metres' + (A.bad.length ? ', ' + A.bad.length + ' RED' : ''));
+    for (const x of A.bad.slice(0, 6)) bad.push(when + ': ' + x);
+    if (need && PV.EYE.on && !A.eye) bad.push(when + ': no road or apron stands at the eye'); };
+  W.WORLD.worldUpdate([0, 30, 0]); eyeAudit('at load', true);
   let rec = rec0;
   for (const E of EDITS) {
     rec = JSON.parse(JSON.stringify(rec));
@@ -139,6 +147,7 @@ const bad = [];
     if (dInc.meshes !== dFull.meshes || dInc.objects !== dFull.objects) bad.push(E.what + ': ' + dInc.objects + ' objects (' + dInc.meshes + ' pavement) after the incremental repaint, ' + dFull.objects + ' (' + dFull.meshes + ') after the full one');
     for (const id of diff) bad.push(E.what + ': strip ' + id + ' differs from the full repaint (' + dInc.per[id] + ' / ' + dFull.per[id] + ') - ' + whyDiff(dInc, dFull, id));
     if (dFull.merged) bad.push(E.what + ': the full repaint merged the strips (' + dFull.merged + ')');
+    eyeAudit('after ' + E.what, false);
   }
   for (const b of bad) console.log('  FAIL ' + b);
   console.log('GATE STRIPINC: ' + (bad.length ? 'FAIL' : 'PASS'));
