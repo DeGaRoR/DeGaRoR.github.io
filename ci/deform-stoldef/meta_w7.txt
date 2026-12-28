@@ -1,0 +1,1 @@
+job deform-stoldef (* A0 REDS); ref 79788364102091c53e16ebe6ab18d5782ba1a470 (claude/scratch-deform-stoldef); fresh detached worktree, HEAD checked; from the repo root in a fresh login shell: bash ci_tools/deform-stoldef/run.sh (read first, node only); WORKER-7 start 2026-12-28T11:07:39Z
