@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-28T11:06:08Z
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CABINFIRST | exit 1 | 293 s | GATE CABINFIRST: FAIL;
+JOINPARITY | exit 1 | 185 s | GATE JOINPARITY: 1 FAIL;
 == FAIL rows, word for word
