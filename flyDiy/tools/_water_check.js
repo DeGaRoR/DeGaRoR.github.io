@@ -462,8 +462,19 @@ console.log('\n3. THE LAWS');
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
       // FLAT PARTS OUT (tree 2, A0 29 Dec): off by default; on, the airfield's four flat groups hidden in both capture paths and every road / pavement mesh FLAT
-      { const M = W.mirror, rp = src('src/viewer/render_premises.js');
-        verdict(M.premFlat === false && typeof M.premN === 'number'
+      { const M = W.mirror, rp = src('src/viewer/render_premises.js'), p0 = M.premFlat, n0 = M.premN;
+        // THE ON PATH, run: the flag on, a premises root with a marked group and a plain one, a non-premises group marked - only the first is hidden;
+        // the road and pavement kinds flip with the flag (merged ones are FLAT either way)
+        const g1 = { name: 'premises:ground', userData: { mirFlatOut: true }, visible: true }, g2 = { name: 'premises:houses', userData: {}, visible: true },
+          g3 = { name: 'x:ground', userData: { mirFlatOut: true }, visible: true }, sc = { children: [{ name: 'premises', children: [g1, g2] }, { name: 'other', children: [g3] }] }, hid = [];
+        let run = false;
+        try { M.premFlat = true; W.mirrorPremFlat(sc, hid);
+          const onK = ['road:12', 'pave:3', 'road:merged', 'pavement:merged', 'rail:1'].map(n => W.mirrorKind({ name: n, userData: {} }).flat);
+          M.premFlat = false; const offK = ['road:12', 'pave:3', 'road:merged', 'pavement:merged', 'rail:1'].map(n => W.mirrorKind({ name: n, userData: {} }).flat);
+          run = hid.length === 1 && hid[0] === g1 && g1.visible === false && g2.visible === true && g3.visible === true && M.premN === n0 + 1
+            && onK.join() === 'true,true,true,true,false' && offK.join() === 'false,false,true,true,false';
+        } finally { M.premFlat = p0; M.premN = n0; W.mirrorKind({ name: 'road:0', userData: {} }); }
+        verdict(run && p0 === false && typeof M.premN === 'number'
           && /MIR\.premFlat = \/\[\?&\]mirprem=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
           && (w.match(/if \(MIR\.premFlat\) mirrorPremFlat\(scene, hiddenObj\);/g) || []).length === 2
           && w.indexOf("const MIR_FLAT1 = /^(road:|pave:|pavement:)/; let MIR_FLAT = MIR_FLAT0, MIR_KIND = new WeakMap();") >= 0
