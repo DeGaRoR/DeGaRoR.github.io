@@ -9,3 +9,7 @@ GATE RWYTREES - the trees by the runways (core + full)
 GATE RWYTREES: PASS
 RWYTREES  PASS  2302.7 s
 == line 4 start 23:41:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+   line 4 exit 0 23:56:02
+GATE RADIALDIV: PASS
+RADIALDIV PASS   870.9 s
+== line 5 start 23:56:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
