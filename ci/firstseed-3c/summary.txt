@@ -1,0 +1,1 @@
+RUNNING firstseed-3c (started 15:14:44): claude/ci/firstseed-3c 6ee0ffebc, bash ci/firstseed-3c/run.sh "/workspace/wt-job-firstseed-3c/out-firstseed-3c" as written, from the repo root, alone (one lane); out-firstseed-3c/ copied to ci/firstseed-3c-out/ (PNGs and JSONs included) and pushed after every gate
