@@ -1,0 +1,1 @@
+RUNNING planes-dc3name-g2: started 2026-12-28T15:18:01Z on WORKER-7 (COMMITHYGIENE, build, then PLANELISTS, CANDIDATES, PLANEFICHE, MEDIA, PARKED one at a time; this file is replaced by run.sh's summary after the first gate)
