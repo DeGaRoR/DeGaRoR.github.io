@@ -41,6 +41,7 @@
     const B = W.BOOT, b = document.getElementById('bGo');
     if (!b || b.disabled || (B && (B.state !== 'gone' || (B.busy && B.busy())))) return;
     if (presses >= 8 || performance.now() - lastPress < 9000) return;
+    try { if (W.NEW_PLANE && W.NEW_PLANE.isOpen()) W.NEW_PLANE.close(); } catch (e) {}   // (A0 28 Dec: on a fresh profile the new-aeroplane list stayed open over the flight)
     b.click(); presses++; lastPress = performance.now();
   }, 1500);
 
@@ -115,7 +116,10 @@
   // the aeroplane's pose: hdg = the camera's yaw (atan2(dx, -dz), the sun's convention) - 90 deg (measured on the C172 at w15, 26 Dec: yaw(hdg 0) = 1.571, + 1)
   // the aeroplane by hand and still: manual, every throttle 0, the parking brake on (FLIGHT_PROBE.setManual, sim.ctl)
   function still() {
-    try { const F = P(); if (F.setManual && !F.manual()) F.setManual(true, 'api'); const c = F.sim().ctl; c.thr = 0; if (Array.isArray(c.eng)) for (const e of c.eng) if (e) e.thr = 0; c.brake = 1; } catch (e) {}
+    try { const F = P(); if (F.setManual && !F.manual()) F.setManual(true, 'api'); const c = F.sim().ctl; c.thr = 0; if (Array.isArray(c.eng)) for (const e of c.eng) if (e) e.thr = 0; c.brake = 1;
+      // (A0 28 Dec 22:2x: the hand's own lever was seeded at 38 % and wrote it back - the aeroplane rolled into the bushes: the hand takes it as it now is)
+      const I = F.input && F.input(); if (I && I.seed) I.seed(Object.assign({}, c, { thr: 0 }), { air: false });
+    } catch (e) {}
   }
   async function turnTo(yaw) {
     const s = P().sim(), c = s.cgPos(), x = c[0], z = c[2];
