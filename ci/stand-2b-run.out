@@ -1,2 +1,14 @@
 A fa6c719ad79da69d821111f37e1c8d104acfb21c (master 4d5ce1961a + ci)
 build A exit 0
+ceil (exit 0): stand builds/cessna172r_2026-11-08.json | world 9371 ms | 10 rows, 0 errors
+w17 gnd 14707.9 ceil {"n":117,"under":110,"total":2.291,"prem":null,"wear":null,"yMin":-1.019,"yMax":2.491,"box":[8.3,10.5]}
+w5 gnd 14040 ceil {"n":117,"under":104,"total":1.999,"prem":null,"wear":null,"yMin":-0.283,"yMax":3.162,"box":[11.7,7.7]}
+mk_sea gnd 15795 ceil {"n":117,"under":117,"total":13.251,"prem":null,"wear":null,"yMin":4.938,"yMax":6.815,"box":[9.8,9.2]}
+w10 gnd 15795 ceil {"n":117,"under":117,"total":9.684,"prem":null,"wear":null,"yMin":4.947,"yMax":6.81,"box":[9.1,9.8]}
+SEA gnd 13576.1 ceil {"n":117,"under":84,"total":6.342,"prem":null,"wear":null,"yMin":4.915,"yMax":6.835,"box":[9.3,9.4]}
+w16 gnd 2700 ceil {"n":117,"under":20,"total":0.757,"prem":null,"wear":null,"yMin":0.11,"yMax":2.47,"box":[8.3,11.3]}
+w21 gnd 840.4 ceil {"n":117,"under":6,"total":0.574,"prem":null,"wear":null,"yMin":0.237,"yMax":2.358,"box":[8.6,10.9]}
+w20 gnd 675 ceil {"n":117,"under":5,"total":0.437,"prem":null,"wear":null,"yMin":0.102,"yMax":2.669,"box":[8.6,10.9]}
+w8 gnd 405 ceil {"n":117,"under":3,"total":0.307,"prem":null,"wear":null,"yMin":0.183,"yMax":2.495,"box":[9.3,9.4]}
+w15 gnd 405 ceil {"n":117,"under":3,"total":0.284,"prem":null,"wear":null,"yMin":0.167,"yMax":2.503,"box":[12,8]}
+DONE
