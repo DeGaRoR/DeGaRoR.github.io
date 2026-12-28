@@ -1,0 +1,4 @@
+job solidsw15-1 (* A0 REDS); WORKER-4 own container, nproc 4, alone, no helper; no GPU; start 2026-12-28T05:09:00Z
+ref world/solidsw15 = 42d8608b21005a3f1b95fcdc4c8c972bd36d3d08, HEAD 42d8608b21005a3f1b95fcdc4c8c972bd36d3d08 (fresh detached worktree)
+cmd, from the worktree root: cd flyDiy && node tools/build.js && timeout 3600 node tools/perf/solids_w15.js --out /tmp/solids > ../solids.log 2>&1; echo "exit $?" >> ../solids.log
+start 2026-12-28T05:09:13Z end 2026-12-28T05:18:56Z

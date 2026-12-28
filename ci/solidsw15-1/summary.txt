@@ -1,1 +1,5 @@
-RUNNING solidsw15-1 (* A0 REDS, World, a reading) on WORKER-4 since 05:08Z
+SOLIDSW15-1 DONE (a reading, no verdict)
+ref world/solidsw15 = 42d8608b21005a3f1b95fcdc4c8c972bd36d3d08, HEAD 42d8608b21005a3f1b95fcdc4c8c972bd36d3d08 (fresh detached worktree)
+solids.log last line: exit 0
+2 file(s) /tmp/solids/solids_*.json pushed: solids_gamer.json solids_retro.json 
+solids.log is pushed whole; the build's own output is not in it (it goes to the console, as the command is written).
