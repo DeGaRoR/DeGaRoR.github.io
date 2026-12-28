@@ -27,3 +27,7 @@ FLOATDUP  PASS   176.4 s
 GATE PRECISE: PASS
 PRECISE   PASS   111.3 s
 == line 8 start 08:38:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HBPHONE
+   line 8 exit 0 08:40:59
+GATE HBPHONE: PASS
+HBPHONE   PASS   142.1 s
+== line 9 start 08:40:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOCONES
