@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T01:13:54Z (UTC)
+- updated: 2026-12-28T01:16:05Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T01:13:54Z deform-ws681w-b ended; standing by
+- last progress: 2026-12-28T01:16:05Z deform-ws681w-b DONE @3049247 (no probe crash; eqv 257 identical, 7 differ incl. 2 tilt rows)
 
 ## Queue (in order)
-RUNNING: deform-ws681w-b (* A0 REDS for Deform, Brutus-5: a355b6050, run_wb.sh from the root, ~1.5 h; node only) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 01:14Z 28 Dec).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -141,6 +141,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - deform-archab (* A0 REDS for Deform): DONE 20:39Z 27 Dec: ARCHETYPES 4 runs (G1, G1b on 5297af921; G2, G2b on ea0b30ebe): all four identical, shards 0, 1, 3 PASS, shard 2 FAIL (3): 'Caravan-alike: the circuit completes — null', 'Caravan-alike: full stop inside 700 s — FINAL at 700 s', 'Archaeopteryx-alike: the circuit completes — rejected-takeoff' -> claude/ci-results-deform-archab @3c9d338; worktrees removed
 - deform-mount5 first try (253a223c7): STOPPED 20:50Z by WORKER-6 (its own over-strict check); superseded by A0's corrected ref a74c60d3a (restarted 20:53Z)
 - deform-mount5 (* A0 REDS for Deform): DONE 22:48Z 27 Dec on a74c60d3a (restarted; DMGCERT out of its gates line): gates rc 0, 18 GATE lines all PASS (STANDYIELD x4, ENGUNITS, ENGUNITS-SELFTEST, MOUNT, MOUNTMATCH, GEN x4, DMGHULL, FLEET, FLEX x3, ULTRALIGHT); eqv 264 / 264 rows: identical 256, differ 8, all on the Twin Otter (list:128) and the Baron (list:126), the two the job allows -> claude/ci-results-deform-mount5 @86f6baf
+- deform-ws681w-b (* A0 REDS for Deform, Brutus-5): DONE 01:14Z 28 Dec on a355b6050: no probe crash (every step rc 0); careful seconds W vs base: DC-3 land 30 -> 5.4 s, T-RUEX land 30 -> 2.7 s, crash 29.8 -> 3.7 s; referee 15 of 17 IDENTICAL, cub/trunk25/1 differs at step 153, metal/nosein at step 14; eqv 264 / 264: identical 257, differ 7 (5 crash rows 'a little'; 2 tilt rows DIFF, 'NOT A CRASH: must be identical': list:129 beaver cert tilt, list:47 carbon_cub_ss raw tilt); row steps: 6 differ only after the base's first break, list:85 in that break's own frame -> claude/ci-results-deform-ws681w-b @3049247
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
