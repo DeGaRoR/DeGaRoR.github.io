@@ -293,8 +293,14 @@ if (want('9')) {
   const hashes = on => { const T = stage(); T.K.SLICE.on = on; const W = T.set(true); W.eye(10, 2.5, 0); for (let i = 0; i < 6; i++) { T.frame(); W.update(); } return NAMES.map(n => W.R[n].hash()); };
   const h0 = hashes(false), h1 = hashes(true);
   NAMES.forEach((n, i) => ok(h1[i].cells > 0 && h0[i].hash === h1[i].hash && h0[i].cells === h1[i].cells && !h1[i].making, n + ': standing, every whole cell the same, off and on', h0[i].cells + ' cells ' + h0[i].hash + ' / ' + h1[i].cells + ' ' + h1[i].hash));
-  const T = stage(); T.K.SLICE.on = true; const r = flight(T, { free: false, every: 1e9, v: 40, secs: 8, y: () => 3 }), W = r.W;
-  let i = 0; for (; i < 900; i++) { T.frame(); T.CK.ledger = true; W.update(); T.CK.ledger = false; if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+  // the same flight with the switch off (its wait and gap kept: SLICE.guard), then on - the sliced rings may not lag the whole ones
+  const fly = on => { const T = stage(); T.K.SLICE.on = on; T.K.SLICE.guard = true; const r = flight(T, { free: false, every: 1e9, v: 40, secs: 8, y: () => 3 }), W = r.W, st = NAMES.map(n => W.R[n].sliceStat());
+    let i = 0; for (; i < 900; i++) { T.frame(); T.CK.ledger = true; W.update(); T.CK.ledger = false; if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    return { T, W, st, i }; };
+  const OFF = fly(false), { T, W, i } = fly(true), ON = { st: NAMES.map(n => W.R[n].sliceStat()) };
+  for (const [k, n] of NAMES.entries()) { const a = OFF.st[k], b = ON.st[k];
+    ok(b.waitMax <= 1.5 * a.waitMax + 500 && b.gapMin >= Math.min(a.gapMin, 1e9) - 2, n + ': flown at 40 m/s on the ledger, the sliced cells wait no longer than the whole ones (x 1.5 + 0.5 s) and leave no nearer gap',
+      'whole: worst wait ' + a.waitMax + ' ms, nearest gap ' + a.gapMin + ' m; sliced: ' + b.waitMax + ' ms, ' + b.gapMin + ' m; settled after in ' + OFF.i + ' / ' + i + ' frames'); }
   const e = W.camera.position, TR = T.set(true); TR.eye(e.x, e.y, e.z); TR.update(); TR.update();
   for (const n of NAMES) { const q = against(drawn(T, W, n), drawn(T, TR, n)), h = W.R[n].hash(), st = W.R[n].sliceStat();
     ok(q.tot > 0 && q.miss === 0 && q.extra === 0 && !h.making, n + ': flown sliced at 40 m/s, then standing: nothing missing or extra, none in the making', 'miss ' + q.miss.toFixed(2) + ' of ' + q.tot.toFixed(0) + ', extra ' + q.extra + ', making ' + h.making + ', settled in ' + i + ' frames, worst wait ' + st.waitMax + ' ms, nearest gap ' + st.gapMin + ' m'); }
