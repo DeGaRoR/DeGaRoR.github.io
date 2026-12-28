@@ -1,0 +1,2 @@
+job stolprobe-1 (* A0 REDS, Pilot's STOL probe: a build, then the C172 and the STOL Cub from LINEUP's skip at mn_strip, 60 s each); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T14:31:50Z
+ref claude/ci/stolprobe-1 = bb2172f35d9ad621a16e376180459ba529997f9e, HEAD bb2172f35d9ad621a16e376180459ba529997f9e (fresh detached worktree); cmd from the repo root: bash ci/stolprobe-1/run.sh "$PWD/out-stolprobe-1"; its out copied whole to ci/stolprobe-1-out/

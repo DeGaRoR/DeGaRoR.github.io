@@ -1,1 +1,1 @@
-QUEUED stolprobe-1 (* A0 REDS, node, ~2 min) on WORKER-4 since 14:24Z: right after fseed2 and fseed2-rc. Ref claude/ci/stolprobe-1 = bb2172f35d (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/stolprobe-1/run.sh "$PWD/out-stolprobe-1"; its out pushed to ci/stolprobe-1-out/. Own container, no helper.
+RUNNING stolprobe-1 (* A0 REDS) on WORKER-4 since 14:32Z; its out lands in ci/stolprobe-1-out/ after every gate
