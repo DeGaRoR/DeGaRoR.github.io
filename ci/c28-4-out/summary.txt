@@ -21,3 +21,8 @@ CLOUD     PASS   978.8 s
 GATE CABINFAR: PASS
 CABINFAR  PASS   759.7 s
 == line 6 start 08:46:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 6 exit 0 08:57:09
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   624.8 s
+== line 7 start 08:57:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
