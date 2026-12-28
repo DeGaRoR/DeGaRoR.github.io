@@ -1,1 +1,9 @@
-RUNNING water-imptrees-1n (WORKER-6) since 2026-12-28T20:06:16Z
+RUNNING water-imptrees-1n
+JOB water-imptrees-1n
+HEAD a1090aff7600e54658fd7672e93842beec40e887
+node v22.24.0 nproc 4 start 2026-12-28T20:06:19Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+WATER | exit 1 | 9 s | GATE WATER: FAIL (1);
+== FAIL rows, word for word
