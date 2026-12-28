@@ -1,0 +1,9 @@
+  BAD C172 w4 calm: [+hdg (down 21.1 %)] stol k 1.1 Vr 24 | off at 24.1 m/s (1.10 Vs) in 101 m, 15 m in 1421 m | CROSSWIND | TOUCH {"t":2.7,"V":32.7} | FALL {"t":1.3,"h":-27.7,"by":0.43} | over the tops: record 1.5 m (at 167), canopy map 0.4 m (at 234) | stol-takeoff: short-field take-off: the normal run (244 m at 1.25 Vs) does not fit the 206 m it may use - full flap, full power on the brakes, off at 24.0 m/s (1.1 Vs), 147 m of run
+  BAD Jodel w20 calm: [+hdg (down 0.4 %)] plenty k 1.4 Vr 25.5 | off at 25.2 m/s (1.39 Vs) in 288 m, 15 m in 444 m | CROSSWIND | FALL {"t":14.9,"h":39.7,"by":0.3} | LEVEL {"t":16.2,"h":37.6} | over the tops: record 1.4 m (at 309), canopy map 1.4 m (at 309)
+  FAIL C172 w4 calm: A. touched again 2.7 s after the lift-off at 32.7 m/s
+  FAIL C172 w4 calm: B. the height fell 0.43 m at -27.7 m, 1.3 s after the lift-off
+  FAIL Jodel w20 calm: B. the height fell 0.3 m at 39.7 m, 14.9 s after the lift-off
+  FAIL Jodel w20 calm: C. levelled off at 37.6 m, 16.2 s after the lift-off (under 0.5 m in 4 s)
+(440 s) [shard 2/24]
+GATE LIFTOFF: FAIL (4)
+SHARD 2/24: 8 of 191 heavy jobs
