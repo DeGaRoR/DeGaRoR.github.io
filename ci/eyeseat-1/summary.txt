@@ -1,7 +1,9 @@
-RUNNING (2 log lines) eyeseat-1
+RUNNING (4 log lines) eyeseat-1
 HEAD c61d25c830cf47f47e46ba5d086c0b41e1469422
 build: build d8cda2b08469 (575 named inputs), 3236 ms (build exit 0)
-eyeseat.log (2 lines), its last 40:
+eyeseat.log (4 lines), its last 40:
 EYESEAT {"build":"builds/cub_2026-09-20_corrected.json","A":{"mode":"cockpit","local":[-1.462,0.531,0],"cgDist":0.508},"occ":true,"C":{"clear":2,"of":300,"blockers":["out:Mesh<Group:o1.00 x157 (e.g. out:Mesh<Group:o1.00@0.47)","back:Mesh<Mesh:t1.00 x79 (e.g. back:Mesh<Mesh:t1.00@0.54m from the eye)","out:craftStill<Group:o1.00 x37 (e.g. out:craftStill<Group:o1.00@0.43)","out:propDisc<Group:t1.00 x
 EYESEAT {"build":"builds/cessna172r_2026-11-08.json","A":{"mode":"cockpit","local":[-1.857,0.704,0.18],"cgDist":0.496},"occ":true,"C":{"clear":0,"of":300,"blockers":["out:Mesh<Group:o1.00 x187 (e.g. out:Mesh<Group:o1.00@0.51)","back:Mesh<Mesh:t1.00 x68 (e.g. back:Mesh<Mesh:t1.00@0.96m from the eye)","out:craftStill<Group:o1.00 x28 (e.g. out:craftStill<Group:o1.00@0.39)","out:propDisc<Group:t1.00 x
-json: tmp_eye_seat_cessna172r_2026-11-08.json tmp_eye_seat_cub_2026-09-20_corrected.json 
+EYESEAT {"build":"builds/player/twin_otter_v2_2026-12-24.json","A":{"mode":"cockpit","local":[-1.751,1.089,0.39],"cgDist":2.733},"occ":true,"C":{"clear":1,"of":300,"blockers":["out:Mesh<Group:o1.00 x181 (e.g. out:Mesh<Group:o1.00@0.36)","back:Mesh<Mesh:t1.00 x83 (e.g. back:Mesh<Mesh:t1.00@0.93m from the eye)","out:craftStill<Group:o1.00 x35 (e.g. out:craftStill<Group:o1.00@0.70)"]},"B1":{"mode":"c
+EYESEAT {"build":"builds/candidates/dc3_2026-10.json","A":{"mode":"cockpit","local":[-4.067,0.696,0.5],"cgDist":4.468},"occ":true,"C":{"clear":0,"of":300,"blockers":["out:Mesh<Group:o1.00 x208 (e.g. out:Mesh<Group:o1.00@0.51)","back:Mesh<Mesh:t1.00 x91 (e.g. back:Mesh<Mesh:t1.00@1.29m from the eye)","out:Mesh<Group:t1.00 x1 (e.g. out:Mesh<Group:t1.00@0.76)"]},"B1":{"mode":"cockpit","local":[-4.067
+json: tmp_eye_seat_cessna172r_2026-11-08.json tmp_eye_seat_cub_2026-09-20_corrected.json tmp_eye_seat_dc3_2026-10.json tmp_eye_seat_twin_otter_v2_2026-12-24.json 

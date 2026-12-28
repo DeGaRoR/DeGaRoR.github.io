@@ -1,0 +1,4 @@
+frozen at 12:45:43Z for glare2-c (SIGSTOP; no timing in eyeseat)
+thawed at 12:51:25Z (SIGCONT)
+frozen again at 12:51:38Z for glare2-c's extra (WORKER-5's run)
+thawed at 12:51:57Z
