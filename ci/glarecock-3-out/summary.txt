@@ -1,1 +1,8 @@
-RUNNING since 2026-12-28T19:20:45Z (WORKER-5)
+glarecock-3 HEAD c27749fb1a1d0fc7439621bce9eec8dfc093c783
+RAN glarecock-3
+CHECK | exit 0
+STRINGS_A | exit 0
+GLARESTRINGS: PASS (161 strings compiled, page A)
+STRINGS_B | exit 0
+GLARESTRINGS: PASS (161 strings compiled, page B)
+DONE glarecock-3

@@ -1,0 +1,1212 @@
+{
+ "page": "A",
+ "plane": "C172",
+ "gpu": "stand-in",
+ "stills": {
+  "runway_as_game": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "runway_no_glare": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "runway_no_bloom": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "runway_no_rays": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "runway_plain": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "climb_as_game": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "climb_no_glare": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "climb_no_bloom": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "climb_no_rays": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "climb_plain": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  }
+ },
+ "diffs": {
+  "runway_as_game vs runway_no_glare": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "runway_as_game vs runway_no_bloom": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "runway_as_game vs runway_no_rays": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "runway_as_game vs runway_plain": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "climb_as_game vs climb_no_glare": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "climb_as_game vs climb_no_bloom": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "climb_as_game vs climb_no_rays": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "climb_as_game vs climb_plain": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  }
+ },
+ "notes": [],
+ "rows0": {
+  "glare": "on",
+  "bloom": "soft",
+  "rays": 1,
+  "preset": "gamer"
+ },
+ "skip": {
+  "ok": true
+ },
+ "tie": {
+  "a": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "b": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "dw": 0,
+  "dg": 0,
+  "sign": 1,
+  "offset": 0,
+  "noseAz": 180,
+  "targetGridAz": 180
+ },
+ "cands": [
+  {
+   "date": "2026-06-21",
+   "utc": 70000,
+   "el": 8,
+   "az": 0,
+   "dAz": 1
+  }
+ ],
+ "hourRunway": {
+  "probe": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "date": "2026-06-21",
+  "utc": 70000,
+  "el": 8,
+  "az": 0,
+  "dAz": 1
+ },
+ "paused": {
+  "mode": "cockpit",
+  "l": [
+   0,
+   0,
+   0
+  ],
+  "f": [
+   0,
+   0,
+   1
+  ],
+  "agl": 120,
+  "bear": 0,
+  "sunUp": 8,
+  "breaks": 0,
+  "ndc": [
+   0,
+   0,
+   true
+  ],
+  "vis": 1,
+  "rays": 1,
+  "lum": 1,
+  "I": 1,
+  "roundSun": 200,
+  "control": {
+   "px": 0,
+   "mx": 0
+  },
+  "glare": "on",
+  "bloom": "soft",
+  "preset": "gamer",
+  "px": 5000,
+  "mx": 9,
+  "share": 0.01,
+  "nearSun": 0.9,
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "sun": [
+   0,
+   0
+  ],
+  "png": ""
+ },
+ "climbProbe": {
+  "mode": "cockpit",
+  "l": [
+   0,
+   0,
+   0
+  ],
+  "f": [
+   0,
+   0,
+   1
+  ],
+  "agl": 120,
+  "bear": 0,
+  "sunUp": 8,
+  "breaks": 0,
+  "ndc": [
+   0,
+   0,
+   true
+  ],
+  "vis": 1,
+  "rays": 1,
+  "lum": 1,
+  "I": 1,
+  "roundSun": 200,
+  "control": {
+   "px": 0,
+   "mx": 0
+  },
+  "glare": "on",
+  "bloom": "soft",
+  "preset": "gamer",
+  "px": 5000,
+  "mx": 9,
+  "share": 0.01,
+  "nearSun": 0.9,
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "sun": [
+   0,
+   0
+  ],
+  "png": ""
+ },
+ "hourClimb": {
+  "kept": true,
+  "probe": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  }
+ }
+}
