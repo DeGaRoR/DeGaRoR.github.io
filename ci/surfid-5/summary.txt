@@ -56,3 +56,4 @@ GND off:builds/cessna172r_2026-11-08.json | glide read 237/1992, ground read 382
 GND off:builds/cub_2026-09-20_corrected.json | glide read 141/473, ground read 150/669 (nodes read a frame, after/before; INFO)
 GND shed:builds/candidates/dc3_2026-10.json | shed read 351/352 (nodes read a frame, after/before; INFO)
 GND shed:builds/cessna172r_2026-11-08.json | shed read 389/389 (nodes read a frame, after/before; INFO)
+NEG low5: doctored (0.05 m low) + marker low5
