@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash ci/liftoff-13s/run.sh "$PWD/out-liftoff-13s-d" "18 19 20 21 22 23"
 out: ci/liftoff-13s-d-out/ = out-liftoff-13s-d/ copied after every step; ci/liftoff-13s-d/summary.txt = its summary.txt
+NOTE: started BESIDE liftoff-5's last steps (its 4 --show --compare shards, then the w14 trees), not alone: A0 asked for this job FIRST ('the verdict before midnight'), and liftoff-5 was not stopped unasked. LIFTOFF judges no wall clock; each shard has the script's own 7200 s timeout.
