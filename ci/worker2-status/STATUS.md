@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 04:44Z
+# WORKER-2 status, 2026-12-28 05:35Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1223,6 +1223,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 02:32 DONE savecyc-1-1: all 18 cards fus STABLE; 3 cowl cards cowl STABLE; none other, no errors (shard 1's cards via its 6 sub-shards of 36). savecyc-1-2 STARTED 02:32 the same way; ETA about 06:30 UTC
 - 03:34 savecyc-1-2: subs 2 and 8 DONE (6 cards); pass 2 (subs 14, 20) running
 - 04:44 savecyc-1-2: subs 2, 8, 14, 20 DONE (12 cards); pass 3 (subs 26, 32) running; ETA about 05:50 UTC
+- 05:35 DONE savecyc-1-2: 18 cards,  3 cowl STABLE; 18 fus STABLE;== every card not STABLE, or with an error;; not-STABLE list: 0. Queue EMPTY
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1231,6 +1232,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| savecyc-1-2 | 05:35 | end | DONE savecyc-1 shard 2 of 6; -- JOB savecyc-1 shard 2 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six sub-shards of 36 that make shard 2 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 2 8 14 20 26 32; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-2/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.j |
 | surfid-3 | 23:45 | end | A f1ebd122b4f30de46d336cd2e207240b224781a7; B d33acdc92add8539aa7f694afcf668b2d31b4bf0; build A exit 0; build B exit 0; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME mut null synBoxes undefined boxDecisive undefined wall 39.942 s; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME mut null synBoxes undefined boxDecisive undefined wall 66.064 s; IDENTITY REAL: IDENTICAL (exit 0) - REAL SUMMARY IDENTICAL 163 probes, 2158245 answers / answers on a premises surface |
 | surfid-2 | 23:21 | end | A 0067729ec0c8d4a8a326b08e13634ace7d260e31; B d33acdc92add8539aa7f694afcf668b2d31b4bf0; build A exit 0; build B exit 0; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME wall 38.137 s; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME wall 62.152 s; IDENTITY REAL: IDENTICAL (exit 0) - REAL SUMMARY IDENTICAL 163 probes, 2158245 answers / answers on a premises surface 349912, on a shoulder 0 / info A {"aerodromes":[["w2","strip",5,1757.8,15],["xw_rough","strip",6,10 |
 | glareseat-1 | 23:17 | end | DONE glareseat-1: GATE ASSETS: PASS GATE ATMO: PASS GATE CABINFAR: PASS GATE COMMITHYGIENE: PASS GATE GAUGECULL: PASS GATE GLARESEAT: PASS GATE LIGHT: PASS GATE SUNHZ: PASS; -- JOB glareseat-1 (A0 REDS for World; moved from W4): claude/ready/glareseat-1 at b523ed346cba899b57130f5d53f3b8a1ed8076a2 (master for the FAIL reruns: d33acdc92add8539aa7f694afcf668b2d31b4bf0); a fresh detached worktree, HEAD checked, COMMITHYGIENE BEFORE the build, built (never committed); HEAD b523ed346cba899b57130f5d53f3b8a1ed8076a2 (checked = b523ed346cba899b57130f5d53f3b8a1ed8076a2; git rev-parse the remote tip of c |
