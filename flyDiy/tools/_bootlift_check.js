@@ -132,6 +132,20 @@ async function child(which) {
     out.end = { state: W.BOOT.state, ready: L.some(e => e.k === 'ready'), fails: L.filter(e => e.k === 'fail').map(e => e.reason), steps: L.filter(e => e.k === 'step').map(e => e.id), vS: Math.round(P.clock.t / 1000),
       endMs: W.performance && W.performance.now ? Math.round(W.performance.now() - W.BOOT.opt.t0) : null };
     out.log = L.slice(-40).map(e => [e.t, e.k, e.id || e.reason || e.ms || ''].join(':'));
+  } else if (which === 'settle') {
+    // WS-790 PROBE (REDS 28 Dec: no ruling before "which idle condition fails in node"), NOT a row of the gate (never in its
+    // list): as the boot reaches 'world' its timeout goes to 10 virtual min, so settle (worldAtRest) runs to ITS OWN end - rest,
+    // the 1500-update cap or its 45 s - and its ledger (window.FLYDIY_WORLD_SETTLE: why, held by streamer, the last look each
+    // owed work at, the end counts) says which streamer kept the world from resting
+    await P.until(() => reached(W, 'world'), V_MAX);
+    if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = 600000;
+    const t0 = W.performance.now(); let armed = W.BOOT ? W.BOOT._watchArmed : 0; out.trace = [];
+    await P.until(() => { const B = W.BOOT;
+      if (B._watchArmed !== armed) { armed = B._watchArmed; const tn = W.performance.now(); out.trace.push([Math.round(tn - B.opt.t0), B.current && B.current.id, B.state]); }
+      return !!W.FLYDIY_WORLD_SETTLE || B.state === 'gone'; }, V_MAX);
+    out.settleMs = Math.round(W.performance.now() - t0);
+    out.settle = W.FLYDIY_WORLD_SETTLE || null;
+    out.bootState = W.BOOT.state;
   } else if (which === 'under') {
     const ok = await P.until(() => W.BOOT && W.BOOT.state === 'loading' && W.BOOT.set === 'garage' && W.BOOT.current && W.BOOT.current.id === 'world', V_MAX);
     const d = W.document, n0 = trips(W).length;
