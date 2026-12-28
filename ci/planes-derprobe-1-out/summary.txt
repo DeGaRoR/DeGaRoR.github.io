@@ -1,1 +1,14 @@
-RUNNING planes-derprobe-1 on WORKER-7 since 16:39:06
+DONE planes-derprobe-1 (b47993edd9 = master 4d5ce1961a + flyDiy/ci_input/planes-derprobe/, WS-784; a read-only probe; 16:38-16:44Z 28 Dec, alone on the box; job.sh rc 0; exit.txt: build 0, probe 0; 0 OOM kills; build never committed). probe.txt ends 'PROBE DONE'; its comparison lines, word for word:
+  == list:27 Ultralight twin on floats  builds/candidates/build_v7_ultralight_2026-09-05_floats.json  derived keys: engOn engFree engMount engAim engNacAt engNacOver  loaded engNacAt 0.28
+  ### engNacAt -> 0.15   (slider end ON 0.15, OFF 0.15; plain built at 0.15)
+  crewSeq 120 floatSeq 124 seqNow 127  P.engNacAt 0.15
+  crewSeq 198 floatSeq 202 seqNow 205  P.engNacAt 0.15
+  PLAIN: P.engNacAt 0.15  crewSeq 222 floatSeq 214
+  PLAIN2: P.engNacAt 0.15  crewSeq 239 floatSeq 231
+  PLAIN vs PLAIN2 (noise): 617 (first @0)   ON vs OFF: 617 (first @0)
+  ### engNacAt -> 0.42   (slider end ON 0.42000000000000004, OFF 0.42000000000000004; plain built at 0.42000000000000004)
+  crewSeq 301 floatSeq 293 seqNow 301  P.engNacAt 0.42000000000000004
+  crewSeq 365 floatSeq 357 seqNow 365  P.engNacAt 0.42000000000000004
+  PLAIN: P.engNacAt 0.42000000000000004  crewSeq 382 floatSeq 374
+  PLAIN2: P.engNacAt 0.42000000000000004  crewSeq 399 floatSeq 391
+  PLAIN vs PLAIN2 (noise): 617 (first @0)   ON vs OFF: 617 (first @0)
