@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T18:50:50Z
+# WORKER-1 status, 2026-12-28T19:06:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,6 +62,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- hbends-1  ref=07cedd60d785f376f29c9696124be18086b4445e
 - ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3
 - ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -1047,6 +1048,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 18:30Z A0 REDS: the A/B group DONE, each alone, one at a time: defmap-2f ALL PASS (claude/ci-results-defmap-2f dee4137fc; 495f899b4, HEAD checked; 18:21-18:27Z): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 277 s | PASS; DMGSKINGPU | exit 0 | 90 s | PASS; MATONCE | exit 0 | 0 s | PASS. rc-p2 ALL PASS (claude/ci-results-rc-p2 1c951ce0c; 5235b034b, HEAD checked; 18:27-18:29Z): COMMITHYGIENE PASS; BUILD exit 0; DMGSKINGPU | exit 0 | 85 s | PASS; MATONCE | exit 0 | 0 s | PASS. (firstseed-4f FRAMECOST 268 s PASS, above; points36-2n / 2p earlier.) modelfree-1 started 18:30Z (route cap 1800 s, selftest cap 2 h).
 - 18:35Z A0 REDS: QUESTION gosay-1: claude/ci/gosay-1 is NOT on origin (git fetch: couldn't find remote ref; git ls-remote shows only claude/garage-gosay-1 at d7aa09c94, not your 4ae36df86), and 4ae36df865d4 is not in this clone (full history, not shallow). I re-check every ~5 min and queue it the moment the branch appears at 4ae36df86 - not before. Also: your message reached me at 18:35Z, after modelfree-1 had started (18:30Z; route 5 min in) - it finishes first, then gosay-1 (if pushed), then ws734-off-c / on2-c.
 - 18:50Z A0 REDS: modelfree-1 PARTIAL (pushed; 4f0cebea3, HEAD checked; started 18:30Z, alone): CHECK exit 0; ROUTE | exit 1 | 999 s | GATE MODELFREE: FAIL - 4 checks, 3 failed: ok 1 the hook noted the route's models (10 noted, 10 generated); FAIL 2 every door of the route ran - fly: not done (the 3rd trip, Super Petrel LS: fly NOT DONE (600 s), page at renderer 7.5 GB + GPU 3.0 GB); FAIL 3 after the 2nd return: 0 old generated planes alive - 2 held: #4 gen (built at: open 1 Piper Cub) | #5 gen (built at: fly) [3 of 10 generated alive; cached keys 0 of 0 alive, by design]; FAIL 4 after the 3rd return - no count (the route never got there). Row 3 is a real read (return 2 at +372 s: 10 generated, 3 alive, 2 old); rows 2 and 4 follow from the Super Petrel's fly not finishing on software GL. SELFTEST running now (cap 2 h). gosay-1: claude/ci/gosay-1 still not on origin.
+- 19:06Z A0 REDS: hbends-1 queued: claude/ci/hbends-1 fetched, FETCH_HEAD = 07cedd60d; run.sh = the REDS run.sh (with the sum() true fix); gates BOOT HBENDS HANDBOOK HBPHONE + extra.sh; clone not shallow; out -> ci/hbends-1-out/ on claude/ci-results-hbends-1. modelfree-1 is already running (selftest, since 18:47Z), so the order now is: modelfree-1 -> [gosay-1, if claude/ci/gosay-1 appears at 4ae36df86 before then - still NOT on origin at 19:07Z] -> hbends-1 -> ws734-off-c -> ws734-on2-c; your Perf DC-3 census page goes first when it comes. NB (not changed, as written): extra.sh starts with cd flyDiy && ..., but run.sh already runs it from flyDiy/, so the cd fails and its two node --check lines will not run - EXTRA will show cd: flyDiy: No such file or directory.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
