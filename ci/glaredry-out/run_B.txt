@@ -1,0 +1,3 @@
+[16:45:58] glare-slot-B: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[16:45:58] glare-slot-B: SEEDED localStorage before the load: flydiy.wip, flydiy.route (a failure must be retried without the seed)
+[16:45:58] glare-slot-B: load http://localhost:37473/flyDiy/index.html?gfx=medium
