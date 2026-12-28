@@ -123,6 +123,15 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
         for (const [b0, b1] of EB) { const c = cand.filter(v => v.d >= b0 && v.d < b1); for (let j = 0; j < 12 && c.length; j++) EV.push(c[Math.floor(j * c.length / 12)]); }
         const PV = W.PAVEMENT; S.eye = { on: !!(PV && PV.EYE && PV.EYE.on), meshes: [...new Set(cand.map(v => v.m.name))].slice(0, 12), tagged: cand.filter(v => v.tag).length, cand: cand.length, picked: EV.length,
           origin: PV && PV.EYE ? PV.EYE.O : null, eye: [+ep.x.toFixed(2), +ep.z.toFixed(2)] }; }
+      // DRAWN? (A0: "the taxiway and apron drawn, main view, shadow and mirror"): node draws nothing, but three calls onBeforeRender
+      // for every object it draws in a render() (after its frustum test) and onBeforeShadow for a shadow caster - counted per camera
+      // over the recorded pictures, for every road / apron mesh (both legs: paveye=0 has no eye set) and the --obj strip mesh
+      const DRAWN = new Map(), drawKey = c => c === cam ? 'main' : (c && (c.name || c.type) || '?') + (c && c.isOrthographicCamera ? ':ortho' : '');
+      if (EYEM || OBJ) { const sc = W.WORLD && W.WORLD.scene, list = [];
+        if (sc) sc.traverse(o => { const nm = String(o.name || ''); if (o.isMesh && (/^(road|pave):/.test(nm) || (OM && S.obj && nm === S.obj.name) || (o.parent && /^(road|pave):/.test(String(o.parent.name || ''))))) list.push(o); });
+        for (const o of list) { const rec = { main: 0, other: {}, shadow: 0 }; DRAWN.set(o, rec); const b0 = o.onBeforeRender, s0 = o.onBeforeShadow;
+          o.onBeforeRender = function (r, s, c, g, m, gr) { const k = drawKey(c); if (k === 'main') rec.main++; else rec.other[k] = (rec.other[k] || 0) + 1; return b0.apply(this, arguments); };
+          o.onBeforeShadow = function () { rec.shadow++; return s0 ? s0.apply(this, arguments) : undefined; }; } }
       let prev = null;
       for (let i = 0; i < N; i++) {
         await P.frames(1);
@@ -173,6 +182,10 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       S.wobble = {}; for (const [n, B] of Object.entries(BK)) S.wobble[n] = { rows: B.rows, aglMax: B.aglMax, phases: B.phases,
         at: DS.map((d, k) => ({ d, res32: st(B.res32[k]), res32obj: OM ? st(B.res32obj[k]) : null, step64: st(B.res64step[k]) })) };
       S.phaseEnd = phase();
+      if (DRAWN.size) S.drawn = [...DRAWN].map(([o, r]) => ({ name: o.name + (o.parent && /^(road|pave):/.test(String(o.parent.name || '')) ? ' (child of ' + o.parent.name + ')' : ''), frustumCulled: o.frustumCulled, visible: o.visible, main: r.main, other: r.other, shadow: r.shadow, of: S.rows })).slice(0, 16);
+      if (S.obj && OM) { const o = [...DRAWN.keys()].find(q => q.name === S.obj.name); if (o) { const E = o.matrixWorld.elements; S.obj.placed = E[12] === o.position.x && E[14] === o.position.z;
+        S.obj.inView = new W.THREE.Frustum().setFromProjectionMatrix(new W.THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse)).intersectsObject(o);
+        S.obj.frozen = o.matrixWorldAutoUpdate === false; } }
       if (EYEM) {
         S.eye.res32 = EB.map(([b0, b1], k) => ({ band: b0 + '-' + b1 + ' m', res32: st(eyeRes[k]) }));
         // (b) THE CELL CROSSING through the game's own eyeTick: the eye put 0.05 m either side of the nearest 512 m edge (x), the
@@ -180,11 +193,17 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
         // (must be the same: no jump), the culling sphere's world centre the same, the frustum still holds the mesh; then the eye
         // truly moved 0.1 m across the edge (f32 step vs f64 step). The eye's own tick restored after
         const PV = W.PAVEMENT, EY = PV && PV.EYE;
+        // (ws812eye-1's lesson: the roads group is FROZEN - matrixWorldAutoUpdate off - so an origin that moves m.position may never reach
+        // matrixWorld, the matrix the GPU and the culling read. LIVE, after the game's own frames: every eye mesh's matrixWorld translation
+        // against EYE.O, its children's too, and three's frustum test with the game camera - the very test the renderer culls by)
+        if (EY && EY.on && EY.set.size) { const fr0 = new W.THREE.Frustum().setFromProjectionMatrix(new W.THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+          S.eye.live = [...EY.set].slice(0, 8).map(m => { const E = m.matrixWorld.elements; return { name: m.name, pos: [m.position.x, m.position.z], mw: [E[12], E[14]], placed: E[12] === EY.O[0] && E[14] === EY.O[1],
+            kidsPlaced: m.children.map(c => c.matrixWorld.elements[12] === EY.O[0] && c.matrixWorld.elements[14] === EY.O[1]), frustumCulled: m.frustumCulled, inView: fr0.intersectsObject(m) }; }); }
         if (EY && EY.on && EY.set.size && EV.length) {
           cam.updateMatrixWorld(true); const V = cam.matrixWorldInverse.elements.slice(), Pm = cam.projectionMatrix.elements.slice(), ep = cam.position.clone(), C = EY.cell;
           const edge = (Math.floor(ep.x / C + 0.5) + 0.5) * C, ms = [...new Set(EV.map(v => v.m))].filter(m => EY.set.has(m));
           const at = x => { PV.eyeTick({ x, y: ep.y, z: ep.z }); for (const m of ms) m.updateMatrixWorld(true);
-            return { O: EY.O.slice(), pics: EV.map(v => projEye(v, V, Pm)), cw: ms.map(m => { const s = m.geometry.boundingSphere; return s ? [s.center.x + m.position.x, s.center.z + m.position.z] : null; }) }; };
+            return { O: EY.O.slice(), placed: ms.every(m => m.matrixWorld.elements[12] === EY.O[0] && m.matrixWorld.elements[14] === EY.O[1]), pics: EV.map(v => projEye(v, V, Pm)), cw: ms.map(m => { const s = m.geometry.boundingSphere; return s ? [s.center.x + m.position.x, s.center.z + m.position.z] : null; }) }; };
           const A = at(edge - 0.05), B = at(edge + 0.05), snaps0 = EY.snaps;
           const fr = new W.THREE.Frustum().setFromProjectionMatrix(new W.THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
           let jump = 0; A.pics.forEach((p, i) => { jump = Math.max(jump, Math.hypot(p[0] - B.pics[i][0], p[1] - B.pics[i][1])); });
@@ -196,7 +215,7 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
           at(edge - 0.05); const pA = EV.map(v => projEye(v, VA, Pm)); at(edge + 0.05); const pB = EV.map(v => projEye(v, VB, Pm));
           let moveRes = 0; EV.forEach((v, i) => { const a = proj64(v.p, VA, Pm), b = proj64(v.p, VB, Pm); moveRes = Math.max(moveRes, Math.hypot(pB[i][0] - pA[i][0] - (b[0] - a[0]), pB[i][1] - pA[i][1] - (b[1] - a[1]))); });
           PV.eyeTick(ep); for (const m of ms) m.updateMatrixWorld(true);
-          S.eye.cross = { edge, originA: A.O, originB: B.O, snapped: A.O[0] !== B.O[0], meshes: ms.length, jumpPx: +jump.toPrecision(3), sphereMoveM: +cmove.toPrecision(3), inView, moveResPx: +moveRes.toPrecision(3), snaps: EY.snaps - snaps0 };
+          S.eye.cross = { edge, originA: A.O, originB: B.O, snapped: A.O[0] !== B.O[0], placedA: A.placed, placedB: B.placed, meshes: ms.length, jumpPx: +jump.toPrecision(3), sphereMoveM: +cmove.toPrecision(3), inView, moveResPx: +moveRes.toPrecision(3), snaps: EY.snaps - snaps0 };
         }
         // the programs: every linked vertex program with the eye chunk, and the chunk's place (after begin_vertex's transformed, before project_vertex)
         try { const R = W.FLYDIY_RENDERER, gl = R.getContext(), progs = (R.info && R.info.programs) || [];
