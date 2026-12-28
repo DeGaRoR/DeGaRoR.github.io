@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T19:14:32Z (UTC)
+- updated: 2026-12-28T19:33:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: bootlift-hard-1 (alone)
-- last progress: 2026-12-28T19:14:32Z grassfoot-1-built DECLINED (it pushes built files: the user's brief says never); bootlift-hard-1 running
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T19:33:19Z bootlift-hard-1 ended; holding
 
 ## Queue (in order)
-RUNNING: bootlift-hard-1 (1942e0e9b, COMMITHYGIENE + build + BOOTLIFT alone, ~25-50 min) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1, grassfoot-1 already DONE.)
+RUNNING: bootlift-hard-1 (1942e0e9b, BOOTLIFT) -> water-yield-1n (1040c14c8, tree 2: COMMITHYGIENE + build + 5 gates + extra, ~1 h) -> then HOLDING for World-rocks' job. (grassfoot-1-built DECLINED: built files; hulleye-1, eyewing-1, grassfoot-1 already DONE.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
