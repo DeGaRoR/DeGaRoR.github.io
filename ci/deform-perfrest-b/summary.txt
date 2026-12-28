@@ -1,12 +1,14 @@
-RUNNING deform-perfrest-b on WORKER-4, 15:55Z; run.sh's summary so far (ci/deform-perfrest-b-out/summary.txt):
-RUNNING deform-perfrest-b
+run.sh exit 1; its summary word for word (also ci/deform-perfrest-b-out/summary.txt):
+DONE ALL PASS deform-perfrest-b
 JOB deform-perfrest-b
 HEAD 9db38c841c0ea5fb5abbefd87f662c58e00d1005
 node v22.23.5 nproc 4 start 2026-12-28T14:47:47Z
+end 2026-12-28T16:04:11Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 SIMWORKER-EDGES | exit 0 | 1745 s | GATE SIMWORKER-EDGES: PASS;
 SIMWORKER-PAGE | exit 0 | 1228 s | GATE SIMWORKER-PAGE: PASS;
 SIMWORKER-PLACE | exit 0 | 1064 s | GATE SIMWORKER-PLACE: PASS;
+SIMWORKER-FLOAT | exit 0 | 543 s | GATE SIMWORKER-FLOAT: PASS;
 == FAIL rows, word for word

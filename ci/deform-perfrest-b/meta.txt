@@ -1,2 +1,3 @@
 job deform-perfrest-b (* A0 REDS, Deform: COMMITHYGIENE, build, SIMWORKER-EDGES -PAGE -PLACE -FLOAT each alone); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T14:47:29Z
 ref claude/ci/deform-perfrest-b = 9db38c841c0ea5fb5abbefd87f662c58e00d1005, HEAD 9db38c841c0ea5fb5abbefd87f662c58e00d1005 (fresh detached worktree); cmd from the repo root: bash ci/deform-perfrest-b/run.sh "$PWD/out-deform-perfrest-b"; its out copied whole to ci/deform-perfrest-b-out/
+run.sh exit 1 start 2026-12-28T14:47:47Z end 2026-12-28T16:04:11Z; kernel kills 0
