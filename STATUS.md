@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T18:11:08Z (UTC)
+- updated: 2026-12-28T19:05:18Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws785-2 (from * A0 REDS): RUNNING (COMMITHYGIENE, build done; LINEUP LABEND TESTFIELD TAXICLEAR TAKEOFF each alone); then ws785-5, ws772-3, ws785-2b; savecyc-1-6 FROZEN throughout
-- last progress: 18:11Z: ws785-4 DONE @ 321422e4a; ws785-2 running; then ws785-5, ws772-3 (replaces ws772-2), ws785-2b; then savecyc
-- queue: 0a1. ws785-5 (from * A0 REDS, airfields): bash ci/ws785-5/run.sh on claude/ci/ws785-5 2a2931442; out claude/ci-results-ws785-5 - after ws785-2
-0a2. ws772-3 (from * A0 REDS for * Planes · seaplanes; REPLACES ws772-2, which never started): job3.sh on claude/ci-input-ws772-3 162d259b1; out claude/ci-results-ws772-3
+- running job: - ws772-3 (from * A0 REDS for * Planes · seaplanes): RUNNING since 19:0xZ on 162d259b1 (job3.sh: build 0, pageprobe running); then ws785-2b; savecyc-1-6 FROZEN
+- last progress: 19:05Z: ws785-2 DONE @ 47bebe351 (LINEUP, LABEND red; the rest PASS); ws785-5 DONE @ 28ef20b8d; ws772-3 running; then ws785-2b, then savecyc
+- queue: 0a2. ws772-3 [RUNNING since 19:0xZ] (from * A0 REDS for * Planes · seaplanes; REPLACES ws772-2, which never started): job3.sh on claude/ci-input-ws772-3 162d259b1; out claude/ci-results-ws772-3
 0a3. ws785-2b (from * A0 REDS, airfields, the owner's candidate 3): COMMITHYGIENE + build + LINEUP LABEND TESTFIELD TAXICLEAR TAKEOFF on claude/ci/ws785-2b 8ddd6725e; out claude/ci-results-ws785-2b
      (savecyc-1-6 stays FROZEN for all three; then it resumes, then the chain)
 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
@@ -157,6 +156,8 @@
 - ws772-1 (from * A0 REDS for * Planes · seaplanes) DONE 17:55Z @ 7ba3b4aab on 3eb69049a: build 0, survey 0 (21 boat/floatplane cards, the water start; read-only), ALL DONE; savecyc-1-6 frozen for it
 - ws785-4 (from * A0 REDS) DONE 18:0xZ @ 321422e4a on a080ce423: BUILD/WAYS after exit 0, master worktree 4d5ce1961a, BUILD/WAYS before exit 0, RAN
 - ws772-2 (from * A0 REDS): REPLACED by ws772-3 before it started (A0); nothing ran
+- ws785-2 (from * A0 REDS, airfields) DONE 19:0xZ @ 47bebe351 on cd362a908: COMMITHYGIENE PASS, build 0; LINEUP FAIL (2) (jolene HOME cub: stand to roll 259 s > 190 s), LABEND FAIL (cub:3.0 b and cub:1.6 b: the roll starts 109 m short of the far end), TESTFIELD PASS, TAXICLEAR PASS (4 shards; KNOWN rows only), TAKEOFF PASS
+- ws785-5 (from * A0 REDS, airfields) DONE 19:0xZ @ 28ef20b8d on 2a2931442: BUILD after 0, WAYS after 0, RAN
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
