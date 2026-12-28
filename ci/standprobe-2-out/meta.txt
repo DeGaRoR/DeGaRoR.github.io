@@ -1,4 +1,4 @@
 JOB standprobe-2 (* A0 REDS for Engines, WS-768 part 1: not timing); out claude/ci-results-standprobe-2, ci/standprobe-2-out/
 start 2026-12-28T19:50:40Z; RUNNING
 fresh detached worktree at 9bbda1743f96cb5935498b515c013b23f749a631, HEAD 9bbda1743f96cb5935498b515c013b23f749a631; from its root: bash ci/standprobe2/run.sh $PWD/ci/standprobe-2-out (its own build; nothing committed by WORKER-5)
-nproc 4; 15 GB, no swap; node v22.23.5; alone (load before start: 1.19 1.54 1.58)
+nproc 4; 15 GB, no swap; node v22.23.5; alone (load before start: 1.72 1.51 1.52)
