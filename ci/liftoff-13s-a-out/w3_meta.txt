@@ -1,3 +1,4 @@
 19:51:08 fresh detached worktree /workspace/wt-liftoff-13s-a HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262; out: claude/ci-results-liftoff-13s-a, files under ci/liftoff-13s-a-out/
 19:51:08 cmd from the root: SELFTEST=1 bash ci/liftoff-13s/run.sh "$PWD/out-liftoff-13s-a" "0 1 2 3 4 5" (read first: build never committed, run.sh puts flyDiy back with git checkout; each shard alone in a row)
 20:35:50 run.sh exit 0; tree after: 0 changed paths under flyDiy/ (0 = put back)
+20:36:01 worktree removed
