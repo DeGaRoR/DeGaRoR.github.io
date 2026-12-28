@@ -1,4 +1,4 @@
-PLANES-DC3NAME-G1: both sides run, OPENORDER rerun alone still to come (it runs after pickmeasure-1, A0's job). Not DONE yet.
+PLANES-DC3NAME-G1 DONE: the branch = master on all 20 gates. PASS 18 on both sides, FAIL 2 on both (DERIVED, MISSIONFEAS) with the same FAIL rows; nothing only on the branch, nothing only on master.
 B (branch side) 4924952b14a0822a65e423278adb6cd5d4eae62b, build exit 0, gates exit 1 (17:15:48Z - 20:34:02Z)
 M (master side) e1957d192a46e09ff299bcc73bb32e49b884e126, build exit 0, gates exit 1 (20:34:32Z - 23:45:59Z)
 cmd per side: node tools/build.js; node tools/run_gates.js --no-build --only=<the 20 gates> --jobs=2  (logs gates_B.log, gates_M.log)
@@ -18,7 +18,9 @@ ENGINEDIALS    PASS | PASS
 ENGUNITS       PASS | PASS
 LIVERYFRAME    PASS | PASS
 MISSIONFEAS    FAIL (2) | FAIL (2)
-OPENORDER      NO VERDICT so far | NO VERDICT so far: shards 1-3 PASS on each side, shard 0 OOM-killed on each side (B pid 2013, M pid 29622, ~7.5 GB each; two OPENORDER shards do not fit in 15 GB at once). Rerun alone (--jobs=1) on both sides pending.
+OPENORDER      PASS | PASS, from the rerun alone. In the 20-gate run shards 1-3 passed on each side and shard 0 was OOM-killed on each side (B pid 2013, M pid 29622, ~7.5 GB each; two OPENORDER shards do not fit in 15 GB at once). Rerun alone, --jobs=1 (one unsharded process), fresh build on each side:
+                 a first rerun with the gate's 1800 s cap was cut at 1800 s on side B (ETIMEDOUT, no GATE line; gates_B_openorder_rerun_capped.log) and stopped on side M before its gate began;
+                 then uncapped (an untracked copy of run_gates.js, cap 10800 s, never committed): B 'GATE OPENORDER: PASS' 2676.4 s (00:27:12Z-01:11:48Z), M 'GATE OPENORDER: PASS' 2710.2 s (01:12:10Z-01:57:20Z), 0 kills; its one row on both: 'PASS a card that states no strut pillar flies no bracing.strutAt, whatever was open before (68 visits)'
 STICKERFIT     PASS | PASS
 TAILSKIN       PASS | PASS
 TIPROW         PASS | PASS
@@ -34,4 +36,6 @@ Rows on both sides (5):
   MISSIONFEAS  FAIL 3d ...and stops on the stand  (923.8 m)
 Rows only on the branch: (none)
 Rows only on master: (none)
-So far the branch = master on all 19 gates with a verdict. DERIVED shard 6 has no verdict on either side (cut at 1800 s); its gate is FAIL on both from other shards, so it was not rerun.
+The branch = master on all 20 gates. DERIVED shard 6 has no verdict on either side (cut at 1800 s); its gate is FAIL on both from other shards, so it was not rerun.
+
+DONE planes-dc3name-g1
