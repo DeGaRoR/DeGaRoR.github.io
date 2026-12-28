@@ -1,0 +1,17 @@
+=== CARDFUZZ ===
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+  ok     THE CORE DOOR (cardRead): never throws, a refusal says why, an opened card builds with a finite mass and plain prototypes, Object.prototype clean [14 refused, 147 opened (16 with values reset)]
+  ok     THE GARAGE’S DOOR: no throw out of the import, a refused file leaves the autosave and the slots byte for byte, an opened one stands with a finite mass [14 refused, 147 opened]
+  ok     no opened file makes the record writer refuse the autosave (a non-finite value let past the door: the stand would hold a plane no reload brings back)
+  ok     A GENERATOR THAT THROWS on the file: the trial build refuses it with one message; the stand, the autosave and the slots untouched
+  info   41.1 s
+  info   the old door: 32 autosaves refused by the record writer (a non-finite value let in)
+  selftest the door without the card contract: red (ok) - 6 failures, e.g. rows cabin.canopy.wsCurve controls.flap.span fuselage.postGap fuselage.windRun engines.0.place.dy prop.spinner.dia = "abc": opened, the stand’s mass is NaN; rows cargo.kg controls.aileron.span fuselage.tailW fuselage.crownSide prop.blades wings.0.chord = [1,2]: opened, the stand’s plane throws (Cannot read properties of undefined (reading '0'))
+  selftest a throwing generator on the old door (no trial build): red (ok) - the stand now holds the file’s plane (the next autosave writes a plane that throws)
+GATE CARDFUZZ: PASS
+
+──────── summary ────────
+CARDFUZZ  PASS    52.5 s
+total             52.5 s
+
+BATTERY: PASS

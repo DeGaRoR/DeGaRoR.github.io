@@ -21,3 +21,5 @@ DRAGPAUSE | exit 0 | 354 s | GATE DRAGPAUSE: no whole build under a held hand; t
 JOINPARITY | exit 1 | 182 s | GATE JOINPARITY: 1 FAIL;
 SAVE | exit 0 | 1 s | GATE SAVE: PASS;
 CARDFUTURE | exit 0 | 3 s | GATE CARDFUTURE: PASS;
+CARDFUZZ | exit 0 | 52 s | GATE CARDFUZZ: PASS;
+CARDESC | exit 0 | 1 s | GATE CARDESC: PASS;

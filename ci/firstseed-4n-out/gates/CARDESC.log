@@ -1,0 +1,16 @@
+=== CARDESC ===
+GATE CARDESC - a card’s text is text
+  ok     every page file (178): a card’s text joined to markup goes through an esc (19 of the game’s own words listed)
+  ok     markup in the logbook, the plaque, the bench (10 paths of a stored result) and the banner comes out as letters
+  selftest red (ok) the logbook’s esc taken out
+  selftest red (ok) the plaque’s esc taken out
+  selftest red (ok) the bench’s copy taken out (10 of 10 paths)
+  selftest red (ok) the bench’s header line unescaped
+  selftest red (ok) a name joined bare in a new line of the Fleet
+GATE CARDESC: PASS
+
+──────── summary ────────
+CARDESC   PASS     0.7 s
+total              0.7 s
+
+BATTERY: PASS
