@@ -1,0 +1,3 @@
+build 0
+wingflex 1
+designcheck 0
