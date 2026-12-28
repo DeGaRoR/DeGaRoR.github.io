@@ -30,3 +30,11 @@ SHARD 20/24 | exit 1 | 1946 s | GATE LIFTOFF: FAIL (4) | SHARD 20/24: 8 of 191 h
   [20]   FAIL Jodel mn_strip along+3: B. the height fell 0.31 m at -0.6 m, 6.1 s after the lift-off
   [20]   FAIL Jodel mn_strip along+3: C. levelled off at 18 m, 19.8 s after the lift-off (under 0.5 m in 4 s)
   [20]   FAIL DC-3 w15 mid-strip hold: F. did not roll and said nothing - LINEUP
+SHARD 21/24 | exit 1 | 845 s | GATE LIFTOFF: FAIL (7) | SHARD 21/24: 8 of 191 heavy jobs
+  [21]   FAIL C172 w9 x4: A. touched again 2.6 s after the lift-off at 33.6 m/s
+  [21]   FAIL Jodel mn_strip along-3: A. touched again 1.1 s after the lift-off at 18.9 m/s
+  [21]   FAIL Jodel mn_strip along-3: B. the height fell 0.3 m at 0 m, 5 s after the lift-off
+  [21]   FAIL Jodel mn_strip along-3: C. levelled off at 17.8 m, 18.8 s after the lift-off (under 0.5 m in 4 s)
+  [21]   FAIL Twin Otter w8 x4: A. touched again 1.8 s after the lift-off at 40.5 m/s
+  [21]   FAIL DC-3 w15 x4: A. touched again 0.9 s after the lift-off at 42.9 m/s
+  [21]   FAIL DC-3 HOME mid-strip hold: F. rolled with 1051 m ahead and never lifted off (no backtrack) - ABORT rejected-takeoff: will not reach Vr: 2.21 m/s^2 needs 326 m more, 992 m left
