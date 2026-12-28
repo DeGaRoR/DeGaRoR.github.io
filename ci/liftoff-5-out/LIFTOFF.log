@@ -1,0 +1,200 @@
+=== LIFTOFF ===
+--- shard 0/8 (1800.2 s) ---
+BAD C172 w14 calm: plenty k 1.4 Vr 34.7 | off at 34.8 m/s (1.40 Vs) in 440 m, 15 m in 1029 m | CROSSWIND | TOUCH {"t":0.6,"V":35.5} | over the tops: record 1.2 m (at 477), canopy map 1.2 m (at 477)
+  BAD Cub w4 calm: normal k 1.25 Vr 19.3 | off at 15.9 m/s (1.03 Vs) in 58 m, 15 m in 431 m | CROSSWIND | FALL {"t":0.1,"h":-5.4,"by":0.31} | over the tops: record 1.8 m (at 62), canopy map 1.8 m (at 62)
+  BAD Jodel w20 calm: plenty k 1.4 Vr 25.5 | off at 25.2 m/s (1.39 Vs) in 288 m, 15 m in 580 m | CROSSWIND | TOUCH {"t":3.1,"V":27.7} | over the tops: record 1.2 m (at 433), canopy map 1.2 m (at 433)
+  BAD PC-6 w8 calm: normal k 1.25 Vr 27.9 | off at 27.2 m/s (1.22 Vs) in 87 m, 15 m in 350 m | CROSSWIND | TOUCH {"t":0.1,"V":27.7} | over the tops: record 1.9 m (at 87), canopy map 1.9 m (at 87)
+  BAD PC-6 tw_ski calm: plenty k 1.4 Vr 31.2 | off at 28.9 m/s (1.30 Vs) in 98 m, 15 m in 356 m | CROSSWIND | FALL {"t":0.3,"h":-1.2,"by":0.31} | over the tops: record 2.5 m (at 101), canopy map 2.5 m (at 101)
+  BAD Beaver HOME calm: plenty k 1.4 Vr 36.8 | off at 39.1 m/s (1.49 Vs) in 324 m, 15 m in 724 m | CROSSWIND | TOUCH {"t":1.2,"V":41.5} | over the tops: record 1.8 m (at 334), canopy map 1.8 m (at 334)
+  BAD Beaver w4 calm: normal k 1.25 Vr 32.9 | off at 33.0 m/s (1.26 Vs) in 125 m, 15 m in - | BROKEN | TOUCH {"t":2.3,"V":42.6} | FALL {"t":0.1,"h":-24.5,"by":0.44} | over the tops: record 3 m (at 193), canopy map 3 m (at 193)
+  BAD Twin Otter w9 calm: plenty k 1.4 Vr 39.1 | off at 41.8 m/s (1.50 Vs) in 269 m, 15 m in 396 m | CROSSWIND | FALL {"t":9.5,"h":78.8,"by":0.3} | over the tops: record 2.3 m (at 273), canopy map 2.3 m (at 273)
+  BAD DC-3 w14 calm: plenty k 1.4 Vr 46.4 | off at 43.8 m/s (1.32 Vs) in 498 m, 15 m in 1563 m | CROSSWIND | TOUCH {"t":0,"V":43.8} | FALL {"t":3.6,"h":0.2,"by":0.31} | over the tops: record 2.6 m (at 615), canopy map 2.6 m (at 615)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/8 (1702.7 s) ---
+BAD Cub w4 x4: normal k 1.25 Vr 19.3 | off at 16.1 m/s (1.05 Vs) in 59 m, 15 m in 366 m | CROSSWIND | FALL {"t":0.1,"h":-5.7,"by":0.33} | over the tops: record 1.7 m (at 62), canopy map -0.3 m (at 62)
+  BAD Jodel w20 x4: plenty k 1.4 Vr 25.5 | off at 25.4 m/s (1.39 Vs) in 292 m, 15 m in 576 m | CROSSWIND | TOUCH {"t":1.5,"V":26.6} | over the tops: record 1.1 m (at 363), canopy map 1.1 m (at 363)
+  BAD PC-6 tw_ski x4: plenty k 1.4 Vr 31.2 | off at 28.0 m/s (1.26 Vs) in 92 m, 15 m in 347 m | CROSSWIND | FALL {"t":0.3,"h":-0.9,"by":0.31} | over the tops: record 2.5 m (at 101), canopy map 2.5 m (at 101)
+  BAD Beaver HOME x4: plenty k 1.4 Vr 36.8 | off at 38.9 m/s (1.48 Vs) in 313 m, 15 m in 751 m | CROSSWIND | TOUCH {"t":1.4,"V":41.7} | FALL {"t":1.4,"h":-1.4,"by":0.31} | over the tops: record 1.9 m (at 405), canopy map 1.9 m (at 405)
+  BAD DC-3 w14 x4: plenty k 1.4 Vr 46.4 | off at 46.9 m/s (1.41 Vs) in 593 m, 15 m in 1260 m | CROSSWIND | TOUCH {"t":4.2,"V":52.3} | FALL {"t":3,"h":0.5,"by":0.3} | over the tops: record 2.6 m (at 593), canopy map 2.6 m (at 593)
+  BAD DC-3 w20 x4: plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: 
+  BAD STOL Cub w4 x4: stol k 1.1 Vr 13.9 | off at 14.1 m/s (1.12 Vs) in 33 m, 15 m in 138 m | CROSSWIND | FALL {"t":0.6,"h":-2.2,"by":0.3} | over the tops: record 2 m (at 40), canopy map 2 m (at 40) | stol-takeoff: 
+  FAIL Cub w4 x4: B. the height fell 0.33 m at -5.7 m, 0.1 s after the lift-off
+  FAIL Jodel w20 x4: A. touched again 1.5 s after the lift-off at 26.6 m/s
+  FAIL PC-6 tw_ski x4: B. the height fell 0.31 m at -0.9 m, 0.3 s after the lift-off
+  FAIL Beaver HOME x4: A. touched again 1.4 s after the lift-off at 41.7 m/s
+  FAIL Beaver HOME x4: B. the height fell 0.31 m at -1.4 m, 1.4 s after the lift-off
+  FAIL DC-3 w14 x4: A. touched again 4.2 s after the lift-off at 52.3 m/s
+  FAIL DC-3 w14 x4: B. the height fell 0.3 m at 0.5 m, 3 s after the lift-off
+  FAIL DC-3 w20 x4: D. not airborne from a long strip - ABORT rejected-takeoff: 
+  FAIL STOL Cub w4 x4: B. the height fell 0.3 m at -2.2 m, 0.6 s after the lift-off
+(1702 s) [shard 1/8]
+GATE LIFTOFF: FAIL (9)
+[stderr]
+SHARD 1/8: 19 of 146 heavy jobs
+(exit code 1)
+--- shard 2/8 (1732.6 s) ---
+BAD C172 w8 calm: stol k 1.1 Vr 24 | off at 24.9 m/s (1.14 Vs) in 302 m, 15 m in 581 m | PUTDOWN | FALL {"t":12.9,"h":14.7,"by":0.31} | over the tops: record 1.3 m (at 304), canopy map 1.3 m (at 304) | stol-takeoff: 
+  BAD C172 w15 calm: normal k 1.25 Vr 31 | off at 31.4 m/s (1.27 Vs) in 339 m, 15 m in 1003 m | CROSSWIND | TOUCH {"t":0.3,"V":31.8} | over the tops: record 1.2 m (at 342), canopy map 1.2 m (at 342)
+  BAD Jodel mn_strip calm: stol k 1.1 Vr 18.9 | off at 20.0 m/s (1.17 Vs) in 200 m, 15 m in 671 m | CROSSWIND | TOUCH {"t":1,"V":20.7} | FALL {"t":3.8,"h":-0.1,"by":0.3} | LEVEL {"t":78.7,"h":77.4} | over the tops: record 1.1 m (at 228), canopy map -8.8 m (at 272) | stol-takeoff: 
+  BAD Jodel w15 calm: plenty k 1.4 Vr 25.5 | off at 23.3 m/s (1.28 Vs) in 190 m, 15 m in 582 m | CROSSWIND | TOUCH {"t":1.3,"V":24.7} | FALL {"t":0.9,"h":-7.3,"by":0.3} | over the tops: record 1.1 m (at 286), canopy map 1.1 m (at 286)
+  BAD PC-6 w4 calm: plenty k 1.4 Vr 31.2 | off at 28.1 m/s (1.26 Vs) in 76 m, 15 m in 329 m | CROSSWIND | FALL {"t":0.1,"h":-8,"by":0.34} | over the tops: record 5.8 m (at 88), canopy map 5.8 m (at 88)
+  BAD Beaver w9 calm: plenty k 1.4 Vr 36.8 | off at 36.4 m/s (1.38 Vs) in 281 m, 15 m in 875 m | CROSSWIND | TOUCH {"t":0.4,"V":37.4} | FALL {"t":0.5,"h":0.2,"by":0.3} | over the tops: record 1.8 m (at 341), canopy map 1.8 m (at 341)
+  BAD Twin Otter mn_strip calm: stol k 1.1 Vr 27.5 | off at 28.1 m/s (1.12 Vs) in 114 m, 15 m in 236 m | BROKEN | TOUCH {"t":0.1,"V":28.4} | FALL {"t":7.9,"h":56.8,"by":0.31} | LEVEL {"t":9.5,"h":36} | over the tops: record 2.4 m (at 149), canopy map 2.4 m (at 149) | stol-takeoff: 
+  BAD Twin Otter w20 calm: plenty k 1.4 Vr 39.1 | off at 44.4 m/s (1.59 Vs) in 323 m, 15 m in 401 m | CROSSWIND | FALL {"t":8.2,"h":81.6,"by":0.31} | over the tops: record 2.3 m (at 327), canopy map 2.3 m (at 327)
+  BAD DC-3 w15 calm: normal k 1.25 Vr 41.4 | off at 39.9 m/s (1.20 Vs) in 391 m, 15 m in 1022 m | CROSSWIND | TOUCH {"t":0.3,"V":40.4} | over the tops: record 2.6 m (at 429), canopy map 2.6 m (at 429)
+  FAIL C172 w8 calm: B. the height fell 0.31 m at 14.7 m, 12.9 s after the lift-off
+  FAIL C172 w15 calm: A. touched again 0.3 s after the lift-off at 31.8 m/s
+  FAIL Jodel mn_strip calm: A. touched again 1 s after the lift-off at 20.7 m/s
+  FAIL Jodel mn_strip calm: B. the height fell 0.3 m at -0.1 m, 3.8 s after the lift-off
+  FAIL Jodel mn_strip calm: C. levelled off at 77.4 m, 78.7 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Jodel w15 calm: A. touched again 1.3 s after the lift-off at 24.7 m/s
+  FAIL Jodel w15 calm: B. the height fell 0.3 m at -7.3 m, 0.9 s after the lift-off
+  FAIL PC-6 w4 calm: B. the height fell 0.34 m at -8 m, 0.1 s after the lift-off
+  FAIL Beaver w9 calm: A. touched again 0.4 s after the lift-off at 37.4 m/s
+  FAIL Beaver w9 calm: B. the height fell 0.3 m at 0.2 m, 0.5 s after the lift-off
+  FAIL Twin Otter mn_strip calm: A. touched again 0.1 s after the lift-off at 28.4 m/s
+  FAIL Twin Otter mn_strip calm: B. the height fell 0.31 m at 56.8 m, 7.9 s after the lift-off
+  FAIL Twin Otter mn_strip calm: C. levelled off at 36 m, 9.5 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Twin Otter mn_strip calm: E. broken after the lift-off, tops: record 2.4 m / canopy map 2.4 m
+  FAIL Twin Otter w20 calm: B. the height fell 0.31 m at 81.6 m, 8.2 s after the lift-off
+  FAIL DC-3 w15 calm: A. touched again 0.3 s after the lift-off at 40.4 m/s
+(1732 s) [shard 2/8]
+GATE LIFTOFF: FAIL (16)
+[stderr]
+SHARD 2/8: 18 of 146 heavy jobs
+(exit code 1)
+--- shard 3/8 (1703.8 s) ---
+BAD C172 w8 x4: stol k 1.1 Vr 24 | off at 24.9 m/s (1.14 Vs) in 297 m, 15 m in 520 m | PUTDOWN | FALL {"t":15.5,"h":18.1,"by":0.3} | LEVEL {"t":15.4,"h":18.1} | over the tops: record 1.3 m (at 301), canopy map 1.3 m (at 301) | stol-takeoff: 
+  BAD Cub w9 x4: plenty k 1.4 Vr 21.6 | off at 18.6 m/s (1.21 Vs) in 120 m, 15 m in 291 m | CROSSWIND | TOUCH {"t":0.2,"V":18.8} | over the tops: record 1.3 m (at 121), canopy map 1.3 m (at 121)
+  BAD Jodel mn_strip x4: stol k 1.1 Vr 18.9 | off at 19.4 m/s (1.14 Vs) in 183 m, 15 m in 507 m | CROSSWIND | TOUCH {"t":0.6,"V":19.9} | FALL {"t":4.6,"h":-0.2,"by":0.31} | LEVEL {"t":30.2,"h":23.7} | over the tops: record 1.2 m (at 190), canopy map -6.4 m (at 275) | stol-takeoff: 
+  BAD PC-6 w4 x4: plenty k 1.4 Vr 31.2 | off at 28.5 m/s (1.28 Vs) in 78 m, 15 m in 332 m | CROSSWIND | FALL {"t":0.1,"h":-8.4,"by":0.31} | over the tops: record 5.5 m (at 88), canopy map 5.5 m (at 88)
+  BAD Beaver w9 x4: plenty k 1.4 Vr 36.8 | off at 36.9 m/s (1.40 Vs) in 287 m, 15 m in 890 m | CROSSWIND | TOUCH {"t":0,"V":36.9} | over the tops: record 1.9 m (at 360), canopy map 1.9 m (at 360)
+  BAD Twin Otter mn_strip x4: stol k 1.1 Vr 27.5 | off at 31.6 m/s (1.26 Vs) in 153 m, 15 m in 316 m | CROSSWIND | FALL {"t":8.5,"h":59,"by":0.32} | LEVEL {"t":10.1,"h":38.1} | over the tops: record 2.6 m (at 167), canopy map -8.9 m (at 236) | stol-takeoff: 
+  BAD DC-3 w15 x4: normal k 1.25 Vr 41.4 | off at 41.4 m/s (1.25 Vs) in 429 m, 15 m in 1046 m | CROSSWIND | TOUCH {"t":0.9,"V":42.8} | over the tops: record 2.6 m (at 429), canopy map 2.6 m (at 429)
+  FAIL C172 w8 x4: B. the height fell 0.3 m at 18.1 m, 15.5 s after the lift-off
+  FAIL C172 w8 x4: C. levelled off at 18.1 m, 15.4 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Cub w9 x4: A. touched again 0.2 s after the lift-off at 18.8 m/s
+  FAIL Jodel mn_strip x4: A. touched again 0.6 s after the lift-off at 19.9 m/s
+  FAIL Jodel mn_strip x4: B. the height fell 0.31 m at -0.2 m, 4.6 s after the lift-off
+  FAIL Jodel mn_strip x4: C. levelled off at 23.7 m, 30.2 s after the lift-off (under 0.5 m in 4 s)
+  FAIL PC-6 w4 x4: B. the height fell 0.31 m at -8.4 m, 0.1 s after the lift-off
+  FAIL Beaver w9 x4: A. touched again 0 s after the lift-off at 36.9 m/s
+  FAIL Twin Otter mn_strip x4: B. the height fell 0.32 m at 59 m, 8.5 s after the lift-off
+  FAIL Twin Otter mn_strip x4: C. levelled off at 38.1 m, 10.1 s after the lift-off (under 0.5 m in 4 s)
+  FAIL DC-3 w15 x4: A. touched again 0.9 s after the lift-off at 42.8 m/s
+(1703 s) [shard 3/8]
+GATE LIFTOFF: FAIL (11)
+[stderr]
+SHARD 3/8: 18 of 146 heavy jobs
+(exit code 1)
+--- shard 4/8 (1604.6 s) ---
+BAD C172 w4 calm: stol k 1.1 Vr 24 | off at 24.1 m/s (1.10 Vs) in 101 m, 15 m in 1431 m | CROSSWIND | TOUCH {"t":0.4,"V":25.5} | FALL {"t":0.1,"h":-17.4,"by":0.39} | LEVEL {"t":52.8,"h":18.7} | over the tops: record 1.3 m (at 124), canopy map 0.4 m (at 217) | stol-takeoff: 
+  BAD Jodel w4 calm: normal k 1.25 Vr 22.7 | off at 20.7 m/s (1.14 Vs) in 87 m, 15 m in 771 m | CROSSWIND | FALL {"t":0.1,"h":-12.2,"by":0.33} | over the tops: record 3.3 m (at 96), canopy map 3.3 m (at 96)
+  BAD PC-6 w9 calm: plenty k 1.4 Vr 31.2 | off at 25.7 m/s (1.15 Vs) in 77 m, 15 m in 323 m | CROSSWIND | TOUCH {"t":0.6,"V":28.1} | over the tops: record 2 m (at 135), canopy map 2 m (at 135)
+  BAD Beaver mn_strip calm: stol k 1.1 Vr 27.1 | off at 28.8 m/s (1.16 Vs) in 181 m, 15 m in 456 m | CROSSWIND | TOUCH {"t":0.3,"V":29.4} | over the tops: record 1.8 m (at 203), canopy map -8 m (at 268) | stol-takeoff: 
+  BAD Beaver w14 calm: plenty k 1.4 Vr 36.8 | off at 36.9 m/s (1.40 Vs) in 280 m, 15 m in 855 m | CROSSWIND | TOUCH {"t":0.8,"V":38.7} | FALL {"t":0.7,"h":0.3,"by":0.31} | over the tops: record 1.8 m (at 322), canopy map 1.8 m (at 322)
+  BAD Beaver w20 calm: plenty k 1.4 Vr 36.8 | off at 39.6 m/s (1.50 Vs) in 346 m, 15 m in 689 m | CROSSWIND | TOUCH {"t":1.1,"V":41.7} | over the tops: record 1.8 m (at 356), canopy map 1.8 m (at 356)
+  BAD Twin Otter w8 calm: normal k 1.25 Vr 34.9 | off at 39.1 m/s (1.40 Vs) in 230 m, 15 m in 389 m | CROSSWIND | TOUCH {"t":0.4,"V":40.1} | over the tops: record 2.2 m (at 230), canopy map 2.2 m (at 230)
+  BAD Twin Otter tw_ski calm: normal k 1.25 Vr 34.9 | off at 42.3 m/s (1.52 Vs) in 250 m, 15 m in 416 m | CROSSWIND | FALL {"t":9,"h":64.8,"by":0.31} | LEVEL {"t":11.3,"h":59.8} | over the tops: record 3.1 m (at 271), canopy map 3.1 m (at 271)
+  FAIL C172 w4 calm: A. touched again 0.4 s after the lift-off at 25.5 m/s
+  FAIL C172 w4 calm: B. the height fell 0.39 m at -17.4 m, 0.1 s after the lift-off
+  FAIL C172 w4 calm: C. levelled off at 18.7 m, 52.8 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Jodel w4 calm: B. the height fell 0.33 m at -12.2 m, 0.1 s after the lift-off
+  FAIL PC-6 w9 calm: A. touched again 0.6 s after the lift-off at 28.1 m/s
+  FAIL Beaver mn_strip calm: A. touched again 0.3 s after the lift-off at 29.4 m/s
+  FAIL Beaver w14 calm: A. touched again 0.8 s after the lift-off at 38.7 m/s
+  FAIL Beaver w14 calm: B. the height fell 0.31 m at 0.3 m, 0.7 s after the lift-off
+  FAIL Beaver w20 calm: A. touched again 1.1 s after the lift-off at 41.7 m/s
+  FAIL Twin Otter w8 calm: A. touched again 0.4 s after the lift-off at 40.1 m/s
+  FAIL Twin Otter tw_ski calm: B. the height fell 0.31 m at 64.8 m, 9 s after the lift-off
+  FAIL Twin Otter tw_ski calm: C. levelled off at 59.8 m, 11.3 s after the lift-off (under 0.5 m in 4 s)
+(1604 s) [shard 4/8]
+GATE LIFTOFF: FAIL (12)
+[stderr]
+SHARD 4/8: 18 of 146 heavy jobs
+(exit code 1)
+--- shard 5/8 (1710.3 s) ---
+BAD C172 w4 x4: stol k 1.1 Vr 24 | off at 24.0 m/s (1.10 Vs) in 101 m, 15 m in 1610 m | CROSSWIND | TOUCH {"t":0.3,"V":25.1} | FALL {"t":0.1,"h":-17.3,"by":0.39} | over the tops: record 1.3 m (at 119), canopy map -3.7 m (at 194) | stol-takeoff: 
+  BAD Jodel w4 x4: normal k 1.25 Vr 22.7 | off at 21.7 m/s (1.19 Vs) in 93 m, 15 m in 760 m | CROSSWIND | FALL {"t":0.1,"h":-13.7,"by":0.32} | over the tops: record 3 m (at 97), canopy map 2.1 m (at 108)
+  BAD Beaver mn_strip x4: stol k 1.1 Vr 27.1 | off at 29.5 m/s (1.20 Vs) in 198 m, 15 m in 438 m | CROSSWIND | TOUCH {"t":0.4,"V":30.3} | over the tops: record 1.8 m (at 203), canopy map -7.9 m (at 267) | stol-takeoff: 
+  BAD Beaver w14 x4: plenty k 1.4 Vr 36.8 | off at 36.6 m/s (1.39 Vs) in 275 m, 15 m in 804 m | CROSSWIND | TOUCH {"t":1,"V":38.9} | FALL {"t":0.8,"h":0.4,"by":0.31} | over the tops: record 1.9 m (at 493), canopy map 1.9 m (at 493)
+  BAD Beaver w20 x4: plenty k 1.4 Vr 36.8 | off at 40.0 m/s (1.52 Vs) in 353 m, 15 m in 666 m | CROSSWIND | TOUCH {"t":1.5,"V":42.7} | over the tops: record 1.8 m (at 353), canopy map 1.8 m (at 353)
+  BAD Twin Otter w8 x4: normal k 1.25 Vr 34.9 | off at 35.9 m/s (1.29 Vs) in 183 m, 15 m in 365 m | CROSSWIND | TOUCH {"t":0.2,"V":36.3} | over the tops: record 2.3 m (at 250), canopy map 2.3 m (at 250)
+  BAD Twin Otter tw_ski x4: normal k 1.25 Vr 34.9 | off at 42.7 m/s (1.53 Vs) in 257 m, 15 m in 431 m | CROSSWIND | FALL {"t":0.4,"h":-15.1,"by":0.3} | LEVEL {"t":12,"h":65.2} | over the tops: record 3.1 m (at 271), canopy map 3.1 m (at 271)
+  FAIL C172 w4 x4: A. touched again 0.3 s after the lift-off at 25.1 m/s
+  FAIL C172 w4 x4: B. the height fell 0.39 m at -17.3 m, 0.1 s after the lift-off
+  FAIL Jodel w4 x4: B. the height fell 0.32 m at -13.7 m, 0.1 s after the lift-off
+  FAIL Beaver mn_strip x4: A. touched again 0.4 s after the lift-off at 30.3 m/s
+  FAIL Beaver w14 x4: A. touched again 1 s after the lift-off at 38.9 m/s
+  FAIL Beaver w14 x4: B. the height fell 0.31 m at 0.4 m, 0.8 s after the lift-off
+  FAIL Beaver w20 x4: A. touched again 1.5 s after the lift-off at 42.7 m/s
+  FAIL Twin Otter w8 x4: A. touched again 0.2 s after the lift-off at 36.3 m/s
+  FAIL Twin Otter tw_ski x4: B. the height fell 0.3 m at -15.1 m, 0.4 s after the lift-off
+  FAIL Twin Otter tw_ski x4: C. levelled off at 65.2 m, 12 s after the lift-off (under 0.5 m in 4 s)
+(1710 s) [shard 5/8]
+GATE LIFTOFF: FAIL (10)
+[stderr]
+SHARD 5/8: 18 of 146 heavy jobs
+(exit code 1)
+--- shard 6/8 (1525.5 s) ---
+BAD C172 w9 calm: plenty k 1.4 Vr 34.7 | off at 31.0 m/s (1.25 Vs) in 360 m, 15 m in 1478 m | CROSSWIND | TOUCH {"t":0,"V":31} | FALL {"t":8.6,"h":0.1,"by":0.31} | over the tops: record 1.3 m (at 1053), canopy map 1.3 m (at 1053)
+  BAD Cub w15 calm: plenty k 1.4 Vr 21.6 | off at 18.2 m/s (1.18 Vs) in 95 m, 15 m in 321 m | CROSSWIND | FALL {"t":0.8,"h":-4.3,"by":0.3} | over the tops: record 1.5 m (at 99), canopy map 1.5 m (at 99)
+  BAD Jodel w9 calm: plenty k 1.4 Vr 25.5 | off at 22.6 m/s (1.24 Vs) in 213 m, 15 m in 532 m | CROSSWIND | TOUCH {"t":0.4,"V":23.1} | over the tops: record 1.1 m (at 235), canopy map 1.1 m (at 235)
+  BAD PC-6 w14 calm: plenty k 1.4 Vr 31.2 | off at 29.9 m/s (1.34 Vs) in 104 m, 15 m in 346 m | CROSSWIND | TOUCH {"t":0.1,"V":30.3} | over the tops: record 1.9 m (at 107), canopy map 1.9 m (at 107)
+  BAD Beaver w8 calm: normal k 1.25 Vr 32.9 | off at 33.3 m/s (1.27 Vs) in 234 m, 15 m in 857 m | CROSSWIND | TOUCH {"t":0.2,"V":33.8} | FALL {"t":1.9,"h":0.3,"by":0.3} | over the tops: record -0.2 m (at 712), canopy map -5.2 m (at 635)
+  BAD Beaver tw_ski calm: normal k 1.25 Vr 32.9 | off at 28.9 m/s (1.10 Vs) in 141 m, 15 m in 958 m | CROSSWIND | TOUCH {"t":0,"V":29} | FALL {"t":0.1,"h":-7.6,"by":0.36} | over the tops: record 1.7 m (at 155), canopy map 1.7 m (at 155)
+  BAD Twin Otter HOME calm: plenty k 1.4 Vr 39.1 | off at 44.8 m/s (1.61 Vs) in 320 m, 15 m in 414 m | CROSSWIND | FALL {"t":8.5,"h":81.4,"by":0.31} | over the tops: record 2.3 m (at 324), canopy map 2.3 m (at 324)
+  BAD Twin Otter w4 calm: normal k 1.25 Vr 34.9 | off at 45.8 m/s (1.64 Vs) in 202 m, 15 m in 411 m | CROSSWIND | TOUCH {"t":0.1,"V":46.1} | FALL {"t":0.1,"h":-44.2,"by":0.39} | over the tops: record 4.4 m (at 232), canopy map 2.4 m (at 232)
+  BAD DC-3 w9 calm: plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: 
+  FAIL C172 w9 calm: A. touched again 0 s after the lift-off at 31 m/s
+  FAIL C172 w9 calm: B. the height fell 0.31 m at 0.1 m, 8.6 s after the lift-off
+  FAIL Cub w15 calm: B. the height fell 0.3 m at -4.3 m, 0.8 s after the lift-off
+  FAIL Jodel w9 calm: A. touched again 0.4 s after the lift-off at 23.1 m/s
+  FAIL PC-6 w14 calm: A. touched again 0.1 s after the lift-off at 30.3 m/s
+  FAIL Beaver w8 calm: A. touched again 0.2 s after the lift-off at 33.8 m/s
+  FAIL Beaver w8 calm: B. the height fell 0.3 m at 0.3 m, 1.9 s after the lift-off
+  FAIL Beaver tw_ski calm: A. touched again 0 s after the lift-off at 29 m/s
+  FAIL Beaver tw_ski calm: B. the height fell 0.36 m at -7.6 m, 0.1 s after the lift-off
+  FAIL Twin Otter HOME calm: B. the height fell 0.31 m at 81.4 m, 8.5 s after the lift-off
+  FAIL Twin Otter w4 calm: A. touched again 0.1 s after the lift-off at 46.1 m/s
+  FAIL Twin Otter w4 calm: B. the height fell 0.39 m at -44.2 m, 0.1 s after the lift-off
+  FAIL DC-3 w9 calm: D. not airborne from a long strip - ABORT rejected-takeoff: 
+(1525 s) [shard 6/8]
+GATE LIFTOFF: FAIL (13)
+[stderr]
+SHARD 6/8: 18 of 146 heavy jobs
+(exit code 1)
+--- shard 7/8 (1643.2 s) ---
+BAD C172 w9 x4: plenty k 1.4 Vr 34.7 | off at 30.8 m/s (1.24 Vs) in 359 m, 15 m in 1347 m | CROSSWIND | TOUCH {"t":0.1,"V":30.9} | FALL {"t":5.4,"h":0,"by":0.3} | over the tops: record 1.2 m (at 553), canopy map 1.2 m (at 553)
+  BAD Jodel w9 x4: plenty k 1.4 Vr 25.5 | off at 22.5 m/s (1.24 Vs) in 205 m, 15 m in 554 m | CROSSWIND | TOUCH {"t":0.1,"V":22.6} | over the tops: record 1.2 m (at 313), canopy map 1.2 m (at 313)
+  BAD Beaver w8 x4: normal k 1.25 Vr 32.9 | off at 32.9 m/s (1.25 Vs) in 230 m, 15 m in 750 m | CROSSWIND | TOUCH {"t":0.8,"V":34.7} | FALL {"t":0.8,"h":0.2,"by":0.31} | over the tops: record -0.4 m (at 629), canopy map -2 m (at 629)
+  BAD Beaver tw_ski x4: normal k 1.25 Vr 32.9 | off at 28.7 m/s (1.09 Vs) in 139 m, 15 m in 912 m | CROSSWIND | TOUCH {"t":2.5,"V":35.9} | FALL {"t":0.1,"h":-7.4,"by":0.37} | over the tops: record 2 m (at 339), canopy map 2 m (at 339)
+  BAD Twin Otter w4 x4: normal k 1.25 Vr 34.9 | off at 45.6 m/s (1.63 Vs) in 200 m, 15 m in 415 m | CROSSWIND | TOUCH {"t":0.2,"V":46.2} | FALL {"t":0.1,"h":-43.6,"by":0.37} | LEVEL {"t":13.9,"h":64.9} | over the tops: record 4.2 m (at 233), canopy map 4.2 m (at 233)
+  BAD DC-3 w9 x4: plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: 
+  BAD STOL Cub mn_strip x4: stol k 1.1 Vr 13.9 | off at 10.5 m/s (0.84 Vs) in 34 m, 15 m in - | ROLL | TOUCH {"t":1.1,"V":12.8} | FALL {"t":0.1,"h":-4.7,"by":0.36} | over the tops: record 3.1 m (at 35), canopy map -19.9 m (at 35) | stol-takeoff:  / stol-takeoff: 
+  FAIL C172 w9 x4: A. touched again 0.1 s after the lift-off at 30.9 m/s
+  FAIL C172 w9 x4: B. the height fell 0.3 m at 0 m, 5.4 s after the lift-off
+  FAIL Jodel w9 x4: A. touched again 0.1 s after the lift-off at 22.6 m/s
+  FAIL Beaver w8 x4: A. touched again 0.8 s after the lift-off at 34.7 m/s
+  FAIL Beaver w8 x4: B. the height fell 0.31 m at 0.2 m, 0.8 s after the lift-off
+  FAIL Beaver tw_ski x4: A. touched again 2.5 s after the lift-off at 35.9 m/s
+  FAIL Beaver tw_ski x4: B. the height fell 0.37 m at -7.4 m, 0.1 s after the lift-off
+  FAIL Twin Otter w4 x4: A. touched again 0.2 s after the lift-off at 46.2 m/s
+  FAIL Twin Otter w4 x4: B. the height fell 0.37 m at -43.6 m, 0.1 s after the lift-off
+  FAIL Twin Otter w4 x4: C. levelled off at 64.9 m, 13.9 s after the lift-off (under 0.5 m in 4 s)
+  FAIL DC-3 w9 x4: D. not airborne from a long strip - ABORT rejected-takeoff: 
+  FAIL STOL Cub mn_strip x4: A. touched again 1.1 s after the lift-off at 12.8 m/s
+  FAIL STOL Cub mn_strip x4: B. the height fell 0.36 m at -4.7 m, 0.1 s after the lift-off
+(1643 s) [shard 7/8]
+GATE LIFTOFF: FAIL (13)
+[stderr]
+SHARD 7/8: 18 of 146 heavy jobs
+(exit code 1)
+(shard partition disagrees: none 19/146 18/146 18/146 18/146 18/146 18/146 18/146 — a heavy job was dropped or flown twice)
+
+──────── summary ────────
+LIFTOFF   FAIL  1800.2 s  [8 shards]
+total           1800.2 s
+
+BATTERY: FAIL — never deliver red.
