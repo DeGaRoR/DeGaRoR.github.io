@@ -1,1 +1,18 @@
-RUNNING - savecyc-1 shard 3 of 6, 07:14:31Z: 16 of 18 cards done (partial res/ beside this file)
+PAUSED for the release count (07:25:55Z) - savecyc-1 shard 3 of 6: 17 of 18 cards done (the card in progress finished first), the rest not run; the census cannot resume a part-done shard, so the shard re-runs from its top when savecyc resumes. The cards done, word for word:
+builds/boatlab/aftBlade.json | fus STABLE (0/-) | cowl - | 957 s
+builds/boatlab/tandem.json | fus STABLE (0/-) | cowl - | 1095 s
+builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1190 s
+builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 757 s
+builds/candidates/ruckus_2026-11-09.json | fus STABLE (0/-) | cowl - | 678 s
+builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 802 s
+builds/cub_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 675 s
+builds/player/chinook_modified_2026-12-04.json | fus STABLE (0/-) | cowl - | 683 s
+builds/player/race_jojo_2026-12-24.json | fus STABLE (0/-) | cowl - | 760 s
+builds/rufus_2026-10-18_certified.json | fus STABLE (0/-) | cowl - | 727 s
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | fus STABLE (0/-) | cowl - | 858 s
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1628 s
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1700 s
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | fus STABLE (0/-) | cowl - | 963 s
+tools/fixtures/test_copies/flydiy-build (3).json | fus STABLE (0/-) | cowl STABLE (0/-) | 1675 s
+tools/fixtures/test_copies/mosquito_2.json | fus STABLE (0/-) | cowl - | 879 s
+tools/fixtures/test_copies/rufus_2026-10-18_certified.json | fus STABLE (0/-) | cowl - | 759 s
