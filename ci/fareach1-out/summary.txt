@@ -1,0 +1,1 @@
+RUNNING fareach1: started 2026-12-28T01:16:41Z on WORKER-7 (COMMITHYGIENE, build, then 42 gates one at a time; this file is replaced by run.sh's summary after the first gate)
