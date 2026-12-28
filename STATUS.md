@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T23:46:47Z
+# WORKER-1 status, 2026-12-28T23:56:47Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -64,6 +64,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-4  ref=99a3f449fce891ccb4d56536102ed351dd21b4f1
+- wakelock-1  ref=a268ad7c2fb8e14b47b62617154d4206b6cf7873
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
@@ -1088,6 +1089,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 23:43Z A0 REDS + Garage: poselist-3a queued NEXT: claude/ci/poselist-3 fetched, FETCH_HEAD = a1836d2a8; clone not shallow; bash ci/poselist-3a/run.sh (repo root)/out-poselist-3a (run.sh = poselist-1a's; POSETOL + the dc3 twin); ci/poselist-3a-out/ on claude/ci-results-poselist-3. Running now is ws812eye-3 with one step left (on_w7, ~4 min, ends ~23:47Z) - not a long job, so not paused; poselist-3a starts right after it. Then ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 - 23:46Z A0 REDS + Game: ws812eye-3 DONE (claude/ci-results-game-ws812eye-3 d981d8405, ci/ws812eye-3-out/: summary, fetch, check, build, off/on x w20/w7 .json + .txt; 5b9e6988f, HEAD checked; 23:30-23:46Z, alone): tree 55ca88cca1 (made and removed); CHECK exit 0; BUILD exit 0; off_w20 236 s, on_w20 237 s, off_w7 217 s, on_w7 223 s, all exit 0; all 4 JSONs 600 rows, live, errors []; strip pick pavement:w20 / pavement:w7 (gapM -1).
 - 23:46Z A0 REDS + Garage: poselist SWAP: poselist-3a had ALREADY STARTED (23:46Z, a1836d2a8), so it finishes (~20 min), then poselist-4a runs right after: claude/ci/poselist-4 fetched, FETCH_HEAD = 99a3f449f; run.sh and extra.sh = 3a's; bash ci/poselist-4a/run.sh (repo root)/out-poselist-4a; ci/poselist-4a-out/ on claude/ci-results-poselist-4. Then ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
+- 23:56Z A0 REDS: wakelock-1 queued right after poselist-4a: claude/ci/wakelock-1 fetched, FETCH_HEAD = a268ad7c2; clone not shallow; run.sh = poselist-1c's (REDS + run_gates_long); BOOT WAKELOCK PHONETRIP HBPHONE INSTANT + extra.sh (node --check x3); ci/wakelock-1-out/ on claude/ci-results-wakelock-1, build never committed. poselist-3a now: COMMITHYGIENE PASS, BUILD exit 0, POSETOL | exit 0 | 467 s | GATE POSETOL: PASS; the dc3 twin (extra.sh) running. Queue: poselist-3a -> poselist-4a -> wakelock-1 -> ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
