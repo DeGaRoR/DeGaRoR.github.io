@@ -26,7 +26,8 @@
 //      8 s and a settle - with the corridor planted ahead and without (?plantahead=0): the corridor planted while standing (cover, grass),
 //      at the end what is drawn is what a fresh planting shows (both), the whole cells the same on the squares both hold, the roll's cells
 //      waiting in reach no more with it; the standing planting ms and MB printed. 13b: standing askew then turned at the line-up - the
-//      corridor follows the new nose, the old one is let go
+//      corridor follows the new nose, the old one is let go. Both on the cover and the grass field (the lawn plants no corridor and has none
+//      at this stand: rows 1-12 hold it)
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -339,8 +340,8 @@ if (want('13')) {
     const TR = T.set(true, true); TR.eye(10, 2.5, z); TR.update(); TR.update();
     return { st, mb, ms, wq, q: NAMES.map(n => against(drawn(T, W, n), drawn(T, TR, n))), h: NAMES.map(n => W.R[n].cellHashes()) }; };
   const OFF = run(false), ON = run(true);
-  for (const [k, n] of NAMES.entries()) {
-    if (n !== 'lawn') ok((ON.st[k].aheadN || 0) > 0 && !(OFF.st[k].aheadN > 0), '13 ' + n + ': standing, the corridor was planted (and only with it on)', (ON.st[k].aheadN || 0) + ' cells planted ahead, ' + (ON.st[k].aheadHeld || 0) + ' held; ' + (ON.st[k].live || 0) + ' live against ' + (OFF.st[k].live || 0));
+  for (const [k, n] of NAMES.entries()) { if (n === 'lawn') continue;   // (the lawn: no corridor, and nothing to plant at this stand)
+    ok((ON.st[k].aheadN || 0) > 0 && !(OFF.st[k].aheadN > 0), '13 ' + n + ': standing, the corridor was planted (and only with it on)', (ON.st[k].aheadN || 0) + ' cells planted ahead, ' + (ON.st[k].aheadHeld || 0) + ' held; ' + (ON.st[k].live || 0) + ' live against ' + (OFF.st[k].live || 0));
     for (const [arm, X] of [['without', OFF], ['with', ON]]) ok(X.q[k].tot > 0 && X.q[k].miss === 0 && X.q[k].extra === 0, '13 ' + n + ': after the roll and the settle, ' + arm + ' it, what is drawn is what a fresh planting shows', 'shown ' + X.q[k].tot.toFixed(0) + ', missing ' + X.q[k].miss.toFixed(2) + ', extra ' + X.q[k].extra);
     const a = OFF.h[k], b = ON.h[k], com = Object.keys(a).filter(q => q in b), diff = com.filter(q => a[q] !== b[q]);
     ok(com.length > 0 && diff.length === 0, '13 ' + n + ': the whole cells the same with and without, on the squares both hold', com.length + ' squares, ' + diff.length + ' differ' + (diff.length ? ' (' + diff.slice(0, 4).join(' ') + ')' : ''));
@@ -350,9 +351,11 @@ if (want('13')) {
   const T0 = run(false, true), T1 = run(true, true);
   for (const [k, n] of NAMES.entries()) { if (n === 'lawn') continue;
     const far = ks => Math.max(0, ...ks.map(([cx, cz]) => Math.hypot(cx, cz))), D = far(T0.keys[k]) + 1.5;
-    const along = (ks, ux, uz) => ks.filter(([cx, cz]) => { const d = Math.hypot(cx, cz); return d > D && (cx * ux + cz * uz) / d > 0.7; }).length;
-    const old0 = along(T1.keys0[k], 0, 1), old1 = along(T1.keys[k], 0, 1), new1 = along(T1.keys[k], 1, 0);
-    ok(old0 > 0 && old1 === 0 && new1 > 0, '13b ' + n + ': after the turn the cells past the reach lie along the new nose only', 'past the reach (' + D.toFixed(1) + ' cells): along the old nose ' + old0 + ' before the turn, ' + old1 + ' after; along the new ' + new1 + '; planted ahead ' + (T1.st2[k].aheadN || 0)); }
+    // (past the reach and toward a nose; the old nose's cells counted only where the new corridor would not keep them: farther than D
+    // from its segment, which runs from the stand along +x)
+    const along = (ks, ux, uz, notNew) => ks.filter(([cx, cz]) => { const d = Math.hypot(cx, cz); return d > D && (cx * ux + cz * uz) / d > 0.7 && (!notNew || (cx >= 0 ? Math.abs(cz) : d) > D); }).length;
+    const old0 = along(T1.keys0[k], 0, 1, true), old1 = along(T1.keys[k], 0, 1, true), new1 = along(T1.keys[k], 1, 0);
+    ok(old0 > 0 && old1 === 0 && new1 > 0, '13b ' + n + ': after the turn no cell past the reach is left along the old nose alone, and the new nose has its corridor', 'past the reach (' + D.toFixed(1) + ' cells): along the old nose ' + old0 + ' before the turn, ' + old1 + ' after; along the new ' + new1 + '; planted ahead ' + (T1.st2[k].aheadN || 0)); }
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
