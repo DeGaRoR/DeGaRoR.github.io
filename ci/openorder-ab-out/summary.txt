@@ -3,3 +3,4 @@ RUNNING openorder-ab
 A BUILD | exit 0 | 3 s
 A OPENORDER | exit 0 | 2753 s | GATE OPENORDER: 40 rows;GATE OPENORDER: PASS;
 A OPENORDER PASS  2753.3 s
+B BUILD | exit 0 | 4 s
