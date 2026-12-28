@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T06:02:07Z
+2026-12-28T06:02:35Z
 RUNNING: idle
-QUEUE PLACES: 1 surfid-4d RUNNING since 05:53Z (A0 REDS priority, Engines heat profiles, 9625c9c319, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 16:19Z wallride-s1 WITHDRAWN before start (Planes fleet/A0: moved to W9); nothing pushed (its QUEUED note stays)
 - deform-sz2core M END (helper 19, d5d776e0e): 479 distinct gates, PASS 436 / FAIL 43 / NO VERDICT 0 (reruns: STRIPINC PASS, INSTANT PASS, DMGGEAR FAIL); joint summary waits for F (helper 9)
 - 16:28Z reds-full4b-4 CANCELLED here (A0 REDS: another worker); never started
 - 16:39Z cardtrip-t1b DROPPED before start (Game: moved to WORKER-3); nothing more pushed
@@ -56,3 +55,4 @@ planes-dartgear-1 DONE 02:02Z (Planes): build 0, cases 1-4 exit 0 (93b1352ca1)
 reds-na-1 DONE 05:08Z (A0 REDS): PASS 28 / FAIL 3 (DMGDAMP, DMGDETERMINISM, NODUMMY) / NV 0; DERIVED 15 lists, list:58 FAIL
 solidsw15-1 DONE 05:19Z (A0 REDS; a reading): exit 0, 2 JSON (retro 57 solids, gamer 172)
 pickmeasure-2 DONE 05:27Z (A0 REDS; a measurement): exit 0, 2 PICKHOVER lines (hitPts 36 / 31, same = pts on both)
+surfid-4d DONE 06:02Z (A0 REDS): run4d exit 0, 3 profiles exit 0; low50 HOME hash = A's (a1ee7f2261), marker low50 present; core restored; 0 ERROR (0afc9c5aee)
