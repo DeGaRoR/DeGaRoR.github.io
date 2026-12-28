@@ -1,0 +1,21 @@
+=== BONEDIRTY ===
+GATE BONEDIRTY
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   1/2 the first update: sent, every bone grp^-1 x matrixWorld in float32
+  ok   2 nothing moved: kept (the texture holds the same values)
+  FAIL 2 the whole aeroplane moved (the bones are relative to it): kept
+  ok   2 the rudder turned on its hinge: sent, the values new
+  ok   2 and kept the frame after
+  ok   2 a part hidden: sent (its bone zero)
+  ok   2 shown again: sent
+  ok   2 a part gone from the aeroplane (debris): sent, it casts itself
+  FAIL 2 the counts kept (SHADOW_FOLD.sent / kept)  (6 / 2)
+  ok   3 ?bonedirty=0: sent every frame, as before
+GATE BONEDIRTY: FAIL (2)
+(exit code 1)
+
+──────── summary ────────
+BONEDIRTY FAIL     0.1 s
+total              0.1 s
+
+BATTERY: FAIL — never deliver red.
