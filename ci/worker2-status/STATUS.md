@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 17:34Z
+# WORKER-2 status, 2026-12-28 18:25Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1257,6 +1257,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:40 surf3-2 AGAIN from its start (A0: after firstseed-4n), at 8d9588650, 2 parts; part 1 STARTED (the earlier STOPPED run stays in the branch's history at 2da7f6b53)
 - 16:48 surf3-2 part 1 (again) done: the same as before (PROBE RangeError on A and B -> PROBE and NEGs NO VERDICT; TRAJ IDENTICAL 5/5; core restored); part 2 (the gates) WAITS behind openorder-ab; its worktrees kept. NEW openorder-ab (OPENORDER with a 3 h cap on firstseed-4 (A) and on the RC 933949d59 (B); run.sh read) at 6b6a03dab: 2 parts (A, then B), part A STARTED
 - 17:34 openorder-ab part A: OPENORDER on firstseed-4 PASS in 2753 s (under the 3 h cap; firstseed-4n's ETIMEDOUT was the 1800 s cap). Part B (the RC 933949d59) STARTED
+- 18:25 DONE openorder-ab: OPENORDER PASS on firstseed-4 (A, 2753 s) and on the RC 933949d59 (B, 2969 s), both under the 3 h cap; builds exit 0. surf3-2 part 2 (gates on A, reds on B) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
