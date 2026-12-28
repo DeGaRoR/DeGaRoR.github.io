@@ -20,6 +20,13 @@
 var SKY_GLARE = (function () {
   'use strict';
   const S = { on: true, glow: 1, ghosts: 1, streak: 1 };
+  // GLARE-SEAT (A0 27 Dec, the user's first subject - performance; the user 22:43: remove the glare unless pictures show what it
+  // brings): from the SEAT the occlusion ray and its return walked the whole cabin every frame the light was on screen (the 3080's
+  // cockpit frame +7 ms of unnamed work), and from a closed cabin every ray came back blocked (the C172: 400 of 400) - so from the
+  // seat (o.seat, app.js: the cockpit view) and with the GRAPHICS glare OFF no ray is cast and the glow is gone at once; nothing
+  // else reads the glare's answer (the water's glint and the halo walk their own). ?glareray=old: master's rays in both cases.
+  const GS = { on: 1, skipped: 0 };
+  try { if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('glareray') === 'old') GS.on = 0; } catch (e) {}
   let scene = null, cam = null, ready = false, occluders = () => [], terrainH = null, worldW = null;
   let vis = 0, frame = 0, ndc = { x: 0, y: 0, ok: false };
   // the five rays round the light (a third of a degree apart) and each one's last answer (G1161: one a frame, in turn)
@@ -193,7 +200,8 @@ var SKY_GLARE = (function () {
     // over the last five. All five every third frame cost ~3 ms in that frame from the cockpit - the eye is inside the
     // aeroplane's sphere, so each ray (and its return) walks the baked cabin member by member - a refresh missed every
     // few frames on a 12-15 ms frame. The same light, the same time constant (0.35 per three frames, eased per frame).
-    if (ndc.ok) {
+    if (GS.on && (o.seat || !S.on)) { vis = 0; GS.skipped++; }   // GLARE-SEAT: no ray from the seat, none when the glare is off
+    else if (ndc.ok) {
       const k = frame % SAMPLES.length, [ax, ay] = SAMPLES[k];
       _d.copy(dir); _d.x += ax; _d.y += ay; _d.normalize();
       const hzW = HZ.on && worldW && terrainH ? worldW : null;   // SUN-HORIZON: the rays judge the meshes, the horizon the ground (the fan's half, 0.006)
@@ -225,7 +233,7 @@ var SKY_GLARE = (function () {
   // showcase evening, the sun 6 deg up) and linked in flight - the third of ROUNDTRIP's first-40-frames links. One program for all
   // the quads (one shader pair); warmed whether or not the glare is on now, so turning it on later links nothing either
   function warmList() { return ready ? quads.map(g => ({ m: g.m, to: null })) : []; }
-  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, setWorld: w => { worldW = w; }, horizon, sunClear, HZ, get visible() { return vis; }, get ndc() { return ndc; } };
+  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, setWorld: w => { worldW = w; }, horizon, sunClear, HZ, GS, rayClear, get visible() { return vis; }, get ndc() { return ndc; } };
   if (typeof window !== 'undefined') window.SKY_GLARE = API;
   return API;
 })();

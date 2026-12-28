@@ -25602,7 +25602,7 @@
         // NIGHT-SUN: x the share of the disc over the EYE's horizon (atmo.js seen()) - the flare's own rays know the terrain, not the Earth: over the
         // sea a light under the horizon kept its glow
         const hE = window.ATMO && ATMO.seen && !ATMO.NIGHTSUN_OFF ? (L.isMoon ? ATMO.seen().moon.hor : ATMO.seen().sun.hor) : 1;
-        SKY_GLARE.update(camera, glareDir, { lum: (0.2126 * L.T[0] + 0.7152 * L.T[1] + 0.0722 * L.T[2]) * cT, seen: hE, isMoon: L.isMoon, phase: L.phase,
+        SKY_GLARE.update(camera, glareDir, { lum: (0.2126 * L.T[0] + 0.7152 * L.T[1] + 0.0722 * L.T[2]) * cT, seen: hE, isMoon: L.isMoon, phase: L.phase, seat: !inShed && cam.mode === 'cockpit',   // (GLARE-SEAT: no ray from the seat)
                                              aspect: renderer.domElement.width / Math.max(1, renderer.domElement.height), tint: [L.T[0] / mT, L.T[1] / mT, L.T[2] / mT] });
         SKY_GLARE.render(renderer);
         // NIGHT-SUN: the key light's disc over the WATER's horizon (the path's) - the moon's at night, as the terrain's share below
