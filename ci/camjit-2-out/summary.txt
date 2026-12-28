@@ -1,7 +1,9 @@
 camjit-2 HEAD dbc8687fb1090811cab12e713779a30d0f1ed57c
-RUNNING camjit-2
+RAN camjit-2
 CHECK | exit 0 | 0 s
 BUILD | exit 0 | 4 s
 FLY_home | exit 0 | 707 s
 C172_home | exit 0 | 310 s
 FLY_w7 | exit 0 | 322 s
+C172_w7 | exit 0 | 303 s
+DONE camjit-2
