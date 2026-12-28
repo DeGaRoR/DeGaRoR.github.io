@@ -1,2 +1,3 @@
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
+BETA | exit 1 | 262 s | GATE BETA: FAIL;
