@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 12:12Z
+# WORKER-2 status, 2026-12-28 12:19Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1236,6 +1236,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:31 NEW t28-2n (A0 REDS, release-critical, FIRST; ci/t28-2/run.sh read): c28-2b pauses at its next line boundary (line 5 of 9 running), then t28-2n runs alone; after it, c28-2b resumes, then c28-b2
 - 11:24 DONE t28-2n: COMMITHYGIENE, BUILT, JOINPARITY, POSETOL, DRAGPAUSE, GLARESEAT all PASS; JOINPARITY selftest PASS. c28-2b RESUMED from line 6; then c28-b2
 - 12:12 DONE c28-2b: PASS 46 / FAIL 2 (LINEUP, WORLD) / NO VERDICT 0; DERIVED 5 of 6 PASS, list:27 (Ultralight twin on floats) FAIL. NEW c28-b2 (ba4e9bd68: JOINPARITY, UISMOKE, UISMOKE-PHONEFLY, UISMOKE-PHONE alone) STARTED 12:11
+- 12:19 DONE c28-b2: PASS 3 (UISMOKE, UISMOKE-PHONEFLY, UISMOKE-PHONE) / FAIL 1: JOINPARITY, whose own line reads 'GATE JOINPARITY: 1 FAIL' (row: no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js). On t28-2n's tree 46c9a1df5 JOINPARITY was PASS. Worktrees removed; box idle. HOLDING for A0 REDS's next job
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
