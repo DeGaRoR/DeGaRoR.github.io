@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T20:03:45Z (UTC)
+- updated: 2026-12-28T20:33:48Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: liftoff-5 (its compare table + w14 trees, the last steps). NEXT: liftoff-13s-d (A0: FIRST). liftoff-5 is not stopped unasked: say so on the liftoff-13s-d branch note if it must be.
+- state: ALIVE. BUSY: liftoff-13s-d (A0: FIRST) beside liftoff-5's compare table + w14 trees. Then ws739-3, poseroll-3, savecyc-1 shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -65,8 +65,9 @@
 
 ## Running
 - liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z. BUILD 0, MINE 0, SELFTEST PASS. NOTE FOR REDS (16:2xZ, on the branch: ci/liftoff-5/NOTE_for_REDS.txt): LIFTOFF shard 0/8 was CUT at run_gates' 1800 s per-shard timeout (shard 1/8 started exactly 1800 s after run_gates). If all shards take as long, ~4 h of NO VERDICT; liftoff-8 too. Nothing killed or changed; waiting for your word.
+- liftoff-13s-d (from * A0 REDS, FIRST) 3c0b662bb1, shards 18-23 of 24 -> ci/liftoff-13s-d-out/ on claude/ci-results-liftoff-13s-d, pushed after each shard. RUNNING since 20:3xZ BESIDE liftoff-5's last steps (liftoff-5 not stopped unasked; LIFTOFF has no wall-clock verdict). BUILD exit 0.
+
 ## Queue (in order)
-- liftoff-13s-d (from * A0 REDS, FIRST, A0's order) 3c0b662bb1: bash ci/liftoff-13s/run.sh "$PWD/out-liftoff-13s-d" "18 19 20 21 22 23" -> ci/liftoff-13s-d-out/ on claude/ci-results-liftoff-13s-d after each shard, ~1-1.3 h
 - ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
 - poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
 - savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4
