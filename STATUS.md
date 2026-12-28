@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T02:33:04Z (UTC)
+- updated: 2026-12-28T02:52:51Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: steer2-b (since 22:24Z). Queue: savecyc-1-3, savecyc-1-4.
+- state: ALIVE. BUSY: savecyc-1 shard 3 (since 02:45Z), then shard 4. Queue empty after them.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,10 +64,10 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- steer2-b (from * A0 REDS, PRIORITY: Pilot's steering, read by 08:45 A0's time) tree A e794746bab vs tree B master d33acdc92a (L1-L4), tree A2 c70926e368 vs B (L5-L6) -> claude/ci-results-steer2-b. RUNNING since 22:24:48Z. CHANGE 00:06Z: L3 at 7 of 39 runs would end after 07:45Z, so L4, then A2's build + L5 + L6, now run BESIDE L3 on the 2 free cores (L3 itself untouched, same process). Every line pushed as it ends; L3 pushed every ~10 min. DONE beside it by 00:20Z: L4 GATE STEERNEW [shard 3/4]: PASS; L5 (A2 c70926e368 vs B) CERTGATES, CARDCORPUS identical (steer_ident DONE: 2 identical, 0 diff); L6 CARDFUTURE identical (steer_ident DONE: 1 identical, 0 diff), well before the 06:45Z cut. L3: 32 of 39 runs at 03:20Z; 28 identical, 4 DIFF (JOINPARITY, PILOTACT, PARKED, SAVE; lines word for word on the branch). The first: JOINPARITY line 34: A <FAIL no tool flies a validated build raw: _steernew_check.js> | B <PASS no tool flies a validated build raw (116 declared doors)>.
+- savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor-page census, no browser) -> claude/ci-results-savecyc-1-3, then -4. RUNNING since 02:45Z (shard 3); progress pushed every ~10 min.
 ## Queue (in order)
-- savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor page census, no browser) -> claude/ci-results-savecyc-1-3 and -4 (QUEUED pushed).
 ## Finished
+- steer2-b: DONE 02:45:38Z -> claude/ci-results-steer2-b. L1, L2 builds exit 0. L3 (A e794746bab vs B master d33acdc92a, core, 24 ids): steer_ident DONE: 35 identical, 4 diff, 0 only in one tree (39 lines). DIFF: JOINPARITY (A 'GATE JOINPARITY: 1 FAIL' - no tool flies a validated build raw: _steernew_check.js; B PASS), PILOTACT (a core file name only), PARKED (the stale-cook build hash only), SAVE (1187 rows of 1768 vs 1767). L4 GATE STEERNEW [shard 3/4]: PASS. L5 (A2 c70926e368 vs B): 2 identical (CERTGATES, CARDCORPUS). L6: 1 identical (CARDFUTURE), no cut. SKIPPED-BROWSER: DMGDETERMINISM, CARDS. L4-L6 ran beside L3 from 00:06Z, on the free cores.
 - t28-touched-C: DONE 22:24:48Z -> claude/ci-results-t28-touched-C (e0ecdd38c). PASS 25 / FAIL 3 / NO VERDICT 0 / SKIPPED 3. (a) hideck 919a153bca: ASSETS FAIL ('src/viewer/clouds.js has 8 (allowed 7)'), PASS alone on master d33acdc92a = NEW; the other 7 PASS. (b) ws565 833e9d6242: FLIGHTQ FAIL (1) (the Birdman) and DESIGNCHECK FAIL (200 N at the post: 4.2 mm vs 1.8 mm), both the SAME alone on master; the other gates PASS (TAXICLEAR's GATE lines PASS with some 'FAIL 1' rows printed, kept word for word). SKIPPED-TIMING: CLIMATE (both parts), PILOT (ws565). Worktrees removed.
 - turnpads-2: DROPPED ~20:15Z, never started at W9 (A0 REDS: it runs on the PERF-LEAD WORKER). W9 pushed only a QUEUED line to its branch earlier and pushes nothing more there.
 - truex-rc-1: DONE 19:06:36Z on f10be565c0 -> claude/ci-results-truex-rc-1 (a5e521258). PLANELISTS, REALREFS, REALBAND (no --write), COMMITHYGIENE: all PASS; build exit 0. Worktree removed.
