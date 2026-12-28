@@ -1,0 +1,1 @@
+QUEUED glarecost-1 on WORKER-10 (20:47Z 28 Dec): runs right after wearmemo-1 (A0 REDS); its out goes to ci/glarecost-1-out/.
