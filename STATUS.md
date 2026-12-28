@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T16:47:12Z (UTC)
+- updated: 2026-12-28T17:47:37Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - savecyc-1-6 (from * A0 REDS): RUNNING again since 16:44Z (resumed by SIGCONT after stand-2; 3 of ~17 cards were done before the freeze), then the chain
-- last progress: 16:47Z: stand-2 DONE @ d6ec1097b (hashes same A/B; B fewer ground reads); savecyc-1-6 resumed
+- running job: - ws772-1 (from * A0 REDS for * Planes · seaplanes): RUNNING since 17:5xZ on 3eb69049a (job.sh: build 0, survey of 21 boats/floatplanes running); savecyc-1-6 FROZEN (SIGSTOP) during its card 8, resumes after
+- last progress: 17:47Z: ws772-1 running (A0: before more savecyc); savecyc-1-6 frozen, 7 cards done
 - queue: 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
