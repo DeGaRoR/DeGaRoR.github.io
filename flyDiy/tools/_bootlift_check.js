@@ -138,6 +138,7 @@ async function child(which) {
     out.end = { state: W.BOOT.state, ready: L.some(e => e.k === 'ready'), fails: L.filter(e => e.k === 'fail').map(e => e.reason), steps: L.filter(e => e.k === 'step').map(e => e.id), vS: Math.round(P.clock.t / 1000),
       endMs: W.performance && W.performance.now ? Math.round(W.performance.now() - W.BOOT.opt.t0) : null };
     out.log = L.slice(-40).map(e => [e.t, e.k, e.id || e.reason || e.ms || ''].join(':'));
+    const WS = W.FLYDIY_WORLD_SETTLE; out.settle = WS ? { ms: WS.ms, n: WS.n, why: WS.why } : null;
   } else if (which === 'settle') {
     // WS-790 PROBE (REDS 28 Dec: no ruling before "which idle condition fails in node"), NOT a row of the gate (never in its
     // list): as the boot reaches 'world' its timeout goes to 10 virtual min, so settle (worldAtRest) runs to ITS OWN end - rest,
@@ -220,6 +221,11 @@ function verdict(r) {
     ok(d.restored, 'diag: the graphics put back exactly as they were');
   }
   if (r.which === 'hard') {
+    // A0 28 Dec: settle's seconds printed every run, red past its own bound (a boot that creeps up is seen in the counts, not only
+    // on the HP). 'past' = it ended on the bound (its seconds or its update cap) instead of at rest
+    const st = r.settle, sb = r.bound;
+    ok(!!(st && sb && st.why === 'rest' && st.ms < sb.ms && st.n < sb.updates), 'hard: settle rested inside its bound (' + (st ? (st.ms / 1000).toFixed(1) + ' s, ' + st.n + ' updates, ' + st.why : 'no settle record') +
+      (sb ? '; bound ' + sb.ms / 1000 + ' s / ' + sb.updates + ' updates' : '') + ')');
     ok(!!r.bound, 'hard: the page declares settle\'s bound (FLYDIY_SETTLE_BOUND: ' + JSON.stringify(r.bound) + ') - the timeout is derived from it');
     ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s; ' + JSON.stringify(Object.assign({}, r.timing || {}, { endMs: r.end.endMs })) + ')');
     if (!(r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)))) { console.log('  TRACE  hard: the looks ' + JSON.stringify(r.trace || []).slice(0, 1500));
