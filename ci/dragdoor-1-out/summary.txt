@@ -1,1 +1,7 @@
-RUNNING since 2026-12-28T09:01:13Z (WORKER-5)
+RUNNING dragdoor-1
+JOB dragdoor-1
+HEAD f181bf35599080bc68e7d432b212d106ce466eaa
+node v22.23.5 nproc 4 start 2026-12-28T09:01:46Z
+== verdicts
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
