@@ -1,0 +1,5 @@
+cabinfirst-3 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/cabinfirst-3 bdab2d9f205c06b8bb460dcfbee9d8c5698c4db5, HEAD bdab2d9f205c06b8bb460dcfbee9d8c5698c4db5
+start 2026-12-28T12:16:42Z; nproc 4; node v22.24.0
+command (repo root): bash ci/cabinfirst-3/run.sh "$PWD/out-cabinfirst-3"
+CABINFIRST node-only
