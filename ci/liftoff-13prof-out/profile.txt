@@ -1,1 +1,35 @@
   plane strip law | mode, lift-off V/Vs at m | h +100 / +200 / +300 m | 15 m at | max nose | min V/Vs | touch | end
+  C172 HOME old | normal, - Vs at 262 m | 3.2 m / 7.6 m / 10 m | 415 m past | 8 deg | - | no | CROSSWIND
+  C172 HOME new | plenty, 1.43 Vs at 445 m | 5.1 m / 19.9 m / 36.9 m | 188 m past | 11.7 deg | 1.28 | no | CROSSWIND
+  C172 w9 old | normal, - Vs at 247 m | 0.1 m / 1.3 m / 0.8 m | 452 m past | 8.4 deg | - | no | CROSSWIND
+  C172 w9 new | plenty, 1.25 Vs at 360 m | 0.1 m / 0.1 m / 6.7 m | 362 m past | 10.1 deg | 1.38 | no | CROSSWIND
+  C172 w15 old | short, - Vs at 259 m | 1.9 m / 5.6 m / 8.7 m | 524 m past | 7.7 deg | - | no | CROSSWIND
+  C172 w15 new | normal, 1.27 Vs at 339 m | 0.1 m / 1.6 m / 10.4 m | 389 m past | 9.9 deg | 1.34 | no | CROSSWIND
+  Cub HOME old | normal, - Vs at 98 m | 5.2 m / 15.9 m / 28.9 m | 203 m past | 6.2 deg | - | no | CROSSWIND
+  Cub HOME new | plenty, 1.23 Vs at 122 m | 9.7 m / 27.4 m / 33.9 m | 131 m past | 11.2 deg | 1.16 | no | CROSSWIND
+  Cub w9 old | normal, - Vs at 104 m | 4.7 m / 14.8 m / 27.9 m | 199 m past | 5.9 deg | - | no | CROSSWIND
+  Cub w9 new | plenty, 1.19 Vs at 118 m | 7 m / 25.2 m / 32.1 m | 140 m past | 11.5 deg | 1.15 | no | CROSSWIND
+  Cub w15 old | normal, - Vs at 85 m | 8 m / 17.9 m / 28.7 m | 250 m past | 6.1 deg | - | no | CROSSWIND
+  Cub w15 new | plenty, 1.18 Vs at 95 m | 8.6 m / 26.5 m / 32.3 m | 173 m past | 11.2 deg | 1.16 | no | CROSSWIND
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt-liftoff-13prof/flyDiy/builds/dc3_2026-10.json'
+    at Object.readFileSync (node:fs:440:20)
+    at rawOf (/workspace/wt-liftoff-13prof/flyDiy/tools/_load_build.js:87:48)
+    at Object.loadBuild (/workspace/wt-liftoff-13prof/flyDiy/tools/_load_build.js:123:13)
+    at defOf (/workspace/wt-liftoff-13prof/flyDiy/tools/_liftoff_check.js:72:144)
+    at fly (/workspace/wt-liftoff-13prof/flyDiy/tools/_liftoff_check.js:91:17)
+    at Object.<anonymous> (/workspace/wt-liftoff-13prof/flyDiy/tools/_liftoff_check.js:233:15)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt-liftoff-13prof/flyDiy/builds/dc3_2026-10.json'
+}
+
+Node.js v22.24.0
