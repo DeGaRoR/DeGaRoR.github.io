@@ -1,1 +1,3 @@
-RUNNING hulleye-1 (WORKER-6) since 2026-12-28T15:45:35Z
+hulleye-1 HEAD ccf8fd47ec3479853127c92d1a9e9870f956af2e
+RUNNING hulleye-1
+BUILD | exit 0
