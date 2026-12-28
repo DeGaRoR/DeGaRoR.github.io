@@ -1,1 +1,1 @@
-QUEUED rwysrc-2 on WORKER-10 (19:41Z 28 Dec): runs right after ws808-programs-1 (A0 REDS); its out goes to ci/rwysrc-2-out/.
+DROPPED rwysrc-2 (19:55Z 28 Dec, A0 REDS: superseded by rwysrc-4, the same job on Pilot's newer tree): never started.
