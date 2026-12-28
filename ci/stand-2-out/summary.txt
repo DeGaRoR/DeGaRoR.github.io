@@ -1,4 +1,1 @@
-A 008a9c127a432b4080e162a956090cacf3fbd15b (master 4d5ce1961a + ci)
-B 008a9c127a432b4080e162a956090cacf3fbd15b (master + engines-surf-2 ddd254ac36, merge exit 0)
-build A exit 0
-build B exit 0
+RUNNING stand-2 (WORKER-8) since 2026-12-28T16:17:47Z

@@ -1,5 +1,6 @@
 job stand-2 (from * A0 REDS, first-objective; WORKER-8, node only, own container, no helper)
-start 2026-12-28T16:14:53Z; ref claude/ci/stand-2 008a9c127a432b4080e162a956090cacf3fbd15b; HEAD 008a9c127a432b4080e162a956090cacf3fbd15b; nproc 4; node v22.24.0
+start 2026-12-28T16:17:47Z; ref claude/ci/stand-2 008a9c127a432b4080e162a956090cacf3fbd15b; HEAD 008a9c127a432b4080e162a956090cacf3fbd15b; nproc 4; node v22.24.0
 cmd (worktree root): bash ci/stand1/run2.sh "$PWD/ci/stand-2-out" (builds A and B; B = ../stand1_B, merged there locally, removed at the end; never pushed)
 ALONE: savecyc-1-6's census (node, ~7.4 GB resident) was FROZEN by SIGSTOP at a card boundary for the whole run - no CPU, its memory held; every other W8 process is an idle sleep loop
+W8 NOTE: a first attempt (16:1xZ, pushed @ ef145f86a) built B WITHOUT the merge (ddd254ac36 was not in W8's clone: run2.sh's merge failed, 'not something we can merge', and its merge-exit line reads another command's exit), so B = A; W8 stopped it in sweep A and fetched claude/engines-surf-2 (ddd254ac36); this run is the whole job again
 W8 note: the ms columns are this 4-core cloud box's (relative A vs B only); the ground reads and memo misses are the machine-free reading, as the job says
