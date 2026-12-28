@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-28T01:57:47Z
-RUNNING: planes-dartgear-1 (Planes) since 01:57Z
+2026-12-28T02:02:13Z
+RUNNING: idle
 QUEUE PLACES: 1 planes-dartgear-1 RUNNING since 01:57Z / 2 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
