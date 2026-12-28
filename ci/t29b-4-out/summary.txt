@@ -8,3 +8,10 @@ t29b-4 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:27:49Z
 GATE POSETOL: PASS
 POSETOL   PASS   559.6 s
 == line 4 start 22:37:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 4 exit 0 23:33:09
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+EDITFASTEQ PASS  1210.0 s  [4 shards]
+== line 5 start 23:33:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
