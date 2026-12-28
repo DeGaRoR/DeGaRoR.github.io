@@ -34,3 +34,5 @@ DMGPLOUGH PASS   126.3 s
 GATE DMGFLOATTO: PASS
 DMGFLOATTO PASS    94.1 s
 == line 9 start 09:49:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
+   (WORKER-2 09:50:42: pass 1 stopped at line 9's start, by me, so the line wouldn't be cut by the 2-hour cap; line 9 reruns whole in pass 2)
+== line 9 start 09:50:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
