@@ -1,1 +1,33 @@
-RUNNING deform-podbless on WORKER-7 since 10:56:25
+DONE deform-podbless
+HEAD 35df9a3a05 parent 2cd9f6f185
+build rc 0 10:56:32
+--bless rc 0 10:57:06
+--bless-bytes rc 0 10:57:51
+== cmp (committed -> the gate's own bless)
+--bless DIFF cub.bytes.cert: "b71b79dd:379135" -> undefined
+--bless DIFF cub.bytes.sim: "5949104c" -> undefined
+--bless DIFF cub.bytes.nodes: 97 -> undefined
+--bless DIFF jodel.bytes.cert: "385746e2:472524" -> undefined
+--bless DIFF jodel.bytes.sim: "183a4463" -> undefined
+--bless DIFF jodel.bytes.nodes: 115 -> undefined
+--bless DIFF c172.bytes.cert: "47d38963:477502" -> undefined
+--bless DIFF c172.bytes.sim: "75044baa" -> undefined
+--bless DIFF c172.bytes.nodes: 117 -> undefined
+--bless DIFF floats.bytes.cert: "80c9b708:502401" -> undefined
+--bless DIFF floats.bytes.sim: "b6cc1a20" -> undefined
+--bless DIFF floats.bytes.nodes: 130 -> undefined
+--bless DIFF twinf.def: "5dbc2296:160698" -> "a9f86394:160738"
+--bless DIFF twinf.bytes.cert: "819b9867:473031" -> undefined
+--bless DIFF twinf.bytes.sim: "75894bbb" -> undefined
+--bless DIFF twinf.bytes.nodes: 127 -> undefined
+--bless DIFF metal.bytes.cert: "47d38963:477502" -> undefined
+--bless DIFF metal.bytes.sim: "75044baa" -> undefined
+--bless DIFF metal.bytes.nodes: 117 -> undefined
+--bless DIFF note: " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 1 Dec (A0, train L40T): c172 + metal def only (e394635c -> 979efe9c) - WS-123 A
+--bless: 20 leaves differ of 31
+--bless-bytes DIFF twinf.bytes.cert: "819b9867:473031" -> "40923807:473033"
+--bless-bytes: 1 leaves differ of 31
+== bless
+blessed /tmp/claude-0/s/037449165271/scratchpad/dpodbless/wt/flyDiy/tools/_pod_base.json
+== bless-bytes
+blessed the bytes into /tmp/claude-0/s/037449165271/scratchpad/dpodbless/wt/flyDiy/tools/_pod_base.json: cub b71b79dd:379135 / 5949104c, jodel 385746e2:472524 / 183a4463, c172 47d38963:477502 / 75044baa, floats 80c9b708:502401 / b6cc1a20, twinf 40923807:473033 / 75894bbb, metal 47d38963:477502 / 75044baa

@@ -1,0 +1,23 @@
+--bless DIFF cub.bytes.cert: "b71b79dd:379135" -> undefined
+--bless DIFF cub.bytes.sim: "5949104c" -> undefined
+--bless DIFF cub.bytes.nodes: 97 -> undefined
+--bless DIFF jodel.bytes.cert: "385746e2:472524" -> undefined
+--bless DIFF jodel.bytes.sim: "183a4463" -> undefined
+--bless DIFF jodel.bytes.nodes: 115 -> undefined
+--bless DIFF c172.bytes.cert: "47d38963:477502" -> undefined
+--bless DIFF c172.bytes.sim: "75044baa" -> undefined
+--bless DIFF c172.bytes.nodes: 117 -> undefined
+--bless DIFF floats.bytes.cert: "80c9b708:502401" -> undefined
+--bless DIFF floats.bytes.sim: "b6cc1a20" -> undefined
+--bless DIFF floats.bytes.nodes: 130 -> undefined
+--bless DIFF twinf.def: "5dbc2296:160698" -> "a9f86394:160738"
+--bless DIFF twinf.bytes.cert: "819b9867:473031" -> undefined
+--bless DIFF twinf.bytes.sim: "75894bbb" -> undefined
+--bless DIFF twinf.bytes.nodes: 127 -> undefined
+--bless DIFF metal.bytes.cert: "47d38963:477502" -> undefined
+--bless DIFF metal.bytes.sim: "75044baa" -> undefined
+--bless DIFF metal.bytes.nodes: 117 -> undefined
+--bless DIFF note: " RE-ANCHORED 29 Nov (A0, train L40R): WS-065 LAZAIR-THRUST - a rod boom's thrust and wash run along its drawn shaft (params.thrAxis), so the rod-boom witnesses (the v7 ultralight, the Super Petrel copy, the twin floatplane) fly new steps by design; non-rod witnesses unchanged to the bit. RE-ANCHORED 1 Dec (A0, train L40T): c172 + metal def only (e394635c -> 979efe9c) - WS-123 AIRCRAFT-LOOKS edited the cessna172r card (the pillars; the 300 flown steps unchanged, sh fdd5799d); twinf left at its old pin (its red is master's own). RE-ANCHORED 30 Nov (WS-122, claude/ws122-wing-flex): the T-RUEX (builds/cessna172r_2026-11-08.json, keys c172 and metal) builds three more members - its A-post strut feet braced across the floor (a cross tube and a floor diagonal each, no mass) - def e394635c:176028 -> 7ec9ee34:176650, shakedown sheet fdd5799d -> 5abc0ce7 (same length); every other witness unchanged to the bit. RE-ANCHORED 1 Dec (A0 helper, train L40U, merge of WS-122): c172 + metal ONLY, re-measured on the merged tree (node tools/_pod_check.js --bless into a temp copy, these two keys taken) - both WS-123's pillars (L40T: def e394635c -> 979efe9c) and WS-122's braced strut feet (def e394635c -> 7ec9ee34, sheet fdd5799d -> 5abc0ce7) moved the T-RUEX card: def 979efe9c:175893 / 7ec9ee34:176650 -> b2794a26:176515, sheet 5abc0ce7 (WS-122's); twinf still at its old pin (the bless moves it too: master's own red). RE-ANCHORED 8 Dec (REDS, claude/ready/reds-6 on master f22e53e36; first-parent walks 2509e4d5c..e27956091, every step accepted): twinf def+sheet at train L40S ws068-axes 7e6a239eb (the twin floatplane is a rod boom: its frame off the cabin box; WS-068 re-pinned SKIS, not POD); c172 + metal SHEET at hotfix 46 spitfire-radiators 2bea6b213 and DEF at hotfix 65 WS-231 aerial 3298499ef; cub / jodel / floats unchanged. The bytes rows (NO BASE since the L40U re-anchor) blessed on the same tree (--bless-bytes)." -> undefined
+--bless: 20 leaves differ of 31
+--bless-bytes DIFF twinf.bytes.cert: "819b9867:473031" -> "40923807:473033"
+--bless-bytes: 1 leaves differ of 31
