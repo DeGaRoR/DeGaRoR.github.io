@@ -7,3 +7,7 @@ FROZEN 2026-12-28T17:46:32Z (SIGSTOP) during card 8 for ws772-1 (A0); resumes wh
 RESUMED 2026-12-28T17:56:04Z (SIGCONT) after ws772-1
 FROZEN 2026-12-28T18:03:04Z (SIGSTOP) for ws785-4 and ws785-2 (A0); resumes where it stopped
 RESUMED 2026-12-28T19:01:36Z (SIGCONT) after ws785-4 and ws785-2
+FROZEN 2026-12-28T19:01:39Z (SIGSTOP) for ws785-5, ws772-3, ws785-2b (A0); resumes where it stopped
+still FROZEN 2026-12-28T19:23:15Z for ws772-4, ws808-programs-b4, -b2, ws785-2b (A0)
+still FROZEN 2026-12-28T19:48:09Z for ws772-5, ws785-7, liftoff-9s-c, ws785-2b (A0)
+RESUMED 2026-12-28T21:06:23Z (SIGCONT) after liftoff-13s-c, to finish first (A0's order of 20:1xZ)
