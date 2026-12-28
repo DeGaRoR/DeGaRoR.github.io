@@ -6,10 +6,10 @@
 // is shaded. The depth test decides the picture, not the order (opaque, depth-tested): the same pixels - proven on the GPU apart
 // (tools/perf/cabinfirst_pics.js, byte-equal pictures with the switch on and off).
 //   M1 THE SORT (app.js's own solidSort and CABIN_FIRST text, vendor three, in a vm; a synthetic list): from the seat every plain opaque
-//      aeroplane part sorts before every world item; an aeroplane part with an order of its own, an alpha test or alpha to coverage
+//      aeroplane part sorts before every world item; an aeroplane part with an order of its own, no depth write, an alpha test or alpha to coverage
 //      keeps its place; the world's order is untouched; with cabin(null) (the outside views) the order is SOLID-FIRST's; ?cabinfirst=0
 //      and setCabinFirst(false) the same.
-//   M2 THE GATE CAN SEE: four broken copies of the rule (no -2; no order-of-its-own exclusion; no alpha-test exclusion; the stale prep
+//   M2 THE GATE CAN SEE: five broken copies of the rule (no -2; no order-of-its-own exclusion; no depth-writing test; no alpha-test exclusion; the stale prep
 //      kept across a cabin change) each fail M1.
 //   S  THE SOURCE: app.js sets solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null) right
 //      before the main picture and cabin(null) right after it (the mirror, the probes and the bakers never see it).
@@ -26,7 +26,7 @@ const ROOT = path.join(__dirname, '..'), argv = process.argv.slice(2), opt = (k,
 const BUILDS = opt('build', 'builds/cessna172r_2026-11-08.json,builds/cub_2026-09-20_corrected.json').split(',');
 const APP = path.join(ROOT, 'src', 'viewer', 'app.js');
 const START = '  let CABIN_FIRST = ', END = "    return sort;\n  })();\n";
-const RULE = "      if (cab && s.sfK === -1 && s.renderOrder === 0 && !(m.alphaTest > 0) && !m.alphaToCoverage && !m.transparent && inCab(o)) s.sfK = -2;";
+const RULE = "      if (cab && s.sfK === -1 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false && !(m.alphaTest > 0) && !m.alphaToCoverage && !m.transparent && inCab(o)) s.sfK = -2;";
 const STALE = "if (s.sfF !== f || s.sfO !== s.object || s.sfC !== cab) prep(s); if (t.sfF !== f || t.sfO !== t.object || t.sfC !== cab) prep(t);";
 
 // M1: the sort over a synthetic list
@@ -36,7 +36,7 @@ function module1(src, search) {
   const ctx = { console, Math, location: { search }, renderer: { info: { render: { frame: 1 } } } }; vm.createContext(ctx);
   vm.runInContext(fs.readFileSync(path.join(ROOT, 'vendor', 'three.min.js'), 'utf8'), ctx);
   vm.runInContext(src.slice(a, b + END.length) + '\nthis.solidSort = solidSort; this.getCF = () => CABIN_FIRST; this.setCF = v => { CABIN_FIRST = v; };', ctx);
-  const T = ctx.THREE, sort = ctx.solidSort, eye = new T.Vector3(0, 1.2, 0); sort.eye(eye);
+  const cf0 = ctx.getCF(), T = ctx.THREE, sort = ctx.solidSort, eye = new T.Vector3(0, 1.2, 0); sort.eye(eye);
   const scene = new T.Group(), craft = new T.Group(), body = new T.Group(); craft.add(body); scene.add(craft);
   let id = 0; const mat = (o = {}) => Object.assign(new T.MeshBasicMaterial(), o), items = [];
   const item = (tag, parent, m, ro, at, r = 1) => { const o = new T.Mesh(new T.BufferGeometry(), m); o.position.set(at, 0, 0); parent.add(o);
@@ -45,20 +45,21 @@ function module1(src, search) {
   const mTree = mat(), mHouse = mat(), mCover = mat(), mGround = mat(), mRoad = mat({ polygonOffset: true });
   item('tree', scene, mTree, -1, 40); item('tree', scene, mTree, -1, 8); item('house', scene, mHouse, 0, 60); item('cover', scene, mCover, -1, 15);
   item('ground', scene, mGround, -0.2, 5, 50); item('road', scene, mRoad, 0, 10);
-  const mPanel = mat(), mRoof = mat(), mHair = mat({ alphaTest: 0.5 }), mA2C = mat({ alphaToCoverage: true }), mOwn = mat(), mWing = mat();
-  item('cab', body, mPanel, 0, 0.8); item('cab', body, mRoof, 0, 0.3); item('cab', craft, mWing, 0, 3); item('cab', body, mPanel, 0, 1.5);
-  item('alpha', body, mHair, 0, 1); item('a2c', body, mA2C, 0, 1.1); item('own', body, mOwn, -1, 0.9); item('own', body, mOwn, 1, 0.9);
+  // (the craft's opaque meshes say renderOrder -1 in the game - shadow_near.js, an occluder before the ground - some stay at 0)
+  const mPanel = mat(), mRoof = mat(), mHair = mat({ alphaTest: 0.5 }), mA2C = mat({ alphaToCoverage: true }), mOwn = mat(), mWing = mat(), mNoDW = mat({ depthWrite: false });
+  item('cab', body, mPanel, -1, 0.8); item('cab', body, mRoof, 0, 0.3); item('cab', craft, mWing, -1, 3); item('cab', body, mPanel, -1, 1.5);
+  item('alpha', body, mHair, -1, 1); item('a2c', body, mA2C, 0, 1.1); item('own', body, mOwn, -0.5, 0.9); item('own', body, mOwn, 1, 0.9); item('nodw', body, mNoDW, -1, 0.7);
   const order = () => items.slice().sort(sort).map(s => s.tag + ':' + s.id);
   ctx.renderer.info.render.frame++; sort.cabin(null); const base = order();
   ctx.renderer.info.render.frame++; sort.cabin(craft); const seat = order();
   sort.cabin(null); const after = order();   // (the same frame: the cabin change alone must re-key)
   ctx.setCF(false); ctx.renderer.info.render.frame++; sort.cabin(ctx.getCF() ? craft : null); const off = order(); ctx.setCF(true);
-  return { base, seat, after, off, cabinFirst: ctx.getCF() };
+  return { base, seat, after, off, cabinFirst: cf0 };
 }
 const m1ok = r => {
   const cab = r.seat.filter(t => /^cab:/.test(t)), lastCab = Math.max(...cab.map(t => r.seat.indexOf(t)));
   const firstWorld = Math.min(...r.seat.filter(t => /^(tree|house|cover|ground|road):/.test(t)).map(t => r.seat.indexOf(t)));
-  const keepPlace = ['alpha', 'a2c', 'own'].every(k => r.seat.filter(t => t.startsWith(k + ':')).every(t => r.seat.indexOf(t) > lastCab));
+  const keepPlace = ['alpha', 'a2c', 'own', 'nodw'].every(k => r.seat.filter(t => t.startsWith(k + ':')).every(t => r.seat.indexOf(t) > lastCab));
   const worldSame = r.seat.filter(t => !/^cab:/.test(t)).join() === r.base.filter(t => !/^cab:/.test(t)).join();
   const baseInterleaved = r.base.indexOf(r.base.find(t => /^tree:/.test(t))) < Math.max(...r.base.filter(t => /^cab:/.test(t)).map(t => r.base.indexOf(t)));
   return cab.length === 4 && lastCab < firstWorld && lastCab === 3 && keepPlace && worldSame && baseInterleaved && r.after.join() === r.base.join() && r.off.join() === r.base.join();
@@ -85,7 +86,7 @@ async function page(build, out) {
     if (snap && camera === cam && scene && scene.isScene && !snap.done) {
       const cabNow = sort.cabinNow(), L = R.renderLists.get(scene, 0), list = L && L.opaque ? L.opaque.slice(0, L.opaque.length) : [];
       if (list.length) {
-        const row = s => { const o = s.object, m = s.material; return { craft: !!craftOf(o), k: s.sfK, ro: s.renderOrder, at: m.alphaTest > 0 || !!m.alphaToCoverage, po: !!m.polygonOffset, disc: !!(o.userData && o.userData.propDisc), go: s.groupOrder, fam: fam(o), id: o.id + '/' + m.id }; };
+        const row = s => { const o = s.object, m = s.material; return { craft: !!craftOf(o), k: s.sfK, ro: s.renderOrder, at: m.alphaTest > 0 || !!m.alphaToCoverage || !!m.transparent, po: !!m.polygonOffset, dw: !!(m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false), disc: !!(o.userData && o.userData.propDisc), go: s.groupOrder, fam: fam(o), id: o.id + '/' + m.id }; };
         const live = list.map(row), cabSet = cabNow;
         // SOLID-FIRST's own order for the same items (cabin(null)), then the cabin back as it was
         sort.cabin(null); const was = list.slice().sort(sort).map(row); sort.cabin(cabSet);
@@ -99,7 +100,7 @@ async function page(build, out) {
     if (!s.live) return { none: true };
     const live = s.live, was = s.was, cabIdx = live.map((r, i) => r.k === -2 ? i : -1).filter(i => i >= 0), last = cabIdx.length ? Math.max(...cabIdx) : -1;
     const worldBefore = live.slice(0, last + 1).filter(r => !r.craft).length;
-    const craftKept = live.filter(r => r.craft && r.k !== -2), craftPlain = live.filter(r => r.craft && r.k === -1 && r.ro === 0 && !r.at && !r.po);
+    const craftKept = live.filter(r => r.craft && r.k !== -2), craftPlain = live.filter(r => r.craft && r.k === -1 && r.dw && !r.at);
     const wasLastCraft = Math.max(-1, ...was.map((r, i) => r.craft && cabIdx.length && live.find(l => l.id === r.id && l.k === -2) ? i : -1));
     const by = {}; was.slice(0, wasLastCraft + 1).filter(r => !r.craft).forEach(r => { by[r.fam] = (by[r.fam] || 0) + 1; });
     const keyOf = a => Object.fromEntries(a.map(r => [r.id, r.k]));
@@ -130,7 +131,8 @@ const run = (build, out) => new Promise(res => { const c = spawn(process.execPat
   check('M1', !!q && q.cabinFirst === false, '?cabinfirst=0 reads the switch off', q ? 'cabinFirst ' + q.cabinFirst : 'did not run');
   // M2 the mutants
   const MUT = [['no -2', s => s.replace(RULE, '')],
-    ['an order of its own moves', s => s.replace(RULE, RULE.replace('s.sfK === -1 && s.renderOrder === 0 && ', '(s.sfK === -1 || s.renderOrder === -1) && '))],
+    ['an order of its own moves', s => s.replace(RULE, RULE.replace('s.sfK === -1 && ', 's.sfK < 0 && '))],
+    ['a part that writes no depth moves', s => s.replace(RULE, RULE.replace('m.depthWrite && m.depthTest && ', ''))],
     ['the alpha-tested parts move', s => s.replace(RULE, RULE.replace('!(m.alphaTest > 0) && ', ''))],
     ['the prep kept across a cabin change', s => s.replace(STALE, 'if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);')]];
   for (const [what, f] of MUT) { const mut = f(src); let m = null; if (mut !== src) try { m = module1(mut, ''); } catch (e) { m = null; }

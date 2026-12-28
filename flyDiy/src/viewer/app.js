@@ -248,8 +248,9 @@
   // CABIN-FIRST (A0 28 Dec, World's seat reading): FROM THE SEAT the aeroplane's own opaque parts draw before the world. SOLID-FIRST's
   // key put them in one class (-1) with the trees, the cover, the houses and the stones, ordered by material id: whatever came before
   // the cabin was shaded in full and then painted over by the panel, the roof, the floor and the pillars - about half the picture.
-  // Key -2 for an aeroplane part (under the 'craft' group) that sorts at -1 from renderOrder 0 and neither alpha-tests nor covers
-  // alpha: the depth test then rejects every world pixel behind the cabin before it is shaded. The depth test decides the picture,
+  // Key -2 for an aeroplane part (under the 'craft' group) in SOLID-FIRST's occluder class -1 (renderOrder 0, or the -1 shadow_near.js gives
+  // the craft's opaque meshes) that tests and writes the depth and neither alpha-tests nor covers alpha: the depth test then rejects every
+  // world pixel behind the cabin before it is shaded. The depth test decides the picture,
   // not the order: the same pixels. Nothing with an order of its own moves (the glass, the gauge covers, the clear lamps are
   // transparent or 1 / 2 / 2e6; the propeller disc is transparent); the outside views and the mirror's capture are untouched
   // (cabin(null)). ?cabinfirst=0 = before; FLYDIY_SOLIDFIRST.setCabinFirst(b) the same switch at run time (the paused A/B's pictures)
@@ -261,7 +262,7 @@
       const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
       s.sfF = renderer.info.render.frame; s.sfO = o; s.sfC = cab;
       s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
-      if (cab && s.sfK === -1 && s.renderOrder === 0 && !(m.alphaTest > 0) && !m.alphaToCoverage && !m.transparent && inCab(o)) s.sfK = -2;   // CABIN-FIRST, above
+      if (cab && s.sfK === -1 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false && !(m.alphaTest > 0) && !m.alphaToCoverage && !m.transparent && inCab(o)) s.sfK = -2;   // CABIN-FIRST, above
       if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
     };
     const sort = (s, t) => {
