@@ -51,3 +51,5 @@ LINE 16/21 start 12:13:37: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 16 exit 0 | memory kills 0 | GATE lines: 5
 LINE 17/21 start 12:15:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,SNOWMUDFX,SOFTGROUND,SPAWNSEAT,STAGES
 LINE 17 exit 0 | memory kills 0 | GATE lines: 5
+LINE 18/21 start 12:19:25: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTCHOOSER,STEADY20,STORAGE,STOREDRAW,STORY
+LINE 18 exit 0 | memory kills 0 | GATE lines: 5
