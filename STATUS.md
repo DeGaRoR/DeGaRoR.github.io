@@ -1,12 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T10:30:04Z (UTC)
+- updated: 2026-12-28T10:41:44Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws734-on-n HERE
-- last progress: 10:30Z c28-4 REDS C28 4 DONE 57/3/0, DERIVED 3/3; ws734-on-n running
-- queue: ws734-on-n (* A0 REDS: 31c4099769, COMMITHYGIENE + 18 damage gates alone + extra.sh; ~2.5 h): RUNNING HERE since 10:3xZ
+- running job: turnpads-map-2 HERE (URGENT)
+- last progress: 10:41Z ws734-on-n STOPPED for the release; turnpads-map-2 running
+- queue: turnpads-map-2 (* A0 REDS, URGENT, holds the release: ef0f48d462; bakes the map on aa6d0dc369 -> claude/ci-results-turnpads-map-1; ~25 min): RUNNING HERE since 10:41Z
+deform-podwhy (ee5872e172, ci_tools/deform-podwhy/run.sh): QUEUED
+deform-podbless (35df9a3a05, ci_tools/deform-podbless/run.sh): QUEUED
+deform-skisdef (1800667885, ci_tools/deform-skisdef/run.sh): QUEUED
+ws734-on-n (31c4099769): STOPPED for the release, re-runs from its start after the 4 above
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -179,6 +183,7 @@
 - deform-specs88 (* A0 REDS, Deform; 93d278c618; 06:26-06:32Z 28 Dec): DONE rc 0, 44/44 specs, sha256 b47c7fe038d8374e; out 08e91def7
 - game-wreckbind-1, game-tearcpu-1n, game-bindw-1n: DROPPED before start (* A0 REDS: replaced by ws734-on-n)
 - c28-4 (* A0 REDS, the release count; ceaa830eee; 07:16-10:25Z 28 Dec): REDS C28 4 DONE 57 PASS / 3 FAIL (TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1) / 0 NO VERDICT; DERIVED 3/3 PASS; out 3ed55dcb2
+- ws734-on-n: STOPPED (REDS, for the release) at 10:4xZ after DMGSKIN, DMGWALL PASS; re-runs later
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
