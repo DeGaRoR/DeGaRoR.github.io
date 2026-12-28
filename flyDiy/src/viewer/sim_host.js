@@ -110,7 +110,22 @@ function simHostProbe(world, pts, t, H, opts) {
       tr: world.treesNear ? world.treesNear(q[0], q[2], near).length : null,
       ob: world.obstacles ? world.obstacles.near(q[0], q[2], near).slice() : null })),
     stand: opts && opts.stand && H && H.sim ? simHostStand(world, H) : null,
+    split: opts && opts.split && H ? simHostSplit(H, opts.split) : null,
   };
+}
+// STEP-SPLIT (WS-747, * Engines · heat 28 Dec; A0: where do the worker's ~4 ms over the bare solver go?) - only when the probe asks
+// opts.split: 'on' starts a tally (H.split, read by H.step and publish: one test of a null when off), 'read' answers the medians so
+// far (ms a step: the page's commands, the pilot, sim.step, the day; ms a snapshot: its write + post), 'off' drops it.
+const SIM_HOST_SPLIT_N = 7200;
+function simHostSplit(H, mode) {
+  if (mode === 'off') { H.split = null; return { on: false }; }
+  if (mode === 'on' || !H.split) H.split = { n: 0, due: [], pilot: [], sim: [], day: [], snap: [] };
+  if (mode === 'on') return { on: true };
+  const S = H.split, med = a => { if (!a.length) return null; const s = a.slice().sort((x, y) => x - y); return +s[s.length >> 1].toFixed(3); };
+  const mean = a => a.length ? +(a.reduce((x, y) => x + y, 0) / a.length).toFixed(3) : null;
+  const R = { on: true, n: S.n, snaps: S.snap.length };
+  for (const k of ['due', 'pilot', 'sim', 'day', 'snap']) { R[k] = med(S[k]); R[k + 'Mean'] = mean(S[k]); }
+  return R;
 }
 // STAND-PROBE (WS-768, * Engines · heat 28 Dec; A0: what does the worker's sim pay standing at w8?) - only when the probe asks
 // opts.stand (off by default: nothing is read otherwise). The sim's last frame: the obstacles in reach and the trunk pairs (either
@@ -839,8 +854,12 @@ function makeSimHost(CORE, init, keptWorld) {
   // ONE STEP: app.js loop()'s `script(1/60); sim.step(1/60)`, the commands before it, the day after it
   // (`noDay`: the caller ticks the day itself, after a batch - H.dayTick)
   H.dayTick = dt => { if (dayOn && world.dayTick) { const cg = sim.cgPos(); world.dayTick(dt, sim.t, cg[0], cg[2]); } };
+  H.split = null;   // STEP-SPLIT (simHostSplit): null = off, nothing timed
   H.step = noDay => {
+    const SP = H.split !== null && H.split.n < SIM_HOST_SPLIT_N ? H.split : null;
+    let t0 = SP ? performance.now() : 0, t1 = 0;
     applyDue();
+    if (SP) { t1 = performance.now(); SP.due.push(t1 - t0); t0 = t1; }
     const ap = H.ap, dt = SIM_HOST_DT;
     if (!H.started) sim.ctl.brake = 0.6;
     else if (H.manual) {
@@ -854,8 +873,11 @@ function makeSimHost(CORE, init, keptWorld) {
       ap.update(dt);
     }
     if (H.crashed()) sim.ctl.thr = 0;     // G2105: the crash ending closes the throttle (app.js script(), the inline path's)
+    if (SP) { t1 = performance.now(); SP.pilot.push(t1 - t0); t0 = t1; }
     sim.step(dt);
+    if (SP) { t1 = performance.now(); SP.sim.push(t1 - t0); t0 = t1; }
     if (!noDay) H.dayTick(dt);
+    if (SP) { SP.day.push(performance.now() - t0); SP.n++; }
     H.steps++;
   };
   H.diverged = () => !Number.isFinite(sim.p[1]) || !!(sim.fault && sim.fault());   // G1801: or a node past the velocity guard
@@ -1022,6 +1044,7 @@ function simHostBody(CORE, SH, port) {
   const post = (m, tr) => { try { port.post(m, tr || []); } catch (e) { /* the page is gone */ } };
   // (due: G1100, the newest state's moment on the clock's schedule - the pump's; none = now)
   function publish(ran, maxMs, due) {
+    const SP = H.split, ts = SP ? performance.now() : 0;   // STEP-SPLIT: the snapshot's write + post
     let buf = null;
     while (pool.length && !buf) { const b = pool.pop(); if (b.byteLength === H.len * 8) buf = b; }
     if (!buf) { buf = new ArrayBuffer(H.len * 8); allocs++; }
@@ -1029,6 +1052,7 @@ function simHostBody(CORE, SH, port) {
     H.write(new Float64Array(buf), { seq: seq++, wall, due: due != null ? due : wall, stepMs: P.stepMs, dil: dil(), droppedS: P.droppedS,
                                      maxMs, ran, allocs, rate, running });
     post({ kind: 'snap', buf, meta: H.meta() }, [buf]);
+    if (SP && SP.snap.length < SIM_HOST_SPLIT_N) SP.snap.push(performance.now() - ts);
   }
   function stepTimed(noDay) {
     const s0 = performance.now();

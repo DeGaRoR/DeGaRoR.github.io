@@ -25,6 +25,10 @@
 //     counts (steps, obstN, the damage's armedN, the terrain memo, the obstacles within 25 m); (b) asked without it, stand: null -
 //     the counter is OFF BY DEFAULT; (c) the mutant - sim_host.js with that guard taken out answers unasked (in node, the file's own
 //     simHostProbe), so 6b reads the condition the source holds.
+//   7 STEP-SPLIT (WS-747, A0 28 Dec: the split stopwatch in the same small ready, off by default): (a) asked { split: 'on' }, then
+//     { split: 'read' } after 120 frames, the worker answers the step's parts (the page's commands, the pilot, sim.step, the day;
+//     the snapshot) with steps counted; (b) unasked, and after { split: 'off' }, split: null and the host's tally null; (c) the
+//     mutant - sim_host.js with the split's opts guard taken out answers unasked (node, the file's own simHostProbe).
 // Recorded: the superseded readies the flight refused (sim_link st.staleReady) - the race this gate is about.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -80,8 +84,11 @@ async function child() {
   const SW = W.FLYDIY_SIMW;
   // 6 STAND-PROBE (WS-768 part 1): the worker's probe asked { stand: true } answers its counts; asked without it, nothing (off by default)
   if (SW && !RACE) {
-    const ask = async opts => { SW.probe([], 0, 'stand', opts); await P.settleWorkers(); await P.frames(2); await P.settleWorkers(); const m = SW.state().probe; return m && m.facts ? { got: true, stand: m.facts.stand } : { got: false }; };
+    const ask = async opts => { SW.probe([], 0, 'stand', opts); await P.settleWorkers(); await P.frames(2); await P.settleWorkers(); const m = SW.state().probe; return m && m.facts ? { got: true, stand: m.facts.stand, split: m.facts.split } : { got: false }; };
     R.standOn = await ask({ stand: true }); R.standOff = await ask(undefined);
+    // 7 STEP-SPLIT: on, 120 frames, read, off, then unasked
+    R.splitOn = await ask({ split: 'on' }); await P.frames(120); await P.settleWorkers();
+    R.splitRead = await ask({ split: 'read' }); R.splitOff = await ask({ split: 'off' }); R.splitAfter = await ask(undefined);
   }
   if (SW) { const t = SW.state(); R.simw = { phase: t.phase, reason: t.reason, live: t.flight && t.flight.live, inline: t.flight && t.flight.inline, flights: t.flights, strays: t.strays, staleReady: t.staleReady || 0, dead: t.dead }; }
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
@@ -129,6 +136,11 @@ function report(R, race) {
     v(!!(A && A.steps > 0 && typeof A.obstN === 'number' && A.dmg && typeof A.dmg.armedN === 'number' && A.memo && Array.isArray(A.obstacles)),
       '6a STAND-PROBE: the worker\'s probe with { stand: true } answers its counts - ' + (A ? 'steps ' + A.steps + ', obstN ' + A.obstN + ', armedN ' + (A.dmg && A.dmg.armedN) + ', ' + (A.obstacles || []).length + ' obstacles within 25 m (' + (A.obstacles || []).map(o => o.tag + ' ' + o.d + ' m').slice(0, 4).join(', ') + '), trunks ' + A.trunks25 : JSON.stringify(R.standOn)));
     v(!!(B && B.got && B.stand === null), '6b STAND-PROBE OFF BY DEFAULT: the probe without it answers stand ' + JSON.stringify(B && B.stand));
+    const SR = R.splitRead && R.splitRead.split, num = x => typeof x === 'number' && isFinite(x) && x >= 0;
+    v(!!(R.splitOn && R.splitOn.split && R.splitOn.split.on && SR && SR.n > 0 && ['due', 'pilot', 'sim', 'day'].every(k => num(SR[k])) && SR.sim > 0 && SR.snaps > 0 && num(SR.snap)),
+      '7a STEP-SPLIT: asked on, then read after 120 frames, the worker answers the step\'s parts - ' + (SR ? SR.n + ' steps, ms a step (median): commands ' + SR.due + ', pilot ' + SR.pilot + ', sim.step ' + SR.sim + ', day ' + SR.day + '; snapshot ' + SR.snap + ' over ' + SR.snaps : JSON.stringify(R.splitRead)));
+    v(!!(B && B.split === null && R.splitOff && R.splitOff.split && R.splitOff.split.on === false && R.splitAfter && R.splitAfter.got && R.splitAfter.split === null),
+      '7b STEP-SPLIT OFF BY DEFAULT: unasked split ' + JSON.stringify(B && B.split) + ', asked off ' + JSON.stringify(R.splitOff && R.splitOff.split) + ', then unasked ' + JSON.stringify(R.splitAfter && R.splitAfter.split));
   }
   if (R.errors.length) console.log('  page errors: ' + R.errors.slice(0, 5).join(' | '));
 }
@@ -144,6 +156,13 @@ function standMutant() {
   const live = load(src), mut = load(src.replace(G, 'stand: H && H.sim ? simHostStand(world, H) : null,'));
   const a = live(W0, [], 0, H, undefined).stand, b = live(W0, [], 0, H, { stand: true }).stand, c = mut(W0, [], 0, H, undefined).stand;
   v(a === null && !!b && !!c, '6c STAND-PROBE MUTANT: this source answers stand ' + (a === null ? 'null' : 'SET') + ' unasked and ' + (b ? 'its counts' : 'NOTHING') + ' asked; on by default it answers ' + (c ? 'its counts unasked - 6b would be red' : 'NOTHING (the mutant is not live)'));
+  // 7c: the split's guard taken out
+  const GS = 'split: opts && opts.split && H ? simHostSplit(H, opts.split) : null,';
+  if (!src.includes(GS)) { v(false, '7c STEP-SPLIT MUTANT: the guard line is not in sim_host.js (' + GS + ')'); return; }
+  const mutS = load(src.replace(GS, 'split: H ? simHostSplit(H, opts && opts.split) : null,'));
+  const H2 = { sim: H.sim, steps: 1, started: true, split: null }, sa = live(W0, [], 0, H2, undefined).split, hostA = H2.split;
+  const sb = live(W0, [], 0, H2, { split: 'on' }).split, sc = mutS(W0, [], 0, { sim: H.sim, steps: 1, started: true, split: null }, undefined).split;
+  v(sa === null && hostA === null && !!(sb && sb.on) && sc !== null, '7c STEP-SPLIT MUTANT: this source answers split ' + JSON.stringify(sa) + ' unasked (the host\'s tally ' + JSON.stringify(hostA) + ') and ' + JSON.stringify(sb) + ' asked on; with its guard out it answers ' + (sc !== null ? JSON.stringify(sc).slice(0, 60) + ' unasked - 7b would be red' : 'null (the mutant is not live)'));
 }
 
 if (argv.includes('--child')) child().catch(e => { console.error(e && e.stack || e); process.exit(3); });
