@@ -2,3 +2,4 @@
   M/1 | exit 0 | GATE DERIVED: PASS
   M/2 | exit 0 | GATE DERIVED: PASS
   M/3 | exit 0 | GATE DERIVED: PASS
+  shards 4-17: not started or cut (PAUSED for the release count at 07:21Z: M 4-5 cut ~3 min in, no verdict, logs in cut_bug/ *_cut_count.log)

@@ -7,3 +7,4 @@ resumed 2026-12-27T21:29:03Z: DERIVED from T shard 4 (shards 4-5 of T cut at ~14
 resumed 2026-12-28T00:11:10Z: DERIVED from T shard 4 (shards 4-5 of T cut at ~14 min by this worker to fix its own summary bug: logs in cut_bug/, no verdict, re-run whole)
 resumed 2026-12-28T01:51:14Z: DERIVED from T shard 4 (shards 4-5 of T cut at ~14 min by this worker to fix its own summary bug: logs in cut_bug/, no verdict, re-run whole)
 resumed 2026-12-28T06:22:20Z: DERIVED from T shard 4 (shards 4-5 of T cut at ~14 min by this worker to fix its own summary bug: logs in cut_bug/, no verdict, re-run whole)
+PAUSED 2026-12-28T07:21:57Z for the release count (A0 REDS 07:2xZ: START NOW)

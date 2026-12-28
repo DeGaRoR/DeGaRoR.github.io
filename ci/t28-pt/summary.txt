@@ -1,4 +1,4 @@
-RUNNING t28-pt: DERIVED tree M shards up to 3 read
+PAUSED for the release count (WORKER-10, 07:21:57Z): step 1 on both trees done; DERIVED: trial tree all 18 shards read (17 PASS, T/5 FAIL list:27), master shards 0-3 read (4 PASS), M 4-17 not read
 
 == tree T
 HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
@@ -56,3 +56,4 @@ PARKED,TAXICLEAR: run_gates exit 1
   M/1 | exit 0 | GATE DERIVED: PASS
   M/2 | exit 0 | GATE DERIVED: PASS
   M/3 | exit 0 | GATE DERIVED: PASS
+  shards 4-17: not started or cut (PAUSED for the release count at 07:21Z: M 4-5 cut ~3 min in, no verdict, logs in cut_bug/ *_cut_count.log)
