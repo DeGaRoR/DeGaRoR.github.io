@@ -1,0 +1,18 @@
+builds/archaeopteryx_2026-11-10.json | fus STABLE (0/-) | cowl - | 493 s
+builds/cub_2026-09-20.json | fus STABLE (0/-) | cowl - | 462 s
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | fus STABLE (0/-) | cowl - | 480 s
+builds/boatlab/seawind.json | fus STABLE (0/-) | cowl - | 743 s
+builds/player/blue_plane_4_2026-12-20.json | fus STABLE (0/-) | cowl - | 495 s
+tools/fixtures/test_copies/cessnaMetal_pod_2026-10-22.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1000 s
+builds/candidates/build_v8_pusher_2026-09-11.json | fus STABLE (0/-) | cowl - | 448 s
+builds/player/pa28_cherokee_2026-12-04.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1042 s
+tools/fixtures/test_copies/dc3_study_fullsize_2026-10-23.json | fus STABLE (0/-) | cowl - | 579 s
+builds/candidates/flydiy-build (4).json | fus STABLE (0/-) | cowl STABLE (0/-) | 931 s
+builds/player/twin_otter_v2_2026-12-24.json | fus STABLE (0/-) | cowl - | 560 s
+tools/fixtures/test_copies/mosquito_1.json | fus STABLE (0/-) | cowl - | 511 s
+builds/candidates/pc6_floats_2026-11-13.json | fus STABLE (0/-) | cowl - | 611 s
+tools/fixtures/test_copies/beaver_2026-12-04.json | fus STABLE (0/-) | cowl - | 485 s
+tools/fixtures/test_copies/rufus_2026-10-18.json | fus STABLE (0/-) | cowl - | 473 s
+builds/candidates/tigermoth_2026-10.json | fus STABLE (0/-) | cowl - | 495 s
+tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | fus STABLE (0/-) | cowl - | 444 s
+tools/fixtures/test_copies/tigermoth_2026-10.json | fus STABLE (0/-) | cowl - | 500 s
