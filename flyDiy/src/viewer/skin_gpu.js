@@ -76,7 +76,11 @@
   const G = { prog: null, gl: null, ext: null, t0: 0, linkMs: null, ok: null, err: null, loc: null, tf: null, nd: null, ndW: 0,
               stats: { frames: 0, draws: 0, ms: 0, msMax: 0, upPl: 0, upNon: 0, drawers: 0, ranges: 0 } };
   // WS-734 TF-SCRATCH's switch (frame's riding draws): window.FLYDIY_TFSCR === true (app.js reads ?tfscr=1 / 0)
-  const scrOn = () => { try { return typeof window !== 'undefined' && window.FLYDIY_TFSCR === true; } catch (e) { return false; } };
+  const scrOn = () => { try { return typeof window !== 'undefined' && (window.FLYDIY_TFSCR === true || window.FLYDIY_TFSCR === 2); } catch (e) { return false; } };
+  // WS-734 MEASURING SWITCH, NOT A FEATURE (A0 28 Dec: taken out again once the four legs are read): window.FLYDIY_TFSCR === 2
+  // (?tfscr=2) = the riding's feedback into the scratch pair WITHOUT the copies - the drawn buffers are not touched, so the wreck's
+  // skin stays at its last pose. It splits the crash's GPU cost: the feedback passes alone against the drawn buffers' writes
+  const scrNoCopy = () => { try { return typeof window !== 'undefined' && window.FLYDIY_TFSCR === 2; } catch (e) { return false; } };
 
   // ---- the program: linked once a page, off the main thread where the driver can (KHR_parallel_shader_compile) ----
   function prepare(renderer) {
@@ -338,7 +342,8 @@
       gl.bindVertexArray(null);
       // TF-SCRATCH: the runs, out of the scratch pair into the drawer's own buffers (the feedback is unbound above: WebGL refuses
       // a buffer bound to the feedback and to a copy target at once)
-      if (scr && cps.length) {
+      if (scr && cps.length && scrNoCopy()) { G.stats.scrSkipped = (G.stats.scrSkipped || 0) + cps.length / 3 * 2; G.stats.scrV = (G.stats.scrV || 0) + sOff; }
+      else if (scr && cps.length) {
         for (const [src, dst] of [[G.scrP, D.posBuf], [G.scrN, D.nrmBuf]]) {
           gl.bindBuffer(gl.COPY_READ_BUFFER, src); gl.bindBuffer(gl.COPY_WRITE_BUFFER, dst);
           for (let i = 0; i < cps.length; i += 3) gl.copyBufferSubData(gl.COPY_READ_BUFFER, gl.COPY_WRITE_BUFFER, cps[i + 1] * 12, cps[i] * 12, cps[i + 2] * 12);
