@@ -20,7 +20,11 @@
 //   2 the page's sim.t advances with the flight (>= 0.9 x the frames' sim seconds after the start);
 //   3 the page's sim.cgPos() IS the drawn pose's CG: within 0.5 m of the mass centre of the node positions the mirror
 //     writes (sim.p, the ones poseModel draws), at the end and at every read;
-//   4 the CG moved off the start (the run is a run: > 5 m), so 3 is not two copies of the start.
+//   4 the CG moved off the start (the run is a run: > 5 m), so 3 is not two copies of the start;
+//   6 STAND-PROBE (WS-768 part 1, * Engines · heat 28 Dec; A0's rows): (a) the worker's probe asked { stand: true } answers its
+//     counts (steps, obstN, the damage's armedN, the terrain memo, the obstacles within 25 m); (b) asked without it, stand: null -
+//     the counter is OFF BY DEFAULT; (c) the mutant - sim_host.js with that guard taken out answers unasked (in node, the file's own
+//     simHostProbe), so 6b reads the condition the source holds.
 // Recorded: the superseded readies the flight refused (sim_link st.staleReady) - the race this gate is about.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -74,6 +78,11 @@ async function child() {
   await P.settleWorkers(); read('start'); R.t0 = s.t; R.cg0 = s.cgPos();
   for (let k = 1; k <= 6; k++) { await P.frames(Math.round(FRAMES / 6)); await P.settleWorkers(); read('f' + Math.round(k * FRAMES / 6)); }
   const SW = W.FLYDIY_SIMW;
+  // 6 STAND-PROBE (WS-768 part 1): the worker's probe asked { stand: true } answers its counts; asked without it, nothing (off by default)
+  if (SW && !RACE) {
+    const ask = async opts => { SW.probe([], 0, 'stand', opts); await P.settleWorkers(); await P.frames(2); await P.settleWorkers(); const m = SW.state().probe; return m && m.facts ? { got: true, stand: m.facts.stand } : { got: false }; };
+    R.standOn = await ask({ stand: true }); R.standOff = await ask(undefined);
+  }
   if (SW) { const t = SW.state(); R.simw = { phase: t.phase, reason: t.reason, live: t.flight && t.flight.live, inline: t.flight && t.flight.inline, flights: t.flights, strays: t.strays, staleReady: t.staleReady || 0, dead: t.dead }; }
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
   fs.writeFileSync(out, JSON.stringify(R));
@@ -96,6 +105,7 @@ function main() {
     console.log('== ' + (race ? 'THE RACE FORCED: the first init\'s ready held until a second flight began (Restart), then both released in order' : 'THE START AS THE USER FLIES IT'));
     report(run(race), race);
   }
+  standMutant();
   console.log('GATE SIMWORKER-FLOAT: ' + (fails ? 'FAIL' : 'PASS'));
   process.exit(fails ? 1 : 0);
 }
@@ -114,7 +124,26 @@ function report(R, race) {
   console.log('  (superseded readies refused: ' + (S.staleReady || 0) + '; flights begun: ' + S.flights + ')');
   if (race) v(R.held > R.heldBefore && R.flightsAfter > R.flightsBefore && (S.staleReady || 0) >= 1,
     '5 RACE: the crossing happened and the stale ready was refused - ' + R.held + ' messages held over ' + R.flightsBefore + ' -> ' + R.flightsAfter + ' flights, ' + (S.staleReady || 0) + ' refused (>= 1)');
+  if (!race) {
+    const A = R.standOn && R.standOn.stand, B = R.standOff;
+    v(!!(A && A.steps > 0 && typeof A.obstN === 'number' && A.dmg && typeof A.dmg.armedN === 'number' && A.memo && Array.isArray(A.obstacles)),
+      '6a STAND-PROBE: the worker\'s probe with { stand: true } answers its counts - ' + (A ? 'steps ' + A.steps + ', obstN ' + A.obstN + ', armedN ' + (A.dmg && A.dmg.armedN) + ', ' + (A.obstacles || []).length + ' obstacles within 25 m (' + (A.obstacles || []).map(o => o.tag + ' ' + o.d + ' m').slice(0, 4).join(', ') + '), trunks ' + A.trunks25 : JSON.stringify(R.standOn)));
+    v(!!(B && B.got && B.stand === null), '6b STAND-PROBE OFF BY DEFAULT: the probe without it answers stand ' + JSON.stringify(B && B.stand));
+  }
   if (R.errors.length) console.log('  page errors: ' + R.errors.slice(0, 5).join(' | '));
+}
+// 6c THE MUTANT (A0 28 Dec): sim_host.js with the counter ON BY DEFAULT (its opts.stand guard taken out) must answer a probe asked
+// without it - the condition 6b reads is the one this source holds. In node, the file's own simHostProbe, a bare world and host.
+function standMutant() {
+  const Module = require('module');
+  const file = path.join(ROOT, 'src', 'viewer', 'sim_host.js'), src = fs.readFileSync(file, 'utf8');
+  const G = 'stand: opts && opts.stand && H && H.sim ? simHostStand(world, H) : null,';
+  const load = text => { const m = new Module(file, null); m.filename = file; m.paths = Module._nodeModulePaths(path.dirname(file)); m._compile(text, file); return m.exports.simHostProbe; };
+  const H = { sim: { out: { obstN: 0, tkPairs: 0 }, p: [0, 0, 0], ctl: {} }, steps: 1, started: true }, W0 = {};
+  if (!src.includes(G)) { v(false, '6c STAND-PROBE MUTANT: the guard line is not in sim_host.js (' + G + ')'); return; }
+  const live = load(src), mut = load(src.replace(G, 'stand: H && H.sim ? simHostStand(world, H) : null,'));
+  const a = live(W0, [], 0, H, undefined).stand, b = live(W0, [], 0, H, { stand: true }).stand, c = mut(W0, [], 0, H, undefined).stand;
+  v(a === null && !!b && !!c, '6c STAND-PROBE MUTANT: this source answers stand ' + (a === null ? 'null' : 'SET') + ' unasked and ' + (b ? 'its counts' : 'NOTHING') + ' asked; on by default it answers ' + (c ? 'its counts unasked - 6b would be red' : 'NOTHING (the mutant is not live)'));
 }
 
 if (argv.includes('--child')) child().catch(e => { console.error(e && e.stack || e); process.exit(3); });
