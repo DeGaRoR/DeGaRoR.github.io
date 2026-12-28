@@ -245,22 +245,35 @@
   // the nearest first, by the distance to its sphere: three's z is the mesh's ORIGIN, which is the world's for every merged mesh.
   // The depth test decides the picture, not the order: the same pixels. ?solidfirst=0 = before.
   const SOLID_FIRST = !(typeof location !== 'undefined' && /[?&]solidfirst=0(&|$)/.test(location.search || ''));
+  // CABIN-FIRST (A0 28 Dec, World's seat reading): FROM THE SEAT the aeroplane's own opaque parts draw before the world. SOLID-FIRST's
+  // key put them in one class (-1) with the trees, the cover, the houses and the stones, ordered by material id: whatever came before
+  // the cabin was shaded in full and then painted over by the panel, the roof, the floor and the pillars - about half the picture.
+  // Key -2 for an aeroplane part (under the 'craft' group) in SOLID-FIRST's occluder class -1 (renderOrder 0, or the -1 shadow_near.js gives
+  // the craft's opaque meshes) that tests and writes the depth and neither alpha-tests nor covers alpha: the depth test then rejects every
+  // world pixel behind the cabin before it is shaded. The depth test decides the picture,
+  // not the order: the same pixels. Nothing with an order of its own moves (the glass, the gauge covers, the clear lamps are
+  // transparent or 1 / 2 / 2e6; the propeller disc is transparent); the outside views and the mirror's capture are untouched
+  // (cabin(null)). ?cabinfirst=0 = before; FLYDIY_SOLIDFIRST.setCabinFirst(b) the same switch at run time (the paused A/B's pictures)
+  let CABIN_FIRST = !(typeof location !== 'undefined' && /[?&]cabinfirst=0(&|$)/.test(location.search || ''));
   const solidSort = (() => {
-    let eye = null, v = null;
+    let eye = null, v = null, cab = null;
+    const inCab = o => { for (let p = o; p; p = p.parent) if (p === cab) return true; return false; };
     const prep = s => {   // (a render item is pooled: read once a frame, per object)
       const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
-      s.sfF = renderer.info.render.frame; s.sfO = o;
+      s.sfF = renderer.info.render.frame; s.sfO = o; s.sfC = cab;
       s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
+      if (cab && s.sfK === -1 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false && !(m.alphaTest > 0) && !m.alphaToCoverage && !m.transparent && inCab(o)) s.sfK = -2;   // CABIN-FIRST, above
       if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
     };
     const sort = (s, t) => {
-      const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object) prep(s); if (t.sfF !== f || t.sfO !== t.object) prep(t);
+      const f = renderer.info.render.frame; if (s.sfF !== f || s.sfO !== s.object || s.sfC !== cab) prep(s); if (t.sfF !== f || t.sfO !== t.object || t.sfC !== cab) prep(t);
       return s.groupOrder - t.groupOrder || s.sfK - t.sfK || s.material.id - t.material.id || (s.materialVariant || 0) - (t.materialVariant || 0) || s.sfD - t.sfD || s.id - t.id;
     };
     sort.eye = p => { eye = p; };
+    sort.cabin = g => { cab = g || null; }; sort.cabinNow = () => cab;   // CABIN-FIRST: the aeroplane's group for the main picture from the seat, else null
     return sort;
   })();
-  if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
+  if (typeof window !== 'undefined') window.FLYDIY_SOLIDFIRST = { on: SOLID_FIRST, get cabinFirst() { return CABIN_FIRST; }, setCabinFirst: b => { CABIN_FIRST = !!b; }, sort: solidSort, set: b => renderer.setOpaqueSort(b ? solidSort : null) };
   if (typeof window !== 'undefined') { window.FLYDIY_TSL_ON = TSL_ON; window.FLYDIY_RENDERER = renderer; }   // the graphics menu's tone/exposure rows drive it
   // THE PERF LAB'S SWITCHES (PERF-LEAD, 22 Nov 2026). Each is OPT-IN by the URL and changes nothing without it: one
   // question each for a same-build A/B on the box (tools/perf/load_matrix.sh), not features.
@@ -25575,9 +25588,11 @@
     // built behind it, a row changed in it.) The target is rebuilt only at a garage <-> flight crossing on a scale under 1, and the
     // auto scale sits out the garage (aa_resolve.js setFloor). GATE PHONETRIP's and GATE GARAGERES's resolution rows
     if (aa && aa.setFloor && GARAGE_FULL) aa.setFloor(inGarage && !introAt ? 1 : 0);
+    solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);   // CABIN-FIRST (top of the file): the main picture only
     if (relHold) framePresented = false;
     else if (aa) framePresented = aa.render(inGarage && !introAt ? garageScene() : scene, camera) !== 'held';
     else renderer.render(inGarage && !introAt ? garageScene() : scene, camera);
+    solidSort.cabin(null);
     matOnceRelease();   // MATONCE: the scene walks again from the next frame's walk
     // PERF-LEAD (23 Nov, ROWS 14 / 15): THE TIME THE SCREEN SHOWED NO NEW PICTURE. A held frame costs its 100-230 ms in the
     // recorder's frame times - and puts nothing on the screen: the Cub's crash read "worst frame 233 ms" while the screen
