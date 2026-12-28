@@ -1,0 +1,2 @@
+HEADCHECK git rev-parse HEAD = 29876a1c97f60b16c9c5c72642a58343524e8b89 = the job ref (fresh detached worktree)
+3
