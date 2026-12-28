@@ -21,6 +21,8 @@ COVERGROW | exit 0 | 527 s | GATE COVERGROW: PASS;
 FARSLOTS | exit 0 | 9 s | GATE FARSLOTS: PASS;
 FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
 GAMEPREM | exit 0 | 16 s | GATE GAMEPREM: PASS;
+GARAGEVIEW | exit 0 | 6 s | GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home);GATE GARAGEVIEW: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
