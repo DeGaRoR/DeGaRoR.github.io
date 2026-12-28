@@ -1,7 +1,11 @@
-RUNNING rc-p2
+DONE ALL PASS rc-p2
 JOB rc-p2
 HEAD 5d4a0c959e60d8c56ae0527535a35ad74e7f228d
 node v22.23.5 nproc 4 start 2026-12-28T18:27:56Z
+end 2026-12-28T18:29:25Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+DMGSKINGPU | exit 0 | 85 s | GATE DMGSKINGPU: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
 == FAIL rows, word for word
