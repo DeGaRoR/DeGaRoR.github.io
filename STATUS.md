@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T14:42:11Z (UTC)
+- updated: 2026-12-28T14:42:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T14:42:11Z crash-1 ended; standing by
+- last progress: 2026-12-28T14:42:41Z crash-1 DONE (same end hash A/B; careful steps identical, every rest step careful on both); standing by
 
 ## Queue (in order)
-RUNNING: crash-1 (* A0 REDS for Engines: e2a5af5e4b, live vs WS-681 LEAN 00b93f32f8, the C172 and DC-3 dives A B A B, ALONE, ~30-60 min; a measurement, no verdict) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 14:42Z 28 Dec).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -156,6 +156,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - plantslice-3 (* A0 REDS): DONE 13:39Z 28 Dec on df92f28c5: COMMITHYGIENE PASS, build 0, COVERBLOCKS FAIL (1): row 9 lawn 'the sliced cells wait no longer than the whole ones' (whole 1561.5 ms, sliced 4091.4 ms) - a row on the REAL clock (no look/tick), so TIMING-SENSITIVE: noted, to read again on the test box -> claude/ci-results-plantslice-3
 - plantslice-4 (* A0 REDS): DONE 13:58Z 28 Dec on 3f418c7e3: COMMITHYGIENE PASS, build 0, COVERBLOCKS FAIL (1): the same row 9 lawn (whole 1661.8 ms, sliced 5360.1 ms; pictures cut 0), a real-clock row, TIMING-SENSITIVE: noted -> claude/ci-results-plantslice-4
 - drawcut1-b (* A0 REDS, BRUTUS-5 tree 1): DONE 14:32Z 28 Dec on 9a23ac307: COMMITHYGIENE, BOOT, UISMOKE, PROGRAMS, FLOWNBAKE, DMGWRECK, BENCH PASS; DMGSCAR FAIL (2 of 111, the same two wheel drops) -> claude/ci-results-drawcut1-b
+- crash-1 (* A0 REDS for Engines, a timing measurement run ALONE): DONE 14:41Z 28 Dec on e2a5af5e4b (A live) vs 00b93f32f8 (B WS-681 LEAN): 8 dives, all exit 0; the same end hash A and B (c172 b4494974, dc3 1aee76aa); CAREFUL steps identical A and B in every phase - every step of impact, sliding and REST careful on both (c172 rest 1535/1535, dc3 1237/1237); step medians ~equal (rest c172 ~21 ms, dc3 ~24-26 ms on this 4 vCPU box) -> claude/ci-results-crash-1 @62e40e9e
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
