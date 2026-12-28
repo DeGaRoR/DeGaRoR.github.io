@@ -1705,7 +1705,7 @@ function makeSim(def, world) {
   // arming did on such a frame is done on armB: the supports' limiters, the post-break pass's switch, the cuts measured every
   // substep, the occupants recorded - so a quiet frame is the old rule's to the bit, and only the members' loop is cheap.
   // params.armGuard false = W unguarded (a gate's control)
-  const ARM_GUARD = !(P_.armGuard === false);
+  const ARM_GUARD = !(P_.armGuard === false), ARM_LEAN = ARM_GUARD && !(P_.armLean === false);
   let armB = false, armG = false;
   const ARM_FRAC = typeof P_.armFrac === 'number' ? P_.armFrac : 0.5;   // (params.armFrac: a gate's mutant only)
   // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
@@ -1761,7 +1761,7 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false; graceG = false;
     if (!DMG_ON) return;
-    const armX = PEAK || _prN || _obstRecs.length || scrape || waterDynamic();   // from outside: ends the grace
+    const armO = PEAK || _prN || _obstRecs.length || waterDynamic(), armX = armO || scrape;   // from outside: ends the grace (armO: not the scrape)
     if (spawnGrace > 0) {                        // SPAWN-GRACE: settling onto the drawn gear - the gear's load alone arms nothing
       // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
       // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
@@ -1775,7 +1775,14 @@ function makeSim(def, world) {
         if (ctl.thr > 0.05 || vc2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; graceG = true; }
       }
     }
-    if (armX || (ARM_OLD && (DMG.yields || DMG.dents)) || clArm) { armed = true; scrape = false; DMG.armedN++; return; }   // (WS-681: a yield or a dent arms every frame only under params.armOld)
+    if (ARM_OLD && (DMG.yields || DMG.dents)) { armed = true; scrape = false; DMG.armedN++; return; }
+    // WS-681 LEAN (the probe, 28 Dec: a wreck lying still was armed by a STRAIGHT member resting at 0.51-0.73 of its cap - the DC-3's
+    // WR-WB, the Cub's WR-S1TR, the C172's axle - and a rolling one by its scrape): once the airframe has yielded the GUARD judges
+    // every member on every substep and the old rule's other arming runs on armB, so arming is the cost's alone, never the
+    // result's - only what comes from outside (an obstacle, a probe, the water, the certificate's peaks) arms it; the scrape,
+    // the cuts and the members' load are the guard's. params.armLean false = the guard with W's arming (a gate's control)
+    if (ARM_LEAN && (DMG.yields > 0 || DMG.dents > 0)) { scrape = false; if (armO) { armed = true; DMG.armedN++; } return; }
+    if (armX || clArm) { armed = true; scrape = false; DMG.armedN++; return; }   // (WS-681: a yield or a dent arms every frame only under params.armOld)
     for (let bi = 0; bi < nb; bi++) {
       if (graceG && gearB[bi]) continue;         // GEAR-ONLY: the gear waits for the settling
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
