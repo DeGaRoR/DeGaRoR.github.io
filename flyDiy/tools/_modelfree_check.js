@@ -120,6 +120,32 @@ const PAGE = `(() => {
           texMB: +(tB / 1048576).toFixed(1), texGpuMB: +(tUp / 1048576).toFixed(1) }); }
       const info = (W.FLIGHT_PROBE && W.FLIGHT_PROBE.renderer && W.FLIGHT_PROBE.renderer()) || W.renderer || null;
       return { held: out, gl: info && info.info ? { geometries: info.info.memory.geometries, textures: info.info.memory.textures, programs: (info.info.programs || []).length } : null }; },
+    // A0 28 Dec (cheaper than a snapshot): is the held group still HUNG somewhere (its .parent chain), and which window global
+    // reaches any object of it (own properties, Map / Set entries, arrays; no getters, no DOM, no typed arrays; closures are not
+    // seen - the snapshot covers those). Up to 6 paths, 3 M objects, 60 s
+    reach: () => { const held = __MF.heldObjs(); if (!held.length) return { held: 0 };
+      const T = new Map(); held.forEach((g, i) => g.traverse(o => { if (!T.has(o)) T.set(o, i); }));
+      const chains = held.map(g => { const c = []; for (let q = g.parent, k = 0; q && k < 12; q = q.parent, k++) c.push((q.name || q.type || '?') + (q.isScene ? ' (a Scene)' : ''));
+        return c.length ? c.join(' < ') : 'no parent'; });
+      const seen = new Set(), from = new Map(), q = [], paths = [], t0 = Date.now(), SKIP = new Set(['__MF', 'FLYDIY_MODEL_WEAK', 'window', 'self', 'top', 'parent', 'frames', 'globalThis', 'document']);
+      const isNode = v => typeof Node !== 'undefined' && v instanceof Node;
+      for (const k of Object.getOwnPropertyNames(window)) { if (SKIP.has(k)) continue; let v; try { const d = Object.getOwnPropertyDescriptor(window, k); v = d && d.value; } catch (e) { continue; }
+        if (v && (typeof v === 'object' || typeof v === 'function') && !seen.has(v) && !isNode(v)) { seen.add(v); from.set(v, [null, k]); q.push(v); } }
+      const label = v => { const p = []; for (let x = v, k = 0; x && k < 40; k++) { const f = from.get(x); if (!f) break; p.unshift(f[1]); x = f[0]; } return p.join(''); };
+      const visit = (par, edge, v) => { if (!v || (typeof v !== 'object' && typeof v !== 'function') || seen.has(v) || isNode(v) || ArrayBuffer.isView(v) || v instanceof ArrayBuffer) return;
+        seen.add(v); from.set(v, [par, edge]);
+        if (T.has(v)) { if (paths.length < 6) paths.push('plane ' + T.get(v) + ' (' + (v.name || v.type || '?') + '): ' + label(v)); return; }
+        q.push(v); };
+      for (let h = 0; h < q.length && paths.length < 6 && seen.size < 3e6 && Date.now() - t0 < 60000; h++) { const o = q[h];
+        if (T.has(o)) continue;
+        try {
+          if (o instanceof Map) { let i = 0; for (const [k, v] of o) { visit(o, '.get(' + (typeof k === 'string' ? k.slice(0, 24) : '#' + i) + ')', v); visit(o, '.key#' + i, k); i++; } continue; }
+          if (o instanceof Set) { let i = 0; for (const v of o) visit(o, '.set#' + i++, v); continue; }
+          if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) visit(o, '[' + i + ']', o[i]); continue; }
+          for (const k of Object.getOwnPropertyNames(o)) { if (k === 'parent' && o.isObject3D) continue;   // upward is not a holder
+            let d; try { d = Object.getOwnPropertyDescriptor(o, k); } catch (e) { continue; } if (d && 'value' in d) visit(o, (/^[A-Za-z_$][\w$]*$/.test(k) ? '.' + k : '[' + JSON.stringify(k).slice(0, 30) + ']'), d.value); }
+        } catch (e) {} }
+      return { held: held.length, chains, paths, seen: seen.size, ms: Date.now() - t0 }; },
     count: () => { const L = W.FLYDIY_MODEL_WEAK; if (!L || !L.push) return { noArray: true };
       const M = W.FLIGHT_PROBE && W.FLIGHT_PROBE.model && W.FLIGHT_PROBE.model(), cur = M && M.grp;
       const stepOf = n => { let s = 'boot'; for (const [l, k] of steps) if (n >= k) s = l; return s; };
@@ -141,6 +167,9 @@ async function detail(cmd, ev, on, tag, c) {
   for (const h of sz.held) log(tag + ': HELD #' + h.n + ' ' + h.key + ': ' + h.meshes + ' meshes, ' + h.geometries + ' geometries, ' + h.textures + ' textures (' + h.shared + ' shared with the stand)' +
     ' | geometry ' + h.geoMB + ' MB in the page, ' + h.geoGpuMB + ' MB still uploaded | textures ' + h.texMB + ' MB, ' + h.texGpuMB + ' MB still uploaded');
   if (sz.gl) log(tag + ': renderer memory: ' + sz.gl.geometries + ' geometries, ' + sz.gl.textures + ' textures, ' + sz.gl.programs + ' programs');
+  try { const rc = await ev('__MF.reach()'); if (rc.held) { rc.chains.forEach((c, i) => log(tag + ': plane ' + i + ' hangs on: ' + c));
+      log(tag + ': reach from window (' + rc.seen + ' objects, ' + rc.ms + ' ms): ' + (rc.paths.length ? '' : 'no path through globals (a closure holds it)'));
+      for (const p of rc.paths) log(tag + ':   ' + p); } } catch (e) { log(tag + ': reach failed: ' + String(e.message || e).slice(0, 200)); }
   const arr = await cmd('Runtime.evaluate', { expression: '__MF.heldObjs()', objectGroup: 'mf', returnByValue: false });
   const ids = [];
   try { const props = await cmd('Runtime.getProperties', { objectId: arr.result.result.objectId, ownProperties: true });
