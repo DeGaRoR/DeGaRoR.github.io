@@ -36,3 +36,38 @@ DMGFLOATTO PASS    94.1 s
 == line 9 start 09:49:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
    (WORKER-2 09:50:42: pass 1 stopped at line 9's start, by me, so the line wouldn't be cut by the 2-hour cap; line 9 reruns whole in pass 2)
 == line 9 start 09:50:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
+   line 9 exit 1 10:02:45
+GATE FINALCLEAR: PASS
+GATE BIPLANE: PASS
+GATE LABEND: the Lab test field, the take-off way from the stand
+GATE LABEND: PASS
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+GATE CONTACT: FAIL
+GATE KTX2: PASS
+GATE FIN: PASS
+GATE WINGROWS: PASS
+GATE SIMWORKER: PASS
+GATE PLANEFICHE: PASS
+  FAIL twinf: no pod - the certificate (40923807:473033) and 300 flown steps (75894bbb) are the base core's, to the bit
+GATE POD: FAIL
+GATE RPM: PASS
+GATE MOUNT: PASS
+FINALCLEAR PASS    59.0 s
+BIPLANE   PASS    54.2 s
+LABEND    PASS    95.1 s
+CONTACT   FAIL   445.1 s
+KTX2      PASS    88.8 s
+FIN       PASS    15.4 s
+WINGROWS  PASS    27.5 s
+SIMWORKER PASS    56.7 s
+PLANEFICHE PASS    13.8 s
+POD       FAIL   135.5 s
+RPM       PASS    11.2 s
+MOUNT     PASS    48.0 s
+== line 10 start 10:02:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,AERO,ROADLOD,SAVE,CHARS,PACECADENCE,LIVERYTEXT,CUTFOLD
