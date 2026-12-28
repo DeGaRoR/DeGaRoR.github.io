@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T13:59:16Z (UTC)
+- updated: 2026-12-28T14:08:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T13:59:16Z plantslice-4 DONE (COVERBLOCKS FAIL 1, the same real-clock row 9 lawn); standing by
+- running: drawcut1-b (BRUTUS-5 tree 1, by 16:30Z, alone)
+- last progress: 2026-12-28T14:08:32Z drawcut1-b starts
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 13:59Z 28 Dec).
+RUNNING: drawcut1-b (* A0 REDS, BRUTUS-5 tree 1, wanted by 16:30Z: 9a23ac307, COMMITHYGIENE + build + 7 gates alone) -> World-rocks round 5 waits for it, if it comes -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
