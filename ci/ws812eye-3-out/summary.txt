@@ -5,3 +5,4 @@ CHECK | exit 0 | 0 s
 BUILD | exit 0 | 3 s
 off_w20 | exit 0 | 236 s
 on_w20 | exit 0 | 237 s
+off_w7 | exit 0 | 217 s
