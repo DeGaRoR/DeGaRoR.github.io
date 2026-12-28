@@ -8,3 +8,11 @@ SHARD 0/24 | exit 1 | 450 s | GATE LIFTOFF: FAIL (6) | SHARD 0/24: 8 of 191 heav
   [0]   FAIL PC-6 tw_ski calm: B. the height fell 0.3 m at -1.7 m, 0.8 s after the lift-off
   [0]   FAIL Beaver w14 calm: A. touched again 0.8 s after the lift-off at 38.7 m/s
   [0]   FAIL Beaver w14 calm: B. the height fell 0.32 m at 0.1 m, 0.8 s after the lift-off
+SHARD 1/24 | exit 1 | 377 s | GATE LIFTOFF: FAIL (7) | SHARD 1/24: 8 of 191 heavy jobs
+  [1]   FAIL Jodel w9 x4: B. the height fell 0.3 m at 35.7 m, 18.5 s after the lift-off
+  [1]   FAIL Jodel w9 x4: C. levelled off at 35.2 m, 20.1 s after the lift-off (under 0.5 m in 4 s)
+  [1]   FAIL PC-6 tw_ski x4: B. the height fell 0.31 m at -1.4 m, 0.8 s after the lift-off
+  [1]   FAIL Beaver w14 x4: A. touched again 1 s after the lift-off at 39 m/s
+  [1]   FAIL Beaver w14 x4: B. the height fell 0.31 m at 0.3 m, 0.9 s after the lift-off
+  [1]   FAIL STOL Cub mn_strip x4: A. touched again 1.1 s after the lift-off at 12.8 m/s
+  [1]   FAIL STOL Cub mn_strip x4: B. the height fell 0.34 m at -7 m, 0.6 s after the lift-off

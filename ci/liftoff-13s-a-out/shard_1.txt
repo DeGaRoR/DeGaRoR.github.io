@@ -1,0 +1,14 @@
+  BAD Jodel w9 x4: [-hdg (down 0.0 %)] plenty k 1.4 Vr 25.5 | off at 22.5 m/s (1.24 Vs) in 205 m, 15 m in 414 m | CROSSWIND | FALL {"t":18.5,"h":35.7,"by":0.3} | LEVEL {"t":20.1,"h":35.2} | over the tops: record 1.4 m (at 287), canopy map 1.4 m (at 287)
+  BAD PC-6 tw_ski x4: [-hdg (down 6.7 %)] plenty k 1.4 Vr 31.2 | off at 28.0 m/s (1.26 Vs) in 92 m, 15 m in 284 m | CROSSWIND | FALL {"t":0.8,"h":-1.4,"by":0.31} | over the tops: record 3.7 m (at 117), canopy map 3.7 m (at 117)
+  BAD Beaver w14 x4: [-hdg (down 0.0 %)] plenty k 1.4 Vr 36.8 | off at 36.6 m/s (1.39 Vs) in 275 m, 15 m in 558 m | CROSSWIND | TOUCH {"t":1,"V":39} | FALL {"t":0.9,"h":0.3,"by":0.31} | over the tops: record 1.9 m (at 360), canopy map 1.9 m (at 360)
+  BAD STOL Cub mn_strip x4: [+hdg (down 0.0 %)] stol k 1.1 Vr 13.9 | off at 10.5 m/s (0.84 Vs) in 34 m, 15 m in - | ROLL | TOUCH {"t":1.1,"V":12.8} | FALL {"t":0.6,"h":-7,"by":0.34} | over the tops: record 3.4 m (at 39), canopy map -15.6 m (at 39) | stol-takeoff: short-field take-off: the normal run (64 m at 1.25 Vs) does not fit the 140 m it may use - full flap, full power on the brakes, off at 13.9 m/s (1.1 Vs), 47 m of run / stol-takeoff: short-field take-off: the normal run (78 m at 1.25 Vs) does not fit the 95 m it may use - full flap, full power on the brakes, off at 13.9 m/s (1.1 Vs), 57 m of run
+  FAIL Jodel w9 x4: B. the height fell 0.3 m at 35.7 m, 18.5 s after the lift-off
+  FAIL Jodel w9 x4: C. levelled off at 35.2 m, 20.1 s after the lift-off (under 0.5 m in 4 s)
+  FAIL PC-6 tw_ski x4: B. the height fell 0.31 m at -1.4 m, 0.8 s after the lift-off
+  FAIL Beaver w14 x4: A. touched again 1 s after the lift-off at 39 m/s
+  FAIL Beaver w14 x4: B. the height fell 0.31 m at 0.3 m, 0.9 s after the lift-off
+  FAIL STOL Cub mn_strip x4: A. touched again 1.1 s after the lift-off at 12.8 m/s
+  FAIL STOL Cub mn_strip x4: B. the height fell 0.34 m at -7 m, 0.6 s after the lift-off
+(377 s) [shard 1/24]
+GATE LIFTOFF: FAIL (7)
+SHARD 1/24: 8 of 191 heavy jobs
