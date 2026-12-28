@@ -664,9 +664,10 @@
   // the byte (mix(a, b, 0) = a; x 1 = x). One varying, no texture, no pass. Live: TREE_LEAF.grassFoot (the plant desk's two foot dials)
   const FOOT_VS = 'vFoot = clamp(1.0 - position.y / max(uRoot.z * uGFoot.y, 1e-4), 0.0, 1.0) * uGFoot.x;';
   const FOOT_ROOT_FS = 'diffuseColor.rgb *= mix(min(vRoot, 1.0), 1.0, vFoot);';
-  const FOOT_HOLD_FS = GRASS_HOLD_FS.replace('uGH.x * mix(0.35, 1.0, _gn)', 'uGH.x * mix(0.35, 1.0, _gn) * (1.0 - vFoot)');
+  // the hold kept as it ships (GATE COVER 21b/21c read its own text), the foot taken back around it: mix(mix(c, t, k), c, f) = c + (t - c) k (1 - f),
+  // the hold's share times 1 - the foot's, and f 0 returns the hold's own bytes (grassfoot-1 COVER 21b red, W6 28 Dec: the hold's text had been rewritten)
+  const FOOT_HOLD_FS = '{ vec3 _preH = diffuseColor.rgb;\n' + GRASS_HOLD_FS + '\n  diffuseColor.rgb = mix(diffuseColor.rgb, _preH, vFoot); }';
   const FOOT_LIGHT_FS = 'if (vFoot > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), vFoot)); nonPerturbedNormal = normal; }';
-  if (FOOT_HOLD_FS === GRASS_HOLD_FS) console.error('WS-798: the hold did not take the foot');
   const fadeInject = (sh, set, mat) => {
     const F = set || FADE_GLOBAL;
     sh.uniforms.uRoot = (mat && mat.userData.uRoot) || U_ROOT_OFF;
