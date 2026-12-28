@@ -6,7 +6,7 @@
 //   delta (urad); and FIXED GROUND POINTS (5, 20, 100, 500 m ahead of the eye at the start) projected each picture, in f64
 //   (the camera's own motion) and in an f32 emulation of the GPU (position f32, modelView f32, projection f32) - pixels on a
 //   1080-px-high screen. Median / p95 / max of each.
-//   node camjit.js --root=<flyDiy> --out=<json> [--at=home|w20] [--n=600] [--wind=<kts>] [--fly=1] [--build=builds/<card>.json] [--obj=pavement:] [--scan=1]   (one site a process)
+//   node camjit.js --root=<flyDiy> --out=<json> [--at=home|w20] [--n=600] [--wind=<kts>] [--fly=1] [--build=builds/<card>.json] [--obj=pavement:] [--scan=1] [--eye=1] [--query=a=b&c=d]   (one site a process)
 // THE F32 WOBBLE (res32, both modes): each picture, ground points 5 / 20 / 100 / 500 m ahead of the CURRENT eye (horizontal)
 // projected through this picture's camera and the last one's, in f64 and in f32; res32 = |f32 step - f64 step| in px =
 // what the GPU's rounding adds to the true motion (a world-space vertex x a modelView carrying the far translation).
@@ -21,7 +21,7 @@ const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), OUT = arg('o
 // (object space, exact over the position attribute) + the farthest instance / batch translation. A mesh that draws a vertex
 // R m from its origin rounds it to f32's step at R (R >= 2048 m: >= 0.24 mm). Grouped by a key: the material's
 // userData.progOwner, else the object's name up to its first ':' or '#', else its type
-function reachScan(W, FP) {
+function reachScan(W, FP, EYEP) {
   const t0 = Date.now(), G = new Map(), seenGeo = new Map();
   const geoReach = g => { if (seenGeo.has(g)) return seenGeo.get(g); const a = g.attributes && g.attributes.position; let m = 0;
     if (a) { const n = a.count; for (let i = 0; i < n; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), d = x * x + y * y + z * z; if (d > m) m = d; } }
@@ -33,6 +33,9 @@ function reachScan(W, FP) {
   for (const sc of scenes) sc.traverseVisible(o => {
     if (!(o.isMesh || o.isLine || o.isPoints) || !o.geometry) return;
     const gr = geoReach(o.geometry); let ir = 0, n = 1;
+    if (o.userData && o.userData.pavEye && EYEP) { // (WS-812: an EYE-ORIGIN mesh - world vertices, its translation taken off by its shader: what counts is its origin's distance from the eye)
+      const k = keyOf(o) + ' [eye origin]', d = Math.hypot(o.position.x - EYEP.x, o.position.z - EYEP.z), E = G.get(k) || { key: k, kind: 'eye', objects: 0, items: 0, reach: 0, geoReach: 0, instReach: 0, worst: '' };
+      E.objects++; E.items++; if (d > E.reach) { E.reach = d; E.worst = String(o.name || '').slice(0, 60); } E.geoReach = Math.max(E.geoReach, gr); G.set(k, E); return; }
     if (o.isInstancedMesh && o.instanceMatrix) { const A = o.instanceMatrix.array; n = o.count; for (let i = 0; i < n; i++) { const j = i * 16, d = Math.hypot(A[j + 12], A[j + 13], A[j + 14]); if (d > ir) ir = d; } }
     else if (o.isBatchedMesh && o.getMatrixAt) { const II = o._instanceInfo || [], M = new (o.matrix.constructor)(); n = 0;
       for (let i = 0; i < II.length; i++) { if (II[i] && II[i].active === false) continue; o.getMatrixAt(i, M); const e = M.elements, d = Math.hypot(e[12], e[13], e[14]); if (d > ir) ir = d; n++; } }
@@ -42,7 +45,7 @@ function reachScan(W, FP) {
   const rows = [...G.values()].map(E => Object.assign(E, { reach: Math.round(E.reach), geoReach: Math.round(E.geoReach), instReach: Math.round(E.instReach) })).sort((a, b) => b.reach - a.reach);
   return { scenes: scenes.length, ms: Date.now() - t0, rows };
 }
-const f = Math.fround, OBJ = arg('obj', '');
+const f = Math.fround, OBJ = arg('obj', ''), EYEM = arg('eye', '0') === '1', QUERY = arg('query', '');
 // column-major 4x4 (three's elements): A B, and A p (p a point)
 const mul4 = (A, B) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3]; return o; };
 const mul4p = (A, p) => [0, 1, 2].map(r => A[r] * p[0] + A[4 + r] * p[1] + A[8 + r] * p[2] + A[12 + r]);
@@ -55,7 +58,7 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
   const out = { sites: [], errors: [] };
   for (const at of ATS) {
     const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, arg('build', 'builds/cub_2026-09-20_corrected.json')), 'utf8'), 'flydiy.day.v3': JSON.stringify(GATE_DAY) };
-    const P = await openPage({ quiet: true, storage, query: 'simw=1&day=2026-06-21T12:00', workers: /sim_host\.js/ });
+    const P = await openPage({ quiet: true, storage, query: 'simw=1&day=2026-06-21T12:00' + (QUERY ? '&' + QUERY : ''), workers: /sim_host\.js/ });
     const W = P.win, S = { at, rows: 0 };
     try {
       await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
@@ -79,7 +82,7 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       else { let w = 0; for (; w < 7200 && phase() !== 'ROLL'; w++) await P.frames(1); S.waitRoll = w; S.phase0 = phase(); }
       const c0 = sim.cgPos(); S.cg = [+c0[0].toFixed(1), +c0[1].toFixed(1), +c0[2].toFixed(1)]; S.fromOrigin = Math.round(Math.hypot(c0[0], c0[2]));
       S.mode = FP.camModeNow ? FP.camModeNow() : null;
-      if (SCAN) S.reach = reachScan(W, FP);
+      if (SCAN) S.reach = reachScan(W, FP, FP.camera().position);
       // fixed ground points ahead of the eye
       cam.updateMatrixWorld(true);
       const e0 = cam.position.clone(), fw = [0, 0, -1]; { const q = cam.quaternion; const v = new (cam.position.constructor)(0, 0, -1).applyQuaternion(q); fw[0] = v.x; fw[2] = v.z; }
@@ -103,6 +106,19 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
           S.obj = { name: best.name, pos: [best.position.x, best.position.y, best.position.z].map(v => +v.toFixed(2)), identity: best.matrixWorld.equals(new (best.matrixWorld.constructor)()), gapM: +bd.toFixed(1) }; }
         else S.obj = null; }
       const DS = [5, 20, 100, 500], BK = {}, bucket = n => BK[n] || (BK[n] = { rows: 0, aglMax: 0, phases: {}, res32: DS.map(() => []), res32obj: DS.map(() => []), res64step: DS.map(() => []) });
+      // --eye=1 (WS-812's proofs, standstill): REAL VERTICES of the road / apron meshes (names road:* / pave:*) 3-60 m from the
+      // eye, projected as the table's program draws them - a TAGGED mesh (its translation's fract = 0.25 on x and z) takes the
+      // translation off the f32 vertex (f(f(x) - f(Tx))), else the vertex as stored; MV = V M in f64 then f32. res32eye = |f32 step
+      // - f64 step| per vertex, by distance band (3-10 / 10-30 / 30-60 m)
+      const EV = [], EB = [[3, 10], [10, 30], [30, 60]], eyeRes = EB.map(() => []);
+      const isTag = E => Math.abs((E[12] - Math.floor(E[12])) - 0.25) < 0.01 && Math.abs((E[14] - Math.floor(E[14])) - 0.25) < 0.01;
+      const projEye = (v, V, Pm) => { const E = v.m.matrixWorld.elements, lp = isTag(E) ? [f(f(v.p[0]) - f(E[12])), f(v.p[1]), f(f(v.p[2]) - f(E[14]))] : v.p.map(f); return proj32(lp, mul4(V, E), Pm); };
+      if (EYEM) { const sc = W.WORLD && W.WORLD.scene, ep = cam.position, cand = [];
+        if (sc) sc.traverseVisible(o => { if (!o.isMesh || !o.geometry || !/^(road|pave):/.test(String(o.name || ''))) return; const a = o.geometry.attributes.position; if (!a) return;
+          const tag = isTag(o.matrixWorld.elements); for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), d = Math.hypot(x - ep.x, z - ep.z); if (d >= 3 && d < 60) cand.push({ m: o, p: [x, a.getY(i), z], d, tag }); } });
+        for (const [b0, b1] of EB) { const c = cand.filter(v => v.d >= b0 && v.d < b1); for (let j = 0; j < 12 && c.length; j++) EV.push(c[Math.floor(j * c.length / 12)]); }
+        const PV = W.PAVEMENT; S.eye = { on: !!(PV && PV.EYE && PV.EYE.on), meshes: [...new Set(cand.map(v => v.m.name))].slice(0, 12), tagged: cand.filter(v => v.tag).length, cand: cand.length, picked: EV.length,
+          origin: PV && PV.EYE ? PV.EYE.O : null, eye: [+ep.x.toFixed(2), +ep.z.toFixed(2)] }; }
       let prev = null;
       for (let i = 0; i < N; i++) {
         await P.frames(1);
@@ -143,6 +159,8 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
           A.hdg.push(Math.abs(Math.atan2(cur.xA[2], cur.xA[0]) - Math.atan2(prev.xA[2], prev.xA[0])) * 1e6);
           for (let k = 0; k < PTS.length; k++) { A.g64[k].push(Math.hypot(cur.g64[k][0] - prev.g64[k][0], cur.g64[k][1] - prev.g64[k][1])); A.g32[k].push(Math.hypot(cur.g32[k][0] - prev.g32[k][0], cur.g32[k][1] - prev.g32[k][1])); }
         }
+        if (EYEM && prev && prev.V) for (const v of EV) { const a32 = projEye(v, V, Pm), b32 = projEye(v, prev.V, prev.Pm), a64 = proj64(v.p, V, Pm), b64 = proj64(v.p, prev.V, prev.Pm);
+          eyeRes[EB.findIndex(([b0, b1]) => v.d >= b0 && v.d < b1)].push(Math.hypot(a32[0] - b32[0] - (a64[0] - b64[0]), a32[1] - b32[1] - (a64[1] - b64[1]))); }
         cur.q = cam.quaternion.clone(); cur.V = V; cur.Pm = Pm; prev = cur; S.rows++;
       }
       S.fovDeg = cam.fov; S.pxPerUrad = +(H / (cam.fov * Math.PI / 180) / 1e6).toPrecision(3);
@@ -151,6 +169,36 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       S.wobble = {}; for (const [n, B] of Object.entries(BK)) S.wobble[n] = { rows: B.rows, aglMax: B.aglMax, phases: B.phases,
         at: DS.map((d, k) => ({ d, res32: st(B.res32[k]), res32obj: OM ? st(B.res32obj[k]) : null, step64: st(B.res64step[k]) })) };
       S.phaseEnd = phase();
+      if (EYEM) {
+        S.eye.res32 = EB.map(([b0, b1], k) => ({ band: b0 + '-' + b1 + ' m', res32: st(eyeRes[k]) }));
+        // (b) THE CELL CROSSING through the game's own eyeTick: the eye put 0.05 m either side of the nearest 512 m edge (x), the
+        // meshes re-placed and their matrices updated, the SAME camera: every picked vertex's f32 picture with origin A vs origin B
+        // (must be the same: no jump), the culling sphere's world centre the same, the frustum still holds the mesh; then the eye
+        // truly moved 0.1 m across the edge (f32 step vs f64 step). The eye's own tick restored after
+        const PV = W.PAVEMENT, EY = PV && PV.EYE;
+        if (EY && EY.on && EY.set.size && EV.length) {
+          cam.updateMatrixWorld(true); const V = cam.matrixWorldInverse.elements.slice(), Pm = cam.projectionMatrix.elements.slice(), ep = cam.position.clone(), C = EY.cell;
+          const edge = (Math.floor(ep.x / C + 0.5) + 0.5) * C, ms = [...new Set(EV.map(v => v.m))].filter(m => EY.set.has(m));
+          const at = x => { PV.eyeTick({ x, y: ep.y, z: ep.z }); for (const m of ms) m.updateMatrixWorld(true);
+            return { O: EY.O.slice(), pics: EV.map(v => projEye(v, V, Pm)), cw: ms.map(m => { const s = m.geometry.boundingSphere; return s ? [s.center.x + m.position.x, s.center.z + m.position.z] : null; }) }; };
+          const A = at(edge - 0.05), B = at(edge + 0.05), snaps0 = EY.snaps;
+          const fr = new W.THREE.Frustum().setFromProjectionMatrix(new W.THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+          let jump = 0; A.pics.forEach((p, i) => { jump = Math.max(jump, Math.hypot(p[0] - B.pics[i][0], p[1] - B.pics[i][1])); });
+          let cmove = 0; A.cw.forEach((c, i) => { if (c && B.cw[i]) cmove = Math.max(cmove, Math.hypot(c[0] - B.cw[i][0], c[1] - B.cw[i][1])); });
+          const inView = ms.map(m => fr.intersectsObject(m));
+          // the eye truly moving 0.1 m across the edge: the camera translated, the pictures' step in f32 vs f64
+          const shift = (Vm, dx) => { const o = Vm.slice(); o[12] -= Vm[0] * dx; o[13] -= Vm[1] * dx; o[14] -= Vm[2] * dx; return o; };
+          const VA = shift(V, edge - 0.05 - ep.x), VB = shift(V, edge + 0.05 - ep.x);
+          at(edge - 0.05); const pA = EV.map(v => projEye(v, VA, Pm)); at(edge + 0.05); const pB = EV.map(v => projEye(v, VB, Pm));
+          let moveRes = 0; EV.forEach((v, i) => { const a = proj64(v.p, VA, Pm), b = proj64(v.p, VB, Pm); moveRes = Math.max(moveRes, Math.hypot(pB[i][0] - pA[i][0] - (b[0] - a[0]), pB[i][1] - pA[i][1] - (b[1] - a[1]))); });
+          PV.eyeTick(ep); for (const m of ms) m.updateMatrixWorld(true);
+          S.eye.cross = { edge, originA: A.O, originB: B.O, snapped: A.O[0] !== B.O[0], meshes: ms.length, jumpPx: +jump.toPrecision(3), sphereMoveM: +cmove.toPrecision(3), inView, moveResPx: +moveRes.toPrecision(3), snaps: EY.snaps - snaps0 };
+        }
+        // the programs: every linked vertex program with the eye chunk, and the chunk's place (after begin_vertex's transformed, before project_vertex)
+        try { const R = W.FLYDIY_RENDERER, gl = R.getContext(), progs = (R.info && R.info.programs) || [];
+          S.eye.programs = progs.map(p => { const src = p.vertexShader ? gl.getShaderSource(p.vertexShader) || '' : '', i0 = src.indexOf('vec3 transformed = vec3( position )'), i1 = src.indexOf('transformed.xz -= pvMt'), i2 = src.indexOf('vec4 mvPosition');
+            return i1 < 0 ? null : { name: p.name, ordered: i0 >= 0 && i0 < i1 && (i2 < 0 || i1 < i2) }; }).filter(Boolean); } catch (e) { S.eye.programsErr = String(e.message || e); }
+      }
       S.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 10);
     } catch (e) { S.fatal = String(e && e.stack || e).slice(0, 800); }
     out.sites.push(S);
