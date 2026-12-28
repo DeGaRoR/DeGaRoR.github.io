@@ -2,5 +2,5 @@ JOB c28-9 (* A0 REDS: the release count, a half list); out claude/ci-results-c28
 start 2026-12-28T08:50:4xZ; RUNNING
 fresh detached worktree at ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (claude/ci/c28 = the release's BUILT tree f408d481e1 + ci/c28/), HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5; from its root in a fresh bash: bash ci/c28/run.sh 9 $PWD/out-c28-9 (never build.js, nothing committed under flyDiy/)
 afterwards (A0's order): each gate killed for memory or with no GATE line run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept in summary.txt
-PAUSED 09:1xZ during line 3 (SIMWORKER-PAGE, stopped mid-run) for the urgent dragdoor-1 and doors-2; RESUMED 2026-12-28T09:56:59Z with START=3 (line 3 from its start; its first, stopped run not kept)
+PAUSED 09:1xZ during line 3 (SIMWORKER-PAGE, stopped mid-run) for the urgent dragdoor-1 and doors-2; RESUMED 2026-12-28T09:57:27Z with START=4 on A0 REDS order (lines 4-10); line 3 (SIMWORKER-PAGE) was never finished here (stopped twice, mid-run, its partial logs not kept): it gets the lone rerun at the end as a gate with no GATE line
 nproc 4; 15 GB, no swap; node v22.23.5; one lane, alone on this machine
