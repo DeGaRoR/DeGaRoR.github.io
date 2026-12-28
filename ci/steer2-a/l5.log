@@ -3,3 +3,5 @@ PILOT shard 0/3  DIFF line 28: A <   lift-off run 142 m of a 151 m sheet> | B < 
 LINEUP  identical  (exit 1, FAIL (1))
 PILOT shard 1/3  DIFF line 38: A <   roll: pursuit 1.9 deg, 0 rudder reversals, bank 1.4 deg on the ground, lift-off -0.3 m off the centreline after 113 m of a 115 m sheet> | B <   roll: pursuit 3.1 deg, 0 rudder reversals, bank 1.3 deg on the ground, lift-off -0.5 m off the centreline after 113 m of a 115 m sheet>  (exit A 0 PASS, B 0 PASS)
 PILOTCANFLY  identical  (exit 0, PASS)
+SKIS  identical  (exit 0, PASS)
+STAND  identical  (exit 0, PASS)
