@@ -1,2 +1,3 @@
 job liftoff-10 (* A0 REDS, a build, then _liftoff_check.js --plateau); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T19:41:41Z
 ref claude/ci/liftoff-10 = a117b44b02b912429893fb58a99670feadb3430f, HEAD a117b44b02b912429893fb58a99670feadb3430f (fresh detached worktree); cmd from the repo root: bash ci/liftoff-10/run.sh "$PWD/out-liftoff-10"; its out copied whole to ci/liftoff-10-out/
+DROPPED at 2026-12-28T19:50:19Z (A0 REDS: superseded by liftoff-13p)

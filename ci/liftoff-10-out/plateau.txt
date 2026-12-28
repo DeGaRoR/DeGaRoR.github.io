@@ -1,0 +1,2 @@
+  C172 w15 east from x 554 (new law): at -232 m along, +hdg | rolled with - | plan {} | [+hdg (up 1.6 %)] - | not airborne | LINEUP
+  C172 w15 the skip's own pose (new law): hold | rolled with 637 m ahead | [-hdg (down 1.6 %)] normal k 1.25 Vr 31 | off at 31.4 m/s (1.27 Vs) in 339 m, 15 m in 1003 m | CROSSWIND | TOUCH {"t":0.3,"V":31.8} | over the tops: record 1.2 m (at 342), canopy map 1.2 m (at 342)

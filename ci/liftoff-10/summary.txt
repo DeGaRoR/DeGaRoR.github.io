@@ -1,3 +1,3 @@
-RUNNING liftoff-10 on WORKER-4, 19:42Z; run.sh's summary so far (ci/liftoff-10-out/summary.txt):
+DROPPED liftoff-10 at 19:50:17 UTC by WORKER-4 (A0 REDS: superseded by liftoff-13p). It had built (BUILD | exit 0) and was in its plateau check, which was stopped by its own process tree: NO VERDICT. Its out as it stood is in ci/liftoff-10-out/; its summary then:
 liftoff-10 HEAD a117b44b02b912429893fb58a99670feadb3430f
 BUILD | exit 0
