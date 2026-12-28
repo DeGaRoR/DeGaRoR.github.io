@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T16:58:00Z (UTC)
+- updated: 2026-12-28T17:14:03Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: eyewing-1 (alone)
-- last progress: 2026-12-28T16:58:00Z stand-2b ended; eyewing-1 starts
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T17:14:03Z eyewing-1 ended; holding
 
 ## Queue (in order)
-RUNNING: cuts-1b (6ab499ce8, COVERBLOCKS) -> stand-2b (fa6c719ad, node, ~2 min) -> eyewing-1 (1028241f3, 3 node pages, ~8 min) -> then HOLDING for World-rocks' job. (hulleye-1 already DONE 16:01Z.)
+RUNNING: eyewing-1 (1028241f3, 3 node pages) -> glarestr-1 (0f4c91a97, --strings, ~1 min) -> then HOLDING for World-rocks' job. (cuts-1b, stand-2b DONE; hulleye-1 DONE 16:01Z.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -164,6 +164,8 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - seatcull-2j (* A0 REDS): DONE 15:4xZ 28 Dec on ceab7feb5: COMMITHYGIENE first run FAIL 'no merge-base' = the clone's (stale local origin/master d33acdc92a) -> rerun alone in a clean unbuilt worktree after a fresh +master fetch: PASS (7 commits since origin/master, merge-base 4d5ce1961; gates/COMMITHYGIENE-2.log); build 0; JOINPARITY PASS -> claude/ci-results-seatcull-2j @d5f4b04e
 - hulleye-1 (* A0 REDS for World, tree 1): DONE 16:01Z 28 Dec on ccf8fd47e: build 0, HULL exit 0 (789 s), 2 HULL rows (be103, fourBare) -> claude/ci-results-hulleye-1
 - cuts-1 (* A0 REDS, tree 1): DONE 16:42Z 28 Dec on 33b0b7b27: COMMITHYGIENE PASS (origin/master fresh), build 0; COVER, COVERGROW, COVERIDLE, LAWN, GRASSSIDES, GREENGRASS, FADES, ROCKS, COVERBOOT, TREEWALK PASS; COVERBLOCKS FAIL (4: rows 13 lawn x3, 13b cover); ROCKMAP SKIPPED-TIMING -> claude/ci-results-cuts-1
+- cuts-1b (* A0 REDS, tree 1): DONE ALL PASS 16:58Z 28 Dec on 6ab499ce8: COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (892 s; cuts-1's rows 13 / 13b red gone) -> claude/ci-results-cuts-1b
+- stand-2b (* A0 REDS for Engines, WS-791): DONE 16:59Z 28 Dec on fa6c719ad: build 0, ceil exit 0, 10 rows, 0 errors (the heavy strips w17/w5/mk_sea/w10/SEA under 84-117 of 117; w8/w15 3) -> claude/ci-results-stand-2b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
