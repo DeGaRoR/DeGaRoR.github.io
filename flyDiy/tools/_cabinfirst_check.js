@@ -99,7 +99,9 @@ async function page(build, out) {
   const sum = s => {
     if (!s.live) return { none: true };
     const live = s.live, was = s.was, cabIdx = live.map((r, i) => r.k === -2 ? i : -1).filter(i => i >= 0), last = cabIdx.length ? Math.max(...cabIdx) : -1;
-    const worldBefore = live.slice(0, last + 1).filter(r => !r.craft).length;
+    // a world item with an order of its own below the cabin's -2 (the sky at -1000, no depth) is first by that order, before and after:
+    // CABIN-FIRST cannot pass it and does not try; every other world item must come after the cabin's last part
+    const pre = live.slice(0, last + 1).filter(r => !r.craft), worldBefore = pre.filter(r => !(r.k < -2)).length, ownFirst = pre.filter(r => r.k < -2).map(r => r.fam + ' ' + r.k).join(', '), worldNamed = pre.filter(r => !(r.k < -2)).slice(0, 6).map(r => r.fam + ' k ' + r.k + ' ro ' + r.ro).join(', ');
     const craftKept = live.filter(r => r.craft && r.k !== -2), craftPlain = live.filter(r => r.craft && r.k === -1 && r.dw && !r.at);
     const wasLastCraft = Math.max(-1, ...was.map((r, i) => r.craft && cabIdx.length && live.find(l => l.id === r.id && l.k === -2) ? i : -1));
     const by = {}; was.slice(0, wasLastCraft + 1).filter(r => !r.craft).forEach(r => { by[r.fam] = (by[r.fam] || 0) + 1; });
@@ -107,7 +109,7 @@ async function page(build, out) {
     const wk = keyOf(was), movedOdd = live.filter(r => r.k !== -2 && wk[r.id] !== r.k).length;   // nothing but the cabin changed key
     const discs = live.filter(r => r.disc), alphas = live.filter(r => r.craft && r.at);
     const sameSet = live.map(r => r.id).sort().join() === was.map(r => r.id).sort().join();
-    return { n: live.length, cab: cabIdx.length, worldBefore, craftKept: craftKept.length, craftPlainLeft: craftPlain.length, discs: discs.length, discMoved: discs.filter(r => r.k === -2).length,
+    return { n: live.length, cab: cabIdx.length, worldBefore, ownFirst, worldNamed, craftKept: craftKept.length, craftPlainLeft: craftPlain.length, discs: discs.length, discMoved: discs.filter(r => r.k === -2).length,
       alphas: alphas.length, alphaMoved: alphas.filter(r => r.k === -2).length, movedOdd, sameSet, wasWorldBeforeCab: Object.values(by).reduce((a, b) => a + b, 0), wasBy: Object.entries(by).sort((a, b) => b[1] - a[1]).slice(0, 8).map(e => e.join(' ')).join(', '),
       cabNow: s.cabNow, cabBetween: s.cabBetween };
   };
@@ -153,7 +155,7 @@ const run = (build, out) => new Promise(res => { const c = spawn(process.execPat
     if (C.none || H.none) { check('P ' + tag, false, 'the main picture\'s opaque list was read', JSON.stringify(p).slice(0, 300)); return; }
     check('P ' + tag, p.solidFirst && p.cabinFirst && C.cabNow && C.cab > 0 && C.worldBefore === 0 && C.craftPlainLeft === 0 && C.discMoved === 0 && C.alphaMoved === 0 && C.movedOdd === 0 && C.sameSet && !C.cabBetween,
       'the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures',
-      C.cab + ' parts first of ' + C.n + ' opaque, ' + C.worldBefore + ' world before the last; ' + C.craftKept + ' aeroplane items kept their place (' + C.discs + ' disc, ' + C.alphas + ' alpha-tested); re-keyed otherwise ' + C.movedOdd);
+      C.cab + ' parts first of ' + C.n + ' opaque, ' + C.worldBefore + ' world before the last' + (C.worldNamed ? ' [' + C.worldNamed + ']' : '') + ' (first by an order of their own below -2: ' + (C.ownFirst || 'none') + '); ' + C.craftKept + ' aeroplane items kept their place (' + C.discs + ' disc, ' + C.alphas + ' alpha-tested); re-keyed otherwise ' + C.movedOdd);
     check('P ' + tag, !H.cabNow && H.cab === 0 && H.movedOdd === 0 && H.sameSet, 'the chase view: no item moved', H.cab + ' moved of ' + H.n);
     console.log('     ' + tag + ': SOLID-FIRST drew ' + C.wasWorldBeforeCab + ' world items before the cabin\'s last part from the seat (' + (C.wasBy || 'none') + ') - each shaded where the cabin then covered it');
     if (p.errors && p.errors.length) console.log('     (page errors: ' + p.errors.slice(0, 2).join(' | ').slice(0, 300) + ')');
