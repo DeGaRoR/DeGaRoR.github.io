@@ -1,1 +1,2 @@
 shard 19/36: 3 of 105 cards
+builds/candidates/electric_trainer.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1025 s
