@@ -1,0 +1,7 @@
+RUNNING skipmat-1
+JOB skipmat-1
+HEAD 88121d854e413abc33fd0a9fbef6c5c0d153a05b
+node v22.23.5 nproc 4 start 2026-12-28T11:55:49Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
