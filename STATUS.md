@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:31:40Z (UTC)
+- updated: 2026-12-28T20:39:14Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T20:31:40Z planes-flexbis-4 ended; holding
+- running: liftoff-16prof + planes-flexbis-4 (restart, points 3-12)
+- last progress: 2026-12-28T20:39:14Z planes-flexbis-4 RESTARTED: my liftoff runner removed its worktree at 20:31Z (a cleanup of every wt-* at start, now fixed); points 1-2 kept, 3-12 running
 
 ## Queue (in order)
-RUNNING side by side: planes-flexbis-4 (a411261b2, 12 points) and liftoff-16prof (3b1c8d169, build + --profile, ~40 min; A0 asked it before flexbis, which had already started) -> then HOLDING. (corebuild-1 DECLINED: built cores.)
+RUNNING side by side: liftoff-16prof (3b1c8d169) and planes-flexbis-4 RESTARTED at points 3-12 (its first worktree was removed by my own runner at 20:31Z; points 1-2 kept) -> then HOLDING. (corebuild-1 DECLINED: built cores.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
