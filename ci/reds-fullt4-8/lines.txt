@@ -26,3 +26,5 @@ LINE 10/15 start 12:22:13: node tools/run_gates_long.js --no-build --jobs=1 --ve
 LINE 10 exit 0 | memory kills 0 | GATE lines: 1
 LINE 11/15 start 12:27:06: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DMGCOMPOSITE   # SKIPPED-VOID (4b): PILOT,ENGCONFIG
 LINE 11 exit 0 | memory kills 0 | GATE lines: 1
+LINE 12/15 start 12:28:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MAPBAKE,GREENGRASS,NACELLE,SCENERYED,NEWPLANE-BUILDS,WILGAGEAR,CANDIDATES,DMGTYRE,DMGDAMP,PREMRASTER,ROL
+LINE 12 exit 1 | memory kills 0 | GATE lines: 12
