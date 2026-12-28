@@ -1,0 +1,8 @@
+fatal: invalid reference: 3959b95e179234b6d344068cc38220ea4d14e385
+fatal: cannot change to '/workspace/wt-drawcensus-1/../dc-tree1': No such file or directory
+cp: cannot create regular file '/workspace/wt-drawcensus-1/../dc-tree1/flyDiy/tools/perf/draw_census.js': No such file or directory
+fatal: '/workspace/wt-drawcensus-1/../dc-tree1' is not a working tree
+fatal: invalid reference: 3959b95e179234b6d344068cc38220ea4d14e385
+fatal: cannot change to '/workspace/wt-drawcensus-1/../dc-tree1-nomirror': No such file or directory
+cp: cannot create regular file '/workspace/wt-drawcensus-1/../dc-tree1-nomirror/flyDiy/tools/perf/draw_census.js': No such file or directory
+fatal: '/workspace/wt-drawcensus-1/../dc-tree1-nomirror' is not a working tree

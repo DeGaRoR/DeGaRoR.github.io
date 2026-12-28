@@ -1,6 +1,10 @@
 drawcensus-1 HEAD 1fd7145b0bdea763005aa9655850c370f8debee6
-RUNNING drawcensus-1
+RAN drawcensus-1
 CHECK | exit 0
 TREE tree1 
 CENSUS_tree1 | exit 1
 TREE live 1caec300894c47542fed68956ea862864ac9f92f
+CENSUS_live | exit 0
+TREE tree1-nomirror 
+CENSUS_tree1-nomirror | exit 1
+DONE drawcensus-1
