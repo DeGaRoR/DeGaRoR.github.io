@@ -1,0 +1,3 @@
+WORKER-6: SHA 0f4c91a97dc3f6bf0c27bab82d386d98e3b1c5b9 (want 0f4c91a97dc3f6bf0c27bab82d386d98e3b1c5b9; claude/ci/glarestr-1), a fresh detached worktree
+cmd, from the repo root: bash ci/glarestr-1/run.sh "$PWD/out-glarestr-1"  (no build: tools/perf/glare_slot2.js --strings, pages A and B: a stand-in rig, page_rig.js never started)
+start 2026-12-28T17:14:26Z
