@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T15:38:25Z (UTC)
+- updated: 2026-12-28T15:40:33Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ws739-1 (alone), then seatcull-2j
-- last progress: 2026-12-28T15:38:25Z ws739-1 starts
+- running: seatcull-2j (alone)
+- last progress: 2026-12-28T15:40:33Z ws739-1 ended; seatcull-2j starts
 
 ## Queue (in order)
 RUNNING: ws739-1 (7dbf9a2a5, CPU only, ~8 min) -> seatcull-2j (ceab7feb5, COMMITHYGIENE + build + JOINPARITY, ~10 min) -> then HOLDING for World-rocks' job.
