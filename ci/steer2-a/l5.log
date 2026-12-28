@@ -1,1 +1,2 @@
 steer_ident: A /tmp/claude-0/s/667929134728/scratchpad/w_stA/flyDiy with {"FLYDIY_STEER":"new"}, B /tmp/claude-0/s/667929134728/scratchpad/w_stA/flyDiy; tier core, 9 gates, 17 runs, 2 at a time
+PILOT shard 0/3  DIFF line 28: A <   lift-off run 142 m of a 151 m sheet> | B <   lift-off run 143 m of a 151 m sheet>  (exit A 0 PASS, B 0 PASS)
