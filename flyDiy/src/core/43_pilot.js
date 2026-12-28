@@ -1344,7 +1344,10 @@ function makePilot(sim, def, world, opts) {
     // (44_vprofile.js obstAbove: the woodland, the island's canopy map outside the cleared fans, the houses and props, the
     // trunks the viewer drew), not the woodland's seeds alone; read once per aerodrome, like the model
     const pw = (typeof VPROFILE === 'object') ? Object.create(world, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(world, x, z, r) } }) : world;
-    if (!(k in siteModels)) { try { siteModels[k] = siteRunwayModel(a, pw); } catch (e) { siteModels[k] = null; } }
+    // DEPART-COST (28 Dec): the bare ground the world read ahead for this aerodrome (25_airfield.js siteRunwayWarm), taken back
+    // point by point where it is the same read - the model is the same to the bit, without its ~37 ms of first reads at DEPART
+    const fl = typeof siteRunwayGroundOf === "function" ? siteRunwayGroundOf(a, world) : null;
+    if (!(k in siteModels)) { try { siteModels[k] = siteRunwayModel(a, pw, fl ? { floors: fl } : undefined); } catch (e) { siteModels[k] = null; } }
     return siteModels[k];
   };
   // the aeroplane's own limits, off the sheet: the steepest approach it can

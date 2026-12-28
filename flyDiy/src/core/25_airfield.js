@@ -420,19 +420,30 @@ function siteRunwayModel(aero, world, opts) {
   const hasT = world && typeof world.terrainH === 'function';
   const floor = (x, z) => {                              // the terrain or the water over it
     if (!hasT) return aero.elev || 0;
-    const t = world.terrainH(x, z);
-    const w = (typeof world.waterH === 'function') ? world.waterH(x, z) : -Infinity;
-    return w > t ? w : t;
+    return srmFloor(world, x, z);
   };
-  const ground = (x, z) => {
-    let h = floor(x, z);
+  // DEPART-COST (28 Dec): THE BARE GROUND, READ BEFORE GO. The scan's 1500-odd floor reads out to 6 km were ~37 of the 42 ms
+  // this model cost the pilot's DEPART step on the 1060 (the trees and houses, obstAbove, ~5). siteRunwayGround below reads
+  // them earlier (before go, or a slice a frame while the aeroplane stands) at the very points the scan asks, in its order;
+  // the scan takes each one back only where the point is the same to the bit, the ground's version is the same and the
+  // read touched no weather strip's relief and no build scope (those it reads again here) - every height is the one it
+  // would have read. `pointsOnly` is that pre-pass's walk: the points, no read (the scan's geometry never reads a height)
+  const P = opts.pointsOnly || null;
+  const G = !P && hasT && opts.floors && opts.floors.ver === srmGroundVer(world) ? opts.floors : null;
+  let gi = 0;
+  const floorScan = P ? ((x, z) => { P.X.push(x); P.Z.push(z); return 0; })
+    : G ? ((x, z) => { const i = gi++; return i < G.done && G.ok[i] && G.X[i] === x && G.Z[i] === z ? G.H[i] : floor(x, z); })
+    : floor;
+  const groundOf = fl => (x, z) => {
+    let h = fl(x, z);
     // the canopy: the world's own trees when it has them (canopyH), else the
     // forest-floor class as an 18 m stand-in
-    if (!hasT) return h;
+    if (!hasT || P) return h;
     if (typeof world.canopyH === 'function') h += world.canopyH(x, z, 20);
     else if (typeof world.surface === 'function' && world.surface(x, z) === 3) h += canopy;
     return h;
   };
+  const ground = groundOf(floor), groundScan = groundOf(floorScan);
   const hAt = s => floor(R.end0.x + R.dx * s, R.end0.z + R.dz * s);   // the strip itself: no canopy
   const grade = (hAt(R.len) - hAt(0)) / R.len;
   const half = R.wid / 2 + 25, tip = R.wid / 2 + halfSpan;
@@ -442,7 +453,7 @@ function siteRunwayModel(aero, world, opts) {
     let h = -Infinity;
     for (const c of [-half, -tip, 0, tip, half]) {
       const x = x0 + v[0] * d - v[1] * c, z = z0 + v[1] * d + v[0] * c;
-      h = Math.max(h, ground(x, z) - trans * Math.max(0, Math.abs(c) - tip));
+      h = Math.max(h, groundScan(x, z) - trans * Math.max(0, Math.abs(c) - tip));
     }
     return h;
   };
@@ -466,6 +477,8 @@ function siteRunwayModel(aero, world, opts) {
     }
     let reqClimb = Infinity, climbObst = null, climbTurn = 0;
     const dTurn = 300;
+    // DEPART-COST: the straight leg (d <= dTurn) is the same for the three tracks - read once, the same bits
+    const straightH = [];
     for (const turn of [0, -1, 1]) {
       const a = turn * 0.5236, ca = CORE_MATH.cos(a), sa = CORE_MATH.sin(a);
       const ut = [u[0] * ca - u[1] * sa, u[0] * sa + u[1] * ca];   // the track, turned
@@ -475,7 +488,8 @@ function siteRunwayModel(aero, world, opts) {
         if (d > climbReach) break;
         const straight = d <= dTurn;
         const v = straight ? u : ut, o = straight ? [far.x, far.z] : P0, dd = straight ? d : d - dTurn;
-        const h = across(o[0], o[1], v, dd);
+        const h = straight && turn !== 0 ? straightH[d] : across(o[0], o[1], v, dd);
+        if (straight && turn === 0) straightH[d] = h;
         const g = (h + clear - screen - farH) / d;
         if (g > req) { req = g; ob = { d, h: Math.round(h * 10) / 10 }; }
       }
@@ -496,6 +510,54 @@ function siteRunwayModel(aero, world, opts) {
   };
   return { R, hAt, grade, dir, ground, floor, reqTo };
 }
+// DEPART-COST (28 Dec): the model's bare-ground read - the terrain, or the water over it (the one floor() above reads)
+function srmFloor(world, x, z) {
+  const t = world.terrainH(x, z);
+  const w = (typeof world.waterH === 'function') ? world.waterH(x, z) : -Infinity;
+  return w > t ? w : t;
+}
+const srmGroundVer = world => (world && typeof world.groundVer === 'function') ? world.groundVer() : 0;
+// THE BARE GROUND OF A RUNWAY MODEL, READ AHEAD (DEPART-COST): the points siteRunwayModel's scan will read (its own walk,
+// `pointsOnly`), then their floors, `step(ms)` at a time - `done` of them so far. A read is KEPT (ok) only when the world can
+// say it was plain: terrainH's memo counted every terrain read it made (none went the build scope's way, G1436) and none
+// read a weather strip's worn relief (the rung moves with the soil, 15 Nov LADDER). Without terrainMemo nothing is kept,
+// and the model reads every point itself - as it always did
+function siteRunwayGround(aero, world, opts) {
+  const P = { X: [], Z: [] };
+  siteRunwayModel(aero, world, Object.assign({}, opts || {}, { pointsOnly: P, floors: null }));
+  const n = P.X.length, X = Float64Array.from(P.X), Z = Float64Array.from(P.Z), H = new Float64Array(n), ok = new Uint8Array(n);
+  const memo = typeof world.terrainMemo === 'function', reads = 1 + (typeof world.waterH === 'function' ? 1 : 0);
+  const now = (typeof performance === 'object' && performance && performance.now) ? () => performance.now() : () => Date.now();
+  const G = { n, X, Z, H, ok, done: 0, ver: srmGroundVer(world) };
+  G.step = (ms) => {
+    const t0 = ms > 0 ? now() : 0;
+    while (G.done < n) {
+      const i = G.done, s0 = memo ? world.terrainMemo() : null;
+      H[i] = srmFloor(world, X[i], Z[i]);
+      if (s0) { const s1 = world.terrainMemo(); ok[i] = (s1.hits + s1.misses - s0.hits - s0.misses === reads && s1.wearReads === s0.wearReads) ? 1 : 0; }
+      G.done++;
+      if (ms > 0 && (G.done & 15) === 0 && now() - t0 >= ms) break;
+    }
+    return G.done >= n;
+  };
+  return G;
+}
+// THE WORLD'S READ-AHEAD GROUNDS, one per aerodrome (the pilot's siteModelOf takes it at DEPART, 43_pilot.js). The game, or a
+// job, calls siteRunwayWarm(aero, world, ms) before go or each frame the aeroplane stands; true once every point is read.
+// Kept on the world itself (a field nothing else reads), so a new world starts empty
+function siteRunwayWarm(aero, world, ms) {
+  if (!aero || !world || typeof world.terrainH !== 'function') return false;
+  const k = aero.id || (aero.x + ',' + aero.z);
+  const M = world.__srmGround || (world.__srmGround = {});
+  let G = M[k];
+  if (!G || G.ver !== srmGroundVer(world)) G = M[k] = siteRunwayGround(aero, world);
+  return G.step(ms == null ? 0 : ms);
+}
+const siteRunwayGroundOf = (aero, world) => {
+  if (!aero || !world || !world.__srmGround) return null;
+  const G = world.__srmGround[aero.id || (aero.x + ',' + aero.z)];
+  return G && G.done > 0 ? G : null;
+};
 // THE DIRECTION, SCORED. One number per direction over the model, a wind
 // and the aeroplane's limits (`lim`: gs, gsMax, gammaClimb, LDGrun, TORun,
 // mode 'land' or 'takeoff'): the headwind component earns (3 per m/s; a tailwind past
