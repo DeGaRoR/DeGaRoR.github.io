@@ -1,3 +1,5 @@
 WORKER-6: SHA ccf8fd47ec3479853127c92d1a9e9870f956af2e (want ccf8fd47ec3479853127c92d1a9e9870f956af2e; claude/ci/hulleye-1), a fresh detached worktree
 cmd, from the repo root: bash ci/hulleye-1/run.sh "$PWD/out-hulleye-1"  (it builds - never committed - then tools/perf/hull_eye.js: 2 node pages through _page_node.js, a virtual clock, no Chrome)
 start 2026-12-28T15:45:35Z
+run.sh exit 0; end 2026-12-28T15:59:12Z; other node processes seen during the run: see hulleye-1-worker6.txt
+git status of flyDiy/ after the run (its run.sh restores it): 
