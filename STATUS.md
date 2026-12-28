@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-28T17:51:04Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-28T18:34:38Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: planes-flexbis-2 HERE
-- last progress: 17:51Z planes-flexbis-2 running (camjit-1 had already been DONE)
-- queue: planes-flexbis-2 (* A0 REDS for Planes, read-only bisect, 12 points: ecde0f3a1c; ~45 min): RUNNING HERE since 17:51Z
+- running job: nothing
+- last progress: 18:34Z planes-flexbis-2 DONE: both reds at all 12 points back to 16 Dec; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -197,6 +197,7 @@
 - water-wsmp-1n (* A0 REDS, World-water, WS-795; e5188bb39a; 16:5xZ 28 Dec): DONE ALL PASS 6/6; out 4e63d6409
 - camjit-1 (* A0 REDS, Game, WS-794; 51a56f7936; 17:02-17:25Z 28 Dec): as written FAILED (--root=. -> Cannot find module 'tools/_page_node.js', 4 runs exit 1 in 0 s); ATTEMPT 2 with --root="$PWD": 4 runs exit 0, 600 rows each, 0 errors; out 5336a29d9 (claude/ci-results-game-camjit-1)
 - mw4-a (* A0 REDS, tonight's test tree; cf2efde224; 17:30-17:45Z 28 Dec): DONE 6/6 gates PASS; extra WALKSKIP-SELFTEST FAIL (mutant 'wide' not caught by row 2; old, deaf caught); out a111b43ee
+- planes-flexbis-2 (* A0 REDS for Planes, read-only bisect; ecde0f3a1c; 17:51-18:34Z 28 Dec): DONE 12/12 points, both reds (WINGFLEX arch chinook 1.12 %, DESIGNCHECK boom 4.2 mm) at every point back to 3000143ba5 (16 Dec); out 6f20ac0e4
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
