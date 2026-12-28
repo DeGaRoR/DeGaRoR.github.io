@@ -1,2 +1,3 @@
 shard 14/36: 3 of 105 cards
 builds/candidates/build_v8_pusher_2026-09-11.json | fus STABLE (0/-) | cowl - | 448 s
+builds/player/pa28_cherokee_2026-12-04.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1042 s
