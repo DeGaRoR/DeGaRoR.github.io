@@ -1,0 +1,317 @@
+[run_gates] 0/26 jobs done · running DMGDRIVE 30 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 60 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 90 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 120 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 150 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 180 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 210 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 240 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 270 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 300 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 330 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 360 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 390 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 420 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 450 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 480 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 510 s
+[run_gates] 0/26 jobs done · running DMGDRIVE 541 s
+[run_gates] 1/26 jobs done · running TOW/0 17 s, TOW/1 17 s
+[run_gates] 1/26 jobs done · running TOW/0 47 s, TOW/1 47 s
+[run_gates] 1/26 jobs done · running TOW/0 77 s, TOW/1 77 s
+[run_gates] 1/26 jobs done · running TOW/0 107 s, TOW/1 107 s
+[run_gates] 1/26 jobs done · running TOW/0 137 s, TOW/1 137 s
+[run_gates] 1/26 jobs done · running TOW/0 167 s, TOW/1 167 s
+[run_gates] 1/26 jobs done · running TOW/0 197 s, TOW/1 197 s
+[run_gates] 2/26 jobs done · running TOW/0 227 s, TOW/2 9 s
+[run_gates] 2/26 jobs done · running TOW/0 257 s, TOW/2 39 s
+[run_gates] 3/26 jobs done · running TOW/2 69 s, TOUR/0 0 s
+[run_gates] 3/26 jobs done · running TOW/2 99 s, TOUR/0 30 s
+[run_gates] 3/26 jobs done · running TOW/2 129 s, TOUR/0 60 s
+[run_gates] 3/26 jobs done · running TOW/2 159 s, TOUR/0 90 s
+[run_gates] 3/26 jobs done · running TOW/2 189 s, TOUR/0 120 s
+[run_gates] 3/26 jobs done · running TOW/2 219 s, TOUR/0 150 s
+[run_gates] 3/26 jobs done · running TOW/2 249 s, TOUR/0 180 s
+[run_gates] 3/26 jobs done · running TOW/2 279 s, TOUR/0 210 s
+[run_gates] 3/26 jobs done · running TOW/2 309 s, TOUR/0 240 s
+[run_gates] 4/26 jobs done · running TOUR/0 270 s, TOUR/1 17 s
+[run_gates] 4/26 jobs done · running TOUR/0 300 s, TOUR/1 47 s
+[run_gates] 4/26 jobs done · running TOUR/0 330 s, TOUR/1 77 s
+[run_gates] 4/26 jobs done · running TOUR/0 360 s, TOUR/1 107 s
+[run_gates] 4/26 jobs done · running TOUR/0 390 s, TOUR/1 137 s
+[run_gates] 4/26 jobs done · running TOUR/0 420 s, TOUR/1 167 s
+[run_gates] 4/26 jobs done · running TOUR/0 450 s, TOUR/1 197 s
+[run_gates] 4/26 jobs done · running TOUR/0 480 s, TOUR/1 227 s
+[run_gates] 4/26 jobs done · running TOUR/0 510 s, TOUR/1 257 s
+[run_gates] 4/26 jobs done · running TOUR/0 540 s, TOUR/1 287 s
+[run_gates] 4/26 jobs done · running TOUR/0 570 s, TOUR/1 317 s
+[run_gates] 4/26 jobs done · running TOUR/0 601 s, TOUR/1 347 s
+[run_gates] 4/26 jobs done · running TOUR/0 631 s, TOUR/1 377 s
+[run_gates] 4/26 jobs done · running TOUR/0 661 s, TOUR/1 407 s
+[run_gates] 4/26 jobs done · running TOUR/0 691 s, TOUR/1 437 s
+[run_gates] 4/26 jobs done · running TOUR/0 721 s, TOUR/1 467 s
+[run_gates] 4/26 jobs done · running TOUR/0 751 s, TOUR/1 497 s
+[run_gates] 4/26 jobs done · running TOUR/0 781 s, TOUR/1 527 s
+[run_gates] 4/26 jobs done · running TOUR/0 811 s, TOUR/1 557 s
+[run_gates] 4/26 jobs done · running TOUR/0 841 s, TOUR/1 587 s
+[run_gates] 4/26 jobs done · running TOUR/0 871 s, TOUR/1 617 s
+[run_gates] 4/26 jobs done · running TOUR/0 901 s, TOUR/1 647 s
+[run_gates] 4/26 jobs done · running TOUR/0 931 s, TOUR/1 677 s
+[run_gates] 4/26 jobs done · running TOUR/0 961 s, TOUR/1 707 s
+[run_gates] 4/26 jobs done · running TOUR/0 991 s, TOUR/1 737 s
+[run_gates] 4/26 jobs done · running TOUR/0 1021 s, TOUR/1 767 s
+[run_gates] 4/26 jobs done · running TOUR/0 1051 s, TOUR/1 797 s
+[run_gates] 4/26 jobs done · running TOUR/0 1081 s, TOUR/1 827 s
+[run_gates] 4/26 jobs done · running TOUR/0 1111 s, TOUR/1 857 s
+[run_gates] 4/26 jobs done · running TOUR/0 1141 s, TOUR/1 888 s
+[run_gates] 4/26 jobs done · running TOUR/0 1171 s, TOUR/1 918 s
+[run_gates] 4/26 jobs done · running TOUR/0 1201 s, TOUR/1 948 s
+[run_gates] 4/26 jobs done · running TOUR/0 1231 s, TOUR/1 978 s
+[run_gates] 4/26 jobs done · running TOUR/0 1261 s, TOUR/1 1008 s
+[run_gates] 4/26 jobs done · running TOUR/0 1291 s, TOUR/1 1038 s
+[run_gates] 4/26 jobs done · running TOUR/0 1321 s, TOUR/1 1068 s
+[run_gates] 4/26 jobs done · running TOUR/0 1351 s, TOUR/1 1098 s
+[run_gates] 4/26 jobs done · running TOUR/0 1381 s, TOUR/1 1128 s
+[run_gates] 5/26 jobs done · running TOUR/1 1158 s, TOUR/2 7 s
+[run_gates] 5/26 jobs done · running TOUR/1 1188 s, TOUR/2 37 s
+[run_gates] 5/26 jobs done · running TOUR/1 1218 s, TOUR/2 67 s
+[run_gates] 5/26 jobs done · running TOUR/1 1248 s, TOUR/2 97 s
+[run_gates] 5/26 jobs done · running TOUR/1 1278 s, TOUR/2 127 s
+[run_gates] 5/26 jobs done · running TOUR/1 1308 s, TOUR/2 157 s
+[run_gates] 5/26 jobs done · running TOUR/1 1338 s, TOUR/2 187 s
+[run_gates] 5/26 jobs done · running TOUR/1 1368 s, TOUR/2 217 s
+[run_gates] 5/26 jobs done · running TOUR/1 1398 s, TOUR/2 247 s
+[run_gates] 5/26 jobs done · running TOUR/1 1428 s, TOUR/2 277 s
+[run_gates] 5/26 jobs done · running TOUR/1 1458 s, TOUR/2 307 s
+[run_gates] 5/26 jobs done · running TOUR/1 1488 s, TOUR/2 337 s
+[run_gates] 6/26 jobs done · running TOUR/1 1518 s, TOUR/3 27 s
+[run_gates] 6/26 jobs done · running TOUR/1 1548 s, TOUR/3 57 s
+[run_gates] 6/26 jobs done · running TOUR/1 1578 s, TOUR/3 87 s
+[run_gates] 6/26 jobs done · running TOUR/1 1608 s, TOUR/3 117 s
+[run_gates] 6/26 jobs done · running TOUR/1 1638 s, TOUR/3 148 s
+[run_gates] 6/26 jobs done · running TOUR/1 1668 s, TOUR/3 178 s
+[run_gates] 6/26 jobs done · running TOUR/1 1698 s, TOUR/3 208 s
+[run_gates] 6/26 jobs done · running TOUR/1 1728 s, TOUR/3 238 s
+[run_gates] 6/26 jobs done · running TOUR/1 1758 s, TOUR/3 268 s
+[run_gates] 6/26 jobs done · running TOUR/1 1788 s, TOUR/3 298 s
+[run_gates] 7/26 jobs done · running TOUR/1 1818 s, DMGNOSEOVER 28 s
+[run_gates] 7/26 jobs done · running TOUR/1 1848 s, DMGNOSEOVER 58 s
+[run_gates] 8/26 jobs done · running TOUR/1 1878 s, TESTFIELD 27 s
+[run_gates] 8/26 jobs done · running TOUR/1 1908 s, TESTFIELD 57 s
+[run_gates] 8/26 jobs done · running TOUR/1 1938 s, TESTFIELD 87 s
+[run_gates] 9/26 jobs done · running TOUR/1 1968 s, TRAILER 1 s
+[run_gates] 9/26 jobs done · running TOUR/1 1998 s, TRAILER 31 s
+[run_gates] 9/26 jobs done · running TOUR/1 2029 s, TRAILER 61 s
+[run_gates] 9/26 jobs done · running TOUR/1 2059 s, TRAILER 91 s
+[run_gates] 9/26 jobs done · running TOUR/1 2089 s, TRAILER 121 s
+[run_gates] 9/26 jobs done · running TOUR/1 2119 s, TRAILER 151 s
+[run_gates] 9/26 jobs done · running TOUR/1 2149 s, TRAILER 181 s
+[run_gates] 9/26 jobs done · running TOUR/1 2179 s, TRAILER 211 s
+[run_gates] 10/26 jobs done · running TOUR/1 2209 s, WATERRAMP 18 s
+[run_gates] 10/26 jobs done · running TOUR/1 2239 s, WATERRAMP 48 s
+[run_gates] 11/26 jobs done · running TOUR/1 2269 s, MUDLADDER 25 s
+[run_gates] 12/26 jobs done · running TOUR/1 2299 s, TAXICLEAR/0 19 s
+[run_gates] 12/26 jobs done · running TOUR/1 2329 s, TAXICLEAR/0 49 s
+[run_gates] 12/26 jobs done · running TOUR/1 2359 s, TAXICLEAR/0 79 s
+[run_gates] 12/26 jobs done · running TOUR/1 2389 s, TAXICLEAR/0 109 s
+[run_gates] 12/26 jobs done · running TOUR/1 2419 s, TAXICLEAR/0 139 s
+[run_gates] 12/26 jobs done · running TOUR/1 2449 s, TAXICLEAR/0 169 s
+[run_gates] 12/26 jobs done · running TOUR/1 2479 s, TAXICLEAR/0 199 s
+[run_gates] 12/26 jobs done · running TOUR/1 2509 s, TAXICLEAR/0 229 s
+[run_gates] 12/26 jobs done · running TOUR/1 2539 s, TAXICLEAR/0 259 s
+[run_gates] 12/26 jobs done · running TOUR/1 2569 s, TAXICLEAR/0 289 s
+[run_gates] 12/26 jobs done · running TOUR/1 2599 s, TAXICLEAR/0 319 s
+[run_gates] 12/26 jobs done · running TOUR/1 2629 s, TAXICLEAR/0 349 s
+[run_gates] 12/26 jobs done · running TOUR/1 2659 s, TAXICLEAR/0 379 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 409 s, TAXICLEAR/1 15 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 439 s, TAXICLEAR/1 45 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 469 s, TAXICLEAR/1 75 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 499 s, TAXICLEAR/1 105 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 529 s, TAXICLEAR/1 135 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 559 s, TAXICLEAR/1 165 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 589 s, TAXICLEAR/1 195 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 619 s, TAXICLEAR/1 225 s
+[run_gates] 13/26 jobs done · running TAXICLEAR/0 649 s, TAXICLEAR/1 255 s
+[run_gates] 14/26 jobs done · running TAXICLEAR/1 285 s, TAXICLEAR/2 4 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 34 s, TAXICLEAR/3 29 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 64 s, TAXICLEAR/3 59 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 94 s, TAXICLEAR/3 89 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 124 s, TAXICLEAR/3 119 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 154 s, TAXICLEAR/3 149 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 184 s, TAXICLEAR/3 179 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 214 s, TAXICLEAR/3 209 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 245 s, TAXICLEAR/3 239 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 275 s, TAXICLEAR/3 269 s
+[run_gates] 15/26 jobs done · running TAXICLEAR/2 305 s, TAXICLEAR/3 299 s
+[run_gates] 16/26 jobs done · running TAXICLEAR/3 329 s, FLOATSCLASSIC 7 s
+[run_gates] 18/26 jobs done · running TAXICLEAR/3 359 s, GRASSSIDES 2 s
+[run_gates] 20/26 jobs done · running TAXICLEAR/3 389 s, LIGHT 10 s
+[run_gates] 21/26 jobs done · running TAXICLEAR/3 419 s, PREMISES 29 s
+[run_gates] 21/26 jobs done · running TAXICLEAR/3 449 s, PREMISES 59 s
+[run_gates] 22/26 jobs done · running TAXICLEAR/3 479 s, SCENERYED 6 s
+[run_gates] 22/26 jobs done · running TAXICLEAR/3 509 s, SCENERYED 36 s
+[run_gates] 23/26 jobs done · running TAXICLEAR/3 539 s, PREMRASTER 14 s
+=== TAXICLEAR ===
+--- shard 0/4 (675.0 s) ---
+KNOWN list:12 parks on no tie-down spot: 14.5 / 0.3 / 17.2 over 8 / 2.1 / 7.1 (the DC-3-alike: 29 m span, 17.2 m tail)
+  KNOWN list:57 parks on no tie-down spot: 8 / 3 / 7.5 over 8 / 2.1 / 7.1 (the PC-6: nose 3.0 m, tail 7.5 m)
+  KNOWN list:58 parks on no tie-down spot: 8 / 3.7 / 7.5 over 8 / 2.1 / 7.1 (the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m)
+  KNOWN list:106 parks on no tie-down spot: 5.7 / 2.8 / 5.6 over 8 / 2.1 / 7.1 (the Spitfire (WIP): nose 2.8 m)
+  FAIL 1 list:128 (Twin Otter v2) has a footprint row
+  FAIL 1 list:129 (Beaver C-IYUK) has a footprint row
+  FAIL 1 list:131 (race Jojo) has a footprint row
+  FAIL 1 the table was checked against 49 of 52 default-list cards  (tightest list:8 0.00 m)
+  FAIL 1 the table holds no row for a card the list does not show  (list:4, list:24, list:38, list:102, list:108, list:110, list:122)
+  stock build     span 10.0 m: flown, nearest wing to a parked footprint 110.43 m (o1 at (-152.2, 618.4) in TAXI)
+  Cessna 172 (F-HCSN) span 11.0 m: flown, nearest wing to a parked footprint 109.87 m (o1 at (-152.2, 618.7) in TAXI)
+  the Jodel       span 8.3 m from the mill: airborne at 94 s, the wing 4.03 m off the nearest footprint (item mn_s_mine/clinic at (7255.7, -15353.0) in TAXI, t 15 s), 0 contacts, 0 trunk hits
+  11a w7 the Cessna 172 (F-HCSN): not planned - no turn-around on w7 (a through strip): the user, 1 Dec
+  11a the Cessna 172 (F-HCSN) 360 turn-around plans, the tightest 0.32 m over its need (mn_strip end1 -15 m the Cessna 172 (F-HCSN))
+  11c the user's Cub   from Jumbo Mine's street 45 m from its south end: airborne at 58 s, the wing 2.19 m off (item mn_s_mine/clinic at (7255.1, -15352.7) in ROLL, t 39 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 0/4] in 48 s
+GATE TAXICLEAR: FAIL (5)
+[stderr]
+SHARD 0/4: 4 of 16 heavy jobs
+(exit code 1)
+--- shard 1/4 (286.2 s) ---
+  11c the Cessna 172 (F-HCSN) from Jumbo Mine's street 45 m from its south end: NOT airborne at 150 s, the wing 3.10 m off (item mn_s_mine/mill at (7254.5, -15384.3) in ABORT, t 83 s), 0 contacts | pivot: lined up the wrong way on a strip narrower than the turn — turning on the spot
+  11 the turn-around [shard 1/4] in 266 s
+GATE TAXICLEAR: PASS
+--- shard 2/4 (327.7 s) ---
+  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 87 s, the wing 5.15 m off (prop ob:tw_o19 at (313.9, -7808.6) in TAXI, t 58 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
+  11 the turn-around [shard 2/4] in 139 s
+GATE TAXICLEAR: PASS
+--- shard 3/4 (558.4 s) ---
+  11 the turn-around [shard 3/4] in 501 s
+  12 the plots: 7 censused, 3 with a way of their own
+GATE TAXICLEAR: PASS
+=== TOUR ===
+--- shard 0/4 (1404.3 s) ---
+  the user's Cub: HOME > w3 > tw_ski > mn_strip > nv_strip > w2 > HOME - DONE, 6 legs, fuel left 33.7 L (1381 s)
+  ([shard 0/4])
+GATE TOUR: PASS
+--- shard 1/4 (2674.2 s) ---
+the Cessna 172 (F-HCSN): HOME > w3 > tw_ski > w2 > HOME - DONE, 4 legs, fuel left 194.9 L (2665 s)
+  ([shard 1/4])
+GATE TOUR: PASS
+--- shard 2/4 (340.0 s) ---
+  KNOWN 5 the float Cessna SEA > mk_sea: JOIN-PARITY's load-door float Cessna (G1970.4) - vref-raised: the elevator cannot hold 31.5 m/s at this power — flying the approach faster; the touch 36.2 m/s, sink 0.4 m/s, run 357 m; ; no break, no crash (942.5 kg)
+  ([shard 2/4])
+GATE TOUR: PASS
+--- shard 3/4 (299.8 s) ---
+the user's Cub: HOME > nv_strip > mn_strip (293 s)
+  ([shard 3/4])
+GATE TOUR: PASS
+=== VEHICLE ===
+ok   LIST      the user's statuses (15 Nov): van x3 + roadster validated, UTV + Dune Bug candidates, the Conquer selectable with no garage build
+ok   LIST      the Fleet's Vehicles tab (fleet_screen.js) reads the garage's vehicleLists door (VEHICLE_KIND.layers) and heads the layers: Validated, Candidates
+GATE VEHICLE: PASS
+=== TOW ===
+--- shard 0/3 (286.8 s) ---
+ok   LAUNCH   the motorglider (engine off, 304 kg; the hook 2 nodes) on 400 m of line behind the Conquer at 28 m/s, Jolene AFB 13/31 from runway 13's end: lift-off 13.1 s, 24.7 m/s, 175 m down the runway; released at 364 m, 47 s (the top of the launch (the line 65 deg up)); 370 m at most; the line 4.88 kN at most (weak link 6.0 kN, k 2500 N/m, c 872 N s/m); the car on the runway (0 corner samples off it)
+ok   GLIDE    released, 15 s gliding (tow.js's hands: wings level, the glide attitude): 26.2-34.4 m/s, bank 0.7 deg at most, 353 m at the end
+ok   RELEASE  the key at 100 m: off at 100.1 m (released by the pilot); the car's pull gone, the car at 26.6 m/s
+ok   WEAK     a 1.2 kN weak link: the weak link broke (3.6 kN) at 1.6 s, 1.0 m up - the glider let go, never dragged past its link
+ok   AUTOPILOT the glider launched by the autopilot: released at 364 m, the pilot from 49 s: CLIMB -> GLIDE; 40 s after the release 302 m up at 25.3 m/s
+ok   TAKEUP   the take-up to the lift-off - motorglider - CG release: at rest 5.3 deg; to 10 m/s: pitch 5.3 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: 1.3 (0.0), 0.8 deg (13.1 s at 24.7 m/s) | the nose hook (before): at rest 5.3 deg; to 10 m/s: pitch 2.9 at its lowest (0.0 under its base), bank 0.0 deg; to the lift-off: -0.7 (0.7), 3.4 deg (15.0 s at 26.5 m/s); archaeopteryx - CG release: at rest -7.9 deg; to 10 m/s: pitch -10.8 at its lowest (2.9 under its base), bank 4.4 deg; to the lift-off: -10.8 (2.9), 4.4 deg (8.8 s at 16.9 m/s) | the nose hook (before): at rest -7.9 deg; to 10 m/s: pitch -8.4 at its lowest (0.5 under its base), bank 6.9 deg; to the lift-off: -8.4 (0.5), 6.9 deg (8.8 s at 17.2 m/s)
+FAIL ALTIPORT pushed off Skyline Altiport: lift-off 23.4 s, 16.2 m/s, 251 m down the slope; to Glider Field (divert Glider Field 602 m, burn 436 m, downwind 194 m, base 106 m, final 69 m); landed OFF it 334 m in, 0.5 m off the centreline, -125 m left (completed)
+ok   PERF     the glider's frame 3.654 ms without the line, 5.711 ms with it (its per-substep pull: the solver's second loop and 2 impulses a substep); the car 0.1 ms (GATE DRIVE-TRIP)
+GATE TOW: FAIL
+[stderr]
+SHARD 0/3: 2 of 5 heavy jobs
+(exit code 1)
+--- shard 1/3 (218.3 s) ---
+ok   CIRCUIT  motorglider: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 420 m out, glide ratio flown 13.6: burn 358 m, downwind 191 m, base 103 m, final 67 m; landed on the runway, 870 m in (356 past the aim), 0.8 m off the centreline, sink 0.55 m/s, 1071 m left (completed)
+ok   PAGE     tow.js lazy (not in MANIFEST.core); app.js / sim_link.js / drive_mode.js: 10 of 10 (an engineless build or a motor off -> lined up, motor off, by hand, the car and the line ahead; the flight inline; R or the plate; Restart lays it out again)
+GATE TOW: PASS
+--- shard 2/3 (322.1 s) ---
+ok   CIRCUIT  archaeopteryx: released at 364 m; left-hand at Jolene AFB 13/31, heading 311 deg, downwind 220 m out, glide ratio flown 16.7: burn 347 m, downwind 116 m, base 73 m, final 60 m; landed on the runway, 942 m in (428 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1294 m left (completed)
+GATE TOW: PASS
+=== TRAILER ===
+ok   MODEL    the trailer's model (three.js r186 in node) - floats: 37112 triangles, 15 draw calls (10 materials + the wheels instanced x5), 5.30 x 2.58 m, built in 349 ms, no point inside a tyre; hull: 37632 triangles, 16 draw calls (11 materials + the wheels instanced x5), 5.30 x 2.20 m, built in 235 ms, no point inside a tyre; the car's ball mount 4 parts; THE SURFACES: UV0 + UV1 on every mesh yes, the AO atlas 512 x 512 (1562 charts, 30449 texels x 24 rays, baked in 2687 ms in node), mean 0.69, the faces looking up 0.71 vs down 0.64; the 4 bunks' tops on 4 different boards of the deckwood set; THE CAR DECK (the roadster's): ramps up: 44008 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 140 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); ramps down: 44072 triangles, 16 draw calls, the deck at 0.81 m, its planks on 8 boards, UV0 + UV1 yes, 65 ms, no point inside a tyre, the tyre straps gone, the chocks moulded rubber, the mudguards over the wheels (2552 points on their arcs); THE WEATHERING: 16 / 16 materials patched (the planes' grunge sheet, the program 'trl-wx'), the macros age 0.45 mud 0.35 rain 0.40 (one shared write), the wood at 0.7 x its saturation
+ok   PAGE     drive_mode.js in node on the island: drive, tow, trailer, drawn, chooser; app.js 13 of 13 (the menu row, ?trailer=1, inline, the lazy fetch, the plate, the roll-out's choice, the autopilot's launch and handover; the start chooser: FLYDIY_START, the car tow, the push stepped, inline, the story apart); the chooser's car: 43 places, its four own, no runway end, the village reaches the town, a given car driven: yes, a loop the harbour front > the town hall > the harbour front: back in 2.4 min; trailer.js, trailer_model.js lazy
+GATE TRAILER: PASS
+=== TESTFIELD ===
+  ok   the 2325 m circuit has the same phases as the analytic one (356 s vs 363 s)
+  33 checks, 0 failed
+GATE TESTFIELD: PASS
+=== DMGDRIVE ===
+  --    the teardown's internal damage (seeded, 15 %): AOPA, 2007 (the DEFORM doc §10.2's line: only 10-20 % of the engines torn down after a strike show internal damage) 10-20 % - a ratio for the bill, never a gate
+  162/162 checks
+GATE DMGDRIVE: PASS
+=== DMGNOSEOVER ===
+  ok    metal home 12 m/s (the 172 on its nosewheel): no strike, no nose contact, not damaged
+  52/52 checks
+GATE DMGNOSEOVER: PASS
+=== GRASSSIDES ===
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
+GATE GRASSSIDES: PASS
+=== LOOKS ===
+  ok   4 the failure is said on the console
+  ok   5 the cover ring refuses the drawn water (wetBy: the drawn lakes' field and waterDrawY; the first ring at 0.3 m, the grass field at lakeMargin by a lake)
+GATE LOOKS: PASS
+=== LIGHT ===
+sources: shed 7 [key lamps desk stove panels env sky], world 6 [sun hemi env sky runway lamps]; ground bounce 1
+GATE LIGHT: PASS
+=== PREMISES ===
+     14e FLAGGED for the user (their rev 26, drawn on dry ground; kept as drawn): marine/wharf deck, small @-1452,-8371
+  587 checks on 6 fixture(s), the flight world loaded
+GATE PREMISES: PASS
+=== WATERRAMP ===
+  ok   the amphibian taxis out of the water, up the slope, and stops braked on the platform, every wheel on the deck  (parked at u -8.9 at 21.4 s)
+  ok   upright all the way, nothing broken  (roll 1.3 deg)
+GATE WATERRAMP: PASS
+=== SCENERYED ===
+     22 the zones' memo: 36 of 36 zones kept warm over 5 records, 4 edits identical (4.8 s)
+  318 checks
+GATE SCENERYED: PASS
+[run_gates] 25/26 jobs done · running PREMRASTER 44 s
+[run_gates] 25/26 jobs done · running PREMRASTER 74 s
+[run_gates] 25/26 jobs done · running PREMRASTER 104 s
+[run_gates] 25/26 jobs done · running PREMRASTER 134 s
+[run_gates] 25/26 jobs done · running PREMRASTER 164 s
+[run_gates] 25/26 jobs done · running PREMRASTER 194 s
+[run_gates] 25/26 jobs done · running PREMRASTER 224 s
+[run_gates] 25/26 jobs done · running PREMRASTER 254 s
+[run_gates] 25/26 jobs done · running PREMRASTER 284 s
+=== PREMRASTER ===
+  surfaceAt 167 -> 33 ms, excludeAt 563 -> 23 ms (90 k points, 4 m round the stand)
+PARKED ROWS: 1 (the user, 20 Dec 2026)
+GATE PREMRASTER: PASS
+=== DUST ===
+  ok   p99 under 1 ms a frame (node, this machine)
+62 checks, 5.6 s
+GATE DUST: PASS
+=== MUDLADDER ===
+  ok   the scenery ship's manifest carries the ladder as a field patch on w7 and w8, with its why (moved from w6 with the user's AFB (30))
+  (36 s, 57 checks)
+GATE MUDLADDER: PASS
+=== FLOATSCLASSIC ===
+  ok    the ledger bills the pair: Wipline 2100 55,000 (gear row 56,960 cr), the same rows as an EDO 15,600 (17,640 cr)
+25/25 checks
+GATE FLOATSCLASSIC: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   675.0 s  [4 shards]
+TOUR      PASS  2674.2 s  [4 shards]
+VEHICLE   PASS    10.6 s
+TOW       FAIL   322.1 s  [3 shards]
+TRAILER   PASS   223.7 s
+TESTFIELD PASS   116.2 s
+DMGDRIVE  PASS   553.9 s
+DMGNOSEOVER PASS    60.5 s
+GRASSSIDES PASS    14.2 s
+LOOKS     PASS     7.9 s
+LIGHT     PASS    11.2 s
+PREMISES  PASS    83.1 s
+WATERRAMP PASS    53.2 s
+SCENERYED PASS    51.7 s
+PREMRASTER PASS   302.3 s  [1 row PARKED]
+DUST      PASS     5.7 s
+MUDLADDER PASS    35.9 s
+FLOATSCLASSIC PASS    24.2 s
+total           5225.6 s
+wall            4882.2 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.

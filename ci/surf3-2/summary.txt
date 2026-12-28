@@ -89,3 +89,22 @@ PROF taxi020 3739.2 ms aeroPass flight_core.js:21813=731.5 | wasm-function[0] d0
 PROF taxi030 3776.9 ms aeroPass flight_core.js:21813=695 | wasm-function[0] d0776442:1=520.9 | substep flight_core.js:23126=284.2 | terrainH flight_core.js:5499=180.3 | applyInduction flight_core.js:21332=161.2 | hyp3 flight_core.js:332=145.5 | post node:inspector:118=129.9 | wearDelta flight_core.js:14828=127.7 | integrate flight_core.js:22637=111.5 | aeroSurfRaw flight_core.js:5674=96.8 | (garbage collector) :0=90.5 | giveWay flight_core.js:5663=87
 PROF taxi040 3213.3 ms aeroPass flight_core.js:21813=626.6 | wasm-function[0] d0776442:1=444.4 | substep flight_core.js:23126=229.6 | terrainH flight_core.js:5499=150.6 | applyInduction flight_core.js:21332=145.8 | post node:inspector:118=134.2 | hyp3 flight_core.js:332=116.3 | integrate flight_core.js:22637=98.7 | wearDelta flight_core.js:14828=93.6 | aeroSurfRaw flight_core.js:5674=92 | (garbage collector) :0=78.6 | terrainH flight_core.js:4727=67.3
 PROF ROLL 5961.9 ms aeroPass flight_core.js:21813=1169.1 | wasm-function[0] d0776442:1=801.9 | substep flight_core.js:23126=489.7 | applyInduction flight_core.js:21332=264 | terrainH flight_core.js:5499=258.5 | hyp3 flight_core.js:332=226 | integrate flight_core.js:22637=206.8 | wearDelta flight_core.js:14828=172.9 | (garbage collector) :0=153.7 | aeroSurfRaw flight_core.js:5674=144.8 | giveWay flight_core.js:5663=144.2 | shapeMatch flight_core.js:18667=120.1
+gates A exit 1
+DMGDRIVE  PASS   553.9 s
+DMGNOSEOVER PASS    60.5 s
+DUST      PASS     5.7 s
+FLOATSCLASSIC PASS    24.2 s
+GRASSSIDES PASS    14.2 s
+LIGHT     PASS    11.2 s
+LOOKS     PASS     7.9 s
+MUDLADDER PASS    35.9 s
+PREMISES  PASS    83.1 s
+PREMRASTER PASS   302.3 s  [1 row PARKED]
+SCENERYED PASS    51.7 s
+TAXICLEAR FAIL   675.0 s  [4 shards]
+TESTFIELD PASS   116.2 s
+TOUR      PASS  2674.2 s  [4 shards]
+TOW       FAIL   322.1 s  [3 shards]
+TRAILER   PASS   223.7 s
+VEHICLE   PASS    10.6 s
+WATERRAMP PASS    53.2 s
