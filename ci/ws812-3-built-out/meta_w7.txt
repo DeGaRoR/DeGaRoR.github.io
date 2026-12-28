@@ -1,1 +1,2 @@
 job ws812-3-built (* A0 REDS); ref ea8938dc62e6d118cc636fcc71a4442ed85f53db (claude/ci/ws812-3); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws812-3-built/run.sh "$PWD/out-ws812-3-built" (read first, node only); one lane; WORKER-7 start 2026-12-28T21:55:04Z
+run.sh rc 0 end 2026-12-28T21:55:09Z; HEAD after ea8938dc62e6d118cc636fcc71a4442ed85f53db; tracked files changed after: 0; OOM kills during 0
