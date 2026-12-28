@@ -9903,7 +9903,86 @@
   // cabin's rear (its box, the cargo bay, the last seat + 45 cm), floor to roof, wall to wall, the windscreen's plane (the
   // cowl deck at the firewall to the roof at the cabin's front) cut out of the box. World -> design frame from the firewall
   // ring's four nodes as they fly (refs.noseFrame), each frame.
-  const CAB_VOL = { def: null, ok: false, ids: null, fd: null, a: null, b: null, inv: null, m: null, v: { inv: null, a: null, b: null } };
+  // B16-2 (the wedge, 28 Dec: 178 of 235 points of the C172's air between its coaming and its glass, 241 of 255 on the Cub, were
+  // OUTSIDE the volume - the straight windscreen plane runs under the drawn glass, which bulges): THE VOLUME'S TOP IS THE DRAWN
+  // GLASS, where the aeroplane has glass over its cabin: the lowest glass point (the glazing finishes 'glass' / 'glassTint',
+  // faces that look up - not a side window, not a gauge's cover) at CAB_NK stations along x, in two bands across (the middle
+  // half and the outer half of the half width), each station re-read along the local slope (the lowest point of a station's
+  // window is the window's low end on a raked screen). Read once per model (the mesh, through the frame's own world -> design
+  // map), uniforms only. No glass found: the stations carry the old plane (the cowl deck at the firewall to the roof at the
+  // cabin's front), the same test as before. Ahead of the glass's foot the foot's height, aft of its end no cut (the roof).
+  const CAB_NK = 32;
+  const CAB_VOL = { def: null, ok: false, ids: null, fd: null, a: null, b: null, inv: null, m: null, line: null, box: null, gm: undefined, glass: 0,
+                   v: { inv: null, a: null, b: null, g: new Float32Array(CAB_NK * 2) } };
+  // the stations from a list of [x, y, band] points (design frame); false when too few to span the screen
+  function cabTopFrom(C, pts) {
+    if (pts.length < 12) return false;
+    let gx0 = Infinity, gx1 = -Infinity; for (const p of pts) { gx0 = Math.min(gx0, p[0]); gx1 = Math.max(gx1, p[0]); }
+    if (!(gx1 - gx0 > 0.1)) return false;
+    const N = CAB_NK, dx = (gx1 - gx0) / (N - 1), h = 0.6 * dx, K = [new Float64Array(N).fill(NaN), new Float64Array(N).fill(NaN)];
+    const read = (bd, k, s) => { const xk = gx0 + k * dx; let m = Infinity;
+      for (const p of pts) if (p[2] === bd && Math.abs(p[0] - xk) <= h) m = Math.min(m, p[1] + s * (xk - p[0]));
+      return m < Infinity ? m : NaN; };
+    for (let bd = 0; bd < 2; bd++) {
+      for (let k = 0; k < N; k++) K[bd][k] = read(bd, k, 0);
+      const s = K[bd].map((y, k) => { const a = K[bd][Math.max(0, k - 1)], b = K[bd][Math.min(N - 1, k + 1)], n = Math.min(N - 1, k + 1) - Math.max(0, k - 1);
+        return Number.isFinite(a) && Number.isFinite(b) ? (b - a) / (n * dx) : 0; });
+      for (let k = 0; k < N; k++) if (Number.isFinite(K[bd][k])) K[bd][k] = read(bd, k, s[k]);
+    }
+    // an empty station: the other band's, else the line between its neighbours (ends: the nearest)
+    for (let k = 0; k < N; k++) for (let bd = 0; bd < 2; bd++) if (!Number.isFinite(K[bd][k]) && Number.isFinite(K[1 - bd][k])) K[bd][k] = K[1 - bd][k];
+    for (let bd = 0; bd < 2; bd++) { const A = K[bd]; for (let k = 0; k < N; k++) if (!Number.isFinite(A[k])) {
+      let i = k - 1; while (i >= 0 && !Number.isFinite(A[i])) i--; let j = k + 1; while (j < N && !Number.isFinite(A[j])) j++;
+      A[k] = i >= 0 && j < N ? A[i] + (A[j] - A[i]) * (k - i) / (j - i) : i >= 0 ? A[i] : j < N ? A[j] : NaN; } }
+    if (!K[0].every(Number.isFinite) || !K[1].every(Number.isFinite)) return false;
+    for (let k = 0; k < N; k++) { C.v.g[k] = K[0][k]; C.v.g[N + k] = K[1][k]; }
+    let top = -Infinity; for (const y of C.v.g) top = Math.max(top, y);
+    C.a.set(Math.min(C.box[0], gx0), C.box[1], C.box[2], Math.max(C.box[3], top)); C.b.set(C.b.x, gx0, gx1, 1);
+    return true;
+  }
+  // the old plane as stations (exactly the B16 test: from the firewall to the cabin's front, no cut aft of it)
+  function cabTopLine(C) {
+    const [xf, y0, y1] = C.line, N = CAB_NK;
+    for (let k = 0; k < N; k++) { const y = y0 + (y1 - y0) * k / (N - 1); C.v.g[k] = y; C.v.g[N + k] = y; }
+    C.a.set(C.box[0], C.box[1], C.box[2], C.box[3]); C.b.set(C.b.x, 0, xf, 0);
+  }
+  // the drawn glass of the model flown, through world -> design (C.m, this frame's)
+  function cabTopGlass(C) {
+    if (!model || !model.grp) return false;
+    const half = C.b.x, xMax = C.line[0] + 0.3, yMin = C.box[2], pts = [], M4 = new THREE.Matrix4(), N3 = new THREE.Matrix3(), v = new THREE.Vector3(), n = new THREE.Vector3();
+    model.grp.updateMatrixWorld(true);
+    model.grp.traverse(o => {
+      if (!o.isMesh || !o.geometry || !o.geometry.attributes.position || !o.geometry.attributes.normal) return;
+      const mats = Array.isArray(o.material) ? o.material : [o.material];
+      const gl = mats.map(m => !!(m && m.userData && (m.userData.aeroFinish === 'glass' || m.userData.aeroFinish === 'glassTint')));
+      if (!gl.some(Boolean)) return;
+      const g = o.geometry, P = g.attributes.position, Nn = g.attributes.normal, ix = g.index;
+      M4.multiplyMatrices(C.m, o.matrixWorld); N3.getNormalMatrix(M4);
+      const ranges = Array.isArray(o.material) && g.groups.length ? g.groups.filter(gr => gl[gr.materialIndex]).map(gr => [gr.start, gr.count]) : [[0, ix ? ix.count : P.count]];
+      for (const [st, ct] of ranges) for (let j = st; j < Math.min(st + ct, ix ? ix.count : P.count); j++) {
+        const q = ix ? ix.getX(j) : j;
+        n.fromBufferAttribute(Nn, q).applyMatrix3(N3).normalize();
+        if (!(Math.abs(n.y) > 0.35 && Math.abs(n.z) < 0.7)) continue;   // (a side window or a gauge's cover is not the roof of the air)
+        v.fromBufferAttribute(P, q).applyMatrix4(M4);
+        const az = Math.abs(v.z) / half;
+        if (v.x > xMax || v.x < -1.5 || az > 1.05 || v.y < yMin) continue;
+        pts.push([v.x, v.y, az < 0.5 ? 0 : 1]);
+      }
+    });
+    return cabTopFrom(C, pts);
+  }
+  // the volume's test on a design-frame point (the shaders' inCab, dust.js / rain.js): the probe's and the gates'
+  function cabTopAt(V, x, az) {
+    const b = V.b; if (x > b.z) return Infinity;
+    const N = CAB_NK, t = Math.max(0, Math.min(1, (x - b.y) / Math.max(b.z - b.y, 1e-3))) * (N - 1), i = Math.min(Math.floor(t), N - 2), f = t - i;
+    const c = V.g[i] + (V.g[i + 1] - V.g[i]) * f, o = V.g[N + i] + (V.g[N + i + 1] - V.g[N + i]) * f;
+    return c + (o - c) * Math.max(0, Math.min(1, az * 2 - 0.5));
+  }
+  function cabHolds(V, c) {
+    const a = V.a, b = V.b; if (!(b.x > 0)) return false;
+    if (c[0] < a.x || c[0] > a.y || c[1] < a.z || c[1] > a.w || Math.abs(c[2]) > b.x) return false;
+    return c[1] < cabTopAt(V, c[0], Math.abs(c[2]) / b.x);
+  }
   // the firewall ring's frame from its four nodes (refs.noseFrame: BL, BR, TL, TR), the same recipe on the design's points and
   // the flown ones, so the map is exact for the ring as it stands: origin the ring's centre, u across (BL -> BR), v up (the
   // bottom pair's middle -> the top pair's, made square to u), w = u x v
@@ -9929,7 +10008,7 @@
         const ws = st.find(r => Math.abs(r.x - cab.noseGap) < 1e-6) || st[1];
         const ids = def.refs && def.refs.noseFrame;
         if (ids && ids.length === 4 && ws && zh > 0 && [x1, y0, y1, cab.noseGap, st[0].yt, ws.yt].every(Number.isFinite)) {
-          C.a.set(0, x1, y0, y1); C.b.set(zh, cab.noseGap, st[0].yt, ws.yt); C.ids = ids;
+          C.box = [0, x1, y0, y1]; C.line = [cab.noseGap, st[0].yt, ws.yt]; C.b.set(zh, 0, 0, 0); cabTopLine(C); C.gm = undefined; C.ids = ids;
           C.fd = cabFrame(i => def.nodes[i].p, ids);      // the ring's frame -> design
           C.v.a = C.a; C.v.b = C.b; C.v.inv = C.inv; C.ok = true;
         }
@@ -9940,9 +10019,10 @@
     const P = sim.p;
     C.m.copy(C.fd).multiply(cabFrame(i => [P[i * 3], P[i * 3 + 1], P[i * 3 + 2]], C.ids).invert());
     C.inv.copy(C.m);
+    if (C.gm !== model) { C.gm = model; let ok = false; try { ok = cabTopGlass(C); } catch (e) { ok = false; } if (!ok) cabTopLine(C); C.glass = ok ? 1 : 0; }
     return C.v;
   }
-  if (typeof window !== 'undefined') window.CAB_VOL = { get st() { return CAB_VOL; }, of: () => cabVolOf() };
+  if (typeof window !== 'undefined') window.CAB_VOL = { get st() { return CAB_VOL; }, of: () => cabVolOf(), holds: c => { const V = cabVolOf(); return !!V && cabHolds(V, c); }, NK: CAB_NK };
   let dustFx = null;
   // (SNOW-MUD, 13 Nov: dust.js's soft classes - 8 packed snow, 9 powder, 10 wet snow (slush), 11-12 mud; the pavement's
   // snow and mud looks name one class for their three / two kinds, so under them the SURFACE code decides - DUST_BY_CODE)

@@ -758,13 +758,18 @@
     uniform float uStretch, uMinNdc, uNear;
     // B16 (the user's demo, 26 Dec: "particles inside the cabin"): THE CABIN OF THE AEROPLANE YOU SIT IN IS DRY AND CLEAN - a
     // dust puff, a clod or a splash whose centre is inside its volume is not drawn (CAB_VOL, app.js: the frame's own rings in
-    // craft space - the firewall to the cabin's rear, floor to roof, wall to wall, the windscreen's plane cut out of the box)
-    uniform mat4 uCabInv; uniform vec4 uCabA, uCabB;
+    // craft space - the firewall to the cabin's rear, floor to roof, wall to wall; B16-2: its top the drawn glass, CAB_VOL's 32
+    // stations along x in two bands across, uCabG packed four to a vec4 - rain.js the same test, app.js cabHolds its mirror)
+    uniform mat4 uCabInv; uniform vec4 uCabA, uCabB; uniform vec4 uCabG[16];
+    float cabG(int k) { return uCabG[k / 4][k - (k / 4) * 4]; }
     bool inCab(vec3 w) {
       if (uCabB.x <= 0.0) return false;
       vec3 c = (uCabInv * vec4(w, 1.0)).xyz;
       if (c.x < uCabA.x || c.x > uCabA.y || c.y < uCabA.z || c.y > uCabA.w || abs(c.z) > uCabB.x) return false;
-      return c.x >= uCabB.y || c.y < uCabB.z + (uCabB.w - uCabB.z) * c.x / max(uCabB.y, 1e-3);
+      if (c.x > uCabB.z) return true;
+      float t = clamp((c.x - uCabB.y) / max(uCabB.z - uCabB.y, 1e-3), 0.0, 1.0) * 31.0; int i = int(min(floor(t), 30.0)); float f = t - float(i);
+      float m = mix(cabG(i), cabG(i + 1), f), o = mix(cabG(32 + i), cabG(33 + i), f);
+      return c.y < mix(m, o, clamp(abs(c.z) / uCabB.x * 2.0 - 0.5, 0.0, 1.0));
     }
     uniform vec3 uCol[9]; uniform vec3 uMud, uSlush; uniform vec3 uSunV;
     uniform vec3 uMudDry; uniform vec4 uMudVar; uniform vec4 uStreak; uniform vec4 uFan; uniform float uLift;   // WS-246 (LOOK's: see make; uStreak.w cullPx, uFan.w fanPx)
@@ -1359,7 +1364,8 @@
         // WS-246 (LOOK's, read every frame: the F9 rows move them live)
         uDebris: { value: dTex }, uMudDry: { value: new THREE.Vector3() }, uMudVar: { value: new THREE.Vector4() }, uStreak: { value: new THREE.Vector4() },
         uFan: { value: new THREE.Vector4() }, uLift: { value: LOOK.lift }, uTime: { value: 0 },
-        uCabInv: { value: new THREE.Matrix4() }, uCabA: { value: new THREE.Vector4() }, uCabB: { value: new THREE.Vector4() } } }, 'fx / dust / six-way puffs');
+        uCabInv: { value: new THREE.Matrix4() }, uCabA: { value: new THREE.Vector4() }, uCabB: { value: new THREE.Vector4() },
+        uCabG: { value: Array.from({ length: 16 }, () => new THREE.Vector4()) } } }, 'fx / dust / six-way puffs');
     mat.toneMapped = true; mat.name = 'dust';
     const mesh = new THREE.Mesh(g, mat); mesh.frustumCulled = false; mesh.renderOrder = 4; mesh.name = 'dust';
     const sunW = new THREE.Vector3();
@@ -1367,8 +1373,9 @@
     const keyD = new Float32Array(n), idx = new Uint32Array(n), order = [], SH = new Float32Array(sys.P.n * 2).fill(1);
     let nearS = 0;
     const api = {
-      // B16: the cabin volume of the aeroplane flown (inv: world -> craft, a/b: CAB_VOL's two vec4; null = none)
-      cabin(v) { const U = mat.uniforms; if (v && v.inv) { U.uCabInv.value.copy(v.inv); U.uCabA.value.copy(v.a); U.uCabB.value.copy(v.b); } else U.uCabB.value.set(0, 0, 0, 0); },
+      // B16: the cabin volume of the aeroplane flown (inv: world -> craft, a/b: CAB_VOL's two vec4, g: its 64 stations; null = none)
+      cabin(v) { const U = mat.uniforms; if (v && v.inv) { U.uCabInv.value.copy(v.inv); U.uCabA.value.copy(v.a); U.uCabB.value.copy(v.b);
+        if (v.g) U.uCabG.value.forEach((q, k) => q.fromArray(v.g, k * 4)); } else U.uCabB.value.set(0, 0, 0, 0); },
       mesh, material: mat, sys, cover: 0, drawn: 0,
       sync(camera, light) {
         const P = sys.P, G = sys.G, e = camera.matrixWorldInverse.elements, pm = camera.projectionMatrix.elements, p00 = pm[0], p11 = pm[5];

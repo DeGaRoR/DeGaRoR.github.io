@@ -61,7 +61,13 @@ var RAIN_FX = (function () {
     'uniform mat4 uCabinInv;',            // world -> the cabin box's frame
     'uniform vec3 uCabinH;',              // its half extents (0 = no cabin)
     'uniform mat4 uCabVInv;',             // B16: world -> craft, for the flown aeroplane's own cabin volume (dust.js inCab, the same test)
-    'uniform vec4 uCabA, uCabB;',         // x0, x1, y0, y1 | half width, the windscreen's foot x, its foot y, its top y (b.x 0 = none)
+    'uniform vec4 uCabA, uCabB;',         // x0, x1, y0, y1 | half width, the top's first and last station x, 1 = the drawn glass (b.x 0 = none)
+    'uniform vec4 uCabG[16];',            // B16-2: the top's 32 stations, the middle band then the outer, four to a vec4 (dust.js inCab)
+    'float cabG(int k) { return uCabG[k / 4][k - (k / 4) * 4]; }',
+    'float cabTop(float x, float az) {',
+    '  if (x > uCabB.z) return 1e4;',
+    '  float t = clamp((x - uCabB.y) / max(uCabB.z - uCabB.y, 1e-3), 0.0, 1.0) * 31.0; int i = int(min(floor(t), 30.0)); float f = t - float(i);',
+    '  return mix(mix(cabG(i), cabG(i + 1), f), mix(cabG(32 + i), cabG(33 + i), f), clamp(az * 2.0 - 0.5, 0.0, 1.0)); }',
     'uniform vec4 uRoofA[' + MAX_ROOFS + '];', // per roof: centre x, centre z, cos yaw, sin yaw
     'uniform vec4 uRoofB[' + MAX_ROOFS + '];', // half x, half z, the roof's top (world y), 1 = on
     // position: the quad, x in {-1, 1} across, y in {0, 1} along
@@ -84,7 +90,7 @@ var RAIN_FX = (function () {
     // the cabin: inside its box, nothing
     // B16: the aeroplane's own cabin when the page knows it (any view: a drop inside the cabin is never drawn), else the head's box
     '  if (uCabB.x > 0.0) { vec3 c = (uCabVInv * vec4(w, 1.0)).xyz;',
-    '    if (c.x > uCabA.x && c.x < uCabA.y && c.y > uCabA.z && c.y < uCabA.w && abs(c.z) < uCabB.x && (c.x >= uCabB.y || c.y < uCabB.z + (uCabB.w - uCabB.z) * c.x / max(uCabB.y, 1e-3))) return; }',
+    '    if (c.x > uCabA.x && c.x < uCabA.y && c.y > uCabA.z && c.y < uCabA.w && abs(c.z) < uCabB.x && c.y < cabTop(c.x, abs(c.z) / uCabB.x)) return; }',
     '  else if (uCabinH.x > 0.0) { vec3 c = (uCabinInv * vec4(w, 1.0)).xyz; if (all(lessThan(abs(c), uCabinH))) return; }',
     // the roofs: under one (inside its footprint, below its top), nothing
     '  for (int i = 0; i < ' + MAX_ROOFS + '; i++) { vec4 A = uRoofA[i], R = uRoofB[i]; if (R.w < 0.5) continue;',
@@ -187,7 +193,7 @@ var RAIN_FX = (function () {
       uBoxA: { value: [V4(), V4(), V4()] }, uOff: { value: [V3(), V3(), V3()] }, uVrel: { value: V3() },
       uLen: { value: V4() }, uPx: { value: V4() },
       uCabinInv: { value: new THREE.Matrix4() }, uCabinH: { value: V3() },
-      uCabVInv: { value: new THREE.Matrix4() }, uCabA: { value: V4() }, uCabB: { value: V4() },
+      uCabVInv: { value: new THREE.Matrix4() }, uCabA: { value: V4() }, uCabB: { value: V4() }, uCabG: { value: Array.from({ length: 16 }, V4) },
       uRoofA: { value: Array.from({ length: MAX_ROOFS }, V4) }, uRoofB: { value: Array.from({ length: MAX_ROOFS }, V4) },
       uSun: { value: new THREE.Vector3(0, 1, 0) }, uSunCol: { value: new THREE.Color(0, 0, 0) }, uSkyCol: { value: new THREE.Color(0.5, 0.55, 0.6) },
       uLampPos: { value: V3() }, uLampDir: { value: new THREE.Vector3(0, 0, -1) }, uLampCol: { value: new THREE.Color(0, 0, 0) }, uLampCone: { value: new THREE.Vector2(1, 0) },
@@ -225,7 +231,7 @@ var RAIN_FX = (function () {
         const vw = o.viewport || [1920, 1080];
         U.uPx.value.set(2 / vw[0], 2 / vw[1], LOOK.minPx, LOOK.nearFade);
         if (o.cabin && o.cabin.inv) { U.uCabinInv.value.copy(o.cabin.inv); U.uCabinH.value.set(o.cabin.half[0], o.cabin.half[1], o.cabin.half[2]); } else U.uCabinH.value.set(0, 0, 0);
-        if (o.cabVol && o.cabVol.inv) { U.uCabVInv.value.copy(o.cabVol.inv); U.uCabA.value.copy(o.cabVol.a); U.uCabB.value.copy(o.cabVol.b); } else U.uCabB.value.set(0, 0, 0, 0);   // B16
+        if (o.cabVol && o.cabVol.inv) { U.uCabVInv.value.copy(o.cabVol.inv); U.uCabA.value.copy(o.cabVol.a); U.uCabB.value.copy(o.cabVol.b); if (o.cabVol.g) U.uCabG.value.forEach((q, k) => q.fromArray(o.cabVol.g, k * 4)); } else U.uCabB.value.set(0, 0, 0, 0);   // B16
         if (o.sun) U.uSun.value.set(o.sun[0], o.sun[1], o.sun[2]).normalize();
         if (o.sunCol) U.uSunCol.value.copy(o.sunCol); if (o.skyCol) U.uSkyCol.value.copy(o.skyCol);
         if (o.lamp) { U.uLampPos.value.set(o.lamp.pos[0], o.lamp.pos[1], o.lamp.pos[2]); U.uLampDir.value.set(o.lamp.dir[0], o.lamp.dir[1], o.lamp.dir[2]).normalize();
