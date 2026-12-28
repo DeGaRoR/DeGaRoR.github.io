@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T20:51:39Z
+2026-12-28T20:52:15Z
 RUNNING: rwycone-1 (A0 REDS) since 20:51Z
-QUEUE PLACES: 1 drawcensus-1b RUNNING since 20:51Z as written (A0 REDS, f7e8caf071; tree 1 still not on origin) / 2 rwycone-1 (A0 REDS, f9d3d36352, ~3 min) / 3 obstarm-1 (A0 REDS, 6f281a49ff, node, ~1 h 45, alone; after rwycone-1) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 rwycone-1 RUNNING since 20:51Z (A0 REDS, f9d3d36352, ~3 min) / 2 obstarm-1 (A0 REDS, 6f281a49ff, node, ~1 h 45, alone; after rwycone-1) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-reds-amph-1 DROPPED 08:48Z (A0 REDS, for reds-b4c-4) / reds-plk-1 DROPPED 08:48Z (A0 REDS, for reds-b4c-4)
 reds-sb-1 DONE 09:21Z (e2051c60b9): PASS 24 / FAIL 3 / NO VERDICT 0
 reds-v2r-4 DROPPED 11:36Z (A0 REDS: inside reds-v3c-4)
 reds-b4c-4 STOPPED 11:41Z by A0 (5089454db7): PASS 10 / FAIL 3 (BUILT, UNIFY, CANDIDATES) / NO VERDICT 1 (OPENORDER) / NOT RUN 41 (moved to v3c-4)
@@ -56,3 +55,4 @@ liftoff-10 DROPPED 19:50Z (A0 REDS: superseded by liftoff-13p; stopped in its pl
 liftoff-9s-b DROPPED 19:50Z (A0 REDS: superseded by liftoff-13s; never started) (8ee9aac2f7)
 liftoff-13s-b DONE 20:39Z (A0 REDS, LIFTOFF shards 6-11 of 24): FAIL in all 6 (4/6/3/2/3/1 = 19 rows), build 0
 liftoff-13p DONE 20:50Z (A0 REDS): build 0, PLATEAU exit 0, GATE LIFTOFF (plateau): DONE (ab3c8d5021)
+drawcensus-1b DONE 20:51Z (A0 REDS): CHECK 0; tree1 and tree1-nomirror exit 1 (3959b95e17 still not on origin): NO CENSUS
