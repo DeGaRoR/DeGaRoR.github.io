@@ -3,3 +3,4 @@ ref claude/ci/meshpool-2 661ff8b93c7340738bc2f1377f4d650ddc4ce1e2, HEAD 661ff8b9
 start 2026-12-28T13:04:09Z; nproc 4; node v22.24.0
 command (repo root): bash ci/meshpool-2/run.sh "$PWD/out-meshpool-2"
 all 12 gates node-only
+end 2026-12-28T13:42:50Z; run.sh exit 1
