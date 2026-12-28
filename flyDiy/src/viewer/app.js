@@ -7472,6 +7472,8 @@
   try { if (/[?&]dmglook=0(&|$)/.test(location.search || '')) window.FLYDIY_DMGLOOK = false; else if (window.FLYDIY_DMGLOOK !== false) window.FLYDIY_DMGLOOK = true; } catch (e) {}
   const lookOn = () => window.FLYDIY_DMGLOOK === true && typeof DMG_MEMBERS !== 'undefined' && !!window.SKIN_BREAK;
   if (lookOn()) SKIN_BREAK.OPT.looks = true;
+  // (WS-734 C3: ?covershell=0 - the inherited binding's closest-cover search as it was, the whole cube scanned, the back faces to 15 cm)
+  try { if (/[?&]covershell=0(&|$)/.test(location.search || '') && window.SKIN_BREAK) SKIN_BREAK.OPT.shell = false; } catch (e) {}
   const LOOK = { P: null, vB: -1, M: null, mFor: null, plans: 0, ms: 0, msMax: 0, mMs: 0, slots: 0, pools: null, poolsFor: null, lateLink: 0,
     late: null, lateFor: null, lateIt: null, lateMs: 0, tubeRecs: null };
   // THE POOLS, one a tube bucket (its section a tube or a wood frame - skin_break.js inhClass), its OWN material cloned
