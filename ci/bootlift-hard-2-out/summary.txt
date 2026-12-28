@@ -1,7 +1,11 @@
-RUNNING bootlift-hard-2
+DONE (reds: read against master d33acdc92a's base) bootlift-hard-2
 JOB bootlift-hard-2
 HEAD d05c0ff46107b0a2f7705375df49f63ab6082345
 node v22.23.5 nproc 4 start 2026-12-28T20:36:37Z
+end 2026-12-28T21:08:32Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOTLIFT | exit 1 | 1910 s | GATE BOOTLIFT: FAIL (1);
 == FAIL rows, word for word
+BOOTLIFT |   FAIL hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ["hard timeout"], 16 virtual s; {"atWorldMs":93,"hardMs":3000,"lastResortMs":15000,"endMs":16212})
