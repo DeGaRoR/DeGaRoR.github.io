@@ -3898,9 +3898,48 @@ function balanceCompute(job, core) {
   // aeroplane's CG, stood its step 0.6 m aft, and nosed over into the sea)
   let cx = 0, cy = 0, mm = 0;
   for (const n of def.nodes) { cx += n.p[0] * n.m; cy += n.p[1] * n.m; mm += n.m; }
+  // WS-784: a floatplane's answer carries its CANON too (floatCanon below: the float layer's own converged CG of this spec)
+  let canon = null;
+  if (job.floats) { try { canon = floatCanon(job.spec, core); } catch (e) { canon = null; } }
   return { kind: 'balance', cgX: sh.cgX, npX: sh.npX, staticMargin: sh.staticMargin,
            cBar: sh.cBar, xLEmac: sh.xLEmac, mass: sh.mass, empty: sh.empty, gearX, ms: Date.now() - t0,
-           cgMX: mm > 0 ? cx / mm : null, cgMY: mm > 0 ? cy / mm : null };
+           cgMX: mm > 0 ? cx / mm : null, cgMY: mm > 0 ? cy / mm : null, canon };
+}
+// WS-784 (A0 + * Planes 28 Dec, GATE DERIVED list:27, the Ultralight twin on floats): THE SAME FLOATPLANE BUILT TWICE IS THE
+// SAME PLANE. The float step is stood 12 deg aft of the CG, and the floats' own weight moves that CG; the step stood on the
+// CG the LAST answer published, rebuilt only past the handshake's 2 cm (balanceApply), and FLOATCG-FIX's secant runs on the
+// last builds' pairs - so after an edit the station a build stood on was the history's: two walks to the same rows stood
+// the craft 0.19 mm apart (ci-results-planes-derprobe-1), and the crew's stick read 0.52912 against 0.52908. The CANON is
+// what the station is a function of, and of nothing else: this spec built ONCE with its floats' station taken out (the
+// core then stands them by its own rule, genFrame's stepGx - a station of this spec alone; `_frame` out too, or a re-fed
+// spec rebuilds its old airframe), its mass split in two: the airframe (Ma, ca: the lattice less the float clusters) and
+// the floats (Mf, cf: the clusters G1840 names 'float' - hulls, deck, the amphibian's wheels - which ride their station
+// rigidly), and that station (s: the lattice's gx, the step keel's y; dx: the gear row's own offset, genFrame's
+// S.place.gearDx, which the lattice adds to the station the join measures). The float layer solves its own rule on it
+// (_cage_float.js floatCgSolve): CG(station) = (Ma ca + Mf (cf + station - s)) / (Ma + Mf), the step 12 deg aft of that -
+// the core's own H2 solve (61_gen_frame.js stepGx), with the cage's keel and the builder's offset. Self-contained: it is
+// stringified into the worker beside balanceCompute. null: not a floatplane, or nothing to split.
+function floatCanon(spec, core) {
+  const g = spec && spec.gear;
+  if (!g || !g.floats || typeof g.floats !== 'object') return null;
+  const s = JSON.parse(JSON.stringify(spec));
+  delete s.gear.floats.x; delete s.gear.floats.y; delete s._frame;
+  const def = core.buildGen(s);
+  const inF = new Set();
+  for (const c of (def.clusters || [])) if (c && c.cls === 'float' && Array.isArray(c.nodes)) for (const i of c.nodes) inF.add(i);
+  const gx = def.parts && def.parts.gx;
+  if (!inF.size || gx == null || !isFinite(gx)) return null;
+  let Ma = 0, ax = 0, ay = 0, Mf = 0, fx = 0, fy = 0, kY = null, kD = Infinity;
+  def.nodes.forEach((n, i) => {
+    if (inF.has(i)) {
+      Mf += n.m; fx += n.p[0] * n.m; fy += n.p[1] * n.m;
+      // (the step keel: the float's keel node nearest the station - the lattice puts it there, its rigging about it)
+      if (n.tag === 'FLK') { const d = MathL.abs(n.p[0] - gx); if (d < kD) { kD = d; kY = n.p[1]; } }
+    } else { Ma += n.m; ax += n.p[0] * n.m; ay += n.p[1] * n.m; }
+  });
+  if (!(Ma > 0) || !(Mf > 0) || kY == null) return null;
+  const dx = def.spec && def.spec.place && isFinite(+def.spec.place.gearDx) ? +def.spec.place.gearDx : 0;
+  return { Ma, ca: [ax / Ma, ay / Ma], Mf, cf: [fx / Mf, fy / Mf], s: [gx, kY], dx };
 }
 // ONE JOB IN FLIGHT (2026-09-11): a job is ~1 s in the worker and boot
 // commits three or four times, so posting every request queued seconds of
@@ -3947,7 +3986,17 @@ function balanceApply(r, stale) {
     const F = window.CAGE_FLOAT;
     const prev = (F && F.cgM) || window.FLYDIY_CG_MODEL;
     window.FLYDIY_CG_MODEL = [r.cgMX, r.cgMY];
-    const moved = !prev || MathL.hypot(prev[0] - r.cgMX, prev[1] - r.cgMY) > 0.02;
+    let moved = !prev || MathL.hypot(prev[0] - r.cgMX, prev[1] - r.cgMY) > 0.02;
+    // WS-784: AFTER AN EDIT THE STEP STANDS ON THIS SPEC'S OWN CANON (floatCanon above), no deadband and no history: the
+    // float layer's key of the canon (its solve, on a 2 cm grid, with the datum it reads now) against the key its step was
+    // stood on; another key builds again, the same key is the same station to the bit. A floatplane as loaded (no row
+    // edited since: _cage_float.js CAGE_FLOAT_CGKEY answers null) keeps the 2 cm handshake above, to the bit - the load
+    // door's station (GATE SKIS, JOINPARITY)
+    if (r.canon) {
+      window.FLYDIY_CG_CANON = r.canon;
+      const KEY = window.CAGE_FLOAT_CGKEY, k = typeof KEY === 'function' ? KEY(r.canon) : null;
+      if (k != null) moved = !F || F.cgKey !== k;
+    }
     const UI = window.CAGE_UI, P = UI && UI.P;
     // (a load holds the floats where the file saved them until an edit: no
     // rebuild for the CG then, G3700 - _cage_float.js CAGE_FLOAT_HELD)
@@ -3999,7 +4048,7 @@ function balanceDone() {
 function balanceRequest() {
   if (!inGame() || !window.GARAGE_SPEC || !window.GARAGE_SPEC.get) return;
   if (balBusy) { balPending = true; return; }
-  const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq };
+  const job = { kind: 'balance', spec: window.GARAGE_SPEC.get(), seq: ++balSeq, floats: balFloats() };   // (WS-784: a floatplane's job answers its canon)
   balKey = balFloats() ? JSON.stringify(job.spec) : null;   // (WS-552: the bytes this answer will be about)
   const w = readoutWorker();
   if (w) { try { balBusy = true; balOutKey = balanceSpecKey(job.spec); BAL_STAT.posted++; w.postMessage(job); return; } catch (e) { balBusy = false; balOutKey = null; } }
@@ -4037,6 +4086,7 @@ function readoutWorker() {
       // on the main thread, after each tank edit. The same binding here: the same Math object, the same numbers
       'const MathL = Math;\n' +
       'const compute = ' + readoutCompute.toString() + ';\n' +
+      'const floatCanon = ' + floatCanon.toString() + ';\n' +   // (WS-784: balanceCompute's floatplane canon)
       'const computeBal = ' + balanceCompute.toString() + ';\n' +
       'self.onmessage = e => { const job = e.data; try { const r = job.kind === \'balance\' ? computeBal(job, CORE) : compute(job, CORE, BAL); r.seq = job.seq; postMessage(r); }' +
       ' catch (err) { postMessage({ kind: job.kind, seq: job.seq, error: String(err && err.stack || err) }); } };\n';
@@ -4838,6 +4888,7 @@ function syncReadouts() {
 
 window.CAGE_ENERGY = {
   EN, fromSpec, toSpec, toWater, relayout, commit, setEnv: vesselSetEnv, fitOf, capacityFromDims,
+  floatCanon,                                                   // WS-784: a floatplane spec's canon (garage.js settleFloatCg, _load_build.js)
   // the flown aeroplane's door into the factory (app.js matFor, `m.ves`)
   material: vesselMatFor,
   // the two columns' doors: structure gets the whole panel, finish gets the
