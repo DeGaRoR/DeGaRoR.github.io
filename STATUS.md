@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-27T23:56:40Z)
+# WORKER-3 status (2026-12-28T00:45:53Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2576,6 +2576,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [23:17Z] * A0 REDS: surfid-1 STOPPED by REDS (env void, replaced by surfid-1g): pushed to claude/ci-results-surfid-1 with that line; the WORKER-3 re-runs were cut (GROUNDCEIL alone on A was running, no verdict; the B half had not started); its worktrees removed. surfid-1g RUNNING since 23:17Z: fresh detached worktree at 0dc6b79065abf3815af7ad30e69fac59a1d5d694 (HEAD checked), run.sh read first; a fresh process started with env -u FLYDIY_GROUND_RASTER, 'env | grep FLYDIY' printed into meta.txt: [] (not set); run.sh's own first line: 'FLYDIY_GROUND_RASTER=unset'. Pushed at every change of its summary.txt and at DONE; a gate with no verdict = ERROR (run.sh's own ERROR lines kept). Then truexg-2a's master half resumes, then reds-na-3.
 [23:26Z] * A0 REDS: planes-taxifeet-1 queued right after surfid-1g (builds A and B both exit 0; its 20 gates on A running), before truexg-2a's master half: fresh detached worktree at 76827df3f6 (claude/ready/planes-taxifeet-1), HEAD check, then the 4 lines as given (COMMITHYGIENE from the root before the build; build; TAXICLEAR --jobs=1, its 4 shards one at a time; PARKED --jobs=1), push after every line; summary.txt = HEAD, every GATE line per shard, every FAIL row word for word, every 'KNOWN ... parks on no tie-down spot' line; no GATE line = ERROR. Queue: surfid-1g -> planes-taxifeet-1 -> truexg-2a master half -> PARKED alone -> reds-na-3.
 [23:56Z] * A0 REDS: surfid-1g heads-up (no action taken): with FLYDIY_GROUND_RASTER unset, its gates on A are slower than surfid-1's: 4/27 jobs done after ~37 min, TOUR/0 at 1392 s and TOUR/1 at 1077 s (in surfid-1, raster on, the whole TOUR gate took 1294 s). run_gates.js cuts a shard at 1800 s (ETIMEDOUT): if TOUR/0 goes past it, that shard has no verdict = ERROR, as the job says; I won't rerun it with the long runner unless you say so. The job's 40-50 min estimate will run over: more like 90+ min. Box: load 2.1, 12.9 GB free. planes-taxifeet-1 follows it.
+[00:45Z] * A0 REDS: surfid-1g, gates on A (raster unset) done, exit 1: PASS 17 of 19 incl. PREMRASTER (was FAIL in surfid-1), WATERRAMP (was FAIL), TOUR (4 shards, 3091 s, no cut). FAIL: 'GATE TAXICLEAR: FAIL (5)' (1 of 4 shards, as in surfid-1) and 'GATE TOW: FAIL' (1 of 3, as in surfid-1). GROUNDCEIL alone on A running now, then A's reds on B (its pick() no longer catches the BATTERY line). Pushed at every summary change.
 
 ## Running now
 none
