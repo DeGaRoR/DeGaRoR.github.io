@@ -1,0 +1,5 @@
+cabinfirst-1 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/cabinfirst-1 c064c7d4fa5679a2270be78dead95c583b052f20, HEAD c064c7d4fa5679a2270be78dead95c583b052f20
+start 2026-12-28T11:06:06Z; nproc 4; node v22.24.0
+command (repo root): bash ci/cabinfirst-1/run.sh "$PWD/out-cabinfirst-1"
+all 5 gates node-only (JOINPARITY reads its stored page fixture, never the page)
