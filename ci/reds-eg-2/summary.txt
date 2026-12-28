@@ -1,4 +1,4 @@
-RUNNING REDS EG 2 (so far: PASS 83 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+RUNNING REDS EG 2 (so far: PASS 88 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0)
 reds-eg-2: ref a72e28e79952366a7367d66624ad63c8dbf42fe4; reds-eg-2 (A0 REDS): garage-eyeguard-1, BRANCH side only, SOURCES ONLY: built here, testing only, never committed; list claude/reds-full-jobs d9196944b eg/reds-eg-2.txt (no README in eg/; DERIVED 22 planes + the gates as listed); 83 gates in 20 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L20.log (one per line), R_<gate>.log (retries).
 LINE 1/21 start 07:29:42: node tools/build.js   # testing only, NEVER commit the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 0
@@ -51,6 +51,8 @@ LINE 15/21 start 12:12:47: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 15 exit 0 | memory kills 0 | GATE lines: 5
 LINE 16/21 start 12:13:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SIMWORKER-START,SINKVIS,SKIN,SKINMAT,SKIS
 LINE 16 exit 0 | memory kills 0 | GATE lines: 5
+LINE 17/21 start 12:15:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SKISFLY,SNOWMUDFX,SOFTGROUND,SPAWNSEAT,STAGES
+LINE 17 exit 0 | memory kills 0 | GATE lines: 5
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   AA               PASS
@@ -132,11 +134,11 @@ LINE 16 exit 0 | memory kills 0 | GATE lines: 5
   SKIN             PASS
   SKINMAT          PASS
   SKIS             PASS
-  SKISFLY          NOT RUN YET
-  SNOWMUDFX        NOT RUN YET
-  SOFTGROUND       NOT RUN YET
-  SPAWNSEAT        NOT RUN YET
-  STAGES           NOT RUN YET
+  SKISFLY          PASS
+  SNOWMUDFX        PASS
+  SOFTGROUND       PASS
+  SPAWNSEAT        PASS
+  STAGES           PASS
   STARTCHOOSER     NOT RUN YET
   STEADY20         NOT RUN YET
   STORAGE          NOT RUN YET
