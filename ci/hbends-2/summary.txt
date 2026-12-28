@@ -1,0 +1,1 @@
+RUNNING hbends-2 (started 19:26:37): claude/ci/hbends-2 c14586666, bash ci/hbends-2/run.sh "/workspace/wt-job-hbends-2/out-hbends-2" as written, from the repo root, alone (one lane); out-hbends-2/ copied to ci/hbends-2-out/ (PNGs and JSONs included) and pushed after every gate
