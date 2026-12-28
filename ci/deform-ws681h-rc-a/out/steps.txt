@@ -3,3 +3,5 @@ build rc 0 10:03:02 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
   STANDYIELD alone rc 1 10:33:02
   gates rc 1 12:26:39
   DMGCERT alone rc 0 12:34:32
+REDS extra build rc 0 12:34:34
+REDS extra COMMITHYGIENE alone rc 0 12:34:38 GATE COMMITHYGIENE: PASS
