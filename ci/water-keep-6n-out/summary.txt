@@ -1,3 +1,6 @@
+DONE water-keep-6n (80c13de419 = water-keep-6 bf850d2b49 + ci/water-keep-6n/, WS-731; 0 OOM kills): 3 PASS / 0 FAIL / 0 NO VERDICT of 3 (COMMITHYGIENE, MIRROWN, WATER). Build exit 0 (never committed). (run.sh exits 1: its sum() ends with '[ -f extra.log ] && ...', false with no extra.sh - not a red.)
+
+== run.sh's own summary (word for word):
 DONE ALL PASS water-keep-6n
 JOB water-keep-6n
 HEAD 80c13de4195b539bcae47d41f1f6a726b6b4a563
