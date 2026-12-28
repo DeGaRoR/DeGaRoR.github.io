@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T17:17:40Z (UTC)
+- updated: 2026-12-28T17:28:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T17:17:40Z eyewing-1 DONE (the low-wing eye outside its box), glarestr-1 DONE (PASS A 420 / B 174); holding
+- running: mw4-b (HEAD OF QUEUE, deadline 18:05Z, alone)
+- last progress: 2026-12-28T17:28:27Z mw4-b starts
 
 ## Queue (in order)
-HOLDING for World-rocks' job (since 17:18Z 28 Dec); STANDING BY for A0.
+RUNNING: mw4-b (HEAD OF QUEUE, deadline 18:05Z: 3f932b404, COMMITHYGIENE + build + DMGUPLOAD DMGCRASHUI DMGHEAL DMGPAGEW MATONCE alone) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1 were already DONE: nothing to stop.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
