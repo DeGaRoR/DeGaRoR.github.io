@@ -1,4 +1,4 @@
-PARTIAL (careful + referee + DMGDETERMINISM's crashes + 2 gates done; eqv, the row steps running) deform-ws681h-rc
+DONE deform-ws681h-rc
 HEAD 55611f7de3 parent 8d4fea48ed
 build base rc 0 12:18:36 solver 800480264ca2d2d7a41e5d820f4984bc8f1ec62c
 build H rc 0 12:18:41 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
@@ -8,6 +8,16 @@ build H rc 0 12:18:41 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
   referee done 12:31:13
   det done 12:39:04
   gates ARMLOAD,FLATPOST rc 0 12:48:34
+  eqv base 1/4 rc 0 13:00:22 67 lines
+  eqv base 0/4 rc 0 13:02:32 67 lines
+  eqv base 3/4 rc 0 13:13:17 67 lines
+  eqv base 2/4 rc 0 13:13:46 67 lines
+  eqv H 1/4 rc 0 13:22:20 67 lines
+  eqv H 0/4 rc 0 13:24:22 67 lines
+  eqv H 3/4 rc 0 13:32:33 67 lines
+  eqv H 2/4 rc 0 13:33:32 67 lines
+  differing rows: 0 13:33:32
+  row steps done 13:33:32
 == careful_base
 {"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"guardN":0,"h":"fda6b840","fin":true}
 {"plane":"DC-3","case":"land","y":9011,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"guardN":0,"h":"5166592b","fin":true}
@@ -68,3 +78,21 @@ metal/trunk25/on base -> H: IDENTICAL every frame (360), hash 8d43ef740da205ed
 == gates
 GATE FLATPOST: PASS
 GATE ARMLOAD: PASS
+== eqv base vs H
+base vs H: rows 264 / 264 | identical 264 | differ 0 (crash: a little 0, NOT a little 0)
+== eqv_H_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_H_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_H_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_H_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs
