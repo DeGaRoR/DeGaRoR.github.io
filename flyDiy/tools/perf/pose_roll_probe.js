@@ -71,7 +71,7 @@ if (!process.env.POSEROLL_CHILD) {
     const c = J && J.census; if (!c) continue;
     L.push('== DRAWS ' + w.tag + ' ' + w.name + ': ' + c.craftMain + ' craft draws in the colour renders, ' + c.craftShadow + ' in the shadow passes, ' + c.sceneMain + ' for the rest of the scene, ' + c.renders + ' renders');
     L.push('   by top part: ' + c.tops.map(t => t.k + ' ' + t.n).join(', '));
-    L.push('   render:camera | top part | object | type | material | group or whole | draws | indices | userData keys');
+    L.push('   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys');
     for (const r of c.rows.slice(0, 60)) L.push('   ' + r.k + ' | ' + r.n + ' | ' + r.idx + ' | ' + r.ud);
   }
   const txt = L.join('\n');
@@ -147,7 +147,7 @@ if (!process.env.POSEROLL_CHILD) {
         if (d.shadow) { census.craftShadow++; continue; }
         census.craftMain++;
         const t = topOf(d.object, G);
-        const k = ['r' + d.r + ':' + d.cam, (t && (t.name || t.type)) || '?', d.object.name || '(no name)', d.object.type, (m.name || m.type) + (m.transparent ? ' transparent' : ''), d.group ? 'group ' + (d.group.materialIndex != null ? d.group.materialIndex : '?') : 'whole'].join(' | ');
+        const k = ['r' + d.r + ':' + d.cam, (t && (t.name || t.type)) || '?', d.object.name || '(no name)', d.object.type, String((m.userData && m.userData.progOwner) || '-').split(' / ').slice(0, 2).join(' / '), (m.name || m.type) + (m.transparent ? ' transparent' : ''), d.group ? 'group ' + (d.group.materialIndex != null ? d.group.materialIndex : '?') : 'whole'].join(' | ');
         const a = agg.get(k) || { k, n: 0, idx: 0, ud: Object.keys(d.object.userData || {}).slice(0, 10).join(',') }; a.n++; a.idx += v; agg.set(k, a);
       }
       census.rows = Array.from(agg.values()).sort((x, y) => y.n - x.n);
