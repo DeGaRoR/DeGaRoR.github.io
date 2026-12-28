@@ -15,3 +15,7 @@ COMMITHYGIENE PASS     1.0 s
 
 == WORKER-6: run_gates' own summary row for COVERBLOCKS, word for word
 COVERBLOCKS FAIL   765.7 s
+
+== WORKER-6 note on COVERBLOCKS' one red (the verdict stands as the gate printed it: GATE COVERBLOCKS: FAIL (1))
+The same row as plantslice-3 and -4: row 9 (PLANT-SLICE), lawn, on the REAL clock (no CK.look / CK.tick: _coverblocks_check.js:39), TIMING-SENSITIVE on this 4 vCPU box.
+Rounds on this box, whole / sliced worst wait: -3 1561.5 / 4091.4 ms; -4 1661.8 / 5360.1 ms; -5 1629.4 / 5827.6 ms (settled in 99 / 129 frames; pictures cut at 22 ms 1). Read it on the test box too.
