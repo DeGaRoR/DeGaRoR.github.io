@@ -1,0 +1,4 @@
+JOB ws784-3-master (* A0 REDS: WS-784's before column, master 4d5ce1961a, 4 shards; alone on this worker; it replaces ws784-1-master's lone rerun); out claude/ci-results-ws784-3-master, ci/ws784-3-master/
+start 2026-12-28T20:17:24Z; RUNNING
+master (4d5ce1961a present) and claude/ci-input-ws784-3 fetched by name; fresh detached worktree at a93a0d45be33f5dd2b99d8549133ad1867b2a6f7, HEAD ; from its flyDiy/: bash ci_input/ws784/job.sh ../ci/ws784-3-master master (it adds and removes its own master worktree, wt-ws784-master beside this one)
+nproc 4; 15 GB, no swap; node v22.23.5; alone
