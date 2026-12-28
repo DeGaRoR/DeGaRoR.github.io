@@ -65,3 +65,4 @@ PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rock
 (1035.9 s)
 GATE GROUNDCEIL: FAIL
 run_gates --only=GROUNDCEIL (exit 1): GATE GROUNDCEIL: FAIL GROUNDCEIL FAIL   993.3 s BATTERY: FAIL — never deliver red. 
+sweep A (exit 0): stand builds/cessna172r_2026-11-08.json | world 8777 ms | 33 rows, 0 errors
