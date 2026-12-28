@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T11:55:45Z (UTC)
+- updated: 2026-12-28T12:01:53Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: c28-9b (THE RELEASE COUNT, alone)
-- last progress: 2026-12-28T11:55:45Z c28-9b starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T12:01:53Z c28-9b ended; standing by
 
 ## Queue (in order)
 RUNNING: c28-9b (THE RELEASE COUNT: f408d481e1 + ci/c28/ from 9f651c66c4; 11-gate batch + DERIVED list:26, ~40 min; one lane) -> then STANDING BY for A0's next job.
