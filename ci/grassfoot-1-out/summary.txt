@@ -7,5 +7,6 @@ COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COVER | exit 1 | 64 s | GATE COVER: FAIL (1);
 TREES | exit 0 | 11 s | GATE TREES: PASS;
+GREENGRASS | exit 0 | 38 s | GATE GREENGRASS: PASS;
 == FAIL rows, word for word
 COVER |   FAIL 21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own  (fade-leaf-gh)
