@@ -602,7 +602,7 @@ function makeSim(def, world) {
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
-                groups: [], floors: 0, tether: 0, tetherT: 0, cracks: 0, rag: [], armedN: 0,
+                groups: [], floors: 0, tether: 0, tetherT: 0, cracks: 0, rag: [], armedN: 0, guardN: 0,
                 // DMG-D1b: the body frame's refs parted (G1821: when, which node), the strips split / dropped (G1820)
                 brokeUp: null, stripsSplit: 0, stripsDropped: 0 };
   // G2357 (DMG-SCAR, 34_scar.js): THE GROUND'S SCAR - the contacts of a crash recorded (read, never pushed: the bits are the
@@ -1515,7 +1515,7 @@ function makeSim(def, world) {
       b.rgS = 0; b.rgD = 0; b.kink = false; b.Lf = 0; b.Ff = 0; b.tt = 0;
     }
     nFlr = 0; postLive = 0; nPost = 0; nTie = 0; nTieL = 0; tieOf.clear(); if (COV) { for (const D of covDone) D.clear(); DMG.tieN = 0; DMG.tieT = 0; DMG.tieBorn = 0; DMG.tieFirstT = null; }
-    grpDone.fill(0); grpLost.fill(0); DMG.groups.length = 0; DMG.floors = 0; DMG.tether = 0; DMG.tetherT = 0; DMG.cracks = 0; DMG.rag.length = 0; DMG.armedN = 0;
+    grpDone.fill(0); grpLost.fill(0); DMG.groups.length = 0; DMG.floors = 0; DMG.tether = 0; DMG.tetherT = 0; DMG.cracks = 0; DMG.rag.length = 0; DMG.armedN = 0; DMG.guardN = 0;
     for (let i = 0; i < n; i++) { nodeDeg[i] = nodeDeg0[i]; orphan[i] = 0; }
     if (DMG_ON) clReset();          // G1840 (DMG-D3): every cluster as built, every cut whole
     for (const C of clusters) { C.off = false; C.dirty = false; }
@@ -1549,6 +1549,7 @@ function makeSim(def, world) {
     if (b.broken) return;
     b.kB = b.k; b.cB = b.c; b.k = 0; b.c = 0; b.broken = true;
     bmFlat = false;                                  // WS-681: the flat copy no longer holds - the old loop for the rest of the frame
+    if (armG) { armG = false; armed = true; DMG.armedN++; }   // WS-681 GUARD: a cut broke it on a frame the old rule armed - careful, as there
     DMG.breaks++; DMG.broken.push(bi);
     DMG.how[bi] = howCode(how);                       // G3770
     if (!DMG.firstBreak) DMG.firstBreak = { beam: bi, cls: b.cls, t: simT, seam: b.seam || null, grp: grpOf[bi], how: how || 'tension' };
@@ -1696,6 +1697,16 @@ function makeSim(def, world) {
   // the wheels down (a drop far past the gear's limit): it yields from the next frame. Measured: the compare a substep
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
+  // WS-681 GUARD (A0 + REDS 28 Dec: W alone left cub/trunk25 softer - the right wing root on, the pilot a band lower - and list:85's
+  // first break a frame late): A FRAME THE OLD RULE WOULD HAVE ARMED (a yield or a dent before it: armB) AND THE NEW ONE DOES NOT
+  // (armG) RUNS THE FLAT LOOP GUARDED - each substep's members are judged against their own caps (FY / FC, the predicate of
+  // beamYield, the gear waiting in the grace) before its forces are published; one past its cap and nothing is published: the
+  // frame turns careful from that substep (the scalar loop, armed), as the old rule had it. Every other thing the old rule's
+  // arming did on such a frame is done on armB: the supports' limiters, the post-break pass's switch, the cuts measured every
+  // substep, the occupants recorded - so a quiet frame is the old rule's to the bit, and only the members' loop is cheap.
+  // params.armGuard false = W unguarded (a gate's control)
+  const ARM_GUARD = !(P_.armGuard === false);
+  let armB = false, armG = false;
   const ARM_FRAC = typeof P_.armFrac === 'number' ? P_.armFrac : 0.5;   // (params.armFrac: a gate's mutant only)
   // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
   // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
@@ -4954,16 +4965,27 @@ function makeSim(def, world) {
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null, bmWF = null;
+  let bmW = null, bmWF = null; const bmG = new Float64Array(n * 3);   // (bmG: the guard's copy of f, the plain loop's)
+  function guardFail() { bmFlat = false; armG = false; armed = true; DMG.armedN++; DMG.guardN++; return false; }   // WS-681 GUARD: careful from this substep
+  function guardOk(S) {
+    for (let i = 0, j = 0; i < nb; i++, j += 3) {
+      if (graceG && gearB[i]) continue;
+      const Fs = bmN[j+1] * (S[i] - bmN[j]);
+      if (Fs > FY[i] || -Fs > FC[i]) return false;
+    }
+    return true;
+  }
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
+        if (armG && !guardOk(bmW.S)) return guardFail();   // (nothing published: f is the substep's own)
         f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
-        return;
+        return true;
       }
     }
+    if (armG) bmG.set(f);
     for (let i = 0, j = 0; i < nb; i++, j += 3) {
       const a = bmA[i], b = bmB[i];
       let dx = p[b] - p[a], dy = p[b+1] - p[a+1], dz = p[b+2] - p[a+2];
@@ -4983,6 +5005,8 @@ function makeSim(def, world) {
       f[a] += fx; f[a+1] += fy; f[a+2] += fz;
       f[b] -= fx; f[b+1] -= fy; f[b+2] -= fz;
     }
+    if (armG && !guardOk(bmS)) { f.set(bmG); return guardFail(); }   // (the plain loop's lengths: bmS, every substep)
+    return true;
   }
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
   // AEROSTEP (the user, 22 Dec, on the EliteBook's physics: "sounds tempting. The only thing I wanna avoid is a significantly
@@ -5035,7 +5059,7 @@ function makeSim(def, world) {
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
-    if (bmFlat) beamPassFlat(); else
+    if (!(bmFlat && beamPassFlat()))
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi];
       const a3=b.a*3, b3=b.b*3;
@@ -5057,7 +5081,7 @@ function makeSim(def, world) {
     if (postLive) {                                  // G1898.4: one compare a substep for both (none: nothing to do)
       if (nFlr) { floorPass(); if (tetherTorn) { tetherTorn = 0; if (TTQ.length) tetherGroups(); compEvent(); } }   // G1813: the kinked members' floors (G4103: a tether torn - the pieces again)
       if (nTieL) tiePass();                          // G2040 (DMG-FABRIC): the covering's ties
-      if (nSup && (armed || DMG.breaks)) suppPass(); // G1822: the SUPPORT limiters
+      if (nSup && (armB || DMG.breaks)) suppPass(); // G1822: the SUPPORT limiters (WS-681 GUARD: on the old rule's frames)
     }
     // ground: wheels roll, everything else scrapes. Terrain-aware.
     const gH = world ? world.terrainH : null;
@@ -5455,19 +5479,21 @@ function makeSim(def, world) {
     wetArmFrame(dtFrame);                           // G1384: the water's pass only on a frame that can reach it
     propWater();                                    // G2105: the disc in the water stops its engine
     armFrame();
-    const occRec = OCC !== null && genOccArm(OCC, OCS, armed);   // G2373 (DMG-OCCUPANT): an armed frame's substeps are recorded
-    postLive = (nPost > 0 || (nSup > 0 && (armed || DMG.breaks > 0))) ? 1 : 0;   // G1898.4 (G2040: nPost - the floors and the live cover ties)
+    armB = armed || (ARM_GUARD && DMG_ON && (DMG.yields > 0 || DMG.dents > 0)); armG = false;   // WS-681 GUARD: the old rule's arming
+    const occRec = OCC !== null && genOccArm(OCC, OCS, armB);   // G2373 (DMG-OCCUPANT): an armed frame's substeps are recorded
+    postLive = (nPost > 0 || (nSup > 0 && (armB || DMG.breaks > 0))) ? 1 : 0;   // G1898.4 (G2040: nPost - the floors and the live cover ties)
     // G1840 (DMG-D3): the clusters' cuts are measured on every substep of an armed frame, and on the last of any other:
     // the members across them read from the substep's own starting state (the beam loop's), the cuts judged once its
     // projection has run, the parts that came off re-formed rigid - all out here, so substep() is the base's
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
-    if (BEAM_FLAT && !armed && (FLAT_POST || !postLive) && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    if (BEAM_FLAT && !armed && (FLAT_POST || !postLive) && subHook === null && (!occRec || armB) && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT (WS-681 GUARD: the occupants' record reads p and v only)
+    if (!armed && armB) { if (bmFlat) armG = true; else { armed = true; DMG.armedN++; } }   // WS-681 GUARD: no flat loop to guard - armed, as the old rule
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
     kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
-      clMs = nCut0 > 0 && (armed || s === sub - 1);
+      clMs = nCut0 > 0 && (armB || s === sub - 1);
       subOut = !bmFlat || s === sub - 1; subLeft = sub - s;
       if (clMs) cutX();
       substep(dt);
