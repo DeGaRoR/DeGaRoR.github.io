@@ -66,3 +66,40 @@ PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rock
 GATE GROUNDCEIL: FAIL
 run_gates --only=GROUNDCEIL (exit 1): GATE GROUNDCEIL: FAIL GROUNDCEIL FAIL   993.3 s BATTERY: FAIL — never deliver red. 
 sweep A (exit 0): stand builds/cessna172r_2026-11-08.json | world 8777 ms | 33 rows, 0 errors
+sweep B (exit 0): stand builds/cessna172r_2026-11-08.json | world 7788 ms | 33 rows, 0 errors
+id stand | A gnd med mean >16% | B gnd med mean >16% | hash | B/A gnd
+w17 spawn | 14725.31 20.09 23.54 86.3 | 6881.17 13.49 13.01 0.4 | same | 0.467
+w5 stand | 14040 10.71 10.71 0 | 4591.65 9.1 8.92 0 | same | 0.327
+mk_sea spawn | 7376.08 7.1 9.06 0.2 | 0 5.04 5.04 0 | same | 0.000
+w10 spawn | 5268.93 6.23 8.09 0.8 | 0 5.52 6.67 0.6 | same | 0.000
+SEA spawn | 3157.51 5.69 6.34 0.4 | 0 4.46 5.44 0.4 | same | 0.000
+w16 stand | 2700 7.29 7.7 0 | 405 5.31 5.88 0 | same | 0.150
+cb_sea spawn | 2641.63 5.63 5.5 0 | 2641.63 6.7 6.84 0 | same | 1.000
+w19 spawn | 2637.78 4.75 4.96 0 | 2637.78 5.54 5.86 0 | same | 1.000
+w22 spawn | 2636.3 5.79 5.92 0 | 2636.3 6.42 6.78 0 | same | 1.000
+w21 stand | 936.95 7.51 7.63 0 | 936.95 7.38 7.83 0.2 | same | 1.000
+w20 stand | 675 5.28 5.76 0 | 675 5.47 5.95 0 | same | 1.000
+w23 stand | 540 6.37 6.37 0 | 540 10.57 10.04 0.4 | same | 1.000
+w2 spawn | 405 3.16 3.51 0 | 405 3.15 3.32 0 | same | 1.000
+xw_rough spawn | 405 4.73 4.8 0 | 405 3.8 3.99 0 | same | 1.000
+HOME stand | 405 4.46 4.28 0 | 405 3.61 3.8 0 | same | 1.000
+w3 stand | 405 4.87 4.93 0 | 405 4.08 4.32 0 | same | 1.000
+mn_strip stand | 405 3.88 3.94 0 | 405 3.68 3.76 0 | same | 1.000
+nv_strip stand | 405 3.95 4.07 0 | 405 4.82 4.95 0 | same | 1.000
+tw_ski stand | 405 3.81 3.96 0 | 405 4.52 4.57 0 | same | 1.000
+w6 stand | 405 5.83 6.02 0 | 405 4.88 5.13 0 | same | 1.000
+w7 spawn | 405 5.14 5.21 0 | 405 4.1 4.19 0 | same | 1.000
+w4 stand | 405 4.73 4.79 0 | 405 4.73 4.77 0 | same | 1.000
+w8 stand | 405 6.9 6.88 0 | 405 6.71 6.56 0 | same | 1.000
+w1 stand | 405 4.49 4.34 0 | 405 4.1 4.23 0 | same | 1.000
+mt_strip stand | 405 4.37 4.4 0 | 405 3.76 3.89 0 | same | 1.000
+w9 stand | 405 6.41 6.56 0 | 405 6.47 6.49 0 | same | 1.000
+w11 stand | 405 4.78 5.41 0 | 405 5.17 5.77 0 | same | 1.000
+w12 stand | 405 4.86 5.01 0 | 405 5.99 6.09 0 | same | 1.000
+w13 stand | 405 5.48 6 0 | 405 9.76 7.84 0 | same | 1.000
+w14 stand | 405 8.68 8.74 0 | 405 7.3 7.74 0 | same | 1.000
+w15 stand | 405 6.7 7.51 0 | 405 4.83 4.97 0 | same | 1.000
+w18 stand | 405 5.33 5.22 0 | 405 5.44 5.52 0 | same | 1.000
+w24 stand | 405 4.75 5.02 0 | 405 5.81 6.47 0 | same | 1.000
+rows 33, hash DIFF 0; mean of the means A 6.43 B 5.96 ms
+DONE
