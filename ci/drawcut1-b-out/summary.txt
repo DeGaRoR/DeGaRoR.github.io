@@ -6,4 +6,7 @@ node v22.24.0 nproc 4 start 2026-12-28T14:08:56Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+UISMOKE | exit 0 | 131 s | GATE UISMOKE: PASS;
+PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
+FLOWNBAKE | exit 0 | 0 s | GATE FLOWNBAKE: PASS;
 == FAIL rows, word for word
