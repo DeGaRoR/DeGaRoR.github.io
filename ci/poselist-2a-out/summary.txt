@@ -1,0 +1,25 @@
+DONE (reds: read against master d33acdc92a's base) poselist-1a
+JOB poselist-1a
+HEAD b7f97e59814c16be2cac70b86d64f1057b1d8441
+node v22.23.5 nproc 4 start 2026-12-28T23:01:53Z
+end 2026-12-28T23:20:55Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+POSETOL | exit 1 | 481 s | GATE POSETOL: 1 FAIL;
+EXTRA | exit 1
+== FAIL rows, word for word
+POSETOL-dc3 |   FAIL SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 0 frames, 741 rigs]
+POSETOL-dc3 |   FAIL 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)
+POSETOL-dc3 |   FAIL NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)  [0 pair-frames over]
+POSETOL |   FAIL NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)  [0 pair-frames over]
+== extra.log (tail 80)
+== node --check
+app.js OK
+_posetol_check.js OK
+== _posetol_check.js --build dc3 start 23:09:57
+POSETOL-dc3 exit 1 23:20:55
+  FAIL SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 0 frames, 741 rigs]
+  FAIL 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)
+  FAIL NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)  [0 pair-frames over]
+GATE POSETOL: 3 FAIL

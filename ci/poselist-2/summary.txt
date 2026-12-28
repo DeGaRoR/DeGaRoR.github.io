@@ -1,0 +1,1 @@
+RUNNING poselist-2 (started 23:21:22): claude/ci/poselist-2 7f665c571, RESUME of bash ci/poselist-1c/run.sh after its pause at the DMGDETERMINISM boundary (r2c.sh: run.sh own sum/run1; rebuilt; FRAMECOST UISMOKE JOINPARITY), from the repo root, alone (one lane); out-poselist-2c/ copied to ci/poselist-2c-out/ (PNGs and JSONs included) and pushed after every gate
