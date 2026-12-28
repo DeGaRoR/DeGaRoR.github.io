@@ -1,0 +1,10 @@
+=== GROUNDCEIL ===
+PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
+(398.4 s)
+GATE GROUNDCEIL: PASS
+
+──────── summary ────────
+GROUNDCEIL PASS   398.7 s
+total            398.7 s
+
+BATTERY: PASS
