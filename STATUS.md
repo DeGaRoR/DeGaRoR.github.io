@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T16:19:09Z (UTC)
+- updated: 2026-12-28T16:47:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - stand-2 (from * A0 REDS, timing job alone): RUNNING since 16:2xZ on 008a9c127 (second attempt: the first built B without the merge - ddd254ac36 was not in W8's clone, run2.sh's merge failed - so W8 stopped it and fetched claude/engines-surf-2; B now 86cf3c5b0). savecyc-1-6 FROZEN (SIGSTOP) after card 3 @ 08998c30d, resumes after
-- last progress: 16:19Z: stand-2 sweeps running alone (A, then B)
+- running job: - savecyc-1-6 (from * A0 REDS): RUNNING again since 16:44Z (resumed by SIGCONT after stand-2; 3 of ~17 cards were done before the freeze), then the chain
+- last progress: 16:47Z: stand-2 DONE @ d6ec1097b (hashes same A/B; B fewer ground reads); savecyc-1-6 resumed
 - queue: 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
@@ -149,6 +149,7 @@
 - deform-gwhy (from * A0 REDS, Deform) FAIL 13:34Z @ dcfc83c0c on 3d8cd46be: every flight THREW 'STALE CORE: flyDiy/tools/flight_core.js was built from other sources' (the script builds diag LAST, then restores flyDiy/ by git checkout without rebuilding, so the in-tree core is stale for its loader) - NO VERDICT on its question; the script's own fault, not changed by W8; rerun on a fixed ref
 - deform-cutms (from * A0 REDS, Deform) FAIL 13:35Z @ fa034f401 on 5272a3ebd: the same STALE CORE throw in all 12 flights (same cause) - NO VERDICT; rerun on a fixed ref
 - savecyc-1-5 (from * A0 REDS) DONE 15:39Z @ 07a724712 on 3a17143c9: 17 of 17 cards = the paused run's 15 (all STABLE but cessna172r_floats_2026-11-08 ERR no file) + the two missing ones from sub-shards 23/36 and 29/36: tools/fixtures/test_copies/pc6_skis.json fus SETTLES (1/0), tools/fixtures/test_copies/stol_cub_kit.json STABLE; the sub-shards' 4 repeated cards (mosquito, Twin_busher_floats_2, stearman_2026-10, build_v10_engcfg_four) STABLE as before. The full re-run STOPPED @ a14b2d190 (A0). Note: commit 0a6e46f7c says '29/36 done', it was 23/36 (meta says so)
+- stand-2 (from * A0 REDS, first-objective timing job, alone) DONE 16:44Z @ d6ec1097b on 008a9c127 (A) vs 86cf3c5b0 (B = A + engines-surf-2 ddd254ac36, merged locally, never pushed): sweeps A and B exit 0, 132 rows each, 0 errors, every row's end hash the same A vs B; ground reads a step lower on B in 8 of 132 rows (e.g. w5 14040 -> 7695), the rest equal; profiles A and B done (top-3 soft strips w17, w5, mk_sea). ms columns are this box's. (A first attempt built B without the merge - the commit was not in W8's clone - and was stopped and redone.) savecyc-1-6 frozen 16:1xZ-16:44Z for it
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
