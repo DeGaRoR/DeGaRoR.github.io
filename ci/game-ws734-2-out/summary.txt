@@ -4,4 +4,8 @@ HEAD 3d6f552e82ae5ade0ba605a1d0397747c7d9afb0
 node v22.24.0 nproc 4 start 2026-12-28T15:31:33Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+DMGWRECKBIND | exit 1 | 1440 s | GATE DMGWRECKBIND: PASS;GATE DMGWRECKBIND: PASS;GATE DMGWRECKBIND: FAIL;
 == FAIL rows, word for word
+DMGWRECKBIND |   FAIL the Cub's queue pictures: the crash flown, the three moments reached, no page error (+1 s, +5 s)
+DMGWRECKBIND |   FAIL the queue was exercised: queue pictures in the pause at NO moment
