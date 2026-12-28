@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T21:59:52Z
+2026-12-28T23:52:26Z
 RUNNING: t29b-2 (A0 REDS, release count) since 21:59Z
-QUEUE PLACES: 1 t29b-2 RUNNING since 21:59Z (A0 REDS, A0's release count, 3da136bf97, ~3.2 h, must end by 06:30Z; results on claude/ci-results-t29b-count) / 2 drawcensus-1c (A0 REDS, 3d70558fc9, ~30 min, alone; after t29b-2; tree 1's branch still not on origin at 20:5xZ) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 t29b-2 RUNNING since 21:59Z (A0 REDS, A0's release count, 3da136bf97, ~3.2 h, must end by 06:30Z; results in ci/t29b-2-out + ci/t29b-2-w4 on the shared claude/ci-results-t29b-count; TOUR PASS 5986 s) / 2 drawcensus-1c (A0 REDS, 3d70558fc9, ~30 min, alone; after t29b-2; tree 1's branch still not on origin at 20:5xZ) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
