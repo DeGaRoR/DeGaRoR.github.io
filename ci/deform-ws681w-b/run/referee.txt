@@ -9,3 +9,6 @@ softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 3337 / 3067
 c172/land/a base -> W: IDENTICAL  armed ref 7 / cand 7  ms 15185 / 14865
 c172/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 15196 / 15557
 c172/land/c base -> W: IDENTICAL  armed ref 26 / cand 22  ms 14754 / 14086
+cub/land/a base -> W: IDENTICAL  armed ref 0 / cand 0  ms 8024 / 8257
+cub/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 8011 / 8111
+cub/land/c base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7270 / 7335
