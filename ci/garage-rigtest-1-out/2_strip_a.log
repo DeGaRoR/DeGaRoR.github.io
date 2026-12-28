@@ -1,0 +1,34 @@
+garage 63 s
+  rollout 67 s gfworld:false loading
+  rollout 375 s ERR page.evaluate: Target crashed 
+  rollout 435 s ERR page.evaluate: Target crashed 
+  rollout 495 s ERR page.evaluate: Target crashed 
+  rollout 555 s ERR page.evaluate: Target crashed 
+  rollout 615 s ERR page.evaluate: Target crashed 
+  rollout 675 s ERR page.evaluate: Target crashed 
+  rollout 736 s ERR page.evaluate: Target crashed 
+  rollout 796 s ERR page.evaluate: Target crashed 
+  rollout 856 s ERR page.evaluate: Target crashed 
+  rollout 916 s ERR page.evaluate: Target crashed 
+  rollout 976 s ERR page.evaluate: Target crashed 
+  rollout 1036 s ERR page.evaluate: Target crashed 
+  rollout 1096 s ERR page.evaluate: Target crashed 
+  rollout 1156 s ERR page.evaluate: Target crashed 
+  rollout 1216 s ERR page.evaluate: Target crashed 
+  rollout 1276 s ERR page.evaluate: Target crashed 
+  rollout 1336 s ERR page.evaluate: Target crashed 
+  rollout 1397 s ERR page.evaluate: Target crashed 
+  rollout 1457 s ERR page.evaluate: Target crashed 
+held 1515 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1515 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+strip out 0 frames, every one drawn
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1515 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+strip pit 0 frames, every one drawn
