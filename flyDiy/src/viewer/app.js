@@ -6593,6 +6593,9 @@
   // cockpit), or with no normals. (A binding wider than the GPU's 8 slots keeps its 8 heaviest: skin_break.js packPlaces.)
   // ?skingpu=0 / window.FLYDIY_SKINGPU = false: the CPU rides every record (the A/B; the heal puts the drawers back)
   try { if (/[?&]skingpu=0(&|$)/.test(location.search || '')) window.FLYDIY_SKINGPU = false; } catch (e) {}
+  // WS-734 TF-SCRATCH: ?tfscr=1 - the riding draws write into skin_gpu.js's scratch pair and are copied into the drawers' buffers
+  // (the same bytes; the drawers' buffers stop being feedback targets). Off by default until the 1060 has flown it; ?tfscr=0 = off
+  try { const m = /[?&]tfscr=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_TFSCR = m[1] === '1'; } catch (e) {}
   function brkGpuFree() {
     const GS = BRK.gpu;
     if (!GS) return;

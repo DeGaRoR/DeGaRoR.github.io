@@ -75,6 +75,8 @@
 
   const G = { prog: null, gl: null, ext: null, t0: 0, linkMs: null, ok: null, err: null, loc: null, tf: null, nd: null, ndW: 0,
               stats: { frames: 0, draws: 0, ms: 0, msMax: 0, upPl: 0, upNon: 0, drawers: 0, ranges: 0 } };
+  // WS-734 TF-SCRATCH's switch (frame's riding draws): window.FLYDIY_TFSCR === true (app.js reads ?tfscr=1 / 0)
+  const scrOn = () => { try { return typeof window !== 'undefined' && window.FLYDIY_TFSCR === true; } catch (e) { return false; } };
 
   // ---- the program: linked once a page, off the main thread where the driver can (KHR_parallel_shader_compile) ----
   function prepare(renderer) {
@@ -279,11 +281,32 @@
       gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, G.tf);
       // the riding ranges, one draw a RUN: records side by side in the drawer and in the inputs, with the same offset (the
       // fold's members a rig writes lie together: ~100 records, a handful of draws - a feedback draw's fixed cost is the CPU's)
+      // WS-734 TF-SCRATCH (?tfscr=1, window.FLYDIY_TFSCR === true; off by default until the 1060 has flown it): the runs write
+      // into ONE scratch pair of ours, side by side, and a GPU copy puts each run at its place in the drawer's posBuf / nrmBuf
+      // (the same bytes: the same draw, the same output, moved). The drawers' buffers then are never stream-output targets -
+      // only copy targets and the vertex buffers three draws - so the scene pass no longer pays the switch of a buffer between
+      // the two (BW_SG9, 28 Dec: with no feedback at all the GPU is 41-46 ms after the break instead of 91-117)
+      const scr = scrOn() && D.nV > 0, cps = scr ? (G.cps || (G.cps = [])) : null; let sOff = 0;
+      if (scr) {
+        cps.length = 0;
+        if (!G.scrP || G.scrCap < D.nV) {
+          if (G.scrP) { gl.deleteBuffer(G.scrP); gl.deleteBuffer(G.scrN); }
+          G.scrCap = Math.ceil(D.nV * 1.25); G.scrP = gl.createBuffer(); G.scrN = gl.createBuffer();
+          for (const b of [G.scrP, G.scrN]) { gl.bindBuffer(gl.COPY_WRITE_BUFFER, b); gl.bufferData(gl.COPY_WRITE_BUFFER, G.scrCap * 12, gl.DYNAMIC_COPY); }
+          gl.bindBuffer(gl.COPY_WRITE_BUFFER, null);
+        }
+      }
       const draw = (vo, ci, n, px) => {
         gl.uniform3f(L.px, px[0], px[1], px[2]);
-        gl.bindBufferRange(gl.TRANSFORM_FEEDBACK_BUFFER, 0, D.posBuf, vo * 12, n * 12);
-        gl.bindBufferRange(gl.TRANSFORM_FEEDBACK_BUFFER, 1, D.nrmBuf, vo * 12, n * 12);
+        if (scr) {
+          gl.bindBufferRange(gl.TRANSFORM_FEEDBACK_BUFFER, 0, G.scrP, sOff * 12, n * 12);
+          gl.bindBufferRange(gl.TRANSFORM_FEEDBACK_BUFFER, 1, G.scrN, sOff * 12, n * 12);
+        } else {
+          gl.bindBufferRange(gl.TRANSFORM_FEEDBACK_BUFFER, 0, D.posBuf, vo * 12, n * 12);
+          gl.bindBufferRange(gl.TRANSFORM_FEEDBACK_BUFFER, 1, D.nrmBuf, vo * 12, n * 12);
+        }
         gl.beginTransformFeedback(gl.POINTS); gl.drawArrays(gl.POINTS, ci, n); gl.endTransformFeedback();
+        if (scr) { cps.push(vo, sOff, n); sOff += n; }
         draws++;
         if (chk) chk('draw vo ' + vo + ' n ' + n + ' of ' + D.nV);
       };
@@ -313,6 +336,17 @@
       gl.bindTransformFeedback(gl.TRANSFORM_FEEDBACK, null);
       gl.bindBuffer(gl.TRANSFORM_FEEDBACK_BUFFER, null);
       gl.bindVertexArray(null);
+      // TF-SCRATCH: the runs, out of the scratch pair into the drawer's own buffers (the feedback is unbound above: WebGL refuses
+      // a buffer bound to the feedback and to a copy target at once)
+      if (scr && cps.length) {
+        for (const [src, dst] of [[G.scrP, D.posBuf], [G.scrN, D.nrmBuf]]) {
+          gl.bindBuffer(gl.COPY_READ_BUFFER, src); gl.bindBuffer(gl.COPY_WRITE_BUFFER, dst);
+          for (let i = 0; i < cps.length; i += 3) gl.copyBufferSubData(gl.COPY_READ_BUFFER, gl.COPY_WRITE_BUFFER, cps[i + 1] * 12, cps[i] * 12, cps[i + 2] * 12);
+        }
+        gl.bindBuffer(gl.COPY_READ_BUFFER, null); gl.bindBuffer(gl.COPY_WRITE_BUFFER, null);
+        G.stats.scrCopies = (G.stats.scrCopies || 0) + cps.length / 3 * 2; G.stats.scrV = (G.stats.scrV || 0) + sOff;
+        if (chk) chk('scratch copied ' + sOff);
+      }
       // the places, out of the feedback's buffer into the shared read (a GPU copy, at this drawer's slice)
       if (wPass) {
         gl.bindBuffer(gl.COPY_READ_BUFFER, D.wBuf); gl.bindBuffer(gl.COPY_WRITE_BUFFER, G.rAll);
