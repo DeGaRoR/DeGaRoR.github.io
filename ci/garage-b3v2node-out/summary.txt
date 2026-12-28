@@ -7,4 +7,6 @@ COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CABINFOLD | exit 0 | 0 s | GATE CABINFOLD: PASS;
 CABINFAR | exit 0 | 834 s | GATE CABINFAR: PASS;
+ROUNDTRIP | exit 0 | 1114 s | GATE ROUNDTRIP: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 == FAIL rows, word for word
