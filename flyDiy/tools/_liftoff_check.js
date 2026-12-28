@@ -71,7 +71,7 @@ const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fix
 const defs = {};
 const defOf = (f, patch) => { const key = f + (patch ? '#' + patch.name : ''); if (defs[key]) return defs[key]; const sp = C.genMigrateSpec(LB.loadBuild(path.join(FD, f)).spec); if (patch) patch(sp); return (defs[key] = C.buildGen(sp)); };
 
-function fly(card, id, wind, old, patch) {
+function fly(card, id, wind, old, patch, mid) {
   const prev = process.env.FLYDIY_LIFTOFF;
   if (old) process.env.FLYDIY_LIFTOFF = 'old'; else delete process.env.FLYDIY_LIFTOFF;
   const [aid, way] = id.split('>');
@@ -93,7 +93,10 @@ function fly(card, id, wind, old, patch) {
     if (site && site.stand) C.placeAtStand(sim, a, site.stand); else C.placeAtAerodrome(sim, a);
     C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);
     let ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site);
-    const pose = ap.lineupPose();
+    let pose = ap.lineupPose();
+    // MID (WS-811, A0 28 Dec): a hold MID-STRIP, where a taxi time-out stops it - placed on the centreline, facing the way chosen, with
+    // `mid` of the strip ahead (the far end at mid x len)
+    if (mid) { const hx = Math.cos(pose.hdg), hz = Math.sin(pose.hdg), sM = a.len / 2 - mid * a.len; pose = Object.assign({}, pose, { x: a.x + hx * sM, z: a.z + hz * sM, how: "mid " + Math.round(mid * a.len) + " m ahead" }); }
     sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     C.placeAtLineup(sim, a, pose, W, def.refs);
     ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
@@ -102,12 +105,12 @@ function fly(card, id, wind, old, patch) {
     const wayS = (tx * Math.cos(a.hdg) + tz * Math.sin(a.hdg)) > 0 ? '+hdg' : '-hdg';
     const fallPct = 100 * (W.terrainH(a.x - tx * a.len / 2, a.z - tz * a.len / 2) - W.terrainH(a.x + tx * a.len / 2, a.z + tz * a.len / 2)) / a.len;
     const wayTxt = wayS + ' (' + (fallPct >= 0 ? 'down ' : 'up ') + Math.abs(fallPct).toFixed(1) + ' %)';
-    let trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
+    let rollLeft = null, trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
     for (let s = 0; s < 150 * 60; s++) {
       ap.update(1 / 60); sim.step(1 / 60);
       const t = s / 60, c = sim.cgPos(), v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
-      if (ap.phase === 'ROLL' && !p0) { p0 = [c[0], c[2]]; h0 = c[1]; }
+      if (ap.phase === 'ROLL' && !p0) { p0 = [c[0], c[2]]; h0 = c[1]; rollLeft = a.len / 2 - ((c[0] - a.x) * tx + (c[2] - a.z) * tz); }
       const al = p0 ? (c[0] - p0[0]) * tx + (c[2] - p0[1]) * tz : 0;
       if (!lift && ap.phase === 'LIFTOFF') lift = { t, V, al, h: c[1] };
       if (lift) {
@@ -139,8 +142,9 @@ function fly(card, id, wind, old, patch) {
     }
     const dep = ap.report.dep || {}, P = dep.plan || {};
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
+    const back = (ap.report.verdicts || []).some(q => q.code === 'backtrack');
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff|takeoff-way/.test(q.code)).map(q => q.code + ': ' + (q.note || q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt };
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft };
   } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
     if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
@@ -216,6 +220,32 @@ for (const [name, card] of PLANES) {
     let cmp = '';
     if (CMP) { const o = fly(card, id, w, true); cmp = ' || old: ' + line(o); }
     if (SHOW || !ok) console.log('  ' + (ok ? 'ok  ' : 'BAD ') + tag + ': ' + line(r) + (POH15[name] && id === 'HOME' && w === 0 ? ' | POH 15 m: ' + POH15[name] + ' m' : '') + cmp +
+                                 (r.said && r.said.length ? ' | ' + r.said.join(' / ') : ''));
+  }
+}
+// F. AFTER A TAXI TIME-OUT (WS-811, A0 28 Dec, the Plateau C172 on the 3080: "after a taxi time-out the autopilot never takes off from where
+// it stopped unless the runway ahead satisfies your own take-off plan ... otherwise it backtracks or says plainly why it won't go"): held
+// MID-STRIP, 45 % of the strip ahead, calm. It rolls only with its plan met - lifted off inside 90 % of the run it had - or it backtracks
+// to the end first, or it says why it does not go; never broken, never a second touch
+const MIDS = ['w15', 'HOME', 'w9'], MIDP = new Set(['C172', 'DC-3', 'Cub']);
+for (const [name, card] of PLANES) {
+  if (!MIDP.has(name)) continue;
+  for (const id of MIDS) {
+    if ((ONLY_S && !ONLY_S.includes(id)) || (ONLY_P && !ONLY_P.includes(name))) continue;
+    if (!SHD.take()) continue;
+    const r = fly(card, id, 0, false, null, 0.45), tag = name + ' ' + id + ' mid-strip hold';
+    let ok = true;
+    if (r.err) { fails.push(tag + ': ' + r.err); ok = false; }
+    else {
+      if (r.end === 'BROKEN') { fails.push(tag + ': F. broken (the hold mid-strip)'); ok = false; }
+      if (r.touch) { fails.push(tag + ': F. touched again ' + r.touch.t + ' s after the lift-off'); ok = false; }
+      if (r.rollLeft != null && (!r.lift || r.lift.al > 0.9 * r.rollLeft)) {
+        fails.push(tag + ': F. rolled with ' + Math.round(r.rollLeft) + ' m ahead and ' + (r.lift ? 'lifted off ' + Math.round(r.lift.al) + ' m in' : 'never lifted off') +
+                   (r.back ? ' (after its backtrack)' : ' (no backtrack)') + ' - ' + r.end + (r.said.length ? ' ' + r.said.join(' / ') : '')); ok = false;
+      }
+      if (r.rollLeft == null && !r.said.length) { fails.push(tag + ': F. did not roll and said nothing - ' + r.end); ok = false; }
+    }
+    if (SHOW || !ok) console.log('  ' + (ok ? 'ok  ' : 'BAD ') + tag + ': ' + (r.err ? r.err : 'backtrack ' + (r.back ? 'yes' : 'no') + ', rolled with ' + (r.rollLeft != null ? Math.round(r.rollLeft) + ' m ahead' : '- (no roll)') + ' | ' + line(r)) +
                                  (r.said && r.said.length ? ' | ' + r.said.join(' / ') : ''));
   }
 }
