@@ -20,3 +20,4 @@ the first run's red was this clone's, not the branch's: 'FAIL no merge-base betw
 COMMITHYGIENE rerun | exit 0 | GATE COMMITHYGIENE: PASS;
 note: 7 commit(s) since origin/master (merge-base 4d5ce1961)
 COMMITHYGIENE PASS     1.0 s
+(gates/COMMITHYGIENE-2.log = the same rerun log, named as A0 asked; it ran in a clean unbuilt worktree at the same SHA, after a fresh +master fetch; the repo is shallow, but master's history now reaches the merge base 4d5ce1961)
