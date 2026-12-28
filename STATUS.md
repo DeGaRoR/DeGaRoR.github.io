@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-27T23:56:07Z
-RUNNING: planes-dc3name-g1 OPENORDER rerun since 23:55Z
+2026-12-28T00:26:53Z
+RUNNING: planes-dc3name-g1 OPENORDER rerun uncapped since 00:26Z
 QUEUE PLACES: 1 planes-dc3name-g1 OPENORDER rerun alone RUNNING since 23:55Z (both sides, --jobs=1) / 2 planes-dartgear-1 / 3 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
