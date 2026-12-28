@@ -1,0 +1,10 @@
+RUNNING mw4-d
+JOB mw4-d
+HEAD adf4e054622a76d96dcf48b07ad34049dd4b6e0c
+node v22.23.5 nproc 4 start 2026-12-28T17:28:53Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CABIN | exit 0 | 1 s | GATE CABIN: PASS;
+SWAY | exit 0 | 0 s | GATE SWAY: PASS;
+== FAIL rows, word for word

@@ -1,0 +1,9 @@
+=== CABIN ===
+103 checks
+GATE CABIN: PASS
+
+──────── summary ────────
+CABIN     PASS     0.6 s
+total              0.6 s
+
+BATTERY: PASS
