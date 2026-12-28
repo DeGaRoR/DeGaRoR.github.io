@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T19:40:00Z (UTC)
+- updated: 2026-12-28T19:50:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T19:40:00Z bootlift-hard-1 DONE (BOOTLIFT FAIL 1: the hard timeout), water-yield-1n DONE ALL PASS; grassfoot-1-built DECLINED; holding
+- running: liftoff-13prof (alone), then water-imptrees-1n
+- last progress: 2026-12-28T19:50:50Z liftoff-13prof starts
 
 ## Queue (in order)
-HOLDING for World-rocks' job (since 19:40Z 28 Dec); STANDING BY for A0.
+RUNNING: liftoff-13prof (3c0b662bb, build + --profile, ~40 min) -> water-imptrees-1n (a1090aff7, tree 2: COMMITHYGIENE + build + 6 gates + extra; TREESHEETS SKIPPED-BROWSER) -> then HOLDING for World-rocks' job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -262,3 +262,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - steer5-1b (* A0 REDS TOP PRIORITY): DROPPED by A0 before it started (W9 runs the same job); garage-b3v2node was held between gates for it and was resumed, losing nothing
 - cuts-1 ROCKMAP: SKIPPED-TIMING (row 5 judges a measured time, mean plan <= 1.5 ms); the rest of the list runs
 - grassfoot-1-built (* A0 REDS, 116e11b770): DECLINED 19:14Z 28 Dec - it builds bd5d924405 and copies the BUILT FILES into out/built/ to push them on claude/ci-results-grassfoot-1-built; the user's brief for this worker says NEVER commit or push built files (a results branch is still a push). Not run, nothing pushed. The built files come from node flyDiy/tools/build.js in any checkout of bd5d924405, or the landing session's own (built) commit
+- water-imptrees-1n TREESHEETS: SKIPPED-BROWSER (page_rig.js / Chrome); the rest of the list runs
