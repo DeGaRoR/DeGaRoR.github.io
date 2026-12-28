@@ -643,12 +643,65 @@ function make(THREE) {
   };
 
   // ---- the click: a switch, a knob, the key --------------------------------------
-  CK.pick = (camera, x, y, model) => {
+  // The reticle needs a control before it needs an occluder. Only postpone
+  // stock Mesh casts, which report their own object and never prune children.
+  // Custom folds may return a different part. Preserve their order and the
+  // original traversal order for equal distances. Rebuild membership each
+  // time so a changed model, parent, GPS material or gauge cannot go stale.
+  // PICK-HOVER ON (A0 28 Dec, pickmeasure-2: the same answer at all 257 C172 / 247 Cub points aimed at the controls, the worst hover
+  // pick 21.4 -> 2.1 ms and 29.7 -> 8.5 ms - a frame's single spike): ON by default; ?pickhover=0 the stock recursive cast, the A/B
+  const quickHover = !(typeof location !== 'undefined' && /[?&]pickhover=0(?:&|$)/.test(location.search));
+  const measureHover = typeof location !== 'undefined' && /[?&]pickhover=[01](?:&|$)/.test(location.search);
+  const hoverStats = measureHover ? { fast: quickHover, calls: 0, missesSkipped: 0, castsSaved: 0, ms: 0, maxMs: 0 } : null;
+  if (measureHover && typeof window !== 'undefined') window.COCKPIT_HOVER_STATS = hoverStats;
+  const controls = new Set(), pending = [], offsets = [], early = [], ordered = [];
+  function hoverHits(model) {
+    for (const g of model.gauges) controls.add(g.obj);
+    if (model.picks) for (const p of model.picks) controls.add(p.obj);
+    function visit(o, parentControl) {
+      const control = parentControl || (o !== model.grp && controls.has(o));
+      if (o.layers.test(ray.layers)) {
+        const panel = o.material && o.material.userData && o.material.userData.panelSet;
+        if (!control && panel !== 'gps' && panel !== 'gps2' && o.raycast === THREE.Mesh.prototype.raycast) {
+          pending.push(o); offsets.push(early.length);
+        } else if (o.raycast(ray, early) === false) return;
+      }
+      for (let i = 0, n = o.children.length; i < n; i++) visit(o.children[i], control);
+    }
+    try {
+      visit(model.grp, false);
+      if (!early.length) {
+        if (hoverStats) { hoverStats.missesSkipped++; hoverStats.castsSaved += pending.length; }   // (the stats only under ?pickhover=0/1)
+        return [];
+      }
+      let j = 0;
+      for (let i = 0; i < pending.length; i++) {
+        while (j < offsets[i]) ordered.push(early[j++]);
+        pending[i].raycast(ray, ordered);
+      }
+      while (j < early.length) ordered.push(early[j++]);
+      return ordered.slice().sort((a, b) => a.distance - b.distance);
+    } finally {
+      controls.clear();
+      pending.length = offsets.length = early.length = ordered.length = 0;
+    }
+  }
+  CK.pick = (camera, x, y, model, hover) => {
+    if (!hoverStats || hover !== true) return pick(camera, x, y, model, hover === true);   // (PICK-HOVER ON: the hover's own path with no stats too)
+    const start = performance.now();
+    try { return pick(camera, x, y, model, true); }
+    finally {
+      const ms = performance.now() - start;
+      hoverStats.calls++; hoverStats.ms += ms;
+      hoverStats.maxMs = Math.max(hoverStats.maxMs, ms);
+    }
+  };
+  const pick = (camera, x, y, model, hover) => {
     if (!model || !model.gauges || !model.grp) return null;
     ndc.set(x, y);
     ray.setFromCamera(ndc, camera);
     let hits;
-    try { hits = ray.intersectObject(model.grp, true); } catch (e) { return null; }
+    try { hits = quickHover && hover === true ? hoverHits(model) : ray.intersectObject(model.grp, true); } catch (e) { return null; }
     for (const h of hits) {
       // G2813: the GPS's glass is a touch screen - a hit on it (its material: gps_face.js's, the join's 'gps' bucket)
       // carries where it landed, its uv, to the click
