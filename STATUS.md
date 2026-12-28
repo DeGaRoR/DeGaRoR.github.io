@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T15:33:06Z (UTC)
+- updated: 2026-12-28T15:38:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY (free for World-rocks)
-- last progress: 2026-12-28T15:33:06Z crash-2e DONE (E hash 04b21de9 = rc-2's); free
+- running: ws739-1 (alone), then seatcull-2j
+- last progress: 2026-12-28T15:38:25Z ws739-1 starts
 
 ## Queue (in order)
-STANDING BY: free for World-rocks' job (~16:05Z) or A0's next.
+RUNNING: ws739-1 (7dbf9a2a5, CPU only, ~8 min) -> seatcull-2j (ceab7feb5, COMMITHYGIENE + build + JOINPARITY, ~10 min) -> then HOLDING for World-rocks' job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
