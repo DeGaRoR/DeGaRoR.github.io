@@ -6,4 +6,6 @@ node v22.23.5 nproc 4 start 2026-12-28T12:28:26Z
 COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 ATMO | exit 0 | 1 s | GATE ATMO: PASS;
+SUNHZ | exit 0 | 8 s | GATE SUNHZ: PASS;
+LIGHT | exit 0 | 10 s | GATE LIGHT: PASS;
 == FAIL rows, word for word
