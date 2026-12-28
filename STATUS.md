@@ -1,14 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T06:30:39Z (UTC)
+- updated: 2026-12-28T06:42:49Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - plantslice-1 (from * A0 REDS): starting once savecyc's card in progress lands (savecyc then PAUSED)
-- last progress: 06:30Z: A0 PRIORITY: savecyc-1-5 pauses after its card in progress (14 of 17 done), then plantslice-1 (by 08:10Z); hold at 08:15Z for the release count
-- queue: 00. plantslice-1 (from * A0 REDS, World · rocks, must land by 08:10Z): bash ci/plantslice-1/run.sh on claude/ci/plantslice-1 371a11777; out claude/ci-results-plantslice-1 - RUNNING (stops after the gate in progress at 08:10Z)
+- running job: - plantslice-1 (from * A0 REDS): RUNNING since 06:38Z (COMMITHYGIENE + 12 gates, pushed after each; stops at 08:10Z after the gate in progress)
+- last progress: 06:42Z: savecyc-1-5 PAUSED after 15 of 17 cards @ 3005ebe70; plantslice-1 running; HOLD at 08:15Z for the release count
+- queue: 00. plantslice-1 (from * A0 REDS, World · rocks, must land by 08:10Z): bash ci/plantslice-1/run.sh on claude/ci/plantslice-1 371a11777; out claude/ci-results-plantslice-1 - RUNNING since 06:38Z (stops after the gate in progress at 08:10Z)
 01. HOLD at 08:15Z for A0's release-count job
-0b. savecyc-1 [PAUSED on A0's word after card 15 of shard 5; do not resume until A0 says - the release count comes at 08:15Z] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
+0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says - the release count comes at 08:15Z] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
