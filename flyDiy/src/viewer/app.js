@@ -10258,6 +10258,11 @@
       }
     }
     model = buildModel(key, def);
+    // GATE MODELFREE (WS-761, A0 28 Dec): only when the gate asks (it sets window.FLYDIY_MODEL_WEAK = [] before the page runs),
+    // each model this swap puts up is noted by a WeakRef - it holds nothing, so the gate can ask after a forced GC whether an
+    // old aeroplane is still alive. Off in play: no array, no cost
+    if (typeof window !== 'undefined' && window.FLYDIY_MODEL_WEAK && model && model.grp && typeof WeakRef === 'function')
+      try { window.FLYDIY_MODEL_WEAK.push({ key, gen: key === 'gen' || !!model.gen, n: window.FLYDIY_MODEL_WEAK.length, at: Date.now(), ref: new WeakRef(model.grp) }); } catch (e) {}
     buildFloatMeshes();          // H2: after the model, which says whether the floats are drawn parts
     buildWaterFx();              // H2: the spray and the wakes, per float
     // H2 (G389): THE AEROPLANE'S OWN CG, model frame, design pose — the float
