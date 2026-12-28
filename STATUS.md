@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T19:33:34Z (UTC)
+- updated: 2026-12-28T19:34:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: water-yield-1n (tree 2, alone)
-- last progress: 2026-12-28T19:33:34Z water-yield-1n starts
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T19:34:45Z water-yield-1n ended; holding
 
 ## Queue (in order)
 RUNNING: bootlift-hard-1 (1942e0e9b, BOOTLIFT) -> water-yield-1n (1040c14c8, tree 2: COMMITHYGIENE + build + 5 gates + extra, ~1 h) -> then HOLDING for World-rocks' job. (grassfoot-1-built DECLINED: built files; hulleye-1, eyewing-1, grassfoot-1 already DONE.)
