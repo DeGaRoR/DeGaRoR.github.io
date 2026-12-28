@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-28T00:33:45Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-28T01:18:21Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 00:33Z ws546w-1 DONE (15/2, both reds same as base); queue empty - FREE for A0's late refs (engmix-6 only if its owner re-sends it)
-- queue: engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
+- running job: fareach1 HERE
+- last progress: 01:18Z fareach1 running (COMMITHYGIENE PASS after the shallow-clone rerun)
+- queue: fareach1 (* A0 REDS, airfields, a candidate for today's update: 3eeb03e4cc, 42 gates one at a time): RUNNING HERE since 00:37Z, pushed after every gate
+engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 (DROPPED/cancelled before start: listed-1 (withdrawn by * Garage · phone UI), reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
