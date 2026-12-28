@@ -5,3 +5,9 @@ SHARD 12/24 | exit 1 | 674 s | GATE LIFTOFF: FAIL (2) | SHARD 12/24: 8 of 191 he
   [12]   FAIL C172 w14 calm: A. touched again 0.6 s after the lift-off at 35.5 m/s
   [12]   FAIL Twin Otter w9 calm: B. the height fell 0.3 m at 78.8 m, 9.5 s after the lift-off
 SHARD 13/24 | exit 0 | 508 s | GATE LIFTOFF: PASS | SHARD 13/24: 8 of 191 heavy jobs
+SHARD 14/24 | exit 1 | 1084 s | GATE LIFTOFF: FAIL (5) | SHARD 14/24: 8 of 191 heavy jobs
+  [14]   FAIL PC-6 w8 along+3: A. touched again 0.7 s after the lift-off at 28.3 m/s
+  [14]   FAIL Beaver w4 calm: A. touched again 2.3 s after the lift-off at 42.8 m/s
+  [14]   FAIL Beaver w4 calm: B. the height fell 0.42 m at -28.7 m, 0.6 s after the lift-off
+  [14]   FAIL Twin Otter w20 calm: B. the height fell 0.31 m at 81.6 m, 8.2 s after the lift-off
+  [14]   FAIL C172 w15 mid-strip hold: F. did not roll and said nothing - LINEUP

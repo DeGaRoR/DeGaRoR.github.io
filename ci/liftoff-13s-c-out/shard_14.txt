@@ -1,0 +1,12 @@
+  BAD PC-6 w8 along+3: [-hdg (down 0.0 %)] normal k 1.25 Vr 27.9 | off at 25.7 m/s (1.15 Vs) in 78 m, 15 m in 243 m | CROSSWIND | TOUCH {"t":0.7,"V":28.3} | over the tops: record 2.1 m (at 131), canopy map 2.1 m (at 131)
+  BAD Beaver w4 calm: [+hdg (down 21.1 %)] normal k 1.25 Vr 32.9 | off at 33.0 m/s (1.26 Vs) in 125 m, 15 m in 686 m | CROSSWIND | TOUCH {"t":2.3,"V":42.8} | FALL {"t":0.6,"h":-28.7,"by":0.42} | over the tops: record 3.3 m (at 193), canopy map 1.9 m (at 235)
+  BAD Twin Otter w20 calm: [-hdg (up 0.4 %)] plenty k 1.4 Vr 39.1 | off at 44.4 m/s (1.59 Vs) in 323 m, 15 m in 401 m | CROSSWIND | FALL {"t":8.2,"h":81.6,"by":0.31} | over the tops: record 3.3 m (at 349), canopy map 3.3 m (at 349)
+  BAD C172 w15 mid-strip hold: backtrack yes, rolled with - (no roll) | [-hdg (down 1.6 %)] - | not airborne | LINEUP
+  FAIL PC-6 w8 along+3: A. touched again 0.7 s after the lift-off at 28.3 m/s
+  FAIL Beaver w4 calm: A. touched again 2.3 s after the lift-off at 42.8 m/s
+  FAIL Beaver w4 calm: B. the height fell 0.42 m at -28.7 m, 0.6 s after the lift-off
+  FAIL Twin Otter w20 calm: B. the height fell 0.31 m at 81.6 m, 8.2 s after the lift-off
+  FAIL C172 w15 mid-strip hold: F. did not roll and said nothing - LINEUP
+(1083 s) [shard 14/24]
+GATE LIFTOFF: FAIL (5)
+SHARD 14/24: 8 of 191 heavy jobs
