@@ -4,6 +4,7 @@
 // steps a frame, fresh sims (the node core's makeSim, damage on, idle, 300 steps of 1/60) from four corners:
 //   N0 node def, node world, wind off     N1 node def, node world, its default day
 //   P1 page def, page world               P2 page def, node world, wind off      P3 node def, page world
+//   P5 P1 with world.obstacles off  P6 P4 with obstacles off  P7 P4 with obstacles and tree hits off
 //   P4 page def, page world, started from the PAGE's own state (positions, velocities, controls) at the roll-out's end
 // then the page's own 40 frames (hull_eye's at40). Each: yields, breaks, the first break (beam, its end tags, time).
 // Also: the page world's sea (A, L) and wind at the lane, the two defs' sizes and masses, the page's controls.
@@ -56,6 +57,17 @@ async function page(build) {
   rec.N0 = guard(() => run(nDef, nW0)); rec.N1 = guard(() => run(nDef, nW1));
   rec.P1 = guard(() => run(pDef, pW)); rec.P2 = guard(() => run(pDef, (() => { const w = C.makeWorld(); w.setWind(null); return w; })()));
   rec.P3 = guard(() => run(nDef, pW)); rec.P4 = guard(() => run(pDef, pW, from));
+  // A0 28 Dec: what stands within 25 m of the start (world.obstacles: piers, posts, parked planes, cars), and does its circle
+  // overlap the aeroplane's (half the span round the CG); then the page's runs again with the obstacles off, and with the trees too
+  { let hs = 0; for (const n of pDef.nodes) hs = Math.max(hs, Math.abs(n.p[2]), Math.abs(n.p[0] - pDef.nodes[0].p[0]) / 2);
+    const OB = pW.obstacles, near = [];
+    if (OB && OB.list) for (const r of OB.list()) { const d = Math.hypot(r.x - cg[0], r.z - cg[2]), xr = r.shape ? r.shape.xr : 0; if (d - xr < 25) near.push({ tag: r.tag, d: r3(d), xr: r3(xr), y0: r3(r.y0), top: r3(r.y0 + (r.shape ? r.shape.top : 0)), overlap: d < xr + hs }); }
+    near.sort((x, y) => x.d - y.d);
+    rec.obst = { count: OB ? OB.count : null, maxTop: OB ? r3(OB.maxTop) : null, halfSpan: r3(hs), near: near.slice(0, 30) };
+    rec.treeHits = typeof pW.treeHits; }
+  const noObst = (trees) => { const w = Object.create(pW); Object.defineProperty(w, 'obstacles', { value: null }); if (trees) Object.defineProperty(w, 'treeHits', { value: null }); return w; };
+  rec.P5 = guard(() => run(pDef, noObst(false))); rec.P6 = guard(() => run(pDef, noObst(false), from));
+  rec.P7 = guard(() => run(pDef, noObst(true), from));
   await P.frames(40);
   const d = FP.damage ? FP.damage() : null;
   rec.PAGE = d ? { yields: d.yields, breaks: d.breaks, fb: d.firstBreak ? d.firstBreak.beam + ':' + tag(pDef, d.firstBreak.beam) + ':' + d.firstBreak.how + '@' + r3(d.firstBreak.t) : null, cg: r3(s.cgPos()[1]) } : null;
