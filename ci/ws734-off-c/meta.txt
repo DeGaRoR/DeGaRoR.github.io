@@ -9,3 +9,4 @@ W=$PWD; ID=ws734-off-c; O=$W/ci/$ID; X=$W/out-$ID; C=$W/ci/$ID-out; FB=/tmp/clau
 HEADCHECK git rev-parse HEAD = 31c40997698bdadc5e60907bd91158597997a9b3 = the job's ref 31c40997698bdadc5e60907bd91158597997a9b3
 resumed 2026-12-28T10:30:49Z (container restart)
 HEADCHECK after the restart: HEAD 16e0810ee866b9122babcd5572b3519e339509cb is this job's own result commits on top of the ref 31c40997698bdadc5e60907bd91158597997a9b3 (only ci/ differs; the code is exactly the ref)
+end 2026-12-28T10:47:02Z
