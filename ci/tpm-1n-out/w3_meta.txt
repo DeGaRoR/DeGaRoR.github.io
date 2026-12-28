@@ -1,3 +1,4 @@
 11:06:04 fresh detached worktree /workspace/wt-tpm1n HEAD fb6c0736487b8881629494f8e7ef7ca427fcf3e5; out: claude/ci-results-tpm-1n, files under ci/tpm-1n-out/
 11:06:04 cmd from the root: bash ci/tpm-1/run.sh n "$PWD/out-tpm-1n" (read first: COMMITHYGIENE, build (never committed), NAMES ROUTES STORY ZONES each alone, git checkout -- flyDiy)
 11:07:32 run.sh exit 0; tree after: 0 changed paths under flyDiy/ (0 = put back)
+11:07:42 worktree removed
