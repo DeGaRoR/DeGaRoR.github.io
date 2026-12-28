@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-28T17:45:39Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-28T17:51:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 17:45Z mw4-a DONE: 6/6 gates PASS, WALKSKIP selftest FAIL (wide not caught); FREE
-- queue: (empty)
+- running job: planes-flexbis-2 HERE
+- last progress: 17:51Z planes-flexbis-2 running (camjit-1 had already been DONE)
+- queue: planes-flexbis-2 (* A0 REDS for Planes, read-only bisect, 12 points: ecde0f3a1c; ~45 min): RUNNING HERE since 17:51Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
