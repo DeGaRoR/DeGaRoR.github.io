@@ -46,3 +46,4 @@ GAUGECULL PASS       1 PASS;
 TREEWALK PASS       1 PASS;
 DMGWRECK PASS       1 PASS;
 DMGSKIN PASS       1 PASS;
+REDS C28 2 DONE (lines 1-9; 10-17 moved to c28-2b): PASS 7 / FAIL 1 / NO VERDICT 0 (8 gates of lines 2-9)
