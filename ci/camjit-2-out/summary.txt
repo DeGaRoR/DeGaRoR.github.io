@@ -1,1 +1,4 @@
-RUNNING game-camjit-2 on WORKER-7 since 19:54:41
+camjit-2 HEAD dbc8687fb1090811cab12e713779a30d0f1ed57c
+RUNNING camjit-2
+CHECK | exit 0 | 0 s
+BUILD | exit 0 | 4 s
