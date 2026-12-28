@@ -1,0 +1,2 @@
+cub/trunk25/0 base -> H: IDENTICAL  armed ref 284 / cand 51  ms 3651 / 2896
+cub/trunk25/1 base -> H: IDENTICAL  armed ref 284 / cand 48  ms 3649 / 2981
