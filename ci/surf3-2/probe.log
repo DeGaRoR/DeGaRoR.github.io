@@ -1,0 +1,4 @@
+probe ERROR RangeError: Maximum call stack size exceeded mut null |  | edits 
+probe ERROR RangeError: Maximum call stack size exceeded mut null |  | edits 
+/tmp/claude-0/s/227682572163/scratchpad/s32/part1.sh: line 12: FLYDIY_STALE_OK=1: command not found
+/tmp/claude-0/s/227682572163/scratchpad/s32/part1.sh: line 12: FLYDIY_STALE_OK=1: command not found

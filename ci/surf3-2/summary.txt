@@ -2,3 +2,61 @@ A 8d9588650a4a59c2e40a8e59d3941838171ee1c2
 COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     5.7 s
 B ddd254ac360a407a7803cd95561cfe59a7fbacbd
+build A exit 0
+build B exit 0
+probe ERROR RangeError: Maximum call stack size exceeded mut null |  | edits 
+probe ERROR RangeError: Maximum call stack size exceeded mut null |  | edits 
+PROBE exit 2 (0 = SAME)
+ERROR A: RangeError: Maximum call stack size exceeded B: RangeError: Maximum call stack size exceeded
+NEG cut: doctored + marker cut
+NEG cut exit 1 (0 = CAUGHT)
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/workspace/s32/out-surf3-2/pN_cut.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Object.<anonymous> (/workspace/s32/ci/surf3/cmp.js:6:25)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/s32/out-surf3-2/pN_cut.json'
+}
+
+Node.js v22.23.5
+ERROR NEG cut: marker not read
+NEG cache: doctored + marker cache
+NEG cache exit 1 (0 = CAUGHT)
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: ENOENT: no such file or directory, open '/workspace/s32/out-surf3-2/pN_cache.json'
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at Object.<anonymous> (/workspace/s32/ci/surf3/cmp.js:6:25)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5)
+    at node:internal/main/run_main_module:36:49 {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/s32/out-surf3-2/pN_cache.json'
+}
+
+Node.js v22.23.5
+ERROR NEG cache: marker not read
+NEG cache by phase: base  differ, E2 + E6 ? differ -> CHECK: expected base 0 and E2+E6 > 0
+A's core restored (233e0f92a3cb5173467991a86c30014bd5b6fa3c)
