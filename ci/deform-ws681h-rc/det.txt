@@ -1,8 +1,0 @@
-cub/taxi/on base -> H: IDENTICAL every frame (480), hash 01a9cb4758acf062
-cub/noseover/on base -> H: IDENTICAL every frame (360), hash bcea26cb3899473d
-cub/trunk0/on base -> H: IDENTICAL every frame (360), hash e98a055d9b5078ac
-cub/trunk25/on base -> H: IDENTICAL every frame (360), hash d465c0968e95d505
-jodel/taxi/on base -> H: IDENTICAL every frame (480), hash 3016e9419fd969a7
-jodel/noseover/on base -> H: IDENTICAL every frame (360), hash d0ff4f2e71eaf0d8
-jodel/trunk0/on base -> H: IDENTICAL every frame (360), hash 698de62e2f5cdd9f
-jodel/trunk25/on base -> H: IDENTICAL every frame (360), hash 1b4accb78be3acdf
