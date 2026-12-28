@@ -1,5 +1,5 @@
 reds-fullt4-1 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 8 of 10 lines done; updated 14:01:04Z
+RUNNING (WORKER-10, its own container, one lane): 9 of 10 lines done; updated 19:21:32Z
 
 BUILT FAIL  | GATE BUILT: FAIL (working tree: index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js, career_core.1aebdacc.js; stray career_core.8d89651d.js)
 COMMITHYGIENE PASS  | GATE COMMITHYGIENE: PASS
@@ -35,8 +35,8 @@ SURF PASS  | GATE SURF: PASS
 WIRES PASS  | GATE WIRES: PASS
 ANIMALS PASS  | GATE ANIMALS: PASS
 SIMWORKER-PLACE PASS  | GATE SIMWORKER-PLACE: PASS
-COVERBLOCKS pending (line 11)
-DMGCERT pending (line 11)
+COVERBLOCKS PASS  | GATE COVERBLOCKS: PASS
+DMGCERT PASS  | GATE DMGCERT: PASS
 GAUGECULL pending (line 12)
 
 SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
@@ -52,4 +52,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   PILOTMATRIX SKIPPED-VOID (4b)
   ACCEPT SKIPPED-VOID (4b)
 
-counts so far: PASS 18 / FAIL 2 / NO VERDICT 0 / SKIPPED 13
+counts so far: PASS 20 / FAIL 2 / NO VERDICT 0 / SKIPPED 13
