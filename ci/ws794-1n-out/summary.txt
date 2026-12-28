@@ -1,1 +1,7 @@
-RUNNING ws794-1n on WORKER-7 since 20:22:24
+RUNNING ws794-1n
+JOB ws794-1n
+HEAD 7566d4c6fba4a2b39952198156f46cee34f71973
+node v22.24.0 nproc 4 start 2026-12-28T20:22:26Z
+== verdicts
+COMMITHYGIENE | exit 1 | 0 s | GATE COMMITHYGIENE: FAIL;
+== FAIL rows, word for word
