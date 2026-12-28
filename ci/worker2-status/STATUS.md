@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 13:37Z
+# WORKER-2 status, 2026-12-28 13:42Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -13,6 +13,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **t28-2n**, started 10:43Z: DONE t28-2n; HEAD 46c9a1df58585df40b4d16024318e760f7163aee (parent a25170a07d); node v22.23.5 nproc 4 start 2026-12-28T10:44:00Z; COMMITHYGIENE | exit 0 | 9 s | GATE COMMITHYGIENE: PASS; BUILT | exit 0 | 4 s | GATE BUILT: PASS; JOINPARITY | exit 0 | 213 s | GATE JOINPARITY: PASS; POSETOL | exit 0 | 
 - **glare2-b**, started 12:28Z: DONE ALL PASS glare2-b; JOB glare2-b; HEAD 8b446cf1e9cfc591fac9c187e48bf534b321ca0c; node v22.23.5 nproc 4 start 2026-12-28T12:28:26Z; end 2026-12-28T12:53:54Z; COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; ATMO | exit 0 | 1 s | GATE ATMO: PASS;; SUNHZ | exit 0 | 8 s | GA
 - **meshpool-3**, started 13:21Z: DONE (reds: read against master d33acdc92a's base) meshpool-3; JOB meshpool-3; HEAD b818e32eab398a435ba32fd53185c3dd726a7080; node v22.23.5 nproc 4 start 2026-12-28T13:21:31Z; end 2026-12-28T13:37:09Z; COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 1 | 9
+- **meshpool-4**, started 13:42Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1243,6 +1244,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 12:54 DONE glare2-b: DONE ALL PASS (COMMITHYGIENE, build exit 0, ATMO SUNHZ LIGHT ASSETS CABINFAR GAUGECULL PROGRAMS MEDIA AA POSTFX all PASS). Worktree removed; HOLDING
 - 13:21 NEW meshpool-3 (A0 REDS; its run.sh is the same as glare2-b's: COMMITHYGIENE, build (not committed), COVERBLOCKS alone) at b818e32ea STARTED
 - 13:37 DONE meshpool-3: COMMITHYGIENE PASS, build exit 0, COVERBLOCKS FAIL (1): the lawn row (sliced cells wait 4662.8 ms worst vs whole 1760.3 ms at 40 m/s). Worktree removed; HOLDING
+- 13:42 NEW meshpool-4 (A0 REDS; same run.sh as glare2-b's; COVERBLOCKS alone) at 0181214da STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
