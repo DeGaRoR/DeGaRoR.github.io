@@ -97,3 +97,63 @@ PETRELTRIM PASS    66.3 s
 FREIGHT   PASS    81.2 s
 ENERGY    PASS    27.5 s
 == line 11 start 09:34:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK,GAMEPREM,GRASSSIDES,WORLDRENDER,WINGSTRUCT,FRAMES,STABILATOR,TREE,LIVERY10,STORY,IDLEPROP,ATMO
+   line 11 exit 0 09:35:48
+GATE ATMO: PASS
+GATE STABILATOR: PASS
+GATE TREE: PASS
+GATE WORLDRENDER: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE LIVERY10: PASS
+GATE FRAMES: PASS
+GATE IDLEPROP: PASS
+GATE WINGSTRUCT: PASS
+GATE GAMEPREM: PASS
+GATE STORYPACK: PASS
+GATE STORY: PASS
+ATMO      PASS     1.5 s
+STABILATOR PASS     7.4 s
+TREE      PASS     5.1 s
+WORLDRENDER PASS    11.4 s
+GRASSSIDES PASS    13.7 s
+LIVERY10  PASS     4.8 s
+FRAMES    PASS     8.8 s
+IDLEPROP  PASS     2.9 s
+WINGSTRUCT PASS     8.9 s
+GAMEPREM  PASS    15.5 s
+STORYPACK PASS    15.2 s  [1 row PARKED]
+STORY     PASS     3.8 s
+== line 12 start 09:35:48: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UILAYER,CARDNAME,STARTER,HYPOT,PATCHBOUNDS,FADES,CARS,PWA,GARAGEFIRST,FLOWNBAKE,AA,SMALLFAR
+   line 12 exit 0 09:35:51
+GATE PATCHBOUNDS: PASS
+GATE AA: PASS
+GATE HYPOT: PASS
+GATE CARS: PASS
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+GATE GARAGEFIRST: PASS
+GATE PWA: PASS
+GATE UILAYER: PASS
+GATE FADES
+GATE FADES: PASS
+GATE STARTER: PASS
+GATE CARDNAME - the import’s slot name, sandbox and career
+GATE CARDNAME: PASS
+GATE FLOWNBAKE: PASS
+PATCHBOUNDS PASS     0.7 s
+AA        PASS     0.0 s
+HYPOT     PASS     0.7 s
+CARS      PASS     0.3 s
+SMALLFAR  PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+PWA       PASS     0.2 s
+UILAYER   PASS     1.5 s
+FADES     PASS     0.8 s
+STARTER   PASS     1.0 s
+CARDNAME  PASS     1.3 s
+FLOWNBAKE PASS     0.2 s
+== line 13 start 09:35:51: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BAY
+   line 13 exit 0 09:35:51
+GATE BAY: PASS
+BAY       PASS     0.0 s
+== line 14 start 09:35:51: for n in 97 125 8 17 85 109 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
