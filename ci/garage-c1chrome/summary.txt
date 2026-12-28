@@ -1,1 +1,10 @@
-RUNNING garage-c1chrome (started 05:12:35): claude/ci/garage-c1chrome 71cb98038, bash ci/garage-c1chrome/run.sh "/workspace/wt-job-garage-c1chrome/out-garage-c1chrome" as written, from the repo root, alone (one lane); out-garage-c1chrome/ copied to ci/garage-c1chrome-out/ (PNGs and JSONs included) and pushed after every gate
+DONE ALL PASS garage-c1chrome
+JOB garage-c1chrome
+HEAD 0ce5364dae97d15c78975f6d173400b943ded5ef
+node v22.23.5 nproc 4 start 2026-12-28T05:12:38Z
+end 2026-12-28T05:17:15Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 273 s | GATE FRAMECOST: PASS;
+== FAIL rows, word for word
