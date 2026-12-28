@@ -32,3 +32,32 @@ SNOWFLY   PASS   295.3 s
 STAGES    PASS   160.7 s
 HOTHIGH   PASS    96.8 s
 == line 3 start 10:42:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,DMGPOD,GROUNDCEIL,MATLIB,AIDS,FLIGHTQ,ANGLEDLEG,SUBSTEP,HOUSE,CREWSYM,DRAG,HUB
+   line 3 exit 1 10:53:01
+GATE SUBSTEP: PASS
+GATE HUB: PASS
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+GATE FLIGHTQ: FAIL (1)
+GATE DRAG: PASS
+GATE MATLIB
+GATE MATLIB: PASS
+GATE DESIGNSIM: PASS
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+GATE CREWSYM: PASS
+GATE AIDS: PASS
+GATE HOUSE: PASS
+GATE GROUNDCEIL: PASS
+GATE ANGLEDLEG: PASS
+GATE DMGPOD: PASS
+SUBSTEP   PASS    26.7 s
+HUB       PASS    22.4 s
+FLIGHTQ   FAIL    42.6 s
+DRAG      PASS    19.1 s
+MATLIB    PASS    45.0 s
+DESIGNSIM PASS    78.7 s
+CREWSYM   PASS    23.4 s
+AIDS      PASS    49.1 s
+HOUSE     PASS    29.8 s
+GROUNDCEIL PASS   398.8 s
+ANGLEDLEG PASS    36.3 s
+DMGPOD    PASS    42.9 s
+== line 4 start 10:53:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PODEDITOR,QSCUT,CLOCK,WEATHER,VEHICLE,WATER,LIVERYSTICKERS,PIERS,PLOTQUERY,GROUNDQUERY,CARDFUTURE,DAY
