@@ -195,7 +195,21 @@ var COVER_RING = (() => {
   // world stands - kept no longer than the sub-grid's own keep, cleared whole every SG_KEEP_MS and by any ring's replant / replantBox).
   // ?ptmemo=0 = every read asked (the A/B; GATE COVERBLOCKS row 11 holds the two plantings to the byte)
   const PTM = { on: true, maps: new Map(), t: 0, hits: 0, miss: 0 };
-  const MESHPOOL = { off: false };   // (GATE COVERBLOCKS rows 5 and 12: the rings made after this is set pool their meshes or not)
+  const MESHPOOL = { off: false };
+  // PLANT-AHEAD (WS-767, A0 28 Dec; the airstrip test: the cover 0.5 -> 5.4-6.2 ms a picture on the take-off roll, every strip): while the
+  // aeroplane STANDS, the cells along its nose past the reach are planted in the picture's spare time, so the roll finds them ready. The
+  // direction is the aeroplane's own (render_world passes the CG and the nose each world update: COVER_RING.ahead) - any strip, a taxi
+  // start, a hand-flown take-off; nothing by name. Standing = under AHEAD.still m/s (the speed from the hints). The corridor: every cell
+  // within the ring's reach of the segment from the CG AHEAD.len m past the reach along the nose; planted after every cell in reach, on
+  // AHEAD.ms of the ring's budget a picture (the standing pictures keep their room), at the tier the pass will give it (the field's tier for
+  // the cell's distance to the segment - near the line: the whole stream, what the swaps would make of it). Held while the aeroplane rolls
+  // along it (those cells are not dropped past the reach), let go once it is past the end or off the line. EXACT: the same cells, planted
+  // sooner (GATE COVERBLOCKS row 13). The rolling and the climb-out keep THE LEAD (G671): what lies ahead planted first. ?plantahead=0 = before
+  const AHEAD = { on: true, len: 300, still: 1.5, ms: 1, maxCells: 600, x: NaN, z: NaN, fx: 0, fz: 0, v: 0, at: -1e9 };
+  try { if (/[?&]plantahead=0(?:&|$)/.test(location.search)) AHEAD.on = false; } catch (e) {}
+  const setAhead = (x, z, fx, fz) => { const n = Math.hypot(fx, fz), t = performance.now(); if (!(n > 1e-6) || !isFinite(x) || !isFinite(z)) return;
+    const dt = (t - AHEAD.at) / 1000; if (dt > 0 && dt < 0.5 && isFinite(AHEAD.x)) { const v = Math.hypot(x - AHEAD.x, z - AHEAD.z) / dt, a = Math.min(1, dt / 0.3); AHEAD.v += (v - AHEAD.v) * a; } else if (!(dt > 0 && dt < 0.5)) AHEAD.v = 0;
+    AHEAD.x = x; AHEAD.z = z; AHEAD.fx = fx / n; AHEAD.fz = fz / n; AHEAD.at = t; };   // (GATE COVERBLOCKS rows 5 and 12: the rings made after this is set pool their meshes or not)
   try { if (/[?&]ptmemo=0(?:&|$)/.test(location.search)) PTM.on = false; } catch (e) {}
   const ptClear = () => { PTM.maps.clear(); };
   const pt = (fn, x, z, a3) => {
@@ -548,7 +562,8 @@ var COVER_RING = (() => {
     // string each, and split every live cell's key back into numbers to test its reach
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
-    let FEMA = 0;   // (PLANT-SLICE: the field's sliced cell's whole cost, a running mean - the room it may take past the budget, as a whole cell does)
+    let FEMA = 0;
+    let segA = null; const AHK = new Set();   // (PLANT-AHEAD: the corridor held - { x, z, fx, fz, L } - and the squares planted for it)   // (PLANT-SLICE: the field's sliced cell's whole cost, a running mean - the room it may take past the budget, as a whole cell does)
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
     const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0, waitMax: 0, gapMin: Infinity };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
     const HM4 = new THREE.Matrix4(), HV4 = new THREE.Vector4();   // (hashInst's own: a cell's batched instances, matrix and colour, for hash() / cellHashes())
@@ -2389,6 +2404,14 @@ var COVER_RING = (() => {
         if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); if ((SLICE.on || SLICE.guard) && !QT.has(cellKey(cx, cz))) QT.set(cellKey(cx, cz), performance.now()); }
       }
       queue.sort((a, b) => a[0] - b[0]);
+      // (PLANT-AHEAD) the corridor: taken while standing, held while rolling along it, let go past its end, off its line, or with no hint
+      const AH = AHEAD.on && !LAWN && !ROCKS && !hidden && performance.now() - AHEAD.at < 1000, still = AH && AHEAD.v < AHEAD.still;
+      if (!AH) segA = null;
+      if (!segA && AHK.size) AHK.clear();
+      else if (still) segA = { x: AHEAD.x, z: AHEAD.z, fx: AHEAD.fx, fz: AHEAD.fz, L: reachP + AHEAD.len };
+      else if (segA) { const u = AHEAD.x - segA.x, w = AHEAD.z - segA.z, s = u * segA.fx + w * segA.fz, lat = Math.abs(u * segA.fz - w * segA.fx); if (s > segA.L || lat > reachP) segA = null; }
+      const segD = segA ? (px, pz) => { const u = px - segA.x, w = pz - segA.z, s = Math.max(0, Math.min(segA.L, u * segA.fx + w * segA.fz)); return Math.hypot(u - s * segA.fx, w - s * segA.fz); } : null;
+      for (const k of AHK) if (!cells.has(k) && !(pend && pend.key === k)) AHK.delete(k); STAT.aheadHeld = AHK.size;
       const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && Math.hypot(EYE.vx, EYE.vz) > CALM.speed && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
       const budget = rest ? 0 : (hidden ? S.preBudgetMs : S.budgetMs) * (calm && !ROCKS ? CALM.k : 1); if (calm) CALM.n++; if (rest) CALM.held++;   // (PLANT-CALM)
       // THE FIELD'S TIERS (G2563): a cell is planted for the nearest the eye now is to it (3-D: across the ground to its square,
@@ -2440,12 +2463,30 @@ var COVER_RING = (() => {
             pend = { key, g: fieldCellGen(cell.cx, cell.cz, tierFor(d), born, cell), f: true }; step(); } }   // (as many swaps as the room holds, one in the making at a time)
         else for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
       }
+      // (PLANT-AHEAD) standing, everything in reach planted and nothing in the making: the corridor's next cells, nearest along the nose first,
+      // on AHEAD.ms of the budget (and the ledger); each at the tier its distance to the segment gives (the cover's cells: no tier)
+      if (segD && still && !queue.length && !pend && STAT.aheadHeld < AHEAD.maxCells && performance.now() - t0 < Math.min(budget, AHEAD.ms)) {
+        const ahead = [], RR = reachP + C, x0 = Math.min(segA.x, segA.x + segA.fx * segA.L) - RR, x1 = Math.max(segA.x, segA.x + segA.fx * segA.L) + RR,
+          z0 = Math.min(segA.z, segA.z + segA.fz * segA.L) - RR, z1 = Math.max(segA.z, segA.z + segA.fz * segA.L) + RR;
+        for (let cz = Math.floor(z0 / C); cz <= Math.floor(z1 / C); cz++) for (let cx = Math.floor(x0 / C); cx <= Math.floor(x1 / C); cx++) {
+          const px = (cx + 0.5) * C, pz = (cz + 0.5) * C, mx = px - ex, mz = pz - ez; if (mx * mx + mz * mz <= R2) continue;
+          const d = segD(px, pz); if (d > RR || cells.has(cellKey(cx, cz))) continue;
+          ahead.push([(px - segA.x) * segA.fx + (pz - segA.z) * segA.fz + d, cx, cz, d]); }
+        ahead.sort((a, b) => a[0] - b[0]); STAT.aheadLeft = ahead.length;
+        const until = Math.min(budget, AHEAD.ms), roomA = () => performance.now() - t0 < until && ledgerOpen() && sliceRoom();
+        for (const [, cx, cz, d] of ahead) { if (!roomA() || cells.size >= S.maxCells || STAT.aheadHeld >= AHEAD.maxCells) break;
+          const dT = FIELD ? tierFor(Math.max(0, d - C * 0.7072)) : 0, key = cellKey(cx, cz);
+          if (!FIELD) { pend = { key, g: cellGen(cx, cz) }; step(); }
+          else if (sliceF) { pend = { key, g: fieldCellGen(cx, cz, dT), f: true }; step(); }
+          else buildCell(cx, cz, dT);
+          AHK.add(key); STAT.aheadN = (STAT.aheadN || 0) + 1; STAT.aheadHeld = AHK.size; if (pend) break; }
+      }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
       if ((SLICE.on || SLICE.guard) && root.visible) { const sq = (cx, cz) => Math.hypot(Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2));
         let g = Infinity; for (const q of queue) { const d = sq(q[1], q[2]); if (d < g) g = d; }
         if (pend) { const c = cells.get(pend.key); if (c) { const d = sq(c.cx, c.cz); if (d < g) g = d; } }
         STAT.gap = g; if (g < STAT.gapMin) STAT.gapMin = g; }
-      for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k, 'far'); }
+      for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop && !(segD && segD(mx + ex, mz + ez) <= reachP + 2 * C)) dropCell(k, 'far'); }   // (PLANT-AHEAD: the held corridor's cells stay)
       for (const cell of waiting) if (!S.wait || !root.visible || dueCell(cell)) { waiting.delete(cell); markBlock(cell.cx, cell.cz); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
       // 3D distance to the eye is past `reach` (trees.js FADE_VS), so a cell whose NEAREST point is past
@@ -2645,6 +2686,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, SLICE, BEDTAB, PTM, MESHPOOL };   // (SLICE: GATE COVERBLOCKS row 9 turns it on; BEDTAB: row 10 turns it off)   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, SLICE, BEDTAB, PTM, MESHPOOL, AHEAD, ahead: setAhead };   // (SLICE: GATE COVERBLOCKS row 9 turns it on; BEDTAB: row 10 turns it off)   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;

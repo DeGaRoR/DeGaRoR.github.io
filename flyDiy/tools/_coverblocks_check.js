@@ -24,6 +24,10 @@
 //  12. MESH-POOL (28 Dec): with the blocks' meshes pooled (the default), flown at 40 m/s and 20 m/s with no budget, what is drawn is what a
 //      fresh planting shows; the pool was used, stayed under its cap, and a mesh it frees past the cap or at a replant frees its own
 //      buffers alone (row 5 reads the free path itself, the pool off)
+//  13. PLANT-AHEAD (WS-767, 28 Dec): the game's plants and budgets on the ledger; standing 400 pictures nose +z, then a roll at 20 m/s for
+//      8 s and a settle - with the corridor planted ahead and without (?plantahead=0): the corridor planted while standing (cover, grass),
+//      at the end what is drawn is what a fresh planting shows (both), the whole cells the same on the squares both hold, the roll's worst
+//      wait not longer with it; its cells and MB printed
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -340,6 +344,26 @@ if (want('12')) {
   for (let i = 1; i < 400; i++) { hook(); T.frame(); W.eye(10, 2.5, i * 1.4); W.update(); }
   const P = NAMES.map(n => W.R[n].poolStat());
   ok(gone > 0 && shared === 0 && P.every(p => p.mb <= 0.05), '12 what the pool lets go past its cap frees its own buffers alone', gone + ' wrappers freed, ' + shared + ' with the prototype\'s; pooled ' + P.map(p => p.pooled).join('/') + ', reused ' + P.map(p => p.reused).join('/'));
+}
+if (want('13')) {
+  console.log('13. PLANT-AHEAD: the corridor along the nose planted while standing - the same plants, sooner');
+  const run = on => { const T = stage(null, true); T.K.AHEAD.on = on; T.K.SLICE.guard = true; const W = T.set(false, true), A = z => T.K.ahead(10, z, 0, 1);
+    const tick = (z, eye) => { T.frame(DT); T.CK.ledger = true; A(z); if (eye) W.eye(10, 2.5, z); W.update(); T.CK.ledger = false; };
+    W.eye(10, 2.5, 0); for (let i = 0; i < 400; i++) tick(0, false);
+    const st = NAMES.map(n => W.R[n].stat()), mb = mem(W).MB; for (const n of NAMES) W.R[n].sliceReset();
+    let z = 0; for (let i = 0; i < 240; i++) { z += 20 * DT / 1000; tick(z, true); }
+    const wait = NAMES.map(n => W.R[n].sliceStat().waitMax);
+    for (let i = 0; i < 900; i++) { tick(z, false); if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    const TR = T.set(true, true); TR.eye(10, 2.5, z); TR.update(); TR.update();
+    return { st, mb, wait, q: NAMES.map(n => against(drawn(T, W, n), drawn(T, TR, n))), h: NAMES.map(n => W.R[n].cellHashes()) }; };
+  const OFF = run(false), ON = run(true);
+  for (const [k, n] of NAMES.entries()) {
+    if (n !== 'lawn') ok((ON.st[k].aheadN || 0) > 0 && !(OFF.st[k].aheadN > 0), '13 ' + n + ': standing, the corridor was planted (and only with it on)', (ON.st[k].aheadN || 0) + ' cells planted ahead, ' + (ON.st[k].aheadHeld || 0) + ' held; ' + (ON.st[k].live || 0) + ' live against ' + (OFF.st[k].live || 0));
+    for (const [arm, X] of [['without', OFF], ['with', ON]]) ok(X.q[k].tot > 0 && X.q[k].miss === 0 && X.q[k].extra === 0, '13 ' + n + ': after the roll and the settle, ' + arm + ' it, what is drawn is what a fresh planting shows', 'shown ' + X.q[k].tot.toFixed(0) + ', missing ' + X.q[k].miss.toFixed(2) + ', extra ' + X.q[k].extra);
+    const a = OFF.h[k], b = ON.h[k], com = Object.keys(a).filter(q => q in b), diff = com.filter(q => a[q] !== b[q]);
+    ok(com.length > 0 && diff.length === 0, '13 ' + n + ': the whole cells the same with and without, on the squares both hold', com.length + ' squares, ' + diff.length + ' differ' + (diff.length ? ' (' + diff.slice(0, 4).join(' ') + ')' : ''));
+    ok(ON.wait[k] <= OFF.wait[k] * 1.1 + 100, '13 ' + n + ': the roll at 20 m/s waits no longer with it', 'worst wait without ' + OFF.wait[k] + ' ms, with ' + ON.wait[k] + ' ms'); }
+  console.log('  (memory while standing: ' + OFF.mb + ' MB without, ' + ON.mb + ' MB with the corridor)');
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
