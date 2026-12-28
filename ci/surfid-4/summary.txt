@@ -4,6 +4,12 @@ COMMITHYGIENE PASS     3.1 s
 B f307ca888b682fc253dfd591af3c0f96196cce99
 build A exit 0
 build B exit 0
+mr_probe maxrect=default mut=null | ISL 24000 rects (0 inf) 132255300 reads, bad 0 | WORLD 4000 rects (0 inf) 18210171 reads, bad 0
+mr_probe maxrect=old mut=null | ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m | WORLD 4000 rects (0 inf) 18210171 reads, bad 0
+MR exit 1
+MR ISL: RED - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD: 97; new > old: 1164 (worst 1.000e-6); new < old on 22836 of 24000 | slack (ceiling - highest reading) median new 0 / old 3.5407 m, p90 0 / 13.7825, max 0.0167 / 56.1619
+MR WORLD: RED - 4000 rectangles (0 no ceiling), 18210171 reads; ground over the NEW ceiling: 0; over the OLD: 0; new > old: 259 (worst 1.000e-6); new < old on 3525 of 4000 | slack (ceiling - highest reading) median new 0.0001 / old 1.2111 m, p90 0.3757 / 5.1003, max 6.2979 / 14.2777
+MR SUMMARY RED 2 of 2 sets
 
 == WORKER-3 meta:
 sha: 981fa1ac0744cd8db40f66769822487d5134e4ca
