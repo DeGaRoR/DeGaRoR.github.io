@@ -14,3 +14,9 @@ COMMITHYGIENE FAIL     0.1 s
 
 == WORKER-6: run_gates' own summary row for JOINPARITY, word for word
 JOINPARITY PASS   215.9 s
+
+== WORKER-6: COMMITHYGIENE rerun ALONE in a clean unbuilt worktree at ceab7feb55, 15:45:11
+the first run's red was this clone's, not the branch's: 'FAIL no merge-base between origin/master and HEAD' (the local origin/master was a stale d33acdc92a; GitHub's master is 4d5ce1961a = this branch's merge base, 6 ahead, 0 behind); origin/master fetched fresh first
+COMMITHYGIENE rerun | exit 0 | GATE COMMITHYGIENE: PASS;
+note: 7 commit(s) since origin/master (merge-base 4d5ce1961)
+COMMITHYGIENE PASS     1.0 s
