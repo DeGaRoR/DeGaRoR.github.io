@@ -1,9 +1,17 @@
-RUNNING water-yield-1n
+DONE ALL PASS water-yield-1n
 JOB water-yield-1n
 HEAD 1040c14c862f9828898f6c2f6745f8400f9e2b56
 node v22.24.0 nproc 4 start 2026-12-28T19:33:53Z
+end 2026-12-28T19:34:29Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 WATER | exit 0 | 8 s | GATE WATER: PASS;
+MIRROWN | exit 0 | 12 s | GATE MIRROWN: PASS;
+HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
+LAKEBED | exit 0 | 11 s | GATE LAKEBED: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
+EXTRA | exit 1
 == FAIL rows, word for word
+== extra.log (tail 80)
+../ci/water-yield-1n/extra.sh: line 1: cd: flyDiy: No such file or directory
