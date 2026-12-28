@@ -1,13 +1,16 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T10:53:38Z (UTC)
+- updated: 2026-12-28T10:55:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-podwhy/podbless/skisdef HERE
-- last progress: 10:53Z turnpads-map-2 DONE (map 691e80790e pushed, MAPBAKE+SCENERYED PASS); the 3 deform jobs running
-- queue: deform-podwhy, deform-podbless, deform-skisdef (* A0 REDS): RUNNING HERE in order, one lane, since 10:53Z
-ws734-on-n (31c4099769): STOPPED for the release, re-runs from its start after the 3 above
+- running job: deform-podwhy HERE, then stolwhy, podbless, skisdef
+- last progress: 10:55Z the release's deform jobs in one lane
+- queue: deform-podwhy (ee5872e172): RUNNING HERE
+deform-stolwhy (407f6900bc): next, same lane
+deform-podbless (35df9a3a05): then
+deform-skisdef (1800667885): then
+ws734-on2-n (* A0 REDS: 2476dec95a, claude/ci/ws734-tip-2; replaces ws734-on-n, which is NOT re-run): after the 4 deform jobs
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -182,6 +185,7 @@ ws734-on-n (31c4099769): STOPPED for the release, re-runs from its start after t
 - c28-4 (* A0 REDS, the release count; ceaa830eee; 07:16-10:25Z 28 Dec): REDS C28 4 DONE 57 PASS / 3 FAIL (TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1) / 0 NO VERDICT; DERIVED 3/3 PASS; out 3ed55dcb2
 - ws734-on-n: STOPPED (REDS, for the release) at 10:4xZ after DMGSKIN, DMGWALL PASS; re-runs later
 - turnpads-map-2 (* A0 REDS, URGENT; ef0f48d462; 10:4x-10:46Z 28 Dec): DONE rc 0 - bake exit 0, only the 3 map files committed on aa6d0dc369 (map 691e80790e: jolene_map eaf22f75.png, jolene_proj fcdef9f7.json, map_pack.js; 211 px differ in 2 clusters), logs 2270c3506f; MAPBAKE PASS, SCENERYED PASS; the script's own pushes failed (no credentials in the fresh env -i shell), pushed by hand after COMMITHYGIENE on the commits: PASS (0 findings); claude/ci-results-turnpads-map-1 = 2270c3506f
+- ws734-on-n: REPLACED by ws734-on2-n (* A0 REDS: Game's tip changed; not re-run on 31c40997)
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
