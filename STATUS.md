@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-28T14:34:03Z
-RUNNING: deform-perfrest-a (A0 REDS) since 14:33Z
+2026-12-28T14:47:24Z
+RUNNING: idle
 QUEUE PLACES: 1 deform-perfrest-a RUNNING since 14:34Z (A0 REDS, Deform, 2f4e606f1c, node, alone) / 2 deform-perfrest-b (A0 REDS, Deform, 9db38c841c, node, alone; after perfrest-a) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
