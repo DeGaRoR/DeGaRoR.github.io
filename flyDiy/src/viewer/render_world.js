@@ -10502,6 +10502,28 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     for (let i = 0; i < lakeQuads.length; i++) { const q = lakeQuads[i]; if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) { const sd = drawnLakeSD(x, z); return sd < -1e8 ? true : sd > -10; } }   // (no field: the box, as before)
     return true;
   }
+  // WS-731 THE MIRROR'S LEVEL WITHIN REACH (A0 28 Dec): waterDrawY answers a lake's whole BOX, the first box that holds the spot, and else the sea's plane
+  // wherever the physics' water is within 3 m of 0 - so the chase eye just outside HOME's pond handed the mirror the sea (0) with the aeroplane afloat on
+  // the pond (28.65), and the user's spot by the 306 m lake sat in another lake's box (93.74): the reflection depended on where the flight came from.
+  // waterLevelFor(eye, CG, reach): (1) the water the aeroplane is ON (a lake's drawn water, a 10 m texel of margin; the sea where the ground is under it),
+  // (2) a lake within reach of the eye's spot, (3) of the aeroplane's, (4) the sea under the eye, (5) under the aeroplane; else null (the mirror keeps its
+  // plane, G2830). A lake counts only inside its box AND within reach of the drawn lakes' field (8 bits, 4 m a step: to ~500 m); of the boxes that hold the
+  // spot the level nearest the ground there, never one more than 80 m off it (the field is every lake's: the box and the ground say whose)
+  function lakeNearY(x, z, reach) {
+    const T = world.terrainH ? world.terrainH(x, z) : NaN; let best = null, bd = 80;
+    for (let i = 0; i < lakeQuads.length; i++) { const q = lakeQuads[i]; if (!(x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1)) continue;
+      const sd = drawnLakeSD(x, z); if (!(sd < -1e8 || sd > -reach)) continue;
+      const d = Number.isFinite(T) ? Math.abs(T - q.y) : 0; if (d < bd || (best === null && d <= bd)) { bd = d; best = q.y; } }
+    return best;
+  }
+  const seaAt = (x, z) => { const h = world.waterH ? world.waterH(x, z) : NaN; return Number.isFinite(h) && Math.abs(h) < 3 ? seaPlaneY : null; };
+  function waterLevelFor(ex, ez, cx, cz, reach) {
+    let y = lakeNearY(cx, cz, 10); if (y !== null) return y;
+    if (seaAt(cx, cz) !== null && !(world.terrainH && world.terrainH(cx, cz) > seaPlaneY + 0.5)) return seaPlaneY;
+    y = lakeNearY(ex, ez, reach); if (y !== null) return y;
+    y = lakeNearY(cx, cz, reach); if (y !== null) return y;
+    y = seaAt(ex, ez); return y !== null ? y : seaAt(cx, cz);
+  }
   // G680: the callbacks held while the build was in slices (only a sliced build holds any: a synchronous one runs no
   // .then before it returns), each in a task of its own after the last slice - the cover ring's make, a rock job
   BUILT.done = true;
@@ -10521,7 +10543,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       night: () => { const o = []; for (const [id, L] of KSTAT.night) for (const q of L) o.push(Object.assign({ strip: id }, q)); return o; }, beacons: () => [...KSTAT.beacon.entries()],
       kitStats: () => Object.assign({ parts: KSTAT.parts.size, near: [...KSTAT.near], meshN: !!KSTAT.meshN, meshF: !!KSTAT.meshF, aidsLevel: KSTAT.U.lvl.value, aidsShown: !!(KSTAT.aidsPts && KSTAT.aidsPts.visible) }, KSTAT.stats),
       socks: () => socks.map(s => ({ key: s.key, strip: s.stripId || null, pole: s.pole.slice(), foot: s.foot.slice(), far: !!s.far, yaw: s.st.yaw, V: s.st.V })),
-      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
+      stats: () => { const P = sockKit ? [sockKit.mastNear, sockKit.mastFar, sockKit.fabNear, sockKit.fabFar] : []; return Object.assign({}, KSOCK, { wind: KSOCK.wind.slice(), pools: P.map(q => Object.assign({ name: q.mesh.name, drawn: q.mesh.visible }, q.stats())) }); } }, get envMap() { return envMap; }, get skyDome() { return worldSky; }, exposureNow: () => LE.ex, waterDrawY, overWaterDraw, waterLevelFor, probe, rig: worldRig, ground: groundApi, envAlbedo, treeShadowed, scene, camera, far: FAR, cover: COVER, premises: premisesR, refreshGround, repaintStrips: (box) => repaintStrips(box), townGeoFinish: () => geoStep(0, true), get farLod() { return farLod; },   // (G2063: the far tier's cut and patch cache, for a rig)
     // THE ROLL-OUT SCREEN'S HANDLES (LOADING S3): the ring grown under the
     // overlay, and the payload's settle to wait on (a rejected settle = cones)
     prewarm: (cg, o) => fillApi ? fillApi.prewarm(cg, o) : { phase: 'done', done: true, trees: 'fallback' },

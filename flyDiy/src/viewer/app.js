@@ -25323,8 +25323,9 @@
       // its plane there (water.js mirrorPlane) - crossing a shore used to call mirrorOff() and swap every water pixel
       // between the capture and the probe in one frame
       const cgM = sim.cgPos();
-      let wl = WF.waterDrawY ? WF.waterDrawY(camera.position.x, camera.position.z) : null;
-      if (wl == null && WF.waterDrawY) wl = WF.waterDrawY(cgM[0], cgM[2]);
+      // WS-731 (A0 28 Dec; ?mirreach=0 = before): a lake's level only on its drawn water or within reach of it, the water the aeroplane is on first
+      let wl = WF.waterLevelFor && WATER.mirror.reach ? WF.waterLevelFor(camera.position.x, camera.position.z, cgM[0], cgM[2], WATER.mirror.reachM) : WF.waterDrawY ? WF.waterDrawY(camera.position.x, camera.position.z) : null;
+      if (wl == null && WF.waterDrawY && !(WF.waterLevelFor && WATER.mirror.reach)) wl = WF.waterDrawY(cgM[0], cgM[2]);
       if (wl == null && !WF.waterDrawY && world.waterH) { wl = world.waterH(camera.position.x, camera.position.z); if (!Number.isFinite(wl)) wl = world.waterH(cgM[0], cgM[2]); }
       // MIR-OVER (PERF-LEAD 16 Dec): over the water means over the lake, not inside its bounding box (?mirover=0: the box, as before)
       const wOver = Number.isFinite(wl) && WF.overWaterDraw ? WF.overWaterDraw(camera.position.x, camera.position.z) || WF.overWaterDraw(cgM[0], cgM[2]) : undefined;
