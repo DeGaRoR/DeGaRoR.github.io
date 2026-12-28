@@ -1,7 +1,10 @@
-RUNNING seatcull-2b
+DONE ALL PASS seatcull-2b
 JOB seatcull-2b
 HEAD 7774bbdcb5a4d13d00251442996cf6fd8efdf84d
 node v22.23.5 nproc 4 start 2026-12-28T17:32:57Z
+end 2026-12-28T18:00:48Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CABINFIRST | exit 0 | 1665 s | GATE CABINFIRST: PASS;
 == FAIL rows, word for word
