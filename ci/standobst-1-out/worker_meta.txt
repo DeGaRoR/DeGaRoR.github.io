@@ -1,0 +1,5 @@
+standobst-1 (A0 REDS for Engines - heat; a TIMING job), WORKER-10, its own container, ALONE (nothing else ran beside it), no helper
+ref claude/ci/standobst-1 e67d06998bac7e530a8763da5090ba7687f0187d (+ master and claude/ready/deform-ws681h-1 fetched, read only), HEAD e67d06998bac7e530a8763da5090ba7687f0187d; the repo is a full clone, master fetched
+start 2026-12-28T18:12:45Z; nproc 4; node v22.24.0
+command (repo root): bash ci/standobst/run.sh "$PWD/ci/standobst-1-out" (it adds and removes ../so_A at 4d5ce1961a and ../so_C at 1733560589 itself)
+no verdict here comes from a wall-clock limit (obst.js: its hash and rows); the ms figures are a shared cloud container's, for information
