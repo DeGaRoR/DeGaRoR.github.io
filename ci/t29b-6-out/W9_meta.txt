@@ -1,1 +1,21 @@
-QUEUED 21:56:16Z at [CLOUD] WORKER-9 - it starts when liftoff-13s-d (shards 22-23 left, ~30 min) and liftoff-5's last steps end. TIME NOTE: on this box c28-6's lines 2-8 (the same gates) took 3.6 h alone, so t29b-6 will likely take longer than ~3.2 h; from a ~22:40Z start, 06:30Z leaves ~7.8 h. SOFTGPU will be SKIPPED-BROWSER (node-only rule).
+t29b-6 at [CLOUD] WORKER-9 (own container, no helper, one lane)
+ref: 3da136bf97c80824049a78cbc869491af3f01831 (claude/ci/t29b-count), fresh detached worktree, HEAD 3da136bf97c80824049a78cbc869491af3f01831
+start UTC: 2026-12-28T22:28:33Z
+nproc: 4
+command (repo root): bash ci/t29b/run.sh 6 "$PWD/out-t29b-6"
+SKIPPED-BROWSER: SOFTGPU (it boots the real page in headless Chromium through tools/soft_still.js / playwright; the user's rule: node only) - its list line runs an echo instead, in the worktree only (uncommitted; diff below)
+No end re-run step (this job's order has none).
+TIME NOTE: on this box c28-6's lines 2-8 (the same gates) took 3.6 h alone (SIMWORKER-EDGES 48 min, BOOTLIFT 46, DESTTO 70, SKISEL 25, STRIPWORKER 20, DMGHULL 7), so this list will likely take longer than ~3.2 h.
+diff --git a/ci/t29b/t29b-6.txt b/ci/t29b/t29b-6.txt
+index 64b5401f8b..c14ff12239 100644
+--- a/ci/t29b/t29b-6.txt
++++ b/ci/t29b/t29b-6.txt
+@@ -6,7 +6,7 @@ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+-node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
++echo "SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run"
+ node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHULL
+ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,ENGINELESS,PHONETRIP,STOL,CLOCKBAKE,AUDIO,SNOWFLY,ENGN,SLOPE,STAGES,HOTHIGH,CABINLAMP
+ node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,DMGPOD,GROUNDCEIL,MATLIB,AIDS,FLIGHTQ,ANGLEDLEG,SUBSTEP,HOUSE,CREWSYM,DRAG,HUB
