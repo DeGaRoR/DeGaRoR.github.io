@@ -102,11 +102,15 @@ if (BASE) {
   // one of these that shrinks into it, turns the row red until this list says so.
   const NOFIT = { 4: 'the career C172 on floats: nose 2.5 m (its float bows)', 12: 'the DC-3-alike: 29 m span, 17.2 m tail',
     24: 'the Pawnee: nose 2.3 m', 57: 'the PC-6: nose 3.0 m, tail 7.5 m', 58: 'the PC-6 on Wiplines: nose 3.7 m (its floats), tail 7.5 m',
-    102: 'the Beaver: tail 7.6 m', 106: 'the Spitfire (WIP): nose 2.8 m' };
+    102: 'the Beaver: tail 7.6 m', 106: 'the Spitfire (WIP): nose 2.8 m',
+    // (TAXICLEAR-FEET, 28 Dec: the two big cards that joined the shown set after T2, named for A0 as a finding - no number moved)
+    128: 'the Twin Otter v2: 19.8 m span (half 9.9), tail 12.1 m', 129: 'the Beaver C-IYUK: tail 8.0 m' };
+  // a card joined or left the shown set: the table is REFRESHED by the tool, never hand-typed, and never as the cure for any other red
+  const REFRESH = 'if a card joined/left the shown set: re-run node tools/parked_feet.js --write and name the card in the commit';
   let worst = null, n = 0;
   for (const c of cards) {
     const k = 'list:' + c.n, F = C.GP_PARKED_FOOT[k];
-    if (!check(!!F, '1 ' + k + ' (' + c.name + ') has a footprint row')) continue;
+    if (!check(!!F, '1 ' + k + ' (' + c.name + ') has a footprint row', REFRESH)) continue;
     let r;
     try { r = PF.footOf(C, LB.loadBuild(c.file).spec).raw; } catch (e) { check(false, '1 ' + k + ' (' + c.name + ') loads', String(e && e.message || e).slice(0, 160)); continue; }
     const short = Math.max(r[0] - F[0], r[1] - F[1], r[2] - F[2]);
@@ -119,7 +123,7 @@ if (BASE) {
   }
   check(n === cards.length && n >= 40, '1 the table was checked against ' + n + ' of ' + cards.length + ' default-list cards', worst ? 'tightest ' + worst.k + ' ' + worst.s.toFixed(2) + ' m' : '');
   const extra = Object.keys(C.GP_PARKED_FOOT).filter(k => !cards.some(c => 'list:' + c.n === k));
-  check(!extra.length, '1 the table holds no row for a card the list does not show', extra.join(', '));
+  check(!extra.length, '1 the table holds no row for a card the list does not show', extra.length ? extra.join(', ') + ' - ' + REFRESH : '');
 }
 
 const txt = fs.readFileSync(FX, 'utf8'), REC = JSON.parse(txt);
