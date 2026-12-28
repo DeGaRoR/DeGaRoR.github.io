@@ -397,6 +397,7 @@ const GATES = [
   // the loading screen's brain alone (LOADING S1): the step chain, the
   // readiness aggregator, the watchdogs, in the harness's synchronous shape
   { id: 'BOOT', file: 'test_boot.js', tier: 'core' },
+  { id: 'HBCLEAR', file: '_hbclear_check.js', tier: 'full', timeout: 900_000, wall: 300 },   // WS-775 (A0 28 Dec): the loading screen's lesson never falls on the progress panel (the HP's 1280 x 593: the legend over the ticker); the panel measured (boot_hb --hbPanelH); --selftest the fixed 112 px is red
   // G2251 (MAP-MENU): THE 2-D ISLAND MAP (tools/map_bake.js) - the committed picture and projection re-bake byte for byte,
   // every runway's pixels inside its footprint in the projection (and every footprint drawn), the 2 MB / 4096 px budget;
   // G2435 (MAP-INFRA): + the infrastructure (roads, zones, houses, site footprints, the tramway) against the record, which
