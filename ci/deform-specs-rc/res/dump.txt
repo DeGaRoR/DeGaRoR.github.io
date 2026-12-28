@@ -1,0 +1,2 @@
+errors builds/candidates/stol_cub_showcase.json ["tail: the drawn elevChord 0.664 is outside the flown envelope 0.15–0.65 and flies clamped — the drawn tail is not the flown tail"]
+planes 44 specs 44 missing 0 bytes 1086403
