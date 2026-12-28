@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-27 23:45Z
+# WORKER-2 status, 2026-12-28 00:26Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,7 +10,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
-- **savecyc-1-1**, started 21:03Z: RUNNING savecyc-1-1: sub 7 of 36 started 23:45:53 (budget 6800s); -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six s
+- **savecyc-1-1**, started 21:03Z: RUNNING savecyc-1-1: sub 13 of 36 started 00:26:24 (budget 6800s); -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1219,6 +1219,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 23:22 DONE surfid-2 (88491f084): IDENTITY REAL and SYN IDENTICAL; all 3 NEGs NOT CAUGHT (the mutants ran on their doctored cores and gave identical answers; no ERROR lines); 4 min. glareseat-1 GLARESEAT rows added (f3aae6ea2). savecyc-1-1 RESUMED 23:22 from sub 7 (rerun whole); then savecyc-1-2
 - 23:39 savecyc-1-1 PAUSED again (f2dc7788b) for surfid-3 (A0 priority; ci/surfid3/run.sh read). surfid-3 STARTED 23:39; I read the markers from the answer files myself. NOTE: surfid-2's results branch holds its 5 sid/*.json answer files (59-66 MB each, ~310 MB); surfid-3 leaves them out. A later commit can drop them from the tip, but the history keeps them (no force-push)
 - 23:45 DONE surfid-3 (56070e0dd): IDENTITY REAL and SYN IDENTICAL (boxDecisive 2033); NEG on SYN: tight_cut, shared_shoulders and stale_trig all CAUGHT, and I checked each marker in its answers file myself; INFO on REAL: NOT CAUGHT, as expected. Corrected my surfid-2 reading (its mutants never ran the doctored code); took its answer JSONs off the tip, logs kept (5de3d42a1). savecyc-1-1 RESUMED 23:45 from sub 7
+- 00:26 savecyc-1-1: subs 1 and 7 DONE (6 cards, all STABLE; cessnaMetal (1) also cowl STABLE, 1053 s). Pass 5 (subs 13 and 19) running. ETA: shard 1 about 02:30 UTC, shard 2 about 06:30 UTC
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
