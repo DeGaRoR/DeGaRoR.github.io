@@ -1,4 +1,4 @@
-RESUMED 2026-12-27T23:51:16Z (base reruns) - RUNNING ws546w-1: branch 8fee50c6ff (ws546-world-test-2): 15 PASS / 2 FAIL / 0 NO VERDICT of 17 gates (13 of 13 of the rest run; base reruns next)
+RUNNING ws546w-1: branch 8fee50c6ff (ws546-world-test-2): 15 PASS / 2 FAIL / 0 NO VERDICT of 17 gates (13 of 13 of the rest run; base reruns next)
   RWYKIT re-run on 8fee50c6ff (6e8065ce50 + the gate moved to WS-546's 2-12 deg slope); the 12 not yet run, all on 8fee50c6ff, --jobs=1 each alone, COMMITHYGIENE before the build; EDITFAST, UILAYER, ALTIPORT, ROUTE stand from 6e8065ce50 (26 Dec; the new commit changes only _rwykit_check.js), their base runs on e1957d192a say NEW or same.
 
 == GATE lines, branch 8fee50c6ff (the rest):
@@ -22,16 +22,22 @@ GATE ALTIPORT: FAIL (6)
 GATE ROUTE: FAIL
    (RWYKIT on 6e8065ce50 was FAIL (2 of 53) - the old 2.5-6 deg range, superseded by the run above)
 == GATE lines, base e1957d192a:
-ALTIPORT: pending
+GATE ALTIPORT: FAIL (6)
 ROUTE: pending
 
 == every FAIL row, whole:
-[ALTIPORT @6e8065ce50] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))
-[ALTIPORT @6e8065ce50] FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
-[ALTIPORT @6e8065ce50] FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
-[ALTIPORT @6e8065ce50] FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
-[ALTIPORT @6e8065ce50] FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
-[ALTIPORT @6e8065ce50] FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+[ALTIPORT @6e8065ce50] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))  <- SAME row on base
+[ALTIPORT @6e8065ce50] FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)  <- SAME row on base
+[ALTIPORT @6e8065ce50] FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))  <- SAME row on base
+[ALTIPORT @6e8065ce50] FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))  <- SAME row on base
+[ALTIPORT @6e8065ce50] FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)  <- SAME row on base
+[ALTIPORT @6e8065ce50] FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))  <- SAME row on base
+[ALTIPORT @base e1957d192a] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))
+[ALTIPORT @base e1957d192a] FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+[ALTIPORT @base e1957d192a] FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+[ALTIPORT @base e1957d192a] FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+[ALTIPORT @base e1957d192a] FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
+[ALTIPORT @base e1957d192a] FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
 [ROUTE @6e8065ce50] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
 [ROUTE @6e8065ce50] FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
 [ROUTE @6e8065ce50] FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s

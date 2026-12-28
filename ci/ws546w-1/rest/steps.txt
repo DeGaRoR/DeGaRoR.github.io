@@ -35,3 +35,7 @@
 21:54:10Z base ALTIPORT START
 22:13:04Z PAUSED again for * A0 REDS' deform-ws681a-b ('NOW, A0's first priority'); the branch side is WHOLE (all 13 of the rest run); base ALTIPORT was cut ~24 min in and runs again whole on resume, then base ROUTE
 23:51:16Z RESUMED for the base reruns
+23:51:18Z HEAD base e1957d192a46e09ff299bcc73bb32e49b884e126
+23:51:22Z build base exit 0 HEAD e1957d192a46e09ff299bcc73bb32e49b884e126
+23:51:22Z base ALTIPORT START
+00:17:52Z base ALTIPORT END GATE ALTIPORT: FAIL (6) kills 0
