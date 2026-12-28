@@ -32,6 +32,12 @@ if (!boot) { console.log('no Jolene in this checkout - skipped'); console.log('G
 const PREM = fs.readFileSync(path.join(__dirname, 'fixtures', 'island_jolene.json'), 'utf8');
 const WR = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(boot), premises: PREM, groundRaster: true });
 const W0 = C.makeWorld(0, { island: C.ISLAND_GEN.makeIsland(boot), premises: PREM, groundRaster: false });
+// THE SHARED WORLD (A0 28 Dec: the gate was ~50 min, most of it a fresh island world per run): every flight below runs on WR (a
+// new sim, reset and placed - not a new world); FRESHW(fn) runs fn on a world of its own. Rows 12a / 12b hold that the two give
+// the same bits after the runs before them (the memo, the raster's lazy tiles, the wear scales put back)
+let GC_FRESH = false;
+const gcWorld = () => GC_FRESH ? IN.islandWorld('jolene', { premises: PREM, groundRaster: true }) : WR;
+const FRESHW = fn => { GC_FRESH = true; try { return fn(); } finally { GC_FRESH = false; } };
 verdict(WR.premises.overlay.raster.on && !W0.premises.overlay.raster.on, 'the raster on in one world, off in the other');
 const OFF = fn => { const was = process.env.FLYDIY_GROUNDCEIL; process.env.FLYDIY_GROUNDCEIL = '0'; try { return fn(); } finally { if (was === undefined) delete process.env.FLYDIY_GROUNDCEIL; else process.env.FLYDIY_GROUNDCEIL = was; } };
 let s = 20261226; const rnd = () => { s = (Math.imul(s, 1103515245) + 12345) >>> 0; return s / 4294967296; };
@@ -106,7 +112,7 @@ lap('row 6');
   const def = C.buildGen(C.genMigrateSpec(loadBuild(path.join(__dirname, '..', 'builds', 'cessna172r_2026-11-08.json')).spec));
   const fly = off => {
     const run = () => {
-      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+      const W = gcWorld();
       const a = W.aerodromes.find(q => q.id === 'w15'), site = C.siteOf('w15');
       const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeAtStand(sim, a, site.stand);
       const trace = []; let reads = 0, ap = null; const t = Date.now();
@@ -148,8 +154,8 @@ lap('row 8');
     const run = () => {
       const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
       if (margin !== undefined) def.params.gcMargin = margin;
-      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
-      if (scales) W.setWearScales(scales);
+      const W = gcWorld();
+      W.setWearScales(scales || null);
       const a = W.aerodromes.find(q => q.id === id), site = C.siteOf(id);
       const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
       C.placeAtStand(sim, a, site.stand); C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);
@@ -168,6 +174,7 @@ lap('row 8');
         if (ref && !(Object.is(ref.cg[k * 3], e[0]) && Object.is(ref.cg[k * 3 + 1], e[1]) && Object.is(ref.cg[k * 3 + 2], e[2]))) { off = k; break; }
         if (down >= 0 && k > down + 300) break;
       }
+      if (scales) W.setWearScales(null);   // (the shared world: its scales put back - 12b)
       return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, ms: Date.now() - t, up, down, vUp, vDown, off };
     };
     return mode === 'exact' ? EXACT(run) : run();
@@ -198,6 +205,10 @@ lap('row 8');
   verdict(lowRed === skipCases, `the deliberately low bound (the skip ${LOW} m under the ceiling) leaves the exact flight in ${lowRed} of the ${skipCases} cases whose tyres the skip can reach (the comparison is live)`);
   console.log(`     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: ${zeroRed ? 'leaves it' : 'the same'})`);
   console.log('     (ground reads and ms, the ceiling / the exact ground: ' + timing.join('; ') + ')');
+  // 12b THE SHARED WORLD'S CONTROL, after the worn strip (its wear scales put back): the C172's hop at w15 on the shared world is the
+  // hop on a world of its own, to the bit
+  { const S = hop(c172, 'w15', null), F = FRESHW(() => hop(c172, 'w15', null));
+    verdict(same(S, F), '12b SHARED WORLD: the C172\'s hop at w15 after the worn strip on the shared world, against a world of its own: ' + (same(S, F) ? 'the same bits' : 'DIFFER (frame ' + firstDiff(S, F) + ')')); }
 }
 // ---- 9 THE WEAR'S MARGIN (Astra's review): with the weather's scale at 2.5 and at 0.3 the ceiling still bounds the ground
 lap('row 9');
@@ -244,6 +255,9 @@ lap('row 9');
 //       lake law's, 28_island lakeBed: a later step). (ceilgrid-2, 28 Dec: 11c asked cb_sea for a gain - a lake, named "sea")
 //   11e THE SHORE (A0): at mk_sea and SEA, the Petrel taxiing out of the water onto the beach and the float Cub drifting into the
 //       shore, 900 frames: the exact ground's bits, and the nodes within 0.3 m of the ground
+//   12 THE SHARED WORLD (A0 28 Dec: ~50 min, a fresh island a run): every flight runs on one raster-on world, a new sim each;
+//       (a) after every run, a C172 standing at w17 and the Petrel onto the beach at mk_sea, (b) after the worn strip (its scales
+//       put back) the C172's hop at w15 - each against a world of its own, to the bit
 {
   // 10a
   const cells = [];
@@ -276,7 +290,7 @@ lap('row 9');
   const run = (id, frames, dive, mut, ref) => {
     const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(c172))));
     if (mut !== undefined) def.params.cgCellMut = mut;
-    const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+    const W = gcWorld();
     const a = W.aerodromes.find(q => q.id === id), st = C.siteOf(id);
     const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     C.placeStart(sim, a, st && st.stand ? st.stand : null, W.terrainH, def.refs);
@@ -309,7 +323,7 @@ lap('row 9');
     // 10e: a normal flight at w15 (stand, taxi, take-off, climb) with the grid and without
     const fly = () => {
       const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(c172))));
-      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+      const W = gcWorld();
       const a = W.aerodromes.find(q => q.id === 'w15'), site = C.siteOf('w15');
       const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeAtStand(sim, a, site.stand);
       const ap = C.makePilot(sim, def, W, { style: 'normal' }); ap.setRoute(a, a); ap.departFrom(a, a, site);
@@ -384,7 +398,7 @@ lap('row 9');
       return best; };
     const shore = (spec, id, thr, v0, off) => {
       const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
-      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+      const W = gcWorld();
       const a = W.aerodromes.find(q => q.id === id), st = C.siteOf(id), S = shoreOf(W, a);
       if (!S) return { err: 'no shore within 800 m of ' + id };
       const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
@@ -407,6 +421,10 @@ lap('row 9');
       const X = ENV('FLYDIY_EXACT_GROUND', '1', () => shore(spec, id, thr, v0, off));   // (ceilgrid-4b: against the exact ground alone, 900 frames - A0's ask; the gate passed 3000 s)
       verdict(same(N, X) && N.near < 0.3, `11e ${id}, ${name} (the shore ${N.shore} m from the lane), 900 frames: the bits of the exact ground (${same(N, X) ? "the same" : "DIFFER"}); the nodes came within ${N.near.toFixed(2)} m of the ground (< 0.3: the shore reached); ${N.reads} reads, ${N.ms} / ${X.ms} ms`);
     }
+    // 12a THE SHARED WORLD'S CONTROL, after every run on it (rows 1-11e): a C172 standing at w17 and the Petrel onto the beach at mk_sea on
+    // the shared world, each against a world of its own, to the bit
+    { const S1 = run('w17', 600, false), F1 = FRESHW(() => run('w17', 600, false)), S2 = shore(PETREL, 'mk_sea', 0.33, 0, 35), F2 = FRESHW(() => shore(PETREL, 'mk_sea', 0.33, 0, 35));
+      verdict(same(S1, F1) && !S2.err && same(S2, F2), '12a SHARED WORLD: after every run on it, a C172 standing at w17 (' + (same(S1, F1) ? 'the same bits' : 'DIFFER') + ') and the Petrel onto the beach at mk_sea (' + (S2.err ? S2.err : same(S2, F2) ? 'the same bits' : 'DIFFER') + ') against a world of its own; ' + S1.ms + ' / ' + F1.ms + ' ms'); }
   }
 }
 // ---- 7 the source
