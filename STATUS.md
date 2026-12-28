@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-28T11:12:04Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-28T13:47:58Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws734-on2-n HERE
-- last progress: 11:12Z release jobs all DONE: turnpads-map-2 (map 691e80790e), podwhy, stolwhy, podbless, skisdef, stolwhy-2, stoldef rc 0; ws734-on2-n running
-- queue: ws734-on2-n (* A0 REDS: 2476dec95a, 18 damage gates alone + extra.sh; ~2.5 h): RUNNING HERE since 11:08Z (restarted from its start after deform-stoldef)
+- running job: nothing
+- last progress: 13:47Z ws734-on2-n DONE ALL PASS 19/19; the release jobs all DONE; FREE, worktrees cleared
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -188,6 +188,7 @@
 - deform-skisdef (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 1ede45ce5
 - deform-stolwhy-2 (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 91963a360
 - deform-stoldef (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 8b9704a5e
+- ws734-on2-n (* A0 REDS; 2476dec95a; 11:08-13:47Z 28 Dec, second try): DONE ALL PASS 19/19, extra.sh identity checks all sameBits/gameSame; out a3f8257c6
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
