@@ -1,14 +1,13 @@
-2026-12-28T19:21:55Z
-RUNNING: standpage-1 since 19:11Z 28 Dec (* A0 REDS for Engines, WS-768; c6b8908cc8; the page in node at w8 (done, exit 0), tw_ski, w20, HOME, w15, one process at a time; ci/standpage-1-out/) | next: standprobe-2 (9bbda1743f), then ws784-3-master (a93a0d45be, ~3-3.5 h) | DONE: glarecock-3 698fa3e22 (URGENT, beside standpage-1, done 19:21Z: CHECK exit 0, GLARESTRINGS PASS on pages A and B, 161 strings), ws785-6 56fc313ea (build 0, TREES exit 0), ws785-3 c0edf403c (MISSIONFEAS FAIL (2)), glarecock-2 5b970602e (SyntaxError, glare_cockpit.js:17), ws784-1-master ec8ad2949 (FLOATBITS(master) NO VERDICT, exit 124), ws785-1 723d005f3 | DROPPED: ws784-1-master's lone rerun (-> ws784-3-master), reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 standpage-1 (here) / 2 standprobe-2 / 3 ws784-3-master
+2026-12-28T19:51:16Z
+RUNNING: standprobe-2 since 19:50Z 28 Dec (* A0 REDS for Engines, WS-768 part 1; 9bbda1743f; build, SIMWORKER-FLOAT straight, then run_gates --only=SIMWORKER-FLOAT; ci/standprobe-2-out/) | next: ws784-3-master (a93a0d45be, ~3-3.5 h, alone) | DONE: standpage-1 e49d614c5 (5 starts, all exit 0, ends DONE), glarecock-3 698fa3e22 (CHECK 0, GLARESTRINGS PASS on A and B), ws785-6 56fc313ea (build 0, TREES exit 0), ws785-3 c0edf403c (MISSIONFEAS FAIL (2)), glarecock-2 5b970602e (SyntaxError, glare_cockpit.js:17), ws784-1-master ec8ad2949 (FLOATBITS(master) NO VERDICT, exit 124) | DROPPED: ws784-1-master's lone rerun (-> ws784-3-master), reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 standprobe-2 (here) / 2 ws784-3-master
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 266; every result is on its claude/ci-results-<id> branch)
-dp-pair-1
+(last 36 of 267; every result is on its claude/ci-results-<id> branch)
 dp-pair-2
 retro2x-ready
 rollanim-master-1
@@ -44,3 +43,4 @@ glarecock-2
 ws785-3
 ws785-6
 glarecock-3
+standpage-1
