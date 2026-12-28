@@ -5,3 +5,4 @@ build W rc 0 00:15:13 solver 6925aa871e965befed273646f7ea39a2c4c9089e
   careful base rc 0 00:18:56
   careful W rc 0 00:21:22
   referee done 00:27:17
+  eqv base 1/4 rc 0 00:38:28 67 lines
