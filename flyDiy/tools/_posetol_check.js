@@ -17,6 +17,9 @@
 //               POSE-LIST (WS-771 part 2, A0 28 Dec): the other lists' items too (struts, gear legs, control surfaces, floats,
 //               tail parts: POSE_TOL.S.lst), each decided on its own inputs against the ones it wrote with; row 1 holds them
 //               to the same bound (every drawn mesh is compared), row 4 forces them with ?posetol=0. --build dc3: the big twin;
+//   1 SEAMS     (A0 28 Dec) two meshes that share an edge keep their buffers on different pictures: the gap between their
+//               coincident vertices (within 1 mm on the first frame, up to 30000 pairs) against the exact page's, <= 1/4 px a
+//               side (0.5 px) + the floors; the negative control must open one;
 //   NEGATIVE CONTROL  a last taxi on the game page with window.FLYDIY_POSE_TOLX = 30 (the tolerance widened past its bound) must
 //               break row 1's bound (two pages, not three: a page in node boots in ~6 min).
 // The pages are the page in node (tools/_page_node.js, a seeded Math.random, a virtual clock), inline (?simw=0: one sim, the
@@ -49,8 +52,8 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
     '2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit\'s included)');
   ok(/function poseTolX\(\) \{ const k = typeof window !== 'undefined' \? \+window\.FLYDIY_POSE_TOLX : 0; return k > 1 \? k : 1; \}/.test(src),
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
-  ok(/const POSE_LIST_OFF = typeof window !== 'undefined' && \/\[\?&\]poselist=0/.test(src) && (src.match(/!rigForce && !POSE_LIST_OFF && /g) || []).length >= 5,
-    '4 POSE-LIST: every other list keeps an item only when the rigs may (rigForce: ?posetol=0, held, dmg, net, a break...) and not with ?poselist=0');
+  ok(/const POSE_LIST_OFF = typeof window !== 'undefined' && \/\[\?&\]poselist=0/.test(src) && (src.match(/!listForce && !POSE_LIST_OFF && /g) || []).length >= 5 && /listForce = !!rigWhy && rigWhy !== 'net';/.test(src),
+    '4 POSE-LIST: every other list keeps an item only when the rigs may (listForce: ?posetol=0, held, dmg, a break...; the 1 s net at the floor) and not with ?poselist=0');
 }
 
 async function open(tag, query, pre) {
@@ -102,6 +105,26 @@ async function open(tag, query, pre) {
       if (forced) { if (d > R.forcedMaxM) R.forcedMaxM = d; if (d > FLOORS + 1e-6) R.forcedOver++; }
       if (neg && d > bound + 1e-6) R.negOver++; if (neg && px > R.negMaxPx) R.negMaxPx = px;
     }
+    // SEAMS (A0 28 Dec, WS-771 part 2): two meshes that share an edge (a strip and its rib, a strut and its fitting) keep their
+    // buffers on different pictures, so the gap BETWEEN them is checked too, not only each against the exact page: the pairs of
+    // vertices of two different meshes that stand within 1 mm of each other on the first frame (the reference page's), every
+    // frame the game page's gap less the reference's, in pixels at that point. Bound: 1/4 px each side (0.5 px) + the floors
+    if (!T.seams) { const H = new Map(), P = []; const q = v => Math.round(v * 1000);
+      for (let k = 0; k < MR.length && P.length < 30000; k++) { const a = MR[k].geometry.attributes.position.array, M = MR[k].matrixWorld.elements;
+        for (let i = 0; i + 2 < a.length && P.length < 30000; i += 3) { const x = a[i], y = a[i + 1], z = a[i + 2];
+          const wx = M[0] * x + M[4] * y + M[8] * z + M[12], wy = M[1] * x + M[5] * y + M[9] * z + M[13], wz = M[2] * x + M[6] * y + M[10] * z + M[14];
+          const key = q(wx) + ',' + q(wy) + ',' + q(wz), h = H.get(key);
+          if (h === undefined) H.set(key, k * 1e7 + i); else if (Math.floor(h / 1e7) !== k) P.push([Math.floor(h / 1e7), h % 1e7, k, i]); } }
+      T.seams = P; T.seamMax = 0; T.seamOver = 0; T.seamW = null; }
+    { const wp = (m, i) => { const a = m.geometry.attributes.position.array, M = m.matrixWorld.elements, x = a[i], y = a[i + 1], z = a[i + 2];
+        return [M[0] * x + M[4] * y + M[8] * z + M[12], M[1] * x + M[5] * y + M[9] * z + M[13], M[2] * x + M[6] * y + M[10] * z + M[14]]; };
+      const gap = (L, p) => { const A = wp(L[p[0]], p[1]), B = wp(L[p[2]], p[3]); return [Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), A]; };
+      for (const p of T.seams) { if (!MG[p[0]] || !MG[p[2]] || p[1] + 2 >= MG[p[0]].geometry.attributes.position.array.length || p[3] + 2 >= MG[p[2]].geometry.attributes.position.array.length) continue;
+        const [g, A] = gap(MG, p), [r] = gap(MR, p), ex = g - r; if (!(ex > 0)) continue;
+        const dm = Math.max(Math.hypot(A[0] - e.x, A[1] - e.y, A[2] - e.z), 0.05), mpp = h > 0 ? rad / h * dm : 0, px = mpp > 0 ? (ex - 2 * FLOORS) / mpp : 0;
+        if (neg) { if (mpp > 0 && ex > 2 * PX * mpp + 2 * FLOORS + 1e-6) T.seamNeg = (T.seamNeg || 0) + 1; continue; }
+        if (px > T.seamMax) T.seamMax = px;
+        if (mpp > 0 && ex > 2 * PX * mpp + 2 * FLOORS + 1e-6) { T.seamOver++; if (!T.seamW || px > T.seamW.px) T.seamW = { px: +px.toFixed(3), mm: +(ex * 1000).toFixed(3), phase: T.phase, why, frame: T.frames }; } } }
     if (forced) R.forced++;
   }
   all((n, w, fp) => { w.FLYDIY_SKINBREAK = true; w.FLYDIY_WRECK = true; fp.setManual(true); fp.camMode('orbit'); fp.camSet(2.4, 0.25, 9); });
@@ -140,6 +163,8 @@ async function open(tag, query, pre) {
   ok(seen.skipped > 0 && seen.rigS > 0, 'SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)', 'kept ' + seen.skipped + ' frames, ' + seen.rigS + ' rigs');
   for (const ph of ['taxi', 'cockpit', 'back to orbit', 'hard landing']) { const R = T.rows[ph] || {}; ok(R.n > 0 && !R.over && !R.shape, '1 ' + ph + ': every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)', R.overW ? JSON.stringify(R.overW) : (R.n || 0) + ' frames, ' + ((R.maxPx || 0).toFixed(3)) + ' px'); }
   ok(skipPx > 0 && skipPx <= PX + 1e-9, '1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)', skipPx && skipPx.toFixed(3) + ' px');
+  ok(T.seams && T.seams.length > 0 && T.seamOver === 0, '1 SEAMS: no edge two meshes share opens past 1/4 px a side (0.5 px + the floors) against the exact page', (T.seams ? T.seams.length : 0) + ' pairs, largest ' + (T.seamMax || 0).toFixed(3) + ' px' + (T.seamW ? ', worst ' + JSON.stringify(T.seamW) : ''));
+  ok((T.seamNeg || 0) > 0, 'NEGATIVE CONTROL (seams): the tolerance widened x30 opens a seam past its bound (the seam row can see one)', (T.seamNeg || 0) + ' pair-frames over');
   ok(dmgN > 0 && st && st.broken > 0, '2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)', 'dmg frames ' + dmgN + ', broken ' + (st && st.broken));
   { let over = 0; for (const [ph, R] of Object.entries(T.rows)) if (ph !== 'negative') over += R.forcedOver; ok(over === 0, '2/3 every forced frame (dmg, held, net) within the two floors of the exact pose', over + ' mesh-frames over'); }
   for (const ph of ['pause', 'photo']) { const R = T.rows[ph] || {}; ok(R.n > 0 && (R.why.held || 0) >= 25, '3 ' + ph + ': its frames are held (forced exact)', JSON.stringify(R.why || {})); }

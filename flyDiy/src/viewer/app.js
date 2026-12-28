@@ -5657,7 +5657,7 @@
   // since it last WROTE - its own inputs against the ones it wrote with (never the last frame's: the error cannot creep),
   // bounded from above - is under the FRAME's tolerance (1/4 px at the aeroplane's nearest point: these rows are kept in their parts' own frames, so
   // rigTolOf's per-rig box in the group's frame would not be theirs; the frame's is never over any of their own).
-  // Forced as the rigs are (rigForce: the structure, a break on the page, the 1 s net, ?posetol=0, the garage, held, dmg,
+  // Forced as the rigs are (listForce: the structure, a break on the page, ?posetol=0, the garage, held, dmg - the 1 s net only to the floor,
   // FLYDIY_POSE_PERMESH = false); ?poselist=0 writes every item as before, for an A/B. The rods (linkRigs) and a steered
   // float are written as before. Read-outs: POSE_TOL.S.lst ({ list: [written, kept] }, per item per posed frame).
   const POSE_LIST_OFF = typeof window !== 'undefined' && /[?&]poselist=0(?:&|$)/.test((window.location && window.location.search) || '');
@@ -5925,7 +5925,7 @@
     // the stand and the taxi alike, paused or not). The rows run now when a node has moved more than 0.3 mm or a
     // control more than 1e-4 since the pose last APPLIED (the generated skin's rule, above); the wheels, the engine
     // units, the cockpit's controls and the castor (object transforms) are posed every frame as before.
-    let still = false, stillN = false, linkOnly = false, rigTol = 0, rigForce = true;   // (WS-596: the per-mesh decision's tolerance and its force)
+    let still = false, stillN = false, linkOnly = false, rigTol = 0, rigForce = true, listForce = true;   // (WS-596: the per-mesh decision's tolerance and its force)
     { const n3 = sim.n * 3, P = model._poseNG;
       const nb = (P && P.nb.length === n3) ? P.cur : new Float64Array(n3);
       genNodeBody(sim, nb);
@@ -5945,7 +5945,9 @@
       // (the rigs' structure only - the water rudder's pedal state in `same` moves every autopilot frame and is the float rigs' input, not the skin's)
       const rigStruct = !!P && P.nb.length === n3 && P.gain === gain && rows.every((a, i) => a === P.rows[i]);
       rigTol = tolS; const rigWhy = !rigStruct ? 'struct' : BRK.recs.length > 0 ? 'break' : window.FLYDIY_POSE_PERMESH === false ? 'switch' : /^(net|off|garage|held|dmg)$/.test(String(poseTolS.why || '')) ? String(poseTolS.why) : '';
-      rigForce = !!rigWhy; if (rigWhy) { const F = poseTolS.rigF || (poseTolS.rigF = {}); F[rigWhy] = (F[rigWhy] || 0) + 1; }
+      // (POSE-LIST: listForce is rigForce without the 1 s net - on a net frame the lists keep each item to the floor, 0.3 mm,
+      // instead of writing every item in one picture: no spike a second, and an item that moved past the floor is written)
+      rigForce = !!rigWhy; listForce = !!rigWhy && rigWhy !== 'net'; if (rigWhy) { const F = poseTolS.rigF || (poseTolS.rigF = {}); F[rigWhy] = (F[rigWhy] || 0) + 1; }
       const structOk = same; let linkSame = true;   // (TWIN-OTTER PERF: the links apart from the nodes - a link-only frame below)
       if (same) for (const k in link) if (Math.abs((link[k] || 0) - (P.link[k] || 0)) > 1e-4) { linkSame = false; break; }
       same = same && linkSame;
@@ -6146,9 +6148,9 @@
       // POSE-LIST: a vertex moves g x (w x its member's foot-tip travel + (1 - w) x its pin's)
       { const fd = lstFlat(s, 'D', D), fp = DP ? lstFlat(s, 'P', DP) : null, C = s._lc || (s._lc = {});
         if (C.w === undefined) { let a = 0, a1 = 0; for (let i = 0; i < W.length; i++) { a = Math.max(a, Math.abs(W[i])); a1 = Math.max(a1, Math.abs(1 - W[i])); } C.w = a; C.w1 = a1; }
-        if (!rigForce && !POSE_LIST_OFF && s._lw && s._lw.g === g &&
+        if (!listForce && !POSE_LIST_OFF && s._lw && s._lw.g === g &&
             lstKeep(s, 'strut', Math.abs(g) * (C.w * lstGap(fd, s._lw.D) + (fp ? C.w1 * lstGap(fp, s._lw.P) : 0)), rigTol)) continue;
-        if (!(s._lw && s._lw.g === g) || rigForce || POSE_LIST_OFF) lstCount('strut', false);
+        if (!(s._lw && s._lw.g === g) || listForce || POSE_LIST_OFF) lstCount('strut', false);
         lstPut(s, 'D', fd); if (fp) lstPut(s, 'P', fp); s._lw.g = g; }
       for (let i = 0; i < W.length; i++) {
         const d = D[M2[i]] || D[0], t = g * W[i];
@@ -6170,8 +6172,8 @@
       // POSE-LIST: a vertex moves its weight x the node's travel
       { const fd = lstFlat(s, 'D', [[ddx, ddy, ddz]]), C = s._lc || (s._lc = {});
         if (C.w === undefined) { let a = 0; for (let i = 0; i < W.length; i++) a = Math.max(a, Math.abs(W[i])); C.w = a; }
-        if (!rigForce && !POSE_LIST_OFF && s._lw && lstKeep(s, 'stretch', C.w * lstGap(fd, s._lw.D), rigTol)) continue;
-        if (!s._lw || rigForce || POSE_LIST_OFF) lstCount('stretch', false);
+        if (!listForce && !POSE_LIST_OFF && s._lw && lstKeep(s, 'stretch', C.w * lstGap(fd, s._lw.D), rigTol)) continue;
+        if (!s._lw || listForce || POSE_LIST_OFF) lstCount('stretch', false);
         lstPut(s, 'D', fd); }
       for (let i = 0; i < W.length; i++) {
         p2[i * 3] = b[i * 3] + W[i] * ddx;
@@ -6225,7 +6227,7 @@
         if (!C.b) { C.b = [0, 0, 0]; for (let i = 0; i < b.length; i += 3) for (let j = 0; j < 3; j++) C.b[j] = Math.max(C.b[j], Math.abs(b[i + j])); }
         const rt = C.rt || (C.rt = new Float64Array(12)); for (let i = 0; i < 9; i++) rt[i] = R9[i]; rt[9] = tx; rt[10] = ty; rt[11] = tz;
         const Wl = s._lw;
-        if (!rigForce && !POSE_LIST_OFF && Wl && Wl.R && Wl.g === gS) {
+        if (!listForce && !POSE_LIST_OFF && Wl && Wl.R && Wl.g === gS) {
           let mv = 0; const o = Wl.R;
           for (let c = 0; c < 3; c++) { let v = Math.abs(rt[9 + c] - o[9 + c]); for (let j = 0; j < 3; j++) v += Math.abs(rt[c * 3 + j] - o[c * 3 + j]) * C.b[j]; if (v > mv) mv = v; }
           if (flexS) mv += Math.abs(gS) * rigWF(s) * Math.max(lstGap(dlS.P, Wl.P), lstGap(dlS.N, Wl.N));
@@ -6264,8 +6266,8 @@
       // POSE-LIST (a float without a steered blade): a vertex moves its barycentric weights' sum x the corners' travel
       if (!r.rud) { const fd = lstFlat(r, 'D', N4), C = r._lc || (r._lc = {});
         if (C.l === undefined) { let m = 0; for (let i = 0; i + 3 < lam.length; i += 4) m = Math.max(m, Math.abs(lam[i]) + Math.abs(lam[i + 1]) + Math.abs(lam[i + 2]) + Math.abs(lam[i + 3])); C.l = m; }
-        if (!rigForce && !POSE_LIST_OFF && r._lw && lstKeep(r, 'float', C.l * lstGap(fd, r._lw.D), rigTol)) continue;
-        if (!r._lw || rigForce || POSE_LIST_OFF) lstCount('float', false);
+        if (!listForce && !POSE_LIST_OFF && r._lw && lstKeep(r, 'float', C.l * lstGap(fd, r._lw.D), rigTol)) continue;
+        if (!r._lw || listForce || POSE_LIST_OFF) lstCount('float', false);
         lstPut(r, 'D', fd); }
       if (r.rud) {
         // G451: the blade's pose in the part's rest frame — steered by the
@@ -6311,8 +6313,8 @@
       if (brkWhole(r)) continue;                                  // G1818
       const d = anchorDelta(r), p2 = r.posAttr.array, b = r.base;
       // POSE-LIST: the whole part moves the anchor's travel
-      if (!rigForce && !POSE_LIST_OFF && r._lw && lstKeep(r, 'anchor', lstGap(d, r._lw.A), rigTol)) continue;
-      if (!r._lw || rigForce || POSE_LIST_OFF) lstCount('anchor', false);
+      if (!listForce && !POSE_LIST_OFF && r._lw && lstKeep(r, 'anchor', lstGap(d, r._lw.A), rigTol)) continue;
+      if (!r._lw || listForce || POSE_LIST_OFF) lstCount('anchor', false);
       lstPut(r, 'A', d);
       for (let i = 0; i < b.length; i += 3) { p2[i] = b[i] + d[0]; p2[i + 1] = b[i + 1] + d[1]; p2[i + 2] = b[i + 2] + d[2]; }
       r.posAttr.needsUpdate = true;
