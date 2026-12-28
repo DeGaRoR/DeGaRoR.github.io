@@ -1,0 +1,4 @@
+JOB meshpool-5 (* A0 REDS for World-rocks, round 5); out claude/ci-results-meshpool-5, ci/meshpool-5-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
+start 2026-12-28T14:53:46Z; RUNNING
+fresh detached worktree at 82c80edf67915fd05d4fbd2f63eecd5cebc4d9c9 (claude/ci/meshpool-5), HEAD ; from its root: bash ci/meshpool-5/run.sh $PWD/out-meshpool-5 (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
