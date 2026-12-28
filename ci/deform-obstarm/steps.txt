@@ -4,3 +4,4 @@ base build rc 0 21:19:15 solver 5631555007
   eqv base 0/4 rc 0 21:36:56 113 lines
   eqv base 3/4 rc 0 21:48:56 111 lines
   eqv base 2/4 rc 0 21:50:03 113 lines
+cand build rc 0 21:50:46 solver ea40bea9b0
