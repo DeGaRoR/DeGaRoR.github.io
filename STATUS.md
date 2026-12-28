@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T14:33:21Z (UTC)
+- updated: 2026-12-28T14:42:11Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: crash-1 (Engines, a timing measurement, ALONE)
-- last progress: 2026-12-28T14:33:21Z drawcut1-b DONE; crash-1 starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T14:42:11Z crash-1 ended; standing by
 
 ## Queue (in order)
 RUNNING: crash-1 (* A0 REDS for Engines: e2a5af5e4b, live vs WS-681 LEAN 00b93f32f8, the C172 and DC-3 dives A B A B, ALONE, ~30-60 min; a measurement, no verdict) -> then STANDING BY for A0's next job.
