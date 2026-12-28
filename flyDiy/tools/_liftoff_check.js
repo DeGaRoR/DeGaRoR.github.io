@@ -43,9 +43,9 @@ const POH15 = { C172: 514 };   // the C172S POH's take-off distance over 50 ft (
 
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 const defs = {};
-const defOf = f => defs[f] || (defs[f] = C.buildGen(C.genMigrateSpec(LB.loadBuild(path.join(FD, f)).spec)));
+const defOf = (f, patch) => { const key = f + (patch ? '#' + patch.name : ''); if (defs[key]) return defs[key]; const sp = C.genMigrateSpec(LB.loadBuild(path.join(FD, f)).spec); if (patch) patch(sp); return (defs[key] = C.buildGen(sp)); };
 
-function fly(card, id, wind, old) {
+function fly(card, id, wind, old, patch) {
   const prev = process.env.FLYDIY_LIFTOFF;
   if (old) process.env.FLYDIY_LIFTOFF = 'old'; else delete process.env.FLYDIY_LIFTOFF;
   try {
@@ -53,7 +53,7 @@ function fly(card, id, wind, old) {
     if (!a) return { err: 'no aerodrome ' + id };
     const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
     W.setWeather({ wind: { base: [-uz * wind, 0, ux * wind], gust: wind ? 1 : 0, refH: 10 } });
-    const def = defOf(card), site = C.siteOf(a.id);
+    const def = defOf(card, patch), site = C.siteOf(a.id);
     let sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     if (site && site.stand) C.placeAtStand(sim, a, site.stand); else C.placeAtAerodrome(sim, a);
     C.seatOnGround(sim, (x, z) => W.terrainH(x, z), def.refs);
@@ -90,7 +90,7 @@ function fly(card, id, wind, old) {
     const dep = ap.report.dep || {}, P = dep.plan || {};
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff/.test(q.code)).map(q => q.code + ': ' + (q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said };
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how };
   } finally { if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
 
@@ -98,6 +98,25 @@ const fails = [];
 const line = (r) => r.err ? r.err : (r.mode || '-') + (r.k ? ' k ' + r.k : '') + (r.vr ? ' Vr ' + r.vr : '') +
   (r.lift ? ' | off at ' + r.lift.V.toFixed(1) + ' m/s' + (r.vsF ? ' (' + (r.lift.V / r.vsF).toFixed(2) + ' Vs)' : '') + ' in ' + Math.round(r.lift.al) + ' m, 15 m in ' + (r.d15 != null ? Math.round(r.d15) + ' m' : '-') : ' | not airborne') +
   ' | ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.touch ? ' | TOUCH ' + JSON.stringify(r.touch) : '') + (r.fall ? ' | FALL ' + JSON.stringify(r.fall) : '') + (r.lvl ? ' | LEVEL ' + JSON.stringify(r.lvl) : '');
+
+// --mine (A0 28 Dec, not a gate row): the C172 at the mine strip (mn_strip, 250 m of gravel) light (half fuel, no baggage), as saved,
+// and full (baggage to the C172R's 1111 kg gross), calm: the plan's numbers (the run left from the pose, the 1.25 / 1.4 / STOL runs,
+// the STOL reserve, what is missing) and the flight
+if (process.argv.includes('--mine')) {
+  const C172 = 'builds/cessna172r_2026-11-08.json';
+  const m0 = (() => { const d = defOf(C172), s = C.makeSim(d, W); s.reset(0); return s.totalM; })();
+  const LOADS = [
+    ['light', sp => { if (sp.fuel && sp.fuel.litres > 0) sp.fuel.litres *= 0.5; if (sp.cabin) sp.cabin.baggage = 0; }],
+    ['as saved', null],
+    ['full', sp => { if (sp.cabin) sp.cabin.baggage = (+sp.cabin.baggage || 0) + Math.max(0, 1111 - m0); }]];
+  for (const [nm, p] of LOADS) {
+    if (p) Object.defineProperty(p, 'name', { value: nm });
+    const r = fly(C172, 'mn_strip', 0, false, p);
+    console.log('  C172 mn_strip ' + nm + ': ' + r.mass + ' kg, pose ' + r.how + ' | plan ' + JSON.stringify(r.plan || {}) + ' | ' + line(r) + (r.said && r.said.length ? ' | ' + r.said.join(' / ') : ''));
+  }
+  console.log('GATE LIFTOFF (mine): DONE');
+  process.exit(0);
+}
 
 if (SELF) {
   const r = fly('builds/cessna172r_2026-11-08.json', 'w9', 0, true);

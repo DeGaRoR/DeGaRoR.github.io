@@ -612,6 +612,25 @@ function makePilot(sim, def, world, opts) {
   // reserve — the SAME arithmetic the roll rejects with, so the planner and
   // the judge never disagree
   const runNeeded = () => ST.needK * (0.85 * (A.TORun ?? 500) + stopDist(A.VRot || 18) + reserveOf());
+  // LIFTOFF-HOLD / STOL-TO (28 Dec): THE TAKE-OFF RUN TO A SPEED, from (x, z) along tD with `left` m of strip ahead - the hold's own
+  // arithmetic (PILOT-GONOGO): 0.85 of the sheet's run, the ground speed squared over the sheet's Vr, the surface under the strip and
+  // the grade to the end of the run against the datum grass. One law for the roll's plan (toPlan), the hold's backtrack and the skip
+  const toRunFn = (x, z, tD, left, hw, fr) => {
+    const SH_ = sheetOf(), toRun = SH_ && SH_.TORun, vr0 = A.VRot || 18;
+    const rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(fr.surface)]) || null, crrS = rowS ? rowS[0] : CRR;
+    const grS = left > 20 ? (groundH(x + tD[0] * left, z + tD[1] * left) - groundH(x, z)) / left : 0;
+    const twS = 0.7 * T0W, kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
+    return V => (toRun > 0 ? 0.85 * toRun : 0) * clamp(((V - hw) / vr0) ** 2, 0.1, 6) * kS;
+  };
+  const vsAtFlap = f => { const FS_ = def.params.flaps; return VPROFILE.climbSpeeds(sheetOf(), A, { stallK: 1, flap: f, flapLdg: FS_ ? (FS_.ldg ?? 1) : 1 }).Vs; };
+  // ...and A0's (28 Dec): "a short-field take-off starts at the very end of the strip, as any pilot would" - the normal take-off (1.25 Vs
+  // in the take-off flap) fits the strip ahead less the field's reserve? No: the backtrack to the end (HOLD) and the skip's pose there
+  // (lineupPose), nose wheels too. The wind along the run counts (sim.out's); the obstacles do not move the start
+  const normalFits = (x, z, tD, left, fr) => {
+    const FS_ = def.params.flaps, o = sim.out || {};
+    const hw = -((o.windX || 0) * tD[0] + (o.windZ || 0) * tD[1]);
+    return toRunFn(x, z, tD, left, hw, fr)(TO_K.normal * vsAtFlap(FS_ ? (FS_.to ?? 0) : 0)) <= left - (fr.altiport ? 0 : reserveOf());
+  };
   // STRIP-LANE: a strip whose aerodrome carries `micro` (chaos > 0, DIRT-STRIP's bumps and stones) - its turns are made on
   // the centreline, in the rolled band (planDeparture, TAXI's pivots, LINEUP)
   // ALTI-ROUGH (the user's bumps on tw_ski 0.2, afb-0220-b2, 17 Nov; A0: 'the turn on the spot on Skyline's apron is the user's own altiport
@@ -892,6 +911,7 @@ function makePilot(sim, def, world, opts) {
   // below), and the lift-off holds its attitude and climbs - G2125's level run-up in ground effect is gone. Land aeroplanes only.
   // FLYDIY_LIFTOFF=old (node env, or a global) flies the old law, for comparisons only
   const TO_K = { normal: 1.25, plenty: 1.4, stol: 1.1 };
+  const TO_STOL_RESV = 0.10;   // the STOL take-off's reserve, a share of its own run (A0 28 Dec; toPlan)
   const TO_OBST_CLR = 5;   // the climb-out's clearance over what stands past the strip's end (terrain, trees, houses), m
   const LIFTOFF_OLD = typeof FLYDIY_LIFTOFF === 'string' ? FLYDIY_LIFTOFF === 'old'
                     : (typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_LIFTOFF === 'old');
@@ -2556,12 +2576,14 @@ function makePilot(sim, def, world, opts) {
       // condition to the letter (an altiport's top always, with 8 m; not in deep snow when the run fits - A0-SKIS), so the skip lands
       // where the taxi ends
       const topQ = (q, how, tD) => {
-        if (!trike && !sim.hydro && (from.len || 1100) < 300 && tD) {
+        // (STOL-TO 28 Dec: ...and HOLD's new backtrack, any aeroplane on wheels on any strip whose normal take-off does not fit ahead)
+        const btQ = !LIFTOFF_OLD && !sim.hydro && !!tD && !normalFits(q[0], q[1], tD, from.len - ((q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2), from);
+        if (btQ || (!trike && !sim.hydro && (from.len || 1100) < 300 && tD)) {
           const spot = pivRoom(), behind = (q[0] - from.x) * tD[0] + (q[1] - from.z) * tD[1] + from.len / 2, left = from.len - behind;
           const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
           const cS = world && world.surface ? world.surface(q[0], q[1]) : -1;
           const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
-          if ((fitTO > left || (from.altiport && !deepS)) && behind - spot >= (from.altiport ? 8 : 20))
+          if ((btQ || fitTO > left || (from.altiport && !deepS)) && behind - spot >= (from.altiport ? 8 : 20))
             return [[from.x - tD[0] * (from.len / 2 - spot), from.z - tD[1] * (from.len / 2 - spot)], 'backtrack'];
         }
         return [q, how];
@@ -3161,15 +3183,11 @@ function makePilot(sim, def, world, opts) {
     //   'refuse'  the STOL run does not fit the strip itself either: no roll, said with the metres missing (obstacles alone never
     //             refuse - DARE: it tries, the climb-out's own laws take the rest)
     const toPlan = (left, stolD) => {
-      const SH_ = sheetOf(), toRun = SH_ && SH_.TORun, fr = ap.route.from, vr0 = A.VRot || 18;
-      const ldg = FS ? (FS.ldg ?? 1) : 1;
-      const vsF = f => VPROFILE.climbSpeeds(SH, A, { stallK: 1, flap: f, flapLdg: ldg }).Vs;
+      const fr = ap.route.from, ldg = FS ? (FS.ldg ?? 1) : 1;
+      const vsF = vsAtFlap;
       const tD = ap.takeoffDir || [F.ux * ap.dirX, F.uz * ap.dirX];
       const hw = -((o_.windX || 0) * tD[0] + (o_.windZ || 0) * tD[1]);
-      const rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(fr.surface)]) || null, crrS = rowS ? rowS[0] : CRR;
-      const grS = left > 20 ? (groundH(cg[0] + tD[0] * left, cg[2] + tD[1] * left) - groundH(cg[0], cg[2])) / left : 0;
-      const twS = 0.7 * T0W, kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
-      const run = V => (toRun > 0 ? 0.85 * toRun : 0) * clamp(((V - hw) / vr0) ** 2, 0.1, 6) * kS;
+      const run = toRunFn(cg[0], cg[2], tD, left, hw, fr);
       const room = left - (fr.altiport ? 0 : reserveOf());
       let obst = Infinity;
       depNeed(TO_OBST_CLR, 1500);
@@ -3186,8 +3204,12 @@ function makePilot(sim, def, world, opts) {
                   n125: Math.round(n125), n14: Math.round(n14), nStol: Math.round(nS), vsTO: Math.round(vsT * 10) / 10, vsStol: Math.round(vsS * 10) / 10 };
       if (!stolD && n14 + n125 <= allow) return Object.assign(P, { mode: 'plenty', k: TO_K.plenty, flap: fT, vr: TO_K.plenty * vsT });
       if (!stolD && n125 <= allow) return Object.assign(P, { mode: 'normal', k: TO_K.normal, flap: fT, vr: TO_K.normal * vsT });
-      if (stolD || nS <= room) return Object.assign(P, { mode: 'stol', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS });
-      return Object.assign(P, { mode: 'refuse', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS, missing: Math.round(nS - room) });
+      // THE STOL RESERVE (A0 28 Dec: "~200 m needed of 250 m is a take-off in my eyes, with a reserve of about 10 % of the run ...
+      // no accelerate-stop margin in STOL; the check before the roll is the safety"): the STOL run and a tenth of it fit the strip
+      // ahead - not the field's reserve (80 m from 300 m, falling with the square of the length: 55.6 m on 250 m), not the stop
+      P.stolResv = Math.round(TO_STOL_RESV * nS);
+      if (stolD || nS * (1 + TO_STOL_RESV) <= left) return Object.assign(P, { mode: 'stol', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS });
+      return Object.assign(P, { mode: 'refuse', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS, missing: Math.round(nS * (1 + TO_STOL_RESV) - left) });
     };
     const steerK = SV.steerK, groundAil = SV.groundAil;
     const groundSteer = () => { tailUpNow = SV.groundSteer(thRest, F); };
@@ -4763,7 +4785,7 @@ function makePilot(sim, def, world, opts) {
         const dist = Math.hypot(ddx, ddz) || 1e-9;
         pubN = 'TAXI POINT'; pubX = ap.taxiTgt[0]; pubZ = ap.taxiTgt[1];
         // G1938: the point BEHIND the aeroplane (a backtrack from where the landing stopped) is turned to on the spot
-        if (!trike && isFinite(RgMin) && ((ap.route.from.len || 1100) < 300 || stripRoughOf(ap.route.from)) && (piv || (Math.abs(e) > 1.4 && Vg < 3 && dist > 3 * RgMin))) {
+        if ((!trike || ap.holdBack) && isFinite(RgMin) && ((ap.route.from.len || 1100) < 300 || stripRoughOf(ap.route.from) || ap.holdBack) && (piv || (Math.abs(e) > 1.4 && Vg < 3 && dist > 3 * RgMin))) {
           if (!piv) { piv = { hdg: Math.atan2(ddz, ddx), j: 0, t0: ap.t, thr: 0 }; if (!pivSaid) { pivSaid = true; say('pivot', 'the taxi point is behind — turning on the spot'); } }
           setStatus('turning on the spot (the inside brake, full rudder)', [cond('heading to go', Math.round(Math.abs(e) * 57.3), 6, false, 'deg')]);
           if (pivotFly(piv.hdg) || ap.t - piv.t0 > 40) { piv = null; SV.relatch(); }
@@ -4787,7 +4809,7 @@ function makePilot(sim, def, world, opts) {
         // is a turn on the spot, not a circle round the strip's edge
         // G1949: a TRICYCLE on a strip under 300 m pivots whenever it faces away - its nosewheel's own circle (R 4.4 m,
         // 8.8 m of CG excursion) does not fit a narrow strip's half-width, its pivot (4.3 m) does
-        const trikePiv = trike && (ap.route.from.len || 1100) < 300;
+        const trikePiv = trike && ((ap.route.from.len || 1100) < 300 || !!ap.holdBack);   // (STOL-TO 28 Dec: and the backtrack to any strip's end)
         // G2450: THE ROLL ON TO THE END before the turn (planDeparture's ap.pivSpot): along the centreline at a walking
         // pace that falls to 1 m/s over the last metres, then the pivot below
         if (!piv && ap.pivSpot) {
@@ -5015,8 +5037,14 @@ function makePilot(sim, def, world, opts) {
           // 300 m, a taildragger at an altiport's hold with 8 m or more of strip behind it to gain backtracks to the upper end
           // whatever its run needs (lineupPose, the skip, places it there too). A tricycle cannot turn toward a point behind it
           // on a strip this narrow (TAXI's pivot is a taildragger's): its hold stays the graph's - OWED
-          if (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
-              (ap.route.from.len || 1100) < 300 && ap.takeoffDir) {
+          // STOL-TO (A0 28 Dec: "a short-field take-off starts at the very end of the strip, as any pilot would ... for nose wheels too ...
+          // same rule on every strip"): WHERE THE NORMAL TAKE-OFF (1.25 Vs, normalFits) DOES NOT FIT AHEAD OF THE HOLD, ANY AEROPLANE ON
+          // WHEELS BACKTRACKS TO THE END, on any strip - a tricycle turning on the spot (TAXI's pivot, G1949's at the far end: its own
+          // 4.3 m swing, trikePiv) as a taildragger does
+          const btNew = !LIFTOFF_OLD && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro && !!ap.takeoffDir &&
+                        !normalFits(cg[0], cg[2], ap.takeoffDir, left, ap.route.from);
+          if (btNew || (!trike && !ap.holdBack && onStrip && alig > 0.95 && isFinite(RgMin) && !sim.hydro &&
+              (ap.route.from.len || 1100) < 300 && ap.takeoffDir)) {
             const fr = ap.route.from, tD = ap.takeoffDir, spot = pivRoom();
             const behind = (cg[0] - fr.x) * tD[0] + (cg[2] - fr.z) * tD[1] + fr.len / 2;   // the strip behind the aeroplane
             const fitTO = 0.85 * (A.TORun ?? 500) + reserveOf();
@@ -5028,12 +5056,13 @@ function makePilot(sim, def, world, opts) {
             // ahead; the backtrack stays where the run does not fit (fitTO > left) and on every firm or packed top
             const cS = world && world.surface ? world.surface(cg[0], cg[2]) : -1;
             const deepS = typeof GROUND_SOFT !== 'undefined' && GROUND_SOFT[cS] && GROUND_SOFT[cS].bull;
-            if ((fitTO > left || (fr.altiport && !deepS)) && behind - spot >= (fr.altiport ? 8 : 20)) {
+            if ((btNew || fitTO > left || (fr.altiport && !deepS)) && behind - spot >= (fr.altiport ? 8 : 20)) {
               ap.holdBack = true; ap.path = null; ap.taxiPath = null; ap.stopAfterLineup = true; holdN = 0;
               const sEnd = fr.len / 2 - spot;
               ap.taxiTgt = [fr.x - tD[0] * sEnd, fr.z - tD[1] * sEnd];
               ap.pivSpot = { x: ap.taxiTgt[0], z: ap.taxiTgt[1], spot, from: Math.round(behind) };
-              say('backtrack', 'the run needs ' + Math.round(fitTO) + ' m, ' + Math.round(left) + ' m ahead of the hold - back along the strip to its end (' + Math.round(behind - spot) + ' m more): the whole strip');
+              say('backtrack', (btNew ? 'the normal take-off does not fit the ' + Math.round(left) + ' m ahead of the hold'
+                                      : 'the run needs ' + Math.round(fitTO) + ' m, ' + Math.round(left) + ' m ahead of the hold') + ' - back along the strip to its end (' + Math.round(behind - spot) + ' m more): the whole strip');
               go('TAXI');
               break;
             }
@@ -5096,7 +5125,7 @@ function makePilot(sim, def, world, opts) {
           // tricycles, the float builds on the water - no validated aeroplane
           // G3914: ...AND OPENS IT SMOOTHLY. A step to full power from rest swings a taildragger of this class past its tailwheel's arc (G3800): the radial card at full tanks broke
           // out 0.8 s into the roll, castoring it steers nothing, and it never left ROLL (900 s, gave up). Over the same 2 s as a profile's ramp the wheel holds and it lifts off at
-          // 15 s (13.9 before G3800). On a short field the brakes hold through the ramp (shortTO below), so it costs no run
+          // 15 s (13.9 before G3800). (P1.C's short-field brake hold through the ramp never held - overwritten by the roll's c.brake = 0 - and is gone, 28 Dec; the STOL technique's hold, STOL-TO, is the one)
           const capR = (!trike && !sim.hydro && STATIC_TW > (A.lineupTW ?? 0.30) && V < (A.VTailUp ?? 0)) ? Math.min(GP.cap, 0.3) : GP.cap;
           if (rollS0 === null) { lineHold = false; lineOkT = 0; thrRoll = Math.min(thrRoll, capR); }
           // GEAR-TAXI a1: ...EVERY TAILDRAGGER ON WHEELS, NOT ONLY OVER T/W 0.30. The Chinook (under it) began its roll at
@@ -5213,7 +5242,10 @@ function makePilot(sim, def, world, opts) {
         const tRun = ap.takeoffDir || [F.ux * ap.dirX, F.uz * ap.dirX];
         const twRun = (o_.windX || 0) * tRun[0] + (o_.windZ || 0) * tRun[1];
         const gsOf = v => Math.max(0, v + twRun);
-        const sd = stopDist(gsOf(V)), resv = reserveOf();   // G531: the field's reserve
+        // G531: the field's reserve. STOL-TO (A0 28 Dec): a STOL take-off's is a tenth of its own run (toPlan's stolResv) - the check
+        // before the roll is the safety; the reject that sees Vr out of reach while a stop still fits stays (DARE)
+        const stolRun = !!(ap.dep && ap.dep.mode === 'stol' && ap.dep.plan && ap.dep.plan.nStol > 0);
+        const sd = stopDist(gsOf(V)), resv = stolRun ? ap.dep.plan.stolResv : reserveOf();
         // THE ACCELERATE-STOP CALL, and V1. While a stop on the strip is still
         // possible (left − sd ≥ reserve) any of five rules rejects, each said
         // with its numbers: the measured acceleration cannot reach Vr in what
@@ -5316,11 +5348,13 @@ function makePilot(sim, def, world, opts) {
           // ...of the run AVAILABLE from where the roll began (a hold sits
           // 110 m in), not of the strip: measured, the 60 % of the strip came
           // 5 m AFTER the point of no stopping on a 990 m run
-          if (!reject && runUsed > ST.rejectFrac * (runUsed + left)) {
+          // (STOL-TO: its run is planned to 1/1.1 of the strip - 91 %: the fraction is the plan's, with half the tenth to spare)
+          const rejF = stolRun ? Math.max(ST.rejectFrac, Math.min(0.95, 1.05 * ap.dep.plan.nStol / Math.max(1, runUsed + left))) : ST.rejectFrac;
+          if (!reject && runUsed > rejF * (runUsed + left)) {
             // G3900 (A0 2 Nov, FLAGSHIP's twin 4-up on the SEA lane): SAY WHY - the lift-off (~1.4 Vr, the comment above) at
             // the acceleration measured, against what is left: more power or less weight
             const dLo = accF > 0.02 ? Math.max(0, (gsOf(1.4 * vr) ** 2 - gsOf(V) ** 2) / (2 * accF)) : Infinity;
-            reject = 'will not reach lift-off in the ' + (sim.hydro ? 'lane' : 'strip') + ': ' + Math.round(runUsed) + ' m used (' + Math.round(ST.rejectFrac * 100) +
+            reject = 'will not reach lift-off in the ' + (sim.hydro ? 'lane' : 'strip') + ': ' + Math.round(runUsed) + ' m used (' + Math.round(rejF * 100) +
                      ' % of the run) still on the ' + (sim.hydro ? 'water' : 'wheels') + ' at V=' + V.toFixed(1) + (V >= vr ? ' past Vr=' + vr.toFixed(1) : ' of Vr=' + vr.toFixed(1)) +
                      ', ' + accF.toFixed(2) + ' m/s^2 - lift-off ~' + (isFinite(dLo) ? Math.round(dLo) + ' m' : 'never') + ' further, ' + Math.round(left) + ' m left' +
                      ' (the sheet says ' + Math.round(A.TORun ?? 0) + ' m) — more power or less weight; dropping it';
@@ -5384,7 +5418,7 @@ function makePilot(sim, def, world, opts) {
         // the rotation: a taildragger's tail-up / three-point schedule, a
         // tricycle's nosewheel up at Vr — every aeroplane rotates
         let vert = 'DE', pitch = 0, deRoll = A.rollDe;
-        const softTO = ap.dep && ap.dep.technique === 'soft', shortTO = ap.dep && ap.dep.technique === 'short';
+        const softTO = ap.dep && ap.dep.technique === 'soft';
         const vrT = softTO ? 0.95 * vr : vr;                   // P1.C soft: unstuck early, into ground effect
         if (rotateTD) {
           vert = 'PITCH';
@@ -5428,12 +5462,10 @@ function makePilot(sim, def, world, opts) {
         SV.IthMaxT = rotating ? (A.rotateIMax ?? 0.30) : 0.15;
         SV.IthGain = rotating ? (A.rotateI ?? 0.8) : null;
         engage('RWY', vert, 'SET', { pitch, de: deRoll, thr: ap.t > 0.5 ? thrRoll : 0 });
-        // P1.C short: the brakes hold the aeroplane until the power is up
-        if (shortTO && V < 1.5 && thrRoll < Math.min(0.98, (V < (A.VTailUp ?? 0) ? GP.cap : 1) - 0.02)) c.brake = A.brakeMax;
         // STOL-TO (the user via A0, 28 Dec: "flaps full on, launch full power with full brakes, wait for the engine to be at max, release
-        // the brakes"): ...AND IN THE STOL TECHNIQUE UNTIL THE FLAP IS SET AND THE ENGINE HAS SPOOLED (1.5 s at the power's top). The roll's
-        // clock waits with it (the rejects' filters judge the run, not the brakes). (Applied after the roll's c.brake = 0 below: the
-        // P1.C hold above is overwritten there - found 28 Dec, left as it is for the other techniques)
+        // the brakes"): THE BRAKES HOLD IN THE STOL TECHNIQUE UNTIL THE FLAP IS SET AND THE ENGINE HAS SPOOLED (1.5 s at the power's top). The roll's
+        // clock waits with it (the rejects' filters judge the run, not the brakes). Applied after the roll's c.brake = 0 below. (P1.C's
+        // short-field hold stood above this and was overwritten there, so it never held: taken out 28 Dec on A0's word - dead code misleads)
         let stolHold = false;
         if (ap.dep && ap.dep.mode === 'stol' && V < 1.5 && rollAirT === 0 && stolSpool >= 0) {
           const pTop = thrRoll >= Math.min(0.98, (V < (A.VTailUp ?? 0) ? GP.cap : 1) - 0.02);
