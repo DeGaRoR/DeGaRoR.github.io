@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 16:40Z
+# WORKER-2 status, 2026-12-28 16:48Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1255,6 +1255,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:16 firstseed-3n STOPPED (REDS: replaced by firstseed-4n): COMMITHYGIENE, build, NEWPLANE, NEWPLANE-BUILDS, BOOT, UISMOKE-PHONE, UISMOKE-PHONEFLY PASS; UISMOKE NO VERDICT, a THROW (RangeError: stack overflow at tick, garage.js:986, through the test's setTimeout); ROUNDTRIP cut; pushed 32b37040d. NEW firstseed-4n (36 gates alone, UISMOKE first; same run.sh) at 392b4f1c1, by passes. Pass 1 STARTED. Then surf3-2 from its start
 - 16:39 DONE firstseed-4n: UISMOKE PASS; JOINPARITY 1 FAIL (the same row as c28-b2's); OPENORDER NO VERDICT (ETIMEDOUT at run_gates' 1800 s cap); BUILD gate PASS (my wrapper had skipped it in pass 1, so I ran it after, built again in a fresh worktree; noted); the other 34 gates and COMMITHYGIENE PASS. NEXT: surf3-2 from its start
 - 16:40 surf3-2 AGAIN from its start (A0: after firstseed-4n), at 8d9588650, 2 parts; part 1 STARTED (the earlier STOPPED run stays in the branch's history at 2da7f6b53)
+- 16:48 surf3-2 part 1 (again) done: the same as before (PROBE RangeError on A and B -> PROBE and NEGs NO VERDICT; TRAJ IDENTICAL 5/5; core restored); part 2 (the gates) WAITS behind openorder-ab; its worktrees kept. NEW openorder-ab (OPENORDER with a 3 h cap on firstseed-4 (A) and on the RC 933949d59 (B); run.sh read) at 6b6a03dab: 2 parts (A, then B), part A STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
