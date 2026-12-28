@@ -1,0 +1,5 @@
+ceilgrid-2 (A0 REDS for Engines - heat; a TIMING job), WORKER-10, its own container, ALONE (nothing else ran beside it), no helper
+ref claude/ci/ceilgrid-2 8d2fd53f6fc9f16977d57c5a93c09071244c3783, HEAD 8d2fd53f6fc9f16977d57c5a93c09071244c3783; the repo is a full clone, master fetched
+start 2026-12-28T18:24:32Z; nproc 4; node v22.24.0
+command (repo root): bash ci/ceilgrid1/run.sh "$PWD/ci/ceilgrid-2-out" (it adds ../cg_A at master 4d5ce1961a itself)
+no verdict here comes from a wall-clock limit (GROUNDCEIL: reads and bits; the sweep: its hash); the ms figures are a shared cloud container's, for information
