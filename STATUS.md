@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T17:32:29Z
+# WORKER-1 status, 2026-12-28T18:12:12Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -66,6 +66,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - defmap-2f  ref=495f899b4ba12159e4816af80febec1d209fc6e5
 - rc-p2  ref=5235b034bc8a0af31b3bb81fca3ec485368f0e00
 - modelfree-1  ref=4f0cebea31abb08bebbdf6ed2bf079156affa7bf
+- ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3
+- ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1043,6 +1045,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 17:09Z A0 REDS: bootstall-note-1 DONE ALL PASS (claude/ci-results-bootstall-note-1 850dde5b0, ci/bootstall-note-1-out/ with every log; 5f71322e0, HEAD checked; 17:04-17:08Z, alone): CHECK exit 0; BUILD exit 0; BOOT | exit 0 | GATE BOOT: PASS; COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS; BOOTSTALL | exit 0 | 36 s | GATE BOOTSTALL: PASS; SELFTEST | exit 0 | 194 s | 7 checks, 0 failed, GATE BOOTSTALL: PASS (mutants a / b / c each read red: the timer never armed, other words, never taken away). hbclear-1 started 17:09Z.
 - 17:13Z A0 REDS: hbclear-1 DONE ALL PASS (claude/ci-results-hbclear-1 821dcaab2, ci/hbclear-1-out/ incl. the 6 shots/*.jpg - real + mutant at 1280x593, 1366x768, 1920x1080; a5cc93412, HEAD checked; 17:08-17:09Z, alone): CHECK exit 0; COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS; HBCLEAR | exit 0 | 12 s | GATE HBCLEAR: PASS; SELFTEST | exit 0 | 16 s | 5 checks, 0 failed, GATE HBCLEAR: PASS (the fixed 112 px reads red at 1280 x 593). eyewing-p2 started 17:10Z.
 - 17:32Z A0 REDS: eyewing-p2 DROPPED on its owner's word, stopped cleanly 17:31Z (its eye_wing.js node, pid 4850, and its Chrome; nothing else touched) and pushed (claude/ci-results-eyewing-p2 e2691d7b5: summary.txt, eye.txt, build.txt, pics/): BUILD exit 0; EYE stopped mid-run, 1 of 3 pages done: EYEPIC c172 cockpit, picture eye_c172.png; EYEPIC c172-lowwing FAIL page_rig: not flying after 8 Go presses, the cover up 96 s; chinook-stol was still loading (the world's pictures, 80 s) when stopped. xraylate-1 started 17:32Z; then firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1. ws734-off-c / on2-c: both already DONE today (37597a907, 16e781344) - I will re-run them after modelfree-1 unless you say they are not needed.
+- 18:12Z A0 REDS: xraylate-1 PARTIAL (pushed after each gate to claude/ci-results-xraylate-1; 67e78f885, HEAD checked; started 17:32Z, alone): COMMITHYGIENE PASS; BUILD exit 0; BOOT PASS; XRAYLATE | exit 0 | 750 s | GATE XRAYLATE: PASS; GARAGEBUGS-PAGE | exit 0 | 326 s | GATE GARAGEBUGS-PAGE: PASS; BOOTLIFT running since 17:50Z (22 min so far: node children, the --child under run then --child diag, the latter at 8.2 GB RSS, no OOM kill yet). Then firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1 -> ws734-off-c / ws734-on2-c re-runs (same refs as this morning; queued since you list them again).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
