@@ -158,7 +158,7 @@ function fly(card, id, wind, old, patch, mid) {
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const back = (ap.report.verdicts || []).some(q => q.code === 'backtrack');
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff|takeoff-way/.test(q.code)).map(q => q.code + ': ' + (q.note || q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft, prof, maxPitDeg: isFinite(maxPit) ? +(maxPit * 57.3).toFixed(1) : null, minVs: isFinite(minV) && vsF ? +(minV / vsF).toFixed(2) : null };
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC, way: wayTxt, back, rollLeft, prof, maxPitDeg: isFinite(maxPit) ? +(maxPit * 57.3).toFixed(1) : null, minVs: isFinite(minV) && vsF ? +(minV / vsF).toFixed(2) : null, minV: isFinite(minV) ? +minV.toFixed(1) : null };
   } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
     if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
@@ -229,7 +229,7 @@ if (process.argv.includes('--plateau')) {
 // second touches of liftoff-13 (Jodel w9, Beaver w14, PC-6 tw_ski) read frame by frame
 const TRACE = (process.argv.find(q => q.startsWith('--trace=')) || '').slice(8);
 if (TRACE) {
-  const PL = PLANES.concat([['PC-6', 'builds/pc6_drafting_2026-11-11.json']]);
+  const PL = PLANES.concat([['PC-6', 'builds/candidates/pc6_drafting_2026-11-11.json']]);
   for (const one of TRACE.split(',')) {
     const [nm, id, wn] = one.split(':'), card = (PL.find(p => p[0] === nm) || [])[1];
     if (!card) { console.log('  no plane ' + nm); continue; }
@@ -249,10 +249,14 @@ if (TRACE) {
 // law against the new: the height 100 / 200 / 300 m past the lift-off, 15 m at, the highest nose angle and the lowest V / Vs in the
 // first 30 s airborne (Vs in the take-off flap: the flaps come up later, so the margin is read early), any second touch, the end
 if (process.argv.includes('--profile')) {
-  const PP = [['C172', 'builds/cessna172r_2026-11-08.json'], ['Cub', 'builds/cub_2026-09-20_corrected.json'], ['DC-3', 'builds/dc3_2026-10.json'], ['PC-6', 'builds/pc6_drafting_2026-11-11.json']];
+  const PP = [['C172', 'builds/cessna172r_2026-11-08.json'], ['Cub', 'builds/cub_2026-09-20_corrected.json'], ['DC-3', 'builds/candidates/dc3_2026-10.json'], ['PC-6', 'builds/candidates/pc6_drafting_2026-11-11.json']];
   console.log('  plane strip law | mode, lift-off V/Vs at m | h +100 / +200 / +300 m | 15 m at | max nose | min V/Vs | touch | end');
-  for (const [nm, card] of PP) for (const id of ['HOME', 'w9', 'w15']) for (const old of [true, false]) {
+  // (the new law first: the old law plans nothing, so its V / Vs is read against the new law's take-off Vs on the same strip; the
+  // end is the phase the climb handed over to - CROSSWIND = the circuit's first turn reached, the normal end)
+  let vsN = null;
+  for (const [nm, card] of PP) for (const id of ['HOME', 'w9', 'w15']) for (const old of [false, true]) {
     const r = fly(card, id, 0, old);
+    if (!old) vsN = r.vsF || null; else if (!r.vsF && vsN) { r.vsF = vsN; if (r.minV != null) r.minVs = +(r.minV / vsN).toFixed(2); }
     const p = r.prof || {};
     console.log('  ' + nm + ' ' + id + ' ' + (old ? 'old' : 'new') + ' | ' + (r.err ? r.err : (r.mode || '-') + ', ' + (r.lift ? (r.vsF ? (r.lift.V / r.vsF).toFixed(2) : '-') + ' Vs at ' + Math.round(r.lift.al) + ' m' : 'not airborne') +
                 ' | ' + [100, 200, 300].map(k => p[k] != null ? p[k] + ' m' : '-').join(' / ') + ' | ' + (r.d15 != null && r.lift ? Math.round(r.d15 - r.lift.al) + ' m past' : '-') +
