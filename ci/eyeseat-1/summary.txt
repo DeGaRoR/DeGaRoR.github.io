@@ -9,3 +9,5 @@ EYESEAT {"build":"builds/candidates/dc3_2026-10.json","A":{"mode":"cockpit","loc
 EYESEAT {"build":"builds/candidates/camel_2026-10.json","A":{"mode":"cockpit","local":[-1.528,0.646,0],"cgDist":0.603},"occ":true,"C":{"clear":29,"of":300,"blockers":["out:Mesh<Group:o1.00 x173 (e.g. out:Mesh<Group:o1.00@0.34)","out:Mesh<Mesh:t1.00 x74 (e.g. out:Mesh<Mesh:t1.00@0.36)","out:craftStill<Group:o1.00 x13 (e.g. out:craftStill<Group:o1.00@0.76)","out:propDisc<Group:t1.00 x5 (e.g. out:pro
 exit 0
 json: tmp_eye_seat.json tmp_eye_seat_camel_2026-10.json tmp_eye_seat_cessna172r_2026-11-08.json tmp_eye_seat_cub_2026-09-20_corrected.json tmp_eye_seat_dc3_2026-10.json tmp_eye_seat_twin_otter_v2_2026-12-24.json 
+
+== WORKER-5: this is the SECOND run, from its start at 12:37Z (the first was stopped ~12:1xZ for c28-9c: stopped_run/, not a result). During it eye_seat.js's processes were FROZEN with SIGSTOP twice for the short release job glare2-c (12:47-12:51Z and ~12:52-12:55Z, frozen_note.txt) - a reading with no timing; it ended with exit 0 and all 5 aeroplanes (cub, cessna172r, twin_otter_v2, dc3, camel) in tmp_eye_seat.json + one tmp_eye_seat_<plane>.json each.
