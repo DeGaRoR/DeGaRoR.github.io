@@ -1,2 +1,3 @@
 20:36:34 fresh detached worktree /workspace/wt-bootlift-hard-2 HEAD d05c0ff46107b0a2f7705375df49f63ab6082345; out: claude/ci-results-bootlift-hard-2, files under ci/bootlift-hard-2-out/
 20:36:34 cmd from the root: bash ci/bootlift-hard-2/run.sh "$PWD/out-bootlift-hard-2" (read first with gates.txt: COMMITHYGIENE, build never committed, then its gates.txt each alone --jobs=1, as skipmat-1g's run.sh word for word)
+21:08:44 run.sh exit 0; tracked source changed after (built files aside): 0
