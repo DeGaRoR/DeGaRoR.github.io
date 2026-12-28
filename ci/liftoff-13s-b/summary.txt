@@ -1,1 +1,4 @@
-RUNNING liftoff-13s-b (* A0 REDS) on WORKER-4 since 19:51Z, alone; its out lands in ci/liftoff-13s-b-out/
+RUNNING liftoff-13s-b on WORKER-4, 19:51Z; run.sh's summary so far:
+liftoff-13s HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 shards 6 7 8 9 10 11
+RUNNING liftoff-13s
+BUILD | exit 0
