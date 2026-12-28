@@ -6856,6 +6856,7 @@ function makePilot(sim, def, world, opts) {
           // part is a taxi, given its own time (120 s) past the flight's budget
           if (flatRoll) { ap.budget = Math.max(ap.budget || 0, ap.t + 120); say('slope', 'stopped on a ' + (Math.abs(gGrade) * 100).toFixed(1) + ' % grade — rolling ' + Math.round(flatRoll.d) + ' m on to the level part'); break; }
           ap.report.outcome = ap.report.outcome || 'completed';
+          if (DBGT) DBGT('rollout-stop', { arrive: ap.arrive, to: ap.route && ap.route.to && ap.route.to.id, from: ap.route && ap.route.from && ap.route.from.id, landing: ap.report.landing || null, cg: [Math.round(cg[0]), Math.round(cg[2])] });
           go(ap.arrive && !(ap.report.landing && ap.report.landing.onStrip === false) && planTaxiIn(cg, nose) ? 'TAXI' : 'STOPPED');   // TAXI-HOME
         }
         break;
