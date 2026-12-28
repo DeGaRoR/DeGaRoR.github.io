@@ -4,3 +4,4 @@ CABIN | exit 0 | 1 s | GATE CABIN: PASS;
 SWAY | exit 0 | 0 s | GATE SWAY: PASS;
 STAGES | exit 0 | 173 s | GATE STAGES: PASS;
 PREMISES | exit 0 | 79 s | GATE PREMISES: PASS;
+PARKED | exit 0 | 476 s | GATE PARKED: PASS;
