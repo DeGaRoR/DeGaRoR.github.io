@@ -1,0 +1,28 @@
+=== GLARESEAT ===
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+ok   S1 the module: from the seat no raycast and no glow, none with the glare off, the rays from outside | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts
+ok   S1 ?glareray=old: master's rays from the seat and with the glare off | outside 60 casts glow 0.98; seat 60 casts glow 1.00; outside again 60; glare off 60 casts
+ok   S2 the module without the GLARE-SEAT line fails S1 | outside 60 casts glow 0.98; seat 60 casts glow 1.00; outside again 60; glare off 60 casts
+ok   S3 app.js hands the glare seat: !inShed && cam.mode === 'cockpit'
+ok   S4 cub_2026-09-20_corrected in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     cub_2026-09-20_corrected: from the seat master's ray found the light clear in 2 of 300 directions over the view (1 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 cessna172r_2026-11-08 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     cessna172r_2026-11-08: from the seat master's ray found the light clear in 0 of 300 directions over the view (0 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 twin_otter_v2_2026-12-24 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     twin_otter_v2_2026-12-24: from the seat master's ray found the light clear in 1 of 300 directions over the view (0 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 dc3_2026-10 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     dc3_2026-10: from the seat master's ray found the light clear in 0 of 300 directions over the view (0 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+ok   S4 camel_2026-10 in the cockpit every glare update says seat and no ray is cast; in the chase none says seat | cockpit 30/30 seat, 0 casts; chase 0/30 seat, 0 casts
+     camel_2026-10: from the seat master's ray found the light clear in 30 of 300 directions over the view (10 %) - where the glare could have shown before
+     (page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0))
+GATE GLARESEAT: PASS
+
+──────── summary ────────
+GLARESEAT PASS  1173.5 s
+total           1173.5 s
+
+BATTERY: PASS
