@@ -10081,6 +10081,7 @@
     curKey = key;
     if (model) {
       if (window.CABIN_FAR) CABIN_FAR.drop(model);
+      if (window.ENGINE_FAR) ENGINE_FAR.drop(model);
       craft.remove(model.grp);
       // G2400 (FREIGHT-STRAP): the strapped load's group is not the model's to give back (fsSync hangs it on the new one)
       try { if (FST.flight && FST.flight.parent) FST.flight.parent.remove(FST.flight); } catch (e) {}
@@ -22965,7 +22966,9 @@
   // the panel one texture, the low seats, the pedals, throttle and stick or yoke still models); whole again in the cockpit,
   // in the shed, and from a broken or lastingly bent member round the cabin until the repair. No gauge is drawn then; GAUGECULL, below, works whenever the whole cabin is the one drawn outside.
   const cabinToDef = v => wreckToDef()(v);
-  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); } }   // made under the roll-out's screen (~0.15 s)
+  const engFarEye = new THREE.Vector3();   // A1 ENGINE-FAR: the eye in the world (the camera may ride a parent)
+  function cabinReady() { if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen) { CABIN_FAR.ready(THREE, model); cabinWarm(); }
+    if (window.ENGINE_FAR && !PHONE_FLY && model && !model.gen) ENGINE_FAR.ready(THREE, model); }   // A1 ENGINE-FAR: after the cabin's (its live cabin is no occluder)   // made under the roll-out's screen (~0.15 s)
   // (A0 ASSIST, 19 Dec, GATE LINKFRAME 12: its material is a new copy of the dials', so the link guard left its first draw out - and the
   // whole cabin was hidden that same frame: one frame of flight with no cabin at all. Compiled here, still under the screen, the craft in
   // the world as the frame will find it; the program is the dials' own, already linked.
@@ -22982,6 +22985,9 @@
     if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
     const D = inGarage ? null : dmgNow();
     CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
+    // A1 ENGINE-FAR (* Garage 28 Dec, src/viewer/engine_far.js): the engine meshes no eye outside can see behind the closed
+    // cowl are not drawn outside the cockpit view; whole in the cockpit, the shed, with any damage, the eye inside the nose
+    if (window.ENGINE_FAR) ENGINE_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, camera.getWorldPosition(engFarEye));
   }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
