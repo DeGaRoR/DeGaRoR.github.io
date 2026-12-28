@@ -1,1 +1,7 @@
-RUNNING plantslice-3 (WORKER-6) since 2026-12-28T13:22:03Z
+RUNNING plantslice-3
+JOB plantslice-3
+HEAD df92f28c59a29de80312ba07027b30996edd542d
+node v22.24.0 nproc 4 start 2026-12-28T13:22:05Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
