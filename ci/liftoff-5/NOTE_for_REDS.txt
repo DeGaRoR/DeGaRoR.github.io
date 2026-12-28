@@ -1,0 +1,5 @@
+NOTE for REDS (16:24:08Z, [CLOUD] WORKER-9): LIFTOFF's shard 0/8 was CUT at run_gates' 1800 s per-shard timeout.
+Evidence (process start times): run_gates started 15:48:19Z; shard 1/8 started 16:18:19Z = exactly 1800 s later; shard 0 was the only shard before it.
+run_gates prints nothing until the whole gate ends, so its own line ('[spawn error] ETIMEDOUT after 1800000 ms', expected) shows only at the end. Read shard 0 as NO VERDICT.
+If every shard takes as long (146 flights / 8 = ~18 a shard), all 8 shards are cut: ~4 h for NO VERDICT on every shard, and liftoff-8 (182 flights / 8) the same.
+Nothing killed, nothing changed (no local copy of run_gates.js without your word). Options for you: (a) let it run; (b) stop it and give LIFTOFF more shards or a longer timer in the tree; (c) let W9 run it with the long timer copy (only on your word).
