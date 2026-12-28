@@ -1265,6 +1265,11 @@ const WATER = (() => {
     //     reads a capture through the capture's own view-projection (uWMirrorVP), so a kept one stays in place; the ripples are the
     //     water's shader's (perturb), at every frame. Low over the water one frame's move is over the limit: every frame, as today
     //   lean (?mirlean=1): a lake's / a bay's capture above leanAgl m leaves the cover ring and the grass out, as the sea ring's does
+    // THE YIELD (tree 2; A0 28 Dec, the 83-100 ms pictures = a refresh on a shadow / scene spike): with pace, a refresh due on a busy picture waits, at most
+    // yieldMax pictures, only while the eye stays within yieldK x pace's own limit (standing, slow); moving, the mirror refreshes every picture (the user's rule)
+    // and the OTHER jobs give way (Perf's spreader). Busy = window.FRAME_BUSY.any (Perf, tree 2) or, until it exists, the big sun map redrawn this picture
+    // (render_world SHADOW_RATE: worldUpdate runs before the mirror). ?miryield=0 = before; ?miryield=2 = also moving, one picture (OFF: the user sees a video first)
+    yield: true, yieldMove: false, yieldK: 2, yieldMax: 2, yieldN: 0, yielded: 0,
     pace: false, paceK: 0.005, paceMax: 4, paceN: 0, kept: 0, lean: false, leanAgl: 150, leaned: 0,
     // own (?mirown=1; PERF-LEAD, 10 Dec 2026; ON BY DEFAULT ON A REAL PAGE since 14 Dec - A0 on the WS-280 films: no visible lake lost its
     // reflection, the floatplane's identical, HOME's taxi 239 -> 0 captures; app.js sets it, ?mirdots=0 or ?mirown=0 turns it off; the node page keeps it off): a capture only for the water that can read it - THE WATER
@@ -1351,6 +1356,7 @@ const WATER = (() => {
     { const en = /[?&]mirrorevery=([0-9]+)(?:&|$)/.exec(S); if (en && +en[1] >= 1) MIR.everyN = Math.min(8, +en[1]);   // MIRROR EVERY N
       const ek = /[?&]mirfollow=([0-9.]+)(?:&|$)/.exec(S); if (ek) MIR.everyK = Math.max(0, Math.min(1, +ek[1])); }
     { const li = /[?&]mirlakein=([0-9.]+)(?:&|$)/.exec(S); if (li && +li[1] > 0) { MIR.lakeIn = Math.min(MIR.ringIn, +li[1]); MIR.lakeInQ = true; } }
+    { const y = (/[?&]miryield=([012])(?:&|$)/.exec(S) || [])[1]; if (y != null) { MIR.yield = y !== '0'; MIR.yieldMove = y === '2'; } }   // THE YIELD (tree 2)
     MIR.lean = /[?&]mirlean=1(?:&|$)/.test(S); MIR.dots = /[?&]mirdots=1(?:&|$)/.test(S); MIR.own = MIR.dots || /[?&]mirown=1(?:&|$)/.test(S); }
   let DOTS_PROG = null;   // (the grid's test is in the water's program only on a page that wants it: resolved at the first water material, after app.js's
   // real-page default - 14 Dec - set MIR.dots; null until then reads as off)
@@ -1650,6 +1656,10 @@ const WATER = (() => {
     if (!part && live && MIR.pace && MIR.last && MIR.rt) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
       if (++MIR.paceN < MIR.paceMax && moved <= eyeAgl * MIR.paceK && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05) { U.uWMirror4.value.x = wK; MIR.kept++; return false; }
+      // THE YIELD (tree 2, A0 28 Dec): a refresh due on a BUSY picture (mirrorBusy) waits, at most yieldMax pictures, only where pace keeps - the eye within
+      // yieldK x pace's own limit, inside the guard band, on the same water. Moving (each picture's move past that) it captures every picture: the user's rule
+      if (MIR.yield && MIR.yieldN < (MIR.yieldMove ? 1 : MIR.yieldMax) && turned <= 0.8 * (L.margin || 0) && Math.abs(waterY - L.wy) <= 0.05
+          && moved <= (MIR.yieldMove ? MIR.jumpM : MIR.yieldK * eyeAgl * MIR.paceK) && mirrorBusy()) { MIR.yieldN++; MIR.yielded++; U.uWMirror4.value.x = wK; return false; }
     }
     if (!due && MIR.last) {
       const L = MIR.last, moved = Math.hypot(pos.x - L.x, pos.y - L.y, pos.z - L.z), turned = 2 * Math.acos(Math.min(1, Math.abs(q.x * L.qx + q.y * L.qy + q.z * L.qz + q.w * L.qw)));
@@ -1840,9 +1850,16 @@ const WATER = (() => {
     return true;
   }
   const size0 = renderer => renderer.getDrawingBufferSize ? renderer.getDrawingBufferSize(mirrorTmp.v2 || (mirrorTmp.v2 = U.uWRes.value.clone())) : { x: 1920, y: 1080 };
+  // mirrorBusy(): is this picture a busy one (THE YIELD)? Perf's FRAME_BUSY.any (tree 2: set by the jobs themselves before the mirror's turn) where it
+  // exists; until then the big sun map, which worldUpdate (before the mirror) flagged for this picture's main render - PLANT-CALM's own signal
+  function mirrorBusy() {
+    const W = typeof window !== 'undefined' ? window : null; if (!W) return false;
+    const FB = W.FRAME_BUSY; if (FB && typeof FB.any === 'boolean') return FB.any;
+    const sun = W.WORLD && W.WORLD.sun; return !!(W.SHADOW_RATE && sun && sun.shadow && sun.shadow.needsUpdate);
+  }
   // mirrorShow(P, pos, wK, size): the capture P is whole - it goes on the water, its texture, its matrix and its plane together
   function mirrorShow(P, pos, wK, size) { const mc = MIR.cam;
-    MIR.captures++; MIR.paceN = 0; MIR.last = P.last; MIR.lastT = MIR.t; MIR.on = true; MIR.shown = MIR.rt;
+    MIR.captures++; MIR.paceN = 0; MIR.yieldN = 0; MIR.last = P.last; MIR.lastT = MIR.t; MIR.on = true; MIR.shown = MIR.rt;
     U.uWMirror.value = MIR.rt.texture;
     U.uWMirrorVP.value.multiplyMatrices(mc.projectionMatrix, mc.matrixWorldInverse); (MIR.vp || (MIR.vp = U.uWMirrorVP.value.clone())).copy(U.uWMirrorVP.value);
     U.uWMirror4.value.set(wK, MIR.perturb, MIR.lod, P.last.wy);   // x: the mirror's WEIGHT (G522, the altitude fade; ?mirown: coming in); w: the mirror's plane, which the slope's walk needs (G460.11.9)
