@@ -1,0 +1,10 @@
+  BAD C172 w8 along+3: [-hdg (down 0.0 %)] stol k 1.1 Vr 24 | off at 22.2 m/s (1.02 Vs) in 236 m, 15 m in 509 m | CROSSWIND | TOUCH {"t":0.7,"V":22.8} | over the tops: record 1.3 m (at 351), canopy map 1.3 m (at 351) | stol-takeoff: short-field take-off: the normal run (386 m at 1.25 Vs) does not fit the 304 m it may use - full flap, full power on the brakes, off at 24.0 m/s (1.1 Vs), 218 m of run
+  BAD Cub mn_strip along+3: [+hdg (down 0.0 %)] stol k 1.1 Vr 15.8 | off at 17.8 m/s (1.23 Vs) in 159 m, 15 m in 417 m | CROSSWIND | FALL {"t":16.1,"h":16.2,"by":0.31} | LEVEL {"t":20.5,"h":15} | over the tops: record 1.7 m (at 170), canopy map -5.9 m (at 243) | stol-takeoff: short-field take-off: the normal run (236 m at 1.25 Vs) does not fit the 188 m it may use - full flap, full power on the brakes, off at 15.8 m/s (1.1 Vs), 167 m of run
+  BAD Jodel w4 calm: [+hdg (down 21.1 %)] normal k 1.25 Vr 22.7 | off at 20.7 m/s (1.14 Vs) in 87 m, 15 m in 627 m | CROSSWIND | FALL {"t":0.6,"h":-14,"by":0.33} | over the tops: record 5.3 m (at 107), canopy map 5.3 m (at 107)
+  FAIL C172 w8 along+3: A. touched again 0.7 s after the lift-off at 22.8 m/s
+  FAIL Cub mn_strip along+3: B. the height fell 0.31 m at 16.2 m, 16.1 s after the lift-off
+  FAIL Cub mn_strip along+3: C. levelled off at 15 m, 20.5 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Jodel w4 calm: B. the height fell 0.33 m at -14 m, 0.6 s after the lift-off
+(619 s) [shard 6/24]
+GATE LIFTOFF: FAIL (4)
+SHARD 6/24: 8 of 191 heavy jobs

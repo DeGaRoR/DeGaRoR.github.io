@@ -1,3 +1,8 @@
 liftoff-13s HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 shards 6 7 8 9 10 11
 RUNNING liftoff-13s
 BUILD | exit 0
+SHARD 6/24 | exit 1 | 618 s | GATE LIFTOFF: FAIL (4) | SHARD 6/24: 8 of 191 heavy jobs
+  [6]   FAIL C172 w8 along+3: A. touched again 0.7 s after the lift-off at 22.8 m/s
+  [6]   FAIL Cub mn_strip along+3: B. the height fell 0.31 m at 16.2 m, 16.1 s after the lift-off
+  [6]   FAIL Cub mn_strip along+3: C. levelled off at 15 m, 20.5 s after the lift-off (under 0.5 m in 4 s)
+  [6]   FAIL Jodel w4 calm: B. the height fell 0.33 m at -14 m, 0.6 s after the lift-off
