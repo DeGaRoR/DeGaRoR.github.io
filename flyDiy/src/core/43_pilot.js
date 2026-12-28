@@ -394,6 +394,7 @@ function pilotCanFly(profile, def, strip, wind, opts) {
 }
 
 function makePilot(sim, def, world, opts) {
+  const DBGT = (typeof process !== 'undefined' && process.env && process.env.FLYDIY_DBG_TAXI) ? (...q) => console.log('[dbg-taxi]', ...q.map(v => typeof v === 'string' ? v : JSON.stringify(v))) : null;   // WS-785 SCRATCH PROBE, never in a ready
   // (SNOW-MUD LADDER, 15 Nov: an aerodrome's weather look (codes 20-22) is planned on its rung NOW - the world's soil - as
   // its wheels will feel it; a fixed code is itself)
   const surfNow = c => (world && typeof world.surfaceNow === 'function' ? world.surfaceNow(+c) : c);
@@ -722,6 +723,7 @@ function makePilot(sim, def, world, opts) {
   // back to the rule the moment the phase changes; wrUp: raised for good this run (the hull labours)
   let wrHold = false, wrUp = false, wrLanded = false;   // wrLanded: G3329, the blades lowered on this landing run
   const go = (ph) => {
+    if (DBGT && ph !== ap.phase && (ph === 'STOPPED' || ph === 'TAXI' || ph === 'ROLLOUT')) DBGT('go', { from: ap.phase, to: ph, t: ap.t, outcome: ap.report.outcome, stack: String(new Error().stack).split('\n').slice(2, 4).map(s => s.trim()) });
     if (ph !== ap.phase) ap.report.phases.push({ t: Math.round(ap.t * 10) / 10, phase: ph });
     // PATIENCE FROM THE TAKE-OFF (Game, the HOME.2 page legs 13 Nov: list:50 w3>HOME taxied 227 s at w3, then 'gave-up,
     // still in ROLLOUT at t=685 s' 210 m short of its stand - departFrom's route budget had been spent on the ground): the
@@ -1457,6 +1459,7 @@ function makePilot(sim, def, world, opts) {
           return isFinite(L) ? sc.score[i] - TAXI_K * L : sc.score[i];
         });
         sc.k = s2[0] >= s2[1] ? 0 : 1;
+        if (DBGT) DBGT('dirAt', { id: a.id, t: ap.t, w, calmTO, score: sc.score, s2, k: sc.k, why: sc.why, taxiLen, u: M.dir.map(D => D.u), reqClimb: M.dir.map(D => D.reqClimb), grade: M.dir.map(D => D.grade) });
         sc.why = sc.why.map((y, i) => { const L = taxiLen[(M.dir[i].u[0] * axx + M.dir[i].u[1] * axz) >= 0 ? 0 : 1]; return isFinite(L) ? (y ? y + ', ' : '') + 'taxi ' + Math.round(L) + ' m' : y; });
       }
       ap.dirWhy = sc.why[sc.k];
@@ -2296,6 +2299,7 @@ function makePilot(sim, def, world, opts) {
   // no pattern, on the water, off the strip): the stop stands where it is, as before
   const planTaxiIn = (cg, nose) => {
     const to = ap.route && ap.route.to;
+    if (DBGT) { const P0 = to ? ap.patOf(to) : null; DBGT('taxiIn', { to: to && to.id, arrive: ap.arrive, hydro: !!sim.hydro, pp: typeof patternPath, cg: [Math.round(cg[0]), Math.round(cg[2])], nose, landing: ap.report && ap.report.landing && { onStrip: ap.report.landing.onStrip }, pat: !!P0, out: P0 && P0.routes && P0.routes.out, kinds: P0 && P0.nodes && P0.nodes.filter(n => n.kind === 'stand' || /^c[01]$/.test(n.id)).map(n => [n.id, n.kind, Math.round(n.x), Math.round(n.z)]) }); }
     if (!to || !ap.arrive || to.id !== ap.arrive.fieldId || sim.hydro || typeof patternPath !== 'function') return false;
     const PAT = ap.patOf(to);
     if (!PAT || !PAT.routes || !PAT.routes.out) return false;
@@ -2311,8 +2315,10 @@ function makePilot(sim, def, world, opts) {
       const q = { ids: ids.slice(0, j + 1).reverse(), d, ahead };
       if (!best || (q.ahead && !best.ahead) || (q.ahead === best.ahead && q.d < best.d)) best = q;
     }
+    if (DBGT) DBGT('taxiIn best', best);
     if (!best) return false;
     ap.path = patternPath(PAT, best.ids, 1.0, [cg[0], cg[2]]);
+    if (DBGT) DBGT('taxiIn path', { n: ap.path && ap.path.pts && ap.path.pts.length, len: ap.path && ap.path.len });
     if (!ap.path || !ap.path.pts || ap.path.pts.length < 2) { ap.path = null; return false; }
     // TAXI-HOME STOP: THE STAND IS A STOP - patternPath gives sStop (pathSpeed's 0.5 m/s^2 slow-down to 1.5 m short of the
     // end, the hold's law) only to a path ending on a hold; the way in ends on the stand, and the Cub reached it at 5.4 m/s,
@@ -2375,6 +2381,7 @@ function makePilot(sim, def, world, opts) {
           if (!ids || !ids.length) return NaN;
           const sb = shortBack(T);   // LAB-BACKTRACK: the way it would be flown
           try { return sb ? patternPath(Object.assign({}, PAT, { nodes: sb.nodes }), sb.ids, 2.0, [cg[0], cg[2]]).len : patternPath(PAT, ids, 2.0, [cg[0], cg[2]]).len; } catch (e) { return NaN; } });
+        if (DBGT) DBGT('depart', { id: from.id, len: from.len, need, out: PAT.routes.out, back: PAT.routes.back, tl, plain: [0, 1].map(T => { const ids = PAT.routes.out[T] || PAT.routes.back[T]; try { return ids && ids.length ? patternPath(PAT, ids, 2.0, [cg[0], cg[2]]).len : null; } catch (e) { return String(e); } }), sb: [0, 1].map(T => { const sb = shortBack(T); return sb ? { dS: sb.dS, ids: sb.ids } : null; }), nodes: PAT.nodes.map(n => [n.id, n.kind, Math.round(n.x), Math.round(n.z)]) });
       }
       t = dirAt(from, enough ? nose[0] : -nose[0], enough ? nose[1] : -nose[1], 'takeoff', tl);
     }
