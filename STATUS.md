@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, free
-- updated: 2026-12-28T04:54:38Z (UTC)
+- updated: 2026-12-28T05:23:40Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nothing
-- last progress: 04:54Z deform-ws681g DONE (identical everywhere; careful shorter); FREE
+- last progress: 05:23Z surfid-4b DONE (MR OK 2/2, NEG low5 caught); FREE
 - queue: engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
@@ -173,6 +173,7 @@
 - ws546w-1 REST (* World · airfields; 8fee50c6ff, base e1957d192a; 17:57Z 27 Dec - 00:32Z 28 Dec, paused 2x): DONE 15 PASS / 2 FAIL of 17 - ALTIPORT FAIL (6), ROUTE FAIL SAME on base row for row; RWYKIT PASS on the fix; out 7b8346087
 - fareach1 (* A0 REDS, airfields; 3eeb03e4cc; 01:16-03:17Z 28 Dec): DONE 40 PASS / 3 FAIL of 43 - TERRAINMATCH, CONTACT, DMGSCAR (2 of 111) SAME rows as master d33acdc92a; COMMITHYGIENE PASS on rerun (shallow-clone first try); 0 OOM; out da948a07f
 - deform-ws681g (* A0 REDS; 164e5292cf; 03:48-04:53Z 28 Dec): DONE - eqv 264/264, referee 17/17, DMGDETERMINISM 12/12 IDENTICAL; ARMLOAD, FLATPOST PASS; careful shorter on G (DC-3 land 5.42 s, T-RUEX land 2.73 s, crash 3.7 s); out d3d16848f
+- surfid-4b (* A0 REDS, Engines; b99e95d607; 05:1x-05:23Z 28 Dec): DONE - MR OK 2/2 sets, NEG low5 CAUGHT, core restored; no FLYDIY env; out ec2f130cc
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
