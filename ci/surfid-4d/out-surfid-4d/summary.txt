@@ -130,3 +130,7 @@ PROF CLIMB 8748.4 ms wasm-function[0] d0776442:1=2259.4 | aeroPass flight_core.j
 PROF CROSSWIND 8264.2 ms wasm-function[0] d0776442:1=2196.4 | aeroPass flight_core.js:21781=1080.8 | substep flight_core.js:23094=833.3 | integrate flight_core.js:22605=538.8 | shapeMatch flight_core.js:18635=334.3 | hyp3 flight_core.js:332=299.9 | rotateRing flight_core.js:18512=252.2 | applyInduction flight_core.js:21300=250.5 | twistGeom flight_core.js:18491=231 | terrainH flight_core.js:5478=201.6 | (garbage collector) :0=142 | extractRotation flight_core.js:18600=126.4
 PROF DOWNWIND 125.5 ms post node:inspector:118=125.5
 low50 at HOME: doctored (0.5 m low) + marker low50
+low50 HOME C172: mut low50 | hash a1ee7f22614954ff (the same as A - the flight did not change)
+GND low50 HOME C172 | parked read 405 (A 405, B 405), DEPART read 405 (A 405, B 405), TAXI read 405 (A 405, B 656), STOP read 405 (A 405, B 405), HOLD read 405 (A 405, B 405), ROLL read 396 (A 396, B 396), LIFTOFF read 1, CLIMB read 0, CROSSWIND read 0, DOWNWIND read 0, BASE read 0, FINAL read 0 | groundMaxRect {"calls":30900,"usPerCall":29.73,"msTotal":918.6,"areaM2":126.8}
+A's core restored
+DONE
