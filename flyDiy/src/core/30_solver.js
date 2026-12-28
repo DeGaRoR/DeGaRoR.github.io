@@ -4983,6 +4983,7 @@ function makeSim(def, world) {
     for (let i = 0, j = 0; i < nb; i++, j += 3) {
       if (graceG && gearB[i]) continue;
       const Fs = bmN[j+1] * (S[i] - bmN[j]);
+      if (Fs < 0 && bmT[i] === 1) continue;   // a slack wire: beamYield takes nothing from it (its first return), so nor does the guard (the Cub's tail wires, 28 Dec)
       if (Fs > FY[i] || -Fs > FC[i]) return false;
     }
     return true;
