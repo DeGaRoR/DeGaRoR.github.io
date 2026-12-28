@@ -1,0 +1,40 @@
+VALIDATED - no FAIL row
+  ok     cub: WARN pitch.sm=0.031 pitch.Vh=0.362 pitch.short=0.67 ctl.elevator=0.17 yaw.Vv=0.022 yaw.cnb=0.09 roll.clb=-0.039 roll.spiral=15.26(warn) yaw.dutch=0.213 roll.mode=0.08 ctl.aileron=0.265 ctl.rudder=13.62
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 15.26 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+  ok     jodel: WARN pitch.sm=0.019(warn) pitch.Vh=0.338 pitch.short=0.7 ctl.elevator=0.269 yaw.Vv=0.032 yaw.cnb=0.114 roll.clb=-0.189 roll.spiral=- yaw.dutch=0.068(warn) roll.mode=0.11 ctl.aileron=0.281 ctl.rudder=16.5
+           warn pitch.sm: as drawn 0.043, at the worst loading corner (solo · reserves) 0.019 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.05 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.dutch: frequency 2.53 rad/s (period 2.49 s), damping 0.068 -> more fin area further aft (yaw damping grows with fin area x arm squared); less dihedral also calms it, at the spiral's expense
+  ok     cessna: PASS pitch.sm=0.153 pitch.Vh=0.403 pitch.short=0.48 ctl.elevator=0.079 yaw.Vv=0.033 yaw.cnb=0.125 roll.clb=-0.061 roll.spiral=38.64 yaw.dutch=0.188 roll.mode=0.1 ctl.aileron=0.26 ctl.rudder=19.31
+  ok     floats: PASS pitch.sm=0.197 pitch.Vh=0.455 pitch.short=0.43 ctl.elevator=0.155 yaw.Vv=0.039 yaw.cnb=0.14 roll.clb=-0.063 roll.spiral=40.14 yaw.dutch=0.176 roll.mode=0.1 ctl.aileron=0.243 ctl.rudder=21.92
+  ok     twinFloats: WARN pitch.sm=0.009(warn) pitch.Vh=0.324 pitch.short=0.87 ctl.elevator=0.158 yaw.Vv=0.019(warn) yaw.cnb=0.056 roll.clb=-0.026 roll.spiral=14.69(warn) yaw.dutch=0.18 roll.mode=0.09 ctl.aileron=0.18 ctl.rudder=12.92
+           warn pitch.sm: as drawn 0.025, at the worst loading corner (solo · reserves) 0.009 of the mean chord. Below zero the aeroplane diverges in pitch: any bump grows. -> move the CG forward by 0.06 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+           warn yaw.Vv: fin area 1.71 m2 on a 2.36 m arm against the wing's 17.7 m2 x 11.8 m span -> the fin is too small or too close: grow it by 0.06 m2, or move it aft by 0.09 m
+           warn roll.spiral: unstable: a bank of 5 deg becomes 10 in 14.69 s, then tightens into a spiral dive -> the dihedral effect is weak against the fin: more dihedral (or a higher wing); a smaller fin also helps the spiral but costs the dutch roll
+THE USER'S MOSQUITO (the repro builds, joined) - printed
+           mosquito_2: PASS pitch.sm=0.111 pitch.Vh=0.405 pitch.short=0.6 ctl.elevator=0.212 yaw.Vv=0.023 yaw.cnb=0.069 roll.clb=-0.037 roll.spiral=20.1 yaw.dutch=0.173 roll.mode=0.07 ctl.aileron=0.255 ctl.rudder=17.13
+           mosquito_3: PASS pitch.sm=0.234 pitch.Vh=0.593 pitch.short=0.57 ctl.elevator=0.328 yaw.Vv=0.04 yaw.cnb=0.128 roll.clb=-0.164 roll.spiral=- yaw.dutch=0.136 roll.mode=0.08 ctl.aileron=0.161 ctl.rudder=16.55
+DOCTORED - each defect fails on its own row, with a fix
+  ok     the fin shrunk to 30 %: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 0.58 m2 (moving it aft would take 8 m: the area is what is missing)
+  ok     the fin a sliver (12 %): yaw.Vv fail (0.003) -> the fin is too small or too close: grow it by 0.76 m2 (moving it aft would take 28 m: the area is what is missing)
+  ok     the fin dragged forward to 1.2 m behind the wing: yaw.Vv fail (0.007) -> the fin is too small or too close: grow it by 1.93 m2 (moving it aft would take 3 m: the area is what is missing)
+  ok     the stab shrunk to 40 %: pitch.Vh fail (0.145) -> grow the stabiliser by 1.07 m2 (moving it aft would take 5 m: the area is what is missing)
+  ok     the tail pulled 1.2 m forward: pitch.sm fail (-0.022) -> move the CG forward by 0.12 m (ballast in the nose, the wing aft, or the tanks/seats forward), or grow the stabiliser
+  ok     no aileron: ctl.aileron fail (0) -> longer or wider ailerons (their span outboard counts most)
+SWEEPS - the physics points the right way
+  ok     fin area x0.6..1.5 -> yaw stiffness rises: 0.0751 0.0835 0.0897 0.0955 0.0995
+  ok     fin area x0.6..1.5 -> dutch-roll damping (zeta x wn) rises: 0.3913 0.4250 0.4482 0.4657 0.4770
+  ok     fin area x0.6..1.5 -> the spiral root rises (less stable): 0.0435 0.0446 0.0454 0.0464 0.0470
+  ok     dihedral 0..6 deg -> dihedral effect grows (Clb falls): -0.0213 -0.0480 -0.0752 -0.1026 -0.1304
+  ok     dihedral 0..6 deg -> the spiral root falls (more stable): 0.0533 0.0415 0.0297 0.0178 0.0057
+  ok     tail moved -0.6..+0.6 m -> static margin rises: 0.147 0.162 0.175 0.185 0.187
+DATA AND DETERMINISM
+  ok     12 rows, every one with id/group/label/level/limit/why and a fix when not a pass
+  ok     the same build twice: the same check to the bit
+  ok     the bench renders every row (benchDesignHtml)
+THE BOOM - a stressed skin is a shell, a truss a truss
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 571 rad/s)
+  ok     200 N sideways at the post: 2.8 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 18.9 mm
+  ok     the Cub's tube-and-fabric fuselage stays a truss (no shell)
+
+DESIGNCHECK: 24/24 ok
