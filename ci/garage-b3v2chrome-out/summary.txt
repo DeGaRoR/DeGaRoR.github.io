@@ -1,10 +1,93 @@
-RUNNING garage-b3v2chrome
+DONE ALL PASS garage-b3v2chrome
 JOB garage-b3v2chrome
 HEAD 370f1eb514a07ec9ddce0353e035b4df78161da5
 node v22.23.5 nproc 4 start 2026-12-28T05:17:47Z
+end 2026-12-28T07:10:12Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 LIGHT | exit 0 | 8 s | GATE LIGHT: PASS;
 FRAMECOST | exit 0 | 268 s | GATE FRAMECOST: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+  rollout 559 s ERR page.evaluate: Target crashed 
+  rollout 619 s ERR page.evaluate: Target crashed 
+  rollout 679 s ERR page.evaluate: Target crashed 
+  rollout 739 s ERR page.evaluate: Target crashed 
+  rollout 799 s ERR page.evaluate: Target crashed 
+  rollout 859 s ERR page.evaluate: Target crashed 
+  rollout 919 s ERR page.evaluate: Target crashed 
+  rollout 979 s ERR page.evaluate: Target crashed 
+  rollout 1039 s ERR page.evaluate: Target crashed 
+  rollout 1099 s ERR page.evaluate: Target crashed 
+  rollout 1159 s ERR page.evaluate: Target crashed 
+  rollout 1219 s ERR page.evaluate: Target crashed 
+held 1278 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1278 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+off_pit exit 0
+garage 62 s
+  rollout 66 s gfworld:false loading
+  rollout 137 s ERR page.evaluate: Target crashed 
+  rollout 197 s ERR page.evaluate: Target crashed 
+  rollout 257 s ERR page.evaluate: Target crashed 
+  rollout 317 s ERR page.evaluate: Target crashed 
+  rollout 377 s ERR page.evaluate: Target crashed 
+  rollout 437 s ERR page.evaluate: Target crashed 
+  rollout 497 s ERR page.evaluate: Target crashed 
+  rollout 557 s ERR page.evaluate: Target crashed 
+  rollout 617 s ERR page.evaluate: Target crashed 
+  rollout 678 s ERR page.evaluate: Target crashed 
+  rollout 738 s ERR page.evaluate: Target crashed 
+  rollout 798 s ERR page.evaluate: Target crashed 
+  rollout 858 s ERR page.evaluate: Target crashed 
+  rollout 918 s ERR page.evaluate: Target crashed 
+  rollout 978 s ERR page.evaluate: Target crashed 
+  rollout 1038 s ERR page.evaluate: Target crashed 
+  rollout 1098 s ERR page.evaluate: Target crashed 
+  rollout 1158 s ERR page.evaluate: Target crashed 
+  rollout 1218 s ERR page.evaluate: Target crashed 
+held 1276 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1276 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+on_out2 exit 0
+total 28
+drwxr-xr-x 2 root root 4096 Dec 28 07:10 .
+drwxr-xr-x 4 root root 4096 Dec 28 05:22 ..
+-rw-r--r-- 1 root root    2 Dec 28 06:05 off_out_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 06:48 off_pit_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 07:10 on_out2_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 05:43 on_out_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 06:27 on_pit_golden.json
+PAIR on_out vs off_out: 0 frames, 0 identical, 0 differ, 0 missing  (NO FRAMES: void)
+PAIR on_pit vs off_pit: 0 frames, 0 identical, 0 differ, 0 missing  (NO FRAMES: void)
+PAIR on_out vs on_out2: 0 frames, 0 identical, 0 differ, 0 missing  (NO FRAMES: void)
+JSON off_out_golden.json: 0 rows; bc []
+FOLD off_out_golden.json: []
+JSON off_pit_golden.json: 0 rows; bc []
+FOLD off_pit_golden.json: []
+JSON on_out2_golden.json: 0 rows; bc []
+FOLD on_out2_golden.json: []
+JSON on_out_golden.json: 0 rows; bc []
+FOLD on_out_golden.json: []
+JSON on_pit_golden.json: 0 rows; bc []
+FOLD on_pit_golden.json: []

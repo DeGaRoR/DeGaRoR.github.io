@@ -1,0 +1,223 @@
+garage 65 s
+  rollout 68 s gfworld:false loading
+  rollout 139 s ERR page.evaluate: Target crashed 
+  rollout 199 s ERR page.evaluate: Target crashed 
+  rollout 259 s ERR page.evaluate: Target crashed 
+  rollout 319 s ERR page.evaluate: Target crashed 
+  rollout 379 s ERR page.evaluate: Target crashed 
+  rollout 439 s ERR page.evaluate: Target crashed 
+  rollout 499 s ERR page.evaluate: Target crashed 
+  rollout 559 s ERR page.evaluate: Target crashed 
+  rollout 619 s ERR page.evaluate: Target crashed 
+  rollout 679 s ERR page.evaluate: Target crashed 
+  rollout 739 s ERR page.evaluate: Target crashed 
+  rollout 800 s ERR page.evaluate: Target crashed 
+  rollout 860 s ERR page.evaluate: Target crashed 
+  rollout 920 s ERR page.evaluate: Target crashed 
+  rollout 980 s ERR page.evaluate: Target crashed 
+  rollout 1040 s ERR page.evaluate: Target crashed 
+  rollout 1100 s ERR page.evaluate: Target crashed 
+  rollout 1160 s ERR page.evaluate: Target crashed 
+  rollout 1220 s ERR page.evaluate: Target crashed 
+held 1278 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1278 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+on_out exit 0
+garage 60 s
+  rollout 63 s gfworld:false loading
+  rollout 137 s gfworld:false loading
+console.error: impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: cedar_tree.glb|Cedar_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: fir_tree_georgeous.glb|Fir01_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: larch_tree.glb|Larch_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: larch_tree.glb|Larch_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: realistic_fir_trees_pack_lods_gameready.glb|Christmas tree_2 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: spruce_tree.glb|Spruce_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: spruce_tree.glb|Spruce_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: pine_georgeous.glb|Pine01_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: pine_georgeous.glb|Pine01_LOD0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: pine_evolveduk.glb|Tree_0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: pine_evolveduk.glb|Tree_0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: birch|Birch1_20 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: birch|Birch1_20 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: birch|Birch2_21 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: birch|Birch2_21 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: birch|Birch3_26 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: birch|Birch3_26 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: oak|Oak_25 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: oak|Oak_25 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: ash|AshTree_1 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: ash|AshTree_1 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: dead_conifer|Coniferous Dead Tree_13 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: dead_conifer|Coniferous Dead Tree 2_14 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: dead_deciduous|DeciduousDead1_29 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: dead_deciduous|DeciduousDead2_28 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: pine_lampi.glb|bark04_0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+console.error: impostor bake: pine_lampi.glb|bark04_0 snag sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+  rollout 206 s ERR page.evaluate: Target crashed 
+  rollout 266 s ERR page.evaluate: Target crashed 
+  rollout 326 s ERR page.evaluate: Target crashed 
+  rollout 386 s ERR page.evaluate: Target crashed 
+  rollout 446 s ERR page.evaluate: Target crashed 
+  rollout 507 s ERR page.evaluate: Target crashed 
+  rollout 567 s ERR page.evaluate: Target crashed 
+  rollout 627 s ERR page.evaluate: Target crashed 
+  rollout 687 s ERR page.evaluate: Target crashed 
+  rollout 747 s ERR page.evaluate: Target crashed 
+  rollout 807 s ERR page.evaluate: Target crashed 
+  rollout 867 s ERR page.evaluate: Target crashed 
+  rollout 927 s ERR page.evaluate: Target crashed 
+  rollout 987 s ERR page.evaluate: Target crashed 
+  rollout 1047 s ERR page.evaluate: Target crashed 
+  rollout 1107 s ERR page.evaluate: Target crashed 
+  rollout 1167 s ERR page.evaluate: Target crashed 
+  rollout 1228 s ERR page.evaluate: Target crashed 
+held 1286 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1286 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+off_out exit 0
+garage 66 s
+  rollout 68 s gfworld:false loading
+  rollout 200 s ERR page.evaluate: Target crashed 
+  rollout 260 s ERR page.evaluate: Target crashed 
+  rollout 320 s ERR page.evaluate: Target crashed 
+  rollout 380 s ERR page.evaluate: Target crashed 
+  rollout 440 s ERR page.evaluate: Target crashed 
+  rollout 500 s ERR page.evaluate: Target crashed 
+  rollout 560 s ERR page.evaluate: Target crashed 
+  rollout 620 s ERR page.evaluate: Target crashed 
+  rollout 680 s ERR page.evaluate: Target crashed 
+  rollout 740 s ERR page.evaluate: Target crashed 
+  rollout 800 s ERR page.evaluate: Target crashed 
+  rollout 860 s ERR page.evaluate: Target crashed 
+  rollout 921 s ERR page.evaluate: Target crashed 
+  rollout 981 s ERR page.evaluate: Target crashed 
+  rollout 1041 s ERR page.evaluate: Target crashed 
+  rollout 1101 s ERR page.evaluate: Target crashed 
+  rollout 1161 s ERR page.evaluate: Target crashed 
+  rollout 1221 s ERR page.evaluate: Target crashed 
+  rollout 1281 s ERR page.evaluate: Target crashed 
+held 1339 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1339 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+on_pit exit 0
+garage 62 s
+  rollout 65 s gfworld:false loading
+  rollout 138 s ERR page.evaluate: Target crashed 
+  rollout 198 s ERR page.evaluate: Target crashed 
+  rollout 258 s ERR page.evaluate: Target crashed 
+  rollout 318 s ERR page.evaluate: Target crashed 
+  rollout 378 s ERR page.evaluate: Target crashed 
+  rollout 438 s ERR page.evaluate: Target crashed 
+  rollout 498 s ERR page.evaluate: Target crashed 
+  rollout 559 s ERR page.evaluate: Target crashed 
+  rollout 619 s ERR page.evaluate: Target crashed 
+  rollout 679 s ERR page.evaluate: Target crashed 
+  rollout 739 s ERR page.evaluate: Target crashed 
+  rollout 799 s ERR page.evaluate: Target crashed 
+  rollout 859 s ERR page.evaluate: Target crashed 
+  rollout 919 s ERR page.evaluate: Target crashed 
+  rollout 979 s ERR page.evaluate: Target crashed 
+  rollout 1039 s ERR page.evaluate: Target crashed 
+  rollout 1099 s ERR page.evaluate: Target crashed 
+  rollout 1159 s ERR page.evaluate: Target crashed 
+  rollout 1219 s ERR page.evaluate: Target crashed 
+held 1278 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1278 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+off_pit exit 0
+garage 62 s
+  rollout 66 s gfworld:false loading
+  rollout 137 s ERR page.evaluate: Target crashed 
+  rollout 197 s ERR page.evaluate: Target crashed 
+  rollout 257 s ERR page.evaluate: Target crashed 
+  rollout 317 s ERR page.evaluate: Target crashed 
+  rollout 377 s ERR page.evaluate: Target crashed 
+  rollout 437 s ERR page.evaluate: Target crashed 
+  rollout 497 s ERR page.evaluate: Target crashed 
+  rollout 557 s ERR page.evaluate: Target crashed 
+  rollout 617 s ERR page.evaluate: Target crashed 
+  rollout 678 s ERR page.evaluate: Target crashed 
+  rollout 738 s ERR page.evaluate: Target crashed 
+  rollout 798 s ERR page.evaluate: Target crashed 
+  rollout 858 s ERR page.evaluate: Target crashed 
+  rollout 918 s ERR page.evaluate: Target crashed 
+  rollout 978 s ERR page.evaluate: Target crashed 
+  rollout 1038 s ERR page.evaluate: Target crashed 
+  rollout 1098 s ERR page.evaluate: Target crashed 
+  rollout 1158 s ERR page.evaluate: Target crashed 
+  rollout 1218 s ERR page.evaluate: Target crashed 
+held 1276 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1276 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+frame 6 ERR page.evaluate: Target crashed 
+frame 7 ERR page.evaluate: Target crashed 
+on_out2 exit 0
+total 28
+drwxr-xr-x 2 root root 4096 Dec 28 07:10 .
+drwxr-xr-x 4 root root 4096 Dec 28 05:22 ..
+-rw-r--r-- 1 root root    2 Dec 28 06:05 off_out_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 06:48 off_pit_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 07:10 on_out2_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 05:43 on_out_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 06:27 on_pit_golden.json
+PAIR on_out vs off_out: 0 frames, 0 identical, 0 differ, 0 missing  (NO FRAMES: void)
+PAIR on_pit vs off_pit: 0 frames, 0 identical, 0 differ, 0 missing  (NO FRAMES: void)
+PAIR on_out vs on_out2: 0 frames, 0 identical, 0 differ, 0 missing  (NO FRAMES: void)
+JSON off_out_golden.json: 0 rows; bc []
+FOLD off_out_golden.json: []
+JSON off_pit_golden.json: 0 rows; bc []
+FOLD off_pit_golden.json: []
+JSON on_out2_golden.json: 0 rows; bc []
+FOLD on_out2_golden.json: []
+JSON on_out_golden.json: 0 rows; bc []
+FOLD on_out_golden.json: []
+JSON on_pit_golden.json: 0 rows; bc []
+FOLD on_pit_golden.json: []
