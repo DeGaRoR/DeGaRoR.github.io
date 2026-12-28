@@ -23,3 +23,4 @@ FADES | exit 0 | 1 s | GATE FADES: PASS;
 LOOKS | exit 0 | 7 s | GATE LOOKS: PASS;
 GFX | exit 0 | 1 s | GATE GFX: PASS;
 BLDLIGHT | exit 0 | 6 s | GATE BLDLIGHT: PASS;
+CLOUD | exit 0 | 1044 s | GATE CLOUD: PASS;
