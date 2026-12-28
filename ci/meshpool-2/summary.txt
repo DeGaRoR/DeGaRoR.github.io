@@ -1,0 +1,1 @@
+QUEUED meshpool-2 on WORKER-10 (12:51Z 28 Dec): runs right after plantslice-2 (A0 REDS, NOW); its out goes to ci/meshpool-2-out/.
