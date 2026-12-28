@@ -313,7 +313,7 @@ var COVER_RING = (() => {
   // runs whole, as before.
   //   the guard's numbers, per ring (ring.sliceStat(), ring.sliceReset()): the longest a cell waited from first queued to whole (waitMax, ms) and the
   //   nearest square the eye came to that was still unplanted (gapMin, m) - A0: nothing within 100 m empty at 60 m/s
-  const SLICE = { on: false, n: 48, frameMs: 22, waitMax: 0, gapMin: Infinity, yields: 0, cut: 0 };
+  const SLICE = { on: false, guard: false, n: 48, frameMs: 22, waitMax: 0, gapMin: Infinity, yields: 0, cut: 0 };   // (guard: the wait / gap kept with the switch off too - the A/B's other arm)
   try { if (/[?&]plantslice=1(?:&|$)/.test(location.search)) SLICE.on = true; } catch (e) {}
   const sliceRoom = () => { if (!SLICE.on) return true; const at = ledgerFrame(); if (at === null) return true; const o = performance.now() - at < SLICE.frameMs; if (!o) SLICE.cut++; return o; };
   // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
@@ -2081,7 +2081,7 @@ var COVER_RING = (() => {
     // a whole cell: does its block change? (an empty one brings nothing; a finer tier with no more plants than the one it replaces is
     // the same plants, the tiers nest). A cell that does not go in now is born now, as the rebuild would have said
     function cellDone(cell, was, at) {
-      if (SLICE.on) { const k = cellKey(cell.cx, cell.cz), t = QT.get(k); if (t !== undefined) { const w = performance.now() - t; if (w > STAT.waitMax) STAT.waitMax = w; QT.delete(k); } }
+      if (SLICE.on || SLICE.guard) { const k = cellKey(cell.cx, cell.cz), t = QT.get(k); if (t !== undefined) { const w = performance.now() - t; if (w > STAT.waitMax) STAT.waitMax = w; QT.delete(k); } }
       cell.making = false; if (was && was.drawn) cell.drawn = true;   // (GRASS-GAPS: a finer tier's cell - the one it replaces still stands in the block)
       if (was) { if (was.waited || was.born === undefined) cell.born = undefined; else if (!at) keepBirths(cell, was); }   // (never drawn: born when it is; plantNear's finer cells, before the reveal, stand whole as they did)
       const same = cell.n === (was ? was.n : 0) && (!cell.n || (!SCR.n && !was.waited));   // (waited: the block never took the one it replaces)
@@ -2344,7 +2344,7 @@ var COVER_RING = (() => {
         const cx = cx0 + dx, cz = cz0 + dz;
         const mx = (cx + 0.5) * C - ex, mz = (cz + 0.5) * C - ez, d2 = mx * mx + mz * mz;
         if (d2 > R2) continue;
-        if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); if (SLICE.on && !QT.has(cellKey(cx, cz))) QT.set(cellKey(cx, cz), performance.now()); }
+        if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); if ((SLICE.on || SLICE.guard) && !QT.has(cellKey(cx, cz))) QT.set(cellKey(cx, cz), performance.now()); }
       }
       queue.sort((a, b) => a[0] - b[0]);
       const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && Math.hypot(EYE.vx, EYE.vz) > CALM.speed && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
@@ -2380,12 +2380,12 @@ var COVER_RING = (() => {
         const up = [];
         for (const cell of cells.values()) if (cell.dTier > 0) { const d = nearOf(cell); if (d < cell.dTier) up.push([d, cell]); }
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
-        if (sliceF) { if (!pend && room()) for (const [d, cell] of up) { if (cell.making) continue; const born = cell.born, key = cellKey(cell.cx, cell.cz); dropCell(key, 'swap');
-            pend = { key, g: fieldCellGen(cell.cx, cell.cz, tierFor(d), born, cell) }; step(); break; } }
+        if (sliceF) { for (const [d, cell] of up) { if (pend || !room()) break; if (cell.making || cell.dead) continue; const born = cell.born, key = cellKey(cell.cx, cell.cz); dropCell(key, 'swap');
+            pend = { key, g: fieldCellGen(cell.cx, cell.cz, tierFor(d), born, cell) }; step(); } }   // (as many swaps as the room holds, one in the making at a time)
         else for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
       }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
-      if (SLICE.on && root.visible) { const sq = (cx, cz) => Math.hypot(Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2));
+      if ((SLICE.on || SLICE.guard) && root.visible) { const sq = (cx, cz) => Math.hypot(Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2));
         let g = Infinity; for (const q of queue) { const d = sq(q[1], q[2]); if (d < g) g = d; }
         if (pend) { const c = cells.get(pend.key); if (c) { const d = sq(c.cx, c.cz); if (d < g) g = d; } }
         STAT.gap = g; if (g < STAT.gapMin) STAT.gapMin = g; }
