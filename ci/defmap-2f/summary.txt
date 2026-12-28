@@ -1,0 +1,1 @@
+RUNNING defmap-2f (started 18:20:57): claude/ci/defmap-2f 495f899b4, bash ci/defmap-2f/run.sh "/workspace/wt-job-defmap-2f/out-defmap-2f" as written, from the repo root, alone (one lane); out-defmap-2f/ copied to ci/defmap-2f-out/ (PNGs and JSONs included) and pushed after every gate
