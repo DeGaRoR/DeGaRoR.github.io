@@ -1,7 +1,11 @@
-RUNNING meshpool-5
+DONE (reds: read against master d33acdc92a's base) meshpool-5
 JOB meshpool-5
 HEAD 82c80edf67915fd05d4fbd2f63eecd5cebc4d9c9
 node v22.23.5 nproc 4 start 2026-12-28T14:54:34Z
+end 2026-12-28T15:17:46Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+COVERBLOCKS | exit 1 | 1387 s | GATE COVERBLOCKS: FAIL (1);
 == FAIL rows, word for word
+COVERBLOCKS |   FAIL lawn: flown at 40 m/s on the ledger, the sliced cells wait no longer than the whole ones (x 1.5 + 0.5 s) and leave no nearer gap  (whole: worst wait 2596.5 ms, nearest gap 0 m; sliced: 7151.1 ms, 0 m; settled after in 141 / 169 frames; sliced cell mean 0 ms, pictures cut at 22 ms 34)
