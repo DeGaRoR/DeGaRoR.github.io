@@ -1766,7 +1766,7 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false; graceG = false;
     if (!DMG_ON) return;
-    const armO = PEAK || _prN || _obstRecs.length || waterDynamic(), armX = armO || scrape;   // from outside: ends the grace (armO: not the scrape)
+    const armO = PEAK || _prN || _obNear || waterDynamic(), armX = armO || scrape;   // WS-768: _obNear, an obstacle IN REACH (obstFrame), not any in the list; from outside: ends the grace (armO: not the scrape)
     if (spawnGrace > 0) {                        // SPAWN-GRACE: settling onto the drawn gear - the gear's load alone arms nothing
       // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
       // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
@@ -2163,8 +2163,35 @@ function makeSim(def, world) {
   // the obstacles this frame can touch (G433): the registry's bins round the CG, kept to the shapes
   // whose reach covers the aeroplane's own (a node is never 15 m from the CG) - read once a FRAME,
   // not a substep, and only when low enough for the tallest of them
-  function obstFrame() {
-    _obstRecs.length = 0;
+  // WS-768 FRAME-BOX: the nodes' box this frame, grown by what the fastest node moves in two frames and 1 m (G1330's law,
+  // TREE-HITBOX) - worked once a frame on first use, shared by the obstacles' reach (obstFrame) and the trunks (trunkFrame)
+  const _fb = new Float64Array(6), _fbRaw = new Float64Array(6);   // x0 x1 y0 y1 z0 z1, padded and (the mutant's) unpadded
+  let _fbOk = false, _fbMg = 0;
+  function frameBox(dtFrame) {
+    if (_fbOk) return _fb;
+    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity, v2 = 0;
+    for (let i = 0; i < n; i++) {
+      const x = p[i*3], y = p[i*3+1], z = p[i*3+2];
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
+      const s2 = v[i*3]*v[i*3] + v[i*3+1]*v[i*3+1] + v[i*3+2]*v[i*3+2]; if (s2 > v2) v2 = s2;
+    }
+    const mg = 1 + 2 * Math.sqrt(v2) * dtFrame;
+    _fb[0] = x0 - mg; _fb[1] = x1 + mg; _fb[2] = y0 - mg; _fb[3] = y1 + mg; _fb[4] = z0 - mg; _fb[5] = z1 + mg;
+    _fbRaw[0] = x0; _fbRaw[1] = x1; _fbRaw[2] = y0; _fbRaw[3] = y1; _fbRaw[4] = z0; _fbRaw[5] = z1;
+    _fbMg = mg; _fbOk = true;
+    return _fb;
+  }
+  // WS-768 OBST-NEAR: an obstacle ARMS the frame only when it is IN REACH - its footprint (the grid's rectangle or its pieces'
+  // boxes, turned by its yaw: where 29_obstacles penetration can push at all) meets the frame box in plan, and its top
+  // (y0 + top, penetration's own cull) is not under the box's floor. (Its xr circle would arm a C172 with a car 8 m abeam:
+  // the car's 2.4 m circle against its 0.9 m half-width.) The list (the 15 m round the CG) is kept as it was, for the contact, the nose and their bits; only
+  // armFrame's armO reads _obNear. A frame with nothing in reach has no obstacle contact by construction; before, any record
+  // in the list armed every frame (a car 8 m abeam a standing C172: +3 ms a step, the same bits - Engines' standobst-1).
+  // params.obstArmOld true = the old rule (any record arms); params.obstArmMg0 true = the mutant (no margin, no travel)
+  const OBN_OLD = P_.obstArmOld === true, OBN_MG0 = P_.obstArmMg0 === true;
+  let _obNear = false, _obNearN = 0;
+  function obstFrame(dtFrame) {
+    _obstRecs.length = 0; _obNear = false; _obNearN = 0;
     if (!world || !world.obstacles || !world.obstacles.count || p[1] >= world.obstacles.maxTop + 3) return;
     const OB = world.obstacles, near = OB.near(p[0], p[2], _obstScratch);
     for (const id of near) {
@@ -2174,6 +2201,44 @@ function makeSim(def, world) {
       if (p[1] > r.y0 + r.shape.top + 15) continue;
       _obstRecs.push(r);
     }
+    if (!_obstRecs.length) return;
+    if (OBN_OLD) { _obNear = true; _obNearN = _obstRecs.length; return; }
+    let B = frameBox(dtFrame);
+    if (OBN_MG0) B = _fbRaw;
+    for (const r of _obstRecs) {
+      if (B[2] > r.y0 + r.shape.top) continue;
+      if (obMeets(r, B)) _obNearN++;
+    }
+    _obNear = _obNearN > 0;
+  }
+  // can any node in the box B (x0 x1 y0 y1 z0 z1) be pushed by record r this frame? Asked as penetration asks it, a little wider:
+  // the xr circle first (its cull), then the box turned into the shape's own frame (lx = dx c - dz s, lz = dx s + dz c: its four
+  // corners' extent, never narrower than the box) and its heights over the foot - and a grid shape answers from its OCCUPIED
+  // cells, a column whose lo..hi meets those heights (a hangar is hollow: a plane standing inside it is in reach of its walls
+  // only), a pieces shape from each piece's own box
+  function obMeets(r, B) {
+    const S = r.shape;
+    const qx = r.x < B[0] ? B[0] : r.x > B[1] ? B[1] : r.x, qz = r.z < B[4] ? B[4] : r.z > B[5] ? B[5] : r.z;
+    if ((r.x - qx) * (r.x - qx) + (r.z - qz) * (r.z - qz) > S.xr * S.xr) return false;
+    const c = r.c, s = r.s, ya = B[2] - r.y0, yb = B[3] - r.y0;
+    let lx0 = Infinity, lx1 = -Infinity, lz0 = Infinity, lz1 = -Infinity;
+    for (let k = 0; k < 4; k++) {
+      const dx = (k & 1 ? B[1] : B[0]) - r.x, dz = (k & 2 ? B[5] : B[4]) - r.z;
+      const ux = dx * c - dz * s, uz = dx * s + dz * c;
+      if (ux < lx0) lx0 = ux; if (ux > lx1) lx1 = ux; if (uz < lz0) lz0 = uz; if (uz > lz1) lz1 = uz;
+    }
+    if (S.pieces) {
+      for (const pc of S.pieces) { const b = pc.bb; if (b[3] < lx0 || b[0] > lx1 || b[5] < lz0 || b[2] > lz1 || b[4] < ya || b[1] > yb) continue; return true; }
+      return false;
+    }
+    const i0 = Math.max(0, Math.floor((lx0 - S.ox) / S.cell)), i1 = Math.min(S.nx - 1, Math.floor((lx1 - S.ox) / S.cell));
+    const j0 = Math.max(0, Math.floor((lz0 - S.oz) / S.cell)), j1 = Math.min(S.nz - 1, Math.floor((lz1 - S.oz) / S.cell));
+    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
+      const k = j * S.nx + i;
+      if (S.hi[k] < S.lo[k] || S.hi[k] < ya || S.lo[k] > yb) continue;
+      return true;
+    }
+    return false;
   }
   // THE TRUNKS THIS FRAME CAN TOUCH (G1330, TREE-HITBOX): world.treeHits' trunks whose circle comes within the
   // aeroplane's box (its nodes' extent + what it moves in a frame + 1 m) and whose foot..top spans its nodes' heights,
@@ -2185,14 +2250,8 @@ function makeSim(def, world) {
     _tkN = 0; _prN = 0;
     const TH = world && world.treeHits, TL = TH && TH.list;
     if (!TL || !TL.length) return;
-    let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity, v2 = 0;
-    for (let i = 0; i < n; i++) {
-      const x = p[i*3], y = p[i*3+1], z = p[i*3+2];
-      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (z < z0) z0 = z; if (z > z1) z1 = z;
-      const s2 = v[i*3]*v[i*3] + v[i*3+1]*v[i*3+1] + v[i*3+2]*v[i*3+2]; if (s2 > v2) v2 = s2;
-    }
-    const mg = 1 + 2 * Math.sqrt(v2) * dtFrame;
-    x0 -= mg; x1 += mg; y0 -= mg; y1 += mg; z0 -= mg; z1 += mg;
+    const FB = frameBox(dtFrame);   // WS-768: the box obstFrame shares (the same numbers this loop worked out itself)
+    const x0 = FB[0], x1 = FB[1], y0 = FB[2], y1 = FB[3], z0 = FB[4], z1 = FB[5], mg = _fbMg;
     for (let s = 0; s < TL.length && _tkN < TK_CAP; s++) {
       const S = TL[s];
       if (y0 > S.top || x1 < S.x0 || x0 > S.x1 || z1 < S.z0 || z0 > S.z1) continue;
@@ -5487,7 +5546,7 @@ function makeSim(def, world) {
       //  cams read the profile up to 0.7 m round the axle, past the box's margin)
       if (Number.isFinite(H)) { hbH = H + GC_MARGIN + 1e-6; hbLive = true; }
     }
-    obstFrame();
+    _fbOk = false; obstFrame(dtFrame);              // WS-768: the frame box is worked out afresh, on first use
     trunkFrame(dtFrame);
     if (NOSE) noseFrame(dtFrame);                   // G2013 (DMG-NOSE)
     wetArmFrame(dtFrame);                           // G1384: the water's pass only on a frame that can reach it

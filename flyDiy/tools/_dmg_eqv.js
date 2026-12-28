@@ -9,8 +9,15 @@
 // and THE HARD CRASHES (A0 28 Dec, after Engines' crash-2: the 264 rows above never held a wreck lying still): the C172R, the DC-3 and
 // the Twin Otter v2, list or not, with the certificate -
 //   dive   placed and settled, 30 m up, 60 m/s along, 25 m/s down, then 30 s (the wreck slides and lies still)
-// A row: yields, breaks, the first 40 broken members by their tags, a sha1 of p and v, finite. A row is IDENTICAL when its hash, yields
-// and breaks are. A missing row, a crashed shard or fewer rows than --rows is red, never identical. History: the scratch eqv.js of
+// and, asked by name only (--modes=...), THE OBSTACLES (WS-768, 28 Dec: an obstacle arms the frame only when it is in reach):
+//   nearcar  every list plane parked as in stand, a car (4.5 x 1.8 x 1.6 m) abeam of its CG, out of reach but in the solver's list
+//            (its half-width + 2.4 m, at least 8 m) - 240 frames, raw and cert
+//   crashcar the crash, a car across the strip 12 m ahead of the CG - raw and cert
+//   divecar  the dive past a row of cars 12 m to the side, one every 20 m from 20 to 260 m ahead (the DC-3's and Twin Otter's
+//            wings reach them, the C172R's not) - cert
+// A row: yields, breaks, the first 40 broken members by their tags, a sha1 of p and v, finite; a: the frames armed over the run;
+// fb / hb: the frame of the first break and the sha1 there. A row is IDENTICAL when its hash, yields and breaks are; a row that
+// differs says whether it was the same up to its first break (hb). A missing row, a crashed shard or fewer rows than --rows is red, never identical. History: the scratch eqv.js of
 // SPAWN-GRACE (23 Dec), WS-681's 264 / 264 (28 Dec); crash-2e (W6, 28 Dec) is the dive's first reading.
 'use strict';
 const fs = require('fs'), path = require('path'), crypto = require('crypto');
@@ -19,11 +26,14 @@ if (process.argv.includes('--compare')) {
   const i = process.argv.indexOf('--compare'), fa = process.argv[i + 1], fb = process.argv[i + 2], want = +(arg('rows') || 0);
   const rd = f => { const m = new Map(); let bad = 0; for (const l of fs.readFileSync(f, 'utf8').split('\n')) { if (!l.trim()) continue; let o; try { o = JSON.parse(l); } catch (e) { bad++; continue; }
     if (o.done) continue; if (o.err) { bad++; console.log('  ERR ' + path.basename(f) + ' ' + l.slice(0, 200)); continue; } m.set([o.f, o.c, o.m].join(' '), o); } return { m, bad }; };
-  const A = rd(fa), B = rd(fb); let same = 0, diff = 0;
+  const A = rd(fa), B = rd(fb), AR = new Map(); let same = 0, diff = 0;
   for (const [k, a] of A.m) { const b = B.m.get(k); if (!b) { diff++; console.log('  MISSING in ' + path.basename(fb) + ': ' + k); continue; }
+    if (a.a != null && b.a != null) { const s = AR.get(a.m) || [0, 0, 0]; s[0] += a.a; s[1] += b.a; s[2]++; AR.set(a.m, s); }
     if (a.h === b.h && a.y === b.y && a.b === b.b) { same++; continue; }
-    diff++; console.log(`  DIFFER ${k}: y ${a.y} / ${b.y}, b ${a.b} / ${b.b}, h ${a.h} / ${b.h}` + (a.br.join() !== b.br.join() ? ` | broken ${a.br.slice(0, 6).join(',')} / ${b.br.slice(0, 6).join(',')}` : '')); }
+    const upTo = a.hb == null && b.hb == null ? '' : a.hb === b.hb && a.fb === b.fb ? ` | same up to the first break (f ${a.fb})` : ` | NOT the same up to the first break (f ${a.fb} / ${b.fb})`;
+    diff++; console.log(`  DIFFER ${k}: y ${a.y} / ${b.y}, b ${a.b} / ${b.b}, h ${a.h} / ${b.h}` + (a.br.join() !== b.br.join() ? ` | broken ${a.br.slice(0, 6).join(',')} / ${b.br.slice(0, 6).join(',')}` : '') + upTo); }
   for (const k of B.m.keys()) if (!A.m.has(k)) { diff++; console.log('  MISSING in ' + path.basename(fa) + ': ' + k); }
+  for (const [m, s] of AR) console.log(`  armed ${m}: ${s[0]} / ${s[1]} frames over ${s[2]} rows`);
   const short = want > 0 && (A.m.size < want || B.m.size < want);
   console.log(`rows ${A.m.size} / ${B.m.size}${want ? ' of ' + want : ''}, identical ${same}, differ ${diff}, errors ${A.bad + B.bad}`);
   console.log('EQV: ' + (short || A.bad + B.bad ? 'ROWS' : diff ? 'DIFFER' : 'IDENTICAL'));
@@ -34,6 +44,8 @@ const L = require(path.join(T, '_treecrash_lib.js')), LB = require(path.join(T, 
 const C = L.core();
 const sh = arg('shard'), [SI, SN] = sh ? sh.split('/').map(Number) : [0, 1]; let slot = 0; const take = () => (slot++ % SN) === SI;
 const MODES = (arg('modes') || 'stand,tilt,crash,dive').split(',');
+// --params=a,b: those solver params set true on every flight (a control: params.obstArmOld flies WS-768's old rule on its own core)
+const PX = {}; for (const k of (arg('params') || '').split(',')) if (k) PX[k] = true;
 const PLAYER = ['reproduction', 'story', 'original', 'wip'];
 const LISTS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lists.json'), 'utf8')).planes;
 const seen = new Set();
@@ -43,16 +55,26 @@ const out = s => process.stdout.write(JSON.stringify(s) + '\n');
 function place(d) {
   let W, strip, sim;
   if (d.parts && d.parts.floats) { W = C.makeWorld(); strip = W.aerodromes.find(a => a.id === 'SEA'); sim = C.makeSim(d, W); sim.reset(0); C.placeAtAerodrome(sim, strip); }
-  else { const F = L.flatWorld(0); W = F.W; strip = Object.assign({}, F.strip, { elev: 0, spawnElev: 0 }); sim = C.makeSim(d, W); sim.reset(0); C.placeAtAerodrome(sim, strip); }
-  return { sim, strip };
+  else { const F = L.flatWorld(0); W = F.W; W.flatCars = true; strip = Object.assign({}, F.strip, { elev: 0, spawnElev: 0 }); sim = C.makeSim(d, W); sim.reset(0); C.placeAtAerodrome(sim, strip); }
+  return { sim, strip, W };
 }
+// a car (the scenery's box, 29_obstacles' vehicle cell) standing at x, z, its length along the heading (fx, fz) (yaw: three's
+// rotation.y, local x -> (cos, -sin))
+// (a floatplane flies on the lake's world: no car there - its row is its stand / crash / dive again)
+const car = (W, x, z, fx, fz) => W.flatCars && W.obstacles.add({ x, z, yaw: -Math.atan2(fz, fx), y0: W.terrainH(x, z), shape: C.OBSTACLES.box(4.5, 1.8, 1.6, C.OBSTACLES.VEHICLE_CELL), tag: 'car' });
+const cgOf = sim => { if (sim.cgPos) return sim.cgPos(); let x = 0, y = 0, z = 0, t = 0; for (let i = 0; i < sim.n; i++) { const w = sim.m ? sim.m[i] : 1; x += w * sim.p[i*3]; y += w * sim.p[i*3+1]; z += w * sim.p[i*3+2]; t += w; } return [x / t, y / t, z / t]; };
 const h = sim => crypto.createHash('sha1').update(Buffer.from(new Float64Array(sim.p).buffer)).update(Buffer.from(new Float64Array(sim.v).buffer)).digest('hex').slice(0, 16);
 const tag = (d, sim, i) => (d.nodes[sim.beams[i].a].tag || sim.beams[i].a) + '-' + (d.nodes[sim.beams[i].b].tag || sim.beams[i].b);
 function run(d0, cert, mode) {
-  const d = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }) }); d.cert = cert;
-  const { sim, strip } = place(d);
+  const d = Object.assign({}, d0, { params: Object.assign({}, d0.params, { damage: true }, PX) }); d.cert = cert;
+  const { sim, strip, W } = place(d);
   const fx = Math.cos(strip.hdg || 0), fz = Math.sin(strip.hdg || 0);
   let N = 240;
+  if (mode === 'nearcar') {   // abeam, out of reach (its widest node's offset across + the car's half-width 0.9 + 1.5 m), at least 8 m
+    const g = cgOf(sim); let w = 0; for (let i = 0; i < sim.n; i++) w = Math.max(w, Math.abs((sim.p[i*3] - g[0]) * -fz + (sim.p[i*3+2] - g[2]) * fx));
+    const dd = Math.max(8, w + 2.4); car(W, g[0] - fz * dd, g[2] + fx * dd, fx, fz);
+  }
+  if (mode === 'crashcar') { const g = cgOf(sim); car(W, g[0] + fx * 12, g[2] + fz * 12, -fz, fx); }
   if (mode === 'tilt') {
     let cx = 0, cy = 0, cz = 0; for (let i = 0; i < sim.n; i++) { cx += sim.p[i*3]; cy += sim.p[i*3+1]; cz += sim.p[i*3+2]; } cx /= sim.n; cy /= sim.n; cz /= sim.n;
     const a = 4 * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
@@ -64,18 +86,20 @@ function run(d0, cert, mode) {
     for (let i = 0; i < sim.n; i++) sim.p[i*3+1] += y0 - y1;   // (the low wheel where the level one stood, the other up)
     sim.ctl.brake = 1; sim.ctl.thr = 0.6;
   }
-  if (mode === 'crash') { N = 300; for (let i = 0; i < sim.n; i++) { sim.p[i*3+1] += 1.0; sim.v[i*3] = 25 * fx; sim.v[i*3+1] = -6; sim.v[i*3+2] = 25 * fz; } }
-  if (mode === 'dive') { if (sim.stance) sim.stance(); for (let f = 0; f < 240; f++) sim.step(1 / 60);
+  if (mode === 'crash' || mode === 'crashcar') { N = 300; for (let i = 0; i < sim.n; i++) { sim.p[i*3+1] += 1.0; sim.v[i*3] = 25 * fx; sim.v[i*3+1] = -6; sim.v[i*3+2] = 25 * fz; } }
+  if (mode === 'dive' || mode === 'divecar') { if (sim.stance) sim.stance(); for (let f = 0; f < 240; f++) sim.step(1 / 60);
+    if (mode === 'divecar') { const g = cgOf(sim); for (let a = 20; a <= 260; a += 20) car(W, g[0] + fx * a - fz * 12, g[2] + fz * a + fx * 12, fx, fz); }
     for (let i = 0; i < sim.n; i++) { sim.p[i*3+1] += 30; sim.v[i*3] = 60 * fx; sim.v[i*3+1] = -25; sim.v[i*3+2] = 60 * fz; } Object.assign(sim.ctl, { thr: 0, brake: 0 }); N = 2400; }
-  for (let f = 0; f < N; f++) sim.step(1 / 60);
+  const a0 = sim.damage().armedN || 0; let fb = null, hb = null;
+  for (let f = 0; f < N; f++) { sim.step(1 / 60); if (fb === null && sim.damage().breaks > 0) { fb = f; hb = h(sim); } }
   const D = sim.damage(), br = [];
   for (let i = 0; i < sim.beams.length; i++) if (sim.beams[i].broken) br.push(tag(d, sim, i));
-  return { y: D.yields, b: D.breaks, br: br.length > 40 ? br.slice(0, 40).concat(['+' + (br.length - 40)]) : br, h: h(sim), fin: L.finite(sim) };
+  return { y: D.yields, b: D.breaks, br: br.length > 40 ? br.slice(0, 40).concat(['+' + (br.length - 40)]) : br, h: h(sim), fin: L.finite(sim), a: (D.armedN || 0) - a0, fb, hb };
 }
 // one job per card (a shard takes a whole card: its certificate computed once), the list's planes then the dives
-const jobs = [], LM = MODES.filter(m => m !== 'dive');
+const DM = MODES.filter(m => m === 'dive' || m === 'divecar'), jobs = [], LM = MODES.filter(m => !DM.includes(m));
 if (LM.length) for (const p of PLANES) jobs.push({ n: p.n, file: p.file, modes: LM, cms: ['raw', 'cert'] });
-if (MODES.includes('dive')) for (const f of DIVE) if (fs.existsSync(path.join(ROOT, f))) jobs.push({ n: 'dive', file: f, modes: ['dive'], cms: ['cert'] }); else out({ n: 'dive', f: path.basename(f), err: 'no such card' });
+if (DM.length) for (const f of DIVE) if (fs.existsSync(path.join(ROOT, f))) jobs.push({ n: 'dive', file: f, modes: DM, cms: ['cert'] }); else out({ n: 'dive', f: path.basename(f), err: 'no such card' });
 for (const j of jobs) {
   if (!take()) continue;
   const E = {};
