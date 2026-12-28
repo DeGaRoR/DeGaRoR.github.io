@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-28T03:49:02Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-28T04:54:38Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-ws681g HERE
-- last progress: 03:49Z fareach1 DONE; deform-ws681g running
-- queue: deform-ws681g (* A0 REDS, Deform: W + GUARD vs base, run_g.sh at 164e5292cf, ~1.5 h): RUNNING HERE since 03:48Z
-engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
+- running job: nothing
+- last progress: 04:54Z deform-ws681g DONE (identical everywhere; careful shorter); FREE
+- queue: engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
 (DROPPED/cancelled before start: listed-1 (withdrawn by * Garage · phone UI), reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
@@ -173,6 +172,7 @@ engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS l
 - deform-ws681a-b2 (* A0 REDS; d49b58929c; 22:34-23:50Z): DONE - A 263/264 eqv identical (85 raw crash archaeopteryx LITTLE: y 4192/3859, careful lying 120/31), referee 8/8 IDENTICAL, careful same; W 257/264 (5 crash LITTLE + 2 tilt DIFF: beaver cert, carbon_cub_ss raw), referee 6/8; out 904e720e7
 - ws546w-1 REST (* World · airfields; 8fee50c6ff, base e1957d192a; 17:57Z 27 Dec - 00:32Z 28 Dec, paused 2x): DONE 15 PASS / 2 FAIL of 17 - ALTIPORT FAIL (6), ROUTE FAIL SAME on base row for row; RWYKIT PASS on the fix; out 7b8346087
 - fareach1 (* A0 REDS, airfields; 3eeb03e4cc; 01:16-03:17Z 28 Dec): DONE 40 PASS / 3 FAIL of 43 - TERRAINMATCH, CONTACT, DMGSCAR (2 of 111) SAME rows as master d33acdc92a; COMMITHYGIENE PASS on rerun (shallow-clone first try); 0 OOM; out da948a07f
+- deform-ws681g (* A0 REDS; 164e5292cf; 03:48-04:53Z 28 Dec): DONE - eqv 264/264, referee 17/17, DMGDETERMINISM 12/12 IDENTICAL; ARMLOAD, FLATPOST PASS; careful shorter on G (DC-3 land 5.42 s, T-RUEX land 2.73 s, crash 3.7 s); out d3d16848f
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
