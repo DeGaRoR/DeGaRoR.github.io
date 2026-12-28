@@ -1,0 +1,3 @@
+{"case":"stand","build":"twiniv","tailContacts":2,"tailClear":[1.36,1.36],"deckDeg":-15.56,"contacts":{"mains":[true,true],"tw":false,"water":false},"smaxPct":0.7,"mode":3,"tailType":"twinBoom","iv":30,"vAngle":33}
+{"case":"pivot","build":"twiniv","twTrackMaxOfArc":0,"thr":0.5,"t180":null,"turnedDeg":-1,"cgOffMax":0.05,"spanM":9.3,"withinSpans":0.01,"castAt":null,"relockAfterReleaseS":0,"endState":[3,3],"drift12sDeg":0.09,"Vend":0,"crashed":false}
+{"case":"circuit","build":"twiniv","phases":"HOLD@0 ROLL@2 ABORT@3 STOPPED@3","rollDist":null,"rollHdgMaxDeg":0,"rolloutHdgMaxDeg":0,"touchdowns":[],"twFoverHold":{"HOLD":0,"ROLL":0,"ABORT":0,"STOPPED":0},"breakouts":[],"lockUnlockedOnRunwaySteps":0,"crashed":false,"reason":null}
