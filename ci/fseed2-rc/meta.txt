@@ -1,0 +1,2 @@
+job fseed2-rc (* A0 REDS, fseed2, the control on the RC tree: COMMITHYGIENE, build, UPDATE PLANETHUMB CANDIDATES WEARTAB each alone); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T14:27:39Z
+ref claude/ci/fseed2-rc = 380079b239a2feac4358de7d0c9613c1392d8a00, HEAD 380079b239a2feac4358de7d0c9613c1392d8a00 (fresh detached worktree); cmd from the repo root: bash ci/fseed2-rc/run.sh "$PWD/out-fseed2-rc"; its out copied whole to ci/fseed2-rc-out/
