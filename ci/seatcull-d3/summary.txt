@@ -1,0 +1,1 @@
+QUEUED seatcull-d3 on WORKER-10 (11:25Z 28 Dec): runs right after cabinfirst-2 (A0 REDS); its out goes to ci/seatcull-d3-out/.
