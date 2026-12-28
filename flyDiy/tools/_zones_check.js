@@ -111,7 +111,9 @@ function check(rec, opts) {
     if (STANDLESS[rw.id]) { if (st || rw.taxiOut) out.push('2 runway ' + rw.id + ' is STANDLESS (' + STANDLESS[rw.id].slice(0, 60) + '...) yet carries a stand or a taxi path'); }
     else if (!st || !isFinite(+st.x) || !isFinite(+st.z)) out.push('2 runway ' + rw.id + ' (' + name + ') has no stand: no park a plane taxis from');
     else {
-      if (!pp.some(q => Math.hypot(q.centre[0] - +st.x, q.centre[1] - +st.z) <= (q.r || 15) + 1)) out.push('2 runway ' + rw.id + ': its stand is in none of its plane parks');
+      // (WS-739: a park that is a rect or a polygon - park_clear.js's cleared parks - holds its stand by its own shape)
+      const holds = q => q.shape === 'round' || !Array.isArray(q.poly) ? Math.hypot(q.centre[0] - +st.x, q.centre[1] - +st.z) <= (q.r || 15) + 1 : PG.inPoly(q.poly, +st.x, +st.z);
+      if (!pp.some(holds)) out.push('2 runway ' + rw.id + ': its stand is in none of its plane parks');
       if (!Array.isArray(rw.taxiOut) || !rw.taxiOut.length) out.push('2 runway ' + rw.id + ' (' + name + ') has no taxi path (taxiOut) from its stand');
     }
     if (roadDistOf(N, p.centre[0], p.centre[1]) > CAR_REACH) continue;

@@ -1318,6 +1318,7 @@ const GATES = [
   // zone (each runway a plane_park, each land runway a road reaches and each car place a car_park, the hangar spawns), a zone
   // composes nothing and stales no cook (recordForCook), the editor's parkzone tool; ~2 s. `--selftest`: nine breaks, each red
   { id: 'ZONES', file: '_zones_check.js', argv: ['--selftest'], tier: 'core', wall: 10 },
+  { id: 'PARKCLEAR', file: '_parkclear_check.js', argv: ['--selftest'], tier: 'core', wall: 240 },   // WS-739 (the user 28 Dec): every land strip's plane park cleared (no tree, bush, grass, stick, rock), on the strip's own surface, levelled, clear of the runway, with its way out onto the centreline; the paint's triangles counted
   // WS-140: the buildings take the light - every generator's preset over an albedo floor (the real three, the library's
   // own table), the ground's snow round the meteo station and not round HOME (world.snowAt), the house hook's snow term
   { id: 'BLDLIGHT', file: '_bldlight_check.js', tier: 'core' },
