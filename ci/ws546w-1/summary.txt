@@ -23,7 +23,7 @@ GATE ROUTE: FAIL
    (RWYKIT on 6e8065ce50 was FAIL (2 of 53) - the old 2.5-6 deg range, superseded by the run above)
 == GATE lines, base e1957d192a:
 GATE ALTIPORT: FAIL (6)
-ROUTE: pending
+GATE ROUTE: FAIL
 
 == every FAIL row, whole:
 [ALTIPORT @6e8065ce50] FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))  <- SAME row on base
@@ -38,9 +38,12 @@ ROUTE: pending
 [ALTIPORT @base e1957d192a] FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
 [ALTIPORT @base e1957d192a] FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
 [ALTIPORT @base e1957d192a] FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
-[ROUTE @6e8065ce50] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
-[ROUTE @6e8065ce50] FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
-[ROUTE @6e8065ce50] FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
+[ROUTE @6e8065ce50] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s  <- SAME row on base
+[ROUTE @6e8065ce50] FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5  <- SAME row on base
+[ROUTE @6e8065ce50] FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s  <- SAME row on base
+[ROUTE @base e1957d192a] FAIL fly:jodel: the hands: reversals on the route under PILOTACT's 12/min - da 2.0 dr 15.2 /min over 507 s
+[ROUTE @base e1957d192a] FAIL fly:metal: the drawn profile is clean for this aeroplane (no conflict, no point it cannot make) - WP1 climbs 2.6 m/s, plan limit +2.5
+[ROUTE @base e1957d192a] FAIL fly:metal: the hands: reversals on the route under PILOTACT's 12/min - da 2.3 dr 23.9 /min over 344 s
 
 (NEW/same by row: a branch row is SAME when the base run has the row with the same words, numbers aside.)
 logs: rest/b_<GATE>.log (branch), rest/base_<GATE>.log (base), rest/build_*.log, rest/steps.txt; the 26 Dec part: gates.log, build.log, summary_paused_6e8065ce50.txt
