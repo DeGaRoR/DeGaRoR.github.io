@@ -9,3 +9,4 @@ W=$PWD; O=$W/ci/deform-ws681w-a; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fb
 HEADCHECK git rev-parse HEAD = a355b6050c883f348f236365fdf3dccc100b2b63 = the job's ref a355b6050c883f348f236365fdf3dccc100b2b63
 resumed 2026-12-28T00:38:09Z (container restart)
 HEADCHECK after the restart: HEAD d945f4dde2800663f9f5ff35908825d25a3d8845 is this job's own result commits on top of the ref a355b6050c883f348f236365fdf3dccc100b2b63 (only ci/ differs; the code is exactly the ref)
+end 2026-12-28T03:03:00Z

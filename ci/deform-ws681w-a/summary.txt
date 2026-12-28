@@ -75,3 +75,30 @@ GATE FLEX: PASS
 GATE FLEX: PASS
 == gates_cert
 GATE DMGCERT: PASS
+
+== every listed gate's verdict (a gate with no GATE line = NO VERDICT):
+  ARMLOAD          PASS
+  FLATPOST         PASS
+  STANDYIELD       PASS+FAIL (2)+PASS+PASS
+  FLEX             PASS+PASS+PASS
+  ULTRALIGHT       PASS
+  DMGMEMBERS       PASS
+  DMGDRIVE         PASS
+  DMGFALL          PASS
+  DMGINTEGRITY     PASS
+  DMGOCCUPANT      PASS
+  DMGSETTLE        PASS
+  DMGNOSEOVER      PASS
+  DMGNOSE          PASS
+  DMGWRECK         PASS
+  DMGWALL          PASS
+  DMGGEAR          FAIL
+  DMGCLUSTERS      FAIL
+  DMGDAMP          FAIL (4)
+  DMGTYRE          FAIL (3)
+  DMGSCAR          FAIL (2 of 111)
+  DMGDETERMINISM   FAIL
+  DMGFABRIC        PASS
+  DMGCOMPOSITE     PASS
+  DMGPOD           PASS
+  DMGCERT          PASS
