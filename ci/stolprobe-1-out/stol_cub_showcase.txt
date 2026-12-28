@@ -1,0 +1,14 @@
+stol_cub_showcase.json mn_strip {"len":250,"wid":18,"surface":6,"elev":346.7980078261866,"hdg":-95,"altiport":false,"profile":null}
+sheet {"mass":0,"VRot":13.6,"TORun":52,"VTailUp":10.9,"flapsTO":null}
+pose hold along -70.0 of +- 125 | run ahead 195 m
+t 0.0 HOLD V 0.0 along -71.0 cross 0.0 flap 0.00
+t 2.0 ROLL V 0.0 along -71.0 cross 0.0 flap 0.00
+  roll 0 s V 0.0 along -71.0 thr 0.03 brake 0.50 flap 0.00 agl 1.33
+  roll 1 s V 1.4 along -70.4 thr 0.65 brake 0.00 flap 0.14 agl 1.34
+  roll 2 s V 3.9 along -67.8 thr 1.00 brake 0.00 flap 0.28 agl 1.34
+  roll 3 s V 6.6 along -62.5 thr 1.00 brake 0.00 flap 0.42 agl 1.38
+  roll 4 s V 9.2 along -54.7 thr 1.00 brake 0.00 flap 0.50 agl 1.40
+  roll 5 s V 11.5 along -44.3 thr 1.00 brake 0.00 flap 0.50 agl 1.42
+t 8.0 LIFTOFF V 13.9 along -31.8 cross -1.0 flap 0.50
+t 12.6 CLIMB V 18.0 along 45.8 cross -3.5 flap 0.50
+dep {"technique":"short","Vx":16.5,"runNeed":52,"len":250,"surface":6,"stol":true}
