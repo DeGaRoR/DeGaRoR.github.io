@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-28T17:44:43Z
-RUNNING: idle
+2026-12-28T17:44:45Z
+RUNNING: deform-perfrest-b2 (A0 REDS) since 17:44Z
 QUEUE PLACES: 1 mw4-d RUNNING (A0 REDS, tonight's test tree, adf4e05462, deadline 18:05Z, alone) / 2 deform-perfrest-b2 (A0 REDS, Deform, 3fa063d1b1; STOPPED 17:28Z for mw4-d, reruns from its start after it) / 3 deform-quietcut (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone; after perfrest-b2) / 4 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after quietcut) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
