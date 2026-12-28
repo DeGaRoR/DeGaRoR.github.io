@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T14:27:37Z
+2026-12-28T14:27:47Z
 RUNNING: fseed2-rc (A0 REDS) since 14:27Z
-QUEUE PLACES: 1 fseed2 RUNNING (A0 REDS, b820db4afc, ~5 min, alone) / 2 fseed2-rc (A0 REDS, the control on the RC tree, 380079b239, ~5 min, alone; after fseed2) / 3 stolprobe-1 (A0 REDS, Pilot's STOL probe, bb2172f35d, ~2 min, alone; after fseed2-rc) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 fseed2-rc RUNNING since 14:27Z (A0 REDS, the control on the RC tree, 380079b239, ~5 min, alone) / 2 stolprobe-1 (A0 REDS, Pilot's STOL probe, bb2172f35d, ~2 min, alone; after fseed2-rc) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- tmsplit-1 DONE (helper 27, 19ce3c25e): TERRAINMATCH FAIL/FAIL; only on V1: 'grass one's cells round a strip split' row; w18 strip p95 9.43->8.66, creased 130->51; w16/w17 same; HOME rows same
 - reds-b3node-1 DONE 19:13Z (A0 REDS, 7136ece73+): PASS 9 / FAIL 1 (PILOTPAGE (4): 'no page target', a page that never came up) / NO VERDICT 0
 - 20:37Z engmix-1 DROPPED (Engines heat: moved to WORKER-10 as engmix-1b); never started; worktrees removed
 - 20:42Z floatcg-p1 WITHDRAWN (Planes fleet / A0 REDS: moved to WORKER-3); never started; its branch left to W3
@@ -56,3 +55,4 @@ deform-ws681h-rc-a DONE 12:48Z (A0 REDS, Deform H on the RC part A): STANDYIELD 
 ws681h-sy4 DONE 13:14Z (A0 REDS, STANDYIELD in 4 shards): COMMITHYGIENE PASS, build 0, STANDYIELD PASS (4 shards, 1506 s); run.sh exit 1 though its summary says DONE ALL PASS (c285625e22)
 deform-gwhy-2 DONE 14:09Z (A0 REDS, Deform analysis): DONE, builds 0/0, plain and diag rc 0, all 4 end hashes SAME (f6b9c90bd1)
 deform-cutms-2 DONE 14:15Z (A0 REDS, Deform analysis): DONE, builds 0/0, 3 runs rc 0 (35eaa8aba3)
+fseed2 DONE 14:27Z (A0 REDS): DONE ALL PASS (COMMITHYGIENE, build, UPDATE, PLANETHUMB, CANDIDATES, WEARTAB) (2844c5cfdc)
