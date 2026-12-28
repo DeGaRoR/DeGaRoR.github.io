@@ -467,7 +467,7 @@ console.log('\n3. THE LAWS');
         verdict(M.impTrees === false && typeof M.impN === 'number'
           && w.indexOf('if (MIR.impTrees && o.userData.tree3d) { MIR.impN++; return out(o, 4); }') >= 0
           && w.indexOf('const TN = MIR.impTrees ? mirrorTreeNear() : null, tn0 = TN ? TN.value : 0; if (TN) TN.value = 0;') >= 0
-          && w.indexOf('try { renderer.render(scene, mc); } finally { if (TN) TN.value = tn0;') >= 0
+          && w.indexOf('try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; if (TN) TN.value = tn0;') >= 0
           && /MIR\.impTrees = \/\[\?&\]mirimp=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
           && (rw.match(/m\.userData\.tree3d = true;/g) || []).length === 2 && /treeLod: \{ near: uNear,/.test(rw),
           'impostor trees: the 3D trees out of the mirror\'s capture and every far picture drawn from the eye out, the near edge put back after it (off by default, ?mirimp=1 = on)'); }

@@ -1835,7 +1835,7 @@ const WATER = (() => {
     const kids = once && MIR.flat && MIR_FL.length ? scene.children : null, n0 = MIR_FL.length; if (kids) { scene.children = MIR_FL; MIR.flatN++; }
     // IMPOSTOR TREES: every far picture drawn from the eye out - the trees' near edge (render_world uNear, WORLD.treeLod.near) at 0 for the capture alone
     const TN = MIR.impTrees ? mirrorTreeNear() : null, tn0 = TN ? TN.value : 0; if (TN) TN.value = 0;
-    try { renderer.render(scene, mc); } finally { if (TN) TN.value = tn0; if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
+    try { renderer.render(scene, mc); } finally { if (kids) mirrorUnflat(scene, kids, n0); else MIR_FL.length = 0; if (TN) TN.value = tn0; scene.matrixWorldAutoUpdate = mwa; MIR.capturing = false; mirrorUncull(); for (const o of skipped) o.visible = true; if (sc) { MIR.rt.scissorTest = false; MIR.rows = MIR.rows || 1; } }
     MIR.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
     scene.background = bg;
     renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
