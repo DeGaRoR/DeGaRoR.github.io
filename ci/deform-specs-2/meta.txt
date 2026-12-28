@@ -1,0 +1,7 @@
+sha: f9a5bb3513bb8fc1ded77faa812a2733dafdea65
+out: claude/ci-results-deform-specs-2
+04:27:27 fresh detached worktree /workspace/wt-deform-specs2 HEAD f9a5bb3513bb8fc1ded77faa812a2733dafdea65
+04:27:27 cmd (from the worktree root): bash ci_tools/deform-ws681a/run_specs.sh   (read first: the diff from 5386ffa14a is path.resolve in dump_specs.js + the out dir name)
+04:28:05 run_specs.sh exit 0 38 s
+04:28:05 specs.json 74921 bytes, sha256 1ae27115380ffa9b; tree after: 1 changed paths
+04:28:05 specs.json vs deform-specs' W3 extra w3_abs/specs.json: IDENTICAL bytes
