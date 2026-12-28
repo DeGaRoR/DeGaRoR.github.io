@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T04:38:37Z (UTC)
+- updated: 2026-12-28T04:49:37Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-1 shard 3 (since 02:45Z), then shard 4. Priority jobs all done. (Noted A0's word: no local edits to run_gates.js without asking A0 first.)
+- state: ALIVE. BUSY: steer5-1 (PRIORITY, since 04:58Z), beside savecyc-1 shard 3; then shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,8 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- savecyc-1 shard 3 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e -> claude/ci-results-savecyc-1-3: RUNNING since 02:45Z, 7 of 18 cards at 04:40Z (~16 min a card); progress pushed every ~10 min. Then shard 4 -> claude/ci-results-savecyc-1-4.
+- steer5-1 (from * A0 REDS, PRIORITY, by 08:30 A0's time = 07:30Z) fresh worktree at 12564831d1, bash ci/steer5-1/run.sh from the repo root (COMMITHYGIENE, STEERNEW 4 shards in turn) -> claude/ci-results-steer5-1, out-steer5-1/ copied to ci/steer5-1-out/ after every gate; run_gates' own STEERNEW summary row quoted word for word at the top. RUNNING since 04:58Z: COMMITHYGIENE PASS, build exit 0.
+- savecyc-1 shard 3 (since 02:45Z, 8 of 18 cards at 04:46Z, ~16 min a card) runs on beside it, untouched: finishing it first would miss 07:30Z. Shard 4 starts only after shard 3, long after steer5-1.
 ## Queue (in order)
 ## Finished
 - steer4-1: DONE 04:37Z on 3b216f9b40 -> claude/ci-results-steer4-1 (fb60004b2). COMMITHYGIENE PASS, build exit 0, JOINPARITY PASS. STEERNEW: every shard's own GATE line PASS ('GATE STEERNEW [shard i/4]: PASS', i = 0..3, exit 0, partition lines agree), BUT run_gates' summary row reads FAIL (exit 1) and the job's run.sh 'NO VERDICT': run_gates.js:1946 takes a shard as ok only on ^GATE STEERNEW: PASS$, and the shards print '[shard i/4]' before the colon - a print-format mismatch in the tree, nothing changed here.
