@@ -4,3 +4,8 @@ BUILD | exit 0 | 4 s
 MISSIONFEAS | exit 1 | 420 s
 GATE MISSIONFEAS: FAIL (2)
 DONE ws785-3
+
+== WORKER-5 (added 19:11:29Z): FAIL rows, word for word (missionfeas.txt):
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+(ran beside glarecock-2's ~1 min run at 19:02-19:03Z: the 2 jobs overlapped; not a timing)
