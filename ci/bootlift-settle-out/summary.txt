@@ -1,3 +1,6 @@
+DONE bootlift-settle (06bf500692; WORKER-7, one lane; 21:56-21:59Z 28 Dec; run.sh rc 0; 0 OOM kills; HEAD unchanged, 0 tracked files changed): CHECK exit 0, SETTLE exit 0 in 185 s; settle.json is the probe child's whole output (the end of it in run.sh's SETTLE row); settle.err 0 bytes.
+
+== run.sh's own summary (word for word):
 bootlift-settle HEAD 06bf50069299b9e19aca955e93eeea240027cc82
 RAN bootlift-settle
 CHECK | exit 0

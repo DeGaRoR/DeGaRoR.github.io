@@ -1,0 +1,5 @@
+bootlift-settle HEAD 06bf50069299b9e19aca955e93eeea240027cc82
+RAN bootlift-settle
+CHECK | exit 0
+SETTLE | exit 0 | 185 s | 13],"lod":[1231,19339],"hlod":[39,969],"hit":[7,224],"count":[1164,19218]},"end":{"prem":0,"geo":1,"fill":0,"fillNear":0,"cover":0,"grass":0,"lawn":0,"rocks":0,"rockRing":0,"cards":0,"lod":1,"stripsFar":0,"hlod":0,"hit":0,"life":0}},"bootState":"loading","renders":{"world":0,"shed":4,"other":3673}}
+DONE bootlift-settle
