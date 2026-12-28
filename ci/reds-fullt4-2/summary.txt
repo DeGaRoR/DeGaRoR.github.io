@@ -1,0 +1,59 @@
+reds-fullt4-2 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
+RUNNING (WORKER-10, its own container, one lane): 0 of 10 lines done; updated 14:10:03Z
+
+line 00 (node tools/build.js   # physics-trial-4 ): pending
+line 01 (node -e "const f=require('fs');const a=f): pending
+DERIVED (7 aeroplanes) pending
+AUDIO pending (line 04)
+WIPLINE pending (line 04)
+FLEX pending (line 04)
+MISSIONFEAS pending (line 06)
+CUTFOLD pending (line 08)
+REFLOCK pending (line 08)
+HISTORY pending (line 08)
+SCENES pending (line 08)
+LOADS pending (line 08)
+LIFE pending (line 08)
+PERFBENCH pending (line 08)
+REF pending (line 08)
+STARTER pending (line 08)
+PROPFIT pending (line 08)
+REALREFS pending (line 08)
+ELEC pending (line 08)
+DMGCRASHUI pending (line 09)
+STRIPWORKER pending (line 10)
+CARDFUTURE pending (line 11)
+ENGHEADS pending (line 11)
+TREEWALK pending (line 11)
+STEADY20 pending (line 12)
+TREEPACKJS pending (line 12)
+ENGID pending (line 12)
+HWCOV pending (line 12)
+FLOWNBAKE pending (line 12)
+FLEET pending (line 12)
+CARS pending (line 12)
+ENGINE pending (line 12)
+PROPS pending (line 12)
+SEATS pending (line 12)
+SAVE pending (line 12)
+WORKBENCH pending (line 12)
+FLAPS pending (line 12)
+
+SKIPPED (not run, by this worker's node-only brief; written as the job's README and A0 REDS say):
+  FLOATDUP SKIPPED-BROWSER
+  CLOUD SKIPPED-BROWSER
+  TUTORLOCK SKIPPED-BROWSER
+  ASSETBUDGET SKIPPED-BROWSER
+  HBPHONE SKIPPED-BROWSER
+  SOFTGPU SKIPPED-BROWSER
+  GE SKIPPED-VOID (4b)
+  DMGHULL SKIPPED-VOID (4b)
+  PILOTACT SKIPPED-VOID (4b)
+  DMGINST SKIPPED-VOID (4b)
+  SIMWORKER-PAGE SKIPPED-VOID (4b)
+  GLIDE SKIPPED-VOID (4b)
+  GEN SKIPPED-VOID (4b)
+  STORESPOT SKIPPED-VOID (4b)
+  STORAGE SKIPPED-VOID (4b)
+
+counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 15

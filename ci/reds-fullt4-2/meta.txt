@@ -1,0 +1,18 @@
+job reds-fullt4-2, WORKER-10
+ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (git rev-parse HEAD: 62f3d143a52b2a117ef73012fef209ad8addbca8)
+list: claude/reds-full-jobs b7b11c322 fullt4/reds-fullt4-2.txt; start 2026-12-28T14:10:03Z; nproc 4; node v22.24.0
+commands run, in order, from flyDiy/ (the list's lines; browser and timing ids taken out of their --only lists, see skipped.txt):
+     1	node tools/build.js   # physics-trial-4 is SOURCES ONLY: build here, testing only, NEVER commit the build
+     2	node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"
+     3	for n in 1 9 12 53 50 26 17 22 56 58 104 107 113 125 129; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane a process, 15 of 44; a row per aeroplane in summary.txt
+     4	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+     5	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=AUDIO,WIPLINE,FLEX
+     6	# ALL SKIPPED-VOID: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+     7	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONFEAS
+     8	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+     9	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,REFLOCK,HISTORY,SCENES,LOADS,LIFE,PERFBENCH,REF,STARTER,PROPFIT,REALREFS,ELEC
+    10	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+    11	node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPWORKER
+    12	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUTURE,ENGHEADS,TREEWALK   # registered since 22 Dec
+    13	node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STEADY20,TREEPACKJS,ENGID,HWCOV,FLOWNBAKE,FLEET,CARS,ENGINE,PROPS,SEATS,SAVE,WORKBENCH,FLAPS
+    14	# ALL SKIPPED: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SOFTGPU
