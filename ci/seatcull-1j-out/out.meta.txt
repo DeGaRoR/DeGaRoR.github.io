@@ -1,4 +1,4 @@
 JOB seatcull-1j (* A0 REDS, an evening job); out claude/ci-results-seatcull-1j, ci/seatcull-1j-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
-start 2026-12-28T13:30:21Z; RUNNING
+start 2026-12-28T13:30:21Z; end 2026-12-28T14:42:32Z
 fresh detached worktree at 361d3a9e0504270e1e3fb1ba37d8c7a27e3c34c7 (claude/ci/seatcull-1j), HEAD 361d3a9e0504270e1e3fb1ba37d8c7a27e3c34c7; from its root: bash ci/seatcull-1j/run.sh $PWD/out-seatcull-1j (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
