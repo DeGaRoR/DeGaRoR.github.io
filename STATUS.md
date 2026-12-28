@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T09:37:52Z
+# WORKER-1 status, 2026-12-28T09:38:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-eg-2 since 08:02:02Z
+- reds-eg-2 since 09:37:55Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -989,6 +989,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:18Z A0 REDS: c28-b1 line 12 DMGDETERMINISM: GATE DMGDETERMINISM: FAIL (exit 1, 917 s; pushed 0a29b37ab). Its 20 FAIL rows are the known master red: 19 word for word as grace7's base run; the census row differs only by the line number on the release tree: 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, 43_pilot.js:4155 hAt cos (was 4151). c28-b1 was stopped right after line 12 (line 13 had not begun its gate; its 3 s of log dropped), beta50-1 ran, and c28-b1 resumed at 09:17Z with START=13 (IMPSHARE now, then CLOUDSOFT).
 - 09:18Z A0 REDS: beta50-1 DONE ALL PASS (claude/ci-results-beta50-1 5a20b57df, ci/beta50-1-out/: summary, verdicts, gates/BETA.log + COMMITHYGIENE.log, build, meta; HEADCHECK = c6bea553720fe53308afb70dad4264d106d9a13d, fresh worktree, alone; 09:13-09:17Z): COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS; BUILD | exit 0; BETA | exit 0 | 209 s | GATE BETA: PASS - the release's red row is now ok BETA: every beta row's pictures are current (baked after its build file's last change)  (40 rows); all 26 BETA rows ok, no FAIL row.
 - 09:37Z A0 REDS: REDS C28 b1 DONE 09:36:46: PASS 11 / FAIL 2 / NO VERDICT 0 (claude/ci-results-c28-b1 ffdbc5f7f; ci/c28-b1-out/: summary.txt + line1..14 logs; no gate wrote a picture; 29876a1c9, HEAD checked; 08:27-09:37Z, alone; worktree clean: only the untracked run_gates_long.js and out dir). Per gate: CARDS PASS, DMGGLASS PASS, GARAGEBUGS PASS, GARAGETAPS PASS, FLOATDUP PASS, PRECISE PASS, HBPHONE PASS, NOCONES PASS, GARAGEBUGS-PAGE PASS, IMPSHARE PASS (389 s, no page exception), CLOUDSOFT PASS (775 s); FAIL BETA (the one row: every beta row's pictures are current - 50 list:50 (build 2026-12-27); cured by beta50-1, PASS) and FAIL DMGDETERMINISM (the 20 known master rows; census at 43_pilot.js:4155). No SKIPPED-BROWSER, no Target crashed, no Chrome OOM in any line. Queue resumed: garage-rigtest-1 and water-keep-1c were already DONE before the pause, so next is reds-eg-2 from its line 8 (of 21), then reds-fullt4-8 from line 9.
+- 09:38Z A0 REDS: reds-eg-2 line 7 (08:02-08:25Z, pushed with the pause b3fba6cfe): GATE CUTFOLD: PASS; GATE DESTTO: PASS / FAIL / PASS (3 shards) - the one FAIL row: FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF; GATE DMGFALL: PASS; GATE DMGGLASS: PASS; GATE DMGINST: PASS. Now line 8 of 21 (ENERGY, ENGHEADS, ENGHEADS-PAGE, ...) from 09:38Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
