@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 22:12Z
+# WORKER-2 status, 2026-12-28 22:20Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1269,6 +1269,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 21:50 deform-obstarm part 1 done (base build rc 0; eqv base 4/4 rc 0, 450 lines; pushed fd72d29aa, after I fixed my copy filter: its earlier pushes held no results). Part 2 (cand build + eqv cand) STARTED. NEW, head of the queue after deform-obstarm: t29b-8 (A0's release count; ci/t29b/run.sh read) at 3da136bf9
 - 21:58 queue per A0: deform-obstarm (part 2 running) -> t29b-8 -> grassfoot-2n -> terrainmatch-master-1 -> ws808-programs-2 -> ws772-6, ws772-7, liftoff-14t (9a38fe489), deform-quietcut2
 - 22:05 SWAP: grassfoot-2n superseded by grassfoot-3n (b07c93e1a), still right after t29b-8
+- 22:20 deform-obstarm part 2 done (cand build rc 0, eqv cand 4/4 rc 0); part 3 (eqv ctl) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
