@@ -12,6 +12,7 @@ PATCHWORKER | exit 0 | 404 s | GATE PATCHWORKER: PASS;
 SMALLFAR | exit 0 | 0 s | GATE SMALLFAR: PASS;
 LODS | exit 0 | 38 s | GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;GATE LODS: PASS;
 STRIPINC | exit 0 | 348 s | GATE STRIPINC: PASS;
+PREMCOOK | exit 0 | 489 s | GATE PREMCOOK: PASS;
 == FAIL rows, word for word
 TERRAINMATCH |   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
 TERRAINMATCH |   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
