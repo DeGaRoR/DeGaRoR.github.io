@@ -15,3 +15,7 @@ DMGGLASS  PASS   106.0 s
 GATE GARAGEBUGS: PASS
 GARAGEBUGS PASS    53.0 s
 == line 5 start 08:30:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS
+   line 5 exit 0 08:33:49
+GATE GARAGETAPS: PASS
+GARAGETAPS PASS   198.3 s
+== line 6 start 08:33:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
