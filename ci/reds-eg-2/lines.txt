@@ -24,3 +24,5 @@ LINE 7/21 start 08:02:03: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 7 exit 1 | memory kills 0 | GATE lines: 9
 LINE 8/21 start 08:25:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENERGY,ENGHEADS,ENGHEADS-PAGE,ENGINELESS,ENGUNITS
 PAUSED after line 7 of 21 (08:25:44) - PAUSED for the release browser gates; resumes at line 8
+LINE 8/21 start 09:37:56: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENERGY,ENGHEADS,ENGHEADS-PAGE,ENGINELESS,ENGUNITS
+LINE 8 exit 0 | memory kills 0 | GATE lines: 5
