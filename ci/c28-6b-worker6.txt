@@ -3,3 +3,4 @@ cmd, from the repo root in a fresh shell: bash ci/c28/run.sh 6b "$PWD/out-c28-6b
 all 49 gates node-only (each run here before; the timing-scan hits COVERGROW, STOL, STAGES, GROUNDCEIL, MATLIB, PILOTS judged on earlier runs); one lane, nothing beside it
 nproc 4, node v22.24.0, dmesg kills at start 0, start 2026-12-28T10:14:18Z
 build.js exit 0 10:14:24; git status lines after the build: 0 (never committed)
+run.sh exit 0; end 2026-12-28T11:40:38Z; dmesg kills now 0
