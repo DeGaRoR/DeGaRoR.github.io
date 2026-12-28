@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T19:11:40Z
+2026-12-28T19:11:55Z
 RUNNING: deform-quietcut (A0 REDS) since 19:03Z
-QUEUE PLACES: 1 deform-quietcut RUNNING since 19:03Z (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone) / 2 drawcensus-1 (A0 REDS, A0 TOP PRIORITY, 1fd7145b0b, node, ~40 min, alone; right after quietcut; NOTE 3959b95e17 missing on origin) / 3 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after quietcut) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 deform-quietcut RUNNING since 19:03Z (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone) / 2 drawcensus-1 (A0 REDS, A0 TOP PRIORITY, 1fd7145b0b, node, ~40 min, alone; right after quietcut; NOTE 3959b95e17 missing on origin) / 3 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after drawcensus-1) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
