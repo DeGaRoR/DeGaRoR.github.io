@@ -7,3 +7,7 @@ GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
 GATE GLARESEAT: PASS
 GLARESEAT PASS   996.7 s
 == line 3 start 08:39:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+   line 3 exit 0 08:58:10
+GATE SIMWORKER-PLACE: PASS
+SIMWORKER-PLACE PASS  1133.2 s
+== line 4 start 08:58:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
