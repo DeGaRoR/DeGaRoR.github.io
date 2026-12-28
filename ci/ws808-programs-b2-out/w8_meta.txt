@@ -3,3 +3,4 @@ start 2026-12-28T19:34:21Z; ref claude/garage-ws808-programs-b2 5c1bdf0a662c21ce
 cmd (worktree root): bash ci/ws808-programs/run.sh ci/ws808-programs-b2-out
 read-only, 8 GB heap (A0); the page in node, no browser
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
+end 2026-12-28T19:35:57Z; run.sh exit 0
