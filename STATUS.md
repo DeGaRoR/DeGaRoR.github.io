@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T04:49:37Z (UTC)
+- updated: 2026-12-28T04:49:45Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: steer5-1 (PRIORITY, since 04:58Z), beside savecyc-1 shard 3; then shard 4.
+- state: ALIVE. BUSY: steer5-1 (PRIORITY, since 04:49Z), beside savecyc-1 shard 3; then shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- steer5-1 (from * A0 REDS, PRIORITY, by 08:30 A0's time = 07:30Z) fresh worktree at 12564831d1, bash ci/steer5-1/run.sh from the repo root (COMMITHYGIENE, STEERNEW 4 shards in turn) -> claude/ci-results-steer5-1, out-steer5-1/ copied to ci/steer5-1-out/ after every gate; run_gates' own STEERNEW summary row quoted word for word at the top. RUNNING since 04:58Z: COMMITHYGIENE PASS, build exit 0.
+- steer5-1 (from * A0 REDS, PRIORITY, by 08:30 A0's time = 07:30Z) fresh worktree at 12564831d1, bash ci/steer5-1/run.sh from the repo root (COMMITHYGIENE, STEERNEW 4 shards in turn) -> claude/ci-results-steer5-1, out-steer5-1/ copied to ci/steer5-1-out/ after every gate; run_gates' own STEERNEW summary row quoted word for word at the top. RUNNING since 04:49Z: COMMITHYGIENE PASS, build exit 0.
 - savecyc-1 shard 3 (since 02:45Z, 8 of 18 cards at 04:46Z, ~16 min a card) runs on beside it, untouched: finishing it first would miss 07:30Z. Shard 4 starts only after shard 3, long after steer5-1.
 ## Queue (in order)
 ## Finished
