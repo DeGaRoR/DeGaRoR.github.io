@@ -9,4 +9,5 @@ BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 UISMOKE | exit 0 | 131 s | GATE UISMOKE: PASS;
 PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
 FLOWNBAKE | exit 0 | 0 s | GATE FLOWNBAKE: PASS;
+DMGWRECK | exit 0 | 142 s | GATE DMGWRECK: PASS;
 == FAIL rows, word for word
