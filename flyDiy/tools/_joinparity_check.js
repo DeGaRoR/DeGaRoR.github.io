@@ -228,6 +228,11 @@ const DOORS = {
     // (MWFIX, REDS 16 Dec: GATE WALKSKIP boots the page under node (_page_node.js) with the Cub's file as its autosave
     // (flydiy.wip) and judges the scenery's matrices - the page's own load chain; node only hands the bytes over)
     '_walkskip_check',
+    // (WS-596, declared 28 Dec on A0's word: GATE POSETOL boots the page under node (_page_node.js) with the Cub's file as its
+    // autosave (flydiy.wip) - the game's page and the reference ?posetol=0, flown in lockstep - and judges the drawn skin against the exact
+    // pose on what the page's OWN load door made of the file. Through _load_build each page would be handed an already-joined
+    // spec and join it again: not the file through the page's door any more. Node reads nothing of the card itself)
+    '_posetol_check',
     // (G2799, the census of 20 Oct: the tour flown in the real page from the WIP slot, the storage screen's shelf, the
     // garage's clock bake under _page_node with the file as its autosave - the page's own chain each time)
     'tour_real', 'storage_shot', '_clockbake_check',
