@@ -30,3 +30,5 @@ LINE 12/15 start 12:28:43: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 12 exit 1 | memory kills 0 | GATE lines: 12
 LINE 13/15 start 12:40:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NIGHTEXPOSURE,PHONETAP,FMIST,LIGHT,DMGSETTLE,SHEDSHADOW,LINKFLEX   # SKIPPED-VOID (4b): ROLLANIM
 LINE 13 exit 1 | memory kills 0 | GATE lines: 7
+LINE 14/15 start 12:50:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HEATNET,HISTPENDING,ZONES
+LINE 14 exit 0 | memory kills 0 | GATE lines: 3
