@@ -2,3 +2,6 @@ B build exit 0 start 2026-12-27T17:15:45Z end 2026-12-27T17:15:48Z
 B gates exit 1 start 2026-12-27T17:15:48Z end 2026-12-27T20:34:02Z; kills 1
 M build exit 0 start 2026-12-27T20:34:30Z end 2026-12-27T20:34:32Z
 M gates exit 1 start 2026-12-27T20:34:32Z end 2026-12-27T23:45:59Z; kills 1
+B OPENORDER in gates_B.log: 4 shard blocks, 3 GATE lines
+B OPENORDER rerun build exit 0
+B OPENORDER rerun alone --jobs=1 exit 1 start 2026-12-27T23:55:53Z end 2026-12-28T00:25:53Z; kills 0
