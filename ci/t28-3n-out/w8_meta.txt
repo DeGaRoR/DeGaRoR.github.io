@@ -1,3 +1,5 @@
 job t28-3n (from * A0 REDS, release; WORKER-8, node only, own container, no helper, nothing beside it)
 W8 start 2026-12-28T11:14:21Z; ref claude/ci/t28-3 b6a6153f7570742a11fded9130e4c96fb90e20ac; HEAD b6a6153f7570742a11fded9130e4c96fb90e20ac; nproc 4; node v22.24.0
 cmd (worktree root): bash ci/t28-3/run.sh n "$PWD/out-t28-3n"; NO build (the built tree is the candidate); out copied to ci/t28-3n-out/ after every gate
+W8 run.sh exit 0 at 2026-12-28T11:20:05Z
+W8 end 2026-12-28T11:20:05Z
