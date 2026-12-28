@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T04:07:07Z (UTC)
+- updated: 2026-12-28T04:07:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - savecyc-1 shards 5 then 6 (from * A0 REDS): RUNNING since 04:0xZ
-- last progress: 04:07Z: rockprobe1 DONE @ 402073de1 (PASS 56 / FAIL 3 / NV 1: STAND threw - RPROBE is not defined); savecyc-1 shard 5 running, then 6, then ws652-3h-w8
+- last progress: 04:07Z: rockprobe1 DONE @ 402073de1 (55 gates: PASS 51 / FAIL 3 / NV 1 - gates.txt holds 54, not 59; STAND threw: RPROBE is not defined); savecyc-1 shard 5 running, then 6, then ws652-3h-w8
 - queue: 0b. savecyc-1 [RUNNING shard 5] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
@@ -136,7 +136,7 @@
 - reds-tw-3 STOPPED by REDS: count closed (A0, 16:2xZ) @ bb35c067f: lines 1-2 done (build, line 2), line 3 DERIVED 8 of 14 planes PASS (list:12 26 56 107 129 25 6 85), list:109 cut at the stop (no verdict), lines 4-12 NOT RUN; wt-tw3 removed
 - turnpads-5b (from * A0 REDS) DROPPED before its start (TOUR read in turnpads-2 STEP 6) @ 5626b6091
 - planes-piper-fl-1 (from * Planes, 28 Dec release) DONE 02:0xZ @ dc3efb266 ("BEFORE DERIVED dropped by Planes"): AFTER b99ce858f7 vs BEFORE 4d9dceeeb9. RED ON AFTER ONLY: NOSELEG (1 row: KEPT PA-28 Cherokee reopened on the cowl, 2.22e-16 m off 'to the bit'). Same reds on both: MEDIA (600 rows), CANDIDATES (1), MISSIONFEAS (2), STANDYIELD (2, alone too). AFTER DERIVED FAIL list:27 Ultralight twin on floats only (list:109 ok; BEFORE dropped). ROUNDTRIP/PARKED PASS alone on both (first reds were OOM kills). Flights 10/10 completed, none crashed: worst sink 0.40 vs 0.24 m/s, disc roll-out 23.8 vs 25.6 cm, parked 25.8 vs 27.7 cm, deck 2.76 vs 2.75 deg. Band: roc -0.06 m/s min/typ, TOgrass +1..2 m, rest same
-- rockprobe1 (from * A0 REDS) DONE 04:03Z @ 402073de1: 59 gates + COMMITHYGIENE, one at a time: PASS 56 / FAIL 3 (CONTACT: Jolene strips' drawn surface and apron/grass pavement points off their bounds; TERRAINMATCH: gamer w16/w17 strip and overrun p95 6.3-76.9 mm > 5; TREECRASH: 2 of its GATE lines FAIL) / NO VERDICT 1 (STAND: THREW, ReferenceError: RPROBE is not defined in nearTag - the branch's code, not an OOM kill, so no rerun); no OOM kill; read against master d33acdc92a's base by REDS
+- rockprobe1 (from * A0 REDS) DONE 04:03Z @ 402073de1: gates.txt holds 54 gates (A0 said 59; all 54 ran) + COMMITHYGIENE, one at a time: PASS 51 / FAIL 3 (CONTACT: Jolene strips' drawn surface and apron/grass pavement points off their bounds; TERRAINMATCH: gamer w16/w17 strip and overrun p95 6.3-76.9 mm > 5; TREECRASH: 2 of its GATE lines FAIL) / NO VERDICT 1 (STAND: THREW, ReferenceError: RPROBE is not defined in nearTag - the branch's code, not an OOM kill, so no rerun); no OOM kill; read against master d33acdc92a's base by REDS
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
