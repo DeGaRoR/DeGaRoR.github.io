@@ -1,3 +1,21 @@
+DONE game-ws734-2 (3d6f552e82 = Game's claude/ready/ws734-2 60b8eacf40, 'wreckq paused, the bar unchanged', + ci/game-ws734-2/; 15:31-15:59Z 28 Dec; 0 OOM kills): 3 PASS / 1 FAIL / 0 NO VERDICT of 4 - COMMITHYGIENE PASS (merge base d33acdc92a, 12 ahead), BUILD exit 0 (never committed), DMGWRECKBIND FAIL, JOINPARITY PASS.
+  NOTE: this ref changes the gate's own file against game-ws734-1's ref 0000e7e378: tools/_dmg_wreckbind_check.js (+14/-5) and tools/wreckq_check.js (+20/-5) - Game's change, for REDS to read; run as written.
+  DMGWRECKBIND: shards 0/3 and 1/3 PASS; shard 2/3 FAIL again, ran to the end (cub-queue 342 s, exit 0 - not a kill or a timeout), 4/6 checks. Its block word for word:
+    --- shard 2/3 (342.2 s) ---
+    == GATE DMGWRECKBIND: the wreck's binding and queue pictures (WS-734) [shard 2/3] ==
+      (cub-queue: 342 s, exit 0)
+      FAIL the Cub's queue pictures: the crash flown, the three moments reached, no page error (+1 s, +5 s)
+        (the run: first break at 1.37 s, ended at 12.28 s of sim after 5400 pictures, 97 s wall)
+      ok   at +1 s: the pause held the state (the sim's clock still across A, B and C)
+      ok   at +1 s: what a queue picture keeps is a whole pose (0 mm against 0 mm between two whole poses of the same state, + 0.05; 342 meshes; 0 queue pictures, 0 kept)
+      ok   at +5 s: the pause held the state (the sim's clock still across A, B and C)
+      ok   at +5 s: what a queue picture keeps is a whole pose (0 mm against 0 mm between two whole poses of the same state, + 0.05; 342 meshes; 0 queue pictures, 0 kept)
+      FAIL the queue was exercised: queue pictures in the pause at NO moment
+      4/6 checks
+    GATE DMGWRECKBIND: FAIL
+  Against game-ws734-1 (shard 2/3, 0/3): the two 'whole pose' rows now pass but with 0 queue pictures and 0 kept (0 mm against 0 mm); the 'three moments reached' row fails as before; a new row fails: 'the queue was exercised: queue pictures in the pause at NO moment'.
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) game-ws734-2
 JOB game-ws734-2
 HEAD 3d6f552e82ae5ade0ba605a1d0397747c7d9afb0
