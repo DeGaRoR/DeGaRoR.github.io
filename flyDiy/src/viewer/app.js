@@ -251,6 +251,7 @@
       const m = s.material, o = s.object, b = o.boundingSphere || (s.geometry && s.geometry.boundingSphere); v = v || eye.clone();
       s.sfF = renderer.info.render.frame; s.sfO = o;
       s.sfK = s.renderOrder === 0 && m.depthWrite && m.depthTest && !m.polygonOffset && !m.stencilWrite && m.colorWrite !== false ? -1 : s.renderOrder;
+      if (s.sfK === -1 && o.userData.plantOrd !== undefined) { const PO = typeof window !== 'undefined' && window.FLYDIY_PLANTORDER; if (PO && PO.n) s.sfK = o.userData.plantOrd; }   // PLANT-ORDER (render_world.js): nearest family first
       if (b && b.radius > 0) s.sfD = Math.max(0, v.copy(b.center).applyMatrix4(o.matrixWorld).distanceTo(eye) - b.radius); else s.sfD = v.setFromMatrixPosition(o.matrixWorld).distanceTo(eye);
     };
     const sort = (s, t) => {

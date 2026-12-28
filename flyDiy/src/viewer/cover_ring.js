@@ -1249,6 +1249,7 @@ var COVER_RING = (() => {
       bm.userData.nVis = 0; bm.visible = false;
       bm.perObjectFrustumCulled = true; bm.sortObjects = false; bm.frustumCulled = false;   // three's per-instance culling, each camera
       bm.matrixAutoUpdate = false; bm.renderOrder = -1;   // at the origin for ever; an occluder before the ground (render_world.js ORDER_NOTE)
+      bm.userData.plantOrd = -1.45;   // (render_world.js PLANT-ORDER: between the trees' rung 0 and rung 1, read by app.js's sort when on)
       bm.castShadow = cast; bm.receiveShadow = true;
       bm.userData.coverKind = P[0].kind;
       bm.name = 'cover:' + P[0].kind;
@@ -2111,6 +2112,7 @@ var COVER_RING = (() => {
         m.geometry.boundingSphere = sph; m.boundingSphere = sph;
         m.frustumCulled = true; m.matrixAutoUpdate = false;   // at the origin, for ever
         m.renderOrder = -1;   // occluders before the ground (render_world.js ORDER_NOTE)
+        m.userData.plantOrd = -1.45;   // (render_world.js PLANT-ORDER)
         m.castShadow = list[0].cast; m.receiveShadow = true;
         m.userData.coverKind = list[0].kind;   // cover / shrub / rock / debris: the instruments' read (PERF 2026-09-23)
         if (LAWN) m.userData.lawn = true;      // GRASS-CARDS: the lawn's draws apart (the cost rig, tools/perf/lawn_rig.js)
