@@ -10,4 +10,5 @@ NEWPLANE-BUILDS | exit 0 | 86 s | GATE NEWPLANE-BUILDS: PASS;
 PLANELISTS | exit 0 | 9 s | GATE PLANELISTS: PASS;
 FLEET | exit 0 | 2 s | GATE FLEET: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+UISMOKE | exit 1 | 126 s | NO VERDICT
 == FAIL rows, word for word
