@@ -15,6 +15,8 @@
 //   7. plants that come late grow in, and a rebuild restarts no grow
 //   6. a scar and a shed's floor reach the blocks that still hold far cells
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
+//  10. BED-TABLE (28 Dec): the game's own plants (trees_pack.js, its flowers' beds), standing - each ring's whole cells with the bed table and
+//      with bedKeep per candidate (?bedtab=0), the same to the byte
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -282,5 +284,11 @@ if (want('8')) {
   fs.writeFileSync(f, cut); let b; try { b = births(f); } finally { fs.unlinkSync(f); } ok(cut !== t && b.none > 0, '8 the control: the first swap forgotten, and plants are drawn with no birth', b.none + ' of ' + b.n);
 }
 if (ROWS) { console.log('rows ' + ROWS.join() + ' alone: ' + fails + ' failed'); process.exit(fails ? 1 : 0); }
+if (want('10')) {
+  console.log('10. BED-TABLE: the flowers from the cell\'s table are bedKeep\'s, to the byte');
+  const hashes = tab => { const T = stage(null, true); T.K.BEDTAB.on = tab; const W = T.set(true, true); W.eye(10, 2.5, 0); for (let i = 0; i < 6; i++) { T.frame(); W.update(); } return ['cover', 'grass'].map(n => W.R[n].hash()); };
+  const h0 = hashes(false), h1 = hashes(true);
+  ['cover', 'grass'].forEach((n, i) => ok(h1[i].cells > 0 && h0[i].hash === h1[i].hash && h0[i].cells === h1[i].cells, n + ': the game\'s plants standing, bedtab off and on, the same', h0[i].cells + ' cells ' + h0[i].hash + ' / ' + h1[i].cells + ' ' + h1[i].hash));
+}
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
