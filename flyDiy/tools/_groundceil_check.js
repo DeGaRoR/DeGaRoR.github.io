@@ -218,12 +218,21 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 //      box's ceiling leaves more than a gear under it, the solver cuts the box into cells of ~2 m, each its own ceiling.
 //   10a THE CELLS' BOUND: boxes of a cell's size (1.2-2.6 m) round every aerodrome, the water ones too, both worlds: no point above
 //       groundMaxRect, and lowered 1 cm it is red (rows 1-2 at the grid's own size)
-//   10b TO THE BIT: a C172 standing (engine idle) at w17 (its slope), w5 and the sea (mk_sea), and a C172 crashing on w17 (dived
-//       in at 30 m/s: a breaking airframe, pieces that leave their cell and the box within a frame): every frame's cg and every
-//       node at the end the bits of the exact ground (FLYDIY_EXACT_GROUND=1, no skip) and of the box's one ceiling (FLYDIY_CEILGRID=0)
+//   10b TO THE BIT: a C172 standing (engine idle) at w17 (its slope) and w5, and a C172 crashing on w17 (dived in at 30 m/s: a
+//       breaking airframe, pieces that leave their cell and the box within a frame): every frame's cg and every node at the end the
+//       bits of the exact ground (FLYDIY_EXACT_GROUND=1, no skip) and of the box's one ceiling (FLYDIY_CEILGRID=0)
+//       (the sea is row 11's: there the box's ceiling itself was the coast's to lower - COAST-CEIL - and the grid has nothing to cut)
 //   10c THE GAIN: fewer ground reads than the box's one ceiling on each standing case
 //   10d THE MUTANT: every cell 0.5 m low (params.cgCellMut) leaves the exact flight standing at w17 (the comparison is live)
-//   10e NOTHING CUT WHERE NOTHING WAS LOST: the C172 at w15 (row 8's take-off and landing) and in the air - no frame cut
+//   10e A NORMAL FLIGHT (the C172 at w15: stand, taxi, take-off, climb, 7200 frames): no frame cut in the air (the CG over 5 m - the
+//       box's one ceiling leaves no node under it there), and the flight with the grid the bits of the one without (FLYDIY_CEILGRID=0)
+//       with no more ground reads. (ceilgrid-1, 28 Dec: the taxi cut 1635 frames - over the apron's grading the box's ceiling leaves
+//       more than the gear under it, where the cells are the gain - so the row asks the air, not the whole flight)
+// ---- 11 COAST-CEIL (WS-791, A0's second step): the island's ceiling takes the coast's min where the whole rectangle is sea
+//   11a THE BOUND: boxes of 1.5-40 m round every water aerodrome and its shore, both worlds: no point above groundMaxRect, lowered
+//       1 cm it is red, and never above the coast-blind one (globalThis.FLYDIY_COASTCEIL = 0)
+//   11b TO THE BIT: a C172 afloat at mk_sea, SEA, cb_sea and w10, 600 frames: the exact ground's bits and the coast-blind ceiling's
+//   11c THE GAIN: fewer ground reads than the coast-blind ceiling on each
 {
   // 10a
   const cells = [];
@@ -273,7 +282,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   };
   const same = (A, B) => { if (A.cg.length !== B.cg.length || A.P.length !== B.P.length) return false; for (let i = 0; i < A.cg.length; i++) if (!Object.is(A.cg[i], B.cg[i])) return false; for (let i = 0; i < A.P.length; i++) if (!Object.is(A.P[i], B.P[i])) return false; return true; };
   const timing = [];
-  for (const [name, id, frames, dive] of [['standing at w17', 'w17', 600, false], ['standing at w5', 'w5', 600, false], ['afloat at mk_sea', 'mk_sea', 600, false], ['crashing on w17', 'w17', 900, true]]) {
+  for (const [name, id, frames, dive] of [['standing at w17', 'w17', 600, false], ['standing at w5', 'w5', 600, false], ['crashing on w17', 'w17', 900, true]]) {
     const N = run(id, frames, dive), X = ENV('FLYDIY_EXACT_GROUND', '1', () => run(id, frames, dive)), O = ENV('FLYDIY_CEILGRID', '0', () => run(id, frames, dive));
     verdict(same(N, X) && same(N, O) && N.cut > 0, `10b a C172 ${name}, ${frames} frames${dive ? ' (' + N.breaks + ' members broken)' : ''}: every frame's cg and every node at the end the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the box's one ceiling (${same(N, O) ? 'the same' : 'DIFFER'}); ${N.cut} frames cut`);
     if (!dive) verdict(N.reads < O.reads, `10c ${name}: ${N.reads} ground reads against the box's ${O.reads} (${(100 * N.reads / Math.max(1, O.reads)).toFixed(0)} %), ${N.ms} ms against ${O.ms} ms (the exact ground ${X.reads} reads, ${X.ms} ms)`);
@@ -285,17 +294,65 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
     verdict(M.off >= 0 || !same(M, X), `10d every cell 0.5 m low leaves the exact flight standing at w17 (${M.off >= 0 ? 'at frame ' + M.off : 'at the end'}) - the comparison is live`);
   }
   {
-    // 10e: row 8's flight at w15 (take-off, flight, landing) counted with the grid on - and the same flight standing in the air
-    const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(c172))));
-    const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
-    const a = W.aerodromes.find(q => q.id === 'w15'), site = C.siteOf('w15');
-    const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeAtStand(sim, a, site.stand);
-    const ap = C.makePilot(sim, def, W, { style: 'normal' }); ap.setRoute(a, a); ap.departFrom(a, a, site);
-    let cut = 0, frames = 0, air = 0, maxH = 0;
-    for (let k = 0; k < 7200; k++) { ap.update(1 / 60); sim.step(1 / 60); frames++; if (sim.out.gcCells > 0) cut++; const c = sim.cgPos(), h = c[1] - W.terrainH(c[0], c[2]); if (h > 5) air++; if (h > maxH) maxH = h; }
-    verdict(cut === 0 && air > 300, `10e the C172 at w15, stand, taxi, take-off and climb (${frames} frames, ${air} over 5 m, up to ${maxH.toFixed(0)} m): ${cut} frames cut - the box's one ceiling wherever it already left only the gear`);
+    // 10e: a normal flight at w15 (stand, taxi, take-off, climb) with the grid and without
+    const fly = () => {
+      const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(c172))));
+      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+      const a = W.aerodromes.find(q => q.id === 'w15'), site = C.siteOf('w15');
+      const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance(); C.placeAtStand(sim, a, site.stand);
+      const ap = C.makePilot(sim, def, W, { style: 'normal' }); ap.setRoute(a, a); ap.departFrom(a, a, site);
+      let cut = 0, cutAir = 0, air = 0, maxH = 0, reads = 0; const cg = [], t = Date.now();
+      for (let k = 0; k < 7200; k++) {
+        ap.update(1 / 60); sim.step(1 / 60); reads += sim.out.gndSampled || 0;
+        const c = sim.cgPos(), h = c[1] - W.terrainH(c[0], c[2]); cg.push(c[0], c[1], c[2]);
+        if (sim.out.gcCells > 0) { cut++; if (h > 5) cutAir++; } if (h > 5) air++; if (h > maxH) maxH = h;
+      }
+      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), cut, cutAir, air, maxH, reads, ms: Date.now() - t };
+    };
+    const N = fly(), O = ENV('FLYDIY_CEILGRID', '0', fly);
+    verdict(N.cutAir === 0 && N.air > 300, `10e the C172 at w15, stand, taxi, take-off and climb (7200 frames, ${N.air} over 5 m, up to ${N.maxH.toFixed(0)} m): ${N.cutAir} frames cut in the air (${N.cut} on the ground)`);
+    verdict(same(N, O) && N.reads <= O.reads, `10e and the flight the bits of the box's one ceiling (${same(N, O) ? 'the same' : 'DIFFER'}): ${N.reads} ground reads against ${O.reads}, ${N.ms} ms against ${O.ms} ms`);
   }
   console.log('     (10: ms grid / the box\'s one ceiling / the exact ground: ' + timing.join('; ') + ')');
+  // ---- 11 COAST-CEIL
+  const OFFC = fn => { const was = globalThis.FLYDIY_COASTCEIL; globalThis.FLYDIY_COASTCEIL = 0; try { return fn(); } finally { if (was === undefined) delete globalThis.FLYDIY_COASTCEIL; else globalThis.FLYDIY_COASTCEIL = was; } };
+  {
+    const sea = [];
+    for (const a of WR.aerodromes) {
+      if (a.kind !== 'water') continue;
+      const L = (a.len || 600) / 2 + 150, ux = Math.cos(a.hdg || 0), uz = Math.sin(a.hdg || 0);
+      for (let k = 0; k < 40; k++) {
+        const t = (rnd() * 2 - 1) * L, c = (rnd() * 2 - 1) * ((a.wid || 60) / 2 + 150), w = 1.5 + rnd() * (k % 3 === 0 ? 38 : 10), d = 1.5 + rnd() * 10;
+        const x = a.x + ux * t - uz * c, z = a.z + uz * t + ux * c;
+        sea.push({ tag: a.id, b: [x - w / 2, z - d / 2, x + w / 2, z + d / 2] });
+      }
+    }
+    for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
+      let bad = 0, n = 0, worst = 0, worstTag = '', seen1cm = 0, above = 0, lower = 0;
+      for (const { tag, b } of sea) {
+        const [x0, z0, x1, z1] = b, H = W.groundMaxRect(x0, z0, x1, z1), Ho = OFFC(() => W.groundMaxRect(x0, z0, x1, z1));
+        if (H > Ho) above++; if (H < Ho) lower++;
+        const st = (x1 - x0) * (z1 - z0) > 400 ? 0.5 : 0.25; let top = -Infinity;
+        const at = (x, z) => { const h = W.terrainH(x, z); n++; if (h > top) top = h; };
+        for (let x = x0; x <= x1 + 1e-9; x += st) for (let z = z0; z <= z1 + 1e-9; z += st) at(x, z);
+        for (let k = 0; k < 80; k++) at(x0 + rnd() * (x1 - x0), z0 + rnd() * (z1 - z0));
+        if (top > H + 1e-6) { bad++; if (top - H > worst) { worst = top - H; worstTag = tag; } }
+        if (top > H - 0.01) seen1cm++;
+      }
+      verdict(bad === 0 && n > 50000 && sea.length > 100, `11a ${name}: the ceiling bounds the ground over ${sea.length} boxes round the water aerodromes, ${n} points, ${bad} above it${bad ? ' (by ' + worst.toExponential(2) + ' m, ' + worstTag + ')' : ''}`);
+      verdict(seen1cm > 0, `11a ${name}: lowered by 1 cm it is red on ${seen1cm} boxes`);
+      verdict(above === 0 && lower > sea.length / 4, `11a ${name}: never above the coast-blind ceiling, lower on ${lower} of ${sea.length} boxes`);
+    }
+    const timingC = [];
+    for (const id of ['mk_sea', 'SEA', 'cb_sea', 'w10']) {
+      if (!WR.aerodromes.find(q => q.id === id)) { verdict(false, `11b ${id}: no such aerodrome`); continue; }
+      const N = run(id, 600, false), X = ENV('FLYDIY_EXACT_GROUND', '1', () => run(id, 600, false)), O = OFFC(() => run(id, 600, false));
+      verdict(same(N, X) && same(N, O), `11b a C172 afloat at ${id}, 600 frames: every frame's cg and every node at the end the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'})`);
+      verdict(N.reads < O.reads, `11c afloat at ${id}: ${N.reads} ground reads against the coast-blind ${O.reads} (${(100 * N.reads / Math.max(1, O.reads)).toFixed(0)} %), ${N.ms} ms against ${O.ms} ms (the exact ground ${X.ms} ms)`);
+      timingC.push(`${id} ${N.ms}/${O.ms}/${X.ms} ms`);
+    }
+    console.log('     (11: ms coast-ceil / coast-blind / the exact ground: ' + timingC.join('; ') + ')');
+  }
 }
 // ---- 7 the source
 {
@@ -307,6 +364,9 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   verdict(/hbH = H \+ GC_MARGIN \+ 1e-6/.test(V) && /P_\.gcMargin : 0\.03;/.test(V) && /hbLive && \(SKI === null \|\| SKI\.of\[i\] < 0\) && \(!envLive \|\| ENVK\[i\] < 0 \|\| ENVL\[ENVK\[i\]\] === 0\) && p\[i3\] >= hbX0 && p\[i3\] <= hbX1 && p\[i3\+2\] >= hbZ0 && p\[i3\+2\] <= hbZ1 && p\[i3\+1\] - rC\[i\] > \(hbGrid \? hbCell\(p\[i3\], p\[i3\+2\]\) : hbH\)/.test(V), 'the solver: the skip 3 cm over the ceiling (the box\'s, or its cell\'s), never a ski node nor a tyre on the rough strip\'s cams');
   verdict(/const Hc = GM\(ax - CG_EPS, az - CG_EPS, bx \+ CG_EPS, bz \+ CG_EPS\), hc = Hc \+ GC_MARGIN \+ 1e-6 - CG_MUT;\s*hbG\[j \* hbKx \+ k\] = Number\.isFinite\(Hc\) && hc < hbH \? hc : hbH;/.test(V) && /process\.env\.FLYDIY_CEILGRID === '0'/.test(V),
     'CEIL-GRID: each cell\'s ceiling is groundMaxRect over the cell grown by CG_EPS, + the 3 cm, never above the box\'s; FLYDIY_CEILGRID=0 the off switch');
+  const I = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '28_island.js'), 'utf8');
+  verdict(/const seaFloor = sd => \{ const t = Math\.min\(1, -sd \/ 500\); return -5\.0 - 9\.0 \* t \* t \* \(3 - 2 \* t\); \};/.test(I) && /if \(!\(sd < 0\)\) return m;\s*const f = seaFloor\(sd\) \+ 1e-6;/.test(I) && /process\.env\.FLYDIY_COASTCEIL === '0'/.test(I),
+    'COAST-CEIL: the island\'s ceiling takes seaFloor(the rectangle\'s highest coast) only where that is under 0, the sea floor\'s law the one it bounds (non-decreasing in sd); FLYDIY_COASTCEIL=0 the off switch');
   const Wd = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '20_world.js'), 'utf8');
   verdict(/let dev = 0\.35; for \(const c of \[20, 21, 22\]\) \{ const d = Math\.abs\(wearScale\(c\) - 1\); if \(d > dev\) dev = d; \}/.test(Wd), 'the world: the wear margin is the live scales\' own, never under 0.35');
   const M = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '26b_strip_micro.js'), 'utf8');
