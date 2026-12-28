@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T15:26:17Z (UTC)
+- updated: 2026-12-28T15:29:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: crash-2e (Engines, a measurement, ALONE)
-- last progress: 2026-12-28T15:26:17Z crash-2e starts
+- running: none: STANDING BY (free for World-rocks, ~16:05Z)
+- last progress: 2026-12-28T15:29:19Z crash-2e ended; standing by
 
 ## Queue (in order)
 RUNNING: crash-2e (Engines, ALONE: 1d8d0379a, E = 933949d592, the DC-3 dive x2, ~5-7 min) -> then FREE for World-rocks (~16:05Z).
