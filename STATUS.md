@@ -1,14 +1,13 @@
-2026-12-28T03:16:46Z
-RUNNING: deform-armwhy since 03:05Z 28 Dec (* Deform via A0 REDS, ~30 min, node only; 528bd4e089 claude/scratch-deform-armwhy; bash ci_tools/deform-ws681a/run_why.sh: three cores, identity P=W, the seven base vs W, the arm-term probe) | next: nothing | DONE: steer2-a 937c967c2 (L1-L6 exit 0; L3 17 identical/0 diff/1 only (STEERNEW); L4 STEERNEW 2/4 PASS; L5 11 identical/6 diff; L6 5 identical), deform-mount5cert b024c5d83, w15up-2 8e7023ce4, w15up-1 1dc1b916f, t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: new), labswap-2 9bb25ea29, livery-ws665-3 a01ef4a00, skinflip2-cure-1 9401b6519, deform-mount4 1969e3ba0, rollanim-master-1 890a338c2, retro2x-ready 0a99b0555, dp-pair-2 bb0845f0d, dp-pair-1 43d64b857 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 deform-armwhy (here)
+2026-12-28T03:51:05Z
+RUNNING: none - IDLE since 03:52Z 28 Dec, ready for jobs (4 CPUs, 15 GB, no swap; ~25 GB disk free) | DONE: deform-armwhy 16dcef121 (528bd4e089; 3 builds rc 0; P is W on both crash cases every frame and on careful.js byte for byte; the probe rc 0, 33 lines), steer2-a 937c967c2 (L1-L6 exit 0; L3 17 identical/0 diff/1 only; L4 STEERNEW 2/4 PASS; L5 11 identical/6 diff; L6 5 identical), deform-mount5cert b024c5d83, w15up-2 8e7023ce4, w15up-1 1dc1b916f, t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: new), labswap-2 9bb25ea29, livery-ws665-3 a01ef4a00, skinflip2-cure-1 9401b6519, deform-mount4 1969e3ba0, rollanim-master-1 890a338c2, retro2x-ready 0a99b0555 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: (empty)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 243; every result is on its claude/ci-results-<id> branch)
-deform-scar2h
+(last 36 of 244; every result is on its claude/ci-results-<id> branch)
 deform-dmge-3
 deform-dmgint-2
 deform-scar2h-2
@@ -44,3 +43,4 @@ w15up-1
 w15up-2
 deform-mount5cert
 steer2-a
+deform-armwhy
