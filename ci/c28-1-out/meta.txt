@@ -3,3 +3,4 @@ out: claude/ci-results-c28-1 (files under ci/c28-1-out/)
 07:26:09 old worktrees removed: 2 left (/workspace/DeGaRoR.github.io /workspace/wt-a0-182a ); disk 13909M free
 07:26:23 fresh detached worktree /workspace/wt-c28 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (origin/claude/ci/c28 = ceaa830eee250bc9becf5ee087a382df5bc9b4d5)
 07:26:23 env | grep FLYDIY (fresh shell): []; cmd from the root: bash ci/c28/run.sh 1 "$PWD/out-c28-1" (read first; the tree is BUILT: no build.js; nothing under flyDiy/ is committed)
+11:05:13 run.sh exit 0
