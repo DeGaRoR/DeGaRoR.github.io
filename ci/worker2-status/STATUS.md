@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 14:11Z
+# WORKER-2 status, 2026-12-28 14:13Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -14,7 +14,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **glare2-b**, started 12:28Z: DONE ALL PASS glare2-b; JOB glare2-b; HEAD 8b446cf1e9cfc591fac9c187e48bf534b321ca0c; node v22.23.5 nproc 4 start 2026-12-28T12:28:26Z; end 2026-12-28T12:53:54Z; COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; ATMO | exit 0 | 1 s | GATE ATMO: PASS;; SUNHZ | exit 0 | 8 s | GA
 - **meshpool-3**, started 13:21Z: DONE (reds: read against master d33acdc92a's base) meshpool-3; JOB meshpool-3; HEAD b818e32eab398a435ba32fd53185c3dd726a7080; node v22.23.5 nproc 4 start 2026-12-28T13:21:31Z; end 2026-12-28T13:37:09Z; COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 1 | 9
 - **meshpool-4**, started 13:42Z: DONE (reds: read against master d33acdc92a's base) meshpool-4; JOB meshpool-4; HEAD 0181214da5f5d47b3143885f8ee674bc47721964; node v22.23.5 nproc 4 start 2026-12-28T13:43:00Z; end 2026-12-28T13:58:35Z; COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 1 | 9
-- **water-keep-6-on-4d5c**, started 14:11Z
+- **water-keep-6-on-4d5c**, started 14:11Z: DONE ALL PASS water-keep-6-on-4d5c; JOB water-keep-6-on-4d5c; HEAD ea516e25a0656f416e2862b6791ba4660cbf727d; node v22.23.5 nproc 4 start 2026-12-28T14:12:14Z; end 2026-12-28T14:13:04Z; COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; WATER | exit 0 | 9 s | GATE WATER: PASS;;
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1248,6 +1248,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 13:42 NEW meshpool-4 (A0 REDS; same run.sh as glare2-b's; COVERBLOCKS alone) at 0181214da STARTED
 - 13:59 DONE meshpool-4: COMMITHYGIENE PASS, build exit 0, COVERBLOCKS FAIL (2): cover (sliced 969.6 ms worst, 0 m gap vs whole 837.2 ms, 10 m: the nearer gap) and lawn (sliced 5392 ms vs whole 1600.3 ms). Worktree removed; HOLDING
 - 14:11 NEW water-keep-6-on-4d5c (A0 REDS, BRUTUS-5 tree 1; same run.sh as glare2-b's; WATER HULLOVER MIRROWN LAKEBED SPLAT MATONCE alone) at ea516e25a STARTED
+- 14:13 DONE water-keep-6-on-4d5c: DONE ALL PASS (COMMITHYGIENE, build, WATER HULLOVER MIRROWN LAKEBED SPLAT MATONCE). Worktree removed; HOLDING
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
