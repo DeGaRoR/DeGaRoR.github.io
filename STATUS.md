@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T17:44:45Z
+2026-12-28T17:45:22Z
 RUNNING: deform-perfrest-b2 (A0 REDS) since 17:44Z
-QUEUE PLACES: 1 mw4-d RUNNING (A0 REDS, tonight's test tree, adf4e05462, deadline 18:05Z, alone) / 2 deform-perfrest-b2 (A0 REDS, Deform, 3fa063d1b1; STOPPED 17:28Z for mw4-d, reruns from its start after it) / 3 deform-quietcut (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone; after perfrest-b2) / 4 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after quietcut) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 deform-perfrest-b2 RUNNING again since 17:45Z, from its start (A0 REDS, Deform, 3fa063d1b1, alone; stopped 17:28Z for mw4-d) / 2 deform-quietcut (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone; after perfrest-b2) / 3 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after quietcut) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- stonecensus-1 DONE 20:05Z (World rocks & ground, helper 27, 7e1402ba9): pass 2 census exit 0 in 5 min 13 s, output identical to pass 1 (whose exit code is unknown)
 - garage-picfresh-1 DROPPED 19:3xZ (A0 Assist: moved to WORKER-3 as picfresh-1b); never started here
 - tmfine-1 DONE 19:59Z (World rocks & ground, helper 27, c52978da8): TERRAINMATCH FAIL, 10 rows (w16/w17/w18 strip on gamer and potato + 4 HOME budget); all strips 10645254 tris; pass 2 exits build 0 / fine.js 0 / gate 1
 - garage-picfresh-1c DROPPED 20:38Z (A0 Assist: WORKER-1 runs it as 1d); never started here
@@ -56,3 +55,4 @@ stolprobe-1 DONE 14:33Z (A0 REDS, Pilot's STOL probe): build 0, both probes exit
 deform-perfrest-a DONE 14:47Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS with 1 PERFS line (4f9ff4a0bd)
 deform-perfrest-b DONE 16:04Z (A0 REDS, Deform): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1745 s, -PAGE, -PLACE, -FLOAT) (75afbffb8f)
 deform-perfrest-a2 DONE 16:18Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS, 1 PERFS line (ageMs now 13-18) (21b2ac5c7e)
+mw4-d DONE 17:44Z (A0 REDS, tonight's test tree, deadline 18:05Z): DONE ALL PASS (COMMITHYGIENE, build, CABIN, SWAY, STAGES, PREMISES, PARKED, TURNPAD) (557e550bfb)
