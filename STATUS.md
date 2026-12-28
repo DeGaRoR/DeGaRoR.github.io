@@ -1,13 +1,14 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T21:15:03Z (UTC)
+- updated: 2026-12-28T21:56:42Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - savecyc-1-6 (from * A0 REDS): RUNNING again since 21:1xZ (resumed after liftoff-13s-c; 7 of ~17 cards were done); then ws785-7, scuffpool-1a, ws785-2b
-- last progress: 21:15Z: liftoff-13s-c DONE @ 998ef36b8 (13, 15 PASS; 12, 14, 16, 17 FAIL); savecyc-1-6 finishing
+- last progress: 21:56Z: t29b-5 (A0's release count) armed for the moment savecyc-1-6 ends (~22:4xZ); ~3.2 h, well before 06:30Z; then ws785-7, scuffpool-1a, ws785-2b
 - queue: A0's order of 20:1xZ (W8's reading: savecyc-1's shard 6 - frozen since 18:0xZ - finishes right after the running liftoff shards, then the rest in A0's order):
 2. savecyc-1-6 (from * A0 REDS): RUNNING again since 21:1xZ (resumed after liftoff; ~10 cards, ~1.7 h); then savecyc is done (shard 5 DONE @ 07a724712)
+2b. t29b-5 (from * A0 REDS, THE RELEASE COUNT, head of the queue after savecyc-1-6): bash ci/t29b/run.sh 5 on claude/ci/t29b-count 3da136bf9 (builds its sources; 56 gates + DERIVED 8, ~3.2 h; TREESHEETS, SPLAT SKIPPED-BROWSER); out ci/t29b-5-out/ on the SHARED branch claude/ci-results-t29b-count (built on its tip each push, others' folders kept); must end by 06:30Z
 3. ws785-7 (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
 4. scuffpool-1a (from * A0 REDS): 22 gates on claude/ci/scuffpool-1a f1848304a; out claude/ci-results-scuffpool-1a; DMGSCUFF SKIPPED-TIMING (it fails on wall-clock limits)
 5. ws785-2b (from * A0 REDS, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e - stopped twice for A0's earlier jobs (@ acf623eef, @ 87845a222); RERUN FROM THE START
