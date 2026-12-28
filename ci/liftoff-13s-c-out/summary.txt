@@ -12,3 +12,13 @@ SHARD 14/24 | exit 1 | 1084 s | GATE LIFTOFF: FAIL (5) | SHARD 14/24: 8 of 191 h
   [14]   FAIL Twin Otter w20 calm: B. the height fell 0.31 m at 81.6 m, 8.2 s after the lift-off
   [14]   FAIL C172 w15 mid-strip hold: F. did not roll and said nothing - LINEUP
 SHARD 15/24 | exit 0 | 553 s | GATE LIFTOFF: PASS | SHARD 15/24: 8 of 191 heavy jobs
+SHARD 16/24 | exit 1 | 1017 s | GATE LIFTOFF: FAIL (9) | SHARD 16/24: 8 of 191 heavy jobs
+  [16]   FAIL Cub w4 calm: B. the height fell 0.32 m at -6.5 m, 0.6 s after the lift-off
+  [16]   FAIL Beaver w8 calm: A. touched again 2.1 s after the lift-off at 37.7 m/s
+  [16]   FAIL Beaver w8 calm: B. the height fell 0.31 m at 0.3 m, 2.1 s after the lift-off
+  [16]   FAIL Twin Otter mn_strip calm: A. touched again 10.8 s after the lift-off at 43.4 m/s
+  [16]   FAIL Twin Otter mn_strip calm: B. the height fell 0.31 m at 56.8 m, 7.9 s after the lift-off
+  [16]   FAIL Twin Otter mn_strip calm: C. levelled off at 36 m, 9.5 s after the lift-off (under 0.5 m in 4 s)
+  [16]   FAIL Twin Otter mn_strip calm: E. broken after the lift-off, tops: record 2.6 m / canopy map 2.6 m
+  [16]   FAIL DC-3 w9 calm: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 2.01 m/s^2 needs 479 m more, 1407 m left
+  [16]   FAIL C172 w9 mid-strip hold: F. did not roll and said nothing - TAXI

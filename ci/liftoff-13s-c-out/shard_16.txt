@@ -1,0 +1,17 @@
+  BAD Cub w4 calm: [+hdg (down 21.1 %)] normal k 1.25 Vr 19.3 | off at 15.9 m/s (1.03 Vs) in 58 m, 15 m in 372 m | CROSSWIND | FALL {"t":0.6,"h":-6.5,"by":0.32} | over the tops: record 2.6 m (at 71), canopy map 2.6 m (at 71)
+  BAD Beaver w8 calm: [-hdg (down 0.0 %)] normal k 1.25 Vr 32.9 | off at 33.3 m/s (1.27 Vs) in 234 m, 15 m in 540 m | CROSSWIND | TOUCH {"t":2.1,"V":37.7} | FALL {"t":2.1,"h":0.3,"by":0.31} | over the tops: record 1.8 m (at 320), canopy map 1.8 m (at 320)
+  BAD Twin Otter mn_strip calm: [+hdg (down 0.0 %)] stol k 1.1 Vr 27.5 | off at 28.1 m/s (1.12 Vs) in 114 m, 15 m in 236 m | BROKEN | TOUCH {"t":10.8,"V":43.4} | FALL {"t":7.9,"h":56.8,"by":0.31} | LEVEL {"t":9.5,"h":36} | over the tops: record 2.6 m (at 165), canopy map 2.6 m (at 165) | stol-takeoff: short-field take-off: the normal run (222 m at 1.25 Vs) does not fit the 186 m it may use - full flap, full power on the brakes, off at 27.5 m/s (1.1 Vs), 138 m of run
+  BAD DC-3 w9 calm: [-hdg (down 0.0 %)] plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: will not reach Vr: 2.01 m/s^2 needs 479 m more, 1407 m left
+  BAD C172 w9 mid-strip hold: backtrack no, rolled with - (no roll) | [-hdg (down 0.0 %)] - | not airborne | TAXI
+  FAIL Cub w4 calm: B. the height fell 0.32 m at -6.5 m, 0.6 s after the lift-off
+  FAIL Beaver w8 calm: A. touched again 2.1 s after the lift-off at 37.7 m/s
+  FAIL Beaver w8 calm: B. the height fell 0.31 m at 0.3 m, 2.1 s after the lift-off
+  FAIL Twin Otter mn_strip calm: A. touched again 10.8 s after the lift-off at 43.4 m/s
+  FAIL Twin Otter mn_strip calm: B. the height fell 0.31 m at 56.8 m, 7.9 s after the lift-off
+  FAIL Twin Otter mn_strip calm: C. levelled off at 36 m, 9.5 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Twin Otter mn_strip calm: E. broken after the lift-off, tops: record 2.6 m / canopy map 2.6 m
+  FAIL DC-3 w9 calm: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 2.01 m/s^2 needs 479 m more, 1407 m left
+  FAIL C172 w9 mid-strip hold: F. did not roll and said nothing - TAXI
+(1016 s) [shard 16/24]
+GATE LIFTOFF: FAIL (9)
+SHARD 16/24: 8 of 191 heavy jobs
