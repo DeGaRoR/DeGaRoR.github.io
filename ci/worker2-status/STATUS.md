@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 09:51Z
+# WORKER-2 status, 2026-12-28 10:15Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1231,6 +1231,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 07:57 surfid-5 part 3 done: A's gates show reds TAXICLEAR and TOW; GROUNDCEIL alone PASS. Part 4 (the reds on B) STARTED. Then c28-8 (read; ~1.6 h)
 - 08:22 DONE surfid-5: COMMITHYGIENE PASS; MR OK 2/2; TRAJ IDENTICAL 14/14; SOIL DIFFERENT x2; NEG low5 and low50 CAUGHT; A's gates: 18 PASS plus GROUNDCEIL PASS; reds TAXICLEAR and TOW, the same red on B (B also has a PERF row in TOW). NEW c28-8 (the release count, ci/c28/run.sh read) STARTED 08:22
 - 09:51 c28-8: lines 1-8 done (GLARESEAT, SIMWORKER-PLACE, TAXICLEAR x4, DMGDRIVE, FLEX, DMGPLOUGH, DMGFLOATTO: all PASS); I stopped pass 1 at line 9's start (it would have been cut); pass 2 runs lines 9-11. Next: c28-2b (ba4e9bd68), then c28-b2 (on ba4e9bd68)
+- 10:15 DONE c28-8: REDS C28 8 DONE 10:13:42: PASS 25 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows a; reds CONTACT and POD (line 9); DERIVED list:107 and list:54 PASS. NEW c28-2b (ba4e9bd68, 9 lines) STARTED; then c28-b2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
