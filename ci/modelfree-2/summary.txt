@@ -1,1 +1,4 @@
-RUNNING modelfree-2 (started 19:41:58): claude/garage-modelfree-2-data 96a104049, bash ci/modelfree-2/run.sh ci/modelfree-2-out as written from the repo root, alone; ci/modelfree-2-out/ pushed after each route
+modelfree-2 HEAD ec963582079e5b1632dd7be272f96e650d7f6955
+RUNNING modelfree-2
+CHECK | exit 0
+ROUTE A  | exit 124 | 3000 s | 
