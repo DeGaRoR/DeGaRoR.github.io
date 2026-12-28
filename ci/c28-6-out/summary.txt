@@ -11,3 +11,7 @@ SIMWORKER-EDGES PASS  2884.4 s
 GATE BOOTLIFT: FAIL (1)
 BOOTLIFT  FAIL  2753.6 s
 == line 4 start 09:01:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
+   line 4 exit 0 10:12:09
+GATE DESTTO: PASS
+DESTTO    PASS  4218.7 s
+== line 5 start 10:12:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISEL
