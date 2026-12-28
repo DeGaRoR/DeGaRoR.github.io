@@ -1,0 +1,311 @@
+/* Builder's handbook - the page kit. One page = a title, a catch phrase, a legend of the terms, then pairs of steps
+   (good vs bad), each a single CSS animation of an official plane. Transforms and opacity only: the compositor plays
+   them while the loading page is frozen. Sizes of the plane's furniture are in cqw of the plane box, so it scales. */
+.hb { position:absolute; inset:0; display:flex; flex-direction:column; padding:34px 48px 112px; gap:18px; color:#f4efe6; font-family:'IBM Plex Sans',system-ui,sans-serif; }
+.hb-top { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; }
+.hb-head { flex:1; min-width:0; }
+.hb-secs { display:grid; } .hb-sec { grid-area:1/1; opacity:0; will-change:opacity; }
+.hb-sec h2 { font-size:clamp(30px, 4.4vw, 54px); line-height:1.02; font-weight:650; letter-spacing:-.02em; margin:8px 0 0; }
+.hb-sec span { display:block; font-size:clamp(15px, 1.7vw, 20px); color:#f0b36a; margin-top:8px; font-weight:500; }
+.hb-hands { display:grid; flex:none; width:170px; padding-top:6px; } .hb-hands .hb-hand { grid-area:1/1; opacity:0; will-change:opacity; }
+.hb-eyebrow { font-size:13px; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:#a59d8f; }
+.hb h1 { font-size:clamp(28px, 4.2vw, 50px); line-height:1; font-weight:600; letter-spacing:-.02em; margin:10px 0 0; }
+.hb-catch { font-size:clamp(15px, 1.9vw, 24px); color:#f0b36a; margin-top:10px; font-weight:500; }
+.hb-legend { display:flex; flex-wrap:wrap; justify-content:center; gap:6px 28px; font-size:14px; color:#cfc7b8; flex:none; }
+.hb-legend .li { display:flex; align-items:center; gap:8px; }
+.hb-legend b { font-weight:700; color:#f4efe6; } .hb-legend em { font-style:normal; font-weight:600; color:#f4efe6; }
+.hb-legend i { width:16px; height:16px; border-radius:50%; box-sizing:border-box; }
+.hb-legend i.cg { border:3px solid #ffb257; background:conic-gradient(#ffb257 0 25%, #2a2723 0 50%, #ffb257 0 75%, #2a2723 0); }
+.hb-legend i.np { border:3.5px solid #63d3cc; }
+.hb-legend i.bar { width:22px; height:7px; border-radius:3px; }
+.hb-legend i.dot { width:10px; height:10px; margin:0 3px; }
+.hb-stage { position:relative; flex:1; min-height:0; overflow:hidden; }
+.hb-step { position:absolute; inset:0; opacity:0; will-change:opacity; display:flex; flex-direction:column; }
+/* the sky: where the plane flies; nothing else lives in it */
+.hb-sky { position:relative; flex:1; min-height:0; container-type:size; }
+.hb-fly { --w:min(40cqw, 100cqh); position:absolute; left:50%; top:28%; width:var(--w); margin-left:calc(var(--w) / -2); will-change:transform; container-type:inline-size; }
+.hb-ground .hb-fly { --w:min(40cqw, 82cqh); top:calc(80cqh - var(--w) * 0.367); }
+.hb-up, .hb-tip, .hb-pitch { position:relative; will-change:transform; }
+.hb-pitch img { width:100%; display:block; }
+.hb-pitch img.hb-wing, .hb-pitch img.hb-tp { position:absolute; left:0; top:0; will-change:transform; }
+/* the top view (a garage step that changes the span) */
+.hb-sc-plan .hb-fly { --w:min(40cqw, 128cqh); top:calc(50cqh - var(--w) * 0.3235); }
+/* the glide: the plane small, flown along a path in the sky's own units */
+.hb-sc-glide .hb-fly { --w:min(14cqw, 30cqh); left:0; top:0; margin-left:0; }
+.hb-gl { position:absolute; left:0; right:0; height:0; }
+.hb-gl-line { position:absolute; left:0; right:0; top:0; height:2px; background:rgba(244,239,230,.35); }
+.hb-gl-field { position:absolute; top:-1px; height:6px; background:#7d9a45; border-radius:2px; }
+.hb-gl-hedge { position:absolute; top:-20px; width:26px; height:20px; margin-left:0; border-radius:8px 8px 2px 2px; background:#3f4a2a; box-shadow:12px 2px 0 -2px #3f4a2a; }
+.hb-mk { position:absolute; top:10px; font-size:12px; color:#a59d8f; white-space:nowrap; }
+.hb-mk i { position:absolute; left:0; top:-10px; width:1px; height:8px; background:#a59d8f; }
+.hb-mk.r { text-align:right; } .hb-mk.r i { left:auto; right:0; }
+.hb-floor { position:absolute; left:-60cqw; right:-60cqw; top:96.6%; height:.8cqw; background:linear-gradient(90deg, rgba(244,239,230,0), rgba(244,239,230,.35) 20%, rgba(244,239,230,.35) 80%, rgba(244,239,230,0)); }
+.hb-shift { position:absolute; left:0; top:0; width:0; height:0; will-change:transform; }
+/* force lines: points ride on the body, lines are counter-rotated so they stay vertical */
+.hb-anc { position:absolute; top:58%; width:0; height:0; }
+.hb-cnt { position:absolute; left:0; top:0; width:0; height:0; transform-origin:0 0; will-change:transform; }
+.hb-vl { position:absolute; left:-.25cqw; width:.5cqw; border-radius:.3cqw; top:-24cqw; height:44cqw; }
+.hb-cg .hb-vl { background:linear-gradient(#ffb25700, #ffb257 30%); }
+.hb-np .hb-vl { background:linear-gradient(#63d3cc, #63d3cc 70%, #63d3cc00); }
+.hb-ah { position:absolute; width:0; height:0; border-left:1.5cqw solid transparent; border-right:1.5cqw solid transparent; margin-left:-1.5cqw; }
+.hb-cg .hb-ah { top:20cqw; border-top:2.6cqw solid #ffb257; }
+.hb-np .hb-ah { top:-26.4cqw; border-bottom:2.6cqw solid #63d3cc; }
+.hb-lift { position:absolute; left:0; top:0; width:0; height:0; transform-origin:0 0; will-change:transform; }
+.hb-ball { position:absolute; width:3.6cqw; height:3.6cqw; margin:-1.8cqw 0 0 -1.8cqw; border-radius:50%; box-sizing:border-box; }
+.hb-cg .hb-ball { border:.6cqw solid #ffb257; background:conic-gradient(#ffb257 0 25%, #2a2723 0 50%, #ffb257 0 75%, #2a2723 0); }
+.hb-np .hb-ball { border:.8cqw solid #63d3cc; background:rgba(42,39,35,.7); }
+.hb-bar { position:absolute; top:58%; width:1cqw; height:1.2cqw; margin-top:-.6cqw; transform-origin:0 50%; will-change:transform, opacity; }
+/* tip lines on a top view: where the good (green) and the bad (red) wingtips sit */
+.hb-tipmk { position:absolute; width:max(2px, .5cqw); margin-left:min(-1px, -.25cqw); border-radius:2px; }
+.hb-tipmk.good { background:#93c25b; } .hb-tipmk.bad { background:#ea6a4a; }
+/* the inset: the plane seen from above, small, in the corner of a side-view step (shows what the side view cannot) */
+.hb-inset { position:absolute; left:2.5cqw; top:4cqh; width:min(21cqw, 38cqh); padding:min(1.2cqw, 2cqh); border-radius:10px; background:rgba(244,239,230,.07); border:1px solid rgba(244,239,230,.16); }
+.hb-inset-pl { position:relative; container-type:inline-size; }
+.hb-inset img { width:100%; display:block; } .hb-inset img.hb-tp { position:absolute; left:0; top:0; }
+/* the FAIL stamp: a big red X and two or three words, at the top of the sky (above the plane) */
+.hb-x { position:absolute; left:0; right:0; top:4cqh; display:flex; justify-content:center; opacity:0; will-change:opacity; pointer-events:none; }
+.hb-x.l { justify-content:flex-start; padding-left:5cqw; } .hb-x.l .hb-x-in { transform-origin:0 50%; } .hb-x.r { justify-content:flex-end; padding-right:5cqw; }
+.hb-x-in { display:flex; align-items:center; gap:min(2.4cqh, 1.6cqw); will-change:transform; }
+.hb-x svg { width:min(22cqh, 15cqw); height:min(22cqh, 15cqw); flex:none; }
+.hb-x b { display:block; font-size:min(12cqh, 8cqw); line-height:1; font-weight:800; letter-spacing:.06em; color:#ea6a4a; } .hb-x.ok b { color:#93c25b; }
+.hb-x span { display:block; font-size:min(5.4cqh, 4.4cqw); line-height:1.15; font-weight:600; color:#f4efe6; margin-top:min(1.2cqh, .8cqw); white-space:nowrap; }
+/* the crash: the scene shaken */
+.hb-shake { position:absolute; inset:0; will-change:transform; }
+.hb-rwy .hb-hedge { position:absolute; left:116cqw; width:24cqw; top:-14cqw; height:14.6cqw; border-radius:7cqw 9cqw 1cqw 1cqw; background:#3f4a2a; box-shadow:inset 0 2cqw 0 #4c5933; }
+/* gust: wind streaks that sweep behind the plane */
+.hb-gust { position:absolute; width:20cqw; margin-left:-10cqw; opacity:0; will-change:opacity; }
+.hb-gust svg { display:block; width:100%; overflow:visible; will-change:transform; }
+/* runway: side view, scrolls under the plane; the end lights sit at 210 cqw */
+.hb-rwy { position:absolute; left:-800cqw; width:1000cqw; top:96.6%; height:1.6cqw; will-change:transform; }
+.hb-rwy .tar { position:absolute; left:210cqw; right:0; top:0; height:1.6cqw; background:#6b665d; }
+.hb-rwy .cl { position:absolute; left:210cqw; right:0; top:.5cqw; height:.5cqw; background:repeating-linear-gradient(90deg, rgba(244,239,230,.75) 0 8cqw, transparent 8cqw 20cqw); }
+.hb-rwy .grass { position:absolute; left:-900cqw; width:2900cqw; top:0; height:1.6cqw; background:#5d6b3c; }
+.hb-rwy .lt { position:absolute; top:-2.2cqw; width:.5cqw; height:2.2cqw; background:#ddd5c4; }
+.hb-rwy .lt::after { content:''; position:absolute; left:-.5cqw; top:-1cqw; width:1.5cqw; height:1.2cqw; border-radius:50%; background:#f4efe6; }
+.hb-rwy .lt.end::after { background:#ff4a2e; box-shadow:0 0 1.5cqw #ff4a2e; }
+/* the foot: step tag, the pilot's hand, the verdict - always below the sky */
+.hb-foot { flex:none; height:70px; display:flex; flex-direction:column; align-items:center; gap:8px; padding-top:8px; }
+.hb-tag { font-size:12px; font-weight:600; letter-spacing:.14em; text-transform:uppercase; color:#a59d8f; }
+.hb-row { display:flex; align-items:center; justify-content:center; gap:20px; max-width:100%; }
+.hb-hand { text-align:center; font-size:15px; line-height:1.25; color:#f0b36a; }
+.hb-hand svg { width:58px; height:58px; display:block; margin:0 auto 3px; overflow:visible; }
+.hb-hand .sk { transform-origin:32px 54px; transform-box:view-box; will-change:transform; }
+.hb-hand .arr { opacity:0; }
+.hb-hand .knob { will-change:transform; }
+.hb-lab { display:grid; } .hb-lab span { grid-area:1/1; opacity:0; will-change:opacity; }
+.hb-verdict { width:min(760px, calc(100vw - 96px)); text-align:center; opacity:0; will-change:opacity; }
+.hb-verdict b { display:block; font-size:26px; font-weight:700; line-height:1.15; }
+.hb-verdict span { display:block; font-size:15px; color:#b3ab9d; margin-top:3px; }
+.hb-verdict .regen { font-size:11px; color:#e0573a; letter-spacing:.04em; }
+@media (max-width:700px) {
+  .hb { padding:20px 16px 112px; gap:10px; }
+  .hb-inset { width:min(28cqw, 30cqh); left:2cqw; } .hb-eyebrow { font-size:11.5px; } .hb-sec h2 { font-size:25px; margin-top:6px; } .hb-sec span { font-size:13.5px; margin-top:5px; }
+  .hb-hands { width:96px; padding-top:2px; }
+  .hb-legend { font-size:12px; gap:3px 8px; flex-direction:column; align-items:flex-start; } .hb-legend .li { align-items:baseline; gap:6px; } .hb-legend .li b { flex:none; } .hb-legend i { width:12px; height:12px; } .hb-legend i.bar { width:18px; height:6px; }
+  .hb-fly { --w:min(88cqw, 110cqh); } .hb-ground .hb-fly { --w:min(88cqw, 70cqh); } .hb-sc-plan .hb-fly { --w:min(86cqw, 128cqh); } .hb-sc-glide .hb-fly { --w:min(26cqw, 30cqh); } .hb-mk { font-size:10.5px; }
+  .hb-foot { height:66px; gap:6px; } .hb-tag { font-size:10.5px; }
+  .hb-hand { font-size:12px; } .hb-hand svg { width:40px; height:40px; }
+  .hb-row { gap:12px; } .hb-verdict { width:calc(100vw - 32px); } .hb-verdict b { font-size:18px; } .hb-verdict span { font-size:12.5px; }
+  .hb-verdict .regen { display:none; }
+}
+
+.hb-tipmk.h { height:max(2px, .5cqw); margin-left:0; margin-top:min(-1px, -.25cqw); }
+.hb-rwy .thr { position:absolute; left:984cqw; width:14cqw; top:0; height:1.6cqw; background:repeating-linear-gradient(90deg, #eee8dc 0 1.4cqw, transparent 1.4cqw 2.6cqw); }
+.hb-earth { position:absolute; left:-3%; right:-3%; bottom:0; height:12cqh; z-index:1; background:linear-gradient(#5d6b3c 0 1cqh, #34362a 1cqh); }
+.hb-x { z-index:3; }
+.hb-sky.earth { overflow:hidden; }
+.hb-sky.earth .hb-fly { top:calc(88cqh - var(--w) * 0.50); }
+
+.hb-sc-race .hb-fly, .hb-sc-race .hb-earth { --w:min(30cqw, 62cqh); }
+.hb-ghost { opacity:.42; }
+.hb-pylon { position:absolute; bottom:100%; width:max(3px, .5cqw); height:calc(var(--w) * .5); margin-left:max(-1.5px, -.25cqw); background:#e9e2d4; border-radius:2px; }
+.hb-pylon b { position:absolute; left:100%; top:0; width:calc(var(--w) * .09); height:calc(var(--w) * .06); background:repeating-conic-gradient(#f4efe6 0 25%, #2b2722 0 50%) 0 0 / calc(var(--w) * .03) calc(var(--w) * .03); }
+@media (max-width:700px) { .hb-sc-race .hb-fly, .hb-sc-race .hb-earth { --w:min(46cqw, 34cqh); } }
+
+/* the front view: a roll (the pitch channel turns the picture in its plane), the plane placed on the ground line in plane widths */
+.hb-pitch img.hb-fade { position:absolute; left:0; top:0; opacity:0; will-change:opacity; }
+.hb-sc-front .hb-fly { --w:min(46cqw, 100cqh); }
+.hb-sc-front .hb-sky.earth .hb-fly { top:calc(88cqh - var(--w) * 0.60); }
+.hb-sc-frontplan .hb-fly { --w:min(60cqw, 190cqh); top:calc(50cqh - var(--w) * 0.126); }
+@media (max-width:700px) { .hb-sc-front .hb-fly { --w:min(90cqw, 100cqh); } .hb-sc-frontplan .hb-fly { --w:min(80cqw, 190cqh); } }
+
+/* the crosswind scene: seen from above, the camera on the plane; the field, the runway (its threshold at its bottom end, coming
+   down the screen), wind streaks blowing across, the plane's shadow closing in until the wheels touch */
+.hb-sc-xwind .hb-sky { overflow:hidden; }
+.hb-sc-xwind .hb-fly, .hb-sc-xwind .hb-xrwy { --w:min(20cqw, 34cqh); }
+.hb-sc-xwind .hb-fly { top:calc(64cqh - var(--w) * 0.181); }
+.hb-field { position:absolute; inset:0; background:#4a5531; -webkit-mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image:linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+.hb-xrwy { position:absolute; left:50%; width:calc(var(--w) * 1.8); margin-left:calc(var(--w) * -0.9); top:calc(64cqh - var(--w) * 38.3); height:calc(var(--w) * 30); background:#6b665d linear-gradient(90deg, transparent calc(50% - var(--w) * 0.012), rgba(244,239,230,.8) 0 calc(50% + var(--w) * 0.012), transparent 0) center / 100% calc(var(--w) * 0.9) repeat-y; will-change:transform; }
+.hb-xrwy::before { content:''; position:absolute; inset:0; background:repeating-linear-gradient(transparent 0 calc(var(--w) * 0.45), #6b665d 0 calc(var(--w) * 0.9)); }
+.hb-xrwy .thr { position:absolute; left:6%; right:6%; bottom:calc(var(--w) * 0.1); height:calc(var(--w) * 0.5); background:repeating-linear-gradient(90deg, #eee8dc 0 calc(var(--w) * 0.06), transparent 0 calc(var(--w) * 0.14)); }
+.hb-wind { position:absolute; inset:0; will-change:transform; }
+.hb-wind i { position:absolute; width:300cqw; height:max(2px, .3cqh); background:repeating-linear-gradient(90deg, rgba(244,239,230,.32) 0 5cqw, transparent 0 22cqw); }
+.hb-pitch img.hb-shadow { position:absolute; left:0; top:0; filter:brightness(0); opacity:.35; will-change:transform; }
+.hb-pitch img.hb-fin, .hb-inset img.hb-fin { position:absolute; left:0; top:0; will-change:transform; }
+@media (max-width:700px) { .hb-sc-xwind .hb-fly, .hb-sc-xwind .hb-xrwy { --w:min(40cqw, 26cqh); } }
+
+/* the race's ground: bushes of two sizes on the ground line, riding with the pylon, so the ground is seen to move */
+.hb-gmk { position:absolute; bottom:100%; left:calc(50% - var(--w) * 15); width:calc(var(--w) * 30); height:calc(var(--w) * .07); will-change:transform;
+  background:radial-gradient(ellipse 50% 100% at 50% 100%, #3f4a2a 0 96%, transparent 100%) 0 100% / calc(var(--w) * .16) calc(var(--w) * .07) repeat-x,
+             radial-gradient(ellipse 50% 100% at 50% 100%, #4c5933 0 96%, transparent 100%) calc(var(--w) * .3) 100% / calc(var(--w) * .1) calc(var(--w) * .045) repeat-x;
+  -webkit-mask-image:repeating-linear-gradient(90deg, #000 0 calc(var(--w) * .16), transparent 0 calc(var(--w) * .55), #000 0 calc(var(--w) * .66), transparent 0 calc(var(--w) * 1.27));
+  mask-image:repeating-linear-gradient(90deg, #000 0 calc(var(--w) * .16), transparent 0 calc(var(--w) * .55), #000 0 calc(var(--w) * .66), transparent 0 calc(var(--w) * 1.27)); }
+
+.hb-pitch img.hb-shadow + img { position:relative; }   /* the plane above its own shadow */
+.hb-crop { position:relative; overflow:hidden; }
+.hb-crop > div > img:first-child { position:relative; }
+.hb-inset { z-index:2; }
+/* the oil gauge: top right of the sky (page 04) */
+.hb-gauge { position:absolute; right:3cqw; top:4cqh; width:min(19cqw, 34cqh); z-index:2; padding:min(1cqw, 1.6cqh); border-radius:10px; background:rgba(244,239,230,.07); border:1px solid rgba(244,239,230,.16); }
+.hb-gauge svg { display:block; width:100%; overflow:visible; }
+.hb-gauge .nd { transform-box:view-box; transform-origin:50px 50px; will-change:transform; }
+.hb-gauge.l { right:auto; left:2.5cqw; }
+/* under the inset (a square inset picture): the same column, the same width */
+.hb-gauge.u { right:auto; left:2.5cqw; width:min(21cqw, 38cqh); top:calc(4cqh + min(21cqw, 38cqh) + 2cqh); }
+@media (max-width:700px) { .hb-gauge { width:min(26cqw, 30cqh); right:2cqw; } .hb-gauge.l { left:2cqw; }
+  .hb-gauge.u { left:2cqw; width:min(28cqw, 30cqh); top:calc(4cqh + min(28cqw, 30cqh) + 1.5cqh); } }
+/* a close-up of the nose from ahead, cross-faded in the garage step (page 04) */
+.hb-sc-face .hb-fly { --w:min(42cqw, 74cqh); top:calc(50cqh - var(--w) * 0.5); }
+@media (max-width:700px) { .hb-sc-face .hb-fly { --w:min(76cqw, 60cqh); } }
+.hb-dot { position:absolute; width:4.6cqw; height:4.6cqw; margin:-2.3cqw 0 0 -2.3cqw; box-shadow:0 0 0 .45cqw #2a2723; border-radius:50%; box-sizing:border-box; border:.6cqw solid #ffb257; background:conic-gradient(#ffb257 0 25%, #2a2723 0 50%, #ffb257 0 75%, #2a2723 0); will-change:transform; z-index:1; }
+.hb-pitch img.hb-fl { position:absolute; left:0; top:0; will-change:transform; }
+/* the gauge under a wide inset (the fiche's nose cut, 700 x 440) */
+.hb-gauge.uw { right:auto; left:2.5cqw; width:min(21cqw, 38cqh); top:calc(4cqh + min(21cqw, 38cqh) * 0.66 + 2cqh); }
+/* the fiche's nose cut, big, in the garage step (page 04B) */
+.hb-sc-cut .hb-fly { --w:min(66cqw, 140cqh); top:calc(50cqh - var(--w) * 0.3143); }
+@media (max-width:700px) { .hb-gauge.uw { left:2cqw; width:min(28cqw, 30cqh); top:calc(4cqh + min(28cqw, 30cqh) * 0.66 + 1.5cqh); }
+  .hb-sc-cut .hb-fly { --w:min(94cqw, 100cqh); } }
+/* a big plane in a small picture (the Cessna): the ground scenes a size up on the desktop */
+.hb-ground.hb-wide .hb-fly { --w:min(50cqw, 115cqh); }
+@media (max-width:700px) { .hb-ground.hb-wide .hb-fly { --w:min(94cqw, 70cqh); } }
+/* series 2, the body's sections: the layers stacked, the tints through the body mask, the labels on leader lines under the plane */
+.hb-sc-body .hb-fly { --w:min(92cqw, 176cqh); top:calc(44cqh - var(--w) * 0.25); }
+@media (max-width:700px) { .hb-sc-body .hb-fly { --w:min(96cqw, 168cqh); } }
+.hb-zly { position:relative; will-change:opacity; }
+.hb-zly ~ .hb-zly { position:absolute; left:0; top:0; width:100%; }
+.hb-zly img { width:100%; display:block; }
+.hb-zt { position:absolute; inset:0; opacity:0; will-change:opacity; }
+.hb-zt::after { content:''; }
+.hb-zly .hb-zt { background-blend-mode:normal; }
+.hb-pitch .hb-zt { filter:none; }
+.hb-zlab { position:absolute; width:0; bottom:calc(-1 * (2.4cqw + var(--row) * 5.2cqw)); opacity:0; will-change:opacity; }
+.hb-zlab i { position:absolute; left:-1px; top:0; bottom:0; width:2px; background:currentColor; opacity:.8; }
+.hb-zlab i::before { content:''; position:absolute; left:-3px; top:-4px; width:8px; height:8px; border-radius:50%; background:currentColor; }
+.hb-zlab b { position:absolute; top:100%; left:0; transform:translateX(-50%); padding-top:.5cqw; white-space:nowrap; font-weight:650; font-size:clamp(10px, 2.15cqw, 17px); letter-spacing:.01em; }
+.hb-legend i.sw { width:12px; height:12px; border-radius:3px; }
+/* a section beside its side view (07B, 07C): side by side; stacked on a phone */
+.hb-sc-sect .hb-fly { --w:min(94cqw, 270cqh); top:50%; transform:translateY(-50%); }
+.hb-secw { display:flex; align-items:center; gap:2%; }
+.hb-secA { width:36%; flex:none; } .hb-secA svg { width:100%; display:block; overflow:visible; }
+.hb-secB { position:relative; flex:1; container-type:inline-size; }
+.hb-secA .hb-sl { opacity:0; will-change:opacity; }
+.hb-secA text { font:600 26px 'IBM Plex Sans', system-ui, sans-serif; fill:#d9d2c4; }
+.hb-secA .hi text { fill:#f3c969; }
+.hb-cut { position:absolute; top:4%; bottom:4%; width:0; border-left:2px dashed #f3c969; opacity:.9; }
+.hb-snote { position:absolute; width:0; height:0; opacity:0; will-change:opacity; color:#f3c969; }
+.hb-snote i { position:absolute; left:-1px; bottom:0; width:2px; height:calc(var(--h, 13cqw)); background:currentColor; }
+.hb-snote i::after { content:''; position:absolute; left:-3px; bottom:-4px; width:8px; height:8px; border-radius:50%; background:currentColor; }
+.hb-snote b { position:absolute; left:0; bottom:calc(var(--h, 13cqw) + 2px); transform:translateX(-50%); white-space:nowrap; font-size:clamp(11px, 2.3cqw, 17px); font-weight:650; }
+@media (max-width:700px) {
+  .hb-sc-sect .hb-fly { --w:min(96cqw, 100cqh); }
+  .hb-secw { flex-direction:column; gap:1.5cqw; } .hb-secA { width:100%; } .hb-secB { width:100%; flex:none; } }
+.hb-legend i.dash { width:18px; height:0; border-radius:0; background:none !important; border-top:2.5px dashed currentColor; }
+.hb-legend i.arr { width:18px; height:2.5px; border-radius:0; position:relative; }
+.hb-legend i.arr::after { content:''; position:absolute; right:-2px; top:-4px; border-left:7px solid currentColor; border-top:5px solid transparent; border-bottom:5px solid transparent; }
+.hb-snote.dn i { bottom:auto; top:0; } .hb-snote.dn i::after { bottom:auto; top:-4px; }
+.hb-snote.dn b { bottom:auto; top:calc(var(--h, 13cqw) + 3px); }
+.hb-snote.dn { --h:8cqw; }
+/* series 3, the fin: one part's renders cross-faded (planes.x.lay), the body fading out to the left; notes may point sideways */
+.hb-sc-tail .hb-fly { --w:min(52cqw, 98cqh); top:50%; transform:translateY(-50%); }
+.hb-sc-tailp .hb-fly { --w:min(48cqw, 83cqh); top:50%; transform:translateY(-50%); }
+.hb-layw { position:relative; }
+.hb-layw .hb-zly img { -webkit-mask-image:linear-gradient(90deg, transparent, #000 24%); mask-image:linear-gradient(90deg, transparent, #000 24%); }
+.hb-snote.r i, .hb-snote.l i { bottom:auto; top:-1px; height:2px; width:var(--h, 8cqw); }
+.hb-snote.r i { left:0; } .hb-snote.l i { left:auto; right:0; }
+.hb-snote.r i::after { bottom:auto; top:-3px; left:-4px; } .hb-snote.l i::after { bottom:auto; top:-3px; left:auto; right:-4px; }
+.hb-snote.r b, .hb-snote.l b { bottom:auto; top:0; transform:translateY(-50%); }
+.hb-snote.r b { left:calc(var(--h, 8cqw) + 5px); } .hb-snote.l b { left:auto; right:calc(var(--h, 8cqw) + 5px); }
+@media (max-width:700px) { .hb-sc-tail .hb-fly { --w:min(80cqw, 98cqh); } .hb-sc-tailp .hb-fly { --w:min(78cqw, 83cqh); } }
+/* series 4, piloting (page.theme 'pilot'): its own accent - the sky's blue for the eyebrow, a badge, the hand icons */
+.hb-pilot .hb-eyebrow { color:#9fd2f5; }
+.hb-badge { display:inline-block; font-style:normal; font-size:10.5px; letter-spacing:.16em; padding:2px 7px 1px; margin-right:10px; border-radius:3px; background:#9fd2f5; color:#1d2a33; vertical-align:1px; }
+.hb-pilot .hb-hand svg [fill="#f0b36a"] { fill:#9fd2f5; } .hb-pilot .hb-hand svg [stroke="#f0b36a"] { stroke:#9fd2f5; }
+.hb-arc { position:absolute; width:50%; opacity:0; will-change:opacity; overflow:visible; }
+/* a short field (the glide scene a size down): the plane smaller, a hedge at each end (glide.far: the far one stands left of the field) */
+.hb-sc-glide.hb-small .hb-fly { --w:min(11cqw, 22cqh); }
+.hb-small .hb-gl-hedge { width:3cqw; height:2.6cqw; top:-2.6cqw; box-shadow:1.4cqw .3cqw 0 -.3cqw #3f4a2a; }
+.hb-small .hb-gl-hedge.far { transform:translateX(-100%); }
+@media (max-width:700px) { .hb-sc-glide.hb-small .hb-fly { --w:min(17cqw, 20cqh); } .hb-small .hb-gl-hedge { width:5cqw; height:4.4cqw; top:-4.4cqw; } }
+/* the lake (step.water): the strip becomes water up to a grassy bank at its end; the plane is cut at the surface (step.dig) */
+.hb-rwy .wat, .hb-rwy .bank { display:none; }
+.hb-rwy.water .tar, .hb-rwy.water .cl, .hb-rwy.water .lt, .hb-rwy.water .thr { display:none; }
+.hb-rwy.water .grass { width:1110cqw; }
+.hb-rwy.water .wat { display:block; position:absolute; left:210cqw; width:1800cqw; top:0; height:10cqw; background:linear-gradient(180deg, #5d7f94 0, #3f5b6c 1.2cqw, rgba(42,60,72,0) 10cqw); }
+.hb-rwy.water .wat::before { content:''; position:absolute; left:0; right:0; top:0; height:.5cqw; background:repeating-linear-gradient(90deg, rgba(232,240,244,.55) 0 5cqw, transparent 5cqw 13cqw); }
+.hb-rwy.water .bank { display:block; position:absolute; left:150cqw; width:62cqw; top:-5cqw; height:5cqw; background:#5d6b3c; border-radius:0 6cqw 0 0; box-shadow:inset 0 1.2cqw 0 #6a7a45; }
+
+/* ==== IN THE GAME (BUILDERS-HANDBOOK-1, 2026-12-16): the handbook on the loading screen - #bootHb, filled by
+   handbook/boot_hb.js. Everything above is the page kit, every class .hb-*; below, the game's own rules. ==== */
+/* HANDBOOK-6 (20 Dec, A0: index.html nearly full): this sheet rides in handbook.<h8>.js, put into the page by the file
+   before a chapter is drawn (never a chapter unstyled); index.html keeps handbook_page.css alone: the 'show lessons' /
+   'hide lessons' button, the one thing on screen before the file arrives. dev.html links both. */
+#bootHb { position:absolute; inset:0; pointer-events:none; }
+#bootHb[hidden] { display:none; }
+#bootHb .bootHbPage { position:absolute; inset:0; }
+/* the loading picture stays, the same one, and dims as the chapter fades in over it (boot_hb.js pictureFirst) */
+#bootHb::before { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(20,18,16,.80) 0%, rgba(18,16,14,.84) 60%, rgba(14,12,10,.90) 100%); animation:hbFade 1.4s ease both; }
+#bootHb .bootHbPage.hbIn { animation:hbFade 1s ease .5s both; }
+#bootHb .bootHbPage.hbSwap { animation:hbFade .25s ease both; }
+#boot.hbOn #bootShots figcaption { display:none; }
+#bootHbPick { animation:hbFade 1s ease .5s both; }
+@keyframes hbFade { from { opacity:0; } to { opacity:1; } }
+/* THE PROGRESS: the brand, the step, the one global bar and its per cent, and UNDER them what is being done right now
+   (the user, 19 Dec: "they hide some detail feedback on the loading, and I think they shouldn't; wait is shorter when we
+   get frequent status updates"): the step's words, the assets' ticker, the shaders' count. Still one bar (16 Dec) */
+#boot.hbLine :is(#bootCard, #bootShaderHead, #bootShaderText, #bootShaderBar) { display:none !important; }
+#boot.hbLine :is(#bootWhy, #bootTick, #bootShader) { flex-basis:100%; min-height:0; margin:0; padding:0; border:0; background:none; max-width:none; }
+#boot.hbLine :is(#bootWhy, #bootTick):empty { display:none; }
+#boot.hbLine #bootShaderN { font-size:12px; line-height:1.45; margin:0; color:#c0b8ac; }
+#boot.hbLine #bootPanel { flex-direction:row; flex-wrap:wrap; align-items:center; gap:6px 14px; }
+#boot.hbLine #bootPhase { min-height:0; }
+#boot.hbLine #bootBar { width:180px; }
+#boot.hbLine #bootMusic { margin-top:0; }
+#boot.hbLine #bootPanel > :is(#bootNote, #bootRoute) { flex-basis:100%; }
+/* the picker: the chapter before / after, bottom right, a finger's size */
+#bootHbPick { position:absolute; right:32px; bottom:22px; pointer-events:auto; display:flex; align-items:center; gap:10px;
+  font:500 12px/1 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; letter-spacing:.04em; color:#c0b8ac; white-space:nowrap; }
+#bootHbPick button { width:36px; height:36px; padding:0 0 3px; border-radius:18px; cursor:pointer; touch-action:manipulation;
+  font:400 22px/1 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; color:#f4efe6; background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.18); -webkit-tap-highlight-color:transparent; }
+#bootHbPick button:active { background:rgba(255,255,255,.18); }
+#bootHbPick .hbN { color:#8f887b; margin-left:4px; }
+/* the first boot's setup screen holds the top left (desktop): the chapter takes the rest of the screen */
+html:not(.phone) #boot.hbOn:has(#bootSetup:not([hidden])) #bootHb .bootHbPage { left:396px; }
+/* the roll-out's route sits under the bar (desktop): the legend keeps above it */
+html:not(.phone) #boot.hbOn:has(#bootRoute:not([hidden])) #bootHb .hb { padding-bottom:150px; }
+@media (max-width:900px) {
+  #bootHbPick { right:16px; bottom:12px; gap:6px; }
+  #bootHbPick .hbTopic { display:none; }
+  #boot.hbLine #bootPanel { width:calc(100% - 32px - 168px); }
+  #boot.hbLine #bootBar { flex:1; min-width:60px; }
+}
+/* a phone held sideways (phone.css WS-097: the panel is a column on the side away from the aeroplane): the chapter in
+   a short wide screen - the furniture smaller, the picker on the panel's other side */
+@media (orientation:landscape) and (max-height:520px) {
+  #bootHb .hb { padding:10px 20px 62px; gap:6px; }
+  #bootHb .hb h1, #bootHb .hb-sec h2 { font-size:22px; margin-top:4px; }
+  #bootHb .hb-eyebrow { font-size:10px; letter-spacing:.16em; }
+  #bootHb .hb-legend { font-size:11px; gap:2px 16px; }
+  #bootHb :is(.hb-snote, .hb-zlab) b { font-size:10px; }
+  #bootHb .hb-snote.z1-le:not(.l):not(.r):not(.dn) b { transform:translateX(-80%); }   /* 08C: the longer leading edge's label clears the fin */
+  #bootHb .hb-foot { height:40px; gap:2px; padding-top:2px; }
+  #boot.hbLine #bootPanel { width:min(340px, 42%); }
+  html.phone #boot[data-fside="r"] #bootHbPick { right:auto; left:calc(16px + env(safe-area-inset-left)); }
+}
+/* a phone, either way up (19 Dec): with a chapter on, the brand and the build's number leave - they pushed the panel up
+   into the legend - the bar takes the panel's width, and the bug pill waits (it stood on the bar) */
+@media (max-width:900px), (orientation:landscape) and (max-height:520px) {
+  #boot.hbOn :is(#bootBrand, #bootBuild) { display:none; }
+  #boot.hbLine #bootMeter { flex:1 1 100%; min-width:0; }
+  body:has(#boot.hbOn) #bugPill { visibility:hidden; }
+}
