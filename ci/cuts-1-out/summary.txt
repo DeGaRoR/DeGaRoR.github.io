@@ -14,6 +14,7 @@ GRASSSIDES | exit 0 | 14 s | GATE GRASSSIDES: PASS;
 GREENGRASS | exit 0 | 37 s | GATE GREENGRASS: PASS;
 FADES | exit 0 | 1 s | GATE FADES: PASS;
 ROCKS | exit 0 | 15 s | GATE ROCKS: PASS;
+COVERBOOT | exit 0 | 272 s | GATE COVERBOOT: PASS;
 == FAIL rows, word for word
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, without it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
 COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
