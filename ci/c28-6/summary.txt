@@ -1,6 +1,5 @@
 c28-6 at [CLOUD] WORKER-9 (own container, no helper, one lane, nothing beside it). HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5. SOFTGPU: SKIPPED-BROWSER (it boots the real page in headless Chromium through tools/soft_still.js / playwright; the user's rule: node only) - its list line runs an echo instead, in the worktree only.
 
-RUNNING since 2026-12-28T07:27:50Z
 NOTE for REDS (09:55:50Z): c28-6 is SPLIT - lines 1-8 here, then STOP; the list was cut after line 8 in the worktree only (lines 9-15 never read). Line 4 DESTTO: line4.log has had NO OUTPUT since it started at 09:01:50Z (over 20 min, now 54 min). That is how run_gates --verbose works: it holds a gate's output until the gate ends (line 2 SIMWORKER-EDGES was silent for 48 min, then PASS). The gate's process (_destto_check.js) is alive, 99% CPU, 3 GB RSS. Not killed.
 
 c28-6 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T07:27:52Z
@@ -43,3 +42,4 @@ SKISEL PASS       1 PASS;
 STRIPWORKER PASS       1 PASS;
 DMGHULL PASS       1 PASS;
 REDS C28 6 DONE 11:03:40: PASS 5 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+STOPPED after line 8 (split, REDS) 11:03:47Z at [CLOUD] WORKER-9 - lines 9-15 are c28-6b's (another worker), not run here. The counts above cover lines 2-8 only, SOFTGPU SKIPPED-BROWSER (not in them). No end re-run was made (the split says stop after line 8); NO VERDICT gates that the end re-run rule would have taken: REDS C28 6 DONE 11:03:40: PASS 5 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above);.

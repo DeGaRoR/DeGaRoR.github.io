@@ -10,3 +10,4 @@ out: ci/c28-6-out/ = out-c28-6/ copied after every line; ci/c28-6/summary.txt = 
  ci/c28/c28-6.txt | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 SPLIT (A0 REDS, 09:56:25Z): lines 1-8 only; ci/c28/c28-6.txt cut after line 8 in the worktree (os.truncate at byte 1076 of 2016, the bytes before unchanged); the end re-run step dropped
+end UTC: 2026-12-28T11:03:47Z (STOPPED after line 8, split, REDS)
