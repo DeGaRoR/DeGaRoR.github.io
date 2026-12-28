@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T06:02:35Z
-RUNNING: idle
-QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
+2026-12-28T06:05:55Z
+RUNNING: surf3-1 (A0 REDS) since 06:05Z
+QUEUE PLACES: 1 surf3-1 RUNNING since 06:05Z (A0 REDS, Engines heat Brutus-5, 56179cffe2, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
