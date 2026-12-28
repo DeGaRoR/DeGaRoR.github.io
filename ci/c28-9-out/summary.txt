@@ -77,3 +77,8 @@ TIPROW    PASS     5.5 s
 REF       PASS     0.8 s
 PARKING   PASS     7.8 s
 GENPAIRS  PASS     1.5 s
+== line 9 start 11:54:52: for n in 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 9 exit 0 12:00:14
+## DERIVED list:26
+GATE DERIVED: PASS
+## exit 0
