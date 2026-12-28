@@ -13,8 +13,6 @@
 //   node glare_cockpit.js <flyDiy dir> <out dir> --page A|B [--secs 600] [--soft] [--strings]
 'use strict';
 const fs = require('fs'), path = require('path');
-'use strict';
-const fs = require('fs'), path = require('path');
 const T = path.resolve(process.argv[2] || 'D:/Dev/_wt/hp2/flyDiy'), OUT = path.resolve(process.argv[3] || 'D:/Dev/_tmp/world/lane/glare/outside/slot'); fs.mkdirSync(OUT, { recursive: true });
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i >= 0 ? process.argv[i + 1] : d; };
 // (glare_slot2, 28 Dec eve: the plane flies its CIRCUIT by the autopilot and is paused there - no place(), no turn; no picture of a broken
