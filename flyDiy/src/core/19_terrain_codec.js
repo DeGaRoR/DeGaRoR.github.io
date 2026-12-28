@@ -257,6 +257,20 @@ function sampler(root, header) {
 // ground pass would have let go (GROUND-CEIL): the flight is the same to the bit; it is only lower, never higher, than the
 // old ceiling (the corners lie in the old one's cells). ?maxrect=old / FLYDIY_MAXRECT=old: the old ceiling (A/B checks).
 const MR_GROW = 1e-6, MR_EPS = 1e-6;
+// SURF-COST 2 (28 Dec, surfid-4c: a burst airframe's parts a kilometre apart - the solver's box over every node - cost the
+// cell walk 20-250 ms a frame, the old walk's vertices too): A NODE THE RECTANGLE COVERS WHOLE answers its highest vertex,
+// kept per node (a WeakMap: the decoded tree is never written after decode). Still a TRUE bound (a bilinear patch never
+// exceeds its highest vertex; the sampler's rounding is MR_EPS's) and never over the old ceiling (which held every vertex of a
+// covered leaf); over a covered leaf it is the cell walk's own answer (each cell whole: its corners are its vertices), but for
+// the float rounding of a box edge laid exactly on the node's edge. GROUND-CEIL's skip on a true bound: the same flight
+const MR_NODEMAX = new WeakMap();
+function nodeMaxH(n, N) {
+  let m = MR_NODEMAX.get(n); if (m !== undefined) return m;
+  m = -Infinity;
+  if (n.kids) { for (let k = 0; k < 4; k++) { const v = nodeMaxH(n.kids[k], N); if (v > m) m = v; } }
+  else { const L = N * N; for (let k = 0; k < L; k++) { const v = hAt(n, k); if (v > m) m = v; } }
+  MR_NODEMAX.set(n, m); return m;
+}
 const maxRectOld = (typeof location !== 'undefined' && /[?&]maxrect=old(?:&|$)/.test(location.search || ''))
   || (typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_MAXRECT === 'old');
 function maxRect(root, header, ax, az, bx, bz) {
@@ -280,6 +294,7 @@ function maxRect(root, header, ax, az, bx, bz) {
   (function walk(n) {
     const s = S / (1 << n.d), nx = x0 + n.ix * s, nz = z0 + n.iz * s;
     if (gx1 < nx || gx0 > nx + s || gz1 < nz || gz0 > nz + s) return;
+    if (gx0 <= nx && gx1 >= nx + s && gz0 <= nz && gz1 >= nz + s) { const v = nodeMaxH(n, N); if (v > m) m = v; return; }   // (covered whole)
     if (n.kids) { for (let k = 0; k < 4; k++) walk(n.kids[k]); return; }
     const c = s / P;
     // the rectangle clipped to the leaf, in the leaf's cell units (0..P)
