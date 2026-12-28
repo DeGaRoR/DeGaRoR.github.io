@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T16:56:30Z (UTC)
+- updated: 2026-12-28T16:58:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: stand-2b (alone), then eyewing-1
-- last progress: 2026-12-28T16:56:30Z stand-2b starts
+- running: eyewing-1 (alone)
+- last progress: 2026-12-28T16:58:00Z stand-2b ended; eyewing-1 starts
 
 ## Queue (in order)
 RUNNING: cuts-1b (6ab499ce8, COVERBLOCKS) -> stand-2b (fa6c719ad, node, ~2 min) -> eyewing-1 (1028241f3, 3 node pages, ~8 min) -> then HOLDING for World-rocks' job. (hulleye-1 already DONE 16:01Z.)
