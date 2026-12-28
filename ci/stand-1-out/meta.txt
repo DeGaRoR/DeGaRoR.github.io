@@ -1,5 +1,5 @@
 JOB stand-1 (* A0 REDS for Engines: a TIMING job, alone on this worker); out claude/ci-results-stand-1, ci/stand-1-out/
-start 2026-12-28T15:18:28Z; RUNNING
+start 2026-12-28T15:18:28Z; end 2026-12-28T16:00:57Z
 fresh detached worktree at 6cc66e87a69dc500768999fa4f067b8e0451aaba, HEAD 6cc66e87a69dc500768999fa4f067b8e0451aaba; from its root: bash ci/stand1/run.sh $PWD/ci/stand-1-out (it builds both trees and adds ../stand1_B = /tmp/claude-0/s/667929134728/scratchpad/stand1_B, removed at its end; nothing committed by WORKER-5)
 ddd254ac36 (claude/ready/engines-surf-2) fetched by name into the shared object store before the run, so B's merge can find it
-nproc 4; 15 GB, no swap; node v22.23.5; ALONE: nothing else ran on this machine during it (load before start: 0.91 1.03 1.01)
+nproc 4; 15 GB, no swap; node v22.23.5; ALONE: nothing else ran on this machine during it (load before start: 0.84 1.01 1.00)
