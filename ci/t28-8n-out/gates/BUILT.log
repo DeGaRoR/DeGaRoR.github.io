@@ -1,0 +1,11 @@
+=== BUILT ===
+fresh build f24c47152ea4 (575 named inputs) in /tmp/flydiy-built-JpvhxP
+  the working tree's outputs = the fresh build (10 files)
+  HEAD b64a1eafa9's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.8 s
+total              4.8 s
+
+BATTERY: PASS
