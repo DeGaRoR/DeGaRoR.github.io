@@ -1,1 +1,1 @@
-RUNNING deform-restcareful (* A0 REDS) on WORKER-4 since 19:27Z, alone
+RUNNING deform-restcareful on WORKER-4, 19:28Z; steps so far in out/steps.txt
