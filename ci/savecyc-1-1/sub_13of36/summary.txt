@@ -1,0 +1,10 @@
+DONE savecyc-1 shard 13 of 36
+00:26:27 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 13 of 36
+00:26:31 build exit 0
+00:53:38 census exit 0
+
+== classes (fus / cowl)
+      3 fus STABLE
+== every card not STABLE, or with an error
+== the save lists of those
+DONE-SUM
