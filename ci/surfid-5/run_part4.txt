@@ -1,1 +1,8 @@
 A's reds: TAXICLEAR,TOW - re-run on B
+gates B (TAXICLEAR,TOW) exit 1
+TAXICLEAR FAIL   669.5 s  [4 shards]
+TOW       FAIL   316.9 s  [3 shards]
+TAXICLEAR: A FAIL, B FAIL -> same red on B (not the cure; rows compared below)
+TOW: A FAIL, B FAIL -> same red on B (not the cure; rows compared below)
+DONE
+part 4 exit 0 08:21:13
