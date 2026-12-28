@@ -1,0 +1,5 @@
+job liftoff-13s-c (from * A0 REDS; WORKER-8, node only, own container, no helper)
+start 2026-12-28T19:57:07Z; ref claude/ci/liftoff-13s 3c0b662bb168e37d8d43c15ffb1a272488be2262; HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262; master fetched 4d5ce1961a; nproc 4; node v22.24.0
+cmd (worktree root): bash ci/liftoff-13s/run.sh "$PWD/out-liftoff-13s-c" "12 13 14 15 16 17" (shards 12-17 of 24)
+A0's FIRST: GATE LIFTOFF shards 12-17 of 24 (each with its own timeout 7200, a safety cut); pushed after each shard
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
