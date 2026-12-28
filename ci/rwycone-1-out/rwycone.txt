@@ -1,0 +1,23 @@
+  C172: lift-off 346 m from the start end, climb 8.0 % (0.8 of the sheet's)
+node:fs:440
+    return binding.readFileUtf8(path, stringToFlags(options.flag));
+                   ^
+
+Error: ENOENT: no such file or directory, open '/workspace/wt-rwycone-1/flyDiy/builds/dc3_2026-10.json'
+    at Object.readFileSync (node:fs:440:20)
+    at rawOf (/workspace/wt-rwycone-1/flyDiy/tools/_load_build.js:87:48)
+    at Object.loadBuild (/workspace/wt-rwycone-1/flyDiy/tools/_load_build.js:123:13)
+    at Object.<anonymous> (/workspace/wt-rwycone-1/flyDiy/tools/_rwycone_census.js:26:46)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:171:5) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/workspace/wt-rwycone-1/flyDiy/builds/dc3_2026-10.json'
+}
+
+Node.js v22.23.5

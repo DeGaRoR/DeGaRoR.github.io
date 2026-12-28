@@ -1,1 +1,6 @@
-RUNNING rwycone-1 (* A0 REDS) on WORKER-4 since 20:51Z; its out lands in ci/rwycone-1-out/ after every gate
+run.sh exit 0; its summary word for word (also ci/rwycone-1-out/summary.txt):
+rwycone-1 HEAD f9d3d363525c2ee66728bbe4c94bf1e197252bcd
+BUILD | exit 0
+RWYCONE | exit 1
+MATTERS lines: 0
+DONE rwycone-1
