@@ -114,6 +114,7 @@ function fly(card, id, wind, old, patch, mid) {
       const t = s / 60, c = sim.cgPos(), v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
       if (ap.phase === 'ROLL' && !p0) { p0 = [c[0], c[2]]; h0 = c[1]; rollLeft = a.len / 2 - ((c[0] - a.x) * tx + (c[2] - a.z) * tz); }
       const al = p0 ? (c[0] - p0[0]) * tx + (c[2] - p0[1]) * tz : 0;
+      if (global.__LIFTOFF_TRACE && (s % 15) === 0) { const xT = sim.axes()[0]; global.__LIFTOFF_TRACE.push({ t: +t.toFixed(2), ph: ap.phase, V: +V.toFixed(1), agl: +(c[1] - W.terrainH(c[0], c[2])).toFixed(2), pit: +(57.3 * Math.asin(Math.max(-1, Math.min(1, -xT[1])))).toFixed(1), onG: sim.wheelsOnGround(), de: sim.ctl.de != null ? +(+sim.ctl.de).toFixed(3) : null, thr: sim.ctl.thr != null ? +(+sim.ctl.thr).toFixed(2) : null, flap: sim.ctl.flap != null ? +(+sim.ctl.flap).toFixed(2) : null, vs: +v[1].toFixed(2) }); }
       if (!lift && ap.phase === 'LIFTOFF') { lift = { t, V, al, h: c[1] }; liftAgl = c[1] - W.terrainH(c[0], c[2]); }
       if (lift) {
         const onG = sim.wheelsOnGround();
@@ -220,6 +221,27 @@ if (process.argv.includes('--plateau')) {
     }
   }
   console.log('GATE LIFTOFF (plateau): DONE');
+  process.exit(0);
+}
+
+// --trace=PLANE:strip[:wind] (not a row): one flight, a line every 0.25 s from the roll's last 3 s to 40 s past the lift-off - the
+// phase, V and V / Vs, the height over the ground, the nose angle, the wheels down, the elevator, the throttle, the flap - the
+// second touches of liftoff-13 (Jodel w9, Beaver w14, PC-6 tw_ski) read frame by frame
+const TRACE = (process.argv.find(q => q.startsWith('--trace=')) || '').slice(8);
+if (TRACE) {
+  const PL = PLANES.concat([['PC-6', 'builds/pc6_drafting_2026-11-11.json']]);
+  for (const one of TRACE.split(',')) {
+    const [nm, id, wn] = one.split(':'), card = (PL.find(p => p[0] === nm) || [])[1];
+    if (!card) { console.log('  no plane ' + nm); continue; }
+    const wind = wn === 'x4' ? 4 : 0, rows = [];
+    global.__LIFTOFF_TRACE = rows;
+    const r = fly(card, id, wind, process.argv.includes('--old'));
+    global.__LIFTOFF_TRACE = null;
+    console.log('  TRACE ' + nm + ' ' + id + ' ' + (wn || 'calm') + ': ' + line(r));
+    const liftT = rows.find(q => q.ph === 'LIFTOFF'), t0_ = liftT ? liftT.t : 0;
+    for (const q of rows) if (q.t >= t0_ - 3 && q.t <= t0_ + 40) console.log('    t ' + (q.t - t0_).toFixed(2) + ' ' + q.ph + ' V ' + q.V + ' (' + (r.vsF ? (q.V / r.vsF).toFixed(2) : '-') + ' Vs) agl ' + q.agl + ' nose ' + q.pit + ' deg gear ' + q.onG + ' de ' + q.de + ' thr ' + q.thr + ' flap ' + q.flap + ' vs ' + q.vs);
+  }
+  console.log('GATE LIFTOFF (trace): DONE');
   process.exit(0);
 }
 
