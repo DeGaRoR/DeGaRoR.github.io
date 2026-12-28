@@ -8,7 +8,7 @@
 //      a rig writes, a skinned part, a part casting its own shadow, a part with children are never listed; a part whose vertices moved
 //      leaves the list for good; a FAST TURN (the camera turned on this very picture, its matrix not yet updated) draws what is now ahead;
 //      the outside views, the shed and ?seatcull=0 leave everything; after the render every mask is back and no visible was touched.
-//   M2 THE GATE CAN SEE: five broken copies (the vertex check gone; the camera's matrix not brought up to date; left out by visible; the
+//   M2 THE GATE CAN SEE: six broken copies (the vertex check gone; the camera's matrix not brought up to date; the aeroplane's matrices not (a door swung on this picture); left out by visible; the
 //      rig-written parts listed; the margin turned inward) each fail M1.
 //   S  THE SOURCE: seatCullApply() right before the main picture, seatCullRestore() in a finally right after it.
 //   P  THE PAGE (tools/_page_node.js, the C172 and the Cub, flydiy.wip): from the seat parts are left out of the main picture and every
@@ -42,6 +42,9 @@ function module1(src, search) {
     turn: box('turn', 8, 1, 1, 0.5) };
   P.parent.add(new T.Mesh(new T.BoxGeometry(0.1, 0.1, 0.1), new T.MeshBasicMaterial()));
   const sg = new T.BoxGeometry(0.2, 0.2, 0.2); P.skin = new T.SkinnedMesh(sg, new T.MeshBasicMaterial()); P.skin.position.set(0, 1, 8); grp.add(P.skin);
+  // a DOOR on its hinge (a group the game turns: doors, flaps, the user's own rigs): behind the eye at first, swung into view on this very
+  // picture with nobody bringing its matrix up to date before the test
+  const hinge = new T.Group(); hinge.position.set(0, 1, 0); grp.add(hinge); const door = new T.Mesh(new T.BoxGeometry(0.6, 0.6, 0.05), new T.MeshBasicMaterial()); door.name = 'door'; door.position.set(0, 0, 3); hinge.add(door);
   grp.updateMatrixWorld(true);
   const model = { grp, rigs: [{ posAttr: P.rig.geometry.attributes.position }], gen: false };
   ctx.set('model', model); ctx.set('camera', camera);
@@ -55,18 +58,20 @@ function module1(src, search) {
   const dropped = ctx.SC.list.filter(e => e.gone).map(e => e.o.name).join(',');
   // the FAST TURN: the eye turned to face +x on this very picture, its matrix not brought up to date by anyone before the test
   camera.lookAt(10, 1, 0); ctx.apply(); const turned = out(masks()); ctx.restore(); camera.lookAt(0, 1, -10); camera.updateMatrixWorld();
+  const doorShut = door.layers.mask; ctx.apply(); const doorBehind = door.layers.mask === 0; ctx.restore();
+  hinge.rotation.y = Math.PI; ctx.apply(); const doorOpen = door.layers.mask !== 0; ctx.restore(); hinge.rotation.y = 0; grp.updateMatrixWorld(true);
   ctx.set('mode', 'chase'); ctx.apply(); const chase = out(masks()); ctx.restore(); ctx.set('mode', 'cockpit');
   ctx.set('shed', true); ctx.apply(); const shed = out(masks()); ctx.restore(); ctx.set('shed', false);
-  return { seat, listed, visSame, back, afterMove, dropped, turned, chase, shed, on: ctx.SC.on };
+  return { seat, listed, visSame, back, afterMove, dropped, turned, chase, shed, doorBehind, doorOpen, doorMask: door.layers.mask === doorShut, on: ctx.SC.on };
 }
 const m1ok = r => {
   const S = new Set(r.seat.split(',').filter(Boolean)), L = new Set(r.listed.split(','));
   return ['behind', 'left', 'moved'].every(k => S.has(k)) && ['ahead', 'around', 'edge', 'near', 'turn', 'right'].every(k => !S.has(k) || k === 'turn' || k === 'right') &&
     !['rig', 'skin', 'caster', 'parent'].some(k => L.has(k) || S.has(k)) && r.visSame && r.back === '' &&
     !r.afterMove.split(',').includes('moved') && r.dropped === 'moved' &&
-    !r.turned.split(',').includes('turn') && r.turned.split(',').includes('ahead') && r.chase === '' && r.shed === '';
+    !r.turned.split(',').includes('turn') && r.turned.split(',').includes('ahead') && r.chase === '' && r.shed === '' && r.doorBehind && r.doorOpen && r.doorMask;
 };
-const show = r => 'seat out [' + r.seat + '] listed [' + r.listed + '] | after the move [' + r.afterMove + '] dropped [' + r.dropped + '] | fast turn out [' + r.turned + '] | chase [' + r.chase + '] shed [' + r.shed + ']' + (r.visSame ? '' : ' | a visible was touched') + (r.back ? ' | masks not back [' + r.back + ']' : '');
+const show = r => 'seat out [' + r.seat + '] listed [' + r.listed + '] | after the move [' + r.afterMove + '] dropped [' + r.dropped + '] | fast turn out [' + r.turned + '] | chase [' + r.chase + '] shed [' + r.shed + '] | the door behind ' + (r.doorBehind ? 'left out' : 'DRAWN') + ', swung into view ' + (r.doorOpen ? 'drawn' : 'LEFT OUT') + (r.visSame ? '' : ' | a visible was touched') + (r.back ? ' | masks not back [' + r.back + ']' : '');
 
 async function page(build, outF) {
   const { openPage } = require('./_page_node.js');
@@ -115,6 +120,7 @@ const run = (build, out) => new Promise(res => { const c = spawn(process.execPat
   const MUT = [
     ['the vertex check gone', s => s.replace("if (E.pa.version !== E.v || o.geometry.attributes.position !== E.pa) { E.gone = true; continue; }", '')],
     ['the camera\'s matrix not brought up to date', s => s.replace('camera.updateMatrixWorld(); m.grp.updateMatrixWorld(true);', 'm.grp.updateMatrixWorld(true);')],
+    ['the aeroplane\'s matrices not brought up to date (a door swung on this picture)', s => s.replace('camera.updateMatrixWorld(); m.grp.updateMatrixWorld(true);', 'camera.updateMatrixWorld();')],
     ['left out by visible', s => s.replace('E.mask = o.layers.mask; o.layers.mask = 0; S.hid.push(E);', 'o.visible = false; E.mask = o.layers.mask; S.hid.push(E);').replace('H[i].o.layers.mask = H[i].mask;', 'H[i].o.visible = true;')],
     ['the rig-written parts listed', s => s.replace('written.has(pa) || ', '')],
     ['the margin turned inward', s => s.replace('const G = 0.05;', 'const G = -0.05;')]];
