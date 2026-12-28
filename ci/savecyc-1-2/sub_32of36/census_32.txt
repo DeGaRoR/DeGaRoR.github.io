@@ -1,3 +1,5 @@
 shard 32/36: 3 of 105 cards
 builds/candidates/tigermoth_2026-10.json | fus STABLE (0/-) | cowl - | 495 s
 tools/fixtures/test_copies/build_v7_twin_2026-09-04.json | fus STABLE (0/-) | cowl - | 444 s
+tools/fixtures/test_copies/tigermoth_2026-10.json | fus STABLE (0/-) | cowl - | 500 s
+CENSUS-END
