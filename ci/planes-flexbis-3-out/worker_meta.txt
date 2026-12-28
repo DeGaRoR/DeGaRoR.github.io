@@ -3,3 +3,4 @@ ref claude/ci-input-planes-flexbis-3 04953157843f85353bf5043de635ea461409395a, H
 start 2026-12-28T18:41:30Z; nproc 4; node v22.24.0
 command (from flyDiy/, a fresh login shell): bash ci_input/planes-flexbis/job.sh "$PWD/../out-planes-flexbis-3" (as flexbis-2 ran on WORKER-7, i.e. as flexbis-1 on WORKER-10; it adds and removes its own wt-flexbis-* worktrees beside this one)
 node-only: _wingflex_check.js and _designcheck_check.js
+end 2026-12-28T19:54:26Z; job.sh exit 0; HEAD after 04953157843f85353bf5043de635ea461409395a; tracked files changed after: 0; OOM kills during 0
