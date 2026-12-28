@@ -31,4 +31,5 @@ CARDESC | exit 0 | 1 s | GATE CARDESC: PASS;
 PARTS | exit 0 | 9 s | GATE PARTS: PASS;
 REFBLOCK | exit 0 | 0 s | GATE REFBLOCK: PASS;
 PLANEFICHE | exit 0 | 13 s | GATE PLANEFICHE: PASS;
+WINGSTRUCT | exit 0 | 9 s | GATE WINGSTRUCT: PASS;
 == FAIL rows, word for word
