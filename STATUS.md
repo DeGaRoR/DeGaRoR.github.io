@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T20:55:51Z
+2026-12-28T21:49:36Z
 RUNNING: obstarm-1 (A0 REDS) since 20:52Z
-QUEUE PLACES: 1 obstarm-1 RUNNING since 20:52Z (A0 REDS, 6f281a49ff, node, ~1 h 45, alone) / 2 drawcensus-1c (A0 REDS, 3d70558fc9, ~30 min, alone; after obstarm-1, which had started; tree 1's branch still not on origin at 20:5xZ) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 obstarm-1 RUNNING since 20:52Z (A0 REDS, 6f281a49ff, node, ~1 h 45, alone) / 2 t29b-2 (A0 REDS, A0's release count, 3da136bf97, ~3.2 h, must end by 06:30Z; results on claude/ci-results-t29b-count) / 3 drawcensus-1c (A0 REDS, 3d70558fc9, ~30 min, alone; after t29b-2; tree 1's branch still not on origin at 20:5xZ) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
