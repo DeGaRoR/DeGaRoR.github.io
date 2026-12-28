@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-28T17:25:51Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-28T17:29:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 17:25Z water-wsmp-1n DONE 6/6; camjit-1 as written FAILED (--root=.), attempt 2 with --root=$PWD DONE 4/4 exit 0; FREE
-- queue: (empty)
+- running job: mw4-a HERE (deadline 18:05Z)
+- last progress: 17:29Z mw4-a running; camjit-1 was already DONE (on claude/ci-results-game-camjit-1)
+- queue: mw4-a (* A0 REDS, tonight's test tree, deadline 18:05Z: cf2efde224, COMMITHYGIENE + 5 gates + extra.sh): RUNNING HERE since 17:29Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
