@@ -1,0 +1,1 @@
+RUNNING eyewing-p2 (started 17:09:58): claude/ci/eyewing-p2 ac39f880c, bash ci/eyewing-p2/run.sh "/workspace/wt-job-eyewing-p2/out-eyewing-p2" as written, from the repo root, alone (one lane); out-eyewing-p2/ copied to ci/eyewing-p2-out/ (PNGs and JSONs included) and pushed after every gate
