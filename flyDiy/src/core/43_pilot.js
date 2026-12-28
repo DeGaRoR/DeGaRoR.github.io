@@ -731,7 +731,7 @@ function makePilot(sim, def, world, opts) {
     if (wrHold) { sim.ctl.wr = null; wrHold = false; }
     if (ph === 'ROLLOUT') wrLanded = false;
     piv = null; bsT = 0; bsN = 0;                // G1938: a pivot belongs to the phase that began it (G3480: and its count)
-    { const S_ = ap.afcs.sel; S_.wK = S_.vFloor = S_.toCap = S_.thrFull = S_.flc = S_.thMin = null; if (flcOn) { flcOn = false; SV.IthGain = null; SV.pitchK = 1; } }   // G2125: the climb law's selections are the phase's that set them
+    { const S_ = ap.afcs.sel; S_.wK = S_.vFloor = S_.toCap = S_.thrFull = S_.flc = S_.thMin = S_.vsMin = S_.vS = null; if (flcOn) { flcOn = false; SV.IthGain = null; SV.pitchK = 1; } }   // G2125: the climb law's selections are the phase's that set them
   };
   const PATS = {};
   const patOpts = { half: (def.params.gen && def.params.gen.span > 0) ? def.params.gen.span / 2 : null };
@@ -884,6 +884,17 @@ function makePilot(sim, def, world, opts) {
   ap.drawn = null;
   let routeGo = false, routePerfV = null;
   const TO_SCREEN_K = 1.2;   // TAKEOFF-SCREEN: the floor under the 15 m screen, x the stall in the flap as set (the POH's 56 KIAS at 10 deg)
+  // LIFTOFF-HOLD (the user via A0, 28 Dec, watching the C172 at w9: "it pushes the stick forward after just like 1 meter off ...
+  // it bounces back. That's really bad ... if the Cessna lifts, it should hold the stick where it is"; and on the speeds: "on a
+  // normal runway the normal numbers are 1.2 to 1.3 times the stall speed ... just take 1.25 for now and don't make it complex.
+  // And 1.4 if we see that there is still plenty of runway"; 1.1 only in the STOL technique, the runway too short for the normal
+  // one): THE ROTATION SPEED IS A FACTOR OF THE STALL IN THE TAKE-OFF FLAP, chosen once at the roll's start from the run (toPlan
+  // below), and the lift-off holds its attitude and climbs - G2125's level run-up in ground effect is gone. Land aeroplanes only.
+  // FLYDIY_LIFTOFF=old (node env, or a global) flies the old law, for comparisons only
+  const TO_K = { normal: 1.25, plenty: 1.4, stol: 1.1 };
+  const TO_OBST_CLR = 5;   // the climb-out's clearance over what stands past the strip's end (terrain, trees, houses), m
+  const LIFTOFF_OLD = typeof FLYDIY_LIFTOFF === 'string' ? FLYDIY_LIFTOFF === 'old'
+                    : (typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_LIFTOFF === 'old');
   ap.routePerf = () => routePerfV || (routePerfV = (typeof routePerf === 'function' ? routePerf(sheetOf(), A, bankLim) : null));
   // a drawn leg's speed: the point's own, inside the aeroplane's Vmin..Vmax; none, the cruise (the leg is flown AND
   // filleted at it - buildAirPath's speedOf)
@@ -950,6 +961,7 @@ function makePilot(sim, def, world, opts) {
   let climbMode = true, ceilT = 0, ceilingSaid = false;
   // G2125 PILOT-PROFILE: the lift-off's level acceleration done; the height held in it; the climb-out corridor's tops
   // (sampled once a departure, VPROFILE.topAt); the enroute plan's reactive guard engaged / its count
+  let liftTh = null, liftSlow = false, rollAirT = 0, stolSpool = 0;   // LIFTOFF-HOLD: the held attitude, the stall guard, ROLL's time off the wheels, the STOL spool-up
   let toAccelDone = false, toHoldH = null, depC = null, vpReact = false, toLowT = 0, flcI = 0, flcTh = null, flcVt = null, flcOn = false, flcSet = false, flcSetT = 0, flcRelax = 0;
   let slopeCaptured = false, finalT0 = 0, committed = false, cardAcc = null;
   let stabT = 0, stabVf = null, stabSf = 0, stabIn = false, stabAbP = null, stabLowT = 0, stabRegT = 1e9, stabSfP = null;   // (SLOPE-POWER: the height off the slope a step ago, the time low and not closing)   // G2460: the stabilised approach's dwell, its filters, past the gate
@@ -2946,6 +2958,12 @@ function makePilot(sim, def, world, opts) {
         // run 5 deg over a held command with the elevator at its trim
         SV.pitchK = flcSet ? 1 : 1.5;
         if (o.vFloor != null && V < o.vFloor) thF = flcTh = Math.max(A.vsFloor ?? -0.08, Math.min(thF, th - 0.03 * (o.vFloor - V)));
+        // LIFTOFF-HOLD (o.vsMin, a land take-off's CLIMB only): the path never flattens - under 15 m no sink while over 1.05 Vs (the floor
+        // speed's push above may not take it down there), over it at least vsMin once the floor speed is in hand; capped as above
+        if (o.vsMin != null) {
+          const vsM = aglG < 15 ? (V > 1.05 * (o.vS || 0) ? 0 : null) : ((o.vFloor == null || V >= o.vFloor) ? o.vsMin : null);
+          if (vsM != null && vcg[1] < vsM) thF = Math.max(thF, Math.min(o.toCap ?? A.thMax, th + 0.04 * (vsM - vcg[1])));
+        }
         c.thr = 1;
         holdPitch(thF);
         // (published: the vertical speed this law lets the power give - up to the flight-path limit; GATE PLAN reads it
@@ -3128,6 +3146,48 @@ function makePilot(sim, def, world, opts) {
       let g = -1;
       for (let k = 0; k < depC.pts.length; k++) { const d = k * 50 - al; if (d < 25 || d > reach) continue; g = Math.max(g, (depC.pts[k] + clear - cg[1]) / d); }
       return g;
+    };
+    // LIFTOFF-HOLD / STOL-TO (the user via A0, 28 Dec): THE TAKE-OFF PLAN, once at the roll's start, for a land aeroplane. The run to a
+    // rotation speed V is the hold's own arithmetic (G2450 / PILOT-GONOGO: 0.85 of the sheet's run, scaled by the ground speed at the
+    // rotation squared, ((V - headwind) / VRot)^2, and by the surface and the grade to the end) - so the hold and the roll never
+    // disagree. What the run may use: the strip ahead less the field's reserve (none off an altiport), and the climb-out's bound - the
+    // last lift-off point from which the sheet's go-around gradient (gammaGA) passes every top past the strip's end (the corridor
+    // depNeed samples: terrain, trees, houses, to 1.5 km) by TO_OBST_CLR. Vs is always the stall in the flap the take-off is flown in.
+    //   'plenty'  the 1.4 Vs run AND the whole 1.25 Vs run after it fit: rotation at 1.4 Vs (the user: "when we have a long runway, much
+    //             more than we need, we even take off at 1.4 to be sure that we can climb safely")
+    //   'normal'  the 1.25 Vs run fits: rotation at 1.25 Vs, the sheet's take-off flap
+    //   'stol'    it does not: the STOL technique - the landing flap (the user: "flaps full on"; a STOL sheet keeps its own STOL flap),
+    //             full power on the brakes until the engine is at its maximum, released, rotation at 1.1 Vs in that flap
+    //   'refuse'  the STOL run does not fit the strip itself either: no roll, said with the metres missing (obstacles alone never
+    //             refuse - DARE: it tries, the climb-out's own laws take the rest)
+    const toPlan = (left, stolD) => {
+      const SH_ = sheetOf(), toRun = SH_ && SH_.TORun, fr = ap.route.from, vr0 = A.VRot || 18;
+      const ldg = FS ? (FS.ldg ?? 1) : 1;
+      const vsF = f => VPROFILE.climbSpeeds(SH, A, { stallK: 1, flap: f, flapLdg: ldg }).Vs;
+      const tD = ap.takeoffDir || [F.ux * ap.dirX, F.uz * ap.dirX];
+      const hw = -((o_.windX || 0) * tD[0] + (o_.windZ || 0) * tD[1]);
+      const rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(fr.surface)]) || null, crrS = rowS ? rowS[0] : CRR;
+      const grS = left > 20 ? (groundH(cg[0] + tD[0] * left, cg[2] + tD[1] * left) - groundH(cg[0], cg[2])) / left : 0;
+      const twS = 0.7 * T0W, kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
+      const run = V => (toRun > 0 ? 0.85 * toRun : 0) * clamp(((V - hw) / vr0) ** 2, 0.1, 6) * kS;
+      const room = left - (fr.altiport ? 0 : reserveOf());
+      let obst = Infinity;
+      depNeed(TO_OBST_CLR, 1500);
+      if (depC) {
+        const gam = gammaGA(), h0 = groundH(cg[0], cg[2]);
+        for (let k = 0; k < depC.pts.length; k++) { const d = k * 50; if (d <= left || d > 1500) continue; obst = Math.min(obst, d - (depC.pts[k] + TO_OBST_CLR - h0) / gam); }
+      }
+      const allow = Math.min(room, obst);
+      const fT = FS ? (FS.to ?? 0) : 0;
+      const fS = FS ? (stolD ? Math.max(fT, (A.flapStolK ?? 0.5) * ldg) : ldg) : 0;
+      const vsT = vsF(fT), vsS = vsF(fS);
+      const n125 = run(TO_K.normal * vsT), n14 = run(TO_K.plenty * vsT), nS = run(TO_K.stol * vsS);
+      const P = { left: Math.round(left), room: Math.round(room), obst: isFinite(obst) ? Math.round(obst) : null, hw: Math.round(hw * 10) / 10,
+                  n125: Math.round(n125), n14: Math.round(n14), nStol: Math.round(nS), vsTO: Math.round(vsT * 10) / 10, vsStol: Math.round(vsS * 10) / 10 };
+      if (!stolD && n14 + n125 <= allow) return Object.assign(P, { mode: 'plenty', k: TO_K.plenty, flap: fT, vr: TO_K.plenty * vsT });
+      if (!stolD && n125 <= allow) return Object.assign(P, { mode: 'normal', k: TO_K.normal, flap: fT, vr: TO_K.normal * vsT });
+      if (stolD || nS <= room) return Object.assign(P, { mode: 'stol', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS });
+      return Object.assign(P, { mode: 'refuse', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS, missing: Math.round(nS - room) });
     };
     const steerK = SV.steerK, groundAil = SV.groundAil;
     const groundSteer = () => { tailUpNow = SV.groundSteer(thRest, F); };
@@ -3893,7 +3953,9 @@ function makePilot(sim, def, world, opts) {
     // setting (the PA-18 Information Manual: "half or full flap can be applied to reduce takeoff run ... the best angle of
     // climb is attained with full flap"). Measured on the showcase Cub off HOME: the sheet's 0.25 lifted off in 47 m and met
     // 15 m 155 m from the brakes (the climb still accelerating, 21.6 m/s); 0.5: 43 m / 134 m; 1.0: 45 m / 120 m
-    const fTOd = (ap.dep && ap.dep.stol && FS) ? Math.max(fTO, (A.flapStolK ?? 0.5) * (FS.ldg ?? 1)) : fTO;
+    // (LIFTOFF-HOLD / STOL-TO: the roll's plan sets it - the sheet's take-off flap, or the STOL technique's: toPlan)
+    const fTOd = (ap.dep && ap.dep.flapSet != null && FS) ? ap.dep.flapSet
+               : (ap.dep && ap.dep.stol && FS) ? Math.max(fTO, (A.flapStolK ?? 0.5) * (FS.ldg ?? 1)) : fTO;
 
     // THE AP BOX flies instead of the phases while it is on; a disengage
     // resumes the pilot at a phase that fits where the aeroplane is
@@ -5122,11 +5184,27 @@ function makePilot(sim, def, world, opts) {
                      runNeed: runNeed != null ? Math.round(runNeed) : null, len: from0.len || null, surface: from0.surface };
           if (stolD) ap.dep.stol = true;
           ap.report.dep = ap.dep;
+          // LIFTOFF-HOLD / STOL-TO: the rotation speed and the technique from the run (toPlan), land aeroplanes only
+          liftTh = null; liftSlow = false; rollAirT = 0; stolSpool = 0; ap.flapUp = null;
+          if (!LIFTOFF_OLD && !onWaterNow) {
+            const TP = toPlan(runwayLeft(), stolD);
+            ap.dep.plan = TP; ap.dep.k = TP.k; ap.dep.vr = Math.round(TP.vr * 10) / 10; ap.dep.flapSet = TP.flap; ap.dep.mode = TP.mode;
+            if (TP.mode === 'stol') { ap.dep.technique = 'short'; ap.dep.stol = true; }
+            if (TP.mode === 'refuse') {
+              say('takeoff-declined', 'not taking off from ' + (from0.name || from0.id) + ': even the short-field take-off (full flap, full power on the brakes, off at ' +
+                  TP.vr.toFixed(1) + ' m/s) needs ' + TP.nStol + ' m of run and the strip gives ' + TP.room + ' m - ' + TP.missing + ' m missing');
+              ap.report.outcome = ap.report.outcome || 'declined';
+              go('STOPPED');
+              break;
+            }
+            if (TP.mode === 'stol') say('stol-takeoff', 'short-field take-off: the normal run (' + TP.n125 + ' m at 1.25 Vs) does not fit the ' + Math.min(TP.room, TP.obst ?? Infinity) +
+                ' m it may use - full flap, full power on the brakes, off at ' + TP.vr.toFixed(1) + ' m/s (1.1 Vs), ' + TP.nStol + ' m of run');
+          }
         }
         flapTgt = fTOd;
         const runUsed = Math.abs(sAl - rollS0);
         const left = runwayLeft();
-        const vr = A.VRot || 18;
+        const vr = (ap.dep && ap.dep.vr) || A.VRot || 18;   // LIFTOFF-HOLD: the plan's k x Vs in the take-off flap (land); the water's VRot
         const avail = ap.route.from.len || 1100;
         // G2450 EAST-POINT-DEPART: THE STOP AND THE RUN ARE OVER THE GROUND. Both were planned on the airspeed: with a
         // tailwind along the run the wheels roll faster than the air says (East Point's 4.4 m/s) - the stop that 'fitted'
@@ -5352,6 +5430,17 @@ function makePilot(sim, def, world, opts) {
         engage('RWY', vert, 'SET', { pitch, de: deRoll, thr: ap.t > 0.5 ? thrRoll : 0 });
         // P1.C short: the brakes hold the aeroplane until the power is up
         if (shortTO && V < 1.5 && thrRoll < Math.min(0.98, (V < (A.VTailUp ?? 0) ? GP.cap : 1) - 0.02)) c.brake = A.brakeMax;
+        // STOL-TO (the user via A0, 28 Dec: "flaps full on, launch full power with full brakes, wait for the engine to be at max, release
+        // the brakes"): ...AND IN THE STOL TECHNIQUE UNTIL THE FLAP IS SET AND THE ENGINE HAS SPOOLED (1.5 s at the power's top). The roll's
+        // clock waits with it (the rejects' filters judge the run, not the brakes). (Applied after the roll's c.brake = 0 below: the
+        // P1.C hold above is overwritten there - found 28 Dec, left as it is for the other techniques)
+        let stolHold = false;
+        if (ap.dep && ap.dep.mode === 'stol' && V < 1.5 && rollAirT === 0 && stolSpool >= 0) {
+          const pTop = thrRoll >= Math.min(0.98, (V < (A.VTailUp ?? 0) ? GP.cap : 1) - 0.02);
+          stolSpool = pTop ? stolSpool + dt : 0;
+          stolHold = !pTop || stolSpool < 1.5 || Math.abs(c.flap - fTOd) > 0.02;
+          if (stolHold) phaseT = 0; else stolSpool = -1;   // released once, for good
+        }
         // G396.2: ON THE WATER, FULL BACK STICK THROUGH THE HUMP AND OFF THE
         // STEP. The attitude servo asks for the lift-off pitch and its gains
         // (an air loop) reach 0.38 of stick, which a planing float ignores:
@@ -5399,8 +5488,12 @@ function makePilot(sim, def, world, opts) {
           const deHump = (A.deHump ?? 0.45) * (1 - humpEase);
           SV.deFloor = V > (A.vWaterStick ?? 1.12) * vr ? Math.max(0.02, waterPull(A.thRotate ?? A.liftoffTh)) : Math.max(0.02, deHump);
         }
-        c.brake = 0;
-        if (onG === 0 && V > vr) {
+        c.brake = stolHold ? A.brakeMax : 0;
+        // LIFTOFF-HOLD (the user via A0: "a plane that flies itself off before the chosen speed isn't pushed down; it's let go and
+        // climbs"): off the wheels for half a second over the stall in the flap as set is a lift-off too, whatever the plan's speed
+        rollAirT = onG === 0 ? rollAirT + dt : 0;
+        const selfOff = !LIFTOFF_OLD && !sim.hydro && rollAirT > 0.5 && V > climbKit(1).Vs;
+        if (onG === 0 && (V > vr || selfOff)) {
           go('LIFTOFF'); thLift0 = th; SV.IthMaxT = 0.15; SV.IthGain = null;
           // G2125 PILOT-PROFILE: THE PULL COMES OFF AS THE WHEELS LEAVE. A taildragger rotates against its tailwheel (the
           // Jodel's deck is 9.6 deg, its rotation target 13.1): the pitch integrator wound to the ground's 0.30 and, the
@@ -5532,6 +5625,21 @@ function makePilot(sim, def, world, opts) {
           // (to the climb speed itself: the ground effect is where the speed is cheap - and where a rotation from 4 to 16
           // deg at the floor speed sent the Jodel back under it)
           const obstTO = Vt === K.Vx && K.Vx < K.Vy;
+          if (!LIFTOFF_OLD) {
+            // LIFTOFF-HOLD (the user via A0, 28 Dec: "it holds the stick and climbs, and that's about it ... the ground-effect run-up goes
+            // out altogether"): OFF THE WHEELS THE ATTITUDE IT LIFTED OFF WITH IS HELD, on full power, to hSafe (CLIMB's speed law from
+            // there). A tail wheel's lift-off attitude can stand over a full-power climb's at the floor speed: held at that cap (K.cap,
+            // the climb kit's; eased down at 2 deg/s). The physics' only exception: under 1.05 Vs in the flap as set (back over it at
+            // 1.10) the nose comes down to the level attitude at this speed (tAlphaAt), never under it - a level stretch, no descent
+            toAccelDone = true;
+            const KS = climbKit(1);
+            liftSlow = V < (liftSlow ? 1.10 : 1.05) * KS.Vs;
+            const thHold = Math.min(thLift0, K0.cap);
+            const tgtL = liftSlow ? Math.min(thHold, tAlphaAt(V)) : thHold;
+            if (liftTh == null) liftTh = th;
+            liftTh += clamp(tgtL - liftTh, -0.035 * dt, 0.035 * dt);
+            engage(valley ? 'HDG' : 'LOC', 'PITCH', 'FULL', { pitch: liftTh, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
+          } else {
           if (!toAccelDone && (V >= (obstTO ? Vt : Vt + 0.5) || aglL > A.hSafe)) {
             toAccelDone = true;
             // (the level run in ground effect wound the servo's integrator to ITS trim, +0.10 of up elevator on the Jodel;
@@ -5552,6 +5660,7 @@ function makePilot(sim, def, world, opts) {
             engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { alt: toHoldH, vs: null, gs: null, vsUp: 0.6 + rampV, vsDn: -0.4, ias: Vt, wK: 0, vFloor: null, toCap: K.cap, thrFull: true,
                                             thMin: Math.min(K.cap, thLift0) - 0.035 * toLowT, flc: null, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
           } else engage(valley ? 'HDG' : 'LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: valley ? Math.max(K.Vx, K.Vfloor) : Vt, wK: null, vFloor: K.Vfloor, toCap: K.cap, thrFull: null, thMin: null, thMax: null, flc: true, bank: valley ? vBank : 0.15, ...(valley ? { hdg: ap.valleyHdg } : {}) });
+          }   // (LIFTOFF_OLD)
           ap.climbKit = K;
         }
         flapTgt = fTOd;
@@ -5632,8 +5741,14 @@ function makePilot(sim, def, world, opts) {
         const VxF = K ? K.Vx : sheetOf() && sheetOf().Vx;
         if (obstAhead !== vxHeld) { vxHeld = obstAhead; if (obstAhead && !vxSaid) { vxSaid = true; say('vx-climb', 'ground ahead above the aeroplane — climbing at Vx ' + VxF.toFixed(1) + ' m/s until clear'); } }
         const iasC = obstAhead ? VxF : agl > 2 * A.hSafe ? Math.min(ap.VCruise, ap.VClimb * (A.climbCruiseK ?? 1.10)) : ap.VClimb;
+        // LIFTOFF-HOLD (A0 28 Dec, the C172 at w9 and Pacific: "at ~50 m the climb stops for 5-6 s ... it levels off to speed up"; the
+        // user: "speed comes from power and a shallow steady climb"): ON A LAND TAKE-OFF'S CLIMB THE FLIGHT PATH NEVER FLATTENS - never
+        // a sink under 15 m (over 1.05 Vs), and over it at least half the sheet's climb rate once the floor speed is in hand (tecs flc
+        // vsMin), to the crosswind turn's height
+        const vsMinC = (!LIFTOFF_OLD && landTO && K) ? 0.5 * tClimbMax : null;
         engage(ap.valleyHdg != null ? 'HDG' : 'LOC', 'TECS', 'TECS', { vs: tClimbMax, alt: null, gs: null, vsUp: null, vsDn: null, ias: K ? Math.max(iasC, K.Vfloor) : iasC, bank: ap.valleyHdg != null ? Math.min(bankLim, 0.35) : bankLim,
-                                        ...(ap.valleyHdg != null ? { hdg: ap.valleyHdg } : {}), vFloor: K ? K.Vfloor : null, toCap: K ? K.cap : null, wK: null, thMax: null, flc: K ? true : null });   // P0.5: full climb = the sheet's climbMax
+                                        ...(ap.valleyHdg != null ? { hdg: ap.valleyHdg } : {}), vFloor: K ? K.Vfloor : null, toCap: K ? K.cap : null, wK: null, thMax: null, flc: K ? true : null,
+                                        vsMin: vsMinC, vS: K ? K.Vs : null });   // P0.5: full climb = the sheet's climbMax
         // G3332 LEVEL-OFF: THE CAPTURE STARTS WHERE THE HEIGHT LAW ASKS THE CLIMB ALREADY FLOWN. The climb above flies the
         // sheet's climbMax to hCruise - 8 (the cross-country's hand-over), where TECS's height law (0.2 /s) asked 1.6 m/s of
         // the 7.6 flown: the metal Cessna ballooned 15.7 m past the plan on HOME -> w3 (APSMOOTH, 21 Oct; the circuit's
@@ -5651,6 +5766,17 @@ function makePilot(sim, def, world, opts) {
           engage('LOC', 'TECS', 'TECS', { alt: capH, vs: null, gs: null, vsUp: null, vsDn: null, ias: K ? Math.max(iasC, K.Vfloor) : iasC, bank: bankLim,
                                           vFloor: K ? K.Vfloor : null, toCap: K ? K.cap : null, wK: null, thMax: null, flc: null });
         if (K) ap.climbKit = K;
+        // LIFTOFF-HOLD / STOL-TO: THE FLAPS COME UP AS THE SPEED ALLOWS, never all at once (the C172's flap to 0 at 2 hSafe with the cruise
+        // climb's +10 % of speed in the same instant levelled it 5-6 s at 50 m): from the height (a STOL take-off's from the 15 m screen,
+        // the user's "decrease the flaps quickly once the altitude is sufficient"; else 2 hSafe as before) the flap is the least that keeps
+        // the speed flown over 1.3 Vs in it (the sheet's clean and landing stalls, interpolated - climbSpeeds' own law), never let down again
+        if (!LIFTOFF_OLD && landTO && FS && SH && SH.Vs > 0) {
+          const fUpH = ap.dep && ap.dep.stol ? 15 : 2 * A.hSafe, Vs1 = SH.Vs, Vs0 = SH.Vs0 || Vs1, ldgF = FS.ldg ?? 1;
+          const fNeed = Vs0 < Vs1 ? clamp((Vs1 - V / 1.3) * ldgF / (Vs1 - Vs0), 0, 1) : 0;
+          if (ap.flapUp == null) ap.flapUp = fTOd;
+          if (agl > fUpH) ap.flapUp = Math.min(ap.flapUp, fNeed);
+          flapTgt = ap.flapUp;
+        } else
         flapTgt = agl > 2 * A.hSafe ? 0 : fTOd;
         // G381: the crosswind turn at 0.6 of the circuit height (was 0.35 —
         // 45 m on the cub, "it turns really low"), never above hCruise - 15
