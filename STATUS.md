@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T10:08:05Z (UTC)
+- updated: 2026-12-28T10:30:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: c28-4 HERE (the release count, one lane)
-- last progress: 10:08Z c28-4 line 14 of 19; ws734-on-n queued (wreckbind-1, tearcpu-1n, bindw-1n dropped)
-- queue: c28-4 (* A0 REDS, the release count): RUNNING HERE since 07:16Z
-ws734-on-n (* A0 REDS: 31c4099769, COMMITHYGIENE + 18 damage gates alone + extra.sh page/worker checks; ~2.5 h): QUEUED after c28-4
+- running job: ws734-on-n HERE
+- last progress: 10:30Z c28-4 REDS C28 4 DONE 57/3/0, DERIVED 3/3; ws734-on-n running
+- queue: ws734-on-n (* A0 REDS: 31c4099769, COMMITHYGIENE + 18 damage gates alone + extra.sh; ~2.5 h): RUNNING HERE since 10:3xZ
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -179,6 +178,7 @@ ws734-on-n (* A0 REDS: 31c4099769, COMMITHYGIENE + 18 damage gates alone + extra
 - water-keep-6n (* A0 REDS, World · water, WS-731; 80c13de419; 06:2xZ 28 Dec): DONE 3/3 PASS; out 75f3f089c
 - deform-specs88 (* A0 REDS, Deform; 93d278c618; 06:26-06:32Z 28 Dec): DONE rc 0, 44/44 specs, sha256 b47c7fe038d8374e; out 08e91def7
 - game-wreckbind-1, game-tearcpu-1n, game-bindw-1n: DROPPED before start (* A0 REDS: replaced by ws734-on-n)
+- c28-4 (* A0 REDS, the release count; ceaa830eee; 07:16-10:25Z 28 Dec): REDS C28 4 DONE 57 PASS / 3 FAIL (TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1) / 0 NO VERDICT; DERIVED 3/3 PASS; out 3ed55dcb2
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
