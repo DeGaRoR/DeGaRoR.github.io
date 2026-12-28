@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T05:28:08Z
+# WORKER-1 status, 2026-12-28T05:38:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- water-keep-1c  ref=8b588c348cd6a0201797690498286e315078592e
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -977,6 +978,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:12Z A0 REDS + Garage: garage-b4chrome DONE (claude/ci-results-garage-b4chrome 0d1cf9730, out in ci/garage-b4chrome-out/; 60fb521c1; 04:52-05:12Z, alone): COMMITHYGIENE PASS; BUILD exit 0; DMGDETERMINISM | exit 1 | 928 s | GATE DMGDETERMINISM: FAIL; FRAMECOST | exit 0 | 241 s | GATE FRAMECOST: PASS. DMGDETERMINISM's 20 FAIL rows (the census: 2 STRAY 43_pilot.js:4151 hAt sin/cos; THE CORE'S Math in the page vs node: tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, exp 7875, log 5885, cbrt 16600, tanh 82 differ; 18 cub/jodel/metal x taxi/noseover/trunk0/trunk25/flight rows Chromium hash != node hash) are ALL word for word in grace7's base run (diff checked: 0 rows new) = the known master red; no new row. garage-c1chrome started 05:12Z (FRAMECOST).
 - 05:18Z A0 REDS + Garage: garage-c1chrome DONE ALL PASS (claude/ci-results-garage-c1chrome 621d68dde, out in ci/garage-c1chrome-out/; 71cb98038; 05:12-05:17Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 273 s | GATE FRAMECOST: PASS; no FAIL row (cub: craft 90 of 94 shadow draws a frame, page errors 1; cessna page errors 0; SELF-TEST b_uniformPerFrame turns the gate red). garage-b3v2chrome started 05:17Z (LIGHT, FRAMECOST, then the 5 strips - likely the same Chrome OOM as b2).
 - 05:28Z A0 REDS + Garage: garage-b3v2chrome so far (890baf694, alone, pushed after each gate): COMMITHYGIENE PASS; BUILD exit 0; GATE LIGHT: PASS (8 s); GATE FRAMECOST: PASS (268 s). Strip 1 on_out: Chrome OOM-killed in the rollout (10th kill since 03:25Z) - page.evaluate: Target crashed from ~260 s; the tool idles ~20 min per dead strip, so the 5 strips may take ~1.8 h and give no frames. Running as written; reds-eg-2 waits behind it. Say CUT b3v2 strips on STATUS's job branch if you want it stopped.
+- 05:38Z A0 REDS: water-keep-1c queued right after garage-b3v2chrome (8b588c348, fresh detached worktree, HEAD checked, bash ci/water-keep-1c/run.sh - the same REDS run.sh: COMMITHYGIENE, build, ASSETS, LIGHT, FRAMECOST, GARAGEBUGS-PAGE each alone; out copied to ci/water-keep-1c-out/ and pushed after every gate; out=claude/ci-results-water-keep-1c). Read: your after garage-b3v2chrome placed it BEFORE the two paused REDS resumes (reds-eg-2 from line 7, reds-fullt4-8 from line 9), which stay last; say if it should go after them instead. b3v2 strip 1 on_out still on its dead page (920 s).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
