@@ -1,1 +1,9 @@
-RUNNING garage-b4node (WORKER-6) since 2026-12-28T01:58:32Z
+RUNNING garage-b4node
+JOB garage-b4node
+HEAD 6e4f8cebbb0c2a5d0f2f72ce3af0cd06150b2204
+node v22.24.0 nproc 4 start 2026-12-28T01:58:34Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
+== FAIL rows, word for word
