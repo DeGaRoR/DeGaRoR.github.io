@@ -1,7 +1,13 @@
-RUNNING glare2-c
+DONE ALL PASS glare2-c
 JOB glare2-c
 HEAD 10ff8cd1bf2c8a20e824f5ab36934d33e428ba81
 node v22.23.5 nproc 4 start 2026-12-28T12:46:22Z
+end 2026-12-28T12:51:04Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+JOINPARITY | exit 0 | 275 s | GATE JOINPARITY: PASS;
+EXTRA | exit 1
 == FAIL rows, word for word
+== extra.log (tail 80)
+../ci/glare2-c/extra.sh: line 3: cd: flyDiy: No such file or directory
