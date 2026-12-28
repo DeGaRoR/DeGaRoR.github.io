@@ -10047,6 +10047,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     fillUpdate(cg);
     if (FRw) FRw.pop();
     lodUpdate(cg);
+    // PLANT-AHEAD (WS-767, cover_ring.js AHEAD): the rings are told where the aeroplane is and where its nose points (the sim's own body x
+    // axis, as the wide test reads the heading; flat), each world update - standing, they plant the corridor along it in their spare time
+    if (cg && typeof COVER_RING !== 'undefined' && COVER_RING.ahead && typeof FLIGHT_PROBE !== 'undefined' && FLIGHT_PROBE.sim) {
+      try { const xA = FLIGHT_PROBE.sim().axes()[0]; COVER_RING.ahead(cg[0], cg[2], -xA[0], -xA[2]); } catch (e) {} }
     if (FRw) FRw.push(FRw.S.cover);
     if (coverRing) coverRing.update();
     if (rockRing) rockRing.update();

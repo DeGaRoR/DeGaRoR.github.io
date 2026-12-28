@@ -22,6 +22,11 @@
 //  12. MESH-POOL (28 Dec): with the blocks' meshes pooled (the default), flown at 40 m/s and 20 m/s with no budget, what is drawn is what a
 //      fresh planting shows; the pool was used, stayed under its cap, and a mesh it frees past the cap or at a replant frees its own
 //      buffers alone (row 5 reads the free path itself, the pool off)
+//  13. PLANT-AHEAD (WS-767, 28 Dec): the game's plants and budgets on the ledger; standing 400 pictures nose +z, then a roll at 20 m/s for
+//      8 s and a settle - with the corridor planted ahead and without (?plantahead=0): the corridor planted while standing (cover, grass),
+//      at the end what is drawn is what a fresh planting shows (both), the whole cells the same on the squares both hold, the roll's cells
+//      waiting in reach no more with it; the standing planting ms and MB printed. 13b: standing askew then turned at the line-up - the
+//      corridor follows the new nose, the old one is let go
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -320,6 +325,34 @@ if (want('12')) {
   for (let i = 1; i < 400; i++) { hook(); T.frame(); W.eye(10, 2.5, i * 1.4); W.update(); }
   const P = NAMES.map(n => W.R[n].poolStat());
   ok(gone > 0 && shared === 0 && P.every(p => p.mb <= 0.05), '12 what the pool lets go past its cap frees its own buffers alone', gone + ' wrappers freed, ' + shared + ' with the prototype\'s; pooled ' + P.map(p => p.pooled).join('/') + ', reused ' + P.map(p => p.reused).join('/'));
+}
+if (want('13')) {
+  console.log('13. PLANT-AHEAD: the corridor along the nose planted while standing - the same plants, sooner');
+  const run = (on, turn) => { const T = stage(null, true); T.K.AHEAD.on = on; const W = T.set(false, true);
+    let nose = [0, 1]; const tick = (z, eye) => { T.frame(DT); T.CK.ledger = true; T.K.ahead(10, z, nose[0], nose[1]); if (eye) W.eye(10, 2.5, z); W.update(); T.CK.ledger = false; };
+    const sum = { ms: 0, n: 0 }; W.eye(10, 2.5, 0); for (let i = 0; i < 400; i++) { tick(0, false); if (i >= 100) { for (const n of NAMES) sum.ms += W.R[n].stat().plantMs || 0; sum.n++; } }
+    const st = NAMES.map(n => W.R[n].stat()), mb = mem(W).MB, ms = sum.ms / Math.max(1, sum.n);
+    if (turn) { const keys0 = NAMES.map(n => W.R[n].cellKeys()); nose = [1, 0]; for (let i = 0; i < 400; i++) tick(0, false);
+      return { keys0, keys: NAMES.map(n => W.R[n].cellKeys()), st2: NAMES.map(n => W.R[n].stat()), st }; }
+    let z = 0; const wq = NAMES.map(() => 0); for (let i = 0; i < 240; i++) { z += 20 * DT / 1000; tick(z, true); NAMES.forEach((n, k) => { wq[k] += W.R[n].stat().queued || 0; }); }
+    for (let i = 0; i < 900; i++) { tick(z, false); if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+    const TR = T.set(true, true); TR.eye(10, 2.5, z); TR.update(); TR.update();
+    return { st, mb, ms, wq, q: NAMES.map(n => against(drawn(T, W, n), drawn(T, TR, n))), h: NAMES.map(n => W.R[n].cellHashes()) }; };
+  const OFF = run(false), ON = run(true);
+  for (const [k, n] of NAMES.entries()) {
+    if (n !== 'lawn') ok((ON.st[k].aheadN || 0) > 0 && !(OFF.st[k].aheadN > 0), '13 ' + n + ': standing, the corridor was planted (and only with it on)', (ON.st[k].aheadN || 0) + ' cells planted ahead, ' + (ON.st[k].aheadHeld || 0) + ' held; ' + (ON.st[k].live || 0) + ' live against ' + (OFF.st[k].live || 0));
+    for (const [arm, X] of [['without', OFF], ['with', ON]]) ok(X.q[k].tot > 0 && X.q[k].miss === 0 && X.q[k].extra === 0, '13 ' + n + ': after the roll and the settle, ' + arm + ' it, what is drawn is what a fresh planting shows', 'shown ' + X.q[k].tot.toFixed(0) + ', missing ' + X.q[k].miss.toFixed(2) + ', extra ' + X.q[k].extra);
+    const a = OFF.h[k], b = ON.h[k], com = Object.keys(a).filter(q => q in b), diff = com.filter(q => a[q] !== b[q]);
+    ok(com.length > 0 && diff.length === 0, '13 ' + n + ': the whole cells the same with and without, on the squares both hold', com.length + ' squares, ' + diff.length + ' differ' + (diff.length ? ' (' + diff.slice(0, 4).join(' ') + ')' : ''));
+    ok(ON.wq[k] <= OFF.wq[k] * 1.05 + 10, '13 ' + n + ': the roll at 20 m/s keeps no more cells waiting in reach with it', 'cells waiting summed over the roll\'s pictures: without ' + OFF.wq[k] + ', with ' + ON.wq[k]); }
+  console.log('  (standing: planting ' + OFF.ms.toFixed(3) + ' ms a picture without, ' + ON.ms.toFixed(3) + ' ms with (node, the three rings); memory ' + OFF.mb + ' MB without, ' + ON.mb + ' MB with the corridor)');
+  console.log('13b. PLANT-AHEAD: standing nose +z, then turned at the line-up to +x - the corridor follows the new nose, the old one is let go');
+  const T0 = run(false, true), T1 = run(true, true);
+  for (const [k, n] of NAMES.entries()) { if (n === 'lawn') continue;
+    const far = ks => Math.max(0, ...ks.map(([cx, cz]) => Math.hypot(cx, cz))), D = far(T0.keys[k]) + 1.5;
+    const along = (ks, ux, uz) => ks.filter(([cx, cz]) => { const d = Math.hypot(cx, cz); return d > D && (cx * ux + cz * uz) / d > 0.7; }).length;
+    const old0 = along(T1.keys0[k], 0, 1), old1 = along(T1.keys[k], 0, 1), new1 = along(T1.keys[k], 1, 0);
+    ok(old0 > 0 && old1 === 0 && new1 > 0, '13b ' + n + ': after the turn the cells past the reach lie along the new nose only', 'past the reach (' + D.toFixed(1) + ' cells): along the old nose ' + old0 + ' before the turn, ' + old1 + ' after; along the new ' + new1 + '; planted ahead ' + (T1.st2[k].aheadN || 0)); }
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
