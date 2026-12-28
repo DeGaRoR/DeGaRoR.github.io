@@ -1,0 +1,3 @@
+job surf3-1 (* A0 REDS, Engines - heat, Brutus-5, profiles); WORKER-4 own container, nproc 4, alone (no other job, no helper); start 2026-12-28T06:05:57Z
+ref claude/ci/surf3-1 = 56179cffe2455d9dd47e3a3b4138054d99818944 (origin/claude/ci/surf3-1, starts with 56179cffe245), HEAD 56179cffe2455d9dd47e3a3b4138054d99818944 (fresh detached worktree)
+cmd: a fresh shell (env -i HOME=/root PATH=<the usual PATH> CHROME=/opt/pw-browsers/chromium bash, cwd the repo root): env | grep FLYDIY > env_flydiy.txt; bash ci/surf3/run.sh "$PWD/out-surf3-1"
