@@ -1,2 +1,3 @@
 14:36:13 fresh detached worktree /workspace/wt-defmap-2n HEAD 1ea20acdf9245104522711dd2a29566d5ff7ad7c; out: claude/ci-results-defmap-2n, files under ci/defmap-2n-out/
 14:36:13 cmd from the root: bash ci/defmap-2n/run.sh "$PWD/out-defmap-2n" (read first with gates.txt: COMMITHYGIENE, build never committed, then 25 gates each alone --jobs=1, as skipmat-1g's run.sh word for word)
+17:31:56 run.sh exit 1; tracked source changed after (built files aside): 0
