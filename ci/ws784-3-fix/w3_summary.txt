@@ -1,0 +1,2 @@
+RUNNING ws784-3-fix (W3; the job's own exit.txt below)
+HEAD a93a0d45be33f5dd2b99d8549133ad1867b2a6f7
