@@ -1,0 +1,20 @@
+[20:04:20] gpu stand-in page A C172
+[20:04:20] rows as booted {"glare":"on","bloom":"soft","rays":1,"preset":"gamer"}
+[20:04:20] hook 1
+[20:04:20] cockpit (lined up) {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] the nose az 180.0, the grid az wanted 180.0
+[20:04:20] HOURS nearest the nose: [{"date":"2026-06-21","utc":70000,"el":8,"az":0,"dAz":1}]
+[20:04:20] cockpit (the hour) {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] THE HOUR {"date":"2026-06-21","utc":70000,"el":8,"az":0,"dAz":1}: the sun NaN deg up, 180.0 deg from the nose
+[20:04:20] HEAD start {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] HEAD SET: the look turned 0.0 deg, the sun at {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] the eye 0 cm from the lined-up seat eye, cockpit
+[20:04:20] STILL {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0]}
+[20:04:20] STILL {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0]}
+[20:04:20] STILL {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0]}
+[20:04:20] STILL {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0]}
+[20:04:20] DIFF seat_as_game vs seat_no_glare {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] DIFF seat_as_game vs seat_no_bloom {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] DIFF seat_as_game vs seat_no_rays {"mode":"cockpit","l":[0,0,0],"f":[0,0,1],"agl":120,"bear":0,"sunUp":8,"breaks":0,"ndc":[0,0,true],"vis":1,"rays":1,"lum":1,"I":1,"roundSun":200,"control":{"px":0,"mx":0},"glare":"on","bloom":"soft","preset":"gamer","px":5000,"mx":9,"share":0.01,"nearSun":0.9,"box":[0,0,1,1],"sun":[0,0],"png":""}
+[20:04:20] FOUR STILLS: 4 of 4
+GLARESTRINGS: PASS (32 strings compiled, page A)

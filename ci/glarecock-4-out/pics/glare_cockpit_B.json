@@ -1,0 +1,476 @@
+{
+ "page": "B",
+ "plane": "Camel",
+ "gpu": "stand-in",
+ "stills": {
+  "seat_as_game": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "seat_no_glare": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "seat_no_bloom": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  },
+  "seat_no_rays": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ]
+  }
+ },
+ "diffs": {
+  "seat_as_game vs seat_no_glare": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "seat_as_game vs seat_no_bloom": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  },
+  "seat_as_game vs seat_no_rays": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  }
+ },
+ "notes": [],
+ "rows0": {
+  "glare": "on",
+  "bloom": "soft",
+  "rays": 1,
+  "preset": "gamer"
+ },
+ "skip": {
+  "ok": true
+ },
+ "sun0": {
+  "mode": "cockpit",
+  "l": [
+   0,
+   0,
+   0
+  ],
+  "f": [
+   0,
+   0,
+   1
+  ],
+  "agl": 120,
+  "bear": 0,
+  "sunUp": 8,
+  "breaks": 0,
+  "ndc": [
+   0,
+   0,
+   true
+  ],
+  "vis": 1,
+  "rays": 1,
+  "lum": 1,
+  "I": 1,
+  "roundSun": 200,
+  "control": {
+   "px": 0,
+   "mx": 0
+  },
+  "glare": "on",
+  "bloom": "soft",
+  "preset": "gamer",
+  "px": 5000,
+  "mx": 9,
+  "share": 0.01,
+  "nearSun": 0.9,
+  "box": [
+   0,
+   0,
+   1,
+   1
+  ],
+  "sun": [
+   0,
+   0
+  ],
+  "png": ""
+ },
+ "cands": [
+  {
+   "date": "2026-06-21",
+   "utc": 70000,
+   "el": 8,
+   "az": 0,
+   "dAz": 1
+  }
+ ],
+ "hour": {
+  "date": "2026-06-21",
+  "utc": 70000,
+  "el": 8,
+  "az": 0,
+  "dAz": 1
+ },
+ "head": {
+  "turnedDeg": 0,
+  "probe": {
+   "mode": "cockpit",
+   "l": [
+    0,
+    0,
+    0
+   ],
+   "f": [
+    0,
+    0,
+    1
+   ],
+   "agl": 120,
+   "bear": 0,
+   "sunUp": 8,
+   "breaks": 0,
+   "ndc": [
+    0,
+    0,
+    true
+   ],
+   "vis": 1,
+   "rays": 1,
+   "lum": 1,
+   "I": 1,
+   "roundSun": 200,
+   "control": {
+    "px": 0,
+    "mx": 0
+   },
+   "glare": "on",
+   "bloom": "soft",
+   "preset": "gamer",
+   "px": 5000,
+   "mx": 9,
+   "share": 0.01,
+   "nearSun": 0.9,
+   "box": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "sun": [
+    0,
+    0
+   ],
+   "png": ""
+  }
+ },
+ "eyeCm": 0
+}

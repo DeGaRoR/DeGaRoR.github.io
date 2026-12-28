@@ -1,2 +1,8 @@
 glarecock-4 HEAD eb93742ec94e4ecb860d368ef67c44d7889b48f7
-RUNNING glarecock-4
+RAN glarecock-4
+CHECK | exit 0
+STRINGS_A | exit 0
+GLARESTRINGS: PASS (32 strings compiled, page A)
+STRINGS_B | exit 0
+GLARESTRINGS: PASS (32 strings compiled, page B)
+DONE glarecock-4
