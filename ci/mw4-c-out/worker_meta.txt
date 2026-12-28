@@ -3,3 +3,4 @@ ref claude/ci/mw4-c 93399bc52dc360f707570369a673ba4547794baa, HEAD 93399bc52dc36
 start 2026-12-28T17:36:32Z; nproc 4; node v22.24.0
 command (repo root): bash ci/mw4-c/run.sh "$PWD/out-mw4-c"
 all 5 gates node-only
+end 2026-12-28T17:39:44Z; run.sh exit 0
