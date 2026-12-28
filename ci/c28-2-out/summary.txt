@@ -33,3 +33,7 @@ TREEWALK  PASS   372.8 s
 GATE DMGWRECK: PASS
 DMGWRECK  PASS   131.4 s
 == line 9 start 10:00:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
+   line 9 exit 0 10:02:09
+GATE DMGSKIN: PASS
+DMGSKIN   PASS    89.0 s
+== line 10 start 10:02:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
