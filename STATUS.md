@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-28T13:14:43Z)
+# WORKER-3 status (2026-12-28T13:35:36Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2603,6 +2603,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [12:34Z] * A0 REDS: t28-7g RUNNING since 12:34Z (before ws734-off-n): fetched claude/ci/t28-7 = 96663a2dea14cd96ea62f865d21c1767d6c85772, run.sh read (NO build; g = GLARESEAT alone --jobs=1; a TREE CHANGED line if flyDiy/ moved); fresh detached worktree HEAD checked; bash ci/t28-7/run.sh g "$PWD/out-t28-7g"; pushed into ci/t28-7g-out/ on claude/ci-results-t28-7g.
 [12:47Z] * A0 REDS: t28-7g STOPPED at 12:47Z (it was running GLARESEAT alone, ~12 min in, no verdict yet): only its own process tree killed (no node/chromium of it left), worktree removed; ci/t28-7g-out/summary.txt starts 'STOPPED (REDS: superseded by glareseat-3)', pushed to claude/ci-results-t28-7g b0472b54f3 (checked). Free for glareseat-3; ws734-off-n waits behind it.
 [13:14Z] * A0 REDS: t28-8n (the PUBLISH CANDIDATE) RUNNING since 13:14Z: fetched claude/ci/t28-8 = b64a1eafa9b806e38bc7ac134be51afb7842ea47, run.sh read (NO build; COMMITHYGIENE BUILT GLARESEAT each alone --jobs=1; TREE CHANGED line if flyDiy/ moved); fresh detached worktree HEAD checked; pushed into ci/t28-8n-out/ on claude/ci-results-t28-8n after each gate. ws734-off-n waits.
+[13:35Z] * A0 REDS: t28-8n (the PUBLISH CANDIDATE) DONE, ALL 3 PASS, claude/ci-results-t28-8n (ls-remote checked; ci/t28-8n-out/). HEAD b64a1eafa9b806e38bc7ac134be51afb7842ea47 checked; NO build; each alone: 'GATE COMMITHYGIENE: PASS' 6 s, 'GATE BUILT: PASS' 4 s, 'GATE GLARESEAT: PASS' 1217 s. No FAIL row, no TREE CHANGED line. Box idle; ws734-off-n, truexg-2a's PARKED re-runs and reds-na-3 wait for your word.
 
 ## Running now
 none
