@@ -1,11 +1,14 @@
-RUNNING xraylate-1
+DONE (reds: read against master d33acdc92a's base) xraylate-1
 JOB xraylate-1
 HEAD dd3d820d8eb624b0a2e4e38fb5ddf285c8ce3216
 node v22.23.5 nproc 4 start 2026-12-28T17:32:13Z
+end 2026-12-28T18:15:07Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 XRAYLATE | exit 0 | 750 s | GATE XRAYLATE: PASS;
 GARAGEBUGS-PAGE | exit 0 | 326 s | GATE GARAGEBUGS-PAGE: PASS;
+BOOTLIFT | exit 1 | 1493 s | GATE BOOTLIFT: FAIL (1);
 == FAIL rows, word for word
+BOOTLIFT |   FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
