@@ -1,1 +1,93 @@
-RUNNING garage-b2chrome (started 03:09:27): claude/ci/garage-b2chrome 92bbabda1, bash ci/garage-b2chrome/run.sh "/workspace/wt-job-garage-b2chrome/out-garage-b2chrome" as written, from the repo root, alone (one lane); out-garage-b2chrome/ copied to ci/garage-b2chrome-out/ (PNGs and JSONs included) and pushed after every gate
+DONE ALL PASS garage-b2chrome
+JOB garage-b2chrome
+HEAD 1460af7ab1feb508fa0b70435aa10e879946eefe
+node v22.23.5 nproc 4 start 2026-12-28T03:09:30Z
+end 2026-12-28T04:51:57Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+LIGHT | exit 0 | 9 s | GATE LIGHT: PASS;
+FRAMECOST | exit 0 | 310 s | GATE FRAMECOST: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+  rollout 1059 s ERR page.evaluate: Target crashed 
+  rollout 1119 s ERR page.evaluate: Target crashed 
+  rollout 1179 s ERR page.evaluate: Target crashed 
+  rollout 1239 s ERR page.evaluate: Target crashed 
+held 1297 s
+ERR page.evaluate: Target crashed 
+settled 1297 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+tauto exit 0
+garage 68 s
+  rollout 71 s gfworld:false loading
+  rollout 143 s gfworld:false loading
+  rollout 207 s ERR page.evaluate: Target crashed 
+  rollout 267 s ERR page.evaluate: Target crashed 
+  rollout 327 s ERR page.evaluate: Target crashed 
+  rollout 387 s ERR page.evaluate: Target crashed 
+  rollout 447 s ERR page.evaluate: Target crashed 
+  rollout 507 s ERR page.evaluate: Target crashed 
+  rollout 567 s ERR page.evaluate: Target crashed 
+  rollout 627 s ERR page.evaluate: Target crashed 
+  rollout 687 s ERR page.evaluate: Target crashed 
+  rollout 747 s ERR page.evaluate: Target crashed 
+  rollout 808 s ERR page.evaluate: Target crashed 
+  rollout 868 s ERR page.evaluate: Target crashed 
+  rollout 928 s ERR page.evaluate: Target crashed 
+  rollout 988 s ERR page.evaluate: Target crashed 
+  rollout 1048 s ERR page.evaluate: Target crashed 
+  rollout 1108 s ERR page.evaluate: Target crashed 
+  rollout 1168 s ERR page.evaluate: Target crashed 
+  rollout 1228 s ERR page.evaluate: Target crashed 
+held 1286 s
+ERR page.evaluate: Target crashed 
+js ERR page.evaluate: Target crashed 
+settled 1286 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+tdial exit 0
+total 100
+drwxr-xr-x 2 root root 4096 Dec 28 04:51 .
+drwxr-xr-x 4 root root 4096 Dec 28 03:14 ..
+-rw-r--r-- 1 root root    2 Dec 28 04:08 auto2_golden.json
+-rw-r--r-- 1 root root 3907 Dec 28 03:26 auto_golden.json
+-rw-r--r-- 1 root root 8905 Dec 28 03:25 auto_golden_0.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:25 auto_golden_1.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_2.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_3.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_4.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_5.png
+-rw-r--r-- 1 root root    2 Dec 28 03:47 dial_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 04:30 tauto_noon.json
+-rw-r--r-- 1 root root    2 Dec 28 04:51 tdial_noon.json
+  MISSING dial_golden_0.png
+  MISSING dial_golden_1.png
+  MISSING dial_golden_2.png
+  MISSING dial_golden_3.png
+  MISSING dial_golden_4.png
+  MISSING dial_golden_5.png
+PAIR auto vs dial: 6 frames, 0 identical, 0 differ, 6 missing
+  MISSING auto2_golden_0.png
+  MISSING auto2_golden_1.png
+  MISSING auto2_golden_2.png
+  MISSING auto2_golden_3.png
+  MISSING auto2_golden_4.png
+  MISSING auto2_golden_5.png
+PAIR auto vs auto2: 6 frames, 0 identical, 0 differ, 6 missing
+PAIR tauto vs tdial: 0 frames, 0 identical, 0 differ, 0 missing
+JSON auto2_golden.json: 0 rows; bc []
+JSON auto_golden.json: 6 rows; bc [{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true}]
+JSON dial_golden.json: 0 rows; bc []
+JSON tauto_noon.json: 0 rows; bc []
+JSON tdial_noon.json: 0 rows; bc []
