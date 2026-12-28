@@ -1,13 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T22:02:43Z (UTC)
+- updated: 2026-12-28T22:25:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: t29b-4 HERE (A0 release count, ~3.2 h); then ws812-3n, worldorigin-1, ws808 b1, dec16
-- last progress: 22:02Z 8 short jobs DONE (ws812-3-built, grassfoot-2/3-built, corebuild-1, bootlift-settle...); ws812-2n STOPPED on order; t29b-4 running
-- queue: t29b-4 (3da136bf97, A0 release count, ~3.2 h, must end by 06:30Z): next (a first start at 22:00Z stopped at line 3 for grassfoot-3-built; restarts from line 1), -> claude/ci-results-t29b-count ci/t29b-4-out/
-ws812-3n (ea8938dc62): then
+- running job: t29b-4 HERE (third start); then ws812-3n, worldorigin-1, ws808 b1, dec16
+- last progress: 22:25Z t29b-4 restarted from line 1: W7 broke its second start; NOTE another worker's push bb84f082d7 deleted ci/t29b-3-out and ci/t29b-4-out on claude/ci-results-t29b-count
+- queue: t29b-4 (3da136bf97, A0 release count, ~3.2 h, must end by 06:30Z): RUNNING HERE since 22:25Z - the THIRD start, from line 1 (the second was broken by W7's own mistake at ~22:24Z, see RESTART_NOTE.txt) -> claude/ci-results-t29b-count ci/t29b-4-out/
+ws812-3n (ea8938dc62): then (a 1-minute false start at 22:24Z, stopped)
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
