@@ -1,0 +1,1 @@
+RUNNING garage-b2chrome (started 03:09:27): claude/ci/garage-b2chrome 92bbabda1, bash ci/garage-b2chrome/run.sh "/workspace/wt-job-garage-b2chrome/out-garage-b2chrome" as written, from the repo root, alone (one lane); out-garage-b2chrome/ copied to ci/garage-b2chrome-out/ (PNGs and JSONs included) and pushed after every gate
