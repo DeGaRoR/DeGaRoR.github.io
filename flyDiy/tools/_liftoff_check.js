@@ -131,7 +131,7 @@ function fly(card, id, wind, old, patch) {
     }
     const dep = ap.report.dep || {}, P = dep.plan || {};
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
-    const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff/.test(q.code)).map(q => q.code + ': ' + (q.text || q.msg || '')).slice(0, 2);
+    const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff/.test(q.code)).map(q => q.code + ': ' + (q.note || q.text || q.msg || '')).slice(0, 2);
     return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC };
   } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
     if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
@@ -153,11 +153,29 @@ if (process.argv.includes('--mine')) {
   const LOADS = [
     ['light', sp => { if (sp.fuel && sp.fuel.litres > 0) sp.fuel.litres *= 0.5; if (sp.cabin) sp.cabin.baggage = 0; }],
     ['as saved', null],
-    ['full', sp => { if (sp.cabin) sp.cabin.baggage = (+sp.cabin.baggage || 0) + Math.max(0, 1111 - m0); }]];
+    ['full', sp => { if (sp.cabin) sp.cabin.baggage = (+sp.cabin.baggage || 0) + Math.max(0, 1111 - m0); }],
+    // (A0: "the C172 with one pilot and a quarter of fuel") - cabin.occupied, one 0/1 per seat (G180), the pilot's chair only
+    ['pilot + 1/4 fuel', sp => { if (sp.fuel && sp.fuel.litres > 0) sp.fuel.litres *= 0.25; if (sp.cabin) { sp.cabin.baggage = 0; const n = Math.max(4, +sp.cabin.seats || 0); sp.cabin.occupied = Array.from({ length: n }, (_, i) => i ? 0 : 1); } }]];
+  let Psaved = null;
   for (const [nm, p] of LOADS) {
     if (p) Object.defineProperty(p, 'name', { value: nm });
     const r = fly(C172, 'mn_strip', 0, false, p);
+    if (nm === 'as saved') Psaved = r.plan;
     console.log('  C172 mn_strip ' + nm + ': ' + r.mass + ' kg, pose ' + r.how + ' | plan ' + JSON.stringify(r.plan || {}) + ' | ' + line(r) + (r.said && r.said.length ? ' | ' + r.said.join(' / ') : ''));
+  }
+  // --surf (A0 28 Dec: "print the figures of GROUND_SURF ... and the run each gives the C172"): the as-saved C172's STOL run (1.1 Vs, full
+  // flap) on each surface row, LEVEL, by the plan's own law - the run over its surface-and-grade factor at the mine, times each row's factor
+  // (kS = (0.7 T/W - CRR) / (0.7 T/W - crr), CRR the grass datum the sheet's run is measured on). The rows are World's: reported, not changed
+  if (Psaved && Psaved.kS > 0) {
+    const d = defOf(C172), s = C.makeSim(d, W); s.reset(0);
+    const PP = C.POWERPLANTS[d.params.powerplant], PR = d.params.prop || PP.prop;
+    const tw = 0.7 * Math.max(1, PR.Tstatic * (d.params.nEngines || 1)) / (Math.max(1, Psaved.mass || s.totalM) * 9.81), CRR0 = C.GROUND_SURF[0][0];
+    const base = Psaved.nStol / Psaved.kS;
+    console.log('  surfaces (C172 as saved, ' + Psaved.mass + ' kg, 0.7 T/W ' + tw.toFixed(3) + ', the sheet\'s run ' + Psaved.toRun + ' m on grass; STOL run on the level):');
+    for (const k of Object.keys(C.GROUND_SURF)) {
+      const row = C.GROUND_SURF[k], kS = Math.min(4, Math.max(0.5, (tw - CRR0) / Math.max(0.02, tw - row[0])));
+      console.log('    row ' + k + ': rolling ' + row[0] + ', braking ' + row[1] + ', side ' + row[2] + ' -> x ' + kS.toFixed(3) + ' = ' + Math.round(base * kS) + ' m');
+    }
   }
   console.log('GATE LIFTOFF (mine): DONE');
   process.exit(0);

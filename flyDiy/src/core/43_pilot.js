@@ -619,8 +619,15 @@ function makePilot(sim, def, world, opts) {
     const SH_ = sheetOf(), toRun = SH_ && SH_.TORun, vr0 = A.VRot || 18;
     const rowS = (typeof GROUND_SURF === 'object' && GROUND_SURF[surfNow(fr.surface)]) || null, crrS = rowS ? rowS[0] : CRR;
     const grS = left > 20 ? (groundH(x + tD[0] * left, z + tD[1] * left) - groundH(x, z)) / left : 0;
-    const twS = 0.7 * T0W, kS = clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4);
-    return V => (toRun > 0 ? 0.85 * toRun : 0) * clamp(((V - hw) / vr0) ** 2, 0.1, 6) * kS;
+    // (kSq: the surface-and-grade factor at q x today's mass - the static thrust over weight falls as 1/q)
+    const kSq = q => { const twS = 0.7 * T0W / q; return clamp((twS - CRR) / Math.max(0.02, twS - crrS - grS), 0.5, 4); };
+    const kS = kSq(1);
+    const f = V => (toRun > 0 ? 0.85 * toRun : 0) * clamp(((V - hw) / vr0) ** 2, 0.1, 6) * kS;
+    // AT ANOTHER WEIGHT (A0 28 Dec: "too heavy by about 60 kg for this strip"): the sheet's own weight law (sheetOf: the run x q, the
+    // speeds x sqrt q) and the factor above - the run to k x Vs (Vs at today's mass) at q x today's mass
+    f.atQ = (q, k, vs) => (toRun > 0 ? 0.85 * toRun * q : 0) * clamp(((k * vs * Math.sqrt(q) - hw) / vr0) ** 2, 0.1, 6) * kSq(q);
+    f.kS = kS; f.crrS = crrS; f.grS = grS;
+    return f;
   };
   const vsAtFlap = f => { const FS_ = def.params.flaps; return VPROFILE.climbSpeeds(sheetOf(), A, { stallK: 1, flap: f, flapLdg: FS_ ? (FS_.ldg ?? 1) : 1 }).Vs; };
   // ...and A0's (28 Dec): "a short-field take-off starts at the very end of the strip, as any pilot would" - the normal take-off (1.25 Vs
@@ -3205,7 +3212,8 @@ function makePilot(sim, def, world, opts) {
       const vsT = vsF(fT), vsS = vsF(fS);
       const n125 = run(TO_K.normal * vsT), n14 = run(TO_K.plenty * vsT), nS = run(TO_K.stol * vsS);
       const P = { left: Math.round(left), room: Math.round(room), obst: isFinite(obst) ? Math.round(obst) : null, hw: Math.round(hw * 10) / 10,
-                  n125: Math.round(n125), n14: Math.round(n14), nStol: Math.round(nS), vsTO: Math.round(vsT * 10) / 10, vsStol: Math.round(vsS * 10) / 10 };
+                  n125: Math.round(n125), n14: Math.round(n14), nStol: Math.round(nS), vsTO: Math.round(vsT * 10) / 10, vsStol: Math.round(vsS * 10) / 10,
+                  kS: Math.round(run.kS * 1000) / 1000, crr: run.crrS, gradePct: Math.round(run.grS * 1000) / 10, toRun: Math.round((sheetOf() && sheetOf().TORun) || 0), mass: Math.round(sim.totalM) };
       if (!stolD && n14 + n125 <= allow) return Object.assign(P, { mode: 'plenty', k: TO_K.plenty, flap: fT, vr: TO_K.plenty * vsT });
       if (!stolD && n125 <= allow) return Object.assign(P, { mode: 'normal', k: TO_K.normal, flap: fT, vr: TO_K.normal * vsT });
       // THE STOL RESERVE (A0 28 Dec: "~200 m needed of 250 m is a take-off in my eyes, with a reserve of about 10 % of the run ...
@@ -3213,6 +3221,13 @@ function makePilot(sim, def, world, opts) {
       // ahead - not the field's reserve (80 m from 300 m, falling with the square of the length: 55.6 m on 250 m), not the stop
       P.stolResv = Math.round(TO_STOL_RESV * nS);
       if (stolD || nS * (1 + TO_STOL_RESV) <= left) return Object.assign(P, { mode: 'stol', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS });
+      // THE WEIGHT IT WOULD GO AT (A0 28 Dec: "'too heavy by about 60 kg for this strip' tells the player what to do"): the mass at which
+      // the STOL run and its tenth fit, by the run's own weight law (run.atQ), bisected; none under half today's mass is "no sensible weight"
+      let qLo = 0.5, qHi = 1;
+      if (run.atQ(qLo, TO_K.stol, vsS) * (1 + TO_STOL_RESV) <= left) {
+        for (let i = 0; i < 24; i++) { const q = 0.5 * (qLo + qHi); if (run.atQ(q, TO_K.stol, vsS) * (1 + TO_STOL_RESV) <= left) qLo = q; else qHi = q; }
+        const m = sim.totalM; P.fitKg = Math.floor(m * qLo / 5) * 5; P.heavyBy = Math.max(5, Math.ceil(m * (1 - qLo) / 5) * 5);
+      }
       return Object.assign(P, { mode: 'refuse', k: TO_K.stol, flap: fS, vr: TO_K.stol * vsS, missing: Math.round(nS * (1 + TO_STOL_RESV) - left) });
     };
     const steerK = SV.steerK, groundAil = SV.groundAil;
@@ -5225,7 +5240,9 @@ function makePilot(sim, def, world, opts) {
             if (TP.mode === 'stol') { ap.dep.technique = 'short'; ap.dep.stol = true; }
             if (TP.mode === 'refuse') {
               say('takeoff-declined', 'not taking off from ' + (from0.name || from0.id) + ': even the short-field take-off (full flap, full power on the brakes, off at ' +
-                  TP.vr.toFixed(1) + ' m/s) needs ' + TP.nStol + ' m of run and the strip gives ' + TP.room + ' m - ' + TP.missing + ' m missing');
+                  TP.vr.toFixed(1) + ' m/s) needs ' + TP.nStol + ' m of run and ' + TP.stolResv + ' m to spare, the strip gives ' + TP.left + ' m - ' + TP.missing + ' m missing; ' +
+                  (TP.heavyBy ? 'too heavy by about ' + TP.heavyBy + ' kg for this strip (at ' + TP.fitKg + ' kg it would go: less fuel, fewer people or bags aboard)'
+                              : 'not at any sensible weight (half of today\'s ' + Math.round(sim.totalM) + ' kg still would not fit)'));
               ap.report.outcome = ap.report.outcome || 'declined';
               go('STOPPED');
               break;
