@@ -1,5 +1,5 @@
 ws794proof-1 HEAD 763c0a45ce94fc77838ae7388b24c3c5f0152b23
-RUNNING ws794proof-1
+RAN ws794proof-1
 before tree 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
 CHECK_before | exit 0 | 0 s
 BUILD_before | exit 0 | 2 s
@@ -11,3 +11,5 @@ CHECK_after | exit 0 | 0 s
 BUILD_after | exit 0 | 3 s
 after_w20 | exit 0 | 274 s
 after_w7 | exit 0 | 268 s
+after_home | exit 0 | 266 s
+DONE ws794proof-1
