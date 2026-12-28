@@ -1,0 +1,4 @@
+job ws772-3 (from * A0 REDS for * Planes · seaplanes; WORKER-8, node only, own container, no helper)
+start 2026-12-28T19:02:43Z; ref claude/ci-input-ws772-3 162d259b128ec06ce2d427909fd329670ef246d3; HEAD 162d259b128ec06ce2d427909fd329670ef246d3; nproc 4; node v22.24.0
+cmd (from flyDiy/): bash ci_input/ws772/job3.sh ../ci/ws772-3 ; the whole ci/ws772-3 folder pushed
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU, its memory held) the whole time
