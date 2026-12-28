@@ -58,10 +58,14 @@ const ALLOW = {
   '#welcome': 'welcome.js: the first-launch screen - before any aeroplane exists',
   'music.js#musicCredits': 'audio/music.js: the music & sound credits - opened from the sound menu',
   '#flReticle': 'flight.css: the 10 px aiming reticle - the centre IS its meaning, not a card',
-  // HB-FLY ALLOW (A0 27 Dec; COUNTED CURED ONLY WITH THE USER'S YES, asked by A0 the same night): not a card - the lesson's plane drawing,
+  // HB-FLY ALLOW (A0 27 Dec; THE USER'S YES, 28 Dec about 01:30, passed on word for word by A0: asked whether the plane drawing on the
+  // loading pages can stay where it is, "Yes of course"; and, the same night: "My rule does not apply to loading screens" - so what is
+  // drawn ONLY on the loading cover is outside the no-centre rule, by the user, 28 Dec. Today this is the one entry .hb-fly; a general
+  // loading-cover exemption may follow only if the gate can tell the cover's own styles apart, with a mutant that a card over the game in
+  // the same file is still caught): not a card - the lesson's plane drawing,
   // placed in its sky box (.hb-sky, left 50% of THAT box, not of the screen) on the Builder's handbook pages, which show ONLY on the
   // loading cover (boot_hb.js), never over the game; every lesson's flight path is written as offsets from that centre
-  '.hb-fly': "handbook.css (HANDBOOK-4/6): the lesson's plane drawing in the loading cover's sky box - a picture in a page, not over the game",
+  '.hb-fly': "handbook.css (HANDBOOK-4/6): the lesson's plane drawing in the loading cover's sky box - a picture in a page, not over the game; the user, 28 Dec 2026 about 01:30 (via A0), to whether it can stay where it is: \"Yes of course\"",
   '#flWrap': "editor.css (FLEET, 13 Nov): the full-screen fleet - the garage's LOAD and All planes doors open it; its tiles ask on themselves",
   '#dfBirth': 'editor.css: the birth overlay - a new aeroplane, the player opens it',
   '#npWrap': 'editor.css (NEW-PLANE): the full-screen new-aeroplane chooser - the NEW button opens it; its spinner is the one build',
