@@ -10,7 +10,7 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-const ROOT = arg('root'), OUT = arg('out'), N = +arg('n', 600), ATS = String(arg('at', 'home')).split(',').filter(Boolean).slice(0, 1), WIND = +arg('wind', 0);   // ONE site a process
+const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), OUT = arg('out'), N = +arg('n', 600), ATS = String(arg('at', 'home')).split(',').filter(Boolean).slice(0, 1), WIND = +arg('wind', 0);   // ONE site a process
 const f = Math.fround;
 const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null;
   const r = v => v == null ? null : +v.toPrecision(3); return { med: r(q(0.5)), p95: r(q(0.95)), max: r(s.length ? s[s.length - 1] : null), n: s.length }; };
