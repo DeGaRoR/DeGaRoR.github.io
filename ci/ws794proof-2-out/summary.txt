@@ -10,3 +10,4 @@ after tree b606fe783dfc7a20925dc251bbe29244264a3cf3
 CHECK_after | exit 0 | 0 s
 BUILD_after | exit 0 | 4 s
 after_w20 | exit 0 | 261 s
+after_w7 | exit 0 | 243 s
