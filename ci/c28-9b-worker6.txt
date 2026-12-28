@@ -2,3 +2,4 @@ WORKER-6: SHA f408d481e1c6ab3785d65ce3eecd32ec49349f59 (want f408d481e1c6ab3785d
 cmd, from the repo root in a fresh shell: bash ci/c28/run.sh 9b "$PWD/out-c28-9b"  (never build.js; nothing under flyDiy/ committed)
 the batch holds 11 gates (A0 said 12: run as written), all node-only (PICHEAL new here: a --selftest, no clock, no browser); one lane, nothing beside it
 nproc 4, node v22.24.0, dmesg kills at start 0, start 2026-12-28T11:56:06Z
+run.sh exit 0; end 2026-12-28T12:01:45Z; dmesg kills now 0
