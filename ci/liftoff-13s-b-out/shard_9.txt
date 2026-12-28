@@ -1,0 +1,6 @@
+  BAD Twin Otter tw_ski x4: [-hdg (down 6.7 %)] normal k 1.25 Vr 34.9 | off at 42.7 m/s (1.53 Vs) in 257 m, 15 m in 431 m | CROSSWIND | FALL {"t":9.7,"h":70.2,"by":0.32} | LEVEL {"t":12,"h":65.2} | over the tops: record 5.8 m (at 293), canopy map 5.8 m (at 293)
+  FAIL Twin Otter tw_ski x4: B. the height fell 0.32 m at 70.2 m, 9.7 s after the lift-off
+  FAIL Twin Otter tw_ski x4: C. levelled off at 65.2 m, 12 s after the lift-off (under 0.5 m in 4 s)
+(491 s) [shard 9/24]
+GATE LIFTOFF: FAIL (2)
+SHARD 9/24: 8 of 191 heavy jobs

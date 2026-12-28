@@ -1,4 +1,4 @@
-RUNNING liftoff-13s-b on WORKER-4, 20:18Z; run.sh's summary so far:
+RUNNING liftoff-13s-b on WORKER-4, 20:26Z; run.sh's summary so far:
 liftoff-13s HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 shards 6 7 8 9 10 11
 RUNNING liftoff-13s
 BUILD | exit 0
@@ -18,3 +18,6 @@ SHARD 8/24 | exit 1 | 430 s | GATE LIFTOFF: FAIL (3) | SHARD 8/24: 8 of 191 heav
   [8]   FAIL Beaver w9 calm: A. touched again 1.3 s after the lift-off at 39.2 m/s
   [8]   FAIL Twin Otter tw_ski calm: B. the height fell 0.31 m at 64.8 m, 9 s after the lift-off
   [8]   FAIL Twin Otter tw_ski calm: C. levelled off at 59.8 m, 11.3 s after the lift-off (under 0.5 m in 4 s)
+SHARD 9/24 | exit 1 | 491 s | GATE LIFTOFF: FAIL (2) | SHARD 9/24: 8 of 191 heavy jobs
+  [9]   FAIL Twin Otter tw_ski x4: B. the height fell 0.32 m at 70.2 m, 9.7 s after the lift-off
+  [9]   FAIL Twin Otter tw_ski x4: C. levelled off at 65.2 m, 12 s after the lift-off (under 0.5 m in 4 s)
