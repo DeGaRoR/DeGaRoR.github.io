@@ -4,4 +4,10 @@ HEAD 33b0b7b277b02e58137a92f79bf975f9e9d324aa
 node v22.24.0 nproc 4 start 2026-12-28T16:01:49Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+COVERBLOCKS | exit 1 | 919 s | GATE COVERBLOCKS: FAIL (4);
 == FAIL rows, word for word
+COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, without it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
+COVERBLOCKS |   FAIL 13 lawn: after the roll and the settle, with it, what is drawn is what a fresh planting shows  (shown 0, missing 0.00, extra 0)
+COVERBLOCKS |   FAIL 13 lawn: the whole cells the same with and without, on the squares both hold  (0 squares, 0 differ)
+COVERBLOCKS |   FAIL 13b cover: after the turn the cells past the reach lie along the new nose only  (past the reach (9.7 cells): along the old nose 18 before the turn, 1 after; along the new 149; planted ahead 245)
