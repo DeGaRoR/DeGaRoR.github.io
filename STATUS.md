@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T17:20:30Z (UTC)
+- updated: 2026-12-28T19:23:46Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: liftoff-5, then savecyc-1 shard 4.
@@ -67,6 +67,7 @@
 - liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z. BUILD 0, MINE 0, SELFTEST PASS. NOTE FOR REDS (16:2xZ, on the branch: ci/liftoff-5/NOTE_for_REDS.txt): LIFTOFF shard 0/8 was CUT at run_gates' 1800 s per-shard timeout (shard 1/8 started exactly 1800 s after run_gates). If all shards take as long, ~4 h of NO VERDICT; liftoff-8 too. Nothing killed or changed; waiting for your word.
 ## Queue (in order)
 - liftoff-8 (from * A0 REDS, for Pilot, the FULL round; replaces liftoff-7m) abe08e52db: build, --mine, --selftest, LIFTOFF --jobs=1 182 flights 8 shards, 4 compare shards, w14 drawn trees, ~80 min -> claude/ci-results-liftoff-8
+- liftoff-9 (from * A0 REDS, for Pilot) 282802ab7e: COMMITHYGIENE, build, LIFTOFF via run_gates, then extra.sh -> claude/ci-results-liftoff-9, ~1.5-2.5 h. NOTE FOR REDS: run.sh runs extra.sh as '( cd flyDiy && bash ../ci/liftoff-9/extra.sh )', and extra.sh begins 'cd flyDiy && ...'. From flyDiy/ that cd fails, so the --strip=w15,HOME,w9 --show run will not start (it prints 'SHOW exit 1'). W9 runs the job unchanged unless you send a fixed ref before it reaches the extra step (~3-4 h from now).
 - ws739-3 (from * A0 REDS, for World-airfields; replaces ws739-2) 24c914f802: node only, bash ci/ws739-3/run.sh "$PWD/ci/ws739-3-out" -> claude/ci-results-ws739-3
 - poseroll-1 (from * A0 REDS, for Garage; a measurement, node only) 102e47b660: build, node --check, a one-plane try, six planes, ~50-65 min -> claude/ci-results-poseroll-1 (if the try dies: push at once, go on)
 - savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4, ~5 h.
