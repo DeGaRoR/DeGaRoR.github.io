@@ -25,6 +25,7 @@ const path = require('path'), fs = require('fs');
 const C = require(path.join(__dirname, 'flight_core.js'));
 const IN = require(path.join(__dirname, 'island_node.js'));
 let fails = 0; const t0 = Date.now();
+const lap = name => console.log(`     (${name} from ${((Date.now() - t0) / 1000).toFixed(0)} s)`);   // (ceilgrid-4: the gate passed the job's 3000 s - where its time goes)
 const verdict = (ok, line) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line); };
 const boot = IN.islandBoot('jolene');
 if (!boot) { console.log('no Jolene in this checkout - skipped'); console.log('GATE GROUNDCEIL: PASS'); process.exit(0); }
@@ -72,6 +73,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   else verdict(newer > boxes.length / 4, `raster on: the tight ceiling is lower on ${newer} of ${boxes.length} boxes`);
 }
 // ---- 4 the gain at w15
+lap('row 4');
 {
   const a = WR.aerodromes.find(q => q.id === 'w15');
   if (!a) verdict(false, 'w15 is in Jolene');
@@ -86,6 +88,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   }
 }
 // ---- 5 the stones
+lap('row 5');
 {
   const O = WR.premises.overlay, F = O.frame; let strips = 0, bad = 0, top = 0;
   const mods = new Set(); O.index.rect(-1e6, -1e6, 1e6, 1e6, M => { if (M.kind === 'micro') mods.add(M); });
@@ -97,6 +100,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   verdict(strips > 0 && bad === 0, `every bush strip's stoneMax bounds its stones: ${strips} strips, the tallest sampled ${top.toFixed(3)} m, ${bad} over`);
 }
 // ---- 6 the flight to the bit (raster on)
+lap('row 6');
 {
   const { loadBuild } = require(path.join(__dirname, '_load_build.js'));
   const def = C.buildGen(C.genMigrateSpec(loadBuild(path.join(__dirname, '..', 'builds', 'cessna172r_2026-11-08.json')).spec));
@@ -124,6 +128,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   verdict(A.reads < B.reads, `and it reads the ground less: ${A.reads} node reads against ${B.reads} (${(100 * A.reads / Math.max(1, B.reads)).toFixed(0)} %), ${A.ms} ms against ${B.ms} ms`);
 }
 // ---- 8 AGAINST THE EXACT GROUND (Astra's review, 26 Dec): every frame's cg and every node at the end the same bits as the
+lap('row 8');
 //      flight that reads the ground for every node every substep (FLYDIY_EXACT_GROUND=1, no skip at all) - full power to 3 m
 //      over the ground, then the throttle closed to the touchdown (the last frames before lift-off, the first of the flare at
 //      20+ m/s: the ground pass's 3 cm touch sets the next frame's aero cadence); a Cub on skis hopping at tw_ski (its skis
@@ -195,6 +200,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   console.log('     (ground reads and ms, the ceiling / the exact ground: ' + timing.join('; ') + ')');
 }
 // ---- 9 THE WEAR'S MARGIN (Astra's review): with the weather's scale at 2.5 and at 0.3 the ceiling still bounds the ground
+lap('row 9');
 //      over w18 and w7 (their wear codes 22 and 20)
 {
   let bad = 0, n = 0, worst = 0;
@@ -237,7 +243,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 //       ceiling, and the same reads as the coast-blind one - the coast's bound leaves an inland lake alone (its carved bed is the
 //       lake law's, 28_island lakeBed: a later step). (ceilgrid-2, 28 Dec: 11c asked cb_sea for a gain - a lake, named "sea")
 //   11e THE SHORE (A0): at mk_sea and SEA, the Petrel taxiing out of the water onto the beach and the float Cub drifting into the
-//       shore, 1200 frames: the exact ground's bits and the coast-blind ceiling's, and the nodes within 0.3 m of the ground
+//       shore, 900 frames: the exact ground's bits, and the nodes within 0.3 m of the ground
 {
   // 10a
   const cells = [];
@@ -263,6 +269,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   // 10b-e
   const { loadBuild } = require(path.join(__dirname, '_load_build.js'));
   const c172 = JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', 'cessna172r_2026-11-08.json')).spec));
+  lap('row 10');
   const ENV = (k, v, fn) => { const was = process.env[k]; process.env[k] = v; try { return fn(); } finally { if (was === undefined) delete process.env[k]; else process.env[k] = was; } };
   // a case: placed as the game starts it (placeStart: the stand, else the strip's spawn), engine at idle, brake on; `dive`: lifted 12 m
   // and sent in at 30 m/s nose down (a crash - A0's edge: pieces leaving their cell); `mut`: params.cgCellMut
@@ -320,6 +327,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
   }
   console.log('     (10: ms grid / the box\'s one ceiling / the exact ground: ' + timing.join('; ') + ')');
   // ---- 11 COAST-CEIL
+  lap('row 11');
   const OFFC = fn => { const was = globalThis.FLYDIY_COASTCEIL; globalThis.FLYDIY_COASTCEIL = 0; try { return fn(); } finally { if (was === undefined) delete globalThis.FLYDIY_COASTCEIL; else globalThis.FLYDIY_COASTCEIL = was; } };
   {
     const sea = [];
@@ -361,11 +369,12 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
       timingC.push(`${id} ${N.ms}/${O.ms}/${X.ms} ms`);
     }
     console.log('     (11: ms coast-ceil / coast-blind / the exact ground: ' + timingC.join('; ') + ')');
+    lap('row 11e');
     // 11e THE SHORE (A0 28 Dec: where a wrong sea bound would show): at the sea starts, the nearest shore (the first ground over
     // 0.2 m along 36 bearings from the lane); the amphibian (the Petrel) set on the water 35 m off it, heading in, at a third of its
     // throttle - it taxis out of the water onto the beach; and the float Cub, engine off, 20 m off it, drifting in at 3 m/s - a hull
-    // into the shore. 1200 frames each: every frame's cg and every node at the end the bits of the exact ground and of the coast-blind
-    // ceiling, and the nodes came within 0.3 m of the ground (the case reaches the shore)
+    // into the shore. 900 frames each: every frame's cg and every node at the end the bits of the exact ground (ceilgrid-4b: no
+    // coast-blind leg - 11b holds that A/B afloat - the gate passed 3000 s), and the nodes came within 0.3 m of the ground (the shore reached)
     const cardOf = f => JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', f)).spec));
     const PETREL = cardOf('candidates/superpetrel_V4_2.json'), FLOATS = cardOf('pa18_floats_2026-10-23.json');
     const shoreOf = (W, a) => { let best = null;
@@ -388,19 +397,20 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
       Object.assign(sim.ctl, { thr, brake: 0 });
       if (thr > 0 && sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
       const cg = []; let reads = 0, near = Infinity; const t = Date.now();
-      for (let k = 0; k < 1200; k++) { sim.step(1 / 60); reads += sim.out.gndSampled || 0; const e = sim.cgPos(); cg.push(e[0], e[1], e[2]);
+      for (let k = 0; k < 900; k++) { sim.step(1 / 60); reads += sim.out.gndSampled || 0; const e = sim.cgPos(); cg.push(e[0], e[1], e[2]);
         if (k % 10 === 9) for (let i = 0; i < sim.n; i++) { const g = sim.p[i*3+1] - W.terrainH(sim.p[i*3], sim.p[i*3+2]); if (g < near) near = g; } }
       return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, near, ms: Date.now() - t, shore: S.d };
     };
     for (const id of ['mk_sea', 'SEA']) for (const [name, spec, thr, v0, off] of [['the Petrel taxiing out onto the beach', PETREL, 0.33, 0, 35], ['the float Cub drifting into the shore', FLOATS, 0, 3, 20]]) {
       const N = shore(spec, id, thr, v0, off);
       if (N.err) { verdict(false, `11e ${id}: ${N.err}`); continue; }
-      const X = ENV('FLYDIY_EXACT_GROUND', '1', () => shore(spec, id, thr, v0, off)), O = OFFC(() => shore(spec, id, thr, v0, off));
-      verdict(same(N, X) && same(N, O) && N.near < 0.3, `11e ${id}, ${name} (the shore ${N.shore} m from the lane), 1200 frames: the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'}); the nodes came within ${N.near.toFixed(2)} m of the ground (< 0.3: the shore reached); ${N.reads} / ${O.reads} reads`);
+      const X = ENV('FLYDIY_EXACT_GROUND', '1', () => shore(spec, id, thr, v0, off));   // (ceilgrid-4b: against the exact ground alone, 900 frames - A0's ask; the gate passed 3000 s)
+      verdict(same(N, X) && N.near < 0.3, `11e ${id}, ${name} (the shore ${N.shore} m from the lane), 900 frames: the bits of the exact ground (${same(N, X) ? "the same" : "DIFFER"}); the nodes came within ${N.near.toFixed(2)} m of the ground (< 0.3: the shore reached); ${N.reads} reads, ${N.ms} / ${X.ms} ms`);
     }
   }
 }
 // ---- 7 the source
+lap('row 7');
 {
   const S = fs.readFileSync(path.join(__dirname, '..', 'src', 'core', '27_premises.js'), 'utf8');
   verdict(/if \(!grOn \|\| groundCeilOff\(\)\) return old;\s*const t = grLatticeMax\(ax, az, bx, bz, B\);\s*return t < old \? t : old;/.test(S), 'hMaxRect: the lattice\'s ceiling only under the raster, the lower of the two, the off switch first');
