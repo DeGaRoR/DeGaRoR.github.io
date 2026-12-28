@@ -1,0 +1,35 @@
+=== GRASSSIDES ===
+GATE GRASSSIDES
+  ok   1 the default law is 'sides' (train 44, the user: grass on the sides and the grass runway); 'today' stays a dial
+  ok   1 under 'today': HOME bare on its surface and across its 40 m band, the grass strip's surface bare (G665), no cut / surf in the answer  (HOME +30 m kill 1, tw_ski surface kill 1)
+  ok   2 the pave half (rocks, debris, trees) answers the same under both laws  (168 probes)
+  ok   3 'sides': HOME bare on its surface and its drawn side (0 m)  (at -930 m along: surface 1, +0.0 m 1)
+  ok   3 'sides': cut grass across the 40 m band and the 1.5 m mow band past it  (+30 m cut 1, +40.5 m cut 1)
+  ok   3 'sides': wild past the blend  (+44.5 m cut 0)
+  ok   3 'sides': the grass strip's running surface is cut grass (surf 1)  (tw_ski kill 0 surf 1)
+  ok   3 'sides': the grass strip's trail - its wheel lanes nearly bare, its middle thinned, cut grass beside  (tw_ski lane 0.85, middle 0.17, 5 m out 0)
+  ok   3 'sides': past the narrow drawn track (trackW 2.7 m) the trail strip grows the wild grass  (tw_ski 2.85 m off the centreline (on its 6 m surface): cut 0 surf 0)
+  ok   3 'sides': a soft (gravel) strip's torn edge lets the grass in past 0.3 m (wild since GRASS TO THE EDGE, 7)  (w3 +1 m kill 0 cut 1)
+  ok   3 'sides' with stripGrass 0: the grass strip's surface bare again (G665's answer)
+  ok   4 the dials: an unknown law and key refused, a negative clamped to 0, a number read
+  ok   4 back to GRASS_SIDES_DEF
+  ok   5a world.setGrassSides sets and reads the premises law
+  ok   5b a margin point's wheels' ground follows the law: given way under hard 1, the strip's gravel under hard 0  (surface 0 -> 5)
+  ok   5c a world made with opts.grassSides (the worker's, sim_link worldMsg) takes the page's law first
+  ok   5d the worker gets it: sim_link WORLD_FNS + worldMsg, sim_host SIM_HOST_WORLD_FNS
+  ok   5e the editor's grass rows set the law through the world (gsSet), never PREMISES_GEN alone
+  ok   6 the page (no process): hard stays the default unless window.FLYDIY_GRASS_HARD is set  (1 / 0 / 0)
+  ok   7a the defaults: softBandK 0, mowBand 1.5 m (the user's refinement: a narrow TALL cut band, then the wild grass)  (softBandK 0, mowBand 1.5)
+  ok   7b Cabin Strip (gravel, its own band 4 m): wild grass 3 m and 4 m past the edge (past mowBand 1.5 + the 1 m blend) - no cut, no kill  (+3 m cut 0 kill 0, +4 m cut 0)
+  ok   7f 1 m past a soft strip the cut is TALL (the field draws it at tallH); HOME's lawn is not  (+1 m cut 1 tall 1, HOME +20 m tall 0)
+  ok   7c HOME (old concrete): its 40 m band stays cut  (+20 m cut 1)
+  ok   7d softBandK 1 puts the strip's own cut band back; mowBand 3 m cuts a slight band and no further  (+3.5 m cut 1 (K 1), +2 m 1 / +4.5 m 0 (mowBand 3))
+  ok   7e look only: past the edge the surface is never the strip's (the wheels read the ground)
+  ok   8 town plots: the lawn by default (townLawn 1); townLawn 0 none on 92 %), the street verge keeps its cut grass (1863 points), townLawn 1 the lawn back (99 %)  (22713 points on 120 plots)
+GATE GRASSSIDES: PASS
+
+──────── summary ────────
+GRASSSIDES PASS    13.8 s
+total             13.8 s
+
+BATTERY: PASS
