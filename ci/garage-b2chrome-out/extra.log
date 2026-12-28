@@ -1,0 +1,177 @@
+garage 70 s
+  rollout 75 s gfworld:false loading
+  rollout 138 s gfworld:false loading
+  rollout 224 s gfworld:false loading
+held 498 s
+parked ["off:false"]
+20:12 AKDT · sun 8° · day
+settled 608 s 20:12 AKDT · sun 8° · day
+frame 0 663 s {"sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7.2764323876192565,"m1":[-0.006456388492711843,0.009392866723066806,-0.0050505485291359,0],"drawn":0,"label":"20:12 AKDT · sun 8° · day","cg":[-152.1602831071449,31.725764677476615,618.4069545441888],"cache":{"frames":75,"drawn":37,"held":38,"why":"craft","whys":{
+frame 1 664 s {"sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7.2764323876192565,"m1":[-0.006456388492711843,0.009392866723066806,-0.0050505485291359,0],"drawn":0,"label":"20:12 AKDT · sun 8° · day","cg":[-152.1601498414266,31.72635256530139,618.4057043308649],"cache":{"frames":90,"drawn":39,"held":51,"why":"craft","whys":{"
+frame 2 665 s {"sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7.2764323876192565,"m1":[-0.006456388492711843,0.009392866723066806,-0.0050505485291359,0],"drawn":0,"label":"20:12 AKDT · sun 8° · day","cg":[-152.16010190301506,31.725889789476497,618.4052546268172],"cache":{"frames":105,"drawn":40,"held":65,"why":"craft","whys"
+frame 3 666 s {"sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7.2764323876192565,"m1":[-0.006456388492711843,0.009392866723066806,-0.0050505485291359,0],"drawn":0,"label":"20:12 AKDT · sun 8° · day","cg":[-152.160058979065,31.725693819884892,618.4048519488827],"cache":{"frames":120,"drawn":42,"held":78,"why":"craft","whys":{
+frame 4 667 s {"sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7.2764323876192565,"m1":[-0.006456388492711843,0.009392866723066806,-0.0050505485291359,0],"drawn":0,"label":"20:12 AKDT · sun 8° · day","cg":[-152.16004145712355,31.72574026509455,618.4046875501573],"cache":{"frames":135,"drawn":43,"held":92,"why":"craft","whys":
+frame 5 667 s {"sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7.2764323876192565,"m1":[-0.006456388492711843,0.009392866723066806,-0.0050505485291359,0],"drawn":0,"label":"20:12 AKDT · sun 8° · day","cg":[-152.16002800192504,31.725584617122323,618.4045613550354],"cache":{"frames":150,"drawn":43,"held":107,"why":"craft","whys
+auto exit 0
+garage 73 s
+  rollout 77 s gfworld:false loading
+  rollout 141 s gfworld:false loading
+  rollout 210 s ERR page.evaluate: Target crashed 
+  rollout 270 s ERR page.evaluate: Target crashed 
+  rollout 330 s ERR page.evaluate: Target crashed 
+  rollout 390 s ERR page.evaluate: Target crashed 
+  rollout 450 s ERR page.evaluate: Target crashed 
+  rollout 510 s ERR page.evaluate: Target crashed 
+  rollout 570 s ERR page.evaluate: Target crashed 
+  rollout 630 s ERR page.evaluate: Target crashed 
+  rollout 690 s ERR page.evaluate: Target crashed 
+  rollout 751 s ERR page.evaluate: Target crashed 
+  rollout 811 s ERR page.evaluate: Target crashed 
+  rollout 871 s ERR page.evaluate: Target crashed 
+  rollout 931 s ERR page.evaluate: Target crashed 
+  rollout 991 s ERR page.evaluate: Target crashed 
+  rollout 1051 s ERR page.evaluate: Target crashed 
+  rollout 1111 s ERR page.evaluate: Target crashed 
+  rollout 1171 s ERR page.evaluate: Target crashed 
+  rollout 1231 s ERR page.evaluate: Target crashed 
+held 1289 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+js ERR page.evaluate: Target crashed 
+settled 1289 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+dial exit 0
+garage 63 s
+  rollout 65 s gfworld:false loading
+  rollout 136 s ERR page.evaluate: Target crashed 
+  rollout 196 s ERR page.evaluate: Target crashed 
+  rollout 256 s ERR page.evaluate: Target crashed 
+  rollout 316 s ERR page.evaluate: Target crashed 
+  rollout 376 s ERR page.evaluate: Target crashed 
+  rollout 436 s ERR page.evaluate: Target crashed 
+  rollout 496 s ERR page.evaluate: Target crashed 
+  rollout 556 s ERR page.evaluate: Target crashed 
+  rollout 616 s ERR page.evaluate: Target crashed 
+  rollout 676 s ERR page.evaluate: Target crashed 
+  rollout 736 s ERR page.evaluate: Target crashed 
+  rollout 797 s ERR page.evaluate: Target crashed 
+  rollout 857 s ERR page.evaluate: Target crashed 
+  rollout 917 s ERR page.evaluate: Target crashed 
+  rollout 977 s ERR page.evaluate: Target crashed 
+  rollout 1037 s ERR page.evaluate: Target crashed 
+  rollout 1097 s ERR page.evaluate: Target crashed 
+  rollout 1157 s ERR page.evaluate: Target crashed 
+  rollout 1217 s ERR page.evaluate: Target crashed 
+held 1275 s
+parked ERR page.evaluate: Target crashed 
+ERR page.evaluate: Target crashed 
+settled 1275 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+auto2 exit 0
+garage 79 s
+  rollout 83 s gfworld:false loading
+  rollout 147 s gfworld:false loading
+  rollout 217 s ERR page.evaluate: Target crashed 
+  rollout 277 s ERR page.evaluate: Target crashed 
+  rollout 338 s ERR page.evaluate: Target crashed 
+  rollout 398 s ERR page.evaluate: Target crashed 
+  rollout 458 s ERR page.evaluate: Target crashed 
+  rollout 518 s ERR page.evaluate: Target crashed 
+  rollout 578 s ERR page.evaluate: Target crashed 
+  rollout 638 s ERR page.evaluate: Target crashed 
+  rollout 698 s ERR page.evaluate: Target crashed 
+  rollout 758 s ERR page.evaluate: Target crashed 
+  rollout 818 s ERR page.evaluate: Target crashed 
+  rollout 878 s ERR page.evaluate: Target crashed 
+  rollout 938 s ERR page.evaluate: Target crashed 
+  rollout 999 s ERR page.evaluate: Target crashed 
+  rollout 1059 s ERR page.evaluate: Target crashed 
+  rollout 1119 s ERR page.evaluate: Target crashed 
+  rollout 1179 s ERR page.evaluate: Target crashed 
+  rollout 1239 s ERR page.evaluate: Target crashed 
+held 1297 s
+ERR page.evaluate: Target crashed 
+settled 1297 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+tauto exit 0
+garage 68 s
+  rollout 71 s gfworld:false loading
+  rollout 143 s gfworld:false loading
+  rollout 207 s ERR page.evaluate: Target crashed 
+  rollout 267 s ERR page.evaluate: Target crashed 
+  rollout 327 s ERR page.evaluate: Target crashed 
+  rollout 387 s ERR page.evaluate: Target crashed 
+  rollout 447 s ERR page.evaluate: Target crashed 
+  rollout 507 s ERR page.evaluate: Target crashed 
+  rollout 567 s ERR page.evaluate: Target crashed 
+  rollout 627 s ERR page.evaluate: Target crashed 
+  rollout 687 s ERR page.evaluate: Target crashed 
+  rollout 747 s ERR page.evaluate: Target crashed 
+  rollout 808 s ERR page.evaluate: Target crashed 
+  rollout 868 s ERR page.evaluate: Target crashed 
+  rollout 928 s ERR page.evaluate: Target crashed 
+  rollout 988 s ERR page.evaluate: Target crashed 
+  rollout 1048 s ERR page.evaluate: Target crashed 
+  rollout 1108 s ERR page.evaluate: Target crashed 
+  rollout 1168 s ERR page.evaluate: Target crashed 
+  rollout 1228 s ERR page.evaluate: Target crashed 
+held 1286 s
+ERR page.evaluate: Target crashed 
+js ERR page.evaluate: Target crashed 
+settled 1286 s ERR page.evaluate: Target crashed 
+frame 0 ERR page.evaluate: Target crashed 
+frame 1 ERR page.evaluate: Target crashed 
+frame 2 ERR page.evaluate: Target crashed 
+frame 3 ERR page.evaluate: Target crashed 
+frame 4 ERR page.evaluate: Target crashed 
+frame 5 ERR page.evaluate: Target crashed 
+tdial exit 0
+total 100
+drwxr-xr-x 2 root root 4096 Dec 28 04:51 .
+drwxr-xr-x 4 root root 4096 Dec 28 03:14 ..
+-rw-r--r-- 1 root root    2 Dec 28 04:08 auto2_golden.json
+-rw-r--r-- 1 root root 3907 Dec 28 03:26 auto_golden.json
+-rw-r--r-- 1 root root 8905 Dec 28 03:25 auto_golden_0.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:25 auto_golden_1.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_2.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_3.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_4.png
+-rw-r--r-- 1 root root 8905 Dec 28 03:26 auto_golden_5.png
+-rw-r--r-- 1 root root    2 Dec 28 03:47 dial_golden.json
+-rw-r--r-- 1 root root    2 Dec 28 04:30 tauto_noon.json
+-rw-r--r-- 1 root root    2 Dec 28 04:51 tdial_noon.json
+  MISSING dial_golden_0.png
+  MISSING dial_golden_1.png
+  MISSING dial_golden_2.png
+  MISSING dial_golden_3.png
+  MISSING dial_golden_4.png
+  MISSING dial_golden_5.png
+PAIR auto vs dial: 6 frames, 0 identical, 0 differ, 6 missing
+  MISSING auto2_golden_0.png
+  MISSING auto2_golden_1.png
+  MISSING auto2_golden_2.png
+  MISSING auto2_golden_3.png
+  MISSING auto2_golden_4.png
+  MISSING auto2_golden_5.png
+PAIR auto vs auto2: 6 frames, 0 identical, 0 differ, 6 missing
+PAIR tauto vs tdial: 0 frames, 0 identical, 0 differ, 0 missing
+JSON auto2_golden.json: 0 rows; bc []
+JSON auto_golden.json: 6 rows; bc [{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true},{"why":"out","need":false,"auto":true}]
+JSON dial_golden.json: 0 rows; bc []
+JSON tauto_noon.json: 0 rows; bc []
+JSON tdial_noon.json: 0 rows; bc []
