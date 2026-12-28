@@ -1,0 +1,1 @@
+QUEUED rwycone-1 (* A0 REDS, ~3 min) on WORKER-4 since 19:41Z: after liftoff-10. Ref claude/ci/rwycone-1 = f9d3d36352 (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/rwycone-1/run.sh "$PWD/out-rwycone-1"; its out pushed to ci/rwycone-1-out/.
