@@ -151,7 +151,13 @@ async function detail(cmd, ev, on, tag, c) {
   await cmd('HeapProfiler.collectGarbage');
   const file = path.join(os.tmpdir(), 'mf_snap_' + process.pid + '_' + Date.now() + '.heapsnapshot'), fd = fs.openSync(file, 'w');
   on['HeapProfiler.addHeapSnapshotChunk'] = p => fs.writeSync(fd, p.chunk);
-  const t0 = Date.now(); await cmd('HeapProfiler.takeHeapSnapshot', { reportProgress: false, captureNumericValue: false }); fs.closeSync(fd); delete on['HeapProfiler.addHeapSnapshotChunk'];
+  // modelfree-2's reading: all three routes stopped here (Chrome gone or the snapshot endless): progress logged, a 15-min cap, and
+  // a dead Chrome now FAILS the step by name (cmd answers {error} on the socket's close) - the route goes on to its counts
+  let pct = -1; on['HeapProfiler.reportHeapSnapshotProgress'] = p => { const q = p.total ? Math.floor(4 * p.done / p.total) : 0; if (q > pct || p.finished) { pct = q; log(tag + ': snapshot ' + (p.finished ? 'done' : q * 25 + ' %') + ' (' + p.done + '/' + p.total + ')'); } };
+  const t0 = Date.now(); let cap = null;
+  const r = await Promise.race([cmd('HeapProfiler.takeHeapSnapshot', { reportProgress: true, captureNumericValue: false }), new Promise(res => { cap = setTimeout(() => res({ error: { message: 'no snapshot in 900 s' } }), 900000); })]);
+  clearTimeout(cap); fs.closeSync(fd); delete on['HeapProfiler.addHeapSnapshotChunk']; delete on['HeapProfiler.reportHeapSnapshotProgress'];
+  if (r && r.error) { log(tag + ': heap snapshot FAILED: ' + r.error.message + ' after ' + Math.round((Date.now() - t0) / 1000) + ' s'); try { fs.unlinkSync(file); } catch (e) {} return; }
   log(tag + ': heap snapshot ' + Math.round(fs.statSync(file).size / 1048576) + ' MB in ' + Math.round((Date.now() - t0) / 1000) + ' s');
   try { for (const line of holders(file, ids)) log(tag + ': ' + line); }
   catch (e) { log(tag + ': snapshot not read: ' + String(e.message || e).slice(0, 200)); }
@@ -214,10 +220,10 @@ async function route(tag, appText, upTo) {
   try { fallback = path.dirname(execSync('git rev-parse --path-format=absolute --git-common-dir', { cwd: FLY }).toString().trim()); } catch (e) {}
   const srvPort = 8300 + ((process.pid + tag.charCodeAt(tag.length - 1) * 7) % 250), dbg = 9300 + ((process.pid + tag.charCodeAt(tag.length - 1) * 7) % 250);
   const srv = spawn(process.execPath, [path.join(T, '_serve.js'), String(srvPort), REPO].concat(fallback && fallback !== REPO ? ['--fallback', fallback] : []), { stdio: 'ignore' });
-  const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp_modelfree_'));
+  const udd = fs.mkdtempSync(path.join(os.tmpdir(), 'cdp_modelfree_')), errFile = udd + '.chrome.txt', errFd = fs.openSync(errFile, 'w');   // Chrome's own stderr: its tail on a crash
   const ch = spawn(CHROME, ['--headless=new', '--disable-gpu', '--enable-unsafe-swiftshader', '--no-first-run', '--no-default-browser-check',
     '--mute-audio', '--window-size=1280,800', '--remote-debugging-port=' + dbg, '--user-data-dir=' + udd]
-    .concat(process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []).concat(['about:blank']), { stdio: 'ignore', detached: process.platform !== 'win32' });
+    .concat(process.getuid && process.getuid() === 0 ? ['--no-sandbox'] : []).concat(['about:blank']), { stdio: ['ignore', 'ignore', errFd], detached: process.platform !== 'win32' });
   const tEnd = Date.now() + CAP, left = () => Math.max(1000, tEnd - Date.now());
   let ws = null;
   try {
@@ -226,7 +232,8 @@ async function route(tag, appText, upTo) {
     if (!tgt) throw new Error('no page target from Chrome');
     ws = new WebSocket(tgt.webSocketDebuggerUrl); await new Promise((r, j) => { ws.onopen = r; ws.onerror = () => j(new Error('CDP socket')); });
     let id = 0; const waits = new Map(), on = {};
-    const cmd = (method, params) => new Promise(r => { const i = ++id; waits.set(i, r); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    const cmd = (method, params) => new Promise(r => { if (R.chromeGone) return r({ error: { message: 'Chrome gone (the CDP socket closed)' } }); const i = ++id; waits.set(i, r); ws.send(JSON.stringify({ id: i, method, params: params || {} })); });
+    ws.onclose = () => { R.chromeGone = true; for (const [i, r] of waits) r({ id: i, error: { message: 'Chrome gone (the CDP socket closed)' } }); waits.clear(); };
     ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && waits.has(m.id)) { waits.get(m.id)(m); waits.delete(m.id); } else if (m.method && on[m.method]) on[m.method](m.params); };
     const ev = async expr => { const r = await cmd('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true });
       if (!r.result || r.result.exceptionDetails) throw new Error('page: ' + String(JSON.stringify(r.result && r.result.exceptionDetails && (r.result.exceptionDetails.exception || r.result.exceptionDetails.text))).slice(0, 300));
@@ -269,7 +276,8 @@ async function route(tag, appText, upTo) {
         if (DETAIL && c.old && c.old.length) await detail(cmd, ev, on, tag + ' return ' + (k + 1), c); }
     }
   } catch (e) { R.err = String(e.message || e).slice(0, 300); log(tag + ': ERROR ' + R.err); }
-  finally { try { ws && ws.close(); } catch (e) {} killTree(ch); killTree(srv); await sleep(1500); try { fs.rmSync(udd, { recursive: true, force: true }); } catch (e) {} }
+  finally { const gone = R.chromeGone; try { ws && (ws.onclose = null, ws.close()); } catch (e) {} killTree(ch); killTree(srv); await sleep(1500); try { fs.rmSync(udd, { recursive: true, force: true }); } catch (e) {}
+    try { fs.closeSync(errFd); if (gone || R.err) { const t = fs.readFileSync(errFile, 'utf8').trim().split('\n').slice(-8).join('\n           '); if (t) log(tag + ': Chrome\'s last words:\n           ' + t); } fs.unlinkSync(errFile); } catch (e) {} }
   return R;
 }
 
