@@ -1841,6 +1841,53 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     get applied() { return !!this.live; },     // read-only, for GATE WATER: the capture runs with the cull ON
   };
   const _vc = new THREE.Vector3();
+  // ROCK-PROBE (?rockprobe=1 - MEASURING ONLY, inert without the flag; World-rocks 28 Dec, A0: "time the walk and the draws apart"). Per
+  // world frame, the periodic jobs of trees, cover and far shadows into a ring a rig reads (window.ROCKPROBE.rows(n)):
+  //   sm / smDraw / smN: three's shadowMap.render whole / its draws alone (renderBufferDirect inside it) / how many draws (the walk,
+  //     the frustum tests and the depth materials = sm - smDraw); big = the big sun map was due in it;
+  //   far (farRender from its gate, the cover mask included) + farRan; cover (coverRender alone); near (nearTag from its gate) + nearRan; part (the ladder
+  //     partition) + partRan + copies (instance matrices written); cRing / rRing / grass / lawn / rockL (the cover parts); stand; rockMap.
+  // Every 60th frame (frame % 60 === 1) the scene's census: [frame, objects, meshes, casters, casters under visible parents, ms] - that
+  // frame carries the census's own walk. Nothing is drawn differently.
+  const RPROBE = (typeof location !== 'undefined' && /[?&]rockprobe=1(&|$)/.test(location.search || '')) ? (() => {
+    const cols = ['frame', 'sm', 'smDraw', 'smN', 'big', 'far', 'farRan', 'cover', 'near', 'nearRan', 'part', 'partRan', 'copies', 'cRing', 'rRing', 'grass', 'lawn', 'rockL', 'stand', 'rockMap'];
+    const C = {}; cols.forEach((k, i) => { C[k] = i; });
+    const N = 6000, NC = cols.length, ring = new Float32Array(N * NC), cur = new Float32Array(NC);
+    let n = 0, f = 0, inSm = 0, dMs = 0, dN = 0, wrapped = false;
+    const wrap = () => {
+      wrapped = true;
+      const sm = renderer.shadowMap, o = sm.render, rb = renderer.renderBufferDirect;
+      sm.render = function () {
+        const big = !!(typeof sun !== 'undefined' && sun && sun.castShadow && sun.shadow && sun.shadow.needsUpdate);
+        const t = performance.now(); inSm++; dMs = 0; dN = 0;
+        try { return o.apply(this, arguments); }
+        finally { inSm--; cur[C.sm] += performance.now() - t; cur[C.smDraw] += dMs; cur[C.smN] += dN; if (big) cur[C.big] = 1; }
+      };
+      renderer.renderBufferDirect = function () {
+        if (!inSm) return rb.apply(this, arguments);
+        const t = performance.now();
+        try { return rb.apply(this, arguments); } finally { dMs += performance.now() - t; dN++; }
+      };
+    };
+    const P = { C, cols, cur, census: [],
+      add(k, t0) { cur[k] += performance.now() - t0; },
+      begin() {
+        if (f > 0) { ring.set(cur, (n % N) * NC); n++; }
+        cur.fill(0); cur[0] = f++;
+        if (!wrapped && renderer && renderer.shadowMap && typeof renderer.shadowMap.render === 'function' && typeof renderer.renderBufferDirect === 'function') wrap();
+        if (f % 60 === 1 && scene && scene.traverse) {
+          const t = performance.now(); let obj = 0, mesh = 0, cast = 0, castVis = 0;
+          const walk = (o, vis) => { obj++; const v = vis && o.visible !== false; if (o.isMesh) { mesh++; if (o.castShadow) { cast++; if (v) castVis++; } } for (const c of o.children) walk(c, v); };
+          walk(scene, true);
+          P.census.push([f - 1, obj, mesh, cast, castVis, +(performance.now() - t).toFixed(2)]); if (P.census.length > 200) P.census.shift();
+        }
+      },
+      rows(k) { const m = Math.min(k || n, n, N), out = []; for (let i = n - m; i < n; i++) out.push(Array.from(ring.subarray((i % N) * NC, (i % N) * NC + NC), x => +x.toFixed(3))); return out; },
+      get frames() { return n; },
+    };
+    if (typeof window !== 'undefined') window.ROCKPROBE = P;
+    return P;
+  })() : null;
   // THE RENDERER'S DEPTH CONVENTION (PERF 2026-09-23, app.js): reversed float where the card has
   // EXT_clip_control, logarithmic otherwise - the far cascade's hand-packed compare follows it
   const DEPTH_RZ = !!(renderer && renderer.capabilities && renderer.capabilities.reversedDepthBuffer);
@@ -1960,6 +2007,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (FAR.enabled === false) { FAR.on.value = 0; return; }
     const moved = !FAR.at || Math.hypot(eye.x - FAR.at[0], eye.z - FAR.at[1]) > 20;
     if (FAR.tick++ % 4 && !moved) return;
+    const tFr = RPROBE ? performance.now() : 0;
+    if (RPROBE) RPROBE.cur[RPROBE.C.farRan] = 1;
     FAR.at = [eye.x, eye.z];
     for (const [mi, p] of FAR.proxies) {
       if (!mi.parent) { FAR.scene.remove(p); FAR.proxies.delete(mi); continue; }
@@ -1994,7 +2043,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     renderer.autoClear = pAC;
     FAR.vp.value.multiplyMatrices(FAR.cam.projectionMatrix, FAR.cam.matrixWorldInverse);
     FAR.on.value = 1;
+    const tCv = RPROBE ? performance.now() : 0;
     coverRender(eye);
+    if (RPROBE) { RPROBE.add(RPROBE.C.cover, tCv); RPROBE.add(RPROBE.C.far, tFr); }
   };
   yield 'light';
   const hemiLight = () => {
@@ -2076,6 +2127,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   }
   const nearTag = cg => {
     if (!sunNear || !_nS || !nearWatched || (nearTagTick++ % 30)) return;
+    const tNt = RPROBE ? performance.now() : 0;
+    if (RPROBE) RPROBE.cur[RPROBE.C.nearRan] = 1;
     if (!nearReg) { nearReg = new Map(); nearWatch(scene); }         // the first pass watches what the boot built; adds and removes after it announce themselves
     const NL = SHADOW_NEAR.NEAR_LAYER, R = SHADOW_NEAR.S.half * 3, nearNow = [];   // G1005: the tagged casters' spheres, for the craft cascade's walk
     for (const [o, c] of nearReg) {
@@ -2102,6 +2155,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (near) { s[4] = o; nearNow.push(s); }   // (the object rides along: the cascade keeps its chain)
     }
     if (SHADOW_NEAR.setNear) SHADOW_NEAR.setNear(nearNow);
+    if (RPROBE) RPROBE.add(RPROBE.C.near, tNt);
   };
 
   // ---- THE WORLD'S SWITCHBOARD -------------------------------------------
@@ -6098,6 +6152,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // no per-part copy. A rung dealt the same trees writes the same bytes (G1114.1's key) and uploads nothing. Was a
     // capacity-sized matrix + colour buffer per part, plus the scratch: ~65 MB over Jolene's forest.
     const rungShared = (buf, n) => ({ im: new THREE.InstancedBufferAttribute(buf, 16), ic: new THREE.InstancedBufferAttribute(new Float32Array(n * 3).fill(1), 3) });
+    const PART_SIG = !(typeof location !== 'undefined' && /[?&]partsig=0(&|$)/.test(location.search || ''));   // (PART-SIG below; ?partsig=0 = the old walk)
     function partitionChunk(rec, cg) {
       const pos = rec.pos, mats = rec.mats, ser = rec.ser;
       const k = rec.rungs.map(L => L.map(() => 0));
@@ -6109,32 +6164,47 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const G = recGrid(rec), reach = uNear.value + hw;
       const cx0 = Math.max(0, Math.floor((cg[0] - reach - G.x0) / PCELL)), cx1 = Math.min(G.nx - 1, Math.floor((cg[0] + reach - G.x0) / PCELL));
       const cz0 = Math.max(0, Math.floor((cg[2] - reach - G.z0) / PCELL)), cz1 = Math.min(G.nz - 1, Math.floor((cg[2] + reach - G.z0) / PCELL));
-      for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
-        const c = cz * G.nx + cx;
-        for (let o = G.start[c], oe = G.start[c + 1]; o < oe; o++) {
-          const i = G.order[o];
-          const dx = pos[i * 3] - cg[0], dy = pos[i * 3 + 1] - cg[1], dz = pos[i * 3 + 2] - cg[2];
-          const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
-          const si = ser[i], R = spans[si];
-          // every rung whose window [near - hw, far + hw) holds the tree: at
-          // most two, and each rung's buffer is sized for the whole series
-          for (let j = 0; j < R.length; j++) {
-            // AN EMPTY RUNG IS DEALT NOTHING (G1110): with the edges [10, 30, 30] L2's band is [30, 30) - its shader keeps
-            // no fragment (its fade-in and fade-out are the same ramp, complementary), yet every tree 15-45 m out was
-            // written to it: a draw per part, the vertex work, and nothing on the screen
-            if (j && R[j] <= R[j - 1]) continue;
-            if (d >= R[j] + hw) continue;
-            if (j && d < R[j - 1] - hw) break;
-            rec.buf[si][j].set(mats.subarray(i * 16, i * 16 + 16), k[si][j] * 16);
-            k[si][j]++;
-            sig[si][j] = (Math.imul(sig[si][j], 31) + i + 1) | 0;
+      // PART-SIG (World-rocks 28 Dec, Astra rank 4): the deal walks twice - first only counting and hashing each rung's list, then
+      // copying the matrices of the rungs whose key CHANGED (the walk is the same, in the same order, so a changed rung gets the
+      // same bytes as before). A rung whose list is unchanged already holds those bytes: it was written by the deal that made its
+      // key. Before, every tree in reach was copied (a subarray view each) and the key then decided only the upload. ?partsig=0: the
+      // old single walk.
+      const deal = (cp, kk) => {
+        for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
+          const c = cz * G.nx + cx;
+          for (let o = G.start[c], oe = G.start[c + 1]; o < oe; o++) {
+            const i = G.order[o];
+            const dx = pos[i * 3] - cg[0], dy = pos[i * 3 + 1] - cg[1], dz = pos[i * 3 + 2] - cg[2];
+            const d = Math.sqrt(dx * dx + dy * dy + dz * dz);
+            const si = ser[i], R = spans[si];
+            // every rung whose window [near - hw, far + hw) holds the tree: at
+            // most two, and each rung's buffer is sized for the whole series
+            for (let j = 0; j < R.length; j++) {
+              // AN EMPTY RUNG IS DEALT NOTHING (G1110): with the edges [10, 30, 30] L2's band is [30, 30) - its shader keeps
+              // no fragment (its fade-in and fade-out are the same ramp, complementary), yet every tree 15-45 m out was
+              // written to it: a draw per part, the vertex work, and nothing on the screen
+              if (j && R[j] <= R[j - 1]) continue;
+              if (d >= R[j] + hw) continue;
+              if (j && d < R[j - 1] - hw) break;
+              if (cp === true || (cp && cp[si][j])) rec.buf[si][j].set(mats.subarray(i * 16, i * 16 + 16), kk[si][j] * 16);
+              kk[si][j]++;
+              if (kk === k) sig[si][j] = (Math.imul(sig[si][j], 31) + i + 1) | 0;
+            }
           }
         }
-      }
+      };
       // A RUNG DEALT THE SAME TREES IS LEFT AS IT IS (G1114.1): the matrices are static, so the same list in the same
       // order (the cells are walked in one order) is the same buffer - no copy, no upload. The key is the list's
       // length and hash; parkChunk forgets it.
       const was = rec.sig || (rec.sig = rec.rungs.map(L => L.map(() => null)));
+      if (!PART_SIG) deal(true, k);
+      else {
+        deal(false, k);
+        let any = false;
+        const cp = rec.rungs.map((L, si) => L.map((_, b) => { const c = k[si][b], ch = c > 0 && was[si][b] !== c + ':' + sig[si][b]; if (ch) any = true; return ch; }));
+        if (any) deal(cp, rec.rungs.map(L => L.map(() => 0)));
+        if (RPROBE) { let s = 0; for (let si = 0; si < cp.length; si++) for (let b = 0; b < cp[si].length; b++) if (cp[si][b]) s += k[si][b]; RPROBE.cur[RPROBE.C.copies] += s; }
+      }
       for (let si = 0; si < rec.rungs.length; si++)
         for (let b = 0; b < rec.rungs[si].length; b++) {
           const c = k[si][b], key = c ? c + ':' + sig[si][b] : '0';
@@ -6149,6 +6219,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             if (c) { m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, c * 16); m.instanceMatrix.needsUpdate = true; }
           }
         }
+      if (RPROBE && !PART_SIG) { let s = 0; for (const a of k) for (const v of a) s += v; RPROBE.cur[RPROBE.C.copies] += s; }
     }
     const parkChunk = rec => {
       for (const S of rec.rungs) for (const b of S) for (const m of b) { m.count = 0; showRung(m, false); }
@@ -6890,6 +6961,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       const eye = [uCam.value.x, uCam.value.y, uCam.value.z];
       const moved = !lodAt || Math.hypot(eye[0] - lodAt[0], eye[1] - lodAt[1], eye[2] - lodAt[2]) > lodMove();
       if (lodTick++ % LOD_TICK === 0 || moved || ladderChunks.ver !== lodVer) {
+        const tPt = RPROBE ? performance.now() : 0;
         lodAt = eye; lodVer = ladderChunks.ver;
         // G1114.1: a record is in reach when its trees' box comes within uNear + the window of the eye (it was the
         // chunk's CENTRE within uNear + the woodland's 2 km half-diagonal - every chunk within ~1.5 km walked whole),
@@ -6901,6 +6973,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           rec.parked = false;
           partitionChunk(rec, eye);
         }
+        if (RPROBE) { RPROBE.add(RPROBE.C.part, tPt); RPROBE.cur[RPROBE.C.partRan] = 1; }
       }
     };
     yield 'trees';
@@ -9945,6 +10018,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // G620: the flight recorder's pushes (flight_recorder.js; each a no-op outside the game's frame) - the premises' step,
     // the cover ring and the fill timed apart from the rest of this update, and each premises build an event
     const FRw = (typeof window !== 'undefined' && window.FLIGHT_REC) || null;
+    if (RPROBE) RPROBE.begin();
     const tTown = premisesR ? performance.now() : 0, hTown = premisesR && TOWN_ALLOC ? heapNow() : 0;
     if (premisesR && premisesR.stats.queued) {
       const tP = FRw ? performance.now() : 0, q0 = premisesR.stats.queued;
@@ -9995,14 +10069,27 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     if (FRw) FRw.pop();
     lodUpdate(cg);
     if (FRw) FRw.push(FRw.S.cover);
-    if (coverRing) coverRing.update();
-    if (rockRing) rockRing.update();
-    if (grassField) grassField.update();
-    if (lawnField) lawnField.update();
-    if (rockLayer) rockLayer.update();
+    if (RPROBE) {   // (ROCK-PROBE: the same calls in the same order, each timed)
+      const R = RPROBE, C = R.C; let t = performance.now();
+      if (coverRing) coverRing.update(); R.add(C.cRing, t); t = performance.now();
+      if (rockRing) rockRing.update(); R.add(C.rRing, t); t = performance.now();
+      if (grassField) grassField.update(); R.add(C.grass, t); t = performance.now();
+      if (lawnField) lawnField.update(); R.add(C.lawn, t); t = performance.now();
+      if (rockLayer) rockLayer.update(); R.add(C.rockL, t);
+    } else {
+      if (coverRing) coverRing.update();
+      if (rockRing) rockRing.update();
+      if (grassField) grassField.update();
+      if (lawnField) lawnField.update();
+      if (rockLayer) rockLayer.update();
+    }
     if (FRw) FRw.pop();
+    const tSt = RPROBE ? performance.now() : 0;
     if (standCards) standCards.update((isFinite(uCam.value.x) && (uCam.value.x || uCam.value.y || uCam.value.z)) ? [uCam.value.x, uCam.value.y, uCam.value.z] : cg);   // G2930: the eye (the fill's ring is the eye's too)
+    if (RPROBE) RPROBE.add(RPROBE.C.stand, tSt);
+    const tRm = RPROBE ? performance.now() : 0;
     if (rockMap) rockMap.update();   // the rocks' far tier follows the eye (rock_map.js)
+    if (RPROBE) RPROBE.add(RPROBE.C.rockMap, tRm);
     const gy = world.terrainH(cg[0], cg[2]);
     const agl = Math.max(0, cg[1] - gy);
     const reach = Math.min(agl / Math.max(SUN.y, SUN_MIN_Y), 520);
