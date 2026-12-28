@@ -2,3 +2,5 @@ job t28-5n (from * A0 REDS, release; WORKER-8, node only, own container, no help
 W8 start 2026-12-28T11:58:30Z; ref claude/ci/t28-5 7c93bf6f2986c31d368e6b66fef6790a13adee74; HEAD 7c93bf6f2986c31d368e6b66fef6790a13adee74; nproc 4; node v22.24.0
 cmd (worktree root): bash ci/t28-5/run.sh n "$PWD/out-t28-5n"; NO build (the built tree is the candidate); out copied to ci/t28-5n-out/ after every gate
 W8 screen: all 7 node only; ASSETS is named in ci/c28/box_c28.txt (the browser/GPU/timing box set) but its file launches no browser and holds no time limit (a file census, python optional), so it runs here
+W8 run.sh exit 0 at 2026-12-28T12:17:59Z
+W8 end 2026-12-28T12:17:59Z
