@@ -1,0 +1,25 @@
+  model: ok
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 978 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:cub: ok (178 s) [shard 0/3]
+  fly:cub: WP1 53 m of 150, +3.0 m
+  fly:cub: WP2 108 m of 195, -5.7 m
+  fly:cub: WP3 25 m of 150, -0.4 m
+  fly:cub: WP4 17 m of 150, -0.6 m
+  fly:cub: WP5 0 m of 150, +1.2 m
+  fly:cub: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 1018 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.43 m/s past); route 80-663 s, min 151 m agl, reversals 1.1/2.0
+  fly:dest: ok (211 s) [shard 0/3]
+  fly:cub/student: WP1 62 m of 150, +3.5 m
+  fly:cub/student: WP2 157 m of 249, -5.6 m
+  fly:cub/student: WP3 33 m of 150, +0.1 m
+  fly:cub/student: WP4 21 m of 150, -0.1 m
+  fly:cub/student: WP5 0 m of 150, +1.5 m
+  fly:cub/student: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 989 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.18 m/s past); route 80-669 s, min 151 m agl, reversals 53.5/45.0
+  persona:student: ok (283 s) [shard 0/3]
+ROUTE: 0 failure(s), 692 s [shard 0/3]
+GATE ROUTE: PASS
+SHARD 0/3: 3 of 8 heavy jobs
