@@ -35,3 +35,7 @@ GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release
 GATE DRAGPAUSE: PASS
 DRAGPAUSE PASS   339.2 s
 == line 9 start 09:14:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+   line 9 exit 0 09:23:27
+GATE DMGWALL: PASS
+DMGWALL   PASS   542.9 s
+== line 10 start 09:23:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
