@@ -1,0 +1,3 @@
+[+19s] garage: 20 programs, 30 links
+[+34s] rolled out: {"done":true,"wallS":15,"links":111,"trips":[{"kind":"gfworld","ms":425,"ran":["world:0","restore:0","town:0","parking:0","trees:0","weather:0","roads:0","ring:0","settle:0","images:0","upload:0","worldCompile:0","frames:0","craft:0"]},{"kind":"rollout","ms":17,"ran":["shedWarm:0"]}]}
+[+64s] counts {"garage":20,"all":127,"field":107,"fieldUsed":49,"garageUsedInFlight":1,"usedTotal":50}

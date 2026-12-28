@@ -3,3 +3,4 @@ ref claude/garage-ws808-programs-1 9cab303dc0e0ce7ff72a1399dec6cf723c41aec0, HEA
 start 2026-12-28T21:02:42Z; nproc 4; node v22.24.0
 command (repo root): bash ci/ws808-programs/run.sh ci/ws808-programs-1-out (no build: none asked)
 node-only: field_programs.js runs the page in node (no browser, no GPU)
+end 2026-12-28T21:04:01Z; run.sh exit 0
