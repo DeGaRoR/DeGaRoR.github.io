@@ -2,3 +2,4 @@ WORKER-6: SHA ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (want ceaa830eee250bc9bec
 cmd, from the repo root in a fresh shell: bash ci/c28/run.sh 3 "$PWD/out-c28-3"  (never build.js; nothing under flyDiy/ committed)
 all 56 gates node-only (FLOATCG new here: _page_node.js, a virtual clock; the timing-scan hits PARKED, PHYSPAGES, FREIGHT, OBSTACLE, SCENERYED, GARAGEFIRST judged on earlier runs); one lane, nothing beside it
 nproc 4, node v22.24.0, dmesg kills at start 0, start 2026-12-28T07:16:40Z
+run.sh exit 0; end 2026-12-28T10:13:41Z; dmesg kills now 0
