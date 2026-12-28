@@ -67,6 +67,13 @@ if (!process.env.POSEROLL_CHILD) {
     L.push('-- ' + w.tag + ' ' + w.name + ': the biggest owners over the ROLL (' + J.roll.n + ' pictures, ' + J.roll.moving + ' moving): flags/picture, KB/picture, verts, twice-in-a-picture');
     for (const o of J.owners.slice(0, 25)) L.push('   ' + o.owner + ' | ' + o.perPic.toFixed(2) + ' | ' + o.kbPerPic.toFixed(1) + ' KB | ' + o.verts + ' | ' + o.twice);
   }
+  for (const { w, J } of results) {
+    const c = J && J.census; if (!c) continue;
+    L.push('== DRAWS ' + w.tag + ' ' + w.name + ': ' + c.craftMain + ' craft draws in the colour renders, ' + c.craftShadow + ' in the shadow passes, ' + c.sceneMain + ' for the rest of the scene, ' + c.renders + ' renders');
+    L.push('   by top part: ' + c.tops.map(t => t.k + ' ' + t.n).join(', '));
+    L.push('   render:camera | top part | object | type | material | group or whole | draws | indices | userData keys');
+    for (const r of c.rows.slice(0, 60)) L.push('   ' + r.k + ' | ' + r.n + ' | ' + r.idx + ' | ' + r.ud);
+  }
   const txt = L.join('\n');
   fs.writeFileSync(path.join(OUT, 'summary.txt'), txt + '\n');
   console.log('\n' + txt);
@@ -101,7 +108,14 @@ if (!process.env.POSEROLL_CHILD) {
       wrap(T.Object3D.prototype, 'updateMatrix', () => { C.fr.upd++; });
       wrap(T.Object3D.prototype, 'updateMatrixWorld', () => { C.fr.updW++; });
       if (T.Skeleton) wrap(T.Skeleton.prototype, 'update', () => { C.fr.skel++; });
-      if (T.WebGLRenderer) wrap(T.WebGLRenderer.prototype, 'render', (r, a) => { C.fr.renders++; if (a[0] && a[0].isScene) C.scene = a[0]; });
+      if (T.WebGLRenderer) wrap(T.WebGLRenderer.prototype, 'render', (r, a) => { C.fr.renders++; if (a[0] && a[0].isScene) C.scene = a[0];
+        C.rIdx = (C.rIdx || 0) + 1; C.rCam = a[1] && (a[1].name || a[1].type);
+        // THE DRAW CENSUS (A0 28 Dec, WS-771): every renderBufferDirect of one picture, its object, material and pass
+        if (!r.__censusWrapped && typeof r.renderBufferDirect === 'function') { r.__censusWrapped = true; const o = r.renderBufferDirect;
+          r.renderBufferDirect = function (camera, scene, geometry, material, object, group) {
+            if (C.census) C.draws.push({ object, material, group, geometry, r: C.rIdx, cam: C.rCam,
+              shadow: !!(material && (material.isMeshDepthMaterial || material.isMeshDistanceMaterial || (object && (material === object.customDepthMaterial || material === object.customDistanceMaterial)))) });
+            return o.apply(this, arguments); }; } });
     };
     const { openPage } = require('../_page_node.js');
     const hooks = { afterScript(name, P) { hookThree(P.win); } };
@@ -117,6 +131,31 @@ if (!process.env.POSEROLL_CHILD) {
     await P.frames(20);
     const sim = FP.sim(), model = FP.model();
     if (FP.setManual) FP.setManual(true);
+    // THE DRAW CENSUS at the stand, one picture: every draw of an object under the aeroplane's group, by render (main / mirror
+    // ...), its top part under the group, its own name and type, its material and whether it draws a geometry group; the shadow
+    // passes' draws counted apart; the rest of the scene's draws by top object, for scale
+    const G = model && model.grp;
+    const inCraft = o => { for (let q = o; q; q = q.parent) if (q === G) return true; return false; };
+    const topOf = (o, root) => { let q = o; while (q && q.parent && q.parent !== root) q = q.parent; return q; };
+    C.draws = []; C.census = true; C.rIdx = 0; await P.frames(1); C.census = false;
+    const census = { all: C.draws.length, renders: C.rIdx, craftMain: 0, craftShadow: 0, sceneMain: 0, rows: [], scene: [] };
+    { const agg = new Map(), sc = new Map();
+      for (const d of C.draws) {
+        if (!d.object) continue;
+        const m = d.material || {}, v = d.group ? d.group.count : (d.geometry && d.geometry.index ? d.geometry.index.count : d.geometry && d.geometry.attributes && d.geometry.attributes.position ? d.geometry.attributes.position.count : 0);
+        if (!inCraft(d.object)) { if (d.shadow) continue; census.sceneMain++; const t = topOf(d.object, C.scene); const k = 'r' + d.r + ' | ' + ((t && (t.name || t.type)) || '?'); sc.set(k, (sc.get(k) || 0) + 1); continue; }
+        if (d.shadow) { census.craftShadow++; continue; }
+        census.craftMain++;
+        const t = topOf(d.object, G);
+        const k = ['r' + d.r + ':' + d.cam, (t && (t.name || t.type)) || '?', d.object.name || '(no name)', d.object.type, (m.name || m.type) + (m.transparent ? ' transparent' : ''), d.group ? 'group ' + (d.group.materialIndex != null ? d.group.materialIndex : '?') : 'whole'].join(' | ');
+        const a = agg.get(k) || { k, n: 0, idx: 0, ud: Object.keys(d.object.userData || {}).slice(0, 10).join(',') }; a.n++; a.idx += v; agg.set(k, a);
+      }
+      census.rows = Array.from(agg.values()).sort((x, y) => y.n - x.n);
+      census.scene = Array.from(sc.entries()).map(([k, n]) => ({ k, n })).sort((x, y) => y.n - x.n).slice(0, 25);
+      // by top part under the group (the coarse table)
+      const tops = new Map(); for (const r of census.rows) { const t = r.k.split(' | ')[1]; tops.set(t, (tops.get(t) || 0) + r.n); }
+      census.tops = Array.from(tops.entries()).map(([k, n]) => ({ k, n })).sort((x, y) => y.n - x.n); }
+    console.log('   census: ' + census.craftMain + ' craft draws (main + mirror), ' + census.craftShadow + ' craft shadow draws, ' + census.sceneMain + ' others, ' + census.renders + ' renders');
     // the owners: the model's rig lists (model.<key>[i] holding a BufferAttribute), else the mesh and its top ancestor
     const own = new Map();
     const isAttr = a => a && a.isBufferAttribute;
@@ -164,7 +203,7 @@ if (!process.env.POSEROLL_CHILD) {
     const rl = await phase(ROLL, () => { sim.ctl.thr = 1; ctlZero(); });
     const fps = 30, moving = rl.rows.filter(r => r.move * fps > 1);
     const out = { tag: TAG, file: FILE, name: process.env.POSEROLL_NAME, verts, gfx: W.GFX && W.GFX.get ? W.GFX.get('preset') : null, cam: FP.camModeNow ? String(FP.camModeNow()) : null,
-      stand: digest(st, st.rows), roll: digest(rl, moving.length ? moving : rl.rows), rows: { stand: st.rows, roll: rl.rows } };
+      stand: digest(st, st.rows), roll: digest(rl, moving.length ? moving : rl.rows), rows: { stand: st.rows, roll: rl.rows }, census };
     // the per-owner table over the roll (names for the rest: the mesh in the scene that holds it)
     const meshOf = new Map();
     const tr = (root) => root && root.traverse(o => { const g = o.geometry; if (!g || !g.attributes) return; let top = o; while (top.parent && top.parent.parent) top = top.parent;
