@@ -1,3 +1,5 @@
 A 04814d96b3d9ef380812b4b7466ef5a868516f76 | B 1fc58628b323750a75f076f70d204cfb82a11681 | C b5ecf50efcd3b067efbed75fc6ac65335707d56c | ci 6f281a49ff2a6685e0365c94b2ffadc9c375e1db
 A hash lines: 2
 A build exit 0
+B hash lines: 2
+B build exit 0
