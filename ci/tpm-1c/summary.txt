@@ -1,0 +1,1 @@
+RUNNING tpm-1c (started 10:57:58): claude/ci/tpm-1 fb6c07364, bash ci/tpm-1/run.sh c "/workspace/wt-job-tpm-1c/out-tpm-1c" as written, from the repo root, alone (one lane); out-tpm-1c/ copied to ci/tpm-1c-out/ (PNGs and JSONs included) and pushed after every gate
