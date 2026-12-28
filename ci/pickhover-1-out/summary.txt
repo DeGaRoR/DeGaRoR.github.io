@@ -1,1 +1,9 @@
-RUNNING pickhover-1 (WORKER-10, 06:00:55Z): HEAD f5c5dbc4bddba1431a2460ac204cac1ccfa16703
+RUNNING pickhover-1
+JOB pickhover-1
+HEAD f5c5dbc4bddba1431a2460ac204cac1ccfa16703
+node v22.24.0 nproc 4 start 2026-12-28T06:00:57Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+PICKHOVER | exit 0 | 0 s | GATE PICKHOVER: PASS;
+== FAIL rows, word for word
