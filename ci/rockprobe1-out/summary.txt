@@ -11,4 +11,5 @@ TREEHIT | exit 0 | 333 s | GATE TREEHIT: PASS;
 PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
 COVER | exit 0 | 57 s | GATE COVER: PASS;
 ASSETS | exit 0 | 23 s | GATE ASSETS: PASS;
+CITYHOST | exit 0 | 24 s | GATE CITYHOST: PASS;
 == FAIL rows, word for word
