@@ -1,0 +1,3 @@
+WORKER-6: SHA fa6c719ad79da69d821111f37e1c8d104acfb21c (want fa6c719ad79da69d821111f37e1c8d104acfb21c; claude/ci/stand-2b), a fresh detached worktree
+cmd, from the repo root: bash ci/stand1/run2b.sh "$PWD/ci/stand-2b-out"  (node only, not timing; its build never committed)
+start 2026-12-28T16:56:46Z
