@@ -1,2 +1,3 @@
 18:36:38 fresh detached worktree /workspace/wt-glarecock-1 HEAD cff750e2564b3d53ad6738d9d7ccc75c334a566d; out: claude/ci-results-glarecock-1, files under ci/glarecock-1-out/
 18:36:38 cmd from the root: bash ci/glarecock-1/run.sh "$PWD/out-glarecock-1" (read first with tools/perf/glare_cockpit.js: --strings = a stand-in rig, no browser; run.sh puts flyDiy back with git checkout; no PNG pushed)
+18:37:06 run.sh exit 0; tree after: 0 changed paths under flyDiy/ (0 = put back)
