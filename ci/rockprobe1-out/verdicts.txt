@@ -8,3 +8,4 @@ COVER | exit 0 | 57 s | GATE COVER: PASS;
 ASSETS | exit 0 | 23 s | GATE ASSETS: PASS;
 CITYHOST | exit 0 | 24 s | GATE CITYHOST: PASS;
 CLOCK | exit 0 | 11 s | GATE CLOCK: PASS;
+CLOUD | exit 0 | 1159 s | GATE CLOUD: PASS;
