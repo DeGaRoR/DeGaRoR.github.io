@@ -1,0 +1,7 @@
+sha: 5386ffa14a62c44a2c903f07d76de9f2c936a443
+out: claude/ci-results-deform-specs
+04:22:43 DERIVED done in truexg-2a master: '[run_gates] 24/41 jobs done · running POD 111 s, TAXICLEAR/0 3 s'
+04:23:00 fresh detached worktree /workspace/wt-deform-specs HEAD 5386ffa14a62c44a2c903f07d76de9f2c936a443
+04:23:00 cmd (from the worktree root): bash ci_tools/deform-ws681a/run_specs.sh   (read first: build, dump_specs.js -> ci/deform-specs/specs.json, git checkout -- flyDiy)
+04:23:05 run_specs.sh exit 0 5 s
+04:23:05 specs.json MISSING bytes, sha256 ; tree after: 1 changed paths

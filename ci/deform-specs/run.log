@@ -1,0 +1,26 @@
+DONE deform-specs
+HEAD 5386ffa14a parent 6963f27931
+build rc 0 04:23:04
+dump rc 1 04:23:04 Node.js v22.23.5
+node:internal/modules/cjs/loader:1433
+  throw err;
+  ^
+
+Error: Cannot find module 'tools/_load_build.js'
+Require stack:
+- /workspace/wt-deform-specs/ci_tools/deform-ws681a/dump_specs.js
+    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)
+    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)
+    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)
+    at Function._load (node:internal/modules/cjs/loader:1216:25)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at Object.<anonymous> (/workspace/wt-deform-specs/ci_tools/deform-ws681a/dump_specs.js:2:77)
+    at Module._compile (node:internal/modules/cjs/loader:1781:14)
+    at Object..js (node:internal/modules/cjs/loader:1913:10) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [ '/workspace/wt-deform-specs/ci_tools/deform-ws681a/dump_specs.js' ]
+}
+
+Node.js v22.23.5
