@@ -1,0 +1,7 @@
+RUNNING deform-perfrest-b
+JOB deform-perfrest-b
+HEAD 9db38c841c0ea5fb5abbefd87f662c58e00d1005
+node v22.23.5 nproc 4 start 2026-12-28T14:47:47Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
