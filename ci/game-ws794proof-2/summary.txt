@@ -1,0 +1,1 @@
+RUNNING game-ws794proof-2 (started 21:42:03): claude/game/ws794proof-2 1de0c95d6, bash ci/ws794proof-2/run.sh "/workspace/wt-job-game-ws794proof-2/out-ws794proof-2" as written, from the repo root, alone (one lane); out-game-ws794proof-2/ copied to ci/ws794proof-2-out/ (PNGs and JSONs included) and pushed after every gate
