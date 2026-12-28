@@ -656,13 +656,24 @@
   // where it is. Only a material with userData.uGH compiles it (the field's two), a program of its own ('-gh')
   const GRASS_HOLD_FS = '{ float _gl = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722)); vec3 _gt = mix(vec3(0.60, 1.0, 0.24), vec3(1.12, 1.0, 0.28), uGH.y); _gt *= _gl / dot(_gt, vec3(0.2126, 0.7152, 0.0722));\n' +
     '  float _gn = smoothstep(0.65, 1.0, max(diffuseColor.r, diffuseColor.b) / max(diffuseColor.g, 1e-4)); diffuseColor.rgb = mix(diffuseColor.rgb, _gt, uGH.x * mix(0.35, 1.0, _gn)); }';
+  // WS-798 THE FOOT (the user 28 Dec: "The grass now seems a lot darker than the ground it stands on, especially during the day ... That should
+  // somehow fade into the ground"): the field's grass (the materials with uGH) takes, at its root, uGFoot.x of the ground's own colour and light,
+  // fading linearly to nothing at uGFoot.y of the tuft's top (uRoot.z). Its colour: the dark root (VEG-ROOT) and the hold toward green / yellow
+  // (VEG-LOOK) are undone by that share - the tuft's albedo there is the texel x the ground's colour, the field's own match (cover_ring tintMean);
+  // its light: the normal goes that share toward up, as the ground's. Above y, and everywhere at x 0 (the default), the picture is today's to
+  // the byte (mix(a, b, 0) = a; x 1 = x). One varying, no texture, no pass. Live: TREE_LEAF.grassFoot (the plant desk's two foot dials)
+  const FOOT_VS = 'vFoot = clamp(1.0 - position.y / max(uRoot.z * uGFoot.y, 1e-4), 0.0, 1.0) * uGFoot.x;';
+  const FOOT_ROOT_FS = 'diffuseColor.rgb *= mix(min(vRoot, 1.0), 1.0, vFoot);';
+  const FOOT_HOLD_FS = GRASS_HOLD_FS.replace('uGH.x * mix(0.35, 1.0, _gn)', 'uGH.x * mix(0.35, 1.0, _gn) * (1.0 - vFoot)');
+  const FOOT_LIGHT_FS = 'if (vFoot > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), vFoot)); nonPerturbedNormal = normal; }';
+  if (FOOT_HOLD_FS === GRASS_HOLD_FS) console.error('WS-798: the hold did not take the foot');
   const fadeInject = (sh, set, mat) => {
     const F = set || FADE_GLOBAL;
     sh.uniforms.uRoot = (mat && mat.userData.uRoot) || U_ROOT_OFF;
     sh.uniforms.uRootFloor = (mat && mat.userData.uRootFloor) || U_ROOT_FLOOR;
-    const gh = mat && mat.userData.uGH; if (gh) sh.uniforms.uGH = gh;
-    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + ROOT_FS).replace('#include <color_fragment>', '#include <color_fragment>\n' + (gh ? GRASS_HOLD_FS + '\n' : '') + ROOT_FLOOR_FS);
-      if (gh) fs = declOnce(fs, 'uniform vec2 uGH;');
+    const gh = mat && mat.userData.uGH; if (gh) { sh.uniforms.uGH = gh; sh.uniforms.uGFoot = U_GFOOT; }
+    { let fs = sh.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n' + (gh ? FOOT_ROOT_FS : ROOT_FS)).replace('#include <color_fragment>', '#include <color_fragment>\n' + (gh ? FOOT_HOLD_FS + '\n' : '') + ROOT_FLOOR_FS);
+      if (gh) { fs = fs.replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>\n' + FOOT_LIGHT_FS); fs = declOnce(fs, 'uniform vec2 uGH;'); fs = declOnce(fs, 'uniform vec4 uGFoot; varying float vFoot;'); }
       fs = declOnce(fs, 'uniform float uRootFloor;');
       sh.fragmentShader = declOnce(fs, 'varying float vRoot;'); }
     sh.uniforms.uFadeNear = F.near; sh.uniforms.uFadeReach = F.reach; sh.uniforms.uFadeTaper = F.taper; sh.uniforms.uFadeAgl = F.agl;
@@ -680,6 +691,7 @@
     vs = swayOnce(vs);
     vs = declOnce(vs, SWAY_DECL);
     vs = declOnce(vs, 'uniform vec4 uRoot; varying float vRoot;');
+    if (gh) { vs = vs.replace('#include <begin_vertex>', '#include <begin_vertex>\n' + FOOT_VS); vs = declOnce(vs, 'uniform vec4 uGFoot; varying float vFoot;'); }   // (WS-798 the foot)
     vs = declOnce(vs, 'uniform float uFadeNear, uFadeReach, uFadeTaper, uFadeAgl, uUp, uFadeBand, uFadeNow, uFadeGrow, uFadeSize, uFadeHRef, uFadeSizeMax;');
     vs = declOnce(vs, 'uniform vec3 uFadeWide;');
     vs = declOnce(vs, '#ifdef USE_INSTANCING\nattribute float aBorn;\n#endif');
@@ -775,9 +787,18 @@
   const U_TONE1 = { value: V4(1, 0, 1, 0) }, U_GTONE = { value: V4(0.99, 0.01, 1, 0) };
   for (const k in PLANT) PLANT[k].tone = { value: V4(1, 0, 1, 0) };
   PLANT.shrub.tone.value.set(1.06, 0, 1, 0);   // (the user's look, above)
+  // WS-798 (above FOOT_VS): the foot - x the share of the ground's colour and light at the root (0 = today), y up to which share of the tuft's top
+  const U_GFOOT = { value: V4(0, 0.35, 0, 0) };
+  // WS-798 THE DAYLIGHT MATCH: the grass's diffuse light x (1 + U_GDAYK x w), w = smoothstep over the sun's elevation from DAY_EL[0] (nothing at or
+  // under it: the low-sun look the user tuned, 26 Dec, untouched) to DAY_EL[1] (all of it) - the sun read from DAY_CLOCK four times a second.
+  // 0 = today to the byte (x 1.0). Live: TREE_LEAF.grassDay (the plant desk's daylight dial); TREE_LEAF.grassDayW() the weight now
+  const U_GDAYK = { value: 0 }, DAY_EL = [20, 50]; let dayAt = -1e9, dayW = 0;
+  const dayWeight = () => { const t = performance.now(); if (t - dayAt > 250) { dayAt = t; let el = 0; try { el = window.DAY_CLOCK.day().sunEl; } catch (e) {}
+    const x = Math.max(0, Math.min(1, (el - DAY_EL[0]) / (DAY_EL[1] - DAY_EL[0]))); dayW = x * x * (3 - 2 * x); } return dayW; };
+  const U_GDAY = { get value() { return U_GDAYK.value !== 0 ? 1 + U_GDAYK.value * dayWeight() : 1; } };
   for (const k in PLANT) { const P = PLANT[k]; P.wrap = { get value() { return U_WRAP.value * P.wrapK.value; } }; P.sss = { get value() { return U_SSS.value * (P.sssK.value >= 0 ? P.sssK.value : P.wrapK.value); } }; }
   const GSPEC_FS = 'reflectedLight.directSpecular *= uGSpec; reflectedLight.indirectSpecular *= uGSpec;\n#if NUM_DIR_LIGHTS > 0\nif (uGBack > 0.0) { float _gb = max(0.0, dot(-geometryViewDir, normalize(directionalLights[0].direction))); reflectedLight.directDiffuse *= 1.0 - uGBack * _gb * _gb; }\n#endif\n' +
-    '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * uGTone.x; reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
+    '{ vec3 _tw = vec3(1.0 + 0.15 * uGTone.y, 1.0, 1.0 - 0.15 * uGTone.y) * (uGTone.x * uGDay); reflectedLight.directDiffuse *= _tw; reflectedLight.indirectDiffuse *= _tw;\n' +
     '  if (uGTone.z != 1.0) { const vec3 _lw = vec3(0.2126, 0.7152, 0.0722); reflectedLight.directDiffuse = mix(vec3(dot(reflectedLight.directDiffuse, _lw)), reflectedLight.directDiffuse, uGTone.z);\n' +
     '    reflectedLight.indirectDiffuse = mix(vec3(dot(reflectedLight.indirectDiffuse, _lw)), reflectedLight.indirectDiffuse, uGTone.z); } }';   // (PLANT-DESK tone)
   const GROUND_FS = 'if (uGround > 0.0) { normal = normalize(mix(normal, normalize((viewMatrix * vec4(0.0, 1.0, 0.0, 0.0)).xyz), uGround)); nonPerturbedNormal = normal; }';
@@ -818,7 +839,7 @@
       { const cov = isLeaf && kind === 'cover';   // (GRASS-GROUND: a cover plant's own share of the ground's light)
         const PL = isLeaf && !cov ? PLANT[kind === 'shrub' ? 'shrub' : (kind || 'tree') === 'tree' ? 'tree' : ''] : null;   // (PLANT-SPEC)
         sh.uniforms.uWrap = cov ? U_WRAP_COVER : PL ? PL.wrap : U_WRAP; sh.uniforms.uSSS = cov ? U_SSS_COVER : PL ? PL.sss : U_SSS; sh.uniforms.uGround = cov ? U_GGROUND : U_GZERO;
-        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? U_GTONE : PL ? PL.tone : U_TONE1; }
+        sh.uniforms.uGSpec = cov ? U_GSPEC : PL ? PL.spec : U_ONE; sh.uniforms.uGBack = cov ? U_GBACK : PL ? PL.back : U_GZERO; sh.uniforms.uGTone = cov ? U_GTONE : PL ? PL.tone : U_TONE1; sh.uniforms.uGDay = cov ? U_GDAY : U_ONE; }
       sh.uniforms.uSSSP = U_SSSP; sh.uniforms.uAoBake = U_AO; sh.uniforms.uBark = U_BARK;
       sh.uniforms.uBakeAlb = U_BAKEALB;
       sh.uniforms.uHue = mat.userData.uHue; sh.uniforms.uSat = mat.userData.uSat;
@@ -841,7 +862,7 @@
       // comes from the renderer's prefix; undefining it here, before the
       // chunk that reads it, is the material's own choice.
       sh.fragmentShader = '#ifdef SHADOWMAP_TYPE_PCF_SOFT\n#undef SHADOWMAP_TYPE_PCF_SOFT\n#define SHADOWMAP_TYPE_PCF\n#endif\n' +
-        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack;\nuniform vec4 uGTone;\n' +
+        'uniform float uLeaf, uWrap, uSSS, uSSSP, uAoBake, uBakeAlb, uGround, uGSpec, uGBack, uGDay;\nuniform vec4 uGTone;\n' +
         'uniform float uHue, uSat, uLight, uCut, uSharp, uFlat, uFlatMean, uCrownN;\nuniform vec4 uSoft;\nuniform vec3 uBark;\nvarying float vAoV;\n' + (isLeaf ? 'varying vec3 vCrownV;\n' : '') +
         sh.fragmentShader
           .replace('#include <map_fragment>',
@@ -883,7 +904,7 @@
     rigidKinds: RIGID_KINDS,   // the kinds that never sway (GATE SWAY 5)
     swayGlsl: SWAY_DECL,   // the one sway law (LOOK-1, 2 Dec): the impostor cards call treeSway with the same foot and height
     swayMark: SWAY_MARK,
-    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
+    grassGround: U_GGROUND, grassSpec: U_GSPEC, grassWrapK: U_GWRAPK, grassBack: U_GBACK, grassSSSK: U_GSSSK, grassTone: U_GTONE, grassFoot: U_GFOOT, grassDay: U_GDAYK, grassDayW: dayWeight, plant: PLANT, noSpec: NOSPEC,   // GRASS-SPEC (above U_GSPEC)   // GRASS-GROUND's dial (live: TREE_LEAF.grassGround.value; 0 = the grass in the trees' light, as before)
     rootFloor: U_ROOT_FLOOR, rootFloorFs: ROOT_FLOOR_FS,   // WS-064: the root's floor (live: TREE_LEAF.rootFloor.value; 0 = before)
     // the ring's fade (G454.13): the hook and the four dials, shared by every faded material
     wideMat: (THREE, base, n) => { const U = base.userData, url = ((typeof FLYDIY_ASSET_BASE !== 'undefined') ? FLYDIY_ASSET_BASE : '') + 'media/tex/trees/' + (GRASS_WIDE[n] || GRASS_WIDE[3]);
