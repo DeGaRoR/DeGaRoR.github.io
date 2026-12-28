@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T14:25:37Z (UTC)
+- updated: 2026-12-28T14:33:21Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T14:25:37Z drawcut1-b ended; standing by
+- running: crash-1 (Engines, a timing measurement, ALONE)
+- last progress: 2026-12-28T14:33:21Z drawcut1-b DONE; crash-1 starts
 
 ## Queue (in order)
-RUNNING: drawcut1-b (* A0 REDS, BRUTUS-5 tree 1, wanted by 16:30Z: 9a23ac307, COMMITHYGIENE + build + 7 gates alone) -> World-rocks round 5 waits for it, if it comes -> then STANDING BY for A0's next job.
+RUNNING: crash-1 (* A0 REDS for Engines: e2a5af5e4b, live vs WS-681 LEAN 00b93f32f8, the C172 and DC-3 dives A B A B, ALONE, ~30-60 min; a measurement, no verdict) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -155,6 +155,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - glare3 (* A0 REDS, RELEASE): DONE ALL PASS 13:20Z 28 Dec on b11ca059e: COMMITHYGIENE PASS, build 0, GLARESEAT PASS (1027 s), --nopage selftest exit 0 -> claude/ci-results-glare3
 - plantslice-3 (* A0 REDS): DONE 13:39Z 28 Dec on df92f28c5: COMMITHYGIENE PASS, build 0, COVERBLOCKS FAIL (1): row 9 lawn 'the sliced cells wait no longer than the whole ones' (whole 1561.5 ms, sliced 4091.4 ms) - a row on the REAL clock (no look/tick), so TIMING-SENSITIVE: noted, to read again on the test box -> claude/ci-results-plantslice-3
 - plantslice-4 (* A0 REDS): DONE 13:58Z 28 Dec on 3f418c7e3: COMMITHYGIENE PASS, build 0, COVERBLOCKS FAIL (1): the same row 9 lawn (whole 1661.8 ms, sliced 5360.1 ms; pictures cut 0), a real-clock row, TIMING-SENSITIVE: noted -> claude/ci-results-plantslice-4
+- drawcut1-b (* A0 REDS, BRUTUS-5 tree 1): DONE 14:32Z 28 Dec on 9a23ac307: COMMITHYGIENE, BOOT, UISMOKE, PROGRAMS, FLOWNBAKE, DMGWRECK, BENCH PASS; DMGSCAR FAIL (2 of 111, the same two wheel drops) -> claude/ci-results-drawcut1-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
