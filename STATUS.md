@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T14:31:27Z (UTC)
+- updated: 2026-12-28T14:42:17Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: savecyc-1-3 sub-shard 33/36, then shard 4. Free for a priority job (savecyc pauses on REDS's word).
@@ -65,6 +65,7 @@
 
 ## Running
 - savecyc-1-3: the full re-run STOPPED 14:30:08Z (REDS: replaced by a sub-shard) at 8 of 18 cards, pushed (626082e22) as res_rerun2/. Now the missing card: sub-shard 33 of 36 on 3a17143c9e, fresh worktree, since 14:31:06Z (~35 min) -> ci/savecyc-1-3/sub_33of36/; then summary.txt = the paused run's 17 cards + the sub-shard's card.
+- then liftoff-1 (from * A0 REDS, for Pilot): 2f1578edfc, bash ci/liftoff-1/run.sh (build, --selftest, LIFTOFF --jobs=1 8 shards, --show --compare table) -> ci/liftoff-1-out/ on claude/ci-results-liftoff-1, ~30-45 min.
 - then savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4.
 ## Queue (in order)
 - (empty)
