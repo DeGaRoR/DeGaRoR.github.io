@@ -14,3 +14,4 @@ PASS 4 RUN: the aeroplane moved 52.71 m (> 5: the reads are of a flight, not of 
 PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages held over 1 -> 2 flights, 1 refused (>= 1)
 PASS 6c STAND-PROBE MUTANT: this source answers stand null unasked and its counts asked; on by default it answers its counts unasked - 6b would be red
 GATE SIMWORKER-FLOAT: PASS
+STOPPED by WORKER-5 at 20:17:15Z on A0 REDS' order (standprobe-3 supersedes it): the straight SIMWORKER-FLOAT ran whole (GATE SIMWORKER-FLOAT: PASS above); the run_gates --only=SIMWORKER-FLOAT step was stopped mid-run, no verdict from it (rg.log as it was)
