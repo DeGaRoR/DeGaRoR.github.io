@@ -1,7 +1,10 @@
-RUNNING firstseed-4f
+DONE ALL PASS firstseed-4f
 JOB firstseed-4f
 HEAD 51146d404a3dbfbdbe2ec8cc3eb67c361d72fe13
 node v22.23.5 nproc 4 start 2026-12-28T18:15:50Z
+end 2026-12-28T18:20:22Z
 == verdicts
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 268 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
