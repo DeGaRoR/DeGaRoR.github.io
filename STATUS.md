@@ -1,14 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T21:56:42Z (UTC)
+- updated: 2026-12-28T23:04:50Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - savecyc-1-6 (from * A0 REDS): RUNNING again since 21:1xZ (resumed after liftoff-13s-c; 7 of ~17 cards were done); then ws785-7, scuffpool-1a, ws785-2b
-- last progress: 21:56Z: t29b-5 (A0's release count) armed for the moment savecyc-1-6 ends (~22:4xZ); ~3.2 h, well before 06:30Z; then ws785-7, scuffpool-1a, ws785-2b
+- running job: - t29b-5 (from * A0 REDS, THE RELEASE COUNT): RUNNING since 23:0xZ on 3da136bf9 (line 2 of 17 done; ~3.2 h, so ~02:1xZ, before the 06:30Z limit); pushed after every line to ci/t29b-5-out/ on claude/ci-results-t29b-count
+- last progress: 23:04Z: savecyc-1-6 DONE @ 696f402c9 (17/17 STABLE); t29b-5 started 23:0xZ (A0's 01:30Z start limit met); then ws785-7, scuffpool-1a, ws785-2b
 - queue: A0's order of 20:1xZ (W8's reading: savecyc-1's shard 6 - frozen since 18:0xZ - finishes right after the running liftoff shards, then the rest in A0's order):
-2. savecyc-1-6 (from * A0 REDS): RUNNING again since 21:1xZ (resumed after liftoff; ~10 cards, ~1.7 h); then savecyc is done (shard 5 DONE @ 07a724712)
-2b. t29b-5 (from * A0 REDS, THE RELEASE COUNT, head of the queue after savecyc-1-6): bash ci/t29b/run.sh 5 on claude/ci/t29b-count 3da136bf9 (builds its sources; 56 gates + DERIVED 8, ~3.2 h; TREESHEETS, SPLAT SKIPPED-BROWSER); out ci/t29b-5-out/ on the SHARED branch claude/ci-results-t29b-count (built on its tip each push, others' folders kept); must end by 06:30Z
+2b. t29b-5 [RUNNING since 23:0xZ, ~3.2 h -> ~02:1xZ] (from * A0 REDS, THE RELEASE COUNT, head of the queue after savecyc-1-6): bash ci/t29b/run.sh 5 on claude/ci/t29b-count 3da136bf9 (builds its sources; 56 gates + DERIVED 8, ~3.2 h; TREESHEETS, SPLAT SKIPPED-BROWSER); out ci/t29b-5-out/ on the SHARED branch claude/ci-results-t29b-count (built on its tip each push, others' folders kept); must end by 06:30Z
 3. ws785-7 (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
 4. scuffpool-1a (from * A0 REDS): 22 gates on claude/ci/scuffpool-1a f1848304a; out claude/ci-results-scuffpool-1a; DMGSCUFF SKIPPED-TIMING (it fails on wall-clock limits)
 5. ws785-2b (from * A0 REDS, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e - stopped twice for A0's earlier jobs (@ acf623eef, @ 87845a222); RERUN FROM THE START
@@ -163,6 +162,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - liftoff-9s-c (from * A0 REDS): DROPPED by A0 before it started (replaced by liftoff-13s-c); nothing ran
 - ws652-3h-w8 (from * Planes · seaplanes): DROPPED by A0 before it started (moved to W3); nothing ran
 - liftoff-13s-c (from * A0 REDS, A0's FIRST) DONE 21:1xZ @ 998ef36b8 on 3c0b662bb: GATE LIFTOFF shards 12-17 of 24 - 12 FAIL (2), 13 PASS, 14 FAIL (5), 15 PASS, 16 FAIL (9), 17 FAIL (7); build 0
+- savecyc-1-6 (from * A0 REDS) DONE 23:0xZ @ 696f402c9 on 3a17143c9: 17 of 17 cards, every fus STABLE (17), every cowl STABLE (4), no error (frozen at times by SIGSTOP for A0's priority jobs, resumed each time, nothing lost). savecyc-1 shards 5 and 6 both DONE
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
