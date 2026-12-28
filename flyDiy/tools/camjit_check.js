@@ -15,7 +15,33 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), OUT = arg('out'), N = +arg('n', 600), ATS = String(arg('at', 'home')).split(',').filter(Boolean).slice(0, 1), WIND = +arg('wind', 0), FLY = arg('fly', '0') === '1';   // ONE site a process
+const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), OUT = arg('out'), N = +arg('n', 600), ATS = String(arg('at', 'home')).split(',').filter(Boolean).slice(0, 1), WIND = +arg('wind', 0), FLY = arg('fly', '0') === '1', SCAN = arg('scan', '0') === '1';   // ONE site a process
+// --scan=1 (WS-794's rule row, GATE WORLDORIGIN): after the settle, every VISIBLE Mesh / InstancedMesh / BatchedMesh / Line /
+// Points in the world scene (WORLD.scene, + FLIGHT_PROBE.scene if another): its REACH = the farthest vertex from its OWN origin
+// (object space, exact over the position attribute) + the farthest instance / batch translation. A mesh that draws a vertex
+// R m from its origin rounds it to f32's step at R (R >= 2048 m: >= 0.24 mm). Grouped by a key: the material's
+// userData.progOwner, else the object's name up to its first ':' or '#', else its type
+function reachScan(W, FP) {
+  const t0 = Date.now(), G = new Map(), seenGeo = new Map();
+  const geoReach = g => { if (seenGeo.has(g)) return seenGeo.get(g); const a = g.attributes && g.attributes.position; let m = 0;
+    if (a) { const n = a.count; for (let i = 0; i < n; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), d = x * x + y * y + z * z; if (d > m) m = d; } }
+    m = Math.sqrt(m); seenGeo.set(g, m); return m; };
+  const keyOf = o => { const mt = Array.isArray(o.material) ? o.material[0] : o.material, po = mt && mt.userData && mt.userData.progOwner;
+    if (po) return String(po); const nm = String(o.name || '').split(/[:#]/)[0].replace(/\d+$/, ''); return nm || o.type; };
+  const scenes = []; try { if (W.WORLD && W.WORLD.scene) scenes.push(W.WORLD.scene); } catch (e) {}
+  try { const s = FP.scene && FP.scene(); if (s && !scenes.includes(s)) scenes.push(s); } catch (e) {}
+  for (const sc of scenes) sc.traverseVisible(o => {
+    if (!(o.isMesh || o.isLine || o.isPoints) || !o.geometry) return;
+    const gr = geoReach(o.geometry); let ir = 0, n = 1;
+    if (o.isInstancedMesh && o.instanceMatrix) { const A = o.instanceMatrix.array; n = o.count; for (let i = 0; i < n; i++) { const j = i * 16, d = Math.hypot(A[j + 12], A[j + 13], A[j + 14]); if (d > ir) ir = d; } }
+    else if (o.isBatchedMesh && o.getMatrixAt) { const II = o._instanceInfo || [], M = new (o.matrix.constructor)(); n = 0;
+      for (let i = 0; i < II.length; i++) { if (II[i] && II[i].active === false) continue; o.getMatrixAt(i, M); const e = M.elements, d = Math.hypot(e[12], e[13], e[14]); if (d > ir) ir = d; n++; } }
+    const k = keyOf(o), r = gr + ir, E = G.get(k) || { key: k, kind: o.isBatchedMesh ? 'batched' : o.isInstancedMesh ? 'instanced' : o.isPoints ? 'points' : o.isLine ? 'line' : 'mesh', objects: 0, items: 0, reach: 0, geoReach: 0, instReach: 0, worst: '' };
+    E.objects++; E.items += n; if (r > E.reach) { E.reach = r; E.worst = String(o.name || '').slice(0, 60); } E.geoReach = Math.max(E.geoReach, gr); E.instReach = Math.max(E.instReach, ir); G.set(k, E);
+  });
+  const rows = [...G.values()].map(E => Object.assign(E, { reach: Math.round(E.reach), geoReach: Math.round(E.geoReach), instReach: Math.round(E.instReach) })).sort((a, b) => b.reach - a.reach);
+  return { scenes: scenes.length, ms: Date.now() - t0, rows };
+}
 const f = Math.fround;
 const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null;
   const r = v => v == null ? null : +v.toPrecision(3); return { med: r(q(0.5)), p95: r(q(0.95)), max: r(s.length ? s[s.length - 1] : null), n: s.length }; };
@@ -50,6 +76,7 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       else { let w = 0; for (; w < 7200 && phase() !== 'ROLL'; w++) await P.frames(1); S.waitRoll = w; S.phase0 = phase(); }
       const c0 = sim.cgPos(); S.cg = [+c0[0].toFixed(1), +c0[1].toFixed(1), +c0[2].toFixed(1)]; S.fromOrigin = Math.round(Math.hypot(c0[0], c0[2]));
       S.mode = FP.camModeNow ? FP.camModeNow() : null;
+      if (SCAN) S.reach = reachScan(W, FP);
       // fixed ground points ahead of the eye
       cam.updateMatrixWorld(true);
       const e0 = cam.position.clone(), fw = [0, 0, -1]; { const q = cam.quaternion; const v = new (cam.position.constructor)(0, 0, -1).applyQuaternion(q); fw[0] = v.x; fw[2] = v.z; }
