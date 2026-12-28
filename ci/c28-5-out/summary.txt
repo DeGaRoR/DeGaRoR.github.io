@@ -41,3 +41,7 @@ GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 1
 GATE DMGFALL: PASS
 DMGFALL   PASS   166.2 s
 == line 9 start 09:13:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+   line 9 exit 0 09:14:34
+GATE PILOTACT: PASS
+PILOTACT  PASS    88.0 s
+== line 10 start 09:14:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
