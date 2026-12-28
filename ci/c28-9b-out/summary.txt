@@ -28,3 +28,22 @@ REF       PASS     0.6 s
 PARKING   PASS     6.2 s
 GENPAIRS  PASS     1.1 s
 == line 3 start 11:57:19: for n in 26; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 3 exit 0 12:01:15
+## DERIVED list:26
+GATE DERIVED: PASS
+## exit 0
+== per gate (c28-9b, 12:01:15)
+COWL PASS       1 PASS;
+KNIFE PASS       1 PASS;
+PICHEAL PASS       1 PASS;      1 every way a plane picture goes missing, closed or said (one 'thumb' log line);
+PARKING PASS       1 PASS;
+TIPROW PASS       1 PASS;
+GENPAIRS PASS       1 PASS;
+WINGSPLIT PASS       1 PASS;
+REF PASS       1 PASS;
+RAIN PASS       1 PASS;
+BUGPILL PASS       1 PASS;
+WORLDRAIL PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:26 PASS
+REDS C28 9b DONE 12:01:15: PASS 11 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
