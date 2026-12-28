@@ -17594,9 +17594,27 @@
   }
   if (typeof window !== 'undefined') window.CERT_STATE = () => ({ last: certLast, pending: !!certJob, cached: certCache.size, held: certHeld, holds: certHolds, heldMs: Math.round(certHeldMs),
     stamped: !!(sim && typeof sim.cert === 'function' && sim.cert()) });
+  // WS-804 (A0 28 Dec, "In the Lab, Roll out always either starts or says why not"): THE ROLL-OUT THAT DOES NOT GO SAYS WHY.
+  // The HP's Lab, first visit: Go pressed, nothing for 190 s, not a word - every early return on the way out was silent.
+  // goSay puts the reason up in the game's words: on a phone page the test flight's own hand-off box (phoneFlyNote 'bad',
+  // its OK button), elsewhere a plate over the garage's foot (#goSay, editor.css), gone after 7 s or a click.
+  // window.FLYDIY_GO_SAID: the last one said ({ why, text, at }), for GATE GOSAY
+  function goSay(why, text) {
+    try { window.FLYDIY_GO_SAID = { why, text, at: Date.now() }; } catch (e) {}
+    try { console.info('flyDiy: roll out did not go (' + why + ') - ' + text); } catch (e) {}
+    if (typeof document === 'undefined' || !document.body) return;
+    if (document.documentElement && document.documentElement.classList.contains('phone') && $('phFlyGo')) { phoneFlyNote('bad', text); return; }
+    let el = $('goSay');
+    if (!el) { el = document.createElement('div'); el.id = 'goSay'; el.setAttribute('role', 'status'); el.hidden = true;
+      el.addEventListener('click', () => { el.hidden = true; }); document.body.appendChild(el); }
+    el.textContent = text; el.hidden = false;
+    clearTimeout(goSay.t); goSay.t = setTimeout(() => { el.hidden = true; }, 7000);
+  }
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
-    if (GARAGE_ONLY) return;           // G2100: the phone garage has no world to roll out into
-    if (STAND_EMPTY && inGarage) return;   // EMPTY-STAND: nothing on the stand to roll out (the card says what fills it)
+    // G2100: the phone garage has no world to roll out into - its way out is the test flight's hand-off (WS-804: that, not nothing)
+    if (GARAGE_ONLY) { if (!(typeof phoneFlyAsk === 'function' && phoneFlyAsk())) goSay('garage-only', 'This garage has no field of its own: the test flight takes the aeroplane out.'); return; }
+    // EMPTY-STAND: nothing on the stand to roll out (the card says what fills it; WS-804: and so does the press)
+    if (STAND_EMPTY && inGarage) { goSay('stand-empty', 'There is no aeroplane on the stand to roll out. Put one on it first.'); return; }
     if (brokenRollRefused()) return;                 // WEAR-PRICE: a broken airframe is grounded until repaired
     if (CAREER_DEV && routesRollRefused()) return;   // G3260 (ROUTES): a plane on a route never rolls out
     if (CAREER_DEV) { careerSignNow(); careerCertWarn(); }   // CERT-GATES: the bench signs; an uncertified job is said
@@ -17609,7 +17627,7 @@
     // (?boot=garagefirst) Go while the world loads behind the garage: join it (gfJoin), then come back here; Go before it began:
     // the roll-out's own screen loads the world, as a first roll-out always could
     if (LAB.gf) { const G = LAB.gfS;
-      if (G.joining) return;
+      if (G.joining) { goSay('joining', 'The aeroplane is already on its way out: the field is still being made.'); return; }
       if (!G.running && !G.done && G.armed && GF_BOOT) gfRun();   // (24 Nov: Go inside the run's start delay BEGINS it - the old path froze the garage 28 s and never linked the crash's programs)
       if (G.running) { gfJoin(() => rollOut(after, sync)); return; }
       if (!G.done) { G.done = true; G.why = 'Go before the background load began'; } }
@@ -19403,7 +19421,7 @@
     // rolled out under it (the garage chain superseded before 'first light': no loop, nothing drawn). #edRoll calls this same
     // handler; the setup screen's own Fly is #bootFly
     if (typeof BOOT !== 'undefined' && BOOT.state && BOOT.state !== 'gone') return;
-    if (rollHold) return;
+    if (rollHold) { goSay('roll-hold', 'The aeroplane is already on its way out: a moment.'); return; }   // WS-804: said, not silent
     if (CRW.after) { crowdStop(true); return; }   // G2970: a press while the passengers board seats them all and starts
     // G700: ...AND AFTER A LANDING IT FLIES ON FROM WHERE THE AEROPLANE STANDS (the playtest: "Fly on" reloaded -
     // fullReset put it back on the departure stand). An arrival at the destination chains the next leg in place,
@@ -19432,7 +19450,9 @@
       // rolling out, and it runs whether or not the panel happens to be open,
       // because the panel is a view and the design is not.
       storeStart = null;                          // G2690: the garage's own Fly is the floor's (today's roll-out)
-      rollOut(() => crowdThen(() => { started = true; }), true);   // the sim starts when the screen has lifted, not under it (G680: the sync inside it); G2970: and the passengers are aboard
+      // WS-804: a throw on the way out (it reached only the console) says so on the page
+      try { rollOut(() => crowdThen(() => { started = true; }), true); }   // the sim starts when the screen has lifted, not under it (G680: the sync inside it); G2970: and the passengers are aboard
+      catch (e) { console.error('roll out:', e); goSay('error', 'The aeroplane could not roll out (' + String((e && e.message) || e).slice(0, 80) + '). Try again, or reload the page.'); }
       return;
     }
     started = true;

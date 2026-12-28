@@ -40,8 +40,9 @@
    NEW-PLANE: and the full-screen new-aeroplane chooser (#npWrap, new_plane.js, body-level).
    FLEET: and the full-screen fleet (#flWrap, fleet_screen.js, body-level).
    START-CHOOSER: and the start sheet (#scSheet, start_chooser.js, body-level).
-   PHONE-TESTFLIGHT-UX: and the phone's test-flight hand-off (#phFlyGo, body.html, body-level; phone.css lays it out). */
-:is(#wsUI, #edView, #mapScreen, #hsStore, #stIntro, #stCard, #gDrop, #stTim, #welcome, #stSkip, #gmPanel, #edPopCard, #npWrap, #flWrap, #scSheet, #gEmptyCard, #phFlyGo) {
+   PHONE-TESTFLIGHT-UX: and the phone's test-flight hand-off (#phFlyGo, body.html, body-level; phone.css lays it out).
+   WS-804: and the roll-out's refusal plate (#goSay, app.js goSay, body-level). */
+:is(#wsUI, #edView, #mapScreen, #hsStore, #stIntro, #stCard, #gDrop, #stTim, #welcome, #stSkip, #gmPanel, #edPopCard, #npWrap, #flWrap, #scSheet, #gEmptyCard, #phFlyGo, #goSay) {
   --ed-panel:#201d1a; --ed-board:#1a1815;
   --ed-plate:rgba(32,29,26,.94);
   --ed-ink:#f4efe6; --ed-dim:#c0b8ac; --ed-faint:#97907f;
@@ -2526,3 +2527,9 @@ body.edGuided #edOpts, body.edGuided #edRows .dfInline, body.edGuided #edPropHea
 .edUR > .edUV { opacity:.75; }
 .edUnitBtn { padding:.45em .8em; cursor:pointer; }
 .edUnitAct { display:flex; gap:.5em; margin:.8em 0 .4em; }
+/* WS-804: THE ROLL-OUT THAT DID NOT GO SAYS WHY (app.js goSay) - a plate over the garage's foot, the garage's own ink on its
+   plate, a click or 7 s takes it away; on a phone page the test flight's hand-off box says it instead */
+#goSay { position:fixed; left:50%; bottom:88px; transform:translateX(-50%); z-index:2147482000; max-width:min(560px, calc(100vw - 32px));
+  padding:10px 16px; border-radius:8px; background:var(--ed-plate); border:1px solid var(--ed-border); color:var(--ed-ink);
+  font:500 14px/1.35 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; text-align:center; cursor:pointer; box-shadow:0 6px 24px rgba(0,0,0,.35); }
+#goSay[hidden] { display:none; }
