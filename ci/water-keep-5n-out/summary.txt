@@ -1,7 +1,8 @@
-RUNNING water-keep-5n
+DONE (reds: read against master d33acdc92a's base) water-keep-5n
 JOB water-keep-5n
 HEAD 2d7f3435e9d0a156f071bf802bea50c497273457
 node v22.24.0 nproc 4 start 2026-12-28T05:56:34Z
+end 2026-12-28T06:21:30Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,6 +14,9 @@ TERRAINMATCH | exit 1 | 574 s | GATE TERRAINMATCH: FAIL;
 PROGRAMS | exit 0 | 4 s | GATE PROGRAMS: PASS;
 LINKFLEX | exit 0 | 268 s | GATE LINKFLEX: PASS;
 GROUNDLIB | exit 0 | 2 s | GATE GROUNDLIB: PASS;
+STRIPGROUND | exit 0 | 5 s | GATE STRIPGROUND: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
+MIRROWN | exit 0 | 11 s | GATE MIRROWN: PASS;
 == FAIL rows, word for word
 TERRAINMATCH |   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
 TERRAINMATCH |   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
