@@ -1,1 +1,2 @@
 job c28-4 (* A0 REDS, the release count); ref ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (claude/ci/c28 = the release's BUILT tree f408d481e1 + ci/c28/); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/c28/run.sh 4 "$PWD/out-c28-4" (read first; never build.js); one lane; WORKER-7 start 2026-12-28T07:16:02Z; uptime 74.92 s
+run.sh rc 0 end 2026-12-28T10:25:10Z; HEAD after ceaa830eee250bc9becf5ee087a382df5bc9b4d5; tracked files changed after: 1; OOM kills during 0
