@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T21:46:20Z
+# WORKER-1 status, 2026-12-28T21:52:03Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,9 +62,11 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- t29b-count  ref=3da136bf97c80824049a78cbc869491af3f01831
+- game-ws812eye-2  ref=8252731bcc8ebc6003055f8ee2f5675e0a4f52a8
+- ws812-3f  ref=ea8938dc62e6d118cc636fcc71a4442ed85f53db
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
-- ws812-2f  ref=864f516fb035ca23ce736b9b27eba068aafc348a
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
 - scuffpool-1b  ref=f1848304a3d4c8b014d9bdd05a04f04b1c89057c
@@ -1076,6 +1078,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 21:30Z A0 REDS + Garage: poselist-1c queued right after ws794proof-2: claude/ci/poselist-1 fetched, FETCH_HEAD = 03819ed9a; clone NOT shallow (full history; no deepen needed); bash ci/poselist-1c/run.sh as written (the REDS run.sh + its own run_gates_long.js copy with the default gate timeout 1800 s -> 10800 s; DMGDETERMINISM FRAMECOST UISMOKE JOINPARITY); out-poselist-1c -> ci/poselist-1c-out/ on claude/ci-results-poselist-1 (the branch you named), after each gate. A t29b count list goes first when it comes. Queue: ws812eye-1 (running: off_w20 264 s exit 0) -> ws794proof-2 -> poselist-1c -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 - 21:36Z A0 REDS + Garage: poselist SWAP done (poselist-1c on 03819ed9a had NOT started): in its slot, claude/ci/poselist-2 fetched, FETCH_HEAD = 7f665c571; bash ci/poselist-1c/run.sh (repo root)/out-poselist-2c (run.sh identical to 03819ed9a's); ci/poselist-2c-out/ on claude/ci-results-poselist-2. Queue: ws812eye-1 (on_w20 295 s exit 0; w7 next) -> ws794proof-2 -> poselist-2c -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 - 21:46Z A0 REDS + Game: ws812eye-1 DONE (claude/ci-results-game-ws812eye-1 1dc62cfb3, ci/ws812eye-1-out/: summary, fetch, check, build, off/on x w20/w7 .json + .txt; 38b41eea4, HEAD checked; 21:22-21:41Z, alone): tree da079d9996 (made and removed); CHECK exit 0; BUILD exit 0; off_w20 264 s, on_w20 295 s, off_w7 290 s, on_w7 293 s, all exit 0; all 4 JSONs 600 rows, live, errors []. NB: this job's camjit_check.js is the OLD pick - all 4 measured --obj=pavement: as pavement:under (gapM -3936.1 at w20, -2212 at w7), the island-wide depth copy that proof-2 fixes; its --eye=1 / --scan=1 parts are its own reads. ws794proof-2 started 21:42Z.
+- 21:52Z A0 REDS: 3 new jobs, all branches fetched, FETCH_HEADs = your SHAs, clone not shallow (full history). ws794proof-2 was ALREADY RUNNING (since 21:42Z, before_w20 287 s exit 0) when these came, so it finishes first; then: t29b-10 (claude/ci/t29b-count 3da136bf9; bash ci/t29b/run.sh 10 (repo root)/out-t29b-10; summary.txt + line*.log -> ci/t29b-10-out/ on claude/ci-results-t29b-count, pushed after each line) -> ws812eye-2 (claude/game/ws812eye-2 8252731bc; its own tree at 55ca88cca1; claude/ci-results-game-ws812eye-2) -> ws812-3f (claude/ci/ws812-3 ea8938dc6; FRAMECOST; run.sh = REDS + its run_gates_long.js; claude/ci-results-ws812-3f) -> poselist-2c -> ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3. ws812-2f DROPPED (never started).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
