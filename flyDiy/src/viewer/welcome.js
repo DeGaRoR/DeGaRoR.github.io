@@ -810,8 +810,9 @@
     try { if (W.FLYDIY_UI_HOLD) W.FLYDIY_UI_HOLD(true); } catch (e) {}
   };
   // the reload keeps the aeroplane on the bench, saved or not (garage.js's autosave, written now: the Update pill's own door)
-  const reloadGame = preset => {
+  const reloadGame = (preset, again) => {
     try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    if (again) { try { W.PROFILE.flyAgain(); } catch (e) {} }   // WS-824: the test flight's intent stored again (profile.js)
     if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
     W.location.reload();
   };
@@ -828,12 +829,17 @@
     const g = (W.GFX && W.GFX.get && W.GFX.get()) || {}, at = ORDER.indexOf(ORDER.indexOf(g.preset) >= 0 ? g.preset : g.build), lighter = at > 0 ? ORDER[at - 1] : null;
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
     card.appendChild(el('p', null, 'The browser took the graphics card away from the game. This can happen when its memory runs out. The world cannot be drawn any more: reload the game to go on.'));
-    card.appendChild(el('p', null, inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
+    // WS-824 (A0 29 Dec, a weak phone lost its graphics in a test flight): a phone's test flight offers to fly again - the reload
+    // comes back on the test field with the same aeroplane (the working build, saved), the flight from its start: no resume
+    let again = false; try { again = !!(W.PROFILE && W.PROFILE.flight && W.PROFILE.flyAgain); } catch (e) {}
+    card.appendChild(el('p', null, again ? 'Your aeroplane and your progress are saved. This flight ends here. Reload and fly again.'
+      : inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
     if (again2 && lighter) card.appendChild(el('p', null, 'It happened again soon after a reload. Lighter graphics (' + (LABEL[lighter] || lighter) + ') use less of the card’s memory.'));
     const foot = el('div', 'wfoot');
     foot.style.flexWrap = 'wrap';   // each button's words on one line; a narrow screen puts the link under the button
-    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.style.whiteSpace = 'nowrap'; b.onclick = () => reloadGame(preset); foot.appendChild(b); return b; };
-    const main = again2 && lighter ? button('wplay', 'Reload on lighter graphics', lighter) : button('wplay', 'Reload the game', null);
+    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.style.whiteSpace = 'nowrap'; b.onclick = () => reloadGame(preset, again); foot.appendChild(b); return b; };
+    const main = again2 && lighter ? button('wplay', again ? 'Fly again on lighter graphics' : 'Reload on lighter graphics', lighter) : button('wplay', again ? 'Reload and fly again' : 'Reload the game', null);
+    main.id = 'glReload';
     if (lighter) { if (again2) button('wlink', 'reload as it is', null); else button('wlink', 'reload on lighter graphics', lighter); }
     // the flight log of this session, now: the message covers the bug button. It is in the browser's store too (written at the
     // loss): after the reload the graphics panel's "flight log", "previous session" saves the same one
