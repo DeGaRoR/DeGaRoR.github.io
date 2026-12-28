@@ -5,3 +5,4 @@ layout: res/census_5.* + census_progress.* + run.log + meta.txt = the paused run
 sub-shard 23/36: job.sh exit 0 15:10:59
 W8 NOTE: commit 0a6e46f7c's message says 'sub-shard 29/36 done'; it was 23/36 (a W8 script slip: its summary helper reused the loop variable). Its content is right: sub-shard 23 done, 29 not started then
 sub-shard 29/36: job.sh exit 0 15:39:09
+end 2026-12-28T15:39:11Z

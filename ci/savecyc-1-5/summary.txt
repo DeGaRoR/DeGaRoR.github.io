@@ -1,4 +1,4 @@
-RUNNING savecyc-1-5 sub-shards: 29/36 done 15:39Z
+DONE savecyc-1-5 (WORKER-8): the paused run's 15 cards + sub-shards 23/36 and 29/36 15:39Z
 == the paused run's cards (15 of 17)
 builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 699 s
 builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1017 s
