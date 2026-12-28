@@ -1,3 +1,15 @@
 WORKER-6: SHA be21799aa0674f366422a2394b192e53d9901825 (want be21799aa0674f366422a2394b192e53d9901825; claude/garage-bootlift-trace-data) start 2026-12-28T21:17:35Z nproc 4 node v22.24.0
 cmd, from the repo root: bash ci/bootlift-trace/run.sh ci/bootlift-trace-out  (node only; no build in the job)
 end 2026-12-28T21:42:42Z; run.sh exit 0
+
+== WORKER-6 reading: HARD exit 124 = the job's own timeout 1500 s cut it: CUT, NO VERDICT (no GATE line).
+   Why so long: the check reads its flag as two words (opt('only') = argv.indexOf('--only') then the next word,
+   _bootlift_check.js:40 and :216), so "--only=hard" is not seen and ALL rows ran (fly, stay, hard, under, then diag,
+   which the 1500 s cut). "--only hard" would run the hard row alone.
+   The hard row DID run, and its trace is in hard.txt:
+     FAIL hard: the hard timeout past from the world on - never lifted while steps land (16 virtual s;
+          atWorldMs 93, hardMs 3000, lastResortMs 15000, endMs 16212)
+     TRACE the looks: from t 4057 on, every look is state "loading", cur "settle", ev 0, prog 0
+     TRACE the boot log tail: "phase:settle" over and over up to ~15.2 s
+     NOTE  the chain (16212 ms) is within 80 % of the last resort (15000 ms)
+   -> the step it stands on is "settle". fly, stay, under: all rows ok.
