@@ -1,3 +1,5 @@
 shard 25/36: 3 of 105 cards
 builds/candidates/pc6_drafting_2026-11-11.json | fus STABLE (0/-) | cowl - | 523 s
 tools/fixtures/test_copies/_bench_fixture_build.json | fus STABLE (0/-) | cowl - | 478 s
+tools/fixtures/test_copies/ruckus_struts_2026-11-10.json | fus STABLE (0/-) | cowl - | 469 s
+CENSUS-END
