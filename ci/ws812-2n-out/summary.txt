@@ -8,4 +8,5 @@ BUILD | exit 0
 PAVEMENT | exit 1 | 54 s | GATE PAVEMENT: FAIL;
 PAVEXACT | exit 0 | 409 s | GATE PAVEXACT: PASS;
 STRIPWORKER | exit 0 | 609 s | GATE STRIPWORKER: PASS;
+STRIPINC | exit 0 | 357 s | GATE STRIPINC: PASS;
 == FAIL rows, word for word
