@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:23:05Z (UTC)
+- updated: 2026-12-28T20:30:24Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: planes-flexbis-4 (12 points, alone)
-- last progress: 2026-12-28T20:23:05Z corebuild-1 DECLINED (it pushes built flight cores: the user's brief says never); planes-flexbis-4 running
+- running: planes-flexbis-4 + liftoff-16prof (side by side)
+- last progress: 2026-12-28T20:30:24Z liftoff-16prof starts beside planes-flexbis-4 (2 of 12 points done)
 
 ## Queue (in order)
-RUNNING: planes-flexbis-4 (a411261b2, 12 points: build + WINGFLEX chinook + DESIGNCHECK each, ~45 min) -> then HOLDING. (water-imptrees-2n DONE ALL PASS.)
+RUNNING side by side: planes-flexbis-4 (a411261b2, 12 points) and liftoff-16prof (3b1c8d169, build + --profile, ~40 min; A0 asked it before flexbis, which had already started) -> then HOLDING. (corebuild-1 DECLINED: built cores.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
