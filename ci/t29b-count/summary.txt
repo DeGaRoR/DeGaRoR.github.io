@@ -1,0 +1,1 @@
+RUNNING t29b-count (started 22:09:12): claude/ci/t29b-count 3da136bf9, bash ci/t29b/run.sh 10 "/workspace/wt-job-t29b-count/out-t29b-10" as written, from the repo root, alone (one lane); out-t29b-10/ copied to ci/t29b-10-out/ (PNGs and JSONs included) and pushed after every gate
