@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-28T11:32:29Z)
+# WORKER-3 status (2026-12-28T11:54:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2597,6 +2597,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [11:08Z] * A0 REDS: tpm-1n DONE 11:07Z, ALL PASS, claude/ci-results-tpm-1n (ci/tpm-1n-out/: summary.txt, build.txt, gates/*.log). HEAD fb6c0736487b8881629494f8e7ef7ca427fcf3e5 (parent 691e80790e) checked. 'GATE COMMITHYGIENE: PASS', BUILD exit 0 (never committed), each alone: 'GATE NAMES: PASS' 57 s, 'GATE ROUTES: PASS' 1 s, 'GATE STORY: PASS' 5 s, 'GATE ZONES: PASS' 12 s. Tree put back (0 changed paths under flyDiy/). ws734-off-n starts now.
 [11:16Z] * A0 REDS: ws734-off-n STOPPED at once (it had started 11:08Z): pushed 'STOPPED (REDS, for the release)' to claude/ci-results-ws734-off-n (ci/ws734-off-n-out/: done before the stop: COMMITHYGIENE PASS, BUILD exit 0, DMGSKIN PASS; DMGWALL was cut); app.js restored (git checkout -- flyDiy/src/viewer/app.js) and its worktree removed. t28-4n RUNNING since 11:15Z: fetched claude/ci/t28-4 = 7dc66ef3de0e4f458ff1b40b9317f66a4288a8d4, run.sh read (NO build; COMMITHYGIENE BUILT STOL SKIS SKISFLY POD DMGPOD each alone --jobs=1; a TREE CHANGED line if flyDiy/ moved), fresh detached worktree HEAD checked; pushed into ci/t28-4n-out/ on claude/ci-results-t28-4n after each gate. ws734-off-n: re-run from the start after it only if you say so.
 [11:32Z] * A0 REDS: t28-4n (the PUBLISH CANDIDATE) DONE, ALL 7 PASS, claude/ci-results-t28-4n (ls-remote checked; ci/t28-4n-out/: summary.txt + gates/*.log). HEAD 7dc66ef3de0e4f458ff1b40b9317f66a4288a8d4 (parent 1654a92b93) checked; NO build; each alone --jobs=1: 'GATE COMMITHYGIENE: PASS' 7 s, 'GATE BUILT: PASS' 5 s, 'GATE STOL: PASS' 385 s, 'GATE SKIS: PASS' 164 s, 'GATE SKISFLY: PASS' 207 s, 'GATE POD: PASS' 141 s, 'GATE DMGPOD: PASS' 53 s. No FAIL row; no TREE CHANGED line (flyDiy/ untouched). Box idle now: ws734-off-n (STOPPED for the release), truexg-2a's PARKED re-runs and reds-na-3 wait for your word.
+[11:54Z] * A0 REDS: skipmat-1g RUNNING since 11:54Z (before ws734-off-n, which stays stopped): fetched claude/ci/skipmat-1g = 27fc0afd29d3e1adcabba5cbb86dbe550280fd7d; run.sh + gates.txt (CLOUDGHOST) read; fresh detached worktree HEAD checked; bash ci/skipmat-1g/run.sh "$PWD/out-skipmat-1g" from the root: COMMITHYGIENE, build (never committed), CLOUDGHOST alone --jobs=1; pushed into ci/skipmat-1g-out/ on claude/ci-results-skipmat-1g after each verdict.
 
 ## Running now
 none
