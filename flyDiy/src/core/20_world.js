@@ -733,6 +733,9 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // strip's own footprint (strips: the hdg-rotated box with the same kind of
   // margin the pad carve uses; meadows: their radius), and everything
   // outside it still belongs to the classifier.
+  // (SURF-COST's per-record trig, declared here so regSurf / regMargin below read it too - SURF-COST 3)
+  const RUNBOX_TRIG = new WeakMap();
+  const runBoxTrig = a => { let t = RUNBOX_TRIG.get(a); if (!t || t.h !== a.hdg) { t = { h: a.hdg, c: CORE_MATH.cos(a.hdg), s: CORE_MATH.sin(a.hdg) }; RUNBOX_TRIG.set(a, t); } return t; };
   const regSurf = (x, z) => {
     for (const a of aerodromes) {
       if (a.surface == null) continue;
@@ -743,7 +746,8 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
         // (G614: past the box's corner radius no rotation can bring the point inside it - no trig; the same answer)
         const ex = x - a.x, ez = z - a.z, hl = a.len / 2 + 20, hw = a.wid / 2 + 6;
         if (ex * ex + ez * ez > (hl * hl + hw * hw) * (1 + 1e-9)) continue;
-        const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg);
+        // (SURF-COST 3: the record's trig from runBoxTrig below - CORE_MATH's own cos / sin of a.hdg, remade whenever a.hdg moves)
+        const t = runBoxTrig(a), c = t.c, s = t.s;
         const u = (x - a.x) * c + (z - a.z) * s,
               v = -(x - a.x) * s + (z - a.z) * c;
         if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6)
@@ -768,7 +772,16 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
     for (const a of aerodromes) {
       if (a.surface == null) continue;
       if (a.kind === 'meadow') { const dx = x - a.x, dz = z - a.z; if (dx * dx + dz * dz <= a.r * a.r) return false; continue; }
-      const c = CORE_MATH.cos(a.hdg), s = CORE_MATH.sin(a.hdg), u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
+      // SURF-COST 3 (* Engines · heat, 28 Dec 2026; the Plateau's stand and taxi on the 1060: off every premises surface the wheels'
+      // query comes here, and this loop took cos + sin of EVERY aerodrome on every call - 25 % of the w15 stand's step). The SAME
+      // answers by construction: (a) a point in the margin box has |u| <= hl, |v| <= hw, so |dx| = |u c - v s| <= hl + hw (and |dz|
+      // likewise) - an aerodrome with |dx| or |dz| past hl + hw + 1 m adds nothing (neither test can hold) and is skipped before the
+      // trig; a NaN size skips nothing (NaN compares false), as before; (b) the trig is runBoxTrig's (SURF-COST: kept per record in
+      // a WeakMap, remade whenever a.hdg is not the value it was made from - a strip moved, re-aimed or added in the editor answers
+      // live; x, z, len, wid are read live every call). Meadows as before, in the same order
+      const mR = a.len / 2 + 20 + a.wid / 2 + 6 + 1, mdx = x - a.x, mdz = z - a.z;
+      if (mdx > mR || mdx < -mR || mdz > mR || mdz < -mR) continue;
+      const t = runBoxTrig(a), c = t.c, s = t.s, u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
       if (Math.abs(u) <= a.len / 2 && Math.abs(v) <= a.wid / 2) return false;
       if (Math.abs(u) <= a.len / 2 + 20 && Math.abs(v) <= a.wid / 2 + 6) inMargin = true;
     }
@@ -781,8 +794,6 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // before the trig; (b) the trig of a.hdg is kept per record in a WeakMap (never on the record: aerodromes are serialised)
   // and recomputed whenever a.hdg is not the value it was made from - a moved or re-aimed record answers live; x, z, len,
   // wid are read live every call. A NaN size skips no test (NaN compares false), as before
-  const RUNBOX_TRIG = new WeakMap();
-  const runBoxTrig = a => { let t = RUNBOX_TRIG.get(a); if (!t || t.h !== a.hdg) { t = { h: a.hdg, c: CORE_MATH.cos(a.hdg), s: CORE_MATH.sin(a.hdg) }; RUNBOX_TRIG.set(a, t); } return t; };
   const inRunBox = (x, z) => { for (const a of aerodromes) { if (a.surface == null || a.kind === 'meadow') continue;
     const R = (a.len + a.wid) / 2 + 1, dx = x - a.x, dz = z - a.z; if (dx > R || dx < -R || dz > R || dz < -R) continue;
     const t = runBoxTrig(a), c = t.c, s = t.s, u = (x - a.x) * c + (z - a.z) * s, v = -(x - a.x) * s + (z - a.z) * c;
