@@ -1,7 +1,8 @@
-RUNNING defmap-2n
+DONE (reds: read against master d33acdc92a's base) defmap-2n
 JOB defmap-2n
 HEAD 1ea20acdf9245104522711dd2a29566d5ff7ad7c
 node v22.23.5 nproc 4 start 2026-12-28T14:36:15Z
+end 2026-12-28T17:31:38Z
 == verdicts
 COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -29,4 +30,6 @@ SHEDSHADOW | exit 0 | 199 s | GATE SHEDSHADOW: PASS;
 ROOMMERGE | exit 0 | 207 s | GATE ROOMMERGE: PASS;
 CLOCKBAKE | exit 0 | 247 s | GATE CLOCKBAKE: PASS;
 PHONEFX | exit 0 | 123 s | GATE PHONEFX: PASS;
+BOOTLIFT | exit 1 | 2164 s | GATE BOOTLIFT: FAIL (1);
 == FAIL rows, word for word
+BOOTLIFT |   FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
