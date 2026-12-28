@@ -1,0 +1,8 @@
+  auto_golden_0.png: world NOT DRAWN / NOT DRAWN - NO VERDICT
+  auto_golden_1.png: world NOT DRAWN / NOT DRAWN - NO VERDICT
+  auto_golden_2.png: world NOT DRAWN / NOT DRAWN - NO VERDICT
+  auto_golden_3.png: world NOT DRAWN / NOT DRAWN - NO VERDICT
+  auto_golden_4.png: world NOT DRAWN / NOT DRAWN - NO VERDICT
+  auto_golden_5.png: world NOT DRAWN / NOT DRAWN - NO VERDICT
+PAIR /workspace/wt-job-garage-rigtest-1/out-garage-rigtest-1/old_b2/ci/garage-b2chrome-out/frames vs /workspace/wt-job-garage-rigtest-1/out-garage-rigtest-1/old_b2/ci/garage-b2chrome-out/frames: NO VERDICT (0 identical, 0 different, 6 no verdict)
+RIG COMPARE: NO VERDICT

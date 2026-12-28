@@ -1,0 +1,139 @@
+[
+ {
+  "world": {
+   "std": 0,
+   "mean": 0,
+   "colours": 1,
+   "bytes": 8905,
+   "ok": false
+  },
+  "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "sun": [
+   -0.9727234629495934,
+   0.13917251356483842,
+   -0.18558037637475489
+  ],
+  "tgt": [
+   -152.28694377692457,
+   32.12935779902346,
+   619.6009167217028
+  ],
+  "H": 7.2764323876192565,
+  "m1": [
+   -0.006438737947929332,
+   0.009393805353387815,
+   -0.005051053238439,
+   0
+  ],
+  "drawn": 0,
+  "label": "20:12 AKDT · sun 8° · day",
+  "cg": [
+   -152.16004145712355,
+   31.72574026509455,
+   618.4046875501573
+  ],
+  "fold": {
+   "from": 123,
+   "to": 2,
+   "verts": 837138,
+   "written": 41,
+   "cabinFolds": 2,
+   "cabinOut": 2,
+   "cabinVerts": 145914,
+   "skip": {
+    "depth": 1,
+    "hidden": 1,
+    "alone": 1
+   },
+   "up": 2,
+   "upMs": 49.3
+  },
+  "view": "pit",
+  "cache": {
+   "frames": 135,
+   "drawn": 46,
+   "held": 89,
+   "why": "age",
+   "whys": {
+    "age": 6,
+    "craft": 21,
+    "key": 17,
+    "boxCraft": 2
+   }
+  },
+  "bc": {
+   "why": "out",
+   "need": false,
+   "auto": true
+  }
+ },
+ {
+  "world": {
+   "std": 0,
+   "mean": 0,
+   "colours": 1,
+   "bytes": 8905,
+   "ok": false
+  },
+  "gl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "sun": [
+   -0.9727234629495934,
+   0.13917251356483842,
+   -0.18558037637475489
+  ],
+  "tgt": [
+   -152.28694377692457,
+   32.12935779902346,
+   619.6009167217028
+  ],
+  "H": 7.2764323876192565,
+  "m1": [
+   -0.006438737947929332,
+   0.009393805353387815,
+   -0.005051053238439,
+   0
+  ],
+  "drawn": 0,
+  "label": "20:12 AKDT · sun 8° · day",
+  "cg": [
+   -152.16003680263447,
+   31.72558590356689,
+   618.4046438931624
+  ],
+  "fold": {
+   "from": 123,
+   "to": 2,
+   "verts": 837138,
+   "written": 41,
+   "cabinFolds": 2,
+   "cabinOut": 2,
+   "cabinVerts": 145914,
+   "skip": {
+    "depth": 1,
+    "hidden": 1,
+    "alone": 1
+   },
+   "up": 2,
+   "upMs": 49.3
+  },
+  "view": "pit",
+  "cache": {
+   "frames": 140,
+   "drawn": 46,
+   "held": 94,
+   "why": "age",
+   "whys": {
+    "age": 6,
+    "craft": 21,
+    "key": 17,
+    "boxCraft": 2
+   }
+  },
+  "bc": {
+   "why": "out",
+   "need": false,
+   "auto": true
+  },
+  "moved": 0
+ }
+]

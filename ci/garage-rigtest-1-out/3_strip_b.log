@@ -1,0 +1,17 @@
+garage 67 s
+  rollout 71 s gfworld:false loading
+  rollout 142 s gfworld:false loading
+  rollout 403 s gfworld:false loading
+held 447 s
+parked ["off:false"]
+20:12 AKDT · sun 8° · day
+settled 553 s 20:12 AKDT · sun 8° · day
+frame out 0 583 s NOT DRAWN {"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false} ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)  {"world":{"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false},"gl":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7
+frame out 1 583 s NOT DRAWN {"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false} ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) moved 0 m {"world":{"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false},"gl":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","sun":[-0.9726262668683174,0.1391725137639873,-0.1860891087904217],"tgt":[-152.29207142440052,32.12736959455862,619.5968264932719],"H":7
+strip out 2 frames, 2 NOT DRAWN
+parked ["off:false"]
+20:12 AKDT · sun 8° · day
+settled 628 s 20:12 AKDT · sun 8° · day
+frame pit 0 628 s NOT DRAWN {"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false} ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)  {"world":{"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false},"gl":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","sun":[-0.9727234629495934,0.13917251356483842,-0.18558037637475489],"tgt":[-152.28694377692457,32.12935779902346,619.6009167217028],"H"
+frame pit 1 628 s NOT DRAWN {"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false} ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver) moved 0 m {"world":{"std":0,"mean":0,"colours":1,"bytes":8905,"ok":false},"gl":"ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)","sun":[-0.9727234629495934,0.13917251356483842,-0.18558037637475489],"tgt":[-152.28694377692457,32.12935779902346,619.6009167217028],"H"
+strip pit 2 frames, 2 NOT DRAWN
