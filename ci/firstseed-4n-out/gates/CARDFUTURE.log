@@ -1,0 +1,14 @@
+=== CARDFUTURE ===
+GATE CARDFUTURE - format 10 reading a format 11 file and 8 unknown parts
+  ok     a file of format 11 opens with a banner naming both formats; Save asks; no = nothing written; yes = written, asked once
+  ok     an unknown engine / material / shape / covering / gear / wing, fin, tailplane material: each opens, named with its stand-in (the game’s real one), and Save asks
+  ok     NO FALSE ALARM: 100 current-format files of the corpus raise no banner; the Cub through the door: no banner, Save asks nothing
+  ok     the banner leaves with its plane (a clean import clears it), and a part named as markup lands as letters (textContent)
+  selftest the door without the card contract: red (ok) - e.g. format 11: the banner does not say "newer" with both formats (no banner); format 11: Save did not ask
+GATE CARDFUTURE: PASS
+
+──────── summary ────────
+CARDFUTURE PASS     2.2 s
+total              2.2 s
+
+BATTERY: PASS

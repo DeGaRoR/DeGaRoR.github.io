@@ -23,4 +23,7 @@ LIVERY | exit 0 | 26 s | GATE LIVERY: PASS;
 LIVERYSET | exit 0 | 93 s | GATE LIVERYSET: PASS;
 HISTORY | exit 0 | 1 s | GATE HISTORY: PASS;
 DRAGPAUSE | exit 0 | 354 s | GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;GATE DRAGPAUSE: PASS;
+JOINPARITY | exit 1 | 182 s | GATE JOINPARITY: 1 FAIL;
+SAVE | exit 0 | 1 s | GATE SAVE: PASS;
+CARDFUTURE | exit 0 | 3 s | GATE CARDFUTURE: PASS;
 == FAIL rows, word for word
