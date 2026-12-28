@@ -1,14 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T11:00:54Z (UTC)
+- updated: 2026-12-28T11:04:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-skisdef HERE; then stolwhy-2, ws734-on2-n
-- last progress: 11:00Z podwhy, stolwhy, podbless DONE rc 0
-- queue: deform-skisdef (1800667885): RUNNING HERE
-deform-stolwhy-2 (453e9a841d -> claude/ci-results-deform-stolwhy-2): next, same lane
-ws734-on2-n (2476dec95a, 18 damage gates + extra.sh; ~2.5 h): then, same lane
+- running job: deform-stoldef HERE (URGENT); then ws734-on2-n
+- last progress: 11:04Z skisdef, stolwhy-2 DONE rc 0; ws734-on2-n stopped for stoldef
+- queue: deform-stoldef (* A0 REDS, URGENT release: 7978836410): RUNNING HERE since 11:04Z
+ws734-on2-n (2476dec95a): restarts from its start right after, same lane
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
