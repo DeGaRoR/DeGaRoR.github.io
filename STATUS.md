@@ -1,12 +1,14 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T07:16:22Z (UTC)
+- updated: 2026-12-28T09:58:34Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: c28-4 HERE (the release count, one lane)
-- last progress: 07:16Z c28-4 RUNNING since 07:16Z (~3.2 h)
+- last progress: 09:58Z c28-4 line 13 of 19; wreckbind-1, tearcpu-1n queued
 - queue: c28-4 (* A0 REDS, the release count): RUNNING HERE since 07:16Z
+game-wreckbind-1 (* A0 REDS, Game: c9852f3c01, COMMITHYGIENE + DMGSKIN + DMGWALL + extra.sh wreckbind; ~40 min): QUEUED after c28-4
+game-tearcpu-1n (* A0 REDS, Game: 10b507e9d5, COMMITHYGIENE + 16 damage gates alone; ~2 h): QUEUED after game-wreckbind-1
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
