@@ -1,0 +1,7 @@
+  ok   drawn + the same: RIG COMPARE: IDENTICAL (exit 0, want 0)
+  ok   drawn + one byte off: RIG COMPARE: DIFFERENT (exit 1, want 1)
+  ok   a half NOT DRAWN: RIG COMPARE: NO VERDICT (exit 2, want 2)
+  ok   white = white: RIG COMPARE: NO VERDICT (exit 2, want 2)
+  ok   a control that does not repeat: RIG COMPARE: NO VERDICT (exit 2, want 2)
+  ok   a control that repeats: RIG COMPARE: IDENTICAL (exit 0, want 0)
+RIG COMPARE SELFTEST: PASS

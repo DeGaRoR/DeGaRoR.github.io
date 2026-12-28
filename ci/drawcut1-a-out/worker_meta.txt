@@ -3,3 +3,4 @@ ref claude/ci/drawcut1 9a23ac307200a5099f0118b17f3cf324eb4e80e4, HEAD 9a23ac3072
 start 2026-12-28T14:11:11Z; nproc 4; node v22.24.0
 command (repo root): bash ci/drawcut1-a/run.sh "$PWD/out-drawcut1-a"
 all 7 gates node-only; the EXTRA (craftshadow_frames.js --compare-selftest) compares made-up strips and exits before the browser code
+end 2026-12-28T14:47:35Z; run.sh exit 0

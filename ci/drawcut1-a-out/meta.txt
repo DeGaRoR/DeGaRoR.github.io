@@ -1,3 +1,4 @@
 JOB drawcut1-a
 HEAD 9a23ac307200a5099f0118b17f3cf324eb4e80e4
 node v22.24.0 nproc 4 start 2026-12-28T14:11:13Z
+end 2026-12-28T14:47:30Z
