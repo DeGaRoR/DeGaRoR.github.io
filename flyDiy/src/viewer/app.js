@@ -26006,7 +26006,7 @@
       const t = performance.now();
       if (done !== lastDone) { lastDone = done; lastT = t; }
       if (!shown && seen.size > done && t - t0 >= showAt) shown = true;
-      if (shown) BOOT.shaders(done, total || null, warm, seen.size > done);   // WS-452: the total never grows during a load
+      if (shown) BOOT.shaders(done, total || null, warm, seen.size - done);   // WS-452: the total never grows during a load (WS-774: the count still linking - the line says it)
       else if (total && typeof BOOT.sub === 'function') BOOT.sub(Math.min(done / total, seen.size > done ? 0.99 : 1));   // G640: the step's own count moves the main bar (a known total only)
       if (stallMs && t - lastT > stallMs) {
         try { window.__SLOWPROGS = [...seen].filter(pr => !pr.isReady()).map(pr => pr.name + ' | ' + String(pr.cacheKey).slice(0, 160)); } catch (e) {}
@@ -26498,7 +26498,7 @@
       // depth/distance programs in the existing lit-scene state before that draw.
       .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
-      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 0, 'pmrem'))   // G680: its shadow pass and the full-screen passes too
+      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 60000, 'pmrem'))   // G680: its shadow pass and the full-screen passes too (WS-774 b: 60 s with no program done = a stall, as every other site)
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
       .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
@@ -26514,7 +26514,9 @@
     // light, not on a 1.5 s timer - "no background loading in the garage" (B9), and the timer fired into the first
     // roll-out's shot when Roll out came quickly (22 links counted in roll-out 1 by the page in node)
     if (typeof renderer.compileAsync !== 'function' || !hangar || PHONE_FLY) return;   // (the harness: nothing to warm, the boot stays synchronous)
-    return new Promise(res => setTimeout(res, 0)).then(() => compileXrayVariants());
+    // WS-774: counted on the screen like every boot compile - on the HP's first visit these twins (PHYSICAL, CRAFT_NEAR_ONLY)
+    // were ~100 s of first light with the shaders' line frozen at the compile step's last count
+    return new Promise(res => setTimeout(res, 0)).then(() => shaderProgress(compileXrayVariants(), 'garage', 60000, 'xray'));
   });
   if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('frames');   // B9: the world from the stand, drawn once under the overlay
   // ...and the aeroplane's programs in the world's light LAST: the parked batch's restore is followed by the editor's
