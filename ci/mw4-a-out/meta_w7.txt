@@ -1,1 +1,2 @@
 job mw4-a (* A0 REDS); ref cf2efde224ffc69fe93d4f3c5f881b345c5bee42 (claude/ci/mw4-a = scratch e2982b03e4 (mwfix-2 e52ecf2f7a merged into master 4d5ce1961a) + ci/mw4-a/; origin/master = merge base 4d5ce1961a); fresh detached worktree, HEAD cf2efde224ffc69fe93d4f3c5f881b345c5bee42; from the repo root: bash ci/mw4-a/run.sh "$PWD/out-mw4-a" (read first); origin/master = d33acdc92a = the merge base (COMMITHYGIENE); WORKER-7 start 2026-12-28T17:29:17Z
+run.sh rc 0 end 2026-12-28T17:44:57Z; HEAD after cf2efde224ffc69fe93d4f3c5f881b345c5bee42; OOM kills during 0

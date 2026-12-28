@@ -1,3 +1,41 @@
 WALKSKIP selftest: the old rule (off unless ?mwfix=1) must turn row 0 red
   ok   row 0 red: the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page - WRONG: no query -> false; ?mwfix=01 -> false
 WALKSKIP selftest: deaf must turn row 5a red
+  ok   1a  the switch is on by default (no ?mwfix in the query)
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6043 objects under them, 3536 visited of 10475, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10484 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":462}, on {"premises:tram":30,"premises:traffic":16,"premises:animals":968,"craft":462}
+  ok   3c  on again: 174 stops, 6043 objects under them, 3577 visited of 10523, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 173 stops, 5913 objects under them, 4448 visited of 11272, wrong 0, elsewhere 0
+  ok   4b  back at HOME: 174 stops, 6058 objects under them, 4018 visited of 10944, wrong 0, elsewhere 0
+  FAIL 5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 37 frames
+  ok   5c  after: 174 stops, 6059 objects under them, 4012 visited of 10939, wrong 0, elsewhere 0
+  ok   6  a wing torn off (19 breaks): wrong or stray stops on any frame 0; after 174 stops, 6059 objects under them, 3983 visited of 10910, wrong 0, elsewhere 0
+  ok   7a  rolling in: stray stops 0
+  ok   7b  the garage: 2422 objects drawn from, stops 0
+  ok   7c  out again: 174 stops, 6059 objects under them, 3969 visited of 10896, wrong 0, elsewhere 0
+  ok   8  the page's own check agrees: 174 stops, 6059 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+  ok   deaf
+WALKSKIP selftest: wide must turn row 2 red
+  ok   1a  the switch is on by default (no ?mwfix in the query)
+  ok   1b  the garage: 2406 objects drawn from, stops 0
+  ok   2  HOME: 174 stops, 6043 objects under them, 3565 visited of 10511, wrong 0, elsewhere 0, stops outside the groups 0
+  ok   3a  the switch off gives the whole walk back: 10523 visited, 0 stops
+  ok   3b  what moves with it off moves with it on: off {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":462}, on {"premises:tram":30,"premises:traffic":8,"premises:animals":968,"craft":462}
+  ok   3c  on again: 174 stops, 6043 objects under them, 3605 visited of 10551, wrong 0, elsewhere 0
+  ok   4a  1.5 km away: 173 stops, 5913 objects under them, 4453 visited of 11277, wrong 0, elsewhere 0
+  FAIL 4b  back at HOME: 175 stops, 6525 objects under them, 3567 visited of 10959, wrong 462 (Group in rocks:fault; Mesh in Group; Mesh in Mesh; Mesh in Group), elsewhere 0
+  ok   5a  a part added under a stop (premises:patch) is placed on the next frame
+  ok   5b  a flag turned on under a stop is heard after 37 frames
+  FAIL 5c  after: 174 stops, 4742 objects under them, 5350 visited of 10960, wrong 462 (Group in rocks:fault; Mesh in Group; Mesh in Mesh; Mesh in Group), elsewhere 0
+  FAIL 6  a wing torn off (37 breaks): wrong or stray stops on any frame 7268; after 244 stops, 6405 objects under them, 3819 visited of 11022, wrong 346 (Mesh in Group; Mesh in Mesh; Group in Group; Mesh in Group), elsewhere 139
+  ok   7a  rolling in: stray stops 0
+  FAIL 7b  the garage: 2422 objects drawn from, stops 70 (Mesh; Group; Group; Group)
+  FAIL 7c  out again: 244 stops, 6405 objects under them, 3698 visited of 10901, wrong 346 (Mesh in Group; Mesh in Mesh; Group in Group; Mesh in Group), elsewhere 83
+  ok   8  the page's own check agrees: 244 stops, 6405 matrices, wrong 0, outside 0
+  ok   9  page errors: none
+  FAIL wide
+GATE WALKSKIP-SELFTEST: FAIL
