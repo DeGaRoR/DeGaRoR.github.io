@@ -1418,7 +1418,20 @@ function makePilot(sim, def, world, opts) {
     // G2125 PILOT-PROFILE: THE RUNWAY MODEL SEES WHAT STANDS THERE - the cone's canopy is the rough perception's
     // (44_vprofile.js obstAbove: the woodland, the island's canopy map outside the cleared fans, the houses and props, the
     // trunks the viewer drew), not the woodland's seeds alone; read once per aerodrome, like the model
-    const pw = (typeof VPROFILE === 'object') ? Object.create(world, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(world, x, z, r) } }) : world;
+    // WS-811 RWY-SOURCE (A0 28 Dec, the Plateau C172: on Gamer the 3080 left w15 EAST, 570 m of taxi and a crash; on Retro the 1060
+    // left it WEST and flew the circuit - "the choice of a runway must never depend on the graphics setting"): THE MODEL READS THE
+    // WORLD'S OWN RECORD ONLY. world.treeHits are the trunks the VIEWER draws (the forest fill at the preset's density, the cover's
+    // rocks: TREE_HITS, cover_ring) and the viewer's premises / life stream their houses, masts and cars into world.obstacles as
+    // they load - both follow the graphics preset and the moment the model is first read (it is read once and kept). Left out here:
+    // the woodland's record (canopyH), the island, the terrain and the core's own buildings (tag 'settle', the same in the node and
+    // the page) are what it weighs; the canopy those trunks stand in is the record's (A0: the record's tops cover the drawn ones -
+    // shown per strip). FLYDIY_RWYSRC=old reads the live world as before (GATE RWYSRC's mutant)
+    const rwyOld = (typeof process !== 'undefined' && process.env && process.env.FLYDIY_RWYSRC === 'old') || (typeof globalThis !== 'undefined' && globalThis.FLYDIY_RWYSRC === 'old');
+    const O_ = world.obstacles;
+    const oS = !O_ ? O_ : { get count() { return O_.count; }, get maxTop() { return O_.maxTop; }, near: (x, z, out) => O_.near(x, z, out),
+                            get: id => { const R = O_.get(id); return R && R.tag === 'settle' ? R : null; } };
+    const sv = rwyOld ? world : Object.create(world, { treeHits: { value: null }, obstacles: { value: oS } });
+    const pw = (typeof VPROFILE === 'object') ? Object.create(sv, { canopyH: { value: (x, z, r) => VPROFILE.obstAbove(sv, x, z, r) } }) : sv;
     if (!(k in siteModels)) { try { siteModels[k] = siteRunwayModel(a, pw); } catch (e) { siteModels[k] = null; } }
     return siteModels[k];
   };
