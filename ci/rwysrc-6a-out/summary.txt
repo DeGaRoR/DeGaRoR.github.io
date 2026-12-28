@@ -31,3 +31,6 @@ SELFTEST exit 0
 GATE RWYSRC (selftest): PASS (the old source moved 29 way(s): the row sees it)
 RWYCONE exit 0
 100
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
+  LINEUP: FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
