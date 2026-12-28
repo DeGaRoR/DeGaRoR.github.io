@@ -912,6 +912,10 @@ function makePilot(sim, def, world, opts) {
   // FLYDIY_LIFTOFF=old (node env, or a global) flies the old law, for comparisons only
   const TO_K = { normal: 1.25, plenty: 1.4, stol: 1.1 };
   const TO_STOL_RESV = 0.10;   // the STOL take-off's reserve, a share of its own run (A0 28 Dec; toPlan)
+  // THE ONE FIGURE OF THE 80 % EXCEPTION (A0 28 Dec; the user's own 2 Nov "abort rule to 80% runway" is asked of them): a STOL take-off's
+  // still-on-the-wheels reject comes at this multiple of its planned run (0.95 of the strip at most), never under the style's 80 %. 0 = the
+  // user's 80 % for the STOL take-off too. Normal and long take-offs keep 80 % whatever this says
+  const TO_STOL_REJK = 1.05;
   const TO_OBST_CLR = 5;   // the climb-out's clearance over what stands past the strip's end (terrain, trees, houses), m
   const LIFTOFF_OLD = typeof FLYDIY_LIFTOFF === 'string' ? FLYDIY_LIFTOFF === 'old'
                     : (typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_LIFTOFF === 'old');
@@ -5349,7 +5353,7 @@ function makePilot(sim, def, world, opts) {
           // 110 m in), not of the strip: measured, the 60 % of the strip came
           // 5 m AFTER the point of no stopping on a 990 m run
           // (STOL-TO: its run is planned to 1/1.1 of the strip - 91 %: the fraction is the plan's, with half the tenth to spare)
-          const rejF = stolRun ? Math.max(ST.rejectFrac, Math.min(0.95, 1.05 * ap.dep.plan.nStol / Math.max(1, runUsed + left))) : ST.rejectFrac;
+          const rejF = (stolRun && TO_STOL_REJK > 0) ? Math.max(ST.rejectFrac, Math.min(0.95, TO_STOL_REJK * ap.dep.plan.nStol / Math.max(1, runUsed + left))) : ST.rejectFrac;
           if (!reject && runUsed > rejF * (runUsed + left)) {
             // G3900 (A0 2 Nov, FLAGSHIP's twin 4-up on the SEA lane): SAY WHY - the lift-off (~1.4 Vr, the comment above) at
             // the acceleration measured, against what is left: more power or less weight
