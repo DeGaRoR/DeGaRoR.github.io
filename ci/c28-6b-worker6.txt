@@ -1,0 +1,4 @@
+WORKER-6: SHA 7881412c22ecd5906edd04ea1ab923e35566f03e (want 7881412c22ecd5906edd04ea1ab923e35566f03e = f408d481e1 + ci/c28/ only; ci/c28/c28-6b.txt: present), a fresh detached worktree; git status lines: 0
+cmd, from the repo root in a fresh shell: bash ci/c28/run.sh 6b "$PWD/out-c28-6b"  after node flyDiy/tools/build.js once (never committed)
+all 49 gates node-only (each run here before; the timing-scan hits COVERGROW, STOL, STAGES, GROUNDCEIL, MATLIB, PILOTS judged on earlier runs); one lane, nothing beside it
+nproc 4, node v22.24.0, dmesg kills at start 0, start 2026-12-28T10:14:18Z
