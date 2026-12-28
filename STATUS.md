@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T19:50:50Z (UTC)
+- updated: 2026-12-28T20:05:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: liftoff-13prof (alone), then water-imptrees-1n
-- last progress: 2026-12-28T19:50:50Z liftoff-13prof starts
+- last progress: 2026-12-28T20:05:45Z grassfoot-1-built: never started here (declined), now DROPPED by A0 (W7 has it); hulleye-1, eyewing-1, grassfoot-1 were already DONE (16:01Z, 17:1xZ, 18:58Z)
 
 ## Queue (in order)
 RUNNING: liftoff-13prof (3c0b662bb, build + --profile, ~40 min) -> water-imptrees-1n (a1090aff7, tree 2: COMMITHYGIENE + build + 6 gates + extra; TREESHEETS SKIPPED-BROWSER) -> then HOLDING for World-rocks' job.
@@ -261,5 +261,5 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 2026-12-27T20:48:09Z: deform-mount5: DMGCERT SKIPPED-TIMING (_dmg_cert_check.js:211 cacheMs < 50 by Date.now), taken out of run.sh's gates line; the rest as written.
 - steer5-1b (* A0 REDS TOP PRIORITY): DROPPED by A0 before it started (W9 runs the same job); garage-b3v2node was held between gates for it and was resumed, losing nothing
 - cuts-1 ROCKMAP: SKIPPED-TIMING (row 5 judges a measured time, mean plan <= 1.5 ms); the rest of the list runs
-- grassfoot-1-built (* A0 REDS, 116e11b770): DECLINED 19:14Z 28 Dec - it builds bd5d924405 and copies the BUILT FILES into out/built/ to push them on claude/ci-results-grassfoot-1-built; the user's brief for this worker says NEVER commit or push built files (a results branch is still a push). Not run, nothing pushed. The built files come from node flyDiy/tools/build.js in any checkout of bd5d924405, or the landing session's own (built) commit
+- grassfoot-1-built (* A0 REDS, 116e11b770): DECLINED 19:14Z 28 Dec - it builds bd5d924405 and copies the BUILT FILES into out/built/ to push them on claude/ci-results-grassfoot-1-built; the user's brief for this worker says NEVER commit or push built files (a results branch is still a push). Not run, nothing pushed. The built files come from node flyDiy/tools/build.js in any checkout of bd5d924405, or the landing session's own (built) commit; then DROPPED by A0 (W7 runs it)
 - water-imptrees-1n TREESHEETS: SKIPPED-BROWSER (page_rig.js / Chrome); the rest of the list runs
