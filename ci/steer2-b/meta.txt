@@ -9,3 +9,4 @@ L4 (A) node tools/_steernew_check.js --shard=3/4
 A2: build; L5 (A2) _steer_ident.js --a=A2 --b=B --tier=core --ids=CARDCORPUS,CERTGATES --jobs=2 --out=R/raw_b2
 L6 (A2) _steer_ident.js --a=A2 --b=B --tier=core --ids=CARDFUTURE --jobs=2 --out=R/raw_b3 (CARDS taken out); cut at 06:45Z (A0's 07:45, UTC+1)
 SKIPPED-BROWSER (node-only rule): DMGDETERMINISM (require('playwright'), chromium.launch), CARDS (--headless, remote debugging)
+end UTC: 2026-12-28T02:45:36Z

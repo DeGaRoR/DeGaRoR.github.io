@@ -1,4 +1,4 @@
-RUNNING steer2-b at [CLOUD] WORKER-9 - tree A e794746bab, tree B master d33acdc92a, tree A2 c70926e368 (L5, L6)
+DONE steer2-b at [CLOUD] WORKER-9 - tree A e794746bab, tree B master d33acdc92a, tree A2 c70926e368 (L5, L6)
 SKIPPED-BROWSER under the node-only rule (the user's standing rule): DMGDETERMINISM (L3; require('playwright'), chromium.launch) and CARDS (L6; --headless, remote debugging), taken out of their --ids lists. They need a PC or box session.
 
 -- HEADs and exits --
@@ -72,3 +72,4 @@ steer_ident DONE: 1 identical, 0 diff, 0 only in one tree (1 lines)
 -- L4 _steernew_check.js --shard=3/4 --
 GATE STEERNEW [shard 3/4]: PASS
 
+DONE-SUM
