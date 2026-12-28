@@ -1,0 +1,2 @@
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
