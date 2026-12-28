@@ -19,3 +19,9 @@ ok   S2 the module without the rays' horizon step fails the sun rays' row (and o
 ok   S5 post_fx.js: the sun rays fade by SKY_GLARE.raysVis
 ok   S3 app.js hands the glare seat: !inShed && cam.mode === 'cockpit'
 GATE GLARESEAT: PASS (no page)
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     2.6 s
+
+== WORKER-6: run_gates' own summary row for GLARESEAT, word for word
+GLARESEAT PASS  1027.2 s

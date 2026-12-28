@@ -1,3 +1,4 @@
 WORKER-6: SHA b11ca059e308b4167a657f7c6e9d3a3f7f974d99 (want b11ca059e308b4167a657f7c6e9d3a3f7f974d99; claude/ci/glare3), a fresh detached worktree
 cmd, from the repo root: bash ci/glare3/run.sh "$PWD/out-glare3"; out-glare3/ copied here after every gate
 start 2026-12-28T13:00:03Z
+run.sh exit 0; end 2026-12-28T13:17:30Z
