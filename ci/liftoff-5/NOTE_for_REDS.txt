@@ -6,3 +6,4 @@ Nothing killed, nothing changed (no local copy of run_gates.js without your word
 UPDATE 16:50:28Z: shard 1/8 ran 16:18:19Z -> 16:46:42Z = 1703 s, under the cut (it ended by itself). The shards run ~28-30 min each, at the 1800 s edge: some may be cut, some not; all 8 end ~19:45Z, then the 4 compare shards and the w14 trees.
 UPDATE 17:50:06Z: shard 2/8 1733 s, shard 3/8 1704 s (both under the cut); shard 4/8 since 17:43:59Z.
 UPDATE 18:44:15Z: shard 4/8 1604 s, shard 5/8 1710 s (under the cut); shard 6/8 since 18:39:13Z.
+READ 19:33:51Z: LIFTOFF on liftoff-5 - shard 0/8 NO VERDICT ('[spawn error] ETIMEDOUT after 1800000 ms', 1800.2 s); shards 1-7 FAIL by their own GATE lines: (9) (16) (11) (12) (10) (13) (13); run_gates' row word for word: 'LIFTOFF   FAIL  1800.2 s  [8 shards]'.
