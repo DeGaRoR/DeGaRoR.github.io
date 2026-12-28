@@ -10,9 +10,11 @@
 //      game kept, at the picture it was done, is the same bits on the page and on the worker (gameHash equal);
 //   2. THE BINDING, the DC-3 (builds/candidates/dc3_2026-10.json: 122 drawers, the big wreck) - the same two runs, the same three;
 //   3. THE QUEUE PICTURES, the user's Cub - tools/wreckq_check.js (cure A, ?wreckq default): at 1 s, 5 s and 11 s from the
-//      first break, the drawn positions a queue picture keeps against the same scene posed whole one picture later
-//      (keptVsWhole), never further apart than two whole poses in a row are (wholeVsWhole, one picture of the wreck's own
-//      motion) + 0.05 mm, every mesh the same size, all three moments reached.
+//      first break, each moment taken PAUSED (the game's Pause: one state, the queue pictures running on it), the drawn
+//      positions a queue picture keeps against the same state posed whole (keptVsWhole), never further apart than two whole
+//      poses of that state are (wholeVsWhole, ~0) + 0.05 mm, every mesh the same size, the pause held, all three moments
+//      reached, queue pictures in at least one moment's pause. (The first run, 28 Dec, compared three pictures of a
+//      tumbling wreck: each gap was a picture of its motion, 245-266 mm - no verdict on the queue either way.)
 // Sharded (tools/_shard.js): the three jobs dealt round-robin, every shard calling take() in the same order.
 //   node tools/_dmg_wreckbind_check.js [--shard=i/N] [--root=<flyDiy>]
 'use strict';
@@ -51,9 +53,16 @@ function binding(card, tag) {
     const Q = tool('wreckq_check.js', [], 'cub-queue');
     yes(!Q.fatal && !(Q.errors || []).length && (Q.moments || []).length === 3, 'the Cub\'s queue pictures: the crash flown, the three moments reached, no page error'
       + (Q.fatal ? ' - ' + String(Q.fatal).slice(0, 300) : ' (' + (Q.moments || []).map(m => m.name).join(', ') + ')'));
-    for (const m of Q.moments || [])
+    if ((Q.moments || []).length !== 3) console.log('    (the run: first break at ' + Q.firstT + ' s, ended at ' + Q.simEnd + ' s of sim after ' + Q.pictures + ' pictures, ' + Q.wallS + ' s wall)');
+    for (const m of Q.moments || []) {
+      yes(m.held === true, 'at ' + m.name + ': the pause held the state (the sim\'s clock still across A, B and C)');
       yes(m.keptVsWhole.sizeDiff === 0 && m.wholeVsWhole.sizeDiff === 0 && m.keptVsWhole.mm <= m.wholeVsWhole.mm + 0.05,
-        'at ' + m.name + ': what a queue picture keeps is a whole pose (' + m.keptVsWhole.mm + ' mm against ' + m.wholeVsWhole.mm + ' mm between two whole poses, + 0.05; ' + m.keptVsWhole.meshes + ' meshes)');
+        'at ' + m.name + ': what a queue picture keeps is a whole pose (' + m.keptVsWhole.mm + ' mm against ' + m.wholeVsWhole.mm + ' mm between two whole poses of the same state, + 0.05; '
+        + m.keptVsWhole.meshes + ' meshes; ' + m.queued + ' queue pictures, ' + m.kept + ' kept)');
+    }
+    // a moment with no queue picture in its pause proved nothing about the queue: at least one must have had them
+    const qd = (Q.moments || []).filter(m => m.queued > 0).map(m => m.name);
+    yes(qd.length >= 1, 'the queue was exercised: queue pictures in the pause at ' + (qd.length ? qd.join(', ') : 'NO moment'));
   }
   try { fs.rmSync(tmp, { recursive: true, force: true }); } catch (e) {}
   console.log('  ' + (checks - fails) + '/' + checks + ' checks');
