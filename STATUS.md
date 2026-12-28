@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T00:13:09Z (UTC)
+- updated: 2026-12-28T01:13:54Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: deform-ws681w-b (alone)
-- last progress: 2026-12-28T00:13:08Z deform-ws681w-b starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T01:13:54Z deform-ws681w-b ended; standing by
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 22:48Z 27 Dec).
+RUNNING: deform-ws681w-b (* A0 REDS for Deform, Brutus-5: a355b6050, run_wb.sh from the root, ~1.5 h; node only) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
