@@ -1,3 +1,17 @@
+STOPPED firstseed-2n (REDS: replaced by firstseed-3n, Garage's cure) at 15:00:27 UTC by WORKER-2, in pass 1; the gate running then (ROUNDTRIP) was killed: NO VERDICT (cut), its partial log kept; the gates after it did not run.
+== verdicts so far
+COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+NEWPLANE | exit 0 | 52 s | GATE NEWPLANE: PASS;
+NEWPLANE-BUILDS | exit 0 | 86 s | GATE NEWPLANE-BUILDS: PASS;
+PLANELISTS | exit 0 | 9 s | GATE PLANELISTS: PASS;
+FLEET | exit 0 | 2 s | GATE FLEET: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+UISMOKE | exit 1 | 126 s | NO VERDICT
+UISMOKE-PHONE | exit 0 | 15 s | GATE UISMOKE-PHONE: PASS;
+UISMOKE-PHONEFLY | exit 0 | 57 s | GATE UISMOKE-PHONEFLY: PASS;
+-- WORKER-2: UISMOKE has NO VERDICT (THROW): ReferenceError: setInterval is not defined at garage.js:984 (garageInit, from test_ui_smoke.js:1127); run_gates' summary row says FAIL, but no GATE line
+== the job's own summary.txt as it stood:
 RUNNING firstseed-2n
 JOB firstseed-2n
 HEAD 0df5f5c2db2c0e4501982cf5247d7977f29ed61c
