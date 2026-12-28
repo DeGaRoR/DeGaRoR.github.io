@@ -1,4 +1,4 @@
 JOB polefar-2n (* A0 REDS, a short node job (BUILT SCENERYED PREMISES)); out claude/ci-results-polefar-2n, ci/polefar-2n-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
-start 2026-12-28T14:42:45Z; RUNNING
+start 2026-12-28T14:42:45Z; end 2026-12-28T14:48:02Z
 fresh detached worktree at ad28055a918e10a7378e6215bdbfc0dd440af795 (claude/ci/polefar-2n), HEAD ad28055a918e10a7378e6215bdbfc0dd440af795; from its root: bash ci/polefar-2n/run.sh $PWD/out-polefar-2n (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
