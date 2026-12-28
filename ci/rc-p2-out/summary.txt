@@ -1,0 +1,7 @@
+RUNNING rc-p2
+JOB rc-p2
+HEAD 5d4a0c959e60d8c56ae0527535a35ad74e7f228d
+node v22.23.5 nproc 4 start 2026-12-28T18:27:56Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
