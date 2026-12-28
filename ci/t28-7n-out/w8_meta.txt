@@ -2,3 +2,5 @@ job t28-7n (from * A0 REDS, release; WORKER-8, node only, own container, no help
 W8 start 2026-12-28T12:41:31Z; ref claude/ci/t28-7 96663a2dea14cd96ea62f865d21c1767d6c85772; HEAD 96663a2dea14cd96ea62f865d21c1767d6c85772; nproc 4; node v22.24.0
 cmd (worktree root): bash ci/t28-7/run.sh n "$PWD/out-t28-7n"; NO build (the built tree is the candidate); out copied to ci/t28-7n-out/ after every gate
 W8 screen: all 6 node only (ASSETS: as in t28-5n, a file census, no browser, no time limit). W8: ws681h-rc-b was FROZEN (SIGSTOP, whole process tree) while this ran alone, and resumed (SIGCONT) after
+W8 run.sh exit 0 at 2026-12-28T12:42:32Z
+W8 end 2026-12-28T12:42:32Z
