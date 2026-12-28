@@ -1,3 +1,5 @@
+STEERNEW RE-RUN (the first run: NO VERDICT, '[spawn error] ETIMEDOUT after 1800000 ms', every row it printed PASS) - alone, --jobs=1, the uncommitted 3 h timer copy of run_gates.js, own fresh worktree at a6e554da1f, built: RUNNING no GATE line yet
+
 DONE (reds: read against master d33acdc92a's base) steer3-1
 JOB steer3-1
 HEAD a6e554da1f2d4676a4a0826f27ce3ee32d8717cd
