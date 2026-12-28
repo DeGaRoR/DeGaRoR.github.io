@@ -1,7 +1,8 @@
-RUNNING water-keep-1c
+DONE ALL PASS water-keep-1c
 JOB water-keep-1c
 HEAD 3360152e26fc6654804e376b6718a1c927fb2734
 node v22.23.5 nproc 4 start 2026-12-28T07:49:42Z
+end 2026-12-28T08:01:43Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -9,4 +10,5 @@ ASSETS | exit 0 | 24 s | GATE ASSETS: PASS;
 LIGHT | exit 0 | 9 s | GATE LIGHT: PASS;
 FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;
 GARAGEBUGS | exit 0 | 56 s | GATE GARAGEBUGS: PASS;
+GARAGEBUGS-PAGE | exit 0 | 333 s | GATE GARAGEBUGS-PAGE: PASS;
 == FAIL rows, word for word
