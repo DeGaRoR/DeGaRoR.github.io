@@ -3411,6 +3411,8 @@
   // apart, as before (the A/B)
   const shadowFoldWrittenOff = () => typeof window !== 'undefined' && (window.FLYDIY_FOLD_WRITTEN === 0 ||
     /[?&]foldwritten=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  const shadowCabinFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_CABIN_FOLD === 0 ||
+    /[?&]cabinfold=0(?:&|$)/.test((window.location && window.location.search) || ''));   // B3: the cabin's insides in the one fold, as before
   const shadowFoldMat = (side, shadowSide) => {
     const mk = side + '|' + shadowSide; let mat = SHADOW_FOLD.mats.get(mk);
     if (!mat) { mat = MATLIB.make(THREE, 'basic', { colorWrite: false, depthWrite: false, side }, 'aircraft / shadow fold / depth'); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
@@ -3444,6 +3446,14 @@
     const writtenOff = shadowFoldWrittenOff();
     const groups = new Map();
     let nWritten = 0;
+    // B3 CABIN-FOLD (* Garage 28 Dec 2026, plans/PLANE-DRAWING-LIST-2026-12-28.md): outside the cockpit CABIN-FAR hides its live cabin
+    // (the seats, the crew layer, the liner, the gauges); their bones in the fold are zero then, their triangles collapsed - drawn as
+    // nothing, yet every vertex still ran. Each fold now holds its cabin casters LAST, and a second mesh (userData.cabinOut) shares its
+    // buffers and its skeleton and draws only the prefix before them (drawRange). Where the whole cabin is drawn (the cockpit, the shed,
+    // a hurt cabin) the fold itself is drawn, the very fold master draws; outside, the prefix in its place (cabinFar() below). The same
+    // triangles reach the map either way. ?cabinfold=0: no second mesh, as before
+    const live = (!shadowCabinFoldOff() && mdl.cabinFar && mdl.cabinFar.live) ? new Set(mdl.cabinFar.live) : null;
+    const inside = o => { if (!live) return false; for (let q = o; q && q !== grp; q = q.parent) if (live.has(q)) return true; return false; };
     grp.updateMatrixWorld(true);
     grp.traverse(o => {
       if (!o.isMesh || !o.castShadow || o.userData.shadowFoldMesh) return;
@@ -3462,10 +3472,12 @@
       if (g.drawRange && (g.drawRange.start !== 0 || g.drawRange.count !== Infinity)) return why('range');
       const k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask;
       let G = groups.get(k);
-      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [], wr: [] });
-      if (wr) { G.wr.push(o); nWritten++; } else G.list.push(o);
+      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [], wr: [], cab: [], cabWr: [] });
+      if (wr) nWritten++;
+      if (inside(o)) (wr ? G.cabWr : G.cab).push(o); else (wr ? G.wr : G.list).push(o);
     });
-    for (const G of groups.values()) for (const o of G.wr) G.list.push(o);   // B4: the written ones last - their copies one range
+    // B4 x B3: [outside | outside written, cabin written | cabin] - B4's written casters one block (one upload range), B3's cabin the suffix
+    for (const G of groups.values()) { for (const o of G.wr) G.list.push(o); G.nOut = G.list.length; for (const o of G.cabWr) G.list.push(o); for (const o of G.cab) G.list.push(o); G.cab = G.cab.concat(G.cabWr); }
     const out = { folds: [], from: 0, to: 0, verts: 0, skip, written: nWritten };
     const grpInv = new THREE.Matrix4().copy(grp.matrixWorld).invert(), m4 = new THREE.Matrix4(), sp = new THREE.Sphere();
     for (const G of groups.values()) {
@@ -3475,7 +3487,7 @@
       const P = new Float32Array(nV * 3), SI = G.list.length <= 255 ? new Uint8Array(nV * 4) : new Uint16Array(nV * 4), SW = new Uint8Array(nV * 4);
       const IX = nV > 65535 ? new Uint32Array(nI) : new Uint16Array(nI);
       const mem = [];
-      let vo = 0, io = 0, all = null;
+      let vo = 0, io = 0, all = null, ioOut = 0, vCab = 0;
       G.list.forEach((o, b) => {
         const g = o.geometry, pa = g.attributes.position, n = pa.count, ni = g.index ? g.index.count : n;
         P.set(pa.array.subarray(0, n * 3), vo * 3);
@@ -3487,6 +3499,7 @@
         if (all) all.union(sp); else all = sp.clone();
         mem.push({ o, g, pa, vo, n, io, ni, ver: pa.version, gone: false });
         vo += n; io += ni;
+        if (b < G.nOut) ioOut = io; else vCab += n;   // B3: the index prefix of the outside casters
       });
       const geo = new THREE.BufferGeometry();
       const posA = new THREE.BufferAttribute(P, 3);
@@ -3555,9 +3568,26 @@
         if (M.g.index) (M.g.userData.ixMirror || (M.g.userData.ixMirror = [])).push({ ix: IX, io: M.io, vo: M.vo, n: M.ni, attr: geo.index, pos: posA, nrm: null, nv: M.n, shadowFold: true });
       }
       out.folds.push(fold); out.from += mem.length; out.to++; out.verts += nV;
+      if (G.cab.length) {   // B3: the fold's outside prefix, drawn in its place where the cabin is simple (cabinFar())
+        let fo = null;
+        if (G.nOut) {
+          const g2 = new THREE.BufferGeometry();
+          for (const a of ['position', 'skinIndex', 'skinWeight']) g2.setAttribute(a, geo.attributes[a]);
+          g2.setIndex(geo.index); g2.setDrawRange(0, ioOut); g2.boundingSphere = all.clone();
+          fo = new THREE.SkinnedMesh(g2, mat);
+          fo.name = 'craftShadowFoldOut'; fo.userData.shadowFoldMesh = true; fo.userData.cabinOut = true; fo.visible = false;
+          fo.castShadow = true; fo.receiveShadow = false; fo.frustumCulled = true; fo.layers.mask = G.mask;
+          fo.boundingSphere = all.clone();
+          for (const k of ['computeBoundingSphere', 'computeBoundingBox', 'raycast', 'intersectsFrustum', 'onBeforeShadow', 'onBeforeRender']) fo[k] = fold[k];
+          fo.bindMode = fold.bindMode; fo.bind(skel, new THREE.Matrix4());
+          grp.add(fo);
+        }
+        (out.cabin || (out.cabin = [])).push({ full: fold, out: fo });
+        out.cabinVerts = (out.cabinVerts || 0) + vCab;
+      }
     }
     mdl.shadowFold = out;
-    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, written: out.written, skip: Object.assign({}, skip) };
+    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, written: out.written, cabinFolds: out.cabin ? out.cabin.length : 0, cabinOut: out.cabin ? out.cabin.filter(c => c.out).length : 0, cabinVerts: out.cabinVerts || 0, skip: Object.assign({}, skip) };
     return out;
   }
   // THE FOLD'S BUFFERS AT THE HAND-OVER (ROUNDTRIP, A0 REDS 23 Dec: "no background loading in flight" red since PLANE-FOLD A, the first 40
@@ -17599,6 +17629,8 @@
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
     // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
     // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
+    // B3: CABIN-FAR's cabin made here, before the fold, so the fold knows its live cabin (cabinReady, later under the same screen, warms it)
+    if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen && !model.fbBuilt && !shadowCabinFoldOff()) CABIN_FAR.ready(THREE, model);
     try { if (model && !model.fbBuilt) shadowFoldUp(shadowFoldBuild(model)); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
@@ -23007,6 +23039,8 @@
     if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
     const D = inGarage ? null : dmgNow();
     CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
+    // B3 CABIN-FOLD: with the whole cabin the fold itself; simple (its casters hidden, their bones zero), the fold's outside prefix
+    const SF = model.shadowFold; if (SF && SF.cabin) { const simple = !!(model.cabinFar && model.cabinFar.simple); for (const c of SF.cabin) { c.full.visible = !simple; if (c.out) c.out.visible = simple; } }
   }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
