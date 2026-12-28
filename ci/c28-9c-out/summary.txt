@@ -2,3 +2,9 @@ c28-9c HEAD f408d481e1c6ab3785d65ce3eecd32ec49349f59 start 2026-12-28T12:11:44Z
 == line 1 start 12:11:44: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 1 exit 0 12:11:44
 == line 2 start 12:11:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PAGE
+   line 2 exit 0 12:36:06
+GATE SIMWORKER-PAGE: PASS
+SIMWORKER-PAGE PASS  1462.5 s
+== per gate (c28-9c, 12:36:06)
+SIMWORKER-PAGE PASS       1 PASS;
+REDS C28 9c DONE 12:36:06: PASS 1 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
