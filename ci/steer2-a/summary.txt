@@ -6,7 +6,7 @@ L1 (l1.log): [WORKER-5] exit 0 at 21:51:23Z
 L2 (l2.log): [WORKER-5] exit 0 at 21:51:29Z 
 L3 (l3.log): [WORKER-5] exit 0 at 00:04:30Z 
 L4 (l4.log): [WORKER-5] exit 0 at 00:17:08Z 
-L5 (l5.log): 
+L5 (l5.log): [WORKER-5] exit 0 at 02:17:47Z 
 L6_BUILD_A2 (l6_build_A2.log): [WORKER-5] exit 0 at 21:53:05Z 
 L6 (l6.log): (not yet)
 L1 build: build 2a963db44d29 (575 named inputs), 2828 ms
@@ -60,5 +60,7 @@ TAXICLEAR shard 3/4  identical  (exit 0, PASS)
 UNIFY shard 0/4  identical  (exit 1, FAIL)
 UNIFY shard 1/4  identical  (exit 0, PASS)
 UNIFY shard 2/4  identical  (exit 0, PASS)
+UNIFY shard 3/4  identical  (exit 0, PASS)
+steer_ident DONE: 11 identical, 6 diff, 0 only in one tree (17 lines)
 
 == L6 steer_ident, A2 vs B, --tier=all: PARTS,JOIN,PANELGEAR,GARAGEIDS (every line it printed)

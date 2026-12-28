@@ -15,3 +15,6 @@ TAXICLEAR shard 3/4  identical  (exit 0, PASS)
 UNIFY shard 0/4  identical  (exit 1, FAIL)
 UNIFY shard 1/4  identical  (exit 0, PASS)
 UNIFY shard 2/4  identical  (exit 0, PASS)
+UNIFY shard 3/4  identical  (exit 0, PASS)
+steer_ident DONE: 11 identical, 6 diff, 0 only in one tree (17 lines)
+[WORKER-5] exit 0 at 02:17:47Z
