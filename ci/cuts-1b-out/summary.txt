@@ -8,3 +8,9 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 COVERBLOCKS | exit 0 | 892 s | GATE COVERBLOCKS: PASS;
 == FAIL rows, word for word
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     0.9 s
+
+== WORKER-6: run_gates' own summary row for COVERBLOCKS, word for word
+COVERBLOCKS PASS   892.6 s
