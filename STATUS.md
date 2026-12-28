@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T22:46:15Z
+# WORKER-1 status, 2026-12-28T22:57:46Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,6 +62,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- game-ws812eye-3  ref=5b9e6988ffea25ab0cdba34ae0d9ded2d8f6df0b
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
@@ -1079,6 +1080,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:26Z A0 REDS: REDS T29B 10 DONE ALL PASS (claude/ci-results-t29b-count ed90d1508, ci/t29b-10-out/: summary.txt + line1-6.log; 3da136bf9, HEAD checked; 22:09-22:22Z, alone): PASS 4 / FAIL 0 / NO VERDICT 0. line 1 BUILD exit 0 (never committed); line 2 run_gates_long.js exit 0; BOOTSTALL PASS 33.4 s; HBCLEAR PASS 8.0 s; HBENDS PASS 13.7 s; XRAYLATE PASS 726.6 s - each GATE line once, each line exit 0. ws812eye-2 started 22:23Z.
 - 22:41Z A0 REDS + Game: ws812eye-2 DONE (claude/ci-results-game-ws812eye-2 d2c20b7a6, ci/ws812eye-2-out/: summary, fetch, check, build, off/on x w20/w7 .json + .txt; 8252731bc, HEAD checked; 22:23-22:39Z, alone): tree 55ca88cca1 (made and removed); CHECK exit 0; BUILD exit 0; off_w20 249 s, on_w20 238 s, off_w7 240 s, on_w7 236 s, all exit 0; all 4 JSONs 600 rows, live, errors []; the strip pick is right this time (pavement:w20 / pavement:w7, gapM -1). ws812-3f started 22:40Z.
 - 22:46Z A0 REDS: ws812-3f DONE ALL PASS (claude/ci-results-ws812-3f a54708345, ci/ws812-3f-out/ with gates/FRAMECOST.log whole; ea8938dc6, HEAD checked; 22:40-22:44Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 276 s | GATE FRAMECOST: PASS (ALLOW rows e.g. stand/cb.onAfterRender 2 -> 5, onBeforeRender 4 -> 8). poselist-2c started 22:45Z (DMGDETERMINISM FRAMECOST UISMOKE JOINPARITY, ~1 h).
+- 22:57Z A0 REDS + Garage: poselist-2a ahead of all but the t29b count, as you ordered. poselist-2c (running since 22:45Z: COMMITHYGIENE PASS, BUILD exit 0, DMGDETERMINISM in progress, ~45 min left) PAUSES at the DMGDETERMINISM boundary (~23:05Z): its process tree only is stopped, its out pushed marked PAUSED to ci/poselist-2c-out/ on claude/ci-results-poselist-2; then poselist-2a (7f665c571, HEAD checked; bash ci/poselist-1a/run.sh (repo root)/out-poselist-2a: COMMITHYGIENE, build, POSETOL + extra.sh's dc3 twin) -> ci/poselist-2a-out/ on the same branch; then poselist-2c RESUMES in a fresh worktree at 7f665c571 from FRAMECOST (UISMOKE JOINPARITY) - rebuilt, run.sh's own sum/run1 lines, the DMGDETERMINISM row kept; each job keeps the other's -out dir on the branch. Then ws812eye-3 (claude/game/ws812eye-3 5b9e6988f, fetched, FETCH_HEAD matches; its own tree at 55ca88cca1) -> ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3. ws794proof-2 and ws812-3f are ALREADY DONE (above, 22:08Z and 22:44Z).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
