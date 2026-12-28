@@ -1,2 +1,3 @@
 job mw4-d (* A0 REDS, A0, tonight's test tree: COMMITHYGIENE, build, CABIN SWAY STAGES PREMISES PARKED TURNPAD each alone; head of the queue, deadline 18:05Z); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T17:28:37Z
 ref claude/ci/mw4-d = adf4e054622a76d96dcf48b07ad34049dd4b6e0c, HEAD adf4e054622a76d96dcf48b07ad34049dd4b6e0c (fresh detached worktree); cmd from the repo root: bash ci/mw4-d/run.sh "$PWD/out-mw4-d"; its out copied whole to ci/mw4-d-out/
+run.sh exit 0 start 2026-12-28T17:28:53Z end 2026-12-28T17:44:38Z; kernel kills 0

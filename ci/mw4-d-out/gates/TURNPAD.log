@@ -1,0 +1,14 @@
+=== TURNPAD ===
+selftest: the pads made octagons, 2 flattens taken out
+  FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+  FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
+  FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+  FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
+  21 ok, 0 failed
+GATE TURNPAD: PASS
+
+──────── summary ────────
+TURNPAD   PASS   212.1 s
+total            212.1 s
+
+BATTERY: PASS

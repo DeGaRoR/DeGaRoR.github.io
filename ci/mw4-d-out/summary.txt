@@ -1,7 +1,8 @@
-RUNNING mw4-d
+DONE ALL PASS mw4-d
 JOB mw4-d
 HEAD adf4e054622a76d96dcf48b07ad34049dd4b6e0c
 node v22.23.5 nproc 4 start 2026-12-28T17:28:53Z
+end 2026-12-28T17:44:38Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -10,4 +11,9 @@ SWAY | exit 0 | 0 s | GATE SWAY: PASS;
 STAGES | exit 0 | 173 s | GATE STAGES: PASS;
 PREMISES | exit 0 | 79 s | GATE PREMISES: PASS;
 PARKED | exit 0 | 476 s | GATE PARKED: PASS;
+TURNPAD | exit 0 | 213 s | GATE TURNPAD: PASS;
 == FAIL rows, word for word
+TURNPAD |   FAIL BEFORE m_turn_nw: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+TURNPAD |   FAIL BEFORE m_turn_nw: level with its runway end (the wheels' ground within 0.10 m)  (end 36.88 m, the pad -4.04 .. +0 m)
+TURNPAD |   FAIL BEFORE m_turn_se: a circle (>= 32 points, radii within 3 %)  (8 points, radius 55..55 m)
+TURNPAD |   FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
