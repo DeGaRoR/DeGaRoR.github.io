@@ -1,0 +1,24 @@
+=== SMALLSKIN ===
+1. the source
+  ok   every character instance is skinned small (crew, passengers: one build)
+  ok   the picture's draw swaps the bind inverse in and back
+  ok   so do the shadows' draws
+  ok   the editor's highlight copy draws with the same
+  ok   the module hands smallSkinMesh out
+2. the flight (node: the real smallSkin, the GPU's float32)
+  ok   smallSkin found in _cage_char.js
+  at 10 km, 2 m a frame: SMALL-SKIN 0.000 mm; three's attached bind 1.951 mm (a face 0.8 m away at 5K: 7.2 px)
+  ok   SMALL-SKIN: the face within 0.05 mm of its place (0.000 mm)
+  ok   the mutant: three's attached bind misses by more than 0.5 mm (1.951 mm) - the gate sees the defect it guards
+  at 6 km: SMALL-SKIN 0.000 mm; three's attached bind 0.931 mm
+  ok   at 6 km too: red to green - the old bind over 0.25 mm (0.931), SMALL-SKIN under 0.05 mm (0.000)
+  ok   between draws the bind inverse is three's own (inverse(matrixWorld))
+  ok   the CPU's read of the skin (applyBoneTransform) gives the true place (5.2e-8 m)
+  11/11 rows
+GATE SMALLSKIN: PASS
+
+──────── summary ────────
+SMALLSKIN PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS

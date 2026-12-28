@@ -8,4 +8,7 @@ BUILD | exit 0
 PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
 SKINMAT | exit 0 | 4 s | GATE SKINMAT: PASS;
 SPLAT | exit 0 | 6 s | GATE SPLAT: PASS;
+LIVERYSET | exit 0 | 111 s | GATE LIVERYSET: PASS;
+SMALLSKIN | exit 0 | 0 s | GATE SMALLSKIN: PASS;
+SKIN | exit 0 | 4 s | GATE SKIN: PASS;
 == FAIL rows, word for word
