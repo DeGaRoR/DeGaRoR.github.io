@@ -10,3 +10,4 @@ builds/player/chinook_modified_2026-12-04.json | fus STABLE (0/-) | cowl - | 683
 builds/player/race_jojo_2026-12-24.json | fus STABLE (0/-) | cowl - | 760 s
 builds/rufus_2026-10-18_certified.json | fus STABLE (0/-) | cowl - | 727 s
 tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | fus STABLE (0/-) | cowl - | 858 s
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1628 s
