@@ -1,1 +1,2 @@
 -- WORKER-2: HEAD 6b6a03dabeeaf56b053b26047d98704284cc30e4 (checked = 6b6a03dabeeaf56b053b26047d98704284cc30e4); run as two parts (parts/: the job's run.sh line for line, cut after 'one A'), each in a fresh env -i shell from the repo root; df at part A end: 9.8G free; OOM kills: 0
+-- WORKER-2: HEAD 6b6a03dabeeaf56b053b26047d98704284cc30e4 (checked = 6b6a03dabeeaf56b053b26047d98704284cc30e4); run as two parts (parts/: the job's run.sh line for line, cut after 'one A'), each in a fresh env -i shell from the repo root; df at part B end: 9.8G free; OOM kills: 0
