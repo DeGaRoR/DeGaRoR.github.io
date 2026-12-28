@@ -1,0 +1,7 @@
+id: savecyc-1 shard 3 of 6 (from * A0 REDS, fleet fixes, read only)
+ref: 3a17143c9effd78d817a7c8406c3846091eab51e (claude/ci-input-savecyc-1), fresh detached worktree, HEAD verified
+start UTC: 2026-12-28T02:45:57Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper
+command: cd flyDiy && bash ci_input/savecyc/job.sh ../ci/savecyc-1-3/res 3 6
+end UTC: 2026-12-28T07:25:55Z (PAUSED for the release count)
