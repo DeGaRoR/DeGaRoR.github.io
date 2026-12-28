@@ -1,1 +1,7 @@
-RUNNING since 2026-12-28T09:19:53Z (WORKER-5)
+RUNNING doors-2
+JOB doors-2
+HEAD 3e91a72ee50376dcc1e050457bd0354659853d16
+node v22.23.5 nproc 4 start 2026-12-28T09:20:28Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
