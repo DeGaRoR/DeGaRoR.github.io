@@ -1,8 +1,9 @@
 destto-abba-2 at [CLOUD] WORKER-9, HEAD b377bf88c3d688c0f20eb67fd24290f7979ab871. RUN 2 (11:2xZ): run 1 ended at once with FAIL no live worktree - the full SHA in run.sh, e1957d192a6c5e0b5da6c1c3bd51eb37ee3adeeb, is no object on the remote (not our ref); its short form e1957d192a (the job comment and A0 message) is e1957d192a46e09ff299bcc73bb32e49b884e126 (claude/a0-brutus-3, on master), so W9 made the live worktree there first and run.sh, unchanged, used it ([ -d live-e1957d ]). Run 1 logs: run1_failed.log, meta1_failed.txt. The wall / ms-per-simulated-second figures are the job's measurements on this shared cloud box, not verdicts; a verdict is only a GATE line.
 
-RUNNING destto-abba-2
+DONE destto-abba-2
 A f408d481e1 (RC built)  B e1957d192a (live built)
 nproc 4 node v22.24.0
 run 1 A rc 0 |  air:cub: ok (110 s)  store:cub: ok (110 s)  | GATE DESTTO: PASS | SIMCLOCK sim 572.8 s, 34367 steps, wall 220.4 s, 384.83 ms per simulated second
 run 2 B rc 1 |  air:cub: ok (101 s)  store:cub: 1 failed (247 s)  | GATE DESTTO: FAIL | SIMCLOCK sim 726.0 s, 43563 steps, wall 348.3 s, 479.77 ms per simulated second
 run 3 B rc 1 |  air:cub: ok (87 s)  store:cub: 1 failed (274 s)  | GATE DESTTO: FAIL | SIMCLOCK sim 726.0 s, 43563 steps, wall 362.1 s, 498.78 ms per simulated second
+run 4 A rc 0 |  air:cub: ok (116 s)  store:cub: ok (117 s)  | GATE DESTTO: PASS | SIMCLOCK sim 572.8 s, 34367 steps, wall 233.1 s, 406.93 ms per simulated second
