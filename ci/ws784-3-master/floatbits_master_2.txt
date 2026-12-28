@@ -1,1 +1,29 @@
 list:6 Twin busher floats 4b  (builds/candidates/Twin_busher_floats_4b.json)
+    loaded: 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held) | 2.1180686965658224 / -0.870194767216104 (held)  scene #32b0d053
+    loaded fly x 2.1180686965658224 y -0.870194767216104 spec #671ee906
+  ok    list:6 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  FAIL  list:6 edited: the same rows built twice are the same bits (19 objects differ)
+    edited fltZ 0 -> 0.05: 2.0465121248766223 / -0.870194767216104 (one-step) | 2.0437025668925686 / -0.870194767216104 (one-step (moving -1.49e-2 m)) | 2.0453824807330494 / -0.870194767216104 (one-step (moving -1.68e-3 m))  scene #6b77386b
+    edited fly x 2.0453824807330494 y -0.870194767216104 spec #34fd7cb8
+  FAIL  list:6 edited: the step stands on the canon
+  FAIL  list:6 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+list:34 Test copy: Twin busher 3  (tools/fixtures/test_copies/Twin_busher_floats_3.json)
+    loaded: 2.031192244243246 / -0.870194767216104 (held) | 2.031192244243246 / -0.870194767216104 (held) | 2.031192244243246 / -0.870194767216104 (held) | 2.031192244243246 / -0.870194767216104 (held)  scene #d4ab71c4
+    loaded fly x 2.031192244243246 y -0.870194767216104 spec #95a22a9f
+  ok    list:34 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  FAIL  list:34 edited: the same rows built twice are the same bits (19 objects differ)
+    edited fltZ 0 -> 0.05: 1.9729479862534594 / -0.870194767216104 (one-step) | 1.9702609009739704 / -0.870194767216104 (one-step (moving -1.46e-2 m)) | 1.9719445003170653 / -0.870194767216104 (one-step (moving -1.68e-3 m))  scene #2b6e2348
+    edited fly x 1.9719445003170653 y -0.870194767216104 spec #d96812b4
+  FAIL  list:34 edited: the step stands on the canon
+  FAIL  list:34 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+list:64 Test copy: C172 on Wipline 2350, Sep (retiring: to list:4 in ONE-CESSNA)  (tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json)
+    loaded: 1.6443235310008306 / -1.0904224458240612 (held) | 1.6443235310008306 / -1.0904224458240612 (held) | 1.6443235310008306 / -1.0904224458240612 (held) | 1.6443235310008306 / -1.0904224458240612 (held)  scene #369a6961
+    loaded fly x 1.6443235310008306 y -1.0904224458240612 spec #e951a870
+  ok    list:64 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  FAIL  list:64 edited: the same rows built twice are the same bits (19 objects differ)
+    edited fltZ -0.22 -> -0.17: 1.1638551591733979 / -1.0904224458240612 (one-step) | 1.160426154977632 / -1.0904224458240612 (one-step (moving -1.22e-2 m)) | 1.1621685777242767 / -1.0904224458240612 (one-step (moving -1.74e-3 m))  scene #161fb471
+    edited fly x 1.1621685777242767 y -1.0904224458240612 spec #a05176a6
+  FAIL  list:64 edited: the step stands on the canon
+  FAIL  list:64 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+GATE FLOATBITS: FAIL
+SHARD 2/4: 3 of 11 heavy jobs

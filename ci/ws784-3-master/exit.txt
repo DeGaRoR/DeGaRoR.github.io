@@ -2,3 +2,4 @@ worktree 0 HEAD 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
 build(master) 0
 FLOATBITS(master, the before column) shard 0/4 1 GATE FLOATBITS: FAIL
 FLOATBITS(master, the before column) shard 1/4 1 GATE FLOATBITS: FAIL
+FLOATBITS(master, the before column) shard 2/4 1 GATE FLOATBITS: FAIL
