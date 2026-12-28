@@ -1,3 +1,4 @@
 job plantslice-1 (from * A0 REDS; WORKER-8, node only, own container, no helper; nothing else running beside it)
 W8 start 2026-12-28T06:38:47Z; ref claude/ci/plantslice-1 371a117775cf0489501d16f963fda30b7cd82071; HEAD 371a117775cf0489501d16f963fda30b7cd82071
 cmd (repo root of the fresh worktree): bash ci/plantslice-1/run.sh "$PWD/out-plantslice-1"; out copied to ci/plantslice-1-out/ after every gate
+W8 run.sh exit 1 at 2026-12-28T07:19:34Z
