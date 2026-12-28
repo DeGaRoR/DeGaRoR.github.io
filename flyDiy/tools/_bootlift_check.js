@@ -122,12 +122,16 @@ async function child(which) {
     if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = HARD;
     await P.until(() => {
       const B = W.BOOT;
-      if (B._watchArmed !== armed) { armed = B._watchArmed; if (armed - B.opt.t0 >= HARD) out.looks++; }
+      if (B._watchArmed !== armed) { armed = B._watchArmed; if (armed - B.opt.t0 >= HARD) out.looks++;
+        // bootlift-hard-2 (WS-790, REDS: never re-aimed without a cause): what the boot stands on at each watchdog look
+        const tn = W.performance.now(); (out.trace = out.trace || []).push({ t: Math.round(tn - B.opt.t0), state: B.state, cur: B.current && B.current.id,
+          ev: Math.round(tn - B.lastEvent), prog: B._progT ? Math.round(tn - B._progT) : null, pend: typeof B.pendingPrograms === 'function' ? !!B.pendingPrograms() : null }); }
       return B.state === 'gone';
     }, V_MAX);
     const L = bootLog(W);
     out.end = { state: W.BOOT.state, ready: L.some(e => e.k === 'ready'), fails: L.filter(e => e.k === 'fail').map(e => e.reason), steps: L.filter(e => e.k === 'step').map(e => e.id), vS: Math.round(P.clock.t / 1000),
       endMs: W.performance && W.performance.now ? Math.round(W.performance.now() - W.BOOT.opt.t0) : null };
+    out.log = L.slice(-40).map(e => [e.t, e.k, e.id || e.reason || e.ms || ''].join(':'));
   } else if (which === 'under') {
     const ok = await P.until(() => W.BOOT && W.BOOT.state === 'loading' && W.BOOT.set === 'garage' && W.BOOT.current && W.BOOT.current.id === 'world', V_MAX);
     const d = W.document, n0 = trips(W).length;
@@ -197,6 +201,8 @@ function verdict(r) {
   }
   if (r.which === 'hard') {
     ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s; ' + JSON.stringify(Object.assign({}, r.timing || {}, { endMs: r.end.endMs })) + ')');
+    if (!(r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)))) { console.log('  TRACE  hard: the looks ' + JSON.stringify(r.trace || []).slice(0, 1500));
+      console.log('  TRACE  hard: the boot log tail ' + JSON.stringify(r.log || []).slice(0, 1500)); }
     if (r.timing && r.end.endMs != null && r.end.endMs > 0.8 * r.timing.lastResortMs) console.log('  NOTE   hard: the chain (' + r.end.endMs + ' ms) is within 80 % of the last resort (' + r.timing.lastResortMs + ' ms): it grew - see WS-790');
     ok(r.looks > 0 || !r.end.ready, 'hard: the watchdog looked past the timeout while the chain still ran (' + r.looks + ' looks: none = the row above proves nothing)');
   }
