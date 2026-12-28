@@ -1,0 +1,2 @@
+  BAD C172 w15 calm: [-hdg (down 1.6 %)] normal k 1.25 Vr 31 | off at 31.4 m/s (1.27 Vs) in 339 m, 15 m in 1003 m | CROSSWIND | TOUCH {"t":0.3,"V":31.8} | over the tops: record 1.2 m (at 342), canopy map 1.2 m (at 342)
+  BAD Cub w4 calm: [+hdg (down 21.1 %)] normal k 1.25 Vr 19.3 | off at 15.9 m/s (1.03 Vs) in 58 m, 15 m in 431 m | CROSSWIND | FALL {"t":0.1,"h":-5.4,"by":0.31} | over the tops: record 1.8 m (at 62), canopy map 1.8 m (at 62)
