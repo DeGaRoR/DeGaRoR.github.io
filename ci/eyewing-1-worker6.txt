@@ -1,3 +1,6 @@
 WORKER-6: SHA 1028241f3d81028dc161ac57bac43a22575a6fd5 (want 1028241f3d81028dc161ac57bac43a22575a6fd5; claude/ci/eyewing-1), a fresh detached worktree
 cmd, from the repo root: bash ci/eyewing-1/run.sh "$PWD/out-eyewing-1"  (it builds - never committed - then tools/perf/eye_wing.js: 3 node pages through _page_node.js, a virtual clock, no Chrome)
 start 2026-12-28T16:58:17Z
+run.sh exit 0; end 2026-12-28T17:13:55Z; other node processes seen during the run: see eyewing-1-worker6.txt
+git status of flyDiy/ after the run (its run.sh restores it): 
+no Chrome process seen during the run (checked every 5 s)
