@@ -1,13 +1,15 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T19:05:18Z (UTC)
+- updated: 2026-12-28T19:23:25Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws772-3 (from * A0 REDS for * Planes · seaplanes): RUNNING since 19:0xZ on 162d259b1 (job3.sh: build 0, pageprobe running); then ws785-2b; savecyc-1-6 FROZEN
-- last progress: 19:05Z: ws785-2 DONE @ 47bebe351 (LINEUP, LABEND red; the rest PASS); ws785-5 DONE @ 28ef20b8d; ws772-3 running; then ws785-2b, then savecyc
-- queue: 0a2. ws772-3 [RUNNING since 19:0xZ] (from * A0 REDS for * Planes · seaplanes; REPLACES ws772-2, which never started): job3.sh on claude/ci-input-ws772-3 162d259b1; out claude/ci-results-ws772-3
-0a3. ws785-2b (from * A0 REDS, airfields, the owner's candidate 3): COMMITHYGIENE + build + LINEUP LABEND TESTFIELD TAXICLEAR TAKEOFF on claude/ci/ws785-2b 8ddd6725e; out claude/ci-results-ws785-2b
+- running job: - ws772-4 then ws808-programs-b4, -b2, then ws785-2b again (from * A0 REDS): RUNNING since 19:23Z, one at a time, each at oom_score_adj 1000 (savecyc-1-6's frozen census holds ~7.3 GB; W8 may not lower its score, so a short job is the kernel's first pick if memory runs out)
+- last progress: 19:23Z: ws772-3 DONE @ 510e433cc; ws785-2b stopped for ws772-4 and ws808-programs (A0), rerun after
+- queue: 0a3a. ws772-4 (from * A0 REDS, FIRST): job4.sh on claude/ci-input-ws772-4 f5bebf580; out claude/ci-results-ws772-4 - RUNNING
+0a3b. ws808-programs-b4 (from * A0 REDS, Garage·phone): ci/ws808-programs/run.sh on claude/garage-ws808-programs-b4 e40645138; out claude/ci-results-ws808-programs-b4
+0a3c. ws808-programs-b2: the same on claude/garage-ws808-programs-b2 5c1bdf0a6; out claude/ci-results-ws808-programs-b2
+0a3. ws785-2b (from * A0 REDS, airfields, the owner's candidate 3): COMMITHYGIENE + build + LINEUP LABEND TESTFIELD TAXICLEAR TAKEOFF on claude/ci/ws785-2b 8ddd6725e; out claude/ci-results-ws785-2b - STOPPED 19:2xZ @ acf623eef (A0's order came after it started), RERUN FROM THE START after the three below
      (savecyc-1-6 stays FROZEN for all three; then it resumes, then the chain)
 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
@@ -158,6 +160,7 @@
 - ws772-2 (from * A0 REDS): REPLACED by ws772-3 before it started (A0); nothing ran
 - ws785-2 (from * A0 REDS, airfields) DONE 19:0xZ @ 47bebe351 on cd362a908: COMMITHYGIENE PASS, build 0; LINEUP FAIL (2) (jolene HOME cub: stand to roll 259 s > 190 s), LABEND FAIL (cub:3.0 b and cub:1.6 b: the roll starts 109 m short of the far end), TESTFIELD PASS, TAXICLEAR PASS (4 shards; KNOWN rows only), TAKEOFF PASS
 - ws785-5 (from * A0 REDS, airfields) DONE 19:0xZ @ 28ef20b8d on 2a2931442: BUILD after 0, WAYS after 0, RAN
+- ws772-3 (from * A0 REDS for * Planes · seaplanes) DONE 19:16Z @ 510e433cc on 162d259b1: build 0, probe 0, ALL DONE (read-only)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
