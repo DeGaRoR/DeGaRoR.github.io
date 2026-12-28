@@ -1,7 +1,8 @@
-RUNNING ws794-1n
+DONE (reds: read against master d33acdc92a's base) ws794-1n
 JOB ws794-1n
 HEAD 7566d4c6fba4a2b39952198156f46cee34f71973
 node v22.24.0 nproc 4 start 2026-12-28T20:22:26Z
+end 2026-12-28T21:12:35Z
 == verdicts
 COMMITHYGIENE | exit 1 | 0 s | GATE COMMITHYGIENE: FAIL;
 BUILD | exit 0
@@ -15,6 +16,8 @@ MICRO | exit 0 | 121 s | GATE MICRO: PASS;
 PATCHWORKER | exit 0 | 411 s | GATE PATCHWORKER: PASS;
 ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
 GROUNDLIB | exit 0 | 2 s | GATE GROUNDLIB: PASS;
+PREMISES | exit 0 | 76 s | GATE PREMISES: PASS;
+SNOWMUDFX | exit 0 | 1 s | GATE SNOWMUDFX: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
