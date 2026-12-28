@@ -2525,6 +2525,13 @@ var COVER_RING = (() => {
           mix(new Uint8Array(new Float64Array([c.cx, c.cz, c.dTier || 0, c.n]).buffer));
           for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); }
         return { hash: h.toString(16), cells: n, making }; },
+      // per cell, for an on/off pair that flew (the eye's path differs by a picture or two, so the field's tiers may too): only the cells planted
+      // whole (the cover's and the rocks' rings have no tiers; the field's tier 0) - { square: hash }, compared on the squares both loads hold
+      cellHashes: () => { const out = {};
+        for (const [k, c] of cells) { if (c.making || c.lent || (c.dTier || 0) > 0) continue; let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };
+          mix(new Uint8Array(new Float64Array([c.n]).buffer)); for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength));
+          out[k] = h.toString(16); }
+        return out; },
       sliceStat: () => ({ on: SLICE.on, n: SLICE.n, frameMs: SLICE.frameMs, yields: SLICE.yields, cut: SLICE.cut, waitMax: +STAT.waitMax.toFixed(1), gapMin: +STAT.gapMin.toFixed(1), gap: STAT.gap }),
       sliceReset: () => { STAT.waitMax = 0; STAT.gapMin = Infinity; return 1; },
       dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
