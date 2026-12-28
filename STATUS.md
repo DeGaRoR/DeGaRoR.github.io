@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T15:22:55Z (UTC)
+- updated: 2026-12-28T15:31:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: planes-dc3name-g2 HERE; then game-ws734-2
-- last progress: 15:22Z game-ws734-1 DONE 3/1 (DMGWRECKBIND shard 2/3)
-- queue: planes-dc3name-g2 (* A0 REDS, Planes: ebd413a370): RUNNING HERE since ~15:18Z
-game-ws734-2 (* A0 REDS, Game's cure: 3d6f552e82, COMMITHYGIENE + DMGWRECKBIND + JOINPARITY; ~30 min): next, same lane (waits for planes)
+- running job: game-ws734-2 HERE
+- last progress: 15:31Z planes-dc3name-g2 DONE 6/6; game-ws734-2 running
+- queue: game-ws734-2 (* A0 REDS, Game's cure: 3d6f552e82): RUNNING HERE since 15:31Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -191,6 +190,7 @@ game-ws734-2 (* A0 REDS, Game's cure: 3d6f552e82, COMMITHYGIENE + DMGWRECKBIND +
 - deform-stoldef (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 8b9704a5e
 - ws734-on2-n (* A0 REDS; 2476dec95a; 11:08-13:47Z 28 Dec, second try): DONE ALL PASS 19/19, extra.sh identity checks all sameBits/gameSame; out a3f8257c6
 - game-ws734-1 (* A0 REDS, Game; 0000e7e378; 14:49-15:21Z 28 Dec): DONE 3 PASS / 1 FAIL (DMGWRECKBIND shard 2/3, the Cub's queue pictures, 3 rows); out 73ffc17ff
+- planes-dc3name-g2 (* A0 REDS, Planes; ebd413a370; 15:18-15:31Z 28 Dec): DONE ALL PASS 6/6; out 5f1e1a084
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
