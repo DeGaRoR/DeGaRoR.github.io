@@ -13,5 +13,6 @@ LAWN | exit 0 | 40 s | GATE LAWN: PASS;
 GRASSSIDES | exit 0 | 13 s | GATE GRASSSIDES: PASS;
 GREENGRASS | exit 0 | 36 s | GATE GREENGRASS: PASS;
 FADES | exit 0 | 1 s | GATE FADES: PASS;
+ROCKS | exit 0 | 18 s | GATE ROCKS: PASS;
 == FAIL rows, word for word
 COVERBLOCKS |   FAIL grass: flown at 40 m/s on the ledger, the sliced cells wait no longer than the whole ones (x 1.5 + 0.5 s) and leave no nearer gap  (whole: worst wait 5435.1 ms, nearest gap 0 m; sliced: 16296.4 ms, 0 m; settled after in 97 / 382 frames)
