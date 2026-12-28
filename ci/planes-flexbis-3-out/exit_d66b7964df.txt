@@ -1,2 +1,3 @@
 build 0
 wingflex 0
+designcheck 1
