@@ -3,3 +3,4 @@ build base rc 0 03:56:46 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
 build H rc 0 03:56:49 solver 38cbed6f05ce6bb13df72f53d8d659ce2432f586
   the committed core is H's fresh build (sources clean)
   careful base rc 0 04:01:33
+  careful H rc 0 04:04:13
