@@ -1,1 +1,99 @@
-RUNNING reds-na-1 (* A0 REDS, planes-noseanchor-1 branch side) on WORKER-4 since 02:02Z
+REDS NA 1 DONE: PASS 28 / FAIL 3 / NO VERDICT 0 / SKIPPED 0
+ref 02d9334d9f0eea902cc5353b957df58dbebbdca2 (planes-noseanchor-1 + noseleg-1 fix-up, branch side only; re-pointed from a864e85946), list tw/reds-na-1.txt @ 3c80086290 (claude/reds-full-jobs); WORKER-4 own container, nproc 4, alone. Steps, exit codes, times: steps.txt / meta.txt.
+
+gate | its own GATE line (from which log)
+NOSELEG                  GATE NOSELEG: PASS   [line04.log]
+DMGCOMPOSITE             GATE DMGCOMPOSITE: PASS   [line05.log]
+DMGCRASHUI               GATE DMGCRASHUI: PASS   [line05.log]
+DMGDAMP                  GATE DMGDAMP: FAIL (4)   [line05.log]
+DMGDETERMINISM           GATE DMGDETERMINISM: FAIL   [line05.log]
+DMGDRIVE                 GATE DMGDRIVE: PASS   [line05.log]
+DMGMEMBERS               GATE DMGMEMBERS: PASS   [line06.log]
+DMGNOSE                  GATE DMGNOSE: PASS   [line06.log]
+DMGNOSEOVER              GATE DMGNOSEOVER: PASS   [line06.log]
+DMGOCCUPANT              GATE DMGOCCUPANT: PASS   [line06.log]
+DMGPLOUGH                GATE DMGPLOUGH: PASS   [line06.log]
+FIN                      GATE FIN: PASS   [line07.log]
+FIT                      GATE FIT: PASS   [line07.log]
+FLOATKIT                 GATE FLOATKIT: PASS   [line07.log]
+FLOATLETTERS             GATE FLOATLETTERS: PASS   [line07.log]
+FLOATS                   GATE FLOATS: PASS   [line07.log]
+MONOWHEEL                GATE MONOWHEEL: PASS   [line08.log]
+NODUMMY                  GATE NODUMMY: FAIL   [line08.log]
+OBSTACLE                 GATE OBSTACLE: PASS   [line08.log]
+ONEWAYLAND               GATE ONEWAYLAND: PASS   [line08.log]
+PANEL                    GATE PANEL: PASS   [line08.log]
+SHOULDER                 GATE SHOULDER: PASS   [line09.log]
+SIMWORKER                GATE SIMWORKER: PASS   [line09.log]
+SIMWORKER-FLOAT          GATE SIMWORKER-FLOAT: PASS   [line09.log]
+SKIN                     GATE SKIN: PASS   [line09.log]
+SKINMAT                  GATE SKINMAT: PASS   [line09.log]
+STARTER                  GATE STARTER: PASS   [line10.log]
+STOL                     GATE STOL: PASS   [line10.log]
+STRIPGROUND              GATE STRIPGROUND: PASS   [line10.log]
+SUBSTEP                  GATE SUBSTEP: PASS   [line10.log]
+SURF                     GATE SURF: PASS   [line10.log]
+
+DERIVED, 15 of its 44 lists (part of GATE DERIVED: an aeroplane red = DERIVED red; no GATE line of its own here), each list exit and FAIL rows:
+   ## DERIVED list:1
+   ## exit 0
+   ## DERIVED list:53
+   ## exit 0
+   ## DERIVED list:17
+   ## exit 0
+   ## DERIVED list:58
+     FAIL list:58 PC-6 on Wiplines
+   ## exit 1
+   ## DERIVED list:113
+   ## exit 0
+   ## DERIVED list:2
+   ## exit 0
+   ## DERIVED list:54
+   ## exit 0
+   ## DERIVED list:18
+   ## exit 0
+   ## DERIVED list:97
+   ## exit 0
+   ## DERIVED list:123
+   ## exit 0
+   ## DERIVED list:8
+   ## exit 0
+   ## DERIVED list:47
+   ## exit 0
+   ## DERIVED list:21
+   ## exit 0
+   ## DERIVED list:103
+   ## exit 0
+   ## DERIVED list:124
+   ## exit 0
+
+FAIL rows, word for word:
+DMGDAMP (line05.log):
+   FAIL Jodel roll: |L - L0| / L0 over 10 s = 2.09e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0069)
+   FAIL Jodel pitch: |L - L0| / L0 over 10 s = 1.70e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0070)
+   FAIL Jodel yaw: |L - L0| / L0 over 10 s = 4.34e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0078)
+   FAIL Cessna floats yaw: |L - L0| / L0 over 10 s = 1.69e-3 (<= 1e-3; the old damper: L(10 s) / L0 = 0.0072)
+DMGDETERMINISM (line05.log):
+     FAIL  the census: 626 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4022 hAt sin, 43_pilot.js:4022 hAt cos (node tools/_core_math_sites.js --apply)
+     FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
+     FAIL  cub/noseover/on: Chromium 158.0.8127.88 1ff1343600d445e7 (24 broken, 10813.0 J) - node bcea26cb3899473d (24)
+     FAIL  cub/trunk0/on: Chromium 158.0.8127.88 c495d975aa91bf67 (104 broken, 26586.2 J) - node e98a055d9b5078ac (103)
+     FAIL  cub/trunk25/on: Chromium 158.0.8127.88 cea36f7795141833 (54 broken, 13699.4 J) - node d465c0968e95d505 (54)
+     FAIL  cub/trunk0/off: Chromium 158.0.8127.88 f734fe71d2a1bde8 (0 broken, 0.0 J) - node ab0a43ffebdf2175 (0)
+     FAIL  cub/flight/off: Chromium 158.0.8127.88 55d468227ba5dbd2 (0 broken, 0.0 J) - node 5f553beb754fecab (0)
+     FAIL  jodel/taxi/on: Chromium 158.0.8127.88 faac5b3badfd721b (0 broken, 0.0 J) - node 3016e9419fd969a7 (0)
+     FAIL  jodel/noseover/on: Chromium 158.0.8127.88 79dbb29b985922ff (17 broken, 721.6 J) - node d0ff4f2e71eaf0d8 (17)
+     FAIL  jodel/trunk0/on: Chromium 158.0.8127.88 96ce733b5ccc3de2 (131 broken, 12262.4 J) - node 698de62e2f5cdd9f (131)
+     FAIL  jodel/trunk25/on: Chromium 158.0.8127.88 0c46178ba6d4d6c9 (59 broken, 4533.2 J) - node 1b4accb78be3acdf (59)
+     FAIL  jodel/trunk0/off: Chromium 158.0.8127.88 75d57c0119f4d226 (0 broken, 0.0 J) - node 8886fabe0c7c5d04 (0)
+     FAIL  jodel/flight/off: Chromium 158.0.8127.88 52626914665975ff (0 broken, 0.0 J) - node b159f7f3474e6ea2 (0)
+     FAIL  metal/taxi/on: Chromium 158.0.8127.88 4cc422ad053a9e17 (0 broken, 0.0 J) - node 36b21a93bd707873 (0)
+     FAIL  metal/noseover/on: Chromium 158.0.8127.88 fd449e0275ee2f6d (15 broken, 3531.2 J) - node d8b91eaa9ab25f6d (15)
+     FAIL  metal/trunk0/on: Chromium 158.0.8127.88 42ed3467f5aacf0c (116 broken, 39283.9 J) - node 2789b85a9583bb38 (116)
+     FAIL  metal/trunk25/on: Chromium 158.0.8127.88 cccc1c2897a0360f (36 broken, 19037.2 J) - node 8d43ef740da205ed (36)
+     FAIL  metal/trunk0/off: Chromium 158.0.8127.88 6675fd43943aa1e7 (0 broken, 0.0 J) - node 6f0af92a5db5ebd1 (0)
+     FAIL  metal/flight/off: Chromium 158.0.8127.88 eb9460b1d74e83aa (0 broken, 0.0 J) - node 5ea0bd04ebaa0bbc (0)
+     FAIL  THE CORE'S Math in the page against node's builtins: sin 0, cos 0, tan 3746, atan 2566, atan2 35952, asin 11900, acos 15562, sqrt 0, hypot 0, pow 0, exp 7875, log 5885, cbrt 16600, tanh 82 differ
+NODUMMY (line08.log):
+     FAIL no reference to the retired figure outside the load migration  [tools/engconfig_fixtures.js:32 DUMMY]
+NOTE (WORKER-4): the summary maker failed to start on every line (a quote in its ref text, a SyntaxError), so this branch showed RUNNING until now; fixed and run once at the end (05:09Z) on the same logs. The logs and steps.txt were pushed after every line as they ran.
