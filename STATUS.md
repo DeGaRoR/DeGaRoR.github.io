@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T17:01:18Z (UTC)
+- updated: 2026-12-28T17:06:45Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: water-wsmp-1n HERE; then camjit-1
-- last progress: 17:01Z water-wsmp-1n running
-- queue: water-wsmp-1n (* A0 REDS, World-water, WS-795: e5188bb39a, COMMITHYGIENE + 5 gates; ~25 min): RUNNING HERE since 17:01Z
-camjit-1 (* A0 REDS, Game, WS-794: 51a56f7936, build + 4 camjit runs; ~35 min) -> claude/ci-results-game-camjit-1: next (waits for water-wsmp-1n)
+- running job: camjit-1 attempt 2 HERE
+- last progress: 17:06Z water-wsmp-1n DONE 6/6; camjit-1 as written FAILED (Cannot find module tools/_page_node.js), attempt 2 running
+- queue: camjit-1 (* A0 REDS, Game, WS-794): as written FAILED (--root=.); ATTEMPT 2 with --root="$PWD" RUNNING HERE since 17:06Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -195,6 +194,7 @@ camjit-1 (* A0 REDS, Game, WS-794: 51a56f7936, build + 4 camjit runs; ~35 min) -
 - game-ws734-2 (* A0 REDS, Game's cure; 3d6f552e82; 15:31-15:59Z 28 Dec): DONE 3 PASS / 1 FAIL (DMGWRECKBIND shard 2/3: three moments not reached; queue pictures at no moment); the ref edits the gate file; out 196210b9c
 - seatsweep2-4 (* A0 REDS, World, a reading; 0d91c8db3d; 15:59-16:3xZ 28 Dec): DONE exit 0, 13 ROW lines; out 91cb16f81
 - planes-derprobe-1 (* A0 REDS, Planes, WS-784; b47993edd9; 16:38-16:45Z 28 Dec): DONE build 0, probe 0 (PROBE DONE); out 2bc13dc42
+- water-wsmp-1n (* A0 REDS, World-water, WS-795; e5188bb39a; 16:5xZ 28 Dec): DONE ALL PASS 6/6; out 4e63d6409
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
