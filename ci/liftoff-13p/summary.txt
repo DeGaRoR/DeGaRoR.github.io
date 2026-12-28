@@ -1,1 +1,1 @@
-QUEUED liftoff-13p (* A0 REDS, ~5 min) on WORKER-4 since 19:50Z: right after liftoff-13s-b, from the same worktree (claude/ci/liftoff-13s = 3c0b662bb1). From the repo root: bash ci/liftoff-13p/run.sh "$PWD/out-liftoff-13p"; its out pushed to ci/liftoff-13p-out/.
+RUNNING liftoff-13p (* A0 REDS) on WORKER-4 since 20:38Z, alone; its out lands in ci/liftoff-13p-out/

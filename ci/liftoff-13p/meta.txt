@@ -1,0 +1,2 @@
+job liftoff-13p (* A0 REDS); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T20:38:59Z
+ref claude/ci/liftoff-13s = 3c0b662bb168e37d8d43c15ffb1a272488be2262, HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 (fresh detached worktree shared with liftoff-13s-b, as A0 asked); cmd from the repo root: bash ci/liftoff-13p/run.sh "$PWD/out-liftoff-13p"; its out pushed to ci/liftoff-13p-out/; nothing under flyDiy/ committed
