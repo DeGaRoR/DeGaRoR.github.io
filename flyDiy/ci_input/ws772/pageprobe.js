@@ -38,6 +38,20 @@ async function page(build) {
   let wind = null; try { const w = pW.wind && pW.wind(cg[0], cg[1] + 10, cg[2], 0); wind = w ? [r3(w[0]), r3(w[1]), r3(w[2])] : null; } catch (e) { wind = 'err ' + e.message; }
   const ctl = {}; for (const k of Object.keys(s.ctl || {})) { const v = s.ctl[k]; if (typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') ctl[k] = v; }
   rec.at0 = { cg: cg.map(r3), sea, wind, ctl, gear: s.out ? s.out.gear : null, retract: !!(pDef.params && pDef.params.retract), t: r3(s.t) };
+  // ws772-7 (A0): the 3 cm the page's sim sits deeper, measured: its mass and where it is, against a fresh sim (same def, same
+  // world, the page's p/v/ctl copied), and frame by frame through the break - fuel, freight, occupants, water, buoyancy
+  const sumObj = o => { try { return JSON.stringify(o, (k, v) => typeof v === 'number' ? r3(v) : (v && typeof v === 'object' && v.length > 40 ? '[' + v.length + ']' : v)).slice(0, 400); } catch (e) { return 'err ' + e.message; } };
+  const mstate = q => { let M = 0, mx = 0, my = 0, mz = 0; for (let i = 0; i < q.n; i++) { const m = q.m[i]; M += m; mx += m * q.p[i * 3]; my += m * q.p[i * 3 + 1]; mz += m * q.p[i * 3 + 2]; }
+    let buoy = null; try { buoy = r3(q.hydro.floats.reduce((a, x) => a + x.out.F[1], 0) / 9.81); } catch (e) {}
+    let fuel = null; try { fuel = sumObj(typeof q.fuel === 'function' ? q.fuel() : q.fuel); } catch (e) { fuel = 'err'; }
+    return { totalM: r3(q.totalM), sumM: r3(M), cg: [r3(mx / M), r3(my / M), r3(mz / M)], buoyKg: buoy, fuel,
+      freight: q.freight ? sumObj(q.freight()) : null, occ: q.occupants ? sumObj(q.occupants()) : null, water: q.water ? sumObj(typeof q.water === 'function' ? q.water() : q.water) : null }; };
+  { const fsim = C.makeSim(Object.assign({}, pDef, { params: Object.assign({}, pDef.params, { damage: true }) }), pW); fsim.reset(0);
+    for (let i = 0; i < s.p.length; i++) { fsim.p[i] = s.p[i]; fsim.v[i] = s.v[i]; } Object.assign(fsim.ctl, ctl);
+    rec.mass0 = { page: mstate(s), fresh: mstate(fsim) };
+    const dm = []; for (let i = 0; i < s.n; i++) { const d = s.m[i] - fsim.m[i]; if (d !== 0) dm.push([r3(d), i + ':' + pDef.nodes[i].tag]); }
+    dm.sort((x, y) => Math.abs(y[0]) - Math.abs(x[0])); rec.massDiffNodes = { n: dm.length, sum: r3(dm.reduce((a, x) => a + x[0], 0)), top: dm.slice(0, 12) };
+    rec.mPageTrace = []; }
   // ws772-5: the page's own first 30 frames, ONE AT A TIME, nothing stepped before them: the autopilot's phase, every control,
   // the engines and the gear as the sim reports them, the damage - what the page does just before the break at 0.226 s
   { const ap = FP.ap ? FP.ap() : null, T = [];
@@ -48,6 +62,7 @@ async function page(build) {
       const D = s.damage ? s.damage() : {}, o = {};
       for (const k of outKeys) if (s.out && s.out[k] != null && typeof s.out[k] !== 'object') o[k] = typeof s.out[k] === 'number' ? r3(s.out[k]) : s.out[k];
       if (s.out && Array.isArray(s.out.rpmEng)) o.rpmEng = s.out.rpmEng.map(r3);
+      rec.mPageTrace.push(Object.assign({ f }, mstate(s)));
       T.push({ f, apT: ap ? r3(ap.t) : null, phase: ap ? ap.phase : null, mode: ap ? ap.mode : null, manual: FP.manual ? FP.manual() : undefined,
         ctl: num(s.ctl), out: o, cg: r3(s.cgPos()[1]), y: D.yields || 0, b: D.breaks || 0, fb: D.firstBreak ? D.firstBreak.beam + '@' + r3(D.firstBreak.t) : null });
     }
