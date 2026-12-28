@@ -1,0 +1,4 @@
+job drawcensus-1 (* A0 REDS, A0's top priority, the Perf Lead's draw census: three page runs one after another, node, no build); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T19:19:43Z
+commit 3959b95e179234b6d344068cc38220ea4d14e385 in the clone: fatal: git cat-file: could not get object info
+commit 1caec300894c47542fed68956ea862864ac9f92f in the clone: commit
+ref claude/ci/drawcensus-1 = 1fd7145b0bdea763005aa9655850c370f8debee6, HEAD 1fd7145b0bdea763005aa9655850c370f8debee6 (fresh detached worktree); cmd from the repo root: bash ci/drawcensus-1/run.sh "$PWD/out-drawcensus-1"; its out copied whole to ci/drawcensus-1-out/
