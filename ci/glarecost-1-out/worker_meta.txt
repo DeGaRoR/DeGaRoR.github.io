@@ -1,0 +1,5 @@
+glarecost-1 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/glarecost-1 27cc574e0fa6ee3fc43637ee675d0b538ce5376c, HEAD 27cc574e0fa6ee3fc43637ee675d0b538ce5376c
+start 2026-12-28T21:02:09Z; nproc 4; node v22.24.0
+command (repo root): bash ci/glarecost-1/run.sh "$PWD/out-glarecost-1"
+node-only: glare_cost.js --strings: a stand-in rig, no browser, no build
