@@ -68,7 +68,7 @@ const OUT = { tool: 'draw_census', spawn: SPAWN, preset: PRESET, build: BUILD, s
     return tn + ' | ' + (scene === MAIN ? 'world' : (scene.name || scene.type)); };
   const view = async name => {
     const V = { cg: cg(), whole: whole(), info: [], tables: null };
-    if (V.whole.crashed || V.whole.wCrashed || (V.whole.dmg && V.whole.dmg.br)) OUT.notes.push(name + ': NOT WHOLE ' + JSON.stringify(V.whole));
+    if (V.whole.crashed || V.whole.wCrashed || (V.whole.dmg && V.whole.dmg.br && V.whole.dmg.br.length)) OUT.notes.push(name + ': NOT WHOLE ' + JSON.stringify(V.whole));
     if (!R || !R.renderBufferDirect) { V.err = 'no renderer'; OUT.views[name] = V; return; }
     const T = { pass: {}, group: {}, passGroup: {}, child: {}, owner: {} }, add = (tab, k, inst, tri) => { const e = tab[k] || (tab[k] = { draws: 0, inst: 0, tris: 0 }); e.draws++; e.inst += inst; e.tris += tri; };
     const rb = R.renderBufferDirect;
