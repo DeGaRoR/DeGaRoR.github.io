@@ -41,3 +41,5 @@ LINE 13/21 start 10:55:39: node tools/run_gates_long.js --no-build --jobs=2 --ve
 LINE 13 exit 0 | memory kills 0 | GATE lines: 6
 LINE 14/21 start 10:57:24: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEBACK,POSEHIDDEN,POSTFX,PROGRAMS,PROJECTS
 PAUSED after line 13 of 21 (10:57:43) for the release job tpm-1c; resumes at line 14
+LINE 14/21 start 11:46:15: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEBACK,POSEHIDDEN,POSTFX,PROGRAMS,PROJECTS
+LINE 14 exit 1 | memory kills 0 | GATE lines: 6
