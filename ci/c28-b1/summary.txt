@@ -6,3 +6,8 @@ c28-b1 HEAD 06255408a96d7447fa894f15711c050914dad22d start 2026-12-28T08:27:50Z
 GATE CARDS: PASS
 CARDS     PASS     2.0 s
 == line 3 start 08:27:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGLASS
+   line 3 exit 0 08:29:38
+GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from the crack sheet
+GATE DMGGLASS: PASS
+DMGGLASS  PASS   106.0 s
+== line 4 start 08:29:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
