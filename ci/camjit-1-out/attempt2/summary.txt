@@ -1,1 +1,3 @@
-RUNNING camjit-1 ATTEMPT 2 on WORKER-7 since 17:04:14
+camjit-1 HEAD 51a56f79361b2d8c585bdc4fd2dca819900609dd
+RUNNING camjit-1
+BUILD | exit 0 | 3 s
