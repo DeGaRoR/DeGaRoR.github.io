@@ -1,0 +1,17 @@
+RUNNING hbends-1
+JOB hbends-1
+HEAD 44d783376a5540af3b298e49da148228f68d0b93
+node v22.23.5 nproc 4 start 2026-12-28T19:20:40Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 1 s | GATE BOOT: PASS;
+HBENDS | exit 1 | 6 s | GATE HBENDS: FAIL;
+== FAIL rows, word for word
+HBENDS |   [+2s] today: ERROR the handbook did not load: {"err":"{\"exceptionId\":1,\"text\":\"Uncaught (in promise) Error: load handbook_page.css\",\"lineNumber\":3,\"columnNumber\":183,\"scriptId\":\"4\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"e.onerror\",\"scriptId\":\"4\",\"url\":\"\",\"lineNumber\":2,\"columnNum
+HBENDS |   FAIL   1 1920 x 806 (the HP): every slider's end words 2 px apart or more, inside the hand column
+HBENDS |   FAIL   2 1366 x 768: the same
+HBENDS |   FAIL   3 375 x 812 (a phone): the same
+HBENDS |   FAIL   4 the slider hands were found (20 or more; 06B "empty"/"loaded" among them)
+HBENDS |   [+5s] old SLIDER: ERROR the handbook did not load: {"err":"{\"exceptionId\":1,\"text\":\"Uncaught (in promise) Error: load handbook_page.css\",\"lineNumber\":3,\"columnNumber\":183,\"scriptId\":\"4\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"e.onerror\",\"scriptId\":\"4\",\"url\":\"\",\"lineNumber\":2,\"columnNum
+HBENDS |   FAIL   selftest: the old SLIDER is red (row 1)
