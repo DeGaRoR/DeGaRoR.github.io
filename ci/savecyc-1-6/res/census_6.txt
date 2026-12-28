@@ -1,3 +1,4 @@
 shard 6/6: 17 of 105 cards
 builds/boatlab/pylonTractor.json | fus STABLE (0/-) | cowl - | 760 s
 builds/candidates/Twin_busher_floats_4b.json | fus STABLE (0/-) | cowl - | 704 s
+builds/candidates/dc3_2026-10.json | fus STABLE (0/-) | cowl - | 615 s

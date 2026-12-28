@@ -1,3 +1,4 @@
-RUNNING savecyc-1-6 (WORKER-8) - 2 of 105 cards done at 16:11Z (~11 min a card)
+FROZEN savecyc-1-6 (WORKER-8) at 16:14Z after card 3 (of 105 cards) - SIGSTOP on its whole process tree (no CPU; its memory stays) while A0's timing job stand-2 runs alone; it resumes where it stopped (SIGCONT), nothing is lost
 builds/boatlab/pylonTractor.json | fus STABLE (0/-) | cowl - | 760 s
 builds/candidates/Twin_busher_floats_4b.json | fus STABLE (0/-) | cowl - | 704 s
+builds/candidates/dc3_2026-10.json | fus STABLE (0/-) | cowl - | 615 s
