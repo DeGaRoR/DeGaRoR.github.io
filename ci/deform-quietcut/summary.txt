@@ -1,0 +1,1 @@
+QUEUED deform-quietcut (* A0 REDS, Deform, node, ~40-60 min, one stream) on WORKER-4 since 14:53Z: right after deform-perfrest-b. Ref claude/scratch-deform-quietcut = 676c779f89 (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci_tools/deform-quietcut/run.sh; its out ci/deform-quietcut/ pushed here under out/. Own container, no helper.
