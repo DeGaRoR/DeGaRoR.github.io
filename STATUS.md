@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T09:48:32Z
+# WORKER-1 status, 2026-12-28T09:58:58Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- reds-eg-2 since 09:37:55Z
+- game-tearcpu-1c since 09:58:30Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -991,6 +992,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:37Z A0 REDS: REDS C28 b1 DONE 09:36:46: PASS 11 / FAIL 2 / NO VERDICT 0 (claude/ci-results-c28-b1 ffdbc5f7f; ci/c28-b1-out/: summary.txt + line1..14 logs; no gate wrote a picture; 29876a1c9, HEAD checked; 08:27-09:37Z, alone; worktree clean: only the untracked run_gates_long.js and out dir). Per gate: CARDS PASS, DMGGLASS PASS, GARAGEBUGS PASS, GARAGETAPS PASS, FLOATDUP PASS, PRECISE PASS, HBPHONE PASS, NOCONES PASS, GARAGEBUGS-PAGE PASS, IMPSHARE PASS (389 s, no page exception), CLOUDSOFT PASS (775 s); FAIL BETA (the one row: every beta row's pictures are current - 50 list:50 (build 2026-12-27); cured by beta50-1, PASS) and FAIL DMGDETERMINISM (the 20 known master rows; census at 43_pilot.js:4155). No SKIPPED-BROWSER, no Target crashed, no Chrome OOM in any line. Queue resumed: garage-rigtest-1 and water-keep-1c were already DONE before the pause, so next is reds-eg-2 from its line 8 (of 21), then reds-fullt4-8 from line 9.
 - 09:38Z A0 REDS: reds-eg-2 line 7 (08:02-08:25Z, pushed with the pause b3fba6cfe): GATE CUTFOLD: PASS; GATE DESTTO: PASS / FAIL / PASS (3 shards) - the one FAIL row: FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF; GATE DMGFALL: PASS; GATE DMGGLASS: PASS; GATE DMGINST: PASS. Now line 8 of 21 (ENERGY, ENGHEADS, ENGHEADS-PAGE, ...) from 09:38Z.
 - 09:48Z A0 REDS: c28-f (URGENT front list) armed: reds-eg-2 pauses at its line 8's end, or is cut at 09:58Z at the latest; then a fresh detached worktree at d34e76cd3 (HEAD checked, ci/c28/c28-f.txt checked), build.js once (never committed), bash ci/c28/run.sh f, alone, pushed to claude/ci-results-c28-f after every line (ci/c28-f-out/); then the queue resumes. NB: I NEVER RECEIVED firstseed-2c or polefar-2c - no message named them, they are not in my queue. My queue after c28-f is only reds-eg-2 (from line 8 or 9 of 21) and reds-fullt4-8 (from line 9). Resend those two jobs (ref, command, out branch) if you want them run.
+- 09:58Z A0 REDS: REDS C28 f DONE 09:57:57: PASS 8 / FAIL 0 / NO VERDICT 0 (claude/ci-results-c28-f 260d41b88, ci/c28-f-out/: summary + line logs; fresh detached worktree at d34e76cd3, HEAD checked, ci/c28/c28-f.txt present, build.js once exit 0 never committed; 09:52-09:58Z, alone): MUDLADDER, NAMES, ROUTES, SITE, HOUSE, CONTRACTS, STRIPGROUND, STAGES all GATE ...: PASS, every line exit 0, no FAIL row. Before it, reds-eg-2 paused after its line 8 (4ce1a5244): line 8 BATTERY: PASS (ENERGY, ENGHEADS, ENGHEADS-PAGE, ENGUNITS, ENGINELESS ...).
+- 09:58Z A0 REDS: game-tearcpu-1c running from 09:58Z, right after c28-f (fresh detached worktree at 10b507e9d, HEAD checked, bash ci/game-tearcpu-1c/run.sh = the REDS run.sh: COMMITHYGIENE, build, DMGGLASS and DMGDETERMINISM each alone; out to ci/game-tearcpu-1c-out/ on claude/ci-results-game-tearcpu-1c after every gate). reds-eg-2 had restarted 1 min before the job came; its line 9 was cut and runs again after tearcpu. Still no firstseed-2c / polefar-2c here.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
