@@ -1,1 +1,4 @@
-RUNNING game-tearcpu-1c (started 09:58:42): claude/ci/game-tearcpu-1 10b507e9d, bash ci/game-tearcpu-1c/run.sh "/workspace/wt-job-game-tearcpu-1c/out-game-tearcpu-1c" as written, from the repo root, alone (one lane); out-game-tearcpu-1c/ copied to ci/game-tearcpu-1c-out/ (PNGs and JSONs included) and pushed after every gate
+STOPPED 10:04:16: A0 REDS dropped game-tearcpu-1c mid-run (DMGDETERMINISM cut ~12 min in, NO VERDICT for it); DMGGLASS above is complete
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+DMGGLASS | exit 0 | 99 s | GATE DMGGLASS: PASS;
