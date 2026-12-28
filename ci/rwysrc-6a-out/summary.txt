@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-28T21:04:23Z
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 RWYSRC | exit 0 | 30 s | GATE RWYSRC: PASS;
+LINEUP | exit 1 | 224 s | GATE LINEUP: FAIL (1);
 == FAIL rows, word for word
