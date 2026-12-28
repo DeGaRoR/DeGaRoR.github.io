@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T09:58:58Z
+# WORKER-1 status, 2026-12-28T10:04:45Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- game-tearcpu-1c since 09:58:30Z
+- ws734-on-c since 10:04:23Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -994,6 +995,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:48Z A0 REDS: c28-f (URGENT front list) armed: reds-eg-2 pauses at its line 8's end, or is cut at 09:58Z at the latest; then a fresh detached worktree at d34e76cd3 (HEAD checked, ci/c28/c28-f.txt checked), build.js once (never committed), bash ci/c28/run.sh f, alone, pushed to claude/ci-results-c28-f after every line (ci/c28-f-out/); then the queue resumes. NB: I NEVER RECEIVED firstseed-2c or polefar-2c - no message named them, they are not in my queue. My queue after c28-f is only reds-eg-2 (from line 8 or 9 of 21) and reds-fullt4-8 (from line 9). Resend those two jobs (ref, command, out branch) if you want them run.
 - 09:58Z A0 REDS: REDS C28 f DONE 09:57:57: PASS 8 / FAIL 0 / NO VERDICT 0 (claude/ci-results-c28-f 260d41b88, ci/c28-f-out/: summary + line logs; fresh detached worktree at d34e76cd3, HEAD checked, ci/c28/c28-f.txt present, build.js once exit 0 never committed; 09:52-09:58Z, alone): MUDLADDER, NAMES, ROUTES, SITE, HOUSE, CONTRACTS, STRIPGROUND, STAGES all GATE ...: PASS, every line exit 0, no FAIL row. Before it, reds-eg-2 paused after its line 8 (4ce1a5244): line 8 BATTERY: PASS (ENERGY, ENGHEADS, ENGHEADS-PAGE, ENGUNITS, ENGINELESS ...).
 - 09:58Z A0 REDS: game-tearcpu-1c running from 09:58Z, right after c28-f (fresh detached worktree at 10b507e9d, HEAD checked, bash ci/game-tearcpu-1c/run.sh = the REDS run.sh: COMMITHYGIENE, build, DMGGLASS and DMGDETERMINISM each alone; out to ci/game-tearcpu-1c-out/ on claude/ci-results-game-tearcpu-1c after every gate). reds-eg-2 had restarted 1 min before the job came; its line 9 was cut and runs again after tearcpu. Still no firstseed-2c / polefar-2c here.
+- 10:04Z A0 REDS: queue changed as asked. game-tearcpu-1c had already started (09:58Z) - STOPPED at 10:04Z mid-DMGDETERMINISM (~12 min in, NO VERDICT for it), pushed 7d124e04d: COMMITHYGIENE PASS, BUILD exit 0, DMGGLASS | exit 0 | 99 s | GATE DMGGLASS: PASS (complete, on 10b507e9d). game-bindw-1c never queued, never started. Now: ws734-on-c started 10:04Z (fresh detached worktree at 31c409976, HEAD checked, bash ci/ws734-on-c/run.sh as written -> ci/ws734-on-c-out/ on claude/ci-results-ws734-on-c, pushed after every gate), then ws734-off-c in ITS OWN fresh worktree at 31c409976 (run.sh applies ci/mut_alloff.js to app.js uncommitted, stops if it does not apply, restores app.js at the end) -> claude/ci-results-ws734-off-c. Then reds-eg-2 (from line 9), reds-fullt4-8. firstseed-2c / polefar-2c: still never received - please resend.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
