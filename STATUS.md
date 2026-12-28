@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:39:14Z (UTC)
+- updated: 2026-12-28T20:58:25Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: liftoff-16prof + planes-flexbis-4 (restart, points 3-12)
-- last progress: 2026-12-28T20:39:14Z planes-flexbis-4 RESTARTED: my liftoff runner removed its worktree at 20:31Z (a cleanup of every wt-* at start, now fixed); points 1-2 kept, 3-12 running
+- running: planes-flexbis-4 (restart, points 3-12)
+- last progress: 2026-12-28T20:58:25Z liftoff-16prof DONE (24 flights); planes-flexbis-4 at 5 of 12
 
 ## Queue (in order)
-RUNNING side by side: liftoff-16prof (3b1c8d169) and planes-flexbis-4 RESTARTED at points 3-12 (its first worktree was removed by my own runner at 20:31Z; points 1-2 kept) -> then HOLDING. (corebuild-1 DECLINED: built cores.)
+RUNNING: planes-flexbis-4 RESTARTED at points 3-12 (5 of 12 in the table) -> then HOLDING. (liftoff-16prof DONE; corebuild-1 DECLINED: built cores.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -175,6 +175,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - liftoff-13prof (* A0 REDS for Pilot): DONE 20:13Z 28 Dec on 3c0b662bb: build 0, PROFILE exit 1 (no verdict; not a row): the C172 and Cub rows (12 of 24) printed, then ENOENT on builds/dc3_2026-10.json - the DC-3 and PC-6 cards are under builds/candidates/ -> claude/ci-results-liftoff-13prof @1721212e
 - water-imptrees-1n (* A0 REDS for World-water, tree 2): DONE 20:2xZ 28 Dec on a1090aff7: COMMITHYGIENE PASS, WATER FAIL (1): 'mirror flat list: ON by default ...'; MIRROWN, HULLOVER, LAKEBED, MATONCE, IMPHOLD PASS; EXTRA 0; TREESHEETS SKIPPED-BROWSER (to W1) -> claude/ci-results-water-imptrees-1n
 - water-imptrees-2n (* A0 REDS for World-water, tree 2): DONE ALL PASS 20:3xZ 28 Dec on 0a82bff09: COMMITHYGIENE, WATER, MIRROWN, HULLOVER, LAKEBED, MATONCE, IMPHOLD PASS; EXTRA 0 -> claude/ci-results-water-imptrees-2n
+- liftoff-16prof (* A0 REDS for Pilot): DONE 20:5xZ 28 Dec on 3b1c8d169: build 0, PROFILE exit 0, all 24 flights, 'GATE LIFTOFF (profile): DONE'; of note: DC-3 w9 new ABORT (rejected-takeoff: will not reach Vr, 479 m more needed, 1407 m left), PC-6 w9 new TOUCH 0.6 s -> claude/ci-results-liftoff-16prof
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
