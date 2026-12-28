@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
-# ceilgrid-3 (* Engines · heat, 28 Dec 2026; WS-791). Node only, NOT timing (the sweep's figures are ceilgrid-2's: the code is the same,
-# only GATE GROUNDCEIL's row 11 changed - the lakes apart). B = engines-ceilgrid 4c6d189186 (this tree, HEAD^; HEAD adds ci/ only).
+# ceilgrid-4 (* Engines · heat, 28 Dec 2026; WS-791). Node only, NOT timing (the sweep's figures are ceilgrid-2's: the code is the same,
+# only GATE GROUNDCEIL's row 11 changed - the lakes apart). B = engines-ceilgrid 3ebc2a8910 (this tree, HEAD^; HEAD adds ci/ only).
 #   GATE GROUNDCEIL straight, then run_gates --jobs=1 --only=GROUNDCEIL.   bash ci/ceilgrid3/run.sh <outdir> -> summary.txt ends in DONE
-OUT=${1:-$PWD/ci/ceilgrid-3-out}; mkdir -p "$OUT"; S="$OUT/summary.txt"; : > "$S"
+OUT=${1:-$PWD/ci/ceilgrid-4-out}; mkdir -p "$OUT"; S="$OUT/summary.txt"; : > "$S"
 echo "B $(git rev-parse HEAD^) (engines-ceilgrid; HEAD $(git rev-parse --short HEAD) = + ci)" >> "$S"
 cd flyDiy
 node tools/build.js > "$OUT/build.log" 2>&1; echo "build exit $?" >> "$S"
