@@ -246,21 +246,59 @@ function sampler(root, header) {
 // continuous - a coarse leaf beside a fine one steps by up to 2 m along their
 // edge on Jolene - which is why the solver's ground skip reads a ceiling and
 // not a slope bound. Outside the root the sampler extrapolates: Infinity.
+// SURF-COST 2 (* Engines · heat, 28 Dec: the 1060's taxi at HOME s20-25, where the solver's skip let go of no node - half
+// of every node read the ground each substep): THE CEILING TO THE CELL'S OWN SUB-RECTANGLE. On a coarse leaf (a 32 m cell
+// on a slope) the highest vertex of every touched cell, a cell of slack each side, stood a metre and more over the box. A
+// bilinear patch a + b u + c v + d u v is linear in u at a fixed v and in v at a fixed u, so over an axis-aligned
+// sub-rectangle of its cell it never exceeds the highest of that sub-rectangle's four corners: the ceiling is that, cell
+// by cell, over the rectangle grown by MR_GROW (a point the sampler's rounding sends to a neighbouring cell or leaf is in
+// it), each corner's value plus MR_EPS (the sampler's own float rounding, ~1e-13 m, a million times over). Still a TRUE
+// upper bound - never under the ground a point of the rectangle reads - so the skip still lets go only of nodes the
+// ground pass would have let go (GROUND-CEIL): the flight is the same to the bit; it is only lower, never higher, than the
+// old ceiling (the corners lie in the old one's cells). ?maxrect=old / FLYDIY_MAXRECT=old: the old ceiling (A/B checks).
+const MR_GROW = 1e-6, MR_EPS = 1e-6;
+const maxRectOld = (typeof location !== 'undefined' && /[?&]maxrect=old(?:&|$)/.test(location.search || ''))
+  || (typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_MAXRECT === 'old');
 function maxRect(root, header, ax, az, bx, bz) {
   const { x0, z0 } = header.bounds, S = header.side, P = header.patch, N = P + 1;
   if (!(ax >= x0 && az >= z0 && bx <= x0 + S && bz <= z0 + S)) return Infinity;
   let m = -Infinity;
   const cl = v => (v < 0 ? 0 : v > P - 1 ? P - 1 : v);
+  if (maxRectOld) {
+    (function walk(n) {
+      const s = S / (1 << n.d), nx = x0 + n.ix * s, nz = z0 + n.iz * s;
+      if (bx < nx || ax > nx + s || bz < nz || az > nz + s) return;
+      if (n.kids) { for (let k = 0; k < 4; k++) walk(n.kids[k]); return; }
+      const c = s / P;
+      const i0 = cl(Math.floor((ax - nx) / c) - 1), i1 = cl(Math.floor((bx - nx) / c) + 1) + 1;
+      const j0 = cl(Math.floor((az - nz) / c) - 1), j1 = cl(Math.floor((bz - nz) / c) + 1) + 1;
+      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const v = hAt(n, j * N + i); if (v > m) m = v; }
+    })(root);
+    return m;
+  }
+  const gx0 = ax - MR_GROW, gx1 = bx + MR_GROW, gz0 = az - MR_GROW, gz1 = bz + MR_GROW;
   (function walk(n) {
     const s = S / (1 << n.d), nx = x0 + n.ix * s, nz = z0 + n.iz * s;
-    if (bx < nx || ax > nx + s || bz < nz || az > nz + s) return;
+    if (gx1 < nx || gx0 > nx + s || gz1 < nz || gz0 > nz + s) return;
     if (n.kids) { for (let k = 0; k < 4; k++) walk(n.kids[k]); return; }
     const c = s / P;
-    const i0 = cl(Math.floor((ax - nx) / c) - 1), i1 = cl(Math.floor((bx - nx) / c) + 1) + 1;
-    const j0 = cl(Math.floor((az - nz) / c) - 1), j1 = cl(Math.floor((bz - nz) / c) + 1) + 1;
-    for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) { const v = hAt(n, j * N + i); if (v > m) m = v; }
+    // the rectangle clipped to the leaf, in the leaf's cell units (0..P)
+    const u0 = Math.max(0, (gx0 - nx) / c), u1 = Math.min(P, (gx1 - nx) / c);
+    const v0 = Math.max(0, (gz0 - nz) / c), v1 = Math.min(P, (gz1 - nz) / c);
+    const i0 = cl(Math.floor(u0)), i1 = cl(Math.floor(u1)), j0 = cl(Math.floor(v0)), j1 = cl(Math.floor(v1));
+    for (let j = j0; j <= j1; j++) {
+      const fv0 = Math.max(0, Math.min(1, v0 - j)), fv1 = Math.max(0, Math.min(1, v1 - j));
+      for (let i = i0; i <= i1; i++) {
+        const k = j * N + i, a = hAt(n, k), b = hAt(n, k + 1), cc = hAt(n, k + N), d = hAt(n, k + N + 1);
+        const fu0 = Math.max(0, Math.min(1, u0 - i)), fu1 = Math.max(0, Math.min(1, u1 - i));
+        for (const fv of [fv0, fv1]) for (const fu of [fu0, fu1]) {
+          const h = (a * (1 - fu) + b * fu) * (1 - fv) + (cc * (1 - fu) + d * fu) * fv;
+          if (h > m) m = h;
+        }
+      }
+    }
   })(root);
-  return m;
+  return m === -Infinity ? m : m + MR_EPS;
 }
 
 // ===========================================================================
