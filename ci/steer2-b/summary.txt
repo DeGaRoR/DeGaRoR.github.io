@@ -16,6 +16,7 @@ L5 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad
 L5 exit 0 00:19:39Z
 L6 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad/w_st2A2/flyDiy --b=/tmp/claude-0/s/877877209957/scratchpad/w_st2B/flyDiy --tier=core --ids=CARDFUTURE --jobs=2 --out=/tmp/claude-0/s/877877209957/scratchpad/out_st2/ci/steer2-b/raw_b3 00:19:42Z
 L6 exit 0 00:19:52Z
+L3 exit 0 02:45:22Z
 
 -- L3 steer_ident (A vs B, core, 24 ids) --
 ALTIPORT shard 0/4  identical  (exit 0, PASS)
@@ -50,7 +51,14 @@ ROUTE shard 0/3  identical  (exit 0, PASS)
 ROUTE shard 1/3  identical  (exit 0, PASS)
 SAILPLANE  identical  (exit 0, PASS)
 SAVE  DIFF line 4: A <  ok     the whole panel is under test (1187 rows of 1768)> | B <  ok     the whole panel is under test (1187 rows of 1767)>  (exit A 0 PASS, B 0 PASS)
-  (no "steer_ident DONE" line yet)
+ROUTE shard 2/3  identical  (exit 0, PASS)
+SLOPE  identical  (exit 0, PASS)
+SPAWNSEAT  identical  (exit 0, PASS)
+SOFTGROUND  identical  (exit 0, PASS)
+STRIPSURF  identical  (exit 0, PASS)
+WATER  identical  (exit 0, PASS)
+SPECFIX  identical  (exit 0, PASS)
+steer_ident DONE: 35 identical, 4 diff, 0 only in one tree (39 lines)
 
 -- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --
 CERTGATES  identical  (exit 0, PASS)

@@ -1,0 +1,17 @@
+  fly:metal: WP1 103 m of 174, +4.9 m
+  fly:metal: WP2 307 m of 414, -9.3 m
+  fly:metal: WP3 63 m of 150, -1.2 m
+  fly:metal: WP4 38 m of 150, -1.4 m
+  fly:metal: WP5 0 m of 150, +1.9 m
+  fly:metal: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 728 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.58 m/s past); route 84-446 s, min 151 m agl, reversals 2.2/3.5
+  fly:metal: ok (256 s) [shard 2/3]
+  fly:cub/club: WP1 52 m of 150, +3.0 m
+  fly:cub/club: WP2 121 m of 209, -5.5 m
+  fly:cub/club: WP3 27 m of 150, -0.4 m
+  fly:cub/club: WP4 17 m of 150, -1.0 m
+  fly:cub/club: WP5 0 m of 150, +1.3 m
+  fly:cub/club: HOLD>ROLL>LIFTOFF>CLIMB>ROUTE>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED in 981 s; vs flown outside 0.0 s (worst 0.00, the hand-over's first 10 s -0.10 m/s past); route 80-665 s, min 151 m agl, reversals 5.3/4.3
+  persona:club: ok (166 s) [shard 2/3]
+ROUTE: 0 failure(s), 422 s [shard 2/3]
+GATE ROUTE: PASS
+SHARD 2/3: 2 of 8 heavy jobs
