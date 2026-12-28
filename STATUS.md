@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T18:49:32Z (UTC)
+- updated: 2026-12-28T18:58:01Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: grassfoot-1 (alone)
-- last progress: 2026-12-28T18:49:32Z grassfoot-1 starts
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T18:58:01Z grassfoot-1 ended; holding
 
 ## Queue (in order)
 RUNNING: mw4-b (3f932b404; DMGUPLOAD PASS, DMGCRASHUI running) -> grassfoot-1 (00d4d3cc1, COMMITHYGIENE + build + 7 gates) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1 already DONE.)
@@ -168,6 +168,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - stand-2b (* A0 REDS for Engines, WS-791): DONE 16:59Z 28 Dec on fa6c719ad: build 0, ceil exit 0, 10 rows, 0 errors (the heavy strips w17/w5/mk_sea/w10/SEA under 84-117 of 117; w8/w15 3) -> claude/ci-results-stand-2b
 - eyewing-1 (* A0 REDS for World, WS-792): DONE 17:1xZ 28 Dec on 1028241f3: build 0, EYE exit 0 (927 s), 3 rows: c172 eye inside its box (cockpit), c172-lowwing the eye at [-151, 30.8, 634.9] OUTSIDE its box (inside false, nearest mesh 647 m), chinook-stol inside; no Chrome seen -> claude/ci-results-eyewing-1
 - glarestr-1 (* A0 REDS for World): DONE 17:1xZ 28 Dec on 0f4c91a97: CHECK 0; GLARESTRINGS PASS page A (420 strings), page B (174); no Chrome seen -> claude/ci-results-glarestr-1
+- mw4-b (* A0 REDS, tree-1 head of queue): DONE ALL PASS 18:50Z 28 Dec on 3f932b404 (past A0's 18:05Z: DMGUPLOAD alone took 2335 s, 3 shards in series; DMGCRASHUI 1452 s): COMMITHYGIENE, DMGUPLOAD, DMGCRASHUI, DMGHEAL, DMGPAGEW, MATONCE PASS -> claude/ci-results-mw4-b
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
