@@ -231,7 +231,7 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 // ---- 11 COAST-CEIL (WS-791, A0's second step): the island's ceiling takes the coast's min where the whole rectangle is sea
 //   11a THE BOUND: boxes of 1.5-40 m round every water aerodrome and its shore, both worlds: no point above groundMaxRect, lowered
 //       1 cm it is red, and never above the coast-blind one (globalThis.FLYDIY_COASTCEIL = 0)
-//   11b TO THE BIT: a C172 afloat at mk_sea, SEA, cb_sea and w10, 600 frames: the exact ground's bits and the coast-blind ceiling's
+//   11b TO THE BIT: a C172 afloat at mk_sea, SEA and w10, 600 frames: the exact ground's bits and the coast-blind ceiling's
 //   11c THE GAIN: fewer ground reads than the coast-blind ceiling on each sea start
 //   11d A LAKE IS NOT THE SEA: afloat at cb_sea (Cabin Lake) and w19 (High Lake), the bits of the exact ground and of the coast-blind
 //       ceiling, and the same reads as the coast-blind one - the coast's bound leaves an inland lake alone (its carved bed is the
