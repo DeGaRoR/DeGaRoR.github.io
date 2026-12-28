@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T07:14:33Z
+# WORKER-1 status, 2026-12-28T07:52:50Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- garage-rigtest-1 since 07:13:18Z
+- water-keep-1c since 07:49:38Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -53,7 +53,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- water-keep-1c  ref=8d9fbca59b12099ecb61c00dd44b31f8bacc968e
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -983,6 +982,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:28Z A0 REDS + Garage: garage-rigtest-1 queued AHEAD of water-keep-1c, right after garage-b3v2chrome (78ebdf41b, fresh detached worktree, HEAD checked, RUNNING pushed first, bash ci/garage-rigtest-1/run.sh as written; read: compare-selftest, build, strip a, strip b, compare a b, the old b2 frames vs themselves; out copied to ci/garage-rigtest-1-out/ - logs, JSONs, PNGs under 1 MB, bigger ones listed in SKIPPED_PNGS_OVER_1MB.txt - and pushed after each == step line; a Target crashed is taken as a result). b3v2 is on strip 4 of 5 (no frames so far), so rigtest should start ~07:15Z and land well before 14:00.
 - 07:14Z A0 REDS + Garage: garage-b3v2chrome DONE (claude/ci-results-garage-b3v2chrome 3de4b73e1, out in ci/garage-b3v2chrome-out/; 890baf694; 05:17-07:10Z, alone): COMMITHYGIENE PASS; BUILD exit 0; GATE LIGHT: PASS (8 s); GATE FRAMECOST: PASS (268 s). run.sh's header says DONE ALL PASS, but THE STRIPS GAVE NO VERDICT: all 5 (on_out, off_out, on_pit, off_pit, on_out2) lost Chrome to the kernel OOM in the rollout (Target crashed), each wrote [] and exited 0; no PNG at all; cmp.js: every pair NO FRAMES: void; every JSON 0 rows, FOLD []. So no cabin-fold A/B and no fold rows from this machine.
 - 07:14Z A0 REDS + Garage: garage-rigtest-1 - MY ERROR, now rerun: its first run (07:10Z, 34c6a19d6) did NOTHING - my job file was 3 lines and each line runs in its own shell, so the job id and copy function were lost and run.sh got a bad path (exit 127). That push holds no result; ignore it. I fixed the job file, paused water-keep-1c (2 min in: COMMITHYGIENE, build, ASSETS PASS, LIGHT PASS so far; it re-runs from its start) and restarted rigtest at 07:13Z: 1 compare-selftest rc 0 - RIG COMPARE SELFTEST: PASS (6 ok); build rc 0; strip a running.
+- 07:52Z A0 REDS + Garage: garage-rigtest-1 DONE (claude/ci-results-garage-rigtest-1 23c221b4a, out in ci/garage-rigtest-1-out/ - logs, JSONs, the 4 PNGs of b, none over 1 MB; 78ebdf41b; 07:13-07:49Z, alone). 1 compare-selftest rc 0: RIG COMPARE SELFTEST: PASS (6 ok: identical 0, one byte off 1, half NOT DRAWN 2, white = white 2, a control that does not repeat 2, a control that repeats 0). build rc 0. 2 strip a rc 0 (25 min): Chrome OOM-killed in the rollout (Target crashed from ~315 s), the tool waited to 1515 s, then strip out 0 frames, every one drawn and strip pit 0 frames, every one drawn (vacuous: 0 frames), a_out.json and a_pit.json are []. 3 strip b rc 0 (10 min): NO crash this time, but all 4 frames NOT DRAWN {std 0, mean 0, colours 1, bytes 8905, ok false} on ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero))), moved 0 m; strip out 2 frames, 2 NOT DRAWN; strip pit 2 frames, 2 NOT DRAWN. 3 compare a b rc 2: no PNG in a - RIG COMPARE: NO VERDICT. 4 compare old b2 vs itself rc 2: auto_golden_0..5 world NOT DRAWN / NOT DRAWN - NO VERDICT; RIG COMPARE: NO VERDICT. So the world check works: b2's 6 white frames were NOT DRAWN, and this machine's SwiftShader page draws nothing (white) when it does not crash. water-keep-1c restarted 07:49Z from its start.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
