@@ -1,0 +1,2 @@
+  2000 dashes: 1788 placed, 212 with no place; 0 differ; the search 49149 ms plain, 5998 ms now
+GATE PANELGEAR: PASS
