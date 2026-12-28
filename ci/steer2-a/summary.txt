@@ -8,7 +8,7 @@ L3 (l3.log): [WORKER-5] exit 0 at 00:04:30Z
 L4 (l4.log): [WORKER-5] exit 0 at 00:17:08Z 
 L5 (l5.log): [WORKER-5] exit 0 at 02:17:47Z 
 L6_BUILD_A2 (l6_build_A2.log): [WORKER-5] exit 0 at 21:53:05Z 
-L6 (l6.log): (not yet)
+L6 (l6.log): 
 L1 build: build 2a963db44d29 (575 named inputs), 2828 ms
 L2 build: build d8cda2b08469 (575 named inputs), 2895 ms
 L6_BUILD_A2 build: build 1c63b3377d01 (575 named inputs), 2872 ms
@@ -64,3 +64,4 @@ UNIFY shard 3/4  identical  (exit 0, PASS)
 steer_ident DONE: 11 identical, 6 diff, 0 only in one tree (17 lines)
 
 == L6 steer_ident, A2 vs B, --tier=all: PARTS,JOIN,PANELGEAR,GARAGEIDS (every line it printed)
+steer_ident: A /tmp/claude-0/s/667929134728/scratchpad/w_stA2/flyDiy, B /tmp/claude-0/s/667929134728/scratchpad/w_stB/flyDiy; tier all, 4 gates, 5 runs, 2 at a time
