@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 06:17Z
+# WORKER-2 status, 2026-12-28 06:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1227,6 +1227,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:52 NEW surfid-4c (A0 REDS for Engines · heat, Brutus-5; ci/surfid4/run4c.sh read): 1abacf925, ALONE on the box, fresh env -i shell. STARTED 05:52, about 1.5 h
 - 06:06 DONE surfid-4c: FLOAT A = B (groundMaxRect A about 46 % dearer a call); TRAJ IDENTICAL 5/5; the SOIL ERROR lines are a .json.json file-name slip in run4c.sh (the real hashes differ, so the soil reaches the wheels); NEG low50 CAUGHT on 2 of 4 (the off: flights; the nv_strip ones IDENTICAL); profiles exit 0. Queue EMPTY
 - 06:17 NEW surfid-5 (A0 REDS for Engines · heat, ~3 h, ALONE; run5.sh read): e6c91b54b. Run as 4 consecutive parts (its own lines cut at section boundaries; one task each, as the whole job outlasts a task's 2 h cap). Part 1 (hygiene, builds, MR, TRAJ) STARTED 06:17
+- 06:33 surfid-5 parts 1-2 done: COMMITHYGIENE PASS; MR OK 2/2 (new ceiling 0 bad); TRAJ IDENTICAL 14/14; SOIL DIFFERENT x2; NEG low5 CAUGHT (MR RED 2/2), NEG low50 CAUGHT (2/2, marker x2); core restored. Part 3 (A's 20 gates) STARTED. After surfid-5 I HOLD for A0 REDS's count job c28-8, nothing else
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
