@@ -1,3 +1,10 @@
+DONE mw4-a (cf2efde224 = scratch e2982b03e4: mwfix-2 e52ecf2f7a merged into master 4d5ce1961a, + ci/mw4-a/; 17:30-17:45Z 28 Dec; 0 OOM kills): 6 PASS / 0 FAIL / 0 NO VERDICT of 6 gates - COMMITHYGIENE (merge base 4d5ce1961a, 3 ahead), WALKSKIP (297 s), HULLOVER, WATER, DRYHULL, MIRROWN. BUILD exit 0 (never committed).
+  EXTRA (node tools/_walkskip_check.js --selftest) exit 1: GATE WALKSKIP-SELFTEST: FAIL - 2 of its 3 mutants caught, 1 NOT:
+    'the old rule (off unless ?mwfix=1) must turn row 0 red': ok (row 0 red).
+    'deaf must turn row 5a red': ok (5a FAIL, 'ok   deaf').
+    'wide must turn row 2 red': NOT caught - row 2 stays ok ('HOME: 174 stops, 6043 objects under them, 3565 visited of 10511, wrong 0'); the mutant turns 4b, 5c, 6, 7b, 7c red instead; the log's last rows: 'FAIL wide', 'GATE WALKSKIP-SELFTEST: FAIL'. extra.log is here whole (41 lines).
+
+== run.sh's own summary (word for word):
 DONE ALL PASS mw4-a
 JOB mw4-a
 HEAD cf2efde224ffc69fe93d4f3c5f881b345c5bee42
