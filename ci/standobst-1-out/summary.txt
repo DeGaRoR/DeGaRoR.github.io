@@ -31,3 +31,4 @@ obst 6 rows, 0 errors
 {"dist":8,"err":null,"med":7.34,"p95":14.12,"mean":8.31,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
 probe null
 obst 6 rows, 0 errors
+DONE
