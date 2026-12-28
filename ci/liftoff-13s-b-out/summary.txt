@@ -20,3 +20,7 @@ SHARD 8/24 | exit 1 | 430 s | GATE LIFTOFF: FAIL (3) | SHARD 8/24: 8 of 191 heav
 SHARD 9/24 | exit 1 | 491 s | GATE LIFTOFF: FAIL (2) | SHARD 9/24: 8 of 191 heavy jobs
   [9]   FAIL Twin Otter tw_ski x4: B. the height fell 0.32 m at 70.2 m, 9.7 s after the lift-off
   [9]   FAIL Twin Otter tw_ski x4: C. levelled off at 65.2 m, 12 s after the lift-off (under 0.5 m in 4 s)
+SHARD 10/24 | exit 1 | 421 s | GATE LIFTOFF: FAIL (3) | SHARD 10/24: 8 of 191 heavy jobs
+  [10]   FAIL PC-6 w4 calm: B. the height fell 0.33 m at -9.6 m, 0.6 s after the lift-off
+  [10]   FAIL Beaver w20 calm: A. touched again 1.4 s after the lift-off at 42.2 m/s
+  [10]   FAIL Twin Otter HOME calm: B. the height fell 0.31 m at 81.4 m, 8.5 s after the lift-off

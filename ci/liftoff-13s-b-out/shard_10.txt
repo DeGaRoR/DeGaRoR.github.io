@@ -1,0 +1,9 @@
+  BAD PC-6 w4 calm: [+hdg (down 21.1 %)] plenty k 1.4 Vr 31.2 | off at 28.1 m/s (1.26 Vs) in 76 m, 15 m in 306 m | CROSSWIND | FALL {"t":0.6,"h":-9.6,"by":0.33} | over the tops: record 9.5 m (at 104), canopy map 9.5 m (at 104)
+  BAD Beaver w20 calm: [-hdg (up 0.4 %)] plenty k 1.4 Vr 36.8 | off at 39.6 m/s (1.50 Vs) in 346 m, 15 m in 559 m | CROSSWIND | TOUCH {"t":1.4,"V":42.2} | over the tops: record 1.9 m (at 440), canopy map 1.9 m (at 440)
+  BAD Twin Otter HOME calm: [-hdg (up 0.4 %)] plenty k 1.4 Vr 39.1 | off at 44.8 m/s (1.61 Vs) in 320 m, 15 m in 414 m | CROSSWIND | FALL {"t":8.5,"h":81.4,"by":0.31} | over the tops: record 3.3 m (at 347), canopy map 3.3 m (at 347)
+  FAIL PC-6 w4 calm: B. the height fell 0.33 m at -9.6 m, 0.6 s after the lift-off
+  FAIL Beaver w20 calm: A. touched again 1.4 s after the lift-off at 42.2 m/s
+  FAIL Twin Otter HOME calm: B. the height fell 0.31 m at 81.4 m, 8.5 s after the lift-off
+(421 s) [shard 10/24]
+GATE LIFTOFF: FAIL (3)
+SHARD 10/24: 8 of 191 heavy jobs
