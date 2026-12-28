@@ -1,0 +1,1 @@
+-- WORKER-2: HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (checked = ceaa830eee250bc9becf5ee087a382df5bc9b4d5); run from the repo root in a fresh env -i shell; passes: 2; end 2026-12-28T10:13:57Z; OOM kills: 0
