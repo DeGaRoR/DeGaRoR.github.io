@@ -23831,7 +23831,41 @@
       if (gmHeld && !inGarage) gmHold(false);
       gmHeld = false;
     }
+    try { wakeSync(); } catch (e) {}   // WS-822: the menu lets the screen sleep, closing it keeps it on again (try: a menu touched before the wake block ran)
   }
+  // WS-822 (A0 29 Dec, a weak phone's log: "the phone was going into sleep mode" in the garage): THE SCREEN KEPT ON. A phone or a
+  // tablet holds a screen wake lock (navigator.wakeLock) while the game is in front - the garage, the Lab, the flight - and lets
+  // it go in the pause menu and after IDLE minutes without a touch or a key in the garage (a garage left on the table sleeps as
+  // the phone would); a touch takes it again. The browser drops the lock when the page goes behind: taken again on
+  // visibilitychange. A browser that has none, or refuses (no secure context, battery saver): nothing happens, no message.
+  // window.FLYDIY_WAKE() says { held, want, refused, idleS } for the rigs and GATE WAKELOCK
+  const WAKE = { lock: null, asking: false, refused: null, last: performance.now(), IDLE: Math.max(1000, +window.FLYDIY_WAKE_IDLE_MS || 5 * 60000),   // (the knob: GATE WAKELOCK's short minutes)
+    device: (() => { try { const n = navigator, ua = n.userAgent || '';
+      return /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle/i.test(ua) || (n.maxTouchPoints > 1 && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches)); } catch (e) { return false; } })() };
+  function wakeWant() {
+    if (!WAKE.device || (typeof document !== 'undefined' && document.hidden)) return false;
+    if (gmPanel && !gmPanel.hidden) return false;
+    return !(inGarage && performance.now() - WAKE.last > WAKE.IDLE);
+  }
+  function wakeSync() {
+    const want = wakeWant();
+    if (want && !WAKE.lock && !WAKE.asking && typeof navigator !== 'undefined' && navigator.wakeLock && navigator.wakeLock.request) {
+      WAKE.asking = true;
+      Promise.resolve().then(() => navigator.wakeLock.request('screen')).then(l => {
+        WAKE.asking = false; WAKE.refused = null;
+        if (!wakeWant()) { try { l.release(); } catch (e) {} return; }   // (the menu opened, or the page went behind, while it was asked)
+        WAKE.lock = l; try { l.addEventListener('release', () => { if (WAKE.lock === l) WAKE.lock = null; }); } catch (e) {}
+      }, e => { WAKE.asking = false; WAKE.refused = String((e && e.name) || e); });   // asked again at the next touch or return
+    } else if (!want && WAKE.lock) { const l = WAKE.lock; WAKE.lock = null; try { l.release(); } catch (e) {} }
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('visibilitychange', wakeSync);
+    const touch = () => { WAKE.last = performance.now(); if (!WAKE.lock) wakeSync(); };
+    for (const k of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(k, touch, { passive: true, capture: true });
+    setInterval(wakeSync, Math.min(30000, WAKE.IDLE / 2));   // (the garage's idle minutes are read here)
+    setTimeout(wakeSync, 0);
+  }
+  window.FLYDIY_WAKE = () => ({ held: !!WAKE.lock, want: wakeWant(), device: WAKE.device, refused: WAKE.refused, idleS: Math.round((performance.now() - WAKE.last) / 1000) });
   function gmAct(k) {
     if (k === 'graphics' && window.GFX && window.GFX.screen) return window.GFX.screen.open();
     if (k === 'resume') return gmOpen(false);
