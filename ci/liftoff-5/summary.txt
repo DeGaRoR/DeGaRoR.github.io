@@ -90,3 +90,20 @@ LIFTOFF |   FAIL Twin Otter w4 x4: C. levelled off at 64.9 m, 13.9 s after the l
 LIFTOFF |   FAIL DC-3 w9 x4: D. not airborne from a long strip - ABORT rejected-takeoff: 
 LIFTOFF |   FAIL STOL Cub mn_strip x4: A. touched again 1.1 s after the lift-off at 12.8 m/s
 LIFTOFF |   FAIL STOL Cub mn_strip x4: B. the height fell 0.36 m at -4.7 m, 0.1 s after the lift-off
+TABLE | 8878 s | lines 255
+LIFTOFF-WALL | --- shard 0/8 (1800.2 s) ---
+LIFTOFF-WALL | --- shard 1/8 (1702.7 s) ---
+LIFTOFF-WALL | (1702 s) [shard 1/8]
+LIFTOFF-WALL | --- shard 2/8 (1732.6 s) ---
+LIFTOFF-WALL | (1732 s) [shard 2/8]
+LIFTOFF-WALL | --- shard 3/8 (1703.8 s) ---
+LIFTOFF-WALL | (1703 s) [shard 3/8]
+LIFTOFF-WALL | --- shard 4/8 (1604.6 s) ---
+LIFTOFF-WALL | (1604 s) [shard 4/8]
+LIFTOFF-WALL | --- shard 5/8 (1710.3 s) ---
+LIFTOFF-WALL | (1710 s) [shard 5/8]
+LIFTOFF-WALL | --- shard 6/8 (1525.5 s) ---
+LIFTOFF-WALL | (1525 s) [shard 6/8]
+LIFTOFF-WALL | --- shard 7/8 (1643.2 s) ---
+LIFTOFF-WALL | (1643 s) [shard 7/8]
+LIFTOFF-WALL | LIFTOFF   FAIL  1800.2 s  [8 shards]
