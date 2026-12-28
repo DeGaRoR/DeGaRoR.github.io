@@ -1,0 +1,2253 @@
+{
+ "setback": "stand",
+ "plan": [
+  {
+   "id": "w2",
+   "name": "Jolene AFB 02/20",
+   "cls": "DC-3 class",
+   "span": 29,
+   "way": 15,
+   "look": "worn",
+   "surface": 5,
+   "stand0": [
+    211.13,
+    643.24
+   ],
+   "stand": [
+    226.39,
+    609.07
+   ],
+   "moved": 37.4,
+   "park": {
+    "c": [
+     219.87,
+     623.68
+    ],
+    "hw": 36.5,
+    "hd": 16,
+    "yaw": 1.9908,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 28.716,
+     "slope": 0.005,
+     "hdg": -24.064,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     248.48,
+     618.93
+    ],
+    "hw": 18.75,
+    "hd": 8,
+    "yaw": 1.9908,
+    "radius": 7.5,
+    "ramp": {
+     "kind": "ramp",
+     "level": 28.636,
+     "slope": 0.005,
+     "hdg": -24.064,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": {
+    "id": "pk_way_w2",
+    "pts": [
+     [
+      239.17,
+      614.78
+     ],
+     [
+      242.09,
+      616.08
+     ]
+    ],
+    "w": 15,
+    "cls": "paved",
+    "look": "worn",
+    "band": 1.5,
+    "graded": true,
+    "falloff": 10,
+    "grade": 0.03,
+    "clear": 2
+   },
+   "taxiOut": [
+    [
+     248.03,
+     618.73
+    ],
+    [
+     261.72,
+     624.85
+    ]
+   ],
+   "spots": [
+    {
+     "x": 226.39,
+     "z": 609.07,
+     "yaw": 0.42
+    },
+    {
+     "x": 213.34,
+     "z": 638.29,
+     "yaw": 0.42
+    }
+   ],
+   "gap": 15.2,
+   "cut": 2.99,
+   "blocked": [
+    "water",
+    "runway HOME"
+   ],
+   "note": [
+    "blocked: water, runway HOME"
+   ],
+   "carParks": []
+  },
+  {
+   "id": "xw_rough",
+   "name": "Jolene AFB 02R/20L",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    467.61,
+    267.43
+   ],
+   "stand": [
+    467.61,
+    267.43
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     471.48,
+     258.76
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 1.9908,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 28.408,
+     "slope": 0.00271,
+     "hdg": -24.064,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     455.05,
+     261.82
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": 1.9908,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 28.433,
+     "slope": 0.00271,
+     "hdg": -24.064,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     455.51,
+     262.03
+    ],
+    [
+     444.78,
+     257.23
+    ]
+   ],
+   "spots": [
+    {
+     "x": 467.61,
+     "z": 267.43,
+     "yaw": -2.7216
+    },
+    {
+     "x": 475.36,
+     "z": 250.08,
+     "yaw": -2.7216
+    }
+   ],
+   "gap": 4.5,
+   "cut": 0.68,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "HOME",
+   "skip": "its parks stand on its own apron (af_m_park) and taxiways already"
+  },
+  {
+   "id": "w3",
+   "name": "Fishing Village Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    -681.07,
+    -2381.14
+   ],
+   "stand": [
+    -681.07,
+    -2381.14
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -671.89,
+     -2383.6
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 2.88,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 18.885,
+     "slope": 0.02437,
+     "hdg": -75.012,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -690.18,
+     -2415.16
+    ],
+    "hw": 13.13,
+    "hd": 5.75,
+    "yaw": 2.88,
+    "radius": 5.25,
+    "ramp": {
+     "kind": "ramp",
+     "level": 19.116,
+     "slope": 0.02437,
+     "hdg": -75.012,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": {
+    "id": "pk_way_w3",
+    "pts": [
+     [
+      -683.53,
+      -2390.32
+     ],
+     [
+      -688.95,
+      -2410.57
+     ]
+    ],
+    "w": 10.5,
+    "cls": "gravel",
+    "look": "gravel",
+    "band": 1.5,
+    "graded": true,
+    "falloff": 10,
+    "grade": 0.03,
+    "clear": 2
+   },
+   "taxiOut": [
+    [
+     -690.05,
+     -2414.67
+    ],
+    [
+     -693.73,
+     -2428.44
+    ]
+   ],
+   "spots": [
+    {
+     "x": -681.07,
+     "z": -2381.14,
+     "yaw": -1.8324
+    },
+    {
+     "x": -662.72,
+     "z": -2386.05,
+     "yaw": -1.8324
+    }
+   ],
+   "gap": 28.5,
+   "cut": 0.89,
+   "blocked": [
+    "road r_strip_taxi"
+   ],
+   "note": [
+    "blocked: road r_strip_taxi"
+   ],
+   "carParks": [
+    {
+     "id": "zc_w3",
+     "to": [
+      -674.73,
+      -2357.47
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mn_strip",
+   "name": "Copperhead Mine Street",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    7278,
+    -15318
+   ],
+   "stand": [
+    7276.13,
+    -15339.33
+   ],
+   "moved": 21.4,
+   "park": {
+    "c": [
+     7276.96,
+     -15329.87
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -1.6581,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 346.916,
+     "slope": -0.00358,
+     "hdg": -174.998,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     7266.92,
+     -15338.53
+    ],
+    "hw": 13.13,
+    "hd": 1.25,
+    "yaw": -1.6581,
+    "radius": 1.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 346.882,
+     "slope": -0.00358,
+     "hdg": -174.998,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     7267.41,
+     -15338.57
+    ],
+    [
+     7257.7,
+     -15337.72
+    ]
+   ],
+   "spots": [
+    {
+     "x": 7276.13,
+     "z": -15339.33,
+     "yaw": 3.0543
+    },
+    {
+     "x": 7277.79,
+     "z": -15320.41,
+     "yaw": 3.0543
+    }
+   ],
+   "gap": -2,
+   "cut": 0.82,
+   "blocked": [
+    "road mn_main",
+    "road mn_stand_lane"
+   ],
+   "note": [
+    "blocked: road mn_main, road mn_stand_lane"
+   ],
+   "carParks": [
+    {
+     "id": "zc_mn_strip",
+     "to": [
+      7300.54,
+      -15341.47
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nv_strip",
+   "name": "East Point Clearing",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grasswx",
+   "surface": 21,
+   "stand0": [
+    10062.86,
+    -11719.75
+   ],
+   "stand": [
+    10056.81,
+    -11696.3
+   ],
+   "moved": 24.2,
+   "park": {
+    "c": [
+     10059.27,
+     -11705.47
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 1.8326,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 21.133,
+     "slope": 0.00096,
+     "hdg": -15,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     10044.73,
+     -11699.53
+    ],
+    "hw": 13.13,
+    "hd": 2,
+    "yaw": 1.8326,
+    "radius": 1.99,
+    "ramp": {
+     "kind": "ramp",
+     "level": 21.142,
+     "slope": 0.00096,
+     "hdg": -15,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     10045.22,
+     -11699.4
+    ],
+    [
+     10040.87,
+     -11700.57
+    ]
+   ],
+   "spots": [
+    {
+     "x": 10056.81,
+     "z": -11696.3,
+     "yaw": -2.8798
+    },
+    {
+     "x": 10061.73,
+     "z": -11714.65,
+     "yaw": -2.8798
+    }
+   ],
+   "gap": 2,
+   "cut": 1.82,
+   "blocked": [
+    "road nv_path_strip",
+    "road r56"
+   ],
+   "note": [
+    "blocked: road nv_path_strip, road r56"
+   ],
+   "carParks": [
+    {
+     "id": "zc_nv_strip",
+     "to": [
+      10080.47,
+      -11689.96
+     ]
+    }
+   ]
+  },
+  {
+   "id": "tw_ski",
+   "skip": "Skyline Altiport has its own parking area (SKYLINE-RESORT's apron)"
+  },
+  {
+   "id": "w5",
+   "name": "Cannery Runway",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    2948.6,
+    -2897.76
+   ],
+   "stand": [
+    2948.6,
+    -2897.76
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     2957.64,
+     -2894.82
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -2.8274,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 16.028,
+     "slope": -0.00449,
+     "hdg": -108,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     2944.35,
+     -2884.68
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -2.8274,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 15.985,
+     "slope": -0.00449,
+     "hdg": -108,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     2944.51,
+     -2885.16
+    ],
+    [
+     2941.03,
+     -2874.46
+    ]
+   ],
+   "spots": [
+    {
+     "x": 2948.6,
+     "z": -2897.76,
+     "yaw": 1.885
+    },
+    {
+     "x": 2966.67,
+     "z": -2891.89,
+     "yaw": 1.885
+    }
+   ],
+   "gap": 4.5,
+   "cut": 3.36,
+   "blocked": [],
+   "note": [],
+   "carParks": [
+    {
+     "id": "zc_w5",
+     "to": [
+      2956.17,
+      -2921.06
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w6",
+   "name": "Old Community Runway",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    -4122.52,
+    -22132.23
+   ],
+   "stand": [
+    -4122.52,
+    -22132.23
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -4132.02,
+     -22132.39
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -3.1248,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 133.259,
+     "slope": -0.0014,
+     "hdg": -90.962,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -4122.75,
+     -22118.48
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -3.1248,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 133.272,
+     "slope": -0.0014,
+     "hdg": -90.962,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -4122.74,
+     -22118.98
+    ],
+    [
+     -4122.91,
+     -22109.23
+    ]
+   ],
+   "spots": [
+    {
+     "x": -4122.52,
+     "z": -22132.23,
+     "yaw": 1.5876
+    },
+    {
+     "x": -4141.52,
+     "z": -22132.55,
+     "yaw": 1.5876
+    }
+   ],
+   "gap": 4.5,
+   "cut": 1.7,
+   "blocked": [],
+   "note": [],
+   "carParks": [
+    {
+     "id": "zc_w6",
+     "to": [
+      -4122.11,
+      -22156.73
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w7",
+   "name": "New Community Runway",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "dirtwx",
+   "surface": 20,
+   "stand0": [
+    -3085.11,
+    -23801.87
+   ],
+   "stand": [
+    -3085.11,
+    -23801.87
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -3094.4,
+     -23799.89
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 2.9322,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 42.635,
+     "slope": 0.0036,
+     "hdg": -78,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -3087.97,
+     -23815.32
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": 2.9322,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 42.601,
+     "slope": 0.0036,
+     "hdg": -78,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -3087.87,
+     -23814.83
+    ],
+    [
+     -3088.96,
+     -23819.97
+    ]
+   ],
+   "spots": [
+    {
+     "x": -3085.11,
+     "z": -23801.87,
+     "yaw": -1.7802
+    },
+    {
+     "x": -3103.69,
+     "z": -23797.92,
+     "yaw": -1.7802
+    }
+   ],
+   "gap": 4.5,
+   "cut": 1.99,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w4",
+   "name": "Mountainside Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    -1316.49,
+    -17598.73
+   ],
+   "stand": [
+    -1353.98,
+    -17616.86
+   ],
+   "moved": 41.6,
+   "park": {
+    "c": [
+     -1360.23,
+     -17624.01
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -2.2895,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 563.385,
+     "slope": -0.06155,
+     "hdg": -138.821,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -1344.94,
+     -17624.76
+    ],
+    "hw": 13.13,
+    "hd": 1.5,
+    "yaw": -2.2895,
+    "radius": 1.49,
+    "ramp": {
+     "kind": "ramp",
+     "level": 563.97,
+     "slope": -0.06155,
+     "hdg": -138.821,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -1345.32,
+     -17624.43
+    ],
+    [
+     -1341.56,
+     -17627.72
+    ]
+   ],
+   "spots": [
+    {
+     "x": -1353.98,
+     "z": -17616.86,
+     "yaw": -0.7187
+    },
+    {
+     "x": -1366.49,
+     "z": -17631.16,
+     "yaw": -0.7187
+    }
+   ],
+   "gap": 1,
+   "cut": 2.48,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w8",
+   "name": "Hiking Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "dirtwx",
+   "surface": 20,
+   "stand0": [
+    4449.33,
+    -16189.23
+   ],
+   "stand": [
+    4449.33,
+    -16189.23
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     4442.69,
+     -16196.03
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 0.7975,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 207.253,
+     "slope": 0.00225,
+     "hdg": 44.307,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     4439.49,
+     -16179.63
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": 0.7975,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 207.274,
+     "slope": 0.00225,
+     "hdg": 44.307,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     4439.85,
+     -16179.98
+    ],
+    [
+     4432.51,
+     -16172.82
+    ]
+   ],
+   "spots": [
+    {
+     "x": 4449.33,
+     "z": -16189.23,
+     "yaw": 2.3683
+    },
+    {
+     "x": 4436.06,
+     "z": -16202.83,
+     "yaw": 2.3683
+    }
+   ],
+   "gap": 4.5,
+   "cut": 2.4,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w1",
+   "name": "Cabin Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    2669.99,
+    -15908.29
+   ],
+   "stand": [
+    2669.99,
+    -15908.29
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     2673.85,
+     -15899.61
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 1.1525,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 193.73,
+     "slope": -0.00815,
+     "hdg": 23.967,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     2685.76,
+     -15915.3
+    ],
+    "hw": 13.13,
+    "hd": 5.75,
+    "yaw": 1.1525,
+    "radius": 5.25,
+    "ramp": {
+     "kind": "ramp",
+     "level": 193.808,
+     "slope": -0.00815,
+     "hdg": 23.967,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": {
+    "id": "pk_way_w1",
+    "pts": [
+     [
+      2678.67,
+      -15912.15
+     ],
+     [
+      2681.41,
+      -15913.37
+     ]
+    ],
+    "w": 10.5,
+    "cls": "gravel",
+    "look": "gravel",
+    "band": 1.5,
+    "graded": true,
+    "falloff": 10,
+    "grade": 0.03,
+    "clear": 2
+   },
+   "taxiOut": [
+    [
+     2685.3,
+     -15915.1
+    ],
+    [
+     2698.32,
+     -15920.88
+    ]
+   ],
+   "spots": [
+    {
+     "x": 2669.99,
+     "z": -15908.29,
+     "yaw": -0.4183
+    },
+    {
+     "x": 2677.71,
+     "z": -15890.93,
+     "yaw": -0.4183
+    }
+   ],
+   "gap": 10.5,
+   "cut": 0.27,
+   "blocked": [
+    "object o81",
+    "object o82",
+    "object o90",
+    "object o91"
+   ],
+   "note": [
+    "blocked: object o81, object o82, object o90, object o91"
+   ],
+   "carParks": []
+  },
+  {
+   "id": "mt_strip",
+   "name": "Ardent Altiport",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "powder",
+   "surface": 9,
+   "stand0": [
+    9230.2,
+    -5950.4
+   ],
+   "stand": [
+    9230.2,
+    -5945.4
+   ],
+   "moved": 5,
+   "park": {
+    "c": [
+     9239.7,
+     -5945.4
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 3.1416,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 1038.88,
+     "slope": 0.00435,
+     "hdg": -90,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     9230.2,
+     -5955.65
+    ],
+    "hw": 13.13,
+    "hd": 1.25,
+    "yaw": 3.1416,
+    "radius": 1.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 1038.921,
+     "slope": 0.00435,
+     "hdg": -90,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     9230.2,
+     -5955.15
+    ],
+    [
+     9230.2,
+     -5961.9
+    ]
+   ],
+   "spots": [
+    {
+     "x": 9230.2,
+     "z": -5945.4,
+     "yaw": -1.5708
+    },
+    {
+     "x": 9249.2,
+     "z": -5945.4,
+     "yaw": -1.5708
+    }
+   ],
+   "gap": -1,
+   "cut": 8.07,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w9",
+   "name": "Cove Land",
+   "cls": "DC-3 class",
+   "span": 29,
+   "way": 15,
+   "look": "gravel",
+   "surface": 6,
+   "stand0": [
+    4736.43,
+    -20269.85
+   ],
+   "stand": [
+    4736.43,
+    -20269.85
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     4721.86,
+     -20276.47
+    ],
+    "hw": 36.5,
+    "hd": 16,
+    "yaw": -2.715,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 25.69,
+     "slope": 0.00667,
+     "hdg": -114.442,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     4729.91,
+     -20255.51
+    ],
+    "hw": 18.75,
+    "hd": 1.25,
+    "yaw": -2.715,
+    "radius": 1.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 25.583,
+     "slope": 0.00667,
+     "hdg": -114.442,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     4730.12,
+     -20255.96
+    ],
+    [
+     4724.64,
+     -20243.9
+    ]
+   ],
+   "spots": [
+    {
+     "x": 4736.43,
+     "z": -20269.85,
+     "yaw": 1.9974
+    },
+    {
+     "x": 4707.3,
+     "z": -20283.09,
+     "yaw": 1.9974
+    }
+   ],
+   "gap": 0,
+   "cut": 0.39,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w11",
+   "name": "Cabin Lake Meadow",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grasswx",
+   "surface": 21,
+   "stand0": [
+    216.77,
+    -15935.2
+   ],
+   "stand": [
+    216.77,
+    -15935.2
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     215.51,
+     -15944.62
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 1.4374,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 151.931,
+     "slope": 0.042,
+     "hdg": 7.643,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     201.76,
+     -15933.19
+    ],
+    "hw": 13.13,
+    "hd": 4.64,
+    "yaw": 1.4374,
+    "radius": 4.63,
+    "ramp": {
+     "kind": "ramp",
+     "level": 152.33,
+     "slope": 0.042,
+     "hdg": 7.643,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     202.26,
+     -15933.25
+    ],
+    [
+     194.68,
+     -15932.24
+    ]
+   ],
+   "spots": [
+    {
+     "x": 216.77,
+     "z": -15935.2,
+     "yaw": 3.0082
+    },
+    {
+     "x": 214.24,
+     "z": -15954.03,
+     "yaw": 3.0082
+    }
+   ],
+   "gap": 7.3,
+   "cut": 2.25,
+   "blocked": [],
+   "note": [],
+   "carParks": [
+    {
+     "id": "zc_w11",
+     "to": [
+      241.05,
+      -15938.46
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w12",
+   "name": "The Ridge",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grass",
+   "surface": 0,
+   "stand0": [
+    -3891.68,
+    -15742.84
+   ],
+   "stand": [
+    -3891.68,
+    -15742.84
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -3891.73,
+     -15733.34
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -1.5651,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 599.327,
+     "slope": 0.00235,
+     "hdg": 179.674,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -3877.93,
+     -15742.76
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -1.5651,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 599.349,
+     "slope": 0.00235,
+     "hdg": 179.674,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -3878.43,
+     -15742.76
+    ],
+    [
+     -3868.18,
+     -15742.71
+    ]
+   ],
+   "spots": [
+    {
+     "x": -3891.68,
+     "z": -15742.84,
+     "yaw": 0.0057
+    },
+    {
+     "x": -3891.79,
+     "z": -15723.84,
+     "yaw": 0.0057
+    }
+   ],
+   "gap": 4.5,
+   "cut": 1.92,
+   "blocked": [],
+   "note": [],
+   "carParks": [
+    {
+     "id": "zc_w12",
+     "to": [
+      -3916.18,
+      -15742.98
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w13",
+   "name": "Bear Hilltop",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grasswx",
+   "surface": 21,
+   "stand0": [
+    3201.51,
+    -6056.42
+   ],
+   "stand": [
+    3201.51,
+    -6056.42
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     3208.06,
+     -6063.3
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -0.8095,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 671.871,
+     "slope": -0.00342,
+     "hdg": 136.381,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     3191.56,
+     -6065.91
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -0.8095,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 671.903,
+     "slope": -0.00342,
+     "hdg": 136.381,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     3191.92,
+     -6065.56
+    ],
+    [
+     3181.24,
+     -6075.74
+    ]
+   ],
+   "spots": [
+    {
+     "x": 3201.51,
+     "z": -6056.42,
+     "yaw": -2.3803
+    },
+    {
+     "x": 3214.62,
+     "z": -6070.17,
+     "yaw": -2.3803
+    }
+   ],
+   "gap": 4.5,
+   "cut": 0.11,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w14",
+   "name": "Forest Air Club",
+   "cls": "DC-3 class",
+   "span": 29,
+   "way": 15,
+   "look": "asphalt",
+   "surface": 5,
+   "stand0": [
+    -4803.38,
+    -13485.77
+   ],
+   "stand": [
+    -4803.38,
+    -13485.77
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -4787.89,
+     -13489.8
+    ],
+    "hw": 36.5,
+    "hd": 16,
+    "yaw": -0.2543,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 28.689,
+     "slope": -0.00278,
+     "hdg": 104.57,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -4797.85,
+     -13464.48
+    ],
+    "hw": 18.75,
+    "hd": 7,
+    "yaw": -0.2543,
+    "radius": 6.99,
+    "ramp": {
+     "kind": "ramp",
+     "level": 28.733,
+     "slope": -0.00278,
+     "hdg": 104.57,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -4797.97,
+     -13464.96
+    ],
+    [
+     -4793.32,
+     -13447.06
+    ]
+   ],
+   "spots": [
+    {
+     "x": -4803.38,
+     "z": -13485.77,
+     "yaw": 1.3165
+    },
+    {
+     "x": -4772.41,
+     "z": -13493.82,
+     "yaw": 1.3165
+    }
+   ],
+   "gap": 12,
+   "cut": 4.35,
+   "blocked": [
+    "road r53"
+   ],
+   "note": [
+    "blocked: road r53"
+   ],
+   "carParks": [
+    {
+     "id": "zc_w14",
+     "to": [
+      -4810.68,
+      -13513.84
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w15",
+   "name": "Plateau Wild Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grass",
+   "surface": 0,
+   "stand0": [
+    1107.18,
+    -9098.9
+   ],
+   "stand": [
+    1107.18,
+    -9098.9
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     1097.84,
+     -9097.16
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -0.1843,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 280.039,
+     "slope": 0.04138,
+     "hdg": 100.56,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     1109.7,
+     -9085.38
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -0.1843,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 280.432,
+     "slope": 0.04138,
+     "hdg": 100.56,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     1109.61,
+     -9085.87
+    ],
+    [
+     1114.01,
+     -9062.28
+    ]
+   ],
+   "spots": [
+    {
+     "x": 1107.18,
+     "z": -9098.9,
+     "yaw": 1.3865
+    },
+    {
+     "x": 1088.5,
+     "z": -9095.42,
+     "yaw": 1.3865
+    }
+   ],
+   "gap": 4.5,
+   "cut": 0.71,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w16",
+   "name": "Top of the World Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grass",
+   "surface": 0,
+   "stand0": [
+    -611.03,
+    -17182.33
+   ],
+   "stand": [
+    -611.03,
+    -17182.33
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -615.12,
+     -17190.9
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 1.1252,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 796.532,
+     "slope": -0.07202,
+     "hdg": 25.531,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -598.62,
+     -17188.26
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": 1.1252,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 795.848,
+     "slope": -0.07202,
+     "hdg": 25.531,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -599.08,
+     -17188.04
+    ],
+    [
+     -594.34,
+     -17190.3
+    ]
+   ],
+   "spots": [
+    {
+     "x": -611.03,
+     "z": -17182.33,
+     "yaw": -0.4456
+    },
+    {
+     "x": -619.22,
+     "z": -17199.47,
+     "yaw": -0.4456
+    }
+   ],
+   "gap": 4.5,
+   "cut": 4.11,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w17",
+   "name": "Barely A Strip",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grasswx",
+   "surface": 21,
+   "stand0": [
+    10780.47,
+    -5782.05
+   ],
+   "stand": [
+    10780.47,
+    -5782.05
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     10788.29,
+     -5776.65
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -2.5374,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 210.416,
+     "slope": 0.31387,
+     "hdg": -124.618,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     10772.66,
+     -5770.73
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -2.5374,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 213.397,
+     "slope": 0.31387,
+     "hdg": -124.618,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     10772.94,
+     -5771.14
+    ],
+    [
+     10769.96,
+     -5766.82
+    ]
+   ],
+   "spots": [
+    {
+     "x": 10780.47,
+     "z": -5782.05,
+     "yaw": 2.175
+    },
+    {
+     "x": 10796.11,
+     "z": -5771.26,
+     "yaw": 2.175
+    }
+   ],
+   "gap": 4.5,
+   "cut": 4,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w18",
+   "name": "Sand Bar",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "sandwx",
+   "surface": 22,
+   "stand0": [
+    8063.97,
+    170.89
+   ],
+   "stand": [
+    8063.97,
+    170.89
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     8069.56,
+     163.21
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -0.9421,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 2.742,
+     "slope": 0.00111,
+     "hdg": 143.978,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     8075.09,
+     178.98
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -0.9421,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 2.731,
+     "slope": 0.00111,
+     "hdg": 143.978,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     8074.68,
+     178.68
+    ],
+    [
+     8078.93,
+     181.77
+    ]
+   ],
+   "spots": [
+    {
+     "x": 8063.97,
+     "z": 170.89,
+     "yaw": 0.6287
+    },
+    {
+     "x": 8075.14,
+     "z": 155.52,
+     "yaw": 0.6287
+    }
+   ],
+   "gap": 4.5,
+   "cut": 0.3,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w20",
+   "name": "Pacific Airfield",
+   "cls": "DC-3 class",
+   "span": 29,
+   "way": 15,
+   "look": "asphalt",
+   "surface": 5,
+   "stand0": [
+    -8438.95,
+    -19265.4
+   ],
+   "stand": [
+    -8438.95,
+    -19265.4
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -8430.84,
+     -19251.61
+    ],
+    "hw": 36.5,
+    "hd": 16,
+    "yaw": -2.1027,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 37.321,
+     "slope": -0.01042,
+     "hdg": -149.524,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -8475.15,
+     -19244.1
+    ],
+    "hw": 18.75,
+    "hd": 8,
+    "yaw": -2.1027,
+    "radius": 7.5,
+    "ramp": {
+     "kind": "ramp",
+     "level": 37.154,
+     "slope": -0.01042,
+     "hdg": -149.524,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": {
+    "id": "pk_way_w20",
+    "pts": [
+     [
+      -8451.02,
+      -19258.3
+     ],
+     [
+      -8469.12,
+      -19247.65
+     ]
+    ],
+    "w": 15,
+    "cls": "paved",
+    "look": "asphalt",
+    "band": 1.5,
+    "graded": true,
+    "falloff": 10,
+    "grade": 0.03,
+    "clear": 2
+   },
+   "taxiOut": [
+    [
+     -8474.72,
+     -19244.35
+    ],
+    [
+     -8494.11,
+     -19232.94
+    ]
+   ],
+   "spots": [
+    {
+     "x": -8438.95,
+     "z": -19265.4,
+     "yaw": 2.6097
+    },
+    {
+     "x": -8422.72,
+     "z": -19237.82,
+     "yaw": 2.6097
+    }
+   ],
+   "gap": 33,
+   "cut": 3.32,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w21",
+   "name": "Pacific Airfield Gravel",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "sandwx",
+   "surface": 22,
+   "stand0": [
+    -8556.17,
+    -19196.29
+   ],
+   "stand": [
+    -8556.17,
+    -19196.29
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -8551.35,
+     -19188.11
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -2.1035,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 37.275,
+     "slope": -0.01312,
+     "hdg": -149.478,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -8544.32,
+     -19203.27
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -2.1035,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 37.15,
+     "slope": -0.01312,
+     "hdg": -149.478,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -8544.75,
+     -19203.02
+    ],
+    [
+     -8525.15,
+     -19214.58
+    ]
+   ],
+   "spots": [
+    {
+     "x": -8556.17,
+     "z": -19196.29,
+     "yaw": -0.5327
+    },
+    {
+     "x": -8546.52,
+     "z": -19179.92,
+     "yaw": -0.5327
+    }
+   ],
+   "gap": 4.5,
+   "cut": 0.97,
+   "blocked": [],
+   "note": [],
+   "carParks": []
+  },
+  {
+   "id": "w23",
+   "name": "Glider Field",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grass",
+   "surface": 0,
+   "stand0": [
+    -1568.79,
+    -8144.71
+   ],
+   "stand": [
+    -1568.79,
+    -8144.71
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -1569.88,
+     -8135.27
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": 1.6855,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 36.194,
+     "slope": 0.06486,
+     "hdg": -6.572,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -1582.45,
+     -8146.28
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": 1.6855,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 35.578,
+     "slope": 0.06486,
+     "hdg": -6.572,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -1581.95,
+     -8146.23
+    ],
+    [
+     -1587.17,
+     -8146.83
+    ]
+   ],
+   "spots": [
+    {
+     "x": -1568.79,
+     "z": -8144.71,
+     "yaw": -3.0269
+    },
+    {
+     "x": -1570.96,
+     "z": -8125.83,
+     "yaw": -3.0269
+    }
+   ],
+   "gap": 4.5,
+   "cut": 1.68,
+   "blocked": [],
+   "note": [],
+   "carParks": [
+    {
+     "id": "zc_w23",
+     "to": [
+      -1544.45,
+      -8141.91
+     ]
+    }
+   ]
+  },
+  {
+   "id": "w24",
+   "name": "Deer's Bar",
+   "cls": "PC-6 class",
+   "span": 16,
+   "way": 10.5,
+   "look": "grass",
+   "surface": 0,
+   "stand0": [
+    -4685.63,
+    -15553.95
+   ],
+   "stand": [
+    -4685.63,
+    -15553.95
+   ],
+   "moved": 0,
+   "park": {
+    "c": [
+     -4695.13,
+     -15553.79
+    ],
+    "hw": 23.5,
+    "hd": 11.5,
+    "yaw": -0.0167,
+    "radius": 4,
+    "ramp": {
+     "kind": "ramp",
+     "level": 414.787,
+     "slope": 0.04413,
+     "hdg": 90.957,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "apron": {
+    "c": [
+     -4685.4,
+     -15540.2
+    ],
+    "hw": 13.13,
+    "hd": 3.25,
+    "yaw": -0.0167,
+    "radius": 3.24,
+    "ramp": {
+     "kind": "ramp",
+     "level": 415.206,
+     "slope": 0.04413,
+     "hdg": 90.957,
+     "falloff": 12,
+     "abs": true
+    }
+   },
+   "road": null,
+   "taxiOut": [
+    [
+     -4685.41,
+     -15540.7
+    ],
+    [
+     -4685.32,
+     -15535.45
+    ]
+   ],
+   "spots": [
+    {
+     "x": -4685.63,
+     "z": -15553.95,
+     "yaw": 1.5541
+    },
+    {
+     "x": -4704.63,
+     "z": -15553.63,
+     "yaw": 1.5541
+    }
+   ],
+   "gap": 4.5,
+   "cut": 2.62,
+   "blocked": [],
+   "note": [],
+   "carParks": [
+    {
+     "id": "zc_w24",
+     "to": [
+      -4686.04,
+      -15578.45
+     ]
+    }
+   ]
+  }
+ ]
+}
