@@ -11,3 +11,5 @@
   T/9 | exit 0 | GATE DERIVED: PASS
   T/10 | exit 0 | GATE DERIVED: PASS
   T/11 | exit 0 | GATE DERIVED: PASS
+  T/12 | exit 0 | GATE DERIVED: PASS
+  T/13 | exit 0 | GATE DERIVED: PASS
