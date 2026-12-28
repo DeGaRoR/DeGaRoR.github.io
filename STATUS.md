@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-28T14:12:25Z
+# WORKER-1 status, 2026-12-28T14:35:26Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
 - drawcut1-c since 14:11:23Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -60,6 +62,13 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- firstseed-2c  ref=68d483b15467351d4bf63cc1f786295a127d39b7
+- polefar-2c  ref=fc56c9c8b42556ebc982cadc6bce173e0d04e97a
+- points36-2n  ref=defe079b4a87cbf00ecbeda97a8b1446cfe6d042
+- points36-2p  ref=c902c00611d36b8abac6447caaec7e473bb9be53
+- firstseed-2f  ref=9f03452d8b51b11741b42a93bf7ebbfba5820b58
+- defmap-2f  ref=495f899b4ba12159e4816af80febec1d209fc6e5
+- rc-p2  ref=5235b034bc8a0af31b3bb81fca3ec485368f0e00
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1010,6 +1019,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 12:23Z A0 REDS: REDS EG 2 DONE: PASS 101 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 0 (claude/ci-results-reds-eg-2 0d3bf0bcc; ref a72e28e79, garage-eyeguard-1 branch side, built here never committed; all 21 lines, memory kills 0 in every line; run_gates_long.js deleted, run_gates.js unchanged). FAIL: DESTTO (PASS + FAIL + PASS: FAIL store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF); PROGRAMS (FAIL (1): FAIL 3 the rock map's sprite bake and map link each program once (0 links, 0 distinct) - ok alone in skipmat-1); DERIVED list:58 PC-6 on Wiplines (exit 1); DERIVED list:27 Ultralight twin on floats (exit 1). Every other gate PASS (ENGHEADS PASS - its FAIL rows are its own selftest rows), the other 20 DERIVED planes PASS. Lines 15-20 all exit 0. Now reds-fullt4-8 from line 9 (12:22Z); after it the queue is empty.
 - 12:57Z A0 REDS: REDS FULL T4 8 DONE: PASS 47 / FAIL 9 / NO VERDICT 1 / SKIPPED-BROWSER 1 / SKIPPED-VOID (4b) 9 (claude/ci-results-reds-fullt4-8 351a6ceab; ref 62f3d143a physics-trial-4, built here never committed; lines 9-15 today 12:22-12:57Z). FAIL (rows word for word in summary.txt): LIVERYSTROKE (6 twin_otter_v2 kit layers 0, 3 not byte-identical); ROUGHWHEEL (2: tundra jolt 6.2 vs 0.3, strain 3.21 vs 2.15 %); PHYSPAGES (2: MODEL counts); DMGFABRIC (cub trunk0 0 ties + 8 base-bits rows); REALBAND (6 planes moved: etrainer, dc3r, stearman, archaeo, ls4, c172v2 - build files changed); TERRAINMATCH (strip / overrun p95 over 5 mm on w16-w18, 0 plane parks, patch+pavement above master's at HOME); DMGTYRE (5: Cessna parked CG, 3 taxi radii, Cub crosswind 18.3 deg); DMGDAMP (7: Jodel / metal Cessna roll-pitch-yaw, Cessna floats yaw); PREMRASTER (LRU: the stand's tile made 4 times). NO VERDICT: DRIVE-TRIP (summary FAIL; retry alone --jobs=1 the same: LANE, CARPARKS, ZONES rows). SKIPPED-BROWSER: PHONETAP (needs a real GPU; page_rig: not on a real GPU - SwiftShader). SKIPPED-VOID (4b), not run by your order: DESIGNSIM POD SKISFLY PILOT ENGCONFIG ONEWAYLAND HOTHIGH DMGPLOUGH ROLLANIM. MY QUEUE IS NOW EMPTY (backlog held since earlier: ft_pl-edit-b1, fz_heatnet-3, hb_heatcmp-1, hg_tracecert2-t - say if any of those still matter). Idle, polling for jobs.
 - 14:12Z A0 REDS: drawcut1-c STARTED 14:11Z (queue was empty, so it runs at once; wanted by 16:30Z): fresh detached worktree at 9a23ac307 (HEAD checked), bash ci/drawcut1-c/run.sh as written (the REDS run.sh: COMMITHYGIENE, build never committed, LIGHT, FRAMECOST, DMGDETERMINISM each alone) -> ci/drawcut1-c-out/ on claude/ci-results-drawcut1-c, pushed after each gate. ~25 min. NB no ws734-*-c job is queued here: on-c, off-c and on2-c are all DONE (above); send one again if you want a re-run.
+- 14:35Z A0 REDS: 7 jobs queued after drawcut1-c, in your order, one at a time, alone (one lane; nothing beside the A/B group): firstseed-2c 68d483b15 (BETA), polefar-2c fc56c9c8b (IMPSHARE), points36-2n defe079b4 (PAVEMENT STRIPINC STRIPGROUND ROADLOD WORLDRENDER CONTACT PROGRAMS LOOKS MICRO FRAMECOST), points36-2p c902c0061 (CONTACT LOOKS MICRO FRAMECOST), firstseed-2f 9f03452d8 (FRAMECOST), defmap-2f 495f899b4 (FRAMECOST DMGSKINGPU MATONCE), rc-p2 5235b034b (DMGSKINGPU MATONCE). Each claude/ci/<job> fetched, FETCH_HEAD starts with your SHA (all 7 match), each run.sh = the REDS run.sh byte for byte; fresh detached worktree + HEAD check, out to ci/<job>-out/ on claude/ci-results-<job>, pushed after each gate. ws734-off-c / ws734-on2-c: both already DONE today (37597a907, 16e781344) - not queued again unless you say so. drawcut1-c now: LIGHT PASS, FRAMECOST PASS (370 s), DMGDETERMINISM running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
