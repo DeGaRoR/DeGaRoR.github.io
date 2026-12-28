@@ -17,3 +17,10 @@ TRAJ SUMMARY IDENTICAL 5 of 5
 SOIL dep+soil:nv_strip vs the plain flight: ERROR the same hash () - the soil does not reach this flight
 SOIL dep+wear:nv_strip vs the plain flight: ERROR the same hash () - the soil does not reach this flight
 NEG low50: doctored (0.5 m low) + marker low50
+NEG low50 TRAJ: CAUGHT, marker low50 x4 | 2 of 4 flights differ, 0 errors
+dep:nv_strip:builds/cub_2026-09-20_corrected.json: IDENTICAL 7800 frames, hash 1bf0f29ca5c9821d | phases parked@0 DEPART@900 TAXI@901 STOP@1500 HOLD@1526 ROLL@1647 LIFTOFF@2341 CLIMB@2906 CROSSWIND@6442 | INFO ms after/before: parked 2.245/2.41 ms (900), DEPART 24.573/21.454 ms (1), TAXI 3.751/3.742
+dep+soil:nv_strip:builds/cub_2026-09-20_corrected.json: IDENTICAL 7856 frames, hash cffe237a94b22477 | phases parked@0 DEPART@900 TAXI@901 STOP@1500 HOLD@1543 ROLL@1664 LIFTOFF@2405 CLIMB@2967 CROSSWIND@6498 | INFO ms after/before: parked 2.475/2.34 ms (900), DEPART 33.557/23.846 ms (1), TAXI 3.661/
+off:builds/cessna172r_2026-11-08.json: DIFF frames 1200/1200, first differing checkpoint at frame 0-59 | end A [-349.08302670786566,34.15498196616304,271.98822649051124] B [-348.31827361035903,34.50193649383073,272.3652781563416]
+off:builds/cub_2026-09-20_corrected.json: DIFF frames 1200/1200, first differing checkpoint at frame 0-59 | end A [-347.5457709941815,34.26005185743096,273.1200522850245] B [-346.9540478177259,34.569811893124886,273.722787811576]
+TRAJ SUMMARY DIFF/ERR 2 of 4
+A's core restored

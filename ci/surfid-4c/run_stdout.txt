@@ -83,3 +83,5 @@ Error: ENOENT: no such file or directory, open '/workspace/sf4c/out-surfid-4c/tA
 Node.js v22.23.5
 SOIL dep+wear:nv_strip vs the plain flight: ERROR the same hash () - the soil does not reach this flight
 NEG low50: doctored (0.5 m low) + marker low50
+NEG low50 TRAJ: CAUGHT, marker low50 x4 | 2 of 4 flights differ, 0 errors
+A's core restored
