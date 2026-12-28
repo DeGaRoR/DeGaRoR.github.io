@@ -1,7 +1,10 @@
-RUNNING ws812-3f
+DONE ALL PASS ws812-3f
 JOB ws812-3f
 HEAD 555770c1c3abf53e913efcc67ffb8fc0590d0311
 node v22.23.5 nproc 4 start 2026-12-28T22:39:53Z
+end 2026-12-28T22:44:32Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 276 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
