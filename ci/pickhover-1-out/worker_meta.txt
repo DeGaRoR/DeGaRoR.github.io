@@ -1,0 +1,5 @@
+pickhover-1 (A0 REDS for World), WORKER-10, its own container, no helper
+ref claude/ci/pickhover-1 f5c5dbc4bddba1431a2460ac204cac1ccfa16703, HEAD f5c5dbc4bddba1431a2460ac204cac1ccfa16703
+start 2026-12-28T06:00:55Z; nproc 4; node v22.24.0
+command (repo root): bash ci/pickhover-1/run.sh "$PWD/out-pickhover-1"
+ASSETS is node-only (a static census; its browser path runs only under asset_census --runtime), so it runs as listed
