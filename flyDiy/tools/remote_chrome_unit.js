@@ -7,7 +7,11 @@
 //            a page that kept its card fails;
 //   TABS     the rig's tabs are recorded by id; a closed tab leaves the record; a dead run's recorded tab is closed by the
 //            next run (sweepOwn) - by id, only a recorded one: the user's tab and another session's are never touched;
-//            the last tab of that Chrome is never closed (a blank one is left in its place).
+//            the last tab of that Chrome is never closed (a blank one is left in its place);
+//   LOCK     (WS-817) a lock remote_chrome wrote whose pid is dead is taken over at once; a live pid, a hand-written or
+//            foreign-format lock keeps the 30-min rule;
+//   SHARED   (WS-817) a measured run refuses while another web page is open there, naming its owner; SHARE=1 goes on;
+//   BEAT     (WS-817) the page's own watch blanks it 60 s after the driver's last beat, a busy page's late tick counts 7.5 s.
 'use strict';
 const http = require('http'), fs = require('fs'), os = require('os'), path = require('path');
 
@@ -84,6 +88,49 @@ srv.listen(0, '127.0.0.1', async () => {
     const lastCmd = await RC.openTarget(); tabs.splice(0, tabs.length, tabs.find(t => t.id === lastCmd.id));
     const r2 = await RC.closeTarget(lastCmd.id, async () => ({}));
     ok(tabs.length === 1 && /about:blank/.test(r2), 'with its socket, the last tab is left on about:blank (' + r2 + ')');
+
+    // ---- WS-817 (28 Dec: a rig that died hard left its page drawing on the 1060 for 40 min beside another run) -------------
+    console.log('LOCK a dead run\'s lock is taken over at once');
+    const dead = require('child_process').spawnSync(process.execPath, ['-e', '0']).pid, alive = pid => pid === process.pid;
+    const ours = p => 'owner=x\npid=' + p + '\nstart=2026-12-28T20:00:00.000Z\nby=remote_chrome\n';
+    ok(/dead/.test(RC.lockStale(ours(dead), 1000, alive)), 'our own lock, its pid dead, 1 s old: taken over (' + RC.lockStale(ours(dead), 1000, alive) + ')');
+    ok(RC.lockStale(ours(process.pid), 1000, alive) === '', 'our own lock, its pid alive: held');
+    ok(RC.lockStale('owner=by hand\n', 1000, alive) === '', 'a hand-written lock (no pid), 1 s old: held');
+    ok(RC.lockStale('owner=x\npid=' + dead + '\n', 1000, alive) === '', 'a lock in another format (a shell\'s pid is not node\'s): its pid is not trusted, held');
+    ok(/30 min/.test(RC.lockStale('owner=by hand\n', 31 * 60000, alive)), 'any lock older than 30 min: taken over, as before');
+    fs.writeFileSync(RC.lockFile(), ours(dead));
+    const tl = Date.now(), got = await RC.lock('unit');
+    ok(got === RC.lockFile() && Date.now() - tl < 3000 && RC.holdsLock(), 'lock() takes a dead run\'s lock at once (' + (Date.now() - tl) + ' ms) and writes its own');
+    ok(/\nby=remote_chrome\n$/.test(fs.readFileSync(RC.lockFile(), 'utf8')), 'the lock it writes carries its format line');
+    RC.unlock(); ok(!fs.existsSync(RC.lockFile()), 'unlock() frees it');
+
+    console.log('SHARED no measurement beside another page');
+    const list = [{ id: 'A', url: 'http://10.0.0.2:8128/flyDiy/index.html' }, { id: 'B', url: 'about:blank' }, { id: 'C', url: 'chrome://newtab/' }, { id: 'D', url: 'https://example.org/' }, { id: 'M', url: 'http://10.0.0.2:8128/x' }];
+    const oth = RC.othersFrom(list, [{ id: 'A', owner: 'rocks', pid: dead, at: '20:06' }], 'M');
+    ok(oth.length === 2 && oth[0].id === 'A' && oth[1].id === 'D', 'the other web pages are A and D (blank, chrome:// and our own M do not count)');
+    ok(/rocks/.test(oth[0].owner) && /dead/.test(oth[0].owner) && /not in the tab record/.test(oth[1].owner), 'each named by its owner: ' + oth.map(t => t.owner).join(' | '));
+    const page = { id: 'P' + (++seq), type: 'page', url: 'http://127.0.0.1:9/flyDiy/index.html', webSocketDebuggerUrl: 'ws://x' }; tabs.push(page);
+    let refused = ''; try { await RC.refuseIfShared(); } catch (e) { refused = e.message; }
+    ok(/REFUSED/.test(refused) && refused.includes(page.id), 'with another game page open, the run is refused, naming it (' + refused.slice(0, 90) + ' ...)');
+    process.env.FLYDIY_REMOTE_SHARE = '1'; let shared = 'ok'; try { await RC.refuseIfShared(); } catch (e) { shared = e.message; } delete process.env.FLYDIY_REMOTE_SHARE;
+    ok(shared === 'ok', 'FLYDIY_REMOTE_SHARE=1 (a run that measures nothing) goes on');
+    tabs.splice(tabs.indexOf(page), 1);
+    let free = 'ok'; try { await RC.refuseIfShared(); } catch (e) { free = e.message; }
+    ok(free === 'ok', 'with only blank pages, the run goes on');
+
+    console.log('BEAT a page left behind blanks itself');
+    let s = { last: 1, quiet: 0, t: 0 }, n = 0; while (!s.blank && n < 20) { n++; s = RC.beatStep(s, n * 5000, 1); }
+    ok(n === 12, 'no beat: blank after 12 ticks of 5 s = 60 s (' + n + ')');
+    s = RC.beatStep({ last: 1, quiet: 0, t: 0 }, 300000, 1);
+    ok(!s.blank && s.quiet === 7500, 'a page busy for 5 min (one late tick) counts 7.5 s, not 300 (' + s.quiet + ')');
+    s = RC.beatStep({ last: 1, quiet: 55000, t: 0 }, 5000, 2);
+    ok(!s.blank && s.quiet === 0, 'a beat starts the count again');
+    const vm = require('vm'), run = (proto, beats) => { let clock = 0, tick = null, to = null; const ctx = { window: {}, location: { protocol: proto, replace: u => { to = u; } }, Date: { now: () => clock },
+      setInterval: f => { tick = f; return 1; }, clearInterval: () => { tick = null; }, console: { warn: () => {} } };
+      vm.runInNewContext(RC.BEAT_SOURCE, ctx); for (let i = 1; i <= 20 && tick; i++) { clock = i * 5000; if (beats) ctx.window.__rigBeat = clock; tick(); } return to; };
+    ok(run('http:', false) === 'about:blank', 'the page\'s own watch (BEAT_SOURCE) goes to about:blank when the beats stop');
+    ok(run('http:', true) === null, 'with the beats coming, it never does');
+    ok(run('about:', false) === null, 'an about:blank page watches nothing');
   } catch (e) { ok(false, 'threw: ' + (e && e.stack || e)); }
   srv.close();
   try { fs.rmSync(dir, { recursive: true, force: true }); } catch (e) {}
