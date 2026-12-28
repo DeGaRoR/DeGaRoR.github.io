@@ -36,3 +36,7 @@ ENGHEADS-PAGE PASS   548.7 s
 GATE DMGCLUSTERS: FAIL
 DMGCLUSTERS FAIL   476.7 s
 == line 8 start 08:57:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 8 exit 0 09:01:38
+GATE COVERBOOT: PASS
+COVERBOOT PASS   245.1 s
+== line 9 start 09:01:38: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,MISSIONFEAS,PROPCLEAR,PLAN,TANKMOUNT,RECDIVERGE,GE,ROOMMERGE,FLOATSCLASSIC-WATER,BENCHTORN,PHYSPAGES,NEWPLANE-BUILDS
