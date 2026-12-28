@@ -1036,11 +1036,14 @@ function simHostBody(CORE, SH, port) {
   let making = false, held = [];    // G820: a boot being fetched - what arrives meanwhile waits for it, in order
   let pool = [], allocs = 0, seq = 0;
   let running = false, wall0 = 0, step0 = 0, rate = 1, timer = null;
+  let clocked = false;   // WS-821 (A0 29 Dec): the wall clock has run ('run'): a lockstep host (a rig's legacy clock) never runs it, and its dilation is no reading
   let beatAt = 0, stalled = false;  // G1365: the last page beat heard (wall ms); the clock held for want of one
   // G612's readings: a step's cost (ms, eased), the dilation's window (sim s at the set rate over wall s,
   // decaying over a second) and the sim time let go when the physics cannot hold real time
   const P = { stepMs: 0, simW: 0, wallW: 0, lastWall: 0, droppedS: 0, guarded: 0, stalls: 0, stallS: 0, stallAt: 0 };
-  const dil = () => (P.wallW > 0.2 ? P.simW / P.wallW : 1);
+  // WS-821: NaN (no reading) on a host whose clock never ran - the rig's lockstep posts its steps and the pump never measures; it read
+  // 1.000 there (the w17 page leg on the 1060: 18 % of real time, dil 1.000), taken for 100 % physics. The snapshot's slot carries the NaN
+  const dil = () => (!clocked ? NaN : P.wallW > 0.2 ? P.simW / P.wallW : 1);
   const post = (m, tr) => { try { port.post(m, tr || []); } catch (e) { /* the page is gone */ } };
   // (due: G1100, the newest state's moment on the clock's schedule - the pump's; none = now)
   function publish(ran, maxMs, due) {
@@ -1170,7 +1173,7 @@ function simHostBody(CORE, SH, port) {
           initHost(m);
           return;
         case 'release': if (m.buf) pool.push(m.buf); return;
-        case 'run': if (H && !running) { running = true; beatAt = wallNow(); anchor(); pump(); } return;
+        case 'run': if (H && !running) { running = true; clocked = true; beatAt = wallNow(); anchor(); pump(); } return;
         case 'beat': beat(); return;
         case 'pause': stopClock(); if (H) publish(0, 0); return;
         // G1096: a rig's placement - at once, at this step boundary (lockstep: after every step the page posted; real

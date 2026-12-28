@@ -29,6 +29,9 @@
 //     { split: 'read' } after 120 frames, the worker answers the step's parts (the page's commands, the pilot, sim.step, the day;
 //     the snapshot) with steps counted; (b) unasked, and after { split: 'off' }, split: null and the host's tally null; (c) the
 //     mutant - sim_host.js with the split's opts guard taken out answers unasked (node, the file's own simHostProbe).
+//   8 NO DILATION ON A RIG CLOCK (WS-821, A0 29 Dec): this page is a rig (navigator.webdriver: G586's legacy clock, the worker in
+//     lockstep - its wall clock never runs); the worker's dil reads NaN and the page's FLYDIY_PACE.dilation null, not the 1.000
+//     the w17 page leg on the 1060 read at 18 % of real time
 // Recorded: the superseded readies the flight refused (sim_link st.staleReady) - the race this gate is about.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -89,6 +92,9 @@ async function child() {
     // 7 STEP-SPLIT: on, 120 frames, read, off, then unasked
     R.splitOn = await ask({ split: 'on' }); await P.frames(120); await P.settleWorkers();
     R.splitRead = await ask({ split: 'read' }); R.splitOff = await ask({ split: 'off' }); R.splitAfter = await ask(undefined);
+    // 8 WS-821: the rig's clock (this page is one: navigator.webdriver, the worker in lockstep) gives no dilation - NaN from the worker's
+    // snapshot, null from the page's pace (it read 1.000, taken for 100 % physics)
+    { const p = SW.perf(), PC = W.FLYDIY_PACE; R.dil = { worker: String(p.dil), live: p.live, page: PC ? String(PC.dilation) : 'no FLYDIY_PACE', legacy: PC ? PC.state().legacy : null, mode: SW.state().mode }; }
   }
   if (SW) { const t = SW.state(); R.simw = { phase: t.phase, reason: t.reason, live: t.flight && t.flight.live, inline: t.flight && t.flight.inline, flights: t.flights, strays: t.strays, staleReady: t.staleReady || 0, dead: t.dead }; }
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
@@ -141,6 +147,8 @@ function report(R, race) {
       '7a STEP-SPLIT: asked on, then read after 120 frames, the worker answers the step\'s parts - ' + (SR ? SR.n + ' steps, ms a step (median): commands ' + SR.due + ', pilot ' + SR.pilot + ', sim.step ' + SR.sim + ', day ' + SR.day + '; snapshot ' + SR.snap + ' over ' + SR.snaps : JSON.stringify(R.splitRead)));
     v(!!(B && B.split === null && R.splitOff && R.splitOff.split && R.splitOff.split.on === false && R.splitAfter && R.splitAfter.got && R.splitAfter.split === null),
       '7b STEP-SPLIT OFF BY DEFAULT: unasked split ' + JSON.stringify(B && B.split) + ', asked off ' + JSON.stringify(R.splitOff && R.splitOff.split) + ', then unasked ' + JSON.stringify(R.splitAfter && R.splitAfter.split));
+    const DL = R.dil;
+    v(!!(DL && DL.legacy === true && DL.mode === 'lockstep' && DL.live && DL.worker === 'NaN' && DL.page === 'null'), '8 WS-821 NO DILATION ON A RIG CLOCK: legacy ' + (DL && DL.legacy) + ', the worker ' + (DL && DL.mode) + ' (live ' + (DL && DL.live) + '): its dil ' + (DL && DL.worker) + ', the page\'s ' + (DL && DL.page) + ' (NaN / null wanted: it read 1.000)');
   }
   if (R.errors.length) console.log('  page errors: ' + R.errors.slice(0, 5).join(' | '));
 }
