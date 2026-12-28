@@ -57,3 +57,5 @@ GND off:builds/cub_2026-09-20_corrected.json | glide read 141/473, ground read 1
 GND shed:builds/candidates/dc3_2026-10.json | shed read 351/352 (nodes read a frame, after/before; INFO)
 GND shed:builds/cessna172r_2026-11-08.json | shed read 389/389 (nodes read a frame, after/before; INFO)
 NEG low5: doctored (0.05 m low) + marker low5
+NEG low5 MR: CAUGHT | NEG_LOW5 SUMMARY RED 2 of 2 sets
+NEG low50: doctored (0.5 m low) + marker low50
