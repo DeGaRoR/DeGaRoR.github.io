@@ -1,0 +1,1378 @@
+{
+ "sites": [
+  {
+   "at": "w20",
+   "rows": 600,
+   "spawn": "w20",
+   "live": true,
+   "fly": false,
+   "cg": [
+    -8438.2,
+    40,
+    -19265.8
+   ],
+   "fromOrigin": 21033,
+   "mode": "chase",
+   "reach": {
+    "scenes": 1,
+    "ms": 648,
+    "rows": [
+     {
+      "key": "water / sea / surface",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 282843,
+      "geoReach": 282843,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "water / lakes / depth under the opaque water",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 26024,
+      "geoReach": 26024,
+      "instReach": 0,
+      "worst": "lakes:under"
+     },
+     {
+      "key": "props / prop library / texture array",
+      "kind": "instanced",
+      "objects": 73,
+      "items": 477,
+      "reach": 25421,
+      "geoReach": 25,
+      "instReach": 25415,
+      "worst": "propInst:pole_b_l2#0"
+     },
+     {
+      "key": "pavement / runways and aprons / depth under them",
+      "kind": "mesh",
+      "objects": 29,
+      "items": 29,
+      "reach": 25413,
+      "geoReach": 25413,
+      "instReach": 0,
+      "worst": "pavement:under"
+     },
+     {
+      "key": "town / guard rails / rail",
+      "kind": "mesh",
+      "objects": 143,
+      "items": 143,
+      "reach": 25322,
+      "geoReach": 25322,
+      "instReach": 0,
+      "worst": "rail:r1:5"
+     },
+     {
+      "key": "town / houses / texture-array walls",
+      "kind": "mesh",
+      "objects": 45,
+      "items": 45,
+      "reach": 25108,
+      "geoReach": 25108,
+      "instReach": 0,
+      "worst": "houses:far"
+     },
+     {
+      "key": "town / far lod / merged vertex colour",
+      "kind": "mesh",
+      "objects": 25,
+      "items": 25,
+      "reach": 25104,
+      "geoReach": 25104,
+      "instReach": 0,
+      "worst": "houses:far"
+     },
+     {
+      "key": "town / houses / finish slots",
+      "kind": "mesh",
+      "objects": 138,
+      "items": 138,
+      "reach": 25018,
+      "geoReach": 25018,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / lots / concrete slab",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 25014,
+      "geoReach": 25014,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "pavement / runway lights / fixtures",
+      "kind": "instanced",
+      "objects": 24,
+      "items": 775,
+      "reach": 24025,
+      "geoReach": 21783,
+      "instReach": 24023,
+      "worst": ""
+     },
+     {
+      "key": "world / plain lambert / site props and markers",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 23998,
+      "geoReach": 23998,
+      "instReach": 0,
+      "worst": "kit:sock masts"
+     },
+     {
+      "key": "world / runway kit / windsock fabric",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 23998,
+      "geoReach": 23998,
+      "instReach": 0,
+      "worst": "kit:sock fabrics"
+     },
+     {
+      "key": "props / prop library / baked record",
+      "kind": "instanced",
+      "objects": 29,
+      "items": 241,
+      "reach": 23997,
+      "geoReach": 13,
+      "instReach": 23994,
+      "worst": "animalFar:elk_l2"
+     },
+     {
+      "key": "town / life / procedural kit",
+      "kind": "batched",
+      "objects": 1,
+      "items": 64,
+      "reach": 23798,
+      "geoReach": 33,
+      "instReach": 23766,
+      "worst": "life:pieces:cast"
+     },
+     {
+      "key": "town / life / mast beacon",
+      "kind": "instanced",
+      "objects": 1,
+      "items": 27,
+      "reach": 23766,
+      "geoReach": 0,
+      "instReach": 23766,
+      "worst": "life:beacons"
+     },
+     {
+      "key": "town / power lines / cable",
+      "kind": "mesh",
+      "objects": 22,
+      "items": 22,
+      "reach": 23660,
+      "geoReach": 23660,
+      "instReach": 0,
+      "worst": "roads:batch"
+     },
+     {
+      "key": "town / lots / ground patch",
+      "kind": "mesh",
+      "objects": 3,
+      "items": 3,
+      "reach": 23643,
+      "geoReach": 23643,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "scenery / alpine rocks / scatter",
+      "kind": "batched",
+      "objects": 3,
+      "items": 1456,
+      "reach": 21903,
+      "geoReach": 17,
+      "instReach": 21902,
+      "worst": "cover:rock"
+     },
+     {
+      "key": "cover / ring / rocks",
+      "kind": "batched",
+      "objects": 16,
+      "items": 1422,
+      "reach": 21635,
+      "geoReach": 359,
+      "instReach": 21307,
+      "worst": "cover:debris"
+     },
+     {
+      "key": "town / car prints / ground shadow",
+      "kind": "instanced",
+      "objects": 2,
+      "items": 37,
+      "reach": 21579,
+      "geoReach": 1,
+      "instReach": 21579,
+      "worst": "premises:carprints:traffic"
+     },
+     {
+      "key": "forest / tree library / leaves and bark",
+      "kind": "instanced",
+      "objects": 158,
+      "items": 12299,
+      "reach": 21324,
+      "geoReach": 177,
+      "instReach": 21292,
+      "worst": ""
+     },
+     {
+      "key": "cover / ring / cards (grass, flowers, shrubs)",
+      "kind": "instanced",
+      "objects": 131,
+      "items": 9852,
+      "reach": 21296,
+      "geoReach": 1,
+      "instReach": 21295,
+      "worst": ""
+     },
+     {
+      "key": "town / big buildings / sign board",
+      "kind": "mesh",
+      "objects": 3,
+      "items": 3,
+      "reach": 21142,
+      "geoReach": 21142,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "pavement / runway lights / approach aids",
+      "kind": "points",
+      "objects": 1,
+      "items": 1,
+      "reach": 21120,
+      "geoReach": 21120,
+      "instReach": 0,
+      "worst": "kit:approach aids"
+     },
+     {
+      "key": "garage / shed / roof inside",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21061,
+      "geoReach": 21061,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / roof outside",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21061,
+      "geoReach": 21061,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / window panes dark",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 21060,
+      "geoReach": 21060,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / floor slab",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21060,
+      "geoReach": 21060,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / blockwork stem wall",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21060,
+      "geoReach": 21060,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / corrugated wall",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21060,
+      "geoReach": 21060,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / wall outside",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21060,
+      "geoReach": 21060,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / dark steel",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21060,
+      "geoReach": 21060,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / steel",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21056,
+      "geoReach": 21056,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / main door leaf",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21055,
+      "geoReach": 21055,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / door trim",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21055,
+      "geoReach": 21055,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed / brass",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21049,
+      "geoReach": 21049,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "fx / contact shadow / blobs",
+      "kind": "instanced",
+      "objects": 1,
+      "items": 4,
+      "reach": 21034,
+      "geoReach": 1,
+      "instReach": 21034,
+      "worst": "contact:blobs"
+     },
+     {
+      "key": "garage / shed / green paint",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21032,
+      "geoReach": 21032,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "water / buoys / body",
+      "kind": "mesh",
+      "objects": 18,
+      "items": 18,
+      "reach": 20226,
+      "geoReach": 20226,
+      "instReach": 0,
+      "worst": "kit:buoys w10:16052970"
+     },
+     {
+      "key": "town / houses / kit walls",
+      "kind": "batched",
+      "objects": 2,
+      "items": 1756,
+      "reach": 9725,
+      "geoReach": 14,
+      "instReach": 9711,
+      "worst": "townkit:plain"
+     },
+     {
+      "key": "town / trams / rope",
+      "kind": "mesh",
+      "objects": 6,
+      "items": 6,
+      "reach": 8072,
+      "geoReach": 8072,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "terrain / island ground / ring (coarse)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 6365,
+      "geoReach": 6365,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "pavement / runways and aprons / surface",
+      "kind": "mesh",
+      "objects": 27,
+      "items": 27,
+      "reach": 1212,
+      "geoReach": 1212,
+      "instReach": 0,
+      "worst": "pavement:HOME"
+     },
+     {
+      "key": "forest / impostors / cards",
+      "kind": "instanced",
+      "objects": 154,
+      "items": 918247,
+      "reach": 1012,
+      "geoReach": 1,
+      "instReach": 1011,
+      "worst": ""
+     },
+     {
+      "key": "pavement / runways and aprons / surface [eye origin]",
+      "kind": "eye",
+      "objects": 18,
+      "items": 18,
+      "reach": 302,
+      "geoReach": 25423,
+      "instReach": 0,
+      "worst": "road:merged"
+     },
+     {
+      "key": "terrain / strip stones / stones",
+      "kind": "batched",
+      "objects": 16,
+      "items": 2665,
+      "reach": 171,
+      "geoReach": 17,
+      "instReach": 154,
+      "worst": "rocks:w21"
+     },
+     {
+      "key": "terrain / strip stones / shade ring",
+      "kind": "mesh",
+      "objects": 12,
+      "items": 12,
+      "reach": 154,
+      "geoReach": 154,
+      "instReach": 0,
+      "worst": "rocks:ring:w21"
+     },
+     {
+      "key": "town / derelict hangar / finish slots",
+      "kind": "mesh",
+      "objects": 6,
+      "items": 6,
+      "reach": 43,
+      "geoReach": 43,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangar shell / coarse openings",
+      "kind": "mesh",
+      "objects": 3,
+      "items": 3,
+      "reach": 42,
+      "geoReach": 42,
+      "instReach": 0,
+      "worst": "shell:coarse:openings"
+     },
+     {
+      "key": "terrain / premises patch / ground",
+      "kind": "mesh",
+      "objects": 185,
+      "items": 185,
+      "reach": 23,
+      "geoReach": 23,
+      "instReach": 0,
+      "worst": "ground:tier"
+     },
+     {
+      "key": "town / houses / ground shadow skirt",
+      "kind": "mesh",
+      "objects": 4,
+      "items": 4,
+      "reach": 22,
+      "geoReach": 22,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/wall)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21,
+      "geoReach": 21,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/wallOut)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21,
+      "geoReach": 21,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/wallBack)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21,
+      "geoReach": 21,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/roofIn)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21,
+      "geoReach": 21,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/roofOut)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 21,
+      "geoReach": 21,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/floor)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 20,
+      "geoReach": 20,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/stem)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 20,
+      "geoReach": 20,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/steelDark)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 20,
+      "geoReach": 20,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / houses / chimney smoke",
+      "kind": "mesh",
+      "objects": 4,
+      "items": 4,
+      "reach": 19,
+      "geoReach": 19,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (club/door)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 18,
+      "geoReach": 18,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "garage / shed exterior / rooflight sheet",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 18,
+      "geoReach": 18,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (field/wall)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 15,
+      "geoReach": 15,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (field/wallBack)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 15,
+      "geoReach": 15,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (field/roofIn)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 15,
+      "geoReach": 15,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (field/roofOut)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 15,
+      "geoReach": 15,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (field/floor)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 14,
+      "geoReach": 14,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / hangars / shell copy (field/door)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 13,
+      "geoReach": 13,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / tram cabin / dressed steel and deck",
+      "kind": "mesh",
+      "objects": 20,
+      "items": 20,
+      "reach": 8,
+      "geoReach": 8,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "fleet / parked aircraft / baked model",
+      "kind": "mesh",
+      "objects": 3,
+      "items": 3,
+      "reach": 6,
+      "geoReach": 6,
+      "instReach": 0,
+      "worst": "parked:baked"
+     },
+     {
+      "key": "aircraft / skin / structure (fabric) + scuff",
+      "kind": "mesh",
+      "objects": 20,
+      "items": 20,
+      "reach": 6,
+      "geoReach": 6,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / lights / reflector cup and socket",
+      "kind": "mesh",
+      "objects": 12,
+      "items": 12,
+      "reach": 6,
+      "geoReach": 6,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / lights / lens",
+      "kind": "mesh",
+      "objects": 9,
+      "items": 9,
+      "reach": 6,
+      "geoReach": 6,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (steelTube) + scuff",
+      "kind": "mesh",
+      "objects": 29,
+      "items": 29,
+      "reach": 5,
+      "geoReach": 5,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / tram cabin / window gasket",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 4,
+      "geoReach": 4,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (bareAlu) + scuff",
+      "kind": "mesh",
+      "objects": 35,
+      "items": 35,
+      "reach": 4,
+      "geoReach": 4,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (trim) + scuff",
+      "kind": "mesh",
+      "objects": 5,
+      "items": 5,
+      "reach": 4,
+      "geoReach": 4,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "town / tram cabin / livery decal",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / glass / pane (physical) + scuff",
+      "kind": "mesh",
+      "objects": 4,
+      "items": 4,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / glass / pane (shader)",
+      "kind": "mesh",
+      "objects": 4,
+      "items": 4,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / cabin liner (steelTube)",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": "craftStill"
+     },
+     {
+      "key": "aircraft / skin / cabin liner (fabric)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / cabin liner (bareAlu)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (alclad) + scuff",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / model / body groups",
+      "kind": "mesh",
+      "objects": 5,
+      "items": 5,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (rubber) + scuff",
+      "kind": "mesh",
+      "objects": 15,
+      "items": 15,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / fuel tanks and batteries / vessel finish",
+      "kind": "mesh",
+      "objects": 4,
+      "items": 4,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / shadow fold / depth",
+      "kind": "mesh",
+      "objects": 2,
+      "items": 2,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": "craftShadowFold"
+     },
+     {
+      "key": "aircraft / instrument panel / gauge faces",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 3,
+      "geoReach": 3,
+      "instReach": 0,
+      "worst": "cabinFar"
+     },
+     {
+      "key": "sky / atmosphere / dome",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 2,
+      "geoReach": 2,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "props / prop library / texture array,animals / skinned draw / texture array",
+      "kind": "mesh",
+      "objects": 16,
+      "items": 16,
+      "reach": 2,
+      "geoReach": 2,
+      "instReach": 0,
+      "worst": "animal:bird:Object_9+Object_10"
+     },
+     {
+      "key": "aircraft / skin / surface (acrylicEdge) + scuff",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 2,
+      "geoReach": 2,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / cabin liner (leatherDark)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 2,
+      "geoReach": 2,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / cabin liner (panelMetal)",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 2,
+      "geoReach": 2,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / characters / body and clothes",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 2,
+      "geoReach": 2,
+      "instReach": 0,
+      "worst": "char:ch20:Ch20"
+     },
+     {
+      "key": "sky / clouds / composite",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 1,
+      "geoReach": 1,
+      "instReach": 0,
+      "worst": "cloudComposite"
+     },
+     {
+      "key": "sky / clouds / composite under",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 1,
+      "geoReach": 1,
+      "instReach": 0,
+      "worst": "cloudUnder"
+     },
+     {
+      "key": "sky / clouds / composite over",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 1,
+      "geoReach": 1,
+      "instReach": 0,
+      "worst": "cloudOver"
+     },
+     {
+      "key": "aircraft / propeller / blur disc",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 1,
+      "geoReach": 1,
+      "instReach": 0,
+      "worst": "propDisc"
+     },
+     {
+      "key": "terrain / island ground / outer ring",
+      "kind": "mesh",
+      "objects": 16,
+      "items": 16,
+      "reach": 0,
+      "geoReach": 0,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (plastic) + scuff",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 0,
+      "geoReach": 0,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (liner) + scuff",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 0,
+      "geoReach": 0,
+      "instReach": 0,
+      "worst": ""
+     },
+     {
+      "key": "aircraft / skin / surface (ply) + scuff",
+      "kind": "mesh",
+      "objects": 1,
+      "items": 1,
+      "reach": 0,
+      "geoReach": 0,
+      "instReach": 0,
+      "worst": ""
+     }
+    ]
+   },
+   "obj": {
+    "name": "pavement:under",
+    "pos": [
+     0,
+     0,
+     0
+    ],
+    "identity": true,
+    "gapM": -3936.1
+   },
+   "eye": {
+    "on": true,
+    "meshes": [
+     "road:merged",
+     "pave:merged"
+    ],
+    "tagged": 0,
+    "cand": 24951,
+    "picked": 36,
+    "origin": [
+     -8191.75,
+     -19455.75
+    ],
+    "eye": [
+     -8430.32,
+     -19270.48
+    ],
+    "res32": [
+     {
+      "band": "3-10 m",
+      "res32": {
+       "med": 0.0957,
+       "p95": 1.26,
+       "max": 9.18,
+       "n": 7188
+      }
+     },
+     {
+      "band": "10-30 m",
+      "res32": {
+       "med": 0.0427,
+       "p95": 0.269,
+       "max": 1.35,
+       "n": 7188
+      }
+     },
+     {
+      "band": "30-60 m",
+      "res32": {
+       "med": 0.0269,
+       "p95": 2.35,
+       "max": 8.74,
+       "n": 7188
+      }
+     }
+    ],
+    "cross": {
+     "edge": -7936,
+     "originA": [
+      -8191.75,
+      -19455.75
+     ],
+     "originB": [
+      -7679.75,
+      -19455.75
+     ],
+     "snapped": true,
+     "meshes": 2,
+     "jumpPx": 0,
+     "sphereMoveM": 0,
+     "inView": [
+      false,
+      false
+     ],
+     "moveResPx": 0.000156,
+     "snaps": 3
+    },
+    "programs": [
+     {
+      "name": "pavement",
+      "ordered": true
+     },
+     {
+      "name": "",
+      "ordered": true
+     }
+    ]
+   },
+   "fovDeg": 46,
+   "pxPerUrad": 0.00135,
+   "stats": {
+    "eye": {
+     "med": 0.00129,
+     "p95": 0.00765,
+     "max": 0.0189,
+     "n": 599
+    },
+    "turn": {
+     "med": 0.0421,
+     "p95": 0.52,
+     "max": 1.31,
+     "n": 599
+    },
+    "roll": {
+     "med": 0.00647,
+     "p95": 0.0776,
+     "max": 0.195,
+     "n": 599
+    },
+    "yaw": {
+     "med": 0.0433,
+     "p95": 0.519,
+     "max": 1.31,
+     "n": 599
+    },
+    "pitch": {
+     "med": 1.1e-8,
+     "p95": 3.04e-8,
+     "max": 4.86e-8,
+     "n": 599
+    },
+    "azLag": {
+     "med": 0,
+     "p95": 0,
+     "max": 0,
+     "n": 600
+    },
+    "dAz": {
+     "med": 0.0433,
+     "p95": 0.519,
+     "max": 1.31,
+     "n": 599
+    },
+    "dEl": {
+     "med": 0,
+     "p95": 0,
+     "max": 0,
+     "n": 599
+    },
+    "dDist": {
+     "med": 0,
+     "p95": 0,
+     "max": 0,
+     "n": 599
+    },
+    "cg": {
+     "med": 0.00106,
+     "p95": 0.00528,
+     "max": 0.00708,
+     "n": 599
+    },
+    "yU": {
+     "med": 2.02,
+     "p95": 10.4,
+     "max": 13.7,
+     "n": 599
+    },
+    "hdg": {
+     "med": 0.0268,
+     "p95": 0.325,
+     "max": 0.616,
+     "n": 599
+    }
+   },
+   "ground": [
+    {
+     "d": 5,
+     "px64": {
+      "med": 0.000138,
+      "p95": 0.000738,
+      "max": 0.00148,
+      "n": 599
+     },
+     "px32": {
+      "med": 0.0508,
+      "p95": 0.247,
+      "max": 0.487,
+      "n": 599
+     }
+    },
+    {
+     "d": 20,
+     "px64": {
+      "med": 0.0000228,
+      "p95": 0.000206,
+      "max": 0.000481,
+      "n": 599
+     },
+     "px32": {
+      "med": 0.00576,
+      "p95": 0.0622,
+      "max": 0.123,
+      "n": 599
+     }
+    },
+    {
+     "d": 100,
+     "px64": {
+      "med": 0.0000215,
+      "p95": 0.000297,
+      "max": 0.000716,
+      "n": 599
+     },
+     "px32": {
+      "med": 0.00134,
+      "p95": 0.0128,
+      "max": 0.0251,
+      "n": 599
+     }
+    },
+    {
+     "d": 500,
+     "px64": {
+      "med": 0.0000266,
+      "p95": 0.00032,
+      "max": 0.000806,
+      "n": 599
+     },
+     "px32": {
+      "med": 0.000266,
+      "p95": 0.00252,
+      "max": 0.00744,
+      "n": 599
+     }
+    }
+   ],
+   "wobble": {
+    "stand": {
+     "rows": 600,
+     "aglMax": 1.1,
+     "phases": {
+      "DEPART": 600
+     },
+     "at": [
+      {
+       "d": 5,
+       "res32": {
+        "med": 0.0508,
+        "p95": 0.247,
+        "max": 0.487,
+        "n": 599
+       },
+       "res32obj": {
+        "med": 0.0508,
+        "p95": 0.247,
+        "max": 0.487,
+        "n": 599
+       },
+       "step64": {
+        "med": 0.000138,
+        "p95": 0.000738,
+        "max": 0.00148,
+        "n": 599
+       }
+      },
+      {
+       "d": 20,
+       "res32": {
+        "med": 0.00575,
+        "p95": 0.0622,
+        "max": 0.123,
+        "n": 599
+       },
+       "res32obj": {
+        "med": 0.00575,
+        "p95": 0.0622,
+        "max": 0.123,
+        "n": 599
+       },
+       "step64": {
+        "med": 0.0000228,
+        "p95": 0.000206,
+        "max": 0.000481,
+        "n": 599
+       }
+      },
+      {
+       "d": 100,
+       "res32": {
+        "med": 0.00139,
+        "p95": 0.0128,
+        "max": 0.0252,
+        "n": 599
+       },
+       "res32obj": {
+        "med": 0.00139,
+        "p95": 0.0128,
+        "max": 0.0252,
+        "n": 599
+       },
+       "step64": {
+        "med": 0.0000215,
+        "p95": 0.000297,
+        "max": 0.000716,
+        "n": 599
+       }
+      },
+      {
+       "d": 500,
+       "res32": {
+        "med": 0.000283,
+        "p95": 0.00267,
+        "max": 0.00526,
+        "n": 599
+       },
+       "res32obj": {
+        "med": 0.000283,
+        "p95": 0.00267,
+        "max": 0.00526,
+        "n": 599
+       },
+       "step64": {
+        "med": 0.0000266,
+        "p95": 0.00032,
+        "max": 0.000806,
+        "n": 599
+       }
+      }
+     ]
+    }
+   },
+   "phaseEnd": "DEPART",
+   "errors": []
+  }
+ ],
+ "errors": []
+}
