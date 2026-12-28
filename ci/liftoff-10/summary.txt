@@ -1,1 +1,1 @@
-QUEUED liftoff-10 (* A0 REDS, ~5 min) on WORKER-4 since 19:41Z: after drawcensus-1b (or before it, if tree 1 is not on origin yet). Ref claude/ci/liftoff-10 = a117b44b02 (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/liftoff-10/run.sh "$PWD/out-liftoff-10"; its out pushed to ci/liftoff-10-out/.
+RUNNING liftoff-10 (* A0 REDS) on WORKER-4 since 19:42Z; its out lands in ci/liftoff-10-out/ after every gate
