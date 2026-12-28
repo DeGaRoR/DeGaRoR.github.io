@@ -26514,7 +26514,9 @@
     // light, not on a 1.5 s timer - "no background loading in the garage" (B9), and the timer fired into the first
     // roll-out's shot when Roll out came quickly (22 links counted in roll-out 1 by the page in node)
     if (typeof renderer.compileAsync !== 'function' || !hangar || PHONE_FLY) return;   // (the harness: nothing to warm, the boot stays synchronous)
-    return new Promise(res => setTimeout(res, 0)).then(() => compileXrayVariants());
+    // WS-774: counted on the screen like every boot compile - on the HP's first visit these twins (PHYSICAL, CRAFT_NEAR_ONLY)
+    // were ~100 s of first light with the shaders' line frozen at the compile step's last count
+    return new Promise(res => setTimeout(res, 0)).then(() => shaderProgress(compileXrayVariants(), 'garage', 0, 'xray'));
   });
   if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('frames');   // B9: the world from the stand, drawn once under the overlay
   // ...and the aeroplane's programs in the world's light LAST: the parked batch's restore is followed by the editor's
