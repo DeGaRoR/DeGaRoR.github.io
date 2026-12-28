@@ -10,3 +10,7 @@ JOINPARITY FAIL   200.5 s
 GATE UISMOKE: PASS
 UISMOKE   PASS   121.8 s
 == line 4 start 12:17:23: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE-PHONEFLY
+   line 4 exit 0 12:18:19
+GATE UISMOKE-PHONEFLY: PASS
+UISMOKE-PHONEFLY PASS    56.0 s
+== line 5 start 12:18:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE-PHONE
