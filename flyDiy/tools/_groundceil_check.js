@@ -232,7 +232,10 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 //   11a THE BOUND: boxes of 1.5-40 m round every water aerodrome and its shore, both worlds: no point above groundMaxRect, lowered
 //       1 cm it is red, and never above the coast-blind one (globalThis.FLYDIY_COASTCEIL = 0)
 //   11b TO THE BIT: a C172 afloat at mk_sea, SEA, cb_sea and w10, 600 frames: the exact ground's bits and the coast-blind ceiling's
-//   11c THE GAIN: fewer ground reads than the coast-blind ceiling on each
+//   11c THE GAIN: fewer ground reads than the coast-blind ceiling on each sea start
+//   11d A LAKE IS NOT THE SEA: afloat at cb_sea (Cabin Lake) and w19 (High Lake), the bits of the exact ground and of the coast-blind
+//       ceiling, and the same reads as the coast-blind one - the coast's bound leaves an inland lake alone (its carved bed is the
+//       lake law's, 28_island lakeBed: a later step). (ceilgrid-2, 28 Dec: 11c asked cb_sea for a gain - a lake, named "sea")
 {
   // 10a
   const cells = [];
@@ -344,9 +347,13 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
       verdict(above === 0 && lower > sea.length / 4, `11a ${name}: never above the coast-blind ceiling, lower on ${lower} of ${sea.length} boxes`);
     }
     const timingC = [];
-    for (const id of ['mk_sea', 'SEA', 'cb_sea', 'w10']) {
+    for (const [id, lake] of [['mk_sea', false], ['SEA', false], ['w10', false], ['cb_sea', true], ['w19', true]]) {
       if (!WR.aerodromes.find(q => q.id === id)) { verdict(false, `11b ${id}: no such aerodrome`); continue; }
       const N = run(id, 600, false), X = ENV('FLYDIY_EXACT_GROUND', '1', () => run(id, 600, false)), O = OFFC(() => run(id, 600, false));
+      if (lake) {
+        verdict(same(N, X) && same(N, O) && N.reads === O.reads, `11d a C172 afloat on the lake at ${id}, 600 frames: the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'}), ${N.reads} ground reads against ${O.reads} - the coast's bound leaves a lake alone`);
+        timingC.push(`${id} (lake) ${N.ms}/${O.ms}/${X.ms} ms`); continue;
+      }
       verdict(same(N, X) && same(N, O), `11b a C172 afloat at ${id}, 600 frames: every frame's cg and every node at the end the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'})`);
       verdict(N.reads < O.reads, `11c afloat at ${id}: ${N.reads} ground reads against the coast-blind ${O.reads} (${(100 * N.reads / Math.max(1, O.reads)).toFixed(0)} %), ${N.ms} ms against ${O.ms} ms (the exact ground ${X.ms} ms)`);
       timingC.push(`${id} ${N.ms}/${O.ms}/${X.ms} ms`);
