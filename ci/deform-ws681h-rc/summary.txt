@@ -1,3 +1,5 @@
+STOPPED ws681h-rc-b (WORKER-8) again at 11:41Z on A0's word: the urgent release job world-iso-2 goes before it. This rerun (from 11:20Z) had done the careful seconds and the referee; it will be RERUN FROM THE START after world-iso-2, on this same branch.
+== this rerun so far (kept)
 PARTIAL (careful seconds done; the referee, eqv, the row steps running) deform-ws681h-rc
 HEAD 55611f7de3 parent 8d4fea48ed
 build base rc 0 11:20:47 solver 800480264ca2d2d7a41e5d820f4984bc8f1ec62c
