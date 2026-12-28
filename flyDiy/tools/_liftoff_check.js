@@ -114,7 +114,7 @@ function fly(card, id, wind, old, patch, mid) {
       const t = s / 60, c = sim.cgPos(), v = sim.cgVel(), V = Math.hypot(v[0], v[1], v[2]);
       if (ap.phase === 'ROLL' && !p0) { p0 = [c[0], c[2]]; h0 = c[1]; rollLeft = a.len / 2 - ((c[0] - a.x) * tx + (c[2] - a.z) * tz); }
       const al = p0 ? (c[0] - p0[0]) * tx + (c[2] - p0[1]) * tz : 0;
-      if (global.__LIFTOFF_TRACE && (s % 15) === 0) { const xT = sim.axes()[0]; global.__LIFTOFF_TRACE.push({ t: +t.toFixed(2), ph: ap.phase, V: +V.toFixed(1), agl: +(c[1] - W.terrainH(c[0], c[2])).toFixed(2), pit: +(57.3 * Math.asin(Math.max(-1, Math.min(1, -xT[1])))).toFixed(1), onG: sim.wheelsOnGround(), de: sim.ctl.de != null ? +(+sim.ctl.de).toFixed(3) : null, thr: sim.ctl.thr != null ? +(+sim.ctl.thr).toFixed(2) : null, flap: sim.ctl.flap != null ? +(+sim.ctl.flap).toFixed(2) : null, vs: +v[1].toFixed(2) }); }
+      if (global.__LIFTOFF_TRACE && (s % 15) === 0) { const xT = sim.axes()[0]; global.__LIFTOFF_TRACE.push({ t: +t.toFixed(2), ph: ap.phase, V: +V.toFixed(1), agl: +(c[1] - W.terrainH(c[0], c[2])).toFixed(2), pit: +(57.3 * Math.asin(Math.max(-1, Math.min(1, -xT[1])))).toFixed(1), onG: sim.wheelsOnGround(), de: sim.ctl.de != null ? +(+sim.ctl.de).toFixed(3) : null, thr: sim.ctl.thr != null ? +(+sim.ctl.thr).toFixed(2) : null, flap: sim.ctl.flap != null ? +(+sim.ctl.flap).toFixed(2) : null, vs: +v[1].toFixed(2), lab: String(ap.status && ap.status.label || '').slice(0, 90), x: Math.round(c[0]), z: Math.round(c[2]) }); }
       if (!lift && ap.phase === 'LIFTOFF') { lift = { t, V, al, h: c[1] }; liftAgl = c[1] - W.terrainH(c[0], c[2]); }
       if (lift) {
         const onG = sim.wheelsOnGround();
@@ -235,11 +235,14 @@ if (TRACE) {
     if (!card) { console.log('  no plane ' + nm); continue; }
     const wind = wn === 'x4' ? 4 : wn === 'along+3' ? [0, 3] : wn === 'along-3' ? [0, -3] : 0, rows = [];
     global.__LIFTOFF_TRACE = rows;
-    const r = fly(card, id, wind, process.argv.includes('--old'));
+    // ':plateau' = held at the 3080 Gamer line-up point of w15 (x 554, facing +hdg), as --plateau
+    const r = fly(card, id, wind, process.argv.includes('--old'), null, wn === 'plateau' ? { x: 554, z: -8958, sg: 1 } : undefined);
     global.__LIFTOFF_TRACE = null;
     console.log('  TRACE ' + nm + ' ' + id + ' ' + (wn || 'calm') + ': ' + line(r));
     const liftT = rows.find(q => q.ph === 'LIFTOFF'), t0_ = liftT ? liftT.t : 0;
-    for (const q of rows) if (q.t >= t0_ - 3 && q.t <= t0_ + 40) console.log('    t ' + (q.t - t0_).toFixed(2) + ' ' + q.ph + ' V ' + q.V + ' (' + (r.vsF ? (q.V / r.vsF).toFixed(2) : '-') + ' Vs) agl ' + q.agl + ' nose ' + q.pit + ' deg gear ' + q.onG + ' de ' + q.de + ' thr ' + q.thr + ' flap ' + q.flap + ' vs ' + q.vs);
+    // (never airborne: the whole run once a second, with the pilot's own status - what it waited for)
+    if (!liftT) for (const q of rows) { if (Math.abs(q.t * 4 - Math.round(q.t) * 4) < 0.01) console.log('    t ' + q.t.toFixed(0) + ' ' + q.ph + ' [' + q.lab + '] V ' + q.V + ' agl ' + q.agl + ' thr ' + q.thr + ' x ' + q.x + ' z ' + q.z); }
+    if (liftT) for (const q of rows) if (q.t >= t0_ - 3 && q.t <= t0_ + 40) console.log('    t ' + (q.t - t0_).toFixed(2) + ' ' + q.ph + ' V ' + q.V + ' (' + (r.vsF ? (q.V / r.vsF).toFixed(2) : '-') + ' Vs) agl ' + q.agl + ' nose ' + q.pit + ' deg gear ' + q.onG + ' de ' + q.de + ' thr ' + q.thr + ' flap ' + q.flap + ' vs ' + q.vs);
   }
   console.log('GATE LIFTOFF (trace): DONE');
   process.exit(0);
