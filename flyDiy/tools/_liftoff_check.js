@@ -96,7 +96,9 @@ function fly(card, id, wind, old, patch, mid) {
     let pose = ap.lineupPose();
     // MID (WS-811, A0 28 Dec): a hold MID-STRIP, where a taxi time-out stops it - placed on the centreline, facing the way chosen, with
     // `mid` of the strip ahead (the far end at mid x len)
-    if (mid) { const hx = Math.cos(pose.hdg), hz = Math.sin(pose.hdg), sM = a.len / 2 - mid * a.len; pose = Object.assign({}, pose, { x: a.x + hx * sM, z: a.z + hz * sM, how: "mid " + Math.round(mid * a.len) + " m ahead" }); }
+    // AT (the Plateau case, A0 28 Dec): mid = { x, z, sg } - the hold at that point on the centreline, facing along +hdg (sg 1) or -hdg (-1)
+    if (mid && typeof mid === "object") { const ux_ = Math.cos(a.hdg), uz_ = Math.sin(a.hdg), sA = (mid.x - a.x) * ux_ + (mid.z - a.z) * uz_; pose = Object.assign({}, pose, { x: a.x + ux_ * sA, z: a.z + uz_ * sA, hdg: mid.sg > 0 ? a.hdg : a.hdg + Math.PI, how: "at " + Math.round(sA) + " m along, " + (mid.sg > 0 ? "+hdg" : "-hdg") }); }
+    else if (mid) { const hx = Math.cos(pose.hdg), hz = Math.sin(pose.hdg), sM = a.len / 2 - mid * a.len; pose = Object.assign({}, pose, { x: a.x + hx * sM, z: a.z + hz * sM, how: "mid " + Math.round(mid * a.len) + " m ahead" }); }
     sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
     C.placeAtLineup(sim, a, pose, W, def.refs);
     ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
@@ -190,6 +192,23 @@ if (process.argv.includes('--mine')) {
     }
   }
   console.log('GATE LIFTOFF (mine): DONE');
+  process.exit(0);
+}
+
+// --plateau (A0 28 Dec, WS-811; not a gate row): the 3080 Gamer departure Perf recorded at Plateau Wild Strip - held at x 554 z -8958
+// (the line-up its taxi reached), rolled EAST (+hdg) - flown by the new law and the old, calm; and the node's own choice from the
+// skip's pose, both laws. Does the C172 climb from there, or refuse, or (the old law) hover low into the crash?
+if (process.argv.includes('--plateau')) {
+  const C172 = 'builds/cessna172r_2026-11-08.json', AT = { x: 554, z: -8958, sg: 1 };
+  for (const [nm, card] of [['C172', C172], ['Cub', 'builds/cub_2026-09-20_corrected.json']]) {
+    for (const old of [false, true]) {
+      const r = fly(card, 'w15', 0, old, null, AT);
+      console.log('  ' + nm + ' w15 east from x 554 (' + (old ? 'OLD law' : 'new law') + '): ' + r.how + ' | rolled with ' + (r.rollLeft != null ? Math.round(r.rollLeft) + ' m ahead' : '-') + ' | plan ' + JSON.stringify(r.plan || {}) + ' | ' + line(r) + (r.said && r.said.length ? ' | ' + r.said.join(' / ') : ''));
+      const r2 = fly(card, 'w15', 0, old, null, null);
+      console.log('  ' + nm + ' w15 the skip\'s own pose (' + (old ? 'OLD law' : 'new law') + '): ' + r2.how + ' | rolled with ' + (r2.rollLeft != null ? Math.round(r2.rollLeft) + ' m ahead' : '-') + ' | ' + line(r2) + (r2.said && r2.said.length ? ' | ' + r2.said.join(' / ') : ''));
+    }
+  }
+  console.log('GATE LIFTOFF (plateau): DONE');
   process.exit(0);
 }
 
