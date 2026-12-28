@@ -1,1 +1,10 @@
-RUNNING skipmat-1g 11:54:09
+DONE ALL PASS skipmat-1g
+JOB skipmat-1g
+HEAD 27fc0afd29d3e1adcabba5cbb86dbe550280fd7d
+node v22.23.5 nproc 4 start 2026-12-28T11:54:12Z
+end 2026-12-28T11:54:22Z
+== verdicts
+COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CLOUDGHOST | exit 0 | 0 s | GATE CLOUDGHOST: PASS;
+== FAIL rows, word for word
