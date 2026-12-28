@@ -1,3 +1,5 @@
 water-walkcount-1 HEAD 7ac7cd6ecce10a3c695cb7f4513b970457a97f2c
 RUNNING water-walkcount-1
 CHECK | exit 0 | 0 s
+GAMER | exit 0 | 545 s
+WALKCOUNT_JSON {"spawn":"w20","preset":"gamer","build":"builds/cessna172r_2026-11-08.json","calls":300,"views":{"stand":{"where":{"cg":[-8438,40.1,-19266],"offSpawn":1,"agl":1.16},"whole":{"crashed":false,"broken":null,"wCrashed":false,"wBroken":null},"arms":{"master":{"tot":{"visited":11513,"composed":3635,"worldMul":3889,"bothOff":6572,"mesh":4561,"hidden":4621,"stops":881,"under":12033},"by":{"
