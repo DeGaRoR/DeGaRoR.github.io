@@ -1,0 +1,6 @@
+HEAD 164e5292cf parent 41c90465b7
+build base rc 0 03:48:18 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build G rc 0 03:48:21 solver c5c7a1d3b8cad15124db95213e8ac64ac7711b80
+  the committed core is G's fresh build (sources clean)
+  careful base rc 0 03:51:35
+  careful G rc 0 03:53:51

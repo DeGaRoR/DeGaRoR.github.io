@@ -1,0 +1,2 @@
+cub/trunk25/0 base -> G: IDENTICAL  armed ref 284 / cand 239  ms 3462 / 3755
+cub/trunk25/1 base -> G: IDENTICAL  armed ref 284 / cand 236  ms 3523 / 3634
