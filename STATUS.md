@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T18:59:27Z (UTC)
+- updated: 2026-12-28T19:14:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: bootlift-hard-1 (alone)
-- last progress: 2026-12-28T18:59:27Z bootlift-hard-1 starts
+- last progress: 2026-12-28T19:14:32Z grassfoot-1-built DECLINED (it pushes built files: the user's brief says never); bootlift-hard-1 running
 
 ## Queue (in order)
 RUNNING: bootlift-hard-1 (1942e0e9b, COMMITHYGIENE + build + BOOTLIFT alone, ~25-50 min) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1, grassfoot-1 already DONE.)
@@ -259,3 +259,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - 2026-12-27T20:48:09Z: deform-mount5: DMGCERT SKIPPED-TIMING (_dmg_cert_check.js:211 cacheMs < 50 by Date.now), taken out of run.sh's gates line; the rest as written.
 - steer5-1b (* A0 REDS TOP PRIORITY): DROPPED by A0 before it started (W9 runs the same job); garage-b3v2node was held between gates for it and was resumed, losing nothing
 - cuts-1 ROCKMAP: SKIPPED-TIMING (row 5 judges a measured time, mean plan <= 1.5 ms); the rest of the list runs
+- grassfoot-1-built (* A0 REDS, 116e11b770): DECLINED 19:14Z 28 Dec - it builds bd5d924405 and copies the BUILT FILES into out/built/ to push them on claude/ci-results-grassfoot-1-built; the user's brief for this worker says NEVER commit or push built files (a results branch is still a push). Not run, nothing pushed. The built files come from node flyDiy/tools/build.js in any checkout of bd5d924405, or the landing session's own (built) commit
