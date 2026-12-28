@@ -1,7 +1,9 @@
 bootstall-note-1 HEAD dcdc6a94e3442afb4cdb460d897d0b5330434187
-RUNNING bootstall-note-1
+RAN bootstall-note-1
 CHECK | exit 0
 BUILD | exit 0
 BOOT | exit 0 | 0 s |       1 GATE BOOT: PASS 
 COMMITHYGIENE | exit 0 | 0 s |       1 GATE COMMITHYGIENE: PASS 
 BOOTSTALL | exit 0 | 36 s |       1 GATE BOOTSTALL: PASS 
+SELFTEST | exit 0 | 194 s | GATE BOOTSTALL: PASS
+DONE bootstall-note-1

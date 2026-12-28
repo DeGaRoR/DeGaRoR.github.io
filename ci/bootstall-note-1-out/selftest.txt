@@ -1,1 +1,32 @@
 THE PARSER STOPPED ON PURPOSE (dev.html?bootstall=6, the renderer's script held)
+  [+10s] held: renderer held 1x; after 9 s: {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8201/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8201/flyDiy/lab/","stalledLines":1,"welcome":false,"t":10}
+  [+13s] held: the renderer let go
+  [+23s] held: end {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8201/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8201/flyDiy/lab/","stalledLines":1,"welcome":false,"t":23}
+  ok     1 the renderer held (the parser stopped, as on the HP): the notice shows, run() not begun, the boot in scripts / vendor, still shown 3 s on
+           {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8201/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8201/flyDiy/lab/","stalledLines":1,"welcome":false,"t":10} | 3 s on: {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8201/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8201/flyDiy/lab/","stalledLines":1,"welcome":false,"t":13}
+  ok     2 its words ("Loading has stopped. Try again, or play the Lab, which is lighter.") and its links (Try again -> this page, Play the Lab -> lab/)
+           {"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8201/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8201/flyDiy/lab/"}
+  ok     3 the renderer let go: the boot goes on, run() begins, the notice is gone
+           {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8201/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8201/flyDiy/lab/","stalledLines":1,"welcome":false,"t":23}
+A BOOT NOBODY HOLDS (the real times)
+  [+35s] free: end {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":null,"again":null,"lab":null,"stalledLines":0,"welcome":false,"t":35}
+  ok     4 a boot nobody holds: run() begins and no "stalled" line is ever written (no notice)
+           {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":null,"again":null,"lab":null,"stalledLines":0,"welcome":false,"t":35}
+SELFTEST: three mutants of the served boot.js, each RED, none INERT
+  [+77s] mutant a: renderer held 1x; after 40 s: {"s":"loading","cur":"scripts","runT":0,"stalled":false,"vis":false,"text":null,"again":null,"lab":null,"stalledLines":0,"welcome":false,"t":77}
+  [+80s] mutant a: the renderer let go
+  [+89s] mutant a: end {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":null,"again":null,"lab":null,"stalledLines":0,"welcome":false,"t":89}
+  ok     selftest a: the timer never armed is red (check 1)
+           check 1 read red
+  [+101s] mutant b: renderer held 1x; after 9 s: {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Please wait.","again":"Try again -> http://127.0.0.1:8187/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8187/flyDiy/lab/","stalledLines":1,"welcome":false,"t":101}
+  [+104s] mutant b: the renderer let go
+  [+113s] mutant b: end {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":"Please wait.","again":"Try again -> http://127.0.0.1:8187/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8187/flyDiy/lab/","stalledLines":1,"welcome":false,"t":113}
+  ok     selftest b: other words is red (check 2)
+           check 2 read red
+  [+124s] mutant c: renderer held 1x; after 9 s: {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8194/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8194/flyDiy/lab/","stalledLines":1,"welcome":false,"t":124}
+  [+127s] mutant c: the renderer let go
+  [+192s] mutant c: end {"s":"gone","cur":"world","runT":1,"stalled":true,"vis":false,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8194/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8194/flyDiy/lab/","stalledLines":1,"welcome":false,"t":192}
+  ok     selftest c: never taken away is red (check 3)
+           check 3 read red
+7 checks, 0 failed (193 s)
+GATE BOOTSTALL: PASS
