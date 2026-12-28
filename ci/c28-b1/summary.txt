@@ -11,3 +11,7 @@ GATE DMGGLASS (G3623 + CANOPY-CRACKS): the impact mark on the glazing, read from
 GATE DMGGLASS: PASS
 DMGGLASS  PASS   106.0 s
 == line 4 start 08:29:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEBUGS
+   line 4 exit 0 08:30:31
+GATE GARAGEBUGS: PASS
+GARAGEBUGS PASS    53.0 s
+== line 5 start 08:30:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGETAPS
