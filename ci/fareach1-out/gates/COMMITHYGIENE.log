@@ -1,10 +1,11 @@
+# WORKER-7 rerun: the first try's 'no merge-base' was this clone's stale shallow origin/master (129e7b9ce3); origin/master set to master d33acdc92a (the merge base); a clean unbuilt worktree at 3eeb03e4cc9b592d02a5f6fc432b4f830d43d3e7
 === COMMITHYGIENE ===
-FAIL no merge-base between origin/master and HEAD
-GATE COMMITHYGIENE: FAIL
-(exit code 1)
+note: 2 commit(s) since origin/master (merge-base d33acdc92)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
 
 ──────── summary ────────
-COMMITHYGIENE FAIL     0.0 s
-total              0.0 s
+COMMITHYGIENE PASS     0.8 s
+total              0.8 s
 
-BATTERY: FAIL — never deliver red.
+BATTERY: PASS

@@ -1,0 +1,1 @@
+COMMITHYGIENE (W7 rerun, clean unbuilt worktree, origin/master = d33acdc92a) | GATE COMMITHYGIENE: PASS;  <- replaces the first line's 'no merge-base' (a shallow clone, NO VERDICT)
