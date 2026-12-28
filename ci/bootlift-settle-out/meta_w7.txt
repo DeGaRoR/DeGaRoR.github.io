@@ -1,0 +1,1 @@
+job bootlift-settle (* A0 REDS); ref 06bf50069299b9e19aca955e93eeea240027cc82 (claude/garage-bootlift-settle-data); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/bootlift-settle/run.sh ci/bootlift-settle-out (read first, node only); one lane; WORKER-7 start 2026-12-28T21:56:43Z
