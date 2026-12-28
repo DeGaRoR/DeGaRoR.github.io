@@ -10,7 +10,7 @@ mkdir -p "$OUT"; S="$OUT/summary.txt"; START="${START:-1}"
 i=0
 while IFS= read -r cmd; do
   case "$cmd" in ''|'#'*) continue;; esac
-  i=$((i+1)); [ "$i" -lt "$START" ] && continue
+  i=$((i+1)); if [ "$i" -lt "$START" ]; then case "$cmd" in *run_gates_long.js',b*) ( cd flyDiy && bash -c "$cmd" ) > /dev/null 2>&1 ;; esac; continue; fi
   echo "== line $i start $(date -u +%T): ${cmd:0:220}" >> "$S"
   ( cd flyDiy && bash -c "$cmd" ) > "$OUT/line$i.log" 2>&1; rc=$?
   echo "   line $i exit $rc $(date -u +%T)" >> "$S"
