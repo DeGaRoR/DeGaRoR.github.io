@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T18:49:13Z (UTC)
+- updated: 2026-12-28T18:49:32Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T18:49:13Z mw4-b ended; holding
+- running: grassfoot-1 (alone)
+- last progress: 2026-12-28T18:49:32Z grassfoot-1 starts
 
 ## Queue (in order)
 RUNNING: mw4-b (3f932b404; DMGUPLOAD PASS, DMGCRASHUI running) -> grassfoot-1 (00d4d3cc1, COMMITHYGIENE + build + 7 gates) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1 already DONE.)
