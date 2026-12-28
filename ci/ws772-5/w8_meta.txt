@@ -2,3 +2,4 @@ job ws772-5 (from * A0 REDS for * Planes · seaplanes; WORKER-8, node only, own 
 start 2026-12-28T19:48:26Z; ref claude/ci-input-ws772-5 186cebe53d0b4406b7eb6bf387bf3a8625269bb8; HEAD 186cebe53d0b4406b7eb6bf387bf3a8625269bb8; nproc 4; node v22.24.0
 cmd (from flyDiy/): bash ci_input/ws772/job5.sh ../ci/ws772-5 ; the whole ci/ws772-5 folder pushed
 W8: this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected); savecyc-1-6 FROZEN (SIGSTOP, no CPU, its memory held) the whole time
+end 2026-12-28T19:56:36Z: job5.sh had ended at 19:56Z (ALL DONE); W8's push loop for it was stopped by W8 when A0 reordered the queue at 20:0xZ, before its last push - this is that push; the job itself ran untouched
