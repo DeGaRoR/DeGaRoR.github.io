@@ -1,0 +1,20 @@
+  BAD Jodel mn_strip x4: [+hdg (down 0.0 %)] stol k 1.1 Vr 18.9 | off at 19.4 m/s (1.14 Vs) in 183 m, 15 m in 478 m | CROSSWIND | TOUCH {"t":0.6,"V":19.9} | FALL {"t":16,"h":16.9,"by":0.3} | LEVEL {"t":29.7,"h":22.2} | over the tops: record 1.4 m (at 297), canopy map -6.4 m (at 275) | stol-takeoff: short-field take-off: the normal run (256 m at 1.25 Vs) does not fit the 186 m it may use - full flap, full power on the brakes, off at 18.9 m/s (1.1 Vs), 177 m of run
+  BAD Beaver w8 along-3: [+hdg (up 0.0 %)] normal k 1.25 Vr 32.9 | off at 31.9 m/s (1.21 Vs) in 216 m, 15 m in 443 m | CROSSWIND | TOUCH {"t":1.1,"V":34.2} | FALL {"t":1.1,"h":0.3,"by":0.31} | over the tops: record 2.1 m (at 239), canopy map 2.1 m (at 239)
+  BAD Twin Otter mn_strip along-3: [+hdg (down 0.0 %)] stol k 1.1 Vr 27.5 | off at 26.8 m/s (1.07 Vs) in 105 m, 15 m in 239 m | BROKEN | TOUCH {"t":11.6,"V":47.1} | FALL {"t":8.5,"h":62.5,"by":0.33} | LEVEL {"t":10.1,"h":40.5} | over the tops: record 2.6 m (at 165), canopy map 2.6 m (at 409) | stol-takeoff: short-field take-off: the normal run (194 m at 1.25 Vs) does not fit the 186 m it may use - full flap, full power on the brakes, off at 27.5 m/s (1.1 Vs), 117 m of run
+  BAD Twin Otter w4 x4: [+hdg (down 21.1 %)] normal k 1.25 Vr 34.9 | off at 45.6 m/s (1.63 Vs) in 200 m, 15 m in 415 m | CROSSWIND | FALL {"t":11.4,"h":67.7,"by":0.32} | LEVEL {"t":13.9,"h":64.9} | over the tops: record 13.1 m (at 255), canopy map 5.1 m (at 255)
+  BAD DC-3 w20 x4: [-hdg (up 0.4 %)] plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: will not reach Vr: 1.84 m/s^2 needs 530 m more, 1183 m left
+  FAIL Jodel mn_strip x4: A. touched again 0.6 s after the lift-off at 19.9 m/s
+  FAIL Jodel mn_strip x4: B. the height fell 0.3 m at 16.9 m, 16 s after the lift-off
+  FAIL Jodel mn_strip x4: C. levelled off at 22.2 m, 29.7 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Beaver w8 along-3: A. touched again 1.1 s after the lift-off at 34.2 m/s
+  FAIL Beaver w8 along-3: B. the height fell 0.31 m at 0.3 m, 1.1 s after the lift-off
+  FAIL Twin Otter mn_strip along-3: A. touched again 11.6 s after the lift-off at 47.1 m/s
+  FAIL Twin Otter mn_strip along-3: B. the height fell 0.33 m at 62.5 m, 8.5 s after the lift-off
+  FAIL Twin Otter mn_strip along-3: C. levelled off at 40.5 m, 10.1 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Twin Otter mn_strip along-3: E. broken after the lift-off, tops: record 2.6 m / canopy map 2.6 m
+  FAIL Twin Otter w4 x4: B. the height fell 0.32 m at 67.7 m, 11.4 s after the lift-off
+  FAIL Twin Otter w4 x4: C. levelled off at 64.9 m, 13.9 s after the lift-off (under 0.5 m in 4 s)
+  FAIL DC-3 w20 x4: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 1.84 m/s^2 needs 530 m more, 1183 m left
+(876 s) [shard 19/24]
+GATE LIFTOFF: FAIL (12)
+SHARD 19/24: 8 of 191 heavy jobs

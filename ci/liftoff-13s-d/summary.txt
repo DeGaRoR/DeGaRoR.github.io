@@ -12,3 +12,16 @@ SHARD 18/24 | exit 1 | 1024 s | GATE LIFTOFF: FAIL (8) | SHARD 18/24: 8 of 191 h
   [18]   FAIL Twin Otter mn_strip along+3: C. levelled off at 36.4 m, 9.8 s after the lift-off (under 0.5 m in 4 s)
   [18]   FAIL Twin Otter mn_strip along+3: E. broken after the lift-off, tops: record 2.4 m / canopy map -8.4 m
   [18]   FAIL DC-3 w20 calm: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 1.81 m/s^2 needs 548 m more, 1183 m left
+SHARD 19/24 | exit 1 | 876 s | GATE LIFTOFF: FAIL (12) | SHARD 19/24: 8 of 191 heavy jobs
+  [19]   FAIL Jodel mn_strip x4: A. touched again 0.6 s after the lift-off at 19.9 m/s
+  [19]   FAIL Jodel mn_strip x4: B. the height fell 0.3 m at 16.9 m, 16 s after the lift-off
+  [19]   FAIL Jodel mn_strip x4: C. levelled off at 22.2 m, 29.7 s after the lift-off (under 0.5 m in 4 s)
+  [19]   FAIL Beaver w8 along-3: A. touched again 1.1 s after the lift-off at 34.2 m/s
+  [19]   FAIL Beaver w8 along-3: B. the height fell 0.31 m at 0.3 m, 1.1 s after the lift-off
+  [19]   FAIL Twin Otter mn_strip along-3: A. touched again 11.6 s after the lift-off at 47.1 m/s
+  [19]   FAIL Twin Otter mn_strip along-3: B. the height fell 0.33 m at 62.5 m, 8.5 s after the lift-off
+  [19]   FAIL Twin Otter mn_strip along-3: C. levelled off at 40.5 m, 10.1 s after the lift-off (under 0.5 m in 4 s)
+  [19]   FAIL Twin Otter mn_strip along-3: E. broken after the lift-off, tops: record 2.6 m / canopy map 2.6 m
+  [19]   FAIL Twin Otter w4 x4: B. the height fell 0.32 m at 67.7 m, 11.4 s after the lift-off
+  [19]   FAIL Twin Otter w4 x4: C. levelled off at 64.9 m, 13.9 s after the lift-off (under 0.5 m in 4 s)
+  [19]   FAIL DC-3 w20 x4: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 1.84 m/s^2 needs 530 m more, 1183 m left
