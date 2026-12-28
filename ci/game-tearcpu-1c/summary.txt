@@ -1,0 +1,1 @@
+RUNNING game-tearcpu-1c (started 09:58:42): claude/ci/game-tearcpu-1 10b507e9d, bash ci/game-tearcpu-1c/run.sh "/workspace/wt-job-game-tearcpu-1c/out-game-tearcpu-1c" as written, from the repo root, alone (one lane); out-game-tearcpu-1c/ copied to ci/game-tearcpu-1c-out/ (PNGs and JSONs included) and pushed after every gate
