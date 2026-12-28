@@ -26498,7 +26498,7 @@
       // depth/distance programs in the existing lit-scene state before that draw.
       .then(() => compileDepthVariants(hangarScene, true, probeCompileDress))
       .then(() => { done(); return pass(aa && aa.target ? aa.target() : null); })
-      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 0, 'pmrem'))   // G680: its shadow pass and the full-screen passes too
+      .then(() => compileDepthVariants(hangarScene, true)), 'garage', 60000, 'pmrem'))   // G680: its shadow pass and the full-screen passes too (WS-774 b: 60 s with no program done = a stall, as every other site)
       .then(() => (typeof renderer.initTexture === 'function') ? uploadSliced(hangarScene, 'compile', 'uploading the textures') : null)   // G999: not in the first frame
       .then(() => GARAGE_WARM ? garageWarmDraw() : null)   // FREEZE A (?garagewarm=1): the first draws, under this screen
       .then(() => { tripKeys.shedCompile = gfxKey(); })   // B9: the graphics the shed was compiled for (the Fly press re-checks)
@@ -26516,7 +26516,7 @@
     if (typeof renderer.compileAsync !== 'function' || !hangar || PHONE_FLY) return;   // (the harness: nothing to warm, the boot stays synchronous)
     // WS-774: counted on the screen like every boot compile - on the HP's first visit these twins (PHYSICAL, CRAFT_NEAR_ONLY)
     // were ~100 s of first light with the shaders' line frozen at the compile step's last count
-    return new Promise(res => setTimeout(res, 0)).then(() => shaderProgress(compileXrayVariants(), 'garage', 0, 'xray'));
+    return new Promise(res => setTimeout(res, 0)).then(() => shaderProgress(compileXrayVariants(), 'garage', 60000, 'xray'));
   });
   if (!GARAGE_ONLY && !GF_BOOT) bootTripStep('frames');   // B9: the world from the stand, drawn once under the overlay
   // ...and the aeroplane's programs in the world's light LAST: the parked batch's restore is followed by the editor's
