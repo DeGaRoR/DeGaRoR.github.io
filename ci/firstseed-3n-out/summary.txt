@@ -1,3 +1,15 @@
+STOPPED firstseed-3n (REDS: replaced by firstseed-4n) at 15:16:06 UTC by WORKER-2; the gate running then: ROUNDTRIP, killed: NO VERDICT (cut), its partial log kept; the gates after it did not run.
+== verdicts so far
+COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+NEWPLANE | exit 0 | 51 s | GATE NEWPLANE: PASS;
+NEWPLANE-BUILDS | exit 0 | 83 s | GATE NEWPLANE-BUILDS: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+UISMOKE | exit 1 | 120 s | NO VERDICT
+UISMOKE-PHONE | exit 0 | 14 s | GATE UISMOKE-PHONE: PASS;
+UISMOKE-PHONEFLY | exit 0 | 56 s | GATE UISMOKE-PHONEFLY: PASS;
+-- WORKER-2: UISMOKE has NO VERDICT (THROW): RangeError: Maximum call stack size exceeded at tick (garage.js:986), from the test's setTimeout (test_ui_smoke.js:1123): the new tick reschedules itself through a setTimeout the test runs at once; run_gates' summary row says FAIL, but no GATE line
+== the job's own summary.txt as it stood:
 RUNNING firstseed-3n
 JOB firstseed-3n
 HEAD 160e2a23ee246f17e4c8a049c583e9f1dff19b7d

@@ -1,0 +1,1 @@
+-- WORKER-2: UISMOKE has NO VERDICT (THROW): RangeError: Maximum call stack size exceeded at tick (garage.js:986), from the test's setTimeout (test_ui_smoke.js:1123): the new tick reschedules itself through a setTimeout the test runs at once; run_gates' summary row says FAIL, but no GATE line
