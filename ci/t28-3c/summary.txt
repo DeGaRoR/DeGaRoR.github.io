@@ -1,1 +1,4 @@
-RUNNING t28-3c (started 11:28:33): claude/ci/t28-3 b6a6153f7, bash ci/t28-3/run.sh c "/workspace/wt-job-t28-3c/out-t28-3c" as written, from the repo root, alone (one lane); out-t28-3c/ copied to ci/t28-3c-out/ (PNGs and JSONs included) and pushed after every gate
+DONE t28-3c
+HEAD 72817955917cda40a3c7f096786edb7cbfe5405d (parent b6a6153f75)
+node v22.23.5 nproc 4 start 2026-12-28T11:28:37Z
+MEDIA | exit 0 | 1 s | GATE MEDIA: PASS
