@@ -939,7 +939,7 @@ const GATES = [
   // G2111 (GARAGE-LAPTOP): the flown model hidden behind the editor's cage is not deformed in the garage - two deterministic
   // pages (the skip, the old every-frame pose) hold bit-identical skins when it is shown for a call and on the stand after
   // the roll-out; the idle garage uploads no more skin than before
-  { id: 'WALKSKIP', file: '_walkskip_check.js', tier: 'full', weight: 2, wall: 900 },   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of the matrix walk; doors, trams, LOD swaps, late parts, a broken plane as before (node page)
+  { id: 'WALKSKIP', file: '_walkskip_check.js', tier: 'full', weight: 2, wall: 900 },   // walk-skip, ON by default (mwfix-2 28 Dec; ?mwfix=0 off; PERF-LEAD 15 Dec): the standing scenery out of the matrix walk; doors, trams, LOD swaps, late parts, a broken plane as before (node page)
   { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'full', wall: 300 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 5.6 min a core run for a narrow check; the nightly --all runs it
   // WS-596 (A0 25 Dec): THE SKIN'S POSE TOLERANCE NEVER SHOWS - three node pages in lockstep (the game, ?posetol=0, the tolerance
   // widened x30 as the negative control) over a taxi, an orbit -> cockpit switch, a pause, photo mode and a hard landing
