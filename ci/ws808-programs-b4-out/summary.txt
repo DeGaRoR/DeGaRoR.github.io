@@ -1,1 +1,3 @@
 CHECK | exit 0
+PROGRAMS | exit 0 | 215288 bytes
+DONE
