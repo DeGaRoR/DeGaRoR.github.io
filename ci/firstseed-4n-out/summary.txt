@@ -12,4 +12,6 @@ NEWPLANE | exit 0 | 53 s | GATE NEWPLANE: PASS;
 NEWPLANE-BUILDS | exit 0 | 91 s | GATE NEWPLANE-BUILDS: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 ROUNDTRIP | exit 0 | 1204 s | GATE ROUNDTRIP: PASS;
+BENCH | exit 0 | 39 s | GATE BENCH: PASS;
+DEFAULT | exit 0 | 0 s | GATE DEFAULT: PASS;
 == FAIL rows, word for word
