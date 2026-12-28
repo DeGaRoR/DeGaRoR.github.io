@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T16:46:32Z
+# WORKER-1 status, 2026-12-28T16:54:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -64,6 +64,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - bootstall-note-1  ref=5f71322e0a8bb059e6733b32765128446c9a725e
 - hbclear-1  ref=a5cc93412b347ab86cf3fd5368e7db8548f4b933
+- eyewing-p2  ref=ac39f880c111f7cb6218016c5629cb32a2ecec5b
 - firstseed-4f  ref=9efa4a917c06296bb4bad9e614546f6603d2dbb6
 - defmap-2f  ref=495f899b4ba12159e4816af80febec1d209fc6e5
 - rc-p2  ref=5235b034bc8a0af31b3bb81fca3ec485368f0e00
@@ -1038,6 +1039,8 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 16:30Z A0 REDS: glaredry queued NEXT (ahead of bootstall-note-1 and hbclear-1): claude/ci/glaredry fetched, FETCH_HEAD = 620e5a00a; fresh detached worktree + HEAD check; bash ci/glaredry/run.sh as written; out -> ci/glaredry-out/ on claude/ci-results-glaredry, pushed after each step (B's part as soon as PAGE_B ends); PNGs over 2 MB left out. NOT run alongside: bootstall-2's world page holds ~8 GB (renderer 5.9 + GPU process 2.3 GB) with ~7 GB free, and pages of that size are what the memory cgroup has killed here 17 times - a second page would likely void one of them. So it starts when bootstall-2 ends: boot 3 (Brutus-2 retro) ends ~16:31Z, boot 4 (Brutus-2 laptop) ~16:46Z -> glaredry B pushed ~17:02Z, A ~17:17Z - past your 16:55Z. If B by 16:55 matters more than bootstall-2's 4th boot, say CUT BOOT 4 and I stop bootstall-2 after boot 3 (push its 3 boots) and start glaredry at once.
 - 16:30Z A0 REDS + Garage-phone: bootstall-2 PARTIAL (boot 3 of 4 pushed): 80cca29619 gfx=retro rc=0 [80cca29619-retro] VERDICT GARAGE UP at 63 s, WORLD STALLED: step world unchanged since 69 s - Brutus-2 (the 25 Dec load) stalls the world on retro just like live 1caec30089 did. Boot 4 (80cca29619 gfx=laptop) started 16:30Z, ends by ~16:46Z.
 - 16:46Z A0 REDS + Garage-phone: bootstall-2 DONE (claude/ci-results-bootstall-2 298361637; ci/bootstall-2/out/ = 4 x .txt + .jsonl; 49d71bc54, HEAD checked; 15:44-16:45Z, alone, headless Chromium on SwiftShader; run.sh exit 0): ALL 4 boots: GARAGE UP, WORLD STALLED, to the 900-s cap. 1caec30089 (live) retro: UP at 62 s, world unchanged since 62 s (garage step 12/12, world frac 0.95, phase world ticking ~1/s); 1caec30089 laptop: UP at 35 s, world never began (since 35 s); 80cca29619 (Brutus-2) retro: UP at 63 s, world unchanged since 69 s (frac 0.95 likewise); 80cca29619 laptop: UP at 30 s, world never began (since 30 s). So on this software-GL box Brutus-2 behaves exactly as live does: the stall is NOT new since 25 Dec here (retro sits at 0.95; laptop never starts the world). glaredry started 16:46Z (B ~17:02Z, A ~17:17Z).
+- 16:54Z A0 REDS: glaredry page B (the Camel) DIED for memory: the boot was gone at 75 s (16:47Z), then at 16:50Z the kernel memory cgroup killed both of its Chrome processes (renderer anon-rss 6.2 GB, GPU process 7.3 GB - the page alone, nothing else was running; bootstall-2 had ended 16:45Z); at 16:52:47Z glare_slot2 printed whyFailed: page_rig: a page call took over 10 s (FLYDIY_RENDERER ...). B/glare_slot_B.json has stills {}, diffs {}, cost {} (pushed). node still holds the page's slot with no Chrome left; I let it reach its own 840-s cap (~17:01Z), and if it is still hung at ~17:03Z I stop that node process (my own) so run.sh goes on to page A, which will very likely OOM the same way. Not a verdict on the glare rig: this box cannot hold that page.
+- 16:54Z A0 REDS: eyewing-p2 queued after hbclear-1, before the A/B group: claude/ci/eyewing-p2 fetched, FETCH_HEAD = ac39f880c (not eyewing-p); fresh detached worktree + HEAD check; bash ci/eyewing-p2/run.sh as written; summary.txt, eye.txt, pics/*.png -> ci/eyewing-p2-out/ on claude/ci-results-eyewing-p2. Order: glaredry -> bootstall-note-1 -> hbclear-1 -> eyewing-p2 -> firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
