@@ -1,1 +1,26 @@
   plane strip law | mode, lift-off V/Vs at m | h +100 / +200 / +300 m | 15 m at | max nose | min V/Vs | touch | end
+  C172 HOME new | plenty, 1.43 Vs at 445 m | 5.1 m / 19.9 m / 36.9 m | 188 m past | 11.7 deg | 1.28 | no | CROSSWIND
+  C172 HOME old | normal, 1.15 Vs at 262 m | 3.2 m / 7.6 m / 10 m | 415 m past | 8 deg | 1.16 | no | CROSSWIND
+  C172 w9 new | plenty, 1.25 Vs at 360 m | 0.1 m / 0.1 m / 6.7 m | 362 m past | 10.1 deg | 1.38 | no | CROSSWIND
+  C172 w9 old | normal, 1.07 Vs at 247 m | 0.1 m / 1.3 m / 0.8 m | 452 m past | 8.4 deg | 1.25 | no | CROSSWIND
+  C172 w15 new | normal, 1.27 Vs at 339 m | 0.1 m / 1.6 m / 10.4 m | 389 m past | 9.9 deg | 1.34 | no | CROSSWIND
+  C172 w15 old | short, 1.15 Vs at 259 m | 1.9 m / 5.6 m / 8.7 m | 524 m past | 7.7 deg | 1.17 | no | CROSSWIND
+  Cub HOME new | plenty, 1.23 Vs at 122 m | 9.7 m / 27.4 m / 33.9 m | 131 m past | 11.2 deg | 1.16 | no | CROSSWIND
+  Cub HOME old | normal, 1.13 Vs at 98 m | 5.2 m / 15.9 m / 28.9 m | 203 m past | 6.2 deg | 1.16 | no | CROSSWIND
+  Cub w9 new | plenty, 1.19 Vs at 118 m | 7 m / 25.2 m / 32.1 m | 140 m past | 11.5 deg | 1.15 | no | CROSSWIND
+  Cub w9 old | normal, 1.12 Vs at 104 m | 4.7 m / 14.8 m / 27.9 m | 199 m past | 5.9 deg | 1.16 | no | CROSSWIND
+  Cub w15 new | plenty, 1.18 Vs at 95 m | 8.6 m / 26.5 m / 32.3 m | 173 m past | 11.2 deg | 1.16 | no | CROSSWIND
+  Cub w15 old | normal, 1.12 Vs at 85 m | 8 m / 17.9 m / 28.7 m | 250 m past | 6.1 deg | 1.16 | no | CROSSWIND
+  DC-3 HOME new | plenty, 1.43 Vs at 602 m | 1.5 m / 7.1 m / 22.4 m | 283 m past | 17.5 deg | 1.38 | no | CROSSWIND
+  DC-3 HOME old | normal, 1.21 Vs at 405 m | 2.6 m / 8.8 m / 18.9 m | 293 m past | 13 deg | 1.23 | no | CROSSWIND
+  DC-3 w9 new | plenty, not airborne | - / - / - | - | - | - | no | ABORT | rejected-takeoff: will not reach Vr: 2.01 m/s^2 needs 479 m more, 1407 m left
+  DC-3 w9 old | normal, 1.11 Vs at 351 m | 1 m / 4.9 m / 12.5 m | 324 m past | 12.6 deg | 1.14 | no | CROSSWIND
+  DC-3 w15 new | normal, 1.20 Vs at 391 m | 0.1 m / 2.8 m / 15.2 m | 333 m past | 20.5 deg | 1.23 | no | CROSSWIND
+  DC-3 w15 old | short, 1.05 Vs at 280 m | 1.2 m / 5 m / 9.9 m | 453 m past | 12.8 deg | 1.11 | no | CROSSWIND
+  PC-6 HOME new | plenty, 1.47 Vs at 129 m | 5.8 m / 26 m / 56.3 m | 148 m past | 18.6 deg | 1.54 | no | CROSSWIND
+  PC-6 HOME old | normal, 1.32 Vs at 101 m | 6.7 m / 31.5 m / 65.1 m | 138 m past | 18.6 deg | 1.39 | no | CROSSWIND
+  PC-6 w9 new | plenty, 1.15 Vs at 77 m | 2.6 m / 20.6 m / 52.5 m | 176 m past | 18.5 deg | 1.25 | TOUCH 0.6 s | CROSSWIND
+  PC-6 w9 old | normal, 1.06 Vs at 65 m | 5 m / 26.4 m / 60.6 m | 157 m past | 19 deg | 1.16 | no | CROSSWIND
+  PC-6 w15 new | plenty, 1.39 Vs at 116 m | 3.5 m / 20.6 m / 48.9 m | 176 m past | 18.3 deg | 1.47 | no | CROSSWIND
+  PC-6 w15 old | normal, 1.30 Vs at 100 m | 6.2 m / 29.9 m / 62.3 m | 148 m past | 19.2 deg | 1.39 | no | CROSSWIND
+GATE LIFTOFF (profile): DONE
