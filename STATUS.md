@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:30:24Z (UTC)
+- updated: 2026-12-28T20:31:40Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: planes-flexbis-4 + liftoff-16prof (side by side)
-- last progress: 2026-12-28T20:30:24Z liftoff-16prof starts beside planes-flexbis-4 (2 of 12 points done)
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T20:31:40Z planes-flexbis-4 ended; holding
 
 ## Queue (in order)
 RUNNING side by side: planes-flexbis-4 (a411261b2, 12 points) and liftoff-16prof (3b1c8d169, build + --profile, ~40 min; A0 asked it before flexbis, which had already started) -> then HOLDING. (corebuild-1 DECLINED: built cores.)
