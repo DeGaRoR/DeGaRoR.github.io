@@ -1,0 +1,11 @@
+  ok   red: the box draws the craft always (pruneBox ignores the verdict)
+  ok   red: no receiver test (a ray over the ground passes)
+  ok   red: a ray ends 50 m over the floor
+  ok   red: no step cap (a long walk passes)
+  ok   red: the dial ignored
+  ok   red: no redraw on a verdict change
+  ok   red: the box craft-free while still walking
+  ok   red: a finished walk trusted past its reach
+  ok   red: a craft wider than the cascade let out
+  ok   red: render_world hands no floor
+GATE BOXCRAFT selftest: PASS (10/10 red)

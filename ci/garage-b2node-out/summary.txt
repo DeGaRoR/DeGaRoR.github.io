@@ -1,7 +1,8 @@
-RUNNING garage-b2node
+DONE (reds: read against master d33acdc92a's base) garage-b2node
 JOB garage-b2node
 HEAD d90a036ae340c3c1032ddc806efcdc1a35d9cb73
 node v22.24.0 nproc 4 start 2026-12-28T01:50:26Z
+end 2026-12-28T01:58:04Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -10,4 +11,28 @@ SHADOWSKY | exit 0 | 1 s | GATE SHADOWSKY: PASS;
 UILAYER | exit 0 | 1 s | GATE UILAYER: PASS;
 MEDIA | exit 0 | 2 s | GATE MEDIA: PASS;
 WORLDRENDER | exit 0 | 10 s | GATE WORLDRENDER: PASS;
+CONTACT | exit 1 | 430 s | GATE CONTACT: FAIL;
+STAND | exit 0 | 0 s | GATE STAND: PASS;
+FADES | exit 0 | 1 s | GATE FADES: PASS;
+WATER | exit 0 | 8 s | GATE WATER: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+CONTACT |   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+CONTACT |   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+CONTACT |   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+CONTACT |   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+CONTACT |   FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+== extra.log (tail 80)
+  ok   red: the box draws the craft always (pruneBox ignores the verdict)
+  ok   red: no receiver test (a ray over the ground passes)
+  ok   red: a ray ends 50 m over the floor
+  ok   red: no step cap (a long walk passes)
+  ok   red: the dial ignored
+  ok   red: no redraw on a verdict change
+  ok   red: the box craft-free while still walking
+  ok   red: a finished walk trusted past its reach
+  ok   red: a craft wider than the cascade let out
+  ok   red: render_world hands no floor
+GATE BOXCRAFT selftest: PASS (10/10 red)

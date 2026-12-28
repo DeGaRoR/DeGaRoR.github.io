@@ -1,3 +1,4 @@
 JOB garage-b2node
 HEAD d90a036ae340c3c1032ddc806efcdc1a35d9cb73
 node v22.24.0 nproc 4 start 2026-12-28T01:50:26Z
+end 2026-12-28T01:58:04Z
