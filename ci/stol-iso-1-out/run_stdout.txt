@@ -1,0 +1,8 @@
+DONE stol-iso-1 2026-12-28T10:50:29Z nproc 4
+P edc6a3ec1c | exit 0 | GATE STOL: PASS
+M 0a2a8791c8 | exit 1 | GATE STOL: FAIL
+      FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: da62 def fly, twinBush def fly, p38 def, trimotor def, fourEngine def
+    FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: da62 def fly, twinBush def fly, p38 def, trimotor def, fourEngine def
+R 933949d592 | exit 1 | GATE STOL: FAIL
+      FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: da62 def fly, twinBush def fly, p38 def, trimotor def, fourEngine def
+    FAILED CHECKS: every card builds, flies 4 s and draws to the bit master 1a223f427 did: da62 def fly, twinBush def fly, p38 def, trimotor def, fourEngine def
