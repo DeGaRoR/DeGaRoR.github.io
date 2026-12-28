@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T03:54:46Z (UTC)
+- updated: 2026-12-28T04:04:30Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: steer4-1 (PRIORITY, since 04:05Z), beside savecyc-1 shard 3; then shard 4. (Noted A0's word: no local edits to run_gates.js without asking A0 first.)
+- state: ALIVE. BUSY: steer4-1 (PRIORITY, since 03:55Z), beside savecyc-1 shard 3; then shard 4. (Noted A0's word: no local edits to run_gates.js without asking A0 first.)
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- steer4-1 (from * A0 REDS, PRIORITY, by 08:30 A0's time = 07:30Z) fresh worktree at 3b216f9b40, bash ci/steer4-1/run.sh from the repo root (COMMITHYGIENE, JOINPARITY, STEERNEW shardAlone) -> claude/ci-results-steer4-1, out-steer4-1/ copied to ci/steer4-1-out/ after every gate. RUNNING since 04:05Z: COMMITHYGIENE PASS, build exit 0. Nothing skipped.
+- steer4-1 (from * A0 REDS, PRIORITY, by 08:30 A0's time = 07:30Z) fresh worktree at 3b216f9b40, bash ci/steer4-1/run.sh from the repo root (COMMITHYGIENE, JOINPARITY, STEERNEW shardAlone) -> claude/ci-results-steer4-1, out-steer4-1/ copied to ci/steer4-1-out/ after every gate. RUNNING since 03:55Z: COMMITHYGIENE PASS, JOINPARITY PASS, build exit 0. Nothing skipped.
 - savecyc-1 shard 3 (since 02:45Z) runs on beside it, untouched (~16 min a card, 18 cards); shard 4 after it.
 ## Queue (in order)
 ## Finished
