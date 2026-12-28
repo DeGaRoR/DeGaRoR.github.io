@@ -24,6 +24,8 @@ LINE 7/21 start 22:05:58: node tools/run_gates_long.js --no-build --jobs=2 --ver
 PAUSED: line 7 of 21 cut (22:11:47) for A0 REDS' deform-ws681a-a (NOW); it runs again from its start on resume
 LINE 7/21 start 08:02:03: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,DESTTO,DMGFALL,DMGGLASS,DMGINST
 LINE 7 exit 1 | memory kills 0 | GATE lines: 9
+LINE 8/21 start 08:25:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ENERGY,ENGHEADS,ENGHEADS-PAGE,ENGINELESS,ENGUNITS
+PAUSED after line 7 of 21 (08:25:44) - PAUSED for the release browser gates; resumes at line 8
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   AA               PASS
