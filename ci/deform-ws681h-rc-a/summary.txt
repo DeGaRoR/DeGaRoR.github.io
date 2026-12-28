@@ -1,9 +1,15 @@
-DONE deform-ws681h-rc-a
+DONE (with REDS extras) deform-ws681h-rc-a
 HEAD 55611f7de3 parent 8d4fea48ed
 build rc 0 10:03:02 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
   STANDYIELD alone rc 1 10:33:02
   gates rc 1 12:26:39
   DMGCERT alone rc 0 12:34:32
+REDS extra build rc 0 12:34:34
+REDS extra COMMITHYGIENE alone rc 0 12:34:38 GATE COMMITHYGIENE: PASS
+REDS extra ARMLOAD alone rc 0 12:42:57 GATE ARMLOAD: PASS
+REDS extra FLATPOST alone rc 0 12:45:40 GATE FLATPOST: PASS
+REDS extra JOINPARITY alone rc 1 12:48:11 GATE JOINPARITY: 1 FAIL
+FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js
 == gates_sy
 == gates
 GATE FLATPOST: PASS
@@ -71,3 +77,12 @@ GATE FLEX: PASS
 GATE FLEX: PASS
 == gates_cert
 GATE DMGCERT: PASS
+== extra COMMITHYGIENE
+GATE COMMITHYGIENE: PASS
+== extra ARMLOAD
+GATE ARMLOAD: PASS
+== extra FLATPOST
+GATE FLATPOST: PASS
+== extra JOINPARITY
+FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js
+GATE JOINPARITY: 1 FAIL

@@ -7,3 +7,5 @@ REDS extra build rc 0 12:34:34
 REDS extra COMMITHYGIENE alone rc 0 12:34:38 GATE COMMITHYGIENE: PASS
 REDS extra ARMLOAD alone rc 0 12:42:57 GATE ARMLOAD: PASS
 REDS extra FLATPOST alone rc 0 12:45:40 GATE FLATPOST: PASS
+REDS extra JOINPARITY alone rc 1 12:48:11 GATE JOINPARITY: 1 FAIL
+FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js
