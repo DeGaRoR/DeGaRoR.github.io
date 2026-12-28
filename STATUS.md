@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:17:50Z (UTC)
+- updated: 2026-12-28T20:23:05Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: planes-flexbis-4 (12 points, alone)
-- last progress: 2026-12-28T20:17:50Z water-imptrees-2n DONE ALL PASS; planes-flexbis-4 starts
+- last progress: 2026-12-28T20:23:05Z corebuild-1 DECLINED (it pushes built flight cores: the user's brief says never); planes-flexbis-4 running
 
 ## Queue (in order)
 RUNNING: planes-flexbis-4 (a411261b2, 12 points: build + WINGFLEX chinook + DESIGNCHECK each, ~45 min) -> then HOLDING. (water-imptrees-2n DONE ALL PASS.)
@@ -266,3 +266,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - cuts-1 ROCKMAP: SKIPPED-TIMING (row 5 judges a measured time, mean plan <= 1.5 ms); the rest of the list runs
 - grassfoot-1-built (* A0 REDS, 116e11b770): DECLINED 19:14Z 28 Dec - it builds bd5d924405 and copies the BUILT FILES into out/built/ to push them on claude/ci-results-grassfoot-1-built; the user's brief for this worker says NEVER commit or push built files (a results branch is still a push). Not run, nothing pushed. The built files come from node flyDiy/tools/build.js in any checkout of bd5d924405, or the landing session's own (built) commit; then DROPPED by A0 (W7 runs it)
 - water-imptrees-1n TREESHEETS: SKIPPED-BROWSER (page_rig.js / Chrome); the rest of the list runs
+- corebuild-1 (* A0 REDS for Engines-heat, 616c0cfc9c): DECLINED 20:23Z 28 Dec - it builds two trees and pushes the BUILT flight cores (tools/flight_core.js as core_cg4.js / core_m4d.js) on claude/ci-results-corebuild-1; flight_core.js is a built file, and the user's brief for this worker says NEVER commit or push built files (a results branch is still a push; same as grassfoot-1-built). Not run, nothing pushed. Any node checkout makes them with node flyDiy/tools/build.js (W7 ran grassfoot-1-built the same way)
