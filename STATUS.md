@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T14:53:57Z
+2026-12-28T14:58:29Z
 RUNNING: deform-perfrest-b (A0 REDS) since 14:47Z
-QUEUE PLACES: 1 deform-perfrest-b RUNNING since 14:47Z (A0 REDS, Deform, 9db38c841c, node, alone) / 2 deform-quietcut (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone; after perfrest-b) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 deform-perfrest-b RUNNING since 14:47Z (A0 REDS, Deform, 9db38c841c, node, alone) / 2 deform-perfrest-a2 (A0 REDS, Deform, 22c33f26a1, node, alone; after perfrest-b) / 3 deform-perfrest-b2 (A0 REDS, Deform, 3fa063d1b1, node, alone; after perfrest-a2) / 4 deform-quietcut (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone; after perfrest-b2) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
