@@ -3,3 +3,4 @@ C 1733560589e44754bae9bb5dd2d105f3f3f625cc
 B 117bf781683b9098311408bc00609d99bf43b12c (STAND-PROBE)
 build B exit 0
 build A exit 0
+build C exit 0
