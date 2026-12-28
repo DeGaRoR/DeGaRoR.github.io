@@ -1,0 +1,1 @@
+traj float:builds/pa18_floats_2026-10-23.json frames 3000 hash ae250af3a69f2dcf  {"afloat":{"n":300,"med":13.526},"taxi":{"n":2700,"med":18.852}} gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} gm {"calls":3000,"usPerCall":19540.71,"msTotal":58622.1,"areaM2":34896389.5} mut null
