@@ -3,3 +3,5 @@ ref world/solidsw15 = 42d8608b21005a3f1b95fcdc4c8c972bd36d3d08, HEAD 42d8608b210
 solids.log last line: exit 0
 2 file(s) /tmp/solids/solids_*.json pushed: solids_gamer.json solids_retro.json 
 solids.log is pushed whole; the build's own output is not in it (it goes to the console, as the command is written).
+
+NOTE (WORKER-4, read from solids.log): retro 57 solids in the box (rocks 4, fill 53), 8 near the spot; gamer 172 (rocks 2, rocks0 2, fill 168), 26 near the spot; the difference lists all 57 as only in retro and all 172 as only in gamer (none shared by the same id/place); obstacles 0 on both; woodSolid false on both. Both presets logged page errors "impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)" - this container has no GPU (software rendering).
