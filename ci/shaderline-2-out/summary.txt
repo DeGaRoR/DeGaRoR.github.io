@@ -1,1 +1,9 @@
-RUNNING since 2026-12-28T16:47:22Z (WORKER-5)
+RUNNING shaderline-2
+JOB shaderline-2
+HEAD 2ae8599aa07b0a30169d99bd5aa321ca6c58fb72
+node v22.23.5 nproc 4 start 2026-12-28T16:48:00Z
+== verdicts
+COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+== FAIL rows, word for word

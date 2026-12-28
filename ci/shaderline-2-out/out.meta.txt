@@ -1,4 +1,4 @@
 JOB shaderline-2 (* A0 REDS (a swap: instead of shaderline-1, which had already run)); out claude/ci-results-shaderline-2, ci/shaderline-2-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
 start 2026-12-28T16:47:22Z; RUNNING
-fresh detached worktree at 2ae8599aa07b0a30169d99bd5aa321ca6c58fb72 (claude/ci/shaderline-2), HEAD ; from its root: bash ci/shaderline-2/run.sh $PWD/out-shaderline-2 (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
+fresh detached worktree at 2ae8599aa07b0a30169d99bd5aa321ca6c58fb72 (claude/ci/shaderline-2), HEAD 2ae8599aa07b0a30169d99bd5aa321ca6c58fb72; from its root: bash ci/shaderline-2/run.sh $PWD/out-shaderline-2 (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
