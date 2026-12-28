@@ -1,0 +1,5 @@
+plantslice-2 (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/plantslice-2 2e0038708873bdf178387a82bdbe33d42e559dda, HEAD 2e0038708873bdf178387a82bdbe33d42e559dda
+start 2026-12-28T12:51:32Z; nproc 4; node v22.24.0
+command (repo root): bash ci/plantslice-2/run.sh "$PWD/out-plantslice-2"
+COVERBLOCKS node-only
