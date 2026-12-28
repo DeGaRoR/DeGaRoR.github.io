@@ -59,3 +59,4 @@ out: claude/ci-results-surfid-1g
 23:17:31 fresh detached worktree /workspace/wt-surfid1g HEAD 0dc6b79065abf3815af7ad30e69fac59a1d5d694
 23:17:31 env | grep FLYDIY (this fresh shell): [] (empty = FLYDIY_GROUND_RASTER not set); run.sh unsets it too
 23:17:31 cmd (from the worktree root, in a fresh process): env -u FLYDIY_GROUND_RASTER bash ci/surfid1g/run.sh "$PWD/out-surfid-1g"   (read first; it builds A and a fresh worktree B = d33acdc92a at ../surf1g_B itself)
+01:17:53 run.sh exit 0
