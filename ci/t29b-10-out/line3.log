@@ -1,0 +1,23 @@
+=== BOOTSTALL ===
+THE PARSER STOPPED ON PURPOSE (dev.html?bootstall=6, the renderer's script held)
+  [+10s] held: renderer held 1x; after 9 s: {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8246/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8246/flyDiy/lab/","stalledLines":1,"welcome":false,"t":10}
+  [+13s] held: the renderer let go
+  [+21s] held: end {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8246/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8246/flyDiy/lab/","stalledLines":1,"welcome":false,"t":21}
+  ok     1 the renderer held (the parser stopped, as on the HP): the notice shows, run() not begun, the boot in scripts / vendor, still shown 3 s on
+           {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8246/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8246/flyDiy/lab/","stalledLines":1,"welcome":false,"t":10} | 3 s on: {"s":"loading","cur":"scripts","runT":0,"stalled":true,"vis":true,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8246/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8246/flyDiy/lab/","stalledLines":1,"welcome":false,"t":13}
+  ok     2 its words ("Loading has stopped. Try again, or play the Lab, which is lighter.") and its links (Try again -> this page, Play the Lab -> lab/)
+           {"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8246/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8246/flyDiy/lab/"}
+  ok     3 the renderer let go: the boot goes on, run() begins, the notice is gone
+           {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":"Loading has stopped. Try again, or play the Lab, which is lighter.","again":"Try again -> http://127.0.0.1:8246/flyDiy/dev.html?mode=sandbox&audio=0&bootstall=6","lab":"Play the Lab -> http://127.0.0.1:8246/flyDiy/lab/","stalledLines":1,"welcome":false,"t":21}
+A BOOT NOBODY HOLDS (the real times)
+  [+32s] free: end {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":null,"again":null,"lab":null,"stalledLines":0,"welcome":false,"t":32}
+  ok     4 a boot nobody holds: run() begins and no "stalled" line is ever written (no notice)
+           {"s":"loading","cur":"aeroplane","runT":1,"stalled":false,"vis":false,"text":null,"again":null,"lab":null,"stalledLines":0,"welcome":false,"t":32}
+4 checks, 0 failed (33 s)
+GATE BOOTSTALL: PASS
+
+──────── summary ────────
+BOOTSTALL PASS    33.4 s
+total             33.4 s
+
+BATTERY: PASS
