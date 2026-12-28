@@ -1,0 +1,2 @@
+11:08:14 fresh detached worktree /workspace/wt-ws734 HEAD 31c40997698bdadc5e60907bd91158597997a9b3; out: claude/ci-results-ws734-off-n, files under ci/ws734-off-n-out/
+11:08:14 cmd from the root: bash ci/ws734-off-n/run.sh "$PWD/out-ws734-off-n" (read first with gj.sh, gates.txt, ci/mut_alloff.js: app.js 4 switches off, uncommitted, restored by run.sh; nothing under flyDiy/ committed)
