@@ -1,1 +1,8 @@
-RUNNING since 2026-12-28T20:17:24Z (WORKER-5)
+WORKER-5: job.sh ended 2026-12-28T22:13:54Z; exit.txt (job.sh's own step exits) follows:
+worktree 0 HEAD 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
+build(master) 0
+FLOATBITS(master, the before column) shard 0/4 1 GATE FLOATBITS: FAIL
+FLOATBITS(master, the before column) shard 1/4 1 GATE FLOATBITS: FAIL
+FLOATBITS(master, the before column) shard 2/4 1 GATE FLOATBITS: FAIL
+FLOATBITS(master, the before column) shard 3/4 1 GATE FLOATBITS: FAIL
+ALL DONE 2026-12-28T22:13:34Z
