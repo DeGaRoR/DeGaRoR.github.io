@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 10:31Z
+# WORKER-2 status, 2026-12-28 11:24Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,6 +10,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
+- **t28-2n**, started 10:43Z: DONE t28-2n; HEAD 46c9a1df58585df40b4d16024318e760f7163aee (parent a25170a07d); node v22.23.5 nproc 4 start 2026-12-28T10:44:00Z; COMMITHYGIENE | exit 0 | 9 s | GATE COMMITHYGIENE: PASS; BUILT | exit 0 | 4 s | GATE BUILT: PASS; JOINPARITY | exit 0 | 213 s | GATE JOINPARITY: PASS; POSETOL | exit 0 | 
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1233,6 +1234,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:51 c28-8: lines 1-8 done (GLARESEAT, SIMWORKER-PLACE, TAXICLEAR x4, DMGDRIVE, FLEX, DMGPLOUGH, DMGFLOATTO: all PASS); I stopped pass 1 at line 9's start (it would have been cut); pass 2 runs lines 9-11. Next: c28-2b (ba4e9bd68), then c28-b2 (on ba4e9bd68)
 - 10:15 DONE c28-8: REDS C28 8 DONE 10:13:42: PASS 25 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows a; reds CONTACT and POD (line 9); DERIVED list:107 and list:54 PASS. NEW c28-2b (ba4e9bd68, 9 lines) STARTED; then c28-b2
 - 10:31 NEW t28-2n (A0 REDS, release-critical, FIRST; ci/t28-2/run.sh read): c28-2b pauses at its next line boundary (line 5 of 9 running), then t28-2n runs alone; after it, c28-2b resumes, then c28-b2
+- 11:24 DONE t28-2n: COMMITHYGIENE, BUILT, JOINPARITY, POSETOL, DRAGPAUSE, GLARESEAT all PASS; JOINPARITY selftest PASS. c28-2b RESUMED from line 6; then c28-b2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
