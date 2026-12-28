@@ -174,6 +174,7 @@ function make(THREE, scene, world, rec0, opts) {
   let composedFresh = !!o.game;
   const root = new THREE.Group(); root.name = 'premises';
   const G = {}; for (const k of ['ground', 'water', 'outlines', 'plots', 'houses', 'lots', 'trees', 'runways', 'roads', 'tram', 'traffic', 'animals', 'handles', 'ghost']) { G[k] = new THREE.Group(); G[k].name = 'premises:' + k; root.add(G[k]); }
+  for (const k of ['ground', 'lots', 'roads', 'traffic']) G[k].userData.mirFlatOut = true;   // (FLAT PARTS OUT, water.js MIR.premFlat: hidden for the reflection's capture when ?mirprem=1)
   // G3543 VEHICLE PRINTS' state (the prints themselves: by the traffic, below)
   const PRINT = { on: !(typeof location !== 'undefined' && /[?&]carprints=0\b/.test(location.search || '')),
                   geo: null, mat: null, st: null, tr: null, cars: [], frame: 0, life: -1, lifeList: [], trN: -1, tick: 0, n: 0, nTr: 0 };

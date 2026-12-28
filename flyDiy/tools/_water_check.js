@@ -461,6 +461,18 @@ console.log('\n3. THE LAWS');
         verdict(M.split === false && M.everyN === 1 && M.nth === 1
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
+      // FLAT PARTS OUT (tree 2, A0 29 Dec): off by default; on, the airfield's four flat groups hidden in both capture paths and every road / pavement mesh FLAT
+      { const M = W.mirror, rp = src('src/viewer/render_premises.js');
+        verdict(M.premFlat === false && typeof M.premN === 'number'
+          && /MIR\.premFlat = \/\[\?&\]mirprem=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+          && (w.match(/if \(MIR\.premFlat\) mirrorPremFlat\(scene, hiddenObj\);/g) || []).length === 2
+          && w.indexOf("const MIR_FLAT1 = /^(road:|pave:|pavement:)/; let MIR_FLAT = MIR_FLAT0, MIR_KIND = new WeakMap();") >= 0
+          && w.indexOf('MIR_FLAT0 = /^(road:merged|pave:merged|pavement:)/') >= 0
+          && w.indexOf('function mirrorFlatKinds() { const f = MIR.premFlat ? MIR_FLAT1 : MIR_FLAT0; if (f !== MIR_FLAT) { MIR_FLAT = f; MIR_KIND = new WeakMap(); KEEP.v = -1; } }') >= 0
+          && w.indexOf('CULLED.length = 0; mirrorFlatKinds();') >= 0
+          && w.indexOf("if (r.name !== 'premises') continue;") >= 0 && w.indexOf('if (o.userData.mirFlatOut && o.visible) { o.visible = false; list.push(o); MIR.premN++; }') >= 0
+          && rp.indexOf("for (const k of ['ground', 'lots', 'roads', 'traffic']) G[k].userData.mirFlatOut = true;") >= 0,
+          'flat parts out: off by default (?mirprem=1 = on); on, the airfield\'s ground, lots, roads and traffic groups are hidden in both capture paths and every road / pavement mesh, merged or not, is FLAT'); }
       // SUN-MIRROR (the user 26 Dec: 'pixel thing unacceptable' - the craft's shadow map cut the sun glint in squares): the directional lights' specular is lit
       // UNSHADOWED and dimmed by what the mirror sees on the reflected ray (the capture's scene against its sky, the hull's aeroplane), falling back to the
       // shadow by the mirror's weight (wCapK 0 = exactly the shadowed glint of before); the column's diffuse keeps the shadow; ON by default, ?sunmir=0 = before

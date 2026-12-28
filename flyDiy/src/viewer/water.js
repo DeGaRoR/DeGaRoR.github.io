@@ -1322,7 +1322,12 @@ const WATER = (() => {
     cut: true, cutCover: true, cutQ: false, cutPx: 6, cutCraftPx: 2,
     cull: true, matOnce: true, perLake: true, smallPx: 1.5, thinR: 0.5, culled: [0, 0, 0, 0, 0], cullMs: 0,
     overBox: false,   // (MIR-OVER: true = anywhere in a lake's bounding box counts as over the water, as before 16 Dec; ?mirover=0, or live for a paired window)
-    starsK: 10, starPx: 0.75, craftHull: true };   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
+    starsK: 10, starPx: 0.75, craftHull: true,   // STAR-LOVE: the stars in the mirror's sky - x their level in the sky (10 x the dome's STAR_LVL 0.03 = 0.3 of the old field's light: the user's 'quite lower'), their discs' radius in capture pixels
+    // FLAT PARTS OUT (tree 2, A0 29 Dec; the user 27 Dec: the reflected world simplified, plain ground first, buildings kept; the 3080 census 29 Dec at the home
+    // pond, ABAB: capture 12.9/15.3 -> 10.1/10.1 ms, 581 -> 393 draws): the airfield's flat parts (render_premises' ground, lots, roads and traffic groups,
+    // userData.mirFlatOut) hidden for the capture, and every road and pavement mesh, merged or not, counted FLAT (Game 29 Dec: road:<id> / pave:<id> slipped
+    // past MIR_FLAT). The frame itself is untouched. ?mirprem=1 = on (OFF until A0 and the user have seen the lake). premN: the groups hidden, summed
+    premFlat: false, premN: 0 };
   // ?mirpace ON BY DEFAULT ON A REAL PAGE since 23 Nov 2026 (the user, 22:10: "turn on all switches leading to good results, we
   // can turn them off easily afterwards, when I'll have a look"): ?mirpace=0 turns it off. VISIBLE, not yet looked at by the
   // user: a reflection kept a little longer while the eye has barely moved. The node page (flydiy-node) keeps it off.
@@ -1337,6 +1342,7 @@ const WATER = (() => {
     MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
+    MIR.premFlat = /[?&]mirprem=1(?:&|$)/.test(S);   // FLAT PARTS OUT (tree 2, off by default)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
     MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);
     MIR.reach = !/[?&]mirreach=0(?:&|$)/.test(S);   // WS-731   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
@@ -1716,6 +1722,7 @@ const WATER = (() => {
     for (const m of (opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
     const hiddenObj = [];
     for (const o of (opts.hide || [])) if (o && o.visible) { o.visible = false; hiddenObj.push(o); }
+    if (MIR.premFlat) mirrorPremFlat(scene, hiddenObj);   // (FLAT PARTS OUT: the airfield's flat groups, back with the rest below)
     if (mat) { mat.visible = false; hidden.push(mat); }   // every water mesh shares the one material
     const prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate;
     const cc = renderer.getClearColor(mirrorTmp.cc || (mirrorTmp.cc = new THREE.Color())), ca = renderer.getClearAlpha();
@@ -1874,6 +1881,7 @@ const WATER = (() => {
     for (const m of (opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
     if (mat && mat.visible) { mat.visible = false; hidden.push(mat); }
     for (const o of (opts.hide || [])) if (o && o.visible) { o.visible = false; hiddenObj.push(o); }
+    if (MIR.premFlat) mirrorPremFlat(scene, hiddenObj);   // (FLAT PARTS OUT, the second part too)
     const prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate, bg = scene.background;
     renderer.shadowMap.autoUpdate = false; renderer.autoClear = false; scene.background = null; CULLED.length = 0;
     scene.traverseVisible(o => { if (o.layers.mask && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !now.has(o)) { CULLED.push(o, o.layers.mask); o.layers.mask = 0; } });
@@ -1890,7 +1898,13 @@ const WATER = (() => {
   //   FLAT - a pavement, a paved or merged road, its depth skin: the mirrored eye is UNDER the plane and looks up, it never sees the top of a level slab
   //   SMALL - a thing under smallPx of the capture's pixels in radius (a guard rail, a cable: by thinR, not by its chunk's sphere)
   // By the layers mask, not `visible`: a mesh's children keep their own say. mirrorUncull gives every mask back (the capture's finally)
-  const CULLED = [], MIR_FLAT = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_CUT = /^(animal:|animalFar:|life:|kit:buoys|propInst:|contact:|poles:)/, MIR_KIND = new WeakMap(), MIR_SEEN = new WeakSet();
+  const CULLED = [], MIR_FLAT0 = /^(road:merged|pave:merged|pavement:)/, MIR_THIN = /^(rail|poles):/, MIR_CUT = /^(animal:|animalFar:|life:|kit:buoys|propInst:|contact:|poles:)/, MIR_SEEN = new WeakSet();
+  // FLAT PARTS OUT (MIR.premFlat): every road and pavement mesh is FLAT, merged or not (road:<id>, pave:<id>); the kinds kept per mesh are made anew when it flips
+  const MIR_FLAT1 = /^(road:|pave:|pavement:)/; let MIR_FLAT = MIR_FLAT0, MIR_KIND = new WeakMap();
+  function mirrorFlatKinds() { const f = MIR.premFlat ? MIR_FLAT1 : MIR_FLAT0; if (f !== MIR_FLAT) { MIR_FLAT = f; MIR_KIND = new WeakMap(); KEEP.v = -1; } }
+  // mirrorPremFlat(scene, list): the airfield's flat groups (render_premises marks them userData.mirFlatOut) hidden, each pushed on the capture's own list
+  function mirrorPremFlat(scene, list) { const ch = scene.children; for (let i = 0; i < ch.length; i++) { const r = ch[i]; if (r.name !== 'premises') continue;
+    for (const o of r.children) if (o.userData.mirFlatOut && o.visible) { o.visible = false; list.push(o); MIR.premN++; } } }
   // lakesRect(camera, quads, T): the screen's rectangle (NDC) of the lakes within reach of the plane T, null when none is in view
   // (all: an array that takes each lake's own rectangle - PER LAKE, below)
   function lakesRect(camera, quads, T, all, G) {
@@ -1917,7 +1931,7 @@ const WATER = (() => {
     return { R: wide(R), all: all && all.length && all.length <= 8 ? all.map(wide) : null };
   }
   function mirrorCull(scene, camera, mc, waterY, G, h, RB) {
-    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = N[4] = 0; CULLED.length = 0;
+    const t0 = performance.now(), N = MIR.culled; N[0] = N[1] = N[2] = N[3] = N[4] = 0; CULLED.length = 0; mirrorFlatKinds();
     if (!RB) RB = mirrorRect(camera, waterY, G); const R = RB.R; let L = null;
     if (R) {
       const A = mc.projectionMatrix.elements, B = mc.matrixWorldInverse.elements, at = (r, c) => A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3];
