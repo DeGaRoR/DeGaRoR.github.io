@@ -1,1 +1,1 @@
-RUNNING deform-perfrest-a (* A0 REDS) on WORKER-4 since 14:34Z, alone
+RUNNING deform-perfrest-a on WORKER-4, 14:34Z; steps so far in out/steps.txt
