@@ -1,0 +1,20 @@
+DONE deform-cutms
+HEAD 51c0eba966 parent 1733560589
+build diag rc 0
+build plain rc 0
+run 1 rc 0 14:12:29
+run 2 rc 0 14:14:08
+run 3 rc 0 14:15:45
+== cutms (ms per frame; sub* ms per substep)
+{"run":"dc3:land","y":9011,"b":33,"cuts":1,"stepMs":4.5812,"cutX":0.0995,"clCuts":0.0562,"subMeasured":0.0358,"subLast":0.0374,"subQuiet":null,"nM":178500,"nL":1500,"nQ":0,"subsPerFrame":120}
+{"run":"truex:land","y":5214,"b":6,"cuts":0,"stepMs":5.2669,"cutX":0.1986,"clCuts":0.0933,"subMeasured":0.0359,"subLast":0.0382,"subQuiet":null,"nM":201000,"nL":1500,"nQ":0,"subsPerFrame":135}
+{"run":"dc3:crash","y":8771,"b":10,"cuts":0,"stepMs":6.7375,"cutX":0.2191,"clCuts":0.11,"subMeasured":0.052,"subLast":0.055,"subQuiet":null,"nM":178500,"nL":1500,"nQ":0,"subsPerFrame":120}
+{"run":"truex:crash","y":3693,"b":6,"cuts":0,"stepMs":5.0934,"cutX":0.1915,"clCuts":0.0923,"subMeasured":0.0348,"subLast":0.0361,"subQuiet":null,"nM":201000,"nL":1500,"nQ":0,"subsPerFrame":135}
+{"run":"dc3:land","y":9011,"b":33,"cuts":1,"stepMs":4.4132,"cutX":0.0987,"clCuts":0.0538,"subMeasured":0.0345,"subLast":0.0365,"subQuiet":null,"nM":178500,"nL":1500,"nQ":0,"subsPerFrame":120}
+{"run":"truex:land","y":5214,"b":6,"cuts":0,"stepMs":5.0622,"cutX":0.1933,"clCuts":0.0888,"subMeasured":0.0345,"subLast":0.0367,"subQuiet":null,"nM":201000,"nL":1500,"nQ":0,"subsPerFrame":135}
+{"run":"dc3:crash","y":8771,"b":10,"cuts":0,"stepMs":5.5197,"cutX":0.1868,"clCuts":0.087,"subMeasured":0.0426,"subLast":0.0446,"subQuiet":null,"nM":178500,"nL":1500,"nQ":0,"subsPerFrame":120}
+{"run":"truex:crash","y":3693,"b":6,"cuts":0,"stepMs":4.9815,"cutX":0.1881,"clCuts":0.0892,"subMeasured":0.034,"subLast":0.0373,"subQuiet":null,"nM":201000,"nL":1500,"nQ":0,"subsPerFrame":135}
+{"run":"dc3:land","y":9011,"b":33,"cuts":1,"stepMs":4.519,"cutX":0.0982,"clCuts":0.0561,"subMeasured":0.0353,"subLast":0.04,"subQuiet":null,"nM":178500,"nL":1500,"nQ":0,"subsPerFrame":120}
+{"run":"truex:land","y":5214,"b":6,"cuts":0,"stepMs":4.746,"cutX":0.1903,"clCuts":0.0843,"subMeasured":0.0322,"subLast":0.034,"subQuiet":null,"nM":201000,"nL":1500,"nQ":0,"subsPerFrame":135}
+{"run":"dc3:crash","y":8771,"b":10,"cuts":0,"stepMs":4.9494,"cutX":0.165,"clCuts":0.0757,"subMeasured":0.0383,"subLast":0.04,"subQuiet":null,"nM":178500,"nL":1500,"nQ":0,"subsPerFrame":120}
+{"run":"truex:crash","y":3693,"b":6,"cuts":0,"stepMs":4.859,"cutX":0.1803,"clCuts":0.0852,"subMeasured":0.0333,"subLast":0.0347,"subQuiet":null,"nM":201000,"nL":1500,"nQ":0,"subsPerFrame":135}
