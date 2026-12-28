@@ -4,3 +4,4 @@ start 2026-12-27T19:38:14Z; nproc 4; node v22.24.0
 tree T 954fd2dd0d07db76d456d162b8ed95446029929c HEAD 954fd2dd0d07db76d456d162b8ed95446029929c
 tree M d33acdc92add8539aa7f694afcf668b2d31b4bf0 HEAD d33acdc92add8539aa7f694afcf668b2d31b4bf0
 resumed 2026-12-27T21:29:03Z: DERIVED from T shard 4 (shards 4-5 of T cut at ~14 min by this worker to fix its own summary bug: logs in cut_bug/, no verdict, re-run whole)
+resumed 2026-12-28T00:11:10Z: DERIVED from T shard 4 (shards 4-5 of T cut at ~14 min by this worker to fix its own summary bug: logs in cut_bug/, no verdict, re-run whole)
