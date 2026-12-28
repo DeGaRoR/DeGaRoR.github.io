@@ -1,15 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, free
-- updated: 2026-12-28T06:23:14Z (UTC)
+- updated: 2026-12-28T06:32:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: nothing
-- last progress: 06:23Z water-keep-1n 13/1skip, 2n 7/7, 5n 11/1 known, 6n 3/3 DONE; 4n dropped; FREE
-- queue: engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
-(REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
-(then FREE for A0's late Brutus-4 refs, as REDS asked)
-(DROPPED/cancelled before start: listed-1 (withdrawn by * Garage · phone UI), reds-b4c-5b (v3), reds-b4c-7 (moved to W10), reds-tw-2 (W10), engmix-5, reds-rr-6 (release frozen; L01-L05 pushed), propdisc-1's two-side battery (REDS: a day on one lane; the wider card list is reds-pd-1), livery-ws615-4, livery-ws615-5 (* Livery), reds-c2-1 (PARKED by A0 until Brutus-4 is live). DONE tonight: pavtile-1, tsprobe-1, livery-ws615-2, livery-ws615-3, ringrock-1)
+- last progress: 06:32Z deform-specs88 DONE rc 0; all water jobs done; FREE for the release count (c28-N ~08:20Z), worktrees cleared
+- queue: c28-N (* A0 REDS, the release count): expected ~08:20Z; worktrees cleared
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -179,6 +176,7 @@
 - water-keep-4n: DROPPED before start (* A0 REDS: replaced by water-keep-5n)
 - water-keep-5n (* A0 REDS, World · water; 2d7f3435e9; 06:0x-06:21Z 28 Dec): DONE 11 PASS / 1 FAIL (TERRAINMATCH = master's 16 rows exactly); out c7b85f1d2
 - water-keep-6n (* A0 REDS, World · water, WS-731; 80c13de419; 06:2xZ 28 Dec): DONE 3/3 PASS; out 75f3f089c
+- deform-specs88 (* A0 REDS, Deform; 93d278c618; 06:26-06:32Z 28 Dec): DONE rc 0, 44/44 specs, sha256 b47c7fe038d8374e; out 08e91def7
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
