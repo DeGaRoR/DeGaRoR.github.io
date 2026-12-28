@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T11:45:30Z (UTC)
+- updated: 2026-12-28T11:55:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T11:45:30Z c28-6b DONE (PASS 47 / FAIL 2 / NV 0; DERIVED 8/8 PASS); standing by
+- running: c28-9b (THE RELEASE COUNT, alone)
+- last progress: 2026-12-28T11:55:45Z c28-9b starts
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 11:40Z 28 Dec).
+RUNNING: c28-9b (THE RELEASE COUNT: f408d481e1 + ci/c28/ from 9f651c66c4; 11-gate batch + DERIVED list:26, ~40 min; one lane) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
