@@ -1,3 +1,10 @@
 HEADCHECK git rev-parse HEAD = 7f665c571523d7c52da278c290b00bd7d4f46c9d = the job's ref 7f665c571523d7c52da278c290b00bd7d4f46c9d
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-28T23:01:50Z)
 === CMD 2026-12-28T23:01:50Z: W=$PWD; ID=poselist-2; git fetch -q origin claude/ci-results-poselist-2 && for d in $(git ls-tree --name-only FETCH_HEAD ci/ | grep -- "-out$"); do git checkout -q FETCH_HEAD -- $d; done; O=$W/ci/$ID; X=$W/out-poselist-2a; C=$W/ci/poselist-2a-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/poselist-2 7f665c571, bash ci/poselist-1a/run.sh \"$X\" as written, from the repo root, alone (one lane); out-poselist-2a/ copied to ci/poselist-2a-out/ (PNGs and JSONs included) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/poselist-1a/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(cat $X/verdicts.txt 2>/dev/null | wc -l); if [ "$M" -gt "$N" ]; then N=$M; rsync -a --delete $X/ $C/ 2>/dev/null || { rm -rf $C; cp -a $X $C; }; git add -f ci/poselist-2a-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; rm -rf $C; cp -a $X $C; git add -f ci/poselist-2a-out; git status --short | grep -vE "^\?\?|^A " | head -5
+run.sh exit 0 23:20:55
+ M ci/poselist-2/run.log
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+=== CMD exit=0 2026-12-28T23:21:02Z
