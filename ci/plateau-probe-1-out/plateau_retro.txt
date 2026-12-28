@@ -1,0 +1,18 @@
+[19:35:37] page_rig: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[19:35:37] page_rig: INIT script before the load: (function () { try { if (sessionStorage.getItem('pl.c172seed')) return; var x = new XMLHttpRequest(); x.open('GET', '/fl
+[19:35:37] page_rig: load http://localhost:34747/flyDiy/index.html?gfx=retro&pace=1
+[19:36:53] page_rig: boot gone after 76 s
+[19:37:00] page_rig: PAGE_RIG ok
+PROBE spawn w15 -> w15 (gfx retro, SwiftShader)
+[19:37:07] page_rig: Go pressed (1 of 8)
+[19:37:13] page_rig: the cover is up (0 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: ground fields"}
+[19:37:30] page_rig: the cover is up (16 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: patch ground: its fields"}
+[19:37:46] page_rig: the cover is up (32 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: roads: its rail"}
+[19:38:02] page_rig: the cover is up (48 s): {"up":true,"state":"loading","busy":true,"current":"laying out the world: far terrain patch"}
+[19:38:26] page_rig: the cover is up (64 s): {"up":true,"state":"loading","busy":true,"current":"parking the other aeroplanes"}
+[19:39:24] page_rig: the cover is up (80 s): {"up":true,"state":"loading","busy":true,"current":"first light 372 / 372"}
+[19:39:43] page_rig: fly check after press 1: sim t 0 -> 0.0833333333333333, body fl2 mode-fly
+[19:41:15] page_rig: flying; the aircraft (cgPos) at [1111.03,281.47,-9078.41]; in the chase frame true {"x":0.0285,"y":-0.0074,"z":0.0286,"front":true,"dist":17.46}
+PROBE at the press: fleetCap undefined, gfx undefined, parked near w15 null
+PROBE ERROR Cannot create property 's' on string '{"ph":"TAXI","st":"","x":1111.4,"z":-9076.6,"y":281.5,"V":2.34,"agl":1.14,"tD":[-0.983,0.183],"pL":130,"pI":23,"sal":true,"crash":false,"breaks":0,"nBroken":0,"t":9.8}'
+PROBE SUMMARY gfx retro: first line-up / roll at s -, roll at s -, verdicts [], damage null, notes ["ERROR TypeError: Cannot create property 's' on string '{\"ph\":\"TAXI\",\"st\":\"\",\"x\":1111.4,\"z\":-9076.6,\"y\":281.5,\"V\":2.34,\"agl\":1.14,\"tD\":[-0.983,0.183],\"pL\":130,\"pI\":23,\"sal\":true,\"crash\":false,\"breaks\":0,\"nBroken\":0,\"t\":9.8}'\n    at /workspace/wt-job-plateau-probe-1/flyDiy/tools/_plateau_probe.js:65:68"] (344 s)

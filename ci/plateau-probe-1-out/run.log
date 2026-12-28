@@ -1,0 +1,4 @@
+19:30:33 plateau gamer start
+19:35:37 plateau gamer exit 0 | PROBE SUMMARY gfx gamer: first line-up / roll at s -, roll at s -, verdicts [], damage null, notes ["ERROR Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat\n    at Timeout.<anonymous> (/workspace/wt-job-plateau-probe-1/flyDiy/tools/page_rig.js:244:173)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.p
+19:35:37 plateau retro start
+19:41:24 plateau retro exit 0 | PROBE SUMMARY gfx retro: first line-up / roll at s -, roll at s -, verdicts [], damage null, notes ["ERROR TypeError: Cannot create property 's' on string '{\"ph\":\"TAXI\",\"st\":\"\",\"x\":1111.4,\"z\":-9076.6,\"y\":281.5,\"V\":2.34,\"agl\":1.14,\"tD\":[-0.983,0.183],\"pL\":130,\"pI\":23,\"sal\":true,\"crash\":false,\"breaks\":0,\"nBroken\":0,\"t\":9.8}'\n    at /workspace/wt-job-plateau-probe-1

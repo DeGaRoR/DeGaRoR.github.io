@@ -1,0 +1,11 @@
+{
+ "gfx": "gamer",
+ "soft": true,
+ "max": 480,
+ "rows": [],
+ "notes": [
+  "ERROR Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat\n    at Timeout.<anonymous> (/workspace/wt-job-plateau-probe-1/flyDiy/tools/page_rig.js:244:173)\n    at listOnTimeout (node:internal/timers:585:17)\n    at process.processTimers (node:internal/timers:521:7)"
+ ],
+ "gpu": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+ "spawn": "w15"
+}
