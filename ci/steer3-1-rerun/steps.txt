@@ -1,3 +1,4 @@
 STEERNEW re-run alone: HEAD a6e554da1f2d4676a4a0826f27ce3ee32d8717cd 03:42:41Z
 build exit 0 03:42:45Z
 long runner exit 0
+STOPPED by REDS: superseded by steer4-1 03:53:23Z - no GATE line (no verdict)
