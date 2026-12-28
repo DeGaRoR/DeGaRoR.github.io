@@ -1,0 +1,4 @@
+job world-iso-2 (from * A0 REDS, release, urgent; WORKER-8, node only, own container, no helper, nothing beside it)
+W8 start 2026-12-28T11:42:16Z; ref claude/ci/world-iso-2 c2ce576b74e05271cf4c7b05cae9e6a83ca58a83; HEAD c2ce576b74e05271cf4c7b05cae9e6a83ca58a83; nproc 4; node v22.24.0
+cmd (worktree root): bash ci/world-iso-2/run.sh "$PWD/out-world-iso-2" (4 trees B T M R built in sibling worktrees, WORLD alone + the read-only probe on each; the exit column is the probe's, the GATE line the verdict); out copied to ci/world-iso-2-out/ after every tree
+W8 note: world-iso-1 (03a4cd69f5) was REPLACED by this job before it started (A0)
