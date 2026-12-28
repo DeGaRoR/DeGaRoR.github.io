@@ -1,7 +1,10 @@
-RUNNING openorder-shard-1b
+DONE ALL PASS openorder-shard-1b
 JOB openorder-shard-1b
 HEAD 4e411d63251c6cf133e1fbfdff831d9aa6b3e0da
 node v22.23.5 nproc 4 start 2026-12-28T18:34:43Z
+end 2026-12-28T19:29:12Z
 == verdicts
 COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+OPENORDER | exit 0 | 3258 s | GATE OPENORDER: PASS;GATE OPENORDER: PASS;GATE OPENORDER: PASS;GATE OPENORDER: PASS;
 == FAIL rows, word for word
