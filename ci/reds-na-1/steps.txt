@@ -7,3 +7,4 @@ line 06 exit 0 start 2026-12-28T04:33:44Z end 2026-12-28T04:48:11Z; kills during
 line 07 exit 0 start 2026-12-28T04:48:14Z end 2026-12-28T04:50:26Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FIN,FIT,FLOATKIT,FLOATLETTERS,FLOATS
 line 08 exit 1 start 2026-12-28T04:50:28Z end 2026-12-28T04:55:56Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MONOWHEEL,NODUMMY,OBSTACLE,ONEWAYLAND,PANEL
 line 09 exit 0 start 2026-12-28T04:55:59Z end 2026-12-28T05:04:25Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SHOULDER,SIMWORKER,SIMWORKER-FLOAT,SKIN,SKINMAT
+line 10 exit 0 start 2026-12-28T05:04:28Z end 2026-12-28T05:08:30Z; kills during it 0: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STARTER,STOL,STRIPGROUND,SUBSTEP,SURF
