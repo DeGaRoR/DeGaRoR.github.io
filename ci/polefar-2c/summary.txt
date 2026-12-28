@@ -1,0 +1,1 @@
+RUNNING polefar-2c (started 14:44:25): claude/ci/polefar-2c fc56c9c8b, bash ci/polefar-2c/run.sh "/workspace/wt-job-polefar-2c/out-polefar-2c" as written, from the repo root, alone (one lane); out-polefar-2c/ copied to ci/polefar-2c-out/ (PNGs and JSONs included) and pushed after every gate
