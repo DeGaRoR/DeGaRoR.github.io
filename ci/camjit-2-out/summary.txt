@@ -1,3 +1,12 @@
+DONE camjit-2 (dbc8687fb1; WORKER-7, one lane; 19:54-20:22Z 28 Dec; run.sh rc 0; 0 OOM kills; HEAD unchanged, 0 tracked files changed after): all 6 steps exit 0 - CHECK, BUILD (4 s), FLY_home (707 s), C172_home (310 s), FLY_w7 (322 s), C172_w7 (303 s).
+  The four JSONs (counts, not timings), one site each:
+    fly_home.json: at home, rows 1800, phases TAXI -> CLIMB, errors 0/0
+    c172_home.json: at home, rows 600, phases - -> TAXI, errors 0/0
+    fly_w7.json: at w7, rows 1800, phases ROLL -> CLIMB, errors 0/0
+    c172_w7.json: at w7, rows 600, phases - -> ROLL, errors 0/0
+  The four .txt files are empty (0 bytes): camjit_check.js wrote its results to the JSONs only. A build ran beside FLY_home for about a minute (ws794-local-1-built, then grassfoot-1-built): counts only, no timing is read here.
+
+== run.sh's own summary (word for word):
 camjit-2 HEAD dbc8687fb1090811cab12e713779a30d0f1ed57c
 RAN camjit-2
 CHECK | exit 0 | 0 s
