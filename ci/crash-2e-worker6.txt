@@ -1,0 +1,5 @@
+WORKER-6: SHA 1d8d0379a9347c693317312248551dfba594319c (want 1d8d0379a9347c693317312248551dfba594319c; claude/ci/crash-2e), a fresh detached worktree; E = 933949d592 (local)
+cmd, from the repo root: bash ci/crash1/run_e.sh "$PWD/ci/crash-2e-out"  (builds E = 933949d592 in ../crash1_E, never committed)
+ALONE on this worker: no other job, no other node process, from start to end
+the numbers: a 4 vCPU shared cloud box (4 cores, node v22.24.0); read A against B, run A B A B on the same box; no verdict here (not a gate: the brief refuses timing GATES)
+start 2026-12-28T15:26:34Z
