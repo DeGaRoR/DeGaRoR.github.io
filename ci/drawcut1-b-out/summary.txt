@@ -1,1 +1,9 @@
-RUNNING drawcut1-b (WORKER-6) since 2026-12-28T14:08:53Z
+RUNNING drawcut1-b
+JOB drawcut1-b
+HEAD 9a23ac307200a5099f0118b17f3cf324eb4e80e4
+node v22.24.0 nproc 4 start 2026-12-28T14:08:56Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+== FAIL rows, word for word
