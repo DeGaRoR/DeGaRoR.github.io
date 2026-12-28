@@ -2323,12 +2323,14 @@ var COVER_RING = (() => {
       const share = ROCKS && S.shareMs > 0 && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
       // (PLANT-SLICE, row 9's second cloud run: the whole field cell STARTS under the budget and the ledger and then finishes, whatever it
       //  costs - a picture plants the budget + about one cell; the sliced cell stopped AT the budget, so the sliced field planted less a
-      //  picture and fell behind (worst wait 17 s against 5.4 s). Its room is now the budget and the ledger + FEMA, the running mean of its
-      //  whole cells' cost: the same planting a picture on the mean, never one cell's spike past the frame's 22 ms)
+      //  picture and fell behind (worst wait 17 s against 5.4 s). The cell IN THE MAKING may now go on to the budget and the ledger + FEMA,
+      //  the running mean of its whole cells' cost - as a whole cell finishes; a new cell or swap STARTS only under the bare budget and
+      //  ledger, as a whole one does (the third run: with the extra room for the starts too, the field took the frame's ledger from the lawn
+      //  after it, lawn 4.1 s against 1.6 s); never one cell's spike past the frame's 22 ms)
       const extra = SLICE.on && FIELD && !LAWN ? FEMA : 0;
-      const room = () => { const ms = performance.now() - t0; return ms < budget + extra && (share ? ms < S.shareMs : ledgerOpen(extra)) && sliceRoom(); };
+      const room = (x = 0) => { const ms = performance.now() - t0; return ms < budget + x && (share ? ms < S.shareMs : ledgerOpen(x)) && sliceRoom(); };
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true); const p = pend, s0 = performance.now(); let done = false;
-        try { do { const r = pend.g.next(); if (r.done) { pend = null; done = true; break; } } while (pend && room()); }
+        try { do { const r = pend.g.next(); if (r.done) { pend = null; done = true; break; } } while (pend && room(p.f ? extra : 0)); }
         finally { if (hold) BIO.hold(false); p.ms = (p.ms || 0) + performance.now() - s0; if (done && p.f) FEMA = FEMA ? 0.8 * FEMA + 0.2 * p.ms : p.ms; } };
       // (PLANT-SLICE: the cell in the making takes at least one slice a picture whatever the room - every cell ends - and the field's
       //  cells and its tiers' swaps go through it as the cover's do; the lawn still builds whole)
