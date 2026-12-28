@@ -1,0 +1,10 @@
+t29b-2 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:00:14Z
+== line 1 start 22:00:14: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 1 exit 0 22:00:17
+== line 2 start 22:00:17: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 22:00:17
+== line 3 start 22:00:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TOUR
+   line 3 exit 0 23:40:04
+GATE TOUR: PASS
+TOUR      PASS  5986.4 s
+== line 4 start 23:40:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS

@@ -1,0 +1,2 @@
+RUNNING t29b-2 on WORKER-4, 23:40Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
+== line 4 start 23:40:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGEIDS

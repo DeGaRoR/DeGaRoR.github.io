@@ -16,3 +16,8 @@ TURNPAD   PASS   269.2 s
 GATE SIMWORKER-PAGE: PASS
 SIMWORKER-PAGE PASS  1658.3 s
 == line 5 start 22:47:07: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES
+   line 5 exit 1 23:48:10
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (1)
+ARCHETYPES FAIL  3662.3 s
+== line 6 start 23:48:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
