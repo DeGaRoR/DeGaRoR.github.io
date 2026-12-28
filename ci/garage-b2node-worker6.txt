@@ -1,3 +1,4 @@
 WORKER-6: SHA d90a036ae340c3c1032ddc806efcdc1a35d9cb73 (want d90a036ae340c3c1032ddc806efcdc1a35d9cb73; claude/ci/garage-b2node), a fresh detached worktree
 cmd, from the repo root: bash ci/garage-b2node/run.sh "$PWD/out-garage-b2node"; out-garage-b2node/ copied here after every gate
 start 2026-12-28T01:50:24Z
+run.sh exit 0; end 2026-12-28T01:58:10Z
