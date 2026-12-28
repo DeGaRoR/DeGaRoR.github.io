@@ -593,13 +593,21 @@ function makeSim(def, world) {
   const TK_RU = 10, tkIm = new Float64Array(beams.length), tkIt = new Int32Array(beams.length).fill(-2);
   let tkSub = 0;
   const nb = beams.length, BEAM_FLAT = !(P_.beamFlat === false);   // (BEAM-FLAT: params.beamFlat false = the old loop, a gate's control)
+  // WS-681 (Perf Lead 26 Dec, A0's assignment; Deform reviews): THE FLAT PASS AFTER A BREAK. The flat members' loop (BEAM-FLAT, below) was
+  // kept off for the rest of a flight once anything broke (postLive: a kinked member's floor, a tether, a tie), though none of the post
+  // passes reads a member's spring numbers: the 4-hour log's worker step went ~10 -> ~25 ms on the ground after every damaging
+  // landing. It now runs there too; the one write to a member's k / c in an unarmed frame (beamBreak, from a tether torn in the floor
+  // pass) hands the rest of that frame back to the old loop - the same numbers, so every bit as before. params.flatPost false = the
+  // old rule (a gate's control). bmFlat lives here so beamBreak can reach it from the first frame
+  const FLAT_POST = !(P_.flatPost === false);
+  let bmFlat = false;
   const DMG = { yields: 0, breaks: 0, work: 0, broken: [], firstBreak: null, firstYield: null,
                 crashed: false, reason: null, at: null, dented: false, propStrike: false, propAt: null, rest: null, restFrom: null, fall: false,
                 sinking: false, sunk: null, wreckAt: null, deep: null, deepCg: null, deepAt: null,   // WS-174 (dmgOver)
                 gPeak: 0, setMax: 0, orphans: [], members: 0, dents: 0, primary: 0, firstPrimary: null, holed: 0, wires: 0,
                 // DMG-D1a: the groups broken (in order, G1815), the kink floors (G1813), the spruce cracks and their log
                 // [member, stage, t] (G1814), the frames armed (the census GATE DMGMEMBERS reads parked)
-                groups: [], floors: 0, tether: 0, tetherT: 0, cracks: 0, rag: [], armedN: 0,
+                groups: [], floors: 0, tether: 0, tetherT: 0, cracks: 0, rag: [], armedN: 0, guardN: 0,
                 // DMG-D1b: the body frame's refs parted (G1821: when, which node), the strips split / dropped (G1820)
                 brokeUp: null, stripsSplit: 0, stripsDropped: 0 };
   // G2357 (DMG-SCAR, 34_scar.js): THE GROUND'S SCAR - the contacts of a crash recorded (read, never pushed: the bits are the
@@ -1512,7 +1520,7 @@ function makeSim(def, world) {
       b.rgS = 0; b.rgD = 0; b.kink = false; b.Lf = 0; b.Ff = 0; b.tt = 0;
     }
     nFlr = 0; postLive = 0; nPost = 0; nTie = 0; nTieL = 0; tieOf.clear(); if (COV) { for (const D of covDone) D.clear(); DMG.tieN = 0; DMG.tieT = 0; DMG.tieBorn = 0; DMG.tieFirstT = null; }
-    grpDone.fill(0); grpLost.fill(0); DMG.groups.length = 0; DMG.floors = 0; DMG.tether = 0; DMG.tetherT = 0; DMG.cracks = 0; DMG.rag.length = 0; DMG.armedN = 0;
+    grpDone.fill(0); grpLost.fill(0); DMG.groups.length = 0; DMG.floors = 0; DMG.tether = 0; DMG.tetherT = 0; DMG.cracks = 0; DMG.rag.length = 0; DMG.armedN = 0; DMG.guardN = 0;
     for (let i = 0; i < n; i++) { nodeDeg[i] = nodeDeg0[i]; orphan[i] = 0; }
     if (DMG_ON) clReset();          // G1840 (DMG-D3): every cluster as built, every cut whole
     for (const C of clusters) { C.off = false; C.dirty = false; }
@@ -1545,6 +1553,8 @@ function makeSim(def, world) {
     const b = beams[bi];
     if (b.broken) return;
     b.kB = b.k; b.cB = b.c; b.k = 0; b.c = 0; b.broken = true;
+    bmFlat = false;                                  // WS-681: the flat copy no longer holds - the old loop for the rest of the frame
+    if (armG) { armG = false; armed = true; DMG.armedN++; }   // WS-681 GUARD: a cut broke it on a frame the old rule armed - careful, as there
     DMG.breaks++; DMG.broken.push(bi);
     DMG.how[bi] = howCode(how);                       // G3770
     if (!DMG.firstBreak) DMG.firstBreak = { beam: bi, cls: b.cls, t: simT, seam: b.seam || null, grp: grpOf[bi], how: how || 'tension' };
@@ -1692,7 +1702,17 @@ function makeSim(def, world) {
   // the wheels down (a drop far past the gear's limit): it yields from the next frame. Measured: the compare a substep
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
-  const ARM_FRAC = 0.5;
+  // WS-681 GUARD (A0 + REDS 28 Dec: W alone left cub/trunk25 softer - the right wing root on, the pilot a band lower - and list:85's
+  // first break a frame late): A FRAME THE OLD RULE WOULD HAVE ARMED (a yield or a dent before it: armB) AND THE NEW ONE DOES NOT
+  // (armG) RUNS THE FLAT LOOP GUARDED - each substep's members are judged against their own caps (FY / FC, the predicate of
+  // beamYield, the gear waiting in the grace) before its forces are published; one past its cap and nothing is published: the
+  // frame turns careful from that substep (the scalar loop, armed), as the old rule had it. Every other thing the old rule's
+  // arming did on such a frame is done on armB: the supports' limiters, the post-break pass's switch, the cuts measured every
+  // substep, the occupants recorded - so a quiet frame is the old rule's to the bit, and only the members' loop is cheap.
+  // params.armGuard false = W unguarded (a gate's control)
+  const ARM_GUARD = !(P_.armGuard === false), ARM_LEAN = ARM_GUARD && !(P_.armLean === false);
+  let armB = false, armG = false;
+  const ARM_FRAC = typeof P_.armFrac === 'number' ? P_.armFrac : 0.5;   // (params.armFrac: a gate's mutant only)
   // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
   // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
   // DRAWN, undeflected gear (the wheels' contact radii carry their static share, G661; the legs, the bungees and the
@@ -1719,6 +1739,14 @@ function makeSim(def, world) {
   // the probe, a trunk, an obstacle, a scrape, the water, sim.impulse, the throttle, the centre of mass moving - end it
   // as before. graceG: this frame the grace holds the gear (armFrame's load pass skips it, beamYield is not called on it)
   let graceG = false;
+  // WS-681 part 2 (Perf Lead 27 Dec; A0, the user asking twice why it is needed; Deform reviews): AN AIRFRAME ALREADY DAMAGED NO
+  // LONGER ARMS EVERY FRAME. A yield or a dent armed every frame after it for the rest of the flight (DMG.yields || DMG.dents), and a
+  // wreck resting on its belly armed by its scrape every frame: the 4-hour log's step went ~10 -> ~25 ms on the ground after every
+  // damaging landing, and the flat members' loop never ran again (worker ws681-1: armed 100 % after every impact). A bent or set
+  // member's own caps are already lowered (kinkCaps: FY / FC at its bend's M_p / dk, its hardened fyM), so the load pass below arms
+  // the frame by them as for a whole member; a scrape arms while the node SLIDES (over SCR_SLIDE) or CLOSES on the ground (over
+  // SCR_CLOSE), not while a wreck rests or creeps. params.armOld true = the old rule (a gate's control)
+  const ARM_OLD = P_.armOld === true, SCR_SLIDE = 0.5, SCR_CLOSE = 0.1;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -1738,7 +1766,7 @@ function makeSim(def, world) {
   function armFrame() {
     armed = false; graceG = false;
     if (!DMG_ON) return;
-    const armX = PEAK || _prN || _obstRecs.length || scrape || waterDynamic();   // from outside: ends the grace
+    const armO = PEAK || _prN || _obstRecs.length || waterDynamic(), armX = armO || scrape;   // from outside: ends the grace (armO: not the scrape)
     if (spawnGrace > 0) {                        // SPAWN-GRACE: settling onto the drawn gear - the gear's load alone arms nothing
       // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
       // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
@@ -1752,7 +1780,14 @@ function makeSim(def, world) {
         if (ctl.thr > 0.05 || vc2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; graceG = true; }
       }
     }
-    if (armX || DMG.yields || DMG.dents || clArm) { armed = true; scrape = false; DMG.armedN++; return; }
+    if (ARM_OLD && (DMG.yields || DMG.dents)) { armed = true; scrape = false; DMG.armedN++; return; }
+    // WS-681 LEAN (the probe, 28 Dec: a wreck lying still was armed by a STRAIGHT member resting at 0.51-0.73 of its cap - the DC-3's
+    // WR-WB, the Cub's WR-S1TR, the C172's axle - and a rolling one by its scrape): once the airframe has yielded the GUARD judges
+    // every member on every substep and the old rule's other arming runs on armB, so arming is the cost's alone, never the
+    // result's - only what comes from outside (an obstacle, a probe, the water, the certificate's peaks) arms it; the scrape,
+    // the cuts and the members' load are the guard's. params.armLean false = the guard with W's arming (a gate's control)
+    if (ARM_LEAN && (DMG.yields > 0 || DMG.dents > 0)) { scrape = false; if (armO) { armed = true; DMG.armedN++; } return; }
+    if (armX || clArm) { armed = true; scrape = false; DMG.armedN++; return; }   // (WS-681: a yield or a dent arms every frame only under params.armOld)
     for (let bi = 0; bi < nb; bi++) {
       if (graceG && gearB[bi]) continue;         // GEAR-ONLY: the gear waits for the settling
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
@@ -4929,7 +4964,7 @@ function makeSim(def, world) {
   // its first term's zero carry dropped (0 + q, then (q - 0) - q, are exact), so every bit is the old loop's; a number that is not
   // finite goes to hyp3 itself. The strain is the frame's last substep's, as it always read between frames.
   const bmA = new Int32Array(nb), bmB = new Int32Array(nb), bmT = new Uint8Array(nb), bmN = new Float64Array(nb * 3), bmS = new Float64Array(nb);
-  let bmFlat = false, subOut = true;   // (subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
+  let subOut = true;   // (bmFlat: with the damage record, WS-681; subOut: this substep writes the readouts nothing in a substep reads - false on a plain frame's but the last)
   function beamFlatten() {
     for (let i = 0, j = 0; i < nb; i++, j += 3) { const b = beams[i]; bmA[i] = b.a * 3; bmB[i] = b.b * 3; bmT[i] = b.tens ? 1 : 0; bmN[j] = b.L0; bmN[j+1] = b.k; bmN[j+2] = b.c; }
     // BEAM-SIMD: the same numbers in the module's memory (a node's place in bytes); an odd count gets a partner of no stiffness
@@ -4942,16 +4977,28 @@ function makeSim(def, world) {
       for (let k = 0; k < 6; k++) W.P[N3B + k] = W.V[N3B + k] = W.F[N3B + k] = 0; W.P[N3B + 3] = 1; }
   }
   const N3B = n * 3, BEAM_SIMD_ON = !(P_.beamSimd === false);   // (params.beamSimd false: the plain loop, a gate's control)
-  let bmW = null, bmWF = null;
+  let bmW = null, bmWF = null; const bmG = new Float64Array(n * 3);   // (bmG: the guard's copy of f, the plain loop's)
+  function guardFail() { bmFlat = false; armG = false; armed = true; DMG.armedN++; DMG.guardN++; return false; }   // WS-681 GUARD: careful from this substep
+  function guardOk(S) {
+    for (let i = 0, j = 0; i < nb; i++, j += 3) {
+      if (graceG && gearB[i]) continue;
+      const Fs = bmN[j+1] * (S[i] - bmN[j]);
+      if (Fs < 0 && bmT[i] === 1) continue;   // a slack wire: beamYield takes nothing from it (its first return), so nor does the guard (the Cub's tail wires, 28 Dec)
+      if (Fs > FY[i] || -Fs > FC[i]) return false;
+    }
+    return true;
+  }
   function beamPassFlat() {
     if (bmW !== null) {
       bmW.P.set(p); bmW.V.set(v); bmW.F.set(f);
       if (bmW.run(nb) === 1) {
+        if (armG && !guardOk(bmW.S)) return guardFail();   // (nothing published: f is the substep's own)
         f.set(bmWF);   // (PHYS-FAST: the forces back in one block copy - the same numbers - not a loop of N3B)
         if (subOut) { const S = bmW.S; for (let i = 0; i < nb; i++) bmS[i] = S[i]; }
-        return;
+        return true;
       }
     }
+    if (armG) bmG.set(f);
     for (let i = 0, j = 0; i < nb; i++, j += 3) {
       const a = bmA[i], b = bmB[i];
       let dx = p[b] - p[a], dy = p[b+1] - p[a+1], dz = p[b+2] - p[a+2];
@@ -4971,6 +5018,8 @@ function makeSim(def, world) {
       f[a] += fx; f[a+1] += fy; f[a+2] += fz;
       f[b] -= fx; f[b+1] -= fy; f[b+2] -= fz;
     }
+    if (armG && !guardOk(bmS)) { f.set(bmG); return guardFail(); }   // (the plain loop's lengths: bmS, every substep)
+    return true;
   }
   function beamStrains() { for (let i = 0; i < nb; i++) { const b = beams[i]; b.strain = (bmS[i] - b.L0) / b.L0 * b.sK; } }
   // AEROSTEP (the user, 22 Dec, on the EliteBook's physics: "sounds tempting. The only thing I wanna avoid is a significantly
@@ -5023,7 +5072,7 @@ function makeSim(def, world) {
     // G1470: debris (every member broken) keeps its weight and nothing of the air's
     if (DMG.orphans.length) for (const i of DMG.orphans) { f[i*3] = 0; f[i*3+1] = G*m[i]; f[i*3+2] = 0; }
     if (out.trq) out.trqAero = trqOf();
-    if (bmFlat) beamPassFlat(); else
+    if (!(bmFlat && beamPassFlat()))
     for (let bi = 0; bi < nb; bi++) {
       const b = beams[bi];
       const a3=b.a*3, b3=b.b*3;
@@ -5045,7 +5094,7 @@ function makeSim(def, world) {
     if (postLive) {                                  // G1898.4: one compare a substep for both (none: nothing to do)
       if (nFlr) { floorPass(); if (tetherTorn) { tetherTorn = 0; if (TTQ.length) tetherGroups(); compEvent(); } }   // G1813: the kinked members' floors (G4103: a tether torn - the pieces again)
       if (nTieL) tiePass();                          // G2040 (DMG-FABRIC): the covering's ties
-      if (nSup && (armed || DMG.breaks)) suppPass(); // G1822: the SUPPORT limiters
+      if (nSup && (armB || DMG.breaks)) suppPass(); // G1822: the SUPPORT limiters (WS-681 GUARD: on the old rule's frames)
     }
     // ground: wheels roll, everything else scrapes. Terrain-aware.
     const gH = world ? world.terrainH : null;
@@ -5237,10 +5286,10 @@ function makeSim(def, world) {
           f[i3] -= kf * vx; f[i3+1] -= kf * vy; f[i3+2] -= kf * vz;
         }
       } else {
-        scrape = true;                               // G1470: something other than a wheel on the ground (arms the yield)
-        let vx=v[i3], vz=v[i3+2], vy = 0;
-        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
+        let vx=v[i3], vz=v[i3+2], vy = 0, vc = v[i3+1];
+        if (!flat) { const vn = vx * snx + v[i3+1] * sny + vz * snz; vc = vn; vx -= vn * snx; vy = v[i3+1] - vn * sny; vz -= vn * snz; }   // TOW-LAUNCH: the slide in the tangent plane
         const sp = flat ? hyp2(vx, vz) : Math.sqrt(vx * vx + vy * vy + vz * vz);
+        if (ARM_OLD || sp > SCR_SLIDE || vc < -SCR_CLOSE) scrape = true;   // G1470: something other than a wheel on the ground arms the yield (WS-681: while it slides or closes)
         if (sp > 1e-6) {
           const kf = Math.min(0.8 * Fn / sp, m[i]/dt);
           f[i3] -= kf*vx; f[i3+2] -= kf*vz;
@@ -5444,19 +5493,21 @@ function makeSim(def, world) {
     wetArmFrame(dtFrame);                           // G1384: the water's pass only on a frame that can reach it
     propWater();                                    // G2105: the disc in the water stops its engine
     armFrame();
-    const occRec = OCC !== null && genOccArm(OCC, OCS, armed);   // G2373 (DMG-OCCUPANT): an armed frame's substeps are recorded
-    postLive = (nPost > 0 || (nSup > 0 && (armed || DMG.breaks > 0))) ? 1 : 0;   // G1898.4 (G2040: nPost - the floors and the live cover ties)
+    armB = armed || (ARM_GUARD && DMG_ON && (DMG.yields > 0 || DMG.dents > 0)); armG = false;   // WS-681 GUARD: the old rule's arming
+    const occRec = OCC !== null && genOccArm(OCC, OCS, armB);   // G2373 (DMG-OCCUPANT): an armed frame's substeps are recorded
+    postLive = (nPost > 0 || (nSup > 0 && (armB || DMG.breaks > 0))) ? 1 : 0;   // G1898.4 (G2040: nPost - the floors and the live cover ties)
     // G1840 (DMG-D3): the clusters' cuts are measured on every substep of an armed frame, and on the last of any other:
     // the members across them read from the substep's own starting state (the beam loop's), the cuts judged once its
     // projection has run, the parts that came off re-formed rigid - all out here, so substep() is the base's
     // G1898.10: no cut (always so with the layer off) - master's own loop, no per-substep flag
     // G1883 (DMG-WINDBREAK): an instrument's per-substep reader (sim.onSubstep) takes the second loop; unset, one compare a frame
-    if (BEAM_FLAT && !armed && !postLive && subHook === null && !occRec && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT
+    if (BEAM_FLAT && !armed && (FLAT_POST || !postLive) && subHook === null && (!occRec || armB) && sub > 0) { beamFlatten(); bmFlat = true; }   // BEAM-FLAT (WS-681 GUARD: the occupants' record reads p and v only)
+    if (!armed && armB) { if (bmFlat) armG = true; else { armed = true; DMG.armedN++; } }   // WS-681 GUARD: no flat loop to guard - armed, as the old rule
     aeroPh = 0; subLeft = 1;   // AEROSTEP: every frame's first substep works the air out
     kF = (AERO_K === 1 || gTouch || !(out.V >= AERO_VLOW) || (HY && HY.wet > 0)) ? 1 : AERO_K; gTouch = false;   // AEROSTEP-GROUND
     if (nCut0 === 0 && subHook === null && !occRec) for (let s = 0; s < sub; s++) { subOut = !bmFlat || s === sub - 1; subLeft = sub - s; substep(dt); simT += dt; burn(dt); }
     else for (let s = 0; s < sub; s++) {
-      clMs = nCut0 > 0 && (armed || s === sub - 1);
+      clMs = nCut0 > 0 && (armB || s === sub - 1);
       subOut = !bmFlat || s === sub - 1; subLeft = sub - s;
       if (clMs) cutX();
       substep(dt);
