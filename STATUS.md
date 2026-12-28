@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T20:58:25Z (UTC)
+- updated: 2026-12-28T21:07:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: planes-flexbis-4 (restart, points 3-12)
-- last progress: 2026-12-28T20:58:25Z liftoff-16prof DONE (24 flights); planes-flexbis-4 at 5 of 12
+- running: planes-flexbis-4 + contact-master-1
+- last progress: 2026-12-28T21:07:45Z ws812-2-built DECLINED (built files); corebuild-1 was DECLINED 20:2xZ; liftoff-16prof DONE 20:5xZ; contact-master-1 starts beside flexbis (7 of 12)
 
 ## Queue (in order)
-RUNNING: planes-flexbis-4 RESTARTED at points 3-12 (5 of 12 in the table) -> then HOLDING. (liftoff-16prof DONE; corebuild-1 DECLINED: built cores.)
+RUNNING side by side: planes-flexbis-4 (restart, points 3-12) and contact-master-1 (6b3a5bb2f, CONTACT on master) -> then HOLDING. (ws812-2-built, corebuild-1 DECLINED: built files; liftoff-16prof DONE.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -268,3 +268,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - grassfoot-1-built (* A0 REDS, 116e11b770): DECLINED 19:14Z 28 Dec - it builds bd5d924405 and copies the BUILT FILES into out/built/ to push them on claude/ci-results-grassfoot-1-built; the user's brief for this worker says NEVER commit or push built files (a results branch is still a push). Not run, nothing pushed. The built files come from node flyDiy/tools/build.js in any checkout of bd5d924405, or the landing session's own (built) commit; then DROPPED by A0 (W7 runs it)
 - water-imptrees-1n TREESHEETS: SKIPPED-BROWSER (page_rig.js / Chrome); the rest of the list runs
 - corebuild-1 (* A0 REDS for Engines-heat, 616c0cfc9c): DECLINED 20:23Z 28 Dec - it builds two trees and pushes the BUILT flight cores (tools/flight_core.js as core_cg4.js / core_m4d.js) on claude/ci-results-corebuild-1; flight_core.js is a built file, and the user's brief for this worker says NEVER commit or push built files (a results branch is still a push; same as grassfoot-1-built). Not run, nothing pushed. Any node checkout makes them with node flyDiy/tools/build.js (W7 ran grassfoot-1-built the same way)
+- ws812-2-built (* A0 REDS for World-rocks, 1a7de24b75): DECLINED 21:07Z 28 Dec - it builds b070416dcf and copies the BUILT FILES into out/built/ for the push; the user's brief says NEVER commit or push built files (same as grassfoot-1-built and corebuild-1). Not run, nothing pushed
