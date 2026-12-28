@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // GATE WALKSKIP (PERF-LEAD 15 Dec 2026; A0: "Deformation, opening doors, the LOD swaps and the trams must behave exactly as today").
-// src/viewer/walk_skip.js, ?mwfix=1: the standing scenery leaves three's matrix walk. The page itself in node (tools/_page_node.js), the
+// src/viewer/walk_skip.js, ON BY DEFAULT (mwfix-2, 28 Dec; ?mwfix=0 = off): the standing scenery leaves three's matrix walk. The page itself in node (tools/_page_node.js), the
 // Cub, the town on, the sim in its worker, damage on. The renderer is a stand-in that does what a render does to matrices: the scene's
 // walk, and each shown LOD's update.
 //
@@ -9,7 +9,10 @@
 //                                                'wide' (the stop put on the aeroplane too)
 //
 // THE ORACLE is this file's own: the world matrix three's walk would leave, worked out from each object's flags, place and parent with no
-// regard to the stops and writing nothing. Asked for, in order, on ONE page:
+// regard to the stops and writing nothing. First, without a page:
+//   0 the switch: walk_skip.js read as the page loads it - on with no query and with ?mwfix=1, off with ?mwfix=0 (also among others), off
+//     with no page (no location); its selftest twin is the old rule (off unless ?mwfix=1), which must turn row 0 red.
+// Then, in order, on ONE page with NO query of its own (the default):
 //   1 the garage: no stop in any scene drawn there;
 //   2 HOME: the stops are there, the walk visits under 60 % of what it did, every matrix under a stop is three's, none outside its groups;
 //   3 what moved with the switch off moves with it on: the aeroplane, trams, traffic, animals;
@@ -27,7 +30,7 @@ const FIXED = /^(groundRing$|rocks:)/, GROUPS = /^premises:(ground|water|plots|h
 async function child() {
   const out = arg('out'), fault = arg('fault', ''), { openPage } = require('./_page_node.js'), R = { fault, rows: [], errors: [] };
   const row = (id, ok, what) => { R.rows.push([id, !!ok, what]); console.log('  ' + (ok ? 'ok   ' : 'FAIL ') + id + '  ' + what); };
-  const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, BUILD), 'utf8') }, query: 'simw=1&damage=1&mwfix=1', workers: /sim_host\.js/ });
+  const P = await openPage({ quiet: true, storage: { 'flydiy.wip': fs.readFileSync(path.join(ROOT, BUILD), 'utf8') }, query: 'simw=1&damage=1', workers: /sim_host\.js/ });
   const W = P.win; await P.until(() => W.BOOT && W.BOOT.state === 'gone', 900000);
   const WS = W.WALK_SKIP, RD = W.FLYDIY_RENDERER || W.FLIGHT_PROBE.renderer(), scenes = new Map(); let frame = 0;
   RD.render = function (s, c) { if (!s || !s.isScene) return; frame++; scenes.set(s, frame);
@@ -57,7 +60,7 @@ async function child() {
   const good = T => T.stops > 20 && T.under > 2500 && T.visits < 0.6 * T.full && !T.wrong.length;
   // ---- 1 the garage
   const garage = id => { const L = []; let n = 0; for (const [s, f] of scenes) if (frame - f < 40) { s.traverse(() => n++); L.push(...outside(s)); s.traverse(o => { if (stop(o) && !s.getObjectByName('premises')) L.push(o.name || o.type); }); } row(id, n > 100 && !L.length, 'the garage: ' + n + ' objects drawn from, stops ' + L.length + (L.length ? ' (' + L.slice(0, 4).join('; ') + ')' : '')); };
-  await P.frames(60); row('1a', WS && WS.on === true, '?mwfix=1 turns the switch on'); garage('1b');
+  await P.frames(60); row('1a', WS && WS.on === true, 'the switch is on by default (no ?mwfix in the query)'); garage('1b');
   const trip = async (kind, btn, each) => { const n0 = (W.FLYDIY_TRIPS || []).length, done = () => { const T = W.FLYDIY_TRIPS || [], t = T[T.length - 1]; return T.length > n0 && !!(t && t.kind === kind && t.done && W.BOOT.state === 'gone'); };
     W.document.getElementById(btn).click(); for (let i = 0; i < 60000 && !done(); i++) { await P.frames(1); if (each && i % 10 === 0) each(); } return done(); };
   const live = () => { const s = W.FLYDIY_SIMW && W.FLYDIY_SIMW.state(); return !!(s && s.phase === 'live' && s.flight && s.flight.live); };
@@ -101,6 +104,15 @@ async function child() {
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 10); row('9', !R.errors.length, 'page errors: ' + (R.errors.join(' | ').slice(0, 300) || 'none'));
   fs.writeFileSync(out, JSON.stringify(R)); P.close(); process.exit(0);
 }
+// ---- 0 the switch, no page: walk_skip.js run as the page runs it, under a given location (or none)
+function switchRow(src) {
+  const vm = require('vm'), cases = [['', true], ['?mwfix=1', true], ['?mwfix=0', false], ['?a=1&mwfix=0&b=2', false], ['?mwfix=01', true], [null, false]], bad = [];
+  for (const [q, want] of cases) { const box = q === null ? {} : { location: { search: q } }; let on;
+    try { vm.createContext(box); vm.runInContext(src + '\n;globalThis.__on = WALK_SKIP.on;', box, { timeout: 5000 }); on = box.__on; } catch (e) { on = 'ERR ' + e.message; }
+    if (on !== want) bad.push((q === null ? 'no page' : (q || 'no query')) + ' -> ' + on); }
+  return ['0', !bad.length, 'the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page' + (bad.length ? ' - WRONG: ' + bad.join('; ') : '')];
+}
+const SWITCH_SRC = () => fs.readFileSync(path.join(ROOT, 'src/viewer/walk_skip.js'), 'utf8');
 function runChild(fault) {
   const out = path.join(os.tmpdir(), 'walkskip_' + process.pid + '_' + (fault || 'x') + '.json'), a = [__filename, '--child=1', '--out=' + out]; if (fault) a.push('--fault=' + fault);
   const r = spawnSync(process.execPath, ['--max-old-space-size=6000'].concat(a), { stdio: ['ignore', 'inherit', 'inherit'], timeout: 3600 * 1000 });
@@ -109,10 +121,14 @@ function runChild(fault) {
 }
 if (argv.includes('--child=1')) child().catch(e => { console.error('WALKSKIP child: ' + (e && e.stack || e)); process.exit(2); });
 else if (argv.includes('--selftest')) {
-  let ok = true; for (const [f, id] of [['deaf', '5a'], ['wide', '2']]) { console.log('WALKSKIP selftest: ' + f + ' must turn row ' + id + ' red'); const r = runChild(f).rows.find(q => q[0] === id), red = !!r && r[1] === false; console.log('  ' + (red ? 'ok   ' : 'FAIL ') + f); ok = ok && red; }
+  let ok = true;
+  { const old = SWITCH_SRC().replace(/on: typeof location !== 'undefined' && !\/\[\?&\]mwfix=0\(&\|\$\)\/\.test/, "on: typeof location !== 'undefined' && /[?&]mwfix=1(&|$)/.test"), r = switchRow(old), red = r[1] === false && old !== SWITCH_SRC();
+    console.log('WALKSKIP selftest: the old rule (off unless ?mwfix=1) must turn row 0 red\n  ' + (red ? 'ok   ' : 'FAIL ') + 'row 0 ' + (red ? 'red' : 'GREEN (or the twin was not made)') + ': ' + r[2]); ok = ok && red; }
+  for (const [f, id] of [['deaf', '5a'], ['wide', '2']]) { console.log('WALKSKIP selftest: ' + f + ' must turn row ' + id + ' red'); const r = runChild(f).rows.find(q => q[0] === id), red = !!r && r[1] === false; console.log('  ' + (red ? 'ok   ' : 'FAIL ') + f); ok = ok && red; }
   console.log('GATE WALKSKIP-SELFTEST: ' + (ok ? 'PASS' : 'FAIL')); process.exit(ok ? 0 : 1);
 } else {
-  console.log('GATE WALKSKIP - ?mwfix=1: the standing scenery out of the matrix walk, everything else as it was (the page in node)');
-  const R = runChild(''), bad = R.rows.filter(r => !r[1]); for (const r of bad) console.log('  FAIL  ' + r[0] + ' ' + r[2]);
+  console.log('GATE WALKSKIP - on by default (?mwfix=0 off): the standing scenery out of the matrix walk, everything else as it was (the page in node)');
+  const S0 = switchRow(SWITCH_SRC()); console.log('  ' + (S0[1] ? 'ok   ' : 'FAIL ') + S0[0] + '  ' + S0[2]);
+  const R = runChild(''); R.rows.unshift(S0); const bad = R.rows.filter(r => !r[1]); for (const r of bad) console.log('  FAIL  ' + r[0] + ' ' + r[2]);
   console.log('GATE WALKSKIP: ' + (bad.length ? 'FAIL' : 'PASS')); process.exit(bad.length ? 1 : 0);
 }

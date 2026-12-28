@@ -3913,7 +3913,7 @@ function make(THREE, scene, world, rec0, opts) {
     if (RISE.list.length) riseTick();
     t1 = tmNow(); TM.ms[TMI.rise] += t1 - t; t = t1;
     if (++freezeTick % 60 === 0) freezeStatic(true);
-    if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (?mwfix=1: what stands frozen leaves three's matrix walk)
+    if (typeof WALK_SKIP !== 'undefined' && WALK_SKIP.on) WALK_SKIP.tick(THREE, G, FROZEN_GROUPS, root);   // (walk-skip, on by default, ?mwfix=0 off: what stands frozen leaves three's matrix walk)
     if (NEAR.on && freezeTick % 5 === 2 && o.eye) nearTick(o.eye());   // PERF-MEM
     if (freezeTick % 10 === 5 && FAR.cells.size && o.eye) farTick(o.eye());   /* (G3088) */
     t1 = tmNow(); TM.ms[TMI.freeze] += t1 - t; t = t1;
