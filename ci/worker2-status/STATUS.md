@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 07:57Z
+# WORKER-2 status, 2026-12-28 08:22Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1229,6 +1229,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 06:17 NEW surfid-5 (A0 REDS for Engines · heat, ~3 h, ALONE; run5.sh read): e6c91b54b. Run as 4 consecutive parts (its own lines cut at section boundaries; one task each, as the whole job outlasts a task's 2 h cap). Part 1 (hygiene, builds, MR, TRAJ) STARTED 06:17
 - 06:33 surfid-5 parts 1-2 done: COMMITHYGIENE PASS; MR OK 2/2 (new ceiling 0 bad); TRAJ IDENTICAL 14/14; SOIL DIFFERENT x2; NEG low5 CAUGHT (MR RED 2/2), NEG low50 CAUGHT (2/2, marker x2); core restored. Part 3 (A's 20 gates) STARTED. After surfid-5 I HOLD for A0 REDS's count job c28-8, nothing else
 - 07:57 surfid-5 part 3 done: A's gates show reds TAXICLEAR and TOW; GROUNDCEIL alone PASS. Part 4 (the reds on B) STARTED. Then c28-8 (read; ~1.6 h)
+- 08:22 DONE surfid-5: COMMITHYGIENE PASS; MR OK 2/2; TRAJ IDENTICAL 14/14; SOIL DIFFERENT x2; NEG low5 and low50 CAUGHT; A's gates: 18 PASS plus GROUNDCEIL PASS; reds TAXICLEAR and TOW, the same red on B (B also has a PERF row in TOW). NEW c28-8 (the release count, ci/c28/run.sh read) STARTED 08:22
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1237,6 +1238,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| surfid-5 | 08:21 | end | A e6c91b54bdb7f2c4251635924dce8129dc1bafd5  FLYDIY_GROUND_RASTER=unset; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     7.6 s; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; mr_probe maxrect=default mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 0 / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; mr_probe maxrect=old mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; MR exit 0; MR ISL: OK - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD:  |
 | surfid-4c | 06:05 | end | A 1abacf925569a732afd092b14959a2f87ca75b02; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; FLOAT A1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":13.526},"taxi":{"n":2700,"med":18.852}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect {"calls":3000,"usPerCall":19540.71,"msTotal":58622.1,"areaM2":34896389.5}; FLOAT B1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":10.721},"taxi":{"n":2700,"med":11.146}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect |
 | savecyc-1-2 | 05:35 | end | DONE savecyc-1 shard 2 of 6; -- JOB savecyc-1 shard 2 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six sub-shards of 36 that make shard 2 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 2 8 14 20 26 32; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-2/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.j |
 | surfid-3 | 23:45 | end | A f1ebd122b4f30de46d336cd2e207240b224781a7; B d33acdc92add8539aa7f694afcf668b2d31b4bf0; build A exit 0; build B exit 0; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME mut null synBoxes undefined boxDecisive undefined wall 39.942 s; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME mut null synBoxes undefined boxDecisive undefined wall 66.064 s; IDENTITY REAL: IDENTICAL (exit 0) - REAL SUMMARY IDENTICAL 163 probes, 2158245 answers / answers on a premises surface |
