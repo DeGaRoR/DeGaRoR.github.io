@@ -1,0 +1,1 @@
+STOPPED by REDS (19:53:41Z) - superseded; liftoff-8 had NOT started at [CLOUD] WORKER-9 (it was queued behind liftoff-5, whose compare table was running), so there is no partial output.
