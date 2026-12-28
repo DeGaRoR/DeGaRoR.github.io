@@ -2,3 +2,4 @@ JOB firstseed-4n
 HEAD 392b4f1c1fc0d5ee745fb2f99c91d6d59135f38f
 node v22.23.5 nproc 4 start 2026-12-28T15:16:44Z
 end 2026-12-28T16:38:17Z
+end 2026-12-28T16:39:17Z

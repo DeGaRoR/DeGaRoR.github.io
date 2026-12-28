@@ -35,3 +35,5 @@ NAMES | exit 0 | 51 s | GATE NAMES: PASS;
 ECON | exit 0 | 30 s | GATE ECON: PASS;
 WEARPRICE | exit 0 | 78 s | GATE WEARPRICE: PASS;
 OPENORDER | exit 1 | 1800 s | GATE OPENORDER: 40 rows;
+BUILD-AGAIN (fresh worktree, for the gates left over) | exit 0
+BUILD | exit 0 | 1 s | GATE BUILD: PASS;
