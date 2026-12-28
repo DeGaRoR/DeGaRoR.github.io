@@ -12,3 +12,10 @@ T c88c5399aa | exit 0 | GATE WORLD: FAIL
     WORLDPROBE tree near the north obstacle: {"x":-1333.0275823235515,"z":-701.3664720863126,"h":34.176457594318116,"s":0.65,"sp":2} at 54.9 m
     WORLDPROBE tree near the north obstacle: {"x":-1267.7010778412223,"z":-715.3733660504222,"h":35.120571203063484,"s":0.65,"sp":2} at 73.3 m
       FAIL: island: 13/31 south approach under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)
+M 4624d476f6 | exit 0 | GATE WORLD: FAIL
+    WORLDPROBE south k=0 reqGs 3.1500 % | thr (572.56, 980.40) ground 26.605 | td (135.78, 600.70) | obst 150 m out, h 31.3 m | at thr+u*d (459.4, 882.0) or thr-u*d (685.8, 1078.8) | u (-0.7547, -0.6561)
+    WORLDPROBE north k=1 reqGs 5.6300 % | thr (-1174.56, -538.40) ground 36.861 | td (-737.78, -158.70) | obst 175 m out, h 46.7 m | at thr+u*d (-1042.5, -423.6) or thr-u*d (-1306.6, -653.2) | u (0.7547, 0.6561)
+    WORLDPROBE tree near the north obstacle: {"x":-1307.5903112158176,"z":-640.1325000658653,"h":34.48843774118675,"s":0.75,"sp":2} at 13.1 m
+    WORLDPROBE tree near the north obstacle: {"x":-1333.0275823235515,"z":-701.3664720863126,"h":34.176457594318116,"s":0.65,"sp":2} at 54.9 m
+    WORLDPROBE tree near the north obstacle: {"x":-1267.7010778412223,"z":-715.3733660504222,"h":35.120571203063484,"s":0.65,"sp":2} at 73.3 m
+      FAIL: island: 13/31 south approach under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)
