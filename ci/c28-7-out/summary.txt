@@ -43,3 +43,7 @@ GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), 
 GATE SKISARDENT: FAIL (1)
 SKISARDENT FAIL   519.0 s
 == line 8 start 09:09:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+   line 8 exit 0 09:33:51
+GATE WS109: PASS
+WS109     PASS  1437.3 s
+== line 9 start 09:33:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
