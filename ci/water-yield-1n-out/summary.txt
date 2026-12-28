@@ -1,1 +1,9 @@
-RUNNING water-yield-1n (WORKER-6) since 2026-12-28T19:33:50Z
+RUNNING water-yield-1n
+JOB water-yield-1n
+HEAD 1040c14c862f9828898f6c2f6745f8400f9e2b56
+node v22.24.0 nproc 4 start 2026-12-28T19:33:53Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+WATER | exit 0 | 8 s | GATE WATER: PASS;
+== FAIL rows, word for word
