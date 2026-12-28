@@ -3,3 +3,4 @@ B 00b93f32f84f678c497d43ea8015063ca854ccb5 (WS-681 LEAN)
 build A exit 0
 build B exit 0
 c172 A1 (exit 0): crash builds/cessna172r_2026-11-08.json | hit 71 | air 71 steps med 7.35 p95 28.11 max 93.1 >16.7 9 careful 0 | impact 60 steps med 19.71 p95 88.2 max 131.4 >16.7 60 careful 60 | sliding 134 steps med 23.46 p95 41.35 max 74.1 >16.7 134 careful 134 | rest 1535 steps med 21.01 p95 28.98 max 44.3 >16.7 1535 careful 1535 | hash b4494974 | dmg {"yields":7921,"breaks":67,"dents":0,"armedN":1729}
+c172 B1 (exit 0): crash builds/cessna172r_2026-11-08.json | hit 71 | air 71 steps med 4.96 p95 22.13 max 60.7 >16.7 8 careful 0 | impact 60 steps med 19.06 p95 93.77 max 122.2 >16.7 60 careful 60 | sliding 134 steps med 21.72 p95 31.63 max 74.8 >16.7 133 careful 134 | rest 1535 steps med 21.46 p95 27.79 max 42.7 >16.7 1535 careful 1535 | hash b4494974 | dmg {"yields":7921,"breaks":67,"dents":0,"armedN":1729,"guardN":1728}
