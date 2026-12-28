@@ -120,8 +120,15 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       if (EYEM) { const sc = W.WORLD && W.WORLD.scene, ep = cam.position, cand = [];
         if (sc) sc.traverseVisible(o => { if (!o.isMesh || !o.geometry || !/^(road|pave):/.test(String(o.name || ''))) return; const a = o.geometry.attributes.position; if (!a) return;
           const tag = isTag(o.matrixWorld.elements); for (let i = 0; i < a.count; i++) { const x = a.getX(i), z = a.getZ(i), d = Math.hypot(x - ep.x, z - ep.z); if (d >= 3 && d < 60) cand.push({ m: o, p: [x, a.getY(i), z], d, tag }); } });
+        // ON SCREEN ONLY (ws812eye-2's lesson: a vertex behind or beside the eye has w ~ 0 and its projection blows up - 9 px "res32" at
+        // 3-10 m with the fix OFF, where a 2 mm step can give 0.9 at most): in front by >= 1 m and inside the frame (|ndc| <= 1)
+        { cam.updateMatrixWorld(true); const V0 = cam.matrixWorldInverse.elements, P0 = cam.projectionMatrix.elements; const nIn = cand.length;
+          const keep = cand.filter(q => { const p = q.p, v = [0, 1, 2].map(r => V0[r] * p[0] + V0[4 + r] * p[1] + V0[8 + r] * p[2] + V0[12 + r]);
+            const cx = P0[0] * v[0] + P0[4] * v[1] + P0[8] * v[2] + P0[12], cy = P0[1] * v[0] + P0[5] * v[1] + P0[9] * v[2] + P0[13], cw = P0[3] * v[0] + P0[7] * v[1] + P0[11] * v[2] + P0[15];
+            return v[2] < -1 && cw > 0 && Math.abs(cx / cw) <= 1 && Math.abs(cy / cw) <= 1; }); cand.length = 0; for (const q of keep) cand.push(q);
+          cand.offScreen = nIn - cand.length; }
         for (const [b0, b1] of EB) { const c = cand.filter(v => v.d >= b0 && v.d < b1); for (let j = 0; j < 12 && c.length; j++) EV.push(c[Math.floor(j * c.length / 12)]); }
-        const PV = W.PAVEMENT; S.eye = { on: !!(PV && PV.EYE && PV.EYE.on), meshes: [...new Set(cand.map(v => v.m.name))].slice(0, 12), tagged: cand.filter(v => v.tag).length, cand: cand.length, picked: EV.length,
+        const PV = W.PAVEMENT; S.eye = { on: !!(PV && PV.EYE && PV.EYE.on), meshes: [...new Set(cand.map(v => v.m.name))].slice(0, 12), tagged: cand.filter(v => v.tag).length, cand: cand.length, offScreen: cand.offScreen, picked: EV.length,
           origin: PV && PV.EYE ? PV.EYE.O : null, eye: [+ep.x.toFixed(2), +ep.z.toFixed(2)] }; }
       // DRAWN? (A0: "the taxiway and apron drawn, main view, shadow and mirror"): node draws nothing, but three calls onBeforeRender
       // for every object it draws in a render() (after its frustum test) and onBeforeShadow for a shadow caster - counted per camera
