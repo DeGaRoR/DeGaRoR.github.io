@@ -1,1 +1,6 @@
-RUNNING modelfree-1 (started 18:30:02): claude/ci/modelfree-1 4f0cebea3, bash ci/modelfree-1/run.sh "/workspace/wt-job-modelfree-1/out-modelfree-1" as written, from the repo root, alone (one lane); out-modelfree-1/ copied to ci/modelfree-1-out/ (PNGs and JSONs included) and pushed after every gate
+modelfree-1 HEAD 9ccec05034f3d86bc066b192f82aa107d2e5afbb
+RAN modelfree-1
+CHECK | exit 0
+ROUTE | exit 1 | 999 s | GATE MODELFREE: FAIL
+SELFTEST | exit 1 | 2007 s | GATE MODELFREE: FAIL
+DONE modelfree-1
