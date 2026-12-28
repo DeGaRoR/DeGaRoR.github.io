@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T10:16:22Z (UTC)
+- updated: 2026-12-28T10:26:50Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: c28-6 lines 1-8 (the release count, split), since 07:27:50Z. savecyc PAUSED for the release count.
@@ -66,10 +66,15 @@
 ## Running
 - c28-6 (from * A0 REDS, THE RELEASE COUNT) fresh worktree at ceaa830eee (the release's BUILT tree f408d481e1 + ci/c28/), bash ci/c28/run.sh 6 "$PWD/out-c28-6" from the repo root, one lane, nothing beside it -> claude/ci-results-c28-6 (out-c28-6/ copied to ci/c28-6-out/ after every line). RUNNING since 07:27:50Z. SPLIT by REDS 09:5xZ: lines 1-8 only, then 'STOPPED after line 8 (split, REDS)'; lines 9-15 are c28-6b (another worker). So far: SIMWORKER-EDGES PASS, BOOTLIFT FAIL (1), DESTTO PASS (10:12Z); SKISEL running. SKIPPED-BROWSER: SOFTGPU (headless Chromium through tools/soft_still.js); its list line runs an echo instead, in the worktree only. 
 ## Queue (in order)
-- destto-abba-1 (from * A0 REDS): fd5270a238, DESTTO alone 4 times (RC, live, live, RC; --jobs=3) -> claude/ci-results-destto-abba-1; starts by itself when c28-6 stops after line 8; nothing beside it. DESTTO is a node gate with no wall-clock verdict; the wall seconds the job writes are measurements, not verdicts.
+- deform-podwhy (ee5872e172) -> claude/ci-results-deform-podwhy, ~5 min
+- deform-podbless (35df9a3a05) -> claude/ci-results-deform-podbless, ~5 min
+- destto-abba-2 (b377bf88c3), alone -> claude/ci-results-destto-abba-2, ~20 min (wall figures = measurements, not verdicts)
+- deform-specs-rc (e9fcf8a91f) -> claude/ci-results-deform-specs-rc, ~3 min
+  (all from * A0 REDS, in this order, by themselves once c28-6 stops after line 8)
 - savecyc-1 shards 3 and 4 (PAUSED for the release count 07:25:5xZ): shard 3 had 17 of 18 cards done (pushed to claude/ci-results-savecyc-1-3); shard 4 not started (claude/ci-results-savecyc-1-4). The census cannot resume a part-done shard: both start from their top when savecyc resumes, after c28-6.
 
 ## Finished
+- destto-abba-1: DROPPED by REDS 10:3xZ, never started (replaced by destto-abba-2).
 - steer5-1: DONE ALL PASS 05:33:44Z on 12564831d1 -> claude/ci-results-steer5-1 (2a7dea870). COMMITHYGIENE PASS, build exit 0. run_gates' own summary row, word for word: 'STEERNEW  PASS  1182.6 s  [4 shards]'; every shard's own GATE line 'GATE STEERNEW: PASS' (4 of 4).
 - steer4-1: DONE 04:37Z on 3b216f9b40 -> claude/ci-results-steer4-1 (fb60004b2). COMMITHYGIENE PASS, build exit 0, JOINPARITY PASS. STEERNEW: every shard's own GATE line PASS ('GATE STEERNEW [shard i/4]: PASS', i = 0..3, exit 0, partition lines agree), BUT run_gates' summary row reads FAIL (exit 1) and the job's run.sh 'NO VERDICT': run_gates.js:1946 takes a shard as ok only on ^GATE STEERNEW: PASS$, and the shards print '[shard i/4]' before the colon - a print-format mismatch in the tree, nothing changed here.
 - steer3-base: DONE ALL PASS 03:5xZ on 5c6b4777af -> claude/ci-results-steer3-base (68b21d70f): COMMITHYGIENE, JOINPARITY, SAVE PASS.
