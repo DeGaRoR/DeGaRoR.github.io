@@ -1,0 +1,9 @@
+shard 3/6: 18 of 105 cards
+builds/boatlab/aftBlade.json | fus STABLE (0/-) | cowl - | 1302 s
+builds/boatlab/tandem.json | fus STABLE (0/-) | cowl - | 1429 s
+builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1529 s
+builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 1033 s
+builds/candidates/ruckus_2026-11-09.json | fus STABLE (0/-) | cowl - | 943 s
+builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 1035 s
+builds/cub_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 951 s
+builds/player/chinook_modified_2026-12-04.json | fus STABLE (0/-) | cowl - | 910 s

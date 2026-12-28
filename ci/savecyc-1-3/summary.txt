@@ -1,1 +1,10 @@
-RUNNING - savecyc-1 shard 3 of 6, PROGRESS 14:22:24Z: 8 of 18 cards done (partial res/ beside this file)
+STOPPED (REDS: replaced by a sub-shard) 14:30:08Z - the full shard-3 re-run (started 11:41:44Z) had 8 of 18 cards; its files: res_rerun2/, meta_rerun2.txt, run_rerun2.log. The paused run (17 of 18 cards, res_paused1/, summary_paused1.txt) stands; the missing card runs as sub-shard 33 of 36 -> res/sub_33of36/ (next).
+The re-run's cards, word for word:
+builds/boatlab/aftBlade.json | fus STABLE (0/-) | cowl - | 1302 s
+builds/boatlab/tandem.json | fus STABLE (0/-) | cowl - | 1429 s
+builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1529 s
+builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 1033 s
+builds/candidates/ruckus_2026-11-09.json | fus STABLE (0/-) | cowl - | 943 s
+builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 1035 s
+builds/cub_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 951 s
+builds/player/chinook_modified_2026-12-04.json | fus STABLE (0/-) | cowl - | 910 s
