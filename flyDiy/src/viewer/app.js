@@ -3401,7 +3401,8 @@
   // other write to a caster's positions is copied on the frame it is seen. ?planefold=0 / window.FLYDIY_PLANE_FOLD = 0
   // before the roll-out: no fold (the A/B). model.shadowFold / window.FLYDIY_SHADOW_FOLD: what it folded.
   const SHADOW_FOLD = { sh: typeof WeakSet !== 'undefined' ? new WeakSet() : null, main: typeof WeakSet !== 'undefined' ? new WeakSet() : null,
-                        pending: [], lastF: null, mats: new Map() };
+                        pending: [], lastF: null, mats: new Map(),
+                        dirtyOn: !(typeof location !== 'undefined' && /[?&]bonedirty=0(?:&|$)/.test(location.search || '')), sent: 0, kept: 0 };   // C1: the bone texture sent / kept
   const shadowFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_PLANE_FOLD === 0 ||
     /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
   // B4 (* Garage 28 Dec 2026, A0 for the user's 30 fps; plans/PLANE-DRAWING-LIST-2026-12-28.md): a caster whose positions a rig
@@ -3516,28 +3517,35 @@
       const inv = new THREE.Matrix4(), bm4 = new THREE.Matrix4();
       const inGrp = o => { for (let q = o; q; q = q.parent) if (q === grp) return 1; else if (!q.visible) return 0; return -1; };
       let upLo = Infinity, upHi = -Infinity;   // B4: the copies not yet uploaded (three clears its ranges once it has sent them)
+      // C1 BONE-DIRTY (* Garage 28 Dec 2026, plans/PLANE-DRAWING-LIST-2026-12-28.md): the bone texture is sent only on a frame a
+      // bone's matrix CHANGED - a part moved against the aeroplane, one shown, hidden or gone - compared as the float32 it is
+      // sent as (before: every frame, ~87 matrices). ?bonedirty=0: every frame, as before
+      const zero = (bm, o) => { let d = false; for (let k = o; k < o + 16; k++) if (bm[k] !== 0) { bm[k] = 0; d = true; } return d; };
       skel.update = function () {
         const bm = this.boneMatrices;
         let lo = Infinity, hi = -Infinity;
+        let dirty = !SHADOW_FOLD.dirtyOn;
         inv.copy(grp.matrixWorld).invert();
         for (let i = 0; i < mem.length; i++) {
           const M = mem[i], o = M.o;
-          if (M.dead) { bm.fill(0, i * 16, i * 16 + 16); continue; }
+          if (M.dead) { if (zero(bm, i * 16)) dirty = true; continue; }
           const s = inGrp(o);
           if (s < 0 && !M.gone && o.parent) { M.gone = true; o.castShadow = true; o.userData.foldCast = false; }   // it left the aeroplane: its own shadow back
           else if (s >= 0 && M.gone) { M.gone = false; o.castShadow = false; o.userData.foldCast = true; }         // back on it (a heal)
-          if (o.geometry !== M.g || M.g.attributes.position !== M.pa || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
+          if (o.geometry !== M.g || M.g.attributes.position !== M.pa || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; if (zero(bm, i * 16)) dirty = true; continue; }   // its geometry changed: out of the fold for good
           if (s === 1 && !M.gone) {
-            bm4.multiplyMatrices(inv, o.matrixWorld); bm4.toArray(bm, i * 16);
+            bm4.multiplyMatrices(inv, o.matrixWorld); const el = bm4.elements, o16 = i * 16;
+            for (let k = 0; k < 16; k++) { const v = Math.fround(el[k]); if (bm[o16 + k] !== v) { bm[o16 + k] = v; dirty = true; } }
             if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); if (M.vo * 3 < lo) lo = M.vo * 3; if ((M.vo + M.n) * 3 > hi) hi = (M.vo + M.n) * 3; }
-          } else bm.fill(0, i * 16, i * 16 + 16);
+          } else if (zero(bm, i * 16)) dirty = true;
         }
         if (hi > lo) {   // B4: ONE range over this frame's copies and any still waiting (a written block is contiguous): one upload, not one a caster
           if (!posA.updateRanges.length) { upLo = Infinity; upHi = -Infinity; }
           upLo = Math.min(upLo, lo); upHi = Math.max(upHi, hi);
           posA.clearUpdateRanges(); posA.addUpdateRange(upLo, upHi - upLo); posA.needsUpdate = true;
         }
-        if (this.boneTexture) this.boneTexture.needsUpdate = true;
+        if (dirty) SHADOW_FOLD.sent++; else SHADOW_FOLD.kept++;
+        if (this.boneTexture && dirty) this.boneTexture.needsUpdate = true;
       };
       fold.bindMode = THREE.DetachedBindMode || 'detached';
       fold.bind(skel, new THREE.Matrix4());
