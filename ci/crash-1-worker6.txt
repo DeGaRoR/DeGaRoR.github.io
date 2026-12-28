@@ -1,0 +1,5 @@
+WORKER-6: SHA e2a5af5e4bfeb61928c24caf896e9c9f7c58369d (want e2a5af5e4bfeb61928c24caf896e9c9f7c58369d = git rev-parse FETCH_HEAD of claude/ci/crash-1), a fresh detached worktree; B = 00b93f32f84f678c497d43ea8015063ca854ccb5 (fetched by its full SHA from GitHub)
+cmd, from the repo root: bash ci/crash1/run.sh "$PWD/out-crash-1"  (builds A and B in their worktrees, never committed)
+ALONE on this worker: no other job, no other node process, from start to end
+the numbers: a 4 vCPU shared cloud box (4 cores, node v22.24.0); read A against B, run A B A B on the same box; no verdict here (not a gate: the brief refuses timing GATES)
+start 2026-12-28T14:33:41Z
