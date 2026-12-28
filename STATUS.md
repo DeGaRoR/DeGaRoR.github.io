@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T15:24:42Z (UTC)
+- updated: 2026-12-28T15:26:17Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T15:24:42Z plantslice-5 DONE (COVERBLOCKS row 9, timing-sensitive), crash-2 DONE (rc-2 ends careful at rest); standing by
+- running: crash-2e (Engines, a measurement, ALONE)
+- last progress: 2026-12-28T15:26:17Z crash-2e starts
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 15:23Z 28 Dec).
+RUNNING: crash-2e (Engines, ALONE: 1d8d0379a, E = 933949d592, the DC-3 dive x2, ~5-7 min) -> then FREE for World-rocks (~16:05Z).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
