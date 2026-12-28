@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 21:18Z
+# WORKER-2 status, 2026-12-28 21:50Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1266,6 +1266,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:32 liftoff-14t changed AGAIN by A0: now at 3b1c8d169 (it has not started)
 - 21:01 liftoff-14t: the LAST change, now at 9a38fe489 (7 flights); none of the older ones has run
 - 21:18 DONE surf3-2: PROBE and NEGs NO VERDICT (probe RangeError on both trees; the NEG probe call's env-as-command bug, noted); TRAJ IDENTICAL 5/5; gates on A: 16 PASS, reds TAXICLEAR and TOW, the same rows on B (not the change's). deform-obstarm part 1 (base build + eqv base) STARTED. Queue after it: ws772-6, ws772-7, liftoff-14t (9a38fe489), terrainmatch-master-1, ws808-programs-2, then deform-quietcut2
+- 21:50 deform-obstarm part 1 done (base build rc 0; eqv base 4/4 rc 0, 450 lines; pushed fd72d29aa, after I fixed my copy filter: its earlier pushes held no results). Part 2 (cand build + eqv cand) STARTED. NEW, head of the queue after deform-obstarm: t29b-8 (A0's release count; ci/t29b/run.sh read) at 3da136bf9
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
