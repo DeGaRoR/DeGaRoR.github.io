@@ -5438,7 +5438,21 @@ function makePilot(sim, def, world, opts) {
           // not, by definition): the cub on 340 m of gravel was rejected at
           // 17.3 of 18.7 m/s with 217 m left, the C172 at 19.3 of 20.4 with
           // 249 m — both a second from flying
-          const dVr = accF > 0.02 ? (gsOf(vr) ** 2 - gsOf(V) ** 2) / (2 * accF) : Infinity;   // (G2450: over the ground)
+          let dVr = accF > 0.02 ? (gsOf(vr) ** 2 - gsOf(V) ** 2) / (2 * accF) : Infinity;   // (G2450: over the ground)
+          // LIFTOFF-PLENTY (GATE LIFTOFF, liftoff-5: the DC-3 planned 1.4 Vs at w9 and w20, 'plenty', and REJECTED the take-off on long
+          // strips): THE 1.4 IS A LUXURY OF ROOM, NEVER A REASON TO STOP. The user: "1.4 if we see that there is still plenty of runway over
+          // our 1.25". Where the roll's own figures say 1.4 Vs does not come before the stop point, the rotation comes at the normal 1.25 Vs
+          // (said once) and the take-off goes on; only if that does not fit either is it rejected, as before
+          const PL_ = ap.dep && ap.dep.plan;
+          if (!LIFTOFF_OLD && PL_ && PL_.mode === 'plenty' && PL_.k > 0 && dVr > left - (ap.route.from.altiport ? 0 : resv)) {
+            const vrN = Math.round(TO_K.normal * PL_.vr / PL_.k * 10) / 10;
+            const dN = accF > 0.02 ? (gsOf(vrN) ** 2 - gsOf(V) ** 2) / (2 * accF) : Infinity;
+            if (V < vrN && dN <= left - (ap.route.from.altiport ? 0 : resv)) {
+              PL_.mode = 'normal'; PL_.k = TO_K.normal; PL_.vr = vrN; PL_.fromPlenty = true; ap.dep.k = TO_K.normal; ap.dep.vr = vrN; ap.dep.mode = 'normal';
+              say('takeoff-normal', 'not the room for 1.4 x the stall speed after all (' + Math.round(dVr) + ' m to it, ' + Math.round(left) + ' m left) - rotating at the normal ' + vrN.toFixed(1) + ' m/s');
+              dVr = dN;
+            }
+          }
           // COMMITTED IS COMMITTED (DIRT-STRIP's bump matrix, 17 Nov: the refit C172 on w6 said 'committed-takeoff' at 10.6 s, then 0.6 s
           // later 'rejected-takeoff: out of runway, 183 m left' and aborted - two calls that contradict). Past the point of stopping the
           // reject stops nothing; once the commit is said, a later Vr estimate (a bumpy strip's acceleration is noisy) never rejects - the
@@ -5720,7 +5734,15 @@ function makePilot(sim, def, world, opts) {
             toAccelDone = true;
             const KS = climbKit(1);
             liftSlow = V < (liftSlow ? 1.10 : 1.05) * KS.Vs;
-            const thHold = Math.min(thLift0, K0.cap);
+            // LIFTOFF-CLIMB (GATE LIFTOFF, liftoff-5's cloud round: held at its LIFT-OFF attitude the C172 took 1100 m to 15 m at w9, the DC-3
+            // 1060 at w14 - the attitude it left the ground at is the one that flies level there, so the power went to the speed and the climb
+            // came late, low over the ground: the user's 'hovering 1 or 2 metres' again): THE PILOT RAISES THE NOSE TO THE CLIMB ATTITUDE. The
+            // trim attitude at the climb speed (Vy; Vx in the short-field take-off) plus the climb's own path angle (the sheet's gradient),
+            // never under the lift-off attitude, never over the kit's cap; reached at the slew below (2 deg/s). Held there at full power the
+            // aeroplane settles at that speed, climbing - "it holds the stick and climbs"
+            const SH_C = sheetOf(), gC = SH_C && SH_C.gammaClimb > 0 ? SH_C.gammaClimb : 0.08;
+            const vC = (ap.dep && ap.dep.mode === 'stol') ? K0.Vx : K0.Vy;
+            const thHold = Math.min(K0.cap, Math.max(thLift0, tAlphaAt(vC) + Math.atan(gC)));
             const tgtL = liftSlow ? Math.min(thHold, tAlphaAt(V)) : thHold;
             if (liftTh == null) liftTh = th;
             liftTh += clamp(tgtL - liftTh, -0.035 * dt, 0.035 * dt);

@@ -1351,7 +1351,7 @@ const GATES = [
   { id: 'STEERNEW', file: '_steernew_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 900 },
   // LIFTOFF-HOLD + STOL-TO (28 Dec): the fleet off Jolene's long, sloped and short strips, calm and across - no second touch, no height
   // lost, no level-off to the turn, no hit; 182 flights (the user's hard strips first, Ardent both ways, the mine / w8 / w14 with the wind along each way) + 9 held mid-strip (WS-811) round-robin over 8 shards, one after the other under --jobs=1 (shardAlone)
-  { id: 'LIFTOFF', file: '_liftoff_check.js', tier: 'core', shards: 8, shardAlone: true, wall: 900 },
+  { id: 'LIFTOFF', file: '_liftoff_check.js', tier: 'core', shards: 24, shardAlone: true, wall: 900 },
   { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the

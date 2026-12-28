@@ -107,7 +107,7 @@ function fly(card, id, wind, old, patch, mid) {
     const wayS = (tx * Math.cos(a.hdg) + tz * Math.sin(a.hdg)) > 0 ? '+hdg' : '-hdg';
     const fallPct = 100 * (W.terrainH(a.x - tx * a.len / 2, a.z - tz * a.len / 2) - W.terrainH(a.x + tx * a.len / 2, a.z + tz * a.len / 2)) / a.len;
     const wayTxt = wayS + ' (' + (fallPct >= 0 ? 'down ' : 'up ') + Math.abs(fallPct).toFixed(1) + ' %)';
-    let rollLeft = null, trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
+    let airT = 0, rollLeft = null, trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
     for (let s = 0; s < 150 * 60; s++) {
       ap.update(1 / 60); sim.step(1 / 60);
@@ -117,10 +117,13 @@ function fly(card, id, wind, old, patch, mid) {
       if (!lift && ap.phase === 'LIFTOFF') lift = { t, V, al, h: c[1] };
       if (lift) {
         const onG = sim.wheelsOnGround();
-        if (!off && onG === 0) off = true;
+        // OFF = airborne half a second without a break (the pilot's own selfOff law): a wheel still settling at the rotation is not a
+        // second touch; a lift to a metre and back (the user's complaint) is
+        airT = onG === 0 ? airT + 1 / 60 : 0;
+        if (!off && airT >= 0.5) off = true;
         if (off && onG > 0 && !touch) touch = { t: +(t - lift.t).toFixed(1), V: +V.toFixed(1) };
-        if (c[1] > peak) peak = c[1];
-        if (!fall && c[1] < peak - 0.3) fall = { t: +(t - lift.t).toFixed(1), h: +(c[1] - h0).toFixed(1), by: +(peak - c[1]).toFixed(2) };
+        if (off && c[1] > peak) peak = c[1];
+        if (off && !fall && c[1] < peak - 0.3) fall = { t: +(t - lift.t).toFixed(1), h: +(c[1] - h0).toFixed(1), by: +(peak - c[1]).toFixed(2) };
         if (d15 == null && c[1] - h0 >= 15) d15 = al;
         // THE TREES UNDER THE CLIMB-OUT (A0 28 Dec, w14): the CG over the tallest top within 15 m - the record (the woodland, houses, props)
         // and the canopy map the drawn trees are planted from (outside the runways' cleared fans; coarse, so a bound), every 0.5 s airborne
