@@ -1,4 +1,4 @@
-// WS-734 check (Game, a tool, not a gate): the DMGPAGEW crash (the user's Cub, the page in node, the worker, CPU riding so the drawn positions are
+// WS-734 check (Game; run by GATE DMGWRECKBIND, tools/_dmg_wreckbind_check.js): the DMGPAGEW crash (the user's Cub, the page in node, the worker, CPU riding so the drawn positions are
 // readable), then at three moments - 1 s after the first break (moving), 5 s after (settling), 6 s into the lying - the drawn
 // positions of every mesh as the picture keeps them, against the same picture posed WHOLE (window.FLYDIY_WRECKQ = false for one
 // picture): what a queue picture keeps must be what a full re-pose would draw (max vertex gap, mm). The same gap measured

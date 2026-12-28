@@ -1,4 +1,4 @@
-// WS-734 C3 check (Game, a tool, not a gate): THE INHERITED BINDING'S SEARCH, SHELL SCAN vs CUBE SCAN. The DMGPAGEW crash (the
+// WS-734 C3 check (Game; run by GATE DMGWRECKBIND, tools/_dmg_wreckbind_check.js): THE INHERITED BINDING'S SEARCH, SHELL SCAN vs CUBE SCAN. The DMGPAGEW crash (the
 // page in node, the worker, the user's Cub; or --card), flown until the wall's binding is done; then, from the host's own clock
 // (the page's performance.now is the harness's virtual one), the whole binding made again over the game's own list (K.inhL)
 // with SKIN_BREAK.OPT.shell false (the scan as it was) and true (C3: the shell's cells alone, the back faces searched to

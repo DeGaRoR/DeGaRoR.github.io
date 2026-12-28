@@ -210,6 +210,9 @@ const DOORS = {
   page: ['_framecost_check', '_instant_check', '_roundtrip_check', '_sheyes_probe', '_simworker_edges_check',
     '_simworker_page_check', '_simworker_place_check', 'craft_order_probe', 'master_bench', 'rollout_perf',
     'rollout_ratchet', 'dmg_skin_stills', 'surface_shot', 'join_parity_page',
+    // (WS-734, 28 Dec: the wreck's binding and queue-picture tools hand the Cub's / the DC-3's file to the page as flydiy.wip,
+    // and GATE DMGWRECKBIND names them for those tools)
+    'wreckbind_check', 'wreckq_check', '_dmg_wreckbind_check',
     // (CARD CONTRACT 22 Dec: GATES CARDFUTURE / CARDFUZZ / CARDNAME hand the Cub's FILE to the garage's own import door
     // (garage.js readFile booted by tools/_card_shelf.js: cardRead, the trial build, loadSpec) and judge the door - what
     // a player's file becomes there; the poisoned copies are made from it. Never flown)
