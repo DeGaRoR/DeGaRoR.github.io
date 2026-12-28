@@ -1,3 +1,6 @@
 NEG low5: doctored (0.05 m low) + marker low5
 NEG low5 MR: CAUGHT | NEG_LOW5 SUMMARY RED 2 of 2 sets
 NEG low50: doctored (0.5 m low) + marker low50
+NEG low50 TRAJ: CAUGHT, marker low50 x2 | 2 of 2 flights differ
+A's core restored (6751c99e2050bfa65232f9e64c7b74717267ca5d)
+part 2 exit 0 06:32:31
