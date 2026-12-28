@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T19:52:54Z
+# WORKER-1 status, 2026-12-28T19:58:39Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,6 +62,9 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- game-ws794proof-1  ref=4657e0f2a4b485b953b37b1c8ba98b9c5cf1af4c
+- ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
+- plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
 - ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3
 - ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -1055,6 +1058,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:32Z A0 REDS: plateau-probe-1 RUNNING since 19:30Z (2a58a0151, HEAD checked, PLATEAU_SOFT=1). modelfree-2 queued right after it: claude/garage-modelfree-2-data fetched, FETCH_HEAD = 96a104049; fresh detached worktree + HEAD check; bash ci/modelfree-2/run.sh ci/modelfree-2-out as written; ci/modelfree-2-out/ pushed to claude/ci-results-modelfree-2 after each route (3, cap 3000 s each). modelfree-1 had already run (DONE 19:20Z, above). Order: plateau-probe-1 -> modelfree-2 -> ws734-off-c -> ws734-on2-c; gosay-1 goes next whenever claude/ci/gosay-1 appears (still not on origin).
 - 19:42Z A0 REDS + Pilot: plateau-probe-1 DONE, NO DATA (claude/ci-results-plateau-probe-1 9064692f8: summary, run.log, plateau_gamer.json/.txt, plateau_retro.json/.txt; 2a58a0151, HEAD checked; PLATEAU_SOFT=1; 19:30-19:41Z, alone): PROBE | exit 0 --soft, but both pages give no line-up / roll / verdicts. GAMER: the page's Chrome was OOM-killed (renderer 7.3 GB, the 4th kill today) - ERROR page_rig: a page call took over 150 s (window.BOOT). RETRO: the page booted and taxied (ph TAXI, x 1111.4, z -9076.6, V 2.34, t 9.8) then the probe threw: ERROR TypeError: Cannot create property 's' on string '{ph:TAXI,...}' at tools/_plateau_probe.js:65:68 - a probe bug (it sets .s on a JSON string it never parsed), not the pilot's. modelfree-2 started 19:42Z (3 routes, up to ~2.5 h).
 - 19:52Z A0 REDS + Garage-phone: modelfree-2 route A HIT THE MEMORY LIMIT (19:51Z): it read return 1 (JS heap 370 MB) and return 2 (JS heap 424 MB; 10 noted, 10 generated (2 alive, 1 old); HELD #4 gen: 279 meshes, 276 geometries, 7 textures | geometry 64.1 MB in the page, 0 MB still uploaded; renderer memory 2924 geometries, 449 textures, 279 programs), then the page's Chrome renderer was OOM-killed at anon-rss 10.6 GB (the 5th kill today) - likely the heap snapshot of the held plane. The route will now sit until its own --cap=2700 s (~20:27Z); B and C (with the DC-3) will very likely die the same way. The run goes on as written (nothing pushed yet but RUNNING; route_A.txt pushes when ROUTE A's line lands). Say STOP MODELFREE-2 if you'd rather take it to a bigger box and have me go on to ws734-off-c / on2-c.
+- 19:58Z A0 REDS: 3 browser jobs queued after modelfree-2, one Chrome at a time, in your order: (1) ws794proof-1 - claude/game/ws794proof-1 fetched, FETCH_HEAD = 4657e0f2a; bash ci/ws794proof-1/run.sh as written (its own 2 worktrees beside the repo); ci/ws794proof-1-out/ on claude/ci-results-game-ws794proof-1 (the branch you named). (2) ws794-1f - claude/ci/ws794-1f = 7566d4c6f; FRAMECOST; run.sh = the REDS run.sh (hbends-1's, byte for byte); claude/ci-results-ws794-1f. (3) plateau-probe-2 - claude/ci/plateau-probe-2 = e34ed23b1; run as PLATEAU_SOFT=1 bash ci/plateau-probe-2/run.sh (no GPU here, the rule you gave for plateau-probe-1; say if you want it without); its probe now parses the sample (PJ(...)), the TypeError of -1 is fixed in this tree. Order: modelfree-2 (route A since 19:42Z) -> ws794proof-1 -> ws794-1f -> plateau-probe-2 -> ws734-off-c -> ws734-on2-c; gosay-1 next whenever claude/ci/gosay-1 appears (still NOT on origin, 20:00Z).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
