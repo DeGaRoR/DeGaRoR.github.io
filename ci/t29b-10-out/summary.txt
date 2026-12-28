@@ -8,3 +8,11 @@ t29b-10 HEAD 4ce3223985de13f64be804257dd90b4ff1502135 start 2026-12-28T22:09:23Z
 GATE BOOTSTALL: PASS
 BOOTSTALL PASS    33.4 s
 == line 4 start 22:10:00: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HBCLEAR
+   line 4 exit 0 22:10:08
+GATE HBCLEAR: PASS
+HBCLEAR   PASS     8.0 s
+== line 5 start 22:10:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HBENDS
+   line 5 exit 0 22:10:22
+GATE HBENDS: PASS
+HBENDS    PASS    13.7 s
+== line 6 start 22:10:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=XRAYLATE
