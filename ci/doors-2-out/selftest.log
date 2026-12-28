@@ -1,0 +1,6 @@
+== 1. node's load path against the page's own spec (tools/fixtures/join_parity_page.json) ==
+PASS the page capture holds every validated build (cub, jodel, metal, floats, twinFloats, petrel)
+     (the load chain's files changed since the capture of 2026-12-23T13:39:10.269Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+     (selftest: one member of the Cub 1e-6 stiffer)
+FAIL Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 1.00e-6 - FIRST: member 0.k 949855.5650815319 vs 949854.6152269167
+PASS Jodel            node = page: n 115/115 nb 502/502 mass 469.732/469.732 kg, worst 2.22e-16
