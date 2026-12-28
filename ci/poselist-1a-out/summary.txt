@@ -1,0 +1,1 @@
+QUEUED poselist-1a on WORKER-10 (21:29Z 28 Dec): runs right after rwysrc-6a (A0 REDS); a t29b count list from A0 would go ahead of it; its out goes to ci/poselist-1a-out/ here.
