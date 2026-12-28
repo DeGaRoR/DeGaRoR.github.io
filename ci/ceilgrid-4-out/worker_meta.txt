@@ -1,0 +1,5 @@
+ceilgrid-4 (A0 REDS for Engines - heat; node only, NOT timing), WORKER-10, its own container, no helper
+ref claude/ci/ceilgrid-4 5f6351f21cacd5df21884d295139b3c7715bea5c, HEAD 5f6351f21cacd5df21884d295139b3c7715bea5c; the repo is a full clone, master fetched
+start 2026-12-28T19:21:51Z; nproc 4; node v22.24.0
+command (repo root): bash ci/ceilgrid3/run.sh "$PWD/ci/ceilgrid-4-out"
+node-only: _groundceil_check.js, run_gates --jobs=1 --only=GROUNDCEIL
