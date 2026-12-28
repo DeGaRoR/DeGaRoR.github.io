@@ -12,3 +12,8 @@ CABINFAR | exit 0 | 791 s | GATE CABINFAR: PASS;
 GAUGECULL | exit 0 | 554 s | GATE GAUGECULL: PASS;
 GLARESEAT | exit 0 | 889 s | GATE GLARESEAT: PASS;
 == FAIL rows, word for word
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
+  CABINFIRST: FAIL P cessna172r_2026-11-08 the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 266 parts first of 934 opaque, 1 world before the last; 2 aeroplane items kept their place (0 disc, 2 alpha-tested); re-keyed otherwise 0
+  CABINFIRST: FAIL P cub_2026-09-20_corrected the seat: every plain aeroplane part first, no world item before the last of them, the disc and the alpha-tested parts in place, nothing else re-keyed, the cabin off between pictures | 244 parts first of 908 opaque, 1 world before the last; 0 aeroplane items kept their place (0 disc, 0 alpha-tested); re-keyed otherwise 0
+  JOINPARITY: FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js
