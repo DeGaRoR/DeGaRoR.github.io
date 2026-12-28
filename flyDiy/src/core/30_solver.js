@@ -5489,6 +5489,7 @@ function makeSim(def, world) {
     }
     obstFrame();
     trunkFrame(dtFrame);
+    out.obstN = _obstRecs.length; out.tkPairs = _prN;   // (STAND-PROBE, WS-768: the frame's obstacles in reach and trunk pairs - either arms the damage layer; read by sim_host's probe)
     if (NOSE) noseFrame(dtFrame);                   // G2013 (DMG-NOSE)
     wetArmFrame(dtFrame);                           // G1384: the water's pass only on a frame that can reach it
     propWater();                                    // G2105: the disc in the water stops its engine
