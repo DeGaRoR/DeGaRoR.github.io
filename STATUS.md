@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T12:27:59Z (UTC)
+- updated: 2026-12-28T12:45:12Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: glare2-a (RELEASE, alone)
-- last progress: 2026-12-28T12:27:59Z glare2-a starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T12:45:12Z glare2-a ended; standing by
 
 ## Queue (in order)
 RUNNING: glare2-a (RELEASE, * A0 REDS: 8b446cf1e, COMMITHYGIENE + build + GLARESEAT alone, ~20 min) -> then STANDING BY for A0's next job.
