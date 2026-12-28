@@ -1,1 +1,15 @@
-RUNNING game-ws794proof-2 (started 21:42:03): claude/game/ws794proof-2 1de0c95d6, bash ci/ws794proof-2/run.sh "/workspace/wt-job-game-ws794proof-2/out-ws794proof-2" as written, from the repo root, alone (one lane); out-game-ws794proof-2/ copied to ci/ws794proof-2-out/ (PNGs and JSONs included) and pushed after every gate
+ws794proof-2 HEAD ba5c17a4a1b91e9c77d1099670bf9e055e595102
+RAN ws794proof-2
+before tree 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d
+CHECK_before | exit 0 | 0 s
+BUILD_before | exit 0 | 4 s
+before_w20 | exit 0 | 287 s
+before_w7 | exit 0 | 262 s
+before_home | exit 0 | 273 s
+after tree b606fe783dfc7a20925dc251bbe29244264a3cf3
+CHECK_after | exit 0 | 0 s
+BUILD_after | exit 0 | 4 s
+after_w20 | exit 0 | 261 s
+after_w7 | exit 0 | 243 s
+after_home | exit 0 | 228 s
+DONE ws794proof-2
