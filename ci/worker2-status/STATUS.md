@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 11:24Z
+# WORKER-2 status, 2026-12-28 12:12Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1235,6 +1235,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 10:15 DONE c28-8: REDS C28 8 DONE 10:13:42: PASS 25 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows a; reds CONTACT and POD (line 9); DERIVED list:107 and list:54 PASS. NEW c28-2b (ba4e9bd68, 9 lines) STARTED; then c28-b2
 - 10:31 NEW t28-2n (A0 REDS, release-critical, FIRST; ci/t28-2/run.sh read): c28-2b pauses at its next line boundary (line 5 of 9 running), then t28-2n runs alone; after it, c28-2b resumes, then c28-b2
 - 11:24 DONE t28-2n: COMMITHYGIENE, BUILT, JOINPARITY, POSETOL, DRAGPAUSE, GLARESEAT all PASS; JOINPARITY selftest PASS. c28-2b RESUMED from line 6; then c28-b2
+- 12:12 DONE c28-2b: PASS 46 / FAIL 2 (LINEUP, WORLD) / NO VERDICT 0; DERIVED 5 of 6 PASS, list:27 (Ultralight twin on floats) FAIL. NEW c28-b2 (ba4e9bd68: JOINPARITY, UISMOKE, UISMOKE-PHONEFLY, UISMOKE-PHONE alone) STARTED 12:11
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
