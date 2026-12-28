@@ -1,0 +1,3 @@
+WORKER-6: SHA 3f932b4042b79786bc9b8e9c4f9b56f2e75477c3 (want 3f932b4042b79786bc9b8e9c4f9b56f2e75477c3; claude/ci/mw4-b), a fresh detached worktree
+cmd, from the repo root: bash ci/mw4-b/run.sh "$PWD/out-mw4-b"; out-mw4-b/ copied here after every gate
+start 2026-12-28T17:28:52Z
