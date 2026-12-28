@@ -4112,6 +4112,9 @@ const GEN_RULES = {
   // mountRefKg: strength only (A, read by the damage model); k, c, the mass and
   // the bill stay as built. Below it - every engine but the R-1830 class - the
   // bearer is today's to the bit.
+  // MOUNT-2 (27 Dec): the knee is gone - every wing engine past mountRefKg takes its
+  // section in proportion (61_gen_frame bearA); mountHeavyKg > 0 only turns the
+  // rule on. The Twin Otter v2's PT6 (~165 kg a side) buckled its post standing.
   mountHeavyKg: 500,
   mountRefKg:   59,
   // THE CABIN BOX'S LONGEST BAY (G3504): a cabin longer than this gets frames along
