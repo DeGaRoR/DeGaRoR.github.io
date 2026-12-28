@@ -7,4 +7,6 @@ COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
 WATER | exit 0 | 7 s | GATE WATER: PASS;
+DRYHULL | exit 0 | 10 s | GATE DRYHULL: PASS;
+HULLWARM | exit 0 | 0 s | GATE HULLWARM: PASS;
 == FAIL rows, word for word
