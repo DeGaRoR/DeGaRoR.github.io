@@ -1,0 +1,16 @@
+planes-flexbis-4 - WORKER-6's reading of table.txt (12 points, DONE; the run as written, job.sh exit 0)
+
+DESIGNCHECK (the boom, "200 N sideways at the post ... against the drawn carbon shell's 1.8 mm (within 2x)"):
+  2.8 mm ok  : d41d2c206a babdbaa110 feab7f12e0 7608c74571 1d34dea829 8415e5e55f   (GATE DESIGNCHECK PASS; d41d2c206a: designcheck exit 0)
+  4.2 mm FAIL: 20d19379d8 1d4b394835 f3d1524439 8e29e4830b                         (GATE DESIGNCHECK FAIL)
+  4.1 mm FAIL: 45ee46705d 2b6aaae43d                                               (GATE DESIGNCHECK FAIL)
+  -> the boom red comes in between 8415e5e55f (train L35c, look1-shadowsky) and 20d19379d8 (Revert "train L37a: real-figures-3"),
+     in the order job.sh lists the points.
+
+WINGFLEX (arch chinook): NO VERDICT at all 12 points. tools/_wingflex_check.js is not in any of these trees ("Cannot find
+  module", wingflex exit 1, no GATE line); run_gates.js at 2b6aaae43d has no WINGFLEX row (it has one at a411261b2c and
+  master 4d5ce1961a). So these points cannot place the chinook 1.12 % red.
+
+The run: the first attempt lost its worktree at 20:31Z after 2 points (WORKER-6's own fault, see -worker6.txt). Point
+  babdbaa110's files come from that first run (commit c5f321c); point d41d2c206a kept only its table block (its log files
+  were in the lost worktree, never pushed). Points 3-12 ran in the restart. Same SHA, same box, node only.
