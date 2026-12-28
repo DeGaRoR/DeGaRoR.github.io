@@ -3,3 +3,4 @@ ref claude/ci/seatsweep2 0d91c8db3d654c64f7acf95187fa45aa117a63fb, HEAD 0d91c8db
 start 2026-12-28T14:48:00Z; nproc 4; node v22.24.0
 command (repo root): bash ci/seatsweep2/run.sh 1 "$PWD/out-seatsweep2-1"
 node-only: seat_sweep.js runs the page in node (tools/_page_node.js), no browser
+end 2026-12-28T15:30:47Z; run.sh exit 0

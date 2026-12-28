@@ -1,3 +1,7 @@
 seatsweep2-1 HEAD 0d91c8db3d654c64f7acf95187fa45aa117a63fb
-RUNNING seatsweep2-1
+RAN seatsweep2-1
 BUILD | exit 0
+SWEEP | exit 0 | 2558 s
+SWEEP SUMMARY {"n":14,"right":13,"wrong":[],"noReading":["117 NO READING: the cockpit view did not hold (orbit)"],"todaysPath":["117 Boat lab: Twin on the hull: nothing listed (no rigid unwritten part)"]}
+ROW lines: 14
+DONE seatsweep2-1 (a reading: exit 0)
