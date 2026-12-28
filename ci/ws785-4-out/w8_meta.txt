@@ -1,0 +1,5 @@
+job ws785-4 (from * A0 REDS; WORKER-8, node only, own container, no helper)
+start 2026-12-28T18:03:20Z; ref claude/ci/ws785-4 a080ce42374fe12617734d832a5d8a48f830530d; HEAD a080ce42374fe12617734d832a5d8a48f830530d; master fetched 4d5ce1961a; nproc 4; node v22.24.0
+cmd (worktree root): bash ci/ws785-4/run.sh "$PWD/out-ws785-4"
+it adds ../ws785m (= /workspace/ws785m) at master 4d5ce1961a itself and removes it; master fetched first
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU) the whole time
