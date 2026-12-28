@@ -1,0 +1,5 @@
+glarecock-4 (A0 REDS, needed before 20:55Z; run beside ceilgrid-4, which is not a timing job, to make its deadline), WORKER-10, its own container, no helper
+ref claude/ci/glarecock-4 eb93742ec94e4ecb860d368ef67c44d7889b48f7, HEAD eb93742ec94e4ecb860d368ef67c44d7889b48f7
+start 2026-12-28T20:04:18Z; nproc 4; node v22.24.0
+command (repo root): bash ci/glarecock-4/run.sh "$PWD/out-glarecock-4"
+node-only: glare_cockpit.js --strings: a stand-in rig, no browser, no build
