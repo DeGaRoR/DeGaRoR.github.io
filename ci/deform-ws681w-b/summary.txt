@@ -1,6 +1,29 @@
-RUNNING deform-ws681w-b (WORKER-6): steps so far
+PARTIAL (careful seconds done; the referee, eqv, the row steps running) deform-ws681w-b
 HEAD a355b6050c parent 6963f27931
 build base rc 0 00:15:10 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
 build W rc 0 00:15:13 solver 6925aa871e965befed273646f7ea39a2c4c9089e
   the committed core is W's fresh build (sources clean)
   careful base rc 0 00:18:56
+  careful W rc 0 00:21:22
+== careful_base
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":29.82,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== careful_W
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":5.42,"careful_ends_s":6.27,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":2.73,"careful_ends_s":4.12,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":3.7,"careful_ends_s":5.03,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.85,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}

@@ -1,0 +1,5 @@
+cub/trunk25/0 base -> W: IDENTICAL  armed ref 284 / cand 239  ms 3525 / 3631
+cub/trunk25/1 base -> W: DIFFERS at step 153  armed ref 284 / cand 235  ms 3339 / 3672
+cub/trunk0/0 base -> W: IDENTICAL  armed ref 285 / cand 285  ms 4242 / 3961
+cub/trunk0/1 base -> W: IDENTICAL  armed ref 285 / cand 285  ms 3879 / 4154
+metal/trunk0/0 base -> W: IDENTICAL  armed ref 287 / cand 287  ms 6417 / 6512
