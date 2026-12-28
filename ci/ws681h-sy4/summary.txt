@@ -1,1 +1,8 @@
-RUNNING ws681h-sy4 (* A0 REDS) on WORKER-4 since 12:48Z; its out lands in ci/ws681h-sy4-out/ after every gate
+RUNNING ws681h-sy4 on WORKER-4, 12:49Z; run.sh's summary so far (ci/ws681h-sy4-out/summary.txt):
+RUNNING ws681h-sy4
+JOB ws681h-sy4
+HEAD ba2f61874efb0e138f56316581fc1d0234b08164
+node v22.23.5 nproc 4 start 2026-12-28T12:48:58Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
