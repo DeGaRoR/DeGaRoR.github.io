@@ -1,3 +1,8 @@
 HEADCHECK git rev-parse HEAD = 49d71bc54da11b8532429dc456df3e4dfa16e851 = the job's ref 49d71bc54da11b8532429dc456df3e4dfa16e851
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-28T15:44:30Z)
 === CMD 2026-12-28T15:44:30Z: W=$PWD; ID=bootstall-2; O=$W/ci/$ID; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O/out; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/garage-bootstall-2 49d71bc54, bash ci/$ID/run.sh as written from the repo root, alone; ci/$ID/out/ pushed after each boot" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/$ID/run.sh > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 15; M=$(grep -cE "^=== .* rc=|worktree add FAILED" $O/run_sh.out 2>/dev/null); M=${M:-0}; if [ "$M" -gt "$N" ]; then N=$M; { echo "RUNNING $ID: $M of 4 boots done"; cat $O/run_sh.out; } > $O/summary.txt; bash $FB $W $ID "after boot $M" > /dev/null 2>&1; fi; if [ "$N" = 0 ] && grep -qE "rc=[^0]" $O/run_sh.out 2>/dev/null; then :; fi; done; wait $P; { echo "DONE $ID $(date -u +%T)"; cat $O/run_sh.out; } > $O/summary.txt; cp $O/summary.txt $O/run_summary.txt; tail -2 $O/run_sh.out; git status --short | grep -vE "^\?\?|^A " | head -5
+=== BOOTSTALL-2 END
+run.sh exit 0 16:45:23
+ M ci/bootstall-2/run.log
+ M ci/bootstall-2/summary.txt
+=== CMD exit=0 2026-12-28T16:45:32Z

@@ -1,4 +1,4 @@
-RUNNING bootstall-2: 4 of 4 boots done
+DONE bootstall-2 16:45:32
 === 15:44:44 1caec30089 gfx=retro HEAD 1caec30089
 === 15:59:49 1caec30089 gfx=retro rc=0 [1caec30089-retro] VERDICT GARAGE UP at 62 s, WORLD STALLED: step world unchanged since 62 s
 === 15:59:49 1caec30089 gfx=laptop HEAD 1caec30089
