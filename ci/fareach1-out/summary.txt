@@ -1,3 +1,8 @@
+DONE fareach1 (3eeb03e4cc = fareach-test-1 b2a35b5364 + ci/fareach1/; 01:16-03:17Z; run.sh rc 0; 0 OOM kills, so no gate was rerun for memory): 40 PASS / 3 FAIL / 0 NO VERDICT of 43 (COMMITHYGIENE + the 42 gates, each alone --jobs=1). The 3 reds are NOT NEW: TERRAINMATCH, CONTACT and DMGSCAR (2 of 111) have the SAME FAIL rows, word for word, as master d33acdc92a (= this branch's merge base) run alone tonight (16/16, 7/7 and 2/2 rows identical; master logs from ws635-3's reruns of d33acdc92a at 20:43-21:28Z 27 Dec, copied into master_ref/).
+  COMMITHYGIENE: run.sh's first line reads FAIL 'no merge-base between origin/master and HEAD' - this clone's stale shallow origin/master (129e7b9ce3), not the branch. With origin/master set to master d33acdc92a, rerun in a clean unbuilt worktree: GATE COMMITHYGIENE: PASS ('2 commit(s) since origin/master (merge-base d33acdc92)', 0 findings) - gates/COMMITHYGIENE.log (the first try: gates/COMMITHYGIENE_firsttry_shallow.log.txt; W7_NOTES.txt).
+  Build exit 0 (testing only, never committed). HEAD checked before and after.
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) fareach1
 JOB fareach1
 HEAD 3eeb03e4cc9b592d02a5f6fc432b4f830d43d3e7

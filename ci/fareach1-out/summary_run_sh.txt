@@ -1,0 +1,76 @@
+DONE (reds: read against master d33acdc92a's base) fareach1
+JOB fareach1
+HEAD 3eeb03e4cc9b592d02a5f6fc432b4f830d43d3e7
+node v22.24.0 nproc 4 start 2026-12-28T01:16:43Z
+end 2026-12-28T03:17:28Z
+== verdicts
+COMMITHYGIENE | exit 1 | 0 s | GATE COMMITHYGIENE: FAIL;
+BUILD | exit 0
+PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
+TERRAINMATCH | exit 1 | 572 s | GATE TERRAINMATCH: FAIL;
+PREMISES | exit 0 | 71 s | GATE PREMISES: PASS;
+PATCHWORKER | exit 0 | 404 s | GATE PATCHWORKER: PASS;
+SMALLFAR | exit 0 | 0 s | GATE SMALLFAR: PASS;
+LODS | exit 0 | 38 s | GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak <= 0.03, gain >= 0.5;GATE LODS: PASS;
+STRIPINC | exit 0 | 348 s | GATE STRIPINC: PASS;
+PREMCOOK | exit 0 | 489 s | GATE PREMCOOK: PASS;
+PAVEMENT | exit 0 | 53 s | GATE PAVEMENT: PASS;
+ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
+PARKED | exit 0 | 524 s | GATE PARKED: PASS;
+HANGAR | exit 0 | 1 s | GATE HANGAR: PASS;
+STAND | exit 0 | 1 s | GATE STAND: PASS;
+CONTACT | exit 1 | 418 s | GATE CONTACT: FAIL;
+OBSTACLE | exit 0 | 106 s | GATE OBSTACLE: PASS;
+HITBOX | exit 0 | 374 s | GATE HITBOX: PASS;
+ZONES | exit 0 | 9 s | GATE ZONES: PASS;
+RWYKIT | exit 0 | 14 s | GATE RWYKIT: PASS;
+SCENERYED | exit 0 | 47 s | GATE SCENERYED: PASS;
+FADES | exit 0 | 1 s | GATE FADES: PASS;
+LOOKS | exit 0 | 7 s | GATE LOOKS: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
+BLDLIGHT | exit 0 | 6 s | GATE BLDLIGHT: PASS;
+CLOUD | exit 0 | 1044 s | GATE CLOUD: PASS;
+ASSETS | exit 0 | 22 s | GATE ASSETS: PASS;
+TARR | exit 0 | 1 s | GATE TARR: PASS;
+HOUSEWORKER | exit 0 | 888 s | GATE HOUSEWORKER: PASS;
+CITYHOST | exit 0 | 23 s | GATE CITYHOST: PASS;
+KITHOST | exit 0 | 25 s | GATE KITHOST: PASS;
+LIFE | exit 0 | 0 s | GATE LIFE: PASS;
+ANIMALS | exit 0 | 2 s | GATE ANIMALS: PASS;
+DRIVETRAFFIC | exit 0 | 2 s | GATE DRIVETRAFFIC: PASS;
+FENCES | exit 0 | 5 s | GATE FENCES: PASS;
+PIERS | exit 0 | 5 s | GATE PIERS: PASS;
+WATERRAMP | exit 0 | 45 s | GATE WATERRAMP: PASS;
+ROCKS | exit 0 | 14 s | GATE ROCKS: PASS;
+METKIT | exit 0 | 40 s | GATE METKIT: PASS;
+MUDLADDER | exit 0 | 30 s | GATE MUDLADDER: PASS;
+WINCH | exit 0 | 204 s | GATE WINCH: PASS;
+DMGSCAR | exit 1 | 728 s | GATE DMGSCAR: FAIL (2 of 111);
+COMPSTEPS | exit 0 | 455 s | GATE COMPSTEPS: PASS;
+AFB0220 | exit 0 | 221 s | GATE AFB0220: PASS;
+== FAIL rows, word for word
+CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+CONTACT |   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202289 <= 749)
+CONTACT |   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110442 <= 1977)
+CONTACT |   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+CONTACT |   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+CONTACT |   FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
+DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+TERRAINMATCH |   FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+TERRAINMATCH |   FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+TERRAINMATCH |   FAIL gamer w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+TERRAINMATCH |   FAIL gamer w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+TERRAINMATCH |   FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+TERRAINMATCH |   FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+TERRAINMATCH |   FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+TERRAINMATCH |   FAIL potato w17 overrun start: |drawn - terrainH| p95 76.9 mm (<= 5), worst -187.0 (<= 30) off 115 creased / stepped points  (worst at 10996.3,-5611.9 on patch)
+TERRAINMATCH |   FAIL potato w17 overrun start: none of its points over 10 mm by the construction's old faults  (20 x patch: the 2 m lattice (terrainH curved / creased in the cell); 92 x patch: the border's tuck; 35 x far terrain (the raw DEM / its cut at the patch's border))
+TERRAINMATCH |   FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+TERRAINMATCH |   FAIL every over-run (3-100 m past each end, the strip's width) lies 50.6 m and more inside the patch (ring1 + the tier's half-diagonal): no tuck, no far terrain, the tier stands there  (6750 points, the shallowest 0.3 m at w17 start +99 m)
+TERRAINMATCH |   FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+TERRAINMATCH |   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3609634 (patch 473472, pavement 3127970, tier 8192))
+TERRAINMATCH |   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
+TERRAINMATCH |   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
+TERRAINMATCH |   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
