@@ -1,1 +1,1 @@
-RUNNING since 2026-12-28T11:41:44Z - savecyc-1 shard 3 of 6 at [CLOUD] WORKER-9 on 3a17143c9effd78d817a7c8406c3846091eab51e
+RUNNING - savecyc-1 shard 3 of 6, PROGRESS 11:51:46Z: 0 of 18 cards done (partial res/ beside this file)
