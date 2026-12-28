@@ -1,2 +1,8 @@
 B 117bf781683b9098311408bc00609d99bf43b12c (engines-standprobe; HEAD c6b8908cc8 = + ci)
 == w8 start 19:12:03
+exit 0 19:20:33
+go ok | boot 329.443 s | wall 509.538 s | worker {"phase":"live","reason":null,"live":true,"inline":null}
+stand {"phase":"TAXI","steps":0,"obstN":null,"tkPairs":null,"armedN":0,"obst":"","trunks25":6,"trunkNearest":13.8}
+taxi  {"phase":"TAXI","steps":1202,"obstN":null,"tkPairs":null,"armedN":7,"obst":"","trunks25":6,"trunkNearest":21.3}
+armed share over 1200 frames: 0.006
+== tw_ski start 19:20:33
