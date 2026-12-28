@@ -1,0 +1,4 @@
+job deform-cutms (from * A0 REDS; WORKER-8, node only, own container, no helper)
+start 2026-12-28T13:35:01Z; ref claude/scratch-deform-cutms 5272a3ebd7fcaf6ce03f3b1c5970f56648e3d72b; HEAD 5272a3ebd7fcaf6ce03f3b1c5970f56648e3d72b; nproc 4; node v22.24.0
+cmd (repo root): bash ci_tools/deform-cutms/run.sh; pushed: ci/deform-cutms/ (all)
+W8 note: timings (ms per frame) taken on a 4-core cloud box with nothing else running; relative figures only, as the job says
