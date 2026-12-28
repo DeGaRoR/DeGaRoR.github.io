@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper (beside savecyc-1 shard 3's census, its own worktree)
 command (repo root): bash ci/steer3-base/run.sh "$PWD/out-steer3-base"
 out: ci/steer3-base-out/ = the job's out-steer3-base/ copied after every gate; ci/steer3-base/summary.txt = its summary.txt
+end UTC: 2026-12-28T03:45:06Z
