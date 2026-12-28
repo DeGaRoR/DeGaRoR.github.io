@@ -1,1 +1,3 @@
-RUNNING liftoff-10 (* A0 REDS) on WORKER-4 since 19:42Z; its out lands in ci/liftoff-10-out/ after every gate
+RUNNING liftoff-10 on WORKER-4, 19:42Z; run.sh's summary so far (ci/liftoff-10-out/summary.txt):
+liftoff-10 HEAD a117b44b02b912429893fb58a99670feadb3430f
+BUILD | exit 0
