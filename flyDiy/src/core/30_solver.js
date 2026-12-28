@@ -2188,7 +2188,7 @@ function makeSim(def, world) {
   // armFrame's armO reads _obNear. A frame with nothing in reach has no obstacle contact by construction; before, any record
   // in the list armed every frame (a car 8 m abeam a standing C172: +3 ms a step, the same bits - Engines' standobst-1).
   // params.obstArmOld true = the old rule (any record arms); params.obstArmMg0 true = the mutant (no margin, no travel)
-  const OBN_OLD = P_.obstArmOld === true, OBN_MG0 = P_.obstArmMg0 === true;
+  const OBN_OLD = true, OBN_MG0 = P_.obstArmMg0 === true;
   let _obNear = false, _obNearN = 0;
   function obstFrame(dtFrame) {
     _obstRecs.length = 0; _obNear = false; _obNearN = 0;
