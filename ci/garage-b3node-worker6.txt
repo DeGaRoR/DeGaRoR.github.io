@@ -1,0 +1,3 @@
+WORKER-6: SHA 5012a36184f52daa2dbf164ee65b952471ef4001 (want 5012a36184f52daa2dbf164ee65b952471ef4001; claude/ci/garage-b3node), a fresh detached worktree
+cmd, from the repo root: bash ci/garage-b3node/run.sh "$PWD/out-garage-b3node"; out-garage-b3node/ copied here after every gate
+start 2026-12-28T03:11:36Z
