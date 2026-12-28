@@ -1,0 +1,5 @@
+{"n":9,"f":"stearman_2026-10.json","c":"raw","m":"stand","y":0,"b":0,"br":[],"h":"28362e4ca675d27e","fin":true}
+{"n":9,"f":"stearman_2026-10.json","c":"raw","m":"tilt","y":0,"b":0,"br":[],"h":"0b37ffee6f8b238b","fin":true}
+{"n":9,"f":"stearman_2026-10.json","c":"raw","m":"crash","y":0,"b":0,"br":[],"h":"aab5b67c52dda6ae","fin":true,"gr":[],"cl":[],"occ":null,"cg":[-204.3,1.45,0.89],"vmax":16.445,"sunk":null,"crashed":false,"reason":null,"armRest":0,"armLast2s":0,"lastArmF":-1}
+{"n":9,"f":"stearman_2026-10.json","c":"cert","m":"stand","y":0,"b":0,"br":[],"h":"28362e4ca675d27e","fin":true}
+{"n":9,"f":"stearman_2026-10.json","c":"cert","m":"tilt","y":0,"b":0,"br":[],"h":"0b37ffee6f8b238b","fin":true}
