@@ -1,1 +1,9 @@
-RUNNING since 2026-12-28T14:42:45Z (WORKER-5)
+RUNNING polefar-2n
+JOB polefar-2n
+HEAD ad28055a918e10a7378e6215bdbfc0dd440af795
+node v22.23.5 nproc 4 start 2026-12-28T14:43:31Z
+== verdicts
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BUILT | exit 0 | 5 s | GATE BUILT: PASS;
+== FAIL rows, word for word

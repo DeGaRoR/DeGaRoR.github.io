@@ -1,0 +1,14 @@
+=== BUILT ===
+fresh build 5fcd44bf1cb0 (575 named inputs) in /tmp/flydiy-built-rrXXNC
+  the working tree's outputs = the fresh build (10 files)
+  HEAD ad28055a91's committed index.html, dev.html, sw.js, tools/flight_core.js, version.json, lab/index.html, lab/sw.js differ from the fresh build
+  the outputs were last committed in d33acdc92a "Brutus-4 v5: rebuild (built)"
+  build inputs moved since d33acdc92a: 51 committed (flyDiy/media/geo/pier_lod/pole_a_l2.a07ca41e.gz.bin, flyDiy/media/geo/pier_lod/pole_a_l2.e3986fa0.gz.bin, flyDiy/media/geo/pier_lod/pole_b_l2.0fa2ce4f.gz.bin, flyDiy/media/geo/pier_lod/pole_b_l2.33f4405b.gz.bin, ...)
+  a source commit: the outputs lag until the train's (built) commit (BUILT_STRICT=1 makes this red)
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     4.8 s
+total              4.8 s
+
+BATTERY: PASS
