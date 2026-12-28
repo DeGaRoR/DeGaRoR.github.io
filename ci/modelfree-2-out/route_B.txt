@@ -1,1 +1,14 @@
 THE ROUTE (the real app.js): open A, Fly, the shed; open B, Fly, the shed [count]; open C, Fly, the shed [count]
+  [+60s] real: the garage after 60 s
+  [+73s] real: route 50 Cessna 172, 12 DC-3-alike, 1 Piper Cub
+  [+93s] real: open 50 Cessna 172 ok (19 s)
+  [+292s] real: fly ok (190 s)
+  [+303s] real: shed ok (5 s)
+  [+306s] real: return 1: JS heap 419 MB
+  [+344s] real: open 12 DC-3-alike ok (37 s)
+  [+390s] real: fly ok (36 s)
+  [+403s] real: shed ok (7 s)
+  [+408s] real: return 2: JS heap 503 MB
+  [+408s] real: return 2: 8 noted, 8 generated (2 alive, 1 old), 0 cached (0 alive)
+  [+409s] real return 2: HELD #3 gen: 305 meshes, 303 geometries, 7 textures (8 shared with the stand) | geometry 77.4 MB in the page, 0 MB still uploaded | textures 0 MB, 0 MB still uploaded
+  [+409s] real return 2: renderer memory: 3372 geometries, 467 textures, 334 programs
