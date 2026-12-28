@@ -5,3 +5,4 @@ out: claude/ci-results-surfid-4
 05:14:28 env | grep FLYDIY (this fresh shell): [] (empty = neither FLYDIY_GROUND_RASTER nor FLYDIY_MAXRECT set); run.sh unsets both too
 05:14:28 cmd (from the worktree root, in a fresh process): env -u FLYDIY_GROUND_RASTER -u FLYDIY_MAXRECT bash ci/surfid4/run.sh "$PWD/out-surfid-4"   (read first, with its 4 helpers; it builds A and a fresh worktree B = f307ca888b at ../surf4_B itself)
 07:25:38 run.sh exit 0
+07:25:54 worktrees wt-surfid and surf_B removed (disk)
