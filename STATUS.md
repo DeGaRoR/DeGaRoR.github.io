@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 14:37Z
+# WORKER-2 status, 2026-12-28 15:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1251,6 +1251,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 14:13 DONE water-keep-6-on-4d5c: DONE ALL PASS (COMMITHYGIENE, build, WATER HULLOVER MIRROWN LAKEBED SPLAT MATONCE). Worktree removed; HOLDING
 - 14:28 NEW surf3-2 (A0 REDS for Engines, LOW priority, stops for any A0 job; ci/surf3/run.sh read) at 8d9588650: run as 2 parts (sections 1-5, then section 6), the script's own lines. Part 1 STARTED
 - 14:37 surf3-2 STOPPED (REDS: gave way to firstseed-2n) after its part 1: probe threw RangeError (stack overflow) on A and B -> PROBE and both NEGs NO VERDICT; the NEG probe call has FLYDIY_STALE_OK=1 as a command (script bug, noted); TRAJ IDENTICAL 5/5; pushed f46f8ca41/2da7f6b53; it comes back after firstseed-2n from its start. NEW firstseed-2n (38 gates alone; ci/firstseed-2n/run.sh read, same as glare2-b's) at 0df5f5c2d, run by passes (its own lines; skip gates with a verdict; no new gate after 90 min). Pass 1 STARTED
+- 15:01 firstseed-2n STOPPED (REDS: replaced by firstseed-3n): 9 verdict rows (COMMITHYGIENE, build, NEWPLANE, NEWPLANE-BUILDS, PLANELISTS, FLEET, BOOT, UISMOKE-PHONE, UISMOKE-PHONEFLY PASS; UISMOKE NO VERDICT, a THROW: setInterval is not defined at garage.js:984); ROUNDTRIP cut; pushed e7c1a0947. NEW firstseed-3n (36 gates alone; same run.sh) at 160e2a23e, by passes. Pass 1 STARTED. Then surf3-2 from its start
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
