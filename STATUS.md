@@ -1,15 +1,13 @@
 # WORKER-4 status
-2026-12-28T19:43:29Z
-RUNNING: liftoff-10 (A0 REDS) since 19:41Z
-QUEUE PLACES: 1 liftoff-10 RUNNING since 19:41Z (A0 REDS, a117b44b02, ~5 min; let finish) / 2 liftoff-9s-b (A0 REDS, THE HEART OF THE 29 DEC UPDATE, LIFTOFF shards 3 4 5, ba6d1a4529, ~1.5 h, alone) / 3 drawcensus-1b (A0 REDS, f7e8caf071; tree 1's ref not on origin yet) / 4 rwycone-1 (A0 REDS, f9d3d36352, ~3 min) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
+2026-12-28T19:51:13Z
+RUNNING: liftoff-13s-b (A0 REDS) since 19:51Z
+QUEUE PLACES: 1 liftoff-13s-b RUNNING (A0 REDS, LIFTOFF shards 6-11 of 24, 3c0b662bb1, ~1-1.3 h, alone) / 2 liftoff-13p (A0 REDS, same worktree, ~5 min) / 3 drawcensus-1b (A0 REDS, f7e8caf071; tree 1's ref not on origin yet) / 4 rwycone-1 (A0 REDS, f9d3d36352, ~3 min) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-rr-1 DROPPED 21:26Z (A0 REDS: replaced by reds-rrf-1); never started
-reds-rrf-1 DONE 01:21Z (0407a650c8): PASS 52 / FAIL 9 / NO VERDICT 0
 noseleg-flown-1 DONE 06:02Z (31719c4e46): DONE-SUM; stol all ok on pre/fix/cowl; cherokee cowl FAIL ground-loop
 recut4-merge-2 DONE 07:38Z (16f784c9b7): PASS 8 / FAIL 4 / NO VERDICT 0; selftest PASS
 reds-amph-1 DROPPED 08:48Z (A0 REDS, for reds-b4c-4) / reds-plk-1 DROPPED 08:48Z (A0 REDS, for reds-b4c-4)
@@ -56,3 +54,5 @@ deform-perfrest-b2 DONE 19:03Z (A0 REDS, Deform; rerun from its start after mw4-
 deform-quietcut DONE 19:19Z (A0 REDS, Deform): DONE; builds 0/0, quietcut rc 0, 12 rows (ea597ee863)
 drawcensus-1 DONE 19:27Z (A0 REDS, top priority): CHECK 0; live exit 0 DRAWCENSUS_OK; tree1 and tree1-nomirror exit 1 (3959b95e17 not on origin)
 deform-restcareful DONE 19:34Z (A0 REDS, Deform): DONE; RESTCAREFUL PASS, COMMITHYGIENE PASS, eqv dive 3 of 3 IDENTICAL (685219ed9c)
+liftoff-10 DROPPED 19:50Z (A0 REDS: superseded by liftoff-13p; stopped in its plateau check) (23a2e4fbd1)
+liftoff-9s-b DROPPED 19:50Z (A0 REDS: superseded by liftoff-13s; never started) (8ee9aac2f7)
