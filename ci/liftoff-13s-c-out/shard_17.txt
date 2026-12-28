@@ -1,0 +1,15 @@
+  BAD Cub w4 x4: [+hdg (down 21.1 %)] normal k 1.25 Vr 19.3 | off at 16.1 m/s (1.05 Vs) in 59 m, 15 m in 332 m | CROSSWIND | FALL {"t":0.6,"h":-6.9,"by":0.3} | over the tops: record 2.4 m (at 71), canopy map 2.4 m (at 71)
+  BAD Beaver w8 x4: [-hdg (down 0.0 %)] normal k 1.25 Vr 32.9 | off at 32.9 m/s (1.25 Vs) in 230 m, 15 m in 527 m | CROSSWIND | TOUCH {"t":0.8,"V":34.8} | FALL {"t":0.8,"h":0.2,"by":0.31} | over the tops: record 2 m (at 280), canopy map 2 m (at 280)
+  BAD Twin Otter mn_strip x4: [+hdg (down 0.0 %)] stol k 1.1 Vr 27.5 | off at 31.6 m/s (1.26 Vs) in 153 m, 15 m in 316 m | CROSSWIND | FALL {"t":8.5,"h":59,"by":0.32} | LEVEL {"t":10.1,"h":38.1} | over the tops: record 2.8 m (at 184), canopy map -8.9 m (at 236) | stol-takeoff: short-field take-off: the normal run (226 m at 1.25 Vs) does not fit the 186 m it may use - full flap, full power on the brakes, off at 27.5 m/s (1.1 Vs), 141 m of run
+  BAD DC-3 w9 x4: [-hdg (down 0.0 %)] plenty k 1.4 Vr 46.4 | not airborne | ABORT | rejected-takeoff: will not reach Vr: 1.98 m/s^2 needs 479 m more, 1408 m left
+  BAD Cub w15 mid-strip hold: backtrack no, rolled with 337 m ahead | [-hdg (down 1.6 %)] normal k 1.25 Vr 19.3 | not airborne | ABORT | rejected-takeoff: will not reach Vr: 1.42 m/s^2 needs 87 m more, 294 m left
+  FAIL Cub w4 x4: B. the height fell 0.3 m at -6.9 m, 0.6 s after the lift-off
+  FAIL Beaver w8 x4: A. touched again 0.8 s after the lift-off at 34.8 m/s
+  FAIL Beaver w8 x4: B. the height fell 0.31 m at 0.2 m, 0.8 s after the lift-off
+  FAIL Twin Otter mn_strip x4: B. the height fell 0.32 m at 59 m, 8.5 s after the lift-off
+  FAIL Twin Otter mn_strip x4: C. levelled off at 38.1 m, 10.1 s after the lift-off (under 0.5 m in 4 s)
+  FAIL DC-3 w9 x4: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 1.98 m/s^2 needs 479 m more, 1408 m left
+  FAIL Cub w15 mid-strip hold: F. rolled with 337 m ahead and never lifted off (no backtrack) - ABORT rejected-takeoff: will not reach Vr: 1.42 m/s^2 needs 87 m more, 294 m left
+(300 s) [shard 17/24]
+GATE LIFTOFF: FAIL (7)
+SHARD 17/24: 8 of 191 heavy jobs
