@@ -1,1 +1,1 @@
-RUNNING deform-quietcut (* A0 REDS) on WORKER-4 since 19:03Z, alone
+RUNNING deform-quietcut on WORKER-4, 19:04Z; steps so far in out/steps.txt
