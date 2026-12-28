@@ -1,7 +1,8 @@
-RUNNING rockprobe1
+DONE (reds: read against master d33acdc92a's base) rockprobe1
 JOB rockprobe1
 HEAD d3168cca3ef98f059b4d59d1f3d0d15a03644488
 node v22.24.0 nproc 4 start 2026-12-28T02:00:49Z
+end 2026-12-28T04:03:39Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -58,6 +59,7 @@ TERRAINMATCH | exit 1 | 625 s | GATE TERRAINMATCH: FAIL;
 TREEWALK | exit 0 | 366 s | GATE TREEWALK: PASS;
 UILAYER | exit 0 | 2 s | GATE UILAYER: PASS;
 WATER | exit 0 | 7 s | GATE WATER: PASS;
+TREECRASH | exit 1 | 1260 s | GATE TREECRASH: PASS;GATE TREECRASH: FAIL;GATE TREECRASH: FAIL;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
@@ -82,3 +84,6 @@ TERRAINMATCH |   FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement
 TERRAINMATCH |   FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3836142 (patch 455536, pavement 3372414, tier 8192))
 TERRAINMATCH |   FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4386674 (patch 1250512, pavement 3127970, tier 8192))
 TERRAINMATCH |   FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4668478 (patch 1287872, pavement 3372414, tier 8192))
+TREECRASH |   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+TREECRASH |   FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+TREECRASH |   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
