@@ -1,0 +1,7 @@
+JOB deform-armwhy (* Deform, sent by * A0 REDS): ref claude/scratch-deform-armwhy = 528bd4e08965cb089215ba73c43c12fb8a29df0d; git rev-parse HEAD in its own worktree before the run: 528bd4e08965cb089215ba73c43c12fb8a29df0d
+cmd: bash ci_tools/deform-ws681a/run_why.sh (from the worktree root; its build is testing only, never committed)
+results: ci/deform-armwhy/ (WORKER-5's owner's rule: ci/<id>/), copied from the tree's ci/deform-ws681a/
+origin/master (fetched when the job started; used only if run.sh names it): d33acdc92add8539aa7f694afcf668b2d31b4bf0
+start 2026-12-28T03:16:29Z; RUNNING
+nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
+OOM kills since start: none
