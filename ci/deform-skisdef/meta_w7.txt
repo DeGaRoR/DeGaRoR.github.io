@@ -1,1 +1,2 @@
 job deform-skisdef (* A0 REDS); ref 180066788535313c4d7924a338f866f3793e514b (claude/scratch-deform-skisdef); fresh detached worktree, HEAD checked; from the repo root in a fresh login shell: bash ci_tools/deform-skisdef/run.sh (read first, node only); WORKER-7 start 2026-12-28T10:57:53Z
+run.sh rc 0 end 2026-12-28T10:58:25Z; HEAD after 180066788535313c4d7924a338f866f3793e514b; tracked files changed after: 0; OOM kills during 0

@@ -1,0 +1,4 @@
+{"file":"tools/fixtures/build_v7_ultralight_2026-09-05.json","floats":false,"def":"9a67892f120b","len":172801,"lump":26}
+{"file":"tools/fixtures/build_v7_ultralight_2026-09-05.json","floats":true,"def":"9a67892f120b","len":172801,"lump":26}
+{"file":"tools/fixtures/build_v7_ultralight_2026-09-05.json","floats":false,"def":"2c3738deac86","len":172761,"lump":16}
+{"file":"tools/fixtures/build_v7_ultralight_2026-09-05.json","floats":true,"def":"2c3738deac86","len":172761,"lump":16}
