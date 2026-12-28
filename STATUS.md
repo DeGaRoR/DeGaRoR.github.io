@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T21:33:41Z (UTC)
+- updated: 2026-12-28T21:56:05Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: liftoff-13s-d (A0: FIRST) beside liftoff-5's compare table + w14 trees. Then ws739-3, poseroll-3, savecyc-1 shard 4.
@@ -68,6 +68,7 @@
 - liftoff-13s-d (from * A0 REDS, FIRST) 3c0b662bb1, shards 18-23 of 24 -> ci/liftoff-13s-d-out/ on claude/ci-results-liftoff-13s-d, pushed after each shard. RUNNING since 20:3xZ BESIDE liftoff-5's last steps (liftoff-5 not stopped unasked; LIFTOFF has no wall-clock verdict). BUILD exit 0.
 
 ## Queue (in order)
+- t29b-6 (from * A0 REDS, the release count, HEAD OF THE QUEUE; must end by 06:30Z) 3da136bf97: bash ci/t29b/run.sh 6 "$PWD/out-t29b-6" -> ci/t29b-6-out/ on the shared claude/ci-results-t29b-count after every line (merge on reject, never force). SKIPPED-BROWSER: SOFTGPU. TIME NOTE: c28-6's lines 2-8 (the same gates) took 3.6 h here, so likely longer than ~3.2 h.
 - ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
 - poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
 - poselist-probe-2 (from * A0 REDS, for Garage; in poselist-probe-1's place; poseroll-3's before/after) 735c16cffc: node, pose_roll_probe --n 12,50,128 -> claude/ci-results-poselist-probe-2
