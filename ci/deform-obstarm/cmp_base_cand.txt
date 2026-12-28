@@ -1,0 +1,14 @@
+  DIFFER ls4_2026-11.json cert crashcar: y 850 / 3160, b 124 / 173, h 2389110c0643d439 / fe89ceac55668e05 | broken S0TL-S0TR,S0BR-S0TR,S0BL-S0TR,S0BR-S0TL,S1BL-S1BR,S1BL-S1TL / S0TL-S0TR,S0BR-S0TR,S0BL-S0TR,S0BR-S0TL,S1BL-S1BR,S1BL-S1TL | NOT the same up to the first break (f 11 / 19)
+  DIFFER spitfire_wip_2026-12-04.json raw crashcar: y 5043 / 4775, b 16 / 16, h ab1b461006d0e21b / 4912b85898b88ace | NOT the same up to the first break (f 11 / 11)
+  DIFFER spitfire_wip_2026-12-04.json cert crashcar: y 23612 / 26673, b 57 / 31, h 40caac4a8e12f249 / d71c66beaa0afa7e | broken MNTTL-CGE,MNTTR-CGE,MNTBL-CGE,MNTBR-CGE,MNTTL-ENGL,MNTBL-ENGL / MNTTL-CGE,MNTTR-CGE,MNTBL-CGE,MNTBR-CGE,MNTTL-ENGL,MNTBL-ENGL | NOT the same up to the first break (f 11 / 11)
+  DIFFER ruckus_2026-11-09.json cert nearcar: y 19 / 0, b 0 / 0, h 1f3128c875f09f8d / 30d9cb2fb3089811
+  DIFFER blue_plane_4_2026-12-20.json cert crashcar: y 22148 / 21872, b 79 / 79, h d5c002cffa4776c1 / 0760eedb5c40e8ce | NOT the same up to the first break (f 14 / 14)
+  armed stand: 485 / 485 frames over 88 rows
+  armed tilt: 1443 / 1443 frames over 88 rows
+  armed crash: 1632 / 1632 frames over 88 rows
+  armed nearcar: 19046 / 10982 frames over 88 rows
+  armed crashcar: 22624 / 18186 frames over 88 rows
+  armed dive: 292 / 292 frames over 3 rows
+  armed divecar: 4884 / 4752 frames over 3 rows
+rows 446 / 446 of 446, identical 441, differ 5, errors 0
+EQV: DIFFER

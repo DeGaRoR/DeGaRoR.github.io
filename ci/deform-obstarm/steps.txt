@@ -16,3 +16,9 @@ cand build rc 0 21:50:46 solver ea40bea9b0
   eqv mut 1/4 rc 0 22:55:25 24 lines
   eqv mut 0/4 rc 0 22:56:25 24 lines
   eqv mut 3/4 rc 0 23:01:59 23 lines
+  eqv mut 2/4 rc 0 23:03:23 24 lines
+cmp base/cand rc 1 EQV: DIFFER
+cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL)
+cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER)
+  base/cand: 4 differing rows outside nearcar
+  base/cand: 1 nearcar rows differ, 0 of them NOT a pure loss of yields

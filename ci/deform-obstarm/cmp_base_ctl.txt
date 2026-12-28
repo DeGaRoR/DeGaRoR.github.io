@@ -1,0 +1,9 @@
+  armed stand: 485 / 485 frames over 88 rows
+  armed tilt: 1443 / 1443 frames over 88 rows
+  armed crash: 1632 / 1632 frames over 88 rows
+  armed nearcar: 19046 / 19046 frames over 88 rows
+  armed crashcar: 22624 / 22624 frames over 88 rows
+  armed dive: 292 / 292 frames over 3 rows
+  armed divecar: 4884 / 4884 frames over 3 rows
+rows 446 / 446 of 446, identical 446, differ 0, errors 0
+EQV: IDENTICAL
