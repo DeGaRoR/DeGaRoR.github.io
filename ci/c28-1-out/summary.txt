@@ -46,3 +46,7 @@ GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&dama
 GATE DMGHEAL: PASS
 DMGHEAL   PASS   651.4 s
 == line 11 start 09:56:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+   line 11 exit 0 09:58:45
+GATE WATERDAMP: PASS
+WATERDAMP PASS   154.4 s
+== line 12 start 09:58:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS
