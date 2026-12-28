@@ -50,5 +50,6 @@ PILOT shard 1/3  DIFF line 38: A <   roll: pursuit 1.9 deg, 0 rudder reversals, 
 PILOTCANFLY  identical  (exit 0, PASS)
 SKIS  identical  (exit 0, PASS)
 STAND  identical  (exit 0, PASS)
+PILOT shard 2/3  identical  (exit 0, PASS)
 
 == L6 steer_ident, A2 vs B, --tier=all: PARTS,JOIN,PANELGEAR,GARAGEIDS (every line it printed)
