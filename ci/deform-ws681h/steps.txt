@@ -5,3 +5,4 @@ build H rc 0 03:56:49 solver 38cbed6f05ce6bb13df72f53d8d659ce2432f586
   careful base rc 0 04:01:33
   careful H rc 0 04:04:13
   referee done 04:12:06
+  det done 04:21:45
