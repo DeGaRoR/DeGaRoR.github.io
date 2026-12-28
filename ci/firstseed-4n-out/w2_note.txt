@@ -1,1 +1,7 @@
 -- WORKER-2: HEAD 392b4f1c1fc0d5ee745fb2f99c91d6d59135f38f (checked = 392b4f1c1fc0d5ee745fb2f99c91d6d59135f38f); run by passes (parts/pass.sh = the job's run.sh line for line, plus a skip of gates with a verdict row and no new gate after 5400 s in a pass, as one task here lasts at most 2 h); fresh env -i shell from the repo root; the build not committed; passes so far 2; 2026-12-28T16:39:31Z; OOM kills: 0
+-- WORKER-2 corrections and reading:
+   * My pass wrapper's skip test ("^<gate> | ") also matched the build step's own row "BUILD | exit 0", so pass 1 skipped the BUILD GATE. I ran it afterwards with a fixed copy (parts/pass_fixed.sh: a gate counts as run only with a gate row "<g> | exit N | T s | ..."), in a fresh worktree at the same SHA, after the job's own build line again (row "BUILD-AGAIN ... | exit 0"): GATE BUILD: PASS. So BUILD ran last, not between BOATLAB and LIVERY.
+   * OPENORDER: NO VERDICT (cut): "[spawn error] ETIMEDOUT after 1800000 ms", run_gates' own 30-min cap (its child at about 6.6 GB, about 140% CPU, no output); "GATE OPENORDER: 40 rows" is its title line, not a verdict. Not rerun: the job's script does not ask for a longer run.
+   * JOINPARITY: GATE JOINPARITY: 1 FAIL - "no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js" (the same row as c28-b2's).
+   * UISMOKE: GATE UISMOKE: PASS (it threw on firstseed-2n and -3n).
+   * The other 34 gates and COMMITHYGIENE: PASS. 0 OOM kills.
