@@ -17,3 +17,7 @@ OPENORDER PASS  2675.4 s
 GATE DMGGEAR: FAIL
 DMGGEAR   FAIL  1146.7 s
 == line 4 start 08:20:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+   line 4 exit 0 08:35:50
+GATE FLOATCG: PASS
+FLOATCG   PASS   925.2 s
+== line 5 start 08:35:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STORESPOT
