@@ -45,6 +45,7 @@ METKIT | exit 0 | 40 s | GATE METKIT: PASS;
 MUDLADDER | exit 0 | 30 s | GATE MUDLADDER: PASS;
 WINCH | exit 0 | 204 s | GATE WINCH: PASS;
 DMGSCAR | exit 1 | 728 s | GATE DMGSCAR: FAIL (2 of 111);
+COMPSTEPS | exit 0 | 455 s | GATE COMPSTEPS: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
