@@ -1,0 +1,63 @@
+FLEX — deflection, torsion, softness and load margin.
+
+REALITY (handbook / static-test class figures, for comparison only):
+  strut-braced light aircraft, wing tip deflection    ~0.3-1 % of semispan at 1 g
+                                                      ~2-4 %  at 3.8 g limit load
+  glass sailplane (the bendiest certified thing)      ~4-6 %  at 1 g
+  GA wing torsional twist, root to tip, full aileron  ~1-2 deg
+  elastic strain limits: 4130 0.22 %  2024-T3 0.47 %  spruce 0.36 %  carbon 1.1 %  6061-T6 0.40 %
+
+GARAGE (generated — `lin` closes to an area, so softness and yield margin follow):
+  GEN 4130 tube + fabric semispan 5.00 m
+    tip deflection      0.28 % of semispan at 1 g      1.29 % at 3.8 g (EXTRAP)   slope   0.36 %/g   (n measured to 1.4)
+    cruise hold         0.28 % at n=0.98   peak-to-peak 0.02 %   twist 0.14 deg
+    torsion (static)    0.20 deg @200 N.m     0.40 @400   doubling 1.98x  linear
+    torsion (flight)    0.07 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.50 kN   peak strain   0.53 %   A 0.74 cm2   soft x  19 (x11..x149)   load/yield   10.3 %
+    gear     peak load     0.12 kN   peak strain   0.52 %   A 1.34 cm2   soft x 806 (x528..x3384)   load/yield    0.2 %
+    tail     peak load     0.72 kN   peak strain   0.51 %   A 0.16 cm2   soft x  16 (x5..x335)   load/yield    9.9 %
+    wing     peak load     4.12 kN   peak strain   0.16 %   A 0.79 cm2   soft x   3 (x1..x43)   load/yield   11.3 %
+    wire     peak load     2.91 kN   peak strain   0.17 %   A 0.20 cm2   soft x   2 (x2..x2)   load/yield   31.1 %
+  GEN carbon + epoxy     semispan 5.00 m
+    tip deflection      0.27 % of semispan at 1 g      0.97 % at 3.8 g (EXTRAP)   slope   0.25 %/g   (n measured to 1.3)
+    cruise hold         0.25 % at n=0.98   peak-to-peak 0.00 %   twist 0.05 deg
+    torsion (static)   -1.13 deg @200 N.m    -2.38 @400   doubling 2.11x  linear
+    torsion (flight)    0.06 deg root->tip under full aileron   (CONFOUNDED by any departure — read the static row)
+    fus      peak load     3.29 kN   peak strain   0.70 %   A 1.10 cm2   soft x  25 (x12..x205)   load/yield    2.0 %
+    gear     peak load     0.19 kN   peak strain   0.21 %   A 2.45 cm2   soft x 377 (x245..x1571)   load/yield    0.1 %
+    tail     peak load     0.51 kN   peak strain   0.33 %   A 0.26 cm2   soft x  10 (x3..x213)   load/yield    1.3 %
+    wing     peak load     4.05 kN   peak strain   0.10 %   A 1.29 cm2   soft x   1 (x0..x27)   load/yield    2.1 %
+    wire     peak load     0.55 kN   peak strain   0.04 %   A 0.26 cm2   soft x   2 (x2..x2)   load/yield    1.4 %
+  GEN poles + ripstop: never reached cruise
+  softShell: does not reach cruise, as built: the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+GARAGE MATRIX — static structure across the configuration space.
+  torsion deg @200 / @400 N.m antisymmetric tip couple; doubling < 1.80x = near a mechanism.
+  bend = tip rise, % of semispan, under 2 kN DISTRIBUTED over the stations.
+  stock                    semi  5.00 m  p3  tors   0.20 /   0.40  bend    0.1 %  doubling 1.98x
+  high cantilever          semi  5.00 m  p3  tors   0.40 /   0.82  bend    1.7 %  doubling 2.01x
+  low cantilever           semi  5.00 m  p3  tors   0.41 /   0.83  bend    1.7 %  doubling 1.99x
+  jodel crank              semi  5.00 m  p3  tors   0.23 /   0.47  bend    0.7 %  doubling 2.00x
+  c172ish hybrid           semi  5.00 m  p3  tors   0.36 /   0.72  bend    0.9 %  doubling 2.00x
+  strut panels 2           semi  6.50 m  p2  tors   0.30 /   0.60  bend    0.2 %  doubling 1.99x
+  cantilever span 14       semi  7.00 m  p3  tors   0.83 /   1.73  bend    2.0 %  doubling 2.08x
+  tubeFabric cantilever    semi  6.50 m  p3  tors   0.82 /   1.60  bend    1.9 %  doubling 1.95x
+  carbon cantilever        semi  6.50 m  p3  tors   0.72 /   1.42  bend    1.0 %  doubling 1.99x
+  softShell cantilever     semi  6.50 m  p3  tors  43.07 /  52.26  bend   39.4 %  doubling 1.21x
+  biplane I cantilever     semi  4.50 m  p3  tors   0.11 /   0.22  bend    0.8 %  doubling 2.01x
+  biplane flying wires only semi  4.50 m  p3  tors   0.10 /   0.20  bend    0.6 %  doubling 2.04x
+  12 of 12 configurations were stiff enough to need rating (the rest twist under 0.05 deg at 200 N.m) [shard 0/3].
+  softShell cantilever: folds, as built (39.4 %): the soft shell (the user 12 Nov: "it should crumble"; GATE ULTRALIGHT)
+  negative: 4 strut lower chords cut -> bend 90.6% (must exceed 8%)
+
+  ok    no garage configuration is near a mechanism
+  ok    every garage configuration built and measured
+  ok    a material built to fold folds (its cantilever over 8 %)
+  ok    no garage configuration folds in bending
+  ok    the bending net can catch the hinge (strut chords cut -> fold)
+  ok    every airframe reached cruise and was measured
+  ok    a material built to fold does not fly the stock airframe to cruise
+  ok    every measurement is finite
+  ok    no airframe diverged during the sweep
+  ok    instrument is deterministic
+GATE FLEX: PASS
+SHARD 0/3: 1 of 3 heavy jobs

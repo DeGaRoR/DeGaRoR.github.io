@@ -1,0 +1,23 @@
+GATE CARDCORPUS - 134 frozen plane files, format v10
+  ok     every listed file is there with its bytes, every .card is listed, nothing of master’s manifest is gone
+  ok     a frozen file of every format version 5..10 (absent by record: v6; unversioned/flat files: 2)
+  ok     every file opens through the game’s file door (cardRead)
+  ok     the door changes no value of a real file (the cleaner is for hostile files)
+  ok     every file builds (genNormaliseSpec + buildGen) without a throw
+  ok     every built mass is a finite positive number
+  ok     every file has a pinned fingerprint
+  ok     every file keeps its fingerprint (version landed, planes, engines, gear, material, span, area, the migrated rows, unknown parts)
+  info   slowest file through door + build: 1572 ms
+  chain  v10 birdman.card: loads, v10, 386 kg (16.8 s)
+  chain  v7 build_v7_twin_2026-09-04.card: loads, v10, 403 kg (12.0 s)
+  chain  v8 composite_jodel_2026-10-07.card: loads, v10, 490 kg (24.8 s)
+  chain  v5 build_v5_2026-08-30.card: loads, v10, 758 kg (15.0 s)
+  chain  vnull build_v8_drawn-tail_2026-09-08.card: loads, v10, 513 kg (13.4 s)
+  chain  v9 build_v9_stock_2026-09-15.card: loads, v10, 513 kg (13.5 s)
+  ok     the page’s own load chain (_load_build.js) opens one file of each stated version (6)
+  selftest the v5 -> v6 migrator removed (2 v5 files): red (ok)
+  selftest a listed file deleted: red (ok)
+  selftest a byte changed: red (ok)
+  selftest an unlisted file: red (ok)
+  selftest an entry master lists, dropped here: red (ok)
+GATE CARDCORPUS: PASS
