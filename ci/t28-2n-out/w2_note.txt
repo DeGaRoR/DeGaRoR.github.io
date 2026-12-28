@@ -1,0 +1,1 @@
+-- WORKER-2: HEAD 46c9a1df58585df40b4d16024318e760f7163aee (checked = 46c9a1df58585df40b4d16024318e760f7163aee); fresh env -i shell from the worktree root; no build; end 2026-12-28T11:23:37Z; OOM kills: 0
