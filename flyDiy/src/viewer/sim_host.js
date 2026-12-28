@@ -109,7 +109,32 @@ function simHostProbe(world, pts, t, H, opts) {
       s: world.surface ? P(world.surface(q[0], q[2])) : null, wh: world.waterH ? world.waterH(q[0], q[2]) : null,
       tr: world.treesNear ? world.treesNear(q[0], q[2], near).length : null,
       ob: world.obstacles ? world.obstacles.near(q[0], q[2], near).slice() : null })),
+    stand: opts && opts.stand && H && H.sim ? simHostStand(world, H) : null,
   };
+}
+// STAND-PROBE (WS-768, * Engines · heat 28 Dec; A0: what does the worker's sim pay standing at w8?) - only when the probe asks
+// opts.stand (off by default: nothing is read otherwise). The sim's last frame: the obstacles in reach and the trunk pairs (either
+// arms the damage layer: careful substeps), the ground reads, the ceiling's cells, the damage counts; the world's terrain memo and
+// raster tiles; and every obstacle and trunk within 25 m of the CG, nearest first, with its tag. Counts since the last stand probe
+// are the caller's difference (armedN, memo, tiles only grow)
+function simHostStand(world, H) {
+  const sim = H.sim, o = sim.out || {}, cg = sim.cgPos ? sim.cgPos() : [sim.p[0], sim.p[1], sim.p[2]];
+  const dmg = sim.damage ? sim.damage() : null, memo = world.terrainMemo ? world.terrainMemo() : null;
+  const R = world.premises && world.premises.overlay && world.premises.overlay.raster;
+  const near = [], OB = world.obstacles;
+  if (OB && OB.list) for (const r of OB.list()) {
+    const d = Math.hypot(r.x - cg[0], r.z - cg[2]);
+    if (d < 25 + ((r.shape && r.shape.xr) || 0)) near.push({ id: r.id, tag: r.tag || null, d: +d.toFixed(1), reach: r.shape ? +(r.shape.xr + 15).toFixed(1) : null, top: r.shape ? +(r.y0 + r.shape.top).toFixed(1) : null });
+  }
+  near.sort((a, b) => a.d - b.d);
+  let trunks = 0, trunkMin = Infinity;
+  const TL = world.treeHits && world.treeHits.list;
+  if (TL) for (const S of TL) { const A = S.arr; if (!A) continue; for (let j = 0; j + 4 < A.length; j += 5) { const d = Math.hypot(A[j] - cg[0], A[j+1] - cg[2]) - A[j+3]; if (d < 25) { trunks++; if (d < trunkMin) trunkMin = d; } } }
+  return { steps: H.steps, cg: cg.map(v => +v.toFixed(2)), obstN: o.obstN != null ? o.obstN : null, tkPairs: o.tkPairs != null ? o.tkPairs : null,
+           gndSampled: o.gndSampled || 0, gndSkipped: o.gndSkipped || 0, gcCells: o.gcCells != null ? o.gcCells : null,
+           dmg: dmg ? { armedN: dmg.armedN, guardN: dmg.guardN, yields: dmg.yields, breaks: dmg.breaks } : null,
+           memo: memo ? { hits: memo.hits, misses: memo.misses, wearReads: memo.wearReads } : null,
+           tiles: R && R.on ? R.tiles : null, obstacles: near.slice(0, 12), trunks25: trunks, trunkNearest: Number.isFinite(trunkMin) ? +trunkMin.toFixed(1) : null };
 }
 // the core names the worker's Blob picks out of the imported bundle
 const SIM_HOST_CORE = ['ISLAND_GEN', 'makeWorld', 'buildGen', 'makeSim', 'makePilot', 'PILOT_STYLES',
