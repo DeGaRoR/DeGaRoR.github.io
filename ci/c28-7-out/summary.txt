@@ -162,3 +162,36 @@ CONTRACTS PASS    30.4 s
 PRICE     PASS    15.9 s
 STRIPGROUND PASS     4.9 s
 == line 15 start 10:27:42: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CGBAND,REALREFS,GEO,WIRES,CARDESC,NAVAID,NODUMMY,PACE,SWAY,REFBLOCK,EVENWAIT,WORKSHOP
+   line 15 exit 0 10:27:48
+GATE EVENWAIT: PASS
+GATE PACE: PASS
+GATE SWAY: PASS
+GATE NAVAID: PASS
+GATE WORKSHOP: PASS
+GATE REALREFS: PASS
+GATE GEO: PASS
+GATE CARDESC - a card’s text is text
+GATE CARDESC: PASS
+GATE CGBAND: PASS
+GATE WIRES: PASS
+GATE REFBLOCK: PASS
+GATE NODUMMY: PASS
+EVENWAIT  PASS     0.1 s
+PACE      PASS     0.2 s
+SWAY      PASS     0.1 s
+NAVAID    PASS     0.4 s
+WORKSHOP  PASS     0.1 s
+REALREFS  PASS     3.1 s
+GEO       PASS     1.0 s
+CARDESC   PASS     0.7 s
+CGBAND    PASS     1.7 s
+WIRES     PASS     0.8 s
+REFBLOCK  PASS     0.2 s
+NODUMMY   PASS     0.3 s
+== line 16 start 10:27:48: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CAGEFIT,WS156
+   line 16 exit 0 10:27:48
+GATE CAGEFIT: PASS
+GATE WS156: PASS
+CAGEFIT   PASS     0.1 s
+WS156     PASS     0.2 s
+== line 17 start 10:27:48: for n in 131 53 6 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
