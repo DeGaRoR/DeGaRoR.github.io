@@ -1308,6 +1308,7 @@ const WATER = (() => {
     // index. Built again when anything is added or taken away (Object3D add / remove, the scene's own count) and every keepEvery captures; past keepThrash
     // builds in 32 captures the walk comes back for 300. keepCheck: the walk run after the list, the culled set and the entries compared (keepBad).
     // ON BY DEFAULT (no look change: the same culled set and the same draws); ?mirkeep=0 = before
+    plainG: true, plainN: 0, plainSw: 0,   // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec; render_world mirTwin; ?mirplain=0 = before): a ground mesh wears its plain twin for the capture
     keep: true, keepEvery: 120, keepThrash: 8, keepB: 0, keepN: 0, keepOff: 0, keepCheck: false, keepBad: 0, keepLast: null,
     // MIRROR CUT (WS-575, A0 24 Dec: Perf Lead read the mirror at 15-22 ms of CPU a frame on the 3080, Cessna floats taxiing; the user rules the mirror refreshes
     // EVERY frame, so the capture's own draw list is the lever). ON BY DEFAULT - THE USER, 25 Dec 00:1x, after the stills: 'get rid of the plant's reflections for now,
@@ -1335,6 +1336,7 @@ const WATER = (() => {
     MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    MIR.plainG = !/[?&]mirplain=0(?:&|$)/.test(S);   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
     MIR.keep = !/[?&]mirkeep=0(?:&|$)/.test(S); MIR.keepCheck = /[?&]mirkeep=check(?:&|$)/.test(S);   // THE KEPT LIST (cut (a), mirrorCull)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
     // resolution): MIRROR PARTS draws a capture over 2..5 frames, the aeroplane in it - a stale copy under the hull's fresh one (hullRender, every frame),
@@ -1919,6 +1921,7 @@ const WATER = (() => {
       L = RB.all ? RB.all.map(cone) : [cone(R)]; }
     // THE AEROPLANE'S PARTS are never frustum-culled by three (their skins move): here each is judged by its own sphere + 4 m, so an aeroplane that
     // no pond can show costs the capture nothing (112 draws). Without a cone (a river, the sea) they all stay, as before
+    const GP = MIR.plainG && scene.userData && typeof scene.userData.groundMirPlain === 'function' ? scene.userData.groundMirPlain : null; if (GP) MIR.plainN++;   // (THE MIRROR'S PLAIN GROUND)
     const craftOn = !!((L && MIR.perLake) || MIR.cut), KP = MIR.keep && MIR.flat && MIR.matOnce && !(MIR.keepOff > 0 && MIR.keepOff--) ? keepList(scene) : null;   // (THE KEPT LIST: the aeroplane's mark kept with it)
     const CRAFT = craftOn && (!KP || MIR.keepCheck) ? new Set() : null;   // (MIRROR CUT: the aeroplane's parts get a size test, below)
     if (CRAFT) for (const c of scene.children) if (/^craft/.test(c.name || '')) c.traverse(o => { if (o.isMesh) CRAFT.add(o); });
@@ -1927,6 +1930,7 @@ const WATER = (() => {
     // regexes kept per mesh (MIR_KIND, again when the name changes) and no Math.hypot: the culled set is unchanged)
     const visit = (o, K, own0) => { if (MIR.matOnce && (o.isMesh || o.isPoints || o.isLine || o.isSprite) && !MIR_SEEN.has(o)) { MIR_SEEN.add(o); o.updateWorldMatrix(true, false); }   // (MATRIX ONCE, below)
       if (!o.isMesh || !o.layers.mask) return; N[0]++;
+      if (GP && !Array.isArray(o.material)) { const tw = GP(o.material); if (tw) { SWAPPED.push(o, o.material, o.receiveShadow); o.material = tw; o.receiveShadow = false; MIR.plainSw++; } }   // (THE MIRROR'S PLAIN GROUND)
       if (!K) K = mirKind(o); else if (K.n !== o.name) Object.assign(K, mirKindOf(o));   // (THE KEPT LIST hands its own K: the same object as MIR_KIND's)
       if (K.flat) return out(o, 1);
       if (MIR.cut && K.cut) return out(o, 4);   // (MIRROR CUT)
@@ -1951,7 +1955,9 @@ const WATER = (() => {
     MIR.cullMs = performance.now() - t0;
     return R;
   }
-  function mirrorUncull() { for (let i = 0; i < CULLED.length; i += 2) CULLED[i].layers.mask = CULLED[i + 1]; CULLED.length = 0; }
+  function mirrorUncull() { for (let i = 0; i < CULLED.length; i += 2) CULLED[i].layers.mask = CULLED[i + 1]; CULLED.length = 0;
+    for (let i = 0; i < SWAPPED.length; i += 3) { SWAPPED[i].material = SWAPPED[i + 1]; SWAPPED[i].receiveShadow = SWAPPED[i + 2]; } SWAPPED.length = 0; }   // (THE MIRROR'S PLAIN GROUND: the frame's own materials back)
+  const SWAPPED = [];
   // MIRROR FLAT LIST (WS-575): flatWalk(o, visit, L, inE) - traverseVisible's own walk (the node, then its children, a hidden one and all under it skipped),
   // visit() on each node as before; and the list of what three's walk would start a draw at (its projectObject): an outermost mesh / points / line / sprite on
   // the layers L AFTER the cull had its say (a culled one is no entry: its children are walked for their own), a light, an LOD (three switches it for the mirror's

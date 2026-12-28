@@ -39,8 +39,8 @@ console.log('GATE LAKEBED');
 
 // ---- 1. the cut is gone ----------------------------------------------------------------------------------------
 {
-  const hook = lift(RW, '      const islandGroundHookFor = (side, rock) => sh => {', '      islandGroundHook = islandGroundHookFor(-1, true);');
-  ok(!!hook, '1 the island ground hook found (islandGroundHookFor(side, rock): no `dry` twin)');
+  const hook = lift(RW, '      const islandGroundHookFor = (side, rock, mir) => sh => {', '      islandGroundHook = islandGroundHookFor(-1, true);');   // (mir: THE MIRROR'S PLAIN GROUND, water 28 Dec - the plain text, the same hook)
+  ok(!!hook, '1 the island ground hook found (islandGroundHookFor(side, rock, mir): no `dry` twin)');
   if (hook) {
     const disc = (hook.match(/discard/g) || []).length;
     ok(!/lsd\s*>\s*[0-9.]+\)\s*discard/.test(hook) && !/gLake\([^)]*\)[^;]*discard/.test(hook), '1 no ground program discards for the lake field');

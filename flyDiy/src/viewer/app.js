@@ -25742,6 +25742,10 @@
       // B9: the rock map's sprites (rock_map.js warm: its own scene and target; they first draw in flight)
       const RM = WF.ground && WF.ground.rockMap ? WF.ground.rockMap() : null;
       if (RM && RM.warm) { try { const w = RM.warm(); if (w) jobs.push(pass(w.scene, w.target).catch(e => console.warn('rock map compile:', e && e.message))); } catch (e) {} }
+      // THE MIRROR'S PLAIN GROUND (render_world mirTwin; water.js swaps them in for its capture): the twins' stand-ins, lit by the world's lights
+      // into a target as the capture is - linked here, never in the frame the mirror first comes on
+      try { const GW = sc.userData && sc.userData.groundWarm ? sc.userData.groundWarm().filter(e => /:mir$/.test(e.name)) : [];
+        if (GW.length) { const g = new THREE.Group(); for (const e of GW) g.add(e.mesh); jobs.push(D(() => pass(g, aa && aa.target ? aa.target() : PLAIN_RT(), sc, false)).catch(e => console.warn('mirror ground compile:', e && e.message))); } } catch (e) {}
     }
     // G584: THE PASSES OUTSIDE THE SCENE - the resolve's blit, the post chain, the clouds' bake / march / shadow:
     // full-screen quads in scenes of their own that compileAsync(scene) never meets; each module lists its own

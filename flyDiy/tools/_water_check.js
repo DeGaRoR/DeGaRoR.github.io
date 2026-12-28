@@ -393,6 +393,23 @@ console.log('\n3. THE LAWS');
           && /if \(HULL\.seenSkip && hullUnseen\(waterY\)\)/.test(hr) && hr.indexOf('hullClip(camera, waterY, size') < hr.indexOf('mc.setViewOffset(size.x, size.y, x0, y0, x1 - x0, y1 - y0)')
           && /if \(huv\.x > 0\.0 && huv\.x < 1\.0 && huv\.y > 0\.0 && huv\.y < 1\.0\)/.test(w),
           'hull where water is drawn (WS-730): ON by default (?hullclip=0 = before; ?hullseen=1 off); a full-frame rectangle over a pond below is cut to ' + JSON.stringify(full) + ' (the pond + the ripples\' margin), one above the horizon and one at another level get none (no capture), one inside the pond stays whole; the cut comes before the view offset and the target; the shader reads it only inside'); }
+      // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec, the user: "plain ground first ... the existing plain ground shader"): each drawn ground material has a
+      // twin made with it (render_world mirTwin: the same hook with the splat and the inspection out = the plain text, keyed as the plain state keys it,
+      // never in the scene, linked at load with the world's lights: app.js compileDepthVariants), swapped in for the capture only (mirrorCull's visit,
+      // unshadowed) and put back in mirrorUncull (the capture's finally). ?mirplain=0 = before
+      { const rw = src('src/viewer/render_world.js'), ap = src('src/viewer/app.js'), mp = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function mirrorOff('));
+        const twins = (rw.match(/mirTwin\((gMat|FINE\.mat|oMat|m), '(island-ring|island-fine|island-outer)'/g) || []).length;
+        verdict(W.mirror.plainG === true && /MIR\.plainG = !\/\[\?&\]mirplain=0\(\?:&\|\$\)\/\.test\(S\)/.test(w)
+          && /const GP = MIR\.plainG && scene\.userData && typeof scene\.userData\.groundMirPlain === 'function' \? scene\.userData\.groundMirPlain : null;/.test(w)
+          && /if \(GP && !Array\.isArray\(o\.material\)\) \{ const tw = GP\(o\.material\); if \(tw\) \{ SWAPPED\.push\(o, o\.material, o\.receiveShadow\); o\.material = tw; o\.receiveShadow = false;/.test(w)
+          && /for \(let i = 0; i < SWAPPED\.length; i \+= 3\) \{ SWAPPED\[i\]\.material = SWAPPED\[i \+ 1\]; SWAPPED\[i\]\.receiveShadow = SWAPPED\[i \+ 2\]; \} SWAPPED\.length = 0;/.test(w)
+          && /finally \{[^}]*mirrorUncull\(\);/.test(mp)
+          && /const SP = SPL && !mir && !SPL\.api\.plain\(\) \? SPL : null;/.test(rw) && /const full = !mir && groundFull\(\);/.test(rw)
+          && /groundMirKey = base => \(\) => \(GROUND_DISC_SHARED && \(base === 'island-ring' \|\| base === 'island-fine'\) \? 'island-disc-shared' : base\) \+ ':plain' \+ \(SPL && SPL\.api\.stripKey \? SPL\.api\.stripKey\(\) : ''\);/.test(rw)
+          && twins === 5 && /if \(attrs\) groundWarm\(base \+ ':mir', \(\) => c, attrs, false\)/.test(rw) && /m\.receiveShadow = e\.rs;/.test(rw)
+          && /c\.groundCacheRole = 'mirror-plain'/.test(rw) && /scene\.userData\.groundMirPlain = groundMirPlain;/.test(rw)
+          && /filter\(e => \/:mir\$\/\.test\(e\.name\)\)/.test(ap) && /jobs\.push\(D\(\(\) => pass\(g, aa && aa\.target \? aa\.target\(\) : PLAIN_RT\(\), sc, false\)\)/.test(ap),
+          'the mirror\'s plain ground: ON by default (?mirplain=0 = before); ' + twins + ' twins made with their ground materials (the ring, the fine tiles and their tier, the outer ring twice), the plain text keyed as the plain state keys it, linked at load unshadowed with the world\'s lights; a ground mesh wears its twin for the capture alone and gets its own back in the capture\'s finally'); }
       // MIRROR CUT (WS-575, A0 24 Dec; Perf Lead: the mirror at 15-22 ms CPU a frame on the 3080, Cessna floats taxiing; the mirror stays every frame): a LOOK CHANGE,
       // ON BY DEFAULT (THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI ... priority to smoothness'). ?mircut=1: the small things (animals, life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover
       // ring and the grass, anything under cutPx and the aeroplane's parts under cutCraftPx out of the capture; ?mircut=2 keeps the cover and the grass (= the menu's

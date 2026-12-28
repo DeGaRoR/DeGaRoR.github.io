@@ -2734,14 +2734,27 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const gU = {}; groundU = gU;
     let classWeights = () => false;   // the class weight textures on demand (AS1, G906; set below on an island)
     let islandGroundHook = null, islandGroundHook0 = null, islandGroundHookOuter = null, islandGroundHookFine = null, SPL = null;
+    let islandGroundHookM = null, islandGroundHookOuterM = null, islandGroundHookFineM = null;   // (THE MIRROR'S PLAIN GROUND, below)
     // the island ground's materials (and the premises patch's clones of them: render_premises matOwn) - re-keyed together
     // when the production / full line is crossed (groundSync, G1311); groundKey: a material's program key on that line
     const GROUND_FAMILY = new Set();
     // Experimental, visual-preserving A/B: share the expensive near/fine
     // fragment program; their morph/discard choice becomes a material uniform.
     let GROUND_DISC_SHARED = typeof location !== 'undefined' && /[?&]groundshare=1(&|$)/.test(location.search);
-    let groundSync = () => {}, groundFullNow = false, groundKey = base => () => base;
+    let groundSync = () => {}, groundFullNow = false, groundKey = base => () => base, groundMirKey = base => () => base + ':plain';
     const islandKeyed = (m, base) => { m.customProgramCacheKey = groundKey(base); m.groundFamily = GROUND_FAMILY; GROUND_FAMILY.add(m); return m; };
+    // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec, the user: "plain ground first ... Can't we just use the existing plain ground shader?"; the water's
+    // reflection only, ?mirplain=0 in water.js = before): each DRAWN ground material has a twin, made with it - the same material, the same hook with
+    // the splat and the inspection out (the existing PLAIN ground's text, G1521), keyed as the plain state keys that text (so a plain page shares its
+    // programs, three links one), linked at load with the family's stand-ins (groundWarm, unshadowed: the capture draws the ground without shadow
+    // lookups). The mirror swaps a ground mesh's material for its twin during its capture only (water.js mirrorCull; groundMirPlain(m) below)
+    const MIR_PLAIN = new WeakMap();
+    const mirTwin = (m, base, hook, attrs) => { if (!hook || !m) return null; const c = m.clone(); c.onBeforeCompile = hook; c.customProgramCacheKey = groundMirKey(base);
+      c.userData = { progOwner: ((m.userData && m.userData.progOwner) || base) + ' (the mirror\'s plain twin)' }; c.groundFamily = GROUND_FAMILY; GROUND_FAMILY.add(c); c.groundCacheRole = 'mirror-plain'; MIR_PLAIN.set(m, c);   // (the role: never paired by ?groundcache=1's renderer)
+     
+      if (attrs) groundWarm(base + ':mir', () => c, attrs, false); return c; };
+    const groundMirPlain = m => { const c = m && MIR_PLAIN.get(m); if (!c) return null;   // (the original's picture and colour followed: a texture swapped in later)
+      if (c.map !== m.map) { if (!c.map !== !m.map) c.needsUpdate = true; c.map = m.map; } if (c.color && m.color && !c.color.equals(m.color)) c.color.copy(m.color); return c; };
     // PERF-WORLDBUILD (23 Nov 2026, for PERF-LEAD's ?groundfirst=1): THE GROUND FAMILY'S STAND-INS. A host that links the
     // ground's programs early found only the ring: the fine tiles and the contact tier are built by the frames, the far
     // terrain's quadrants by its first cut - no mesh to hand to the compiler until the eye is there. groundWarm lists
@@ -2752,14 +2765,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // is the contact tier's copy of the fine material: the same key, so the fine tiles' program - three links it once.)
     // Nothing is made until a host asks.
     const GROUND_WARM = [], WARM_SIZE = { position: 3, normal: 3, uv: 2, aCoarse: 1, aCoarseN: 3 };
-    const groundWarm = (name, mat, attrs) => { GROUND_WARM.push({ name, mat, attrs, mesh: null }); };
+    const groundWarm = (name, mat, attrs, rs) => { GROUND_WARM.push({ name, mat, attrs, mesh: null, rs: rs !== false }); };   // (rs false: THE MIRROR'S PLAIN GROUND twins, drawn unshadowed)
     const groundWarmList = () => GROUND_WARM.map(e => {
       if (!e.mesh) {
         const g = new THREE.BufferGeometry();
         for (const a of e.attrs) g.setAttribute(a, new THREE.BufferAttribute(new Float32Array(3 * WARM_SIZE[a]), WARM_SIZE[a]));
         g.attributes.position.setXYZ(1, 1, 0, 0); g.attributes.position.setXYZ(2, 0, 0, 1);
         for (let i = 0; i < 3; i++) g.attributes.normal.setXYZ(i, 0, 1, 0);
-        const m = new THREE.Mesh(g, e.mat()); m.name = 'ground:warm:' + e.name; m.receiveShadow = true; m.frustumCulled = false;
+        const m = new THREE.Mesh(g, e.mat()); m.name = 'ground:warm:' + e.name; m.receiveShadow = e.rs; m.frustumCulled = false;
         e.mesh = m;
       }
       return { name: e.name, key: e.mesh.material.customProgramCacheKey(), material: e.mesh.material, mesh: e.mesh };
@@ -2938,11 +2951,13 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       groundFullNow = groundFull();
       if (SPL) SPL.api.onInspect = () => groundSync();
       groundKey = base => () => (GROUND_DISC_SHARED && (base === 'island-ring' || base === 'island-fine') ? 'island-disc-shared' : base) + (groundFull() ? ':full' : '') + (groundPlain() ? ':plain' : '') + groundStrip();
-      const islandGroundHookFor = (side, rock) => sh => {
-        const full = groundFull();
+      // (THE MIRROR'S PLAIN GROUND: the key the plain state gives the same text - never full, never lean, the measuring strips kept)
+      groundMirKey = base => () => (GROUND_DISC_SHARED && (base === 'island-ring' || base === 'island-fine') ? 'island-disc-shared' : base) + ':plain' + (SPL && SPL.api.stripKey ? SPL.api.stripKey() : '');
+      const islandGroundHookFor = (side, rock, mir) => sh => {   // (mir: THE MIRROR'S PLAIN GROUND - the plain text whatever the state)
+        const full = !mir && groundFull();
         const sharedDisc = GROUND_DISC_SHARED && side !== 0, fineVertex = side > 0 || sharedDisc;
         // G1521: the splat in this program, or not (the plain ground: none of its text, its arrays or its uniforms)
-        const SP = SPL && !SPL.api.plain() ? SPL : null;
+        const SP = SPL && !mir && !SPL.api.plain() ? SPL : null;
         // WS-216 (ground_v2.js): the GROUND v2 stage's text in the splat's place - its own helpers and call, no normal / roughness splice
         const V2T = !!(SP && SP.api.v2 && SP.api.v2() >= 0);
         const FARL = !!(SP && !V2T && !full && SP.api.farLight && SP.api.farLight());   // FAR-LIGHT (splat_ground): past the detail fade's end, v2's light text
@@ -3172,6 +3187,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       islandGroundHook0 = islandGroundHookFor(0, false);       // the twin (the premises patch: 15, no room)
       islandGroundHookOuter = islandGroundHookFor(0, true);    // the outer ring (15)
       islandGroundHookFine = islandGroundHookFor(1, true);     // the fine tiles
+      islandGroundHookM = islandGroundHookFor(-1, true, true); islandGroundHookOuterM = islandGroundHookFor(0, true, true); islandGroundHookFineM = islandGroundHookFor(1, true, true);   // (THE MIRROR'S PLAIN GROUND)
     }
     groundApi = {
       // Diagnostic A/B only; callers prepare the new programs under the normal
@@ -3205,7 +3221,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (u && gU[u]) gU[u].value = GROUND[k]; } classWeights(); groundSync(); pavSnow(); return groundApi.get(); },
       classWeights: () => !!(gU.uGW1 && gU.uGW1.value.image.width > 1),   // built yet? (AS1, G906: on demand)
       gpuTex: () => ({ list: gpuTex.map(([t]) => t), restore: gpuRestore }),   // the GPU-only island textures and their re-derive (GATE FRAMECOST reads it)
-      warm: () => groundWarmList(),   // PERF-WORLDBUILD: the family's stand-ins (groundWarm above), whole from the 'ground programs' step
+      warm: () => groundWarmList(), mirPlain: m => groundMirPlain(m),   // PERF-WORLDBUILD: the family's stand-ins (groundWarm above), whole from the 'ground programs' step
     };
     yield 'ground bake';
     if (islandTexFull && !islandGroundHook) islandTex = islandTexFull();   // PERF-MEM: no hook - the picture is what is drawn
@@ -3402,7 +3418,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     // the close grain is the analytic ground's; an island's ground is the live stack
     if (islandGroundHook) { gMat.onBeforeCompile = islandGroundHook; islandKeyed(gMat, 'island-ring'); rockGroundMat = gMat;
       gMatTwin.onBeforeCompile = islandGroundHook0; islandKeyed(gMatTwin, 'island-twin');   // (the hooks share one source text: the keys keep the programs apart)
-      groundWarm('island-ring', () => gMat, ['position', 'normal', 'uv']); }
+      groundWarm('island-ring', () => gMat, ['position', 'normal', 'uv']); mirTwin(gMat, 'island-ring', islandGroundHookM, ['position', 'normal', 'uv']); }
     else gMat.onBeforeCompile = sh => {
       if (typeof ATMO !== 'undefined') ATMO.inject(sh);   // S4: the aerial-perspective sampler (a hook of its own loses the prototype's)
       sh.uniforms.uDetail = { value: dtex };
@@ -3564,6 +3580,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       FINE.mat = new THREE.MeshStandardMaterial({ userData: { progOwner: 'terrain / island ground / fine ring' }, map: tex, roughness: 1, metalness: 0 });
       FINE.mat.onBeforeCompile = sh => { islandGroundHookFine(sh); sh.uniforms.uTier = TIER_U.fine; }; islandKeyed(FINE.mat, 'island-fine');   // (G2115: the tier's sink, its own)
       groundWarm('island-fine', () => FINE.mat, ['position', 'normal', 'uv', 'aCoarse', 'aCoarseN']);
+      mirTwin(FINE.mat, 'island-fine', sh => { islandGroundHookFineM(sh); sh.uniforms.uTier = TIER_U.fine; }, ['position', 'normal', 'uv', 'aCoarse', 'aCoarseN']);
       const SEG = 2 * INNER / 512, RP = geo.attributes.position, RN = geo.attributes.normal, RW = 513;
       // the ring's surface at (x, z): its own triangles (PlaneGeometry's a-b-d / b-c-d split, the
       // diagonal from (ix, iy+1) to (ix+1, iy)) and its own vertex normals, so the tile's rim is the ring
@@ -3646,7 +3663,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       let fineTierMat = null;
       const fineMatTier = () => { if (fineTierMat) return fineTierMat;
         const m = FINE.mat.clone(); m.onBeforeCompile = islandGroundHookFine; islandKeyed(m, 'island-fine');   // the fine program, the hook's own uTier (off)
-        m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1; return (fineTierMat = m); };      const Hf = (x, z) => world.terrainH(x, z) - groundSink(x, z);   // FINE.build's H
+        m.polygonOffset = true; m.polygonOffsetFactor = -1; m.polygonOffsetUnits = -1; mirTwin(m, 'island-fine', islandGroundHookFineM, null); return (fineTierMat = m); };   // (its twin: the fine twin's program)      const Hf = (x, z) => world.terrainH(x, z) - groundSink(x, z);   // FINE.build's H
       const fineUV = (x, z) => (islandUV ? islandUV(x, z) : [(x + INNER) / (2 * INNER), 1 - (z + INNER) / (2 * INNER)]);
       const modeAt = (cx, cz) => {
         const P = premisesR;
@@ -3714,12 +3731,14 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // under the inner ring's rim the leaves dip 1.5 m so the two never fight.
       const oMat = worldLambert({ userData: { progOwner: 'terrain / island ground / outer ring' }, map: outerTex });
       oMat.onBeforeCompile = islandGroundHook ? (sh => { canopyHook(sh); islandGroundHookOuter(sh); }) : canopyHook;
-      if (islandGroundHook) { islandKeyed(oMat, 'island-outer'); groundWarm('island-outer', () => oMat, ['position', 'normal', 'uv']); }
+      if (islandGroundHook) { islandKeyed(oMat, 'island-outer'); groundWarm('island-outer', () => oMat, ['position', 'normal', 'uv']);
+        mirTwin(oMat, 'island-outer', sh => { canopyHook(sh); islandGroundHookOuterM(sh); }, ['position', 'normal', 'uv']); }
       outerMatShared = oMat;
       // PERF-WORLDBUILD (23 Nov): the family is whole here - the ring, the fine tiles and this one. A host
       // that matches this label hands groundApi.warm()'s meshes (scene.userData.groundWarm(), the api is not out yet) to
       // its compiler, before the far terrain's first cut. This step does nothing itself.
       scene.userData.groundWarm = () => groundWarmList();
+      scene.userData.groundMirPlain = groundMirPlain;   // (THE MIRROR'S PLAIN GROUND: water.js reads it from the scene it captures)
       yield 'ground programs';
       outerUVShared = islandUV ? ((x, z) => islandUV(x, z)) : ((x, z) => [(x - BX0) / SIZE, 1 - (z - BZ0) / SIZE]);   // the far terrain's own law (patchOf)
       // (the lake-free twin, PERF 2026-09-23, is gone with the lake cut, G1335: one material, every quadrant one draw)
@@ -4094,7 +4113,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     } else { // outer ring: four coarse strips sharing one full-domain texture
       const oMat = worldLambert({ userData: { progOwner: 'terrain / island ground / outer ring' }, map: outerTex });
       oMat.onBeforeCompile = islandGroundHook ? (sh => { canopyHook(sh); islandGroundHookOuter(sh); }) : canopyHook;   // the far tier lives mostly out here
-      if (islandGroundHook) { islandKeyed(oMat, 'island-outer'); groundWarm('island-outer', () => oMat, ['position', 'normal', 'uv']); }
+      if (islandGroundHook) { islandKeyed(oMat, 'island-outer'); groundWarm('island-outer', () => oMat, ['position', 'normal', 'uv']);
+        mirTwin(oMat, 'island-outer', sh => { canopyHook(sh); islandGroundHookOuterM(sh); }, ['position', 'normal', 'uv']); }
       outerMatShared = oMat;
       const strip =(x0, z0, x1, z1, sx, sz) => {
         const g2 = new THREE.PlaneGeometry(x1 - x0, z1 - z0, sx, sz);
