@@ -12,6 +12,10 @@ const path = require('path'), fs = require('fs'), { performance } = require('per
 const [FDa, card, OUT, ...rest] = process.argv.slice(2), FD = path.resolve(FDa), T = path.join(FD, 'tools');
 const arg = k => { const x = rest.find(s => s.startsWith('--' + k + '=')); return x ? x.slice(k.length + 3) : null; };
 const AT = arg('at') || 'all', MODES = (arg('modes') || 'off,idle').split(','), NF = +(arg('frames') || 1200);
+// stand-2 (A0 28 Dec: w8 is a weather strip; the node world has no day): `--grounds=none,dry,firm,soft` = world.setGround's dev
+// override (the soil's water held for every reader; none = the weather's, here no day) - the weather strips' rung, so the ceiling's
+// wear margin and the worn relief the wheels read
+const GROUNDS = (arg('grounds') || 'none').split(',');
 const out = { card, frames: NF, modes: MODES, rows: [], err: null, worldMs: null };
 const q = (v, p) => { const s2 = v.slice().sort((x, y) => x - y); return s2.length ? +s2[Math.min(s2.length - 1, Math.floor(s2.length * p))].toFixed(2) : null; };
 const fnv = arrs => { let h = 0x811c9dc5 >>> 0; for (const arr of arrs) { const u = new Uint8Array(new Float64Array(arr).buffer); for (let i = 0; i < u.length; i++) { h ^= u[i]; h = Math.imul(h, 0x01000193) >>> 0; } } return ('0000000' + h.toString(16)).slice(-8); };
@@ -24,9 +28,11 @@ try {
   const memo = () => (typeof W.terrainMemo === 'function' ? W.terrainMemo().misses : 0);
   const tiles = () => { const R = W.premises && W.premises.raster; return R && R.on ? R.tiles : 0; };
   const list = AT === 'all' ? W.aerodromes : AT.split(',').map(id => W.aerodromes.find(a => a.id === id)).filter(Boolean);
-  for (const a of list) for (const mode of MODES) {
-    const row = { id: a.id, mode, stand: false, err: null };
+  for (const a of list) for (const mode of MODES) for (const gr of GROUNDS) {
+    const row = { id: a.id, mode, ground: gr, surf: (a.micro && a.micro.surface != null) ? a.micro.surface : a.surface, stand: false, err: null };
     try {
+      if (typeof W.setGround === 'function') W.setGround(gr === 'none' ? null : gr);
+      if (typeof W.groundMaxRect === 'function') { const c = 2, ceil = W.groundMaxRect(a.x - c, a.z - c, a.x + c, a.z + c); row.ceilOverGround = Number.isFinite(ceil) ? +(ceil - W.terrainH(a.x, a.z)).toFixed(3) : null; }
       const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
       const st = typeof C.siteOf === 'function' ? C.siteOf(a.id) : null, stand = st && st.stand ? st.stand : null;
       row.stand = !!stand;
@@ -50,6 +56,7 @@ try {
     out.rows.push(row);
     console.log(JSON.stringify(row));
   }
+  if (typeof W.setGround === 'function') W.setGround(null);
 } catch (e) { out.err = String(e && e.stack || e); }
 fs.writeFileSync(OUT, JSON.stringify(out));
 console.log('stand ' + card + (out.err ? ' ERROR ' + out.err.split('\n')[0] : ' | world ' + out.worldMs + ' ms | ' + out.rows.length + ' rows, ' + out.rows.filter(r => r.err).length + ' errors'));
