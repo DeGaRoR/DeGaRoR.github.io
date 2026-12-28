@@ -1,0 +1,4 @@
+HEAD e8a42032a1 parent 00b93f32f8
+build base rc 0 03:56:46 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build H rc 0 03:56:49 solver 38cbed6f05ce6bb13df72f53d8d659ce2432f586
+  the committed core is H's fresh build (sources clean)
