@@ -4,7 +4,7 @@ HEAD A2 c70926e36865f5f4ed4393fc841a8b03f01aaabb   (L6 only)
 HEAD B  d33acdc92add8539aa7f694afcf668b2d31b4bf0
 L1 (l1.log): [WORKER-5] exit 0 at 21:51:23Z 
 L2 (l2.log): [WORKER-5] exit 0 at 21:51:29Z 
-L3 (l3.log): 
+L3 (l3.log): [WORKER-5] exit 0 at 00:04:30Z 
 L4 (l4.log): (not yet)
 L5 (l5.log): (not yet)
 L6_BUILD_A2 (l6_build_A2.log): [WORKER-5] exit 0 at 21:53:05Z 
@@ -32,6 +32,8 @@ TAXICLEAR shard 3/4  identical  (exit 0, PASS)
 UNIFY shard 0/4  identical  (exit 1, FAIL)
 UNIFY shard 2/4  identical  (exit 0, PASS)
 UNIFY shard 1/4  identical  (exit 0, PASS)
+UNIFY shard 3/4  identical  (exit 0, PASS)
+steer_ident DONE: 17 identical, 0 diff, 1 only in one tree (18 lines)
 
 == L4 _steernew_check --shard=2/4: its GATE line and rows
 
