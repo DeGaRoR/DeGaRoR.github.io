@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T15:43:48Z (UTC)
+- updated: 2026-12-28T15:54:25Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: liftoff-5, then savecyc-1 shard 4.
@@ -66,9 +66,12 @@
 ## Running
 - liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z (~70 min).
 ## Queue (in order)
+- liftoff-7m (from * A0 REDS, for Pilot; replaces liftoff-6m) 6b944c83b3: build, --mine, ~3 min -> claude/ci-results-liftoff-7m
+- poseroll-1 (from * A0 REDS, for Garage; a measurement, node only) 102e47b660: build, node --check, a one-plane try, six planes, ~50-65 min -> claude/ci-results-poseroll-1 (if the try dies: push at once, go on)
 - savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4, ~5 h.
 
 ## Finished
+- liftoff-6m: DROPPED by REDS before it started (liftoff-7m in its place); nothing pushed for it.
 - savecyc-1-3: DONE 15:43Z -> claude/ci-results-savecyc-1-3 (a6fd2b4da). 18 cards = the paused run's 17 + trailer_hull_classic_pylon.json from sub-shard 33 of 36 (fus STABLE (0/-) | cowl -). The sub-shard's other 2 cards repeat the paused run's, the same classes in both runs. The full re-run STOPPED at 8 cards (REDS), kept as res_rerun2/.
 - liftoff-1, liftoff-3, liftoff-4: DROPPED by REDS (15:0x-15:2xZ) before they started - liftoff-5 runs in their place; nothing pushed for them.
 - destto-abba-2: DONE 11:4xZ -> claude/ci-results-destto-abba-2 (d85ee7368), run 2 of the job (see the Running note above on the live SHA: B = e1957d192a46e09f). A = RC f408d481e1, B = live e1957d192a. A: GATE DESTTO PASS twice (runs 1, 4); B: GATE DESTTO FAIL twice (runs 2, 3), both 'FAIL store:cub outside: took off (30 m up), no crash - t 300 s'. SIMCLOCK (measurements, not verdicts): A 572.8 sim s, 384.83 / 406.93 ms per sim s; B 726.0 sim s, 479.77 / 498.78 ms per sim s.
