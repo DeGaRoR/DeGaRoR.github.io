@@ -1,3 +1,4 @@
 job reds-na-1 (* A0 REDS, planes-noseanchor-1, branch side only; checkout -f before the build, never after); WORKER-4 own container, nproc 4, 15 GiB, alone; start 2026-12-28T02:02:40Z
 ref 02d9334d9f0eea902cc5353b957df58dbebbdca2 HEAD 02d9334d9f0eea902cc5353b957df58dbebbdca2 (checkout -f)
 each non-# line of list.txt run with bash from flyDiy/, in order; a gate with no GATE line (OOM, cut, throw) gets one run alone with --jobs=1 right after its line (tools/run_gates_long.js once it exists, else run_gates.js)
+end 2026-12-28T05:08:32Z; kernel kills 0
