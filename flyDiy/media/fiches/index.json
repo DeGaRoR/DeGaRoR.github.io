@@ -2928,12 +2928,12 @@
    }
   },
   "cand:dc3_2026-10.json": {
-   "name": "DC-3-alike",
+   "name": "DC-3",
    "file": "DC-3 (full size)",
    "listFile": "builds/candidates/dc3_2026-10.json",
    "listRow": "list:12",
    "data": {
-    "name": "DC-3-alike",
+    "name": "DC-3",
     "reg": "NC-5604",
     "dims": {
      "span": 29,
