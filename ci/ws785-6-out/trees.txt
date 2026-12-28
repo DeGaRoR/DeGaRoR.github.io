@@ -1,0 +1,13 @@
+sheet gammaClimb: Cub 13.0 %, DC-3 15.6 % (the pilot scores 0.8 x it; the charge starts past half of that)
+
+== way out heading 311 deg (runway 31): reqClimb 6.9 %, obstacle {"d":150,"h":47.3}, turn 0, farH 36.9
+  Cub climbing 13.0 %: the highest top stands -3.3 m below its climb line {"d":25,"c":0,"top":36.9,"line":40.2}
+    a clearing for no charge (5.2 %): 1 trees, 162-162 m past the end (the woodland's trees only; houses / props / the canopy map not counted)
+  DC-3 climbing 15.6 %: the highest top stands -3.9 m below its climb line {"d":25,"c":0,"top":36.9,"line":40.8}
+    a clearing for no charge (6.3 %): 1 trees, 162-162 m past the end (the woodland's trees only; houses / props / the canopy map not counted)
+
+== way out heading 131 deg (runway 13): reqClimb 3.0 %, obstacle {"d":150,"h":31.1}, turn 0, farH 26.6
+  Cub climbing 13.0 %: the highest top stands -3.3 m below its climb line {"d":25,"c":0,"top":26.6,"line":29.9}
+    a clearing for no charge (5.2 %): 0 trees (the woodland's trees only; houses / props / the canopy map not counted)
+  DC-3 climbing 15.6 %: the highest top stands -3.9 m below its climb line {"d":25,"c":0,"top":26.6,"line":30.5}
+    a clearing for no charge (6.3 %): 0 trees (the woodland's trees only; houses / props / the canopy map not counted)

@@ -1,2 +1,4 @@
 ws785-6 HEAD ca2c4ed655aa2f1c52ed1540ec0befc96e8adae2
 BUILD | exit 0
+TREES | exit 0
+DONE ws785-6
