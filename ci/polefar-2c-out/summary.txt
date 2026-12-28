@@ -1,0 +1,7 @@
+RUNNING polefar-2c
+JOB polefar-2c
+HEAD 46055ce5747f7f53f242661c7df02cfe9c006048
+node v22.23.5 nproc 4 start 2026-12-28T14:44:28Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
