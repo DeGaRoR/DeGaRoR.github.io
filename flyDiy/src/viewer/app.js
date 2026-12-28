@@ -7378,11 +7378,83 @@
         R.inhRec = true; E.name = own.name || kind || ''; L.push(E);   // (the name: the rigs' tear accounting)
       }
       K.inhL = L; K.inhSt = {}; K.inhGone = -1;
-      K.inhIt = SB.inhSteps(L, K.T, K.rest, K.inhSt, BRK_INH);
+      K.inhIt = (brkBindW() && bindWSend(K, L)) || SB.inhSteps(L, K.T, K.rest, K.inhSt, BRK_INH);
     }
     if (K.inhSt.done) return;
+    if (K.inhIt.bindW) {                                  // (WS-734 C4: the binding's own thread - its answer, or today's path)
+      const J = K.inhIt, now = performance.now();
+      if (J.res && !J.res.err) { bindWApply(K, J); BINDW.got++; BINDW.lastMs = +(now - J.t0).toFixed(1); }
+      else if (J.res || BINDW.failed || now - J.t0 > BINDW_WAIT) {
+        BINDW.fell++; BINDW.why = J.res ? 'the thread threw: ' + String(J.res.err).slice(0, 200) : BINDW.failed ? BINDW.why : 'no answer in ' + BINDW_WAIT + ' ms';
+        if (BINDW.why.indexOf('no answer') === 0) console.warn('wreck binding thread: ' + BINDW.why + ' - bound on the page');
+        K.inhIt = SB.inhSteps(K.inhL, K.T, K.rest, K.inhSt, BRK_INH);    // (today's path from its start: the split again is itself)
+      } else return;
+      if (K.inhSt.done) { for (const E of K.inhL) { E.R.vB = -1; } brkBackTear(K.inhL); return; }
+    }
     const r = K.inhIt.next();
     if (r.done) { for (const E of K.inhL) { E.R.vB = -1; } brkBackTear(K.inhL); }       // (every record's event made again on the binding)
+  }
+  // WS-734 C4: THE INHERITED BINDING ON ITS OWN THREAD. inhSteps took BRK_INH places a picture (~20 ms of the 1060's ~81 ms
+  // brkCage, the DC-3's crash, for ~13 s: 67k places, 51k back-face triangles). The binding is pure geometry over the list made
+  // at the first break (skin_break.js: no THREE, no DOM), so the page splits the welds itself at once (inhSplit - the events
+  // read rep from this picture on), hands the list's arrays to a Blob worker running skin_break.js's own bindInherit, and
+  // takes its arrays back at the first picture after they land: the same code on the same inputs, the same binding bit for bit
+  // (tools/wreckbind_check.js --bindw); only WHEN it lands changes (the remake of every event then, as at today's end). No
+  // worker (the page in node, a file:// page), a worker that throws or gives no answer in BINDW_WAIT ms: today's path at
+  // once. A second crash or a new plane drops the old answer (its list is no longer K.inhL / its K no longer model.brk).
+  // ?bindw=0 / window.FLYDIY_BINDW = false: today's path
+  try { if (/[?&]bindw=0(&|$)/.test(location.search || '')) window.FLYDIY_BINDW = false; } catch (e) {}
+  const brkBindW = () => window.FLYDIY_BINDW !== false;
+  const BINDW_WAIT = 15000;
+  const BINDW = { w: null, failed: false, why: '', seq: 0, jobs: new Map(), sent: 0, got: 0, fell: 0, lastMs: null, sendMs: null };
+  window.FLYDIY_BINDW_STATS = () => ({ on: brkBindW(), failed: BINDW.failed, why: BINDW.why, sent: BINDW.sent, got: BINDW.got, fell: BINDW.fell, lastMs: BINDW.lastMs, sendMs: BINDW.sendMs });
+  function bindWorker() {
+    if (BINDW.w || BINDW.failed) return BINDW.w;
+    try {
+      if (typeof Worker === 'undefined' || typeof Blob === 'undefined' || !/^https?:$/.test(location.protocol)) { BINDW.failed = true; BINDW.why = 'no worker here'; return null; }
+      let sb = null; try { const el = document.querySelector('script[src*="src/viewer/skin_break.js"]'); if (el && el.src) sb = el.src; } catch (e) {}
+      if (!sb) sb = new URL('src/viewer/skin_break.js' + (window.FLYDIY_BUILD ? '?v=' + encodeURIComponent(window.FLYDIY_BUILD) : ''), document.baseURI || location.href).href;
+      const src = 'self.window = self; importScripts(' + JSON.stringify(sb) + ');\n' +
+        'self.onmessage = e => { const m = e.data; try {\n' +
+        '  const SB = self.SKIN_BREAK; Object.assign(SB.OPT, m.opt);\n' +
+        '  const L = m.L.map(x => ({ R: { nv: x.nv, nt: x.nt, K: x.K, g: { pos: x.pos, bound: x.bound }, wi: x.wi, ww: x.ww, rep: x.rep, idx: x.idx, idx0: x.idx0, pending: null, dv: 0, dirtyPl: null, mem: null, mt: null },\n' +
+        '    cv: x.cv, obj: x.obj, fixed: x.fixed, cowl: x.cowl, back: x.back, cls: x.cls }));\n' +
+        '  const st = SB.bindInherit(L, m.T, m.rest);\n' +
+        '  const out = L.map(E => ({ wi: E.R.wi, ww: E.R.ww, bound: E.R.g.bound, rep: E.R.rep, mem: E.R.mem, mt: E.R.mt, on: E.on || null, ob: E.ob || null, tw: E.tw || null }));\n' +
+        '  const tr = new Set(); for (const o of out) for (const k in o) if (o[k] && o[k].buffer) tr.add(o[k].buffer);\n' +
+        '  self.postMessage({ seq: m.seq, st, out }, [...tr]);\n' +
+        '} catch (err) { self.postMessage({ seq: m.seq, err: String(err && err.stack || err) }); } };\n';
+      const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+      const w = new Worker(url, { name: 'wreck / skin / inherited binding' });
+      w.onmessage = e => { const d = e.data, J = BINDW.jobs.get(d && d.seq); if (J) { BINDW.jobs.delete(d.seq); J.res = d; } };
+      w.onerror = err => { BINDW.failed = true; BINDW.why = 'the worker failed: ' + ((err && err.message) || err); try { w.terminate(); } catch (e) {} BINDW.w = null; BINDW.jobs.clear(); };
+      BINDW.w = w; return w;
+    } catch (e) { BINDW.failed = true; BINDW.why = 'no worker (' + (e && e.message) + ')'; return null; }
+  }
+  // the list sent (copies: the page keeps riding its own arrays until the answer); returns the job (K.inhIt's stand-in) or null
+  function bindWSend(K, L) {
+    const w = bindWorker(); if (!w) return null;
+    const t0 = performance.now(), SB = SKIN_BREAK;
+    try {
+      SB.inhSplit(L);                                     // (on this thread, now: the events read rep from this picture on)
+      const cp = a => a ? a.slice() : a;
+      const msg = { seq: ++BINDW.seq, opt: Object.assign({}, SB.OPT), T: K.T, rest: K.rest, L: L.map(E => { const R = E.R;
+        return { nv: R.nv, nt: R.nt, K: R.K, pos: R.g.pos, bound: cp(R.g.bound), wi: cp(R.wi), ww: cp(R.ww), rep: cp(R.rep), idx: R.idx0 || R.idx, idx0: R.idx0 || null,
+                 cv: E.cv, obj: E.obj, fixed: E.fixed || null, cowl: E.cowl || null, back: !!E.back, cls: E.cls }; }) };
+      const J = { bindW: true, seq: msg.seq, K, L, t0, res: null, next: () => ({ done: false }) };
+      BINDW.jobs.set(J.seq, J); w.postMessage(msg); BINDW.sent++; BINDW.sendMs = +(performance.now() - t0).toFixed(2);
+      return J;
+    } catch (e) { BINDW.failed = true; BINDW.why = 'not sent (' + (e && e.message) + ')'; return null; }
+  }
+  // the answer taken: every array the binding writes, then its own closing steps on this thread's records (inhSteps' last loop)
+  function bindWApply(K, J) {
+    const out = J.res.out, L = K.inhL;
+    for (let i = 0; i < L.length; i++) { const E = L[i], R = E.R, o = out[i];
+      R.wi.set(o.wi); R.ww.set(o.ww); R.g.bound.set(o.bound); if (R.rep && o.rep) R.rep.set(o.rep);
+      R.mem = o.mem; R.mt = o.mt; if (o.on) { E.on = o.on; E.ob = o.ob; } if (o.tw) E.tw = o.tw;
+      if (R.pending) { const P2 = Array.from(R.pending).filter(v => !R.g.bound[v]); R.pending = P2.length ? Int32Array.from(P2) : null; }
+      R.dv = (R.dv || 0) + 1; R.dirtyPl = null; }
+    Object.assign(K.inhSt, J.res.st, { done: true });
   }
 
   // G1858 (DMG-WALL): THE INSIDE WALL CUT AT THE DAMAGE (skin_break.js cutWall: the user's fallback - the lining poked

@@ -1319,13 +1319,7 @@
   function* inhSteps(L, T, rest, st, every) {
     Object.assign(st, { places: 0, tube: 0, tubeFar: 0, cover: 0, wall: 0, wallFar: 0, rigid: 0, parts: 0, bigParts: 0, keep: 0, over8: 0, backTw: 0, backFree: 0, done: false });
     const S = frameSegs(T, rest), Sall = frameSegs(T, rest, true), Seng = frameSegs(T, rest, 'engines'); let _n = 0;
-    for (const E of L) if (!E.cv) E.cv = new Uint8Array(E.R.nv).fill(INH[E.cls] || 0);
-    // a welded place never spans two classes or two part objects (two panels touching at a seam are two places: each
-    // goes with its own part) - the record's rep split there, before any event reads it
-    for (const E of L) { const R = E.R, rp = R.rep; if (!rp) continue; const cv = E.cv, obj = E.obj, first = new Map();
-      for (let v = 0; v < R.nv; v++) { const u = rp[v]; if (u === v || (cv[u] === cv[v] && (!obj || obj[u] === obj[v]))) continue;
-        const key = u * 64 + cv[v] * 8 + 1 + (obj ? (obj[v] & 0xffff) * 1e9 : 0); const f = first.get(key);
-        if (f == null) { first.set(key, v); rp[v] = v; } else rp[v] = f; } }
+    inhSplit(L);
     const placesOf = (E, c) => { const R = E.R, out = []; for (let v = 0; v < R.nv; v++) if ((!R.rep || R.rep[v] === v) && E.cv[v] === c) out.push(v); return out; };
     // 1. the frame's tubes and the covering. A TUBE is bound as a UNIT (G1859.2, the coordinator: a tube bound place by
     // place to its nearest member put one ring's places on two members at a joint, and the ring was drawn 145-640 x its
@@ -1425,6 +1419,17 @@
       R.dv = (R.dv || 0) + 1; R.dirtyPl = null; }
     st.done = true;
     return st;
+  }
+  // the classes filled and the welds split (inhSteps' first step, before any event reads rep). Idempotent: a split rep is split
+  // again to itself (WS-734 C4: the page splits on its own thread at the first break, the binding's thread splits again)
+  function inhSplit(L) {
+    for (const E of L) if (!E.cv) E.cv = new Uint8Array(E.R.nv).fill(INH[E.cls] || 0);
+    // a welded place never spans two classes or two part objects (two panels touching at a seam are two places: each
+    // goes with its own part) - the record's rep split there, before any event reads it
+    for (const E of L) { const R = E.R, rp = R.rep; if (!rp) continue; const cv = E.cv, obj = E.obj, first = new Map();
+      for (let v = 0; v < R.nv; v++) { const u = rp[v]; if (u === v || (cv[u] === cv[v] && (!obj || obj[u] === obj[v]))) continue;
+        const key = u * 64 + cv[v] * 8 + 1 + (obj ? (obj[v] & 0xffff) * 1e9 : 0); const f = first.get(key);
+        if (f == null) { first.set(key, v); rp[v] = v; } else rp[v] = f; } }
   }
   // the whole binding at once (GATE DMGWALL, node); the page runs inhSteps a budget a frame
   function bindInherit(L, T, rest) { const st = {}; for (const _ of inhSteps(L, T, rest, st, Infinity)) {} return st; }
@@ -1653,7 +1658,7 @@
     }
     return out;
   }
-  const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, lookTagOnly, bindInherit, wallSync, wallFollow, wallFold, WALL_FOLD, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
+  const API = { TEAR, TEAR_ABS, DRAPE_K, WRINKLE_L, WRINKLE_A, NEAR_K, SET_HOT, SET_CRUSH, INH_K, INH, inhClass, inhSteps, inhSplit, lookTagOnly, bindInherit, wallSync, wallFollow, wallFold, WALL_FOLD, frameSegs, coverGrid, closestCover, triClosest, topo, brokenPairs, bindNearest, dupOf, make, event, bindMore, nodeFrames, polar, poseGen, poseCage, tear, islands, worstStretch, hotNodes, cutWall,
                 GPU_W, GPU_K, placesOf, placeArrays, packPlaces, packNodes, rideMirror, slotNode, slotTurns, tearPlaces, onNodes, LOOSE_N, looseIslands, SHELL_TEAR, SHELL_ABS, HELD, REACH, OPT };
   if (typeof module !== 'undefined' && module.exports) module.exports = API;
   if (typeof window !== 'undefined') window.SKIN_BREAK = API;

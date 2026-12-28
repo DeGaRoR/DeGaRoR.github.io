@@ -4,11 +4,13 @@
 // with SKIN_BREAK.OPT.shell false (the scan as it was) and true (C3: the shell's cells alone, the back faces searched to
 // BACK_D), twice each, in the order F T T F: the time of each, and a hash of everything it writes (every record's wi / ww,
 // the walls' on / ob, the back faces' tw, the looks' mem / mt, the counts) - the two must be equal bit for bit.
-//   node tools/wreckbind_check.js --out=<json> [--card=builds/...json] [--root=<flyDiy>]
+//   node tools/wreckbind_check.js --out=<json> [--card=builds/...json] [--bindw=1] [--root=<flyDiy>]
+// --bindw=1 (WS-734 C4): the binding on its own thread (the page in node gives the page the Blob worker running skin_break.js);
+// default --bindw=0: on the page (?bindw=0). R.gameHash is the binding as it stood the picture it was done: the two runs equal
 'use strict';
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-const ROOT = arg('root', path.join(__dirname, '..')), OUT = arg('out'), CARD = arg('card', 'builds/cub_2026-09-20_corrected.json');
+const ROOT = arg('root', path.join(__dirname, '..')), OUT = arg('out'), CARD = arg('card', 'builds/cub_2026-09-20_corrected.json'), BINDW = arg('bindw', '0') !== '0';
 const hrms = () => Number(process.hrtime.bigint()) / 1e6;
 function fnv(h, arr) { if (!arr) return Math.imul(h ^ 0x9e37, 16777619) >>> 0; const b = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength);
   for (let i = 0; i < b.length; i++) h = Math.imul(h ^ b[i], 16777619) >>> 0; return h; }
@@ -18,7 +20,7 @@ function fnv(h, arr) { if (!arr) return Math.imul(h ^ 0x9e37, 16777619) >>> 0; c
     diurnalC: 8, lapse: 'mixed', mixH: 1900, inversion: { dT: 3, thick: 200 }, turbidity: 2.8 };
   const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, CARD), 'utf8'), 'flydiy.day.v3': JSON.stringify(GATE_DAY) };
   const R = { card: CARD, runs: [], errors: [] };
-  const P = await openPage({ quiet: true, storage, query: 'simw=1&damage=1&day=2026-06-21T17:00', workers: /sim_host\.js/ });
+  const P = await openPage({ quiet: true, storage, query: 'simw=1&damage=1&day=2026-06-21T17:00' + (BINDW ? '' : '&bindw=0'), workers: BINDW ? /sim_host\.js|skin_break\.js/ : /sim_host\.js/ });
   const W = P.win;
   await P.until(() => W.BOOT && W.BOOT.state === 'gone', 600000);
   W.document.getElementById('bGo').click();
@@ -40,11 +42,11 @@ function fnv(h, arr) { if (!arr) return Math.imul(h ^ 0x9e37, 16777619) >>> 0; c
   world.treeHits.set('fill:wreckbind', [tx, tz, gt, 0.3, gt + 10]); sim.ctl.thr = 0;
   const K = () => FP.model() && FP.model().brk;
   let f = 0; for (; f < 60 * 60 && !(K() && K().inhSt && K().inhSt.done); f++) await P.frames(1);
-  const k = K(); R.frames = f; R.done = !!(k && k.inhSt && k.inhSt.done); R.game = k && k.inhSt ? Object.assign({}, k.inhSt) : null;
+  const k = K(); R.frames = f; R.done = !!(k && k.inhSt && k.inhSt.done); R.game = k && k.inhSt ? Object.assign({}, k.inhSt) : null; R.bindw = { asked: BINDW, stats: W.FLYDIY_BINDW_STATS ? W.FLYDIY_BINDW_STATS() : null };
   if (!R.done) { R.errors = ['binding not done'].concat(P.errors.slice(0, 10)); fs.writeFileSync(OUT, JSON.stringify(R)); P.close(); process.exit(0); }
   const SB = W.SKIN_BREAK, L = k.inhL;
   R.list = { records: L.length, nv: L.reduce((a, E) => a + E.R.nv, 0) };
-  const hashOf = () => { let h = 2166136261; for (const E of L) { const Rr = E.R; h = fnv(h, Rr.wi); h = fnv(h, Rr.ww); h = fnv(h, E.on); h = fnv(h, E.ob); h = fnv(h, E.tw); h = fnv(h, Rr.mem); h = fnv(h, Rr.mt); h = fnv(h, Rr.rep); } return h >>> 0; };
+  const hashOf = () => { let h = 2166136261; for (const E of L) { const Rr = E.R; h = fnv(h, Rr.wi); h = fnv(h, Rr.g.bound); h = fnv(h, Rr.ww); h = fnv(h, E.on); h = fnv(h, E.ob); h = fnv(h, E.tw); h = fnv(h, Rr.mem); h = fnv(h, Rr.mt); h = fnv(h, Rr.rep); } return h >>> 0; };
   R.gameHash = hashOf();
   for (const shell of [false, true, true, false]) {
     SB.OPT.shell = shell; const t0 = hrms(); const st = SB.bindInherit(L, k.T, k.rest); const ms = hrms() - t0;
@@ -55,6 +57,6 @@ function fnv(h, arr) { if (!arr) return Math.imul(h ^ 0x9e37, 16777619) >>> 0; c
   const ms = s => R.runs.filter(r => r.shell === s).map(r => r.ms);
   R.verdict = { sameBits: hs.size === 1, gameSame: R.runs[0].hash === R.gameHash, cubeMs: ms(false), shellMs: ms(true) };
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
-  console.log('WRECKBIND ' + JSON.stringify(Object.assign({ card: CARD, list: R.list }, R.verdict)));
+  console.log('WRECKBIND ' + JSON.stringify(Object.assign({ card: CARD, bindw: R.bindw, frames: R.frames, gameHash: R.gameHash, list: R.list }, R.verdict)));
   fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); P.close(); process.exit(0);
 })().catch(e => { try { fs.writeFileSync(OUT, JSON.stringify({ fatal: String(e && e.stack || e) })); } catch (e2) {} console.log('WRECKBIND FATAL ' + (e && e.message)); process.exit(1); });
