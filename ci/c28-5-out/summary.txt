@@ -1,1 +1,4 @@
 RUNNING c28-5 (WORKER-8) since 2026-12-28T07:20:00Z
+TREESHEETS SKIPPED-BROWSER (W8 node only: its page part runs tools/page_rig.js, Chrome is on this box)
+SPLAT SKIPPED-BROWSER (W8 node only: it spawns headless Chrome)
+REDS C28 5 DONE 07:20:19: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 2 (run_gates gates, a gate's ALONE rerun standing for it where there is one, both runs above; DERIVED rows above; run.sh's own count line replaced by this one)
