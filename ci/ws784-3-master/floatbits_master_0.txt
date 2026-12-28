@@ -1,1 +1,29 @@
 list:25 PA-18 on floats  (builds/pa18_floats_2026-10-23.json)
+    loaded: 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held) | 0.9909368913883547 / -1.0015068788025938 (held)  scene #e3fd1268
+    loaded fly x 0.9909368913883547 y -1.0015068788025938 spec #a8664da0
+  ok    list:25 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  FAIL  list:25 edited: the same rows built twice are the same bits (627 objects differ)
+    edited fltZ 0 -> 0.05: 0.9478593699353359 / -1.0012024047522177 (one-step) | 0.9454204434033329 / -1.0011804072513972 (one-step (moving -5.45e-3 m)) | 0.9465511694405588 / -1.0011906056508182 (fixpoint g 0.1718)  scene #67f653f0
+    edited fly x 0.9465511694405588 y -1.0011906056508182 spec #8bfd39b1
+  FAIL  list:25 edited: the step stands on the canon
+  FAIL  list:25 edited: three walks to the same rows are the same bits (A/B 627, A/C 627 objects differ)
+list:49 PA-18 floats, PA-18 chord  (builds/candidates/pa18_floats_chord160.json)
+    loaded: 1.482199144854475 / -0.9376865730235061 (held) | 1.482199144854475 / -0.9376865730235061 (held) | 1.482199144854475 / -0.9376865730235061 (held) | 1.482199144854475 / -0.9376865730235061 (held)  scene #983491c8
+    loaded fly x 1.482199144854475 y -0.9376865730235061 spec #30b04
+  ok    list:49 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  FAIL  list:49 edited: the same rows built twice are the same bits (627 objects differ)
+    edited fltZ 0 -> 0.05: 0.939980179266191 / -1.0011313396746369 (one-step) | 0.935673305355391 / -1.0010924945265178 (one-step (moving -5.51e-3 m)) | 0.9368224024570526 / -1.0011028586207642 (fixpoint g 0.1725)  scene #ea5514de
+    edited fly x 0.9368224024570526 y -1.0011028586207642 spec #8c761b2a
+  FAIL  list:49 edited: the step stands on the canon
+  FAIL  list:49 edited: three walks to the same rows are the same bits (A/B 627, A/C 627 objects differ)
+list:58 PC-6 on Wiplines  (builds/candidates/pc6_floats_2026-11-13.json)
+    loaded: 0.8726044344156869 / -1.751833026985709 (one-step (moving 1.57e-2 m)) | 0.8697810231185263 / -1.7518569528859829 (one-step (moving 2.82e-3 m)) | 0.8691623345819046 / -1.7518621957212164 (fixpoint g 0.1797) | 0.8691623345819046 / -1.7518621957212164 (settled)  scene #eef4520b
+    loaded fly x 0.8691623345819046 y -1.7518621957212164 spec #3d1dbe9b
+  FAIL  list:58 as loaded: the third and fourth builds are the same bits (407 objects differ)
+  FAIL  list:58 edited: the same rows built twice are the same bits (2 objects differ)
+    edited fltZ 0.59 -> 0.64: 0.8691623345819046 / -1.7518621957212164 (not published again) | 0.8691623345819046 / -1.7518621957212164 (not published again) | 0.8691623345819046 / -1.7518621957212164 (not published again)  scene #c04b9950
+    edited fly x 0.8691623345819046 y -1.7518621957212164 spec #356fc93b
+  FAIL  list:58 edited: the step stands on the canon
+  FAIL  list:58 edited: three walks to the same rows are the same bits (A/B 2, A/C 2 objects differ)
+GATE FLOATBITS: FAIL
+SHARD 0/4: 3 of 11 heavy jobs
