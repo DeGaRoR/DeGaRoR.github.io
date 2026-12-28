@@ -1,0 +1,1 @@
+QUEUED rwysrc-5a on WORKER-10 (20:07Z 28 Dec): runs after ceilgrid-4, wearmemo-1 (alone) and ws808-programs-1 (A0 REDS, in rwysrc-4's place); its out goes to ci/rwysrc-5a-out/.
