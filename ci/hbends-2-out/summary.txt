@@ -1,0 +1,10 @@
+RUNNING hbends-2
+JOB hbends-2
+HEAD d681df9205473d39a2e7c4265805f3e82a4bd166
+node v22.23.5 nproc 4 start 2026-12-28T19:26:41Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+HBENDS | exit 0 | 13 s | GATE HBENDS: PASS;
+== FAIL rows, word for word
