@@ -1,0 +1,17 @@
+cub/trunk25/0 base -> H: IDENTICAL  armed ref 284 / cand 171  ms 4203 / 3983
+cub/trunk25/1 base -> H: IDENTICAL  armed ref 284 / cand 230  ms 4196 / 4120
+cub/trunk0/0 base -> H: IDENTICAL  armed ref 285 / cand 285  ms 4882 / 4904
+cub/trunk0/1 base -> H: IDENTICAL  armed ref 285 / cand 285  ms 4558 / 4513
+metal/trunk0/0 base -> H: IDENTICAL  armed ref 287 / cand 287  ms 7716 / 8039
+metal/trunk0/1 base -> H: IDENTICAL  armed ref 288 / cand 288  ms 8047 / 8260
+metal/nosein base -> H: IDENTICAL  armed ref 239 / cand 222  ms 6034 / 5939
+softShell/flex base -> H: IDENTICAL  armed ref 774 / cand 232  ms 3812 / 3105
+c172/land/a base -> H: IDENTICAL  armed ref 7 / cand 7  ms 21029 / 21179
+c172/land/b base -> H: IDENTICAL  armed ref 3 / cand 3  ms 21738 / 22060
+c172/land/c base -> H: IDENTICAL  armed ref 26 / cand 22  ms 20931 / 20133
+cub/land/a base -> H: IDENTICAL  armed ref 0 / cand 0  ms 10411 / 10362
+cub/land/b base -> H: IDENTICAL  armed ref 3 / cand 3  ms 10933 / 11078
+cub/land/c base -> H: IDENTICAL  armed ref 0 / cand 0  ms 11151 / 10851
+dc3/land/a base -> H: IDENTICAL  armed ref 8 / cand 8  ms 25694 / 25897
+dc3/land/b base -> H: IDENTICAL  armed ref 3656 / cand 11  ms 35936 / 26034
+dc3/land/c base -> H: IDENTICAL  armed ref 3656 / cand 13  ms 33478 / 28547
