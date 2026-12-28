@@ -1,1 +1,7 @@
-RUNNING tpm-1c (started 10:57:58): claude/ci/tpm-1 fb6c07364, bash ci/tpm-1/run.sh c "/workspace/wt-job-tpm-1c/out-tpm-1c" as written, from the repo root, alone (one lane); out-tpm-1c/ copied to ci/tpm-1c-out/ (PNGs and JSONs included) and pushed after every gate
+DONE tpm-1c
+HEAD 8c7ffd59141eb0c2795c92864b4a169d34c834a2 (parent fb6c073648)
+node v22.23.5 nproc 4 start 2026-12-28T10:58:01Z
+BUILD | exit 0
+MEDIA | exit 0 | 1 s | GATE MEDIA: PASS
+HOUSEWORKER | exit 0 | 685 s | GATE HOUSEWORKER: PASS
+PREMISES | exit 0 | 65 s | GATE PREMISES: PASS
