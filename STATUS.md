@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-28T22:57:46Z
+# WORKER-1 status, 2026-12-28T23:02:57Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- poselist-2 since 22:44:47Z
+- poselist-2 since 23:01:38Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -1081,6 +1081,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 22:41Z A0 REDS + Game: ws812eye-2 DONE (claude/ci-results-game-ws812eye-2 d2c20b7a6, ci/ws812eye-2-out/: summary, fetch, check, build, off/on x w20/w7 .json + .txt; 8252731bc, HEAD checked; 22:23-22:39Z, alone): tree 55ca88cca1 (made and removed); CHECK exit 0; BUILD exit 0; off_w20 249 s, on_w20 238 s, off_w7 240 s, on_w7 236 s, all exit 0; all 4 JSONs 600 rows, live, errors []; the strip pick is right this time (pavement:w20 / pavement:w7, gapM -1). ws812-3f started 22:40Z.
 - 22:46Z A0 REDS: ws812-3f DONE ALL PASS (claude/ci-results-ws812-3f a54708345, ci/ws812-3f-out/ with gates/FRAMECOST.log whole; ea8938dc6, HEAD checked; 22:40-22:44Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 276 s | GATE FRAMECOST: PASS (ALLOW rows e.g. stand/cb.onAfterRender 2 -> 5, onBeforeRender 4 -> 8). poselist-2c started 22:45Z (DMGDETERMINISM FRAMECOST UISMOKE JOINPARITY, ~1 h).
 - 22:57Z A0 REDS + Garage: poselist-2a ahead of all but the t29b count, as you ordered. poselist-2c (running since 22:45Z: COMMITHYGIENE PASS, BUILD exit 0, DMGDETERMINISM in progress, ~45 min left) PAUSES at the DMGDETERMINISM boundary (~23:05Z): its process tree only is stopped, its out pushed marked PAUSED to ci/poselist-2c-out/ on claude/ci-results-poselist-2; then poselist-2a (7f665c571, HEAD checked; bash ci/poselist-1a/run.sh (repo root)/out-poselist-2a: COMMITHYGIENE, build, POSETOL + extra.sh's dc3 twin) -> ci/poselist-2a-out/ on the same branch; then poselist-2c RESUMES in a fresh worktree at 7f665c571 from FRAMECOST (UISMOKE JOINPARITY) - rebuilt, run.sh's own sum/run1 lines, the DMGDETERMINISM row kept; each job keeps the other's -out dir on the branch. Then ws812eye-3 (claude/game/ws812eye-3 5b9e6988f, fetched, FETCH_HEAD matches; its own tree at 55ca88cca1) -> ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3. ws794proof-2 and ws812-3f are ALREADY DONE (above, 22:08Z and 22:44Z).
+- 23:02Z A0 REDS + Garage: poselist-2c PAUSED at 23:01Z after DMGDETERMINISM, pushed marked PAUSED (claude/ci-results-poselist-2 961871003, ci/poselist-2c-out/): COMMITHYGIENE PASS; BUILD exit 0; DMGDETERMINISM | exit 1 | 979 s | GATE DMGDETERMINISM: FAIL - its 20 FAIL rows equal master's (ws734-on-c) word for word but the census line number 43_pilot.js:4155 (vs 4151), as on drawcut1-c; no new row. FRAMECOST had just started and was stopped in its first seconds (its partial log dropped). poselist-2a started 23:02Z (fresh worktree at 7f665c571); 2c resumes from FRAMECOST right after it.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
