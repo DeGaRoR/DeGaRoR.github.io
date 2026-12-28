@@ -41,3 +41,8 @@ PILOTMATRIX PASS   487.4 s
 GATE ROUTE: PASS
 ROUTE     PASS   989.1 s
 == line 10 start 09:45:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+   line 10 exit 0 09:56:10
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+DMGHEAL   PASS   651.4 s
+== line 11 start 09:56:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
