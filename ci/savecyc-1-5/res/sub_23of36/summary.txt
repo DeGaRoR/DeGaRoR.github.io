@@ -1,0 +1,13 @@
+DONE savecyc-1 shard 23 of 36
+14:32:03 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 23 of 36
+14:32:07 build exit 0
+15:10:59 census exit 0
+
+== classes (fus / cowl)
+      1 fus SETTLES
+      2 fus STABLE
+== every card not STABLE, or with an error
+tools/fixtures/test_copies/pc6_skis.json | fus SETTLES (1/0) | cowl - | 968 s
+== the save lists of those
+tools/fixtures/test_copies/pc6_skis.json fus SETTLES ["energy.vessels: [{\"bay\":\"nose\",\"capacity\":144,\"along\":-0.2736,\"lv\":0.5268,\"rot\":0,\"form\":\"deck\",\"dims\":{\"L\":0.336,\"W\":1.131,\"H\":0.474,\"profile\":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},\"finish\":null,\"hue\":null,\"tint\":null,\"fit\":\"auto\"}] -> [{\"bay\":\"nose\",\"capacity\":144,\"along\":-0.2736,\"lv\":0.5299,\"rot\":0,\"form\":\"deck\",\"dims\":{\"L\":0.336,\"W\":1.131,\"H\":0.474,\"profile\":[1,0.993,0.986,0.969,0.952,0.928,0.905,0.878,0.851]},\"finish\":null,\"hue\":null,\"tint\":null,\"fit\":\"auto\"}]"] | gear1 0 gear2 0
+DONE-SUM

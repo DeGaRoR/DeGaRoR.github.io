@@ -2,3 +2,4 @@ savecyc-1-5 sub-shards (from * A0 REDS ~14:3xZ, to save ~2 h; WORKER-8, node onl
 start 2026-12-28T14:31:53Z; ref claude/ci-input-savecyc-1 3a17143c9effd78d817a7c8406c3846091eab51e; HEAD 3a17143c9effd78d817a7c8406c3846091eab51e; nproc 4; node v22.24.0
 cmd (from flyDiy/): bash ci_input/savecyc/job.sh ../ci/savecyc-1-5/res/sub_23of36 23 36 ; bash ci_input/savecyc/job.sh ../ci/savecyc-1-5/res/sub_29of36 29 36 (one after the other)
 layout: res/census_5.* + census_progress.* + run.log + meta.txt = the paused run (04:04-06:38Z, 15 of 17 cards; its summary as summary_paused_run.txt); stopped_rerun_1341Z/ = the full re-run of 13:41Z, STOPPED on A0's word after 3 cards (equal to the paused run's); res/sub_23of36, res/sub_29of36 = the two missing cards
+sub-shard 23/36: job.sh exit 0 15:10:59
