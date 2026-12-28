@@ -14,3 +14,32 @@ DMGFABRIC PASS    96.5 s
 GATE DMGLOOK: PASS
 DMGLOOK   PASS    40.9 s
 == line 5 start 10:18:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,PATCHWORKER,LINEUP,GPSFACE,TAKEOFF,WS087,SKISFLY,COOL,SOFTGROUND,BUGBATCH,FLYPOSE,LIGHTKEY
+   line 5 exit 1 10:43:34
+GATE SOFTGROUND: PASS
+GATE TAKEOFF: PASS
+GATE LINEUP: FAIL (1)
+GATE SKISFLY: PASS
+GATE LIGHTKEY
+GATE LIGHTKEY: PASS
+GATE PATCHWORKER - build d0f687ab4672; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":13648.56302799999,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1511} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+GATE FLYPOSE: PASS
+GATE BUGBATCH: PASS
+GATE COOL: PASS
+GATE WS087: PASS
+GATE GPSFACE: PASS
+GATE SOAR: PASS
+SOFTGROUND PASS    89.9 s
+TAKEOFF   PASS   337.3 s
+LINEUP    FAIL   244.6 s
+SKISFLY   PASS   206.2 s
+LIGHTKEY  PASS     0.2 s
+PATCHWORKER PASS   478.4 s
+FLYPOSE   PASS    77.6 s
+BUGBATCH  PASS    81.3 s
+COOL      PASS   135.9 s
+WS087     PASS   286.0 s
+GPSFACE   PASS   330.7 s
+SOAR      PASS   441.8 s
+== line 6 start 10:43:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,ENGDRAWN,HEATNET,FETCHQUIET,BENCH,TOWNKIT,WHEELSIZE,FLOATS,WORLD,RWYKIT,ANIMOTION,TREES
+   (WORKER-2 10:43:39: paused after line 5 for A0's release-critical t28-2n; resumes from line 6)
