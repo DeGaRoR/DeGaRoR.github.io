@@ -1,0 +1,6 @@
+  ok   red: never sent
+  ok   red: a matrix change not seen
+  ok   red: a hide not seen
+  ok   red: not float32 compared (double values written)
+  ok   red: the dial ignored
+GATE BONEDIRTY selftest: PASS (5/5 red)
