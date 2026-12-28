@@ -6,3 +6,5 @@ LINE 3/5 start 00:32:44: node tools/build.js   # testing only, never commit
 LINE 3 exit 0 | memory kills 0 | GATE lines: 0
 LINE 4/5 start 00:32:50: node tools/run_gates.js --no-build --jobs=1 --verbose --only=CARDS   # all shards, Chromium, alone
 LINE 4 exit 0 | memory kills 0 | GATE lines: 1
+LINE 5/5 start 00:32:55: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed); run_gates.js changed: no

@@ -1,4 +1,4 @@
-RUNNING GARAGE HBFLY READY (so far: PASS 2 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0)
+GARAGE HBFLY READY DONE: PASS 2 / FAIL 0 / NO VERDICT 0 / SKIPPED-BROWSER 0
 garage-hbfly-ready: ref 2263ff6bc99f6ff899160f3f408dafaa6f15d49b; garage-hbfly-ready (A0 REDS, the CARDS proof): claude/ready/garage-hbfly-allow-1 2263ff6bc, a fresh detached worktree, HEAD test; COMMITHYGIENE before the build, _cards_check.js --selftest, build (never committed), CARDS --jobs=1 all shards on Chromium, alone; 2 gates in 4 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L04.log (one per line), R_<gate>.log (retries).
 LINE 1/5 start 00:32:37: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # before the build
 LINE 1 exit 0 | memory kills 0 | GATE lines: 1
@@ -8,7 +8,21 @@ LINE 3/5 start 00:32:44: node tools/build.js   # testing only, never commit
 LINE 3 exit 0 | memory kills 0 | GATE lines: 0
 LINE 4/5 start 00:32:50: node tools/run_gates.js --no-build --jobs=1 --verbose --only=CARDS   # all shards, Chromium, alone
 LINE 4 exit 0 | memory kills 0 | GATE lines: 1
+LINE 5/5 start 00:32:55: retries alone, --jobs=1, of every NO VERDICT: none
+run_gates_long.js deleted (never committed); run_gates.js changed: no
 
 # one row per gate: its verdict (its own GATE line(s)), then every FAIL row word for word:
   COMMITHYGIENE    PASS
   CARDS            PASS
+
+HEAD 287829a3522f7d47447c8462b687eb7d6d90769b (= the ref 2263ff6bc99f6ff899160f3f408dafaa6f15d49b + my result commits only; HEAD test at the start: garage-hbfly-ready: ref 2263ff6bc99f6ff899160f3f408dafaa6f15d49b; garage-hbfly-ready (A0 REDS, the CARDS proof): claude/ready/garage-hbfly-allow-1 2263ff6bc, a fresh detached worktree, HEAD test; COMMITHYGIENE before the build, _cards_check.js --selftest, build (never committed), CARDS --jobs=1 all shards on Chromium, alone; 2 gates in 4 lines, every line from flyDiy/ in order, own tree at the ref, one lane, nothing beside it; git rev-parse HEAD in meta.txt; a push after every line; OOM or no GATE line: one more run alone --jobs=1 at the end, both reported. Logs: L01.log ... L04.log (one per line), R_<gate>.log (retries).)
+each line's exit:
+LINE 1 exit 0 | memory kills 0 | GATE lines: 1
+LINE 2 exit 0 | memory kills 0 | GATE lines: 1
+LINE 3 exit 0 | memory kills 0 | GATE lines: 0
+LINE 4 exit 0 | memory kills 0 | GATE lines: 1
+
+== the two selftest S1 rows (line 2):
+
+== line 2: every selftest row, word for word:
+GATE CARDS selftest: PASS (12 ok, 0 red)
