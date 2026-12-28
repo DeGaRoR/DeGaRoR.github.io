@@ -10,6 +10,8 @@ L3 start: node tools/_steer_ident.js --a=/tmp/claude-0/s/877877209957/scratchpad
 NOTE: L3 alone would end after 07:45Z (7 of 39 runs at 23:55Z, 2 of 4 cores busy): L4, then A2 + L5 + L6 now run BESIDE L3 on the free cores; L3 runs on untouched (same process) 00:06:05Z
 L4 start: node tools/_steernew_check.js --shard=3/4 00:06:05Z
 L4 exit 0 00:14:45Z
+tree A2 HEAD c70926e36865f5f4ed4393fc841a8b03f01aaabb 00:15:04Z
+A2 build exit 0 00:15:07Z
 
 -- L3 steer_ident (A vs B, core, 24 ids) --
 ALTIPORT shard 0/4  identical  (exit 0, PASS)
