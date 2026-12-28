@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T19:53:54Z (UTC)
+- updated: 2026-12-28T20:03:45Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: liftoff-5, then savecyc-1 shard 4.
+- state: ALIVE. BUSY: liftoff-5 (its compare table + w14 trees, the last steps). NEXT: liftoff-13s-d (A0: FIRST). liftoff-5 is not stopped unasked: say so on the liftoff-13s-d branch note if it must be.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
