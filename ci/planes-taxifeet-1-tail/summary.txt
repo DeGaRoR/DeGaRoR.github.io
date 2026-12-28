@@ -1,4 +1,4 @@
-PARTIAL (line 2 done) planes-taxifeet-1-tail (WORKER-3 box, own container, no helper) on 76827df3f6ab9e1819069b504ccfb9be51149984 (claude/ready/planes-taxifeet-1)
+PARTIAL (line 3 done) planes-taxifeet-1-tail (WORKER-3 box, own container, no helper) on 76827df3f6ab9e1819069b504ccfb9be51149984 (claude/ready/planes-taxifeet-1)
 HEAD 76827df3f6ab9e1819069b504ccfb9be51149984
 
 == line 1: cd flyDiy && node tools/build.js   (never committed)
@@ -7,9 +7,13 @@ tools/flight_core.js (5443.0 KB), index.html (22234.9 KB), dev.html (209.7 KB), 
 == line 2: node tools/_taxiclear_check.js --shard=3/4 --verbose
 GATE TAXICLEAR: PASS
 
+== line 3: node tools/_taxiclear_check.js --shard=2/4 --verbose
+GATE TAXICLEAR: PASS
+
 == meta:
 sha: 76827df3f6ab9e1819069b504ccfb9be51149984
 out: claude/ci-results-planes-taxifeet-1-tail
 01:21:16 fresh detached worktree /workspace/wt-taxifeet-tail HEAD 76827df3f6ab9e1819069b504ccfb9be51149984
 01:21:22 line 1 exit 0 4 s
 01:30:18 line 2 exit 0 534 s
+01:35:00 line 3 exit 0 280 s
