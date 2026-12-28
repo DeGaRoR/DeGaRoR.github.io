@@ -28,3 +28,6 @@ LINE 8/21 start 09:37:56: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 8 exit 0 | memory kills 0 | GATE lines: 5
 LINE 9/21 start 09:52:32: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,FLOWNBAKE,FOG,FREIGHT,GAMEPREM
 PAUSED after line 8 of 21 (09:52:37) - PAUSED for A0 REDS urgent c28-f; resumes at line 9
+LINE 9/21 start 09:58:06: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,FLOWNBAKE,FOG,FREIGHT,GAMEPREM
+LINE 9/21 start 10:47:09: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLOATLETTERS,FLOWNBAKE,FOG,FREIGHT,GAMEPREM
+LINE 9 exit 0 | memory kills 0 | GATE lines: 5
