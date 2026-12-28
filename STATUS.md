@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T21:07:45Z (UTC)
+- updated: 2026-12-28T21:17:22Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: planes-flexbis-4 + contact-master-1
-- last progress: 2026-12-28T21:07:45Z ws812-2-built DECLINED (built files); corebuild-1 was DECLINED 20:2xZ; liftoff-16prof DONE 20:5xZ; contact-master-1 starts beside flexbis (7 of 12)
+- running: planes-flexbis-4 + bootlift-trace
+- last progress: 2026-12-28T21:17:22Z t29b-build DECLINED (a built commit); contact-master-1 DONE (CONTACT FAIL 7 on master); bootlift-trace starts
 
 ## Queue (in order)
-RUNNING side by side: planes-flexbis-4 (restart, points 3-12) and contact-master-1 (6b3a5bb2f, CONTACT on master) -> then HOLDING. (ws812-2-built, corebuild-1 DECLINED: built files; liftoff-16prof DONE.)
+RUNNING side by side: planes-flexbis-4 (restart, 9 of 12) and bootlift-trace (be21799aa, BOOTLIFT hard row alone, ~4 min) -> then HOLDING. (t29b-build, ws812-2-built, corebuild-1 DECLINED: built files; contact-master-1, liftoff-16prof DONE.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -176,6 +176,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - water-imptrees-1n (* A0 REDS for World-water, tree 2): DONE 20:2xZ 28 Dec on a1090aff7: COMMITHYGIENE PASS, WATER FAIL (1): 'mirror flat list: ON by default ...'; MIRROWN, HULLOVER, LAKEBED, MATONCE, IMPHOLD PASS; EXTRA 0; TREESHEETS SKIPPED-BROWSER (to W1) -> claude/ci-results-water-imptrees-1n
 - water-imptrees-2n (* A0 REDS for World-water, tree 2): DONE ALL PASS 20:3xZ 28 Dec on 0a82bff09: COMMITHYGIENE, WATER, MIRROWN, HULLOVER, LAKEBED, MATONCE, IMPHOLD PASS; EXTRA 0 -> claude/ci-results-water-imptrees-2n
 - liftoff-16prof (* A0 REDS for Pilot): DONE 20:5xZ 28 Dec on 3b1c8d169: build 0, PROFILE exit 0, all 24 flights, 'GATE LIFTOFF (profile): DONE'; of note: DC-3 w9 new ABORT (rejected-takeoff: will not reach Vr, 479 m more needed, 1407 m left), PC-6 w9 new TOUCH 0.6 s -> claude/ci-results-liftoff-16prof
+- contact-master-1 (* A0 REDS, control for ws794-1n): DONE 21:1xZ 28 Dec on 6b3a5bb2f (master 4d5ce1961a): COMMITHYGIENE PASS, build 0, CONTACT FAIL on MASTER (7 rows: Jolene strip gravel/grass p5 -10.2/-11.4 mm, Jolene apron edge 797>749, apron side 2050>1977, grass edge 100>20, 02/20's band 11449 of 38764, w5 stock tyres) -> claude/ci-results-contact-master-1
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -269,3 +270,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - water-imptrees-1n TREESHEETS: SKIPPED-BROWSER (page_rig.js / Chrome); the rest of the list runs
 - corebuild-1 (* A0 REDS for Engines-heat, 616c0cfc9c): DECLINED 20:23Z 28 Dec - it builds two trees and pushes the BUILT flight cores (tools/flight_core.js as core_cg4.js / core_m4d.js) on claude/ci-results-corebuild-1; flight_core.js is a built file, and the user's brief for this worker says NEVER commit or push built files (a results branch is still a push; same as grassfoot-1-built). Not run, nothing pushed. Any node checkout makes them with node flyDiy/tools/build.js (W7 ran grassfoot-1-built the same way)
 - ws812-2-built (* A0 REDS for World-rocks, 1a7de24b75): DECLINED 21:07Z 28 Dec - it builds b070416dcf and copies the BUILT FILES into out/built/ for the push; the user's brief says NEVER commit or push built files (same as grassfoot-1-built and corebuild-1). Not run, nothing pushed
+- t29b-build (* A0 REDS, Assist/A0 release, 671f67ee00): DECLINED 21:17Z 28 Dec - it builds 31ad2e1cfa and COMMITS THE BUILT FILES as a (built) commit, then wants that commit pushed to claude/a0assist/t29b-built; the user's brief for this worker says NEVER commit or push built files, and pushes only claude/ci-results-*. Not run, nothing pushed (ls-remote: claude/a0assist/t29b-built untouched)
