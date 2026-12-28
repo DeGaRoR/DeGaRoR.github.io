@@ -123,3 +123,42 @@ WEARPRICE PASS    21.0 s
 ENGTORQUE PASS    46.5 s
 PAGERIG   PASS     5.1 s
 == line 14 start 10:26:42: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PRICE,STRIPSURF,SPITFIX,ENGHEADS,PLANELISTS,RWYLIGHTS,CONTRACTS,STRIPGROUND,FLAPS,FMIST,STORAGE
+   line 14 exit 0 10:27:42
+GATE FMIST: PASS
+GATE FLAPS: PASS
+GATE STRIPSURF: PASS
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+GATE PLANELISTS: PASS
+GATE RWYLIGHTS: PASS
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+GATE ENGHEADS: PASS
+GATE SPITFIX: PASS
+GATE SITE: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE PRICE: PASS
+GATE STRIPGROUND: PASS
+FMIST     PASS     2.9 s
+FLAPS     PASS     2.4 s
+STRIPSURF PASS    12.8 s
+PLANELISTS PASS     9.1 s
+RWYLIGHTS PASS     7.3 s
+ENGHEADS  PASS    10.7 s
+SPITFIX   PASS     8.7 s
+SITE      PASS     9.0 s
+STORAGE   PASS     1.6 s
+CONTRACTS PASS    30.4 s
+PRICE     PASS    15.9 s
+STRIPGROUND PASS     4.9 s
+== line 15 start 10:27:42: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CGBAND,REALREFS,GEO,WIRES,CARDESC,NAVAID,NODUMMY,PACE,SWAY,REFBLOCK,EVENWAIT,WORKSHOP
