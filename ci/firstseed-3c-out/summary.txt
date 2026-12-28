@@ -1,7 +1,11 @@
-RUNNING firstseed-3c
+DONE (reds: read against master d33acdc92a's base) firstseed-3c
 JOB firstseed-3c
 HEAD a12296bfc30070a27a77e0cf3db492dba6935f78
 node v22.23.5 nproc 4 start 2026-12-28T15:14:47Z
+end 2026-12-28T15:19:00Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BETA | exit 1 | 248 s | GATE BETA: FAIL;
 == FAIL rows, word for word
+BETA |   FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-27))
