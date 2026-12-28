@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 18:25Z
+# WORKER-2 status, 2026-12-28 18:34Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -15,6 +15,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **meshpool-3**, started 13:21Z: DONE (reds: read against master d33acdc92a's base) meshpool-3; JOB meshpool-3; HEAD b818e32eab398a435ba32fd53185c3dd726a7080; node v22.23.5 nproc 4 start 2026-12-28T13:21:31Z; end 2026-12-28T13:37:09Z; COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 1 | 9
 - **meshpool-4**, started 13:42Z: DONE (reds: read against master d33acdc92a's base) meshpool-4; JOB meshpool-4; HEAD 0181214da5f5d47b3143885f8ee674bc47721964; node v22.23.5 nproc 4 start 2026-12-28T13:43:00Z; end 2026-12-28T13:58:35Z; COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 1 | 9
 - **water-keep-6-on-4d5c**, started 14:11Z: DONE ALL PASS water-keep-6-on-4d5c; JOB water-keep-6-on-4d5c; HEAD ea516e25a0656f416e2862b6791ba4660cbf727d; node v22.23.5 nproc 4 start 2026-12-28T14:12:14Z; end 2026-12-28T14:13:04Z; COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; WATER | exit 0 | 9 s | GATE WATER: PASS;;
+- **openorder-shard-1b**, started 18:34Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1258,6 +1259,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 16:48 surf3-2 part 1 (again) done: the same as before (PROBE RangeError on A and B -> PROBE and NEGs NO VERDICT; TRAJ IDENTICAL 5/5; core restored); part 2 (the gates) WAITS behind openorder-ab; its worktrees kept. NEW openorder-ab (OPENORDER with a 3 h cap on firstseed-4 (A) and on the RC 933949d59 (B); run.sh read) at 6b6a03dab: 2 parts (A, then B), part A STARTED
 - 17:34 openorder-ab part A: OPENORDER on firstseed-4 PASS in 2753 s (under the 3 h cap; firstseed-4n's ETIMEDOUT was the 1800 s cap). Part B (the RC 933949d59) STARTED
 - 18:25 DONE openorder-ab: OPENORDER PASS on firstseed-4 (A, 2753 s) and on the RC 933949d59 (B, 2969 s), both under the 3 h cap; builds exit 0. surf3-2 part 2 (gates on A, reds on B) STARTED
+- 18:34 surf3-2 part 2 PAUSED at 9 min (for A0's openorder-shard-1b, first); it reruns whole after. NEW openorder-shard-1b (run.sh read: the generic gate job, OPENORDER with PLAIN run_gates, no long cap) at 4e411d632 STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
