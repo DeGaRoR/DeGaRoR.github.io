@@ -1,0 +1,1 @@
+RUNNING bootstall-2 (started 15:44:30): claude/garage-bootstall-2 49d71bc54, bash ci/bootstall-2/run.sh as written from the repo root, alone; ci/bootstall-2/out/ pushed after each boot
