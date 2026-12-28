@@ -1,0 +1,2 @@
+18:20:09 fresh detached worktree /workspace/wt-ws784-2-fix HEAD 5dbaa52875e1e5104b83d1c0186c22541fdd4056 (repo not shallow; origin/master fetched for COMMITHYGIENE); out: claude/ci-results-ws784-2-fix, the whole folder ci/ws784-2-fix/
+18:20:09 cmd from flyDiy/: bash ci_input/ws784/job.sh ../ci/ws784-2-fix fix (read first: build never committed; 16 gates --jobs=1 under timeout 4000; tools/_derived_check.js --planes (11 floatplanes) under timeout 9000)
