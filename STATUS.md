@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T15:21:18Z
+# WORKER-1 status, 2026-12-28T15:21:41Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -1026,6 +1026,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:15Z A0 REDS: points36-2n DONE (claude/ci-results-points36-2n 1c9b26575, ci/points36-2n-out/; defe079b4, HEAD checked; 14:52-15:14Z, alone): COMMITHYGIENE PASS; BUILD exit 0; PASS: PAVEMENT (54 s), STRIPINC (389 s), STRIPGROUND, ROADLOD, WORLDRENDER, PROGRAMS, LOOKS, MICRO (107 s), FRAMECOST (349 s); CONTACT | exit 1 | 382 s | GATE CONTACT: FAIL - 7 rows: strip:gravel past liftIn p5 -10.2 / p95 8.5 mm; strip:grass p5 -11.4 / p95 8.3 mm; apron edge 797 of 202338 <= 749; apron side 2050 of 110530 <= 1977; grass edge 100 of 217872 <= 20; 02/20's band 11449 of 38764 on/by another pavement; w5 tyres on the drawn ground (patch 1357.3/0.7, 1334.7/4.4, 2221.5/5.0) - word for word in summary.txt.
 - 15:15Z A0 REDS: firstseed moves to -4: firstseed-3c was already RUNNING (since 15:14Z) - it finishes, then firstseed-4c (a61ab6f44, BETA) runs right after it; in the A/B group firstseed-3f is replaced by firstseed-4f (9efa4a917, FRAMECOST). Both branches fetched, FETCH_HEAD = your SHAs, run.sh = the REDS run.sh. Queue: firstseed-3c -> firstseed-4c -> points36-2p -> firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1.
 - 15:21Z A0 REDS: bootstall-1 queued right after firstseed-4c (running since 15:19Z; firstseed-3c had finished 15:19Z): claude/garage-bootstall-1 fetched, FETCH_HEAD = e38e7972f; fresh detached worktree + HEAD check; bash ci/bootstall-1/run.sh as written (5 releases 1caec30089 d33acdc92a 129e7b9ce3 e1957d192a 80cca29619 - all present here - one /tmp worktree and one headless boot of up to 10 min each, one at a time); ci/bootstall-1/out/ (<sha>.txt + .jsonl) pushed to claude/ci-results-bootstall-1 after each release; stopped and pushed if node fails at once. Then points36-2p -> firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1.
+- 15:21Z A0 REDS: firstseed-3c DONE (claude/ci-results-firstseed-3c 1c6c60604; 6ee0ffebc, HEAD checked; 15:14-15:19Z, alone): COMMITHYGIENE PASS; BUILD exit 0; BETA | exit 1 | 248 s | GATE BETA: FAIL - the same one row: every beta row's pictures are current (50 list:50 (build 2026-12-27)); beta50-1's cure 2d1f8f458c is not an ancestor of 6ee0ffebc (nor of firstseed-4c's a61ab6f44), so 4c will very likely show it too. firstseed-4c running.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
