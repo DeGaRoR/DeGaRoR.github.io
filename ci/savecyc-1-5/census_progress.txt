@@ -2,3 +2,6 @@ shard 5/6: 17 of 105 cards
 builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 699 s
 builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1017 s
 builds/candidates/cub_chord160.json | fus STABLE (0/-) | cowl - | 473 s
+builds/candidates/mosquito.json | fus STABLE (0/-) | cowl - | 553 s
+builds/candidates/stearman_2026-10.json | fus STABLE (0/-) | cowl - | 500 s
+builds/cessna172r_floats_2026-11-08.json | fus - | cowl - | ERR no file | 0 s
