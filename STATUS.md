@@ -1,12 +1,15 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T07:26:13Z (UTC)
+- updated: 2026-12-28T09:42:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - c28-5 (from * A0 REDS, THE RELEASE COUNT): RUNNING since 07:25Z on ceaa830ee (one lane; pushed after every line; TREESHEETS/SPLAT SKIPPED-BROWSER). A false DONE @ 640bc43c4 (07:20Z, nothing ran: a W8 script bug) is superseded by this run
-- last progress: 07:26Z: plantslice-1 DONE @ 95234bc6d, all PASS; c28-5 running (line 2 of 22); savecyc-1 PAUSED
+- last progress: 09:42Z: c28-5 line 16 of 17 (reds so far: ALTIPORT 4 rows, TREECRASH, DMGDAMP 4, MAPBAKE); then ws681h-rc-b, deform-gwhy, deform-cutms (A0)
 - queue: 01. c28-5 [RUNNING since 07:25Z] (from * A0 REDS, THE RELEASE COUNT): bash ci/c28/run.sh 5 on claude/ci/c28 ceaa830ee (the BUILT release tree); out claude/ci-results-c28-5 (ci/c28-5-out/, pushed after every line) - starts the moment plantslice-1's last gate (TREEWALK) ends. TREESHEETS and SPLAT: SKIPPED-BROWSER (they launch Chrome here)
+02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) - armed after c28-5 (~1.5-2 h)
+03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
+04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
 0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says (after the count; plantslice resumes too if left)] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
