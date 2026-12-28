@@ -1,0 +1,4 @@
+planes-taxifeet-1 (A0 REDS, PRIORITY), WORKER-10, its own container, no helper
+ref claude/ready/planes-taxifeet-1 76827df3f6ab9e1819069b504ccfb9be51149984 (fetched only), HEAD 76827df3f6ab9e1819069b504ccfb9be51149984
+start 2026-12-28T01:08:24Z; nproc 4; node v22.24.0
+1 (repo root, before the build) node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE; 2 cd flyDiy && node tools/build.js; 3 node tools/run_gates.js --no-build --jobs=1 --verbose --only=TAXICLEAR (run_gates runs the 4 shards one at a time in its own order, 0 first; with --jobs=1 it prints the GATE lines at its end, so the pushes during step 3 say which shard is running); 4 node tools/run_gates.js --no-build --jobs=1 --verbose --only=PARKED
