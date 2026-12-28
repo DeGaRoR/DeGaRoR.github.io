@@ -5494,7 +5494,7 @@
   // 0.3 mm (the why's `moved` is counted only when no other reason holds, so it hides behind them)
   const DPROF_N = 16;
   const DPROF = { n: 0, sum: new Float64Array(DPROF_N), max: new Float64Array(DPROF_N), ring: [], keys: ['gen', 'scuff', 'cage', 'cut', 'members', 'wreck', 'inh', 'look', 'event', 'wall', 'rec', 'nodeF', 'poll', 'ride', 'tear', 'pack'], cur: new Float64Array(DPROF_N),
-    reN: 0, reStill: 0, rideN: 0, gpuN: 0, askN: 0,
+    reN: 0, reStill: 0, rideN: 0, gpuN: 0, askN: 0, tcN: 0, tcMs: 0,
     // (why the wreck was posed again, bits counted over the frames brkCage did not take its rest return: 1 nodes moved / a
     // control, 2 not posed yet, 4 a new break event or events left, 8 records still to make, 16 a binding pending, 32 a tear
     // sample in flight, 64 the wall binding not done or its key stale, 128 a switch flipped)
@@ -5502,9 +5502,9 @@
   if (typeof window !== 'undefined') window.FLYDIY_DMG_PROF = reset => {
     const o = { frames: DPROF.n, keys: DPROF.keys, sumMs: Array.from(DPROF.sum, v => +v.toFixed(1)), maxMs: Array.from(DPROF.max, v => +v.toFixed(1)), ring: DPROF.ring.slice(),
       why: { moved: DPROF.whyN[0], unposed: DPROF.whyN[1], event: DPROF.whyN[2], recs: DPROF.whyN[3], bind: DPROF.whyN[4], tear: DPROF.whyN[5], wall: DPROF.whyN[6], flip: DPROF.whyN[7] }, rested: DPROF.restN,
-      still: { reposed: DPROF.reN, reposedStill: DPROF.reStill, queue: DPROF.wqN | 0, kept: DPROF.keepN | 0, on: brkWreckQ() }, recs: { ridden: DPROF.rideN, onGpu: DPROF.gpuN, asks: DPROF.askN },
+      still: { reposed: DPROF.reN, reposedStill: DPROF.reStill, queue: DPROF.wqN | 0, kept: DPROF.keepN | 0, on: brkWreckQ() }, recs: { ridden: DPROF.rideN, onGpu: DPROF.gpuN, asks: DPROF.askN, tearCpu: { on: brkTearCpu(), n: DPROF.tcN, ms: +DPROF.tcMs.toFixed(2) } },
       bind: (() => { const K = model && model.brk; return K && K.inhSt ? { places: K.inhSt.places | 0, done: !!K.inhSt.done } : null; })() };
-    if (reset) { DPROF.n = 0; DPROF.sum.fill(0); DPROF.max.fill(0); DPROF.ring.length = 0; DPROF.whyN.fill(0); DPROF.restN = 0; DPROF.reN = DPROF.reStill = DPROF.rideN = DPROF.gpuN = DPROF.askN = DPROF.wqN = DPROF.keepN = 0; }
+    if (reset) { DPROF.n = 0; DPROF.sum.fill(0); DPROF.max.fill(0); DPROF.ring.length = 0; DPROF.whyN.fill(0); DPROF.restN = 0; DPROF.reN = DPROF.reStill = DPROF.rideN = DPROF.gpuN = DPROF.askN = DPROF.wqN = DPROF.keepN = DPROF.tcN = DPROF.tcMs = 0; }
     return o; };
   function dprofEnd() {
     const c = DPROF.cur; let tot = 0; for (let i = 0; i < 6; i++) tot += (i === 3 || i === 4) ? 0 : c[i];   // (cut / members are inside cage)
@@ -6381,6 +6381,14 @@
   // whole, as before - the A/B
   try { if (/[?&]wreckq=0(&|$)/.test(location.search || '')) window.FLYDIY_WRECKQ = false; } catch (e) {}
   const brkWreckQ = () => window.FLYDIY_WRECKQ !== false;
+  // WS-734 POLL (b): A GPU-RIDDEN RECORD'S TEAR ON THE CPU, NO READ-BACK. The tear's places pass was read back by getBufferSubData:
+  // in Chrome a synchronous round trip to the GPU process however ripe its fence (17-21 ms a picture on the 1060, the DC-3's
+  // crash, Perf's split 28 Dec). The due sample is torn at once on the CPU's exact riding of that record - the code the read-back
+  // that never comes already falls back on (BRK_TEAR_WAIT) - so no places pass is asked and nothing is read. A tear may land a
+  // picture or two earlier than the read-back's (the user, 27 Dec: a crash may differ a little after its first break).
+  // ?tearcpu=0 / window.FLYDIY_TEARCPU = false: the read-back as before
+  try { if (/[?&]tearcpu=0(&|$)/.test(location.search || '')) window.FLYDIY_TEARCPU = false; } catch (e) {}
+  const brkTearCpu = () => window.FLYDIY_TEARCPU !== false;
   const WQ_D = 3e-4;                                      // (m: poseModel's still, 0.3 mm - here summed since the last full pose)
   const wqMoved = (p, q) => { if (!q || q.length !== p.length) return true; const d2 = WQ_D * WQ_D;
     for (let i = 0; i < p.length; i += 3) { const dx = p[i] - q[i], dy = p[i + 1] - q[i + 1], dz = p[i + 2] - q[i + 2]; if (dx * dx + dy * dy + dz * dz > d2) return true; }
@@ -7254,6 +7262,14 @@
           if (onGpu && stillN) G3022.stillSkip = (G3022.stillSkip | 0) + 1;
           else if (onGpu && (!R.watch || !R.watch.length || (R.noTear && !R.tubeTear && !R.sheetTear && !R.shellTear) ||
                         (R.tearMot != null && (BRK.motion || 0) - R.tearMot < TEAR_MOVE))) { R.tearT = sim.t; G3022.skipped++; }
+          else if (onGpu && brkTearCpu()) {
+            // (WS-734 poll (b): the sample torn now on the CPU's exact riding of this record, as the fallback above; its own scratch)
+            const tc = performance.now(); R.tearMot = BRK.motion || 0; R.tearT = sim.t; R.tearCpu = (R.tearCpu | 0) + 1; G3022.sampledCpu = (G3022.sampledCpu | 0) + 1;
+            if (!R.tcW || R.tcW.length !== R.nv * 3) { R.tcW = new Float64Array(R.nv * 3); R.tcS = new Float64Array(R.nv * 3); } else { R.tcW.fill(0); R.tcS.fill(0); }
+            const Xt = Object.assign({}, X, { w: R.tcW, n: null, nB: null });
+            SB.poseCage(R, K.rest, sim.p, R.baseD, R.tcS, K.NF, K.down, off, Xt);
+            if (SB.tear(R, R.baseD, Xt.w)) { brkIdx(R); R.tornNew = true; }
+            DPROF.tcN++; DPROF.tcMs += performance.now() - tc; }
           else if (onGpu) { R.tearMot = BRK.motion || 0; G3022.sampled++; GP.sample(ge); R.tearAsk = sim.t; R.tearAskMs = performance.now(); R.heldAsk = R.held ? R.held.slice() : null; R.askState = new Map(); }
           else { R.tearT = sim.t; if (SB.tear(R, R.baseD, R.w)) { brkIdx(R); R.tornNew = true; } }
         } }
