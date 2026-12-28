@@ -1,0 +1,91 @@
+DONE deform-ws681w-b
+HEAD a355b6050c parent 6963f27931
+build base rc 0 00:15:10 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build W rc 0 00:15:13 solver 6925aa871e965befed273646f7ea39a2c4c9089e
+  the committed core is W's fresh build (sources clean)
+  careful base rc 0 00:18:56
+  careful W rc 0 00:21:22
+  referee done 00:27:17
+  eqv base 1/4 rc 0 00:38:28 67 lines
+  eqv base 0/4 rc 0 00:39:54 67 lines
+  eqv base 3/4 rc 0 00:49:54 67 lines
+  eqv base 2/4 rc 0 00:50:03 67 lines
+  eqv W 1/4 rc 0 00:58:40 67 lines
+  eqv W 0/4 rc 0 01:00:54 67 lines
+  eqv W 3/4 rc 0 01:08:37 67 lines
+  eqv W 2/4 rc 0 01:09:39 67 lines
+  differing rows: 7 01:09:39
+  row steps done 01:13:32
+== careful_base
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":29.82,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== careful_W
+{"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":5.42,"careful_ends_s":6.27,"fin":true}
+{"plane":"DC-3","case":"crash","y":8760,"b":10,"dents":0,"careful_s":29.83,"careful_ends_s":30,"fin":true}
+{"plane":"T-RUEX","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"T-RUEX","case":"land","y":5214,"b":6,"dents":0,"careful_s":2.73,"careful_ends_s":4.12,"fin":true}
+{"plane":"T-RUEX","case":"crash","y":3693,"b":6,"dents":0,"careful_s":3.7,"careful_ends_s":5.03,"fin":true}
+{"plane":"Cub","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
+{"plane":"Cub","case":"land","y":1748,"b":17,"dents":0,"careful_s":29.85,"careful_ends_s":30,"fin":true}
+{"plane":"Cub","case":"crash","y":0,"b":0,"dents":0,"careful_s":0.23,"careful_ends_s":0.45,"fin":true}
+{"done":true}
+== referee (base -> W: the first differing step)
+cub/trunk25/0 base -> W: IDENTICAL  armed ref 284 / cand 239  ms 3525 / 3631
+cub/trunk25/1 base -> W: DIFFERS at step 153  armed ref 284 / cand 235  ms 3339 / 3672
+cub/trunk0/0 base -> W: IDENTICAL  armed ref 285 / cand 285  ms 4242 / 3961
+cub/trunk0/1 base -> W: IDENTICAL  armed ref 285 / cand 285  ms 3879 / 4154
+metal/trunk0/0 base -> W: IDENTICAL  armed ref 287 / cand 287  ms 6417 / 6512
+metal/trunk0/1 base -> W: IDENTICAL  armed ref 288 / cand 288  ms 6727 / 6735
+metal/nosein base -> W: DIFFERS at step 14  armed ref 239 / cand 237  ms 4794 / 5069
+softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 3337 / 3067
+c172/land/a base -> W: IDENTICAL  armed ref 7 / cand 7  ms 15185 / 14865
+c172/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 15196 / 15557
+c172/land/c base -> W: IDENTICAL  armed ref 26 / cand 22  ms 14754 / 14086
+cub/land/a base -> W: IDENTICAL  armed ref 0 / cand 0  ms 8024 / 8257
+cub/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 8011 / 8111
+cub/land/c base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7270 / 7335
+dc3/land/a base -> W: IDENTICAL  armed ref 8 / cand 8  ms 18042 / 17592
+dc3/land/b base -> W: IDENTICAL  armed ref 3656 / cand 75  ms 27743 / 18518
+dc3/land/c base -> W: IDENTICAL  armed ref 3656 / cand 70  ms 28016 / 16074
+== eqv base vs W
+base vs W: rows 264 / 264 | identical 257 | differ 7 (crash: a little 5, NOT a little 0)
+  LITTLE     85 raw crash archaeopteryx_2026-11-10.json: b 10 / 10, y 4192 / 3528, groups 0 / 0, cuts 0 / 0, rest apart 0.01 m, occ same, armed (careful) frames in the last 2 s 120 / 26
+  LITTLE     128 raw crash twin_otter_v2_2026-12-24.json: b 12 / 12, y 12810 / 12423, groups 0 / 0, cuts 0 / 0, rest apart 0.02 m, occ same, armed (careful) frames in the last 2 s 120 / 0
+  LITTLE     17 cert crash ugly_bi.json: b 27 / 27, y 2102 / 2095, groups 2 / 2, cuts 0 / 0, rest apart 0.01 m, occ same, armed (careful) frames in the last 2 s 120 / 120
+  DIFF 129 cert tilt beaver_c-iyuk_2026-12-10.json: base y 4133 b 33 | W y 4123 b 33  (NOT A CRASH: must be identical)
+  LITTLE     9 cert crash stearman_2026-10.json: b 10 / 10, y 8229 / 8229, groups 2 / 2, cuts 0 / 0, rest apart 0.00 m, occ same, armed (careful) frames in the last 2 s 120 / 120
+  DIFF 47 raw tilt carbon_cub_ss.json: base y 871 b 1 | W y 771 b 1  (NOT A CRASH: must be identical)
+  LITTLE     125 cert crash the_bee_2026-12-21.json: b 11 / 11, y 1303 / 1223, groups 2 / 2, cuts 0 / 0, rest apart 0.08 m, occ same, armed (careful) frames in the last 2 s 120 / 0
+== every differing row, frame by frame (base vs W)
+list:85 raw crash: parts at frame 568 (base y 2990 b 3 | cand y 2609 b 0); the base's first break at frame 568 -> IN the first break's own frame (to read in its log)
+list:128 raw crash: parts at frame 67 (base y 11078 b 10 | cand y 11026 b 10); the base's first break at frame 15 -> AFTER the first break
+list:17 cert crash: parts at frame 22 (base y 341 b 9 | cand y 332 b 9); the base's first break at frame 14 -> AFTER the first break
+list:129 cert tilt: parts at frame 108 (base y 3545 b 32 | cand y 3537 b 31); the base's first break at frame 43 -> AFTER the first break
+list:9 cert crash: parts at frame 80 (base y 1413 b 9 | cand y 1411 b 9); the base's first break at frame 16 -> AFTER the first break
+list:47 raw tilt: parts at frame 105 (base y 779 b 1 | cand y 747 b 1); the base's first break at frame 101 -> AFTER the first break
+list:125 cert crash: parts at frame 21 (base y 1054 b 9 | cand y 971 b 9); the base's first break at frame 15 -> AFTER the first break
+== eqv_W_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_W_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_W_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_W_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs

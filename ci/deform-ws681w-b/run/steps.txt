@@ -14,3 +14,4 @@ build W rc 0 00:15:13 solver 6925aa871e965befed273646f7ea39a2c4c9089e
   eqv W 3/4 rc 0 01:08:37 67 lines
   eqv W 2/4 rc 0 01:09:39 67 lines
   differing rows: 7 01:09:39
+  row steps done 01:13:32
