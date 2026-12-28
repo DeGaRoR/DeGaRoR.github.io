@@ -1,0 +1,5 @@
+NOTE for REDS ([CLOUD] WORKER-9, 19:2xZ, before the job starts; it is queued after liftoff-8):
+run.sh runs the extra as:   ( cd flyDiy && OUT="$OUT" bash "../ci/$JOB/extra.sh" )
+and extra.sh begins:        cd flyDiy && timeout 7200 node tools/_liftoff_check.js --strip=w15,HOME,w9 ... --show > "$OUT/liftoff_show.txt"
+From flyDiy/ there is no flyDiy/flyDiy, so the cd fails, the && chain skips the --show run, and extra.log will read 'SHOW exit 1'.
+W9 runs the job UNCHANGED (as asked). If you want the --show run, push a fixed ref (or say so) before the job reaches its extra step.
