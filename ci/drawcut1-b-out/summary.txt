@@ -1,7 +1,8 @@
-RUNNING drawcut1-b
+DONE (reds: read against master d33acdc92a's base) drawcut1-b
 JOB drawcut1-b
 HEAD 9a23ac307200a5099f0118b17f3cf324eb4e80e4
 node v22.24.0 nproc 4 start 2026-12-28T14:08:56Z
+end 2026-12-28T14:25:17Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -11,6 +12,7 @@ PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
 FLOWNBAKE | exit 0 | 0 s | GATE FLOWNBAKE: PASS;
 DMGWRECK | exit 0 | 142 s | GATE DMGWRECK: PASS;
 DMGSCAR | exit 1 | 652 s | GATE DMGSCAR: FAIL (2 of 111);
+BENCH | exit 0 | 45 s | GATE BENCH: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
