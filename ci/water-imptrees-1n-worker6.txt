@@ -3,3 +3,4 @@ cmd, from the repo root: bash ci/water-imptrees-1n/run.sh "$PWD/out-water-imptre
 start 2026-12-28T20:06:16Z
 SKIPPED-BROWSER TREESHEETS: dropped from this worktree's ci/water-imptrees-1n/gates.txt (a local edit, never committed) - _treesheets_check.js opens the served page through page_rig.js (Chrome); skipped here as SKIPPED-BROWSER before; this is a node-only worker
 gates run: WATER MIRROWN HULLOVER LAKEBED MATONCE IMPHOLD 
+run.sh exit 0; end 2026-12-28T20:07:03Z
