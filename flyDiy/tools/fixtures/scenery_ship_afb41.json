@@ -2711,9 +2711,24 @@
   },
   "o180": {
    "key": "list:1"
+  },
+  "y_turn_nw": {
+   "props": {
+    "wheels": {
+     "surface": 5
+    }
+   }
+  },
+  "y_turn_se": {
+   "props": {
+    "wheels": {
+     "surface": 5
+    }
+   }
   }
  },
  "fieldPatchesWhy": "changed on master after this save's base 3874be80b - by rev 39 (the user's AFB (39) save) and its agreed fixes (scenery_ship_afb39.json's fieldPatches: r59's smooth, a57, o260, the life flags ...): the record's values of exactly the fields that changed. r1: rev 39's start on Cedar Harbour's streets (jd50) with AFB (41)'s two new joins (j25, j21). w11: the width held at 7 m (the save's 2 m; the user 13 Dec: 'defaults OK, width 7'). w24: the name the user gave it after the save (14 Dec: 'I'd rather call this one Deer's Bar'; the save says 'strip 29'). w2's pav: its border stones out to 25 m and thinning out, stoneW 25 and stoneThin 2 (WS-389, the user 20 Dec 2026, of 02/20: 'The border or the band should be set to 25 meters, so the rocks disperse more naturally around the runway'). WS-541 ZONES (24 Dec, * World): every land strip has a plane park and a stand with its way out (the user 23 Dec: \"Remote strips should have tiny patches of dirt as parking, but all should have at least 1\") - the record's stand / taxiOut of w5, w6, w8, w9, w12, w13, w14, w15, w16, w18, w24, which the save, made before the zones, does not have. WS-541 ZONES car parks (24 Dec, * World): a15 (Bayside general store), a22 (Ferry dock) and a23 (Ferry dock east lot) carry their names and their zone (car_park, town / harbour) - the record's areas, which the save, made before the zones, names nothing of. ARCHETYPES RETIRED (24 Dec 2026, * World; the user: \"only new plane, or pick a plane from the default list. Nothing in between\"): the parked aeroplanes' keys - the record names each by its default-list row (list:1 Piper Cub, list:50 Cessna 172, list:2 Jodel D112, list:8 Chinook); the save keeps the archetype keys, which the game reads as the same rows (25_airfield.js parkedKey).",
+ "fieldPatchesWhyTurnpads": "TURN-PADS (the user's bugs b18 / b19, 26 Dec: HOME 13/31's two turning areas truly round and level with the runway end; the look approved by the user 27 Dec 12:03 via A0; GATE TURNPAD): y_turn_nw and y_turn_se carry the surface alone - their paint is the round m_turn_nw / m_turn_se (64 points, no longer the octagon the surface keeps, so the paint folds into an area of its own) and their ground the new flattens t_turn_nw / t_turn_se, level with each end; the save, made before them, holds the octagon's paint in the pad's area (props.draw). The record's values of exactly the field that changed (props). Applied after the ship: a re-ship must apply it again - tools/scenery_ship.js applies no fieldPatches, and a save made before the pads would lay the octagon's paint back over m_turn_nw / m_turn_se",
  "removedFromRecord": [
   "s79",
   "s80",
