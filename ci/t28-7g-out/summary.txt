@@ -1,3 +1,10 @@
+STOPPED (REDS: superseded by glareseat-3)
+
 RUNNING t28-7g
 HEAD 96663a2dea14cd96ea62f865d21c1767d6c85772 (parent 1caec30089)
 node v22.23.5 nproc 4 start 2026-12-28T12:34:40Z
+
+== W3 meta:
+12:34:37 fresh detached worktree /workspace/wt-t28-7g HEAD 96663a2dea14cd96ea62f865d21c1767d6c85772; out: claude/ci-results-t28-7g, files under ci/t28-7g-out/
+12:34:37 cmd from the root: bash ci/t28-7/run.sh g "$PWD/out-t28-7g" (read first: NO build; GLARESEAT alone, --jobs=1)
+12:47:00 STOPPED (REDS: superseded by glareseat-3): GLARESEAT was running alone, cut, no verdict; its own process tree killed (pgid of t28-7g.sh); worktree removed
