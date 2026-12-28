@@ -1,10 +1,12 @@
-RUNNING polefar-2n
+DONE (reds: read against master d33acdc92a's base) polefar-2n
 JOB polefar-2n
 HEAD ad28055a918e10a7378e6215bdbfc0dd440af795
 node v22.23.5 nproc 4 start 2026-12-28T14:43:31Z
+end 2026-12-28T14:47:43Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BUILT | exit 0 | 5 s | GATE BUILT: PASS;
 SCENERYED | exit 1 | 102 s | GATE SCENERYED: FAIL (1);
+PREMISES | exit 0 | 137 s | GATE PREMISES: PASS;
 == FAIL rows, word for word
