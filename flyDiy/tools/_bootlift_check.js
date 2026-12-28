@@ -24,7 +24,8 @@
 //          and nothing was ever drawn. (1) THE DOOR: the app behind the cover is inert (#ui, #edView) and #bGo refuses - no
 //          roll-out, the garage chain goes on. (2) THE NET: a Go past the door (BOOT.state read 'gone' for that one click, as any
 //          future path might) - the roll-out lands, the world is drawn: the loop started.
-//   hard   BOOT.opt.hard set to 1.5 s as the boot reaches 'world' (the slow machine's case): the boot is NOT lifted while
+//   hard   BOOT.opt.hard set just past the boot's elapsed (min 1.5 s) as it reaches 'world' (the slow machine's case; WS-790:
+//          a fixed 1.5 s put the last resort, 5x, at 7.5 s from run() - the chain outgrew it): the boot is NOT lifted while
 //          its chain still lands steps (G1995's watchdog) - it ends on its own ('ready'), never 'hard timeout'
 //
 //   node tools/_bootlift_check.js                       the gate (the three children, one after the other)
@@ -106,7 +107,13 @@ async function child(which) {
     // (not 1 ms, as it was: boot.js lifts ANY chain at five times the timeout, the last resort (G1995), and 5 ms is past at
     // the first look - that row passed only while the chain ended before any look, so it never read the rule it is named for.
     // out.looks counts the looks taken past the timeout with the chain still running: none = the row proves nothing = red)
-    const HARD = 1500; out.looks = 0;
+    // WS-790 (REDS 28 Dec, base red c28-6: "fails ['hard timeout'], 8 virtual s"): the watchdog counts BOTH limits from run()'s
+    // start (B.opt.t0), not from 'world' - a fixed 1.5 s put the last resort at 7.5 virtual s FROM THE START, and once the
+    // chain ran past 7.5 s in all (it grew: 8 s) the last resort, not the rule this row reads, lifted it. The timeout is now
+    // set just past where the boot already stands (its elapsed at 'world' + 0.5 s, at least 1.5 s): past at the next look as
+    // before (the looks row still proves it), the last resort five times further out
+    const at = W.BOOT && W.BOOT.opt && W.BOOT.opt.t0 >= 0 ? (W.performance && W.performance.now ? W.performance.now() : 0) - W.BOOT.opt.t0 : 0;
+    const HARD = Math.max(1500, Math.ceil(at) + 500); out.looks = 0; out.timing = { atWorldMs: Math.round(at), hardMs: HARD, lastResortMs: 5 * HARD };
     let armed = W.BOOT ? W.BOOT._watchArmed : 0;
     if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = HARD;
     await P.until(() => {
@@ -115,7 +122,8 @@ async function child(which) {
       return B.state === 'gone';
     }, V_MAX);
     const L = bootLog(W);
-    out.end = { state: W.BOOT.state, ready: L.some(e => e.k === 'ready'), fails: L.filter(e => e.k === 'fail').map(e => e.reason), steps: L.filter(e => e.k === 'step').map(e => e.id), vS: Math.round(P.clock.t / 1000) };
+    out.end = { state: W.BOOT.state, ready: L.some(e => e.k === 'ready'), fails: L.filter(e => e.k === 'fail').map(e => e.reason), steps: L.filter(e => e.k === 'step').map(e => e.id), vS: Math.round(P.clock.t / 1000),
+      endMs: W.performance && W.performance.now ? Math.round(W.performance.now() - W.BOOT.opt.t0) : null };
   } else if (which === 'under') {
     const ok = await P.until(() => W.BOOT && W.BOOT.state === 'loading' && W.BOOT.set === 'garage' && W.BOOT.current && W.BOOT.current.id === 'world', V_MAX);
     const d = W.document, n0 = trips(W).length;
@@ -184,7 +192,7 @@ function verdict(r) {
     ok(d.restored, 'diag: the graphics put back exactly as they were');
   }
   if (r.which === 'hard') {
-    ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s)');
+    ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s; ' + JSON.stringify(Object.assign({}, r.timing || {}, { endMs: r.end.endMs })) + ')');
     ok(r.looks > 0 || !r.end.ready, 'hard: the watchdog looked past the timeout while the chain still ran (' + r.looks + ' looks: none = the row above proves nothing)');
   }
   ok(!r.errors.length, r.which + ': no page error (' + JSON.stringify(r.errors).slice(0, 300) + ')');
