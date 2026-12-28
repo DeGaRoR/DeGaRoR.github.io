@@ -14,3 +14,12 @@ UISMOKE   PASS   121.8 s
 GATE UISMOKE-PHONEFLY: PASS
 UISMOKE-PHONEFLY PASS    56.0 s
 == line 5 start 12:18:19: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UISMOKE-PHONE
+   line 5 exit 0 12:18:33
+GATE UISMOKE-PHONE: PASS
+UISMOKE-PHONE PASS    14.1 s
+== per gate (c28-b2, 12:18:33)
+JOINPARITY FAIL       1 1 FAIL;
+UISMOKE PASS       1 PASS;
+UISMOKE-PHONEFLY PASS       1 PASS;
+UISMOKE-PHONE PASS       1 PASS;
+REDS C28 b2 DONE 12:18:33: PASS 3 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
