@@ -1,1 +1,8 @@
-RUNNING glarestr-1 (WORKER-6) since 2026-12-28T17:14:26Z
+glarestr-1 HEAD 0f4c91a97dc3f6bf0c27bab82d386d98e3b1c5b9
+RAN glarestr-1
+CHECK | exit 0 | 0 s
+STRINGS_A | exit 0 | 0 s
+GLARESTRINGS: PASS (420 strings compiled, page A)
+STRINGS_B | exit 0 | 0 s
+GLARESTRINGS: PASS (174 strings compiled, page B)
+DONE glarestr-1
