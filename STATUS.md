@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T21:31:07Z (UTC)
+- updated: 2026-12-28T21:43:59Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: bootlift-trace
-- last progress: 2026-12-28T21:31:07Z planes-flexbis-4 DONE (the boom between 8415e5e55f and 20d19379d8; WINGFLEX absent at all points); bootlift-trace running
+- running: none: HOLDING
+- last progress: 2026-12-28T21:43:59Z bootlift-trace CUT at 1500 s (the hard row's trace shows settle); all queued jobs done; holding
 
 ## Queue (in order)
-RUNNING: bootlift-trace (be21799aa, BOOTLIFT hard row alone; the job caps it at 1500 s) -> then HOLDING. (planes-flexbis-4 DONE; t29b-build, ws812-2-built, corebuild-1 DECLINED: built files.)
+HOLDING (since 21:45Z 28 Dec); STANDING BY for A0. (hulleye-1, eyewing-1, grassfoot-1 were DONE earlier today; t29b-build, ws812-2-built, corebuild-1, grassfoot-1-built DECLINED: built files.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -178,6 +178,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - liftoff-16prof (* A0 REDS for Pilot): DONE 20:5xZ 28 Dec on 3b1c8d169: build 0, PROFILE exit 0, all 24 flights, 'GATE LIFTOFF (profile): DONE'; of note: DC-3 w9 new ABORT (rejected-takeoff: will not reach Vr, 479 m more needed, 1407 m left), PC-6 w9 new TOUCH 0.6 s -> claude/ci-results-liftoff-16prof
 - contact-master-1 (* A0 REDS, control for ws794-1n): DONE 21:1xZ 28 Dec on 6b3a5bb2f (master 4d5ce1961a): COMMITHYGIENE PASS, build 0, CONTACT FAIL on MASTER (7 rows: Jolene strip gravel/grass p5 -10.2/-11.4 mm, Jolene apron edge 797>749, apron side 2050>1977, grass edge 100>20, 02/20's band 11449 of 38764, w5 stock tyres) -> claude/ci-results-contact-master-1
 - planes-flexbis-4 (* A0 REDS, WS-783/786): DONE 21:29Z 28 Dec on a411261b2 (12 points; restarted after my runner removed its worktree at 20:31Z): DESIGNCHECK boom 2.8 mm ok up to 8415e5e55f, 4.2/4.1 mm FAIL from 20d19379d8 on; WINGFLEX NO VERDICT at all 12 (_wingflex_check.js not in those trees) -> claude/ci-results-planes-flexbis-4, NOTES file
+- bootlift-trace (* A0 REDS for Garage-phone, WS-790): CUT 21:42Z 28 Dec on be21799aa (the job's timeout 1500 s; NO VERDICT): '--only=hard' is not read by the check (it wants '--only hard'), so every row ran; the hard row FAIL with its trace: stuck on 'settle' from 4 s to 16.2 s -> claude/ci-results-bootlift-trace
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
