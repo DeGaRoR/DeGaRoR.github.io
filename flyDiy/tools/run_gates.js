@@ -698,6 +698,12 @@ const GATES = [
   { id: 'FRAMECOST', file: '_framecost_check.js', tier: 'core', weight: 2, wall: 180 },
   // CABIN-FAR (WS-299): the cabin simplified outside the cockpit; the cockpit view draws what it did (node pages, on and ?cabinfar=0)
   { id: 'CABINFAR', file: '_cabinfar_check.js', tier: 'core', weight: 2, wall: 600 },
+  // CABIN-FIRST (World 28 Dec): from the seat the aeroplane's plain opaque parts draw before the world (the depth test rejects what the cabin hides
+  // before it is shaded); the sort in a vm + 4 mutants, the source, the C172's and the Cub's opaque lists in the page
+  { id: 'CABINFIRST', file: '_cabinfirst_check.js', tier: 'core', weight: 2, wall: 2400, timeout: 3600_000 },   // (the fixed sample of seven, two pages at a time, A0 28 Dec)
+  // SEAT-CULL (World 28 Dec, part A of the seat job): from the seat the aeroplane's rigid parts wholly outside the view are not drawn, nothing in view
+  // ever left out (the fast turn); the rule in a vm + 5 mutants, the source, the C172's and the Cub's seats in the page
+  { id: 'SEATCULL', file: '_seatcull_check.js', tier: 'core', weight: 2, wall: 2400, timeout: 3600_000 },   // (the fixed sample of seven, two pages at a time, A0 28 Dec)
   // GLARE-SEAT (A0 27 Dec, the user's first subject - performance): from the seat, and with the glare off, the glare casts no ray (its pair walked the cabin: +7 ms a cockpit frame); the module in a vm, a mutant, five aeroplanes' pages
   { id: 'GLARESEAT', file: '_glareseat_check.js', tier: 'core', weight: 2, wall: 900 },
   // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)
