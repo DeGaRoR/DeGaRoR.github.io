@@ -69,9 +69,16 @@ html.phone:where(:not(.phfly)) #edInfoFold, html.phone:where(:not(.phfly)) #edIn
 html.phone:where(:not(.phfly)) #edWrap > #edProps, html.phone:where(:not(.phfly)) #edWrap > #edParts { display:none; width:100% !important; flex:1; min-height:0; border:0; }
 html.phone:where(:not(.phfly)) body.ph-props #edWrap > #edProps { display:flex !important; }
 html.phone:where(:not(.phfly)) body.ph-parts #edWrap > #edParts { display:flex !important; }
-html.phone:where(:not(.phfly)) body.ph-info #edWrap { display:none !important; }
+/* LAB-SWAP (the user 26 Dec): History is a sheet tab of its own - the editor's history view, no view bar over it; the PLAQUE is
+   Edit's third view - #edWrap keeps only its view bar (structure | finish | plaque) and #edInfo stands under it (--ph-vt:
+   the bar's height, phone.js) */
+html.phone:where(:not(.phfly)) body.ph-hist #edWrap > #edProps { display:flex !important; overflow-y:auto; overflow-x:hidden; }
+html.phone:where(:not(.phfly)) body.ph-hist #edViewTabs { display:none !important; }
+html.phone:where(:not(.phfly)) body.ph-plq #edWrap { bottom:auto !important; height:auto !important; }
+html.phone:where(:not(.phfly)) body.ph-plq #edWrap > #edProps { flex:none; overflow:visible !important; }
+html.phone:where(:not(.phfly)) body.ph-plq #edWrap > #edProps > :not(#edViewTabs) { display:none !important; }
 html.phone:where(:not(.phfly)) body.mode-ws #edInfo, html.phone:where(:not(.phfly)) body.mode-ws.info-off #edInfo { display:none !important; }
-html.phone:where(:not(.phfly)) body.mode-ws.ph-info #edInfo { display:flex !important; }
+html.phone:where(:not(.phfly)) body.mode-ws.ph-plq #edInfo { display:flex !important; top:calc(var(--ph-st) + var(--ph-vt, 48px)) !important; }
 html.phone:where(:not(.phfly)) #edParts { flex-direction:column; }
 /* THE EDIT TAB SCROLLS WHOLE: its heads (the structure / finish switch, the part's name and pills) scroll away with
    the rows - on a phone's height a fixed head left the rows ~190 px */
@@ -89,6 +96,17 @@ html.phone:where(:not(.phfly)) body.mode-ws #phTabs { display:flex; position:fix
 html.phone:where(:not(.phfly)) #phTabs button { flex:1; min-height:var(--ph-tap); border:0; background:transparent; color:#97907f;
   font:600 12px/1 'IBM Plex Sans', sans-serif; letter-spacing:.14em; text-transform:uppercase; }
 html.phone:where(:not(.phfly)) #phTabs button { border-radius:0; }
+/* LAB-SWAP: THE TEST FLIGHT one tap away whatever the tab - at the bar's right end, beside the tabs (phone.js #phFly: the
+   plaque's own #pqFly; shown when its row is, body.ph-fly) */
+html.phone #phFly { display:none; }   /* (labswap-2: scoped - GATE UISMOKE-PHONE refuses a phone.css rule that could reach the desktop; phone.js makes #phFly only on the phone) */
+html.phone:where(:not(.phfly)) body.mode-ws.ph-fly #phTabs { width:calc(var(--ph-sw) - var(--ph-flyw)); }
+html.phone:where(:not(.phfly)) body.mode-ws.ph-fly #phFly:not([hidden]) { display:block; position:fixed; bottom:0; z-index:47;
+  left:calc(var(--ph-sl) + var(--ph-sw) - var(--ph-flyw)); width:var(--ph-flyw); height:var(--ph-tab); min-height:var(--ph-tap);
+  border:0; border-radius:0; border-top:1px solid rgba(255,248,236,.12); border-left:1px solid rgba(255,248,236,.12);
+  padding:0 8px env(safe-area-inset-bottom, 0px); background:#3a2f1e; color:#f2c46b;
+  font:600 12px/1.1 'IBM Plex Sans', sans-serif; letter-spacing:.08em; text-transform:uppercase; }
+html.phone:where(:not(.phfly)) body.mode-ws.ph-fly #phFly:active { filter:brightness(.82); }
+html.phone { --ph-flyw:96px; }
 html.phone:where(:not(.phfly)) #phTabs button.on { color:#f4efe6; background:rgba(230,219,201,.07); box-shadow:inset 0 2px 0 #e6dbc9; }
 
 /* ---- THE HEADS: bigger targets, wrapping instead of ellipsising (R17) ---- */
@@ -96,7 +114,7 @@ html.phone:where(:not(.phfly)) #edViewTabs .edTab { min-height:40px; font-size:1
 /* LAB-HIST (the user 24 Dec: "replace the now defunct wear tab with the history ... too crowded to share its space with the part
    list"): the history tab in Wear's place (Wear is hidden here, profile.js WORKSHOP), the History section gone from the parts
    sheet, the view's lines at a finger's size (the bottom sheet's own: 40 px) */
-html.phone:where(:not(.phfly)) #edTabHist { display:block; }
+html.phone:where(:not(.phfly)) #edTabHist { display:none !important; }   /* LAB-SWAP: History is a sheet tab now */
 html.phone:where(:not(.phfly)) #edParts > #edHist { display:none !important; }
 html.phone:where(:not(.phfly)) #edHistView .ehRow { min-height:40px; font-size:13px; padding-left:14px; }
 html.phone:where(:not(.phfly)) #edHistView .ehX { width:40px; height:40px; font-size:18px; }
