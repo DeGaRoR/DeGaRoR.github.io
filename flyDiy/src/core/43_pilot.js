@@ -525,7 +525,11 @@ function makePilot(sim, def, world, opts) {
       const mx = R.mains.reduce((s, i) => s + N[i].p[0], 0) / R.mains.length;
       Lwb = Math.max(0.5, Math.abs(N[R.tw].p[0] - mx));
     }
-    return { Lwb, steer: Math.abs(def.params.twSteer || 0.5) };
+    // STEER-2: under ?steer=new the full-pedal angle at a ground speed (steerAt, 39_ground_path steerMax) for the feed-forward
+    // and the servos' bandwidth; live, no steerAt - every reader takes TW.steer as before
+    const T = { Lwb, steer: Math.abs(def.params.twSteer || 0.5) };
+    if (typeof steerNewOn === 'function' && steerNewOn()) T.steerAt = v => steerMax(def, v);
+    return T;
   })();
   const trike = A.rolloutMode === 'trike' || (def.params.twSteer || 0.5) < 0;
   // G435: ...AND A HIGH THRUST LINE ROLLS THREE-POINT. The tail-up schedule
@@ -4633,7 +4637,7 @@ function makePilot(sim, def, world, opts) {
           // +-1.5 m 2.42 / 2.32 / 2.35; +-2.5 m 2.27 / 2.00 / 1.95; +-4 m 2.11 / 1.79 / 1.55. A cap on the pedals' rate
           // instead (or on the feed-forward's, or a longer taxiRudTau) LAGS the heading loop: the S-turn off the stand
           // overshot to 0.72 rad and the ultralight pivoted on the spot once or twice (the taxi 40 -> 43-48 s)
-          const drFF = -Math.atan(TW.Lwb * (rodBoom ? pathKapMean(ap.path, K.jL, A.taxiKapWin ?? 4) : K.kapL)) / Math.max(0.05, TW.steer);
+          const drFF = -Math.atan(TW.Lwb * (rodBoom ? pathKapMean(ap.path, K.jL, A.taxiKapWin ?? 4) : K.kapL)) / Math.max(0.05, TW.steerAt ? TW.steerAt(Vg) : TW.steer);
           const drMaxG = 0.85 - 0.40 * clamp((Vg - 6) / 4, 0, 1);
           // a long straight (a backtrack) is taxied faster; the bend ahead
           // and the stop still govern through pathSpeed
