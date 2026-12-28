@@ -30,3 +30,11 @@ GATE WINGFLEX: PASS
   FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
   ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
 GATE DESIGNCHECK: FAIL
+== 83ecc3f577 HOTFIX 55-56 (built): bench-one-1 + user-stickers-1 (55), ws181-dryhull-1 (56)
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
