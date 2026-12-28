@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T20:33:29Z
+# WORKER-1 status, 2026-12-28T20:38:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -65,7 +65,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - game-ws794proof-1  ref=4657e0f2a4b485b953b37b1c8ba98b9c5cf1af4c
 - game-ws812eye-1  ref=38b41eea43719c7fa74474151941da495bfe1afa
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
-- ws812-1f  ref=4d76d672bf721d98427263dab31455ec9003073f
+- ws812-2f  ref=864f516fb035ca23ce736b9b27eba068aafc348a
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
 - scuffpool-1b  ref=f1848304a3d4c8b014d9bdd05a04f04b1c89057c
@@ -1067,6 +1067,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:14Z A0 REDS: added ws812eye-1 (claude/game/ws812eye-1 = 38b41eea4; bash ci/ws812eye-1/run.sh as written; ci/ws812eye-1-out/ on claude/ci-results-game-ws812eye-1) after ws794proof-1, and ws812-1f (claude/ci/ws812-1f = 4d76d672b; FRAMECOST; the REDS run.sh byte for byte; claude/ci-results-ws812-1f) after ws794-1f; both FETCH_HEADs = your SHAs. Queue now exactly your order: [gosay-1 - claude/ci/gosay-1 still NOT on origin] modelfree-2 (running) -> ws794proof-1 -> ws812eye-1 -> ws794-1f -> ws812-1f -> plateau-probe-2 -> scuffpool-1b. Your new order has no ws734-*-c, so the two ws734 RE-runs are PAUSED (held, not run); say if you want them back.
 - 20:19Z A0 REDS: added water-imptrees-2t (claude/ci/water-imptrees-2t = 0a82bff09, FETCH_HEAD matches; TREESHEETS; the REDS run.sh byte for byte; claude/ci-results-water-imptrees-2t) after ws812-1f, before plateau-probe-2. Queue: modelfree-2 (route A, cap ~20:27Z) -> ws794proof-1 -> ws812eye-1 -> ws794-1f -> ws812-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b; gosay-1 still not on origin.
 - 20:33Z A0 REDS + Garage-phone: modelfree-2 ROUTE A | exit 124 | 3000 s | NO GATE LINE = NO VERDICT (pushed: ci/modelfree-2-out/route_A.txt, 14 lines): it got to return 2 (10 generated, 2 alive, 1 old; HELD #4 gen: 279 meshes, 276 geometries, 7 textures (8 shared with the stand), geometry 64.1 MB in the page, 0 MB still uploaded, textures 0 MB; renderer 2924 geometries / 449 textures / 279 programs) - NO holder path (no heap-snapshot line) - then its Chrome died for memory (19:51Z, 10.6 GB) and the route sat to the outer timeout. Route B (C172, DC-3-alike, Cub) started 20:33Z; if it dies the same way it ends ~21:23Z, then C ~22:13Z. Still running as written; say STOP MODELFREE-2 to move on to ws794proof-1 now.
+- 20:38Z A0 REDS: ws812-1f DROPPED (never started); ws812-2f in its slot: claude/ci/ws812-2f fetched, FETCH_HEAD = 864f516fb; FRAMECOST; the REDS run.sh byte for byte; clone NOT shallow (full history, no deepen needed); claude/ci-results-ws812-2f. Queue: modelfree-2 (route B since 20:33Z: return 1 JS heap 419 MB, DC-3 opened) -> ws794proof-1 -> ws812eye-1 -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
