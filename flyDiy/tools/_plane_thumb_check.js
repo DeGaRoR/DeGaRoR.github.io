@@ -115,7 +115,8 @@ async function run(src, files) {
   for (let i = 0; i < 40 && idles.length; i++) idles.shift()();
   ok(JSON.parse(store.get('flydiy.thumb.mine:A')).h === h, 'a draw whose stand changed under it stores nothing');
   // (draw() is null on this stub whatever the stand does, so the line above can't see the re-check: the source is read for it)
-  ok(/if \(standHash\(\) !== q\.h\) return;/.test(src), 'saved(): the stand is re-checked before the draw');
+  // (PICHEAL 27 Dec: the re-check also says why - one 'thumb' log line before the same return)
+  ok(/if \(standHash\(\) !== q\.h\) (return;|\{ tlog\('mine:' \+ q\.name, [^}]*\); return; \})/.test(src), 'saved(): the stand is re-checked before the draw');
   T.forget('A');
   ok(!store.has('flydiy.thumb.mine:A') && T.get('mine:A') === null, 'forget() drops the picture');
   // THE BAKE
@@ -147,16 +148,19 @@ async function run(src, files) {
   // --selftest: each break must be caught
   const BREAKS = [
     ['live draw off', s => s.replace(LIVE_ON, LIVE_OFF), f => f],
-    ['encode in the draw task', s => s.replace('c = draw(true)', 'c = draw()'), f => f],
+    // (ADDR-GATES 27 Dec: BETA-TRIAGE b1d2216c5f gave saved() a second draw(true) - the break took only the first and went inert)
+    ['encode in the draw task', s => s.split('c = draw(true)').join('c = draw()'), f => f],
     ['off: saved() still draws', s => s.replace('if (!LIVE_DRAW || !name) return;', 'if (!name) return;'), f => f],
     ["off: 'mine:' reads the stored picture", s => s.replace('if (!LIVE_DRAW) return null;', ''), f => f],
     ['no save hook', s => s, f => Object.assign({}, f, { garage: f.garage.replace('window.PLANE_THUMB.saved(name)', 'window.PLANE_THUMB.x(name)') })],
     ['no load hook', s => s, f => Object.assign({}, f, { garage: f.garage.replace('window.PLANE_THUMB.saved(n)', 'window.PLANE_THUMB.x(n)') })],
     ['card asks PARKED first', s => s, f => Object.assign({}, f, { app: f.app.replace("try { if (window.PLANE_THUMB) thumb = window.PLANE_THUMB.get('mine:' + name) || null; } catch (e) {}\n", '') })],
     ['no hash check', s => s.replace('if (old && old.h === h && old.url)', 'if (false)'), f => f],
-    ['stand not re-checked', s => s.split('if (standHash() !== q.h) return;').join(''), f => f],
+    // (PICHEAL 27 Dec: the re-check carries its log line now - the break takes the condition, whichever body follows it)
+    ['stand not re-checked', s => s.split('if (standHash() !== q.h)').join('if (false)'), f => f],
     ['draw not warmed', s => s.replace('warm().then(() => whenStill(() => {', 'Promise.resolve().then(() => whenStill(() => {'), f => f],
-    ['probe keyed for the AA target', s => s, f => Object.assign({}, f, { app: f.app.replace('compileSliced(sc, null, lit)', 'compileSliced(sc, aa.target(), lit)') })],
+    // (ADDR-GATES 27 Dec: inert since PLANE-RENDERS R3 f304db9664 put the group cap after lit - the break now takes the target alone)
+    ['probe keyed for the AA target', s => s, f => Object.assign({}, f, { app: f.app.replace('compileSliced(sc, null, lit', 'compileSliced(sc, aa.target(), lit') })],
     ['forget keeps it', s => s.replace('L && L.removeItem(PREF + \'mine:\' + name)', '0'), f => f],
     ['fog off by null', s => s.replace('S.background = studioBg(THREE); R.shadowMap', 'S.background = studioBg(THREE); S.fog = null; R.shadowMap'), f => f],
     ['heroes index per ask', s => s.replace('if (heroesLoading || typeof fetch', 'if (typeof fetch'), f => f],
@@ -165,7 +169,8 @@ async function run(src, files) {
   let bad = 0;
   for (const [nm, bs, bf] of BREAKS) {
     const s2 = bs(src), f2 = bf(files);
-    if (s2 === src && f2 === files) { console.log('  selftest ' + nm + ': the break did not apply'); bad++; continue; }
+    // (a break that changes no byte of the source nor of any file it reads did not apply - a fresh copy of the files is no change)
+    if (s2 === src && Object.keys(files).every(k => f2[k] === files[k])) { console.log('  selftest ' + nm + ': the break did not apply'); bad++; continue; }
     const r = await run(s2, f2);
     if (!r.fails.length) { console.log('  selftest ' + nm + ': NOT caught'); bad++; }
   }

@@ -32,7 +32,16 @@
 // ============================================================================
 const PROP_DISC = (() => {
   'use strict';
-  const S = { on: true, rpmLo: 150, rpmHi: 420, ghost: 0.35, blurDeg: 22, gain: 2.2, maxA: 0.82, drift: 0.11, streak: 0.14 };
+  // B21 (the user, 26 Dec: "the prop of the cessna is not transparent enough when spinning ... it prevents seeing clearly the
+  // approach"): the disc was 2.2 x the blades' true coverage, lit in their own colour - a bright blade laid a light veil
+  // over the runway. Now: outside, `gain` 2.2 as before (1.2 was tried: from the chase the disc all but vanished, 1660 27 Dec -
+  // the outside keeps its disc); FROM THE SEAT (the cockpit eye) a second
+  // fill of the same texture - `gainIn` x the coverage, the ghosts and streaks weaker - and the disc's own light held to
+  // `litIn` of the blades' colour, matte (a real blade's back is painted flat black against the glare: from the seat it is
+  // a faint dark film, a painted tip a thin faint ring). The view is the page's (PROP_DISC.inside(cockpit) once a frame), one
+  // upload of the one texture on a change; the opacity stays the crossover's alone
+  const S = { on: true, rpmLo: 150, rpmHi: 420, ghost: 0.35, blurDeg: 22, gain: 2.2, maxA: 0.82, drift: 0.11, streak: 0.14,
+             gainIn: 0.55, ghostIn: 0.15, streakIn: 0.05, maxAIn: 0.35, litIn: 0.3, roughIn: 1 };
 
   // an orthonormal pair (u, v) with u x v = axis, so a turn of +a about the axis takes angle t to t + a
   function basis(ax) {
@@ -123,19 +132,28 @@ const PROP_DISC = (() => {
       }
     }
     // the texel: rgb the station's colour (sRGB bytes), a = gain x (swept x (1 - ghost) + ghost x blurred), with a
-    // faint concentric streak (the rings a real disc shows) and the last 4 % of the reach feathered
-    const rgba = new Uint8Array(NT * NR * 4), toS = x => x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055;
-    for (let ir = 0; ir < NR; ir++) {
-      const f = (ir + 0.5) / NR, streak = 1 + S.streak * (2 * hash(ir) - 1), edge = Math.min(1, (1 - f) / 0.04);
-      const cr = Math.round(255 * toS(col[ir * 3])), cg = Math.round(255 * toS(col[ir * 3 + 1])), cb = Math.round(255 * toS(col[ir * 3 + 2]));
-      for (let it = 0; it < NT; it++) {
-        const A = S.gain * ((1 - S.ghost) * cov[ir] + S.ghost * gh[ir * NT + it]) * streak * edge;
-        const q = (ir * NT + it) * 4;
-        rgba[q] = cr; rgba[q + 1] = cg; rgba[q + 2] = cb; rgba[q + 3] = Math.round(255 * Math.max(0, Math.min(S.maxA, A)));
+    // faint concentric streak (the rings a real disc shows) and the last 4 % of the reach feathered. fill(p): the same law
+    // under other dials ({ gain, ghost, streak, maxA }; absent = S's) - the seat's fill (B21)
+    const toS = x => x <= 0.0031308 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055;
+    const fill = p => {
+      p = p || {}; const gain = p.gain != null ? p.gain : S.gain, ghost = p.ghost != null ? p.ghost : S.ghost;
+      const stk = p.streak != null ? p.streak : S.streak, maxA = p.maxA != null ? p.maxA : S.maxA, out = new Uint8Array(NT * NR * 4);
+      for (let ir = 0; ir < NR; ir++) {
+        const f = (ir + 0.5) / NR, streak = 1 + stk * (2 * hash(ir) - 1), edge = Math.min(1, (1 - f) / 0.04);
+        const cr = Math.round(255 * toS(col[ir * 3])), cg = Math.round(255 * toS(col[ir * 3 + 1])), cb = Math.round(255 * toS(col[ir * 3 + 2]));
+        for (let it = 0; it < NT; it++) {
+          const A = gain * ((1 - ghost) * cov[ir] + ghost * gh[ir * NT + it]) * streak * edge;
+          const q = (ir * NT + it) * 4;
+          out[q] = cr; out[q + 1] = cg; out[q + 2] = cb; out[q + 3] = Math.round(255 * Math.max(0, Math.min(maxA, A)));
+        }
       }
-    }
-    return { R, r0, h, NT, NR, cov, rgba, n, basis: { a, u, v } };
+      return out;
+    };
+    const rgba = fill();
+    return { R, r0, h, NT, NR, cov, rgba, n, basis: { a, u, v }, fill };
   }
+  // the seat's dials (B21), for fill()
+  const inDials = () => ({ gain: S.gainIn, ghost: S.ghostIn, streak: S.streakIn, maxA: S.maxAIn });
 
   // the blade meshes' positions in the spinning part's frame: a child's own matrix applied (the cage's
   // blade meshes stand at identity); a SIBLING (the payload's proptip, positioned at the hub like the
@@ -175,7 +193,8 @@ const PROP_DISC = (() => {
     if (!blades.length) return null;
     const data = bladeData(THREE, part, blades), D = analyse(data, axis, opt);
     if (!D) return null;
-    const tex = new THREE.DataTexture(D.rgba, D.NT, D.NR, THREE.RGBAFormat);
+    let fills = { out: D.rgba, in: D.fill(inDials()) }, view = 'out';
+    const tex = new THREE.DataTexture(new Uint8Array(D.rgba), D.NT, D.NR, THREE.RGBAFormat);
     tex.wrapS = THREE.RepeatWrapping; tex.wrapT = THREE.ClampToEdgeWrapping;
     tex.magFilter = THREE.LinearFilter; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;
     if (THREE.SRGBColorSpace) tex.colorSpace = THREE.SRGBColorSpace;
@@ -206,10 +225,15 @@ const PROP_DISC = (() => {
     mesh.visible = false; mesh.userData.propDisc = true;
     part.add(mesh);
     let phase = 0, w = -1;
+    const rough0 = mat.roughness;
+    // the view's fill and light: the seat's (inside) or the world's; one copy into the one texture, only on a change
+    const setView = v => { if (v === view) return; view = v; tex.image.data.set(fills[v]); tex.needsUpdate = true;
+      if (mat.color) mat.color.setScalar(v === 'in' ? S.litIn : 1); mat.roughness = v === 'in' ? S.roughIn : rough0; };
     const ctl = {
       mesh, blades, D,
       // rpm: the shaft's (the prop's spinRate in rpm); spinAng: the part's own angle about `axis`; sense: +1 / -1
       update(rpm, spinAng, sense, dt) {
+        setView(INSIDE ? 'in' : 'out');   // B21: the seat's fill from the cockpit eye
         const r = Math.abs(rpm || 0), lo = S.rpmLo, hi = Math.max(lo + 1, S.rpmHi);
         const t = Math.max(0, Math.min(1, (r - lo) / (hi - lo))), k = S.on ? t * t * (3 - 2 * t) : 0;
         // the ghosts turn slowly with the engine's hand, faster as it winds up (never the true rate: that is the strobe)
@@ -224,15 +248,20 @@ const PROP_DISC = (() => {
         return k;
       },
       // the texture again from the same blades, under the dials as they are now (PROP_DISC.rebake())
-      rebake() { const D2 = analyse(data, axis, opt); if (D2) { tex.image.data.set(D2.rgba); tex.needsUpdate = true; } },
+      rebake() { const D2 = analyse(data, axis, opt); if (D2) { fills = { out: D2.rgba, in: D2.fill(inDials()) }; tex.image.data.set(fills[view]); tex.needsUpdate = true;
+        if (mat.color) mat.color.setScalar(view === 'in' ? S.litIn : 1); mat.roughness = view === 'in' ? S.roughIn : rough0; } },
+      get view() { return view; },
       dispose() { if (mesh.parent) mesh.parent.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); for (const b of blades) b.visible = true; const i = LIVE.indexOf(ctl); if (i >= 0) LIVE.splice(i, 1); },
     };
     LIVE.push(ctl); if (LIVE.length > 16) LIVE.shift();   // the dials' reach: the discs made last (an aeroplane has one to four)
     return ctl;
   }
   const LIVE = [];
+  // B21: the eye is the pilot's seat (app.js, once a frame: the cockpit view); every disc takes its seat fill at its next update
+  let INSIDE = false;
+  const inside = v => { INSIDE = !!v; return INSIDE; };
   const rebake = () => { for (const c of LIVE) c.rebake(); return LIVE.length; };
-  return { S, analyse, make, bladesOf, basis, rebake };
+  return { S, analyse, make, bladesOf, basis, rebake, inDials, inside };
 })();
 if (typeof window !== 'undefined') window.PROP_DISC = PROP_DISC;
 if (typeof module !== 'undefined') module.exports = PROP_DISC;

@@ -1175,7 +1175,9 @@
   function refsLoad() {
     if (refsP) return refsP;
     if (typeof fetch !== 'function') return (refsP = Promise.resolve(null));
-    return (refsP = fetch(refsUrl()).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => (REFS = j)));
+    // (PICADDR: the one address - a FICHE_REFS_URL given by a tool is taken as it is: it has a query or is a path of its own)
+    const u = refsUrl(), ua = root && root.FLYDIY_ADDR ? root.FLYDIY_ADDR(u) : u;
+    return (refsP = fetch(ua).then(r => (r.ok ? r.json() : null)).catch(() => null).then(j => (REFS = j)));
   }
   function refOf(rec, ctx) {
     if (!REFS || !rec) return null;

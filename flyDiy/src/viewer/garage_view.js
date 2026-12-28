@@ -119,8 +119,9 @@ var GARAGE_VIEW = (() => {
   }
   // ---- the pack ------------------------------------------------------------------------------------------------------
   async function load(base, THREE) {
-    const J = await (await fetch(base + 'scene.json')).json();
-    const buf = await (await fetch(base + 'scene.bin')).arrayBuffer();
+    const A = u => (window.FLYDIY_ADDR ? window.FLYDIY_ADDR(u) : u);   // (PICADDR: the one address - the cooked files are rewritten in place)
+    const J = await (await fetch(A(base + 'scene.json'))).json();
+    const buf = await (await fetch(A(base + 'scene.bin'))).arrayBuffer();
     const tex = {};
     const dress = (t, T) => { t.flipY = false; t.colorSpace = T.srgb ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.wrapS = t.wrapT = T.mirror ? THREE.MirroredRepeatWrapping : THREE.ClampToEdgeWrapping;   // (mirror: the wide ground past its own picture, cook.js) t.magFilter = THREE.LinearFilter;
       t.anisotropy = (typeof window !== 'undefined' && window.FLYDIY_ANISO) || 8; return t; };
@@ -130,10 +131,10 @@ var GARAGE_VIEW = (() => {
       // THE KTX2 TWIN (tools/garage_view/ktx2.js): transcoded in a worker to the GPU's own blocks, its mips inside - a quarter of
       // the plain picture's memory and no decode or mip on the frame. KTX2.off says when the page cannot (?ktx2=0, no format)
       if (T.ktx2 && typeof KTX2 !== 'undefined' && !KTX2.off('gview')) {
-        try { const r = await KTX2.load(base + T.ktx2, 'gview'), t = dress(new THREE.CompressedTexture(r.mipmaps, r.width, r.height, r.format, r.type), T);
+        try { const r = await KTX2.load(A(base + T.ktx2), 'gview'), t = dress(new THREE.CompressedTexture(r.mipmaps, r.width, r.height, r.format, r.type), T);
           t.generateMipmaps = false; t.minFilter = r.mipmaps.length > 1 ? THREE.LinearMipmapLinearFilter : THREE.LinearFilter; t.needsUpdate = true; tex[k] = t; st.ktx2++; return; } catch (e) { /* the plain picture */ }
       }
-      const blob = await (await fetch(base + T.file)).blob();
+      const blob = await (await fetch(A(base + T.file))).blob();
       // decoded off the main thread; the rows as the file has them (flipY is the texture's own, set below)
       const bmp = await createImageBitmap(blob, { imageOrientation: 'flipY', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
       const t = dress(new THREE.Texture(bmp), T); t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; tex[k] = t; st.plain++;

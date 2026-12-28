@@ -338,6 +338,44 @@
    "figures": [
     "dc3r mtow.sm 7.39453 -> 6.25998"
    ]
+  },
+  {
+   "date": "2026-12-27",
+   "reason": "a drift on master between 30bc6dbc9c and d280d41971 (23 Dec; the baseline rows were taken on a stale core 4b34c3499d; cause being bisected - not COWL-FRAME, which reads identical) + PLANES-TWBIG c17aa84f8e (b11: the tail wheel flown at its drawn 0.385 m)",
+   "core": "7d3e4d33f5ac8ec5",
+   "moved": [
+    "dc3r"
+   ],
+   "figures": [
+    "dc3r empty 7889.45 -> 7897.94",
+    "dc3r height 5.48791 -> 5.40006",
+    "dc3r min.mass 8684.49 -> 8692.98",
+    "dc3r min.Vs 108.488 -> 108.914",
+    "dc3r min.V75 317.739 -> 312.881",
+    "dc3r min.Vmax 353.28 -> 348.088",
+    "dc3r min.roc 11.0456 -> 10.7847",
+    "dc3r min.LD 14.6824 -> 14.3297",
+    "dc3r min.TOgrass 208 -> 214",
+    "dc3r min.cgMAC 57.223 -> 57.4504",
+    "dc3r min.sm 11.0479 -> 10.8353",
+    "dc3r typ.mass 9419.53 -> 9428.02",
+    "dc3r typ.Vs 113.032 -> 113.425",
+    "dc3r typ.V75 316.648 -> 311.75",
+    "dc3r typ.Vmax 352.564 -> 347.342",
+    "dc3r typ.roc 9.96016 -> 9.72444",
+    "dc3r typ.LD 14.6824 -> 14.3297",
+    "dc3r typ.TOgrass 229 -> 235",
+    "dc3r typ.cgMAC 56.1048 -> 56.3156",
+    "dc3r typ.sm 12.3029 -> 12.0339",
+    "dc3r mtow.Vs 125.116 -> 124.894",
+    "dc3r mtow.V75 312.755 -> 307.917",
+    "dc3r mtow.Vmax 349.993 -> 344.813",
+    "dc3r mtow.roc 7.54929 -> 7.45422",
+    "dc3r mtow.LD 14.6824 -> 14.3297",
+    "dc3r mtow.TOgrass 345 -> 365",
+    "dc3r mtow.cgMAC 60.1865 -> 60.3691",
+    "dc3r mtow.sm 6.25998 -> 6.07245"
+   ]
   }
  ],
  "planes": {
@@ -867,10 +905,10 @@
    "stamp": {
     "file": "builds/candidates/dc3_2026-10.json",
     "blob": "14fa34d9f02beef45548aca6e10bceb9f9a7d9c8",
-    "core": "4b34c3499dfc9112"
+    "core": "7d3e4d33f5ac8ec5"
    },
    "facts": {
-    "empty": 7889.45,
+    "empty": 7897.94,
     "fuelKg": 2900.16
    },
    "dims": {
@@ -880,44 +918,44 @@
     "cRoot": 4.63,
     "cTip": 1.4,
     "hSpan": 8.01753,
-    "height": 5.48791,
+    "height": 5.40006,
     "length": 19.5,
     "span": 29,
     "track": 5.64
    },
    "cases": {
     "min": {
-     "mass": 8684.49,
-     "Vs": 108.488,
-     "V75": 317.739,
-     "Vmax": 353.28,
-     "roc": 11.0456,
-     "LD": 14.6824,
-     "TOgrass": 208,
-     "cgMAC": 57.223,
-     "sm": 11.0479
+     "mass": 8692.98,
+     "Vs": 108.914,
+     "V75": 312.881,
+     "Vmax": 348.088,
+     "roc": 10.7847,
+     "LD": 14.3297,
+     "TOgrass": 214,
+     "cgMAC": 57.4504,
+     "sm": 10.8353
     },
     "typ": {
-     "mass": 9419.53,
-     "Vs": 113.032,
-     "V75": 316.648,
-     "Vmax": 352.564,
-     "roc": 9.96016,
-     "LD": 14.6824,
-     "TOgrass": 229,
-     "cgMAC": 56.1048,
-     "sm": 12.3029
+     "mass": 9428.02,
+     "Vs": 113.425,
+     "V75": 311.75,
+     "Vmax": 347.342,
+     "roc": 9.72444,
+     "LD": 14.3297,
+     "TOgrass": 235,
+     "cgMAC": 56.3156,
+     "sm": 12.0339
     },
     "mtow": {
      "mass": 11431,
-     "Vs": 125.116,
-     "V75": 312.755,
-     "Vmax": 349.993,
-     "roc": 7.54929,
-     "LD": 14.6824,
-     "TOgrass": 345,
-     "cgMAC": 60.1865,
-     "sm": 6.25998
+     "Vs": 124.894,
+     "V75": 307.917,
+     "Vmax": 344.813,
+     "roc": 7.45422,
+     "LD": 14.3297,
+     "TOgrass": 365,
+     "cgMAC": 60.3691,
+     "sm": 6.07245
     }
    }
   },

@@ -135,6 +135,11 @@
   const AA_TIERS = {
     off:   { ss: 1,    samples: 0, label: 'Off (4x MSAA)',
              why: 'the default framebuffer, as it was before G144' },
+    // RETRO-2X (the user 25 Dec ~13:00, with the pictures: "Ok for cheaper clouds and 2 times smoothing"): two samples in the target -
+    // retro's default (1.7-1.8 ms of a GTX 1060's frame at the Twin Otter's cockpit against 4x); the same half-float target, dither
+    // and stencil as 4x, half its sample memory. A player's own pick in the menu stays theirs
+    msaa2: { ss: 1,    samples: 2, label: 'Light (2x MSAA)',
+             why: 'two samples in the target - the lightest real smoothing, Retro\u2019s default' },
     // G1250 THE 4x TIER (QUICK-BYTES): `off` is not four samples once a pass asks for the target - the clouds'
     // needRT draws it at ZERO samples (buildRT's min below), the reversed depth alone at four. Four asked for
     // explicitly, the same half-float target, dither and stencil: 80 B/px against 8x's 144 (DEPTH32F_STENCIL8

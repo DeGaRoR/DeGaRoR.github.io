@@ -139,11 +139,13 @@ const GATES = [
   // SKY S3: the atmosphere's model against its numpy mirror, the calibration, the schedule
   { id: 'FOG', file: 'test_fog.js', tier: 'core' },
   { id: 'ATMO', file: '_atmo_check.js', tier: 'core' },
+  { id: 'SUNHZ', file: '_sunhz_check.js', tier: 'core' },   // SUN-HORIZON (b23, the user 26 Dec 22:31: the sun not hidden behind the Plateau's hill, a flicker): one exact horizon walk, the glare and the halo share it
   { id: 'FMIST', file: '_fmist_check.js', tier: 'core' },   // FOREST-MIST (2026-11-10): off is identical, the map, the weather's law, the row
   { id: 'CLOUD', file: '_cloud_check.js', tier: 'core' },
   // WS-224 (World, 6 Dec): the world boots and flies at ZERO samples on software GL (SwiftShader, no GPU slot, potato + the player's AA off - gamer and retro by hand: --cases all) without one page exception - the clouds' depth copy ran
   { id: 'CLOUDSOFT', file: '_cloudsoft_check.js', tier: 'core', wall: 1200 },
   { id: 'CLOUDGHOST', file: '_cloudghost_check.js', tier: 'core' },   // WS-149 (1 Dec): the clouds' depth read where the ray was last frame; the box's fast-turn record <= 1 px
+  { id: 'SMALLSKIN', file: '_smallskin_check.js', tier: 'core' },   // b04 (A0 26 Dec, the user's demo: the co-pilot's face jitters, worse with flight time): the crew's skin sent small to the GPU; a flight at 10 km in float32
   { id: 'FARSLOTS', file: '_farslots_check.js', tier: 'core' },   // PERF-LEAD 29 Nov: the far terrain's slot rows draw exactly their cut (the transparent mountains of L40N)
   { id: 'RAIN', file: '_rain_check.js', tier: 'core' },   // RAIN step 1 (LOOK-1, 16 Nov): the rain field - the weather map's A channel, rainAt, a dry day dry
   { id: 'SWAY', file: '_sway_check.js', tier: 'core' },   // LOOK-1, the user 2 Dec: the trees' sway is ONE law (trees.js SWAY_DECL), continuous across the phase wrap and a block rebuild, the mesh and its card together at the LOD edge (1 cm)
@@ -560,6 +562,7 @@ const GATES = [
   // GATE DMGCRASHUI (DMG-D4b, train 41): after a crash the crew is never drawn outside the wreck, a damaged aeroplane is not
   // certified (sim.damage().structural, the same inline and under the worker), and the card names it - worker and inline
   { id: 'DMGCRASHUI', file: '_dmg_crash_ui_check.js', tier: 'full', weight: 3, wall: 900 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 10.4 min a core run for a narrow check; the nightly --all runs it
+  { id: 'CRASHCAM', file: '_crashcam_check.js', argv: ['--selftest'], tier: 'core', wall: 5 },   // B22 (26 Dec): the camera after a crash - any camera input of the player's stops the wreck's drift (one row per input kind)
   // G2044-G2046 (DMG-SETTLE): a wreck's pieces lie ON the ground at rest (the user: "the pieces hover") - on the Cub, the
   // Jodel and the metal Cessna's 30 m/s trunk break-ups, 15 s: every detached piece's lowest node within +1 / -6 cm of
   // the ground (the boxes' third chords meet it at the drawn surface: 61_gen_frame `so`, 30_solver rC), its flown-snapshot
@@ -597,7 +600,7 @@ const GATES = [
   // (released members whole, unparted kinks), the member pool's plan and its pose (the vertex shader's JS mirror) on the
   // validated land builds' crashes. Three builds at once
   { id: 'DMGLOOK', file: '_dmg_look_check.js', tier: 'core', weight: 3, wall: 900 },
-  { id: 'DMGHEAL', file: '_dmg_heal_check.js', tier: 'core', weight: 4, wall: 300 },   // G1859.8 (DMG-WALL): a wreck's tears never reach the next flight (node page)
+  { id: 'DMGHEAL', file: '_dmg_heal_check.js', tier: 'core', weight: 4, wall: 900 },   // G1859.8 (DMG-WALL): a wreck's tears never reach the next flight (node page); b12 (27 Dec): + the cowl's case C (three nose strikes, Fly again, the shed) ~4 min more on a worker: wall 300 -> 900
   // G1886 (DMG-DAMP): the deformation damper takes deformation, not rotation - in vacuum the five validated builds spun
   // about roll, pitch and yaw keep L about the CG (<= 1e-3 over 10 s, the damper's own share <= 1e-5), the pre-G1885
   // damper as the control reproduces exp(-0.5 t), and a plucked wingtip still rings down as before; ~3.5 min
@@ -746,6 +749,12 @@ const GATES = [
   // no content hash (the pictures index.json, thumbs/, heroes/, fiches/) from the network first, its cache only offline; every
   // player list row has its build file, its picture and its hero (reads the BUILT sw.js: after build.js)
   { id: 'PICFRESH', file: '_picfresh_check.js', argv: ['--selftest'], tier: 'core', wall: 10 },
+  // PICADDR (A0 27 Dec, the returning player): the lists' pictures, indexes and plane lists at an address no older cache has
+  // seen (PLANE_THUMB.addr: ?h=<content hash> from build.js's FLYDIY_MEDIA_H, else ?v=<build>) - an old cache-first worker heals on visit 1
+  { id: 'PICADDR', file: '_picaddr_check.js', argv: ['--selftest'], tier: 'core', wall: 5 },
+  // PICHEAL (A0 27 Dec, the pictures end to end): every way a plane picture goes missing closed or said - a failed index asked
+  // again, a renamed plane's picture copied, storage full / a second save / a stale stand said, a broken tile healed; one 'thumb' line
+  { id: 'PICHEAL', file: '_picheal_check.js', argv: ['--selftest'], tier: 'core', wall: 5 },
   // BOATLAB (the user 15 Dec, the boat lab's nine prototypes as dev cards, "they should not appear in the beta"): each card
   // loads and joins, is finite, floats level on the sea; the class 'boatlab' never reaches the beta or the player's lists
   { id: 'BOATLAB', file: '_boatlab_check.js', tier: 'core', wall: 300 },   // (A0-BOATHULL B4: a snapshot per card, each in its own process)
@@ -1032,6 +1041,9 @@ const GATES = [
   // doors that replace P
   { id: 'STARTER', file: '_starter_check.js', tier: 'core' },
   { id: 'FLOATKIT', file: '_floatkit_check.js', tier: 'core' },   // G3445: the float kit (the seaplane propeller in / out, the card)
+  // FLOATCG-FIX (A0 25 Dec): a floatplane's station stands still - the PC-6 on Wiplines identical from its third plain build,
+  // saved and opened again where it stood, a saved station (the PA-18) never moved; three editor pages (~5 GB each, alone)
+  { id: 'FLOATCG', file: '_floatcg_check.js', tier: 'core', shardAlone: true, wall: 1800 },
   // 2026-09-03: what you SAVE is what is on the stand. The shelf's spec was
   // a cache of the editor that only a roll-out refreshed.
   { id: 'SAVE', file: '_save_check.js', tier: 'core' },
@@ -1309,6 +1321,7 @@ const GATES = [
   // G614: the premises' composed ground as an A h + B lattice (opt-in) against the analytic path, the ceiling over
   // it, and the surface / exclude cell indexes against the scans they replaced; ~40 s
   { id: 'PREMRASTER', file: '_premraster_check.js', tier: 'core' },
+  { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
   // cooked raster loads under the flag and reads the lazy raster to 0.05 mm, a stale cell is refused (~3 min)
@@ -1459,6 +1472,10 @@ const GATES = [
   // PA-18 in the classic style stand, float at gross, taxi and lift off (full, ~6 min)
   { id: 'FLOATSCLASSIC', file: '_floatsclassic_check.js', tier: 'core', wall: 60 },
   { id: 'ANGLEDLEG', file: '_angledleg_check.js', tier: 'core', wall: 240 },   // WS-482 (22 Dec, the user: "the petrel still has the horizontal part of its angle leg not moving with retract ... a new option in the leg types"): the mains' leg 5 - the Petrel's retracts as one assembly, its sections and angle reach the drawing and the physics, old cards keep their leg
+  // b01 (the user 26 Dec, the Cherokee and the Cessna STOL): the nose leg stands on the frame and runs through the cowl - the
+  // gear built with the cowl drawn = the gear on the body alone, to the bit (the page before COWL-FRAME); NOSE-ANCHOR (the
+  // user 26 Dec): + the anchor row's cowl choice (it reads the cowl, nothing else) and its save opened again; ~6 page boots
+  { id: 'NOSELEG', file: '_noseleg_check.js', tier: 'core', shardAlone: true, wall: 2400 },
   { id: 'PETRELTRIM', file: '_petrel_trim_check.js', tier: 'core', wall: 90 },   // SEAPLANES: the Super Petrel LS (V4.2) on the water - rest, run, level, away
   // LOOKS-ROUND2 (the user 4 Nov): a float keeps its paint and takes no letters: the table, the shader, the join, the three doors. ~1 s
   { id: 'FLOATLETTERS', file: '_float_letters_check.js', tier: 'core', wall: 2 },

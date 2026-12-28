@@ -3825,6 +3825,72 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     const b0 = B[q] + (B[q + 1] - B[q]) * fu, b1 = B[q + N] + (B[q + N + 1] - B[q + N]) * fu;
     return (a0 + (a1 - a0) * fv) * h + (b0 + (b1 - b0) * fv);
   }
+  // GROUND-CEIL (Perf Lead 26 Dec; the user's yes): THE TIGHT CEILING UNDER THE RASTER. The solver skips the ground for every
+  // node over the ceiling of the aircraft's box (flight_core step: world.groundMaxRect -> hMaxRect). The modifiers' own bounds
+  // are loose where a strip is graded down a slope - a grade's bound is the top of every profile segment that reaches the box
+  // (w15's second segment climbs 12.4 m over 347 m) and a bush strip's micro-relief adds its whole amplitude - so at the
+  // Plateau the ceiling stood 2.5 m (taxi) to 7.5 m (roll) over the ground, no node was ever under it and every node read the
+  // ground every substep: 76 % of a C172's taxi step (stepprof-5/6). Under the raster the ground the solver reads IS the
+  // lattice's: terrainFast(x, z, h) = grHeight = sum_k w_k (A_k h + B_k), the w_k >= 0 the bilinear weights of the four nodes
+  // round the point, summing to 1, so it never exceeds max_k (A_k h + B_k) <= max_k (A_k hB + B_k) for A_k >= 0, hB >= h the
+  // ground under it (the caller's B); a point no modifier cell holds, or a tile with nothing on it, reads h itself (<= hB).
+  // Then the world's terrainH adds a bush strip's stones (stonesAt: not in the lattice; their tallest, the field's stoneMax)
+  // and its caller the worn relief (groundMaxRect: wearBoundRect, as before). A node with A_k < 0 (none is: a blend keeps
+  // 1 - w of the ground) gives up: Infinity, the old ceiling stands. A TRUE upper bound, so the skip changes no contact:
+  // the flight is the same to the bit. The tiles come as grHeight takes them (the cache, the cook, a lazy bake).
+  function groundCeilOff() {
+    if (typeof globalThis !== 'undefined' && globalThis.FLYDIY_GROUNDCEIL === 0) return true;
+    return typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_GROUNDCEIL === '0';
+  }
+  function grTileAt(ti, tj) {
+    const k = grKey(ti, tj);
+    let T = grTiles.get(k);
+    if (T === undefined) {
+      T = grCooked(ti, tj); if (T === undefined) T = grBake(ti, tj);
+      grTiles.set(k, T);
+      if (T !== null) { grFront(T); grTrim(); }
+    }
+    return T;
+  }
+  function grLatticeMax(ax, az, bx, bz, hB) {
+    const p1 = F.toLocal(ax, az), p2 = F.toLocal(bx, az), p3 = F.toLocal(ax, bz), p4 = F.toLocal(bx, bz);
+    const lx0 = Math.min(p1[0], p2[0], p3[0], p4[0]), lx1 = Math.max(p1[0], p2[0], p3[0], p4[0]);
+    const lz0 = Math.min(p1[1], p2[1], p3[1], p4[1]), lz1 = Math.max(p1[1], p2[1], p3[1], p4[1]);
+    if (!(lx1 - lx0 < 4096 && lz1 - lz0 < 4096)) return Infinity;            // (a box that cannot be walked: the old ceiling)
+    let M = -Infinity, open = false;
+    // a point outside every modifier cell reads h (terrainFast): any such cell over the box puts hB in the bound
+    const C = 256;
+    for (let cj = Math.floor(lz0 / C); cj <= Math.floor(lz1 / C) && !open; cj++)
+      for (let ci = Math.floor(lx0 / C); ci <= Math.floor(lx1 / C); ci++) if (!index.query(ci * C + 1, cj * C + 1)) { open = true; break; }
+    if (open) M = hB;
+    for (let tj = Math.floor(lz0 / GR_TS); tj <= Math.floor(lz1 / GR_TS); tj++) for (let ti = Math.floor(lx0 / GR_TS); ti <= Math.floor(lx1 / GR_TS); ti++) {
+      const T = grTileAt(ti, tj);
+      if (T === null) { if (hB > M) M = hB; continue; }                         // nothing on the tile: the point reads h
+      // the cells a point of the box can fall in (grHeight's clamped i, j) and their corner nodes
+      const n = T.n, N = T.N, A = T.A, Bb = T.B;
+      let i0 = Math.floor((Math.max(lx0, T.x0) - T.x0) / T.r), i1 = Math.floor((Math.min(lx1, T.x0 + GR_TS) - T.x0) / T.r);
+      let j0 = Math.floor((Math.max(lz0, T.z0) - T.z0) / T.r), j1 = Math.floor((Math.min(lz1, T.z0 + GR_TS) - T.z0) / T.r);
+      i0 = i0 < 0 ? 0 : i0 > n - 1 ? n - 1 : i0; i1 = i1 < 0 ? 0 : i1 > n - 1 ? n - 1 : i1;
+      j0 = j0 < 0 ? 0 : j0 > n - 1 ? n - 1 : j0; j1 = j1 < 0 ? 0 : j1 > n - 1 ? n - 1 : j1;
+      for (let j = j0; j <= j1 + 1; j++) for (let i = i0; i <= i1 + 1; i++) {
+        const q = j * N + i, a = A[q];
+        if (!(a >= 0)) return Infinity;
+        const v = a * hB + Bb[q];
+        if (v > M) M = v;
+      }
+    }
+    if (!(M > -Infinity)) return Infinity;
+    // the stones (on the composed ground, not in the lattice): the tallest of every bush strip whose box reaches this one
+    let stone = 0;
+    for (let k = 0; k < microStrips.length; k++) {
+      const f = microStrips[k].f, b = f.bbox;
+      if (lx1 < b.x0 || lx0 > b.x1 || lz1 < b.z0 || lz0 > b.z1) continue;
+      const s = Number.isFinite(f.stoneMax) ? f.stoneMax : Infinity;
+      if (s > stone) stone = s;
+    }
+    // + the bilinear blend's rounding (a few ulps of a few hundred metres: 1 um is ample) and a cook's quantization
+    return M + stone + 1e-6 + (grCook ? GR_COOK_EPS : 0);
+  }
   // THE COOKED RASTER (G835, the architecture queue's C2b): the same tiles, baked OFFLINE by tools/premises_cook.js
   // per 256 m cell of the premises frame (GR_CELL: 16 x 16 tiles) and handed back by rasterLoad. A cell carries a
   // SIGNATURE of what its tiles were baked from (rasterCellSig: the frame, the definition of every modifier that
@@ -4205,7 +4271,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         if (r.t > T) T = r.t;
         add += r.add;
       }
-      return T + add + (grOn ? 1e-7 : 0) + (grCook ? GR_COOK_EPS : 0);   // (G614: the lattice's bilinear rounding, 100 nm; G835: a cook's quantization)
+      const old = T + add + (grOn ? 1e-7 : 0) + (grCook ? GR_COOK_EPS : 0);   // (G614: the lattice's bilinear rounding, 100 nm; G835: a cook's quantization)
+      // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): under the raster, the TIGHT ceiling as well - the lower of the two
+      if (!grOn || groundCeilOff()) return old;
+      const t = grLatticeMax(ax, az, bx, bz, B);
+      return t < old ? t : old;
     },
     terrainAt: (x, z) => O.terrainH(x, z, world.terrainH(x, z)),
     // the composed ground in the PREMISES frame

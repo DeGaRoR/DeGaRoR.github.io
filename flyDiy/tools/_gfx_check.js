@@ -60,7 +60,7 @@ const TABLE = [
   ['scenery',     'low',      'low',      'lean',     'full',     'full',     'full',     'the ladder, the user 9 Dec'],
   ['drawDist',    'vis',      'vis',      'vis',      'vis',      'vis',      'full',     'the ladder, the user 9 Dec'],
   ['terrain',     6,          6,          2,          2,          1,          1,          'the ladder, the user 9 Dec'],
-  ['aa',          'off',      'msaa4',    'msaa4',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec'],
+  ['aa',          'off',      'msaa4',    'msaa2',    'msaa',     'auto',     'full',     'the ladder; gamer auto, the user 15 Dec; retro light (2x), the user 25 Dec'],
   ['density',     100,        100,        100,        128,        160,        200,        'the user 9 Dec: dense on gamer'],
   ['bands',       'near',     'near',     'mid',      'mid',      'mid80',    'far',      'the ladder, the user 9 Dec; gamer 50 / 80 / 120 m (was 50 / 120 / 120), the user 20 Dec, live (VEG-FAR)'],
   ['shadows',     'off',      'off',      'off',      'near',    'full',    'ultra',    'the ladder, the user 9 Dec; retro off, the user 19 Dec (on for gamer and ultra, if possible current)'],
@@ -188,9 +188,9 @@ console.log('GATE GFX');
   const nBefore = w.log.filter(e => e[0] === 'fill').length;
   ok(nBefore === 0, 'the boot did not re-grid a fill already at gamer’s density (' + nBefore + ' re-grids)');
   G.set('preset', 'retro');
-  ok(w.FLYDIY_AA.tier() === 'msaa4' && w.TREE_FILL.get() === 100 && w.TREE_LOD.get().join('/') === '50/120/120' &&
+  ok(w.FLYDIY_AA.tier() === 'msaa2' && w.TREE_FILL.get() === 100 && w.TREE_LOD.get().join('/') === '50/120/120' &&
      w.rig.farShadow === false && w.rig.floor === 1.0 && w.WORLD.sun.castShadow === false,
-     'USER 4 Dec + THE LADDER 0-5 + 19 Dec (retro without shadows): retro uses soft AA (4x), 100 fill, near trees, no shadows, no cascade and floor off; the sun casts none');
+     'USER 4 Dec + THE LADDER 0-5 + 19 Dec (retro without shadows) + 25 Dec (retro 2x): retro uses light AA (2x), 100 fill, near trees, no shadows, no cascade and floor off; the sun casts none');
   ok(w.TREE_LOD.cap().join('/') === '2000000/3000000/2000000', 'TREE-CAP (A0 15 Dec): the mid bands row gives its rung budgets 2 / 3 / 2 M (' + w.TREE_LOD.cap().join('/') + ')');
   G.set('shadows', 'near');
   ok(G.get().preset === 'custom' && w.WORLD.sun.castShadow === true && w.rig.shadowMap === 2048, 'one option changed under a preset makes it custom (near shadows on retro: the sun casts again)');
@@ -686,7 +686,7 @@ console.log('GATE GFX');
     { const W = G.PRESET_WHY || {}, words = { v2c: /near you/, lean: /with its relief/, far1: /one a terrain type past 400 m/ }, sh = { near: /near shadows/, full: /full shadows/ };
       for (const p of ['current', 'gamer']) is(p + "'s words match its rows", words[want[p]].test(W[p]) && sh[FROZEN[p].shadows].test(W[p]), true); }
     is('quick+ on gamer at pv 16', say(Object.assign(full('gamer'), { ground: 'v2b', preset: 'custom', pv: 16 })), 'custom v2b new classic auto');
-    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('high picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'custom far1 21'); }
+    { const st2 = {}, w2 = boot(st2); w2.GFX.set('ground', 'far1'); const g2 = boot(st2).GFX.get(); is('high picked in the menu, next load', g2.preset + ' ' + g2.ground + ' ' + g2.pv, 'custom far1 22'); }   // pv 22: RETRO-2X (the user 25 Dec)
     // VEG-FAR (pv 20, the user 20 Dec): a player ON gamer takes the trees' lighter edge once; the old step on a custom mix, or on another preset, stays
     { const b = o => { const g = boot({ 'flydiy.gfx': JSON.stringify(o) }).GFX.get(); return g.preset + ' ' + g.bands; };
       is('a gamer saved on near trees at pv 19', b(Object.assign(full('gamer'), { bands: 'mid', pv: 19 })), 'gamer mid80');
@@ -703,6 +703,15 @@ console.log('GATE GFX');
     is('a gamer saved on high at pv 20', say(Object.assign(full('gamer'), { ground: 'far1', pv: 20 })), 'gamer v2c new classic auto');
     is('high on a custom mix at pv 20', say(Object.assign(full('gamer'), { ground: 'far1', shadows: 'off', preset: 'custom', pv: 20 })), 'custom far1 new classic auto');
     is('high picked since (pv 21)', say(Object.assign(full('gamer'), { ground: 'far1', preset: 'custom', pv: 21 })), 'custom far1 new classic auto');
+    // RETRO-2X (pv 22, the user 25 Dec: "Ok for cheaper clouds and 2 times smoothing"): a player ON retro had soft (4x) as the default and takes
+    // light (2x) once, still ON retro; soft on a custom mix, or picked since, stays; potato keeps soft; the menu shows the true tier
+    { const aa = o => { const g = boot({ 'flydiy.gfx': JSON.stringify(o) }).GFX.get(); return g.preset + ' ' + g.aa; };
+      is('a retro saved with soft at pv 21', aa(Object.assign(full('retro'), { aa: 'msaa4', pv: 21 })), 'retro msaa2');
+      is('soft on a custom mix at pv 21', aa(Object.assign(full('retro'), { aa: 'msaa4', shadows: 'near', preset: 'custom', pv: 21 })), 'custom msaa4');
+      is('soft picked since (pv 22)', aa(Object.assign(full('retro'), { aa: 'msaa4', preset: 'custom', pv: 22 })), 'custom msaa4');
+      is('a potato saved at pv 21', aa(Object.assign(full('potato'), { pv: 21 })), 'potato msaa4');
+      is('Retro on a fresh pick', (() => { const w0 = boot({}); w0.GFX.set('preset', 'retro'); return w0.GFX.get().aa + ' ' + w0.FLYDIY_AA.tier(); })(), 'msaa2 msaa2');
+      { const st4 = {}, w4 = boot(st4); w4.GFX.set('preset', 'retro'); w4.GFX.set('aa', 'msaa4'); const g4 = boot(st4).GFX.get(); is('soft picked on retro in the menu, next load', g4.preset + ' ' + g4.aa, 'custom msaa4'); } }
     for (const p of ['retro', 'current', 'ultra']) is('a ' + p + ' saved at pv 20', say(Object.assign(full(p), { pv: 20 })).split(' ').slice(0, 2).join(' '), p + ' ' + want[p]);
     const st = {}, w = boot(st); w.GFX.set('rockLook', 'classic'); const again = boot(st).GFX.get();
     is('classic picked in the menu, next load', again.rockLook + ' ' + again.pv, 'classic ' + w.GFX.get().pv);
@@ -710,7 +719,7 @@ console.log('GATE GFX');
   for (const [tier, row] of Object.entries(G.PRESETS)) {
     // RESTATED 10 Dec (the user: "keep 50% resolution on the phone setting, and only for this one please"): laptop = 0 Phone at 0.5, every other preset still 1
     ok(row.scale === (tier === 'laptop' ? 0.5 : 1) && row.clouds === (tier === 'laptop' ? 'off' : tier === 'ultra' ? 'full' : 'half') &&
-       row.aa === ({ laptop: 'off', potato: 'msaa4', retro: 'msaa4', current: 'msaa', gamer: 'auto', ultra: 'full' })[tier], 'USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on ' + tier);
+       row.aa === ({ laptop: 'off', potato: 'msaa4', retro: 'msaa2', current: 'msaa', gamer: 'auto', ultra: 'full' })[tier], 'USER 4 Dec + THE LADDER 0-5 (the user 9 Dec: AA off / soft / soft / smooth / smooth / smoothest; RETRO-2X 25 Dec: retro light; AA-AUTO 15 Dec: gamer auto): resolution, clouds and AA on ' + tier);
     const stored = { preset: tier, build: tier, pv: 10, clouds: 'off', scale: 0.67, town: 'nearby', fps: 60, fpsOwn: true };
     const migrated = boot({ 'flydiy.gfx': JSON.stringify(stored) }).GFX.get();
     ok(migrated.preset === tier && migrated.clouds === row.clouds && migrated.aa === row.aa && migrated.scale === row.scale &&

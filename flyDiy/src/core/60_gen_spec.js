@@ -3923,11 +3923,13 @@ const GEN_CAGE_ROW_NEUTRAL = { stBrace: 0, bpWireSec: 0, wgFillet: 0, eng_bmepK:
                                ctlRuns: 0, rodMat: 0, rodWallMm: 1.2, s1Ul: 0, aeroAftOver: 0, instPod: 0, towHook: 0, canClear: 0,
                                brkHold: 0, wgStrutSec: 0, wgJury: 0, certCat: 0, wgBrake: 0, dashHood: 0, rodOn: 1, spinOn: 1, stAllMove: 0, stabUp: 14, stabDn: 4,
                                vtWheels: 0, vtD: 0.2, vtWide: 0, vtFork: 0.03, vtCastor: 0, vtBar: 0, vtBarAt: 0.5,
-                               fltKitPrevDrop: 0 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
+                               fltKitPrevDrop: 0, s2Anchor: 0 };   // (CAR, 12 Nov: the boom's rod and the spinner's cone, ON by default - every build as it was - absent from every key at 1; GATE STOL found them moving the six validated builds' keys at the TOW-LAUNCH x CAR merge)
                                // (LAZAIR, 24 Nov: the V hung down's tip wheels' rows, off - the vt* keys)
                                // (BRUTUS-3, 25 Dec: the float kit's undo memory fltKitPrevDrop - the keel height it gives back when the floats
                                //  come off, _cage_float.js PAGE.defaults 0 - the join writes it into every cage; at 0 it is absent from every key,
                                //  or GATE STOL saw the six validated builds' certificates withdrawn by a field nobody set)
+                               // (NOSE-ANCHOR, 26 Dec: the nose leg's anchor s2Anchor - 0 on the fuselage, the frame every build stands on since
+                               //  b01 - absent from every key at 0: no card, no certificate, no parked bake moves for a row nobody set)
 // STRUT-OPTIONS (2026-11-10): THE LIFT STRUT'S OPTIONS - the figures the frame (61_gen_frame, the jury strut's members)
 // and the aero (62_gen_aero genStrutOptCdA, the drag of a round strut and of the jury) read. None is read by a build
 // without bracing.section / bracing.jury.
@@ -7457,7 +7459,10 @@ function clampSpec(spec) {
   const bigG = genBig(S);
   S.gear.track = genClampN(S.gear.track, 0.90, bigG ? 8.00 : 3.50);
   S.gear.wheelR = genClamp(S.gear.wheelR, 0.10, bigG ? 0.90 : 0.40);
-  S.gear.twR = genClamp(S.gear.twR, 0.05, 0.25);
+  // b11 (the user 26 Dec, the DC-3's tail wheel half in the ground, Screenshot 171829): A BIG AEROPLANE'S TAIL WHEEL
+  // TO 0.45 m, as its mains above. The flat 0.25 m flew the user's DC-3 (s2R 0.385) and Twin Otter v2 (0.41) on a
+  // smaller wheel than the one drawn, the drawn tyre 13.5 / 16 cm into the ground; a light aeroplane keeps 0.25 to the bit
+  S.gear.twR = genClamp(S.gear.twR, 0.05, bigG ? 0.45 : 0.25);
   // Leg lengths: generous, because a stilt-legged bush aeroplane and a squatting
   // racer are both aeroplanes somebody builds. The floor is rule 5 (a leg this
   // short has no vertical stiffness whatever its k) and the shakedown says so.

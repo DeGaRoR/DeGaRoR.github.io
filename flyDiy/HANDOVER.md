@@ -323660,3 +323660,101 @@ CAGE_CHAIN.derived the crew is not re-run in the drag, so it sat at another plac
   LIVERYSTICKERS, LIVERYTEXT, STICKERFIT, INSTANTREL (3 shards), INSTANT, PARKED, COMMITHYGIENE PASS; DERIVED's 18 shards PASS
   but for list:27 (Ultralight twin on floats) and list:58 (PC-6 on Wiplines), both red on the base 4ca2120cbf too (the PC-6's
   is FLOATCG-FIX's, planes-floatcg-1). Merges clean onto master e1957d192a.
+
+## NOSELEG: THE NOSE LEG STANDS ON THE FRAME AND RUNS THROUGH THE COWL AGAIN (27 Dec 2026, * Planes - fleet fixes, claude/ready/planes-noseleg-1-1)
+
+- the fault (b01, the user 26 Dec, the Cherokee K96NR and the Cessna STOL in the garage: the nose wheel's leg ENDED ON THE COWL - a
+  very long leg, a huge wheel, the nose high): COWL-FRAME (d4c6a89cf, 23 Dec) made the page read the cowl's shells in the layers'
+  frame, as node always had, so NOSE-ON-COWL's table (15 Nov: ahead of the body's front the airframe is the cowl) reached the LEGS
+  on the page for the first time; the nose leg, ahead of the firewall, padded onto the cowl's belly instead of rooting on the
+  nearest frame member (openMount). Drawn pitch at rest: STOL -0.3622 rad (20.8 deg nose-up) vs -0.1313 (7.5 deg) before, the
+  Cherokee -0.2613 (15.0 deg) vs -0.0630 (3.6 deg).
+- the cure (_cage_gear.js NOSE-ON-THE-FRAME): the legs, their mounts, the fold's fit and the doors read the BODY's own airframe
+  (AFl = AFbody, AFxl = exact(AFbody)); the PUBLISHED table (CAGE_GEAR.AF: the join's cowl deck, the fitting sites) keeps the cowl,
+  so the page and node still agree (GATE JOINPARITY). Behind the firewall the two tables are the same to the bit. The station's
+  st.mountKind (what the leg stands on, for the gate) is NOT enumerable: the contacts every gate hashes stay master's (GATE
+  ANGLEDLEG's Cub / 172R / 172R-retract records). Cards untouched.
+- GATE NOSELEG (new, _noseleg_check.js; JOINPARITY: declared on the flydiy.wip page list): the T-RUEX of 8 Nov, the STOL and the
+  Cherokee on the editor page - the cowl drawn ahead of the body, and the gear with the cowl drawn = the gear with the cowl's shells
+  hidden (the old page's table), every vertex, the axles and the pose, to the bit.
+- the flown wheel: the join measures gear.twX / twY off the drawn single contact (_cage_join), so the flown nose wheel stands at the
+  drawn axle; 61_gen_frame's tricycle node hangs on the firewall's lower corners and the mount's lower cups, never on the cowl.
+- proofs: noseleg-p1 (WORKER-9; gate tree a9410bcc04 / fix 09b4b1471 / master e1957d192a): NOSELEG FAIL on the gate tree as designed
+  (8.08e-2 / 0.472 / 0.868 m), PASS on the fix; GEAR, CLIP, PROPCLEAR, COMMITHYGIENE, DERIVED list:50 / 109 / 113 PASS; ANGLEDLEG and
+  JOINPARITY red on 09b4b1471 (mountKind enumerable, the gate undeclared) -> d1b1d0234. noseleg-p2-1 (WORKER-9, on d1b1d0234):
+  ANGLEDLEG, JOINPARITY, NOSELEG, GEAR, PROPCLEAR, COMMITHYGIENE PASS (the 172R / 172R-retract records on master's pins).
+- the flown rows (noseleg-flown-1, WORKER-4; the card as the game's load door joins it, flown on each tree's physics; PRE = d4c6a89cf^
+  30bc6dbc9c, the page before COWL-FRAME; FIX = 09b4b1471, the same geometry as d1b1d0234):
+  - the STOL: drawn deck 7.52 deg, nose axle y -1.1499, twY -0.6755 on PRE and on FIX, identical; settled pitch 2.292 | 2.171 deg;
+    prop disc 0.479 | 0.479 m over the ground (PROPCLEAR >= 0.10); tail strike 19.44 deg about the mains; TOUR HOME>HOME ok | ok
+    (lift-off 125.5 | 124.8 m, touchdown 1.56 | 1.55 m/s, run 84 | 83 m), HOME>w15>HOME 2/2 ok | 2/2 ok.
+  - the Cherokee: drawn deck 3.61 deg, nose axle y -0.8927, twY -0.2987, identical; settled pitch 2.749 | 2.749 deg; disc 0.277 |
+    0.277 m; tail strike 12.01 deg; TOUR every number the same (lift-off 194.7 m, touchdown 0.47 m/s, run 478 m), 2/2 ok | 2/2 ok.
+  - on the cowl (COWL-FRAME's gear, 23-26 Dec) for comparison: the STOL's deck 16.0 deg at rest (tail strike at 19.4), settled 12.1
+    deg, lift-off 152.4 m.
+- Deform (via A0): noseleg-1 alone takes the STOL's standing yields from 361 to 0 and the Cherokee's tail at 2.5 m/s from 1.08 to 0.74.
+- the cowl's gear comes back as the user's own choice, the row "Nose leg anchor" (s2Anchor, absent = on the fuselage): branch
+  claude/planes-noseanchor-1 on top of this, its own ready.
+
+## FLOATCG: THE PC-6's FLOATS STAND STILL ON PLAIN BUILDS (26 Dec 2026, * Planes - fleet fixes, claude/ready/planes-floatcg-1-1)
+
+- the fault (GATE DERIVED list:58, red on master e1957d192a): the float step (_cage_float.js) stood on the CG the previous build
+  published, so the PC-6 on Wiplines moved its floats x0.18 of the last move on EVERY plain build - never settled, never the same
+  card twice.
+- the cure: floatCgStand stands the step on the fixpoint of its configuration's last two (CG stood on, CG measured) pairs - a
+  secant on the length, the CG's HEIGHT held at the configuration's first build (fcgY; stepping it beside the length put each pair
+  on a different line). Guards: near-equal pairs keep the last station; g outside -0.2..0.6 or a single pair take the old one-step
+  rule; a CG not published again stands still; a HELD station (saved card) is never touched. garage.js settleFloatCg reads the
+  CG the layer read (cgIn).
+- GATE FLOATCG (new, core, _floatcg_check.js): the PC-6 on floats built 4 times: identical from the third build ("settled"), saved
+  and reopened where it stood (x3), and the PA-18's saved station kept to the bit (0.99093689 x3).
+- proof floatcg-p2 (WORKER-3, on 59dafe0e0 = this fix merged onto master e1957d192a, columns fix | master): FLOATCG PASS | n/a;
+  DERIVED list:58 PASS | FAIL (cured); list:25, 6, 4 PASS | PASS; FLOATS, FLOATSCLASSIC, FLOATKIT, SEAPLANE, JOINPARITY, SAVE,
+  INSTANT, HULL, COMMITHYGIENE PASS | PASS. Results: claude/ci-results-floatcg-p2.
+- NOT this fix (named red, both columns): DERIVED list:27 (Ultralight twin on floats) - the engNacAt slider walk differs by ~7e-5 m
+  where the crew ran 0/3 on, 3/3 off; on master it differs at the 0.59 stop, here at 0.15/0.42: the crew's settle in the drag,
+  not the float step.
+
+### FLOATCG-FIX-2 (27 Dec 2026, claude/ready/planes-floatcg-1-2 - REPLACES the -1's cure above; the -1 was pulled from the 26 Dec tree)
+
+- why the -1 went: GATE SKIS red on planes-floatcg-1-1 - the validated twin floatplane (the ultralight fixture with gearFloats patched
+  on, tools/_load_build.js VALIDATED.twinFloats) moved its def, sheet and flown steps (ba231b723347 / eac0dc44c385 / da4c17d77447).
+  The -1's height held per configuration moved the step on the load door's CG handshake build - a one-step build - so a floatplane
+  loaded without a station no longer stood where it always had; GATE STOL's twinFloats keys and DMGCLUSTERS' twin row (0.913 ->
+  0.927) moved with it.
+- the cure (_cage_float.js floatCgStand): THE SECANT RUNS ON THE STATION ITSELF - zA the one-step rule's station of the CG stood on,
+  zB the one of the CG measured after it (the 12 deg rule folds the CG's length and height into the one number the floats ride; the
+  map is one line in the station). No held height (fcgY gone), no cgIn (garage.js back to F.cgM, empty diff). A build with fewer
+  than two pairs of its configuration, or whose last pair still moves more than 1 mm (FCG_NEAR: the load door's rounds and its
+  handshake), is the one-step rule, its station to the bit the old one. A pending move under a micron is SETTLED (FCG_SETTLE 1e-6:
+  floatcg2-1 showed the secant's own rounding, 9e-9 m, re-running on the fourth build).
+- proof floatcg2-2 (WORKER-8, on 42ef025093 = this branch merged onto 186e652de6): SKIS PASS with the twin at the BASE bytes
+  (2c3738deac86 / 388c961209c3 / d3aee65b3f44, 123 nodes - no re-bless); STOL PASS; DMGCLUSTERS' twin SEVERE 0.913 (red as on base);
+  FLOATCG PASS (the PC-6: 0.87260 one-step, 0.86978 one-step, 0.8691623345819 fixpoint g 0.1797, then settled to the bit; saved and
+  reopened where it stood; the PA-18's 0.99093689 kept); DERIVED list:58 PASS (cured), 25 / 6 / 4 PASS, 27 FAIL (base, named above);
+  FLOATS, FLOATSCLASSIC, FLOATKIT, SEAPLANE, JOINPARITY, SAVE, HULL, COMMITHYGIENE PASS. Results: claude/ci-results-floatcg2-2.
+
+### NOSE-ANCHOR: THE USER'S "NOSE LEG ANCHOR" ROW (27 Dec 2026, * Planes - fleet fixes, claude/ready/planes-noseanchor-1-1, on top of NOSELEG)
+
+- the user (26 Dec, via A0): "for the front leg, I'd like an option 'anchor on fuselage' (previous option, to be used for the piper
+  cherokee and the cessna stol) and 'anchored to the cowl', which corresponds to the new behaviour".
+- the row: s2Anchor (the third wheel's station group, _cage_gear.js station(); _cage_parts.js), 0 'on the fuselage' / 1 'on the
+  cowl'. ABSENT = 0 = the fuselage = NOSELEG's legs, neutral in every key (CAGE_DEFAULT_ABSENT, GEN_CAGE_ROW_NEUTRAL). It shows only
+  where it changes something: a nose wheel (s2On, not a skid) and CAGE_GEAR.noseCowl - a cowl drawn ahead of the body and the single
+  wheel ahead of the mains' mean - or the row already set. On the cowl, the legs read the published table with the cowl (AF / AFx:
+  COWL-FRAME's gear of 23-26 Dec, a code branch, not a copy); on the fuselage, the body's own (AFl / AFxl).
+- GATE NOSELEG (its rows added): ROW (noseCowl true, false with the cowl hidden), ABSENT (the fuselage's save writes no s2Anchor),
+  CHOICE (on the cowl the gear reads the cowl - > 1 mm from the fuselage's; with the cowl hidden the fuselage's to the bit; built
+  again the same), KEPT (the save writes s2Anchor 1; opened again the cowl's gear to the bit). Wall 2400 s (it runs long: run it
+  straight from its file when timing matters).
+- proofs (on 02d9334d9f; noseleg-1 d1b1d0234; the gate tree a9410bcc0 = COWL-FRAME's page): PROOF A, the row absent = noseleg-1 to
+  the bit, 12 of 12 nose-wheel cards (noseanchor-3 chunks A1/A2 + noseanchor-3a-cut: T-RUEX 50, Electric trainer 61, Skymaster 56,
+  Super Petrel 41, B-CESS 40, twinBoomFail 22, Wilga host 3, flydiy-build 3 31, four-engine 65, the STOL 113, the Cherokee 109,
+  Twin Otter v2 128); PROOF B, s2Anchor 1 = the gate tree's gear to the bit, the STOL and the Cherokee (noseanchor-3b-cut: pitch
+  -0.3622 / -0.2613, the 23 Dec stance). NOSELEG PASS (every row, the three cards), COMMITHYGIENE PASS (WORKER-6 by hand). JOINPARITY
+  and ROUNDTRIP: the box (Assist, 27 Dec). The other 15 nose-wheel cards' proof runs after Brutus-4.
+- the flown rows (noseleg-flown-1): the Cherokee ON THE COWL rests at 15.0 deg, past its 12.0 deg tail-strike angle, and
+  GROUND-LOOPS on both TOUR landings (0 of 2); on the fuselage 3 of 3. The STOL on the cowl 16.0 deg (tail strike 19.4), 3 of 3,
+  lift-off 152 m (125 on the fuselage). The T-RUEX of 26 Dec, the Twin Otter v2 and the Pipistrel: the same in both choices.
+- next (A0, after Brutus-4): the row's hint shows the resting angle for the chosen anchor and warns past the tail-strike angle
+  ("stands tail-heavy, will be hard to land"), from the design, no plane names (planes-noseanchor-2).

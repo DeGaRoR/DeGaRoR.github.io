@@ -2302,6 +2302,8 @@ function makeSim(def, world) {
   // take, so the trajectory is the same bits. A node that leaves the box samples as before. Measured on
   // the Jolene roll-out: ~45 % of the solver was this pass.
   let hbLive = false, hbH = 0, hbX0 = 0, hbX1 = 0, hbZ0 = 0, hbZ1 = 0;
+  // (GROUND-CEIL: the skip starts GC_MARGIN over the ceiling - the ground pass's 3 cm touch; params.gcMargin is GATE GROUNDCEIL's mutant only)
+  const GC_MARGIN = typeof P_.gcMargin === 'number' ? P_.gcMargin : 0.03;
   out.gndSampled = 0; out.gndSkipped = 0;
   function setGroundCone(on) { coneOn = !!on; }
   // THE FLOATS (H1, G382): a build on floats carries parts.floats — two
@@ -2785,7 +2787,7 @@ function makeSim(def, world) {
     // where master flies on; off = master's game (as G1898's crash verdict). A NaN is a fault either way. The peak is kept.
     if (!VG.fault && (nan || (DMG_ON && mx > VGUARD2))) VG.fault = { why: nan ? 'nan' : 'speed', node: im, v: nan ? NaN : VG.vMax, t: simT };
   }
-  out.nz = 1; out.nzMax = 1; out.nzMin = 1; out.r = 0; out.beta = 0;
+  out.nz = 1; out.nzMax = 1; out.nzMin = 1; out.r = 0; out.beta = 0; out.ny = 0; out.slipBall = 0;
   out.pitch = 0; out.roll = 0; out.hdg = 0; out.rpm = []; out.rpmEng = [];
   function resetPanel() {
     for (const e of eng) { e.running = !NO_PROP; e.key = NO_PROP ? 'off' : 'both'; e.crank = 0; e.seized = false; e.drown = false; }   // (a sailplane's entry is no engine: off)
@@ -2797,7 +2799,7 @@ function makeSim(def, world) {
     for (const vs of fuel.vessels) vs.litres = vs.litres0;
     if (WDEF !== null) { WDEF.fill(0); water.kg = water.kg0; water.frac = 1; water.flowKgS = 0; water.open = false; ctl.dump = 0; out.waterKg = water.kg; out.waterFlow = 0; }   // (WATER: the tanks as filled, the valve shut)
     vPrev = null; hdgPrev = null;
-    out.nz = 1; out.nzMax = 1; out.nzMin = 1; out.r = 0;
+    out.nz = 1; out.nzMax = 1; out.nzMin = 1; out.r = 0; out.ny = 0; out.slipBall = 0;
     VG.vMax = 0; VG.node = -1; VG.peak = 0; VG.fault = null;   // G1801
   }
   // the key, the starter and the hand on the prop. `start: true` cranks
@@ -2944,6 +2946,16 @@ function makeSim(def, world) {
       out.nz += (nzRaw - out.nz) * kf;
       if (out.nz > out.nzMax) out.nzMax = out.nz;
       if (out.nz < out.nzMin) out.nzMin = out.nz;
+      // B17 (the user's demo, 26 Dec: "the level indicator swings wildly against the attitude indicator"): THE BALL IS AN
+      // ACCELEROMETER. A real inclinometer's ball rests where the APPARENT gravity points - the specific force across the
+      // body (g plus what the CG feels sideways) against the one along body up - never the aerodynamic sideslip, which
+      // the dials read before: on the ground at taxi speed any wind made beta tens of degrees (the ball pinned), and a
+      // gust swung it with the air, not with the force on the aeroplane. ny: the lateral specific force (g, + right,
+      // the same 0.15 s as nz); slipBall: the ball's angle in its tube (rad, + = the ball to the right - the low wing
+      // on the ground, the outside of a skidding turn, the inside of a slipping one; centred when coordinated)
+      const nyRaw = (ax * zRt[0] + ay * zRt[1] + az * zRt[2] + 9.81 * zRt[1]) / 9.81;
+      out.ny += (nyRaw - out.ny) * kf;
+      out.slipBall = Math.atan2(-out.ny, Math.max(0.2, out.nz));   // (nz floored: under ~0 g the ball floats to an end, it does not flip)
     }
     vPrev = cv;
     out.pitch = Math.asin(Math.max(-1, Math.min(1, -xAft[1])));
@@ -5004,7 +5016,7 @@ function makeSim(def, world) {
         const c = p[i3+1] - rC[i] - gcy[i] - GROUND_CONE_EPS;
         if (c > 0 && c * c > coneS2 * (dx * dx + dz * dz)) { out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue; }
         gy = gH(p[i3], p[i3+2]); gcx[i] = p[i3]; gcz[i] = p[i3+2]; gcy[i] = gy; out.gndSampled++;
-      } else if (hbLive && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
+      } else if (hbLive && (SKI === null || SKI.of[i] < 0) && (!envLive || ENVK[i] < 0 || ENVL[ENVK[i]] === 0) && p[i3+1] - rC[i] > hbH && p[i3] >= hbX0 && p[i3] <= hbX1 && p[i3+2] >= hbZ0 && p[i3+2] <= hbZ1) {
         out.gndSkipped++; if (SKI !== null && SKI.of[i] >= 0) skiAir(SKI.C[SKI.of[i]]); continue;
       } else { gy = gH ? gH(p[i3], p[i3+2]) : 0; if (hbLive) out.gndSampled++; }
       if (envLive && (kE = ENVK[i]) >= 0 && ENVL[kE]) {   // ROUGH GROUND: the tandem cam off the frame's profile
@@ -5371,7 +5383,12 @@ function makeSim(def, world) {
       const mg = 0.5 + 2 * Math.sqrt(v2) * dtFrame;
       hbX0 = x0 - mg; hbX1 = x1 + mg; hbZ0 = z0 - mg; hbZ1 = z1 + mg;
       const H = GM(hbX0, hbZ0, hbX1, hbZ1);
-      if (Number.isFinite(H)) { hbH = H + 1e-6; hbLive = true; }
+      // GROUND-CEIL (Astra's review, 26 Dec): a node within 3 cm OVER the ground still sets gTouch (the ground pass: pen > -0.03, the
+      // next frame's aero cadence) - so the skip starts 3 cm over the ceiling: a skipped node is one the ground pass would have let go
+      // without touching anything, the flight the no-skip flight's (FLYDIY_EXACT_GROUND=1) to the bit
+      // (and never a ski node - a skipped ski was skiAir'd, its sink let go at once - nor a tyre riding the rough strip's cams: the
+      //  cams read the profile up to 0.7 m round the axle, past the box's margin)
+      if (Number.isFinite(H)) { hbH = H + GC_MARGIN + 1e-6; hbLive = true; }
     }
     obstFrame();
     trunkFrame(dtFrame);
