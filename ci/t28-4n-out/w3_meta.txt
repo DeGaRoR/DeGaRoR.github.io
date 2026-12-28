@@ -1,3 +1,4 @@
 11:15:39 fresh detached worktree /workspace/wt-t28-4n HEAD 7dc66ef3de0e4f458ff1b40b9317f66a4288a8d4; out: claude/ci-results-t28-4n, files under ci/t28-4n-out/
 11:15:39 cmd from the root: bash ci/t28-4/run.sh n "$PWD/out-t28-4n" (read first: NO build; COMMITHYGIENE BUILT STOL SKIS SKISFLY POD DMGPOD each alone, --jobs=1; the built tree is what ships)
 11:32:00 run.sh exit 0; tree after: 0 changed paths under flyDiy/ (0 = put back)
+11:32:09 worktree removed
