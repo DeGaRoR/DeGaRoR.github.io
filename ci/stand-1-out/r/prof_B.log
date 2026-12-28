@@ -1,0 +1,4 @@
+{"id":"w17","mode":"idle","stand":false,"err":null,"first":{"med":53.25,"p95":97,"max":186.1,"miss":15720.82,"tiles":0},"med":42.03,"p95":57.3,"mean":42.83,"over16":100,"miss":15058.53,"tiles":0,"gnd":14719.58,"vEnd":0,"vMaxLate":0,"hash":"869d4ce5","pos":[10891.3,-5683.7]}
+{"id":"w5","mode":"idle","stand":true,"err":null,"first":{"med":19.76,"p95":31.08,"max":92.7,"miss":7830.74,"tiles":0},"med":23.42,"p95":29.82,"mean":23.37,"over16":95.3,"miss":7801.55,"tiles":0,"gnd":7695,"vEnd":0,"vMaxLate":0,"hash":"5f5c5b7a","pos":[2948.1,-2897.9]}
+{"id":"w10","mode":"idle","stand":false,"err":null,"first":{"med":45.06,"p95":59.63,"max":166.9,"miss":15932.05,"tiles":0},"med":11.93,"p95":29.78,"mean":14.78,"over16":25.2,"miss":3982.26,"tiles":0,"gnd":3841.75,"vEnd":0.7622,"vMaxLate":0.8476,"hash":"92479fcd","pos":[7344.3,-18016.6]}
+stand builds/cessna172r_2026-11-08.json | world 15383 ms | 3 rows, 0 errors

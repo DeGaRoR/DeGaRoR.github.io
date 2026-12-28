@@ -115,3 +115,46 @@ profile A (exit 0)
      554.8 ms   0.4 %  cutX flight_core.js:19476
      541.7 ms   0.4 %  wetCompute flight_core.js:26866
      513.4 ms   0.4 %  giveWay flight_core.js:5611
+profile B (exit 0)
+== CPU.20261228.155835.26495.0.001.cpuprofile total 118636 ms
+   15881.0 ms  13.4 %  substep flight_core.js:23203
+   11952.3 ms  10.1 %  terrainH flight_core.js:5519
+   10127.1 ms   8.5 %  wearDelta flight_core.js:14838
+    8182.5 ms   6.9 %  aeroPass flight_core.js:21890
+    5473.2 ms   4.6 %  terrainH flight_core.js:4747
+    3069.7 ms   2.6 %  wasm-function[0] d0776442:1
+    2500.7 ms   2.1 %  grHeight flight_core.js:14484
+    2477.9 ms   2.1 %  domes flight_core.js:5199
+    2400.1 ms   2.0 %  (garbage collector) :0
+    2322.9 ms   2.0 %  carve flight_core.js:6830
+    2168.8 ms   1.8 %  applyInduction flight_core.js:21408
+    2090.2 ms   1.8 %  soilNow flight_core.js:5699
+    2086.5 ms   1.8 %  tV2 flight_core.js:5274
+    1836.4 ms   1.5 %  query flight_core.js:11460
+    1809.0 ms   1.5 %  processChunkSync node:zlib:408
+    1716.0 ms   1.4 %  wearScale flight_core.js:5561
+    1632.0 ms   1.4 %  step flight_core.js:23594
+    1603.0 ms   1.4 %  state flight_core.js:3376
+    1588.3 ms   1.3 %  get flight_core.js:2615
+    1488.2 ms   1.3 %  hyp3 flight_core.js:332
+    1456.0 ms   1.2 %  integrate flight_core.js:22714
+    1265.1 ms   1.1 %  lakeAt flight_core.js:16141
+    1230.1 ms   1.0 %  aeroSurfRaw flight_core.js:5683
+    1137.5 ms   1.0 %  regSurf flight_core.js:5615
+    1127.9 ms   1.0 %  aeroSurfAll flight_core.js:5693
+    1099.9 ms   0.9 %  stoneAt flight_core.js:10643
+     988.5 ms   0.8 %  (anon) flight_core.js:12154
+     933.3 ms   0.8 %  shapeMatch flight_core.js:18702
+     899.9 ms   0.8 %  rotateRing flight_core.js:18579
+     860.7 ms   0.7 %  roadDist flight_core.js:11056
+     838.9 ms   0.7 %  apply flight_core.js:11409
+     818.8 ms   0.7 %  twistGeom flight_core.js:18558
+     688.2 ms   0.6 %  bed flight_core.js:16280
+     675.5 ms   0.6 %  inPoly flight_core.js:10848
+     627.8 ms   0.5 %  wetSolverPass flight_core.js:26859
+     611.7 ms   0.5 %  _copyActual node:buffer:243
+     586.7 ms   0.5 %  giveWay flight_core.js:5672
+     584.2 ms   0.5 %  cutX flight_core.js:19537
+     566.4 ms   0.5 %  wetCompute flight_core.js:26927
+     564.2 ms   0.5 %  weighSources flight_core.js:21397
+DONE
