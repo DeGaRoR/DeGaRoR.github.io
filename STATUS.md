@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T19:03:37Z
+2026-12-28T19:04:10Z
 RUNNING: deform-quietcut (A0 REDS) since 19:03Z
-QUEUE PLACES: 1 deform-perfrest-b2 RUNNING again since 17:45Z, from its start (A0 REDS, Deform, 3fa063d1b1, alone; stopped 17:28Z for mw4-d) / 2 deform-quietcut (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone; after perfrest-b2) / 3 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after quietcut) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 deform-quietcut RUNNING since 19:03Z (A0 REDS, Deform, 676c779f89, node, ~40-60 min, alone) / 2 deform-restcareful (A0 REDS, Deform, da39241f79, node, ~15 min, alone; after quietcut) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- garage-picfresh-1 DROPPED 19:3xZ (A0 Assist: moved to WORKER-3 as picfresh-1b); never started here
 - tmfine-1 DONE 19:59Z (World rocks & ground, helper 27, c52978da8): TERRAINMATCH FAIL, 10 rows (w16/w17/w18 strip on gamer and potato + 4 HOME budget); all strips 10645254 tris; pass 2 exits build 0 / fine.js 0 / gate 1
 - garage-picfresh-1c DROPPED 20:38Z (A0 Assist: WORKER-1 runs it as 1d); never started here
 - reds-grace-cure STOPPED 21:25Z (A0 REDS: tree frozen; 6b40e62f1): STANDYIELD 4 shards FAIL (2/3/3/1); the 20 Deform gates NO VERDICT (STOPPED at 9/22 jobs)
@@ -56,3 +55,4 @@ deform-perfrest-a DONE 14:47Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, pr
 deform-perfrest-b DONE 16:04Z (A0 REDS, Deform): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1745 s, -PAGE, -PLACE, -FLOAT) (75afbffb8f)
 deform-perfrest-a2 DONE 16:18Z (A0 REDS, Deform): DONE; build 0, 4 gates PASS, probe PASS, 1 PERFS line (ageMs now 13-18) (21b2ac5c7e)
 mw4-d DONE 17:44Z (A0 REDS, tonight's test tree, deadline 18:05Z): DONE ALL PASS (COMMITHYGIENE, build, CABIN, SWAY, STAGES, PREMISES, PARKED, TURNPAD) (557e550bfb)
+deform-perfrest-b2 DONE 19:03Z (A0 REDS, Deform; rerun from its start after mw4-d): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1777 s, -PAGE, -PLACE, -FLOAT) (59b2cecb5a)
