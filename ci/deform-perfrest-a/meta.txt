@@ -1,2 +1,3 @@
 job deform-perfrest-a (* A0 REDS, Deform's analysis); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T14:33:58Z
 ref claude/scratch-deform-perfrest-a = 2f4e606f1c6f6ab40a94ec55be6a556f0a01b432, HEAD 2f4e606f1c6f6ab40a94ec55be6a556f0a01b432 (fresh detached worktree); cmd from its root: bash ci_tools/deform-perfrest/run.sh; its out ci/deform-perfrest-a/ copied under out/ (files over 1 MB listed, not pushed; summary.txt also at the top); nothing under flyDiy/ committed
+run.sh exit 0 start 2026-12-28T14:34:13Z end 2026-12-28T14:47:17Z; kernel kills 0
