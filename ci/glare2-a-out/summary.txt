@@ -1,7 +1,10 @@
-RUNNING glare2-a
+DONE (reds: read against master d33acdc92a's base) glare2-a
 JOB glare2-a
 HEAD 8b446cf1e9cfc591fac9c187e48bf534b321ca0c
 node v22.24.0 nproc 4 start 2026-12-28T12:28:22Z
+end 2026-12-28T12:44:51Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+GLARESEAT | exit 1 | 982 s | GATE GLARESEAT: FAIL;
 == FAIL rows, word for word
