@@ -21,3 +21,7 @@ DMGGEAR   FAIL  1146.7 s
 GATE FLOATCG: PASS
 FLOATCG   PASS   925.2 s
 == line 5 start 08:35:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STORESPOT
+   line 5 exit 0 08:40:27
+GATE STORESPOT: PASS
+STORESPOT PASS   277.5 s
+== line 6 start 08:40:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
