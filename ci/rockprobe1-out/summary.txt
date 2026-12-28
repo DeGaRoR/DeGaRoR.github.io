@@ -14,4 +14,5 @@ ASSETS | exit 0 | 23 s | GATE ASSETS: PASS;
 CITYHOST | exit 0 | 24 s | GATE CITYHOST: PASS;
 CLOCK | exit 0 | 11 s | GATE CLOCK: PASS;
 CLOUD | exit 0 | 1159 s | GATE CLOUD: PASS;
+COMPSTEPS | exit 0 | 452 s | GATE COMPSTEPS: PASS;
 == FAIL rows, word for word
