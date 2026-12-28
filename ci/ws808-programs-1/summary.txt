@@ -1,0 +1,1 @@
+QUEUED ws808-programs-1 on WORKER-10 (19:17Z 28 Dec, A0 REDS): starts once reds-fullt4-1's line 11 ends (up to 20:05Z), ceilgrid-4 first; its out goes to ci/ws808-programs-1-out/.
