@@ -1,2 +1,4 @@
 E 933949d59208e159e22d00184c81f5546a013b74 (933949d592: MOUNT-2 in, H out)
 build E exit 0
+dc3 E1 (exit 0): crash builds/candidates/dc3_2026-10.json | hit 69 | air 69 steps med 5.27 p95 22.06 max 65.5 >16.7 9 careful 0 guardN 0 y 0 b 0 | impact 60 steps med 19.97 p95 82.89 max 110.1 >16.7 49 careful 60 guardN 0 y 16714 b 28 | sliding 455 steps med 23.56 p95 25.1 max 53.6 >16.7 437 careful 455 guardN 0 y 3512 b 0 | rest 1216 steps med 22.37 p95 24.69 max 57.3 >16.7 1216 careful 1216 guardN 0 y 0 b 0 | hash 04b21de9 | dmg {"yields":20226,"breaks":28,"dents":0,"armedN":1731}
+dc3 E1 hash 04b21de9: SAME as C (rc-2 04b21de9)
