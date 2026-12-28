@@ -2,3 +2,4 @@ job drawcensus-1b (* A0 REDS, A0's top: the draw census on tree 1 (3959b95e17) a
 fatal: couldn't find remote ref claude/scratch/reds-tree1-3959b95e17
 commit 3959b95e17 in the clone: fatal: git cat-file: could not get object info
 ref claude/ci/drawcensus-1b = f7e8caf071d3e2a4255cfcaa7ae8b27f1e5d31de, HEAD f7e8caf071d3e2a4255cfcaa7ae8b27f1e5d31de (fresh detached worktree); cmd from the repo root: bash ci/drawcensus-1b/run.sh "$PWD/out-drawcensus-1b"; its out copied whole to ci/drawcensus-1b-out/
+run.sh exit 0 start 2026-12-28T20:51:29Z end 2026-12-28T20:51:29Z; kernel kills 0

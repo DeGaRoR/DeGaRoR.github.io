@@ -1,0 +1,8 @@
+drawcensus-1b HEAD f7e8caf071d3e2a4255cfcaa7ae8b27f1e5d31de
+RAN drawcensus-1b
+CHECK | exit 0
+TREE tree1 
+CENSUS_tree1 | exit 1
+TREE tree1-nomirror 
+CENSUS_tree1-nomirror | exit 1
+DONE drawcensus-1b

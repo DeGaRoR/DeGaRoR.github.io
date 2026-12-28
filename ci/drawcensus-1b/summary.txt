@@ -1,1 +1,9 @@
-RUNNING drawcensus-1b (* A0 REDS) on WORKER-4 since 20:51Z; its out lands in ci/drawcensus-1b-out/ after every gate
+run.sh exit 0; its summary word for word (also ci/drawcensus-1b-out/summary.txt):
+drawcensus-1b HEAD f7e8caf071d3e2a4255cfcaa7ae8b27f1e5d31de
+RAN drawcensus-1b
+CHECK | exit 0
+TREE tree1 
+CENSUS_tree1 | exit 1
+TREE tree1-nomirror 
+CENSUS_tree1-nomirror | exit 1
+DONE drawcensus-1b
