@@ -2913,14 +2913,54 @@ function zonesFrom(areas, type) {
   }
   return out;
 }
+// AN AREA GROUP (WS-739, the user via A0 28 Dec: "only place an apron below, and make that a group"; A0: "the `group` field small
+// and general, so other areas can use it later"): an area's top-level `group` (a name, any string) ties it to every other area of the
+// same name - the editor's drag of one member's centre carries them all, in one undoable step. And a runway's STAND standing inside a
+// plane park of the group goes with it (its way out too, all but its last point on the centreline - the base plot's own rule, G3091):
+// A0 28 Dec, "the stand moves with its group: yes" - a stand left behind would start the aeroplane outside its park. A group composes
+// nothing (areaEntries never reads it) and is kept out of the cooks' record hash (recordForCook).
+// groupMembers(rec, areaId) -> [{ layer, id }] (the others: areas of its group, then the runways whose stand it carries); [] for none
+function groupMembers(rec, id) {
+  const L = (rec && rec.layers) || {}, A = L.areas || [], me = A.find(a => a && a.id === id);
+  const g = me && typeof me.group === 'string' && me.group ? me.group : null;
+  if (!g) return [];
+  const mates = A.filter(a => a && a.group === g);
+  const out = mates.filter(a => a !== me).map(a => ({ layer: 'areas', id: a.id }));
+  const parks = mates.filter(a => { const z = zoneOfArea(a); return z && z.type === 'plane_park' && Array.isArray(a.poly) && a.poly.length >= 3; });
+  for (const r of L.runways || []) {
+    const st = r && r.stand; if (!st || !isFinite(+st.x) || !isFinite(+st.z)) continue;
+    if (parks.some(a => inPoly(a.poly, +st.x, +st.z))) out.push({ layer: 'runways', id: r.id });
+  }
+  return out;
+}
+// shiftEntry(entry, layer, dx, dz): an area (its round's / rect's centre or its polygon, its zone's spots) or a runway's stand (and
+// its way out but the last point) moved by (dx, dz), in place; other layers untouched
+function shiftEntry(e, layer, dx, dz) {
+  const f = v => +(+v).toFixed(2), mv = p => { p[0] = f(+p[0] + dx); p[1] = f(+p[1] + dz); };
+  if (!e) return e;
+  if (layer === 'areas') {
+    if (roundOk(e.round)) { e.round.c = [f(+e.round.c[0] + dx), f(+e.round.c[1] + dz)]; e.poly = roundPoly(e.round); }
+    else if (rectOk(e.rect)) { e.rect.c = [f(+e.rect.c[0] + dx), f(+e.rect.c[1] + dz)]; e.poly = rectPoly(e.rect); }
+    else if (Array.isArray(e.poly)) for (const p of e.poly) mv(p);
+    const S = e.props && e.props.zone && e.props.zone.spots;
+    if (Array.isArray(S)) for (const s of S) if (s && isFinite(+s.x) && isFinite(+s.z)) { s.x = f(+s.x + dx); s.z = f(+s.z + dz); }
+  } else if (layer === 'runways' && e.stand) {
+    e.stand.x = f(+e.stand.x + dx); e.stand.z = f(+e.stand.z + dz);
+    if (Array.isArray(e.taxiOut)) e.taxiOut.forEach((p, i, a) => { if (i < a.length - 1 && Array.isArray(p)) mv(p); });
+  }
+  return e;
+}
 // the record as the cooks hash it: a zone's `zone` and its area's `name` left out (an area with no zone keeps its name), an area that was a
-// zone and nothing else dropped - so a zone (its place, shape, name, type) never stales a cook; everything a cook reads is kept byte for byte
+// zone and nothing else dropped - so a zone (its place, shape, name, type) never stales a cook; everything a cook reads is kept byte for byte.
+// (WS-739: an area's `group` left out too - the editor's tie, nothing a cook reads)
 function recordForCook(rec) {
   const A = rec && rec.layers && rec.layers.areas;
-  const isZ = a => !!(a && a.props && a.props.zone !== undefined);
-  if (!Array.isArray(A) || !A.some(isZ)) return rec;
+  const isZ = a => !!(a && a.props && a.props.zone !== undefined), isG = a => !!(a && a.group !== undefined);
+  if (!Array.isArray(A) || !A.some(a => isZ(a) || isG(a))) return rec;
   const areas = [];
-  for (const a of A) {
+  for (const a0 of A) {
+    let a = a0;
+    if (isG(a)) { a = Object.assign({}, a); delete a.group; }
     if (!isZ(a)) { areas.push(a); continue; }
     const props = Object.assign({}, a.props); delete props.zone;
     if (!Object.keys(props).length) continue;
@@ -4984,6 +5024,7 @@ function issues(rec0) {
   // they compose as (an entry's id names its area: '<area>~d' is an area's draw, a migrated one its source's id)
   for (const a of recA.layers.areas) {
     if (!a || !a.id) { out.push('area without an id'); continue; }
+    if (a.group !== undefined && !(typeof a.group === 'string' && a.group.trim())) out.push('area ' + a.id + ': a group is a name (a string)');   // (WS-739)
     const P = a.props || {};
     for (const k of Object.keys(P)) if (AREA_PROPS.indexOf(k) < 0) out.push('area ' + a.id + ': no property `' + k + '` (' + AREA_PROPS.join(', ') + ')');
     if (P.terraform && AREA_TERRAFORM.indexOf(P.terraform.kind) < 0) out.push('area ' + a.id + ': terraform is ' + AREA_TERRAFORM.join(' | '));
@@ -5391,7 +5432,7 @@ const API = { siteFencesOf, STRIP_WARN_LEN, TILT_MAX, tiltOf, rockScatter, treeC
   polyBBox, polyCentroid, polyArea, polyCCW, inPoly, sdPoly, distPtSeg, polySimple, ensureCCW, smf01, polysOverlap,
   laneOff, laneFits, polyRoad, roadDist, roadDistNear, roadCrossesPoly, segIdx, roadClearOf, BED_DEF, bedOf, graphMake, graphOfPattern, junctionIds, newJunctionId, roadInPoly, shoreDepth, sowPlots, planForest, pickFor, PICK_TAGS, RUNWAY_DEF, STRIP_MIN_WID, ALTIPORT, hangarSquare, wayFrom, waysVia, runwayProfile, profileIssues, profileCheck, runwayShoulder, runwayEnds, runwayBox, runwayAerodrome, siteFrame, placeSite, siteShelves, slotAt, polyDrop, bankFalloff, shelfCovers, cellTol, deltaAt, LINK_SOLVERS, solveLinks, roadFeel, roadLayW, roadGradeW, ROAD_SIDE_FLAT, lookFeelsAs,
   makeModifier, SpatialIndex, DEF, migrate, normalise, envelope, unwrap, newId, findById, dropPlaces, restorePlaces, TOWN_OFF, MICRO_ROWS, microSeed, microSet, microKnobs,
-  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, PARK_ZONE_SPOT_KINDS, zoneSpotKind, PARK_ZONE_SPOT_GAP, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues,
+  PARK_ZONE_TYPES, PARK_ZONE_CATS, zoneCatOf, PARK_ZONE_MARK, PARK_ZONE_R, PARK_ZONE_SPOT_KINDS, zoneSpotKind, PARK_ZONE_SPOT_GAP, zoneOfArea, zoneHangars, zonesOf, recordForCook, zoneIssues, groupMembers, shiftEntry,
   AREA_PROPS, AREA_LAYERS, AREA_SLOT, AREA_SUFFIX, AREA_TERRAFORM, AREA_EXCLUDE, MARK_KINDS, MARK_DEF, rectPoly, rectOk, areaFoldable, foldAreas, areaEntries, expandAreas, areaOfEntry, areaMarks, areaLabel,
   STAGE_KITS, STAGE_FENCE, STAGE_RUNWAY_VARY, stageFrameKey, stageBand, stageValue, stageStands, stageVaryOf, stageKitObjects, stageKitPoly, stageView, stageRestore, stageIssues,
   frameOf, zoneWaterY: zoneWaterYOf, compose, composeSteps, issues, warnings, checks, bake, curvTol, collect, rasterCellIndex, rasterTileDecode, GRQ_A, GRQ_B };

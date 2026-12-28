@@ -303,7 +303,7 @@ function mount(host, ctx) {
   // (G2914: a command may carry MANY entries - the scatter's models - one undo step, one rebuild)
   // (G2950: a junction's command - its roads' waypoints - rebuilds each road's SPAN that moved, as one drag does)
   const cmdBox = c => (c.many ? c.many.reduce((b, q) => union(b, q.before && q.after ? changeBox(q.before, q.after) : union(bboxOf(q.before), bboxOf(q.after))), null) : changeBox(c.before, c.after));
-  const cmdLayer = c => (c.many ? c.many[0].layer : c.layer);
+  const cmdLayer = c => (c.many ? ('layer' in c ? c.layer : c.many[0].layer) : c.layer);   // (WS-739: a group's move across layers says layer null - every layer its box holds)
   const cmdGround = c => (c.many ? (c.many.every(q => q.layer === 'junctions' || groundOf(q.layer, q.before, q.after) === false) ? false : undefined) : groundOf(c.layer, c.before, c.after));
   function run(cmd, isRedo) {
     if (cmd.many) for (const q of cmd.many) applyEntry(q.layer, q.id, clone(q.after));
@@ -1021,8 +1021,10 @@ function mount(host, ctx) {
         // (ZONES-EDIT) a zone's spot disc ('zs<i>'): the spot alone moves
         if (found.layer === 'areas' && /^zs[0-9]+$/.test(h.key) && e.props && e.props.zone && Array.isArray(e.props.zone.spots) && e.props.zone.spots[+h.key.slice(2)]) { drag = { id: selected, layer: found.layer, zspot: +h.key.slice(2), before, F }; return true; }
         // G2890: a round pad's centre / rim, a spline road's handle (keys 'rc' / 'rr', 'h<i>')
-        if (PG.roundOk(e.round) && (h.key === 'rc' || h.key === 'rr')) { drag = { id: selected, layer: found.layer, round: h.key, before, F }; return true; }
-        if (PG.rectOk(e.rect) && (h.key === 'qc' || h.key === 'qs')) { drag = { id: selected, layer: found.layer, rect: h.key, before, F }; return true; }   // (G2910: a rectangle's centre, its corner)
+        // (WS-739) an area's centre carries its GROUP (PG.groupMembers: the group's other areas, the stands its plane parks hold)
+        const grpOf = () => (found.layer === 'areas' && PG.groupMembers ? PG.groupMembers(rec, selected).map(m => { const f = PG.findById(rec, m.id); return f && f.layer === m.layer ? { layer: m.layer, id: m.id, before: clone(f.entry) } : null; }).filter(Boolean) : []);
+        if (PG.roundOk(e.round) && (h.key === 'rc' || h.key === 'rr')) { drag = { id: selected, layer: found.layer, round: h.key, before, F, grp: h.key === 'rc' ? grpOf() : [] }; return true; }
+        if (PG.rectOk(e.rect) && (h.key === 'qc' || h.key === 'qs')) { drag = { id: selected, layer: found.layer, rect: h.key, before, F, grp: h.key === 'qc' ? grpOf() : [] }; return true; }   // (G2910: a rectangle's centre, its corner)
         if (e.pts && /^h[0-9]+$/.test(h.key)) { drag = { id: selected, layer: found.layer, tan: +h.key.slice(1), before, F }; return true; }
         const arr = e.poly || e.pts;
         if (h.mid) {
@@ -1138,6 +1140,11 @@ function mount(host, ctx) {
       else { const cs = Math.cos(+Q.yaw || 0), sn = Math.sin(+Q.yaw || 0), dx = L[0] - Q.c[0], dz = L[1] - Q.c[1]; Q.hw = +Math.max(1.5, Math.abs(dx * cs + dz * sn)).toFixed(2); Q.hd = +Math.max(1.5, Math.abs(-dx * sn + dz * cs)).toFixed(2); }
       e.poly = PG.rectPoly(Q);
     }
+    // (WS-739) THE GROUP FOLLOWS: each member put back as it was at the press, then moved by the whole offset the centre has made
+    if ((drag.round === 'rc' || drag.rect === 'qc') && drag.grp && drag.grp.length) {
+      const e = found.entry, c0 = drag.round ? drag.before.round.c : drag.before.rect.c, c1 = drag.round ? e.round.c : e.rect.c;
+      for (const m of drag.grp) applyEntry(m.layer, m.id, PG.shiftEntry(clone(m.before), m.layer, c1[0] - c0[0], c1[1] - c0[1]));
+    }
     else if (drag.tan !== undefined) {
       // a spline road's handle: where the disc is, relative to its point, is that point's outgoing handle
       const e = found.entry, P = e.pts[drag.tan];
@@ -1174,7 +1181,16 @@ function mount(host, ctx) {
     // (G2890: a disc clicked and not moved - the corner picked - is no command and no rebuild)
     if (found && JSON.stringify(drag.before) === JSON.stringify(found.entry)) { if (R.previewEnd) R.previewEnd(); drag = null; inspector.refresh(); ctx.redraw && ctx.redraw(); return true; }
     if (found && (drag.co || drag.snap || drag.detach)) { joinUp(found); drag = null; return true; }   // (G2950)
-    if (found) {
+    if (found && drag.grp && drag.grp.length) {
+      // (WS-739) the group's move: ONE command of many entries (G2914's form - one undo step, one rebuild)
+      const many = [{ layer: found.layer, id: drag.id, before: drag.before, after: clone(found.entry) }].concat(drag.grp.map(m => { const f = PG.findById(rec, m.id); return { layer: m.layer, id: m.id, before: m.before, after: f ? clone(f.entry) : null }; }));
+      const cmd = { many, label: 'move ' + drag.id + ' and its group (' + drag.grp.length + ')' };
+      if (!many.every(q => q.layer === many[0].layer)) cmd.layer = null;   // (a stand carried: areas and runways)
+      undoS.push(cmd); redoS.length = 0; LAST = 'release ' + drag.id;
+      if (R.previewEnd) R.previewEnd();
+      dirty(cmdLayer(cmd), cmdBox(cmd), cmdGround(cmd), objsOf(cmd));
+    }
+    else if (found) {
       const cmd = { layer: found.layer, id: drag.id, before: drag.before, after: clone(found.entry), label: 'move ' + drag.id };
       undoS.push(cmd); redoS.length = 0; LAST = 'release ' + drag.id;
       dirty(found.layer, changeBox(drag.before, found.entry), groundOf(found.layer, drag.before, found.entry), objsOf(cmd));
