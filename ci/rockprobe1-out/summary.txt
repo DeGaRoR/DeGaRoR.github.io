@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 TREES | exit 0 | 11 s | GATE TREES: PASS;
 WORLDRENDER | exit 0 | 13 s | GATE WORLDRENDER: PASS;
+TREEHIT | exit 0 | 333 s | GATE TREEHIT: PASS;
 == FAIL rows, word for word
