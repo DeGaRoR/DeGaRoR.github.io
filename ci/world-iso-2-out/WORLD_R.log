@@ -1,0 +1,12 @@
+=== WORLD ===
+perf: 1e6 terrainH calls in 896 ms (0.90 us/call), checksum 30151143.638
+world: seed 0 | 24686 trees | 12 aerodromes | 42 checks, 1 failed
+  FAIL: island: 13/31 south approach under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)
+GATE WORLD: FAIL
+(exit code 1)
+
+──────── summary ────────
+WORLD     FAIL    17.4 s
+total             17.4 s
+
+BATTERY: FAIL — never deliver red.
