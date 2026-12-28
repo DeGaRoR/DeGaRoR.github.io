@@ -14,3 +14,8 @@ TURNPAD   PASS   306.4 s
   FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
 GATE ARCHETYPES: FAIL (1)
 ARCHETYPES FAIL  3473.5 s
+== line 6 start 10:56:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
+   line 6 exit 0 11:03:51
+GATE DMGOCCUPANT (G2373-G2377) - each occupant's band after a crash: one of ["Unharmed","Light injuries","Heavy injuries","Life threatening","Fatal injuries"], the criteria behind it here only
+GATE DMGOCCUPANT: PASS
+DMGOCCUPANT PASS   465.3 s
