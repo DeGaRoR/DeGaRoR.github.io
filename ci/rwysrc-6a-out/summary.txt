@@ -1,1 +1,7 @@
-RUNNING rwysrc-6a (WORKER-10, 21:04:21Z): HEAD c446b0573879da9f467f105d8eb74d5ecbd9a9d2
+RUNNING rwysrc-6a
+JOB rwysrc-6a
+HEAD c446b0573879da9f467f105d8eb74d5ecbd9a9d2
+node v22.24.0 nproc 4 start 2026-12-28T21:04:23Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
