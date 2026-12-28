@@ -113,7 +113,11 @@ async function child(which) {
     // set just past where the boot already stands (its elapsed at 'world' + 0.5 s, at least 1.5 s): past at the next look as
     // before (the looks row still proves it), the last resort five times further out
     const at = W.BOOT && W.BOOT.opt && W.BOOT.opt.t0 >= 0 ? (W.performance && W.performance.now ? W.performance.now() : 0) - W.BOOT.opt.t0 : 0;
-    const HARD = Math.max(1500, Math.ceil(at) + 500); out.looks = 0; out.timing = { atWorldMs: Math.round(at), hardMs: HARD, lastResortMs: 5 * HARD };
+    // bootlift-hard-1's cloud reading (W6, 28 Dec): atWorldMs 93, endMs 8097 - the boot reaches 'world' at once and the chain
+    // runs ~8 s past it, so "elapsed + 0.5 s" stayed at 1.5 s and the last resort (7.5 s) still lifted it. HARD is now 3 s: past at
+    // a look while the chain still lands steps (3 s < 8 s: the looks row still proves the rule is read), the last resort at 15 s,
+    // near twice the chain. The verdict prints the margin, and a chain within 80 % of the last resort is called out by name
+    const HARD = Math.max(3000, Math.ceil(at) + 500); out.looks = 0; out.timing = { atWorldMs: Math.round(at), hardMs: HARD, lastResortMs: 5 * HARD };
     let armed = W.BOOT ? W.BOOT._watchArmed : 0;
     if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = HARD;
     await P.until(() => {
@@ -193,6 +197,7 @@ function verdict(r) {
   }
   if (r.which === 'hard') {
     ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s; ' + JSON.stringify(Object.assign({}, r.timing || {}, { endMs: r.end.endMs })) + ')');
+    if (r.timing && r.end.endMs != null && r.end.endMs > 0.8 * r.timing.lastResortMs) console.log('  NOTE   hard: the chain (' + r.end.endMs + ' ms) is within 80 % of the last resort (' + r.timing.lastResortMs + ' ms): it grew - see WS-790');
     ok(r.looks > 0 || !r.end.ready, 'hard: the watchdog looked past the timeout while the chain still ran (' + r.looks + ' looks: none = the row above proves nothing)');
   }
   ok(!r.errors.length, r.which + ': no page error (' + JSON.stringify(r.errors).slice(0, 300) + ')');
