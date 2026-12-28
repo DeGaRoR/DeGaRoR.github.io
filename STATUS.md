@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T10:14:00Z (UTC)
+- updated: 2026-12-28T10:20:19Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: c28-6b (THE RELEASE COUNT, alone)
-- last progress: 2026-12-28T10:14:00Z c28-3 ended; c28-6b starts
+- last progress: 2026-12-28T10:20:19Z c28-3 DONE (PASS 51 / FAIL 5 / NV 0; DERIVED 7/7 PASS); c28-6b running
 
 ## Queue (in order)
-RUNNING: c28-3 (THE RELEASE COUNT: line 14, DERIVED 7 aeroplanes) -> c28-6b (7881412c2: c28-6 run lines 9-15, build once, ~2 h) -> then STANDING BY for A0's next job.
+RUNNING: c28-6b (THE RELEASE COUNT, 7881412c2: c28-6 run lines 9-15, built once, ~2 h; one lane) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -148,6 +148,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - garage-b3node (* A0 REDS): DONE 04:0xZ 28 Dec on 5012a3618: COMMITHYGIENE, CABINFOLD, ROUNDTRIP, BOOT, UISMOKE, FLOWNBAKE, DMGWRECK, BENCH PASS; CABINFAR FAIL (4: C3 and C8 on the Cub and the C172; rows added by WORKER-6, run.sh's grep missed them); DMGSCAR FAIL (2 of 111, the same two wheel drops); CABINFOLD --selftest PASS (5/5 red) (REPLACED by garage-b3v2node after it ended; nothing to stop) -> claude/ci-results-garage-b3node
 - garage-b3v2node (* A0 REDS, replaces garage-b3node): DONE 05:2xZ 28 Dec on 4b02499a0: COMMITHYGIENE, CABINFOLD, CABINFAR (v1's 4 reds gone), ROUNDTRIP, BOOT, UISMOKE, FLOWNBAKE, DMGWRECK, BENCH PASS; DMGSCAR FAIL (2 of 111, the same two wheel drops); CABINFOLD --selftest PASS (7/7 red) -> claude/ci-results-garage-b3v2node @dfeca9b8
 - garage-drawcut3 (* A0 REDS): DONE 05:5xZ 28 Dec on e22bc605e: COMMITHYGIENE, FOLDWRITTEN, CABINFOLD, BOXCRAFT, CABINFAR, ROUNDTRIP, SHADOWSKY, FLOWNBAKE PASS; BONEDIRTY FAIL (2, as on c1node) -> claude/ci-results-garage-drawcut3
+- c28-3 (* A0 REDS, THE RELEASE COUNT): DONE 10:13Z 28 Dec on ceaa830ee (BUILT f408d481e1 + ci/c28/): REDS C28 3 DONE PASS 51 / FAIL 5 / NO VERDICT 0; FAIL: DMGGEAR, DMGCLUSTERS, MISSIONFEAS (2), FLOATSCLASSIC-WATER, SCENERYED (1); DERIVED 7 of 7 PASS (97 125 8 17 85 109 47); no reruns needed, no OOM kill -> claude/ci-results-c28-3 @9b72d9c4
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
