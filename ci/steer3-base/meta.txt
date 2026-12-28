@@ -1,0 +1,7 @@
+id: steer3-base (from * A0 REDS, PRIORITY)
+ref: 5c6b4777af486637463e3b4a9ec815719f9f6a6c (claude/ci/steer3-base), fresh detached worktree, HEAD 5c6b4777af486637463e3b4a9ec815719f9f6a6c
+start UTC: 2026-12-28T03:39:09Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper (beside savecyc-1 shard 3's census, its own worktree)
+command (repo root): bash ci/steer3-base/run.sh "$PWD/out-steer3-base"
+out: ci/steer3-base-out/ = the job's out-steer3-base/ copied after every gate; ci/steer3-base/summary.txt = its summary.txt
