@@ -13,6 +13,8 @@
 //   node glare_cockpit.js <flyDiy dir> <out dir> --page A|B [--secs 600] [--soft] [--strings]
 'use strict';
 const fs = require('fs'), path = require('path');
+'use strict';
+const fs = require('fs'), path = require('path');
 const T = path.resolve(process.argv[2] || 'D:/Dev/_wt/hp2/flyDiy'), OUT = path.resolve(process.argv[3] || 'D:/Dev/_tmp/world/lane/glare/outside/slot'); fs.mkdirSync(OUT, { recursive: true });
 const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i >= 0 ? process.argv[i + 1] : d; };
 // (glare_slot2, 28 Dec eve: the plane flies its CIRCUIT by the autopilot and is paused there - no place(), no turn; no picture of a broken
@@ -75,35 +77,6 @@ const fakeRig = () => { let n = 0;
     if (/__OG\.compose/.test(js)) return ''; if (/FLIGHT_REC\.rec\.frame/.test(js)) return 0; if (/FLIGHT_PROBE\.damage/.test(js)) return 0;
     return /^\(\(\) => \{ const d = __OG\.last\(\)\.dir/.test(js) ? 0 : 1; };
   return { gpu: 'stand-in', J, fly: async () => 1, why: async () => ({}), close: async () => { console.log(process.exitCode ? 'GLARESTRINGS: FAIL (page ' + PAGE + ', after ' + n + ' strings: the FAIL line above)' : 'GLARESTRINGS: PASS (' + n + ' strings compiled, page ' + PAGE + ')'); }, grab: async () => Buffer.alloc(0) }; };
-(async () => {
-  const rig = STRINGS ? fakeRig() : await require(path.join(T, 'tools', 'page_rig.js')).start({ cap: 1500, boot: 700, size: '1920x1080', page: 'index.html', headed: !SOFT, soft: SOFT, needGpu: !SOFT, name: 'glare-slot-' + PAGE, q: 'gfx=medium',
-    seed: { 'flydiy.wip': fs.readFileSync(path.join(T, BUILD), 'utf8'), 'flydiy.route': JSON.stringify({ v: 2, base: 'HOME', to: 'CIRCUIT', spawn: 'w15' }) } });
-  const res = { page: PAGE, plane: NAME, gpu: rig.gpu, stills: {}, diffs: {}, cost: {}, notes: [] }; const PNG = {};
-  const J = js => rig.J(js), J0 = async js => { const v = await rig.J(js); return typeof v === 'string' && /^[[{]/.test(v) ? JSON.parse(v) : v; };
-  const eyeL = () => J0("JSON.stringify((() => { const m = FLIGHT_PROBE.model(), c = FLIGHT_PROBE.camera(); m.grp.updateMatrixWorld(true); const l = m.grp.worldToLocal(c.position.clone()); return { mode: FLIGHT_PROBE.camModeNow(), l: [l.x, l.y, l.z] }; })())");
-  const dl = (a, b) => Math.hypot(a.l[0] - b.l[0], a.l[1] - b.l[1], a.l[2] - b.l[2]);
-  const bear = off => J(`(() => { const d = __OG.last().dir, f = FLIGHT_PROBE.camera().getWorldDirection(new THREE.Vector3()); if (!d) return 0; return Math.atan2(f.x * d[2] - f.z * d[0], f.x * d[0] + f.z * d[2]) - (${off}); })()`);
-  const turnBy = async a => { await J('FLIGHT_PROBE.place({turn:' + a + '})'); await J(PLAY); await sleep(1500); await J(PAUSE); await J('__OG.frames(10)'); };   // (the chase view does not follow a paused turn: 1.5 s of flight lets it settle - 17:05)
-  const aim = async off => { for (let i = 0; i < 3; i++) { const a0 = +(await bear(off)); if (Math.abs(a0) < 0.02) break; await turnBy(a0); let a1 = +(await bear(off)); if (Math.abs(a1) > Math.abs(a0) * 0.5) { await turnBy(-2 * a0); a1 = +(await bear(off)); } await J(PLAY); await sleep(300); await J(PAUSE); log('aim ' + off + ': ' + a0.toFixed(3) + ' -> ' + (+(await bear(off))).toFixed(3)); } };
-  const cockpit = async tag => { let e = null; for (let i = 0; i < 4; i++) { await J("(FLIGHT_PROBE.camMode('cockpit'), 1)"); await J('__OG.frames(40)'); e = await eyeL(); if (e.mode === 'cockpit') break; } log('cockpit (' + tag + ')', JSON.stringify(e)); return e; };
-  const shot = async (tag, st) => { if (left() < 20) { log('the clock: ' + tag + ' not shot'); return null; }
-    const brk = await J('(() => { const D = FLIGHT_PROBE.damage(); return D ? (D.breaks || 0) : -1; })()');   // (no picture of a broken plane: A0 28 Dec)
-    if (+brk > 0) { log(tag, 'NOT SHOT: ' + brk + ' member(s) broken'); res.notes.push('NOT SHOT, A MEMBER BROKEN: ' + tag); return null; } if (+brk < 0) res.notes.push('no damage record before ' + tag);
-    const q = await J0('(async () => JSON.stringify(await __OG.shot(' + JSON.stringify(tag) + ',' + JSON.stringify(st) + ', 90)))()');
-    if (q.miss) { log(tag, 'MISS', q.miss); return null; } PNG[tag] = 1; fs.writeFileSync(path.join(OUT, NAME + '_' + tag + '.png'), Buffer.from(q.png, 'base64')); delete q.png; res.stills[tag] = q; log('STILL ' + JSON.stringify(q)); return q; };
-  const vs = async (a, b) => { const d = await J0('JSON.stringify(__OG.vs(' + JSON.stringify(a) + ',' + JSON.stringify(b) + '))'); res.diffs[a + ' vs ' + b] = d; log('DIFF ' + a + ' vs ' + b + ' ' + JSON.stringify(d)); return d; };
-  const med = a => { const b = a.filter(v => v === v && v != null).sort((x, y) => x - y); return b.length ? +b[b.length >> 1].toFixed(3) : null; };
-  const block = async (st, secs) => { await J('(__OG.set(' + JSON.stringify(st) + '), 1)'); await sleep(1000);
-    await J('(__OG.um(true), 1)'); const f0 = +(await J('FLIGHT_REC.rec.frame')); await sleep((secs - 1) * 1000); const f1 = +(await J('FLIGHT_REC.rec.frame')); const um = await J0('JSON.stringify(__OG.um(false))');
-    const rows = await J0('JSON.stringify((() => { const R = FLIGHT_REC.rec, o = []; for (let f = ' + f0 + '; f < ' + f1 + '; f++) { const r = R.row(f); if (r && r.dt === r.dt) o.push([r.dt, r.work, r.gpu]); } return o; })())');
-    return { frames: rows.length, dt: med(rows.map(r => r[0])), work: med(rows.map(r => r[1])), gpu: med(rows.map(r => r[2]).filter(x => x > 0)), upd: med(um), updN: um.length }; };
-  const leg = async (name, on, off, secs = 3) => { if (left() < secs * 8 + 8) { log('the clock: cost "' + name + '" not run'); res.notes.push('not run: ' + name); return null; }
-    const B = []; for (let i = 0; i < 8; i++) { const isOn = i % 2 === 0, m = await block(isOn ? on : off, secs); m.on = isOn; B.push(m); }
-    const dd = k => { const d = []; for (let i = 0; i < 8; i += 2) if (B[i][k] != null && B[i + 1][k] != null) d.push(B[i][k] - B[i + 1][k]); return d.length ? +(d.reduce((a, b) => a + b, 0) / d.length).toFixed(3) : null; };
-    const r = { on, off, blocks: B, onMinusOff: { gpu: dd('gpu'), work: dd('work'), upd: dd('upd'), dt: dd('dt') }, updCalls: B.map(b => b.updN), updEveryBlock: B.every(b => b.updN > 0) }; res.cost[name] = r;
-    if (!r.updEveryBlock) { r.onMinusOff.upd = null; res.notes.push('NO VERDICT on the visibility test\'s CPU share for "' + name + '": SKY_GLARE.update did not run in every block (' + r.updCalls.join('/') + ')'); }
-    log('COST ' + name + ' | ON minus OFF (mean of 4 pairs): GPU ' + r.onMinusOff.gpu + ' ms, CPU work ' + r.onMinusOff.work + ' ms, of it the visibility test ' + r.onMinusOff.upd + ' ms, frame ' + r.onMinusOff.dt + ' ms | update calls per block ' + r.updCalls.join('/') + ' | ON gpu ' + B.filter(b => b.on).map(b => b.gpu).join('/') + ', OFF gpu ' + B.filter(b => !b.on).map(b => b.gpu).join('/'));
-    return r; };
 const AZ = v => ((Math.atan2(v[0], -v[2]) * 57.29578) % 360 + 360) % 360, wrap = a => ((a + 540) % 360) - 180;
 let SIM = 0; const wait = ms => (STRINGS ? (SIM += ms, Promise.resolve()) : sleep(ms)), now = () => (STRINGS ? SIM : Date.now());
 (async () => {
