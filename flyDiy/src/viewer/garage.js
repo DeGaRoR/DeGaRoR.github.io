@@ -971,7 +971,9 @@ function garageInit(api) {
         const afterBoot = s => {
           const B = window.BOOT;
           if (!B || B.state === 'gone') { door(s); return; }
-          const iv = setInterval(() => { if (claimed) clearInterval(iv); else if (!window.BOOT || window.BOOT.state === 'gone') { clearInterval(iv); door(s); } }, 250);
+          // (a setTimeout chain, not setInterval: the garage's hosts - the page, the node harnesses - all give setTimeout; UISMOKE's gives no setInterval)
+          const poll = () => { if (claimed) return; if (!window.BOOT || window.BOOT.state === 'gone') { door(s); return; } setTimeout(poll, 250); };
+          setTimeout(poll, 250);
         };
         const settle = s => {
           if (settled) return;
@@ -981,8 +983,9 @@ function garageInit(api) {
           if (!claimed) afterBoot(s);
         };
         let free = 0, last = Date.now();
-        const tick = setInterval(() => { const now = Date.now(); free += Math.min(now - last, 500); last = now;
-          if (settled) clearInterval(tick); else if (free >= 8000) { clearInterval(tick); settle(null); } }, 250);
+        const tick = () => { const now = Date.now(); free += Math.min(now - last, 500); last = now;
+          if (settled) return; if (free >= 8000) { settle(null); return; } setTimeout(tick, 250); };   // (a setTimeout chain, as afterBoot's)
+        setTimeout(tick, 250);
         setTimeout(() => { try { planeLists().then(l => { if (settled) return; const cub = (l || []).find(p => p && p.n === 1);
           if (!cub || lsGet(WIP)) { settle(null); return; }
           if (!cub.file || cub.shape || cub.stock || cub.gen || cub.rides) { settle({ row: cub, g: null }); return; }   // (not a file row: its own door)
