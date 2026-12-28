@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 ASSETS | exit 0 | 24 s | GATE ASSETS: PASS;
 LIGHT | exit 0 | 9 s | GATE LIGHT: PASS;
+FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
