@@ -8,4 +8,6 @@ BUILD | exit 0
 WALKSKIP | exit 0 | 297 s | GATE WALKSKIP: PASS;
 HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
 WATER | exit 0 | 7 s | GATE WATER: PASS;
+DRYHULL | exit 0 | 11 s | GATE DRYHULL: PASS;
+MIRROWN | exit 0 | 11 s | GATE MIRROWN: PASS;
 == FAIL rows, word for word

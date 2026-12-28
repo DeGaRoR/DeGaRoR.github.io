@@ -1,0 +1,3 @@
+WALKSKIP selftest: the old rule (off unless ?mwfix=1) must turn row 0 red
+  ok   row 0 red: the switch: on by default and with ?mwfix=1, off with ?mwfix=0 and with no page - WRONG: no query -> false; ?mwfix=01 -> false
+WALKSKIP selftest: deaf must turn row 5a red
