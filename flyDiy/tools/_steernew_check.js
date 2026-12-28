@@ -158,6 +158,7 @@ if (!QUICK) {
   }
 }
 
-console.log(`(${Math.round((Date.now() - t0) / 1000)} s)`);
-console.log('GATE STEERNEW' + SHD.tag + ': ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
+console.log(`(${Math.round((Date.now() - t0) / 1000)} s)${SHD.tag}`);
+// (steer4-1, 28 Dec: run_gates reads a shard's verdict off ^GATE STEERNEW: PASS$ alone - the shard's tag rides the line above)
+console.log('GATE STEERNEW: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
