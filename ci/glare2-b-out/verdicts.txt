@@ -5,3 +5,8 @@ SUNHZ | exit 0 | 8 s | GATE SUNHZ: PASS;
 LIGHT | exit 0 | 10 s | GATE LIGHT: PASS;
 ASSETS | exit 0 | 24 s | GATE ASSETS: PASS;
 CABINFAR | exit 0 | 848 s | GATE CABINFAR: PASS;
+GAUGECULL | exit 0 | 618 s | GATE GAUGECULL: PASS;
+PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
+MEDIA | exit 0 | 2 s | GATE MEDIA: PASS;
+AA | exit 0 | 0 s | GATE AA: PASS;
+POSTFX | exit 0 | 1 s | GATE POSTFX: PASS;

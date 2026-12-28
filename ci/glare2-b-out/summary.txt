@@ -1,7 +1,8 @@
-RUNNING glare2-b
+DONE ALL PASS glare2-b
 JOB glare2-b
 HEAD 8b446cf1e9cfc591fac9c187e48bf534b321ca0c
 node v22.23.5 nproc 4 start 2026-12-28T12:28:26Z
+end 2026-12-28T12:53:54Z
 == verdicts
 COMMITHYGIENE | exit 0 | 7 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -10,4 +11,9 @@ SUNHZ | exit 0 | 8 s | GATE SUNHZ: PASS;
 LIGHT | exit 0 | 10 s | GATE LIGHT: PASS;
 ASSETS | exit 0 | 24 s | GATE ASSETS: PASS;
 CABINFAR | exit 0 | 848 s | GATE CABINFAR: PASS;
+GAUGECULL | exit 0 | 618 s | GATE GAUGECULL: PASS;
+PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
+MEDIA | exit 0 | 2 s | GATE MEDIA: PASS;
+AA | exit 0 | 0 s | GATE AA: PASS;
+POSTFX | exit 0 | 1 s | GATE POSTFX: PASS;
 == FAIL rows, word for word
