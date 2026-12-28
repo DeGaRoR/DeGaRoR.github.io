@@ -17,3 +17,7 @@ EDITFASTEQ PASS  1122.1 s  [4 shards]
 GATE CLOUD: PASS
 CLOUD     PASS   978.8 s
 == line 5 start 08:34:04: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 5 exit 0 08:46:44
+GATE CABINFAR: PASS
+CABINFAR  PASS   759.7 s
+== line 6 start 08:46:44: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
