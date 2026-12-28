@@ -34,3 +34,4 @@ STORY | exit 0 | 3 s | GATE STORY: PASS;
 NAMES | exit 0 | 51 s | GATE NAMES: PASS;
 ECON | exit 0 | 30 s | GATE ECON: PASS;
 WEARPRICE | exit 0 | 78 s | GATE WEARPRICE: PASS;
+OPENORDER | exit 1 | 1800 s | GATE OPENORDER: 40 rows;

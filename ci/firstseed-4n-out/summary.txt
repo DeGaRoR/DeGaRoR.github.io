@@ -1,7 +1,8 @@
-RUNNING firstseed-4n
+DONE (reds: read against master d33acdc92a's base) firstseed-4n
 JOB firstseed-4n
 HEAD 392b4f1c1fc0d5ee745fb2f99c91d6d59135f38f
 node v22.23.5 nproc 4 start 2026-12-28T15:16:44Z
+end 2026-12-28T16:38:17Z
 == verdicts
 COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -39,4 +40,5 @@ STORY | exit 0 | 3 s | GATE STORY: PASS;
 NAMES | exit 0 | 51 s | GATE NAMES: PASS;
 ECON | exit 0 | 30 s | GATE ECON: PASS;
 WEARPRICE | exit 0 | 78 s | GATE WEARPRICE: PASS;
+OPENORDER | exit 1 | 1800 s | GATE OPENORDER: 40 rows;
 == FAIL rows, word for word
