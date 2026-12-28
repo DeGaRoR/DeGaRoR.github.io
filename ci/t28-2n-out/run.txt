@@ -1,0 +1,11 @@
+DONE t28-2n
+HEAD 46c9a1df58585df40b4d16024318e760f7163aee (parent a25170a07d)
+node v22.23.5 nproc 4 start 2026-12-28T10:44:00Z
+COMMITHYGIENE | exit 0 | 9 s | GATE COMMITHYGIENE: PASS
+BUILT | exit 0 | 4 s | GATE BUILT: PASS
+JOINPARITY | exit 0 | 213 s | GATE JOINPARITY: PASS
+POSETOL | exit 0 | 685 s | GATE POSETOL: PASS
+DRAGPAUSE | exit 0 | 391 s | GATE DRAGPAUSE: PASS
+GLARESEAT | exit 0 | 1030 s | GATE GLARESEAT: PASS
+SELFTEST exit 0 | PASS selftest: the planted faults were caught (3 FAIL lines)
+run.sh exit 0 11:23:34
