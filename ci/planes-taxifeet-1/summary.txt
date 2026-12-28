@@ -1,0 +1,1 @@
+QUEUED planes-taxifeet-1 on WORKER-10 (00:58Z 28 Dec, A0 REDS PRIORITY): runs the moment t28-pt's DERIVED shards in progress (trial-tree 12-13, started 00:53Z) are read and pushed; t28-pt is then PAUSED and resumes after.
