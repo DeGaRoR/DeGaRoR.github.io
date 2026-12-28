@@ -1,3 +1,5 @@
 shard 26/36: 3 of 105 cards
 builds/candidates/pc6_floats_2026-11-13.json | fus STABLE (0/-) | cowl - | 611 s
 tools/fixtures/test_copies/beaver_2026-12-04.json | fus STABLE (0/-) | cowl - | 485 s
+tools/fixtures/test_copies/rufus_2026-10-18.json | fus STABLE (0/-) | cowl - | 473 s
+CENSUS-END
