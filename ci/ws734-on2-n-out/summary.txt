@@ -1,3 +1,8 @@
+DONE ws734-on2-n (2476dec95a = Game's WS-734 tip d3155b524e + ci/ws734-on2-n/, everything ON; second try from its start, 11:08-13:47Z 28 Dec; the first try was stopped after 2 min for the urgent deform-stoldef, its files in first_try_stopped/; run.sh rc 0; 0 OOM kills): 19 PASS / 0 FAIL / 0 NO VERDICT of 19 (COMMITHYGIENE + 18 damage gates, each alone); BUILD exit 0 (never committed); EXTRA exit 0.
+  extra.sh, the identity checks (wreckbind_check.js, the page in node): Cub page sameBits true gameSame true (gameHash 1973930440, 12 records); Cub worker (bindw on: sent 1 got 1 fell 0) sameBits true gameSame true, the same gameHash; DC-3 page sameBits true gameSame true (gameHash 1849046040, 13 records); DC-3 worker (sent 1 got 1 fell 0) sameBits true gameSame true, the same gameHash. The four json files are here.
+  The gates' times: DMGUPLOAD 2037 s, NOSELEG 1625 s, DMGCRASHUI 1226 s, DMGHEAL 555 s, SIMDIVERGE 496 s, DMGWALL 486 s (the rest under 7 min).
+
+== run.sh's own summary (word for word):
 DONE ALL PASS ws734-on2-n
 JOB ws734-on2-n
 HEAD 2476dec95af625cdcd24fd1c44abb68c6efd7085
