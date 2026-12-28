@@ -3,3 +3,4 @@ ref claude/ci-input-planes-flexbis-1 59752ba43d00939e534737cd0e8ed890654daf1c, H
 start 2026-12-28T16:49:32Z; nproc 4; node v22.24.0
 command (from flyDiy/): bash ci_input/planes-flexbis/job.sh "$PWD/../out-planes-flexbis-1" (it adds and removes its own wt-flexbis-* worktrees beside this one)
 node-only: _wingflex_check.js and _designcheck_check.js
+end 2026-12-28T17:15:54Z; job.sh exit 0

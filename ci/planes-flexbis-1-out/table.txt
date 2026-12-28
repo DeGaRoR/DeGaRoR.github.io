@@ -62,3 +62,4 @@ GATE WINGFLEX: FAIL (1)
   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
   ok     ...and the revert switch (shellBoom 0) is the soft truss again: 38.2 mm
 GATE DESIGNCHECK: FAIL
+DONE
