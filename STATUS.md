@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T20:52:21Z
+2026-12-28T20:53:00Z
 RUNNING: obstarm-1 (A0 REDS) since 20:52Z
-QUEUE PLACES: 1 rwycone-1 RUNNING since 20:51Z (A0 REDS, f9d3d36352, ~3 min) / 2 obstarm-1 (A0 REDS, 6f281a49ff, node, ~1 h 45, alone; after rwycone-1) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 obstarm-1 RUNNING since 20:52Z (A0 REDS, 6f281a49ff, node, ~1 h 45, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-reds-sb-1 DONE 09:21Z (e2051c60b9): PASS 24 / FAIL 3 / NO VERDICT 0
 reds-v2r-4 DROPPED 11:36Z (A0 REDS: inside reds-v3c-4)
 reds-b4c-4 STOPPED 11:41Z by A0 (5089454db7): PASS 10 / FAIL 3 (BUILT, UNIFY, CANDIDATES) / NO VERDICT 1 (OPENORDER) / NOT RUN 41 (moved to v3c-4)
 ws652-3h DROPPED 13:27Z (owner: moved to WORKER-8 as ws652-3h-w8)
@@ -56,3 +55,4 @@ liftoff-9s-b DROPPED 19:50Z (A0 REDS: superseded by liftoff-13s; never started) 
 liftoff-13s-b DONE 20:39Z (A0 REDS, LIFTOFF shards 6-11 of 24): FAIL in all 6 (4/6/3/2/3/1 = 19 rows), build 0
 liftoff-13p DONE 20:50Z (A0 REDS): build 0, PLATEAU exit 0, GATE LIFTOFF (plateau): DONE (ab3c8d5021)
 drawcensus-1b DONE 20:51Z (A0 REDS): CHECK 0; tree1 and tree1-nomirror exit 1 (3959b95e17 still not on origin): NO CENSUS
+rwycone-1 DONE 20:52Z (A0 REDS): build 0; RWYCONE exit 1 - the census crashed: ENOENT flyDiy/builds/dc3_2026-10.json; MATTERS 0 (769906ed4c)
