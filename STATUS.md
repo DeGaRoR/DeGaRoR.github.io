@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T05:36:02Z (UTC)
+- updated: 2026-12-28T05:57:17Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: water-keep-1n HERE
-- last progress: 05:36Z surfid-4b DONE; water-keep-1n running
-- queue: water-keep-1n (* A0 REDS, World · water: 9a98498953, COMMITHYGIENE + 13 gates; GARAGEBUGS SKIPPED-BROWSER): RUNNING HERE since 05:3xZ
+- running job: water-keep-5n HERE
+- last progress: 05:57Z water-keep-1n DONE 13/1skip, 2n DONE 7/7, 4n dropped; 5n running
+- queue: water-keep-5n (* A0 REDS, World · water: 2d7f3435e9, COMMITHYGIENE + 11 gates; replaces water-keep-4n): RUNNING HERE since 06:0xZ
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
@@ -175,6 +175,9 @@ engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS l
 - fareach1 (* A0 REDS, airfields; 3eeb03e4cc; 01:16-03:17Z 28 Dec): DONE 40 PASS / 3 FAIL of 43 - TERRAINMATCH, CONTACT, DMGSCAR (2 of 111) SAME rows as master d33acdc92a; COMMITHYGIENE PASS on rerun (shallow-clone first try); 0 OOM; out da948a07f
 - deform-ws681g (* A0 REDS; 164e5292cf; 03:48-04:53Z 28 Dec): DONE - eqv 264/264, referee 17/17, DMGDETERMINISM 12/12 IDENTICAL; ARMLOAD, FLATPOST PASS; careful shorter on G (DC-3 land 5.42 s, T-RUEX land 2.73 s, crash 3.7 s); out d3d16848f
 - surfid-4b (* A0 REDS, Engines; b99e95d607; 05:1x-05:23Z 28 Dec): DONE - MR OK 2/2 sets, NEG low5 CAUGHT, core restored; no FLYDIY env; out ec2f130cc
+- water-keep-1n (* A0 REDS, World · water; 9a98498953; 05:3x-05:53Z 28 Dec): DONE 13 PASS / 1 SKIPPED-BROWSER (GARAGEBUGS: plane_shot.js page); out 27f0ddb82
+- water-keep-2n (* A0 REDS, World · water; 2e05cd3934; 06:0xZ 28 Dec): DONE 7/7 PASS; out c3296e533
+- water-keep-4n: DROPPED before start (* A0 REDS: replaced by water-keep-5n)
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
