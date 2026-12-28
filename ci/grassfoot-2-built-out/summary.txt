@@ -1,1 +1,4 @@
-RUNNING grassfoot-2-built on WORKER-7 since 21:55:32
+grassfoot-2-built HEAD 8f4c2a377ca7954ea9c7a98108220f66e0cc693b
+BUILD | exit 0
+FILES 9
+DONE grassfoot-2-built
