@@ -13,3 +13,12 @@ build C exit 0
 {"dist":8,"err":null,"med":8.36,"p95":9.78,"mean":8.41,"armed":480,"of":480,"obstN":1,"obstCount":1,"hash":"41e035c7"}
 probe {"steps":600,"cg":[1106.93,281.35,-9100.04],"obstN":1,"tkPairs":0,"gndSampled":405,"gndSkipped":15390,"gcCells":null,"dmg":{"armedN":600,"yields":0,"breaks":0},"memo":{"hits":244819,"misses":944303,"wearReads":256},"tiles":75857,"obstacles":[{"id":1,"tag":"car","d":8,"reach":17.7,"top":281.8}],"trunks25":0,"trunkNearest":null}
 obst 6 rows, 0 errors
+== A (exit 0)
+{"dist":null,"err":null,"med":4.55,"p95":6.09,"mean":4.85,"armed":0,"of":480,"obstN":-1,"obstCount":0,"hash":"41e035c7"}
+{"dist":8,"err":null,"med":7.52,"p95":13.8,"mean":8.38,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":14,"err":null,"med":7.72,"p95":10.84,"mean":8.07,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":20,"err":null,"med":6.08,"p95":10.14,"mean":6.87,"armed":0,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":30,"err":null,"med":4.84,"p95":6.15,"mean":5.01,"armed":0,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+{"dist":8,"err":null,"med":13.66,"p95":15.28,"mean":11.84,"armed":480,"of":480,"obstN":-1,"obstCount":1,"hash":"41e035c7"}
+probe null
+obst 6 rows, 0 errors
