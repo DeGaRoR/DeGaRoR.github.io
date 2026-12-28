@@ -3404,6 +3404,12 @@
                         pending: [], lastF: null, mats: new Map() };
   const shadowFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_PLANE_FOLD === 0 ||
     /[?&]planefold=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  // B4 (* Garage 28 Dec 2026, A0 for the user's 30 fps; plans/PLANE-DRAWING-LIST-2026-12-28.md): a caster whose positions a rig
+  // writes (the flex's skins, the hinges, the struts, the links) folds too - its writes copied in on the frame the fold sees them,
+  // as any other write already was (pa.version). ?foldwritten=0 / window.FLYDIY_FOLD_WRITTEN = 0 before the roll-out: kept
+  // apart, as before (the A/B)
+  const shadowFoldWrittenOff = () => typeof window !== 'undefined' && (window.FLYDIY_FOLD_WRITTEN === 0 ||
+    /[?&]foldwritten=0(?:&|$)/.test((window.location && window.location.search) || ''));
   const shadowFoldMat = (side, shadowSide) => {
     const mk = side + '|' + shadowSide; let mat = SHADOW_FOLD.mats.get(mk);
     if (!mat) { mat = MATLIB.make(THREE, 'basic', { colorWrite: false, depthWrite: false, side }, 'aircraft / shadow fold / depth'); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
@@ -3434,7 +3440,9 @@
     for (const r of mdl.rigs || []) if (r.hb || (r.bind && r.bind.bound && r.bind.bound.length)) written.add(r.posAttr);
     for (const L of [mdl.strutRigs, mdl.stretchRigs, mdl.surfParts, mdl.floatRigs, mdl.anchorRigs, mdl.linkRigs]) for (const r of L || []) if (r.posAttr) written.add(r.posAttr);
     const skip = {}, why = k => { skip[k] = (skip[k] || 0) + 1; };
+    const writtenOff = shadowFoldWrittenOff();
     const groups = new Map();
+    let nWritten = 0;
     grp.updateMatrixWorld(true);
     grp.traverse(o => {
       if (!o.isMesh || !o.castShadow || o.userData.shadowFoldMesh) return;
@@ -3448,14 +3456,16 @@
       if (!mt || Array.isArray(mt)) return why('multi');
       if (o.customDepthMaterial || o.customDistanceMaterial || mt.displacementMap || ((mt.map || mt.alphaMap) && mt.alphaTest > 0) ||
           mt.alphaToCoverage || (mt.clippingPlanes && mt.clippingPlanes.length)) return why('depth');
-      if (written.has(pa)) return why('written');
+      const wr = written.has(pa);
+      if (wr && writtenOff) return why('written');
       if (g.drawRange && (g.drawRange.start !== 0 || g.drawRange.count !== Infinity)) return why('range');
       const k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask;
       let G = groups.get(k);
-      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [] });
-      G.list.push(o);
+      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [], wr: [] });
+      if (wr) { G.wr.push(o); nWritten++; } else G.list.push(o);
     });
-    const out = { folds: [], from: 0, to: 0, verts: 0, skip };
+    for (const G of groups.values()) for (const o of G.wr) G.list.push(o);   // B4: the written ones last - their copies one range
+    const out = { folds: [], from: 0, to: 0, verts: 0, skip, written: nWritten };
     const grpInv = new THREE.Matrix4().copy(grp.matrixWorld).invert(), m4 = new THREE.Matrix4(), sp = new THREE.Sphere();
     for (const G of groups.values()) {
       if (G.list.length < 2) { why('alone'); continue; }
@@ -3505,8 +3515,10 @@
       const skel = new THREE.Skeleton(G.list.slice(), G.list.map(() => new THREE.Matrix4()));
       const inv = new THREE.Matrix4(), bm4 = new THREE.Matrix4();
       const inGrp = o => { for (let q = o; q; q = q.parent) if (q === grp) return 1; else if (!q.visible) return 0; return -1; };
+      let upLo = Infinity, upHi = -Infinity;   // B4: the copies not yet uploaded (three clears its ranges once it has sent them)
       skel.update = function () {
         const bm = this.boneMatrices;
+        let lo = Infinity, hi = -Infinity;
         inv.copy(grp.matrixWorld).invert();
         for (let i = 0; i < mem.length; i++) {
           const M = mem[i], o = M.o;
@@ -3514,11 +3526,16 @@
           const s = inGrp(o);
           if (s < 0 && !M.gone && o.parent) { M.gone = true; o.castShadow = true; o.userData.foldCast = false; }   // it left the aeroplane: its own shadow back
           else if (s >= 0 && M.gone) { M.gone = false; o.castShadow = false; o.userData.foldCast = true; }         // back on it (a heal)
-          if (o.geometry !== M.g || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
+          if (o.geometry !== M.g || M.g.attributes.position !== M.pa || M.pa.count !== M.n) { M.dead = true; o.castShadow = true; o.userData.foldCast = false; bm.fill(0, i * 16, i * 16 + 16); continue; }   // its geometry changed: out of the fold for good
           if (s === 1 && !M.gone) {
             bm4.multiplyMatrices(inv, o.matrixWorld); bm4.toArray(bm, i * 16);
-            if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); posA.addUpdateRange(M.vo * 3, M.n * 3); posA.needsUpdate = true; }
+            if (M.pa.version !== M.ver) { M.ver = M.pa.version; P.set(M.pa.array.subarray(0, M.n * 3), M.vo * 3); if (M.vo * 3 < lo) lo = M.vo * 3; if ((M.vo + M.n) * 3 > hi) hi = (M.vo + M.n) * 3; }
           } else bm.fill(0, i * 16, i * 16 + 16);
+        }
+        if (hi > lo) {   // B4: ONE range over this frame's copies and any still waiting (a written block is contiguous): one upload, not one a caster
+          if (!posA.updateRanges.length) { upLo = Infinity; upHi = -Infinity; }
+          upLo = Math.min(upLo, lo); upHi = Math.max(upHi, hi);
+          posA.clearUpdateRanges(); posA.addUpdateRange(upLo, upHi - upLo); posA.needsUpdate = true;
         }
         if (this.boneTexture) this.boneTexture.needsUpdate = true;
       };
@@ -3532,7 +3549,7 @@
       out.folds.push(fold); out.from += mem.length; out.to++; out.verts += nV;
     }
     mdl.shadowFold = out;
-    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, skip: Object.assign({}, skip) };
+    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, written: out.written, skip: Object.assign({}, skip) };
     return out;
   }
   // THE FOLD'S BUFFERS AT THE HAND-OVER (ROUNDTRIP, A0 REDS 23 Dec: "no background loading in flight" red since PLANE-FOLD A, the first 40
