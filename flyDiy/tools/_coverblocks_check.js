@@ -296,7 +296,7 @@ if (want('9')) {
   const OFF = fly(false), { T, W, i } = fly(true), ON = { st: NAMES.map(n => W.R[n].sliceStat()) };
   for (const [k, n] of NAMES.entries()) { const a = OFF.st[k], b = ON.st[k];
     ok(b.waitMax <= 1.5 * a.waitMax + 500 && b.gapMin >= Math.min(a.gapMin, 1e9) - 2, n + ': flown at 40 m/s on the ledger, the sliced cells wait no longer than the whole ones (x 1.5 + 0.5 s) and leave no nearer gap',
-      'whole: worst wait ' + a.waitMax + ' ms, nearest gap ' + a.gapMin + ' m; sliced: ' + b.waitMax + ' ms, ' + b.gapMin + ' m; settled after in ' + OFF.i + ' / ' + i + ' frames'); }
+      'whole: worst wait ' + a.waitMax + ' ms, nearest gap ' + a.gapMin + ' m; sliced: ' + b.waitMax + ' ms, ' + b.gapMin + ' m; settled after in ' + OFF.i + ' / ' + i + ' frames; sliced cell mean ' + b.cellMs + ' ms, pictures cut at 22 ms ' + b.cut); }
   const e = W.camera.position, TR = T.set(true); TR.eye(e.x, e.y, e.z); TR.update(); TR.update();
   for (const n of NAMES) { const q = against(drawn(T, W, n), drawn(T, TR, n)), h = W.R[n].hash(), st = W.R[n].sliceStat();
     ok(q.tot > 0 && q.miss === 0 && q.extra === 0 && !h.making, n + ': flown sliced at 40 m/s, then standing: nothing missing or extra, none in the making', 'miss ' + q.miss.toFixed(2) + ' of ' + q.tot.toFixed(0) + ', extra ' + q.extra + ', making ' + h.making + ', settled in ' + i + ' frames, worst wait ' + st.waitMax + ' ms, nearest gap ' + st.gapMin + ' m'); }
