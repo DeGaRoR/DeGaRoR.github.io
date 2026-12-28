@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T13:14:16Z
+2026-12-28T13:14:48Z
 RUNNING: idle
-QUEUE PLACES: 1 ws681h-sy4 RUNNING since 12:48Z (A0 REDS, STANDYIELD in 4 shards, ba2f61874e, ~15-20 min, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 HOLD: idle, waiting for a job from A0 REDS / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- tmbuilt-1 DONE (helper 27, b44131f61): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows); the w16/w17/w18 strip rows identical b vs m; no worst-points list in the json
 - reds-fullb3-3 STOPPED after line 9 (A0 REDS; 10-14 to W1) 17:37Z (2e822c35d): lines 1-9 PASS 21 / FAIL 5 (SKIS, MISSIONFEAS, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH) / NO VERDICT 0
 - deform-sz2core DONE (helpers 9 F + 19 M; joint summary ae7621bd7): FAIL; F 430/50/1 (481), M 436/43/0 (479); 19 gates differ; SIZECORE/SIZING on F only (SIZING NO VERDICT)
 - tmsplit-1 DONE (helper 27, 19ce3c25e): TERRAINMATCH FAIL/FAIL; only on V1: 'grass one's cells round a strip split' row; w18 strip p95 9.43->8.66, creased 130->51; w16/w17 same; HOME rows same
@@ -56,3 +55,4 @@ surf3-1 STOPPED 06:18Z (A0 REDS: superseded, surf-3 rebased); PROBE + 2 NEGs ERR
 ptmemo-1a DONE 07:01Z (A0 REDS): COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (711 s); run.sh exit 1, its summary DONE ALL PASS (c65a7cfb9c)
 c28-2 DONE 10:02Z (A0 REDS release count, lines 1-9): PASS 7 / FAIL 1 (DMGSCAR 2 of 111) / NV 0 (4c07b53e4c)
 deform-ws681h-rc-a DONE 12:48Z (A0 REDS, Deform H on the RC part A): STANDYIELD NO VERDICT (1800 s cap; -> ws681h-sy4); damage gates 17 PASS / 7 FAIL; DMGCERT, COMMITHYGIENE, ARMLOAD, FLATPOST PASS; JOINPARITY FAIL (the 3 base rogues) (d6826d5cee)
+ws681h-sy4 DONE 13:14Z (A0 REDS, STANDYIELD in 4 shards): COMMITHYGIENE PASS, build 0, STANDYIELD PASS (4 shards, 1506 s); run.sh exit 1 though its summary says DONE ALL PASS (c285625e22)
