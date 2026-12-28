@@ -1,0 +1,14 @@
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+ok   S1 the module: from the seat no raycast and no glow, none with the glare off, the rays from outside | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts; sun rays seat 1.00, glare off 1.00, outside 0.98
+ok   S1 the module: the sun rays' fade (raysVis) alive from the seat and with the glare off, the glow's own outside | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts; sun rays seat 1.00, glare off 1.00, outside 0.98
+ok   S1 ?glareray=old: master's rays from the seat and with the glare off | outside 60 casts glow 0.98; seat 60 casts glow 1.00; outside again 60; glare off 60 casts; sun rays seat 1.00, glare off 1.00, outside 0.98
+ok   S2 the module without the GLARE-SEAT line fails S1 | outside 60 casts glow 0.98; seat 60 casts glow 1.00; outside again 60; glare off 60 casts; sun rays seat 0.98, glare off 1.00, outside 0.98
+FAIL S2 the module without the rays' horizon step fails the sun rays' row (and only it) | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts; sun rays seat 0.98, glare off 1.00, outside 0.98
+ok   S5 post_fx.js: the sun rays fade by SKY_GLARE.raysVis
+ok   S3 app.js hands the glare seat: !inShed && cam.mode === 'cockpit'
+GATE GLARESEAT: FAIL (no page)
+
+real	0m0.114s
+user	0m0.112s
+sys	0m0.009s
+extra exit 1

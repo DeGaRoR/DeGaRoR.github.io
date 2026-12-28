@@ -1,4 +1,4 @@
-DONE ALL PASS glare2-c
+DONE glare2-c - NOT all pass (WORKER-5: run.sh wrote "DONE ALL PASS", but its EXTRA exited 1 without running; see the end)
 JOB glare2-c
 HEAD 10ff8cd1bf2c8a20e824f5ab36934d33e428ba81
 node v22.23.5 nproc 4 start 2026-12-28T12:46:22Z
@@ -11,3 +11,10 @@ EXTRA | exit 1
 == FAIL rows, word for word
 == extra.log (tail 80)
 ../ci/glare2-c/extra.sh: line 3: cd: flyDiy: No such file or directory
+
+== WORKER-5 (added 12:52:14Z):
+  1. the job's EXTRA did not run: extra.log is '../ci/glare2-c/extra.sh: line 3: cd: flyDiy: No such file or directory' (run.sh already runs extra.sh from flyDiy/, and extra.sh does 'cd flyDiy' again) -> EXTRA exit 1, NO VERDICT. run.sh's 'DONE ALL PASS' only looks for FAIL / NO VERDICT in verdicts.txt, so it missed it.
+  2. WORKER-5 then ran the intended command itself, labeled as its own run (not the job's): a fresh detached worktree at 10ff8cd1bf (HEAD checked), node tools/build.js (exit 0, never committed), then from flyDiy/: node tools/_glareseat_check.js --nopage -> exit 1 (w5_extra.log):
+     GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+     FAIL S2 the module without the rays' horizon step fails the sun rays' row (and only it) | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts; sun rays seat 0.98, glare off 1.00, outside 0.98
+     GATE GLARESEAT: FAIL (no page)
