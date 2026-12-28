@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T10:58:31Z
+# WORKER-1 status, 2026-12-28T11:08:25Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -54,6 +54,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - c28-sb  ref=b7718e959bc5dce5b68a2c5a606f39c3b9672339
+- t28-3c  ref=b6a6153f7570742a11fded9130e4c96fb90e20ac
 - ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
@@ -1005,6 +1006,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 10:47Z A0 REDS: ws734-off-c DONE (claude/ci-results-ws734-off-c 37597a907, ci/ws734-off-c-out/; 31c409976, fresh run from its start, alone, 10:30-10:47Z; MUT all-off: 4 switches off, app.js restored after): COMMITHYGIENE PASS; BUILD exit 0; DMGGLASS | exit 0 | 90 s | GATE DMGGLASS: PASS; DMGDETERMINISM | exit 1 | 859 s | GATE DMGDETERMINISM: FAIL - its 20 FAIL rows are IDENTICAL to ws734-on-c's (diff empty) and to grace7's base = the RC/master red. So on vs off: the same verdicts and the same DMGDETERMINISM rows (hashes included). Now reds-eg-2 from line 9 (10:47Z), then reds-fullt4-8 from line 9.
 - 10:58Z A0 REDS: tpm-1c (release) running from 10:58Z: fresh detached worktree at fb6c07364 (HEAD checked), bash ci/tpm-1/run.sh c as written (build never committed; MEDIA, HOUSEWORKER, PREMISES each alone) -> ci/tpm-1c-out/ on claude/ci-results-tpm-1c, pushed after each gate. ws734-off-c had ALREADY FINISHED at 10:47Z (DONE above, 37597a907), so there was nothing to stop: the job running was reds-eg-2, paused at its line 13's end (322da0d76; lines 9-13 all PASS: FOG FLOWNBAKE FLOATLETTERS GAMEPREM FREIGHT / INTROSCENE HULLWARM INPUT HWCOV HULLOVER / MUDCOAT MIRROWN MUDLADDER MISSIONS MISSIONLIVE / PACECADENCE PACE PARKED NAMES PANEL / PLANETHUMB PLANELISTS PLAYER POD PODEDITOR). Queue: tpm-1c -> ws734-on2-c (2476dec95, claude/ci-results-ws734-on2-c) -> reds-eg-2 (line 14 of 21) -> reds-fullt4-8. ws734-off-c is not re-run (it is done); say if you want it again.
 - 10:58Z A0 REDS: c28-sb (release) queued right after tpm-1c: fresh detached worktree at b7718e959 (HEAD checked), bash ci/c28-sb/run.sh c as written (no build; TREESHEETS, SPLAT alone) -> ci/c28-sb-out/ on claude/ci-results-c28-sb. Queue: tpm-1c (running: BUILD exit 0, GATE MEDIA: PASS, HOUSEWORKER now) -> c28-sb -> ws734-on2-c -> reds-eg-2 (line 14) -> reds-fullt4-8. (ws734-off-c is done, 37597a907; not queued again.)
+- 11:08Z A0 REDS: t28-3c (release) queued after tpm-1c and c28-sb: fresh detached worktree at b6a6153f7 (HEAD checked), bash ci/t28-3/run.sh c (MEDIA, no build) -> ci/t28-3c-out/ on claude/ci-results-t28-3c. Queue: tpm-1c (HOUSEWORKER running, ~10 min so far) -> c28-sb -> t28-3c -> ws734-on2-c -> reds-eg-2 -> reds-fullt4-8. ws734-off-c is DONE (37597a907), not queued again.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
