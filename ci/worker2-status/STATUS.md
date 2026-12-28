@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 19:30Z
+# WORKER-2 status, 2026-12-28 20:16Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1262,6 +1262,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 18:34 surf3-2 part 2 PAUSED at 9 min (for A0's openorder-shard-1b, first); it reruns whole after. NEW openorder-shard-1b (run.sh read: the generic gate job, OPENORDER with PLAIN run_gates, no long cap) at 4e411d632 STARTED
 - 19:29 DONE openorder-shard-1b: ALL PASS - OPENORDER PASS with PLAIN run_gates in 3258 s (4 shards, each its own GATE PASS line); COMMITHYGIENE PASS. Next: surf3-2 part 2 (rerun whole), then deform-obstarm (read)
 - 19:30 surf3-2 part 2 STARTED again (whole)
+- 20:16 queue: surf3-2 part 2 (running) -> deform-obstarm (5 parts) -> ws772-6 -> ws772-7 -> liftoff-14t at dde465ac1 (A0 changed it from 177a04e80; the old one has not run) -> deform-quietcut2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
