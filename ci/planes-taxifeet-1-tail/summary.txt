@@ -1,4 +1,4 @@
-PARTIAL (line 4 done) planes-taxifeet-1-tail (WORKER-3 box, own container, no helper) on 76827df3f6ab9e1819069b504ccfb9be51149984 (claude/ready/planes-taxifeet-1)
+DONE planes-taxifeet-1-tail (WORKER-3 box, own container, no helper) on 76827df3f6ab9e1819069b504ccfb9be51149984 (claude/ready/planes-taxifeet-1)
 HEAD 76827df3f6ab9e1819069b504ccfb9be51149984
 
 == line 1: cd flyDiy && node tools/build.js   (never committed)
