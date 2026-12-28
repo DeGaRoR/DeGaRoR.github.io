@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T10:26:50Z (UTC)
+- updated: 2026-12-28T10:56:27Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c28-5 (from * A0 REDS, THE RELEASE COUNT): RUNNING since 07:25Z on ceaa830ee (one lane; pushed after every line; TREESHEETS/SPLAT SKIPPED-BROWSER). A false DONE @ 640bc43c4 (07:20Z, nothing ran: a W8 script bug) is superseded by this run
-- last progress: 10:26Z: c28-5 on its last line (DERIVED, plane 4 of 8); pod-iso-1 DROPPED by A0 (not started); next ws681h-rc-b, deform-gwhy, deform-cutms
-- queue: 01. c28-5 [RUNNING since 07:25Z] (from * A0 REDS, THE RELEASE COUNT): bash ci/c28/run.sh 5 on claude/ci/c28 ceaa830ee (the BUILT release tree); out claude/ci-results-c28-5 (ci/c28-5-out/, pushed after every line) - starts the moment plantslice-1's last gate (TREEWALK) ends. TREESHEETS and SPLAT: SKIPPED-BROWSER (they launch Chrome here)
-02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) - armed after c28-5 (~1.5-2 h)
+- running job: - ws681h-rc-b (from * A0 REDS, Deform): RUNNING since 10:55Z on 55611f7de (run_hrc.sh; ci/deform-ws681h-rc/ pushed at every PARTIAL / step)
+- last progress: 10:56Z: c28-5 DONE @ 57ee4e994 (50/4/0, 2 skipped-browser); ws681h-rc-b running; then deform-gwhy, deform-cutms
+- queue: 02. ws681h-rc-b [RUNNING since 10:55Z] (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc (ci/deform-ws681h-rc/ .txt/.jsonl, pushed at each PARTIAL) - armed after c28-5 (~1.5-2 h)
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
 0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says (after the count; plantslice resumes too if left)] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
@@ -143,6 +142,7 @@
 - rockprobe1 (from * A0 REDS) DONE 04:03Z @ 402073de1: gates.txt holds 54 gates (A0 said 59; all 54 ran) + COMMITHYGIENE, one at a time: PASS 51 / FAIL 3 (CONTACT: Jolene strips' drawn surface and apron/grass pavement points off their bounds; TERRAINMATCH: gamer w16/w17 strip and overrun p95 6.3-76.9 mm > 5; TREECRASH: 2 of its GATE lines FAIL) / NO VERDICT 1 (STAND: THREW, ReferenceError: RPROBE is not defined in nearTag - the branch's code, not an OOM kill, so no rerun); no OOM kill; read against master d33acdc92a's base by REDS
 - plantslice-1 (from * A0 REDS) DONE 07:23Z @ 95234bc6d: COMMITHYGIENE + 12 gates one at a time, ALL PASS (13 GATE PASS rows); ended before 08:10Z, so no pause was needed
 - pod-iso-1 (from * A0 REDS): DROPPED by A0 before it started (another job answers its question); nothing ran, nothing pushed
+- c28-5 (from * A0 REDS, THE RELEASE COUNT) DONE 10:54Z @ 57ee4e994 on ceaa830ee: PASS 50 / FAIL 4 / NO VERDICT 0 / SKIPPED-BROWSER 2 (TREESHEETS, SPLAT). Reds: ALTIPORT (4 rows: tw_ski/tw_skia/w11a arrivals), TREECRASH (2 of 3 GATE lines), DMGDAMP (4), MAPBAKE (jolene_proj re-bake). DERIVED 8 of 8 PASS (list:41 12 123 128 10 58 113 105). No OOM kill, no rerun needed. (The false DONE @ 640bc43c4 at 07:20Z is superseded.)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
