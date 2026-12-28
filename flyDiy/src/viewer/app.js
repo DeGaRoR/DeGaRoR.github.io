@@ -6386,9 +6386,10 @@
   // crash, Perf's split 28 Dec). The due sample is torn at once on the CPU's exact riding of that record - the code the read-back
   // that never comes already falls back on (BRK_TEAR_WAIT) - so no places pass is asked and nothing is read. A tear may land a
   // picture or two earlier than the read-back's (the user, 27 Dec: a crash may differ a little after its first break).
-  // ?tearcpu=0 / window.FLYDIY_TEARCPU = false: the read-back as before
-  try { if (/[?&]tearcpu=0(&|$)/.test(location.search || '')) window.FLYDIY_TEARCPU = false; } catch (e) {}
-  const brkTearCpu = () => window.FLYDIY_TEARCPU !== false;
+  // OFF BY DEFAULT (A0, 28 Dec: Perf's BW_ON2 on the 1060, the DC-3 - the CPU tear took 183 ms a picture against the read-back's 15 +
+  // 23 poll: scene 90 -> 270 ms). ?tearcpu=1 / window.FLYDIY_TEARCPU = true: the CPU tear (the study); ?tearcpu=0: the read-back (the default)
+  try { const m = /[?&]tearcpu=([01])(&|$)/.exec(location.search || ''); if (m) window.FLYDIY_TEARCPU = m[1] === '1'; } catch (e) {}
+  const brkTearCpu = () => window.FLYDIY_TEARCPU === true;
   const WQ_D = 3e-4;                                      // (m: poseModel's still, 0.3 mm - here summed since the last full pose)
   const wqMoved = (p, q) => { if (!q || q.length !== p.length) return true; const d2 = WQ_D * WQ_D;
     for (let i = 0; i < p.length; i += 3) { const dx = p[i] - q[i], dy = p[i + 1] - q[i + 1], dz = p[i + 2] - q[i + 2]; if (dx * dx + dy * dy + dz * dz > d2) return true; }
