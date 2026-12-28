@@ -25,3 +25,7 @@ FLOATCG   PASS   925.2 s
 GATE STORESPOT: PASS
 STORESPOT PASS   277.5 s
 == line 6 start 08:40:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+   line 6 exit 0 08:49:36
+GATE ENGHEADS-PAGE: PASS
+ENGHEADS-PAGE PASS   548.7 s
+== line 7 start 08:49:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
