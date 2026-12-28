@@ -1,7 +1,7 @@
 liftoff-5 at [CLOUD] WORKER-9, HEAD c21d6bbd6c9a2636f0b3e904e1a8d879e23344ca. Verdicts only from GATE lines (LIFTOFF: every shard's own).
 
 liftoff-5 HEAD c21d6bbd6c9a2636f0b3e904e1a8d879e23344ca
-RUNNING liftoff-5
+RAN liftoff-5
 BUILD | exit 0
 MINE | exit 0 | 45 s | 4 lines
 SELFTEST | exit 0 | 236 s | GATE LIFTOFF (selftest): PASS (the old run-up is caught)
@@ -108,3 +108,5 @@ LIFTOFF-WALL | --- shard 7/8 (1643.2 s) ---
 LIFTOFF-WALL | (1643 s) [shard 7/8]
 LIFTOFF-WALL | LIFTOFF   FAIL  1800.2 s  [8 shards]
 TREES | exit 0 | 474 s
+W14DRAWN | exit 1 | 904 s | 11 lines
+DONE liftoff-5

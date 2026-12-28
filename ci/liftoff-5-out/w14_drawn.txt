@@ -1,0 +1,11 @@
+  BAD C172 w14 calm: plenty k 1.4 Vr 34.7 | off at 34.8 m/s (1.40 Vs) in 440 m, 15 m in 1029 m | CROSSWIND | TOUCH {"t":0.6,"V":35.5} | over the tops: record 1.2 m (at 477), canopy map 1.2 m (at 477)
+  ok  C172 w14 x4: plenty k 1.4 Vr 34.7 | off at 35.3 m/s (1.42 Vs) in 461 m, 15 m in 709 m | CROSSWIND | over the tops: record 1.5 m (at 473), canopy map 1.5 m (at 473)
+  BAD DC-3 w14 calm: plenty k 1.4 Vr 46.4 | off at 43.8 m/s (1.32 Vs) in 498 m, 15 m in 1563 m | CROSSWIND | TOUCH {"t":0,"V":43.8} | FALL {"t":3.6,"h":0.2,"by":0.31} | over the tops: record 2.6 m (at 615), canopy map 2.6 m (at 615), DRAWN TREES 89.2 m (at 2115, a 17.2 m drawn tree at -6293.44,-13080.48)
+  BAD DC-3 w14 x4: plenty k 1.4 Vr 46.4 | off at 46.9 m/s (1.41 Vs) in 593 m, 15 m in 1260 m | CROSSWIND | TOUCH {"t":4.2,"V":52.3} | FALL {"t":3,"h":0.5,"by":0.3} | over the tops: record 2.6 m (at 593), canopy map 2.6 m (at 593), DRAWN TREES 151.2 m (at 2126, a 5.2 m drawn tree at -6298.88,-13068.59)
+  FAIL C172 w14 calm: A. touched again 0.6 s after the lift-off at 35.5 m/s
+  FAIL DC-3 w14 calm: A. touched again 0 s after the lift-off at 43.8 m/s
+  FAIL DC-3 w14 calm: B. the height fell 0.31 m at 0.2 m, 3.6 s after the lift-off
+  FAIL DC-3 w14 x4: A. touched again 4.2 s after the lift-off at 52.3 m/s
+  FAIL DC-3 w14 x4: B. the height fell 0.3 m at 0.5 m, 3 s after the lift-off
+(904 s)
+GATE LIFTOFF: FAIL (5)
