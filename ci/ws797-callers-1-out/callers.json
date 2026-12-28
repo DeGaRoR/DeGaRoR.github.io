@@ -1,0 +1,664 @@
+{
+ "build": [
+  [
+   "build@?:1558  <=  (root)@?:0",
+   5168
+  ],
+  [
+   "build@?:1639  <=  snapshotAt@?:2699 < snapshotSteps@?:4009 < syncSnapshotSteps@?:19802 < tick@?:19771 < (root)@?:0",
+   22
+  ],
+  [
+   "build@?:548  <=  vesselSolid@?:3241 < judgeTank@?:2106 < judgeAll@?:2401 < relayout@?:3578 < tick@?:2496",
+   19
+  ]
+ ],
+ "buildSteps": [
+  [
+   "buildSteps@?:2640  <=  build@?:1558 < (root)@?:0",
+   5167
+  ]
+ ],
+ "post": [],
+ "run": [
+  [
+   "run@?:42623  <=  genTipBend@?:42621 < applyRowVis@?:4551 < buildSteps@?:2640 < build@?:1558 < (root)@?:0",
+   1
+  ]
+ ],
+ "snapshotAt": [
+  [
+   "snapshotAt@?:2699  <=  snapshotSteps@?:4009 < syncSnapshotSteps@?:19802 < tick@?:19771 < (root)@?:0",
+   799
+  ]
+ ],
+ "snapshotSteps": [
+  [
+   "snapshotSteps@?:4009  <=  syncSnapshotSteps@?:19802 < tick@?:19771 < sliced@?:19768 < runGen@?:17958 < go@?:18772",
+   1779
+  ],
+  [
+   "snapshotSteps@?:4009  <=  syncSnapshotSteps@?:19802 < tick@?:19771 < (root)@?:0",
+   881
+  ]
+ ],
+ "viewNeutral": [
+  [
+   "viewNeutral@?:2591  <=  snapshotAt@?:2699 < snapshotSteps@?:4009 < syncSnapshotSteps@?:19802 < tick@?:19771 < (root)@?:0",
+   1
+  ]
+ ],
+ "viewRestore": [
+  [
+   "viewRestore@?:2606  <=  snapshotSteps@?:4009 < syncSnapshotSteps@?:19802 < tick@?:19771 < (root)@?:0",
+   3
+  ]
+ ],
+ "runLayer": [
+  [
+   "runLayer@?:124  <=  stubs.<computed>.stubs.<computed>@?:120 < C.run@?:190 < buildSteps@?:2640 < build@?:1558 < (root)@?:0",
+   4215
+  ]
+ ],
+ "getProgramInfoLog": [
+  [
+   "getProgramInfoLog@?:0  <=  held@?:983 < gl.getProgramInfoLog@?:989 < R@?:12927 < NS.getUniforms@?:12934 < dg@?:12985",
+   732
+  ]
+ ],
+ "next": [
+  [
+   "next@?:6271  <=  (root)@?:0",
+   3104
+  ]
+ ],
+ "tick": [
+  [
+   "tick@?:19771  <=  sliced@?:19768 < runGen@?:17958 < go@?:18772 < (root)@?:0",
+   1780
+  ],
+  [
+   "tick@?:2496  <=  (root)@?:0",
+   1035
+  ],
+  [
+   "tick@?:19771  <=  (root)@?:0",
+   881
+  ],
+  [
+   "tick@?:868  <=  (root)@?:0",
+   36
+  ],
+  [
+   "tick@?:18725  <=  (root)@?:0",
+   22
+  ],
+  [
+   "tick@?:2248  <=  (root)@?:0",
+   16
+  ],
+  [
+   "tick@?:643  <=  (root)@?:0",
+   1
+  ],
+  [
+   "tick@?:225  <=  loop@?:25117 < startLoop@?:25102 < next@?:6271 < (root)@?:0",
+   1
+  ]
+ ],
+ "setAircraft": [
+  [
+   "setAircraft@?:10206  <=  apply@?:24355 < rebuild@?:978 < update@?:1893 < syncApply@?:19821 < fn@?:18805",
+   1400
+  ]
+ ],
+ "enterGarage": [
+  [
+   "enterGarage@?:17316  <=  apply@?:24355 < rebuild@?:978 < update@?:1893 < syncApply@?:19821 < fn@?:18805",
+   55
+  ]
+ ],
+ "update": [
+  [
+   "update@?:1893  <=  syncApply@?:19821 < fn@?:18805 < tripRun@?:19039 < next@?:6271 < (root)@?:0",
+   1458
+  ],
+  [
+   "update@?:891  <=  loop@?:25117 < startLoop@?:25102 < next@?:6271 < (root)@?:0",
+   1
+  ],
+  [
+   "update@?:891  <=  loop@?:25117 < (root)@?:0",
+   1
+  ]
+ ],
+ "tasks": [
+  [
+   1.5,
+   [
+    "1909ms (program)@?:0",
+    "38ms (anon)@?:1090 > time@?:1307 > commit@?:1062 > export@?:4183"
+   ]
+  ],
+  [
+   2,
+   [
+    "289ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "51ms (program)@?:0"
+   ]
+  ],
+  [
+   2.5,
+   [
+    "492ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "8ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   3,
+   [
+    "488ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "12ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   3.5,
+   [
+    "484ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "14ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   4,
+   [
+    "472ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "27ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   4.5,
+   [
+    "456ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "21ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   5,
+   [
+    "168ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "141ms (anon)@?:1334 > build@?:1558 > buildSteps@?:2640 > drainLate@?:2498"
+   ]
+  ],
+  [
+   5.5,
+   [
+    "125ms (anon)@?:3657 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "98ms (program)@?:0"
+   ]
+  ],
+  [
+   6,
+   [
+    "487ms (anon)@?:3657 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "11ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   6.5,
+   [
+    "472ms (anon)@?:3657 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "23ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   7,
+   [
+    "281ms (anon)@?:3657 > build@?:1558 > buildSteps@?:2640 > C.run@?:190",
+    "78ms (anon)@?:3657 > build@?:1558 > buildSteps@?:2640 > drainLate@?:2498"
+   ]
+  ],
+  [
+   7.5,
+   [
+    "230ms (program)@?:0",
+    "43ms (anon)@?:3657 > build@?:1558 > buildSteps@?:2640 > applyRowVis@?:4551"
+   ]
+  ],
+  [
+   8,
+   [
+    "172ms (program)@?:0",
+    "135ms tick@?:2496 > noseAutoGen@?:2515 > evalBack@?:2575 > shapeAt@?:2619"
+   ]
+  ],
+  [
+   8.5,
+   [
+    "243ms (program)@?:0",
+    "152ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   9,
+   [
+    "239ms (program)@?:0",
+    "116ms tick@?:2496 > noseAutoGen@?:2515 > evalBack@?:2575 > shapeAt@?:2619"
+   ]
+  ],
+  [
+   9.5,
+   [
+    "289ms (program)@?:0",
+    "109ms tick@?:2496 > noseAutoGen@?:2515 > evalBack@?:2575 > shapeAt@?:2619"
+   ]
+  ],
+  [
+   10,
+   [
+    "236ms (program)@?:0",
+    "95ms tick@?:2496 > noseAutoGen@?:2515 > evalBack@?:2575 > shapeAt@?:2619"
+   ]
+  ],
+  [
+   10.5,
+   [
+    "279ms (program)@?:0",
+    "146ms tick@?:2496 > noseAutoGen@?:2515 > evalBack@?:2575 > shapeAt@?:2619"
+   ]
+  ],
+  [
+   11,
+   [
+    "195ms (program)@?:0",
+    "68ms tick@?:2496 > noseAutoGen@?:2515 > evalBack@?:2575 > shapeAt@?:2619"
+   ]
+  ],
+  [
+   11.5,
+   [
+    "452ms (anon)@?:18778 > go@?:18772 > runGen@?:17958 > sliced@?:19768",
+    "47ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   12,
+   [
+    "465ms (anon)@?:18778 > go@?:18772 > runGen@?:17958 > sliced@?:19768",
+    "34ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   12.5,
+   [
+    "469ms (anon)@?:18778 > go@?:18772 > runGen@?:17958 > sliced@?:19768",
+    "29ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   13,
+   [
+    "365ms (anon)@?:18778 > go@?:18772 > runGen@?:17958 > sliced@?:19768",
+    "51ms tick@?:19771 > syncSnapshotSteps@?:19802 > snapshotSteps@?:4009 > snapshotAt@?:2699"
+   ]
+  ],
+  [
+   13.5,
+   [
+    "470ms tick@?:19771 > syncSnapshotSteps@?:19802 > snapshotSteps@?:4009 > snapshotAt@?:2699",
+    "29ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   14,
+   [
+    "278ms tick@?:19771 > syncSnapshotSteps@?:19802 > snapshotSteps@?:4009 > snapshotAt@?:2699",
+    "74ms tick@?:19771 > syncSnapshotSteps@?:19802 > snapshotSteps@?:4009"
+   ]
+  ],
+  [
+   14.5,
+   [
+    "467ms (anon)@?:6296 > next@?:6271 > (anon)@?:25835 > tripRun@?:19039",
+    "32ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   15,
+   [
+    "489ms (anon)@?:6296 > next@?:6271 > (anon)@?:25835 > tripRun@?:19039",
+    "11ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   15.5,
+   [
+    "429ms (anon)@?:6296 > next@?:6271 > (anon)@?:25835 > tripRun@?:19039",
+    "39ms (program)@?:0"
+   ]
+  ],
+  [
+   16,
+   [
+    "379ms (anon)@?:6296 > next@?:6271 > (anon)@?:26512 > startLoop@?:25102",
+    "65ms (program)@?:0"
+   ]
+  ],
+  [
+   16.5,
+   [
+    "492ms (anon)@?:6296 > next@?:6271 > (anon)@?:26512 > startLoop@?:25102",
+    "9ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   17,
+   [
+    "497ms (anon)@?:6296 > next@?:6271 > (anon)@?:26512 > startLoop@?:25102",
+    "4ms (garbage collector)@?:0"
+   ]
+  ],
+  [
+   17.5,
+   [
+    "247ms (anon)@?:6296 > next@?:6271 > (anon)@?:26512 > startLoop@?:25102",
+    "133ms (program)@?:0"
+   ]
+  ],
+  [
+   18,
+   [
+    "10ms (program)@?:0",
+    "9ms loop@?:25117 > render@?:560 > renderer.render@?:858 > Qd.render@?:12985"
+   ]
+  ]
+ ],
+ "summary": {
+  "recordedMs": 18020,
+  "idleMs": 180,
+  "gcMs": 784,
+  "topSelf": [
+   [
+    "(program) @ ?:0",
+    4269
+   ],
+   [
+    "(garbage collector) @ ?:0",
+    784
+   ],
+   [
+    "getProgramInfoLog @ ?:0",
+    732
+   ],
+   [
+    "meshAirframe @ ?:1270",
+    401
+   ],
+   [
+    "aeroWxCavity @ ?:386",
+    350
+   ],
+   [
+    "get @ ?:1865",
+    310
+   ],
+   [
+    "radAt @ ?:309",
+    258
+   ],
+   [
+    "pushV @ ?:3366",
+    244
+   ],
+   [
+    "texSubImage2D @ ?:0",
+    227
+   ],
+   [
+    "obstSeg @ ?:1983",
+    196
+   ],
+   [
+    "tri @ ?:1988",
+    191
+   ],
+   [
+    "(idle) @ ?:0",
+    180
+   ],
+   [
+    "meshFrom @ ?:1190",
+    153
+   ],
+   [
+    "(anon) @ ?:3041",
+    146
+   ],
+   [
+    "wallUnder @ ?:1791",
+    130
+   ],
+   [
+    "skinOver @ ?:1347",
+    126
+   ],
+   [
+    "(anon) @ ?:2590",
+    125
+   ],
+   [
+    "obstCell @ ?:1961",
+    124
+   ],
+   [
+    "(anon) @ ?:5564",
+    112
+   ],
+   [
+    "traverse @ https://degaror.github.io/flyDiy/lab/:8766",
+    107
+   ],
+   [
+    "secSeg @ ?:7285",
+    105
+   ],
+   [
+    "aeroWxCavityKept @ ?:467",
+    105
+   ],
+   [
+    "getX @ https://degaror.github.io/flyDiy/lab/:8766",
+    105
+   ],
+   [
+    "flankOf @ ?:930",
+    104
+   ],
+   [
+    "aeroPass @ ?:21828",
+    103
+   ],
+   [
+    "sliceAt @ ?:6319",
+    102
+   ],
+   [
+    "snapshotAt @ ?:2699",
+    94
+   ],
+   [
+    "cageRims @ ?:3485",
+    91
+   ],
+   [
+    "cageWinRow @ ?:10293",
+    86
+   ],
+   [
+    "crewEach @ ?:1459",
+    83
+   ]
+  ],
+  "topTotal": [
+   [
+    "stubs.<computed>.stubs.<computed> @ ?:120",
+    45964
+   ],
+   [
+    "runLayer @ ?:124",
+    45963
+   ],
+   [
+    "(root) @ ?:0",
+    18020
+   ],
+   [
+    "traverse @ https://degaror.github.io/flyDiy/lab/:8766",
+    5178
+   ],
+   [
+    "build @ ?:1558",
+    5168
+   ],
+   [
+    "buildSteps @ ?:2640",
+    5167
+   ],
+   [
+    "(program) @ ?:0",
+    4269
+   ],
+   [
+    "C.run @ ?:190",
+    4215
+   ],
+   [
+    "CAGE_UI_BOOT.PAGE.post @ ?:4056",
+    4215
+   ],
+   [
+    "PAGE.post @ ?:215",
+    4210
+   ],
+   [
+    "PAGE.post @ ?:765",
+    4207
+   ],
+   [
+    "PAGE.post @ ?:3702",
+    3937
+   ],
+   [
+    "PAGE.post @ ?:1664",
+    3621
+   ],
+   [
+    "(anon) @ ?:1334",
+    3444
+   ],
+   [
+    "PAGE.post @ ?:693",
+    3352
+   ],
+   [
+    "(anon) @ https://degaror.github.io/flyDiy/lab/:6296",
+    3104
+   ],
+   [
+    "next @ https://degaror.github.io/flyDiy/lab/:6271",
+    3104
+   ],
+   [
+    "PAGE.post @ ?:512",
+    2865
+   ],
+   [
+    "PAGE.post @ ?:595",
+    2808
+   ],
+   [
+    "PAGE.post @ ?:1156",
+    2758
+   ],
+   [
+    "PAGE.post @ ?:3526",
+    2757
+   ],
+   [
+    "tick @ ?:19771",
+    2661
+   ],
+   [
+    "syncSnapshotSteps @ ?:19802",
+    2661
+   ],
+   [
+    "snapshotSteps @ ?:4009",
+    2660
+   ],
+   [
+    "PAGE.post @ ?:109",
+    2073
+   ],
+   [
+    "PAGE.post @ ?:1173",
+    2073
+   ],
+   [
+    "wingPost @ ?:1846",
+    2072
+   ],
+   [
+    "(anon) @ ?:18778",
+    1824
+   ],
+   [
+    "eyeHold @ ?:4001",
+    1782
+   ],
+   [
+    "eyeHold @ ?:2261",
+    1781
+   ],
+   [
+    "eyeApply @ ?:2203",
+    1781
+   ],
+   [
+    "go @ ?:18772",
+    1780
+   ],
+   [
+    "runGen @ ?:17958",
+    1780
+   ],
+   [
+    "sliced @ ?:19768",
+    1780
+   ],
+   [
+    "(anon) @ ?:19769",
+    1780
+   ],
+   [
+    "eyeObjOf @ ?:2151",
+    1777
+   ],
+   [
+    "(anon) @ ?:3657",
+    1724
+   ],
+   [
+    "loop @ ?:25117",
+    1718
+   ],
+   [
+    "render @ ?:560",
+    1692
+   ],
+   [
+    "renderer.render @ ?:858",
+    1684
+   ]
+  ]
+ }
+}
