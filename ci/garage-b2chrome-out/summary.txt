@@ -1,0 +1,9 @@
+RUNNING garage-b2chrome
+JOB garage-b2chrome
+HEAD 1460af7ab1feb508fa0b70435aa10e879946eefe
+node v22.23.5 nproc 4 start 2026-12-28T03:09:30Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+LIGHT | exit 0 | 9 s | GATE LIGHT: PASS;
+== FAIL rows, word for word
