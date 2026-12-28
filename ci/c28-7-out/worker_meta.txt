@@ -1,0 +1,5 @@
+c28-7 (A0 REDS, the release count), WORKER-10, its own container, one lane, no helper
+ref claude/ci/c28 ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (the release's built tree f408d481e1 + ci/c28/), HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5
+start 2026-12-28T07:23:20Z; nproc 4; node v22.24.0
+command (repo root, fresh shell): bash ci/c28/run.sh 7 "$PWD/out-c28-7" (the tree is built: no build.js)
+PAGERIG runs: its gate is the node half (page_rig.js loads, source rules, the CLI usage); Chrome only under --gpu, which the line does not pass
