@@ -6,11 +6,16 @@
 //   delta (urad); and FIXED GROUND POINTS (5, 20, 100, 500 m ahead of the eye at the start) projected each picture, in f64
 //   (the camera's own motion) and in an f32 emulation of the GPU (position f32, modelView f32, projection f32) - pixels on a
 //   1080-px-high screen. Median / p95 / max of each.
-//   node camjit.js --root=<flyDiy> --out=<json> [--at=home|w20] [--n=600] [--wind=<kts>]   (one site a process)
+//   node camjit.js --root=<flyDiy> --out=<json> [--at=home|w20] [--n=600] [--wind=<kts>] [--fly=1] [--build=builds/<card>.json]   (one site a process)
+// THE F32 WOBBLE (res32, both modes): each picture, ground points 5 / 20 / 100 / 500 m ahead of the CURRENT eye (horizontal)
+// projected through this picture's camera and the last one's, in f64 and in f32; res32 = |f32 step - f64 step| in px =
+// what the GPU's rounding adds to the true motion (a world-space vertex x a modelView carrying the far translation).
+// --fly=1 (WS-794 in flight): no hand flying, no brake - the PILOT'S OWN TAKE-OFF off the roll-out (FLIGHT_PROBE.ap()),
+// N pictures from its ROLL on, res32 split by height above the ground: 'ground' (< 3 m), 'low' (3-30 m), 'high' (>= 30 m)
 'use strict';
 const fs = require('fs'), path = require('path');
 const argv = process.argv.slice(2), arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
-const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), OUT = arg('out'), N = +arg('n', 600), ATS = String(arg('at', 'home')).split(',').filter(Boolean).slice(0, 1), WIND = +arg('wind', 0);   // ONE site a process
+const ROOT = path.resolve(arg('root', path.join(__dirname, '..'))), OUT = arg('out'), N = +arg('n', 600), ATS = String(arg('at', 'home')).split(',').filter(Boolean).slice(0, 1), WIND = +arg('wind', 0), FLY = arg('fly', '0') === '1';   // ONE site a process
 const f = Math.fround;
 const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null;
   const r = v => v == null ? null : +v.toPrecision(3); return { med: r(q(0.5)), p95: r(q(0.95)), max: r(s.length ? s[s.length - 1] : null), n: s.length }; };
@@ -20,7 +25,7 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
     diurnalC: 8, lapse: 'mixed', mixH: 1900, inversion: { dT: 3, thick: 200 }, turbidity: 2.8 };
   const out = { sites: [], errors: [] };
   for (const at of ATS) {
-    const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, 'builds/cub_2026-09-20_corrected.json'), 'utf8'), 'flydiy.day.v3': JSON.stringify(GATE_DAY) };
+    const storage = { 'flydiy.wip': fs.readFileSync(path.join(ROOT, arg('build', 'builds/cub_2026-09-20_corrected.json')), 'utf8'), 'flydiy.day.v3': JSON.stringify(GATE_DAY) };
     const P = await openPage({ quiet: true, storage, query: 'simw=1&day=2026-06-21T12:00', workers: /sim_host\.js/ });
     const W = P.win, S = { at, rows: 0 };
     try {
@@ -33,12 +38,16 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       const live = () => { const s = SW && SW.state(); return !!(s && s.phase === 'live' && s.flight && s.flight.live); };
       for (let i = 0; i < 600 && !live(); i++) await P.frames(1);
       S.live = live();
-      try { FP.setManual(true); } catch (e) {}
-      try { const CKI = W.FLYDIY_COCKPIT_I; if (CKI && CKI.setPark) CKI.setPark(true, 'rig'); } catch (e) {}
+      S.fly = FLY;
+      const phase = () => { try { const a = FP.ap(); return a ? a.phase : null; } catch (e) { return null; } };
+      if (!FLY) {
+        try { FP.setManual(true); } catch (e) {}
+        try { const CKI = W.FLYDIY_COCKPIT_I; if (CKI && CKI.setPark) CKI.setPark(true, 'rig'); } catch (e) {}
+      }
       try { FP.camMode('chase'); } catch (e) { out.errors.push('chase: ' + e.message); }
       const sim = FP.sim(), cam = FP.camera(), world = FP.world();
-      try { sim.ctl.thr = 0; } catch (e) {}
-      await P.frames(240);
+      if (!FLY) { try { sim.ctl.thr = 0; } catch (e) {} await P.frames(240); }
+      else { let w = 0; for (; w < 7200 && phase() !== 'ROLL'; w++) await P.frames(1); S.waitRoll = w; S.phase0 = phase(); }
       const c0 = sim.cgPos(); S.cg = [+c0[0].toFixed(1), +c0[1].toFixed(1), +c0[2].toFixed(1)]; S.fromOrigin = Math.round(Math.hypot(c0[0], c0[2]));
       S.mode = FP.camModeNow ? FP.camModeNow() : null;
       // fixed ground points ahead of the eye
@@ -52,11 +61,26 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
         const v = [0, 1, 2, 3].map(r => f(f(f(f(V3[r] * q[0]) + f(V3[4 + r] * q[1])) + f(V3[8 + r] * q[2])) + V3[12 + r]));
         const c = [0, 1, 2, 3].map(r => f(f(f(f(P3[r] * v[0]) + f(P3[4 + r] * v[1])) + f(P3[8 + r] * v[2])) + f(P3[12 + r] * v[3]))); return [c[0] / c[3] * H / 2, c[1] / c[3] * H / 2]; };
       const A = { eye: [], turn: [], roll: [], yaw: [], pitch: [], azLag: [], dAz: [], dEl: [], dDist: [], cg: [], yU: [], hdg: [], g64: PTS.map(() => []), g32: PTS.map(() => []) };
+      const DS = [5, 20, 100, 500], BK = {}, bucket = n => BK[n] || (BK[n] = { rows: 0, aglMax: 0, phases: {}, res32: DS.map(() => []), res64step: DS.map(() => []) });
       let prev = null;
       for (let i = 0; i < N; i++) {
         await P.frames(1);
         cam.updateMatrixWorld(true);
         const V = cam.matrixWorldInverse.elements.slice(), Pm = cam.projectionMatrix.elements.slice();
+        { // the f32 wobble at the current eye (both modes)
+          const cg1 = sim.cgPos(), agl = cg1[1] - world.terrainH(cg1[0], cg1[2]), ph = phase();
+          const bn = !FLY ? 'stand' : agl < 3 ? 'ground' : agl < 30 ? 'low' : 'high', B = bucket(bn);
+          B.rows++; B.aglMax = Math.max(B.aglMax, +agl.toFixed(1)); B.phases[ph] = (B.phases[ph] || 0) + 1;
+          if (prev && prev.V) {
+            const ex = cam.position.x, ez = cam.position.z, fv = new (cam.position.constructor)(0, 0, -1).applyQuaternion(cam.quaternion), fh = Math.hypot(fv.x, fv.z) || 1;
+            for (let k = 0; k < DS.length; k++) {
+              const x = ex + fv.x / fh * DS[k], z = ez + fv.z / fh * DS[k], p = [x, world.terrainH(x, z), z];
+              const a64 = proj64(p, V, Pm), b64 = proj64(p, prev.V, prev.Pm), a32 = proj32(p, V, Pm), b32 = proj32(p, prev.V, prev.Pm);
+              const s64 = [a64[0] - b64[0], a64[1] - b64[1]], s32 = [a32[0] - b32[0], a32[1] - b32[1]];
+              B.res32[k].push(Math.hypot(s32[0] - s64[0], s32[1] - s64[1])); B.res64step[k].push(Math.hypot(s64[0], s64[1]));
+            }
+          }
+        }
         const ax = sim.axes(), cg = sim.cgPos(), cs = FP.cam();
         const fwd = new (cam.position.constructor)(0, 0, -1).applyQuaternion(cam.quaternion), up = new (cam.position.constructor)(0, 1, 0).applyQuaternion(cam.quaternion);
         const cur = { e: cam.position.clone(), fwd, up, cs, cg: cg.slice(), yU: ax[1].slice(), xA: ax[0].slice(), g64: PTS.map(p => proj64(p, V, Pm)), g32: PTS.map(p => proj32(p, V, Pm)) };
@@ -74,11 +98,14 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
           A.hdg.push(Math.abs(Math.atan2(cur.xA[2], cur.xA[0]) - Math.atan2(prev.xA[2], prev.xA[0])) * 1e6);
           for (let k = 0; k < PTS.length; k++) { A.g64[k].push(Math.hypot(cur.g64[k][0] - prev.g64[k][0], cur.g64[k][1] - prev.g64[k][1])); A.g32[k].push(Math.hypot(cur.g32[k][0] - prev.g32[k][0], cur.g32[k][1] - prev.g32[k][1])); }
         }
-        cur.q = cam.quaternion.clone(); prev = cur; S.rows++;
+        cur.q = cam.quaternion.clone(); cur.V = V; cur.Pm = Pm; prev = cur; S.rows++;
       }
       S.fovDeg = cam.fov; S.pxPerUrad = +(H / (cam.fov * Math.PI / 180) / 1e6).toPrecision(3);
       S.stats = {}; for (const k of Object.keys(A)) if (!/^g(64|32)$/.test(k)) S.stats[k] = st(A[k]);
       S.ground = PTS.map((p, k) => ({ d: p[3], px64: st(A.g64[k]), px32: st(A.g32[k]) }));
+      S.wobble = {}; for (const [n, B] of Object.entries(BK)) S.wobble[n] = { rows: B.rows, aglMax: B.aglMax, phases: B.phases,
+        at: DS.map((d, k) => ({ d, res32: st(B.res32[k]), step64: st(B.res64step[k]) })) };
+      S.phaseEnd = phase();
       S.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 10);
     } catch (e) { S.fatal = String(e && e.stack || e).slice(0, 800); }
     out.sites.push(S);
