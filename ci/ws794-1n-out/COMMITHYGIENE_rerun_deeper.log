@@ -1,0 +1,11 @@
+COMMITHYGIENE rerun by WORKER-7 at 20:26:44Z: run.sh's own COMMITHYGIENE said 'FAIL no merge-base between origin/master and HEAD' (0 s) because this shallow clone was fetched only 3 deep - a false red = NO VERDICT. Rerun alone, in a separate CLEAN UNBUILT worktree at the same HEAD 7566d4c6fb, after a 140-deep fetch (merge base 4d5ce1961a, 2 ahead): node flyDiy/tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE -> exit 0, GATE COMMITHYGIENE: PASS (0 findings). Its log, word for word:
+=== COMMITHYGIENE ===
+note: 2 commit(s) since origin/master (merge-base 4d5ce1961)
+  0 finding(s)
+GATE COMMITHYGIENE: PASS
+
+──────── summary ────────
+COMMITHYGIENE PASS     0.8 s
+total              0.8 s
+
+BATTERY: PASS
