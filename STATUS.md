@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T06:06:25Z
-RUNNING: surf3-1 (A0 REDS) since 06:05Z
-QUEUE PLACES: 1 surf3-1 RUNNING since 06:05Z (A0 REDS, Engines heat Brutus-5, 56179cffe2, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+2026-12-28T06:18:17Z
+RUNNING: idle
+QUEUE PLACES: 1 HOLD for the 09:00 release count (A0 REDS; Assist may send a list); if nothing by 09:15Z, the remainder / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- deform-sz2core M END (helper 19, d5d776e0e): 479 distinct gates, PASS 436 / FAIL 43 / NO VERDICT 0 (reruns: STRIPINC PASS, INSTANT PASS, DMGGEAR FAIL); joint summary waits for F (helper 9)
 - 16:28Z reds-full4b-4 CANCELLED here (A0 REDS: another worker); never started
 - 16:39Z cardtrip-t1b DROPPED before start (Game: moved to WORKER-3); nothing more pushed
 - 17:14Z ws629-2 DONE as superseded/withdrawn (World/A0): proof exit 2 NO VERDICT, gates not run (6a125f822); ws629-3 withdrawn before start
@@ -56,3 +55,4 @@ reds-na-1 DONE 05:08Z (A0 REDS): PASS 28 / FAIL 3 (DMGDAMP, DMGDETERMINISM, NODU
 solidsw15-1 DONE 05:19Z (A0 REDS; a reading): exit 0, 2 JSON (retro 57 solids, gamer 172)
 pickmeasure-2 DONE 05:27Z (A0 REDS; a measurement): exit 0, 2 PICKHOVER lines (hitPts 36 / 31, same = pts on both)
 surfid-4d DONE 06:02Z (A0 REDS): run4d exit 0, 3 profiles exit 0; low50 HOME hash = A's (a1ee7f2261), marker low50 present; core restored; 0 ERROR (0afc9c5aee)
+surf3-1 STOPPED 06:18Z (A0 REDS: superseded, surf-3 rebased); PROBE + 2 NEGs ERROR (probe stack overflow on A and B), TRAJ IDENTICAL 5/5, PROFILE exit 0; gates not finished
