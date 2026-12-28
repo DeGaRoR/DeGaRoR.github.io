@@ -1,1 +1,7 @@
-RUNNING ws812-3n on WORKER-7 since 22:23:16
+RUNNING ws812-3n
+JOB ws812-3n
+HEAD ea8938dc62e6d118cc636fcc71a4442ed85f53db
+node v22.24.0 nproc 4 start 2026-12-28T22:23:19Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
