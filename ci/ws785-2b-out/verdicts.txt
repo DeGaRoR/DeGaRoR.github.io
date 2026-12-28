@@ -1,3 +1,4 @@
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 LINEUP | exit 1 | 339 s | GATE LINEUP: FAIL (2);
+LABEND | exit 0 | 110 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;

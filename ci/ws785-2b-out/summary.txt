@@ -6,5 +6,6 @@ node v22.24.0 nproc 4 start 2026-12-28T19:36:22Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 LINEUP | exit 1 | 339 s | GATE LINEUP: FAIL (2);
+LABEND | exit 0 | 110 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;
 == FAIL rows, word for word
 LINEUP |   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 259 s
