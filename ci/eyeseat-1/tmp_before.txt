@@ -1,0 +1,1 @@
+ls: cannot access '/tmp/eye_seat*.json': No such file or directory
