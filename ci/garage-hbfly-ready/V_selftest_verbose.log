@@ -1,0 +1,13 @@
+  ok     selftest S1 catches the old #arrCard (left / top 50 % + translate)
+  ok     selftest S1 catches the old #bAward (top 50 %, left ... / 2)
+  ok     selftest S1 catches the old body.mode-fly #bAward (50vw / 38 %)
+  ok     selftest S1 catches a full-screen host centring its child
+  ok     selftest S1 lets the allow-listed #ctlPanel through, and counts it
+  ok     selftest S1 lets the allow-listed .hb-fly (the handbook drawing) through, and counts it
+  ok     selftest S1 the .hb-fly key covers that class alone: a centred .hb-flyCard and .hb-fly2 are still caught
+  ok     selftest S2 catches the old #bRun (bottom-centred: translateX(-50%))
+  ok     selftest S2 catches the old bAwIn keyframes
+  ok     selftest S2 allows a right anchor in a narrow @media (the bottom sheet)
+  ok     selftest S1 catches a centred cssText (two string pieces), named by its .id
+  ok     selftest S1 catches a centred rule inside a JS string
+GATE CARDS selftest: PASS (12 ok, 0 red)
