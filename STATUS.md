@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T16:04:28Z (UTC)
+- updated: 2026-12-28T16:24:11Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: liftoff-5, then savecyc-1 shard 4.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z (~70 min).
+- liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z. BUILD 0, MINE 0, SELFTEST PASS. NOTE FOR REDS (16:2xZ, on the branch: ci/liftoff-5/NOTE_for_REDS.txt): LIFTOFF shard 0/8 was CUT at run_gates' 1800 s per-shard timeout (shard 1/8 started exactly 1800 s after run_gates). If all shards take as long, ~4 h of NO VERDICT; liftoff-8 too. Nothing killed or changed; waiting for your word.
 ## Queue (in order)
 - liftoff-8 (from * A0 REDS, for Pilot, the FULL round; replaces liftoff-7m) abe08e52db: build, --mine, --selftest, LIFTOFF --jobs=1 182 flights 8 shards, 4 compare shards, w14 drawn trees, ~80 min -> claude/ci-results-liftoff-8
 - ws739-2 (from * A0 REDS, for World-airfields) 4a40c7bd88: CPU only, ~10 min -> claude/ci-results-ws739-2
