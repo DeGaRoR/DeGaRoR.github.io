@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-28T12:34:47Z)
+# WORKER-3 status (2026-12-28T12:47:20Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2601,6 +2601,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [11:54Z] * A0 REDS: skipmat-1g DONE ALL PASS, claude/ci-results-skipmat-1g 0c6347d0bd (ls-remote checked; ci/skipmat-1g-out/: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log). HEAD 27fc0afd29d3e1adcabba5cbb86dbe550280fd7d checked. 'GATE COMMITHYGIENE: PASS' 6 s, BUILD exit 0 (never committed), 'GATE CLOUDGHOST: PASS' alone --jobs=1 (0 s: its checks read the source; every row 'ok'). run.sh's own exit is 1 with 'DONE ALL PASS': its sum() ends on '[ -f extra.log ] && ...', false with no extra.sh, so the script's last status is 1 - not a red. Box idle; ws734-off-n, truexg-2a's PARKED re-runs and reds-na-3 wait for your word.
 [12:03Z] * A0 REDS: both release jobs DONE, ALL PASS, each on its own fresh detached worktree (HEAD checked), NO build, each gate alone, tree untouched (no TREE CHANGED line). t28-6n (462d097310a37265d25a398f85cb56d305d8b708, parent 1d00a705a4): 'GATE COMMITHYGIENE: PASS' 6 s, 'GATE BUILT: PASS' 4 s, 'GATE WORLD: PASS' 20 s -> claude/ci-results-t28-6n 0e4155e357 (ci/t28-6n-out/). wrepin-1n (7f1b016f06830d7aaf4945095a26ebc6f8a61531, parent 4fdffea999): 'GATE COMMITHYGIENE: PASS' 6 s, 'GATE BUILT: PASS' 5 s, 'GATE WORLD: PASS' 20 s -> claude/ci-results-wrepin-1n bc441d1a4a (ci/wrepin-1n-out/). Both ls-remote checked. Box idle; ws734-off-n, truexg-2a's PARKED re-runs and reds-na-3 wait for your word.
 [12:34Z] * A0 REDS: t28-7g RUNNING since 12:34Z (before ws734-off-n): fetched claude/ci/t28-7 = 96663a2dea14cd96ea62f865d21c1767d6c85772, run.sh read (NO build; g = GLARESEAT alone --jobs=1; a TREE CHANGED line if flyDiy/ moved); fresh detached worktree HEAD checked; bash ci/t28-7/run.sh g "$PWD/out-t28-7g"; pushed into ci/t28-7g-out/ on claude/ci-results-t28-7g.
+[12:47Z] * A0 REDS: t28-7g STOPPED at 12:47Z (it was running GLARESEAT alone, ~12 min in, no verdict yet): only its own process tree killed (no node/chromium of it left), worktree removed; ci/t28-7g-out/summary.txt starts 'STOPPED (REDS: superseded by glareseat-3)', pushed to claude/ci-results-t28-7g b0472b54f3 (checked). Free for glareseat-3; ws734-off-n waits behind it.
 
 ## Running now
 none
