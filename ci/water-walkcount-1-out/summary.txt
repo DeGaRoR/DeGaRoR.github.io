@@ -1,1 +1,3 @@
-RUNNING water-walkcount-1 18:02:22
+water-walkcount-1 HEAD 7ac7cd6ecce10a3c695cb7f4513b970457a97f2c
+RUNNING water-walkcount-1
+CHECK | exit 0 | 0 s
