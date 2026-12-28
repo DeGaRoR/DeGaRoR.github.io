@@ -1,3 +1,4 @@
 WORKER-6: SHA ceab7feb55440315318a30bbbafc252219636cdd (want ceab7feb55440315318a30bbbafc252219636cdd; claude/ci/seatcull-2j), a fresh detached worktree
 cmd, from the repo root: bash ci/seatcull-2j/run.sh "$PWD/out-seatcull-2j"; out-seatcull-2j/ copied here after every gate
 start 2026-12-28T15:40:51Z
+run.sh exit 1; end 2026-12-28T15:44:38Z

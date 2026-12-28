@@ -8,3 +8,9 @@ COMMITHYGIENE | exit 1 | 0 s | GATE COMMITHYGIENE: FAIL;
 BUILD | exit 0
 JOINPARITY | exit 0 | 216 s | GATE JOINPARITY: PASS;
 == FAIL rows, word for word
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE FAIL     0.1 s
+
+== WORKER-6: run_gates' own summary row for JOINPARITY, word for word
+JOINPARITY PASS   215.9 s
