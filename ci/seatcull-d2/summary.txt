@@ -1,0 +1,1 @@
+QUEUED seatcull-d2 on WORKER-10 (10:36Z 28 Dec): runs right after cabinfirst-1, which follows the release count c28-7 (A0 REDS); its out goes to ci/seatcull-d2-out/.
