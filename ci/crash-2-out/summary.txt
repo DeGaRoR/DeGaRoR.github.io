@@ -1,3 +1,8 @@
 A 968872cdff514d3ebacf55e5edd5732be5306082 (live d33acdc92a + ci)
 B 00b93f32f84f678c497d43ea8015063ca854ccb5 (WS-681 LEAN first form)
 C 1733560589e44754bae9bb5dd2d105f3f3f625cc (WS-681 rc-2, deform-ws681h-1)
+D 1733560589e44754bae9bb5dd2d105f3f3f625cc + diag solver 92caa16c70ddedc1d5abaea9a635e9a265bcdc88
+build A exit 0
+build B exit 0
+build C exit 0
+build D exit 0
