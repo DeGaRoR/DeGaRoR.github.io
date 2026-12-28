@@ -265,6 +265,14 @@ const DOORS = {
     // Cessna's file seeded as its autosave (flydiy.wip) - the page's own load chain; node only hands the bytes over, never
     // flies or builds them)
     '_phonetap_check',
+    // (CABIN-FIRST, World 28 Dec: GATE CABINFIRST's P rows boot the page under node (_page_node.js) with the C172's and the Cub's
+    // files as the autosave (flydiy.wip) and read the main picture's opaque order from the seat - the page's own load chain, CABINFAR's
+    // case; its M rows load app.js's sort text and three alone, no card. Never flown)
+    '_cabinfirst_check',
+    // (SEAT-CULL, World 28 Dec: GATE SEATCULL's P rows boot the page under node (_page_node.js) with the C172's and the Cub's files as the
+    // autosave (flydiy.wip) and read which parts the main picture leaves out from the seat - the page's own load chain, CABINFIRST's case;
+    // its M rows load app.js's SEAT-CULL text and three alone, no card. Never flown)
+    '_seatcull_check',
     // (DMG-OCCUPANT G2373-G2377: GATE DMGOCCUPANT's crash-card row boots the page under node (_page_node.js) with the
     // Cub's file as its autosave (flydiy.wip) - the page's own chain; its node rows fly through _treecrash_lib.js defOf)
     '_dmg_occupant_check',
