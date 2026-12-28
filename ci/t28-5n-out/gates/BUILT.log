@@ -1,0 +1,11 @@
+=== BUILT ===
+fresh build 879794ea04dd (575 named inputs) in /tmp/flydiy-built-Xt21pp
+  the working tree's outputs = the fresh build (10 files)
+  HEAD 7c93bf6f29's committed outputs = the fresh build
+GATE BUILT: PASS
+
+──────── summary ────────
+BUILT     PASS     3.8 s
+total              3.8 s
+
+BATTERY: PASS
