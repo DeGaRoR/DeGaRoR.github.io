@@ -1,0 +1,1 @@
+cd flyDiy && timeout 7200 node tools/_liftoff_check.js --strip=w15,HOME,w9 --plane=C172,DC-3,Cub --show > "$OUT/liftoff_show.txt" 2>&1; echo "SHOW exit $?"; grep -E "GATE|FAIL" "$OUT/liftoff_show.txt" | tail -30
