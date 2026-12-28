@@ -1,0 +1,1 @@
+QUEUED ws820-1 on WORKER-10 (22:17Z 28 Dec): runs right after t29b-7 and before poselist-2a (A0 REDS for Engines - heat); its out goes to ci/ws820-out/.
