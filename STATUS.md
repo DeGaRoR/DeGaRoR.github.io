@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T15:31:50Z
+# WORKER-1 status, 2026-12-28T15:41:51Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -62,6 +62,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - reds-tour-4d  ref=4d4cffe4a1f621f16685a9a577311d3fba471118 build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- bootstall-2  ref=49d71bc54da11b8532429dc456df3e4dfa16e851
 - firstseed-4f  ref=9efa4a917c06296bb4bad9e614546f6603d2dbb6
 - defmap-2f  ref=495f899b4ba12159e4816af80febec1d209fc6e5
 - rc-p2  ref=5235b034bc8a0af31b3bb81fca3ec485368f0e00
@@ -1027,6 +1028,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 15:21Z A0 REDS: firstseed-3c DONE (claude/ci-results-firstseed-3c 1c6c60604; 6ee0ffebc, HEAD checked; 15:14-15:19Z, alone): COMMITHYGIENE PASS; BUILD exit 0; BETA | exit 1 | 248 s | GATE BETA: FAIL - the same one row: every beta row's pictures are current (50 list:50 (build 2026-12-27)); beta50-1's cure 2d1f8f458c is not an ancestor of 6ee0ffebc (nor of firstseed-4c's a61ab6f44), so 4c will very likely show it too. firstseed-4c running.
 - 15:25Z A0 REDS: firstseed-4c DONE (claude/ci-results-firstseed-4c 1b9e0585d; a61ab6f44, HEAD checked; 15:19-15:23Z, alone): COMMITHYGIENE PASS; BUILD exit 0; BETA | exit 1 | 228 s | GATE BETA: FAIL - the same one row as 2c / 3c / c28-b1: FAIL BETA: every beta row's pictures are current (baked after its build file's last change)  (50 list:50 (build 2026-12-27)) (beta50-1's cure 2d1f8f458c is not in a61ab6f44). bootstall-1 started 15:24Z: node runs (not an instant failure) - release 1 of 5 (1caec30089) booting: at 47 s loading garage step 11/12, firstFrame.
 - 15:31Z A0 REDS + Garage-phone: bootstall-1 DONE (claude/ci-results-bootstall-1 100c69843; ci/bootstall-1/out/ = <sha>.txt + .jsonl for all 5; e38e7972f, HEAD checked; 15:24-15:30Z, alone, headless Chromium on SwiftShader): EVERY release booted, none stalled: 1caec30089 (today's live) VERDICT UP at 52 s; d33acdc92a (Brutus-4 v5) UP at 58 s; 129e7b9ce3 (reds 26-27) UP at 58 s; e1957d192a (Brutus-3 b) UP at 60 s; 80cca29619 (Brutus-2) UP at 66 s; each rc=0, run.sh exit 0; its /tmp worktrees removed. So the 18 % stall at 106-600 s did NOT reproduce here on 1caec30089 (it passed garage step 11/12 firstFrame and was up at 52 s). points36-2p started 15:31Z.
+- 15:41Z A0 REDS + Garage-phone: bootstall-2 queued right after points36-2p (running since 15:31Z, now on FRAMECOST, its last gate): claude/garage-bootstall-2 fetched, FETCH_HEAD = 49d71bc54; fresh detached worktree + HEAD check; bash ci/bootstall-2/run.sh as written (1caec30089 and 80cca29619, each gfx=retro and gfx=laptop, each followed up to 900 s, one at a time); ci/bootstall-2/out/ pushed to claude/ci-results-bootstall-2 after each boot. Then firstseed-4f -> defmap-2f -> rc-p2 -> modelfree-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
