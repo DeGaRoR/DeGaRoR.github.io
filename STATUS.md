@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T07:16:20Z (UTC)
+- updated: 2026-12-28T10:01:58Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: c28-3 (THE RELEASE COUNT, alone)
-- last progress: 2026-12-28T07:16:20Z c28-3 starts (A0: the count came early)
+- running: c28-6b (THE RELEASE COUNT, alone)
+- last progress: 2026-12-28T10:01:58Z c28-3 ended; c28-6b starts
 
 ## Queue (in order)
 RUNNING: c28-3 (THE RELEASE COUNT, * A0 REDS: ceaa830ee = BUILT f408d481e1 + ci/c28/; 56 gates + DERIVED 7 of 44, ~3.2 h; one lane). No Garage job was running to pause (the queue was already empty).
