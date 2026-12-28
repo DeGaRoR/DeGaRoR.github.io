@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-28T13:52:08Z)
+# WORKER-3 status (2026-12-28T14:22:33Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2605,6 +2605,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [13:14Z] * A0 REDS: t28-8n (the PUBLISH CANDIDATE) RUNNING since 13:14Z: fetched claude/ci/t28-8 = b64a1eafa9b806e38bc7ac134be51afb7842ea47, run.sh read (NO build; COMMITHYGIENE BUILT GLARESEAT each alone --jobs=1; TREE CHANGED line if flyDiy/ moved); fresh detached worktree HEAD checked; pushed into ci/t28-8n-out/ on claude/ci-results-t28-8n after each gate. ws734-off-n waits.
 [13:35Z] * A0 REDS: t28-8n (the PUBLISH CANDIDATE) DONE, ALL 3 PASS, claude/ci-results-t28-8n (ls-remote checked; ci/t28-8n-out/). HEAD b64a1eafa9b806e38bc7ac134be51afb7842ea47 checked; NO build; each alone: 'GATE COMMITHYGIENE: PASS' 6 s, 'GATE BUILT: PASS' 4 s, 'GATE GLARESEAT: PASS' 1217 s. No FAIL row, no TREE CHANGED line. Box idle; ws734-off-n, truexg-2a's PARKED re-runs and reds-na-3 wait for your word.
 [13:52Z] * A0 REDS: seatsweep-1 (a READING) RUNNING since 13:51Z: fetched claude/ci/seatsweep = 29495bab8a8ff8c97ba6148ce0b5dd245e9f8ea1; run.sh and tools/perf/seat_sweep.js read (build, never committed; the sweep spawns only itself, --max-old-space-size=6144 each, --jobs 2; writes its json); fresh detached worktree HEAD checked; bash ci/seatsweep/run.sh 1 "$PWD/out-seatsweep-1" from the root. ci/seatsweep-1-out/ (summary.txt, sweep.log, seatsweep-1.json, build.txt) pushed at each summary line and every 5 min. A release job of yours goes first.
+[14:22Z] * A0 REDS: seatsweep-1 heads-up: slower than the ~20-30 min: 'SEAT SWEEP - 14 aeroplanes (shard 1/4)', 4 ROW lines in ~29 min since the build (BUILD exit 0): ROW 1 Piper Cub, 10 Tiger Moth-alike, 41 Super Petrel LS, 50 Cessna 172, each 'straight -, left -, right -, up -, down - | swing drawn | cabin-first - | RIGHT'. At ~7 min a plane with --jobs 2, the shard needs ~1 h 40 min in all (~15:30Z). Running on; partials pushed every 5 min.
 
 ## Running now
 none
