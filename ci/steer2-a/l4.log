@@ -1,0 +1,6 @@
+PASS 5 Archaeopteryx: climb at 142.1 s live, 142.0 s new; faults live [], new []
+PASS 5 Archaeopteryx: under new the steering wheel within steerMax x pedal (0 frames over, worst 0 deg)
+(737 s)
+GATE STEERNEW [shard 2/4]: PASS
+SHARD 2/4: 1 of 4 heavy jobs
+[WORKER-5] exit 0 at 00:17:08Z
