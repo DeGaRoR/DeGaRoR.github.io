@@ -1,3 +1,4 @@
-RUNNING stolprobe-1 on WORKER-4, 14:32Z; run.sh's summary so far (ci/stolprobe-1-out/summary.txt):
+RUNNING stolprobe-1 on WORKER-4, 14:33Z; run.sh's summary so far (ci/stolprobe-1-out/summary.txt):
 stolprobe-1 HEAD bb2172f35d9ad621a16e376180459ba529997f9e
 BUILD | exit 0
+PROBE cessna172r_2026-11-08 | exit 0 | 17 lines

@@ -2,3 +2,16 @@ cessna172r_2026-11-08.json mn_strip {"len":250,"wid":18,"surface":6,"elev":346.7
 sheet {"mass":0,"VRot":26.1,"TORun":407,"VTailUp":99,"flapsTO":null}
 pose hold along 70.0 of +- 125 | run ahead 195 m
 t 0.0 HOLD V 0.0 along 71.2 cross -0.0 flap 0.00
+t 2.0 ROLL V 0.0 along 71.2 cross 0.0 flap 0.00
+  roll 0 s V 0.0 along 71.2 thr 0.06 brake 0.50 flap 0.00 agl 1.15
+  roll 1 s V 1.6 along 70.4 thr 1.00 brake 0.00 flap 0.20 agl 1.15
+  roll 2 s V 3.0 along 68.1 thr 1.00 brake 0.00 flap 0.25 agl 1.13
+  roll 3 s V 4.6 along 64.3 thr 1.00 brake 0.00 flap 0.25 agl 1.12
+  roll 4 s V 6.1 along 58.9 thr 1.00 brake 0.00 flap 0.25 agl 1.14
+  roll 5 s V 7.7 along 52.0 thr 1.00 brake 0.00 flap 0.25 agl 1.14
+  roll 6 s V 9.3 along 43.5 thr 1.00 brake 0.00 flap 0.25 agl 1.13
+  roll 7 s V 10.8 along 33.5 thr 1.00 brake 0.00 flap 0.25 agl 1.14
+t 9.0 ABORT V 10.8 along 33.3 cross -0.2 flap 0.25
+  VERDICT t 9.0 rejected-takeoff - {"t":9.1,"code":"rejected-takeoff","note":"will not reach Vr: 1.47 m/s^2 needs 193 m more, 159 m left"}
+t 20.5 STOPPED V 0.4 along -23.1 cross -0.6 flap 0.00
+dep {"technique":"short","Vx":31.7,"runNeed":407,"len":250,"surface":6}
