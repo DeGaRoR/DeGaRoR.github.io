@@ -263,6 +263,20 @@ var COVER_RING = (() => {
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
   const ledgerOpen = () => { const at = ledgerFrame(); if (at === null) return true; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } return LEDGER.spent < LEDGER_MS; };
   const ledgerAdd = ms => { const at = ledgerFrame(); if (at === null) return; if (at !== LEDGER.at) { LEDGER.at = at; LEDGER.spent = 0; } LEDGER.spent += ms; };
+  // PLANT-SLICE (A0 28 Dec, the user's first objective; the take-off climb at home, 3080: the cover's slot 3.9 ms a picture, p95 8.9, max 15 -
+  // one 32 m cover cell ~8 ms, one 16 m grass cell ~1.8, a grass cell built whole in one picture and the cover cell's first step its whole
+  // sub-grid): NO PICTURE CARRIES A WHOLE CELL. With ?plantslice=1 every cell of the cover's ring, its rocks' ring and the grass field is a generator that
+  // pauses every SLICE.n candidates (and every row of its sub-grid), the rings resume it while the frame's room lasts, and the room is ONE
+  // budget for all of them, against the whole picture's work: the ledger's LEDGER_MS, and none once the picture has run SLICE.frameMs since
+  // its start (the rAF's time) - but always one slice a ring a picture, so every cell ends. The plants are the same to the instance: a
+  // pause draws nothing and the cell's stream (R) is its own; the cell holds its square from its first step (cellNew) and a tier's swap
+  // keeps the cell it replaces drawn until the new one is whole (cellDone). The lawn (4 m cells) still builds whole. Off (the default): every cell
+  // runs whole, as before.
+  //   the guard's numbers, per ring (ring.sliceStat(), ring.sliceReset()): the longest a cell waited from first queued to whole (waitMax, ms) and the
+  //   nearest square the eye came to that was still unplanted (gapMin, m) - A0: nothing within 100 m empty at 60 m/s
+  const SLICE = { on: false, n: 48, frameMs: 22, waitMax: 0, gapMin: Infinity, yields: 0, cut: 0 };
+  try { if (/[?&]plantslice=1(?:&|$)/.test(location.search)) SLICE.on = true; } catch (e) {}
+  const sliceRoom = () => { if (!SLICE.on) return true; const at = ledgerFrame(); if (at === null) return true; const o = performance.now() - at < SLICE.frameMs; if (!o) SLICE.cut++; return o; };
   // THE COVER'S DENSITY, ONE TABLE PER 'ground cover' RUNG (density-1, 7 Dec; the user 6 Dec, WS-220 "Debris far too numerous: cut
   // density" and WS-221 "Grass and flower density too high: cut"). gfx_settings apply reads it for the cover ring (ring) and the
   // grass field (field) - the two tables that lived inline there - and the ring's own defaults are the full rung's, so a cell planted
@@ -480,7 +494,8 @@ var COVER_RING = (() => {
     const cellKey = (cx, cz) => (cx + 32768) * 65536 + (cz + 32768);
     const protos = new Map();           // species key -> [{ key, w, parts:[{geo, mat}], h, kind }]
     let pend = null;   // cover-split-1: the cell in the making { key, g } (the cover's main ring; null in the field / the lawn)
-    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0 };   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
+    const STAT = { built: 0, lastMs: 0, maxMs: 0, live: 0, queued: 0, instances: 0, agl: 0, mixAt: null, by: {}, scarSkip: 0, floorSkip: 0, outSkip: 0, nodes: 0, shared: 0, waitMax: 0, gapMin: Infinity };
+    const QT = new Map();   // (PLANT-SLICE's guard) a missing cell's key -> when it was first queued (ms)   // (nodes: the lattice points asked, ROCK-GRID; shared: the frames that planted on ROCK-SHARE)
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
@@ -898,7 +913,18 @@ var COVER_RING = (() => {
       if (t - sgcSweep > 2000) { sgcSweep = t; for (const [k, v] of SGC) if (t - v.t >= SG_KEEP_MS) SGC.delete(k); }
       return G;
     }
-    function subGridNow(x0, z0, C, far, sg) {
+    // (PLANT-SLICE) the sub-grid's sample as a generator: it pauses after each row of its lattices while SLICE.on (a 16 m field cell by a
+    // pavement asks 289 points at 1 m); subGridNow runs it whole, the cache's and every other caller's way. A pause reads nothing
+    function subGridNow(x0, z0, C, far, sg) { const g = subGridGen(x0, z0, C, far, sg); let r; do r = g.next(); while (!r.done); return r.value; }
+    function* subGridY(x0, z0, C, far, sg) {   // the cached sub-grid, sliced (subGrid's own keep, the same key)
+      if (!SG_KEEP) return yield* subGridGen(x0, z0, C, far, sg);
+      const key = x0 + ',' + z0 + ',' + C + ',' + (far ? 1 : 0) + ',' + (sg || SG0), e = SGC.get(key);
+      if (e && performance.now() - e.t < SG_KEEP_MS) { STAT.sgKept++; return e.G; }
+      const G = yield* subGridGen(x0, z0, C, far, sg), t = performance.now(); STAT.sgMade++; SGC.set(key, { G, t });
+      if (t - sgcSweep > 2000) { sgcSweep = t; for (const [k, v] of SGC) if (t - v.t >= SG_KEEP_MS) SGC.delete(k); }   // (subGrid's own sweep)
+      return G;
+    }
+    function* subGridGen(x0, z0, C, far, sg) {
       const SG = sg || SG0;
       const N = Math.round(C / SG) + 1, mix = new Array(N * N), code = new Int16Array(N * N), ok = new Uint8Array(N * N), col = new Float32Array(N * N * 3);
       const bush = new Uint8Array(N * N);   // G1385: inside a strip's own clearance that keeps the bushes out
@@ -951,7 +977,7 @@ var COVER_RING = (() => {
       const onAsk = ROCKS && !far && !S.everyNode;
       const had = far || onAsk ? new Uint8Array(N * N) : null;   // far: 0 not asked, 1 asked without its colour, 2 whole
       if (!had || FIELD) STAT.nodes += N * N;
-      if ((!far && !onAsk) || FIELD) for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) node(i, j);
+      if ((!far && !onAsk) || FIELD) for (let j = 0; j < N; j++) { for (let i = 0; i < N; i++) node(i, j); if (SLICE.on) { SLICE.yields++; yield; } }
       const at = (x, z) => Math.round((z - z0) / SG) * N + Math.round((x - x0) / SG);
       let bmax = 0, lawn = 0, paved = false; for (let k = 0; k < N * N; k++) { if (boost[k] > bmax) bmax = boost[k]; if (kind[k] === 1) lawn++; if (kill[k] > 0 || cut[k] > 0 || boost[k] > 0 || kind[k]) paved = true; }
       const G = { N, mix, code, ok, col, kill, boost, kind, cls, lawnH, lawnD, at, bmax, lawn, bush, cut, surf, tall, shore, nShore };
@@ -980,7 +1006,7 @@ var COVER_RING = (() => {
           return o; };
         // THE GROUND'S HEIGHT ON A 2 m LATTICE (bilinear): a tuft a terrainH was the planting's cost at ten times the count
         const HG = 2, NH = Math.round(C / HG) + 1, hg = new Float32Array(NH * NH);
-        for (let j = 0; j < NH; j++) for (let i = 0; i < NH; i++) hg[j * NH + i] = world.terrainH(x0 + i * HG, z0 + j * HG);
+        for (let j = 0; j < NH; j++) { for (let i = 0; i < NH; i++) hg[j * NH + i] = world.terrainH(x0 + i * HG, z0 + j * HG); if (SLICE.on && (j & 1)) { SLICE.yields++; yield; } }
         G.hAt = (x, z) => { const fx = Math.min(NH - 1.001, Math.max(0, (x - x0) / HG)), fz = Math.min(NH - 1.001, Math.max(0, (z - z0) / HG)), i = Math.floor(fx), j = Math.floor(fz), tx = fx - i, tz = fz - j, k = j * NH + i;
           return (hg[k] * (1 - tx) + hg[k + 1] * tx) * (1 - tz) + (hg[k + NH] * (1 - tx) + hg[k + NH + 1] * tx) * tz; };
         // A CELL BY A PAVEMENT ASKS THE PREMISES EVERY METRE (the 4 m node is 2.8 m from the tuft it decides, and the drawn side
@@ -992,6 +1018,7 @@ var COVER_RING = (() => {
             let cv = null; try { cv = ctx.coverAt(x, z); } catch (e) { cv = null; }
             if (cv) { F.kill[k] = cv.kill || 0; F.cut[k] = cv.cut || 0; F.surf[k] = cv.surf ? 1 : 0; F.tall[k] = cv.tall || 0; F.boost[k] = cv.boost || 0; F.kind[k] = KIND[cv.kind] || 0; }
             F.ok[k] = (ctx.okAt(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && ctx.poolAt(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
+            if (SLICE.on && i === NF - 1) { SLICE.yields++; yield; }
           }
           F.at = (x, z) => Math.round(z - z0) * NF + Math.round(x - x0);
           G.fine = F;
@@ -1351,18 +1378,23 @@ var COVER_RING = (() => {
         dType: dT, dGreen: +dG.toFixed(3), dTex: +dX.toFixed(3), weed: +wd.toFixed(3), perM2: live ? +(S.on ? S.tufts * d * cutF * wD * (1 - kill) * (1 + boost) * (ctx.lawnOn && ctx.lawnOn() ? 1 - cut * (1 - (G.tall ? G.tall[k] : 0) * (1 - (ctx.lawnTall ? +ctx.lawnTall() || 0 : 0))) : 1) * (S.sparse < 1 ? S.sparse * (1 - cut * (1 - tl) * (1 - Math.min(1, S.mownK / S.sparse))) : 1) : 0).toFixed(2) : 0,
         h: +(hw + (hc - hw) * cut).toFixed(3), why: !S.on ? 'field off' : !ok ? 'land test' : kill >= 1 ? 'kill' : kind === 1 ? 'lawn' : kind === 3 ? 'none' : !(d > 0) ? 'no row, not green' : cut > 0.5 ? 'mown' : 'wild' };
     }
-    function buildField(cx, cz, dTier, born) {
+    function buildField(cx, cz, dTier, born) { const g = fieldGen(cx, cz, dTier, born); let r; do r = g.next(); while (!r.done); return r.value; }
+    // (PLANT-SLICE) the field's cell over pictures: `was`, a tier's swap - the cell it replaces stays drawn (its parts and box lent to the new
+    // one until emitField writes its own), so a block rebuilt mid-cell does not leave the square bare
+    function* fieldCellGen(cx, cz, dTier, born, was, at) { const cell = yield* fieldGen(cx, cz, dTier, born, was); if (cell.dead) return cell; cellDone(cell, was, at); return cell; }
+    function* fieldGen(cx, cz, dTier, born, was) {
       const t0 = performance.now();
       const C = S.cell, x0 = cx * C, z0 = cz * C;
       const R = rng((hsh(cx, cz) * 4294967295) >>> 0);
       const cell = { n: 0, parts: new Map(), inst: [], by: {}, cx, cz, dTier, born, field: true };
+      if (SLICE.on) { cell.making = true; if (was && was.parts && was.parts.size) { cell.parts = was.parts; cell.lent = true; cell.box = was.box; } }
       cellNew(cell);
       const lawnTake = !!(ctx.lawnOn && ctx.lawnOn()), lawnTall = ctx.lawnTall ? +ctx.lawnTall() || 0 : 0;   // GRASS-CARDS: the mown ground is the lawn's while it is on (keep x (1 - cut) below)
       const c = speciesOf()[0], P = c ? protosOf(c) : [];
-      if (!P.length || !BIO) { STAT.lastMs = performance.now() - t0; return cell; }
+      if (!P.length || !BIO) { if (cell.lent) { cell.parts = new Map(); cell.lent = false; cell.box = undefined; } STAT.lastMs = performance.now() - t0; return cell; }
       for (const p of S.sparse < 1 ? P.concat(wideOf(P)) : P) for (const q of p.parts) if (LEAF.fadeOwn) LEAF.fadeOwn(q.mat, FSET);
       fieldH0 = P.reduce((a, p) => a + p.h0, 0) / P.length;
-      const G = subGrid(x0, z0, C);
+      const G = SLICE.on ? yield* subGridY(x0, z0, C) : subGrid(x0, z0, C);
       const typeOf = fieldTypes(c);
       // GRASS ON GREEN (15 Nov): a node's density is at least greenDens x its greenness; a green node of a type with no row of
       // its own (a bare biome, no mix) grows the meadow's length at that floor
@@ -1388,7 +1420,7 @@ var COVER_RING = (() => {
       // thinned twice: it keeps today's count of today's tufts, the one kind passing into the other over the cut's own soft edge
       const sp = Math.max(0.02, Math.min(1, +S.sparse || 1)), mownS = Math.min(1, S.mownK / sp), PW = sp < 1 ? wideOf(P) : null;
       const env = S.tufts * sp * dmax * cutMax * wMax * (1 + G.bmax);   // the candidates' density: every keep below is a share of it
-      if (env <= 0) { STAT.lastMs = performance.now() - t0; return cell; }
+      if (env <= 0) { if (cell.lent) { cell.parts = new Map(); cell.lent = false; cell.box = undefined; } STAT.lastMs = performance.now() - t0; return cell; }
       const n = Math.round(env * C * C), band = bandNow(), tierOn = S.tier && dTier > 0, blotchM = 18;
       const wT = tierOn ? wideAt(dTier) : 1;   // FIELD-WIDE at the cell's tier distance
       const items = new Map(), mats = new Map();
@@ -1396,6 +1428,7 @@ var COVER_RING = (() => {
       // (the tier's bound for ANY tuft of the cell - the tallest the size fade lets reach farthest: a rand over it is out at once)
       const tierMax = tierOn ? keepD(dTier / Math.max(1, 1 + (S.sizeMax - 1) * S.sizeFade)) * wT * (1 + band) * 1.05 : 2;
       for (let i = 0; i < n; i++) {
+        if (SLICE.on && i && i % SLICE.n === 0) { SLICE.yields++; yield; }
         const x = x0 + R() * C, z = z0 + R() * C, rand = R(), rA = R(), rV = R(), rY = R(), rH1 = R(), rH2 = R(), rJ = R();
         if (rand >= tierMax) continue;
         const gk = G.at(x, z), T0 = typeOf(G.mix[gk]), dK = fth > 0 ? Dn[gk] + (densB(x, z) - Dn[gk]) * fth : Dn[gk]; if (!(dK > 0)) continue;
@@ -1461,6 +1494,7 @@ var COVER_RING = (() => {
     }
     // the cell's instances written out, per prototype (the field's and the lawn's): the matrices, the colours, the fade's rands, the box
     function emitField(cell, items, c, G, x0, z0, C, t0) {
+      if (cell.lent) { cell.parts = new Map(); cell.lent = false; }   // (PLANT-SLICE: the swapped cell's parts were lent while this one was made)
       let yLo = Infinity, yHi = -Infinity;
       for (const it of items.values()) {
         const k = it.xs.length / 7, mm = new Float32Array(k * 16); let smax = 0;
@@ -1674,7 +1708,7 @@ var COVER_RING = (() => {
       const seed = (hsh(cx, cz) * 4294967295) >>> 0;
       const R = rng(seed);
       // the mix at the cell's centre says which species to plant; each point checks its own
-      const G = subGrid(x0, z0, C);
+      const G = SLICE.on ? yield* subGridY(x0, z0, C) : subGrid(x0, z0, C);
       const kMid = G.at(x0 + C / 2, z0 + C / 2); if (G.need) G.need(kMid);   // (ROCK-GRID)
       const centreMix = G.mix[kMid];
       // THE CELL HOLDS ITS INSTANCES, NOT MESHES (PERF 2026-09-23): the block it falls in (below) draws them
@@ -1770,6 +1804,7 @@ var COVER_RING = (() => {
           const lift = place.lift === undefined ? 1 : place.lift, noTint = !!place.noTint || !!c.maps;
           const vary = place.vary === undefined ? 0.05 : place.vary;
           for (let i = 0; i < n; i++) {
+            if (SLICE.on && i && i % SLICE.n === 0) { const y0 = performance.now(); SLICE.yields++; yield; t0 += performance.now() - y0; }
             const x = x0 + R() * C, z = z0 + R() * C, r1 = R(), r2 = R(), r3 = R();
             // the bed (see bedKeep): its own hash for the draw, so the cell's stream R() - and every
             // other species' positions in the cell - are not disturbed by a flower's beds
@@ -2003,6 +2038,7 @@ var COVER_RING = (() => {
     // a whole cell: does its block change? (an empty one brings nothing; a finer tier with no more plants than the one it replaces is
     // the same plants, the tiers nest). A cell that does not go in now is born now, as the rebuild would have said
     function cellDone(cell, was, at) {
+      if (SLICE.on) { const k = cellKey(cell.cx, cell.cz), t = QT.get(k); if (t !== undefined) { const w = performance.now() - t; if (w > STAT.waitMax) STAT.waitMax = w; QT.delete(k); } }
       cell.making = false; if (was && was.drawn) cell.drawn = true;   // (GRASS-GAPS: a finer tier's cell - the one it replaces still stands in the block)
       if (was) { if (was.waited || was.born === undefined) cell.born = undefined; else if (!at) keepBirths(cell, was); }   // (never drawn: born when it is; plantNear's finer cells, before the reveal, stand whole as they did)
       const same = cell.n === (was ? was.n : 0) && (!cell.n || (!SCR.n && !was.waited));   // (waited: the block never took the one it replaces)
@@ -2265,7 +2301,7 @@ var COVER_RING = (() => {
         const cx = cx0 + dx, cz = cz0 + dz;
         const mx = (cx + 0.5) * C - ex, mz = (cz + 0.5) * C - ez, d2 = mx * mx + mz * mz;
         if (d2 > R2) continue;
-        if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); }
+        if (!cells.has(cellKey(cx, cz))) { const ax = mx - lx, az = mz - lz; queue.push([Math.min(d2, ax * ax + az * az), cx, cz]); if (SLICE.on && !QT.has(cellKey(cx, cz))) QT.set(cellKey(cx, cz), performance.now()); }
       }
       queue.sort((a, b) => a[0] - b[0]);
       const t0 = performance.now(), calm = CALM.on && !hidden && !!queue.length && Math.hypot(EYE.vx, EYE.vz) > CALM.speed && queue[0][0] > (CALM.far * S.reach) ** 2, rest = calm && sunMapFrame();
@@ -2284,21 +2320,32 @@ var COVER_RING = (() => {
       // ledger and the rocks come last, so while the cover and the field catch up they had nothing at all. A frame whose ledger is spent before
       // the rocks' turn gives them `shareMs` of their own, over the ledger - but none on the sun map's frame. 0 = before (?rockshare=0)
       const share = ROCKS && S.shareMs > 0 && !ledgerOpen() && !sunMapFrame(); if (share) STAT.shared++;
-      const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen()); };
+      const room = () => { const ms = performance.now() - t0; return ms < budget && (share ? ms < S.shareMs : ledgerOpen()) && sliceRoom(); };
       const step = () => { const hold = BIO && BIO.hold && !BIO.held; if (hold) BIO.hold(true);
         try { do { const r = pend.g.next(); if (r.done) { pend = null; return; } } while (room()); } finally { if (hold) BIO.hold(false); } };
-      if (pend && room()) step();
+      // (PLANT-SLICE: the cell in the making takes at least one slice a picture whatever the room - every cell ends - and the field's
+      //  cells and its tiers' swaps go through it as the cover's do; the lawn still builds whole)
+      const sliceF = SLICE.on && FIELD && !LAWN;
+      if (pend && (SLICE.on || room())) step();
       while (!pend && queue.length && room() && cells.size < S.maxCells) { const [, cx, cz] = queue.shift();
         if (!FIELD && !LAWN) { pend = { key: cellKey(cx, cz), g: cellGen(cx, cz) }; step(); continue; }
         const dx = Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), dz = Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2);
-        buildCell(cx, cz, FIELD ? tierFor(Math.hypot(dx, dz, Math.max(0, ey - world.terrainH((cx + 0.5) * C, (cz + 0.5) * C) - 4))) : 0); }   // (the cell's own ground, a hill's tufts are nearer than the AGL)
+        const dT = FIELD ? tierFor(Math.hypot(dx, dz, Math.max(0, ey - world.terrainH((cx + 0.5) * C, (cz + 0.5) * C) - 4))) : 0;
+        if (sliceF) { pend = { key: cellKey(cx, cz), g: fieldCellGen(cx, cz, dT) }; step(); continue; }
+        buildCell(cx, cz, dT); }   // (the cell's own ground, a hill's tufts are nearer than the AGL)
       if (FIELD && S.tier && performance.now() - t0 < budget) {
         const up = [];
         for (const cell of cells.values()) if (cell.dTier > 0) { const d = nearOf(cell); if (d < cell.dTier) up.push([d, cell]); }
         up.sort((a, b) => a[0] - b[0]); STAT.tierUp = up.length;
-        for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
+        if (sliceF) { if (!pend && room()) for (const [d, cell] of up) { if (cell.making) continue; const born = cell.born, key = cellKey(cell.cx, cell.cz); dropCell(key, 'swap');
+            pend = { key, g: fieldCellGen(cell.cx, cell.cz, tierFor(d), born, cell) }; step(); break; } }
+        else for (const [d, cell] of up) { if (performance.now() - t0 >= budget) break; const born = cell.born; dropCell(cellKey(cell.cx, cell.cz), 'swap'); buildCell(cell.cx, cell.cz, tierFor(d), born, cell); }
       }
       STAT.plantMs = performance.now() - t0; ledgerAdd(STAT.plantMs); STAT.pending = pend ? pend.key : null;
+      if (SLICE.on && root.visible) { const sq = (cx, cz) => Math.hypot(Math.max(0, Math.abs((cx + 0.5) * C - ex) - C / 2), Math.max(0, Math.abs((cz + 0.5) * C - ez) - C / 2));
+        let g = Infinity; for (const q of queue) { const d = sq(q[1], q[2]); if (d < g) g = d; }
+        if (pend) { const c = cells.get(pend.key); if (c) { const d = sq(c.cx, c.cz); if (d < g) g = d; } }
+        STAT.gap = g; if (g < STAT.gapMin) STAT.gapMin = g; }
       for (const [k, cell] of cells) { const mx = (cell.cx + 0.5) * C - ex, mz = (cell.cz + 0.5) * C - ez; if (mx * mx + mz * mz > Rdrop) dropCell(k, 'far'); }
       for (const cell of waiting) if (!S.wait || !root.visible || dueCell(cell)) { waiting.delete(cell); markBlock(cell.cx, cell.cz); }
       // A CELL PAST THE REACH DRAWS NOTHING (PERF 2026-09-23): the fade collapses every instance whose
@@ -2469,6 +2516,17 @@ var COVER_RING = (() => {
       rockProtos: () => speciesOf().filter(c => rockish(c) || (S.farBush > 0 && shapedOf(c))).map(c => ({ c, P: protosOf(c) })),   // (+ the shaped shrub cards: the bushes' far tier, 17 Nov)   // the sprites' subjects (rocks and debris)
       gaps,   // GRASS-GAPS (what the flight log's 'grass' event says)
       stat: () => Object.assign({}, STAT, { by: Object.assign({}, STAT.by), growing: growing.length }),   // (growing: the cells still in their grow - FRAMECOST's steady views wait for 0)   // a copy of the tally too (a shallow copy shared it)
+      // PLANT-SLICE's checks: hash() = FNV-1a over every whole cell (sorted by square): its square, tier, count and each part's matrices,
+      // colours and rands, byte for byte - two loads standing at the same spot, ?plantslice=0 and 1, must give the same; sliceStat() /
+      // sliceReset(): the guard's worst wait (ms) and nearest unplanted square (m) since the reset, and the pauses taken
+      hash: () => { let h = 0x811c9dc5; const mix = u8 => { for (let i = 0; i < u8.length; i++) { h ^= u8[i]; h = Math.imul(h, 0x01000193) >>> 0; } };
+        const keys = [...cells.keys()].sort(); let n = 0, making = 0;
+        for (const k of keys) { const c = cells.get(k); if (c.making || c.lent) { making++; continue; } n++;
+          mix(new Uint8Array(new Float64Array([c.cx, c.cz, c.dTier || 0, c.n]).buffer));
+          for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength)); }
+        return { hash: h.toString(16), cells: n, making }; },
+      sliceStat: () => ({ on: SLICE.on, n: SLICE.n, frameMs: SLICE.frameMs, yields: SLICE.yields, cut: SLICE.cut, waitMax: +STAT.waitMax.toFixed(1), gapMin: +STAT.gapMin.toFixed(1), gap: STAT.gap }),
+      sliceReset: () => { STAT.waitMax = 0; STAT.gapMin = Infinity; return 1; },
       dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
     };
     return api;
