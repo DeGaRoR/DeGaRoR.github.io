@@ -1,14 +1,13 @@
-2026-12-28T07:23:51Z
-RUNNING: deform-ws681h-a since 05:29Z 28 Dec (* Deform via A0 REDS, node only, ALONE; 3a46dccb6e; run_ha.sh: build rc 0; the gates --jobs=2 running (10 of 29 done), then DMGCERT alone) | next: c28-9 (the release count, ceaa830eee, bash ci/c28/run.sh 9, ~1.6 h, results in ci/c28-9-out/), then eyeseat-1 (World, c61d25c830) | DONE: deform-ws681h d29ae8d6f (base vs H: referee 17 of 17 identical, 12 crashes identical every frame, ARMLOAD + FLATPOST PASS, eqv 264 of 264 identical), deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83, w15up-2 8e7023ce4, w15up-1 1dc1b916f, t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: new), labswap-2 9bb25ea29, livery-ws665-3 a01ef4a00, skinflip2-cure-1 9401b6519 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 deform-ws681h-a (here) / 2 c28-9 / 3 eyeseat-1
+2026-12-28T08:51:24Z
+RUNNING: c28-9 since 08:50Z 28 Dec (* A0 REDS: the release count, a half list, ~1.6 h; ceaa830eee claude/ci/c28 (the release's built tree f408d481e1 + ci/c28/); bash ci/c28/run.sh 9; results in ci/c28-9-out/) | next: eyeseat-1 (World, c61d25c830) | DONE: deform-ws681h-a eadbe7435 (3a46dccb6e: build rc 0; 22 gates PASS, 7 FAIL - DMGGEAR, STANDYIELD (2: the Twin Otter list:128), DMGCLUSTERS, DMGDAMP (4), DMGTYRE (3), DMGSCAR (2 of 111), DMGDETERMINISM; DMGCERT alone PASS), deform-ws681h d29ae8d6f (base vs H identical throughout), deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83, w15up-2 8e7023ce4, w15up-1 1dc1b916f, t28-trial-6 975b37d65 (61 of 62 PASS; IMPHOLD FAIL, PASS on master: new), labswap-2 9bb25ea29, livery-ws665-3 a01ef4a00 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c28-9 (here) / 2 eyeseat-1
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 245; every result is on its claude/ci-results-<id> branch)
-deform-dmgint-2
+(last 36 of 246; every result is on its claude/ci-results-<id> branch)
 deform-scar2h-2
 deform-ccub-2
 liftground-1
@@ -44,3 +43,4 @@ deform-mount5cert
 steer2-a
 deform-armwhy
 deform-ws681h
+deform-ws681h-a
