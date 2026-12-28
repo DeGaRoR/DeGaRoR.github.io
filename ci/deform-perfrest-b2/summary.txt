@@ -1,1 +1,1 @@
-QUEUED deform-perfrest-b2 (* A0 REDS, Deform, node) on WORKER-4 since 14:58Z: right after deform-perfrest-a2. Ref claude/ci/deform-perfrest-b2 = 3fa063d1b1 (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/deform-perfrest-b2/run.sh "$PWD/out-deform-perfrest-b2" (COMMITHYGIENE, build, SIMWORKER-EDGES -PAGE -PLACE -FLOAT each alone); its out pushed to ci/deform-perfrest-b2-out/ after every gate. Own container, no helper.
+RUNNING deform-perfrest-b2 (* A0 REDS) on WORKER-4 since 16:18Z; its out lands in ci/deform-perfrest-b2-out/ after every gate
