@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T10:13:48Z (UTC)
+- updated: 2026-12-28T10:14:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T10:13:48Z c28-3 ended; standing by
+- running: c28-6b (THE RELEASE COUNT, alone)
+- last progress: 2026-12-28T10:14:00Z c28-3 ended; c28-6b starts
 
 ## Queue (in order)
 RUNNING: c28-3 (THE RELEASE COUNT: line 14, DERIVED 7 aeroplanes) -> c28-6b (7881412c2: c28-6 run lines 9-15, build once, ~2 h) -> then STANDING BY for A0's next job.
