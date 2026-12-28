@@ -12,3 +12,5 @@ SHEDSHADOW | exit 0 | 178 s | GATE SHEDSHADOW: PASS;
 SMALLFAR | exit 0 | 0 s | GATE SMALLFAR: PASS;
 SHADOWSKY | exit 0 | 1 s | GATE SHADOWSKY: PASS;
 == FAIL rows, word for word
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
