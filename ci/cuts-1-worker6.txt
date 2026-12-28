@@ -1,0 +1,5 @@
+WORKER-6: SHA 33b0b7b277b02e58137a92f79bf975f9e9d324aa (want 33b0b7b277b02e58137a92f79bf975f9e9d324aa; claude/ci/cuts-1), a fresh detached worktree
+cmd, from the repo root: bash ci/cuts-1/run.sh "$PWD/out-cuts-1"; out-cuts-1/ copied here after every gate
+start 2026-12-28T16:01:46Z
+SKIPPED-TIMING ROCKMAP: dropped from this worktree's ci/cuts-1/gates.txt (a local edit, never committed) - row 5 judges a measured time (the mean plan of a live cell <= 1.5 ms, performance.now, _rockmap_check.js:92-95); timing gates are refused here, as before
+gates run: COVERBLOCKS COVER COVERGROW COVERIDLE LAWN GRASSSIDES GREENGRASS FADES ROCKS COVERBOOT TREEWALK 
