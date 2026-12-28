@@ -700,6 +700,8 @@ const GATES = [
   { id: 'CABINFAR', file: '_cabinfar_check.js', tier: 'core', weight: 2, wall: 600 },
   // GLARE-SEAT (A0 27 Dec, the user's first subject - performance): from the seat, and with the glare off, the glare casts no ray (its pair walked the cabin: +7 ms a cockpit frame); the module in a vm, a mutant, five aeroplanes' pages
   { id: 'GLARESEAT', file: '_glareseat_check.js', tier: 'core', weight: 2, wall: 900 },
+  // PICK-HOVER ON (Astra's codex/cockpit-pick; World 28 Dec): the cockpit's hover pick casts the passive meshes only after a control is hit - the stock answer, the default, ?pickhover=0 the stock cast; two mutants
+  { id: 'PICKHOVER', file: '_pickhover_check.js', tier: 'core' },
   // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)
   { id: 'GAUGECULL', file: '_gaugecull_check.js', tier: 'core', weight: 2, wall: 600 },
   { id: 'ROUNDTRIP', file: '_roundtrip_check.js', tier: 'core', wall: 800 },

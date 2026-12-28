@@ -23484,11 +23484,11 @@
       if (inGarage || cam.mode !== 'cockpit' || !CK || !model) return;
       const lk = document.pointerLockElement === canvas;
       let hit = null;
-      if (lk) hit = CK.pick(camera, 0, 0, model);
+      if (lk) hit = CK.pick(camera, 0, 0, model, true);
       else {
         const r = canvas.getBoundingClientRect();
         if (r.width && r.height && hoverX >= r.left && hoverX <= r.right && hoverY >= r.top && hoverY <= r.bottom)
-          hit = CK.pick(camera, ((hoverX - r.left) / r.width) * 2 - 1, -((hoverY - r.top) / r.height) * 2 + 1, model);
+          hit = CK.pick(camera, ((hoverX - r.left) / r.width) * 2 - 1, -((hoverY - r.top) / r.height) * 2 + 1, model, true);
       }
       hoverHit = !!hit;
       flReticle.classList.toggle('hot', hoverHit && lk);
