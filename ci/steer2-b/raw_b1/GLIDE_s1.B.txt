@@ -1,0 +1,4 @@
+ok   CIRCUIT  archaeopteryx (motor off), 360 m over Jolene: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 16.7: burn 357 m, downwind 116 m, base 72 m, final 56 m; landed on the runway 963 m in (449 past the aim), 0.0 m off the centreline, sink 0.39 m/s, 1277 m left (completed)
+ok   FAIL1000 the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the engine stops at 1000 m: the engine stopped at t=12 s, 932 m up — an emergency: gliding to Cannery Runway, 1385 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 866 m, downwind 314 m, base 196 m, final 149 m; landed on the runway 108 m in (89 past the aim), 9.2 m off the centreline, sink 1.59 m/s, 55 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+SHARD 1/4: 2 of 8 heavy jobs

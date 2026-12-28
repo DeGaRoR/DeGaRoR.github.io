@@ -37,6 +37,8 @@ GEN shard 2/4  identical  (exit 0, PASS)
 GENPAIRS  identical  (exit 0, PASS)
 GLIDE shard 0/4  identical  (exit 0, PASS)
 GEN shard 3/4  identical  (exit 0, PASS)
+GLIDE shard 2/4  identical  (exit 0, PASS)
+GLIDE shard 1/4  identical  (exit 0, PASS)
   (no "steer_ident DONE" line yet)
 
 -- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --

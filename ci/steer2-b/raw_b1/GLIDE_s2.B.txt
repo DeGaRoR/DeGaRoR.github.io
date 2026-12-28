@@ -1,0 +1,4 @@
+ok   TOFIRST  off Skyline Altiport (696 m), sent to Jolene 7.6 km away: left-hand at Jolene AFB 13/31, heading 311 deg, the glide flown 13.1: direct 645 m, downwind 125 m, base 58 m, final 31 m; landed on the runway 573 m in (60 past the aim), 12.7 m off the centreline, sink 0.32 m/s, 1394 m left (completed)
+ok   FUELDRY  the C172-alike 2.6 km out on its way to East Point Clearing (15.7 km), the tanks run dry at 600 m: out of fuel at t=10 s, 609 m up — an emergency: gliding to Cannery Runway, 1478 m away - a glider's circuit, right-hand, landing heading 108 deg; right-hand at Cannery Runway, heading 108 deg, the glide flown 6.1: burn 539 m, downwind 301 m, base 150 m, final 96 m; landed on the runway 116 m in (97 past the aim), 6.8 m off the centreline, sink 1.56 m/s, 67 m left (forced-landing); 0 members broken
+GATE GLIDE: PASS
+SHARD 2/4: 2 of 8 heavy jobs
