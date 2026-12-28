@@ -1,0 +1,4 @@
+WORKER-10's reading of ceilgrid-4 (verdicts only from a GATE line):
+- GROUNDCEIL straight: CUT, NO VERDICT. run.sh's own `timeout 3000` ended it (exit 124) with 45 PASS rows and 0 FAIL rows read; the last row read was 11d at w19 (straight.log).
+- run_gates --jobs=1 --only=GROUNDCEIL: CUT, NO VERDICT. run_gates' own 1800 s limit ended it ("[spawn error] ETIMEDOUT after 1800000 ms"); no GATE GROUNDCEIL line (rg.log). The battery's "FAIL" there is the cut, not a gate verdict.
+- Both runs ran alone, except glarecock-4 (~2 min, 20:02-20:04Z) during the straight run. They hit the job's and the runner's own limits, so a --jobs=1 retry would meet the same limits. Not retried; A0 decides.
