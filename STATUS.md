@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T02:52:51Z (UTC)
+- updated: 2026-12-28T03:03:49Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-1 shard 3 (since 02:45Z), then shard 4. Queue empty after them.
+- state: ALIVE. BUSY: steer3-1 -> steer3-base (PRIORITY, since 03:05Z), beside savecyc-1 shard 3 (since 02:45Z); then shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,8 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor-page census, no browser) -> claude/ci-results-savecyc-1-3, then -4. RUNNING since 02:45Z (shard 3); progress pushed every ~10 min.
+- steer3-1 then steer3-base (from * A0 REDS, PRIORITY, green by 08:30 A0's time = 07:30Z): fresh worktrees at a6e554da1f / 5c6b4777af, bash ci/<job>/run.sh from the repo root -> claude/ci-results-steer3-1 / -steer3-base, out-<job>/ copied to ci/<job>-out/ after every gate. RUNNING since 03:05Z. Nothing skipped.
+- savecyc-1 shard 3 (since 02:45Z) runs on BESIDE them, untouched: 18 cards at ~16 min a card (~5 h), so 'finish the shard, then the priority jobs' would have missed 07:30Z. The priority jobs use the 2 cores the census leaves free (7 GB memory used of 15). Shard 4 starts only after shard 3, by then long after both priority jobs.
 ## Queue (in order)
 ## Finished
 - steer2-b: DONE 02:45:38Z -> claude/ci-results-steer2-b. L1, L2 builds exit 0. L3 (A e794746bab vs B master d33acdc92a, core, 24 ids): steer_ident DONE: 35 identical, 4 diff, 0 only in one tree (39 lines). DIFF: JOINPARITY (A 'GATE JOINPARITY: 1 FAIL' - no tool flies a validated build raw: _steernew_check.js; B PASS), PILOTACT (a core file name only), PARKED (the stale-cook build hash only), SAVE (1187 rows of 1768 vs 1767). L4 GATE STEERNEW [shard 3/4]: PASS. L5 (A2 c70926e368 vs B): 2 identical (CERTGATES, CARDCORPUS). L6: 1 identical (CARDFUTURE), no cut. SKIPPED-BROWSER: DMGDETERMINISM, CARDS. L4-L6 ran beside L3 from 00:06Z, on the free cores.
