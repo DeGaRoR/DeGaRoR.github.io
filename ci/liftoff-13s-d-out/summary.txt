@@ -36,3 +36,8 @@ SHARD 21/24 | exit 1 | 845 s | GATE LIFTOFF: FAIL (7) | SHARD 21/24: 8 of 191 he
   [21]   FAIL Twin Otter w8 x4: A. touched again 1.8 s after the lift-off at 40.5 m/s
   [21]   FAIL DC-3 w15 x4: A. touched again 0.9 s after the lift-off at 42.9 m/s
   [21]   FAIL DC-3 HOME mid-strip hold: F. rolled with 1051 m ahead and never lifted off (no backtrack) - ABORT rejected-takeoff: will not reach Vr: 2.21 m/s^2 needs 326 m more, 992 m left
+SHARD 22/24 | exit 1 | 1617 s | GATE LIFTOFF: FAIL (4) | SHARD 22/24: 8 of 191 heavy jobs
+  [22]   FAIL Jodel HOME calm: B. the height fell 0.3 m at 33.7 m, 14.6 s after the lift-off
+  [22]   FAIL Jodel HOME calm: C. levelled off at 31.6 m, 15.9 s after the lift-off (under 0.5 m in 4 s)
+  [22]   FAIL Twin Otter w8 along+3: B. the height fell 0.31 m at 89.4 m, 10 s after the lift-off
+  [22]   FAIL DC-3 w9 mid-strip hold: F. did not roll and said nothing - LINEUP

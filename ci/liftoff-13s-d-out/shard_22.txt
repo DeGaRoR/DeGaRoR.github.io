@@ -1,0 +1,10 @@
+  BAD Jodel HOME calm: [+hdg (down 0.4 %)] plenty k 1.4 Vr 25.5 | off at 24.6 m/s (1.35 Vs) in 245 m, 15 m in 422 m | CROSSWIND | FALL {"t":14.6,"h":33.7,"by":0.3} | LEVEL {"t":15.9,"h":31.6} | over the tops: record 1.5 m (at 268), canopy map 1.5 m (at 268)
+  BAD Twin Otter w8 along+3: [-hdg (down 0.0 %)] normal k 1.25 Vr 34.9 | off at 38.2 m/s (1.37 Vs) in 228 m, 15 m in 332 m | CROSSWIND | FALL {"t":10,"h":89.4,"by":0.31} | over the tops: record 4.1 m (at 266), canopy map 4.1 m (at 266)
+  BAD DC-3 w9 mid-strip hold: backtrack yes, rolled with - (no roll) | [-hdg (down 0.0 %)] - | not airborne | LINEUP
+  FAIL Jodel HOME calm: B. the height fell 0.3 m at 33.7 m, 14.6 s after the lift-off
+  FAIL Jodel HOME calm: C. levelled off at 31.6 m, 15.9 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Twin Otter w8 along+3: B. the height fell 0.31 m at 89.4 m, 10 s after the lift-off
+  FAIL DC-3 w9 mid-strip hold: F. did not roll and said nothing - LINEUP
+(1616 s) [shard 22/24]
+GATE LIFTOFF: FAIL (4)
+SHARD 22/24: 8 of 191 heavy jobs
