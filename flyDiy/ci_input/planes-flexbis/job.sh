@@ -1,12 +1,12 @@
 #!/bin/bash
-# JOB planes-flexbis-1 (REDS' reds WS-783 WINGFLEX arch chinook 1.12 % [NEW], WS-786 DESIGNCHECK the boom 4.2 mm vs 1.8):
-# which merge of the 28 Dec tree moved them. From flyDiy/ of a fresh worktree at THIS commit. For each point (the last
+# JOB planes-flexbis-2 (REDS' reds WS-783 WINGFLEX arch chinook 1.12 % [NEW], WS-786 DESIGNCHECK the boom 4.2 mm vs 1.8):
+# which merge of the 28 Dec tree moved them. From flyDiy/ of a fresh worktree at THIS commit. For each point (flexbis-1 found both reds already on d33acdc92a: these 12 points go back to 16 Dec;
 # live release d33acdc92a, the 28 Dec tree's first-parent merges around the suspects, the RC 933949d592): a detached
 # worktree, node tools/build.js (a fresh core: the committed one can be stale), then WINGFLEX on the Chinook alone and
 # DESIGNCHECK whole. Reads only; nothing is committed from the points.
 # Usage: bash ci_input/planes-flexbis/job.sh <outdir>   -> <outdir>/table.txt, one block a point
 O=${1:?outdir}; mkdir -p "$O"; O=$(cd "$O" && pwd); R=$(git rev-parse --show-toplevel)
-PTS="d33acdc92a 1e61c87ab3 67aa16a5bc edc6a3ec1c 0a2a8791c8 df065f021c 13c7f837f4 933949d592"
+PTS="3000143ba5 c28748eb53 cecb529e93 c4a7fe190e e106af800d f1be700322 dd53e7cdae 9801f47611 8508ba202d 8f487b1a8e a92a1d7754 6d1d06f831"
 for s in $PTS; do
   W="$R/../wt-flexbis-$s"; git -C "$R" worktree remove --force "$W" 2>/dev/null
   git -C "$R" cat-file -e "$s^{commit}" 2>/dev/null || git -C "$R" fetch -q origin master
