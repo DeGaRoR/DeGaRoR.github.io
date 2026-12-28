@@ -33,3 +33,5 @@ LINE 9/21 start 10:47:09: node tools/run_gates_long.js --no-build --jobs=2 --ver
 LINE 9 exit 0 | memory kills 0 | GATE lines: 5
 LINE 10/21 start 10:48:18: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HULLOVER,HULLWARM,HWCOV,INPUT,INTROSCENE
 LINE 10 exit 0 | memory kills 0 | GATE lines: 5
+LINE 11/21 start 10:49:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MIRROWN,MISSIONLIVE,MISSIONS,MUDCOAT,MUDLADDER
+LINE 11 exit 0 | memory kills 0 | GATE lines: 5
