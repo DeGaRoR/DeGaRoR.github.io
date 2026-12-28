@@ -1,12 +1,15 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T19:37:44Z (UTC)
+- updated: 2026-12-28T19:48:36Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws785-2b (from * A0 REDS, airfields): RERUN from the start since 19:3xZ on 8ddd6725e (COMMITHYGIENE + build + 5 gates, each alone); savecyc-1-6 FROZEN, resumes after
-- last progress: 19:37Z: ws772-4, ws808-programs-b4, -b2 DONE; ws785-2b rerun running; then savecyc-1-6 resumes
-- queue: 0a3. ws785-2b (from * A0 REDS, airfields, the owner's candidate 3): COMMITHYGIENE + build + LINEUP LABEND TESTFIELD TAXICLEAR TAKEOFF on claude/ci/ws785-2b 8ddd6725e; out claude/ci-results-ws785-2b - STOPPED 19:2xZ @ acf623eef (A0's order came after it started), RERUN FROM THE START - RUNNING since 19:3xZ
+- running job: - ws772-5, then ws785-7, then liftoff-9s-c (shards 6 7), then ws785-2b again (from * A0 REDS): RUNNING since 19:48Z, one at a time (oom_score_adj 1000); savecyc-1-6 FROZEN throughout
+- last progress: 19:48Z: ws772-5, ws785-7, liftoff-9s-c ahead of ws785-2b (stopped again @ 87845a222, rerun after)
+- queue: 0a2a. ws772-5 (from * A0 REDS for * Planes · seaplanes): job5.sh on claude/ci-input-ws772-5 186cebe53; out claude/ci-results-ws772-5 - RUNNING
+0a2b. ws785-7 (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
+0a2c. liftoff-9s-c (from * A0 REDS, A0's top): GATE LIFTOFF shards 6 7 of 8, ci/liftoff-9s/run.sh on claude/ci/liftoff-9s ba6d1a452; out claude/ci-results-liftoff-9s-c (after each shard)
+0a3. ws785-2b (from * A0 REDS, airfields, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e; out claude/ci-results-ws785-2b - STOPPED twice for A0's earlier jobs (@ acf623eef; @ 87845a222 after LINEUP FAIL (2), LABEND PASS, TESTFIELD PASS); RERUN FROM THE START after the three below
      (savecyc-1-6 stays FROZEN for all three; then it resumes, then the chain)
 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
