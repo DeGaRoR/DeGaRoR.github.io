@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T01:34:47Z (UTC)
+- updated: 2026-12-28T02:33:04Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: steer2-b (since 22:24Z). Queue: savecyc-1-3, savecyc-1-4.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- steer2-b (from * A0 REDS, PRIORITY: Pilot's steering, read by 08:45 A0's time) tree A e794746bab vs tree B master d33acdc92a (L1-L4), tree A2 c70926e368 vs B (L5-L6) -> claude/ci-results-steer2-b. RUNNING since 22:24:48Z. CHANGE 00:06Z: L3 at 7 of 39 runs would end after 07:45Z, so L4, then A2's build + L5 + L6, now run BESIDE L3 on the 2 free cores (L3 itself untouched, same process). Every line pushed as it ends; L3 pushed every ~10 min. DONE beside it by 00:20Z: L4 GATE STEERNEW [shard 3/4]: PASS; L5 (A2 c70926e368 vs B) CERTGATES, CARDCORPUS identical (steer_ident DONE: 2 identical, 0 diff); L6 CARDFUTURE identical (steer_ident DONE: 1 identical, 0 diff), well before the 06:45Z cut. L3: 23 of 39 runs at 02:05Z; 22 identical, 1 DIFF: JOINPARITY line 34: A <FAIL no tool flies a validated build raw: _steernew_check.js> | B <PASS no tool flies a validated build raw (116 declared doors)>.
+- steer2-b (from * A0 REDS, PRIORITY: Pilot's steering, read by 08:45 A0's time) tree A e794746bab vs tree B master d33acdc92a (L1-L4), tree A2 c70926e368 vs B (L5-L6) -> claude/ci-results-steer2-b. RUNNING since 22:24:48Z. CHANGE 00:06Z: L3 at 7 of 39 runs would end after 07:45Z, so L4, then A2's build + L5 + L6, now run BESIDE L3 on the 2 free cores (L3 itself untouched, same process). Every line pushed as it ends; L3 pushed every ~10 min. DONE beside it by 00:20Z: L4 GATE STEERNEW [shard 3/4]: PASS; L5 (A2 c70926e368 vs B) CERTGATES, CARDCORPUS identical (steer_ident DONE: 2 identical, 0 diff); L6 CARDFUTURE identical (steer_ident DONE: 1 identical, 0 diff), well before the 06:45Z cut. L3: 32 of 39 runs at 03:20Z; 28 identical, 4 DIFF (JOINPARITY, PILOTACT, PARKED, SAVE; lines word for word on the branch). The first: JOINPARITY line 34: A <FAIL no tool flies a validated build raw: _steernew_check.js> | B <PASS no tool flies a validated build raw (116 declared doors)>.
 ## Queue (in order)
 - savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor page census, no browser) -> claude/ci-results-savecyc-1-3 and -4 (QUEUED pushed).
 ## Finished
