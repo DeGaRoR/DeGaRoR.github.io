@@ -1,0 +1,3 @@
+WORKER-6: SHA 7dbf9a2a522aac93f876e1398d26a3c7434d0168 (want 7dbf9a2a522aac93f876e1398d26a3c7434d0168; claude/ci/ws739-1), a fresh detached worktree
+cmd, from the repo root: bash ci/ws739-1/run.sh "$PWD/out-ws739-1"  (CPU only; it rewrites tools/fixtures/island_jolene.json, copies it into the out, then restores it; nothing committed under flyDiy/)
+start 2026-12-28T15:38:47Z
