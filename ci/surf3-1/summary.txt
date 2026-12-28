@@ -1,4 +1,7 @@
-RUNNING surf3-1 on WORKER-4, partial at 06:12Z; run.sh's summary so far:
+STOPPED: superseded (surf-3 rebased)
+(stopped by WORKER-4 at 2026-12-28T06:18:10Z on A0 REDS' word: Engines and A0 agree the tree is outdated; only this job's processes were stopped; what it had is in out-surf3-1/, files over 1 MB listed in over_1MB_not_pushed.txt)
+
+run.sh's summary as it stood, word for word:
 A 56179cffe2455d9dd47e3a3b4138054d99818944
 COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     0.8 s
