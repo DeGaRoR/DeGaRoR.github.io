@@ -8,3 +8,5 @@ COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CABINFIRST | exit 0 | 301 s | GATE CABINFIRST: PASS;
 == FAIL rows, word for word
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
