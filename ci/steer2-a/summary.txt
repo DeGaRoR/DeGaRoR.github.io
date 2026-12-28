@@ -65,3 +65,4 @@ steer_ident DONE: 11 identical, 6 diff, 0 only in one tree (17 lines)
 
 == L6 steer_ident, A2 vs B, --tier=all: PARTS,JOIN,PANELGEAR,GARAGEIDS (every line it printed)
 steer_ident: A /tmp/claude-0/s/667929134728/scratchpad/w_stA2/flyDiy, B /tmp/claude-0/s/667929134728/scratchpad/w_stB/flyDiy; tier all, 4 gates, 5 runs, 2 at a time
+GARAGEIDS shard 1/2  identical  (exit 0, PASS)
