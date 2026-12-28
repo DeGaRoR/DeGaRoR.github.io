@@ -26358,9 +26358,25 @@
   // doubleSided/flipSided - and a DoubleSide twin would warm a program the
   // flip never asks for (measured: the 9 new programs differed from the
   // room's in exactly opaque, doubleSided and flipSided).
+  // WS-774 c - THE SEE-THROUGH VIEW ON ITS FIRST USE, ON THE TWO WEAKEST PRESETS (the user 28 Dec via A0: "I agree with
+  // chopping off the 100 seconds"). The HP's first visit (HD 620, ANGLE on D3D11): these twins - PHYSICAL, CRAFT_NEAR_ONLY,
+  // ~25-50 s a program - were ~100 s of first light. On potato and laptop they are not linked before the garage opens, nor
+  // anywhere until the player asks for the view (B9 whole: nothing loads in the background); the see-through switch's first
+  // use links them with the same async compile under a short note, the garage live, and turns the view on when they are
+  // ready (xrayFirstUse below). Not ?latelinks=1's way: there the first draw links them one by one, the page frozen
+  // (minutes on the HP). Once asked for, every later call runs as before. ?xraylate=0: the boot links them, as before
+  // (var and a function declaration: compileXrayVariants is hoisted, and a call before this line runs must not meet a TDZ)
+  var xrayAsked = false, xrayDeferred = false, xrayPreparing = false;
+  // NOT ON THE SOFTWARE RUNG (SwiftShader, every headless gate and the cloud): its links are on the CPU, quick and
+  // synchronous - the cost was ANGLE's D3D compiler on a weak chip - and the rung's pages tick the switch and read it
+  // at once (GARAGEBUGS-PAGE). ?xraylate=1 forces the deferral (GATE XRAYLATE, on SwiftShader), ?xraylate=0 forbids it
+  function xrayLate() { if (xrayAsked || LABQ('xraylate=0')) return false; if (LABQ('xraylate=1')) return true; let p = '';
+    try { if (window.GFX && GFX.soft && GFX.soft()) return false; p = (window.GFX && GFX.get) ? (GFX.get().preset || '') : ''; } catch (e) {}
+    return p === 'potato' || p === 'laptop'; }
   function compileXrayVariants() {
     if (typeof renderer.compileAsync !== 'function' || !hangar) return Promise.resolve();
     if (LAB.lateLinks) { LAB.lateSkipped++; return Promise.resolve(); }   // (?latelinks=1: a MEASURE of the load without them - the first see-through view then links its twins itself)
+    if (xrayLate()) { xrayDeferred = true; return Promise.resolve(); }   // WS-774 c: at the switch's first use
     if (LAB.lateBg && !LAB.bg.xrayRun && !LAB.bg.done) { LAB.lateSkipped++; lateBgArm(); return Promise.resolve(); }   // (?latelinks=bg: in the background after the reveal - lateBgRun calls back here)
     const helper = new THREE.Group(), seen = new Set();
     let n = 0;
@@ -26413,6 +26429,41 @@
       .then(() => { if (window.FLYDIY_LOG_COMPILE) console.log('xray variants: ' + n + ' programs, ' + Math.round(performance.now() - t0) + ' ms'); })
       .catch(e => console.warn('xray compile:', e && e.message));
   }
+  // WS-774 c: the see-through switch (#xray, the cage panel's 'see inside', which the editor's INSIDE button ticks) on its
+  // first use with the twins deferred: the tick is held (captured before the panel's own handler), the twins link with
+  // the async compile under a note that counts and moves ('Preparing the see-through view · 2 still compiling · 40 s'),
+  // then the switch is ticked again for real. A tick while they link is held too (it would link them on the draw).
+  // window.FLYDIY_XRAYLATE: the state, for GATE XRAYLATE
+  function xrayFirstUse() {
+    if (typeof document === 'undefined' || !document.addEventListener) return;
+    const S = window.FLYDIY_XRAYLATE = { deferred: () => xrayDeferred, asked: () => xrayAsked, preparing: () => xrayPreparing, ms: null, held: 0 };
+    document.addEventListener('change', e => {
+      const c = e.target;
+      if (!c || c.id !== 'xray' || !c.checked || !(xrayPreparing || (xrayDeferred && !xrayAsked))) return;
+      e.stopImmediatePropagation(); e.stopPropagation(); c.checked = false; S.held++;
+      if (xrayPreparing) return;
+      xrayAsked = true; xrayPreparing = true;
+      const t0 = performance.now();
+      let el = document.getElementById('xrayPrep');
+      if (!el) { el = document.createElement('div'); el.id = 'xrayPrep'; el.setAttribute('role', 'status');
+        el.style.cssText = 'position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:2147482000;pointer-events:none;' +
+          'padding:9px 16px;border-radius:8px;background:rgba(22,20,17,.92);border:1px solid rgba(255,255,255,.16);color:#f4efe6;' +
+          "font:500 13px/1.3 'IBM Plex Sans',ui-sans-serif,system-ui,sans-serif;letter-spacing:.02em;white-space:nowrap";
+        document.body.appendChild(el); }
+      const fmt = ms => { const s = Math.floor(ms / 1000); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s'; };
+      const tick = () => { if (!xrayPreparing) return; let n = 0;
+        try { for (const pr of renderer.info.programs) if (pr.isReady && !pr.isReady()) n++; } catch (x) {}
+        el.textContent = 'Preparing the see-through view' + (n ? ' \u00b7 ' + n + ' still compiling' : '') + ' \u00b7 ' + fmt(performance.now() - t0);
+        setTimeout(tick, 500); };
+      el.hidden = false; tick();
+      compileXrayVariants().then(() => {
+        xrayPreparing = false; el.hidden = true; S.ms = Math.round(performance.now() - t0);
+        const x = document.getElementById('xray');   // (the panel is rebuilt with each build: the switch of now)
+        if (x && !x.checked) { x.checked = true; x.dispatchEvent(new Event('change')); }
+      });
+    }, true);
+  }
+  xrayFirstUse();
   // A PLACEHOLDER ENVIRONMENT FIRST (the compile step's, below): a program's key says whether the scene has an
   // environment map (and its size) - G1085: also for the craft's shed compile, which the one loading starts earlier
   function shedEnvKey() {
