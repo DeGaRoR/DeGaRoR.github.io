@@ -64,3 +64,4 @@ PASS the world: the wear margin is the live scales' own, never under 0.35
 PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
 (1035.9 s)
 GATE GROUNDCEIL: FAIL
+run_gates --only=GROUNDCEIL (exit 1): GATE GROUNDCEIL: FAIL GROUNDCEIL FAIL   993.3 s BATTERY: FAIL — never deliver red. 
