@@ -1,4 +1,4 @@
 JOB c28-9c (* A0 REDS: the release count; SIMWORKER-PAGE alone, c28-9's line 3); out claude/ci-results-c28-9c, ci/c28-9c-out/
-start 2026-12-28T12:11:12Z; RUNNING
+start 2026-12-28T12:11:12Z; end 2026-12-28T12:36:11Z
 fresh detached worktree at f408d481e1c6ab3785d65ce3eecd32ec49349f59 (the RC's built tree), HEAD f408d481e1c6ab3785d65ce3eecd32ec49349f59; git checkout 914c844877258eb57f1cc184b0e54b1c2caa2f13 -- ci/c28 (no commit, no build); from its root: bash ci/c28/run.sh 9c $PWD/out-c28-9c
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (eyeseat-1 paused)
