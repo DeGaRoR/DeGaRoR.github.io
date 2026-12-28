@@ -19,4 +19,5 @@ EXPERIENCE | exit 0 | 0 s | GATE EXPERIENCE: PASS;
 WINGSMITH | exit 0 | 0 s | GATE WINGSMITH: PASS;
 PICFRESH | exit 0 | 1 s | GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab;GATE PICFRESH: PASS;
 BOATLAB | exit 0 | 261 s | GATE BOATLAB: PASS;
+LIVERY | exit 0 | 26 s | GATE LIVERY: PASS;
 == FAIL rows, word for word
