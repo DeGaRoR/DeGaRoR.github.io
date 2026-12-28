@@ -1,1 +1,7 @@
-RUNNING meshpool-3: started 13:21 UTC on b818e32eab398a435ba32fd53185c3dd726a7080 (HEAD checked)
+RUNNING meshpool-3
+JOB meshpool-3
+HEAD b818e32eab398a435ba32fd53185c3dd726a7080
+node v22.23.5 nproc 4 start 2026-12-28T13:21:31Z
+== verdicts
+COMMITHYGIENE | exit 0 | 6 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
