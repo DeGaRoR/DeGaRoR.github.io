@@ -15,6 +15,8 @@
 //   7. plants that come late grow in, and a rebuild restarts no grow
 //   6. a scar and a shed's floor reach the blocks that still hold far cells
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
+//   9. PLANT-SLICE (?plantslice=1, 28 Dec): every whole cell is the whole-cell planting's to the byte (each ring's hash, standing); flown at
+//      40 m/s on the frame's ledger with the cells over pictures, then standing, nothing missing or extra, no cell left in the making
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -282,5 +284,17 @@ if (want('8')) {
   fs.writeFileSync(f, cut); let b; try { b = births(f); } finally { fs.unlinkSync(f); } ok(cut !== t && b.none > 0, '8 the control: the first swap forgotten, and plants are drawn with no birth', b.none + ' of ' + b.n);
 }
 if (ROWS) { console.log('rows ' + ROWS.join() + ' alone: ' + fails + ' failed'); process.exit(fails ? 1 : 0); }
+if (want('9')) {
+  console.log('9. PLANT-SLICE: the cells over pictures plant what the whole cells plant, and every cell ends');
+  const hashes = on => { const T = stage(); T.K.SLICE.on = on; const W = T.set(true); W.eye(10, 2.5, 0); for (let i = 0; i < 6; i++) { T.frame(); W.update(); } return NAMES.map(n => W.R[n].hash()); };
+  const h0 = hashes(false), h1 = hashes(true);
+  NAMES.forEach((n, i) => ok(h1[i].cells > 0 && h0[i].hash === h1[i].hash && h0[i].cells === h1[i].cells && !h1[i].making, n + ': standing, every whole cell the same, off and on', h0[i].cells + ' cells ' + h0[i].hash + ' / ' + h1[i].cells + ' ' + h1[i].hash));
+  const T = stage(); T.K.SLICE.on = true; const r = flight(T, { free: false, every: 1e9, v: 40, secs: 8, y: () => 3 }), W = r.W;
+  let i = 0; for (; i < 900; i++) { T.frame(); T.CK.ledger = true; W.update(); T.CK.ledger = false; if (NAMES.every(n => { const s = W.R[n].stat(); return !s.queued && !s.dirty && !s.tierUp && !s.pending; })) break; }
+  const e = W.camera.position, TR = T.set(true); TR.eye(e.x, e.y, e.z); TR.update(); TR.update();
+  for (const n of NAMES) { const q = against(drawn(T, W, n), drawn(T, TR, n)), h = W.R[n].hash(), st = W.R[n].sliceStat();
+    ok(q.tot > 0 && q.miss === 0 && q.extra === 0 && !h.making, n + ': flown sliced at 40 m/s, then standing: nothing missing or extra, none in the making', 'miss ' + q.miss.toFixed(2) + ' of ' + q.tot.toFixed(0) + ', extra ' + q.extra + ', making ' + h.making + ', settled in ' + i + ' frames, worst wait ' + st.waitMax + ' ms, nearest gap ' + st.gapMin + ' m'); }
+  ok(T.K.SLICE.yields > 0, 'the cells paused (the sliced path ran)', T.K.SLICE.yields + ' pauses');
+}
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);
