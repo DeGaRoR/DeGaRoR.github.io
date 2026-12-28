@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T06:32:35Z (UTC)
+- updated: 2026-12-28T07:16:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: Garage queue empty; held for the release count from 08:15Z
-- last progress: 2026-12-28T06:32:35Z A0: release count from 08:15Z, c28-N ~08:20Z; Garage queue already empty, worktrees cleared
+- running: c28-3 (THE RELEASE COUNT, alone)
+- last progress: 2026-12-28T07:16:20Z c28-3 starts (A0: the count came early)
 
 ## Queue (in order)
-STANDING BY: the Garage queue is empty (garage-drawcut3, its last job, DONE 05:58Z). From 08:15Z this worker is held for the release count (nothing to pause: no Garage job left); A0's count job c28-N expected ~08:20Z. Old worktrees cleared.
+RUNNING: c28-3 (THE RELEASE COUNT, * A0 REDS: ceaa830ee = BUILT f408d481e1 + ci/c28/; 56 gates + DERIVED 7 of 44, ~3.2 h; one lane). No Garage job was running to pause (the queue was already empty).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
