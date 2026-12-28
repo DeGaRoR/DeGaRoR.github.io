@@ -1,4 +1,4 @@
 JOB shaderline-1 (* A0 REDS, a short node job); out claude/ci-results-shaderline-1, ci/shaderline-1-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
-start 2026-12-28T16:43:28Z; RUNNING
+start 2026-12-28T16:43:28Z; end 2026-12-28T16:44:38Z
 fresh detached worktree at 592be7aac4238ab26ced6afa3487fd96a85d9e47 (claude/ci/shaderline-1), HEAD 592be7aac4238ab26ced6afa3487fd96a85d9e47; from its root: bash ci/shaderline-1/run.sh $PWD/out-shaderline-1 (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
