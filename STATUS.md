@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 05:52Z
+# WORKER-2 status, 2026-12-28 06:06Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -10,7 +10,6 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **reds-rr-7**, started 21:01Z: DROPPED (A0 REDS: the release tree is frozen; the count is reds-rrf-7 now): lines 1-7 done here; so far: 5 PASS / 5 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6, 7] of 14; not run yet: BOOTLIFT, METKIT, HINGE, LIVERYFRAME, HULL, COVER, DASH, FLIGHTQ, BIPLANE, VILLAGE, AU
 - **reds-gc-2**, started 07:01Z: STOPPED (A0 REDS: the GROUND-CEIL cut is reds-gcc-1): lines 1-5 done here; so far: 3 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5] of 27; not run yet: STRIPWORKER, CARDCORPUS, DRIVETRAFFIC, PAGERIG, TREEHIT, CTXRESTORE, MUDLADDER, CONTRACTS, PHONEBENCH, BUGBATCH, M
 - **reds-b4c-2**, started 11:41Z: STOPPED (A0 REDS: Brutus-4 v3; the rest moves to v3): lines 1-6 done here, line 5's three alone-reruns done; so far: 12 PASS / 2 FAIL / 0 NO VERDICT (+ 0 SKIPPED-VOID (4b)); lines done [1, 2, 3, 4, 5, 6] of 13; not run yet: FINALCLEAR, HANDLE, STAGES, COCKPITCTL, SCENERYLIGHTS, HISTPENDING, DMGSKIN,
-- **surfid-4c**, started 05:52Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1226,6 +1225,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:44 savecyc-1-2: subs 2, 8, 14, 20 DONE (12 cards); pass 3 (subs 26, 32) running; ETA about 05:50 UTC
 - 05:35 DONE savecyc-1-2: 18 cards,  3 cowl STABLE; 18 fus STABLE;== every card not STABLE, or with an error;; not-STABLE list: 0. Queue EMPTY
 - 05:52 NEW surfid-4c (A0 REDS for Engines · heat, Brutus-5; ci/surfid4/run4c.sh read): 1abacf925, ALONE on the box, fresh env -i shell. STARTED 05:52, about 1.5 h
+- 06:06 DONE surfid-4c: FLOAT A = B (groundMaxRect A about 46 % dearer a call); TRAJ IDENTICAL 5/5; the SOIL ERROR lines are a .json.json file-name slip in run4c.sh (the real hashes differ, so the soil reaches the wheels); NEG low50 CAUGHT on 2 of 4 (the off: flights; the nv_strip ones IDENTICAL); profiles exit 0. Queue EMPTY
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1234,6 +1234,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| surfid-4c | 06:05 | end | A 1abacf925569a732afd092b14959a2f87ca75b02; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; FLOAT A1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":13.526},"taxi":{"n":2700,"med":18.852}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect {"calls":3000,"usPerCall":19540.71,"msTotal":58622.1,"areaM2":34896389.5}; FLOAT B1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":10.721},"taxi":{"n":2700,"med":11.146}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect |
 | savecyc-1-2 | 05:35 | end | DONE savecyc-1 shard 2 of 6; -- JOB savecyc-1 shard 2 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six sub-shards of 36 that make shard 2 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 2 8 14 20 26 32; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-2/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.j |
 | surfid-3 | 23:45 | end | A f1ebd122b4f30de46d336cd2e207240b224781a7; B d33acdc92add8539aa7f694afcf668b2d31b4bf0; build A exit 0; build B exit 0; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME mut null synBoxes undefined boxDecisive undefined wall 39.942 s; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME mut null synBoxes undefined boxDecisive undefined wall 66.064 s; IDENTITY REAL: IDENTICAL (exit 0) - REAL SUMMARY IDENTICAL 163 probes, 2158245 answers / answers on a premises surface |
 | surfid-2 | 23:21 | end | A 0067729ec0c8d4a8a326b08e13634ace7d260e31; B d33acdc92add8539aa7f694afcf668b2d31b4bf0; build A exit 0; build B exit 0; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME wall 38.137 s; surf_id tools/flight_core.js raster true probes 163 answers 2158245 shoulders 0 -> 0 warm=cold true record rwy HOME wall 62.152 s; IDENTITY REAL: IDENTICAL (exit 0) - REAL SUMMARY IDENTICAL 163 probes, 2158245 answers / answers on a premises surface 349912, on a shoulder 0 / info A {"aerodromes":[["w2","strip",5,1757.8,15],["xw_rough","strip",6,10 |
