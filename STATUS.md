@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-28T06:32:55Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-28T07:16:22Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 06:32Z deform-specs88 DONE rc 0; all water jobs done; FREE for the release count (c28-N ~08:20Z), worktrees cleared
-- queue: c28-N (* A0 REDS, the release count): expected ~08:20Z; worktrees cleared
+- running job: c28-4 HERE (the release count, one lane)
+- last progress: 07:16Z c28-4 RUNNING since 07:16Z (~3.2 h)
+- queue: c28-4 (* A0 REDS, the release count): RUNNING HERE since 07:16Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
