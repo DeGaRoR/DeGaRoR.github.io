@@ -6,6 +6,8 @@ node v22.24.0 nproc 4 start 2026-12-28T02:35:44Z
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BONEDIRTY | exit 1 | 0 s | GATE BONEDIRTY: FAIL (2);
+ROUNDTRIP | exit 0 | 1158 s | GATE ROUNDTRIP: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 == FAIL rows, word for word
 BONEDIRTY |   FAIL 2 the whole aeroplane moved (the bones are relative to it): kept
 BONEDIRTY |   FAIL 2 the counts kept (SHADOW_FOLD.sent / kept)  (6 / 2)
