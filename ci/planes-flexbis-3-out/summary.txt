@@ -1,1 +1,117 @@
-RUNNING planes-flexbis-3 on WORKER-7 since 18:41:30
+DONE planes-flexbis-3 (0495315784, a read-only bisect for Planes; 12 points 30 Nov - 16 Dec; 18:42-19:54Z 28 Dec; job.sh exit 0; 0 OOM kills; 12 of 12 points, 0 WORKTREE FAIL, every build 0; nothing committed from the points).
+  WINGFLEX (arch chinook): PASS through bb791078c8 (9 Dec) - 'semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 %'; FAIL (1) from c1f012ff0a (10 Dec) on - 'semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1)'. THE STEP IS BETWEEN bb791078c8 AND c1f012ff0a: the Chinook's semi-span 4.87 -> 5.30 m.
+  DESIGNCHECK (the boom, 200 N sideways at the post): FAIL at all 12 points, 4.1 mm against the drawn carbon shell's 1.8 mm - already red at the first point 70766db12b (30 Nov); with flexbis-2 (4.1 mm at 3000143ba5, 4.2 mm from c28748eb53, 23 Dec).
+  Run as flexbis-2 (from flyDiy/: bash ci_input/planes-flexbis/job.sh "$PWD/../out-planes-flexbis-3"); the clone is shallow (it was not unshallowed for flexbis-2 either): the 12 points were each fetched by full SHA at depth 1 (worker_meta.txt).
+
+== one row a point (W7's reading of table.txt):
+70766db12b | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | WS-122: WINGFLEX instrument (free-free static, moment-free lift) + ratchet basel
+d66b7964df | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | train L40U: merge claude/ready/perf-lead-22 (sea-lane buoys instanced, 0ebd093e7
+2a751985a5 | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | HOTFIX 30 (built): ws127-vol1 (the bush volume normals, the user approved) + per
+8b86593e40 | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | Merge remote-tracking branch 'origin/claude/ready/editor-wins-20' into hotfix/ew
+83ecc3f577 | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | HOTFIX 55-56 (built): bench-one-1 + user-stickers-1 (55), ws181-dryhull-1 (56)
+7b5d47e430 | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | hotfix 84: merge claude/ready/ws233-cessna-stol-1
+bb791078c8 | WINGFLEX PASS  | chinook semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | ground_cost: far eyes - eye_bush (the w8 blueberry stand, the bush shading's sti
+c1f012ff0a | WINGFLEX FAIL (1) | chinook semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | Merge master 4a4392984 (hotfix 159) into claude/cover-black
+e88d4d9b59 | WINGFLEX FAIL (1) | chinook semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | hotfix 167 - shed-wash-1 (1080a5a81): mud, dust and wet washed off once a garage
+886d71f4ac | WINGFLEX FAIL (1) | chinook semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | AB-SWEEP wip (Codex studies #3 / #1 / the strip, A0 job 2): ?absweep=garage|stri
+03ca090295 | WINGFLEX FAIL (1) | chinook semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | GRASS-GAPS: the flight log says how much of the field's grass is not there yet (
+af8f4506ba | WINGFLEX FAIL (1) | chinook semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1)  | DESIGNCHECK FAIL 4.1 mm | Merge commit '0da4cf5d68145d86559931ebaa97f1292ef9cfb3' into HEAD
+
+== table.txt (word for word):
+== 70766db12b WS-122: WINGFLEX instrument (free-free static, moment-free lift) + ratchet baseline; LINKF
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== d66b7964df train L40U: merge claude/ready/perf-lead-22 (sea-lane buoys instanced, 0ebd093e7)
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== 2a751985a5 HOTFIX 30 (built): ws127-vol1 (the bush volume normals, the user approved) + perf-lead-25 
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== 8b86593e40 Merge remote-tracking branch 'origin/claude/ready/editor-wins-20' into hotfix/ew20
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== 83ecc3f577 HOTFIX 55-56 (built): bench-one-1 + user-stickers-1 (55), ws181-dryhull-1 (56)
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== 7b5d47e430 hotfix 84: merge claude/ready/ws233-cessna-stol-1
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== bb791078c8 ground_cost: far eyes - eye_bush (the w8 blueberry stand, the bush shading's still) and w1
+build 0 wingflex 0 designcheck 1 
+  arch chinook                   braced     semi 4.87 m | park-jig -0.08 % | 1 g-park 3.0 cm = 0.62 % (band <= 1) | linearity 1.88
+GATE WINGFLEX: PASS
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== c1f012ff0a Merge master 4a4392984 (hotfix 159) into claude/cover-black
+build 0 wingflex 1 designcheck 1 
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+GATE WINGFLEX: FAIL (1)
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== e88d4d9b59 hotfix 167 - shed-wash-1 (1080a5a81): mud, dust and wet washed off once a garage visit
+build 0 wingflex 1 designcheck 1 
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+GATE WINGFLEX: FAIL (1)
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== 886d71f4ac AB-SWEEP wip (Codex studies #3 / #1 / the strip, A0 job 2): ?absweep=garage|strip|lake - t
+build 0 wingflex 1 designcheck 1 
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+GATE WINGFLEX: FAIL (1)
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== 03ca090295 GRASS-GAPS: the flight log says how much of the field's grass is not there yet (A0, 15 Dec
+build 0 wingflex 1 designcheck 1 
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+GATE WINGFLEX: FAIL (1)
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+== af8f4506ba Merge commit '0da4cf5d68145d86559931ebaa97f1292ef9cfb3' into HEAD
+build 0 wingflex 1 designcheck 1 
+  arch chinook                   braced     semi 5.30 m | park-jig -0.16 % | 1 g-park 5.9 cm = 1.12 % (band <= 1) | linearity 1.86
+GATE WINGFLEX: FAIL (1)
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
+DONE
