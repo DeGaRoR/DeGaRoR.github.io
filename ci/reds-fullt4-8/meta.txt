@@ -33,3 +33,4 @@ resumed 2026-12-26T21:01:50Z (container restart)
 HEADCHECK after the restart: HEAD b18a66fa37fa432f5841da22379844e642b8de49 is this job's own result commits on top of the ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (only ci/ differs; the code is exactly the ref)
 resumed 2026-12-28T12:22:12Z (container restart)
 HEADCHECK after the restart: HEAD 53014bb6416296ac4bbb0e796b89eb1a9f67e2a0 is this job's own result commits on top of the ref 62f3d143a52b2a117ef73012fef209ad8addbca8 (only ci/ differs; the code is exactly the ref)
+end 2026-12-28T12:52:58Z
