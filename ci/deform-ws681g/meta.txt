@@ -1,1 +1,2 @@
 job deform-ws681g (* A0 REDS); ref 164e5292cf2cdae4b61cfcb60fdfeb460a73363a (claude/scratch-deform-ws681g); fresh detached worktree, HEAD 164e5292cf2cdae4b61cfcb60fdfeb460a73363a; from the repo root: bash ci_tools/deform-ws681a/run_g.sh (read first); nproc 4; start 2026-12-28T03:48:12Z; WORKER-7
+run_g.sh rc 0 end 2026-12-28T04:53:33Z; HEAD after 164e5292cf2cdae4b61cfcb60fdfeb460a73363a; git status of src: 0 changed files; OOM kills during 0

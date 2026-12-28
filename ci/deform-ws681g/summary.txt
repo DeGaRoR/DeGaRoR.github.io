@@ -1,4 +1,4 @@
-PARTIAL (careful + referee + DMGDETERMINISM's crashes + 2 gates done; eqv, the row steps running) deform-ws681g
+DONE deform-ws681g
 HEAD 164e5292cf parent 41c90465b7
 build base rc 0 03:48:18 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
 build G rc 0 03:48:21 solver c5c7a1d3b8cad15124db95213e8ac64ac7711b80
@@ -8,6 +8,16 @@ build G rc 0 03:48:21 solver c5c7a1d3b8cad15124db95213e8ac64ac7711b80
   referee done 03:59:27
   det done 04:06:48
   gates ARMLOAD,FLATPOST rc 0 04:14:09
+  eqv base 1/4 rc 0 04:24:19 67 lines
+  eqv base 0/4 rc 0 04:25:56 67 lines
+  eqv base 3/4 rc 0 04:35:16 67 lines
+  eqv base 2/4 rc 0 04:35:35 67 lines
+  eqv G 1/4 rc 0 04:43:27 67 lines
+  eqv G 0/4 rc 0 04:45:32 67 lines
+  eqv G 3/4 rc 0 04:52:39 67 lines
+  eqv G 2/4 rc 0 04:53:33 67 lines
+  differing rows: 0 04:53:33
+  row steps done 04:53:33
 == careful_base
 {"plane":"DC-3","case":"spawn","y":0,"b":0,"dents":0,"careful_s":0,"careful_ends_s":-1,"fin":true}
 {"plane":"DC-3","case":"land","y":9012,"b":33,"dents":0,"careful_s":29.98,"careful_ends_s":30,"fin":true}
@@ -65,3 +75,21 @@ metal/trunk25/on base -> G: IDENTICAL every frame (360), hash 8d43ef740da205ed
 GATE FLATPOST: PASS
   OPEN  a broken case still armed as the old rule (the arm-term probe, Deform 28 Dec): Cub (b) armed 1800 / 1800
 GATE ARMLOAD: PASS
+== eqv base vs G
+base vs G: rows 264 / 264 | identical 264 | differ 0 (crash: a little 0, NOT a little 0)
+== eqv_G_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_G_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_G_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_G_3.err
+SHARD 3/4: 11 of 44 heavy jobs
+== eqv_base_0.err
+SHARD 0/4: 11 of 44 heavy jobs
+== eqv_base_1.err
+SHARD 1/4: 11 of 44 heavy jobs
+== eqv_base_2.err
+SHARD 2/4: 11 of 44 heavy jobs
+== eqv_base_3.err
+SHARD 3/4: 11 of 44 heavy jobs
