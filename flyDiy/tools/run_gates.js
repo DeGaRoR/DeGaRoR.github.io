@@ -386,6 +386,8 @@ const GATES = [
   // HANDBOOK-7 (23 Dec): the real phone garage never stays on the loading screen - the handbook's file on time, missing, held
   // past the loading, throwing, and the lessons hidden; each: the screen lifts, nothing of it over the garage, a real touch reaches it
   { id: 'HBPHONE', file: '_hbphone_check.js', tier: 'core', wall: 900 },
+  // WS-775 part 2 (A0 28 Dec): a lesson slider's two end words never print on each other (every chapter; 1920x806, 1366x768, a phone)
+  { id: 'HBENDS', file: '_hbends_check.js', argv: ['--selftest'], tier: 'full', wall: 300 },
   // G3790-G3794 (PHONE-TESTFLIGHT): THE TEST FIELD - makeWorld's opts.flat (the ground 0, HOME alone, no water, town or
   // tree; small), the page's switches (the loader's pill, the boot, the worker, the phone's flight variant), and the Cub,
   // the Jodel and the Cessna each flying the pilot's circuit on it and arriving (the Cub's also on the analytic world: the

@@ -20,7 +20,10 @@
 (function () {
   const HANDBOOK = {};
   const STICK = `<svg viewBox="0 0 64 64"><path d="M14 56 H50" stroke="#a59d8f" stroke-width="3" stroke-linecap="round"/><g class="sk"><path d="M32 54 V14" stroke="#f0b36a" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="12" r="6" fill="#f0b36a"/></g><g class="arr" transform="translate(13 6)"><path d="M44 10 a24 24 0 0 1 10 14" fill="none" stroke="#f0b36a" stroke-width="2.5"/><path d="M50 26 l5 -1 l-1 -5" fill="none" stroke="#f0b36a" stroke-width="2.5" stroke-linecap="round"/></g></svg>`;
-  const SLIDER = ends => `<svg viewBox="0 0 64 64"><text x="4" y="22" font-size="11" fill="#a59d8f" font-family="inherit">${ends[0]}</text><text x="60" y="22" font-size="11" fill="#a59d8f" text-anchor="end" font-family="inherit">${ends[1]}</text><path d="M8 40 H56" stroke="#a59d8f" stroke-width="4" stroke-linecap="round"/><g class="knob"><circle cx="32" cy="40" r="8" fill="#f0b36a"/></g></svg>`;
+  // WS-775 part 2 (A0 28 Dec, the HP's lesson 06: "empty" printed over "loaded"): the two end words stand OUTWARD from the track's
+  // ends (the first ends at x 14, the second starts at x 50: 36 units apart whatever their length) and hang into the hand
+  // column's sides (the svg's overflow is visible; 56 px a side on the desktop, 28 on a phone - "upright", the longest, fits)
+  const SLIDER = ends => `<svg viewBox="0 0 64 64"><text x="14" y="22" font-size="11" fill="#a59d8f" text-anchor="end" font-family="inherit">${ends[0]}</text><text x="50" y="22" font-size="11" fill="#a59d8f" font-family="inherit">${ends[1]}</text><path d="M8 40 H56" stroke="#a59d8f" stroke-width="4" stroke-linecap="round"/><g class="knob"><circle cx="32" cy="40" r="8" fill="#f0b36a"/></g></svg>`;
   // the starter tiles (a preset pick): n tiles, the picked one lit
   const TILES = (n, on) => `<svg viewBox="0 0 64 64">` + Array.from({ length: n }, (_, i) => { const w = (60 - 3 * (n - 1)) / n, x = 2 + i * (w + 3);
     return `<rect x="${x.toFixed(1)}" y="${32 - w / 2}" width="${w.toFixed(1)}" height="${w.toFixed(1)}" rx="2.5" fill="${i === on ? '#f0b36a' : 'none'}" stroke="${i === on ? '#f0b36a' : '#a59d8f'}" stroke-width="2"/>`; }).join('') + `</svg>`;
