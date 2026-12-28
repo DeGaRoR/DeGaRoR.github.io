@@ -9,6 +9,9 @@
 // zeroes - the shafts were gone from the cockpit and with the glare off. Now they read raysVis: the ground's horizon alone where the
 // mesh rays are skipped (no mesh walk), visible elsewhere. S1 asks raysVis alive from the seat and with the glare off (and equal to the
 // glow outside); S2 a second mutant (the horizon step taken out); S5 post_fx reads raysVis; S4 the page asks it on every aeroplane.
+// GLARESEAT-3 (REDS 28 Dec: the mutant slipped through - the seat started with the rays already up from outside): the module runs over a
+// ground (a terrain stub the horizon walk reads) and S1's rays row asks BOTH directions from the seat: from a fresh start (raysVis 0) with
+// the sun clear the rays RISE; then a ridge rises between the eye and the sun and the rays FALL, in the seat and with the glare off.
 //   S1 THE MODULE (vendor three + sky_glare.js in a vm, an occluder that counts every raycast, the light on screen): from the seat
 //      no raycast and no glow; with the glare off no raycast; from outside the rays are cast and the glow comes; ?glareray=old
 //      casts from the seat as master did.
@@ -37,20 +40,27 @@ function module1(src, search) {
   THREE.Raycaster.prototype.intersectObjects = function () { casts++; return ic.apply(this, arguments); };
   const root = new THREE.Group(), m = new THREE.Mesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshBasicMaterial()); m.position.set(5, 0, 0); root.add(m); root.updateMatrixWorld(true);
   G.setOccluders(() => [root]);
-  const cam = new THREE.PerspectiveCamera(60, 1.5, 0.1, 10000); cam.position.set(0, 0, 0); cam.lookAt(0, 0, -1); cam.updateMatrixWorld(true);
+  let ridge = false, ver = 0; const TH = (x, z) => (ridge && z < -200 ? 300 : 0), W = { terrainH: TH, groundVer: () => ver, bounds: { x0: -50000, z0: -50000, x1: 50000, z1: 50000 } };
+  G.setTerrain(TH); G.setWorld(W);
+  const cam = new THREE.PerspectiveCamera(60, 1.5, 0.1, 10000); cam.position.set(0, 2, 0); cam.lookAt(0, 2, -1); cam.updateMatrixWorld(true);
   const dir = new THREE.Vector3(0.1, 0.15, -1).normalize();
   const run = (o, n) => { const c0 = casts; for (let i = 0; i < n; i++) G.update(cam, dir, Object.assign({ lum: 1, aspect: 1.5 }, o)); return { casts: casts - c0, vis: G.visible, rays: G.raysVis }; };
   const r = {};
+  r.seat0 = run({ seat: true }, 30);   // a fresh start in the seat, the sun clear: the rays must rise from 0
   r.out1 = run({}, 30);                 // outside, the glare on: rays, the glow rises
   r.seat = run({ seat: true }, 30);     // the seat: none, and the glow is 0
   r.out2 = run({}, 30);
   G.S.on = false; r.off = run({}, 30); G.S.on = true;
+  ridge = true; ver++;                   // a ridge between the eye and the sun: the rays must fall, in the seat and with the glare off
+  r.seatHill = run({ seat: true }, 30);
+  G.S.on = false; r.offHill = run({}, 30); G.S.on = true;
+  ridge = false; ver++;
   return r;
 }
 const s1ok = r => r.out1.casts >= 30 && r.out1.vis > 0.3 && r.seat.casts === 0 && r.seat.vis === 0 && r.out2.casts >= 30 && r.off.casts === 0;
 // GLARESEAT-2: the sun rays' fade alive from the seat and with the glare off; outside it is the glow's own
-const raysOk = r => r.seat.rays > 0.3 && r.off.rays > 0.3 && r.out1.rays === r.out1.vis && r.out2.rays === r.out2.vis;
-const show = r => 'outside ' + r.out1.casts + ' casts glow ' + r.out1.vis.toFixed(2) + '; seat ' + r.seat.casts + ' casts glow ' + r.seat.vis.toFixed(2) + '; outside again ' + r.out2.casts + '; glare off ' + r.off.casts + ' casts' + (r.seat.rays !== undefined ? '; sun rays seat ' + (+r.seat.rays).toFixed(2) + ', glare off ' + (+r.off.rays).toFixed(2) + ', outside ' + (+r.out1.rays).toFixed(2) : '; no raysVis');
+const raysOk = r => r.seat0.rays > 0.3 && r.seat.rays > 0.3 && r.off.rays > 0.3 && r.out1.rays === r.out1.vis && r.out2.rays === r.out2.vis && r.seatHill.rays < 0.1 && r.offHill.rays < 0.1;
+const show = r => 'outside ' + r.out1.casts + ' casts glow ' + r.out1.vis.toFixed(2) + '; seat ' + r.seat.casts + ' casts glow ' + r.seat.vis.toFixed(2) + '; outside again ' + r.out2.casts + '; glare off ' + r.off.casts + ' casts' + (r.seat.rays !== undefined ? '; sun rays: fresh seat ' + (+r.seat0.rays).toFixed(2) + ', seat ' + (+r.seat.rays).toFixed(2) + ', glare off ' + (+r.off.rays).toFixed(2) + ', outside ' + (+r.out1.rays).toFixed(2) + ', behind a ridge: seat ' + (+r.seatHill.rays).toFixed(2) + ', glare off ' + (+r.offHill.rays).toFixed(2) : '; no raysVis');
 
 async function page(build, out) {
   const { openPage } = require('./_page_node.js');
@@ -102,7 +112,7 @@ const run = (build, out) => new Promise(res => { const c = spawn(process.execPat
   const src = fs.readFileSync(SRC, 'utf8');
   let r = null; try { r = module1(src, ''); } catch (e) { r = null; check('S1', false, 'the module runs', String(e && e.stack || e).split('\n').slice(0, 3).join(' | ')); }
   if (r) check('S1', s1ok(r), 'the module: from the seat no raycast and no glow, none with the glare off, the rays from outside', show(r));
-  if (r) check('S1', raysOk(r), 'the module: the sun rays\' fade (raysVis) alive from the seat and with the glare off, the glow\'s own outside', show(r));
+  if (r) check('S1', raysOk(r), 'the module: the sun rays\' fade (raysVis) rises from the seat (from 0) and lives with the glare off, falls there behind a ridge, the glow\'s own outside', show(r));
   let o = null; try { o = module1(src, '?glareray=old'); } catch (e) { o = null; }
   check('S1', !!o && o.seat.casts >= 30 && o.off.casts >= 30, '?glareray=old: master\'s rays from the seat and with the glare off', o ? show(o) : 'did not run');
   // S2 the mutant
