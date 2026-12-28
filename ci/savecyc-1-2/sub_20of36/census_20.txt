@@ -1,3 +1,5 @@
 shard 20/36: 3 of 105 cards
 builds/candidates/flydiy-build (4).json | fus STABLE (0/-) | cowl STABLE (0/-) | 931 s
 builds/player/twin_otter_v2_2026-12-24.json | fus STABLE (0/-) | cowl - | 560 s
+tools/fixtures/test_copies/mosquito_1.json | fus STABLE (0/-) | cowl - | 511 s
+CENSUS-END
