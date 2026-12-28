@@ -6,4 +6,5 @@ node v22.23.5 nproc 4 start 2026-12-28T15:16:44Z
 COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 UISMOKE | exit 0 | 124 s | GATE UISMOKE: PASS;
+UISMOKE-PHONE | exit 0 | 14 s | GATE UISMOKE-PHONE: PASS;
 == FAIL rows, word for word
