@@ -70,7 +70,7 @@
   const REACH = 0.05;
   // (train 41: a covering record's incremental event - FABRIC's ties read across pieces - local / skipped as any (true), or
   // made whole at every event (false: the reference, by construction))
-  const OPT = { localCov: true, looks: false, cut: true };   // (G4102: cut: the cut-through, below)
+  const OPT = { localCov: true, looks: false, cut: true, shell: true };   // (G4102: cut: the cut-through, below; WS-734: shell, closestCover's)
   // G3770 (DMG-LOOKS, ?dmglook=1: OPT.looks): THE PARTING RULE - where a broken frame member's drawn places part, by how it
   // broke. Today every broken member is drawn split at exactly half its length (each place on its dominant end: t < 0.5
   // against t > 0.5), its flat ends open; the census (futureDesigns/dmg-looks, study 10.1): 45-103 members a 30 m/s
@@ -1407,7 +1407,10 @@
         if (E.back) { const ix = R.idx0 || R.idx, tw = E.tw = new Int32Array(R.nt * 2).fill(-1);
           for (let t = 0; t < R.nt; t++) { const a = ix[t * 3] * 3, b = ix[t * 3 + 1] * 3, c = ix[t * 3 + 2] * 3; if (a === b && b === c) continue;
             if (++_n >= every) { _n = 0; yield st.places; }
-            const h = closestCover(G, L, (P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, (P[a + 2] + P[b + 2] + P[c + 2]) / 3, WALL_BOUND);
+            // (WS-734 C3, OPT.shell: searched only as far as it is taken - BACK_D, not the wall's 15 cm. The same answer: a triangle
+            // within BACK_D lies in the first two rings, which the 15 cm search also stops after (its ring 2 starts 4 cm out); one
+            // past it was found, then dropped below. The DC-3's 13,916 free back triangles each scanned all five rings for nothing)
+            const h = closestCover(G, L, (P[a] + P[b] + P[c]) / 3, (P[a + 1] + P[b + 1] + P[c + 1]) / 3, (P[a + 2] + P[b + 2] + P[c + 2]) / 3, OPT.shell ? BACK_D * (1 + 1e-6) : WALL_BOUND);
             if (h && h.d0 <= BACK_D * BACK_D) { tw[t * 2] = h.r; tw[t * 2 + 1] = h.t; st.backTw++; } else st.backFree++; } }
       }
     }
@@ -1445,13 +1448,18 @@
     let best = null, bd = reach * reach;
     for (let r = 0; r <= rr; r++) {
       if (best && (r - 1) * h * (r - 1) * h > bd) break;
-      for (let i = ci - r; i <= ci + r; i++) for (let j = cj - r; j <= cj + r; j++) for (let k = ck - r; k <= ck + r; k++) {
+      // (WS-734 C3, OPT.shell: only the shell's own cells - a row whose i and j are both inside visits its two k ends alone -
+      // in the same i, j, k order as the whole cube's scan, so the same triangle wins every tie: the binding bit for bit. The
+      // cube scan tested (2r + 1)^3 cells a ring: 17^3 at the wall's 15 cm, for every lining place with no covering near)
+      for (let i = ci - r; i <= ci + r; i++) for (let j = cj - r; j <= cj + r; j++) {
+        const edge = !OPT.shell || r === 0 || i === ci - r || i === ci + r || j === cj - r || j === cj + r, kStep = edge ? 1 : 2 * r;
+        for (let k = ck - r; k <= ck + r; k += kStep) {
         if (Math.max(Math.abs(i - ci), Math.abs(j - cj), Math.abs(k - ck)) !== r) continue;
         const Lc = G.cells.get(G.key(i, j, k)); if (!Lc) continue;
         for (let q = 0; q < Lc.length; q += 2) { const R = cov[Lc[q]].R, t = Lc[q + 1], P = R.g.pos, ix = R.idx0 || R.idx;
           const res = triClosest(P, ix[t * 3] * 3, ix[t * 3 + 1] * 3, ix[t * 3 + 2] * 3, x, y, z);
           if (res.d < bd) { bd = res.d; best = { r: Lc[q], t, b: [res.u, res.v, res.w], d0: res.d }; } }
-      }
+      } }
     }
     return best;
   }
