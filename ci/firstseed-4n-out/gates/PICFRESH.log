@@ -1,0 +1,28 @@
+=== PICFRESH ===
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  SWR: 98 other un-hashed files from the cache at once, the cache refreshed behind
+  OFFLINE: the same 697 from the cache with no network
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  SHOWN: 52 player rows, each with its build file, its picture and its hero
+  OFFLINE: the same 697 from the cache with no network
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  selftest: "the old worker: all media cache-first" -> FRESH red
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  SWR: 98 other un-hashed files from the cache at once, the cache refreshed behind
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  selftest: "no offline fallback" -> OFFLINE red
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  OFFLINE: the same 697 from the cache with no network
+  selftest: "network-first for everything" -> HASHED red
+  FRESH: 599 list pictures and indexes (thumbs, heroes, fiches) from the network
+  HASHED: 586 hashed files (1 in 7) answered from the cache, no network
+  selftest: "the refresh waited on" -> SWR red
+  selftest: row 1's picture dropped from the index -> SHOWN red
+GATE PICFRESH: PASS
+
+──────── summary ────────
+PICFRESH  PASS     0.2 s
+total              0.2 s
+
+BATTERY: PASS

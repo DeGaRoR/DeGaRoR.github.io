@@ -14,4 +14,8 @@ BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 ROUNDTRIP | exit 0 | 1204 s | GATE ROUNDTRIP: PASS;
 BENCH | exit 0 | 39 s | GATE BENCH: PASS;
 DEFAULT | exit 0 | 0 s | GATE DEFAULT: PASS;
+CTXRESTORE | exit 0 | 37 s | GATE CTXRESTORE: PASS;
+EXPERIENCE | exit 0 | 0 s | GATE EXPERIENCE: PASS;
+WINGSMITH | exit 0 | 0 s | GATE WINGSMITH: PASS;
+PICFRESH | exit 0 | 1 s | GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab;GATE PICFRESH: PASS;
 == FAIL rows, word for word
