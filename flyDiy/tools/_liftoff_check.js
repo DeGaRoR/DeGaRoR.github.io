@@ -14,6 +14,9 @@
 //   B. THE HEIGHT NEVER FALLS from the lift-off to the turn: the CG never 0.3 m under the highest it has been.
 //   C. NO LEVEL-OFF: between 15 m over the lift-off and the turn, no 4 s gains less than 0.5 m (the C172's 5-6 s at 50 m).
 //   D. A LONG STRIP IS LEFT: on HOME, w9 and w20 every aeroplane reaches LIFTOFF (no reject, no refusal).
+//   E. NO HIT: never broken (a tree, the ground). The user's hard strips (the mine, Hiking Strip w8, Forest Air Club w14, tw_ski) come
+//   first; w8 / w14 / tw_ski flown by the C172 and the heavier planes. Printed: the CG's least height over the tops under the climb-out,
+//   the record's (woodland, houses, props) and the canopy map's the drawn trees are planted from (outside the cleared fans: a bound).
 //   Printed, per plane and strip: the plan (mode, k, Vr), the speed at lift-off over Vs in the flap flown, the metres to lift-off
 //   and to 15 m; with --compare the same flight under FLYDIY_LIFTOFF=old beside it (the old run-up), and the handbook's 15 m
 //   figure where one is known.
@@ -36,7 +39,10 @@ const PLANES = [
   ['PC-6', 'builds/candidates/pc6_drafting_2026-11-11.json'], ['Beaver', 'builds/player/beaver_c-iyuk_2026-12-10.json'],
   ['Twin Otter', 'builds/player/twin_otter_v2_2026-12-24.json'], ['DC-3', 'builds/candidates/dc3_2026-10.json'],
   ['STOL Cub', 'builds/candidates/stol_cub_showcase.json']];
-const STRIPS = ['HOME', 'w9', 'w20', 'w15', 'w4', 'mn_strip'];
+// (A0 28 Dec, the user's airstrip test: the mine (the C172 aborted), Hiking Strip w8 (the same), Forest Air Club w14 ("the trickiest: trees
+// almost everywhere") and tw_ski - first in the table; flown by the C172 and the heavier planes, every strip below by the whole fleet)
+const HARD = new Set(['w8', 'w14', 'tw_ski']), HEAVY = new Set(['C172', 'PC-6', 'Beaver', 'Twin Otter', 'DC-3']);   // (the mine: the whole fleet)
+const STRIPS = ['mn_strip', 'w8', 'w14', 'tw_ski', 'HOME', 'w9', 'w20', 'w15', 'w4'];
 const LONG = new Set(['HOME', 'w9', 'w20']);
 const WINDS = [['calm', 0], ['x4', 4]];
 const POH15 = { C172: 514 };   // the C172S POH's take-off distance over 50 ft (A0 22 Nov: GATE TAKEOFF's 794 m against it)
@@ -63,7 +69,7 @@ function fly(card, id, wind, old, patch) {
     C.placeAtLineup(sim, a, pose, W, def.refs);
     ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
     const tx = Math.cos(pose.hdg), tz = Math.sin(pose.hdg);
-    let p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
+    let trC = null, tmC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
     for (let s = 0; s < 150 * 60; s++) {
       ap.update(1 / 60); sim.step(1 / 60);
@@ -78,6 +84,13 @@ function fly(card, id, wind, old, patch) {
         if (c[1] > peak) peak = c[1];
         if (!fall && c[1] < peak - 0.3) fall = { t: +(t - lift.t).toFixed(1), h: +(c[1] - h0).toFixed(1), by: +(peak - c[1]).toFixed(2) };
         if (d15 == null && c[1] - h0 >= 15) d15 = al;
+        // THE TREES UNDER THE CLIMB-OUT (A0 28 Dec, w14): the CG over the tallest top within 15 m - the record (the woodland, houses, props)
+        // and the canopy map the drawn trees are planted from (outside the runways' cleared fans; coarse, so a bound), every 0.5 s airborne
+        if (off && (s % 30) === 0 && sim.wheelsOnGround() === 0) {
+          const r0 = c[1] - C.VPROFILE.topAt(W, c[0], c[2], 15, false), r1 = c[1] - C.VPROFILE.topAt(W, c[0], c[2], 15, true);
+          if (!trC || r0 < trC.m) trC = { m: +r0.toFixed(1), at: Math.round(al) };
+          if (!tmC || r1 < tmC.m) tmC = { m: +r1.toFixed(1), at: Math.round(al) };
+        }
         hist.push([t, c[1]]);
         if (c[1] - h0 >= 15) {
           while (hist.length && hist[0][0] < t - 4) hist.shift();
@@ -85,19 +98,21 @@ function fly(card, id, wind, old, patch) {
         }
       }
       if (lift && ap.phase !== 'LIFTOFF' && ap.phase !== 'CLIMB') { end = ap.phase; break; }
-      if (ap.phase === 'STOPPED' || ap.phase === 'ABORT' || sim.broken) { end = sim.broken ? 'BROKEN' : ap.phase; break; }
+      const crashed = !!(sim.damage && sim.damage().crashed);   // (the damage model's own word, GATE DESTTO's)
+      if (ap.phase === 'STOPPED' || ap.phase === 'ABORT' || crashed) { end = crashed ? 'BROKEN' : ap.phase; break; }
     }
     const dep = ap.report.dep || {}, P = dep.plan || {};
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff/.test(q.code)).map(q => q.code + ': ' + (q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how };
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC };
   } finally { if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
 
 const fails = [];
 const line = (r) => r.err ? r.err : (r.mode || '-') + (r.k ? ' k ' + r.k : '') + (r.vr ? ' Vr ' + r.vr : '') +
   (r.lift ? ' | off at ' + r.lift.V.toFixed(1) + ' m/s' + (r.vsF ? ' (' + (r.lift.V / r.vsF).toFixed(2) + ' Vs)' : '') + ' in ' + Math.round(r.lift.al) + ' m, 15 m in ' + (r.d15 != null ? Math.round(r.d15) + ' m' : '-') : ' | not airborne') +
-  ' | ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.touch ? ' | TOUCH ' + JSON.stringify(r.touch) : '') + (r.fall ? ' | FALL ' + JSON.stringify(r.fall) : '') + (r.lvl ? ' | LEVEL ' + JSON.stringify(r.lvl) : '');
+  ' | ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.touch ? ' | TOUCH ' + JSON.stringify(r.touch) : '') + (r.fall ? ' | FALL ' + JSON.stringify(r.fall) : '') + (r.lvl ? ' | LEVEL ' + JSON.stringify(r.lvl) : '') +
+  (r.trC ? ' | over the tops: record ' + r.trC.m + ' m (at ' + r.trC.at + '), canopy map ' + r.tmC.m + ' m (at ' + r.tmC.at + ')' : '');
 
 // --mine (A0 28 Dec, not a gate row): the C172 at the mine strip (mn_strip, 250 m of gravel) light (half fuel, no baggage), as saved,
 // and full (baggage to the C172R's 1111 kg gross), calm: the plan's numbers (the run left from the pose, the 1.25 / 1.4 / STOL runs,
@@ -128,6 +143,7 @@ if (SELF) {
 
 for (const [name, card] of PLANES) {
   for (const id of STRIPS) for (const [wn, w] of WINDS) {
+    if (HARD.has(id) && !HEAVY.has(name)) continue;   // (the same skip in every shard, before take: the partition holds)
     if (!SHD.take()) continue;
     const r = fly(card, id, w, false), tag = name + ' ' + id + ' ' + wn;
     let ok = true;
@@ -136,6 +152,8 @@ for (const [name, card] of PLANES) {
       if (r.touch) { fails.push(tag + ': A. touched again ' + r.touch.t + ' s after the lift-off at ' + r.touch.V + ' m/s'); ok = false; }
       if (r.fall) { fails.push(tag + ': B. the height fell ' + r.fall.by + ' m at ' + r.fall.h + ' m, ' + r.fall.t + ' s after the lift-off'); ok = false; }
       if (r.lvl) { fails.push(tag + ': C. levelled off at ' + r.lvl.h + ' m, ' + r.lvl.t + ' s after the lift-off (under 0.5 m in 4 s)'); ok = false; }
+      // E. NO HIT: an aeroplane that rolls is never broken (a tree, the ground) - the user's w14: it goes or it says why it does not
+      if (r.end === 'BROKEN') { fails.push(tag + ': E. broken after ' + (r.lift ? 'the lift-off' : 'the roll began') + (r.trC ? ', tops: record ' + r.trC.m + ' m / canopy map ' + r.tmC.m + ' m' : '')); ok = false; }
       if (LONG.has(id) && !r.lift) { fails.push(tag + ': D. not airborne from a long strip - ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.said.length ? ' ' + r.said.join(' / ') : '')); ok = false; }
     }
     let cmp = '';
