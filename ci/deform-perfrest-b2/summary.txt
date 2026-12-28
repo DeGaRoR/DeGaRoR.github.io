@@ -1,4 +1,4 @@
-RUNNING deform-perfrest-b2 on WORKER-4, 16:50Z; run.sh's summary so far (ci/deform-perfrest-b2-out/summary.txt):
+RUNNING deform-perfrest-b2 on WORKER-4, 17:11Z; run.sh's summary so far (ci/deform-perfrest-b2-out/summary.txt):
 RUNNING deform-perfrest-b2
 JOB deform-perfrest-b2
 HEAD 3fa063d1b1b90cd1bfe998c881b028c8f69c8b33
@@ -7,4 +7,5 @@ node v22.23.5 nproc 4 start 2026-12-28T16:18:48Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 SIMWORKER-EDGES | exit 0 | 1871 s | GATE SIMWORKER-EDGES: PASS;
+SIMWORKER-PAGE | exit 0 | 1251 s | GATE SIMWORKER-PAGE: PASS;
 == FAIL rows, word for word
