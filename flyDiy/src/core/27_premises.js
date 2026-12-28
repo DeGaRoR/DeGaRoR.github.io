@@ -4019,6 +4019,7 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
   });
   for (const [, c] of gsCells) { c.S.sort((a, b) => a - b); c.R = Array.from(new Set(c.R)).sort((a, b) => a - b); }
   const exIdx = new Map(); let exIdxN = -1;
+  const shL = []; let shN = -1;   // (SURF-COST: shoulderAt's list - the exclusions that carry a shoulder, in excl's order)
   const gsAddTo = (M, b, e) => { for (let i = Math.floor(b.x0 / GS_C), i1 = Math.floor(b.x1 / GS_C); i <= i1; i++) for (let j = Math.floor(b.z0 / GS_C), j1 = Math.floor(b.z1 / GS_C); j <= j1; j++) { const k = gsKey(i, j); let l = M.get(k); if (!l) M.set(k, l = []); l.push(e); } };
   const roadBB = roadObjs.map(r => { const b = polyBBox(r.pts); return { x0: b.x0 - r.w, z0: b.z0 - r.w, x1: b.x1 + r.w, z1: b.z1 + r.w }; });
   for (const r of rec.layers.zones) if (r.poly && r.poly.length >= 3) { /* an airfield zone is its runway's ground: no plots, no trees */ if (r.kind === 'airfield') excl.push({ poly: r.poly, bbox: polyBBox(r.poly), what: ['trees', 'plots'], derived: true }); }
@@ -4353,9 +4354,15 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
     rwyTrees: RWT,
     rwyClearances: () => excl.filter(e => e.rwy || e.shoulder || e.fan).map(e => ({ id: e.id || e.surface || ('box:' + e.runway), kind: e.rwy ? 'box' : e.shoulder ? 'shoulder' : 'fan', runway: e.runway || e.shoulder || e.fan, off: treeOff(e) })),
     treePaveAt: (x, z) => treePaveAt(x, z),
+    // (SURF-COST, 27 Dec 2026: the wheels ask this ~3 times a substep off the strips; it walked EVERY exclusion - lots, plots,
+    // road clearings - for the few that carry a shoulder. Now it walks those few, in excl's order, so the first hit is the same;
+    // the list is re-made whenever excl's length changes (as excludeAt's index: excl only grows, by push, and a member's shoulder
+    // is set once, at its push; a new record is a new premises object with its own excl and its own list)
     shoulderAt(x, z) {
+      if (shN !== excl.length) { shL.length = 0; for (const e of excl) if (e.shoulder) shL.push(e); shN = excl.length; }
+      if (!shL.length) return null;
       const L = F.toLocal(x, z);
-      for (const e of excl) if (e.shoulder && inBB(e.bbox, L[0], L[1]) && inPoly(e.poly, L[0], L[1])) return e.shoulder;
+      for (const e of shL) if (e.shoulder && inBB(e.bbox, L[0], L[1]) && inPoly(e.poly, L[0], L[1])) return e.shoulder;
       return null;
     },
     roadNear(x, z) { const L = F.toLocal(x, z); let d = Infinity; for (const r of roadObjs) d = Math.min(d, roadDist(r, L[0], L[1])); return d; },
