@@ -1,3 +1,16 @@
 shard 5/6: 17 of 105 cards
-builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 769 s
-builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1144 s
+builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 699 s
+builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1017 s
+builds/candidates/cub_chord160.json | fus STABLE (0/-) | cowl - | 473 s
+builds/candidates/mosquito.json | fus STABLE (0/-) | cowl - | 553 s
+builds/candidates/stearman_2026-10.json | fus STABLE (0/-) | cowl - | 500 s
+builds/cessna172r_floats_2026-11-08.json | fus - | cowl - | ERR no file | 0 s
+builds/pa18_floats_2026-10-23.json | fus STABLE (0/-) | cowl - | 544 s
+builds/player/christen_eagle_2026-12-04.json | fus STABLE (0/-) | cowl - | 509 s
+builds/player/skymaster_2026-12-21.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1086 s
+tools/fixtures/test_copies/Twin_busher_floats_2.json | fus STABLE (0/-) | cowl - | 653 s
+tools/fixtures/test_copies/build_v10_engcfg_four_2026-10-22.json | fus STABLE (0/-) | cowl - | 511 s
+tools/fixtures/test_copies/c172r_wipline2350_landprop_2026-10-20.json | fus STABLE (0/-) | cowl - | 612 s
+tools/fixtures/test_copies/cessna172r_pre_refit_2026-11-08.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1032 s
+tools/fixtures/test_copies/cub_quadwin_2026-10.json | fus STABLE (0/-) | cowl - | 476 s
+tools/fixtures/test_copies/lazair_user_2026-11-24.json | fus STABLE (0/-) | cowl - | 556 s

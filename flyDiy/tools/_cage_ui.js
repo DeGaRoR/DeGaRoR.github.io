@@ -1886,6 +1886,26 @@ let RELEASE = false;
 // (_cage_energy's handshake calls it, after the hand is off the sliders)
 let CG_ONLY = false;
 function buildCg() { CG_ONLY = true; try { build(); } finally { CG_ONLY = false; } }
+// DRAGPAUSE (A0 + Perf Lead 27 Dec, ASTRA-SLIDER run 1 on the 1660 at Gamer, the Cessna's roof y with a real mouse: 40 of 40
+// ticks deformed the stand, none refused; but a hand that RESTED 450 ms with the button still down got the 350 ms pause's
+// WHOLE build - 1155-1205 ms (1515 on the first sweep), "a deformed drag" - then a 163-180 ms tick re-measuring the stand
+// that build replaced; the release built whole again 1.0 s later. A freeze in the middle of the gesture, for a picture the
+// release redraws anyway. Now the pause is the free hand's only: while the button is down the drag's last shape stands (a
+// deformed stand, a kept-sheet preview), and the exact build is the release's (dragSettleLater: the change, the window's
+// pointerup / pointercancel, a lost window - below). Anything that needs the exact aeroplane before the hand lets go asks
+// CAGE_UI.settle(): the save, a slot's load (garage.js), the flight's capture (_cage_join snapshotAt). The pause still
+// settles a tick with no hand on the slider (a typed value's input, a rig's input event). ?dragpause=1 or
+// CAGE_UI.dragPause = true: the pause under a held hand, as before. GATE DRAGPAUSE (tools/_dragpause_check.js)
+function pauseUnderHand() {
+  const U = typeof window !== 'undefined' ? window.CAGE_UI : null;
+  if (U && U.dragPause != null) return !!U.dragPause;
+  try { return /(^|[?&])dragpause=1(&|$)/.test(location.search || ''); } catch (e) { return false; }
+}
+// the exact aeroplane now: a held drag's owed build (the hand still down), a release waiting for its frame, the slices left
+function settleNow() {
+  if (DRAG_LATE && !REL_PEND) { geBegin(); try { dragSettle(); } finally { geEnd('settle', GE.key); } }
+  releaseFlushAll();
+}
 function dragSettleSoon() {
   if (DRAG_T) clearTimeout(DRAG_T);
   DRAG_T = setTimeout(() => { DRAG_T = null; geBegin(); try { dragSettle(); } finally { geEnd('pause'); } }, (window.CAGE_UI && window.CAGE_UI.dragSettleMs) || 350);
@@ -1894,6 +1914,9 @@ if (typeof window !== 'undefined' && window.addEventListener) {
   const up = () => { if (DRAG_ON) { DRAG_ON = null; dragSettleLater('release', GE.key); } };
   window.addEventListener('pointerup', up, true);
   window.addEventListener('pointercancel', up, true);
+  // (DRAGPAUSE: the pause no longer settles a held drag, so a press whose up never comes - the window left with the
+  // button down - is let go here)
+  window.addEventListener('blur', up);
 }
 // G1300 (GARAGE-LAG-2): THE SHEET IS KEPT WHILE ITS SPEC IS. cageSheet is cageSpec(P) and then a function of that spec
 // alone (with the step, the level, and whether the view is exploded): a wing, tail, gear, engine or paint row moves
@@ -3527,7 +3550,8 @@ const mkRow = (parent, k, label, lo, hi, st, val, oninput, names, opts) => {
         BUDGET.lite = false;
         DRAG_TICK = false; geEnd(how, k); }
       // (PERF-SLIDERS: with a drag budget the settle is the release's - no pause build under a resting hand)
-      if (DRAG_LATE && !(bOn && DRAG_ON)) dragSettleSoon();
+      // (DRAGPAUSE: no pause build under a held hand either - the release builds; ?dragpause=1 = the pause as before)
+      if (DRAG_LATE && !(DRAG_ON && (bOn || !pauseUnderHand()))) dragSettleSoon();
     };
     // (PERF-SLIDERS: under a drag budget the press does not measure the stand - 250-414 ms on the user's S20 FE at the
     // first press after a build, whatever the row; the first deform tick measures it itself, as G1443 says it can -
@@ -7081,7 +7105,7 @@ if (typeof ResizeObserver !== 'undefined')
 if (PAGE.defaultStep && $('step')) $('step').value = PAGE.defaultStep;
 anchorSize();                              // the page opens at its ×1
 syncSliders();
-window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done), held: sliceStructLeft /* WS-554 D: app.js holds the garage picture while a structural slice is left (R5's four detail layers wait out a drag and draw their old parts, as before) */, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
+window.CAGE_UI = { P, rowMeta: () => ROWMETA /* ONE ID A ROW: GATE GARAGEIDS reads the rows the editor drew */, build, buildCg, releaseFlush: releaseFlushAll, settle: settleNow /* DRAGPAUSE: the exact aeroplane before a save / load / flight */, releaseOnly: releaseFlush /* WS-554 D: the release, its slices left (GATE INSTANT's interrupt) */, sliceFlush, slicing: () => !!(SLICE && !SLICE.done), held: sliceStructLeft /* WS-554 D: app.js holds the garage picture while a structural slice is left (R5's four detail layers wait out a drag and draw their old parts, as before) */, repaint, draw, applyPreset, syncSliders, republish /* G2227 */, sitMoved /* WS-260b */, reg: () => decReg(),   // G318: the tape reads it
   preview: PREVIEW,                      // G1442: the drag previews (n, the last plan)
   budget: BUDGET,                        // PERF-SLIDERS: the drag budget (held / rests / live ticks, each row's timed preview)
   release: RELEASE_INFO,                 // G1451: the releases (n run partially, whole, the last one's plan)

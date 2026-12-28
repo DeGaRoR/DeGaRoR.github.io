@@ -776,22 +776,23 @@ const FLEET_SPOT_FEET = {   // [half-span, nose + prop ahead of the mount, tail 
 // THE PARKED FOOTPRINTS (ARCHETYPES RETIRED, 24 Dec): a row per default-list card, 'list:<n>', off the card's own nodes AS THE GAME
 // LOADS IT (tools/parked_feet.js: loadBuild, then buildGen; half-span, nose + 0.3 m of propeller, tail; each rounded UP to
 // 0.1 m). GATE TAXICLEAR 1 holds it against the same numbers, so it cannot drift; any other key ('stock:', 'mine:') gets the
-// default, a 12 m-span single.
+// default, a 12 m-span single. The key is the card's own fixed row id n (never renumbered, never reused; the parked records
+// and the save alias below share it), not its place in the list. The block below is WRITTEN by `node tools/parked_feet.js
+// --write`, never typed: when a card joins or leaves the shown set, re-run it and name the card in the commit.
 const GP_PARKED_FOOT = {
-  'list:1': [5.4, 1.2, 5.5], 'list:2': [4.2, 1.3, 4.4], 'list:4': [5.5, 2.5, 6.3], 'list:6': [5.4, 0.8, 6.4],
-  'list:7': [4.9, 1.1, 5.3], 'list:8': [5.3, 0.3, 5.5], 'list:9': [4.9, 1.3, 6.3], 'list:10': [4.5, 1.4, 5.7],
-  'list:11': [4.3, 1.0, 4.7], 'list:12': [14.5, 0.3, 17.2], 'list:13': [5.4, 1.2, 5.5], 'list:17': [4.0, 1.4, 4.5],
-  'list:18': [4.7, 1.1, 5.1], 'list:21': [4.6, 0.6, 5.5], 'list:22': [4.5, 1.1, 5.0], 'list:23': [4.9, 1.3, 4.7],
-  'list:24': [4.9, 2.3, 3.4], 'list:25': [5.4, 2.1, 5.4], 'list:26': [5.4, 1.2, 5.5], 'list:27': [5.9, 1.5, 5.3],
-  'list:38': [5.0, 1.4, 4.9], 'list:41': [4.5, 1.1, 5.3], 'list:47': [5.3, 1.3, 5.5], 'list:50': [5.5, 1.0, 6.4],
-  'list:53': [4.4, 1.2, 4.5], 'list:54': [4.4, 1.3, 4.5], 'list:56': [5.5, 1.3, 5.6], 'list:57': [8.0, 3.0, 7.5],
-  'list:58': [8.0, 3.7, 7.5], 'list:61': [5.4, 1.2, 5.0], 'list:85': [6.5, 0.4, 5.8], 'list:97': [7.5, 0.8, 6.1],
-  'list:102': [7.4, 1.2, 7.6], 'list:103': [3.3, 1.7, 3.1], 'list:104': [5.6, 0.3, 4.0], 'list:105': [3.9, 0.9, 4.0],
-  'list:106': [5.7, 2.8, 5.6], 'list:107': [5.3, 0.3, 5.5], 'list:108': [5.5, 1.4, 5.4], 'list:109': [4.5, 1.7, 5.3],
-  'list:110': [4.5, 1.1, 4.6], 'list:111': [4.5, 1.2, 6.3], 'list:113': [5.5, 1.1, 6.3], 'list:114': [5.5, 1.1, 6.4],
-  'list:115': [5.5, 1.0, 6.5], 'list:116': [5.5, 1.6, 6.4], 'list:117': [5.5, 1.1, 6.4], 'list:118': [5.5, 1.1, 6.4],
-  'list:119': [5.5, 1.1, 7.1], 'list:120': [5.5, 1.1, 6.4], 'list:121': [5.5, 1.6, 6.4], 'list:122': [5.5, 0.8, 5.8],
-  'list:123': [4.7, 0.5, 6.0], 'list:124': [5.0, 0.5, 6.2], 'list:125': [3.3, 1.2, 3.3], 'list:126': [4.5, 1.2, 6.1],
+  'list:1': [5.4, 1.2, 5.5], 'list:2': [4.2, 1.3, 4.4], 'list:6': [5.4, 0.8, 6.4], 'list:7': [4.9, 1.1, 5.3],
+  'list:8': [5.3, 0.3, 5.5], 'list:9': [4.9, 1.3, 6.3], 'list:10': [4.5, 1.4, 5.7], 'list:11': [4.3, 1.0, 4.7],
+  'list:12': [14.5, 0.3, 17.2], 'list:13': [5.4, 1.2, 5.5], 'list:17': [4.0, 1.4, 4.5], 'list:18': [4.7, 1.1, 5.1],
+  'list:21': [4.6, 0.6, 5.5], 'list:22': [4.5, 1.1, 5.0], 'list:23': [4.9, 1.3, 4.7], 'list:25': [5.4, 2.1, 5.4],
+  'list:26': [5.4, 1.2, 5.5], 'list:27': [5.9, 1.5, 5.3], 'list:41': [4.5, 1.1, 5.3], 'list:47': [5.3, 1.3, 5.5],
+  'list:50': [5.5, 1.0, 6.4], 'list:53': [4.4, 1.2, 4.5], 'list:54': [4.4, 1.3, 4.5], 'list:56': [5.5, 1.3, 5.6],
+  'list:57': [8.0, 3.0, 7.5], 'list:58': [8.0, 3.7, 7.5], 'list:61': [5.4, 1.2, 5.0], 'list:85': [6.5, 0.4, 5.8],
+  'list:97': [7.5, 0.8, 6.1], 'list:103': [3.3, 1.7, 3.1], 'list:104': [5.6, 0.3, 4.0], 'list:105': [3.9, 0.9, 4.0],
+  'list:106': [5.7, 2.8, 5.6], 'list:107': [5.3, 0.3, 5.5], 'list:109': [4.5, 1.7, 5.3], 'list:111': [4.5, 1.2, 6.3],
+  'list:113': [5.5, 1.1, 6.3], 'list:114': [5.5, 1.1, 6.4], 'list:115': [5.5, 1.0, 6.5], 'list:116': [5.5, 1.6, 6.4],
+  'list:117': [5.5, 1.1, 6.4], 'list:118': [5.5, 1.1, 6.4], 'list:119': [5.5, 1.1, 7.1], 'list:120': [5.5, 1.1, 6.4],
+  'list:121': [5.5, 1.6, 6.4], 'list:123': [4.7, 0.5, 6.0], 'list:124': [5.0, 0.5, 6.2], 'list:125': [3.3, 1.2, 3.3],
+  'list:126': [4.5, 1.2, 6.1], 'list:128': [9.9, 1.3, 12.1], 'list:129': [7.4, 1.3, 8.0], 'list:131': [4.2, 1.5, 4.6],
 };
 const GP_PARKED_DEFAULT = [6.0, 1.6, 6.6];
 // ARCHETYPES RETIRED (the user 24 Dec 2026: "only new plane, or pick a plane from the default list. Nothing in between"):

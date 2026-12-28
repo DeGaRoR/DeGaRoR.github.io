@@ -29,7 +29,7 @@ module.exports = function patchLaw(O, PG, heightAt) {
   //  the page declares it, `window` the rig's own when it set one, else an empty one)
   const lone = lift(RP, '  const LONE_OFF = ', '\n');
   const S = new Function('O', 'PG', 'PCH', 'PAVEMENT', 'let patchAct = null; const PL = { res: [2] };\nconst window = typeof globalThis.window !== \'undefined\' ? globalThis.window : {};\n' + lone + '\n' + ext + '\n' + ac + '\n' + laws +
-    '\nconst b = extentWorld(); patchAct = activeChunks(b); patchB = b;' +
+    '\nconst b = patchExtent(); patchAct = activeChunks(b); patchB = b;' +
     '\nreturn { patchDepth, ringSink, PATCH_TUCK, act: patchAct, b, dropAt: (x, z) => ' + m[1] + ', patchDrop: typeof patchDrop === "function" ? patchDrop : null };')(O, PG, 64, PAV);
   // the pavement's sink under the patch (render_premises sinkOf, G660 / G1001), the kind argument as the page passes it
   const pavR = PAV.resolve(null, O.rec, null).recipe;

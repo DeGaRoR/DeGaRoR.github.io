@@ -88,6 +88,27 @@ var CLOUD_FIELD = (function () {
   // o.cache: an object the caller keeps - the three noise fields and the sorted copy live there per (seed,
   // type, N), so a map at another COVER (the fit's six regenerations, A6) is a threshold pass, ~1 ms, not
   // the 17 ms of the noise; the output is the same to the bit (GATE CLOUD's determinism)
+  // noiseRows(C, N, T, seed, j0, j1): the three noise fields' rows j0..j1-1 into C.n0 / h2 / l2 - the ONE text weatherMap and
+  // weatherPrep both run, so a map from a prepared cache is the same to the bit as one made in a go
+  function noiseRows(C, N, T, seed, j0, j1) {
+    for (let j = j0; j < j1; j++) for (let i = 0; i < N; i++) { const k = j * N + i;
+      C.n0[k] = fbm(i / N, j / N, T.freq, seed, 5); C.h2[k] = fbm(i / N, j / N, 3, seed + 101, 3); C.l2[k] = fbm(i / N, j / N, 8, seed + 202, 3); }
+  }
+  // weatherPrep({ seed, type, N, cache }, rows) -> true once o.cache holds the noise of (seed, type, N) (WS-635, Perf Lead's HP
+  // profile 25 Dec: the three decks' noise was 3.6 s in ONE frame of the HP's loading). `rows` more rows per call, so a caller
+  // slices it under the loading screen; the cache is filled only when whole (until then weatherMap makes its own, as before).
+  // No clock here (GATE CLOUD): the caller times its slices
+  function weatherPrep(o, rows) {
+    o = o || {}; const C0 = o.cache; if (!C0) return true;
+    const N = o.N || N_DEFAULT, seed = (o.seed | 0) || 1, type = typeOf(o.type), T = TYPES[type], ckey = seed + '|' + type + '|' + N;
+    if (C0.key === ckey) return true;
+    let P = C0.prep; if (!P || P.key !== ckey) P = C0.prep = { key: ckey, n0: new Float32Array(N * N), h2: new Float32Array(N * N), l2: new Float32Array(N * N), j: 0 };
+    const j1 = Math.min(N, P.j + Math.max(1, rows | 0)); noiseRows(P, N, T, seed, P.j, j1); P.j = j1;
+    if (j1 < N) return false;
+    C0.prep = null;
+    Object.assign(C0, { key: ckey, n0: P.n0, h2: P.h2, l2: P.l2, sorted: Float32Array.from(P.n0).sort() });
+    return true;
+  }
   function weatherMap(o) {
     o = o || {};
     const N = o.N || N_DEFAULT, seed = (o.seed | 0) || 1, cover = clamp(o.cover != null ? o.cover : 0.2, 0, 1), type = typeOf(o.type), T = TYPES[type];
@@ -95,8 +116,7 @@ var CLOUD_FIELD = (function () {
     let C = o.cache && o.cache.key === ckey ? o.cache : null;
     if (!C) {
       C = { key: ckey, n0: new Float32Array(N * N), h2: new Float32Array(N * N), l2: new Float32Array(N * N) };
-      for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const k = j * N + i;
-        C.n0[k] = fbm(i / N, j / N, T.freq, seed, 5); C.h2[k] = fbm(i / N, j / N, 3, seed + 101, 3); C.l2[k] = fbm(i / N, j / N, 8, seed + 202, 3); }
+      noiseRows(C, N, T, seed, 0, N);
       C.sorted = Float32Array.from(C.n0).sort();
       if (o.cache) Object.assign(o.cache, C);
     }
@@ -208,7 +228,7 @@ var CLOUD_FIELD = (function () {
     const sx = w ? x - w[0] * t : x, sz = w ? z - w[1] * t : z;
     return rain * sample(map, sx, sz, o.drift, _r4)[3];
   }
-  const API = { SPAN, RAIN_OF, VFALL, rainPotential, rainAt, TYPES, TYPE_ORDER, MAX_LAYERS, LAYER_GAP, SIGMA, FILL, LOW_EFF_STEP, typeOf, weatherMap, sample, coverFraction, profile, lowOf, layer, layers, upperWith, columnOD, vnoise, fbm };
+  const API = { SPAN, RAIN_OF, VFALL, rainPotential, rainAt, TYPES, TYPE_ORDER, MAX_LAYERS, LAYER_GAP, SIGMA, FILL, LOW_EFF_STEP, typeOf, weatherMap, weatherPrep, sample, coverFraction, profile, lowOf, layer, layers, upperWith, columnOD, vnoise, fbm };
   return API;
 })();
 if (typeof module !== 'undefined' && module.exports && !module.exports.makeWorld) module.exports = CLOUD_FIELD;

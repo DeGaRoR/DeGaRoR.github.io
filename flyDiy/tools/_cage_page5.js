@@ -810,6 +810,10 @@ window.CAGE_PAGE = {
          { when: P => +P.intOn && +P.intDash, dim: 'len' }],
         ['dashCrown', 'dash crown',     0, 0.30, 0.005,
          { when: P => +P.intOn && +P.intDash }],
+        // CROWN SPREAD (26 Dec, the user): 0 = the crown's ellipse as it was, 1 = almost square (small rounded corners);
+        // ABSENT at 0, so no saved build moves
+        ['dashCrownS', 'crown spread',  0, 1, 0.01,
+         { when: P => +P.intOn && +P.intDash && +P.dashCrown > 0, absent: 0 }],
         // G3340 THE ARCH: the glareshield, its lip and two cheeks with a
         // straight forward edge, open underneath (the default for new
         // builds); 'box' is the closed dash every older build keeps

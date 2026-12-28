@@ -20,8 +20,19 @@
 var SKY_GLARE = (function () {
   'use strict';
   const S = { on: true, glow: 1, ghosts: 1, streak: 1 };
+  // GLARE-SEAT (A0 27 Dec, the user's first subject - performance; the user 22:43: remove the glare unless pictures show what it
+  // brings): from the SEAT the occlusion ray and its return walked the whole cabin every frame the light was on screen (the 3080's
+  // cockpit frame +7 ms of unnamed work), and from a closed cabin every ray came back blocked (the C172: 400 of 400) - so from the
+  // seat (o.seat, app.js: the cockpit view) and with the GRAPHICS glare OFF no ray is cast and the glow is gone at once; nothing
+  // else reads the glare's answer but the sun rays (post_fx), which read raysVis (RAYS-VIS, below) - the water's glint and the halo walk their own. ?glareray=old: master's rays in both cases.
+  const GS = { on: 1, skipped: 0 };
+  try { if (typeof location !== 'undefined' && new URLSearchParams(location.search).get('glareray') === 'old') GS.on = 0; } catch (e) {}
   let scene = null, cam = null, ready = false, occluders = () => [], terrainH = null, worldW = null;
   let vis = 0, frame = 0, ndc = { x: 0, y: 0, ok: false };
+  // RAYS-VIS (GLARESEAT-2, A0 28 Dec: the user likes the sun rays): post_fx's shafts fade by raysVis, not by the glare's visible. Where the
+  // GLARE-SEAT skips the mesh rays (the seat, the glare off) raysVis follows the ground's horizon alone (sunClear, no mesh walk - the shafts'
+  // own depth mask hides the cabin and the wing); elsewhere it is visible, as before. Leaving a skip, the glow starts from raysVis.
+  let rvis = 0, wasSkip = false;
   // the five rays round the light (a third of a degree apart) and each one's last answer (G1161: one a frame, in turn)
   const SAMPLES = [[0, 0], [0.006, 0], [-0.006, 0], [0, 0.006], [0, -0.006]], seen = [0, 0, 0, 0, 0];
   const quads = [];
@@ -147,6 +158,12 @@ var SKY_GLARE = (function () {
     return best;
   }
   // sunClear(o, dir, W, half): the share of a light's disc (a fan +-half, in tangent) over the ground's horizon, 0..1, continuous
+  // RAYS-VIS (above): the shafts' fade where no mesh ray is cast - the ground's horizon only, eased as the glow is
+  function raysOnly(camera, dir) {
+    if (!ndc.ok) { rvis *= 0.8; return; }
+    const hzW = HZ.on && worldW && terrainH ? worldW : null, t = hzW ? sunClear(camera.position, dir, hzW, 0.006) : 1;
+    rvis += (t - rvis) * 0.134;
+  }
   function sunClear(o, dir, W, half) {
     const hl = Math.hypot(dir.x, dir.z); if (hl < 1e-6) return dir.y > 0 ? 1 : 0;
     const h = horizon(o, dir, W), s = dir.y / hl;
@@ -193,7 +210,9 @@ var SKY_GLARE = (function () {
     // over the last five. All five every third frame cost ~3 ms in that frame from the cockpit - the eye is inside the
     // aeroplane's sphere, so each ray (and its return) walks the baked cabin member by member - a refresh missed every
     // few frames on a 12-15 ms frame. The same light, the same time constant (0.35 per three frames, eased per frame).
-    if (ndc.ok) {
+    const skip = !!(GS.on && (o.seat || !S.on)); if (!skip && wasSkip) vis = rvis; wasSkip = skip;
+    if (skip) { vis = 0; GS.skipped++; raysOnly(camera, dir); }   // GLARE-SEAT: no ray from the seat, none when the glare is off
+    else if (ndc.ok) {
       const k = frame % SAMPLES.length, [ax, ay] = SAMPLES[k];
       _d.copy(dir); _d.x += ax; _d.y += ay; _d.normalize();
       const hzW = HZ.on && worldW && terrainH ? worldW : null;   // SUN-HORIZON: the rays judge the meshes, the horizon the ground (the fan's half, 0.006)
@@ -201,6 +220,7 @@ var SKY_GLARE = (function () {
       const target = (seen[0] + seen[1] + seen[2] + seen[3] + seen[4]) / SAMPLES.length * (hzW ? sunClear(camera.position, dir, hzW, 0.006) : 1);
       vis += (target - vis) * 0.134;   // 1 - (1 - 0.35)^(1/3)
     } else vis *= 0.8;
+    if (!skip) rvis = vis;   // (RAYS-VIS, above)
     const aspect = o.aspect || 1;
     const I = (S.on ? 1 : 0) * vis * (o.seen != null ? Math.max(0, Math.min(1, o.seen)) : 1) * (o.isMoon ? 0.18 * (o.phase || 0) : 1) * Math.pow(Math.max(0.03, Math.min(1, lum)), 0.6);
     // the tint: the light's transmitted colour
@@ -225,7 +245,7 @@ var SKY_GLARE = (function () {
   // showcase evening, the sun 6 deg up) and linked in flight - the third of ROUNDTRIP's first-40-frames links. One program for all
   // the quads (one shader pair); warmed whether or not the glare is on now, so turning it on later links nothing either
   function warmList() { return ready ? quads.map(g => ({ m: g.m, to: null })) : []; }
-  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, setWorld: w => { worldW = w; }, horizon, sunClear, HZ, get visible() { return vis; }, get ndc() { return ndc; } };
+  const API = { S, init, update, render, warmList, setOccluders: f => { occluders = f; }, setTerrain: f => { terrainH = f; }, setWorld: w => { worldW = w; }, horizon, sunClear, HZ, GS, rayClear, get visible() { return vis; }, get raysVis() { return rvis; }, get ndc() { return ndc; } };
   if (typeof window !== 'undefined') window.SKY_GLARE = API;
   return API;
 })();

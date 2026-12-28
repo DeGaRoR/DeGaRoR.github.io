@@ -234,11 +234,63 @@ function groundRmin(def, drMax) {
   if (!R || !R.mains || !R.mains.length || R.tw == null || R.tw < 0) return Infinity;
   const mx = R.mains.reduce((s, i) => s + N[i].p[0], 0) / R.mains.length;
   const Lwb = Math.abs(N[R.tw].p[0] - mx);
-  const st = Math.abs((def.params && def.params.twSteer) || 0.5) * (drMax || 0.85);
+  // STEER-2: under ?steer=new the planner reads the LOW-SPEED angle (steerMax at rest: today's, or the garage's when larger) -
+  // a planned corner keeps its authority; live, the line below as it was
+  const st = (steerNewOn() ? steerMax(def, 0) : Math.abs((def.params && def.params.twSteer) || 0.5)) * (drMax || 0.85);
   return Lwb / Math.max(1e-6, Math.tan(st));
 }
 
 if (typeof module !== 'undefined') {
   module.exports = { patternPath, pathLocate, pathLook, pathKapMean, pathSpeed, groundRmin,
-                     GP_DS };
+                     GP_DS, steerNewOn, steerGeom, steerAutoDeg, steerMax };
+}
+
+// ---- STEER-2 (A0 27 Dec, the user 22:05: "the easier ground controls"; plans/STEER-DEFAULT-2026-12-27.md) ----------------
+// THE STEERING WHEEL'S ANGLE FROM THE DESIGN, AND LESS OF IT WITH SPEED. Today one constant per gear (62_gen_aero twSteer: a nose
+// wheel 0.35 rad = 20 deg at full pedal, a tail wheel 0.5 rad = 28.6 deg) - the same 20 deg on a 1.65 m Cessna wheelbase as on a
+// big twin, about twice a real 172's pedal-only angle (~10 deg; 30 with a brake or a tow). Under ?steer=new (FLYDIY_STEER 'new':
+// the page's URL, the sim worker's from its init, a gate's env) and ONLY there:
+//   the angle at speed (HIGH) = the garage's spec.gear.steerDeg when set, else steerAutoDeg (never above today's): the pedal-only turn radius is
+//     STEER_K x the span (wingtip room on a taxiway), atan(Lwb / (STEER_K span)), clamped to STEER_CLAMP - a bound on the
+//     formula, never a per-plane figure (C172 10.5 deg, real ~10; Cub 27.6, Scott wheel 25-30: checks, not inputs)
+//   the angle at walking pace (LOW) = today's, or HIGH when larger: every planned corner keeps its authority, the planner reads it
+//   between: up to STEER_V0 the LOW angle; past it tan(d) = max(tan HIGH, tan LOW x STEER_V0 / v) - the full-pedal yaw rate held
+//     flat until HIGH is reached (an angle smoothstep would dip it while accelerating: C172 44 -> 39 deg/s), monotonic, continuous
+// Live (no switch, the default): nothing here is called; every line reads twSteer as it did, bit for bit
+const STEER_K = 0.8, STEER_CLAMP = [6, 35], STEER_V0 = 3;
+const STEER_GEOM = new WeakMap();
+// (node: the env FLYDIY_STEER=new does it for every gate and tool; the page and the worker have no process)
+function steerNewOn() {
+  if (typeof FLYDIY_STEER === 'string') return FLYDIY_STEER === 'new';
+  return typeof process !== 'undefined' && !!process.env && process.env.FLYDIY_STEER === 'new';
+}
+// the wheelbase (groundRmin's: the third wheel to the mains' mean, along the body) and the span (the nodes' extent across)
+function steerGeom(def) {
+  let g = STEER_GEOM.get(def);
+  if (g) return g;
+  const N = def.nodes || [], R = def.refs || {};
+  let Lwb = 0;
+  if (R.mains && R.mains.length && R.tw != null && R.tw >= 0) { const mx = R.mains.reduce((s, i) => s + N[i].p[0], 0) / R.mains.length; Lwb = Math.abs(N[R.tw].p[0] - mx); }
+  let zl = Infinity, zh = -Infinity; for (const n of N) { if (n.p[2] < zl) zl = n.p[2]; if (n.p[2] > zh) zh = n.p[2]; }
+  g = { Lwb, span: zh > zl ? zh - zl : 0 };
+  STEER_GEOM.set(def, g);
+  return g;
+}
+// the computed angle at speed, degrees (no wheelbase or no span: today's)
+function steerAutoDeg(def) {
+  const g = steerGeom(def), today = Math.abs((def.params && def.params.twSteer) || 0.5) * 180 / Math.PI;
+  if (!(g.Lwb > 0.05) || !(g.span > 0.5)) return today;
+  const d = Math.atan(g.Lwb / (STEER_K * g.span)) * 180 / Math.PI;
+  return Math.min(STEER_CLAMP[1], Math.max(STEER_CLAMP[0], d));
+}
+// the full-pedal angle (rad, a magnitude) at ground speed v (m/s)
+function steerMax(def, v) {
+  const today = Math.abs((def.params && def.params.twSteer) || 0.5);
+  const gs = def.spec && def.spec.gear && Number.isFinite(def.spec.gear.steerDeg) && def.spec.gear.steerDeg > 0 ? def.spec.gear.steerDeg : null;
+  // (the computed angle never above today's: a Cub's 30.9 stays 28.6, the Stearman's and the Tiger Moth's too - the rule only
+  // ever calms; the garage's row may set any angle)
+  const hi = gs != null ? gs * Math.PI / 180 : Math.min(today, steerAutoDeg(def) * Math.PI / 180);
+  const lo = Math.max(today, hi);
+  if (!(v > STEER_V0)) return lo;
+  return Math.atan(Math.max(Math.tan(hi), Math.tan(lo) * STEER_V0 / v));
 }

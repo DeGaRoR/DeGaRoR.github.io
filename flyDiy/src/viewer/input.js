@@ -308,6 +308,7 @@
     return { dead: clamp(fin(o.dead, d.dead), 0, 0.5), expo: clamp(fin(o.expo, d.expo), 0, 1),
              sat: clamp(fin(o.sat, d.sat), 0.1, 1), inv: o.inv == null ? d.inv : !!o.inv };
   };
+  const STEER_YAW_DEAD = 0.02;   // STEER-2 (curveFly, below)
   const curveSame = (a, b) => a.dead === b.dead && a.expo === b.expo && a.sat === b.sat && !!a.inv === !!b.inv;
   // the curve on a value in the action's own range (lo..hi): a centred action (lo < 0) about 0, a lever from its lo
   function curveRun(C, a, x) {
@@ -763,6 +764,15 @@
     }
     // HOTAS-3: an action's curve (the player's, else its default), set, reset
     function curveOf(id) { return profile && profile.curves && profile.curves[id] ? Object.assign({}, profile.curves[id]) : curveDefault(id); }
+    // STEER-2 (A0 27 Dec): under ?steer=new the yaw FLIES with a small dead band about the centre on every device (0.02 at least: a
+    // twist grip's or a pedal's rest is never quite zero, and a 0.3 expo alone still answers the first hair of travel). Applied
+    // where the curve runs (curveOf's copy), never written into the player's saved curves - back on live their settings are as
+    // they were; live, curveOf itself, to the bit
+    function curveFly(id) {
+      const C = curveOf(id);
+      if (id === 'yaw' && typeof window !== 'undefined' && window.FLYDIY_STEER === 'new' && !(C.dead >= STEER_YAW_DEAD)) C.dead = STEER_YAW_DEAD;
+      return C;
+    }
     function setCurve(id, c) {
       if (!BY_ID[id]) return false;
       const n = curveClean(Object.assign(curveOf(id), c || {}), id);
@@ -937,7 +947,7 @@
           else if (padOwn !== null) s.out = padOwn;
           else if (kbBind) s.out = s.kb;      // a released key centres; a lever holds
           s.out = clamp(fin(s.out, a.lo), a.lo, a.hi);
-          s.raw = s.out; s.out = curveRun(curveOf(a.id), a, s.out);   // HOTAS-3: the action's curve, every source once
+          s.raw = s.out; s.out = curveRun(curveFly(a.id), a, s.out);   // HOTAS-3: the action's curve, every source once
           s.live = padMoved || (padOwn !== null && s.owner !== 'keyboard');
         } else {
           // button / step: any digital source pressed; an axis on a button
@@ -970,7 +980,7 @@
             // (G2480: the ramp is each button's own - the toe brakes ramp apart from the pair)
             const ramp = a.ramp || { on: 4, off: 6 };
             s.ramp = digital ? Math.min(1, s.ramp + ramp.on * dt) : Math.max(0, s.ramp - ramp.off * dt);
-            const out0 = Math.max(s.ramp, analog), out = curveRun(curveOf(a.id), { lo: 0, hi: 1 }, out0);   // HOTAS-3
+            const out0 = Math.max(s.ramp, analog), out = curveRun(curveFly(a.id), { lo: 0, hi: 1 }, out0);   // HOTAS-3
             s.raw = out0;
             if (digital || analog > 0.05) touchedAt = t;
             if (a.ctl && (digital || analog > 0.05)) flownAt = t;   // G3325: the brakes are flying it too
@@ -1164,7 +1174,7 @@
       val: id => (S[id] ? fin(S[id].out, 0) : 0),
       // HOTAS-3: the curves (the editor's), the uncurved hand (the editor's live dot), the switches' sync
       curve: id => curveOf(id), curveDefault: id => curveDefault(id), setCurve, resetCurve,
-      curveRun: (id, x) => (BY_ID[id] ? curveRun(curveOf(id), BY_ID[id].kind === 'axis' ? BY_ID[id] : { lo: 0, hi: 1 }, x) : x),
+      curveRun: (id, x) => (BY_ID[id] ? curveRun(curveFly(id), BY_ID[id].kind === 'axis' ? BY_ID[id] : { lo: 0, hi: 1 }, x) : x),
       rawVal: id => (S[id] ? fin(S[id].raw, fin(S[id].out, 0)) : 0),
       syncSwitches,
       // (the app asks at a flight's start and a takeover; the frame loop runs it once the flight is live - its fired ends

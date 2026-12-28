@@ -100,6 +100,56 @@ let fails = 0;
 const check = (ok, line, why) => { if (!ok) fails++; console.log((ok ? 'PASS ' : 'FAIL ') + line + (!ok && why ? '  <- ' + why : '')); return ok; };
 
 const PT = require(path.join(T, '_cage_parts.js'));
+// THE WING ENGINE'S BEARER (MOUNT-2, A0's ruling 27 Dec): its post (the nacelle node to its foot) has its section in proportion
+// to the engine past GEN_RULES.mountRefKg a side, PLACED OR FIXED. G3501 scaled only the free list there and left the fixed
+// layouts on the reference tube up to mountHeavyKg (500 kg) - the Twin Otter's PT6 side (~175 kg, a fixed layout) hung on the
+// 59 kg Rotax's 74 mm2, its post at 5x its limit as it settled on its wheels. On ONE layout at a time a heavy engine (the
+// Twin Otter's PT6A-27) against a light one (the Rotax 503, 38 kg, under the reference); the light one keeps the class's own
+// tube (read with the rule switched off: mountHeavyKg 0), never thinner. bearerRows(C) on any core: [ok, line, why] each;
+// --selftest-bearer breaks the built core three ways and each must turn a row red
+function bearerRows(C) {
+  const post = d => { const tg = i => d.nodes[i].tag, b = d.beams.find(b => /^ENG/.test(tg(b.a)) && /^MNT[LR]$/.test(tg(b.b)) || /^MNT[LR]$/.test(tg(b.a)) && /^ENG/.test(tg(b.b))); return b ? b.A : NaN; };
+  const lay = (type, placed) => Object.assign(JSON.parse(JSON.stringify(C.GEN_DEFAULT)), { engines: [0, 1].map(() => Object.assign({ type, place: { dx: 0, dy: 0 }, mount: 'wing', z: 1.8 }, placed ? { unit: 0 } : {})) });
+  const A = (type, placed) => post(C.buildGen(lay(type, placed)));
+  const R = C.GEN_RULES, keep = R.mountHeavyKg;
+  let tP, tF; try { R.mountHeavyKg = 0; tP = A('rotax503_wood', true); tF = A('rotax503_wood', false); } finally { R.mountHeavyKg = keep; }
+  const hP = A('pt6a27_hartzell3', true), lP = A('rotax503_wood', true), hF = A('pt6a27_hartzell3', false), lF = A('rotax503_wood', false);
+  const mm = x => (1e6 * x).toFixed(1);
+  return [
+    [hP > 1.2 * lP && lP > 0, "6 MOUNT-2 (A0 27 Dec): a PLACED wing engine's bearer is as strong as its engine is heavy", 'PT6A-27 ' + mm(hP) + ' / Rotax 503 ' + mm(lP) + ' mm2'],
+    [hF > 1.2 * lF && lF > 0, "6 MOUNT-2 (A0 27 Dec): a FIXED layout's wing engine bearer is as strong as its engine is heavy", 'PT6A-27 ' + mm(hF) + ' / Rotax 503 ' + mm(lF) + ' mm2'],
+    [tP > 0 && tF > 0 && Math.abs(lP - tP) <= 1e-9 * tP && Math.abs(lF - tF) <= 1e-9 * tF, '6 NEG an engine under the reference keeps the class\'s own tube, never thinner (placed and fixed)', 'Rotax 503 placed ' + mm(lP) + ' / tube ' + mm(tP) + ', fixed ' + mm(lF) + ' / tube ' + mm(tF) + ' mm2'],
+  ];
+}
+if (process.argv.includes('--selftest-bearer')) {
+  // the built core with the rule broken: each break must turn a row red; the core as built must be green
+  // a stale built core (its body-sha256 not its src/core's) is NO VERDICT, never a pass: the breaks patch the BUILT text
+  { const FR = require(path.join(T, '_core_fresh.js')).fresh(path.join(T, 'flight_core.js'));
+    if (!FR.judged || !FR.ok) { console.log('GATE ENGUNITS-SELFTEST: NO VERDICT - ' + (FR.judged ? 'tools/flight_core.js is STALE (body-sha256 ' + FR.header + ', its src/core now ' + FR.now + '): run node tools/build.js' : 'tools/flight_core.js cannot be judged (no src/core or build.js beside it)')); process.exit(2); } }
+  const src = fs.readFileSync(path.join(T, 'flight_core.js'), 'utf8');
+  const LINE = 'const bearA = (R.mountHeavyKg > 0 && mSide > (R.mountRefKg || 59)) ? mSide / (R.mountRefKg || 59) : 1;';
+  const BREAKS = [
+    ['the 500 kg exemption put back (the fixed layouts on the tube)', [[LINE, "const bearA = (R.mountHeavyKg > 0 && mSide > (LAYF && S.engLayout === 'free' ? (R.mountRefKg || 59) : R.mountHeavyKg)) ? mSide / (R.mountRefKg || 59) : 1;"]]],
+    ['a bearer that does not grow with the engine', [[LINE, 'const bearA = 1;']]],
+    ['a light engine below the class tube', [[LINE, 'const bearA = R.mountHeavyKg > 0 ? mSide / (R.mountRefKg || 59) : 1;'],
+      ['if (opt && opt.aMul > 1) bm.A *= opt.aMul;', 'if (opt && opt.aMul > 0) bm.A *= opt.aMul;'],
+      ['B(n, ft, \'fus\', false, null, true, bearA > 1 ? { lump: true, aMul: bearA } : { lump: true });', 'B(n, ft, \'fus\', false, null, true, { lump: true, aMul: bearA });']]],
+  ];
+  let bad = 0;
+  const said = (ok, line, why) => { if (!ok) bad++; console.log((ok ? '  ok    ' : '  FAIL  ') + line + (why ? '  <- ' + why : '')); };
+  const asBuilt = bearerRows(require(path.join(T, 'flight_core.js')));
+  said(asBuilt.every(r => r[0]), 'the core as built: every bearer row green', asBuilt.filter(r => !r[0]).map(r => r[1]).join('; '));
+  BREAKS.forEach(([what, subs], k) => {
+    let t = src; for (const [a, b] of subs) { const n = t.split(a).length - 1; if (n !== 1) { said(false, 'break ' + (k + 1) + ' (' + what + ') no longer applies', JSON.stringify(a.slice(0, 60)) + ' found ' + n + 'x'); return; } t = t.replace(a, b); }
+    const f = path.join(os.tmpdir(), 'engunits_bearer_' + process.pid + '_' + k + '.js');
+    fs.writeFileSync(f, t);
+    let rows; try { rows = bearerRows(require(f)); } finally { try { fs.unlinkSync(f); } catch (e) {} }
+    const red = rows.filter(r => !r[0]);
+    said(red.length > 0, 'break ' + (k + 1) + ': ' + what + ' turns a bearer row red', red.length ? red.map(r => r[1].replace(/^6 (MOUNT-2 \(A0 27 Dec\): )?/, '') + ' (' + r[2] + ')').join('; ') : 'every row stayed green');
+  });
+  console.log(bad ? '\nGATE ENGUNITS-SELFTEST: FAIL (' + bad + ')' : '\nGATE ENGUNITS-SELFTEST: PASS');
+  process.exit(bad ? 1 : 0);
+}
 // (a mounting point in words, by its own fields: "Engines 3-4 · wing · puller (mirror)")
 const STACKS = { pull: 'puller', push: 'pusher', both: 'push-pull' };
 const names = P => PT.engUnitsOf(P).map(u => { const n = PT.unitEngines(u), per = u.count || 1, t = [u.mirror ? 'mirror' : '', u.mirror && per > 1 ? per + ' per wing' : ''].filter(Boolean);
@@ -475,10 +525,8 @@ check(!bad1.length, '1 the mapping: ' + MAP.length + ' engMount layouts and row 
     check(/INP\.engTouched\(\) && !Array\.isArray\(sim\.ctl\.eng\)/.test(A) && /add\(\{ k: 'engines'[^\n]*FL_BUILD\.engines\(body\)/.test(A) && !/isBound\('eng'/.test(A), '6 an engine lever under a hand makes the levers; Engines is a page of the flight menu');
     // E3: the levers on the screen and the menu's go through one door
     check(/csEngines\(E, c, put\)/.test(A) && /E = engLever, lever = engLeverSet/.test(A) && /id="csEng"/.test(fs.readFileSync(path.join(T, '..', 'src/viewer/body.html'), 'utf8')), '7 a lever an engine on the flight screen, the same one as the menu\'s'); }
-  // the wing engine's post (nacelle node to its foot): its section in proportion to the engine in the free list, the class's own otherwise
-  const post = d => { const tg = i => d.nodes[i].tag, b = d.beams.find(b => /^ENG/.test(tg(b.a)) && /^MNT[LR]$/.test(tg(b.b)) || /^MNT[LR]$/.test(tg(b.a)) && /^ENG/.test(tg(b.b))); return b ? b.A : NaN; };
-  const pN = post(d1), pO = post(C.buildGen(E([{ mount: 'wing', z: 1.8 }, { mount: 'wing', z: 1.8 }])));
-  check(pN > 1.2 * pO && pO > 0, "6 a placed wing engine's bearer is as strong as its engine is heavy; the fixed layouts keep theirs", (1e6 * pN).toFixed(1) + ' / ' + (1e6 * pO).toFixed(1) + ' mm2');
+  // the wing engine's bearer, placed or fixed (bearerRows above; --selftest-bearer breaks it three ways)
+  for (const [ok, line, why] of bearerRows(C)) check(ok, line + ': ' + why);
   const d3 = C.buildGen(E([{ mount: 'nose' }, { mount: 'wingTop' }]));
   check(d3.params.nEngines === 1, '6 a list with no unit in it is clamped as it always was', say(d3));
 }

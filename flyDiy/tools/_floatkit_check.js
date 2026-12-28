@@ -204,6 +204,32 @@ function loadPanel() {
     ok(to != null && Math.abs(to - s.cage.fltDrop) < 0.06, 'and lowers the same Cub to the same height (' + to + ' m; the birth ' + s.cage.fltDrop + ')');
   }
 
+  // AMPH-FOLLOW (INTAKE item 2): the wheels in the floats follow a catalogue model as its maker sells it; custom keeps the
+  // player's choice; the row folds away what the maker never sold, never the value a card holds
+  console.log('AMPH');
+  {
+    const AM = W.CAGE_FLOAT_AMPH;
+    ok(!!AM && typeof AM.allowed === 'function', 'the float layer publishes its amphibian table (CAGE_FLOAT_AMPH)');
+    const all = NAMES.filter(n => n !== 'custom');
+    const missing = all.filter(n => !AM.table[n]);
+    ok(missing.length === 0, 'every catalogue model says what it is sold as (' + (missing.length ? 'missing: ' + missing.join(', ') : all.length + ' models') + ')');
+    const pick = (name, amph) => { const C = Object.assign({}, PAGE.defaults, { gearFloats: 1, fltAmph: amph, fltPreset: idx(name) }); W.CAGE_FLOAT_APPLY_PRESET(C, name); return C.fltAmph; };
+    ok(pick('Wipline 2100', 0) === 0 && pick('Wipline 2100', 1) === 1 && pick('Wipline 2100', 2) === 1,
+       "a Wipline sold both ways keeps the player's straight / amphibian choice, on Wipline's wheels (0->0, 1->1, EDO style->1)");
+    ok(pick('EDO 2000', 0) === 0 && pick('EDO 2000', 1) === 0 && pick('EDO 2000', 2) === 0, 'the EDO 2000 (straight floats only) takes the wheels off');
+    ok(pick('Wipline 7000', 0) === 1 && pick('Wipline 10000', 0) === 1, "the 7000 and the 10000 (amphibian only) put Wipline's wheels on");
+    ok(pick('EDO 78-28000', 0) === 2 && pick('EDO 78-28000', 1) === 2, "the EDO 78 (the XC-47C's) puts the EDO-style wheels on");
+    const row = (() => { let r = null; const walk = a => a.forEach(x => { if (Array.isArray(x) && x[0] === 'fltAmph') r = x; else if (Array.isArray(x)) walk(x); }); walk([].concat(PAGE.groupsOverride || [], PAGE.groups || [])); return r; })();
+    const oh = row && row[6] && row[6].optHide;
+    ok(typeof oh === 'function', 'the amphibian row folds its options (optHide)');
+    if (oh) {
+      const H = (name, amph) => oh(Object.assign({}, PAGE.defaults, { gearFloats: 1, fltAmph: amph, fltPreset: idx(name) })).map(b => (b ? 'x' : '.')).join('');
+      ok(H('Wipline 2350', 0) === '..x' && H('EDO 2440', 0) === '.xx' && H('Wipline 7000', 1) === 'x.x' && H('custom', 0) === '...',
+         'the row offers what the maker sold: Wipline 2350 ' + H('Wipline 2350', 0) + ', EDO 2440 ' + H('EDO 2440', 0) + ', Wipline 7000 ' + H('Wipline 7000', 1) + ', custom ' + H('custom', 0) + ' (x = folded)');
+      ok(H('Wipline 2350', 2) === '...', "a card saved with EDO-style wheels on a Wipline still shows its own value (" + H('Wipline 2350', 2) + ')');
+    }
+  }
+
   console.log('SAVED');
   {
     const LB = require(path.join(T, '_load_build.js'));

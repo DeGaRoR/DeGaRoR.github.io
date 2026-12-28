@@ -189,9 +189,11 @@ const PROP_DISC = (() => {
 
   function make(THREE, part, bladeMeshes, axis, opt) {
     if (!S.on || !THREE.DataTexture) return null;
-    const blades = bladeMeshes && bladeMeshes.length ? bladeMeshes : bladesOf(part, axis);
+    let blades = bladeMeshes && bladeMeshes.length ? bladeMeshes : bladesOf(part, axis);   // (DISCFREE: let - dispose lets go of them)
     if (!blades.length) return null;
-    const data = bladeData(THREE, part, blades), D = analyse(data, axis, opt);
+    // DISCFREE (WS-695, A0 27 Dec): `data` (the blades rasterised) is kept ONLY while rebake() can be asked for it - while the control
+    // is in LIVE; a control LIVE lets go of forgets it, a disposed one forgets its blades too (they hold the whole model by their parents)
+    let data = bladeData(THREE, part, blades); const D = analyse(data, axis, opt);
     if (!D) return null;
     let fills = { out: D.rgba, in: D.fill(inDials()) }, view = 'out';
     const tex = new THREE.DataTexture(new Uint8Array(D.rgba), D.NT, D.NR, THREE.RGBAFormat);
@@ -248,12 +250,18 @@ const PROP_DISC = (() => {
         return k;
       },
       // the texture again from the same blades, under the dials as they are now (PROP_DISC.rebake())
-      rebake() { const D2 = analyse(data, axis, opt); if (D2) { fills = { out: D2.rgba, in: D2.fill(inDials()) }; tex.image.data.set(fills[view]); tex.needsUpdate = true;
+      rebake() { if (!data) return; const D2 = analyse(data, axis, opt); if (D2) { fills = { out: D2.rgba, in: D2.fill(inDials()) }; tex.image.data.set(fills[view]); tex.needsUpdate = true;
         if (mat.color) mat.color.setScalar(view === 'in' ? S.litIn : 1); mat.roughness = view === 'in' ? S.roughIn : rough0; } },
       get view() { return view; },
-      dispose() { if (mesh.parent) mesh.parent.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); for (const b of blades) b.visible = true; const i = LIVE.indexOf(ctl); if (i >= 0) LIVE.splice(i, 1); },
+      dispose() { if (mesh.parent) mesh.parent.remove(mesh); geo.dispose(); mat.dispose(); tex.dispose(); for (const b of blades) b.visible = true; const i = LIVE.indexOf(ctl); if (i >= 0) LIVE.splice(i, 1);
+        data = null; blades = []; ctl.blades = blades; },   // DISCFREE: nothing of the model it came from is held after this
+      // DISCFREE: LIVE let go of it (16 newer discs) - no rebake can reach it now, so the raster goes; the disc stays with its model
+      forget() { data = null; },
+      held: () => ({ data: !!data, blades: blades.length, live: LIVE.includes(ctl) }),   // (GATE FADES 6)
     };
-    LIVE.push(ctl); if (LIVE.length > 16) LIVE.shift();   // the dials' reach: the discs made last (an aeroplane has one to four)
+    // DISCFREE: the oldest FORGETS, it is not disposed - it may belong to a cached model still on screen (a key's model is built once
+    // and kept: app.js modelCache); a model that is DROPPED disposes its own discs (drop below, from app.js's model swap)
+    LIVE.push(ctl); if (LIVE.length > 16) LIVE.shift().forget();   // the dials' reach: the discs made last (an aeroplane has one to four)
     return ctl;
   }
   const LIVE = [];
@@ -261,7 +269,13 @@ const PROP_DISC = (() => {
   let INSIDE = false;
   const inside = v => { INSIDE = !!v; return INSIDE; };
   const rebake = () => { for (const c of LIVE) c.rebake(); return LIVE.length; };
-  return { S, analyse, make, bladesOf, basis, rebake, inDials, inside };
+  // DISCFREE (WS-695, A0 27 Dec; the 1060's heap: LIVE was the ONE path to 634 MB - every control kept its blades, and by their
+  // parents the whole flown model, until 16 newer discs pushed it out; nothing called dispose): a model that goes disposes its discs
+  // (collected first: dispose takes the disc's mesh out of the tree being walked). Returns how many
+  function drop(root) { const list = []; if (root && root.traverse) root.traverse(o => { if (o.userData && o.userData.disc) list.push(o); });
+    for (const o of list) { const c = o.userData.disc; delete o.userData.disc; if (c && c.dispose) c.dispose(); } return list.length; }
+  const live = () => LIVE.slice();   // (GATE FADES 6)
+  return { S, analyse, make, bladesOf, basis, rebake, inDials, inside, drop, live };
 })();
 if (typeof window !== 'undefined') window.PROP_DISC = PROP_DISC;
 if (typeof module !== 'undefined') module.exports = PROP_DISC;

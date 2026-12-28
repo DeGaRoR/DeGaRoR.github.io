@@ -488,7 +488,7 @@ function makeServos(sim, def, opts) {
       : G.steerP * kS) / kM;
     const kD = (tailUp ? G.steerTailUpD : G.steerD * (trike ? Math.sqrt(kS) : kS)) * kM;
     if (tailUp || !trike) return [kP, kD];
-    const kPb = Math.min(kP, g('steerBW') * TW.Lwb / (Math.max(Vg, 3) * TW.steer));
+    const kPb = Math.min(kP, g('steerBW') * TW.Lwb / (Math.max(Vg, 3) * (TW.steerAt ? TW.steerAt(Vg) : TW.steer)));   // (STEER-2: steerAt under ?steer=new only)
     return [kPb, kD * g('trikeSteerD') * (1 - clamp((c.brake || 0) / 0.1, 0, 1))];
   };
   // G630: THE WINGS-LEVEL LOOP ON THE WHEELS: the bank error with a deadband,
@@ -681,7 +681,8 @@ function makeServos(sim, def, opts) {
         // Cub's wheel broke out 0.5 s into a full-power roll off East Point; the catch set the rudder on the swinging fork,
         // -0.63 -> +0.28 in 0.5 s, and the Cub looped 30 deg at 5.5 m/s; on the heading law the rudder held -0.25 and the pawl
         // dropped back in). Over half throttle the rudder flies the heading
-        if ((c.thr || 0) <= 0.5 && fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0 && Math.abs(fk) < TW.steer * drMax + TW_SCOTT.E) c.dr = clamp(fk / TW.steer, -drMax, drMax);
+        if ((c.thr || 0) <= 0.5 && fade > 0 && fk != null && Math.abs(e) < g('brakeCatchE') && TW.steer > 0) { const st = TW.steerAt ? TW.steerAt(S.Vg) : TW.steer;   // (STEER-2: steerAt under ?steer=new only)
+          if (Math.abs(fk) < st * drMax + TW_SCOTT.E) c.dr = clamp(fk / st, -drMax, drMax); }
       } }
     if (FT.xwBank && F) {
       // AILERON INTO THE WIND (2026-09-08, 43): a bank bias the level-wing

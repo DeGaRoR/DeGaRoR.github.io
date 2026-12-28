@@ -1400,6 +1400,8 @@ if (process.argv.includes('--selftest')) {
       aeroStruct: "the lab's re-derivation flag; `grm` carries the fact",
       aeroGlassD: 'the glazing dials ride the SPEC (aeroGlassSpec), not the ' +
                   'payload — one description, and the flight side reads it',
+      aeroFlip: 'SKINFLIP: the flight side re-derives it from the side the join already carries (sd b, under SKINFLIP); ' +
+                'the tag only tells skinFlipGeo to reverse that mesh\'s winding once',
     };
     const stamped = new Set();
     const re = /userData\.(aero[A-Za-z]+)\s*=/g;

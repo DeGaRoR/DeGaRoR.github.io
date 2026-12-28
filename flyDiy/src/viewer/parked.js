@@ -128,6 +128,10 @@
   // Audit-only: frozen shipped props. Container and manifest signatures must
   // agree, but these fixed assets deliberately bypass the running-build key.
   const STATIC_TRIO = !!(W.location && !/[?&]parktrio=0(?:&|$)/.test(W.location.search || ''));   // DEFAULT (the user, 21 Nov: player bakes deferred); ?parktrio=0 the player-derived props
+  // SKINFLIP (SKIN-PROGRAMS, A0 24 Dec; ?skinflip=0 off, as app.js): the near level draws a back-side skin front-side, its
+  // winding reversed once on a COPY of the shared index - the flown factory's own (GATE FLOWNBAKE 7); the far and baked levels
+  // keep the BackSide material (they draw the record's merged triangles, never reversed)
+  const SKINFLIP = !(W.location && /[?&]skinflip=0(?:&|$)/.test(W.location.search || ''));
   // Matching diagnostic control: retain player props, load the frozen stock
   // packs exactly as the published build did, despite the audit build hash.
   const FROZEN_STOCK = STATIC_TRIO || !!(W.location && /[?&]parkstock=1(?:&|$)/.test(W.location.search || ''));
@@ -794,11 +798,13 @@
     const spec = rec.spec;
     // LINER-BACK (9 Nov): the group's side - the liner (sd 'b') its back always; a lined skin (sd 'f') its front only on
     // the level that draws the cabin (full), two-sided on the levels that leave the cabin out (nothing behind it there)
-    const matFor = function (mn, full) {
+    // flipped (SKINFLIP, levelMeshes only): the liner's mesh has its winding reversed, so its material is FrontSide + flip
+    const matFor = function (mn, full, flipped) {
       const m = mats[mn] || { color: 0x808080 };
-      const ck = mn + (m.sd === 'f' && full ? '|F' : '');
+      const fl = !!(flipped && m.sd === 'b');
+      const ck = mn + (m.sd === 'f' && full ? '|F' : '') + (fl ? '|R' : '');
       if (cache[ck]) return cache[ck];
-      const side = m.sd === 'b' ? THREE.BackSide : m.sd === 'f' && full ? THREE.FrontSide : THREE.DoubleSide;
+      const side = m.sd === 'b' ? (fl ? THREE.FrontSide : THREE.BackSide) : m.sd === 'f' && full ? THREE.FrontSide : THREE.DoubleSide;
       const op = m.opacity !== undefined ? m.opacity : 1;
       if (A && m.fin) {
         if (m.fin === 'glass') {
@@ -814,7 +820,8 @@
           wing: m.wing || 0, tileK: m.tileK, roughK: m.roughK, nrmK: m.nrmK,
           ccK: m.ccK, fieldK: m.fieldK, fieldLK: m.fieldLK, inside: m.inside || 0,
           decals: m.noDec ? 0 : m.noLet ? 0.5 : 1, memF: m.memF || null, metalK: m.metalK || 0,
-          ribM: m.ribM, wearK: m.wearK, wearM: m.wearM, side: side, exactSide: side !== THREE.DoubleSide ? 1 : 0 });
+          ribM: m.ribM, wearK: m.wearK, wearM: m.wearM, side: side, exactSide: side !== THREE.DoubleSide ? 1 : 0,
+          flip: fl ? 1 : 0 });
         return cache[ck] = onBlock(s);
       }
       if (m.panel && rec.panel && rec.panel[m.panel]) return cache[ck] = rec.panel[m.panel];
@@ -878,6 +885,13 @@
     geo.setIndex(new THREE.BufferAttribute(g.idx, 1));
     return geo;
   }
+  // SKINFLIP: the winding reversed once, on a copy of the index (g.idx is the record's own)
+  function flipGeo(THREE, geo) {
+    const a = geo.index.array, b = a.slice();
+    for (let i = 0; i + 2 < b.length; i += 3) { b[i + 1] = a[i + 2]; b[i + 2] = a[i + 1]; }
+    geo.setIndex(new THREE.BufferAttribute(b, 1));
+    return geo;
+  }
   // one level's meshes, over shared geometries (built once per record) and the
   // record's materials; `full` includes the interior and the small parts
   function levelMeshes(THREE, rec, matFor, full) {
@@ -886,8 +900,9 @@
     const add = (k, g, at) => {
       const m = vis.mats[k];
       if (!full && isInterior(m)) return;
-      const geo = geos.get(g) || (geos.set(g, geoOf(THREE, g)), geos.get(g));
-      const mesh = new THREE.Mesh(geo, matFor(k, full));
+      const fl = SKINFLIP && !!(m && m.sd === 'b' && A && m.fin && m.fin !== 'glass');   // SKINFLIP: an aeroskin liner
+      const geo = geos.get(g) || (geos.set(g, fl ? flipGeo(THREE, geoOf(THREE, g)) : geoOf(THREE, g)), geos.get(g));
+      const mesh = new THREE.Mesh(geo, matFor(k, full, fl));
       const clear = isClear(m);
       mesh.renderOrder = clear ? 10 : 0;
       mesh.castShadow = !clear; mesh.receiveShadow = true;

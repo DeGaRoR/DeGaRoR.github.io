@@ -485,6 +485,12 @@ const GATES = [
   // a crosswind circuit, taxis on grass / a rough field / the water / a chop, touchdowns at 1.0 and 1.5 m/s: at most
   // 2/3 of the certified yield) and §7.4's gear rows (the ground loop, the porpoise, the float dig-in). Three at once
   { id: 'DMGGEAR', file: '_dmg_gear_check.js', tier: 'core', weight: 3, wall: 1800 },
+  // STANDYIELD (A0 + the user's demo, 26 Dec: 'no plane may yield or break by standing'): EVERY LISTED PLANE (the player
+  // lists), loaded the game's way, raw and with its certificate stamped: parked 12 s from its spawn and one normal landing
+  // (1.0 m/s at V_S0), zero yields and breaks; its NEG every run (at frame 240 every node 8x its mass: the row must see a plane
+  // overloaded at rest). Brutus-3 shipped five taildraggers yielding at the spawn touchdown and no gate saw it: the damage
+  // gates flew the validated five only (back with the gear-only SPAWN-GRACE, 27 Dec)
+  { id: 'STANDYIELD', file: '_standyield_check.js', tier: 'core', shards: 4, weight: 2, wall: 900 },
   { id: 'GEARFALL', file: '_gear_fall_check.js', tier: 'core', weight: 1, wall: 120 },
   // WILGA-GEAR (futureDesigns/WILGA-GEAR-STUDY-2026-11.md): the trailing-link oleo leg - the researched geometry, the
   // static deflection at gross, a 23.725-style limit drop with no bottoming and the reserve drop, no pogo, the trailing
@@ -669,6 +675,10 @@ const GATES = [
   // G584: the programs - the real three on a fake GL: the depth warm-up is the shadow pass's own set, two
   // boots key and link the same sources, a bake links each program once, the off-scene passes are listed
   { id: 'PROGRAMS', file: '_program_check.js', tier: 'core' },
+  // FORK-LIGHTS lever B (23 Dec): a program whose text reads no light count is keyed without the counts (tools/three_light_key.js
+  // in the vendor three): the light-free zoo links once over two light layouts, the lit ones and the traps again, every text ON = OFF
+  // (?lightkey=0); its selftest's doctored twins go red. Real three on the fake GL, ~3 s
+  { id: 'LIGHTKEY', file: '_lightkey_check.js', tier: 'core' },
   { id: 'CUTFOLD', file: '_cutfold_check.js', tier: 'core' },   // the crash's cut folded into the base program (its copy links nothing), ON by default (perf-lead-20); ?cutfold=0 = the old copy, byte for byte
   // G585: the cover ring's rocks and debris as batches - the same instances, reach and thresholds, a draw per batch
   { id: 'COVER', file: '_cover_check.js', tier: 'core' },   // G585 the batches; G2561 the count truncation (the picture to the pixel); G2563 the grass field (tufts, lengths, colour, tiers)
@@ -688,6 +698,8 @@ const GATES = [
   { id: 'FRAMECOST', file: '_framecost_check.js', tier: 'core', weight: 2, wall: 180 },
   // CABIN-FAR (WS-299): the cabin simplified outside the cockpit; the cockpit view draws what it did (node pages, on and ?cabinfar=0)
   { id: 'CABINFAR', file: '_cabinfar_check.js', tier: 'core', weight: 2, wall: 600 },
+  // GLARE-SEAT (A0 27 Dec, the user's first subject - performance): from the seat, and with the glare off, the glare casts no ray (its pair walked the cabin: +7 ms a cockpit frame); the module in a vm, a mutant, five aeroplanes' pages
+  { id: 'GLARESEAT', file: '_glareseat_check.js', tier: 'core', weight: 2, wall: 900 },
   // WS-299 GAUGECULL: the panel's moving parts under 4 px are not drawn outside the cockpit; the cockpit draws what it did (two node pages, ON and ?gaugecull=0, compared)
   { id: 'GAUGECULL', file: '_gaugecull_check.js', tier: 'core', weight: 2, wall: 600 },
   { id: 'ROUNDTRIP', file: '_roundtrip_check.js', tier: 'core', wall: 800 },
@@ -779,6 +791,7 @@ const GATES = [
   { id: 'SHADOWSKY', file: '_shadowsky_check.js', tier: 'core' },   // A2-SHADOW-SKY G650-G655: the PCF bias under the reversed buffer + a still kernel, the craft's shadow at any height, the mirror's clip, cloud sync, the cover pass, the pause
   { id: 'LOOKS', file: '_looks_check.js', tier: 'core' },   // B4a-LOOKS G750-G754: the patch's border (tuck + ring sink), the drawn lakes (filled / coastal), the sea's cut + grid + mouths, the texture libraries after a failed map, the cover ring's water
   { id: 'RWYKIT', file: '_rwykit_check.js', tier: 'core' },   // WS-138: the runway kit - the sock's model and its response to the wind, the pools' budget; (steps 3-5) the approach aids by the eye, the kit by class, the editor's rows
+  { id: 'TURNPAD', file: '_turnpad_check.js', argv: ['--selftest'], tier: 'core', wall: 900 },   // b18 + b19 (the user 26 Dec): HOME 13/31's turning areas round and level with their ends; the Cub and the C172 taxied straight off each pad along five radials, to 40 m past the edge: no tip, no damage
   { id: 'RWYLIGHTS', file: '_rwylights_check.js', tier: 'core' },   // POLISH-1 G1066: no elevated runway light on another strip or a pavement (Jolene, the procedural world); G1415: the WWII-style fitting (elevated + flush in one geometry), the glow layer's law, one fixture + one glow draw a strip
   { id: 'LAKEBED', file: '_lakebed_check.js', tier: 'core' },   // LAKE-HOLES G1335-G1339: no lake edge has a gap - the ground is not cut under a lake (no lake discard, one far material), the bed carved under every drawn lake's water, continuous across every line, the physics' water over it
   // the external asset store (2026-09-01): referenced == present both ways,
@@ -886,6 +899,9 @@ const GATES = [
   // G1445 (GARAGE-INSTANT): a drag's previews end on the plain build's aeroplane (the page in node, the Cub and the
   // metal Cessna, twelve rows: a kept sheet's layer rows, the cage's deformed rows, the sheet's detail rows)
   { id: 'INSTANT', file: '_instant_check.js', tier: 'core', wall: 1400 },   // WS-554 A: + thrX, stickX (two rows, ~2 x 55 s)   // G2228: measured ALONE 13 Oct 1 078 s (the Cub 404 s: boot 89 + 13 rows ~20 s; the metal 674 s: boot 108 + 13 rows ~36 s) - no slow row, the old 480 was stale
+  // DRAGPAUSE (A0 + Perf Lead 27 Dec, ASTRA-SLIDER run 1): no whole build under a held hand; the exact aeroplane on release, on
+  // CAGE_UI.settle() (save / slot load / flight capture), after an undo; ?dragpause=1 the old pause (the Cessna, roof y)
+  { id: 'DRAGPAUSE', file: '_dragpause_check.js', argv: ['--selftest'], tier: 'core', wall: 300 },
   // PERF-SLIDERS (23 Nov): GATE INSTANT's check where the Cub and the metal Cessna cannot see - a twin with its engines and
   // its retracting gear on the wing (the DC-3-alike: its wing span's release left the engines' layer one build behind)
   // a hull with a pylon engine (the Super Petrel) and the Cub; six rows each, the main gear's station along the fuselage
@@ -925,6 +941,9 @@ const GATES = [
   // the roll-out; the idle garage uploads no more skin than before
   { id: 'WALKSKIP', file: '_walkskip_check.js', tier: 'full', weight: 2, wall: 900 },   // ?mwfix=1 (PERF-LEAD 15 Dec): the standing scenery out of the matrix walk; doors, trams, LOD swaps, late parts, a broken plane as before (node page)
   { id: 'POSEHIDDEN', file: '_posehidden_check.js', tier: 'full', wall: 300 },   // FULL since 8 Dec (the user's yes, REDS' passing-gates audit): 5.6 min a core run for a narrow check; the nightly --all runs it
+  // WS-596 (A0 25 Dec): THE SKIN'S POSE TOLERANCE NEVER SHOWS - three node pages in lockstep (the game, ?posetol=0, the tolerance
+  // widened x30 as the negative control) over a taxi, an orbit -> cockpit switch, a pause, photo mode and a hard landing
+  { id: 'POSETOL', file: '_posetol_check.js', tier: 'full', wall: 1200 },
   // THE CONTROL HARDWARE (G241): every control surface's nose turns INSIDE
   // its cove instead of through the wing — measured off the emitted vertices,
   // station by station, which is the clearance at every deflection because a
@@ -1191,6 +1210,11 @@ const GATES = [
   // ENGUNITS E0 (CONFIG-GENERIC-STUDY v3): the engine units are a list (derived, never written in E0) and every official
   // card's spec is byte-identical to master's with E0's three layers at the base (the game's load chain, A/B)
   { id: 'ENGUNITS', file: '_engunits_check.js', tier: 'core', wall: 900 },
+  // ENGUNITS-SELFTEST (MOUNT-2, A0 + REDS 27 Dec): the wing engine's bearer rows (check 6) proven able to go red - the BUILT core
+  // broken three ways (G3501's 500 kg exemption back, a bearer that does not grow, a light engine under the class tube),
+  // each must turn a row red, the core as built all green. A stale tools/flight_core.js (its body-sha256 not its src/core's)
+  // is NO VERDICT, never a pass (REALBAND's trap). ~10 s
+  { id: 'ENGUNITS-SELFTEST', file: '_engunits_check.js', argv: ['--selftest-bearer'], tier: 'core', wall: 120 },
   // ENGUNITS E1m: every leg of an engine mount the garage draws ends on the structure the flown frame hangs that engine on
   { id: 'MOUNTMATCH', file: '_mountmatch_check.js', tier: 'core', wall: 600 },
   // ENGUNITS E3: the cockpit's levers and dials, the lever keys and the engine voices for any number of engines; up to four = the
@@ -1321,6 +1345,10 @@ const GATES = [
   // G614: the premises' composed ground as an A h + B lattice (opt-in) against the analytic path, the ceiling over
   // it, and the surface / exclude cell indexes against the scans they replaced; ~40 s
   { id: 'PREMRASTER', file: '_premraster_check.js', tier: 'core' },
+  // STEER-2 (A0 27 Dec, the user: the easier ground controls): ?steer=new - the steering wheel's angle from the design, less of it with speed;
+  // the rule against the table, the curve, the garage row, live to the bit (shard 0) and the autopilot from HOME's stand live vs new,
+  // one aeroplane a shard (~14 min each); shardAlone (steer3-1, 28 Dec: --jobs=1 ran it whole, 4 flights, cut at 1800 s)
+  { id: 'STEERNEW', file: '_steernew_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 900 },
   { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the

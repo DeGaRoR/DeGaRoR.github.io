@@ -200,10 +200,14 @@ const stand = cfg => { L.set(cfg || null); L.standNow(); return L.items(); };
   stand(null);                                         // the base, no house landed yet
   const s1 = L.stats.stands, a1 = L.stats.adds;
   const run = () => { for (let i = 0; i < 60; i++) L.tick(); };
+  const pa0 = L.stats.packAppends || 0;
   for (const [id, h] of all) { LANDED.set(id, h); L.built(); run(); }
-  const inc = L.items();
+  const inc = L.items(), incCells = JSON.stringify(L.packCells());
   verdict(L.stats.stands === s1 && L.stats.adds - a1 === all.length && JSON.stringify(inc) === JSON.stringify(full),
     'houses landing one at a time: ' + (L.stats.adds - a1) + ' parts stood, no whole stand (' + (L.stats.stands - s1) + '), the whole stand\'s items (' + inc.length + ' vs ' + full.length + ')');
+  // WS-632: each landing APPENDED its part (no whole re-pack), and the cells are the whole pack's, key, reach and indices
+  { const pa = (L.stats.packAppends || 0) - pa0; L.standNow(); const wholeCells = JSON.stringify(L.packCells());
+    verdict(pa === all.length && incCells === wholeCells, 'WS-632: ' + pa + ' landings appended to the pack (of ' + all.length + '), the cells the whole pack\'s (' + (incCells === wholeCells ? 'same' : 'DIFFER') + ')'); }
   LANDED.delete('h2'); L.built(); run();
   const less = L.items(), m = new Map(all.filter(([id]) => id !== 'h2'));
   host.houses = () => m; const ref = stand(null);

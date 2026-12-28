@@ -1,5 +1,5 @@
 job savecyc-1-5 (from * A0 REDS; WORKER-8, node only, own container, no helper)
-start 2026-12-28T13:41:14Z; nproc 4; node v22.24.0
+start 2026-12-28T04:04:35Z; nproc 4; node v22.24.0
 ref claude/ci-input-savecyc-1 3a17143c9effd78d817a7c8406c3846091eab51e; HEAD 3a17143c9effd78d817a7c8406c3846091eab51e
 cmd (from flyDiy/): bash ci_input/savecyc/job.sh ../ci/savecyc-1-5/res 5 6
-W8: the first run of this shard (from 04:04Z) was PAUSED at 06:38Z after 15 of 17 cards for A0's priority jobs and the release count (pushed @ 3005ebe70, kept under paused_run_0404Z/); job.sh has no resume point, so this run starts again from card 1
+PAUSED 2026-12-28T06:38:28Z after 15 cards (A0)

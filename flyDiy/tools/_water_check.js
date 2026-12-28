@@ -352,6 +352,18 @@ console.log('\n3. THE LAWS');
           && /const kids = once && MIR\.flat && MIR_FL\.length \? scene\.children : null, n0 = MIR_FL\.length; if \(kids\) \{ scene\.children = MIR_FL; MIR\.flatN\+\+; \}/.test(mp5)
           && /try \{ renderer\.render\(scene, mc\); \} finally \{ if \(kids\) mirrorUnflat\(scene, kids, n0\);/.test(mp5),
           'mirror flat list: ON by default (?mirflat=0 = before); the walk visits what traverseVisible visits (' + seen.length + ' nodes, same order) and lists ' + list.join(' ') + ' (a culled mesh gives way to its child, a light / an LOD / a renderOrder group whole, a hidden subtree skipped); the capture draws from it under MATRIX ONCE and the scene gets its children back in the finally (an add during the draw kept)'); }
+      // HULL-WALK (A0 27 Dec): the capture walks the aeroplane only when the scene is not already held - app.js MATONCE walks the world once, after the
+      // writers, right before WATER.mirrorRender, and nothing between that walk and the capture's draw moves the aeroplane (no write to it in mirrorRender)
+      { const mp6 = w.slice(w.indexOf('function mirrorRender('), w.indexOf('function obliqueClip(')), app = src('src/viewer/app.js');
+        const hold = app.indexOf('if (!inGarage) matOnceHold(scene, true);'), call = app.indexOf('WATER.mirrorRender(THREE, renderer, scene, camera,', hold);
+        const between = hold >= 0 && call > hold ? app.slice(hold, call) : '';
+        const pre = mp6.slice(0, mp6.indexOf('const mwa = scene.matrixWorldAutoUpdate, once = MIR.matOnce && MIR.cull;'));
+        verdict(W.mirror.craftWalk === false && /MIR\.craftWalk = \/\[\?&\]mirwalk=1\(\?:&\|\$\)\/\.test\(S\);/.test(w)
+          && /if \(once\) \{ if \(mwa \|\| MIR\.craftWalk\) for \(const c of scene\.children\) if \(\/\^craft\/\.test\(c\.name \|\| ''\)\) c\.updateMatrixWorld\(true\); scene\.matrixWorldAutoUpdate = false; \}/.test(mp6)
+          && /function matOnceHold\(S, walk\) \{[^]*?if \(walk\) \{ S\.updateMatrixWorld\(\); MAT1\.walks\+\+; \}[^]*?S\.matrixWorldAutoUpdate = false;/.test(app)
+          && between.length > 0 && between.length < 8000 && !/craft[A-Za-z]*\.(position|quaternion|rotation|scale|matrix)\b|updateMatrixWorld|matOnceRelease/.test(between)
+          && pre.length > 0 && !/craft|updateMatrixWorld\(/.test(pre.replace(/(mc|sky|cq)\.updateMatrixWorld\(true\)/g, '')),
+          'hull-walk: the capture skips its walk of the aeroplane when the scene comes in held (MATONCE walked it after the writers, ' + between.length + ' chars before the capture, no write to the aeroplane there or in mirrorRender before the draw) - the same matrices; a scene that walks itself still walks it; ?mirwalk=1 = before'); }
       // MIRROR CUT (WS-575, A0 24 Dec; Perf Lead: the mirror at 15-22 ms CPU a frame on the 3080, Cessna floats taxiing; the mirror stays every frame): a LOOK CHANGE,
       // ON BY DEFAULT (THE USER, 25 Dec 00:1x: 'get rid of the plant\'s reflections for now, behind an option in the UI ... priority to smoothness'). ?mircut=1: the small things (animals, life drums, buoys, poles, prop instances, contact blobs, runway lights), the cover
       // ring and the grass, anything under cutPx and the aeroplane's parts under cutCraftPx out of the capture; ?mircut=2 keeps the cover and the grass (= the menu's

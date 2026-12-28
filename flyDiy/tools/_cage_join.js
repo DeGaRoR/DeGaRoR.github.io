@@ -663,6 +663,9 @@ function cageJoinSpec(P, M, T) {
       const mode = sv === 2 ? 'lock' : sv === 3 ? 'fixed' : sv === 4 ? 'skid' : null;
       if (mode) spec.gear.twMode = mode; else delete spec.gear.twMode;
       delete spec.gear.twSwivel; }
+    // STEER-2: the steering angle by hand (the row s2SteerDeg, ?steer=new only): absent = computed (39_ground_path steerAutoDeg),
+    // no key - every card as it was, to the bit
+    if (P.s2SteerDeg != null && Number.isFinite(+P.s2SteerDeg) && +P.s2SteerDeg > 0) spec.gear.steerDeg = +P.s2SteerDeg; else delete spec.gear.steerDeg;
     // WS-237 (the user, 6 Dec: "the number of leaves ... working in physics too for the Tailwheel"): THE LEAF PACK - the
     // third wheel's leaf count reaches the frame (gear.twLeaves: k and c x n on the tail spring) when it is the tailwheel
     // spring (s2Leg 3, not the PC-6 oleo strut: twOleo) and more than one leaf; one leaf, no key - as every build flew
@@ -2696,7 +2699,9 @@ if (typeof window !== 'undefined' && window.CAGE_UI_LAZY) (() => {
     const mount = joinMount();
     if (!mount) return null;
     // R5 (2a): a release's detail layers still waiting for their own tasks are built now - the snapshot is the whole aeroplane
-    try { const U = window.CAGE_UI; if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
+    // (DRAGPAUSE: first a held drag's owed build and a release waiting for its frame - CAGE_UI.settle; then CAGE_UI.sliceFlush as
+    // before, through the public door: GATE FLYPOSE's harness parks the beacon's rotor on it, and a flush with nothing left is free)
+    try { const U = window.CAGE_UI; if (U && typeof U.settle === 'function') U.settle(); if (U && typeof U.sliceFlush === 'function') U.sliceFlush(); } catch (e) {}
     // FLY-POSE (23 Dec 2026): the crew in its dressed pose, not the idle clip's moment (_cage_char.js restPose says why).
     // OFF: ?flypose=0 or sessionStorage 'flydiy.flypose' = '0'. GATE FLYPOSE
     try { const C = window.CAGE_CHAR; if (C && typeof C.restPose === 'function' && flyPoseOn()) SNAP_POSE.n = C.restPose(); } catch (e) {}

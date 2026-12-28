@@ -249,7 +249,8 @@
       memF: m.memF || null,
       metalK: m.metalK || 0,
       ribM: m.ribM, wearK: m.wearK, wearM: m.wearM,
-      side: THREE.DoubleSide, exactSide: 0 };   // (the fold: two-sided; a lined bucket (sd) never bakes)
+      side: THREE.DoubleSide, exactSide: 0,
+      flip: 0 };   // (the fold: two-sided; a lined bucket (sd) never bakes, so never a flipped one - SKINFLIP)
   }
   function hookOf(m) {
     if (Object.prototype.hasOwnProperty.call(m, 'onBeforeCompile')) return m.onBeforeCompile;

@@ -1251,7 +1251,7 @@ const CAGE_PARTS = [
              fore: 's2Z', out: 's2X', up: 's2Drop', at: 'station 2' },
     groups: [
       ['station', ['s2On', 's2Z', 's2X', 's2Leg', 's2Drop', 's2AxZ', 's2Root', 's2Anchor', 's2Brake',
-                   's2Steer', 's2Sink', 's2Nose']],
+                   's2Steer', ...(((typeof window !== 'undefined' && window.FLYDIY_STEER === 'new') || (typeof location !== 'undefined' && /[?&]steer=new(&|$)/.test(location.search || ''))) ? ['s2SteerDeg'] : []), 's2Sink', 's2Nose']],   // (STEER-2: the row under ?steer=new only, _cage_gear)
       ['fairing', ['s2Fair', 's2FairSkirt', 's2FairTail', 's2FairRake',
                    's2FairW', 's2FairNose', 's2FairH', 's2FairStyle', 's2FairKick', 's2LegFair', 's2LegFairTo']],
       ['blade', ['s2_beamAng', 's2_beamW', 's2_beamT', 's2_beamTaper',
@@ -1352,7 +1352,7 @@ const CAGE_PARTS = [
              high: 'dashLip', at: 'off the windscreen base' },
     groups: [
       ['dashboard', ['intDash', 'instPod', 'dashHood', 'dashBack', 'dashLip', 'dashDepth',
-                     'dashCrown', 'dashStyle', 'dashLegs']],
+                     'dashCrown', 'dashCrownS', 'dashStyle', 'dashLegs']],
       ['crease', ['dashCrease'], EXPERT],
     ] },
 

@@ -222,6 +222,11 @@ function makeSim(def, world) {
   // WS-068: a rod boom's frame turns with its box (genAttFrame); null - every other build - is the old frame, every byte
   const ATT = genAttFrame(def), ATTB = new Array(9);
   const P_ = def.params;
+  // STEER-2: under ?steer=new (FLYDIY_STEER at the sim's making: the page's URL, the worker's init, a gate's env) the third
+  // wheel turns by steerMax(def, ground speed) x the pedal (39_ground_path), the angle read once a frame (step); live, every
+  // line reads P_.twSteer exactly as before (the ternaries below take that branch, bit for bit)
+  const STEER_NEW = typeof steerNewOn === 'function' && steerNewOn();
+  let twEff = P_.twSteer;
   const PP = POWERPLANTS[P_.powerplant];
   // The PROP may be the aeroplane's own rather than the powerplant's: a GARAGE
   // build chooses its disc, and every prop number below is then synthesised from
@@ -1688,6 +1693,32 @@ function makeSim(def, world) {
   // cost 4-8 % of the step on the Cub and the metal Cessna; armed by the frame it costs nothing measurable.
   let armed = false, scrape = false;
   const ARM_FRAC = 0.5;
+  // SPAWN-GRACE (26 Dec, the live standing yields: GATE STANDYIELD, the user's demo - "landings are the most likely to
+  // deform something", the DC-3's tail wheel sunk): A PARKED SPAWN IS NOT A LANDING. reset() stands the airframe on its
+  // DRAWN, undeflected gear (the wheels' contact radii carry their static share, G661; the legs, the bungees and the
+  // tail-wheel fittings do not), so the first second is the airframe falling into its own springs from rest - an undamped
+  // step that overshoots towards twice the static load - and the certificate's gear joints (DMG-D2b: they give just past
+  // their limit, by design) yielded under that artefact on every stamped taildragger, the yield then holding the slow
+  // damage mode on for good. A real parked aeroplane sits at rest on deflected gear; a normal landing from that rest
+  // yields nothing (STANDYIELD's own landing row). So after a reset with no drop, the LOAD ALONE does not arm the yield
+  // until the airframe has settled (every node under 0.05 m/s, from the 6th frame), or the aeroplane (its centre of
+  // mass) moves past 1.5 m/s (a take-off roll, a hit, a start in the air: the grace ends at once), or anything pushes it
+  // from outside (sim.impulse: the tow, the winch - at once), or the pilot asks for power (the throttle past 5 %: brakes
+  // and thrust on a slope, a run-up - at once), or 3 s have passed. A load that stays (a plane that cannot stand) arms
+  // the moment it has settled: the grace hides the fall into the springs, never a real one. Every other arm (an
+  // obstacle, a scrape, the probe, a yield already, the water) arms as ever; the clusters' cuts past half their limit
+  // are a load too and wait with the members (a cut AT its limit parts on any frame, armed or not). An aeroplane that
+  // does not yield at its spawn flies exactly as before
+  const SPAWN_GRACE_F = 180;
+  let spawnGrace = 0, spawnGraceF = 0;
+  // GEAR-ONLY (27 Dec, FLEX on Brutus-4: the soft shell's 13 m cantilever 39.4 % -> 5.8 %, 'built to fold' no longer folding):
+  // THE GRACE HOLDS THE GEAR ONLY - the aeroplane's weight coming onto its own undeflected gear, the artefact it is for. Every
+  // other member arms and yields from frame 0 as ever: a soft shell that cannot carry itself crumbles at its spawn (the user
+  // 12 Nov: 'it should crumble'), and a load in the first 3 s that is not the settling (Astra, 26 Dec) bends what it bends.
+  // The airframe's own yield or dent no longer ends the grace (they are the plane, not an outside load); the outside arms -
+  // the probe, a trunk, an obstacle, a scrape, the water, sim.impulse, the throttle, the centre of mass moving - end it
+  // as before. graceG: this frame the grace holds the gear (armFrame's load pass skips it, beamYield is not called on it)
+  let graceG = false;
   // THE WATER (G1470 x GEAR-WATER 2, A0): the water reaches the frame as the ground does - forces on the nodes (the floats'
   // panels; the wet body's slam, buoyancy and drag where 32_hydro.js has wetBuild) - so the beams yield and break on
   // the same path. Its push counts in the impact's g (the sum of f across the hydro pass: O(n) a substep, on a frame
@@ -1705,10 +1736,25 @@ function makeSim(def, world) {
     return vy / totalM < -0.5;
   }
   function armFrame() {
-    armed = false;
+    armed = false; graceG = false;
     if (!DMG_ON) return;
-    if (PEAK || _prN || _obstRecs.length || scrape || DMG.yields || DMG.dents || clArm || waterDynamic()) { armed = true; scrape = false; DMG.armedN++; return; }
+    const armX = PEAK || _prN || _obstRecs.length || scrape || waterDynamic();   // from outside: ends the grace
+    if (spawnGrace > 0) {                        // SPAWN-GRACE: settling onto the drawn gear - the gear's load alone arms nothing
+      // (the plane MOVING is its centre of mass: the drop rings single nodes past 1.5 m/s - the DC-3's wing node 1.51 at
+      // frame 7, the Carbon Cub's tail wheel 1.55, the Cessna STOL's fin 1.73 - the very fall the grace is for; settled is
+      // every node)
+      if (armX) spawnGrace = 0;
+      else {
+        let v2 = 0, mx = 0, my = 0, mz = 0, mt = 0;
+        for (let i = 0; i < n; i++) { const s2 = v[i*3] * v[i*3] + v[i*3+1] * v[i*3+1] + v[i*3+2] * v[i*3+2]; if (s2 > v2) v2 = s2; mx += m[i] * v[i*3]; my += m[i] * v[i*3+1]; mz += m[i] * v[i*3+2]; mt += m[i]; }
+        const vc2 = mt > 0 ? (mx * mx + my * my + mz * mz) / (mt * mt) : 0;
+        spawnGraceF++;
+        if (ctl.thr > 0.05 || vc2 > 2.25 || (spawnGraceF >= 6 && v2 < 0.0025)) spawnGrace = 0; else { spawnGrace--; graceG = true; }
+      }
+    }
+    if (armX || DMG.yields || DMG.dents || clArm) { armed = true; scrape = false; DMG.armedN++; return; }
     for (let bi = 0; bi < nb; bi++) {
+      if (graceG && gearB[bi]) continue;         // GEAR-ONLY: the gear waits for the settling
       const b = beams[bi], a3 = b.a * 3, b3 = b.b * 3;
       const Fs = b.k * (hyp3(p[b3] - p[a3], p[b3+1] - p[a3+1], p[b3+2] - p[a3+2]) - b.L0);
       if (Fs > ARM_FRAC * FY[bi] || -Fs > ARM_FRAC * FC[bi]) { armed = true; DMG.armedN++; break; }
@@ -1860,7 +1906,7 @@ function makeSim(def, world) {
     skiSoft = SO !== undefined;
     const dS = gy + c.hS - p[i3+1], dT = c.kind === 'plain' ? -1 : gy + c.hT - p[i3+1];   // (the wheel pass's own arithmetic: a tyre element is its wheel, bit for bit)
     let hx = -xAft[0], hz = -xAft[2];
-    if (c.third) { const s = P_.twSteer * ctl.dr, cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
+    if (c.third) { const s = (STEER_NEW ? twEff : P_.twSteer) * ctl.dr, cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
                    const nx = hx*cs - hz*sn_, nz = hx*sn_ + hz*cs; hx = nx; hz = nz; }
     const hL = hyp2(hx, hz) || 1e-9; hx /= hL; hz /= hL;
     const lx = -hz, lz = hx, vr_ = v[i3]*hx + v[i3+2]*hz, vl = v[i3]*lx + v[i3+2]*lz;
@@ -3192,6 +3238,7 @@ function makeSim(def, world) {
   }
 
   function reset(drop = 0) {
+    spawnGrace = drop ? 0 : SPAWN_GRACE_F; spawnGraceF = 0;   // SPAWN-GRACE: a parked spawn settles first (a drop test is a drop)
     PFO.netF = 0; PFO.mErr = 0;
     if (TWL) twReset();                              // G3800: the tail contact steered (or pinned) again, centred
     if (WB) HYDRO.wetReset(WB);                     // G1384.3: a fresh aeroplane is dry and whole
@@ -4984,7 +5031,7 @@ function makeSim(def, world) {
       const L = hyp3(dx, dy, dz) || 1e-9;
       dx/=L; dy/=L; dz/=L;
       // G1470: past its yield the member takes a set (beamYield moves L0), past its ultimate it breaks (k, c -> 0)
-      if (armed) { const Fs = b.k * (L - b.L0); if (Fs > FY[bi] || -Fs > FC[bi]) beamYield(bi, L, Fs); }
+      if (armed && !(graceG && gearB[bi])) { const Fs = b.k * (L - b.L0); if (Fs > FY[bi] || -Fs > FC[bi]) beamYield(bi, L, Fs); }
       const vrel = (v[b3]-v[a3])*dx + (v[b3+1]-v[a3+1])*dy + (v[b3+2]-v[a3+2])*dz;
       b.strain = (L - b.L0) / b.L0 * b.sK;
       // G185: a WIRE carries tension only — slack, it is not there (no
@@ -5005,7 +5052,7 @@ function makeSim(def, world) {
     // WS-076: the drawn fork of a tail wheel OFF the ground (twLine runs only on a contact) is its arm's, the springs'
     // (a readout: out.twAng only - the drawing reads it in every state, app.js twDrawnAng)
     if (TWL !== null) for (let q = 0; q < (TW2 >= 0 ? 2 : 1); q++) {
-      if (TWL.on[q] === 0 && TWL.st[q] === 0 && TWL.rl[q] === 0) out.twAng[q] = P_.twSteer * ctl.dr;
+      if (TWL.on[q] === 0 && TWL.st[q] === 0 && TWL.rl[q] === 0) out.twAng[q] = (STEER_NEW ? twEff : P_.twSteer) * ctl.dr;
       TWL.on[q] = 0;
     }
     for (let i = 0; i < n; i++) {
@@ -5085,7 +5132,7 @@ function makeSim(def, world) {
         let hx = -xAft[0], hz = -xAft[2];
         if (isTW) {
           // measured: matches nose-left convention (G3800: a taildragger's tail contact flies its law, twLine)
-          const s = TWL ? twLine(twQ, i3, hx, hz, P_.twSteer * ctl.dr, Fn, iCnT > 0 ? 1 / iCnT : TYRE_CN.tailwheel, dt) : P_.twSteer * ctl.dr;
+          const s = TWL ? twLine(twQ, i3, hx, hz, (STEER_NEW ? twEff : P_.twSteer) * ctl.dr, Fn, iCnT > 0 ? 1 / iCnT : TYRE_CN.tailwheel, dt) : (STEER_NEW ? twEff : P_.twSteer) * ctl.dr;
           const cs = CORE_MATH.cos(s), sn_ = CORE_MATH.sin(s);
           const nx = hx*cs - hz*sn_, nz = hx*sn_ + hz*cs;
           hx = nx; hz = nz;
@@ -5354,6 +5401,7 @@ function makeSim(def, world) {
     // velocity now (stats().bad, the flight's 'sim-diverged'), the frame still returning as before
     if (!(sub > 0) && !VG.fault) VG.fault = { why: 'substeps', node: -1, v: NaN, t: simT };
     const dt = dtFrame / sub;
+    if (STEER_NEW) { const cv = cgVel(); twEff = Math.sign(P_.twSteer || 0.5) * steerMax(def, Math.hypot(cv[0], cv[2])); }   // STEER-2 (new only)
     if (softLive) { out.softZ = 0; out.softF = 0; SOFTW[0] = SOFTW[1] = SOFTW[2] = SOFTW[3] = 0; softLive = false; }   // SNOW-MUD: the soft layer's readouts (out.softZ / softF) are the frame's
     if (GR !== null) gearStep(dtFrame);              // RETRACT-1: the gear moves once a frame
     if (SKI !== null) skiStep(dtFrame);              // SKIS: the wheel-ski's selector and the skis' pitch
@@ -5521,7 +5569,7 @@ function makeSim(def, world) {
     for (let i = 0; i < n; i++) if (!isFinite(p[i*3+1])) bad = true;
     return { smax, bad: bad || !!VG.fault };   // G1801: a node past the velocity guard is a sim fault too
   }
-  function impulse(i, ix, iy, iz) { v[i*3]+=ix/m[i]; v[i*3+1]+=iy/m[i]; v[i*3+2]+=iz/m[i]; }
+  function impulse(i, ix, iy, iz) { spawnGrace = 0; v[i*3]+=ix/m[i]; v[i*3+1]+=iy/m[i]; v[i*3+2]+=iz/m[i]; }
   function wheelsOnGround() {
     let c = 0;
     // H4 (G393): ON THE WATER the floats are the contacts — each wet float

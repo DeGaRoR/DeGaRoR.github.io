@@ -626,7 +626,9 @@ const PLANES = {
   // survive a load), 'standard' seats, the 'full' trim (a 172 as delivered), V2-172. No generator change yet (Part 2)
   c172v2f:  { listRow: null, branch: 'claude/cessna-final', label: 'Cessna 172 V2-172 on Wipline 2350 floats (draft)', short: 'V2-172 floats', file: 'builds/cessna172r_floats_2026-11-08.json', ref: 'c172f', water: true,
               note: 'CESSNA-FINAL step 4 (draft): the land V2 + the G3390 float rows, the float system at Wipaire\'s 138 kg; flapless at gross (CG 45 % MAC) until A1' },
-  c172v2:   { listRow: 50, label: 'Cessna 172 V2-172 (land, build rows)', short: 'Cessna 172 V2-172', file: 'builds/cessna172r_2026-11-08.json', ref: 'c172r',
+  // T-RUEX (27 Dec, A0's (A)): list:50 is the user's own card of 26 Dec - the user 26 Dec, relayed by A0 27 Dec: "replace our truex with this one", "I have only changed the looks ... not necessary to fully recertification" -
+  // so the tested Cessna is that file; the 8 Nov file stays for the tools that read it (plane_lists: a hidden test copy)
+  c172v2:   { listRow: 50, label: 'Cessna 172 V2-172 (land, build rows)', short: 'Cessna 172 V2-172', file: 'builds/cessna172r_2026-12-26.json', ref: 'c172r',
               note: 'CESSNA-FINAL step 2: the corrected 172 on build rows only; the empty CG still aft (the aluminium generator\'s A1)' },
 };
 

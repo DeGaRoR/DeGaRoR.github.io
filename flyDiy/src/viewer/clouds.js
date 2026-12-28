@@ -57,6 +57,7 @@ var CLOUDS = (function () {
               erodeK: 1, covGain: 1, calCover: 1, ambDepth: 0.12 };
   const NB = 128, ND = 64;                 // the base and detail noise sides (the shadow tile's side is ATMO.AP.TILE)
   let renderer = null, ready = false, noiseRT = null, detailRT = null, bakeAt = 0, bakeMat = null, fsScene = null, fsCam = null, quad = null;
+  const uSkip = { value: 0 }, uSkipM = { value: null }, uSkipN = { value: null };   // CLOUD-SKIP (cloudSkipMask)
   let map = null, mapKey = '', weatherTex = null, rt = null, rtPool = null, rtW = 0, rtH = 0, marchMat = null, compMat = null, compMesh = null, underMat = null, underMesh = null, overMat = null, overMesh = null, frame = 0;
   let maps = [], lays = [];                // the decks (A6): one weather map and one layer per deck; map / lay stay the first's
   let shadowRT = null, shadowMat = null, shadowDirty = true, shadowDrift = [1e9, 1e9], shadowBaked = false;   // G1353: a tile exists (the shadows hold through a re-bake)
@@ -65,7 +66,7 @@ var CLOUDS = (function () {
   const U = {
     uNoise: { value: null }, uDetail: { value: null }, uWeather: { value: null }, uDepth: { value: null },
     uInvProj: { value: null }, uCamMat: { value: null }, uCamPos: { value: null }, uRes: { value: null },
-    uLogFar: { value: 1 }, uDZ: { value: null }, uGlob: { value: null }, uLayerA: { value: new Float32Array(12) }, uProfA: { value: new Float32Array(12) }, uDriftA: { value: new Float32Array(12) },
+    uLogFar: { value: 1 }, uDZ: { value: null }, uGlob: { value: null }, uLayerA: { value: new Float32Array(12) }, uMarchK: { value: new Float32Array(12).fill(1) }, uProfA: { value: new Float32Array(12) }, uDriftA: { value: new Float32Array(12) },
     uSun: { value: null }, uSunCol: { value: null }, uMoon: { value: null }, uMoonCol: { value: null },
     uAmbTop: { value: null }, uAmbBot: { value: null }, uScale: { value: 1 }, uSteps: { value: null }, uFrame: { value: 0 },
     uDials: { value: null }, uCloudTex: { value: null }, uKeyTex: { value: null }, uTexel: { value: null }, uUp: { value: 1 }, uPM: { value: 0 }, uKSel: { value: 1 },
@@ -135,6 +136,15 @@ var CLOUDS = (function () {
   // texture (one slice a deck: a sampler array cannot be indexed by a loop counter in ESSL 3.00, a slice can),
   // and density() takes the deck's index. The globals (sigma, the span, the detail period) are one vec4.
   const MAXL = 3;
+  // HI-DECK (WS-638, A0 25 Dec; the user judged the stills): a deck high and thin (base >= 2000 m, <= 1200 m thick: altocumulus,
+  // altostratus, the cirrus family) marched on half the samples at the same optical depth - the floor, the ceiling and the distance
+  // growth of the step x2 (each step's extinction is exp(-rho dt): the same integral, half the taps). uMarchK[li] = (step k, growth k,
+  // 0, 0). The proven tiers only (cutsAllowed: Retro / Potato, ~1.1 ms on the 1060 at the cockpit): decided once, when the SCREEN march is
+  // first built (clouds.js loads before gfx_settings.js) - every other tier, the sky fit and the dome get the march's text exactly as it was,
+  // and a live switch away from Retro sets the factor to 1 (a multiply by 1.0 and the same clamp: the same numbers). ?hideck=0: off
+  const HIDECK = (() => { try { return new URLSearchParams(location.search).get('hideck') === '0' ? 0 : 1; } catch (e) { return 1; } })();
+  let HD_TXT = null; const hdText = (hd) => !!hd && (HD_TXT === null ? (HD_TXT = !!HIDECK && cutsAllowed()) : HD_TXT);
+  const HD_K = (lay) => (HD_TXT && lay && lay.base >= 2000 && lay.thick <= 1200 && cutsAllowed()) ? 2 : 1;
   const DENSITY_GLSL = `
     #define MAXL ${MAXL}
     uniform sampler3D uNoise, uDetail; uniform sampler2DArray uWeather;
@@ -202,7 +212,7 @@ var CLOUDS = (function () {
         }
       }
       gFm = 1.0 - T;` : '';
-  const MARCH_GLSL = () => `
+  const MARCH_GLSL = (hd) => `
     uniform vec4 uSun, uMoon;   // direction xyz, w: the moon lit?
     uniform vec3 uSunCol, uMoonCol, uAmbTop, uAmbBot;   // sun units
     uniform vec4 uRain, uRainW;   // RAIN step 1c: x the day's rain (0 = dry: the march is what it was), y the density dial, z steps, w reach (m) / the slant per metre of fall, the sky light
@@ -211,7 +221,7 @@ var CLOUDS = (function () {
     float gPix = 0.0, gFullJ = 0.0, gTm = 0.0;   // gFullJ: the history is on: a whole step's jitter, per frame, at every distance; gTm: out: the cloud's mean distance (m)
     ${FM_A ? 'float gFm = 0.0;   // FOREST-MIST A (WS-056): out: the opacity the forest\'s pockets laid on this ray (they are marched first), for the history\'s reprojection' : ''}
     ${DENSITY_GLSL}
-    ${ATMO_GLSL()}
+${hdText(hd) ? '    uniform vec4 uMarchK[MAXL];     // HI-DECK: per deck (step k, growth k, 0, 0); a zero (a material without it) reads as 1\n    float mkS(int li) { return uMarchK[li].x > 0.0 ? uMarchK[li].x : 1.0; } float mkG(int li) { return uMarchK[li].y > 0.0 ? uMarchK[li].y : 1.0; }\n' : ''}    ${ATMO_GLSL()}
     // RAIN 13: the light falling on a full deck's top, as a grey (the sun x its height / pi + the sky); x 1 / (1 + 0.75 tau (1 - g)) below it
     float ovcTop() { vec3 E = uSunCol * (max(uSun.y, 0.0) * 0.3183099) + uAmbTop; return dot(E, vec3(0.2126, 0.7152, 0.0722)); }
     float hg(float c, float g) { float g2 = g * g; return (1.0 - g2) / (12.5663706 * pow(1.0 + g2 - 2.0 * g * c, 1.5)); }
@@ -330,15 +340,14 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
         // 0.4 % of the distance (a far cloud is small on screen; 4N steps reach the horizon); empty air is crossed in strides -
         // three steps where the weather map is clear, one and a half where the column is but the noise
         // is not - and the march stops when the light is gone (T < 1 %) or the path ends
-        float dt0 = clamp((t1 - t0) / N, 24.0, 60.0);
-        // with the history the sample positions are averaged over a whole step at every distance: nothing is anchored to the ray's entry any more (the study's C2)
-        float t = gFullJ > 0.5 ? t0 + max(dt0, t0 * 0.004) * j : t0 + dt0 * j * jitterK * smoothstep(8000.0, 1500.0, t0);   // the jitter's amplitude (a dial: grain against banding) - near only: far, the fine steps need none and the grain read as blocks
+${hdText(hd) ? '        float hdS = mkS(li), hdG = mkG(li);   // HI-DECK\n        float dt0 = clamp((t1 - t0) / N, 24.0 * hdS, 60.0 * hdS);\n' : '        float dt0 = clamp((t1 - t0) / N, 24.0, 60.0);\n'}        // with the history the sample positions are averaged over a whole step at every distance: nothing is anchored to the ray's entry any more (the study's C2)
+        float t = gFullJ > 0.5 ? t0 + max(dt0, t0 * 0.004${hdText(hd) ? ' * hdG' : ''}) * j : t0 + dt0 * j * jitterK * smoothstep(8000.0, 1500.0, t0);   // the jitter's amplitude (a dial: grain against banding) - near only: far, the fine steps need none and the grain read as blocks
         float upOD = -1.0;                                          // the decks above, asked at the first dense step
         float stride = 0.0, fine = 0.0;                             // LOOK-1 2a (the study's C3): the screen march steps back on a hit: a stride that lands in cloud may have jumped its edge, so a wisp thinner than the stride came and went with the camera (Schneider 2015)
         for (int i = 0; i < 320; i++) {
           if (used >= budget || T < 0.01 || t > t1) break;
           used += 1.0;
-          float dt = max(dt0, t * 0.004);                          // never finer than ~an eighth of a pixel's footprint: a far cloud is small
+          float dt = max(dt0, t * 0.004${hdText(hd) ? ' * hdG' : ''});                          // never finer than ~an eighth of a pixel's footprint: a far cloud is small
           vec3 p = o + d * t;
           vec4 w = weather(li, p);
           if (w.x <= 0.0 && fine <= 0.0) { t += dt * 3.0; stride = 3.0; continue; }
@@ -454,7 +463,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     uniform vec2 uMJ;   // the ray's sub-texel offset this frame (uv); the depth and the key stay on the texel's centre, so the ridge's edge does not wobble
     ${DZ_GLSL}
     ${RP_GLSL}
-    ${MARCH_GLSL()}
+    ${MARCH_GLSL(true)}
     void main() {
       gPix = uMT.y; gFullJ = uMT.x;
       vec2 ndc = vUv * 2.0 - 1.0;
@@ -631,11 +640,29 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // third quad just short of the far plane (its own flat depth, no gl_FragDepth: the ground is refused before the shader runs): the sky samples of a
   // pixel whose mist is the ground's get the cloud of the nearest texel that saw the sky, less what the first quad laid. In the open sky (the five
   // keys all the sky's) it ends after five reads
-  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth; uniform vec2 uTexel; uniform float uUp, uLogFar, uDepthK, uPM, uKSel; uniform mat4 uInvProj, uCamMat;
+  const COMP_FRAG = kind => `${kind ? '#define ' + kind + ' 1\n' : ''}varying vec2 vUv; uniform sampler2D uCloudTex, uKeyTex, uDepth, uSkipM; uniform vec2 uTexel, uSkipN; uniform float uSkip; uniform float uUp, uLogFar, uDepthK, uPM, uKSel; uniform mat4 uInvProj, uCamMat;
     ${DZ_GLSL}
     ${RP_GLSL}
     float dist(float dz) { return dzW1(dz); }
     void main() {
+      // CLOUD-SKIP (A0 25 Dec, batch 2: the composites cost as much as the march on the 1060, 5.5-9 ms with it): this quad writes gl_FragDepth, so no
+      // early depth test spares it - every pixel ran the 3x3 upsample and its depth math, the empty sky and the ground included. A pixel whose
+      // 3x3 blocks of 8x8 march texels round its texel all hold alpha < 0.002 (uSkipM, the max per block, cloudSkipMask) ends here: the reads it
+      // would take are inside them (the 3x3 at +-1, FOG-UNDER's rings at +-8), its alpha is a weighted mean of theirs (never above the largest)
+      // and the line 'c.a < 0.002 -> discard' below throws it away anyway: the same picture, sample for sample. FOG-UNDER's strip a turn
+      // brings in reads far off (ov): such a pixel is never skipped. ?cldskip=0: off, as before
+      #ifndef OVER
+      if (uSkip > 0.5 && uDepthK > -0.5) {
+        bool farR = false;
+        #if defined(UNDER)
+        { vec2 n0 = vUv * 2.0 - 1.0; vec4 v0 = uInvProj * vec4(n0, 1.0, 1.0); vec3 w0 = normalize(mat3(uCamMat) * normalize(v0.xyz / v0.w));
+          vec4 p0 = uPrevD * vec4(w0, 0.0); vec2 u0 = p0.xy / max(p0.w, 1e-4) * 0.5 + 0.5; farR = uRP.x > 0.5 && p0.w > 0.0 && (u0.x < 0.0 || u0.x > 1.0 || u0.y < 0.0 || u0.y > 1.0); }
+        #endif
+        if (!farR) { vec2 cell = floor(floor(vUv / uTexel - 0.5) / 8.0); float m = 0.0;
+          for (int j = -1; j <= 1; j++) for (int i = -1; i <= 1; i++) { vec2 cc = clamp(cell + vec2(float(i), float(j)), vec2(0.0), uSkipN - 1.0); m = max(m, texture2D(uSkipM, (cc + 0.5) / uSkipN).r); }
+          if (m < 0.5) discard; }
+      }
+      #endif
       // the cloud's depth: the key (the transmittance-weighted mean distance along this pixel's ray) as the
       // renderer's log depth - log2(1 + w) / log2(far + 1), w the view-axis distance
       // WS-304 (the user 12 Dec: a dashed outline of a mountain's peak hidden in the clouds, and a thin line inset from the screen's
@@ -844,7 +871,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     uni.uMT = uMT; uni.uMJ = uMJ; uni.uRP = uRP; uni.uPrevD = uPrevD; uni.uRPNear = uRPNear;
     marchMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / march' }, uniforms: uni, vertexShader: QUAD_VERT, fragmentShader: marchFrag(), glslVersion: THREE.GLSL3, depthTest: false, depthWrite: false, toneMapped: false, transparent: false });
     // one site for the three composites (GATE ASSETS, MATS): the cloud layer itself, FOG-UNDER behind what stands before it, FOG-OVER on top
-    const compOf = (owner, own) => new THREE.ShaderMaterial(Object.assign({ userData: { progOwner: owner }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD, uRPNear: uRPNear }, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending }, own));
+    const compOf = (owner, own) => new THREE.ShaderMaterial(Object.assign({ userData: { progOwner: owner }, uniforms: { uCloudTex: U.uCloudTex, uKeyTex: U.uKeyTex, uDepth: U.uDepth, uTexel: U.uTexel, uUp: U.uUp, uLogFar: U.uLogFar, uDZ: U.uDZ, uDepthK: U.uDepthK, uPM: U.uPM, uKSel: U.uKSel, uInvProj: U.uInvProj, uSkip: uSkip, uSkipM: uSkipM, uSkipN: uSkipN, uCamMat: U.uCamMat, uRP: uRP, uPrevD: uPrevD, uRPNear: uRPNear }, depthTest: true, depthWrite: false, transparent: true, toneMapped: true, blending: THREE.NormalBlending }, own));
+    uSkipN.value = new THREE.Vector2(1, 1);   // CLOUD-SKIP: a size before the first mask
     compMat = compOf('sky / clouds / composite', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG() });
     underMat = compOf('sky / clouds / composite under', { vertexShader: QUAD_VERT, fragmentShader: COMP_FRAG('UNDER'), depthFunc: THREE.GreaterDepth });
     overMat = compOf('sky / clouds / composite over', { vertexShader: OVER_VERT, fragmentShader: COMP_FRAG('OVER'), depthTest: true });
@@ -898,6 +926,27 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   let FM_REP = true, FM_W = 0.25;
   try { const q = new URLSearchParams(location.search); FM_REP = q.get('fmrep') !== '0'; const v = parseFloat(q.get('fmtw')); if (v >= 0 && v <= 1) FM_W = v; } catch (e) {}
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
+  // CLOUD-SKIP: the composites' block mask - one texel per 8x8 march texels, 1 where any of them holds alpha >= 0.002 (the composite's own
+  // discard), read exactly (texelFetch, no filtering). Drawn after the history, from the very texture the composite reads. ?cldskip=0: off
+  S.skip = 1; try { if (new URLSearchParams(location.search).get('cldskip') === '0') S.skip = 0; } catch (e) {}
+  // THE TIERS THE SKIP IS PROVEN ON (A0, 25 Dec): the probe drew the same picture byte for byte on Retro (Potato rides the same
+  // pass). Gamer and above keep it OFF until the 3080's pixel verdict says SAME; ?cldcuts=all lifts it for that probe. The preset
+  // is read every 120 draws (the menu can change it in flight)
+  let cutsN = 0, cutsOk = false; const CUTS_ALL = (() => { try { return new URLSearchParams(location.search).get('cldcuts') === 'all'; } catch (e) { return false; } })();
+  const cutsAllowed = () => { if (CUTS_ALL) return true; if (cutsN-- <= 0) { cutsN = 120; try { const G = window.GFX && window.GFX.get ? window.GFX.get() : null; cutsOk = !!G && /^(retro|potato)$/.test(G.preset || ''); } catch (e) { cutsOk = false; } } return cutsOk; };
+  let skipMat = null; const skipPool = new Map();   // one mask per march size (the mirror and the captures march at their own)
+  function cloudSkipMask(r, src, w, h) {
+    const mw = Math.ceil(w / 8), mh = Math.ceil(h / 8);
+    if (!skipMat) skipMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'shader', { glslVersion: THREE.GLSL3, uniforms: { uSrc: { value: null }, uN: { value: new THREE.Vector2() } },
+      vertexShader: QUAD_VERT, fragmentShader: `precision highp float; precision highp sampler2D; layout(location = 0) out highp vec4 outC; uniform sampler2D uSrc; uniform vec2 uN;
+        void main() { ivec2 b = ivec2(gl_FragCoord.xy) * 8; float m = 0.0;
+          for (int j = 0; j < 8; j++) for (int i = 0; i < 8; i++) { ivec2 p = b + ivec2(i, j); if (p.x < int(uN.x) && p.y < int(uN.y)) m = max(m, texelFetch(uSrc, p, 0).a); }
+          outC = vec4(m >= 0.002 ? 1.0 : 0.0, 0.0, 0.0, 1.0); }`, depthTest: false, depthWrite: false, toneMapped: false, transparent: false }, 'sky / clouds / composite skip mask');   // (AS4a: made in matlib.js, its owner as make's 4th argument)
+    let skipRT = skipPool.get(mw + 'x' + mh); if (!skipRT) { if (skipPool.size >= 3) { const k0 = skipPool.keys().next().value; skipPool.get(k0).dispose(); skipPool.delete(k0); } skipRT = new THREE.WebGLRenderTarget(mw, mh, { type: THREE.UnsignedByteType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false }); skipPool.set(mw + 'x' + mh, skipRT); }
+    skipMat.uniforms.uSrc.value = src; skipMat.uniforms.uN.value.set(w, h);
+    const q = tBegin('skip'); r.setRenderTarget(skipRT); quad.material = skipMat; r.render(fsScene, fsCam); tEnd(q);
+    uSkipM.value = skipRT.texture; uSkipN.value = uSkipN.value || new THREE.Vector2(); uSkipN.value.set(mw, mh);
+  }
   function histMats() {
     if (histMat) return;
     histMat = new THREE.ShaderMaterial({ userData: { progOwner: 'sky / clouds / temporal history' }, glslVersion: THREE.GLSL3, uniforms: { uCur: { value: null }, uKT: { value: null }, uHist: { value: null }, uInvProj: U.uInvProj, uCamMat: U.uCamMat, uPrevVP: { value: new THREE.Matrix4() }, uDelta: { value: new THREE.Vector3() }, uDeltaM: { value: new THREE.Vector3() }, uFmW: { value: FM_W }, uTK: { value: new THREE.Vector4() } },
@@ -971,6 +1020,17 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     uploadMaps();
     shadowDirty = true; needCal = true; needColumnCal = true; calDueAt = now() + 300; fit = null;   // the fit waits for a slider to settle
     return maps;
+  }
+  // prepMaps(day, rows) -> true once every deck of the day has its weather noise in mapCache (WS-635, Perf Lead's HP profile 25 Dec:
+  // mapsFor's three decks of noise were 3.6 s in ONE frame of the HP's loading, worldAtRest). The loading screen calls it in slices
+  // (app.js, step 'weather'), `rows` rows of one deck a call; mapsFor then finds the noise made and only thresholds it - the same maps
+  // to the bit (CLOUD_FIELD.weatherPrep: the one noiseRows text). Its decks and seeds are update()'s own (layers, seedOf)
+  function prepMaps(day, rows) {
+    if (!day || typeof CLOUD_FIELD === 'undefined' || !CLOUD_FIELD.weatherPrep) return true;
+    const seed0 = day.cloudSeed != null ? day.cloudSeed : S.seed;
+    const L = CLOUD_FIELD.layers(day, { base: S.base > 0 ? S.base : null, thick: S.thick > 0 ? S.thick : null });
+    for (const l of L) if (!CLOUD_FIELD.weatherPrep({ seed: seed0 + l.index * 1000, type: l.type, N: N_MAP, cache: mapCache[l.index] }, rows)) return false;
+    return true;
   }
   const now = () => (typeof performance !== 'undefined' ? performance.now() : 0);   // a debounce only - never the drift (GATE CLOUD: no wall clock)
   let calDueAt = 0;
@@ -1057,6 +1117,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
       // two edges disagreed and its wrap line (it drifts with the clouds - it crosses anywhere) was a step in
       // the transmittance. span / round(span / period) is under 1 % from the period asked for.
       const per = q => map.span / Math.max(1, Math.round(map.span / q));
+      if (HD_TXT) { const k = HD_K(l), MK = U.uMarchK.value; MK[o] = k; MK[o + 1] = k; MK[o + 2] = 0; MK[o + 3] = 0; }   // HI-DECK (proven tiers: 2)
       LA[o] = l.base; LA[o + 1] = l.thick; LA[o + 2] = l.cover > 0.003 ? 1 : 0; LA[o + 3] = per(S.period > 0 ? S.period : T.period);
       PA[o] = T.bot; PA[o + 1] = T.top; PA[o + 2] = T.erode * S.erodeK; PA[o + 3] = S.calCover ? coverGain[i] : S.covGain;
       DA[o] = wrapSpan(drifts[i][0], map.span); DA[o + 1] = wrapSpan(drifts[i][1], map.span); DA[o + 2] = l.cover; DA[o + 3] = 0;   // G1050: wrapped (below); z the deck's cover (THE OVERCAST)
@@ -1307,6 +1368,10 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   function draw(r, camera, target, main) {
     if (compMesh) compMesh.visible = false;
     if (!active() || !target || !target.depthTexture) { if (main) rpN = 0; if (main) hN = 0; return; }
+    // WS-637: the garage boot's first link of the march still running - no clouds this frame. Only that first link: marchReady starts
+    // true, only warmDraw's async start clears it, it is set again for good (linked, failed, or past WARM_MAX: then the old link, at once)
+    // (nothing was marched yet - warmAsync refuses once one was - so the history and the reprojection have nothing to drop)
+    if (!marchReady) { if (perfNow0() - warmT0 > WARM_MAX) marchReady = true; else return; }
     const t0 = (typeof performance !== 'undefined') ? performance.now() : 0;
     if (!bakeStep()) return;
     frame++;
@@ -1350,6 +1415,8 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     let q = tBegin('bind'); r.setRenderTarget(rt); r.setClearColor(0x000000, 0); r.clear(true, false, false); tEnd(q);
     q = tBegin('pass'); quad.material = marchMat; r.render(fsScene, fsCam); tEnd(q);
     U.uCloudTex.value = hist ? histResolve(r, camera, w, h).texture : rt.textures[0]; U.uPM.value = hist ? 1 : 0;
+    const skipOn = !!S.skip && cutsAllowed();
+    if (skipOn) cloudSkipMask(r, U.uCloudTex.value, w, h); uSkip.value = skipOn ? 1 : 0;   // CLOUD-SKIP (proven tiers only: cutsAllowed)
     r.setRenderTarget(target); r.setClearColor(_cc, prevCA);
     marched = true;
     if (compMesh) { compMesh.visible = true; underMesh.visible = S.depthSel > 2.5 && U.uUp.value > 0.5; overMesh.visible = S.depthSel > 3.5 && U.uUp.value > 0.5; }
@@ -1433,8 +1500,33 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
   // driver, a 3.55-3.58 s flush that held every frame 8.6-12 s after the roll-out click, on a cold profile (the s28-g8h GPU
   // trace; the warm disk cache hid it). One 4x4 draw into a target of the same layout builds it; the program is the
   // session's from then on (marchMat is kept). Returns whether it drew
+  // WS-637 (Perf Lead 25 Dec, the HP garage: 'sky / clouds / march' blocked 4.8 s at garage:recheck on every boot): the march's program
+  // is compiled in the background (compileAsync, KHR_parallel_shader_compile) against a 4 x 4 two-output target like the draw's, and
+  // draw() skips the march - no clouds that frame, the way a missing depth copy does - until it is ready: the garage's loading goes
+  // on instead of waiting for the link. ?cloudwarm=sync: the old synchronous first draw (and draw() never waits)
+  const WARM_ASYNC = (() => { try { return new URLSearchParams(location.search).get('cloudwarm') !== 'sync'; } catch (e) { return true; } })();
+  // (A0's conditions: the skip is for the garage boot's FIRST link only - once true marchReady never goes back, a later variant links
+  // the old way; and a way out - not linked after WARM_MAX ms (?cloudwarmmax=, default 8000), or compileAsync throws or is missing:
+  // the next draw links it the old way, never a garage without clouds for good)
+  const WARM_MAX = (() => { try { const v = +new URLSearchParams(location.search).get('cloudwarmmax'); return v > 0 ? v : 8000; } catch (e) { return 8000; } })();
+  const perfNow0 = () => (typeof performance !== 'undefined' ? performance.now() : 0);   // (never the wall clock: GATE CLOUD's rule)
+  let marchReady = true, marchAsync = null, warmStarted = false, warmT0 = 0;
+  function warmAsync(r) {
+    if (warmStarted) return marchAsync;
+    warmStarted = true;
+    if (marched || !marchMat || !quad || !r || typeof r.compileAsync !== 'function') return null;   // (already drawn once: linked, nothing to wait for)
+    marchReady = false; warmT0 = perfNow0();
+    const t = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false });
+    const prev = r.getRenderTarget();
+    try { r.setRenderTarget(t); quad.material = marchMat; marchAsync = r.compileAsync(fsScene, fsCam); }
+    catch (e) { marchReady = true; marchAsync = null; return null; }
+    finally { r.setRenderTarget(prev); }
+    marchAsync = Promise.resolve(marchAsync).then(() => { marchReady = true; }, () => { marchReady = true; }).then(() => { t.dispose(); });
+    return marchAsync;
+  }
   function warmDraw(r) {
     if (!ready || S.mode === 'off' || !marchMat || !quad || !r) return false;
+    if (WARM_ASYNC) { warmAsync(r); return 'async'; }
     const t = new THREE.WebGLRenderTarget(4, 4, { count: 2, type: THREE.HalfFloatType, format: THREE.RGBAFormat, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter, depthBuffer: false, stencilBuffer: false, generateMipmaps: false });
     const prev = r.getRenderTarget();
     try { r.setRenderTarget(t); quad.material = marchMat; r.render(fsScene, fsCam); } finally { r.setRenderTarget(prev); t.dispose(); }
@@ -1459,7 +1551,7 @@ ${FM_A ? FM_MARCH : ''}      if (rainOn && (n == 0 || r0 <= s0[0])) { rainSeg(o,
     }
     return best;
   }
-  const API = { S, init, rainAt, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
+  const API = { hiDeck: () => HD_TXT, S, init, rainAt, prepMaps, get rain() { return rainEye; }, install, inject, update, draw, composite, warmList, warmDraw, compositeMesh, bakeStep, probe, sunT, hemiUnder, skyFraction: () => (renderer ? skyFraction(renderer) : NaN), tileStat: () => (renderer ? tileStat(renderer) : null), refit, domeMat, domeMesh, probeDirty, probeBaked, rt: () => rt, get active() { return active(); }, get ready() { return ready; }, get marchReady() { return marchReady; }, get layer() { return lay; }, get layers() { return lays; }, get map() { return map; }, get maps() { return maps; }, stats, get baked() { return bakeAt >= NB + 1; }, get installed() { return installed; }, get shadowOn() { return cloudScalars[3]; } };
   if (typeof window !== 'undefined') { window.CLOUDS = API; API.install(); }   // BEFORE any program compiles, like ATMO.install
   return API;
 })();

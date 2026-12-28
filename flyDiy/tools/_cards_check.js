@@ -58,6 +58,14 @@ const ALLOW = {
   '#welcome': 'welcome.js: the first-launch screen - before any aeroplane exists',
   'music.js#musicCredits': 'audio/music.js: the music & sound credits - opened from the sound menu',
   '#flReticle': 'flight.css: the 10 px aiming reticle - the centre IS its meaning, not a card',
+  // HB-FLY ALLOW (A0 27 Dec; THE USER'S YES, 28 Dec about 01:30, passed on word for word by A0: asked whether the plane drawing on the
+  // loading pages can stay where it is, "Yes of course"; and, the same night: "My rule does not apply to loading screens" - so what is
+  // drawn ONLY on the loading cover is outside the no-centre rule, by the user, 28 Dec. Today this is the one entry .hb-fly; a general
+  // loading-cover exemption may follow only if the gate can tell the cover's own styles apart, with a mutant that a card over the game in
+  // the same file is still caught): not a card - the lesson's plane drawing,
+  // placed in its sky box (.hb-sky, left 50% of THAT box, not of the screen) on the Builder's handbook pages, which show ONLY on the
+  // loading cover (boot_hb.js), never over the game; every lesson's flight path is written as offsets from that centre
+  '.hb-fly': "handbook.css (HANDBOOK-4/6): the lesson's plane drawing in the loading cover's sky box - a picture in a page, not over the game; the user, 28 Dec 2026 about 01:30 (via A0), to whether it can stay where it is: \"Yes of course\"",
   '#flWrap': "editor.css (FLEET, 13 Nov): the full-screen fleet - the garage's LOAD and All planes doors open it; its tiles ask on themselves",
   '#dfBirth': 'editor.css: the birth overlay - a new aeroplane, the player opens it',
   '#npWrap': 'editor.css (NEW-PLANE): the full-screen new-aeroplane chooser - the NEW button opens it; its spinner is the one build',
@@ -225,6 +233,9 @@ body.mode-fly #bAward { left:50vw; top:38%; }
 @keyframes bAwIn { from { opacity:0; transform:translate(-50%,-46%); } to { opacity:1; transform:translate(-50%,-50%); } }
 #someNewCard { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
 #ctlPanel { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); }
+.hb-fly { --w:min(40cqw, 100cqh); position:absolute; left:50%; top:28%; width:var(--w); margin-left:calc(var(--w) / -2); }
+.hb-flyCard { position:fixed; left:50%; top:40%; }
+#arrCard .hb-fly2 { position:absolute; left:50%; top:50%; }
 @media (max-width:760px) { #arrCard { right:12px; left:12px; } }
 `;
   const r = cssRules(OLD, 'selftest.css');
@@ -235,6 +246,8 @@ body.mode-fly #bAward { left:50vw; top:38%; }
   check(c.bad.some(b => /mode-fly #bAward/.test(b)), 'selftest S1 catches the old body.mode-fly #bAward (50vw / 38 %)');
   check(c.bad.some(b => /#someNewCard/.test(b)), 'selftest S1 catches a full-screen host centring its child');
   check(!c.bad.some(b => /#ctlPanel/.test(b)) && c.hit.has('#ctlPanel'), 'selftest S1 lets the allow-listed #ctlPanel through, and counts it');
+  check(!c.bad.some(b => /^\S+ \.hb-fly \(/.test(b)) && c.hit.has('.hb-fly'), 'selftest S1 lets the allow-listed .hb-fly (the handbook drawing) through, and counts it');
+  check(c.bad.some(b => /\.hb-flyCard/.test(b)) && c.bad.some(b => /\.hb-fly2/.test(b)), 'selftest S1 the .hb-fly key covers that class alone: a centred .hb-flyCard and .hb-fly2 are still caught');
   check(s2.some(b => /#bRun.*translatex\(-50%/i.test(b)), 'selftest S2 catches the old #bRun (bottom-centred: translateX(-50%))');
   check(s2.some(b => /@keyframes bAwIn/.test(b)), 'selftest S2 catches the old bAwIn keyframes');
   check(!s2.some(b => /right 12px/.test(b)), 'selftest S2 allows a right anchor in a narrow @media (the bottom sheet)');

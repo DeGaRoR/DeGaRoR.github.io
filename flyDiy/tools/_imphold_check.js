@@ -18,7 +18,7 @@
 //     stub and the real copy), routes the read-back's verdict (and a failed read-back) through it, gives the one-layer materials
 //     the layer's shared uniform (no `uLayer = { value: atlas.layer }` left), writes IMPA.set's diameter through it, and keeps a
 //     held sheet off the stand cards and the hangar's wall; build.js loads imp_hold.js before render_world.js
-//   9 RB-POOL (PERF-LEAD 24 Dec, out of LADDER-3): the sheet statistics' read-back buffer is kept. render_world.js's own
+//   9 RB-POOL (PERF-LEAD 24 Dec, out of LADDER-3; three's read and probe found by SHAPE, lightkey-2 27 Dec): the sheet statistics' read-back buffer is kept. render_world.js's own
 //     makeReadPool (sliced out of the file) and THREE'S OWN readRenderTargetPixelsAsync (sliced out of vendor/three.min.js) run
 //     on one stub GL that copies a framebuffer's floats through the pixel-pack buffer: the same floats in the same order, the
 //     same GL calls bar the buffer's making and deleting, the same 4 ms polls, three's target bound back; N checks one after
@@ -117,6 +117,50 @@ try {
   const bad = rows.filter(r => !r[1]).map(r => r[0]);
   ok(!bad.length, '7 wired in render_world.js and build.js (' + rows.length + ' source rows)', bad.length ? 'MISSING: ' + bad.join('; ') : rows.length + ' of ' + rows.length);
 } catch (e) { fails++; console.log('FAIL threw: ' + (e && e.stack || e)); }
+// 9's finder (A0 + REDS 27 Dec, lightkey-2: a rebuilt three.min.js renamed the probe mm -> vm and the read's closure names, and
+// the old finder looked for 'function mm(s,t,e){' ... '}var gm=' - row 9 stopped before comparing anything). Now by SHAPE, never by
+// a minified name: the ONE 'readRenderTargetPixelsAsync=async function(' and its body to the matching brace; the probe = the
+// function the read awaits with (gl, fence, ms), which must be 'function X(a,b,c){return new Promise(' with clientWaitSync and
+// SYNC_FLUSH_COMMANDS_BIT in its body (to its matching brace); the read's closure names each from its one use (props .get(rt)
+// .__webglFramebuffer, state .bindFramebuffer(gl.FRAMEBUFFER, gl .createBuffer(), the readable-check helper, utils .convert(,
+// the current target X!==null?props.get(X)) and all distinct. Anything else: red, with what was missing.
+function braceEnd(src, open) {   // index of the brace closing src[open] === '{'; string literals skipped
+  let d = 0;
+  for (let i = open; i < src.length; i++) {
+    const c = src[i];
+    if (c === '"' || c === "'" || c === '`') { for (i++; i < src.length && src[i] !== c; i++) if (src[i] === '\\') i++; continue; }
+    if (c === '{') d++; else if (c === '}' && --d === 0) return i;
+  }
+  return -1;
+}
+function findThreeRead(TM) {
+  const KEY = 'readRenderTargetPixelsAsync=async function(';
+  const t0 = TM.indexOf(KEY);
+  if (t0 < 0 || TM.indexOf(KEY, t0 + 1) >= 0) return { err: 'readRenderTargetPixelsAsync=async function( found ' + (t0 < 0 ? 0 : 'more than 1') + ' times (want 1)' };
+  const o = TM.indexOf('{', t0), e = o > 0 ? braceEnd(TM, o) : -1;
+  if (e < 0) return { err: 'the read\'s body has no closing brace' };
+  const readSrc = TM.slice(t0 + 'readRenderTargetPixelsAsync='.length, e + 1);
+  const one = (re, what) => { const m = readSrc.match(re); return m ? m[1] : (miss.push(what), null); }, miss = [];
+  const gl = one(/([\w$]+)\.createBuffer\(\)/, 'gl (X.createBuffer())');
+  const props = one(/([\w$]+)\.get\([\w$]+\)\.__webglFramebuffer/, 'props (X.get(rt).__webglFramebuffer)');
+  const state = gl && one(new RegExp('([\\w$]+)\\.bindFramebuffer\\(' + gl.replace(/\$/g, '\\$') + '\\.FRAMEBUFFER,'), 'state (X.bindFramebuffer(gl.FRAMEBUFFER,)');
+  const rf = one(/let [\w$]+=([\w$]+)\([\w$]+\);if\([\w$]+\.__formatReadable/, 'the readable check (let r=X(tex);if(r.__formatReadable)');
+  const conv = one(/([\w$]+)\.convert\(/, 'utils (X.convert()');
+  const cur = props && one(new RegExp('let [\\w$]+=([\\w$]+)!==null\\?' + props.replace(/\$/g, '\\$') + '\\.get\\(\\1\\)'), 'the current target (X!==null?props.get(X))');
+  const aw = gl && readSrc.match(new RegExp('await ([\\w$]+)\\(' + gl.replace(/\$/g, '\\$') + ',[\\w$]+,\\d+\\)'));
+  if (!aw) miss.push('the awaited probe (await X(gl,fence,ms))');
+  if (miss.length) return { err: 'not found in three\'s read: ' + miss.join('; ') };
+  const probe = aw[1], names = { props, state, gl, rf, conv, cur };
+  const all = [props, state, gl, rf, conv, cur, probe];
+  if (new Set(all).size !== all.length) return { err: 'the read\'s closure names are not distinct: ' + all.join(',') };
+  const shaped = [], re = /function ([\w$]+)\([\w$]+,[\w$]+,[\w$]+\)\{return new Promise\(/g;
+  for (let m; (m = re.exec(TM));) { const pe = braceEnd(TM, m.index + m[0].length - 'return new Promise('.length - 1);
+    const src = pe > 0 ? TM.slice(m.index, pe + 1) : '';
+    if (/\.clientWaitSync\(/.test(src) && /SYNC_FLUSH_COMMANDS_BIT/.test(src)) shaped.push({ name: m[1], src }); }
+  const hit = shaped.filter(p => p.name === probe);
+  if (hit.length !== 1) return { err: 'the read awaits ' + probe + ', which is ' + (hit.length ? 'declared ' + hit.length + ' times' : 'no fence probe (' + shaped.length + ' shaped as one: ' + shaped.map(p => p.name).join(',') + ')') };
+  return { readSrc, probe, probeSrc: hit[0].src, names };
+}
 // 9 RB-POOL: the read-back buffer pool on a stub GL, against three's own read
 async function rbRows() {
   const RW = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'render_world.js'), 'utf8');
@@ -124,13 +168,12 @@ async function rbRows() {
   const a = RW.indexOf('    function makeReadPool('), b = RW.indexOf('}   // end makeReadPool', a);
   if (a < 0 || b < 0) { ok(false, '9 render_world.js holds makeReadPool ... // end makeReadPool'); return; }
   const poolSrc = RW.slice(a, b + 1);
-  const t0 = TM.indexOf('readRenderTargetPixelsAsync=async function('), t1 = TM.indexOf('},this.copyFramebufferToTexture=', t0);
-  const m0 = TM.indexOf('function mm(s,t,e){'), m1 = TM.indexOf('}var gm=', m0);
-  if (t0 < 0 || t1 < 0 || m0 < 0 || m1 < 0) { ok(false, '9 three\'s readRenderTargetPixelsAsync / its probe found in vendor/three.min.js (a new three: re-check the pool against its read)'); return; }
-  const threeSrc = TM.slice(t0 + 'readRenderTargetPixelsAsync='.length, t1 + 1), mmSrc = TM.slice(m0, m1 + 1);
+  const F = findThreeRead(TM);
+  if (F.err) { ok(false, '9 three\'s readRenderTargetPixelsAsync and its fence probe found in vendor/three.min.js by their shape (a new three: re-check the pool against its read)', F.err); return; }
   const T = { RGBAFormat: 1023, FloatType: 1015, UnsignedByteType: 1009 };
   // the stub: a GL that copies the bound framebuffer's floats into the bound pixel-pack buffer, a timer list, three's renderer parts
   const rig = (opt = {}) => {
+    const FF = opt.F || F, N = FF.names;
     const L = [], timers = [], polls = [], H = {}, three = [];
     let id = 0, pack = null, fbB = null;
     const gl = { FRAMEBUFFER: 0x8D40, PIXEL_PACK_BUFFER: 0x88EB, STREAM_READ: 0x88E1, RGBA: 0x1908, FLOAT: 0x1406, UNSIGNED_BYTE: 0x1401,
@@ -161,8 +204,8 @@ async function rbRows() {
       domElement: { addEventListener: (n, f) => { H[n] = f; } },
       readRenderTargetPixelsAsync: (...args) => { three.push(args); return Promise.resolve(args[5]); } };
     const pool = new Function('setTimeout', 'renderer', 'on', 'T', poolSrc + '\nreturn makeReadPool(renderer, on, T);')(setTimeout_, R, opt.on !== false, T);
-    const mm = new Function('setTimeout', mmSrc + '\nreturn mm;')(setTimeout_);
-    const threeRead = new Function('G', 'y', 'P', 'rf', 'mt', 'st', 'mm', 'return ' + threeSrc)(
+    const mm = new Function('setTimeout', FF.probeSrc + '\nreturn ' + FF.probe + ';')(setTimeout_);
+    const threeRead = new Function(N.props, N.state, N.gl, N.rf, N.conv, N.cur, FF.probe, 'return ' + FF.readSrc)(
       R.properties, state, gl, () => ({}), { convert: v => v === T.RGBAFormat ? gl.RGBA : v === T.FloatType ? gl.FLOAT : v === T.UnsignedByteType ? gl.UNSIGNED_BYTE : 0 },
       opt.cur || null, mm);
     const tick = async () => { for (let k = 0; k < 50 && timers.length; k++) { timers.splice(0).forEach(f => f()); await null; await null; } await null; };
@@ -170,8 +213,8 @@ async function rbRows() {
   };
   const norm = L => JSON.stringify(L.filter(c => !['createBuffer', 'bufferData', 'deleteBuffer', 'deleteSync'].includes(c[0])));
   // 9a three's read and the pool's, the same target, three's current target another one, one TIMEOUT_EXPIRED before the signal
-  { const B = rig(), other = { isWebGLRenderTarget: true };
-    const A2 = rig({ cur: other }); A2.props.set(other, { __webglFramebuffer: { name: 'cur' } });
+  const cmp9a = async FF => { const B = rig({ F: FF }), other = { isWebGLRenderTarget: true };
+    const A2 = rig({ cur: other, F: FF }); A2.props.set(other, { __webglFramebuffer: { name: 'cur' } });
     const rtT = A2.mkRT(64, 64, T.FloatType, 7), rtP = B.mkRT(64, 64, T.FloatType, 7);
     B.props.set(other, { __webglFramebuffer: { name: 'cur' } }); B.R.cur = other;
     A2.gl.wait.push(A2.gl.TIMEOUT_EXPIRED); B.gl.wait.push(B.gl.TIMEOUT_EXPIRED);
@@ -181,10 +224,39 @@ async function rbRows() {
     const madeT = A2.L.filter(c => c[0] === 'createBuffer').length, madeP = B.L.filter(c => c[0] === 'createBuffer').length;
     const bdT = JSON.stringify(A2.L.find(c => c[0] === 'bufferData')), bdP = JSON.stringify(B.L.find(c => c[0] === 'bufferData'));
     const lastFb = L => L.filter(c => c[0] === 'bindFramebuffer').map(c => c[2]).join('>');
-    ok(same && norm(A2.L) === norm(B.L) && madeT === 1 && madeP === 1 && bdT === bdP && A2.polls.join() === '4,4' && B.polls.join() === '4,4' &&
-       lastFb(B.L) === 'fb7>cur' && lastFb(A2.L) === lastFb(B.L) && B.three.length === 0,
-      '9 the pool reads what three\'s own readRenderTargetPixelsAsync reads: the same floats in the same order, the same GL calls bar the buffer\'s making and deleting, polls every 4 ms, three\'s current target bound back',
-      'floats ' + same + ', calls ' + (norm(A2.L) === norm(B.L)) + ', polls ' + A2.polls.join() + ' / ' + B.polls.join() + ', bound ' + lastFb(B.L)); }
+    const pass = same && norm(A2.L) === norm(B.L) && madeT === 1 && madeP === 1 && bdT === bdP && A2.polls.join() === '4,4' && B.polls.join() === '4,4' &&
+       lastFb(B.L) === 'fb7>cur' && lastFb(A2.L) === lastFb(B.L) && B.three.length === 0;
+    return { pass, detail: 'floats ' + same + ', calls ' + (norm(A2.L) === norm(B.L)) + ', polls ' + A2.polls.join() + ' / ' + B.polls.join() + ', bound ' + lastFb(B.L) }; };
+  { const r = await cmp9a(F); ok(r.pass, '9 the pool reads what three\'s own readRenderTargetPixelsAsync reads: the same floats in the same order, the same GL calls bar the buffer\'s making and deleting, polls every 4 ms, three\'s current target bound back', r.detail); }
+  // 9f THE FINDER and its MUTANTS (A0 + REDS 27 Dec): the probe under any name is found (and 9a passes on it), a missing probe or a
+  // read that awaits no probe is red; four changes to three's read or probe each turn 9a RED (the comparison is still strict)
+  { const pn = F.probe, sub1 = (str, a, b) => str.split(a).length === 2 ? str.replace(a, b) : null;
+    const T2 = sub1(TM, 'function ' + pn + '(', 'function Zq_9('), T3 = T2 && sub1(T2, 'await ' + pn + '(', 'await Zq_9(');
+    const Fr = T3 ? findThreeRead(T3) : { err: 'rename not applied' }, rr = Fr.err ? { pass: false, detail: Fr.err } : await cmp9a(Fr);
+    const Tm = sub1(TM, F.probeSrc, F.probeSrc.replace('.clientWaitSync(', '.clientWaitSyncGone(')), Fm = Tm ? findThreeRead(Tm) : null;
+    const Ta = sub1(TM, 'await ' + pn + '(', 'await Nope_1('), Fa = Ta ? findThreeRead(Ta) : null;
+    ok(Fr.probe === 'Zq_9' && rr.pass && !!(Fm && Fm.err) && !!(Fa && Fa.err),
+      '9 the finder: the probe renamed (' + pn + ' -> Zq_9) is found by its shape and 9a passes on it; the probe without its clientWaitSync, or a read that awaits no probe, is red',
+      'renamed ' + (Fr.err || Fr.probe + ' 9a ' + rr.pass) + ' | missing ' + (Fm ? Fm.err || 'FOUND' : 'not applied') + ' | no probe awaited ' + (Fa ? Fa.err || 'FOUND' : 'not applied'));
+    const mut = (key, part, re, to) => { const src = F[part], m = src.replace(re, to); return m === src ? null : Object.assign({}, F, { [part]: m, key }); };
+    const MU = [
+      mut('poll 4 -> 8 ms', 'readSrc', /(await [\w$]+\([\w$]+,[\w$]+,)4\)/, '$18)'),
+      mut('no bind back to the current target', 'readSrc', /=([\w$]+)!==null\?([\w$]+)\.get\(\1\)\.__webglFramebuffer:null/, '=null'),
+      mut('TIMEOUT_EXPIRED taken as done', 'probeSrc', /case ([\w$]+)\.TIMEOUT_EXPIRED:setTimeout\([\w$]+,[\w$]+\);break;/, ''),
+      mut('getBufferSubData at offset 4', 'readSrc', /(getBufferSubData\([\w$]+\.PIXEL_PACK_BUFFER,)0,/, '$14,'),
+    ];
+    const res = []; for (const M of MU) res.push(M ? (await cmp9a(M)).pass : 'not applied');
+    ok(res.length === 4 && res.every(x => x === false),
+      '9 four mutants of three\'s read / probe (poll 8 ms; no bind back; TIMEOUT_EXPIRED taken as done; read at offset 4) each turn 9a RED',
+      MU.map((M, i) => (M ? M.key : 'mutant ' + i) + ': ' + (res[i] === false ? 'red' : res[i] === true ? 'GREEN (gate too weak)' : res[i])).join('; ')); }
+  // 9g THE FIXTURE (REDS 27 Dec): three r186's read and probe as vendor/three.min.js held them at d33acdc92a, verbatim. The finder
+  // must recover the names the old hand-written finder used (G,y,P,rf,mt,st and the probe mm), and 9a must pass on that three too -
+  // so a finder that misreads a three goes red here, and row 9 runs against the old three and the shipped one alike
+  { const OLD3 = "this.readRenderTargetPixelsAsync=async function(M,N,H,V,k,yt,At,vt=0){if(!(M&&M.isWebGLRenderTarget))throw new Error(\"THREE.WebGLRenderer.readRenderTargetPixels: renderTarget is not THREE.WebGLRenderTarget.\");let Ct=G.get(M).__webglFramebuffer;if(M.isWebGLCubeRenderTarget&&At!==void 0&&(Ct=Ct[At]),Ct)if(N>=0&&N<=M.width-V&&H>=0&&H<=M.height-k){y.bindFramebuffer(P.FRAMEBUFFER,Ct);let Lt=M.textures[vt],Kt=Lt.format,ee=Lt.type;M.textures.length>1&&P.readBuffer(P.COLOR_ATTACHMENT0+vt);let Rt=rf(Lt);if(Rt.__formatReadable===!1)throw new Error(\"THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in RGBA or implementation defined format.\");if(Rt.__typeReadable===!1)throw new Error(\"THREE.WebGLRenderer.readRenderTargetPixelsAsync: renderTarget is not in UnsignedByteType or implementation defined type.\");let ce=P.createBuffer();P.bindBuffer(P.PIXEL_PACK_BUFFER,ce),P.bufferData(P.PIXEL_PACK_BUFFER,yt.byteLength,P.STREAM_READ),P.readPixels(N,H,V,k,mt.convert(Kt),mt.convert(ee),0),P.bindBuffer(P.PIXEL_PACK_BUFFER,null);let we=st!==null?G.get(st).__webglFramebuffer:null;y.bindFramebuffer(P.FRAMEBUFFER,we);let ve=P.fenceSync(P.SYNC_GPU_COMMANDS_COMPLETE,0);return P.flush(),await mm(P,ve,4),P.bindBuffer(P.PIXEL_PACK_BUFFER,ce),P.getBufferSubData(P.PIXEL_PACK_BUFFER,0,yt),P.bindBuffer(P.PIXEL_PACK_BUFFER,null),P.deleteBuffer(ce),P.deleteSync(ve),yt}else throw new Error(\"THREE.WebGLRenderer.readRenderTargetPixelsAsync: requested read bounds are out of range.\")};function mm(s,t,e){return new Promise(function(n,i){function r(){switch(s.clientWaitSync(t,s.SYNC_FLUSH_COMMANDS_BIT,0)){case s.WAIT_FAILED:i();break;case s.TIMEOUT_EXPIRED:setTimeout(r,e);break;default:n()}}setTimeout(r,e)})}";
+    const Fo = findThreeRead(OLD3), want = 'G,y,P,rf,mt,st,mm';
+    const got = Fo.err ? Fo.err : [Fo.names.props, Fo.names.state, Fo.names.gl, Fo.names.rf, Fo.names.conv, Fo.names.cur, Fo.probe].join(',');
+    const ro = Fo.err ? { pass: false, detail: 'not found' } : await cmp9a(Fo);
+    ok(got === want && ro.pass, '9 the d33a three (fixture): the finder recovers ' + want + ' and 9a passes on it', got + ' | 9a ' + ro.pass + ' ' + ro.detail); }
   // 9b N checks one after another: one buffer made, then reused; a batch in flight keeps four, the rest deleted
   { const R = rig(), rt = R.mkRT(64, 64, T.FloatType, 1);
     for (let i = 0; i < 10; i++) { const q = R.pool.read(rt, 64, 64, new Float32Array(64 * 64 * 4)); await R.tick(); await q; }

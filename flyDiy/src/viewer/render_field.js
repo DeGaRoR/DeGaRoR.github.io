@@ -359,6 +359,10 @@ const FIELD_VIEW = (() => {
           g.fillStyle = lt ? 'rgba(214,232,240,' + (0.05 + R() * 0.07).toFixed(3) + ')' : 'rgba(22,44,62,' + (0.05 + R() * 0.07).toFixed(3) + ')';
           for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) g.fillRect(x + dx, y + dy, l, 1 + R()); }
         const tex = texOf(THREE, cv, 1, 1, aniso), wm = mat(tex, 2);
+        // LAB-WATER (the user 26 Dec, INTAKE 3: "the submerged part of the float must disappear under the Lab's water surface, phone and PC,
+        // no extra pass"): the field's sheets write no depth (they lie on the ground in draw order); the water writes it, so what stands
+        // below its surface - a float's keel, a hull - is hidden by it. Its own material, the same program (the threshold's mm, above)
+        wm.depthWrite = true;
         const c = Math.cos(sea.hdg), sn = Math.sin(sea.hdg), hl = sea.len / 2 + 20, hw = sea.wid / 2 + 6, REP = 30, P = [], C = [], U = [], N3 = [], I = [];
         const quad = (l, w, k) => { const b = P.length / 3;
           for (const [u, v] of [[-l, -w], [l, -w], [l, w], [-l, w]]) { const x = sea.x + u * c - v * sn, z = sea.z + u * sn + v * c; P.push(x, 0.03, z); N3.push(0, 1, 0); C.push(k, k, k * 1.02); U.push(x / REP, z / REP); }

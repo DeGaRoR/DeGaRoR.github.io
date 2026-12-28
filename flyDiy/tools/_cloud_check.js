@@ -428,6 +428,17 @@ console.log('9. the composite never samples the depth it draws into (G1532: \'cu
   yes(!/\btexture\(uNoise|\btexture\(uDetail/.test(dg) && /textureLod\(uNoise/.test(dg) && /textureLod\(uDetail/.test(dg), 'the mipped noise is read at a named level (a ray has no derivatives)');
   yes(/noiseMips: 0,/.test(cs) && /bakeAt >= NB \+ 1 && S\.noiseMips\)/.test(cs) && /generateMipmaps: false/.test(cs), 'no level chain on the noise by default: generateMipmap on the 3D target froze the taxi 1-9 s (L32f)');
   yes(/histMat\]\.filter/.test(cs), 'the resolve is in the warm list');
+  // WS-637 (A0 25 Dec): the march's async first link skips clouds only for the garage boot's FIRST link - never a later variant
+  // (a flicker in flight), never for good (a way out), and ?cloudwarm=sync keeps the old synchronous warm
+  const wa = fn('warmAsync'), dr = fn('draw');
+  yes(/let marchReady = true, marchAsync = null, warmStarted = false, warmT0 = 0;/.test(cs) && (cs.match(/marchReady = false/g) || []).length === 1 && /if \(warmStarted\) return marchAsync;\s*warmStarted = true;/.test(wa)
+    && /if \(marched \|\| !marchMat/.test(wa) && wa.indexOf('if (marched') < wa.indexOf('marchReady = false'),
+    'WS-637: the march is skipped only while the garage boot\'s first link runs (marchReady starts true, is cleared once, never after a march was drawn)');
+  yes(/if \(!marchReady\) \{ if \(perfNow0\(\) - warmT0 > WARM_MAX\) marchReady = true; else return; \}/.test(dr) && /return v > 0 \? v : 8000;/.test(cs)
+    && /catch \(e\) \{ marchReady = true; marchAsync = null; return null; \}/.test(wa) && /\.then\(\(\) => \{ marchReady = true; \}, \(\) => \{ marchReady = true; \}\)/.test(wa),
+    'WS-637: a way out - linked, failed or past WARM_MAX (8 s), the clouds draw (the old link at once): never a garage without clouds for good');
+  yes(/get\('cloudwarm'\) !== 'sync'/.test(cs) && /if \(WARM_ASYNC\) \{ warmAsync\(r\); return 'async'; \}/.test(cs),
+    'WS-637: ?cloudwarm=sync keeps the old synchronous warm draw');
 }
 
 console.log(`${checks} checks, ${fails} failed`);

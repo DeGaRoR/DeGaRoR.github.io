@@ -1,0 +1,4 @@
+STOPPED savecyc-1-5's full re-run (WORKER-8) at 14:31Z on A0's word (REDS: replaced by sub-shards 23/36 and 29/36, the two cards the paused run did not reach): 3 of 17 cards done, all equal to the paused run's (the census line, time aside)
+builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 769 s
+builds/candidates/B-ITES.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1144 s
+builds/candidates/cub_chord160.json | fus STABLE (0/-) | cowl - | 540 s
