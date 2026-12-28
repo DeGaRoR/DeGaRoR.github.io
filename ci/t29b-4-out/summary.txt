@@ -15,3 +15,7 @@ GATE EDITFASTEQ: PASS
 GATE EDITFASTEQ: PASS
 EDITFASTEQ PASS  1210.0 s  [4 shards]
 == line 5 start 23:33:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 5 exit 0 23:50:42
+GATE CLOUD: PASS
+CLOUD     PASS  1052.1 s
+== line 6 start 23:50:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
