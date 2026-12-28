@@ -1,0 +1,6 @@
+HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007
+base build rc 0 21:19:15 solver 5631555007
+  eqv base 1/4 rc 0 21:35:24 113 lines
+  eqv base 0/4 rc 0 21:36:56 113 lines
+  eqv base 3/4 rc 0 21:48:56 111 lines
+  eqv base 2/4 rc 0 21:50:03 113 lines
