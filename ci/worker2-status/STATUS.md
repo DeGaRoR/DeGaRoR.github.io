@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 21:08Z
+# WORKER-2 status, 2026-12-28 21:18Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1265,6 +1265,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 20:16 queue: surf3-2 part 2 (running) -> deform-obstarm (5 parts) -> ws772-6 -> ws772-7 -> liftoff-14t at dde465ac1 (A0 changed it from 177a04e80; the old one has not run) -> deform-quietcut2
 - 20:32 liftoff-14t changed AGAIN by A0: now at 3b1c8d169 (it has not started)
 - 21:01 liftoff-14t: the LAST change, now at 9a38fe489 (7 flights); none of the older ones has run
+- 21:18 DONE surf3-2: PROBE and NEGs NO VERDICT (probe RangeError on both trees; the NEG probe call's env-as-command bug, noted); TRAJ IDENTICAL 5/5; gates on A: 16 PASS, reds TAXICLEAR and TOW, the same rows on B (not the change's). deform-obstarm part 1 (base build + eqv base) STARTED. Queue after it: ws772-6, ws772-7, liftoff-14t (9a38fe489), terrainmatch-master-1, ws808-programs-2, then deform-quietcut2
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1273,6 +1274,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| surf3-2 | 21:18 | end | A 8d9588650a4a59c2e40a8e59d3941838171ee1c2; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     5.7 s; B ddd254ac360a407a7803cd95561cfe59a7fbacbd; build A exit 0; build B exit 0; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; PROBE exit 2 (0 = SAME); ERROR A: RangeError: Maximum call stack size exceeded B: RangeError: Maximum call stack size exceeded; NEG cut: doctored + marker cut; NEG cut exit 1 (0 = CAUGHT); node:fs:560; Error: ENOENT: no such file or directory, open '/workspace/s32/out-sur |
 | surfid-5 | 08:21 | end | A e6c91b54bdb7f2c4251635924dce8129dc1bafd5  FLYDIY_GROUND_RASTER=unset; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     7.6 s; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; mr_probe maxrect=default mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 0 / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; mr_probe maxrect=old mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; MR exit 0; MR ISL: OK - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD:  |
 | surfid-4c | 06:05 | end | A 1abacf925569a732afd092b14959a2f87ca75b02; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; FLOAT A1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":13.526},"taxi":{"n":2700,"med":18.852}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect {"calls":3000,"usPerCall":19540.71,"msTotal":58622.1,"areaM2":34896389.5}; FLOAT B1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":10.721},"taxi":{"n":2700,"med":11.146}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect |
 | savecyc-1-2 | 05:35 | end | DONE savecyc-1 shard 2 of 6; -- JOB savecyc-1 shard 2 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked); -- WORKER-2: run as the six sub-shards of 36 that make shard 2 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 2 8 14 20 26 32; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-2/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.j |
