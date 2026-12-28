@@ -4,4 +4,6 @@ HEAD 4a000db9651438605ac5195aba343abbb5548e8c
 node v22.24.0 nproc 4 start 2026-12-28T11:30:19Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CABINFIRST | exit 1 | 319 s | GATE CABINFIRST: FAIL;
 == FAIL rows, word for word
