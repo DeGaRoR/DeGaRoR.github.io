@@ -1,1 +1,9 @@
-RUNNING bootstall-note-1 (started 17:04:13): claude/ci/bootstall-note-1 5f71322e0, bash ci/bootstall-note-1/run.sh "/workspace/wt-job-bootstall-note-1/out-bootstall-note-1" as written, from the repo root, alone (one lane); out-bootstall-note-1/ copied to ci/bootstall-note-1-out/ (PNGs and JSONs included) and pushed after every gate
+bootstall-note-1 HEAD dcdc6a94e3442afb4cdb460d897d0b5330434187
+RAN bootstall-note-1
+CHECK | exit 0
+BUILD | exit 0
+BOOT | exit 0 | 0 s |       1 GATE BOOT: PASS 
+COMMITHYGIENE | exit 0 | 0 s |       1 GATE COMMITHYGIENE: PASS 
+BOOTSTALL | exit 0 | 36 s |       1 GATE BOOTSTALL: PASS 
+SELFTEST | exit 0 | 194 s | GATE BOOTSTALL: PASS
+DONE bootstall-note-1
