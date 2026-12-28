@@ -1,1 +1,3 @@
-RUNNING savecyc-1-6 (WORKER-8) - 0 of 105 cards done at 15:51Z (~11 min a card)
+RUNNING savecyc-1-6 (WORKER-8) - 2 of 105 cards done at 16:11Z (~11 min a card)
+builds/boatlab/pylonTractor.json | fus STABLE (0/-) | cowl - | 760 s
+builds/candidates/Twin_busher_floats_4b.json | fus STABLE (0/-) | cowl - | 704 s
