@@ -1323,8 +1323,8 @@ const GATES = [
   { id: 'PREMRASTER', file: '_premraster_check.js', tier: 'core' },
   // STEER-2 (A0 27 Dec, the user: the easier ground controls): ?steer=new - the steering wheel's angle from the design, less of it with speed;
   // the rule against the table, the curve, the garage row, live to the bit (shard 0) and the autopilot from HOME's stand live vs new,
-  // one aeroplane a shard (~14 min each)
-  { id: 'STEERNEW', file: '_steernew_check.js', tier: 'core', shards: 4, wall: 900 },
+  // one aeroplane a shard (~14 min each); shardAlone (steer3-1, 28 Dec: --jobs=1 ran it whole, 4 flights, cut at 1800 s)
+  { id: 'STEERNEW', file: '_steernew_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 900 },
   { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
