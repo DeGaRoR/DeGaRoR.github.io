@@ -186,7 +186,7 @@ const SN = new Function('THREE', src('src/viewer/shadow_near.js') + '\nreturn SH
     ok(craft.visible, '2 G1080: farHide off (the A/B) - the aeroplane in the far map, as before');
     SN.S.farHide = true; scene.remove(sunL);
     ok(/SHADOW_NEAR\.farLight\(sun\)/.test(src('src/viewer/render_world.js')), '2 G1080: render_world hands the far light to farLight'); }
-  ok(/if \(!inGarage && window\.SHADOW_NEAR && SHADOW_NEAR\.aim\) SHADOW_NEAR\.aim\(\);/.test(src('src/viewer/app.js')) && /SHADOW_NEAR\.follow\(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt\)/.test(src('src/viewer/render_world.js')),
+  ok(/if \(!inGarage && window\.SHADOW_NEAR && SHADOW_NEAR\.aim\) SHADOW_NEAR\.aim\(\);/.test(src('src/viewer/app.js')) && /SHADOW_NEAR\.follow\(sunNear, cg, SUN, agl, snapToTexels, camera, groundAt(?:, groundFloor)?\)/.test(src('src/viewer/render_world.js')),
     '2 G1080: app.js re-aims right after poseModel; render_world hands follow() the ground under the aeroplane');
 }
 
