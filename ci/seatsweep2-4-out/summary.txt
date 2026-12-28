@@ -1,1 +1,3 @@
-RUNNING seatsweep2-4 on WORKER-7 since 15:58:59
+seatsweep2-4 HEAD 0d91c8db3d654c64f7acf95187fa45aa117a63fb
+RUNNING seatsweep2-4
+BUILD | exit 0
