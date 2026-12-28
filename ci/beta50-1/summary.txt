@@ -1,0 +1,1 @@
+RUNNING beta50-1 (started 09:13:30Z): bash ci/beta50-1/run.sh "/workspace/wt-job-beta50-1/out-beta50-1" from its worktree root, alone
