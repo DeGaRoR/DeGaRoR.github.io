@@ -1,3 +1,4 @@
+STOPPED surf3-2 (REDS: gave way to firstseed-2n)
 A 8d9588650a4a59c2e40a8e59d3941838171ee1c2
 COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     7.0 s
@@ -89,3 +90,5 @@ PROF taxi020 4777.9 ms aeroPass flight_core.js:21813=910.6 | wasm-function[0] d0
 PROF taxi030 4284.1 ms aeroPass flight_core.js:21813=807.3 | wasm-function[0] d0776442:1=504.4 | substep flight_core.js:23126=330.4 | terrainH flight_core.js:5499=218.7 | applyInduction flight_core.js:21332=192.7 | hyp3 flight_core.js:332=170.3 | post node:inspector:118=156.9 | wearDelta flight_core.js:14828=127.2 | integrate flight_core.js:22637=121.6 | aeroSurfRaw flight_core.js:5674=112.8 | (garbage collector) :0=107 | giveWay flight_core.js:5663=97.7
 PROF taxi040 3371.4 ms aeroPass flight_core.js:21813=634.1 | wasm-function[0] d0776442:1=442.7 | substep flight_core.js:23126=254.1 | applyInduction flight_core.js:21332=156 | terrainH flight_core.js:5499=149.5 | post node:inspector:118=146.6 | hyp3 flight_core.js:332=144.6 | integrate flight_core.js:22637=98.2 | wearDelta flight_core.js:14828=94.8 | (garbage collector) :0=89.7 | aeroSurfRaw flight_core.js:5674=82.5 | giveWay flight_core.js:5663=79.1
 PROF ROLL 6720.7 ms aeroPass flight_core.js:21813=1278.2 | wasm-function[0] d0776442:1=859.4 | substep flight_core.js:23126=547 | applyInduction flight_core.js:21332=298.9 | terrainH flight_core.js:5499=294.1 | hyp3 flight_core.js:332=280.3 | (garbage collector) :0=217 | integrate flight_core.js:22637=197.8 | wearDelta flight_core.js:14828=187.7 | post node:inspector:118=163.9 | aeroSurfRaw flight_core.js:5674=157 | giveWay flight_core.js:5663=142.3
+STOPPED (REDS: gave way to firstseed-2n) at 14:36:17 UTC, by WORKER-2, after part 1 (sections 1-5); section 6 (the gates) did not run. It comes back after firstseed-2n, from its start.
+-- WORKER-2 reading: PROBE NO VERDICT: probe.js threw "RangeError: Maximum call stack size exceeded" on A AND on B (probe.log; first lines in w2_probe_stack.txt), so pA/pB/pN json were never written; NEG cut and NEG cache therefore NO VERDICT (cmp.js ENOENT), not "not caught". TRAJ IDENTICAL 5 of 5; COMMITHYGIENE PASS; builds A and B exit 0; A's core restored; PROFILE exit 0.
