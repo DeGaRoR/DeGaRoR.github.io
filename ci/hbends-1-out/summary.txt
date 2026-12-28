@@ -7,6 +7,7 @@ COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 1 s | GATE BOOT: PASS;
 HBENDS | exit 1 | 6 s | GATE HBENDS: FAIL;
+HANDBOOK | exit 0 | 34 s | GATE HANDBOOK: PASS;
 == FAIL rows, word for word
 HBENDS |   [+2s] today: ERROR the handbook did not load: {"err":"{\"exceptionId\":1,\"text\":\"Uncaught (in promise) Error: load handbook_page.css\",\"lineNumber\":3,\"columnNumber\":183,\"scriptId\":\"4\",\"stackTrace\":{\"callFrames\":[{\"functionName\":\"e.onerror\",\"scriptId\":\"4\",\"url\":\"\",\"lineNumber\":2,\"columnNum
 HBENDS |   FAIL   1 1920 x 806 (the HP): every slider's end words 2 px apart or more, inside the hand column
