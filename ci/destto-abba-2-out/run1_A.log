@@ -1,0 +1,5 @@
+  air:cub: ok (110 s)
+  store:cub: ok (110 s)
+DESTTO: 0 failure(s), 220 s
+GATE DESTTO: PASS
+SIMCLOCK sim 572.8 s, 34367 steps, wall 220.4 s, 384.83 ms per simulated second
