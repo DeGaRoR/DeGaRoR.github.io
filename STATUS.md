@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-28T06:49:14Z
+2026-12-28T06:49:44Z
 RUNNING: ptmemo-1a (A0 REDS) since 06:49Z
 QUEUE PLACES: 1 ptmemo-1a RUNNING since 06:50Z (A0 REDS, World rocks, 257a2ddf82, ~15-20 min; stopped at 08:12Z if not done) / 2 HOLD for the 08:15Z release count (A0 REDS, moved from 09:00) (A0 REDS; Assist may send a list). The OPENORDER/dartgear/na-1 remainder is already DONE (planes-dc3name-g1 01:58Z, planes-dartgear-1 02:02Z, reds-na-1 05:08Z), so after it there is nothing left to resume / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
