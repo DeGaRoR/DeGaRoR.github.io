@@ -6804,6 +6804,12 @@ function makePilot(sim, def, world, opts) {
         if (bounceOn) brakeRamp = 0;   // G3471: no brake waiting for the next contact
         c.brake = brakeRamp * Math.min(1, Math.max(0, (Vg - A.VBrakeRelease) / 2.0));
         setStatus('rolling out', [cond('ground speed', Vg, A.VStop, Vg < A.VStop, 'm/s')]);
+        if (DBGT && ap.route && ap.route.to && (ap._dbgRo === undefined || ap.t - ap._dbgRo >= 0.5)) {   // WS-785 probe 3 (scratch): the roll-out, every half second
+          ap._dbgRo = ap.t; const nl = Math.hypot(nose[0], nose[1]) || 1, he = Math.atan2(nose[0] * F.uz - nose[1] * F.ux, nose[0] * F.ux + nose[1] * F.uz) * 180 / Math.PI;
+          DBGT('ro', { to: ap.route.to.id, t: Math.round(ap.t * 10) / 10, phT: Math.round(phaseT * 10) / 10, sAl: Math.round(sAl), sCr: Math.round(sCr * 10) / 10, hdgErr: Math.round(he * 10) / 10, Vg: Math.round(Vg * 10) / 10,
+            onG, dr: Math.round(c.dr * 100) / 100, brake: Math.round(c.brake * 100) / 100, brakeD: Math.round((c.brakeD || 0) * 100) / 100, wr: c.wr, twLock: c.twLock, thr: Math.round(c.thr * 100) / 100,
+            lat: AF.lat, wind: [Math.round((sim.out.windX || 0) * 10) / 10, Math.round((sim.out.windZ || 0) * 10) / 10], nl: Math.round(nl * 100) / 100 });
+        }
         // the landing, written at the first stop (or, WS-112, where the roll goes on up a hill on power)
         const landRep = () => {
           if (ap.tdInfo && !flatRoll) ap.report.landing = {
