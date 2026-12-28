@@ -2055,7 +2055,13 @@ const WATER = (() => {
   // water queries saw none of the hull's body (the sea, the lakes, a river) - the answers come a frame or three late, so a reflection coming back may show
   // its last capture for those frames
   { const S = typeof location !== 'undefined' ? (location.search || '') : ''; HULL.clip = !/[?&]hullclip=0(?:&|$)/.test(S); HULL.seenSkip = /[?&]hullseen=1(?:&|$)/.test(S);
-    HULL.nolake = 0; HULL.clipped = 0; HULL.unseen = 0; HULL.unseenRun = 0; HULL.why = ''; }
+    HULL.nolake = 0; HULL.clipped = 0; HULL.unseen = 0; HULL.unseenRun = 0; HULL.why = '';
+    // THE HULL'S OWN LIST (A0 28 Dec, the aeroplane's own capture cut, part 1: matrices reused; ?hullmat=0 = before): three's render walked every matrix
+    // of the scene for this capture (scene.updateMatrixWorld: hidden objects too - the hiding only stops the draw), ~the main pass's own walk (2.9 ms at
+    // the sea) a second time each frame. The capture now draws from its own short list (the aeroplane and the lights, in the scene's order) with the
+    // scene's walk off; the aeroplane and each light are walked here as the scene's walk would (unforced, each auto-updating child), a light's target
+    // where it hangs - so the same matrices as before, and nothing else needs one: it is not drawn
+    HULL.matOnce = !/[?&]hullmat=0(?:&|$)/.test(S); HULL.list = []; HULL.listN = 0; }
   function hullUnseen(waterY) {
     if (!seenOk() || seenDoubt()) { HULL.unseenRun = 0; return false; }
     if (seen.mask & ((Math.abs(waterY - MIR.seaY) < OWN_M ? 1 : 6) | 8)) { HULL.unseenRun = 0; return false; }
@@ -2071,6 +2077,7 @@ const WATER = (() => {
     return a1 > a0 ? [a0, b0, a1, b1] : null;
   }
   const hullTmp = {};
+  const hullUnder = (o, root) => { for (let p = o.parent; p; p = p.parent) if (p === root) return true; return false; };   // (THE HULL'S OWN LIST: a light's target inside the aeroplane is walked with it)
   function hullOff() { HULL.on = false; HULL.w = 0; if (U && U.uWHull4) U.uWHull4.value.x = 0; }
   // HULL-OVER (perf lead, 16 Dec 2026; ?hullover=0 as before): IS THERE WATER WHERE THE REFLECTION WOULD LIE? waterY comes from waterDrawY, which
   // answers for a lake's whole bounding box: at The Pass (dry land, 177 m over a lake's level) the pilot's seat drew the aeroplane again every
@@ -2155,15 +2162,23 @@ const WATER = (() => {
     }
     obliqueClip(THREE, mc, waterY, RZ);
     // the scene down to the aircraft and the lights (the sky dome rides the camera, a scene child: hidden with it)
-    const hidden = [];
-    for (const o of scene.children) if (o !== root && o.visible && !o.isLight) { o.visible = false; hidden.push(o); }
+    const hidden = [], once = !!HULL.matOnce, kids = once ? scene.children : null, HL = HULL.list || (HULL.list = []);
+    if (once) { HL.length = 0; for (const o of kids) if (o === root || o.isLight) HL.push(o);   // (THE HULL'S OWN LIST: the scene's walk, for these alone)
+      for (const o of HL) { if (o.matrixWorldAutoUpdate !== false) o.updateMatrixWorld(); const t = o.isLight && o.target;
+        if (t && t.parent && t.parent !== scene && HL.indexOf(t) < 0 && !hullUnder(t, root)) t.updateWorldMatrix(true, false);
+        else if (t && t.parent === scene && HL.indexOf(t) < 0 && t.matrixWorldAutoUpdate !== false) t.updateMatrixWorld(); } }
+    else for (const o of scene.children) if (o !== root && o.visible && !o.isLight) { o.visible = false; hidden.push(o); }
     for (const m of (opts.hideMaterials || [])) if (m && m.visible !== false) { m.visible = false; hidden.push(m); }
     const prevT = renderer.getRenderTarget(), ac = renderer.autoClear, sm = renderer.shadowMap.autoUpdate;
     const cc = renderer.getClearColor(hullTmp.cc || (hullTmp.cc = new THREE.Color())), ca = renderer.getClearAlpha();
     const bg = scene.background; scene.background = null;
     renderer.shadowMap.autoUpdate = false;
     renderer.setRenderTarget(HULL.rt); renderer.setClearColor(0x000000, 0); renderer.autoClear = false; renderer.clear();
+    const mwa = scene.matrixWorldAutoUpdate, n0 = HL.length; if (once) { scene.children = HL; scene.matrixWorldAutoUpdate = false; HULL.listN++; }
     try { renderer.render(scene, mc); } finally {
+      if (once) { scene.children = kids; scene.matrixWorldAutoUpdate = mwa;   // (a child added or taken away during the draw: kept as the scene has it)
+        if (HL.length !== n0) { for (const o of HL) if (o.parent === scene && kids.indexOf(o) < 0) kids.push(o); for (let i = kids.length; i--;) if (kids[i].parent !== scene) kids.splice(i, 1); }
+        HL.length = 0; }
       HULL.calls = renderer.info && renderer.info.render ? renderer.info.render.calls : 0;
       scene.background = bg;
       renderer.setClearColor(cc, ca); renderer.setRenderTarget(prevT); renderer.autoClear = ac; renderer.shadowMap.autoUpdate = sm;
