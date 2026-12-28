@@ -2347,6 +2347,16 @@ function makePilot(sim, def, world, opts) {
       const byId = {}; for (const n of PAT.nodes) byId[n.id] = n;
       const u = T === 0 ? d0 : [-d0[0], -d0[1]], hN = byId[bk[bk.length - 1]], aN = byId[bk[0]], eN = byId[ids[k0 - 1]];
       if (!hN || !aN || !eN) return null;
+      // WS-785 (GATE LINEUP, G772 "the way out is the paint's"): ...ONLY ON A STRIP WITH ONE WAY ON. The Lab's test field has one
+      // taxiway, beside its +x end: both ways out come onto the strip there, and the far end's is the 2.2 km backtrack this
+      // shortens. Where the other way out comes onto the strip somewhere else (Jolene HOME's V: the left arm at c0, the right at
+      // c1, 400 m apart), each end has its own way on, drawn to its own hold - the strip is left from there, as G772 has it (the
+      // slide put the holds of both arms on the runway, 1.3 km and 0.44 km in, and took calm air's take-off to 13)
+      const io = PAT.routes.out[1 - T], bo = PAT.routes.back[1 - T];
+      if (io && io.length) {
+        const ko = bo && bo.length ? io.indexOf(bo[0]) : -1, jo = byId[ko >= 1 ? io[ko - 1] : io[io.length - 1]];
+        if (jo && Math.hypot(jo.x - eN.x, jo.z - eN.z) > LB_ROOM) return null;
+      }
       const sOf = n => (n.x - from.x) * u[0] + (n.z - from.z) * u[1];   // along the take-off way (its start end at -len / 2)
       const want = Math.max(2 * need, LB_RUN);
       const dS = Math.min(from.len / 2 - sOf(hN) - want, sOf(eN) - LB_ROOM - sOf(aN));
