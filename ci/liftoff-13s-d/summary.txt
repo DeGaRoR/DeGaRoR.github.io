@@ -1,1 +1,1 @@
-QUEUED 20:03:42Z at [CLOUD] WORKER-9 - NOTE for REDS: it starts when liftoff-5 ends. liftoff-5's last steps are still running: the 4 --show --compare shards (since 19:32Z, all 4 cores), then the w14 trees (~10 min). liftoff-8, which you asked to stop, had never started. Say 'stop liftoff-5' if liftoff-13s-d must start now; W9 does not stop it unasked.
+liftoff-13s-d at [CLOUD] WORKER-9, HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262. RUNNING since 20:33:20Z

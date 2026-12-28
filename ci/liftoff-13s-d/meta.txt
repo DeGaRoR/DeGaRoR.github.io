@@ -1,0 +1,7 @@
+id: liftoff-13s-d (from * A0 REDS)
+ref: 3c0b662bb168e37d8d43c15ffb1a272488be2262 (claude/ci/liftoff-13s-d), fresh detached worktree, HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262
+start UTC: 2026-12-28T20:33:20Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash ci/liftoff-13s/run.sh "$PWD/out-liftoff-13s-d" "18 19 20 21 22 23"
+out: ci/liftoff-13s-d-out/ = out-liftoff-13s-d/ copied after every step; ci/liftoff-13s-d/summary.txt = its summary.txt
