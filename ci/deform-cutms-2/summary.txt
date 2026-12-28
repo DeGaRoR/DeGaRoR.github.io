@@ -1,1 +1,1 @@
-RUNNING deform-cutms-2 (* A0 REDS) on WORKER-4 since 14:10Z, alone
+RUNNING deform-cutms-2 on WORKER-4, 14:10Z; steps so far in out/steps.txt
