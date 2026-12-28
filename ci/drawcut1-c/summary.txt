@@ -1,0 +1,1 @@
+RUNNING drawcut1-c (started 14:13:14): claude/ci/drawcut1 9a23ac307, bash ci/drawcut1-c/run.sh "/workspace/wt-job-drawcut1-c/out-drawcut1-c" as written, from the repo root, alone (one lane); out-drawcut1-c/ copied to ci/drawcut1-c-out/ (PNGs and JSONs included) and pushed after every gate
