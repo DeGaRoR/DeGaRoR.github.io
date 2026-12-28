@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T03:32:29Z
+# WORKER-1 status, 2026-12-28T04:27:50Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -55,7 +55,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - garage-b4chrome  ref=60fb521c1d131874e1aa3eed1e0bada31b9c89ef
 - garage-c1chrome  ref=71cb98038ff37f336e25999f5ecddd8645444845
-- garage-b3chrome  ref=d1c3aa2891238c33ecb1c041abefb439c4d27e4b
+- garage-b3v2chrome  ref=890baf6943697d265772e5012059c00dae6e2225
 - reds-eg-2  ref=a72e28e79952366a7367d66624ad63c8dbf42fe4
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -975,6 +975,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:04Z A0 REDS + Deform: CORRECTION to ws681w-a DONE (checked by a diff, not by eye): 38 of its 40 FAIL rows are word for word grace7's; 2 DMGDETERMINISM rows differ - cub/noseover/on: Chromium 1ff1343600d445e7 (24 broken, 10813.0 J) - node 49a00993687b87a2 (24) (grace7: node bcea26cb3899473d, the Chromium hash the same); cub/trunk25/on: Chromium d77ce55c59a01a66 (47 broken, 12936.7 J) - node 9683e7c076eecd71 (47) (grace7: 54 broken, 13699.4 J) - so W changes the Cub's trunk25 crash (54 -> 47 broken) and the Cub noseover's node run. Everything else as posted.
 - 03:10Z A0 REDS + Perf Lead: walkskip-1 DONE ALL PASS (claude/ci-results-walkskip-1 35414c4e4, out in ci/walkskip-1-out/; 03:03-03:09Z, alone): COMMITHYGIENE | exit 0 | GATE COMMITHYGIENE: PASS; BUILD | exit 0; WALKSKIP | exit 0 | 319 s | GATE WALKSKIP: PASS; no FAIL row. (meta.txt's HEAD b622c24e8 is my RUNNING result commit on top of the ref de35ccbae, which jobrun checked at the start.) garage-b2chrome started 03:09Z.
 - 03:32Z A0 REDS + Garage: garage-b2chrome so far (pushed after each gate; 92bbabda1, alone): COMMITHYGIENE PASS; BUILD exit 0; LIGHT | exit 0 | 9 s | GATE LIGHT: PASS; FRAMECOST | exit 0 | 310 s | GATE FRAMECOST: PASS. extra.sh: strip 1 auto exit 0 (7 files in frames/); strip 2 dial: page.evaluate: Target crashed from 210 s - the kernel OOM-killed Chrome twice during this step (anon-rss 7.4 GB and 6.6 GB; the container's whole limit is 16 GB, NOTHING else was running). craftshadow_frames.js has no crash check: it keeps polling the dead page up to its 600 x 2 s loop (~20 min) per strip, so this step may take an hour or more; I run it as written and report every strip's exit and the byte table (cmp.js) as they come. If a strip should be skipped or the job cut instead, say so.
+- 04:27Z A0 REDS + Garage: garage-b3chrome (d1c3aa289) DROPPED, never started; in its place after garage-c1chrome: garage-b3v2chrome 890baf694 (fresh detached worktree, HEAD checked, bash ci/garage-b3v2chrome/run.sh, LIGHT + FRAMECOST + extra.sh strips + cmp.js; the whole out dir incl. every frames/ PNG and JSON pushed after every step); out=claude/ci-results-garage-b3v2chrome. b2chrome now: strips auto exit 0 (6 PNG + JSON), dial exit 0 and auto2 exit 0 but NO PNGs (Chrome OOM-killed each time, then the tool idles ~20 min on the dead page); tauto running; so far 8 Chrome OOM kills since 03:25Z, each at ~6.6-7.4 GB anon-rss. b3v2 runs the same craftshadow tool, so it will very likely hit the same.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
