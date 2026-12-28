@@ -1,0 +1,1 @@
+QUEUED fseed2 (* A0 REDS, node only, ~5 min) on WORKER-4 since 14:23Z: first, now. Ref claude/ci/fseed2 = b820db4afc (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/fseed2/run.sh "$PWD/out-fseed2" (COMMITHYGIENE, build, UPDATE PLANETHUMB CANDIDATES WEARTAB each alone); its out pushed to ci/fseed2-out/ after every gate. Own container, no helper.
