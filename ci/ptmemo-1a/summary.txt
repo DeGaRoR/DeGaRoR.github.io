@@ -1,1 +1,8 @@
-RUNNING ptmemo-1a (* A0 REDS) on WORKER-4 since 06:49Z; its out lands in ci/ptmemo-1a-out/ after every gate
+RUNNING ptmemo-1a on WORKER-4, 06:49Z; run.sh's summary so far (ci/ptmemo-1a-out/summary.txt):
+RUNNING ptmemo-1a
+JOB ptmemo-1a
+HEAD 257a2ddf82bd656fafa187db8673b481316039ac
+node v22.23.5 nproc 4 start 2026-12-28T06:49:35Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
