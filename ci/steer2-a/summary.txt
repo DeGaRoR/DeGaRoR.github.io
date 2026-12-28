@@ -51,5 +51,6 @@ PILOTCANFLY  identical  (exit 0, PASS)
 SKIS  identical  (exit 0, PASS)
 STAND  identical  (exit 0, PASS)
 PILOT shard 2/3  identical  (exit 0, PASS)
+TAKEOFF  DIFF line 1: A <  crosswind limit 4 m/s (band 12.5 m, roll 11.97 m at the limit; first failure 4.5 m/s, 19.94 m) in <t> CPU, <t> wall> | B <  crosswind limit 4 m/s (band 12.5 m, roll 11.77 m at the limit; first failure 4.5 m/s, 19.55 m) in <t> CPU, <t> wall>  (exit A 0 PASS, B 0 PASS)
 
 == L6 steer_ident, A2 vs B, --tier=all: PARTS,JOIN,PANELGEAR,GARAGEIDS (every line it printed)
