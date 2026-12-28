@@ -236,6 +236,8 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
 //   11d A LAKE IS NOT THE SEA: afloat at cb_sea (Cabin Lake) and w19 (High Lake), the bits of the exact ground and of the coast-blind
 //       ceiling, and the same reads as the coast-blind one - the coast's bound leaves an inland lake alone (its carved bed is the
 //       lake law's, 28_island lakeBed: a later step). (ceilgrid-2, 28 Dec: 11c asked cb_sea for a gain - a lake, named "sea")
+//   11e THE SHORE (A0): at mk_sea and SEA, the Petrel taxiing out of the water onto the beach and the float Cub drifting into the
+//       shore, 1200 frames: the exact ground's bits and the coast-blind ceiling's, and the nodes within 0.3 m of the ground
 {
   // 10a
   const cells = [];
@@ -359,6 +361,43 @@ for (const [W, name] of [[WR, 'raster on'], [W0, 'raster off']]) {
       timingC.push(`${id} ${N.ms}/${O.ms}/${X.ms} ms`);
     }
     console.log('     (11: ms coast-ceil / coast-blind / the exact ground: ' + timingC.join('; ') + ')');
+    // 11e THE SHORE (A0 28 Dec: where a wrong sea bound would show): at the sea starts, the nearest shore (the first ground over
+    // 0.2 m along 36 bearings from the lane); the amphibian (the Petrel) set on the water 35 m off it, heading in, at a third of its
+    // throttle - it taxis out of the water onto the beach; and the float Cub, engine off, 20 m off it, drifting in at 3 m/s - a hull
+    // into the shore. 1200 frames each: every frame's cg and every node at the end the bits of the exact ground and of the coast-blind
+    // ceiling, and the nodes came within 0.3 m of the ground (the case reaches the shore)
+    const cardOf = f => JSON.parse(JSON.stringify(loadBuild(path.join(__dirname, '..', 'builds', f)).spec));
+    const PETREL = cardOf('candidates/superpetrel_V4_2.json'), FLOATS = cardOf('pa18_floats_2026-10-23.json');
+    const shoreOf = (W, a) => { let best = null;
+      for (let k = 0; k < 36; k++) { const ux = Math.cos(k * Math.PI / 18), uz = Math.sin(k * Math.PI / 18);
+        for (let d = 20; d <= 800; d += 5) { const h = W.terrainH(a.x + ux * d, a.z + uz * d);
+          if (h > 0.2) { if (!best || d < best.d) best = { d, ux, uz }; break; } } }
+      return best; };
+    const shore = (spec, id, thr, v0, off) => {
+      const def = C.buildGen(C.genMigrateSpec(JSON.parse(JSON.stringify(spec))));
+      const W = IN.islandWorld('jolene', { premises: PREM, groundRaster: true });
+      const a = W.aerodromes.find(q => q.id === id), st = C.siteOf(id), S = shoreOf(W, a);
+      if (!S) return { err: 'no shore within 800 m of ' + id };
+      const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
+      C.placeStart(sim, a, st && st.stand ? st.stand : null, W.terrainH, def.refs);
+      // turned about its cg to head in (its nose: +x of the build, as placeStart's heading reads it), moved to `off` m off the shore
+      const c0 = sim.cgPos(), hd = Math.atan2(S.uz, S.ux), h0 = a.hdg || 0, dth = hd - h0, cs = Math.cos(dth), sn = Math.sin(dth);
+      const tx = a.x + S.ux * (S.d - off), tz = a.z + S.uz * (S.d - off);
+      for (let i = 0; i < sim.n; i++) { const dx = sim.p[i*3] - c0[0], dz = sim.p[i*3+2] - c0[2];
+        sim.p[i*3] = tx + dx * cs - dz * sn; sim.p[i*3+2] = tz + dx * sn + dz * cs; sim.v[i*3] = v0 * S.ux; sim.v[i*3+1] = 0; sim.v[i*3+2] = v0 * S.uz; }
+      Object.assign(sim.ctl, { thr, brake: 0 });
+      if (thr > 0 && sim.setEngine && sim.eng) for (let i = 0; i < sim.eng.length; i++) sim.setEngine(i, { key: 'both', running: true });
+      const cg = []; let reads = 0, near = Infinity; const t = Date.now();
+      for (let k = 0; k < 1200; k++) { sim.step(1 / 60); reads += sim.out.gndSampled || 0; const e = sim.cgPos(); cg.push(e[0], e[1], e[2]);
+        if (k % 10 === 9) for (let i = 0; i < sim.n; i++) { const g = sim.p[i*3+1] - W.terrainH(sim.p[i*3], sim.p[i*3+2]); if (g < near) near = g; } }
+      return { cg: Float64Array.from(cg), P: Float64Array.from(sim.p), reads, near, ms: Date.now() - t, shore: S.d };
+    };
+    for (const id of ['mk_sea', 'SEA']) for (const [name, spec, thr, v0, off] of [['the Petrel taxiing out onto the beach', PETREL, 0.33, 0, 35], ['the float Cub drifting into the shore', FLOATS, 0, 3, 20]]) {
+      const N = shore(spec, id, thr, v0, off);
+      if (N.err) { verdict(false, `11e ${id}: ${N.err}`); continue; }
+      const X = ENV('FLYDIY_EXACT_GROUND', '1', () => shore(spec, id, thr, v0, off)), O = OFFC(() => shore(spec, id, thr, v0, off));
+      verdict(same(N, X) && same(N, O) && N.near < 0.3, `11e ${id}, ${name} (the shore ${N.shore} m from the lane), 1200 frames: the bits of the exact ground (${same(N, X) ? 'the same' : 'DIFFER'}) and of the coast-blind ceiling (${same(N, O) ? 'the same' : 'DIFFER'}); the nodes came within ${N.near.toFixed(2)} m of the ground (< 0.3: the shore reached); ${N.reads} / ${O.reads} reads`);
+    }
   }
 }
 // ---- 7 the source
