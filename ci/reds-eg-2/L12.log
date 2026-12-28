@@ -1,0 +1,129 @@
+[run_gates] 0/5 jobs done · running PARKED 30 s, NAMES 30 s
+=== PACECADENCE ===
+GATE PACECADENCE: PASS
+=== PACE ===
+PASS the PACE block found in app.js
+PASS the boot default: none stored 30 (cap 30), pv 6 gamer auto -> 30, pv 6 ultra auto -> auto, a picked auto -> auto, a stored 60 -> 60
+PASS 60 Hz capped at 30: 301 frames in 10 s, every one 2 steps
+PASS   the sim ran 10.017 s in 10 s of wall clock
+PASS 60 Hz capped at 60: 601 frames, one step each
+PASS 144 Hz capped at 60: 600 frames (~600), the sim 10.000 s in 10 s
+PASS 144 Hz uncapped: 1440 frames (~1440), the sim 10.000 s in 10 s
+PASS a 50 ms frame owes 3 steps (3), a 200 ms hitch 4 (4, the rest forgotten - today's, dt 0.200), a 900 ms stall 1 (1, dt 16.7 ms: the lost time not owed), the next 60th 1 (1)
+PASS   capped at 30: a 60 s freeze moves the sim 33.3 ms (the cap's one frame), dt 33.3 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS   capped at 60: a 60 s freeze moves the sim 16.7 ms (the cap's one frame), dt 16.7 ms; the next second flies 1.000 s - real time again, nothing owed (stalls 1)
+PASS auto: 22 ms frames drop it to 30 (cap 30, the scale told 33.3)
+PASS auto at 30, a 9 ms frame: a trial of 60 (cap 60, 1 up)
+PASS   the trial holds at 16.7 ms: it stays at 60
+PASS   a trial that misses (light JavaScript, a 22 ms frame - the GPU's): back to 30, the next trial held 47 s (2 failed)
+PASS a rig: every refresh a frame of one 1/60 step, whatever the cap (121 frames)
+PASS   ?pace=1 turns the clock on in a rig
+PASS a call with no timestamp (the harness): one step of 1/60
+PASS a 120 ms hitch every second at 60: not a reading, it holds 60 (cap 60, 0 down)
+PASS a 2 s burst of 22 ms frames: it holds 60 (cap 60)
+PASS dropped to 30, then 14 ms of one-step work: a trial of 60 that holds (cap 30 -> 60)
+PASS trials that miss (4): the hold doubles past 30 s (G1295), 36 s at most (<= 300)
+PASS the runaway (15 ms + 16 ms a step, capped at 30): 20.1 fps (the unguarded clock ~12), at most 2 steps a frame, 399 frames capped
+PASS   the dilation reported 67 % (the sim ran 67 % of the wall clock), 6.6 s let go, the step read 16.0 ms
+PASS heavy but holdable (15 ms + 9 ms a step): no frame capped, the sim at 100 % of the wall clock (30.0 fps)
+PASS a light 30 (8 ms + 3 ms a step): the dilation 100 %, nothing capped
+PASS a 900 ms freeze stays in the readout's history (max 900 ms) and is counted (1, worst 900 ms)
+PASS   auto at 60 fps with a 600 ms freeze every second: still 60 (0 drops) - a freeze is not a frame rate
+PASS   a 4 s gap with the page hidden (a tab away): not a freeze (1), counted away (1), not in the history
+PASS the latch: dropped to 30, then a 17 ms one-step loop (even at 60) - back to 60 (cap 30 -> 60, 1 up), the next 30 s all at 60 (58.1 fps delivered, work read 17.0 ms)
+PASS the cockpit (11 ms, a 28 ms spike every 8th frame: 52.7 fps while at 60): settles at 30 (3 down), 5 % of the next 60 s at 60 (the trials), the 30 even (0 % uneven)
+PASS   a rare spike (1 frame in 40): it holds 60 (0 down, 59.0 fps delivered)
+PASS   the Cub's 21 ms loop (60 would judder at ~48 fps): a clean 30 - 5 trials in 120 s (<= 6), 6 % of the frames at 60 (the trials, 5 cut short - G1160; < 10, 16 before)
+PASS   a frame that cannot hold 60 (26 ms): 5 trials in 120 s (<= 6, the hold doubling to 30 s), 10 % of the frames at 60, median 33.3 ms
+PASS   the edge swinging over 12 s: 6 ups in 300 s (<= 12; 24 without G990's 20 s rule), 6 counted as missed trials
+PASS the head's block (headCam .. update) and easeK found in app.js
+PASS   the look's pitch under alternating 16.7 / 50 ms frames: 9.900 .. 9.900 deg (spread < 0.01)
+PASS   a tenth of the way to level: 9.90 deg on an aeroplane at 11 (~9.9)
+PASS the POSE_LERP block found in app.js
+PASS 60 Hz, frames alternating 16.7 / 33.3 ms (1 and 2 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 then 3 steps (16.7 / 50 ms) [steps 1:198 3:198]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 1 / 2 / 3 steps in turn [steps 1:132 2:132 3:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS an uneven 45 fps (22.2 ms +- 3 ms) [steps 1:264 2:132]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 248 mm), restored bit for bit
+PASS a 60 Hz screen capped at 30 (2 steps each) [steps 2:196]: the drawn x 0.000 mm off a straight line at 30.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS 2x, 1 and 2 frames of steps (2 and 4 steps) [steps 1:198 2:198]: the drawn x 0.000 mm off a straight line at 60.00 m/s (< 0.5; the newest step's 0 mm), restored bit for bit
+PASS   the drawn pose between the last two steps on every frame (0.75 .. 0.75 of a step behind the newest)
+PASS   the sim stepped with the draws and without them: the same positions to the bit (x 300 m)
+PASS   a rig: nothing drawn between steps (0 swaps), the newest step as before
+PASS   the positions moved outside the steps (a reset): the pair dropped, the aeroplane drawn where it now is (x -500)
+GATE PACE: PASS
+[run_gates] 4/5 jobs done · running PARKED 60 s
+[run_gates] 4/5 jobs done · running PARKED 90 s
+[run_gates] 4/5 jobs done · running PARKED 120 s
+[run_gates] 4/5 jobs done · running PARKED 150 s
+[run_gates] 4/5 jobs done · running PARKED 180 s
+[run_gates] 4/5 jobs done · running PARKED 210 s
+[run_gates] 4/5 jobs done · running PARKED 240 s
+[run_gates] 4/5 jobs done · running PARKED 270 s
+[run_gates] 4/5 jobs done · running PARKED 300 s
+[run_gates] 4/5 jobs done · running PARKED 330 s
+[run_gates] 4/5 jobs done · running PARKED 360 s
+=== PARKED ===
+the cook: 3 keys, cooked on build cb6bf0846e16 - STALE for this build (efc336a6ee27): the page captures live until tools/parked_cook.js runs
+  11 mine:parkC172: 321674 tris under the Cub, 321674 under the metal Cessna; geometry 44c938428212b2c8 / 44c938428212b2c8, atlas 720814d5a29056d2 / 720814d5a29056d2 (24 s)
+  11 list:50: 334720 tris under the Cub, 334720 under the metal Cessna; geometry a2b0f9878784200f / a2b0f9878784200f, atlas 08f0d5335cfe842c / 08f0d5335cfe842c (20 s)
+  11b list:50: 1 inside-only buckets, 6666 triangles; in the cut 0; silhouette x 10426 / 10426, y 57984 / 57984, z 20936 / 20936; doctored 6666
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+[stderr]
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+parked: no worker, decimating inline: URL is not defined
+=== NAMES ===
+GATE NAMES - 19 real names held out of 321 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+  HELD x2 "Tongass Marine Supply" (A0 / the user): a PAINTED sign (assets/billboards, the user's own picture; sign_tex.js is sign_prep.js's output): the board shows the words - repaint it (proposed: Harbour Marine Supply) and re-run tools/sign_prep.js
+  HELD x1 "After this rain, Tamgas Hill strip will be soft" (A0): a RECORDED voice line (wx.softStrip.1): the mp3 says the old name. Not on the air since 16 Dec (radio_talk.js HELD, row 8); to record again as "Fishing Village Strip" (tools/audio/voice_render.py, local)
+SELFTEST (each break must go red; the kept case must stay green)
+  caught a brief names the real hill (src/core/72_contract_data.js:582: Tamgas in "Show us the old field still flies: over to Tamgas Hill and back.")
+  caught the table names the real town (src/core/01_names.js:30: Metlakatla in "Metlakatla")
+  caught the record's site back to a real organisation (tools/fixtures/island_jolene.json:.layers.sites[19].name: Tongass in "Tongass Federal Credit Union")
+  caught a card names the real island (src/viewer/boot_cards.js:46: Annette in "'s hills, shores and forests come from real elevation and land-cover data; it is Annette Island. Its highest )
+  caught the built page carries a real name (index.html script 3:42: Tamgas in "Tamgas Hill Strip")
+  caught the map pack says the old dock (src/viewer/map_pack.js:3: Annette in "Annette Dock")
+  caught the override undone (a saved record shows its old name) (a saved record naming HOME "Jumbo HOME" shows "Jumbo HOME" / "Jolene AFB 13/31", not the table's "Jolene AFB 13/31")
+  caught a stale hold (the sign fixed, the hold left) (a stale hold (nothing shows "Tongass Marine Supply" any more): remove it from HOLDS)
+  caught 5 the logbook prints its ids again (WS-232) (5 src/viewer/garage.js: the logbook row prints its ids ("HOME → w14"))
+  caught 5 the storage header prints its ids again (WS-232) (5 src/viewer/storage_ui.js: the storage header prints its ids ("HOME.2 at HOME"))
+  caught 6 a new strip of the editor, not named yet (6 the runway w99 ("strip 33" in the record) has no name in the table (01_names.js fields))
+  caught 6 a runway named by its id (6 the runway w11 is named by an id: "w11")
+  caught 6 a runway carrying the editor's number (6 the runway w11 carries the editor's number, not a name: "strip 20")
+  caught 6 two runways with one name (6 the contract fields name w11 "Cabin Lake Meadow", the table "The Ridge")
+  caught 6 the map a name behind the table (6 the map names w12 "Ridge Strip", the table "The Ridge")
+  caught 7 the autopilot prints the field id (7 src/core/43_pilot.js: the autopilot's circuit line prints the field id ("declared at w3"))
+  caught 7 the autopilot prints the plot id (7 src/core/43_pilot.js: the autopilot's taxi-in line prints the plot id ("its own stand (HOME.2)"))
+  caught 7 the loading screen prints the strip id (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the loading screen adds the builder's word ("Cove Land (coarse)") (7 src/viewer/app.js: the loading screen prints the strip's id ("laying out the world: strip w11"))
+  caught 7 the empty stand prints the hangar id (7 src/viewer/app.js: the empty stand prints a hangar id ("in HOME.2"))
+  caught 7 a fallback to the raw id (7 src/core/75_career_wire.js:398: a field without a row is shown by its id (CONTRACT_FIELDS[id].name : id))
+  caught 7 a job lands at the hill (7 CONTRACT_TEXT.ct.field.02.brief.t sends you to land at the hill, not its strip ("Fishing Village Strip"): "A crate waits at Ridgeback.")
+  caught 8 the old radio line back on the air (8 the station plays the held line wx.softStrip.1)
+  caught 8 another line of the radio names the old town (8 the radio speaks an old name (wx.softStrip.2: Metlakatla): "The Metlakatla strips will be mushy after the rain, so mind your wheels.")
+  caught 8 the line recorded again, its hold left (8 the held line wx.softStrip.1 names nothing old any more: take it off radio_talk.js HELD)
+  caught 7 a line of the story says HOME (7 src/core/79_story.js:485 writes the id "HOME" in its text: "No strip on the island is the cabin yet (name one "Cabin…" in the scenery editor): the s)
+  caught 7 the hangar refusal prints its id (7 playerGoTo (locked) prints the id "HOME.2": "HOME.2 is not yours yet")
+  green  a real name in a COMMENT (never shown)
+  selftest: 28 of 28 as they must be
+(37.5 s)
+GATE NAMES: PASS
+=== PANEL ===
+GATE PANEL: PASS
+
+──────── summary ────────
+PACECADENCE PASS     0.3 s
+PACE      PASS     0.1 s
+PARKED    PASS   363.9 s
+NAMES     PASS    37.5 s
+PANEL     PASS     0.8 s
+total            402.6 s
+wall             363.9 s  (jobs 2)
+
+BATTERY: PASS
