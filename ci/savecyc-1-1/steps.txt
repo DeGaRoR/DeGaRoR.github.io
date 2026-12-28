@@ -1,0 +1,18 @@
+[sub 1 of 36] 21:30:24 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 1 of 36
+[sub 1 of 36] 21:30:28 build exit 0
+[sub 1 of 36] 21:59:43 census exit 0
+[sub 7 of 36] 23:46:27 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 7 of 36
+[sub 7 of 36] 23:46:31 build exit 0
+[sub 7 of 36] 00:25:54 census exit 0
+[sub 13 of 36] 00:26:27 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 13 of 36
+[sub 13 of 36] 00:26:31 build exit 0
+[sub 13 of 36] 00:53:38 census exit 0
+[sub 19 of 36] 00:54:10 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 19 of 36
+[sub 19 of 36] 00:54:15 build exit 0
+[sub 19 of 36] 01:28:10 census exit 0
+[sub 25 of 36] 01:29:15 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 25 of 36
+[sub 25 of 36] 01:29:19 build exit 0
+[sub 25 of 36] 01:53:49 census exit 0
+[sub 31 of 36] 01:53:59 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 31 of 36
+[sub 31 of 36] 01:54:03 build exit 0
+[sub 31 of 36] 02:31:45 census exit 0

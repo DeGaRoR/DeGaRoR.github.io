@@ -1,29 +1,29 @@
-RUNNING savecyc-1-1: sub 31 of 36 ended 02:32:11: job.sh sub 31 exit 0 02:31:45
+DONE savecyc-1 shard 1 of 6
 -- JOB savecyc-1 shard 1 of 6 (A0 REDS, read only): claude/ci-input-savecyc-1 at 3a17143c9effd78d817a7c8406c3846091eab51e, fresh detached worktree, HEAD 3a17143c9effd78d817a7c8406c3846091eab51e (checked)
 -- WORKER-2: run as the six sub-shards of 36 that make shard 1 of 6 exactly (census.js: mine = files.filter((f, i) => i % N === K - 1)): 1 7 13 19 25 31; each 'bash ci_input/savecyc/job.sh ../ci/savecyc-1-1/res/sub_<j>of36 <j> 36', the tree unchanged. Why: one card takes 12-25 min, so the whole shard (~18 cards) outlasts the 2-hour cap of a task here, and census.js cannot resume.
+[sub 1 of 36] 21:30:24 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 1 of 36
+[sub 1 of 36] 21:30:28 build exit 0
+[sub 1 of 36] 21:59:43 census exit 0
+[sub 7 of 36] 23:46:27 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 7 of 36
+[sub 7 of 36] 23:46:31 build exit 0
+[sub 7 of 36] 00:25:54 census exit 0
+[sub 13 of 36] 00:26:27 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 13 of 36
+[sub 13 of 36] 00:26:31 build exit 0
+[sub 13 of 36] 00:53:38 census exit 0
+[sub 19 of 36] 00:54:10 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 19 of 36
+[sub 19 of 36] 00:54:15 build exit 0
+[sub 19 of 36] 01:28:10 census exit 0
+[sub 25 of 36] 01:29:15 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 25 of 36
+[sub 25 of 36] 01:29:19 build exit 0
+[sub 25 of 36] 01:53:49 census exit 0
+[sub 31 of 36] 01:53:59 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 31 of 36
+[sub 31 of 36] 01:54:03 build exit 0
+[sub 31 of 36] 02:31:45 census exit 0
 
-sub  1 of 36: DONE (3 cards)
-sub  7 of 36: DONE (3 cards)
-sub 13 of 36: DONE (3 cards)
-sub 19 of 36: DONE (3 cards)
-sub 25 of 36: DONE (3 cards)
-sub 31 of 36: DONE (3 cards)
-
-bugReports/cessnaFloatsWOrks.json | fus STABLE (0/-) | cowl - | 689 s
-builds/chinook_2026-09-21_corrected.json | fus STABLE (0/-) | cowl - | 526 s
-tools/fixtures/test_copies/carbon_cub_ss_pod.json | fus STABLE (0/-) | cowl - | 540 s
-builds/boatlab/rodBoat.json | fus STABLE (0/-) | cowl - | 776 s
-builds/player/blue_plane_2026-12-20.json | fus STABLE (0/-) | cowl - | 534 s
-tools/fixtures/test_copies/cessnaMetal (1).json | fus STABLE (0/-) | cowl STABLE (0/-) | 1053 s
-builds/candidates/build_v7_ultralight_2026-09-05_floats.json | fus STABLE (0/-) | cowl - | 577 s
-builds/player/minimax_2026-12-04.json | fus STABLE (0/-) | cowl - | 461 s
-tools/fixtures/test_copies/dc3_study_2026-10-23.json | fus STABLE (0/-) | cowl - | 588 s
-builds/candidates/electric_trainer.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1025 s
-builds/player/the_bee_2026-12-21.json | fus STABLE (0/-) | cowl - | 483 s
-tools/fixtures/test_copies/mosquito.json | fus STABLE (0/-) | cowl - | 526 s
-builds/candidates/pc6_drafting_2026-11-11.json | fus STABLE (0/-) | cowl - | 523 s
-tools/fixtures/test_copies/_bench_fixture_build.json | fus STABLE (0/-) | cowl - | 478 s
-tools/fixtures/test_copies/ruckus_struts_2026-11-10.json | fus STABLE (0/-) | cowl - | 469 s
-builds/candidates/superpetrel_V4_2.json | fus STABLE (0/-) | cowl - | 637 s
-tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1005 s
-tools/fixtures/test_copies/superpetrel_V4_1.json | fus STABLE (0/-) | cowl - | 620 s
+== classes (fus / cowl)
+      3 cowl STABLE
+     18 fus STABLE
+== every card not STABLE, or with an error
+== the save lists of those
+-- WORKER-2: 18 cards; end 2026-12-28T02:32:15Z; OOM kills: 0
+DONE-SUM

@@ -1,0 +1,18 @@
+bugReports/cessnaFloatsWOrks.json | fus STABLE (0/-) | cowl - | 689 s
+builds/chinook_2026-09-21_corrected.json | fus STABLE (0/-) | cowl - | 526 s
+tools/fixtures/test_copies/carbon_cub_ss_pod.json | fus STABLE (0/-) | cowl - | 540 s
+builds/boatlab/rodBoat.json | fus STABLE (0/-) | cowl - | 776 s
+builds/player/blue_plane_2026-12-20.json | fus STABLE (0/-) | cowl - | 534 s
+tools/fixtures/test_copies/cessnaMetal (1).json | fus STABLE (0/-) | cowl STABLE (0/-) | 1053 s
+builds/candidates/build_v7_ultralight_2026-09-05_floats.json | fus STABLE (0/-) | cowl - | 577 s
+builds/player/minimax_2026-12-04.json | fus STABLE (0/-) | cowl - | 461 s
+tools/fixtures/test_copies/dc3_study_2026-10-23.json | fus STABLE (0/-) | cowl - | 588 s
+builds/candidates/electric_trainer.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1025 s
+builds/player/the_bee_2026-12-21.json | fus STABLE (0/-) | cowl - | 483 s
+tools/fixtures/test_copies/mosquito.json | fus STABLE (0/-) | cowl - | 526 s
+builds/candidates/pc6_drafting_2026-11-11.json | fus STABLE (0/-) | cowl - | 523 s
+tools/fixtures/test_copies/_bench_fixture_build.json | fus STABLE (0/-) | cowl - | 478 s
+tools/fixtures/test_copies/ruckus_struts_2026-11-10.json | fus STABLE (0/-) | cowl - | 469 s
+builds/candidates/superpetrel_V4_2.json | fus STABLE (0/-) | cowl - | 637 s
+tools/fixtures/test_copies/build_v10_engcfg_trimotor_2026-10-22.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1005 s
+tools/fixtures/test_copies/superpetrel_V4_1.json | fus STABLE (0/-) | cowl - | 620 s
