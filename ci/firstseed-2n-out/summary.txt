@@ -1,1 +1,7 @@
-RUNNING firstseed-2n: started 14:37 UTC on 0df5f5c2db2c0e4501982cf5247d7977f29ed61c (HEAD checked)
+RUNNING firstseed-2n
+JOB firstseed-2n
+HEAD 0df5f5c2db2c0e4501982cf5247d7977f29ed61c
+node v22.23.5 nproc 4 start 2026-12-28T14:37:42Z
+== verdicts
+COMMITHYGIENE | exit 0 | 8 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
