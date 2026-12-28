@@ -140,8 +140,8 @@ const run = (build, out) => new Promise(res => { const c = spawn(process.execPat
   for (const [what, f] of MUT) { const mut = f(src); let m = null; if (mut !== src) try { m = module1(mut, ''); } catch (e) { m = null; }
     check('M2', mut !== src && (!m || !m1ok(m)), 'the broken copy "' + what + '" fails M1', mut === src ? 'the mutant did not apply' : m ? 'caught' : 'caught (did not run)'); }
   // S the source
-  const at = src.indexOf("    solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);"), seg = at >= 0 ? src.slice(at, at + 700) : '';
-  check('S', at >= 0 && /\n    if \(relHold\) framePresented = false;\n    else if \(aa\) framePresented = aa\.render\(/.test(seg) && /renderer\.render\(inGarage && !introAt \? garageScene\(\) : scene, camera\);\n    solidSort\.cabin\(null\);/.test(seg),
+  const at = src.indexOf("    solidSort.cabin(CABIN_FIRST && !inShed && !inGarage && cam.mode === 'cockpit' ? craft : null);"), seg = at >= 0 ? src.slice(at, at + 900) : '';
+  check('S', at >= 0 && /\n {4,6}if \(relHold\) framePresented = false;\n {4,6}else if \(aa\) framePresented = aa\.render\(/.test(seg) && /renderer\.render\(inGarage && !introAt \? garageScene\(\) : scene, camera\);\n(    \} finally \{ seatCullRestore\(\); \}\n)?    solidSort\.cabin\(null\);/.test(seg),
     'app.js sets the cabin right before the main picture (the seat, not the shed or the garage) and takes it off right after');
   check('S', /window\.FLYDIY_SOLIDFIRST = \{[^\n]*setCabinFirst/.test(src) && /let CABIN_FIRST = !\(typeof location !== 'undefined' && \/\[\?&\]cabinfirst=0/.test(src), 'the switch: ?cabinfirst=0, FLYDIY_SOLIDFIRST.setCabinFirst');
   if (argv.includes('--nopage')) { console.log('GATE CABINFIRST: ' + (FAIL ? 'FAIL' : 'PASS') + ' (no page)'); process.exit(FAIL ? 1 : 0); }
