@@ -1,2 +1,3 @@
 13:14:32 fresh detached worktree /workspace/wt-t28-8n HEAD b64a1eafa9b806e38bc7ac134be51afb7842ea47; out: claude/ci-results-t28-8n, files under ci/t28-8n-out/
 13:14:32 cmd from the root: bash ci/t28-8/run.sh n "$PWD/out-t28-8n" (read first: NO build; COMMITHYGIENE BUILT GLARESEAT each alone, --jobs=1)
+13:35:21 run.sh exit 0; tree after: 0 changed paths under flyDiy/ (0 = put back)
