@@ -1,0 +1,8 @@
+camjit-1 HEAD 51a56f79361b2d8c585bdc4fd2dca819900609dd
+RAN camjit-1
+BUILD | exit 0 | 3 s
+HOME0 | exit 1 | 0 s
+W20_0 | exit 1 | 0 s
+HOME8 | exit 1 | 0 s
+W20_8 | exit 1 | 0 s
+DONE camjit-1
