@@ -1,0 +1,1 @@
+QUEUED mw4-d (* A0 REDS, tonight's test tree, deadline 18:05Z) on WORKER-4 since 17:28Z: head of the queue, now (deform-perfrest-b2 stopped for it). Ref claude/ci/mw4-d = adf4e05462 (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/mw4-d/run.sh "$PWD/out-mw4-d"; its out pushed to ci/mw4-d-out/ after each gate.
