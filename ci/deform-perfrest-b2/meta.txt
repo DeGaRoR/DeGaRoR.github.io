@@ -1,3 +1,2 @@
-job deform-perfrest-b2 (* A0 REDS, Deform: COMMITHYGIENE, build, SIMWORKER-EDGES -PAGE -PLACE -FLOAT each alone); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T16:18:30Z
+job deform-perfrest-b2 (* A0 REDS, Deform: COMMITHYGIENE, build, SIMWORKER-EDGES -PAGE -PLACE -FLOAT each alone); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T17:44:48Z
 ref claude/ci/deform-perfrest-b2 = 3fa063d1b1b90cd1bfe998c881b028c8f69c8b33, HEAD 3fa063d1b1b90cd1bfe998c881b028c8f69c8b33 (fresh detached worktree); cmd from the repo root: bash ci/deform-perfrest-b2/run.sh "$PWD/out-deform-perfrest-b2"; its out copied whole to ci/deform-perfrest-b2-out/
-STOPPED at 2026-12-28T17:28:12Z (A0 REDS: mw4-d first); the rerun from the start follows mw4-d

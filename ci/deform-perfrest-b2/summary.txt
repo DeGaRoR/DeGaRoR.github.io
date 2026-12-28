@@ -1,6 +1,1 @@
-STOPPED deform-perfrest-b2 at 17:28:09 UTC by WORKER-4 (A0 REDS: mw4-d, tonight's test tree, to the head of the queue; deadline 18:05Z). It runs again from its start after mw4-d, in a fresh worktree; this run's out, as it stood, is in stopped-1/ (SIMWORKER-PLACE was cut mid-run there: NO VERDICT for this run).
-== verdicts as they stood
-COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
-BUILD | exit 0
-SIMWORKER-EDGES | exit 0 | 1871 s | GATE SIMWORKER-EDGES: PASS;
-SIMWORKER-PAGE | exit 0 | 1251 s | GATE SIMWORKER-PAGE: PASS;
+RUNNING deform-perfrest-b2 (* A0 REDS) on WORKER-4 since 17:45Z; its out lands in ci/deform-perfrest-b2-out/ after every gate
