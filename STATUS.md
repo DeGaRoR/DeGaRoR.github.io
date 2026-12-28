@@ -1,14 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T20:05:23Z (UTC)
+- updated: 2026-12-28T20:07:57Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: camjit-2 + ws794-local-1-built HERE
-- last progress: 20:05Z ws794-local-1-built started beside camjit-2
+- running job: camjit-2 HERE; then ws794-1n, worldorigin-1, ws808 b1, dec16
+- last progress: 20:07Z ws794-local-1-built and grassfoot-1-built DONE (build 0, 6 built files each)
 - queue: camjit-2 (dbc8687fb1 -> claude/ci-results-game-camjit-2): RUNNING HERE since 19:54Z
-ws794-local-1-built (7566d4c6fb; ~5 min, needed tonight): RUNNING HERE beside camjit-2 since 20:05Z (a build; camjit-2 counts, not timings)
-grassfoot-1-built (116e11b770; only if its results branch is not on origin): right after it
 ws794-1n (7566d4c6fb, 12 node gates, ~1 h): after camjit-2
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
@@ -205,6 +203,8 @@ ws808-programs-dec16 (74183b7cf6): then
 - mw4-a (* A0 REDS, tonight's test tree; cf2efde224; 17:30-17:45Z 28 Dec): DONE 6/6 gates PASS; extra WALKSKIP-SELFTEST FAIL (mutant 'wide' not caught by row 2; old, deaf caught); out a111b43ee
 - planes-flexbis-2 (* A0 REDS for Planes, read-only bisect; ecde0f3a1c; 17:51-18:34Z 28 Dec): DONE 12/12 points, both reds (WINGFLEX arch chinook 1.12 %, DESIGNCHECK boom 4.2 mm) at every point back to 3000143ba5 (16 Dec); out 6f20ac0e4
 - planes-flexbis-3 (* A0 REDS for Planes, read-only bisect; 0495315784; 18:42-19:54Z 28 Dec): DONE 12/12 points; WINGFLEX chinook turns red between bb791078c8 (9 Dec, PASS, semi 4.87 m) and c1f012ff0a (10 Dec, FAIL, semi 5.30 m); DESIGNCHECK boom red (4.1 mm) at all 12 back to 30 Nov; out 79d17acc6
+- ws794-local-1-built (* A0 REDS; 20:04-20:06Z 28 Dec): DONE build 0, 6 built files in built/; out 6e7d173dc
+- grassfoot-1-built (* A0 REDS; 20:04-20:06Z 28 Dec): DONE build 0, 6 built files in built/; out fea409221
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
