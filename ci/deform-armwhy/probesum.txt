@@ -1,0 +1,100 @@
+DC-3 land: y 9012 b 33 vmax 0.003, last armed at 6.27 s; its last armed second armed 41/60 (scrape 41)
+    scrape 20 fr, ratio -0.21..-0.108: node MNTR
+    scrape 15 fr, ratio -0.192..-0.112: node MNTL
+    scrape 4 fr, ratio -0.118..-0.1: node WB
+DC-3 crash: y 8760 b 10 vmax 0.008, last armed at 30 s; its last armed second armed 60/60 (load 60)
+    load 60 fr, ratio -0.543..-0.543: WR-WB [wing] straight, ep 0.0044, fy0 41274 fyM 55667
+T-RUEX land: y 5214 b 6 vmax 0, last armed at 4.12 s; its last armed second armed 29/60 (scrape 29)
+    scrape 27 fr, ratio -0.382..1.795: node S0BR
+    scrape 2 fr, ratio -0.107..-0.1: node S0BL
+T-RUEX crash: y 3693 b 6 vmax 0, last armed at 5.03 s; its last armed second armed 20/60 (scrape 16, load 4)
+    scrape 13 fr, ratio -0.524..0.572: node S0BR
+    load 4 fr, ratio -0.601..-0.537: AXLEL-AXLER [gear] straight, ep 0, fy0 21112 fyM 21112
+    scrape 3 fr, ratio -0.118..0.642: node S0BL
+Cub land: y 1748 b 17 vmax 0, last armed at 30 s; its last armed second armed 60/60 (load 60)
+    load 60 fr, ratio -0.56..-0.56: WR-S1TR [wing] straight, ep 0, fy0 10443 fyM 10443
+Cub crash: y 0 b 0 vmax 2.528, last armed at 0.45 s; its last armed second armed 14/27 (load 14)
+    load 13 fr, ratio 0.514..0.755: AXLEL-AXLER [gear] straight, ep 0, fy0 6776 fyM 6776
+    load 1 fr, ratio -0.503..-0.503: AXLER-S1BR [gear] straight, ep 0, fy0 1844 fyM 1844
+list:41 raw superpetrel_V4_2.json: y 399 b 24 vmax 1.344, last armed at 10 s; the last 2 s armed 66/120 (load 66)
+    load 35 fr, ratio -0.755..-0.504: HTR-VX [wire] straight, ep 0, fy0 15182 fyM 15182
+    load 31 fr, ratio -0.884..-0.509: HTL-VX [wire] straight, ep 0, fy0 15182 fyM 15182
+list:41 cert superpetrel_V4_2.json: y 399 b 24 vmax 1.344, last armed at 10 s; the last 2 s armed 66/120 (load 66)
+    load 35 fr, ratio -0.755..-0.504: HTR-VX [wire] straight, ep 0, fy0 15182 fyM 15182
+    load 31 fr, ratio -0.884..-0.509: HTL-VX [wire] straight, ep 0, fy0 15182 fyM 15182
+list:50 raw cessna172r_2026-11-08.json: y 954 b 12 vmax 13.922, last armed at 10 s; the last 2 s armed 120/120 (scrape 120)
+    scrape 70 fr, ratio 13.242..14.528: node TPB
+    scrape 19 fr, ratio 14.066..14.541: node S6BL
+    scrape 14 fr, ratio 13.88..14.528: node S6BR
+list:50 cert cessna172r_2026-11-08.json: y 4103 b 6 vmax 0.007, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio -0.606..-0.596: AXLEL-AXLER [gear] straight, ep 0, fy0 21112 fyM 21112
+list:56 cert skymaster_2026-12-21.json: y 5647 b 6 vmax 0.016, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio 0.508..0.512: WF-WR [wing] straight, ep 0, fy0 8019 fyM 8019
+list:106 cert spitfire_wip_2026-12-04.json: y 24392 b 17 vmax 0.532, last armed at 9.95 s; the last 2 s armed 24/120 (scrape 24)
+    scrape 8 fr, ratio -0.118..-0.1: node WF
+    scrape 4 fr, ratio -0.168..-0.1: node WF
+    scrape 3 fr, ratio -0.11..-0.1: node WF
+list:11 cert camel_2026-10.json: y 366 b 0 vmax 16.179, last armed at 10 s; the last 2 s armed 1/120 (scrape 1)
+    scrape 1 fr, ratio 15.494..15.494: node WR
+list:53 cert ruckus_std_2026-11-09.json: y 3353 b 13 vmax 1.35, last armed at 8.78 s; the last 2 s armed 9/120 (scrape 5, load 4)
+    scrape 4 fr, ratio -0.221..-0.1: node S0BL
+    load 2 fr, ratio -0.561..-0.511: WR-S2TL [wing] straight, ep 0, fy0 5643 fyM 5643
+    load 2 fr, ratio -0.663..-0.57: S0TR-S1BR [fus] straight, ep 0, fy0 16994 fyM 16994
+list:85 raw archaeopteryx_2026-11-10.json: y 3528 b 10 vmax 16.927, last armed at 10 s; the last 2 s armed 26/120 (scrape 4, load 22)
+    load 7 fr, ratio -0.751..-0.506: S0BL-S0TL [fus] straight, ep 0, fy0 12530 fyM 12530
+    scrape 4 fr, ratio 14.65..16.161: node S1BR
+    load 3 fr, ratio -0.616..-0.529: HTR-TPT [wire] straight, ep 0, fy0 13657 fyM 13657
+list:85 cert archaeopteryx_2026-11-10.json: y 6941 b 28 vmax 16.054, last armed at 10 s; the last 2 s armed 33/120 (scrape 28, load 5)
+    scrape 26 fr, ratio 4.515..17.452: node VSNR
+    load 1 fr, ratio -0.705..-0.705: TW-S0TL [gear] BROKEN straight, ep 0, fy0 642 fyM 642
+    load 1 fr, ratio 0.564..0.564: TW-S0BL [gear] BROKEN straight, ep 0, fy0 642 fyM 642
+list:103 cert christen_eagle_2026-12-04.json: y 10869 b 13 vmax 0.163, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio 0.721..0.727: WB-WB [wing] straight, ep 0.000436, fy0 5175 fyM 5235
+list:128 cert twin_otter_v2_2026-12-24.json: y 14415 b 10 vmax 18.904, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio -0.54..-0.54: AXLEL-S2BL [gear] straight, ep 0, fy0 14722 fyM 14722
+list:8 raw chinook_modified_2026-12-04.json: y 699 b 14 vmax 0.291, last armed at 9.92 s; the last 2 s armed 23/120 (load 23)
+    load 23 fr, ratio -0.622..-0.501: HTL-TPT [wire] straight, ep 0, fy0 13657 fyM 13657
+list:8 cert chinook_modified_2026-12-04.json: y 13405 b 22 vmax 0.062, last armed at 10 s; the last 2 s armed 120/120 (scrape 16, load 104)
+    load 104 fr, ratio -0.678..-0.56: ENGR-S3TL [fus] straight, ep 0, fy0 49508 fyM 49508
+    scrape 5 fr, ratio -0.11..-0.102: node WF
+    scrape 5 fr, ratio -0.131..-0.1: node S0TR
+list:54 cert ruckus_2026-11-09.json: y 1154 b 19 vmax 1.824, last armed at 9.93 s; the last 2 s armed 13/120 (scrape 13)
+    scrape 5 fr, ratio -0.144..-0.1: node S0BR
+    scrape 3 fr, ratio -0.116..-0.1: node S1BR
+    scrape 2 fr, ratio -0.172..-0.1: node S0BL
+list:17 cert ugly_bi.json: y 2095 b 27 vmax 0.004, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio 0.528..0.528: WB-WB [wing] straight, ep 0, fy0 6506 fyM 6506
+list:23 cert B-ITES.json: y 3692 b 6 vmax 0.028, last armed at 8.43 s; the last 2 s armed 10/120 (scrape 10)
+    scrape 9 fr, ratio -0.121..-0.1: node S0BR
+    scrape 1 fr, ratio -0.1..-0.1: node S0BL
+list:57 raw pc6_drafting_2026-11-11.json: y 1953 b 10 vmax 8.249, last armed at 10 s; the last 2 s armed 120/120 (scrape 120)
+    scrape 120 fr, ratio 8.102..11.494: node CGE
+list:57 cert pc6_drafting_2026-11-11.json: y 15381 b 28 vmax 0.428, last armed at 10 s; the last 2 s armed 120/120 (scrape 32, load 88)
+    load 45 fr, ratio -0.574..-0.5: WB-WB [wing] straight, ep 0, fy0 98570 fyM 98570
+    load 31 fr, ratio -1.607..-1.428: HTL-TPB [wire] straight, ep 0, fy0 19723 fyM 19723
+    scrape 30 fr, ratio 0.5..3.276: node CGE
+list:104 raw lazair_2026-12-04.json: y 0 b 0 vmax 5.943, last armed at 10 s; the last 2 s armed 120/120 (scrape 120)
+    scrape 70 fr, ratio 6.745..12.431: node S0BL
+    scrape 46 fr, ratio 5.833..11.968: node WF
+    scrape 4 fr, ratio 8.501..10.565: node WR
+list:104 cert lazair_2026-12-04.json: y 0 b 0 vmax 5.943, last armed at 10 s; the last 2 s armed 120/120 (scrape 120)
+    scrape 70 fr, ratio 6.745..12.431: node S0BL
+    scrape 46 fr, ratio 5.833..11.968: node WF
+    scrape 4 fr, ratio 8.501..10.565: node WR
+list:109 cert pa28_cherokee_2026-12-04.json: y 1810 b 18 vmax 0.019, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio -0.546..-0.544: HTL-TPB [wire] straight, ep 0, fy0 6829 fyM 6829
+list:9 cert stearman_2026-10.json: y 8229 b 10 vmax 0.065, last armed at 10 s; the last 2 s armed 120/120 (load 120)
+    load 120 fr, ratio -0.563..-0.536: WR-WR [wire] straight, ep 0, fy0 19775 fyM 19775
+list:47 cert carbon_cub_ss.json: y 2642 b 11 vmax 0.126, last armed at 10 s; the last 2 s armed 120/120 (scrape 5, load 115)
+    load 115 fr, ratio 0.532..0.614: WF-WR [wing] straight, ep 0, fy0 6826 fyM 6826
+    scrape 3 fr, ratio -0.138..-0.1: node S0BL
+    scrape 1 fr, ratio -0.103..-0.103: node S0BR
+list:27 raw build_v7_ultralight_2026-09-05_floats.json: y 1456 b 10 vmax 1.78, last armed at 10 s; the last 2 s armed 56/120 (scrape 27, water 1, load 28)
+    load 16 fr, ratio -1.963..-0.516: HTL-TPT [wire] straight, ep 0, fy0 13657 fyM 13657
+    scrape 15 fr, ratio -0.384..1.789: node TPB
+    load 11 fr, ratio -2.315..-0.542: HTR-TPT [wire] straight, ep 0, fy0 13657 fyM 13657
+list:27 cert build_v7_ultralight_2026-09-05_floats.json: y 1619 b 16 vmax 6.726, last armed at 10 s; the last 2 s armed 120/120 (scrape 14, load 106)
+    load 106 fr, ratio -0.674..-0.641: S0TL-S1TL [fus] straight, ep 0, fy0 16994 fyM 16994
+    scrape 9 fr, ratio -0.497..2.819: node VR
+    scrape 4 fr, ratio -2.084..2.386: node S3TR
+rows 32; the leading term in the top-3 lists: {"scrape":37,"load":30}

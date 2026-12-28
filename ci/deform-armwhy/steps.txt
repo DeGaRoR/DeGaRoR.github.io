@@ -6,3 +6,4 @@ build P rc 0 03:16:57 solver ff6f47208d57884719163eaaa317fa6729c157e2
   the committed core is P's fresh build (W's sources + the probe's patch)
   careful W rc 0 03:22:27
   careful P rc 0 03:25:44
+  probe rc 0 03:50:08 33 lines
