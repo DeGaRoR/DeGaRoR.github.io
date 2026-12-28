@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T16:40:39Z (UTC)
+- updated: 2026-12-28T16:40:47Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T16:40:39Z cuts-1 ended; holding
+- running: cuts-1b (tree 1, due 17:30Z, alone)
+- last progress: 2026-12-28T16:40:47Z cuts-1b starts
 
 ## Queue (in order)
 RUNNING: cuts-1 (33b0b7b27; ROCKMAP SKIPPED-TIMING) -> cuts-1b (6ab499ce8, COMMITHYGIENE + build + COVERBLOCKS, ~16 min, tree 1 due 17:30Z) -> then HOLDING for World-rocks' job. (hulleye-1 already DONE 16:01Z.)
