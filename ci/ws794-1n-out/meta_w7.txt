@@ -1,0 +1,1 @@
+job ws794-1n (* A0 REDS); ref 7566d4c6fba4a2b39952198156f46cee34f71973 (claude/ci/ws794-1n); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws794-1n/run.sh "$PWD/out-ws794-1n" (read first, node only); one lane; WORKER-7 start 2026-12-28T20:22:24Z
