@@ -1,4 +1,4 @@
-RUNNING planes-taxifeet-1: step 2 done
+RUNNING planes-taxifeet-1: step 3, TAXICLEAR shard 0/4 running (01:08:39Z)
 HEAD 76827df3f6ab9e1819069b504ccfb9be51149984 (claude/ready/planes-taxifeet-1)
 
 step 1 (COMMITHYGIENE, before the build): exit 0
