@@ -19,6 +19,9 @@ const C = require(path.join(T, '_treecrash_lib.js')).core();
 const { loadBuild } = require(path.join(T, '_load_build.js')), IN = require(path.join(T, 'island_node.js'));
 const W = IN.islandWorld('jolene', { premises: fs.readFileSync(path.join(T, 'fixtures', 'island_jolene.json'), 'utf8') });
 const parts = SC.split(':'), kind = parts[0].split('+')[0], soil = parts[0].split('+')[1] || null, card = parts[parts.length - 1];
+// (surfid-4c: SURF_GMTIME=1 times every world.groundMaxRect call - its .of kept, so the solver still takes it)
+const GMT = { n: 0, ms: 0, area: 0 };
+if (process.env.SURF_GMTIME === '1' && W.groundMaxRect) { const g0 = W.groundMaxRect, g = function (ax, az, bx, bz) { const t = performance.now(); const r = g0(ax, az, bx, bz); GMT.ms += performance.now() - t; GMT.n++; GMT.area += (bx - ax) * (bz - az); return r; }; g.of = g0.of; W.groundMaxRect = g; }
 const def = C.buildGen(C.genMigrateSpec(loadBuild(path.join(FD, card)).spec));
 const sim = C.makeSim(def, W); sim.reset(0); if (sim.stance) sim.stance();
 const out = { scenario: SC, core: process.env.FLYDIY_CORE || 'tools/flight_core.js', frames: 0, ck: [], ms: {}, phases: [], err: null };
@@ -78,9 +81,10 @@ try {
   }
 } catch (e) { out.err = String(e && e.stack || e).slice(0, 600); }
 out.hash = H.digest('hex'); out.end = Array.from(sim.cgPos());
+out.gm = GMT.n ? { calls: GMT.n, usPerCall: +(GMT.ms * 1000 / GMT.n).toFixed(2), msTotal: +GMT.ms.toFixed(1), areaM2: +(GMT.area / GMT.n).toFixed(1) } : null;
 out.mut = globalThis.__SURF_MUT || null; out.heapMB = +(process.memoryUsage().heapUsed / 1048576).toFixed(1);
 const med = v => { const s = v.slice().sort((p, q) => p - q); return s[Math.floor(s.length / 2)]; };
 out.gnd = {}; for (const w of Object.keys(gOf)) out.gnd[w] = { sampled: Math.round(gOf[w][0] / gOf[w][2]), skipped: Math.round(gOf[w][1] / gOf[w][2]) };
 for (const w of Object.keys(msOf)) out.ms[w] = { n: msOf[w].length, med: +med(msOf[w]).toFixed(3) };
 fs.writeFileSync(OUT, JSON.stringify(out));
-console.log('traj', SC, 'frames', out.frames, 'hash', out.hash.slice(0, 16), out.err ? 'ERR ' + out.err.split('\n')[0] : '', JSON.stringify(out.ms), 'gnd', JSON.stringify(out.gnd), 'mut', out.mut);
+console.log('traj', SC, 'frames', out.frames, 'hash', out.hash.slice(0, 16), out.err ? 'ERR ' + out.err.split('\n')[0] : '', JSON.stringify(out.ms), 'gnd', JSON.stringify(out.gnd), 'gm', JSON.stringify(out.gm), 'mut', out.mut);
