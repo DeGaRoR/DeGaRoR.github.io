@@ -27,3 +27,10 @@ SHARD 3/24 | exit 1 | 493 s | GATE LIFTOFF: FAIL (5) | SHARD 3/24: 8 of 191 heav
   [3]   FAIL Jodel w20 x4: B. the height fell 0.3 m at 40.5 m, 15.7 s after the lift-off
   [3]   FAIL Jodel w20 x4: C. levelled off at 38.7 m, 16.9 s after the lift-off (under 0.5 m in 4 s)
   [3]   FAIL Beaver w14 along-3: A. touched again 0.5 s after the lift-off at 38.7 m/s
+SHARD 4/24 | exit 1 | 492 s | GATE LIFTOFF: FAIL (6) | SHARD 4/24: 8 of 191 heavy jobs
+  [4]   FAIL C172 w8 calm: B. the height fell 0.31 m at 14.7 m, 12.9 s after the lift-off
+  [4]   FAIL Jodel w15 calm: A. touched again 1.5 s after the lift-off at 24.9 m/s
+  [4]   FAIL Jodel w15 calm: B. the height fell 0.3 m at -7.4 m, 1.2 s after the lift-off
+  [4]   FAIL Jodel w15 calm: C. levelled off at 25.4 m, 17.8 s after the lift-off (under 0.5 m in 4 s)
+  [4]   FAIL PC-6 w9 calm: A. touched again 0.6 s after the lift-off at 28.1 m/s
+  [4]   FAIL Beaver tw_ski calm: B. the height fell 0.31 m at -14.6 m, 3.5 s after the lift-off

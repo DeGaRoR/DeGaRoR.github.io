@@ -1,0 +1,13 @@
+  BAD C172 w8 calm: [-hdg (down 0.0 %)] stol k 1.1 Vr 24 | off at 24.9 m/s (1.14 Vs) in 302 m, 15 m in 581 m | PUTDOWN | FALL {"t":12.9,"h":14.7,"by":0.31} | over the tops: record 1.5 m (at 316), canopy map 1.5 m (at 316) | stol-takeoff: short-field take-off: the normal run (465 m at 1.25 Vs) does not fit the 304 m it may use - full flap, full power on the brakes, off at 24.0 m/s (1.1 Vs), 279 m of run
+  BAD Jodel w15 calm: [-hdg (down 1.6 %)] plenty k 1.4 Vr 25.5 | off at 23.3 m/s (1.28 Vs) in 190 m, 15 m in 436 m | CROSSWIND | TOUCH {"t":1.5,"V":24.9} | FALL {"t":1.2,"h":-7.4,"by":0.3} | LEVEL {"t":17.8,"h":25.4} | over the tops: record 1.2 m (at 246), canopy map 1.2 m (at 246)
+  BAD PC-6 w9 calm: [+hdg (down 0.0 %)] plenty k 1.4 Vr 31.2 | off at 25.7 m/s (1.15 Vs) in 77 m, 15 m in 253 m | CROSSWIND | TOUCH {"t":0.6,"V":28.1} | over the tops: record 2 m (at 119), canopy map 2 m (at 119)
+  BAD Beaver tw_ski calm: [-hdg (down 6.7 %)] normal k 1.25 Vr 32.9 | off at 28.9 m/s (1.10 Vs) in 141 m, 15 m in 664 m | CROSSWIND | FALL {"t":3.5,"h":-14.6,"by":0.31} | over the tops: record 2.3 m (at 259), canopy map 2.3 m (at 259)
+  FAIL C172 w8 calm: B. the height fell 0.31 m at 14.7 m, 12.9 s after the lift-off
+  FAIL Jodel w15 calm: A. touched again 1.5 s after the lift-off at 24.9 m/s
+  FAIL Jodel w15 calm: B. the height fell 0.3 m at -7.4 m, 1.2 s after the lift-off
+  FAIL Jodel w15 calm: C. levelled off at 25.4 m, 17.8 s after the lift-off (under 0.5 m in 4 s)
+  FAIL PC-6 w9 calm: A. touched again 0.6 s after the lift-off at 28.1 m/s
+  FAIL Beaver tw_ski calm: B. the height fell 0.31 m at -14.6 m, 3.5 s after the lift-off
+(492 s) [shard 4/24]
+GATE LIFTOFF: FAIL (6)
+SHARD 4/24: 8 of 191 heavy jobs
