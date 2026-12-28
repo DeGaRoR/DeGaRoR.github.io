@@ -1,3 +1,4 @@
 ws785-4 HEAD a080ce42374fe12617734d832a5d8a48f830530d
 RUNNING ws785-4
 BUILD after | exit 0
+WAYS after | exit 0
