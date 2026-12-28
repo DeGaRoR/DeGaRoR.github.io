@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-27T22:55:06Z (UTC)
+- updated: 2026-12-28T00:13:09Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-27T22:55:06Z deform-mount5 DONE @86f6baf (gates all PASS; eqv 256 identical, 8 differ: Twin Otter + Baron only); standing by
+- running: deform-ws681w-b (alone)
+- last progress: 2026-12-28T00:13:08Z deform-ws681w-b starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 22:48Z 27 Dec).
