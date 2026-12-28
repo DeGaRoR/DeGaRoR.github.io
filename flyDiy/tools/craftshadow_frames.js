@@ -27,6 +27,8 @@
 //   if BOTH halves say world ok; a pair with a half NOT DRAWN is NO VERDICT, never identical. Prints one line a pair and
 //   "RIG COMPARE: IDENTICAL | DIFFERENT | NO VERDICT" (exit 0 / 1 / 2). --control: A against C first, which must be IDENTICAL
 //   (the run repeats) for A/B to mean anything.
+// --compare-selftest: the compare's verdicts on made-up strips (drawn + same = IDENTICAL, drawn + one byte off = DIFFERENT, a
+//   half NOT DRAWN = NO VERDICT, white = white = NO VERDICT, a control that does not repeat = NO VERDICT); exit 1 on any miss.
 'use strict';
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
 const argv = process.argv.slice(2);
@@ -40,6 +42,21 @@ const CAMSET = PIT ? '0' : 'FLIGHT_PROBE.camSet(' + CAM.join(',') + ')';
 const GPU = flag('gpu'), CARD = opt('card', ''), VIEWS = opt('views', '') ? opt('views', '').split(',') : null;
 const TAXICAM = opt('taxicam', '3.4,0.55,15').split(',').map(Number), TAXIHOUR = opt('taxihour', 'noon');
 const MINB = 100000 * (SIZE[0] * SIZE[1]) / (800 * 450);
+if (flag('compare-selftest')) {
+  const os = require('os'), cp = require('child_process'), root = fs.mkdtempSync(path.join(os.tmpdir(), 'rigcmp-'));
+  const mk = (name, rows, bytes) => { const d = path.join(root, name); fs.mkdirSync(d); fs.writeFileSync(path.join(d, 's_out.json'), JSON.stringify(rows.map(ok => ({ world: { ok } }))));
+    rows.forEach((ok, k) => fs.writeFileSync(path.join(d, 's_out_' + k + '.png'), bytes(k))); return d; };
+  const pic = k => Buffer.from('picture ' + k + ' '.repeat(64)), off = k => { const b = pic(k); if (k === 1) b[3] ^= 1; return b; }, white = () => Buffer.from('white');
+  const A = mk('A', [true, true], pic), A2 = mk('A2', [true, true], pic), B = mk('B', [true, true], off), H = mk('H', [true, false], pic);
+  const W1 = mk('W1', [false, false], white), W2 = mk('W2', [false, false], white);
+  const T = [['drawn + the same', [A, A2], 0], ['drawn + one byte off', [A, B], 1], ['a half NOT DRAWN', [A, H], 2], ['white = white', [W1, W2], 2],
+    ['a control that does not repeat', [A, A2, '--control', B], 2], ['a control that repeats', [A, A2, '--control', A2], 0]];
+  let miss = 0;
+  for (const [name, args, want] of T) { const r = cp.spawnSync(process.execPath, [__filename, '--compare', ...args], { encoding: 'utf8' });
+    const got = r.status, line = (r.stdout.match(/RIG COMPARE: .*/) || ['?'])[0]; console.log((got === want ? '  ok   ' : '  FAIL ') + name + ': ' + line + ' (exit ' + got + ', want ' + want + ')'); if (got !== want) miss++; }
+  fs.rmSync(root, { recursive: true, force: true });
+  console.log(miss ? 'RIG COMPARE SELFTEST: FAIL (' + miss + ')' : 'RIG COMPARE SELFTEST: PASS'); process.exit(miss ? 1 : 0);
+}
 if (flag('compare')) {   // the compare, alone: no browser
   const i = argv.indexOf('--compare'), A = argv[i + 1], B = argv[i + 2], C = opt('control', '');
   const okOf = dir => { const m = {}; for (const j of fs.readdirSync(dir).filter(x => x.endsWith('.json'))) { let rows = []; try { rows = JSON.parse(fs.readFileSync(path.join(dir, j), 'utf8')); } catch (e) {}
