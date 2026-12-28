@@ -29,3 +29,7 @@ GAUGECULL PASS   618.9 s
 GATE TREEWALK: PASS
 TREEWALK  PASS   372.8 s
 == line 8 start 09:58:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
+   line 8 exit 0 10:00:40
+GATE DMGWRECK: PASS
+DMGWRECK  PASS   131.4 s
+== line 9 start 10:00:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSKIN
