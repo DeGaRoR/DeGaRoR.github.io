@@ -4,3 +4,4 @@ PROFILE | exit 1
 DONE liftoff-13prof
 
 == WORKER-6 note: PROFILE exit 1 is the script's own: its card list names builds/dc3_2026-10.json and builds/pc6_drafting_2026-11-11.json, and neither file is in the tree at 3c0b662bb (git ls-tree -r flyDiy finds no dc3_2026-10 or pc6_drafting_2026-11-11). The C172 and Cub rows (12 of 24) printed above; the DC-3 hit ENOENT, so the PC-6 never ran. No GATE line = no verdict (the profile is not a row).
+   (correction, same minute: both cards ARE in the tree, under builds/candidates/ - flyDiy/builds/candidates/dc3_2026-10.json and flyDiy/builds/candidates/pc6_drafting_2026-11-11.json; the --profile list points at builds/ without candidates/.)
