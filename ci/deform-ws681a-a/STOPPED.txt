@@ -1,0 +1,8 @@
+STOPPED by REDS/A0: step A withdrawn, replaced by deform-ws681w-a
+HEAD de2767d509 parent 52cfefe6f2
+build rc 0 22:12:12 solver 83a1db927197bf92a5fc7e142cfdd0a8a8a14098
+  STOPPED 00:31:26 by REDS/A0: step A withdrawn, replaced by deform-ws681w-a (the battery cut at 24 of 29 jobs, STANDYIELD/3 running; DMGCERT alone never started)
+== gates (every GATE line it already has, and its FAIL rows)
+GATE FLATPOST: PASS
+GATE ARMLOAD: PASS
+GATE ULTRALIGHT: PASS
