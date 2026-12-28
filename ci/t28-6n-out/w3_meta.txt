@@ -1,0 +1,2 @@
+12:01:06 fresh detached worktree /workspace/wt-t28-6n HEAD 462d097310a37265d25a398f85cb56d305d8b708; out: claude/ci-results-t28-6n, files under ci/t28-6n-out/
+12:01:06 cmd from the root: bash ci/t28-6/run.sh n "$PWD/out-t28-6n" (read first: NO build; COMMITHYGIENE BUILT WORLD each alone, --jobs=1)
