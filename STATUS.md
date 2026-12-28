@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-28T18:34:38Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-28T18:41:30Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 18:34Z planes-flexbis-2 DONE: both reds at all 12 points back to 16 Dec; FREE
-- queue: (empty)
+- running job: planes-flexbis-3 HERE
+- last progress: 18:41Z planes-flexbis-3 running
+- queue: planes-flexbis-3 (* A0 REDS for Planes, read-only bisect, 12 points 30 Nov-16 Dec: 0495315784; ~45 min): RUNNING HERE since 18:41Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
