@@ -1,0 +1,1 @@
+SOFTGPU SKIPPED-BROWSER at [CLOUD] WORKER-9: the gate boots the real page in headless Chromium through tools/soft_still.js (playwright) - the user rule is node only; not run
