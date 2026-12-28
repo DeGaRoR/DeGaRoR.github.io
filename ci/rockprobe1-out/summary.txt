@@ -41,6 +41,9 @@ OBSTFRAME | exit 0 | 1 s | GATE OBSTFRAME: PASS;
 PATCHBOUNDS | exit 0 | 1 s | GATE PATCHBOUNDS: PASS;
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 PAVEMENT | exit 0 | 55 s | GATE PAVEMENT: PASS;
+PREMISES | exit 0 | 78 s | GATE PREMISES: PASS;
+ROADLOD | exit 0 | 1 s | GATE ROADLOD: PASS;
+ROCKDARK | exit 0 | 3 s | GATE ROCKDARK: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
