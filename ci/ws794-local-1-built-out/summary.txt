@@ -1,3 +1,7 @@
+DONE ws794-local-1-built (WORKER-7, 7566d4c6fb; run.sh rc 0; BUILD exit 0; 0 OOM kills): 6 built files in built/ - flyDiy/{dev.html,index.html,sw.js,version.json,lab/index.html,lab/sw.js}. tools/flight_core.js is not among them (the build left it as committed).
+  Note: run.sh's own list (built_files.txt, 9 rows) also names 3 files of the out dir itself (out-ws794-local-1-built/build.log, built_files.txt, summary.txt): the out dir sits at the repo root, and git status saw it. So built/out-ws794-local-1-built/ holds copies of those three as they were when copied: not built files.
+
+== run.sh's own summary (word for word):
 ws794-local-1-built HEAD 7566d4c6fba4a2b39952198156f46cee34f71973
 BUILD | exit 0
 FILES 9
