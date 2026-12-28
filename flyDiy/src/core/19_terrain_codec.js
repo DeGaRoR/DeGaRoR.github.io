@@ -291,10 +291,12 @@ function maxRect(root, header, ax, az, bx, bz) {
       for (let i = i0; i <= i1; i++) {
         const k = j * N + i, a = hAt(n, k), b = hAt(n, k + 1), cc = hAt(n, k + N), d = hAt(n, k + N + 1);
         const fu0 = Math.max(0, Math.min(1, u0 - i)), fu1 = Math.max(0, Math.min(1, u1 - i));
-        for (const fv of [fv0, fv1]) for (const fu of [fu0, fu1]) {
-          const h = (a * (1 - fu) + b * fu) * (1 - fv) + (cc * (1 - fu) + d * fu) * fv;
-          if (h > m) m = h;
-        }
+        // (the four corners, unrolled: no array a cell)
+        const e0 = a * (1 - fu0) + b * fu0, e1 = a * (1 - fu1) + b * fu1, f0 = cc * (1 - fu0) + d * fu0, f1 = cc * (1 - fu1) + d * fu1;
+        let h = e0 * (1 - fv0) + f0 * fv0; if (h > m) m = h;
+        h = e1 * (1 - fv0) + f1 * fv0; if (h > m) m = h;
+        h = e0 * (1 - fv1) + f0 * fv1; if (h > m) m = h;
+        h = e1 * (1 - fv1) + f1 * fv1; if (h > m) m = h;
       }
     }
   })(root);
