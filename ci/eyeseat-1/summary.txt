@@ -1,5 +1,5 @@
-RUNNING eyeseat-1
-HEAD (none yet)
-build:  
+RUNNING (built) eyeseat-1
+HEAD c61d25c830cf47f47e46ba5d086c0b41e1469422
+build: build d8cda2b08469 (575 named inputs), 3196 ms (build exit 0)
 eyeseat.log (0 lines), its last 40:
 json: 
