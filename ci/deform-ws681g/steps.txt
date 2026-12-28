@@ -11,3 +11,5 @@ build G rc 0 03:48:21 solver c5c7a1d3b8cad15124db95213e8ac64ac7711b80
   eqv base 0/4 rc 0 04:25:56 67 lines
   eqv base 3/4 rc 0 04:35:16 67 lines
   eqv base 2/4 rc 0 04:35:35 67 lines
+  eqv G 1/4 rc 0 04:43:27 67 lines
+  eqv G 0/4 rc 0 04:45:32 67 lines
