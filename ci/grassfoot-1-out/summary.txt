@@ -1,1 +1,7 @@
-RUNNING grassfoot-1 (WORKER-6) since 2026-12-28T18:49:56Z
+RUNNING grassfoot-1
+JOB grassfoot-1
+HEAD 00d4d3cc1135623024e0dada53762ede8967293d
+node v22.24.0 nproc 4 start 2026-12-28T18:49:59Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
