@@ -10,3 +10,8 @@ c28-9 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T08:51:10Z
 GATE TURNPAD: PASS
 TURNPAD   PASS   306.4 s
 == line 4 start 09:57:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ARCHETYPES
+   line 4 exit 1 10:55:24
+  FAIL   Archaeopteryx-alike: the circuit completes — rejected-takeoff
+GATE ARCHETYPES: FAIL (1)
+ARCHETYPES FAIL  3473.5 s
+== line 5 start 10:55:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
