@@ -238,6 +238,12 @@ const DOORS = {
     // (flydiy.wip) and moves the page's own sliders - the page's own load chain. Through _load_build the page would be handed
     // an already-joined spec and join it again: not the user's file through the page's door any more)
     '_editfast_eq_check',
+    // (DRAGPAUSE, * Garage 27 Dec; declared 28 Dec on A0's word: GATE DRAGPAUSE boots the page under node (_page_node.js) with the
+    // metal Cessna's file as its autosave (flydiy.wip) and drags the page's own roof-y slider - EDITFASTEQ's case: it judges the
+    // garage's drag and build path on what the page's OWN load door made of the file, and holds every build against the page's
+    // long way. Through _load_build the page would be handed an already-joined spec and join it again: not the file through the
+    // page's door any more. Never flown)
+    '_dragpause_check',
     // (PLANE-RENDERS 10 Nov: LISTS-SHOT pictures every plane list; its three validated files are seeded into the real page's
     // storage shelf (localStorage flydiy.build.<name>), as storage_shot's - the page's own load chain; never flown)
     'lists_shot',
