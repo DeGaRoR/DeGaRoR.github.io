@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T11:58:24Z (UTC)
+- updated: 2026-12-28T12:23:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - t28-5n (from * A0 REDS, release): RUNNING since 11:58Z on 7c93bf6f2, alone (ws681h-rc-b stopped for it, rerun after)
-- last progress: 11:58Z: t28-5n (release) running; ws681h-rc-b STOPPED a third time @ 405add64d, rerun from the start after; then deform-gwhy, deform-cutms
-- queue: 01. t28-5n (from * A0 REDS, RELEASE): bash ci/t28-5/run.sh n on claude/ci/t28-5 7c93bf6f2 (no build; COMMITHYGIENE BUILT ASSETS CLOUD PROGRAMS GARAGEFIRST CLOUDGHOST, each alone); out claude/ci-results-t28-5n (ci/t28-5n-out/) - RUNNING since 12:0xZ
-02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc - STOPPED three times for release jobs (t28-3n @ a100ddd2a, world-iso-2 @ f4bee2273, t28-5n @ 405add64d); RERUN FROM THE START after t28-5n
+- running job: - ws681h-rc-b (from * A0 REDS, Deform): RERUN from the start since 12:18Z on 55611f7de (three stopped runs kept)
+- last progress: 12:23Z: t28-5n DONE ALL PASS @ 5bf3f5128; ws681h-rc-b rerun running; then deform-gwhy, deform-cutms
+- queue: 02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc - STOPPED three times for release jobs (t28-3n @ a100ddd2a, world-iso-2 @ f4bee2273, t28-5n @ 405add64d); RERUN FROM THE START - RUNNING since 12:18Z
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
 0b. savecyc-1 [PAUSED on A0's word after card 15 of 17 of shard 5 @ 3005ebe70; do not resume until A0 says (after the count; plantslice resumes too if left)] shards 5 then 6 (from * A0 REDS, fleet fixes, read only): bash ci_input/savecyc/job.sh ../ci/savecyc-1-<k>/res <k> 6 on claude/ci-input-savecyc-1 3a17143c9; out claude/ci-results-savecyc-1-5 / -6 - armed right after planes-piper-fl-1's DONE (its worktrees removed first); seedfix-2-cloud now waits for it
@@ -147,6 +146,7 @@
 - t28-3n (from * A0 REDS, release) DONE 11:20Z @ 7d8cf4ed2 on b6a6153f7 (no build): ALL PASS - COMMITHYGIENE, BUILT, POD, DMGPOD, SCENERYED, MAPBAKE (each alone); tree unchanged
 - world-iso-1 (from * A0 REDS): REPLACED by world-iso-2 before it started (A0); nothing ran
 - world-iso-2 (from * A0 REDS, urgent release) DONE 11:42Z @ 5dc534eee: GATE WORLD alone on 4 fresh builds: B d33acdc92a PASS; T c88c5399aa (turnpads-1 alone) FAIL; M 4624d476f6 FAIL; R 03a4cd69f5 (= the RC 933949d592 + ci/world-iso-1/run.sh only) FAIL - the same row on T/M/R: 'island: 13/31 south under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)'. Probe, B -> T: north reqGs 5.53 -> 5.63 % (obstacle 46.5 -> 46.7 m; the tree 13.1 m from it 34.03 -> 34.49 m), south 2.69 -> 3.15 % (obstacle 30.6 -> 31.3 m); M and R equal T
+- t28-5n (from * A0 REDS, release) DONE 12:17Z @ 5bf3f5128 on 7c93bf6f2 (no build): ALL PASS - COMMITHYGIENE, BUILT, ASSETS, CLOUD (1126 s, node census), PROGRAMS, GARAGEFIRST, CLOUDGHOST (each alone; the last four ended within one 10 s poll, so one push holds them)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
