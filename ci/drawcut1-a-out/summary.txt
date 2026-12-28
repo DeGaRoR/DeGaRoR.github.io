@@ -10,4 +10,12 @@ FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
 CABINFOLD | exit 0 | 0 s | GATE CABINFOLD: PASS;
 CABINFAR | exit 0 | 752 s | GATE CABINFAR: PASS;
 SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
+CONTACT | exit 1 | 377 s | GATE CONTACT: FAIL;
 == FAIL rows, word for word
+CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+CONTACT |   FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+CONTACT |   FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+CONTACT |   FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+CONTACT |   FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+CONTACT |   FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
