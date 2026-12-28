@@ -1,9 +1,12 @@
-RUNNING shaderline-2
+DONE (reds: read against master d33acdc92a's base) shaderline-2
 JOB shaderline-2
 HEAD 2ae8599aa07b0a30169d99bd5aa321ca6c58fb72
 node v22.23.5 nproc 4 start 2026-12-28T16:48:00Z
+end 2026-12-28T17:40:22Z
 == verdicts
 COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+BOOTLIFT | exit 1 | 3133 s | GATE BOOTLIFT: FAIL (1);
 == FAIL rows, word for word
+BOOTLIFT |   FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
