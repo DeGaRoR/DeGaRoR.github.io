@@ -1,0 +1,2 @@
+job rwycone-1 (* A0 REDS, a build, then _rwycone_census.js); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T20:51:39Z
+ref claude/ci/rwycone-1 = f9d3d363525c2ee66728bbe4c94bf1e197252bcd, HEAD f9d3d363525c2ee66728bbe4c94bf1e197252bcd (fresh detached worktree); cmd from the repo root: bash ci/rwycone-1/run.sh "$PWD/out-rwycone-1"; its out copied whole to ci/rwycone-1-out/
