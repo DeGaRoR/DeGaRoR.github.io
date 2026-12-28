@@ -15,7 +15,9 @@
 //   EDITED  that move reached three ways - straight there (A), by way of +15 cm (B), straight there again after B (C):
 //           A, B and C are the same scene to the fingerprint and the same station to the bit, stood on the canon
 //           (CAGE_FLOAT.cgHow 'canon').
-//   node --max-old-space-size=6144 tools/_floatbits_check.js [--only <n,n>]     -> "GATE FLOATBITS: PASS|FAIL"
+//   node --max-old-space-size=6144 tools/_floatbits_check.js [--only <n,n>] [--shard=i/N]     -> "GATE FLOATBITS: PASS|FAIL"
+//   (~800 s a card on the cloud, 11 cards: run_gates runs it as 4 shards, shardAlone, each its own cap - REDS 28 Dec, the
+//   master column cut at 4000 s after 5 cards; a card a heavy job, round-robin, tools/_shard.js)
 // (fleet's WS-752, "saved twice = the same bits", is the same family: its rows may live here)
 'use strict';
 const fs = require('fs'), path = require('path'), vm = require('vm');
@@ -31,11 +33,13 @@ const CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lis
   const m = t.match(/"gearFloats":\s*([0-9.]+)/); return !!(m && +m[1] > 0);
 });
 let fails = 0;
+const SHD = require('./_shard.js');
 const ok = (c, label) => { if (!c) fails++; console.log((c ? '  ok    ' : '  FAIL  ') + label); };
 (async () => {
   const { openPage } = require('./_page_node.js');
-  if (!CARDS.length) ok(false, 'no floatplane on the plane list');
+  if (!CARDS.length && SHD.first) ok(false, 'no floatplane on the plane list');
   for (const card of CARDS) {
+    if (!SHD.take()) continue;
     let P = null;
     try {
       console.log('list:' + card.n + ' ' + card.name + '  (' + card.file + ')');
