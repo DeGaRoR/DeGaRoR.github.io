@@ -1,0 +1,2 @@
+rows 3 / 3 of 3, identical 3, differ 0, errors 0
+EQV: IDENTICAL

@@ -1,2 +1,3 @@
 job deform-restcareful (* A0 REDS, Deform's analysis); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T19:27:32Z
 ref claude/scratch-deform-restcareful = da39241f79f8d4829ba36161370c91897cb60879, HEAD da39241f79f8d4829ba36161370c91897cb60879 (fresh detached worktree); cmd from its root: bash ci_tools/deform-restcareful/run.sh; its out ci/deform-restcareful/ copied under out/ (files over 1 MB listed, not pushed; summary.txt also at the top); nothing under flyDiy/ committed
+run.sh exit 0 start 2026-12-28T19:27:48Z end 2026-12-28T19:34:20Z; kernel kills 0
