@@ -23,3 +23,7 @@ GARAGETAPS PASS   198.3 s
 GATE FLOATDUP: PASS
 FLOATDUP  PASS   176.4 s
 == line 7 start 08:36:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PRECISE
+   line 7 exit 0 08:38:37
+GATE PRECISE: PASS
+PRECISE   PASS   111.3 s
+== line 8 start 08:38:37: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HBPHONE
