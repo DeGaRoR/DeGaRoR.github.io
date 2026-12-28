@@ -1,1 +1,1 @@
-QUEUED 19:23:57Z at [CLOUD] WORKER-9 - after liftoff-8 (see NOTE_for_REDS.txt)
+DROPPED by REDS (19:43:21Z) - superseded by liftoff-9s (LIFTOFF sharded on W3/W4/W8); never started here.
