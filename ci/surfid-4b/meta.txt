@@ -1,1 +1,2 @@
 job surfid-4b (* A0 REDS; Engines, Brutus-5); ref b99e95d6075b1b204e6d59a8d0d9e7c83325620f (claude/ci/surfid-4b); fresh detached worktree, HEAD b99e95d6075b1b204e6d59a8d0d9e7c83325620f; from the repo root in a fresh login shell: bash ci/surfid4/mr_only.sh "$PWD/out-surfid-4b" (read first); WORKER-7 start 2026-12-28T05:21:49Z
+mr_only.sh ended 2026-12-28T05:23:00Z; HEAD after b99e95d6075b1b204e6d59a8d0d9e7c83325620f; tracked files changed: 7; OOM kills during 0
