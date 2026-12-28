@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T10:36:35Z (UTC)
+- updated: 2026-12-28T11:21:59Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: c28-6 lines 1-8 (the release count, split), since 07:27:50Z. savecyc PAUSED for the release count.
+- state: ALIVE. BUSY: destto-abba-2 (alone). Then savecyc-1 resumes (shards 3, 4), unless REDS says otherwise.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,14 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- c28-6 (from * A0 REDS, THE RELEASE COUNT) fresh worktree at ceaa830eee (the release's BUILT tree f408d481e1 + ci/c28/), bash ci/c28/run.sh 6 "$PWD/out-c28-6" from the repo root, one lane, nothing beside it -> claude/ci-results-c28-6 (out-c28-6/ copied to ci/c28-6-out/ after every line). RUNNING since 07:27:50Z. SPLIT by REDS 09:5xZ: lines 1-8 only, then 'STOPPED after line 8 (split, REDS)'; lines 9-15 are c28-6b (another worker). So far: SIMWORKER-EDGES PASS, BOOTLIFT FAIL (1), DESTTO PASS (10:12Z); SKISEL running. SKIPPED-BROWSER: SOFTGPU (headless Chromium through tools/soft_still.js); its list line runs an echo instead, in the worktree only. 
+- destto-abba-2 (from * A0 REDS) b377bf88c3, ALONE: RUN 2 since 11:2xZ. Run 1 ended at once with 'FAIL no live worktree': run.sh's full SHA e1957d192a6c5e0b5da6c1c3bd51eb37ee3adeeb is no object on the remote; the short e1957d192a = e1957d192a46e09ff299bcc73bb32e49b884e126 (claude/a0-brutus-3, on master), so W9 made the live worktree there and run.sh, unchanged, used it. -> claude/ci-results-destto-abba-2 (wall figures = measurements, not verdicts).
 ## Queue (in order)
-- destto-abba-2 (b377bf88c3), alone -> claude/ci-results-destto-abba-2, ~20 min (wall figures = measurements, not verdicts)
-- deform-specs-rc (e9fcf8a91f) -> claude/ci-results-deform-specs-rc, ~3 min
-  (all from * A0 REDS, in this order, by themselves once c28-6 stops after line 8)
-- savecyc-1 shards 3 and 4 (PAUSED for the release count 07:25:5xZ): shard 3 had 17 of 18 cards done (pushed to claude/ci-results-savecyc-1-3); shard 4 not started (claude/ci-results-savecyc-1-4). The census cannot resume a part-done shard: both start from their top when savecyc resumes, after c28-6.
+- savecyc-1 shards 3 and 4 (PAUSED for the release count): both from their top when resumed.
 
 ## Finished
+- deform-specs-rc: DONE 11:20Z on e9fcf8a91f -> claude/ci-results-deform-specs-rc (c0692e04c): build rc 0, dump rc 0, planes 44 specs 44 missing 0; one error row word for word: stol_cub_showcase.json tail elevChord 0.664 outside 0.15-0.65; the tree restored (only ci/ untracked).
+- c28-6: STOPPED after line 8 (split, REDS) 11:03:47Z on ceaa830eee -> claude/ci-results-c28-6 (6a01572e6). REDS C28 6 DONE: PASS 5 / FAIL 1 / NO VERDICT 0 - SIMWORKER-EDGES, DESTTO, SKISEL, STRIPWORKER, DMGHULL PASS; BOOTLIFT FAIL (1) 'hard: ... fails ["hard timeout"], 8 virtual s' (a virtual clock, not a timing gate). SKIPPED-BROWSER: SOFTGPU. Lines 9-15 are c28-6b's.
 - deform-podwhy, deform-podbless, deform-skisdef: moved to W7 by REDS (10:4xZ) before they started; nothing pushed by W9.
 - destto-abba-1: DROPPED by REDS 10:3xZ, never started (replaced by destto-abba-2).
 - steer5-1: DONE ALL PASS 05:33:44Z on 12564831d1 -> claude/ci-results-steer5-1 (2a7dea870). COMMITHYGIENE PASS, build exit 0. run_gates' own summary row, word for word: 'STEERNEW  PASS  1182.6 s  [4 shards]'; every shard's own GATE line 'GATE STEERNEW: PASS' (4 of 4).
