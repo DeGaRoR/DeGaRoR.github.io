@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T02:41:07Z (UTC)
+- updated: 2026-12-28T03:11:20Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: garage-c1node (alone)
-- last progress: 2026-12-28T02:41:07Z garage-b2node DONE (CONTACT FAIL), garage-b4node DONE (DMGSCAR FAIL 2 of 111); garage-c1node running, garage-b3node next
+- running: garage-b3node (alone)
+- last progress: 2026-12-28T03:11:20Z garage-b3node starts
 
 ## Queue (in order)
 RUNNING: garage-c1node (0818b3741, COMMITHYGIENE + 6 gates + BONEDIRTY --selftest) -> garage-b3node (5012a3618, COMMITHYGIENE + 9 gates + CABINFOLD --selftest) -> then STANDING BY for A0's next job.
