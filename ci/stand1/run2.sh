@@ -29,7 +29,7 @@ node -e 'const fs=require("fs"),[a,b,tp]=process.argv.slice(1);const rd=f=>{try{
   console.log("id surf stand | per ground none/dry/firm/soft: A gnd miss med mean >16% ceil | B gnd med | hash");
   for(const id of ids){ for(const g of ["none","dry","firm","soft"]){ const r=AA.get(id+"/"+g)||{}, s=BB.get(id+"/"+g)||{};
     const f=x=>x&&!x.err&&x.gnd!=null?[x.gnd,x.miss,x.med,x.mean,x.over16,x.ceilOverGround].join(" "):("ERR "+((x&&x.err)||"none").slice(0,60));
-    console.log(id+"/"+g+" "+r.surf+" "+(r.stand?"stand":"spawn")+" | "+f(r)+" | "+(s.gnd!=null?s.gnd+" "+s.med:"-")+" | "+(r.hash&&r.hash===s.hash?"same":"DIFF")); } }
+    console.log(id+"/"+g+" "+r.surf+" "+(r.stand?"stand":"spawn")+" | "+f(r)+" | "+(s.gnd!=null?s.gnd+" "+s.med:"-")+" | "+(r.hash&&r.hash===s.hash?"same":"DIFF")+" | ceil A "+JSON.stringify(r.ceil||null)+" B "+JSON.stringify(s.ceil||null)); } }
   fs.writeFileSync(tp, ids.slice(0,3).join(","));' "$OUT/r/sweep_A.json" "$OUT/r/sweep_B.json" "$OUT/r/top3.txt" 2>&1 | tee -a "$S"
 TOP3=$(cat "$OUT/r/top3.txt" 2>/dev/null); echo "profile strips (A's three with the most ground reads under soft): $TOP3" | tee -a "$S"
 if [ -n "$TOP3" ]; then for side in A B; do d=$A; [ $side = B ] && d=$B; mkdir -p "$OUT/r/prof_$side"

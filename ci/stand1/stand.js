@@ -46,6 +46,19 @@ try {
         let vmax = 0; for (let i = 0; i < sim.n; i++) { const s = sim.v[i*3]*sim.v[i*3] + sim.v[i*3+1]*sim.v[i*3+1] + sim.v[i*3+2]*sim.v[i*3+2]; if (s > vmax) vmax = s; }
         F.push([ms, memo() - m0, tiles() - r0, (sim.out && sim.out.gndSampled) || 0, Math.sqrt(vmax)]);
       }
+      // stand-2b (WS-791, A0 28 Dec: why does a standing plane read the ground on most of its nodes at w17 / w5 / w10 / w16?): THE
+      // CEILING OVER THE PLANE'S OWN BOX, as the solver asks it at a frame's start (30_solver: the nodes' box + 0.5 m), and its parts:
+      // the whole (world.groundMaxRect), the premises' alone (hMaxRect with B = -Infinity: its modifiers' targets + raises; Infinity =
+      // a modifier with no bound), the worn relief's margin (wearBoundRect at the ladder's 0.35); against the nodes' heights
+      { let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+        for (let i = 0; i < sim.n; i++) { const x = sim.p[i*3], y = sim.p[i*3+1], z = sim.p[i*3+2]; if (x < x0) x0 = x; if (x > x1) x1 = x; if (z < z0) z0 = z; if (z > z1) z1 = z; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+        x0 -= 0.5; x1 += 0.5; z0 -= 0.5; z1 += 0.5;
+        const g = W.terrainH((x0 + x1) / 2, (z0 + z1) / 2), PMx = W.premises || null, f3 = v => v == null ? null : Number.isFinite(v) ? +v.toFixed(3) : String(v);
+        const Ht = typeof W.groundMaxRect === 'function' ? W.groundMaxRect(x0, z0, x1, z1) : null;
+        const Hp = PMx && PMx.hMaxRect ? PMx.hMaxRect(x0, z0, x1, z1, -Infinity) : null;
+        const Hw = PMx && PMx.wearBoundRect ? PMx.wearBoundRect(x0, z0, x1, z1, 0.35) : null;
+        let under = 0; for (let i = 0; i < sim.n; i++) if (!(sim.p[i*3+1] > Ht + 0.03)) under++;
+        row.ceil = { n: sim.n, under, total: f3(Ht == null ? null : Ht - g), prem: f3(Hp == null ? null : Hp - g), wear: f3(Hw), yMin: f3(y0 - g), yMax: f3(y1 - g), box: [+(x1 - x0).toFixed(1), +(z1 - z0).toFixed(1)] }; }
       const A = F.slice(0, 120), B = F.slice(120), ms = B.map(f => f[0]), mean = (L, j) => L.length ? +(L.reduce((p, f) => p + f[j], 0) / L.length).toFixed(2) : null;
       Object.assign(row, {
         first: { med: q(A.map(f => f[0]), 0.5), p95: q(A.map(f => f[0]), 0.95), max: +Math.max(...A.map(f => f[0])).toFixed(1), miss: mean(A, 1), tiles: A.reduce((p, f) => p + f[2], 0) },
