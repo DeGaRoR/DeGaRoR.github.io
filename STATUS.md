@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-27T23:17:46Z (UTC)
+- updated: 2026-12-28T00:06:28Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: steer2-b (since 22:24Z). Queue: savecyc-1-3, savecyc-1-4.
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- steer2-b (from * A0 REDS, PRIORITY: Pilot's steering, read by 08:45 A0's time) tree A e794746bab vs tree B master d33acdc92a (L1-L4), tree A2 c70926e368 vs B (L5-L6) -> claude/ci-results-steer2-b. RUNNING since 22:24:48Z. PROGRESS 23:21Z: L3 at 4 of 39 runs (the 4 ALTIPORT shards first: ~25 min a pair of runs, A then B). At this pace L3 could run past 07:45Z; it is pushed every ~10 min, so A0 can cut or re-order it. SKIPPED-BROWSER: DMGDETERMINISM (L3), CARDS (L6). L6 cut at 06:45Z (A0's 07:45, UTC+1).
+- steer2-b (from * A0 REDS, PRIORITY: Pilot's steering, read by 08:45 A0's time) tree A e794746bab vs tree B master d33acdc92a (L1-L4), tree A2 c70926e368 vs B (L5-L6) -> claude/ci-results-steer2-b. RUNNING since 22:24:48Z. CHANGE 00:06Z: L3 at 7 of 39 runs would end after 07:45Z, so L4, then A2's build + L5 + L6, now run BESIDE L3 on the 2 free cores (L3 itself untouched, same process). Every line pushed as it ends; L3 pushed every ~10 min.
 ## Queue (in order)
 - savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e: bash ci_input/savecyc/job.sh (the node editor page census, no browser) -> claude/ci-results-savecyc-1-3 and -4 (QUEUED pushed).
 ## Finished
