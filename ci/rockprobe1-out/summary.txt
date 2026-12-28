@@ -1,1 +1,9 @@
-RUNNING rockprobe1 (WORKER-8) since 2026-12-28T02:00:47Z
+RUNNING rockprobe1
+JOB rockprobe1
+HEAD d3168cca3ef98f059b4d59d1f3d0d15a03644488
+node v22.24.0 nproc 4 start 2026-12-28T02:00:49Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TREES | exit 0 | 11 s | GATE TREES: PASS;
+== FAIL rows, word for word
