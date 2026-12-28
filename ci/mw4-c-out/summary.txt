@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-28T17:36:34Z
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 HANGARVIEW | exit 0 | 0 s | GATE HANGARVIEW: PASS;
+GARAGEVIEW | exit 0 | 7 s | GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home);GATE GARAGEVIEW: PASS;
 == FAIL rows, word for word
