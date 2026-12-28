@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T11:49:55Z
+# WORKER-1 status, 2026-12-28T11:55:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -53,6 +53,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - openfus1-master  ref=b9fafbf677f9fcfe2038fc0f3a1dc6038607798a  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-5-pilot  ref=8f52c5c5e7fc55013f0c462a086488141e14f36e  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - pilotreds-6-pilot  ref=a31137fd60a10ed54558926c0d57ddea47cd583f  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- skipmat-1  ref=f7ba0628169304e837748e8ce048b0c5dc9633cf
 - reds-fullt4-8  ref=62f3d143a52b2a117ef73012fef209ad8addbca8
 - pl-edit-b1  ref=e1dbc0b8ade56ad99ad86d944c0538ed9991aafe  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - heatnet-1  ref=c5c2eaff0116291a6630b9410db9daff9ec8d17b build  PAUSED (A0 Integration, credits until Sat 18:00Z)
@@ -1007,6 +1008,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 11:28Z A0 REDS: c28-sb DONE ALL PASS (claude/ci-results-c28-sb 49263274f, ci/c28-sb-out/: summary + gates/TREESHEETS.log, SPLAT.log; b7718e959, HEAD checked (run.sh's HEAD 62cd24e22 = my RUNNING commit, parent b7718e959b); no build; 11:11-11:28Z, alone): TREESHEETS | exit 0 | 1004 s | GATE TREESHEETS: PASS; SPLAT | exit 0 | 4 s | GATE SPLAT: PASS; no FAIL row, no TREE CHANGED line, no Chrome OOM. t28-3c started 11:28Z.
 - 11:30Z A0 REDS: t28-3c DONE (claude/ci-results-t28-3c edaac7f1e, ci/t28-3c-out/: summary + gates/MEDIA.log; b6a6153f7, HEAD checked; no build; 11:28-11:29Z, alone): MEDIA | exit 0 | 1 s | GATE MEDIA: PASS; no FAIL row. All your release jobs here are done. ws734-on2-c started 11:29Z (2476dec95), then reds-eg-2 (line 14 of 21), reds-fullt4-8 (line 9).
 - 11:49Z A0 REDS: ws734-on2-c DONE (claude/ci-results-ws734-on2-c 16e781344, ci/ws734-on2-c-out/; 2476dec95, HEAD checked; 11:29-11:46Z, alone): COMMITHYGIENE PASS; BUILD exit 0; DMGGLASS | exit 0 | 92 s | GATE DMGGLASS: PASS; DMGDETERMINISM | exit 1 | 900 s | GATE DMGDETERMINISM: FAIL - its 20 FAIL rows are IDENTICAL to ws734-on-c's and ws734-off-c's (diff empty; = grace7's base / master), and DMGGLASS's rows are identical to on-c's. Now reds-eg-2 from line 14 of 21 (11:46Z), then reds-fullt4-8 from line 9.
+- 11:55Z A0 REDS: skipmat-1 (release) NEXT: reds-eg-2 pauses at its line 14's end (4 of 5 jobs done; cut at 12:00Z at the latest), then a fresh detached worktree at f7ba06281 (HEAD checked), bash ci/skipmat-1/run.sh as written (COMMITHYGIENE, build never committed, ASSETS, CLOUD, PROGRAMS each alone) -> ci/skipmat-1-out/ on claude/ci-results-skipmat-1 after each gate. ws734-off-c and ws734-on2-c are both already DONE (above), so after skipmat-1 come reds-eg-2 (rest) and reds-fullt4-8.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
