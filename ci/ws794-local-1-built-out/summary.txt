@@ -1,1 +1,4 @@
-RUNNING ws794-local-1-built on WORKER-7 since 20:05:23
+ws794-local-1-built HEAD 7566d4c6fba4a2b39952198156f46cee34f71973
+BUILD | exit 0
+FILES 9
+DONE ws794-local-1-built
