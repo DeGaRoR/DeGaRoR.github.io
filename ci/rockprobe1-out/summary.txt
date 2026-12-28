@@ -52,6 +52,8 @@ SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
 SITE | exit 0 | 15 s | GATE SITE: PASS;
 STAND | exit 1 | 0 s | NO VERDICT
 STRIPINC | exit 0 | 371 s | GATE STRIPINC: PASS;
+STRIPWORKER | exit 0 | 665 s | GATE STRIPWORKER: PASS;
+SWAY | exit 0 | 0 s | GATE SWAY: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
