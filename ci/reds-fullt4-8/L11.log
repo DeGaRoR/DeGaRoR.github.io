@@ -1,0 +1,32 @@
+[run_gates] 0/1 jobs done · running DMGCOMPOSITE 30 s
+[run_gates] 0/1 jobs done · running DMGCOMPOSITE 60 s
+[run_gates] 0/1 jobs done · running DMGCOMPOSITE 90 s
+=== DMGCOMPOSITE ===
+DMGCOMPOSITE - composite (composite_jodel_2026-10-07.json), damage on, the certificate stamped (26 s, GEN_CERT_V 9)
+  ok    the build: fuselage glass, wing glass, fin glass, stab glass; members {"glass":466,"tubeFabric":36}; laminate seams {"bond":189,"opening":10,"fitting":78} - 480 kg, CG 24.8 % MAC, V_S 18.78 m/s
+  ok    every laminate member brittle on the stamp: 451 / 451 break at their yield, 451 crushed at once (ecu 0)
+  ok    with the layer off every limit is infinite and the certificate is not stamped
+  ok    the bench to the limit (3.80 g) and to 1.2 x: no set (0, 0), nothing broken (0, 0) - a laminate has no set past its limit
+  ok    to the ultimate (5.70 g): HELD, 0 set, 0 broken
+  ok    BROKE AT 6.11 g (wing0L:root, fitting) within [5.70, 6.13] g; 0 laminate members set on the way
+  ok    the first member broken: bond (wing WB-WB, glass, tension)
+  ok    the circuit: ROLL > LIFTOFF > CLIMB > CROSSWIND > DOWNWIND > BASE > FINAL > FLARE > ROLLOUT > STOPPED in 388.9 s, n_z max 1.81, 0 yields, 0 broken
+  ok    no laminate member set and whole in any crash: taxi 0, noseover 0, hard 0, trunk0 0, trunk25 0 (a crushed one is broken at once)
+  ok    the 3 m/s taxi and the drop at 1.5 x FAR 23.473 break no laminate member: 0, 0
+  ok    the 30 m/s trunks break it into pieces - centreline: 224 broken (wings 33, bracing 35, engines 16, gear 15, fuselage 40, tail 79, vessel 6), how {"tension/fitting":15,"kink/fitting":7,"group/fitting":55,"group":11,"tension/bond":55,"tension":30,"kink":7,"tension/opening":7,"kink/bond":10,"root-member/fitting":1}, 0 laminate set, pieces off: eng 113.9 kg; body 96.8 kg; body 60.3 kg; wing0R 49 kg; wing0L 49 kg; body 9.5 kg; body 9.5 kg; stab 7.1 kg; gearL 6.2 kg; gearR 6.2 kg; stab 4.7 kg; fin 4.2 kg; tw 3.1 kg || 2.5 m out: 99 broken (wings 43, bracing 51, gear 5), how {"kink/bond":17,"kink":3,"tension/bond":30,"tension":14,"tension/fitting":9,"kink/fitting":2,"group/fitting":13,"group":11}, 0 laminate set, pieces off: wing0R 49 kg; wing0L 30.4 kg; wing0L 14.8 kg; gearL 6.2 kg; wing0L 3.2 kg; wing0L 0.6 kg
+  ok    the shell over the centreline crash (283 frames broken, 6302 triangles): worst live edge 0.0 mm past 5 % + 1 cm (worst stretch x1.4141), 3724 removed of which 3020 cracked, on 5 pieces
+  ok    damage OFF: the Cub, the Jodel, the metal Cessna and the composite into the 30 m/s trunk on the bytes of the laminate rows neutral ({"cub":"3f88ea622c44465e","jodel":"1777aec1f71c560e","metal":"d59d6ae9a855a746","composite":"011691aeee473ede"} vs {"cub":"3f88ea622c44465e","jodel":"1777aec1f71c560e","metal":"d59d6ae9a855a746","composite":"011691aeee473ede"})
+  REPORT  taxi: 0 broken, 0.0 kJ of member work, steel set 0, back 0.12 m
+  REPORT  noseover: 58 broken, 0.0 kJ of member work, steel set 1, CRASHED (a gear member broke), back 0.00 m
+  REPORT  hard: 0 broken, 0.0 kJ of member work, steel set 0
+  REPORT  trunk0: 224 broken, 5.7 kJ of member work, steel set 7, CRASHED (broke up: the fuselage parted (TPB off the core)), back 0.00 m
+  REPORT  trunk25: 99 broken, 0.4 kJ of member work, steel set 0, CRASHED (a wing member broke), back 0.00 m
+13/13 checks, 94 s
+GATE DMGCOMPOSITE: PASS
+
+──────── summary ────────
+DMGCOMPOSITE PASS    94.2 s
+total             94.2 s
+wall              94.2 s  (jobs 2)
+
+BATTERY: PASS
