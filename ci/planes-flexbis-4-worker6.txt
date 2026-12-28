@@ -1,0 +1,3 @@
+WORKER-6: SHA a411261b2c52b718a1581ec7ca223e87dcce557d (want a411261b2c52b718a1581ec7ca223e87dcce557d; claude/ci-input-planes-flexbis-4) start 2026-12-28T20:18:06Z nproc 4 node v22.24.0
+cmd: cd flyDiy && bash ci_input/planes-flexbis/job.sh ../ci/planes-flexbis-4
+the 12 points were all in the clone already (by full SHA), so no --unshallow / --depth=100000 fetch was made: a full-history fetch filled this box's disk before
