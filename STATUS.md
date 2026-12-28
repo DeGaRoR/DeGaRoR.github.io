@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T12:45:12Z (UTC)
+- updated: 2026-12-28T12:50:56Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T12:45:12Z glare2-a ended; standing by
+- last progress: 2026-12-28T12:50:56Z glare2-a DONE (GLARESEAT FAIL: S2); standing by
 
 ## Queue (in order)
-RUNNING: glare2-a (RELEASE, * A0 REDS: 8b446cf1e, COMMITHYGIENE + build + GLARESEAT alone, ~20 min) -> then STANDING BY for A0's next job.
+STANDING BY for A0's next job (since 12:50Z 28 Dec).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -151,6 +151,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - c28-3 (* A0 REDS, THE RELEASE COUNT): DONE 10:13Z 28 Dec on ceaa830ee (BUILT f408d481e1 + ci/c28/): REDS C28 3 DONE PASS 51 / FAIL 5 / NO VERDICT 0; FAIL: DMGGEAR, DMGCLUSTERS, MISSIONFEAS (2), FLOATSCLASSIC-WATER, SCENERYED (1); DERIVED 7 of 7 PASS (97 125 8 17 85 109 47); no reruns needed, no OOM kill -> claude/ci-results-c28-3 @9b72d9c4
 - c28-6b (* A0 REDS, THE RELEASE COUNT, c28-6 run lines 9-15): DONE 11:40Z 28 Dec on 7881412c2 (built once, git status clean, never committed): REDS C28 6b DONE PASS 47 / FAIL 2 / NO VERDICT 0; FAIL: STOL ('every card builds, flies 4 s and draws to the bit master 1a223f427 did': da62, twinBush, p38, trimotor, fourEngine), FLIGHTQ (1: the Birdman's rejected-takeoff pitch, wings, speed null); DERIVED 8 of 8 PASS (111 106 124 129 9 1 22 61); no reruns, no OOM kill -> claude/ci-results-c28-6b @ab997b8c
 - c28-9b (* A0 REDS, THE RELEASE COUNT, c28-9's last two lines): DONE 12:01Z 28 Dec on f408d481e1 + ci/c28/ from 9f651c66c4 (no build, no commit): REDS C28 9b DONE PASS 11 / FAIL 0 / NO VERDICT 0 (the batch holds 11 gates, A0 said 12); DERIVED list:26 PASS -> claude/ci-results-c28-9b @1bfecefa
+- glare2-a (* A0 REDS, RELEASE): DONE 12:50Z 28 Dec on 8b446cf1e: COMMITHYGIENE PASS, build exit 0, GLARESEAT FAIL (981.9 s, its own GATE line, not cut): 'FAIL S2 the module without the rays' horizon step fails the sun rays' row (and only it)' (rays seat 0.98, glare off 1.00, outside 0.98); row added to summary by WORKER-6 -> claude/ci-results-glare2-a
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
