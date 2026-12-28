@@ -1,1 +1,1 @@
-QUEUED obstarm-1 (* A0 REDS, node, ~1 h 45, ~6 GB, one page at a time, alone) on WORKER-4 since 20:06Z: at the end of the queue, after drawcensus-1b and rwycone-1. Ref claude/ci/obstarm-1 = 6f281a49ff (checked; fresh detached worktree, HEAD test or stop); from the repo root: bash ci/obstarm/run.sh "$PWD/ci/obstarm-out"; its out pushed to ci/obstarm-out/ whenever its summary changes. It makes and removes ../obstarm_A, _B, _C itself.
+RUNNING obstarm-1 (* A0 REDS) on WORKER-4 since 20:52Z; its out lands in ci/obstarm-out/ after every gate

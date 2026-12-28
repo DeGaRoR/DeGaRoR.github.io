@@ -1,0 +1,2 @@
+job obstarm-1 (* A0 REDS, node, ~1 h 45, one page at a time; it makes and removes three worktrees of its own (../obstarm_A B C)); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T20:52:23Z
+ref claude/ci/obstarm-1 = 6f281a49ff2a6685e0365c94b2ffadc9c375e1db, HEAD 6f281a49ff2a6685e0365c94b2ffadc9c375e1db (fresh detached worktree); cmd from the repo root: bash ci/obstarm/run.sh "$PWD/ci/obstarm-out"; its out copied whole to ci/obstarm-out/
