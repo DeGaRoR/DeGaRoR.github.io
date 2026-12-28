@@ -130,7 +130,7 @@ function simHostStand(world, H) {
   let trunks = 0, trunkMin = Infinity;
   const TL = world.treeHits && world.treeHits.list;
   if (TL) for (const S of TL) { const A = S.arr; if (!A) continue; for (let j = 0; j + 4 < A.length; j += 5) { const d = Math.hypot(A[j] - cg[0], A[j+1] - cg[2]) - A[j+3]; if (d < 25) { trunks++; if (d < trunkMin) trunkMin = d; } } }
-  return { steps: H.steps, cg: cg.map(v => +v.toFixed(2)), obstN: o.obstN != null ? o.obstN : null, tkPairs: o.tkPairs != null ? o.tkPairs : null,
+  return { steps: H.steps, cg: cg.map(v => +v.toFixed(2)), obstN: o.obstN != null ? o.obstN : null, obstNear: o.obstNear != null ? o.obstNear : null, tkPairs: o.tkPairs != null ? o.tkPairs : null,
            gndSampled: o.gndSampled || 0, gndSkipped: o.gndSkipped || 0, gcCells: o.gcCells != null ? o.gcCells : null,
            dmg: dmg ? { armedN: dmg.armedN, guardN: dmg.guardN, yields: dmg.yields, breaks: dmg.breaks } : null,
            memo: memo ? { hits: memo.hits, misses: memo.misses, wearReads: memo.wearReads } : null,
