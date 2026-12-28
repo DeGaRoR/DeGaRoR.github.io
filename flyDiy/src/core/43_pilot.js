@@ -2347,14 +2347,20 @@ function makePilot(sim, def, world, opts) {
       const byId = {}; for (const n of PAT.nodes) byId[n.id] = n;
       const u = T === 0 ? d0 : [-d0[0], -d0[1]], hN = byId[bk[bk.length - 1]], aN = byId[bk[0]], eN = byId[ids[k0 - 1]];
       if (!hN || !aN || !eN) return null;
-      // WS-785 (GATE LINEUP, G772 "the way out is the paint's"): ...ONLY ON A STRIP WITH ONE WAY ON. The Lab's test field has one
-      // taxiway, beside its +x end: both ways out come onto the strip there, and the far end's is the 2.2 km backtrack this
-      // shortens. Where the other way out comes onto the strip somewhere else (Jolene HOME's V: the left arm at c0, the right at
-      // c1, 400 m apart), each end has its own way on, drawn to its own hold - the strip is left from there, as G772 has it (the
-      // slide put the holds of both arms on the runway, 1.3 km and 0.44 km in, and took calm air's take-off to 13)
-      // (the joins are the pattern's own: c0 / c1, where each way out comes onto the strip - planTaxiIn's)
-      const io = PAT.routes.out[1 - T], jT = byId['c' + T], jo = byId['c' + (1 - T)];
-      if (io && io.length && io.indexOf('c' + (1 - T)) >= 0 && jT && jo && Math.hypot(jo.x - jT.x, jo.z - jT.z) > LB_ROOM) return null;
+      // WS-785 (GATE LINEUP, G772 "the way out is the paint's"; A0 28 Dec): ...ONLY ON A STRIP WITH ONE WAY ON - ONE PHYSICAL
+      // TAXIWAY JOINING THE STRIP, however many arms the planner derives from it. The Lab's test field has one taxiway, beside its
+      // +x end: both ways out run it to its end at the strip's edge ('edge') and only part there, on the strip (c0 to the near
+      // hold, c1 into the far end's 2.2 km backtrack this shortens). Jolene HOME's V parts at the stand (the left arm to c0, the
+      // right to c1, 400 m apart): each end has its own taxiway, drawn to its own hold, and is left from there, as G772 has it
+      // (the slide put the holds of both arms on the runway, 1.3 km and 0.44 km in, and took calm air's take-off to 13). The
+      // test: where the two ways out last share their route (their common start), that node stands within LB_ROOM of the
+      // strip's edge. A strip with one way out only (a one-way strip, w14) has nothing to part from: as before
+      const io = PAT.routes.out[1 - T];
+      if (io && io.length) {
+        let k = 0; while (k < ids.length && k < io.length && ids[k] === io[k]) k++;
+        const P = k > 0 ? byId[ids[k - 1]] : null, off = P ? Math.abs(-(P.x - from.x) * d0[1] + (P.z - from.z) * d0[0]) - half : Infinity;
+        if (!(off <= LB_ROOM)) return null;
+      }
       const sOf = n => (n.x - from.x) * u[0] + (n.z - from.z) * u[1];   // along the take-off way (its start end at -len / 2)
       const want = Math.max(2 * need, LB_RUN);
       const dS = Math.min(from.len / 2 - sOf(hN) - want, sOf(eN) - LB_ROOM - sOf(aN));
