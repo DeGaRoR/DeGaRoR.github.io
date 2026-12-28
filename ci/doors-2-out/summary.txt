@@ -1,11 +1,22 @@
-RUNNING doors-2
+DONE (reds: read against master d33acdc92a's base) doors-2
 JOB doors-2
 HEAD 3e91a72ee50376dcc1e050457bd0354659853d16
 node v22.23.5 nproc 4 start 2026-12-28T09:20:28Z
+end 2026-12-28T09:56:25Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 JOINPARITY | exit 1 | 300 s | GATE JOINPARITY: 1 FAIL;
 DRAGPAUSE | exit 0 | 450 s | GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;GATE DRAGPAUSE: PASS;
 GLARESEAT | exit 0 | 1333 s | GATE GLARESEAT: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+SELFTEST exit 0
+     (the load chain's files changed since the capture of 2026-12-23T13:39:10.269Z: a FAIL below means the game's aeroplane moved - re-capture with node tools/join_parity_page.js if that move is meant, and say so in the HANDOVER)
+     (selftest: one member of the Cub 1e-6 stiffer)
+FAIL Cub              node = page: n 97/97 nb 404/404 mass 477.299/477.299 kg, worst 1.00e-6 - FIRST: member 0.k 949855.5650815319 vs 949854.6152269167
+     (selftest: the metal Cessna flown as written, the pre-refit file)
+FAIL metal Cessna     node = page: n 111/117 nb 467/495 mass ? kg, worst 0.00e+0 - FIRST: n/nb differ
+FAIL no tool flies a validated build raw: _posetol_check.js, __selftest_raw_loader.js
+PASS selftest: the planted faults were caught (3 FAIL lines)
