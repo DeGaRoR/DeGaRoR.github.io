@@ -17610,6 +17610,8 @@
     el.textContent = text; el.hidden = false;
     clearTimeout(goSay.t); goSay.t = setTimeout(() => { el.hidden = true; }, 7000);
   }
+  // GATE GOSAY's door: the empty stand reached on purpose (standEmptySet is the arrivals' own switch: the card, body.gEmpty)
+  try { window.FLYDIY_GOSAY = { said: () => window.FLYDIY_GO_SAID || null, standEmpty: on => standEmptySet(on) }; } catch (e) {}
   function rollOut(after, sync) {      // `after` runs when the aeroplane is on the stand and on screen (S3)
     // G2100: the phone garage has no world to roll out into - its way out is the test flight's hand-off (WS-804: that, not nothing)
     if (GARAGE_ONLY) { if (!(typeof phoneFlyAsk === 'function' && phoneFlyAsk())) goSay('garage-only', 'This garage has no field of its own: the test flight takes the aeroplane out.'); return; }
@@ -19420,7 +19422,7 @@
     // BOOT-LOOP-GUARD (15 Nov): no Go while a loading screen is up - Tab reached this button behind the boot's cover and Enter
     // rolled out under it (the garage chain superseded before 'first light': no loop, nothing drawn). #edRoll calls this same
     // handler; the setup screen's own Fly is #bootFly
-    if (typeof BOOT !== 'undefined' && BOOT.state && BOOT.state !== 'gone') return;
+    if (typeof BOOT !== 'undefined' && BOOT.state && BOOT.state !== 'gone') { goSay('loading', 'A moment: the aeroplane is still being got ready.'); return; }   // WS-804: said
     if (rollHold) { goSay('roll-hold', 'The aeroplane is already on its way out: a moment.'); return; }   // WS-804: said, not silent
     if (CRW.after) { crowdStop(true); return; }   // G2970: a press while the passengers board seats them all and starts
     // G700: ...AND AFTER A LANDING IT FLIES ON FROM WHERE THE AEROPLANE STANDS (the playtest: "Fly on" reloaded -
