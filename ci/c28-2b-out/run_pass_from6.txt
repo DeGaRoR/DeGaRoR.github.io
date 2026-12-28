@@ -1,0 +1,203 @@
+c28-2b HEAD ba4e9bd6892c8881821ac6843688234f015d815d start 2026-12-28T10:14:41Z
+== line 1 start 10:14:41: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 1 exit 0 10:14:41
+== line 2 start 10:14:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGSETTLE
+   line 2 exit 0 10:16:16
+GATE DMGSETTLE: PASS
+DMGSETTLE PASS    94.2 s
+== line 3 start 10:16:16: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFABRIC
+   line 3 exit 0 10:17:52
+GATE DMGFABRIC: PASS
+DMGFABRIC PASS    96.5 s
+== line 4 start 10:17:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
+   line 4 exit 0 10:18:33
+GATE DMGLOOK: PASS
+DMGLOOK   PASS    40.9 s
+== line 5 start 10:18:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,PATCHWORKER,LINEUP,GPSFACE,TAKEOFF,WS087,SKISFLY,COOL,SOFTGROUND,BUGBATCH,FLYPOSE,LIGHTKEY
+   line 5 exit 1 10:43:34
+GATE SOFTGROUND: PASS
+GATE TAKEOFF: PASS
+GATE LINEUP: FAIL (1)
+GATE SKISFLY: PASS
+GATE LIGHTKEY
+GATE LIGHTKEY: PASS
+GATE PATCHWORKER - build d0f687ab4672; the worker child: {"on":true,"seq":2,"asked":4523,"used":4523,"here":0,"batches":142,"workerMs":13648.56302799999,"waitMs":48.989999999955444,"why":"asked","matmap":"worker","matMs":1511} | the house worker {"kept":0}
+GATE PATCHWORKER: PASS
+GATE FLYPOSE: PASS
+GATE BUGBATCH: PASS
+GATE COOL: PASS
+GATE WS087: PASS
+GATE GPSFACE: PASS
+GATE SOAR: PASS
+SOFTGROUND PASS    89.9 s
+TAKEOFF   PASS   337.3 s
+LINEUP    FAIL   244.6 s
+SKISFLY   PASS   206.2 s
+LIGHTKEY  PASS     0.2 s
+PATCHWORKER PASS   478.4 s
+FLYPOSE   PASS    77.6 s
+BUGBATCH  PASS    81.3 s
+COOL      PASS   135.9 s
+WS087     PASS   286.0 s
+GPSFACE   PASS   330.7 s
+SOAR      PASS   441.8 s
+== line 6 start 10:43:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,ENGDRAWN,HEATNET,FETCHQUIET,BENCH,TOWNKIT,WHEELSIZE,FLOATS,WORLD,RWYKIT,ANIMOTION,TREES
+   (WORKER-2 10:43:39: paused after line 5 for A0's release-critical t28-2n; resumes from line 6)
+== line 6 start 11:23:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,ENGDRAWN,HEATNET,FETCHQUIET,BENCH,TOWNKIT,WHEELSIZE,FLOATS,WORLD,RWYKIT,ANIMOTION,TREES
+   line 6 exit 1 11:26:33
+GATE ANIMOTION: PASS
+GATE TREES: PASS
+GATE FETCHQUIET: PASS
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+GATE CARDFUZZ: PASS
+GATE BENCH: PASS
+GATE HEATNET: PASS
+GATE TOWNKIT: PASS
+GATE WHEELSIZE: PASS
+GATE FLOATS: PASS
+  FAIL: island: 13/31 south approach under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)
+GATE WORLD: FAIL
+GATE ENGDRAWN: PASS
+ANIMOTION PASS    15.0 s
+TREES     PASS    11.4 s
+FETCHQUIET PASS    38.2 s
+RWYKIT    PASS    15.2 s
+CARDFUZZ  PASS    53.4 s
+BENCH     PASS    34.5 s
+HEATNET   PASS     1.2 s
+TOWNKIT   PASS    31.9 s
+WHEELSIZE PASS    27.7 s
+FLOATS    PASS    23.1 s
+WORLD     FAIL    17.2 s
+ENGDRAWN  PASS    42.0 s
+== line 7 start 11:26:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,FIT,LIGHT,BLDLIGHT,HYDRO,SETTLE,ANIMALS,PHONEBENCH,TECH,DRIVETRAFFIC,FLEET,GFX
+   line 7 exit 0 11:27:00
+GATE FARSLOTS: PASS
+GATE DRIVETRAFFIC: PASS
+GATE PHONEBENCH: PASS
+GATE ANIMALS: PASS
+GATE GFX
+GATE GFX: PASS
+GATE LIGHT: PASS
+GATE FIT: PASS
+GATE FLEET: PASS
+GATE BLDLIGHT: PASS
+GATE TECH: PASS
+GATE HYDRO: PASS
+GATE SETTLE: PASS
+FARSLOTS  PASS     8.9 s
+DRIVETRAFFIC PASS     1.3 s
+PHONEBENCH PASS     2.1 s
+ANIMALS   PASS     2.0 s
+GFX       PASS     0.9 s
+LIGHT     PASS    10.8 s
+FIT       PASS     8.9 s
+FLEET     PASS     1.1 s
+BLDLIGHT  PASS     6.6 s
+TECH      PASS     1.5 s
+HYDRO     PASS     4.4 s
+SETTLE    PASS     4.2 s
+== line 8 start 11:27:00: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BOOMBOX,PROJECTS,WINGSMITH,ENGINEDIALS,PICFRESH,LIFE,NAV,STAND,BEACON
+   line 8 exit 0 11:27:02
+GATE BOOMBOX: PASS
+GATE NAV: PASS
+GATE STAND
+GATE STAND: PASS
+GATE WINGSMITH - the game's player-facing name from one string, the saves and the install untouched
+GATE WINGSMITH: PASS
+GATE PICFRESH: sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab
+GATE PICFRESH: PASS
+GATE ENGINEDIALS: PASS
+GATE BEACON: PASS
+GATE LIFE: PASS
+GATE PROJECTS: PASS
+BOOMBOX   PASS     0.7 s
+NAV       PASS     0.2 s
+STAND     PASS     0.1 s
+WINGSMITH PASS     0.4 s
+PICFRESH  PASS     0.2 s
+ENGINEDIALS PASS     0.3 s
+BEACON    PASS     0.1 s
+LIFE      PASS     0.2 s
+PROJECTS  PASS     0.5 s
+== line 9 start 11:27:02: for n in 103 56 126 2 27 50; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 9 exit 0 12:11:07
+## DERIVED list:103
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:56
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:126
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:2
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:27
+  FAIL list:27 Ultralight twin on floats
+GATE DERIVED: FAIL
+## exit 1
+## DERIVED list:50
+GATE DERIVED: PASS
+## exit 0
+== per gate (c28-2b, 12:11:07)
+DMGSETTLE PASS       1 PASS;
+DMGFABRIC PASS       1 PASS;
+DMGLOOK PASS       1 PASS;
+SOAR PASS       1 PASS;
+PATCHWORKER PASS       1 PASS;
+LINEUP FAIL       1 FAIL (1);
+GPSFACE PASS       1 PASS;
+TAKEOFF PASS       1 PASS;
+WS087 PASS       1 PASS;
+SKISFLY PASS       1 PASS;
+COOL PASS       1 PASS;
+SOFTGROUND PASS       1 PASS;
+BUGBATCH PASS       1 PASS;
+FLYPOSE PASS       1 PASS;
+LIGHTKEY PASS       1 PASS;
+CARDFUZZ PASS       1 PASS;
+ENGDRAWN PASS       1 PASS;
+HEATNET PASS       1 PASS;
+FETCHQUIET PASS       1 PASS;
+BENCH PASS       1 PASS;
+TOWNKIT PASS       1 PASS;
+WHEELSIZE PASS       1 PASS;
+FLOATS PASS       1 PASS;
+WORLD FAIL       1 FAIL;
+RWYKIT PASS       1 PASS;
+ANIMOTION PASS       1 PASS;
+TREES PASS       1 PASS;
+FARSLOTS PASS       1 PASS;
+FIT PASS       1 PASS;
+LIGHT PASS       1 PASS;
+BLDLIGHT PASS       1 PASS;
+HYDRO PASS       1 PASS;
+SETTLE PASS       1 PASS;
+ANIMALS PASS       1 PASS;
+PHONEBENCH PASS       1 PASS;
+TECH PASS       1 PASS;
+DRIVETRAFFIC PASS       1 PASS;
+FLEET PASS       1 PASS;
+GFX PASS       1 PASS;
+BOOMBOX PASS       1 PASS;
+PROJECTS PASS       1 PASS;
+WINGSMITH PASS       1 PASS;
+ENGINEDIALS PASS       1 PASS;
+PICFRESH PASS       1 PASS;      1 sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab;
+LIFE PASS       1 PASS;
+NAV PASS       1 PASS;
+STAND PASS       1 PASS;
+BEACON PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:103 PASS
+list:56 PASS
+list:126 PASS
+list:2 PASS
+list:27 FAIL (exit 1)
+list:50 PASS
+REDS C28 2b DONE 12:11:07: PASS 46 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh (START=6) exit 0 12:11:07
