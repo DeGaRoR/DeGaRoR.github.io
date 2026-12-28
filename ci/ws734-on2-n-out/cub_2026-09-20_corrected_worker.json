@@ -1,0 +1,138 @@
+{
+ "card": "builds/cub_2026-09-20_corrected.json",
+ "runs": [
+  {
+   "shell": false,
+   "ms": 913.9,
+   "hash": 1973930440,
+   "st": {
+    "places": 22195,
+    "tube": 0,
+    "tubeFar": 0,
+    "cover": 11395,
+    "wall": 10790,
+    "wallFar": 10,
+    "rigid": 0,
+    "parts": 0,
+    "bigParts": 0,
+    "keep": 0,
+    "over8": 0,
+    "backTw": 19412,
+    "backFree": 336,
+    "done": true
+   }
+  },
+  {
+   "shell": true,
+   "ms": 759.1,
+   "hash": 1973930440,
+   "st": {
+    "places": 22195,
+    "tube": 0,
+    "tubeFar": 0,
+    "cover": 11395,
+    "wall": 10790,
+    "wallFar": 10,
+    "rigid": 0,
+    "parts": 0,
+    "bigParts": 0,
+    "keep": 0,
+    "over8": 0,
+    "backTw": 19412,
+    "backFree": 336,
+    "done": true
+   }
+  },
+  {
+   "shell": true,
+   "ms": 657.3,
+   "hash": 1973930440,
+   "st": {
+    "places": 22195,
+    "tube": 0,
+    "tubeFar": 0,
+    "cover": 11395,
+    "wall": 10790,
+    "wallFar": 10,
+    "rigid": 0,
+    "parts": 0,
+    "bigParts": 0,
+    "keep": 0,
+    "over8": 0,
+    "backTw": 19412,
+    "backFree": 336,
+    "done": true
+   }
+  },
+  {
+   "shell": false,
+   "ms": 760.1,
+   "hash": 1973930440,
+   "st": {
+    "places": 22195,
+    "tube": 0,
+    "tubeFar": 0,
+    "cover": 11395,
+    "wall": 10790,
+    "wallFar": 10,
+    "rigid": 0,
+    "parts": 0,
+    "bigParts": 0,
+    "keep": 0,
+    "over8": 0,
+    "backTw": 19412,
+    "backFree": 336,
+    "done": true
+   }
+  }
+ ],
+ "errors": [],
+ "frames": 84,
+ "done": true,
+ "game": {
+  "places": 22195,
+  "tube": 0,
+  "tubeFar": 0,
+  "cover": 11395,
+  "wall": 10790,
+  "wallFar": 10,
+  "rigid": 0,
+  "parts": 0,
+  "bigParts": 0,
+  "keep": 0,
+  "over8": 0,
+  "backTw": 19412,
+  "backFree": 336,
+  "done": true
+ },
+ "bindw": {
+  "asked": true,
+  "stats": {
+   "on": true,
+   "failed": false,
+   "why": "",
+   "sent": 1,
+   "got": 1,
+   "fell": 0,
+   "lastMs": 16.5,
+   "sendMs": 0.02
+  }
+ },
+ "list": {
+  "records": 12,
+  "nv": 119628
+ },
+ "gameHash": 1973930440,
+ "verdict": {
+  "sameBits": true,
+  "gameSame": true,
+  "cubeMs": [
+   913.9,
+   760.1
+  ],
+  "shellMs": [
+   759.1,
+   657.3
+  ]
+ }
+}
