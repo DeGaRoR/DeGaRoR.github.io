@@ -1,3 +1,6 @@
+DONE water-wsmp-1n (e5188bb39a = World-water's claude/water-wsmp-1 1ad95131f5 + ci/water-wsmp-1n/, WS-795; 0 OOM kills): 6 PASS / 0 FAIL / 0 NO VERDICT of 6 - COMMITHYGIENE (origin/master = merge base 4d5ce1961a, 2 ahead), WATER, MIRROWN, HULLOVER, LAKEBED, MATONCE. BUILD exit 0 (never committed). (run.sh exits 1 on a clean run - its sum() ends with '[ -f extra.log ] && ...', false with no extra.sh - not a red.)
+
+== run.sh's own summary (word for word):
 DONE ALL PASS water-wsmp-1n
 JOB water-wsmp-1n
 HEAD e5188bb39a14f8d162f0c773d72fc2f83c139422
