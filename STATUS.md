@@ -1,14 +1,13 @@
-2026-12-28T12:12:01Z
-RUNNING: c28-9c since 12:13Z 28 Dec (* A0 REDS: the release count; SIMWORKER-PAGE alone on the RC's built tree f408d481e1 with ci/c28 from 914c844877; bash ci/c28/run.sh 9c; ci/c28-9c-out/) | next: eyeseat-1 (PAUSED ~12:1xZ about 2 aeroplanes in, for this; runs again from its start) | DONE: c28-9 d8226637d ('DONE c28-9 (lines 8-9 -> c28-9b)': PASS 26 / FAIL 1 ARCHETYPES / NO VERDICT 1 SIMWORKER-PAGE), doors-2 5bc7b9011, dragdoor-1 affe845de, deform-ws681h-a eadbe7435, deform-ws681h d29ae8d6f, deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83, w15up-2 8e7023ce4 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 c28-9c (here) / 2 eyeseat-1 (paused)
+2026-12-28T12:36:51Z
+RUNNING: eyeseat-1 since 12:37Z 28 Dec, run again from its start (* World via A0 REDS, a reading, no timing; c61d25c830; build, then timeout 3600 node tools/perf/eye_seat.js --out /tmp/eye_seat.json; the first run was stopped ~12:1xZ for c28-9c, its files kept apart) | next: nothing | DONE: c28-9c fb6a44bec (SIMWORKER-PAGE PASS, 1462.5 s, alone on the RC f408d481e1: c28-9's NO VERDICT filled), c28-9 d8226637d ('DONE c28-9 (lines 8-9 -> c28-9b)': PASS 26 / FAIL 1 ARCHETYPES / NO VERDICT 1 SIMWORKER-PAGE), doors-2 5bc7b9011, dragdoor-1 affe845de, deform-ws681h-a eadbe7435, deform-ws681h d29ae8d6f, deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 eyeseat-1 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 249; every result is on its claude/ci-results-<id> branch)
-deform-standdiag
+(last 36 of 250; every result is on its claude/ci-results-<id> branch)
 retro2x-1
 deform-touch
 destto-cure-1
@@ -44,3 +43,4 @@ deform-ws681h-a
 dragdoor-1
 doors-2
 c28-9
+c28-9c
