@@ -1,3 +1,5 @@
 shard 2/36: 3 of 105 cards
 builds/archaeopteryx_2026-11-10.json | fus STABLE (0/-) | cowl - | 493 s
 builds/cub_2026-09-20.json | fus STABLE (0/-) | cowl - | 462 s
+tools/fixtures/test_copies/carbon_cub_ss_skis.json | fus STABLE (0/-) | cowl - | 480 s
+CENSUS-END
