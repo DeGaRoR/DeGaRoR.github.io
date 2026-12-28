@@ -1,1 +1,1 @@
-PAUSED 00:37:09: cut 5 min in (the build and its first gate) so the CARDS proof's --verbose rows run alone; run_wa.sh runs again from its start
+RUNNING deform-ws681w-a (started 00:38:10): claude/scratch-deform-ws681w a355b6050 (WS-681 W, for Brutus-5), bash ci_tools/deform-ws681a/run_wa.sh as written, from the repo root, built in place (never committed); a push after every gate (PROGRESS.txt), PARTIAL, then DONE
