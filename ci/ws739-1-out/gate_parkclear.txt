@@ -1,0 +1,2 @@
+  ok   SELFTEST the bare zones (no clearing, surface or level) go red on PARK, CLEAR and LEVEL  (park red, clear red, level red)
+  ok   SELFTEST a park pushed onto its runway (zp_w2) goes red on CLEARANCE  (clearance red)

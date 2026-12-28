@@ -1,0 +1,28 @@
+w2         DC-3 class park 73 x 32 m, worn, gap to the edge 15.2 m, way 3.2 m, cut/fill 2.99 m, stand moved 37.4 m  [blocked: water, runway HOME]
+xw_rough   PC-6 class park 47 x 23 m, gravel, gap to the edge 4.5 m, apron only, cut/fill 0.68 m
+HOME       skipped: its parks stand on its own apron (af_m_park) and taxiways already
+w3         PC-6 class park 47 x 23 m, gravel, gap to the edge 28.5 m, way 21 m, cut/fill 0.89 m, car park zc_w3 moved behind  [blocked: road r_strip_taxi]
+mn_strip   PC-6 class park 47 x 23 m, gravel, gap to the edge -2 m, apron only, cut/fill 0.82 m, stand moved 21.4 m, car park zc_mn_strip moved behind  [blocked: road mn_main, road mn_stand_lane]
+nv_strip   PC-6 class park 47 x 23 m, grasswx, gap to the edge 2 m, apron only, cut/fill 1.82 m, stand moved 24.2 m, car park zc_nv_strip moved behind  [blocked: road nv_path_strip, road r56]
+tw_ski     skipped: Skyline Altiport has its own parking area (SKYLINE-RESORT's apron)
+w5         PC-6 class park 47 x 23 m, gravel, gap to the edge 4.5 m, apron only, cut/fill 3.36 m, car park zc_w5 moved behind
+w6         PC-6 class park 47 x 23 m, gravel, gap to the edge 4.5 m, apron only, cut/fill 1.7 m, car park zc_w6 moved behind
+w7         PC-6 class park 47 x 23 m, dirtwx, gap to the edge 4.5 m, apron only, cut/fill 1.99 m
+w4         PC-6 class park 47 x 23 m, gravel, gap to the edge 1 m, apron only, cut/fill 2.48 m, stand moved 41.6 m
+w8         PC-6 class park 47 x 23 m, dirtwx, gap to the edge 4.5 m, apron only, cut/fill 2.4 m
+w1         PC-6 class park 47 x 23 m, gravel, gap to the edge 10.5 m, way 3 m, cut/fill 0.27 m  [blocked: object o81, object o82, object o90, object o91]
+mt_strip   PC-6 class park 47 x 23 m, powder, gap to the edge -1 m, apron only, cut/fill 8.07 m, stand moved 5 m
+w9         DC-3 class park 73 x 32 m, gravel, gap to the edge 0 m, apron only, cut/fill 0.39 m
+w11        PC-6 class park 47 x 23 m, grasswx, gap to the edge 7.3 m, apron only, cut/fill 2.25 m, car park zc_w11 moved behind
+w12        PC-6 class park 47 x 23 m, grass, gap to the edge 4.5 m, apron only, cut/fill 1.92 m, car park zc_w12 moved behind
+w13        PC-6 class park 47 x 23 m, grasswx, gap to the edge 4.5 m, apron only, cut/fill 0.11 m
+w14        DC-3 class park 73 x 32 m, asphalt, gap to the edge 12 m, apron only, cut/fill 4.35 m, car park zc_w14 moved behind  [blocked: road r53]
+w15        PC-6 class park 47 x 23 m, grass, gap to the edge 4.5 m, apron only, cut/fill 0.71 m
+w16        PC-6 class park 47 x 23 m, grass, gap to the edge 4.5 m, apron only, cut/fill 4.11 m
+w17        PC-6 class park 47 x 23 m, grasswx, gap to the edge 4.5 m, apron only, cut/fill 4 m
+w18        PC-6 class park 47 x 23 m, sandwx, gap to the edge 4.5 m, apron only, cut/fill 0.3 m
+w20        DC-3 class park 73 x 32 m, asphalt, gap to the edge 33 m, way 21 m, cut/fill 3.32 m
+w21        PC-6 class park 47 x 23 m, sandwx, gap to the edge 4.5 m, apron only, cut/fill 0.97 m
+w23        PC-6 class park 47 x 23 m, grass, gap to the edge 4.5 m, apron only, cut/fill 1.68 m, car park zc_w23 moved behind
+w24        PC-6 class park 47 x 23 m, grass, gap to the edge 4.5 m, apron only, cut/fill 2.62 m, car park zc_w24 moved behind
+written: /workspace/wt-ws739-1/flyDiy/tools/fixtures/island_jolene.json

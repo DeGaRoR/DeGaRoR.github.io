@@ -2,3 +2,5 @@ ws739-1 HEAD 7dbf9a2a522aac93f876e1398d26a3c7434d0168
 RUNNING ws739-1
 CHECK | exit 0 | 0 s
 DRY_STAND | exit 0 | 11 s
+DRY_SB20 | exit 0 | 26 s
+WRITE | exit 0 | 10 s
