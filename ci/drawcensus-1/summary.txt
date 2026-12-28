@@ -1,1 +1,7 @@
-RUNNING drawcensus-1 (* A0 REDS) on WORKER-4 since 19:19Z; its out lands in ci/drawcensus-1-out/ after every gate
+RUNNING drawcensus-1 on WORKER-4, 19:20Z; run.sh's summary so far (ci/drawcensus-1-out/summary.txt):
+drawcensus-1 HEAD 1fd7145b0bdea763005aa9655850c370f8debee6
+RUNNING drawcensus-1
+CHECK | exit 0
+TREE tree1 
+CENSUS_tree1 | exit 1
+TREE live 1caec300894c47542fed68956ea862864ac9f92f
