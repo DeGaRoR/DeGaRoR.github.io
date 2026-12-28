@@ -1,0 +1,56 @@
+== list:27 Ultralight twin on floats  builds/candidates/build_v7_ultralight_2026-09-05_floats.json  derived keys: engOn engFree engMount engAim engNacAt engNacOver  loaded engNacAt 0.28
+
+### engNacAt -> 0.15   (slider end ON 0.15, OFF 0.15; plain built at 0.15)
+  ON: from 0.28  P before release 0.15  crew in ticks 0/3  derivedMoved ["crew"]
+      ticks ran: [1] panel cowl cowlAft eng float access ext | [2] panel cowl cowlAft eng float access ext | [3] panel cowl cowlAft eng float access ext
+      release: {"ran":["panel","cowlAft","ext"],"why":"panel(always) cowlAft(always) ext(always)","floor":"put back","ms":0.1,"sliced":"float"}
+      crewSeq 120 floatSeq 124 seqNow 127  P.engNacAt 0.15
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.111421,0,1
+      objects differing from PLAIN: 617 (first @0)   (of 683)
+  OFF: from 0.28  P before release 0.15  crew in ticks 3/3  derivedMoved []
+      ticks ran: [1] crew panel cowl cowlAft eng float access light energy ext | [2] crew panel cowl cowlAft eng float access light energy ext | [3] crew panel cowl cowlAft eng float access light energy ext
+      release: {"ran":["panel","cowlAft","ext"],"why":"panel(always) cowlAft(always) ext(always)","floor":"put back","ms":0.1,"sliced":"float"}
+      crewSeq 198 floatSeq 202 seqNow 205  P.engNacAt 0.15
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.111395,0,1
+      objects differing from PLAIN: 617 (first @0)   (of 683)
+  PLAIN: P.engNacAt 0.15  crewSeq 222 floatSeq 214
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.11016,0,1
+  PLAIN2: P.engNacAt 0.15  crewSeq 239 floatSeq 231
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.109969,0,1
+  PLAIN vs PLAIN2 (noise): 617 (first @0)   ON vs OFF: 617 (first @0)
+
+### engNacAt -> 0.42   (slider end ON 0.42000000000000004, OFF 0.42000000000000004; plain built at 0.42000000000000004)
+  ON: from 0.28  P before release 0.42000000000000004  crew in ticks 0/3  derivedMoved ["crew"]
+      ticks ran: [1] panel cowl cowlAft eng float access ext | [2] panel cowl cowlAft eng float access ext | [3] panel cowl cowlAft eng float access ext
+      release: {"whole":"the crew moved in the drag"}
+      crewSeq 301 floatSeq 293 seqNow 301  P.engNacAt 0.42000000000000004
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.119393,0,1
+      objects differing from PLAIN: 617 (first @0)   (of 683)
+  OFF: from 0.28  P before release 0.42000000000000004  crew in ticks 3/3  derivedMoved []
+      ticks ran: [1] crew panel cowl cowlAft eng float access light energy ext | [2] crew panel cowl cowlAft eng float access light energy ext | [3] crew panel cowl cowlAft eng float access light energy ext
+      release: {"whole":"the crew moved in the drag"}
+      crewSeq 365 floatSeq 357 seqNow 365  P.engNacAt 0.42000000000000004
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.119592,0,1
+      objects differing from PLAIN: 617 (first @0)   (of 683)
+  PLAIN: P.engNacAt 0.42000000000000004  crewSeq 382 floatSeq 374
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.119451,0,1
+  PLAIN2: P.engNacAt 0.42000000000000004  crewSeq 399 floatSeq 391
+      stick none
+      stickW none
+      mount 0,0,1,0,0,1,0,0,-1,0,0,0,0,1.119429,0,1
+  PLAIN vs PLAIN2 (noise): 617 (first @0)   ON vs OFF: 617 (first @0)
+PROBE DONE
