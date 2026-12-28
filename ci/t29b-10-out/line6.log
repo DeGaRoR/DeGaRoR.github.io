@@ -1,0 +1,46 @@
+=== XRAYLATE ===
+POTATO: THE SEE-THROUGH VIEW AT ITS FIRST USE (dev.html?gfx=potato, the garage booted)
+  [+47s] potato: booted {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  [+53s] potato: the tick, read in its own task {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":true,"held":1,"ms":null,"box":false,"view":0,"note":"Preparing the see-through view · 0 s"}
+  [+60s] potato: end {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":false,"held":1,"ms":1616,"box":true,"view":1,"note":null}
+  ok     1 the boot left the see-through twins out (deferred, not asked)
+           {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  ok     2 the first tick is held: box unticked, the view not on, the note "Preparing the see-through view..." up
+           {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":true,"held":1,"ms":null,"box":false,"view":0,"note":"Preparing the see-through view · 0 s"}
+  ok     3 the twins linked, the view came on by itself, the note gone
+           {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":false,"held":1,"ms":1616,"box":true,"view":1,"note":null}
+THE CONTROL: the same page with no ?xraylate - the software rung keeps the boot links (GARAGEBUGS-PAGE ticks and reads at once)
+  [+115s] control: booted {"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  [+122s] control: the tick, read in its own task {"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":true,"view":1,"note":null}
+  [+127s] control: end {"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":true,"view":1,"note":null}
+  ok     4 the software rung with no switch: nothing deferred, the tick goes straight through
+           {"booted":{"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null},"tick":{"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":true,"view":1,"note":null}}
+SELFTEST: four mutants of the served app.js, each red, none inert
+  [+182s] mutant a: booted {"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  [+190s] mutant a: the tick, read in its own task {"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":true,"view":1,"note":null}
+  [+194s] mutant a: end {"boot":"gone","preset":"potato","has":true,"deferred":false,"asked":false,"preparing":false,"held":0,"ms":null,"box":true,"view":1,"note":null}
+  ok     selftest a: never deferred is red (check 1)
+           check 1 read red
+  [+244s] mutant b: booted {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  [+253s] mutant b: the tick, read in its own task {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":true,"held":1,"ms":null,"box":true,"view":1,"note":"Preparing the see-through view · 0 s"}
+  [+260s] mutant b: end {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":false,"held":1,"ms":4039,"box":true,"view":1,"note":null}
+  ok     selftest b: the tick not held is red (check 2)
+           check 2 read red
+  [+310s] mutant c: booted {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  [+317s] mutant c: the tick, read in its own task {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":true,"held":1,"ms":null,"box":false,"view":0,"note":"Preparing the see-through view · 0 s"}
+  [+657s] mutant c: end {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":false,"held":1,"ms":1768,"box":false,"view":0,"note":null}
+  ok     selftest c: never ticked again is red (check 3)
+           check 3 read red
+  [+711s] mutant d: booted {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":false,"preparing":false,"held":0,"ms":null,"box":false,"view":0,"note":null}
+  [+718s] mutant d: the tick, read in its own task {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":true,"held":1,"ms":null,"box":false,"view":0,"note":"Preparing the see-through view · 0 s"}
+  [+725s] mutant d: end {"boot":"gone","preset":"potato","has":true,"deferred":true,"asked":true,"preparing":false,"held":1,"ms":924,"box":true,"view":1,"note":null}
+  ok     selftest d: the software rung deferred too is red (check 4)
+           check 4 read red
+8 checks, 0 failed (727 s)
+GATE XRAYLATE: PASS
+
+──────── summary ────────
+XRAYLATE  PASS   726.6 s
+total            726.6 s
+
+BATTERY: PASS
