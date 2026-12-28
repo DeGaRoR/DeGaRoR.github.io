@@ -1,10 +1,38 @@
-STOPPED (REDS: replaced by a sub-shard) 14:30:08Z - the full shard-3 re-run (started 11:41:44Z) had 8 of 18 cards; its files: res_rerun2/, meta_rerun2.txt, run_rerun2.log. The paused run (17 of 18 cards, res_paused1/, summary_paused1.txt) stands; the missing card runs as sub-shard 33 of 36 -> res/sub_33of36/ (next).
-The re-run's cards, word for word:
-builds/boatlab/aftBlade.json | fus STABLE (0/-) | cowl - | 1302 s
-builds/boatlab/tandem.json | fus STABLE (0/-) | cowl - | 1429 s
-builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1529 s
-builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 1033 s
-builds/candidates/ruckus_2026-11-09.json | fus STABLE (0/-) | cowl - | 943 s
-builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 1035 s
-builds/cub_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 951 s
-builds/player/chinook_modified_2026-12-04.json | fus STABLE (0/-) | cowl - | 910 s
+savecyc-1 shard 3 of 6, read from TWO runs (REDS): the paused run's 17 cards (res_paused1/, summary_paused1.txt) + the missing card from sub-shard 33 of 36 (15:43:15Z), below. (The full re-run, STOPPED at 8 cards: res_rerun2/.)
+
+== the paused run's cards, word for word
+builds/boatlab/aftBlade.json | fus STABLE (0/-) | cowl - | 957 s
+builds/boatlab/tandem.json | fus STABLE (0/-) | cowl - | 1095 s
+builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1190 s
+builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 757 s
+builds/candidates/ruckus_2026-11-09.json | fus STABLE (0/-) | cowl - | 678 s
+builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 802 s
+builds/cub_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 675 s
+builds/player/chinook_modified_2026-12-04.json | fus STABLE (0/-) | cowl - | 683 s
+builds/player/race_jojo_2026-12-24.json | fus STABLE (0/-) | cowl - | 760 s
+builds/rufus_2026-10-18_certified.json | fus STABLE (0/-) | cowl - | 727 s
+tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json | fus STABLE (0/-) | cowl - | 858 s
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1628 s
+tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1700 s
+tools/fixtures/test_copies/composite_jodel_2026-10-07.json | fus STABLE (0/-) | cowl - | 963 s
+tools/fixtures/test_copies/flydiy-build (3).json | fus STABLE (0/-) | cowl STABLE (0/-) | 1675 s
+tools/fixtures/test_copies/mosquito_2.json | fus STABLE (0/-) | cowl - | 879 s
+tools/fixtures/test_copies/rufus_2026-10-18_certified.json | fus STABLE (0/-) | cowl - | 759 s
+
+== sub-shard 33 of 36 (sub_33of36/): its cards, word for word
+builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 1088 s
+tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1891 s
+tools/fixtures/test_copies/trailer_hull_classic_pylon.json | fus STABLE (0/-) | cowl - | 1323 s
+
+== sub-shard 33 of 36's own summary
+DONE savecyc-1 shard 33 of 36
+14:31:09 HEAD 3a17143c9effd78d817a7c8406c3846091eab51e, shard 33 of 36
+14:31:14 build exit 0
+15:42:57 census exit 0
+
+== classes (fus / cowl)
+      1 cowl STABLE
+      3 fus STABLE
+== every card not STABLE, or with an error
+== the save lists of those
+DONE-SUM

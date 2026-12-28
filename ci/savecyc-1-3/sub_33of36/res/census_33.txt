@@ -1,3 +1,5 @@
 shard 33/36: 3 of 105 cards
 builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 1088 s
 tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json | fus STABLE (0/-) | cowl STABLE (0/-) | 1891 s
+tools/fixtures/test_copies/trailer_hull_classic_pylon.json | fus STABLE (0/-) | cowl - | 1323 s
+CENSUS-END
