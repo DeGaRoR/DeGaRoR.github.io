@@ -3,3 +3,4 @@ ref claude/ci/plantslice-2 2e0038708873bdf178387a82bdbe33d42e559dda, HEAD 2e0038
 start 2026-12-28T12:51:32Z; nproc 4; node v22.24.0
 command (repo root): bash ci/plantslice-2/run.sh "$PWD/out-plantslice-2"
 COVERBLOCKS node-only
+end 2026-12-28T13:03:47Z; run.sh exit 1
