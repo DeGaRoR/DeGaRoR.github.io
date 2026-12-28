@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T01:16:05Z (UTC)
+- updated: 2026-12-28T01:50:02Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T01:16:05Z deform-ws681w-b DONE @3049247 (no probe crash; eqv 257 identical, 7 differ incl. 2 tilt rows)
+- running: garage-b2node (alone)
+- last progress: 2026-12-28T01:50:02Z garage-b2node starts
 
 ## Queue (in order)
 STANDING BY for A0's next job (since 01:14Z 28 Dec).
