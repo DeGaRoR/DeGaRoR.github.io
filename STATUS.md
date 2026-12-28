@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T19:34:51Z
-RUNNING: idle
-QUEUE PLACES: 1 HOLD: idle, waiting for a job from A0 REDS / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+2026-12-28T19:41:38Z
+RUNNING: liftoff-10 (A0 REDS) since 19:41Z
+QUEUE PLACES: 1 drawcensus-1b (A0 REDS, A0 TOP, f7e8caf071; tree 1's ref not on origin yet: the two short jobs first while it is missing) / 2 liftoff-10 (A0 REDS, a117b44b02, ~5 min) / 3 rwycone-1 (A0 REDS, f9d3d36352, ~3 min) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
