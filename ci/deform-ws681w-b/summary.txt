@@ -1,1 +1,5 @@
-RUNNING deform-ws681w-b (WORKER-6) since 2026-12-28T00:15:04Z
+RUNNING deform-ws681w-b (WORKER-6): steps so far
+HEAD a355b6050c parent 6963f27931
+build base rc 0 00:15:10 solver 1f6a672692c3bbb7039fd803606c8427a2f02de7
+build W rc 0 00:15:13 solver 6925aa871e965befed273646f7ea39a2c4c9089e
+  the committed core is W's fresh build (sources clean)
