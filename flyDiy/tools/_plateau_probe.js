@@ -5,7 +5,7 @@
 // departure in the page - the game's own: the C172 seeded as the working build (Perf's seed_c172.js path), FLYDIY_ROUTE.spawn('w15')
 // before the press, Go, the autopilot from the stand - and writes every second what the pilot did and why.
 //
-//   node tools/_plateau_probe.js --gfx=gamer|retro --out=<file.json> [--cap=900] [--max=480] [--soft] [--page=dev.html]
+//   node tools/_plateau_probe.js --gfx=gamer|retro --out=<file.json> [--cap=1500] [--max=480] [--soft] [--size=800x450] [--boot=900] [--page=dev.html]
 //     --gfx    the graphics preset (?gfx=): the difference under test
 //     --soft   SwiftShader (a CPU worker, no GPU slot): the pilot's choices do not depend on the GPU, its timing may
 //     --max    seconds of flight sampled (from the press)
@@ -17,6 +17,8 @@
 'use strict';
 const fs = require('fs'), path = require('path');
 const arg = (k, d) => { const a = process.argv.find(s => s.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3) : d; };
+const PJ = v => (typeof v === 'string' ? JSON.parse(v) : v);   // (rig.J may hand the string back)
+const GFXFILE = arg('gfxfile', null), GSET = arg('set', null);   // a saved graphics pref (flydiy.gfx) and dials over it: --set=density=160,cover=full
 const GFX = arg('gfx', 'gamer'), OUT = arg('out', null), CAP = +arg('cap', 900), MAX = +arg('max', 480), SOFT = process.argv.includes('--soft');
 if (!OUT) { console.error('usage: node tools/_plateau_probe.js --gfx=gamer|retro --out=<file.json> [--cap=900] [--max=480] [--soft]'); process.exit(2); }
 // the C172 as the working build, once per tab (camp/seed_c172.js, Perf Lead 25 Dec)
@@ -52,31 +54,35 @@ const ONCE = `(() => { const P = window.FLIGHT_PROBE, o = {}; try {
   const save = () => { try { fs.mkdirSync(path.dirname(path.resolve(OUT)), { recursive: true }); fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); } catch (e) { console.error('write: ' + e.message); } };
   let rig = null;
   try {
-    rig = await require('./page_rig.js').start({ cap: CAP, q: 'gfx=' + GFX + '&pace=1', size: '1600x900', init: SEED, soft: SOFT, needGpu: !SOFT, page: arg('page', 'index.html') });
+    let seed = null, qG = 'gfx=' + GFX + '&';
+    if (GFXFILE) { const G = JSON.parse(fs.readFileSync(GFXFILE, 'utf8')); if (GSET) for (const kv of GSET.split(',')) { const [k, v] = kv.split('='); G[k] = isFinite(+v) && v !== '' ? +v : v; } seed = { 'flydiy.gfx': JSON.stringify(G) }; qG = ''; R.gfxSeed = G; }
+    rig = await require('./page_rig.js').start({ cap: CAP, q: qG + 'pace=1', seed, size: arg('size', SOFT ? '800x450' : '1600x900'), boot: +arg('boot', 900), init: SEED, soft: SOFT, needGpu: !SOFT, page: arg('page', 'index.html') });
     R.gpu = rig.gpu;
     R.spawn = await rig.ev("(() => { try { return String(FLYDIY_ROUTE.spawn('w15')); } catch (e) { return 'spawn: ' + e.message; } })()");
     console.log('PROBE spawn w15 -> ' + R.spawn + ' (gfx ' + GFX + (SOFT ? ', SwiftShader' : '') + ')');
     await rig.fly();
-    R.start = await rig.J('JSON.stringify(' + ONCE + ')');
+    R.start = PJ(await rig.J('JSON.stringify(' + ONCE + ')'));
     console.log('PROBE at the press: fleetCap ' + R.start.fleetCap + ', gfx ' + JSON.stringify(R.start.gfx) + ', parked near w15 ' + JSON.stringify(R.start.parked || null));
     let rollRow = null, lastPh = null;
     for (let s = 0; s < MAX; s++) {
       await new Promise(r => setTimeout(r, 1000));
-      const o = await rig.J('JSON.stringify(' + SAMPLE + ')'); o.s = s; R.rows.push(o);
+      const o = PJ(await rig.J('JSON.stringify(' + SAMPLE + ')')); o.s = s; R.rows.push(o);
+      if (o.tD && !R.way) { R.way = o.tD; console.log("PROBE WAY at s " + s + ": take-off direction " + JSON.stringify(o.tD) + (o.tD[0] < 0 ? " (WEST, -hdg)" : " (EAST, +hdg)")); }
       if (o.ph !== lastPh) { console.log('PROBE s ' + s + ' phase ' + lastPh + ' -> ' + o.ph + ' at (' + o.x + ', ' + o.z + ') V ' + o.V + (o.left != null ? ' left ' + o.left : '') + (o.st ? ' | ' + o.st : '')); lastPh = o.ph; }
       else if (s % 10 === 0) console.log('PROBE s ' + s + ' ' + o.ph + ' (' + o.x + ', ' + o.z + ') V ' + o.V + ' agl ' + o.agl + (o.pL != null ? ' path ' + o.pL + ' m i ' + o.pI : '') + (o.st ? ' | ' + o.st : ''));
-      if (o.ph === 'ROLL' && !rollRow) { rollRow = o; R.roll = await rig.J('JSON.stringify(' + ONCE + ')'); }
+      if (o.ph === 'ROLL' && !rollRow) { rollRow = o; R.roll = PJ(await rig.J('JSON.stringify(' + ONCE + ')')); }
       if (o.crash || o.breaks > 0 || o.nBroken > 0) { R.notes.push('broken at s ' + s); console.log('PROBE BROKEN at s ' + s + ': ' + JSON.stringify(o)); break; }
+      if (rollRow && s > rollRow.s + 40) { R.notes.push('40 s past the roll: the way is known'); break; }
       if (/STOPPED|LANDED|PARKED/.test(String(o.ph)) && s > 30) { R.notes.push('ended ' + o.ph + ' at s ' + s); break; }
       if (s % 30 === 0) save();
     }
-    R.end = await rig.J('JSON.stringify(' + ONCE + ')');
+    R.end = PJ(await rig.J('JSON.stringify(' + ONCE + ')'));
     R.why = await rig.why().catch(e => 'why: ' + e.message);
   } catch (e) { R.notes.push('ERROR ' + (e.stack || e.message || e)); console.log('PROBE ERROR ' + (e.message || e)); }
   finally {
     save();
     const taxi = R.rows.find(o => o.ph === 'ROLL' || o.ph === 'LINEUP'), first = R.rows.find(o => o.ph === 'ROLL');
-    console.log('PROBE SUMMARY gfx ' + GFX + ': first line-up / roll at s ' + (taxi ? taxi.s : '-') + ', roll at s ' + (first ? first.s + ' from (' + first.x + ', ' + first.z + ') left ' + first.left : '-') +
+    console.log('PROBE SUMMARY gfx ' + (GFXFILE ? 'file ' + path.basename(GFXFILE) + (GSET ? ' + ' + GSET : '') : GFX) + ': way ' + JSON.stringify(R.way || null) + ', first line-up / roll at s ' + (taxi ? taxi.s : '-') + ', roll at s ' + (first ? first.s + ' from (' + first.x + ', ' + first.z + ') left ' + first.left + ' heading ' + JSON.stringify(first.tD) : '-') +
                 ', verdicts ' + JSON.stringify(((R.end || {}).verdicts || []).map(q => q.code + '@' + q.t)) + ', damage ' + JSON.stringify((R.end || {}).damage || null) + ', notes ' + JSON.stringify(R.notes) + ' (' + Math.round((Date.now() - t0) / 1000) + ' s)');
     if (rig) await rig.close().catch(() => {});
     process.exit(R.notes.some(n => /^ERROR/.test(n)) ? 1 : 0);
