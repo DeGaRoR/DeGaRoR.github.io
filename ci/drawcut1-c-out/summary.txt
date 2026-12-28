@@ -1,0 +1,9 @@
+RUNNING drawcut1-c
+JOB drawcut1-c
+HEAD 816d755a5b616d5bc552c9c8291861aee4e360d1
+node v22.23.5 nproc 4 start 2026-12-28T14:13:18Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+LIGHT | exit 0 | 11 s | GATE LIGHT: PASS;
+== FAIL rows, word for word
