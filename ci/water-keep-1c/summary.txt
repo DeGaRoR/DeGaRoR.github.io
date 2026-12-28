@@ -1,0 +1,1 @@
+RUNNING water-keep-1c (started 07:11:19): claude/ci/water-keep-1c 8d9fbca59, bash ci/water-keep-1c/run.sh "/workspace/wt-job-water-keep-1c/out-water-keep-1c" as written, from the repo root, alone (one lane); out-water-keep-1c/ copied to ci/water-keep-1c-out/ (PNGs and JSONs included) and pushed after every gate
