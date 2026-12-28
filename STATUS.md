@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T10:01:58Z (UTC)
+- updated: 2026-12-28T10:13:48Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: c28-6b (THE RELEASE COUNT, alone)
-- last progress: 2026-12-28T10:01:58Z c28-3 ended; c28-6b starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T10:13:48Z c28-3 ended; standing by
 
 ## Queue (in order)
-RUNNING: c28-3 (THE RELEASE COUNT, * A0 REDS: ceaa830ee = BUILT f408d481e1 + ci/c28/; 56 gates + DERIVED 7 of 44, ~3.2 h; one lane). No Garage job was running to pause (the queue was already empty).
+RUNNING: c28-3 (THE RELEASE COUNT: line 14, DERIVED 7 aeroplanes) -> c28-6b (7881412c2: c28-6 run lines 9-15, build once, ~2 h) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
