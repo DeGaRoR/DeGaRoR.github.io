@@ -22,3 +22,7 @@ PASS selftest: the planted faults were caught (3 FAIL lines)
 RC JOINPARITY exit 1
 FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js
 GATE JOINPARITY: 1 FAIL
+
+== WORKER-5 (added 09:20:21Z): run.sh's 'FAIL rows' section above came out empty; the FAIL rows of each gate log, word for word:
+  JOINPARITY: FAIL no tool flies a validated build raw: _glareseat_check.js, _posetol_check.js
+  rc_JOINPARITY.log (the RC's built tree f408d481e1): FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js GATE JOINPARITY: 1 FAIL
