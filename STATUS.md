@@ -1,14 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T20:17:05Z (UTC)
+- updated: 2026-12-28T21:15:03Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - liftoff-13s-c (from * A0 REDS, A0's FIRST): RUNNING since 20:0xZ on 3c0b662bb, shards 12-17 of 24 one after the other (12: FAIL (2)); savecyc-1-6 FROZEN, resumes after it
-- last progress: 20:17Z: A0's new order applied: liftoff-13s-c, then savecyc-1-6 finishes, then ws785-7, scuffpool-1a (DMGSCUFF SKIPPED-TIMING), ws785-2b; ws652-3h-w8 dropped
+- running job: - savecyc-1-6 (from * A0 REDS): RUNNING again since 21:1xZ (resumed after liftoff-13s-c; 7 of ~17 cards were done); then ws785-7, scuffpool-1a, ws785-2b
+- last progress: 21:15Z: liftoff-13s-c DONE @ 998ef36b8 (13, 15 PASS; 12, 14, 16, 17 FAIL); savecyc-1-6 finishing
 - queue: A0's order of 20:1xZ (W8's reading: savecyc-1's shard 6 - frozen since 18:0xZ - finishes right after the running liftoff shards, then the rest in A0's order):
-1. liftoff-13s-c (from * A0 REDS, A0's FIRST): GATE LIFTOFF shards 12-17 of 24 on claude/ci/liftoff-13s 3c0b662bb; out claude/ci-results-liftoff-13s-c - RUNNING since 20:0xZ (shard 12 FAIL (2); 13 running)
-2. savecyc-1-6 (from * A0 REDS): FROZEN after card 7 of ~17 (SIGSTOP), resumes after liftoff and finishes (~1.7 h); then savecyc is done (shard 5 DONE @ 07a724712)
+2. savecyc-1-6 (from * A0 REDS): RUNNING again since 21:1xZ (resumed after liftoff; ~10 cards, ~1.7 h); then savecyc is done (shard 5 DONE @ 07a724712)
 3. ws785-7 (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
 4. scuffpool-1a (from * A0 REDS): 22 gates on claude/ci/scuffpool-1a f1848304a; out claude/ci-results-scuffpool-1a; DMGSCUFF SKIPPED-TIMING (it fails on wall-clock limits)
 5. ws785-2b (from * A0 REDS, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e - stopped twice for A0's earlier jobs (@ acf623eef, @ 87845a222); RERUN FROM THE START
@@ -162,6 +161,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - ws772-5 (from * A0 REDS for * Planes · seaplanes) DONE 19:56Z @ 312f61850 on 186cebe53: build 0, probe 0, ALL DONE (read-only)
 - liftoff-9s-c (from * A0 REDS): DROPPED by A0 before it started (replaced by liftoff-13s-c); nothing ran
 - ws652-3h-w8 (from * Planes · seaplanes): DROPPED by A0 before it started (moved to W3); nothing ran
+- liftoff-13s-c (from * A0 REDS, A0's FIRST) DONE 21:1xZ @ 998ef36b8 on 3c0b662bb: GATE LIFTOFF shards 12-17 of 24 - 12 FAIL (2), 13 PASS, 14 FAIL (5), 15 PASS, 16 FAIL (9), 17 FAIL (7); build 0
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
