@@ -1,1 +1,1 @@
-QUEUED rwysrc-4 on WORKER-10 (19:55Z 28 Dec): runs right after ws808-programs-1 (A0 REDS, in rwysrc-2's place); its out goes to ci/rwysrc-4-out/.
+DROPPED rwysrc-4 (20:07Z 28 Dec, A0 REDS: replaced by rwysrc-5a): never started.
