@@ -6,3 +6,12 @@ c28-f HEAD d91828d8dbfd4dbfa2e21553309e066417d0d369 start 2026-12-28T09:52:58Z
 GATE MUDLADDER: PASS
 MUDLADDER PASS    33.7 s
 == line 3 start 09:53:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NAMES
+   line 3 exit 0 09:54:12
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
+NAMES     PASS    40.7 s
+== line 4 start 09:54:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTES
+   line 4 exit 0 09:54:13
+GATE ROUTES: PASS
+ROUTES    PASS     0.4 s
+== line 5 start 09:54:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SITE
