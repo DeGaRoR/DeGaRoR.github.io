@@ -11,3 +11,6 @@ CABINFAR | exit 0 | 1165 s | GATE CABINFAR: PASS;
 GAUGECULL | exit 0 | 1119 s | GATE GAUGECULL: PASS;
 GLARESEAT | exit 0 | 1674 s | GATE GLARESEAT: PASS;
 == FAIL rows, word for word
+
+== WORKER-5 note (added 14:43:30Z): run.sh's 'FAIL rows' section misses rows that start at column 0. grep -E '^\s*FAIL\b' on gates/*.log:
+  gates/JOINPARITY.log:FAIL no tool flies a validated build raw: _dragpause_check.js, _glareseat_check.js, _posetol_check.js
