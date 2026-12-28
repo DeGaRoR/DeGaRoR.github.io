@@ -3,3 +3,4 @@ Evidence (process start times): run_gates started 15:48:19Z; shard 1/8 started 1
 run_gates prints nothing until the whole gate ends, so its own line ('[spawn error] ETIMEDOUT after 1800000 ms', expected) shows only at the end. Read shard 0 as NO VERDICT.
 If every shard takes as long (146 flights / 8 = ~18 a shard), all 8 shards are cut: ~4 h for NO VERDICT on every shard, and liftoff-8 (182 flights / 8) the same.
 Nothing killed, nothing changed (no local copy of run_gates.js without your word). Options for you: (a) let it run; (b) stop it and give LIFTOFF more shards or a longer timer in the tree; (c) let W9 run it with the long timer copy (only on your word).
+UPDATE 16:50:28Z: shard 1/8 ran 16:18:19Z -> 16:46:42Z = 1703 s, under the cut (it ended by itself). The shards run ~28-30 min each, at the 1800 s edge: some may be cut, some not; all 8 end ~19:45Z, then the 4 compare shards and the w14 trees.
