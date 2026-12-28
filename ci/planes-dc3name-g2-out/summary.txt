@@ -1,3 +1,6 @@
+DONE planes-dc3name-g2 (ebd413a370 = Planes' claude/ready/planes-dc3name-2 6038683eb6 + ci/planes-dc3name-g2/, WS-760; 15:18-15:31Z 28 Dec; 0 OOM kills): 6 PASS / 0 FAIL / 0 NO VERDICT of 6 - COMMITHYGIENE (origin/master = 4d5ce1961a = the merge base, 4 ahead), PLANELISTS, CANDIDATES (217 s), PLANEFICHE, MEDIA, PARKED (547 s). BUILD exit 0 (never committed). (run.sh exits 1 on a clean run - its sum() ends with '[ -f extra.log ] && ...', false with no extra.sh - not a red.)
+
+== run.sh's own summary (word for word):
 DONE ALL PASS planes-dc3name-g2
 JOB planes-dc3name-g2
 HEAD ebd413a3708dd9783c39615603e536415a5c845d
