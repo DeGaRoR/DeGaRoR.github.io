@@ -1,3 +1,4 @@
 11:54:09 fresh detached worktree /workspace/wt-skipmat HEAD 27fc0afd29d3e1adcabba5cbb86dbe550280fd7d; out: claude/ci-results-skipmat-1g, files under ci/skipmat-1g-out/
 11:54:09 cmd from the root: bash ci/skipmat-1g/run.sh "$PWD/out-skipmat-1g" (read first with gates.txt: COMMITHYGIENE, build never committed, CLOUDGHOST alone --jobs=1)
 11:54:35 run.sh exit 1; tracked source changed after (built files aside): 0
+11:54:42 worktree removed
