@@ -1,0 +1,309 @@
+{
+ "start": "HOME",
+ "build": "builds/cessna172r_2026-11-08.json",
+ "frames": 1200,
+ "errors": [],
+ "bootS": 217.593,
+ "go": "ok",
+ "p1": {
+  "tag": "stand",
+  "phase": "TAXI",
+  "cgPage": [
+   -152.19,
+   31.76,
+   618.72
+  ],
+  "stand": null,
+  "gotProbe": true
+ },
+ "ticks": [
+  {
+   "k": 60,
+   "steps": 61,
+   "hash": "17858637",
+   "obstN": 3,
+   "armedN": 61,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@12.1",
+    "prop@14.1",
+    "prop@17.7",
+    "prop@18.9"
+   ]
+  },
+  {
+   "k": 120,
+   "steps": 123,
+   "hash": "ab09ff6a",
+   "obstN": 3,
+   "armedN": 123,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@12.1",
+    "prop@14.1",
+    "prop@17.7",
+    "prop@18.9"
+   ]
+  },
+  {
+   "k": 180,
+   "steps": 185,
+   "hash": "f22c5e08",
+   "obstN": 3,
+   "armedN": 185,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@12.2",
+    "prop@14.2",
+    "prop@17.9",
+    "prop@18.9"
+   ]
+  },
+  {
+   "k": 240,
+   "steps": 247,
+   "hash": "c8eee148",
+   "obstN": 3,
+   "armedN": 247,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@12.7",
+    "prop@14.8",
+    "prop@18.4",
+    "prop@19.3"
+   ]
+  },
+  {
+   "k": 300,
+   "steps": 309,
+   "hash": "7526c261",
+   "obstN": 3,
+   "armedN": 309,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@13.8",
+    "prop@15.8",
+    "prop@19.4",
+    "prop@20.2"
+   ]
+  },
+  {
+   "k": 360,
+   "steps": 371,
+   "hash": "0fd26ece",
+   "obstN": 1,
+   "armedN": 371,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@15.6",
+    "prop@17.7",
+    "prop@21.3",
+    "prop@22"
+   ]
+  },
+  {
+   "k": 420,
+   "steps": 433,
+   "hash": "cb1f721c",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@18.5",
+    "prop@20.5",
+    "prop@24.1",
+    "prop@24.8"
+   ]
+  },
+  {
+   "k": 480,
+   "steps": 495,
+   "hash": "b8e5ba67",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@21.6",
+    "prop@23.6",
+    "item@36.6"
+   ]
+  },
+  {
+   "k": 540,
+   "steps": 557,
+   "hash": "f26fc9fc",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": [
+    "prop@25.1",
+    "item@40.4"
+   ]
+  },
+  {
+   "k": 600,
+   "steps": 619,
+   "hash": "5f1331cc",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 660,
+   "steps": 681,
+   "hash": "a04168dc",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 720,
+   "steps": 743,
+   "hash": "003e022a",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 780,
+   "steps": 805,
+   "hash": "78d98e13",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 840,
+   "steps": 867,
+   "hash": "554e12aa",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 900,
+   "steps": 929,
+   "hash": "07525750",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 960,
+   "steps": 991,
+   "hash": "1f36a685",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1020,
+   "steps": 1053,
+   "hash": "32b37c4e",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1080,
+   "steps": 1115,
+   "hash": "72d17ff2",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1140,
+   "steps": 1177,
+   "hash": "1b5ee8b6",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1200,
+   "steps": 1239,
+   "hash": "8eecccc4",
+   "obstN": 0,
+   "armedN": 422,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  }
+ ],
+ "p2": {
+  "tag": "taxi",
+  "phase": "TAXI",
+  "cgPage": [
+   -95.43,
+   31.74,
+   638.46
+  ],
+  "stand": {
+   "hash": "51bf9902",
+   "steps": 1241,
+   "cg": [
+    -95.55,
+    31.74,
+    638.39
+   ],
+   "obstN": 0,
+   "tkPairs": 0,
+   "gndSampled": 405,
+   "gndSkipped": 15390,
+   "gcCells": null,
+   "dmg": {
+    "armedN": 422,
+    "guardN": 0,
+    "yields": 0,
+    "breaks": 0
+   },
+   "memo": {
+    "hits": 358444,
+    "misses": 7087558,
+    "wearReads": 311
+   },
+   "tiles": 76426,
+   "obstacles": [],
+   "trunks25": 0,
+   "trunkNearest": null
+  },
+  "gotProbe": true
+ },
+ "simw": {
+  "phase": "live",
+  "reason": null,
+  "live": true,
+  "inline": null
+ },
+ "wallS": 296.583
+}
