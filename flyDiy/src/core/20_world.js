@@ -443,8 +443,14 @@ const SURFACE = { GRASS: 0, ROCK: 1, SCREE: 2, FOREST_FLOOR: 3, WATER: 4, PAVED:
   // min), a meadow's level (a convex blend), the island's settlements have no road delta, and the
   // premises' modifiers (27_premises hMaxRect: every one a blend toward a target). Infinity where
   // it cannot say (the analytic world: its cone stands on slopeMax instead).
+  // SURF-COST 2 (28 Dec, surfid-4c): A BOX PAST GM_SPAN m A SIDE ANSWERS Infinity - a true bound (the solver then reads every
+  // node, as before GROUND-CEIL: its skip only ever lets go of nodes the ground pass would let go, so the same flight). A burst
+  // airframe's parts 1-2.6 km apart cost the premises' lattice walk below 10-250 ms a frame (the island's part < 3.5 ms); an
+  // aeroplane's own box, its margin and a tow rope stay far under it (a 200 m box: < 1 ms)
+  const GM_SPAN = 300;
   function groundMaxRect(ax, az, bx, bz) {
     if (!ISL || !ISL.hMaxRect) return Infinity;
+    if (bx - ax > GM_SPAN || bz - az > GM_SPAN) return Infinity;
     let B = ISL.hMaxRect(ax, az, bx, bz);
     if (ISL_CUT) B = Math.max(B, PADH);
     for (const m of meadows) {
