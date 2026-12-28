@@ -1,4 +1,4 @@
 JOB dragdoor-1 (* A0 REDS, URGENT for A0's 11:00); out claude/ci-results-dragdoor-1, ci/dragdoor-1-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
-start 2026-12-28T09:01:13Z; RUNNING
+start 2026-12-28T09:01:13Z; end 2026-12-28T09:19:40Z
 fresh detached worktree at f181bf35599080bc68e7d432b212d106ce466eaa (claude/ci/dragdoor-1), HEAD f181bf35599080bc68e7d432b212d106ce466eaa; from its root: bash ci/dragdoor-1/run.sh $PWD/out-dragdoor-1 (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine (c28-9 paused)
