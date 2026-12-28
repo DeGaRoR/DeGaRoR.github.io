@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T22:29:01Z (UTC)
+- updated: 2026-12-28T22:58:50Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: t29b-6 (the release count). Then ws739-3, poseroll-3, poselist-probe-2, ceilgrid-6, savecyc-1 shard 4.
+- state: ALIVE. BUSY: t29b-6 (the release count). Then poseroll-3, poselist-probe-2, ws739-3, savecyc-1 shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -67,13 +67,13 @@
 - t29b-6 (from * A0 REDS, the release count; must end by 06:30Z) 3da136bf97, fresh worktree, bash ci/t29b/run.sh 6 -> ci/t29b-6-out/ on the shared claude/ci-results-t29b-count after every line. RUNNING since 22:28:33Z; line 1 (BUILD) exit 0. SKIPPED-BROWSER: SOFTGPU.
 
 ## Queue (in order)
-- ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
 - poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
 - poselist-probe-2 (from * A0 REDS, for Garage; in poselist-probe-1's place; poseroll-3's before/after) 735c16cffc: node, pose_roll_probe --n 12,50,128 -> claude/ci-results-poselist-probe-2
-- ceilgrid-6 (from * A0 REDS; in ceilgrid-5's place) 4957055b99: bash ci/ceilgrid6/run.sh "$PWD/ci/ceilgrid-6-out" (node, GROUNDCEIL straight + the job's own long run_gates copy) -> claude/ci-results-ceilgrid-6, ~1 h 10
+- ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
 - savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4
 
 ## Finished
+- ceilgrid-6: moved to W6 by REDS (23:0xZ) before it started; nothing pushed by W9.
 - liftoff-13s-d: DONE 22:2xZ on 3c0b662bb1 -> claude/ci-results-liftoff-13s-d (1a1601fc1). BUILD 0; shards 18-23 of 24 each FAIL by their own GATE line: 18 FAIL (8), 19 FAIL (12), 20 FAIL (4), 21 FAIL (7), 22 FAIL (4), 23 FAIL (3). Ran beside liftoff-5's last steps.
 - liftoff-5: DONE 22:28Z on c21d6bbd6c -> claude/ci-results-liftoff-5 (aa5e81c41). BUILD 0, MINE 0, SELFTEST PASS; LIFTOFF: shard 0/8 NO VERDICT (ETIMEDOUT 1800 s), shards 1-7 FAIL (9) (16) (11) (12) (10) (13) (13), run_gates' row 'LIFTOFF   FAIL  1800.2 s  [8 shards]'; TABLE 255 lines; TREES exit 0; W14DRAWN exit 1, 'GATE LIFTOFF: FAIL (5)' (C172, DC-3 at w14). NOTE_for_REDS.txt on the branch.
 - poselist-probe-1: DROPPED by REDS before it started (poselist-probe-2 in its place); nothing pushed for it.
