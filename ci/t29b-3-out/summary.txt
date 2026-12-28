@@ -1,0 +1,3 @@
+RUNNING t29b-3 (WORKER-6) since 2026-12-28T21:48:26Z
+WORKER-6: SHA 3da136bf97c80824049a78cbc869491af3f01831 (want 3da136bf97c80824049a78cbc869491af3f01831; claude/ci/t29b-count), a fresh detached worktree; nproc 4, node v22.24.0, start 2026-12-28T21:48:26Z
+cmd, from the repo root: bash ci/t29b/run.sh 3 "$PWD/out-t29b-3"  (line 1 builds the sources in the worktree: never committed, never pushed; only summary.txt and line*.log are pushed)
