@@ -1,1 +1,7 @@
-RUNNING ws812-2n on WORKER-7 since 21:12:50
+RUNNING ws812-2n
+JOB ws812-2n
+HEAD 864f516fb035ca23ce736b9b27eba068aafc348a
+node v22.24.0 nproc 4 start 2026-12-28T21:12:53Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
