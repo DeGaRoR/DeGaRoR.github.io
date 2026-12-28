@@ -5287,7 +5287,15 @@ function makePilot(sim, def, world, opts) {
         flapTgt = fTOd;
         const runUsed = Math.abs(sAl - rollS0);
         const left = runwayLeft();
-        const vr = (ap.dep && ap.dep.vr) || A.VRot || 18;   // LIFTOFF-HOLD: the plan's k x Vs in the take-off flap (land); the water's VRot
+        let vr = (ap.dep && ap.dep.vr) || A.VRot || 18;   // LIFTOFF-HOLD: the plan's k x Vs in the take-off flap (land); the water's VRot
+        // LIFTOFF-PLENTY (GATE LIFTOFF, liftoff-5 / -13: the DC-3 planned 1.4 Vs at w9 and w20, 'plenty', and REJECTED the take-off on
+        // long strips, 1400 m left): THE 1.4 IS A LUXURY OF ROOM, NEVER A REASON TO STOP. The user: "1.4 if we see that there is still
+        // plenty of runway over our 1.25". Wherever the roll would reject 1.4 Vs - before the stop point (the accelerate-stop) or past it -
+        // the rotation comes at the normal 1.25 Vs instead (said once), judged by THE SAME TEST; only if that fails too is it rejected
+        const vrNormal = () => { const P = ap.dep && ap.dep.plan; return (!LIFTOFF_OLD && P && P.mode === 'plenty' && P.k > 0) ? Math.round(TO_K.normal * P.vr / P.k * 10) / 10 : null; };
+        const toNormal = (vN, dWas) => { const P = ap.dep.plan; P.mode = 'normal'; P.k = TO_K.normal; P.vr = vN; P.fromPlenty = true;
+          ap.dep.k = TO_K.normal; ap.dep.vr = vN; ap.dep.mode = 'normal'; vr = vN;
+          say('takeoff-normal', 'not the room for 1.4 x the stall speed after all (' + Math.round(dWas) + ' m to it, ' + Math.round(left) + ' m left) - rotating at the normal ' + vN.toFixed(1) + ' m/s'); };
         const avail = ap.route.from.len || 1100;
         // G2450 EAST-POINT-DEPART: THE STOP AND THE RUN ARE OVER THE GROUND. Both were planned on the airspeed: with a
         // tailwind along the run the wheels roll faster than the air says (East Point's 4.4 m/s) - the stop that 'fitted'
@@ -5390,9 +5398,13 @@ function makePilot(sim, def, world, opts) {
             // on 10 % of downhill grass it is longer than the strip, and the cub was condemned needing 33 m of 227)
             const shortT = (ap.dep && ap.dep.technique === 'short') || !!ap.route.from.altiport;
             // GTRAM: an altiport's low end is the mountain falling away, not a fence - the run may use it all
-            if (dVr > left - (shortT ? 0 : stopDist(gsOf(vr))) - (ap.route.from.altiport ? 0 : resv))
+            const roomTo = v => left - (shortT ? 0 : stopDist(gsOf(v))) - (ap.route.from.altiport ? 0 : resv);
+            let dVrR = dVr;
+            if (dVrR > roomTo(vr)) { const vN = vrNormal();
+              if (vN && V < vN) { const dN = (gsOf(vN) ** 2 - gsOf(V) ** 2) / (2 * (accF + accX)); if (dN <= roomTo(vN)) { toNormal(vN, dVrR); dVrR = dN; } } }
+            if (dVrR > roomTo(vr))
               reject = 'will not reach Vr: ' + accF.toFixed(2) + ' m/s^2 needs ' +
-                       Math.round(dVr) + ' m more, ' + Math.round(left) + ' m left';
+                       Math.round(dVrR) + ' m more, ' + Math.round(left) + ' m left';
           }
           // THE USER'S RULE, whatever the speed: "if the lift has not been
           // achieved within a certain point, let's just drop it". A speed
@@ -5439,20 +5451,10 @@ function makePilot(sim, def, world, opts) {
           // 17.3 of 18.7 m/s with 217 m left, the C172 at 19.3 of 20.4 with
           // 249 m — both a second from flying
           let dVr = accF > 0.02 ? (gsOf(vr) ** 2 - gsOf(V) ** 2) / (2 * accF) : Infinity;   // (G2450: over the ground)
-          // LIFTOFF-PLENTY (GATE LIFTOFF, liftoff-5: the DC-3 planned 1.4 Vs at w9 and w20, 'plenty', and REJECTED the take-off on long
-          // strips): THE 1.4 IS A LUXURY OF ROOM, NEVER A REASON TO STOP. The user: "1.4 if we see that there is still plenty of runway over
-          // our 1.25". Where the roll's own figures say 1.4 Vs does not come before the stop point, the rotation comes at the normal 1.25 Vs
-          // (said once) and the take-off goes on; only if that does not fit either is it rejected, as before
-          const PL_ = ap.dep && ap.dep.plan;
-          if (!LIFTOFF_OLD && PL_ && PL_.mode === 'plenty' && PL_.k > 0 && dVr > left - (ap.route.from.altiport ? 0 : resv)) {
-            const vrN = Math.round(TO_K.normal * PL_.vr / PL_.k * 10) / 10;
-            const dN = accF > 0.02 ? (gsOf(vrN) ** 2 - gsOf(V) ** 2) / (2 * accF) : Infinity;
-            if (V < vrN && dN <= left - (ap.route.from.altiport ? 0 : resv)) {
-              PL_.mode = 'normal'; PL_.k = TO_K.normal; PL_.vr = vrN; PL_.fromPlenty = true; ap.dep.k = TO_K.normal; ap.dep.vr = vrN; ap.dep.mode = 'normal';
-              say('takeoff-normal', 'not the room for 1.4 x the stall speed after all (' + Math.round(dVr) + ' m to it, ' + Math.round(left) + ' m left) - rotating at the normal ' + vrN.toFixed(1) + ' m/s');
-              dVr = dN;
-            }
-          }
+          // (LIFTOFF-PLENTY past the stop point: the same fall-back to 1.25 Vs, see vrNormal above)
+          if (dVr > left - (ap.route.from.altiport ? 0 : resv)) { const vN = vrNormal();
+            if (vN && V < vN) { const dN = accF > 0.02 ? (gsOf(vN) ** 2 - gsOf(V) ** 2) / (2 * accF) : Infinity;
+              if (dN <= left - (ap.route.from.altiport ? 0 : resv)) { toNormal(vN, dVr); dVr = dN; } } }
           // COMMITTED IS COMMITTED (DIRT-STRIP's bump matrix, 17 Nov: the refit C172 on w6 said 'committed-takeoff' at 10.6 s, then 0.6 s
           // later 'rejected-takeoff: out of runway, 183 m left' and aborted - two calls that contradict). Past the point of stopping the
           // reject stops nothing; once the commit is said, a later Vr estimate (a bumpy strip's acceleration is noisy) never rejects - the
@@ -5848,7 +5850,12 @@ function makePilot(sim, def, world, opts) {
                           || (!!(ap.dep && ap.dep.stol) && agl < 15));
         const VxF = K ? K.Vx : sheetOf() && sheetOf().Vx;
         if (obstAhead !== vxHeld) { vxHeld = obstAhead; if (obstAhead && !vxSaid) { vxSaid = true; say('vx-climb', 'ground ahead above the aeroplane — climbing at Vx ' + VxF.toFixed(1) + ' m/s until clear'); } }
-        const iasC = obstAhead ? VxF : agl > 2 * A.hSafe ? Math.min(ap.VCruise, ap.VClimb * (A.climbCruiseK ?? 1.10)) : ap.VClimb;
+        // LIFTOFF-CLIMB (GATE LIFTOFF, liftoff-13: 20 level-offs and dips of 0.3 m at 15-90 m, 8-30 s after the lift-off - the cruise climb's
+        // +10 % of speed asked at 2 hSafe): "IT HOLDS THE STICK AND CLIMBS" (the user; A0 28 Dec: no speeding up below a height where it
+        // matters - clear of everything ahead and at least 100 m up). The climb holds its climb speed to 100 m over the ground (2 hSafe
+        // if higher); the cruise climb only above it
+        const hFreeC = LIFTOFF_OLD ? 2 * A.hSafe : Math.max(100, 2 * A.hSafe);
+        const iasC = obstAhead ? VxF : agl > hFreeC ? Math.min(ap.VCruise, ap.VClimb * (A.climbCruiseK ?? 1.10)) : ap.VClimb;
         // LIFTOFF-HOLD (A0 28 Dec, the C172 at w9 and Pacific: "at ~50 m the climb stops for 5-6 s ... it levels off to speed up"; the
         // user: "speed comes from power and a shallow steady climb"): ON A LAND TAKE-OFF'S CLIMB THE FLIGHT PATH NEVER FLATTENS - never
         // a sink under 15 m (over 1.05 Vs), and over it at least half the sheet's climb rate once the floor speed is in hand (tecs flc
@@ -5882,7 +5889,9 @@ function makePilot(sim, def, world, opts) {
           const fUpH = ap.dep && ap.dep.stol ? 15 : 2 * A.hSafe, Vs1 = SH.Vs, Vs0 = SH.Vs0 || Vs1, ldgF = FS.ldg ?? 1;
           const fNeed = Vs0 < Vs1 ? clamp((Vs1 - V / 1.3) * ldgF / (Vs1 - Vs0), 0, 1) : 0;
           if (ap.flapUp == null) ap.flapUp = fTOd;
-          if (agl > fUpH) ap.flapUp = Math.min(ap.flapUp, fNeed);
+          // (LIFTOFF-CLIMB: in steps - a tenth of the travel a second at most - and only while it climbs (over 1 m/s): A0 28 Dec "flaps in
+          // steps with the climb rate never below zero"; the step held while the climb is under it)
+          if (agl > fUpH && fNeed < ap.flapUp && vcg[1] > 1) ap.flapUp = Math.max(fNeed, ap.flapUp - (ap.dep && ap.dep.stol ? 0.2 : 0.1) * dt);   // (STOL: the user's "quickly", a fifth a second)
           flapTgt = ap.flapUp;
         } else
         flapTgt = agl > 2 * A.hSafe ? 0 : fTOd;
