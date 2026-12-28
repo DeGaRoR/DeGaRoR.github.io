@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T05:34:22Z (UTC)
+- updated: 2026-12-28T06:34:34Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-1 shard 3 (since 02:45Z), then shard 4. Priority jobs all done.
+- state: ALIVE. BUSY: savecyc-1 shard 3 (since 02:45Z). From 08:15Z: the release count (c28-N, from A0 REDS ~08:20Z).
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,8 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- savecyc-1 shard 3 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e -> claude/ci-results-savecyc-1-3: RUNNING since 02:45Z, 11 of 18 cards at 05:35Z (~16 min a card); progress pushed every ~10 min. Then shard 4 -> claude/ci-results-savecyc-1-4.
+- savecyc-1 shard 3 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e -> claude/ci-results-savecyc-1-3: RUNNING since 02:45Z, 14 of 18 cards at 06:34Z; ends ~07:45Z.
+- A0 REDS's order (06:4xZ): the release count needs W9 from 08:15Z. So: shard 4 starts only if shard 3 ends by 07:15Z (the census cannot resume a part-done shard, and a 30-min start would be thrown away); otherwise shard 4 is PAUSED unstarted. If shard 4 runs, at 08:15Z the card in progress finishes, the partial is pushed, and it is 'PAUSED for the release count'. The savecyc worktree is removed at the pause, so the count job (c28-N, ~08:20Z) gets a clean box.
 ## Queue (in order)
 ## Finished
 - steer5-1: DONE ALL PASS 05:33:44Z on 12564831d1 -> claude/ci-results-steer5-1 (2a7dea870). COMMITHYGIENE PASS, build exit 0. run_gates' own summary row, word for word: 'STEERNEW  PASS  1182.6 s  [4 shards]'; every shard's own GATE line 'GATE STEERNEW: PASS' (4 of 4).
