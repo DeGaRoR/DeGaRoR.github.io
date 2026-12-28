@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T06:34:34Z (UTC)
+- updated: 2026-12-28T07:28:17Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-1 shard 3 (since 02:45Z). From 08:15Z: the release count (c28-N, from A0 REDS ~08:20Z).
+- state: ALIVE. BUSY: c28-6, the release count (since 07:27:50Z, ~3.2 h). savecyc PAUSED for the release count.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,9 +64,10 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- savecyc-1 shard 3 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e -> claude/ci-results-savecyc-1-3: RUNNING since 02:45Z, 14 of 18 cards at 06:34Z; ends ~07:45Z.
-- A0 REDS's order (06:4xZ): the release count needs W9 from 08:15Z. So: shard 4 starts only if shard 3 ends by 07:15Z (the census cannot resume a part-done shard, and a 30-min start would be thrown away); otherwise shard 4 is PAUSED unstarted. If shard 4 runs, at 08:15Z the card in progress finishes, the partial is pushed, and it is 'PAUSED for the release count'. The savecyc worktree is removed at the pause, so the count job (c28-N, ~08:20Z) gets a clean box.
+- c28-6 (from * A0 REDS, THE RELEASE COUNT) fresh worktree at ceaa830eee (the release's BUILT tree f408d481e1 + ci/c28/), bash ci/c28/run.sh 6 "$PWD/out-c28-6" from the repo root, one lane, nothing beside it -> claude/ci-results-c28-6 (out-c28-6/ copied to ci/c28-6-out/ after every line). RUNNING since 07:27:50Z (~3.2 h). SKIPPED-BROWSER: SOFTGPU (headless Chromium through tools/soft_still.js); its list line runs an echo instead, in the worktree only. At the end: a gate with no GATE line or killed for memory runs once more alone (--jobs=1, run_gates_long.js), both runs kept.
 ## Queue (in order)
+- savecyc-1 shards 3 and 4 (PAUSED for the release count 07:25:5xZ): shard 3 had 17 of 18 cards done (pushed to claude/ci-results-savecyc-1-3); shard 4 not started (claude/ci-results-savecyc-1-4). The census cannot resume a part-done shard: both start from their top when savecyc resumes, after c28-6.
+
 ## Finished
 - steer5-1: DONE ALL PASS 05:33:44Z on 12564831d1 -> claude/ci-results-steer5-1 (2a7dea870). COMMITHYGIENE PASS, build exit 0. run_gates' own summary row, word for word: 'STEERNEW  PASS  1182.6 s  [4 shards]'; every shard's own GATE line 'GATE STEERNEW: PASS' (4 of 4).
 - steer4-1: DONE 04:37Z on 3b216f9b40 -> claude/ci-results-steer4-1 (fb60004b2). COMMITHYGIENE PASS, build exit 0, JOINPARITY PASS. STEERNEW: every shard's own GATE line PASS ('GATE STEERNEW [shard i/4]: PASS', i = 0..3, exit 0, partition lines agree), BUT run_gates' summary row reads FAIL (exit 1) and the job's run.sh 'NO VERDICT': run_gates.js:1946 takes a shard as ok only on ^GATE STEERNEW: PASS$, and the shards print '[shard i/4]' before the colon - a print-format mismatch in the tree, nothing changed here.
