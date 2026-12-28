@@ -1,3 +1,8 @@
+DONE water-keep-5n (2d7f3435e9 = water-keep-5 aa361b6137 + ci/water-keep-5n/; 0 OOM kills): 11 PASS / 1 FAIL / 0 NO VERDICT / 0 SKIP of 12 (COMMITHYGIENE + 11 gates). Build exit 0 (never committed).
+  The one red, TERRAINMATCH FAIL, is KNOWN: its 16 FAIL rows are IDENTICAL, numbers too, to master d33acdc92a's (the merge base) TERRAINMATCH log from ws635-3 (copied here as master_d33acdc92a_TERRAINMATCH.log). Nothing new.
+  PASS: COMMITHYGIENE, WATER, LAKEBED, SPLAT, STRIPWORKER (607 s), PROGRAMS, LINKFLEX, GROUNDLIB, STRIPGROUND, MATONCE, MIRROWN. (run.sh exits 1: its sum() ends with '[ -f extra.log ] && ...', false with no extra.sh.)
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) water-keep-5n
 JOB water-keep-5n
 HEAD 2d7f3435e9d0a156f071bf802bea50c497273457
