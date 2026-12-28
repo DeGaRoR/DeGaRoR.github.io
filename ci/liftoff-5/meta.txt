@@ -5,3 +5,4 @@ nproc: 4
 runner: [CLOUD] WORKER-9, own container, no helper, alone
 command (repo root): bash ci/liftoff-5/run.sh "$PWD/out-liftoff-5"
 out: ci/liftoff-5-out/ = out-liftoff-5/ copied after every step
+end UTC: 2026-12-28T22:23:06Z
