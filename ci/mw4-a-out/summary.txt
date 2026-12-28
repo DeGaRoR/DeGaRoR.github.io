@@ -1,1 +1,7 @@
-RUNNING mw4-a: started 2026-12-28T17:29:17Z on WORKER-7 (COMMITHYGIENE, build, then WALKSKIP, HULLOVER, WATER, DRYHULL, MIRROWN one at a time, then extra.sh (WALKSKIP selftest); this file is replaced by run.sh's summary after the first gate)
+RUNNING mw4-a
+JOB mw4-a
+HEAD cf2efde224ffc69fe93d4f3c5f881b345c5bee42
+node v22.24.0 nproc 4 start 2026-12-28T17:29:19Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
