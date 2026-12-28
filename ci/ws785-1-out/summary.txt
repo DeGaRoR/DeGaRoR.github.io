@@ -1,3 +1,5 @@
 ws785-1 HEAD 1854eb8cd52e16447b807aa729f2dfc08aea3cd5
 RUNNING ws785-1
 BUILD | exit 0 | 3 s
+LINEUP | exit 1 | 336 s
+GATE LINEUP: FAIL (1)
