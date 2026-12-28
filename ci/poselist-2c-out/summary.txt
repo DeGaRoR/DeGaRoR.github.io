@@ -2,10 +2,13 @@ RUNNING poselist-1c
 JOB poselist-1c
 HEAD 5bda659df5432b811ab1c3557ee080513f5b2f41
 node v22.23.5 nproc 4 start 2026-12-28T22:45:04Z
+resumed 2026-12-28T23:21:25Z HEAD 4cdba258c8343d368ad94d48037bd48fbf0a490c (paused after DMGDETERMINISM for poselist-2a; a fresh worktree, rebuilt; gates: FRAMECOST UISMOKE JOINPARITY)
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 DMGDETERMINISM | exit 1 | 979 s | GATE DMGDETERMINISM: FAIL;
+BUILD (resume) | exit 0
+FRAMECOST | exit 0 | 253 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
 DMGDETERMINISM |   FAIL  the census: 628 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, 43_pilot.js:4155 hAt cos (node tools/_core_math_sites.js --apply)
 DMGDETERMINISM |   FAIL  cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)
