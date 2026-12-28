@@ -53,3 +53,5 @@ PASS 11c afloat at w10: 15842 ground reads against the coast-blind 4424354 (0 %)
 PASS 11d a C172 afloat on the lake at cb_sea, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2228341 ground reads against 2228341 - the coast's bound leaves a lake alone
 PASS 11d a C172 afloat on the lake at w19, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2225997 ground reads against 2225997 - the coast's bound leaves a lake alone
      (11: ms coast-ceil / coast-blind / the exact ground: mk_sea 7145/10836/13002 ms; SEA 4610/7811/10061 ms; w10 6346/9532/12720 ms; cb_sea (lake) 7052/7378/12682 ms; w19 (lake) 6749/6076/11510 ms)
+run_gates --only=GROUNDCEIL (exit 1): BATTERY: FAIL — never deliver red. 
+DONE
