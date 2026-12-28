@@ -3,3 +3,4 @@ RUNNING camjit-2
 CHECK | exit 0 | 0 s
 BUILD | exit 0 | 4 s
 FLY_home | exit 0 | 707 s
+C172_home | exit 0 | 310 s
