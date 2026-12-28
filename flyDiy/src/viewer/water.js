@@ -1247,7 +1247,9 @@ const WATER = (() => {
     // G2836 (?wrefl=ring): full to ringD0 m from land and ringH0 m over the water, gone by ringD1 / ringH1 (the fades OUTSIDE the
     // user's 1 km / 300 m - A0); the cost's dials: nth (a capture every nth frame), ringSkip (no grass / cover / route helpers in
     // the capture), scissor (only the rows under the water's horizon rasterised), ringSamples (no clouds in it: no MSAA needed)
-    ringD0: 1000, ringD1: 1300, ringH0: 300, ringH1: 400, nth: 1, ringSkip: true, scissor: true, ringSamples: 4, ringW: 0, landD: Infinity, landAt: null, frameN: 0,
+    // WS-795 (A0 28 Dec): ringSamples 2 (was 4, the user's 19 Dec pick above, kept behind ?wsmp=4): the 1060's held pair over the sea off w20, Gamer medium,
+    // flown as a circuit: the ring's capture -22.7 ms GPU (82.6 -> 59.9 a frame), the same picture at full frame. Never under 2 (the capture's depth is a resolve)
+    ringD0: 1000, ringD1: 1300, ringH0: 300, ringH1: 400, nth: 1, ringSkip: true, scissor: true, ringSamples: 2, ringW: 0, landD: Infinity, landAt: null, frameN: 0,
     // (round 2, 19 Oct: the capture is GEOMETRY-bound - 4.6-5.9 ms GPU at any resolution, ~11 M triangles): ringOffset narrows the mirror
     // camera's FRUSTUM to the rows under the water's horizon (setViewOffset: culling drops what no water pixel reads, not just the fill);
     // ringFar caps the capture's far plane
@@ -1329,6 +1331,7 @@ const WATER = (() => {
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.craftWalk = /[?&]mirwalk=1(?:&|$)/.test(S);   // HULL-WALK (mirrorRender): the aeroplane's own walk only when the scene is not already held; ?mirwalk=1 = before
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
+    { const ws = /[?&]wsmp=([248])(?:&|$)/.exec(S); if (ws) MIR.ringSamples = +ws[1]; }   // WS-795 THE RING'S SAMPLES: 2 by default, ?wsmp=4 = before (2 / 4 / 8 only)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
     // resolution): MIRROR PARTS draws a capture over 2..5 frames, the aeroplane in it - a stale copy under the hull's fresh one (hullRender, every frame),
     // sliding and snapping under the chase eye. While the hull's capture is on at full weight, the aeroplane is OUT of the mirror's capture (mirrorCull)

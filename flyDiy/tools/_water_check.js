@@ -403,6 +403,13 @@ console.log('\n3. THE LAWS');
         verdict(M.split === false && M.everyN === 1 && M.nth === 1
           && /MIR\.split = \/\[\?&\]mirsplit=1\(\?:&\|\$\)\/\.test\(S\);/.test(w) && !/mirsplit=0/.test(w.replace(/\/\/[^\n]*/g, '')),
           'mirror parts off: no capture shown twice while the eye moves over the water - split false (?mirsplit=1 = on), every N 1, the ring\'s nth 1'); }
+      // WS-795 THE RING'S SAMPLES (A0 28 Dec; the 1060's held pair over the sea off w20: -22.7 ms GPU, the same picture; the user's 19 Dec pick was 4, kept as
+      // ?wsmp=4): the sea ring's capture at 2 samples by default; the switch takes 2 / 4 / 8 only - never under 2, the capture's depth must stay a resolve
+      { const M = W.mirror;
+        verdict(M.ringSamples === 2 && /scissor: true, ringSamples: 2, ringW: 0,/.test(w)
+          && w.indexOf("{ const ws = /[?&]wsmp=([248])(?:&|$)/.exec(S); if (ws) MIR.ringSamples = +ws[1]; }") >= 0
+          && /const smp = RG \? MIR\.ringSamples : 2;/.test(w),
+          'WS-795 the ring\'s samples: the sea ring\'s capture at 2 samples by default (?wsmp=4 = before; 2 / 4 / 8 only)'); }
       // SUN-MIRROR (the user 26 Dec: 'pixel thing unacceptable' - the craft's shadow map cut the sun glint in squares): the directional lights' specular is lit
       // UNSHADOWED and dimmed by what the mirror sees on the reflected ray (the capture's scene against its sky, the hull's aeroplane), falling back to the
       // shadow by the mirror's weight (wCapK 0 = exactly the shadowed glint of before); the column's diffuse keeps the shadow; ON by default, ?sunmir=0 = before
