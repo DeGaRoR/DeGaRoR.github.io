@@ -4,4 +4,8 @@ HEAD 00d4d3cc1135623024e0dada53762ede8967293d
 node v22.24.0 nproc 4 start 2026-12-28T18:49:59Z
 == verdicts
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+COVER | exit 1 | 64 s | GATE COVER: FAIL (1);
+TREES | exit 0 | 11 s | GATE TREES: PASS;
 == FAIL rows, word for word
+COVER |   FAIL 21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own  (fade-leaf-gh)
