@@ -1,0 +1,1 @@
+RUNNING points36-2p (started 15:30:55): claude/ci/points36-2p c902c0061, bash ci/points36-2p/run.sh "/workspace/wt-job-points36-2p/out-points36-2p" as written, from the repo root, alone (one lane); out-points36-2p/ copied to ci/points36-2p-out/ (PNGs and JSONs included) and pushed after every gate
