@@ -1,0 +1,21 @@
+=== CABINFIRST ===
+GATE CABINFIRST - from the seat the aeroplane's own opaque parts draw before the world
+ok   M1 the sort: from the seat the plain aeroplane parts first, the alpha-tested and ordered ones in place, the world untouched; outside and switched off SOLID-FIRST's order | seat [cab:7 cab:10 cab:8 cab:9 tree:2 tree:1 house:3 cover:4 alpha:11 a2c:12 nodw:15 own:13 ground:5 road:6 own:14] | outside [tree:2 tree:1 house:3 cover:4 cab:7 cab:10 cab:8 alpha:11 a2c:12 cab:9 nodw:15 own:13 ground:5 road:6 own:14]
+ok   M1 ?cabinfirst=0 reads the switch off | cabinFirst false
+ok   M2 the broken copy "no -2" fails M1 | caught
+ok   M2 the broken copy "an order of its own moves" fails M1 | caught
+ok   M2 the broken copy "a part that writes no depth moves" fails M1 | caught
+ok   M2 the broken copy "the alpha-tested parts move" fails M1 | caught
+ok   M2 the broken copy "the prep kept across a cabin change" fails M1 | caught
+FAIL S app.js sets the cabin right before the main picture (the seat, not the shed or the garage) and takes it off right after
+ok   S the switch: ?cabinfirst=0, FLYDIY_SOLIDFIRST.setCabinFirst
+FAIL P cessna172r_2026-11-08 the main picture's opaque list was read | {"build":"builds/cessna172r_2026-11-08.json","solidFirst":true,"cabinFirst":true,"cockpit":{"none":true},"chase":{"none":true},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (d
+FAIL P cub_2026-09-20_corrected the main picture's opaque list was read | {"build":"builds/cub_2026-09-20_corrected.json","solidFirst":true,"cabinFirst":true,"cockpit":{"none":true},"chase":{"none":true},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY
+GATE CABINFIRST: FAIL
+(exit code 1)
+
+──────── summary ────────
+CABINFIRST FAIL   312.3 s
+total            312.3 s
+
+BATTERY: FAIL — never deliver red.

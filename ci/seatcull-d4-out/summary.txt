@@ -1,9 +1,25 @@
-RUNNING seatcull-d4
+DONE (reds: read against master d33acdc92a's base) seatcull-d4
 JOB seatcull-d4
 HEAD 06c9852ac7274792c1b96bcec64e9784980c76b8
 node v22.24.0 nproc 4 start 2026-12-28T12:22:17Z
+end 2026-12-28T12:32:24Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 SEATCULL | exit 1 | 289 s | GATE SEATCULL: FAIL;
+CABINFIRST | exit 1 | 312 s | GATE CABINFIRST: FAIL;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+GATE SEATCULL - from the seat the aeroplane's rigid parts wholly outside the view are not drawn; nothing that can be seen is left out
+ok   M1 the rule: ahead / round the eye / at the edge / in the margin drawn, behind and left out, never a written, skinned, casting or parent part, a moved part dropped, the fast turn drawn, outside and the shed untouched, every mask back | seat out [behind,left,moved,right,turn] listed [,ahead,arou
+ok   M1 ?seatcull=0: nothing is left out | on false, out []
+ok   M2 the broken copy "the vertex check gone" fails M1 | caught
+ok   M2 the broken copy "the camera's matrix not brought up to date" fails M1 | caught
+ok   M2 the broken copy "the aeroplane's matrices not brought up to date (a door swung on this picture)" fails M1 | caught
+ok   M2 the broken copy "left out by visible" fails M1 | caught
+ok   M2 the broken copy "the rig-written parts listed" fails M1 | caught
+ok   M2 the broken copy "the margin turned inward" fails M1 | caught
+ok   S app.js applies the seat cull right before the main picture and takes it back in a finally right after
+GATE SEATCULL: PASS (no page)
+SEATCULL --nopage exit 0
