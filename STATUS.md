@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T19:43:24Z (UTC)
+- updated: 2026-12-28T19:53:54Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: liftoff-5, then savecyc-1 shard 4.
@@ -66,12 +66,14 @@
 ## Running
 - liftoff-5 (from * A0 REDS, for Pilot) c21d6bbd6c, fresh worktree, bash ci/liftoff-5/run.sh -> ci/liftoff-5-out/ on claude/ci-results-liftoff-5, pushed after every step. RUNNING since 15:43Z. BUILD 0, MINE 0, SELFTEST PASS. NOTE FOR REDS (16:2xZ, on the branch: ci/liftoff-5/NOTE_for_REDS.txt): LIFTOFF shard 0/8 was CUT at run_gates' 1800 s per-shard timeout (shard 1/8 started exactly 1800 s after run_gates). If all shards take as long, ~4 h of NO VERDICT; liftoff-8 too. Nothing killed or changed; waiting for your word.
 ## Queue (in order)
-- liftoff-8 (from * A0 REDS, for Pilot, the FULL round; replaces liftoff-7m) abe08e52db: build, --mine, --selftest, LIFTOFF --jobs=1 182 flights 8 shards, 4 compare shards, w14 drawn trees, ~80 min -> claude/ci-results-liftoff-8
-- ws739-3 (from * A0 REDS, for World-airfields; replaces ws739-2) 24c914f802: node only, bash ci/ws739-3/run.sh "$PWD/ci/ws739-3-out" -> claude/ci-results-ws739-3
-- poseroll-1 (from * A0 REDS, for Garage; a measurement, node only) 102e47b660: build, node --check, a one-plane try, six planes, ~50-65 min -> claude/ci-results-poseroll-1 (if the try dies: push at once, go on)
-- savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4, ~5 h.
+- liftoff-13s-d (from * A0 REDS, FIRST, A0's order) 3c0b662bb1: bash ci/liftoff-13s/run.sh "$PWD/out-liftoff-13s-d" "18 19 20 21 22 23" -> ci/liftoff-13s-d-out/ on claude/ci-results-liftoff-13s-d after each shard, ~1-1.3 h
+- ws739-3 (from * A0 REDS) 24c914f802: node only -> claude/ci-results-ws739-3
+- poseroll-3 (from * A0 REDS, for Garage; in poseroll-1's place) 63f445fe22 (claude/garage-poseroll-3): poseroll-1's run.sh word for word (from 102e47b660, run from outside the tree: the tree has no ci/) -> claude/ci-results-poseroll-3
+- savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4
 
 ## Finished
+- liftoff-8: STOPPED by REDS (19:5xZ, superseded) - it had NOT started (queued behind liftoff-5), no partial output (4adae98c5). NOTE: the process running then was liftoff-5's compare table, which was not stopped (the order named liftoff-8).
+- poseroll-1: DROPPED by REDS before it started (poseroll-3 in its place); nothing pushed for it.
 - liftoff-9: DROPPED by REDS (19:4xZ), superseded by liftoff-9s (sharded on W3/W4/W8); never started here. Its NOTE on the extra.sh cd stays on the branch.
 - ws739-2: DROPPED by REDS before it started (ws739-3 in its place); nothing pushed for it.
 - liftoff-6m, liftoff-7m: DROPPED by REDS before they started (liftoff-8 in their place); nothing pushed for them.
