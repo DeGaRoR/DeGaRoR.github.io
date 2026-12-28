@@ -1,5 +1,0 @@
-JOB t29b-9 (* A0 REDS: A0's release count, a half list); out claude/ci-results-t29b-count, ci/t29b-9-out/ (summary.txt + line*.log only; nothing built is pushed)
-start 2026-12-28T22:14:20Z; RUNNING
-the clone is not shallow (full master history), so --deepen=200 was not needed; claude/ci/t29b-count fetched by name; fresh detached worktree at 3da136bf97c80824049a78cbc869491af3f01831, HEAD 3da136bf97c80824049a78cbc869491af3f01831; from its root: bash ci/t29b/run.sh 9 $PWD/out-t29b-9 (its line 1 builds the sources; never committed)
-afterwards (A0's default): each gate with NO VERDICT or killed run once more ALONE: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=<G> (rerun_<G>.log); both runs kept
-nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine

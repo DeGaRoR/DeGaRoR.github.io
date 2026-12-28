@@ -16,3 +16,12 @@ HBCLEAR   PASS     8.0 s
 GATE HBENDS: PASS
 HBENDS    PASS    13.7 s
 == line 6 start 22:10:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=XRAYLATE
+   line 6 exit 0 22:22:28
+GATE XRAYLATE: PASS
+XRAYLATE  PASS   726.6 s
+== per gate (t29b-10, 22:22:28)
+BOOTSTALL PASS       1 PASS;
+HBCLEAR PASS       1 PASS;
+HBENDS PASS       1 PASS;
+XRAYLATE PASS       1 PASS;
+REDS T29B 10 DONE 22:22:28: PASS 4 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
