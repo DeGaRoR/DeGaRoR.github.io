@@ -1,4 +1,4 @@
-RUNNING turnpads-5a: step 4 done
+DONE turnpads-5a (WORKER-10, 00:11:03Z): failed: TAXICLEAR TERRAINMATCH
 HEAD c88c5399aa9398fb9c7d2a0329e75d300c3cb861 (claude/turnpads-test-5)
 
 step 1 (COMMITHYGIENE, before the build): exit 0
@@ -43,3 +43,6 @@ step 4: exit 1
     === TURNPAD ===   FAIL BEFORE m_turn_se: level with its runway end (the wheels' ground within 0.10 m)  (end 26.58 m, the pad -3.14 .. +1.08 m)
     === CITYCOOK === TERRAINMATCH FAIL   658.4 s
     === CITYCOOK === BATTERY: FAIL — never deliver red.
+step 5 (_premcook_check.js alone, no timeout): exit 0, wall 558 s (00:01:45Z-00:11:03Z)
+  verdict: GATE PREMCOOK: PASS
+  FAIL rows, word for word:
