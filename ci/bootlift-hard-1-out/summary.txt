@@ -1,1 +1,7 @@
-RUNNING bootlift-hard-1 (WORKER-6) since 2026-12-28T18:59:45Z
+RUNNING bootlift-hard-1
+JOB bootlift-hard-1
+HEAD 1942e0e9ba0a655d0b180d6ba75faca082f33e82
+node v22.24.0 nproc 4 start 2026-12-28T18:59:47Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
