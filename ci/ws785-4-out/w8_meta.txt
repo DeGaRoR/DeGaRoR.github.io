@@ -3,3 +3,4 @@ start 2026-12-28T18:03:20Z; ref claude/ci/ws785-4 a080ce42374fe12617734d832a5d8a
 cmd (worktree root): bash ci/ws785-4/run.sh "$PWD/out-ws785-4"
 it adds ../ws785m (= /workspace/ws785m) at master 4d5ce1961a itself and removes it; master fetched first
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU) the whole time
+end 2026-12-28T18:04:26Z; run.sh exit 0
