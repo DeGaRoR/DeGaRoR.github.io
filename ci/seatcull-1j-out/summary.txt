@@ -1,11 +1,13 @@
-RUNNING seatcull-1j
+DONE (reds: read against master d33acdc92a's base) seatcull-1j
 JOB seatcull-1j
 HEAD 361d3a9e0504270e1e3fb1ba37d8c7a27e3c34c7
 node v22.23.5 nproc 4 start 2026-12-28T13:31:09Z
+end 2026-12-28T14:42:18Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 JOINPARITY | exit 1 | 303 s | GATE JOINPARITY: 1 FAIL;
 CABINFAR | exit 0 | 1165 s | GATE CABINFAR: PASS;
 GAUGECULL | exit 0 | 1119 s | GATE GAUGECULL: PASS;
+GLARESEAT | exit 0 | 1674 s | GATE GLARESEAT: PASS;
 == FAIL rows, word for word
