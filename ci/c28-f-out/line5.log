@@ -1,0 +1,9 @@
+=== SITE ===
+262 checks
+GATE SITE: PASS
+
+──────── summary ────────
+SITE      PASS    13.2 s
+total             13.2 s
+
+BATTERY: PASS

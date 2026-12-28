@@ -15,3 +15,7 @@ NAMES     PASS    40.7 s
 GATE ROUTES: PASS
 ROUTES    PASS     0.4 s
 == line 5 start 09:54:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SITE
+   line 5 exit 0 09:54:26
+GATE SITE: PASS
+SITE      PASS    13.2 s
+== line 6 start 09:54:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HOUSE
