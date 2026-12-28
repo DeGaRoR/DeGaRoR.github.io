@@ -1,0 +1,1 @@
+RUNNING ptmemo-1a (* A0 REDS) on WORKER-4 since 06:49Z; its out lands in ci/ptmemo-1a-out/ after every gate
