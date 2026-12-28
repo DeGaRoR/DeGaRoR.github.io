@@ -19,6 +19,9 @@
 //      with bedKeep per candidate (?bedtab=0), the same to the byte
 //  11. PT-MEMO (28 Dec): the game's own plants, standing and after 4 s flown at 40 m/s (no budget: the same cells built in the same
 //      frames) - each ring's whole cells with the point memo and without (?ptmemo=0), the same to the byte, and the memo was read
+//  12. MESH-POOL (28 Dec): with the blocks' meshes pooled (the default), flown at 40 m/s and 20 m/s with no budget, what is drawn is what a
+//      fresh planting shows; the pool was used, stayed under its cap, and a mesh it frees past the cap or at a replant frees its own
+//      buffers alone (row 5 reads the free path itself, the pool off)
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -244,8 +247,8 @@ if (want('4')) {
   ok(seen > 50 && most > 100 && bad === 0, '4 a cell in the making is in no block; every plant drawn has its birth', seen + ' frames mid-cell, up to ' + most + ' plants drawn, ' + bad + ' without');
 }
 if (want('5')) {
-  // 5. the shared buffers
-  const T = stage(), W = T.set(true); W.eye(10, 2.5, 0); for (let i = 0; i < 3; i++) { T.frame(); W.update(); }
+  // 5. the shared buffers (the free path itself: MESH-POOL off - row 12 reads the pool)
+  const T = stage(); T.K.MESHPOOL.off = true; const W = T.set(true); W.eye(10, 2.5, 0); for (let i = 0; i < 3; i++) { T.frame(); W.update(); }
   let gone = 0, shared = 0; const hook = () => { for (const n of NAMES) W.R[n].root.traverse(o => { if (o.isInstancedMesh && !o.userData.hooked) { o.userData.hooked = true; o.geometry.addEventListener('dispose', ev => { gone++; const g = ev.target; if (g.index || Object.keys(g.attributes).some(k => k !== 'aRand' && k !== 'aBorn')) shared++; }); } }); };
   for (let i = 1; i < 200; i++) { hook(); T.frame(); W.eye(10, 2.5, i * 0.7); W.update(); }
   ok(gone > 0 && shared === 0, '5 a block let go frees its own buffers alone', gone + ' wrappers, ' + shared + ' with the prototype\'s');
@@ -300,6 +303,23 @@ if (want('11')) {
   for (const fly of [false, true]) { const a = run(false, fly), b = run(true, fly);
     ['cover', 'grass'].forEach((n, i) => ok(b.h[i].cells > 0 && a.h[i].hash === b.h[i].hash && a.h[i].cells === b.h[i].cells, n + (fly ? ': flown 4 s at 40 m/s' : ': standing') + ', the memo off and on, the same', a.h[i].cells + ' cells ' + a.h[i].hash + ' / ' + b.h[i].cells + ' ' + b.h[i].hash));
     ok(b.hits > 0 && a.hits === 0, (fly ? 'flown' : 'standing') + ': the memo answered (and only when on)', b.hits + ' answers kept'); }
+}
+if (want('12')) {
+  console.log('12. MESH-POOL: pooled meshes draw what is written, the pool stays under its cap, frees its own buffers alone');
+  for (const v of [40, 20]) { const T = stage(null, true), r = flight(T, { free: true, every: 29, v, secs: 8, y: () => 2.5 });
+    for (const n of NAMES) { const x = r[n]; ok(x.tot > 0 && x.miss === 0 && x.extra === 0, '12 ' + v + ' m/s, ' + n + ': what is drawn is what a fresh planting shows (meshes pooled)', 'shown ' + x.tot.toFixed(0) + ', missing ' + x.miss.toFixed(2) + ', extra ' + x.extra); }
+    const P = NAMES.map(n => r.W.R[n].poolStat()), re = P.reduce((a, p) => a + p.reused, 0);
+    ok(re > 0 && P.every(p => p.mb <= p.maxMB), '12 ' + v + ' m/s: the pool lent meshes back and kept under its cap', NAMES.map((n, i) => n + ' ' + P[i].reused + ' reused, ' + P[i].n + ' held, ' + P[i].mb + ' MB').join('; '));
+    // a replant lets go of every pooled mesh: each frees its own buffers (the prototypes', all) - and the pool is empty after
+    for (const n of NAMES) r.W.R[n].replant(); const Q = NAMES.map(n => r.W.R[n].poolStat());
+    ok(Q.every(p => p.n === 0 && p.mb === 0), '12 ' + v + ' m/s: a replant empties the pool', Q.map(p => p.n).join(' / ')); }
+  // the cap: a pool of 0.05 MB frees what does not fit as before, its own buffers alone
+  const T = stage(); const W = T.set(true); for (const n of NAMES) W.R[n].set({ poolMB: 0.05 });
+  let gone = 0, shared = 0; W.eye(10, 2.5, 0); for (let i = 0; i < 3; i++) { T.frame(); W.update(); }
+  const hook = () => { for (const n of NAMES) W.R[n].root.traverse(o => { if (o.isInstancedMesh && !o.userData.hooked) { o.userData.hooked = true; o.geometry.addEventListener('dispose', ev => { gone++; const g = ev.target; if (g.index || Object.keys(g.attributes).some(k => k !== 'aRand' && k !== 'aBorn')) shared++; }); } }); };
+  for (let i = 1; i < 400; i++) { hook(); T.frame(); W.eye(10, 2.5, i * 1.4); W.update(); }
+  const P = NAMES.map(n => W.R[n].poolStat());
+  ok(gone > 0 && shared === 0 && P.every(p => p.mb <= 0.05), '12 what the pool lets go past its cap frees its own buffers alone', gone + ' wrappers freed, ' + shared + ' with the prototype\'s; pooled ' + P.map(p => p.pooled).join('/') + ', reused ' + P.map(p => p.reused).join('/'));
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

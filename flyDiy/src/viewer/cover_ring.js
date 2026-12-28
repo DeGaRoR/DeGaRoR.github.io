@@ -195,6 +195,7 @@ var COVER_RING = (() => {
   // world stands - kept no longer than the sub-grid's own keep, cleared whole every SG_KEEP_MS and by any ring's replant / replantBox).
   // ?ptmemo=0 = every read asked (the A/B; GATE COVERBLOCKS row 11 holds the two plantings to the byte)
   const PTM = { on: true, maps: new Map(), t: 0, hits: 0, miss: 0 };
+  const MESHPOOL = { off: false };   // (GATE COVERBLOCKS rows 5 and 12: the rings made after this is set pool their meshes or not)
   try { if (/[?&]ptmemo=0(?:&|$)/.test(location.search)) PTM.on = false; } catch (e) {}
   const ptClear = () => { PTM.maps.clear(); };
   const pt = (fn, x, z, a3) => {
@@ -538,6 +539,8 @@ var COVER_RING = (() => {
     const HM4 = new THREE.Matrix4(), HV4 = new THREE.Vector4();   // (hashInst's own: a cell's batched instances, matrix and colour, for hash() / cellHashes())
     const hashInst = (c, mix) => { for (let k = 0; k < c.inst.length; k += 2) { const bm = c.inst[k], id = c.inst[k + 1]; bm.getMatrixAt(id, HM4); bm.getColorAt(id, HV4);
       mix(new Uint8Array(Float32Array.from(HM4.elements).buffer)); mix(new Uint8Array(new Float32Array([HV4.x, HV4.y, HV4.z, HV4.w]).buffer)); } };
+    const MPOOL = { on: !(typeof location !== 'undefined' && /[?&]meshpool=0(&|$)/.test(location.search || '')), maxMB: 24, by: new Map(), mb: 0, n: 0, pooled: 0, reused: 0 };   // (MESH-POOL, per ring)
+    if (MESHPOOL.off) MPOOL.on = false;
     const ALP = { cells: 0, worstMs: 0, sets: 0, ops: 0, hits: 0, logged: '', t: 0 };   // the alpine rocks' counter (PERF-LEAD's line)
     let flowerTex = new Map();
     const root = new THREE.Group(); root.name = LAWN ? 'coverRingLawn' : 'coverRing'; scene.add(root);   // (water.js skips /^coverRing/: both)
@@ -2076,11 +2079,29 @@ var COVER_RING = (() => {
     // the block's wrapper and its instance buffers let go. The prototype's attributes and index are SHARED by every block: three's
     // dispose frees each buffer the geometry names, so they were uploaded again at the next draw of every rebuilt block. They are taken
     // out of the wrapper first; `all` (a replant: the prototypes themselves may go) frees them too
+    // MESH-POOL (A0 28 Dec, the cure's step 2c; the climb's profile: freeMesh 8 % of the planting - three's dispose, the GL deletes - and
+    // as many buffers made and sent whole again by the blocks ahead): a mesh a block lets go waits in the ring's pool (its wrapper and
+    // instance buffers whole, out of every group) and the next block that draws the same part takes it if its buffers have the room - by the
+    // keep's own rule (cap from n to 4 n + 256, the colour buffer or not) - and writes it as a kept mesh is written. What is drawn is what
+    // the block writes, every time. The pool holds at most MPOOL.maxMB of buffers (past that a mesh is freed as before) and lets go of all
+    // of them at a replant (the prototypes may go). ?meshpool=0 = every mesh freed (the A/B; GATE COVERBLOCKS row 12)
     function freeMesh(b, m, all) {
-      b.group.remove(m); const g = m.geometry;
+      b.group.remove(m);
+      if (MPOOL.on && !all && m.userData.part) { const mb = meshMB(m);
+        if (MPOOL.mb + mb <= (S.poolMB !== undefined ? S.poolMB : MPOOL.maxMB)) {   // (S.poolMB: ring.set's cap, the gate's small pool)
+          let L = MPOOL.by.get(m.userData.part); if (!L) MPOOL.by.set(m.userData.part, L = []); L.push(m); MPOOL.mb += mb; MPOOL.n++; MPOOL.pooled++; return; } }
+      dropMesh(m, all);
+    }
+    function dropMesh(m, all) {
+      const g = m.geometry;
       if (!all) { g.index = null; for (const k of Object.keys(g.attributes)) if (k !== 'aRand' && k !== 'aBorn') delete g.attributes[k]; }
       g.dispose(); if (m.dispose) m.dispose();
     }
+    const meshMB = m => { let b = 0; for (const a of [m.instanceMatrix, m.instanceColor, m.geometry.attributes.aRand, m.geometry.attributes.aBorn]) if (a) b += a.array.byteLength; return b / 1048576; };
+    const poolTake = (part, n, hasCol) => { const L = MPOOL.on && MPOOL.by.get(part); if (!L) return null;
+      for (let q = L.length - 1; q >= 0; q--) { const c = L[q]; if (c.userData.cap >= n && c.userData.cap <= 4 * n + 256 && !!c.instanceColor === hasCol) { L.splice(q, 1); MPOOL.mb -= meshMB(c); MPOOL.n--; MPOOL.reused++; return c; } }
+      return null; };
+    const poolDrop = all => { for (const L of MPOOL.by.values()) for (const m of L) dropMesh(m, all); MPOOL.by.clear(); MPOOL.mb = 0; MPOOL.n = 0; };
     function buildBlock(b, all) {
       b.dirty = false; b.stale = false;
       const parts = new Map(); let box = null, live = 0;
@@ -2122,8 +2143,9 @@ var COVER_RING = (() => {
         const hasCol = list.some(d => d.col);
         let m = old.get(part);
         if (m && (m.userData.cap < n || m.userData.cap > 4 * n + 256 || !!m.instanceColor !== hasCol)) m = null;
-        const kept = !!m;
+        let kept = !!m;
         if (kept) old.delete(part);
+        else if ((m = poolTake(part, n, hasCol))) { kept = true; b.group.add(m); }   // (MESH-POOL: written as a kept mesh is; into this block's group now)
         else {
           const cap = Math.ceil(n * 1.25), ia = (k, N) => { const a = new THREE.InstancedBufferAttribute(new Float32Array(cap * k), N); a.setUsage(THREE.DynamicDrawUsage); return a; };
           m = new THREE.InstancedMesh(part.geo, part.mat, 0);
@@ -2135,7 +2157,7 @@ var COVER_RING = (() => {
           const geo = part.geo, g2 = new THREE.BufferGeometry(); g2.index = geo.index; for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]);
           g2.setAttribute('aRand', ia(1, 1));
           g2.setAttribute('aBorn', ia(1, 1));   // G670: each instance its cell's birth (trees.js FADE_VS)
-          m.geometry = g2; m.userData.cap = cap;
+          m.geometry = g2; m.userData.cap = cap; m.userData.part = part;
         }
         m.count = n; m.visible = true;
         const M1 = m.instanceMatrix.array, C1 = hasCol ? m.instanceColor.array : null, R1 = m.geometry.attributes.aRand.array, B1 = m.geometry.attributes.aBorn.array;
@@ -2493,7 +2515,7 @@ var COVER_RING = (() => {
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
       fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
-      replant: () => { FA.clear(); SGC.clear(); ptClear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
+      replant: () => { FA.clear(); SGC.clear(); ptClear(); poolDrop(true); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
       // the ring replanted. A shaped card is a per-block InstancedMesh (kind cover, never batched), so nothing else holds them
@@ -2546,6 +2568,7 @@ var COVER_RING = (() => {
           mix(new Uint8Array(new Float64Array([c.n]).buffer)); for (const d of c.parts.values()) for (const a of [d.mats, d.col, d.rand]) if (a && a.buffer) mix(new Uint8Array(a.buffer, a.byteOffset, a.byteLength));
           hashInst(c, mix); out[k] = h.toString(16); }
         return out; },
+      poolStat: () => ({ on: MPOOL.on, n: MPOOL.n, mb: +MPOOL.mb.toFixed(2), maxMB: S.poolMB !== undefined ? S.poolMB : MPOOL.maxMB, pooled: MPOOL.pooled, reused: MPOOL.reused }),   // (MESH-POOL)
       dispose: () => { api.replant(); dropBatches(); wideFree(0); scene.remove(root); },
     };
     return api;
@@ -2557,6 +2580,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, BEDTAB, PTM };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, BEDTAB, PTM, MESHPOOL };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;
