@@ -17,6 +17,8 @@
 //   8. a cell planted finer twice before its block is rebuilt: every plant drawn has its birth (rocks & ground's find, 10 Dec)
 //  10. BED-TABLE (28 Dec): the game's own plants (trees_pack.js, its flowers' beds), standing - each ring's whole cells with the bed table and
 //      with bedKeep per candidate (?bedtab=0), the same to the byte
+//  11. PT-MEMO (28 Dec): the game's own plants, standing and after 4 s flown at 40 m/s (no budget: the same cells built in the same
+//      frames) - each ring's whole cells with the point memo and without (?ptmemo=0), the same to the byte, and the memo was read
 //   node tools/_coverblocks_check.js --rows 4,8       those rows alone (1 is every flight; no verdict)
 //   node tools/_coverblocks_check.js                  -> "GATE COVERBLOCKS: PASS|FAIL"
 //   node tools/_coverblocks_check.js --ab <ring.js>   the game's budgets, real ms: the tree's ring beside another file's (no verdict)
@@ -289,6 +291,15 @@ if (want('10')) {
   const hashes = tab => { const T = stage(null, true); T.K.BEDTAB.on = tab; const W = T.set(true, true); W.eye(10, 2.5, 0); for (let i = 0; i < 6; i++) { T.frame(); W.update(); } return ['cover', 'grass'].map(n => W.R[n].hash()); };
   const h0 = hashes(false), h1 = hashes(true);
   ['cover', 'grass'].forEach((n, i) => ok(h1[i].cells > 0 && h0[i].hash === h1[i].hash && h0[i].cells === h1[i].cells, n + ': the game\'s plants standing, bedtab off and on, the same', h0[i].cells + ' cells ' + h0[i].hash + ' / ' + h1[i].cells + ' ' + h1[i].hash));
+}
+if (want('11')) {
+  console.log('11. PT-MEMO: the sub-grid\'s reads through the point memo give the same plants, to the byte');
+  const run = (memo, fly) => { const T = stage(null, true); T.K.PTM.on = memo; let W;
+    if (fly) W = flight(T, { free: true, every: 1e9, v: 40, secs: 4, y: () => 3 }).W; else { W = T.set(true, true); W.eye(10, 2.5, 0); for (let i = 0; i < 6; i++) { T.frame(); W.update(); } }
+    return { h: ['cover', 'grass'].map(n => W.R[n].hash()), hits: T.K.PTM.hits }; };
+  for (const fly of [false, true]) { const a = run(false, fly), b = run(true, fly);
+    ['cover', 'grass'].forEach((n, i) => ok(b.h[i].cells > 0 && a.h[i].hash === b.h[i].hash && a.h[i].cells === b.h[i].cells, n + (fly ? ': flown 4 s at 40 m/s' : ': standing') + ', the memo off and on, the same', a.h[i].cells + ' cells ' + a.h[i].hash + ' / ' + b.h[i].cells + ' ' + b.h[i].hash));
+    ok(b.hits > 0 && a.hits === 0, (fly ? 'flown' : 'standing') + ': the memo answered (and only when on)', b.hits + ' answers kept'); }
 }
 console.log('GATE COVERBLOCKS: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));
 process.exit(fails ? 1 : 0);

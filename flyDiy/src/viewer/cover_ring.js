@@ -187,6 +187,21 @@ var COVER_RING = (() => {
     }
     return { sp, i0, j0, ni, beds, patch, seed };
   };
+  // PT-MEMO (A0 28 Dec, the cure's step 2b; the climb's profile: the sub-grid's world reads 28 % of the planting): a lattice point's
+  // answers - the land test (each ring's own), the type code, the pond, the strips' bush clearance, the premises' cover, the field's
+  // ground mean - asked ONCE while they are kept, whoever asks: a 16 m field cell asks its edges again (25 nodes for its 16) and its 1 m
+  // pavement lattice holds its own 4 m nodes, and the cover's 32 m cells read the very 4 m points the field reads ~3 s later in a climb.
+  // Only whole-metre points (the lattices'), keyed per read function; the same answer (each read is a pure function of the point while the
+  // world stands - kept no longer than the sub-grid's own keep, cleared whole every SG_KEEP_MS and by any ring's replant / replantBox).
+  // ?ptmemo=0 = every read asked (the A/B; GATE COVERBLOCKS row 11 holds the two plantings to the byte)
+  const PTM = { on: true, maps: new Map(), t: 0, hits: 0, miss: 0 };
+  try { if (/[?&]ptmemo=0(?:&|$)/.test(location.search)) PTM.on = false; } catch (e) {}
+  const ptClear = () => { PTM.maps.clear(); };
+  const pt = (fn, x, z, a3) => {
+    if (!Number.isInteger(x) || !Number.isInteger(z)) return a3 === undefined ? fn(x, z) : fn(x, z, a3);
+    let m = PTM.maps.get(fn); if (!m) PTM.maps.set(fn, m = new Map());
+    const k = x * 8388608 + z; if (m.has(k)) { PTM.hits++; return m.get(k); }
+    const v = a3 === undefined ? fn(x, z) : fn(x, z, a3); m.set(k, v); PTM.miss++; return v; };
   const bedKeepT = (T, x, z) => {   // bedKeep(x, z, T.patch, T.seed, frac) from the cell's table
     const sp = T.sp, cx0 = Math.floor(x / sp), cz0 = Math.floor(z / sp), patch = T.patch, seed = T.seed;
     let best = 0, near = 0;
@@ -942,6 +957,10 @@ var COVER_RING = (() => {
     }
     function subGridNow(x0, z0, C, far, sg) {
       const SG = sg || SG0;
+      // (PT-MEMO: the reads through the memo while it is on and the keep is - ?sgkeep=0 asks everything, as before)
+      const PM = PTM.on && SG_KEEP; if (PM) { const t = performance.now(); if (t - PTM.t > SG_KEEP_MS) { PTM.t = t; ptClear(); } }
+      const okA = (x, z) => PM ? pt(ctx.okAt, x, z) : ctx.okAt(x, z), poolA = (x, z) => PM ? pt(ctx.poolAt, x, z) : ctx.poolAt(x, z);
+      const covA = (x, z) => PM ? pt(ctx.coverAt, x, z) : ctx.coverAt(x, z), bushA = (x, z) => PM ? pt(bushOff, x, z) : bushOff(x, z);
       const N = Math.round(C / SG) + 1, mix = new Array(N * N), code = new Int16Array(N * N), ok = new Uint8Array(N * N), col = new Float32Array(N * N * 3);
       const bush = new Uint8Array(N * N);   // G1385: inside a strip's own clearance that keeps the bushes out
       const kill = new Float32Array(N * N), boost = new Float32Array(N * N), kind = new Uint8Array(N * N), lawnH = new Float32Array(N * N), lawnD = new Float32Array(N * N), cls = new Uint8Array(N * N);
@@ -951,23 +970,23 @@ var COVER_RING = (() => {
       // something stands on it (G.need), its ground colour only for a stone that takes it (G.needCol); the ring's own cells ask every node as before
       const node = (i, j) => {
         const x = x0 + i * SG, z = z0 + j * SG, k = j * N + i, r = hsh(Math.round(x * 3.7), Math.round(z * 5.3));
-        let cd = ctx.codeAt ? ctx.codeAt(x, z, r) : -1;
+        let cd = ctx.codeAt ? (PM ? pt(ctx.codeAt, x, z, r) : ctx.codeAt(x, z, r)) : -1;
         // THE LAKE'S 10 m CELLS (G2572): the island's type grid marks a cell LAKE (1) though its edge is dry bank - no mix, no grass
         // to a cell's width from the water. Dry land (the land test passes) under a lake code takes the nearest land code round it
         // (6 then 12 m, eight ways); the sea (0) keeps its own. The grass field's alone (the first ring's flowers, bushes and
         // stones on a lake's bank are another call - A0)
-        if (FIELD && cd === 1 && ctx.codeAt && ctx.okAt(x, z)) {
+        if (FIELD && cd === 1 && ctx.codeAt && okA(x, z)) {
           find: for (const rr of [6, 12]) for (let a = 0; a < 8; a++) { const c2 = ctx.codeAt(x + Math.cos(a * 0.7854) * rr, z + Math.sin(a * 0.7854) * rr, r); if (c2 >= 2) { cd = c2; break find; } }
         }
-        code[k] = cd; mix[k] = BIO.mixHere ? BIO.mixHere(cd, x, z) : (cd < 0 ? null : BIO.mixAt(cd)); bush[k] = bushOff && bushOff(x, z) ? 1 : 0; ok[k] = (ctx.okAt(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && ctx.poolAt(x, z) > 0.5)) ? 1 : 0;   // no tuft in a puddle (the shader's pools, in JS)
+        code[k] = cd; mix[k] = BIO.mixHere ? BIO.mixHere(cd, x, z) : (cd < 0 ? null : BIO.mixAt(cd)); bush[k] = bushOff && bushA(x, z) ? 1 : 0; ok[k] = (okA(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && poolA(x, z) > 0.5)) ? 1 : 0;   // no tuft in a puddle (the shader's pools, in JS)
         if (!FIELD && !far && ok[k] && BIO.shoreHere && BIO.shoreHere(x, z)) { shore[k] = 1; nShore++; }
         // the grass field on the lake's band takes the lakeshore's own type (17 Nov, the user's lush lake borders: tall, dense, green)
         if (FIELD && ok[k] && BIO.SHORE !== undefined && BIO.shoreHere && BIO.shoreHere(x, z)) { const sm = BIO.mixAt(BIO.SHORE); if (sm) mix[k] = sm; }
-        let cv = null; try { cv = ctx.coverAt ? ctx.coverAt(x, z) : null; } catch (e) { cv = null; }
+        let cv = null; try { cv = ctx.coverAt ? covA(x, z) : null; } catch (e) { cv = null; }
         if (cv) { kill[k] = cv.kill || 0; boost[k] = cv.boost || 0; kind[k] = KIND[cv.kind] || 0; cls[k] = cv.cls ? 1 : 0; cut[k] = cv.cut || 0; surf[k] = cv.surf ? 1 : 0; tall[k] = cv.tall || 0;
           if (cv.grass) { lawnH[k] = cv.grass.h || 0.12; lawnD[k] = cv.grass.density === undefined ? 1 : cv.grass.density; }
           // a plot is the biome's ground with a lawn on it: the tuft stands, the mix does not
-          if (kind[k] && !mix[k]) mix[k] = 'lawn'; if (kind[k] && !ok[k] && ctx.okAt(x, z)) ok[k] = 1; }
+          if (kind[k] && !mix[k]) mix[k] = 'lawn'; if (kind[k] && !ok[k] && okA(x, z)) ok[k] = 1; }
         // THE FIELD'S COLOUR IS THE GROUND AS DRAWN (G2562): the splat's mean at the point (splat_ground meanAt, through
         // ctx.groundMeanAt) - except ON a grass pavement, which draws its own (cv.col: the class's set as graded)
         // (G3430) A SHORE node on the lake's 10 m cells (code 1) takes the colour of the land round it, as the grass field's code
@@ -1031,9 +1050,9 @@ var COVER_RING = (() => {
           const NF = C + 1, F = { NF, kill: new Float32Array(NF * NF), cut: new Float32Array(NF * NF), surf: new Uint8Array(NF * NF), tall: new Float32Array(NF * NF), boost: new Float32Array(NF * NF), kind: new Uint8Array(NF * NF), ok: new Uint8Array(NF * NF) };
           for (let j = 0; j < NF; j++) for (let i = 0; i < NF; i++) {
             const x = x0 + i, z = z0 + j, k = j * NF + i, cd = code[at(x, z)];
-            let cv = null; try { cv = ctx.coverAt(x, z); } catch (e) { cv = null; }
+            let cv = null; try { cv = covA(x, z); } catch (e) { cv = null; }
             if (cv) { F.kill[k] = cv.kill || 0; F.cut[k] = cv.cut || 0; F.surf[k] = cv.surf ? 1 : 0; F.tall[k] = cv.tall || 0; F.boost[k] = cv.boost || 0; F.kind[k] = KIND[cv.kind] || 0; }
-            F.ok[k] = (ctx.okAt(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && ctx.poolAt(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
+            F.ok[k] = (okA(x, z) && !(ctx.poolAt && (cd === 3 || cd === 7) && poolA(x, z) > 0.5)) || (cv && cv.surf) ? 1 : 0;
           }
           F.at = (x, z) => Math.round(z - z0) * NF + Math.round(x - x0);
           G.fine = F;
@@ -2474,7 +2493,7 @@ var COVER_RING = (() => {
       lakeMargin: () => (FIELD ? Math.max(0, +S.lakeMargin || 0) : 0.3),   // G2572: render_world okAt reads it (both rings), no copy a call
       field: FIELD, lawn: LAWN, alp: ALP_ON, alpStat: () => Object.assign({ cells: cells.size }, ALP),
       fieldAt: LAWN ? lawnAt : fieldAt, fieldAtReset: () => FA.clear(),   // (16 Nov) the instrument: what the field plants at a point, and why
-      replant: () => { FA.clear(); SGC.clear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
+      replant: () => { FA.clear(); SGC.clear(); ptClear(); for (const k of [...cells.keys()]) dropCell(k); for (const b of [...blocks.values()]) buildBlock(b, true); growing.length = 0; },
       // WORLD-RAIL-VEG: a shaped species re-built (the world editor's alpine shrub rows moved its pack row's place - size, aspect,
       // bend, lean, tilt, upright - or its cut, tint.alpha): its prototypes dropped (geometry and material; the picture is kept),
       // the ring replanted. A shaped card is a per-block InstancedMesh (kind cover, never batched), so nothing else holds them
@@ -2489,7 +2508,7 @@ var COVER_RING = (() => {
         return Object.assign({}, CARD_DEF); },   // the shaped cards' defaults where a species' place says nothing
       // SHED-FLOOR: only the cells a box touches (a shed stood or came down: render_world floorsChanged) - dropped, so the
       // ring plants them again on its budget, nearest first, with what the land test now says
-      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
+      replantBox: (x0, z0, x1, z1) => { const C = S.cell; let n = 0; SGC.clear(); ptClear(); markStale();   // (perf-lead-30: the kept samples too - the box's answers moved)
         for (const [k, cell] of [...cells]) { const ax = cell.cx * C, az = cell.cz * C; if (ax <= x1 && ax + C >= x0 && az <= z1 && az + C >= z0) { dropCell(k); n++; } }
         return n; },
       rockPlan,                                                           // the rock map's read (above)
@@ -2538,6 +2557,6 @@ var COVER_RING = (() => {
     for (const g of rings) if (g && g.scar) { const a = g.scar(prims); for (const k in r) r[k] += a[k]; }
     return r;
   }
-  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, BEDTAB };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
+  return { make, scarAll, wideTufts, WIDE_STRIPS, FIELD_TYPES, FIELD_SPECIES, greenOf, SET_GRASS, LAWN_DEF, LAWN_SPECIES, DENSITY, CUT, KINDS, CALM, LEDGER, LEDGER_MS, BEDTAB, PTM };   // (DENSITY: the 'ground cover' rungs' table, gfx_settings apply)   // greenOf: GRASS ON GREEN (GATE GREENGRASS) // (the field's table: the biome card's defaults, world_rail)
 })();
 if (typeof window !== 'undefined') window.COVER_RING = COVER_RING;
