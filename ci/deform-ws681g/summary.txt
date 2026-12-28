@@ -1,0 +1,1 @@
+RUNNING deform-ws681g: started 2026-12-28T03:48:12Z on WORKER-7 at 164e5292cf2cdae4b61cfcb60fdfeb460a73363a (HEAD checked); run_g.sh builds base, then G last; careful -> PARTIAL, referee + det + 2 gates -> PARTIAL, eqv + row steps -> DONE (~1.5 h)
