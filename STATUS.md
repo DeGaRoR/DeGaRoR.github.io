@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T20:18:09Z (UTC)
+- updated: 2026-12-28T20:22:56Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: camjit-2 HERE; then ws794-1n, ws812-1n, worldorigin-1, ws808 b1, dec16
-- last progress: 20:18Z camjit-2 3/4 steps
-- queue: camjit-2 (dbc8687fb1 -> claude/ci-results-game-camjit-2): RUNNING HERE since 19:54Z
-ws794-1n (7566d4c6fb, 12 node gates, ~1 h): after camjit-2
+- running job: ws794-1n HERE; then ws812-1n, worldorigin-1, ws808 b1, dec16
+- last progress: 20:22Z camjit-2 DONE 6/6 exit 0
+- queue: ws794-1n (7566d4c6fb, 12 node gates, ~1 h): after camjit-2
 ws812-1n (4d76d672bf, 13 node gates, ~1 h): after ws794-1n
 worldorigin-1 (a41b8bfeb8): then
 ws808-programs-b1 (d10fd14b90): then
@@ -206,6 +205,7 @@ ws808-programs-dec16 (74183b7cf6): then
 - planes-flexbis-3 (* A0 REDS for Planes, read-only bisect; 0495315784; 18:42-19:54Z 28 Dec): DONE 12/12 points; WINGFLEX chinook turns red between bb791078c8 (9 Dec, PASS, semi 4.87 m) and c1f012ff0a (10 Dec, FAIL, semi 5.30 m); DESIGNCHECK boom red (4.1 mm) at all 12 back to 30 Nov; out 79d17acc6
 - ws794-local-1-built (* A0 REDS; 20:04-20:06Z 28 Dec): DONE build 0, 6 built files in built/; out 6e7d173dc
 - grassfoot-1-built (* A0 REDS; 20:04-20:06Z 28 Dec): DONE build 0, 6 built files in built/; out fea409221
+- game-camjit-2 (* A0 REDS, Game WS-794; dbc8687fb1; 19:54-20:22Z 28 Dec): DONE 6/6 steps exit 0, 4 JSONs 0 errors; out cedb916f5
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
