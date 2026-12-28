@@ -1,3 +1,4 @@
 job deform-gwhy (from * A0 REDS; WORKER-8, node only, own container, no helper)
 start 2026-12-28T13:34:12Z; ref claude/scratch-deform-gwhy 3d8cd46be68d33977bb5fae84a037f14e9b36dc1; HEAD 3d8cd46be68d33977bb5fae84a037f14e9b36dc1; nproc 4; node v22.24.0
 cmd (repo root): bash ci_tools/deform-gwhy/run.sh; pushed: ci/deform-gwhy/ (all)
+end 2026-12-28T13:34:37Z; run rc 1

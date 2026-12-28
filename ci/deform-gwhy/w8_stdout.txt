@@ -1,0 +1,20 @@
+FAIL deform-gwhy
+HEAD 3d8cd46be6 parent 1733560589
+build plain rc 0 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
+build diag rc 0 solver 92caa16c70ddedc1d5abaea9a635e9a265bcdc88
+plain rc 0 13:34:24
+diag rc 0 13:34:25
+== cmp
+dc3:dive@60: hash plain undefined diag undefined DIFFER | careful undefined guardN undefined gFrames undefined y undefined b undefined ERR Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to
+truex:dive@60: hash plain undefined diag undefined DIFFER | careful undefined guardN undefined gFrames undefined y undefined b undefined ERR Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to
+dc3:land: hash plain undefined diag undefined DIFFER | careful undefined guardN undefined gFrames undefined y undefined b undefined ERR Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to
+cub:crash@12: hash plain undefined diag undefined DIFFER | careful undefined guardN undefined gFrames undefined y undefined b undefined ERR Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)
+    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to
+== diag
+{"run":"dc3:dive@60","err":"Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)\n    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to"}
+{"run":"truex:dive@60","err":"Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)\n    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to"}
+{"run":"dc3:land","err":"Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)\n    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to"}
+{"run":"cub:crash@12","err":"Error: STALE CORE: /workspace/wt-deform-gwhy/flyDiy/tools/flight_core.js was built from other sources (body-sha256 7d3e4d33f5ac8ec5, its src/core now 66b8c0ace9486e9d) - run `node tools/build.js` first (FLYDIY_STALE_OK=1 loads it anyway)\n    at Object.assertFresh (/workspace/wt-deform-gwhy/flyDiy/to"}
