@@ -3,3 +3,4 @@ ref claude/ci/stolrepin-1 ba0fca4fe255e4496d6d1fdb35a75e67782ad975, HEAD ba0fca4
 start 2026-12-28T11:16:23Z; nproc 4; node v22.24.0
 command (repo root): bash ci/stolrepin-1/run.sh "$PWD/out-stolrepin-1"
 STOL, SKIS, SKISFLY, POD, DMGPOD all node-only
+end 2026-12-28T11:29:49Z; run.sh exit 1
