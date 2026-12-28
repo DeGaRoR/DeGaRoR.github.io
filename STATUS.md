@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T22:20:55Z (UTC)
+- updated: 2026-12-28T23:00:16Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: t29b-3 (A0's release count)
-- last progress: 2026-12-28T22:20:55Z obstarmgate-1 queued after t29b-3, before t29b-11
+- last progress: 2026-12-28T23:00:16Z ceilgrid-6 queued after obstarmgate-1, before t29b-11
 
 ## Queue (in order)
-RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h) -> obstarmgate-1 (4251f04f5, ~15 min) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING.
+RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h; line 4 at 22:59Z) -> obstarmgate-1 (4251f04f5, ~15 min) -> ceilgrid-6 (4957055b9, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
