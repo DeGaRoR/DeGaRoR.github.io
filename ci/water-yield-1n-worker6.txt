@@ -1,3 +1,4 @@
 WORKER-6: SHA 1040c14c862f9828898f6c2f6745f8400f9e2b56 (want 1040c14c862f9828898f6c2f6745f8400f9e2b56; claude/ci/water-yield-1n), a fresh detached worktree
 cmd, from the repo root: bash ci/water-yield-1n/run.sh "$PWD/out-water-yield-1n"; out-water-yield-1n/ copied here after every gate
 start 2026-12-28T19:33:50Z
+run.sh exit 0; end 2026-12-28T19:34:38Z

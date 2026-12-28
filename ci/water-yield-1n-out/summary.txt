@@ -15,3 +15,21 @@ EXTRA | exit 1
 == FAIL rows, word for word
 == extra.log (tail 80)
 ../ci/water-yield-1n/extra.sh: line 1: cd: flyDiy: No such file or directory
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     1.0 s
+
+== WORKER-6: run_gates' own summary row for HULLOVER, word for word
+HULLOVER  PASS     1.0 s
+
+== WORKER-6: run_gates' own summary row for LAKEBED, word for word
+LAKEBED   PASS    11.5 s
+
+== WORKER-6: run_gates' own summary row for MATONCE, word for word
+MATONCE   PASS     0.1 s
+
+== WORKER-6: run_gates' own summary row for MIRROWN, word for word
+MIRROWN   PASS    11.4 s
+
+== WORKER-6: run_gates' own summary row for WATER, word for word
+WATER     PASS     7.7 s
