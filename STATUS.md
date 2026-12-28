@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T19:34:45Z (UTC)
+- updated: 2026-12-28T19:40:00Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
 - running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T19:34:45Z water-yield-1n ended; holding
+- last progress: 2026-12-28T19:40:00Z bootlift-hard-1 DONE (BOOTLIFT FAIL 1: the hard timeout), water-yield-1n DONE ALL PASS; grassfoot-1-built DECLINED; holding
 
 ## Queue (in order)
-RUNNING: bootlift-hard-1 (1942e0e9b, BOOTLIFT) -> water-yield-1n (1040c14c8, tree 2: COMMITHYGIENE + build + 5 gates + extra, ~1 h) -> then HOLDING for World-rocks' job. (grassfoot-1-built DECLINED: built files; hulleye-1, eyewing-1, grassfoot-1 already DONE.)
+HOLDING for World-rocks' job (since 19:40Z 28 Dec); STANDING BY for A0.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -170,6 +170,8 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - glarestr-1 (* A0 REDS for World): DONE 17:1xZ 28 Dec on 0f4c91a97: CHECK 0; GLARESTRINGS PASS page A (420 strings), page B (174); no Chrome seen -> claude/ci-results-glarestr-1
 - mw4-b (* A0 REDS, tree-1 head of queue): DONE ALL PASS 18:50Z 28 Dec on 3f932b404 (past A0's 18:05Z: DMGUPLOAD alone took 2335 s, 3 shards in series; DMGCRASHUI 1452 s): COMMITHYGIENE, DMGUPLOAD, DMGCRASHUI, DMGHEAL, DMGPAGEW, MATONCE PASS -> claude/ci-results-mw4-b
 - grassfoot-1 (* A0 REDS for World-rocks, WS-798): DONE 18:58Z 28 Dec on 00d4d3cc1: COMMITHYGIENE PASS, build 0; TREES, GREENGRASS, LAWN, FADES, GRASSSIDES, COVERBOOT PASS; COVER FAIL (1): '21b the grass holds its own colour (1.00, 0.43), once, after the ground's colour and before the root's floor, a program of its own (fade-leaf-gh)'; no console/GLSL error lines; whole gate logs pushed -> claude/ci-results-grassfoot-1
+- bootlift-hard-1 (* A0 REDS for Garage-phone, WS-790): DONE 19:37Z 28 Dec on 1942e0e9b: COMMITHYGIENE PASS, build 0, BOOTLIFT FAIL (1, 1997 s): 'hard: the hard timeout past from the world on - never lifted while steps land' (fails ['hard timeout'], 8 virtual s; hardMs 1500 on the gate's virtual clock) -> claude/ci-results-bootlift-hard-1
+- water-yield-1n (* A0 REDS for World-water, tree 2): DONE ALL PASS 19:39Z 28 Dec on 1040c14c8: COMMITHYGIENE, WATER, MIRROWN, HULLOVER, LAKEBED, MATONCE PASS; EXTRA exit 1 = its own 'cd flyDiy' (run from flyDiy/) - run once more from the root: CHECK ok water.js, _water_check.js -> claude/ci-results-water-yield-1n @33cfab07
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
