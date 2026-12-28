@@ -1,3 +1,5 @@
 bootlift-trace HEAD be21799aa0674f366422a2394b192e53d9901825
-RUNNING bootlift-trace
+RAN bootlift-trace
 CHECK | exit 0
+HARD | exit 124 | 1500 s | 
+DONE bootlift-trace
