@@ -69,3 +69,7 @@ GATE DMGDETERMINISM: FAIL
 DMGDETERMINISM FAIL   917.4 s
 -- PAUSED 09:13:13 after line 12 for A0's urgent beta50-1; resumes with START=13
 == line 13 start 09:17:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=IMPSHARE
+   line 13 exit 0 09:23:50
+GATE IMPSHARE: PASS
+IMPSHARE  PASS   388.6 s
+== line 14 start 09:23:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUDSOFT
