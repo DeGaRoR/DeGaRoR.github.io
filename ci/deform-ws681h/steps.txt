@@ -13,3 +13,4 @@ build H rc 0 03:56:49 solver 38cbed6f05ce6bb13df72f53d8d659ce2432f586
   eqv base 2/4 rc 0 05:03:56 67 lines
   eqv H 1/4 rc 0 05:15:31 67 lines
   eqv H 0/4 rc 0 05:18:07 67 lines
+  eqv H 3/4 rc 0 05:27:28 67 lines
