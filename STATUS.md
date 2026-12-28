@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T15:40:33Z (UTC)
+- updated: 2026-12-28T15:44:45Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: seatcull-2j (alone)
-- last progress: 2026-12-28T15:40:33Z ws739-1 ended; seatcull-2j starts
+- running: none: HOLDING for World-rocks' job
+- last progress: 2026-12-28T15:44:45Z seatcull-2j ended; holding for World-rocks
 
 ## Queue (in order)
-RUNNING: ws739-1 (7dbf9a2a5, CPU only, ~8 min) -> seatcull-2j (ceab7feb5, COMMITHYGIENE + build + JOINPARITY, ~10 min) -> then HOLDING for World-rocks' job.
+RUNNING: seatcull-2j (ceab7feb5, COMMITHYGIENE + build + JOINPARITY, ~10 min) -> hulleye-1 (ccf8fd47e, build + hull_eye.js, ~6 min; World-rocks first if its ref comes before it starts) -> then HOLDING for World-rocks' job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -160,6 +160,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - plantslice-5 (* A0 REDS, World-rocks round 5): DONE 15:12Z 28 Dec on dc247c312: COMMITHYGIENE PASS, build 0, COVERBLOCKS FAIL (1): the same real-clock row 9 lawn (whole 1629.4 ms, sliced 5827.6 ms), TIMING-SENSITIVE: noted -> claude/ci-results-plantslice-5
 - crash-2 (* A0 REDS for Engines, a measurement run ALONE): DONE 15:22Z 28 Dec on 968872cdf; A live, B LEAN 00b93f32f8, C rc-2 1733560589, D = C + the diag solver; 14 dives exit 0. C (rc-2) ends the freeze: c172 rest careful 0 of 1535 (A, B: 1535), dc3 0 of 1216 (A, B: 1237); rest step median ~14-15 ms on C/D vs ~21-25 on A/B on this box. End hash: c172 the same on A/B/C; dc3 C 04b21de9 differs from A/B 1aee76aa; D = C (SAME) on both -> claude/ci-results-crash-2 @8a5b1362
 - crash-2e (* A0 REDS for Engines, WS-733, ALONE): DONE 16:0xZ 28 Dec on 1d8d0379a: E = 933949d592 (MOUNT-2 in, lean cure H out), the DC-3 dive x2, both exit 0; hash 04b21de9 on both = C (rc-2), so crash-2's different DC-3 end comes with MOUNT-2, not H -> claude/ci-results-crash-2e @b39873cc
+- ws739-1 (* A0 REDS for World-airfields, WS-739 PARKCLEAR): DONE 15:40Z 28 Dec on 7dbf9a2a5: CHECK, DRY_STAND, DRY_SB20, WRITE exit 0; GATE PARKCLEAR: FAIL (35 of 149) (a first-run red, as its run.sh says); GATE ZONES: PASS; the rewritten island_jolene.json in the out; the fixture restored (flyDiy/ clean) -> claude/ci-results-ws739-1 @d260b97f
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
