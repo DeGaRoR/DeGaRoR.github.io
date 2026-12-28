@@ -57,3 +57,9 @@ build 0 wingflex 1 designcheck 1
   FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
   ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.9 mm
 GATE DESIGNCHECK: FAIL
+== 45ee46705d train L40M: merge origin/claude/ready/petrel-fixes-4
+build 0 wingflex 1 designcheck 1 
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 617 rad/s)
+  FAIL   200 N sideways at the post: 4.1 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 37.6 mm
+GATE DESIGNCHECK: FAIL
