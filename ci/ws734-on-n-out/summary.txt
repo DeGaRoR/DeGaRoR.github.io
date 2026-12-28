@@ -1,3 +1,8 @@
+STOPPED (REDS, for the release) ws734-on-n at 10:40:32Z 28 Dec: A0's rule until the publish, release jobs before evening-tree jobs. It re-runs later from its start.
+  Got this far (31c4099769): COMMITHYGIENE first run FAIL 'no merge-base' (this shallow clone; REDS reads it) - rerun alone after a deeper fetch, in a clean worktree: PASS (W7_NOTES.txt, W7_COMMITHYGIENE_rerun.log); BUILD exit 0 (never committed); DMGSKIN PASS (103 s); DMGWALL PASS (438 s); DMGPAGEW was running 1m42 and was killed (NO VERDICT, not a red).
+  Killed: only this job's own session (the wrapper's setsid session : run.sh, gj.sh, run_gates, the DMGPAGEW check and its worker); 0 left. app.js restored with git checkout (it was not changed); the tree's only changes were the build's outputs; worktree removed.
+
+== run.sh's summary.txt at the stop:
 RUNNING ws734-on-n
 JOB ws734-on-n
 HEAD 31c40997698bdadc5e60907bd91158597997a9b3
