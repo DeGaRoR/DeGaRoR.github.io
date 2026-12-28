@@ -5,3 +5,4 @@ CHECK_before | exit 0 | 0 s
 BUILD_before | exit 0 | 4 s
 before_w20 | exit 0 | 287 s
 before_w7 | exit 0 | 262 s
+before_home | exit 0 | 273 s
