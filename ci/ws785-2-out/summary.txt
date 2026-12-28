@@ -7,6 +7,7 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 LINEUP | exit 1 | 393 s | GATE LINEUP: FAIL (2);
 LABEND | exit 1 | 195 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: FAIL;
+TESTFIELD | exit 0 | 151 s | GATE TESTFIELD: PASS;
 == FAIL rows, word for word
 LABEND |   FAIL cub:3.0 b: the roll starts short of the far end, the run ahead to spare  (109 m from the far end, 2216 m ahead, turn 0 m in)
 LABEND |   FAIL cub:1.6 b: the roll starts short of the far end, the run ahead to spare  (109 m from the far end, 2216 m ahead, turn 0 m in)
