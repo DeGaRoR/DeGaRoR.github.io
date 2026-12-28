@@ -1,7 +1,8 @@
-RUNNING ws785-2
+DONE (reds: read against master d33acdc92a's base) ws785-2
 JOB ws785-2
 HEAD cd362a9082605e711e55121c910f4abb0563a7e6
 node v22.24.0 nproc 4 start 2026-12-28T18:04:51Z
+end 2026-12-28T19:01:23Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -9,6 +10,7 @@ LINEUP | exit 1 | 393 s | GATE LINEUP: FAIL (2);
 LABEND | exit 1 | 195 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: FAIL;
 TESTFIELD | exit 0 | 151 s | GATE TESTFIELD: PASS;
 TAXICLEAR | exit 0 | 2218 s | GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;GATE TAXICLEAR: PASS;
+TAKEOFF | exit 0 | 430 s | GATE TAKEOFF: PASS;
 == FAIL rows, word for word
 LABEND |   FAIL cub:3.0 b: the roll starts short of the far end, the run ahead to spare  (109 m from the far end, 2216 m ahead, turn 0 m in)
 LABEND |   FAIL cub:1.6 b: the roll starts short of the far end, the run ahead to spare  (109 m from the far end, 2216 m ahead, turn 0 m in)
