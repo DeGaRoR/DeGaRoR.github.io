@@ -47,3 +47,8 @@ SKISARDENT FAIL   519.0 s
 GATE WS109: PASS
 WS109     PASS  1437.3 s
 == line 9 start 09:33:51: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+   line 9 exit 0 09:39:35
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+GATE PROFILE: PASS
+PROFILE   PASS   343.3 s
+== line 10 start 09:39:35: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
