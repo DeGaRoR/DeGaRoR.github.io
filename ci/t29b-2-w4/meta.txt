@@ -2,3 +2,4 @@ job t29b-2 (* A0 REDS, A0's release count, ~3.2 h, must end by 06:30Z); WORKER-4
 git fetch --deepen=200 origin master: exit 0; shallow: false
 claude/ci/t29b-count = 3da136bf97c80824049a78cbc869491af3f01831
 HEAD 3da136bf97c80824049a78cbc869491af3f01831 (fresh detached worktree); cmd from the repo root: bash ci/t29b/run.sh 2 "$PWD/out-t29b-2"; summary.txt + line*.log pushed to ci/t29b-2-out/ whenever the summary changes; nothing built is pushed
+NOTE 23:52Z: claude/ci-results-t29b-count is shared with the other workers' t29b lines (t29b-1, -4, -5, -7, -9, -10 ...), and another worker keeps its own meta in ci/t29b-count/. WORKER-4's first pushes (22:00-23:40Z) were rejected as non-fast-forward and never reached origin. From 23:52Z WORKER-4 writes only ci/t29b-2-out/ (run.sh's summary.txt + line*.log) and ci/t29b-2-w4/ (this meta, its own summary), and merges origin's branch before every push (no force-push).
