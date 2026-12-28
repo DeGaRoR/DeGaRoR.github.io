@@ -1036,7 +1036,7 @@ const GATES = [
   { id: 'JOINPARITY', file: '_joinparity_check.js', tier: 'core', wall: 60 },
   // OPEN-ORDER (REDS for seaplanes, 10 Dec): an aeroplane is the same whatever was open before it - the official list opened in
   // order and in reverse in one page (the LS4 kept the last engine: refused after the Petrel, flown 2.2 kg heavier and its CG 12 mm forward after the Cub)
-  { id: 'OPENORDER', file: '_openorder_check.js', tier: 'full', shards: 4, wall: 1500 },
+  { id: 'OPENORDER', file: '_openorder_check.js', tier: 'full', shards: 4, shardAlone: true, timeout: 3600_000, wall: 1500 },   // REDS 28 Dec: --jobs=1 ran it whole and cut it at 1800 s (firstseed-4n NOT READ); whole it takes 2753-2969 s on the cloud (openorder-ab), so its 4 shards run one after the other, each with its own cap
   // CREW-LOAD-BACKOFF (GPS-STALL, 2 Nov): a character that fails to load rebuilds the aeroplane ONCE (G1985's settle) and
   // then retries on a clock (2, 4 ... 60 s), not on every build - the old loop rebuilt it every ~280 ms in flight. The
   // page's crew + character layers headless, the user's Cub, an asset door that fails / lands late; a mutant self-test. ~20 s
