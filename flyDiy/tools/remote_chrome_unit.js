@@ -69,9 +69,12 @@ srv.listen(0, '127.0.0.1', async () => {
     ok(/closed/.test(await RC.closeTarget(a.id)) && !tabs.some(t => t.id === a.id) && !RC._tabs.read().some(t => t.id === a.id), 'closeTarget closes it and drops the record');
     // a dead run: its recorded tab outlived it
     const d = await RC.openTarget();
-    const rec = RC._tabs.read().map(t => t.id === d.id ? Object.assign({}, t, { pid: 999999 }) : t);
+    const rec = RC._tabs.read().map(t => t.id === d.id ? Object.assign({}, t, { pid: 999999, owner: 'unit' }) : t);   // a dead run of the same owner as the lock below
     rec.push({ id: 'GONE', pid: 999998, at: 'x' });   // a recorded tab already closed by hand
     fs.writeFileSync(RC.tabsFile(), JSON.stringify(rec));
+    let unheld = ''; try { await RC.sweepOwn(() => {}); } catch (e) { unheld = e.message; }
+    ok(/call lock\(\) first/.test(unheld) && tabs.some(t => t.id === d.id), 'without the lock sweepOwn refuses and closes nothing (the 23 Dec guard)');
+    await RC.lock('unit');   // the guard: a sweep runs only under the machine's lock (this row was red since 23 Dec, WS-817 28 Dec)
     const n = await RC.sweepOwn(() => {});
     ok(n === 1 && !tabs.some(t => t.id === d.id), 'sweepOwn closes a dead run\'s recorded tab (by id)');
     ok(tabs.some(t => t.id === 'USER') && tabs.some(t => t.id === 'OTHER'), 'the user\'s tab and another session\'s are never touched');
@@ -79,7 +82,7 @@ srv.listen(0, '127.0.0.1', async () => {
     // our live tab is never swept by our own run
     const own = await RC.openTarget(); await RC.sweepOwn(() => {});
     ok(tabs.some(t => t.id === own.id), 'sweepOwn never closes the running process\'s own tab');
-    await RC.closeTarget(own.id);
+    await RC.closeTarget(own.id); RC.unlock();
     // the last tab: never closed to zero
     tabs.splice(0, tabs.length);
     const last = await RC.openTarget();
