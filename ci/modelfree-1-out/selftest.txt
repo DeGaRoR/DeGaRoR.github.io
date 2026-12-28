@@ -1,1 +1,56 @@
 THE ROUTE (the real app.js): open A, Fly, the shed; open B, Fly, the shed [count]; open C, Fly, the shed [count]
+  [+51s] real: the garage after 50 s
+  [+62s] real: route 1 Piper Cub, 50 Cessna 172, 41 Super Petrel LS
+  [+84s] real: open 1 Piper Cub ok (22 s)
+  [+248s] real: fly ok (154 s)
+  [+258s] real: shed ok (4 s)
+  [+275s] real: open 50 Cessna 172 ok (16 s)
+  [+321s] real: fly ok (35 s)
+  [+331s] real: shed ok (5 s)
+  [+335s] real: return 2: 10 noted, 10 generated (2 alive, 1 old), 0 cached (0 alive)
+  [+351s] real: open 41 Super Petrel LS ok (16 s)
+  [+960s] real: fly NOT DONE  (601 s)
+  ok     1 the hook noted the route's models (>= 3 generated)
+           10 noted, 10 generated
+  FAIL   2 every door of the route ran (3 opens loaded and settled, 6 trips done)
+           fly: not done
+  FAIL   3 after the 2nd return: 0 old generated planes alive (only the one on the stand)
+           1 held: #4 gen (built at: open 1 Piper Cub) [2 of 10 generated alive; cached keys 0 of 0 alive, by design]
+  FAIL   4 after the 3rd return: 0 old generated planes alive (only the one on the stand)
+           no count
+SELFTEST: three mutants of app.js, each RED, none INERT (the route up to the 2nd return)
+  [+1015s] mutant a: the garage after 52 s
+  [+1026s] mutant a: route 1 Piper Cub, 50 Cessna 172, 41 Super Petrel LS
+  [+1048s] mutant a: open 1 Piper Cub ok (22 s)
+  [+1206s] mutant a: fly ok (148 s)
+  [+1217s] mutant a: shed ok (4 s)
+  [+1233s] mutant a: open 50 Cessna 172 ok (16 s)
+  [+1278s] mutant a: fly ok (35 s)
+  [+1289s] mutant a: shed ok (5 s)
+  [+1293s] mutant a: return 2: 10 noted, 10 generated (10 alive, 9 old), 0 cached (0 alive)
+  ok     selftest a: DISCFREE's swap call gone (PROP_DISC.drop) is red (more old planes alive than the real run: 1)
+           9 old alive: #0 gen (built at: boot) | #1 gen (built at: open 1 Piper Cub) | #2 gen (built at: open 1 Piper Cub) | #3 gen (built at: open 1 Piper Cub) | #4 gen (built at: open 1 Piper Cub) | #5 gen (built at: fly) | #6 gen (built at: open 50 Cessna 172) | #7 gen (built at: open 50 Cessna 172) | #8 gen (built at: open 50 Cessna 172)
+  [+1344s] mutant b: the garage after 48 s
+  [+1356s] mutant b: route 1 Piper Cub, 50 Cessna 172, 41 Super Petrel LS
+  [+1381s] mutant b: open 1 Piper Cub ok (24 s)
+  [+1563s] mutant b: fly ok (172 s)
+  [+1574s] mutant b: shed ok (5 s)
+  [+1593s] mutant b: open 50 Cessna 172 ok (19 s)
+  [+1638s] mutant b: fly ok (36 s)
+  [+1649s] mutant b: shed ok (5 s)
+  [+1653s] mutant b: return 2: 10 noted, 10 generated (10 alive, 9 old), 0 cached (0 alive)
+  ok     selftest b: a planted holder in the swap (window.__MODELFREE_KEEP) is red (more old planes alive than the real run: 1)
+           9 old alive: #0 gen (built at: boot) | #1 gen (built at: open 1 Piper Cub) | #2 gen (built at: open 1 Piper Cub) | #3 gen (built at: open 1 Piper Cub) | #4 gen (built at: open 1 Piper Cub) | #5 gen (built at: fly) | #6 gen (built at: open 50 Cessna 172) | #7 gen (built at: open 50 Cessna 172) | #8 gen (built at: open 50 Cessna 172)
+  [+1711s] mutant c: the garage after 55 s
+  [+1722s] mutant c: route 1 Piper Cub, 50 Cessna 172, 41 Super Petrel LS
+  [+1745s] mutant c: open 1 Piper Cub ok (22 s)
+  [+1919s] mutant c: fly ok (164 s)
+  [+1929s] mutant c: shed ok (4 s)
+  [+1946s] mutant c: open 50 Cessna 172 ok (16 s)
+  [+1992s] mutant c: fly ok (35 s)
+  [+2002s] mutant c: shed ok (5 s)
+  [+2006s] mutant c: return 2: 0 noted, 0 generated (0 alive, 0 old), 0 cached (0 alive)
+  ok     selftest c: the hook gone is red (check 1: no models noted)
+           0 noted
+7 checks, 3 failed (2007 s)
+GATE MODELFREE: FAIL
