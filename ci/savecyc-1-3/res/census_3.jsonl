@@ -10,3 +10,4 @@
 {"file":"builds/rufus_2026-10-18_certified.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":727}
 {"file":"tools/fixtures/test_copies/build_v10_birdman_2026-09-18.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":858}
 {"file":"tools/fixtures/test_copies/build_v8_twin-boom_2026-09-11.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"cowl":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":1628}
+{"file":"tools/fixtures/test_copies/cessna172_2026-09-20_corrected.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"cowl":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":1700}
