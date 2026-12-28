@@ -3,3 +3,4 @@ RUNNING camjit-1
 BUILD | exit 0 | 3 s
 HOME0 | exit 0 | 294 s
 W20_0 | exit 0 | 318 s
+HOME8 | exit 0 | 315 s
