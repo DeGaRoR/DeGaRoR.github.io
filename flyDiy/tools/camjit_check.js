@@ -97,10 +97,13 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       // --obj=<name prefix> (e.g. pavement:): the visible mesh of that name nearest the eye (its world bounding sphere); its
       // matrixWorld (column-major, f64) carries res32obj. On master the strip's is identity (res32obj = res32)
       let OM = null, OMi = null;
-      if (OBJ) { let best = null, bd = Infinity; const sc = W.WORLD && W.WORLD.scene, ep = cam.position;
-        if (sc) sc.traverseVisible(o => { if (!o.isMesh || !o.geometry || String(o.name || '').indexOf(OBJ) !== 0) return;
-          if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.updateMatrixWorld(true);
-          const c = o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), d = Math.hypot(c.x - ep.x, c.z - ep.z) - o.geometry.boundingSphere.radius;
+      if (OBJ) { let best = null, bd = Infinity; const sc = W.WORLD && W.WORLD.scene, ep = cam.position, want = OBJ + (S.spawn && S.spawn.id ? S.spawn.id : at);
+        // (proof-1's lesson: 'pavement:' also matched 'pavement:under' - the island-wide depth copy, whose sphere holds every eye. The
+        // pick now: never a ':under' copy; the spawn's own '<prefix><id>' when drawn; else the mesh with the NEAREST REAL VERTEX)
+        if (sc) sc.traverseVisible(o => { const nm = String(o.name || ''); if (!o.isMesh || !o.geometry || nm.indexOf(OBJ) !== 0 || /:under$/.test(nm)) return;
+          const a = o.geometry.attributes.position; if (!a) return; o.updateMatrixWorld(true); const E = o.matrixWorld.elements; let d = Infinity;
+          for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), wx = E[0] * x + E[4] * y + E[8] * z + E[12], wz = E[2] * x + E[6] * y + E[10] * z + E[14], q = Math.hypot(wx - ep.x, wz - ep.z); if (q < d) d = q; }
+          if (nm === want) d = -1;
           if (d < bd) { bd = d; best = o; } });
         if (best) { OM = best.matrixWorld.elements.slice(); OMi = best.matrixWorld.clone().invert().elements.slice();
           S.obj = { name: best.name, pos: [best.position.x, best.position.y, best.position.z].map(v => +v.toFixed(2)), identity: best.matrixWorld.equals(new (best.matrixWorld.constructor)()), gapM: +bd.toFixed(1) }; }
