@@ -23,6 +23,8 @@ OBSTACLE | exit 0 | 106 s | GATE OBSTACLE: PASS;
 HITBOX | exit 0 | 374 s | GATE HITBOX: PASS;
 ZONES | exit 0 | 9 s | GATE ZONES: PASS;
 RWYKIT | exit 0 | 14 s | GATE RWYKIT: PASS;
+SCENERYED | exit 0 | 47 s | GATE SCENERYED: PASS;
+FADES | exit 0 | 1 s | GATE FADES: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
