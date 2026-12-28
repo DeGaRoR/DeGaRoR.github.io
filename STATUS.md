@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 03:34Z
+# WORKER-2 status, 2026-12-28 04:44Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1222,6 +1222,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 01:28 savecyc-1-1: subs 1, 7, 13, 19 DONE (12 cards); pass 6 (subs 25, 31) running
 - 02:32 DONE savecyc-1-1: all 18 cards fus STABLE; 3 cowl cards cowl STABLE; none other, no errors (shard 1's cards via its 6 sub-shards of 36). savecyc-1-2 STARTED 02:32 the same way; ETA about 06:30 UTC
 - 03:34 savecyc-1-2: subs 2 and 8 DONE (6 cards); pass 2 (subs 14, 20) running
+- 04:44 savecyc-1-2: subs 2, 8, 14, 20 DONE (12 cards); pass 3 (subs 26, 32) running; ETA about 05:50 UTC
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
