@@ -1,1 +1,3 @@
-RUNNING bootlift-settle on WORKER-7 since 21:56:43
+bootlift-settle HEAD 06bf50069299b9e19aca955e93eeea240027cc82
+RUNNING bootlift-settle
+CHECK | exit 0
