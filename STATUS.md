@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T21:43:59Z (UTC)
+- updated: 2026-12-28T21:48:06Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-28T21:43:59Z bootlift-trace CUT at 1500 s (the hard row's trace shows settle); all queued jobs done; holding
+- running: t29b-3 (A0's release count, list 3: 56 gates + DERIVED 7, ~3.2 h)
+- last progress: 2026-12-28T21:48:06Z t29b-3 starts
 
 ## Queue (in order)
-HOLDING (since 21:45Z 28 Dec); STANDING BY for A0. (hulleye-1, eyewing-1, grassfoot-1 were DONE earlier today; t29b-build, ws812-2-built, corebuild-1, grassfoot-1-built DECLINED: built files.)
+RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING. Both push only summary.txt + line*.log to claude/ci-results-t29b-count.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -273,3 +273,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - corebuild-1 (* A0 REDS for Engines-heat, 616c0cfc9c): DECLINED 20:23Z 28 Dec - it builds two trees and pushes the BUILT flight cores (tools/flight_core.js as core_cg4.js / core_m4d.js) on claude/ci-results-corebuild-1; flight_core.js is a built file, and the user's brief for this worker says NEVER commit or push built files (a results branch is still a push; same as grassfoot-1-built). Not run, nothing pushed. Any node checkout makes them with node flyDiy/tools/build.js (W7 ran grassfoot-1-built the same way)
 - ws812-2-built (* A0 REDS for World-rocks, 1a7de24b75): DECLINED 21:07Z 28 Dec - it builds b070416dcf and copies the BUILT FILES into out/built/ for the push; the user's brief says NEVER commit or push built files (same as grassfoot-1-built and corebuild-1). Not run, nothing pushed
 - t29b-build (* A0 REDS, Assist/A0 release, 671f67ee00): DECLINED 21:17Z 28 Dec - it builds 31ad2e1cfa and COMMITS THE BUILT FILES as a (built) commit, then wants that commit pushed to claude/a0assist/t29b-built; the user's brief for this worker says NEVER commit or push built files, and pushes only claude/ci-results-*. Not run, nothing pushed (ls-remote: claude/a0assist/t29b-built untouched)
+- t29b-11 (* A0 REDS): 21 of its 37 gates NOT RUN here - SKIPPED-BROWSER: ASSETS BETA CARDS CLOUDSOFT DMGCERTCOST DMGDETERMINISM DMGGLASS FLOATDUP GARAGEBUGS GARAGEBUGS-PAGE IMPSHARE LAZY SHEETWORKER; SKIPPED-TIMING: CLIMATE DMGSCUFF DRIVE-TRIP DUST SINKVIS SNOWMUDFX TESTFIELD TOW (A0 said none are timing; each of these was skipped here before for the same reason). The other 16 run
