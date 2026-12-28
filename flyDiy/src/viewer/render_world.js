@@ -3450,12 +3450,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     yield 'ring lod';
     const RINGLOD = { on: !!(THREE.Sphere && THREE.BufferAttribute) && !(typeof location !== 'undefined' && /[?&]ringlod=0/.test(location.search)),
                       C: 16, strides: [1, 2, 4, 8], tolPx: BUD && BUD.terrain > 1 ? BUD.terrain : 1, minQuads: 25, rimE: 0.5, hyst: 0.1, chunks: [], group: null,
-                      stats: { draws: 0, tris: 0, levels: [0, 0, 0, 0] } };
+                      stats: { draws: 0, tris: 0, levels: [0, 0, 0, 0] },
+                      // RING-BATCH (28 Dec, A0's Plateau census: 258 draws outside on Retro): the chunks' levels in ONE THREE.BatchedMesh - one
+                      // multi-draw, three's per-chunk culling for each camera (the eye, the sun's maps, a reflection), the same triangles,
+                      // the same material; each chunk's level shown by setVisibleAt as its mesh was by .visible. ?ringbatch=1 (the A/B; off by default)
+                      batch: !!THREE.BatchedMesh && typeof location !== 'undefined' && /[?&]ringbatch=1(&|$)/.test(location.search || ''), bm: null };
     if (RINGLOD.on) {
       const GW = 513, Q = 512 / RINGLOD.C, SEG = 2 * INNER / 512;
       const RG = new THREE.Group(); RG.name = 'groundRing'; RG.matrixAutoUpdate = false; scene.add(RG); RINGLOD.group = RG;
       const build = () => {
         for (const ch of RINGLOD.chunks) for (const m of ch.lv) { RG.remove(m); m.geometry.dispose(); }
+        if (RINGLOD.bm) { RG.remove(RINGLOD.bm); RINGLOD.bm.dispose(); RINGLOD.bm = null; }
         RINGLOD.chunks = [];
         const P = geo.attributes.position.array, N = geo.attributes.normal.array, U = geo.attributes.uv.array;
         for (let cj = 0; cj < RINGLOD.C; cj++) for (let ci = 0; ci < RINGLOD.C; ci++) {
@@ -3503,9 +3508,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const mesh = new THREE.Mesh(g, gMat);
             mesh.renderOrder = ground.renderOrder; mesh.receiveShadow = true; mesh.castShadow = ground.castShadow;
             mesh.matrixAutoUpdate = false; mesh.visible = false; mesh.userData.tris = idx.length / 3; mesh.userData.ringLevel = L;
-            RG.add(mesh); ch.lv.push(mesh);
+            if (!RINGLOD.batch) RG.add(mesh); ch.lv.push(mesh);
           }
           RINGLOD.chunks.push(ch);
+        }
+        if (RINGLOD.batch) {   // RING-BATCH: every chunk's levels into one batch, each an instance at the identity, hidden until chosen
+          let nv = 0, ni = 0; for (const ch of RINGLOD.chunks) for (const m of ch.lv) { nv += m.geometry.attributes.position.count; ni += m.geometry.index.count; }
+          const bm = new THREE.BatchedMesh(RINGLOD.chunks.length * RINGLOD.strides.length, nv, ni, gMat);
+          for (const ch of RINGLOD.chunks) { ch.bi = []; for (const m of ch.lv) { const i = bm.addInstance(bm.addGeometry(m.geometry)); bm.setVisibleAt(i, false); ch.bi.push(i); m.geometry.dispose(); } }
+          bm.perObjectFrustumCulled = true; bm.sortObjects = false;   // three's per-chunk culling for every camera; opaque, no sort
+          bm.renderOrder = ground.renderOrder; bm.receiveShadow = true; bm.castShadow = ground.castShadow; bm.name = 'groundRing:batch';
+          bm.matrixAutoUpdate = false; RG.add(bm); RINGLOD.bm = bm;
         }
         RINGLOD.whole = undefined;   // the next update decides which draws: the whole ring or its chunks
         RINGLOD.built = true;
@@ -3537,7 +3550,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             const need = Math.max(ch.err[k] * K / RINGLOD.tolPx, RINGLOD.strides[k] * SEG * RINGLOD.minQuads) * (k > ch.L ? 1 + RINGLOD.hyst : 1);   // hysteresis: coarsen a little later than refine
             if (d >= need && (!ch.rim || ch.err[k] <= RINGLOD.rimE)) { L = k; break; }
           }
-          if (L !== ch.L) { if (ch.L >= 0) ch.lv[ch.L].visible = false; ch.lv[L].visible = true; ch.L = L; }
+          if (L !== ch.L) { if (ch.L >= 0) ch.lv[ch.L].visible = false; ch.lv[L].visible = true; if (RINGLOD.bm) { if (ch.L >= 0) RINGLOD.bm.setVisibleAt(ch.bi[ch.L], false); RINGLOD.bm.setVisibleAt(ch.bi[L], true); } ch.L = L; }
           st.levels[L]++; st.tris += ch.lv[L].userData.tris;
         }
         st.draws = RINGLOD.chunks.length;
