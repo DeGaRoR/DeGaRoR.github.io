@@ -1,0 +1,5 @@
+stol-iso-1 (A0 REDS, a release job), WORKER-10, its own container, no helper
+ref claude/ci/stol-iso-1 d69cae3888015a68097f1ada72d6beea47f130ad, HEAD d69cae3888015a68097f1ada72d6beea47f130ad
+start 2026-12-28T10:50:27Z; nproc 4; node v22.24.0
+command (repo root): bash ci/stol-iso-1/run.sh "$PWD/out-stol-iso-1"
+STOL alone on three trees, each built fresh in a sibling worktree (/workspace/wt/stoliso-P, -M, -R) that run.sh removes itself
