@@ -1,1 +1,7 @@
-RUNNING planes-dc3name-g2: started 2026-12-28T15:18:01Z on WORKER-7 (COMMITHYGIENE, build, then PLANELISTS, CANDIDATES, PLANEFICHE, MEDIA, PARKED one at a time; this file is replaced by run.sh's summary after the first gate)
+RUNNING planes-dc3name-g2
+JOB planes-dc3name-g2
+HEAD ebd413a3708dd9783c39615603e536415a5c845d
+node v22.24.0 nproc 4 start 2026-12-28T15:18:04Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
