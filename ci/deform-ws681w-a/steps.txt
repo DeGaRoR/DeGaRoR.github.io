@@ -1,3 +1,4 @@
 HEAD fb561254de parent d945f4dde2
 build rc 0 00:38:16 solver 6925aa871e965befed273646f7ea39a2c4c9089e
   gates rc 1 02:54:21
+  DMGCERT alone rc 0 03:02:54
