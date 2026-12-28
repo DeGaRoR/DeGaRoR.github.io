@@ -353,9 +353,10 @@ const POST_FX = (() => {
     if (!rt.depthTexture) return;
     const G = (typeof window !== 'undefined') ? window.SKY_GLARE : null;
     if (!G || !G.ndc || !G.ndc.ok) return;
+    // RAYS-VIS (sky_glare.js): the shafts' own fade, alive from the seat and with the glare off (GLARE-SEAT casts no mesh ray there)
     // G1355: the shafts fade out as the sun leaves the frame (SKY_GLARE drops ndc.ok at 1.6 - the shafts were cut there on one frame)
     const edge = Math.max(Math.abs(G.ndc.x), Math.abs(G.ndc.y)), edgeK = 1 - Math.max(0, Math.min(1, (edge - 1.2) / 0.35));
-    const vis = edgeK * (G.visible || 0) * ((typeof window !== 'undefined' && window.CLOUDS && window.CLOUDS.sunT && camera) ? Math.max(0, Math.min(1, window.CLOUDS.sunT(camera.position.x, camera.position.y, camera.position.z))) : 1);
+    const vis = edgeK * (G.raysVis !== undefined ? G.raysVis : (G.visible || 0)) * ((typeof window !== 'undefined' && window.CLOUDS && window.CLOUDS.sunT && camera) ? Math.max(0, Math.min(1, window.CLOUDS.sunT(camera.position.x, camera.position.y, camera.position.z))) : 1);
     if (vis < 0.02) return;
     const h = tBegin('rays');
     const sx = G.ndc.x * 0.5 + 0.5, sy = G.ndc.y * 0.5 + 0.5;
