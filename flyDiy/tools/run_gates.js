@@ -588,6 +588,9 @@ const GATES = [
   // page (its dmgState), the skin break and the debris run there; --selftest: the mirror's dmgState taken away goes red.
   // One page process (~3.8 GB)
   { id: 'DMGPAGEW', file: '_dmg_page_worker_check.js', tier: 'core', weight: 4, wall: 150 },
+  // WS-734 (A0 28 Dec): the wreck's binding stays bit-identical (C3's shell scan = the cube scan, C4's worker = the page) on the
+  // Cub and the DC-3, and cure A's queue pictures keep a whole pose - three jobs, a page process each in turn (~3.8 GB)
+  { id: 'DMGWRECKBIND', file: '_dmg_wreckbind_check.js', tier: 'core', weight: 4, shards: 3, shardAlone: true, wall: 900 },
   // G1865 (DMG-D4b WRECK DRAWN): the wreck's non-member parts (src/viewer/wreck_debris.js) on the crash cases - which leave
   // and why, every body at rest on the ground or the water, the prop strike's bend or break, the clip against the live
   // cabin, the cockpit rule; damage off (and nothing broken) = no release, the crash's bits unread. Three at once
