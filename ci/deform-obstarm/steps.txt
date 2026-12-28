@@ -7,3 +7,4 @@ base build rc 0 21:19:15 solver 5631555007
 cand build rc 0 21:50:46 solver ea40bea9b0
   eqv cand 1/4 rc 0 22:05:44 113 lines
   eqv cand 0/4 rc 0 22:07:45 113 lines
+  eqv cand 3/4 rc 0 22:19:09 111 lines
