@@ -1,6 +1,0 @@
-HEAD 55611f7de3 parent 8d4fea48ed
-build base rc 0 11:46:02 solver 800480264ca2d2d7a41e5d820f4984bc8f1ec62c
-build H rc 0 11:46:06 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8
-  the committed core is H's fresh build (sources clean)
-  careful base rc 0 11:50:05
-  careful H rc 0 11:52:24
