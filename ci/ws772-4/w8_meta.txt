@@ -2,3 +2,4 @@ job ws772-4 (from * A0 REDS for * Planes · seaplanes; WORKER-8, node only, own 
 start 2026-12-28T19:23:31Z; ref claude/ci-input-ws772-4 f5bebf5801b8489c194263312860c7ad13492010; HEAD f5bebf5801b8489c194263312860c7ad13492010; nproc 4; node v22.24.0
 cmd (from flyDiy/): bash ci_input/ws772/job4.sh ../ci/ws772-4 ; the whole ci/ws772-4 folder pushed
 W8: this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected); savecyc-1-6 FROZEN (SIGSTOP, no CPU, its memory held) the whole time
+end 2026-12-28T19:31:39Z; job.sh exit 0
