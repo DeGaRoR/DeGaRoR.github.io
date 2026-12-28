@@ -44,3 +44,32 @@ SOAR      PASS   441.8 s
 == line 6 start 10:43:34: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,ENGDRAWN,HEATNET,FETCHQUIET,BENCH,TOWNKIT,WHEELSIZE,FLOATS,WORLD,RWYKIT,ANIMOTION,TREES
    (WORKER-2 10:43:39: paused after line 5 for A0's release-critical t28-2n; resumes from line 6)
 == line 6 start 11:23:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,ENGDRAWN,HEATNET,FETCHQUIET,BENCH,TOWNKIT,WHEELSIZE,FLOATS,WORLD,RWYKIT,ANIMOTION,TREES
+   line 6 exit 1 11:26:33
+GATE ANIMOTION: PASS
+GATE TREES: PASS
+GATE FETCHQUIET: PASS
+GATE RWYKIT - the runway kit (WS-138)
+GATE RWYKIT: PASS
+GATE CARDFUZZ - 161 hostile files from the validated Cub
+GATE CARDFUZZ: PASS
+GATE BENCH: PASS
+GATE HEATNET: PASS
+GATE TOWNKIT: PASS
+GATE WHEELSIZE: PASS
+GATE FLOATS: PASS
+  FAIL: island: 13/31 south approach under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)
+GATE WORLD: FAIL
+GATE ENGDRAWN: PASS
+ANIMOTION PASS    15.0 s
+TREES     PASS    11.4 s
+FETCHQUIET PASS    38.2 s
+RWYKIT    PASS    15.2 s
+CARDFUZZ  PASS    53.4 s
+BENCH     PASS    34.5 s
+HEATNET   PASS     1.2 s
+TOWNKIT   PASS    31.9 s
+WHEELSIZE PASS    27.7 s
+FLOATS    PASS    23.1 s
+WORLD     FAIL    17.2 s
+ENGDRAWN  PASS    42.0 s
+== line 7 start 11:26:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FARSLOTS,FIT,LIGHT,BLDLIGHT,HYDRO,SETTLE,ANIMALS,PHONEBENCH,TECH,DRIVETRAFFIC,FLEET,GFX
