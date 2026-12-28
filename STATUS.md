@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-28T07:01:57Z
-RUNNING: idle
-QUEUE PLACES: 1 HOLD for the 08:15Z release count (A0 REDS, moved from 09:00) (A0 REDS; Assist may send a list). The OPENORDER/dartgear/na-1 remainder is already DONE (planes-dc3name-g1 01:58Z, planes-dartgear-1 02:02Z, reds-na-1 05:08Z), so after it there is nothing left to resume / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+2026-12-28T07:15:42Z
+RUNNING: c28-2 (A0 REDS, release count) since 07:15Z
+QUEUE PLACES: 1 c28-2 RUNNING since 07:16Z (A0 REDS, THE RELEASE COUNT, ceaa830eee = built f408d481e1 + ci/c28; 56 gates + DERIVED 6, ~3.2 h; alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
