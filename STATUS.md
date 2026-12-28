@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T03:03:49Z (UTC)
+- updated: 2026-12-28T03:43:21Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: steer3-1 -> steer3-base (PRIORITY, since 03:05Z), beside savecyc-1 shard 3 (since 02:45Z); then shard 4.
+- state: ALIVE. BUSY: steer3-base + steer3-1's STEERNEW re-run (PRIORITY), beside savecyc-1 shard 3 (since 02:45Z); then shard 4.
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- steer3-1 then steer3-base (from * A0 REDS, PRIORITY, green by 08:30 A0's time = 07:30Z): fresh worktrees at a6e554da1f / 5c6b4777af, bash ci/<job>/run.sh from the repo root -> claude/ci-results-steer3-1 / -steer3-base, out-<job>/ copied to ci/<job>-out/ after every gate. RUNNING since 03:05Z. Nothing skipped.
+- steer3-1 then steer3-base (from * A0 REDS, PRIORITY, green by 08:30 A0's time = 07:30Z): fresh worktrees at a6e554da1f / 5c6b4777af, bash ci/<job>/run.sh from the repo root -> claude/ci-results-steer3-1 / -steer3-base, out-<job>/ copied to ci/<job>-out/ after every gate. RUNNING since 03:02Z. Nothing skipped. steer3-1 DONE 03:38Z (07c9d1d76): COMMITHYGIENE PASS, build exit 0, JOINPARITY PASS, STEERNEW NO VERDICT ('[spawn error] ETIMEDOUT after 1800000 ms': at --jobs=1 its 4 shards run as one process; every row it printed PASS), SAVE PASS. STEERNEW re-run once (A0 default after a timeout), the only gate in its run, --jobs=1, 3 h timer copy, own fresh worktree, since 03:42Z; both runs reported on the branch. steer3-base running since 03:38Z.
 - savecyc-1 shard 3 (since 02:45Z) runs on BESIDE them, untouched: 18 cards at ~16 min a card (~5 h), so 'finish the shard, then the priority jobs' would have missed 07:30Z. The priority jobs use the 2 cores the census leaves free (7 GB memory used of 15). Shard 4 starts only after shard 3, by then long after both priority jobs.
 ## Queue (in order)
 ## Finished
