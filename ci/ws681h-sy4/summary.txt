@@ -1,8 +1,11 @@
-RUNNING ws681h-sy4 on WORKER-4, 12:49Z; run.sh's summary so far (ci/ws681h-sy4-out/summary.txt):
-RUNNING ws681h-sy4
+run.sh exit 1; its summary word for word (also ci/ws681h-sy4-out/summary.txt):
+DONE ALL PASS ws681h-sy4
 JOB ws681h-sy4
 HEAD ba2f61874efb0e138f56316581fc1d0234b08164
 node v22.23.5 nproc 4 start 2026-12-28T12:48:58Z
+end 2026-12-28T13:14:09Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+STANDYIELD | exit 0 | 1506 s | GATE STANDYIELD: PASS;GATE STANDYIELD: PASS;GATE STANDYIELD: PASS;GATE STANDYIELD: PASS;
 == FAIL rows, word for word
