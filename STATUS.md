@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T15:31:55Z (UTC)
+- updated: 2026-12-28T15:42:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: game-ws734-2 HERE
-- last progress: 15:31Z planes-dc3name-g2 DONE 6/6; game-ws734-2 running
+- running job: game-ws734-2 HERE; then seatsweep2-4
+- last progress: 15:42Z game-ws734-2 in DMGWRECKBIND
 - queue: game-ws734-2 (* A0 REDS, Game's cure: 3d6f552e82): RUNNING HERE since 15:31Z
+seatsweep2-4 (* A0 REDS, World, a reading: 0d91c8db3d, shard 4/4; ~45 min): next (waits for game-ws734-2)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
