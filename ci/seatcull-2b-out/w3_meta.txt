@@ -1,0 +1,2 @@
+17:32:55 fresh detached worktree /workspace/wt-seatcull-2b HEAD 7774bbdcb5a4d13d00251442996cf6fd8efdf84d; out: claude/ci-results-seatcull-2b, files under ci/seatcull-2b-out/
+17:32:55 cmd from the root: bash ci/seatcull-2b/run.sh "$PWD/out-seatcull-2b" (read first with gates.txt: COMMITHYGIENE, build never committed, then CABINFIRST alone --jobs=1, as skipmat-1g's run.sh word for word)
