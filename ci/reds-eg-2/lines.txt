@@ -20,3 +20,5 @@ LINE 7/21 start 18:40:17: node tools/run_gates_long.js --no-build --jobs=2 --ver
 PAUSED after line 6 of 21 (18:40:22) for A0 REDS' deform-grace7 (Deform, A0 REDS' next); resumes at line 7
 LINE 7/21 start 22:05:58: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,DESTTO,DMGFALL,DMGGLASS,DMGINST
 PAUSED: line 7 of 21 cut (22:11:47) for A0 REDS' deform-ws681a-a (NOW); it runs again from its start on resume
+LINE 7/21 start 08:02:03: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CUTFOLD,DESTTO,DMGFALL,DMGGLASS,DMGINST
+LINE 7 exit 1 | memory kills 0 | GATE lines: 9
