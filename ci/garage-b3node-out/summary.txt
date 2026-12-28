@@ -1,7 +1,8 @@
-RUNNING garage-b3node
+DONE (reds: read against master d33acdc92a's base) garage-b3node
 JOB garage-b3node
 HEAD 5012a36184f52daa2dbf164ee65b952471ef4001
 node v22.24.0 nproc 4 start 2026-12-28T03:11:38Z
+end 2026-12-28T04:00:22Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,6 +14,15 @@ UISMOKE | exit 0 | 115 s | GATE UISMOKE: PASS;
 FLOWNBAKE | exit 0 | 1 s | GATE FLOWNBAKE: PASS;
 DMGWRECK | exit 0 | 129 s | GATE DMGWRECK: PASS;
 DMGSCAR | exit 1 | 691 s | GATE DMGSCAR: FAIL (2 of 111);
+BENCH | exit 0 | 35 s | GATE BENCH: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
+== extra.log (tail 80)
+  ok   red: no split (the inside in the outside fold)
+  ok   red: only the live objects themselves, not what is under them
+  ok   red: the dial ignored
+  ok   red: the cabin folds always drawn
+  ok   red: the cabin made after the fold
+GATE CABINFOLD selftest: PASS (5/5 red)

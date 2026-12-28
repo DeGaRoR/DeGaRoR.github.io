@@ -1,0 +1,6 @@
+  ok   red: no split (the inside in the outside fold)
+  ok   red: only the live objects themselves, not what is under them
+  ok   red: the dial ignored
+  ok   red: the cabin folds always drawn
+  ok   red: the cabin made after the fold
+GATE CABINFOLD selftest: PASS (5/5 red)
