@@ -962,6 +962,10 @@ function garageInit(api) {
         // a gap counts 0.5 s at most) - a boot that holds the thread does not run it out while the answer waits to be read
         let seed = null, settled = false, claimed = false, doored = false;
         const waiters = [];
+        // the two 250 ms polls below: a setTimeout chain (every host of garage.js gives setTimeout, not all give setInterval);
+        // f() true = go on. A host whose setTimeout runs the callback AT ONCE (UISMOKE's stand-in) has no clock: the chain stops
+        // there rather than recursing
+        const every = (f, ms) => { const arm = () => { let now = true; setTimeout(() => { if (!now && f()) arm(); }, ms); now = false; }; arm(); };
         const door = s => {   // the list's door, once the boot cannot take the Cub any more
           if (claimed || doored) return;
           doored = true;
@@ -971,9 +975,7 @@ function garageInit(api) {
         const afterBoot = s => {
           const B = window.BOOT;
           if (!B || B.state === 'gone') { door(s); return; }
-          // (a setTimeout chain, not setInterval: the garage's hosts - the page, the node harnesses - all give setTimeout; UISMOKE's gives no setInterval)
-          const poll = () => { if (claimed) return; if (!window.BOOT || window.BOOT.state === 'gone') { door(s); return; } setTimeout(poll, 250); };
-          setTimeout(poll, 250);
+          every(() => { if (claimed) return false; if (!window.BOOT || window.BOOT.state === 'gone') { door(s); return false; } return true; }, 250);
         };
         const settle = s => {
           if (settled) return;
@@ -983,9 +985,8 @@ function garageInit(api) {
           if (!claimed) afterBoot(s);
         };
         let free = 0, last = Date.now();
-        const tick = () => { const now = Date.now(); free += Math.min(now - last, 500); last = now;
-          if (settled) return; if (free >= 8000) { settle(null); return; } setTimeout(tick, 250); };   // (a setTimeout chain, as afterBoot's)
-        setTimeout(tick, 250);
+        every(() => { const now = Date.now(); free += Math.min(now - last, 500); last = now;
+          if (settled) return false; if (free >= 8000) { settle(null); return false; } return true; }, 250);
         setTimeout(() => { try { planeLists().then(l => { if (settled) return; const cub = (l || []).find(p => p && p.n === 1);
           if (!cub || lsGet(WIP)) { settle(null); return; }
           if (!cub.file || cub.shape || cub.stock || cub.gen || cub.rides) { settle({ row: cub, g: null }); return; }   // (not a file row: its own door)
