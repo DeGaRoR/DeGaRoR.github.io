@@ -9,3 +9,9 @@ BUILD | exit 0
 COVERBLOCKS | exit 1 | 765 s | GATE COVERBLOCKS: FAIL (1);
 == FAIL rows, word for word
 COVERBLOCKS |   FAIL lawn: flown at 40 m/s on the ledger, the sliced cells wait no longer than the whole ones (x 1.5 + 0.5 s) and leave no nearer gap  (whole: worst wait 1629.4 ms, nearest gap 0 m; sliced: 5827.6 ms, 0 m; settled after in 99 / 129 frames; sliced cell mean 0 ms, pictures cut at 22 ms 1)
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     1.0 s
+
+== WORKER-6: run_gates' own summary row for COVERBLOCKS, word for word
+COVERBLOCKS FAIL   765.7 s
