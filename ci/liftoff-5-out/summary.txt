@@ -105,3 +105,4 @@ LIFTOFF-WALL | (1525 s) [shard 6/8]
 LIFTOFF-WALL | --- shard 7/8 (1643.2 s) ---
 LIFTOFF-WALL | (1643 s) [shard 7/8]
 LIFTOFF-WALL | LIFTOFF   FAIL  1800.2 s  [8 shards]
+TREES | exit 0 | 474 s
