@@ -14,3 +14,6 @@ COMMITHYGIENE PASS     3.0 s
 
 == WORKER-6: run_gates' own summary row for GLARESEAT, word for word
 GLARESEAT FAIL   981.9 s
+
+== WORKER-6: GLARESEAT's FAIL row, word for word (run.sh's FAIL grep wants leading blanks; this gate prints 'FAIL' at the start of the line)
+GLARESEAT | FAIL S2 the module without the rays' horizon step fails the sun rays' row (and only it) | outside 60 casts glow 0.98; seat 0 casts glow 0.00; outside again 60; glare off 0 casts; sun rays seat 0.98, glare off 1.00, outside 0.98
