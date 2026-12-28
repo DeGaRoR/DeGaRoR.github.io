@@ -1,5 +1,5 @@
 // WS-734 check (Game; run by GATE DMGWRECKBIND, tools/_dmg_wreckbind_check.js): the DMGPAGEW crash (the user's Cub, the page in node, the worker, CPU riding so the drawn positions are
-// readable), then at three moments - 1 s after the first break (moving), 5 s after (settling), 6 s into the lying - the drawn
+// readable), then at three moments, each taken PAUSED (one state; see moment below) - 1 s after the first break (moving), 5 s after (settling), 6 s into the lying - the drawn
 // positions of every mesh as the picture keeps them, against the same picture posed WHOLE (window.FLYDIY_WRECKQ = false for one
 // picture): what a queue picture keeps must be what a full re-pose would draw (max vertex gap, mm). The same gap measured
 // between two full poses in a row is the natural jitter it is compared with. Plus the profile's counts (queue pictures, kept).
@@ -39,20 +39,35 @@ const ROOT = arg('root', path.join(__dirname, '..')), OUT = arg('out'), OFF = ar
   const snap = () => { const M = FP.model(), out = []; M.grp.traverse(o => { if (o.isMesh && o.geometry && o.geometry.attributes && o.geometry.attributes.position) out.push(Float32Array.from(o.geometry.attributes.position.array)); }); return out; };
   const gap = (A, B) => { let m = 0, n = 0; for (let k = 0; k < Math.min(A.length, B.length); k++) { const a = A[k], b = B[k]; if (a.length !== b.length) { n++; continue; }
     for (let i = 0; i < a.length; i += 3) { const d = Math.hypot(a[i] - b[i], a[i + 1] - b[i + 1], a[i + 2] - b[i + 2]); if (d > m) m = d; } } return { mm: +(m * 1000).toFixed(3), sizeDiff: n, meshes: A.length }; };
+  // (28 Dec, the gate's first cloud run: +1 s 266 mm kept against 245 mm whole) A, B and C were three pictures of a wreck still
+  // tumbling, so each gap was one picture of the wreck's MOTION (~245 mm at +1 s) and the two gaps differed by the change in that
+  // motion, not by anything the queue kept. THE MOMENT IS NOW TAKEN PAUSED (the game's own Pause: the worker's clock stops,
+  // SIMW.idle, and the pose still runs every picture), so A, B and C are pictures of ONE state: the queue pictures run on it
+  // (poseModel's still), A is what they kept, B and C are two whole re-poses of the same state. Kept = whole is cure A's claim;
+  // whole vs whole is ~0. queued = the queue pictures seen in the pause (0: that moment proved nothing, said so in the gate)
+  const bP = W.document.getElementById('bPause');
   const moment = async name => {
-    const pr0 = W.FLYDIY_DMG_PROF ? W.FLYDIY_DMG_PROF() : null;
+    bP.click(); await P.frames(2);
+    if (W.FLYDIY_DMG_PROF) W.FLYDIY_DMG_PROF(true);
+    await P.frames(6);
+    const pr0 = W.FLYDIY_DMG_PROF ? W.FLYDIY_DMG_PROF() : null, tM = sim.t;
     const A = snap(); const was = W.FLYDIY_WRECKQ; W.FLYDIY_WRECKQ = false; await P.frames(1); const B = snap(); await P.frames(1); const C = snap(); W.FLYDIY_WRECKQ = was;
-    R.moments.push({ name, t: +(sim.t - tA).toFixed(2), keptVsWhole: gap(A, B), wholeVsWhole: gap(B, C), prof: pr0 && { still: pr0.still, why: pr0.why, rested: pr0.rested, frames: pr0.frames, bind: pr0.bind } });
+    const held = sim.t === tM;
+    bP.click(); await P.frames(1);
+    R.moments.push({ name, t: +(tM - tA).toFixed(2), held, queued: pr0 && pr0.still ? pr0.still.queue | 0 : null, kept: pr0 && pr0.still ? pr0.still.kept | 0 : null,
+      keptVsWhole: gap(A, B), wholeVsWhole: gap(B, C), prof: pr0 && { still: pr0.still, why: pr0.why, rested: pr0.rested, frames: pr0.frames, bind: pr0.bind } });
     if (W.FLYDIY_DMG_PROF) W.FLYDIY_DMG_PROF(true);
   };
   const tA = sim.t; let firstT = null; if (W.FLYDIY_DMG_PROF) W.FLYDIY_DMG_PROF(true);
   const want = [1, 5, 11]; let wi = 0;
-  for (let f = 0; f < 60 * 30 && wi < want.length; f++) {
+  // (28 Dec: the cloud worker reached +5 s and not +11 s in 1800 pictures - its sim time a picture is shorter) 5400 pictures, the end said
+  let f = 0; const w0 = Date.now();   // ...and at most 480 s of wall after the crash is set (the gate's wall is 900 s a shard)
+  for (; f < 60 * 90 && wi < want.length && Date.now() - w0 < 480000; f++) {
     await P.frames(1);
     const DS = W.FLYDIY_DMG_STATE ? W.FLYDIY_DMG_STATE() : null; if (firstT == null && DS && DS.br && DS.br.length) firstT = sim.t;
     if (firstT != null && sim.t - firstT >= want[wi]) { await moment('+' + want[wi] + ' s'); wi++; }
   }
-  R.firstT = firstT == null ? null : +(firstT - tA).toFixed(2);
+  R.firstT = firstT == null ? null : +(firstT - tA).toFixed(2); R.pictures = f; R.simEnd = +(sim.t - tA).toFixed(2); R.wallS = Math.round((Date.now() - w0) / 1000);
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
   fs.writeFileSync(OUT, JSON.stringify(R, null, 1)); P.close(); process.exit(0);
 })().catch(e => { try { fs.writeFileSync(OUT, JSON.stringify({ fatal: String(e && e.stack || e) })); } catch (e2) {} process.exit(1); });
