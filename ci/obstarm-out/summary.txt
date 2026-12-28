@@ -3,3 +3,5 @@ A hash lines: 2
 A build exit 0
 B hash lines: 2
 B build exit 0
+C hash lines: 2
+C build exit 0
