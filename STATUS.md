@@ -1,5 +1,5 @@
 # WORKER-4 status
-2026-12-28T19:51:13Z
+2026-12-28T19:51:20Z
 RUNNING: liftoff-13s-b (A0 REDS) since 19:51Z
 QUEUE PLACES: 1 liftoff-13s-b RUNNING (A0 REDS, LIFTOFF shards 6-11 of 24, 3c0b662bb1, ~1-1.3 h, alone) / 2 liftoff-13p (A0 REDS, same worktree, ~5 min) / 3 drawcensus-1b (A0 REDS, f7e8caf071; tree 1's ref not on origin yet) / 4 rwycone-1 (A0 REDS, f9d3d36352, ~3 min) / 5 PARKED reds-c2-4 / 6 PARKED planes-ws657-g2 ARCHETYPES rerun / 7 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
