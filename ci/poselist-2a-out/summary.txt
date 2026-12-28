@@ -1,0 +1,7 @@
+RUNNING poselist-1a
+JOB poselist-1a
+HEAD b7f97e59814c16be2cac70b86d64f1057b1d8441
+node v22.23.5 nproc 4 start 2026-12-28T23:01:53Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
