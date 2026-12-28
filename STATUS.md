@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T19:34:26Z
+2026-12-28T19:34:51Z
 RUNNING: idle
-QUEUE PLACES: 1 deform-restcareful RUNNING since 19:28Z (A0 REDS, Deform, da39241f79, node, ~15 min, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 HOLD: idle, waiting for a job from A0 REDS / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- reds-grace-cure STOPPED 21:25Z (A0 REDS: tree frozen; 6b40e62f1): STANDYIELD 4 shards FAIL (2/3/3/1); the 20 Deform gates NO VERDICT (STOPPED at 9/22 jobs)
 - reds-rr-1 DROPPED 21:26Z (A0 REDS: replaced by reds-rrf-1); never started
 reds-rrf-1 DONE 01:21Z (0407a650c8): PASS 52 / FAIL 9 / NO VERDICT 0
 noseleg-flown-1 DONE 06:02Z (31719c4e46): DONE-SUM; stol all ok on pre/fix/cowl; cherokee cowl FAIL ground-loop
@@ -56,3 +55,4 @@ mw4-d DONE 17:44Z (A0 REDS, tonight's test tree, deadline 18:05Z): DONE ALL PASS
 deform-perfrest-b2 DONE 19:03Z (A0 REDS, Deform; rerun from its start after mw4-d): DONE ALL PASS (COMMITHYGIENE, build, SIMWORKER-EDGES 1777 s, -PAGE, -PLACE, -FLOAT) (59b2cecb5a)
 deform-quietcut DONE 19:19Z (A0 REDS, Deform): DONE; builds 0/0, quietcut rc 0, 12 rows (ea597ee863)
 drawcensus-1 DONE 19:27Z (A0 REDS, top priority): CHECK 0; live exit 0 DRAWCENSUS_OK; tree1 and tree1-nomirror exit 1 (3959b95e17 not on origin)
+deform-restcareful DONE 19:34Z (A0 REDS, Deform): DONE; RESTCAREFUL PASS, COMMITHYGIENE PASS, eqv dive 3 of 3 IDENTICAL (685219ed9c)
