@@ -1,0 +1,8 @@
+  BAD C172 w8 x4: [-hdg (down 0.0 %)] stol k 1.1 Vr 24 | off at 24.9 m/s (1.14 Vs) in 297 m, 15 m in 520 m | PUTDOWN | FALL {"t":15.5,"h":18.1,"by":0.3} | LEVEL {"t":15.4,"h":18.1} | over the tops: record 1.6 m (at 313), canopy map 1.6 m (at 313) | stol-takeoff: short-field take-off: the normal run (453 m at 1.25 Vs) does not fit the 304 m it may use - full flap, full power on the brakes, off at 24.0 m/s (1.1 Vs), 270 m of run
+  BAD Beaver tw_ski x4: [-hdg (down 6.7 %)] normal k 1.25 Vr 32.9 | off at 28.7 m/s (1.09 Vs) in 139 m, 15 m in 656 m | CROSSWIND | FALL {"t":3.7,"h":-14.9,"by":0.31} | over the tops: record 2.1 m (at 257), canopy map 2.1 m (at 257)
+  FAIL C172 w8 x4: B. the height fell 0.3 m at 18.1 m, 15.5 s after the lift-off
+  FAIL C172 w8 x4: C. levelled off at 18.1 m, 15.4 s after the lift-off (under 0.5 m in 4 s)
+  FAIL Beaver tw_ski x4: B. the height fell 0.31 m at -14.9 m, 3.7 s after the lift-off
+(408 s) [shard 5/24]
+GATE LIFTOFF: FAIL (3)
+SHARD 5/24: 8 of 191 heavy jobs
