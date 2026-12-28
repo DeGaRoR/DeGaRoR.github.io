@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T11:42:06Z (UTC)
+- updated: 2026-12-28T14:31:27Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: savecyc-1 shard 3 (resumed), then shard 4. Free for a priority job (savecyc pauses on REDS's word).
+- state: ALIVE. BUSY: savecyc-1-3 sub-shard 33/36, then shard 4. Free for a priority job (savecyc pauses on REDS's word).
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,7 +64,8 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e, RESUMED 11:4xZ from their top (the census cannot resume a part-done shard) -> claude/ci-results-savecyc-1-3 / -4; the paused attempt kept as *_paused1 / res_paused1/. ~5 h a shard.
+- savecyc-1-3: the full re-run STOPPED 14:30:08Z (REDS: replaced by a sub-shard) at 8 of 18 cards, pushed (626082e22) as res_rerun2/. Now the missing card: sub-shard 33 of 36 on 3a17143c9e, fresh worktree, since 14:31:06Z (~35 min) -> ci/savecyc-1-3/sub_33of36/; then summary.txt = the paused run's 17 cards + the sub-shard's card.
+- then savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4.
 ## Queue (in order)
 - (empty)
 
