@@ -50,3 +50,7 @@ DMGHEAL   PASS   651.4 s
 GATE WATERDAMP: PASS
 WATERDAMP PASS   154.4 s
 == line 12 start 09:58:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS
+   line 12 exit 0 09:59:28
+GATE DMGMEMBERS: PASS
+DMGMEMBERS PASS    42.8 s
+== line 13 start 09:59:28: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEHIDDEN,RODROW,WETFX-PAGE,PREMRASTER,ENGCONFIG,WILGAGEAR,HANDLE,TAILSKIN,COCKPITCTL,FLOATKIT,LIVERYSET,BRAKEDRAW
