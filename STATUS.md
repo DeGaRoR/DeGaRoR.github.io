@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T18:58:58Z (UTC)
+- updated: 2026-12-28T18:59:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING for World-rocks' job
-- last progress: 2026-12-28T18:58:58Z mw4-b DONE ALL PASS (18:50Z, past 18:05Z); grassfoot-1 DONE (COVER FAIL 1: row 21b); holding
+- running: bootlift-hard-1 (alone)
+- last progress: 2026-12-28T18:59:27Z bootlift-hard-1 starts
 
 ## Queue (in order)
-HOLDING for World-rocks' job (since 18:58Z 28 Dec); STANDING BY for A0.
+RUNNING: bootlift-hard-1 (1942e0e9b, COMMITHYGIENE + build + BOOTLIFT alone, ~25-50 min) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1, grassfoot-1 already DONE.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
