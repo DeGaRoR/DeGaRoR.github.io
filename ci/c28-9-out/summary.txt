@@ -114,3 +114,7 @@ WORLDRAIL PASS       1 PASS;
 == DERIVED, a row per aeroplane
 list:26 PASS
 REDS C28 9 DONE 12:00:18: PASS 26 / FAIL 1 / NO VERDICT 1 (run_gates gates; DERIVED rows above)
+== WORKER-5: lone reruns (A0: a gate killed for memory or with no GATE line, once more ALONE --jobs=1): SIMWORKER-PAGE
+   rerun SIMWORKER-PAGE STOPPED at 12:00:54Z on A0 REDS' stop order (no verdict; its partial log rerun_SIMWORKER-PAGE.log kept)
+== WORKER-5: A0 REDS' order (sent while lines 8 and 9 were already running): STOP after line 7, lines 8-9 -> W6 as c28-9b. The order arrived after line 8 (exit 0 11:54:49) and line 9 (exit 0 12:00:14) had finished; their logs and GATE lines above are real runs here, kept as data (all PASS: 11 gates + DERIVED list:26). Line 3 SIMWORKER-PAGE has NO VERDICT here (stopped mid-run for the urgent jobs; its lone rerun stopped on this order).
+DONE c28-9 (lines 8-9 -> c28-9b)

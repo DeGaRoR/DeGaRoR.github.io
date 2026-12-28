@@ -1,5 +1,5 @@
 JOB c28-9 (* A0 REDS: the release count, a half list); out claude/ci-results-c28-9, ci/c28-9-out/
-start 2026-12-28T08:50:4xZ; RUNNING
+start 2026-12-28T08:50:4xZ; end 2026-12-28T12:00:54Z (stopped on A0 REDS' order)
 fresh detached worktree at ceaa830eee250bc9becf5ee087a382df5bc9b4d5 (claude/ci/c28 = the release's BUILT tree f408d481e1 + ci/c28/), HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5; from its root: bash ci/c28/run.sh 9 $PWD/out-c28-9 (never build.js, nothing committed under flyDiy/)
 history: lines 1-2 under run.sh from 08:51Z; PAUSED ~09:05Z in line 3 (SIMWORKER-PAGE, stopped mid-run) for the urgent dragdoor-1 and doors-2; RESUMED 09:57Z with START=4 on A0 REDS' order; line 3 never finished here (its partial logs not kept) - it gets the lone rerun at the end
 REORDER (A0 REDS ~10:55Z): line 4 ended under run.sh, then run.sh was stopped before line 5 (any line-5 start it wrote removed); WORKER-5 ran lines 6, 5, 7, 8, 9 in that order with run.sh's own per-line block (same logs, same summary lines, same grep), then run.sh's tail with START=99 (every line skipped: its per-gate rows and its DONE line)
