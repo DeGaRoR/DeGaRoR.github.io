@@ -1,1 +1,9 @@
-RUNNING water-wsmp-1n: started 2026-12-28T17:01:18Z on WORKER-7 (COMMITHYGIENE, build, then WATER, MIRROWN, HULLOVER, LAKEBED, MATONCE one at a time; this file is replaced by run.sh's summary after the first gate)
+RUNNING water-wsmp-1n
+JOB water-wsmp-1n
+HEAD e5188bb39a14f8d162f0c773d72fc2f83c139422
+node v22.24.0 nproc 4 start 2026-12-28T17:01:20Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+WATER | exit 0 | 7 s | GATE WATER: PASS;
+== FAIL rows, word for word
