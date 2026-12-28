@@ -1,6 +1,6 @@
-2026-12-28T14:48:37Z
-RUNNING: nothing - IDLE, ready (4 CPUs, 15 GB, no swap; node v22.23.5)
-QUEUE PLACES: (empty)
+2026-12-28T14:54:26Z
+RUNNING: meshpool-5 since 14:5xZ 28 Dec (* A0 REDS for World-rocks, round 5; 82c80edf67 claude/ci/meshpool-5; COMMITHYGIENE, build, COVERBLOCKS alone; ci/meshpool-5-out/) | next: nothing (a release job from A0 goes first) | DONE: polefar-2n 86f4eb163 (BUILT PASS, SCENERYED FAIL (1): the '! 15 the shipped record is the save entry by entry (held back: ...)' row, PREMISES PASS), seatcull-1j 095021b49 (JOINPARITY 1 FAIL; CABINFAR, GAUGECULL, GLARESEAT PASS), seatcull-d5 0a60fd8d2 (ALL PASS), eyeseat-1 158893bb9, glare2-c 25a903791, c28-9c fb6a44bec, c28-9 d8226637d | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 meshpool-5 (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
