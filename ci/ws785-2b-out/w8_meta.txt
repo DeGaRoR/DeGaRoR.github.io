@@ -3,3 +3,4 @@ start 2026-12-28T19:17:44Z; ref claude/ci/ws785-2b 8ddd6725e91c56b73b3e3e6d54586
 cmd (worktree root): bash ci/ws785-2b/run.sh "$PWD/out-ws785-2b"
 the owner's candidate 3; W8's clone is not shallow (git rev-parse --is-shallow-repository = false), so the full history COMMITHYGIENE reads is there
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU) the whole time
+STOPPED 2026-12-28T19:22:39Z for ws772-4, ws808-programs-b4, -b2 (A0); rerun from the start after

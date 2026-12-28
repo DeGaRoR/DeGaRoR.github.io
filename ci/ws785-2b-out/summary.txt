@@ -1,7 +1,1 @@
-RUNNING ws785-2b
-JOB ws785-2b
-HEAD 8ddd6725e91c56b73b3e3e6d5458654602d40f29
-node v22.24.0 nproc 4 start 2026-12-28T19:17:46Z
-== verdicts
-COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
-== FAIL rows, word for word
+STOPPED ws785-2b (WORKER-8) at 19:22Z on A0's word: ws772-4 and the two ws808-programs jobs go before it (A0's message came after it had started: COMMITHYGIENE PASS and the build done, LINEUP in progress). It will be RERUN FROM THE START after them, on this branch.
