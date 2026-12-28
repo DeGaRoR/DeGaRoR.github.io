@@ -1,0 +1,1 @@
+RUNNING mw4-a: started 2026-12-28T17:29:17Z on WORKER-7 (COMMITHYGIENE, build, then WALKSKIP, HULLOVER, WATER, DRYHULL, MIRROWN one at a time, then extra.sh (WALKSKIP selftest); this file is replaced by run.sh's summary after the first gate)
