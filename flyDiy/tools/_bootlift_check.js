@@ -117,7 +117,13 @@ async function child(which) {
     // runs ~8 s past it, so "elapsed + 0.5 s" stayed at 1.5 s and the last resort (7.5 s) still lifted it. HARD is now 3 s: past at
     // a look while the chain still lands steps (3 s < 8 s: the looks row still proves the rule is read), the last resort at 15 s,
     // near twice the chain. The verdict prints the margin, and a chain within 80 % of the last resort is called out by name
-    const HARD = Math.max(3000, Math.ceil(at) + 500); out.looks = 0; out.timing = { atWorldMs: Math.round(at), hardMs: HARD, lastResortMs: 5 * HARD };
+    // WS-790 CURE (REDS 28 Dec: a re-aim only if DERIVED from the bound in the code, never a literal). bootlift-settle's reading:
+    // under this row the chain stands on 'settle' (worldAtRest), which rests in the node page after ~19 s (geo + lod streaming) -
+    // past the last resort of a 3-s timeout (15 s), inside settle's own bound. The last resort (5 x HARD) is now set past the
+    // bound app.js declares (FLYDIY_SETTLE_BOUND.ms) plus where the boot stands at 'world' plus 10 s for the steps after it;
+    // the looks row still asks for a look past HARD while the chain moves. No bound in the page = red (nothing to derive from)
+    const SB = W.FLYDIY_SETTLE_BOUND; out.bound = SB ? { ms: SB.ms, updates: SB.updates } : null;
+    const HARD = SB && SB.ms > 0 ? Math.max(3000, Math.ceil((at + SB.ms + 10000) / 5)) : 3000; out.looks = 0; out.timing = { atWorldMs: Math.round(at), hardMs: HARD, lastResortMs: 5 * HARD };
     let armed = W.BOOT ? W.BOOT._watchArmed : 0;
     if (W.BOOT && W.BOOT.opt) W.BOOT.opt.hard = HARD;
     await P.until(() => {
@@ -214,6 +220,7 @@ function verdict(r) {
     ok(d.restored, 'diag: the graphics put back exactly as they were');
   }
   if (r.which === 'hard') {
+    ok(!!r.bound, 'hard: the page declares settle\'s bound (FLYDIY_SETTLE_BOUND: ' + JSON.stringify(r.bound) + ') - the timeout is derived from it');
     ok(r.end.state === 'gone' && r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)), 'hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ' + JSON.stringify(r.end.fails) + ', ' + r.end.vS + ' virtual s; ' + JSON.stringify(Object.assign({}, r.timing || {}, { endMs: r.end.endMs })) + ')');
     if (!(r.end.ready && !r.end.fails.some(f => /hard timeout/.test(f)))) { console.log('  TRACE  hard: the looks ' + JSON.stringify(r.trace || []).slice(0, 1500));
       console.log('  TRACE  hard: the boot log tail ' + JSON.stringify(r.log || []).slice(0, 1500)); }
