@@ -1,1 +1,7 @@
-RUNNING since 2026-12-28T13:07:55Z (WORKER-5)
+RUNNING seatcull-d5
+JOB seatcull-d5
+HEAD 2903272ee845ffd31a895b0949b26c09b7d6d5f8
+node v22.23.5 nproc 4 start 2026-12-28T13:08:34Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
