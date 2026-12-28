@@ -1,12 +1,9 @@
 job ws734-off-c
 ref 31c40997698bdadc5e60907bd91158597997a9b3 -> 31c40997698bdadc5e60907bd91158597997a9b3
-start 2026-12-28T10:21:05Z
+start 2026-12-28T19:24:31Z
 nproc 4
 build 0
 cwd /workspace/wt-job-ws734-off-c
 cmd:
 W=$PWD; ID=ws734-off-c; O=$W/ci/$ID; X=$W/out-$ID; C=$W/ci/$ID-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/ws734-tip-1 31c409976, bash ci/$ID/run.sh \"$X\" as written, from the repo root, alone (one lane); out-$ID/ copied to ci/$ID-out/ (PNGs and JSONs included) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/$ID/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(cat $X/verdicts.txt 2>/dev/null | wc -l); if [ "$M" -gt "$N" ]; then N=$M; rsync -a --delete $X/ $C/ 2>/dev/null || { rm -rf $C; cp -a $X $C; }; git add -f ci/$ID-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; rm -rf $C; cp -a $X $C; git add -f ci/$ID-out; git status --short | grep -vE "^\?\?|^A " | head -5
 HEADCHECK git rev-parse HEAD = 31c40997698bdadc5e60907bd91158597997a9b3 = the job's ref 31c40997698bdadc5e60907bd91158597997a9b3
-resumed 2026-12-28T10:30:49Z (container restart)
-HEADCHECK after the restart: HEAD 16e0810ee866b9122babcd5572b3519e339509cb is this job's own result commits on top of the ref 31c40997698bdadc5e60907bd91158597997a9b3 (only ci/ differs; the code is exactly the ref)
-end 2026-12-28T10:47:02Z
