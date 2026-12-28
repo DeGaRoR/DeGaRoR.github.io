@@ -1,9 +1,12 @@
-RUNNING steer3-1
+DONE (reds: read against master d33acdc92a's base) steer3-1
 JOB steer3-1
 HEAD a6e554da1f2d4676a4a0826f27ce3ee32d8717cd
 node v22.24.0 nproc 4 start 2026-12-28T03:02:56Z
+end 2026-12-28T03:38:35Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 JOINPARITY | exit 0 | 329 s | GATE JOINPARITY: PASS;
+STEERNEW | exit 1 | 1800 s | NO VERDICT
+SAVE | exit 0 | 2 s | GATE SAVE: PASS;
 == FAIL rows, word for word
