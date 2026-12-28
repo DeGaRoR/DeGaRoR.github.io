@@ -11,3 +11,4 @@ FROZEN 2026-12-28T19:01:39Z (SIGSTOP) for ws785-5, ws772-3, ws785-2b (A0); resum
 still FROZEN 2026-12-28T19:23:15Z for ws772-4, ws808-programs-b4, -b2, ws785-2b (A0)
 still FROZEN 2026-12-28T19:48:09Z for ws772-5, ws785-7, liftoff-9s-c, ws785-2b (A0)
 RESUMED 2026-12-28T21:06:23Z (SIGCONT) after liftoff-13s-c, to finish first (A0's order of 20:1xZ)
+end 2026-12-28T23:02:31Z
