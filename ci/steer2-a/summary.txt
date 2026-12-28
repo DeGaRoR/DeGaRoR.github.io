@@ -1,4 +1,4 @@
-RUNNING steer2-a
+DONE steer2-a
 HEAD A  e794746babfa5c2f2dcdc1a4ec8e3b4f420ab020
 HEAD A2 c70926e36865f5f4ed4393fc841a8b03f01aaabb   (L6 only)
 HEAD B  d33acdc92add8539aa7f694afcf668b2d31b4bf0

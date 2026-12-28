@@ -1,5 +1,5 @@
 JOB steer2-a (* Pilot's steering via * A0 REDS, A0 priority); out claude/ci-results-steer2-a
-start 2026-12-27T21:50:50Z; RUNNING
+start 2026-12-27T21:50:50Z; end 2026-12-28T02:59:50Z
 tree A: fresh detached worktree at e794746babfa5c2f2dcdc1a4ec8e3b4f420ab020 (claude/pilot-steer-2, L1-L5); tree A2: fresh detached worktree at c70926e36865f5f4ed4393fc841a8b03f01aaabb (claude/pilot-steer-2 moved: L6 only, built - l6_build_A2.log); tree B: master d33acdc92add8539aa7f694afcf668b2d31b4bf0; HEADs checked
 L1 (A/flyDiy) node tools/build.js; L2 (B/flyDiy) node tools/build.js; never committed
 from A/flyDiy: L3 node tools/_steer_ident.js --a=$A/flyDiy --b=$B/flyDiy --tier=core --ids=PILOT,PILOTCANFLY,TAKEOFF,TAXICLEAR,LINEUP,TAILWHEEL,UNIFY,SKIS,STAND,STEERNEW --jobs=2 --out=$R/raw_a1 (l3.log)
