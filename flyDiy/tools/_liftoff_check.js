@@ -25,12 +25,17 @@
 //   node tools/_liftoff_check.js --show       -> one line a flight
 //   node tools/_liftoff_check.js --compare    -> + the old law's flight on each line (twice the time)
 //   node tools/_liftoff_check.js --selftest   -> the old law on the C172 at w9 must fail A, B or C (the detector sees the push)
+//   node tools/_liftoff_check.js --mine       -> the C172 at the mine light / as saved / full, the plan's numbers
+//   --drawn=<file> (tools/_liftoff_trees.js) the CG over the game's drawn trees too; --strip=a,b --plane=A,B a part of the fleet (no --shard)
+//   Ardent (mt_strip) is flown both ways: 'mt_strip>up' and '>down'
 //   --shard=i/N: run_gates' shards, one aeroplane's flights round-robin
 'use strict';
 const fs = require('fs'), path = require('path');
 const T = __dirname, FD = path.join(T, '..');
 const C = require(path.join(T, 'flight_core.js')), IN = require(path.join(T, 'island_node.js')), LB = require(path.join(T, '_load_build.js'));
 const SHD = require(path.join(T, '_shard.js'));
+const argOf = k => { const a = process.argv.find(q => q.startsWith('--' + k + '=')); return a ? a.slice(k.length + 3).split(',') : null; };
+const ONLY_S = argOf('strip'), ONLY_P = argOf('plane');   // e.g. --strip=w14 --plane=C172,DC-3
 const SHOW = process.argv.includes('--show'), SELF = process.argv.includes('--selftest'), CMP = process.argv.includes('--compare');
 const t0 = Date.now();
 
@@ -41,8 +46,20 @@ const PLANES = [
   ['STOL Cub', 'builds/candidates/stol_cub_showcase.json']];
 // (A0 28 Dec, the user's airstrip test: the mine (the C172 aborted), Hiking Strip w8 (the same), Forest Air Club w14 ("the trickiest: trees
 // almost everywhere") and tw_ski - first in the table; flown by the C172 and the heavier planes, every strip below by the whole fleet)
-const HARD = new Set(['w8', 'w14', 'tw_ski']), HEAVY = new Set(['C172', 'PC-6', 'Beaver', 'Twin Otter', 'DC-3']);   // (the mine: the whole fleet)
-const STRIPS = ['mn_strip', 'w8', 'w14', 'tw_ski', 'HOME', 'w9', 'w20', 'w15', 'w4'];
+// (...and Ardent Altiport, mt_strip - the C172 gave up there uphill: flown BOTH WAYS, 'mt_strip>up' / '>down' (the gate's own choice of
+// the way - the altiport's landHdg set for the flight, restored after; the slope is in the run model as it is). The table's order:
+// the mine, Hiking Strip, Ardent, Forest Air Club, Skyline)
+const HARD = new Set(['w8', 'mt_strip>up', 'mt_strip>down', 'w14', 'tw_ski']), HEAVY = new Set(['C172', 'PC-6', 'Beaver', 'Twin Otter', 'DC-3']);   // (the mine: the whole fleet)
+const STRIPS = ['mn_strip', 'w8', 'mt_strip>up', 'mt_strip>down', 'w14', 'tw_ski', 'HOME', 'w9', 'w20', 'w15', 'w4'];
+// --drawn=<file> (tools/_liftoff_trees.js: the trees the game draws under a strip's climb-outs, TREE_FILL.census): the CG's least height
+// over any of them within 15 m, on every flight from that strip (A0 28 Dec: Forest Air Club, the C172 and a heavier plane)
+const DRAWN = (() => { const a = process.argv.find(q => q.startsWith('--drawn=')); if (!a) return null;
+  const J = JSON.parse(fs.readFileSync(a.slice(8), 'utf8')), G = new Map();
+  for (const t of J.trees) { const k = Math.floor(t[0] / 10) + ',' + Math.floor(t[1] / 10); let L = G.get(k); if (!L) G.set(k, L = []); L.push(t); }
+  return { id: J.id, n: J.n, nRec: J.nRec || 0, G }; })();
+const drawnTop = (x, z, r) => { let top = -Infinity, at = null; const i0 = Math.floor((x - r) / 10), i1 = Math.floor((x + r) / 10), j0 = Math.floor((z - r) / 10), j1 = Math.floor((z + r) / 10);
+  for (let i = i0; i <= i1; i++) for (let j = j0; j <= j1; j++) for (const t of (DRAWN.G.get(i + ',' + j) || [])) if (Math.hypot(t[0] - x, t[1] - z) <= r && t[2] > top) { top = t[2]; at = t; }
+  return { top, at }; };
 const LONG = new Set(['HOME', 'w9', 'w20']);
 const WINDS = [['calm', 0], ['x4', 4]];
 const POH15 = { C172: 514 };   // the C172S POH's take-off distance over 50 ft (A0 22 Nov: GATE TAKEOFF's 794 m against it)
@@ -54,9 +71,17 @@ const defOf = (f, patch) => { const key = f + (patch ? '#' + patch.name : ''); i
 function fly(card, id, wind, old, patch) {
   const prev = process.env.FLYDIY_LIFTOFF;
   if (old) process.env.FLYDIY_LIFTOFF = 'old'; else delete process.env.FLYDIY_LIFTOFF;
+  const [aid, way] = id.split('>');
+  const a = W.aerodromes.find(q => q.id === aid);
+  const keepA = a ? { altiport: a.altiport, landHdg: a.landHdg } : null;
   try {
-    const a = W.aerodromes.find(q => q.id === id);
-    if (!a) return { err: 'no aerodrome ' + id };
+    if (!a) return { err: 'no aerodrome ' + aid };
+    if (way) {
+      // the way asked: the take-off goes -landHdg (43_pilot GTRAM: an altiport is left the way it is not landed); +hdg's end lower = downhill along +hdg
+      const e1 = W.terrainH(a.x + Math.cos(a.hdg) * a.len / 2, a.z + Math.sin(a.hdg) * a.len / 2), e0 = W.terrainH(a.x - Math.cos(a.hdg) * a.len / 2, a.z - Math.sin(a.hdg) * a.len / 2);
+      const alongPlus = (way === 'down') === (e1 < e0);
+      a.altiport = true; a.landHdg = alongPlus ? a.hdg + Math.PI : a.hdg;
+    }
     const ux = Math.cos(a.hdg), uz = Math.sin(a.hdg);
     W.setWeather({ wind: { base: [-uz * wind, 0, ux * wind], gust: wind ? 1 : 0, refH: 10 } });
     const def = defOf(card, patch), site = C.siteOf(a.id);
@@ -69,7 +94,7 @@ function fly(card, id, wind, old, patch) {
     C.placeAtLineup(sim, a, pose, W, def.refs);
     ap = C.makePilot(sim, def, W, {}); ap.setRoute(a, a); ap.departFrom(a, a, site, { atHold: pose });
     const tx = Math.cos(pose.hdg), tz = Math.sin(pose.hdg);
-    let trC = null, tmC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
+    let trC = null, tmC = null, tdC = null, p0 = null, h0 = null, lift = null, off = false, touch = null, peak = -Infinity, fall = null, d15 = null, lvl = null, end = null;
     const hist = [];
     for (let s = 0; s < 150 * 60; s++) {
       ap.update(1 / 60); sim.step(1 / 60);
@@ -90,6 +115,8 @@ function fly(card, id, wind, old, patch) {
           const r0 = c[1] - C.VPROFILE.topAt(W, c[0], c[2], 15, false), r1 = c[1] - C.VPROFILE.topAt(W, c[0], c[2], 15, true);
           if (!trC || r0 < trC.m) trC = { m: +r0.toFixed(1), at: Math.round(al) };
           if (!tmC || r1 < tmC.m) tmC = { m: +r1.toFixed(1), at: Math.round(al) };
+          if (DRAWN && DRAWN.id === aid) { const q = drawnTop(c[0], c[2], 15);
+            if (q.at && (!tdC || c[1] - q.top < tdC.m)) tdC = { m: +(c[1] - q.top).toFixed(1), at: Math.round(al), tree: q.at.slice(0, 2), h: +(q.top - W.terrainH(q.at[0], q.at[1])).toFixed(1), rec: q.at[3] === 'rec' }; }
         }
         hist.push([t, c[1]]);
         if (c[1] - h0 >= 15) {
@@ -98,21 +125,24 @@ function fly(card, id, wind, old, patch) {
         }
       }
       if (lift && ap.phase !== 'LIFTOFF' && ap.phase !== 'CLIMB') { end = ap.phase; break; }
-      const crashed = !!(sim.damage && sim.damage().crashed);   // (the damage model's own word, GATE DESTTO's)
+      // (the damage model's word: crashed (GATE DESTTO's), or ANY member broken - a branch through a wing counts, REDS 28 Dec)
+      const dmS = sim.damage ? sim.damage() : null, crashed = !!(dmS && (dmS.crashed || dmS.breaks > 0 || (dmS.broken && dmS.broken.length > 0)));
       if (ap.phase === 'STOPPED' || ap.phase === 'ABORT' || crashed) { end = crashed ? 'BROKEN' : ap.phase; break; }
     }
     const dep = ap.report.dep || {}, P = dep.plan || {};
     const vsF = P.mode === 'stol' || P.mode === 'refuse' ? P.vsStol : P.vsTO;
     const said = (ap.report.verdicts || []).filter(q => /declined|rejected|stol-takeoff/.test(q.code)).map(q => q.code + ': ' + (q.text || q.msg || '')).slice(0, 2);
-    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC };
-  } finally { if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
+    return { mode: P.mode || dep.technique, k: dep.k, vr: dep.vr, vsF, lift, touch, fall, lvl, d15, end: end || ap.phase, outcome: ap.report.outcome, said, plan: P, mass: Math.round(sim.totalM), how: pose.how, trC, tmC, tdC };
+  } finally { if (a && keepA) { if (keepA.altiport === undefined) delete a.altiport; else a.altiport = keepA.altiport; if (keepA.landHdg === undefined) delete a.landHdg; else a.landHdg = keepA.landHdg; }
+    if (prev == null) delete process.env.FLYDIY_LIFTOFF; else process.env.FLYDIY_LIFTOFF = prev; W.setWeather({ wind: { base: [0, 0, 0], gust: 0, refH: 10 } }); }
 }
 
 const fails = [];
 const line = (r) => r.err ? r.err : (r.mode || '-') + (r.k ? ' k ' + r.k : '') + (r.vr ? ' Vr ' + r.vr : '') +
   (r.lift ? ' | off at ' + r.lift.V.toFixed(1) + ' m/s' + (r.vsF ? ' (' + (r.lift.V / r.vsF).toFixed(2) + ' Vs)' : '') + ' in ' + Math.round(r.lift.al) + ' m, 15 m in ' + (r.d15 != null ? Math.round(r.d15) + ' m' : '-') : ' | not airborne') +
   ' | ' + r.end + (r.outcome ? ' (' + r.outcome + ')' : '') + (r.touch ? ' | TOUCH ' + JSON.stringify(r.touch) : '') + (r.fall ? ' | FALL ' + JSON.stringify(r.fall) : '') + (r.lvl ? ' | LEVEL ' + JSON.stringify(r.lvl) : '') +
-  (r.trC ? ' | over the tops: record ' + r.trC.m + ' m (at ' + r.trC.at + '), canopy map ' + r.tmC.m + ' m (at ' + r.tmC.at + ')' : '');
+  (r.trC ? ' | over the tops: record ' + r.trC.m + ' m (at ' + r.trC.at + '), canopy map ' + r.tmC.m + ' m (at ' + r.tmC.at + ')' : '') +
+  (r.tdC ? ', DRAWN TREES ' + r.tdC.m + ' m (at ' + r.tdC.at + ', a ' + r.tdC.h + ' m ' + (r.tdC.rec ? 'record' : 'drawn') + ' tree at ' + r.tdC.tree.join(',') + ')' : '');
 
 // --mine (A0 28 Dec, not a gate row): the C172 at the mine strip (mn_strip, 250 m of gravel) light (half fuel, no baggage), as saved,
 // and full (baggage to the C172R's 1111 kg gross), calm: the plan's numbers (the run left from the pose, the 1.25 / 1.4 / STOL runs,
@@ -144,6 +174,7 @@ if (SELF) {
 for (const [name, card] of PLANES) {
   for (const id of STRIPS) for (const [wn, w] of WINDS) {
     if (HARD.has(id) && !HEAVY.has(name)) continue;   // (the same skip in every shard, before take: the partition holds)
+    if ((ONLY_S && !ONLY_S.includes(id.split('>')[0])) || (ONLY_P && !ONLY_P.includes(name))) continue;   // (--strip= / --plane=, by hand or a probe: never with --shard)
     if (!SHD.take()) continue;
     const r = fly(card, id, w, false), tag = name + ' ' + id + ' ' + wn;
     let ok = true;
