@@ -6,3 +6,10 @@ GATE LINEUP: FAIL (1)
 MISSIONFEAS | exit 1 | 364 s
 GATE MISSIONFEAS: FAIL (2)
 DONE ws785-1
+
+== WORKER-5 (added 17:53:30Z): FAIL rows, word for word
+-- lineup.txt:
+  FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) - stand>tx0>tx1>tx2>c0>@lbl0a>@lbl0b>@lbl0c>@lbd0>@lbhold0 | calm 0.0 m/s, taxi 404 m
+-- missionfeas.txt:
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
