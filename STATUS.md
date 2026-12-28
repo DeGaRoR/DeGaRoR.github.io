@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T13:41:45Z (UTC)
+- updated: 2026-12-28T14:32:27Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - savecyc-1 (from * A0 REDS): RUNNING again since 13:41Z - shard 5 from card 1 (the paused run of 15 cards kept), then shard 6 (~3 h a shard). An A0 release job freezes it (SIGSTOP) and goes first
-- last progress: 13:41Z: Deform's three done (ws681h-rc-b DONE clean @ 8b8c67ad5; deform-gwhy and deform-cutms FAIL with no verdict: their scripts leave a STALE CORE, every flight threw); savecyc-1 resumed per A0's order
-- queue: 0b. savecyc-1 [RUNNING since 13:4xZ: shard 5 again from card 1 (job.sh has no resume; the paused run's 15 cards kept @ 3005ebe70 and under paused_run_0404Z/), then shard 6; ~3 h a shard; frozen for any A0 release job]
+- running job: - savecyc-1-5 (from * A0 REDS): sub-shards 23/36 then 29/36 RUNNING since 14:32Z on 3a17143c9 (fresh worktree wt-sc5s); the full re-run STOPPED @ a14b2d190 (3 cards, equal to the paused run's); then shard 6
+- last progress: 14:32Z: savecyc-1-5 changed per A0: the full re-run STOPPED, the two missing cards running as sub-shards 23/36 and 29/36; ws681h-rc-b already DONE @ 8b8c67ad5 (nothing of Deform's left queued)
+- queue: 0b. savecyc-1 [shard 5: the full re-run STOPPED 14:31Z on A0's word @ a14b2d190 (replaced by sub-shards); sub-shards 23/36 then 29/36 RUNNING since 14:32Z (~1 h), pushed beside the paused run's files; then shard 6 (~3 h)]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
 1. wallguard-p2 (from * Planes · fleet fixes): ci_input/wallguard/job.sh on claude/ci-input-wallguard-2 7af72b54c (moved from 8c7d58306 on Planes' word) (~1.5 h) - after reds-gc-3 (QUEUED line pushed; Planes: wallguard-p2 first)
