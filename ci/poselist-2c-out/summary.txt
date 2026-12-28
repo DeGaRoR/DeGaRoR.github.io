@@ -1,4 +1,4 @@
-PAUSED poselist-1c (poselist-2c) 23:01:30 after DMGDETERMINISM, by A0's order (poselist-2a first); resumes from FRAMECOST (UISMOKE JOINPARITY)
+RUNNING poselist-1c
 JOB poselist-1c
 HEAD 5bda659df5432b811ab1c3557ee080513f5b2f41
 node v22.23.5 nproc 4 start 2026-12-28T22:45:04Z
