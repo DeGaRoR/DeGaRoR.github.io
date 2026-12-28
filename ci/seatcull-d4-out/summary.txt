@@ -23,3 +23,10 @@ ok   M2 the broken copy "the margin turned inward" fails M1 | caught
 ok   S app.js applies the seat cull right before the main picture and takes it back in a finally right after
 GATE SEATCULL: PASS (no page)
 SEATCULL --nopage exit 0
+
+== FAIL rows at the line start, word for word (added by WORKER-10: run.sh's own filter, ^\s+FAIL, takes only indented rows)
+  CABINFIRST: FAIL S app.js sets the cabin right before the main picture (the seat, not the shed or the garage) and takes it off right after
+  CABINFIRST: FAIL P cessna172r_2026-11-08 the main picture's opaque list was read | {"build":"builds/cessna172r_2026-11-08.json","solidFirst":true,"cabinFirst":true,"cockpit":{"none":true},"chase":{"none":true},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (d
+  CABINFIRST: FAIL P cub_2026-09-20_corrected the main picture's opaque list was read | {"build":"builds/cub_2026-09-20_corrected.json","solidFirst":true,"cabinFirst":true,"cockpit":{"none":true},"chase":{"none":true},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY
+  SEATCULL: FAIL P cessna172r_2026-11-08 the main picture was read | {"build":"builds/cessna172r_2026-11-08.json","cockpit":{"between":0},"chase":{"between":0},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impost
+  SEATCULL: FAIL P cub_2026-09-20_corrected the main picture was read | {"build":"builds/cub_2026-09-20_corrected.json","cockpit":{"between":0},"chase":{"between":0},"errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)","imp
