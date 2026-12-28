@@ -1,2 +1,3 @@
 21:09:14 fresh detached worktree /workspace/wt-ws652-3h-w8 HEAD c8d0fac01b064a0206ee228bc833f5e1ce0b8a8f; out: claude/ci-results-ws652-3h-w8, flyDiy/tools/ws652/out3/ as ci/ws652-3h-w8/ (its quickshot PNGs are not pushed: no media files)
 21:09:14 cmd from flyDiy/: bash tools/ws652/job3.sh (read first with births.js: build never committed; births judged, specs to out3/util; quickshot side,q; gates NEWPLANE NEWPLANE-BUILDS DESIGN PARTS STARTER COMMITHYGIENE --jobs=2 as written)
+21:20:21 job3.sh exit 0; quickshot: 0 QS-FAIL lines, 20 PNG written (not pushed); tracked source changed (built files aside): 0
