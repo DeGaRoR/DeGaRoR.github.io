@@ -1,0 +1,7 @@
+id: liftoff-5 (from * A0 REDS, for Pilot)
+ref: c21d6bbd6c9a2636f0b3e904e1a8d879e23344ca (claude/ci/liftoff-5), fresh detached worktree, HEAD c21d6bbd6c9a2636f0b3e904e1a8d879e23344ca
+start UTC: 2026-12-28T15:43:32Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash ci/liftoff-5/run.sh "$PWD/out-liftoff-5"
+out: ci/liftoff-5-out/ = out-liftoff-5/ copied after every step
