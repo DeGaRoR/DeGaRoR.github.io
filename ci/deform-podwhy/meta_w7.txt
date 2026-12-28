@@ -1,0 +1,1 @@
+job deform-podwhy (* A0 REDS); ref ee5872e17290be9298d8ac1a837865018031a20a (claude/scratch-deform-podwhy); fresh detached worktree, HEAD checked; from the repo root in a fresh login shell: bash ci_tools/deform-podwhy/run.sh (read first, node only); WORKER-7 start 2026-12-28T10:53:38Z
