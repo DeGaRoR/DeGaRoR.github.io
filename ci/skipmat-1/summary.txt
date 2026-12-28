@@ -1,0 +1,1 @@
+RUNNING skipmat-1 (started 11:55:46): claude/ci/skipmat-1 f7ba06281, bash ci/skipmat-1/run.sh "/workspace/wt-job-skipmat-1/out-skipmat-1" as written, from the repo root, alone (one lane); out-skipmat-1/ copied to ci/skipmat-1-out/ (PNGs and JSONs included) and pushed after every gate
