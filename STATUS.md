@@ -1,13 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T11:04:05Z (UTC)
+- updated: 2026-12-28T11:12:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: deform-stoldef HERE (URGENT); then ws734-on2-n
-- last progress: 11:04Z skisdef, stolwhy-2 DONE rc 0; ws734-on2-n stopped for stoldef
-- queue: deform-stoldef (* A0 REDS, URGENT release: 7978836410): RUNNING HERE since 11:04Z
-ws734-on2-n (2476dec95a): restarts from its start right after, same lane
+- running job: ws734-on2-n HERE
+- last progress: 11:12Z release jobs all DONE: turnpads-map-2 (map 691e80790e), podwhy, stolwhy, podbless, skisdef, stolwhy-2, stoldef rc 0; ws734-on2-n running
+- queue: ws734-on2-n (* A0 REDS: 2476dec95a, 18 damage gates alone + extra.sh; ~2.5 h): RUNNING HERE since 11:08Z (restarted from its start after deform-stoldef)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -183,6 +182,12 @@ ws734-on2-n (2476dec95a): restarts from its start right after, same lane
 - ws734-on-n: STOPPED (REDS, for the release) at 10:4xZ after DMGSKIN, DMGWALL PASS; re-runs later
 - turnpads-map-2 (* A0 REDS, URGENT; ef0f48d462; 10:4x-10:46Z 28 Dec): DONE rc 0 - bake exit 0, only the 3 map files committed on aa6d0dc369 (map 691e80790e: jolene_map eaf22f75.png, jolene_proj fcdef9f7.json, map_pack.js; 211 px differ in 2 clusters), logs 2270c3506f; MAPBAKE PASS, SCENERYED PASS; the script's own pushes failed (no credentials in the fresh env -i shell), pushed by hand after COMMITHYGIENE on the commits: PASS (0 findings); claude/ci-results-turnpads-map-1 = 2270c3506f
 - ws734-on-n: REPLACED by ws734-on2-n (* A0 REDS: Game's tip changed; not re-run on 31c40997)
+- deform-podwhy (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills since start: 0); out af860c684
+- deform-stolwhy (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 804d1a03e
+- deform-podbless (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 8beacaea6
+- deform-skisdef (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 1ede45ce5
+- deform-stolwhy-2 (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 91963a360
+- deform-stoldef (* A0 REDS, the release; 28 Dec ~10:5x-11:08Z): DONE rc 0 (OOM kills during 0); out 8b9704a5e
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
