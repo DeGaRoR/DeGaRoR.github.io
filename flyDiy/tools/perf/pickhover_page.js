@@ -23,10 +23,15 @@ async function page(build, out) {
   const ns = () => Number(process.hrtime.bigint()) / 1e6;
   const rec = { build, pts: 0, same: 0, hitPts: 0, bad: [], stock: { ms: [], casts: 0 }, fast: { ms: [], casts: 0 }, stockHit: [], fastHit: [], stockMiss: [], fastMiss: [] };
   const pts = []; for (let j = 0; j < 12; j++) for (let i = 0; i < 16; i++) pts.push([-0.95 + 1.9 * i / 15, -0.95 + 1.9 * j / 11]);
+  // v2 (pickmeasure-1 hit no control from the 192-point grid: the controls are small): every gauge's and pick's own centre on screen, and 4 points 0.6 % round it
+  const v3 = new THREE.Vector3(), box = new THREE.Box3(); let aimed = 0;
+  for (const o of [...(model.gauges || []).map(g => g.obj), ...((model.picks || []).map(p => p.obj))]) { if (!o) continue; o.updateWorldMatrix(true, true); box.setFromObject(o); if (box.isEmpty()) continue; box.getCenter(v3); v3.project(cam); if (!(v3.z < 1 && Math.abs(v3.x) < 1 && Math.abs(v3.y) < 1)) continue;
+    aimed++; for (const [dx, dy] of [[0, 0], [0.006, 0], [-0.006, 0], [0, 0.006], [0, -0.006]]) pts.push([v3.x + dx, v3.y + dy]); }
+  rec.aimed = aimed;
   for (let rep = 0; rep < 3; rep++) for (const [x, y] of pts) {
     let c0 = casts, t0 = ns(); const a = CK.pick(cam, x, y, model, false); const ta = ns() - t0, ca = casts - c0;
     c0 = casts; t0 = ns(); const b = CK.pick(cam, x, y, model, true); const tb = ns() - t0, cb = casts - c0;
-    if (rep === 0) { rec.pts++; if (key(a) === key(b)) rec.same++; else if (rec.bad.length < 6) rec.bad.push([x, y, key(a), key(b)]); if (a) rec.hitPts++; }
+    if (rep === 0) { rec.pts++; if (key(a) === key(b)) rec.same++; else if (rec.bad.length < 12) rec.bad.push([x, y, key(a), key(b)]); if (a) rec.hitPts++; if (b) rec.fastHitPts = (rec.fastHitPts || 0) + 1; }
     if (rep > 0) { rec.stock.ms.push(ta); rec.fast.ms.push(tb); rec.stock.casts += ca; rec.fast.casts += cb; (a ? rec.stockHit : rec.stockMiss).push(ta); (a ? rec.fastHit : rec.fastMiss).push(tb); }
   }
   const q = (v, p) => { const s = v.slice().sort((m, n) => m - n); return s.length ? +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(4) : null; }, mean = v => v.length ? +(v.reduce((m, n) => m + n, 0) / v.length).toFixed(4) : null;
