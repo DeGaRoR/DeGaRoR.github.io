@@ -640,6 +640,13 @@ const PAVEMENT = (() => {
     c.userData.pav = Object.assign({}, g.userData.pav, { rows: mV, cols: mU });
     return c;
   }
+  // WS-794 (the user's shimmer at a standstill, Game's camjit: 0.25 px p95 5 m ahead at Pacific, 21 km out): A PIECE'S OWN ORIGIN. A mesh
+  // whose vertices are WORLD numbers at the origin is drawn through a modelView whose translation is the same ~20 km: the GPU cancels
+  // the two in f32, each carrying a 2 mm step, and a micro-radian turn of the eye re-rounds every vertex. o.origin [x, z] - whole metres,
+  // so world = origin + local exactly (each vertex is its f32 world number less a whole number: no bit is lost) - writes the vertices
+  // about it; the mesh stands at it (mesh.position, built in f64 by three.js). Absent: world vertices, to the bit as before (the node
+  // tools and gates that read a builder's vertices as the world's)
+  const originOf = o => o && o.origin && isFinite(o.origin[0]) && isFinite(o.origin[1]) ? [Math.round(o.origin[0]), Math.round(o.origin[1])] : null;
   function stripGeometry(THREE, o) {
     const cls = CLASSES.indexOf(o.cls || 'concrete'), seed = o.seed || 0, shW = o.shoulderW !== undefined ? o.shoulderW : 12;
     const lift = o.lift !== undefined ? o.lift : 0.07;
@@ -655,11 +662,12 @@ const PAVEMENT = (() => {
     }
     const nV = V.length, nU = U.length, n = nU * nV;
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    const org = originOf(o), ox = org ? org[0] : 0, oz = org ? org[1] : 0;   // WS-794: the vertices about the mesh's own origin (absent: world, as before)
     let k = 0;
     for (let i = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
       const u = U[i], v = V[j], w = F.toWorld(u, v);
       const y = (refinedHeight ? refinedHeight(u, v) : o.heightAt ? o.heightAt(w[0], w[1]) : 0) + liftOf(o, lift, sdBox(u, v, halfL, halfW, len), w[0], w[1]);
-      pos[k * 3] = w[0]; pos[k * 3 + 1] = y; pos[k * 3 + 2] = w[1];
+      pos[k * 3] = org ? Math.fround(w[0]) - ox : w[0]; pos[k * 3 + 1] = y; pos[k * 3 + 2] = org ? Math.fround(w[1]) - oz : w[1];
       pav[k * 4] = u; pav[k * 4 + 1] = v; pav[k * 4 + 2] = sdBox(u, v, halfL, halfW, len); pav[k * 4 + 3] = shW;
       pk[k * 4] = cls; pk[k * 4 + 1] = seed; pk[k * 4 + 2] = halfW; pk[k * 4 + 3] = halfL;
       pt[k * 3] = F.T[0]; pt[k * 3 + 1] = o.shoulderK ? o.shoulderK(w[0], w[1]) : 1; pt[k * 3 + 2] = F.T[1];
@@ -678,9 +686,9 @@ const PAVEMENT = (() => {
     g.setAttribute('aPavT', new THREE.BufferAttribute(pt, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.computeVertexNormals(); g.computeBoundingSphere();   // world-space vertices: an honest sphere, frustum-culled (G663)
+    g.computeVertexNormals(); g.computeBoundingSphere();   // world-space vertices: an honest sphere, frustum-culled (G663) (WS-794: about the origin when it has one)
     // a winding check: the first triangle must face +y once draped (the drape never flips it)
-    g.userData.pav = { kind: 'strip', len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: F, rows: V.length, cols: U.length };
+    g.userData.pav = { kind: 'strip', len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: F, rows: V.length, cols: U.length, origin: org };
     return g;
   }
 
@@ -789,7 +797,7 @@ const PAVEMENT = (() => {
     g.setIndex(new THREE.BufferAttribute(P.idx, 1));
     g.setAttribute('normal', new THREE.BufferAttribute(P.nrm, 3));   // (after the index, where computeVertexNormals made it)
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(P.sphere[0], P.sphere[1], P.sphere[2]), P.sphere[3]);
-    g.userData.pav = { kind: 'strip', len: o.len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: stripFrame(o), rows: P.rows, cols: P.cols };
+    g.userData.pav = { kind: 'strip', len: o.len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: stripFrame(o), rows: P.rows, cols: P.cols, origin: originOf(o) };
     return g;
   }
 
@@ -1280,10 +1288,11 @@ const PAVEMENT = (() => {
   const GLSL = {};
   GLSL.vertex = `
 attribute vec4 aPav; attribute vec4 aPavK; attribute vec3 aPavT;
-varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;`;
+varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavV; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;`;
   GLSL.vertexBody = `
   vPav = aPav; vPavK = aPavK; vPavSh = aPavT.y;
   vPavW = (modelMatrix * vec4(transformed, 1.0)).xyz;
+  vPavV = (modelViewMatrix * vec4(transformed, 1.0)).xyz;   // WS-794: the eye's offset, off the f64-built modelView (a local mesh: exact)
   vPavT = normalize((modelMatrix * vec4(aPavT.x, 0.0, aPavT.z, 0.0)).xyz);
   vPavNg = normalize((modelMatrix * vec4(objectNormal, 0.0)).xyz);`;
   GLSL.common = `
@@ -1298,7 +1307,7 @@ uniform vec4 uMean;
 uniform int uMarkN, uSegN;
 uniform vec4 uMarkR[${NMARK}], uMarkK[${NMARK}], uSeg[${NSEG}], uSegK[${NSEG}];
 uniform vec4 uSide, uRoadEnd; uniform int uKeepN; uniform vec4 uKeepA[${NKEEP}], uKeepB[${NKEEP}];
-varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;
+varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavV; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;
 vec4 gMicH; vec3 gMicDbg; float gPavR; vec3 gPavN; float gPavA; vec3 gPavDbg; float gPlain; float gRot; float gHexSoft;
 struct Smp { vec4 c; vec4 n; };
 float pvHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -1677,7 +1686,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // anti-alias width is v's footprint - the length of v's screen gradient - not the larger of the two: looking
     // down a runway u's footprint is metres, v's centimetres, and max() smeared every longitudinal joint by u's
     vec2 fwA = sqrt(pdx * pdx + pdy * pdy) + 1e-5;
-    float dist = distance(vPavW, cameraPosition);
+    float dist = length(vPavV);   // WS-794 (was distance(vPavW, cameraPosition): two ~20 km f32 numbers at a far strip)
     float detail = 1.0 - smoothstep(uDist.x, uDist.y, dist);
     float nrmK = uSpec.y * (1.0 - smoothstep(uDist.z, uDist.w, dist));
     gPlain = smoothstep(uDist.y * 0.8, uDist.y * 1.1, dist);

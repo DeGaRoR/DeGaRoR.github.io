@@ -935,7 +935,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
     const onPatch = !!(premisesR && premisesR.patchCovers && premisesR.patchCovers(a.x, a.z));
     const RS = PAV.resolve(a.premises ? a : null, a.premises ? pavRec() : null, LKp), shW = PAV.shoulderFor(RS.band, RS.recipe);
     const micro = typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.has(a.id), lift = !!(onPatch && a.premises && premisesR.pavedAt && PAV.liftOver);
-    const data = { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, shoulderW: shW, cls: RS.cls, seed: pavSeed(a.id), lift: 0.07, resU: 6, resV: 3,
+    const data = { len: a.len, wid: a.wid, hdg: a.hdg, cx: a.x, cz: a.z, origin: [Math.round(a.x), Math.round(a.z)], shoulderW: shW, cls: RS.cls, seed: pavSeed(a.id), lift: 0.07, resU: 6, resV: 3,   // (WS-794: about the strip's own origin)
       sinkD0: onPatch && a.premises && premisesR.pavedAt ? PAV.opaqueDepth(RS.cls, a.wid / 2, RS.recipe, 'strip') : null,
       refineMin: micro ? STRIP_MICRO.REFINE_MIN * bumpsK() : 0, refineMinV: micro ? STRIP_MICRO.REFINE_MIN_V * bumpsK() : 0 };
     return { LKp, RS, shW, onPatch, micro, lift, data };
@@ -8508,9 +8508,9 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         // THE PAVEMENT (v1.16): the analytic HOME is a grass strip - the module draws its worn wheel
         // tracks and the paint over the scanned base above (the field's ground over the sea plane at 0)
         const LKh = PGm.RUNWAY_LOOKS.grass, RS = PAV.resolve(null, null, LKh);
-        const sd = { len: HOME.len, wid: HOME.wid, hdg: HOME.hdg, cx: HOME.x, cz: HOME.z, shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed('HOME'), heightAt: world.terrainH, lift: 0.05, resU: 6, resV: 3 };
+        const sd = { len: HOME.len, wid: HOME.wid, hdg: HOME.hdg, cx: HOME.x, cz: HOME.z, origin: [Math.round(HOME.x), Math.round(HOME.z)], shoulderW: PAV.shoulderFor(RS.band, RS.recipe), cls: RS.cls, seed: pavSeed('HOME'), heightAt: world.terrainH, lift: 0.05, resU: 6, resV: 3 };   // (WS-794: its own origin)
         const pm = new THREE.Mesh(PAV.stripGeometry(THREE, sd), PAV.make(THREE, { lib: pavLib(PAV.keysFor([RS.cls])), cls: RS.cls, marks: PAV.marksOf(R, sitePaintStrip), recipe: RS.recipe, band: RS.band }));
-        pm.renderOrder = 3; pm.receiveShadow = true; pm.frustumCulled = false; pm.name = 'pavement:HOME'; scene.add(pm);
+        pm.renderOrder = 3; pm.receiveShadow = true; pm.frustumCulled = false; pm.name = 'pavement:HOME'; pm.position.set(sd.origin[0], 0, sd.origin[1]); scene.add(pm);
       } else {
         const strip = new THREE.Mesh(mkGeo(false),
           worldLambert({ map: rtex, transparent: true, depthWrite: false }));
@@ -9515,6 +9515,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         for (const o of stood) if (o.isMesh && o.userData.pavMat && PAV.isTable(o.material)) parts.push({ o, stood });
       }
       if (!parts.length) return;
+      for (const p of parts) if (p.o.position.x || p.o.position.z) { p.o.geometry.translate(p.o.position.x, 0, p.o.position.z); p.o.position.set(0, 0, 0); if (p.o.geometry.userData.pav) p.o.geometry.userData.pav.origin = null; }   // (WS-794: the merge is one island-wide mesh, world as it was)
       const out = PAV.merge(THREE, parts.map(p => ({ geo: p.o.geometry, order: p.o.renderOrder })));
       for (const c of out) {
         const m = new THREE.Mesh(c.geo, parts[0].o.material);
@@ -9547,10 +9548,11 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           Math.ceil(LX / RES), Math.ceil(WZ / RES));
         g2.rotateX(-Math.PI / 2);
         g2.rotateY(-a.hdg);
-        g2.translate(a.x, 0, a.z);
+        const o2x = Math.round(a.x), o2z = Math.round(a.z);   // WS-794: about the strip's own origin (the mesh stands there)
+        g2.translate(a.x - o2x, 0, a.z - o2z);
         const p = g2.attributes.position, uv = g2.attributes.uv;
         for (let i = 0; i < p.count; i++) {
-          const x = p.getX(i), z = p.getZ(i);
+          const x = p.getX(i) + o2x, z = p.getZ(i) + o2z;
           const u0 = uv.getX(i), v0 = uv.getY(i);
           const edge = Math.min(Math.min(u0, 1 - u0) * LX, Math.min(v0, 1 - v0) * WZ);
           const r = Math.min(1, edge / 60);            // 0 at border, 1 inside 60 m
@@ -9560,7 +9562,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         g2.computeVertexNormals();
         if (islandTexFull && patchMat.map === outerTexShared) { patchMat.map = islandTexFull(); patchMat.needsUpdate = true; }   // PERF-MEM: this one has no ground hook
         const pm = new THREE.Mesh(g2, patchMat);
-        pm.receiveShadow = true;
+        pm.receiveShadow = true; pm.position.set(o2x, 0, o2z);
         scene.add(keep(pm));
       }
       // the strip decal is DRAPED (per-vertex terrainH), not a flat plane
@@ -9570,10 +9572,12 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         Math.ceil(a.len / 6), Math.max(2, Math.ceil(a.wid / 8)));
       geo.rotateX(-Math.PI / 2);
       geo.rotateY(-a.hdg);
-      geo.translate(a.x, 0, a.z);
+      const gox = Math.round(a.x), goz = Math.round(a.z);   // WS-794: the decal about the strip's own origin (its meshes stand there: decalAt)
+      geo.translate(a.x - gox, 0, a.z - goz);
       const dp = geo.attributes.position;
       for (let i = 0; i < dp.count; i++)
-        dp.setY(i, world.terrainH(dp.getX(i), dp.getZ(i)) + 0.07);
+        dp.setY(i, world.terrainH(dp.getX(i) + gox, dp.getZ(i) + goz) + 0.07);
+      const decalAt = m => { m.position.set(gox, 0, goz); return m; };
       geo.computeVertexNormals();
       // THE LOOK (G398): 'none' stands the markings alone on the composed ground; a look with a set
       // stands the set's sheet under the same markings; 'grass' (and every strip without a look) the
@@ -9605,6 +9609,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const pmat = PAV.make(THREE, { lib, cls: RS.cls, marks, recipe: RS.recipe, band: RS.band, keep: others, geo: pgeo, wx: RS.wx,   // G925: a row of the one material (the table)
           micro: typeof STRIP_MICRO !== 'undefined' && STRIP_MICRO.glslRow ? STRIP_MICRO.glslRow(a.id) : null });   // DIRT-STRIP: a bumpy strip's puddles
         const pm = new THREE.Mesh(pgeo, pmat); pm.renderOrder = 1.99 + Math.min(19, rank) * 0.0005; pm.receiveShadow = true; pm.name = 'pavement:' + a.id; pm.userData.pavMat = true;
+        if (sd.origin) pm.position.set(Math.round(sd.origin[0]), 0, Math.round(sd.origin[1]));   // WS-794: the strip stands at its origin (every form - near, coarse, far, the worker's - is built about it)
         scene.add(keep(pm));
         if (PAV.underStrip && SP.data.sinkD0 !== null) PAV.underStrip(THREE, pm, coarse ? pgeo : farRaw, SP.data.sinkD0);   // PAVE-UNDER: the ground under the solid runway is not shaded
         if (!coarse) stripLodAdd(pm, a, sd, farRaw);   // PAV-FAR-LOD: the far form (gfx 'pavlod')
@@ -9618,17 +9623,17 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       } else if (LK && (a.look === 'none' || LK.set)) {
         const lookTex = LK.set ? mkLook(LK.set, a.len, a.wid) : null;
         if (lookTex) {
-          const gm = new THREE.Mesh(geo, worldLambert({ map: lookTex, depthWrite: false }));
+          const gm = decalAt(new THREE.Mesh(geo, worldLambert({ map: lookTex, depthWrite: false })));
           gm.renderOrder = 2; gm.receiveShadow = true; scene.add(keep(gm));
         }
         if (!texes.marks) texes.marks = mkTex('marks');
         const geo2 = geo.clone(); const p2 = geo2.attributes.position; for (let i = 0; i < p2.count; i++) p2.setY(i, p2.getY(i) + 0.02);
-        const mm = new THREE.Mesh(geo2, worldLambert({ map: texes.marks, transparent: true, depthWrite: false }));
+        const mm = decalAt(new THREE.Mesh(geo2, worldLambert({ map: texes.marks, transparent: true, depthWrite: false })));
         mm.renderOrder = 3; mm.receiveShadow = true; scene.add(keep(mm));
         if (!lookTex) geo.dispose();
       } else {
-        const m = new THREE.Mesh(geo,
-          worldLambert({ map: texes[kind] || (texes[kind] = mkTex(kind)), depthWrite: false }));
+        const m = decalAt(new THREE.Mesh(geo,
+          worldLambert({ map: texes[kind] || (texes[kind] = mkTex(kind)), depthWrite: false })));
         m.renderOrder = 2;
         m.receiveShadow = true;
         scene.add(keep(m));
@@ -10254,7 +10259,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       if (W.micro && st.wear !== W.wear) {
         const O = world.premises && world.premises.overlay, P = W.geo.attributes.position;
         if (!O || !O.wearAtWorld || !P) continue;
-        if (!W.baseY) { W.baseY = new Float32Array(P.count); W.wearV = new Float32Array(P.count); for (let i = 0; i < P.count; i++) { W.baseY[i] = P.getY(i); W.wearV[i] = O.wearAtWorld(P.getX(i), P.getZ(i), W.id); } }
+        const og = (W.geo.userData && W.geo.userData.pav && W.geo.userData.pav.origin) || [0, 0];   // (WS-794: the strip's vertices are about its origin)
+        if (!W.baseY) { W.baseY = new Float32Array(P.count); W.wearV = new Float32Array(P.count); for (let i = 0; i < P.count; i++) { W.baseY[i] = P.getY(i); W.wearV[i] = O.wearAtWorld(P.getX(i) + og[0], P.getZ(i) + og[1], W.id); } }
         const dW = st.wear - W.wear0;
         for (let i = 0; i < P.count; i++) P.setY(i, W.baseY[i] + dW * W.wearV[i]);
         P.needsUpdate = true; PAV.renormal(THREE, W.geo); W.wear = st.wear;
