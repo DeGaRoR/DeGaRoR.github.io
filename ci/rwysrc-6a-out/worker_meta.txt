@@ -3,3 +3,4 @@ ref claude/ci/rwysrc-6a c446b0573879da9f467f105d8eb74d5ecbd9a9d2, HEAD c446b0573
 start 2026-12-28T21:04:21Z; nproc 4; node v22.24.0
 command (repo root): bash ci/rwysrc-6a/run.sh "$PWD/out-rwysrc-6a"
 all 5 gates and the extra (rwysrc --show, --selftest, the rwycone census) node-only
+end 2026-12-28T22:51:17Z; run.sh exit 0
