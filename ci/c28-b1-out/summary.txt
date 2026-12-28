@@ -19,3 +19,7 @@ GARAGEBUGS PASS    53.0 s
 GATE GARAGETAPS: PASS
 GARAGETAPS PASS   198.3 s
 == line 6 start 08:33:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATDUP
+   line 6 exit 0 08:36:46
+GATE FLOATDUP: PASS
+FLOATDUP  PASS   176.4 s
+== line 7 start 08:36:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PRECISE
