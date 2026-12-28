@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T10:02:38Z
+2026-12-28T10:02:47Z
 RUNNING: deform-ws681h-rc-a (A0 REDS) since 10:02Z
-QUEUE PLACES: 1 c28-2 RUNNING since 07:16Z (A0 REDS, THE RELEASE COUNT, ceaa830eee; LINES 1-9 ONLY, 10-17 moved to c28-2b) / 2 deform-ws681h-rc-a (A0 REDS, Deform H on the RC part A, 55611f7de3, ~2 h, alone) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 deform-ws681h-rc-a RUNNING since 10:02Z (A0 REDS, Deform H on the RC part A, 55611f7de3, ~2 h, alone) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 16:39Z cardtrip-t1b DROPPED before start (Game: moved to WORKER-3); nothing more pushed
 - 17:14Z ws629-2 DONE as superseded/withdrawn (World/A0): proof exit 2 NO VERDICT, gates not run (6a125f822); ws629-3 withdrawn before start
 - tmbuilt-1 DONE (helper 27, b44131f61): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows); the w16/w17/w18 strip rows identical b vs m; no worst-points list in the json
 - reds-fullb3-3 STOPPED after line 9 (A0 REDS; 10-14 to W1) 17:37Z (2e822c35d): lines 1-9 PASS 21 / FAIL 5 (SKIS, MISSIONFEAS, TAKEOFF, FLOATSCLASSIC-WATER, TREECRASH) / NO VERDICT 0
@@ -56,3 +55,4 @@ pickmeasure-2 DONE 05:27Z (A0 REDS; a measurement): exit 0, 2 PICKHOVER lines (h
 surfid-4d DONE 06:02Z (A0 REDS): run4d exit 0, 3 profiles exit 0; low50 HOME hash = A's (a1ee7f2261), marker low50 present; core restored; 0 ERROR (0afc9c5aee)
 surf3-1 STOPPED 06:18Z (A0 REDS: superseded, surf-3 rebased); PROBE + 2 NEGs ERROR (probe stack overflow on A and B), TRAJ IDENTICAL 5/5, PROFILE exit 0; gates not finished
 ptmemo-1a DONE 07:01Z (A0 REDS): COMMITHYGIENE PASS, build 0, COVERBLOCKS PASS (711 s); run.sh exit 1, its summary DONE ALL PASS (c65a7cfb9c)
+c28-2 DONE 10:02Z (A0 REDS release count, lines 1-9): PASS 7 / FAIL 1 (DMGSCAR 2 of 111) / NV 0 (4c07b53e4c)
