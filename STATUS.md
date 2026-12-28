@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T12:50:56Z (UTC)
+- updated: 2026-12-28T12:59:42Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: STANDING BY for A0's next job
-- last progress: 2026-12-28T12:50:56Z glare2-a DONE (GLARESEAT FAIL: S2); standing by
+- running: glare3 (RELEASE, alone)
+- last progress: 2026-12-28T12:59:42Z glare3 starts
 
 ## Queue (in order)
-STANDING BY for A0's next job (since 12:50Z 28 Dec).
+RUNNING: glare3 (RELEASE, * A0 REDS: b11ca059e, COMMITHYGIENE + build + GLARESEAT alone + --nopage selftest, ~20 min) -> then STANDING BY for A0's next job.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
