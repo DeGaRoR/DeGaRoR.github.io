@@ -20,8 +20,12 @@ const arg = (k, d) => { const i = process.argv.indexOf('--' + k); return i >= 0 
 // (glare_slot2, 28 Dec eve: the plane flies its CIRCUIT by the autopilot and is paused there - no place(), no turn; no picture of a broken
 //  plane; every page string with an await inside an async wrapper; --soft = a software browser for a cloud dry run, no milliseconds)
 const SOFT = process.argv.includes('--soft');
-const PAGE = arg('page', 'A'), SECS = +arg('secs', 480), END = Date.now() + SECS * 1000, left = () => (END - Date.now()) / 1000;
-const sleep = ms => new Promise(r => setTimeout(r, ms)), log = (...a) => console.log('[' + new Date().toTimeString().slice(0, 8) + ']', ...a);
+// --strings (A0 28 Dec eve): no browser - a stand-in rig COMPILES every page string the rig would send (as the page evaluates it: an
+// expression, so a bare await is a SyntaxError here as there) and answers with stand-in values so every branch of the flow is walked;
+// no sleep. The verdict line: GLARESTRINGS: PASS (n strings) | FAIL (the first string that does not compile)
+const STRINGS = process.argv.includes('--strings');
+const PAGE = arg('page', 'A'), SECS = +arg('secs', 480), END = Date.now() + SECS * 1000, left = () => (STRINGS ? 9999 : (END - Date.now()) / 1000);
+const sleep = ms => (STRINGS ? Promise.resolve() : new Promise(r => setTimeout(r, ms))), log = (...a) => console.log('[' + new Date().toTimeString().slice(0, 8) + ']', ...a);
 const BUILD = PAGE === 'B' ? 'builds/candidates/camel_2026-10.json' : 'builds/cessna172r_2026-11-08.json', NAME = PAGE === 'B' ? 'Camel' : 'C172';
 const HOOK = `(() => {
   if (window.__OG) return 'again';
@@ -64,8 +68,17 @@ const HOOK = `(() => {
 })()`;
 const PAUSE = "(() => { const b = document.getElementById('bPause'); if (b && /pause/i.test(b.textContent)) b.click(); return 1; })()";
 const PLAY = "(() => { const b = document.getElementById('bPause'); if (b && !/pause/i.test(b.textContent)) b.click(); return 1; })()";
+const fakeRig = () => { let n = 0;
+  const FAKE = { mode: 'cockpit', l: [0, 0, 0], f: [0, 0, 1], agl: 120, bear: 0, sunUp: 8, breaks: 0, ndc: [0, 0, true], vis: 1, rays: 1, lum: 1, I: 1, roundSun: 200, control: { px: 0, mx: 0 },
+    glare: 'on', bloom: 'soft', preset: 'gamer', px: 5000, mx: 9, share: 0.01, nearSun: 0.9, box: [0, 0, 1, 1], sun: [0, 0], png: '' };
+  const J = async js => { try { new Function('return (' + js + ')'); } catch (e) { throw new Error('A PAGE STRING DOES NOT COMPILE: ' + e.message + ' | ' + String(js).slice(0, 200)); } n++;
+    if (/FLIGHT_REC\.rec, o = \[\]|__OG\.um\(false\)/.test(js)) return '[]';
+    if (/^JSON\.stringify|^\(async \(\) => JSON\.stringify/.test(js)) return JSON.stringify(FAKE);
+    if (/__OG\.compose/.test(js)) return ''; if (/FLIGHT_REC\.rec\.frame/.test(js)) return 0; if (/FLIGHT_PROBE\.damage/.test(js)) return 0;
+    return /^\(\(\) => \{ const d = __OG\.last\(\)\.dir/.test(js) ? 0 : 1; };
+  return { gpu: 'stand-in', J, fly: async () => 1, why: async () => ({}), close: async () => { console.log(process.exitCode ? 'GLARESTRINGS: FAIL (page ' + PAGE + ', after ' + n + ' strings: the FAIL line above)' : 'GLARESTRINGS: PASS (' + n + ' strings compiled, page ' + PAGE + ')'); }, grab: async () => Buffer.alloc(0) }; };
 (async () => {
-  const rig = await require(path.join(T, 'tools', 'page_rig.js')).start({ cap: 1500, boot: 700, size: '1920x1080', page: 'index.html', headed: !SOFT, soft: SOFT, needGpu: !SOFT, name: 'glare-slot-' + PAGE, q: 'gfx=medium',
+  const rig = STRINGS ? fakeRig() : await require(path.join(T, 'tools', 'page_rig.js')).start({ cap: 1500, boot: 700, size: '1920x1080', page: 'index.html', headed: !SOFT, soft: SOFT, needGpu: !SOFT, name: 'glare-slot-' + PAGE, q: 'gfx=medium',
     seed: { 'flydiy.wip': fs.readFileSync(path.join(T, BUILD), 'utf8'), 'flydiy.route': JSON.stringify({ v: 2, base: 'HOME', to: 'CIRCUIT', spawn: 'w15' }) } });
   const res = { page: PAGE, plane: NAME, gpu: rig.gpu, stills: {}, diffs: {}, cost: {}, notes: [] }; const PNG = {};
   const J = js => rig.J(js), J0 = async js => { const v = await rig.J(js); return typeof v === 'string' && /^[[{]/.test(v) ? JSON.parse(v) : v; };
