@@ -1,12 +1,1 @@
-RUNNING ws785-2b
-JOB ws785-2b
-HEAD 8ddd6725e91c56b73b3e3e6d5458654602d40f29
-node v22.24.0 nproc 4 start 2026-12-28T19:36:22Z
-== verdicts
-COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
-BUILD | exit 0
-LINEUP | exit 1 | 339 s | GATE LINEUP: FAIL (2);
-LABEND | exit 0 | 110 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;
-TESTFIELD | exit 0 | 167 s | GATE TESTFIELD: PASS;
-== FAIL rows, word for word
-LINEUP |   FAIL jolene HOME cub: stand to roll inside 190 s (208 s up the left arm before G772) - 259 s
+STOPPED ws785-2b's second run (WORKER-8) at 19:48Z on A0's word: ws772-5, ws785-7 and liftoff-9s go before it (A0's order put them before the ws808 pair, which ran before ws785-2b). Done before the stop (verdicts.txt): COMMITHYGIENE PASS, build 0, LINEUP FAIL (2), LABEND PASS, TESTFIELD PASS; TAXICLEAR was in progress (cut, no verdict). It will be RERUN FROM THE START after them, on this branch.

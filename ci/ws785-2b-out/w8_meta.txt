@@ -3,3 +3,4 @@ start 2026-12-28T19:36:20Z; ref claude/ci/ws785-2b 8ddd6725e91c56b73b3e3e6d54586
 cmd (worktree root): bash ci/ws785-2b/run.sh "$PWD/out-ws785-2b"
 the owner's candidate 3; RERUN FROM THE START (the first run was stopped at 19:2xZ, @ acf623eef, for ws772-4 and ws808-programs on A0's word); W8's clone is not shallow (git rev-parse --is-shallow-repository = false), so the full history COMMITHYGIENE reads is there
 W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
+STOPPED again 2026-12-28T19:48:02Z for ws772-5, ws785-7, liftoff-9s-c (A0); rerun from the start after
