@@ -1,3 +1,10 @@
 HEADCHECK git rev-parse HEAD = ea8938dc62e6d118cc636fcc71a4442ed85f53db = the job's ref ea8938dc62e6d118cc636fcc71a4442ed85f53db
 MASTERFETCH origin/master = 4d5ce1961ac5bdebe7b897116c4d3ba3b261cf7d (2026-12-28T22:39:50Z)
 === CMD 2026-12-28T22:39:50Z: W=$PWD; ID=ws812-3f; O=$W/ci/$ID; X=$W/out-$ID; C=$W/ci/$ID-out; FB=/tmp/claude-0/s/347597138356/scratchpad/q/fbpush.sh; mkdir -p $O $C; git rev-parse HEAD > $O/head.txt; echo "RUNNING $ID (started $(date -u +%T)): claude/ci/ws812-3 ea8938dc6, bash ci/$ID/run.sh \"$X\" as written, from the repo root, alone (one lane); out-$ID/ copied to ci/$ID-out/ (PNGs and JSONs included) and pushed after every gate" > $O/summary.txt; bash $FB $W $ID RUNNING > /dev/null 2>&1; ( bash ci/$ID/run.sh "$X" > $O/run_sh.out 2>&1; echo "run.sh exit $? $(date -u +%T)" >> $O/run_sh.out ) & P=$!; N=0; while kill -0 $P 2>/dev/null; do sleep 20; M=$(cat $X/verdicts.txt 2>/dev/null | wc -l); if [ "$M" -gt "$N" ]; then N=$M; rsync -a --delete $X/ $C/ 2>/dev/null || { rm -rf $C; cp -a $X $C; }; git add -f ci/$ID-out; bash $FB $W $ID "after a gate ($M verdict rows)" > /dev/null 2>&1; fi; done; wait $P; tail -1 $O/run_sh.out; rm -rf $C; cp -a $X $C; git add -f ci/$ID-out; git status --short | grep -vE "^\?\?|^A " | head -5
+run.sh exit 0 22:44:32
+ M ci/ws812-3f/run.log
+ M flyDiy/dev.html
+ M flyDiy/index.html
+ M flyDiy/lab/index.html
+ M flyDiy/lab/sw.js
+=== CMD exit=0 2026-12-28T22:44:41Z
