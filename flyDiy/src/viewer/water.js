@@ -1308,7 +1308,7 @@ const WATER = (() => {
     // index. Built again when anything is added or taken away (Object3D add / remove, the scene's own count) and every keepEvery captures; past keepThrash
     // builds in 32 captures the walk comes back for 300. keepCheck: the walk run after the list, the culled set and the entries compared (keepBad).
     // ON BY DEFAULT (no look change: the same culled set and the same draws); ?mirkeep=0 = before
-    plainG: true, plainN: 0, plainSw: 0,   // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec; render_world mirTwin; ?mirplain=0 = before): a ground mesh wears its plain twin for the capture
+    plainG: false, plainN: 0, plainSw: 0,   // THE MIRROR'S PLAIN GROUND (A0 27-28 Dec; render_world mirTwin; OFF until the user has seen the pictures, A0 28 Dec - ?mirplain=1 = on): a ground mesh wears its plain twin for the capture
     keep: true, keepEvery: 120, keepThrash: 8, keepB: 0, keepN: 0, keepOff: 0, keepCheck: false, keepBad: 0, keepLast: null,
     // MIRROR CUT (WS-575, A0 24 Dec: Perf Lead read the mirror at 15-22 ms of CPU a frame on the 3080, Cessna floats taxiing; the user rules the mirror refreshes
     // EVERY frame, so the capture's own draw list is the lever). ON BY DEFAULT - THE USER, 25 Dec 00:1x, after the stills: 'get rid of the plant's reflections for now,
@@ -1336,7 +1336,7 @@ const WATER = (() => {
     MIR.split = /[?&]mirsplit=1(?:&|$)/.test(S);   // MIRROR PARTS (off by default since 26 Dec, above; ?mirsplit=1 = on)
     MIR.matOnce = !/[?&]mirmat=0(?:&|$)/.test(S);   // MATRIX ONCE (WS-575, mirrorRender)
     MIR.flat = !/[?&]mirflat=0(?:&|$)/.test(S);   // MIRROR FLAT LIST (WS-575, mirrorCull + mirrorRender)
-    MIR.plainG = !/[?&]mirplain=0(?:&|$)/.test(S);   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
+    MIR.plainG = /[?&]mirplain=1(?:&|$)/.test(S);   // THE MIRROR'S PLAIN GROUND (mirrorCull's visit, mirrorUncull)
     MIR.keep = !/[?&]mirkeep=0(?:&|$)/.test(S); MIR.keepCheck = /[?&]mirkeep=check(?:&|$)/.test(S);   // THE KEPT LIST (cut (a), mirrorCull)
     // PLANE EVERY FRAME (A0 26 Dec; the user: "the reflection in the water keeps feeling choppy at times", and the rule: the mirror every frame at full
     // resolution): MIRROR PARTS draws a capture over 2..5 frames, the aeroplane in it - a stale copy under the hull's fresh one (hullRender, every frame),
