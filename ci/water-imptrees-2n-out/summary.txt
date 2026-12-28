@@ -18,3 +18,24 @@ EXTRA | exit 0
 CHECK ok src/viewer/water.js
 CHECK ok src/viewer/render_world.js
 CHECK ok tools/_water_check.js
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     1.0 s
+
+== WORKER-6: run_gates' own summary row for HULLOVER, word for word
+HULLOVER  PASS     1.1 s
+
+== WORKER-6: run_gates' own summary row for IMPHOLD, word for word
+IMPHOLD   PASS     0.1 s
+
+== WORKER-6: run_gates' own summary row for LAKEBED, word for word
+LAKEBED   PASS    13.5 s
+
+== WORKER-6: run_gates' own summary row for MATONCE, word for word
+MATONCE   PASS     0.1 s
+
+== WORKER-6: run_gates' own summary row for MIRROWN, word for word
+MIRROWN   PASS    12.0 s
+
+== WORKER-6: run_gates' own summary row for WATER, word for word
+WATER     PASS     9.0 s

@@ -1,3 +1,4 @@
 WORKER-6: SHA 0a82bff0971bc17be2beb54cf842902da06df72b (want 0a82bff0971bc17be2beb54cf842902da06df72b; claude/ci/water-imptrees-2n), a fresh detached worktree
 cmd, from the repo root: bash ci/water-imptrees-2n/run.sh "$PWD/out-water-imptrees-2n"; out-water-imptrees-2n/ copied here after every gate
 start 2026-12-28T20:16:09Z
+run.sh exit 0; end 2026-12-28T20:16:55Z
