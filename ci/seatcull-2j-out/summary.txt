@@ -1,7 +1,10 @@
-RUNNING seatcull-2j
+DONE (reds: read against master d33acdc92a's base) seatcull-2j
 JOB seatcull-2j
 HEAD ceab7feb55440315318a30bbbafc252219636cdd
 node v22.24.0 nproc 4 start 2026-12-28T15:40:53Z
+end 2026-12-28T15:44:33Z
 == verdicts
 COMMITHYGIENE | exit 1 | 0 s | GATE COMMITHYGIENE: FAIL;
+BUILD | exit 0
+JOINPARITY | exit 0 | 216 s | GATE JOINPARITY: PASS;
 == FAIL rows, word for word
