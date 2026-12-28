@@ -1,0 +1,14 @@
+DONE (reds: read against master d33acdc92a's base) game-ws734-1
+JOB game-ws734-1
+HEAD 0000e7e378b8fc8f24afee5176c27cef7d143fd8
+node v22.24.0 nproc 4 start 2026-12-28T14:49:29Z
+end 2026-12-28T15:17:56Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+DMGWRECKBIND | exit 1 | 1497 s | GATE DMGWRECKBIND: PASS;GATE DMGWRECKBIND: PASS;GATE DMGWRECKBIND: FAIL;
+JOINPARITY | exit 0 | 206 s | GATE JOINPARITY: PASS;
+== FAIL rows, word for word
+DMGWRECKBIND |   FAIL the Cub's queue pictures: the crash flown, the three moments reached, no page error (+1 s, +5 s)
+DMGWRECKBIND |   FAIL at +1 s: what a queue picture keeps is a whole pose (266.434 mm against 244.689 mm between two whole poses, + 0.05; 342 meshes)
+DMGWRECKBIND |   FAIL at +5 s: what a queue picture keeps is a whole pose (82.927 mm against 59.249 mm between two whole poses, + 0.05; 342 meshes)
