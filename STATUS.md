@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T17:28:27Z (UTC)
+- updated: 2026-12-28T17:41:50Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: mw4-b (HEAD OF QUEUE, deadline 18:05Z, alone)
-- last progress: 2026-12-28T17:28:27Z mw4-b starts
+- running: mw4-b (HEAD OF QUEUE, alone): DMGUPLOAD running (3 shards in series, one child ~9.6 GB)
+- last progress: 2026-12-28T17:41:50Z mw4-b WILL LIKELY MISS 18:05Z: DMGUPLOAD shard 0/3 at 12+ min; after it, DMGCRASHUI ~20 min, DMGHEAL ~5, DMGPAGEW ~5, MATONCE (earlier runs here) - est. end ~18:30-18:45Z; run as written (each alone; side by side would risk OOM); every gate pushed as it ends
 
 ## Queue (in order)
 RUNNING: mw4-b (HEAD OF QUEUE, deadline 18:05Z: 3f932b404, COMMITHYGIENE + build + DMGUPLOAD DMGCRASHUI DMGHEAL DMGPAGEW MATONCE alone) -> then HOLDING for World-rocks' job. (hulleye-1, eyewing-1 were already DONE: nothing to stop.)
