@@ -1,55 +1,32 @@
-PAUSED truexg-2a (WORKER-3 box): card half complete; master half cut at 23/41 for surfid-1 (A0 priority); master half reruns after it
-
-== steps.txt:
+DONE truex-g1 part 2 of 6 (card = master + planes-truex-1 | master 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2)
 14:41:50 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8, part 2 of 6: AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
 14:41:54 build card exit 0
 14:42:23 build master exit 0
 18:39:42 gates card exit 1
+01:18:33 build master exit 0 (run 2: the master half again)
+01:44:20 build master exit 0 (run 2: the master half again)
+05:13:51 gates master exit 1
 
-== card half, every GATE line:
-GATE TAXICLEAR: FAIL (13)
-GATE TAXICLEAR: PASS
-GATE TAXICLEAR: PASS
-GATE TAXICLEAR: PASS
-GATE DMGUPLOAD: PASS
-GATE DMGUPLOAD: PASS
-GATE DMGUPLOAD: PASS
-GATE FLYPOSE: PASS
-GATE ROLLSND: PASS
-GATE LIVERYSET: PASS
-GATE HANDLE: PASS
-GATE PILLAR: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: FAIL
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE DERIVED: PASS
-GATE FIN: PASS
-GATE COWL: PASS
-GATE JOIN: PASS
-GATE SPECFIX: PASS
-GATE BENCH: PASS
-GATE AIDS: PASS
-GATE MUDDEPOSIT: PASS
-GATE WINGSTRUCT: PASS
-GATE POD: PASS
-GATE CANDIDATES: PASS
+== gate | card | master
+AIDS | PASS | PASS
+BENCH | PASS | PASS
+CANDIDATES | PASS | PASS
+COWL | PASS | PASS
+DERIVED | PASS | PASS
+DMGUPLOAD | PASS | PASS
+FIN | PASS | PASS
+FLYPOSE | PASS | PASS
+HANDLE | PASS | PASS
+JOIN | PASS | PASS
+LIVERYSET | PASS | PASS
+MUDDEPOSIT | PASS | PASS
+PARKED | - | PASS
+PILLAR | PASS | PASS
+POD | PASS | PASS
+ROLLSND | PASS | PASS
+SPECFIX | PASS | PASS
+TAXICLEAR | FAIL (13) | FAIL (13)
+WINGSTRUCT | PASS | PASS
 
-== meta:
-sha: 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8
-out: claude/ci-results-truexg-2a
-14:41:48 HEAD 9fe28289a6a952a48ff7ac4ea27d3109fccb65b8 (tree /workspace/wt-weld-g1)
-14:41:48 gates.txt filtered as W10's truexg-2 (17 box gates out, 110 left); part 2 of 6 = AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
-14:41:48 cmd (from flyDiy/): bash ci_input/truexg/job.sh /tmp/truexg2a 2 6
-21:51:34 PAUSED by A0 REDS (surfid-1 NOW, A0 priority): the CARD half is complete and kept (gates_card.txt, card_fails.txt); the MASTER half was cut at 23/41 jobs (DERIVED shards done, the light gates not yet), its log kept as gates_master_cut1.txt; job.sh stopped, gates.txt restored, its master worktree removed. After surfid-1 the master half reruns with job.sh's own master command (a fresh 129e7b9ce3 worktree, built, run_gates.js --only=<the same 19> --jobs=2) and job.sh's own summary code
+== FAIL lines on the card only (not on master):
+DONE-SUM

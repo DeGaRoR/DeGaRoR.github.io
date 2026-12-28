@@ -7,3 +7,4 @@ out: claude/ci-results-truexg-2a
 01:18:30 master half again: worktree /tmp/tg_wt_master HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2; list AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
 01:20:56 PAUSED again by A0 REDS (planes-taxifeet-1-tail first, priority): the master half had just built (01:18:33 exit 0) and started its gates; stopped, its worktree removed; it restarts from the start after the tail job.
 01:44:16 master half again: worktree /tmp/tg_wt_master HEAD 129e7b9ce3c6b4e940efbdc0a18a4b36c35027e2; list AIDS,BENCH,CANDIDATES,COWL,DERIVED,DMGUPLOAD,FIN,FLYPOSE,HANDLE,JOIN,LIVERYSET,MUDDEPOSIT,PARKED,PILLAR,POD,ROLLSND,SPECFIX,TAXICLEAR,WINGSTRUCT
+05:13:54 master half done (job.sh's summary code, unchanged)

@@ -1,60 +1,60 @@
-GATE TAXICLEAR: PASS
---- shard 2/4 (288.1 s) ---
-  11c the user's Cub   from the altiport apron after the slope roll-on: airborne at 99 s, the wing 5.56 m off (prop ob:tw_o19 at (314.7, -7809.3) in TAXI, t 70 s), 0 contacts | pivot: a turn of 159 deg that the wheels (11.3 m) cannot steer on the route - turning on the spot
-  11 the turn-around [shard 2/4] in 119 s
-GATE TAXICLEAR: PASS
---- shard 3/4 (502.5 s) ---
-  11 the turn-around [shard 3/4] in 444 s
-  12 the plots: 7 censused, 3 with a way of their own
-GATE TAXICLEAR: PASS
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 0 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 30 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 60 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 90 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 120 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 150 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 180 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 210 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 240 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 270 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 301 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 331 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 361 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 391 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 421 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 451 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 481 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 511 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 541 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 571 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 601 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 631 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 661 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 691 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 721 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 751 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 781 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 811 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 841 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 871 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 901 s
-[run_gates] 38/41 jobs done · running DMGUPLOAD/0 931 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 22 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 52 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 82 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 112 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 142 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 172 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 202 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 232 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 262 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 292 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 322 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 352 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 382 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 412 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 442 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 472 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 502 s
-[run_gates] 39/41 jobs done · running DMGUPLOAD/1 532 s
-[run_gates] 40/41 jobs done · running DMGUPLOAD/2 24 s
+  ok     TAIL-MSG: every tail line on an official plane names a value its built aeroplane uses (1 lines)
+  ok     STAB-TYPE: the garage tag's type off the join's measured stabH, as loaded, and off the stored card: the Super Petrel (test copy) cruci (stabH stored 0.2981, joined 0.2978, delta 3.6e-4); a Cub conv (stabH stored 0.0000, joined -0.0394, delta 3.9e-2); a T-tail on the fin-tip seat (the Electric trainer) t (stabH stored 0.1299, joined 0.9757, delta 8.5e-1)
+GATE JOIN: PASS
+=== SPECFIX ===
+  (tail guard: 33.0 s)
+
+GATE SPECFIX: PASS
+=== BENCH ===
+
+170/170 checks
+GATE BENCH: PASS
+=== AIDS ===
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+=== PARKED ===
+  11 NEGATIVE CONTROL (the leak re-opened): mine:parkC172 386160 tris under the Cub, 375594 under the metal Cessna; geometry 9ad7dba4b6ed3262 / e926933f61b897a4, atlas a831b317c9521434 / 967d4bffe2fffe82
+  281 checks
+GATE PARKED: PASS
+=== MUDDEPOSIT ===
+CUB: grid 137x90x37 (10578 airframe cells) 214 ms, 20 s run 358 ms; thrown 6575, hits 1601, coat 0.101
+C172: grid 141x104x42 (11904 airframe cells) 201 ms, 20 s run 253 ms; thrown 4710, hits 3933, coat 0.033
+GATE MUDDEPOSIT: PASS
+=== WINGSTRUCT ===
+  selftest: 19 of 19 caught
+  229 checks
+GATE WINGSTRUCT: PASS
+=== POD ===
+  (the flights: 788 s wall on 4 processes; reports/evidence/POD/flights.json)
+  414 checks, 0 failed (124 s)
+GATE POD: PASS
+=== CANDIDATES ===
+  selftest a pool tile without its picture: red (ok)
+  selftest the export all button back while parked (WS-551): red (ok)
+GATE CANDIDATES: PASS
+
+──────── summary ────────
+TAXICLEAR FAIL   521.3 s  [4 shards]
+DMGUPLOAD PASS   939.3 s  [3 shards]
+FLYPOSE   PASS    78.8 s
+ROLLSND   PASS    95.1 s
+LIVERYSET PASS    50.6 s
+HANDLE    PASS   157.2 s
+PILLAR    PASS   166.8 s
+DERIVED   FAIL  1800.0 s  [18 shards]
+FIN       PASS    13.4 s
+COWL      PASS    11.1 s
+JOIN      PASS    48.4 s
+SPECFIX   PASS   118.2 s
+BENCH     PASS    31.1 s
+AIDS      PASS    49.4 s
+PARKED    PASS   581.8 s
+MUDDEPOSIT PASS    41.4 s
+WINGSTRUCT PASS     7.8 s
+POD       PASS   123.8 s
+CANDIDATES PASS   214.9 s
+total           5050.4 s
+wall            12555.9 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
