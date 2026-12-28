@@ -3411,6 +3411,8 @@
   // apart, as before (the A/B)
   const shadowFoldWrittenOff = () => typeof window !== 'undefined' && (window.FLYDIY_FOLD_WRITTEN === 0 ||
     /[?&]foldwritten=0(?:&|$)/.test((window.location && window.location.search) || ''));
+  const shadowCabinFoldOff = () => typeof window !== 'undefined' && (window.FLYDIY_CABIN_FOLD === 0 ||
+    /[?&]cabinfold=0(?:&|$)/.test((window.location && window.location.search) || ''));   // B3: the cabin's insides in the one fold, as before
   const shadowFoldMat = (side, shadowSide) => {
     const mk = side + '|' + shadowSide; let mat = SHADOW_FOLD.mats.get(mk);
     if (!mat) { mat = MATLIB.make(THREE, 'basic', { colorWrite: false, depthWrite: false, side }, 'aircraft / shadow fold / depth'); mat.shadowSide = shadowSide; mat.name = 'craftShadowFold'; SHADOW_FOLD.mats.set(mk, mat); }   // pre-ok: depth only, writes no colour (the shadow pass reads its side)
@@ -3444,6 +3446,13 @@
     const writtenOff = shadowFoldWrittenOff();
     const groups = new Map();
     let nWritten = 0;
+    // B3 CABIN-FOLD (* Garage 28 Dec 2026, plans/PLANE-DRAWING-LIST-2026-12-28.md): the casters CABIN-FAR hides outside the cockpit (its
+    // live cabin: the seats, the crew layer, the liner, the frame inside the skin) fold APART, into folds of their own that are drawn only
+    // where the whole cabin is (the cockpit, the shed, a hurt cabin: cabinFar() below). Outside, those casters are hidden - their
+    // bones zero, their triangles collapsed - so their fold drew nothing but still ran every vertex: now it is not drawn at all.
+    // ?cabinfold=0: one fold for both, as before
+    const live = (!shadowCabinFoldOff() && mdl.cabinFar && mdl.cabinFar.live) ? new Set(mdl.cabinFar.live) : null;
+    const inside = o => { if (!live) return false; for (let q = o; q && q !== grp; q = q.parent) if (live.has(q)) return true; return false; };
     grp.updateMatrixWorld(true);
     grp.traverse(o => {
       if (!o.isMesh || !o.castShadow || o.userData.shadowFoldMesh) return;
@@ -3460,9 +3469,9 @@
       const wr = written.has(pa);
       if (wr && writtenOff) return why('written');
       if (g.drawRange && (g.drawRange.start !== 0 || g.drawRange.count !== Infinity)) return why('range');
-      const k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask;
+      const ins = inside(o), k = mt.side + '|' + mt.shadowSide + '|' + o.layers.mask + (ins ? '|in' : '');
       let G = groups.get(k);
-      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [], wr: [] });
+      if (!G) groups.set(k, G = { side: mt.side, shadowSide: mt.shadowSide, mask: o.layers.mask, list: [], wr: [], ins });
       if (wr) { G.wr.push(o); nWritten++; } else G.list.push(o);
     });
     for (const G of groups.values()) for (const o of G.wr) G.list.push(o);   // B4: the written ones last - their copies one range
@@ -3499,6 +3508,7 @@
       const fold = new THREE.SkinnedMesh(geo, mat);
       fold.name = 'craftShadowFold';
       fold.userData.shadowFoldMesh = true;
+      if (G.ins) { fold.userData.cabinInside = true; fold.name = 'craftShadowFoldCabin'; }   // B3: drawn only with the whole cabin
       fold.castShadow = true; fold.receiveShadow = false; fold.frustumCulled = true; fold.layers.mask = G.mask;
       fold.boundingSphere = all.clone();
       fold.computeBoundingSphere = function () { return this.boundingSphere; };
@@ -3555,9 +3565,10 @@
         if (M.g.index) (M.g.userData.ixMirror || (M.g.userData.ixMirror = [])).push({ ix: IX, io: M.io, vo: M.vo, n: M.ni, attr: geo.index, pos: posA, nrm: null, nv: M.n, shadowFold: true });
       }
       out.folds.push(fold); out.from += mem.length; out.to++; out.verts += nV;
+      if (G.ins) { (out.cabin || (out.cabin = [])).push(fold); out.cabinVerts = (out.cabinVerts || 0) + nV; }
     }
     mdl.shadowFold = out;
-    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, written: out.written, skip: Object.assign({}, skip) };
+    if (typeof window !== 'undefined') window.FLYDIY_SHADOW_FOLD = { from: out.from, to: out.to, verts: out.verts, written: out.written, cabinFolds: out.cabin ? out.cabin.length : 0, cabinVerts: out.cabinVerts || 0, skip: Object.assign({}, skip) };
     return out;
   }
   // THE FOLD'S BUFFERS AT THE HAND-OVER (ROUNDTRIP, A0 REDS 23 Dec: "no background loading in flight" red since PLANE-FOLD A, the first 40
@@ -17599,6 +17610,8 @@
     if (window.FLOWN_BAKE && FLOWN_BAKE.withKept) FLOWN_BAKE.withKept(crumbs); else crumbs();
     // PLANE-FOLD A: the casters left after the crumb rule, folded into a handful of shadow draws (shadowFoldBuild)
     // (read buildModel's own answer, model.fbBuilt - never FLOWN_BAKE.forPayload again: that call empties the bake's folds list, GATE DMGUPLOAD)
+    // B3: CABIN-FAR's cabin made here, before the fold, so the fold knows its live cabin (cabinReady, later under the same screen, warms it)
+    if (window.CABIN_FAR && !PHONE_FLY && model && !model.gen && !model.fbBuilt && !shadowCabinFoldOff()) CABIN_FAR.ready(THREE, model);
     try { if (model && !model.fbBuilt) shadowFoldUp(shadowFoldBuild(model)); } catch (e) { console.warn('plane fold: the shadow fold failed', e); }
     setExp(WORLD_EXPOSURE);
     // THE AEROPLANE FLEW OUT STILL REFLECTING THE SHED (user: "the planes look
@@ -23007,6 +23020,8 @@
     if (!window.CABIN_FAR || PHONE_FLY || !model || model.gen) return;
     const D = inGarage ? null : dmgNow();
     CABIN_FAR.frame(THREE, model, cam.mode === 'cockpit', inGarage, D, def, cabinToDef, poseHeld);
+    // B3 CABIN-FOLD: the cabin's own shadow folds drawn only with the whole cabin (outside, its casters are hidden: their bones zero)
+    const SF = model.shadowFold; if (SF && SF.cabin) { const on = !(model.cabinFar && model.cabinFar.simple); for (const f of SF.cabin) f.visible = on; }
   }
   // WS-299 GAUGECULL (* Planes, A0 for the Dylan release, 15 Dec): THE PANEL'S MOVING PARTS UNDER 4 PX ARE NOT DRAWN
   // OUTSIDE THE COCKPIT. The census (asks/WS-299-part-census.md): a flown aeroplane draws 52-70 hands, cards, switches
