@@ -2,3 +2,8 @@ WORKER-6: SHA a411261b2c52b718a1581ec7ca223e87dcce557d (want a411261b2c52b718a15
 cmd: cd flyDiy && bash ci_input/planes-flexbis/job.sh ../ci/planes-flexbis-4
 the 12 points were all in the clone already (by full SHA), so no --unshallow / --depth=100000 fetch was made: a full-history fetch filled this box's disk before
 end 2026-12-28T20:31:38Z; job.sh exit 1
+
+== RESTART 2026-12-28T20:38:29Z: the first run lost its worktree at 20:31Z after 2 of 12 points - WORKER-6's own fault: a second job's runner removed every /workspace/wt-* worktree at its start (now fixed). Points d41d2c206a and babdbaa110 are kept from the first run (commit c5f321c, the same SHA and box); points 3-12 run now, with PTS cut to them in this worktree's job.sh (a local edit, never committed).
+WORKER-6: SHA a411261b2c52b718a1581ec7ca223e87dcce557d (want a411261b2c52b718a1581ec7ca223e87dcce557d; claude/ci-input-planes-flexbis-4) start 2026-12-28T20:38:29Z nproc 4 node v22.24.0
+cmd: cd flyDiy && bash ci_input/planes-flexbis/job.sh ../ci/planes-flexbis-4
+the 12 points were all in the clone already (by full SHA), so no --unshallow / --depth=100000 fetch was made: a full-history fetch filled this box's disk before

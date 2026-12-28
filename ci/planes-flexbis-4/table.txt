@@ -1,0 +1,11 @@
+== d41d2c206a G2640: a stressed-skin boom is a shell - covered lofted booms of carbon / alloy / plywood 
+build 0 wingflex 1 designcheck 0 
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 571 rad/s)
+  ok     200 N sideways at the post: 2.8 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 18.9 mm
+== babdbaa110 train L24c: merge origin/claude/ready/town-road-sides
+build 0 wingflex 1 designcheck 0 
+  ok     the carbon mosquito's boom flies on a shell cluster (omega 571 rad/s)
+  ok     200 N sideways at the post: 2.8 mm against the drawn carbon shell's 1.8 mm (within 2x)
+  ok     ...and the revert switch (shellBoom 0) is the soft truss again: 18.9 mm
+GATE DESIGNCHECK: PASS
