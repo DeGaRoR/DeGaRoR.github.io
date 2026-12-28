@@ -1,0 +1,1 @@
+RUNNING game-ws812eye-1 (started 21:22:02): claude/game/ws812eye-1 38b41eea4, bash ci/ws812eye-1/run.sh "/workspace/wt-job-game-ws812eye-1/out-ws812eye-1" as written, from the repo root, alone (one lane); out-game-ws812eye-1/ copied to ci/ws812eye-1-out/ (PNGs and JSONs included) and pushed after every gate
