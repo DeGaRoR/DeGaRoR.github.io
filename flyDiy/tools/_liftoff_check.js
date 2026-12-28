@@ -233,7 +233,7 @@ if (TRACE) {
   for (const one of TRACE.split(',')) {
     const [nm, id, wn] = one.split(':'), card = (PL.find(p => p[0] === nm) || [])[1];
     if (!card) { console.log('  no plane ' + nm); continue; }
-    const wind = wn === 'x4' ? 4 : 0, rows = [];
+    const wind = wn === 'x4' ? 4 : wn === 'along+3' ? [0, 3] : wn === 'along-3' ? [0, -3] : 0, rows = [];
     global.__LIFTOFF_TRACE = rows;
     const r = fly(card, id, wind, process.argv.includes('--old'));
     global.__LIFTOFF_TRACE = null;
