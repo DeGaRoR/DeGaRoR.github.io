@@ -413,6 +413,7 @@ const GATES = [
   // = 1 ms: never lifted while steps land), diag (?diag=quick to its report, the graphics restored). Four page runs ONE AT A
   // TIME (~4 GB each), ~2 min each and the diag ~6 min
   { id: 'BOOTLIFT', file: '_bootlift_check.js', tier: 'full', timeout: 3600_000, weight: 2, wall: 720 },
+  { id: 'BOOTSTALL', file: '_bootstall_check.js', tier: 'full', timeout: 1800_000, weight: 2, wall: 900 },   // WS-770 (A0 28 Dec): a loading that has stopped before run() says so in plain words (the HP's 18 % in 'vendor'); the parser held on purpose, two pages; --selftest three mutants
   { id: 'WORLDRENDER', file: 'test_world_render.js', tier: 'core' },
   // the hangar prop library: baked payload vs the declared table
   { id: 'PROPS', file: '_prop_check.js', tier: 'core' },
