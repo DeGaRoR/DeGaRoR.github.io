@@ -1,0 +1,5 @@
+job ws808-programs-b2 (from * A0 REDS; WORKER-8, node only, own container, no helper)
+start 2026-12-28T19:34:21Z; ref claude/garage-ws808-programs-b2 5c1bdf0a662c21ce357c9164ace9519a84f6e4cd; HEAD 5c1bdf0a662c21ce357c9164ace9519a84f6e4cd; master fetched 4d5ce1961a; nproc 4; node v22.24.0
+cmd (worktree root): bash ci/ws808-programs/run.sh ci/ws808-programs-b2-out
+read-only, 8 GB heap (A0); the page in node, no browser
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
