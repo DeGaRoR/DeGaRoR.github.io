@@ -49,3 +49,8 @@ PILOTACT  PASS    88.0 s
 GATE DMGINTEGRITY: PASS
 DMGINTEGRITY PASS    81.8 s
 == line 11 start 09:15:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+   line 11 exit 0 09:16:55
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+POSEBACK  PASS    59.6 s
+== line 12 start 09:16:55: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HITBOX,MUDFLY,AFB0220,MONOWHEEL,STICKERFIT,COOKRETRY,PHONEFX,DMGDAMP,ONEWAYLAND,HYDROTRIM,SMALLSKIN,COVER
