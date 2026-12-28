@@ -1,0 +1,1 @@
+RUNNING c28-f (started 09:52:55Z): bash ci/c28/run.sh f "/workspace/wt-job-c28-f/out-c28-f" from the repo root, alone; pushed after every line (out in ci/c28-f-out/)

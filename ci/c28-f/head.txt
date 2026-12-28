@@ -1,0 +1,4 @@
+HEADCHECK git rev-parse HEAD = d34e76cd3aefd96e2bd2cec87bec561f682625a9 = the job ref (fresh detached worktree)
+3
+ci/c28/c28-f.txt exists
+build (once, never committed) exit 0 09:52:55
