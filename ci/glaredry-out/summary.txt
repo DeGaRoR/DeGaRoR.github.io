@@ -1,5 +1,8 @@
 glaredry HEAD 027f8b5d96bdc6885af8233701b278c7e3c64d9f
-RUNNING glaredry
+RAN glaredry
 BUILD | exit 0 | 3 s
 PAGE_B | exit 1 | 560 s
 [16:52:37] FAIL Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+PAGE_A | exit 143 | 493 s
+[17:02:18] FAIL Error: page_rig: a page call took over 150 s: Promise.resolve((() => { const B = window.BOOT; if (!B) return { up: false, stat
+DONE glaredry
