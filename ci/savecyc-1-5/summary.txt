@@ -1,1 +1,2 @@
-RUNNING savecyc-1-5 (WORKER-8) since 2026-12-28T13:41:14Z - a fresh run of the shard after the pause; the paused run in paused_run_0404Z/
+RUNNING savecyc-1-5 (WORKER-8) - 1 of 105 cards done at 14:00Z (~11 min a card)
+builds/boatlab/fourBare.json | fus STABLE (0/-) | cowl - | 769 s
