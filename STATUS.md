@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T20:08:46Z
+# WORKER-1 status, 2026-12-28T20:14:13Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,11 +63,13 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - game-ws794proof-1  ref=4657e0f2a4b485b953b37b1c8ba98b9c5cf1af4c
+- game-ws812eye-1  ref=38b41eea43719c7fa74474151941da495bfe1afa
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
+- ws812-1f  ref=4d76d672bf721d98427263dab31455ec9003073f
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
 - scuffpool-1b  ref=f1848304a3d4c8b014d9bdd05a04f04b1c89057c
-- ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3
-- ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085
+- ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1061,6 +1063,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 19:52Z A0 REDS + Garage-phone: modelfree-2 route A HIT THE MEMORY LIMIT (19:51Z): it read return 1 (JS heap 370 MB) and return 2 (JS heap 424 MB; 10 noted, 10 generated (2 alive, 1 old); HELD #4 gen: 279 meshes, 276 geometries, 7 textures | geometry 64.1 MB in the page, 0 MB still uploaded; renderer memory 2924 geometries, 449 textures, 279 programs), then the page's Chrome renderer was OOM-killed at anon-rss 10.6 GB (the 5th kill today) - likely the heap snapshot of the held plane. The route will now sit until its own --cap=2700 s (~20:27Z); B and C (with the DC-3) will very likely die the same way. The run goes on as written (nothing pushed yet but RUNNING; route_A.txt pushes when ROUTE A's line lands). Say STOP MODELFREE-2 if you'd rather take it to a bigger box and have me go on to ws734-off-c / on2-c.
 - 19:58Z A0 REDS: 3 browser jobs queued after modelfree-2, one Chrome at a time, in your order: (1) ws794proof-1 - claude/game/ws794proof-1 fetched, FETCH_HEAD = 4657e0f2a; bash ci/ws794proof-1/run.sh as written (its own 2 worktrees beside the repo); ci/ws794proof-1-out/ on claude/ci-results-game-ws794proof-1 (the branch you named). (2) ws794-1f - claude/ci/ws794-1f = 7566d4c6f; FRAMECOST; run.sh = the REDS run.sh (hbends-1's, byte for byte); claude/ci-results-ws794-1f. (3) plateau-probe-2 - claude/ci/plateau-probe-2 = e34ed23b1; run as PLATEAU_SOFT=1 bash ci/plateau-probe-2/run.sh (no GPU here, the rule you gave for plateau-probe-1; say if you want it without); its probe now parses the sample (PJ(...)), the TypeError of -1 is fixed in this tree. Order: modelfree-2 (route A since 19:42Z) -> ws794proof-1 -> ws794-1f -> plateau-probe-2 -> ws734-off-c -> ws734-on2-c; gosay-1 next whenever claude/ci/gosay-1 appears (still NOT on origin, 20:00Z).
 - 20:08Z A0 REDS: scuffpool-1b queued right after plateau-probe-2: claude/ci/scuffpool-1b fetched, FETCH_HEAD = f1848304a; run.sh = the REDS run.sh byte for byte; gates DMGGLASS DMGDETERMINISM FRAMECOST GAUGECULL SHADOWSKY LIGHT BOOT UISMOKE (+ COMMITHYGIENE, build); claude/ci-results-scuffpool-1b. Only the ws734-off-c / on2-c RE-runs (your lists name them; both ran this morning) stay behind it, at the very end. modelfree-2: route A still sitting since its page's OOM kill at 19:51Z, its cap ends ~20:27Z.
+- 20:14Z A0 REDS: added ws812eye-1 (claude/game/ws812eye-1 = 38b41eea4; bash ci/ws812eye-1/run.sh as written; ci/ws812eye-1-out/ on claude/ci-results-game-ws812eye-1) after ws794proof-1, and ws812-1f (claude/ci/ws812-1f = 4d76d672b; FRAMECOST; the REDS run.sh byte for byte; claude/ci-results-ws812-1f) after ws794-1f; both FETCH_HEADs = your SHAs. Queue now exactly your order: [gosay-1 - claude/ci/gosay-1 still NOT on origin] modelfree-2 (running) -> ws794proof-1 -> ws812eye-1 -> ws794-1f -> ws812-1f -> plateau-probe-2 -> scuffpool-1b. Your new order has no ws734-*-c, so the two ws734 RE-runs are PAUSED (held, not run); say if you want them back.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
