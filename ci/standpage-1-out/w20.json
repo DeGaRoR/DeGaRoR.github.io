@@ -1,0 +1,105 @@
+{
+ "start": "w20",
+ "build": "builds/cessna172r_2026-11-08.json",
+ "frames": 1200,
+ "errors": [],
+ "bootS": 290.136,
+ "go": "ok",
+ "p1": {
+  "tag": "stand",
+  "phase": "TAXI",
+  "cgPage": [
+   -8437.98,
+   40.06,
+   -19265.97
+  ],
+  "stand": {
+   "steps": 0,
+   "cg": [
+    -8437.97,
+    40.06,
+    -19265.98
+   ],
+   "obstN": null,
+   "tkPairs": null,
+   "gndSampled": 0,
+   "gndSkipped": 0,
+   "gcCells": null,
+   "dmg": {
+    "armedN": 0,
+    "yields": 0,
+    "breaks": 0
+   },
+   "memo": {
+    "hits": 0,
+    "misses": 530801,
+    "wearReads": 458
+   },
+   "tiles": 76009,
+   "obstacles": [
+    {
+     "id": 492,
+     "tag": "item",
+     "d": 27.8,
+     "reach": 38.4,
+     "top": 50.7
+    },
+    {
+     "id": 494,
+     "tag": "item",
+     "d": 40.8,
+     "reach": 39.2,
+     "top": 50.2
+    }
+   ],
+   "trunks25": 0,
+   "trunkNearest": null
+  },
+  "gotProbe": true
+ },
+ "p2": {
+  "tag": "taxi",
+  "phase": "TAXI",
+  "cgPage": [
+   -8433.57,
+   39.28,
+   -19198.92
+  ],
+  "stand": {
+   "steps": 1202,
+   "cg": [
+    -8433.65,
+    39.28,
+    -19199.06
+   ],
+   "obstN": null,
+   "tkPairs": null,
+   "gndSampled": 405,
+   "gndSkipped": 15390,
+   "gcCells": null,
+   "dmg": {
+    "armedN": 217,
+    "yields": 0,
+    "breaks": 0
+   },
+   "memo": {
+    "hits": 4987,
+    "misses": 7763328,
+    "wearReads": 7231447
+   },
+   "tiles": 76917,
+   "obstacles": [],
+   "trunks25": 0,
+   "trunkNearest": null
+  },
+  "gotProbe": true
+ },
+ "armedShare": 0.181,
+ "simw": {
+  "phase": "live",
+  "reason": null,
+  "live": true,
+  "inline": null
+ },
+ "wallS": 417.296
+}
