@@ -1,6 +1,6 @@
-2026-12-28T17:54:13Z
-RUNNING: ws784-1-master since 17:54Z 28 Dec (* A0 REDS for Planes-seaplanes: WS-784's before column on master 4d5ce1961a; 37f84cca8b; from flyDiy/: bash ci_input/ws784/job.sh ../ci/ws784-1-master master; an editor page of ~5 GB, alone, ~45 min; ci/ws784-1-master/) | next: nothing (a release job from A0 goes first) | DONE: ws785-1 723d005f3 (build 0; LINEUP FAIL (1): 'FAIL jolene HOME cub: calm air leaves by the V's right arm for 31 (G772) ...'; MISSIONFEAS FAIL (2): 'FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME) ...', 'FAIL 3d ...and stops on the stand (920 m)'), shaderline-2 f094ce6fa (BOOTLIFT FAIL (1)), shaderline-1 b34bf8ad0 (ALL PASS), seatcull-2a a1fd0bf27 (ALL PASS), stand-1 2956c60db, meshpool-5 a10af1dc6 (COVERBLOCKS FAIL (1)) | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 ws784-1-master (here, alone)
+2026-12-28T18:12:05Z
+RUNNING: ws784-1-master since 17:54Z 28 Dec (* A0 REDS for Planes-seaplanes: WS-784's before column on master 4d5ce1961a; 37f84cca8b; job.sh master: its master worktree HEAD 4d5ce1961a, build(master) 0, now FLOATBITS on master (an editor page of ~5-10 GB), alone; ci/ws784-1-master/) | next: ws785-3 (7c19b9aef3; build, MISSIONFEAS --show with the taxi debug, ~7 min) | DONE: ws785-1 723d005f3 (LINEUP FAIL (1), MISSIONFEAS FAIL (2)), shaderline-2 f094ce6fa (BOOTLIFT FAIL (1)), shaderline-1 b34bf8ad0 (ALL PASS), seatcull-2a a1fd0bf27 (ALL PASS), stand-1 2956c60db, meshpool-5 a10af1dc6 (COVERBLOCKS FAIL (1)) | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 ws784-1-master (here, alone) / 2 ws785-3
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
