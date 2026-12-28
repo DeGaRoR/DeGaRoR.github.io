@@ -1,0 +1,2 @@
+job deform-perfrest-a2 (* A0 REDS, Deform's analysis); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-28T16:04:32Z
+ref claude/scratch-deform-perfrest-a2 = 22c33f26a1d9b994ce982dfe1e92a70fd17c0fb2, HEAD 22c33f26a1d9b994ce982dfe1e92a70fd17c0fb2 (fresh detached worktree); cmd from its root: bash ci_tools/deform-perfrest/run.sh; its out ci/deform-perfrest-a/ copied under out/ (files over 1 MB listed, not pushed; summary.txt also at the top); nothing under flyDiy/ committed
