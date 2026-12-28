@@ -1,0 +1,4 @@
+cessna172r_2026-11-08.json mn_strip {"len":250,"wid":18,"surface":6,"elev":346.7980078261866,"hdg":-95,"altiport":false,"profile":null}
+sheet {"mass":0,"VRot":26.1,"TORun":407,"VTailUp":99,"flapsTO":null}
+pose hold along 70.0 of +- 125 | run ahead 195 m
+t 0.0 HOLD V 0.0 along 71.2 cross -0.0 flap 0.00
