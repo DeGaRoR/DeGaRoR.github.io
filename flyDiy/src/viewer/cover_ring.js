@@ -258,6 +258,8 @@ var COVER_RING = (() => {
   // gap 9 m). A fixed calm comes back with its own proof; ?plantcalm=1 = on, as shipped in the tree before this line
   const CALM = { on: false, k: 0.4, far: 0.55, speed: 15, n: 0, held: 0 };
   try { if (/[?&]plantcalm=1(?:&|$)/.test(location.search)) CALM.on = true; } catch (e) {}
+  // PLANT-ORDER (render_world.js, World-rocks 28 Dec): the cover between rung 0 and rung 1 of the trees, nearest first; -1 without it
+  let COVER_ORDER = -1; try { if (/[?&]plantorder=[12](?:&|$)/.test(location.search)) COVER_ORDER = -1.45; } catch (e) {}
   // will this frame redraw the world's sun map (render_world.js SHADOW_RATE: counted after the rings' update)
   const sunMapFrame = () => { const R = typeof window !== 'undefined' && window.SHADOW_RATE; return !!(R && R.due && R.due()); };
   const ledgerFrame = () => (typeof document !== 'undefined' && document.timeline && document.timeline.currentTime != null) ? document.timeline.currentTime : null;
@@ -1248,7 +1250,7 @@ var COVER_RING = (() => {
       bm.userData.geoIds = new Map(geos.map(g => [g, bm.addGeometry(g)]));
       bm.userData.nVis = 0; bm.visible = false;
       bm.perObjectFrustumCulled = true; bm.sortObjects = false; bm.frustumCulled = false;   // three's per-instance culling, each camera
-      bm.matrixAutoUpdate = false; bm.renderOrder = -1;   // at the origin for ever; an occluder before the ground (render_world.js ORDER_NOTE)
+      bm.matrixAutoUpdate = false; bm.renderOrder = COVER_ORDER;   // at the origin for ever; an occluder before the ground (render_world.js ORDER_NOTE; PLANT-ORDER)
       bm.castShadow = cast; bm.receiveShadow = true;
       bm.userData.coverKind = P[0].kind;
       bm.name = 'cover:' + P[0].kind;
@@ -2110,7 +2112,7 @@ var COVER_RING = (() => {
         // geometry's at every instance otherwise
         m.geometry.boundingSphere = sph; m.boundingSphere = sph;
         m.frustumCulled = true; m.matrixAutoUpdate = false;   // at the origin, for ever
-        m.renderOrder = -1;   // occluders before the ground (render_world.js ORDER_NOTE)
+        m.renderOrder = COVER_ORDER;   // occluders before the ground (render_world.js ORDER_NOTE; PLANT-ORDER)
         m.castShadow = list[0].cast; m.receiveShadow = true;
         m.userData.coverKind = list[0].kind;   // cover / shrub / rock / debris: the instruments' read (PERF 2026-09-23)
         if (LAWN) m.userData.lawn = true;      // GRASS-CARDS: the lawn's draws apart (the cost rig, tools/perf/lawn_rig.js)

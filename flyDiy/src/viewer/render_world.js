@@ -1849,6 +1849,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
   //     partition) + partRan + copies (instance matrices written); cRing / rRing / grass / lawn / rockL (the cover parts); stand; rockMap.
   // Every 60th frame (frame % 60 === 1) the scene's census: [frame, objects, meshes, casters, casters under visible parents, ms] - that
   // frame carries the census's own walk. Nothing is drawn differently.
+  // PLANT-ORDER (World-rocks 28 Dec, A0: low flight over home, the card at 33-39 ms, the plants several layers deep): the
+  // occluders all said renderOrder -1 (ORDER_NOTE), and inside one order the opaque sort (app.js SOLID-FIRST) goes by material
+  // before distance - so a far rung or an impostor whose material is older was shaded whole and painted over by the near trees
+  // and the cover in front of it. ?plantorder=1: a ladder of families inside the occluders, nearest first - rung 0 (-1.5), the
+  // cover ring (-1.45, cover_ring.js), rung 1, 2, 3 (-1.4, -1.3, -1.2), the impostors and everything else where it was (-1), all
+  // still before the ground (-0.4 .. -0.1). ?plantorder=2: the same, and inside a rung its trees front to back (the partition
+  // walks its 64 m cells nearest first; costs a re-deal when the order of the cells changes). The depth test decides the
+  // picture, not the order: opaque, alpha-tested, alpha-to-coverage per sample - the nearest sample wins either way.
+  // TREE-TINT: a rung's colour slot j was written at planting from the j-th tree of the series, while the partition deals the
+  // trees' MATRICES in walk order - so a drawn tree wears the tint of whichever tree was planted j-th, and a re-deal moves the
+  // tints between trees. ?treetint=follow: each tree's tint is kept with its matrix and dealt with it. A look change against
+  // today (the right tints, steady): the user's call; ?plantorder=2 is pixel-equal to ?plantorder=1 only with it on.
+  const PLANT_ORDER = (() => { const m = typeof location !== 'undefined' && /[?&]plantorder=([12])(&|$)/.exec(location.search || ''); return m ? +m[1] : 0; })();
+  const TREE_TINT = typeof location !== 'undefined' && /[?&]treetint=follow(&|$)/.test(location.search || '');
+  const rungOrder = ri => ri === 0 ? -1.5 : Math.min(-1.05, -1.5 + 0.1 * ri);
   const RPROBE = (typeof location !== 'undefined' && /[?&]rockprobe=1(&|$)/.test(location.search || '')) ? (() => {
     const cols = ['frame', 'sm', 'smDraw', 'smN', 'big', 'far', 'farRan', 'cover', 'near', 'nearRan', 'part', 'partRan', 'copies', 'cRing', 'rRing', 'grass', 'lawn', 'rockL', 'stand', 'rockMap'];
     const C = {}; cols.forEach((k, i) => { C[k] = i; });
@@ -6169,9 +6184,21 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // same bytes as before). A rung whose list is unchanged already holds those bytes: it was written by the deal that made its
       // key. Before, every tree in reach was copied (a subarray view each) and the key then decided only the upload. ?partsig=0: the
       // old single walk.
-      const deal = (cp, kk) => {
+      // PLANT-ORDER 2: the cells the reach overlaps, nearest first (their centres; ties by index - one order for one eye)
+      let CELLS = null;
+      if (PLANT_ORDER === 2) {
+        CELLS = [];
         for (let cz = cz0; cz <= cz1; cz++) for (let cx = cx0; cx <= cx1; cx++) {
-          const c = cz * G.nx + cx;
+          const ex = G.x0 + (cx + 0.5) * PCELL - cg[0], ez = G.z0 + (cz + 0.5) * PCELL - cg[2];
+          CELLS.push([ex * ex + ez * ez, cz * G.nx + cx]);
+        }
+        CELLS.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      }
+      const cols = rec.cols;
+      const deal = (cp, kk) => {
+        const w = cx1 - cx0 + 1, nc = CELLS ? CELLS.length : Math.max(0, cz1 - cz0 + 1) * Math.max(0, w);   // (no overlap: no cell, as the old loops)
+        for (let ci = 0; ci < nc; ci++) {
+          const c = CELLS ? CELLS[ci][1] : (cz0 + Math.floor(ci / w)) * G.nx + cx0 + ci % w;
           for (let o = G.start[c], oe = G.start[c + 1]; o < oe; o++) {
             const i = G.order[o];
             const dx = pos[i * 3] - cg[0], dy = pos[i * 3 + 1] - cg[1], dz = pos[i * 3 + 2] - cg[2];
@@ -6186,7 +6213,10 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               if (j && R[j] <= R[j - 1]) continue;
               if (d >= R[j] + hw) continue;
               if (j && d < R[j - 1] - hw) break;
-              if (cp === true || (cp && cp[si][j])) rec.buf[si][j].set(mats.subarray(i * 16, i * 16 + 16), kk[si][j] * 16);
+              if (cp === true || (cp && cp[si][j])) {
+                rec.buf[si][j].set(mats.subarray(i * 16, i * 16 + 16), kk[si][j] * 16);
+                if (cols) { const a = rec.rungs[si][j][0].instanceColor.array, o3 = kk[si][j] * 3; a[o3] = cols[i * 3]; a[o3 + 1] = cols[i * 3 + 1]; a[o3 + 2] = cols[i * 3 + 2]; }   // (TREE-TINT)
+              }
               kk[si][j]++;
               if (kk === k) sig[si][j] = (Math.imul(sig[si][j], 31) + i + 1) | 0;
             }
@@ -6218,6 +6248,8 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // is sized for the whole series, and a band holds a fraction of it
             if (c) { m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, c * 16); m.instanceMatrix.needsUpdate = true; }
           }
+          // TREE-TINT: the rung's one colour buffer (shared by its parts, G1200) goes up with the matrices
+          if (cols && c && rec.rungs[si][b][0]) { const ic = rec.rungs[si][b][0].instanceColor; ic.clearUpdateRanges(); ic.addUpdateRange(0, c * 3); ic.needsUpdate = true; }
         }
       if (RPROBE && !PART_SIG) { let s = 0; for (const a of k) for (const v of a) s += v; RPROBE.cur[RPROBE.C.copies] += s; }
     }
@@ -6790,7 +6822,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         const cnt = [0, 0, 0];
         list.forEach((T, i) => { ser[i] = seriesOf(T.r, TREE_MIX.mixDead && T.mixDead >= 0 ? T.mixDead : P.dead, P.stand); cnt[ser[i]]++; });
         cnt.forEach((c, si) => sheetNeed(P.key, si, c, layerOf(impM[si])));
-        const rec = { n, mats: new Float32Array(n * 16), pos: new Float32Array(n * 3), ser,
+        const rec = { n, mats: new Float32Array(n * 16), pos: new Float32Array(n * 3), ser, cols: TREE_TINT ? new Float32Array(n * 3) : null,
                       buf: [], rungs: [], x: ox, z: oz, own: true, key: P.key };   // key: TREE_LOD.find's (G1110)
         const meshes = [], imps = [];
         P.series.forEach((S, si) => {
@@ -6799,6 +6831,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           if (!cnt[si]) { imps.push(null); return; }
           S.ladder.forEach((R, ri) => { const sh = rungShared(rec.buf[si][ri], cnt[si]); for (const q of R.parts) {
             const m = mk(q.geo, q.mat, cnt[si], true);
+            if (PLANT_ORDER) m.renderOrder = rungOrder(ri);   // (PLANT-ORDER)
             m.instanceMatrix = sh.im; m.instanceColor = sh.ic;   // G1200: the rung's parts share them (rungShared)
             m.customDepthMaterial = q.depth;
             // THE COLOUR BUFFER IS ALLOCATED AT CAPACITY (rungShared), before the
@@ -6851,6 +6884,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             H.rec.pos.set([T.x, T.h, T.z], i * 3);
             const j = at[si]++;
             for (const band of H.rec.rungs[si]) for (const m of band) m.setColorAt(j, c3);
+            if (H.rec.cols) { H.rec.cols[i * 3] = c3.r; H.rec.cols[i * 3 + 1] = c3.g; H.rec.cols[i * 3 + 2] = c3.b; }   // (TREE-TINT)
           } else for (const m of H.meshes) { m.setMatrixAt(i, m4); m.setColorAt(i, c3); }
           // the side's one impostor mesh: every tree, its series' layer
           // (G1461, SOFT-GPU: the one mesh is the LAST entry - side() pushes a null per empty series before it, and with
@@ -7527,7 +7561,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
               const R = RS[ri], sh = rungShared(bufs[si][ri], cnt[si]), L = [];
               for (const pq of R.parts) {
                 if (unitMark() > fillDeadline) { act += performance.now() - ts; yield; ts = performance.now(); }
-                const m = new THREE.InstancedMesh(pq.geo, pq.mat, cnt[si]); m.renderOrder = -1;   // occluders first (ORDER_NOTE)
+                const m = new THREE.InstancedMesh(pq.geo, pq.mat, cnt[si]); m.renderOrder = PLANT_ORDER ? rungOrder(ri) : -1;   // occluders first (ORDER_NOTE; PLANT-ORDER)
                 m.instanceMatrix = sh.im; m.instanceColor = sh.ic;   // G1200: the rung's parts share them (rungShared)
                 // THE FILL CASTS (W0c.17). "Canopies only - no trunks, no
                 // shadows" was the cone's rule, and the fill is the tree line
@@ -7547,7 +7581,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
           // G2932: a rung's parts share ONE matrix and ONE colour attribute (rungShared), so the build writes each tree once a
           // RUNG (P.one, its first part), not once a part - the same bytes, a half to a third of the writes
           for (const P of perSer) if (P) { P.ms = [].concat(...P.byRung); P.one = P.byRung.map(L => L[0]).filter(Boolean); }
-          const rec = { n, mats: new Float32Array(n * 16), pos: new Float32Array(n * 3), ser,
+          const rec = { n, mats: new Float32Array(n * 16), pos: new Float32Array(n * 3), ser, cols: TREE_TINT ? new Float32Array(n * 3) : null,
                         buf: bufs,
                         rungs: SH.series.map((S, si) => perSer[si] ? perSer[si].byRung : Array.from({ length: nrOf(S) }, () => [])), x: ox, z: oz,
                         key: SH.key };   // key: TREE_LOD.find's (G1110)
@@ -7580,6 +7614,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             // overwrite it: the capacity slot then holds a real tree, which is
             // what GATE WORLDRENDER's cull-sphere check reads (setMatrixAt kept: the gate's stand-in sees only that door)
             for (const mm of P.one) { mm.setMatrixAt(j, m4); mm.setColorAt(j, c3); }
+            if (rec.cols) { rec.cols[i * 3] = c3.r; rec.cols[i * 3 + 1] = c3.g; rec.cols[i * 3 + 2] = c3.b; }   // (TREE-TINT)
             MI.setMatrixAt(J, m4); MI.setColorAt(J, c3); MIL[J++] = lay[si];
             const bb = BB[si]; if (pv.x < bb[0]) bb[0] = pv.x; if (pv.y < bb[1]) bb[1] = pv.y; if (pv.z < bb[2]) bb[2] = pv.z;
             if (pv.x > bb[3]) bb[3] = pv.x; if (pv.y > bb[4]) bb[4] = pv.y; if (pv.z > bb[5]) bb[5] = pv.z; bb[6] = Math.max(bb[6], sv.x, sv.y);
