@@ -1,0 +1,1 @@
+RUNNING ws812-3f (started 22:39:50): claude/ci/ws812-3 ea8938dc6, bash ci/ws812-3f/run.sh "/workspace/wt-job-ws812-3f/out-ws812-3f" as written, from the repo root, alone (one lane); out-ws812-3f/ copied to ci/ws812-3f-out/ (PNGs and JSONs included) and pushed after every gate
