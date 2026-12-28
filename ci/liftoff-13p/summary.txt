@@ -1,3 +1,5 @@
-RUNNING liftoff-13p on WORKER-4, 20:39Z; run.sh's summary so far:
+run.sh exit 0; its summary word for word (also ci/liftoff-13p-out/summary.txt):
 liftoff-13p HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262
 BUILD | exit 0
+PLATEAU | exit 0
+DONE liftoff-13p
