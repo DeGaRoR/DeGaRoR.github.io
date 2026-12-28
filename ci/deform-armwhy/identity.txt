@@ -1,2 +1,3 @@
 cub/trunk25/on W -> P: IDENTICAL every frame (360), hash 9683e7c076eecd71
 cub/noseover/on W -> P: IDENTICAL every frame (360), hash 49a00993687b87a2
+careful.js: W and P the same, byte for byte (9 cases)
