@@ -1,0 +1,5 @@
+  BAD PC-6 w4 x4: [+hdg (down 21.1 %)] plenty k 1.4 Vr 31.2 | off at 28.5 m/s (1.28 Vs) in 78 m, 15 m in 308 m | CROSSWIND | FALL {"t":0.6,"h":-10.1,"by":0.32} | over the tops: record 8.9 m (at 104), canopy map 8.9 m (at 104)
+  FAIL PC-6 w4 x4: B. the height fell 0.32 m at -10.1 m, 0.6 s after the lift-off
+(329 s) [shard 11/24]
+GATE LIFTOFF: FAIL (1)
+SHARD 11/24: 8 of 191 heavy jobs
