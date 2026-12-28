@@ -9,3 +9,9 @@ BUILD | exit 0
 BOOTLIFT | exit 1 | 1997 s | GATE BOOTLIFT: FAIL (1);
 == FAIL rows, word for word
 BOOTLIFT |   FAIL hard: the hard timeout past from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s; {"atWorldMs":93,"hardMs":1500,"lastResortMs":7500,"endMs":8097})
+
+== WORKER-6: run_gates' own summary row for BOOTLIFT, word for word
+BOOTLIFT  FAIL  1996.4 s
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     0.8 s

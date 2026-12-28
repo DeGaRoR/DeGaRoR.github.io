@@ -1,3 +1,4 @@
 WORKER-6: SHA 1942e0e9ba0a655d0b180d6ba75faca082f33e82 (want 1942e0e9ba0a655d0b180d6ba75faca082f33e82; claude/ci/bootlift-hard-1), a fresh detached worktree
 cmd, from the repo root: bash ci/bootlift-hard-1/run.sh "$PWD/out-bootlift-hard-1"; out-bootlift-hard-1/ copied here after every gate
 start 2026-12-28T18:59:45Z
+run.sh exit 1; end 2026-12-28T19:33:12Z
