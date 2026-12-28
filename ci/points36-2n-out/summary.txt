@@ -1,7 +1,8 @@
-RUNNING points36-2n
+DONE (reds: read against master d33acdc92a's base) points36-2n
 JOB points36-2n
 HEAD ed2fd1a12ec8d9d32c44e2bf6e380bf7b774f4c7
 node v22.23.5 nproc 4 start 2026-12-28T14:52:19Z
+end 2026-12-28T15:14:10Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -14,6 +15,7 @@ CONTACT | exit 1 | 382 s | GATE CONTACT: FAIL;
 PROGRAMS | exit 0 | 3 s | GATE PROGRAMS: PASS;
 LOOKS | exit 0 | 6 s | GATE LOOKS: PASS;
 MICRO | exit 0 | 107 s | GATE MICRO: PASS;
+FRAMECOST | exit 0 | 349 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
