@@ -44,3 +44,7 @@ DMGWALL   PASS   542.9 s
 GATE TAILWHEEL: FAIL (1)
 TAILWHEEL FAIL   958.9 s
 == line 11 start 09:39:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 11 exit 1 09:41:34
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   127.6 s
+== line 12 start 09:41:34: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
