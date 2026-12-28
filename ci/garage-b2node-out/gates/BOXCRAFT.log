@@ -1,0 +1,22 @@
+=== BOXCRAFT ===
+GATE BOXCRAFT
+  ok   1 flat ground at the island's floor: the walk ends 'out' - the box needs no craft  (out after 1 call(s))
+  ok   1 the box draws its near caster alone; the cascade still draws the craft and the hangar  (v1 hangar; v0 craft,hangar)
+  ok   1 the far map as before (no craft), nothing left hidden  (far hangar,shed; hidden none)
+  ok   2 a cliff in the column (60 m down past 20 m): 'receiver' - the box draws the craft, as before  (receiver; v1 craft,hangar)
+  ok   3 a pit 80 m deep, 60 m down-sun (the floor at -95, less its pad): 'receiver' - the ray walks to the floor  (receiver)
+  ok   4 a field 900 m over the floor: under a 10 deg sun the walk gives up ('long') - the craft stays in; under the 50 deg sun it ends at the box's depth ('out')  (long / out)
+  ok   5 ?boxcraft=1 (S.boxCraftAuto false): the craft in the box always  (dial; v1 craft,hangar)
+  ok   6 a verdict that changes redraws the near map once (why 'boxCraft'); one that holds does not  (boxCraft redraws 0 -> 1 -> 1)
+  ok   7 a walk not yet finished keeps the craft in the box ('walking')  (walking)
+  ok   7 a finished walk answers within BC.moveM; a new one is begun past half of it  (held true, renewed true)
+  ok   7 an aeroplane gone past BC.moveM before the next walk ends: the old verdict no longer answers - the craft is in the box  (walking)
+  ok   8 render_world hands follow() the island's floor (its far terrain's DEM minimum)
+  ok   9 a craft of 40 m radius (past S.half 30): 'wide' - the box keeps it; back to its own size: 'out'  (wide / out)
+GATE BOXCRAFT: PASS
+
+──────── summary ────────
+BOXCRAFT  PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
