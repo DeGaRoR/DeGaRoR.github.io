@@ -1,0 +1,2 @@
+18:02:22 fresh detached worktree /workspace/wt-water-walkcount-1 HEAD 7ac7cd6ecce10a3c695cb7f4513b970457a97f2c; out: claude/ci-results-water-walkcount-1, files under ci/water-walkcount-1-out/
+18:02:22 cmd from the root: bash ci/water-walkcount-1/run.sh "$PWD/out-water-walkcount-1" (read first with tools/perf/_walkcount_probe.js: node only, page in node, no GPU, no writes but its stdout; NO build)
