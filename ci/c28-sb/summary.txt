@@ -1,0 +1,1 @@
+RUNNING c28-sb (started 11:11:08): claude/ci/c28-sb b7718e959, bash ci/c28-sb/run.sh c "/workspace/wt-job-c28-sb/out-c28-sb" as written, from the repo root, alone (one lane); out-c28-sb/ copied to ci/c28-sb-out/ (PNGs and JSONs included) and pushed after every gate
