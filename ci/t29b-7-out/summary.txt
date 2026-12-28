@@ -8,3 +8,10 @@ t29b-7 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:56:27Z
 GATE STANDYIELD: PASS
 STANDYIELD PASS  2613.2 s
 == line 4 start 23:40:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
+   line 4 exit 0 23:56:55
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+STEERNEW  PASS   409.9 s  [4 shards]
+== line 5 start 23:56:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI

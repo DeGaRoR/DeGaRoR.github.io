@@ -1,0 +1,50 @@
+=== STEERNEW ===
+--- shard 0/4 (302.8 s) ---
+PASS 1 C172: steerAuto 10.53 deg (table 10.5; Lwb 1.64 m, span 11 m)
+PASS 1 Archaeopteryx: steerAuto 8.07 deg (table 8.1; Lwb 1.48 m, span 13 m)
+PASS 1 Cub: steerAuto 30.85 deg in the tailwheel band 22-32 (Lwb 5.11 m, span 10.7 m)
+PASS 1 the clamp: span x20 -> 6, x0.1 -> 35 (6 / 35)
+PASS 2 C172: lo 20.05 deg to 3 m/s (0 off), hi 10.53; 0 rises, biggest step 0.3 deg, 0 under hi, at 40 m/s 10.53
+PASS 2 Archaeopteryx: lo 20.05 deg to 3 m/s (0 off), hi 8.07; 0 rises, biggest step 0.3 deg, 0 under hi, at 40 m/s 8.07
+PASS 2 Cub: lo 28.65 deg to 3 m/s (0 off), hi 28.65; 0 rises, biggest step 0 deg, 0 under hi, at 40 m/s 28.65
+PASS 3 the row: steerDeg 14 -> 14 deg at speed (computed 10.53)
+PASS 3 clampSpec: 14 90 0.5 -3 'x' -> 14 45 2 undefined undefined (14 45 2 none none)
+PASS 3 the join: steerDeg written only when the row is set
+PASS 3 a shipped card carries no steerDeg (absent = computed)
+PASS 4 steerNewOn: none false, 'live' false, 'new' true
+PASS 4 the solver: 4 readings through the switch (4), 0 bare twSteer x dr (0)
+PASS 4 a 15 s C172 taxi, the CG every frame: 'live' = no switch to the bit (identical; V 3.71 m/s, heading swing 172.64 deg)
+PASS 4 the same taxi under 'new' differs (the mutant is seen; the heading swung 149.82 deg against 172.64 live)
+PASS 5 C172: climb at 192.7 s live, 193.3 s new; faults live [], new []
+PASS 5 C172: under new the steering wheel within steerMax x pedal (0 frames over, worst 0 deg)
+(303 s) [shard 0/4]
+GATE STEERNEW: PASS
+[stderr]
+SHARD 0/4: 1 of 4 heavy jobs
+--- shard 1/4 (112.1 s) ---
+PASS 5 Cub: climb at 116.9 s live, 116.9 s new; faults live [], new []
+PASS 5 Cub: under new the steering wheel within steerMax x pedal (0 frames over, worst 0 deg)
+(112 s) [shard 1/4]
+GATE STEERNEW: PASS
+[stderr]
+SHARD 1/4: 1 of 4 heavy jobs
+--- shard 2/4 (409.9 s) ---
+PASS 5 Archaeopteryx: climb at 142.1 s live, 142.0 s new; faults live [], new []
+PASS 5 Archaeopteryx: under new the steering wheel within steerMax x pedal (0 frames over, worst 0 deg)
+(410 s) [shard 2/4]
+GATE STEERNEW: PASS
+[stderr]
+SHARD 2/4: 1 of 4 heavy jobs
+--- shard 3/4 (186.6 s) ---
+PASS 5 Trimotor: climb at 126.1 s live, 126.1 s new; faults live [], new []
+PASS 5 Trimotor: under new the steering wheel within steerMax x pedal (0 frames over, worst 0 deg)
+(187 s) [shard 3/4]
+GATE STEERNEW: PASS
+[stderr]
+SHARD 3/4: 1 of 4 heavy jobs
+
+──────── summary ────────
+STEERNEW  PASS   409.9 s  [4 shards]
+total            409.9 s
+
+BATTERY: PASS
