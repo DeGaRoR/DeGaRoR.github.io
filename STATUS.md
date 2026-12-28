@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T11:21:59Z (UTC)
+- updated: 2026-12-28T11:42:06Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: destto-abba-2 (alone). Then savecyc-1 resumes (shards 3, 4), unless REDS says otherwise.
+- state: ALIVE. BUSY: savecyc-1 shard 3 (resumed), then shard 4. Free for a priority job (savecyc pauses on REDS's word).
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,11 +64,12 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- destto-abba-2 (from * A0 REDS) b377bf88c3, ALONE: RUN 2 since 11:2xZ. Run 1 ended at once with 'FAIL no live worktree': run.sh's full SHA e1957d192a6c5e0b5da6c1c3bd51eb37ee3adeeb is no object on the remote; the short e1957d192a = e1957d192a46e09ff299bcc73bb32e49b884e126 (claude/a0-brutus-3, on master), so W9 made the live worktree there and run.sh, unchanged, used it. -> claude/ci-results-destto-abba-2 (wall figures = measurements, not verdicts).
+- savecyc-1 shards 3 then 4 of 6 (from * A0 REDS, fleet fixes, read only) ref 3a17143c9e, RESUMED 11:4xZ from their top (the census cannot resume a part-done shard) -> claude/ci-results-savecyc-1-3 / -4; the paused attempt kept as *_paused1 / res_paused1/. ~5 h a shard.
 ## Queue (in order)
-- savecyc-1 shards 3 and 4 (PAUSED for the release count): both from their top when resumed.
+- (empty)
 
 ## Finished
+- destto-abba-2: DONE 11:4xZ -> claude/ci-results-destto-abba-2 (d85ee7368), run 2 of the job (see the Running note above on the live SHA: B = e1957d192a46e09f). A = RC f408d481e1, B = live e1957d192a. A: GATE DESTTO PASS twice (runs 1, 4); B: GATE DESTTO FAIL twice (runs 2, 3), both 'FAIL store:cub outside: took off (30 m up), no crash - t 300 s'. SIMCLOCK (measurements, not verdicts): A 572.8 sim s, 384.83 / 406.93 ms per sim s; B 726.0 sim s, 479.77 / 498.78 ms per sim s.
 - deform-specs-rc: DONE 11:20Z on e9fcf8a91f -> claude/ci-results-deform-specs-rc (c0692e04c): build rc 0, dump rc 0, planes 44 specs 44 missing 0; one error row word for word: stol_cub_showcase.json tail elevChord 0.664 outside 0.15-0.65; the tree restored (only ci/ untracked).
 - c28-6: STOPPED after line 8 (split, REDS) 11:03:47Z on ceaa830eee -> claude/ci-results-c28-6 (6a01572e6). REDS C28 6 DONE: PASS 5 / FAIL 1 / NO VERDICT 0 - SIMWORKER-EDGES, DESTTO, SKISEL, STRIPWORKER, DMGHULL PASS; BOOTLIFT FAIL (1) 'hard: ... fails ["hard timeout"], 8 virtual s' (a virtual clock, not a timing gate). SKIPPED-BROWSER: SOFTGPU. Lines 9-15 are c28-6b's.
 - deform-podwhy, deform-podbless, deform-skisdef: moved to W7 by REDS (10:4xZ) before they started; nothing pushed by W9.
