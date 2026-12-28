@@ -1,4 +1,4 @@
 JOB ws785-3 (* A0 REDS for World-airfields (WS-785)); out claude/ci-results-ws785-3, ci/ws785-3-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
-start 2026-12-28T19:01:24Z; RUNNING
+start 2026-12-28T19:01:24Z; end 2026-12-28T19:09:42Z
 fresh detached worktree at 7c19b9aef3b8be271add5d269620b2d9365eee4e (claude/ci/ws785-3), HEAD 7c19b9aef3b8be271add5d269620b2d9365eee4e; from its root: bash ci/ws785-3/run.sh $PWD/out-ws785-3 (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine
