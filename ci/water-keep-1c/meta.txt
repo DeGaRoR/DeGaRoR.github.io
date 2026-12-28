@@ -9,3 +9,4 @@ W=$PWD; ID=water-keep-1c; O=$W/ci/$ID; X=$W/out-$ID; C=$W/ci/$ID-out; FB=/tmp/cl
 HEADCHECK git rev-parse HEAD = 8d9fbca59b12099ecb61c00dd44b31f8bacc968e = the job's ref 8d9fbca59b12099ecb61c00dd44b31f8bacc968e
 resumed 2026-12-28T07:49:39Z (container restart)
 HEADCHECK after the restart: HEAD 5822d61e615dc67e3eda98cf666afd151f79a441 is this job's own result commits on top of the ref 8d9fbca59b12099ecb61c00dd44b31f8bacc968e (only ci/ differs; the code is exactly the ref)
+end 2026-12-28T08:01:56Z
