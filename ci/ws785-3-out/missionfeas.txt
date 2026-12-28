@@ -1,3 +1,36 @@
   ok   1 feas.broken is BROKEN  (broken: validate: feas.broken 0.0: no field w99; leg 1 step 1 (land): to "w99" is no aerodrome of the game (not in the world))
   ok   1 the bad place id is named  (validate: feas.broken 0.0: no field w99; leg 1 step 1 (land): to "w99" is no aerodrome of the game (not in the world))
   ok   1 nothing flown
+  ok   2 feas.heavy is INFEASIBLE  (infeasible: no official plane can do it (73_ contractCanDo): cub: Cub: 900 kg aboard, the cabin takes 90 kg; jodel: Jodel: 900 kg aboard, the cabin takes 90 kg; c172stol: Cessna STOL: 900 kg aboard, the cabin tak)
+  ok   2 the reason is the load  (no official plane can do it (73_ contractCanDo): cub: Cub: 900 kg aboard, the cabin takes 90 kg; jodel: Jodel: 900 kg aboard, the cabin takes 90 kg; c172stol: Cessna STOL: 900 kg aboard, the cabin takes 280 kg)
+  ok   2 nothing flown
+[dbg-taxi] depart {"id":"HOME","len":2325,"need":320.87937019588395,"out":[["stand","tx0","tx1","tx2","c0","l0a","l0b","l0c","d0","hold0"],["stand","ty0","ty1","ty2","ty3","c1","l1a","l1b","l1c","d1","hold1"]],"back":[["l0a","l0b","l0c","d0","hold0"],["l1a","l1b","l1c","d1","hold1"]],"tl":[404.2804170052647,498.7577439350514],"plain":[1710.3657659086005,942.4818651987566],"sb":[{"dS":1304.4239623535293,"ids":["stand","tx0","tx1","tx2","c0","@lbl0a","@lbl0b","@lbl0c","@lbd0","@lbhold0"]},{"dS":443.72422455596256,"ids":["stand","ty0","ty1","ty2","ty3","c1","@lbl1a","@lbl1b","@lbl1c","@lbd1","@lbhold1"]}],"nodes":[["hold0","hold",-1095,-470],["l0a","taxi",-1166,-515],["l0b","taxi",-1150,-533],["l0c","taxi",-1132,-517],["d0","taxi",-1110,-483],["hold1","hold",493,912],["l1a","taxi",548,975],["l1b","taxi",564,957],["l1c","taxi",546,941],["d1","taxi",508,925],["stand","stand",-152,618],["tx0","taxi",-149,591],["tx1","taxi",-143,563],["tx2","taxi",-144,389],["c0","taxi",-128,371],["ty0","taxi",-122,622],["ty1","taxi",-79,648],["ty2","taxi",-40,676],["ty3","taxi",2,683],["c1","taxi",168,645]]}
+[dbg-taxi] dirAt {"id":"HOME","t":0.016666666666666666,"w":[4.469441469470827,-4.284365185124797],"calmTO":false,"score":[-14.41,-1.97],"s2":[-14.908757743935052,-2.3742804170052647],"k":1,"why":["wind 0.6, uphill 0.4%, climb-out 6.9%","wind -0.6"],"taxiLen":[404.2804170052647,498.7577439350514],"u":[[-0.7546997348683575,-0.6560703546035525],[0.7546997348683575,0.6560703546035525]],"reqClimb":[0.0693,0.0303],"grade":[0.0044,-0.0044]}
+[dbg-taxi] go {"from":"DEPART","to":"TAXI","t":0.016666666666666666,"outcome":null,"stack":["at ap.update (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/tools/flight_core.js:35068:9)","at H.step (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/src/viewer/sim_host.js:829:10)"]}
+[dbg-taxi] go {"from":"FLARE","to":"ROLLOUT","t":552.5833333331594,"outcome":null,"stack":["at ap.update (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/tools/flight_core.js:37132:11)","at H.step (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/src/viewer/sim_host.js:829:10)"]}
+[dbg-taxi] rollout-stop {"arrive":null,"to":"w3","from":"HOME","landing":{"run":77,"sink":0.9,"V":15.6,"offCentre":0,"pastAim":6,"k":1,"three":false,"onStrip":true,"tdIn":71,"stopLeft":395},"cg":[-692,-2429]}
+[dbg-taxi] go {"from":"ROLLOUT","to":"STOPPED","t":564.0166666664824,"outcome":"completed","stack":["at ap.update (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/tools/flight_core.js:37433:11)","at H.step (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/src/viewer/sim_host.js:829:10)"]}
+      HOME > w3              564 s  stop w3 [sub:0@0 stage@0] | aboard 20 kg + 0 pax
+[dbg-taxi] go {"from":"FLARE","to":"ROLLOUT","t":323.1666666667014,"outcome":null,"stack":["at ap.update (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/tools/flight_core.js:37132:11)","at H.step (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/src/viewer/sim_host.js:829:10)"]}
+[dbg-taxi] rollout-stop {"arrive":{"fieldId":"HOME","site":null,"plotId":null},"to":"HOME","from":"w3","landing":{"run":66,"sink":0.84,"V":16.5,"offCentre":-0.7,"pastAim":49,"k":1,"three":true,"onStrip":false,"tdIn":563,"stopLeft":1696},"cg":[-733,-96]}
+[dbg-taxi] go {"from":"ROLLOUT","to":"STOPPED","t":334.01666666669155,"outcome":"completed","stack":["at ap.update (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/tools/flight_core.js:37433:11)","at H.step (/tmp/claude-0/s/667929134728/scratchpad/w_ws785-3/flyDiy/src/viewer/sim_host.js:829:10)"]}
+      w3 > HOME              334 s  stop HOME [sub:0@1 stage@1 done] | 920 m from the stand
+  ok   3a the roll-out on the career stand, no line-up skip  ({"stand":{"x":-152.1,"z":617.6},"lineup":false,"cg":{"x":-152.2,"z":618.4},"mass":487.3,"fuel":45,"day":{"date":"2026-07-16","utc":0}})
+  ok   3a the CG on the stand  (0.8 m)
+  ok   3b the first flight begins on the ground  (TAXI>STOP>HOLD>ROLL)
+  ok   3b it TAXIS before it ROLLS  (TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  ok   3b every flight lifts off and lands  (HOME>w3 air true ldg true; w3>HOME air true ldg true)
+  ok   3b the 20 kg aboard the first flight (the loading view's proposal)  ({"kg":20,"pax":0,"flags":[],"how":"proposed"})
+  ok   3c the stop at w3 delivers the carry  ({"at":"w3","how":"stopped","load":{"kg":20,"pax":0,"items":[{"id":"load.1","kind":"box","kg":20,"dims":[0.5,0.4,0.3],"rigid":true,"stack":true}]},"events":["sub:0@0","stage@0"],"why":null})
+  ok   3c the stop at HOME completes the mission  ({"at":"HOME","how":"stopped","load":{"kg":0,"pax":0},"events":["sub:0@1","stage@1","done"],"why":null})
+  FAIL 3d the last flight taxis in after its roll-out (TAXI-HOME)  (STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED)
+  FAIL 3d ...and stops on the stand  (920 m)
+  ok   3e FEASIBLE on an official plane of the pool  (feasible / Piper Cub / )
+  ok   3e the time flown is the sum of its flights  (898 s vs 898)
+  ok   4 the table: three rows, each its verdict  (| tools/fixtures/missionfeas/demo.json | feas.broken | contract | **broken** | v / | tools/fixtures/missionfeas/demo.json | feas.heavy | contract | **infeasible**  / | tools/fixtures/missionfeas/demo.json | feas.ok | contract | **feasible** |  | )
+  ok   4 the JSON round-trips
+  ok   5 the rig places nothing itself and asks no line-up skip  (clean)
+  ok   5 the host is asked for no line-up skip, in words
+  ok   5 the pool is official rows only  (cub=Piper Cub, jodel=Jodel D112, c172stol=Cessna STOL)
+  (420 s)
+GATE MISSIONFEAS: FAIL (2)
