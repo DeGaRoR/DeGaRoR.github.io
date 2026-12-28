@@ -25,3 +25,8 @@ SHARD 19/24 | exit 1 | 876 s | GATE LIFTOFF: FAIL (12) | SHARD 19/24: 8 of 191 h
   [19]   FAIL Twin Otter w4 x4: B. the height fell 0.32 m at 67.7 m, 11.4 s after the lift-off
   [19]   FAIL Twin Otter w4 x4: C. levelled off at 64.9 m, 13.9 s after the lift-off (under 0.5 m in 4 s)
   [19]   FAIL DC-3 w20 x4: D. not airborne from a long strip - ABORT rejected-takeoff: will not reach Vr: 1.84 m/s^2 needs 530 m more, 1183 m left
+SHARD 20/24 | exit 1 | 1946 s | GATE LIFTOFF: FAIL (4) | SHARD 20/24: 8 of 191 heavy jobs
+  [20]   FAIL Jodel mn_strip along+3: A. touched again 27 s after the lift-off at 20.8 m/s
+  [20]   FAIL Jodel mn_strip along+3: B. the height fell 0.31 m at -0.6 m, 6.1 s after the lift-off
+  [20]   FAIL Jodel mn_strip along+3: C. levelled off at 18 m, 19.8 s after the lift-off (under 0.5 m in 4 s)
+  [20]   FAIL DC-3 w15 mid-strip hold: F. did not roll and said nothing - LINEUP
