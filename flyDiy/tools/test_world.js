@@ -247,9 +247,15 @@ checks['waterH sea/land'] = W.waterH(0, 4000) === 0 && W.terrainH(0, 4000) < 0 &
     //  we need to get rid of it and allow the trees to grow freely" - deleted the fan x_fan13_0 (7060e9794). The approach over the
     //  north end (its threshold the lower z) now clears the north-end wood: 5.53 % on df0d6c5e9 (a 12 m tree on the centreline 175 m
     //  out). The south approach keeps its 4 %; the north one is a RATCHET at what WS-108 measured - deeper is red)
+    // (RE-PINNED 28 Dec, TURN-PADS: 5.53 -> 5.63 % on c88c5399aa alone (REDS world-iso-2). HOME 13/31's north turning area is a round
+    //  flatten level with the runway end (t_turn_nw, level 36.883, feather 80 m) - the user's bugs b18 / b19 of 26 Dec: the dip there
+    //  filled and the pads truly round; the look approved by the user 27 Dec 12:03 via A0. Its feather lifts the ground under the same
+    //  tree 175 m out (sp 2 at (-1307.59, -640.13), 117.6 m from the pad's centre): 34.03 -> 34.49 m; the threshold's ground unchanged
+    //  (36.861), no tree planted differently. The trees still grow freely there (the user 29 Nov, WS-108). The new limit 5.64 % approved
+    //  by the user 28 Dec 12:53 via A0 - still a RATCHET at the measured 5.63 %: deeper is red. The south's 4 % untouched)
     const north = M.dir.slice().sort((a, b) => a.thr[1] - b.thr[1])[0], south = M.dir.find(d => d !== north);
-    checks['island: 13/31 south approach under 4 % (' + (100 * south.reqGs).toFixed(2) + ' %), the north over WS-108\'s trees no deeper than 5.6 % (' + (100 * north.reqGs).toFixed(2) + ' %)'] =
-      M.dir.length === 2 && south.reqGs < 0.04 && north.reqGs < 0.056;
+    checks['island: 13/31 south approach under 4 % (' + (100 * south.reqGs).toFixed(2) + ' %), the north over WS-108\'s trees no deeper than 5.64 % (' + (100 * north.reqGs).toFixed(2) + ' %)'] =
+      M.dir.length === 2 && south.reqGs < 0.04 && north.reqGs < 0.0564;
   }
 
   // --- THE SHIPPED ASSET ITSELF (2026-09-23). GATE MEDIA already holds
