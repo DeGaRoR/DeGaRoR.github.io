@@ -1,0 +1,8 @@
+  BAD C172 w20 x4: [+hdg (down 0.4 %)] plenty k 1.4 Vr 34.7 | off at 35.6 m/s (1.44 Vs) in 499 m, 15 m in 635 m | CROSSWIND | FALL {"t":13.3,"h":54.9,"by":0.3} | over the tops: record 1.8 m (at 517), canopy map 1.8 m (at 517)
+  BAD Jodel HOME x4: [+hdg (down 0.4 %)] plenty k 1.4 Vr 25.5 | off at 24.8 m/s (1.36 Vs) in 249 m, 15 m in 425 m | CROSSWIND | FALL {"t":15.6,"h":33.2,"by":0.3} | LEVEL {"t":16.9,"h":32.6} | over the tops: record 1.5 m (at 268), canopy map 1.5 m (at 268)
+  FAIL C172 w20 x4: B. the height fell 0.3 m at 54.9 m, 13.3 s after the lift-off
+  FAIL Jodel HOME x4: B. the height fell 0.3 m at 33.2 m, 15.6 s after the lift-off
+  FAIL Jodel HOME x4: C. levelled off at 32.6 m, 16.9 s after the lift-off (under 0.5 m in 4 s)
+(552 s) [shard 23/24]
+GATE LIFTOFF: FAIL (3)
+SHARD 23/24: 7 of 191 heavy jobs

@@ -1,5 +1,5 @@
 liftoff-13s HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 shards 18 19 20 21 22 23
-RUNNING liftoff-13s
+RAN liftoff-13s
 BUILD | exit 0
 SHARD 18/24 | exit 1 | 1024 s | GATE LIFTOFF: FAIL (8) | SHARD 18/24: 8 of 191 heavy jobs
   [18]   FAIL Jodel mn_strip calm: A. touched again 1 s after the lift-off at 20.7 m/s
@@ -41,3 +41,8 @@ SHARD 22/24 | exit 1 | 1617 s | GATE LIFTOFF: FAIL (4) | SHARD 22/24: 8 of 191 h
   [22]   FAIL Jodel HOME calm: C. levelled off at 31.6 m, 15.9 s after the lift-off (under 0.5 m in 4 s)
   [22]   FAIL Twin Otter w8 along+3: B. the height fell 0.31 m at 89.4 m, 10 s after the lift-off
   [22]   FAIL DC-3 w9 mid-strip hold: F. did not roll and said nothing - LINEUP
+SHARD 23/24 | exit 1 | 552 s | GATE LIFTOFF: FAIL (3) | SHARD 23/24: 7 of 191 heavy jobs
+  [23]   FAIL C172 w20 x4: B. the height fell 0.3 m at 54.9 m, 13.3 s after the lift-off
+  [23]   FAIL Jodel HOME x4: B. the height fell 0.3 m at 33.2 m, 15.6 s after the lift-off
+  [23]   FAIL Jodel HOME x4: C. levelled off at 32.6 m, 16.9 s after the lift-off (under 0.5 m in 4 s)
+DONE liftoff-13s
