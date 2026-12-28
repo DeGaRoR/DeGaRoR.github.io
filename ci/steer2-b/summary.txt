@@ -42,6 +42,8 @@ GLIDE shard 1/4  identical  (exit 0, PASS)
 GLIDE shard 3/4  identical  (exit 0, PASS)
 JOINPARITY  DIFF line 34: A <FAIL no tool flies a validated build raw: _steernew_check.js> | B <PASS no tool flies a validated build raw (116 declared doors)>  (exit A 1 no verdict, B 0 PASS)
 ONEWAYLAND  identical  (exit 0, PASS)
+MONOWHEEL  identical  (exit 0, PASS)
+PILOTACT  DIFF line 1: A <PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798422433007.js> | B <PILOT MATRIX: 3 cells, 3 at a time (activity) on core_1798422605421.js>  (exit A 0 PASS, B 0 PASS)
   (no "steer_ident DONE" line yet)
 
 -- L5 steer_ident (A2 vs B: CARDCORPUS, CERTGATES) --
