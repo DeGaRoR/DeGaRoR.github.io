@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T14:08:32Z (UTC)
+- updated: 2026-12-28T14:25:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: drawcut1-b (BRUTUS-5 tree 1, by 16:30Z, alone)
-- last progress: 2026-12-28T14:08:32Z drawcut1-b starts
+- running: none: STANDING BY for A0's next job
+- last progress: 2026-12-28T14:25:37Z drawcut1-b ended; standing by
 
 ## Queue (in order)
 RUNNING: drawcut1-b (* A0 REDS, BRUTUS-5 tree 1, wanted by 16:30Z: 9a23ac307, COMMITHYGIENE + build + 7 gates alone) -> World-rocks round 5 waits for it, if it comes -> then STANDING BY for A0's next job.
