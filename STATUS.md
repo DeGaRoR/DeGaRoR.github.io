@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T17:47:37Z (UTC)
+- updated: 2026-12-28T18:03:04Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws772-1 (from * A0 REDS for * Planes · seaplanes): RUNNING since 17:5xZ on 3eb69049a (job.sh: build 0, survey of 21 boats/floatplanes running); savecyc-1-6 FROZEN (SIGSTOP) during its card 8, resumes after
-- last progress: 17:47Z: ws772-1 running (A0: before more savecyc); savecyc-1-6 frozen, 7 cards done
+- running job: - ws785-4 then ws785-2 (from * A0 REDS): RUNNING since 18:03Z, one after the other; savecyc-1-6 FROZEN (SIGSTOP) for both
+- last progress: 18:03Z: ws772-1 DONE @ 7ba3b4aab; ws785-4, ws785-2 running (A0: before more savecyc)
 - queue: 0b. savecyc-1 [shard 5 DONE @ 07a724712; shard 6 of 6 RUNNING since 15:39Z (~3 h), then the chain: ws652-3h-w8 -> seedfix -> wallguard-p2 -> wallmirror-2 -> ws546-1 (all wait for savecyc's end); frozen for any A0 release job]
 0c. ws652-3h-w8 (from * Planes · seaplanes, moved from W4): cd flyDiy && bash tools/ws652/job3.sh on claude/ws652-util-1 c8d0fac01 (Utility births + quickshot + NEWPLANE,NEWPLANE-BUILDS,DESIGN,PARTS,STARTER,COMMITHYGIENE; all node only, ~15 min); out claude/ci-results-ws652-3h-w8 (RUNNING pushed at its start) - A0 28 Dec: right after savecyc-1 (was FIFO after ws546-1 (not a landing job), so well after reds-v3c-8 has finished, as Planes asked (never before it or beside it), est. start ~21:30Z. Planes may reorder it ahead of its own wallguard-p2 / wallmirror-2; A0 may move it
 0d. seedfix-2-cloud (from * A0 REDS for * Garage · phone UI, due 27 Dec 12:00): BOOTLIFT,COMMITHYGIENE on (a) claude/seedfix-2 4c348c3e0 then (b) 04c4fbb3f; out claude/ci-results-seedfix-2-cloud - after rockprobe1, savecyc-1 and ws652-3h-w8 (A0 28 Dec); its DONE releases the held jobs below (A0 REDS dropped plk-3)
@@ -150,6 +150,7 @@
 - deform-cutms (from * A0 REDS, Deform) FAIL 13:35Z @ fa034f401 on 5272a3ebd: the same STALE CORE throw in all 12 flights (same cause) - NO VERDICT; rerun on a fixed ref
 - savecyc-1-5 (from * A0 REDS) DONE 15:39Z @ 07a724712 on 3a17143c9: 17 of 17 cards = the paused run's 15 (all STABLE but cessna172r_floats_2026-11-08 ERR no file) + the two missing ones from sub-shards 23/36 and 29/36: tools/fixtures/test_copies/pc6_skis.json fus SETTLES (1/0), tools/fixtures/test_copies/stol_cub_kit.json STABLE; the sub-shards' 4 repeated cards (mosquito, Twin_busher_floats_2, stearman_2026-10, build_v10_engcfg_four) STABLE as before. The full re-run STOPPED @ a14b2d190 (A0). Note: commit 0a6e46f7c says '29/36 done', it was 23/36 (meta says so)
 - stand-2 (from * A0 REDS, first-objective timing job, alone) DONE 16:44Z @ d6ec1097b on 008a9c127 (A) vs 86cf3c5b0 (B = A + engines-surf-2 ddd254ac36, merged locally, never pushed): sweeps A and B exit 0, 132 rows each, 0 errors, every row's end hash the same A vs B; ground reads a step lower on B in 8 of 132 rows (e.g. w5 14040 -> 7695), the rest equal; profiles A and B done (top-3 soft strips w17, w5, mk_sea). ms columns are this box's. (A first attempt built B without the merge - the commit was not in W8's clone - and was stopped and redone.) savecyc-1-6 frozen 16:1xZ-16:44Z for it
+- ws772-1 (from * A0 REDS for * Planes · seaplanes) DONE 17:55Z @ 7ba3b4aab on 3eb69049a: build 0, survey 0 (21 boat/floatplane cards, the water start; read-only), ALL DONE; savecyc-1-6 frozen for it
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
