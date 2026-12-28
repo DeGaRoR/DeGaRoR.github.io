@@ -1,0 +1,6 @@
+old 2167x2834 ct 3 new 2167x2834 ct 3 palette same true
+pixels differing: 211 of 6141278
+proj x0 -11000 z0 -27000 mpp 12
+  cluster px [804..823] x [2192..2212], 161 px, centre world (-1238, -576)
+  cluster px [956..977] x [2324..2344], 50 px, centre world (598, 1008)
+pngdiff exit 0

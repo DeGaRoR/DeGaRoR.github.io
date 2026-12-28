@@ -1,0 +1,3 @@
+R089	flyDiy/media/map/jolene_map.7f643925.png	flyDiy/media/map/jolene_map.eaf22f75.png
+R099	flyDiy/media/map/jolene_proj.ca271b8a.json	flyDiy/media/map/jolene_proj.fcdef9f7.json
+M	flyDiy/src/viewer/map_pack.js

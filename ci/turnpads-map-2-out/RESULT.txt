@@ -1,0 +1,6 @@
+build1 exit 0
+bake exit 0
+MAP COMMIT 691e80790e432c6ff082e59408766d4089e79ce0
+build2 exit 0
+MAPBAKE alone exit 0 | GATE MAPBAKE: PASS
+SCENERYED alone exit 0 | GATE SCENERYED: PASS
