@@ -23,3 +23,11 @@ SITE      PASS    13.2 s
 GATE HOUSE: PASS
 HOUSE     PASS    27.9 s
 == line 7 start 09:54:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CONTRACTS
+   line 7 exit 0 09:55:21
+GATE CONTRACTS: PASS
+CONTRACTS PASS    27.4 s
+== line 8 start 09:55:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STRIPGROUND
+   line 8 exit 0 09:55:26
+GATE STRIPGROUND: PASS
+STRIPGROUND PASS     4.3 s
+== line 9 start 09:55:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STAGES
