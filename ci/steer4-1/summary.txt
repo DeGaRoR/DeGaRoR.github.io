@@ -1,3 +1,8 @@
+READ BY THE RUNNER ([CLOUD] WORKER-9), from each shard's own GATE line (the rule: a sharded gate is read from every shard's own GATE line):
+  STEERNEW: PASS on all 4 shards - 'GATE STEERNEW [shard 0/4]: PASS', '[shard 1/4]: PASS', '[shard 2/4]: PASS', '[shard 3/4]: PASS', each exit code 0; partition lines 1 of 4 heavy jobs each (they agree).
+  BUT run_gates' own summary row says 'STEERNEW  FAIL   928.9 s  [4 shards]' (exit 1): its merge takes a shard as ok only on a line matching ^GATE STEERNEW: PASS$ (run_gates.js:1946), and these shards print the label '[shard i/4]' before the colon - so every passing shard counts as failed. The job's run.sh reads 'NO VERDICT' for the same reason (its pattern ^GATE STEERNEW[^A-Z0-9-]*: excludes the digits of '[shard 0/4]'). A print-format mismatch in the tree, reported here; nothing was changed.
+  The other gates: COMMITHYGIENE PASS, build exit 0, JOINPARITY PASS.
+
 DONE (reds: read against master d33acdc92a's base) steer4-1
 JOB steer4-1
 HEAD 3b216f9b404e4aba3f2c3138e0c6ab547a437d14
