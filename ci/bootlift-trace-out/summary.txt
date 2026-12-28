@@ -1,0 +1,3 @@
+bootlift-trace HEAD be21799aa0674f366422a2394b192e53d9901825
+RUNNING bootlift-trace
+CHECK | exit 0
