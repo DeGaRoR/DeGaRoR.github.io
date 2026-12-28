@@ -1,3 +1,6 @@
+STOPPED ws812-2n (864f516fb0; WORKER-7; 21:19-21:51Z 28 Dec; 0 OOM kills): stopped on order, superseded by ws812-3n. Done before the stop: COMMITHYGIENE PASS (real, merge base 4d5ce1961a, 4 ahead), BUILD 0, PAVEMENT FAIL (?pav36=1: eyeAdd + eyeTick row), PAVEXACT PASS, STRIPWORKER PASS, STRIPINC PASS, CONTACT FAIL. NOT RUN / NO VERDICT: TERRAINMATCH (killed mid-run), MICRO, PATCHWORKER, ROADLOD, GROUNDLIB, PREMISES, SNOWMUDFX, PROGRAMS. TERRAINMATCH.log is partial.
+
+== run.sh's own summary at the stop (word for word):
 RUNNING ws812-2n
 JOB ws812-2n
 HEAD 864f516fb035ca23ce736b9b27eba068aafc348a

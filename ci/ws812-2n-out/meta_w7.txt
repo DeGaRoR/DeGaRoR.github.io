@@ -1,1 +1,2 @@
 job ws812-2n (* A0 REDS); ref 864f516fb035ca23ce736b9b27eba068aafc348a (claude/ci/ws812-2n); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws812-2n/run.sh "$PWD/out-ws812-2n" (read first, node only); one lane; WORKER-7 start 2026-12-28T21:12:50Z
+STOPPED by WORKER-7 at 2026-12-28T21:51:12Z on * A0 REDS' order (airfields: superseded by ws812-3n); its pid tree only (session 14026), during TERRAINMATCH (no verdict for TERRAINMATCH and the gates after it)
