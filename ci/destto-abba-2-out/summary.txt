@@ -1,0 +1,3 @@
+RUNNING destto-abba-2
+A f408d481e1 (RC built)  B e1957d192a (live built)
+nproc 4 node v22.24.0
