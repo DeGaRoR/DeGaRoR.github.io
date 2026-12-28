@@ -1,9 +1,12 @@
-RUNNING defmap-2f
+DONE ALL PASS defmap-2f
 JOB defmap-2f
 HEAD b9ea29bc2f9f31d2503de9b0cbcd3c9ec639908c
 node v22.23.5 nproc 4 start 2026-12-28T18:21:00Z
+end 2026-12-28T18:27:11Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 FRAMECOST | exit 0 | 277 s | GATE FRAMECOST: PASS;
+DMGSKINGPU | exit 0 | 90 s | GATE DMGSKINGPU: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
 == FAIL rows, word for word
