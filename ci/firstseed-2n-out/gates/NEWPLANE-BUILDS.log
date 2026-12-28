@@ -1,0 +1,22 @@
+=== NEWPLANE-BUILDS ===
+3 FIXED BUILDS (the chooser's path, joined) - one per gear kind + the saved failure fixtures
+  ok     fixed taildragger: {"model":"continental O-200","cowl":"flat","fit":{"s1Z":2.092,"s1Drop":0.368,"passes":1},"engines":1,"empty":360.21,"gross":525.01,"Vs":76.25,"TORun":187,"climb":4.91,"sm":0.28,"deck":11.87,"propClear":0.24,"noseOver":15 (10.9 s)
+  ok     fixed tricycle: {"model":"lycoming IO-360","cowl":"flat~tour","fit":{"wgDx":-0.08,"s1Z":1.469,"s1Drop":0.54,"s2Drop":0.6,"passes":2},"engines":1,"empty":573.41,"gross":758.21,"Vs":78.7,"TORun":160,"climb":6.31,"sm":0.28,"deck":1.17,"pro (22.8 s)
+  ok     fixed floats: {"model":"rotax 582","cowl":"inline","fit":{"fltDrop":1.55,"passes":1},"engines":1,"empty":314.7,"gross":409.1,"Vs":64.52,"TORun":96,"climb":4.87,"sm":0.15,"deck":0,"propClear":0.38,"noseOver":null,"dcWarn":[],"band":"gr (9.4 s)
+  ok     fixed f1_lsa_trike_stance (validation A: the LSA tricycle sat 5.5 deg nose-up with 0.10 m of prop clearance, then -9 deg after a first fit): {"model":"rotax 912 (flat)","cowl":"flat","fit":{"s1Z":1.723,"s1Drop":0.457,"passes":3,"s2Drop":0.518},"engines":1,"empty":254.65,"gross":396.45,"Vs":70.45,"TORun":132,"climb":5.39,"sm":0.29,"deck":1.21,"propClear":0.37, (11.1 s)
+  ok     fixed f2_ulm_pusher_balance (validation A: the microlight pusher flew a -13.5 % margin (unstable) and its pilot rejected the take-off): {"model":"rotax 582","cowl":"inline@pusher","fit":{"wgDx":-0.54,"s1Z":1.049,"s1Drop":0.45,"s2Drop":0.131,"passes":1},"engines":1,"empty":302.34,"gross":428.34,"Vs":67.09,"TORun":151,"climb":3.56,"sm":0.15,"deck":1.19,"pr (10.1 s, 1 standing)
+  ok     fixed f4_twinrod_taildragger_deck (validation A pair 3: a twin-tube taildragger sat 17.6 deg three-point, 35-40 deg after the fit nosed it over (the tailwheel leg is s2_twLegDrop)): {"model":"pipistrel E-811","cowl":"electric","fit":{"s1Z":1.563,"s1Drop":0.56,"passes":1},"engines":3,"empty":661.06,"gross":845.86,"Vs":90.87,"TORun":154,"climb":9.54,"sm":0.21,"deck":12.18,"propClear":0.26,"noseOver":1 (12.4 s)
+4 SEEDED RANDOM BUILDS (pre-join) - seed 20815 (NEWPLANE_SEED=20815 replays it)
+  ok     random 20815#0: composed and built (ulm nose flat high floats, empty 434 kg)
+  ok     random 20815#1: composed and built (eab twin flat parasol floats, empty 489 kg)
+  ok     random 20815#2: composed and built (sail nose electric mid floats, empty 264 kg)
+  ok     random 20815#3: composed and built (ul1 pusher inline biplane floats, empty 313 kg)
+  ok     random 20815#4: composed and built (lsa nose inline low trike, empty 299 kg)
+  11 ok, 0 failed, 86.0 s
+GATE NEWPLANE-BUILDS: PASS
+
+──────── summary ────────
+NEWPLANE-BUILDS PASS    86.1 s
+total             86.1 s
+
+BATTERY: PASS
