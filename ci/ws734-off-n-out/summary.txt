@@ -1,3 +1,5 @@
+STOPPED (REDS, for the release)
+
 RUNNING ws734-off-n
 JOB ws734-off-n
 HEAD 31c40997698bdadc5e60907bd91158597997a9b3
@@ -7,3 +9,8 @@ COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 DMGSKIN | exit 0 | 123 s | GATE DMGSKIN: PASS;
 == FAIL rows, word for word
+
+== W3 meta:
+11:08:14 fresh detached worktree /workspace/wt-ws734 HEAD 31c40997698bdadc5e60907bd91158597997a9b3; out: claude/ci-results-ws734-off-n, files under ci/ws734-off-n-out/
+11:08:14 cmd from the root: bash ci/ws734-off-n/run.sh "$PWD/out-ws734-off-n" (read first with gj.sh, gates.txt, ci/mut_alloff.js: app.js 4 switches off, uncommitted, restored by run.sh; nothing under flyDiy/ committed)
+11:14:55 STOPPED (REDS, for the release): killed during DMGWALL (gate 2 of 18; done: COMMITHYGIENE PASS, BUILD exit 0, DMGSKIN PASS); app.js restored (git checkout -- flyDiy/src/viewer/app.js), worktree removed
