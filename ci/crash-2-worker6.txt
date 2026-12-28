@@ -3,3 +3,4 @@ cmd, from the repo root: bash ci/crash1/run.sh "$PWD/ci/crash-2-out"  (builds A,
 ALONE on this worker: no other job, no other node process, from start to end
 the numbers: a 4 vCPU shared cloud box (4 cores, node v22.24.0); read A against B, run A B A B on the same box; no verdict here (not a gate: the brief refuses timing GATES)
 start 2026-12-28T15:08:07Z
+run.sh exit 0; end 2026-12-28T15:22:50Z; other node processes seen during the run: see crash-2-worker6.txt
