@@ -1,1 +1,2 @@
-RUNNING stand-2b (WORKER-6) since 2026-12-28T16:56:46Z
+A fa6c719ad79da69d821111f37e1c8d104acfb21c (master 4d5ce1961a + ci)
+build A exit 0
