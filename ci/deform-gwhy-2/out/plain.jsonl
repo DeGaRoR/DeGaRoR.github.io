@@ -1,0 +1,4 @@
+{"run":"dc3:dive@60","gw":false,"car":107,"careEnds":4.17,"armedN":107,"guardN":80,"gFrames":null,"y":33453,"b":134,"h":"874df74a","fin":true,"top":null}
+{"run":"truex:dive@60","gw":false,"car":138,"careEnds":5.65,"armedN":138,"guardN":137,"gFrames":null,"y":45653,"b":170,"h":"78b67740","fin":true,"top":null}
+{"run":"dc3:land","gw":false,"car":0,"careEnds":-1,"armedN":50,"guardN":48,"gFrames":null,"y":9011,"b":33,"h":"5166592b","fin":true,"top":null}
+{"run":"cub:crash@12","gw":false,"car":64,"careEnds":2.97,"armedN":64,"guardN":60,"gFrames":null,"y":8266,"b":39,"h":"56605948","fin":true,"top":null}
