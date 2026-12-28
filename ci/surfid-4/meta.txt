@@ -1,0 +1,6 @@
+sha: 981fa1ac0744cd8db40f66769822487d5134e4ca
+out: claude/ci-results-surfid-4
+05:14:28 fresh detached worktree /workspace/wt-surfid4 HEAD 981fa1ac0744cd8db40f66769822487d5134e4ca; origin/claude/ci/surfid-4 = 981fa1ac0744cd8db40f66769822487d5134e4ca
+05:14:28 never pushed from out-surfid-4: core_A.bak (run.sh's copy of the BUILT flight_core.js, for its NEGs), any *.bak, json over 1 MB
+05:14:28 env | grep FLYDIY (this fresh shell): [] (empty = neither FLYDIY_GROUND_RASTER nor FLYDIY_MAXRECT set); run.sh unsets both too
+05:14:28 cmd (from the worktree root, in a fresh process): env -u FLYDIY_GROUND_RASTER -u FLYDIY_MAXRECT bash ci/surfid4/run.sh "$PWD/out-surfid-4"   (read first, with its 4 helpers; it builds A and a fresh worktree B = f307ca888b at ../surf4_B itself)
