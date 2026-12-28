@@ -1,3 +1,6 @@
 liftoff-13s HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 shards 12 13 14 15 16 17
 RUNNING liftoff-13s
 BUILD | exit 0
+SHARD 12/24 | exit 1 | 674 s | GATE LIFTOFF: FAIL (2) | SHARD 12/24: 8 of 191 heavy jobs
+  [12]   FAIL C172 w14 calm: A. touched again 0.6 s after the lift-off at 35.5 m/s
+  [12]   FAIL Twin Otter w9 calm: B. the height fell 0.3 m at 78.8 m, 9.5 s after the lift-off

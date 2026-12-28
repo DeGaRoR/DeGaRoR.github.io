@@ -1,0 +1,7 @@
+  BAD C172 w14 calm: [+hdg (down 0.0 %)] plenty k 1.4 Vr 34.7 | off at 34.8 m/s (1.40 Vs) in 440 m, 15 m in 723 m | CROSSWIND | TOUCH {"t":0.6,"V":35.5} | over the tops: record 1.2 m (at 477), canopy map 1.2 m (at 477)
+  BAD Twin Otter w9 calm: [+hdg (down 0.0 %)] plenty k 1.4 Vr 39.1 | off at 41.8 m/s (1.50 Vs) in 269 m, 15 m in 396 m | CROSSWIND | FALL {"t":9.5,"h":78.8,"by":0.3} | over the tops: record 2.7 m (at 294), canopy map 2.7 m (at 294)
+  FAIL C172 w14 calm: A. touched again 0.6 s after the lift-off at 35.5 m/s
+  FAIL Twin Otter w9 calm: B. the height fell 0.3 m at 78.8 m, 9.5 s after the lift-off
+(674 s) [shard 12/24]
+GATE LIFTOFF: FAIL (2)
+SHARD 12/24: 8 of 191 heavy jobs
