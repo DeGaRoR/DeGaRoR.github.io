@@ -3,3 +3,5 @@ build(master) 0
 FLOATBITS(master, the before column) shard 0/4 1 GATE FLOATBITS: FAIL
 FLOATBITS(master, the before column) shard 1/4 1 GATE FLOATBITS: FAIL
 FLOATBITS(master, the before column) shard 2/4 1 GATE FLOATBITS: FAIL
+FLOATBITS(master, the before column) shard 3/4 1 GATE FLOATBITS: FAIL
+ALL DONE 2026-12-28T22:13:34Z

@@ -1,1 +1,20 @@
 list:27 Ultralight twin on floats  (builds/candidates/build_v7_ultralight_2026-09-05_floats.json)
+    loaded: 1.2084903852159634 / -0.4570503215517262 (one-step (moving 1.12e-2 m)) | 1.2067676690110822 / -0.4573535288071505 (one-step (moving 1.72e-3 m)) | 1.2064541557871107 / -0.45740870880946927 (fixpoint g 0.1540) | 1.2064541557871107 / -0.45740870880946927 (settled)  scene #98f2ffc5
+    loaded fly x 1.2064541557871107 y -0.45740870880946927 spec #99cb7184
+  FAIL  list:27 as loaded: the third and fourth builds are the same bits (300 objects differ)
+  ok    list:27 edited: the same rows built twice are the same bits (0 objects differ)
+    edited fltZ 0 -> 0.05: 1.2064541557871107 / -0.45740870880946927 (not published again) | 1.2064541557871107 / -0.45740870880946927 (not published again) | 1.2064541557871107 / -0.45740870880946927 (not published again)  scene #98f2ffc5
+    edited fly x 1.2064541557871107 y -0.45740870880946927 spec #7d0f73cb
+  FAIL  list:27 edited: the step stands on the canon
+  ok    list:27 edited: three walks to the same rows are the same bits (A/B 0, A/C 0 objects differ)
+list:51 Test copy: 172R on Wipline 2350, STC prop (REAL-FIGURES c172rf; retiring: what REAL-FIGURES tests for the floats is decided in ONE-CESSNA, with them)  (tools/fixtures/test_copies/c172r_wipline2350_stcprop_2026-10-20.json)
+    loaded: 1.3219684004013692 / -1.0904224458240612 (held) | 1.3219684004013692 / -1.0904224458240612 (held) | 1.3219684004013692 / -1.0904224458240612 (held) | 1.3219684004013692 / -1.0904224458240612 (held)  scene #b95c7792
+    loaded fly x 1.3219684004013692 y -1.0904224458240612 spec #57e04a53
+  ok    list:51 as loaded: the third and fourth builds are the same bits (0 objects differ)
+  FAIL  list:51 edited: the same rows built twice are the same bits (19 objects differ)
+    edited fltZ -0.22 -> -0.17: 1.2538549235562413 / -1.0904224458240612 (one-step) | 1.2512016251969555 / -1.0904224458240612 (one-step (moving -1.10e-2 m)) | 1.2525736395136104 / -1.0904224458240612 (one-step (moving -1.37e-3 m))  scene #bc4c5dcb
+    edited fly x 1.2525736395136104 y -1.0904224458240612 spec #1a2b3cd5
+  FAIL  list:51 edited: the step stands on the canon
+  FAIL  list:51 edited: three walks to the same rows are the same bits (A/B 19, A/C 19 objects differ)
+GATE FLOATBITS: FAIL
+SHARD 3/4: 2 of 11 heavy jobs
