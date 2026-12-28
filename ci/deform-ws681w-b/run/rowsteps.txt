@@ -1,2 +1,3 @@
 list:85 raw crash: parts at frame 568 (base y 2990 b 3 | cand y 2609 b 0); the base's first break at frame 568 -> IN the first break's own frame (to read in its log)
 list:128 raw crash: parts at frame 67 (base y 11078 b 10 | cand y 11026 b 10); the base's first break at frame 15 -> AFTER the first break
+list:17 cert crash: parts at frame 22 (base y 341 b 9 | cand y 332 b 9); the base's first break at frame 14 -> AFTER the first break
