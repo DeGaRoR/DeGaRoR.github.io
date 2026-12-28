@@ -1,0 +1,1 @@
+QUEUED seatsweep2-3 on WORKER-10 (15:34Z 28 Dec): runs right after seatsweep2-2 (A0 REDS); its out goes to ci/seatsweep2-3-out/.
