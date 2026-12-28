@@ -1,0 +1,1 @@
+RUNNING glaredry (started 16:45:51): claude/ci/glaredry 620e5a00a, bash ci/glaredry/run.sh "/workspace/wt-job-glaredry/out-glaredry" as written, from the repo root, alone (one lane); out-glaredry/ copied to ci/glaredry-out/ (PNGs and JSONs included) and pushed after every gate
