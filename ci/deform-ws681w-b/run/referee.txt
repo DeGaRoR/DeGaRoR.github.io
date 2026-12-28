@@ -12,3 +12,4 @@ c172/land/c base -> W: IDENTICAL  armed ref 26 / cand 22  ms 14754 / 14086
 cub/land/a base -> W: IDENTICAL  armed ref 0 / cand 0  ms 8024 / 8257
 cub/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 8011 / 8111
 cub/land/c base -> W: IDENTICAL  armed ref 0 / cand 0  ms 7270 / 7335
+dc3/land/a base -> W: IDENTICAL  armed ref 8 / cand 8  ms 18042 / 17592
