@@ -11,3 +11,10 @@ GLARESEAT PASS   996.7 s
 GATE SIMWORKER-PLACE: PASS
 SIMWORKER-PLACE PASS  1133.2 s
 == line 4 start 08:58:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+   line 4 exit 0 09:29:41
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+TAXICLEAR PASS   798.3 s  [4 shards]
+== line 5 start 09:29:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
