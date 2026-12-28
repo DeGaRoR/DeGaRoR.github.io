@@ -1,0 +1,2 @@
+env | grep FLYDIY (in the fresh shell, before run.sh):
+   (none)
