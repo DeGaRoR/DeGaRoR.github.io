@@ -2,3 +2,4 @@ shard 3/6: 18 of 105 cards
 builds/boatlab/aftBlade.json | fus STABLE (0/-) | cowl - | 957 s
 builds/boatlab/tandem.json | fus STABLE (0/-) | cowl - | 1095 s
 builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1190 s
+builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 757 s
