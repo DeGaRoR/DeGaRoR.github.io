@@ -1,0 +1,296 @@
+{
+ "start": "w8",
+ "build": "builds/cessna172r_2026-11-08.json",
+ "frames": 1200,
+ "errors": [],
+ "bootS": 215.31,
+ "go": "ok",
+ "p1": {
+  "tag": "stand",
+  "phase": "TAXI",
+  "cgPage": [
+   4450.16,
+   208.54,
+   -16190.04
+  ],
+  "stand": {
+   "hash": "b0327081",
+   "steps": 0,
+   "cg": [
+    4450.16,
+    208.54,
+    -16190.04
+   ],
+   "obstN": null,
+   "tkPairs": null,
+   "gndSampled": 0,
+   "gndSkipped": 0,
+   "gcCells": null,
+   "dmg": {
+    "armedN": 0,
+    "guardN": 0,
+    "yields": 0,
+    "breaks": 0
+   },
+   "memo": {
+    "hits": 0,
+    "misses": 530789,
+    "wearReads": 446
+   },
+   "tiles": 76010,
+   "obstacles": [],
+   "trunks25": 6,
+   "trunkNearest": 13.8
+  },
+  "gotProbe": true
+ },
+ "ticks": [
+  {
+   "k": 60,
+   "steps": 62,
+   "hash": "a4574774",
+   "obstN": 0,
+   "armedN": 0,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 120,
+   "steps": 124,
+   "hash": "e062a043",
+   "obstN": 0,
+   "armedN": 0,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 180,
+   "steps": 186,
+   "hash": "23bc51ce",
+   "obstN": 0,
+   "armedN": 0,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 240,
+   "steps": 248,
+   "hash": "30389b02",
+   "obstN": 0,
+   "armedN": 0,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 300,
+   "steps": 310,
+   "hash": "f33aed6d",
+   "obstN": 0,
+   "armedN": 0,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 360,
+   "steps": 372,
+   "hash": "911141c9",
+   "obstN": 0,
+   "armedN": 0,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 420,
+   "steps": 434,
+   "hash": "64948982",
+   "obstN": 0,
+   "armedN": 2,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 480,
+   "steps": 496,
+   "hash": "5e94d68d",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 540,
+   "steps": 558,
+   "hash": "4676af97",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 600,
+   "steps": 620,
+   "hash": "03af4cb2",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 660,
+   "steps": 682,
+   "hash": "7e03ea4d",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 720,
+   "steps": 744,
+   "hash": "649d1993",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 780,
+   "steps": 806,
+   "hash": "f0e1150f",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 840,
+   "steps": 868,
+   "hash": "349cf4a3",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 900,
+   "steps": 930,
+   "hash": "edc29021",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 960,
+   "steps": 992,
+   "hash": "67e84bef",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1020,
+   "steps": 1054,
+   "hash": "0e60c2ad",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1080,
+   "steps": 1116,
+   "hash": "b40f50a2",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1140,
+   "steps": 1178,
+   "hash": "5a376728",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  },
+  {
+   "k": 1200,
+   "steps": 1240,
+   "hash": "85cf631f",
+   "obstN": 0,
+   "armedN": 7,
+   "yields": 0,
+   "breaks": 0,
+   "near": []
+  }
+ ],
+ "p2": {
+  "tag": "taxi",
+  "phase": "TAXI",
+  "cgPage": [
+   4454.15,
+   208.56,
+   -16149.38
+  ],
+  "stand": {
+   "hash": "ff50287a",
+   "steps": 1242,
+   "cg": [
+    4454.09,
+    208.56,
+    -16149.44
+   ],
+   "obstN": 0,
+   "tkPairs": 0,
+   "gndSampled": 405,
+   "gndSkipped": 15390,
+   "gcCells": null,
+   "dmg": {
+    "armedN": 7,
+    "guardN": 0,
+    "yields": 0,
+    "breaks": 0
+   },
+   "memo": {
+    "hits": 5020,
+    "misses": 7714570,
+    "wearReads": 7182694
+   },
+   "tiles": 76797,
+   "obstacles": [],
+   "trunks25": 6,
+   "trunkNearest": 20.9
+  },
+  "gotProbe": true
+ },
+ "armedShare": 0.006,
+ "simw": {
+  "phase": "live",
+  "reason": null,
+  "live": true,
+  "inline": null
+ },
+ "wallS": 333.238
+}
