@@ -1,4 +1,4 @@
 JOB glare2-c (* A0 REDS, a short RELEASE job, NOW); out claude/ci-results-glare2-c, ci/glare2-c-out/ (out.meta.txt is WORKER-5's; meta.txt is run.sh's)
 start 2026-12-28T12:45:43Z; RUNNING
-fresh detached worktree at 10ff8cd1bf2c8a20e824f5ab36934d33e428ba81 (claude/ci/glare2c), HEAD ; from its root: bash ci/glare2-c/run.sh $PWD/out-glare2-c (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
+fresh detached worktree at 10ff8cd1bf2c8a20e824f5ab36934d33e428ba81 (claude/ci/glare2c), HEAD 10ff8cd1bf2c8a20e824f5ab36934d33e428ba81; from its root: bash ci/glare2-c/run.sh $PWD/out-glare2-c (nothing committed under flyDiy/); pushed: summary.txt, verdicts.txt, meta.txt, build.txt, gates/*.log, extra.log, selftest.log, rc_JOINPARITY.log (never its rc-tree worktree)
 nproc 4; 15 GB, no swap; node v22.23.5; alone on this machine: eyeseat-1 (a reading, no timing) frozen with SIGSTOP meanwhile, SIGCONT after
