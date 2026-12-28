@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-28T02:02:22Z
+2026-12-28T02:02:53Z
 RUNNING: reds-na-1 (A0 REDS, noseanchor branch side) since 02:02Z
-QUEUE PLACES: 1 planes-dartgear-1 RUNNING since 01:57Z / 2 reds-na-1 (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side, re-pointed) - moved to the end by A0 REDS / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 reds-na-1 RUNNING since 02:02Z (A0 REDS, noseanchor + noseleg-1 fix-up 02d9334d9f branch side) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-- 14:48Z World/A0 rule noted: REDS lists have the right of way over ws629-2 (stop at a boundary, restart after ~22:00)
 - overrun-2 DONE (helper 27, 3dbf03ee1): TERRAINMATCH FAIL/FAIL (only on m: 5 over-run rows incl. w17 overrun start p95 76.9 mm), PROGRAMS FAIL/FAIL, PAVEXACT OOM both then PASS/PASS alone, PATCHWORKER/PATCHFAR/PREMCOOK PASS; census b 4991 chunks vs m-src 4987
 - 16:10Z reds-full4b-4 (A0 REDS) queued right after reds-fullb3-3, ahead of ws629-2's gates
 - 16:16Z reds-fullb3-3 cut to lines 1-9 (A0 REDS: 10-14 moved to reds-fullb3-3t, W1); then reds-full4b-4
@@ -56,3 +55,4 @@ surfid-2 MOVED 22:26Z to W2 (A0 REDS), never started
 planes-dc3name-g1 both sides run 23:46Z: B = M on 19 gates (DERIVED, MISSIONFEAS FAIL on both, same rows); OPENORDER rerun pending
 pickmeasure-1 DONE 23:55Z (A0 REDS; a measurement): build 0, pickhover exit 0, 2 PICKHOVER lines (same 192/192 both builds; hitPts 0)
 planes-dc3name-g1 DONE 01:58Z: branch = master on 20 gates (PASS 18, FAIL 2 same rows; OPENORDER PASS both from the uncapped rerun alone)
+planes-dartgear-1 DONE 02:02Z (Planes): build 0, cases 1-4 exit 0 (93b1352ca1)
