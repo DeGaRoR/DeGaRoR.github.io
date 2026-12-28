@@ -1,0 +1,1 @@
+RUNNING rc-p2 (started 18:27:52): claude/ci/rc-p2 5235b034b, bash ci/rc-p2/run.sh "/workspace/wt-job-rc-p2/out-rc-p2" as written, from the repo root, alone (one lane); out-rc-p2/ copied to ci/rc-p2-out/ (PNGs and JSONs included) and pushed after every gate
