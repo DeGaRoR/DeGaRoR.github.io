@@ -115,6 +115,7 @@
     }
   }
   const fmtMB = b => b >= 1048576 ? (b / 1048576).toFixed(1) + ' MB' : Math.round(b / 1024) + ' KB';
+  const fmtDur = ms => { const s = Math.max(0, Math.floor(ms / 1000)); return s < 60 ? s + ' s' : Math.floor(s / 60) + ' min ' + String(s % 60).padStart(2, '0') + ' s'; };   // WS-774
   function setPhase(label) { const el = $('bootPhase'); if (el) el.textContent = label; }
   // THE SHADERS' BLOCK (G567): a cold compile - the first launch, the first after an update, a cleared
   // cache - is the graphics driver's work and can take far longer than any step; the block says why, and
@@ -126,7 +127,7 @@
   // and its bar and the main bar's step creep on time. pending: programs still linking (the watchdogs' "alive" without a total)
   function shaders(done, total, warm, pending) {
     const box = $('bootShader');
-    if (done === null || done === undefined) { B._shaderT = 0; B._shaderN = -1; if (box) box.hidden = true; return; }
+    if (done === null || done === undefined) { B._shaderT = 0; B._shaderN = -1; B._shaderT0 = 0; if (box) box.hidden = true; return; }
     const known = total > 0;
     if (done !== B._shaderN) { if (B._shaderN === undefined || B._shaderN < 0) rec('shaders', { total: known ? total : null }); B._shaderN = done; }
     if (pending === undefined ? (known && done < total) : pending) { B._shaderT = now(); armWatch(); }   // the driver is still at it: alive (the caller's stall cap ends a hang)
@@ -135,7 +136,12 @@
     box.hidden = false;
     const bar = $('bootShaderBar'), fill = bar && bar.firstElementChild;
     if (fill) fill.style.width = (known ? Math.min(pending ? 99 : 100, done / total * 100) : 0).toFixed(1) + '%';
-    const n = $('bootShaderN'); if (n) n.textContent = known ? Math.min(done, total) + ' / ' + total + ' shaders ready' : done + ' shaders ready (the first time on this machine: the count is learnt now)';
+    // WS-774 (A0 28 Dec, the HP's first visit: "60 shaders ready" for minutes, the bar flat - "at least it should say what it
+    // does and move"): when the caller gives the COUNT still linking (app.js's shaderProgress), the line says how many and
+    // since when, ticking each second: '60 shaders ready · 1 still compiling · 2 min 05 s'. A true / false pending: as before
+    if (!B._shaderT0) B._shaderT0 = now();
+    const left = typeof pending === 'number' && pending > 0 ? ' \u00b7 ' + pending + ' still compiling \u00b7 ' + fmtDur(now() - B._shaderT0) : '';
+    const n = $('bootShaderN'); if (n) n.textContent = known ? Math.min(done, total) + ' / ' + total + ' shaders ready' + left : done + ' shaders ready' + left + ' (the first time on this machine: the count is learnt now)';
     // the words: the markup's (a first launch, an update), or - when this browser had compiled this very
     // build before - the cache it has lost
     const tx = $('bootShaderText');

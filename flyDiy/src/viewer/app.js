@@ -26006,7 +26006,7 @@
       const t = performance.now();
       if (done !== lastDone) { lastDone = done; lastT = t; }
       if (!shown && seen.size > done && t - t0 >= showAt) shown = true;
-      if (shown) BOOT.shaders(done, total || null, warm, seen.size > done);   // WS-452: the total never grows during a load
+      if (shown) BOOT.shaders(done, total || null, warm, seen.size - done);   // WS-452: the total never grows during a load (WS-774: the count still linking - the line says it)
       else if (total && typeof BOOT.sub === 'function') BOOT.sub(Math.min(done / total, seen.size > done ? 0.99 : 1));   // G640: the step's own count moves the main bar (a known total only)
       if (stallMs && t - lastT > stallMs) {
         try { window.__SLOWPROGS = [...seen].filter(pr => !pr.isReady()).map(pr => pr.name + ' | ' + String(pr.cacheKey).slice(0, 160)); } catch (e) {}
