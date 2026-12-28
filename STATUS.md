@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-28T01:18:21Z (UTC)
+- updated: 2026-12-28T01:27:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: fareach1 HERE
-- last progress: 01:18Z fareach1 running (COMMITHYGIENE PASS after the shallow-clone rerun)
-- queue: fareach1 (* A0 REDS, airfields, a candidate for today's update: 3eeb03e4cc, 42 gates one at a time): RUNNING HERE since 00:37Z, pushed after every gate
+- last progress: 01:27Z fareach1 running (the container restarted ~01:15Z, before it began)
+- queue: fareach1 (* A0 REDS, airfields, a candidate for today's update: 3eeb03e4cc, 42 gates one at a time): RUNNING HERE since 01:16Z, pushed after every gate
 engmix-6 (* Engines · heat): its owner DROPPED it on A0's word (11:2xZ); REDS lists it LAST - it runs here at the end only if * Engines · heat re-sends it
 (REDS rule 23:1xZ: only box_rr.txt gates are box-only; nothing here was skipped as timing - the 3 skips are browser-launching gates: GARAGETAPS, IMPSHARE, DMGGLASS)
 (then FREE for A0's late Brutus-4 refs, as REDS asked)
