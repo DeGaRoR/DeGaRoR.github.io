@@ -1,3 +1,5 @@
 WORKER-6: SHA 3c0b662bb168e37d8d43c15ffb1a272488be2262 (want 3c0b662bb168e37d8d43c15ffb1a272488be2262; claude/ci/liftoff-13prof), a fresh detached worktree
 cmd, from the repo root: bash ci/liftoff-13prof/run.sh "$PWD/out-liftoff-13prof"  (it builds - never committed - then _liftoff_check.js --profile: 24 flights, a flight profile - heights, nose, V/Vs - not timing)
 start 2026-12-28T19:51:14Z
+run.sh exit 0; end 2026-12-28T20:05:51Z; other node processes seen during the run: see liftoff-13prof-worker6.txt
+git status of flyDiy/ after the run (its run.sh restores it): 
