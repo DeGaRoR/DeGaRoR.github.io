@@ -5,3 +5,4 @@ builds/candidates/camel_2026-10.json | fus SETTLES (1/0) | cowl - | 1190 s
 builds/candidates/jodel_geo.json | fus STABLE (0/-) | cowl - | 757 s
 builds/candidates/ruckus_2026-11-09.json | fus STABLE (0/-) | cowl - | 678 s
 builds/candidates/ugly_bi.json | fus STABLE (0/-) | cowl - | 802 s
+builds/cub_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 675 s
