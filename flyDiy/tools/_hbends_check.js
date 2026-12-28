@@ -92,6 +92,10 @@ async function run(tag, appText) {
     ws.onmessage = e => { const m = JSON.parse(e.data); if (m.id && waits.has(m.id)) { waits.get(m.id)(m); waits.delete(m.id); return; }
       if (m.method !== 'Fetch.requestPaused') return;
       const p = m.params;
+      // the bare page, on the server's own origin (an about:blank page may not load from 127.0.0.1: Chrome's private-network rule)
+      if (/\/__hbends\.html/.test(p.request.url)) {
+        cmd('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'text/html; charset=utf-8' }],
+          body: Buffer.from('<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>', 'utf8').toString('base64') }); return; }
       if (/\/handbook\/handbook\.js/.test(p.request.url) && appText != null) { R.served++;
         cmd('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: 200, responseHeaders: [{ name: 'Content-Type', value: 'application/javascript; charset=utf-8' }],
           body: Buffer.from(appText, 'utf8').toString('base64') }); return; }
@@ -99,12 +103,10 @@ async function run(tag, appText) {
     const ev = async expr => { const r = await cmd('Runtime.evaluate', { expression: expr, returnByValue: true, awaitPromise: true });
       if (!r.result || r.result.exceptionDetails) return { err: JSON.stringify(r.result && r.result.exceptionDetails || r.error).slice(0, 300) }; return r.result.result.value; };
     await cmd('Page.enable'); await cmd('Runtime.enable');
-    if (appText != null) await cmd('Fetch.enable', { patterns: [{ urlPattern: '*/handbook/handbook.js*', requestStage: 'Request' }] });
-    // a bare page whose base is the game's folder (dev.html's: the chapters' pictures are relative to it)
-    await cmd('Page.navigate', { url: 'about:blank' });
-    await sleep(800);
-    await ev(`(() => { const b = document.createElement('base'); b.href = 'http://127.0.0.1:${srvPort}/flyDiy/'; document.head.appendChild(b);
-      const m = document.createElement('meta'); m.name = 'viewport'; m.content = 'width=device-width, initial-scale=1'; document.head.appendChild(m); return 1; })()`);
+    await cmd('Fetch.enable', { patterns: [{ urlPattern: '*/__hbends.html*', requestStage: 'Request' }].concat(appText != null ? [{ urlPattern: '*/handbook/handbook.js*', requestStage: 'Request' }] : []) });
+    // a bare page in the game's folder (dev.html's: the chapters' pictures are relative to it), made by the intercept above
+    await cmd('Page.navigate', { url: 'http://127.0.0.1:' + srvPort + '/flyDiy/__hbends.html' });
+    for (let i = 0; i < 20; i++) { await sleep(300); const d = await ev('document.readyState'); if (d === 'complete') break; }
     const L = await ev(LOAD(base)); log(tag + ': loaded ' + JSON.stringify(L));
     if (!L || L.err || !L.pages || !L.render) throw new Error('the handbook did not load: ' + JSON.stringify(L));
     for (const [w, h] of SIZES) {
