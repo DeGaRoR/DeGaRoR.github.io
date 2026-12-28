@@ -1,6 +1,8 @@
 c28-6 at [CLOUD] WORKER-9 (own container, no helper, one lane, nothing beside it). HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5. SOFTGPU: SKIPPED-BROWSER (it boots the real page in headless Chromium through tools/soft_still.js / playwright; the user's rule: node only) - its list line runs an echo instead, in the worktree only.
 
 RUNNING since 2026-12-28T07:27:50Z
+NOTE for REDS (09:55:50Z): c28-6 is SPLIT - lines 1-8 here, then STOP; the list was cut after line 8 in the worktree only (lines 9-15 never read). Line 4 DESTTO: line4.log has had NO OUTPUT since it started at 09:01:50Z (over 20 min, now 54 min). That is how run_gates --verbose works: it holds a gate's output until the gate ends (line 2 SIMWORKER-EDGES was silent for 48 min, then PASS). The gate's process (_destto_check.js) is alive, 99% CPU, 3 GB RSS. Not killed.
+
 c28-6 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T07:27:52Z
 == line 1 start 07:27:52: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 1 exit 0 07:27:52
