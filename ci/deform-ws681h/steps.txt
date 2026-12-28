@@ -8,3 +8,4 @@ build H rc 0 03:56:49 solver 38cbed6f05ce6bb13df72f53d8d659ce2432f586
   det done 04:21:45
   gates ARMLOAD,FLATPOST rc 0 04:32:58
   eqv base 1/4 rc 0 04:47:46 67 lines
+  eqv base 0/4 rc 0 04:50:04 67 lines
