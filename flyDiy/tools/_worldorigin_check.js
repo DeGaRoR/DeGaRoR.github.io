@@ -43,12 +43,15 @@ function tool(args, name) {
 }
 function wobble(card, tag) {
   for (const at of ['home', FAR]) {
-    const R = tool(['--at=' + at, '--build=' + card, '--n=600'], tag + '-' + at);
+    const R = tool(['--at=' + at, '--build=' + card, '--n=600', '--obj=pavement:'], tag + '-' + at);
     yes(R.ok, tag + ' at ' + at + ': idling in the chase view, 600 pictures, no page error (' + R.why + (R.S ? ', ' + R.S.fromOrigin + ' m from the origin' : '') + ')');
-    const W0 = R.S && R.S.wobble && R.S.wobble.stand, B = BARS[at];
+    const W0 = R.S && R.S.wobble && R.S.wobble.stand, B = BARS[at], O = R.S && R.S.obj;
     if (!W0) { yes(false, tag + ' at ' + at + ': res32 measured'); continue; }
-    W0.at.slice(0, 3).forEach((a, k) => yes(a.res32.max != null && a.res32.max <= B[k], tag + ' at ' + at + ', ' + a.d + ' m ahead: the f32 wobble ' + a.res32.med + ' / ' + a.res32.p95 + ' / ' + a.res32.max
-      + ' px (med / p95 / max) <= ' + B[k] + ' (the true step ' + a.step64.p95 + ' px p95)'));
+    // through the strip mesh under the eye (--obj=pavement:) when there is one, else the world-space model (no strip mesh: none drawn)
+    console.log('    (' + tag + ' at ' + at + ': ' + (O ? 'through "' + O.name + '" at ' + O.pos.join(', ') + (O.identity ? ' (identity: world-space)' : '') + ', ' + O.gapM + ' m off its sphere' : 'no pavement mesh near the eye: the world-space model') + ')');
+    W0.at.slice(0, 3).forEach((a, k) => { const w = O && a.res32obj ? a.res32obj : a.res32;
+      yes(w.max != null && w.max <= B[k], tag + ' at ' + at + ', ' + a.d + ' m ahead: the f32 wobble ' + w.med + ' / ' + w.p95 + ' / ' + w.max
+      + ' px (med / p95 / max) <= ' + B[k] + ' (a world-space mesh would give ' + a.res32.p95 + ' p95; the true step ' + a.step64.p95 + ' px p95)'); });
   }
 }
 (async () => {

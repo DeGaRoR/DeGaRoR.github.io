@@ -6,7 +6,7 @@
 //   delta (urad); and FIXED GROUND POINTS (5, 20, 100, 500 m ahead of the eye at the start) projected each picture, in f64
 //   (the camera's own motion) and in an f32 emulation of the GPU (position f32, modelView f32, projection f32) - pixels on a
 //   1080-px-high screen. Median / p95 / max of each.
-//   node camjit.js --root=<flyDiy> --out=<json> [--at=home|w20] [--n=600] [--wind=<kts>] [--fly=1] [--build=builds/<card>.json]   (one site a process)
+//   node camjit.js --root=<flyDiy> --out=<json> [--at=home|w20] [--n=600] [--wind=<kts>] [--fly=1] [--build=builds/<card>.json] [--obj=pavement:] [--scan=1]   (one site a process)
 // THE F32 WOBBLE (res32, both modes): each picture, ground points 5 / 20 / 100 / 500 m ahead of the CURRENT eye (horizontal)
 // projected through this picture's camera and the last one's, in f64 and in f32; res32 = |f32 step - f64 step| in px =
 // what the GPU's rounding adds to the true motion (a world-space vertex x a modelView carrying the far translation).
@@ -42,7 +42,10 @@ function reachScan(W, FP) {
   const rows = [...G.values()].map(E => Object.assign(E, { reach: Math.round(E.reach), geoReach: Math.round(E.geoReach), instReach: Math.round(E.instReach) })).sort((a, b) => b.reach - a.reach);
   return { scenes: scenes.length, ms: Date.now() - t0, rows };
 }
-const f = Math.fround;
+const f = Math.fround, OBJ = arg('obj', '');
+// column-major 4x4 (three's elements): A B, and A p (p a point)
+const mul4 = (A, B) => { const o = new Array(16); for (let c = 0; c < 4; c++) for (let r = 0; r < 4; r++) o[c * 4 + r] = A[r] * B[c * 4] + A[4 + r] * B[c * 4 + 1] + A[8 + r] * B[c * 4 + 2] + A[12 + r] * B[c * 4 + 3]; return o; };
+const mul4p = (A, p) => [0, 1, 2].map(r => A[r] * p[0] + A[4 + r] * p[1] + A[8 + r] * p[2] + A[12 + r]);
 const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ? s[Math.min(s.length - 1, Math.floor(p * s.length))] : null;
   const r = v => v == null ? null : +v.toPrecision(3); return { med: r(q(0.5)), p95: r(q(0.95)), max: r(s.length ? s[s.length - 1] : null), n: s.length }; };
 (async () => {
@@ -88,7 +91,18 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
         const v = [0, 1, 2, 3].map(r => f(f(f(f(V3[r] * q[0]) + f(V3[4 + r] * q[1])) + f(V3[8 + r] * q[2])) + V3[12 + r]));
         const c = [0, 1, 2, 3].map(r => f(f(f(f(P3[r] * v[0]) + f(P3[4 + r] * v[1])) + f(P3[8 + r] * v[2])) + f(P3[12 + r] * v[3]))); return [c[0] / c[3] * H / 2, c[1] / c[3] * H / 2]; };
       const A = { eye: [], turn: [], roll: [], yaw: [], pitch: [], azLag: [], dAz: [], dEl: [], dDist: [], cg: [], yU: [], hdg: [], g64: PTS.map(() => []), g32: PTS.map(() => []) };
-      const DS = [5, 20, 100, 500], BK = {}, bucket = n => BK[n] || (BK[n] = { rows: 0, aglMax: 0, phases: {}, res32: DS.map(() => []), res64step: DS.map(() => []) });
+      // --obj=<name prefix> (e.g. pavement:): the visible mesh of that name nearest the eye (its world bounding sphere); its
+      // matrixWorld (column-major, f64) carries res32obj. On master the strip's is identity (res32obj = res32)
+      let OM = null, OMi = null;
+      if (OBJ) { let best = null, bd = Infinity; const sc = W.WORLD && W.WORLD.scene, ep = cam.position;
+        if (sc) sc.traverseVisible(o => { if (!o.isMesh || !o.geometry || String(o.name || '').indexOf(OBJ) !== 0) return;
+          if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); o.updateMatrixWorld(true);
+          const c = o.geometry.boundingSphere.center.clone().applyMatrix4(o.matrixWorld), d = Math.hypot(c.x - ep.x, c.z - ep.z) - o.geometry.boundingSphere.radius;
+          if (d < bd) { bd = d; best = o; } });
+        if (best) { OM = best.matrixWorld.elements.slice(); OMi = best.matrixWorld.clone().invert().elements.slice();
+          S.obj = { name: best.name, pos: [best.position.x, best.position.y, best.position.z].map(v => +v.toFixed(2)), identity: best.matrixWorld.equals(new (best.matrixWorld.constructor)()), gapM: +bd.toFixed(1) }; }
+        else S.obj = null; }
+      const DS = [5, 20, 100, 500], BK = {}, bucket = n => BK[n] || (BK[n] = { rows: 0, aglMax: 0, phases: {}, res32: DS.map(() => []), res32obj: DS.map(() => []), res64step: DS.map(() => []) });
       let prev = null;
       for (let i = 0; i < N; i++) {
         await P.frames(1);
@@ -105,6 +119,10 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
               const a64 = proj64(p, V, Pm), b64 = proj64(p, prev.V, prev.Pm), a32 = proj32(p, V, Pm), b32 = proj32(p, prev.V, prev.Pm);
               const s64 = [a64[0] - b64[0], a64[1] - b64[1]], s32 = [a32[0] - b32[0], a32[1] - b32[1]];
               B.res32[k].push(Math.hypot(s32[0] - s64[0], s32[1] - s64[1])); B.res64step[k].push(Math.hypot(s64[0], s64[1]));
+              if (OM) {   // through the ACTUAL mesh (--obj): local = M^-1 p, MV = V M in f64 then f32 - as three draws it
+                const lp = mul4p(OMi, p), A32 = proj32(lp, mul4(V, OM), Pm), B32 = proj32(lp, mul4(prev.V, OM), prev.Pm);
+                B.res32obj[k].push(Math.hypot(A32[0] - B32[0] - s64[0], A32[1] - B32[1] - s64[1]));
+              }
             }
           }
         }
@@ -131,7 +149,7 @@ const st = a => { const s = a.slice().sort((x, y) => x - y), q = p => s.length ?
       S.stats = {}; for (const k of Object.keys(A)) if (!/^g(64|32)$/.test(k)) S.stats[k] = st(A[k]);
       S.ground = PTS.map((p, k) => ({ d: p[3], px64: st(A.g64[k]), px32: st(A.g32[k]) }));
       S.wobble = {}; for (const [n, B] of Object.entries(BK)) S.wobble[n] = { rows: B.rows, aglMax: B.aglMax, phases: B.phases,
-        at: DS.map((d, k) => ({ d, res32: st(B.res32[k]), step64: st(B.res64step[k]) })) };
+        at: DS.map((d, k) => ({ d, res32: st(B.res32[k]), res32obj: OM ? st(B.res32obj[k]) : null, step64: st(B.res64step[k]) })) };
       S.phaseEnd = phase();
       S.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 10);
     } catch (e) { S.fatal = String(e && e.stack || e).slice(0, 800); }
