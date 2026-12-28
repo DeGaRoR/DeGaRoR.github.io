@@ -1,0 +1,1 @@
+RUNNING t28-3c (started 11:28:33): claude/ci/t28-3 b6a6153f7, bash ci/t28-3/run.sh c "/workspace/wt-job-t28-3c/out-t28-3c" as written, from the repo root, alone (one lane); out-t28-3c/ copied to ci/t28-3c-out/ (PNGs and JSONs included) and pushed after every gate
