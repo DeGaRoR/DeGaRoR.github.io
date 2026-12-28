@@ -1,0 +1,2 @@
+18:01:22 fresh detached worktree /workspace/wt-ws797-callers-1 HEAD 370468bbbc4a662c3c132d23dee64ebcdb5d0fbd; out: claude/ci-results-ws797-callers-1, files under ci/ws797-callers-1-out/
+18:01:22 cmd from the root: bash ci/ws797-callers/run.sh "$PWD/out-ws797" (read first with hp_lab_fly.js: pure functions over the profile, no writes but its stdout)
