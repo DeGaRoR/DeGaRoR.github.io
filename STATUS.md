@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 16:39Z
+# WORKER-2 status, 2026-12-28 16:40Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1254,6 +1254,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 15:01 firstseed-2n STOPPED (REDS: replaced by firstseed-3n): 9 verdict rows (COMMITHYGIENE, build, NEWPLANE, NEWPLANE-BUILDS, PLANELISTS, FLEET, BOOT, UISMOKE-PHONE, UISMOKE-PHONEFLY PASS; UISMOKE NO VERDICT, a THROW: setInterval is not defined at garage.js:984); ROUNDTRIP cut; pushed e7c1a0947. NEW firstseed-3n (36 gates alone; same run.sh) at 160e2a23e, by passes. Pass 1 STARTED. Then surf3-2 from its start
 - 15:16 firstseed-3n STOPPED (REDS: replaced by firstseed-4n): COMMITHYGIENE, build, NEWPLANE, NEWPLANE-BUILDS, BOOT, UISMOKE-PHONE, UISMOKE-PHONEFLY PASS; UISMOKE NO VERDICT, a THROW (RangeError: stack overflow at tick, garage.js:986, through the test's setTimeout); ROUNDTRIP cut; pushed 32b37040d. NEW firstseed-4n (36 gates alone, UISMOKE first; same run.sh) at 392b4f1c1, by passes. Pass 1 STARTED. Then surf3-2 from its start
 - 16:39 DONE firstseed-4n: UISMOKE PASS; JOINPARITY 1 FAIL (the same row as c28-b2's); OPENORDER NO VERDICT (ETIMEDOUT at run_gates' 1800 s cap); BUILD gate PASS (my wrapper had skipped it in pass 1, so I ran it after, built again in a fresh worktree; noted); the other 34 gates and COMMITHYGIENE PASS. NEXT: surf3-2 from its start
+- 16:40 surf3-2 AGAIN from its start (A0: after firstseed-4n), at 8d9588650, 2 parts; part 1 STARTED (the earlier STOPPED run stays in the branch's history at 2da7f6b53)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
