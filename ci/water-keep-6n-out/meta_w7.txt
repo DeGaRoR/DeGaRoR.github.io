@@ -1,1 +1,2 @@
 job water-keep-6n (* A0 REDS); ref 80c13de4195b539bcae47d41f1f6a726b6b4a563 (claude/ci/water-keep-6n = water-keep-6 bf850d2b49 + ci/water-keep-6n/); fresh detached worktree, HEAD 80c13de4195b539bcae47d41f1f6a726b6b4a563; from the repo root: bash ci/water-keep-6n/run.sh "$PWD/out-water-keep-6n" (read first); origin/master = d33acdc92a = the merge base (COMMITHYGIENE); WORKER-7 start 2026-12-28T06:22:16Z
+run.sh rc 1 end 2026-12-28T06:22:39Z; HEAD after 80c13de4195b539bcae47d41f1f6a726b6b4a563; OOM kills during 0
