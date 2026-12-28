@@ -2,3 +2,33 @@ c28-6b HEAD 7881412c22ecd5906edd04ea1ab923e35566f03e start 2026-12-28T10:14:26Z
 == line 1 start 10:14:26: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 1 exit 0 10:14:26
 == line 2 start 10:14:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=COVERGROW,ENGINELESS,PHONETRIP,STOL,CLOCKBAKE,AUDIO,SNOWFLY,ENGN,SLOPE,STAGES,HOTHIGH,CABINLAMP
+   line 2 exit 1 10:42:43
+GATE AUDIO: PASS
+GATE CLOCKBAKE: PASS
+  FAIL every card builds, flies 4 s and draws to the bit master 1a223f427 did: da62 def fly, twinBush def fly, p38 def, trimotor def, fourEngine def
+GATE STOL: FAIL
+GATE SLOPE: PASS
+GATE ENGINELESS: PASS
+GATE PHONETRIP: PASS
+GATE COVERGROW
+GATE COVERGROW: PASS
+GATE CABINLAMP: PASS
+GATE ENGN: PASS
+GATE SNOWFLY: PASS
+GATE STAGES
+GATE STAGES: PASS
+GATE HH-GEN: PASS
+GATE HOTHIGH: PASS
+AUDIO     PASS   243.8 s
+CLOCKBAKE PASS   240.1 s
+STOL      FAIL   330.3 s
+SLOPE     PASS   111.7 s
+ENGINELESS PASS   338.3 s
+PHONETRIP PASS   438.3 s
+COVERGROW PASS   512.2 s
+CABINLAMP PASS    75.1 s
+ENGN      PASS   210.5 s
+SNOWFLY   PASS   295.3 s
+STAGES    PASS   160.7 s
+HOTHIGH   PASS    96.8 s
+== line 3 start 10:42:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=DESIGNSIM,DMGPOD,GROUNDCEIL,MATLIB,AIDS,FLIGHTQ,ANGLEDLEG,SUBSTEP,HOUSE,CREWSYM,DRAG,HUB
