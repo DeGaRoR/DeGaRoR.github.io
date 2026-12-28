@@ -4,3 +4,11 @@ CHECK | exit 1
 STRINGS_A | exit 1
 STRINGS_B | exit 1
 DONE glarecock-2
+
+== WORKER-5 reading (19:03:54Z): all three steps exit 1 on the same error - the tool does not parse. check.txt, word for word:
+flyDiy/tools/perf/glare_cockpit.js:17
+const fs = require('fs'), path = require('path');
+      ^
+
+SyntaxError: Identifier 'fs' has already been declared
+strings_A.txt and strings_B.txt stop on the same SyntaxError at the same line; no GLARESTRINGS line; pics/ empty. Ran beside ws785-3 (a build + MISSIONFEAS) on A0's URGENT: not a timing.
