@@ -8,3 +8,6 @@ B OPENORDER rerun alone --jobs=1 exit 1 start 2026-12-27T23:55:53Z end 2026-12-2
 M OPENORDER in gates_M.log: 4 shard blocks, 3 GATE lines
 M OPENORDER rerun build exit 0
 M OPENORDER rerun (capped) stopped by WORKER-4 at 00:26Z: side B's capped rerun was cut at 1800 s (NO VERDICT), so both sides are rerun with the gate's 1800 s cap lifted (A0 default 3: one gate, --jobs=1, uncapped)
+B OPENORDER rerun uncapped build exit 0
+B uncapped copy made exit 0
+B OPENORDER rerun alone --jobs=1 uncapped exit 0 start 2026-12-28T00:27:12Z end 2026-12-28T01:11:48Z; kills 0
