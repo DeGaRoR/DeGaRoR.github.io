@@ -1,0 +1,21 @@
+=== CABINFOLD ===
+GATE CABINFOLD
+  ok   app.js: the fold code found (SHADOW_FOLD .. shadowFoldBuild)
+  ok   1 as many folds as with the dial off  (1 / 1)
+  ok   1 the fold is master's: the same casters, vertices, indices  (dial1,dial2,seatL,seatR,skin,wheel,wing 552 / 552)
+  ok   1 the live cabin's casters last (the seats, the panel's dials under its group)  (skin,wing,wheel,seatL,seatR,dial1,dial2)
+  ok   2 one prefix mesh for the fold, hidden at the build, on the aeroplane
+  ok   2 its buffers, index, skeleton and material the fold's own (nothing new to send)
+  ok   2 its drawRange exactly the outside casters' indices  (192 = 192 = 192 of 552)
+  ok   3 ?cabinfold=0: no prefix mesh, as before
+  ok   3 window.FLYDIY_CABIN_FOLD = 0: the same
+  ok   3 no CABIN-FAR cabin: none
+  ok   4 rollOutStand makes CABIN-FAR's cabin right before the fold (dial on, a fold to make)
+  ok   4 cabinFar(): the fold with the whole cabin, the prefix when simple, right after CABIN-FAR decides
+GATE CABINFOLD: PASS
+
+──────── summary ────────
+CABINFOLD PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
