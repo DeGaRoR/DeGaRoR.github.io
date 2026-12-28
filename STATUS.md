@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-28T14:42:17Z (UTC)
+- updated: 2026-12-28T15:02:26Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: savecyc-1-3 sub-shard 33/36, then shard 4. Free for a priority job (savecyc pauses on REDS's word).
@@ -65,12 +65,13 @@
 
 ## Running
 - savecyc-1-3: the full re-run STOPPED 14:30:08Z (REDS: replaced by a sub-shard) at 8 of 18 cards, pushed (626082e22) as res_rerun2/. Now the missing card: sub-shard 33 of 36 on 3a17143c9e, fresh worktree, since 14:31:06Z (~35 min) -> ci/savecyc-1-3/sub_33of36/; then summary.txt = the paused run's 17 cards + the sub-shard's card.
-- then liftoff-1 (from * A0 REDS, for Pilot): 2f1578edfc, bash ci/liftoff-1/run.sh (build, --selftest, LIFTOFF --jobs=1 8 shards, --show --compare table) -> ci/liftoff-1-out/ on claude/ci-results-liftoff-1, ~30-45 min.
+- then liftoff-3 (from * A0 REDS, for Pilot, in liftoff-1's place): ac91001803, bash ci/liftoff-3/run.sh (build, --mine, --selftest, LIFTOFF --jobs=1 8 shards, 4 compare shards) -> ci/liftoff-3-out/ on claude/ci-results-liftoff-3, ~40-50 min.
 - then savecyc-1 shard 4 of 6 (from its top) -> claude/ci-results-savecyc-1-4.
 ## Queue (in order)
 - (empty)
 
 ## Finished
+- liftoff-1: DROPPED by REDS (15:0xZ) before it started - liftoff-3 runs in its place; nothing pushed for it.
 - destto-abba-2: DONE 11:4xZ -> claude/ci-results-destto-abba-2 (d85ee7368), run 2 of the job (see the Running note above on the live SHA: B = e1957d192a46e09f). A = RC f408d481e1, B = live e1957d192a. A: GATE DESTTO PASS twice (runs 1, 4); B: GATE DESTTO FAIL twice (runs 2, 3), both 'FAIL store:cub outside: took off (30 m up), no crash - t 300 s'. SIMCLOCK (measurements, not verdicts): A 572.8 sim s, 384.83 / 406.93 ms per sim s; B 726.0 sim s, 479.77 / 498.78 ms per sim s.
 - deform-specs-rc: DONE 11:20Z on e9fcf8a91f -> claude/ci-results-deform-specs-rc (c0692e04c): build rc 0, dump rc 0, planes 44 specs 44 missing 0; one error row word for word: stol_cub_showcase.json tail elevChord 0.664 outside 0.15-0.65; the tree restored (only ci/ untracked).
 - c28-6: STOPPED after line 8 (split, REDS) 11:03:47Z on ceaa830eee -> claude/ci-results-c28-6 (6a01572e6). REDS C28 6 DONE: PASS 5 / FAIL 1 / NO VERDICT 0 - SIMWORKER-EDGES, DESTTO, SKISEL, STRIPWORKER, DMGHULL PASS; BOOTLIFT FAIL (1) 'hard: ... fails ["hard timeout"], 8 virtual s' (a virtual clock, not a timing gate). SKIPPED-BROWSER: SOFTGPU. Lines 9-15 are c28-6b's.
