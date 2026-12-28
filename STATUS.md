@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-28T15:38:12Z)
+# WORKER-3 status (2026-12-28T16:24:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2610,6 +2610,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [14:36Z] * A0 REDS: seatsweep-1 STOPPED at 14:35Z: only its own process tree killed (no seat_sweep.js left), worktree removed; ci/seatsweep-1-out/summary.txt starts 'STOPPED (REDS: tool fault, replaced by seatsweep2)'; pushed what it had (summary.txt, sweep.log with 6 of 14 ROW lines, build.txt, w3_meta.txt; no seatsweep-1.json, the tool writes it only at the end) to claude/ci-results-seatsweep-1 ca4ef3bb8e (checked). defmap-2n RUNNING since 14:35Z: fresh detached worktree HEAD 1ea20acdf9245104522711dd2a29566d5ff7ad7c checked, bash ci/defmap-2n/run.sh "$PWD/out-defmap-2n", ci/defmap-2n-out/ on claude/ci-results-defmap-2n after each gate.
 [15:37Z] * A0 REDS: defmap-2n at 15:37Z: 16 of 25 gates PASS (PROGRAMS..LIVERY10, each one 'GATE <ID>: PASS'), and DMGUPLOAD PASS on all 3 of its shards in 2598 s (the long one). DMGCRASHUI running (8 min in); then DMGHEAL CABINFAR GLARESEAT (~20 min alone) SHEDSHADOW ROOMMERGE CLOCKBAKE PHONEFX BOOTLIFT. No red so far; partials pushed after each gate.
 [15:38Z] * A0 REDS: seatcull-2b QUEUED behind defmap-2n (starts on 'side-run END defmap-2n'): fetched claude/ci/seatcull-2b = 7774bbdcb5a4d13d00251442996cf6fd8efdf84d; run.sh is skipmat-1g's word for word (COMMITHYGIENE, build never committed, each gate alone --jobs=1), gates.txt: CABINFIRST. Fresh detached worktree + HEAD check at its start; ci/seatcull-2b-out/ on claude/ci-results-seatcull-2b after each gate.
+[16:24Z] * A0 REDS: water-walkcount-1 QUEUED behind seatcull-2b (starts on 'side-run END seatcull-2b'): fetched claude/ci/water-walkcount-1 = 7ac7cd6ecce10a3c695cb7f4513b970457a97f2c; run.sh and tools/perf/_walkcount_probe.js read (node only, the page in node, no GPU; NO build in run.sh, so it runs on the committed tree as written; writes only its stdout). Fresh detached worktree + HEAD check at its start; check.txt, gamer.txt, retro.txt, summary.txt to ci/water-walkcount-1-out/ on claude/ci-results-water-walkcount-1. Queue: defmap-2n (running, 19 of 25 PASS at 16:07Z) -> seatcull-2b -> water-walkcount-1.
 
 ## Running now
 none
