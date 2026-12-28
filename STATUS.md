@@ -1,6 +1,6 @@
-2026-12-28T12:01:57Z
-RUNNING: eyeseat-1 since 12:01Z 28 Dec (* World via A0 REDS, a reading, no timing; c61d25c830 world/eyeseat; build, then timeout 3600 node tools/perf/eye_seat.js --out /tmp/eye_seat.json) | next: nothing | DONE: c28-9 d8226637d ('DONE c28-9 (lines 8-9 -> c28-9b)': run.sh's count PASS 26 / FAIL 1 (ARCHETYPES (1): Archaeopteryx-alike rejected-takeoff) / NO VERDICT 1 (SIMWORKER-PAGE: stopped for the urgent jobs, its lone rerun stopped on A0's order); lines 8-9 had already run before the stop order - all PASS, kept), doors-2 5bc7b9011, dragdoor-1 affe845de, deform-ws681h-a eadbe7435, deform-ws681h d29ae8d6f, deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83, w15up-2 8e7023ce4 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
-QUEUE PLACES: 1 eyeseat-1 (here)
+2026-12-28T12:12:01Z
+RUNNING: c28-9c since 12:13Z 28 Dec (* A0 REDS: the release count; SIMWORKER-PAGE alone on the RC's built tree f408d481e1 with ci/c28 from 914c844877; bash ci/c28/run.sh 9c; ci/c28-9c-out/) | next: eyeseat-1 (PAUSED ~12:1xZ about 2 aeroplanes in, for this; runs again from its start) | DONE: c28-9 d8226637d ('DONE c28-9 (lines 8-9 -> c28-9b)': PASS 26 / FAIL 1 ARCHETYPES / NO VERDICT 1 SIMWORKER-PAGE), doors-2 5bc7b9011, dragdoor-1 affe845de, deform-ws681h-a eadbe7435, deform-ws681h d29ae8d6f, deform-armwhy 16dcef121, steer2-a 937c967c2, deform-mount5cert b024c5d83, w15up-2 8e7023ce4 | DROPPED: reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 c28-9c (here) / 2 eyeseat-1 (paused)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
