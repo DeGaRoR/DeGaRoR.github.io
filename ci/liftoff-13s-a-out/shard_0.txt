@@ -1,0 +1,12 @@
+  BAD Jodel w9 calm: [-hdg (down 0.0 %)] plenty k 1.4 Vr 25.5 | off at 22.6 m/s (1.24 Vs) in 213 m, 15 m in 410 m | CROSSWIND | TOUCH {"t":1.8,"V":24.4} | FALL {"t":16.8,"h":35.3,"by":0.31} | LEVEL {"t":17.9,"h":33.1} | over the tops: record 1.2 m (at 247), canopy map 1.2 m (at 247)
+  BAD PC-6 tw_ski calm: [-hdg (down 6.7 %)] plenty k 1.4 Vr 31.2 | off at 28.9 m/s (1.30 Vs) in 98 m, 15 m in 293 m | CROSSWIND | FALL {"t":0.8,"h":-1.7,"by":0.3} | over the tops: record 3.7 m (at 117), canopy map 3.7 m (at 117)
+  BAD Beaver w14 calm: [-hdg (down 0.0 %)] plenty k 1.4 Vr 36.8 | off at 36.9 m/s (1.40 Vs) in 280 m, 15 m in 571 m | CROSSWIND | TOUCH {"t":0.8,"V":38.7} | FALL {"t":0.8,"h":0.1,"by":0.32} | over the tops: record 1.8 m (at 322), canopy map 1.8 m (at 322)
+  FAIL Jodel w9 calm: A. touched again 1.8 s after the lift-off at 24.4 m/s
+  FAIL Jodel w9 calm: B. the height fell 0.31 m at 35.3 m, 16.8 s after the lift-off
+  FAIL Jodel w9 calm: C. levelled off at 33.1 m, 17.9 s after the lift-off (under 0.5 m in 4 s)
+  FAIL PC-6 tw_ski calm: B. the height fell 0.3 m at -1.7 m, 0.8 s after the lift-off
+  FAIL Beaver w14 calm: A. touched again 0.8 s after the lift-off at 38.7 m/s
+  FAIL Beaver w14 calm: B. the height fell 0.32 m at 0.1 m, 0.8 s after the lift-off
+(450 s) [shard 0/24]
+GATE LIFTOFF: FAIL (6)
+SHARD 0/24: 8 of 191 heavy jobs

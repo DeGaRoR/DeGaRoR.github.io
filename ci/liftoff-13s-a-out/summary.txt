@@ -1,3 +1,10 @@
 liftoff-13s HEAD 3c0b662bb168e37d8d43c15ffb1a272488be2262 shards 0 1 2 3 4 5
 RUNNING liftoff-13s
 BUILD | exit 0
+SHARD 0/24 | exit 1 | 450 s | GATE LIFTOFF: FAIL (6) | SHARD 0/24: 8 of 191 heavy jobs
+  [0]   FAIL Jodel w9 calm: A. touched again 1.8 s after the lift-off at 24.4 m/s
+  [0]   FAIL Jodel w9 calm: B. the height fell 0.31 m at 35.3 m, 16.8 s after the lift-off
+  [0]   FAIL Jodel w9 calm: C. levelled off at 33.1 m, 17.9 s after the lift-off (under 0.5 m in 4 s)
+  [0]   FAIL PC-6 tw_ski calm: B. the height fell 0.3 m at -1.7 m, 0.8 s after the lift-off
+  [0]   FAIL Beaver w14 calm: A. touched again 0.8 s after the lift-off at 38.7 m/s
+  [0]   FAIL Beaver w14 calm: B. the height fell 0.32 m at 0.1 m, 0.8 s after the lift-off
