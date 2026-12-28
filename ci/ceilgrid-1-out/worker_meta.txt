@@ -1,6 +1,5 @@
 ceilgrid-1 (A0 REDS for Engines - heat; a TIMING job), WORKER-10, its own container, ALONE (nothing else ran beside it), no helper
 ref claude/ci/ceilgrid-1 4310f1b05b8b50d5262b50249531b899df83e608, HEAD 4310f1b05b8b50d5262b50249531b899df83e608; the repo is a full clone, master fetched
-start 2026-12-28T17:16:14Z; nproc 4; node v22.24.0
+start 2026-12-28T17:40:06Z; nproc 4; node v22.24.0
 command (repo root): bash ci/ceilgrid1/run.sh "$PWD/ci/ceilgrid-1-out" (it adds ../cg_A at master 4d5ce1961a itself)
 no verdict here comes from a wall-clock limit (GROUNDCEIL: reads and bits; the sweep: its hash); the ms figures are a shared cloud container's, for information
-STOPPED 2026-12-28T17:35:50Z for mw4-c (A0 REDS: head of queue, deadline 18:05Z); a timing job must run alone, so it re-runs whole after
