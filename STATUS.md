@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-28T12:23:03Z (UTC)
+- updated: 2026-12-28T12:44:05Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: - ws681h-rc-b (from * A0 REDS, Deform): RERUN from the start since 12:18Z on 55611f7de (three stopped runs kept)
-- last progress: 12:23Z: t28-5n DONE ALL PASS @ 5bf3f5128; ws681h-rc-b rerun running; then deform-gwhy, deform-cutms
+- last progress: 12:44Z: t28-7n DONE ALL PASS @ 4fc33d506 (ws681h-rc-b frozen ~70 s for it, resumed, now in its gates step); then deform-gwhy, deform-cutms
 - queue: 02. ws681h-rc-b (from * A0 REDS, Deform): bash ci_tools/deform-ws681a/run_hrc.sh on claude/ci/ws681h-rc-1 55611f7de; out claude/ci-results-deform-ws681h-rc - STOPPED three times for release jobs (t28-3n @ a100ddd2a, world-iso-2 @ f4bee2273, t28-5n @ 405add64d); RERUN FROM THE START - RUNNING since 12:18Z
 03. deform-gwhy (from * A0 REDS, Deform): bash ci_tools/deform-gwhy/run.sh on claude/scratch-deform-gwhy 3d8cd46be; out claude/ci-results-deform-gwhy - armed after ws681h-rc-b (~10 min)
 04. deform-cutms (from * A0 REDS, Deform, low priority): bash ci_tools/deform-cutms/run.sh on claude/scratch-deform-cutms 5272a3ebd; out claude/ci-results-deform-cutms - armed after deform-gwhy (~10 min; timings, relative only, nothing beside)
@@ -147,6 +147,7 @@
 - world-iso-1 (from * A0 REDS): REPLACED by world-iso-2 before it started (A0); nothing ran
 - world-iso-2 (from * A0 REDS, urgent release) DONE 11:42Z @ 5dc534eee: GATE WORLD alone on 4 fresh builds: B d33acdc92a PASS; T c88c5399aa (turnpads-1 alone) FAIL; M 4624d476f6 FAIL; R 03a4cd69f5 (= the RC 933949d592 + ci/world-iso-1/run.sh only) FAIL - the same row on T/M/R: 'island: 13/31 south under 4 % (3.15 %), the north over WS-108's trees no deeper than 5.6 % (5.63 %)'. Probe, B -> T: north reqGs 5.53 -> 5.63 % (obstacle 46.5 -> 46.7 m; the tree 13.1 m from it 34.03 -> 34.49 m), south 2.69 -> 3.15 % (obstacle 30.6 -> 31.3 m); M and R equal T
 - t28-5n (from * A0 REDS, release) DONE 12:17Z @ 5bf3f5128 on 7c93bf6f2 (no build): ALL PASS - COMMITHYGIENE, BUILT, ASSETS, CLOUD (1126 s, node census), PROGRAMS, GARAGEFIRST, CLOUDGHOST (each alone; the last four ended within one 10 s poll, so one push holds them)
+- t28-7n (from * A0 REDS, release: the PUBLISH CANDIDATE) DONE 12:42Z @ 4fc33d506 on 96663a2de (no build): ALL PASS - COMMITHYGIENE, BUILT, ATMO, SUNHZ, LIGHT, ASSETS (each alone; ws681h-rc-b frozen by SIGSTOP 12:41:2x-12:42:38Z while it ran, then resumed)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
