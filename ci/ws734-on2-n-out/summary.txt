@@ -7,4 +7,5 @@ COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 DMGSKIN | exit 0 | 112 s | GATE DMGSKIN: PASS;
 DMGWALL | exit 0 | 486 s | GATE DMGWALL: PASS;
+DMGPAGEW | exit 0 | 260 s | GATE DMGPAGEW: PASS;
 == FAIL rows, word for word
