@@ -1,0 +1,7 @@
+id: deform-specs-rc (from * A0 REDS)
+ref: e9fcf8a91f46a132684785f9809ddd17d2c4e452, fresh detached worktree, HEAD e9fcf8a91f46a132684785f9809ddd17d2c4e452
+start UTC: 2026-12-28T11:04:59Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone on the machine
+command (repo root): bash ci_tools/deform-ws681a/run_specs_rc.sh
+out: ci/deform-specs-rc/res = the job's ci/deform-specs-rc/ copied; ci/deform-specs-rc/summary.txt = its summary.txt
