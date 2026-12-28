@@ -1,1 +1,11 @@
-RUNNING fseed2 (* A0 REDS) on WORKER-4 since 14:23Z; its out lands in ci/fseed2-out/ after every gate
+RUNNING fseed2 on WORKER-4, 14:24Z; run.sh's summary so far (ci/fseed2-out/summary.txt):
+RUNNING fseed2
+JOB fseed2
+HEAD b820db4afcab0d4a45d4e1cb33875ed50c605a8d
+node v22.23.5 nproc 4 start 2026-12-28T14:23:52Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+UPDATE | exit 0 | 0 s | GATE UPDATE: PASS;
+PLANETHUMB | exit 0 | 0 s | GATE PLANETHUMB: PASS;
+== FAIL rows, word for word
