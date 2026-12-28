@@ -1,0 +1,133 @@
+c28-8 HEAD ceaa830eee250bc9becf5ee087a382df5bc9b4d5 start 2026-12-28T08:22:40Z
+== line 1 start 08:22:40: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 1 exit 0 08:22:40
+== line 2 start 08:22:40: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLARESEAT
+   line 2 exit 0 08:39:17
+GATE GLARESEAT - from the seat, and with the glare off, the glare casts no ray
+GATE GLARESEAT: PASS
+GLARESEAT PASS   996.7 s
+== line 3 start 08:39:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SIMWORKER-PLACE
+   line 3 exit 0 08:58:10
+GATE SIMWORKER-PLACE: PASS
+SIMWORKER-PLACE PASS  1133.2 s
+== line 4 start 08:58:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAXICLEAR
+   line 4 exit 0 09:29:41
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+GATE TAXICLEAR: PASS
+TAXICLEAR PASS   798.3 s  [4 shards]
+== line 5 start 09:29:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGDRIVE
+   line 5 exit 0 09:38:46
+GATE DMGDRIVE: PASS
+DMGDRIVE  PASS   544.9 s
+== line 6 start 09:38:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLEX
+   line 6 exit 0 09:46:13
+GATE FLEX: PASS
+FLEX      PASS   447.1 s
+== line 7 start 09:46:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPLOUGH
+   line 7 exit 0 09:48:20
+GATE DMGPLOUGH: PASS
+DMGPLOUGH PASS   126.3 s
+== line 8 start 09:48:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+   line 8 exit 0 09:49:54
+GATE DMGFLOATTO: PASS
+DMGFLOATTO PASS    94.1 s
+== line 9 start 09:49:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
+   (WORKER-2 09:50:42: pass 1 stopped at line 9's start, by me, so the line wouldn't be cut by the 2-hour cap; line 9 reruns whole in pass 2)
+== line 9 start 09:50:43: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
+   line 9 exit 1 10:02:45
+GATE FINALCLEAR: PASS
+GATE BIPLANE: PASS
+GATE LABEND: the Lab test field, the take-off way from the stand
+GATE LABEND: PASS
+  FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
+  FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
+  FAIL Jolene apron edge: pavement points within 5 mm of the ground no more than rev 28's 663 (+ slack)  (797 of 202338 <= 749)
+  FAIL Jolene apron side: pavement points within 5 mm of the ground no more than rev 28's 1779 (+ slack)  (2050 of 110530 <= 1977)
+  FAIL Jolene grass edge: pavement points within 5 mm of the ground no more than rev 28's 0 (+ slack)  (100 of 217872 <= 20)
+  FAIL 02/20's band holds points on or by another pavement (the crossing, the turnarounds, the taxiways), and they are few  (11449 of 38764)
+  FAIL w5: the stock build's tyres on the drawn ground at the stand (|tyre - drawn|, |drawn - terrainH| < 15 mm)  (patch 1357.3/0.7, patch 1334.7/4.4, patch 2221.5/5.0)
+GATE CONTACT: FAIL
+GATE KTX2: PASS
+GATE FIN: PASS
+GATE WINGROWS: PASS
+GATE SIMWORKER: PASS
+GATE PLANEFICHE: PASS
+  FAIL twinf: no pod - the certificate (40923807:473033) and 300 flown steps (75894bbb) are the base core's, to the bit
+GATE POD: FAIL
+GATE RPM: PASS
+GATE MOUNT: PASS
+FINALCLEAR PASS    59.0 s
+BIPLANE   PASS    54.2 s
+LABEND    PASS    95.1 s
+CONTACT   FAIL   445.1 s
+KTX2      PASS    88.8 s
+FIN       PASS    15.4 s
+WINGROWS  PASS    27.5 s
+SIMWORKER PASS    56.7 s
+PLANEFICHE PASS    13.8 s
+POD       FAIL   135.5 s
+RPM       PASS    11.2 s
+MOUNT     PASS    48.0 s
+== line 10 start 10:02:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FENCES,AERO,ROADLOD,SAVE,CHARS,PACECADENCE,LIVERYTEXT,CUTFOLD
+   line 10 exit 0 10:02:54
+GATE PACECADENCE: PASS
+GATE CHARS: PASS
+GATE CUTFOLD
+GATE CUTFOLD: PASS
+GATE ROADLOD
+GATE ROADLOD: PASS
+GATE LIVERYTEXT: PASS
+GATE SAVE: PASS
+GATE FENCES: PASS
+GATE AERO: PASS
+PACECADENCE PASS     0.4 s
+CHARS     PASS     0.5 s
+CUTFOLD   PASS     0.1 s
+ROADLOD   PASS     1.9 s
+LIVERYTEXT PASS     0.2 s
+SAVE      PASS     1.3 s
+FENCES    PASS     6.8 s
+AERO      PASS     4.4 s
+== line 11 start 10:02:54: for n in 107 54; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 11 exit 0 10:13:41
+## DERIVED list:107
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+GATE DERIVED: PASS
+## exit 0
+== per gate (c28-8, 10:13:41)
+GLARESEAT PASS       1 PASS;
+SIMWORKER-PLACE PASS       1 PASS;
+TAXICLEAR PASS       4 PASS;
+DMGDRIVE PASS       1 PASS;
+FLEX PASS       1 PASS;
+DMGPLOUGH PASS       1 PASS;
+DMGFLOATTO PASS       1 PASS;
+CONTACT FAIL       1 FAIL;
+FINALCLEAR PASS       1 PASS;
+POD FAIL       1 FAIL;
+LABEND PASS       1 PASS;      1 the Lab test field, the take-off way from the stand;
+KTX2 PASS       1 PASS;
+SIMWORKER PASS       1 PASS;
+BIPLANE PASS       1 PASS;
+MOUNT PASS       1 PASS;
+WINGROWS PASS       1 PASS;
+FIN PASS       1 PASS;
+PLANEFICHE PASS       1 PASS;
+RPM PASS       1 PASS;
+FENCES PASS       1 PASS;
+AERO PASS       1 PASS;
+ROADLOD PASS       1 PASS;
+SAVE PASS       1 PASS;
+CHARS PASS       1 PASS;
+PACECADENCE PASS       1 PASS;
+LIVERYTEXT PASS       1 PASS;
+CUTFOLD PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:107 PASS
+list:54 PASS
+REDS C28 8 DONE 10:13:42: PASS 25 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+run.sh (START=9) exit 0 10:13:42
