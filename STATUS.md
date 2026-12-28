@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-28T20:55:16Z
+# WORKER-1 status, 2026-12-28T21:05:18Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -68,6 +68,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - water-imptrees-2t  ref=0a82bff0971bc17be2beb54cf842902da06df72b
 - plateau-probe-2  ref=e34ed23b1b27687f3ec40d96c189269ede14364d
 - scuffpool-1b  ref=f1848304a3d4c8b014d9bdd05a04f04b1c89057c
+- modelfree-3  ref=c7ffa3bac8e41690de14628f5b2565d4fe2eb4c6
 - ws734-off-c  ref=31c40997698bdadc5e60907bd91158597997a9b3  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws734-on2-c  ref=2476dec95af625cdcd24fd1c44abb68c6efd7085  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
@@ -1069,6 +1070,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 20:38Z A0 REDS: ws812-1f DROPPED (never started); ws812-2f in its slot: claude/ci/ws812-2f fetched, FETCH_HEAD = 864f516fb; FRAMECOST; the REDS run.sh byte for byte; clone NOT shallow (full history, no deepen needed); claude/ci-results-ws812-2f. Queue: modelfree-2 (route B since 20:33Z: return 1 JS heap 419 MB, DC-3 opened) -> ws794proof-1 -> ws812eye-1 -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b.
 - 20:44Z A0 REDS + Garage-phone: modelfree-2 ROUTE B (C172, DC-3-alike, Cub): its page reached return 2 (+409 s: HELD #3 gen: 305 meshes, 303 geometries, 7 textures (8 shared with the stand), geometry 77.4 MB in the page, 0 MB still uploaded; renderer 3372 geometries / 467 textures / 334 programs; return 1 JS heap 419 MB), then its Chrome renderer was OOM-killed (20:39Z, 9.8 GB, the 6th kill today) - again no holder path. With the page dead nothing more could come, so at 20:44Z I stopped that route's node (and route A's Chrome browser, left orphaned an hour by A's timeout) - my own processes only - instead of waiting to 21:23Z. Its line reads ROUTE B | exit 0 | 702 s | (no GATE) - exit 0 only because the tool ended on my stop: NOT a pass, NO VERDICT. Route C (DC-3, C172, Cub) started 20:44Z; I will treat it the same way if its page dies. route_A.txt + route_B.txt pushed with each route line.
 - 20:55Z A0 REDS + Garage-phone: modelfree-2 DONE, NO VERDICT on any route (claude/ci-results-modelfree-2 834b91331: summary, check.txt, route_A/B/C.txt; 96a104049, HEAD checked; 19:42-20:54Z, alone): CHECK exit 0; ROUTE A | exit 124 | 3000 s; ROUTE B | exit 0 | 702 s; ROUTE C | exit 143 | 641 s - none has a GATE line. Every route's page reached return 2 and printed its HELD rows, then its Chrome renderer was OOM-killed (9.8-10.6 GB; kills 5, 6, 7 today) before any holder path; B and C I stopped myself once the page was dead. ROUTE C's return 2 (+419 s): JS heap 479 MB; 8 noted, 8 generated (3 alive, 2 old); HELD #3 gen: 372 meshes, 370 geometries, 8 textures, geometry 162 MB in the page, 0 MB still uploaded, textures 0.8 MB, 0.8 MB still uploaded; HELD #4 gen: 374 meshes, 372 geometries, geometry 185.5 MB in the page, 0 MB still uploaded, textures 0.8 MB / 0.8 MB still uploaded; renderer 2996 geometries / 457 textures / 333 programs. This box cannot hold the --detail pages; the holder paths need a bigger box. ws794proof-1 started 20:55Z.
+- 21:05Z A0 REDS + Garage-phone: modelfree-3 queued at the end (after scuffpool-1b): claude/garage-modelfree-3-data fetched, FETCH_HEAD = c7ffa3bac; bash ci/modelfree-3/run.sh ci/modelfree-3-out as written; ci/modelfree-3-out/ on claude/ci-results-modelfree-3. Since its tool now names a dead Chrome and caps the snapshot itself, I will NOT stop it early this time - it runs to its own end. Queue: ws794proof-1 (running: before_w20 246 s, before_w7 258 s exit 0) -> ws812eye-1 -> ws794-1f -> ws812-2f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
