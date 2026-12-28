@@ -1,1 +1,25 @@
-RUNNING deform-podwhy on WORKER-7 since 10:53:38
+DONE deform-podwhy
+HEAD ee5872e172 parent 2cd9f6f185
+build new rc 0 frame e6cd86fc35060899fdd871b087239d5f2a8540bb
+build base rc 0 frame 79b8a6e0b593d13a70b44e56a917dff34fa0836c
+podwhy base rc 0 10:54:28
+podwhy new rc 0 10:54:58
+== cmp
+cub    asBuilt sim 5949104c -> 5949104c SAME | yields 0 -> 0, breaks 0 -> 0
+cub    dmgOff  sim 5949104c -> 5949104c SAME | yields 0 -> 0, breaks 0 -> 0
+       lumped members 0 -> 0; base yielded: []
+jodel  asBuilt sim 183a4463 -> 183a4463 SAME | yields 0 -> 0, breaks 0 -> 0
+jodel  dmgOff  sim 183a4463 -> 183a4463 SAME | yields 0 -> 0, breaks 0 -> 0
+       lumped members 0 -> 0; base yielded: []
+c172   asBuilt sim 75044baa -> 75044baa SAME | yields 0 -> 0, breaks 0 -> 0
+c172   dmgOff  sim 75044baa -> 75044baa SAME | yields 0 -> 0, breaks 0 -> 0
+       lumped members 0 -> 0; base yielded: []
+floats asBuilt sim b6cc1a20 -> b6cc1a20 SAME | yields 0 -> 0, breaks 0 -> 0
+floats dmgOff  sim b6cc1a20 -> b6cc1a20 SAME | yields 0 -> 0, breaks 0 -> 0
+       lumped members 0 -> 0; base yielded: []
+twinf  asBuilt sim 75894bbb -> 75894bbb SAME | yields 0 -> 0, breaks 0 -> 0
+twinf  dmgOff  sim 75894bbb -> 75894bbb SAME | yields 0 -> 0, breaks 0 -> 0
+       lumped members 16 -> 26 new: ENGL-MNTL CGE-WF CGE-WF CGE-WR CGE-WR ENGR-MNTR CGE-WF CGE-WF CGE-WR CGE-WR; base yielded: []
+metal  asBuilt sim 75044baa -> 75044baa SAME | yields 0 -> 0, breaks 0 -> 0
+metal  dmgOff  sim 75044baa -> 75044baa SAME | yields 0 -> 0, breaks 0 -> 0
+       lumped members 0 -> 0; base yielded: []
