@@ -5486,22 +5486,33 @@
   // recorder's 'scene' slot +115-142 ms each): THE BREAK PATH'S OWN CLOCK - the four damage calls of poseModel and two
   // steps inside brkCage, summed and their worst kept; a ring of the last 900 frames that did damage work (t, gen,
   // scuff, cage, cut, members, wreck, ms) to say what costs and whether it stops at rest. FLYDIY_DMG_PROF() / (true): reset
-  const DPROF = { n: 0, sum: new Float64Array(6), max: new Float64Array(6), ring: [], keys: ['gen', 'scuff', 'cage', 'cut', 'members', 'wreck'], cur: new Float64Array(6),
+  // WS-734 (28 Dec, the DC-3's 85 ms a picture in cage on the 1060): TEN MORE PARTS INSIDE brkCage, appended so the first six
+  // and the ring's first eight fields stay where GATE DMGPAGEW reads them: inh (the inherited binding's step), look (brkLook),
+  // event (the records' events), wall (wallSync + brkWallCut + wallFollow / wallFold), rec (records made), nodeF (nodeFrames),
+  // poll (the GPU's poll), ride (the records' loop less its cut and its tear), tear (the tear's asks, reads and checks, the
+  // islands), pack (the GPU's frame: the nodes up). And `still`: of the pictures re-posed, how many had no node moved past
+  // 0.3 mm (the why's `moved` is counted only when no other reason holds, so it hides behind them)
+  const DPROF_N = 16;
+  const DPROF = { n: 0, sum: new Float64Array(DPROF_N), max: new Float64Array(DPROF_N), ring: [], keys: ['gen', 'scuff', 'cage', 'cut', 'members', 'wreck', 'inh', 'look', 'event', 'wall', 'rec', 'nodeF', 'poll', 'ride', 'tear', 'pack'], cur: new Float64Array(DPROF_N),
+    reN: 0, reStill: 0, rideN: 0, gpuN: 0, askN: 0,
     // (why the wreck was posed again, bits counted over the frames brkCage did not take its rest return: 1 nodes moved / a
     // control, 2 not posed yet, 4 a new break event or events left, 8 records still to make, 16 a binding pending, 32 a tear
     // sample in flight, 64 the wall binding not done or its key stale, 128 a switch flipped)
     whyN: new Uint32Array(8), wcur: 0, restN: 0 };
   if (typeof window !== 'undefined') window.FLYDIY_DMG_PROF = reset => {
     const o = { frames: DPROF.n, keys: DPROF.keys, sumMs: Array.from(DPROF.sum, v => +v.toFixed(1)), maxMs: Array.from(DPROF.max, v => +v.toFixed(1)), ring: DPROF.ring.slice(),
-      why: { moved: DPROF.whyN[0], unposed: DPROF.whyN[1], event: DPROF.whyN[2], recs: DPROF.whyN[3], bind: DPROF.whyN[4], tear: DPROF.whyN[5], wall: DPROF.whyN[6], flip: DPROF.whyN[7] }, rested: DPROF.restN };
-    if (reset) { DPROF.n = 0; DPROF.sum.fill(0); DPROF.max.fill(0); DPROF.ring.length = 0; DPROF.whyN.fill(0); DPROF.restN = 0; }
+      why: { moved: DPROF.whyN[0], unposed: DPROF.whyN[1], event: DPROF.whyN[2], recs: DPROF.whyN[3], bind: DPROF.whyN[4], tear: DPROF.whyN[5], wall: DPROF.whyN[6], flip: DPROF.whyN[7] }, rested: DPROF.restN,
+      still: { reposed: DPROF.reN, reposedStill: DPROF.reStill }, recs: { ridden: DPROF.rideN, onGpu: DPROF.gpuN, asks: DPROF.askN },
+      bind: (() => { const K = model && model.brk; return K && K.inhSt ? { places: K.inhSt.places | 0, done: !!K.inhSt.done } : null; })() };
+    if (reset) { DPROF.n = 0; DPROF.sum.fill(0); DPROF.max.fill(0); DPROF.ring.length = 0; DPROF.whyN.fill(0); DPROF.restN = 0; DPROF.reN = DPROF.reStill = DPROF.rideN = DPROF.gpuN = DPROF.askN = 0; }
     return o; };
   function dprofEnd() {
     const c = DPROF.cur; let tot = 0; for (let i = 0; i < 6; i++) tot += (i === 3 || i === 4) ? 0 : c[i];   // (cut / members are inside cage)
-    if (tot > 0.05) { DPROF.n++; for (let i = 0; i < 6; i++) { DPROF.sum[i] += c[i]; if (c[i] > DPROF.max[i]) DPROF.max[i] = c[i]; }
-      DPROF.ring.push([+(sim ? sim.t : 0).toFixed(2), +c[0].toFixed(1), +c[1].toFixed(1), +c[2].toFixed(1), +c[3].toFixed(1), +c[4].toFixed(1), +c[5].toFixed(1), DPROF.wcur]);
+    if (tot > 0.05) { DPROF.n++; for (let i = 0; i < DPROF_N; i++) { DPROF.sum[i] += c[i]; if (c[i] > DPROF.max[i]) DPROF.max[i] = c[i]; }
+      const row = [+(sim ? sim.t : 0).toFixed(2), +c[0].toFixed(1), +c[1].toFixed(1), +c[2].toFixed(1), +c[3].toFixed(1), +c[4].toFixed(1), +c[5].toFixed(1), DPROF.wcur];
+      for (let i = 6; i < DPROF_N; i++) row.push(+c[i].toFixed(1)); row.push(DPROF.scur | 0); DPROF.ring.push(row);
       if (DPROF.ring.length > 900) DPROF.ring.shift(); }
-    c.fill(0); DPROF.wcur = 0; }
+    c.fill(0); DPROF.wcur = 0; DPROF.scur = 0; }
   // POSE-HOLD (16 Dec, map reds: GATE SIMWORKER-EDGES' "Computed radius is NaN"): THE DRAWN AEROPLANE KEEPS ITS LAST SOUND
   // POSE. A solver that broke down leaves positions that are not numbers (or past any map: 1e7 m, which a float32 buffer
   // squares to Infinity); posed, they went into the group's matrix, and the break's layers released wreck parts cut from
@@ -7038,7 +7049,8 @@
       const w = (!BRK.posed ? 2 : 0) | (BRK.vB !== D.vB ? 4 : 0) | (BRK.recPending ? 8 : 0) | (BRK.recs.some(R => pendWork && R.pending) ? 16 : 0) |
                 (BRK.recs.some(R => R.tearAsk != null) ? 32 : 0) | (brkWallStale(D) ? 64 : 0) | (fl ? 128 : 0);
       const wa = w | (!still && !w ? 1 : 0);   // (still is false on any of the others too - brkCageOn - so 1 only when none holds)
-      DPROF.wcur = wa; for (let i = 0; i < 8; i++) if (wa & (1 << i)) DPROF.whyN[i]++; }
+      DPROF.wcur = wa; for (let i = 0; i < 8; i++) if (wa & (1 << i)) DPROF.whyN[i]++;
+      DPROF.reN++; if (still) { DPROF.reStill++; DPROF.scur = 1; } }   // (WS-734: re-posed with nothing moved)
     const K = model.brk, SB = SKIN_BREAK, N = def.nodes, n = N.length;
     // the 3x3 inverse of the pose's oblique basis (columns xA, yU, xA x yU), as nodeVis takes it; and the basis itself
     const inv3 = (X, Y) => { const Z = [X[1]*Y[2]-X[2]*Y[1], X[2]*Y[0]-X[0]*Y[2], X[0]*Y[1]-X[1]*Y[0]];
@@ -7128,8 +7140,8 @@
     // G1855-G1857 / G1859 (DMG-WALL): THE BINDING INHERITED, BRK_BIND places a frame (skin_break.js inhSteps); until it is
     // done every place rides its nearest node (as G1864's budget); when it is, every record's event is made again on it
     let tInh = 0;
-    if (inhOn) { const t0 = performance.now(); brkInhStep(groups); tInh = performance.now() - t0; }
-    if (inhOn) brkLook(D, K, groups);                     // G3770 (DMG-LOOKS): the parting rule's plan and the pool's slots
+    if (inhOn) { const t0 = performance.now(); brkInhStep(groups); tInh = performance.now() - t0; DPROF.cur[6] += tInh; }
+    if (inhOn) { const tL = performance.now(); brkLook(D, K, groups); DPROF.cur[7] += performance.now() - tL; }                     // G3770 (DMG-LOOKS): the parting rule's plan and the pool's slots
     let evd = false, evLeft = false;
     { const evMs = brkEvMs(), ng = groups.length, at = ng ? (BRK.evAt || 0) % ng : 0;   // (G3022 v3: from where the last frame stopped)
       for (let j = 0; j < ng; j++) {
@@ -7143,23 +7155,26 @@
         tEv += performance.now() - t1;
       }
       if (!evLeft) BRK.evAt = 0; }
+    DPROF.cur[8] += tEv; DPROF.cur[10] += tRec;
+    const tWl = performance.now();
     // (G1856: a wall place takes its covering point's event - its kept weights, piece and drape)
     if (evd && K.inhL && K.inhSt.done) for (const E of K.inhL) if (E.on && SB.wallSync(E, K.inhL)) brkIdx(E.R);   // (G2040: true when a held wall triangle went)
     brkWallCut(groups, D);                                // G1858
+    DPROF.cur[9] += performance.now() - tWl;
     // G1864: THE BINDING SPREAD OVER FRAMES - the full binding (each place's 4 nodes, a small least squares) costs 1-2 us a
     // place, ~85k places on the user's Cub (500k vertices welded): at the first break in one go it was a 0.2-0.5 s frame on
     // the box. BRK_BIND places a frame instead (the break's own zone first); a place not bound yet rides its nearest node
     let left = bud;
     if (!inhOn) for (const R of BRK.recs) { if (left <= 0) break; if (R.pending) left -= SB.bindMore(R, K.T, left); }
     const t2 = performance.now();
-    SB.nodeFrames(K.NF, K.T, D, K.rest, sim.p, true);
+    { const tN = performance.now(); SB.nodeFrames(K.NF, K.T, D, K.rest, sim.p, true); DPROF.cur[11] += performance.now() - tN; }
     if (LOOK.pools && LOOK.slots) { const tM = performance.now(); DMG_MEMBERS.frame(LOOK.pools, sim.p, K.NF.q, cg); DPROF.cur[4] += performance.now() - tM; }   // G3770
     const t3 = performance.now();
     const X = { Mi: inv3(xA, yU), B: basis(xA, yU), cg, o, w: null, n: null, nB: null };
     BRK.X = X;
     // G1818 (DMG-SKINGPU): the records the GPU rides (brkGpu: their drawers made, the program linked) are not posed here
     const GP = brkGpu(K);
-    if (GP) GP.poll();
+    if (GP) { const tP2 = performance.now(); GP.poll(); DPROF.cur[12] += performance.now() - tP2; }
     // G3022 v2: THE MOTION CLOCK - the largest node move a frame, summed (a move under TEAR_JITTER - a resting wreck's contact
     // jitter - not counted). A record whose clock has not run TEAR_MOVE since its last tear sample has no edge more than that
     // nearer its bound than at the sample: it is not sampled. Each sample stalls its frame ~14 ms on the box (the 14 Oct A/B:
@@ -7170,9 +7185,11 @@
         q.set(p);
       } else BRK.motP = Float64Array.from(p);
       d = Math.sqrt(d); if (d > TEAR_JITTER) BRK.motion = (BRK.motion || 0) + d; }
+    const tRd = performance.now(), cut0 = DPROF.cur[3], tear0 = DPROF.cur[14];
     for (const [own, , pa, , off] of groups) {
       const R = own.brkR; if (!R || !R.active) { if (R && R.cutDraw && R.cutDraw.geo) brkCutFree(R); continue; }   // (G4102: a heal takes the cut copies)
       const ge = GP ? GP.of(R, pa, off, o) : null, onGpu = !!ge && !ge.cpu;
+      DPROF.rideN++; if (onGpu) DPROF.gpuN++;
       if (!onGpu) {
         X.w = R.w; X.n = R.nAttr ? R.nAttr.array : null; X.nB = R.nB || null;
         SB.poseCage(R, K.rest, sim.p, R.baseD, pa.array, K.NF, K.down, off, X);
@@ -7185,6 +7202,7 @@
       // frame OLD, asked from half the interval: an edge past the bound only between the reads was torn by one path only)
       // (a record held again on a later flight keeps its clocks; sim.t starts again at 0 - a clock ahead of it is the last
       // flight's: dropped, or the tear and the confetti waited for the new flight to pass the old crash's time)
+      const tTr = performance.now(), ask0 = R.tearAsk;
       if (R.tearT != null && R.tearT > sim.t) R.tearT = null;
       if (R.tearAsk != null && R.tearAsk > sim.t) R.tearAsk = null;
       if (R.islT != null && R.islT > sim.t) R.islT = null;
@@ -7219,13 +7237,17 @@
         } }
       // G1864: the confetti the tear leaves (islands under BRK_ISLAND triangles that touch it), at most every 0.25 s
       if (R.tornNew && !(sim.t - (R.islT || -1) < 0.25)) { R.islT = sim.t; R.tornNew = false; if (SB.islands(R, BRK_ISLAND)) brkIdx(R); }
+      DPROF.cur[14] += performance.now() - tTr; if (R.tearAsk != null && R.tearAsk !== ask0) DPROF.askN++;
       if (!onGpu) { pa.needsUpdate = true; if (R.nAttr) R.nAttr.needsUpdate = true; brkPosMirror(R, pa.array, R.nAttr ? R.nAttr.array : null); }
     }
     // (G1856: the wall goes with its covering - asked only when a covering triangle went since the last time)
+    DPROF.cur[13] += Math.max(0, performance.now() - tRd - (DPROF.cur[3] - cut0) - (DPROF.cur[14] - tear0));
+    const tW2 = performance.now();
     if (K.inhL && K.inhSt.done) { let gone = 0; for (const E of K.inhL) if (E.cv.indexOf(SB.INH.cover) >= 0) gone += E.R.removed;
       if (gone !== K.inhGone) { K.inhGone = gone; for (const E of K.inhL) if (E.on && SB.wallFollow(E, K.inhL)) brkIdx(E.R); }
       for (const E of K.inhL) if (E.on && SB.wallFold(E, K.inhL, K.NF, evd)) brkIdx(E.R); }   // (DMGWALL: the wall goes where its covering folds across a parting)
-    if (GP) { BRK.ms.gpu = Math.max(BRK.ms.gpu || 0, BRK.ms.lastGpu = GP.frame(X));
+    DPROF.cur[9] += performance.now() - tW2;
+    if (GP) { const tK = performance.now(); BRK.ms.gpu = Math.max(BRK.ms.gpu || 0, BRK.ms.lastGpu = GP.frame(X)); DPROF.cur[15] += performance.now() - tK;
       BRK.liveAt = BRK.liveAt && BRK.liveAt.length === sim.p.length ? (BRK.liveAt.set(sim.p), BRK.liveAt) : Float64Array.from(sim.p); }   // (the check: the nodes the GPU drew)
     BRK.vB = evLeft ? -2 : D.vB; BRK.posed = true; BRK.gpuOn = window.FLYDIY_SKINGPU !== false;   // (G3022 v3: events left - no rest skip next frame)
     const t4 = performance.now(), M = BRK.ms;
