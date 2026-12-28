@@ -7,3 +7,5 @@ metal/trunk0/1 base -> W: IDENTICAL  armed ref 288 / cand 288  ms 6727 / 6735
 metal/nosein base -> W: DIFFERS at step 14  armed ref 239 / cand 237  ms 4794 / 5069
 softShell/flex base -> W: IDENTICAL  armed ref 774 / cand 774  ms 3337 / 3067
 c172/land/a base -> W: IDENTICAL  armed ref 7 / cand 7  ms 15185 / 14865
+c172/land/b base -> W: IDENTICAL  armed ref 3 / cand 3  ms 15196 / 15557
+c172/land/c base -> W: IDENTICAL  armed ref 26 / cand 22  ms 14754 / 14086
