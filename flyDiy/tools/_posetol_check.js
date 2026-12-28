@@ -14,6 +14,9 @@
 //               (the game has no replay; a future one passes window.FLYDIY_POSE_TOL = 0 - a source row below)
 //   4 OFF       ?posetol=0 is the old path: never a skip past the floor, never a link-only frame, every rig written
 //   SEES        the game page really skips (frames kept > 0 in the taxi, rigs kept > 0): the bound is not met by never skipping;
+//               POSE-LIST (WS-771 part 2, A0 28 Dec): the other lists' items too (struts, gear legs, control surfaces, floats,
+//               tail parts: POSE_TOL.S.lst), each decided on its own inputs against the ones it wrote with; row 1 holds them
+//               to the same bound (every drawn mesh is compared), row 4 forces them with ?posetol=0. --build dc3: the big twin;
 //   NEGATIVE CONTROL  a last taxi on the game page with window.FLYDIY_POSE_TOLX = 30 (the tolerance widened past its bound) must
 //               break row 1's bound (two pages, not three: a page in node boots in ~6 min).
 // The pages are the page in node (tools/_page_node.js, a seeded Math.random, a virtual clock), inline (?simw=0: one sim, the
@@ -25,7 +28,7 @@ const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); if (a) return a.slice(k.length + 3); const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined ? argv[i + 1] : d; };
-const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json' };
+const BUILDS = { cub: 'builds/cub_2026-09-20_corrected.json', dc3: 'builds/candidates/dc3_2026-10.json' };   // (dc3: WS-771 part 2's big twin, by --build dc3)
 const BK = arg('build', 'cub'), TAXI = +arg('frames', 240) || 240;
 if (require('v8').getHeapStatistics().heap_size_limit < 7e9 && !process.env.POSETOL_CHILD) {
   const r = require('child_process').spawnSync(process.execPath, ['--max-old-space-size=8192', __filename].concat(argv), { stdio: 'inherit', env: Object.assign({}, process.env, { POSETOL_CHILD: '1' }) });
@@ -46,6 +49,8 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
     '2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit\'s included)');
   ok(/function poseTolX\(\) \{ const k = typeof window !== 'undefined' \? \+window\.FLYDIY_POSE_TOLX : 0; return k > 1 \? k : 1; \}/.test(src),
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
+  ok(/const POSE_LIST_OFF = typeof window !== 'undefined' && \/\[\?&\]poselist=0/.test(src) && (src.match(/!rigForce && !POSE_LIST_OFF && /g) || []).length >= 5,
+    '4 POSE-LIST: every other list keeps an item only when the rigs may (rigForce: ?posetol=0, held, dmg, net, a break...) and not with ?poselist=0');
 }
 
 async function open(tag, query, pre) {
@@ -100,7 +105,7 @@ async function open(tag, query, pre) {
     if (forced) R.forced++;
   }
   all((n, w, fp) => { w.FLYDIY_SKINBREAK = true; w.FLYDIY_WRECK = true; fp.setManual(true); fp.camMode('orbit'); fp.camSet(2.4, 0.25, 9); });
-  const S0 = { ...W('game').POSE_TOL.S }, R0 = { ...W('ref').POSE_TOL.S };
+  const S0 = { ...W('game').POSE_TOL.S }, R0 = { ...W('ref').POSE_TOL.S }; S0.lst = JSON.parse(JSON.stringify(S0.lst || {})); R0.lst = JSON.parse(JSON.stringify(R0.lst || {}));   // (the counters' arrays copied, not shared)
   // A the taxi: a quarter throttle, the chase eye 9 m out
   T.phase = 'taxi'; all((n, w, fp) => { fp.sim().ctl.thr = 0.35; }); await step(Math.round(TAXI * 0.6));
   // B the switch: cockpit in one frame, then back to the orbit in one frame
@@ -108,6 +113,9 @@ async function open(tag, query, pre) {
   T.phase = 'back to orbit'; all((n, w, fp) => { fp.camMode('orbit'); fp.camSet(2.4, 0.25, 9); }); await step(Math.round(TAXI * 0.4));
   const SG = W('game').POSE_TOL.S, SR = W('ref').POSE_TOL.S;
   const seen = { skipped: SG.skipped - (S0.skipped || 0), rigS: (SG.rigS || 0) - (S0.rigS || 0), refSkip: SR.skipped - (R0.skipped || 0), refLink: SR.linkOnly - (R0.linkOnly || 0), refRigS: (SR.rigS || 0) - (R0.rigS || 0), refMax: SR.maxSkipPx };
+  // (WS-771 part 2, POSE-LIST: the other lists' items kept - struts, gear legs, control surfaces, floats, tail parts - POSE_TOL.S.lst)
+  const lstK = S => { let k = 0, w = 0; for (const c of Object.values(S.lst || {})) { w += c[0]; k += c[1]; } return { k, w }; }, lstG = lstK(SG), lstR = lstK(SR), lstG0 = lstK(S0), lstR0 = lstK(R0);
+  seen.lstS = lstG.k - lstG0.k; seen.refLstS = lstR.k - lstR0.k; seen.lst = JSON.stringify(SG.lst || {});
   // C held: the player's pause, then photo mode (it holds the flight too)
   T.phase = 'pause'; all((n, w) => w.document.getElementById('bPause').click()); await step(30); all((n, w) => w.document.getElementById('bPause').click()); await step(30);
   T.phase = 'photo'; all((n, w) => w.SHOT_MODE && w.SHOT_MODE.enter()); await step(30); all((n, w) => w.FLYDIY_PHOTO && w.FLYDIY_PHOTO.done()); await step(30);
@@ -136,6 +144,8 @@ async function open(tag, query, pre) {
   { let over = 0; for (const [ph, R] of Object.entries(T.rows)) if (ph !== 'negative') over += R.forcedOver; ok(over === 0, '2/3 every forced frame (dmg, held, net) within the two floors of the exact pose', over + ' mesh-frames over'); }
   for (const ph of ['pause', 'photo']) { const R = T.rows[ph] || {}; ok(R.n > 0 && (R.why.held || 0) >= 25, '3 ' + ph + ': its frames are held (forced exact)', JSON.stringify(R.why || {})); }
   ok(seen.refLink === 0 && seen.refRigS === 0, '4 ?posetol=0: no link-only frame, no rig kept', 'link-only ' + seen.refLink + ', rigs kept ' + seen.refRigS);
+  ok(seen.lstS > 0, 'SEES (POSE-LIST) the game page keeps some items of the other lists on posed frames (struts, legs, surfaces, floats, tail parts)', 'kept ' + seen.lstS + ' ' + seen.lst);
+  ok(seen.refLstS === 0, '4 ?posetol=0: no item of the other lists kept (POSE-LIST forced as the rigs are)', 'kept ' + seen.refLstS);
   { let neg = 0; for (const R of Object.values(T.rows)) neg += R.negOver; ok(neg > 0, 'NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)', neg + ' mesh-frames over'); }
   const errs = n => pages[n].errors.filter(e => !/impostor bake/.test(e)).length;
   ok(errs('game') === errs('ref'), '  no new page errors', errs('game') + ' vs ' + errs('ref'));
