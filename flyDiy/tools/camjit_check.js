@@ -33,8 +33,9 @@ function reachScan(W, FP, EYEP) {
   for (const sc of scenes) sc.traverseVisible(o => {
     if (!(o.isMesh || o.isLine || o.isPoints) || !o.geometry) return;
     const gr = geoReach(o.geometry); let ir = 0, n = 1;
-    if (o.userData && o.userData.pavEye && EYEP) { // (WS-812: an EYE-ORIGIN mesh - world vertices, its translation taken off by its shader: what counts is its origin's distance from the eye)
-      const k = keyOf(o) + ' [eye origin]', d = Math.hypot(o.position.x - EYEP.x, o.position.z - EYEP.z), E = G.get(k) || { key: k, kind: 'eye', objects: 0, items: 0, reach: 0, geoReach: 0, instReach: 0, worst: '' };
+    let eo = o; while (eo && !(eo.userData && eo.userData.pavEye)) eo = eo.parent;   // (an eye mesh's own child - its depth copy - stands at its origin too)
+    if (eo && EYEP) { // (WS-812: an EYE-ORIGIN mesh - world vertices, its translation taken off by its shader: what counts is its origin's distance from the eye)
+      const k = keyOf(o) + ' [eye origin]', d = Math.hypot(eo.position.x - EYEP.x, eo.position.z - EYEP.z), E = G.get(k) || { key: k, kind: 'eye', objects: 0, items: 0, reach: 0, geoReach: 0, instReach: 0, worst: '' };
       E.objects++; E.items++; if (d > E.reach) { E.reach = d; E.worst = String(o.name || '').slice(0, 60); } E.geoReach = Math.max(E.geoReach, gr); G.set(k, E); return; }
     if (o.isInstancedMesh && o.instanceMatrix) { const A = o.instanceMatrix.array; n = o.count; for (let i = 0; i < n; i++) { const j = i * 16, d = Math.hypot(A[j + 12], A[j + 13], A[j + 14]); if (d > ir) ir = d; } }
     else if (o.isBatchedMesh && o.getMatrixAt) { const II = o._instanceInfo || [], M = new (o.matrix.constructor)(); n = 0;
