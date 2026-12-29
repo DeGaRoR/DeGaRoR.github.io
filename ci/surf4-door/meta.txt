@@ -1,0 +1,2 @@
+job surf4-door (* A0 REDS, COMMITHYGIENE, build, gates.txt as committed (REGGRID) alone via run_gates --jobs=1); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T14:11:35Z
+ref claude/ci/surf4-door = bd10070e6829aa2733480f0b1f43b9d189224312, HEAD bd10070e6829aa2733480f0b1f43b9d189224312 (fresh detached worktree); cmd from the repo root: bash ci/surf4-door/run.sh "$PWD/ci/surf4-door-out"; its out copied whole to ci/surf4-door-out/
