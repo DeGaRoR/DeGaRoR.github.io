@@ -1,17 +1,16 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T09:00:21Z (UTC)
+- updated: 2026-12-29T09:10:07Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - c1delta-i (from * A0 REDS): RUNNING since 08:5xZ on 2fc769373 (TOW, 3 shards one at a time; BUILD 0); then surf3c-1, then wallguard-p2 -> wallmirror-2 -> ws546-1
-- last progress: 09:00Z: tv2pre3 DONE @ a64a22fc0 (13 PASS / FRAMECOST (4), CONTACT FAIL), 2.6 h before 11:30Z; c1delta-i running
+- running job: - c1delta-i (from * A0 REDS): RUNNING since 08:5xZ on 2fc769373 (TOW, 3 shards one at a time; BUILD 0); then wallguard-p2 -> wallmirror-2 -> ws546-1
+- last progress: 09:10Z: surf3c-1 dropped (A0, to W3; never started); c1delta-i (TOW) running
 - queue: A0's list of 20:1xZ is done (liftoff-13s-c, savecyc-1, t29b-5, ws785-7, scuffpool-1a, ws785-2b). Now the older items, in their order:
 0b. c1delta-i [RUNNING since 08:5xZ] (from * A0 REDS, right after c1delta-b): claude/ci/c1delta-i 2fc769373 on b65578381; TOW, 3 shards one at a time (up to 90 min); out claude/ci-results-c1delta-i (TOW's PERF row is a RELATIVE timing - with vs without the line - so not skipped; a PERF red reads as box-dependent)
-0c. surf3c-1 (from * A0 REDS, after c1delta-i): claude/ci-surf3c e8ed0199e; bash ci/surf3c/run.sh (probe, NEGs, TRAJ, PROFILE, 15 gates; B built at ../surf3c_B and removed); out claude/ci-results-surf3c-1; SKIPPED-TIMING SCENERYED, DUST, TRAILER (ms limits) taken out of the worktree copy's list L; run alone (3 flights at a time)
 2. wallguard-p2 -> 3. wallmirror-2 -> 4. ws546-1 (waiter chain, each starts when the one before ends)
 Held: ws6352-1, ws632-6, probematch-1
-(ws652-3h-w8 DROPPED by A0 -> W3; liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2 DROPPED/replaced)
+(ws652-3h-w8 and surf3c-1 DROPPED by A0 -> W3; liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2 DROPPED/replaced)
 
 ## Finished jobs
 - reds-eng-bake-1 (from * A0 REDS, ref c6a78cd33b43, HEAD==ref YES): no gates (bake job); 18/18 SHAs processed: 10 OK, 8 STALE CORE. out: claude/ci-results-reds-eng-bake-1 @ d4fca9b11190
@@ -169,6 +168,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - c1delta-b (from * A0 REDS, BRUTUS-5 candidate 1 delta part b) DONE 07:3xZ @ 979c00f90 on 6597122ae (b65578381): PASS 19 (COMMITHYGIENE + 18, SIMWORKER-EDGES PASS in 1911 s) / FAIL 1 / NO VERDICT 0 / SKIPPED-TIMING 1 (ACCEPT: ok(ms < 50)); build 0, extra 0; red CONTACT (7 rows: Jolene strip gravel/grass surface vs terrainH p5 -10.2/-11.4 mm; apron edge 797 > 749, apron side 2050 > 1977, grass edge 100 > 20; 02/20's band 11449 of 38764; w5 stock tyres on the drawn ground)
 - tv2pre3 (from * A0 REDS, PRIORITY for the user's test version 2, due 11:30Z) DONE 08:51Z @ a64a22fc0 (meta corrected @ 14966cce9) on e7fd63f1b (e07b2f7ca): PASS 13 (COMMITHYGIENE + MATONCE, SEATCULL, SKIP-AMPHIB, CABINFIRST, WATER, MIRROWN, LAKEBED, TREEROOM, SHMOVE, SHADOWSKY, GFX) / FAIL 2 / NO VERDICT 0; build 0, extra 0; reds FRAMECOST (4: cub and cessna taxi texSubImage2D bytes 129852 -> 1347686 / 136252 -> 1395046, grow +37-40 %) and CONTACT (the same 7 rows as c1delta-b)
 - (W8 note 09:0xZ: the w8_meta.txt of ws785-7, scuffpool-1a, ws785-2b, c1delta-b, tv2pre3 carried a stale template line saying savecyc-1-6 was FROZEN beside them (it had ended 23:0xZ); c1delta-b's and tv2pre3's also named the wrong out dir; corrected by a new commit on each branch, verdicts untouched)
+- surf3c-1 (from * A0 REDS): DROPPED by A0 at 09:0xZ before it started (moved to W3); nothing ran
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
