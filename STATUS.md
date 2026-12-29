@@ -1,12 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T23:34:25Z (UTC)
+- updated: 2026-12-29T23:48:41Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: poseroll-8 HERE (started 23:34Z)
-- last progress: 23:34Z poseroll-8 STARTED
-- queue: poseroll-8 (Garage pose_roll_probe, NEW + LIVE legs; 110887c7b1; lowest priority; ~1.5-2.5 h; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 23:34Z
+- running job: poseroll-8 HERE (started 23:34Z); c30tv-W7 next
+- last progress: 23:48Z c30tv-W7 queued behind poseroll-8 (its list is node only: none of its 22 gates is in box_c30tv.txt; it will run as committed)
+- queue: poseroll-8 (Garage pose_roll_probe, NEW + LIVE legs; 110887c7b1; ~1.5-2.5 h; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 23:34Z
+c30tv-W7 (A0 30 Dec catch-up count on TV2b; 9fa6d83302; 22 gates + DERIVED 2; ~1.9 h): NEXT, starts by itself when poseroll-8 ends
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
