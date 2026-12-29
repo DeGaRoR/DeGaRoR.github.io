@@ -1,4 +1,4 @@
-RUNNING wallmirror-2 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallmirror-2, HEAD 0c1610dc0b71908e2061b3d859040e1c2e127193 (want 0c1610dc0b71908e2061b3d859040e1c2e127193); from flyDiy/: WM_SIZED=1 WM_CASES=trunk-0 bash ci_input/wallmirror/job.sh /tmp/wm2s, then WM_CASES=trunk-0 bash ci_input/wallmirror/job.sh /tmp/wm2u; sized/ and unsized/ beside this
+DONE wallmirror-2 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallmirror-2, HEAD 0c1610dc0b71908e2061b3d859040e1c2e127193 (want 0c1610dc0b71908e2061b3d859040e1c2e127193); from flyDiy/: WM_SIZED=1 WM_CASES=trunk-0 bash ci_input/wallmirror/job.sh /tmp/wm2s, then WM_CASES=trunk-0 bash ci_input/wallmirror/job.sh /tmp/wm2u; sized/ and unsized/ beside this
 
 == sized (/tmp/wm2s/summary.txt)
 build exit 0
@@ -19,4 +19,21 @@ res.cases.0.schemes.inh: mirrorMax 1.131 mm over 95200, past 0.1 mm 1112, past 1
 DONE-SUM
 
 == unsized (/tmp/wm2u/summary.txt)
-(not yet)
+build exit 0
+study exit 0
+res.cases.0.schemes.inh: mirrorMax 1.131 mm over 95200, past 0.1 mm 1112, past 1 mm 6
+   {"d":"1.131 mm","t":2.73,"tri":[19145,19129,19056],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[1337.76,3.38,1334.6],"liveSin":0.34666,"off":[0.16,32.95,42.34],"cut":true,"recCage":true,"w":0.1701,"freshVsW":60.225,"freshVsMirror":59.094,"dv":11,"bv":0}
+   {"d":"1.099 mm","t":4.23,"tri":[18938,18968,18944],"rest":[117.46,20.81,115.55],"restSin":0.98369,"live":[95.72,22.63,118.25],"liveSin":0.09924,"off":[7.09,29.98,39.38],"cut":true,"recCage":true,"w":0.9847,"freshVsW":1.319,"freshVsMirror":0.271,"dv":11,"bv":0}
+   {"d":"1.06 mm","t":4.23,"tri":[18938,18968,18944],"rest":[117.46,20.81,115.55],"restSin":0.98369,"live":[95.72,22.63,118.25],"liveSin":0.09924,"off":[6.06,33.62,33.66],"cut":true,"recCage":true,"w":0.9847,"freshVsW":1.279,"freshVsMirror":0.265,"dv":11,"bv":0}
+   {"d":"1.042 mm","t":4.23,"tri":[18938,18968,18944],"rest":[117.46,20.81,115.55],"restSin":0.98369,"live":[95.72,22.63,118.25],"liveSin":0.09924,"off":[7.08,26.04,39.32],"cut":true,"recCage":true,"w":0.9847,"freshVsW":1.248,"freshVsMirror":0.255,"dv":11,"bv":0}
+   {"d":"1.04 mm","t":2.73,"tri":[19145,19129,19056],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[1337.76,3.38,1334.6],"liveSin":0.34666,"off":[0.18,24.27,49.39],"cut":true,"recCage":true,"w":0.1701,"freshVsW":55.383,"freshVsMirror":54.343,"dv":11,"bv":0}
+   {"d":"1.016 mm","t":1.98,"tri":[19175,19178,19181],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[1055.36,3.88,1051.81],"liveSin":0.40111,"off":[0.04,59.17,9.6],"cut":true,"recCage":true,"w":0.5558,"freshVsW":52.271,"freshVsMirror":51.257,"dv":11,"bv":0}
+   {"d":"0.988 mm","t":1.73,"tri":[19145,19129,19056],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[973.98,1.06,973.87],"liveSin":0.99455,"off":[0.16,32.95,42.34],"cut":true,"recCage":true,"w":0.0535,"freshVsW":56.163,"freshVsMirror":55.176,"dv":11,"bv":0}
+   {"d":"0.983 mm","t":1.73,"tri":[19175,19178,19181],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[982.45,5.58,977.06],"liveSin":0.26203,"off":[0.04,59.17,9.6],"cut":true,"recCage":true,"w":0.4629,"freshVsW":58.628,"freshVsMirror":57.645,"dv":11,"bv":0}
+   {"d":"0.975 mm","t":4.23,"tri":[18938,18968,18944],"rest":[117.46,20.81,115.55],"restSin":0.98369,"live":[95.72,22.63,118.25],"liveSin":0.09924,"off":[6.04,28.07,33.56],"cut":true,"recCage":true,"w":0.9847,"freshVsW":1.171,"freshVsMirror":0.24,"dv":11,"bv":0}
+   {"d":"0.962 mm","t":1.48,"tri":[19145,19129,19056],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[877.55,2.16,875.91],"liveSin":0.64765,"off":[0.16,32.95,42.34],"cut":true,"recCage":true,"w":0.4004,"freshVsW":35.491,"freshVsMirror":34.536,"dv":10,"bv":0}
+   {"d":"0.938 mm","t":1.98,"tri":[19175,19178,19181],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[1055.36,3.88,1051.81],"liveSin":0.40111,"off":[0.04,53.56,11.95],"cut":true,"recCage":true,"w":0.5558,"freshVsW":48.19,"freshVsMirror":47.254,"dv":11,"bv":0}
+   {"d":"0.929 mm","t":1.98,"tri":[19175,19178,19181],"rest":[1012.31,3.72,1012.31],"restSin":0.99999,"live":[1055.36,3.88,1051.81],"liveSin":0.40111,"off":[0.05,52.16,14.5],"cut":true,"recCage":true,"w":0.5558,"freshVsW":47.746,"freshVsMirror":46.819,"dv":11,"bv":0}
+DONE-SUM
+
+DONE-SUM
