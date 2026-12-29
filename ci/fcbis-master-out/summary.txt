@@ -1,1 +1,7 @@
-RUNNING fcbis-master: started 07:24 UTC on ce7636468e6acb76b3c16ed87f6852cbd6f9243d (HEAD checked)
+RUNNING fcbis-master
+JOB fcbis-master
+HEAD ce7636468e6acb76b3c16ed87f6852cbd6f9243d
+node v22.23.5 nproc 4 start 2026-12-29T07:24:33Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
