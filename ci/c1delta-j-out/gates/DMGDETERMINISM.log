@@ -1,0 +1,40 @@
+=== DMGDETERMINISM ===
+1. the core is fresh; a stale core is refused
+  ok    tools/flight_core.js is the core src/core builds (body-sha256 06825a7921dabaac)
+  ok    a core whose header is not its sources' hash is refused (STALE CORE)
+2. the tiers (TurboFan, Maglev, --always-turbofan on every case; the interpreter, Sparkplug, --no-opt on the 30 m/s centrelines and the Jodel's flight)
+  ok    cub: the certificate under turbofan 5817fc31e472844ad25f1d5f, ignition 5817fc31e472844ad25f1d5f
+  ok    jodel: the certificate under turbofan 57a2a8c73d22422016ed1e44, ignition 57a2a8c73d22422016ed1e44
+  ok    metal: the certificate under turbofan 3e04840d08c2e22d3c0aec9e, ignition 3e04840d08c2e22d3c0aec9e
+  ok    cub/taxi/on: 0 broken, 0 J, one hash 01a9cb4758acf062 under 3 tier sets
+  ok    cub/noseover/on: 24 broken, 6222.5 J, one hash bcea26cb3899473d under 3 tier sets
+  ok    cub/trunk0/on: 103 broken, 26349.5 J, one hash e98a055d9b5078ac under 6 tier sets
+  ok    cub/trunk25/on: 54 broken, 13700.3 J, one hash d465c0968e95d505 under 3 tier sets
+  ok    cub/trunk0/off: 0 broken, 0 J, one hash ab0a43ffebdf2175 under 3 tier sets
+  ok    cub/flight/off: 0 broken, 0 J, one hash 5f553beb754fecab under 3 tier sets
+  ok    jodel/taxi/on: 0 broken, 0 J, one hash 3016e9419fd969a7 under 3 tier sets
+  ok    jodel/noseover/on: 17 broken, 721.4 J, one hash d0ff4f2e71eaf0d8 under 3 tier sets
+  ok    jodel/trunk0/on: 131 broken, 12262.3 J, one hash 698de62e2f5cdd9f under 6 tier sets
+  ok    jodel/trunk25/on: 59 broken, 4533.2 J, one hash 1b4accb78be3acdf under 3 tier sets
+  ok    jodel/trunk0/off: 0 broken, 0 J, one hash 8886fabe0c7c5d04 under 3 tier sets
+  ok    jodel/flight/off: 0 broken, 0 J, one hash b159f7f3474e6ea2 under 6 tier sets
+  ok    metal/taxi/on: 0 broken, 0 J, one hash 36b21a93bd707873 under 3 tier sets
+  ok    metal/noseover/on: 15 broken, 3559.9 J, one hash d8b91eaa9ab25f6d under 3 tier sets
+  ok    metal/trunk0/on: 116 broken, 39210.2 J, one hash 2789b85a9583bb38 under 6 tier sets
+  ok    metal/trunk25/on: 36 broken, 19037.2 J, one hash 8d43ef740da205ed under 3 tier sets
+  ok    metal/trunk0/off: 0 broken, 0 J, one hash 6f0af92a5db5ebd1 under 3 tier sets
+  ok    metal/flight/off: 0 broken, 0 J, one hash 5ea0bd04ebaa0bbc under 3 tier sets
+4. the page (headless Chromium) against node; the page's Math untouched
+  ok    the sources: no `Math` binding in src/core (none) nor in the built page (none); CORE_MATH declared 1 x in the page, elsewhere in src/ nowhere
+  FAIL  the census: 628 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, 43_pilot.js:4155 hAt cos (node tools/_core_math_sites.js --apply)
+  ok    the parity script in node: the Jodel's centreline 698de62e2f5cdd9f = the library's 698de62e2f5cdd9f
+  REPORT  no Chromium here (playwright or its browser missing): the page was NOT compared
+  25/26 checks, 899 s
+GATE DMGDETERMINISM: FAIL
+(exit code 1)
+
+──────── summary ────────
+DMGDETERMINISM FAIL   898.7 s
+total            898.7 s
+
+BATTERY: FAIL — never deliver red.
