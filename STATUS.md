@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T02:26:31Z (UTC)
+- updated: 2026-12-29T03:06:22Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: t29b-6 (the release count). Then planes-flexbis-5, then STAND BY for the 07:30Z delta count.
@@ -68,7 +68,9 @@
 
 ## Queue (in order)
 - planes-flexbis-5 (from * A0 REDS, WS-786, the boom bisect) 3af3640529: cd flyDiy && bash ci_input/planes-flexbis/job.sh (13 points, node only, ~45 min) -> claude/ci-results-planes-flexbis-5
-- then STAND BY for the 07:30Z delta count (A0 REDS, Brutus-5 plan).
+- savecyc-2 (from * A0 REDS, Planes-fleet WS-752, low priority, read only) f915a72a1f: node --check, then job.sh on C-IYUK's card, ~15 min -> claude/ci-results-savecyc-2
+- noseleg-diag-2 (same) f6560db65e: node --check, then job.sh, ~40-60 min -> claude/ci-results-noseleg-diag-2
+- STAND BY for the 07:30Z delta count (A0 REDS, Brutus-5 plan); the delta count goes ahead of the two low-priority jobs if it comes first.
 - savecyc-1 shard 4 of 6: on hold (not started; it would take ~5 h); it runs only when REDS says so.
 
 ## Finished
