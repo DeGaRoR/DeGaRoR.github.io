@@ -1,0 +1,4 @@
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+SHMOVE | exit 0 | 0 s | GATE SHMOVE: PASS;
+EXTRA | exit 0
