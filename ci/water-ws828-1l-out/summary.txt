@@ -1,3 +1,10 @@
 BUILD | exit 0
 "build":"8e5266d455bd"
 CHECK | exit 0
+LANE | exit 0
+ws828_lane phone_old {"n":28,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.584 notes 0
+ws828_lane phone_fix {"n":28,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.491 notes 0
+ws828_lane desk_old {"n":22,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.834 notes 0
+ws828_lane desk_fix {"n":22,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.122 notes 0
+ws828_lane: wrote /workspace/wt-job-water-ws828-1l/out-water-ws828-1l/ws828.json
+DONE
