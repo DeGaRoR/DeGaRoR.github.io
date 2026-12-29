@@ -75,7 +75,7 @@ async function menuAt(rewrite) {
   try {
     if (rewrite) {
       rig.onEvent = m => { if (m.method !== 'Fetch.requestPaused') return; const p = m.params; (async () => {
-        try { const b = await rig.cmd('Fetch.getResponseBody', { requestId: p.requestId }); const t = b.base64Encoded ? Buffer.from(b.body, 'base64').toString('utf8') : b.body, n = rewrite(t); if (n !== t) out.hit++;
+        try { const b0 = await rig.cmd('Fetch.getResponseBody', { requestId: p.requestId }), b = (b0 && b0.result) || {}; if (!b0 || b0.error || b.body == null) throw new Error('no body'); const t = b.base64Encoded ? Buffer.from(b.body, 'base64').toString('utf8') : b.body, n = rewrite(t); if (n !== t) out.hit++;
           await rig.cmd('Fetch.fulfillRequest', { requestId: p.requestId, responseCode: p.responseStatusCode || 200, responseHeaders: (p.responseHeaders || []).filter(h => !/content-length|content-encoding/i.test(h.name)), body: Buffer.from(n, 'utf8').toString('base64') });
         } catch (e) { try { await rig.cmd('Fetch.continueRequest', { requestId: p.requestId }); } catch (e2) {} } })(); };
       await rig.cmd('Network.enable', {}); await rig.cmd('Network.setBypassServiceWorker', { bypass: true });
