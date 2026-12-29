@@ -1,7 +1,16 @@
-RUNNING fcbis-minus818
+DONE (reds: read against master d33acdc92a's base) fcbis-minus818
 JOB fcbis-minus818
 HEAD 59c0b667b6040c875cf176a73a650d29a0d8c6ae
 node v22.23.5 nproc 4 start 2026-12-29T07:19:04Z
+end 2026-12-29T07:24:05Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 1 | 296 s | GATE FRAMECOST: FAIL (4);
+EXTRA | exit 0
 == FAIL rows, word for word
+FRAMECOST |   FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1391206 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST |   FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 130794152 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST |   FAIL cessna taxi/bytes.texSubImage2D rose 136252 -> 1413968 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+FRAMECOST |   FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 131353384 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+== extra.log (tail 80)
