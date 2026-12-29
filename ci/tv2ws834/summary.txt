@@ -1,1 +1,8 @@
-RUNNING tv2ws834 (* A0 REDS) on WORKER-4 since 07:48Z; its out lands in ci/tv2ws834-out/ after every gate
+RUNNING tv2ws834 on WORKER-4, 07:48Z; run.sh's summary so far (ci/tv2ws834-out/summary.txt):
+RUNNING tv2ws834
+JOB tv2ws834
+HEAD 846919a891c58c18fc6cc13bae0f087041659b4f
+node v22.23.5 nproc 4 start 2026-12-29T07:48:20Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word

@@ -1,0 +1,7 @@
+RUNNING tv2ws834
+JOB tv2ws834
+HEAD 846919a891c58c18fc6cc13bae0f087041659b4f
+node v22.23.5 nproc 4 start 2026-12-29T07:48:20Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
