@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T01:47:28Z (UTC)
+- updated: 2026-12-29T03:45:27Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ceilgrid-6 (alone)
-- last progress: 2026-12-29T01:47:28Z obstarmgate-3 DONE ALL PASS; ceilgrid-6 running
+- running: ceilgrid-6: the long run_gates pass (up to 3 h)
+- last progress: 2026-12-29T03:45:26Z ceilgrid-6 straight CUT at its 9000 s cap on row 11e (exit 124; 46 PASS rows, no FAIL row, no GATE line); the run_gates_long pass started 03:44Z; t29b-11 waits
 
 ## Queue (in order)
 RUNNING: ceilgrid-6 (4957055b9, since 01:14Z, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates) -> then HOLDING. (obstarmgate-3 DONE ALL PASS.)
