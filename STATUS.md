@@ -1,12 +1,12 @@
 # WORKER-8 STATUS
 
-- state: IDLE
-- updated: 2026-12-29T22:39:04Z (UTC)
+- state: RUNNING
+- updated: 2026-12-29T22:39:28Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - none (idle, waiting for jobs)
-- last progress: 22:39Z: ws546-1 DESTTO retry DONE @ 2368e0009 (FAIL, 1 row: store:cub took off); queue empty, waiting for jobs
-- queue: (empty: every job asked of W8 is done)
+- running job: - ws546-1's base DESTTO retry alone: RUNNING since 22:4xZ (~45 min); then the queue is empty
+- last progress: 22:39Z: candidate DESTTO retry FAIL (1 row); base DESTTO retry running
+- queue: 1. ws546-1 DESTTO retry on the BASE e1957d192 (its run there was cut at 1800 s too; A0's default): RUNNING since 22:4xZ, alone, same way; pushed as ci/ws546-1/base_destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
 
@@ -177,7 +177,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - tank-diag-9 (from * A0 REDS, for * Planes · fleet) DONE 19:01Z @ 225514626 on 7ac0b3fa3: build 0; diag camel exit 0, diag pc6 exit 0, both to DIAG-END; on both cards build b2 moves parts [3,4] and the cage segment count (camel cSegN 152 -> 149, pc6 398 -> 396), and the state changes there (camel vessel W 0.586 -> 0.587, profile tail; pc6 vessel lv 0.5268 -> 0.5299); b1, b3-b5 move nothing. It ran beside samebits-1's retry shard 1/36 for its first 9 min (W8's pause missed the loop's subshell), then alone with that shard frozen
 - tank-cure-1 (from * A0 REDS, for * Planes · fleet) DONE 20:14Z @ 6bbc7e84e on 399b5fd31, alone (samebits-1's retry loop paused in between): node --check ok, build 0; GATE SAMEBITS list:11 + list:95 FAIL - BUILT now passes on both cards, both FAIL at SAVED (s1 = s0: energy.vessels differ; camel also 'opened again: the scene and the floor', scene object 478 edVessel_0_shell); tank gates: FLYTANK PASS, JOINPARITY PASS, TANKMOUNT PASS, TANKBAYS PASS, TANKTAIL FAIL (row 3z: 'the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)')
 - samebits-1 retries ALONE (A0's default for a timeout) DONE 21:53Z @ bcffeb63f (ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1), each shard alone and uncut, its own GATE line: SAMEBITS 0/36 (PA-28 Cherokee 109) FAIL at ANCHOR ('the save a fresh open's': tail.vSweep 27.259940552103952 -> ...906, stabH, vHeight, vChord move in the last digits); 1/36 (Cessna STOL 113) PASS; 2/36 (Cessna 172 50) PASS; SAMEBITSSELF 0/4 FAIL ('selftest plain: FAIL on ANCHOR (must pass)', the same Cherokee rows); 3/4 PASS. With the job's own verdicts: SAMEBITS = FAIL (only the Cherokee red), SAMEBITSSELF = FAIL (0/4; 1/4, 2/4, 3/4 PASS)
-- ws546-1 DESTTO retry ALONE (A0's default for a timeout) DONE 22:37Z @ 2368e0009 (ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2), on 677d8477c, the per-job limit lifted in a scratch runner copy (no gate file changed): GATE DESTTO FAIL, 2576 s (so the first run's 1800 s cut explains its NO VERDICT); one red row: 'store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF'; every ltd/air row ok. (The base's DESTTO stays NO VERDICT: not retried, as only the candidate's verdict was cut in a way that hides a red; say if the base should be run too)
+- ws546-1 DESTTO retry ALONE (A0's default for a timeout) DONE 22:37Z @ 2368e0009 (ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2), on 677d8477c, the per-job limit lifted in a scratch runner copy (no gate file changed): GATE DESTTO FAIL, 2576 s (so the first run's 1800 s cut explains its NO VERDICT); one red row: 'store:cub outside: took off (30 m up), no crash - t 300 s, TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF'; every ltd/air row ok. The base's DESTTO (e1957d192, also cut) is retried alone the same way, next
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
