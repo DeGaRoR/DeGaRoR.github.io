@@ -1,0 +1,7 @@
+id: pav36off-1n (from * A0 REDS)
+ref: 263443b5292e2281cc0f8032d2c8240299f49ab9 (claude/ci/pav36off-1n), fresh detached worktree, HEAD 263443b5292e2281cc0f8032d2c8240299f49ab9
+start UTC: 2026-12-29T12:01:28Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash /tmp/claude-0/s/877877209957/scratchpad/pav/run.sh "$PWD/ci/pav36off-1n-out" 
+out: ci/pav36off-1n-out/ = ci/pav36off-1n-out/ copied after every step; ci/pav36off-1n/summary.txt = its summary.txt
