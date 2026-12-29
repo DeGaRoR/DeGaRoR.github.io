@@ -1,0 +1,1 @@
+RUNNING seatcull3-c1 (started 06:49:38): claude/ci/seatcull3-c1 d1a940cb5, bash ci/seatcull3-c1/run.sh "/workspace/wt-job-seatcull3-c1/ci/seatcull3-c1-out" as written, from the repo root, alone (one lane); run.sh writes ci/seatcull3-c1-out/ itself (as the job says) and pushed after every gate
