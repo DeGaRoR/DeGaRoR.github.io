@@ -24662,8 +24662,6 @@
     // one every ~34 s, each a second of juddering 60 - on a scene that never held it. 5, 10, 20 .. 300 s: ~7 trials, then one
     // every 5 min; 60 held 20 s past a trial still forgets the backoff (G990)
     const HOLD_MAX = 300000;
-    // WS-837 PACE-TRAP (frame(), below): the switch, a refresh's lateness that marks it old (ms), how near the wanted one must be (ms), the count
-    const TRAP = { on: !!(W.location && /[?&]pacetrap=1(&|$)/.test(W.location.search || '')), late: 4, edge: 5, n: 0 };
     function setCap(c, now) { if (c === P.cap) return; P.cap = c; P.iv = []; P.work = []; P.strikes = P.goods = 0; P.t0 = now; tellScale(); }
     // STEADY-20 (the user, 14 Dec, via A0 - the 1660 Ti log's mark 5: "feels choppy even though fps says 22"): at the 30 cap a frame
     // that misses its refresh waits for the next one, so a machine that cannot hold 33 ms delivers 33 / 50 / 33 / 50 ms - 22-24 on
@@ -24711,6 +24709,8 @@
         stEvent(20, { missed: +(m / n).toFixed(2), frames: n, holdS: Math.round((ST.holdUp - ts) / 1000) });
       }
     }
+    // WS-837 PACE-TRAP (frame(), below): the switch, a refresh's lateness that marks it old (ms), how near the wanted one must be (ms), the count
+    const TRAP = { on: !!(W.location && /[?&]pacetrap=1(&|$)/.test(W.location.search || '')), late: 4, edge: 5, n: 0 };
     // the frame at time ts (ms, rAF's own): null when the cap says this refresh is not ours, else P with
     // P.dt (s, the real time since the last rendered frame, 0.25 at most) and P.steps (solver steps owed)
     function frame(ts) {
