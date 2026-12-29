@@ -1,0 +1,532 @@
+{
+ "build": "metal",
+ "cases": [
+  {
+   "case": "trunk-0",
+   "firstBreak": 74,
+   "broken": 103,
+   "pieces": 9,
+   "crashed": true,
+   "schemes": {
+    "inh": {
+     "frames": 227,
+     "tubeTris": 0,
+     "tubeBad": 0,
+     "tubeWorst": 0,
+     "nonFinite": 0,
+     "tnsBy": {
+      "body:-": 256,
+      "pillarWindow:-": 77,
+      "aluminium:-": 598,
+      "c8b95a2:wing": 197,
+      "c3f8fc0:wing": 2,
+      "waistband:-": 20,
+      "floorLoop:-": 54,
+      "c7d8792:wing": 21,
+      "pillarFront:-": 21,
+      "pillarCabin:-": 5,
+      "firewall:-": 23
+     },
+     "tornNoStrain": 1274,
+     "overStretched": 0,
+     "leak1cm": 0,
+     "leak5cm": 0,
+     "leakPiece": 0,
+     "leakBy": {},
+     "leak": 0,
+     "tested": 312968,
+     "worstLeak": 0,
+     "rigidTris": 3915750,
+     "rigidBad": 0,
+     "rigidWorst": 0,
+     "bayTorn": 0,
+     "removed": 40196,
+     "torn": 4127,
+     "cut": 34352,
+     "followed": 0,
+     "mirrorN": 95200,
+     "mirrorMax": 0.0011307720772993158,
+     "mh": {
+      "o01": 1112,
+      "o1": 6,
+      "worst": [
+       {
+        "d": "1.131 mm",
+        "t": 2.73,
+        "tri": [
+         19145,
+         19129,
+         19056
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         1337.76,
+         3.38,
+         1334.6
+        ],
+        "liveSin": 0.34666,
+        "off": [
+         0.16,
+         32.95,
+         42.34
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.1701,
+        "freshVsW": 60.225,
+        "freshVsMirror": 59.094,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "1.099 mm",
+        "t": 4.23,
+        "tri": [
+         18938,
+         18968,
+         18944
+        ],
+        "rest": [
+         117.46,
+         20.81,
+         115.55
+        ],
+        "restSin": 0.98369,
+        "live": [
+         95.72,
+         22.63,
+         118.25
+        ],
+        "liveSin": 0.09924,
+        "off": [
+         7.09,
+         29.98,
+         39.38
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.9847,
+        "freshVsW": 1.319,
+        "freshVsMirror": 0.271,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "1.06 mm",
+        "t": 4.23,
+        "tri": [
+         18938,
+         18968,
+         18944
+        ],
+        "rest": [
+         117.46,
+         20.81,
+         115.55
+        ],
+        "restSin": 0.98369,
+        "live": [
+         95.72,
+         22.63,
+         118.25
+        ],
+        "liveSin": 0.09924,
+        "off": [
+         6.06,
+         33.62,
+         33.66
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.9847,
+        "freshVsW": 1.279,
+        "freshVsMirror": 0.265,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "1.042 mm",
+        "t": 4.23,
+        "tri": [
+         18938,
+         18968,
+         18944
+        ],
+        "rest": [
+         117.46,
+         20.81,
+         115.55
+        ],
+        "restSin": 0.98369,
+        "live": [
+         95.72,
+         22.63,
+         118.25
+        ],
+        "liveSin": 0.09924,
+        "off": [
+         7.08,
+         26.04,
+         39.32
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.9847,
+        "freshVsW": 1.248,
+        "freshVsMirror": 0.255,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "1.04 mm",
+        "t": 2.73,
+        "tri": [
+         19145,
+         19129,
+         19056
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         1337.76,
+         3.38,
+         1334.6
+        ],
+        "liveSin": 0.34666,
+        "off": [
+         0.18,
+         24.27,
+         49.39
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.1701,
+        "freshVsW": 55.383,
+        "freshVsMirror": 54.343,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "1.016 mm",
+        "t": 1.98,
+        "tri": [
+         19175,
+         19178,
+         19181
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         1055.36,
+         3.88,
+         1051.81
+        ],
+        "liveSin": 0.40111,
+        "off": [
+         0.04,
+         59.17,
+         9.6
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.5558,
+        "freshVsW": 52.271,
+        "freshVsMirror": 51.257,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "0.988 mm",
+        "t": 1.73,
+        "tri": [
+         19145,
+         19129,
+         19056
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         973.98,
+         1.06,
+         973.87
+        ],
+        "liveSin": 0.99455,
+        "off": [
+         0.16,
+         32.95,
+         42.34
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.0535,
+        "freshVsW": 56.163,
+        "freshVsMirror": 55.176,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "0.983 mm",
+        "t": 1.73,
+        "tri": [
+         19175,
+         19178,
+         19181
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         982.45,
+         5.58,
+         977.06
+        ],
+        "liveSin": 0.26203,
+        "off": [
+         0.04,
+         59.17,
+         9.6
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.4629,
+        "freshVsW": 58.628,
+        "freshVsMirror": 57.645,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "0.975 mm",
+        "t": 4.23,
+        "tri": [
+         18938,
+         18968,
+         18944
+        ],
+        "rest": [
+         117.46,
+         20.81,
+         115.55
+        ],
+        "restSin": 0.98369,
+        "live": [
+         95.72,
+         22.63,
+         118.25
+        ],
+        "liveSin": 0.09924,
+        "off": [
+         6.04,
+         28.07,
+         33.56
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.9847,
+        "freshVsW": 1.171,
+        "freshVsMirror": 0.24,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "0.962 mm",
+        "t": 1.48,
+        "tri": [
+         19145,
+         19129,
+         19056
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         877.55,
+         2.16,
+         875.91
+        ],
+        "liveSin": 0.64765,
+        "off": [
+         0.16,
+         32.95,
+         42.34
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.4004,
+        "freshVsW": 35.491,
+        "freshVsMirror": 34.536,
+        "dv": 10,
+        "bv": 0
+       },
+       {
+        "d": "0.938 mm",
+        "t": 1.98,
+        "tri": [
+         19175,
+         19178,
+         19181
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         1055.36,
+         3.88,
+         1051.81
+        ],
+        "liveSin": 0.40111,
+        "off": [
+         0.04,
+         53.56,
+         11.95
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.5558,
+        "freshVsW": 48.19,
+        "freshVsMirror": 47.254,
+        "dv": 11,
+        "bv": 0
+       },
+       {
+        "d": "0.929 mm",
+        "t": 1.98,
+        "tri": [
+         19175,
+         19178,
+         19181
+        ],
+        "rest": [
+         1012.31,
+         3.72,
+         1012.31
+        ],
+        "restSin": 0.99999,
+        "live": [
+         1055.36,
+         3.88,
+         1051.81
+        ],
+        "liveSin": 0.40111,
+        "off": [
+         0.05,
+         52.16,
+         14.5
+        ],
+        "cut": true,
+        "recCage": true,
+        "w": 0.5558,
+        "freshVsW": 47.746,
+        "freshVsMirror": 46.819,
+        "dv": 11,
+        "bv": 0
+       }
+      ]
+     },
+     "mirrorGhosts": 3437,
+     "guard": {
+      "frames": 4056240,
+      "part": 107633,
+      "out": 195828
+     },
+     "sheet": {
+      "rigid": {
+       "ratio": 60.384,
+       "len": 0.652,
+       "rest": 0.011,
+       "group": "cb9c2cc",
+       "role": null,
+       "obj": 115,
+       "tri": 543,
+       "noTear": true
+      },
+      "sheet": {
+       "ratio": 3.186,
+       "len": 0.033,
+       "rest": 0.01,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 3590,
+       "noTear": true
+      },
+      "held": {
+       "ratio": 1.578,
+       "len": 0.033,
+       "rest": 0.021,
+       "group": "saluminium",
+       "role": "struct",
+       "obj": 143,
+       "tri": 6631,
+       "noTear": true
+      },
+      "wall": {
+       "ratio": 1.128,
+       "len": 0.025,
+       "rest": 0.022,
+       "group": "stoele",
+       "role": "liner",
+       "obj": 143,
+       "tri": 210,
+       "noTear": false
+      },
+      "keep": {
+       "ratio": 1.762,
+       "len": 0.023,
+       "rest": 0.013,
+       "group": "sdash",
+       "role": "pad",
+       "obj": 143,
+       "tri": 967,
+       "noTear": false
+      }
+     },
+     "leakShare": 0,
+     "inh": {
+      "places": 65902,
+      "tube": 0,
+      "tubeFar": 0,
+      "cover": 33195,
+      "wall": 22996,
+      "wallFar": 28,
+      "rigid": 9683,
+      "parts": 32,
+      "bigParts": 13,
+      "keep": 20484,
+      "over8": 853,
+      "backTw": 0,
+      "backFree": 0,
+      "done": true,
+      "ms": 641
+     }
+    }
+   },
+   "ms": 22355
+  }
+ ]
+}
