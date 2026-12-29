@@ -1,0 +1,16 @@
+=== FLYPOSE ===
+the still pair (people from the left, the clip at 0.8 s vs the dressed pose): {"nIdle":4,"nRest":4,"diff":39594,"diffPax":24978,"diffPilot":14616,"px":"1000x507"}
+  fly-pose on: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures 7cdabce3a5e0b297d9fb / 7cdabce3a5e0b297d9fb, crew matrices b84dad9be0f95f15f810 / b84dad9be0f95f15f810, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 4 / 4
+  fly-pose off: the two captures differ at ["v.groups.cffffffIHch01.0.pos[936] -1.2202332019805908/-1.2117822170257568","v.groups.cffffffIHch01.0.nrm[936] 0.19311650097370148/0.189824178814888","v.groups.cffffffIHch01.1.pos[0] -1.079105019569397/-1.0530827045440674","v.groups.cffffffIHch01.1.nrm[0] -0.792208194732666/-0.8213111758232117","v.groups.cffffffIHch42.0.pos[0] -1.055914282798767/-1.03117835521698","v.groups.cffffffIHch42.0.nrm[0] -0.7678351402282715/-0.7906624674797058","v.groups.cffffffIHch42.1.pos[5058] -1.1836313009262085/-1.181857705116272","v.groups.cffffffIHch42.1.nrm[5058] -0.11081025004386902/-0.11934694647789001"]
+  fly-pose off: bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42, skinned meshes live 7 / baked 11, captures 12c61f68185cc1ffe992 / 89757a58d9cbfe720905, crew matrices edf5ee70bb0561e59286 / f60d70f8d394322d85fe, people 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6, posed 0 / 0
+PASS 1 two captures 1.3 s apart with the clip mid-play are byte-identical, and the crew layer's every world matrix too (7cdabce3a5e0b297d9fb / 7cdabce3a5e0b297d9fb; crew b84dad9be0f95f15f810 / b84dad9be0f95f15f810)
+PASS 2 the off switch: the same two captures DIFFER - the clip moves the capture, the row has teeth (12c61f68185cc1ffe992 / 89757a58d9cbfe720905; crew edf5ee70bb0561e59286 / f60d70f8d394322d85fe)
+PASS 3 THE LIVE PILOT IS UNCHANGED: the people record the flight poses it from is the same on and off, at both moments (8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6 / 8e20eaa5fc45eba358d6); its 7 skinned meshes are live, never baked
+PASS 4 baked passengers are aboard (11 baked skinned meshes, bodies edCrew1:ch20,edCrew2:ch22,edCrew3:ch01,edCrew4:ch42) and the capture put 4 crew on their dressed pose
+GATE FLYPOSE: PASS
+
+──────── summary ────────
+FLYPOSE   PASS   104.1 s
+total            104.1 s
+
+BATTERY: PASS
