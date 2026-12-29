@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-29T16:39:26Z
+2026-12-29T16:39:29Z
 RUNNING: ws784-6-diag (A0 REDS) since 16:39Z
-QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 ws784-6-diag RUNNING since 16:39:26Z (A0 REDS gap job, 502567763f, Seaplanes fbdiag, node, ~30 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
