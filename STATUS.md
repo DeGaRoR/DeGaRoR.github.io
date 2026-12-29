@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T06:44:27Z)
+# WORKER-3 status (2026-12-29T07:22:11Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2653,6 +2653,19 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [06:05Z] * A0 REDS: ws772-10 DONE 06:04Z (claude/ci-results-ws772-10, 37 min not ~15): build 0, probe10 0, all 6 modes exit 0. Settled pose: cg 0.816 -> 0.500 (dY -0.316, vMax 0.059, sea SEA). W0 (page loop, start as it is): buoyancy peak 9149.2 kg at f14 = 9.06 x weight 1010.2 kg, 759 yields, 4 breaks, the first f13 member 591 SPD-WR:gear, cg end 0.501. W1 (moved down by dY): peak 1086.8 kg f41 (1.08 x), 0 yields, 0 breaks. W2 (the settled pose, every node): 1051.9 kg f203 (1.04 x), 0/0. C1 (fresh core, damageProbe, start as it is): 10514.0 kg f14 (10.41 x), 0 yields, 0 breaks, top: 362 HTL-S6BL tail 0.13c, 124 WR-WR wing 0.128t, 214 0.126t, 123 0.121t, 213 0.119t, 408 HTR-S6BR 0.111c; 591's peak t 0.025 / c 0.002. C2: 1080.8 kg f0 (1.07 x), 0/0, 591 t 0.01. C3: 1014.2 kg f17 (1.00 x), 0/0, 591 t 0.007. So from the floating pose neither the page nor the core breaks anything; from the start as it is the page breaks 591 at f13 and the core (its own caps) does not. ws384-4 STARTED 06:05Z ALONE.
 [06:06Z] * A0 REDS: ws384-4 DONE 06:05Z (claude/ci-results-ws384-4 39fa0aca43): ALL PASS - COMMITHYGIENE PASS, BUILD 0, SHMOVE PASS ('PASS the controls: ... - all caught', BATTERY: PASS), EXTRA 0 (_shmove_check.js OK). 'tracked source changed: 1' = run.sh's untracked run_gates_long.js copy, as before. c1delta-g STARTED 06:05Z ALONE (21 gates each alone).
 [06:44Z] * A0 REDS: c1delta-g first red: 'DMGGEAR | exit 1 | 1225 s | GATE DMGGEAR: FAIL', 6 rows, all under 'twin floatplane:' (2. the headroom ...), word for word: 'FAIL a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)'; 'FAIL a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)'; 'FAIL a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)'; 'FAIL a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)'; 'FAIL the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)'; 'FAIL the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke'. STEERNEW PASS 1042 s (4 shards). WALKSKIP running.
+[07:22Z] * A0 REDS: c1delta-g second red: 'TERRAINMATCH | exit 1 | 556 s | GATE TERRAINMATCH: FAIL', 11 rows word for word:
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3584838 (patch 473936, pavement 3102710, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+  WALKSKIP RESTCAREFUL PROFILE ARMLOAD RODROW PASS; COOKRETRY running. So far 8 of 21: 6 PASS, 2 FAIL (DMGGEAR, TERRAINMATCH).
 
 ## Running now
 none
