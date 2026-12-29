@@ -2806,10 +2806,11 @@ function editorInit(api) {
     syncQuick();
     // the warning follows the build: once a second while the bar is on screen, repainted only when its words change
     let lightWarnWas = '';
+    // (WS-823: the words first - offsetParent is a layout read, a whole-page pass after any write; read only when they changed)
     setInterval(() => {
-      if (!bar.offsetParent) return;
       const now = lightWarnsNow().map(w => w.key).join();
       if (now === lightWarnWas) return;
+      if (!bar.offsetParent) return;
       lightWarnWas = now;
       if (!now && qPop === 'lightsWarn') qPopOpen(null);
       syncQuick();
