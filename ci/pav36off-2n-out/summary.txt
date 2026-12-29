@@ -1,7 +1,8 @@
-RUNNING pav36off-2n
+DONE ALL PASS pav36off-2n
 JOB pav36off-2n
 HEAD 90fb9aadd250433e277c976abc57382a358b05c7
 node v22.23.5 nproc 4 start 2026-12-29T12:08:28Z
+end 2026-12-29T12:46:50Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -14,4 +15,20 @@ PAVEXACT | exit 0 | 432 s | GATE PAVEXACT: PASS;
 HITBOX | exit 0 | 414 s | GATE HITBOX: PASS;
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 COMPSTEPS | exit 0 | 437 s | GATE COMPSTEPS: PASS;
+PROGRAMS | exit 0 | 5 s | GATE PROGRAMS: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+pavement.js OK
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT points + border lines (the ?pav36=1 child prints only its FAILs)
+PASS border laid later: a merged mesh's two roads, 3 slices, 522 heights raised, every position and normal a side-on build's (0 off)
+PASS border laid later: a road's own mesh the side-on bytes (0 off); another road's answer refused
+PASS border laid into the game's points (56-byte points: 3 x float normals, 2052 vertices): every position and normal the tagged side-on build's (0 off), 0 normals off unit length (worst 3.8e-8)
+PASS border laid: render_premises lays it through PAV.sideApply and uploads the normal by its item size
+PASS a concrete strip, marks + segs + two keep boxes: 56 bytes a point by default, place and u, v to the bit
+PASS a gravel road, faded ends: 56 bytes a point by default, place and u, v to the bit
+PASS an apron with stands, its own recipe: 56 bytes a point by default, place and u, v to the bit
+12b. POINTS36 - the same gate with ?pav36=1
+PASS ?pav36=1: every row of this gate holds (240 pass, 3 of 3 parts carry 36-byte points)
