@@ -5,3 +5,7 @@ RES noseCowl true
 RES U.how "checkbox checked"
 RES U.ms [34.897427]
 RES U.stat null
+RES G.how "p_s2Drop 0.68 -> 0.7300000000000001"
+RES G.ms [1.418106,36.548824]
+RES G.stat null
+DIAG-END
