@@ -18,4 +18,5 @@ WATER | exit 0 | 7 s | GATE WATER: PASS;
 SLOPE | exit 0 | 116 s | GATE SLOPE: PASS;
 ROCKDARK | exit 0 | 4 s | GATE ROCKDARK: PASS;
 OBSTACLE | exit 0 | 88 s | GATE OBSTACLE: PASS;
+LAWN | exit 0 | 38 s | GATE LAWN: PASS;
 == FAIL rows, word for word
