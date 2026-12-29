@@ -1,4 +1,4 @@
-RUNNING ceilgrid-10 on WORKER-4, 06:51Z; run.sh's summary so far (also ci/ceilgrid-10-out/summary.txt):
+RUNNING ceilgrid-10 on WORKER-4, 06:52Z; run.sh's summary so far (also ci/ceilgrid-10-out/summary.txt):
 B 121bf8eb1bd3694722ab0cc8b29d147d8912735d (CEIL-GRID 7c; HEAD ae52075e7b = + ci)
 build exit 0
 == mk_sea candidates/superpetrel_V4_2.json 0.33 0 20: exit 0
@@ -41,4 +41,44 @@ f 825 | along 1.60 m (shore at 20) across 33.23 | 3.66 m/s | nose 131 deg off th
 f 850 | along 0.63 m (shore at 20) across 34.40 | 3.67 m/s | nose 133 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.30 water 0.00 ground -6.50 | lowest node 6.04 over the ground
 f 875 | along -0.39 m (shore at 20) across 35.53 | 3.67 m/s | nose 136 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.30 water 0.00 ground -6.49 | lowest node 6.03 over the ground
 f 900 | along -1.47 m (shore at 20) across 36.62 | 3.67 m/s | nose 139 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.30 water 0.00 ground -6.49 | lowest node 6.02 over the ground
+== SEA candidates/superpetrel_V4_2.json 0.33 0 20: exit 0
+SEA candidates/superpetrel_V4_2.json thr 0.33 v0 0 off 20: lane (360.5, -3661.0) hdg -2.374 spawn [874.8465945600159,-3164.328565354109] elev 0 spawnElev 0; shore 495 m at bearing -0.349
+ground along the bearing (m from the lane: height): 455:-5.03 460:-5.02 465:-5.02 470:-5.01 475:-5.01 480:-5.01 485:-5.00 490:-5.00 495:3.60 500:6.79 505:7.86 510:8.68 515:10.03
+f 0 | along 0.00 m (shore at 20) across 0.00 | 0.00 m/s | nose 0 deg off the bearing | run 0rpm | propWet 0 | cg y 0.83 water 0.00 ground -5.01 | lowest node 5.15 over the ground
+f 25 | along 0.08 m (shore at 20) across -0.03 | 0.37 m/s | nose 2 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.01 | lowest node 4.64 over the ground
+f 50 | along 0.30 m (shore at 20) across -0.08 | 0.88 m/s | nose 7 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.34 water 0.00 ground -5.01 | lowest node 4.64 over the ground
+f 75 | along 0.68 m (shore at 20) across -0.12 | 1.16 m/s | nose 13 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.01 | lowest node 4.63 over the ground
+f 100 | along 1.17 m (shore at 20) across -0.11 | 1.46 m/s | nose 21 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.01 | lowest node 4.59 over the ground
+f 125 | along 1.76 m (shore at 20) across 0.00 | 1.68 m/s | nose 28 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.34 water 0.00 ground -5.01 | lowest node 4.59 over the ground
+f 150 | along 2.42 m (shore at 20) across 0.23 | 1.87 m/s | nose 35 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.01 | lowest node 4.58 over the ground
+f 175 | along 3.12 m (shore at 20) across 0.61 | 2.08 m/s | nose 42 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.01 | lowest node 4.60 over the ground
+f 200 | along 3.83 m (shore at 20) across 1.14 | 2.28 m/s | nose 48 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.01 | lowest node 4.59 over the ground
+f 225 | along 4.54 m (shore at 20) across 1.80 | 2.48 m/s | nose 54 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.01 | lowest node 4.58 over the ground
+f 250 | along 5.22 m (shore at 20) across 2.61 | 2.64 m/s | nose 59 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.58 over the ground
+f 275 | along 5.85 m (shore at 20) across 3.53 | 2.80 m/s | nose 64 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 4.58 over the ground
+f 300 | along 6.42 m (shore at 20) across 4.57 | 2.94 m/s | nose 69 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 4.57 over the ground
+f 325 | along 6.92 m (shore at 20) across 5.71 | 3.05 m/s | nose 73 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 4.57 over the ground
+f 350 | along 7.35 m (shore at 20) across 6.92 | 3.16 m/s | nose 77 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.31 water 0.00 ground -5.00 | lowest node 4.57 over the ground
+f 375 | along 7.71 m (shore at 20) across 8.20 | 2.96 m/s | nose 80 deg off the bearing | run 1376rpm | propWet 0 | cg y 0.31 water 0.00 ground -5.00 | lowest node 4.56 over the ground
+f 400 | along 7.13 m (shore at 20) across 8.07 | 0.83 m/s | nose 82 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.35 water 0.00 ground -5.00 | lowest node 4.57 over the ground
+f 425 | along 6.79 m (shore at 20) across 7.96 | 0.45 m/s | nose 87 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.55 over the ground
+f 450 | along 6.60 m (shore at 20) across 8.01 | 0.31 m/s | nose 93 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 4.62 over the ground
+f 475 | along 6.44 m (shore at 20) across 8.09 | 0.50 m/s | nose 91 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.58 over the ground
+f 500 | along 6.35 m (shore at 20) across 8.30 | 0.58 m/s | nose 90 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.59 over the ground
+f 525 | along 6.29 m (shore at 20) across 8.60 | 0.68 m/s | nose 87 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.31 water 0.00 ground -5.00 | lowest node 4.62 over the ground
+f 550 | along 6.27 m (shore at 20) across 8.98 | 0.96 m/s | nose 83 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.60 over the ground
+f 575 | along 6.11 m (shore at 20) across 8.99 | 0.42 m/s | nose 83 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 4.57 over the ground
+f 600 | along 5.96 m (shore at 20) across 8.92 | 0.41 m/s | nose 87 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.62 over the ground
+f 625 | along 5.84 m (shore at 20) across 8.95 | 0.39 m/s | nose 87 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 4.61 over the ground
+f 650 | along 5.77 m (shore at 20) across 9.08 | 0.52 m/s | nose 86 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 4.61 over the ground
+f 675 | along 5.74 m (shore at 20) across 9.31 | 0.60 m/s | nose 84 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 0.27 over the ground
+f 700 | along 5.76 m (shore at 20) across 9.63 | 0.81 m/s | nose 80 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 0.02 over the ground
+f 725 | along 5.58 m (shore at 20) across 9.67 | 0.31 m/s | nose 79 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.34 water 0.00 ground -5.00 | lowest node -0.00 over the ground
+f 750 | along 5.47 m (shore at 20) across 9.69 | 0.14 m/s | nose 80 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.31 water 0.00 ground -5.00 | lowest node 0.02 over the ground
+f 775 | along 5.44 m (shore at 20) across 9.80 | 0.41 m/s | nose 80 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 0.03 over the ground
+f 800 | along 5.34 m (shore at 20) across 9.85 | 0.32 m/s | nose 80 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 0.02 over the ground
+f 825 | along 5.24 m (shore at 20) across 9.90 | 0.41 m/s | nose 81 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 0.03 over the ground
+f 850 | along 5.12 m (shore at 20) across 9.96 | 0.36 m/s | nose 81 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.33 water 0.00 ground -5.00 | lowest node 0.00 over the ground
+f 875 | along 4.99 m (shore at 20) across 10.01 | 0.25 m/s | nose 82 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 0.01 over the ground
+f 900 | along 4.86 m (shore at 20) across 10.07 | 0.28 m/s | nose 82 deg off the bearing | run 1375rpm | propWet 0 | cg y 0.32 water 0.00 ground -5.00 | lowest node 0.01 over the ground
 straight.log:  lines; last: 
