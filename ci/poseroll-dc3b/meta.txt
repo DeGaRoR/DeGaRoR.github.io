@@ -7,3 +7,4 @@ cwd /workspace/wt-job-poseroll-dc3b
 cmd:
 W=$PWD; ID=poseroll-dc3b; O=$W/ci/$ID; mkdir -p $O; git rev-parse HEAD > $O/head.txt; echo "RUNNING poseroll-dc3b + poseprobe-dc3b (started $(date -u +%T)): claude/ci/poseroll-dc3b c0b3d8797 + claude/ci/poseprobe-dc3b a89c47875, each run.sh own lines in two halves (both DC-3 halves first, as A0 asked), pushed after each half" > $O/summary.txt; bash /tmp/claude-0/s/347597138356/scratchpad/posepair_b.sh > $O/posepair.out 2>&1; echo "posepair exit $? $(date -u +%T)" >> $O/posepair.out; tail -3 $O/posepair.out
 HEADCHECK git rev-parse HEAD = c0b3d879711fb081407efbc7a5cfd60906e2a59f = the job's ref c0b3d879711fb081407efbc7a5cfd60906e2a59f
+end 2026-12-29T09:12:45Z
