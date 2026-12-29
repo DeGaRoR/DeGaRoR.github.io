@@ -13,3 +13,4 @@
 {"file":"tools/fixtures/test_copies/cessna172_stol_kit.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"cowl":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":873}
 {"file":"tools/fixtures/test_copies/cool_heads_out_cub.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":418}
 {"file":"tools/fixtures/test_copies/garage_lag_cub_wip.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":427}
+{"file":"tools/fixtures/test_copies/mosquito_3.json","fus":{"save1":[],"nSave1":0,"gear1":0,"cls":"STABLE"},"s":473}
