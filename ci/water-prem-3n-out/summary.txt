@@ -20,3 +20,7 @@ ROADLOD | exit 0 | 1 s | GATE ROADLOD: PASS;
 FRAMECOST | exit 0 | 275 s | GATE FRAMECOST: PASS;
 EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+src/viewer/water.js OK
+src/viewer/render_premises.js OK
+tools/_water_check.js OK
