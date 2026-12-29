@@ -1,1 +1,7 @@
 == CARD master/pa28 /tmp/claude-0/s/877877209957/scratchpad/w_floor-diag-6/flyDiy/builds/player/pa28_cherokee_2026-12-04.json
+RES B.ms [0,0,0,0,0]
+RES X.ms [0,0,0,0,0]
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [34.897427]
+RES U.stat null
