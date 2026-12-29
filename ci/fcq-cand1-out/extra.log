@@ -71,3 +71,17 @@ GATE FRAMECOST
   ALLOWED: 124 rises admitted by the ALLOW list
 GATE FRAMECOST: FAIL (4)
 == q5 FRAMECOST_QUERY=[plantahead=0&bedtab=0&ptmemo=0&meshpool=0&mirreach=0&mirkeep=0] 07:13:36
+q5 exit 0
+GATE FRAMECOST
+    taxi/bytes.texSubImage2D                         129852      79028  down
+    taxi/grow.texSubImage2D                        94360952   48029008  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0       2424  ALLOW
+    taxi/world.terrainH                               141.5      860.5  ALLOW
+    taxi/bytes.texSubImage2D                         136252      85428  down
+    taxi/grow.texSubImage2D                        94918776   56612496  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0        632  ALLOW
+    taxi/world.terrainH                               141.5         60  down
+  ALLOWED: 119 rises admitted by the ALLOW list
+GATE FRAMECOST: PASS

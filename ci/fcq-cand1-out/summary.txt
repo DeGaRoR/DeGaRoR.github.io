@@ -1,7 +1,91 @@
-RUNNING fcq-cand1
+DONE ALL PASS fcq-cand1
 JOB fcq-cand1
 HEAD dc75c9c60cb34df934144a07c7bb803316a5ecf9
 node v22.23.5 nproc 4 start 2026-12-29T06:54:06Z
+end 2026-12-29T07:18:24Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+    taxi/world.terrainH                               141.5     1914.5  ALLOW
+  FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1391206 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 130794152 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    taxi/bytes.texSubImage2D                         136252    1413968  RED
+    taxi/grow.texSubImage2D                        94918776  131353384  RED
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0        754  ALLOW
+    taxi/world.terrainH                               141.5      716.5  ALLOW
+  FAIL cessna taxi/bytes.texSubImage2D rose 136252 -> 1413968 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 131353384 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  ALLOWED: 124 rises admitted by the ALLOW list
+GATE FRAMECOST: FAIL (4)
+== q2 FRAMECOST_QUERY=[plantahead=0] 06:59:10
+q2 exit 0
+GATE FRAMECOST
+    taxi/bytes.texSubImage2D                         129852      79028  down
+    taxi/grow.texSubImage2D                        94360952   48822864  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0     2423.5  ALLOW
+    taxi/world.terrainH                               141.5      863.5  ALLOW
+    taxi/bytes.texSubImage2D                         136252      85428  down
+    taxi/grow.texSubImage2D                        94918776   57321872  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0     2427.5  ALLOW
+    taxi/world.terrainH                               141.5        868  ALLOW
+  ALLOWED: 122 rises admitted by the ALLOW list
+GATE FRAMECOST: PASS
+== q3 FRAMECOST_QUERY=[bedtab=0&ptmemo=0&meshpool=0] 07:04:03
+q3 exit 1
+GATE FRAMECOST
+    taxi/bytes.texSubImage2D                         129852    1345126  RED
+    taxi/grow.texSubImage2D                        94360952  127910808  RED
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0     4989.5  ALLOW
+    taxi/world.terrainH                               141.5       2581  ALLOW
+  FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1345126 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 127910808 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    taxi/bytes.texSubImage2D                         136252    1413968  RED
+    taxi/grow.texSubImage2D                        94918776  131328872  RED
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0      762.5  ALLOW
+    taxi/world.terrainH                               141.5        922  ALLOW
+  FAIL cessna taxi/bytes.texSubImage2D rose 136252 -> 1413968 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 131328872 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  ALLOWED: 124 rises admitted by the ALLOW list
+GATE FRAMECOST: FAIL (4)
+== q4 FRAMECOST_QUERY=[mirreach=0&mirkeep=0] 07:08:49
+q4 exit 1
+GATE FRAMECOST
+    taxi/bytes.texSubImage2D                         129852    1391206  RED
+    taxi/grow.texSubImage2D                        94360952  130794152  RED
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0     4529.5  ALLOW
+    taxi/world.terrainH                               141.5     1911.5  ALLOW
+  FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1391206 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 130794152 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+    taxi/bytes.texSubImage2D                         136252    1413968  RED
+    taxi/grow.texSubImage2D                        94918776  131353384  RED
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0        754  ALLOW
+    taxi/world.terrainH                               141.5      713.5  ALLOW
+  FAIL cessna taxi/bytes.texSubImage2D rose 136252 -> 1413968 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 131353384 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+  ALLOWED: 124 rises admitted by the ALLOW list
+GATE FRAMECOST: FAIL (4)
+== q5 FRAMECOST_QUERY=[plantahead=0&bedtab=0&ptmemo=0&meshpool=0&mirreach=0&mirkeep=0] 07:13:36
+q5 exit 0
+GATE FRAMECOST
+    taxi/bytes.texSubImage2D                         129852      79028  down
+    taxi/grow.texSubImage2D                        94360952   48029008  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0       2424  ALLOW
+    taxi/world.terrainH                               141.5      860.5  ALLOW
+    taxi/bytes.texSubImage2D                         136252      85428  down
+    taxi/grow.texSubImage2D                        94918776   56612496  down
+    taxi/three.renders                                   17         22  ALLOW
+    taxi/world.grHeight                                   0        632  ALLOW
+    taxi/world.terrainH                               141.5         60  down
+  ALLOWED: 119 rises admitted by the ALLOW list
+GATE FRAMECOST: PASS
