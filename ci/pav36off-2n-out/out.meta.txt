@@ -1,4 +1,4 @@
 JOB pav36off-2n (* A0 REDS: A0's black-roads fallback, FIRST); out claude/ci-results-pav36off-2n, ci/pav36off-2n-out/ (out.meta.txt is WORKER-5's)
-start 2026-12-29T12:06:55Z; RUNNING
+start 2026-12-29T12:06:55Z; end 2026-12-29T12:46:58Z
 fresh detached worktree at 90fb9aadd250433e277c976abc57382a358b05c7, HEAD 90fb9aadd250433e277c976abc57382a358b05c7; from its root: bash ci/pav36off-2n/run.sh $PWD/ci/pav36off-2n-out; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 1.83 1.61 1.48 load at start; alone
+nproc 4; 15 GB, no swap; node v22.23.5; 1.68 1.59 1.48 load at start; alone
