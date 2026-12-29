@@ -18,3 +18,5 @@ CONTACT | exit 1 | 408 s | GATE CONTACT: FAIL;
 ASSETBUDGET | exit 0 | 1 s | GATE ASSETBUDGET: PASS;
 MIRROWN | exit 0 | 12 s | GATE MIRROWN: PASS;
 PICADDR | exit 0 | 2 s | GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen;GATE PICADDR: PASS;
+SIMWORKER-EDGES | exit 0 | 1911 s | GATE SIMWORKER-EDGES: PASS;
+EXTRA | exit 0
