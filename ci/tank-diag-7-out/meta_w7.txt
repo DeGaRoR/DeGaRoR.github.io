@@ -1,0 +1,1 @@
+job tank-diag-7 (* A0 REDS); ref e0f358ac6a4012a09351ef86864b9d6de2c14c57 (claude/ci-input-tank-diag-7); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: cd flyDiy && bash ci_input/tank7/job.sh "$PWD/../out-tank-diag-7" (read first, node only); one lane; WORKER-7 start 2026-12-29T13:11:40Z
