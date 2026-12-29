@@ -1,0 +1,7 @@
+{
+  "about": "GATE SAMEBITS's KNOWN lines (A0 29 Dec): a card here passes BUILT only while its difference between two builds is EXACTLY the recorded one (tools/_samebits_check.js prints it as BUILT-DIFF); another difference, the same one on another card, or none at all (the cure: remove the card's line) is red. SAVED stays strict on every card. BUILT null: not recorded yet - the card is held to BUILT as every other card.",
+  "cards": {
+    "list:11": { "ws": "WS-849", "what": "a plane built a second time in the garage is the same as the first time: the crew layer 3 meshes fewer, the nose tank one step apart (tank-diag-9); on master before the gate existed", "BUILT": null },
+    "list:95": { "ws": "WS-849", "what": "a plane built a second time in the garage is the same as the first time: the crew layer 2 meshes fewer, the nose tank one step apart (tank-diag-9); on master before the gate existed", "BUILT": null }
+  }
+}

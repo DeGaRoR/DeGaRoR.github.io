@@ -8,6 +8,12 @@
 // (tools/_page_node.js, animation frames live, every read to the bit):
 //   BUILT    built twice at rest: the whole scene's fingerprint (tools/perf/garage_lag_same.js FP, the rotors zeroed), the
 //            join's export and the floor (the mount's height, the gear's pitch and gy) the same
+//            KNOWN (A0 29 Dec, WS-849 "a plane built a second time in the garage is the same as the first time"): a card
+//            named in tools/samebits_known.json passes BUILT only while its difference is EXACTLY the one recorded there -
+//            every scene object that differs (both fingerprints in full), every export field (from -> to), the floor, and
+//            the crew's meshes by name and vertex count, drawn and in the ghost; any other difference is red, the same
+//            difference on another card is red, and the difference VANISHING is red (the cure removes the line). Every
+//            BUILT prints its full difference (BUILT-DIFF) and the crew's census at the boot and each build (CREW)
 //   SAVED    the card's save s0 opened again saves s1 = s0, field by field to the bit (s1 = s0, never only s2 = s1: a card
 //            that settles once is a red), and the reopened page's fingerprint and floor are the session's
 //   ANCHOR   (a nose leg the anchor row applies to: CAGE_GEAR.noseCowl) the row put on the cowl by its own control
@@ -37,6 +43,9 @@
 //          other block) one ulp                                     -> ANCHOR (the bounded row)
 //   stalecore  the thread's core text with genGarageFloor's skin 0.06 -> 0.0600001 (a core older than the page's)
 //                                                                   -> FLOORWORKER
+//   drift  (list:11, a KNOWN card) from the second build on every export moves one more field one ulp (another drift
+//          beside the known one)                                    -> BUILT
+//   vanish (list:11) the second build does not run: the page built twice the same, the known difference gone -> BUILT
 // (The float CG's own rows stay GATE FLOATBITS' until it folds in here, WS-784.)
 // The cards: the core four, in every battery (the Cherokee 109, the Cessna STOL 113, the Cessna 172 50, the Cub 1); --all every card
 // of builds/lists/plane_lists.json with a file (one row per file, the first listed): ~10 h of work, run by hand in 36 shards
@@ -59,6 +68,7 @@ const want = opt('planes', null) ? opt('planes').split(',').map(num) : (argv.inc
 const PLANES = want ? want.map(n => LISTS.find(p => p.n === n)).filter(has) : ALL;
 const ONE = argv.includes('--one'), MUT = opt('mutant', ''), STANCE_ALL = argv.includes('--stance'), ONLY = opt('only', '');   // --only SAVED|STANCE|FLOORW: the selftest's rows
 const log = s => console.log('  ' + s);
+const KNOWN = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'samebits_known.json'), 'utf8')).cards || {}; } catch (e) { return {}; } })();
 const FP = fs.readFileSync(path.join(__dirname, 'perf', 'garage_lag_same.js'), 'utf8').match(/const FP = `([\s\S]*?)`;\n/)[1];
 const ROTOR = '(() => { const S = window.CAGE_SCENE; if (S) S.traverse(o => { if (/^liRotor/.test(o.name || "")) { o.rotation.set(0, 0, 0); o.updateMatrix(); o.updateMatrixWorld(true); } }); return 1; })()';
 
@@ -99,14 +109,17 @@ async function selftest() {
   const p = LISTS.find(q => q.n === SELF);
   if (!has(p)) { log('FAIL selftest: list:' + SELF + ' has no file'); console.log('GATE ' + GATE + ': FAIL'); process.exit(1); }
   const SH = require('./_shard.js');
-  const EXPECT = [['', null, ''], ['tail', ['SAVED'], 'SAVED'], ['cycle', ['SAVED'], 'SAVED'], ['stale', ['ANCHOR', 'GEAR'], 'STANCE'], ['histbig', ['ANCHOR'], 'STANCE'], ['other', ['ANCHOR'], 'STANCE'], ['stalecore', ['FLOORWORKER'], 'FLOORW']];
+  const EXPECT = [['', null, ''], ['tail', ['SAVED'], 'SAVED'], ['cycle', ['SAVED'], 'SAVED'], ['stale', ['ANCHOR', 'GEAR'], 'STANCE'], ['histbig', ['ANCHOR'], 'STANCE'], ['other', ['ANCHOR'], 'STANCE'], ['stalecore', ['FLOORWORKER'], 'FLOORW'],
+    ['drift', ['BUILT'], 'SAVED', 11], ['vanish', ['BUILT'], 'SAVED', 11]];
   let bad = 0;
-  for (const [m, rows, only] of EXPECT) {
+  for (const [m, rows, only, on] of EXPECT) {
     if (!SH.take()) continue;   // (sharded: a mutant a shard)
-    const r = await child(p, m, only), got = [...new Set(r.rows)];
+    const pc = on ? LISTS.find(q => q.n === on) : p;
+    if (!has(pc)) { bad++; log('FAIL  selftest ' + m + ': list:' + on + ' has no file'); continue; }
+    const r = await child(pc, m, only), got = [...new Set(r.rows)];
     const okIt = rows === null ? (r.v === 'PASS' && r.end.code === 0) : (r.v === 'FAIL' && rows.some(x => got.includes(x)));
     if (!okIt) { bad++; console.log(r.txt); }
-    log((okIt ? 'ok    ' : 'FAIL  ') + 'selftest ' + (m || 'plain') + ': ' + (r.v || 'no verdict') + (got.length ? ' on ' + got.join(',') : '') +
+    log((okIt ? 'ok    ' : 'FAIL  ') + 'selftest ' + (m || 'plain') + (on ? ' (list:' + on + ')' : '') + ': ' + (r.v || 'no verdict') + (got.length ? ' on ' + got.join(',') : '') +
       (rows === null ? ' (must pass)' : ' (must fail on ' + rows.join(' or ') + ')'));
   }
   console.log('GATE ' + GATE + ': ' + (bad ? 'FAIL' : 'PASS'));
@@ -123,6 +136,13 @@ else (async () => {
   // the mutants live in the page: installed after each boot, before the reads
   const mutate = () => {
     if (MUT === 'stale') run('window.FLYDIY_FLOOR_STALE = 1');
+    // (the KNOWN line's two: the page's own explicit builds counted from the boot on)
+    if (MUT === 'drift' || MUT === 'vanish') run('(() => { const UI = window.CAGE_UI, J = window.CAGE_JOIN; if (!UI || !J || UI.__sb) return; const b0 = UI.build; let n = 0; ' +
+      'UI.build = function () { n++; ' + (MUT === 'vanish' ? 'if (n === 2) return;' : '') + ' return b0.apply(this, arguments); }; UI.__sb = 1; ' +
+      (MUT === 'drift' ? 'const e0 = J.export, ulp = x => { const f = new Float64Array([x]), b = new BigInt64Array(f.buffer); b[0] += 1n; return f[0]; }; ' +
+        'J.export = function () { const x = e0.apply(this, arguments); if (n < 2 || !x) return x; for (const k of Object.keys(x)) { const o = x[k]; ' +
+        'if (k === "energy" || k === "tail" || !o || typeof o !== "object" || Array.isArray(o)) continue; const kk = Object.keys(o).find(q => typeof o[q] === "number" && Number.isFinite(o[q])); ' +
+        'if (kk) { o[kk] = ulp(o[kk]); break; } } return x; };' : '') + ' })()');
     if (MUT === 'tail' || MUT === 'cycle') run('(() => { const J = window.CAGE_JOIN, up = ' + (MUT === 'tail' || boots % 2 ? 'true' : 'false') + '; if (!J || J.__sb) return; const e0 = J.export; ' +
       'const ulp = (x, u) => { const f = new Float64Array([x]), b = new BigInt64Array(f.buffer); b[0] += ((x > 0) === u ? 1n : -1n); return f[0]; }; ' +
       'J.export = function () { const x = e0.apply(this, arguments); if (x && x.tail && typeof x.tail.vHeight === "number") x.tail.vHeight = ulp(x.tail.vHeight, up); return x; }; J.__sb = 1; })()');
@@ -162,6 +182,24 @@ else (async () => {
   const fpDiff = (A, B) => { if (A === B) return ''; try { const a = JSON.parse(A), b = JSON.parse(B); if (a.length !== b.length) return a.length + ' / ' + b.length + ' objects';
     for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return 'object ' + i + ': ' + a[i].slice(0, 160) + ' || ' + b[i].slice(0, 160); } catch (e) {} return 'differs'; };
   const sameF = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+  // the crew's meshes (WS-849): name (the nearest named ancestor, as the tank fit's crewPoints names them) and vertex count,
+  // drawn (the crew layer on the scene) and in the ghost (CAGE_CREW.ghost, the tank fit's alone), sorted
+  const CENSUS = () => JSON.parse(run('JSON.stringify((() => { const T = window.THREE, S = window.CAGE_SCENE; let crew = null; if (S) for (const ch of S.children) if ((ch.name || "") === "cageLayer:crew") crew = ch; ' +
+    'const walk = (root, out) => { if (!root) return out; root.traverse(o => { if (!o.isMesh || o.isSkinnedMesh || !o.geometry) return; const pos = o.geometry.getAttribute("position"); if (!pos) return; ' +
+    'let nm = (o.userData && o.userData.charPick) ? "pick" : ""; for (let q = o; q && !nm && q !== root; q = q.parent) if (q.name) nm = q.name; let job = false; for (let q = o; q && q !== root; q = q.parent) if (q.userData && q.userData.crewJob) job = true; ' +
+    'out.push((nm || "-") + ":" + pos.count + (job ? ":job" : "")); }); return out; }; ' +
+    'const C = window.CAGE_CREW; return { drawn: walk(crew, []).sort(), ghost: walk(C && C.ghost, []).sort() }; })())'));
+  const bagDiff = (a, b) => { const m = new Map(); for (const x of a) m.set(x, (m.get(x) || 0) + 1); for (const x of b) m.set(x, (m.get(x) || 0) - 1);
+    const lost = [], gained = []; for (const [k, v] of m) { for (let i = 0; i < v; i++) lost.push(k); for (let i = 0; i < -v; i++) gained.push(k); } return { lost: lost.sort(), gained: gained.sort() }; };
+  const fpList = (A, B) => { if (A === B) return []; try { const a = JSON.parse(A), b = JSON.parse(B), out = []; if (a.length !== b.length) out.push(a.length + ' / ' + b.length + ' objects');
+    for (let i = 0; i < Math.max(a.length, b.length); i++) if (a[i] !== b[i]) out.push(i + ': ' + a[i] + ' || ' + b[i]); return out; } catch (e) { return ['differs']; } };
+  // BUILT's whole difference: empty when the build built itself again
+  const builtDiff = (f1, f2, e1, e2, fl1, fl2, c1, c2) => {
+    const d = {}, sc = fpList(f1, f2), ex = e1 === e2 ? [] : cdiff(JSON.parse(e1), JSON.parse(e2), '', []);
+    if (sc.length) d.scene = sc; if (ex.length) d.export = ex; if (!sameF(fl1, fl2)) d.floor = [fl1, fl2];
+    const cd = bagDiff(c1.drawn, c2.drawn), cg = bagDiff(c1.ghost, c2.ghost);
+    if (cd.lost.length || cd.gained.length) d.crewDrawn = cd; if (cg.lost.length || cg.gained.length) d.crewGhost = cg;
+    return d; };
   // the tail's history fields: the fin the join fits from the history it was opened with (the tail's (b), left alone by
   // A0 28 Dec) - the only fields ANCHOR's session-vs-fresh-open compare may differ in, by 1e-12 at most
   const TAIL_HIST = new Set(['tail.vSweep', 'tail.stabH', 'tail.vHeight', 'tail.vChord', 'tail.vX']), HIST_EPS = 1e-12;
@@ -185,10 +223,25 @@ else (async () => {
     // BUILT + the session's save
     if (ONLY !== 'STANCE' && ONLY !== 'FLOORW') {
     await boot(txt);
-    W.CAGE_UI.build(); await wait(WAIT); const f1 = fp(), e1 = exportNow(), fl1 = FLOOR();
-    W.CAGE_UI.build(); await wait(WAIT); const f2 = fp(), e2 = exportNow(), fl2 = FLOOR();
-    ok(f1 === f2 && e1 === e2 && sameF(fl1, fl2), 'BUILT', 'built twice: the scene, the export, the floor' + (f1 !== f2 ? ' | scene ' + fpDiff(f1, f2) : '') +
-      (e1 !== e2 ? ' | export ' + first(cdiff(JSON.parse(e1), JSON.parse(e2), '', [])) : '') + (!sameF(fl1, fl2) ? ' | floor ' + JSON.stringify(fl1) + ' / ' + JSON.stringify(fl2) : ''));
+    const c0 = CENSUS();
+    W.CAGE_UI.build(); await wait(WAIT); const f1 = fp(), e1 = exportNow(), fl1 = FLOOR(), c1 = CENSUS();
+    W.CAGE_UI.build(); await wait(WAIT); const f2 = fp(), e2 = exportNow(), fl2 = FLOOR(), c2 = CENSUS();
+    log('CREW drawn ' + c0.drawn.length + ' / ' + c1.drawn.length + ' / ' + c2.drawn.length + ', ghost ' + c0.ghost.length + ' / ' + c1.ghost.length + ' / ' + c2.ghost.length +
+      ' (the boot / build 1 / build 2)' + ['drawn', 'ghost'].map(k => { const a = bagDiff(c0[k], c1[k]), b = bagDiff(c1[k], c2[k]);
+        return (a.lost.length || a.gained.length ? ' | ' + k + ' boot->1 ' + JSON.stringify(a) : '') + (b.lost.length || b.gained.length ? ' | ' + k + ' 1->2 ' + JSON.stringify(b) : ''); }).join(''));
+    const dB = builtDiff(f1, f2, e1, e2, fl1, fl2, c1, c2), K = KNOWN['list:' + card.n] && KNOWN['list:' + card.n].BUILT;
+    if (Object.keys(dB).length) log('BUILT-DIFF list:' + card.n + ' ' + JSON.stringify(dB));
+    if (K) {
+      const kd = KNOWN['list:' + card.n], same = JSON.stringify(dB) === JSON.stringify(K);
+      ok(same && Object.keys(dB).length > 0, 'BUILT', 'built twice: KNOWN ' + kd.ws + ' (' + kd.what + '), the difference exactly the recorded one' +
+        (!Object.keys(dB).length ? ' | VANISHED: the page built itself again - the cure removes this card\'s line from tools/samebits_known.json' :
+          same ? '' : ' | not the recorded difference (BUILT-DIFF above)'));
+    } else {
+      const crewOnly = !(f1 !== f2 || e1 !== e2 || !sameF(fl1, fl2)) && (dB.crewDrawn || dB.crewGhost);
+      if (crewOnly) log('BUILT: the crew\'s census moved between the builds, the scene and the export did not (see CREW) - not a verdict');
+      ok(f1 === f2 && e1 === e2 && sameF(fl1, fl2), 'BUILT', 'built twice: the scene, the export, the floor' + (f1 !== f2 ? ' | scene ' + fpDiff(f1, f2) : '') +
+        (e1 !== e2 ? ' | export ' + first(cdiff(JSON.parse(e1), JSON.parse(e2), '', [])) : '') + (!sameF(fl1, fl2) ? ' | floor ' + JSON.stringify(fl1) + ' / ' + JSON.stringify(fl2) : ''));
+    }
     const s0 = saved();
     // SAVED
     await boot(withSpec(txt, s0));
