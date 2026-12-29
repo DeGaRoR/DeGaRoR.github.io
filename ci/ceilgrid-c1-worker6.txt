@@ -1,0 +1,5 @@
+WORKER-6: SHA 79c8af4b3535c9fb4f5f7d8d1eeb6888d43c699f (want 79c8af4b3535c9fb4f5f7d8d1eeb6888d43c699f; claude/ci/ceilgrid-c1), a fresh detached worktree
+cmd, from the repo root: bash ci/ceilgrid-c1/run.sh "$PWD/out-ceilgrid-c1"; out-ceilgrid-c1/ copied here after every gate
+start 2026-12-29T08:38:01Z
+SKIPPED-BROWSER DMGDETERMINISM: dropped from this worktree's ci/ceilgrid-c1/gates.txt (a local edit, never committed) - _dmg_determinism_check.js row 4 opens Chromium through playwright when it is installed (it is, on this box); skipped here before as SKIPPED-BROWSER
+gates run: GROUNDCEIL OBSTARM CONTACT 
