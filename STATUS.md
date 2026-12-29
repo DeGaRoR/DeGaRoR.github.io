@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 04:07Z
+# WORKER-2 status, 2026-12-29 04:09Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -19,6 +19,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **terrainmatch-master-1**, started 03:47Z: DONE (reds: read against master d33acdc92a's base) terrainmatch-master-1; JOB terrainmatch-master-1; HEAD 6b394fa32592c296e740e44d6a594826d9ab369d; node v22.23.5 nproc 4 start 2026-12-29T03:48:15Z; end 2026-12-29T03:57:57Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; TE
 - **grassfoot-3n**, started 03:58Z: DONE ALL PASS grassfoot-3n; JOB grassfoot-3n; HEAD b07c93e1a59cb27d9f548ca369c8f45ae2633ab1; node v22.23.5 nproc 4 start 2026-12-29T03:58:44Z; end 2026-12-29T04:05:43Z; COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVER | exit 0 | 57 s | GATE COVER: PASS;; TREES | exit 0
 - **ws808-programs-2**, started 04:06Z: CHECK | exit 0; PROGRAMS | exit 0 | 221222 bytes; DONE
+- **ws772-6**, started 04:07Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1286,6 +1287,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 03:58 DONE terrainmatch-master-1 (6b394fa32): COMMITHYGIENE PASS, build exit 0, TERRAINMATCH FAIL (11 rows: strip |drawn - terrainH| p95 over 5 mm at w16/w17/w18 for both profiles; 0 plane parks marked; HOME stand/taxi patch+pavement over master's d1a754b94). grassfoot-3n (b07c93e1a) STARTED
 - 04:06 DONE grassfoot-3n: DONE ALL PASS (COVER TREES GREENGRASS LAWN FADES GRASSSIDES COVERBOOT, COMMITHYGIENE, build). Next the earlier queue: ws808-programs-2, ws772-6, ws772-7, deform-quietcut2
 - 04:07 DONE ws808-programs-2 (457a39a61): CHECK exit 0, PROGRAMS exit 0 (221222 bytes; garage 20 programs, field 107). ws772-6 STARTED
+- 04:09 DONE ws772-6 (e07ad80e2): build 0, ctltest 0 (short job). ws772-7 STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
