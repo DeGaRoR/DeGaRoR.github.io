@@ -732,7 +732,14 @@ function maybeAutoOpen() {
     // garage's first-visit Cub (garage.js GARAGE_FIRST_CUB_P) is the door; this chooser opens only when no Cub is coming. New
     // Aeroplane stays one click away
     const cubP = () => (window.GARAGE_FIRST_CUB_P && typeof window.GARAGE_FIRST_CUB_P.then === 'function') ? window.GARAGE_FIRST_CUB_P : Promise.resolve(false);
-    ready.then(() => cubP()).then(cub => { if (!cub) setTimeout(() => { if (!window.FLYDIY_STORY_STARTER && !career() && !late()) openBirth(); }, 400); }, () => {});
+    // WS-834 (the user, 29 Dec 01:27: "it loads the Cub and then asks which plane to load; show the Cub directly"): THE CHOOSER
+    // OPENS BY ITSELF ONLY OVER AN EMPTY STAND. With no Cub coming (no list, no row 1, its file refused - offline -, a list silent
+    // for 8 s of free time) the page's default aeroplane stands, and an aeroplane on the stand is a garage to work in, not a
+    // question: New Aeroplane stays one click. An empty stand (body.gEmpty) opens its own choice (app.js standEmptyAuto); this
+    // door covers it only when that one is not open
+    const standEmpty = () => { try { const D = window.document; return !!(D && D.body && D.body.classList && D.body.classList.contains('gEmpty')); } catch (e) { return false; } };
+    const chooserUp = () => { try { return !!(window.NEW_PLANE && window.NEW_PLANE.isOpen && window.NEW_PLANE.isOpen()); } catch (e) { return false; } };
+    ready.then(() => cubP()).then(cub => { if (!cub) setTimeout(() => { if (!window.FLYDIY_STORY_STARTER && !career() && !late() && standEmpty() && !chooserUp()) openBirth(); }, 400); }, () => {});
   } catch (e) {}
 }
 if (typeof window !== 'undefined') {
