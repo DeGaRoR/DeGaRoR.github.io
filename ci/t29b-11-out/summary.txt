@@ -1,3 +1,28 @@
+WORKER-6: WORKER-6: SHA 3da136bf97c80824049a78cbc869491af3f01831 (want 3da136bf97c80824049a78cbc869491af3f01831; claude/ci/t29b-count), a fresh detached worktree; nproc 4, node v22.24.0, start 2026-12-29T04:15:33Z
+WORKER-6: cmd, from the repo root: bash ci/t29b/run.sh 11 "$PWD/out-t29b-11"  (line 1 builds the sources in the worktree: never committed, never pushed; only summary.txt and line*.log are pushed)
+WORKER-6: NOT RUN here (21 gates; their lines taken out of this worktree's ci/t29b/t29b-11.txt, a local edit, never committed):
+WORKER-6:   SKIPPED-BROWSER ASSETS
+WORKER-6:   SKIPPED-BROWSER BETA
+WORKER-6:   SKIPPED-BROWSER CARDS
+WORKER-6:   SKIPPED-BROWSER CLOUDSOFT
+WORKER-6:   SKIPPED-BROWSER DMGCERTCOST
+WORKER-6:   SKIPPED-BROWSER DMGDETERMINISM
+WORKER-6:   SKIPPED-BROWSER DMGGLASS
+WORKER-6:   SKIPPED-BROWSER FLOATDUP
+WORKER-6:   SKIPPED-BROWSER GARAGEBUGS
+WORKER-6:   SKIPPED-BROWSER GARAGEBUGS-PAGE
+WORKER-6:   SKIPPED-BROWSER IMPSHARE
+WORKER-6:   SKIPPED-BROWSER LAZY
+WORKER-6:   SKIPPED-BROWSER SHEETWORKER
+WORKER-6:   SKIPPED-TIMING CLIMATE
+WORKER-6:   SKIPPED-TIMING DMGSCUFF
+WORKER-6:   SKIPPED-TIMING DRIVE-TRIP
+WORKER-6:   SKIPPED-TIMING DUST
+WORKER-6:   SKIPPED-TIMING SINKVIS
+WORKER-6:   SKIPPED-TIMING SNOWMUDFX
+WORKER-6:   SKIPPED-TIMING TESTFIELD
+WORKER-6:   SKIPPED-TIMING TOW
+WORKER-6:   BROWSER = the check (or a tool it runs: page_rig.js, plane_shot.js, rollout_perf.js, master_bench.js) opens Chrome; TIMING = a verdict row on a measured time (ms / us / hrtime); each was skipped on this worker before for the same reason; this worker is node-only and refuses timing gates
 t29b-11 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-29T04:15:37Z
 == line 1 start 04:15:37: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
    line 1 exit 0 04:15:41
@@ -90,3 +115,7 @@ TANKTAIL PASS       1 PASS;
 UPDATE PASS       1 PASS;
 WEARTAB PASS       1 PASS;
 REDS T29B 11 DONE 05:13:54: PASS 16 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+
+== WORKER-6 reruns (each once, alone; both runs kept)
+(none needed: every gate has its GATE line; no DERIVED aeroplane killed)
+WORKER-6 end 2026-12-29T05:14:19Z, run.sh exit 0
