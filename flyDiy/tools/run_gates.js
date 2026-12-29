@@ -1393,6 +1393,7 @@ const GATES = [
   // the rule against the table, the curve, the garage row, live to the bit (shard 0) and the autopilot from HOME's stand live vs new,
   // one aeroplane a shard (~14 min each); shardAlone (steer3-1, 28 Dec: --jobs=1 ran it whole, 4 flights, cut at 1800 s)
   { id: 'STEERNEW', file: '_steernew_check.js', tier: 'core', shards: 4, shardAlone: true, wall: 900 },
+  { id: 'REGGRID', file: '_reggrid_check.js', tier: 'core' },   // REG-GRID (29 Dec, A0): the registry's grid = the full scan after the world's own paths (the editor's move, setSteps, a career's stage view, in-place + registryChanged); an in-place move WITHOUT the call is seen; the road cut = surfaceAtScan / excludeAtScan
   { id: 'GROUNDCEIL', file: '_groundceil_check.js', tier: 'core' },   // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): the tight ceiling under the raster - a true bound on every strip and modifier (raster on/off), the 1 cm mutant red, never above the old, the C172 at w15 to the bit
   // G835: the premises' DATA COOK (tools/premises_cook.js) - the committed cook equals a fresh one (the fixture, the
   // generators, the page's placement code lifted from render_premises.js: a red here is a STALE cook - re-cook), the
