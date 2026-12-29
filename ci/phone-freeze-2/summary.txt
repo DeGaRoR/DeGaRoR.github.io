@@ -1,0 +1,1 @@
+RUNNING phone-freeze-2 (started 02:12:38): claude/ci/phone-freeze-2 140fbd408, bash ci/phone-freeze-2/run.sh "/workspace/wt-job-phone-freeze-2/out-phone-freeze-2" as written, from the repo root, alone (one lane); out-phone-freeze-2/ copied to ci/phone-freeze-2-out/ (PNGs and JSONs included) and pushed after every gate
