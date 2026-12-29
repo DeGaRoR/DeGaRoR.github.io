@@ -32,3 +32,12 @@ COVERBLOCKS PASS   625.5 s
 GATE SKIP-AMPHIB: PASS
 SKIP-AMPHIB PASS   710.5 s
 == line 9 start 00:26:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRAGPAUSE
+   line 9 exit 0 00:31:45
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+GATE DRAGPAUSE: PASS
+DRAGPAUSE PASS   332.4 s
+== line 10 start 00:31:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+   line 10 exit 0 00:39:20
+GATE DMGWALL: PASS
+DMGWALL   PASS   454.5 s
+== line 11 start 00:39:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
