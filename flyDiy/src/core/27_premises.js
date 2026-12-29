@@ -4272,7 +4272,11 @@ function* composeSteps(rec0, world, opts, stepped) {   // (stepped: a host runs 
         if (r.t > T) T = r.t;
         add += r.add;
       }
-      const old = T + add + (grOn ? 1e-7 : 0) + (grCook ? GR_COOK_EPS : 0);   // (G614: the lattice's bilinear rounding, 100 nm; G835: a cook's quantization)
+      // (SURF-COST 2d, * Engines · heat 29 Dec; GATE GE surfge-c2: off the raster a 290 m tile's ceiling stood 1 ulp, 8.9e-16 m, under
+      //  the ground at a point inside it - h 7.84 exactly, H 7.84 - 1 ulp, no modifier covering the box: this path had no margin for
+      //  the blend's own rounding, which the covering path above (1 nm) and the raster's (100 nm) both carry. Now 1 nm off the raster
+      //  too - a TRUE bound again; under the raster the same bits as before)
+      const old = T + add + (grOn ? 1e-7 : 1e-9) + (grCook ? GR_COOK_EPS : 0);   // (G614: the lattice's bilinear rounding, 100 nm; off it the blend's, 1 nm; G835: a cook's quantization)
       // GROUND-CEIL (Perf Lead 26 Dec, the user's yes): under the raster, the TIGHT ceiling as well - the lower of the two
       if (!grOn || groundCeilOff()) return old;
       const t = grLatticeMax(ax, az, bx, bz, B);
