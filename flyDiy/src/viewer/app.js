@@ -19724,6 +19724,7 @@
     edSit.position.y = y; edTarget.y += dy;
     edSit.updateMatrixWorld(true);
     if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
+    if (window.CAGE_ENERGY && window.CAGE_ENERGY.mountMoved) window.CAGE_ENERGY.mountMoved();   // WS-752: the nose tank fitted where it stands
   }
   // WS-752: THE FLOOR FOLLOWS THE STANCE. groundY is the flown model's (enterGarage), and an editor change that moves the
   // stance - the nose leg's anchor, a leg's length, its drop, a wheel's size - turned the gear layer (pitch, gy) and kept

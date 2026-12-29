@@ -1602,6 +1602,8 @@ function sheetSoup(M, FS) {
 // meshes that had not moved. The key is the sheet object, the layer meshes themselves (each rebuild of a layer makes
 // new ones) with their placement, and the layer frame (inv) by value.
 const matSig = m => { let h = 0; const e = m.elements; for (let i = 0; i < 16; i++) h = (h * 31 + MathL.round(e[i] * 1e5)) | 0; return h; };
+// (WS-752) a surface or crew signature without its mesh objects' ids: '|<id>:' -> '|' (the nose fit's key)
+const noIds = sig => String(sig).replace(/\|\d+:/g, '|');
 // TANK-TAIL 4 (PERF-LEAD 23 Dec; the HP's Cub, the garage's first seconds: one 480-565 ms task, the nose shaping's end ->
 // relayout -> placeAll -> noseAutoGen -> surfAll + obstIndex, obstIndex most of it): A LAYER MADE AGAIN WITH THE SAME
 // TRIANGLES KEEPS ITS SOUP. The key above names the mesh OBJECTS (o.id), and a layer built again (the engine or the cowl
@@ -2517,7 +2519,13 @@ function* noseAutoGen(ctx, inv, bay, v, zFw, cache) {
   const gap = v.gap != null ? MathL.max(0.0, MathL.min(0.3, +v.gap)) : NOSE_GAP;
   const S = surfAll(ctx, ctx.scene, inv), O = obstIndex(S);
   if (!CREW_PTS || !crewFresh(ctx.scene, inv)) CREW_PTS = crewPoints(ctx.scene, inv);
-  const key = BODY_SIG + '|' + S.sig.length + ':' + S.n + '|' + (CREW_PTS.sig || '').length + ':' + CREW_PTS.n + '|' + gap.toFixed(3) + '|' + (v.room != null ? (+v.room).toFixed(3) : 'r') + '|' + EN.kind + '|' + vesselKey();
+  // WS-752: THE WHOLE SIGNATURE, NOT ITS LENGTH. The key took S.sig's and the crew's LENGTHS: a mount that stood 1-2 cm
+  // lower when the fit ran (an old card's first open: the tank's write-back re-applied the spec, the floor moved under it)
+  // kept that fit - its digits came out one step off the fit at the floor it stands on (camel_2026-10 W 0.586 / 0.587,
+  // pc6_skis lv 0.5268 / 0.5299; a save then not giving back its input, GATE SAMEBITS). The signatures without the mesh
+  // objects' ids (a layer built again is new objects over the same numbers: TANK-TAIL 4's soup, kept) - the poses
+  // (matSig's 1e-5) and the counts
+  const key = BODY_SIG + '|' + noIds(S.sig) + ':' + S.n + '|' + noIds(CREW_PTS.sig || '') + ':' + CREW_PTS.n + '|' + gap.toFixed(3) + '|' + (v.room != null ? (+v.room).toFixed(3) : 'r') + '|' + EN.kind + '|' + vesselKey();
   if (NOSE_AUTO.has(key)) return NOSE_AUTO.get(key);
   NOSE_KEY_LAST = key;
   const zOfA = a => zFw * FS - a;
@@ -4836,8 +4844,19 @@ function syncReadouts() {
       ' · ' + price.toFixed(0) + ' cr';
 }
 
+// WS-752: THE NOSE FIT FOLLOWS THE MOUNT. The room put the mount on another floor outside a build (app.js sitOnFloor): a
+// nose tank fitted where it stood before is fitted again where it stands now (the key above names the pose), so the
+// session's tank is the one its save opens to. Only when this page has fitted a nose tank, and only when the mount moved
+// beyond matSig's 1e-5 - a change that leaves the stance pays nothing
+function mountMoved() {
+  if (!group || !LAST.inv || !LAST.ctx || !window.THREE || !NOSE_AUTO.size) return false;
+  group.updateWorldMatrix(true, false);
+  if (matSig(new THREE.Matrix4().copy(group.matrixWorld).invert()) === matSig(LAST.inv)) return false;
+  relayout();
+  return true;
+}
 window.CAGE_ENERGY = {
-  EN, fromSpec, toSpec, toWater, relayout, commit, setEnv: vesselSetEnv, fitOf, capacityFromDims,
+  EN, fromSpec, toSpec, toWater, relayout, commit, mountMoved /* WS-752 */, setEnv: vesselSetEnv, fitOf, capacityFromDims,
   // the flown aeroplane's door into the factory (app.js matFor, `m.ves`)
   material: vesselMatFor,
   // the two columns' doors: structure gets the whole panel, finish gets the
