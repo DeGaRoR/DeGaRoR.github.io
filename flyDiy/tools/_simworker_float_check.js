@@ -20,7 +20,18 @@
 //   2 the page's sim.t advances with the flight (>= 0.9 x the frames' sim seconds after the start);
 //   3 the page's sim.cgPos() IS the drawn pose's CG: within 0.5 m of the mass centre of the node positions the mirror
 //     writes (sim.p, the ones poseModel draws), at the end and at every read;
-//   4 the CG moved off the start (the run is a run: > 5 m), so 3 is not two copies of the start.
+//   4 the CG moved off the start (the run is a run: > 5 m), so 3 is not two copies of the start;
+//   6 STAND-PROBE (WS-768 part 1, * Engines · heat 28 Dec; A0's rows): (a) the worker's probe asked { stand: true } answers its
+//     counts (steps, obstN, the damage's armedN, the terrain memo, the obstacles within 25 m); (b) asked without it, stand: null -
+//     the counter is OFF BY DEFAULT; (c) the mutant - sim_host.js with that guard taken out answers unasked (in node, the file's own
+//     simHostProbe), so 6b reads the condition the source holds.
+//   7 STEP-SPLIT (WS-747, A0 28 Dec: the split stopwatch in the same small ready, off by default): (a) asked { split: 'on' }, then
+//     { split: 'read' } after 120 frames, the worker answers the step's parts (the page's commands, the pilot, sim.step, the day;
+//     the snapshot) with steps counted; (b) unasked, and after { split: 'off' }, split: null and the host's tally null; (c) the
+//     mutant - sim_host.js with the split's opts guard taken out answers unasked (node, the file's own simHostProbe).
+//   8 NO DILATION ON A RIG CLOCK (WS-821, A0 29 Dec): this page is a rig (navigator.webdriver: G586's legacy clock, the worker in
+//     lockstep - its wall clock never runs); the worker's dil reads NaN and the page's FLYDIY_PACE.dilation null, not the 1.000
+//     the w17 page leg on the 1060 read at 18 % of real time
 // Recorded: the superseded readies the flight refused (sim_link st.staleReady) - the race this gate is about.
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os');
@@ -74,6 +85,17 @@ async function child() {
   await P.settleWorkers(); read('start'); R.t0 = s.t; R.cg0 = s.cgPos();
   for (let k = 1; k <= 6; k++) { await P.frames(Math.round(FRAMES / 6)); await P.settleWorkers(); read('f' + Math.round(k * FRAMES / 6)); }
   const SW = W.FLYDIY_SIMW;
+  // 6 STAND-PROBE (WS-768 part 1): the worker's probe asked { stand: true } answers its counts; asked without it, nothing (off by default)
+  if (SW && !RACE) {
+    const ask = async opts => { SW.probe([], 0, 'stand', opts); await P.settleWorkers(); await P.frames(2); await P.settleWorkers(); const m = SW.state().probe; return m && m.facts ? { got: true, stand: m.facts.stand, split: m.facts.split } : { got: false }; };
+    R.standOn = await ask({ stand: true }); R.standOff = await ask(undefined);
+    // 7 STEP-SPLIT: on, 120 frames, read, off, then unasked
+    R.splitOn = await ask({ split: 'on' }); await P.frames(120); await P.settleWorkers();
+    R.splitRead = await ask({ split: 'read' }); R.splitOff = await ask({ split: 'off' }); R.splitAfter = await ask(undefined);
+    // 8 WS-821: the rig's clock (this page is one: navigator.webdriver, the worker in lockstep) gives no dilation - NaN from the worker's
+    // snapshot, null from the page's pace (it read 1.000, taken for 100 % physics)
+    { const p = SW.perf(), PC = W.FLYDIY_PACE; R.dil = { worker: String(p.dil), live: p.live, page: PC ? String(PC.dilation) : 'no FLYDIY_PACE', legacy: PC ? PC.state().legacy : null, mode: SW.state().mode }; }
+  }
   if (SW) { const t = SW.state(); R.simw = { phase: t.phase, reason: t.reason, live: t.flight && t.flight.live, inline: t.flight && t.flight.inline, flights: t.flights, strays: t.strays, staleReady: t.staleReady || 0, dead: t.dead }; }
   R.errors = P.errors.filter(e => !/impostor bake/.test(e)).slice(0, 20);
   fs.writeFileSync(out, JSON.stringify(R));
@@ -96,6 +118,7 @@ function main() {
     console.log('== ' + (race ? 'THE RACE FORCED: the first init\'s ready held until a second flight began (Restart), then both released in order' : 'THE START AS THE USER FLIES IT'));
     report(run(race), race);
   }
+  standMutant();
   console.log('GATE SIMWORKER-FLOAT: ' + (fails ? 'FAIL' : 'PASS'));
   process.exit(fails ? 1 : 0);
 }
@@ -114,7 +137,40 @@ function report(R, race) {
   console.log('  (superseded readies refused: ' + (S.staleReady || 0) + '; flights begun: ' + S.flights + ')');
   if (race) v(R.held > R.heldBefore && R.flightsAfter > R.flightsBefore && (S.staleReady || 0) >= 1,
     '5 RACE: the crossing happened and the stale ready was refused - ' + R.held + ' messages held over ' + R.flightsBefore + ' -> ' + R.flightsAfter + ' flights, ' + (S.staleReady || 0) + ' refused (>= 1)');
+  if (!race) {
+    const A = R.standOn && R.standOn.stand, B = R.standOff;
+    v(!!(A && A.steps > 0 && typeof A.obstN === 'number' && A.dmg && typeof A.dmg.armedN === 'number' && A.memo && Array.isArray(A.obstacles)),
+      '6a STAND-PROBE: the worker\'s probe with { stand: true } answers its counts - ' + (A ? 'steps ' + A.steps + ', obstN ' + A.obstN + ', armedN ' + (A.dmg && A.dmg.armedN) + ', ' + (A.obstacles || []).length + ' obstacles within 25 m (' + (A.obstacles || []).map(o => o.tag + ' ' + o.d + ' m').slice(0, 4).join(', ') + '), trunks ' + A.trunks25 : JSON.stringify(R.standOn)));
+    v(!!(B && B.got && B.stand === null), '6b STAND-PROBE OFF BY DEFAULT: the probe without it answers stand ' + JSON.stringify(B && B.stand));
+    const SR = R.splitRead && R.splitRead.split, num = x => typeof x === 'number' && isFinite(x) && x >= 0;
+    v(!!(R.splitOn && R.splitOn.split && R.splitOn.split.on && SR && SR.n > 0 && ['due', 'pilot', 'sim', 'day'].every(k => num(SR[k])) && SR.sim > 0 && SR.snaps > 0 && num(SR.snap)),
+      '7a STEP-SPLIT: asked on, then read after 120 frames, the worker answers the step\'s parts - ' + (SR ? SR.n + ' steps, ms a step (median): commands ' + SR.due + ', pilot ' + SR.pilot + ', sim.step ' + SR.sim + ', day ' + SR.day + '; snapshot ' + SR.snap + ' over ' + SR.snaps : JSON.stringify(R.splitRead)));
+    v(!!(B && B.split === null && R.splitOff && R.splitOff.split && R.splitOff.split.on === false && R.splitAfter && R.splitAfter.got && R.splitAfter.split === null),
+      '7b STEP-SPLIT OFF BY DEFAULT: unasked split ' + JSON.stringify(B && B.split) + ', asked off ' + JSON.stringify(R.splitOff && R.splitOff.split) + ', then unasked ' + JSON.stringify(R.splitAfter && R.splitAfter.split));
+    const DL = R.dil;
+    v(!!(DL && DL.legacy === true && DL.mode === 'lockstep' && DL.live && DL.worker === 'NaN' && DL.page === 'null'), '8 WS-821 NO DILATION ON A RIG CLOCK: legacy ' + (DL && DL.legacy) + ', the worker ' + (DL && DL.mode) + ' (live ' + (DL && DL.live) + '): its dil ' + (DL && DL.worker) + ', the page\'s ' + (DL && DL.page) + ' (NaN / null wanted: it read 1.000)');
+  }
   if (R.errors.length) console.log('  page errors: ' + R.errors.slice(0, 5).join(' | '));
+}
+// 6c THE MUTANT (A0 28 Dec): sim_host.js with the counter ON BY DEFAULT (its opts.stand guard taken out) must answer a probe asked
+// without it - the condition 6b reads is the one this source holds. In node, the file's own simHostProbe, a bare world and host.
+function standMutant() {
+  const Module = require('module');
+  const file = path.join(ROOT, 'src', 'viewer', 'sim_host.js'), src = fs.readFileSync(file, 'utf8');
+  const G = 'stand: opts && opts.stand && H && H.sim ? simHostStand(world, H) : null,';
+  const load = text => { const m = new Module(file, null); m.filename = file; m.paths = Module._nodeModulePaths(path.dirname(file)); m._compile(text, file); return m.exports.simHostProbe; };
+  const H = { sim: { out: { obstN: 0, tkPairs: 0 }, p: [0, 0, 0], ctl: {} }, steps: 1, started: true }, W0 = {};
+  if (!src.includes(G)) { v(false, '6c STAND-PROBE MUTANT: the guard line is not in sim_host.js (' + G + ')'); return; }
+  const live = load(src), mut = load(src.replace(G, 'stand: H && H.sim ? simHostStand(world, H) : null,'));
+  const a = live(W0, [], 0, H, undefined).stand, b = live(W0, [], 0, H, { stand: true }).stand, c = mut(W0, [], 0, H, undefined).stand;
+  v(a === null && !!b && !!c, '6c STAND-PROBE MUTANT: this source answers stand ' + (a === null ? 'null' : 'SET') + ' unasked and ' + (b ? 'its counts' : 'NOTHING') + ' asked; on by default it answers ' + (c ? 'its counts unasked - 6b would be red' : 'NOTHING (the mutant is not live)'));
+  // 7c: the split's guard taken out
+  const GS = 'split: opts && opts.split && H ? simHostSplit(H, opts.split) : null,';
+  if (!src.includes(GS)) { v(false, '7c STEP-SPLIT MUTANT: the guard line is not in sim_host.js (' + GS + ')'); return; }
+  const mutS = load(src.replace(GS, 'split: H ? simHostSplit(H, opts && opts.split) : null,'));
+  const H2 = { sim: H.sim, steps: 1, started: true, split: null }, sa = live(W0, [], 0, H2, undefined).split, hostA = H2.split;
+  const sb = live(W0, [], 0, H2, { split: 'on' }).split, sc = mutS(W0, [], 0, { sim: H.sim, steps: 1, started: true, split: null }, undefined).split;
+  v(sa === null && hostA === null && !!(sb && sb.on) && sc !== null, '7c STEP-SPLIT MUTANT: this source answers split ' + JSON.stringify(sa) + ' unasked (the host\'s tally ' + JSON.stringify(hostA) + ') and ' + JSON.stringify(sb) + ' asked on; with its guard out it answers ' + (sc !== null ? JSON.stringify(sc).slice(0, 60) + ' unasked - 7b would be red' : 'null (the mutant is not live)'));
 }
 
 if (argv.includes('--child')) child().catch(e => { console.error(e && e.stack || e); process.exit(3); });

@@ -24998,7 +24998,9 @@
       // less (0.75 - acc x 60) of a step - 0.75 of a step behind the wall clock, every frame alike. 1 (the newest step,
       // nothing drawn between) under the old clock: a rig, the harness
       get alpha() { return P.legacy ? 1 : Math.max(0, Math.min(1, P.acc * 60 + 0.25)); },
-      get dilation() { const w = wk(); if (w) return w.dil; return P.wallW > 0.2 ? P.simW / P.wallW : 1; },   // the sim's seconds over the wall's, the last second (G612)
+      // WS-821 (A0 29 Dec): NULL on the rig's legacy clock (one step a frame, nothing measured against the wall) and for a worker that
+      // says NaN (its clock never ran) - it read 1.000 there, taken for 100 % physics
+      get dilation() { const w = wk(); if (w) return Number.isNaN(w.dil) ? null : w.dil; if (P.legacy) return null; return P.wallW > 0.2 ? P.simW / P.wallW : 1; },   // the sim's seconds over the wall's, the last second (G612)
       budgetMs: () => 1000 / (capOf() || 60),
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
