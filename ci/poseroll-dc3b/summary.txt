@@ -5,3 +5,8 @@ DC3 (n 12) exit 0 08:49:56
 n12.json
 summary.txt
 -- push now (the DC-3 is the urgent half), then go on
+N50_128 exit 0 09:03:43
+n128.json
+n50.json
+summary.txt
+DONE poseroll-dc3b 2026-12-29T09:03:43Z
