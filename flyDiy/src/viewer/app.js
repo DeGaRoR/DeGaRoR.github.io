@@ -20638,6 +20638,12 @@
   let hudIasGs = null;   // G1016: which speed the readout shows (null: not written yet)
   function hud() {
     { const DM = driveOn(); if (DM) { DM.hud(); return; } }   // TOW-LAUNCH: the card says the car's numbers
+    // WS-823 (A0 29 Dec, a weak phone's garage at 3-4 pictures a second): THE GARAGE WRITES NO FLIGHT READOUT. #ui is only
+    // visibility:hidden in the shed (editor.css: the minimap keeps its box), so every readout written there (~70 a second: the
+    // airspeed, altitude, VS texts, the gear, the skip button, the hands) dirtied the whole page's layout ten times a second for
+    // nobody. In the garage only what a player can see is kept: the open flyout's live rows (the graphics flyout's frame rate,
+    // which the phone's rail opens in the garage). The first tick out of the garage writes them all (10 Hz). GATE HUDQUIET
+    if (inGarage) { if (instOn) hudFly(sim.out); return; }
     towHud();                                                  // (and the glider's tow, its words on the notice plate)
     parkHud();                                                 // PARK-TAG: the parking brake, said while it is set
     twHud();                                                   // DC3-HAND: the lockable tail wheel's words, by hand on the ground
@@ -20715,6 +20721,10 @@
     if (instOn.de && R.de) R.de.textContent = sgn(c.de);
     if (instOn.da && R.da) R.da.textContent = sgn(c.da);
     if (instOn.dr && R.dr) R.dr.textContent = sgn(-c.dr);   // shown as the pedal
+    hudFly(o);
+  }
+  // the open flyout's live rows (hud's, and the garage's alone: WS-823)
+  function hudFly(o) {
     // the air's own numbers, in the flyout that is about the air (G72's OAT
     // and density altitude, which were two of the twelve cells)
     // G760: on the SECTIONS built in the open flyout (flShown), not on the flyout's name - the air heads the weather

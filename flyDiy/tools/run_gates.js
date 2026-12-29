@@ -373,6 +373,8 @@ const GATES = [
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
   // WS-823 (A0 29 Dec, a weak phone's garage at 3-4 fps): no blur behind the buttons on the two lightest presets and the phone; ?pblur=0/1 the A/B switch
   { id: 'PBLUR', file: '_pblur_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, wall: 900 },
+  // WS-823 (A0 29 Dec, a weak phone's garage at 3-4 fps): the garage writes no flight readout (hud() returns there, the open flyout's rows kept); flight writes them again
+  { id: 'HUDQUIET', file: '_hudquiet_check.js', argv: ['--selftest'], tier: 'full', timeout: 7200_000, weight: 2, wall: 2400 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
