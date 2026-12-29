@@ -104,14 +104,17 @@ for (const [h, n] of [[0.08, 30], [0.1, 20], [0.17, 20]]) { const r = compare(h,
   if (j < 0) verdict(false, 'the drying spread: gdDryStart ... gdFrame not found in app.js');
   else {
     const page = new Function('GROUND_DEPOSIT', 'GDX', src.slice(i, j) + '\nreturn { start: gdDryStart, step: gdDryStep };');
-    const run = (sq) => {
+    // (the control dries 120 s, not 5: at 5 s the factor is 0.984 (tDry 300) and its square moves a byte only where the wetness
+    // passes ~0.25 (55 cells at W3, 29 Dec); at 120 s (0.67) a wrong factor is several bytes off on every wet cell - the bar of 100
+    // is then a tenth of the wet cells the first verdict asks for)
+    const run = (sq, dt = 5) => {
       const A = plane(0.08), cells = []; for (let c = 0; c < A.N; c++) if (A.occ[c] === 1) cells.push(c);
       const d = hits(A, cells, 3000, true), B = twin(A), fa = new Uint8Array(A.N * 2), ba = new Uint8Array(A.N * 4), fb = new Uint8Array(A.N * 2), bb = new Uint8Array(A.N * 4);
       GD.smooth(A, null); GD.smooth(B, null); bytesNew(B, bb, fb, 0, B.nz - 1);
-      GD.wash(A, 5, 0, null); GD.smooth(A, null); bytesNew(A, ba, fa, 0, A.nz - 1);                     // (as it was: everything again)
+      GD.wash(A, dt, 0, null); GD.smooth(A, null); bytesNew(A, ba, fa, 0, A.nz - 1);                     // (as it was: everything again)
       const v0 = B.ver, d0 = B.dirty.join(), mud0 = B.cov.slice(), dust0 = [], ups = [];
       for (let c = 0; c < B.N; c++) dust0.push(B.cov2[c * 2]);
-      const dry = GD.wash(B, 5, 0, null, true);
+      const dry = GD.wash(B, dt, 0, null, true);
       const GDX = { G: B, lit: d.slice(), bFw: fb, tFw: { set needsUpdate(x) { ups.push(P.GDX.dry ? 'mid' : 'end'); } }, dry: null }, P = page(GD, GDX); P.GDX = GDX;
       P.start(sq ? dry * dry : dry); let steps = 0; while (GDX.dry && steps < 10000) { P.step(0); steps++; }
       let dw = 0, db = 0, dbig = 0, live = 0;
@@ -120,11 +123,11 @@ for (const [h, n] of [[0.08, 30], [0.1, 20], [0.17, 20]]) { const r = compare(h,
       const other = differ(mud0, B.cov) + B.cov2.reduce((n, x, k) => n + (k % 2 === 0 && x !== dust0[k / 2] ? 1 : 0), 0) + differ(fa.filter((x, k) => k % 2 === 0), fb.filter((x, k) => k % 2 === 0));
       return { dry, dw, db, dbig, live, other, steps, ups, ver: B.ver === v0 && B.dirty.join() === d0, layers: Math.min(B.nz - 1, d[5] + 2) - Math.max(0, d[2] - 2) + 1 };
     };
-    const r = run(false), c = run(true);
+    const r = run(false), c = run(true, 120);
     verdict(r.dry > 0 && r.dry < 1 && r.live > 1000 && r.dw < 1e-6 && r.dbig === 0 && r.other === 0 && r.ver,
       'the drying spread: ' + r.live + ' wet cells, the wetness within ' + r.dw.toExponential(1) + ' of the full smooth, ' + r.db + ' bytes a step off (rounding), ' + r.dbig + ' more; the mud, the dust film and ver untouched');
     verdict(r.steps === r.layers && r.ups.length === 1 && r.ups[0] === 'end', 'the drying spread: ' + r.steps + ' steps for ' + r.layers + ' layers at a budget of 0 ms, the wetness texture sent ' + r.ups.join(', '));
-    verdict(c.dbig > 100 && c.dw > 1e-3, 'the control, the factor squared: ' + c.dbig + ' bytes more than a step off - the comparison does see it');
+    verdict(c.dbig > 100 && c.dw > 1e-3, 'the control, the factor squared (a 120-s drying): ' + c.dbig + ' bytes more than a step off of ' + c.live + ' wet cells - the comparison does see it');
   }
 }
 console.log('GATE DEPOSITCOST: ' + (fails ? 'FAIL (' + fails + ')' : 'PASS'));

@@ -10120,7 +10120,8 @@
       if (performance.now() - t0 > ms) break;
     }
     J.ms += performance.now() - t0; J.n++;
-    if (J.k > J.k1) { GDX.tFw.needsUpdate = true; GDX.msDry = J.ms; GDX.nDry = J.n; GDX.dry = null; }
+    // (the spread is over BEFORE the texture is marked: whoever reads the mark sees a finished drying, never a half one - GATE DEPOSITCOST row 4)
+    if (J.k > J.k1) { GDX.dry = null; GDX.msDry = J.ms; GDX.nDry = J.n; GDX.tFw.needsUpdate = true; }
   }
   function gdFrame(dt) {
     const U = gdU();
