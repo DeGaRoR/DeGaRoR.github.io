@@ -1,1 +1,10 @@
 == CARD master/dc3 /workspace/wt/fd7/flyDiy/builds/candidates/dc3_2026-10.json
+RES B.ms (buildGen alone) [175.2,77.9,79.8]
+RES X.ms (export + preview) [24.1,20.8,14.3]
+RES M.ms (buildGen + makeSim + reset) [82.2,74.4,79.4]
+RES pre.stat {"floor":null,"T":{"makeSim":[63.92033699993044,21],"buildGen":[552.6802029996179,6],"export":[56.59733600006439,3],"preview":[2.1995940001215786,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl false
+RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [6.084845,3.962069,2.908373]
+RES G.stat {"floor":null,"T":{"makeSim":[375.20233600074425,79],"buildGen":[999.1720719998702,8],"export":[15.029297000030056,1],"preview":[0,0]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END

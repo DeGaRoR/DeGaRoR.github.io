@@ -1,0 +1,1 @@
+== CARD cure/c172 /workspace/wt/fd7/flyDiy/builds/cessna172r_2026-12-26.json
