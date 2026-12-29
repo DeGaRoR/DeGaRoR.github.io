@@ -1,1 +1,7 @@
-RUNNING c1delta-g 06:06:15
+RUNNING c1delta-g
+JOB c1delta-g
+HEAD 753ac74b15975c717b6817bafa57f7415c0085aa
+node v22.23.5 nproc 4 start 2026-12-29T06:06:18Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
