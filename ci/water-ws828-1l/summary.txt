@@ -1,0 +1,1 @@
+RUNNING water-ws828-1l (started 09:23:31): claude/ci/water-ws828-1l 1c50e5b5a, bash ci/water-ws828-1l/run.sh "/workspace/wt-job-water-ws828-1l/out-water-ws828-1l" as written, from the repo root, alone (one lane); out-water-ws828-1l/ copied to ci/water-ws828-1l-out/ (PNGs and JSONs included) and pushed after every gate
