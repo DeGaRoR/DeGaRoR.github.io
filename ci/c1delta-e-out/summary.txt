@@ -1,7 +1,8 @@
-RUNNING c1delta-e
+DONE (reds: read against master d33acdc92a's base) c1delta-e
 JOB c1delta-e
 HEAD b0c06f9f49d1f2edd72923ace7cfa7b242f3bfad
 node v22.24.0 nproc 4 start 2026-12-29T06:58:06Z
+end 2026-12-29T07:50:49Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -22,4 +23,9 @@ LODS | exit 0 | 38 s | GATE LODS: 842 rows over 142 buildings; roof >= 0.9, leak
 HANGAR | exit 0 | 1 s | GATE HANGAR: PASS;
 FOLDWRITTEN | exit 0 | 0 s | GATE FOLDWRITTEN: PASS;
 COVERGROW | exit 0 | 406 s | GATE COVERGROW: PASS;
+BLDLIGHT | exit 0 | 6 s | GATE BLDLIGHT: PASS;
+DRIVETRAFFIC | exit 0 | 2 s | GATE DRIVETRAFFIC: PASS;
+HWCOV | exit 0 | 0 s | GATE HWCOV: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
