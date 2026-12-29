@@ -1,0 +1,6 @@
+job c1delta-i (from * A0 REDS; WORKER-8, node only, own container, no helper)
+start 2026-12-29T08:52:11Z; ref claude/ci/c1delta-i 2fc769373cb1bb92c90cca594084abc53fa8d76d; HEAD 2fc769373cb1bb92c90cca594084abc53fa8d76d; master fetched 4d5ce1961a; nproc 4; node v22.24.0
+cmd (worktree root): bash ci/c1delta-i/run.sh "$PWD/out-c1delta-i"
+on b655783814; TOW, 3 shards one at a time (up to 90 min); build never committed
+W8: savecyc-1-6 FROZEN (SIGSTOP, no CPU; its census ~7.3 GB resident) the whole time; this job runs at oom_score_adj 1000 (the kernel's first pick if memory runs out; results unaffected)
+W8 note: TOW runs whole as listed (its 3 shards one at a time, shardAlone, by run_gates itself); its PERF row compares two timings in the same process (with the line vs without: b < 1.5 a + 0.3 ms) - a relative timing, not an absolute wall-clock limit, so it was not skipped; read a PERF red as box-dependent
