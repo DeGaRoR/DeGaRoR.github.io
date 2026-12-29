@@ -18,5 +18,6 @@ TAILWHEEL | exit 1 | 1448 s | GATE TAILWHEEL: FAIL (1);
 WILGAGEAR | exit 0 | 232 s | GATE WILGAGEAR: PASS;
 GEAR | exit 0 | 1 s | GATE GEAR: PASS;
 RETRACT | exit 0 | 814 s | GATE RETRACT: PASS;
+FLEX | exit 0 | 618 s | GATE FLEX: PASS;
 == FAIL rows, word for word
 TAILWHEEL |   FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
