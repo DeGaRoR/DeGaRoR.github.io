@@ -374,6 +374,11 @@ const GATES = [
   // MOBILE-LOOP 3 (WS-086 + WS-096): the phone's one-page trip (?phtrip=1) - the garage page on the test field, two Tests
   // and two ways back in the page, nothing reloaded; the default (reload) trip unchanged
   { id: 'PHONETRIP', file: '_phonetrip_check.js', tier: 'core', wall: 900 },
+  // WS-822 (A0 29 Dec, a weak phone went to sleep in the garage): the screen kept on, on phones and tablets - held in the garage, Lab and
+  // flight, let go behind / in the menu / after the garage's idle minutes, taken again on a touch, nothing when refused, never on a desktop
+  { id: 'WAKELOCK', file: '_wakelock_check.js', argv: ['--selftest'], tier: 'full', timeout: 7200_000, weight: 2, wall: 3600 },
+  // WS-827 / WS-833 (the user's iPhone 16e 29 Dec: the top under the address bar in flight, the main menu cut at the top): the page never scrolls (pinned back with no field focused, and when the keyboard goes); the menu's card centred by its own margins - its top reachable at 320x532 and 240x399
+  { id: 'PAGEPIN', file: '_pagepin_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, wall: 600 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets

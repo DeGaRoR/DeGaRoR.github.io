@@ -285,8 +285,11 @@
   // ---- THE SCREENS ------------------------------------------------------------------------------------------------
   const BACKDROP = 'image-1793954989710_1';   // the float plane under the northern lights, the user's pick 29 Nov (media/tex/shots, shots_pack.json row 0)
   const CSS = `
-#welcome { position:fixed; inset:0; z-index:90; display:flex; align-items:center; justify-content:center; padding:16px; overflow:auto;
+#welcome { position:fixed; inset:0; z-index:90; display:flex; padding:16px; overflow:auto;
   background:#1a1815 center / cover no-repeat; color:#f4efe6; font:400 14px/1.45 'IBM Plex Sans', ui-sans-serif, system-ui, sans-serif; }
+/* WS-833 (the user, an iPhone 16e: the main menu cut at the top, half a button, no scrolling to it): centred by its own auto margins,
+   not by the box's align-items: a card taller than the screen then starts at the top and scrolls, never above the scroll origin */
+#welcome > * { margin:auto; flex-shrink:0; }
 #welcome .wcard { width:min(520px, 100%); background:rgba(26,24,21,.86); border:1px solid rgba(255,255,255,.10); border-radius:10px;
   padding:22px 24px 20px; box-shadow:0 10px 40px rgba(0,0,0,.4); }
 #welcome .wbrand { font-size:11px; font-weight:600; letter-spacing:.18em; text-transform:uppercase; color:#97907f; }
@@ -810,8 +813,10 @@
     try { if (W.FLYDIY_UI_HOLD) W.FLYDIY_UI_HOLD(true); } catch (e) {}
   };
   // the reload keeps the aeroplane on the bench, saved or not (garage.js's autosave, written now: the Update pill's own door)
-  const reloadGame = preset => {
+  const reloadGame = (preset, again) => {
     try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    if (again) { try { W.PROFILE.flyAgain(); } catch (e) {} }   // WS-824: the test flight's intent stored again (profile.js)
+    try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {}   // the game's own reload: no "leave site?" (WS-831)
     if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
     W.location.reload();
   };
@@ -828,12 +833,17 @@
     const g = (W.GFX && W.GFX.get && W.GFX.get()) || {}, at = ORDER.indexOf(ORDER.indexOf(g.preset) >= 0 ? g.preset : g.build), lighter = at > 0 ? ORDER[at - 1] : null;
     card.appendChild(el('h1', null, 'The graphics card stopped drawing'));
     card.appendChild(el('p', null, 'The browser took the graphics card away from the game. This can happen when its memory runs out. The world cannot be drawn any more: reload the game to go on.'));
-    card.appendChild(el('p', null, inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
+    // WS-824 (A0 29 Dec, a weak phone lost its graphics in a test flight): a phone's test flight offers to fly again - the reload
+    // comes back on the test field with the same aeroplane (the working build, saved), the flight from its start: no resume
+    let again = false; try { again = !!(W.PROFILE && W.PROFILE.flight && W.PROFILE.flyAgain); } catch (e) {}
+    card.appendChild(el('p', null, again ? 'Your aeroplane and your progress are saved. This flight ends here. Reload and fly again.'
+      : inFlight() && !loading() ? 'Your aeroplane and your progress are saved. This flight is not: it ends here.' : 'Your aeroplane and your progress are saved.'));
     if (again2 && lighter) card.appendChild(el('p', null, 'It happened again soon after a reload. Lighter graphics (' + (LABEL[lighter] || lighter) + ') use less of the card’s memory.'));
     const foot = el('div', 'wfoot');
     foot.style.flexWrap = 'wrap';   // each button's words on one line; a narrow screen puts the link under the button
-    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.style.whiteSpace = 'nowrap'; b.onclick = () => reloadGame(preset); foot.appendChild(b); return b; };
-    const main = again2 && lighter ? button('wplay', 'Reload on lighter graphics', lighter) : button('wplay', 'Reload the game', null);
+    const button = (cls, text, preset) => { const b = el('button', cls, text); b.type = 'button'; b.style.whiteSpace = 'nowrap'; b.onclick = () => reloadGame(preset, again); foot.appendChild(b); return b; };
+    const main = again2 && lighter ? button('wplay', again ? 'Fly again on lighter graphics' : 'Reload on lighter graphics', lighter) : button('wplay', again ? 'Reload and fly again' : 'Reload the game', null);
+    main.id = 'glReload';
     if (lighter) { if (again2) button('wlink', 'reload as it is', null); else button('wlink', 'reload on lighter graphics', lighter); }
     // the flight log of this session, now: the message covers the bug button. It is in the browser's store too (written at the
     // loss): after the reload the graphics panel's "flight log", "previous session" saves the same one
@@ -870,6 +880,38 @@
       if (!isGameCanvas(e.target) || !glComesBack()) return;   // GL-LOSS: the world is not whole again, the message stays
       const o = W.document.getElementById('welcome'); if (o && /stopped drawing/.test(o.textContent)) o.remove();
     }, true);
+  }
+  // WS-827 / WS-833 (the user, an iPhone 16e, Chrome on iOS: in flight the top cut down to the autopilot steps, under the address
+  // bar, and no swipe or pinch brought it back; the main menu cut at the top): THE PAGE NEVER SCROLLS. html / body are 100 % and
+  // overflow:hidden, and every surface is a touch-action:none canvas - but a field taking the keyboard (the bug note) lets iOS
+  // scroll the document to show it, and it may stay scrolled when the keyboard goes: the top under the bar, the fixed overlays
+  // moved with it, and nothing a player can swipe brings it back. The page goes back to the top whenever it scrolls with no field
+  // focused, and when a field lets the keyboard go (twice: the keyboard's own close animation). W.FLYDIY_PIN() = { n, last }
+  // for the flight log's header (flight_recorder.js) and GATE PAGEPIN
+  { const PIN = { n: 0, last: null };
+    const isField = e => !!(e && (e.tagName === 'TEXTAREA' || e.tagName === 'SELECT' || e.isContentEditable ||
+      (e.tagName === 'INPUT' && !/^(range|checkbox|radio|button|submit|reset|color|file|image|hidden)$/i.test(e.type || ''))));
+    const pin = () => {
+      try {
+        const D = W.document; if (!D || isField(D.activeElement)) return;
+        const se = D.scrollingElement || D.documentElement, y = W.scrollY || W.pageYOffset || (se && se.scrollTop) || 0, x = W.scrollX || W.pageXOffset || 0;
+        if (!y && !x) return;
+        PIN.n++; PIN.last = { y: Math.round(y), x: Math.round(x), t: Math.round(W.performance ? W.performance.now() : 0) };
+        if (W.scrollTo) W.scrollTo(0, 0);
+        if (se) { se.scrollTop = 0; se.scrollLeft = 0; } if (D.body) { D.body.scrollTop = 0; D.body.scrollLeft = 0; }
+      } catch (e) {}
+    };
+    // phones and touch screens alone (A0 29 Dec, the freeze: the desktop's page untouched) - a phone or tablet's browser, a coarse
+    // pointer with touch, or the phone's profile asked by the address
+    const touch = (() => { try { const n = W.navigator || {}, q = (W.location && W.location.search) || '';
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(n.userAgent || '') || /[?&]profile=phone(&|$)/.test(q)
+        || (n.maxTouchPoints > 0 && !!W.matchMedia && W.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })();
+    W.FLYDIY_PIN = () => ({ n: PIN.n, last: PIN.last, on: touch });
+    if (touch && W.addEventListener) {
+      W.addEventListener('scroll', pin, { passive: true });
+      W.addEventListener('focusout', () => { if (W.setTimeout) { W.setTimeout(pin, 60); W.setTimeout(pin, 400); } }, true);
+      try { if (W.visualViewport && W.visualViewport.addEventListener) W.visualViewport.addEventListener('resize', () => { if (W.setTimeout) W.setTimeout(pin, 60); }); } catch (e) {}
+    }
   }
   // G2210: THE MODE, decided before anything else can fail: a rig, localhost and ?mode= know it now, the menu later
   const host = W.location && W.location.hostname;

@@ -18728,6 +18728,11 @@
   // message) is raced with a quarter second - a wake that never comes (an answer already in, an entry the page builds
   // itself at the head) costs a look again, not the step: 'settle' hung on one to the screen's 20-30 s watchdog
   const workerNap = p => Promise.race([p, new Promise(r => setTimeout(r, 250))]);
+  // THE SETTLE BOUND, one place (WS-790, REDS 28 Dec): worldAtRest ends at rest, or at SETTLE_BOUND.updates updates, or past
+  // SETTLE_BOUND.ms - read by GATE BOOTLIFT's hard row, whose last resort (5 x its timeout) must lie past it, so the bound's growth
+  // moves the row in plain sight. The values are the rule as it was (1 500 updates, 45 s)
+  const SETTLE_BOUND = Object.freeze({ updates: 1500, ms: 45000 });
+  if (typeof window !== 'undefined') window.FLYDIY_SETTLE_BOUND = SETTLE_BOUND;
   function worldAtRest() {
     if (!WF || !WF.worldUpdate || typeof renderer.compileAsync !== 'function') return;
     const a = inGarage ? standAnchor() : sim.cgPos(); if (!a) return;
@@ -18773,17 +18778,17 @@
         if (keep) camera.position.set(a[0] + 16, a[1] + 6, a[2] + 16);
         const SLms = gfSliceMs();   // (40 ms, or the garage's budget behind a live garage-first run)
         SL.until = t0 + SLms; window.FLYDIY_SLICE = SL;
-        try { while (performance.now() - t0 < SLms && n < 1500) { WF.worldUpdate(cg); n++; } }
-        catch (e) { console.warn('world settle:', e && e.message); n = 1500; }
+        try { while (performance.now() - t0 < SLms && n < SETTLE_BOUND.updates) { WF.worldUpdate(cg); n++; } }
+        catch (e) { console.warn('world settle:', e && e.message); n = SETTLE_BOUND.updates; }
         finally { window.FLYDIY_SLICE = null; if (keep) camera.position.copy(keep); }
         geoFlush();   // G1230
         ledger();
         if (SETTLE_NEAR) { if (nearOwed() === 0) still++; else still = 0; }
         else if (idle()) { const c = count(); if (c === last) still++; else { still = 0; last = c; LG.held.count = (LG.held.count || 0) + 1; LG.last.count = [n, Math.round(performance.now() - t00)]; } } else still = 0;
-        const done = still >= 3 || n >= 1500 || performance.now() - t00 > 45000;
+        const done = still >= 3 || n >= SETTLE_BOUND.updates || performance.now() - t00 > SETTLE_BOUND.ms;
         BOOT.phase('settle', 'the world settling round the stand' + (ST ? ' · ' + (ST.near || 0) + ' to build' : ''), done ? 1 : Math.min(0.95, n / 600));
         if (done) { if (typeof window !== 'undefined') window.FLYDIY_WORLD_SETTLE = { n, ms: Math.round(performance.now() - t00), rest: still >= 3, near: ST ? ST.near : null, fill: WF.ringStat ? WF.ringStat() : null,
-            why: still >= 3 ? 'rest' : n >= 1500 ? 'cap 1500 updates' : '45 s', rule: SETTLE_NEAR ? 'near' : 'all', looks: LG.looks, naps: LG.naps, held: LG.held, last: LG.last, end: LG.end };   // (PERF-WORLDBUILD: the ledger)
+            why: still >= 3 ? 'rest' : n >= SETTLE_BOUND.updates ? 'cap ' + SETTLE_BOUND.updates + ' updates' : Math.round(SETTLE_BOUND.ms / 1000) + ' s', rule: SETTLE_NEAR ? 'near' : 'all', looks: LG.looks, naps: LG.naps, held: LG.held, last: LG.last, end: LG.end };   // (PERF-WORLDBUILD: the ledger)
           if (PK && PK.whenIdle) PK.whenIdle().then(() => { if (inGarage) PK.async = false; res(); }); else res(); }
         else setTimeout(tick, 0);
       };
@@ -23904,6 +23909,7 @@
   function gmMainMenu() {
     try { if (window.PROFILE && window.PROFILE.tripEnd) window.PROFILE.tripEnd(); } catch (e) {}   // LAB-TRIP: pressed on the Lab's flight page, the menu is what was asked
     try { if (window.UPDATE_NOW && window.UPDATE_NOW.saveAll) window.UPDATE_NOW.saveAll(); } catch (e) {}
+    try { if (window.BACK_GUARD && window.BACK_GUARD.release) window.BACK_GUARD.release(); } catch (e) {}   // WS-831: the game's own load asks nothing
     try {
       const u = new URL(window.location.href);
       for (const k of ['mode', 'career', 'welcome', 'v']) u.searchParams.delete(k);
@@ -24018,7 +24024,43 @@
       if (gmHeld && !inGarage) gmHold(false);
       gmHeld = false;
     }
+    try { wakeSync(); } catch (e) {}   // WS-822: the menu lets the screen sleep, closing it keeps it on again (try: a menu touched before the wake block ran)
   }
+  // WS-822 (A0 29 Dec, a weak phone's log: "the phone was going into sleep mode" in the garage): THE SCREEN KEPT ON. A phone or a
+  // tablet holds a screen wake lock (navigator.wakeLock) while the game is in front - the garage, the Lab, the flight - and lets
+  // it go in the pause menu and after IDLE minutes without a touch or a key in the garage (a garage left on the table sleeps as
+  // the phone would); a touch takes it again. The browser drops the lock when the page goes behind: taken again on
+  // visibilitychange. A browser that has none, or refuses (no secure context, battery saver): nothing happens, no message.
+  // window.FLYDIY_WAKE() says { held, want, refused, idleS } for the rigs and GATE WAKELOCK
+  const WAKE = { lock: null, asking: false, refused: null, last: performance.now(), IDLE: Math.max(1000, +window.FLYDIY_WAKE_IDLE_MS || 5 * 60000),   // (the knob: GATE WAKELOCK's short minutes)
+    // the device: welcome.js's own phone / tablet test (WELCOME.env.mobile, mobileWhy - the one the phone profile comes from),
+    // never a second sniff here (GATE GFX: no device test outside welcome.js; REDS freeze-2). The device, not the profile:
+    // ?profile=phone on a computer holds no lock (GATE WAKELOCK row 6)
+    get device() { try { const E = window.WELCOME && window.WELCOME.env; return !!(E && E.mobile); } catch (e) { return false; } } };
+  function wakeWant() {
+    if (!WAKE.device || (typeof document !== 'undefined' && document.hidden)) return false;
+    if (gmPanel && !gmPanel.hidden) return false;
+    return !(inGarage && performance.now() - WAKE.last > WAKE.IDLE);
+  }
+  function wakeSync() {
+    const want = wakeWant();
+    if (want && !WAKE.lock && !WAKE.asking && typeof navigator !== 'undefined' && navigator.wakeLock && navigator.wakeLock.request) {
+      WAKE.asking = true;
+      Promise.resolve().then(() => navigator.wakeLock.request('screen')).then(l => {
+        WAKE.asking = false; WAKE.refused = null;
+        if (!wakeWant()) { try { l.release(); } catch (e) {} return; }   // (the menu opened, or the page went behind, while it was asked)
+        WAKE.lock = l; try { l.addEventListener('release', () => { if (WAKE.lock === l) WAKE.lock = null; }); } catch (e) {}
+      }, e => { WAKE.asking = false; WAKE.refused = String((e && e.name) || e); });   // asked again at the next touch or return
+    } else if (!want && WAKE.lock) { const l = WAKE.lock; WAKE.lock = null; try { l.release(); } catch (e) {} }
+  }
+  if (typeof document !== 'undefined' && document.addEventListener) {
+    document.addEventListener('visibilitychange', wakeSync);
+    const touch = () => { WAKE.last = performance.now(); if (!WAKE.lock) wakeSync(); };
+    for (const k of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(k, touch, { passive: true, capture: true });
+    setInterval(wakeSync, Math.min(30000, WAKE.IDLE / 2));   // (the garage's idle minutes are read here)
+    setTimeout(wakeSync, 0);
+  }
+  window.FLYDIY_WAKE = () => ({ held: !!WAKE.lock, want: wakeWant(), device: WAKE.device, refused: WAKE.refused, idleS: Math.round((performance.now() - WAKE.last) / 1000) });
   function gmAct(k) {
     if (k === 'graphics' && window.GFX && window.GFX.screen) return window.GFX.screen.open();
     if (k === 'resume') return gmOpen(false);
@@ -24152,6 +24194,7 @@
         const r = CAREER_DEV ? storyCheckpoint(playerLoad()) : { ok: false, why: 'not a career' };
         if (!r.ok) { console.warn('flyDiy (story): the skip did not apply - ' + r.why); return; }
         player = r.doc; playerSave();
+        try { if (window.BACK_GUARD && window.BACK_GUARD.release) window.BACK_GUARD.release(); } catch (e) {}   // WS-831
         try { location.reload(); } catch (e) {}
       } });
   } catch (e) { console.warn('flyDiy: the skip-tutorial row -', e && e.message); }
