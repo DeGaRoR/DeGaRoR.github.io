@@ -4,4 +4,7 @@ HEAD f2b6e8af6cc67b17f0714be639647d2d34f6bcb1
 node v22.23.5 nproc 4 start 2026-12-29T07:08:38Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TABBACK | exit 0 | 100 s | GATE TABBACK: PASS;
+GLLOSS | exit 0 | 1 s | GATE GLLOSS: PASS;
 == FAIL rows, word for word
