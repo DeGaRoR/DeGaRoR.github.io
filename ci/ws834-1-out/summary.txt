@@ -4,4 +4,10 @@ HEAD 81203f549d154c26ceb69fc82ad0d74ccea55a27
 node v22.23.5 nproc 4 start 2026-12-29T05:39:24Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+NEWPLANE | exit 1 | 61 s | GATE NEWPLANE: FAIL;
+STORY | exit 0 | 2 s | GATE STORY: PASS;
+STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
+UISMOKE | exit 1 | 10 s | GATE UISMOKE: FAIL;
 == FAIL rows, word for word
+NEWPLANE |   FAIL   the chooser never opens after a roll-out's run or once a build was made (NEWPLANE-LATE) - no late() guard
