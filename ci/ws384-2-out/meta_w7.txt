@@ -1,1 +1,2 @@
 job ws384-2 (* A0 REDS); ref 2095c4833efcb5208eaac629c6840baaa156316b (claude/ci/ws384-2); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws384-2/run.sh "$PWD/ci/ws384-2-out" (read first, node only); one lane; WORKER-7 start 2026-12-29T05:33:35Z
+run.sh rc 0 end 2026-12-29T06:15:56Z; HEAD after 2095c4833efcb5208eaac629c6840baaa156316b; tracked files changed after: 6; OOM kills during 0
