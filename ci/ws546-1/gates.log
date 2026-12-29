@@ -1,0 +1,80 @@
+=== PILOTCANFLY ===
+  roster:megan / c172w             -         -  land 216         -         -         -         -         -         -  land 216         -         -         -  land 216         -  land 216         -         -
+  (67.0 s)
+GATE PILOTCANFLY: PASS
+=== ALTIPORT ===
+the user's Cub: ok   HOME > tw_ski          715 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 1404.5 m / 742.5 m, clear 21.5 m (ground) | td sink -0.53 m/s, 15.6 m/s, run 0 m, off -0.1 m | fuel 26.7 L (301 s)
+  FAIL 2 the user's Cub HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 823.2 m MSL, 1404.5 m out (114.3 m over the strip's highest ground; the circuit 305 m))
+  doctored: ok   HOME > tw_ski          709 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 1199 m / 624.6 m, clear 21.2 m (ground) | td sink -0.43 m/s, 15.7 m/s, run 0 m, off 0 m | fuel 26.7 L (347 s)
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 756.2 m MSL (the strip 687..709 m); no flare-guard said | committed-unstable: unstabilised (slow 15.5 m/s for 18.3) but committed - landing it)
+  the metal Cessna: FAIL HOME > tw_ski          772 s | dep: turned 129.5 deg, roll 553.4 m in, lift-off 164.6 m | final 1641.6 m / 810.7 m, clear 18 m (ground) | td sink 2.38 m/s, 32.9 m/s, run 289 m, off 3.8 m | fuel 18.2 L | warnings go-around at 360.7 s; go-around at 549 s | FAULTS off-strip (the landing roll left tw_ski's box); prop-strike (the propeller struck (ground, t 757.1)) | phases TAXI>STOP>HOLD>ROLL>LIFTOFF>CLIMB>INBOUND>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>GOAROUND>CROSSWIND>DOWNWIND>BASE>FINAL>FLARE>ROLLOUT>STOPPED (466 s)
+    verdicts rotate-pull: the nose will not come up at 27.9 m/s on the stop - full back stick | vx-climb: ground ahead above the aeroplane — climbing at Vx 30.7 m/s until clear | slope-power: the elevator cannot hold the nose on the slope - power on to regain it | vref-raised: the elevator cannot hold 26.5 m/s at this power — flying the approach faster | slip: high on energy on the short final (+14.4 m at idle) — slipping it down | go-around: unstabilised approach at 70 m: 28 m off the centreline (attempt 1) | go-around: unstabilised approach at 75 m: 26 m off the centreline (attempt 2) | committed-unstable: unstabilised (27 m off the centreline) but committed - landing it
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":289,"sink":2.38,"V":32.9,"offCentre":3.8,"pastAim":26,"k":1,"three":false,"onStrip":true,"tdIn":36,"stopLeft":8}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 757.1))
+  FAIL 4 the metal Cessna HOME > tw_skib: the final begun at the field's circuit height (>= 946 m, over the strip's 709 m)  (FINAL at 850.8 m MSL, 1641.6 m out)
+  5 the Cub + 1 passenger (resort.01) (+80 kg flown, the law at +80): brake release 19 m below the top end, 2.5 m up after 152.2 m; the law 209 m (flat 246 m): measured ratio 0.618 vs altiK 0.85
+  5 the metal Cessna + 2 passengers + 40 kg (resort.05) (+184 kg flown, the law at +200): brake release 19 m below the top end, 2.5 m up after 295.1 m; the law 493 m (flat 580 m): measured ratio 0.509 vs altiK 0.85
+  6 the user's Cub HOME > w17: ok   HOME > w17            1081 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 338.6 m / 410.3 m, clear 44.4 m (ground) | td sink -0.09 m/s, 15.7 m/s, run 0 m, off -0.5 m | fuel 25.9 L (467 s)
+  6 the user's Cub HOME > w11: FAIL HOME > w11            1138 s | dep: turned 254.7 deg (U-turn), roll 200.5 m in, lift-off 105 m | final 335.7 m / 362.6 m, clear 10.6 m (ground) | td sink 0.57 m/s, 13.7 m/s, run 43 m, off -0.2 m | fuel 25.7 L | FAULTS obstacle (a node inside an obstacle on 8 steps (max 1 nodes)) | phases TAXI>STOP>HOLD>LINEUP>STOP>HOLD>LINEUP>STOP>HOLD>ROLL>LIFTOFF>CLIMB>ENROUTE>FINAL>FLARE>ROLLOUT>STOPPED (395 s)
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+GATE ALTIPORT: FAIL (6)
+(exit code 1)
+=== ONEWAYLAND ===
+  no way out on the record (the pilot chooses): xw_rough 0 back the way it came, 10 on ahead; w3 0 back the way it came, 10 on ahead; mn_strip 8 back the way it came, 2 on ahead; w12 10 back the way it came, 0 on ahead; w13 2 back the way it came, 8 on ahead; w14 6 back the way it came, 4 on ahead; w15 8 back the way it came, 2 on ahead; w23 8 back the way it came, 2 on ahead; w24 8 back the way it came, 2 on ahead
+  180 of 180 leave by the strip's own way out
+GATE ONEWAYLAND: PASS
+=== DESTTO ===
+ltd:cub: ok (283 s)
+  ltd:metal: ok (1113 s)
+  ltd:floats: ok (306 s)
+  air:cub: ok (66 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+=== FINALCLEAR ===
+finals into the ground: none | 7040 plans, 91 s
+GATE FINALCLEAR: PASS
+=== SKIS ===
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+=== APPRFLY ===
+.. 2 rufus_2026-10-18_certified.json w1: gave-up, 2 GA, past aim undefined m, sink undefined, gsWhy record
+  .. 3 cub_2026-09-20_corrected.json HOME: completed, 0 GA, past aim -15 m, sink 0.79, gsWhy record
+  ok   1a a set end: source record, the set slope  (record 9 deg)
+  ok   1b its line ends at the aim, on the ground  (2596.1,-16150.8,179.7)
+  ok   1c its line starts at the set final (faf + aim from the aim)  (1570 m)
+  ok   1d a base point sets the final: its distance out along the runway  (1200)
+  ok   1e an end with nothing set: computed  (computed)
+  ok   2a flew the set approach (9 deg, aim 70 m)  (record 9 deg / aim 70, gsWhy record)
+  ok   3a flew the set approach (3 deg, aim 300 m)  (record 3 deg / aim 300, gsWhy record)
+  ok   3b down first time, completed  (completed, 0 GA)
+  ok   3c touched within -30..80 m of the set aim  (-15 m)
+  ok   3d flared: sink under 1.8 m/s  (0.79)
+  FAIL 2b down first time, completed  (gave-up, 2 GA)
+  FAIL 2c touched within -30..80 m of the set aim  (undefined m)
+  FAIL 2d flared: sink under 1.8 m/s
+GATE APPRFLY: FAIL (3)
+(exit code 1)
+=== PILOTMATRIX ===
+wall 631 s
+  ratchet: no cell worse than pilot_baseline.json; 3 known bad, 5 warn
+GATE PILOTMATRIX: PASS
+=== APPROACH ===
+  selftest red   the live game is not handed the planner
+  selftest red   the live layer ignores the plan
+GATE APPROACH: PASS
+
+──────── summary ────────
+PILOTCANFLY PASS    78.2 s
+ALTIPORT  FAIL  2113.6 s
+ONEWAYLAND PASS   101.6 s
+DESTTO    FAIL  1800.2 s
+FINALCLEAR PASS    98.6 s
+SKIS      PASS   177.9 s
+APPRFLY   FAIL   981.3 s
+PILOTMATRIX PASS   631.8 s
+APPROACH  PASS     1.2 s
+total           5984.4 s
+
+BATTERY: FAIL — never deliver red.
+exit 1
