@@ -1,1 +1,2 @@
 14:03:58 fresh detached worktree /workspace/wt-samebits-2 HEAD ba26526b212fd30ccfeb49e03985ef48b55419b3; cmd: cd flyDiy && bash ci_input/samebits2/job.sh ../ci/samebits-2 (read first: node --check x4, build, _samebits_check.js list:11,list:95, run_gates --only=SAMEBITS / SAMEBITSSELF / TANKTAIL,TANKMOUNT,TANKBAYS,JOINPARITY,FLYTANK at --jobs=1; writes only its out dir; built files never committed)
+17:46:11 job.sh exit 0; git status at the end (tracked, built files aside): 
