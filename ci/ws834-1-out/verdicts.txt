@@ -4,3 +4,4 @@ NEWPLANE | exit 1 | 61 s | GATE NEWPLANE: FAIL;
 STORY | exit 0 | 2 s | GATE STORY: PASS;
 STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
 UISMOKE | exit 1 | 10 s | GATE UISMOKE: FAIL;
+EXTRA | exit 0
