@@ -88,7 +88,35 @@ ok(/if \(name === 'phone' && P\.wsStyle\) P\.wsStyle\(\);/.test(prof), '3l the p
     if (c === '/' && d === '*') { i = rf.indexOf('*/', i + 2); i = i < 0 ? rf.length : i + 2; continue; }
     if (c === "'" || c === '"' || c === '\x60') q = c; code += c; i++; }
   ok(/ground\.name = 'field:ground';/.test(code) && /root\.add\(ground\)/.test(code), '4a render_field.js names the ground and adds it to the scene - in code, not in a comment');
-  ok(/root\.add\(strip\)/.test(code) && /root\.add\(sky\)/.test(code), '4b ...and the runway and the sky'); }
+  ok(/root\.add\(strip\)/.test(code) && /root\.add\(sky\)/.test(code), '4b ...and the runway and the sky');
+
+  // ---- 5. WS-828 (a player's note 29 Dec, iPhone 16e: "flickering of the water lane"): the water lane's dark band is a FRAME round the water,
+  // never a whole quad under it (the two at one height in one draw, the sheet writing depth: the band won in moving patches). The page's own
+  // builders (quad, ring, from the code above with its comments out) run on stubs: the band's inner corners are the water's own, bit for bit, no
+  // band triangle lies inside the water, and the band's area is the frame's (outer minus inner) ----
+  const Q5 = 'const quad = (l, w, k) =>', a5 = code.indexOf(Q5), e5 = code.indexOf('quad(hl - 3, hw - 3, 1.0);', a5), one5 = a5 > 0 && code.indexOf(Q5, a5 + 1) < 0;   // (the WATER's builder: boxAt has a quad of its own above - REDS 29 Dec)
+  ok(one5 && e5 > a5 && /else ring\(hl \+ 1\.5, hw \+ 1\.5, hl - 3, hw - 3, 0\.62\);/.test(code) && /if \(BAND_OLD\) quad\(hl \+ 1\.5, hw \+ 1\.5, 0\.62\);/.test(code)
+    && (code.match(/quad\(hl \+ 1\.5, hw \+ 1\.5, 0\.62\)/g) || []).length === 1, '5a render_field.js draws the water lane\'s band as a ring (the whole quad under the water only on ?labband=0) - in code');
+  let g5 = null;
+  try { const body = code.slice(a5, e5 + 'quad(hl - 3, hw - 3, 1.0);'.length);
+    g5 = new Function('sea', 'location', 'const c = Math.cos(sea.hdg), sn = Math.sin(sea.hdg), hl = sea.len / 2 + 20, hw = sea.wid / 2 + 6, REP = 30, P = [], C = [], U = [], N3 = [], I = [];\n'
+      + body + '\nreturn { P, I, c, sn, hl, hw };')({ x: 1234.5, z: -876.25, hdg: 0.37, len: 400, wid: 60 }, { search: '' }); } catch (e) { g5 = { err: String(e && e.message || e) }; }
+  if (!one5 || e5 < a5) ok(false, '5b the water lane builders found once (the anchor)', 'at ' + a5 + ', end ' + e5);
+  else if (!g5 || g5.err) ok(false, '5b the band and water builders run on stubs', g5 && g5.err);
+  else { const { P, I, c, sn, hl, hw } = g5, nV = P.length / 3, w0 = nV - 4, sea = { x: 1234.5, z: -876.25 };
+    const same = [0, 1, 2, 3].every(k => P[(4 + k) * 3] === P[(w0 + k) * 3] && P[(4 + k) * 3 + 1] === P[(w0 + k) * 3 + 1] && P[(4 + k) * 3 + 2] === P[(w0 + k) * 3 + 2]);
+    const loc = v => { const dx = P[v * 3] - sea.x, dz = P[v * 3 + 2] - sea.z; return [dx * c + dz * sn, -dx * sn + dz * c]; };
+    let inside = 0, area = 0, flip = 0; const tri = I.length / 3 - 2;   // the band's triangles (the water's two are last)
+    const sgn = t => { const [p, q, r] = [I[t * 3], I[t * 3 + 1], I[t * 3 + 2]].map(loc); return Math.sign((q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1])); };
+    const wS = sgn(tri);   // the water's own winding: every band triangle faces the same way (one side culled = the band gone)
+    for (let t = 0; t < tri; t++) { const [p, q, r] = [I[t * 3], I[t * 3 + 1], I[t * 3 + 2]].map(loc);
+      const cu = (p[0] + q[0] + r[0]) / 3, cv = (p[1] + q[1] + r[1]) / 3; if (Math.abs(cu) < hl - 3 && Math.abs(cv) < hw - 3) inside++;
+      if (sgn(t) !== wS) flip++;
+      area += Math.abs((q[0] - p[0]) * (r[1] - p[1]) - (r[0] - p[0]) * (q[1] - p[1])) / 2; }
+    const want = 4 * (hl + 1.5) * (hw + 1.5) - 4 * (hl - 3) * (hw - 3);
+    ok(nV === 12 && tri === 8 && same, '5b the band is a ring of 8 triangles whose 4 inner corners ARE the water quad\'s corners (bit-equal: no crack, no overlap)', 'verts ' + nV + ', band tris ' + tri + ', same ' + same);
+    ok(inside === 0 && Math.abs(area - want) < 1e-3 * want, '5c no band triangle lies inside the water, and the band covers the frame alone (outer minus inner)', 'inside ' + inside + ', area ' + area.toFixed(2) + ' want ' + want.toFixed(2));
+    ok(flip === 0 && wS !== 0, '5d every band triangle faces the way the water\'s do (none culled)', 'flipped ' + flip + ', water winding ' + wS); } }
 
 console.log('GATE WORKSHOP: ' + (bad ? 'FAIL (' + bad + ')' : 'PASS'));
 process.exit(bad ? 1 : 0);
