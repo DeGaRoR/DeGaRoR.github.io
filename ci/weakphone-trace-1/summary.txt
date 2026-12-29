@@ -1,0 +1,1 @@
+RUNNING weakphone-trace-1 (started 09:13:04): claude/garage-weakphone-trace-1 56ec433f4, bash ci/weakphone-trace/run.sh "/workspace/wt-job-weakphone-trace-1/out-weakphone-trace-1" as written, from the repo root, alone (one lane); out-weakphone-trace-1/ copied to ci/weakphone-trace-1-out/ (PNGs and JSONs included) and pushed after every gate
