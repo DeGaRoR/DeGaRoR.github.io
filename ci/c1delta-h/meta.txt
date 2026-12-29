@@ -1,0 +1,7 @@
+id: c1delta-h (from * A0 REDS)
+ref: b4ab5c1f0624bf69ee4f39e8dd7a710623eec951 (claude/ci/c1delta-h), fresh detached worktree, HEAD b4ab5c1f0624bf69ee4f39e8dd7a710623eec951
+start UTC: 2026-12-29T05:55:24Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command (repo root): bash ci/c1delta-h/run.sh "$PWD/ci/c1delta-h-out" 
+out: ci/c1delta-h-out/ = ci/c1delta-h-out/ copied after every step; ci/c1delta-h/summary.txt = its summary.txt
