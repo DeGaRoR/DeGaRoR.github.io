@@ -8,6 +8,7 @@ BUILD | exit 0
 MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
 FRAMECOST | exit 1 | 330 s | GATE FRAMECOST: FAIL (4);
 SEATCULL | exit 0 | 1412 s | GATE SEATCULL: PASS;
+SKIP-AMPHIB | exit 0 | 755 s | GATE SKIP-AMPHIB: PASS;
 == FAIL rows, word for word
 FRAMECOST |   FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1347686 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 FRAMECOST |   FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 129621256 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
