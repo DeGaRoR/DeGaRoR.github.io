@@ -1,3 +1,4 @@
 job tank-cure-1 (from * A0 REDS, for * Planes · fleet; WORKER-8, node only, own container, nothing else of W8's beside it)
 start 2026-12-29T19:31:57Z; ref claude/ci-input-tank-cure-1 399b5fd313fc8fe4b035ab608d48f29a926067a9; HEAD 399b5fd313fc8fe4b035ab608d48f29a926067a9; nproc 4; node v22.24.0
 cmd (from flyDiy/, a fresh shell): bash ci_input/tankcure1/job.sh /workspace/tank-cure-1-out; out pushed as ci/tank-cure-1-out/ after every step; build never committed; runs at oom_score_adj 1000
+end 2026-12-29T20:14:23Z; job.sh exit 0
