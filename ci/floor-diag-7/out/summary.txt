@@ -1,0 +1,90 @@
+DONE floor-diag-7
+16:40:05 HEAD 7b096962d777fd526a7551a55795495dc05582e3
+16:40:09 build cure exit 0
+16:40:23 worktree master exit 0
+16:40:26 build master exit 0
+16:50:24 diag cure pa28 exit 0
+17:01:10 diag master pa28 exit 0
+17:06:14 diag cure dc3 exit 0
+17:11:12 diag master dc3 exit 0
+17:20:32 diag cure c172 exit 0
+17:29:36 diag master c172 exit 0
+
+#### diag_cure_c172.txt
+RES B.ms (buildGen alone) [233.6,115.8,113.4]
+RES X.ms (export + preview) [16.3,15.7,12.1]
+RES M.ms (buildGen + makeSim + reset) [116.3,111,142.2]
+RES pre.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[46.37973599880934,21],"buildGen":[818.8489230000414,6],"export":[41.85100100003183,3],"preview":[1.9598630000837147,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [38.626188]
+RES U.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[121.11004600161687,67],"buildGen":[1030.3774500004947,8],"export":[16.583562000188977,1],"preview":[0,0],"mountMoved":[0.037773000076413155,1]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [1.372639,298.900804]
+RES G.stat {"floor":{"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.010000000002037268,"ms":0.06000000001222361}},"T":{"mountMoved":[0.06727499980479479,2],"export":[29.381546000484377,2],"preview":[0.9061580002307892,1],"makeSim":[257.1077270009555,71],"buildGen":[1547.7367849997245,9],"sitMoved":[0.19780500000342727,1]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END
+
+#### diag_cure_dc3.txt
+RES B.ms (buildGen alone) [194.1,80.7,121.9]
+RES X.ms (export + preview) [22.9,17.3,28.9]
+RES M.ms (buildGen + makeSim + reset) [69.3,81.9,75.8]
+RES pre.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[91.65628899959847,21],"buildGen":[603.3729550002608,6],"export":[65.62054000003263,3],"preview":[3.06210199999623,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl false
+RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [1.243765,4.598973,3.239859]
+RES G.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[214.50747500010766,79],"buildGen":[836.880500999745,8],"export":[20.111833000089973,1],"preview":[0,0],"mountMoved":[0.044612999772652984,2]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END
+
+#### diag_cure_pa28.txt
+RES B.ms (buildGen alone) [319.8,170.8,187.1]
+RES X.ms (export + preview) [23,11.7,15.9]
+RES M.ms (buildGen + makeSim + reset) [212.5,173.6,237.1]
+RES pre.stat {"floor":{"n":0,"last":null},"T":{"makeSim":[200.75451299996348,57],"buildGen":[1277.8101380000007,6],"export":[48.01094699994428,3],"preview":[2.21518300002208,3]},"nose":{"sync":0,"sliced":4,"syncNow":0,"frames":1,"ms":147.36000081446036}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [375.216942]
+RES U.stat {"floor":{"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.13000000002648449,"ms":0.18000000003667083}},"T":{"makeSim":[202.5078050000593,100],"buildGen":[1753.8154949999298,9],"export":[39.021184000012,2],"preview":[0.8226610000128858,1],"mountMoved":[146.68086299998686,2],"sitMoved":[0.09471700002904981,1]},"nose":{"sync":0,"sliced":7,"syncNow":0,"frames":1,"ms":52.82666667403828}}
+RES G.how "p_s2Drop 0.68 -> 0.7300000000000001"
+RES G.ms [1.28404,497.690801]
+RES G.stat {"floor":{"n":1,"last":{"exportMs":0.010000000002037268,"genMs":0.010000000002037268,"simMs":0.010000000002037268,"sitMs":0.13000000002648449,"ms":0.18000000003667083}},"T":{"mountMoved":[92.36544399999548,2],"export":[28.24129500007257,2],"preview":[0.9438289999961853,1],"makeSim":[299.30014299962204,100],"buildGen":[2159.822441999917,9],"sitMoved":[0.11936699994839728,1]},"nose":{"sync":0,"sliced":6,"syncNow":0,"frames":1,"ms":53.00000000061118}}
+DIAG-END
+
+#### diag_master_c172.txt
+RES B.ms (buildGen alone) [192.2,116.4,140.4]
+RES X.ms (export + preview) [21.7,10.5,16]
+RES M.ms (buildGen + makeSim + reset) [118.2,121,135.4]
+RES pre.stat {"floor":null,"T":{"makeSim":[46.5549870012328,21],"buildGen":[810.6743169999681,6],"export":[45.6722679999657,3],"preview":[2.083502000197768,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [90.125012]
+RES U.stat {"floor":null,"T":{"makeSim":[101.0761310015805,67],"buildGen":[1243.4165680003352,8],"export":[11.261104000266641,1],"preview":[0,0]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [1.45988,81.976633]
+RES G.stat {"floor":null,"T":{"export":[14.167456000111997,1],"makeSim":[177.868049998302,67],"buildGen":[1402.7917430005036,8]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END
+
+#### diag_master_dc3.txt
+RES B.ms (buildGen alone) [175.2,77.9,79.8]
+RES X.ms (export + preview) [24.1,20.8,14.3]
+RES M.ms (buildGen + makeSim + reset) [82.2,74.4,79.4]
+RES pre.stat {"floor":null,"T":{"makeSim":[63.92033699993044,21],"buildGen":[552.6802029996179,6],"export":[56.59733600006439,3],"preview":[2.1995940001215786,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl false
+RES G.how "p_s2Drop 1.04 -> 1.09"
+RES G.ms [6.084845,3.962069,2.908373]
+RES G.stat {"floor":null,"T":{"makeSim":[375.20233600074425,79],"buildGen":[999.1720719998702,8],"export":[15.029297000030056,1],"preview":[0,0]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END
+
+#### diag_master_pa28.txt
+RES B.ms (buildGen alone) [314.3,195.2,510.3]
+RES X.ms (export + preview) [30.4,18.7,16.2]
+RES M.ms (buildGen + makeSim + reset) [251.1,205.5,206.9]
+RES pre.stat {"floor":null,"T":{"makeSim":[428.22571700043045,57],"buildGen":[1670.9432500000112,6],"export":[62.578125000116415,3],"preview":[2.3734389999881387,3]},"nose":{"sync":0,"sliced":3,"syncNow":0,"frames":1,"ms":16.646666666666533}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [27.436181]
+RES U.stat {"floor":null,"T":{"makeSim":[165.18360000033863,90],"buildGen":[1524.3408759998856,8],"export":[18.03367699997034,1],"preview":[0,0]},"nose":{"sync":0,"sliced":5,"syncNow":0,"frames":1,"ms":40.32999999802996}}
+RES G.how "p_s2Drop 0.68 -> 0.7300000000000001"
+RES G.ms [1.705985,25.927576]
+RES G.stat {"floor":null,"T":{"export":[22.9976500000339,1],"makeSim":[204.74826299911365,90],"buildGen":[1580.9933460000902,8]},"nose":{"sync":0,"sliced":5,"syncNow":0,"frames":1,"ms":49.979999999995925}}
+DIAG-END
+DONE-SUM

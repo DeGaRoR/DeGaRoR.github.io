@@ -1,1 +1,13 @@
 == CARD master/c172 /workspace/wt/fd7/flyDiy/builds/cessna172r_2026-12-26.json
+RES B.ms (buildGen alone) [192.2,116.4,140.4]
+RES X.ms (export + preview) [21.7,10.5,16]
+RES M.ms (buildGen + makeSim + reset) [118.2,121,135.4]
+RES pre.stat {"floor":null,"T":{"makeSim":[46.5549870012328,21],"buildGen":[810.6743169999681,6],"export":[45.6722679999657,3],"preview":[2.083502000197768,3]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [90.125012]
+RES U.stat {"floor":null,"T":{"makeSim":[101.0761310015805,67],"buildGen":[1243.4165680003352,8],"export":[11.261104000266641,1],"preview":[0,0]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+RES G.how "p_s2Drop 0.456 -> 0.506"
+RES G.ms [1.45988,81.976633]
+RES G.stat {"floor":null,"T":{"export":[14.167456000111997,1],"makeSim":[177.868049998302,67],"buildGen":[1402.7917430005036,8]},"nose":{"sync":0,"sliced":0,"syncNow":0,"frames":null,"ms":null}}
+DIAG-END
