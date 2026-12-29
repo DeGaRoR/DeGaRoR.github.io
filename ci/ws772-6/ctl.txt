@@ -1,0 +1,18 @@
+builds/boatlab/be103.json flaps: null
+  base      yields    0 breaks 0  cg 0.502
+  ap        yields    0 breaks 0  cg 0.502
+  flapRamp  yields    0 breaks 0  cg 0.502
+  deRamp    yields    0 breaks 0  cg 0.502
+  fuelTrim  yields    0 breaks 0  cg 0.502
+  flap05    yields    0 breaks 0  cg 0.502
+  flap10    yields    0 breaks 0  cg 0.502
+  flapFull  yields    0 breaks 0  cg 0.502
+builds/boatlab/fourBare.json flaps: null
+  base      yields    0 breaks 0  cg 0.704
+  ap        yields    0 breaks 0  cg 0.704
+  flapRamp  yields    0 breaks 0  cg 0.704
+  deRamp    yields    0 breaks 0  cg 0.704
+  fuelTrim  yields    0 breaks 0  cg 0.704
+  flap05    yields    0 breaks 0  cg 0.704
+  flap10    yields    0 breaks 0  cg 0.704
+  flapFull  yields    0 breaks 0  cg 0.704
