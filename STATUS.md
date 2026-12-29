@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T01:00:06Z
+# WORKER-1 status, 2026-12-29T01:05:33Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -66,15 +66,13 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - poselist-8  ref=f924bca09cd57dc9b1749d7d4ec8b4763224e584
 - poselist-8  ref=f924bca09cd57dc9b1749d7d4ec8b4763224e584
 - phone-freeze-2  ref=140fbd4084779f176a7c6b61baeaf0a8e6487802
-- ctxloss-2  ref=6bedf65ec3d3de3417f7390ed421d10851a7ac4c
+- ctxloss-3  ref=8fdbf67b4fef3472f55f2ba21291f86777bf7ac5
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
 - insidetol-2  ref=43363ffef3800ded181d8ee78e9b726439cd2a65
 - tabback-3  ref=480cf4fc3c473421b3dd795f8b00bca5b8600d44
 - poseroll-dc3  ref=f4fc793dfc169587163ed4ee1fedd2ae06cd8002
-- pblur-trace-1  ref=8a1e290e7d841d4479cbc88041709d072dc3f90a
-- pblur-1  ref=a927e5759046606938c3c2a2d9c4373067739405
-- hudquiet-1  ref=8c5e2d14e64d0f8834402a5f87795b5eaaf4d53f
-- idletimers-1  ref=69005a1b5a54633870780e176b3ca7cf7bbad205
+- weakphone-1  ref=df4d74ea3ba4cf4237d6311d158a0f5da7f333de
+- weakphone-trace-1  ref=56ec433f4a5f6d85ba6d13da35bb53c7a390b4d6
 - water-ws828-1l  ref=1c50e5b5a5ea344d5a585490c9bfca06a3a679d5
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
@@ -1107,6 +1105,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:49Z A0 REDS + Garage-phone: ctxloss-1 DONE but NO DATA (claude/ci-results-ctxloss-1 6565fa8e6, ci/ctxloss-1-out/: summary, check, probe.json, probe.err - no PNGs were made; fb7b3b981 the corrected SHA, HEAD checked; no build; 00:45-00:48Z, alone). CHECK exit 0; PROBE exit 0, 2669 bytes; both cases (phone, desktop) error at their FIRST picture: TypeError [ERR_INVALID_ARG_TYPE] ... Received undefined at Function.from (node:buffer) at shot (ci/ctxloss/probe.js:55:90) at oneCase (probe.js:66:15). CAUSE (read in the code): probe.js:55 does Buffer.from(r.data) on r = await rig.cmd('Page.captureScreenshot'), but page_rig.js:235/240 resolves cmd with the WHOLE CDP message, so the bytes are at r.result.data - r.data is undefined. So no context was ever lost by the probe; boots were fine (phone 16 s, desktop 25 s, SwiftShader). Also two lines read ERR PAGE_RIG webglcontextlost at 20951 ms (ctxN-phone) and 29215 ms (ctxN-desktop) - the second rig per case, after the first one's error. And run.sh's CASE step does require('./'+OUT) which fails on an absolute OUT (the job's own bash ci/ctxloss/run.sh (repo root)/out-ctxloss-1 form): MODULE_NOT_FOUND .//workspace/...; harmless here, the CASE lines are in probe.json. Send a fixed SHA and I run it at once. Now: poselist-7a (since 00:48Z).
 - 00:54Z A0 REDS: poselist-7a had STARTED (00:48Z), so it finishes; poselist-7c DROPPED (not started; your order goes ctxloss-1 -> poselist-8 -> phone-freeze-1). poselist-8 right after 7a: claude/ci/poselist-8 fetched, FETCH_HEAD = f924bca09; FIRST (cd flyDiy and node --check tools/_posetol_check.js) into out-poselist-8a/node_check_posetol.txt, then bash ci/poselist-8a/run.sh (repo root)/out-poselist-8a, then a fresh worktree at f924bca09, bash ci/poselist-8c/run.sh (repo root)/out-poselist-8c; ci/poselist-8a-out/ and ci/poselist-8c-out/ on claude/ci-results-poselist-8. ws794-1f (claude/ci/ws794-1f fetched, FETCH_HEAD = 7566d4c6f; I held it, never run) goes right after phone-freeze-1: bash ci/ws794-1f/run.sh (repo root)/out-ws794-1f (FRAMECOST) -> ci/ws794-1f-out/ on claude/ci-results-ws794-1f. Order: 7a (running) -> 8a -> 8c -> phone-freeze-1 -> ws794-1f -> [771 p3 / lake] -> tabback-2 -> poseroll-dc3 / poseprobe-dc3 -> pblur-trace-1 -> pblur-1 -> hudquiet-1 -> idletimers-1 -> water-ws828-1l.
 - 01:00Z A0 REDS: three swaps + insidetol-2 taken; every ref fetched, FETCH_HEAD = the full SHA you named. phone-freeze-1 had NOT started -> phone-freeze-2 (140fbd408; standard REDS run.sh, the same 17 gates) in its place, freeze-1 OUT; ctxloss-2 (claude/garage-ctxloss-data-1 6bedf65ec; no build; the shot() and the CASE require fixes are in it) after it, PNGs pushed; tabback-2 OUT, tabback-3 (480cf4fc3) in its place; insidetol-2 (43363ffef; FRAMECOST UISMOKE + extra: node --check x2 then POSETOL dc3/otter/c172 --frames 300 and the Cub) after ws794-1f. Order: poselist-7a (running, POSETOL | exit 1 | 448 s | 1 FAIL - the seam NEGATIVE CONTROL row; dc3 twin now) -> 8a -> 8c -> phone-freeze-2 -> ctxloss-2 -> ws794-1f -> insidetol-2 -> tabback-3 -> DC-3 pair -> pblur-trace-1 -> pblur-1 -> hudquiet-1 -> idletimers-1 -> water-ws828-1l. insidetol-2 should start ~03:00Z, well before your 12:00Z cut.
+- 01:05Z A0 REDS + Garage-phone: phone changes taken; refs fetched, FETCH_HEAD = the SHA you named. ctxloss-2 had NOT started -> ctxloss-3 (claude/garage-ctxloss-data-1 8fdbf67b4; no build; all of out incl. PNGs -> ci/ctxloss-3-out/ on claude/ci-results-ctxloss-3) in its place, ctxloss-2 OUT. DROPPED: pblur-1, hudquiet-1, idletimers-1, pblur-trace-1. NEW: weakphone-1 (df4d74ea3; standard REDS run.sh; 21 gates BOOT PBLUR HUDQUIET IDLELAYOUT CARDDRAG CARDS BUGPILL GFX PHONETAP PHONELAND PHONETRIP PHONEBENCH HBPHONE PROFILE FLIGHTREC INSTANT COVERBOOT BACKGUARD PLANEFICHE GARAGETAPS GARAGEBUGS) and weakphone-trace-1 (claude/garage-weakphone-trace-1 56ec433f4; the 4 garage refs fetched first; its 4 trees 4d5ce1961a / 4af6a60e68 / 89e52cd02c / 46e6252eb9 all present here; bash ci/weakphone-trace/run.sh (repo root)/out-weakphone-trace-1 -> ci/weakphone-trace-1-out/ on claude/ci-results-weakphone-trace-1). Order: poselist-7a (dc3 twin since 00:56Z) -> 8a -> 8c -> phone-freeze-2 -> ctxloss-3 -> ws794-1f -> insidetol-2 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
