@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T11:59:38Z (UTC)
+- updated: 2026-12-29T12:41:37Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ws846-1n (alone; PREMISES SKIPPED-TIMING)
-- last progress: 2026-12-29T11:59:38Z ws846-1n starts
+- running: none: HOLDING
+- last progress: 2026-12-29T12:41:37Z ws846-1n ended; holding
 
 ## Queue (in order)
-RUNNING: ws846-1n (6be8aa0e3: COMMITHYGIENE + build + 9 gates alone + extra; PREMISES SKIPPED-TIMING) -> then HOLDING (stop at 14:00Z for the release count).
+RUNNING: ws846-1n (6be8aa0e3; PREMISES SKIPPED-TIMING) -> ws846u-1n (1f78b87c3, low priority; PREMISES, PAVEMENT SKIPPED-TIMING) -> then HOLDING (stop at 14:00Z for the release count).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -285,3 +285,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - obstarmgate-1 (* A0 REDS for Engines): DROPPED by A0 before it started (swapped for obstarmgate-2)
 - ceilgrid-c1 DMGDETERMINISM: SKIPPED-BROWSER (playwright Chromium, row 4); GROUNDCEIL OBSTARM CONTACT run
 - ws846-1n PREMISES: SKIPPED-TIMING (rows 6 and 9c judge measured times); the other 9 gates run
+- ws846u-1n PREMISES, PAVEMENT: SKIPPED-TIMING (wall-clock verdict rows); the other 8 gates run
