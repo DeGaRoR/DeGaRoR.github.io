@@ -1,1 +1,2 @@
 job poseroll-5 (* A0 REDS); ref c8143f97f0b84bff9412f937855a69084f6a6d37 (claude/ci/poseroll-5); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/poseroll-5/run.sh "$PWD/ci/poseroll-5-out" (read first, node only); one lane; WORKER-7 start 2026-12-29T16:52:20Z
+run.sh rc 0 end 2026-12-29T17:20:05Z; HEAD after c8143f97f0b84bff9412f937855a69084f6a6d37; tracked files changed after: 0; OOM kills during 0
