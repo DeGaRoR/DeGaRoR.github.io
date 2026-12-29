@@ -1,6 +1,6 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T16:46:56Z (UTC)
+- updated: 2026-12-29T16:56:29Z (UTC)
 - nproc: 4, node v22.24.0
 
 - state: ALIVE. BUSY: ws772-11b. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
@@ -64,7 +64,7 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- ws772-11b (from * A0 REDS, Seaplanes WS-772, node, 7000 s cap inside) b4ff690cde, as committed -> ci/ws772-11 on claude/ci-results-ws772-11. RUNNING since 16:5xZ (30-90 min).
+- ws772-11b (from * A0 REDS, Seaplanes WS-772, node, 7000 s cap inside) b4ff690cde, as committed -> ci/ws772-11 on claude/ci-results-ws772-11. RUNNING since 16:46Z (21 cards; 30-90 min).
 
 ## Queue (in order)
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
