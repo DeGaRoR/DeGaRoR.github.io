@@ -1,4 +1,4 @@
 JOB ws828-3 (* A0 REDS: WORKSHOP alone + SHADOWSKY + the mutant in extra.sh (replaces ws828-2), ~5 min); out claude/ci-results-ws828-3, ci/ws828-3-out/ (out.meta.txt is WORKER-5's)
 start 2026-12-29T08:01:20Z; RUNNING
-fresh detached worktree at d637a88a6717fc0005f9088585b245ce88ba537f, HEAD ; from its root: bash ci/ws828-3/run.sh $PWD/ci/ws828-3-out; nothing committed by WORKER-5
-nproc 4; 15 GB, no swap; node v22.23.5; 0.05 0.18 0.10 load at start; alone
+fresh detached worktree at d637a88a6717fc0005f9088585b245ce88ba537f, HEAD d637a88a6717fc0005f9088585b245ce88ba537f; from its root: bash ci/ws828-3/run.sh $PWD/ci/ws828-3-out; nothing committed by WORKER-5
+nproc 4; 15 GB, no swap; node v22.23.5; 0.60 0.31 0.15 load at start; alone
