@@ -118,3 +118,9 @@ STEPS w1: median 5.930 ms a step over 5 rounds of 900 (min 5.845, max 6.225; 6.2
     0.629  (0.629 / 0.000)  roadDist flight_core.js:11035
     0.146  (0.445 / 0.299)  aeroSurfRaw flight_core.js:5663
     0.145  (0.355 / 0.211)  giveWay flight_core.js:5652
+== PROFILE B w20 (exit 0)
+== w20: 900 steps, 9.44 ms a step (wall, profiler on), 9.43 ms a step sampled
+    1.153 ms/step  roadDist flight_core.js:11035
+    0.307 ms/step  aeroSurfRaw flight_core.js:5663
+    0.187 ms/step  giveWay flight_core.js:5652
+    0.105 ms/step  inRunBox flight_core.js:5645
