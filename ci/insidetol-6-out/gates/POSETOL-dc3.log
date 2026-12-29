@@ -5,3 +5,44 @@
   PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
   PASS 4 POSE-LIST: every other list keeps an item only when the rigs may (listForce: ?posetol=0, held, dmg, a break...; the 1 s net at the floor) and not with ?poselist=0
   PASS 5 INSIDE: the looser tolerance only on the eye's frames, capped by the measured gap (half, and less 5 mm), measured only with the tolerance on, never in an open cabin
+  (game page live: true; canvas 1920 x 1080)
+  (reference page live: true; canvas 1920 x 1080)
+  (the chase eye 40.6 m out)
+  (inside: the game says {"why":"ok","n":36,"share":0.0204,"err":null}; the gate measured 3 capped pieces in 5747 ms: [["sbulkTrim",4.41,9.44,9.41],["sbulkhead",12,0.93,39.15],["scabWall",8.37,16.74,16.75]])
+  (frames 972; the game page kept 10 frames and 6747 rigs; damage moved on 4 frames; structural {"damaged":true,"broken":27})
+  (inside: 2 frames, largest gap 2.893 mm / 0.071 px past the floors; forced 0 (largest 0.000 mm); why {"eye":2}; negative 0 over, 0.00 px)
+  (taxi: 180 frames, largest gap 2.985 mm / 0.118 px past the floors; forced 0 (largest 0.000 mm); why {"eye":180}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 2.868 mm / 0.190 px past the floors; forced 1 (largest 0.000 mm); why {"cam":1,"cockpit":59}; negative 0 over, 0.00 px)
+  (back to orbit: 120 frames, largest gap 2.992 mm / 0.119 px past the floors; forced 1 (largest 0.000 mm); why {"cam":1,"eye":119}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 2.970 mm / 0.117 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 2.894 mm / 0.110 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 3.000 mm / 0.094 px past the floors; forced 247 (largest 0.000 mm); why {"eye":63,"dmg":3,"not asked":244}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 89.754 mm / 4.446 px past the floors; forced 0 (largest 0.000 mm); why {"eye":180}; negative 4832 over, 4.45 px)
+  PASS   the player's canvas: both pages draw 1920 x 1080 at the plant and at the end (every px here is the player's, not the default 150)  [game 1080, reference 1080, the plant read 1080]
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 10 frames, 6747 rigs]
+  PASS 1 inside: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [2 frames, 0.071 px]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [180 frames, 0.118 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [60 frames, 0.190 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [120 frames, 0.119 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [310 frames, 0.094 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.118 px]
+  PASS 1 SEAMS: no edge a posed mesh shares with a neighbour opens past 1/4 px a side (0.5 px + the floors) against the exact page  [10243 pairs (102 posed meshes, 196 mesh pairs), largest 0.139 px]
+  PASS NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)  [{"over":true,"mm":30.89,"pair":64,"kind":"two buffers","aimMm":30.89,"movedMm":30.89,"boundMm":15.445,"mpp":28.49,"h":1080}; the x30 taxi: 41148 pair-frames over (info)]
+  PASS   a crack planted at 1/2 the bound is not over (the bound is the row's, not a hair trigger)  [{"over":false,"mm":7.722,"pair":64,"kind":"two buffers","aimMm":7.723,"movedMm":7.722,"boundMm":15.445,"mpp":28.49,"h":1080}]
+  PASS 5 INSIDE: the game measures its inside pieces on its own, a slice a picture (POSE_TOL.S.inside)  [{"why":"ok","ok":true,"n":36,"share":0.0204,"err":null}]
+  FAIL 5 SEES (DC-3): inside pieces capped, and kept past 1/4 px on the eye's frames (the looser tolerance is used)  [3 capped, 0 mesh-frames past 1/4 px]
+  FAIL 5 every capped piece's cap within half the gate's own gap (+ 1 mm) and under the gap less the skin's 3 mm and the floors  [[["sbulkhead",12,0.93,39.15]]]
+  FAIL 5 no inside point through the skin: every frame, each capped piece's largest move off the exact pose + the outer skin's stays under the gate's gap  [{"q":4.945,"mesh":16,"inMm":0.582,"skinMm":3.996,"gapMm":0.926,"phase":"taxi","why":"eye","frame":101}]
+  PASS NEGATIVE CONTROL (inside): a vertex of a capped piece planted AT the gate's gap is a crossing  [{"piece":"sbulkhead","gapMm":0.93,"capMm":12,"lagMm":0.251,"sameArr":false,"at1":true,"at1Mm":1.177,"atQ":false,"atQMm":0.251}]
+  PASS   planted at 1/4 of the gap it is not  [{"piece":"sbulkhead","gapMm":0.93,"capMm":12,"lagMm":0.251,"sameArr":false,"at1":true,"at1Mm":1.177,"atQ":false,"atQMm":0.251}]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 4, broken 27]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS SEES (POSE-LIST) the game page keeps some items of the other lists on posed frames (struts, legs, surfaces, floats, tail parts)  [kept 6381 {"stretch":[1882,2375],"surf":[5479,4262]}]
+  PASS 4 ?posetol=0: no item of the other lists kept (POSE-LIST forced as the rigs are)  [kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [4832 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: 3 FAIL

@@ -1,3 +1,22 @@
 app.js OK
 _posetol_check.js OK
 == POSETOL-dc3 --frames 300 start 04:44:44
+POSETOL-dc3 exit 1 04:57:50
+  FAIL 5 SEES (DC-3): inside pieces capped, and kept past 1/4 px on the eye's frames (the looser tolerance is used)  [3 capped, 0 mesh-frames past 1/4 px]
+  FAIL 5 every capped piece's cap within half the gate's own gap (+ 1 mm) and under the gap less the skin's 3 mm and the floors  [[["sbulkhead",12,0.93,39.15]]]
+  FAIL 5 no inside point through the skin: every frame, each capped piece's largest move off the exact pose + the outer skin's stays under the gate's gap  [{"q":4.945,"mesh":16,"inMm":0.582,"skinMm":3.996,"gapMm":0.926,"phase":"taxi","why":"eye","frame":101}]
+GATE POSETOL: 3 FAIL
+== POSETOL-otter --frames 300 start 04:57:50
+POSETOL-otter exit 1 05:09:34
+  FAIL 5 every capped piece's cap within half the gate's own gap (+ 1 mm) and under the gap less the skin's 3 mm and the floors  [[["cffffffIHch22.0",12,0,null]]]
+  FAIL 5 no inside point through the skin: every frame, each capped piece's largest move off the exact pose + the outer skin's stays under the gate's gap  [{"q":972.864,"mesh":24,"inMm":0,"skinMm":4.592,"gapMm":0.005,"phase":"hard landing","why":"eye","frame":778}]
+  FAIL NEGATIVE CONTROL (inside): a vertex of a capped piece planted AT the gate's gap is a crossing  [{"piece":"cffffffIHch22.0","gapMm":0,"capMm":12,"lagMm":0,"sameArr":false,"at1":false,"at1Mm":0.005,"atQ":false,"atQMm":0.001}]
+GATE POSETOL: 3 FAIL
+== POSETOL-c172 --frames 300 start 05:09:34
+POSETOL-c172 exit 1 05:19:30
+  FAIL 1 inside: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [{"by":0.0011789655206563142,"d":0.002898573875427246,"bound":0.0017196083547709319,"mesh":33,"why":"eye","frame":1}]
+GATE POSETOL: 1 FAIL
+== POSETOL (Cub) start 05:19:30
+POSETOL-cub exit 1 05:27:06
+  FAIL 1 inside: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors; capped inside pieces up to min(cap, 1 px), row 5)  [{"by":0.000469650643591744,"d":0.002337459474802017,"bound":0.0018678088312102732,"mesh":83,"why":"eye","frame":1}]
+GATE POSETOL: 1 FAIL
