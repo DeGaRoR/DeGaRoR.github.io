@@ -1,1 +1,1 @@
-QUEUED tv3def-W4 (* A0 REDS, Garage TV3 defaults, smoothness, ~1.5-2 h) on WORKER-4 since 23:58:26Z: right after evenpres-2. Ref claude/ci/tv3def = 7f1b2b9a8d (checked); from the repo root: bash ci/tv3def/run.sh 4 "$PWD/out-tv3def-4"; the list run exactly as committed.
+RUNNING tv3def-W4 (* A0 REDS) on WORKER-4 since 23:59Z, alone; its summary and line logs land in ci/tv3def-W4/out-tv3def-4/
