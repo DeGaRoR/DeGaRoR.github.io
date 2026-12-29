@@ -48,3 +48,12 @@ GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
 GATE NACLAG: PASS
 NACLAG    PASS    70.9 s
 == line 13 start 04:56:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+   line 13 exit 0 05:04:15
+GATE PAVEXACT - build 3c3bb1341b37; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   453.3 s
+== line 14 start 05:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PLANETHUMB
+   line 14 exit 0 05:04:15
+GATE PLANETHUMB: PASS
+PLANETHUMB PASS     0.0 s
+== line 15 start 05:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RETRACT
