@@ -1,0 +1,41 @@
+world 8904 ms, raster true
+leg 2: SEA Petrel (exact) thr 0.33 v0 0 off 35
+shore 495 m, bearing -0.349 (8909 ms)
+f 0 | box 6.0 x 8.5 m | vmax 0.00 | bad 0 | cg 792.76,-5.46,-3818.32 | cells 0 | reads 0 | broken - | 9239 ms
+f 25 | box 6.1 x 8.4 m | vmax 47.44 | bad 0 | cg 793.59,0.28,-3818.57 | cells 0 | reads 0 | broken - | 11245 ms
+f 50 | box 7.7 x 8.4 m | vmax 36.24 | bad 0 | cg 794.89,3.49,-3819.07 | cells 0 | reads 0 | broken - | 12776 ms
+f 75 | box 10.1 x 8.5 m | vmax 26.81 | bad 0 | cg 796.39,6.03,-3819.69 | cells 0 | reads 0 | broken - | 14165 ms
+f 100 | box 12.0 x 9.6 m | vmax 18.46 | bad 0 | cg 797.83,7.00,-3820.30 | cells 0 | reads 0 | broken - | 15379 ms
+f 125 | box 13.5 x 10.6 m | vmax 11.42 | bad 0 | cg 799.06,7.29,-3820.85 | cells 0 | reads 0 | broken - | 16605 ms
+f 150 | box 14.5 x 11.2 m | vmax 5.69 | bad 0 | cg 800.12,7.54,-3821.34 | cells 0 | reads 0 | broken - | 17876 ms
+f 175 | box 15.3 x 11.7 m | vmax 3.98 | bad 0 | cg 801.12,7.74,-3821.77 | cells 0 | reads 0 | broken - | 19151 ms
+f 200 | box 16.0 x 12.2 m | vmax 4.26 | bad 0 | cg 802.07,7.65,-3822.17 | cells 0 | reads 0 | broken - | 20422 ms
+f 225 | box 16.7 x 12.7 m | vmax 6.42 | bad 0 | cg 802.96,7.45,-3822.54 | cells 0 | reads 0 | broken - | 21530 ms
+f 250 | box 17.4 x 13.3 m | vmax 9.26 | bad 0 | cg 803.80,7.07,-3822.89 | cells 0 | reads 0 | broken - | 22875 ms
+f 275 | box 18.3 x 13.9 m | vmax 11.70 | bad 0 | cg 804.61,6.59,-3823.21 | cells 0 | reads 0 | broken - | 24225 ms
+f 300 | box 19.4 x 14.6 m | vmax 13.91 | bad 0 | cg 805.38,5.98,-3823.51 | cells 0 | reads 0 | broken - | 25537 ms
+f 325 | box 20.7 x 15.5 m | vmax 16.00 | bad 0 | cg 806.11,5.30,-3823.78 | cells 0 | reads 0 | broken - | 26667 ms
+f 350 | box 22.4 x 16.6 m | vmax 18.17 | bad 0 | cg 806.80,4.51,-3824.03 | cells 0 | reads 0 | broken - | 27791 ms
+f 375 | box 24.5 x 17.9 m | vmax 20.64 | bad 0 | cg 807.46,3.63,-3824.25 | cells 0 | reads 0 | broken - | 28921 ms
+f 400 | box 27.1 x 19.6 m | vmax 23.67 | bad 0 | cg 808.08,2.63,-3824.44 | cells 0 | reads 0 | broken - | 30056 ms
+f 425 | box 30.1 x 21.4 m | vmax 27.35 | bad 0 | cg 808.67,1.48,-3824.61 | cells 0 | reads 0 | broken - | 31224 ms
+f 450 | box 33.0 x 23.2 m | vmax 31.25 | bad 0 | cg 809.22,0.15,-3824.76 | cells 0 | reads 0 | broken - | 32276 ms
+f 475 | box 34.5 x 24.1 m | vmax 3.43 | bad 0 | cg 809.86,-0.32,-3824.97 | cells 0 | reads 0 | broken - | 33419 ms
+f 500 | box 35.2 x 24.3 m | vmax 2.25 | bad 0 | cg 810.53,-0.25,-3825.22 | cells 0 | reads 0 | broken - | 34540 ms
+f 525 | box 35.7 x 24.4 m | vmax 4.74 | bad 0 | cg 811.19,-0.37,-3825.46 | cells 0 | reads 0 | broken - | 35666 ms
+f 550 | box 36.3 x 24.6 m | vmax 1.75 | bad 0 | cg 811.79,-0.43,-3825.68 | cells 0 | reads 0 | broken - | 36779 ms
+f 575 | box 37.0 x 24.9 m | vmax 1.70 | bad 0 | cg 812.36,-0.43,-3825.87 | cells 0 | reads 0 | broken - | 38133 ms
+f 600 | box 37.6 x 25.1 m | vmax 1.72 | bad 0 | cg 812.90,-0.43,-3826.05 | cells 0 | reads 0 | broken - | 39421 ms
+f 625 | box 38.2 x 25.3 m | vmax 1.55 | bad 0 | cg 813.42,-0.43,-3826.22 | cells 0 | reads 0 | broken - | 40796 ms
+f 650 | box 38.7 x 25.5 m | vmax 1.46 | bad 0 | cg 813.92,-0.43,-3826.38 | cells 0 | reads 0 | broken - | 42109 ms
+f 675 | box 39.3 x 25.7 m | vmax 1.41 | bad 0 | cg 814.39,-0.43,-3826.52 | cells 0 | reads 0 | broken - | 43242 ms
+f 700 | box 39.7 x 25.8 m | vmax 3.30 | bad 0 | cg 814.75,-0.43,-3826.66 | cells 0 | reads 0 | broken - | 44439 ms
+f 725 | box 39.4 x 25.8 m | vmax 1.89 | bad 0 | cg 814.56,-0.42,-3826.80 | cells 0 | reads 0 | broken - | 45779 ms
+f 750 | box 39.4 x 25.8 m | vmax 1.96 | bad 0 | cg 814.39,-0.44,-3826.90 | cells 0 | reads 0 | broken - | 47151 ms
+f 775 | box 39.4 x 25.8 m | vmax 0.97 | bad 0 | cg 814.24,-0.42,-3826.98 | cells 0 | reads 0 | broken - | 48510 ms
+f 800 | box 39.4 x 25.8 m | vmax 0.84 | bad 0 | cg 814.12,-0.43,-3827.04 | cells 0 | reads 0 | broken - | 49865 ms
+f 825 | box 39.4 x 25.8 m | vmax 0.52 | bad 0 | cg 814.02,-0.43,-3827.10 | cells 0 | reads 0 | broken - | 51153 ms
+f 850 | box 39.4 x 25.8 m | vmax 0.84 | bad 0 | cg 813.93,-0.43,-3827.15 | cells 0 | reads 0 | broken - | 52283 ms
+f 875 | box 39.3 x 25.8 m | vmax 0.51 | bad 0 | cg 813.85,-0.43,-3827.20 | cells 0 | reads 0 | broken - | 53415 ms
+f 900 | box 39.3 x 25.8 m | vmax 0.61 | bad 0 | cg 813.79,-0.43,-3827.24 | cells 0 | reads 0 | broken - | 54630 ms
+END leg 2 (exact): 900 frames, near -0.001 m, 54630 ms
