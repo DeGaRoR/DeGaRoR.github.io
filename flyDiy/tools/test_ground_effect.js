@@ -195,32 +195,42 @@ const checks = {
     const SPAN = spanM ? +spanM[1] : Infinity;
     const check = (ceil) => {
       let bad = 0, n = 0, slack = 0, nf = 0, nfin = 0, worst = null, big = 0, bigFin = 0, tiles = 0;
-      const one = (x0, z0, x1, z1, st, nr) => {
+      // (surfge-c1, REDS 29 Dec: 268 of 57 M points over their ceiling, h = H to 3 decimals - THE WORST excess is kept with the box
+      //  it broke (a small box or a tile), its point's distance past that box's edges (> 0: the walk left the box) and how many
+      //  broke in each kind; the cause is named from that, never a tolerance)
+      const bk = { small: 0, tile: 0 };
+      const hit = (x, z, h, H, tag, x0, z0, x1, z1, walk) => { bad++; bk[tag]++; const ex = h - H;
+        if (!worst || ex > worst.ex) worst = { x, z, h, H, ex, tag, walk, box: [x0, z0, x1, z1], past: Math.max(x0 - x, x - x1, z0 - z, z - z1) }; };
+      const one = (x0, z0, x1, z1, st, nr, tag) => {
         const H = ceil(x0, z0, x1, z1);
         if (!Number.isFinite(H)) return false;
         let top = -Infinity;
-        for (let x = x0; x <= x1 + 1e-9; x += st) for (let z = z0; z <= z1 + 1e-9; z += st) { const h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) { bad++; worst = worst || [x, z, h, H]; } }
-        for (let k = 0; k < nr; k++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0), h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) { bad++; worst = worst || [x, z, h, H]; } }
+        for (let x = x0; x <= x1 + 1e-9; x += st) for (let z = z0; z <= z1 + 1e-9; z += st) { const h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) hit(x, z, h, H, tag, x0, z0, x1, z1, 'grid'); }
+        for (let k = 0; k < nr; k++) { const x = x0 + rnd() * (x1 - x0), z = z0 + rnd() * (z1 - z0), h = J.terrainH(x, z); n++; if (h > top) top = h; if (h > H) hit(x, z, h, H, tag, x0, z0, x1, z1, 'random'); }
         slack += H - top; nfin++;
         return true;
       };
       for (const [x0, z0, x1, z1] of rects) {
         const st = Math.max(0.5, Math.max(x1 - x0, z1 - z0) / 60);
-        if (!(x1 - x0 > SPAN || z1 - z0 > SPAN)) { if (!one(x0, z0, x1, z1, st, 200)) nf++; continue; }
+        if (!(x1 - x0 > SPAN || z1 - z0 > SPAN)) { if (!one(x0, z0, x1, z1, st, 200, 'small')) nf++; continue; }
         big++; if (Number.isFinite(ceil(x0, z0, x1, z1))) bigFin++;
         const kx = Math.ceil((x1 - x0) / (SPAN * 0.999)), kz = Math.ceil((z1 - z0) / (SPAN * 0.999)), tw = (x1 - x0) / kx, td = (z1 - z0) / kz;
         for (let i = 0; i < kx; i++) for (let j = 0; j < kz; j++) {
           tiles++;
           const a = x0 + i * tw, b = z0 + j * td;
-          if (!one(a, b, i === kx - 1 ? x1 : a + tw, j === kz - 1 ? z1 : b + td, st, Math.max(20, Math.round(200 / (kx * kz))))) nf++;
+          if (!one(a, b, i === kx - 1 ? x1 : a + tw, j === kz - 1 ? z1 : b + td, st, Math.max(20, Math.round(200 / (kx * kz))), 'tile')) nf++;
         }
       }
-      return { bad, n, nf, worst, big, bigFin, tiles, slack: slack / Math.max(1, nfin) };
+      return { bad, bk, n, nf, worst, big, bigFin, tiles, slack: slack / Math.max(1, nfin) };
     };
     const c1 = check(J.groundMaxRect);
+    if (c1.worst) {   // (the worst point's own 2 cm box: over ITS ceiling too = the ground stands over the bound at that point, a code breach; under it = the big box's ceiling misses that spot)
+      const w = c1.worst, Hp = J.groundMaxRect(w.x - 0.01, w.z - 0.01, w.x + 0.01, w.z + 0.01);
+      console.log(`island ceiling WORST: excess ${w.ex.toExponential(3)} m in a ${w.tag} (${w.walk} point) of ${(w.box[2] - w.box[0]).toFixed(2)} x ${(w.box[3] - w.box[1]).toFixed(2)} m, box ${w.box.map(v => v.toFixed(6)).join(', ')}; point ${w.x.toFixed(6)}, ${w.z.toFixed(6)} h ${w.h.toFixed(9)} H ${w.H.toFixed(9)}; past the box ${w.past.toExponential(2)} m (> 0: outside it); its own 2 cm box's ceiling ${Hp.toFixed(9)} (${w.h > Hp ? 'ALSO under h: the ground breaks the bound there' : 'over h'}); over it by kind: ${c1.bk.small} small, ${c1.bk.tile} tile`);
+    }
     checks['the island ceiling bounds the composed ground'] = c1.bad === 0 && c1.n > 1e5 && c1.nf === 0;
     checks['a box past GM_SPAN a side answers Infinity (SURF-COST 2)'] = c1.bigFin === 0 && (SPAN === Infinity || c1.big > 0);
-    console.log(`island ceiling: ${rects.length} rectangles (${c1.big} past GM_SPAN ${SPAN} m, their ground in ${c1.tiles} tiles), ${c1.n} points, ${c1.bad} above it${c1.worst ? ' e.g. ' + c1.worst.map(v => v.toFixed(3)).join(', ') : ''}; ${c1.nf} without one (0 wanted); past the span ${c1.bigFin} with a ceiling (0 wanted); mean slack ${c1.slack.toFixed(2)} m`);
+    console.log(`island ceiling: ${rects.length} rectangles (${c1.big} past GM_SPAN ${SPAN} m, their ground in ${c1.tiles} tiles), ${c1.n} points, ${c1.bad} above it${c1.worst ? ' e.g. ' + [c1.worst.x, c1.worst.z, c1.worst.h, c1.worst.H].map(v => v.toFixed(3)).join(', ') : ''}; ${c1.nf} without one (0 wanted); past the span ${c1.bigFin} with a ceiling (0 wanted); mean slack ${c1.slack.toFixed(2)} m`);
     const c2 = check((a, b, c, d) => J.groundMaxRect(a, b, c, d) - 1);
     checks['a ceiling a metre low is caught (negative control)'] = c2.bad > 0;
     // the taxi, both ways
