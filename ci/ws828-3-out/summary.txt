@@ -1,7 +1,23 @@
-RUNNING ws828-3
+DONE ALL PASS ws828-3
 JOB ws828-3
 HEAD d637a88a6717fc0005f9088585b245ce88ba537f
 node v22.23.5 nproc 4 start 2026-12-29T08:02:03Z
+end 2026-12-29T08:02:08Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+WORKSHOP | exit 0 | 0 s | GATE WORKSHOP: PASS;
+SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+workshop OK
+render_field OK
+== MUTANT: render_field.js from 75b7a5b0e9~1
+mutant exit 1
+  FAIL 5a render_field.js draws the water lane's band as a ring (the whole quad under the water only on ?labband=0) - in code
+  FAIL 5b the band is a ring of 8 triangles whose 4 inner corners ARE the water quad's corners (bit-equal: no crack, no overlap)  (verts 8, band tris 2, same true)
+  FAIL 5c no band triangle lies inside the water, and the band covers the frame alone (outer minus inner)  (inside 2, area 33225.00 want 4581.00)
+  ok   5d every band triangle faces the way the water's do (none culled)  (flipped 0, water winding -1)
+GATE WORKSHOP: FAIL (3)
+restored

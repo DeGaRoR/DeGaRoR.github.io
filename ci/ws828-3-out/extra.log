@@ -1,0 +1,10 @@
+workshop OK
+render_field OK
+== MUTANT: render_field.js from 75b7a5b0e9~1
+mutant exit 1
+  FAIL 5a render_field.js draws the water lane's band as a ring (the whole quad under the water only on ?labband=0) - in code
+  FAIL 5b the band is a ring of 8 triangles whose 4 inner corners ARE the water quad's corners (bit-equal: no crack, no overlap)  (verts 8, band tris 2, same true)
+  FAIL 5c no band triangle lies inside the water, and the band covers the frame alone (outer minus inner)  (inside 2, area 33225.00 want 4581.00)
+  ok   5d every band triangle faces the way the water's do (none culled)  (flipped 0, water winding -1)
+GATE WORKSHOP: FAIL (3)
+restored
