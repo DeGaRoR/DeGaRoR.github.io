@@ -1,0 +1,7 @@
+id: planes-flexbis-5 (from * A0 REDS, WS-786)
+ref: 3af36405290040d80bb45b75e2e6580f2343277a (claude/ci-input-planes-flexbis-5), fresh detached worktree, HEAD 3af36405290040d80bb45b75e2e6580f2343277a; the clone holds full history (not shallow; all 13 points present)
+start UTC: 2026-12-29T04:02:16Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+command: cd flyDiy && bash ci_input/planes-flexbis/job.sh "$PWD/../out-flexbis-5"
+out: ci/planes-flexbis-5/out/ = the outdir (table.txt, build_/wf_/dc_/exit_ per point); summary.txt = this header + table.txt (its last line DONE)
