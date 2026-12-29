@@ -10,3 +10,6 @@
   F4 SAVE F vs SAVE U: []
   F4 R reopen of the UI save: {"sitY":0.8339619930455149,"gy":-0.6209033944122291,"pitch":-0.2612588539862439,"groundY":0.2130585986332858,"s2Anchor":1}
   F4 SAVE R vs its input (the UI save): []
+  F4 H harness switch, frames live: {"sitY":0.7578060492922327,"gy":-0.6209033944122291,"pitch":-0.2612588539862439,"groundY":0.13690265488000364,"s2Anchor":1}
+  F4 SAVE H vs SAVE F: []
+DIAG-END
