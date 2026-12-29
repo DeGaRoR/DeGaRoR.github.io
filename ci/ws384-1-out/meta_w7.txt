@@ -1,0 +1,1 @@
+job ws384-1 (* A0 REDS); ref da0f8028594776acb0387dc20d72a32e2afdb37e (claude/ci/ws384-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws384-1/run.sh "$PWD/ci/ws384-1-out" (read first, node only); one lane; WORKER-7 start 2026-12-29T05:02:21Z
