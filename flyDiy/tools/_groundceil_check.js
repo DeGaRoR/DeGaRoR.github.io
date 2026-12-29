@@ -385,7 +385,7 @@ lap('row 9');
     console.log('     (11: ms coast-ceil / coast-blind / the exact ground: ' + timingC.join('; ') + ')');
     lap('row 11e');
     // 11e THE SHORE (A0 28 Dec: where a wrong sea bound would show): at the sea starts, the nearest shore (the first ground over
-    // 0.2 m along 36 bearings from the lane); the amphibian (the Petrel) set on the water 35 m off it, heading in, at a third of its
+    // 0.2 m along 36 bearings from the lane); the amphibian (the Petrel) set on the water 20 m off it (ceilgrid-8: from 35 m at mk_sea it stopped 6.2 m over the ground - from rest at a third of its throttle it made 4.2 m/s, short of the beach in 15 s), heading in, at a third of its
     // throttle - it taxis out of the water onto the beach; and the float Cub, engine off, 20 m off it, drifting in at 3 m/s - a hull
     // into the shore. 900 frames each: every frame's cg and every node at the end the bits of the exact ground (ceilgrid-4b: no
     // coast-blind leg - 11b holds that A/B at the sea starts - the gate passed 3000 s), and the nodes came within 0.3 m of the ground (the shore reached)
@@ -425,7 +425,7 @@ lap('row 9');
     };
     const sane = N => N.thrown < 0 && N.cgUp > -2 && N.cgUp < 3;
     const saneTxt = N => `the cg ${N.cgUp.toFixed(2)} m over the water at the start (-2..3), the fastest node ${Number.isFinite(N.vmax) ? N.vmax.toFixed(1) : N.vmax} m/s (${N.thrown < 0 ? '<= 150' : 'THROWN at frame ' + N.thrown})`;
-    for (const id of ['mk_sea', 'SEA']) for (const [name, spec, thr, v0, off] of [['the Petrel taxiing out onto the beach', PETREL, 0.33, 0, 35], ['the float Cub drifting into the shore', FLOATS, 0, 3, 20]]) {
+    for (const id of ['mk_sea', 'SEA']) for (const [name, spec, thr, v0, off] of [['the Petrel taxiing out onto the beach', PETREL, 0.33, 0, 20], ['the float Cub drifting into the shore', FLOATS, 0, 3, 20]]) {
       const N = shore(spec, id, thr, v0, off);
       if (N.err) { verdict(false, `11e ${id}: ${N.err}`); continue; }
       const X = ENV('FLYDIY_EXACT_GROUND', '1', () => shore(spec, id, thr, v0, off));   // (ceilgrid-4b: against the exact ground alone, 900 frames - A0's ask; the gate passed 3000 s)
@@ -433,7 +433,7 @@ lap('row 9');
     }
     // 12a THE SHARED WORLD'S CONTROL, after every run on it (rows 1-11e): a C172 standing at w17 and the Petrel onto the beach at mk_sea on
     // the shared world, each against a world of its own, to the bit
-    { const S1 = run('w17', 600, false), F1 = FRESHW(() => run('w17', 600, false)), S2 = shore(PETREL, 'mk_sea', 0.33, 0, 35), F2 = FRESHW(() => shore(PETREL, 'mk_sea', 0.33, 0, 35));
+    { const S1 = run('w17', 600, false), F1 = FRESHW(() => run('w17', 600, false)), S2 = shore(PETREL, 'mk_sea', 0.33, 0, 20), F2 = FRESHW(() => shore(PETREL, 'mk_sea', 0.33, 0, 20));
       verdict(same(S1, F1) && !S2.err && sane(S2) && same(S2, F2),'12a SHARED WORLD: after every run on it, a C172 standing at w17 (' + (same(S1, F1) ? 'the same bits' : 'DIFFER') + ') and the Petrel onto the beach at mk_sea (' + (S2.err ? S2.err : same(S2, F2) ? 'the same bits' : 'DIFFER') + ') against a world of its own; ' + S1.ms + ' / ' + F1.ms + ' ms'); }
   }
 }
