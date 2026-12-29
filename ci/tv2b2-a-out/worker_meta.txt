@@ -1,0 +1,5 @@
+tv2b2-a (A0 REDS), WORKER-10, its own container, no helper
+ref claude/ci/tv2b2-a 03500a6a62e21ec5d61b3cc12bde127a895bfdd4, HEAD 03500a6a62e21ec5d61b3cc12bde127a895bfdd4
+start 2026-12-29T12:08:22Z; nproc 4; node v22.24.0
+command (repo root): bash ci/tv2b2-a/run.sh "$PWD/ci/tv2b2-a-out"
+all 19 gates and the extra node-only (PROGRAMS: three.js on a fake GL in node; GROUNDCEIL under run_gates_long)
