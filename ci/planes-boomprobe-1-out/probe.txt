@@ -1,0 +1,22 @@
+planes-boomprobe-1: mosquito_3 (carbon fuselage), node v22.23.5
+== B50 (live): lin, k, c x0.45 / 0.55 / 0.50
+   shell on : 4.18 mm  (drawn shell 1.77 mm, ratio 2.36, gate band < 2.00)  Kt 113257 N/m  omega 618 rad/s  boom mass 73.00 kg  free run finite, vmax 0.009 m/s
+   truss    : 38.17 mm  boom mass 73.00 kg  free run finite, vmax 0.005 m/s
+   stiffness: total 47898 N/m = truss 5239 + shell's share 42659 (the shell's own Kt 113257)
+== pre-B50: the 11 Oct row
+   shell on : 3.24 mm  (drawn shell 1.77 mm, ratio 1.83, gate band < 2.00)  Kt 113257 N/m  omega 584 rad/s  boom mass 82.17 kg  free run finite, vmax 0.002 m/s
+   truss    : 20.02 mm  boom mass 82.17 kg  free run finite, vmax 0.007 m/s
+   stiffness: total 61769 N/m = truss 9992 + shell's share 51777 (the shell's own Kt 113257)
+== B50 mass, pre-B50 k and c (the cure target)
+   shell on : 3.41 mm  (drawn shell 1.77 mm, ratio 1.93, gate band < 2.00)  Kt 113257 N/m  omega 618 rad/s  boom mass 73.00 kg  free run finite, vmax 0.008 m/s
+   truss    : 21.46 mm  boom mass 73.00 kg  free run finite, vmax 0.013 m/s
+   stiffness: total 58668 N/m = truss 9319 + shell's share 49349 (the shell's own Kt 113257)
+== B50 mass, pre-B50 k, B50 c
+   shell on : 3.40 mm  (drawn shell 1.77 mm, ratio 1.93, gate band < 2.00)  Kt 113257 N/m  omega 618 rad/s  boom mass 73.00 kg  free run finite, vmax 0.011 m/s
+   truss    : 21.46 mm  boom mass 73.00 kg  free run finite, vmax 0.014 m/s
+   stiffness: total 58762 N/m = truss 9319 + shell's share 49442 (the shell's own Kt 113257)
+== pre-B50 mass, B50 k and c
+   shell on : 3.92 mm  (drawn shell 1.77 mm, ratio 2.22, gate band < 2.00)  Kt 113257 N/m  omega 584 rad/s  boom mass 82.17 kg  free run finite, vmax 0.008 m/s
+   truss    : 35.59 mm  boom mass 82.17 kg  free run finite, vmax 0.009 m/s
+   stiffness: total 51014 N/m = truss 5619 + shell's share 45395 (the shell's own Kt 113257)
+DONE

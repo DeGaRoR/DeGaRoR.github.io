@@ -1,1 +1,2 @@
 RUNNING planes-boomprobe-1: started 09:59 UTC on cbd08cb5be84c690e88642b36dfde1cdb482dad0 (HEAD checked)
+-- WORKER-2: HEAD cbd08cb5be84c690e88642b36dfde1cdb482dad0 (checked = cbd08cb5be84c690e88642b36dfde1cdb482dad0); run from flyDiy/ in a fresh env -i shell; the build not committed; end 2026-12-29T10:02:38Z
