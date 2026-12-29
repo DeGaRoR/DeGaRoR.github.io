@@ -1,0 +1,1 @@
+node --check src/viewer/app.js && node --check tools/_posetol_check.js exit 0
