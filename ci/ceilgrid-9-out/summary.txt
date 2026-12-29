@@ -1,2 +1,73 @@
 B 121bf8eb1bd3694722ab0cc8b29d147d8912735d (engines-ceilgrid; HEAD bf51aba1b4 = + ci)
 build exit 0
+GROUNDCEIL straight (exit 1):
+PASS the raster on in one world, off in the other
+PASS raster on: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster on: the bound lowered by 1 cm is red on 81 boxes (the check sees a centimetre)
+PASS raster on: the new ceiling is never above the old one (1247 boxes lower, 490 the same)
+PASS raster on: the tight ceiling is lower on 1247 of 1737 boxes
+PASS raster off: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster off: the bound lowered by 1 cm is red on 21 boxes (the check sees a centimetre)
+PASS raster off: the new ceiling is never above the old one (0 boxes lower, 1737 the same)
+PASS raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)
+     (row 4 from 38 s)
+PASS w15, a C172's box along the strip: the ceiling over the ground median 0.27 m (the old 3.65 m), at most 0.59 m
+     (row 5 from 39 s)
+PASS every bush strip's stoneMax bounds its stones: 26 strips, the tallest sampled 0.174 m, 0 over
+     (row 6 from 41 s)
+PASS a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames and every node at the end the same bits with the tight ceiling as with the old (0 differ; cg 1109.9688, 281.3597, -9084.5274)
+PASS and it reads the ground less: 338850 node reads against 6701032 (5 %), 5417 ms against 9560 ms
+     (row 8 from 65 s)
+PASS a C172 at w15: full power, lift-off (frame 1397, 31.1 m/s), the throttle closed, touchdown (frame 1552, 29.7 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+PASS a Cub on skis at tw_ski: full power, lift-off (frame 944, 19.4 m/s), the throttle closed, touchdown (frame 1153, 20.2 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+PASS a C172 on w21, its wear at 2.5: rolled 738 m over the worn strip (no lift-off asked), full power, lift-off (frame 2154, 30.2 m/s), the throttle closed, touchdown (frame 2314, 29.0 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+PASS the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 1 cases whose tyres the skip can reach (the comparison is live)
+PASS 12b SHARED WORLD: the C172's hop at w15 after the worn strip on the shared world, against a world of its own: the same bits
+     (row 9 from 293 s)
+PASS the wear at 2.5 and at 0.3 (w18, w7): 38400 points, 0 above the ceiling
+PASS 10a raster on: the ceiling bounds the ground over cells of 1.2-2.6 m: 528 cells (528 finite), 232679 points, 0 above it
+PASS 10a raster on: lowered by 1 cm it is red on 37 cells
+PASS 10a raster off: the ceiling bounds the ground over cells of 1.2-2.6 m: 528 cells (528 finite), 232679 points, 0 above it
+PASS 10a raster off: lowered by 1 cm it is red on 15 cells
+     (row 10 from 296 s)
+PASS 10b a C172 standing at w17, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the box's one ceiling (the same); 600 frames cut
+PASS 10c standing at w17: 3767863 ground reads against the box's 8913669 (42 %), 9300 ms against 14817 ms (the exact ground 0 reads, 15147 ms)
+PASS 10b a C172 standing at w5, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the box's one ceiling (the same); 600 frames cut
+PASS 10c standing at w5: 2761406 ground reads against the box's 8424000 (33 %), 6528 ms against 9745 ms (the exact ground 0 reads, 10156 ms)
+PASS 10b a C172 crashing on w17, 900 frames (50 members broken): every frame's cg and every node at the end the bits of the exact ground (the same) and of the box's one ceiling (the same); 818 frames cut
+PASS 10b the crash broke the airframe (50 members) - the case reaches the pieces
+PASS 10d every cell 0.5 m low leaves the exact flight standing at w17 (at frame 90) - the comparison is live
+PASS 10e the C172 at w15, stand, taxi, take-off and climb (7200 frames, 2784 over 5 m, up to 384 m): 0 frames cut in the air (1635 on the ground)
+PASS 10e and the flight the bits of the box's one ceiling (the same): 3531771 ground reads against 7960459, 38204 ms against 39855 ms
+     (row 11 from 528 s)
+PASS 11a raster on: the ceiling bounds the ground over 240 boxes round the water aerodromes, 321404 points, 0 above it
+PASS 11a raster on: lowered by 1 cm it is red on 32 boxes
+PASS 11a raster on: never above the coast-blind ceiling, lower on 120 of 240 boxes
+PASS 11a raster off: the ceiling bounds the ground over 240 boxes round the water aerodromes, 321404 points, 0 above it
+PASS 11a raster off: lowered by 1 cm it is red on 32 boxes
+PASS 11a raster off: never above the coast-blind ceiling, lower on 120 of 240 boxes
+PASS 11b a C172 seated on the ground at mk_sea, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the coast-blind ceiling (the same)
+PASS 11c seated at mk_sea: 6304 ground reads against the coast-blind 5435797 (0 %), 6166 ms against 9438 ms (the exact ground 11237 ms)
+PASS 11b a C172 seated on the ground at SEA, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the coast-blind ceiling (the same)
+PASS 11c seated at SEA: 7299 ground reads against the coast-blind 3409752 (0 %), 4485 ms against 7170 ms (the exact ground 10133 ms)
+PASS 11b a C172 seated on the ground at w10, 600 frames: every frame's cg and every node at the end the bits of the exact ground (the same) and of the coast-blind ceiling (the same)
+PASS 11c seated at w10: 15842 ground reads against the coast-blind 4424354 (0 %), 5128 ms against 7967 ms (the exact ground 10445 ms)
+PASS 11d a C172 seated on the ground at the lake cb_sea, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2228341 ground reads against 2228341 - the coast's bound leaves a lake alone
+PASS 11d a C172 seated on the ground at the lake w19, 600 frames: the bits of the exact ground (the same) and of the coast-blind ceiling (the same), 2225997 ground reads against 2225997 - the coast's bound leaves a lake alone
+     (row 11e from 644 s)
+FAIL 11e mk_sea, the Petrel taxiing out onto the beach (the shore 520 m from the lane), 900 frames: the cg 0.83 m over the water at the start (-2..3), the fastest node 4.2 m/s (<= 150); the bits of the exact ground (the same); the nodes came within 6.02 m of the ground (< 0.3: the shore reached); 0 
+PASS 11e mk_sea, the float Cub drifting into the shore (the shore 520 m from the lane), 900 frames: the cg 1.54 m over the water at the start (-2..3), the fastest node 4.6 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.10 m of the ground (< 0.3: the shore reached); 1
+PASS 11e SEA, the Petrel taxiing out onto the beach (the shore 495 m from the lane), 900 frames: the cg 0.83 m over the water at the start (-2..3), the fastest node 20.0 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.06 m of the ground (< 0.3: the shore reached); 254
+PASS 11e SEA, the float Cub drifting into the shore (the shore 495 m from the lane), 900 frames: the cg 1.54 m over the water at the start (-2..3), the fastest node 4.6 m/s (<= 150); the bits of the exact ground (the same); the nodes came within -0.72 m of the ground (< 0.3: the shore reached); 8410
+PASS 12a SHARED WORLD: after every run on it, a C172 standing at w17 (the same bits) and the Petrel onto the beach at mk_sea (the same bits) against a world of its own; 12156 / 12299 ms
+     (row 7 from 925 s)
+PASS hMaxRect: the lattice's ceiling only under the raster, the lower of the two, the off switch first
+PASS FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off
+PASS the solver: the skip 3 cm over the ceiling (the box's, or its cell's), never a ski node nor a tyre on the rough strip's cams
+PASS CEIL-GRID: each cell's ceiling is groundMaxRect over the cell grown by CG_EPS, + the 3 cm, never above the box's; FLYDIY_CEILGRID=0 the off switch
+PASS COAST-CEIL: the island's ceiling takes seaFloor(the rectangle's highest coast) only where that is under 0, the sea floor's law the one it bounds (non-decreasing in sd); FLYDIY_COASTCEIL=0 the off switch
+PASS the world: the wear margin is the live scales' own, never under 0.35
+PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
+(925.5 s)
+GATE GROUNDCEIL: FAIL
+long copy: 1 line(s) differ
