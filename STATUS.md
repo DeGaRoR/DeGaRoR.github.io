@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T06:51:21Z
+# WORKER-1 status, 2026-12-29T07:02:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -64,6 +64,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - matonce-c1  ref=fc3480c82a7ab854e7a08f21ca5d352f13e1cc95
+- tv2pre-b  ref=0eae200b7b7d819dc2aab1944e91d386167b98ea
 - ws834-2  ref=53adcc37d4574dce7bb7c2451b66dabc08e551d5
 - weakphone-2  ref=50dc921aaa3c4b4215f5b5d4d95ceaa6acb43520
 - c1delta-w1  ref=c8a2d8b66b9d21279784074ec89b77f686753255
@@ -1139,6 +1140,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 06:43Z A0 REDS + phone: tabback-6 (ad0f8ffb9, since 06:37Z) EARLY WORD: TABBACK | exit 0 | 95 s | GATE TABBACK: PASS (row 10 (a) now green). Also PASS so far: COMMITHYGIENE, BUILD exit 0, BOOT 0 s, GLLOSS 0 s, CTXRESTORE 30 s, FLIGHTREC 2 s, BETA 216 s, GFX 1 s. PHONETRIP HBPHONE BACKGUARD + node --check running (~7 min).
 - 06:51Z A0 REDS + phone: tabback-6 DONE ALL PASS (claude/ci-results-tabback-6 da9a80d50, ci/tabback-6-out/ with every log; ad0f8ffb9, HEAD checked; 06:37-06:49Z, alone): 10 of 10 PASS - BOOT 0 s, TABBACK 95 s, GLLOSS 0 s, CTXRESTORE 30 s, FLIGHTREC 2 s, BETA 216 s, GFX 1 s, PHONETRIP 224 s, HBPHONE 133 s, BACKGUARD 0 s; EXTRA exit 0: node --check app.js OK, profile.js OK, _tabback_check.js OK; COMMITHYGIENE PASS, BUILD exit 0. seatcull3-c1 started 06:49Z.
 - 06:51Z A0 REDS: matonce-c1 queued right after seatcull3-c1: claude/ci/matonce-c1 fetched, tip fc3480c82a7ab854; standard REDS run.sh; MATONCE + node --check; in place to ci/matonce-c1-out -> claude/ci-results-matonce-c1.
+- 07:02Z A0 REDS: tv2pre-b (the user's test version 2) queued right after matonce-c1: claude/ci/tv2pre-b fetched, tip 0eae200b7b7d819d; standard REDS run.sh; TABBACK GLLOSS PAGEPIN GFX FLIGHTREC BETA + extra.sh; in place to ci/tv2pre-b-out -> claude/ci-results-tv2pre-b. ETA: seatcull3-c1's SEATCULL is running (06:49Z job start), matonce-c1 ~3 min, so tv2pre-b starts ~07:15Z and ends ~07:35Z, well before 11:30Z. seatcull3-c1 so far: COMMITHYGIENE PASS; BUILD exit 0; UISMOKE | exit 1 | 10 s | FAIL, UISMOKE-PHONE | exit 1 | 10 s | FAIL, UISMOKE-PHONEFLY | exit 1 | 1 s | NO VERDICT (its log says GATE UISMOKE: FAIL, under the plain name) - all three died on loading app.js at app.js:24039, the caret under performance.now() in: const WAKE = { lock: null, asking: false, refused: null, last: performance.now(), IDLE: ... (the WAKELOCK code); the logs print no error message line (as ws834-1's UISMOKE at app.js:23331), so I cannot name the error - perhaps UISMOKE's node sandbox has no performance (a guess).
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
