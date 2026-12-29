@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T12:50:09Z
+2026-12-29T12:50:29Z
 RUNNING: idle
-QUEUE PLACES: 1 ws846-1p RUNNING since 12:46:19Z (A0 REDS, aae981455d, PREMISES alone, ~5 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-planes-dc3name-g1 DONE 01:58Z: branch = master on 20 gates (PASS 18, FAIL 2 same rows; OPENORDER PASS both from the uncapped rerun alone)
 planes-dartgear-1 DONE 02:02Z (Planes): build 0, cases 1-4 exit 0 (93b1352ca1)
 reds-na-1 DONE 05:08Z (A0 REDS): PASS 28 / FAIL 3 (DMGDAMP, DMGDETERMINISM, NODUMMY) / NV 0; DERIVED 15 lists, list:58 FAIL
 solidsw15-1 DONE 05:19Z (A0 REDS; a reading): exit 0, 2 JSON (retro 57 solids, gamer 172)
@@ -56,3 +55,4 @@ surfge-c1 DONE 07:57Z (A0 REDS): COMMITHYGIENE+build 0; GE FAIL (410 s); extra 0
 ceilgrid-11 DONE 08:33Z (A0 REDS, rerun): build 0; GROUNDCEIL straight PASS 58/0 (1029.5 s, 11e now passes); run_gates_long --only=GROUNDCEIL PASS 1094.8 s, BATTERY: PASS (2094f878ae)
 pacetrap-1 DONE 08:58Z (A0 REDS): build 0; PACETRAP FAIL (2), STEADY20 NO VERDICT (TRAP is not defined), EVENWAIT PACE FLIGHTREC UISMOKE MATONCE PASS; mutant exit 1 by a crash (paceTrap is not a function), no GATE line (54f07d0113)
 pacetrap-2 DONE 09:17Z (A0 REDS): DONE ALL PASS (build, 7 gates); mutant: GATE PACETRAP: FAIL (3) as meant (0ec5a7baf9)
+ws846-1p DONE 12:50Z (A0 REDS): DONE ALL PASS (build, PREMISES 91 s, extra) (a6896c26f1)
