@@ -1,1 +1,1 @@
-QUEUED water-prem-1n on WORKER-10 (00:03Z 29 Dec): runs after t29b-7 and ws820-1 (A0 REDS); its out goes to ci/water-prem-1n-out/.
+DROPPED water-prem-1n (00:19Z 29 Dec, A0 REDS: swapped for water-prem-2n b1aac24201): never started.
