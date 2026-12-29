@@ -72,3 +72,7 @@ dep:w8:builds/cessna172r_2026-11-08.json: IDENTICAL 20900 frames, hash 34c96040b
 home:builds/cessna172r_2026-11-08.json: IDENTICAL 30900 frames, hash a1ee7f22614954ff | phases parked@0 DEPART@900 TAXI@901 STOP@9980 HOLD@10017 ROLL@10138 LIFTOFF@11166 CLIMB@12460 CROSSWIND@15029 DOWNWIND@17552 BASE@25469 FINAL@28308 | INFO ms after/before: parked 4.11/4.833 ms (900), DEPART 28.099/41.505 ms (1), TAXI 5.02/5.429 ms (9079), STOP 4.699/4.661 ms (37), HOLD 4.69/5.124 ms (121), ROLL 4.864/5.099 ms (1028), LIFTOFF 3.013/3.001 ms (1294), CLIMB 2.88/2.925 ms (2569), CROSSWIND 2.901/2
 off:builds/cessna172r_2026-11-08.json: IDENTICAL 1200 frames, hash 3b78e67f266f9f55 | phases glide@0 ground@120 | INFO ms after/before: glide 9.25/9.027 ms (120), ground 5.345/6.445 ms (1080)
 TRAJ SUMMARY IDENTICAL 8 of 8
+== STEPS A (exit 0)
+STEPS w8: median 6.352 ms a step over 5 rounds of 900 (min 6.333, max 7.279; 6.75 6.33 6.34 7.28 6.35)
+STEPS w20: median 7.381 ms a step over 5 rounds of 900 (min 6.532, max 8.978; 6.53 7.93 8.98 6.68 7.38)
+STEPS w1: median 6.668 ms a step over 5 rounds of 900 (min 6.078, max 7.894; 6.67 7.89 6.08 6.68 6.28)
