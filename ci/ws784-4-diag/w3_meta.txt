@@ -1,2 +1,3 @@
 05:11:42 fresh detached worktree /workspace/wt-ws784-4-diag HEAD d4093944ff189e064b68eb8014ca2d43c869279d; cmd: cd flyDiy && bash ci_input/ws784/jobdiag.sh ../ci/ws784-4-diag (read first: node only, reads only; built files never committed)
 05:26:51 job end (DONE); tracked source changed (built files aside): 0
+05:26:57 worktree removed
