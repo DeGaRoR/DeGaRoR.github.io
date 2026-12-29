@@ -14,4 +14,5 @@ LAWN | exit 0 | 38 s | GATE LAWN: PASS;
 GRASSSIDES | exit 0 | 12 s | GATE GRASSSIDES: PASS;
 GREENGRASS | exit 0 | 35 s | GATE GREENGRASS: PASS;
 FADES | exit 0 | 1 s | GATE FADES: PASS;
+ROCKS | exit 0 | 15 s | GATE ROCKS: PASS;
 == FAIL rows, word for word
