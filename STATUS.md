@@ -1,4 +1,4 @@
-2026-12-29T07:57:47Z
+2026-12-29T08:02:26Z
 RUNNING: nothing - IDLE, ready (4 CPUs, 15 GB, no swap; node v22.23.5); free for A0's delta jobs and the 14:00Z release-count stop
 QUEUE PLACES: (empty)
 
@@ -7,8 +7,7 @@ WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 Finished jobs:
 BROWSER NOTE (reds-full8d-5, 8dec759d6): PHONETAP FAIL (2) = 'page_rig: not on a real GPU' (SwiftShader) and PILOTPAGE FAIL (4) = 'no page target' - the cloud has no GPU; FAIL by their own GATE lines, but no game verdict: they need the GPU box.
 
-(last 36 of 276; every result is on its claude/ci-results-<id> branch)
-w15up-2
+(last 36 of 277; every result is on its claude/ci-results-<id> branch)
 deform-mount5cert
 steer2-a
 deform-armwhy
@@ -44,3 +43,4 @@ spbar-a1
 poselist-5b
 c1delta-a
 ws828-2
+ws828-3
