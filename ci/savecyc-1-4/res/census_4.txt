@@ -3,3 +3,4 @@ builds/boatlab/be103.json | fus STABLE (0/-) | cowl - | 622 s
 builds/boatlab/twoStep.json | fus STABLE (0/-) | cowl - | 644 s
 builds/candidates/carbon_cub_ss.json | fus STABLE (0/-) | cowl - | 469 s
 builds/candidates/ls4_2026-11.json | fus STABLE (0/-) | cowl - | 441 s
+builds/candidates/ruckus_std_2026-11-09.json | fus STABLE (0/-) | cowl - | 405 s
