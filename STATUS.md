@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T00:22:28Z
+# WORKER-1 status, 2026-12-29T00:22:49Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,8 +63,8 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- poselist-5  ref=1854252d4f9fe4a4653492b1effdd8b04037ae29
-- poselist-5  ref=1854252d4f9fe4a4653492b1effdd8b04037ae29
+- poselist-6  ref=55f007da2bb47f43b1a3480b96575eaf490d2dee
+- poselist-6  ref=55f007da2bb47f43b1a3480b96575eaf490d2dee
 - wakelock-1  ref=a268ad7c2fb8e14b47b62617154d4206b6cf7873
 - glfly-1  ref=37cd4fa2158cacd5b81cbb7fa7e094964bb27e84
 - pblur-trace-1  ref=8a1e290e7d841d4479cbc88041709d072dc3f90a
@@ -1099,6 +1099,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 00:01Z A0 REDS: glfly-1 queued right after wakelock-1: claude/ci/glfly-1 fetched, FETCH_HEAD = 37cd4fa21; clone not shallow; run.sh = poselist-1c's (REDS + run_gates_long); BOOT GLLOSS CTXRESTORE PROFILE PHONETRIP HBPHONE + extra.sh (node --check x3); ci/glfly-1-out/ on claude/ci-results-glfly-1. Order: poselist-3a (its dc3 twin since 23:54Z) -> poselist-4a -> wakelock-1 -> glfly-1 -> ws794-1f -> water-imptrees-2t -> plateau-probe-2 -> scuffpool-1b -> modelfree-3.
 - 00:06Z A0 REDS + Garage: poselist-3a DONE (claude/ci-results-poselist-3 05b25a405, ci/poselist-3a-out/ with every log; a1836d2a8, HEAD checked; 23:46-00:05Z, alone): COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 0 | 467 s | GATE POSETOL: PASS (the negative control that failed in 2a now reads right); EXTRA | exit 1: node --check app.js OK, _posetol_check.js OK; POSETOL-dc3 exit 1 (23:54-00:05Z), GATE POSETOL: 2 FAIL - FAIL 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors) [by 0.000036, d 0.0016960 vs bound 0.0016600, mesh 76, why cockpit, frame 145]; FAIL 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose [240 mesh-frames over]. poselist-4a started 00:06Z.
 - 00:22Z A0 REDS: the new queue after poselist-4a (running, its dc3 twin since 00:14Z), every branch fetched and FETCH_HEAD = the SHA you named; clone not shallow: (1) poselist-5 at 1854252d4 (claude/ci/poselist-5c): bash ci/poselist-4a/run.sh (repo root)/out-poselist-5a, then in a second fresh worktree at the same SHA bash ci/poselist-5c/run.sh (repo root)/out-poselist-5c (FRAMECOST UISMOKE) - ci/poselist-5a-out/ and ci/poselist-5c-out/ on claude/ci-results-poselist-5; (2) wakelock-1 a268ad7c2; (3) glfly-1 37cd4fa21; (4) pblur-trace-1 8a1e290e7: bash ci/pblur-trace-job/run.sh (build, never committed, then the trace read) -> ci/pblur-trace-1-out/ on claude/ci-results-pblur-trace-1; (5) pblur-1 a927e5759 (BOOT PBLUR GFX PROFILE PHONETRIP HBPHONE); (6) hudquiet-1 8c5e2d14e (BOOT HUDQUIET BUGPILL FLIGHTREC INSTANT PHONETRIP HBPHONE COVERBOOT); (7) idletimers-1 69005a1b5 (BOOT IDLELAYOUT CARDDRAG BACKGUARD BUGPILL PLANEFICHE GARAGETAPS GARAGEBUGS PHONETRIP HBPHONE INSTANT) - each its own claude/ci-results-<name>, run.sh = the standard REDS one (0-line diff). Then ws794-1f -> plateau-probe-2 -> scuffpool-1b -> modelfree-3, and water-imptrees-2t LAST (dropped if anything else is waiting by then).
+- 00:22Z A0 REDS: SWAP done - poselist-5 (5a/5c) had NOT started, so poselist-6 takes its place right after poselist-4a (still running, its dc3 twin): claude/ci/poselist-6 fetched, FETCH_HEAD = 55f007da2; bash ci/poselist-6a/run.sh (repo root)/out-poselist-6a (POSETOL + the dc3 twin), then a second fresh worktree at 55f007da2, bash ci/poselist-6c/run.sh (repo root)/out-poselist-6c (FRAMECOST UISMOKE); ci/poselist-6a-out/ and ci/poselist-6c-out/ on claude/ci-results-poselist-6 (each keeps the other's dir). poselist-5 is OUT of the queue (not run). Rest unchanged: wakelock-1, glfly-1, pblur-trace-1, pblur-1, hudquiet-1, idletimers-1, ws794-1f, plateau-probe-2, scuffpool-1b, modelfree-3, water-imptrees-2t last.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
