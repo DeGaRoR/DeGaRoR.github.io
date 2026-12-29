@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T02:24:31Z
+# WORKER-1 status, 2026-12-29T02:57:05Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,7 +63,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- wakelock-3  ref=58f628d17e0307cdceeefde4ad1e3eba22b328c9
+- wakelock-4  ref=6bac09f5389a3bc16940a869eed2631d1fcd2076
 - spbar-1c  ref=0ad257626e63fd74d0d25a9385d748bccb7dc850
 - poselist-11  ref=b5e29970592156cb0532ceba25cff63e852ef1f1
 - poselist-11  ref=b5e29970592156cb0532ceba25cff63e852ef1f1
@@ -1118,6 +1118,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 02:19Z A0 REDS: poselist-11 / insidetol-6 / keptlag-2 queued; refs fetched, FETCH_HEAD = the SHA you named; all standard REDS run.sh. poselist-11 (b5e299705) after spbar-b: FIRST (cd flyDiy and node --check src/viewer/app.js and node --check tools/_posetol_check.js), then 11a, then 11c in a fresh worktree -> ci/poselist-11a-out/ and ci/poselist-11c-out/ on claude/ci-results-poselist-11; ci/poselist-11-surf NOT run (W5's). insidetol-5 OUT (never started) -> insidetol-6 (0349dd58a; extra.sh = -5's; insidetol-6-surf NOT run). keptlag-2 (bff837829; POSETOL FRAMECOST UISMOKE + node --check x2; keptlag-2-surf NOT run) right after insidetol-6. Order: phone-freeze-2 (running) -> spbar-b -> 11a -> 11c -> ctxloss-3 -> ws794-1f -> insidetol-6 -> keptlag-2 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
 - 02:19Z A0 REDS + phone: phone-freeze-2 (140fbd408) so far: COMMITHYGIENE PASS; BUILD exit 0; BOOT | exit 0 | 0 s | PASS; WAKELOCK | exit 1 | 304 s | NO VERDICT - all 7 rows ok AND all 5 selftests (a-e) ok, then node died before its GATE line on an UNHANDLED rejection: Error [NotAllowedError]: Wake Lock permission request denied at Object.request (tools/_wakelock_check.js:51:52) at src/viewer/app.js:23860:55 (the fake lock's refusal, as for row 5. CORRECTION of my first post: app.js wakeSync's chain DOES carry a rejection handler (app.js:23864 e => { WAKE.asking = false; WAKE.refused = ... }), so the escaped rejection is not from that chain as served - I cannot tell from the log which copy let it go, maybe a selftest mutant of app.js; I did not dig further); run_gates: WAKELOCK FAIL 304.1 s. GLLOSS | exit 0 | 0 s | PASS. The rest running.
 - 02:24Z A0 REDS: wakelock-3 queued RIGHT AFTER phone-freeze-2: claude/ci/wakelock-3 fetched, FETCH_HEAD = 58f628d17; standard REDS run.sh; WAKELOCK + extra.sh -> ci/wakelock-3-out/ on claude/ci-results-wakelock-3. Order: phone-freeze-2 (running) -> wakelock-3 -> spbar-b -> poselist-11 -> ctxloss-3 -> ws794-1f -> insidetol-6 -> keptlag-2 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
+- 02:57Z A0 REDS: wakelock-3 had NOT started -> wakelock-4 (claude/ci/wakelock-4 fetched, FETCH_HEAD = 6bac09f53; standard REDS run.sh; WAKELOCK GFX BOOT PROFILE + node --check) in its place, right after phone-freeze-2 -> ci/wakelock-4-out/ on claude/ci-results-wakelock-4; wakelock-3 OUT. phone-freeze-2 at gate 13 of 17: BETA PASS 216 s, FLIGHTREC PASS 2 s, GFX | exit 1 | 0 s | FAIL - FAIL no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS): src/viewer/app.js 2 > 1; PHONETRIP PASS 237 s, HBPHONE PASS 138 s, STORAGE PASS 1 s, CTXRESTORE PASS 29 s; BOOTLIFT PASS 1509 s, BACKGUARD PASS, PAGEPIN PASS 57 s.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
