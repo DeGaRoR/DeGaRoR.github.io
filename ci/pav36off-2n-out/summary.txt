@@ -6,4 +6,5 @@ node v22.23.5 nproc 4 start 2026-12-29T12:08:28Z
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 PAVEMENT | exit 0 | 60 s | GATE PAVEMENT: PASS;
+PATCHWORKER | exit 0 | 469 s | GATE PATCHWORKER: PASS;
 == FAIL rows, word for word
