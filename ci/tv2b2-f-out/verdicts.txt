@@ -3,3 +3,5 @@ BUILD | exit 0
 FLOATBITS shard 0/4 | exit 1 | 1267 s | GATE FLOATBITS: FAIL;
 FLOATBITS shard 1/4 | exit 0 | 1446 s | GATE FLOATBITS: PASS;
 FLOATBITS shard 2/4 | exit 0 | 1482 s | GATE FLOATBITS: PASS;
+FLOATBITS shard 3/4 | exit 1 | 816 s | GATE FLOATBITS: FAIL;
+EXTRA | exit 0
