@@ -1,1 +1,40 @@
-RUNNING weakphone-1 (started 05:44:23): claude/ci/weakphone-1 df4d74ea3, bash ci/weakphone-1/run.sh "/workspace/wt-job-weakphone-1/out-weakphone-1" as written, from the repo root, alone (one lane); out-weakphone-1/ copied to ci/weakphone-1-out/ (PNGs and JSONs included) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) weakphone-1
+JOB weakphone-1
+HEAD 048d0ddcb7c01060cf38cc13f069d0b56e21bb2d
+node v22.23.5 nproc 4 start 2026-12-29T05:44:26Z
+end 2026-12-29T06:36:41Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+PBLUR | exit 0 | 711 s | GATE PBLUR: PASS;
+HUDQUIET | exit 0 | 333 s | GATE HUDQUIET: PASS;
+IDLELAYOUT | exit 0 | 83 s | GATE IDLELAYOUT: PASS;
+CARDDRAG | exit 1 | 0 s | GATE CARDDRAG: FAIL;
+CARDS | exit 0 | 2 s | GATE CARDS: PASS;
+BUGPILL | exit 0 | 0 s | GATE BUGPILL: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
+PHONETAP | exit 1 | 1 s | GATE PHONETAP: FAIL (2);
+PHONELAND | exit 0 | 0 s | GATE PHONELAND: PASS;
+PHONETRIP | exit 0 | 248 s | GATE PHONETRIP: PASS;
+PHONEBENCH | exit 0 | 2 s | GATE PHONEBENCH: PASS;
+HBPHONE | exit 0 | 142 s | GATE HBPHONE: PASS;
+PROFILE | exit 0 | 335 s | GATE PROFILE: PASS;
+FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
+INSTANT | exit 0 | 814 s | GATE INSTANT: PASS;
+COVERBOOT | exit 0 | 211 s | GATE COVERBOOT: PASS;
+BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
+PLANEFICHE | exit 0 | 10 s | GATE PLANEFICHE: PASS;
+GARAGETAPS | exit 0 | 187 s | GATE GARAGETAPS: PASS;
+GARAGEBUGS | exit 0 | 49 s | GATE GARAGEBUGS: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+CARDDRAG |   FAIL G a smaller window: the card comes back on screen (960px, 540px)
+== extra.log (tail 80)
+src/viewer/app.js OK
+src/viewer/card_drag.js OK
+src/viewer/editor.js OK
+src/viewer/gfx_settings.js OK
+tools/_hudquiet_check.js OK
+tools/_idlelayout_check.js OK
+tools/_pblur_check.js OK
