@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T11:33:40Z)
+# WORKER-3 status (2026-12-29T11:52:31Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2682,6 +2682,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [11:15Z] * A0 REDS: surf4-1 QUEUED after ceilgrid-c1b: claude/ci-surf4 = 6deba9fde67788ee32d7a66e4bf342db0fd024d8 fetched; run.sh read (diff vs surf3c: B = 2dcf9ff219 at ../surf4_B; probe() now 'env FLYDIY_GROUND_RASTER=1 "${@:3}"' + an exit line - the fault I posted is fixed; 3 NEGs grid / reach / road with per-phase checks; STEPS A B A B + PROFILE; 19 gates incl. REGGRID; 'git status at the end' line), probe.js / probe2.js / steps.js / surf_traj.js / traj_cmp.js / cmp.js read (node; probe and traj write only their out JSON). Fresh detached worktree /workspace/wt-surf4-1 + HEAD check; out ci/surf4-1-out/ (.txt/.log/.lines/.doc + prof/*.log; summary.txt carries the git status lines) on claude/ci-results-surf4-1. ~2-3 h. ceilgrid-c1b (DMGDETERMINISM) running.
 [11:26Z] * A0 REDS: ceilgrid-c1b DONE 11:25Z (claude/ci-results-ceilgrid-c1b cca7ca6917): COMMITHYGIENE PASS, BUILD 0, 'DMGDETERMINISM | exit 1 | 1076 s | GATE DMGDETERMINISM: FAIL', EXTRA 0 (30_solver.js OK). Its 20 FAIL rows are IDENTICAL, row for row and hash for hash, to surfge-c3's and ws784-3-fix's (the 2 STRAY builtin sin/cos at 43_pilot.js:4155 hAt, 18 Chromium-vs-node rows, the page-Math-vs-node-builtins row) - a325630fb0's 30_solver.js change does not move them. surf4-1 STARTED (fresh detached worktree, HEAD checked).
 [11:33Z] * A0 REDS: surf4-1 so far: COMMITHYGIENE PASS, builds A 0 / B 0, both probes exit 0, PROBE exit 0 (SAME). All 3 NEGs CAUGHT with their markers read: grid 'base + roads 0 differ, the editor's phases 256275 differ -> the editor's changes reach the grid'; reach 'base 48354 differ -> a reach too tight is seen'; road 'roads 48402 differ -> a road cut too tight is seen'. A's core restored (2a10df9b52ae...). TRAJ x8 running, then STEPS, PROFILE, 19 gates.
+[11:52Z] * A0 REDS: surf4-1 TRAJ 'IDENTICAL 8 of 8'. STEPS (no profiler, alone, A B A B, median ms a step over 5 rounds of 900): w8 A 6.352 / B 8.272 / A 6.101 / B 8.656; w20 A 7.381 / B 7.535 / A 6.341 / B 8.031; w1 A 6.668 / B 5.806 / A 5.266 / B 5.930. A's first round was noisy (w20 6.53-8.98, w1 6.08-7.89); its second tight (w8 6.02-6.49). Read: w8 ~-27% (6.1-6.35 vs 8.3-8.7), w20 ~-12% on the 2nd pair, w1 mixed (2nd pair A 5.27 vs B 5.93; 1st pair A slower but noisy). PROFILE running, then 19 gates.
 
 ## Running now
 none
