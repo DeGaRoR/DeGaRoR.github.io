@@ -57,3 +57,7 @@ PAVEXACT  PASS   453.3 s
 GATE PLANETHUMB: PASS
 PLANETHUMB PASS     0.0 s
 == line 15 start 05:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RETRACT
+   line 15 exit 0 05:13:30
+GATE RETRACT: PASS
+RETRACT   PASS   555.6 s
+== line 16 start 05:13:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TANKTAIL
