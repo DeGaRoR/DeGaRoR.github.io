@@ -1,7 +1,8 @@
-RUNNING tabback-4
+DONE (reds: read against master d33acdc92a's base) tabback-4
 JOB tabback-4
 HEAD f9674e3ed77e5b82167809d1ef37b6d6b6947ad2
 node v22.23.5 nproc 4 start 2026-12-29T05:27:48Z
+end 2026-12-29T05:39:01Z
 == verdicts
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,5 +14,14 @@ FLIGHTREC | exit 0 | 1 s | GATE FLIGHTREC: PASS;
 BETA | exit 0 | 203 s | GATE BETA: PASS;
 GFX | exit 0 | 0 s | GATE GFX: PASS;
 PHONETRIP | exit 0 | 216 s | GATE PHONETRIP: PASS;
+HBPHONE | exit 0 | 134 s | GATE HBPHONE: PASS;
+BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 TABBACK |   FAIL   10 (a) the phone's garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool
+== extra.log (tail 80)
+src/viewer/app.js OK
+src/viewer/flight_recorder.js OK
+src/viewer/profile.js OK
+src/viewer/welcome.js OK
+tools/_tabback_check.js OK
