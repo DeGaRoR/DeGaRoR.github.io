@@ -1,1 +1,7 @@
-RUNNING surfge-c2 08:02:57
+RUNNING surfge-c2
+JOB surfge-c2
+HEAD 6ff8df1bf71be60a361b4f22abd6440d47eea577
+node v22.23.5 nproc 4 start 2026-12-29T08:03:00Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
