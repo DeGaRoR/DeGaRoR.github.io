@@ -13,4 +13,6 @@ PREMISES | exit 0 | 72 s | GATE PREMISES: PASS;
 STRIPINC | exit 0 | 358 s | GATE STRIPINC: PASS;
 ROADLOD | exit 0 | 1 s | GATE ROADLOD: PASS;
 PAVEXACT | exit 0 | 412 s | GATE PAVEXACT: PASS;
+HITBOX | exit 0 | 366 s | GATE HITBOX: PASS;
+PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 == FAIL rows, word for word
