@@ -1,2 +1,4 @@
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
+GE | exit 1 | 458 s | GATE GE: FAIL;
+EXTRA | exit 0
