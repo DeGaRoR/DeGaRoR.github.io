@@ -1,2 +1,3 @@
 05:27:22 fresh detached worktree /workspace/wt-ws772-10 HEAD 143a9c2f2158e015ff16fdac209fc452368955a6; cmd: cd flyDiy && bash ci_input/ws772/job10.sh ../ci/ws772-10 (read first: node only, reads only; built files never committed)
 06:04:42 job end (DONE); tracked source changed (built files aside): 0
+06:04:49 worktree removed
