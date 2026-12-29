@@ -24662,6 +24662,8 @@
     // one every ~34 s, each a second of juddering 60 - on a scene that never held it. 5, 10, 20 .. 300 s: ~7 trials, then one
     // every 5 min; 60 held 20 s past a trial still forgets the backoff (G990)
     const HOLD_MAX = 300000;
+    // WS-837 PACE-TRAP (frame(), below): the switch, a refresh's lateness that marks it old (ms), how near the wanted one must be (ms), the count
+    const TRAP = { on: !!(W.location && /[?&]pacetrap=1(&|$)/.test(W.location.search || '')), late: 4, edge: 5, n: 0 };
     function setCap(c, now) { if (c === P.cap) return; P.cap = c; P.iv = []; P.work = []; P.strikes = P.goods = 0; P.t0 = now; tellScale(); }
     // STEADY-20 (the user, 14 Dec, via A0 - the 1660 Ti log's mark 5: "feels choppy even though fps says 22"): at the 30 cap a frame
     // that misses its refresh waits for the next one, so a machine that cannot hold 33 ms delivers 33 / 50 / 33 / 50 ms - 22-24 on
@@ -24715,7 +24717,17 @@
       if (P.legacy || typeof ts !== 'number') { P.dt = 1 / 60; P.steps = 1; return P; }
       const cap = (ST.cap && P.mode === 30) ? ST.cap : capOf(), iv = cap ? 1000 / cap : 0;   // STEADY-20: the even 20 under the 30 (above)
       if (P.even && P.refT) { const g = ts - P.refT; P.refT = 0; if (g > 3 && g < 40) P.tick = P.tick ? P.tick + 0.1 * (g - P.tick) : g; }
-      if (iv && P.lastT && ts < P.due - 2) { P.refT = ts; return null; }
+      P.trapAt = 0;   // WS-837 PACE-TRAP: the time a taken old refresh was given (the loop reads it)
+      if (iv && P.lastT && ts < P.due - 2) {
+        // WS-837 PACE-TRAP (?pacetrap=1, off by default; the evenness study 29 Dec, 2.5): a picture that ends 0-5 ms BEFORE its wanted
+        // refresh is handed the OLD refresh first (its time a whole refresh back, the callback late because the page was busy); refused,
+        // the wanted one a moment later meets a picture still on its way and is skipped: 50 ms. Here, a refresh that came LATE (4 ms past
+        // its own time) when the wanted one is under 5 ms away is taken, with the wanted refresh's time; a prompt refresh (a light page,
+        // any screen) is refused as before
+        const now = TRAP.on && cap <= 30 ? performance.now() : 0;
+        if (now && now - ts >= TRAP.late && P.due - now <= TRAP.edge && P.due - now > -iv) { ts = P.due; P.trapAt = ts; TRAP.n++; }
+        else { P.refT = ts; return null; }
+      }
       const dms = P.lastT ? ts - P.lastT : 1000 / 60;
       if (iv) P.due = (P.due && ts - P.due < iv) ? P.due + iv : ts + iv;
       const hadT = P.lastT > 0;
@@ -24845,6 +24857,7 @@
       state: () => ({ mode: P.mode, cap: capOf(), legacy: P.legacy, steps: P.steps, dt: P.dt, stats: Object.assign({}, P.stats), holdUpS: Math.max(0, (P.holdUp - performance.now()) / 1000) | 0,
                       dilation: api.dilation, stepMs: wk() ? wk().stepMs : P.stepMs, otherMs: P.otherMs, droppedS: wk() ? wk().droppedS : P.droppedS, workMs: P.lastWork, rateFps: P.lastRate || 0, trials: P.trials,
                       simw: !!wk(), steady: { on: ST.on, cap: ST.cap || null, trial: !!ST.trial, tries: ST.tries, holdUpS: Math.max(0, (ST.holdUp - performance.now()) / 1000) | 0, stats: Object.assign({}, ST.stats) } }) };
+    api.paceTrap = on => { if (on != null) TRAP.on = !!on; return { on: TRAP.on, n: TRAP.n }; };   // WS-837 PACE-TRAP: the switch and its count
     W.FLYDIY_PACE = api;
     return api;
   })();
@@ -25125,7 +25138,8 @@
     }
     if (evenT) { clearTimeout(evenT); evenT = 0; }   // (a refresh came in time after all)
     if (timed) PACE.evened();
-    if (FR) FR.begin(ts, pc);          // G620: the flight recorder's row for this frame
+    if (pc.trapAt) ts = pc.trapAt;   // WS-837 PACE-TRAP: an old refresh taken (PACE.frame) carries the wanted refresh's time
+    if (FR) FR.begin(ts, pc);         // G620: the flight recorder's row for this frame
     const fdt = pc.dt, tLoop0 = perfNow();
     matOnceRelease();   // (MATONCE: never a hold into the frame's writers, whatever the last frame did)
     let physMs = 0, simDt = 0, ran = 0;
