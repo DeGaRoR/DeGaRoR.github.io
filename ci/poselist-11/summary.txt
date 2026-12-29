@@ -1,1 +1,11 @@
-RUNNING poselist-11 (started 04:22:22): claude/ci/poselist-11 b5e299705, bash ci/poselist-11c/run.sh "/workspace/wt-job-poselist-11/out-poselist-11c" as written, from the repo root, alone (one lane); out-poselist-11c/ copied to ci/poselist-11c-out/ (PNGs and JSONs included) and pushed after every gate
+DONE ALL PASS poselist-11c
+JOB poselist-11c
+HEAD f8ea8eb2ed2de58be5960cf2a5fe453435e825cf
+node v22.23.5 nproc 4 start 2026-12-29T04:22:25Z
+end 2026-12-29T04:28:28Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+FRAMECOST | exit 0 | 255 s | GATE FRAMECOST: PASS;
+UISMOKE | exit 0 | 105 s | GATE UISMOKE: PASS;
+== FAIL rows, word for word
