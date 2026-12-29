@@ -5669,6 +5669,14 @@
   function lstCount(k, kept) { const L = poseTolS.lst || (poseTolS.lst = {}); const c = L[k] || (L[k] = [0, 0]); c[kept ? 1 : 0]++; }
   // the largest |a - b| over two arrays of one length (Infinity: never written, or not comparable)
   function lstGap(a, b) { if (!a || !b || a.length !== b.length) return Infinity; let m = 0; for (let i = 0; i < a.length; i++) { const d = Math.abs(a[i] - b[i]); if (d > m) m = d; } return m; }
+  // (Perf 29 Dec, the DC-3 standing: pose 0.77 ms with the lists against 0.50 without - every surface copied and scanned the
+  // whole station-delta set on every picture. Now ONE copy a picture of a delta set, shared by every item written on it, and its
+  // largest change since a copy measured once a picture per copy; the flex gap is read only when the turn left room for it)
+  let LST_F = 0;
+  function lstSnap(dl) { const S = dl._lsnap; if (S && S.f === LST_F) return S;
+    return (dl._lsnap = { f: LST_F, P: dl.P ? Float64Array.from(dl.P) : null, N: dl.N ? Float64Array.from(dl.N) : null, gf: -1, g: 0 }); }
+  function lstSnapGap(dl, S) { if (S.gf === LST_F) return S.g; S.gf = LST_F;
+    const g2 = (a, b) => (!a && !b) ? 0 : lstGap(a, b); return (S.g = Math.max(g2(dl.P, S.P), g2(dl.N, S.N))); }
   function lstPut(r, k, a) { const W = r._lw || (r._lw = {}); if (!W[k] || W[k].length !== a.length) W[k] = new Float64Array(a.length); W[k].set(a); }
   function lstFlat(r, k, rows) { const n = rows.length * 3, F = r._lf || (r._lf = {}); const a = F[k] && F[k].length === n ? F[k] : (F[k] = new Float64Array(n));
     for (let m = 0; m < rows.length; m++) { const v = rows[m]; a[m * 3] = v[0]; a[m * 3 + 1] = v[1]; a[m * 3 + 2] = v[2]; } return a; }
@@ -5931,6 +5939,7 @@
     // control more than 1e-4 since the pose last APPLIED (the generated skin's rule, above); the wheels, the engine
     // units, the cockpit's controls and the castor (object transforms) are posed every frame as before.
     let still = false, stillN = false, linkOnly = false, rigTol = 0, rigForce = true, listForce = true;   // (WS-596: the per-mesh decision's tolerance and its force)
+    LST_F++;   // (POSE-LIST: a new picture for the shared delta copies)
     { const n3 = sim.n * 3, P = model._poseNG;
       const nb = (P && P.nb.length === n3) ? P.cur : new Float64Array(n3);
       genNodeBody(sim, nb);
@@ -6241,11 +6250,11 @@
         if (!listForce && !POSE_LIST_OFF && Wl && Wl.R && Wl.g === gS) {
           let mv = 0; const o = Wl.R;
           for (let c = 0; c < 3; c++) { let v = Math.abs(rt[9 + c] - o[9 + c]); for (let j = 0; j < 3; j++) v += Math.abs(rt[c * 3 + j] - o[c * 3 + j]) * C.b[j]; if (v > mv) mv = v; }
-          if (flexS) mv += Math.abs(gS) * rigWF(s) * Math.max(lstGap(dlS.P, Wl.P), lstGap(dlS.N, Wl.N));
-          if (dA) mv += lstGap(dA, Wl.A);
+          if (flexS && mv <= rigTol) mv += Math.abs(gS) * rigWF(s) * (Wl.S ? lstSnapGap(dlS, Wl.S) : Infinity);
+          if (dA && mv <= rigTol) mv += lstGap(dA, Wl.A);
           if (lstKeep(s, 'surf', mv, rigTol)) continue;
         } else lstCount('surf', false);
-        lstPut(s, 'R', rt); if (flexS) { if (dlS.P) lstPut(s, 'P', dlS.P); if (dlS.N) lstPut(s, 'N', dlS.N); } if (dA) lstPut(s, 'A', dA); s._lw.g = gS; }
+        lstPut(s, 'R', rt); if (flexS) s._lw.S = lstSnap(dlS); if (dA) lstPut(s, 'A', dA); s._lw.g = gS; }
       for (let i = 0; i < b.length; i += 3) {
         const x = b[i], y = b[i + 1], z = b[i + 2];
         out[i]     = R9[0] * x + R9[1] * y + R9[2] * z + tx;
