@@ -1,0 +1,12 @@
+P10 {"mode":"W0","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.816,"buoyKg":0,"t":0},"end":{"buoyPeakKg":9149.231,"peakFrame":14,"weightKg":1010.183,"ratio":9.057,"yields":759,"breaks":4,"first":{"f":13,"beam":591,"tag":"SPD-WR:gear"},"cg":0.501}}
+MODE W0 exit 0
+P10 {"mode":"W1","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.5,"buoyKg":0,"t":0},"end":{"buoyPeakKg":1086.81,"peakFrame":41,"weightKg":1010.14,"ratio":1.076,"yields":0,"breaks":0,"first":null,"cg":0.473}}
+MODE W1 exit 0
+P10 {"mode":"W2","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.5,"buoyKg":0,"t":0},"end":{"buoyPeakKg":1051.88,"peakFrame":203,"weightKg":1010.14,"ratio":1.041,"yields":0,"breaks":0,"first":null,"cg":0.473}}
+MODE W2 exit 0
+P10 {"mode":"C1","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.816,"buoyKg":0,"t":0},"end":{"buoyPeakKg":10513.979,"peakFrame":14,"weightKg":1010.184,"ratio":10.408,"yields":0,"breaks":0,"first":null,"cg":0.502},"peakTop":["362:HTL-S6BL:tail:0.13c","124:WR-WR:wing:0.128t","214:WR-WR:wing:0.126t","123:WF-WF:wing:0.121t","213:WF-WF:wing:0.119t","408:HTR-S6BR:tail:0.111c"],"peak591":{"t":0.025,"c":0.002}}
+MODE C1 exit 0
+P10 {"mode":"C2","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.5,"buoyKg":0,"t":0},"end":{"buoyPeakKg":1080.84,"peakFrame":0,"weightKg":1010.184,"ratio":1.07,"yields":0,"breaks":0,"first":null,"cg":0.499},"peakTop":["361:HTL-S6TL:tail:0.1c","408:HTR-S6BR:tail:0.096c","362:HTL-S6BL:tail:0.082c","409:HF-HF:tail:0.076t","407:HTR-S6TR:tail:0.068c","410:HR-HR:tail:0.063c"],"peak591":{"t":0.01,"c":0}}
+MODE C2 exit 0
+P10 {"mode":"C3","build":"builds/boatlab/be103.json","settle":{"cg0":0.816,"cg1":0.5,"dY":-0.316,"vMax":0.059,"pageCg0":0.816,"sea":"SEA"},"at0":{"cg":0.5,"buoyKg":0,"t":0},"end":{"buoyPeakKg":1014.217,"peakFrame":17,"weightKg":1010.184,"ratio":1.004,"yields":0,"breaks":0,"first":null,"cg":0.499},"peakTop":["362:HTL-S6BL:tail:0.061c","408:HTR-S6BR:tail:0.059c","409:HF-HF:tail:0.055t","361:HTL-S6TL:tail:0.042c","407:HTR-S6TR:tail:0.04c","314:CGE-S3BR:fus:0.038c"],"peak591":{"t":0.007,"c":0}}
+MODE C3 exit 0
