@@ -10,9 +10,12 @@
 // the Twin Otter v2, list or not, with the certificate -
 //   dive   placed and settled, 30 m up, 60 m/s along, 25 m/s down, then 30 s (the wreck slides and lies still)
 // and, asked by name only (--modes=...), THE OBSTACLES (WS-768, 28 Dec: an obstacle arms the frame only when it is in reach):
-//   nearcar  every list plane parked as in stand, a car (4.5 x 1.8 x 1.6 m) abeam of its CG, out of reach but in the solver's list
+//   nearcar  every list plane parked as in stand, a car (4.5 x 1.8 x 1.6 m) abeam of its CG, in the solver's list, AT THE EDGE OF REACH:
+//            the helper's car stands with its 4.5 m length ACROSS the heading (29_obstacles box: local x the 1.8 m width, along
+//            (fx, fz)), so its end is 2.25 m nearer than its centre - in the frame box's 1 m margin for a half-width over ~4.75 m,
+//            out of it under that (WS-768 round 1: the C172, the DC-3, the Spitfire stay armed; the Ruckus is not)
 //            (its half-width + 2.4 m, at least 8 m) - 240 frames, raw and cert
-//   crashcar the crash, a car across the strip 12 m ahead of the CG - raw and cert
+//   crashcar the crash, a car 12 m ahead of the CG, its 4.5 m length along the strip (the helper turned by (-fz, fx)) - raw and cert
 //   divecar  the dive past a row of cars 12 m to the side, one every 20 m from 20 to 260 m ahead (the DC-3's and Twin Otter's
 //            wings reach them, the C172R's not) - cert
 // A row: yields, breaks, the first 40 broken members by their tags, a sha1 of p and v, finite; a: the frames armed over the run;
@@ -70,7 +73,7 @@ function run(d0, cert, mode) {
   const { sim, strip, W } = place(d);
   const fx = Math.cos(strip.hdg || 0), fz = Math.sin(strip.hdg || 0);
   let N = 240;
-  if (mode === 'nearcar') {   // abeam, out of reach (its widest node's offset across + the car's half-width 0.9 + 1.5 m), at least 8 m
+  if (mode === 'nearcar') {   // abeam: its widest node's offset across + 2.4 m, at least 8 m, to the car's centre (its end 2.25 m nearer: see the head)
     const g = cgOf(sim); let w = 0; for (let i = 0; i < sim.n; i++) w = Math.max(w, Math.abs((sim.p[i*3] - g[0]) * -fz + (sim.p[i*3+2] - g[2]) * fx));
     const dd = Math.max(8, w + 2.4); car(W, g[0] - fz * dd, g[2] + fx * dd, fx, fz);
   }

@@ -5547,6 +5547,7 @@ function makeSim(def, world) {
       if (Number.isFinite(H)) { hbH = H + GC_MARGIN + 1e-6; hbLive = true; }
     }
     _fbOk = false; obstFrame(dtFrame);              // WS-768: the frame box is worked out afresh, on first use
+    out.obstNear = _obNearN;                        // (WS-768: the obstacles in reach this frame, armFrame's _obNear; GATE OBSTARM counts it)
     trunkFrame(dtFrame);
     if (NOSE) noseFrame(dtFrame);                   // G2013 (DMG-NOSE)
     wetArmFrame(dtFrame);                           // G1384: the water's pass only on a frame that can reach it
