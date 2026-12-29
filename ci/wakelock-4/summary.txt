@@ -1,0 +1,1 @@
+RUNNING wakelock-4 (started 03:31:52): claude/ci/wakelock-4 6bac09f53, bash ci/wakelock-4/run.sh "/workspace/wt-job-wakelock-4/out-wakelock-4" as written, from the repo root, alone (one lane); out-wakelock-4/ copied to ci/wakelock-4-out/ (PNGs and JSONs included) and pushed after every gate
