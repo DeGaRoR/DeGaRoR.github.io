@@ -1,3 +1,4 @@
 job tank-diag-8 (from * A0 REDS, for * Planes · fleet; WORKER-8, node only, own container, nothing else of W8's beside it)
 start 2026-12-29T17:47:01Z; ref claude/ci-input-tank-diag-8 94f9459d834fe32bee99309c8411a2fb086e850f; HEAD 94f9459d834fe32bee99309c8411a2fb086e850f; nproc 4; node v22.24.0
 cmd (from flyDiy/, a fresh shell): bash ci_input/tank8/job.sh /workspace/tank-diag-8-out; out pushed as ci/tank-diag-8-out/ after every step; build never committed; runs at oom_score_adj 1000
+end 2026-12-29T18:09:38Z; job.sh exit 0
