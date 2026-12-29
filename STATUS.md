@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T03:35:41Z)
+# WORKER-3 status (2026-12-29T04:49:43Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2642,6 +2642,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [03:35Z] * A0 REDS: ws784-3-fix resume, first red: 'DMGDETERMINISM 1 GATE DMGDETERMINISM: FAIL' 1083 s. 20 FAIL rows: the first, word for word: 'FAIL the census: 628 sin / cos / pow sites in src/core on CORE_MATH, 25 kept the builtin (pow(x, 2 | 0.5), the GLSL text), 2 STRAY on the builtin: 43_pilot.js:4155 hAt sin, 43_pilot.js:4155 hAt cos (node tools/_core_math_sites.js --apply)'; the other 19 are Chromium-vs-node hash rows on cub/jodel/metal (e.g. 'FAIL cub/taxi/on: Chromium 158.0.8127.88 b171533dffd2cd28 (0 broken, 0.0 J) - node 01a9cb4758acf062 (0)') - every case differs, even 0-broken ones, so it reads as the stray builtin sin/cos in 43_pilot.js:4155 (node's tier sets themselves agree: 'one hash ... under 3 tier sets'). Before it: FLOATCG SKIS JOINPARITY FLOATKIT SAVE FLOATS FLOATDUP FLOATLETTERS HULL FLOATSCLASSIC PARKED all PASS. TANKTAIL running, then STARTER COMMITHYGIENE, DERIVED.
 [03:35Z] * A0 REDS: ws784-3-fix resume: 'TANKTAIL 1 GATE TANKTAIL: FAIL' 21.7 s, one row word for word: 'FAIL 3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)'. STARTER PASS, COMMITHYGIENE PASS. DERIVED (11 floatplanes, timeout 9000) now running. So far 13 of 15: 2 red (DMGDETERMINISM, TANKTAIL), 13 PASS; FLOATBITS (before the pause) red.
 [03:35Z] * A0 REDS: correction to my last line: all 15 resumed gates are done: 13 PASS, 2 FAIL (DMGDETERMINISM, TANKTAIL); not '13 of 15'.
+[04:49Z] * A0 REDS: ws784-3-fix DONE 04:49Z (claude/ci-results-ws784-3-fix 9e2c017574, checked; w3_summary 'DONE ... resumed after FLOATBITS'). Whole job at a93a0d45be: build 0; 16 gates: 13 PASS (FLOATCG SKIS JOINPARITY FLOATKIT SAVE FLOATS FLOATDUP FLOATLETTERS HULL FLOATSCLASSIC PARKED STARTER COMMITHYGIENE), 3 FAIL: FLOATBITS (shards 0/4 list:58 x3 rows, 3/4 list:27 x1; before the pause), DMGDETERMINISM (20 rows: the census's 2 STRAY builtin sin/cos at 43_pilot.js:4155 hAt, then 19 Chromium-vs-node hash rows), TANKTAIL (1 row: '3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)'). DERIVED on the 11 floatplanes: GATE DERIVED: PASS, all 11 ok. No source changed; worktree removed. My queue is EMPTY now; W3 idle, ready for the next job.
 
 ## Running now
 none
