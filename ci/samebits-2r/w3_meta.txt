@@ -1,3 +1,4 @@
 17:46:44 fresh detached worktree /workspace/wt-samebits-2r HEAD ba26526b212fd30ccfeb49e03985ef48b55419b3; SAMEBITS then SAMEBITSSELF, each alone, GATES_CORE=1 run_gates_long.js --jobs=1 --only=<G> (gate timeout 1800 s -> 10800 s; samebits-2's SAMEBITS shards 0-2 and SAMEBITSSELF shard 0 hit ETIMEDOUT 1800 s = NO VERDICT); out on claude/ci-results-samebits-2r
 17:46:48 build exit 0
 17:46:48 long copy exit 0
+19:49:03 SAMEBITS (long) exit 1 7332 s

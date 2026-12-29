@@ -1,0 +1,19 @@
+#### SAMEBITS
+--- shard 0/4 (2090.8 s) ---
+GATE SAMEBITS [shard 0/4]: 4 cards, a process each
+  FAIL  ANCHOR the save a fresh open's | tail.vSweep: 27.259940552103952 -> 27.259940552103906 ; tail.stabH: 0.025982391039480288 -> 0.02598239103948016 ; tail.vHeight: 1.650241123737893 -> 1.6502411237378918 ; tail.vChord: 0.6796139916672734 -> 0.679613991667274 ; tail.vX: 4.371374993255817 -> 4.3713749932558175
+  FAIL list:109 PA-28 Cherokee
+  1 cards here: 0 give themselves back, 1 do not (list:109 (ANCHOR)), 0 without a verdict
+GATE SAMEBITS: FAIL
+(exit code 1)
+--- shard 1/4 (2134.9 s) ---
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+--- shard 2/4 (2077.0 s) ---
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+--- shard 3/4 (1017.3 s) ---
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+SAMEBITS  FAIL  2134.9 s  [4 shards]
+BATTERY: FAIL — never deliver red.
