@@ -1,0 +1,4 @@
+job ws772-8 (* A0 REDS, Planes: seaplanes probe, node only); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T04:22:54Z
+git fetch --deepen=200 origin master: exit 0
+claude/ci-input-ws772-8 = 16a8dbb9dd7b4bc6c3403b4f10202d27ae0033c8
+HEAD 16a8dbb9dd7b4bc6c3403b4f10202d27ae0033c8 (fresh detached worktree); cmd: cd flyDiy && bash ci_input/ws772/job8.sh ../ci/ws772-8; its out (build.txt, exit.txt, probe8.txt) copied into this folder; nothing built is pushed
