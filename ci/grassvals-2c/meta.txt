@@ -1,0 +1,2 @@
+job grassvals-2c (* A0 REDS, World-rocks: COMMITHYGIENE, build, gates.txt as committed (8 gates, COMMITHYGIENE again among them) each alone, extra); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T12:53:04Z
+ref claude/ci/grassvals-2c = 0e1c17b0257e4a122e911b96f1767eb4b8e585ad, HEAD 0e1c17b0257e4a122e911b96f1767eb4b8e585ad (fresh detached worktree); cmd from the repo root: bash ci/grassvals-2c/run.sh "$PWD/ci/grassvals-2c-out"; its out copied whole to ci/grassvals-2c-out/
