@@ -1,1 +1,7 @@
-RUNNING fcbis-cand1: started 06:41 UTC on 32f179ae2d5dbc42fa679374ea6a85074cbe26bc (HEAD checked)
+RUNNING fcbis-cand1
+JOB fcbis-cand1
+HEAD 32f179ae2d5dbc42fa679374ea6a85074cbe26bc
+node v22.23.5 nproc 4 start 2026-12-29T06:41:52Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
