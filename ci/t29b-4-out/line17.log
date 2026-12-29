@@ -1,0 +1,214 @@
+=== DEFAULT ===
+GATE DEFAULT: PASS
+=== GLLOSS ===
+GATE GLLOSS
+  ok   1a no loss: the header says nothing of one
+  ok   1b the loss is an event with its time, the canvas, where, the preset and the browser's reason ([61234,"contextlost",null,"c, flight, retro, GPU reset"])
+  ok   1c the event and the header are in the store at once, not at its next 5 s
+  ok   1d the restore too; the header holds both, with the clock time
+  ok   1e after the reload the new session's header names the loss of the session before
+  ok   1f and the session after that one no longer does
+  ok   1g a loss in the garage says so; no reason given: none written
+  ok   1h the recorder off (?rec=0): no listener
+  ok   1i analyze_log.js on the saved log: the loss and the restore with their times, the session before, and 0 on a clean log
+  ok   2a no loss: no message
+  ok   2b a loss in flight: the message, the flight paused, the draw held (pause, draw held, focus Reload the game)
+  ok   2c the context given back: the message STAYS, still paused, still not drawn
+  ok   2d one button, "Reload the game": the work saved, then the reload (saved, reload)
+  ok   2e the lighter preset is one step down (retro -> 1 laptop), the address kept (saved, to http://localhost/flyDiy/index.html?world=jolene&gfx=potato)
+  ok   2f the player had paused: the pause is not pressed off
+  ok   2g a custom mix steps down from the preset it was built on
+  ok   2h the lightest preset: the one button alone
+  ok   2i the hangar: the aeroplane is kept, no flight spoken of; it stays too
+  ok   2j the phone's garage, made whole by studio.js: the message goes with the restore, as before
+  ok   2k the phone with a world built: it stays
+  ok   2l a rig: no message, nothing held (page_rig.js fails the run itself)
+  ok   2m the negative control: with the old restore line the message goes away over the broken world
+  ok   2n never given back: the button works from the loss alone
+  ok   2s the message stands over every layer of the game (Tim's band is 2147482500)
+  ok   2o lost while the world loads: the message, no flight spoken of, and the flight that begins under it is paused once
+  ok   2p lost again soon after the reload: the lighter preset is the button, "reload as it is" the link; twice on ONE page is not that
+  ok   2q again on the lightest: no lighter one promised
+  ok   2r a loss 16 minutes ago is not "again"
+  ok   2t "save the log" saves this session's log and reloads nothing; a refused save is said
+  ok   3a the tutorial's guard lets a click on the message through
+  ok   3b it still holds a click outside the step, and lets the step's own through
+  ok   3c the negative control: without the line the click is held
+GATE GLLOSS: PASS
+=== ASSETBUDGET ===
+camp 10 props + levels, infra 15 props + levels
+  8 report scenery: 17 props, worst L0 heating_plant 59999 tris, 6 without levels, 0 / 35 map slots without a KTX2 twin
+  8 report cars: 8 props, worst L0 car_conquer_body 17013 tris, 5 without levels, 0 / 13 map slots without a KTX2 twin
+  8 report pier: 101 props, worst L0 car_buick 94500 tris, 1 without levels, 0 / 317 map slots without a KTX2 twin
+  8 report props: 48 props, worst L0 cart_tool_cab 80112 tris, 8 without levels, 0 / 204 map slots without a KTX2 twin
+  8 report totems: 6 props, worst L0 totem_claws 12000 tris, 0 without levels, 6 / 6 map slots without a KTX2 twin
+  8 report loads: 14 props, worst L0 load_generator 26419 tris, 0 without levels, 43 / 43 map slots without a KTX2 twin
+GATE ASSETBUDGET: PASS
+=== CARDDRAG ===
+C census: 235 files, 34 card-like ids - 18 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+GATE CARDDRAG: PASS
+=== LIVERYREACH ===
+cub: base #ffcd00 -> #2255cc over 60 sections: every section right
+jodel: base #f1ead8 -> #2255cc over 60 sections: every section right
+cessna: base #d2d6da -> #2255cc over 59 sections: every section right
+mosquito: waistband #262626 -> #2255cc, hand band -> #2255cc, hand wing -> #2255cc, rudder -> #2255cc, spinner #383838
+second plane: map + repaint (3 meshes moved, the swap alone left the copy)
+LIVERYREACH: 26 pass, 0 fail
+GATE LIVERYREACH: PASS
+=== SURF ===
+GATE SURF: PASS
+=== GROUNDBOX ===
+11 checks (a large box: 7128 moved, 7472 normals of 66049)
+GATE GROUNDBOX: PASS
+=== HULLOVER ===
+PASS the new rule is the page's own
+PASS dry land in a lake's box, the pilot's seat, level and nose up: the old rule draws the aeroplane again every frame, the new one does not
+PASS and from the chase view, the weight at 0
+PASS wherever the water shows the aeroplane it is drawn: 3157 of 40000 random scenes, 0 lost
+PASS drawn, it is the old rule's picture: the same camera, rectangle and weight (11902 scenes)
+PASS no drawn water: never (0 of 6630); in all 28815 draws under the old rule, 11902 now
+PASS the eye 30 m over a lake looking down, the aeroplane behind and above: in the picture in 1 of 3 pitches, drawn there with the old rule's camera
+PASS the aeroplane and its mirror image wholly behind the eye: the whole frame under the old rule, nothing now
+PASS a floatplane at the shore, the CG over land and the nose over water: drawn
+PASS the page hands the drawn water over (?hullover=0: as before)
+GATE HULLOVER: PASS
+=== ROUTES ===
+-- the core (78b_routes.js)
+  ok   a career that never signed a route has no `routes` (nothing added)
+  ok   routeOffer: the terms, the document untouched  []
+  ok   the hand-computed case (G3359 table): 5 km, 90 kg payload -> 480 x the pay scale (680) a round trip, a down payment of 6 trips, 2 160 s flown, 14 400 s timetabled  [{"km":5,"kg":90,"pay":680,"down":4080,"fly":2160,"s":14400}]
+  ok   a bigger plane earns more a trip, a faster one flies its trip quicker: the route rewards the design  [1220 / 14400 s]
+  ok   refused: the same field twice, an unknown field, a plane not in the fleet
+  ok   the gear: wheels refused a water end, floats a land end, an amphibian both
+  ok   a plane whose numbers are not known: refused, never guessed
+  ok   routeSign refuses a pilot not hired, another plane than the offer's, no offer
+  ok   routeSign refuses a plane that stands at neither end
+  ok   routeSign: on a clone (the document handed in unchanged)  []
+  ok   the down payment: +4 080 in the wallet, its ledger line (income)  [4080]
+  ok   the route: the plane, the pilot, A <-> B, signed at the career's instant  [{"id":"rt1","plane":"Cub","pilot":"brian","a":"A","b":"B","home":"B","signedAt":212650963200,"trips":0,"settled":212650963200,"km":5,"cruiseKmh":100,"tripS":14400,"flyS":2160,"pay":680,"down":4080,"earned":4080}]
+  ok   locked: the plane's place is "route" (A, B), the pilot marked with it  [{"kind":"route","hangar":null,"aero":"A","slot":null,"route":"rt1","a":"A","b":"B"}]
+  ok   a plane on a route: no second route
+  ok   playerMove refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerMove long-term refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   playerSendTo refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   bring it home refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   an arrival (it cannot have flown) refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a store refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   a flight from where it stands refused  [Cub flies the route A – B: end the route first (free, no penalty)]
+  ok   the stand does not take it (playerFloorSync leaves it on its route)
+  ok   the storage settle keeps a plane on its route (a fixpoint)
+  ok   its pilot: not fired, not picked, not flying the player's flights
+  ok   a flight's end never unbinds the route's pilot
+  ok   the storage view at HOME: the Cub is in no column (its ends are A and B)
+  ok   no sim time since the signing: nothing paid  [0]
+  ok   a round trip not yet complete (2 159 s): nothing paid  [0]
+  ok   three round trips: 3 x 680, on a clone  [2040]
+  ok   one ledger line for the settle
+  ok   the arrival card's line  [Route Field A – Field B (Cub): 3 round trips, +2 040]
+  ok   settled twice at that instant, or at an earlier one: nothing more
+  ok   half a trip later nothing; the fourth trip complete: one trip
+  ok   the instant as a day ({ date, utc }): the same count
+  ok   the plane along its route: out, the turn at B, back, the turn at A  [out 0.00, out 0.50, back 0.50, atA 0.00]
+  ok   saved and reloaded: the document unchanged (the route, the lock, the pilot)
+  ok   a route whose plane left the fleet: ended, its pilot freed
+  ok   a fleet row on a route nobody runs: unlocked, placed again  [away]
+  ok   routeEnd on a clone: the trip flown since the last settle paid first  [680]
+  ok   the plane back at the route's home field (B: the end it was not signed at, with no hangar of yours at either)  [{"kind":"away","hangar":null,"aero":"B","slot":null}]
+  ok   the pilot freed
+  ok   no penalty: the ledger line at 0, the wallet only gains the trip flown
+  ok   an ended route pays nothing more
+  ok   after the end: the storage moves it again (no route refusal)
+  ok   ending an ended route: refused
+  ok   a route to HOME ends inside the HOME hangar (as any arrival)  [{"kind":"inside","hangar":"HOME","aero":"HOME","slot":0}]
+  ok   the sandbox: no route offered, signed or paid; its document untouched
+  ok   the sandbox's document normalises byte for byte; its storage view lists no route
+  -- the story's T6
+  ok   v2: T7 met on floats at the seaplane base ends on the checkpoint, no route
+  ok   storyApply's routeOffer signs a REAL route: the gift Cub, the companion, water to water - Cedar Harbour <-> the seaplane base, the Cub's home where it landed (no stub)  [{"plane":"Client Cub","pilot":"brian","a":"mk_sea","b":"SEA"}]
+  ok   the story records the route and its down payment; the wallet holds it and T6's commitment fee (G3359)  [5940]
+  ok   "the Cub disappears": locked on its route, never flown by the player
+  ok   the line (arrival card, beat card) names the down payment  [Route signed: Client Cub flies Cedar Harbour Seaplane Base – Annette Dock with Brian. The down payment, 5 940, is in the wallet; then 990 a round trip, paid at your landings and waits.]
+  ok   Tim's band at T7 names the route and the down payment first  [Brian flies the Cub on Cedar Harbour Seaplane Base – Greywater Dock now. The client paid 5 940 down, and every round trip pays 990 when you land or wait.]
+  ok   no free pilot: nothing signed, the offer kept with its reason (never a guess)  [no free hired pilot to fly it]
+  ok   T6b: the pilot you hired flies the route (storyRoutePilot: the latest own hire before the companion)  [{"pick":"bryce","why":"","pilot":"bryce"}]
+  -- the page
+  ok   the module is career-lazy (MANIFEST.core and MANIFEST.career, before the story)
+  ok   app.js: the routes' half sits in the career's, before the story's
+  ok   every call into the routes outside the career's half is behind CAREER_DEV  [2 calls]
+  ok   the storage's route doors are published under CAREER_DEV only
+  ok   the landing settles the routes (before the stop's wallet line), its line on the arrival card
+  ok   a wait settles them (the clock's jump of a wait only: never the 30 s save)
+  ok   a plane on a route never rolls out
+  ok   the storage card: "route…" only with the career's doors, the planes "on route A – B" with End route
+  ok   the map: the route's line and its plane from the record's routes (nothing hover-only)
+  ok   the garage's look: --ed-* tokens, IBM Plex Sans upright, no italics
+  ok   the map: one route line, the Cub on it, the fleet row "flying the route"  [flying the route Greywater Dock – Jolene AFB 13/31 (end it in Storage)]
+  ok   v2: the page's T7 (storyOnFlightEnd) ends on the checkpoint: no route, the wallet fixed, the client's Cub gone back  [{"beat":"open","wallet":12000}]
+  ok   the arrival card carries the end's line (a well-deserved rest), no route  [The island is open: every contractor’s work is on the map. A well-deserved rest. The Cub went back to its owner’s family; new planes come from the market, or from your own bench.]
+all route rows hold
+GATE ROUTES: PASS
+=== ENERGYBASE ===
+14 aeroplanes held against the baseline, 1334 nodes, 208 fittings
+GATE ENERGYBASE: PASS
+=== ELEC ===
+GATE ELEC: PASS
+=== SCENES ===
+1. the float is the fixture's
+  ok   app.js declares SCENE_DOCK (site, L, W, freeboard, fingers, berth, clear, cargo, luggage)
+  ok   the site: mk_mf_air at (-3351, -9114, -2.3213) = the scene's (-3351, -9114, -2.3213)
+  ok   the drawn turn: placeSite stands a site item at at.yaw + PI + item.yaw (read off its source); the scene's frame + PI, the colliders' fixture + PI
+  ok   the item is a seaplane float (marine/seaplane float)
+  ok   its float: L 26 W 3.2 freeboard 0.42 = the scene's 26 / 3.2 / 0.42
+  ok   its fingers: [{"x":-5,"z0":1.6,"z1":14.6,"w":1.6},{"x":11,"z0":-14.6,"z1":-1.6,"w":1.6}] = the scene's
+2. the mooring
+  ok   SCENE_DOCK has a berth with unit, square u and n ({"o":[-4.2,1.6],"u":[0,1],"n":[1,0]})
+  ok   the berth runs along a deck edge, deck inboard, water out, s 0 .. 13
+  ok   the station 9 m has 4 m of the edge each way at least (0 .. 13)
+  ok   the hull stands 0.76 m off the edge (0.2 .. 0.8: touching the fenders, not out at sea)
+  ok   the float's and the trestle's colliders load (_pier_fixture.js on src/core/29_obstacles.js)
+  ok   the hull's side at the station (d 0.76) is clear of the float's collider (it starts at d 0.07)
+  ok   the aeroplane's room at the berth (s 3 .. 15, d -7 .. 10, y 1.5 .. 3.5) is clear of the float and the trestle
+3. the cargo
+  ok   every cargo piece stands on the main float's deck, 0.3 m in (all 9)
+  ok   the passengers' path has head room: no pile of the float nor the trestle in it to 1.8 m over the deck
+  ok   the passengers' path (via [[2.5,0.6],[-5.4,0.6]], the berth's lane d -1.2, the edge) is on the deck and clear of the cargo
+  ok   every cargo and luggage key is in a prop pack the page carries (11 keys)
+4. the placement: a pose for the mooring (the turn kept for the rigs)
+  ok   simHostPlace turns about the CG in placeAtAerodrome's sense (the CG kept to 1e-9; node 0 at 0.3354, -0.4874)
+  ok   the velocities turn with it
+  ok   with no turn it moves as before (the CG to (5, ., 5))
+  ok   the worker's link passes `turn` on
+  ok   simHostPlace { pose } resets the sim and places it by the core's placeAtAerodrome (hdg, spawn x z, elev y): {"hdg":0.4,"spawn":[7,-3],"elev":0.25}
+  ok   the worker hands its CORE to the placement
+  ok   the worker's link passes `pose` on
+  ok   the dock scene moors by pose twice (to measure the reach, then alongside) and never turns a live aeroplane
+  ok   the worker's placed reply carries the nodes as placed when asked (withP)
+  ok   the link asks for them and hands them to the caller with the CG
+  ok   the reach and the CG are read from the placement's reply, never from the page's mirror a few frames on
+  ok   the put-back before the walk is made by the owning sim on its own CG, not on a test of the mirror
+5. the page
+  ok   the roll-out starts the scene, the crowd only without one
+  ok   the frame ticks the scene, the walkers on its clock (&freeze)
+  ok   the garage clears the scene's cargo (in the head of enterGarage, every entry)
+  ok   only ?scene=dock | apron wakes it (no scene: no path taken)
+33 checks, 0 failed
+GATE SCENES: PASS
+
+──────── summary ────────
+DEFAULT   PASS     0.8 s
+GLLOSS    PASS     0.1 s
+ASSETBUDGET PASS     1.4 s
+CARDDRAG  PASS     0.2 s
+LIVERYREACH PASS     0.0 s
+SURF      PASS     0.8 s
+GROUNDBOX PASS     0.3 s
+HULLOVER  PASS     1.0 s
+ROUTES    PASS     0.6 s
+ENERGYBASE PASS     0.4 s
+ELEC      PASS     1.5 s
+SCENES    PASS     0.3 s
+total              7.4 s
+wall               4.2 s  (jobs 2)
+
+BATTERY: PASS

@@ -1,0 +1,10 @@
+=== BLUEPRINT ===
+frames: worst round-trip 6.4e-14 px · fixture: 8.00 mm/px · length 6.984 m · span 10.757 m · ground 12.00 deg nose-up · 3 views
+GATE BLUEPRINT: PASS
+
+──────── summary ────────
+BLUEPRINT PASS     0.1 s
+total              0.1 s
+wall               0.1 s  (jobs 2)
+
+BATTERY: PASS
