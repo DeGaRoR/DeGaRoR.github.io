@@ -1,0 +1,39 @@
+== n12 DC-3-alike (builds/candidates/dc3_2026-10.json)
+   census: 0 craft draws (main + mirror), 0 craft shadow draws, 0 others, 0 renders
+   n12: verts 3816938, flags 108 -> 14, bufferSubData 11897.3 -> 19.9 KB, moving 75/300, pose kept 44/75
+   page errors: impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0) | impostor bake: cedar_tree.glb|Cedar_LOD0 rungs sheet EMPTY (drawn 0.00 %, mean byte 0.0)
+   exit 0, 304 s
+
+POSE-ROLL: per picture, median STAND -> ROLL (moving pictures); bytes in KB
+plane | verts | attr flags | flag KB | bufferSubData KB (calls) | bufferData KB | tex KB | normals (verts) | updateMatrix | updateMatrixWorld | renders | draws main/shadow | pose kept/asked | m/pic
+n12 DC-3-alike | 3816938 | 108 -> 14 | 17277.5 -> 15.6 | 11897.3 -> 19.9 (95 -> 18) | 0.0 -> 0.0 | 94.6 -> 94.6 | 0 -> 0 (0 -> 0) | 5886 -> 5886 | 10914 -> 10902 | 0 -> 0 | 1015 -> 1055/0 -> 0 | 44/75 (linkOnly 0, why {"eye":300}) | 0.039
+
+-- n12 DC-3-alike: the biggest owners over the ROLL (300 pictures, 75 moving): flags/picture, KB/picture, verts, twice-in-a-picture
+   model.rigs.posAttr | 23.68 | 7700.6 KB | 1359552 | 0
+   model.surfParts.posAttr | 10.65 | 734.5 KB | 88272 | 0
+   model.stretchRigs.posAttr | 6.39 | 158.9 KB | 19092 | 0
+   model.linkRigs.posAttr | 5.68 | 38.3 KB | 4608 | 0
+   model.lamps (geometry.position) | 1.42 | 12.9 KB | 1548 | 0
+   (unnamed 16x70) | 3.00 | 6.8 KB | 210 | 0
+   (unnamed 16x34) | 4.00 | 6.5 KB | 136 | 0
+   (unnamed 16x16) | 6.15 | 4.1 KB | 992 | 0
+   (unnamed 1x11200488) | 0.00 | 3.0 KB | 11200488 | 0
+   (unnamed 16x594) | 0.05 | 2.0 KB | 594 | 0
+   (unnamed 16x346) | 0.05 | 1.2 KB | 346 | 0
+   (unnamed 16x320) | 0.05 | 1.1 KB | 320 | 0
+   (unnamed 1x1984344) | 0.00 | 0.8 KB | 1984344 | 0
+   (unnamed 16x8) | 1.00 | 0.5 KB | 8 | 0
+   (unnamed 16x118) | 0.05 | 0.4 KB | 118 | 0
+   (unnamed 3x16) | 0.80 | 0.1 KB | 240 | 0
+   (unnamed 16x1983) | 0.09 | 0.1 KB | 3966 | 13
+   (unnamed 16x173) | 1.00 | 0.1 KB | 173 | 0
+   (unnamed 4x8) | 1.00 | 0.1 KB | 8 | 0
+   (unnamed 16x1767) | 0.05 | 0.1 KB | 3534 | 8
+   (unnamed 16x1282) | 0.05 | 0.1 KB | 1282 | 8
+   (unnamed 16x26) | 0.05 | 0.1 KB | 26 | 0
+   (unnamed 16x163) | 0.07 | 0.0 KB | 163 | 0
+   (unnamed 16x1275) | 0.04 | 0.0 KB | 2550 | 6
+   (unnamed 16x559) | 0.04 | 0.0 KB | 1118 | 6
+== DRAWS n12 DC-3-alike: 0 craft draws in the colour renders, 0 in the shadow passes, 0 for the rest of the scene, 0 renders
+   by top part: 
+   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys
