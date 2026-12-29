@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-29T02:00:37Z
-RUNNING: drawcensus-1c (A0 REDS) since 02:00Z
+2026-12-29T02:01:29Z
+RUNNING: idle
 QUEUE PLACES: 1 drawcensus-1c RUNNING since 02:00Z (A0 REDS, 3d70558fc9, ~30 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
