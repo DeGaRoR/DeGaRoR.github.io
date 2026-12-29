@@ -35,3 +35,11 @@ HANDBOOK  PASS    34.4 s
 GATE HONESTY: PASS
 HONESTY   PASS   126.1 s
 == line 10 start 04:37:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   line 10 exit 0 04:55:30
+GATE INSTANT: PASS
+INSTANT   PASS  1083.1 s
+== line 11 start 04:55:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MATONCE
+   line 11 exit 0 04:55:30
+GATE MATONCE: PASS
+MATONCE   PASS     0.1 s
+== line 12 start 04:55:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG
