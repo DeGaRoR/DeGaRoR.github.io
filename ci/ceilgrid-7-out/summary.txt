@@ -39,3 +39,8 @@ leg 0 exact: exit 0, 52 s | leg 0: mk_sea Petrel (exact) thr 0.33 v0 0 off 35 sh
     f 875 | box 14273481773027.7 x 38980607327702.7 m | vmax 142199910038.74 | bad 0 | cg 628683361434.46,249178978506.01,1716940459114.73 | cells 0 | reads 0 | broken - | 51090 ms
     f 900 | box 14275397529903.7 x 38985839159050.4 m | vmax 139405243728.60 | bad 0 | cg 646759882667.10,256343617050.98,1766307617000.73 | cells 0 | reads 0 | broken - | 52223 ms
     END leg 0 (exact): 900 frames, near 14264510.917 m, 52223 ms
+leg 1 exact: exit 0, 116 s | leg 1: mk_sea float Cub (exact) thr 0 v0 3 off 20 shore 520 m, bearing 1.396 (9111 ms) 
+    f 850 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 108850 ms
+    f 875 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 112177 ms
+    f 900 | box -Infinity x -Infinity m | vmax 0.00 | bad 122 | cg NaN,NaN,NaN | cells 0 | reads 0 | broken - | 115590 ms
+    END leg 1 (exact): 900 frames, near Infinity m, 115590 ms
