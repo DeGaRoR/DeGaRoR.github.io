@@ -1,0 +1,364 @@
+[run_gates] 0/12 jobs done · running FLIGHTQ 30 s, HUB 30 s
+[run_gates] 1/12 jobs done · running FLIGHTQ 60 s, CREWSYM 14 s
+[run_gates] 3/12 jobs done · running DRAG 6 s, ANGLEDLEG 1 s
+[run_gates] 4/12 jobs done · running ANGLEDLEG 31 s, DESIGNSIM 1 s
+[run_gates] 4/12 jobs done · running ANGLEDLEG 61 s, DESIGNSIM 31 s
+[run_gates] 5/12 jobs done · running DESIGNSIM 61 s, MATLIB 25 s
+[run_gates] 5/12 jobs done · running DESIGNSIM 91 s, MATLIB 55 s
+[run_gates] 5/12 jobs done · running DESIGNSIM 121 s, MATLIB 85 s
+[run_gates] 6/12 jobs done · running DESIGNSIM 151 s, AIDS 29 s
+[run_gates] 7/12 jobs done · running AIDS 59 s, SUBSTEP 28 s
+=== SUBSTEP ===
+pietenpol                          79 -> 75 substeps, 1 dampers cut (zeta >= 3.59), network 2.76
+  tigermoth                          the flight box: 200 -> 120 substeps, 166 wing springs softened (x0.36 at most), network 2.50
+  stearman                           132 -> 92 substeps, 4 dampers cut (zeta >= 3.88), network 2.40
+  camel                              the flight box: 200 -> 120 substeps, 178 wing springs softened (x0.34 at most), network 2.54
+  sesqui                             the flight box: 148 -> 120 substeps, 2 wing springs softened (x0.66 at most), network 1.92
+  jodel                              200 -> 183 substeps, 2 dampers cut (zeta >= 4.63), network 2.42
+  jodel                              the flight box: 183 -> 120 substeps, 88 wing springs softened (x0.43 at most), network 2.84
+  c172                               the flight box: 200 -> 121 substeps, 66 wing springs softened (x0.26 at most), network 2.69
+  caravan                            174 -> 162 substeps, 2 dampers cut (zeta >= 3.62), network 2.84
+  rv                                 the flight box: 200 -> 142 substeps, 46 wing springs softened (x0.39 at most), network 2.85
+  floatplane                         the flight box: 142 -> 120 substeps, 0 wing springs softened (xInfinity at most), network 1.33
+  motorglider                        the flight box: 200 -> 120 substeps, 98 wing springs softened (x0.25 at most), network 2.29
+  radial                             200 -> 200 substeps, 4 dampers cut (zeta >= 4.31), network 2.33
+  radial                             the flight box: 200 -> 145 substeps, 34 wing springs softened (x0.48 at most), network 2.86
+  etrainer                           the flight box: 200 -> 142 substeps, 88 wing springs softened (x0.25 at most), network 2.30
+  ttail                              the flight box: 200 -> 132 substeps, 51 wing springs softened (x0.39 at most), network 2.85
+  vtail                              the flight box: 200 -> 131 substeps, 52 wing springs softened (x0.39 at most), network 2.85
+  archaeopteryx                      the flight box: 128 -> 120 substeps, 4 wing springs softened (x0.88 at most), network 1.51
+  ls4                                199 -> 158 substeps, 4 dampers cut (zeta >= 3.03), network 2.38
+  ls4                                the flight box: 158 -> 124 substeps, 19 wing springs softened (x0.62 at most), network 2.85
+  da62                               the flight box: 200 -> 141 substeps, 78 wing springs softened (x0.25 at most), network 2.70
+  skymaster                          200 -> 141 substeps, 2 dampers cut (zeta >= 3.14), network 2.84
+  p38                                the flight box: 200 -> 145 substeps, 22 wing springs softened (x0.43 at most), network 2.85
+  trimotor                           the flight box: 200 -> 157 substeps, 38 wing springs softened (x0.47 at most), network 2.84
+  fourEngine                         the flight box: 200 -> 162 substeps, 24 wing springs softened (x0.47 at most), network 2.86
+  beaver                             200 -> 131 substeps, 4 dampers cut (zeta >= 2.67), network 2.84
+  test_copies/build_v10_birdman_2026-09-18.json 121 -> 78 substeps, 2 dampers cut (zeta >= 3.42), network 2.46
+  test_copies/build_v10_c172_wipline2350_2026-09-20.json the flight box: 200 -> 120 substeps, 66 wing springs softened (x0.27 at most), network 2.71
+42 builds, 9 on the dampers' step: 285 substeps saved between them; 19 fly the flight box: 1057 substeps saved between them
+GATE SUBSTEP: PASS
+=== HUB ===
+A. THE SPEC
+  ok   A the row writes fuselage.rodHub on a rod (true); none without it
+  ok   A gone on a loft, on twin booms, and when off
+B. THE FRAME
+  ok   B the rod's cluster holds the root bay's 16 spar and cap nodes, its root ring tied to each, nothing degenerate
+  ok   B the socket weighs 1.32 kg (~1.2: the ties weightless)
+  ok   B without the row the rod's cluster is its own (22 nodes)
+C. THE LOAD PATH
+  ok   C the tail post held off the wing alone drops 10 mm with the socket (124 mm through the pod)
+D. THE DRAWING
+  ok   D the rod carried through the wing (rodHubSocket) under its hump with the row, none without
+GATE HUB: PASS
+=== FLIGHTQ ===
+1. the summary (pilotFqSummary)
+  ok     a steady circuit passes every row: fq.pitch 2, fq.bank 4, fq.vs 0.25, fq.att 24 / 12 / -6, fq.speed 1.2, fq.stops 0 % / 0 s
+  ok     a pitch swing past 8 deg (porpoising): fq.pitch fails, and only it
+  ok     wing rock past 15 deg: fq.bank fails, and only it
+  ok     a vertical speed scatter past 1 m/s: fq.vs fails, and only it
+  ok     a bank of 50 deg: fq.att fails, and only it
+  ok     the nose -25 deg down: fq.att fails, and only it
+  ok     0.95 x the stall speed: fq.speed fails, and only it
+  ok     the elevator on its stop 20 % of the flight: fq.stops fails, and only it
+  ok     between the two bounds: a warning, not a fail (6.5 deg)
+  ok     no settled leg (15 s): said, not judged
+  ok     nothing airborne: no verdict
+2. the judge (bench.js flight)
+  ok     the flight card loaded (bench.js)
+  ok     an arrival that flew well certifies: FLEW THE CIRCUIT
+  ok     an arrival that flew badly does not: ARRIVED, BUT FLEW BADLY - Not certified - it landed, but flew badly: pitch held on the settled leg (15 deg; the nose within 5 deg of its own trend (fails past 8)) - a pitch oscillation: 
+  ok     a warning certifies (FLEW THE CIRCUIT)
+  ok     a hand-flown arrival keeps "a landing is a landing" (ARRIVED, BY HAND)
+  ok     a report from before the measure keeps the arrival's rule
+  ok     no arrival, no certificate (REJECTED TAKEOFF)
+3. the recorder only reads
+  ok     fqStep writes no control, changes no phase, engages no mode (1652 chars scanned)
+  ok     it runs every step and keeps report.quality fresh
+4. flown: the pilot's own circuit on the default field
+  ok     the user's Cub flies a clean circuit - pass: pitch 2.1, bank 4.7, vs 0.25, att 24 / 8 / -12, speed 1.21, stops 0 % / 0 s
+  FAIL   the Birdman lands (rejected-takeoff) but fails its pitch, its wings and its speed - null: 
+5. the rudder row (genRudderHold)
+  ok     the Risen's case (Cn_beta -0.001): no steady sideslip to hold: the weathercock stability is -0.0010 per rad (it must be above 0), so the aeroplane does not return to the wind and full rudder starts a yaw that keeps growing
+  ok     Cn_beta exactly 0: no sideslip held, fail
+  ok     a tiny positive Cn_beta: printed capped at the fin's stall - full rudder holds more than 34.38 deg of sideslip at 74.88 km/h (past the fin's stall: counted as 34.38)
+  ok     an ordinary fin: full rudder holds 19.1 deg of sideslip at 74.88 km/h
+  ok     the user's Cub's row is what it was: 13.62 kt, full rudder holds 19.68 deg of sideslip at 74.88 km/h
+GATE FLIGHTQ: FAIL (1)
+(exit code 1)
+=== DRAG ===
+| card | CdS ours / real | band | body | cool+heads | screen | junct | exh | gear | brace | swet m2 | f | FF |
+| cub      | 0.84 / 0.75 (12 %) | +-15 % | 0.277 | 0.011 | 0.023 | 0.017 | 0.006 | 0.202 | 0.023 | 14.9 | 5.4 | 1.40 |
+  ok     cub: CdS 0.843 m2 within 15 % of 0.75 (J-3: 65 hp x 0.75 at 120 km/h)
+  ok     cub: the gear only adds
+  ok     cub: the build-up sums to the axial row
+| jodel    | 0.55 / 0.6 (-8 %) | +-25 % | 0.146 | 0.010 | 0.023 | 0.027 | 0.006 | 0.147 | 0.023 | 13.8 | 4.2 | 1.82 |
+  ok     jodel: CdS 0.555 m2 within 25 % of 0.6 (D.112: 65 hp x 0.75 x eta 0.75 at 150 km/h)
+  ok     jodel: the gear only adds
+  ok     jodel: the build-up sums to the axial row
+| c172     | 0.51 / 0.47 (9 %) | +-25 % | 0.163 | 0.018 | 0.022 | 0.017 | 0.006 | 0.093 | 0.000 | 20.8 | 5.0 | 1.49 |
+  ok     c172: CdS 0.515 m2 within 25 % of 0.47 (172R: 160 hp x 0.75 at 218 km/h)
+  ok     c172: the gear only adds
+  ok     c172: the build-up sums to the axial row
+| rv       | 0.33 / 0.2 (67 %) | +-100 % | 0.092 | 0.000 | 0.010 | 0.027 | 0.006 | 0.063 | 0.000 | 13.8 | 6.2 | 1.27 |
+  ok     rv: CdS 0.334 m2 within 100 % of 0.2 (RV-7: 180 hp x 0.75 at 310 km/h; the wing row's residual is declared)
+  ok     rv: the gear only adds
+  ok     rv: the build-up sums to the axial row
+| beaver   | 0.75 / 0.8 (-6 %) | +-35 % | 0.208 | 0.000 | 0.023 | 0.017 | 0.012 | 0.247 | 0.000 | 27.1 | 5.2 | 1.45 |
+         beaver: reported, not held (DHC-2: 450 hp x 0.75 at 222 km/h)
+| caravan  | 0.68 / 0.57 (19 %) | +-35 % | 0.221 | 0.011 | 0.023 | 0.017 | 0.006 | 0.161 | 0.000 | 34.6 | 6.4 | 1.24 |
+         caravan: reported, not held (208: 675 shp x 0.75 at 324 km/h)
+  ok     the stock body in alloy is cleaner than in fabric (0.207 -> 0.083 m2)
+  ok     a round section is cleaner than a box (0.228 -> 0.185 m2)
+  ok     cylinders outside a narrow cowl cost what a cowled engine does not (0.000 -> 0.094 m2)
+  ok     a bubble is cleaner than a flat screen (0.023 -> 0.010 m2)
+         the stock aeroplane's axial row: 0.475 m2 (the fiche read 0.574 with the gear inside it)
+GATE DRAG: PASS
+=== MATLIB ===
+GATE MATLIB
+  ok   1 every prop / pier / totem / animal part drawn both ways  (1129 of 1129 parts, 455 props, 16 animal meshes)
+  ok   1 every part drawn with the same uniforms, textures and program key  (1129 parts, 42+ uniforms a draw)
+  ok   1 a merged geometry is its parts, vertex for vertex  (38 merged draws)
+  ok   1 fewer materials and draws  (materials 1127 -> 300, draws 1218 -> 1142; records asked 1127, made 301)
+  ok   SELF-TEST a record's colour nudged 1/256 turns check 1 red  (car_covered#0 - diffuse: 1,1,1 vs 1.00390625,1,1)
+  ok   2 every tree part (subject x series x rung) drawn both ways  (317 of 317)
+  ok   2 every tree part drawn with the same uniforms (tint, cutoff, leaf), map and program key  (317 parts)
+  ok   2 fewer tree materials  (317 -> 92)
+  ok   3 the strip stones lift out of render_world.js
+  ok   3 every stone of the instanced path is in a batch: its geometry, matrix, material values and caster flag  (1820 stones)
+  ok   3 the stones' draws hold the same uniforms (bar the batching's own)  (24 distinct states instanced, 24 batched)
+  ok   3 fewer materials, meshes and draws  (materials 19 -> 1, meshes 677 -> 57, draws 514 -> 71)
+  ok   3 the stones wear one material, a cell at most two batches (the casters apart)  (1 material(s), the most in a cell 2 (a batch a picture: 7))
+  ok   3 ?rockmaps=1 stands the same stones a batch a picture  (7 materials)
+  ok   3 ?rockmaps=4 stands them in two groups of pictures  (2 materials)
+  ok   SELF-TEST 3 one part pointed at its neighbour's picture turns the stones' check red
+  ok   3 WS-577: the size classes stand the same stones (geometry, matrix to a millimetre, material, caster) as the old cells  (1820 stones, 49 class cells against 9; the largest matrix difference 1.0e-5)
+  ok   3 WS-577: each size class goes at its own distance (a 7-15 cm stone by ~180 m)  (the farthest cut of a cell holding a 7-15 cm stone 157 m (the old cells 738 m); by class: 0: 26 cells to 157 m, 1: 15 cells to 318 m, 2: 8 cells to 722 m)
+  ok   SELF-TEST 3 WS-577: the old cells fail the 7-15 cm reach  (738 m)
+  ok   3 WS-577 PER STONE: every stone has its far copy in its own batch - the same stones (part, matrix, material, caster), under a third of the triangles  (57 batches, 1820 stones, triangles 1345877 -> 166190)
+  ok   3 WS-577 PER STONE: a stone at the eye keeps its part, each other wears the copy of its own distance; a standing eye at the threshold draws under half the near triangles  (57 of 57 batches; the threshold eye 166190 of 1345877)
+  ok   3 WS-577 ?stonelod=cell: the far level holds the same stones in the parts' far copies, under a third of the triangles  (1820 stones, triangles 1345877 -> 166190 (12 %); near distances between reach and cut)
+  ok   3 WS-577: ?stonelod=0 stands no far level, the same stones  (0 far stones)
+  ok   3 the shader reads one picture behind a branch, its gradients taken before  (7 reads)
+  ok   3 the cliffs ask the stones' record (one material per map)
+  ok   4 two edge-faded patches of different softness: ONE program  (1 link(s))
+  ok   4 ...each drawn with its own uFadeK  (0.34 / 0.6)
+  ok   4 the garage's macro keys its injection, not its metres and amount  ('site-macro')
+  ok   5 the library: same
+  ok   5 the library: scoped
+  ok   5 the library: byValue
+  ok   5 the library: byTex
+  ok   5 the library: variant
+  ok   5 the library: release
+  ok   5 the library: row
+  ok   5 the library: table
+  ok   6 every part drawn with its record and with the array shapes  (1129 parts, 989 by an array shape)
+  ok   6 every part's draw reads the same matrices, lights and environment both ways  (1129 parts)
+  ok   6 an array draw's geometry is its parts, vertex for vertex, each vertex carrying its part's row  (989 parts)
+  ok   6 every row is its record: colour, roughness, metalness, normal scale, ao; each map a layer of the draw's own page holding the map's twin, or its constant  (989 rows checked (42 flat maps, 992 none))
+  ok   6 every page's every layer and level went to the GPU as its transcode, byte for byte  (25 pages, 494 layers)
+  ok   6 fewer draws and materials, no more programs  (draws 1142 -> 741, materials 300 -> 88, programs linked 35 -> 8; 249 rows, 38 shapes, 25 pages)
+  6 (info) the records with the one map set (?matarr=0 alone): draws 1142, materials 300, programs linked 6 (the array shapes: 741, 88, 8) - a lead: the array shapes do not take the one map set yet
+  ok   6 the shape's edit finds every chunk it replaces in r186's standard shaders  ()
+  ok   SELF-TEST a row's roughness nudged 1/256 turns check 6 red
+  ok   SELF-TEST a row's colour layer moved to its neighbour turns check 6 red
+  materials by uuid -> the families' records: props 1127 -> 300, trees 317 -> 92, strip stones 19 -> 1
+  wall 85.3 s
+GATE MATLIB: PASS
+=== DESIGNSIM ===
+THE MODEL AGAINST THE SIM (the spiral, hands off, banked 2 deg each way)
+  ok     cub: trimmed level at VCruise 31.3 m/s before the hands-off flight (right steady after 46.3 s, left steady after 46.3 s)
+  ok     cub: predicted spiral root 0.0457 /s, flown 0.0504 /s (bank doubling 15.2 s vs 13.7 s)
+  ok     cub: mutant - the prediction's sign flipped (-0.0457 /s) is refused against the same flight
+  ok     mosquito_3: trimmed level at VCruise 39 m/s before the hands-off flight (right steady after 28.9 s, left steady after 28.9 s)
+  ok     mosquito_3: predicted spiral root -0.0475 /s, flown -0.0211 /s (bank doubling stable vs stable)
+  ok     mosquito_3: mutant - the prediction's sign flipped (0.0475 /s) is refused against the same flight
+
+DESIGNCHECK: 6/6 ok
+GATE DESIGNSIM: PASS
+=== CREWSYM ===
+GATE CREWSYM - the pilot sits symmetric: knees and hips mirror in the pilot's own frame
+  ok    metal Cessna as built: the knees mirror (within 1.6 cm) - knee 0.6 cm, feet 1.1 cm; L [0.1125,0.1476,0.3575] R [-0.1171,0.1481,0.3541]
+  ok    metal Cessna as built: the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1323,0.0582,0.3942] R [-0.1323,0.0575,0.3917]
+  ok    metal Cessna turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    metal Cessna: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.3 mm
+  ok    Cub as built: the knees mirror (within 1.5 cm) - knee 0.5 cm, feet 1.0 cm; L [0.1137,0.1532,0.3677] R [-0.1183,0.1514,0.3653]
+  ok    Cub as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Cub turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1332,0.0759,0.4014] R [-0.1332,0.0759,0.3986]
+  ok    Cub turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Cub: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.2 mm
+  ok    Chinook as built: the knees mirror (within 1.5 cm) - knee 0.7 cm, feet 1.0 cm; L [0.2015,0.1145,0.3686] R [-0.2066,0.1133,0.3647]
+  ok    Chinook as built: the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook turned (the shed): the knees mirror (within 1.0 cm) - knee 0.3 cm, feet 0.4 cm; L [0.1818,0.0301,0.4028] R [-0.1814,0.0289,0.4005]
+  ok    Chinook turned (the shed): the hips mirror (5 mm) - 2.5 mm
+  ok    Chinook: the knees stand where they stood when the aeroplane is turned (5 mm) - 0.1 mm
+  ok    solveGripJob turns its pole offsets by the fig's own quaternion (no world-axis pole offsets)
+  selftest caught  the Cessna right knee moved 3 cm in, turned
+  selftest caught  the world-axis pole offsets back in the source
+GATE CREWSYM: PASS
+[run_gates] 8/12 jobs done · running AIDS 89 s, HOUSE 6 s
+=== AIDS ===
+THE TWIN (_2): what would have helped
+  ok     pitch.sm fail (-0.155), safe tier (GEN_CERT_TIER; the sheet's rows carry no tier: master's bytes)
+  ok     aid.step: the step -3.05 deg (ahead of the CG) -> move the floats aft 0.46 m (the step to 12 deg)
+  ok     aid.reserve: 1.61 x -> floats 10 % too small: scale them 4 % (length, beam and depth), or 82 kg lighter
+  ok     aid.prop: 0.03 m from the flap, down 35 deg
+  ok     the lift: wing 0.83 of the area at x 0.96, stab at 5.69
+  ok     the thrust line 0.23 m above the CG: nose-down 542 N m
+  ok     tiers: airworthiness fail (pitch.sm, pitch.short, aid.step, aid.reserve, aid.prop, cool.climb), commercial fail
+  ok     key issue 1: Static margin (CG ahead of the neutral point) -> move the wing aft ~0.53 m, or the stabiliser alone cannot (it would take +356 %), or move ~123 kg forward 2 m (or 0.31 m of CG) - to a margin of 5 %
+  ok     key issues: pitch.sm, aid.step, aid.reserve, aid.prop, cool.climb
+  ok     the floats moved 0.46 m aft: the step 11.9 deg (pass)
+CORNERS: the ledger against the envelope
+  ok     the Cub: every corner within 0.0 % of the chord (solo · full fuel 0.67/0.67, solo · reserves 0.72/0.72, full cabin · full fuel 0.86/0.86, full cabin · reserves 0.92/0.92)
+  ok     the Cub: airworthiness warn, commercial warn (pitch.sm, roll.spiral, aid.range)
+TIERS: as the user ruled
+  ok     the Cub's fin at 30 %: yaw.Vv fail is commercial; airworthiness warn
+  ok     the design check's safe fails are a subset of the old fails (yaw.Vv)
+  ok     D3: the elevator at the forward CG and the flare are commercial (the tail volumes too)
+  ok     D5: _4b's sheet (climb 5.68 m/s, take-off 1134 m) flies a circuit on floats (the hydroplane test judges the take-off), not on wheels
+PROP DISCS: every disc where it is drawn, in its own plane (LAZAIR-TWIN, 24 Nov)
+  ok     the Cub: 1 disc(s) for 1 engine(s), R 0.96 at [-1.06, 0.6, 0] pass -> aid.prop pass
+  ok     the metal Cessna: 1 disc(s) for 1 engine(s), R 0.95 at [-1.02, 0.59, 0] pass -> aid.prop pass
+  ok     the twin on floats: 2 disc(s) for 2 engine(s), port R 0.96 at [0.36, 1.19, -1.65] pass; stbd R 0.96 at [0.36, 1.19, 1.65] pass -> aid.prop pass
+  ok     the twin-boom pusher (_2): 1 disc(s) for 1 engine(s), R 0.96 at [2.51, 0.99, 0] fail -> aid.prop fail
+  ok     the Lazair: 2 disc(s) for 2 engine(s), port R 0.53 at [0.14, 1.25, -0.95] pass; stbd R 0.53 at [0.14, 1.25, 0.95] pass -> aid.prop pass
+  ok     the Minimax: 1 disc(s) for 1 engine(s), R 0.86 at [-0.61, 0.5, 0] warn -> aid.prop warn
+  ok     the Lazair: two discs, mirrored at the frame's engines (port z -0.95 at ENGL -0.95, starboard 0.95 at ENGR 0.95)
+  ok     the Lazair: each disc's radius the drawn blade's (0.53 / 0.53 m, the editor's 0.53 / 0.53)
+  ok     the Lazair: each disc square to its own thrust axis (no tilt: the y-z plane)
+  ok     the Lazair: aid.prop judges every disc (pass, pass -> pass): the starboard disc (the worst of 2) is 0.85 m over the ground, 0.23 m from the wing's leading edge
+  ok     the Lazair: the stance a taildragger's on its tips, the nose wheel a bumper (pass: the mains 6.77 deg; it rests on the mains and the tail's tip wheels, -0.8 deg tail-down, the nose wheel a bumper 4 cm off the ground)
+  ok     the Lazair, the nacelles 0.4 m out: the discs meet (fail) -> the discs 1.1 m apart centre to centre (now 0.8 m): each nacelle 16 cm further out, or a smaller propeller
+  ok     the Lazair, the nacelles 0.62 m out: the discs clear each other (pass the wing's leading edge, pass the wing's leading edge)
+  ok     the Minimax: one disc on the centreline at the drawn hub (x -0.61, y 0.5), its radius the drawn 0.86 m
+  ok     the Minimax as built: the prop clears (warn: the disc is 0.3 m over the ground on its three points (0.17 m tail up, level), 0.94 m from the wing's leading edge)
+  ok     the Minimax, a 1.0 m drawn propeller: pass (the disc is 0.66 m over the ground on its three points (0.53 m tail up, level), 3.92 m from the stabiliser)
+  ok     the Minimax, the drawn disc 10 cm into the ground: fail -> raise the disc 41 cm (or a smaller propeller, or longer legs)
+UI
+  ok     the quick bar: the indicators' button, no reference-cut button
+  ok     the menu carries the reference's cut
+  ok     the aids: cg, lift, thrust, floats, range, tails, prop, stance, doors
+  ok     the toggles persist (flydiy.aids)
+  ok     the key-issue card renders the remedy and the tiers (the margin and the three promoted rows: not safe to fly)
+SIM STEPS (WS-092): the build the simulation cannot step
+  ok     the PC-6, its tail oleo strokeless: 120 substeps, aid.sim pass (120 substeps per frame)
+  ok     the PC-6 as drawn: aid.sim pass, 120 substeps, tier safe
+  ok     a NaN member: aid.sim fail (1 member(s) not a number: S0BR-S0TR; the substep count is NaN: the flight would stand still)
+  ok     the sim with a NaN substep count: stats().bad true
+THRUST (TAIL-vs-THRUST, the user via A0 30 Nov): a small tail under a high thrust line warns, by name
+  ok     the Lazair: aid.thrust warn - the thrust line 0.57 m above the CG: full power at 21.5 m/s pitches the nose DOWN 649 N m, 35 % of the stick left after the approach trim (1 of the travel 1); the tail volume Vh 0.18 (under 0.3: x1.68, 59 %) - a bigger tail (Vh 0.22 or more), or the thrust line 0.19 m lower; a gentle throttle on the go-around in the meantime
+  ok     the v7 floats (Vh 0.32): aid.thrust pass - the thrust line 0.52 m above the CG: full power pitches the nose DOWN 1266 N m (40 % of the elevator at 1.3 Vs)
+  ok     the tail grown from Vh 0.18 to 0.22 (the remedy's 0.22): warn -> pass
+  ok     the moment x4: 141 % of the stick left - fail
+MOUNT (WS-068): the engine mount braced along the thrust line
+  ok     the Chinook as drawn: aid.mount pass, 25.8 % of the bearers' stiffness fore-aft (ENGL: fore-aft 25.8 %, up-down 62.2 %, sideways 12 %)
+  ok     the engine pair bolted to two rings (at x 2.68, 1.98)
+  ok     one ring only (the old mount): aid.mount fail, 0.8 % of the bearers' stiffness fore-aft
+  ok     flown: the engine 0 mm under full thrust (was 168), 0 mm left 2-4 s after a 1 m/s kick (was 52)
+GATE AIDS: PASS
+[run_gates] 9/12 jobs done · running HOUSE 36 s, GROUNDCEIL 22 s
+=== HOUSE ===
+signs: 12 on posts, 262 stands / spots; the nearest s74/i1 18.0 m from w20 apron:46:15
+GATE HOUSE: PASS
+[run_gates] 10/12 jobs done · running GROUNDCEIL 52 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 82 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 112 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 142 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 172 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 202 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 232 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 262 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 292 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 322 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 352 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 382 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 412 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 442 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 472 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 502 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 532 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 562 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 592 s
+[run_gates] 10/12 jobs done · running GROUNDCEIL 623 s
+=== GROUNDCEIL ===
+PASS the raster on in one world, off in the other
+PASS raster on: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster on: the bound lowered by 1 cm is red on 78 boxes (the check sees a centimetre)
+PASS raster on: the new ceiling is never above the old one (1247 boxes lower, 490 the same)
+PASS raster on: the tight ceiling is lower on 1247 of 1737 boxes
+PASS raster off: the ceiling bounds the ground: 1737 boxes, 4331099 points, 0 above it
+PASS raster off: the bound lowered by 1 cm is red on 19 boxes (the check sees a centimetre)
+PASS raster off: the new ceiling is never above the old one (0 boxes lower, 1737 the same)
+PASS raster off: the ceiling is the old one to the bit on every box (nothing changes off the raster)
+PASS w15, a C172's box along the strip: the ceiling over the ground median 0.27 m (the old 3.65 m), at most 0.59 m
+PASS every bush strip's stoneMax bounds its stones: 26 strips, the tallest sampled 0.174 m, 0 over
+PASS a C172 at w15, raster on, 700 frames (stand + taxi): the cg every 10 frames and every node at the end the same bits with the tight ceiling as with the old (0 differ; cg 1109.9688, 281.3597, -9084.5274)
+PASS and it reads the ground less: 338850 node reads against 7003784 (5 %), 8535 ms against 16168 ms
+PASS a C172 at w15: full power, lift-off (frame 1397, 31.1 m/s), the throttle closed, touchdown (frame 1552, 29.7 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low: leaves it at frame 1844; the skip at the ceiling itself, no 3 cm: the same)
+PASS a Cub on skis at tw_ski: full power, lift-off (frame 944, 19.4 m/s), the throttle closed, touchdown (frame 1153, 20.2 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the skis never skipped: the same)
+PASS a C172 on w21, its wear at 2.5: rolled 738 m over the worn strip (no lift-off asked), full power, lift-off (frame 2154, 30.2 m/s), the throttle closed, touchdown (frame 2314, 29.0 m/s) + 5 s: every frame's cg and every node at the end the exact ground's bits (the same)
+     (the bound 0.5 m low, the tyres on the rough strip cams never skipped: the same)
+PASS the deliberately low bound (the skip 0.5 m under the ceiling) leaves the exact flight in 1 of the 1 cases whose tyres the skip can reach (the comparison is live)
+     (the skip at the ceiling with no 3 cm margin, the first version, on the first case: the same)
+     (ground reads and ms, the ceiling / the exact ground: a C172 at w15 1134143/0 reads, 17510/58208 ms; a Cub on skis at tw_ski 4352689/0 reads, 12180/20602 ms; a C172 on w21, its wear at 2.5 5351048/0 reads, 40896/120018 ms)
+PASS the wear at 2.5 and at 0.3 (w18, w7): 38400 points, 0 above the ceiling
+PASS hMaxRect: the lattice's ceiling only under the raster, the lower of the two, the off switch first
+PASS FLYDIY_GROUNDCEIL=0 (node) / FLYDIY_GROUNDCEIL = 0 (a page) turn it off
+PASS the solver: the skip 3 cm over the ceiling, never a ski node nor a tyre on the rough strip's cams
+PASS the world: the wear margin is the live scales' own, never under 0.35
+PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rockIn gives (0.07 + 0.2)
+(631.7 s)
+GATE GROUNDCEIL: PASS
+=== ANGLEDLEG ===
+1 THE PETREL'S ANGLED LEG RETRACTS AS ONE ASSEMBLY
+  ok   the Super Petrel V4.2 wears the angled leg (leg 5), retracting  (s1Leg 5, angled true)
+  ok   every mechanism part of a main unit carries its rest base o0 - the join flies it (the inner section was dropped into the static merge)  (edMechR_arm, edMechL_arm)
+  ok   at the gear 0.5 and 0 the inner section turns WITH the leg (one rigid pose), its bend on the leg's top, and it moves  (pose gap 0.0e+0, bend gap 8.3e-17, the bend travels 208 mm)
+2 THE SECTION LENGTHS AND THE ANGLE REACH THE DRAWING AND THE PHYSICS
+  ok   the inner section +0.05 m: the bend and the axle 0.05 m further out, the root where it was  (bend +50.0 mm, axle +50.0 mm)
+  ok   the outer section +0.05 m: the root 0.05 m higher up the side, the wheel at the drop  (root +50.0 mm, axle 0.0 mm)
+  ok   the angle: 90 deg drawn as 90, 100 deg as 100 (between the inner and the outer section)  (90.00 / 100.00 deg)
+  ok   a FIXED angled leg stands on the same sections - its root on the side itself (a retracting one stands 30 mm off it)  (root 613 vs 645 mm out)
+  ok   the physics: the join flies the outer section's oleo, and the inner section +0.05 m widens spec.gear.track by 0.10 m  (oleo, track 1.72 -> 1.8200000000000003)
+3 AN OLD CARD KEEPS ITS LEG BIT-IDENTICAL
+  ok   the Petrel as saved before (s1Leg 0, the rigid L solving its arm and leg) draws the same L as the angled card  (root, bend, axle within 0.000 micron; arm 0.1469 / 0.1469, leg 0.4100 / 0.4100)
+  ok   and the two join the same flown spec (the cage rows aside: the leg's own) - the physics unchanged  (b98d06de692f / b98d06de692f)
+  ok   the cub joins and draws its gear as on master  (spec 1092943d9a09 (pin 1092943d9a09), gear 83930e1c2fc0 (pin 83930e1c2fc0))
+  ok   the c172r joins and draws its gear as on master  (spec 7a87678e72ea (pin 7a87678e72ea), gear 2f48ef863f1c (pin 2f48ef863f1c))
+  ok   the c172r-retract joins and draws its gear as on master  (spec 49f771d56d66 (pin 49f771d56d66), gear 6c9ace20333a (pin 6c9ace20333a))
+GATE ANGLEDLEG: PASS
+[run_gates] 11/12 jobs done · running DMGPOD 20 s
+[run_gates] 11/12 jobs done · running DMGPOD 50 s
+=== DMGPOD ===
+-- belly landings, damage on (touchdown 25.9 m/s on turf) --
+  metal Cessna on its wheels, 1.5 m/s: clean, freight safe - slid 0.0 m, worn 0.00 mm, members set 0 / broken 0 of 22, groups [], peak loads 0.0 / 0.0 / 0.0 / 0.0 kN; structural: whole
+  metal Cessna gear up, 1.5 m/s: scuffed, freight safe - slid 13.5 m, worn 0.41 mm, members set 0 / broken 0 of 22, groups [], peak loads 9.6 / 7.1 / 7.2 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 3.05 m/s (the limit sink): scuffed, freight safe - slid 7.1 m, worn 0.24 mm, members set 0 / broken 0 of 22, groups [], peak loads 10.6 / 7.2 / 8.3 / 7.1 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna gear up, 4.57 m/s (the ultimate): scuffed, freight safe - slid 3.7 m, worn 0.17 mm, members set 0 / broken 0 of 22, groups [], peak loads 11.9 / 13.5 / 9.4 / 7.1 kN; structural: DAMAGED - the fuselage broke
+  the Jodel gear up, 3.05 m/s: scuffed, freight safe - slid 6.5 m, worn 0.14 mm, members set 0 / broken 0 of 22, groups [], peak loads 7.2 / 7.1 / 4.9 / 4.8 kN; structural: DAMAGED - the propeller struck: a teardown before the next flight
+  metal Cessna, a CARGO-ONLY pod (fittings for 9 g forward alone), gear up, 1.5 m/s: torn off, freight lost - slid 34.5 m, worn 0.01 mm, members set 16 / broken 16 of 22, groups [pod:mount], peak loads 1.9 / 2.1 / 2.7 / 2.5 kN; structural: DAMAGED - belly pod torn off at its fittings - slid 35 m, worn 0.0 mm; its freight LOST with it
+  58 checks, 0 failed (75 s)
+GATE DMGPOD: PASS
+
+──────── summary ────────
+SUBSTEP   PASS    52.4 s
+HUB       PASS    46.4 s
+FLIGHTQ   FAIL    89.3 s
+DRAG      PASS    35.1 s
+MATLIB    PASS    85.5 s
+DESIGNSIM PASS   152.4 s
+CREWSYM   PASS    38.0 s
+AIDS      PASS    97.5 s
+HOUSE     PASS    57.1 s
+GROUNDCEIL PASS   632.3 s
+ANGLEDLEG PASS    65.9 s
+DMGPOD    PASS    75.2 s
+total           1427.1 s
+wall            1045.7 s  (jobs 2)
+
+BATTERY: FAIL — never deliver red.
