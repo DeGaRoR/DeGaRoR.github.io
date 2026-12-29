@@ -1,0 +1,2 @@
+HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines
+base build rc 0 01:54:44 solver 5631555007
