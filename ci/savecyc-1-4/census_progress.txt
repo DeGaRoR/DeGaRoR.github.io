@@ -9,3 +9,4 @@ builds/player/chinook_stol_2026-12-04.json | fus STABLE (0/-) | cowl - | 408 s
 builds/player/risen_2026-12-04.json | fus STABLE (0/-) | cowl STABLE (0/-) | 880 s
 tools/fixtures/build_v7_ultralight_2026-09-05.json | fus STABLE (0/-) | cowl - | 414 s
 tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | fus STABLE (0/-) | cowl - | 500 s
+tools/fixtures/test_copies/build_v9_stock_2026-09-15.json | fus STABLE (0/-) | cowl - | 405 s
