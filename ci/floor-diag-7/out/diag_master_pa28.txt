@@ -1,1 +1,13 @@
 == CARD master/pa28 /workspace/wt/fd7/flyDiy/builds/player/pa28_cherokee_2026-12-04.json
+RES B.ms (buildGen alone) [314.3,195.2,510.3]
+RES X.ms (export + preview) [30.4,18.7,16.2]
+RES M.ms (buildGen + makeSim + reset) [251.1,205.5,206.9]
+RES pre.stat {"floor":null,"T":{"makeSim":[428.22571700043045,57],"buildGen":[1670.9432500000112,6],"export":[62.578125000116415,3],"preview":[2.3734389999881387,3]},"nose":{"sync":0,"sliced":3,"syncNow":0,"frames":1,"ms":16.646666666666533}}
+RES noseCowl true
+RES U.how "checkbox checked"
+RES U.ms [27.436181]
+RES U.stat {"floor":null,"T":{"makeSim":[165.18360000033863,90],"buildGen":[1524.3408759998856,8],"export":[18.03367699997034,1],"preview":[0,0]},"nose":{"sync":0,"sliced":5,"syncNow":0,"frames":1,"ms":40.32999999802996}}
+RES G.how "p_s2Drop 0.68 -> 0.7300000000000001"
+RES G.ms [1.705985,25.927576]
+RES G.stat {"floor":null,"T":{"export":[22.9976500000339,1],"makeSim":[204.74826299911365,90],"buildGen":[1580.9933460000902,8]},"nose":{"sync":0,"sliced":5,"syncNow":0,"frames":1,"ms":49.979999999995925}}
+DIAG-END
