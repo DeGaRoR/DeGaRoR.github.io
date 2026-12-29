@@ -2,3 +2,5 @@ job ceilgrid-8 (* A0 REDS, Engines WS-791, node only, not timing); WORKER-4 own 
 git fetch --deepen=200 origin master: exit 0
 claude/ci/ceilgrid-8 = 87105f673a1edb61b363a12d0bb32414742e3038
 HEAD 87105f673a1edb61b363a12d0bb32414742e3038 (fresh detached worktree); cmd from the repo root: bash ci/ceilgrid8/run.sh "$PWD/ci/ceilgrid-8-out"; its out pushed to ci/ceilgrid-8-out/ when the summary changes and every ~20 min; the build never committed
+STOPPED BY REDS at 05:27:25Z (A0 REDS: superseded by ceilgrid-9; the straight run had its verdict): run.sh's process group (pgid 16389) killed during run_gates_long --only=GROUNDCEIL
+run.sh exit 143 start 2026-12-29T04:57:20Z end 2026-12-29T05:27:26Z; kernel kills 0
