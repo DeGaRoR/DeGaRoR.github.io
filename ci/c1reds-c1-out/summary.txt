@@ -1,0 +1,9 @@
+RUNNING c1reds-c1
+JOB c1reds-c1
+HEAD 4fcbd9010775a3f71d6b60f3776efc0249abc54e
+node v22.23.5 nproc 4 start 2026-12-29T07:39:43Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CARDS | exit 0 | 2 s | GATE CARDS: PASS;
+== FAIL rows, word for word
