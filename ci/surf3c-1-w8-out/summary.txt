@@ -91,3 +91,17 @@ TRAJ SUMMARY IDENTICAL 8 of 8
     0.762  (0.762 / 0.000)  roadDist flight_core.js:11046
     0.303  (0.501 / 0.198)  giveWay flight_core.js:5663
     0.052  (0.343 / 0.292)  aeroSurfRaw flight_core.js:5674
+== PROFILE steps B (exit 0)
+== w8: 900 steps, 10.30 ms a step (wall, profiler on), 10.29 ms a step sampled
+    0.739 ms/step  regSurf flight_core.js:5595
+    0.681 ms/step  roadDist flight_core.js:11035
+    0.454 ms/step  aeroSurfRaw flight_core.js:5663
+    0.426 ms/step  giveWay flight_core.js:5652
+== w1: 900 steps, 7.13 ms a step (wall, profiler on), 7.12 ms a step sampled
+    0.303 ms/step  aeroSurfRaw flight_core.js:5663
+    0.210 ms/step  giveWay flight_core.js:5652
+== w8 - w1, ms a step (the largest first)
+    0.739  (0.739 / 0.000)  regSurf flight_core.js:5595
+    0.681  (0.681 / 0.000)  roadDist flight_core.js:11035
+    0.216  (0.426 / 0.210)  giveWay flight_core.js:5652
+    0.151  (0.454 / 0.303)  aeroSurfRaw flight_core.js:5663
