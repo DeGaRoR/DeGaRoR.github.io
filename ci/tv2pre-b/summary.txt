@@ -1,1 +1,28 @@
-RUNNING tv2pre-b (started 07:08:35): claude/ci/tv2pre-b 0eae200b7, bash ci/tv2pre-b/run.sh "/workspace/wt-job-tv2pre-b/ci/tv2pre-b-out" as written, from the repo root, alone (one lane); run.sh writes ci/tv2pre-b-out/ itself (as the job says) and pushed after every gate
+DONE ALL PASS tv2pre-b
+JOB tv2pre-b
+HEAD f2b6e8af6cc67b17f0714be639647d2d34f6bcb1
+node v22.23.5 nproc 4 start 2026-12-29T07:08:38Z
+end 2026-12-29T07:14:46Z
+== verdicts
+COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+TABBACK | exit 0 | 100 s | GATE TABBACK: PASS;
+GLLOSS | exit 0 | 1 s | GATE GLLOSS: PASS;
+PAGEPIN | exit 0 | 56 s | GATE PAGEPIN: PASS;
+GFX | exit 0 | 0 s | GATE GFX: PASS;
+FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+BETA | exit 0 | 203 s | GATE BETA: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
+profile.js OK
+welcome.js OK
+render_world.js OK
+flight_recorder.js OK
+run_gates.js OK
+_wakelock_check.js OK
+_matonce_check.js OK
+_tabback_check.js OK
+_shmove_check.js OK
+_treeroom_check.js OK
