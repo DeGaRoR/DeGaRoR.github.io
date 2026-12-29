@@ -1,0 +1,7 @@
+id: noseleg-diag-4 (from * A0 REDS, Planes-fleet WS-752, read only)
+ref: 6e7e46899ef0008a25a949e27ecd3cd12d437900, fresh detached worktree, HEAD 6e7e46899ef0008a25a949e27ecd3cd12d437900
+start UTC: 2026-12-29T10:52:32Z
+nproc: 4
+runner: [CLOUD] WORKER-9, own container, no helper, alone
+commands (from flyDiy/): node --check ci_input/nldiag4/noseleg_diag4.js; bash ci_input/nldiag4/job.sh "$PWD/../out-noseleg-diag-4" 
+out: ci/noseleg-diag-4/out/ = the outdir; ci/noseleg-diag-4/summary.txt = its summary.txt (ends DONE-SUM)
