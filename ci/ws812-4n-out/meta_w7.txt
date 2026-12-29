@@ -1,0 +1,1 @@
+job ws812-4n (* A0 REDS); ref d3dc1c8cc59c65e4c77a7f4e8e5a5923e65c353a (claude/ci/ws812-4n); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ws812-4n/run.sh "$PWD/out-ws812-4n" (read first, node only); one lane; WORKER-7 start 2026-12-29T02:54:35Z
