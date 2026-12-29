@@ -1,0 +1,2 @@
+job known-rec-1 (* A0 REDS, Planes fleet, WS-849 / WS-752, a recording run, node only: node --check, a fresh build (not committed), SAMEBITS --only SAVED on list:11, 95, 109; run as committed); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T20:26:08Z
+ref claude/ci-input-known-rec-1 = a5d6e2dae5af96f425629fbb4a29e815357a374d, HEAD a5d6e2dae5af96f425629fbb4a29e815357a374d (fresh detached worktree); cmd: cd flyDiy && bash ci_input/knownrec1/job.sh ../ci/known-rec-1-out; its out copied whole to ci/known-rec-1-out/
