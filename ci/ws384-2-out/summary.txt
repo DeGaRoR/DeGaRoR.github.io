@@ -1,3 +1,8 @@
+DONE ws384-2 (Perf SHADOW-MOVE 2; 2095c4833e; WORKER-7, one lane, nothing beside it; 05:34-06:15Z 29 Dec; 0 OOM kills; HEAD unchanged): 12 PASS / 2 FAIL of 14 - COMMITHYGIENE PASS (real: merge base 4d5ce1961a, 3 ahead), ANIMALS, SHADOWSKY, FRAMECOST (292 s), ROUNDTRIP (1042 s), GFX, BOOT, CHARS, DRIVE-TRIP, DRIVETRAFFIC, TRAILER, PREMISES PASS; SHMOVE FAIL (1), TOW FAIL (shard 0 of 3; shards 1 and 2 PASS). BUILD exit 0 (never committed). EXTRA exit 0 (6 x node --check OK).
+  SHMOVE FAIL row: 'the sun turned 0.08 deg of arc redraws at once; an animal's near rig moving keeps today's every 3rd while it moves, and only then' (the same row as ws384-1's; its 'undefined' counts are fixed here: '7 in 200 frames (want 7; today: 66)'). SHADOWSKY, red in ws384-1, PASSES here.
+  TOW shard 0 FAIL rows: 'ALTIPORT pushed off Skyline Altiport: ... landed OFF it 334 m in, 0.5 m off the centreline, -125 m left' and 'PERF the glider's frame 5.206 ms without the line, 8.204 ms with it (...)' - PERF is a timing row (cloud box, 4 CPUs, run alone).
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) ws384-2
 JOB ws384-2
 HEAD 2095c4833efcb5208eaac629c6840baaa156316b
