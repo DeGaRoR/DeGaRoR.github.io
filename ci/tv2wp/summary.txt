@@ -1,0 +1,1 @@
+RUNNING tv2wp (started 07:42:51): claude/ci/tv2wp 0216cda15, bash ci/tv2wp/run.sh "/workspace/wt-job-tv2wp/ci/tv2wp-out" as written, from the repo root, alone (one lane); run.sh writes ci/tv2wp-out/ itself (as the job says) and pushed after every gate
