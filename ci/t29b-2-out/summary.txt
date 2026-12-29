@@ -27,3 +27,7 @@ ULTRALIGHT PASS   629.9 s
 GATE GAUGECULL: PASS
 GAUGECULL PASS   576.8 s
 == line 8 start 00:40:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREEWALK
+   line 8 exit 0 00:46:02
+GATE TREEWALK: PASS
+TREEWALK  PASS   326.2 s
+== line 9 start 00:46:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWRECK
