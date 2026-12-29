@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T03:43:43Z (UTC)
+- updated: 2026-12-29T03:43:51Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
 - running job: worldorigin-1 HERE; then ws808 b1, dec16
-- last progress: 03:43Z ws812-4n DONE: 12 PASS, CONTACT + TERRAINMATCH FAIL (as ws794-1n)
-- queue: worldorigin-1 (a41b8bfeb8): then
+- last progress: 03:43Z ws812-4n DONE: 12 PASS, CONTACT + TERRAINMATCH FAIL (row names = ws794-1n's)
+- queue: worldorigin-1 (a41b8bfeb8): RUNNING HERE since 03:44Z
 ws808-programs-b1 (d10fd14b90): then
 ws808-programs-dec16 (74183b7cf6): then
 
