@@ -1,1 +1,7 @@
-RUNNING ws846u-1n (WORKER-6) since 2026-12-29T12:42:12Z
+RUNNING ws846u-1n
+JOB ws846u-1n
+HEAD 1f78b87c399151d853900dc04e6e84a6f7634a28
+node v22.24.0 nproc 4 start 2026-12-29T12:42:14Z
+== verdicts
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
