@@ -1,0 +1,1 @@
+RUNNING c1reds-c1 (started 07:39:40): claude/ci/c1reds-c1 f55b9914b, bash ci/c1reds-c1/run.sh "/workspace/wt-job-c1reds-c1/ci/c1reds-c1-out" as written, from the repo root, alone (one lane); run.sh writes ci/c1reds-c1-out/ itself (as the job says) and pushed after every gate
