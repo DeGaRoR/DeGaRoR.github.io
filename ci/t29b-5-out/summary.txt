@@ -47,3 +47,7 @@ DMGFALL   PASS   174.8 s
 GATE PILOTACT: PASS
 PILOTACT  PASS    90.1 s
 == line 11 start 01:03:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
+   line 11 exit 0 01:04:29
+GATE DMGINTEGRITY: PASS
+DMGINTEGRITY PASS    86.2 s
+== line 12 start 01:04:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
