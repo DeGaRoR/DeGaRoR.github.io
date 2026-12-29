@@ -1,8 +1,9 @@
-RUNNING grassvals-2c on WORKER-4, 12:56Z; run.sh's summary so far (ci/grassvals-2c-out/summary.txt):
-RUNNING grassvals-2c
+run.sh exit 0; its summary word for word (also ci/grassvals-2c-out/summary.txt):
+DONE ALL PASS grassvals-2c
 JOB grassvals-2c
 HEAD 0e1c17b0257e4a122e911b96f1767eb4b8e585ad
 node v22.23.5 nproc 4 start 2026-12-29T12:53:26Z
+end 2026-12-29T13:01:11Z
 == verdicts
 COMMITHYGIENE | exit 0 | 5 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,4 +14,10 @@ GREENGRASS | exit 0 | 39 s | GATE GREENGRASS: PASS;
 LAWN | exit 0 | 43 s | GATE LAWN: PASS;
 FADES | exit 0 | 1 s | GATE FADES: PASS;
 GRASSSIDES | exit 0 | 14 s | GATE GRASSSIDES: PASS;
+COVERBOOT | exit 0 | 280 s | GATE COVERBOOT: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+trees.js OK
+plant_desk.js OK
+_cover_check.js OK
