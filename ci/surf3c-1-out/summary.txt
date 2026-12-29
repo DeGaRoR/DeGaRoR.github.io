@@ -3,3 +3,4 @@ COMMITHYGIENE exit 0
 COMMITHYGIENE PASS     1.0 s
 B d8be8ec1126a76e634fbf522144c82db8021a2b8
 build A exit 0
+build B exit 0
