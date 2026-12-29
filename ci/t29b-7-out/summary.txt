@@ -58,3 +58,7 @@ PROFILE   PASS   330.0 s
 GATE GEN: PASS
 GEN       PASS   737.6 s
 == line 12 start 01:23:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+   line 12 exit 0 01:24:36
+GATE DMGCOMPOSITE: PASS
+DMGCOMPOSITE PASS    83.4 s
+== line 13 start 01:24:36: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,COMPSTEPS,STRIPINC,WINGFLEX,TREEHIT,APHONEST,BOATLAB,TRAILER,SKIS,SPECFIX,PILLAR,ROLLSND
