@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-29T12:15:38Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-29T13:09:09Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: tank-diag-6 HERE
-- last progress: 12:15Z tank-diag-6 started
-- queue: tank-diag-6 (Planes-fleet WS-752; 02609e2d90; read only, ~1-1.5 h): RUNNING HERE since 12:15Z
+- running job: nothing
+- last progress: 13:09Z tank-diag-6 DONE: all steps exit 0; the cure's diags = master's, line for line; FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -221,6 +221,7 @@
 - scuffpool-2 (* A0 REDS, Garage; 6a80815d58): DROPPED on order at 05:34Z (COMMITHYGIENE PASS, build 0, no gate verdicts)
 - ws384-2 (* A0 REDS, Perf; 2095c4833e; 05:34-06:15Z 29 Dec): DONE 12 PASS / SHMOVE (sun row) + TOW shard 0 (ALTIPORT, PERF) FAIL; out c75acf9be
 - c1delta-f (* A0 REDS, Brutus-5 cand 1 delta f; 4b720226a4; 06:16-07:12Z 29 Dec): DONE 19 PASS / CABINFIRST + SKIP-AMPHIB FAIL; TREESHEETS SKIPPED-BROWSER; out aa550a572
+- tank-diag-6 (* A0 REDS, Planes-fleet WS-752; 02609e2d90; 12:15-13:08Z 29 Dec): DONE all exit 0; cure and master diags identical for both cards; out ea7476002
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
