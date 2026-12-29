@@ -1,0 +1,1 @@
+RUNNING ws828-3l (started 09:47:57): claude/ci/ws828-3l 378df5214, bash ci/ws828-3l/run.sh "/workspace/wt-job-ws828-3l/out-ws828-3l" as written, from the repo root, alone (one lane); out-ws828-3l/ copied to ci/ws828-3l-out/ (PNGs and JSONs included) and pushed after every gate
