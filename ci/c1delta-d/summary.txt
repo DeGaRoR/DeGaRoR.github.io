@@ -14,6 +14,7 @@ PAGEPIN | exit 1 | 41 s | GATE PAGEPIN: FAIL;
 SEAPLANE | exit 0 | 111 s | GATE SEAPLANE: PASS;
 DMGSETTLE | exit 0 | 73 s | GATE DMGSETTLE: PASS;
 FLATPOST | exit 0 | 144 s | GATE FLATPOST: PASS;
+INPUT | exit 0 | 48 s | GATE INPUT: PASS;
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
