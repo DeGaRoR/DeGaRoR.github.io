@@ -1,1 +1,19 @@
-QUEUED wallguard-p2 on WORKER-8 (2026-12-26T21:54:27Z): not dropped, HELD. A0 REDS put Brutus-4's items first: reds-rrf-3 (running), reds-plk-3, seedfix-2-cloud, then GROUND-CEIL-2 (A0 asked this worker to stay free for it). Order after those: wallguard-p2, wallmirror-2, ws546-1. Earlier time guesses no longer hold.
+RUNNING wallguard-p2 (WORKER-8, from * Planes · fleet fixes): claude/ci-input-wallguard-2, HEAD 7af72b54c5f4cb39963812d1c6a165aac5838e05 (want 7af72b54c5f4cb39963812d1c6a165aac5838e05); from flyDiy/: bash ci_input/wallguard/job.sh /tmp/wg2; every file of /tmp/wg beside this (w8_meta.txt: times, any file left out)
+
+== steps.txt
+(not yet)
+
+== res/S/summary.txt
+(not yet)
+
+== res/U/summary.txt
+(not yet)
+
+== wm25/summary.txt
+(not yet)
+
+== wm0/summary.txt
+(not yet)
+
+== res/gates/verdicts.txt
+(not yet)
