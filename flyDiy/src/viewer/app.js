@@ -19715,6 +19715,10 @@
     // WS-752: the build's chain fitted the nose tank where the mount stood before this placing (an old card's first build
     // pitches and lifts it - samebits-2: the camel's and the pc6 skis' two builds a tank step apart): fitted again where it
     // stands now, on a settle build only (a change that leaves the stance pays one matrix compare)
+    // ...and the craft frame the skin reads (uCraftInv, CAGE_UI.sitMoved: nothing unless the mount moved since the build
+    // measured it) - ws784-6-diag (seaplanes): list:27 / 58 loaded, build 3 -> 4 differed in the shared uniform alone,
+    // the craft inverse one placing behind (-1.11957 / -1.11962)
+    if (window.CAGE_UI && window.CAGE_UI.sitMoved) window.CAGE_UI.sitMoved();
     if (window.CAGE_ENERGY && window.CAGE_ENERGY.mountMoved) window.CAGE_ENERGY.mountMoved();
     const bb = new THREE.Box3().setFromObject(edSitP);
     if (isFinite(bb.min.x) && isFinite(bb.max.x))
