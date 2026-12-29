@@ -2,3 +2,9 @@
 -- WORKER-2: part 2 end 2026-12-29T02:25:22Z; HEAD 45be04f8dbc26bc81bd85dd64ef559e08ceaf461 (checked = 45be04f8dbc26bc81bd85dd64ef559e08ceaf461); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
 -- WORKER-2: part 3 end 2026-12-29T02:49:26Z; HEAD 45be04f8dbc26bc81bd85dd64ef559e08ceaf461 (checked = 45be04f8dbc26bc81bd85dd64ef559e08ceaf461); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
 -- WORKER-2: part 4 end 2026-12-29T03:47:30Z; HEAD 45be04f8dbc26bc81bd85dd64ef559e08ceaf461 (checked = 45be04f8dbc26bc81bd85dd64ef559e08ceaf461); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
+-- WORKER-2 reading (deform-obstarm2-3, FAIL, fails 1):
+   * base build rc 0; the Super Petrel's TREECRASH part a on the BASE: rc 0, its RESULT "load":{"yields":1,"verdict":"BROKE UP" (read, not judged by the script).
+   * cand build rc 0; eqv cand 4/4 rc 0; round-1 cand vs cand: EQV IDENTICAL (all rows).
+   * COMMITHYGIENE PASS; gates A (--jobs=1, 3 h cap): OBSTACLE, TREEHIT, ARMLOAD, RESTCAREFUL, DMGNOSE, HANGAR all PASS - round 1's 'v2 is not defined' is gone.
+   * gates B: STANDYIELD PASS (4 shards, 2243 s). TREECRASH FAIL, 2 shards of 3: cub/trunk25 against the reference (broken MOVED, pieces MOVED, work MOVED; broken median 48 -> 54), metal/trunk0 (broken MOVED, work MOVED; broken median 111.5 -> 142), and the Petrel load test (the certificate: at 5.7 g BROKE UP, 4 members set, 4 BROKEN). The base's own part a also says BROKE UP (above), so that row may not be this change's; the two trunk rows are crashes into trees, which this change touches.
+   * Run as 4 parts (w2_parts/), each in a fresh env -i shell from the repo root; 0 OOM kills.
