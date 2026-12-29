@@ -1,1 +1,4 @@
-RUNNING game-worldorigin-1 on WORKER-7 since 03:44:15
+worldorigin-1 HEAD a41b8bfeb86d3cab8d87b197b3b0ccae6db51133
+RUNNING worldorigin-1
+CHECK | exit 0 | 0 s
+BUILD | exit 0 | 3 s
