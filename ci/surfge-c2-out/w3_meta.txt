@@ -1,2 +1,3 @@
 08:02:57 fresh detached worktree /workspace/wt-surfge-c2 HEAD 6ff8df1bf71be60a361b4f22abd6440d47eea577; out: claude/ci-results-surfge-c2, files under ci/surfge-c2-out/
 08:02:57 cmd from the root: bash ci/surfge-c2/run.sh "$PWD/ci/surfge-c2-out" (read first with gates.txt: COMMITHYGIENE, build never committed, then GE alone (run_gates_long copy, uncommitted), extra.sh: node --check of test_ground_effect.js --jobs=1, as skipmat-1g's run.sh word for word)
+08:11:05 run.sh exit 0; tracked source changed after (built files aside): 3
