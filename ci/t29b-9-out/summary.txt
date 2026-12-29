@@ -21,3 +21,7 @@ SIMWORKER-PAGE PASS  1658.3 s
 GATE ARCHETYPES: FAIL (1)
 ARCHETYPES FAIL  3662.3 s
 == line 6 start 23:48:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CESSNAVREF
+   line 6 exit 0 00:11:17
+GATE CESSNAVREF: PASS
+CESSNAVREF PASS  1386.7 s
+== line 7 start 00:11:17: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGOCCUPANT
