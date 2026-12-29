@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 04:47Z
+# WORKER-2 status, 2026-12-29 05:02Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1291,6 +1291,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:09 DONE ws772-6 (e07ad80e2): build 0, ctltest 0 (short job). ws772-7 STARTED
 - 04:16 DONE ws772-7: job7.sh exit 0 (build 0 probe 0 ALL DONE 2026-12-29T04:15:51Z). deform-quietcut2 (3cc3a6b7c) STARTED by passes: its quietcut call one flight at a time (quietcut.js's own 4th-argument run list), resumable under the 2-hour cap
 - 04:47 DONE deform-quietcut2 (3cc3a6b7c): DONE - both builds rc 0, quietcut 18/18 runs rc 0, no err lines (one pass, 31 min; each flight its own quietcut.js call with its own run list). QUEUE EMPTY: every job A0 sent is done or dropped (liftoff-14t / -14t-b dropped by A0). Waiting for jobs; stop for the 14:00Z release count when told
+- 05:02 ws784-5 (33c5f8579, A0) STARTED: COMMITHYGIENE, build, TANKTAIL, FLOATBITS, extra (node --check); runner cap 6600 s (ends before the 07:25Z stop)
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
