@@ -24,5 +24,6 @@ INSTANT | exit 0 | 814 s | GATE INSTANT: PASS;
 COVERBOOT | exit 0 | 211 s | GATE COVERBOOT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 PLANEFICHE | exit 0 | 10 s | GATE PLANEFICHE: PASS;
+GARAGETAPS | exit 0 | 187 s | GATE GARAGETAPS: PASS;
 == FAIL rows, word for word
 CARDDRAG |   FAIL G a smaller window: the card comes back on screen (960px, 540px)
