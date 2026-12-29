@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T01:28:04Z
+# WORKER-1 status, 2026-12-29T01:33:32Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,10 +63,13 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- poselist-10  ref=ad85f75bd2699f8488c6db171cbbeaede2a44265
+- poselist-10  ref=ad85f75bd2699f8488c6db171cbbeaede2a44265
 - phone-freeze-2  ref=140fbd4084779f176a7c6b61baeaf0a8e6487802
+- spbar-1c  ref=0ad257626e63fd74d0d25a9385d748bccb7dc850
 - ctxloss-3  ref=8fdbf67b4fef3472f55f2ba21291f86777bf7ac5
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
-- insidetol-4  ref=aafa979cea4ff35547a2e154df44a2d2a066d78e
+- insidetol-5  ref=bdadca12e37d99fa5f4e9035c662b91e821bb098
 - tabback-3  ref=480cf4fc3c473421b3dd795f8b00bca5b8600d44
 - poseroll-dc3  ref=f4fc793dfc169587163ed4ee1fedd2ae06cd8002
 - weakphone-1  ref=df4d74ea3ba4cf4237d6311d158a0f5da7f333de
@@ -1107,6 +1110,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 01:10Z A0 REDS + Garage: poselist-7a DONE (claude/ci-results-poselist-7 72335a4c1, ci/poselist-7a-out/ with every log; b325389df, HEAD checked; 00:48-01:06Z, alone): COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 1 | 448 s | GATE POSETOL: 1 FAIL - FAIL NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over [over false, mm 0, pair 0, aimMm 47.099, movedMm 47.099, boundMm 23.549, mpp 44.699, h 150; x30 taxi 8888 (info)]; EXTRA | exit 1: POSETOL-dc3 1 FAIL - the same row only [aimMm 207.712, boundMm 103.856; x30 taxi 648 (info)] - word for word as 6a, both rows. (7c dropped, as said.) poselist-8a started 01:07Z; its FIRST step: node --check tools/_posetol_check.js exit 0 (OK).
 - 01:15Z A0 REDS: two swaps taken; refs fetched, FETCH_HEAD = the SHA you named. poselist-8a had STARTED (01:07Z), so it finishes; poselist-8c DROPPED (not started), as 7c; then poselist-9 (6c92ccc46): node --check tools/_posetol_check.js first, then bash ci/poselist-9a/run.sh (repo root)/out-poselist-9a, then a fresh worktree, bash ci/poselist-9c/run.sh (repo root)/out-poselist-9c -> ci/poselist-9a-out/ and ci/poselist-9c-out/ on claude/ci-results-poselist-9. insidetol-2 OUT (never started), insidetol-4 (aafa979ce; FRAMECOST UISMOKE; extra.sh = insidetol-2's word for word) in its place -> ci/insidetol-4-out/ on claude/ci-results-insidetol-4. Order: 8a (running) -> 9a -> 9c -> phone-freeze-2 -> ctxloss-3 -> ws794-1f -> insidetol-4 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
 - 01:28Z A0 REDS + Garage: poselist-8a DONE ALL PASS (claude/ci-results-poselist-8 743fc798a, ci/poselist-8a-out/ with every log; f924bca09, HEAD checked; 01:07-01:26Z, alone): node --check tools/_posetol_check.js exit 0 (first); COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 0 | 492 s | GATE POSETOL: PASS; EXTRA | exit 0: node --check app.js OK, _posetol_check.js OK; POSETOL-dc3 exit 0 (01:15-01:26Z), GATE POSETOL: PASS. So on f924bca09 the seam negative control reads right on the Cub AND the DC-3, and no other row fails. (8c dropped, as said.) poselist-9a started 01:27Z.
+- 01:33Z A0 REDS: three changes taken; refs fetched, FETCH_HEAD = the SHA you named. poselist-9a had STARTED (01:27Z; node --check _posetol_check.js exit 0, COMMITHYGIENE PASS, BUILD exit 0), so it finishes and pushes; 9c DROPPED; then poselist-10 (ad85f75bd): node --check first, 10a, then 10c in a fresh worktree -> ci/poselist-10a-out/ and ci/poselist-10c-out/ on claude/ci-results-poselist-10. insidetol-4 OUT, insidetol-5 (bdadca12e; FRAMECOST UISMOKE, extra.sh = -4's) in its place. spbar-b NEW right after phone-freeze-2: claude/ci/spbar-1 0ad257626, bash ci/spbar-b/run.sh (repo root)/out-spbar-b (JOINPARITY DMGDETERMINISM; standard REDS run.sh) -> ci/spbar-b-out/ on claude/ci-results-spbar-1c (the branch you named). Order: 9a (running) -> 10a -> 10c -> phone-freeze-2 -> spbar-b -> ctxloss-3 -> ws794-1f -> insidetol-5 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
