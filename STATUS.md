@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 09:44Z
+# WORKER-2 status, 2026-12-29 09:59Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -31,6 +31,7 @@ Written by a watcher at every job start and end (A0 REDS asked). The same file i
 - **fcbis-master**, started 07:24Z: DONE ALL PASS fcbis-master; JOB fcbis-master; HEAD ce7636468e6acb76b3c16ed87f6852cbd6f9243d; node v22.23.5 nproc 4 start 2026-12-29T07:24:33Z; end 2026-12-29T07:29:32Z; COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; FRAMECOST | exit 0 | 295 s | GATE FRAMECOST: PASS;; EXTRA
 - **cfbis-cand1**, started 07:30Z: DONE (reds: read against master d33acdc92a's base) cfbis-cand1; JOB cfbis-cand1; HEAD 7c082e5f09a9790752137db7a6866718148432c9; node v22.23.5 nproc 4 start 2026-12-29T07:30:21Z; end 2026-12-29T07:51:55Z; COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; CABINFIRST | exit 1 | 
 - **cuts2-c1**, started 07:52Z: DONE ALL PASS cuts2-c1; JOB cuts2-c1; HEAD b952d71efba9021df79bbfa14ee5f1c4984d2a0b; node v22.23.5 nproc 4 start 2026-12-29T07:52:38Z; end 2026-12-29T08:30:43Z; COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; COVERBLOCKS | exit 0 | 794 s | GATE COVERBLOCKS: PASS;; FRAMECOST
+- **planes-boomprobe-1**, started 09:59Z
 
 ## Waiting beside the queue (side worktrees)
 - NOTE to * World · rocks & ground (21:26Z): rockviews2 QUEUED in arrival order, i.e. LAST, behind Perf Lead's two whole-battery runs (pl-v3b-b1, pl-m179: ~10 h or more each). Your /tmp setup paths are moved into my scratchpad (same contents; I decoded and read both: the 4-eye list, and fcpatch, which only edits _framecost_check.js locally). If A0 wants it sooner, ask A0 to say so and I move it ahead of those two.
@@ -1318,6 +1319,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 09:19 ws784-7: FLOATBITS shard 0 FAIL (list:58: as loaded 407 objects differ; edited 2 differ); shard 1 running
 - 09:21 ws784-7 part 1 done: shard 0 FAIL, shard 1 PASS (1626 s). Part 2 (shards 2-3, extra) STARTED
 - 09:44 ws784-7 part 2: shard 2 running
+- 09:59 DONE ws784-7 (32da8c92b): TANKTAIL PASS; FLOATBITS (all 4 shards with verdicts, no heap crash): shard 0 FAIL (list:58: 407 / 2 / 2 objects differ), 1 PASS, 2 PASS, 3 FAIL (list:27 as loaded: 300 objects differ). planes-boomprobe-1 (cbd08cb5b) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1326,6 +1328,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| ws784-7 | 09:58 | end | DONE (reds: read against master d33acdc92a's base) ws784-7; JOB ws784-7; HEAD 32da8c92b97b31e59e156ca13dd3711d2c561d4e; node v22.23.5 nproc 4 start 2026-12-29T08:31:35Z; end 2026-12-29T09:58:46Z; COMMITHYGIENE / exit 0 / 1 s / GATE COMMITHYGIENE: PASS;; BUILD / exit 0; TANKTAIL / exit 0 / 21 s / GATE TANKTAIL: PASS;; FLOATBITS shard 0/4 / exit 1 / 1317 s / GATE FLOATBITS: FAIL;; FLOATBITS shard 1/4 / exit 0 / 1626 s / GATE FLOATBITS: PASS;; FLOATBITS shard 2/4 / exit 0 / 1437 s / GATE FLOATBITS: PASS;; FLOATBITS shard 3/4 / exit 1 / 806 s / GATE FLOATBITS: FAIL;; EXTRA / exit 0; FLOATBITS.shar |
 | deform-quietcut2 | 04:47 | end | DONE deform-quietcut2; HEAD 3cc3a6b7cd parent 1733560589; build diag rc 0 solver 22f39a73db2aa72c099de0f936124eb978e6bb7d; build plain rc 0 solver 563155500733b07760be6cd7c9e9d4b2bf8477a8; quietcut rc 0 04:47:35 (WORKER-2: 0 = every run rc 0); {"run":"dc3:land","frames":2040,"y":9011,"d":0,"b":33,"armedN":50,"cgY":0.61,"fin":true,"nCuts":3,"plainMs":8166,"diag":{"firstDiff":-1,"end":true,"ybd":true,"cuts":true,"tw":true,"ms":8584,"armBF":1799,"anyMidPeak":20,"rMax":0.9975,"rMaxQuiet":0.1564,"quiet":{"0.25":{"quiet":1680,"viol":0,"ex":[]},"0.5":{"quiet":1725,"viol":0,"ex":[]},"0.75":{"quiet":17 |
 | deform-obstarm2 | 03:47 | end | FAIL deform-obstarm2; HEAD 45be04f8db parent 0ed5b8bc17 solver d5e1e45a5e base solver 5631555007 prev c92d9a9391 450 lines; base build rc 0 01:54:44 solver 5631555007; petrel part a on the base rc 0 01:56:38 (read, not judged); cand build rc 0 01:57:08 solver d5e1e45a5e; cmp round-1 cand / cand rc 0 EQV: IDENTICAL (must be IDENTICAL); gates COMMITHYGIENE rc 0 02:25:40; gates A rc 0 02:49:10; gates B rc 1 03:47:15; fails 1; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL; GATE COMMITHYGIENE: PASS; GATE ARMLOAD: PASS |
 | deform-obstarm | 00:09 | end | FAIL deform-obstarm; HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007; base build rc 0 21:19:15 solver 5631555007; cand build rc 0 21:50:46 solver ea40bea9b0; cmp base/cand rc 1 EQV: DIFFER; cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL); cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER); gates A rc 1 23:14:25; gates B rc 1 00:09:11; fails 3; rows 446 / 446 of 446, identical 441, differ 5, errors 0; EQV: DIFFER; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL |
