@@ -114,6 +114,14 @@
       try { S.setItem(TKEY, '1'); } catch (e) {}
       return true;
     },
+    // WS-832 (the user: "I look things up in other tabs and apps, come back, and most of the time have to reload"): A TEST FLIGHT
+    // THE BROWSER THREW AWAY WHILE HIDDEN FLIES AGAIN. The intent is stored again whenever the flight's page is hidden and taken
+    // back when it is seen again, or when it unloads for real (a reload in flight still lands in the garage, as before): a page
+    // discarded while away is reloaded on the test field, the trip kept (WS-824's "Reload and fly again", by itself)
+    awayFly: hidden => {
+      const S = ss(); if (!S || !P.flight) return;
+      try { if (hidden) { S.setItem(FKEY, JSON.stringify(Object.assign({}, P.flight, { at: Date.now(), away: true }))); S.setItem(TKEY, '1'); } else S.removeItem(FKEY); } catch (e) {}
+    },
     // LAB-TRIP: the trip is over, the next load is a start (the game's own Main menu, app.js gmMainMenu)
     tripEnd: () => { try { const S = ss(); if (S) S.removeItem(TKEY); } catch (e) {} },
     // ...and the way back: the garage page again (?testflight=1 dropped, so the rigs' door does not fly it twice)
@@ -143,6 +151,11 @@
         const up = e => { if (typeof P.onUp === 'function') try { P.onUp(e); } catch (x) {} };
         W.addEventListener('pointerup', up, true);
         W.addEventListener('pointercancel', up, true);
+      }
+      if (P.flight && !P.awayHooked && W.document && W.document.addEventListener) {   // WS-832: the flight's page, hidden / seen / gone
+        P.awayHooked = true;
+        W.document.addEventListener('visibilitychange', () => { if (!W.FLYDIY_AWAY_KEEP) P.awayFly(W.document.visibilityState === 'hidden'); });   // (the reload's intent stands through the unload)
+        W.addEventListener('pagehide', e => { if (!(e && e.persisted) && !W.FLYDIY_AWAY_KEEP) P.awayFly(false); });
       }
       if (name === 'phone') P.land();
       if (name === 'phone' && P.wsStyle) P.wsStyle();   // WS-458: the Workshop's hidden controls
