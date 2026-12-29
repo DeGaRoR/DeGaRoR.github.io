@@ -1,7 +1,8 @@
-RUNNING tv2pre3
+DONE (reds: read against master d33acdc92a's base) tv2pre3
 JOB tv2pre3
 HEAD e7fd63f1b80b5a7b3e6d30af5a63e9ae29b14840
 node v22.24.0 nproc 4 start 2026-12-29T07:38:25Z
+end 2026-12-29T08:51:26Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,6 +14,12 @@ CABINFIRST | exit 0 | 1410 s | GATE CABINFIRST: PASS;
 CONTACT | exit 1 | 434 s | GATE CONTACT: FAIL;
 WATER | exit 0 | 8 s | GATE WATER: PASS;
 MIRROWN | exit 0 | 11 s | GATE MIRROWN: PASS;
+LAKEBED | exit 0 | 11 s | GATE LAKEBED: PASS;
+TREEROOM | exit 0 | 0 s | GATE TREEROOM: PASS;
+SHMOVE | exit 0 | 1 s | GATE SHMOVE: PASS;
+SHADOWSKY | exit 0 | 0 s | GATE SHADOWSKY: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 CONTACT |   FAIL Jolene strip:gravel past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 73628, mean -0.5, p5 -10.2, p95 8.5 mm)
 CONTACT |   FAIL Jolene strip:grass past liftIn: the drawn surface within 10 mm of terrainH (p5..p95)  (n 43585, mean -0.4, p5 -11.4, p95 8.3 mm)
@@ -25,3 +32,7 @@ FRAMECOST |   FAIL cub taxi/bytes.texSubImage2D rose 129852 -> 1347686 (toleranc
 FRAMECOST |   FAIL cub taxi/grow.texSubImage2D rose 94360952 -> 129621256 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 FRAMECOST |   FAIL cessna taxi/bytes.texSubImage2D rose 136252 -> 1395046 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
 FRAMECOST |   FAIL cessna taxi/grow.texSubImage2D rose 94918776 -> 132840520 (tolerance 1 % / 2; admit with an ALLOW entry: reason + G-number)
+== extra.log (tail 80)
+render_world.js OK
+app.js OK
+_matonce_check.js OK
