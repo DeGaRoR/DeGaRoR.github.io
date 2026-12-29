@@ -56,10 +56,17 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR, CANVAS_W = 1920, 
   // (POSETOL dc3, 29 Dec: a forced frame poses even when no node moved - the pause kept the per-item skips' stale buffers, 2.46 mm at
   // 40 m - and a view change is forced: the pose runs on the old view's camera. The frame rows below see both: the pause's held
   // frames and the 'cam' frame are forced frames, within the two floors)
-  ok(/const mustExact = !!rigWhy && rigWhy !== 'net' && !model\._poseExact;/.test(src) && /still = same && nodesIn && !brkCageOn\(\) && !mustExact;/.test(src)
+  ok(/const mustExact = !!rigWhy && rigWhy !== 'net' && !model\._poseExact;/.test(src) && /still = same && keptOk && !brkCageOn\(\) && !mustExact;/.test(src)
     && /model\._poseExact = still \? !!model\._poseExact && errS === 0 : !linkOnly && rigForce && \(listForce \|\| POSE_LIST_OFF\);/.test(src)
     && /const camSw = S\.cmPrev !== undefined && S\.cmPrev !== cm; S\.cmPrev = cm;/.test(now) && now.indexOf("S.why = 'cam'") > 0 && now.indexOf("S.why = 'cam'") < now.indexOf('if (POSE_TOL_OFF'),
     '2/3 a forced frame is exact even when nothing moved (mustExact, model._poseExact), and a view change is forced (\'cam\') before the cockpit\'s floor');
+  // (POSETOL at the player's canvas, 29 Dec: a still or link-only frame stands only while what the last pose kept - each rig's
+  // lag, the lists' largest - plus the nodes' move since fits each tolerance NOW; the rows 1 above see it, these hold the source)
+  ok(/const keptOk = nodesIn && poseKeptOk\(errS, tolS\);/.test(src) && /linkOnly = !still && structOk && keptOk && /.test(src)
+    && /if \(K\.L > 0 && K\.L \+ errS > tolS\) return false;/.test(src) && /poseRebase\(K\); return errS <= K\.slack; \}/.test(src)
+    && /K\.slack -= \(1 - Math\.max\(0, f\)\) \* K\.tmax;/.test(src) && /else poseRebase\(model\._poseK\);/.test(src)
+    && /if \(mvR <= tR\) \{ poseTolS\.rigS = \(poseTolS\.rigS \|\| 0\) \+ 1; poseKeepRig\(r, mvR, gainR, tR\); continue; \}/.test(src) && /lstCount\(k, true\); if \(POSE_K && mv > POSE_K\.L\) POSE_K\.L = mv;/.test(src),
+    '1 WHAT THE LAST POSE KEPT: a still / link-only frame only while each kept lag + the nodes\' move since fits its tolerance now (a closer view, a grown canvas, a lag near its edge: the frame is posed)');
   ok(/function poseTolX\(\) \{ const k = typeof window !== 'undefined' \? \+window\.FLYDIY_POSE_TOLX : 0; return k > 1 \? k : 1; \}/.test(src),
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
   ok(/const POSE_LIST_OFF = typeof window !== 'undefined' && \/\[\?&\]poselist=0/.test(src) && (src.match(/!listForce && !POSE_LIST_OFF && /g) || []).length >= 5 && /listForce = !!rigWhy && rigWhy !== 'net';/.test(src),
