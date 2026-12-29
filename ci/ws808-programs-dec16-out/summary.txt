@@ -1,3 +1,6 @@
+DONE ws808-programs-dec16 (74183b7cf6; WORKER-7; ~04:17-04:19Z 29 Dec; run.sh rc 0; 0 OOM kills; HEAD unchanged, 0 tracked files changed): CHECK exit 0, PROGRAMS exit 0 - field_programs.json 307974 bytes; field_programs.err 423 bytes (whole, here).
+
+== run.sh's own summary (word for word):
 CHECK | exit 0
 PROGRAMS | exit 0 | 307974 bytes
 DONE
