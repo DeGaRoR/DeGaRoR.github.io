@@ -1,7 +1,8 @@
-RUNNING weakphone-1
+DONE (reds: read against master d33acdc92a's base) weakphone-1
 JOB weakphone-1
 HEAD 048d0ddcb7c01060cf38cc13f069d0b56e21bb2d
 node v22.23.5 nproc 4 start 2026-12-29T05:44:26Z
+end 2026-12-29T06:36:41Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -25,5 +26,15 @@ COVERBOOT | exit 0 | 211 s | GATE COVERBOOT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 PLANEFICHE | exit 0 | 10 s | GATE PLANEFICHE: PASS;
 GARAGETAPS | exit 0 | 187 s | GATE GARAGETAPS: PASS;
+GARAGEBUGS | exit 0 | 49 s | GATE GARAGEBUGS: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 CARDDRAG |   FAIL G a smaller window: the card comes back on screen (960px, 540px)
+== extra.log (tail 80)
+src/viewer/app.js OK
+src/viewer/card_drag.js OK
+src/viewer/editor.js OK
+src/viewer/gfx_settings.js OK
+tools/_hudquiet_check.js OK
+tools/_idlelayout_check.js OK
+tools/_pblur_check.js OK
