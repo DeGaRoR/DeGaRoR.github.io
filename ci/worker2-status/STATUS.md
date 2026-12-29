@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 05:17Z
+# WORKER-2 status, 2026-12-29 05:33Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1294,6 +1294,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 04:47 DONE deform-quietcut2 (3cc3a6b7c): DONE - both builds rc 0, quietcut 18/18 runs rc 0, no err lines (one pass, 31 min; each flight its own quietcut.js call with its own run list). QUEUE EMPTY: every job A0 sent is done or dropped (liftoff-14t / -14t-b dropped by A0). Waiting for jobs; stop for the 14:00Z release count when told
 - 05:02 ws784-5 (33c5f8579, A0) STARTED: COMMITHYGIENE, build, TANKTAIL, FLOATBITS, extra (node --check); runner cap 6600 s (ends before the 07:25Z stop)
 - 05:17 ws784-5: COMMITHYGIENE PASS, build 0, TANKTAIL PASS; FLOATBITS running (A0: ~95-115 min, run to the end; shards watched, none will be cut)
+- 05:33 ws784-5: FLOATBITS shard 0 done (~10 min), now shard=2/4
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
