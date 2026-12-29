@@ -6,4 +6,5 @@ node v22.24.0 nproc 4 start 2026-12-29T06:17:39Z
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 GEN | exit 0 | 836 s | GATE GEN: PASS;
+SKISEL | exit 0 | 838 s | GATE SKISEL: PASS;
 == FAIL rows, word for word
