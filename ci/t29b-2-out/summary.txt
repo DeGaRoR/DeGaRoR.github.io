@@ -47,3 +47,7 @@ DMGSETTLE PASS    81.3 s
 GATE DMGFABRIC: PASS
 DMGFABRIC PASS    81.3 s
 == line 13 start 00:52:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGLOOK
+   line 13 exit 0 00:52:54
+GATE DMGLOOK: PASS
+DMGLOOK   PASS    40.9 s
+== line 14 start 00:52:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,PATCHWORKER,LINEUP,GPSFACE,TAKEOFF,WS087,SKISFLY,COOL,SOFTGROUND,BUGBATCH,FLYPOSE,LIGHTKEY
