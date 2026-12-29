@@ -1,0 +1,2 @@
+06:05:24 fresh detached worktree /workspace/wt-ws384-4 HEAD 4d646aee7f0c95f6372fca79e4f222a2a3663670; out: claude/ci-results-ws384-4, files under ci/ws384-4-out/
+06:05:24 cmd from the root: bash ci/ws384-4/run.sh "$PWD/ci/ws384-4-out" (read first with gates.txt: COMMITHYGIENE, build never committed, then SHMOVE alone (run_gates_long copy, uncommitted), extra.sh: node --check of _shmove_check.js --jobs=1, as skipmat-1g's run.sh word for word)
