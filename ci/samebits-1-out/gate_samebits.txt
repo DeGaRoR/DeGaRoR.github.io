@@ -1,1 +1,227 @@
 tools/flight_core.js (5459.5 KB), index.html (22323.1 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build 556fa3862c9d (575 named inputs), 3820 ms
+=== SAMEBITS ===
+--- shard 0/36 (1800.1 s) ---
+GATE SAMEBITS [shard 0/36]: 4 cards, a process each
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 1/36 (1800.1 s) ---
+GATE SAMEBITS [shard 1/36]: 4 cards, a process each
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 2/36 (1800.0 s) ---
+GATE SAMEBITS [shard 2/36]: 4 cards, a process each
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+--- shard 3/36 (1091.8 s) ---
+GATE SAMEBITS [shard 3/36]: 4 cards, a process each
+== list:1 Piper Cub (builds/cub_2026-09-20_corrected.json)
+  ok    BUILT built twice: the scene, the export, the floor
+  ok    SAVED s1 = s0 (its save opened again saves itself)
+  ok    SAVED opened again: the scene and the floor the session's
+  ANCHOR: no nose leg the anchor row applies to
+  ok    GEAR p_s2Drop 0.27 -> 0.32: the floor its save stands on when opened {"sitY":0.93629463677222,"pitch":-0.19562365921901065,"gy":-0.9075500550969563}
+  ok    GEAR that save opened again gives itself back
+  list:1 Piper Cub: ok
+  1 cards here: 1 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 3/36: 1 of 4 heavy jobs
+--- shard 4/36 (0.0 s) ---
+GATE SAMEBITS [shard 4/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 4/36: 0 of 4 heavy jobs
+--- shard 5/36 (0.0 s) ---
+GATE SAMEBITS [shard 5/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 5/36: 0 of 4 heavy jobs
+--- shard 6/36 (0.0 s) ---
+GATE SAMEBITS [shard 6/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 6/36: 0 of 4 heavy jobs
+--- shard 7/36 (0.0 s) ---
+GATE SAMEBITS [shard 7/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 7/36: 0 of 4 heavy jobs
+--- shard 8/36 (0.0 s) ---
+GATE SAMEBITS [shard 8/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 8/36: 0 of 4 heavy jobs
+--- shard 9/36 (0.0 s) ---
+GATE SAMEBITS [shard 9/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 9/36: 0 of 4 heavy jobs
+--- shard 10/36 (0.0 s) ---
+GATE SAMEBITS [shard 10/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 10/36: 0 of 4 heavy jobs
+--- shard 11/36 (0.0 s) ---
+GATE SAMEBITS [shard 11/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 11/36: 0 of 4 heavy jobs
+--- shard 12/36 (0.0 s) ---
+GATE SAMEBITS [shard 12/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 12/36: 0 of 4 heavy jobs
+--- shard 13/36 (0.0 s) ---
+GATE SAMEBITS [shard 13/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 13/36: 0 of 4 heavy jobs
+--- shard 14/36 (0.0 s) ---
+GATE SAMEBITS [shard 14/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 14/36: 0 of 4 heavy jobs
+--- shard 15/36 (0.0 s) ---
+GATE SAMEBITS [shard 15/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 15/36: 0 of 4 heavy jobs
+--- shard 16/36 (0.0 s) ---
+GATE SAMEBITS [shard 16/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 16/36: 0 of 4 heavy jobs
+--- shard 17/36 (0.0 s) ---
+GATE SAMEBITS [shard 17/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 17/36: 0 of 4 heavy jobs
+--- shard 18/36 (0.0 s) ---
+GATE SAMEBITS [shard 18/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 18/36: 0 of 4 heavy jobs
+--- shard 19/36 (0.0 s) ---
+GATE SAMEBITS [shard 19/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 19/36: 0 of 4 heavy jobs
+--- shard 20/36 (0.0 s) ---
+GATE SAMEBITS [shard 20/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 20/36: 0 of 4 heavy jobs
+--- shard 21/36 (0.0 s) ---
+GATE SAMEBITS [shard 21/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 21/36: 0 of 4 heavy jobs
+--- shard 22/36 (0.0 s) ---
+GATE SAMEBITS [shard 22/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 22/36: 0 of 4 heavy jobs
+--- shard 23/36 (0.0 s) ---
+GATE SAMEBITS [shard 23/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 23/36: 0 of 4 heavy jobs
+--- shard 24/36 (0.0 s) ---
+GATE SAMEBITS [shard 24/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 24/36: 0 of 4 heavy jobs
+--- shard 25/36 (0.0 s) ---
+GATE SAMEBITS [shard 25/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 25/36: 0 of 4 heavy jobs
+--- shard 26/36 (0.0 s) ---
+GATE SAMEBITS [shard 26/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 26/36: 0 of 4 heavy jobs
+--- shard 27/36 (0.0 s) ---
+GATE SAMEBITS [shard 27/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 27/36: 0 of 4 heavy jobs
+--- shard 28/36 (0.0 s) ---
+GATE SAMEBITS [shard 28/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 28/36: 0 of 4 heavy jobs
+--- shard 29/36 (0.0 s) ---
+GATE SAMEBITS [shard 29/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 29/36: 0 of 4 heavy jobs
+--- shard 30/36 (0.0 s) ---
+GATE SAMEBITS [shard 30/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 30/36: 0 of 4 heavy jobs
+--- shard 31/36 (0.0 s) ---
+GATE SAMEBITS [shard 31/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 31/36: 0 of 4 heavy jobs
+--- shard 32/36 (0.0 s) ---
+GATE SAMEBITS [shard 32/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 32/36: 0 of 4 heavy jobs
+--- shard 33/36 (0.0 s) ---
+GATE SAMEBITS [shard 33/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 33/36: 0 of 4 heavy jobs
+--- shard 34/36 (0.0 s) ---
+GATE SAMEBITS [shard 34/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 34/36: 0 of 4 heavy jobs
+--- shard 35/36 (0.0 s) ---
+GATE SAMEBITS [shard 35/36]: 4 cards, a process each
+  0 cards here: 0 give themselves back, 0 do not, 0 without a verdict
+GATE SAMEBITS: PASS
+[stderr]
+SHARD 35/36: 0 of 4 heavy jobs
+(shard partition disagrees: none none none 1/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 0/4 — a heavy job was dropped or flown twice)
+
+──────── summary ────────
+SAMEBITS  FAIL  1800.1 s  [36 shards]
+total           1800.1 s
+
+BATTERY: FAIL — never deliver red.
