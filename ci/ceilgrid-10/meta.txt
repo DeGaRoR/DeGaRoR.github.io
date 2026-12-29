@@ -1,0 +1,4 @@
+job ceilgrid-10 (* A0 REDS, Engines WS-791, node only, not timing); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T06:50:11Z; no stop line
+git fetch --deepen=200 origin master: exit 0
+claude/ci/ceilgrid-10 = ae52075e7b6f19794ac3de639f3be2ae50dccc3e
+HEAD ae52075e7b6f19794ac3de639f3be2ae50dccc3e (fresh detached worktree); cmd from the repo root: bash ci/ceilgrid10/run.sh "$PWD/ci/ceilgrid-10-out"; its out pushed to ci/ceilgrid-10-out/ when the summary changes and every ~20 min; the build never committed
