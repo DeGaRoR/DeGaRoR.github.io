@@ -4,3 +4,9 @@ b gates exit 0 10:16:34
 m HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462
 m build exit 0
 m gates exit 0 10:16:58
+b HEAD e5df59d4184d2d106d06388cc5d15bae96b0e4e8 (PROGRAMS addendum)
+b build exit 0
+b PROGRAMS exit 1 15:12:30
+m HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462 (PROGRAMS addendum)
+m build exit 0
+m PROGRAMS exit 1 15:12:55

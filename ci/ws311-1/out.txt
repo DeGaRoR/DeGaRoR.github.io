@@ -16,3 +16,10 @@ b gates exit 0 10:16:34
 m HEAD 8c0eaed12d2a0f31c903c0670a5b2ad3f0566462
 m build exit 0
 m gates exit 0 10:16:58
+
+== ADDENDUM 15:12:58Z 29 Dec (WORKER-10's correction): PROGRAMS is node-only on both trees (three.js on a fake WebGL2, tools/_fake_gl.js); the SKIPPED-BROWSER above was a stale mark. Run now, each alone:
+  PROGRAMS  b: GATE PROGRAMS: FAIL (1)   m: GATE PROGRAMS: FAIL (1)
+  failing rows b:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
+  failing rows m:
+  FAIL 3 the rock map's sprite bake and map link each program once  (0 links, 0 distinct)
