@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T07:00:38Z
+2026-12-29T07:01:10Z
 RUNNING: tv2pre-n (A0 REDS) since 07:00Z
-QUEUE PLACES: 1 ceilgrid-11 RUNNING since 06:57Z (A0 REDS, GROUNDCEIL, 124d914c92, ~30 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 tv2pre-n RUNNING since 07:00Z (A0 REDS, the user's test version 2, due before 11:30Z, 3cab14b022, 18 gates each alone) / 2 ceilgrid-11 again from the start (stopped at 07:0xZ for tv2pre-n) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-t28-trial-4 REPLACED 19:49Z by t28-trial-5 (A0 REDS), never started
 t28-trial-5 DROPPED 19:50Z by A0 REDS (moved to W5 as t28-trial-6), never started
 surfid-1s DROPPED 22:00Z by A0 REDS (harness broken; replaced by surfid-2), never started
 glareseat-1 MOVED 22:26Z to W2 (A0 REDS), never started
@@ -56,3 +55,4 @@ ceilgrid-9 DONE 05:58Z (A0 REDS): build 0; GROUNDCEIL FAIL in both the straight 
 c1delta-d DONE 06:50Z (A0 REDS, BRUTUS-5 cand 1 delta d): COMMITHYGIENE+build 0; 21 gates: 17 PASS, 4 FAIL (TREECRASH, DMGSCAR 2/111, PAGEPIN - Chrome never opened its port, GE island ceiling); EXTRA 0 (7302354728)
 ceilgrid-10 DONE ~06:57Z (A0 REDS): build 0; 3 path runs exit 0 (Petrel mk_sea veers to 139 deg; Petrel SEA ends 0.01 m over the ground 10 m across; PA-18 floats mk_sea straight, 13.5 m along, stops 6.5 m short)
 w8probe-2 DONE 06:56Z (A0 REDS, timed, alone): master build 0; w8,w1 / w1,w8 / w20 each exit 0 (w8 8.5-8.9 ms a step, w1 6.3-6.4, w20 8.4)
+ceilgrid-11 STOPPED 07:00Z for tv2pre-n (A0 priority): built 0, straight run cut: NO VERDICT; requeued (430aed0d1d)
