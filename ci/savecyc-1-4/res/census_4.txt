@@ -13,3 +13,4 @@ tools/fixtures/test_copies/build_v10_c172_wipline2350_2026-09-20.json | fus STAB
 tools/fixtures/test_copies/build_v9_stock_2026-09-15.json | fus STABLE (0/-) | cowl - | 405 s
 tools/fixtures/test_copies/cessna172_stol_kit.json | fus STABLE (0/-) | cowl STABLE (0/-) | 873 s
 tools/fixtures/test_copies/cool_heads_out_cub.json | fus STABLE (0/-) | cowl - | 418 s
+tools/fixtures/test_copies/garage_lag_cub_wip.json | fus STABLE (0/-) | cowl - | 427 s
