@@ -96,7 +96,15 @@ const PG = C.PREMISES_GEN, recC = clone(REC0), st = rws(recC)[1];
 st.stage = { track: 'reggrid', show: [0, null], vary: [{ show: [0, 0], len: Math.max(200, st.len - 300), c: [st.c[0] + 60, st.c[1] + 25] }] };
 let okStage = !!(PG && typeof PG.stageView === 'function');
 if (ok(okStage, '3 PREMISES_GEN.stageView answers')) {
-  for (const v of [0, 1]) { try { W.premises.set(PG.stageView(recC, { reggrid: v })); row(`3 a career's stage view (track at ${v})`, allPts()); } catch (e) { ok(false, '3 the stage view composes (' + e.message + ')'); } }
+  // stageView answers { rec, varied, ... } (27_premises); the world composes its .rec (world_boot.js) - and the track at 0
+  // must really vary the staged runway (else the row would compare an unchanged registry)
+  for (const v of [0, 1]) {
+    try {
+      const V = PG.stageView(recC, { reggrid: v }), hit = !!(V.varied && V.varied['runways:' + st.id]);
+      ok(hit === (v === 0), `3 the stage view at ${v} ${hit ? 'varies' : 'leaves'} the staged runway ${st.id} (want ${v === 0 ? 'varied' : 'whole'})`);
+      W.premises.set(V.rec); row(`3 a career's stage view (track at ${v})`, allPts());
+    } catch (e) { ok(false, '3 the stage view composes (' + e.message + ')'); }
+  }
 }
 try { W.premises.set(REC0); row('3 back to the shipped record', allPts()); } catch (e) { ok(false, '3 the shipped record composes again (' + e.message + ')'); }
 
