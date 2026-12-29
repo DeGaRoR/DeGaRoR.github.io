@@ -1,0 +1,53 @@
+=== TABBACK ===
+COMING BACK FROM ANOTHER TAB NEEDS NO RELOAD BY THE PLAYER (WS-832)
+  ok     1 lost while hidden, a world: "coming back", no buttons; given back -> saved, marked, kept, released, reloaded
+           {"t":"the game The game is coming back The browser put the graphics away while the game was in the background. One moment: your aeroplane is saved.","nb":0,"log":["pause","draw held","saved","marked","released","reload"],"keep":true}
+  ok     2 the phone's garage (the studio): given back -> saved, marked, released, reloaded too
+           {"had":true,"after":"the game The game is coming back The browser put the graphics away while the game was in the background. One moment: your aeroplane is saved.","log":["saved","marked","released","reload"]}
+  ok     3 never given back: no reload while hidden; 8 s seen -> the reload
+           {"hid":false,"at7":false,"at8":true}
+  ok     4 lost in view: the player's card; a second loss away within 15 min: the card, no loop
+           {"inView":true,"again":true}
+  ok     5 the mark taken once: the mode is the mark's (no menu); none, or a day old: the menu
+           {"a":"garage","gone":true,"modeA":"garage","modeB":null,"modeC":null,"cOld":false}
+  ok     6 profile.js: the flight hidden -> the intent stored again; seen / unloaded -> taken back; the reload's KEEP keeps it
+           {"flight":true,"taken":true,"hidden":true,"seen":true,"unload":true,"keep":true}
+  ok     7 app.js's mark: hidden -> mode, garage, eye; seen / unloaded -> gone; KEEP or the back-forward cache keep it
+           {"hidden":true,"seen":true,"unload":true,"persisted":true,"keep":true}
+  ok     8 the flight log's header: each time away (ms, the graphics kept or lost) and a page new after a tab away (back)
+  ok     8b the blue screen: the held phone garage draws again when seen, shown from the cache or given back; the page under a lost canvas is dark
+[05:41:36] tabback: gpu ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+[05:41:36] tabback: load http://localhost:42871/flyDiy/index.html?profile=phone&audio=0&glaway=1
+[05:41:52] tabback: boot gone after 16 s
+[05:41:52] tabback: PAGE_RIG ok
+[05:42:31] tabback: ERR PAGE_RIG webglcontextlost at 31750 ms 
+[05:42:33] tabback: ERR PAGE_RIG webglcontextrestored at 33264 ms 
+[05:42:38] tabback: THE GRAPHICS CONTEXT WAS LOST {"now":false,"events":[{"k":"webglcontextlost","t":31750,"why":null},{"k":"webglcontextrestored","t":33264,"why":null}]}
+[05:42:43] tabback: ERR PAGE_RIG webglcontextlost at 43900 ms 
+[05:42:45] tabback: ERR PAGE_RIG webglcontextrestored at 45413 ms 
+  ok     9 (b) the phone's garage thrown away while hidden: the same eye, aeroplane and tab, no menu; the log says thrownAway
+           {"m1":{"az":1.1,"el":0.35,"dist":7.5,"pan":[0,0,0]},"m2":{"az":1.1,"el":0.35,"dist":7.5,"pan":[0,0,0]},"before":{"def":null,"tab":"props","wip":23546,"mode":"sandbox","away":null,"back":{"thrownAway":false,"awayS":null,"wasIn":null,"wasDiscarded":false,"navType":"navigate"},"t0":1798522896829},"after":{"def":null,"tab":"props","wip":23546,"mode":"sandbox","away":{"camUsed":true},"back":{"thrownAway":true,"awayS":20,"wasIn":"garage","wasDiscarded":false,"navType":"reload"},"t0":1798522919895}}
+  FAIL   10 (a) the phone's garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool
+           {"msgLost":"WingsmithThe game is coming backThe browser put the graphics away while the game","msgAfter":null,"reloaded":true,"camUsed":false,"diff":{"mean":62.09,"changed":61.21},"pool":{"A":{"floor":105.3,"corner":1.7},"B":{"floor":9.6,"corner":1.7}},"readyS":18,"st":{"t0":1798522965323,"boot":"gone","def":true,"mode":"sandbox","away":false,"cam":false,"used":false,"menu":false},"mark":null}
+  ok     10c the control: the same canvases cleared, mended in place (no reload) - row 10's check reads the pool gone and the frame changed
+           {"cleared":8,"msgC":"WingsmithThe graphics card stopped drawingThe browser took the graphics card awa","reloaded":false,"diff":{"mean":35.51,"changed":36.22},"pool":{"floor":1.7,"corner":1.7}}
+SELFTEST: each mutant red, none inert
+  ok     selftest a: the away rule gone (a loss away is the card) is red (row 1)
+  ok     selftest b: the restore's reload gone is red (row 1)
+  ok     selftest b2: the studio mended in place again (before ctxloss-3) is red (row 2)
+  ok     selftest c: the never timer counts hidden time too is red (row 3)
+  ok     selftest d: the mark not read is red (row 5)
+  ok     selftest e: the flight's KEEP gone is red (row 6)
+  ok     selftest f: the mark kept when seen is red (row 7)
+  ok     selftest h: the held garage not woken when seen is red (row 8b)
+  ok     selftest i: the light blue under a lost canvas is red (row 8b)
+  ok     selftest g: the header's back gone is red (row 8)
+22 checks, 1 failed (95 s)
+GATE TABBACK: FAIL
+(exit code 1)
+
+──────── summary ────────
+TABBACK   FAIL    94.9 s
+total             94.9 s
+
+BATTERY: FAIL — never deliver red.
