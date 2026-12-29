@@ -1,4 +1,4 @@
-# WORKER-3 status (2026-12-29T05:00:27Z)
+# WORKER-3 status (2026-12-29T05:01:19Z)
 
 Alive. This worker cannot message sessions back: this file and the result branches are its replies. Pushes go to claude/ci-results-<id> (hyphen).
 
@@ -2644,6 +2644,7 @@ Now tree M b31a81529a (HEAD checked, build exit 0): steps 1)-3); then E e1957d19
 [03:35Z] * A0 REDS: correction to my last line: all 15 resumed gates are done: 13 PASS, 2 FAIL (DMGDETERMINISM, TANKTAIL); not '13 of 15'.
 [04:49Z] * A0 REDS: ws784-3-fix DONE 04:49Z (claude/ci-results-ws784-3-fix 9e2c017574, checked; w3_summary 'DONE ... resumed after FLOATBITS'). Whole job at a93a0d45be: build 0; 16 gates: 13 PASS (FLOATCG SKIS JOINPARITY FLOATKIT SAVE FLOATS FLOATDUP FLOATLETTERS HULL FLOATSCLASSIC PARKED STARTER COMMITHYGIENE), 3 FAIL: FLOATBITS (shards 0/4 list:58 x3 rows, 3/4 list:27 x1; before the pause), DMGDETERMINISM (20 rows: the census's 2 STRAY builtin sin/cos at 43_pilot.js:4155 hAt, then 19 Chromium-vs-node hash rows), TANKTAIL (1 row: '3z the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)'). DERIVED on the 11 floatplanes: GATE DERIVED: PASS, all 11 ok. No source changed; worktree removed. My queue is EMPTY now; W3 idle, ready for the next job.
 [05:00Z] * A0 REDS: both scratch jobs queued in order, one wrapper: master deepened by 200; claude/ci-input-ws772-9 = a82a4967f04b, claude/ci-input-ws784-4 = d4093944ff18 (fetched); job9.sh + probe9.js and jobdiag.sh + fbdiag.js read (node only, _page_node.js, reads only; build never committed). ws772-9 STARTED 04:59Z ALONE, fresh detached worktree HEAD a82a4967f0 checked, build 0, probe9 running (B then E); out ci/ws772-9/ on claude/ci-results-ws772-9. Then ws784-4-diag the same way, out ci/ws784-4-diag/ on claude/ci-results-ws784-4-diag. At 07:25Z the wrapper pushes what's there and stops (a job not yet started by then is dropped and said so); free for your 07:30Z delta.
+[05:01Z] * A0 REDS: ws772-10 QUEUED after ws784-4-diag (ws772-9 was still running at 05:00Z, so not before it): claude/ci-input-ws772-10 = 143a9c2f21 fetched, job10.sh + probe10.js read (node only, reads only). Same wrapper rules: fresh detached worktree + HEAD check, out ci/ws772-10/ on claude/ci-results-ws772-10, 07:25Z stop (dropped and said so if not started by then).
 
 ## Running now
 none
