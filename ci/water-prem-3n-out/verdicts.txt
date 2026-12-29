@@ -3,3 +3,6 @@ BUILD | exit 0
 WATER | exit 0 | 6 s | GATE WATER: PASS;
 MIRROWN | exit 0 | 9 s | GATE MIRROWN: PASS;
 HULLOVER | exit 0 | 1 s | GATE HULLOVER: PASS;
+LAKEBED | exit 0 | 10 s | GATE LAKEBED: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
+IMPHOLD | exit 0 | 1 s | GATE IMPHOLD: PASS;
