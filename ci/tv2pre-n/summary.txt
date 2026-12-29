@@ -1,4 +1,4 @@
-RUNNING tv2pre-n on WORKER-4, 07:18Z; run.sh's summary so far (ci/tv2pre-n-out/summary.txt):
+RUNNING tv2pre-n on WORKER-4, 07:19Z; run.sh's summary so far (ci/tv2pre-n-out/summary.txt):
 RUNNING tv2pre-n
 JOB tv2pre-n
 HEAD 3cab14b0227992524f7bcdb097872f29312c0603
@@ -17,4 +17,5 @@ BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 PROFILE | exit 0 | 356 s | GATE PROFILE: PASS;
 WAKELOCK | exit 0 | 371 s | GATE WAKELOCK: PASS;
+CTXRESTORE | exit 0 | 36 s | GATE CTXRESTORE: PASS;
 == FAIL rows, word for word

@@ -16,4 +16,5 @@ BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 PROFILE | exit 0 | 356 s | GATE PROFILE: PASS;
 WAKELOCK | exit 0 | 371 s | GATE WAKELOCK: PASS;
+CTXRESTORE | exit 0 | 36 s | GATE CTXRESTORE: PASS;
 == FAIL rows, word for word
