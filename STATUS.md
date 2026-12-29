@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-29T20:52:35Z
+2026-12-29T23:43:04Z
 RUNNING: idle
-QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 WS-847 job (A0 REDS, Perf): slot kept free for it until 01:00Z, ref not yet sent / 2 c30tv-W4 (A0 REDS, TV2b catch-up count, 9fa6d83302, 51 gates + 7 DERIVED, ~3.9 h): starts 01:00Z, or after WS-847 if that comes first / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
