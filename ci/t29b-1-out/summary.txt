@@ -29,3 +29,7 @@ DMGUPLOAD PASS  1008.8 s  [3 shards]
 GATE ENGUNITS: PASS
 ENGUNITS  PASS   777.7 s
 == line 8 start 00:19:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWIND
+   line 8 exit 0 00:30:39
+GATE DMGWIND: PASS
+DMGWIND   PASS   645.0 s
+== line 9 start 00:30:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
