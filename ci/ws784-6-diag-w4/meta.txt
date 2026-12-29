@@ -1,0 +1,2 @@
+job ws784-6-diag (* A0 REDS, WS-784 seaplanes gap job, node only: a fresh build (not committed), then fbdiag.js on list:27 and list:58; run as committed); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T16:39:29Z
+ref claude/ci-input-ws784-6 = 502567763f8431a1f7c96e64ec8bcab8d75d2e48, HEAD 502567763f8431a1f7c96e64ec8bcab8d75d2e48 (fresh detached worktree); cmd: cd flyDiy && bash ci_input/ws784/jobdiag6.sh ../ci/ws784-6-diag; its out copied whole to ci/ws784-6-diag/; this meta in ci/ws784-6-diag-w4/
