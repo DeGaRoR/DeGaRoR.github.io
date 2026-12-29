@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, free
-- updated: 2026-12-29T13:22:58Z (UTC)
+- state: ALIVE, running
+- updated: 2026-12-29T13:23:33Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: nothing
-- last progress: 13:22Z tank-diag-7 NO DATA: both diags threw in tank_diag7.js cdiff (line 47:145, .slice of undefined) - the script needs a fix; FREE
-- queue: (empty)
+- running job: tank-diag-7b HERE
+- last progress: 13:23Z tank-diag-7 NO DATA (probe threw); 7b started
+- queue: tank-diag-7b (Planes-fleet WS-752, fixed probe; 413ba60b2b; read only): RUNNING HERE since 13:23Z
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
