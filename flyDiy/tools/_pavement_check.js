@@ -1156,5 +1156,60 @@ console.log('17. THE BORDER STONES, THEIR OWN WIDTH (WS-389) - a strip with its 
   verdict(rw.includes('band: RS.recipe.stoneW > 0 ? RS.recipe.stoneW : RS.band, thin: RS.recipe.stoneThin,'), 'the page plants them over stoneW, or over the band where a strip has none');
 }
 
+console.log('18. THE EYE ORIGIN (WS-812) - the island-wide roads and aprons stand at the eye; the tag is a convention, and every other pavement mesh stands at whole metres');
+{
+  // (a) the chunk: the table's vertex body opens with it, the tag test at 1e-3 (an f32 x.25 is exact to 4e6 m; Game 28 Dec), the
+  //     depth copy's program carries it too; (b) eyeAdd / eyeTick: the mesh at the cell + tag, its vertices the world's to the bit
+  //     (f32 world - origin + origin), its sphere's world centre kept, a ray hitting where it hit at the world's identity, a turned
+  //     parent or a placed mesh refused; (c) eyeAudit (A0 28 Dec): whole metres or an eye mesh at the tag, anything else red
+  const G = P.tableGLSL(), src = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'pavement.js'), 'utf8');
+  verdict(/^\s*\{ vec2 pvMt = modelMatrix\[3\]\.xz; if \(abs\(fract\(pvMt\.x\) - 0\.25\) < 0\.001 && abs\(fract\(pvMt\.y\) - 0\.25\) < 0\.001\) transformed\.xz -= pvMt; \}/.test(G.vertexBody)
+    && src.includes("UNDER.mat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + EYE_GLSL); };"),
+    'the chunk opens the table\'s vertex body (the tag test at 1e-3), and the depth copy\'s program carries it');
+  const tab = new THREE.MeshBasicMaterial(); tab.userData.pavTable = true;
+  const sc = new THREE.Scene(), W0 = [23551.37, -23551.81];
+  // (wound to face UP, as a pavement does: the table is FrontSide, and a down-facing triangle is culled for a ray from above - ws812-3n)
+  const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute([W0[0] - 20, 0, W0[1] - 20, W0[0], 0, W0[1] + 20, W0[0] + 20, 0, W0[1] - 20], 3)); geo.computeBoundingSphere();
+  const road = new THREE.Mesh(geo, tab); road.name = 'road:t'; sc.add(road);
+  const c0 = geo.boundingSphere.center.clone(), ray = new THREE.Raycaster(new THREE.Vector3(W0[0], 50, W0[1] - 5), new THREE.Vector3(0, -1, 0));
+  sc.updateMatrixWorld(true); const h0 = ray.intersectObject(road)[0];
+  const added = P.eyeAdd(road); P.eyeTick({ x: W0[0] + 0.3, z: W0[1] - 0.2 }); sc.updateMatrixWorld(true);
+  const O = P.EYE.O, Pp = geo.attributes.position.array, f = Math.fround;
+  let exact = true; for (let i = 0; i < Pp.length; i += 3) { const lx = f(f(Pp[i]) - f(O[0])), lz = f(f(Pp[i + 2]) - f(O[1])); if (lx !== f(Pp[i]) - O[0] || lz !== f(Pp[i + 2]) - O[1] || f(lx + O[0]) !== f(Pp[i]) || f(lz + O[1]) !== f(Pp[i + 2])) exact = false; }
+  const cW = geo.boundingSphere.center.clone().applyMatrix4(road.matrixWorld), h1 = ray.intersectObject(road)[0];
+  verdict(added && O[0] === 23552.25 && O[1] === -23551.75 && road.position.x === O[0] && road.position.z === O[1] && exact && cW.distanceTo(c0) < 1e-9 && !!h0 && !!h1 && h1.point.distanceTo(h0.point) < 1e-6,
+    'eyeAdd + eyeTick: the mesh at the cell + tag (' + O.join(', ') + '), every vertex exact through the origin, the sphere\'s world centre kept (' + (cW.distanceTo(c0)).toExponential(1) + ' m), the ray hits where it hit (' + (h0 && h1 ? h1.point.distanceTo(h0.point).toExponential(1) : 'no hit') + ' m)');
+  P.eyeTick({ x: W0[0] + 600, z: W0[1] }); const cW2 = geo.boundingSphere.center.clone().applyMatrix4((sc.updateMatrixWorld(true), road.matrixWorld));
+  verdict(road.position.x === 24064.25 && cW2.distanceTo(c0) < 1e-9, 'a cell crossed: the mesh at the next cell (' + road.position.x + '), the sphere\'s world centre kept');
+  const g2 = new THREE.Group(); g2.rotation.y = 0.3; sc.add(g2); const turned = new THREE.Mesh(geo.clone(), tab); g2.add(turned);
+  const placed = new THREE.Mesh(geo.clone(), tab); placed.position.set(3, 0, 0); sc.add(placed);
+  verdict(!P.eyeAdd(turned) && !P.eyeAdd(placed), 'eyeAdd refuses a mesh under a turned parent and a placed mesh');
+  g2.remove(turned); sc.remove(placed);
+  // the audit: a strip at whole metres, the eye road and its depth copy - clean; then each stray red
+  const strip = new THREE.Mesh(geo.clone(), tab); strip.position.set(-301, 0, 221); sc.add(strip);
+  const under = new THREE.Mesh(geo, tab); road.add(under);
+  const A0 = P.eyeAudit(sc);
+  const red = (pos, eye, why) => { const m = new THREE.Mesh(geo.clone(), tab); m.position.set(pos[0], 0, pos[1]); if (eye) { m.userData.pavEye = true; m.rotation.y = eye === 'turn' ? 0.1 : 0; } sc.add(m); const A = P.eyeAudit(sc); sc.remove(m); return A.bad.length === 1 ? '' : why + ' (' + A.bad.length + ')'; };
+  const miss = [red([10.25, 3.25], false, 'a stray mesh at the tag'), red([10.3, 3], false, 'a mesh off whole metres'), red([512.25, 0.25], 'turn', 'a turned eye mesh'), red([512.5, 0.25], true, 'an eye mesh off the tag'), red([-7.75, 12.25], false, 'a stray mesh at the tag, negative')].filter(Boolean);
+  verdict(A0.n === 3 && A0.eye === 2 && A0.whole === 1 && !A0.bad.length && !miss.length, 'eyeAudit: ' + A0.n + ' pavement meshes (' + A0.eye + ' eye, ' + A0.whole + ' whole), clean; ' + (miss.length ? 'NOT RED: ' + miss.join(', ') : 'each of five strays red'));
+  // (d) FROZEN, as render_premises freezes the roads group (freezeStatic: matrixAutoUpdate and matrixWorldAutoUpdate off on every
+  //     child - Game 28 Dec, the first cut inert there): the drawn matrix is the origin, the depth child's too, the mesh stays in a
+  //     camera's frustum at the eye, the audit clean; and a frozen eye mesh whose matrix lags (the first cut) is red
+  P.EYE.set.clear(); P.EYE.O = [NaN, NaN];
+  const fr = new THREE.Scene(), grp = new THREE.Group(); fr.add(grp);
+  const fg = geo.clone(); fg.computeBoundingSphere(); const fm = new THREE.Mesh(fg, tab); fm.name = 'road:merged'; grp.add(fm); const fu = new THREE.Mesh(fg, tab); fm.add(fu);
+  fr.updateMatrixWorld(true); fr.traverse(o => { o.matrixAutoUpdate = false; o.matrixWorldAutoUpdate = false; });
+  P.eyeAdd(fm); P.eyeTick({ x: W0[0], z: W0[1] }); fr.updateMatrixWorld(true);
+  const cam = new THREE.PerspectiveCamera(60, 1.5, 0.5, 5000); cam.position.set(W0[0], 30, W0[1] + 60); cam.lookAt(W0[0], 0, W0[1]); cam.updateMatrixWorld(true);
+  const fru = new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse));
+  const mw = fm.matrixWorld.elements, uw = fu.matrixWorld.elements, AF = P.eyeAudit(fr);
+  verdict(mw[12] === P.EYE.O[0] && mw[14] === P.EYE.O[1] && uw[12] === mw[12] && uw[14] === mw[14] && fru.intersectsObject(fm) && !AF.bad.length && AF.eye === 2,
+    'frozen as the roads group is: the drawn matrix is the origin (' + mw[12] + ', ' + mw[14] + '), the depth child\'s too, the mesh in the frustum at the eye, the audit clean' + (AF.bad.length ? ' - ' + AF.bad.join('; ') : ''));
+  mw[12] = 0; mw[14] = 0; const AL = P.eyeAudit(fr);   // (the first cut's state: the position moved, the matrix did not)
+  verdict(AL.bad.some(b => /not the eye origin/.test(b)) && AL.bad.some(b => /culling sphere is off/.test(b)), 'a frozen eye mesh whose drawn matrix lags the origin is red (the matrix and the sphere rows)', AL.bad.length + ' red');
+  P.eyeTick({ x: W0[0], z: W0[1] }); verdict(mw[12] === P.EYE.O[0] && !P.eyeAudit(fr).bad.length, 'the next tick writes it back');
+  P.EYE.set.clear(); P.EYE.O = [NaN, NaN];
+}
+
 console.log('GATE PAVEMENT: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);

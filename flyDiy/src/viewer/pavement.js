@@ -640,6 +640,13 @@ const PAVEMENT = (() => {
     c.userData.pav = Object.assign({}, g.userData.pav, { rows: mV, cols: mU });
     return c;
   }
+  // WS-794 (the user's shimmer at a standstill, Game's camjit: 0.25 px p95 5 m ahead at Pacific, 21 km out): A PIECE'S OWN ORIGIN. A mesh
+  // whose vertices are WORLD numbers at the origin is drawn through a modelView whose translation is the same ~20 km: the GPU cancels
+  // the two in f32, each carrying a 2 mm step, and a micro-radian turn of the eye re-rounds every vertex. o.origin [x, z] - whole metres,
+  // so world = origin + local exactly (each vertex is its f32 world number less a whole number: no bit is lost) - writes the vertices
+  // about it; the mesh stands at it (mesh.position, built in f64 by three.js). Absent: world vertices, to the bit as before (the node
+  // tools and gates that read a builder's vertices as the world's)
+  const originOf = o => o && o.origin && isFinite(o.origin[0]) && isFinite(o.origin[1]) ? [Math.round(o.origin[0]), Math.round(o.origin[1])] : null;
   function stripGeometry(THREE, o) {
     const cls = CLASSES.indexOf(o.cls || 'concrete'), seed = o.seed || 0, shW = o.shoulderW !== undefined ? o.shoulderW : 12;
     const lift = o.lift !== undefined ? o.lift : 0.07;
@@ -655,11 +662,12 @@ const PAVEMENT = (() => {
     }
     const nV = V.length, nU = U.length, n = nU * nV;
     const pos = new Float32Array(n * 3), pav = new Float32Array(n * 4), pk = new Float32Array(n * 4), pt = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    const org = originOf(o), ox = org ? org[0] : 0, oz = org ? org[1] : 0;   // WS-794: the vertices about the mesh's own origin (absent: world, as before)
     let k = 0;
     for (let i = 0; i < nU; i++) for (let j = 0; j < nV; j++, k++) {
       const u = U[i], v = V[j], w = F.toWorld(u, v);
       const y = (refinedHeight ? refinedHeight(u, v) : o.heightAt ? o.heightAt(w[0], w[1]) : 0) + liftOf(o, lift, sdBox(u, v, halfL, halfW, len), w[0], w[1]);
-      pos[k * 3] = w[0]; pos[k * 3 + 1] = y; pos[k * 3 + 2] = w[1];
+      pos[k * 3] = org ? Math.fround(w[0]) - ox : w[0]; pos[k * 3 + 1] = y; pos[k * 3 + 2] = org ? Math.fround(w[1]) - oz : w[1];
       pav[k * 4] = u; pav[k * 4 + 1] = v; pav[k * 4 + 2] = sdBox(u, v, halfL, halfW, len); pav[k * 4 + 3] = shW;
       pk[k * 4] = cls; pk[k * 4 + 1] = seed; pk[k * 4 + 2] = halfW; pk[k * 4 + 3] = halfL;
       pt[k * 3] = F.T[0]; pt[k * 3 + 1] = o.shoulderK ? o.shoulderK(w[0], w[1]) : 1; pt[k * 3 + 2] = F.T[1];
@@ -678,9 +686,9 @@ const PAVEMENT = (() => {
     g.setAttribute('aPavT', new THREE.BufferAttribute(pt, 3));
     g.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     g.setIndex(new THREE.BufferAttribute(idx, 1));
-    g.computeVertexNormals(); g.computeBoundingSphere();   // world-space vertices: an honest sphere, frustum-culled (G663)
+    g.computeVertexNormals(); g.computeBoundingSphere();   // world-space vertices: an honest sphere, frustum-culled (G663) (WS-794: about the origin when it has one)
     // a winding check: the first triangle must face +y once draped (the drape never flips it)
-    g.userData.pav = { kind: 'strip', len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: F, rows: V.length, cols: U.length };
+    g.userData.pav = { kind: 'strip', len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: F, rows: V.length, cols: U.length, origin: org };
     return g;
   }
 
@@ -789,7 +797,7 @@ const PAVEMENT = (() => {
     g.setIndex(new THREE.BufferAttribute(P.idx, 1));
     g.setAttribute('normal', new THREE.BufferAttribute(P.nrm, 3));   // (after the index, where computeVertexNormals made it)
     g.boundingSphere = new THREE.Sphere(new THREE.Vector3(P.sphere[0], P.sphere[1], P.sphere[2]), P.sphere[3]);
-    g.userData.pav = { kind: 'strip', len: o.len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: stripFrame(o), rows: P.rows, cols: P.cols };
+    g.userData.pav = { kind: 'strip', len: o.len, wid: o.wid, shoulderW: shW, cls: CLASSES[cls], seed, frame: stripFrame(o), rows: P.rows, cols: P.cols, origin: originOf(o) };
     return g;
   }
 
@@ -1277,13 +1285,27 @@ const PAVEMENT = (() => {
 
   // ---- the shader ------------------------------------------------------------
   const NMARK = 40, NSEG = 8, NKEEP = 4;
+  // WS-812 part 1 (A0 28 Dec, the user's shimmer; Game's WS-794 list): THE EYE ORIGIN of an island-wide pavement mesh. Jolene's roads,
+  // taxiways and aprons are ONE merged mesh each (G926), their vertices WORLD numbers that a dozen CPU passes read as such (the late
+  // sides, ROAD-FAR-LOD, ROAD-CULL, the depth copy, the merges): a strip's own origin (WS-794) cannot serve it - one origin for 25 km
+  // is no origin. Instead the mesh STANDS AT THE EYE: its position is the eye snapped to EYE.cell (512 m) plus a TAG of a quarter metre
+  // (EYE.tag) on x and z, and the vertex chunk takes the mesh's own translation off `transformed` when it carries that tag. An f32 world
+  // number less a quarter-metre-grid one is exact (its bits are finer than 2^-2 at 21 km: 2^-9), and the sum modelMatrix x transformed
+  // gives the world number back to the bit (vPavW, the noise's, the keep boxes', unchanged); three builds modelView in f64, so near the
+  // eye the projection is a small number's. ONE program (the table's: the tag is read, not keyed), no uniform (the mesh's own matrix, in
+  // every pass - main, depth copy, mirror, shadow receive - the same in a picture by construction), no new geometry, the same draws. A
+  // strip (WS-794: local vertices, a WHOLE-metre origin) and every untagged mesh never matches the tag: as before
+  const EYE = { on: !(typeof location !== 'undefined' && /[?&]paveye=0(?:&|$)/.test(location.search || '')), cell: 512, tag: 0.25, set: new Set(), O: [NaN, NaN], snaps: 0, placed: 0, written: 0 };
+  const EYE_GLSL = `
+  { vec2 pvMt = modelMatrix[3].xz; if (abs(fract(pvMt.x) - 0.25) < 0.001 && abs(fract(pvMt.y) - 0.25) < 0.001) transformed.xz -= pvMt; }   // WS-812: an eye-origin mesh's own translation off`;
   const GLSL = {};
   GLSL.vertex = `
 attribute vec4 aPav; attribute vec4 aPavK; attribute vec3 aPavT;
-varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;`;
-  GLSL.vertexBody = `
+varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavV; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;`;
+  GLSL.vertexBody = EYE_GLSL + `
   vPav = aPav; vPavK = aPavK; vPavSh = aPavT.y;
   vPavW = (modelMatrix * vec4(transformed, 1.0)).xyz;
+  vPavV = (modelViewMatrix * vec4(transformed, 1.0)).xyz;   // WS-794: the eye's offset, off the f64-built modelView (a local mesh: exact)
   vPavT = normalize((modelMatrix * vec4(aPavT.x, 0.0, aPavT.z, 0.0)).xyz);
   vPavNg = normalize((modelMatrix * vec4(objectNormal, 0.0)).xyz);`;
   GLSL.common = `
@@ -1298,7 +1320,7 @@ uniform vec4 uMean;
 uniform int uMarkN, uSegN;
 uniform vec4 uMarkR[${NMARK}], uMarkK[${NMARK}], uSeg[${NSEG}], uSegK[${NSEG}];
 uniform vec4 uSide, uRoadEnd; uniform int uKeepN; uniform vec4 uKeepA[${NKEEP}], uKeepB[${NKEEP}];
-varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;
+varying vec4 vPav; varying vec4 vPavK; varying vec3 vPavW; varying vec3 vPavV; varying vec3 vPavT; varying vec3 vPavNg; varying float vPavSh;
 vec4 gMicH; vec3 gMicDbg; float gPavR; vec3 gPavN; float gPavA; vec3 gPavDbg; float gPlain; float gRot; float gHexSoft;
 struct Smp { vec4 c; vec4 n; };
 float pvHash(vec2 p) { return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
@@ -1677,7 +1699,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
     // anti-alias width is v's footprint - the length of v's screen gradient - not the larger of the two: looking
     // down a runway u's footprint is metres, v's centimetres, and max() smeared every longitudinal joint by u's
     vec2 fwA = sqrt(pdx * pdx + pdy * pdy) + 1e-5;
-    float dist = distance(vPavW, cameraPosition);
+    float dist = length(vPavV);   // WS-794 (was distance(vPavW, cameraPosition): two ~20 km f32 numbers at a far strip)
     float detail = 1.0 - smoothstep(uDist.x, uDist.y, dist);
     float nrmK = uSpec.y * (1.0 - smoothstep(uDist.z, uDist.w, dist));
     gPlain = smoothstep(uDist.y * 0.8, uDist.y * 1.1, dist);
@@ -3591,9 +3613,86 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   // stood as the pavement mesh's own child: taken away with it, freed with its geometry. renderOrder -0.9: after what stands
   // in front of the ground (-1), before the ground (-0.4 .. -0.1, render_world ORDER_NOTE)
+  // WS-812: a mesh to stand at the eye - world vertices, at the world's identity (its parent too); its ray and its sphere follow
+  function eyeAdd(m) {
+    if (!EYE.on || !m || !m.isMesh || EYE.set.has(m)) return false;
+    if (m.position.x || m.position.y || m.position.z || m.rotation.x || m.rotation.y || m.rotation.z || m.scale.x !== 1 || m.scale.y !== 1 || m.scale.z !== 1) return false;
+    if (m.parent) { m.parent.updateWorldMatrix(true, false); const e = m.parent.matrixWorld.elements; for (let i = 0; i < 16; i++) if (e[i] !== (i % 5 ? 0 : 1)) return false; }
+    const rc = m.raycast;   // (a ray is the world's: the translation off, the sphere back in the world, for the call)
+    m.raycast = function (r, hits) { const E = this.matrixWorld.elements, sx = E[12], sz = E[14], S = this.geometry && this.geometry.boundingSphere, cx = S ? S.center.x : 0, cz = S ? S.center.z : 0;
+      E[12] = 0; E[14] = 0; if (S) { S.center.x = cx + sx; S.center.z = cz + sz; }
+      try { return rc.call(this, r, hits); } finally { E[12] = sx; E[14] = sz; if (S) { S.center.x = cx; S.center.z = cz; } } };
+    m.userData.pavEye = true; EYE.set.add(m);
+    if (EYE.O[0] === EYE.O[0]) eyePlace(m);
+    return true;
+  }
+  // the mesh at the origin, its sphere's centre in its own space (the world's, kept on the geometry, less the origin)
+  function eyePlace(m) {
+    const ox = EYE.O[0], oz = EYE.O[1];
+    if (m.position.x !== ox || m.position.z !== oz) { m.position.set(ox, 0, oz); EYE.placed++; }
+    // THE WORLD MATRIX, WRITTEN HERE (Game 28 Dec, ws812eye-1: the first cut was INERT): render_premises freezeStatic turns
+    // matrixWorldAutoUpdate off on every child of the roads group, and three r186 never recomputes a matrixWorld then - not even
+    // with updateMatrixWorld(true). The position moved, the sphere moved, modelMatrix stayed the identity: no tag in the program,
+    // and the culling sphere 24 km off its mesh at the far strips. So the mesh's world matrix and its children's (the depth copy:
+    // an identity child) are set from the position here, frozen or not (eyeAdd held its parent to the identity)
+    const E = m.matrixWorld.elements;
+    if (E[12] !== ox || E[14] !== oz || E[13] !== 0) {
+      m.updateMatrix();
+      if (m.parent) m.matrixWorld.multiplyMatrices(m.parent.matrixWorld, m.matrix); else m.matrixWorld.copy(m.matrix);
+      EYE.written++;
+    }
+    for (const c of m.children) { const C = c.matrixWorld.elements; if (C[12] !== E[12] || C[14] !== E[14]) { if (c.matrixAutoUpdate) c.updateMatrix(); c.matrixWorld.multiplyMatrices(m.matrixWorld, c.matrix); } }
+    const g = m.geometry, S = g && g.boundingSphere; if (!S) return;
+    const u = g.userData;   // (a new sphere, or one recomputed in place since: its centre is the world's again)
+    if (u.pavEyeS !== S || !u.pavEyeSet || S.center.x !== u.pavEyeSet[0] || S.center.z !== u.pavEyeSet[1]) { u.pavEyeC0 = [S.center.x, S.center.z]; u.pavEyeS = S; }
+    S.center.x = u.pavEyeC0[0] - ox; S.center.z = u.pavEyeC0[1] - oz; u.pavEyeSet = [S.center.x, S.center.z];
+  }
+  // THE TAG IS A CONVENTION (A0 28 Dec): every mesh drawn with the table program (or the depth copy's) stands at WHOLE METRES, or is
+  // an eye mesh (eyeAdd's, or the identity child of one: its depth copy) at the tag, or at the world's 0 before the first tick, its
+  // basis the identity. Anything else is red: a stray mesh at a quarter-metre fraction would be shifted by the chunk; one off whole
+  // metres is outside the law. Every pass of the scene (the generator's roads, the editor's strips and aprons, the player's edits).
+  // GATE PAVEMENT 18 asks it of a built scene, GATE STRIPINC of the island at load and after every edit
+  function eyeAudit(scene) {
+    const out = { n: 0, eye: 0, whole: 0, bad: [] };
+    if (!scene || !scene.traverse) return out;
+    scene.updateMatrixWorld(true);
+    const fr = v => v - Math.floor(v), isTag = v => Math.abs(fr(v) - EYE.tag) < 0.002;
+    scene.traverse(o => {
+      if (!o.isMesh || !o.material) return;
+      const ms = Array.isArray(o.material) ? o.material : [o.material];
+      if (!ms.some(m => isTable(m) || (UNDER.mat && m === UNDER.mat))) return;
+      out.n++;
+      const E = o.matrixWorld.elements, x = E[12], z = E[14], name = (o.name || o.type) + ' at ' + x.toFixed(3) + ',' + z.toFixed(3);
+      const P = o.parent, eye = !!(o.userData.pavEye || (P && P.userData && P.userData.pavEye && o.matrix.equals(new o.matrix.constructor())));
+      const whole = fr(x) === 0 && fr(z) === 0, tagged = isTag(x) && isTag(z);
+      if (eye) { out.eye++;
+        let id = true; for (let i = 0; i < 12; i++) if (i % 4 !== 3 && E[i] !== (i % 5 ? 0 : 1)) id = false;
+        if (!id || E[13] !== 0) out.bad.push(name + ': an eye mesh turned, scaled or lifted (the chunk takes only x and z off)');
+        else if (!tagged && !(x === 0 && z === 0)) out.bad.push(name + ': an eye mesh off the tag');
+        else {   // (Game 28 Dec: the drawn matrix IS the origin, and the culling sphere sits on the world's vertices - a frozen matrix kept both apart)
+          const M = o.userData.pavEye ? o : P, S = M.geometry && M.geometry.boundingSphere, u = M.geometry && M.geometry.userData;
+          if (EYE.set.has(M) && EYE.O[0] === EYE.O[0] && (x !== EYE.O[0] || z !== EYE.O[1])) out.bad.push(name + ': its drawn matrix is not the eye origin (' + EYE.O.join(', ') + ') - the program sees no tag');
+          if (o === M && S && u && u.pavEyeC0 && (Math.abs(S.center.x + x - u.pavEyeC0[0]) > 1e-6 || Math.abs(S.center.z + z - u.pavEyeC0[1]) > 1e-6)) out.bad.push(name + ': its culling sphere is off its vertices (' + (S.center.x + x - u.pavEyeC0[0]).toFixed(1) + ' m)');
+        }
+      } else if (!whole) out.bad.push(name + (tagged ? ': at the eye tag without being an eye mesh (the chunk would shift it)' : ': off whole metres'));
+      else out.whole++;
+    });
+    return out;
+  }
+  // every frame, before the first pass: the eye's cell, every eye mesh at it (one value for every pass of the picture). (The eye is
+  // the camera as worldUpdate finds it - the loop places the camera after: the origin lags a picture, harmless, any origin is exact)
+  function eyeTick(eye) {
+    if (!EYE.on || !EYE.set.size || !eye) return;
+    const C = EYE.cell, ox = Math.floor(eye.x / C + 0.5) * C + EYE.tag, oz = Math.floor(eye.z / C + 0.5) * C + EYE.tag;
+    if (ox !== EYE.O[0] || oz !== EYE.O[1]) { EYE.O = [ox, oz]; EYE.snaps++; }
+    for (const m of EYE.set) { if (!m.parent) { EYE.set.delete(m); continue; } eyePlace(m); }   // (a mesh taken away keeps its last origin: its picture is still right)
+  }
   function underStand(THREE, mesh, G) {
     if (!G || typeof MATLIB === 'undefined') return null;   // (a bench without the material library: no depth copy, the picture is the same)
-    if (!UNDER.mat) UNDER.mat = MATLIB.make(THREE, 'basic', { colorWrite: false }, 'pavement / runways and aprons / depth under them');   // pre-ok: colorWrite false, depth only
+    if (!UNDER.mat) { UNDER.mat = MATLIB.make(THREE, 'basic', { colorWrite: false }, 'pavement / runways and aprons / depth under them');   // pre-ok: colorWrite false, depth only
+      // (WS-812: a child of an eye-origin mesh stands where it stands - its translation off, as the pavement's own chunk does)
+      UNDER.mat.onBeforeCompile = sh => { sh.vertexShader = sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>' + EYE_GLSL); };
+      UNDER.mat.customProgramCacheKey = () => 'pavement:under:eye1'; }
     const m = new THREE.Mesh(G, UNDER.mat); m.name = 'pavement:under'; m.renderOrder = -0.9; m.castShadow = m.receiveShadow = false; m.matrixAutoUpdate = false; m.visible = UNDER.on; m.raycast = () => {};
     m.userData.paveUnder = true; mesh.add(m); UNDER.meshes.add(m); UNDER.tris += G.index.count / 3;
     mesh.geometry.addEventListener('dispose', () => { if (UNDER.meshes.delete(m)) { UNDER.tris -= G.index.count / 3; G.dispose(); } if (m.parent) m.parent.remove(m); });
@@ -3967,7 +4066,7 @@ vec4 pvRockIn(float u, float v, float halfW, bool big, int sd) {
   }
   function merge(THREE, parts, o) { const out = [], it = mergeSteps(THREE, parts, o, out); while (!it.next().done); return out; }
   const api = { hexCut: v => { if (v !== undefined) HEXC.value = +v; return HEXC.value; }, CLASSES, CLASS_DEF, SLOTS, RECIPE, KNOBS, ENTRY_KNOBS, PRESETS, resolve, NMARK, NSEG, get recipe() { return R; },
-    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
+    PAVFAST: { fast, pavFast, FAST_SUB, stripPx, fbmTex, pavTile }, UNDER, underStrip, underMerged, EYE, eyeAdd, eyeTick, eyeAudit, SIDELATE, sideSlot, sideSlotOf, sideApply, sideCheck, sidePack, ROADLOD, roadLod, roadLodPrep, roadLodBuild, roadLodTick, roadCullView, roadCullSafe, roadCullUnderLink, stripGeometry, stripCoarse, STRIPNEAR, stripNear, stripNearPick, stripReach, stripNearIndex, stripNearTick, stripPack, stripUnpack, pavPack, pavUnpack, warmMesh, roadGeometry, SIDE, polyGeometry, field, opaqueDepth, setGroundWx, groundWxTick, groundWxMult, groundWxColor, sinkAt, liftK, liftOver, translucent, SINK, REFINE, setKeep, NKEEP, shoulderFor, sharedLib, groundColor, surfaceColor, gradedMean, lanesOf, standMarks, marksOf, roadMarks, collapse, recorder, library, keysFor, make, set, reset, debug, pavtest, exportRecipe, dispose, GLSL, hook, mats: MATS, sinkBumpy, PIT, passHashes, passMask, MASK: () => MASK_ON, PASS: () => PASS_ON, ZERO: () => ZERO_ON,
     // G925-G928: the table, the one material, the merge, the A/B
     // G1390-G1393: the runway look (per surface type), its live overlay, the alpha's CPU twin
     LOOK_GROUPS, LOOK_KEYS, LOOK_WEAR, groupOf, lookOf, look, tintRGB, alphaTwin, snowWashTwin, rutLaw, twinNoise: { hash: tHash, noise: tNoise, fbm: tFbm },

@@ -47,7 +47,7 @@
           // side and its shoulder are the ground's colour at alpha 0-0.35, cut over every other strip (a turnaround's
           // shoulder lies 25 m over 13/31's end - the first cut of this probe read its 8 cm lift as "the surface")
           const inside = q => { const gg = q.object.geometry, P = gg.attributes.position, f = q.face; if (!gg.attributes.aPav || !gg.attributes.aPavT || !f) return true; const A = PAVEMENT.point(gg);
-            const a = new THREE.Vector3().fromBufferAttribute(P, f.a), b = new THREE.Vector3().fromBufferAttribute(P, f.b), c = new THREE.Vector3().fromBufferAttribute(P, f.c), w = new THREE.Vector3();
+            const M = q.object.userData.pavEye ? new THREE.Matrix4() : q.object.matrixWorld, a = new THREE.Vector3().fromBufferAttribute(P, f.a).applyMatrix4(M), b = new THREE.Vector3().fromBufferAttribute(P, f.b).applyMatrix4(M), c = new THREE.Vector3().fromBufferAttribute(P, f.c).applyMatrix4(M), w = new THREE.Vector3();   // (WS-794: a strip's vertices are about its origin)
             THREE.Triangle.getBarycoord(q.point, a, b, c, w); return w.x * A.d(f.a) + w.y * A.d(f.b) + w.z * A.d(f.c) > 0; };
           const hits = rc.intersectObjects(cand, true), pav = hits.filter(q => /^(pavement:|road:|pave:)/.test(q.object.name || '') && inside(q));
           // (G926: in a MERGED pavement mesh the parts are in draw order, so of two hits in one mesh the later triangle is on top)
@@ -72,7 +72,7 @@
   // (sinkD0), its builder's constant lift (5-8 cm) when not
   const lifts = {};
   sc.traverse(o => { if (!o.isMesh || !/^(pavement:|road:|pave:)/.test(o.name || '')) return; const g = o.geometry, P = g.attributes.position; if (!P || !g.attributes.aPav || !g.attributes.aPavT) return; const A = PAVEMENT.point(g);
-    const v = []; for (let i = 0; i < P.count; i += 3) if (A.d(i) > 3) v.push(P.getY(i) - world.terrainH(P.getX(i), P.getZ(i)));
+    const E = o.userData.pavEye ? new THREE.Matrix4().elements : o.matrixWorld.elements, v = []; for (let i = 0; i < P.count; i += 3) if (A.d(i) > 3) v.push(P.getY(i) + E[13] - world.terrainH(P.getX(i) + E[12], P.getZ(i) + E[14]));   // (WS-794: through the mesh's own origin; WS-812: an eye mesh's vertices are the world's)
     if (v.length) { v.sort((a, b) => a - b); lifts[o.name] = +(1000 * v[v.length >> 1]).toFixed(1); } });
   // the contact shadows (G1002): drawn? how many, how strong
   let contact = null;
