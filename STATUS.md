@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T05:28:07Z
+2026-12-29T05:28:38Z
 RUNNING: ceilgrid-9 (A0 REDS) since 05:28Z
-QUEUE PLACES: 1 ceilgrid-8 RUNNING since 04:56Z (A0 REDS, Engines WS-791, 87105f673a, node; stop line 07:25Z) / 2 FREE for A0's 07:30Z delta / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 ceilgrid-9 RUNNING since 05:28Z (A0 REDS, Engines WS-791, bf51aba1b4, node, ~35 min; supersedes ceilgrid-8) / 2 FREE for A0's 07:30Z delta / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-truexg-2c DONE 17:14Z (a3589c505d): card = master on all 16 gates; 15 PASS both sides, UNIFY FAIL both sides with the same 5 FAIL rows (no card-only, no master-only)
 planes-wbstudy-2 DROPPED 18:27Z by A0 REDS (never started here; to be re-placed elsewhere from a committed input; nothing pushed to its branch)
 t28-trial-1 REPLACED 19:23Z by t28-trial-2 (A0 REDS), never started
 t28-trial-2 REPLACED 19:36Z by t28-trial-3 (A0 REDS), never started
@@ -56,3 +55,4 @@ drawcensus-1c DONE 02:01Z (A0 REDS): FETCH FAIL tree1 (claude/scratch/reds-tree1
 drawcensus-1d DONE 02:17Z (A0 REDS, rerun of 1c): FETCH ok; tree1 + tree1-nomirror at 3959b95e17 both exit 0 DRAWCENSUS_OK; fetch.txt empty (69e0423c15)
 ws836-1 DONE 04:22Z (A0 REDS, Perf WS-836, 3fc7a65e50): DONE ALL PASS (COMMITHYGIENE, build, 9 gates incl. new TREEROOM, node --check x3) (43c6beec16)
 ws772-8 DONE 04:48Z (A0 REDS, seaplanes probe, scratch): build 0, probe8 0, modes A B D E F exit 0 (1df6ab6814)
+ceilgrid-8 STOPPED BY REDS 05:27Z (superseded by ceilgrid-9): straight GROUNDCEIL FAIL (1 row: 11e mk_sea Petrel, shore not reached); run_gates copy killed: NO VERDICT (c2e487625e)
