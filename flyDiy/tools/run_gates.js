@@ -92,6 +92,7 @@ const GATES = [
   { id: 'FLATPOST', file: '_flatpost_check.js', tier: 'core', wall: 240 },   // WS-681: the flat members' loop after a break, to the bit
   { id: 'ARMLOAD', file: '_armload_check.js', tier: 'core', wall: 600 },   // WS-681 part 2: a damaged airframe armed by its members' own caps, every member's state to the bit
   { id: 'RESTCAREFUL', file: '_restcareful_check.js', tier: 'core', wall: 900 },   // WS-733's guard (WS-681): three hard crashes' wrecks lying still are never flown careful
+  { id: 'OBSTARM', file: '_obstarm_check.js', tier: 'core', wall: 420 },   // WS-768's guard (Deform's rule, the rows by Engines): an obstacle arms the frame only in reach - the car abeam, the DC-3, the narrow and wide hangars, the 20 m/s roll, the wing tip at 0.3 m, the turning roll, each against params.obstArmOld; the no-margin mutant
   // G580: the integrator's step on the springs, the dampers it can carry - never above the old rule,
   // every cut damper overdamped, the network inside the stability margin (4 000-pass eigenvalues); ~15 s
   { id: 'SUBSTEP', file: '_substep_check.js', tier: 'core' },
