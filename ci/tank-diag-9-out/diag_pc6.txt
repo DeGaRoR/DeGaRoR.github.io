@@ -1,0 +1,1 @@
+== CARD pc6 /workspace/wt-tank-diag-9/flyDiy/tools/fixtures/test_copies/pc6_skis.json
