@@ -1,4 +1,4 @@
-// WS-784 FLOATBITS DIAG (read-only, SCRATCH): list:27 and list:58 fail "as loaded: the third and fourth builds are the same
+// WS-784 FLOATBITS DIAG v2 (read-only, SCRATCH; v2 prints the text round each first differing character): list:27 and list:58 fail "as loaded: the third and fourth builds are the same
 // bits" on master AND on the fix (300 / 407 objects), the float station identical to the bit in both builds. What moves, and
 // does the loaded scene ever settle? Seven plain builds as loaded: the station, the cgHow and the objects that differ build to
 // build (count, which field: matrix / geometry / material / other, and the first 8 names with their two lines, cut); then
@@ -18,7 +18,8 @@ function report(tag, X, Y) {
   const N = Math.max(X.fp.length, Y.fp.length), byF = {}, ex = [];
   let n = 0; for (let i = 0; i < N; i++) { const a = X.fp[i] || '', b = Y.fp[i] || ''; if (a === b) continue; n++;
     const f = field(a, b); byF[f] = (byF[f] || 0) + 1;
-    if (ex.length < 8) ex.push('      #' + i + ' ' + f + '\n        A ' + a.slice(0, 260) + '\n        B ' + b.slice(0, 260)); }
+    if (ex.length < 8) { let k = 0; while (k < a.length && a[k] === b[k]) k++; const s = Math.max(0, k - 160);   // (v2: the text round the first differing character)
+      ex.push('      #' + i + ' ' + f + ' (first difference at char ' + k + ' of ' + a.length + '/' + b.length + ')\n        A ...' + a.slice(s, k + 220) + '\n        B ...' + b.slice(s, k + 220)); } }
   console.log('    ' + tag + ': ' + n + ' objects differ (of ' + X.fp.length + '/' + Y.fp.length + ') ' + JSON.stringify(byF) + '  station ' + X.st.x + '/' + X.st.y + ' (' + X.st.how + ') -> ' + Y.st.x + '/' + Y.st.y + ' (' + Y.st.how + ')');
   for (const e of ex) console.log(e);
 }
