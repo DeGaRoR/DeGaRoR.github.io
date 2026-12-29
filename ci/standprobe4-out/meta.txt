@@ -1,4 +1,4 @@
 JOB standprobe-4 (* A0 REDS for Engines: the swap for standprobe-3; not timing); out claude/ci-results-standprobe-4, ci/standprobe4-out/
-start 2026-12-29T01:04:19Z; RUNNING
+start 2026-12-29T01:04:19Z; end 2026-12-29T01:27:53Z
 fresh detached worktree at 06c244f579b72b7b4c229c5f707558e1093ca66b, HEAD 06c244f579b72b7b4c229c5f707558e1093ca66b; from its root: bash ci/standprobe4/run.sh $PWD/ci/standprobe4-out (its own build; nothing committed by WORKER-5)
-nproc 4; 15 GB, no swap; node v22.23.5; alone (load before start: 1.64 1.81 1.88)
+nproc 4; 15 GB, no swap; node v22.23.5; alone (load before start: 1.51 1.78 1.87)
