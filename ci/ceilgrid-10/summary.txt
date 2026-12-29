@@ -1,4 +1,4 @@
-RUNNING ceilgrid-10 on WORKER-4, 06:52Z; run.sh's summary so far (also ci/ceilgrid-10-out/summary.txt):
+run.sh exit 0; its summary word for word (also ci/ceilgrid-10-out/summary.txt):
 B 121bf8eb1bd3694722ab0cc8b29d147d8912735d (CEIL-GRID 7c; HEAD ae52075e7b = + ci)
 build exit 0
 == mk_sea candidates/superpetrel_V4_2.json 0.33 0 20: exit 0
@@ -122,4 +122,3 @@ f 850 | along 13.77 m (shore at 20) across 0.77 | 0.28 m/s | nose -0 deg off the
 f 875 | along 13.65 m (shore at 20) across 0.77 | 0.28 m/s | nose 0 deg off the bearing | run 756rpm | propWet 0 | cg y 1.20 water 0.00 ground -4.29 | lowest node 2.11 over the ground
 f 900 | along 13.54 m (shore at 20) across 0.78 | 0.27 m/s | nose 0 deg off the bearing | run 756rpm | propWet 0 | cg y 1.20 water 0.00 ground -4.37 | lowest node 2.21 over the ground
 DONE
-straight.log:  lines; last: 
