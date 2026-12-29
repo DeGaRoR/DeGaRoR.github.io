@@ -9,4 +9,5 @@ TREEROOM | exit 0 | 0 s | GATE TREEROOM: PASS;
 PACE | exit 0 | 0 s | GATE PACE: PASS;
 STEADY20 | exit 0 | 0 s | GATE STEADY20: PASS;
 PACECADENCE | exit 0 | 1 s | GATE PACECADENCE: PASS;
+FRAMECOST | exit 0 | 307 s | GATE FRAMECOST: PASS;
 == FAIL rows, word for word
