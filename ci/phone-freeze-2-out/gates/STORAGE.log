@@ -1,0 +1,9 @@
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+
+──────── summary ────────
+STORAGE   PASS     1.3 s
+total              1.3 s
+
+BATTERY: PASS
