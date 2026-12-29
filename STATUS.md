@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T04:15:18Z (UTC)
+- updated: 2026-12-29T04:16:09Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: t29b-11 (16 of its 37 gates; 21 browser/timing not run)
-- last progress: 2026-12-29T04:15:18Z ceilgrid-6 ended; t29b-11 starts
+- running: t29b-11 (16 of 37 gates)
+- last progress: 2026-12-29T04:16:09Z ceilgrid-6 STOPPED by REDS (11e hang), pushed; t29b-11 started 04:15Z
 
 ## Queue (in order)
-RUNNING: ceilgrid-6 (4957055b9, since 01:14Z, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates) -> then HOLDING. (obstarmgate-3 DONE ALL PASS.)
+RUNNING: t29b-11 (3da136bf9, 16 of 37 gates; 21 browser/timing not run; since 04:15Z) -> then HOLDING (stop at 14:00Z for the release count). (ceilgrid-6 STOPPED by REDS.)
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -182,6 +182,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - t29b-3 (* A0 REDS, the release count, list 3): DONE 01:04Z 29 Dec on 3da136bf9: PASS 52 / FAIL 4 (DMGGEAR, DMGCLUSTERS, MISSIONFEAS 2, FLOATSCLASSIC-WATER = c28-3's, less SCENERYED) / NO VERDICT 0; DERIVED 7/7 PASS -> claude/ci-results-t29b-count ci/t29b-3-out/ (summary + line logs only; pushes rejected 21:49-00:54Z on the shared branch, then published on its tip)
 - obstarmgate-2 (* A0 REDS for Engines, WS-768): DONE 01:1xZ 29 Dec on e842f9197: GATE OBSTARM FAIL straight and through run_gates (rows 1 "a C172 standing, a car 8 m abeam: armed 600/600", 2 'a DC-3 standing, a car 16.5 m abeam: armed 600/600', 8 'THE MUTANT ... NOT LIVE: 5 / 7 do not see the margin'; rows 3-7 PASS) -> claude/ci-results-obstarmgate-2
 - obstarmgate-3 (* A0 REDS for Engines, WS-768): DONE ALL PASS 01:47Z 29 Dec on e908db1a7 (beside ceilgrid-6): GATE OBSTARM PASS straight (rows 1-8) and through run_gates (BATTERY PASS) -> claude/ci-results-obstarmgate-3
+- ceilgrid-6 (* A0 REDS for Engines, WS-791): STOPPED by REDS 04:14Z 29 Dec on 4957055b9: straight CUT at its 9000 s cap on row 11e (exit 124; 46 PASS rows, no FAIL, no GATE line = NO VERDICT); run_gates_long from 03:44Z, stopped (no GATE line); only its process tree was killed -> claude/ci-results-ceilgrid-6
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
