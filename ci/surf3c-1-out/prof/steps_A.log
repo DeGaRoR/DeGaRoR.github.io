@@ -1,0 +1,88 @@
+== w8: 900 steps, 9.36 ms a step (wall, profiler on), 9.35 ms a step sampled
+    1.334 ms/step  aeroPass flight_core.js:21813
+    0.875 ms/step  js-to-wasm:i:i d0776442:1
+    0.865 ms/step  substep flight_core.js:23126
+    0.682 ms/step  roadDist flight_core.js:11046
+    0.631 ms/step  regSurf flight_core.js:5598
+    0.452 ms/step  aeroSurfRaw flight_core.js:5674
+    0.392 ms/step  giveWay flight_core.js:5663
+    0.308 ms/step  applyInduction flight_core.js:21332
+    0.296 ms/step  (garbage collector) :0
+    0.255 ms/step  hyp3 flight_core.js:332
+    0.235 ms/step  terrainH flight_core.js:5499
+    0.222 ms/step  integrate flight_core.js:22637
+    0.189 ms/step  terrainH flight_core.js:4727
+    0.179 ms/step  post node:inspector:118
+    0.153 ms/step  step flight_core.js:23517
+    0.143 ms/step  shapeMatch flight_core.js:18667
+    0.122 ms/step  wearDelta flight_core.js:14828
+    0.103 ms/step  inRunBox flight_core.js:5656
+    0.095 ms/step  rotateRing flight_core.js:18544
+    0.092 ms/step  get flight_core.js:2615
+    0.092 ms/step  polar flight_core.js:21544
+    0.083 ms/step  soilNow flight_core.js:5690
+    0.080 ms/step  twistGeom flight_core.js:18523
+    0.078 ms/step  weighSources flight_core.js:21321
+    0.078 ms/step  swirlAt flight_core.js:21780
+    0.070 ms/step  state flight_core.js:3376
+    0.069 ms/step  wearScale flight_core.js:5541
+    0.055 ms/step  grHeight flight_core.js:14474
+    0.054 ms/step  fpow flight_core.js:182
+    0.051 ms/step  surfaceAt flight_core.js:14979
+== w1: 900 steps, 6.87 ms a step (wall, profiler on), 6.86 ms a step sampled
+    1.260 ms/step  aeroPass flight_core.js:21813
+    0.928 ms/step  substep flight_core.js:23126
+    0.888 ms/step  wasm-function[0] d0776442:1
+    0.317 ms/step  applyInduction flight_core.js:21332
+    0.297 ms/step  aeroSurfRaw flight_core.js:5674
+    0.270 ms/step  hyp3 flight_core.js:332
+    0.218 ms/step  integrate flight_core.js:22637
+    0.201 ms/step  giveWay flight_core.js:5663
+    0.188 ms/step  (garbage collector) :0
+    0.173 ms/step  terrainH flight_core.js:5499
+    0.160 ms/step  post node:inspector:118
+    0.136 ms/step  shapeMatch flight_core.js:18667
+    0.125 ms/step  terrainH flight_core.js:4727
+    0.121 ms/step  step flight_core.js:23517
+    0.113 ms/step  wearDelta flight_core.js:14828
+    0.103 ms/step  inRunBox flight_core.js:5656
+    0.099 ms/step  rotateRing flight_core.js:18544
+    0.097 ms/step  polar flight_core.js:21544
+    0.087 ms/step  swirlAt flight_core.js:21780
+    0.086 ms/step  twistGeom flight_core.js:18523
+    0.076 ms/step  weighSources flight_core.js:21321
+    0.065 ms/step  surfaceAt flight_core.js:14979
+    0.053 ms/step  fpow flight_core.js:182
+    0.050 ms/step  envCam flight_core.js:22427
+    0.045 ms/step  extractRotation flight_core.js:18632
+    0.036 ms/step  query flight_core.js:11450
+    0.032 ms/step  grHeight flight_core.js:14474
+    0.032 ms/step  beamPassFlat flight_core.js:23065
+    0.030 ms/step  fcos flight_core.js:167
+    0.028 ms/step  fsin flight_core.js:160
+== w8 - w1, ms a step (the largest first)
+    0.875  (0.875 / 0.000)  js-to-wasm:i:i d0776442:1
+    0.682  (0.682 / 0.000)  roadDist flight_core.js:11046
+    0.631  (0.631 / 0.000)  regSurf flight_core.js:5598
+    0.191  (0.392 / 0.201)  giveWay flight_core.js:5663
+    0.154  (0.452 / 0.297)  aeroSurfRaw flight_core.js:5674
+    0.108  (0.296 / 0.188)  (garbage collector) :0
+    0.092  (0.092 / 0.000)  get flight_core.js:2615
+    0.082  (0.083 / 0.001)  soilNow flight_core.js:5690
+    0.074  (1.334 / 1.260)  aeroPass flight_core.js:21813
+    0.067  (0.069 / 0.002)  wearScale flight_core.js:5541
+    0.066  (0.070 / 0.004)  state flight_core.js:3376
+    0.063  (0.189 / 0.125)  terrainH flight_core.js:4727
+    0.062  (0.235 / 0.173)  terrainH flight_core.js:5499
+    0.033  (0.033 / 0.000)  roadSegIdx flight_core.js:10999
+    0.032  (0.153 / 0.121)  step flight_core.js:23517
+    0.023  (0.055 / 0.032)  grHeight flight_core.js:14474
+    0.019  (0.179 / 0.160)  post node:inspector:118
+    0.015  (0.015 / 0.000)  islandGround flight_core.js:6065
+    0.014  (0.050 / 0.036)  query flight_core.js:11450
+    0.012  (0.012 / 0.000)  wearAt flight_core.js:10625
+    0.011  (0.015 / 0.004)  runBoxTrig flight_core.js:5597
+    0.011  (0.030 / 0.019)  stoneAt flight_core.js:10633
+    0.010  (0.042 / 0.032)  beamPassFlat flight_core.js:23065
+    0.009  (0.032 / 0.023)  twistHold flight_core.js:18559
+    0.009  (0.009 / 0.000)  rho flight_core.js:1896
