@@ -8,3 +8,8 @@ t29b-6 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:28:33Z
 GATE SIMWORKER-EDGES: PASS
 SIMWORKER-EDGES PASS  2755.2 s
 == line 4 start 23:14:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=BOOTLIFT
+   line 4 exit 1 00:01:28
+  FAIL hard: hard = 1.5 s from the world on - never lifted while steps land (ready; fails ["hard timeout"], 8 virtual s)
+GATE BOOTLIFT: FAIL (1)
+BOOTLIFT  FAIL  2815.8 s
+== line 5 start 00:01:28: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DESTTO
