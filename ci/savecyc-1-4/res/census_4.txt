@@ -15,3 +15,5 @@ tools/fixtures/test_copies/cessna172_stol_kit.json | fus STABLE (0/-) | cowl STA
 tools/fixtures/test_copies/cool_heads_out_cub.json | fus STABLE (0/-) | cowl - | 418 s
 tools/fixtures/test_copies/garage_lag_cub_wip.json | fus STABLE (0/-) | cowl - | 427 s
 tools/fixtures/test_copies/mosquito_3.json | fus STABLE (0/-) | cowl - | 473 s
+tools/fixtures/test_copies/spitfire_wip_2026-10.json | fus STABLE (0/-) | cowl - | 523 s
+CENSUS-END
