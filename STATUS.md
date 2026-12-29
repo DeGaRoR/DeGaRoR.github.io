@@ -1,9 +1,9 @@
-# WORKER-1 status, 2026-12-29T04:23:16Z
+# WORKER-1 status, 2026-12-29T04:30:55Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- poselist-11 since 04:21:51Z
+- ctxloss-3 since 04:28:40Z
 - last progress: 
 - gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
@@ -63,7 +63,6 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
-- ctxloss-3  ref=8fdbf67b4fef3472f55f2ba21291f86777bf7ac5
 - ws794-1f  ref=7566d4c6fba4a2b39952198156f46cee34f71973
 - insidetol-6  ref=0349dd58afe025b879378a55defcfcd43311356e
 - keptlag-2  ref=bff83782904430fd0816a2fc788bcb2686483cb1
@@ -1119,6 +1118,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 03:46Z A0 REDS + phone: wakelock-4 DONE (claude/ci-results-wakelock-4 168b900d7, ci/wakelock-4-out/ with every log; 6bac09f53, HEAD checked; 03:31-03:43Z, alone): COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;; BUILD | exit 0; WAKELOCK | exit 0 | 324 s | GATE WAKELOCK: PASS;; GFX | exit 0 | 0 s | GATE GFX: PASS;; BOOT | exit 0 | 0 s | GATE BOOT: PASS;; PROFILE | exit 0 | 319 s | GATE PROFILE: PASS;; EXTRA | exit 0 - so WAKELOCK now gives its verdict (PASS) and GFX passes. spbar-b started 03:43Z.
 - 04:01Z A0 REDS: spbar-b DONE (claude/ci-results-spbar-1c 6f01ddf77, ci/spbar-b-out/ with every log; claude/ci/spbar-1 0ad257626, HEAD checked; 03:43-04:01Z, alone): COMMITHYGIENE PASS; BUILD exit 0; JOINPARITY | exit 0 | 163 s | GATE JOINPARITY: PASS; DMGDETERMINISM | exit 1 | 870 s | GATE DMGDETERMINISM: FAIL - its 20 FAIL rows equal master's (ws734-on-c) word for word but the census line number 43_pilot.js:4155 (vs 4151), as on drawcut1-c and poselist-2c; no new row. poselist-11a started 04:01Z.
 - 04:23Z A0 REDS + Garage: poselist-11a DONE (claude/ci-results-poselist-11 fa1197277, ci/poselist-11a-out/ with every log; b5e299705, HEAD checked; 04:01-04:21Z, alone): FIRST node --check src/viewer/app.js and tools/_posetol_check.js exit 0; COMMITHYGIENE PASS; BUILD exit 0; POSETOL | exit 1 | 527 s | GATE POSETOL: 1 FAIL (the Cub) - FAIL 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors) [by 0.00046965, d 0.00233746 vs bound 0.00186781, mesh 83, why eye, frame 1] - the SAME numbers as 10a's taxi row; 10a's hard-landing row is GONE; EXTRA | exit 0: node --check x2 OK; POSETOL-dc3 exit 0 (04:10-04:21Z), GATE POSETOL: PASS. poselist-11c started 04:22Z.
+- 04:30Z A0 REDS + Garage: poselist-11c DONE ALL PASS (claude/ci-results-poselist-11 284d52a78, ci/poselist-11c-out/ with every log, ci/poselist-11a-out/ kept; b5e299705, HEAD checked; 04:22-04:28Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 255 s | GATE FRAMECOST: PASS; UISMOKE | exit 0 | 105 s | GATE UISMOKE: PASS. ctxloss-3 started 04:29Z.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
