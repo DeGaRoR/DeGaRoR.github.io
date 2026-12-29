@@ -8,4 +8,6 @@ BUILD | exit 0
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 WAKELOCK | exit 1 | 304 s | NO VERDICT
 GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;
+BOOTLIFT | exit 0 | 1509 s | GATE BOOTLIFT: PASS;
+BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
 == FAIL rows, word for word
