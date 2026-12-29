@@ -1,0 +1,1 @@
+job spbar-1b (* A0 REDS); ref 0ad257626e63fd74d0d25a9385d748bccb7dc850 (claude/ci/spbar-1); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/spbar-a2/run.sh "$PWD/out-spbar-a2" (read first, node only); one lane; WORKER-7 start 2026-12-29T01:44:37Z
