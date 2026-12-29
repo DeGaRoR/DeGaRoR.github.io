@@ -120,3 +120,4 @@ WORLDRAIL PASS       1 PASS;
 == DERIVED, a row per aeroplane
 list:26 PASS
 REDS T29B 9 DONE 01:03:44: PASS 27 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+WORKER-5: no gate killed or without a GATE line: no lone rerun
