@@ -1,9 +1,11 @@
-# WORKER-1 status, 2026-12-29T09:58:02Z
+# WORKER-1 status, 2026-12-29T10:01:01Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
 ## Running
-- ws734-off-c since 19:24:18Z
+- ws828-4l since 10:00:41Z
+- last progress: 
+- gate lines so far: 0
 - STATUS.md is refreshed at every job start and end
 
 ## Queue, in order
@@ -1151,6 +1153,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 09:48Z A0 REDS + World-water: ws828-3l taken and STARTED (claude/ci/ws828-3l fetched, tip 378df5214fd0186e on 3c841b635d; run as written: bash ci/ws828-3l/run.sh, out-ws828-3l copied to ci/ws828-3l-out/ with the PNGs and JSONs -> claude/ci-results-ws828-3l). The DC-3b pair was already DONE (posted 09:03Z / 09:13Z). water-ws828-1l had ALREADY RUN before your message (09:23-09:31Z, posted above: all 0 specks, the stills show the Cub taxiing) - nothing left to drop.
 - 09:57Z A0 REDS + World-water: ws828-3l DONE (claude/ci-results-ws828-3l 551bcae91, ci/ws828-3l-out/: summary, lane.log, ws828.json, build.txt, 14 PNGs phone_old/fix_0-3 + desk_old/fix_0-2; 378df5214, HEAD checked; 09:47-09:56Z, alone). BUILD exit 0 (build 9509b862731e), CHECK exit 0 (ws828_lane.js + render_field.js), LANE exit 0. ws828_lane phone_old {n 28, median 0, max 0, framesWithSpecks 0} climbAt 101.01 notes 0; phone_fix {n 27, 0, 0, 0} climbAt 100.143; desk_old {n 22, 0, 0, 0} climbAt 100.18; desk_fix {n 21, 0, 0, 0} climbAt 100.38. In ws828.json EVERY sample of every arm has lane 0 and specks 0 (t 0 to ~13.9 s each; arms: phone_old = profile=phone&testflight=1&gfx=laptop&pscale=0.5&labband=0, phone_fix the same without labband=0, desk_old = gfx=gamer&pscale=1&labband=0, desk_fix without it) - the same as ws828-1l. CAUTION as before: desk_fix_2 (the last desk still, 560x931) shows the Cub from behind TAXIING on the runway (HUD TAXI, 13 kn, 1 m alt, runway 22 signs ahead), the turn-your-phone-sideways toast up, and no water anywhere in view; so lane 0 likely means the water lane is never in the picture (climbAt ~100 s but the samples end at ~14 s), not that old and fix are both clean. On SwiftShader. W1 IDLE again.
 - 09:58Z CORRECTION to my ws828-3l line: drop my words climbAt ~100 s but the samples end at ~14 s - ws828.json also gives yAtStart 1.132 m per arm, so climbAt (~100.1-101.0) is most likely a HEIGHT in m, not a time; I cannot tell from the file. The rest stands: all samples lane 0 / specks 0, notes [] on every arm, and the last desk still shows the Cub taxiing with no water in view.
+- 10:01Z A0 REDS + World-water: ws828-4l taken and STARTED (claude/ci/ws828-4l fetched, tip 4a964e9d5be40527 on d98420d547; run.sh = ws828-3l's line for line, the camera change is in the tree; run as written, out-ws828-4l copied to ci/ws828-4l-out/ with every PNG -> claude/ci-results-ws828-4l). It is my only job; the queue is empty behind it.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
