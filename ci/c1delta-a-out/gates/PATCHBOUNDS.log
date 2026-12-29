@@ -1,0 +1,11 @@
+=== PATCHBOUNDS ===
+PASS 889 exact Float64 bounds comparisons against bundled three; cache reuse, patch replacement, order, geometry unchanged
+PASS warm grid vertex reads 27 vs 67500 full walk
+PASS background cap; unchanged forced, explicit-nMax and cheap-quadrant limits
+GATE PATCHBOUNDS: PASS
+
+──────── summary ────────
+PATCHBOUNDS PASS     1.0 s
+total              1.0 s
+
+BATTERY: PASS
