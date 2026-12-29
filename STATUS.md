@@ -1,7 +1,7 @@
 # WORKER-4 status
-2026-12-29T12:46:21Z
+2026-12-29T12:46:25Z
 RUNNING: ws846-1p (A0 REDS) since 12:46Z
-QUEUE PLACES: 1 PARKED reds-c2-4 / 2 PARKED planes-ws657-g2 ARCHETYPES rerun / 3 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 ws846-1p RUNNING since 12:46:19Z (A0 REDS, aae981455d, PREMISES alone, ~5 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
