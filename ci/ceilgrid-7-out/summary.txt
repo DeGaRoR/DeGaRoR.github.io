@@ -1,2 +1,4 @@
 B 2a047ec6eae12601ee341b4cbc17c00f2de23532 (engines-ceilgrid; HEAD 7d18b2853e = + ci)
 build exit 0
+leg 0 cg: exit 124, 600 s | leg 0: mk_sea Petrel (cg) thr 0.33 v0 0 off 35 shore 520 m, bearing 1.396 (9114 ms) 
+    f 0 | box 8.8 x 6.0 m | vmax 0.00 | bad 0 | cg -3895.78,-12.44,-8942.37 | cells 0 | reads 0 | broken - | 19196 ms
