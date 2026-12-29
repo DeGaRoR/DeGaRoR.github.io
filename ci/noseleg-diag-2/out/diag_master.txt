@@ -30,3 +30,18 @@
   REOPEN2 cowl build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
   REOPEN2 cowl save vs s0/s1 input: []
   REOPEN2 cowl save vs first reopen's save: []
+  PROBE REOPEN fuselage boot: vs ref SAME
+  PROBE REOPEN fuselage build 1: vs ref SAME
+  PROBE REOPEN fuselage build 2: vs ref SAME
+  PROBE REOPEN fuselage build 3: vs ref SAME
+  PROBE REOPEN fuselage build 4: vs ref SAME
+  PROBE REOPEN fuselage build 5: vs ref SAME
+  REOPEN fuselage build 1 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 2 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 3 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 4 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage build 5 vs in-session: vdiff 0.00e+0 nV 22261/22261 axles same pitch same gy same
+  REOPEN fuselage save vs its input: []
+  PROBE REOPEN fuselage after save: vs ref SAME
+  PROBE REOPEN2 fuselage build 1: vs ref SAME
+  PROBE REOPEN2 fuselage build 2: vs ref SAME
