@@ -27,11 +27,12 @@ const ok = (c, m, why) => { checks++; if (!c) fails++; console.log((c ? '  ok   
 const WEL = fs.readFileSync(V('welcome.js'), 'utf8'), REC = fs.readFileSync(V('flight_recorder.js'), 'utf8');
 
 // ---- the vm: welcome.js on a stub window (no createElement: it returns after its listeners, before any screen) ------------------
-function stubPage(code) {
+function stubPage(code, o) {
+  o = o || {};
   const L = {}, T = [], calls = [];
   const de = { scrollTop: 0, scrollLeft: 0 }, body = { scrollTop: 0, scrollLeft: 0 };
   const D = { activeElement: null, documentElement: de, scrollingElement: de, body };
-  const W = { document: D, location: { search: '', hostname: 'localhost', pathname: '/' }, navigator: { userAgent: 'Mozilla/5.0 Chrome/141', webdriver: false },
+  const W = { document: D, location: { search: '', hostname: 'localhost', pathname: '/' }, navigator: { userAgent: o.desk ? 'Mozilla/5.0 (Windows NT 10.0) Chrome/141' : 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) CriOS/141 Mobile', webdriver: false, maxTouchPoints: o.desk ? 0 : 5 },
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
     screen: { width: 320, height: 693 }, innerWidth: 320, innerHeight: 532, devicePixelRatio: 3, scrollY: 0, scrollX: 0,
     addEventListener: (k, f) => { (L[k] = L[k] || []).push(f); }, removeEventListener() {},
@@ -50,6 +51,7 @@ function vmRows(code, rec) {
   try { const P = stubPage(code); P.D.activeElement = { tagName: 'INPUT', type: 'text' }; P.scroll(140); P.fire('scroll'); const kept = P.W.scrollY;
     P.D.activeElement = null; P.fire('focusout'); P.timers(); r[2] = { kept, after: P.W.scrollY }; } catch (e) { r[2] = { err: String(e).slice(0, 200) }; }
   try { const P = stubPage(code); P.D.activeElement = { tagName: 'INPUT', type: 'range' }; P.scroll(90); P.fire('scroll'); r[3] = { y: P.W.scrollY }; } catch (e) { r[3] = { err: String(e).slice(0, 200) }; }
+  try { const P = stubPage(code, { desk: true }); P.scroll(120); P.fire('scroll'); r['3b'] = { y: P.W.scrollY, on: P.W.FLYDIY_PIN ? P.W.FLYDIY_PIN().on : null }; } catch (e) { r['3b'] = { err: String(e).slice(0, 200) }; }
   r[4] = { sy: /window: \{ w: W\.innerWidth, h: W\.innerHeight, sy: /.test(rec), vv: /vv: \(\(\) => \{ try \{ const v = W\.visualViewport;/.test(rec), pin: /pin: \(\(\) => \{ try \{ return W\.FLYDIY_PIN/.test(rec) };
   return r;
 }
@@ -57,6 +59,7 @@ const vmJudge = r => ({
   1: !!(r[1] && r[1].y === 0 && r[1].calls.length === 1 && r[1].pin && r[1].pin.n === 1 && r[1].pin.last.y === 180),
   2: !!(r[2] && r[2].kept === 140 && r[2].after === 0),
   3: !!(r[3] && r[3].y === 0),
+  '3b': !!(r['3b'] && r['3b'].y === 120 && r['3b'].on === false),
   4: !!(r[4] && r[4].sy && r[4].vv && r[4].pin),
 });
 
@@ -96,8 +99,8 @@ const menuOk = m => ['320x532', '240x399'].every(k => m[k] && !m[k].none && m[k]
   console.log('THE PAGE NEVER SCROLLS, AND THE MENU\'S TOP CAN ALWAYS BE REACHED (WS-827 / WS-833)');
   const r = vmRows(WEL, REC), j = vmJudge(r);
   const ROWS = { 1: 'the page scrolled, no field focused: back at the top, counted', 2: 'a text field focused: left alone; the field let go: back at the top',
-    3: 'a slider focused (no keyboard): pinned at once', 4: 'the flight log\'s header keeps the scroll, the visible area and the pins' };
-  for (const n of [1, 2, 3, 4]) ok(j[n], n + ' ' + ROWS[n], JSON.stringify(r[n]));
+    3: 'a slider focused (no keyboard): pinned at once', '3b': 'a desktop (no touch, a desktop browser): the page left alone (A0: the freeze, the desktop untouched)', 4: 'the flight log\'s header keeps the scroll, the visible area and the pins' };
+  for (const n of [1, 2, 3, '3b', 4]) ok(j[n], n + ' ' + ROWS[n], JSON.stringify(r[n]));
   let m = null; try { m = await menuAt(null); } catch (e) { m = { err: String(e && e.message || e).slice(0, 300) }; }
   ok(menuOk(m), '5 the main menu at 320x532 and 240x399: the card\'s top on screen, its last button reachable', JSON.stringify(m).slice(0, 500));
   if (SELFTEST) {
@@ -105,6 +108,7 @@ const menuOk = m => ['320x532', '240x399'].every(k => m[k] && !m[k].none && m[k]
     const MV = [
       ['a', 'the scroll listener gone', WEL.replace("      W.addEventListener('scroll', pin, { passive: true });\n", ''), REC, 1],
       ['b', 'the field rule gone', WEL.replace("const D = W.document; if (!D || isField(D.activeElement)) return;", 'const D = W.document; if (!D) return;'), REC, 2],
+      ['e', 'the pin on every device', WEL.replace('if (touch && W.addEventListener) {', 'if (W.addEventListener) {'), REC, '3b'],
       ['c', 'the header field gone', WEL, REC.replace('pin: (() => { try { return W.FLYDIY_PIN', 'pinX: (() => { try { return W.FLYDIY_PIN'), 4],
     ];
     for (const [k, name, w, rc, n] of MV) {

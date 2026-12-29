@@ -901,8 +901,13 @@
         if (se) { se.scrollTop = 0; se.scrollLeft = 0; } if (D.body) { D.body.scrollTop = 0; D.body.scrollLeft = 0; }
       } catch (e) {}
     };
-    W.FLYDIY_PIN = () => ({ n: PIN.n, last: PIN.last });
-    if (W.addEventListener) {
+    // phones and touch screens alone (A0 29 Dec, the freeze: the desktop's page untouched) - a phone or tablet's browser, a coarse
+    // pointer with touch, or the phone's profile asked by the address
+    const touch = (() => { try { const n = W.navigator || {}, q = (W.location && W.location.search) || '';
+      return /Android|iPhone|iPad|iPod|Mobile/i.test(n.userAgent || '') || /[?&]profile=phone(&|$)/.test(q)
+        || (n.maxTouchPoints > 0 && !!W.matchMedia && W.matchMedia('(pointer: coarse)').matches); } catch (e) { return false; } })();
+    W.FLYDIY_PIN = () => ({ n: PIN.n, last: PIN.last, on: touch });
+    if (touch && W.addEventListener) {
       W.addEventListener('scroll', pin, { passive: true });
       W.addEventListener('focusout', () => { if (W.setTimeout) { W.setTimeout(pin, 60); W.setTimeout(pin, 400); } }, true);
       try { if (W.visualViewport && W.visualViewport.addEventListener) W.visualViewport.addEventListener('resize', () => { if (W.setTimeout) W.setTimeout(pin, 60); }); } catch (e) {}
