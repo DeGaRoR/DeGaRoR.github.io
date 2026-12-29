@@ -1,1 +1,25 @@
-RUNNING tabback-witness-3 (started 09:31:59): claude/ci/tabback-witness-3 748e825ff, bash ci/tabback-witness-3/run.sh "/workspace/wt-job-tabback-witness-3/ci/tabback-witness-3-out" as written, from the repo root, alone (one lane); run.sh writes ci/tabback-witness-3-out/ itself (as the job says) and pushed after every gate
+DONE ALL PASS tabback-witness-3
+JOB tabback-witness-3
+HEAD 7819e2cf426f5cdf3d6fe9f6e98dc250a439ba04
+node v22.23.5 nproc 4 start 2026-12-29T09:32:02Z
+end 2026-12-29T09:45:24Z
+== verdicts
+COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+TABBACK | exit 0 | 96 s | GATE TABBACK: PASS;
+GLLOSS | exit 0 | 1 s | GATE GLLOSS: PASS;
+CTXRESTORE | exit 0 | 30 s | GATE CTXRESTORE: PASS;
+FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+BETA | exit 0 | 219 s | GATE BETA: PASS;
+GFX | exit 0 | 1 s | GATE GFX: PASS;
+PHONETRIP | exit 0 | 231 s | GATE PHONETRIP: PASS;
+HBPHONE | exit 0 | 140 s | GATE HBPHONE: PASS;
+BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
+PHONEFX | exit 0 | 79 s | GATE PHONEFX: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
+profile.js OK
+_tabback_check.js OK
