@@ -1,0 +1,24 @@
+=== PHONELAND ===
+PASS the installed app asks for landscape (manifest orientation "landscape")
+PASS the phone held in portrait: the hint is on screen ("↻ Turn your phone sideways: Wingsmith is made for landscape")
+PASS the hint lets every tap through (pointer-events none) but its own x (auto, 32 px)
+PASS the phone turned to landscape: the hint goes
+PASS turned back to portrait: the hint comes back
+PASS its x hides it and keeps it away for the session
+PASS after the x, a turn back to portrait does not bring it back
+PASS a later page of the same session keeps it away
+PASS the phone already in landscape: no hint
+PASS the desktop profile: no hint, no lock, no listener
+PASS ?phland=0: none of it (the old phone page)
+PASS a tap in a plain browser tab never locks (no fullscreen asked for)
+PASS installed (standalone): the first tap locks landscape (ok)
+PASS once locked, later taps do not lock again
+PASS a refused lock is silent, its reason kept (NotSupportedError)
+PASS a throwing lock is caught (boom)
+GATE PHONELAND: PASS
+
+──────── summary ────────
+PHONELAND PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS

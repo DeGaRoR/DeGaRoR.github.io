@@ -1,0 +1,12 @@
+=== CARDDRAG ===
+C census: 235 files, 34 card-like ids - 18 draggable, 16 allow-listed; 21 registered
+G the gesture in a stub DOM: bind, threshold, drag + save, buttons, re-render, re-made, clamps, the header handle, the double-click, resetAll, register, no storage
+  FAIL G a smaller window: the card comes back on screen (960px, 540px)
+GATE CARDDRAG: FAIL
+(exit code 1)
+
+──────── summary ────────
+CARDDRAG  FAIL     0.2 s
+total              0.2 s
+
+BATTERY: FAIL — never deliver red.

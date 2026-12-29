@@ -1,0 +1,10 @@
+=== BUGPILL ===
+ok   the bug pill: zero cost at load, one mark a click + its note, the meter and the export, hidden without a recorder, wired
+  ok   self-test: 14 of 14 breaks caught
+GATE BUGPILL: PASS
+
+──────── summary ────────
+BUGPILL   PASS     0.1 s
+total              0.1 s
+
+BATTERY: PASS
