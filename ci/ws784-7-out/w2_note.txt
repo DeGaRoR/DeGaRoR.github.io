@@ -1,3 +1,8 @@
 free -g available 15 GB (>= 7) at 08:31:19
 -- WORKER-2: part 1 end 2026-12-29T09:21:10Z; HEAD 32da8c92b97b31e59e156ca13dd3711d2c561d4e (checked = 32da8c92b97b31e59e156ca13dd3711d2c561d4e); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
 -- WORKER-2: part 2 end 2026-12-29T09:58:54Z; HEAD 32da8c92b97b31e59e156ca13dd3711d2c561d4e (checked = 32da8c92b97b31e59e156ca13dd3711d2c561d4e); fresh env -i shell from the repo root; the parts are in w2_parts/; OOM kills: 0
+-- WORKER-2 reading (ws784-7): COMMITHYGIENE PASS, build 0, TANKTAIL PASS, extra OK. FLOATBITS, every shard relaunched itself at 6144 MB (no heap crash this time), each with its own GATE line:
+   shard 0/4 FAIL (1317 s): list:58 as loaded: the third and fourth builds are the same bits (407 objects differ); list:58 edited: built twice (2 differ); three walks (A/B 2, A/C 2 differ).
+   shard 1/4 PASS (1626 s). shard 2/4 PASS (1437 s).
+   shard 3/4 FAIL (806 s): list:27 as loaded: the third and fourth builds are the same bits (300 objects differ) - the same row ws784-5's shard 3 printed before its heap crash.
+   So FLOATBITS as a whole: FAIL (2 of 4 shards). Run in 2 parts in one kept worktree (w2_parts/), shards spawned as run_gates spawns them.
