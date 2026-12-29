@@ -6,4 +6,5 @@ node v22.23.5 nproc 4 start 2026-12-29T07:17:22Z
 COMMITHYGIENE | exit 0 | 0 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
 CARDDRAG | exit 0 | 0 s | GATE CARDDRAG: PASS;
+IDLELAYOUT | exit 0 | 72 s | GATE IDLELAYOUT: PASS;
 == FAIL rows, word for word
