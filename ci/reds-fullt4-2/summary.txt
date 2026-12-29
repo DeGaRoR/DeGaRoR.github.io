@@ -1,9 +1,24 @@
 reds-fullt4-2 on 62f3d143a52b2a117ef73012fef209ad8addbca8 (WORKER-10). One row per gate from its own GATE line(s).
-RUNNING (WORKER-10, its own container, one lane): 2 of 10 lines done; updated 14:10:11Z
+RUNNING (WORKER-10, its own container, one lane): 3 of 10 lines done; updated 04:02:19Z
 
 line 00 (node tools/build.js   # physics-trial-4 ): exit 0
 line 01 (node -e "const f=require('fs');const a=f): exit 0
-DERIVED (7 aeroplanes) pending
+DERIVED list:1 PASS  | GATE DERIVED: PASS
+DERIVED list:9 PASS  | GATE DERIVED: PASS
+DERIVED list:12 PASS  | GATE DERIVED: PASS
+DERIVED list:53 PASS  | GATE DERIVED: PASS
+DERIVED list:50 PASS  | GATE DERIVED: PASS
+DERIVED list:26 PASS  | GATE DERIVED: PASS
+DERIVED list:17 PASS  | GATE DERIVED: PASS
+DERIVED list:22 PASS  | GATE DERIVED: PASS
+DERIVED list:56 PASS  | GATE DERIVED: PASS
+DERIVED list:58 FAIL  | GATE DERIVED: FAIL
+    FAIL list:58 PC-6 on Wiplines
+DERIVED list:104 PASS  | GATE DERIVED: PASS
+DERIVED list:107 PASS  | GATE DERIVED: PASS
+DERIVED list:113 PASS  | GATE DERIVED: PASS
+DERIVED list:125 PASS  | GATE DERIVED: PASS
+DERIVED list:129 PASS  | GATE DERIVED: PASS
 AUDIO pending (line 04)
 WIPLINE pending (line 04)
 FLEX pending (line 04)
@@ -56,4 +71,4 @@ SKIPPED (not run, by this worker's node-only brief; written as the job's README 
   STORESPOT SKIPPED-VOID (4b)
   STORAGE SKIPPED-VOID (4b)
 
-counts so far: PASS 0 / FAIL 0 / NO VERDICT 0 / SKIPPED 15
+counts so far: PASS 14 / FAIL 1 / NO VERDICT 0 / SKIPPED 15
