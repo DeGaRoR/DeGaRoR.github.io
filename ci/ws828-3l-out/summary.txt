@@ -1,3 +1,10 @@
 BUILD | exit 0
 "build":"9509b862731e"
 CHECK | exit 0
+LANE | exit 0
+ws828_lane phone_old {"n":28,"median":0,"max":0,"framesWithSpecks":0} climbAt 101.01 notes 0
+ws828_lane phone_fix {"n":27,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.143 notes 0
+ws828_lane desk_old {"n":22,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.18 notes 0
+ws828_lane desk_fix {"n":21,"median":0,"max":0,"framesWithSpecks":0} climbAt 100.38 notes 0
+ws828_lane: wrote /workspace/wt-job-ws828-3l/out-ws828-3l/ws828.json
+DONE
