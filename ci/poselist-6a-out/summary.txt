@@ -4,4 +4,7 @@ HEAD 5a9c71966a61eb402b15eddd9ab76ef19b1d2599
 node v22.23.5 nproc 4 start 2026-12-29T00:26:19Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+POSETOL | exit 1 | 491 s | GATE POSETOL: 1 FAIL;
 == FAIL rows, word for word
+POSETOL |   FAIL NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)  [{"over":false,"mm":0,"pair":0,"aimMm":47.099,"movedMm":47.099,"boundMm":23.549,"mpp":44.699,"h":150}; the x30 taxi: 8888 pair-frames over (info)]
