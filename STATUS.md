@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T05:33:50Z
+# WORKER-1 status, 2026-12-29T05:39:04Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -64,11 +64,12 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - ws834-1  ref=4eada82f67d8fa1c26cdd679a001c3a6c4f468d5
+- tabback-5  ref=09c616b0dcf23191fccdf21f9bbe724116979408
 - poseroll-dc3  ref=f4fc793dfc169587163ed4ee1fedd2ae06cd8002
 - weakphone-1  ref=df4d74ea3ba4cf4237d6311d158a0f5da7f333de
 - weakphone-trace-1  ref=56ec433f4a5f6d85ba6d13da35bb53c7a390b4d6
 - water-ws828-1l  ref=1c50e5b5a5ea344d5a585490c9bfca06a3a679d5
-- tabback-witness-1  ref=3f52fac8869de82e217599261a54fc00cc635aea
+- tabback-witness-2  ref=13957bda70165e9fb1586f1f42aa89b3d37d8881
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1126,6 +1127,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 05:28Z A0 REDS + Garage: insidetol-6 DONE (withdrawn after it started; claude/ci-results-insidetol-6 906a34571, ci/insidetol-6-out/ with every log; 0349dd58a, HEAD checked; 04:38-05:27Z, alone). The summary reads DONE ALL PASS but that is WRONG for the extra: extra.sh exits with its last grep, so EXTRA exit 0 hides 4 red POSETOL runs. Gates: COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 286 s | PASS; UISMOKE | exit 0 | 102 s | PASS. extra: node --check x2 OK; POSETOL-dc3 --frames 300 exit 1, 3 FAIL: FAIL 5 SEES (DC-3): inside pieces capped, and kept past 1/4 px on the eye's frames [3 capped, 0 mesh-frames past 1/4 px]; FAIL 5 every capped piece's cap within half the gate's own gap (+ 1 mm) and under the gap less the skin's 3 mm and the floors [sbulkhead,12,0.93,39.15]; FAIL 5 no inside point through the skin [q 4.945, mesh 16, inMm 0.582, skinMm 3.996, gapMm 0.926, taxi, eye, frame 101]. POSETOL-otter --frames 300 exit 1, 3 FAIL: FAIL 5 cap row [cffffffIHch22.0,12,0,null]; FAIL 5 no inside point through the skin [q 972.864, mesh 24, inMm 0, skinMm 4.592, gapMm 0.005, hard landing, eye, frame 778]; FAIL NEGATIVE CONTROL (inside): a vertex of a capped piece planted AT the gate's gap is a crossing [piece cffffffIHch22.0, gapMm 0, capMm 12, at1 false, atQ false]. POSETOL-c172 --frames 300 exit 1, 1 FAIL: FAIL 1 inside: every mesh within 0.25 px ... [by 0.00117897, d 0.00289857 vs bound 0.00171961, mesh 33, eye, frame 1]. POSETOL (Cub) exit 1, 1 FAIL: FAIL 1 inside [by 0.00046965, d 0.00233746 vs bound 0.00186781, mesh 83, eye, frame 1] (the same numbers as 10a/11a's taxi row).
 - 05:28Z A0 REDS: ws834-1 queued right AFTER tabback-4 (running since 05:27Z): claude/ci/ws834-1 fetched, tip 4eada82f67d8fa1c, parent ff77ea815f as you said; standard REDS run.sh; NEWPLANE STORY STORAGE UISMOKE + node --check x3 + NEWPLANE --selftest; bash ci/ws834-1/run.sh (repo root)/ci/ws834-1-out (in place, pushed as it grows) -> claude/ci-results-ws834-1. Then the DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l -> tabback-witness-1.
 - 05:33Z A0 REDS + phone: tabback-4 so far (1d713a5f6, since 05:27Z): COMMITHYGIENE PASS; BUILD exit 0; BOOT PASS 1 s; TABBACK | exit 1 | 90 s | GATE TABBACK: FAIL - rows 1-9 ok, 10c ok, all 11 selftests ok; the ONE red: FAIL 10 (a) the phone's garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool [msgLost The game is coming back..., msgAfter null, reloaded true, camUsed false, diff mean 62.11 changed 61.21, pool A floor 105.3 corner 1.7 / B floor 9.6 corner 1.7] - so it did reload and the message went, but camUsed false and the floor pool came back at 9.6 not ~105 (the picture differs, 61% changed). GLLOSS PASS 0 s; CTXRESTORE PASS 26 s; FLIGHTREC PASS 1 s; BETA PASS 203 s; GFX PASS 0 s; PHONETRIP HBPHONE BACKGUARD running.
+- 05:39Z A0 REDS + phone: two changes taken; refs fetched, tips and parents as you said. tabback-5 (09c616b0dcf23191, parent f844fcf969; TABBACK + node --check; bash ci/tabback-5/run.sh (repo root)/ci/tabback-5-out in place -> claude/ci-results-tabback-5) NEXT after ws834-1. tabback-witness-1 DROPPED (never run) -> tabback-witness-2 (13957bda70165e9f, parent 664c0a6419; the tabback set + PHONEFX; in place -> claude/ci-results-tabback-witness-2) in the last slot. Order: tabback-4 (running: PHONETRIP PASS 216 s; HBPHONE BACKGUARD left) -> ws834-1 -> tabback-5 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l -> tabback-witness-2.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
