@@ -1,14 +1,13 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T02:50:56Z (UTC)
+- updated: 2026-12-29T03:00:55Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - ws785-7 (from * A0 REDS, airfields): RUNNING since 02:5xZ on claude/ci/ws785-7 f8f851aec (BUILD_a exit 0); then scuffpool-1a, ws785-2b
-- last progress: 02:50Z: t29b-5 DONE @ c5f08ad65 (51 PASS / 3 FAIL: ALTIPORT, TREECRASH, DMGDAMP / 2 SKIPPED-BROWSER; DERIVED 8/8); ws785-7 running
+- running job: - scuffpool-1a (from * A0 REDS): RUNNING since 02:5xZ on claude/ci/scuffpool-1a f1848304a (COMMITHYGIENE, BUILD 0; 21 gates, DMGSCUFF SKIPPED-TIMING); then ws785-2b
+- last progress: 03:00Z: ws785-7 DONE @ f81cb52b9 (MISSIONFEAS FAIL (2) on a and b, same rows); scuffpool-1a running
 - queue: A0's order of 20:1xZ (W8's reading: savecyc-1's shard 6 - frozen since 18:0xZ - finishes right after the running liftoff shards, then the rest in A0's order):
-3. ws785-7 [RUNNING since 02:5xZ] (from * A0 REDS, airfields): ci/ws785-7/run.sh on claude/ci/ws785-7 f8f851aec (+ claude/scratch/reds-ws785-7b); out claude/ci-results-ws785-7
-4. scuffpool-1a (from * A0 REDS): 22 gates on claude/ci/scuffpool-1a f1848304a; out claude/ci-results-scuffpool-1a; DMGSCUFF SKIPPED-TIMING (it fails on wall-clock limits)
+4. scuffpool-1a [RUNNING since 02:5xZ] (from * A0 REDS): 22 gates on claude/ci/scuffpool-1a f1848304a; out claude/ci-results-scuffpool-1a; DMGSCUFF SKIPPED-TIMING (it fails on wall-clock limits)
 5. ws785-2b (from * A0 REDS, the owner's candidate 3): 5 gates on claude/ci/ws785-2b 8ddd6725e - stopped twice for A0's earlier jobs (@ acf623eef, @ 87845a222); RERUN FROM THE START
 6. then the older items, in their order: seedfix-2-cloud, wallguard-p2, wallmirror-2, ws546-1 (none dropped; A0's list no longer names them)
 Held: ws6352-1, ws632-6, probematch-1
@@ -163,6 +162,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - liftoff-13s-c (from * A0 REDS, A0's FIRST) DONE 21:1xZ @ 998ef36b8 on 3c0b662bb: GATE LIFTOFF shards 12-17 of 24 - 12 FAIL (2), 13 PASS, 14 FAIL (5), 15 PASS, 16 FAIL (9), 17 FAIL (7); build 0
 - savecyc-1-6 (from * A0 REDS) DONE 23:0xZ @ 696f402c9 on 3a17143c9: 17 of 17 cards, every fus STABLE (17), every cowl STABLE (4), no error (frozen at times by SIGSTOP for A0's priority jobs, resumed each time, nothing lost). savecyc-1 shards 5 and 6 both DONE
 - t29b-5 (from * A0 REDS, THE RELEASE COUNT) DONE 02:49Z @ c5f08ad65 on 3da136bf9 (claude/ci-results-t29b-count, ci/t29b-5-out/): PASS 51 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 2 (TREESHEETS, SPLAT); reds ALTIPORT (4), TREECRASH (2 FAIL rows, 1 PASS), DMGDAMP (4) - the same three as c28-5's run_gates reds bar MAPBAKE (now PASS); DERIVED 8 of 8 PASS; build 0; ended 3 h 40 min before A0's 06:30Z limit
+- ws785-7 (from * A0 REDS, airfields) DONE 02:5xZ @ f81cb52b9 on f8f851aec (a) and 53fa48975 (b): builds 0/0; GATE MISSIONFEAS FAIL (2) on both sides, the same two rows (3d no TAXI-HOME after the roll-out; does not stop on the stand: 920 m a / 916.8 m b); the flown paths differ (a: ...ENROUTE>DOWNWIND>BASE>FINAL; b: ...INBOUND>FINAL)
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
