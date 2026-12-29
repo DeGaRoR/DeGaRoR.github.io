@@ -1,0 +1,1 @@
+RUNNING poselist-11 (started 04:22:22): claude/ci/poselist-11 b5e299705, bash ci/poselist-11c/run.sh "/workspace/wt-job-poselist-11/out-poselist-11c" as written, from the repo root, alone (one lane); out-poselist-11c/ copied to ci/poselist-11c-out/ (PNGs and JSONs included) and pushed after every gate
