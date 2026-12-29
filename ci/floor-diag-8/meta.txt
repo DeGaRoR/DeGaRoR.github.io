@@ -1,7 +1,7 @@
 job floor-diag-8 (A0 REDS), WORKER-10, its own container, alone (a timing diagnostic: nothing beside it; no verdict from a wall-clock limit, the ms are for information)
 SHA 8ba7133bf42707e8c9f9cf640e42c77aff64f5b0 (want 8ba7133bf42707e8c9f9cf640e42c77aff64f5b0)
 UTC start 2026-12-29T17:36:31Z
-UTC end running
+UTC end 2026-12-29T18:23:53Z
 nproc 4
 commands: git worktree add --detach /workspace/wt/fd8 8ba7133bf42707e8c9f9cf640e42c77aff64f5b0; cd /workspace/wt/fd8/flyDiy; bash ci_input/floor8/job.sh /workspace/wt/smallout/floor-diag-8/out   (job.sh as committed; its master worktree is /workspace/wt/fd8/../../_floor8_master = /workspace/_floor8_master)
-exit 
+exit 0
