@@ -191,6 +191,28 @@ console.log('GATE BACKGUARD');
   const q = page(); p.tick(0);
   ok(!q.unload().defaultPrevented, 'never before the player\'s first input (not armed)');
 }
+// 6b. WS-831 (the user: the browser's "reload this site?" on the way to the test flight): the game's own reload, long after the tap
+//     (the trip's: the bench's run first), asks nothing - profile.js's flyStart releases the guard; F5 still asks (6). Negative
+//     control: flyStart without its release asks
+{
+  const PSRC = fs.readFileSync(path.join(__dirname, '..', 'src', 'viewer', 'profile.js'), 'utf8');
+  const trip = code => {
+    const p = page(); p.input(); p.tick(10000);
+    const ss = {}, w = p.w; let asked = null;
+    w.sessionStorage = { getItem: k => (k in ss ? ss[k] : null), setItem: (k, v) => { ss[k] = String(v); }, removeItem: k => { delete ss[k]; } };
+    w.localStorage = { getItem: () => null, setItem() {}, removeItem() {} };
+    w.location.reload = () => { asked = !!p.unload().defaultPrevented; };
+    w.matchMedia = () => ({ matches: false }); w.innerWidth = 400; w.innerHeight = 800; w.screen = { width: 400, height: 800 };
+    p.doc.documentElement = p.doc.documentElement || { classList: { toggle() {}, add() {}, remove() {}, contains: () => false } };
+    try { vm.runInNewContext(code, Object.assign({ window: w, Date, JSON, Math, RegExp, Object, console: { warn() {}, log() {} } }, { document: w.document, location: w.location, navigator: w.navigator, sessionStorage: w.sessionStorage, localStorage: w.localStorage }));
+      const P = w.PROFILE; P.name = 'phone'; P.flyStart(null); } catch (e) { return 'threw ' + String(e).slice(0, 160); }
+    return asked;
+  };
+  const r = trip(PSRC);
+  ok(r === false, 'WS-831: the test flight\'s reload 10 s after the tap asks nothing (profile.js flyStart releases the guard) - ' + r);
+  const neg = PSRC.replace("      try { S.setItem(TKEY, '1'); } catch (e) {}\n      ownReload();\n", "      try { S.setItem(TKEY, '1'); } catch (e) {}\n");
+  ok(neg !== PSRC && trip(neg) === true, 'WS-831 negative control: flyStart without its release asks');
+}
 // 7. negative - never on a rig
 {
   const cases = [['WELCOME.RIG', { rig: true }], ['navigator.webdriver without welcome.js', { noWelcome: true, webdriver: true }],

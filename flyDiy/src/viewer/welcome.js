@@ -812,6 +812,7 @@
   // the reload keeps the aeroplane on the bench, saved or not (garage.js's autosave, written now: the Update pill's own door)
   const reloadGame = preset => {
     try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
+    try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {}   // the game's own reload: no "leave site?" (WS-831)
     if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
     W.location.reload();
   };

@@ -23717,6 +23717,7 @@
   function gmMainMenu() {
     try { if (window.PROFILE && window.PROFILE.tripEnd) window.PROFILE.tripEnd(); } catch (e) {}   // LAB-TRIP: pressed on the Lab's flight page, the menu is what was asked
     try { if (window.UPDATE_NOW && window.UPDATE_NOW.saveAll) window.UPDATE_NOW.saveAll(); } catch (e) {}
+    try { if (window.BACK_GUARD && window.BACK_GUARD.release) window.BACK_GUARD.release(); } catch (e) {}   // WS-831: the game's own load asks nothing
     try {
       const u = new URL(window.location.href);
       for (const k of ['mode', 'career', 'welcome', 'v']) u.searchParams.delete(k);
@@ -23965,6 +23966,7 @@
         const r = CAREER_DEV ? storyCheckpoint(playerLoad()) : { ok: false, why: 'not a career' };
         if (!r.ok) { console.warn('flyDiy (story): the skip did not apply - ' + r.why); return; }
         player = r.doc; playerSave();
+        try { if (window.BACK_GUARD && window.BACK_GUARD.release) window.BACK_GUARD.release(); } catch (e) {}   // WS-831
         try { location.reload(); } catch (e) {}
       } });
   } catch (e) { console.warn('flyDiy: the skip-tutorial row -', e && e.message); }
