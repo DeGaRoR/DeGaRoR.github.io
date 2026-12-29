@@ -1,3 +1,7 @@
+DONE ws812-4n (d3dc1c8cc5; WORKER-7, one lane; 02:54-03:43Z 29 Dec; 0 OOM kills; HEAD unchanged): 12 PASS / 2 FAIL of 14 - COMMITHYGIENE PASS (real: merge base 4d5ce1961a, 6 ahead); PAVEMENT, PAVEXACT, STRIPWORKER, STRIPINC, MICRO, PATCHWORKER, ROADLOD, GROUNDLIB, PREMISES, SNOWMUDFX, PROGRAMS PASS; CONTACT FAIL (7 rows), TERRAINMATCH FAIL (11 rows). BUILD exit 0 (never committed). EXTRA (node --check tools/_pavement_check.js) exit 0: '_pavement_check.js OK'.
+  Against ws794-1n (WORKER-7, 28 Dec, 7566d4c6fb, the same 12 gates): the same two reds with the same counts (CONTACT 7, TERRAINMATCH 11); the FAIL rows' names, numbers stripped, differ in 0 (CONTACT) and 0 (TERRAINMATCH) lines. PAVEMENT is PASS here (it was red in the stopped ws812-2n).
+
+== run.sh's own summary (word for word):
 DONE (reds: read against master d33acdc92a's base) ws812-4n
 JOB ws812-4n
 HEAD d3dc1c8cc59c65e4c77a7f4e8e5a5923e65c353a
