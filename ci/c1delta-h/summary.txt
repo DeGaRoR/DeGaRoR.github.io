@@ -1,9 +1,10 @@
 c1delta-h at [CLOUD] WORKER-9, HEAD b4ab5c1f0624bf69ee4f39e8dd7a710623eec951.
 
-RUNNING c1delta-h
+DONE ALL PASS c1delta-h
 JOB c1delta-h
 HEAD b4ab5c1f0624bf69ee4f39e8dd7a710623eec951
 node v22.24.0 nproc 4 start 2026-12-29T05:56:26Z
+end 2026-12-29T08:27:21Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -27,4 +28,7 @@ ENERGY | exit 0 | 43 s | GATE ENERGY: PASS;
 CABINFOLD | exit 0 | 0 s | GATE CABINFOLD: PASS;
 SIMWORKER-START | exit 0 | 19 s | GATE SIMWORKER-START: PASS;
 HANGARVIEW | exit 0 | 0 s | GATE HANGARVIEW: PASS;
+GARAGEVIEW | exit 0 | 10 s | GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home);GATE GARAGEVIEW: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
