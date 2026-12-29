@@ -1,5 +1,2 @@
 DONE ws772-9 (W3; the job's own exit.txt below)
 HEAD a82a4967f04b457ebe910720cfcbdfe007549b1f
-build 0
-probe9 0
-ALL DONE 2026-12-29T05:11:08Z
