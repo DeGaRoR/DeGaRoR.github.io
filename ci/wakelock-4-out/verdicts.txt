@@ -1,2 +1,5 @@
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
+WAKELOCK | exit 0 | 324 s | GATE WAKELOCK: PASS;
+GFX | exit 0 | 0 s | GATE GFX: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
