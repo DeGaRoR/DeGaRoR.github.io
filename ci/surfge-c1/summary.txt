@@ -1,1 +1,1 @@
-QUEUED surfge-c1 (* A0 REDS, small GE job, ~1 min after the build) on WORKER-4 since 07:01Z: right after tv2pre-n (running), before ceilgrid-11's rerun (w8probe-2 was already done at 06:56Z). Ref claude/ci/surfge-c1 = 8e462fe4b6 (checked); from the repo root: bash ci/surfge-c1/run.sh "$PWD/ci/surfge-c1-out"; out pushed to ci/surfge-c1-out/.
+RUNNING surfge-c1 (* A0 REDS) on WORKER-4 since 07:50Z; its out lands in ci/surfge-c1-out/ after every gate
