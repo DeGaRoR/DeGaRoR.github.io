@@ -1,7 +1,13 @@
-RUNNING surfge-c1
+DONE (reds: read against master d33acdc92a's base) surfge-c1
 JOB surfge-c1
 HEAD 8e462fe4b6b11ad5ba21d5595308567598d59199
 node v22.23.5 nproc 4 start 2026-12-29T07:50:04Z
+end 2026-12-29T07:56:59Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+GE | exit 1 | 410 s | GATE GE: FAIL;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+test_ground_effect.js OK

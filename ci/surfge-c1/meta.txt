@@ -1,2 +1,3 @@
 job surfge-c1 (* A0 REDS, small GE job: COMMITHYGIENE, build, its gates each alone, extra); WORKER-4 own container, nproc 4, alone (no helper); start 2026-12-29T07:49:48Z
 ref claude/ci/surfge-c1 = 8e462fe4b6b11ad5ba21d5595308567598d59199, HEAD 8e462fe4b6b11ad5ba21d5595308567598d59199 (fresh detached worktree); cmd from the repo root: bash ci/surfge-c1/run.sh "$PWD/ci/surfge-c1-out"; its out copied whole to ci/surfge-c1-out/
+run.sh exit 0 start 2026-12-29T07:50:04Z end 2026-12-29T07:56:59Z; kernel kills 0
