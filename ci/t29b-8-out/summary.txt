@@ -32,3 +32,7 @@ FLEX      PASS   422.0 s
 GATE DMGPLOUGH: PASS
 DMGPLOUGH PASS   111.6 s
 == line 9 start 01:31:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFLOATTO
+   line 9 exit 0 01:33:02
+GATE DMGFLOATTO: PASS
+DMGFLOATTO PASS    85.4 s
+== line 10 start 01:33:02: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CONTACT,FINALCLEAR,POD,LABEND,KTX2,SIMWORKER,BIPLANE,MOUNT,WINGROWS,FIN,PLANEFICHE,RPM
