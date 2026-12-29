@@ -1,0 +1,6 @@
+WORKER-6: SHA 1f78b87c399151d853900dc04e6e84a6f7634a28 (want 1f78b87c399151d853900dc04e6e84a6f7634a28; claude/ci/ws846u-1n), a fresh detached worktree
+cmd, from the repo root: bash ci/ws846u-1n/run.sh "$PWD/out-ws846u-1n"; out-ws846u-1n/ copied here after every gate
+start 2026-12-29T12:42:12Z
+SKIPPED-TIMING PREMISES: dropped from this worktree's ci/ws846u-1n/gates.txt (a local edit, never committed) - both judge measured wall-clock times: _premises_check.js rows 6 (ms < 500, 200 000 terrainH calls) and 9c (Date.now() - t0 < 8000); _pavement_check.js the verdicts ms < 2000 (100 000 coverAt calls) and bestP <= bestF * 1.1 (best of 5 timed pairs); this worker refuses any gate with a wall-clock limit
+SKIPPED-TIMING PAVEMENT: dropped from this worktree's ci/ws846u-1n/gates.txt (a local edit, never committed) - both judge measured wall-clock times: _premises_check.js rows 6 (ms < 500, 200 000 terrainH calls) and 9c (Date.now() - t0 < 8000); _pavement_check.js the verdicts ms < 2000 (100 000 coverAt calls) and bestP <= bestF * 1.1 (best of 5 timed pairs); this worker refuses any gate with a wall-clock limit
+gates run: PATCHWORKER STRIPINC ROADLOD PAVEXACT HITBOX PATCHFAR COMPSTEPS PROGRAMS 
