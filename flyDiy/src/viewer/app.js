@@ -23846,8 +23846,10 @@
   // visibilitychange. A browser that has none, or refuses (no secure context, battery saver): nothing happens, no message.
   // window.FLYDIY_WAKE() says { held, want, refused, idleS } for the rigs and GATE WAKELOCK
   const WAKE = { lock: null, asking: false, refused: null, last: performance.now(), IDLE: Math.max(1000, +window.FLYDIY_WAKE_IDLE_MS || 5 * 60000),   // (the knob: GATE WAKELOCK's short minutes)
-    device: (() => { try { const n = navigator, ua = n.userAgent || '';
-      return /Android|iPhone|iPad|iPod|Mobile|Tablet|Silk|Kindle/i.test(ua) || (n.maxTouchPoints > 1 && !!(window.matchMedia && matchMedia('(pointer: coarse)').matches)); } catch (e) { return false; } })() };
+    // the device: welcome.js's own phone / tablet test (WELCOME.env.mobile, mobileWhy - the one the phone profile comes from),
+    // never a second sniff here (GATE GFX: no device test outside welcome.js; REDS freeze-2). The device, not the profile:
+    // ?profile=phone on a computer holds no lock (GATE WAKELOCK row 6)
+    get device() { try { const E = window.WELCOME && window.WELCOME.env; return !!(E && E.mobile); } catch (e) { return false; } } };
   function wakeWant() {
     if (!WAKE.device || (typeof document !== 'undefined' && document.hidden)) return false;
     if (gmPanel && !gmPanel.hidden) return false;
