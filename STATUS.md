@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T02:00:23Z
+2026-12-29T02:00:37Z
 RUNNING: drawcensus-1c (A0 REDS) since 02:00Z
-QUEUE PLACES: 1 t29b-2 RUNNING since 21:59Z (A0 REDS, A0's release count, 3da136bf97, ~3.2 h, must end by 06:30Z; results in ci/t29b-2-out + ci/t29b-2-w4 on the shared claude/ci-results-t29b-count; TOUR PASS 5986 s) / 2 drawcensus-1c (A0 REDS, 3d70558fc9, ~30 min, alone; after t29b-2; tree 1's branch still not on origin at 20:5xZ) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 drawcensus-1c RUNNING since 02:00Z (A0 REDS, 3d70558fc9, ~30 min) / 2 PARKED reds-c2-4 / 3 PARKED planes-ws657-g2 ARCHETYPES rerun / 4 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-reds-b4c-4 STOPPED 11:41Z by A0 (5089454db7): PASS 10 / FAIL 3 (BUILT, UNIFY, CANDIDATES) / NO VERDICT 1 (OPENORDER) / NOT RUN 41 (moved to v3c-4)
 ws652-3h DROPPED 13:27Z (owner: moved to WORKER-8 as ws652-3h-w8)
 reds-v3c-4 DONE 14:00Z (6e704dd779): PASS 43 / FAIL 2 (BUILT before the build; WINGFLEX 1: arch chinook 1.12 % > 1 % NEW) / NO VERDICT 0 / SKIPPED 0; DERIVED list 53 exit 0
 reds-v3c-9b DONE 14:37Z: PASS 38 / FAIL 0 / NO VERDICT 0 / SKIPPED 0
@@ -56,3 +55,4 @@ liftoff-13p DONE 20:50Z (A0 REDS): build 0, PLATEAU exit 0, GATE LIFTOFF (platea
 drawcensus-1b DONE 20:51Z (A0 REDS): CHECK 0; tree1 and tree1-nomirror exit 1 (3959b95e17 still not on origin): NO CENSUS
 rwycone-1 DONE 20:52Z (A0 REDS): build 0; RWYCONE exit 1 - the census crashed: ENOENT flyDiy/builds/dc3_2026-10.json; MATTERS 0 (769906ed4c)
 obstarm-1 DONE 21:59Z (A0 REDS): run.sh 0; all 12 pages exit 0; C vs A and B vs A SAME (20 ticks) at tw_ski, HOME, w20, w8 (ef80e7b52d)
+t29b-2 DONE 02:00Z (A0 REDS release count, 3da136bf97): gates PASS 54 / FAIL 2 (DMGSCAR 2 of 111, LINEUP 1) / NV 0; DERIVED 5 PASS, list:27 FAIL (0e1eae863c, shared branch t29b-count)
