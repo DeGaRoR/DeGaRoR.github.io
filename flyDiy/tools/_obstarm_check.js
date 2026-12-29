@@ -19,7 +19,8 @@
 //     (the user's rule: identical before the first break), and it broke
 //   6 THE WING TIP AT 0.3 m: a C172 rolling at 1.4 m/s past a car, its tip 0.3 m off the car's flank - the same bits, in reach
 //   7 THE TURNING ROLL: a C172 at 6 m/s, full rudder, a car on the arc - the same bits to the first break (or to the end, unbroken)
-//   8 THE MUTANT: params.obstArmMg0 (no margin, no travel) must see fewer frames in reach than the rule on 5 or 7
+//   8 THE MUTANT: params.obstArmMg0 (no margin, no travel) must see fewer frames in reach than the rule at 6 (in reach only by the
+//     margin) and on 5 or 7
 // "In reach" is the solver's own count (sim.out.obstNear, obstFrame's _obNearN); "armed" (armedN: every arming) is printed only.
 // Printed: per case the frames in reach and armed (rule / old), the first break's frame, and the ms a step of 1 (rule / old: one run, a reading).
 'use strict';
@@ -122,7 +123,8 @@ let R5 = null;
 const tip = (W, sim, fx, fz) => { const e = extent(sim, fx, fz), off = e.sp + 0.3 + 0.9;
   car(W, e.g[0] + fx * 2 - fz * off, e.g[2] + fz * 2 + fx * off, fx, fz);   // (alongside from the start, 2 m ahead of the CG)
   for (let i = 0; i < sim.n; i++) { sim.v[i*3] = 1.4 * fx; sim.v[i*3+2] = 1.4 * fz; } Object.assign(sim.ctl, { thr: 0, brake: 0 }); };
-{ const [A, B] = both(C172, tip, 600);
+let R6 = null;
+{ const [A, B] = both(C172, tip, 600); R6 = A;
   verdict(sameAll(A, B) && A.near > 0 && A.b === 0, `6 THE WING TIP 0.3 m off a car at 1.4 m/s, 600 frames: ${sameAll(A, B) ? 'the same bits' : 'DIFFER'}, in reach; ${said(A, B)}`); }
 // 7 the turning roll: 6 m/s, full rudder, a car each side 12 m ahead and 3 m off (the arc meets one)
 const turn = (W, sim, fx, fz) => { const e = extent(sim, fx, fz);
@@ -133,11 +135,12 @@ let R7 = null;
 { const [A, B] = both(C172, turn, 600); R7 = A;
   verdict(sameToBreak(A, B), `7 THE TURNING ROLL at 6 m/s, full rudder, a car on the arc, 600 frames: ${sameToBreak(A, B) ? 'the same bits' + (A.fb >= 0 ? ' to the first break' : '') : 'DIFFER'}; ${said(A, B)}`); }
 // 8 the mutant: no margin, no travel
-{ const M5 = fly(C172, MG0, roll, 360), M7 = fly(C172, MG0, turn, 600);
+{ const M5 = fly(C172, MG0, roll, 360), M7 = fly(C172, MG0, turn, 600), M6 = fly(C172, MG0, tip, 600);
   // (the rolling rows stay armed by the ground and the scrape, so the margin cannot show in their bits - obstarmgate-2: the bits the
   //  same; it shows in the frames in reach: without it the rule sees an obstacle only once the nodes' raw box meets it)
-  const live = M5.near < R5.near || M7.near < R7.near;
-  verdict(live, `8 THE MUTANT (params.obstArmMg0, no margin): in reach on the roll ${M5.near} / ${R5.near}, on the turn ${M7.near} / ${R7.near} (mutant / rule) - ${live ? 'the margin is what 5 / 7 read' : 'NOT LIVE: 5 / 7 do not see the margin'}; the bits ${sameToBreak(M5, R5) && sameAll(M7, R7) ? 'the same' : 'leave the rule\'s'} (printed)`); }
+  // (REDS 29 Dec: live on the count where the car stands inside span + margin - 6, the tip 0.3 m off: in reach only by the margin)
+  const live = M6.near < R6.near && (M5.near < R5.near || M7.near < R7.near);
+  verdict(live, `8 THE MUTANT (params.obstArmMg0, no margin): in reach at the tip ${M6.near} / ${R6.near}, on the roll ${M5.near} / ${R5.near}, on the turn ${M7.near} / ${R7.near} (mutant / rule) - ${live ? 'the margin is what 6 and 5 / 7 read' : 'NOT LIVE: 6 or 5 / 7 do not see the margin'}; the bits ${sameToBreak(M5, R5) && sameAll(M7, R7) ? 'the same' : 'leave the rule\'s'} (printed)`); }
 console.log(`(${((Date.now() - t0) / 1000).toFixed(1)} s)`);
 console.log('GATE OBSTARM: ' + (fails ? 'FAIL' : 'PASS'));
 process.exit(fails ? 1 : 0);
