@@ -1,9 +1,9 @@
 # [CLOUD] WORKER-9 STATUS
 
-- updated: 2026-12-29T12:11:52Z (UTC)
+- updated: 2026-12-29T12:53:39Z (UTC)
 - nproc: 4, node v22.24.0
 
-- state: ALIVE. BUSY: pav36off-1n. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
+- state: ALIVE. BUSY: floor-diag-5. Then STAND BY (savecyc-1 shard 4 of 6 on hold until REDS says so).
 - 05:54Z: noseanchor-3b never started here, so A0 REDS's cut version replaced it. reds-plk-9 PAUSED after line 11 (12 of 14 lines done; line 12 had run 6 s).
 - 03:17Z: reds-plk-9 PAUSED again at line 04 for noseleg-p2-1. noseanchor-2 STOPPED (replaced by noseanchor-3; STOPPED line pushed). A0 moved noseanchor-3 to W6: it stays last here and is skipped if claude/ci-results-noseanchor-3 exists when its turn comes.
 - 01:17Z (A0 REDS's order 'resume noseleg-p1 now, after rrf-9 add, ahead of plk-9'): 'rrf-9 add' stays DECLINED (timing gates, see above), so noseleg-p1 went first at once. reds-plk-9 was PAUSED at line 04 (lines 00-03 pushed; the line 04 partial is under paused1/).
@@ -64,13 +64,13 @@
 - NOTE: helpers left idle have their containers reclaimed, and job messages to them then go unread (wake-ups worked twice, then stopped). Jobs now go only to awake helpers, queued to start in the same turn.
 
 ## Running
-- pav36off-1n (from * A0 REDS, FIRST, within the hour; airfields WS-846) 263443b529 on 1a3ef30d44, fresh worktree, bash ci/pav36off-1n/run.sh -> claude/ci-results-pav36off-1n after every gate. RUNNING since 12:01Z; COMMITHYGIENE PASS, BUILD 0. SKIPPED-TIMING (not run): PAVEMENT (verdict ms < 2000 on 100 000 coverAt calls; best-of-5 'within 10 %' timing pair) and PREMISES (check 6 'under 500 ms', 9c 'under 8 s'): both judge wall-clock times; they were taken out of gates.txt in the worktree only (the diff is in W9_meta.txt). The 8 others run, their times printed only.
+- floor-diag-5 (from * A0 REDS, Planes-fleet WS-752, read only, node pages) a669f0057f -> claude/ci-results-floor-diag-5. RUNNING since 12:53Z (~2-2.5 h).
 
 ## Queue (in order)
-- floor-diag-5 (from * A0 REDS, Planes-fleet WS-752, read only, node pages, ~2-2.5 h) a669f0057f: cd flyDiy && bash ci_input/floor5/job.sh -> claude/ci-results-floor-diag-5 (auto-starts after pav36off-1n)
 - savecyc-1 shard 4 of 6: on hold (not started); it runs only when REDS says so.
 
 ## Finished
+- pav36off-1n: DONE ALL PASS 12:53Z on 263443b529 (1a3ef30d44) -> claude/ci-results-pav36off-1n (4ac63c695), for the 8 gates that ran: COMMITHYGIENE PASS, BUILD 0, PATCHWORKER, STRIPINC, ROADLOD, PAVEXACT, HITBOX, PATCHFAR, COMPSTEPS, PROGRAMS each PASS by its own GATE line; EXTRA exit 0 (3 node --check OK). SKIPPED-TIMING (not run): PAVEMENT and PREMISES (their verdicts judge wall-clock times; see the summary's W9 lines), so the extra's PAVEMENT points grep has no log. Those two need a box that may run timing gates.
 - noseleg-diag-4: DONE 11:49Z on 6e7e46899e -> claude/ci-results-noseleg-diag-4 (077fede62). node --check ok; build exit 0; diag new exit 0 (29 min), diag master exit 0 (28 min); summary.txt ends DONE-SUM (not FAILED).
 - noseleg-diag-3: DONE 10:42Z on 20bb977561 -> claude/ci-results-noseleg-diag-3 (24d1e43d5). node --check ok; build exit 0; diag new exit 0 (25 min), diag master exit 0 (27 min); summary.txt ends DONE-SUM (not FAILED).
 - noseleg-diag-2: DONE 09:38Z on f6560db65e -> claude/ci-results-noseleg-diag-2 (00bfa9484). node --check ok; build exit 0; diag new exit 0 (34 min), diag master exit 0 (36 min); summary.txt (116 lines, both cards' blocks) ends DONE-SUM.
