@@ -1,0 +1,14 @@
+JOB poseprobe-dc3 HEAD 02dd0b60e384a98f4ca5e1c972acbedc4adb47e0 node v22.23.5 nproc 4 start 2026-12-29T05:43:52Z
+BUILD exit 0
+/workspace/wt-job-poseprobe-dc3/flyDiy/tools/perf/pose_roll_probe.js:74
+    L.push('   render:camera | top part | object | type | progOwner (Perf's class) | material | group or whole | draws | indices | userData keys');
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+SyntaxError: missing ) after argument list
+    at wrapSafe (node:internal/modules/cjs/loader:1713:18)
+    at checkSyntax (node:internal/main/check_syntax:78:3)
+
+Node.js v22.23.5
+CHECK exit 1
+DC3 (n 12) exit 1 05:43:54
+-- push now (the DC-3 is the urgent half), then go on
