@@ -62,3 +62,36 @@ GEN       PASS   737.6 s
 GATE DMGCOMPOSITE: PASS
 DMGCOMPOSITE PASS    83.4 s
 == line 13 start 01:24:36: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,COMPSTEPS,STRIPINC,WINGFLEX,TREEHIT,APHONEST,BOATLAB,TRAILER,SKIS,SPECFIX,PILLAR,ROLLSND
+   line 13 exit 1 01:51:29
+GATE TRAILER: PASS
+GATE TREEHIT: PASS
+GATE SKIS: PASS
+GATE STRIPINC - build 3c3bb1341b37; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+GATE COMPSTEPS - build 3c3bb1341b37; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+GATE COMPSTEPS: PASS
+GATE ROLLSND: PASS
+GATE BOATLAB: PASS
+GATE PILLAR: PASS
+GATE SPECFIX: PASS
+GATE APHONEST: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+GATE WINGFLEX: FAIL (1)
+TRAILER   PASS   192.1 s
+TREEHIT   PASS   271.9 s
+SKIS      PASS   104.6 s
+STRIPINC  PASS   351.5 s
+COMPSTEPS PASS   429.5 s
+ROLLSND   PASS    82.6 s
+BOATLAB   PASS   168.1 s
+PILLAR    PASS   121.3 s
+SPECFIX   PASS   110.0 s
+APHONEST  PASS   210.7 s
+PREMCOOK  PASS   479.7 s  [1 row PARKED]
+WINGFLEX  FAIL   315.0 s
+== line 14 start 01:51:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MOUNTMATCH,ROUGHWHEEL,ENGTORQUE,NAMES,CARDCORPUS,WATERRAMP,ROLLANIM,WEARPRICE,FLOATSCLASSIC,WETFX,ECON,PAGERIG
