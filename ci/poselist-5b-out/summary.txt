@@ -55,3 +55,6 @@ WINGFLEX |   KNOWN arch trimotor: 1 g - park 1.33 % of the semispan within the b
 WINGFLEX |   KNOWN arch fourEngine: 1 g - park 1.33 % of the semispan within the braced band (<= 1 %)  [baseline 1.356]
 WINGFLEX |   KNOWN arch fourEngine: parked -0.59 % off the jig within half the band (0.50 %)  [baseline 0.622]
 WINGFLEX |   KNOWN arch fourEngine: linear: (2 g - park) / (1 g - park) 1.56 in [1.6, 2.3]  [baseline 1.542]
+
+== WORKER-5 note (06:14:48Z): the POSEBACK row in the verdicts above holds the gate's HEADER line (it starts 'GATE POSEBACK:' too); its verdict line in gates/POSEBACK.log is: GATE POSEBACK: PASS
+Count by each gate's own verdict line: 25 gates - FAIL 3 (TAILWHEEL, WINGFLEX, DMGGEAR), PASS 22, NO VERDICT 0; COMMITHYGIENE PASS, build exit 0.
