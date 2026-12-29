@@ -24831,6 +24831,8 @@
     // owns the sim's time, its step's cost and its dilation (ARCH §2.3) - the page's own are what its frames owed
     const wk = () => { const f = api.worker; const w = f ? f() : null; return w && w.live ? w : null; };
     const api = { frame, waitMs, evenWait: on => { if (on != null) { P.even = !!on; P.refT = 0; P.tick = 0; } return P.even; }, evened: () => { P.stats.even++; }, hold, end, set, tellScale, worker: null,
+      // WS-836 (ROOM, Perf Lead 29 Dec): the frame's work as STEADY-20 averages it (ms, 0 before the first frame) and the picture's length at the cap of the moment (ms) - render_world's fill reads the room left
+      workAvg: () => ST.work, frameMs: () => { const c = (ST.cap && P.mode === 30) ? ST.cap : capOf(); return c ? 1000 / c : 1000 / 60; },
       steady: on => { ST.on = !!on; if (!ST.on) { ST.cap = 0; ST.win = []; ST.trial = null; ST.tries = 0; P.due = 0; } return ST.on; },   // STEADY-20: the menu's row
       recent: () => (P.legacy ? null : P.hist.slice()),   // the RENDERED frames' intervals (ms), for the menu's readout - freezes included (G620)
       freezes: () => ({ n: P.frz.n, maxMs: P.frz.maxMs, agoS: P.frz.n ? (performance.now() - P.frz.lastT) / 1000 : null, away: P.frz.away }),   // G620: the stalls of 250 ms or more, kept
