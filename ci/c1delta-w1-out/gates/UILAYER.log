@@ -1,0 +1,9 @@
+=== UILAYER ===
+UILAYER: 39 ok, 0 failed
+GATE UILAYER: PASS
+
+──────── summary ────────
+UILAYER   PASS     1.9 s
+total              1.9 s
+
+BATTERY: PASS

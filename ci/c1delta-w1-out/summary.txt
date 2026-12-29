@@ -1,7 +1,8 @@
-RUNNING c1delta-w1
+DONE ALL PASS c1delta-w1
 JOB c1delta-w1
 HEAD 6b8c3a0cfa31e18ca38a44f8afdfd3545f447477
 node v22.23.5 nproc 4 start 2026-12-29T08:08:56Z
+end 2026-12-29T08:44:04Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,4 +14,10 @@ GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;
 LIVERYFRAME | exit 0 | 40 s | GATE LIVERYFRAME: PASS;
 PAGERIG | exit 0 | 5 s | GATE PAGERIG: PASS;
 SIMWORKER-PAGE | exit 0 | 1032 s | GATE SIMWORKER-PAGE: PASS;
+SPLAT | exit 0 | 4 s | GATE SPLAT: PASS;
+TUTORLOCK | exit 0 | 10 s | GATE TUTORLOCK: PASS;
+UILAYER | exit 0 | 2 s | GATE UILAYER: PASS;
+WINGSMITH | exit 0 | 1 s | GATE WINGSMITH: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
