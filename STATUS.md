@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T12:41:52Z (UTC)
+- updated: 2026-12-29T12:45:41Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: ws846u-1n (alone; PREMISES, PAVEMENT SKIPPED-TIMING)
-- last progress: 2026-12-29T12:41:52Z ws846u-1n starts
+- running: none: HOLDING (ws846u-1n HELD for A0's choice)
+- last progress: 2026-12-29T12:45:41Z ws846-1n DONE ALL PASS; ws846u-1n STOPPED and HELD: its list has 2 timing gates, this worker refuses timing gates and (per A0) may not drop gates locally - A0, choose (1) run here without them, named, or (2) place it elsewhere
 
 ## Queue (in order)
-RUNNING: ws846-1n (6be8aa0e3; PREMISES SKIPPED-TIMING) -> ws846u-1n (1f78b87c3, low priority; PREMISES, PAVEMENT SKIPPED-TIMING) -> then HOLDING (stop at 14:00Z for the release count).
+HOLDING (since 12:5xZ 29 Dec). HELD for A0's choice: ws846u-1n (2 timing gates: PREMISES, PAVEMENT; see DECLINED). Stop at 14:00Z for the release count.
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
@@ -187,6 +187,7 @@ HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 call
 - c1delta-c (* A0 REDS, Brutus-5 candidate 1 delta, part c): DONE 07:37Z 29 Dec on 265a19cb2: COMMITHYGIENE PASS, build 0; 19 of 20 gates PASS; UNIFY FAIL (the C172 HOME>tw_ski 'FAULTS off-strip'; UNIFY was red on earlier runs here too); EXTRA 0 but extra.sh has no command (two comment lines), so nothing was checked -> claude/ci-results-c1delta-c
 - ceilgrid-c1 (* A0 REDS, CEIL-GRID on Brutus-5 candidate 1): DONE 09:09Z 29 Dec on 79c8af4b3: COMMITHYGIENE PASS, build 0; GROUNDCEIL PASS (935 s, no 11e hang), OBSTARM PASS; CONTACT FAIL - the same 7 rows, word for word with the same figures, as on master 4d5ce1961a (contact-master-1); DMGDETERMINISM SKIPPED-BROWSER; EXTRA 0 (28_island.js, 30_solver.js, _groundceil_check.js OK) -> claude/ci-results-ceilgrid-c1
 - deform-clampread-1 (* A0 REDS for Deform, WS-786): DONE 10:28Z 29 Dec on b57d85e37 (~3 min, not ~1 h): build 0, probe 0, DONE, no ERROR line; mosquito_3 boom post 4.176 mm live (ratio 2.365, out of band) vs 3.409 mm cure (1.930, in band), 0 boom members past the clamp either way; Super Petrel live: 42 boom members past omega dt 0.45, free run finite; Super Petrel CURE: free run NaN at frame 0 -> claude/ci-results-deform-clampread-1 (flyDiy/ci/deform-clampread/)
+- ws846-1n (* A0 REDS, airfields WS-846): DONE ALL PASS 12:44Z 29 Dec on 6be8aa0e3: COMMITHYGIENE, PAVEMENT, PATCHWORKER, STRIPINC, ROADLOD, PAVEXACT, HITBOX, PATCHFAR, COMPSTEPS, PROGRAMS PASS; EXTRA 0; PREMISES not run (local edit; A0 objects, placed it elsewhere); PAVEMENT has 2 wall-clock rows (missed by my check; noted) -> claude/ci-results-ws846-1n
 
 ## Notes / declined
 - a0-hp-4 (* A0 Assist, landing job): its list was run line by line. SKIPPED-BROWSER: PHONETAP (page_rig), PRECISE (plane_shot's real garage in Chrome), DMGGLASS (Chromium/Playwright), SOFTGPU (soft_still + Playwright), IMPSHARE (page_rig). SKIPPED-TIMING: BENCHTIME. Reason: this worker's standing rule is node-only, no browser or timing gates. These 6 gates need a browser lane, or the box. The lines are L11 (PHONETAP, PRECISE and DMGGLASS taken out of the --only list), L8 (BENCHTIME taken out), and L24 (SOFTGPU) and L25 (IMPSHARE), each skipped whole.
@@ -286,3 +287,5 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - ceilgrid-c1 DMGDETERMINISM: SKIPPED-BROWSER (playwright Chromium, row 4); GROUNDCEIL OBSTARM CONTACT run
 - ws846-1n PREMISES: SKIPPED-TIMING (rows 6 and 9c judge measured times); the other 9 gates run
 - ws846u-1n PREMISES, PAVEMENT: SKIPPED-TIMING (wall-clock verdict rows); the other 8 gates run
+- A0's 12:4xZ ask 'run every gate in gates.txt as committed, timing rows included; never drop a gate yourself': DECLINED in part - this worker's rules from the user refuse timing gates (any wall-clock limit) and browser gates, and a peer's message cannot change them. Taken from A0 and kept: no more local edits of a job's list. So a job whose list holds a timing or browser gate is now HELD here, not run with gates taken out, until A0 chooses: (1) run it here with those gates not run (named SKIPPED-TIMING / SKIPPED-BROWSER), or (2) place it on a worker that may run them.
+- ws846u-1n (1f78b87c3): HELD (stopped 12:5xZ after COMMITHYGIENE PASS + build, before any gate's verdict; it had started with PREMISES and PAVEMENT taken out) - its list holds PREMISES and PAVEMENT, both with wall-clock verdict rows. A0: (1) or (2) above?
