@@ -49,3 +49,9 @@ leg 2 exact: exit 0, 55 s | leg 2: SEA Petrel (exact) thr 0.33 v0 0 off 35 shore
     f 875 | box 39.3 x 25.8 m | vmax 0.51 | bad 0 | cg 813.85,-0.43,-3827.20 | cells 0 | reads 0 | broken - | 53415 ms
     f 900 | box 39.3 x 25.8 m | vmax 0.61 | bad 0 | cg 813.79,-0.43,-3827.24 | cells 0 | reads 0 | broken - | 54630 ms
     END leg 2 (exact): 900 frames, near -0.001 m, 54630 ms
+leg 3 exact: exit 0, 17 s | leg 3: SEA float Cub (exact) thr 0 v0 3 off 20 shore 495 m, bearing -0.349 (8628 ms) 
+    f 850 | box 194570.6 x 237368.7 m | vmax 69363.40 | bad 0 | cg 202614.28,956920.00,-26529.81 | cells 0 | reads 0 | broken - | 15981 ms
+    f 875 | box 194587.9 x 237407.4 m | vmax 69301.09 | bad 0 | cg 208557.76,985064.15,-27198.76 | cells 0 | reads 0 | broken - | 16142 ms
+    f 900 | box 194599.3 x 237439.1 m | vmax 69249.75 | bad 0 | cg 214501.23,1013206.60,-27867.72 | cells 0 | reads 0 | broken - | 16301 ms
+    END leg 3 (exact): 900 frames, near -138.493 m, 16301 ms
+DONE

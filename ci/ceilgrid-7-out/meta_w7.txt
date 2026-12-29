@@ -1,1 +1,2 @@
 job ceilgrid-7 (* A0 REDS); ref 7d18b2853e39f419513edf67f67f88fd654c699c (claude/ci/ceilgrid-7); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/ceilgrid7/run.sh "$PWD/ci/ceilgrid-7-out" (read first, node only); one lane; WORKER-7 start 2026-12-29T04:18:34Z
+run.sh rc 0 end 2026-12-29T04:51:21Z; HEAD after 7d18b2853e39f419513edf67f67f88fd654c699c; tracked files changed after: 7; OOM kills during 0
