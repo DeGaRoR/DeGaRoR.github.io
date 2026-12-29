@@ -1,3 +1,4 @@
 06:06:15 fresh detached worktree /workspace/wt-c1delta-g HEAD 753ac74b15975c717b6817bafa57f7415c0085aa; out: claude/ci-results-c1delta-g, files under ci/c1delta-g-out/
 06:06:15 cmd from the root: bash ci/c1delta-g/run.sh "$PWD/ci/c1delta-g-out" (read first with gates.txt: COMMITHYGIENE, build never committed, then 21 gates each alone (STEERNEW .. DRYHULL) (run_gates_long copy, uncommitted), extra.sh: syntax --jobs=1, as skipmat-1g's run.sh word for word)
 07:41:22 run.sh exit 0; tracked source changed after (built files aside): 3
+07:41:29 worktree removed
