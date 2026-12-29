@@ -1,0 +1,389 @@
+[run_gates] 0/12 jobs done · running SAILPLANE 30 s, TANKBAYS 30 s
+=== SPAWNSEAT ===
+22 checks, 0 failed
+GATE SPAWNSEAT: PASS
+=== SAILPLANE ===
+A. THE CATEGORY
+  ok   A the row writes the key: normal undefined, strong "sailplane", very light "light"
+  ok   A very light builds lighter than normal
+  ok   A heavier as a sailplane: the wing 40.6 -> 47.3 kg, the fuselage 27.3 -> 30.5, the gear 16.7 -> 16.8 (Nz not on the gear)
+  ok   A the four constructions: normal 3.8, very light 3.0, strong (sailplanes) 5.3, aerobatic 6.0 - the row's order
+  ok   A an unknown category: no key
+  ok   A the certificate flies the category: genCertify's limit genCertLim, the record's ultimate genCertUlt
+B. THE AIRBRAKES
+  ok   B the clamp: {"z0":0.88,"z1":0.92,"h":0.35} (a span of at least 4 %, the plate's height capped)
+  ok   B the strips: 4 carry the brake (0.38 0.77 0.38 0.77), no other strip a key
+  ok   B the boxes 3.4 kg, their own line
+  ok   B the handle only on a build with brakes
+  ok   B full out at 28 m/s: the drag 199.4 -> 588.3 N, the L/D 24.5 -> 8.2
+  ok   B the plates drawn, each sliding up (0.16, 0.16 m)
+  ok   B the blue handle in the cockpit, on the airbrake
+  ok   B the input: 8 out, 7 in (the brackets are the radio's), written only where the handle is
+C. THE LS4-ALIKE
+  ok   C the card: engineless, NACA 2415, sailplane, the tow release cg, airbrakes
+  ok   C 170 L in the wings (wingRoot 140, wingPanel 30), dumped in 3.4 min
+  ok   C 30 s at 300 m with the valve open: finite true, the water 170.0 -> 145.0 kg
+GATE SAILPLANE: PASS
+[stderr]
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+panel: TypeError: cv.getContext is not a function
+    at Object.build (_cage_panel.js:2323:19)
+    at PAGE.post (_cage_crew.js:3955:37)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_panel.js:632:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+    at PAGE.post (_cage_cowl.js:1512:17)
+    at runLayer (_cage_chain.js:134:23)
+    at stubs.<computed>.stubs.<computed> (_cage_chain.js:119:73)
+[run_gates] 4/12 jobs done · running MAPBAKE 12 s, MIRROWN 0 s
+[run_gates] 6/12 jobs done · running MAPBAKE 42 s, LAWN 7 s
+=== MAPBAKE ===
+THE BYTES
+  ok   the picture re-bakes byte for byte (718140 B, media/map/jolene_map.eaf22f75.png)
+  ok   the projection re-bakes byte for byte (media/map/jolene_proj.fcdef9f7.json)
+  ok   map_pack.js names the picture by its content hash (eaf22f75)
+  ok   map_pack.js is the projection, field for field
+THE RUNWAYS
+  ok   no runway-coloured pixel outside every footprint (0 stray of 12100)
+  ok   every pixel inside a footprint is drawn as a runway (0 holes)
+  ok   w2 (Jolene AFB 02/20, 1757.8 x 15 m concrete, hdg 114.1 deg): 333 px for 183.1 px of true area
+  ok   xw_rough (Jolene AFB 02R/20L, 1000 x 18 m gravel, hdg 114.1 deg): 214 px for 125.0 px of true area
+  ok   HOME (Jolene AFB 13/31, 2325 x 45 m concrete, hdg 41.0 deg): 926 px for 726.6 px of true area
+  ok   w3 (Fishing Village Strip, 542.9 x 18 m gravel, hdg 165.0 deg): 114 px for 67.9 px of true area
+  ok   SEA (Greywater Dock, 1500 x 200 m water, hdg -136.0 deg): 2224 px for 2083.3 px of true area
+  ok   mk_sea (Cedar Harbour Seaplane Base, 1500 x 200 m water, hdg -47.0 deg): 2228 px for 2083.3 px of true area
+  ok   mn_strip (Copperhead Mine Street, 250 x 18 m gravel, hdg -95.0 deg): 56 px for 31.3 px of true area
+  ok   nv_strip (East Point Clearing, 150 x 6 m grass, hdg 105.0 deg): 21 px for 6.3 px of true area
+  ok   tw_ski (Skyline Altiport, 333.7 x 6 m grass, hdg -59.1 deg): 44 px for 13.9 px of true area
+  ok   w5 (Cannery Runway, 310 x 17 m gravel, hdg -162.0 deg): 67 px for 36.6 px of true area
+  ok   w6 (Old Community Runway, 294.4 x 14 m gravel, hdg -179.0 deg): 60 px for 28.6 px of true area
+  ok   w7 (New Community Runway, 1020 x 5 m dirt, hdg 168.0 deg): 122 px for 35.4 px of true area
+  ok   w4 (Mountainside Strip, 216.4 x 8 m gravel, hdg -131.2 deg): 33 px for 12.0 px of true area
+  ok   w8 (Hiking Strip, 390.3 x 15 m dirt, hdg 45.7 deg): 70 px for 40.7 px of true area
+  ok   w1 (Cabin Strip, 383.3 x 18 m gravel, hdg 66.0 deg): 84 px for 47.9 px of true area
+  ok   cb_sea (Cabin Lake, 1383.5 x 150 m water, hdg 71.3 deg): 1573 px for 1441.1 px of true area
+  ok   mt_strip (Ardent Altiport, 210 x 12 m snow, hdg -180.0 deg): 36 px for 17.5 px of true area
+  ok   w9 (Cove Land, 1565.8 x 25 m gravel, hdg -155.6 deg): 402 px for 271.8 px of true area
+  ok   w10 (Cove Sea, 2150 x 24 m water, hdg -139.1 deg): 540 px for 358.3 px of true area
+  ok   w11 (Cabin Lake Meadow, 235.2 x 7 m grass, hdg 82.4 deg): 33 px for 11.4 px of true area
+  ok   w12 (The Ridge, 323.8 x 15 m grass, hdg -89.7 deg): 66 px for 33.7 px of true area
+  ok   w13 (Bear Hilltop, 344.2 x 24 m grass, hdg -46.4 deg): 89 px for 57.4 px of true area
+  ok   w14 (Forest Air Club, 1628.9 x 24 m asphalt, hdg -14.6 deg): 409 px for 271.5 px of true area
+  ok   w15 (Plateau Wild Strip, 746.1 x 42.5 m grass, hdg -10.6 deg): 288 px for 220.2 px of true area
+  ok   w16 (Top of the World Strip, 176.4 x 5 m grass, hdg 64.5 deg): 24 px for 6.1 px of true area
+  ok   w17 (Barely A Strip, 216.6 x 5 m grass, hdg -145.4 deg): 28 px for 7.5 px of true area
+  ok   w18 (Sand Bar, 150.8 x 5 m sand, hdg -54.0 deg): 19 px for 5.2 px of true area
+  ok   w19 (High Lake, 1036.2 x 24 m water, hdg -57.2 deg): 263 px for 172.7 px of true area
+  ok   w20 (Pacific Airfield, 1334.7 x 30 m asphalt, hdg -120.5 deg): 394 px for 278.1 px of true area
+  ok   w21 (Pacific Airfield Gravel, 1001.7 x 40 m sand, hdg -120.5 deg): 367 px for 278.3 px of true area
+  ok   w22 (Long Lake, 2126.7 x 60 m water, hdg -10.7 deg): 1071 px for 886.1 px of true area
+  ok   w23 (Glider Field, 377.8 x 5 m grass, hdg 96.6 deg): 45 px for 13.1 px of true area
+  ok   w24 (Deer's Bar, 247.5 x 5 m grass, hdg -1.0 deg): 21 px for 8.6 px of true area
+  ok   the 33 runways are in the projection (w2, xw_rough, HOME, w3, SEA, mk_sea, mn_strip, nv_strip, tw_ski, w5, w6, w7, w4, w8, w1, cb_sea, mt_strip, w9, w10, w11, w12, w13, w14, w15, w16, w17, w18, w19, w20, w21, w22, w23, w24)
+THE BUDGET
+  ok   the picture 701 KB <= 2048 KB
+  ok   the projection 129.0 KB <= 130 KB
+  ok   phone-safe: 2167 x 2834 px, 23.4 MB decoded
+  ok   media/map/ holds the three files the pack names (jolene_art.1b6f317e.jpg, jolene_map.eaf22f75.png, jolene_proj.fcdef9f7.json)
+THE PROJECTION
+  ok   every aerodrome and plot is on the picture
+  ok   the frame is the picture (12 m/px)
+  ok   the frame states its rule: px = (x - x0) / mpp, py = (z - z0) / mpp; north up (-z is north); the grid labels are km from the world origin (north positive)
+THE PAINTING (the screen's picture: the user's AI map)
+  ok   the shipped painting is the committed source's bytes (futureDesigns/game/map-mock/map_ai2.jpg -> media/map/jolene_art.1b6f317e.jpg)
+  ok   named by its content hash (1b6f317e, 936836 B)
+  ok   its frame is the projection's exactly: 2167 x 2834 px = 2167 x 2834 at 12 m/px from (-11000, -27000)
+  ok   its budget: 915 KB <= 2048 KB, 23.4 MB decoded
+  ok   the sea at its edge for the seamless backdrop: #004279
+  ok   the wildlife hotspots are the record's 22 animal objects (positions, counts), labelled by the animal registry, all on the picture
+  ok   the places of interest are the record's sites (+ the summit): Cedar Harbour, the mine, the lodge, the cannery, Mount Ardent
+THE INFRASTRUCTURE (G2435: the roads, zones, houses, site footprints, the tramway the screen draws)
+  ok   every road of the record is drawn (138 of 138, in the record's order)
+  ok   each road's class (paved / gravel / track), width and main flag are the record's
+  ok   every road's 3 zoom bands are integer px polylines
+  ok   every road point (the record's, smoothed as compose smooths it) within 1 px of the formula on its finest band: worst 0.65 px
+  ok   each coarser band within its tolerance (+ the rounding): 3.01 <= 3.71, 0.99 <= 1.71, 0.65 <= 0.96 px
+  ok   every settlement zone of the record is drawn (16: 9 residential, 1 commercial, 2 industrial, 2 harbour, 2 park; forest / clear skipped)
+  ok   every zone vertex within 1 px of the formula: worst 0.71 px
+  ok   a house per plot compose sows (427 of 427: the town kit's and the village's), integers
+  ok   every house within 1 px of its plot's centre: worst 0.69 px
+  ok   every site item's footprint is drawn (195 of 195, 1 mill, 3 cannery, 2 town hall, 1 tram base station, 8 trestle pier)
+  ok   every footprint's centre within 1 px of the formula: worst 0.70 px
+  ok   every link of the record is drawn (tw_l_tram: cable tw_s_valley -> tw_s_summit, 1784 m, 2 lines)
+  ok   the cable's ends and its two stations within 1 px of the formula: worst 0.52 px
+  ok   the labels: the village, Cedar Harbour (for mk_hall), the mill, the cannery (for mk_mw_cannery), Skyline Tramway
+  ok   its budget: 99.4 KB raw <= 100 KB, 27.1 KB gzipped <= 27.5 KB (sha8 da0069d2)
+  ok   deterministic: the committed infra is the re-bake's, field for field
+SELFTEST (each must go red)
+  ok   red: a runway moved 60 m in the projection
+  ok   red: a runway turned 5 deg
+  ok   red: a byte flipped in the picture
+  ok   red: a picture over the budget
+  ok   red: a painting off the frame (a 2166 px wide JPEG)
+  ok   red: a road nudged 2 px
+  ok   red: a road dropped
+  ok   red: a zone vertex moved 3 px
+  ok   red: a house dropped
+  ok   red: the tram's top station 2 px off
+(44.0 s)
+GATE MAPBAKE: PASS
+[run_gates] 7/12 jobs done · running LAWN 37 s, LIVERY 27 s
+=== LAWN ===
+GATE LAWN
+  ok   0 the default: the lawn ON, D (10 cm, 300 / m2 to 20 m: the user 17 Nov "d is best looking"), the tall band 40 cm  ({"on":true,"dens":300,"cutH":0.1,"reach":20,"tallH":0.4})
+  ok   1a the lawn plants grass_plates alone  ({"grass_plates":747464})
+  info the lawn's cells: 194 built, mean 2.3 ms, the slowest 18.2 ms (dens 300, cell 4 m, node)
+  ok   1b none on the wild meadow, none on the runway's kill past its 1 m ramp  (wild 0, kill 0)
+  ok   1c the pavement's edge: the last metre before the kill thins (bilinear, never the nearest node)  (10765 vs 33600 in the next metre)
+  ok   2a the fully mown strip holds dens cards / m2 (dens 300)  (300.0 / m2 over 1980 m2)
+  ok   2b the band's soft edge is thinner (cut 0.25-0.75)  (146.4 / m2)
+  ok   3a the lawn stands at cutH (0.1 m), no 30 cm floor  (mean 0.102 m over 653958)
+  ok   4a with the lawn on, no reed tuft on the fully cut ground  (0)
+  ok   4b the wild meadow's tufts are the same point for point, lawn on or off  (78212 vs 78212)
+  ok   5 the lawn off: no tuft and no card on the cut ground by default; with mownK 0.1 the field's tufts are there, the wild meadow the same  (0 tufts, 0 cards; mownK 0.1: 4101 tufts)
+  ok   7 lawnAt: dens on the mown strip, 0 on the wild and the kill  ({"mown":300,"wild":0,"kill":0})
+  ok   3b the tall band beside a soft strip stays the field's tufts (tallCards 0: 40 cm cards read as dark blocks, 17 Nov)  (0 cards in the band, 37342 tufts)
+  ok   3b2 tallCards 1: cards at tallH (0.4 m) and no tuft there  (0.418)
+  ok   3c a grass strip's surface stands at stripH (0.06 m) with stripDens 1  (0.061)
+  ok   3d WS-119 a grass strip's running surface grows nothing by default (stripDens 0, lawn and field; the lawn on or off) - with stripDens 1 its cards as before  (0 plants on the surface by default, 604801 cards with stripDens 1)
+  ok   6 the tiers nest: every card a far tier keeps, the whole stream keeps  (623011 of 747464)
+  ok   9 no card in drawn water across the mown strip (the dry metres either side keep theirs)  (wet 0, dry 54000)
+  ok   8 off (the GRAPHICS row): no card  (0)
+  ok   10a auto: dense on ultra, off on every other preset (the user 8-9 Dec: an advanced option; ultra takes it)
+  ok   10b the rungs: D 300 / 10 cm / 20 m, B 150 / 8 cm / 40 m, the phone nearer than D, off  ({"D":{"off":false,"dens":300,"cutH":0.1,"reach":20,"near":6,"cell":4,"block":8,"lean":1},"B":{"off":false,"dens":150,"cutH":0.08,"reach":40,"near":10,"cell":8,"block":4,"lean":1},"phone":{"off":false,"dens":300,"cutH":0.1,"reach":12,"near":4,"cell":4,"block":8,"lean":1}})
+  ok   10c the row is free with 'auto' its default (the desktop presets as train 31 shipped them)
+  ok   11a the crash clears the near grass and the lawn inside its marks, and not one plant outside (the swept band keeps its grass)  (251 tufts and 5868 cards cut, 169287 and 741596 left, 6.81 ms (the near grass 1.90, the lawn 4.91))
+  ok   11b a second event of the crash adds its marks; nothing already standing is planted again  (160 more tufts cut)
+  ok   11c grass planted after the crash leaves the torn ground bare
+  ok   11d the reset gives back the same grass  (169538 and 747464)
+  ok   11e the page cuts the plants, the near grass and the lawn at a crash, and gives all three back on reset
+GATE LAWN: PASS
+=== LIVERY ===
+301 checks: A -> B and back, the boot, the pool key (11 dials both ways), the source, the struts on every build
+GATE LIVERY: PASS
+=== FITMANUAL ===
+ok   the Cub builds clean through the layers  [0 errors]
+  ok   the access layer publishes its auto sites (CAGE_ACCESS.auto)
+  ok   1 reset to auto (every hand row null) places every fitting exactly as no row does  [14 placed]
+  ok   1 the save of a build nobody placed by hand carries no hand row (old files byte-identical)  []
+  ok   4 the Cub's step (the table does not fit one: sill under 0.62 m) is not drawn while nobody placed it
+  ok   2 fuelCap is placed by hand  [1 sites]
+  ok   2 fuelCap (centre) stands on the skin  [0.00 mm]
+  ok   2 fuelCap (centre) stands at the asked fore/aft  [asked -0.450 m, got -0.4500]
+  ok   2 doorHandle is placed by hand  [2 sites]
+  ok   2 doorHandle (star) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (star) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (star) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 doorHandle (port) stands on the skin  [0.00 mm]
+  ok   2 doorHandle (port) stands at the asked fore/aft  [asked 0.930 m, got 0.9300]
+  ok   2 doorHandle (port) stands at the asked height  [asked 56 %, got 56.00 %]
+  ok   2 step is placed by hand  [2 sites]
+  ok   2 step (star) stands on the skin  [0.00 mm]
+  ok   2 step (star) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (star) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   2 step (port) stands on the skin  [0.00 mm]
+  ok   2 step (port) stands at the asked fore/aft  [asked 1.300 m, got 1.3000]
+  ok   2 step (port) stands at the asked height  [asked 6 %, got 6.00 %]
+  ok   4 placed by hand, the Cub's step is fitted (drawn, and in the layer's rows)
+  ok   2 nothing unplaced with the hand rows set  []
+  ok   3 no snap: the step asked 10 mm further aft moves 10 mm  [10.09 mm]
+  ok   5 the placement group is in the normal panel (not expert)
+  ok   5 every fitting (but the cowl's oil door) has its fore/aft and height rows  []
+  ok   5 no placement row is expert-only
+  ok   5 a row follows its auto site (what unticking writes)  [follow 0.8989 auto 0.8989]
+  ok   6 every fitting (but the cowl's oil door) has its across row  []
+  ok   6 the C172's nav aerial is a centreline fitting, its auto across 0  [{"kind":"spine","z":2.209,"h":null,"x":0}]
+  ok   6 the C172 draws one nav aerial  [1 sites]
+  ok   6 across 0 places every fitting exactly as no row does
+  ok   6 asked 0.1 m across, the nav aerial is placed
+  ok   6 asked 0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked 0.1 m across, it stands there  [got 0.1000 m]
+  ok   6 asked 0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked -0.1 m across, the nav aerial is placed
+  ok   6 asked -0.1 m across, it stands on the skin  [0.00 mm]
+  ok   6 asked -0.1 m across, it stands there  [got -0.1000 m]
+  ok   6 asked -0.1 m across, it keeps its station  [station 1.91, got 1.9100]
+  ok   6 asked 0.60 m across (past the section), it clamps on the skin within the half-width  [x 0.508 m, half-width 0.509, off skin 0.00 mm]
+  (22.5 s; the Cub's auto sites: fuelCap {"kind":"spine","z":-0.364,"h":null,"x":0}, doorHandle {"kind":"flank","z":0.8989,"h":55.0968}, step {"kind":"flank","z":0.9906,"h":22.3026})
+42 checks
+GATE FITMANUAL: PASS
+=== DESIGN ===
+RETRACT-LAB: node true, a page true, ?retract=lab true, dev true
+  PRODUCT: 481 files of the game read, 0 naming an archetype
+  61 rows, 313 options (0 declared with reasons), 34 archetypes (32 live)
+GATE DESIGN: PASS
+=== ZONES ===
+the island record: 88 zones (52 car_park, 33 plane_park, 3 hangar_spawn)
+  selftest red   an unknown type (1 zone a15: type is car_park | plane_park | pax | freight | fuel | hangar_spawn)
+  selftest red   a hangar spawn that lost its hangar (1 zone zh_HOME: a hangar spawn names its hangar (`zone.hangar`: a runway plot or a hangar )
+  selftest red   two car parks one name (1 zone zt_d: the name "Bayside general store" is a15's already (one car_park a name))
+  selftest red   a zone without a name (1 zone a15 (car_park) has no name: the menus would list it nameless)
+  selftest red   a field without its plane park (2 runway w20: its plane_park is named "Pacific Airfield Gravel", the menus say "Pacific Ai)
+  selftest red   a car place without its car park (2 car site mk_coffee: no car_park within 150 m)
+  selftest red   a legacy lot (1 lot zt_l is a parking lot without a zone (give it props.zone { type }))
+  selftest red   a cook hash that reads the zones (3 the cooks' record hash reads a zone (recordForCook(record) != the record without its zon)
+  selftest red   the editor without its tool (4 the AREAS tab offers no parkzone tool)
+  selftest red   a zone in no menu group (1 zone a15 (car_park) is in no menu group (props.zone.cat: airfield, town, harbour, utilit)
+  selftest red   a hangar spawn at a plot nobody holds (1 spawn zt_w3 is at w3, not one of the game's three hangars (HOME, w1, HOME.2))
+  selftest red   a strip without its taxi path (2 runway w6 (Old Community Runway) has no taxi path (taxiOut) from its stand)
+  selftest red   a strip without its stand (2 runway w6 (Old Community Runway) has no stand: no park a plane taxis from)
+  selftest red   a spot of no known kind (1 zone a15: a spot is for car | plane, not "boat")
+  selftest red   a spot with a field it has no use for (1 zone a15: a spot has no field `car` (x, z, yaw, kind))
+  selftest red   a STANDLESS strip given a stand back (2 runway w7 is STANDLESS (the user's row of ten tyres (o147-o160), 4.4 m off the centr...))
+the editor round trip: placed a70 (moved, r 14 m, 2 spots), moved zc_w2 with its spot, deleted zc_xw_rough; shipped as 3 ops (del areas zc_xw_rough, set areas a70, set areas zc_w2)
+the built game: 88 zones (record 88; the composed record's own areas 0, the overlay's 258)
+
+GATE ZONES: PASS
+=== ROCKS ===
+ok   the tree pack has its rocks (rocks, coast_land_rocks_02, coast_land_rocks_03, coast_land_rocks_04, coast_rocks_05, sand_rocks_small_01, coast_rocks_03)  (19 subjects)
+1 THE RECORD
+  ok   a record of placed rocks has no issue  ()
+  ok   a rock without sink or lean composes as before (sink 0, no tilt key)  ({"x":10,"z":5,"key":"coast_rocks_05|coast_rocks_05","size":1.2,"yaw":0.5,"sink":0,"h":12,"id":"o1","placed":true,"y":2.1})
+  ok   its sink reaches the composed record  (0.25)
+  ok   its lean reaches the composed record  ([0.2,-0.1])
+  ok   a tree record is untouched
+  ok   issues() refuses a wild lean and a negative sink  (tree o2: sink is 0 to 3 (x its size) / tree o3: tilt is [rx, rz] in radians, each within 0.6)
+  ok   the save round-trips every rock byte for byte (envelope -> unwrap)
+2 THE SCATTER
+  ok   PG.rockScatter exists
+  ok   twelve records, the same twice (seeded by the rock's id)
+  ok   every one within 10 m, the base's rock, 0.6-1.3 x its size  (farthest 9.61 m)
+  ok   a mixed scatter draws its pool's rocks  (7 kinds)
+  ok   the scattered record has no issue  ()
+3 THE DRAW
+  ok   PG.treeCellsOf exists (render_premises treeCells' grouping)
+  ok   25 boulders + a slab in one 64 m cell: ONE list a kind (one InstancedMesh a rung part each)  (1 cell(s), 2 kind(s))
+  ok   the leaning ones carry their lean into the instance list
+  ok   the page's cells ARE that grouping, the lean turned after the yaw
+4 THE HIT
+  ok   TREE_HITS.lyingTilt exists
+  ok   unleant: lying's chain to the bit
+  ok   leaning 0.3 rad: the same chain, its top lifted 0.89 m
+  ok   the chain holds the rock's middle, not the air over it nor the ground beside it  (footprint 6.01 m, top 1.78 m)
+  ok   without the rock the aeroplane taxies past its spot  (CG reaches x -60.0)
+  ok   with the rock it is stopped by it (or breaks on it): the solver meets a placed rock  (CG reaches x -43.1, 5 members broken, 25448 yielded)
+5 THE EDITOR
+  ok   the OBJECTS section has a rock tool, its keys (treeList('rock')) and its palette select
+  ok   the inspector: rock, size, turn, sink, lean, scatter n in r
+  ok   the page's hit chain for a placed rock takes its lean
+GATE ROCKS: PASS
+[run_gates] 11/12 jobs done · running KITHOST 6 s
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (30.4 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 568 ms
+  64/64 checks, 32.1 s
+GATE KITHOST: PASS
+=== MIRROWN ===
+PASS the switches are off unless the page asks for them (own,dots for no query | ?mirown=1 | ?mirdots=1 | both 0): false,false | true,false | true,true | false,false
+PASS in parts, the same flights: 14426 such frames, 0 missed, 0 old, 0 wasted, 0 cuts without one; the plane on the water at most 5.0 cm behind
+PASS the same mirror: 14426 frames with a body in view and within reach, 0 without this frame's capture at the stock weight and plane
+PASS without the switch, the same flights: 14426 such frames, 0 missed
+PASS no old picture: 0 frames show a capture older than the hold (without the switch 1231: the last one stays bound)
+PASS no waste: 4219 frames with only water out of reach in view, or none: 0 captures (without the switch 3026)
+PASS a camera cut: 108, 0 without a capture at once at the full weight
+PASS captures: 22428 without the switch, 16176 with it, of 24000 frames
+PASS the slide from the sea to the pond: 22 captures nobody can read without the switch, 1 with it (the new groups' answers on their way); then the pond's own at weight 1
+PASS the groups: every lake's triangles once, the pond and the mere (2.55 m over it) in the first, the tarn in the other; one material
+PASS the control: a reach of 2 m misses 2975 frames
+PASS render_world tells the sea and the lakes apart, and hands the lakes over in the order of their quads
+PASS the shader's reach is still 3 m
+PASS 4160 x 1271, the grid 1 in 5287, slant 3268: HOME's dots, 100 s from over the pond on: the mirror goes once and stays away, 62 captures past the first 40 frames (71 expected of the rule; without the switch 2960)
+PASS 4160 x 1271: a lake of 1 % of the picture comes into view: whole after 12 frames, then captured every frame (282 of 282)
+PASS 4160 x 1271: a lake right across the picture, 4 pixels high: whole after 12 frames, then captured every frame (210 of 210)
+PASS 4160 x 1271: a strip of water 3 pixels wide from top to bottom: whole after 22 frames
+PASS 4160 x 1271: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: [[529,1,"2"],[1057,4,"75"],[2115,0,"100"],[4230,0,"100"],[8460,0,"100"],[15862,0,"100"]]
+PASS 4160 x 1271: every change is a dissolve: the weight's largest step 0.133 a frame
+PASS 1920 x 1080, the grid 1 in 2074, slant 1283: HOME's dots, 100 s from over the pond on: the mirror goes once and stays away, 50 captures past the first 40 frames (71 expected of the rule; without the switch 2960)
+PASS 1920 x 1080: a lake of 1 % of the picture comes into view: whole after 11 frames, then captured every frame (282 of 282)
+PASS 1920 x 1080: a lake right across the picture, 4 pixels high: whole after 11 frames, then captured every frame (210 of 210)
+PASS 1920 x 1080: a strip of water 3 pixels wide from top to bottom: whole after 11 frames
+PASS 1920 x 1080: 100 s at one size, [pixels, times the mirror came or went, % of the frames with it]: [[207,1,"4"],[415,4,"80"],[829,0,"100"],[1659,0,"100"],[3318,0,"100"],[6221,0,"100"]]
+PASS 1920 x 1080: every change is a dissolve: the weight's largest step 0.133 a frame
+PASS over the water the switch does nothing: 560 captures of 560 frames
+PASS along a shore, over the water 20 frames of every 40 for 20 s: the mirror stays (0 changes), then goes once (captures from 4 s after the last crossing: 0)
+PASS in a lake's box but on dry land, a few dots in view: frame for frame as with no box at all (76 captures of 560, 0 past the first 5 s; 560 when the box counted as water)
+PASS from there over the lake itself: whole within 20 frames and captured every frame (490 of 490)
+PASS on the bank, 1 % of the picture water: the mirror stays (560 of 560)
+PASS no water in view: the grid is drawn 0 times in 260 frames (with a few dots in view 560 in 560)
+PASS The Pass: 5 of 5 spots along the strip in a lake's box (its water 176 m below), none over water
+PASS every spot over a lake still counts (19796 of 19796); 33363 of the boxes' 55131 spots are dry land and no longer do
+PASS the page hands the answer over (?mirover=0: the box, as before)
+PASS the first capture is whole at once (41 of 41 things)
+PASS a capture in three parts (13 + 13 + 15): each of 41 things drawn once
+PASS the see-through things and the points in the last part, over all that is solid
+PASS the water changes its picture when the capture is whole, never before; every mask given back
+PASS a step of 40 m: whole at once (41)
+PASS ?mirsplit=0: whole every frame (41)
+PASS and in parts again
+PASS a capture's frames by the eye's step: 0.01 m: 5, 0.1 m: 5, 0.5 m: 5, 0.9 m: 3, 1.2 m: 2 (5 at the most)
+GATE MIRROWN: PASS
+=== TANKBAYS ===
+1. THE CORE: four mounted bays, billed where they are
+  ok   1a the mounted bays are appended after the old ones, whose order is untouched  (nose cabin underFloor aftCabin wingRoot wingPanel wing2Root wing2Panel wing2LE strut podAft boom aeroAft aeroNose)
+  ok   1a each is a body bay to the frame, with its mount, its rule and its name
+  ok   1b every bay, the new ones too, has a volume (the outside ones: their rule's room)  (podAft 60 L, boom 40 L, aeroAft 499 L, aeroNose 366 L)
+  ok   1b behind the pod: outside the skin (its room is the rule's), from the pod's aft end  (1.40..2.00 m)
+  ok   1c a tank behind the pod weighs where it sits: 0.3 m aft moves the CG by its kilos (fuel and shell) x 0.3 / M  (CG moved 14.1 mm, 17.5 kg x 0.3 / 372 kg = 14.1 mm; 14.4 kg of fuel on the nodes)
+  ok   1c the burn drains it in place: its fuel on the nodes at its station, and an empty tank moves the CG away from it  (4 fuel nodes, their centre -0.495 m from the CG; empty: CG 20.0 mm)
+2. THE EDITOR: behind the pod, on the rod, in the fairing - placed, judged, drawn, said
+  ok   2a behind the pod is offered on a pod and rod whose aft face is free, the face measured  (face at 2.175 m)
+  ok   2a the 20 L jug finds its place and fits  (clear)
+  ok   2a ...on the centreline, upright (taller than it is deep)  (W 0.319 H 0.375 L 0.206 m)
+  ok   2a ...against the pod's aft face (the cradle reaches it), behind it  (gap 13 mm, station 2.294 m)
+  ok   2a the station written into the vessel IS the drawn one (the ledger bills what is drawn)
+  ok   2a ...and committed to the spec the aeroplane flies  (2.294 / 0.5)
+  ok   2a its cradle is drawn (the tray and the two pads to the face), none of it red
+  ok   3a the clean jug: no scanned map (no grunge), translucent  (maps [], opacity 0.72)
+  ok   3a its owner is declared (GATE PROGRAMS: feature / system / variant)  (aircraft / fuel tanks and batteries / clean plastic jug)
+  ok   3a ...and the fuel inside's own program variant (a plain transparent standard material): no new shader
+  ok   3b the flown aeroplane's door (CAGE_ENERGY.material off the payload's record) rebuilds the same clean jug
+  ok   3b the moulded plastic is kept as it was (its scanned set where the page has it, opaque)  (maps [])
+  ok   2a the flown aeroplane carries the 20 L where the spec put it  (14.40 kg of fuel)
+  ok   2b pushed into the pod it is red, with what it meets  (84 mm into a crew member; not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2b slid away from the face it is red: the cradle has nothing to bolt to  (not against the pod’s aft face: the cradle reaches 150 mm forward and finds nothing to bolt to (slide it forward))
+  ok   2c on the rod: offered as a tank slung under the tube  (2.28..3.83 m)
+  ok   2c ...a cylinder under the rod, its top a clamp's band below it  (22 mm under the rod)
+  ok   2c ...on two clamps round the tube and their hangers
+  ok   2d with the aero aft drawn, behind the pod is not offered, in words  (the aero aft fairing covers the pod’s aft face: put the tank inside the aft fairing)
+  ok   2d ...the aft fairing is  ({"key":"aeroAft","mode":"inside","x0":2.222927451604767,"x1":2.825580109426366,"roomL":113.29274660254512,"face":null})
+  ok   2d a 15 L tank inside the fairing finds its place under the rod  (at 2.39 m, lv 0.25)
+  ok   2e with the pusher on the aft face, behind the pod is not offered, in words  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it)
+  ok   2e a tank left there keeps its bay: drawn nowhere, red with the reason  (the pod’s aft face carries the pusher engine: there is no room for a tank behind it - the tank is kept and weighed at its station but not drawn: move it to another bay)
+  ok   2e ...and the spec keeps it (weighed at its station, the builder's fuel never dropped silently)
+  ok   2e a rod tank behind a pusher: placed where it clears, or red with its reason  (clear at 3.12 m)
+  ok   2d with the taper panels closing the frame behind the pod, its face is not offered, in words  (the taper’s panels close the frame behind the pod: there is no open face to strap a tank to (the taper panels off opens it))
+  ok   2f the pusher disc is measured off its drawn blades  (at 2.77 m, 1.71 m across)
+  ok   2f a tank in the disc is red and says so; one a hand past its tip, or behind its plane, is not  (["in the propeller’s disc (it sweeps 856 mm round its hub; a tank stays a hand clear of it)",null,null])
+GATE TANKBAYS: PASS
+
+──────── summary ────────
+SPAWNSEAT PASS    14.4 s
+SAILPLANE PASS    32.2 s
+MAPBAKE   PASS    44.1 s
+LAWN      PASS    42.8 s
+LIVERY    PASS    29.0 s
+FITMANUAL PASS    22.6 s
+DESIGN    PASS    18.0 s
+ZONES     PASS    10.8 s
+ROCKS     PASS    16.3 s
+KITHOST   PASS    32.2 s
+MIRROWN   PASS    12.4 s
+TANKBAYS  PASS    45.5 s
+total            320.3 s
+wall             176.1 s  (jobs 2)
+
+BATTERY: PASS
