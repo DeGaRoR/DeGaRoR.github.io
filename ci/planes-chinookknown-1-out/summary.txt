@@ -1,1 +1,7 @@
-RUNNING since 2026-12-29T10:10:09Z (WORKER-5)
+RUNNING planes-chinookknown-1
+JOB planes-chinookknown-1
+HEAD f4125885027676acf6f36b1505d35943a2739523
+node v22.23.5 nproc 4 start 2026-12-29T10:12:02Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
