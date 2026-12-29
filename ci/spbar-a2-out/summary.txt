@@ -1,3 +1,6 @@
+DONE spbar-a2 (Brutus-5; 0ad257626e; WORKER-7, one lane; 01:45-02:54Z 29 Dec; 0 OOM kills; HEAD unchanged): ALL PASS - 5 of 5 gates - COMMITHYGIENE (real: merge base 4d5ce1961a, 5 ahead), BOOT, SIMWORKER-PAGE (1119 s), SIMWORKER-FLOAT (491 s), STANDYIELD (2544 s). BUILD exit 0 (never committed).
+
+== run.sh's own summary (word for word):
 DONE ALL PASS spbar-a2
 JOB spbar-a2
 HEAD 0ad257626e63fd74d0d25a9385d748bccb7dc850
