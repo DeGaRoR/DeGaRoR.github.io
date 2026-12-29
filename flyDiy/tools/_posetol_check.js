@@ -33,19 +33,25 @@ if (require('v8').getHeapStatistics().heap_size_limit < 7e9 && !process.env.POSE
 }
 let fails = 0;
 const ok = (c, msg, detail) => { if (!c) fails++; console.log((c ? '  PASS ' : '  FAIL ') + msg + (detail ? '  [' + detail + ']' : '')); };
-const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR;
+const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR, CANVAS_W = 1920, CANVAS_H = 1080;   // (the player's canvas: the page's own window)
 
 // 4 (static): the old path and the forced reasons, read off app.js as written
 { const src = fs.readFileSync(path.join(ROOT, 'src', 'viewer', 'app.js'), 'utf8');
   const fn = name => { const i = src.indexOf('function ' + name + '('); return i < 0 ? '' : src.slice(i, src.indexOf('\n  }\n', i) > 0 ? src.indexOf('\n  }\n', i) : i + 4000); };
   const now = fn('poseTolNow');
   ok(/const POSE_TOL_OFF = typeof window !== 'undefined' && \/\[\?&\]posetol=0/.test(src) && /if \(POSE_TOL_OFF \|\| window\.FLYDIY_POSE_TOL === 0 \|\|/.test(now)
-    && /function poseLinkOnlyOk\(\) \{ return !POSE_TOL_OFF && window\.FLYDIY_POSE_TOL !== 0/.test(src) && /\/\^\(net\|off\|garage\|held\|dmg\)\$\/\.test/.test(src),
+    && /function poseLinkOnlyOk\(\) \{ return !POSE_TOL_OFF && window\.FLYDIY_POSE_TOL !== 0/.test(src) && /\/\^\(net\|off\|garage\|held\|dmg\|cam\)\$\/\.test/.test(src),
     '4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)');
   ok(/held = !!\(userPaused \|\| photoOn\)/.test(now) && /const dmgMoved = dk !== S\.dmgK; S\.dmgK = dk;/.test(now) && now.indexOf('dmgMoved') < now.indexOf('if (POSE_TOL_OFF'),
     '2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit\'s included)');
   ok(/function poseTolX\(\) \{ const k = typeof window !== 'undefined' \? \+window\.FLYDIY_POSE_TOLX : 0; return k > 1 \? k : 1; \}/.test(src),
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
+  // (POSETOL at the player's canvas, 29 Dec: a still or link-only frame stands only while what the last pose kept - each rig's
+  // lag - plus the nodes' move since fits each tolerance NOW; the rows 1 below see it, this holds the source)
+  ok(/const keptOk = nodesIn && poseKeptOk\(errS, tolS\);/.test(src) && /still = same && keptOk && !brkCageOn\(\) && !mustExact;/ && /const mustExact = !!rigWhy && rigWhy !== 'net' && !model\._poseExact;/.test(src) && /linkOnly = !still && structOk && keptOk && /.test(src)
+    && /poseRebase\(K\); return errS <= K\.slack; \}/.test(src) && /K\.slack -= \(1 - Math\.max\(0, f\)\) \* K\.tmax;/.test(src) && /else poseRebase\(model\._poseK\);/.test(src)
+    && /if \(mvR <= tR\) \{ poseTolS\.rigS = \(poseTolS\.rigS \|\| 0\) \+ 1; poseKeepRig\(r, mvR, gainR, tR\); continue; \}/.test(src),
+    '1 WHAT THE LAST POSE KEPT: a still / link-only frame only while each kept lag + the nodes\' move since fits its tolerance now (a closer view, a grown canvas, a lag near its edge: the frame is posed)');
 }
 
 async function open(tag, query, pre) {
@@ -59,7 +65,12 @@ async function open(tag, query, pre) {
   await P.until(tripDone, 900000);
   const FP = W.FLIGHT_PROBE; for (let i = 0; i < 600 && !(FP.sim() && !FP.over()); i++) await P.frames(1);
   for (let i = 0; i < 20; i++) await P.frames(1);
-  console.log('  (' + tag + ' page live: ' + !!(FP.sim() && !FP.over()) + ')');
+  // THE PLAYER'S CANVAS (REDS 29 Dec): the node page's canvas reports its own height as its layout height (tools/_page_dom.js),
+  // so the game's resize kept the browser's default 300 x 150 - every pixel here (the game's POSE_TOL and this gate alike) was
+  // 7x the player's. In play the canvas fills the window at full render scale (retro included): the page's own window, 1920 x
+  // 1080 at devicePixelRatio 1, is given to both pages here - the renderer, the canvas and the camera's aspect
+  const R = FP.renderer(), cam = FP.camera(); R.setSize(CANVAS_W, CANVAS_H, false); cam.aspect = CANVAS_W / CANVAS_H; cam.updateProjectionMatrix();
+  console.log('  (' + tag + ' page live: ' + !!(FP.sim() && !FP.over()) + '; canvas ' + R.domElement.width + ' x ' + R.domElement.height + ')');
   return P;
 }
 
@@ -76,7 +87,7 @@ async function open(tag, query, pre) {
   function frame() {
     T.frames++;
     const sg = FP('game').sim(), sr = FP('ref').sim(); if (sg && sr && sg.p && sr.p) { let g = 0; for (let i = 0; i < sg.p.length; i++) g = Math.max(g, Math.abs(sg.p[i] - sr.p[i])); T.nodeGap = Math.max(T.nodeGap, g); }
-    const S = W('game').POSE_TOL.S, asked = S.frames !== T.lastF; T.lastF = S.frames; const why = asked ? String(S.why || '?') : 'not asked', forced = /^(dmg|held|net|off|garage|not asked)$/.test(why);
+    const S = W('game').POSE_TOL.S, asked = S.frames !== T.lastF; T.lastF = S.frames; const why = asked ? String(S.why || '?') : 'not asked', forced = /^(dmg|held|net|off|garage|cam|not asked)$/.test(why);
     const cam = FP('game').camera(), h = FP('game').renderer().domElement.height || 0, rad = cam.fov * Math.PI / 180;
     const MG = meshes('game'), MR = meshes('ref'), neg = T.phase === 'negative', R = row(T.phase); R.n++; R.why[why] = (R.why[why] || 0) + 1;
     if (MG.length !== MR.length) { R.shape = (R.shape || 0) + 1; return; }
@@ -128,6 +139,8 @@ async function open(tag, query, pre) {
 
   console.log('  (frames ' + T.frames + '; the game page kept ' + seen.skipped + ' frames and ' + seen.rigS + ' rigs; damage moved on ' + dmgN + ' frames; structural ' + JSON.stringify(st && { damaged: st.damaged, broken: st.broken }) + ')');
   for (const [ph, R] of Object.entries(T.rows)) console.log('  (' + ph + ': ' + R.n + ' frames, largest gap ' + (R.maxM * 1000).toFixed(3) + ' mm / ' + R.maxPx.toFixed(3) + ' px past the floors; forced ' + R.forced + ' (largest ' + (R.forcedMaxM * 1000).toFixed(3) + ' mm); why ' + JSON.stringify(R.why) + '; negative ' + R.negOver + ' over, ' + R.negMaxPx.toFixed(2) + ' px)');
+  { const hg = FP('game').renderer().domElement.height, hr = FP('ref').renderer().domElement.height;
+    ok(hg === CANVAS_H && hr === CANVAS_H, '  the player\'s canvas: both pages draw ' + CANVAS_W + ' x ' + CANVAS_H + ' at the end (every px here is the player\'s, not the default 150)', 'game ' + hg + ', reference ' + hr); }
   ok(T.nodeGap === 0, '  the pages fly the same: their nodes agree to the bit every frame', 'largest node gap ' + T.nodeGap);
   ok(seen.skipped > 0 && seen.rigS > 0, 'SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)', 'kept ' + seen.skipped + ' frames, ' + seen.rigS + ' rigs');
   for (const ph of ['taxi', 'cockpit', 'back to orbit', 'hard landing']) { const R = T.rows[ph] || {}; ok(R.n > 0 && !R.over && !R.shape, '1 ' + ph + ': every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)', R.overW ? JSON.stringify(R.overW) : (R.n || 0) + ' frames, ' + ((R.maxPx || 0).toFixed(3)) + ' px'); }
