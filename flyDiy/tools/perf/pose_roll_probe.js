@@ -40,19 +40,21 @@
 // and the owners: every flagged attribute named by its holder (model.<key>[i].posAttr and kin, else its mesh), PER SEGMENT
 // (park, stand, roll slow, roll moving). Medians AND means (a few full rewrites hide under a median), sums; JSON per run in --out.
 //
-// Usage: node tools/perf/pose_roll_probe.js --n 1,50,128,12 [--at home,w7] [--park 120] [--settle 60] [--stand 40] [--roll 300]
-//        [--out DIR] [--query q]   (--n: plane list numbers, builds/lists/plane_lists.json; --file path for a card not on the list)
+// Usage: node tools/perf/pose_roll_probe.js --n 1,50,128,12 [--at home,w7] [--by hand,ap] [--park 120] [--settle 60] [--stand 40]
+//        [--roll 300] [--air 150] [--apcap 9000] [--out DIR] [--query q]
+//        (--by ap: the autopilot flies the take-off instead of the probe's roll - segments apTaxi / apRoll / apAir, the tag
+//        gets "-ap"; every roll logs its TRACK and the damage at its end)   (--n: plane list numbers, builds/lists/plane_lists.json; --file path for a card not on the list)
 'use strict';
 const fs = require('fs'), path = require('path');
 const ROOT = path.join(__dirname, '..', '..');
 const argv = process.argv.slice(2);
 const arg = (k, d) => { const a = argv.find(x => x.startsWith('--' + k + '=')); if (a) return a.slice(k.length + 3); const i = argv.indexOf('--' + k); return i >= 0 && argv[i + 1] !== undefined && !argv[i + 1].startsWith('--') ? argv[i + 1] : d; };
-const OUT = arg('out', path.join(ROOT, '..', '..', '_tmp_pose_roll')), PARK = +arg('park', 120), SETTLE = +arg('settle', 60), STAND = +arg('stand', 40), ROLL = +arg('roll', 300), QUERY = arg('query', '');
+const OUT = arg('out', path.join(ROOT, '..', '..', '_tmp_pose_roll')), PARK = +arg('park', 120), SETTLE = +arg('settle', 60), STAND = +arg('stand', 40), ROLL = +arg('roll', 300), QUERY = arg('query', ''), APCAP = +arg('apcap', 9000), AIR = +arg('air', 150);
 const qtl = (a, p) => { if (!a.length) return 0; const s = a.slice().sort((x, y) => x - y); return s[Math.min(s.length - 1, Math.floor(p * s.length))]; };
 const med = a => qtl(a, 0.5);
 const sum = a => a.reduce((x, y) => x + y, 0);
 const mean = a => a.length ? sum(a) / a.length : 0;
-const SEGS = ['park0', 'park30', 'park60', 'stand', 'slow', 'moving'];
+const SEGS = ['park0', 'park30', 'park60', 'stand', 'slow', 'moving', 'apTaxi', 'apRoll', 'apAir'];
 
 // ---- the parent: one child per plane and site ----------------------------------------------------------------------------
 if (!process.env.POSEROLL_CHILD) {
@@ -77,14 +79,15 @@ if (!process.env.POSEROLL_CHILD) {
   const planes = [];
   for (const n of String(arg('n', '')).split(',').filter(Boolean)) { const r = rows.find(p => p && String(p.n) === n); if (!r || !r.file) { console.log('no list row ' + n + ' with a file'); continue; } planes.push({ tag: 'n' + n, name: r.name, file: r.file }); }
   if (arg('file', '')) planes.push({ tag: path.basename(arg('file')).replace(/\.json$/, ''), name: arg('file'), file: arg('file') });
-  for (const p of planes) for (const at of ATS) want.push(Object.assign({}, p, { at, tag: p.tag + (at === 'home' ? '' : '-' + at) }));
+  const BYS = String(arg('by', 'hand')).split(',').filter(Boolean);
+  for (const p of planes) for (const at of ATS) for (const by of BYS) want.push(Object.assign({}, p, { at, by, tag: p.tag + (at === 'home' ? '' : '-' + at) + (by === 'hand' ? '' : '-' + by) }));
   if (!want.length) { console.log('usage: --n 1,50,... (plane list numbers) or --file <card> [--at home,w7]'); process.exit(2); }
   const results = [];
   for (const w of want) {
     const t0 = Date.now();
     console.log('== ' + w.tag + ' ' + w.name + ' at ' + w.at + ' (' + w.file + ')');
     const r = require('child_process').spawnSync(process.execPath, ['--max-old-space-size=8192', __filename].concat(argv), { stdio: 'inherit',
-      env: Object.assign({}, process.env, { POSEROLL_CHILD: '1', POSEROLL_FILE: w.file, POSEROLL_TAG: w.tag, POSEROLL_NAME: w.name, POSEROLL_AT: w.at }) });
+      env: Object.assign({}, process.env, { POSEROLL_CHILD: '1', POSEROLL_FILE: w.file, POSEROLL_TAG: w.tag, POSEROLL_NAME: w.name, POSEROLL_AT: w.at, POSEROLL_BY: w.by }) });
     const jf = path.join(OUT, w.tag + '.json');
     const J = fs.existsSync(jf) ? JSON.parse(fs.readFileSync(jf, 'utf8')) : null;
     console.log('   exit ' + r.status + ', ' + ((Date.now() - t0) / 1000).toFixed(0) + ' s');
@@ -106,6 +109,16 @@ if (!process.env.POSEROLL_CHILD) {
         + ' | ' + f2(m.dBody.max) + '/' + f2(m.dFlex.max) + '/' + f2(m.dSlip.max) + ' | ' + f1(s.med.ms) + ' | ' + f2(s.med.defMs) + '/' + f2(s.mean.defMs) + ' (' + f1(s.mean.defN) + ')'
         + ' | ' + f2(s.med.thrSeen) + '/' + f2(s.med.brkSeen)); }
     L.push(w.tag + ' notes: ' + J.verts + ' drawn verts, ' + J.nodes + ' nodes, ' + (J.refs || 0) + ' reference nodes, R ' + f1(J.reach) + ' m, why ' + JSON.stringify(J.why) + ', deform hooked ' + J.deformHooked + ', engines ' + J.engines + ' ' + JSON.stringify((J.engLog || []).map(e => e.at + ': ' + (e.eng ? e.eng.map(x => (x.running ? 'run' : 'stop') + '/' + x.key).join(',') : '?') + (e.v != null ? ' v ' + e.v.toFixed(1) + ' m/s' : '') + (e.thr != null ? ' thr ' + (+e.thr).toFixed(2) + ' brake ' + (+e.brk).toFixed(2) : '') + (e.note ? ' ' + e.note : ''))) + ', at ' + J.at + (J.spawn ? ' (' + JSON.stringify(J.spawn).slice(0, 80) + ')' : ''));
+  }
+  // THE TRACK (poseroll-8): where the roll went and where it first took damage; the members broken; the strip's own fields
+  L.push('');
+  for (const { w, J } of results) {
+    const T = J && J.track; if (!T || !T.length) continue;
+    const fd = T.find(r => r.br > 0 || r.yi > 0 || r.de > 0), e = T[T.length - 1], at = r => (r.ph ? r.ph + ' ' : '') + 't ' + r.t + ' s, v ' + r.v + ' m/s (vy ' + r.vy + '), along ' + r.along + ' m, across ' + r.across + ' m, heading ' + r.dh + ' deg, wheels ' + r.wg + ', breaks/yields/dents ' + r.br + '/' + r.yi + '/' + r.de;
+    L.push('== TRACK ' + w.tag + ' (by ' + J.by + '): ' + T.length + ' pictures. First damage: ' + (fd ? at(fd) : 'none') + '. End: ' + at(e));
+    L.push('   every 30th: ' + T.filter((r, i) => i % 30 === 0 || r === e).map(r => (r.ph ? r.ph + ' ' : '') + 't' + r.t + ' v' + r.v + ' a' + r.along + ' x' + r.across + ' h' + r.dh + ' w' + r.wg + ' d' + r.br + '/' + r.yi + '/' + r.de).join(' | '));
+    if (J.dmg) L.push('   damage: ' + JSON.stringify(J.dmg).slice(0, 900));
+    if (J.aero) L.push('   strip: ' + JSON.stringify(J.aero).slice(0, 400));
   }
   L.push('');
   for (const { w, J } of results) {
@@ -196,7 +209,7 @@ function motion(a, b, refs) {
 
 // ---- the child: one plane at one site --------------------------------------------------------------------------------------
 (async () => {
-  const TAG = process.env.POSEROLL_TAG, FILE = process.env.POSEROLL_FILE, AT = process.env.POSEROLL_AT || 'home';
+  const TAG = process.env.POSEROLL_TAG, FILE = process.env.POSEROLL_FILE, AT = process.env.POSEROLL_AT || 'home', BY = process.env.POSEROLL_BY || 'hand';
   const jf = path.join(OUT, TAG + '.json');
   const fail = e => { fs.writeFileSync(jf, JSON.stringify({ error: String(e && e.stack || e) }, null, 1)); console.log('   ERROR ' + (e && e.stack || e)); process.exit(1); };
   try {
@@ -313,7 +326,7 @@ function motion(a, b, refs) {
     const posS = () => { const S = W.POSE_TOL && W.POSE_TOL.S; return S ? { frames: S.frames, skipped: S.skipped, linkOnly: S.linkOnly, why: S.why, tol: S.tol } : null; };
     const ownSeg = {}; for (const k of SEGS) ownSeg[k] = new Map();
     const why = {};
-    const phase = async (n, setup, segOf) => {
+    const phase = async (n, setup, segOf, trk) => {
       const rows = []; let first = null, prev = nodeSnap(W, sim);
       for (let i = 0; i < n; i++) {
         setup();
@@ -340,6 +353,7 @@ function motion(a, b, refs) {
           texKB: tex / 1024, umKB: um / 1024, norm: F.norm, normV: F.normV, upd: F.upd, updW: F.updW, skel: F.skel, renders: F.renders, dMain, dShadow, asked, kept, link, tolMm: pb ? pb.tol * 1e3 : null,
           move, ms, defMs: Number(C.def.ns) / 1e6, defN: C.def.n, thrSeen: seen.thr, brkSeen: seen.brk,
           body: st.body, flex: st.flex, slip: st.slip, ang: st.ang, ref: st.ref, dBody: dr.body, dFlex: dr.flex, dSlip: dr.slip });
+        if (trk) trk(rows[rows.length - 1]);
       }
       return rows;
     };
@@ -373,8 +387,40 @@ function motion(a, b, refs) {
     }
     engLog.push(Object.assign({ at: 'stand', eng: engState(), note: parkNote }, ctlSeen()));
     const st = await phase(STAND, () => { thrSet(0); }, () => 'stand');
-    const rl = await phase(ROLL, () => { thrSet(1); ctlZero(); }, mv => mv * fps > 1 ? 'moving' : 'slow');
-    engLog.push(Object.assign({ at: 'end of roll', eng: engState(), v: sim.cgVel ? Math.hypot(...sim.cgVel()) : null }, ctlSeen()));
+    // THE TRACK (poseroll-8, A0 30 Dec: the DC-3-alike broke rolling at w7 - what, at what speed, where): every roll picture's
+    // CG against the roll's start along and across its first heading (m), the heading's change (deg), the ground speed, the
+    // wheels on the ground, the damage counters (sim.damage(): breaks, yields, dents) and, under the autopilot, its phase
+    const track = []; let c0 = null, h0 = 0;
+    const hdg = () => { const a = sim.axes(); return Math.atan2(-a[0][0], -a[0][2]); };   // (axes()[0] points aft: the nose is its opposite)
+    const dmgNow = () => { const D = sim.damage ? sim.damage() : null; return D ? { br: D.breaks || 0, yi: D.yields || 0, de: D.dents || 0 } : { br: 0, yi: 0, de: 0 }; };
+    const trk = row => { const c = sim.cgPos(), v = sim.cgVel(); if (!c0) { c0 = c.slice(); h0 = hdg(); }
+      const dx = c[0] - c0[0], dz = c[2] - c0[2], sh = Math.sin(h0), ch = Math.cos(h0);
+      let dh = (hdg() - h0) * 180 / Math.PI; dh = ((dh + 540) % 360) - 180;
+      track.push(Object.assign({ seg: row.seg, ph: BY === 'ap' ? String(FP.ap().phase) : null, t: +(+sim.t).toFixed(2), v: +Math.hypot(v[0], v[2]).toFixed(2), vy: +v[1].toFixed(2),
+        along: +(dx * sh + dz * ch).toFixed(2), across: +(dx * ch - dz * sh).toFixed(2), dh: +dh.toFixed(1), wg: sim.wheelsOnGround ? sim.wheelsOnGround() : null,
+        body: row.body != null ? +row.body.toFixed(2) : null, kept: row.kept }, dmgNow())); };
+    // THE ROLL: --by hand (the probe's own, the controls still: full throttle, no brake, nobody steers) or --by ap (A0 30 Dec: the
+    // real take-off row for WS-771 - the game's autopilot flies its circuit from here, as the player's: taxi, line-up, the
+    // take-off roll and the climb; counted in chunks of 30 pictures until --air pictures airborne or --apcap pictures in all)
+    let rl, apNote = '';
+    if (BY === 'ap') {
+      FP.setManual(false); await P.frames(2);
+      const segAp = () => { const ph = String(FP.ap().phase); return ph === 'ROLL' ? 'apRoll' : /^(LIFTOFF|CLIMB|DEPART|UPWIND|CROSSWIND|DOWNWIND|BASE|FINAL|INBOUND)$/.test(ph) ? 'apAir' : 'apTaxi'; };
+      rl = []; let air = 0;
+      while (rl.length < APCAP && air < AIR) { const chunk = await phase(30, () => {}, segAp, trk); rl = rl.concat(chunk); air += chunk.filter(r => r.seg === 'apAir').length;
+        if (FP.over && FP.over()) { apNote = 'the flight ended (an ending card)'; break; } }
+      apNote = apNote || (air >= AIR ? 'airborne ' + air + ' pictures' : 'cap ' + APCAP + ' pictures, airborne only ' + air);
+    } else rl = await phase(ROLL, () => { thrSet(1); ctlZero(); }, mv => mv * fps > 1 ? 'moving' : 'slow', trk);
+    engLog.push(Object.assign({ at: 'end of roll', eng: engState(), v: sim.cgVel ? Math.hypot(...sim.cgVel()) : null, note: apNote }, ctlSeen()));
+    // the damage at the end: the counters, the first break and yield (member, class, time), the members broken, the strip
+    let dmg = null, aero = null;
+    try { const D = sim.damage ? sim.damage() : null;
+      if (D) { const MB = (def && (def.beams || def.members)) || null;
+        dmg = JSON.parse(JSON.stringify({ breaks: D.breaks, yields: D.yields, dents: D.dents, gPeak: D.gPeak, setMax: D.setMax, primary: D.primary, firstPrimary: D.firstPrimary,
+          firstBreak: D.firstBreak, firstYield: D.firstYield, brokeUp: D.brokeUp, groups: (D.groups || []).slice(0, 20),
+          broken: (D.broken || []).slice(0, 60).map(bi => ({ bi, m: MB && MB[bi] ? JSON.stringify(MB[bi]).slice(0, 160) : null })) })); } } catch (e) { dmg = { error: String(e).slice(0, 200) }; }
+    try { const id = AT === 'home' ? (W.FLYDIY_ROUTE ? W.FLYDIY_ROUTE.get().from : null) : AT, A = id && (FP.world().aerodromes || []).find(a => a.id === id);
+      if (A) { aero = {}; for (const k of Object.keys(A)) { const x = A[k]; if (x == null || typeof x !== 'object' || (Array.isArray(x) && x.length <= 4 && x.every(q => typeof q !== 'object'))) aero[k] = x; } } } catch (e) { aero = { error: String(e).slice(0, 200) }; }
     const pk = pk0.concat(pk30, pk60);
     const all = pk.concat(st, rl), segs = {}; for (const k of SEGS) segs[k] = digest(all.filter(r => r.seg === k));
     // the owners per segment (names for the rest: the mesh in the scene that holds it)
@@ -390,7 +436,7 @@ function motion(a, b, refs) {
     let reach = 0; { const s = nodeSnap(W, sim); for (let i = 0; i < s.n; i++) reach = Math.max(reach, Math.hypot(s.nb[i * 3], s.nb[i * 3 + 1], s.nb[i * 3 + 2])); }
     const out = { tag: TAG, file: FILE, name: process.env.POSEROLL_NAME, at: AT, spawn, verts, nodes: sim.n, refs: refs.size, reach, engines: nE, deformHooked,
       gfx: W.GFX && W.GFX.get ? W.GFX.get('preset') : null, cam: FP.camModeNow ? String(FP.camModeNow()) : null, why,
-      segs, roll: segs.moving, stand: segs.stand, engLog, rows: { park: pk, stand: st, roll: rl }, census, owners };
+      segs, roll: segs.moving, stand: segs.stand, engLog, rows: { park: pk, stand: st, roll: rl }, census, owners, by: BY, track, dmg, aero };
     fs.writeFileSync(jf, JSON.stringify(out, null, 1));
     const line = k => k + ' ' + segs[k].n + ' pics, flag ' + segs[k].mean.flagKB.toFixed(0) + ' KB mean, body ' + (segs[k].motion.body.med == null ? '-' : segs[k].motion.body.med.toFixed(3)) + ' / flex ' + (segs[k].motion.flex.med == null ? '-' : segs[k].motion.flex.med.toFixed(3)) + ' mm';
     console.log('   ' + TAG + ': ' + SEGS.map(line).join('; '));
