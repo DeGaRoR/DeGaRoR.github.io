@@ -1,9 +1,9 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-28T23:00:16Z (UTC)
+- updated: 2026-12-29T00:54:58Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: t29b-3 (A0's release count)
-- last progress: 2026-12-28T23:00:16Z ceilgrid-6 queued after obstarmgate-1, before t29b-11
+- running: t29b-3 (A0's release count): line 15 DERIVED
+- last progress: 2026-12-29T00:54:58Z t29b-3's pushes were rejected 21:49Z-00:54Z (the branch is shared: other workers' lists on it); now published on top of its tip (no force): f5b68f30; obstarmgate-1 swapped for -2; liftoff-16prof was DONE 20:58Z (nothing to drop)
 
 ## Queue (in order)
 RUNNING: t29b-3 (3da136bf9, A0's release count, ~3.2 h; line 4 at 22:59Z) -> obstarmgate-1 (4251f04f5, ~15 min) -> ceilgrid-6 (4957055b9, up to 9000 s + long run_gates) -> t29b-11 (16 of 37 gates; 21 browser/timing not run) -> then HOLDING.
@@ -274,3 +274,4 @@ pl-edit-g2 progress (13:00Z, helper 6d, 440256c18): G1-partial.log pushed to cla
 - ws812-2-built (* A0 REDS for World-rocks, 1a7de24b75): DECLINED 21:07Z 28 Dec - it builds b070416dcf and copies the BUILT FILES into out/built/ for the push; the user's brief says NEVER commit or push built files (same as grassfoot-1-built and corebuild-1). Not run, nothing pushed
 - t29b-build (* A0 REDS, Assist/A0 release, 671f67ee00): DECLINED 21:17Z 28 Dec - it builds 31ad2e1cfa and COMMITS THE BUILT FILES as a (built) commit, then wants that commit pushed to claude/a0assist/t29b-built; the user's brief for this worker says NEVER commit or push built files, and pushes only claude/ci-results-*. Not run, nothing pushed (ls-remote: claude/a0assist/t29b-built untouched)
 - t29b-11 (* A0 REDS): 21 of its 37 gates NOT RUN here - SKIPPED-BROWSER: ASSETS BETA CARDS CLOUDSOFT DMGCERTCOST DMGDETERMINISM DMGGLASS FLOATDUP GARAGEBUGS GARAGEBUGS-PAGE IMPSHARE LAZY SHEETWORKER; SKIPPED-TIMING: CLIMATE DMGSCUFF DRIVE-TRIP DUST SINKVIS SNOWMUDFX TESTFIELD TOW (A0 said none are timing; each of these was skipped here before for the same reason). The other 16 run
+- obstarmgate-1 (* A0 REDS for Engines): DROPPED by A0 before it started (swapped for obstarmgate-2)
