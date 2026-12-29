@@ -1,13 +1,13 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T04:10:02Z (UTC)
+- updated: 2026-12-29T04:17:13Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: ws808-programs-b1 HERE; then dec16
-- last progress: 04:10Z worldorigin-1 DONE: shard0 census FAIL as expected, shard1 PASS, shard2 FAIL (DC-3 w7 wobble max 0.632 > 0.6)
-- queue: ws808-programs-b1 (d10fd14b90): RUNNING HERE since 04:10Z
-ws808-programs-dec16 (74183b7cf6): then
+- running job: ws808 dec16 HERE; then ceilgrid-7
+- last progress: 04:17Z ws808-programs-b1 DONE (programs exit 0); worldorigin-1 DONE
+- queue: ws808-programs-dec16 (74183b7cf6): RUNNING HERE since ~04:17Z
+ceilgrid-7 (Engines WS-791; 7d18b2853e; 12 legs, <= 2 h; stop at 07:25Z if still running): next
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -215,6 +215,7 @@ ws808-programs-dec16 (74183b7cf6): then
 - spbar-a2 (* A0 REDS, Brutus-5; 0ad257626e; 01:45-02:54Z 29 Dec): DONE ALL PASS 5/5; out e255e37d6 on claude/ci-results-spbar-1b
 - ws812-4n (* A0 REDS; d3dc1c8cc5; 02:54-03:43Z 29 Dec): DONE 12 PASS / CONTACT 7 + TERRAINMATCH 11 FAIL (= ws794-1n's counts); extra OK; out fa99f89bd
 - game-worldorigin-1 (* A0 REDS, Game WS-794; a41b8bfeb8; 03:44-04:09Z 29 Dec): DONE; shard0 census FAIL (29 over) as expected, shard1 PASS, shard2 FAIL (DC-3 w7 wobble max 0.632 px > 0.6); out 75dcb2cab
+- ws808-programs-b1 (* A0 REDS, Garage-phone; d10fd14b90; 04:13Z 29 Dec): DONE check 0, programs 0 (222496 bytes); out 4a567780d
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
