@@ -71,3 +71,5 @@ PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rock
 (925.5 s)
 GATE GROUNDCEIL: FAIL
 long copy: 1 line(s) differ
+run_gates_long --only=GROUNDCEIL (exit 1): GROUNDCEIL FAIL   842.7 s BATTERY: FAIL — never deliver red. 
+DONE

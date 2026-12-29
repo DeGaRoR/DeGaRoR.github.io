@@ -1,4 +1,4 @@
-RUNNING ceilgrid-9 on WORKER-4, 05:43Z; run.sh's summary so far (also ci/ceilgrid-9-out/summary.txt):
+RUNNING ceilgrid-9 on WORKER-4, 05:58Z; run.sh's summary so far (also ci/ceilgrid-9-out/summary.txt):
 B 121bf8eb1bd3694722ab0cc8b29d147d8912735d (engines-ceilgrid; HEAD bf51aba1b4 = + ci)
 build exit 0
 GROUNDCEIL straight (exit 1):
@@ -72,4 +72,6 @@ PASS the strip field's stoneMax is STONE_H x 0.27, the largest stone radius rock
 (925.5 s)
 GATE GROUNDCEIL: FAIL
 long copy: 1 line(s) differ
+run_gates_long --only=GROUNDCEIL (exit 1): GROUNDCEIL FAIL   842.7 s BATTERY: FAIL — never deliver red. 
+DONE
 straight.log: 76 lines; last: GATE GROUNDCEIL: FAIL
