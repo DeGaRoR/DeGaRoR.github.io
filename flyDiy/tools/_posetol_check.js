@@ -48,7 +48,7 @@ const FLOOR = 3e-4, MAX = 3e-3, PX = 0.25, FLOORS = 2 * FLOOR, CANVAS_W = 1920, 
     '  the negative control\'s widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1');
   // (POSETOL at the player's canvas, 29 Dec: a still or link-only frame stands only while what the last pose kept - each rig's
   // lag - plus the nodes' move since fits each tolerance NOW; the rows 1 below see it, this holds the source)
-  ok(/const keptOk = nodesIn && poseKeptOk\(errS, tolS\);/.test(src) && /still = same && keptOk && !brkCageOn\(\) && !mustExact;/ && /const mustExact = !!rigWhy && rigWhy !== 'net' && !model\._poseExact;/.test(src) && /linkOnly = !still && structOk && keptOk && /.test(src)
+  ok(/const keptOk = nodesIn && poseKeptOk\(errS, tolS\);/.test(src) && /still = same && keptOk && !brkCageOn\(\) && !mustExact;/.test(src) && /const mustExact = !!rigWhy && rigWhy !== 'net' && !model\._poseExact;/.test(src) && /linkOnly = !still && structOk && keptOk && /.test(src)
     && /poseRebase\(K\); return errS <= K\.slack; \}/.test(src) && /K\.slack -= \(1 - Math\.max\(0, f\)\) \* K\.tmax;/.test(src) && /else poseRebase\(model\._poseK\);/.test(src)
     && /if \(mvR <= tR\) \{ poseTolS\.rigS = \(poseTolS\.rigS \|\| 0\) \+ 1; poseKeepRig\(r, mvR, gainR, tR\); continue; \}/.test(src),
     '1 WHAT THE LAST POSE KEPT: a still / link-only frame only while each kept lag + the nodes\' move since fits its tolerance now (a closer view, a grown canvas, a lag near its edge: the frame is posed)');
