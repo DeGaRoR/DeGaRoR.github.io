@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 00:49Z
+# WORKER-2 status, 2026-12-29 01:54Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1275,6 +1275,8 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 00:10 DONE deform-obstarm: FAIL (fails 3): control IDENTICAL, mutant DIFFER; base/cand 4 crashcar rows outside nearcar (breach); TREEHIT THROW + DMGNOSE and TREECRASH red, all on 'ReferenceError: v2 is not defined at trunkFrame (flight_core.js:20418)'; STANDYIELD, OBSTACLE, ARMLOAD, RESTCAREFUL, HANGAR, COMMITHYGIENE PASS. t29b-8 (release count) STARTED 00:10
 - 00:41 queue per A0: t29b-8 (running) -> grassfoot-3n -> terrainmatch-master-1 -> deform-obstarm2-3 (45be04f8d; 56837432d dropped) -> ws808-programs-2 -> ws772-6, ws772-7, liftoff-14t, deform-quietcut2
 - 00:49 A0: liftoff-14t (every version) and liftoff-14t-b DROPPED (none started). KEEP order: t29b-8 (running) -> grassfoot-3n -> terrainmatch-master-1 -> deform-obstarm2-3; then the ones not named (ws808-programs-2, ws772-6, ws772-7, deform-quietcut2) unless A0 says otherwise; stop at 14:00Z for the release count when told
+- 00:56 A0 REORDER: t29b-8 -> deform-obstarm2-3 -> terrainmatch-master-1 -> grassfoot-3n
+- 01:54 DONE t29b-8: REDS T29B 8 DONE 01:53:33: PASS 26 / FAIL 1 / NO VERDICT 0 (run_gates gates; DER; the one red CONTACT (POD PASS here); DERIVED list:107 and list:54 PASS; one pass. deform-obstarm2-3 part 1 (base build + Petrel part a) STARTED
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
