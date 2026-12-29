@@ -1,11 +1,11 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T20:22:53Z (UTC)
+- updated: 2026-12-29T20:52:12Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - samebits-1's 5 cut shards, alone and uncut: RUNNING - 0/36 (Cherokee 109) FAIL at ANCHOR, 1/36 (Cessna STOL 113) PASS, 2/36 (Cessna 172 50) running since 20:14Z, then SELF 0/4 and 3/4; then ws546-1's DESTTO alone
-- last progress: 20:22Z: tank-cure-1 DONE @ 6bbc7e84e (SAMEBITS: BUILT green, SAVED red on both; TANKTAIL FAIL (3z), the other 4 PASS); samebits-1 retries: 1/36 PASS, 2/36 running
+- running job: - samebits-1's 5 cut shards, alone and uncut: RUNNING - SAMEBITS 0/36 (Cherokee 109) FAIL at ANCHOR, 1/36 (Cessna STOL 113) PASS, 2/36 (Cessna 172 50) PASS; SAMEBITSSELF 0/4 running since 20:50Z, then 3/4; then ws546-1's DESTTO alone
+- last progress: 20:52Z: samebits-1 SAMEBITS retries done (109 FAIL ANCHOR, 113 PASS, 50 PASS); SELF 0/4 running
 - queue: 1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
 2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
