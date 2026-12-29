@@ -6,3 +6,4 @@ builds/candidates/ruckus_std_2026-11-09.json | fus STABLE (0/-) | cowl - | 405 s
 builds/cessna172r_2026-11-08.json | fus STABLE (0/-) | cowl STABLE (0/-) | 952 s
 builds/jodel_2026-09-20_corrected.json | fus STABLE (0/-) | cowl - | 437 s
 builds/player/chinook_stol_2026-12-04.json | fus STABLE (0/-) | cowl - | 408 s
+builds/player/risen_2026-12-04.json | fus STABLE (0/-) | cowl STABLE (0/-) | 880 s
