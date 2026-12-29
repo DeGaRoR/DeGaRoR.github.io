@@ -1,2 +1,3 @@
 WORKER-6: SHA e908db1a7c74dc887d54f964003245bf23685b52 (want e908db1a7c74dc887d54f964003245bf23685b52; claude/ci/obstarmgate-3) start 2026-12-29T01:40:26Z nproc 4 node v22.24.0
 cmd, from the repo root: bash ci/obstarmgate/run.sh $PWD/ci/obstarmgate-out  (it builds - never committed or pushed; node only; OBSTARM's timing-scan hits count frames, not time)
+end 2026-12-29T01:47:15Z; run.sh exit 0
