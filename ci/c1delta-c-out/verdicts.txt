@@ -5,3 +5,4 @@ TREEWALK | exit 0 | 370 s | GATE TREEWALK: PASS;
 SIMWORKER-PLACE | exit 0 | 1119 s | GATE SIMWORKER-PLACE: PASS;
 BOOTLIFT | exit 0 | 1766 s | GATE BOOTLIFT: PASS;
 DMGFABRIC | exit 0 | 103 s | GATE DMGFABRIC: PASS;
+LABEND | exit 0 | 88 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;
