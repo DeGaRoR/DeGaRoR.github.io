@@ -1,0 +1,2 @@
+[+57s] block {"taskMs":7254,"scriptMs":2797,"layoutMs":0,"layouts":0,"styleMs":49,"styles":60,"otherMs":4408,"drawn":0,"loaf":0,"loafMs":0,"styleLayoutMs":0,"renderMs":0,"longTasks":0,"blurred":1133,"noblur":false}
+[+114s] noblock {"taskMs":6586,"scriptMs":2360,"layoutMs":0,"layouts":0,"styleMs":42,"styles":60,"otherMs":4184,"drawn":0,"loaf":1,"loafMs":82,"styleLayoutMs":3,"renderMs":10,"longTasks":0,"blurred":1133,"noblur":false}
