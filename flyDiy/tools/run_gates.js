@@ -380,6 +380,8 @@ const GATES = [
   { id: 'WAKELOCK', file: '_wakelock_check.js', argv: ['--selftest'], tier: 'full', timeout: 7200_000, weight: 2, wall: 3600 },
   // WS-827 / WS-833 (the user's iPhone 16e 29 Dec: the top under the address bar in flight, the main menu cut at the top): the page never scrolls (pinned back with no field focused, and when the keyboard goes); the menu's card centred by its own margins - its top reachable at 320x532 and 240x399
   { id: 'PAGEPIN', file: '_pagepin_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, wall: 600 },
+  // WS-832 (the user 29 Dec: back from another tab, most of the time a reload): a context lost while away is mended by the game (the studio made whole, a world reloaded by itself, never given back -> reloaded); a page thrown away opens where the player was (no menu, the same eye, aeroplane and tab); a test flight flies again; the log says which
+  { id: 'TABBACK', file: '_tabback_check.js', argv: ['--selftest'], tier: 'full', timeout: 3600_000, wall: 900 },
   // MOBILE-LOOP 6 (the user via A0, 30 Nov): the garage at full resolution on the desktop too - every preset's scale the flight's only
   { id: 'GARAGERES', file: '_garageres_check.js', tier: 'full', wall: 600 },
   // WS-097 (MOBILE-LOOP 4, 29 Nov, the user: landscape is the phone's way): the manifest asks for landscape; the portrait hint lets
