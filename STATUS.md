@@ -1,13 +1,12 @@
 # WORKER-8 STATUS
 
 - state: RUNNING
-- updated: 2026-12-29T19:14:35Z (UTC)
+- updated: 2026-12-29T20:22:53Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: - samebits-1's 5 cut shards, alone and uncut: RUNNING (0/36 Cherokee: GATE SAMEBITS FAIL at ANCHOR - last digits of tail.vSweep / stabH / vHeight move on a fresh open's save; 1/36 running, 2/36, SELF 0/4, 3/4 to go); then ws546-1's DESTTO alone
-- last progress: 19:14Z: tank-cure-1 (A0, next) armed for the end of samebits-1's running retry shard 1/36; the retry loop waits for it (loop and subshell both paused this time)
-- queue: 1a. tank-cure-1 (from * A0 REDS, for * Planes · fleet, NEXT): claude/ci-input-tank-cure-1 399b5fd31; from flyDiy/: bash ci_input/tankcure1/job.sh <out> as committed (node --check, build, SAMEBITS list:11 + list:95, TANKTAIL TANKMOUNT TANKBAYS JOINPARITY FLYTANK; ~60 min); out claude/ci-results-tank-cure-1; starts when samebits-1's running retry shard (1/36) ends - the retry loop is paused in between, and goes on after
-1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
+- running job: - samebits-1's 5 cut shards, alone and uncut: RUNNING - 0/36 (Cherokee 109) FAIL at ANCHOR, 1/36 (Cessna STOL 113) PASS, 2/36 (Cessna 172 50) running since 20:14Z, then SELF 0/4 and 3/4; then ws546-1's DESTTO alone
+- last progress: 20:22Z: tank-cure-1 DONE @ 6bbc7e84e (SAMEBITS: BUILT green, SAVED red on both; TANKTAIL FAIL (3z), the other 4 PASS); samebits-1 retries: 1/36 PASS, 2/36 running
+- queue: 1b. samebits-1 retries ALONE [RUNNING since 18:1xZ] (A0's default for a timeout): SAMEBITS shards 0/36 (card 109), 1/36 (113), 2/36 (50) and SAMEBITSSELF 0/4, 3/4 were cut by run_gates at 1800 s (ETIMEDOUT = NO VERDICT); each run once more alone, as run_gates spawns it but uncut, one at a time (~2.5 h); pushed under ci/samebits-1-out/retry_alone/ on claude/ci-results-samebits-1
 2. ws546-1 DESTTO retry (A0's default: a timeout is retried once alone): on 677d8477c, run_gates' per-job limit lifted in a scratch copy (never committed; the gate itself untouched), --only=DESTTO --jobs=1; pushed as ci/ws546-1/destto_retry.log on claude/ci-results-ws546-1-r2
 Held: ws6352-1, ws632-6, probematch-1
 (DROPPED by A0: ws652-3h-w8 -> W3, liftoff-9s-c, pod-iso-1, world-iso-1, ws772-2; surf3c-1 dropped but finished, as it had started)
@@ -177,6 +176,7 @@ Held: ws6352-1, ws632-6, probematch-1
 - samebits-1 (from * A0 REDS, for * Planes · fleet) job.sh DONE 17:46Z @ 35c8d6afb on 545789208: build 0; GATE SAMEBITS (GATES_CORE=1, 36 shards): shard 3/36 (the Cub, list:1) PASS (BUILT, SAVED, GEAR ok), the 32 empty shards PASS, shards 0/36 (Cherokee 109), 1/36 (Cessna STOL 113), 2/36 (Cessna 172 50) CUT by run_gates at 1800 s (ETIMEDOUT) = NO VERDICT; GATE SAMEBITSSELF (4 shards): 1/4 and 2/4 PASS, 0/4 and 3/4 CUT at 1800 s = NO VERDICT (run_gates also says 'shard partition disagrees: none 1/4 1/4 none'). The 5 cut shards are rerun ALONE, uncut, after tank-diag-8 (retry_alone/ on the same branch)
 - tank-diag-8 (from * A0 REDS, for * Planes · fleet) DONE 18:09Z @ ca24ffc53 on 94f9459d8: build 0; GATE SAMEBITS (list:11, list:95) FAIL - both cards FAIL at BUILT 'built twice: the scene, the export, the floor' (list:11 Camel-alike: scene object 478 Mesh edVessel_0_shell differs; list:95 PC-6 on skis: export energy.vessels differs)
 - tank-diag-9 (from * A0 REDS, for * Planes · fleet) DONE 19:01Z @ 225514626 on 7ac0b3fa3: build 0; diag camel exit 0, diag pc6 exit 0, both to DIAG-END; on both cards build b2 moves parts [3,4] and the cage segment count (camel cSegN 152 -> 149, pc6 398 -> 396), and the state changes there (camel vessel W 0.586 -> 0.587, profile tail; pc6 vessel lv 0.5268 -> 0.5299); b1, b3-b5 move nothing. It ran beside samebits-1's retry shard 1/36 for its first 9 min (W8's pause missed the loop's subshell), then alone with that shard frozen
+- tank-cure-1 (from * A0 REDS, for * Planes · fleet) DONE 20:14Z @ 6bbc7e84e on 399b5fd31, alone (samebits-1's retry loop paused in between): node --check ok, build 0; GATE SAMEBITS list:11 + list:95 FAIL - BUILT now passes on both cards, both FAIL at SAVED (s1 = s0: energy.vessels differ; camel also 'opened again: the scene and the floor', scene object 478 edVessel_0_shell); tank gates: FLYTANK PASS, JOINPARITY PASS, TANKMOUNT PASS, TANKBAYS PASS, TANKTAIL FAIL (row 3z: 'the energy layer's two serialised functions were read (readoutCompute, balanceCompute: 3; 13 in all)')
 
 ## Declined
 - reds-jp5-1 (from * A0 REDS, 15:43Z): DECLINED, not run. Its first step, flyDiy/tools/join_parity_page.js at 8dec759d6, spawns headless Chromium (--headless=new, --remote-debugging-port, lines 3-43), and WORKER-8's standing rules are NODE ONLY: browser jobs (Chrome/headless/CDP) are refused. A Chromium-capable runner (as reds-jp-1 on W5, or a PC session) has to take it.
