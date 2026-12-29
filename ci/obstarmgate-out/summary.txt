@@ -1,2 +1,14 @@
 B b286235f47fba08c934c4f55876fc86efd1510ba (HEAD e908db1a7c = + ci)
 build exit 0
+OBSTARM straight (exit 0):
+PASS 1 a C172 standing, a car abeam at 8.9 m (its nearest point 1.50 m outside the reach), 600 frames: the same bits as with no car; in reach 0 / 600, armed 0 / 600 (rule / old), yields 0 / 0, breaks 0 / 0; no car: armed 0; the old rule's bits the same
+     (1: ms a step 4.224 / 11.242, rule / old)
+PASS 2 a DC-3 standing, a car abeam at 17.9 m (half span 14.5 m; its nearest point 1.50 m outside the reach), 600 frames: the same bits as with no car; in reach 0 / 600, armed 0 / 600 (rule / old), yields 0 / 0, breaks 0 / 0; no car: armed 0, yields 0; the old rule's bits the same
+PASS 3 THE NARROW HANGAR (0.3 m a side): a C172 taxiing out, 1200 frames: the same bits as the old rule, out (the tail past the door); in reach 448 / 719, armed 448 / 719 (rule / old), yields 0 / 0, breaks 0 / 0
+PASS 4 THE WIDE HANGAR (4 m a side): the same bits, out, fewer frames in reach in its middle - in reach 0 / 782, armed 0 / 782 (rule / old), yields 0 / 0, breaks 0 / 0
+PASS 5 THE ROLL at 20 m/s into a car and a hangar's back wall, 360 frames: the same bits to the first break; in reach 326 / 360, armed 326 / 360 (rule / old), yields 15412 / 15412, breaks 103 / 103, first break frame 39 / 39
+PASS 6 THE WING TIP 0.3 m off a car at 1.4 m/s, 600 frames: the same bits, in reach; in reach 600 / 600, armed 600 / 600 (rule / old), yields 0 / 0, breaks 0 / 0
+PASS 7 THE TURNING ROLL at 6 m/s, full rudder, a car on the arc, 600 frames: the same bits to the first break; in reach 298 / 600, armed 304 / 600 (rule / old), yields 5384 / 5384, breaks 24 / 24, first break frame 131 / 131
+PASS 8 THE MUTANT (params.obstArmMg0, no margin): in reach at the tip 0 / 600, on the roll 321 / 326, on the turn 199 / 298 (mutant / rule) - the margin is what 6 and 5 / 7 read; the bits the same (printed)
+(210.2 s)
+GATE OBSTARM: PASS
