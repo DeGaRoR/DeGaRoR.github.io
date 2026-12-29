@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T07:23:09Z
+# WORKER-1 status, 2026-12-29T07:23:23Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -63,6 +63,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - tracecert-t  ref=c93b6e28e24c5ecf87078fe3dfdab911ee3d209f build  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - tracecert2-t  ref=defcfa2a3f11a61d1b828a137e9a46fa4829c031  PAUSED (A0 Integration, credits until Sat 18:00Z)
 - poselist-2  ref=7f665c571523d7c52da278c290b00bd7d4f46c9d  PAUSED (A0 Integration, credits until Sat 18:00Z)
+- c1reds-c1  ref=f55b9914b9481fd8d7b054458539544948360b63
 - c1delta-w1  ref=c8a2d8b66b9d21279784074ec89b77f686753255
 - poseroll-dc3b  ref=c0b3d879711fb081407efbc7a5cfd60906e2a59f
 - weakphone-trace-1  ref=56ec433f4a5f6d85ba6d13da35bb53c7a390b4d6
@@ -1142,6 +1143,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 07:17Z A0 REDS: tv2pre-b DONE ALL PASS - the user's test version 2 (claude/ci-results-tv2pre-b c3dc78a60, ci/tv2pre-b-out/ with every log; 0eae200b7, HEADCHECK ok; 07:08-07:15Z, alone): COMMITHYGIENE PASS; BUILD exit 0; TABBACK | exit 0 | 100 s | PASS; GLLOSS | exit 0 | 1 s | PASS; PAGEPIN | exit 0 | 56 s | PASS; GFX | exit 0 | 0 s | PASS; FLIGHTREC | exit 0 | 2 s | PASS; BETA | exit 0 | 203 s | PASS; EXTRA exit 0: node --check _matonce_check.js, _tabback_check.js, _shmove_check.js, _treeroom_check.js all OK.
 - 07:17Z A0 REDS + Garage: ws834-2 DONE ALL PASS (claude/ci-results-ws834-2 10f558796, ci/ws834-2-out/; 53adcc37d, HEAD checked; 07:15-07:17Z, alone): COMMITHYGIENE PASS; BUILD exit 0; NEWPLANE | exit 0 | 63 s | GATE NEWPLANE: PASS (the NEWPLANE-LATE row of ws834-1 now green); EXTRA exit 0: _newplane_check.js OK; GATE NEWPLANE SELFTEST: PASS, selftest exit 0. weakphone-2 started 07:17Z.
 - 07:23Z A0 REDS + phone: weakphone-2 DONE ALL PASS (claude/ci-results-weakphone-2, ci/weakphone-2-out/; 50dc921aa, HEAD checked; 07:17-07:23Z, alone): COMMITHYGIENE PASS; BUILD exit 0; CARDDRAG | exit 0 | 0 s | PASS (weakphone-1's row G now green); IDLELAYOUT | exit 0 | 72 s | PASS; PHONETRIP | exit 0 | 222 s | PASS; EXTRA exit 0 (node --check card_drag.js OK). c1w1b (claude/ci/c1w1b fetched, tip aac16fc415355606; CLOUDSOFT HBPHONE CARDS; standard REDS run.sh; in place to ci/c1w1b-out -> claude/ci-results-c1w1b) runs NEXT, then c1delta-w1 -> DC-3b pair -> weakphone-trace-1 -> water-ws828-1l -> tabback-witness-3.
+- 07:23Z A0 REDS: c1reds-c1 queued right after c1w1b (running since 07:23Z): claude/ci/c1reds-c1 fetched, tip f55b9914b9; standard REDS run.sh; CARDS HBPHONE BOOT UISMOKE; in place to ci/c1reds-c1-out -> claude/ci-results-c1reds-c1. Then c1delta-w1 -> DC-3b pair -> weakphone-trace-1 -> water-ws828-1l -> tabback-witness-3.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
