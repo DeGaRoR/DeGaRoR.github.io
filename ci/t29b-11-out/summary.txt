@@ -27,3 +27,7 @@ FLYTANK   PASS   555.3 s
 GATE GARAGERES: PASS
 GARAGERES PASS   124.4 s
 == line 8 start 04:34:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANDBOOK
+   line 8 exit 0 04:35:21
+GATE HANDBOOK: PASS
+HANDBOOK  PASS    34.4 s
+== line 9 start 04:35:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HONESTY
