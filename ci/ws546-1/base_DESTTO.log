@@ -1,0 +1,14 @@
+=== DESTTO ===
+ltd:cub: ok (254 s)
+  ltd:metal: ok (967 s)
+  ltd:floats: ok (297 s)
+  air:cub: ok (66 s)
+[spawn error] ETIMEDOUT after 1800000 ms
+(exit code null)
+
+──────── summary ────────
+DESTTO    FAIL  1800.2 s
+total           1800.2 s
+
+BATTERY: FAIL — never deliver red.
+exit 1
