@@ -1,11 +1,11 @@
 # WORKER-7 STATUS
 
 - state: ALIVE, running
-- updated: 2026-12-29T06:16:33Z (UTC)
+- updated: 2026-12-29T06:54:29Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: c1delta-f HERE (TREESHEETS SKIPPED-BROWSER)
-- last progress: 06:16Z ws384-2 DONE: 12 PASS, SHMOVE (sun row) + TOW shard 0 FAIL
+- running job: c1delta-f HERE (gate 5 of 20; it will run PAST 07:30Z - no stop time was given for it; tell me if it must stop for the 07:30Z delta)
+- last progress: 06:54Z c1delta-f: CABINFIRST FAIL (pa18_floats impostor), SIMDIVERGE PASS
 - queue: c1delta-f (Brutus-5 cand 1 delta f; 4b720226a4; 20 node gates, TREESHEETS SKIPPED-BROWSER): RUNNING HERE since 06:16Z
 
 ## With helpers / alongside
