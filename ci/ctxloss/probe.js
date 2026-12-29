@@ -51,9 +51,18 @@ const STATE = `(() => { const W = window, R = W.FLYDIY_RENDERER, FP = W.FLIGHT_P
     sc.traverse(o => { const ms = o.material ? (Array.isArray(o.material) ? o.material : [o.material]) : []; for (const m of ms) for (const k in m) { const v = m[k]; if (v && v.isTexture) see(v, (o.name || o.type) + ' / ' + (m.name || m.type) + '.' + k); } }); } catch (e) {} }
   out.textures = { n: tex.length, notHeld: tex.filter(t => !t.held) };
   out.errors = (W.__errs || []).length; return out; })()`;
-async function shot(rig, name) {
-  const r = await rig.cmd('Page.captureScreenshot', { format: 'png' }); const b = Buffer.from(r.data, 'base64');
-  fs.writeFileSync(path.join(OUT, name + '.png'), b); return png(b);
+// a picture, never a throw (null = no picture): 'canvas' = page_rig's grab (the drawn frame read back, RIG-PROCEDURE 3), 'page' = what
+// the player sees, the DOM layer over the canvas (rig.cmd returns the raw CDP reply: the PNG is reply.result.data)
+const SHOTS = {};
+async function shot(rig, name, kind) {
+  try {
+    let b = null;
+    if (kind === 'canvas') { await rig.ev('(() => { try { window.FLYDIY_IDLE && window.FLYDIY_IDLE.wake(); } catch (e) {} return true; })()'); b = await rig.grab({ settle: 4, craft: false, retryBlank: false }); }   // (the phone's idle hold draws nothing until woken)
+    else { const r = await rig.cmd('Page.captureScreenshot', { format: 'png' }), d = r && r.result && r.result.data; if (d) b = Buffer.from(d, 'base64'); else SHOTS[name] = 'no data ' + JSON.stringify(r && r.error || null).slice(0, 160); }
+    if (!b) return null;
+    fs.writeFileSync(path.join(OUT, name + '.png'), b); SHOTS[name] = b.length + ' bytes';
+    try { return png(b); } catch (e) { SHOTS[name] += ', not decoded: ' + e.message; return null; }
+  } catch (e) { SHOTS[name] = 'failed: ' + String(e && e.message || e).slice(0, 200); return null; }
 }
 async function oneCase(name, q) {
   const res = { name, q };
@@ -63,15 +72,18 @@ async function oneCase(name, q) {
     await rig.cmd('Runtime.enable', {});
     const cons = []; rig.onEvent = m => { if (m.method === 'Runtime.consoleAPICalled' && /warn|error/.test(m.params.type)) cons.push(m.params.type + ': ' + (m.params.args || []).map(a => a.value || a.description || '').join(' ').slice(0, 200)); if (m.method === 'Runtime.exceptionThrown') cons.push('exception: ' + JSON.stringify(m.params.exceptionDetails && m.params.exceptionDetails.exception && m.params.exceptionDetails.exception.description || '').slice(0, 300)); };
     await sleep(6000);
-    const A = await shot(rig, name + '_A'); res.before = await rig.J(STATE);
+    const A = await shot(rig, name + '_A', 'canvas'), Ap = await shot(rig, name + '_Apage', 'page'); res.before = await rig.J(STATE);
     await rig.ev('(() => { const gl = window.FLYDIY_RENDERER.getContext(); window.__lc = gl.getExtension("WEBGL_lose_context"); window.__lc.loseContext(); return true; })()');
     await sleep(2000);
-    const L = await shot(rig, name + '_L'); res.lost = await rig.J(STATE);
+    const L = await shot(rig, name + '_L', 'page'); res.lost = await rig.J(STATE);
     await rig.ev('(() => { window.__lc.restoreContext(); return true; })()');
     await sleep(8000);
-    const B = await shot(rig, name + '_B'); res.after = await rig.J(STATE);
+    // what the player sees 8 s after the restore WITHOUT touching (the idle hold not woken: the blue screen?), then woken and grabbed
+    const B0 = await shot(rig, name + '_B0page', 'page'); res.afterUntouched = { mean: B0 ? mean(B0) : null, idleHeld: await rig.J('window.FLYDIY_IDLE ? window.FLYDIY_IDLE.held : null') };
+    const B = await shot(rig, name + '_B', 'canvas'), Bp = await shot(rig, name + '_Bpage', 'page'); res.after = await rig.J(STATE);
     res.console = cons.slice(0, 30);
-    res.sum = { AvsB: diff(A, B), lostMean: mean(L), aMean: mean(A), bMean: mean(B), notHeld: res.before.textures.notHeld.length, overlayLost: res.lost.overlay, overlayAfter: res.after.overlay,
+    const M = I => (I ? mean(I) : null);
+    res.sum = { AvsB: A && B ? diff(A, B) : null, pageAvsB: Ap && Bp ? diff(Ap, Bp) : null, lostMean: M(L), aMean: M(A), bMean: M(B), notHeld: res.before.textures.notHeld.length, overlayLost: res.lost.overlay, overlayAfter: res.after.overlay,
       studioRestores: res.after.studio && res.after.studio.restores, skinGpu: res.after.skinGpu, framesAfter: res.after.info && res.before.info ? res.after.info.frame - res.lost.info.frame : null };
   } catch (e) { res.error = String(e && e.stack || e).slice(0, 400); }
   finally { await rig.close().catch(() => {}); }
@@ -81,11 +93,12 @@ async function oneCase(name, q) {
     await sleep(5000);
     await rig.ev('(() => { const gl = window.FLYDIY_RENDERER.getContext(); gl.getExtension("WEBGL_lose_context").loseContext(); return true; })()');
     await sleep(15000);
-    const N = await shot(rig, name + '_N'); const s = await rig.J(STATE);
-    res.never = { mean: mean(N), overlay: s.overlay, lost: s.lost };
+    const N = await shot(rig, name + '_N', 'page'); const s = await rig.J(STATE);
+    res.never = { mean: N ? mean(N) : null, overlay: s.overlay, lost: s.lost };
     if (res.sum) res.sum.never = res.never;
   } catch (e) { res.neverError = String(e && e.message || e).slice(0, 300); }
   finally { try { await rig.close(); } catch (e) {} }
+  res.shots = Object.assign({}, SHOTS);
   log(name + ' ' + JSON.stringify(res.sum || res.error).slice(0, 400));
   return res;
 }
