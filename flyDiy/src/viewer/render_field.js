@@ -367,7 +367,18 @@ const FIELD_VIEW = (() => {
         const quad = (l, w, k) => { const b = P.length / 3;
           for (const [u, v] of [[-l, -w], [l, -w], [l, w], [-l, w]]) { const x = sea.x + u * c - v * sn, z = sea.z + u * sn + v * c; P.push(x, 0.03, z); N3.push(0, 1, 0); C.push(k, k, k * 1.02); U.push(x / REP, z / REP); }
           I.push(b, b + 2, b + 1, b, b + 3, b + 2); };
-        quad(hl + 1.5, hw + 1.5, 0.62); quad(hl - 3, hw - 3, 1.0);                     // the dark edge band first, the water over it
+        // WS-828 (a player's note 29 Dec, "flickering of the water lane", iPhone 16e, laptop preset, scale 0.5, no antialiasing): the dark band was a
+        // WHOLE quad under the water quad, both at 0.03 in one draw - since LAB-WATER the sheet writes depth, and two triangles built from different
+        // corners do not give one pixel bit-equal depths, so the band won here and there and the patches moved with the eye. The band is now a FRAME
+        // round the water: its inner corners the water quad's own (the same sums, so the edges meet without a crack), nothing under the water.
+        // ?labband=0 = before
+        const BAND_OLD = typeof location !== 'undefined' && /[?&]labband=0(?:&|$)/.test(location.search || '');
+        const ring = (l1, w1, l0, w0, k) => { const b = P.length / 3, S = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+          for (const L of [[l1, w1], [l0, w0]]) for (const [su, sv] of S) { const u = su * L[0], v = sv * L[1], x = sea.x + u * c - v * sn, z = sea.z + u * sn + v * c;
+            P.push(x, 0.03, z); N3.push(0, 1, 0); C.push(k, k, k * 1.02); U.push(x / REP, z / REP); }
+          for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; I.push(b + i, b + 4 + j, b + j, b + i, b + 4 + i, b + 4 + j); } };   // (the outer side, then the inner: quad's winding)
+        if (BAND_OLD) quad(hl + 1.5, hw + 1.5, 0.62); else ring(hl + 1.5, hw + 1.5, hl - 3, hw - 3, 0.62);   // the dark edge band
+        quad(hl - 3, hw - 3, 1.0);                                                                            // the water
         const wg = new THREE.BufferGeometry();
         wg.setAttribute('position', new THREE.Float32BufferAttribute(P, 3)); wg.setAttribute('normal', new THREE.Float32BufferAttribute(N3, 3));
         wg.setAttribute('uv', new THREE.Float32BufferAttribute(U, 2)); wg.setAttribute('color', new THREE.Float32BufferAttribute(C, 3)); wg.setIndex(I);
