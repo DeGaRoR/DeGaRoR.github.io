@@ -1,4 +1,4 @@
-# WORKER-1 status, 2026-12-29T05:04:22Z
+# WORKER-1 status, 2026-12-29T05:09:32Z
 
 Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when they end; summary.txt verdicts come from the runner's own table (CUT = the runner's timeout, THROW = a crash without a verdict).
 
@@ -71,6 +71,7 @@ Out branches: claude/ci-results-<id> (hyphen). Jobs run detached and push when t
 - weakphone-1  ref=df4d74ea3ba4cf4237d6311d158a0f5da7f333de
 - weakphone-trace-1  ref=56ec433f4a5f6d85ba6d13da35bb53c7a390b4d6
 - water-ws828-1l  ref=1c50e5b5a5ea344d5a585490c9bfca06a3a679d5
+- tabback-witness-1  ref=3f52fac8869de82e217599261a54fc00cc635aea
 - (the old baseline master-node-e2795-sk1of3 is replaced by master-node-99a9-sk1of3, the last job above; its partial pushes stand)
 
 ## Pushed (claude/ci-results-<id>)
@@ -1123,6 +1124,7 @@ a0-167c-b, a0-167c-fc, a0-167c-oo, a0-169, a0-170b, a0-172, a0-173, a0-175, a0-1
 - 04:38Z A0 REDS + Game: ws794-1f DONE ALL PASS (claude/ci-results-ws794-1f 8b7ecbced, ci/ws794-1f-out/ with every log; 7566d4c6f, HEADCHECK in run.log; 04:33-04:37Z, alone): COMMITHYGIENE PASS; BUILD exit 0; FRAMECOST | exit 0 | 278 s | GATE FRAMECOST: PASS. (meta.txt's HEAD 3fa0918c7 is my RUNNING commit on top of 7566d4c6f, as on the other kv jobs.) insidetol-6 started 04:38Z.
 - 04:53Z A0 REDS: three swaps taken; each ref fetched, its tip starts with the short SHA you sent: insidetol-7 899cd9c048955fcf, keptlag-3 e548adc8c3f3e9a6, poselist-12 26f0aad0fee0892f; all standard REDS run.sh. insidetol-6 had STARTED (04:38Z: COMMITHYGIENE PASS, BUILD exit 0, FRAMECOST PASS 286 s, UISMOKE PASS 102 s; extra.sh's POSETOL-dc3 --frames 300 since 04:45Z), so it finishes and insidetol-7 runs after it. keptlag-2 had NOT started -> keptlag-3 in its place (extra.sh differs only in its comment). poselist-12 (POSETOL + the dc3 twin via extra.sh = poselist-11a's) - its slot after ctxloss-3 / before ws794-1f had already passed (both done), so it runs right after insidetol-6, still ahead of insidetol-7 as in your order. Order: insidetol-6 (running) -> poselist-12 -> insidetol-7 -> keptlag-3 -> tabback-3 -> DC-3 pair -> weakphone-1 -> weakphone-trace-1 -> water-ws828-1l.
 - 05:04Z A0 REDS + phone: tabback-3 had NOT started -> tabback-4 in its place (claude/ci/tabback-4 fetched, tip 1d713a5f63349a3d, parent 92a99e2c57 as you said; standard REDS run.sh; BOOT TABBACK GLLOSS CTXRESTORE FLIGHTREC BETA GFX PHONETRIP HBPHONE BACKGUARD + node --check); run as you wrote it: bash ci/tabback-4/run.sh (repo root)/ci/tabback-4-out - so run.sh writes ci/tabback-4-out/ itself and I push that dir as it grows (no copy) to claude/ci-results-tabback-4. tabback-3 OUT.
+- 05:09Z A0 REDS + phone: tabback-witness-1 queued LAST (after water-ws828-1l): claude/ci/tabback-witness-1 fetched, tip 3f52fac8869de82e, parent ca3ef3619d as you said; standard REDS run.sh; the tabback-4 set + PHONEFX + node --check; bash ci/tabback-witness-1/run.sh (repo root)/ci/tabback-witness-1-out (written in place, pushed as it grows) -> claude/ci-results-tabback-witness-1.
 
 ## MOVED TO WORKER-5 (A0 Integration, 18:53Z 15 Dec): deform-ws189-card and deform-ws189-master - not started here, never will be; full entries for WORKER-5 to copy
 
