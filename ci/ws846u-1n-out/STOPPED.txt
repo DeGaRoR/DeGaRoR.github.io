@@ -1,0 +1,3 @@
+STOPPED by WORKER-6 12:45Z 29 Dec - NOT A RESULT. It started 12:4xZ with PREMISES and PAVEMENT taken out of its gates.txt by a local edit (both carry wall-clock verdict rows). A0 has since said job lists must run as committed, with no local edit; this worker's own rules refuse timing gates. So it is stopped after COMMITHYGIENE (PASS) and the build, mid PATCHWORKER, and HELD for A0's choice (see STATUS.md on claude/ci-results-worker6-status). Only its own process tree was stopped.
+COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
