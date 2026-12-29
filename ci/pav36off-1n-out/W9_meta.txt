@@ -1,0 +1,12 @@
+W9 (the worktree's only change, gates.txt):
+diff --git a/ci/pav36off-1n/gates.txt b/ci/pav36off-1n/gates.txt
+index 5505950ff0..1f42fbf079 100644
+--- a/ci/pav36off-1n/gates.txt
++++ b/ci/pav36off-1n/gates.txt
+@@ -1,6 +1,4 @@
+-PAVEMENT
+ PATCHWORKER
+-PREMISES
+ STRIPINC
+ ROADLOD
+ PAVEXACT
