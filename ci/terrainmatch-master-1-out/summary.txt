@@ -1,1 +1,7 @@
-RUNNING terrainmatch-master-1: started 03:48 UTC on 6b394fa32592c296e740e44d6a594826d9ab369d (HEAD checked)
+RUNNING terrainmatch-master-1
+JOB terrainmatch-master-1
+HEAD 6b394fa32592c296e740e44d6a594826d9ab369d
+node v22.23.5 nproc 4 start 2026-12-29T03:48:15Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+== FAIL rows, word for word
