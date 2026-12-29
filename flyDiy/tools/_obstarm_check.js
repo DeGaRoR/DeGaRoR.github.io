@@ -9,9 +9,10 @@
 // rule: any record arms - the control).
 //   1 A C172 STANDING with a car 8 m abeam (in the list, out of reach): the same bits as the old rule, 0 frames in reach (the old: all),
 //     armed as with no car at all
-//   2 A DC-3 STANDING with a car 16.5 m abeam (its half span ~14.5 m: in the list, out of reach): 0 frames in reach, armed and yields
+//   2 A DC-3 STANDING with a car 16.5 m abeam (its half span ~14.5 m: in the list, out of reach): 0 frames in reach
 //     as with no car
-//     (the old rule armed every frame and so ended the spawn grace: its yields printed - the one case whose bits may differ, by name)
+//     and the same bits as with no car (the old rule armed every frame and so ended the spawn grace: its bits may differ, by name,
+//     with the first frame they do)
 //   3 THE NARROW HANGAR (A0's row 8): a C172 taxiing out of a hangar 0.3 m wider than its span to a side - every frame within reach
 //     of a wall, so armed as before: the same bits as the old rule, and it got out (its tail past the door)
 //   4 THE WIDE HANGAR: the same out of a hangar 4 m wider a side - in its middle out of reach: the same bits, fewer frames in reach
@@ -98,7 +99,11 @@ const noCar = (W, sim) => { Object.assign(sim.ctl, { thr: 0, brake: 1 }); };
   console.log(`     (1: ms a step ${A.ms} / ${B.ms}, rule / old)`); }
 // 2 the DC-3 standing, a car 16.5 m abeam
 { const [A, B] = both(DC3, abeam(16.5), 600), Z = fly(DC3, {}, noCar, 600);
-  verdict(A.near === 0 && A.y === Z.y && A.b === 0 && B.near > 500 && A.armed === Z.armed, `2 a DC-3 standing (armed with no car ${Z.armed}, yields ${Z.y}), a car 16.5 m abeam (half span ${A.ext.sp.toFixed(1)} m), 600 frames: ${said(A, B)}; the bits ${sameAll(A, B) ? 'the same' : 'differ (the old rule ended the spawn grace: its ' + B.y + ' yields)'}`); }
+  // (the rule must fly the DC-3 as if the car were not there - the same bits as no car; the OLD rule may differ, by name: a record in
+  //  its list armed the frame, which ends the spawn grace (armFrame: armX ends it) - the old rule's own effect, printed with the
+  //  first 30-frame window whose hash differs)
+  const k = A.tr.findIndex((h, i) => h !== B.tr[i]), at = k < 0 ? (A.end === B.end ? null : 600) : (k + 1) * 30;
+  verdict(sameAll(A, Z) && A.near === 0 && A.b === 0 && B.near > 500, `2 a DC-3 standing, a car 16.5 m abeam (half span ${A.ext.sp.toFixed(1)} m), 600 frames: ${sameAll(A, Z) ? 'the same bits as with no car' : 'DIFFERS from no car'}; ${said(A, B)}; no car: armed ${Z.armed}, yields ${Z.y}; the old rule's bits ${at === null ? 'the same' : 'differ by frame ' + at + ' (its list arming ended the spawn grace: its ' + B.y + ' yields)'}`); }
 // 3 / 4 out of a hangar: the C172 inside, its nose 0.5 m inside the door, the hangar `side` m wider than the span a side and 1 m deeper
 // than the airframe behind it; a third of the throttle, the brake off, 1200 frames
 const outOf = side => (W, sim, fx, fz) => { const e = extent(sim, fx, fz), wIn = 2 * (e.sp + side), dIn = e.fw - e.bk + 1.5;
