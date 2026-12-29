@@ -41,3 +41,7 @@ UNIFY     FAIL  1070.6 s
 GATE PILOTMATRIX: PASS
 PILOTMATRIX PASS   503.2 s
 == line 11 start 00:56:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
+   line 11 exit 0 01:13:50
+GATE ROUTE: PASS
+ROUTE     PASS  1017.0 s
+== line 12 start 01:13:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
