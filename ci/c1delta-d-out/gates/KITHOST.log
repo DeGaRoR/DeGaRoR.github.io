@@ -1,0 +1,13 @@
+=== KITHOST ===
+the kit: 33 archetypes, 496 records (21.4 s)
+  D 1984 corners on the terrain, worst 0.53 cm (250 mirrored, 281 stretched records)
+  F REPORT: 139 of 427 kit houses wear exactly their unique house's texture sets and paint; the sets that differ (C3a's 48 finish sets): trimSet 140, roofSet 188, deckSet 142, floorSet 171, wallSet 128, postSet 118, stoneSet 63
+  G the full table: batch 2 meshes / 531 instances; instanced 312 meshes; 312 geometries, 1196350 vertices, 35.7 MB of vertex + index data, 489 looks, built in 421 ms
+  64/64 checks, 22.7 s
+GATE KITHOST: PASS
+
+──────── summary ────────
+KITHOST   PASS    22.7 s
+total             22.7 s
+
+BATTERY: PASS
