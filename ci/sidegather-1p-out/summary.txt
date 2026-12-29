@@ -8,4 +8,6 @@ BUILD | exit 0
 PAVEMENT | exit 0 | 57 s | GATE PAVEMENT: PASS;
 PATCHWORKER | exit 0 | 408 s | GATE PATCHWORKER: PASS;
 PREMISES | exit 0 | 70 s | GATE PREMISES: PASS;
+STRIPINC | exit 0 | 341 s | GATE STRIPINC: PASS;
+ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
 == FAIL rows, word for word
