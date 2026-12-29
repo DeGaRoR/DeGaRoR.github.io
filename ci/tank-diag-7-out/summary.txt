@@ -1,3 +1,8 @@
+DONE tank-diag-7 - NO DATA (e0f358ac6a; WORKER-7; 13:11-13:20Z 29 Dec; job.sh exit 0; 0 OOM kills; read only, the build never committed): check, build cure and both diags exit 0, but BOTH diags (camel_2026-10, pc6_skis) THREW in tank_diag7.js's own cdiff() before printing any comparison - the same error on both:
+    THREW: TypeError: Cannot read properties of undefined (reading 'slice') |     at cdiff (ci_input/tank7/tank_diag7.js:47:145) |     at cdiff (ci_input/tank7/tank_diag7.js:46:92) |     at ci_input/tank7/tank_diag7.js:49:62
+  tank_diag7.js line 47 around column 145: 'x).slice(0, 200) + ' -> ' + JSON.stringify(y).slice(0, 200)); } return out; };' - cdiff calls .slice on an undefined value (it recurses: cdiff at cdiff). The diag script needs a fix; nothing here says which save field moves the energy group.
+
+== job.sh's own summary (word for word):
 DONE tank-diag-7
 13:11:43 HEAD e0f358ac6a4012a09351ef86864b9d6de2c14c57
 13:11:47 build cure exit 0
