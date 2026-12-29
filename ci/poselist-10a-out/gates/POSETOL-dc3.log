@@ -1,0 +1,37 @@
+  PASS 4 ?posetol=0 / FLYDIY_POSE_TOL = 0: the floor everywhere, no link-only frame, every rig written (a future replay sets FLYDIY_POSE_TOL = 0)
+  PASS 2/3 the pause, photo mode and a moved damage state are forced exact before any other reason (the cockpit's included)
+  PASS 2/3 a forced frame is exact even when nothing moved (mustExact, model._poseExact), and a view change is forced ('cam') before the cockpit's floor
+  PASS   the negative control's widening is 1 unless a page sets FLYDIY_POSE_TOLX > 1
+  PASS 4 POSE-LIST: every other list keeps an item only when the rigs may (listForce: ?posetol=0, held, dmg, a break...; the 1 s net at the floor) and not with ?poselist=0
+  (game page live: true; canvas 1920 x 1080)
+  (reference page live: true; canvas 1920 x 1080)
+  (the chase eye 40.6 m out)
+  (frames 910; the game page kept 49 frames and 2242 rigs; damage moved on 4 frames; structural {"damaged":true,"broken":27})
+  (taxi: 144 frames, largest gap 4.209 mm / 0.180 px past the floors; forced 0 (largest 0.000 mm); why {"eye":144}; negative 0 over, 0.00 px)
+  (cockpit: 60 frames, largest gap 2.868 mm / 0.190 px past the floors; forced 1 (largest 0.000 mm); why {"cam":1,"cockpit":59}; negative 0 over, 0.00 px)
+  (back to orbit: 96 frames, largest gap 5.063 mm / 0.223 px past the floors; forced 1 (largest 0.000 mm); why {"cam":1,"eye":95}; negative 0 over, 0.00 px)
+  (pause: 60 frames, largest gap 5.133 mm / 0.192 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (photo: 60 frames, largest gap 4.292 mm / 0.184 px past the floors; forced 30 (largest 0.000 mm); why {"held":30,"eye":30}; negative 0 over, 0.00 px)
+  (hard landing: 310 frames, largest gap 3.000 mm / 0.075 px past the floors; forced 247 (largest 0.000 mm); why {"eye":63,"dmg":3,"not asked":244}; negative 0 over, 0.00 px)
+  (negative: 180 frames, largest gap 105.801 mm / 5.250 px past the floors; forced 1 (largest 0.200 mm); why {"eye":179,"net":1}; negative 5046 over, 5.25 px)
+  PASS   the player's canvas: both pages draw 1920 x 1080 at the plant and at the end (every px here is the player's, not the default 150)  [game 1080, reference 1080, the plant read 1080]
+  PASS   the pages fly the same: their nodes agree to the bit every frame  [largest node gap 0]
+  PASS SEES the game page keeps its pose on some frames and some rigs (the bound is not met by never skipping)  [kept 49 frames, 2242 rigs]
+  PASS 1 taxi: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [144 frames, 0.180 px]
+  PASS 1 cockpit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [60 frames, 0.190 px]
+  PASS 1 back to orbit: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [96 frames, 0.223 px]
+  PASS 1 hard landing: every mesh within 0.25 px of the exact pose at its nearest point (+ the two floors)  [310 frames, 0.075 px]
+  PASS 1 the nodes: the largest move a kept frame hid is under 0.25 px at the nearest point (POSE_TOL.S.maxSkipPx)  [0.172 px]
+  PASS 1 SEAMS: no edge a posed mesh shares with a neighbour opens past 1/4 px a side (0.5 px + the floors) against the exact page  [10243 pairs (102 posed meshes, 196 mesh pairs), largest 0.170 px]
+  PASS NEGATIVE CONTROL (seams): a crack planted at 2 x the bound at its own point is over (the seam row catches a seam just past 1/2 px)  [{"over":true,"mm":30.895,"pair":64,"kind":"two buffers","aimMm":30.895,"movedMm":30.895,"boundMm":15.448,"mpp":28.495,"h":1080}; the x30 taxi: 37364 pair-frames over (info)]
+  PASS   a crack planted at 1/2 the bound is not over (the bound is the row's, not a hair trigger)  [{"over":false,"mm":7.724,"pair":64,"kind":"two buffers","aimMm":7.724,"movedMm":7.724,"boundMm":15.448,"mpp":28.495,"h":1080}]
+  PASS 2 the hard landing breaks the gear and moves the damage state; those frames are forced (why dmg)  [dmg frames 4, broken 27]
+  PASS 2/3 every forced frame (dmg, held, net) within the two floors of the exact pose  [0 mesh-frames over]
+  PASS 3 pause: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 3 photo: its frames are held (forced exact)  [{"held":30,"eye":30}]
+  PASS 4 ?posetol=0: no link-only frame, no rig kept  [link-only 0, rigs kept 0]
+  PASS SEES (POSE-LIST) the game page keeps some items of the other lists on posed frames (struts, legs, surfaces, floats, tail parts)  [kept 4006 {"stretch":[1825,1523],"surf":[5303,2721]}]
+  PASS 4 ?posetol=0: no item of the other lists kept (POSE-LIST forced as the rigs are)  [kept 0]
+  PASS NEGATIVE CONTROL: the tolerance widened x30 breaks row 1 (the comparison can see a real gap)  [5046 mesh-frames over]
+  PASS   no new page errors  [0 vs 0]
+GATE POSETOL: PASS
