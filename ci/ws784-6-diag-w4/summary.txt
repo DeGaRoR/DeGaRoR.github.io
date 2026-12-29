@@ -1,1 +1,2 @@
-RUNNING ws784-6-diag (* A0 REDS) on WORKER-4 since 16:40Z; its out lands in ci/ws784-6-diag/ as it grows
+RUNNING ws784-6-diag on WORKER-4, 16:41Z; jobdiag6.sh's exit.txt so far (ci/ws784-6-diag/exit.txt):
+build 0
