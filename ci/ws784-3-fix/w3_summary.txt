@@ -1,4 +1,4 @@
-PAUSED after FLOATBITS ws784-3-fix (A0 REDS: t29b-1 first; resumed after it from FLOATCG)
+RUNNING ws784-3-fix (W3; resumed after FLOATBITS; the job's own exit.txt below)
 HEAD a93a0d45be33f5dd2b99d8549133ad1867b2a6f7
 build 0
 FLOATBITS 1 GATE FLOATBITS: FAIL
