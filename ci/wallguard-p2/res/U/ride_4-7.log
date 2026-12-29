@@ -1,0 +1,13 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5#4 (32866 ms) broken 80 pieces 7 first 1
+  inh    leak 8/1232793 (0.00001, >1cm 0, >5cm 0, piece 0, worst 0.0026 m) by {"drawnPane":4,"reveal":4}
+         tornNoStrain 3774 overStretched 10372 rigid bad 0/5175000 worst 0  bayTorn 0  removed 44947 torn 10335 cut 24083 followed 8961  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":823}
+trunk-2.5#5 (28390 ms) broken 64 pieces 6 first 1
+  inh    leak 45/1536428 (0.00003, >1cm 0, >5cm 0, piece 0, worst 0.0042 m) by {"drawnPane":6,"reveal":6,"joint":28,"toele":5}
+         tornNoStrain 3411 overStretched 5695 rigid bad 0/5175000 worst 0  bayTorn 0  removed 41441 torn 7768 cut 24791 followed 7620  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":610}
+trunk-2.5#6 (27975 ms) broken 67 pieces 6 first 1
+  inh    leak 193/1625261 (0.00012, >1cm 29, >5cm 0, piece 0, worst 0.0331 m) by {"joint":56,"doorPanel":137}
+         tornNoStrain 3533 overStretched 69734 rigid bad 0/5175000 worst 0  bayTorn 0  removed 41773 torn 13703 cut 11624 followed 14895  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":541}
+trunk-2.5#7 (27290 ms) broken 60 pieces 7 first 1
+  inh    leak 88/1305594 (0.00007, >1cm 0, >5cm 0, piece 0, worst 0.0042 m) by {"drawnPane":44,"reveal":44}
+         tornNoStrain 3469 overStretched 15164 rigid bad 0/5175000 worst 0  bayTorn 0  removed 42702 torn 8975 cut 22761 followed 9245  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":853,"backTw":0,"backFree":0,"done":true,"ms":631}

@@ -1,0 +1,7 @@
+build exit 0
+study exit 0
+res.cases.0.schemes.inh: mirrorMax 0.156 mm over 122336, past 0.1 mm 3, past 1 mm 0
+   {"d":"0.156 mm","t":3.72,"tri":[504,505,506],"rest":[83.06,84.98,7.43],"restSin":0.08541,"live":[12351.44,12358.71,7.43],"liveSin":0.00013,"off":[0,-15.83,-51.41],"q":0.02926,"cut":true,"recCage":true,"w":0.463,"freshVsW":315.269,"freshVsMirror":315.112,"dv":19,"bv":0}
+   {"d":"0.111 mm","t":3.97,"tri":[504,505,506],"rest":[83.06,84.98,7.43],"restSin":0.08541,"live":[12325.64,12332.98,7.43],"liveSin":0.0001,"off":[0,-15.83,-51.41],"q":0.0222,"cut":true,"recCage":true,"w":0.1102,"freshVsW":518.753,"freshVsMirror":518.643,"dv":19,"bv":0}
+   {"d":"0.109 mm","t":3.47,"tri":[504,505,506],"rest":[83.06,84.98,7.43],"restSin":0.08541,"live":[12325.13,12332.37,7.43],"liveSin":0.00014,"off":[0,-15.83,-51.41],"q":0.03117,"cut":true,"recCage":true,"w":0.5587,"freshVsW":258.2,"freshVsMirror":258.31,"dv":19,"bv":0}
+DONE-SUM

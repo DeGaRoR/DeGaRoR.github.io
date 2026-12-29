@@ -1,0 +1,7 @@
+build metal: 46 groups, classes {"rigid":144156,"cover":85698,"wall":113616,"keep":20484}
+trunk-2.5 (25796 ms) broken 70 pieces 6 first 73
+  inh    leak 33/560169 (0.00006, >1cm 0, >5cm 0, piece 0, worst 0.0092 m) by {"drawnPane":1,"reveal":1,"doorPanel":31}
+         tornNoStrain 2692 overStretched 32456 rigid bad 0/3933000 worst 0  bayTorn 0  removed 40152 torn 7661 cut 21986 followed 9003  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":1150,"backTw":0,"backFree":0,"done":true,"ms":624}
+trunk-2.5#1 (30053 ms) broken 93 pieces 7 first 1
+  inh    leak 95/1498835 (0.00006, >1cm 0, >5cm 0, piece 0, worst 0.0045 m) by {"drawnPane":37,"reveal":37,"joint":20,"doorPanel":1}
+         tornNoStrain 3871 overStretched 62528 rigid bad 0/5175000 worst 0  bayTorn 0  removed 44945 torn 12718 cut 16991 followed 13175  inh {"places":65902,"tube":0,"tubeFar":0,"cover":33195,"wall":22996,"wallFar":28,"rigid":9683,"parts":32,"bigParts":13,"keep":20484,"over8":1150,"backTw":0,"backFree":0,"done":true,"ms":537}

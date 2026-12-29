@@ -1,0 +1,5 @@
+build exit 0
+study exit 0
+res.cases.0.schemes.inh: mirrorMax 0.016 mm over 122336, past 0.1 mm 0, past 1 mm 0
+res.cases.1.schemes.inh: mirrorMax 0.039 mm over 152920, past 0.1 mm 0, past 1 mm 0
+DONE-SUM
