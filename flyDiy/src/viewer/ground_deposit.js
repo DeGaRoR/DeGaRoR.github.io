@@ -402,11 +402,8 @@
   // ---- THE WEATHER ON THE COAT, once in a while (the page: every second): rain (0..1) washes and RE-WETS, water under craft z
   // waterZ (null: none) washes fast; in the open the mud DRIES (its wetness e-folds over tDry s: the gloss goes, the roughness
   // and the relief come up) and the dust film rain takes off fast (a veil, not a crust)
-  // keep (the page, WS-818): when nothing but the drying ran (no rain, no water: the mud's wetness x dry, the dust and the
-  // mud untouched), the dirty box and ver are left alone and dry is returned - the smoothed cover is linear in the wetness,
-  // so the caller scales the textures' wetness by it instead of smoothing the whole grid again. Else (and without keep) 0.
-  function wash(G, dt, rain, waterZ, keep) {
-    if (!G || !(dt > 0)) return 0;
+  function wash(G, dt, rain, waterZ) {
+    if (!G || !(dt > 0)) return;
     const r = rain > 0 ? rain * K.rain * dt : 0;
     const kw = waterZ != null ? Math.min(1, K.water * dt) : 0;
     const dry = Math.exp(-dt / K.tDry), rw = rain > 0 ? Math.min(1, rain * K.kRewet * dt) : 0, rd = rain > 0 ? Math.min(1, rain * K.rainDust * dt) : 0;
@@ -424,10 +421,8 @@
         G.wet[c] = under ? 1 : rw > 0 ? G.wet[c] + (1 - G.wet[c]) * rw : G.wet[c] * dry;
       }
     }
-    if (keep && !(rain > 0) && waterZ == null) return dry;
     G.dirty[0] = 0; G.dirty[1] = 0; G.dirty[2] = 0; G.dirty[3] = nx - 1; G.dirty[4] = ny - 1; G.dirty[5] = G.nz - 1;
     G.ver++;
-    return 0;
   }
   // ---- RAIN ON THE SKIN (THE USER via A0, 16 Nov: "upward faces darker + glossier in rain, drying after"): the skin's
   // wetness w (0..1), the page's state - it rises toward the day's rain over tWet s and dries back over tDry s after (a

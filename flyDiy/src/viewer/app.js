@@ -10147,20 +10147,19 @@
   function gdDispose() {
     const U = gdU();
     if (GDX.tMud) GDX.tMud.dispose(); if (GDX.tFw) GDX.tFw.dispose();
-    GDX.G = null; GDX.tMud = GDX.tFw = GDX.bMud = GDX.bFw = null; GDX.lit = null; GDX.dry = null;
+    GDX.G = null; GDX.tMud = GDX.tFw = GDX.bMud = GDX.bFw = null; GDX.lit = null;
     if (U && U.tGdMud) { U.tGdMud.value = null; U.tGdFw.value = null; }
   }
   // every cell clean again, on the grid and in the textures (nothing to do on a grid that never held any)
   function gdWipe() {
     const G = GDX.G;
     if (!G || !(GDX.lit || G.dirty[3] >= G.dirty[0])) return;
-    GROUND_DEPOSIT.clear(G); GDX.lit = null; GDX.dry = null;
+    GROUND_DEPOSIT.clear(G); GDX.lit = null;
     G.dirty[0] = G.dirty[1] = G.dirty[2] = 0; G.dirty[3] = G.nx - 1; G.dirty[4] = G.ny - 1; G.dirty[5] = G.nz - 1;
     gdUpload(); GDX.lit = null;
   }
   // the dirty box smoothed and the bytes written (the box's z slabs, two cells either side: the blur's reach)
   function gdUpload() {
-    if (GDX.dry) gdDryStep(Infinity);   // (WS-818: a drying still being spread ends first, or its cells would dry twice)
     const G = GDX.G, d = G.dirty, t0 = performance.now();
     if (d[3] >= d[0]) {
       const L = GDX.lit || (GDX.lit = [d[0], d[1], d[2], d[3], d[4], d[5]]);
@@ -10178,32 +10177,6 @@
     GDX.tMud.needsUpdate = true; GDX.tFw.needsUpdate = true;
     d[0] = G.nx; d[1] = G.ny; d[2] = G.nz; d[3] = d[4] = d[5] = -1;
     GDX.ver = G.ver; GDX.msUp = performance.now() - t0;
-  }
-  // (PERF-LEAD, WS-818, 29 Dec: the 5-s wash on a dry day smoothed the whole lit box again and re-sent both textures, ~31 ms in
-  // ONE picture every 5 s (the DC-3 at home, a CPU profile of the climb). Nothing but the mud's wetness had changed, by x dry,
-  // and the smoothed cover is linear in it, so the textures' wetness is scaled by the same factor instead, a few layers a
-  // picture under a budget (ms), and the wetness texture alone is sent once at the end. The same numbers as the full smooth.)
-  function gdDryStart(f) {
-    const G = GDX.G, L = GDX.lit;
-    if (!G || !L || !G.cov2 || !(f > 0 && f < 1)) return;
-    if (GDX.dry) gdDryStep(Infinity);
-    // (the blur reaches 2 cells past every dirty box the lit box gathered)
-    GDX.dry = { f, k: Math.max(0, L[2] - 2), k1: Math.min(G.nz - 1, L[5] + 2), i0: Math.max(0, L[0] - 2), j0: Math.max(0, L[1] - 2),
-      i1: Math.min(G.nx - 1, L[3] + 2), j1: Math.min(G.ny - 1, L[4] + 2), ms: 0, n: 0 };
-  }
-  function gdDryStep(ms) {
-    const G = GDX.G, J = GDX.dry;
-    if (!G || !J || !G.cov2) { GDX.dry = null; return; }
-    const t0 = performance.now(), C2 = G.cov2, bf = GDX.bFw, f = J.f;
-    while (J.k <= J.k1) {
-      GROUND_DEPOSIT.eachRun(G, J.i0, J.j0, J.k, J.i1, J.j1, J.k, (c0, c1) => { for (let c = c0 * 2 + 1, e = c1 * 2 + 1; c <= e; c += 2) {
-        const w = C2[c]; if (w > 0) { const v = w * f; C2[c] = v; bf[c] = 255 * v + 0.5; } } });
-      J.k++;
-      if (performance.now() - t0 > ms) break;
-    }
-    J.ms += performance.now() - t0; J.n++;
-    // (the spread is over BEFORE the texture is marked: whoever reads the mark sees a finished drying, never a half one - GATE DEPOSITCOST row 4)
-    if (J.k > J.k1) { GDX.dry = null; GDX.msDry = J.ms; GDX.nDry = J.n; GDX.tFw.needsUpdate = true; }
   }
   function gdFrame(dt) {
     const U = gdU();
@@ -10235,14 +10208,12 @@
       GDX.washT += dt;
       const rain = soilNow ? soilNow.rainNow || 0 : 0;
       if (GDX.washT >= 5 && GDX.lit && (rain > 0 || water || G.mass > 0 || G.dustMass > 0)) {
-        const dry = GROUND_DEPOSIT.wash(G, GDX.washT, rain, water ? G.o[2] + 0.4 : null, true);
-        if (dry > 0) { if (G.mass > 0) gdDryStart(dry); }   // (WS-818: the drying alone - spread below; dust alone on a dry day changes nothing)
-        else { const L = GDX.lit; G.dirty[0] = L[0]; G.dirty[1] = L[1]; G.dirty[2] = L[2]; G.dirty[3] = L[3]; G.dirty[4] = L[4]; G.dirty[5] = L[5]; }   // (the washed cells are the ones that ever held any)
+        GROUND_DEPOSIT.wash(G, GDX.washT, rain, water ? G.o[2] + 0.4 : null);
+        const L = GDX.lit; G.dirty[0] = L[0]; G.dirty[1] = L[1]; G.dirty[2] = L[2]; G.dirty[3] = L[3]; G.dirty[4] = L[4]; G.dirty[5] = L[5];   // (the washed cells are the ones that ever held any)
         GDX.washT = 0;
       } else if (GDX.washT >= 5) GDX.washT = 0;
       GDX.upT += dt;
-      if (GDX.dry) gdDryStep(0.8);   // (WS-818: under 1 ms a picture)
-      else if (GDX.upT >= 0.25 && G.ver !== GDX.ver) { GDX.upT = 0; gdUpload(); }
+      if (GDX.upT >= 0.25 && G.ver !== GDX.ver) { GDX.upT = 0; gdUpload(); }
     }
     // the skin's rain (water wets it as a shower does), and the block every frame (the rail's knobs move it at once)
     if (dt > 0) GDX.rainW = GROUND_DEPOSIT.rainStep(GDX.rainW, dt, water ? 1 : soilNow ? soilNow.rainNow || 0 : 0);
