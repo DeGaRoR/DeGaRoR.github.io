@@ -1,1 +1,18 @@
-RUNNING c1reds-c1 (started 07:39:40): claude/ci/c1reds-c1 f55b9914b, bash ci/c1reds-c1/run.sh "/workspace/wt-job-c1reds-c1/ci/c1reds-c1-out" as written, from the repo root, alone (one lane); run.sh writes ci/c1reds-c1-out/ itself (as the job says) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) c1reds-c1
+JOB c1reds-c1
+HEAD 4fcbd9010775a3f71d6b60f3776efc0249abc54e
+node v22.23.5 nproc 4 start 2026-12-29T07:39:43Z
+end 2026-12-29T07:42:16Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+CARDS | exit 0 | 2 s | GATE CARDS: PASS;
+HBPHONE | exit 0 | 137 s | GATE HBPHONE: PASS;
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+UISMOKE | exit 1 | 9 s | GATE UISMOKE: FAIL;
+EXTRA | exit 0
+== FAIL rows, word for word
+== extra.log (tail 80)
+_cards_check.js OK
+_hbphone_check.js OK
+app.js OK
