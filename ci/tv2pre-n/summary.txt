@@ -1,4 +1,4 @@
-RUNNING tv2pre-n on WORKER-4, 07:06Z; run.sh's summary so far (ci/tv2pre-n-out/summary.txt):
+RUNNING tv2pre-n on WORKER-4, 07:12Z; run.sh's summary so far (ci/tv2pre-n-out/summary.txt):
 RUNNING tv2pre-n
 JOB tv2pre-n
 HEAD 3cab14b0227992524f7bcdb097872f29312c0603
@@ -15,4 +15,5 @@ TREEWALK | exit 0 | 323 s | GATE TREEWALK: PASS;
 ANIMALS | exit 0 | 2 s | GATE ANIMALS: PASS;
 BOOT | exit 0 | 0 s | GATE BOOT: PASS;
 BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
+PROFILE | exit 0 | 356 s | GATE PROFILE: PASS;
 == FAIL rows, word for word
