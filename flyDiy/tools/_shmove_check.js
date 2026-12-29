@@ -48,16 +48,17 @@ const rows = dec => {
   const fly = run(dec, true, 3, 120, f => [f * 1.7, 300, 0]), fg = gaps(fly);          // 51 m/s: 1.7 m a frame -> 6 m in 4 frames
   r.fly = fg.every(g => g === 4); r.flyGap = fg[1];
   const fast = run(dec, true, 3, 60, f => [f * 30, 300, 0]); r.ceil = gaps(fast).every(g => g >= 3);   // 900 m/s: still never under every 3rd
-  const sunR = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.1) : SUN0);   // (0.1 deg of azimuth = 0.08 deg of arc at this elevation: over the 0.05 line) r.sun = sunR.includes(40) && !sunR.includes(39);
-  const sunL = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.05) : SUN0); r.sunLow = !sunL.some(f => f >= 40 && f < 62) && sunL.includes(62);   // the twin (REDS 29 Dec): 0.05 deg of azimuth = 0.04 of arc, under the line - no redraw till maxN
-  const mv = run(dec, true, 3, 60, still, null, f => f >= 10 && f < 20); r.mover = [10, 13, 16, 19].every(f => mv.includes(f)) && !mv.some(f => f > 2 && f < 10) && mv.includes(49) && !mv.some(f => f > 19 && f < 49);
+  const sunR = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.1) : SUN0);
+  r.sun = sunR.includes(40) && !sunR.includes(39); r.sunAt = sunR.filter(f => f >= 30 && f < 64).join(' ');   // (0.1 deg of azimuth = 0.08 deg of arc at this elevation: over the 0.05 line)
+  const sunL = run(dec, true, 3, 100, still, f => f >= 40 ? turn(SUN0, 0.05) : SUN0); r.sunLow = !sunL.some(f => f >= 40 && f < 62) && sunL.includes(62); r.sunLowAt = sunL.filter(f => f >= 30 && f < 64).join(' ');   // the twin (REDS 29 Dec): 0.05 deg of azimuth = 0.04 of arc, under the line - no redraw till maxN
+  const mv = run(dec, true, 3, 60, still, null, f => f >= 10 && f < 20); r.mover = [10, 13, 16, 19].every(f => mv.includes(f)) && !mv.some(f => f > 2 && f < 10) && mv.includes(49) && !mv.some(f => f > 19 && f < 49); r.moverAt = mv.filter(f => f < 52).join(' ');
   return r;
 };
 const r = rows(real);
 verdict(r.off, 'off is today: the switch off draws on exactly the old count (frames 2, 5, 8 ... at every 3rd), every frame at shrate 1');
 verdict(r.still && r.stillN === 7, 'standing still: the first draw, then one every maxN (30) frames - ' + r.stillN + ' in 200 frames (want 7; today: 66)');
 verdict(r.taxi && r.fly && r.ceil, 'moving: taxiing at 10.5 m/s a draw every ' + r.taxiGap + ' frames (6 m), flying at 51 m/s every ' + r.flyGap + ' (today\'s 3 is the ceiling: never under it at any speed)');
-verdict(r.sun && r.sunLow && r.mover, 'the sun turned 0.08 deg of arc redraws at once, 0.04 waits for maxN; an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then');
+verdict(r.sun && r.sunLow && r.mover, 'the sun turned 0.08 deg of arc redraws at once (draws ' + r.sunAt + ', want 32 40), 0.04 waits for maxN (' + r.sunLowAt + ', want 32 62); an animal\'s near rig moving keeps today\'s every 3rd while it moves, and only then (' + r.moverAt + ', want 2 10 13 16 19 49) - sun ' + r.sun + ', under ' + r.sunLow + ', mover ' + r.mover);
 // 5. the wiring
 const site = /const shDue = shDecide\(SHMOVE, Math\.max\(1, SHADOW_RATE\.every \| 0\), SHADOW_RATE\.n, cg, \[SUN\.x, SUN\.y, SUN\.z\]\);/.test(RW)
   && /if \(resized \|\| !sun\.shadow\.map \|\| SUNW\.dirty \|\| \(SUNW\.on && shDue\)\) \{ sun\.shadow\.needsUpdate = true; SHMOVE\.since = 0; SHMOVE\.last = \[cg\[0\], cg\[2\]\]; SHMOVE\.lastSun = /.test(RW)
