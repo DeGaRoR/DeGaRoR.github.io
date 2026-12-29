@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-29 05:52Z
+# WORKER-2 status, 2026-12-29 06:01Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1296,6 +1296,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 05:17 ws784-5: COMMITHYGIENE PASS, build 0, TANKTAIL PASS; FLOATBITS running (A0: ~95-115 min, run to the end; shards watched, none will be cut)
 - 05:33 ws784-5: FLOATBITS shard 0 done (~10 min), now shard=2/4
 - 05:52 DONE ws784-5: COMMITHYGIENE, TANKTAIL PASS, build 0, extra OK; FLOATBITS NO VERDICT: every shard hit node's ~2 GB heap limit (JS heap out of memory) at ~700 s, run_gates spawns it without the gate's --max-old-space-size=6144; one shard printed FAIL list:27 as loaded (300 objects differ). Now running the 4 shards directly with the gate's own heap flag (floatbits_direct/)
+- 06:01 A0 NEW ORDER: w8probe-1 (alone) -> c1delta-j -> ws784-7 (needs ~7 GB free) -> planes-boomprobe-1. My FLOATBITS-direct extra STOPPED (NO VERDICT, cut; superseded by ws784-7). w8probe-1 (7f72eeba9) STARTED, alone
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
