@@ -57,3 +57,23 @@ SyntaxError: /workspace/wt-job-weakphone-trace-1/out-weakphone-trace-1/trace_idl
 
 Node.js v22.23.5
 BUILD | weak 46e6252eb9 | exit 0
+TRACE | weak | exit 0 | 5938 bytes
+node:internal/modules/cjs/loader:1928
+    throw err;
+    ^
+
+SyntaxError: /workspace/wt-job-weakphone-trace-1/out-weakphone-trace-1/trace_weak.json: Unexpected number in JSON at position 2 (line 1 column 3)
+    at parse (<anonymous>)
+    at Object..json (node:internal/modules/cjs/loader:1925:39)
+    at Module.load (node:internal/modules/cjs/loader:1505:32)
+    at Function._load (node:internal/modules/cjs/loader:1309:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)
+    at Module.require (node:internal/modules/cjs/loader:1527:12)
+    at require (node:internal/modules/helpers:147:16)
+    at [eval]:1:9
+    at runScriptInThisContext (node:internal/vm:209:10)
+    at node:internal/process/execution:446:12
+
+Node.js v22.23.5
+SHARES | main-thread ms per 30 s idle, blocker in: base null | blur null | instruments null | idle timers null | weak with all cures null (drawing + the rest)
+DONE

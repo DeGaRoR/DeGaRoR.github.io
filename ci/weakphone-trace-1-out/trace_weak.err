@@ -1,0 +1,3 @@
+[+56s] block {"taskMs":4856,"scriptMs":2345,"layoutMs":0,"layouts":0,"styleMs":0,"styles":0,"otherMs":2511,"drawn":0,"loaf":355,"loafMs":24019,"styleLayoutMs":967,"renderMs":1702,"longTasks":0,"blurred":0,"noblur":true}
+[+113s] block+blur {"taskMs":4901,"scriptMs":2291,"layoutMs":0,"layouts":0,"styleMs":0,"styles":0,"otherMs":2610,"drawn":0,"loaf":363,"loafMs":24307,"styleLayoutMs":1020,"renderMs":1811,"longTasks":0,"blurred":1133,"noblur":false}
+[+170s] noblock {"taskMs":4349,"scriptMs":2125,"layoutMs":0,"layouts":0,"styleMs":0,"styles":0,"otherMs":2224,"drawn":0,"loaf":358,"loafMs":24200,"styleLayoutMs":981,"renderMs":1715,"longTasks":0,"blurred":0,"noblur":true}
