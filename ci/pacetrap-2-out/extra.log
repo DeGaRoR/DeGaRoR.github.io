@@ -1,0 +1,9 @@
+app.js OK
+_pacetrap_check.js OK
+== MUTANT: app.js from 4d5ce1961a
+mutant exit 1
+FAIL the trap's lateness test is in PACE and the loop takes the given time before the recorder
+FAIL switched on, the same work: 21.1 % shown late, 0 old refreshes taken
+FAIL CONTROL: without the lateness test a prompt refresh at 144 Hz IS taken (0 times): row 3 can fail
+GATE PACETRAP: FAIL (3)
+restored

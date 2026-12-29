@@ -1,7 +1,8 @@
-RUNNING pacetrap-2
+DONE ALL PASS pacetrap-2
 JOB pacetrap-2
 HEAD 0931c0a73e178e300710c9c0db1bd150cd36e860
 node v22.23.5 nproc 4 start 2026-12-29T09:14:22Z
+end 2026-12-29T09:16:35Z
 == verdicts
 COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -10,4 +11,17 @@ EVENWAIT | exit 0 | 0 s | GATE EVENWAIT: PASS;
 PACE | exit 0 | 0 s | GATE PACE: PASS;
 STEADY20 | exit 0 | 0 s | GATE STEADY20: PASS;
 FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+UISMOKE | exit 0 | 127 s | GATE UISMOKE: PASS;
+MATONCE | exit 0 | 0 s | GATE MATONCE: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+app.js OK
+_pacetrap_check.js OK
+== MUTANT: app.js from 4d5ce1961a
+mutant exit 1
+FAIL the trap's lateness test is in PACE and the loop takes the given time before the recorder
+FAIL switched on, the same work: 21.1 % shown late, 0 old refreshes taken
+FAIL CONTROL: without the lateness test a prompt refresh at 144 Hz IS taken (0 times): row 3 can fail
+GATE PACETRAP: FAIL (3)
+restored

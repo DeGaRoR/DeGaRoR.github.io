@@ -1,0 +1,16 @@
+PASS the PACE block and the loop's head are in app.js
+FAIL the trap's lateness test is in PACE and the loop takes the given time before the recorder
+PASS the fault is there with the switch off: 21.1 % shown late (14.9 % by the frames' times)
+FAIL switched on, the same work: 21.1 % shown late, 0 old refreshes taken
+PASS the recorder does not flatter the gain: 14.9 % to 14.9 % late by the frames' times, 21.1 % to 21.1 % shown (the frames' times read work past 33 ms short in both: a pair reads the shown pictures too)
+PASS the mean stays 30 (29.99) and the game keeps the wall's time (0.017 s)
+PASS light work at 60 Hz: no refresh taken, the same frames
+PASS light work at 120 Hz: no refresh taken, the same frames
+PASS light work at 144 Hz: no refresh taken, the same frames
+FAIL CONTROL: without the lateness test a prompt refresh at 144 Hz IS taken (0 times): row 3 can fail
+PASS work ending just before the refresh, back to back, is not made worse: 4.3 % to 4.3 % shown late
+PASS work past 33 ms is not made worse (24.9 to 24.9 fps)
+PASS fps 60: no refresh taken
+PASS fps off: no refresh taken
+PASS a rig's clock is never touched
+GATE PACETRAP: FAIL (3)
