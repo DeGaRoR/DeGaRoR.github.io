@@ -1,0 +1,9 @@
+=== FLOATLETTERS ===
+12 checks
+GATE FLOATLETTERS: PASS
+
+──────── summary ────────
+FLOATLETTERS PASS     0.0 s
+total              0.0 s
+
+BATTERY: PASS

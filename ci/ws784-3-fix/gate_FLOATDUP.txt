@@ -1,0 +1,10 @@
+=== FLOATDUP ===
+  ok     a spec update: floats 1, cage hulls 2/2 shown, physics hulls 0/0 shown, model.floatRigs 12 (one pair: 2 cage hulls, 0 physics hulls shown)
+9 checks, 0 failed (183 s)
+GATE FLOATDUP: PASS
+
+──────── summary ────────
+FLOATDUP  PASS   184.8 s
+total            184.8 s
+
+BATTERY: PASS
