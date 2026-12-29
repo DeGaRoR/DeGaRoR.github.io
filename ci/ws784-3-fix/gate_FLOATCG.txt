@@ -1,0 +1,10 @@
+=== FLOATCG ===
+    1: 0.9909368913883547 (held) | 2: 0.9909368913883547 (held) | 3: 0.9909368913883547 (held)
+  ok    the PA-18 on floats keeps its file's station 0.9909368913883547, three builds
+GATE FLOATCG: PASS
+
+──────── summary ────────
+FLOATCG   PASS  1025.2 s
+total           1025.2 s
+
+BATTERY: PASS
