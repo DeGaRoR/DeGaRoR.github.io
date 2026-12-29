@@ -1,4 +1,5 @@
-RUNNING known-rec-1 on WORKER-4, 20:35Z; job.sh's steps so far (ci/known-rec-1-out/steps.txt):
+RUNNING known-rec-1 on WORKER-4, 20:44Z; job.sh's steps so far (ci/known-rec-1-out/steps.txt):
 20:27:53 HEAD a5d6e2dae5af96f425629fbb4a29e815357a374d
 20:27:56 build exit 0
 20:35:44 SAMEBITS list:11 --only SAVED exit 1
+20:44:08 SAMEBITS list:95 --only SAVED exit 1
