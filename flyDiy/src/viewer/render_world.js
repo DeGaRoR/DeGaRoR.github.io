@@ -7151,8 +7151,22 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
       // ?treepace=pace (or =1) brings TREE-PACE back; ?treepace=0 (or =flat) is flat, as the old A/B URLs say. TREE_FILL.paceMode(m) live.
       const TREE_PACE_DEFAULT = 'flat';   // <- THE ONE LINE, THE USER'S CALL (24 Dec: 'Yes, fixed 4 ms'): 'flat' = the flat 4 ms, 'pace' = TREE-PACE
       { const q = typeof location !== 'undefined' && /[?&]treepace=([^&]*)/.exec(location.search || ''), v = q ? q[1] : '';
-        FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : TREE_PACE_DEFAULT; }
+        FILL.paceMode = v === 'pace' || v === '1' ? 'pace' : v === '0' || v === 'flat' ? 'flat' : v === 'room' ? 'room' : TREE_PACE_DEFAULT; }
       FILL.pace = FILL.paceMode === 'pace';
+      // WS-836 TREE-ROOM (Perf Lead 29 Dec, A0's evenness study: the flat 4 ms sits on 90-97 % of the pictures for the first ~2 min and pushes the
+      // average over the 33-ms line; at 1 ms the 3080's 5K seat taxi went 88 -> 94 % on time, but the ring would take ~4x as long). ?treepace=room
+      // (or TREE_PACE_DEFAULT = 'room', the user's call): THE FILL TAKES THE ROOM LEFT IN THE PICTURE - the opposite of TREE-PACE, a slow picture
+      // gets LESS. The room = roomShare of the picture's length at the cap (the pacer's frameMs) less the frame's other work (the pacer's work
+      // average less the fill's own average); moving: at least roomMinMs, at most budgetMs (the flat 4); standing: at most paceMaxMs. No reading
+      // yet (the first frames, a rig's lockstep): the flat budget. fillRoomGrant is cut whole by GATE TREEROOM.
+      FILL.roomShare = FILL.roomShare || 0.85; FILL.roomMinMs = FILL.roomMinMs || 1; FILL.roomAvg = 0;
+      // ROOM-GRANT BEGIN
+      const fillRoomGrant = (F, work, frame, moving) => {
+        if (!(work > 0) || !(frame > 0)) return F.budgetMs;
+        const room = F.roomShare * frame - Math.max(0, work - F.roomAvg);
+        return Math.max(F.roomMinMs, Math.min(moving ? F.budgetMs : Math.max(F.budgetMs, F.paceMaxMs), room));
+      };
+      // ROOM-GRANT END
       // TREE-SETTLE (Perf Lead 24 Dec, option (b) for the user): under the loading screen's 'settle' step (app.js worldAtRest, the user's B9 rule: no
       // background loading in the garage or in flight) the woods take the rest of the step's slice (FLYDIY_SLICE.until), not the flat 4 ms a call -
       // flat, the step met its 1 500-update cap with the far queue still busy (ROUNDTRIP's rest at the stand, FRAMECOST's stand rows).
@@ -8008,7 +8022,7 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
             unitMs: +SPAN.unit.toFixed(3), maxUnitMs: +SPAN.maxUnit.toFixed(3), walkSeg: FILL.walkSeg });
             if (reset) { SPAN.maxOver = 0; SPAN.maxUnit = 0; } return o; },
           // TREE-FLAT: the step's pacing, live (the rig's A/B without a reload): 'flat' (the default, ?treepace=0) or 'pace' (?treepace=pace)
-          paceMode: m => { if (m === 'pace' || m === 'flat') { FILL.paceMode = m; FILL.pace = m === 'pace'; } return FILL.paceMode; },
+          paceMode: m => { if (m === 'pace' || m === 'flat' || m === 'room') { FILL.paceMode = m; FILL.pace = m === 'pace'; } return FILL.paceMode; },
           walkSeg: n => { if (n !== undefined) FILL.walkSeg = Math.max(1, Math.min(1e6, n | 0)); return FILL.walkSeg; },   // TREE-FLAT: the walk's segment (points)
           // G2933 (TREE-STREAM): the ring's own clock and census - need -> ready (n, meanMs, maxMs, maxFr, nearMaxMs: a new
           // part the eye could see the fill of, late: past FILL.lateS), the cards standing in (standIn, standInNear inside
@@ -8125,11 +8139,15 @@ function* buildWorldSceneSteps(scene, world, renderer, camera, shedDims) {
         if (cg && paceCg && t > paceLast && Math.hypot(cg[0] - paceCg[0], cg[2] - paceCg[1]) * 1000 > FILL.paceStillMps * (t - paceLast)) paceMoved = t;
         if (cg) paceCg = [cg[0], cg[2]];
         paceK = FILL.pace && paceLast && t - paceMoved > FILL.paceStillS * 1000 ? Math.max(1, Math.min(250, t - paceLast) * 0.06) : 1; paceLast = t;
-        const full = Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
+        const PCr = FILL.paceMode === 'room' && typeof window !== 'undefined' ? window.FLYDIY_PACE : null;   // WS-836 TREE-ROOM (above)
+        const full = PCr && PCr.workAvg ? fillRoomGrant(FILL, PCr.workAvg(), PCr.frameMs(), t - paceMoved <= FILL.paceStillS * 1000)
+          : Math.min(Math.max(FILL.budgetMs, FILL.paceMaxMs), FILL.budgetMs * paceK);
         // PLANT-CALM (A0 20 Dec): while the aircraft moves, the frame that redraws the world's sun map builds no far trees on top (an urgent chunk still does)
         const paced = paceMs = FILL.calm && paceK === 1 && SHADOW_RATE.due() ? Math.min(full, FILL.calmMs) : full;
         const SLc = FILL.settle && typeof window !== 'undefined' ? window.FLYDIY_SLICE : null, slLeft = SLc && SLc.until ? (SLc.until - performance.now()) * 0.5 : 0;   // (TREE-SETTLE: half of what the slice has left, the other streamers keep their calls)
+        const tF = performance.now();
         fillStep(eye, Math.max(urgentNow ? Math.max(paced, FILL.urgentMs) : paced, slLeft), cg);
+        if (PCr) FILL.roomAvg += 0.1 * (performance.now() - tF - FILL.roomAvg);   // WS-836: the fill's own share, as the pacer's average weighs the frame (0.1)
         rdyFrame(eye);
         LAT.frame++;
         STAT.frameMax = Math.max(STAT.frameMax || 0, performance.now() - t);

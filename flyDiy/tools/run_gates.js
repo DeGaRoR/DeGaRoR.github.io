@@ -1453,6 +1453,7 @@ const GATES = [
   // C172's legs and fairings hold mud, the wing tops, windscreen, cowl and fuselage tops none, a leg's lee under a third of its
   // front; rain and water wash it; seeded (~12 s; --selftest, --show)
   { id: 'DEPOSITCOST', file: '_depositcost_check.js', tier: 'core', wall: 10 },   // PERF-LEAD 10 Dec: the mud and dust blurred only where there can be any (22 ms every 0.25 s of a roll) - the old function's numbers to the bit
+  { id: 'TREEROOM', file: '_treeroom_check.js', tier: 'core', wall: 5 },   // WS-836 Perf Lead 29 Dec: the forest fill's 'room' mode (?treepace=room) takes the room left in the picture - at least 1 ms, at most 4 moving, never more for a slower picture; the flat 4 ms stays the default
   { id: 'MIRROWN', file: '_mirrown_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 10 Dec: the water's mirror captured only for the water that can read it (?mirown=1, off)
   { id: 'HULLOVER', file: '_hullover_check.js', tier: 'core', wall: 20 },   // PERF-LEAD 16 Dec: the aeroplane's own reflection only where the drawn water can show it (?hullover=0: the lake's whole box, as before)
   { id: 'MUDDEPOSIT', file: '_muddeposit_check.js', tier: 'core', wall: 45 },
