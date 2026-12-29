@@ -1,1 +1,40 @@
-RUNNING phone-freeze-2 (started 02:12:38): claude/ci/phone-freeze-2 140fbd408, bash ci/phone-freeze-2/run.sh "/workspace/wt-job-phone-freeze-2/out-phone-freeze-2" as written, from the repo root, alone (one lane); out-phone-freeze-2/ copied to ci/phone-freeze-2-out/ (PNGs and JSONs included) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) phone-freeze-2
+JOB phone-freeze-2
+HEAD 0603122144c30b3b0b6479b8100e28cd293e9226
+node v22.23.5 nproc 4 start 2026-12-29T02:12:41Z
+end 2026-12-29T03:31:02Z
+== verdicts
+COMMITHYGIENE | exit 0 | 1 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+BOOT | exit 0 | 0 s | GATE BOOT: PASS;
+WAKELOCK | exit 1 | 304 s | NO VERDICT
+GLLOSS | exit 0 | 0 s | GATE GLLOSS: PASS;
+BOOTLIFT | exit 0 | 1509 s | GATE BOOTLIFT: PASS;
+BACKGUARD | exit 0 | 0 s | GATE BACKGUARD: PASS;
+PAGEPIN | exit 0 | 57 s | GATE PAGEPIN: PASS;
+BETA | exit 0 | 216 s | GATE BETA: PASS;
+FLIGHTREC | exit 0 | 2 s | GATE FLIGHTREC: PASS;
+GFX | exit 1 | 0 s | GATE GFX: FAIL;
+PHONETRIP | exit 0 | 237 s | GATE PHONETRIP: PASS;
+HBPHONE | exit 0 | 138 s | GATE HBPHONE: PASS;
+STORAGE | exit 0 | 1 s | GATE STORAGE: PASS;
+CTXRESTORE | exit 0 | 29 s | GATE CTXRESTORE: PASS;
+PROFILE | exit 0 | 317 s | GATE PROFILE: PASS;
+COVERBOOT | exit 0 | 214 s | GATE COVERBOOT: PASS;
+INSTANT | exit 0 | 933 s | GATE INSTANT: PASS;
+HOUSEWORKER | exit 0 | 741 s | GATE HOUSEWORKER: PASS;
+EXTRA | exit 0
+== FAIL rows, word for word
+GFX |   FAIL no device test outside welcome.js beyond the six of 6 Oct (rigs, records, the pill's CSS): src/viewer/app.js 2 > 1
+== extra.log (tail 80)
+src/viewer/app.js OK
+src/viewer/flight_recorder.js OK
+src/viewer/profile.js OK
+src/viewer/storage.js OK
+src/viewer/welcome.js OK
+tools/_backguard_check.js OK
+tools/_bootlift_check.js OK
+tools/_glloss_check.js OK
+tools/_pagepin_check.js OK
+tools/_wakelock_check.js OK
+tools/run_gates.js OK
