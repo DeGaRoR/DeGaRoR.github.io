@@ -1,6 +1,6 @@
-2026-12-29T10:18:36Z
-RUNNING: nothing - IDLE, ready (4 CPUs, 15 GB, no swap; node v22.23.5); free for A0's delta jobs and the 14:00Z release-count stop
-QUEUE PLACES: (empty)
+2026-12-29T12:07:40Z
+RUNNING: pav36off-2n since 10:2xZ 29 Dec (* A0 REDS: A0's black-roads fallback; 90fb9aadd2; COMMITHYGIENE, build, PAVEMENT PATCHWORKER PREMISES STRIPINC ROADLOD PAVEXACT HITBOX PATCHFAR COMPSTEPS PROGRAMS each alone, extra; ci/pav36off-2n-out/) | next: nothing | DONE: planes-chinookknown-1 16836fb3c (ALL PASS; WINGFLEX chinook now KNOWN), ws828-3 126dbc818 (ALL PASS; the mutant red on 5a-5c), ws828-2 aaa008a21 (WORKSHOP FAIL (1) 5b), c1delta-a 1e12006c3 (ALL PASS), poselist-5b 94c94b805 (FAIL 3), t29b-9 ab8857fa3 (A0's RELEASE count: PASS 27 / FAIL 1 / NO VERDICT 0) | DROPPED (A0: out of this release): poselist-11-surf, insidetol-6-surf, keptlag-2-surf; also poselist-7b, insidetol-2-b, bootlift-hard-4, rwysrc-5b, poselist-2b, standprobe-3, bootlift-hard-3, poselist-1b, ws784-1-master's lone rerun, reds-full4b-3, reds-fullt4-5, reds-fullt4-6; planes-dc3bisect-1 (-> W8), deform-grace6 (-> W1), reds-b4c-5a, reds-b4c-5, deform-mount | PARKED: reds-c2-2 | no helpers
+QUEUE PLACES: 1 pav36off-2n (here)
 
 WORKER-5: node v22.23.5, 4 CPUs, 15 GiB RAM, no swap. One heavy job at a time.
 
