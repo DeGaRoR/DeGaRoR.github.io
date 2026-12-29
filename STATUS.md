@@ -1,4 +1,4 @@
-# WORKER-2 status, 2026-12-28 23:03Z
+# WORKER-2 status, 2026-12-29 00:10Z
 
 Written by a watcher at every job start and end (A0 REDS asked). The same file is at ci/worker2-status/STATUS.md. Results: branch claude/ci-results-<job>.
 
@@ -1272,6 +1272,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 - 22:20 deform-obstarm part 2 done (cand build rc 0, eqv cand 4/4 rc 0); part 3 (eqv ctl) STARTED
 - 22:47 deform-obstarm part 3 done (eqv ctl); part 4 (eqv mut, compares, PARTIAL) STARTED
 - 23:03 deform-obstarm part 4 done: base/control IDENTICAL; cand/mutant DIFFER; base/cand DIFFER with 4 rows outside nearcar (a breach: FAILS 1) and 1 nearcar row, a pure loss of yields. PARTIAL pushed. Part 5 (the gates) STARTED
+- 00:10 DONE deform-obstarm: FAIL (fails 3): control IDENTICAL, mutant DIFFER; base/cand 4 crashcar rows outside nearcar (breach); TREEHIT THROW + DMGNOSE and TREECRASH red, all on 'ReferenceError: v2 is not defined at trunkFrame (flight_core.js:20418)'; STANDYIELD, OBSTACLE, ARMLOAD, RESTCAREFUL, HANGAR, COMMITHYGIENE PASS. t29b-8 (release count) STARTED 00:10
 
 ## The queue, in order (one job at a time in /workspace/wt)
 | # | job | SHA |
@@ -1280,6 +1281,7 @@ QUEUE PLACES (14:35Z): 1 a0-181c re-plan (running) / 2 pl-cenf-1 / 3 pl-fcbis-4 
 ## Ended since 06:40Z, newest first
 | job | ended | how | summary |
 |---|---|---|---|
+| deform-obstarm | 00:09 | end | FAIL deform-obstarm; HEAD 2d04b3e33a parent 11642f2ba2 solver ea40bea9b0 base solver 5631555007; base build rc 0 21:19:15 solver 5631555007; cand build rc 0 21:50:46 solver ea40bea9b0; cmp base/cand rc 1 EQV: DIFFER; cmp base/control rc 0 EQV: IDENTICAL (must be IDENTICAL); cmp cand/mutant rc 1 EQV: DIFFER (must be DIFFER); gates A rc 1 23:14:25; gates B rc 1 00:09:11; fails 3; rows 446 / 446 of 446, identical 441, differ 5, errors 0; EQV: DIFFER; rows 446 / 446 of 446, identical 446, differ 0, errors 0; EQV: IDENTICAL |
 | surf3-2 | 21:18 | end | A 8d9588650a4a59c2e40a8e59d3941838171ee1c2; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     5.7 s; B ddd254ac360a407a7803cd95561cfe59a7fbacbd; build A exit 0; build B exit 0; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; probe ERROR RangeError: Maximum call stack size exceeded mut null /  / edits; PROBE exit 2 (0 = SAME); ERROR A: RangeError: Maximum call stack size exceeded B: RangeError: Maximum call stack size exceeded; NEG cut: doctored + marker cut; NEG cut exit 1 (0 = CAUGHT); node:fs:560; Error: ENOENT: no such file or directory, open '/workspace/s32/out-sur |
 | surfid-5 | 08:21 | end | A e6c91b54bdb7f2c4251635924dce8129dc1bafd5  FLYDIY_GROUND_RASTER=unset; COMMITHYGIENE exit 0; COMMITHYGIENE PASS     7.6 s; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; mr_probe maxrect=default mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 0 / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; mr_probe maxrect=old mut=null / ISL 24000 rects (0 inf) 132255300 reads, bad 97 worst 5.68e-14 m / WORLD 4000 rects (0 inf) 18210171 reads, bad 0; MR exit 0; MR ISL: OK - 24000 rectangles (0 no ceiling), 132255300 reads; ground over the NEW ceiling: 0; over the OLD:  |
 | surfid-4c | 06:05 | end | A 1abacf925569a732afd092b14959a2f87ca75b02; B f307ca888b682fc253dfd591af3c0f96196cce99; build A exit 0; build B exit 0; FLOAT A1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":13.526},"taxi":{"n":2700,"med":18.852}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect {"calls":3000,"usPerCall":19540.71,"msTotal":58622.1,"areaM2":34896389.5}; FLOAT B1: hash ae250af3a69f2dcf / ms {"afloat":{"n":300,"med":10.721},"taxi":{"n":2700,"med":11.146}} / gnd {"afloat":{"sampled":51,"skipped":11051},"taxi":{"sampled":0,"skipped":11102}} / groundMaxRect |
