@@ -1,0 +1,10 @@
+=== SKIS ===
+  ok   the PFD's wheel-skis cell: amber while they move, green down, the line "skis coming down 40 %" (app.js hudSki, body.html r-ski)
+  ok   a press flips from the aeroplane's selector (ctl.ski: the hand's or the autopilot's), not the hand's stale last value
+GATE SKIS: PASS
+
+──────── summary ────────
+SKIS      PASS   158.7 s
+total            158.7 s
+
+BATTERY: PASS
