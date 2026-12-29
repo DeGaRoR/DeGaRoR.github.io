@@ -35,7 +35,18 @@ const CARDS = JSON.parse(fs.readFileSync(path.join(ROOT, 'builds/lists/plane_lis
 let fails = 0;
 const SHD = require('./_shard.js');
 const ok = (c, label) => { if (!c) fails++; console.log((c ? '  ok    ' : '  FAIL  ') + label); };
-(async () => {
+// THE HEAP (WS-784, ws784-5): run_gates spawns a gate on node's default heap, ~2 GB on a cloud worker, and every shard died
+// there of "heap out of memory" at ~700 s with no verdict. So a run without --max-old-space-size relaunches itself at the
+// heap the usage line names, as GATE DERIVED's fan-out does; the child ends with its parent (the channel: the runner's cut
+// kills the parent only) and its exit code is the gate's
+const HEAP = process.execArgv.some(a => /max-old-space-size/.test(a));
+if (HEAP && process.send) process.on('disconnect', () => process.exit(1));
+if (!HEAP) {
+  const c = require('child_process').spawn(process.execPath, [...process.execArgv, '--max-old-space-size=6144', __filename, ...argv],
+    { stdio: ['ignore', 'inherit', 'inherit', 'ipc'] });
+  c.on('error', e => { console.log('GATE ' + GATE + ': FAIL (the relaunch at 6144 MB did not start: ' + e.message + ')'); process.exit(1); });
+  c.on('exit', (code, signal) => process.exit(code == null ? 1 : code));
+} else (async () => {
   const { openPage } = require('./_page_node.js');
   if (!CARDS.length && SHD.first) ok(false, 'no floatplane on the plane list');
   for (const card of CARDS) {
