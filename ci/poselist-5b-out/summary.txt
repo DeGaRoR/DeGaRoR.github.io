@@ -16,5 +16,6 @@ FLOATS | exit 0 | 46 s | GATE FLOATS: PASS;
 TAILSKIN | exit 0 | 248 s | GATE TAILSKIN: PASS;
 TAILWHEEL | exit 1 | 1448 s | GATE TAILWHEEL: FAIL (1);
 WILGAGEAR | exit 0 | 232 s | GATE WILGAGEAR: PASS;
+GEAR | exit 0 | 1 s | GATE GEAR: PASS;
 == FAIL rows, word for word
 TAILWHEEL |   FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
