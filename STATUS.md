@@ -1,6 +1,6 @@
 # WORKER-4 status
-2026-12-29T05:53:08Z
-RUNNING: ceilgrid-9 (A0 REDS) since 05:28Z
+2026-12-29T05:58:09Z
+RUNNING: idle
 QUEUE PLACES: 1 ceilgrid-9 RUNNING since 05:28Z (A0 REDS, Engines WS-791, bf51aba1b4, node, ~35 min; supersedes ceilgrid-8) / 2 c1delta-d (A0 REDS, BRUTUS-5 cand 1 delta d, 1fabe35c7e, 21 gates each alone; no 07:25Z stop) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
