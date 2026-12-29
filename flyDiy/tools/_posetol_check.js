@@ -198,20 +198,17 @@ async function open(tag, query, pre) {
       const g0 = Math.hypot(A[0] - B[0], A[1] - B[1], A[2] - B[2]), r = Math.hypot(Ar[0] - Br[0], Ar[1] - Br[1], Ar[2] - Br[2]), ex0 = g0 - r;
       const u = g0 > 1e-6 ? [(A[0] - B[0]) / g0, (A[1] - B[1]) / g0, (A[2] - B[2]) / g0] : [0, 1, 0];
       const mpp = rad / h * Math.max(Math.hypot(A[0] - cam.position.x, A[1] - cam.position.y, A[2] - cam.position.z), 0.05), bound = 2 * PX * mpp + 2 * FLOORS;
-      // the world move L x u in the mesh's own frame: the inverse of matrixWorld's 3x3
-      const M = MG[p[0]].matrixWorld.elements, a11 = M[0], a12 = M[4], a13 = M[8], a21 = M[1], a22 = M[5], a23 = M[9], a31 = M[2], a32 = M[6], a33 = M[10];
-      const det = a11 * (a22 * a33 - a23 * a32) - a12 * (a21 * a33 - a23 * a31) + a13 * (a21 * a32 - a22 * a31);
-      const loc = v => [((a22 * a33 - a23 * a32) * v[0] - (a12 * a33 - a13 * a32) * v[1] + (a12 * a23 - a13 * a22) * v[2]) / det,
-                        (-(a21 * a33 - a23 * a31) * v[0] + (a11 * a33 - a13 * a31) * v[1] - (a11 * a23 - a13 * a21) * v[2]) / det,
-                        ((a21 * a32 - a22 * a31) * v[0] - (a11 * a32 - a12 * a31) * v[1] + (a11 * a22 - a12 * a21) * v[2]) / det];
-      const arr = MG[p[0]].geometry.attributes.position.array, keep = [arr[p[1]], arr[p[1] + 1], arr[p[1] + 2]];
-      const plant = k => { const L = k * bound - ex0, d = loc([L * u[0], L * u[1], L * u[2]]); let seen = null, ex1 = 0;
-        arr[p[1]] = keep[0] + d[0]; arr[p[1] + 1] = keep[1] + d[1]; arr[p[1] + 2] = keep[2] + d[2];
+      // the crack is planted by the GAME mesh's own world matrix (a translation L x u), never its vertex array: the two pages may
+      // share one geometry (poselist-6a: the array moved both pages, the scan saw no gap); sameArr / sameObj are recorded
+      const E = MG[p[0]].matrixWorld.elements, keep = [E[12], E[13], E[14]];
+      const sameArr = MG[p[0]].geometry.attributes.position.array === MR[p[0]].geometry.attributes.position.array, sameObj = MG[p[0]] === MR[p[0]] || MG[p[0]].matrixWorld === MR[p[0]].matrixWorld;
+      const plant = k => { const L = k * bound - ex0; let seen = null, ex1 = 0;
+        E[12] = keep[0] + L * u[0]; E[13] = keep[1] + L * u[1]; E[14] = keep[2] + L * u[2];
         try { const A1 = wpt(MG[p[0]], p[1]); ex1 = Math.hypot(A1[0] - B[0], A1[1] - B[1], A1[2] - B[2]) - r;
           seamScan(MG, MR, cam.position, h, rad, (px, ex, over) => { seen = { over, mm: +(ex * 1000).toFixed(3) }; }, [p]); }
-        finally { arr[p[1]] = keep[0]; arr[p[1] + 1] = keep[1]; arr[p[1] + 2] = keep[2]; }
-        return Object.assign({ over: false, mm: 0 }, seen || {}, { pair: pi, aimMm: +(k * bound * 1000).toFixed(3), movedMm: +(ex1 * 1000).toFixed(3), boundMm: +(bound * 1000).toFixed(3), mpp: +(mpp * 1000).toFixed(3), h }); };
-      if (Math.abs(det) > 1e-12) { T.plant.at2 = plant(2); T.plant.atHalf = plant(0.5); } } }
+        finally { E[12] = keep[0]; E[13] = keep[1]; E[14] = keep[2]; }
+        return Object.assign({ over: false, mm: 0 }, seen || {}, { pair: pi, aimMm: +(k * bound * 1000).toFixed(3), movedMm: +(ex1 * 1000).toFixed(3), boundMm: +(bound * 1000).toFixed(3), mpp: +(mpp * 1000).toFixed(3), h, sameArr, sameObj }); };
+      T.plant.at2 = plant(2); T.plant.atHalf = plant(0.5); } }
   // D a hard landing: DMGCRASHUI's staging - 1 m up, 12 m/s down (past its first gear-breaking sink), the throttle closed - on every page at once
   T.phase = 'hard landing';
   const placed = names.map(n => { const fp = FP(n), sim = fp.sim(), world = fp.world(), c = sim.cgPos(), g = world.terrainH(c[0], c[2]); let yMin = Infinity; for (let i = 1; i < sim.p.length; i += 3) yMin = Math.min(yMin, sim.p[i]);
