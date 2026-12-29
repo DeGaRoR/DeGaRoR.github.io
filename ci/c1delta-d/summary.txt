@@ -1,8 +1,9 @@
-RUNNING c1delta-d on WORKER-4, 06:49Z; run.sh's summary so far (ci/c1delta-d-out/summary.txt):
-RUNNING c1delta-d
+run.sh exit 0; its summary word for word (also ci/c1delta-d-out/summary.txt):
+DONE (reds: read against master d33acdc92a's base) c1delta-d
 JOB c1delta-d
 HEAD 1fabe35c7e976bdea873495262834b457b64d993
 node v22.23.5 nproc 4 start 2026-12-29T05:58:42Z
+end 2026-12-29T06:49:59Z
 == verdicts
 COMMITHYGIENE | exit 0 | 3 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -26,6 +27,8 @@ ELEC | exit 0 | 2 s | GATE ELEC: PASS;
 BOXCRAFT | exit 0 | 0 s | GATE BOXCRAFT: PASS;
 MUDDEPOSIT | exit 0 | 38 s | GATE MUDDEPOSIT: PASS;
 STORY | exit 0 | 3 s | GATE STORY: PASS;
+STORYPACK | exit 0 | 16 s | GATE STORYPACK: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
 DMGSCAR |   FAIL  1 a drop onto the wheels at 10 ft/s (FAR 23.473 cap): only the wheels touch - nothing recorded, no scar
 DMGSCAR |   FAIL  1 a severe drop onto the wheels at 6 m/s: only the wheels touch - nothing recorded, no scar
@@ -34,3 +37,4 @@ PAGEPIN |   FAIL   selftest d: the old centring is red (row 5)
 TREECRASH |   FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
 TREECRASH |   FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
 TREECRASH |   FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+== extra.log (tail 80)
