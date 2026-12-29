@@ -1,1 +1,11 @@
 tools/flight_core.js (5459.7 KB), index.html (22324.5 KB), dev.html (209.7 KB), career_core.8d89651d.js (688.5 KB), route_draw.551be74d.js (32.4 KB), handbook.d79f29c5.js (184.1 KB) — syntax OK, build 255219e6534b (575 named inputs), 3248 ms
+=== SIMWORKER-FLOAT ===
+PASS 6c STAND-PROBE MUTANT: this source answers stand null unasked and its counts asked; on by default it answers its counts unasked - 6b would be red
+PASS 7c STEP-SPLIT MUTANT: this source answers split null unasked (the host's tally null) and {"on":true} asked on; with its guard out it answers {"on":true,"n":0,"snaps":0,"due":null,"dueMean":null,"pilot" unasked - 7b would be red
+GATE SIMWORKER-FLOAT: PASS
+
+──────── summary ────────
+SIMWORKER-FLOAT PASS   690.0 s
+total            690.0 s
+
+BATTERY: PASS

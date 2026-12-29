@@ -20,3 +20,5 @@ PASS 5 RACE: the crossing happened and the stale ready was refused - 5 messages 
 PASS 6c STAND-PROBE MUTANT: this source answers stand null unasked and its counts asked; on by default it answers its counts unasked - 6b would be red
 PASS 7c STEP-SPLIT MUTANT: this source answers split null unasked (the host's tally null) and {"on":true} asked on; with its guard out it answers {"on":true,"n":0,"snaps":0,"due":null,"dueMean":null,"pilot" unasked - 7b would be red
 GATE SIMWORKER-FLOAT: PASS
+run_gates --only=SIMWORKER-FLOAT (exit 0): GATE SIMWORKER-FLOAT: PASS BATTERY: PASS 
+DONE
