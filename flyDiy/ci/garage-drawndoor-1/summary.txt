@@ -1,1 +1,1 @@
-QUEUED garage-drawndoor-1 (WORKER-10, 16:31:02Z): behind the count lists, as the job says (reds-fullb3-2a, -6t, reds-full4b-1, reds-fullt4-1 rest, -2); RUNNING line after its build.
+RUNNING garage-drawndoor-1 (WORKER-10, 08:36:44Z): build exit 0; selftest and gates next
