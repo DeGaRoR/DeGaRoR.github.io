@@ -1,0 +1,1 @@
+RUNNING ws834-2 (started 07:15:10): claude/ci/ws834-2 53adcc37d, bash ci/ws834-2/run.sh "/workspace/wt-job-ws834-2/ci/ws834-2-out" as written, from the repo root, alone (one lane); run.sh writes ci/ws834-2-out/ itself (as the job says) and pushed after every gate
