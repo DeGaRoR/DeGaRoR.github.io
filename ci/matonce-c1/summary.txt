@@ -1,1 +1,16 @@
-RUNNING matonce-c1 (started 07:07:51): claude/ci/matonce-c1 fc3480c82, bash ci/matonce-c1/run.sh "/workspace/wt-job-matonce-c1/ci/matonce-c1-out" as written, from the repo root, alone (one lane); run.sh writes ci/matonce-c1-out/ itself (as the job says) and pushed after every gate
+DONE (reds: read against master d33acdc92a's base) matonce-c1
+JOB matonce-c1
+HEAD 31382f9368c31d7a64848f8c7c41d5e198d568a7
+node v22.23.5 nproc 4 start 2026-12-29T07:07:54Z
+end 2026-12-29T07:08:00Z
+== verdicts
+COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+MATONCE | exit 1 | 0 s | GATE MATONCE: FAIL (3);
+EXTRA | exit 0
+== FAIL rows, word for word
+MATONCE |   FAIL 2d the release follows the main pass (both form: after its finally, only solidSort.cabin(null) between)  (broken copies: release moved before the pass NOT caught, a statement slipped between caught)
+MATONCE |   FAIL 2e no return between the walk and the release  (0 found)
+MATONCE |   FAIL 2h the shed's room is held after SHED_SHADOW.pre walked it, before the main pass
+== extra.log (tail 80)
+_matonce_check.js OK
