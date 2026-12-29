@@ -1,12 +1,12 @@
 # WORKER-7 STATUS
 
-- state: ALIVE, running
-- updated: 2026-12-29T16:52:20Z (UTC)
+- state: ALIVE, free
+- updated: 2026-12-29T17:20:43Z (UTC)
 - nproc: 4 (gate jobs = 3)
 - node: v22.24.0
-- running job: poseroll-5 HERE (lowest priority, gap)
-- last progress: 16:52Z poseroll-5 started
-- queue: poseroll-5 (Garage pose_roll_probe, a measure; c8143f97f0; lowest priority; stop by Wed 30 Dec 12:00Z): RUNNING HERE since 16:52Z
+- running job: nothing
+- last progress: 17:20Z poseroll-5 DONE (PROBE | exit 0, fit check OK, 6 runs); FREE
+- queue: (empty)
 
 ## With helpers / alongside
 - reds-fullb2-1: DROPPED 22:15Z by * A0 REDS (7f never started: org container limit); 7f told to cancel. Split: 1a HERE, 1b on WORKER-6.
@@ -224,6 +224,7 @@
 - tank-diag-6 (* A0 REDS, Planes-fleet WS-752; 02609e2d90; 12:15-13:08Z 29 Dec): DONE all exit 0; cure and master diags identical for both cards; out ea7476002
 - tank-diag-7 (* A0 REDS, Planes-fleet WS-752; e0f358ac6a; 13:11-13:20Z 29 Dec): DONE but NO DATA - both diags threw in tank_diag7.js cdiff (line 47, .slice of undefined); out f3d33435a
 - tank-diag-7b (* A0 REDS, Planes-fleet WS-752; 413ba60b2b; 13:23-13:49Z 29 Dec): DONE both diags ran; card-vs-save field lists; out 930ccc67b
+- poseroll-5 (* A0 REDS, Garage, a measure; c8143f97f0; 16:52-17:20Z 29 Dec): DONE build 0, check 0, PROBE | exit 0, fit check OK, 6 runs; out 99f52c32b
 
 ## Declined
 - cockpitfix-c1 (A0 Integration's cockpit fork): DROPPED before any gate ran, on the sender's word (06:57Z): moved to WORKER-10. Nothing pushed.
