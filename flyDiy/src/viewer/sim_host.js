@@ -862,6 +862,10 @@ function makeSimHost(CORE, init, keptWorld) {
   const dmgCore = (def.refs && def.refs.noseFrame && def.refs.noseFrame.length) ? def.refs.noseFrame[0] : 0;
   H.dmgBytes = 0; H.dmgSends = 0; H.dmgMs = 0;   // the hop's cost, read by GATE DMGSKIN
   const occHop = simOccHop(sim);                   // G2373: null with no occupants' record (the layer off)
+  // WS-681 (Deform 28 Dec): THE SOLVER'S CAREFUL FRAMES AND THE GUARD'S FALLBACKS (DMG.armedN / guardN), for the page's perf()
+  // (a benchmark reads them beside the step's ms) - at most once a second of wall time, only once the solver has armed a
+  // frame; nothing for an aeroplane that never yielded. Off the step: read here, where the snapshot is made
+  let armAt = -1e9;
   H.meta = () => {
     const ap = H.ap, A = {};
     // G820 (C1c): a NEW PILOT (Fly on's leg, the skip's) - every field again, and the view starts its copy afresh
@@ -897,6 +901,8 @@ function makeSimHost(CORE, init, keptWorld) {
     if (dmgB) { H.dmgMs += dmgHop.ms; H.dmgSends++; H.dmgBytes += JSON.stringify(dmgB).length; }
     const drv = simDrvOf(sim);                      // G1826
     const struct = sim.damage ? sim.damage().structural : null;   // DMG-D4b (train 41): only once damaged (nothing sent for a whole aeroplane)
+    let dmgArm = null;                              // WS-681: [armedN, guardN], at most once a second
+    if (sim.damage) { const armNow = performance.now(); if (armNow - armAt >= 1000) { const D = sim.damage(); if (D.armedN || D.guardN) { armAt = armNow; dmgArm = [D.armedN || 0, D.guardN || 0]; } } }
     const occ = occHop ? occHop() : undefined;      // G2373: once, at an event's close
     return {
       out: simHostPlain(sim.out, 3, ['hydro']),
@@ -920,6 +926,7 @@ function makeSimHost(CORE, init, keptWorld) {
       ...(dmgB ? { dmgB } : {}),   // G1850: only when it changed
       ...(drv ? { drv } : {}),     // G1826: only once the drivetrain has a state
       ...(struct && struct.damaged ? { struct } : {}),   // DMG-D4b (train 41): the aeroplane's integrity, once damaged
+      ...(dmgArm ? { dmgArm } : {}),                     // WS-681: the careful frames and the guard's fallbacks (perf())
       ...(occ !== undefined ? { occ } : {}),   // G2373: the occupants' bands, once (null: a reset took them)
     };
   };

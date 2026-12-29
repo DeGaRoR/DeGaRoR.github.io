@@ -342,6 +342,7 @@ function makeSimView(def, opts) {
       if (M.eng) view.eng = M.eng;
       if ('dmg' in M) view.dmg = M.dmg;   // G1470: the crash's verdict (null until there is one)
       if (M.dmgB) simViewDmgApply(dmgS, M.dmgB);   // G1850: the broken list, on change
+      if (M.dmgArm) view.dmgArm = M.dmgArm;   // WS-681: [armedN, guardN], once a second at most (sim_link perf())
       view.drv = M.drv || null;              // G1861.5 (DMG-D4b): DMG-DRIVE's per-engine state (sim_host simDrvOf; absent = none)
       view.struct = M.struct || null;        // DMG-D4b (train 41): the aeroplane's integrity (30_solver DMG.structural; absent = whole)
       if (M.occ !== undefined) view.occ = M.occ;   // G2373 (DMG-OCCUPANT): the occupants' bands, sent once (sim_host simOccHop)
