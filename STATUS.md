@@ -1,14 +1,13 @@
 # WORKER-4 status
-2026-12-29T06:50:09Z
+2026-12-29T06:50:31Z
 RUNNING: ceilgrid-10 (A0 REDS) since 06:50Z
-QUEUE PLACES: 1 c1delta-d RUNNING since 05:58Z (A0 REDS, BRUTUS-5 cand 1 delta d, 1fabe35c7e, 21 gates each alone; no 07:25Z stop) / 2 ceilgrid-10 (A0 REDS, ae52075e7b, ~5 min; right after c1delta-d) / 3 w8probe-2 (A0 REDS, 84199510c4, ~10 min, TIMES things: alone; after ceilgrid-10) / 4 PARKED reds-c2-4 / 5 PARKED planes-ws657-g2 ARCHETYPES rerun / 6 helpers 9, 19, 27 idle; 26 disconnected
+QUEUE PLACES: 1 ceilgrid-10 RUNNING since 06:50Z (A0 REDS, ae52075e7b, ~5 min) / 2 w8probe-2 (A0 REDS, 84199510c4, ~10 min, TIMES things: alone; after ceilgrid-10) / 3 PARKED reds-c2-4 / 4 PARKED planes-ws657-g2 ARCHETYPES rerun / 5 helpers 9, 19, 27 idle; 26 disconnected
 PROGRESS (refreshed every 20 min while a job runs): pl-edit-d0 at 01:54Z: 
 LIGHT: closed while a heavy job runs (no light jobs queued)
 
 Machine: 4 CPUs, 15 GiB RAM, no swap, node v22.23.5. Full (unshallow) clone.
 
 ## Finished jobs
-t28-trial-1 REPLACED 19:23Z by t28-trial-2 (A0 REDS), never started
 t28-trial-2 REPLACED 19:36Z by t28-trial-3 (A0 REDS), never started
 t28-trial-3 REPLACED 19:48Z by t28-trial-4 (A0 REDS), never started
 t28-trial-4 REPLACED 19:49Z by t28-trial-5 (A0 REDS), never started
@@ -56,3 +55,4 @@ ws836-1 DONE 04:22Z (A0 REDS, Perf WS-836, 3fc7a65e50): DONE ALL PASS (COMMITHYG
 ws772-8 DONE 04:48Z (A0 REDS, seaplanes probe, scratch): build 0, probe8 0, modes A B D E F exit 0 (1df6ab6814)
 ceilgrid-8 STOPPED BY REDS 05:27Z (superseded by ceilgrid-9): straight GROUNDCEIL FAIL (1 row: 11e mk_sea Petrel, shore not reached); run_gates copy killed: NO VERDICT (c2e487625e)
 ceilgrid-9 DONE 05:58Z (A0 REDS): build 0; GROUNDCEIL FAIL in both the straight run and run_gates_long (1 row: 11e mk_sea Petrel, 6.02 m from the shore) (a49aec3c75)
+c1delta-d DONE 06:50Z (A0 REDS, BRUTUS-5 cand 1 delta d): COMMITHYGIENE+build 0; 21 gates: 17 PASS, 4 FAIL (TREECRASH, DMGSCAR 2/111, PAGEPIN - Chrome never opened its port, GE island ceiling); EXTRA 0 (7302354728)
