@@ -24065,7 +24065,9 @@
   // the phone would); a touch takes it again. The browser drops the lock when the page goes behind: taken again on
   // visibilitychange. A browser that has none, or refuses (no secure context, battery saver): nothing happens, no message.
   // window.FLYDIY_WAKE() says { held, want, refused, idleS } for the rigs and GATE WAKELOCK
-  const WAKE = { lock: null, asking: false, refused: null, last: performance.now(), IDLE: Math.max(1000, +window.FLYDIY_WAKE_IDLE_MS || 5 * 60000),   // (the knob: GATE WAKELOCK's short minutes)
+  // (the block's clock: no bare performance.now() at load - UISMOKE's stub page has no performance; REDS seatcull3-c1)
+  const wakeNow = () => (typeof performance !== 'undefined' && performance.now ? performance.now() : Date.now());
+  const WAKE = { lock: null, asking: false, refused: null, last: wakeNow(), IDLE: Math.max(1000, +window.FLYDIY_WAKE_IDLE_MS || 5 * 60000),   // (the knob: GATE WAKELOCK's short minutes)
     // the device: welcome.js's own phone / tablet test (WELCOME.env.mobile, mobileWhy - the one the phone profile comes from),
     // never a second sniff here (GATE GFX: no device test outside welcome.js; REDS freeze-2). The device, not the profile:
     // ?profile=phone on a computer holds no lock (GATE WAKELOCK row 6)
@@ -24073,7 +24075,7 @@
   function wakeWant() {
     if (!WAKE.device || (typeof document !== 'undefined' && document.hidden)) return false;
     if (gmPanel && !gmPanel.hidden) return false;
-    return !(inGarage && performance.now() - WAKE.last > WAKE.IDLE);
+    return !(inGarage && wakeNow() - WAKE.last > WAKE.IDLE);
   }
   function wakeSync() {
     const want = wakeWant();
@@ -24088,12 +24090,12 @@
   }
   if (typeof document !== 'undefined' && document.addEventListener) {
     document.addEventListener('visibilitychange', wakeSync);
-    const touch = () => { WAKE.last = performance.now(); if (!WAKE.lock) wakeSync(); };
+    const touch = () => { WAKE.last = wakeNow(); if (!WAKE.lock) wakeSync(); };
     for (const k of ['pointerdown', 'keydown', 'wheel']) window.addEventListener(k, touch, { passive: true, capture: true });
     setInterval(wakeSync, Math.min(30000, WAKE.IDLE / 2));   // (the garage's idle minutes are read here)
     setTimeout(wakeSync, 0);
   }
-  window.FLYDIY_WAKE = () => ({ held: !!WAKE.lock, want: wakeWant(), device: WAKE.device, refused: WAKE.refused, idleS: Math.round((performance.now() - WAKE.last) / 1000) });
+  window.FLYDIY_WAKE = () => ({ held: !!WAKE.lock, want: wakeWant(), device: WAKE.device, refused: WAKE.refused, idleS: Math.round((wakeNow() - WAKE.last) / 1000) });
   function gmAct(k) {
     if (k === 'graphics' && window.GFX && window.GFX.screen) return window.GFX.screen.open();
     if (k === 'resume') return gmOpen(false);

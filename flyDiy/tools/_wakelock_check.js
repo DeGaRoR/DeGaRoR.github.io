@@ -170,8 +170,8 @@ const PAGE = { 1: 'A', 2: 'A', 3: 'A', 4: 'A', 5: 'B', 6: 'C', 7: 'D' };
 const MUTANTS = [
   ['a', 'no visibilitychange', s => s.replace("    document.addEventListener('visibilitychange', wakeSync);\n", ''), 2],
   ['b', 'the menu kept awake', s => s.replace("    if (gmPanel && !gmPanel.hidden) return false;\n", ''), 3],
-  ['c', 'no idle rule', s => s.replace("return !(inGarage && performance.now() - WAKE.last > WAKE.IDLE);", 'return true;'), 4],
-  ['d', 'idle in flight too', s => s.replace("return !(inGarage && performance.now() - WAKE.last > WAKE.IDLE);", 'return !(performance.now() - WAKE.last > WAKE.IDLE);'), 7],
+  ['c', 'no idle rule', s => s.replace("return !(inGarage && wakeNow() - WAKE.last > WAKE.IDLE);", 'return true;'), 4],
+  ['d', 'idle in flight too', s => s.replace("return !(inGarage && wakeNow() - WAKE.last > WAKE.IDLE);", 'return !(wakeNow() - WAKE.last > WAKE.IDLE);'), 7],
   ['e', 'every device', s => s.replace("if (!WAKE.device || (typeof document", "if ((typeof document"), 6],
   ['f', 'the refusal unread', s => s.replace("}, e => { WAKE.asking = false; WAKE.refused = String((e && e.name) || e); });", "});"), 5],
 ];
