@@ -1,7 +1,8 @@
-RUNNING water-prem-2n
+DONE ALL PASS water-prem-2n
 JOB water-prem-2n
 HEAD b1aac242018afd4a8e66d417f8554121c9df3cd6
 node v22.24.0 nproc 4 start 2026-12-29T02:13:19Z
+end 2026-12-29T02:28:04Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -14,4 +15,11 @@ IMPHOLD | exit 0 | 0 s | GATE IMPHOLD: PASS;
 PREMISES | exit 0 | 69 s | GATE PREMISES: PASS;
 PREMCOOK | exit 0 | 467 s | GATE PREMCOOK: PASS;
 PREMRASTER | exit 0 | 270 s | GATE PREMRASTER: PASS;
+PAVEMENT | exit 0 | 45 s | GATE PAVEMENT: PASS;
+ROADLOD | exit 0 | 2 s | GATE ROADLOD: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+src/viewer/water.js OK
+src/viewer/render_premises.js OK
+tools/_water_check.js OK
