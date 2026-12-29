@@ -1,7 +1,22 @@
-RUNNING ws828-2
+DONE (reds: read against master d33acdc92a's base) ws828-2
 JOB ws828-2
 HEAD 1e03bc240d79ec18c2a3417fa2cd66e75cb75f28
 node v22.23.5 nproc 4 start 2026-12-29T07:57:10Z
+end 2026-12-29T07:57:16Z
 == verdicts
 COMMITHYGIENE | exit 0 | 2 s | GATE COMMITHYGIENE: PASS;
+BUILD | exit 0
+WORKSHOP | exit 1 | 0 s | GATE WORKSHOP: FAIL (1);
+SHADOWSKY | exit 0 | 1 s | GATE SHADOWSKY: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+WORKSHOP |   FAIL 5b the band and water builders run on stubs  (Unexpected token ';')
+== extra.log (tail 80)
+workshop OK
+render_field OK
+== MUTANT: render_field.js from 75b7a5b0e9~1
+mutant exit 1
+  FAIL 5a render_field.js draws the water lane's band as a ring (the whole quad under the water only on ?labband=0) - in code
+  FAIL 5b the band and water builders run on stubs  (Unexpected token ';')
+GATE WORKSHOP: FAIL (2)
+restored

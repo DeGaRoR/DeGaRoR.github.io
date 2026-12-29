@@ -1,0 +1,8 @@
+workshop OK
+render_field OK
+== MUTANT: render_field.js from 75b7a5b0e9~1
+mutant exit 1
+  FAIL 5a render_field.js draws the water lane's band as a ring (the whole quad under the water only on ?labband=0) - in code
+  FAIL 5b the band and water builders run on stubs  (Unexpected token ';')
+GATE WORKSHOP: FAIL (2)
+restored
