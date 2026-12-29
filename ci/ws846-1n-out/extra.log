@@ -1,0 +1,11 @@
+pavement.js OK
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT border lines
+PASS border laid later: a merged mesh's two roads, 3 slices, 522 heights raised, every position and normal a side-on build's (0 off)
+PASS border laid later: a road's own mesh the side-on bytes (0 off); another road's answer refused
+PASS border laid into the game's points (POINTS36: 4 x int16 normals, 2052 vertices): every position and normal the tagged side-on build's (0 off), 0 normals off unit length (worst 2.2e-5)
+PASS border laid: CONTROL - the writer before WS-846 on the same points breaks it (4690 off, 1539 of 2052 normals off unit length): the row is live
+PASS border laid: render_premises lays it through PAV.sideApply and uploads the normal by its item size
+12b. POINTS36 off - the same gate with ?pav36=0 (the 56-byte points)
+PASS ?pav36=0: every row of this gate holds (239 pass, 3 of 3 parts carry 56-byte points)

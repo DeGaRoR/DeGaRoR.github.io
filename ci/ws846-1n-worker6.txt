@@ -3,3 +3,4 @@ cmd, from the repo root: bash ci/ws846-1n/run.sh "$PWD/out-ws846-1n"; out-ws846-
 start 2026-12-29T12:01:11Z
 SKIPPED-TIMING PREMISES: dropped from this worktree's ci/ws846-1n/gates.txt (a local edit, never committed) - _premises_check.js rows 6 (ms < 500, 200 000 terrainH calls) and 9c (Date.now() - t0 < 8000) judge measured times; skipped here before as SKIPPED-TIMING
 gates run: PAVEMENT PATCHWORKER STRIPINC ROADLOD PAVEXACT HITBOX PATCHFAR COMPSTEPS PROGRAMS 
+run.sh exit 0; end 2026-12-29T12:41:31Z

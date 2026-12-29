@@ -1,7 +1,8 @@
-RUNNING ws846-1n
+DONE ALL PASS ws846-1n
 JOB ws846-1n
 HEAD 6be8aa0e3629046fe881000300a6e5a81ce67309
 node v22.24.0 nproc 4 start 2026-12-29T12:01:14Z
+end 2026-12-29T12:41:29Z
 == verdicts
 COMMITHYGIENE | exit 0 | 4 s | GATE COMMITHYGIENE: PASS;
 BUILD | exit 0
@@ -13,4 +14,51 @@ PAVEXACT | exit 0 | 496 s | GATE PAVEXACT: PASS;
 HITBOX | exit 0 | 461 s | GATE HITBOX: PASS;
 PATCHFAR | exit 0 | 0 s | GATE PATCHFAR: PASS;
 COMPSTEPS | exit 0 | 464 s | GATE COMPSTEPS: PASS;
+PROGRAMS | exit 0 | 4 s | GATE PROGRAMS: PASS;
+EXTRA | exit 0
 == FAIL rows, word for word
+== extra.log (tail 80)
+pavement.js OK
+render_premises.js OK
+_pavement_check.js OK
+== PAVEMENT border lines
+PASS border laid later: a merged mesh's two roads, 3 slices, 522 heights raised, every position and normal a side-on build's (0 off)
+PASS border laid later: a road's own mesh the side-on bytes (0 off); another road's answer refused
+PASS border laid into the game's points (POINTS36: 4 x int16 normals, 2052 vertices): every position and normal the tagged side-on build's (0 off), 0 normals off unit length (worst 2.2e-5)
+PASS border laid: CONTROL - the writer before WS-846 on the same points breaks it (4690 off, 1539 of 2052 normals off unit length): the row is live
+PASS border laid: render_premises lays it through PAV.sideApply and uploads the normal by its item size
+12b. POINTS36 off - the same gate with ?pav36=0 (the 56-byte points)
+PASS ?pav36=0: every row of this gate holds (239 pass, 3 of 3 parts carry 56-byte points)
+
+== WORKER-6: run_gates' own summary row for COMMITHYGIENE, word for word
+COMMITHYGIENE PASS     4.0 s
+
+== WORKER-6: run_gates' own summary row for COMPSTEPS, word for word
+COMPSTEPS PASS   463.5 s
+
+== WORKER-6: run_gates' own summary row for HITBOX, word for word
+HITBOX    PASS   460.7 s
+
+== WORKER-6: run_gates' own summary row for PATCHFAR, word for word
+PATCHFAR  PASS     0.1 s
+
+== WORKER-6: run_gates' own summary row for PATCHWORKER, word for word
+PATCHWORKER PASS   484.8 s
+
+== WORKER-6: run_gates' own summary row for PAVEMENT, word for word
+PAVEMENT  PASS    59.2 s
+
+== WORKER-6: run_gates' own summary row for PAVEXACT, word for word
+PAVEXACT  PASS   495.6 s
+
+== WORKER-6: run_gates' own summary row for PROGRAMS, word for word
+PROGRAMS  PASS     4.7 s
+
+== WORKER-6: run_gates' own summary row for ROADLOD, word for word
+ROADLOD   PASS     1.8 s
+
+== WORKER-6: run_gates' own summary row for STRIPINC, word for word
+STRIPINC  PASS   436.1 s
+
+== WORKER-6: not run here
+SKIPPED-TIMING PREMISES: dropped from this worktree's ci/ws846-1n/gates.txt (a local edit, never committed) - _premises_check.js rows 6 (ms < 500, 200 000 terrainH calls) and 9c (Date.now() - t0 < 8000) judge measured times; skipped here before as SKIPPED-TIMING
