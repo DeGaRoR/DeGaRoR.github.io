@@ -1,2 +1,2 @@
-RUNNING t29b-2 on WORKER-4, 00:53Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
-== line 14 start 00:52:54: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOAR,PATCHWORKER,LINEUP,GPSFACE,TAKEOFF,WS087,SKISFLY,COOL,SOFTGROUND,BUGBATCH,FLYPOSE,LIGHTKEY
+RUNNING t29b-2 on WORKER-4, 01:16Z; run.sh's summary so far is ci/t29b-2-out/summary.txt; its last line:
+== line 15 start 01:15:53: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CARDFUZZ,ENGDRAWN,HEATNET,FETCHQUIET,BENCH,TOWNKIT,WHEELSIZE,FLOATS,WORLD,RWYKIT,ANIMOTION,TREES
