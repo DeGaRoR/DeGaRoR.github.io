@@ -1,6 +1,6 @@
 DONE c1delta-f (Brutus-5 candidate 1 delta, part f; 4b720226a4 on b655783814; WORKER-7, one lane, nothing beside it; 06:16-07:12Z 29 Dec; 0 OOM kills; HEAD unchanged): 19 PASS / 2 FAIL of 21 verdicts - COMMITHYGIENE PASS (real: merge base 4d5ce1961a, 137 ahead), SIMDIVERGE, DMGFALL, OBSTARM, PATCHWORKER, DMGINST, WATERRAMP, SIMWORKER, SWAY, SCENERYED, PIERS, METKIT, HOUSE, GAMEPREM, DAY, BOOT, PHONELAND, IMPHOLD, EXPERIENCE PASS; CABINFIRST FAIL, SKIP-AMPHIB FAIL (1). BUILD exit 0 (never committed). EXTRA exit 0 (extra.sh holds only its comment: nothing checked).
   TREESHEETS: SKIPPED-BROWSER - its check opens the served page through page_rig.js (_treesheets_check.js line 94), and this worker runs node only; it was taken out of ci/c1delta-f/gates.txt in WORKER-7's worktree only (never committed; meta: 'tracked files changed before: 1'). It needs the box.
-  CABINFIRST FAIL row: 'P pa18_floats_2026-10-23 the main picture's opaque list was read' - 
+  CABINFIRST FAIL row: 'P pa18_floats_2026-10-23 the main picture's opaque list was read' - its first error: "errors":["impostor bake: cone sheet EMPTY (drawn 0.00 %, mean byte 0.0)... (the whole row in gates/CABINFIRST.log)
   SKIP-AMPHIB FAIL row: 'water page errors: frame: TypeError: Cannot read properties of null (reading 'next') | at TIER.update (src/viewer/render_world.js:3710:33) | at Object.worldUpdate ...' (whole in gates/SKIP-AMPHIB.log).
 
 == run.sh's own summary (word for word):
