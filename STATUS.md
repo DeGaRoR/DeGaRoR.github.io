@@ -1,12 +1,12 @@
 # WORKER-6 STATUS
 
-- updated: 2026-12-29T09:10:54Z (UTC)
+- updated: 2026-12-29T10:25:16Z (UTC)
 - machine: 4 CPUs, 15 GiB RAM, no swap, node v22.24.0, full (unshallow) clone
-- running: none: HOLDING
-- last progress: 2026-12-29T09:10:54Z ceilgrid-c1 DONE: GROUNDCEIL, OBSTARM PASS; CONTACT FAIL = master's 7 rows; DMGDETERMINISM SKIPPED-BROWSER; holding
+- running: deform-clampread-1 (alone)
+- last progress: 2026-12-29T10:25:16Z deform-clampread-1 starts
 
 ## Queue (in order)
-HOLDING (since 09:11Z 29 Dec); STANDING BY for A0 (to stop at 14:00Z for the release count).
+RUNNING: deform-clampread-1 (b57d85e37, probe, ~1 h) -> then HOLDING (stop at 14:00Z for the release count).
 HELD by A0 (until the count closes): livery-ws665-1 (Livery's 1a1348afb; A0 called ws665-2 the pass after it, but ws665-1 never ran here). DROPPED by A0 (27 Dec ~15:2xZ): reds-eg-1, reds-na-2. Older reruns still held: regroup-oo-b's lone reruns; Deform's pair.
 
 ## Finished jobs
