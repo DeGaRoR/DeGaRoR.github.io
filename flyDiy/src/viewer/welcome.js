@@ -813,6 +813,7 @@
   const reloadGame = (preset, again) => {
     try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
     if (again) { try { W.PROFILE.flyAgain(); } catch (e) {} }   // WS-824: the test flight's intent stored again (profile.js)
+    try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {}   // the game's own reload: no "leave site?" (WS-831)
     if (preset) { try { const u = new URL(W.location.href); u.searchParams.set('gfx', preset); W.location.href = u.toString(); return; } catch (e) {} }
     W.location.reload();
   };

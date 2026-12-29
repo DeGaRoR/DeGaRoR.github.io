@@ -77,6 +77,9 @@
   // (welcome.js decideMode reads P.inTrip). The garage page takes the mark: the next load is a start, with its menu
   const TKEY = 'flydiy.phone.trip';
   const ss = () => { try { return W.sessionStorage || null; } catch (e) { return null; } };
+  // WS-831 (the user: the browser's "reload this site?" on the way to the test flight): THE GAME'S OWN RELOADS ASK NOTHING. back_guard.js
+  // asks at an unload more than 3 s after the last tap; the trip's reload comes later (the bench's run first). Released before each
+  const ownReload = () => { try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {} };
   // the intent, taken once (read and removed): { card } off the bench, or { url: true } off ?testflight=1
   let intent;
   const takeIntent = () => {
@@ -97,6 +100,7 @@
       const S = ss(); if (!S) return false;
       try { S.setItem(FKEY, JSON.stringify({ card: card || null, at: Date.now() })); } catch (e) { return false; }
       try { S.setItem(TKEY, '1'); } catch (e) {}
+      ownReload();
       try { W.location.reload(); } catch (e) { return false; }
       return true;
     },
@@ -115,6 +119,7 @@
     // ...and the way back: the garage page again (?testflight=1 dropped, so the rigs' door does not fly it twice)
     flyEnd: () => {
       try { const S = ss(); if (S) S.removeItem(FKEY); } catch (e) {}
+      ownReload();
       try {
         const L = W.location, q = (L.search || '').replace(/([?&])testflight=1(&|$)/, (m, a, b) => (b ? a : '')).replace(/[?&]$/, '');
         if (q !== (L.search || '')) L.replace(L.pathname + q + (L.hash || '')); else L.reload();
@@ -250,6 +255,7 @@
   // the switch from the menu: remembered, and the page loaded again in it (a ?profile= dropped, or it would win)
   P.expSwitch = name => {
     if (!P.expSet(name)) return false;
+    ownReload();   // WS-831
     // LAB-MENU: THE LAB'S OWN ADDRESS (lab/index.html, FLYDIY_LAB_SITE) is the Lab alone - the full game is the folder above it
     // (the page's <base> is ../, so './' is the game's index), opened there; the Lab's switch back is the game's menu
     if (W.FLYDIY_LAB_SITE && name !== 'phone') { try { W.location.assign(new URL('./', W.document.baseURI).href); } catch (e) { return false; } return true; }

@@ -89,7 +89,7 @@
     const steps = [];
     if (W.caches) steps.push(W.caches.delete(CACHE).catch(() => {}));
     if (hasSW()) steps.push(W.navigator.serviceWorker.getRegistration(W.location.href).then(   /* (LAB-MENU: the page's own worker; the Lab's <base> is ../) */r => r ? r.update().catch(() => {}) : null).catch(() => {}));
-    return Promise.all(steps).then(() => { W.location.reload(); });
+    return Promise.all(steps).then(() => { try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {} W.location.reload(); });   // WS-831: the refresh's reload comes after the cache work, past back_guard's 3 s
   }
   // G1535: the page's own build DATE (FLYDIY_BUILD_DATE, the BOOT slot) - the date version.json carries is the
   // server's, which is exactly the one that differs when the page is stale
