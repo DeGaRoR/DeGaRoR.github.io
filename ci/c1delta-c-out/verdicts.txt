@@ -7,3 +7,4 @@ BOOTLIFT | exit 0 | 1766 s | GATE BOOTLIFT: PASS;
 DMGFABRIC | exit 0 | 103 s | GATE DMGFABRIC: PASS;
 LABEND | exit 0 | 88 s | GATE LABEND: the Lab test field, the take-off way from the stand;GATE LABEND: PASS;
 COMPSTEPS | exit 0 | 440 s | GATE COMPSTEPS: PASS;
+PREMCOOK | exit 0 | 520 s | GATE PREMCOOK: PASS;
