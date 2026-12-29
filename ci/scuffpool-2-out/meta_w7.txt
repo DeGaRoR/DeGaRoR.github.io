@@ -1,1 +1,2 @@
 job scuffpool-2 (* A0 REDS); ref 6a80815d586dd29498345c4ea9d4c73277a6f347 (claude/ci/scuffpool-2); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/scuffpool-2/run.sh "$PWD/ci/scuffpool-2-out" (read first, node only); one lane; WORKER-7 start 2026-12-29T05:24:47Z
+DROPPED by WORKER-7 at 2026-12-29T05:33:59Z on * A0 REDS' order (not for this release; to be placed again later); its pid tree only, during STILLMERGE

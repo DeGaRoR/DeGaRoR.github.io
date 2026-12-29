@@ -1,3 +1,6 @@
+DROPPED scuffpool-2 (Garage; 6a80815d58; WORKER-7; 05:32-05:34Z 29 Dec): stopped on order - not for this release, REDS will place it again. Done before the stop: COMMITHYGIENE PASS (real, merge base 4d5ce1961a, 3 ahead), BUILD exit 0. NOT RUN / NO VERDICT: STILLMERGE (killed mid-run; its log is partial), DMGSCAR, DMGWRECK, DMGWALL, DMGLOOK, the app.js node --check.
+
+== run.sh's own summary at the stop (word for word):
 RUNNING scuffpool-2
 JOB scuffpool-2
 HEAD 6a80815d586dd29498345c4ea9d4c73277a6f347
