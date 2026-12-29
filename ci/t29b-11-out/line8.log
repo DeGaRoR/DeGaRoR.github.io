@@ -1,0 +1,23 @@
+=== HANDBOOK ===
+30 chapters (01A 01B 02A 02B 02C 02D 02E 03A 03B 03C 04A 04B 05A 05B 06A 06B 07A 07B 07C 07D 07E 08A 08B 08C 09A 09B 10A 11A 11B 12A), 52 pictures
+  24 build chapters (the Lab), 6 fly
+  ok   L1 on time: handbook.8a526809.js asked once by an async tag (1), the lesson 07B shows, no page error 
+  ok   L2 late, held 3 s: the normal screen (no hbOn, the full panel), the next script and DOMContentLoaded ran, the phase follows ({"hbOn":false,"why":true,"next":true,"dcl":true,"phase":"testing the line"})
+  ok   L2 released: the lesson 07E joins the screen that is up, no page error 
+  ok   L3 late, after the loading: the file ran, nothing shows over the game ({"hbOn":false,"cur":null}) 
+  ok   L3 the next loading screen deals a lesson (01B)
+  ok   L4 late, on the settings screen: nothing shows ({"hbOn":false,"cur":null}) 
+  ok   L5 missing (404): the normal screen stays, the boot went on, no page error ({"hbOn":false,"why":true,"next":true}) 
+  ok   L6 offline (dropped): the normal screen stays, the boot went on, no page error ({"hbOn":false,"why":true,"next":true}) 
+  ok   L7 hidden: NO REQUEST in 4 s (0), 'show lessons' on the normal screen ({"stub":true,"show":true,"why":true})
+  ok   L7 'show lessons' pressed: one request, the lesson 07E joins, flydiy.hb.off cleared (null) 
+  ok   L8 1280x720: the file missing, the normal loading screen is the page's without any handbook (37 elements)
+  ok   L8 844x390 (phone): the file missing, the normal loading screen is the page's without any handbook (37 elements)
+HB LAZY: PASS
+GATE HANDBOOK: PASS
+
+──────── summary ────────
+HANDBOOK  PASS    34.4 s
+total             34.4 s
+
+BATTERY: PASS

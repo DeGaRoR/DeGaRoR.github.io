@@ -1,0 +1,36 @@
+## DERIVED list:107
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:107 Chinook STOL  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 1
+     the stand   objects 322/322  same  layers that read every row: on [access], off [crew access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     wgSpan     -> 23       objects 322/322  same  crew runs in the ticks: on 0/3, off 2/3  release: on planned, off whole (the crew moved in the drag)
+     stSpan     -> 2.1      objects 322/322  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     s1X        -> 3.2      objects 322/322  same  crew runs in the ticks: on 0/3, off 3/3  release: on planned, off whole (the crew moved in the drag)
+     seatH      -> 1.2      objects 322/322  same  crew runs in the ticks: on 3/3, off 3/3  release: on whole (the crew moved in the drag), off whole (the crew moved in the drag)
+     (350 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (1 where the every-row layers of the two modes differ), 4 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:107 Chinook STOL: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:54
+  GATE DERIVED: 1 aeroplanes, a process each
+  GATE DERIVED: 1 aeroplanes, the derived reads' own rows
+  == list:54 Ruckus Back-Country  derived reads on: engOn engFree engMount engAim
+     called in one plain build: derived 4, over 0
+     the stand   objects 515/515  same  layers that read every row: on [access], off [access]
+     engOn      (no slider)
+     engFree    (no slider)
+     engMount   (no slider)
+     engAim     (no slider)
+     (228 s, peak memory 5.2 GB)
+  1 aeroplanes looked at: 0 call neither (the same code in both modes), 1 compared on the stand (0 where the every-row layers of the two modes differ), 0 walks compared (1 aeroplanes with a derived read), 0 failures; crew runs saved in the ticks: 0
+  list:54 Ruckus Back-Country: ok
+  1 aeroplanes here: 1 the same in both modes, 0 differ, 0 without a verdict
+GATE DERIVED: PASS
+## exit 0

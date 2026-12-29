@@ -1,6 +1,262 @@
+WORKER-6: WORKER-6: SHA 3da136bf97c80824049a78cbc869491af3f01831 (want 3da136bf97c80824049a78cbc869491af3f01831; claude/ci/t29b-count), a fresh detached worktree; nproc 4, node v22.24.0, start 2026-12-28T21:48:26Z
+WORKER-6: cmd, from the repo root: bash ci/t29b/run.sh 3 "$PWD/out-t29b-3"  (line 1 builds the sources in the worktree: never committed, never pushed; only summary.txt and line*.log are pushed)
 t29b-3 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T21:48:28Z
 == line 1 start 21:48:28: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
    line 1 exit 0 21:48:32
 == line 2 start 21:48:32: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
    line 2 exit 0 21:48:32
 == line 3 start 21:48:32: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=OPENORDER
+   line 3 exit 0 22:45:53
+GATE OPENORDER [shard 0/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 1/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 2/4]: 40 rows
+GATE OPENORDER: PASS
+GATE OPENORDER [shard 3/4]: 40 rows
+GATE OPENORDER: PASS
+OPENORDER PASS   882.9 s  [4 shards]
+== line 4 start 22:45:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGGEAR
+   line 4 exit 1 23:06:24
+  FAIL  a touchdown at the normal sink, 1.0 m/s: 0.78 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 1.06 (gear FLD-S2TR, tension)
+  FAIL  a touchdown at a firm one, 1.5 m/s: 0.69 (tail VF-S4TR, tension)
+  FAIL  a touchdown at the build's FAR 23.473 limit sink, 2.27 m/s (the gear's own limit case): the airframe 0.91 (VF-S4TL), the gear 0.75 (TW-S0BR)
+  FAIL  the float nose-in at its own V_S0, 74.6 km/h, 4.14 m/s (0.2 V_S0), 20 deg (the WATER CASE): nothing breaks (0 set)
+  FAIL  the float dig-in at 150 km/h, 10 m/s, 60 deg: the floats' strut fittings fail in overload () - the first group tw:gear (WB-WB, kink); then wing1R:root, wing1L:root, gearL:gear, wing0L:root, gearR:gear, wing0R:root, wing1R:strut, wing1L:strut; a wing member broke
+GATE DMGGEAR: FAIL
+DMGGEAR   FAIL  1231.7 s
+== line 5 start 23:06:24: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLOATCG
+   line 5 exit 0 23:23:49
+GATE FLOATCG: PASS
+FLOATCG   PASS  1044.5 s
+== line 6 start 23:23:49: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STORESPOT
+   line 6 exit 0 23:29:10
+GATE STORESPOT: PASS
+STORESPOT PASS   320.9 s
+== line 7 start 23:29:10: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGHEADS-PAGE
+   line 7 exit 0 23:39:11
+GATE ENGHEADS-PAGE: PASS
+ENGHEADS-PAGE PASS   601.2 s
+== line 8 start 23:39:11: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCLUSTERS
+   line 8 exit 1 23:47:12
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by member at 1.45 s (0.41 kN.m bending, -1.25 torque; limits 4.96 / 24.64 / 14.23), 16 members broken (fin:attach, 0 others), the part rigid to 0.2 mm and 2.44 m off; clusters now SHELL:22, FIN:17
+  FAIL  the FIN pulled sideways (n g on the fin, ramped): FIN root by twist at 4.27 s (2.71 kN.m bending, -14.59 torque; limits 6.85 / 25.27 / 14.59), 16 members broken (fin:attach, 0 others), the part rigid to 0.0 mm and 1.16 m off; clusters now SHELL:22, FIN:13, FLTL:15, FLTR:15
+  FAIL  SEVERE for the twin: 90 km/h, 5 m/s, 20 deg nose-in (2.6 x its FAR 23.527 load): the worst cut 0.913 (ROD root, bend); the floats' roots FLTL 0.02 bend / 0.02 twist, FLTR 0.02 bend / 0.02 twist; damage on: no cluster parts; groups - - the overload lands on the boom (ROD) root, in bending, at 0.93-1.00 of its limit (0.962 since G2640 drew the fin where it is), nothing parts
+GATE DMGCLUSTERS: FAIL
+DMGCLUSTERS FAIL   480.4 s
+== line 9 start 23:47:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBOOT
+   line 9 exit 0 23:51:23
+GATE COVERBOOT: PASS
+COVERBOOT PASS   251.6 s
+== line 10 start 23:51:23: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PARKED,MISSIONFEAS,PROPCLEAR,PLAN,TANKMOUNT,RECDIVERGE,GE,ROOMMERGE,FLOATSCLASSIC-WATER,BENCHTORN,PHYSPAGES,NEWPLANE-BUILDS
+   line 10 exit 1 00:21:46
+GATE RECDIVERGE: PASS
+GATE GE: PASS
+GATE PLAN: PASS
+GATE ROOMMERGE: PASS
+GATE PROPCLEAR: 38 cards, each disc >= 0.1 m over the ground braked at rest
+GATE PROPCLEAR: PASS
+GATE BENCHTORN: PASS
+GATE NEWPLANE-BUILDS: PASS
+GATE PARKED: PASS
+GATE PHYSPAGES: PASS
+  FAIL  DC-3 on EDO 78-28000: the hydroplane run lifts off - NO lift-off in 75 s
+GATE FLOATSCLASSIC-WATER: FAIL
+  FAIL 3d ...and stops on the stand  (920 m)
+GATE MISSIONFEAS: FAIL (2)
+GATE TANKMOUNT: PASS
+RECDIVERGE PASS   250.4 s
+GE        PASS   239.0 s
+PLAN      PASS   254.4 s
+ROOMMERGE PASS   227.0 s
+PROPCLEAR PASS   431.5 s
+BENCHTORN PASS   261.6 s
+NEWPLANE-BUILDS PASS    91.2 s
+PARKED    PASS   544.1 s
+PHYSPAGES PASS   122.3 s
+FLOATSCLASSIC-WATER FAIL   190.0 s
+MISSIONFEAS FAIL   258.1 s
+TANKMOUNT PASS   326.2 s
+== line 11 start 00:21:46: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PETRELTRIM,FREIGHT,OBSTACLE,METKIT,SCENERYED,HINGE,GREENGRASS,CTXRESTORE,PANELGEAR,ENERGY,CLIP,BATTPLACE
+   line 11 exit 0 00:26:37
+GATE CTXRESTORE: PASS
+GATE BATTPLACE: PASS
+GATE GREENGRASS
+GATE GREENGRASS: PASS
+GATE PANELGEAR: PASS
+GATE HINGE: PASS
+GATE CLIP — fittings against the drawn skin, at rest and posed
+GATE CLIP: PASS
+GATE SCENERYED: PASS
+GATE METKIT: PASS
+GATE OBSTACLE: PASS
+GATE PETRELTRIM: PASS
+GATE FREIGHT: PASS
+GATE ENERGY: PASS
+CTXRESTORE PASS    36.9 s
+BATTPLACE PASS    20.2 s
+GREENGRASS PASS    35.8 s
+PANELGEAR PASS    35.8 s
+HINGE     PASS    49.7 s
+CLIP      PASS    27.9 s
+SCENERYED PASS    57.3 s
+METKIT    PASS    45.3 s
+OBSTACLE  PASS    93.9 s
+PETRELTRIM PASS    68.2 s
+FREIGHT   PASS    18.5 s
+ENERGY    PASS    27.9 s
+== line 12 start 00:26:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=STORYPACK,GAMEPREM,GRASSSIDES,WORLDRENDER,WINGSTRUCT,FRAMES,STABILATOR,TREE,LIVERY10,STORY,IDLEPROP,ATMO
+   line 12 exit 0 00:27:33
+GATE ATMO: PASS
+GATE STABILATOR: PASS
+GATE TREE: PASS
+GATE WORLDRENDER: PASS
+GATE GRASSSIDES
+GATE GRASSSIDES: PASS
+GATE LIVERY10: PASS
+GATE FRAMES: PASS
+GATE IDLEPROP: PASS
+GATE WINGSTRUCT: PASS
+GATE GAMEPREM: PASS
+GATE STORYPACK: PASS
+GATE STORY: PASS
+ATMO      PASS     1.5 s
+STABILATOR PASS     7.2 s
+TREE      PASS     5.0 s
+WORLDRENDER PASS    10.7 s
+GRASSSIDES PASS    13.6 s
+LIVERY10  PASS     5.0 s
+FRAMES    PASS     8.3 s
+IDLEPROP  PASS     2.9 s
+WINGSTRUCT PASS     8.9 s
+GAMEPREM  PASS    15.3 s
+STORYPACK PASS    15.4 s  [1 row PARKED]
+STORY     PASS     3.8 s
+== line 13 start 00:27:33: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=UILAYER,CARDNAME,STARTER,HYPOT,PATCHBOUNDS,FADES,CARS,PWA,GARAGEFIRST,FLOWNBAKE,AA,SMALLFAR
+   line 13 exit 0 00:27:37
+GATE PATCHBOUNDS: PASS
+GATE AA: PASS
+GATE HYPOT: PASS
+GATE CARS: PASS
+GATE SMALLFAR
+GATE SMALLFAR: PASS
+GATE GARAGEFIRST: PASS
+GATE PWA: PASS
+GATE UILAYER: PASS
+GATE FADES
+GATE FADES: PASS
+GATE STARTER: PASS
+GATE CARDNAME - the import’s slot name, sandbox and career
+GATE CARDNAME: PASS
+GATE FLOWNBAKE: PASS
+PATCHBOUNDS PASS     0.7 s
+AA        PASS     0.0 s
+HYPOT     PASS     0.8 s
+CARS      PASS     0.3 s
+SMALLFAR  PASS     0.1 s
+GARAGEFIRST PASS     0.2 s
+PWA       PASS     0.3 s
+UILAYER   PASS     1.6 s
+FADES     PASS     0.8 s
+STARTER   PASS     1.0 s
+CARDNAME  PASS     1.4 s
+FLOWNBAKE PASS     0.2 s
+== line 14 start 00:27:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BAY
+   line 14 exit 0 00:27:37
+GATE BAY: PASS
+BAY       PASS     0.1 s
+== line 15 start 00:27:37: for n in 97 125 8 17 85 109 47; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 15 exit 0 01:04:52
+## DERIVED list:97
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:125
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:8
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:17
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:85
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:109
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:47
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-3, 01:04:52)
+OPENORDER PASS       4 40 rows;      4 PASS;
+DMGGEAR FAIL       1 FAIL;
+FLOATCG PASS       1 PASS;
+STORESPOT PASS       1 PASS;
+ENGHEADS-PAGE PASS       1 PASS;
+DMGCLUSTERS FAIL       1 FAIL;
+COVERBOOT PASS       1 PASS;
+PARKED PASS       1 PASS;
+MISSIONFEAS FAIL       1 FAIL (2);
+PROPCLEAR PASS       1 38 cards, each disc >= 0.1 m over the ground braked at rest;      1 PASS;
+PLAN PASS       1 PASS;
+TANKMOUNT PASS       1 PASS;
+RECDIVERGE PASS       1 PASS;
+GE PASS       1 PASS;
+ROOMMERGE PASS       1 PASS;
+FLOATSCLASSIC-WATER FAIL       1 FAIL;
+BENCHTORN PASS       1 PASS;
+PHYSPAGES PASS       1 PASS;
+NEWPLANE-BUILDS PASS       1 PASS;
+PETRELTRIM PASS       1 PASS;
+FREIGHT PASS       1 PASS;
+OBSTACLE PASS       1 PASS;
+METKIT PASS       1 PASS;
+SCENERYED PASS       1 PASS;
+HINGE PASS       1 PASS;
+GREENGRASS PASS       1 PASS;
+CTXRESTORE PASS       1 PASS;
+PANELGEAR PASS       1 PASS;
+ENERGY PASS       1 PASS;
+CLIP PASS       1 PASS;
+BATTPLACE PASS       1 PASS;
+STORYPACK PASS       1 PASS;
+GAMEPREM PASS       1 PASS;
+GRASSSIDES PASS       1 PASS;
+WORLDRENDER PASS       1 PASS;
+WINGSTRUCT PASS       1 PASS;
+FRAMES PASS       1 PASS;
+STABILATOR PASS       1 PASS;
+TREE PASS       1 PASS;
+LIVERY10 PASS       1 PASS;
+STORY PASS       1 PASS;
+IDLEPROP PASS       1 PASS;
+ATMO PASS       1 PASS;
+UILAYER PASS       1 PASS;
+CARDNAME PASS       1 PASS;
+STARTER PASS       1 PASS;
+HYPOT PASS       1 PASS;
+PATCHBOUNDS PASS       1 PASS;
+FADES PASS       1 PASS;
+CARS PASS       1 PASS;
+PWA PASS       1 PASS;
+GARAGEFIRST PASS       1 PASS;
+FLOWNBAKE PASS       1 PASS;
+AA PASS       1 PASS;
+SMALLFAR PASS       1 PASS;
+BAY PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:97 PASS
+list:125 PASS
+list:8 PASS
+list:17 PASS
+list:85 PASS
+list:109 PASS
+list:47 PASS
+REDS T29B 3 DONE 01:04:52: PASS 52 / FAIL 4 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+
+== WORKER-6 reruns (each once, alone; both runs kept)
+(none needed: every gate has its GATE line; no DERIVED aeroplane killed)
+== WORKER-6 notes: the same 4 reds as c28-3 (DMGGEAR, DMGCLUSTERS, MISSIONFEAS 2, FLOATSCLASSIC-WATER); c28-3 also had SCENERYED 1, which PASSES here. This end section was written by hand: WORKER-6's runner broke on its own tail after the count ended (its script was rewritten while it ran - my fault); it touched no gate and no line. A stray 57-byte line-rerun-.log (run_gates refusing an empty --only, nothing run) was taken out.
+WORKER-6 end 2026-12-29T01:13:18Z, run.sh exit 0 (REDS T29B 3 DONE 01:04:52)

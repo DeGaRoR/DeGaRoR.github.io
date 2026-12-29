@@ -1,0 +1,781 @@
+=== WEATHERPLAN ===
+1. the pack
+  ok   src/core/07c_weather_days.js is the 42 JSONs of src/weather/days (weather_days_pack: the pack is the JSONs)
+  ok   three blocks of 14 days (early 14, high 14, late 14)
+2. the blocks
+  ok   2026-05-20 is early day 1 (got early 1: cool-northwesterly)
+  ok   2026-07-02 is early day 2 (got early 2: calm-and-bright)
+  ok   2026-07-03 is high day 3 (got high 3: morning-fog)
+  ok   2026-07-15 is high day 1 (got high 1: fair-cumulus)
+  ok   2026-08-15 is high day 4 (got high 4: warm-hazy)
+  ok   2026-08-16 is late day 1 (got late 1: late-summer-high)
+  ok   2026-09-30 is late day 4 (got late 4: southerly-freshening)
+  ok   2026-03-01 is early (got early 5: valley-fog)
+  ok   2026-11-10 is late (got late 3: golden-september)
+  ok   the career's first day (15 Jul 16:00) is the high block's day 1, the game's own fair-weather cumulus
+  ok   the season is 20 May - 30 Sep
+3. the days (the authoring rules)
+  ok   early: 87 % of daylight easy (the bar: 60 %)
+  ok   high: 79 % of daylight easy (the bar: 60 %)
+  ok   late: 72 % of daylight easy (the bar: 60 %)
+  ok   all 42 days keep the rules (unique ids, the fields, clear dawns, forecast storms, honest windows, no type change under cover, easy days easy)
+4. one source (the page and the worker)
+  ok   the same instant is the same day, to the bit (a storm day at 12:00 local)
+  ok   a day ADVANCED to an instant is the day SET at it (the tick and the jump, the page and the worker)
+  ok   the plan moves the weather without a version bump (the LUTs and probes re-bake on version only)
+5. smooth (the season, every 2 min)
+  ok   T: the largest step 0.0755 a minute (bar 0.15) at 2026-09-25 12.5h late/equinox-gale
+  ok   Td: the largest step 0.1400 a minute (bar 0.25) at 2026-07-13 3.5h high/sea-fog
+  ok   qnh: the largest step 0.1500 a minute (bar 0.25) at 2026-08-24 3.5h late/still-and-fair
+  ok   kts: the largest step 0.1500 a minute (bar 0.25) at 2026-07-11 3.4h high/ridge-day
+  ok   cover: the largest step 0.0300 a minute (bar 0.04) at 2026-08-25 3.3h late/grey-drizzle
+  ok   base: the largest step 20.0000 a minute (bar 25) at 2026-06-03 3.5h early/midsummer-blue
+  ok   mist: the largest step 0.1215 a minute (bar 0.2) at 2026-07-27 3.3h high/sea-fog
+  ok   rain: the largest step 0.0087 a minute (bar 0.02) at 2026-05-27 13.9h early/spring-gale
+  ok   kp: the largest step 0.0999 a minute (bar 0.15) at 2026-05-30 3.5h early/crisp-dawn
+  ok   the low deck's cover changes at most 97 times a day (quantum 0.02; the clouds re-fit per change)
+  ok   the turbidity changes at most once a night, at 02:00 (the sky's tables re-bake on it): 1, 0 at another hour
+  ok   96120 steps walked, 20 May - 30 Sep
+6. the world
+  ok   the solver's air is the plan's (15.44 C, ridge-day)
+  ok   the wind follows the plan through the day (9:00 8.5 m/s -> 15:00 10.6)
+  ok   a world ticked there and a world set there blow the same wind (the page and the worker)
+  ok   the sea walks after the plan's wind (seaTau 900, target A 0.153)
+  ok   a plan lifted gives the declared wind back, to the bit
+7. the forecast
+  ok   today: the crafted day, its words and the reading now (High cloud coming, easy)
+  ok   the outlook names the storm two days ahead (Overcast calm / The storm STORM / Showers and sunshine)
+  ok   the TIME menu's lines: today and three days (07-21 The storm (STORM): STORM WARNING, NO VFR 07:00-18:00....)
+  ok   across a block edge the outlook reads the next block (2 Jul -> 3 Jul Morning fog on the sound)
+  ok   the hours ahead, every 3 h (10h 17.8C, 13h 19.6C, 16h 19.9C)
+8. the layup
+  ok   inside the season: untouched
+  ok   past the close: the next opening at civil dawn (2027-05-20 03:39:51 AKDT, sun -6.0 deg)
+  ok   30 Sep 22:00 local (1 Oct UT) is still the season: the LOCAL date decides
+  ok   a wait past the close lands the document on the next opening, forward (dt 308 days)
+  ok   an old save after the season is lifted to the next opening by the normaliser
+  ok   a new career starts inside the season
+9. no plan
+  ok   a day with no plan is the day it always was (no plan meta, no rain, no aurora)
+  ok   a world with no plan flies the standard day (the bench's and the certificate's world)
+10. the sources
+  ok   src/core/07d_weather_plan.js is pure (no Date, random, THREE, DOM)
+  ok   src/core/07c_weather_days.js is pure (no Date, random, THREE, DOM)
+  ok   both are in the core, after the day
+  ok   the career sets the plan, leaving the career lifts it (day_clock.js)
+  ok   the pref keeps the sandbox's DECLARED decks, never the plan's
+  ok   the TIME menu's forecast door is the plan's lines
+  ok   a career wait past the close is the layup jump (and its event, for the story)
+  ok   the career's weather menu tells the day (its decks in words) and offers neither the rows nor another sky; the cloud look sets no deck (the guard TIME-CONTROLS left open)
+58 checks, 8.5 s
+GATE WEATHERPLAN: PASS
+=== MASS ===
+-- the door (B1/B3) --
+  ok     door: totalM follows the drain, live (-20.0 kg for -20)
+  ok     door: cgPos stays exact through a drain (err 0.0e+0)
+  ok     door: reset() restores the design mass (err 0.0e+0)
+-- the fuel record --
+  ok     fuel: the recorded kilos ARE the billed kilos (86.4 of 86.4)
+  ok     fuel: on exactly the four tank nodes, a pair at each spar (4)
+-- the integrator at dry mass (B2) --
+  ok     substeps: sized so the DRY airframe stays under the stability bound (0.449)
+  ok     substeps: a fuel beam stiffens as it drains (x1.16) — the mechanism is real
+  ok     substeps: dry sizing never asks for less than full (78.8 vs 78.8)
+-- the taxi feedforward (B4) --
+  ok     taxi: the feedforward follows the live mass (0.215 -> 0.179)
+-- the sheet at reserves (B5) --
+  ok     reserve: the sheet at reserves exists when there is fuel
+  ok     reserve: it is lighter (452 vs 526 kg)
+  ok     reserve: the CG MOVES with the fuel (0.833 vs 0.848 m) — the single-number plaque was the lie
+  ok     reserve: ...and so does the static margin (0.1906 vs 0.1911)
+  ok     reserve: no sheet when there is no fuel to burn
+-- the CG envelope (2026-09-03) --
+  ok     envelope: the four loading corners exist
+  ok     envelope: the aft corner IS the aft-most (full cabin · full fuel)
+  ok     envelope: the reported margin is the WORST corner's (0.159)
+  ok     envelope: filling the cabin moves the CG aft (73 mm)
+  ok     envelope: the as-drawn loading is never worse than the worst corner
+   solo · full fuel           cg  29% MAC  margin 0.191
+   solo · reserves            cg  28% MAC  margin 0.191
+   full cabin · full fuel     cg  34% MAC  margin 0.175
+   full cabin · reserves      cg  34% MAC  margin 0.159
+-- the twin guard (B8) --
+  ok     twin: a second engine is clamped out until the mounts are real (1)
+GATE MASS: PASS
+=== SKIN ===
+gen rest deltas at reset(0): max 0.0002 mm over 4 stations
+gen strut anchors at reset(0): 6 nodes, max 0.0000 mm
+negative control (rest pitched 1 deg): max 4.43 mm
+gen parked 10 s: in-plane max 2.08 mm, droop max 3.56 mm
+cantilever rest deltas at reset(0): max 0.0002 mm
+still airframe: 16 buckets -> 13 meshes (merged 5 into 2), skipped {"moves":2,"lamp":2,"crew":2,"clear":2,"posed":1}
+
+GATE SKIN: PASS
+=== PROPS ===
+declared: 48 props in 10 groups
+  ok   48 props registered (and 76 levels of detail)
+  ok   order matches the table, grouped
+  ok   every declared key, group and label survived the bake
+  ok   11 packs, 0.15 MB of payload
+  ok   levels: 76 for 40 hangar props (6 under the ladder's floor), each under 0.7 of the one above, the full prop's records, in media/geo/props_lod/
+props 124, parts 241, 822061 verts, 862323 tris, 205 unique textures
+GATE PROPS: PASS
+=== BUILD ===
+ok     the shelf published window.GARAGE_SPEC
+  ok     the shelf has an update door
+  ok     the stock spec carries derived nulls (78)
+  ok     the envelope is tagged flydiy-build
+  ok     the envelope stamps the spec version
+  ok     the envelope carries the plaque and the logbook beside the spec
+  ok     ...and NOT inside it — a result is not a design decision
+  ok     every derived null comes back a null, same paths
+  ok     P -> cageToSpec -> cageFromSpec is identity
+  ok     ...and the layer keys ride through, not just the cage ones
+  ok     there are stock designs to check (6)
+  ok     every stock design loads exactly as its preset applied
+  ok     negative: the un-baked preset keys alone do NOT reproduce it
+  ok     the shelf lists all 6 of them
+  ok     the page declares at least one full build
+  ok     cessna 172: the build declares sections, never a cage
+  ok     piper cub: the build declares sections, never a cage
+  ok     jodel D112: the build declares sections, never a cage
+  ok     chinook: the build declares sections, never a cage
+  ok     every declared build is a listed stock design
+  ok     cessna 172: its engine rides through (a65_sensenich74)
+  ok     cessna 172: its wing rides through
+  ok     cessna 172: its paint and registration ride through
+  ok     cessna 172: its finish rides through
+  ok     piper cub: its engine rides through (a65_sensenich74)
+  ok     piper cub: its wing rides through
+  ok     piper cub: its paint and registration ride through
+  ok     piper cub: its finish rides through
+  ok     jodel D112: its engine rides through (a65_sensenich74)
+  ok     jodel D112: its wing rides through
+  ok     jodel D112: its paint and registration ride through
+  ok     jodel D112: its finish rides through
+  ok     chinook: its engine rides through (rotax582_ivo)
+  ok     chinook: its wing rides through
+  ok     chinook: its paint and registration ride through
+  ok     chinook: its finish rides through
+  ok     a partial sectioned file keeps the controls IT carried
+  ok     ...and its propeller
+  ok     ...and its systems
+  ok     ...and its bracing
+  ok     ...and its sectioned name and registration
+  ok     ...and the cage it actually carried
+  ok     a pre-G3 flat spec still lifts into sections
+  ok     ...carrying its name
+  ok     a cage-only file loads as a whole spec, not a fragment
+  ok     ...still carrying its cage
+  ok     ...with the derived fields still null, not frozen
+  ok     the name and registration survive a build
+  ok     ...and the paint you chose
+  ok     ...and the prop, the cowl and the fuel
+  ok     ...and the wing placement, which merges INSIDE the wing the join rewrote
+  ok     while the joined rows land: span is the editor's
+  ok     ...and the measured gear
+  ok     ...and the shape rides along
+  ok     explodeD never reaches the spec
+  ok     ...while a real deviation still does
+  ok     ...and an older file carrying one cannot set it either
+  ok     the unnamed working build saves with no slot name
+  ok     ...and takes the name once you give it one
+  ok     the named slot is written
+  ok     and the shelf lists it
+  ok     saving stamps the logbook stub with a build date
+  ok     the factory finish is null — a spec that says nothing gets the aeroplane its construction implies
+  ok     a spec from before the field normalises to the factory finish
+  ok     a finish rides through normalise verbatim — aeroskin.js owns which names and ranges are real, not this level
+  ok     clampSpec nulls a truthy non-object finish, the way it does the cage
+  ok     ...and leaves a real one alone
+  ok     the join writes the finish onto the build
+  ok     ...and writes the NULL, so paint can be stripped off again
+  ok     ...and says nothing at all when nothing measured it
+  ok     a changed tint is the new one
+  ok     ...and a section whose override was cleared is GONE
+  ok     ...and so is a wear that went back to zero
+  ok     and stripping the aeroplane back to the factory finish sticks
+  ok     applySpec applies the finish on every load, guarded only against a null spec
+  ok     ...and NOT only when the file happens to carry one
+  ok     both halves are published on window.CAGE_UI
+  ok     there are vintage fixtures to load (2)
+  ok     vintage build_flat_pre-v3.json loads and lands on v10
+  ok     vintage build_v7_ultralight_2026-09-05.json loads and lands on v10
+  ok     the fat build_v7_ultralight_2026-09-05.json re-saves without the aeroplane changing
+  ok     and the re-save of build_v7_ultralight_2026-09-05.json carries every row (725 of 725)
+  ok     the default aeroplane bakes to EVERY row it knows (689 keys) — a default that moves cannot move a saved design
+  ok     G3511: the opening rows are absent from a closed build (0 present) and ALL written once one section opens (12 of 12)
+  ok     G3515: the rear-pilot row is absent at 0 and written at 1
+  ok     ...cage rows and layer rows at their values, the view keys out
+  ok     deviating one layer key changes that value and adds no key
+  ok     a slim (older) file still loads: what it names it fixes, what it predates takes the default
+  ok     the migrator table carries exactly v5->v6 (the wing stations), v6->v7 (the energy vessels), v7->v8 (the rod taper), v8->v9 (the boom loft) and v9->v10 (the construction tile)
+  ok     v9->v10: an absent tile on an alloy spec becomes the alloy tile
+  ok     v9->v10: a chosen tile is kept over the spec's material
+  ok     v9->v10: no material at all -> the steel tube tile (the default aeroplane)
+  ok     v9->v10: a save with no cage is left alone
+  ok     v7->v8: a rod save carries its taper into boomLen (2.99 -> 4.45)
+  ok     v7->v8: a lofted taper is left alone
+  ok     v7->v8: twin booms are left alone
+  ok     v7->v8: absent keys read as the cage defaults (4.584)
+  ok     v8->v9: a lofted twin boom's diameter and taper become its four sizes (0.2/0.3 -> 0.1/0.15)
+  ok     v8->v9: a rod twin boom stays round
+  ok     v8->v9: a save without the pair is left alone
+  ok     sense: a counter-rotating pair keeps both hands through resolveSpec
+  ok     sense: absent reads as +1
+  ok     sense: anything but -1 is +1
+  ok     a v3 spec walks 3 then 4, in order
+  ok     ...and lands stamped v10
+  ok     ...and a migrator saw the RAW old shape (its rename took)
+  ok     a current spec walks nothing
+  ok     an old vintage is stamped current even with an empty table
+  ok     a FUTURE spec keeps its claim — this build does not lie about understanding it
+  ok     the plaque setter stores the certificate
+  ok     the certificate rides in the envelope, beside the spec, sheets and all
+  ok     loading hands the certificate to the bench, exactly once
+  ok     ...and only AFTER the loaded spec was applied — the storm is over
+  ok     a build saved without a certificate loads with none
+  ok     G116/G213: naming the surface default out loud changes nothing
+  ok     G213: a saved "wood" wing reads as fabric over wood
+  ok     G116: a carbon wing moves the wing ledger
+  ok     G116: the fuselage and the tail (its own construction named) moved by an order less than the wing (the gauge follows the gross)
+  ok     L2a: a silent tail follows the chosen carbon wing; a named one keeps its own
+  ok     G116: a stiffer (carbon) wing relieves the bracing - it does not grow and falls by at most 10 % of its mass (25.341 -> 23.999 kg)
+  ok     G116: the engines did not move
+  ok     G116: the gear re-rig is an order smaller than the wing change
+  ok     G116: a carbon fin moves the tail ledger
+  ok     G116: ...and the wing's and the fuselage's by an order less (the gauge)
+  ok     G116: an unknown material falls back to the aeroplane's own
+  ok     G116: the price moves the way the material table says
+  ok     G117: the same members exist either way
+  ok     G117: fuselage members move only by the aeroplane-level rescale
+  ok     G117: the wing members split into structure (material) and bracing (aeroplane) and nothing else — 56/8/0
+  ok     G117: the wing k moves by exactly the material table's own ratio
+  ok     G117: the damping follows the same material
+  ok     G117: naming the global changes no member at all
+  ok     writing pax:0 explicitly is the same aeroplane as not writing it
+  ok     pax 9 in a two-seater loads exactly one passenger, not nine (80.8 kg)
+  ok     a passenger weighs 80 kg (80.8)
+  ok     a passenger does not move the CG — the seat rows are collapsing onto one frame again, which is what made a full cabin load like a solo one (moved 102 mm)
+  ok     side4: three passengers weigh 240 kg (242.1)
+  ok     side4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     tandem4: three passengers weigh 240 kg (238.5)
+  ok     tandem4: filling the cabin does not move the CG AFT — the back row is being billed onto the front frame
+  ok     measured seat stations change where people sit, not how much they weigh (-0.9 kg)
+  ok     billing the people at their seats instead of the cabin pillars moves the CG FORWARD by their lever: expected 74 mm, got 78 mm — a pillar is not a chair
+  ok     the seat lever is arithmetic the builder can check: expected +92 mm, got +98 mm
+  ok     a malformed seatsX is ignored — the pillar rule stands
+  ok     single still builds with 1 aboard (437.2 kg, cg 0.7124)
+  ok     tandem2 still builds with 2 aboard (540.7 kg, cg 0.8438)
+  ok     side2 still builds with 2 aboard (549.5 kg, cg 0.7331)
+  ok     cabin.seats 6 on a side2 resolves to six seats (6)
+  ok     two filled seats weigh 160 kg wherever they are (161.2 / 161.4)
+  ok     the same two passengers in different seats are a different balance: expected +95 mm, got +97 mm
+  ok     the loading numbers are read off the occupancy list (occupants 3, crew 1, pax 2)
+  ok     the pilot is aboard whatever the list says — a seat 0 in the first place is ignored
+  ok     a list longer than the seats is cut to the seats (6)
+  ok     a malformed occupancy list reads as "the first N seats", never as a jump
+  ok     pilots + pax without a list is the first N seats, exactly as before
+  ok     the logbook counts its flights (built 2026-12-29 · 2 flights · 0.25 h)
+  ok     and ACCRUES them: 294 + 600 s is 0.25 h (built 2026-12-29 · 2 flights · 0.25 h)
+  ok     the arrival's own clock is on its row
+  ok     the landing run rides the row
+  ok     a refused flight is still a row
+  ok     a row from before the clock is still a flight (built 2026-12-29 · 3 flights · 0.25 h)
+  ok     ...and does not poison the total to NaN (built 2026-12-29 · 3 flights · 0.25 h)
+  ok     the clock, the date and the run all ride the save envelope
+
+GATE BUILD: PASS
+=== SKINMAT ===
+sections 41, finishes 36, constructions 4, hardware 115 names over 9 layers
+GATE SKINMAT: PASS
+=== ENGINE ===
+THERMO + PRICE over every registry row
+  ok     a65_sensenich74: family 'four' declared
+  ok     a65_sensenich74: cooling 'air' declared
+  ok     a65_sensenich74: coolKW finite (21.8)
+  ok     a65_sensenich74: piston burns (14.5 kg/h), draws nothing
+  ok     a65_sensenich74: price law 13520 inside the band of 11000 (x1.23)
+  ok     r1830_hs23e50: family 'four' declared
+  ok     r1830_hs23e50: cooling 'air' declared
+  ok     r1830_hs23e50: coolKW finite (402.8)
+  ok     r1830_hs23e50: piston burns (268.5 kg/h), draws nothing
+  ok     r1830_hs23e50: price law 95698 inside the band of 78000 (x1.23)
+  ok     io360_mccauley: family 'four' declared
+  ok     io360_mccauley: cooling 'air' declared
+  ok     io360_mccauley: coolKW finite (60.3)
+  ok     io360_mccauley: piston burns (40.2 kg/h), draws nothing
+  ok     io360_mccauley: price law 49233 inside the band of 52000 (x0.95)
+  ok     rotax277_pusher: family 'two' declared
+  ok     rotax277_pusher: cooling 'air' declared
+  ok     rotax277_pusher: coolKW finite (11.6)
+  ok     rotax277_pusher: piston burns (10.5 kg/h), draws nothing
+  ok     rotax277_pusher: price law 4476 inside the band of 5300 (x0.84)
+  ok     rotax185_direct: family 'two' declared
+  ok     rotax185_direct: cooling 'air' declared
+  ok     rotax185_direct: coolKW finite (3.9)
+  ok     rotax185_direct: piston burns (3.5 kg/h), draws nothing
+  ok     rotax185_direct: price law 1265 inside the band of 1200 (x1.05)
+  ok     pioneer55_chainsaw: family 'two' declared
+  ok     pioneer55_chainsaw: cooling 'air' declared
+  ok     pioneer55_chainsaw: coolKW finite (2.3)
+  ok     pioneer55_chainsaw: piston burns (2.0 kg/h), draws nothing
+  ok     pioneer55_chainsaw: price law 684 inside the band of 450 (x1.52)
+  ok     hirthf33_belt: family 'two' declared
+  ok     hirthf33_belt: cooling 'air' declared
+  ok     hirthf33_belt: coolKW finite (11.5)
+  ok     hirthf33_belt: piston burns (10.4 kg/h), draws nothing
+  ok     hirthf33_belt: price law 4451 inside the band of 5900 (x0.75)
+  ok     thor202_belt: family 'two' declared
+  ok     thor202_belt: cooling 'air' declared
+  ok     thor202_belt: coolKW finite (13.5)
+  ok     thor202_belt: piston burns (12.3 kg/h), draws nothing
+  ok     thor202_belt: price law 5369 inside the band of 5700 (x0.94)
+  ok     thor250_belt: family 'two' declared
+  ok     thor250_belt: cooling 'liquid' declared
+  ok     thor250_belt: coolKW finite (13.4)
+  ok     thor250_belt: piston burns (13.4 kg/h), draws nothing
+  ok     thor250_belt: price law 5925 inside the band of 6750 (x0.88)
+  ok     thor303_belt: family 'two' declared
+  ok     thor303_belt: cooling 'liquid' declared
+  ok     thor303_belt: coolKW finite (14.2)
+  ok     thor303_belt: piston burns (14.2 kg/h), draws nothing
+  ok     thor303_belt: price law 6308 inside the band of 7800 (x0.81)
+  ok     simonini_mini3: family 'two' declared
+  ok     simonini_mini3: cooling 'air' declared
+  ok     simonini_mini3: coolKW finite (13.5)
+  ok     simonini_mini3: piston burns (12.3 kg/h), draws nothing
+  ok     simonini_mini3: price law 5369 inside the band of 6750 (x0.80)
+  ok     vw2180_wood: family 'four' declared
+  ok     vw2180_wood: cooling 'air' declared
+  ok     vw2180_wood: coolKW finite (19.8)
+  ok     vw2180_wood: piston burns (13.2 kg/h), draws nothing
+  ok     vw2180_wood: price law 11913 inside the band of 8700 (x1.37)
+  ok     rotax582_ivo: family 'two' declared
+  ok     rotax582_ivo: cooling 'liquid' declared
+  ok     rotax582_ivo: coolKW finite (24.0)
+  ok     rotax582_ivo: piston burns (24.0 kg/h), draws nothing
+  ok     rotax582_ivo: price law 11581 inside the band of 8800 (x1.32)
+  ok     jabiru2200_std: family 'four' declared
+  ok     jabiru2200_std: cooling 'air' declared
+  ok     jabiru2200_std: coolKW finite (28.4)
+  ok     jabiru2200_std: piston burns (18.9 kg/h), draws nothing
+  ok     jabiru2200_std: price law 18996 inside the band of 21800 (x0.87)
+  ok     rotax912_warp: family 'four' declared
+  ok     rotax912_warp: cooling 'liquid' declared
+  ok     rotax912_warp: coolKW finite (25.0)
+  ok     rotax912_warp: piston burns (17.9 kg/h), draws nothing
+  ok     rotax912_warp: price law 17674 inside the band of 22000 (x0.80)
+  ok     rotax912is_warp: family 'four' declared
+  ok     rotax912is_warp: cooling 'liquid' declared
+  ok     rotax912is_warp: coolKW finite (30.9)
+  ok     rotax912is_warp: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912is_warp: price law 23211 inside the band of 22000 (x1.06)
+  ok     o200_eprops: family 'four' declared
+  ok     o200_eprops: cooling 'air' declared
+  ok     o200_eprops: coolKW finite (33.6)
+  ok     o200_eprops: piston burns (22.4 kg/h), draws nothing
+  ok     o200_eprops: price law 23664 inside the band of 43000 (x0.55)
+  ok     r985_hs2b20: family 'four' declared
+  ok     r985_hs2b20: cooling 'air' declared
+  ok     r985_hs2b20: coolKW finite (151.2)
+  ok     r985_hs2b20: piston burns (100.8 kg/h), draws nothing
+  ok     r985_hs2b20: price law 67918 inside the band of 52000 (x1.31)
+  ok     verner7u_wood: family 'four' declared
+  ok     verner7u_wood: cooling 'air' declared
+  ok     verner7u_wood: coolKW finite (41.0)
+  ok     verner7u_wood: piston burns (27.3 kg/h), draws nothing
+  ok     verner7u_wood: price law 30639 inside the band of 31900 (x0.96)
+  ok     clerget9b_wood: family 'four' declared
+  ok     clerget9b_wood: cooling 'air' declared
+  ok     clerget9b_wood: coolKW finite (43.6)
+  ok     clerget9b_wood: piston burns (29.1 kg/h), draws nothing
+  ok     clerget9b_wood: price law 33291 inside the band of 37700 (x0.88)
+  ok     merlin66_rotol4: family 'four' declared
+  ok     merlin66_rotol4: cooling 'liquid' declared
+  ok     merlin66_rotol4: coolKW finite (538.9)
+  ok     merlin66_rotol4: piston burns (384.9 kg/h), draws nothing
+  ok     merlin66_rotol4: price law 108554 inside the band of 261000 (x0.42)
+  ok     rotec3600_std: family 'four' declared
+  ok     rotec3600_std: cooling 'air' declared
+  ok     rotec3600_std: coolKW finite (50.4)
+  ok     rotec3600_std: piston burns (33.6 kg/h), draws nothing
+  ok     rotec3600_std: price law 40133 inside the band of 43500 (x0.92)
+  ok     rotax912uls_3blade: family 'four' declared
+  ok     rotax912uls_3blade: cooling 'liquid' declared
+  ok     rotax912uls_3blade: coolKW finite (30.9)
+  ok     rotax912uls_3blade: piston burns (22.1 kg/h), draws nothing
+  ok     rotax912uls_3blade: price law 23211 inside the band of 24500 (x0.95)
+  ok     c85_wood: family 'four' declared
+  ok     c85_wood: cooling 'air' declared
+  ok     c85_wood: coolKW finite (28.5)
+  ok     c85_wood: piston burns (19.0 kg/h), draws nothing
+  ok     c85_wood: price law 19153 inside the band of 19200 (x1.00)
+  ok     c90_wood: family 'four' declared
+  ok     c90_wood: cooling 'air' declared
+  ok     c90_wood: coolKW finite (31.9)
+  ok     c90_wood: piston burns (21.2 kg/h), draws nothing
+  ok     c90_wood: price law 22109 inside the band of 22100 (x1.00)
+  ok     o235_mccauley: family 'four' declared
+  ok     o235_mccauley: cooling 'air' declared
+  ok     o235_mccauley: coolKW finite (39.6)
+  ok     o235_mccauley: piston burns (26.4 kg/h), draws nothing
+  ok     o235_mccauley: price law 29332 inside the band of 29300 (x1.00)
+  ok     o360_sensenich: family 'four' declared
+  ok     o360_sensenich: cooling 'air' declared
+  ok     o360_sensenich: coolKW finite (60.4)
+  ok     o360_sensenich: piston burns (40.3 kg/h), draws nothing
+  ok     o360_sensenich: price law 49258 inside the band of 49300 (x1.00)
+  ok     cc363i_catto: family 'four' declared
+  ok     cc363i_catto: cooling 'air' declared
+  ok     cc363i_catto: coolKW finite (62.4)
+  ok     cc363i_catto: piston burns (41.6 kg/h), draws nothing
+  ok     cc363i_catto: price law 49830 inside the band of 49800 (x1.00)
+  ok     aeio360_mt3: family 'four' declared
+  ok     aeio360_mt3: cooling 'air' declared
+  ok     aeio360_mt3: coolKW finite (67.0)
+  ok     aeio360_mt3: piston burns (44.7 kg/h), draws nothing
+  ok     aeio360_mt3: price law 51095 inside the band of 51100 (x1.00)
+  ok     io390_hartzell: family 'four' declared
+  ok     io390_hartzell: cooling 'air' declared
+  ok     io390_hartzell: coolKW finite (70.7)
+  ok     io390_hartzell: piston burns (47.1 kg/h), draws nothing
+  ok     io390_hartzell: price law 52039 inside the band of 52000 (x1.00)
+  ok     io540ab_hartzell3: family 'four' declared
+  ok     io540ab_hartzell3: cooling 'air' declared
+  ok     io540ab_hartzell3: coolKW finite (77.2)
+  ok     io540ab_hartzell3: piston burns (51.4 kg/h), draws nothing
+  ok     io540ab_hartzell3: price law 53673 inside the band of 53700 (x1.00)
+  ok     io540d_hartzell3: family 'four' declared
+  ok     io540d_hartzell3: cooling 'air' declared
+  ok     io540d_hartzell3: coolKW finite (87.3)
+  ok     io540d_hartzell3: piston burns (58.2 kg/h), draws nothing
+  ok     io540d_hartzell3: price law 56030 inside the band of 56000 (x1.00)
+  ok     io540k_hartzell3: family 'four' declared
+  ok     io540k_hartzell3: cooling 'air' declared
+  ok     io540k_hartzell3: coolKW finite (100.7)
+  ok     io540k_hartzell3: piston burns (67.1 kg/h), draws nothing
+  ok     io540k_hartzell3: price law 58905 inside the band of 58900 (x1.00)
+  ok     aeio540_mt3: family 'four' declared
+  ok     aeio540_mt3: cooling 'air' declared
+  ok     aeio540_mt3: coolKW finite (100.8)
+  ok     aeio540_mt3: piston burns (67.2 kg/h), draws nothing
+  ok     aeio540_mt3: price law 58932 inside the band of 58900 (x1.00)
+  ok     aeio580_mt4: family 'four' declared
+  ok     aeio580_mt4: cooling 'air' declared
+  ok     aeio580_mt4: coolKW finite (105.8)
+  ok     aeio580_mt4: piston burns (70.5 kg/h), draws nothing
+  ok     aeio580_mt4: price law 59929 inside the band of 59900 (x1.00)
+  ok     io360c_mccauley: family 'four' declared
+  ok     io360c_mccauley: cooling 'air' declared
+  ok     io360c_mccauley: coolKW finite (70.7)
+  ok     io360c_mccauley: piston burns (47.1 kg/h), draws nothing
+  ok     io360c_mccauley: price law 52039 inside the band of 52000 (x1.00)
+  ok     ai14ra_us122: family 'four' declared
+  ok     ai14ra_us122: cooling 'air' declared
+  ok     ai14ra_us122: coolKW finite (87.3)
+  ok     ai14ra_us122: piston burns (58.2 kg/h), draws nothing
+  ok     ai14ra_us122: price law 56030 inside the band of 56000 (x1.00)
+  ok     asz62ir_aw4: family 'four' declared
+  ok     asz62ir_aw4: cooling 'air' declared
+  ok     asz62ir_aw4: coolKW finite (324.4)
+  ok     asz62ir_aw4: piston burns (216.3 kg/h), draws nothing
+  ok     asz62ir_aw4: price law 88724 inside the band of 88700 (x1.00)
+  ok     scarab_wood: family 'four' declared
+  ok     scarab_wood: cooling 'air' declared
+  ok     scarab_wood: coolKW finite (41.9)
+  ok     scarab_wood: piston burns (28.0 kg/h), draws nothing
+  ok     scarab_wood: price law 31605 inside the band of 31600 (x1.00)
+  ok     superscarab165_wood: family 'four' declared
+  ok     superscarab165_wood: cooling 'air' declared
+  ok     superscarab165_wood: coolKW finite (58.7)
+  ok     superscarab165_wood: piston burns (39.1 kg/h), draws nothing
+  ok     superscarab165_wood: price law 48779 inside the band of 48800 (x1.00)
+  ok     mikron3_wood: family 'four' declared
+  ok     mikron3_wood: cooling 'air' declared
+  ok     mikron3_wood: coolKW finite (21.6)
+  ok     mikron3_wood: piston burns (14.4 kg/h), draws nothing
+  ok     mikron3_wood: price law 13339 inside the band of 23200 (x0.57)
+  ok     gipsymajor1_wood: family 'four' declared
+  ok     gipsymajor1_wood: cooling 'air' declared
+  ok     gipsymajor1_wood: coolKW finite (43.6)
+  ok     gipsymajor1_wood: piston burns (29.1 kg/h), draws nothing
+  ok     gipsymajor1_wood: price law 33291 inside the band of 55000 (x0.61)
+  ok     hirth508_wood: family 'four' declared
+  ok     hirth508_wood: cooling 'air' declared
+  ok     hirth508_wood: coolKW finite (94.0)
+  ok     hirth508_wood: piston burns (62.7 kg/h), draws nothing
+  ok     hirth508_wood: price law 57520 inside the band of 58000 (x0.99)
+  ok     argus10c_wood: family 'four' declared
+  ok     argus10c_wood: cooling 'air' declared
+  ok     argus10c_wood: coolKW finite (79.2)
+  ok     argus10c_wood: piston burns (52.8 kg/h), draws nothing
+  ok     argus10c_wood: price law 54162 inside the band of 55100 (x0.98)
+  ok     o320_mccauley: family 'four' declared
+  ok     o320_mccauley: cooling 'air' declared
+  ok     o320_mccauley: coolKW finite (50.4)
+  ok     o320_mccauley: piston burns (33.6 kg/h), draws nothing
+  ok     o320_mccauley: price law 40133 inside the band of 52000 (x0.77)
+  ok     o540_hartzell: family 'four' declared
+  ok     o540_hartzell: cooling 'air' declared
+  ok     o540_hartzell: coolKW finite (78.8)
+  ok     o540_hartzell: piston burns (52.5 kg/h), draws nothing
+  ok     o540_hartzell: price law 54054 inside the band of 64000 (x0.84)
+  ok     io550_hartzell3: family 'four' declared
+  ok     io550_hartzell3: cooling 'air' declared
+  ok     io550_hartzell3: coolKW finite (104.0)
+  ok     io550_hartzell3: piston burns (69.3 kg/h), draws nothing
+  ok     io550_hartzell3: price law 59570 inside the band of 60900 (x0.98)
+  ok     io720_hartzell3: family 'four' declared
+  ok     io720_hartzell3: cooling 'air' declared
+  ok     io720_hartzell3: coolKW finite (134.1)
+  ok     io720_hartzell3: piston burns (89.4 kg/h), draws nothing
+  ok     io720_hartzell3: price law 65124 inside the band of 65300 (x1.00)
+  ok     rotax915_carbon: family 'four' declared
+  ok     rotax915_carbon: cooling 'liquid' declared
+  ok     rotax915_carbon: coolKW finite (44.1)
+  ok     rotax915_carbon: piston burns (31.5 kg/h), draws nothing
+  ok     rotax915_carbon: price law 36903 inside the band of 51600 (x0.72)
+  ok     rotax916_carbon: family 'four' declared
+  ok     rotax916_carbon: cooling 'liquid' declared
+  ok     rotax916_carbon: coolKW finite (49.1)
+  ok     rotax916_carbon: piston burns (35.1 kg/h), draws nothing
+  ok     rotax916_carbon: price law 42478 inside the band of 55300 (x0.77)
+  ok     ranger440_wood: family 'four' declared
+  ok     ranger440_wood: cooling 'air' declared
+  ok     ranger440_wood: coolKW finite (67.0)
+  ok     ranger440_wood: piston burns (44.7 kg/h), draws nothing
+  ok     ranger440_wood: price law 51095 inside the band of 50800 (x1.01)
+  ok     w670_hs2b: family 'four' declared
+  ok     w670_hs2b: cooling 'air' declared
+  ok     w670_hs2b: coolKW finite (73.8)
+  ok     w670_hs2b: piston burns (49.2 kg/h), draws nothing
+  ok     w670_hs2b: price law 52840 inside the band of 52200 (x1.01)
+  ok     r755_hs2b: family 'four' declared
+  ok     r755_hs2b: cooling 'air' declared
+  ok     r755_hs2b: coolKW finite (100.8)
+  ok     r755_hs2b: piston burns (67.2 kg/h), draws nothing
+  ok     r755_hs2b: price law 58932 inside the band of 59500 (x0.99)
+  ok     m14p_v530: family 'four' declared
+  ok     m14p_v530: cooling 'air' declared
+  ok     m14p_v530: coolKW finite (120.6)
+  ok     m14p_v530: piston burns (80.4 kg/h), draws nothing
+  ok     m14p_v530: price law 62750 inside the band of 62400 (x1.01)
+  ok     r1340_hs12d40: family 'four' declared
+  ok     r1340_hs12d40: cooling 'air' declared
+  ok     r1340_hs12d40: coolKW finite (201.2)
+  ok     r1340_hs12d40: piston burns (134.1 kg/h), draws nothing
+  ok     r1340_hs12d40: price law 75054 inside the band of 75400 (x1.00)
+  ok     rotax503_wood: family 'two' declared
+  ok     rotax503_wood: cooling 'air' declared
+  ok     rotax503_wood: coolKW finite (20.4)
+  ok     rotax503_wood: piston burns (18.5 kg/h), draws nothing
+  ok     rotax503_wood: price law 8586 inside the band of 4700 (x1.83)
+  ok     emrax268_carbon: family 'electric' declared
+  ok     emrax268_carbon: cooling 'air' declared
+  ok     emrax268_carbon: coolKW finite (7.0)
+  ok     emrax268_carbon: electric draws > shaft, burns nothing
+  ok     emrax268_carbon: price law 19200 inside the band of 32000 (x0.60)
+  ok     outrunner2212_9x47: family 'electric' declared
+  ok     outrunner2212_9x47: cooling 'air' declared
+  ok     outrunner2212_9x47: coolKW finite (0.0)
+  ok     outrunner2212_9x47: electric draws > shaft, burns nothing
+  ok     outrunner2212_9x47: price law 13 inside the band of 25 (x0.52)
+  ok     outrunner3548_12x6: family 'electric' declared
+  ok     outrunner3548_12x6: cooling 'air' declared
+  ok     outrunner3548_12x6: coolKW finite (0.1)
+  ok     outrunner3548_12x6: electric draws > shaft, burns nothing
+  ok     outrunner3548_12x6: price law 49 inside the band of 55 (x0.89)
+  ok     outrunner6374_18x10: family 'electric' declared
+  ok     outrunner6374_18x10: cooling 'air' declared
+  ok     outrunner6374_18x10: coolKW finite (0.2)
+  ok     outrunner6374_18x10: electric draws > shaft, burns nothing
+  ok     outrunner6374_18x10: price law 122 inside the band of 130 (x0.94)
+  ok     eppg_direct_130: family 'electric' declared
+  ok     eppg_direct_130: cooling 'air' declared
+  ok     eppg_direct_130: coolKW finite (1.3)
+  ok     eppg_direct_130: electric draws > shaft, burns nothing
+  ok     eppg_direct_130: price law 3600 inside the band of 3800 (x0.95)
+  ok     jobyjm1_direct: family 'electric' declared
+  ok     jobyjm1_direct: cooling 'air' declared
+  ok     jobyjm1_direct: coolKW finite (1.1)
+  ok     jobyjm1_direct: electric draws > shaft, burns nothing
+  ok     jobyjm1_direct: price law 3000 inside the band of 3000 (x1.00)
+  ok     fes_folding_100: family 'electric' declared
+  ok     fes_folding_100: cooling 'air' declared
+  ok     fes_folding_100: coolKW finite (2.4)
+  ok     fes_folding_100: electric draws > shaft, burns nothing
+  ok     fes_folding_100: price law 6600 inside the band of 9500 (x0.69)
+  ok     emrax228_3blade: family 'electric' declared
+  ok     emrax228_3blade: cooling 'air' declared
+  ok     emrax228_3blade: coolKW finite (5.3)
+  ok     emrax228_3blade: electric draws > shaft, burns nothing
+  ok     emrax228_3blade: price law 14400 inside the band of 11000 (x1.31)
+  ok     e811_velis: family 'electric' declared
+  ok     e811_velis: cooling 'liquid' declared
+  ok     e811_velis: coolKW finite (8.6)
+  ok     e811_velis: electric draws > shaft, burns nothing
+  ok     sp260d_class: family 'electric' declared
+  ok     sp260d_class: cooling 'air' declared
+  ok     sp260d_class: coolKW finite (28.6)
+  ok     sp260d_class: electric draws > shaft, burns nothing
+  ok     sp260d_class: price law 78000 inside the band of 90000 (x0.87)
+  ok     pt6a114a_hartzell3: family 'turbine' declared
+  ok     pt6a114a_hartzell3: cooling 'air' declared
+  ok     pt6a114a_hartzell3: coolKW finite (25.2)
+  ok     pt6a114a_hartzell3: piston burns (176.0 kg/h), draws nothing
+  ok     pt6a114a_hartzell3: price law 365418 inside the band of 390000 (x0.94)
+  ok     pt6a34_hartzell4: family 'turbine' declared
+  ok     pt6a34_hartzell4: cooling 'air' declared
+  ok     pt6a34_hartzell4: coolKW finite (28.0)
+  ok     pt6a34_hartzell4: piston burns (196.0 kg/h), draws nothing
+  ok     pt6a34_hartzell4: price law 411217 inside the band of 420000 (x0.98)
+  ok     pt6a42_hartzell4: family 'turbine' declared
+  ok     pt6a42_hartzell4: cooling 'air' declared
+  ok     pt6a42_hartzell4: coolKW finite (31.7)
+  ok     pt6a42_hartzell4: piston burns (221.9 kg/h), draws nothing
+  ok     pt6a42_hartzell4: price law 471371 inside the band of 455000 (x1.04)
+  ok     pt6a60a_hartzell4: family 'turbine' declared
+  ok     pt6a60a_hartzell4: cooling 'air' declared
+  ok     pt6a60a_hartzell4: coolKW finite (39.2)
+  ok     pt6a60a_hartzell4: piston burns (274.0 kg/h), draws nothing
+  ok     pt6a60a_hartzell4: price law 594569 inside the band of 590000 (x1.01)
+  ok     pt6a27_hartzell3: family 'turbine' declared
+  ok     pt6a27_hartzell3: cooling 'air' declared
+  ok     pt6a27_hartzell3: coolKW finite (20.5)
+  ok     pt6a27_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a27_hartzell3: price law 291934 inside the band of 410000 (x0.71)
+  ok     pt6a20_hartzell3: family 'turbine' declared
+  ok     pt6a20_hartzell3: cooling 'air' declared
+  ok     pt6a20_hartzell3: coolKW finite (20.5)
+  ok     pt6a20_hartzell3: piston burns (143.5 kg/h), draws nothing
+  ok     pt6a20_hartzell3: price law 291906 inside the band of 291900 (x1.00)
+  ok     pt6a135a_hartzell3: family 'turbine' declared
+  ok     pt6a135a_hartzell3: cooling 'air' declared
+  ok     pt6a135a_hartzell3: coolKW finite (28.0)
+  ok     pt6a135a_hartzell3: piston burns (195.6 kg/h), draws nothing
+  ok     pt6a135a_hartzell3: price law 410410 inside the band of 386000 (x1.06)
+  ok     pt6a140_hartzell3: family 'turbine' declared
+  ok     pt6a140_hartzell3: cooling 'air' declared
+  ok     pt6a140_hartzell3: coolKW finite (32.4)
+  ok     pt6a140_hartzell3: piston burns (226.4 kg/h), draws nothing
+  ok     pt6a140_hartzell3: price law 482014 inside the band of 646000 (x0.75)
+  ok     pt6a25c_hartzell3: family 'turbine' declared
+  ok     pt6a25c_hartzell3: cooling 'air' declared
+  ok     pt6a25c_hartzell3: coolKW finite (28.0)
+  ok     pt6a25c_hartzell3: piston burns (195.8 kg/h), draws nothing
+  ok     pt6a25c_hartzell3: price law 410652 inside the band of 410700 (x1.00)
+  ok     legacy piston dict infers four/air
+  ok     legacy electric dict infers electric
+clampSpec: the custom row is bounded or dead
+  ok     garbage custom row dies at the door
+  ok     a smuggled giant is clamped to the envelope
+  ok     unknown enums fall back the legacy way
+  ok     an unpriced row takes the market curve
+  ok     the default spec carries no custom row
+  ok     no-custom resolve is deterministic
+  ok     engBox still sizes off the engine mass
+resolveSpec + genFrame: the custom engine flies
+  ok     resolveSpec flies the custom mass (S.pplant)
+  ok     Tstatic follows the custom watts on the P^(2/3) curve
+  ok     the engine's node moves by the installed delta (-20.34 kg = -20.34: dry -18 + install -2.34)
+  ok     frame mass moves by the installed delta and the gauge's follow (-23.8 kg in [-25.4, -20.3])
+  ok     a lighter nose moves the CG aft, never forward
+  ok     the def carries params.engine (solver + plaque read it)
+  ok     and it is the named custom engine
+  ok     an electric custom row keeps its aspiration into the def
+  ok     a turbocharged custom row keeps aspiration + critAlt into the def
+  ok     an NA row cannot smuggle a critAlt
+  ok     at 3 000 m the turbo still makes rated power (1), the NA one 71 %
+  ok     a turbine custom row keeps both keys through the clamp
+  ok     and its flat-rating margin and length ride with it
+  ok     the clamp put Jet-A in a turbine that asked for avgas
+  ok     the engine box has no cylinders and runs the declared length
+  ok     the def carries the turbine aspiration and its margin to the solver
+  ok     a piston cannot smuggle a flat-rating margin
+  ok     and the clamp took the kerosene out of it
+  ok     a registry PT6 flies as a turbine and burns Jet-A
+  ok     the turbine price curve sits on its own rows
+  ok     a custom cgAft survives the clamp and is the spec's reading
+  ok     a custom row without one reads the registry table's (912: 0.23)
+  ok     0.5 m more engine arm moves the CG aft by 7.8 cm (m_inst·0.5/M = 7.8, m_inst 67.8)
+  ok     the engine hangs on a CGE node when the row knows its CG
+  ok     and exactly the installed engine mass is on it (67.800 kg = 60 dry + 7.800 install; the blades stay on the flange, the locating members weigh nothing)
+GATE ENGINE: PASS
+=== STARTCHOOSER ===
+selftest the story gets the pill: red (ok)
+  selftest Surprise me draws an unreachable place: red (ok)
+  selftest a greyed start can be picked: red (ok)
+  selftest nothing remembered goes anyway: red (ok)
+  selftest a bare field id handed to go(): red (ok)
+  selftest a refusal closes the sheet: red (ok)
+  selftest the verb rolls out by itself: red (ok)
+GATE STARTCHOOSER: PASS
+=== PROPFIT ===
+the stock: 2-blade wood 1.88 m on 48.5 kW; design top speed 156 km/h, cut for 156, efficiency there 0.744; Tstatic 1202 N, kV2 0.1964 (it was 0.1941), redline speed 156
+  ok     1. the stock keeps its class's static thrust to the bit (1201.9 N)
+  ok     1. ...and its thrust within 5 % of the old curve from standing to its top speed (worst 0.5 %)
+  ok     1. the def flies the fitted numbers (params.prop)
+  ok     2. at the design speed the thrust is the actuator disc's at the blade's efficiency
+  ok     2. ...an efficiency of 0.744 there (wood: 0.70-0.76, under the blade's own 0.79)
+  ok     3. alu blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     3. carbon blades stand as the wooden ones do
+  ok     3. ...and deliver 6.4 % more thrust power at their design point (the blade efficiencies' ratio: 6.3 %)
+  ok     4. the stock: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.000)
+a slow one: design top speed 105 km/h; Tstatic 1368 N (its class: 1202)
+  ok     4. a slow aeroplane: the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.031)
+  ok     4. the draggy airframe's design top speed is the lower one (105 against 156 km/h)
+  ok     4. ...and its static thrust is at least its class's
+  ok     4. a faster one (IO-360, metal): the law stays within 3 % of the disc's thrust from standing to 1.5 x its design speed (worst 1.003)
+  ok     5. a standard propeller's redline speed is its aeroplane's design top speed (156 km/h)
+  ok     5. flat out at the redline speed the shaft turns its rated 2300 rpm (2300.0)
+  ok     5. ...and 2116 standing (staticK, as ever)
+  ok     5. past it the tachometer stays on the redline
+  ok     5. below the redline speed the thrust is the law's own, to the bit
+  ok     5. past it the thrust is held (555 N of the law's 625 at 195 km/h)
+  ok     5. a lower rpm limit (0.92 of rated) holds it sooner (757 against 903 N at 140 km/h)
+  ok     5. flown past the redline speed at full throttle the shaft reads 2300 rpm (rated 2300)
+  ok     6. standing: climb 1335 > standard 1202 > cruise 1058 N
+  ok     6. cut for: climb 133 < standard 156 < cruise 172 km/h
+  ok     6. the climb propeller meets its redline before the top speed (125 of 156), the cruise one never in level flight (179)
+a governed one: r1830_hs23e50 (895 kW, 2 wood blades, D 3.40 m); design top speed 375 km/h; static cap 16977 N, efficiency at the top speed 0.770
+  ok     7. a governed propeller (r1830_hs23e50) carries the disc law (params.prop.cs) and no redline speed
+  ok     7. its static cap is fm 0.65 x the blade-count factor of the ideal (16977 N, under the disc's own 22321)
+  ok     7. standing, the sim pulls the cap (16977 N)
+  ok     7. ...and at every speed to 1.3 x its top speed the thrust is min(cap, the disc's) (worst 2.2e-16)
+  ok     7. its efficiency climbs with the speed and stays under the blade's 0.79 (0.780 at 1.3 x the top speed)
+  ok     7. the published quadratic is the estimate through the disc at 0.4 x and 1 x the design top speed
+  ok     7. ...and the def carries it (params.prop.Tstatic, kV2)
+  ok     7. in thin air (3000 m) it pulls less at the same speed (6753 against 8078 N at 300 km/h)
+  flown at 300 km/h, full throttle: thrust 8078 N (the disc in that air: 8078)
+  ok     7. flown at full throttle the thrust is the disc's (within 2 %: the spool and the step's own speed)
+  ok     7. its governor holds the rated 1517 rpm standing and at the top speed
+  ok     7. the R-1830 / Hamilton Standard 23E50 row is governed
+  ok     7. a fixed-pitch build carries no disc law
+  (no unpowered build from the stock spec: row 7b not read)
+  ok     8. the built spec rebuilds the same propeller
+GATE PROPFIT: PASS
+=== MISSIONS ===
+MISSIONS: 962 checks, 3 pack(s)
+GATE MISSIONS: PASS
+=== OBSTFRAME ===
+houses 132 (unmatched 0), samples 3168, agreement 100.0 % (the opposite yaw would read 96.8 %)
+GATE OBSTFRAME: PASS
+
+──────── summary ────────
+WEATHERPLAN PASS     8.8 s
+MASS      PASS     7.1 s
+SKIN      PASS     3.6 s
+PROPS     PASS     0.7 s
+BUILD     PASS     2.0 s
+SKINMAT   PASS     4.6 s
+ENGINE    PASS     1.0 s
+STARTCHOOSER PASS     2.0 s
+PROPFIT   PASS     1.8 s
+MISSIONS  PASS     9.7 s
+OBSTFRAME PASS     1.6 s
+total             42.9 s
+wall              21.4 s  (jobs 2)
+
+BATTERY: PASS

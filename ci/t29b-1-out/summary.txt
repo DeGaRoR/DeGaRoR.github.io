@@ -1,0 +1,499 @@
+t29b-1 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:58:12Z
+== line 1 start 22:58:12: node tools/run_gates.js --no-build --jobs=1 --verbose --only=COMMITHYGIENE   # before the build: the tree as merged
+   line 1 exit 0 22:58:14
+GATE COMMITHYGIENE: PASS
+COMMITHYGIENE PASS     1.3 s
+== line 2 start 22:58:14: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 2 exit 0 22:58:18
+== line 3 start 22:58:18: node tools/run_gates.js --no-build --jobs=1 --verbose --only=BUILT   # the fresh build against its sources
+   line 3 exit 0 22:58:22
+GATE BUILT: PASS
+BUILT     PASS     4.3 s
+== line 4 start 22:58:22: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 4 exit 0 22:58:22
+== line 5 start 22:58:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NOSELEG
+   line 5 exit 0 23:29:25
+GATE NOSELEG: PASS
+NOSELEG   PASS  1862.7 s
+== line 6 start 23:29:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGUPLOAD
+   line 6 exit 0 00:06:57
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 0/3]
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 1/3]
+GATE DMGUPLOAD: PASS
+GATE DMGUPLOAD - what the GPU holds after a wreck is what the CPU holds (dev.html?simw=1&damage=1&flownbake=1, and the default path without the bake: crash -> the shed -> roll-out) [shard 2/3]
+GATE DMGUPLOAD: PASS
+DMGUPLOAD PASS  1008.8 s  [3 shards]
+== line 7 start 00:06:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ENGUNITS
+   line 7 exit 0 00:19:54
+GATE ENGUNITS: PASS
+ENGUNITS  PASS   777.7 s
+== line 8 start 00:19:54: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWIND
+   line 8 exit 0 00:30:39
+GATE DMGWIND: PASS
+DMGWIND   PASS   645.0 s
+== line 9 start 00:30:39: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UNIFY
+   line 9 exit 1 00:48:30
+GATE UNIFY: FAIL
+UNIFY     FAIL  1070.6 s
+== line 10 start 00:48:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTMATRIX
+   line 10 exit 0 00:56:53
+GATE PILOTMATRIX: PASS
+PILOTMATRIX PASS   503.2 s
+== line 11 start 00:56:53: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ROUTE
+   line 11 exit 0 01:13:50
+GATE ROUTE: PASS
+ROUTE     PASS  1017.0 s
+== line 12 start 01:13:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGHEAL
+   line 12 exit 0 01:23:59
+GATE DMGHEAL - a wreck's tears never reach the next flight (dev.html?simw=1&damage=1, the user's Cub)
+GATE DMGHEAL: PASS
+DMGHEAL   PASS   608.5 s
+== line 13 start 01:23:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WATERDAMP
+   line 13 exit 0 01:26:18
+GATE WATERDAMP: PASS
+WATERDAMP PASS   139.5 s
+== line 14 start 01:26:18: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGMEMBERS
+   line 14 exit 0 01:26:59
+GATE DMGMEMBERS: PASS
+DMGMEMBERS PASS    40.8 s
+== line 15 start 01:26:59: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=POSEHIDDEN,RODROW,WETFX-PAGE,PREMRASTER,ENGCONFIG,WILGAGEAR,HANDLE,TAILSKIN,COCKPITCTL,FLOATKIT,LIVERYSET,BRAKEDRAW
+   line 15 exit 0 01:56:20
+GATE RODROW: PASS
+GATE WILGAGEAR: PASS
+GATE TAILSKIN: PASS
+GATE LIVERYSET: PASS
+GATE HANDLE: PASS
+GATE COCKPITCTL: PASS
+GATE POSEHIDDEN: PASS
+GATE FLOATKIT: PASS
+  FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  disc (as drawn) on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  disc (as drawn) on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+  FAIL  drum (as drawn) on 8" (R 0.10): no rotor
+  FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 8" (R 0.10): the rotor turns true (its centroid 2.45 mm off the axle)
+  FAIL  heel drums on 8" (R 0.10): no rotor
+  FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 8" (R 0.10): the rotor turns true (its centroid 3.45 mm off the axle)
+  FAIL  heel drums, cable on 8" (R 0.10): no rotor
+  FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  single discs on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  single discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 8" (R 0.10): the rotor turns true (its centroid 21.79 mm off the axle)
+  FAIL  single discs, cable on 8" (R 0.10): the rotor - a turned annulus 40.1 mm thick, 27-73 mm (the rim's seat 51)
+  FAIL  single discs, cable on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 8" (R 0.10): the rotor turns true (its centroid 23.05 mm off the axle)
+  FAIL  double discs on 8" (R 0.10): the rotor - a turned annulus 41.6 mm thick, 27-72 mm (the rim's seat 51)
+  FAIL  double discs on 8" (R 0.10): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 8" (R 0.10): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): no rotor
+  FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 6.00-6 (R 0.21): the rotor turns true (its centroid 3.48 mm off the axle)
+  FAIL  heel drums on 6.00-6 (R 0.21): no rotor
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 4.78 mm off the axle)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): no rotor
+  FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  single discs on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  single discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor turns true (its centroid 32.36 mm off the axle)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the rotor - a turned annulus 48.5 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 6.00-6 (R 0.21): the rotor turns true (its centroid 37.59 mm off the axle)
+  FAIL  double discs on 6.00-6 (R 0.21): the rotor - a turned annulus 50.0 mm thick, 32-106 mm (the rim's seat 75)
+  FAIL  double discs on 6.00-6 (R 0.21): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 6.00-6 (R 0.21): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): no rotor
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+  FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 26" tundra (R 0.33): the rotor turns true (its centroid 3.90 mm off the axle)
+  FAIL  heel drums on 26" tundra (R 0.33): no rotor
+  FAIL  heel drums on 26" tundra (R 0.33): the backing plate over the drum's mouth, the wheel cylinder on it (73 mm)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 5.34 mm off the axle)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): no rotor
+  FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  single discs on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  single discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 26" tundra (R 0.33): the rotor turns true (its centroid 36.68 mm off the axle)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the rotor - a turned annulus 53.2 mm thick, 34-120 mm (the rim's seat 85)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 26" tundra (R 0.33): the rotor turns true (its centroid 41.97 mm off the axle)
+  FAIL  double discs on 26" tundra (R 0.33): the rotor - a turned annulus 54.8 mm thick, 34-118 mm (the rim's seat 85)
+  FAIL  double discs on 26" tundra (R 0.33): the caliper reaches both faces (the back plate outboard, the housing inboard)
+  FAIL  double discs on 26" tundra (R 0.33): the torque plate on the axle flange, inboard of the rotor and inside its bore
+  FAIL  disc (as drawn) on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  single discs on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 8" (R 0.10): 6132 triangles (budget 2600)
+  FAIL  double discs on 8" (R 0.10): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  single discs on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): 6132 triangles (budget 2600)
+  FAIL  double discs on 6.00-6 (R 0.21): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  single discs on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  single discs, cable on 26" tundra (R 0.33): 6132 triangles (budget 2600)
+  FAIL  double discs on 26" tundra (R 0.33): 7044 triangles (budget 4200)
+  FAIL  disc (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 8" (R 0.10): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 8" (R 0.10): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 8" (R 0.10): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 8" (R 0.10): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 8" (R 0.10): its cam lever for the handle's cable
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 6.00-6 (R 0.21): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 6.00-6 (R 0.21): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): its cam lever for the handle's cable
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  heel drums, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  single discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  single discs, cable on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  single discs, cable on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  double discs on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  double discs on 26" tundra (R 0.33): cast parts, hardware and the line's pigtail all drawn on the leg's side
+  FAIL  sailplane drum on 26" tundra (R 0.33): writes only the eight routed bags (also brakepad)
+  FAIL  sailplane drum on 26" tundra (R 0.33): 288 triangles (budget 1400)
+  FAIL  sailplane drum on 26" tundra (R 0.33): plate, lever and the cable's pigtail with the leg's hardware (a sailplane's wheel never drew a cast bag: none now)
+  FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  FAIL  heel drums, cable on 8" (R 0.10): the cam lever on the backing plate (48 mm vs the plate's 48)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the cam lever on the backing plate (68 mm vs the plate's 68)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the cam lever on the backing plate (77 mm vs the plate's 77)
+  FAIL  sailplane drum on 8" (R 0.10): nothing of the brake inside the tyre (brakehw 0.3 mm into it, -36 mm across)
+  FAIL  sailplane drum on 8" (R 0.10): the brake's record (sail, its port 1.14 R off the axle, inboard)
+  FAIL  sailplane drum on 8" (R 0.10): hidden in the hub (0.74 R)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): hidden in the hub (0.51 R)
+  FAIL  sailplane drum on 26" tundra (R 0.33): hidden in the hub (0.37 R)
+  FAIL  sailplane drum on 26" tundra (R 0.33): its cam lever for the handle's cable
+  FAIL  drum (as drawn) on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+  FAIL  heel drums on 8" (R 0.10): the brake's record (drum, its port 0.56 R off the axle, inboard)
+  FAIL  disc (as drawn) on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  drum (as drawn) on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums, cable on 6.00-6 (R 0.21): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  single discs on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  single discs, cable on 6.00-6 (R 0.21): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  double discs on 6.00-6 (R 0.21): the brake's record (double, its port 0.56 R off the axle, inboard)
+  FAIL  sailplane drum on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  FAIL  sailplane drum, bicycle wheel on 6.00-6 (R 0.21): the brake's record (sail, its port 0.50 R off the axle, inboard)
+  FAIL  disc (as drawn) on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  drum (as drawn) on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  heel drums, cable on 26" tundra (R 0.33): the brake's record (drum, its port 0.50 R off the axle, inboard)
+  FAIL  single discs on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  single discs, cable on 26" tundra (R 0.33): the brake's record (disc, its port 0.50 R off the axle, inboard)
+  FAIL  double discs on 26" tundra (R 0.33): the brake's record (double, its port 0.50 R off the axle, inboard)
+  FAIL  sailplane drum on 26" tundra (R 0.33): the brake's record (sail, its port 0.50 R off the axle, inboard)
+GATE BRAKEDRAW: PASS
+GATE PREMRASTER: PASS
+GATE WETFX-PAGE: PASS
+GATE ENGCONFIG: PASS
+RODROW    PASS   395.8 s
+WILGAGEAR PASS   182.9 s
+TAILSKIN  PASS   188.4 s
+LIVERYSET PASS    72.3 s
+HANDLE    PASS   122.1 s
+COCKPITCTL PASS    70.2 s
+POSEHIDDEN PASS   717.9 s
+FLOATKIT  PASS    89.1 s
+BRAKEDRAW PASS    40.4 s
+PREMRASTER PASS   325.4 s  [1 row PARKED]
+WETFX-PAGE PASS   393.7 s
+ENGCONFIG PASS   212.3 s
+== line 16 start 01:56:20: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SUNHZ,DASH,MUDDEPOSIT,MUDLADDER,NEWPLANE,ENGMESH,MIXLEAD,CITYHOST,CERTGATES,CITYCOOK,HEADING,SIMWORKER-START
+   line 16 exit 0 02:00:16
+GATE MIXLEAD: PASS
+GATE SUNHZ: PASS
+GATE SIMWORKER-START: PASS
+GATE ENGMESH: PASS
+GATE NEWPLANE: PASS
+GATE CITYHOST: PASS
+GATE CITYCOOK
+GATE CITYCOOK: PASS
+GATE MUDDEPOSIT: PASS
+GATE MUDLADDER: PASS
+GATE CERTGATES: PASS
+GATE HEADING: PASS
+GATE DASH: PASS
+MIXLEAD   PASS    32.5 s
+SUNHZ     PASS     8.8 s
+SIMWORKER-START PASS    27.3 s
+ENGMESH   PASS    35.5 s
+NEWPLANE  PASS    52.5 s
+CITYHOST  PASS    26.1 s
+CITYCOOK  PASS    22.1 s
+MUDDEPOSIT PASS    47.4 s
+MUDLADDER PASS    41.2 s
+CERTGATES PASS    22.5 s
+HEADING   PASS    18.3 s
+DASH      PASS    69.9 s
+== line 17 start 02:00:16: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LAKEBED,PARTS,TUTORLOCK,WIPLINE,SHOULDER,PROGRAMS,PROCURE,STRUT,ATMOS,SEATS,QUADWIN,RAYINDEX
+   line 17 exit 0 02:00:45
+GATE ATMOS: PASS
+GATE SEATS: PASS
+GATE PROGRAMS
+GATE PROGRAMS: PASS
+GATE LAKEBED
+GATE LAKEBED: PASS
+GATE RAYINDEX: PASS
+GATE QUADWIN: PASS
+GATE PARTS: PASS
+GATE SHOULDER: PASS
+GATE STRUT: PASS
+GATE WIPLINE: PASS
+GATE TUTORLOCK: PASS
+GATE PROCURE: PASS
+ATMOS     PASS     1.4 s
+SEATS     PASS     1.1 s
+PROGRAMS  PASS     4.9 s
+LAKEBED   PASS    12.7 s
+RAYINDEX  PASS     0.8 s
+QUADWIN   PASS     1.2 s
+PARTS     PASS    11.5 s
+SHOULDER  PASS     8.3 s
+STRUT     PASS     3.1 s
+WIPLINE   PASS     7.9 s
+TUTORLOCK PASS     0.6 s
+PROCURE   PASS     3.9 s
+== line 18 start 02:00:45: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MISSIONLIVE,PERFBENCH,STOREDRAW,SCENEDETAIL,LOADS,EXPERIENCE,BC7,STEADY20,TREEPACKJS,BENCHREPORT,COVERIDLE,EDITFAST
+   line 18 exit 0 02:00:47
+GATE COVERIDLE: PASS
+GATE EDITFAST: PASS
+GATE SCENEDETAIL: PASS
+GATE STEADY20
+GATE STEADY20: PASS
+GATE LOADS: PASS
+GATE EXPERIENCE: PASS
+GATE TREEPACKJS - the page's tree pack is the json's
+GATE TREEPACKJS: PASS
+GATE BENCHREPORT: PASS
+GATE BC7: PASS
+GATE STOREDRAW: PASS
+  FAIL 1 the resume disarms first (a reload in the run starts nothing)
+  FAIL 3 the frames: n, p50 (the runner rule, element n/2), max, over 50 / 100, 80 % even  [{"n":10,"p50":17,"p99":120,"max":120,"orange35":2,"over50":2,"over100":1,"freeze250":0,"over1s":0,"even":100,"fps":58.8}]
+  FAIL 2 until.stoppedAt: STOPPED on that strip
+  FAIL 2 until.s: the step's own seconds (a wait needs no sim)
+  FAIL 1 THE ONE LOG (PERF-TRACE-FORMAT.md): every step a segment mark seg:<name> in the flight recorder, seg:end at the end
+  FAIL 6 cold AND warm: a second launch with the cache kept
+GATE PERFBENCH: PASS
+GATE MISSIONLIVE: PASS
+COVERIDLE PASS     0.0 s
+EDITFAST  PASS     0.0 s
+SCENEDETAIL PASS     0.5 s
+STEADY20  PASS     0.1 s
+LOADS     PASS     0.4 s
+EXPERIENCE PASS     0.2 s
+TREEPACKJS PASS     0.2 s
+BENCHREPORT PASS     0.1 s
+BC7       PASS     0.2 s
+STOREDRAW PASS     0.5 s
+PERFBENCH PASS     0.9 s
+MISSIONLIVE PASS     0.8 s
+== line 19 start 02:00:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=INTROSCENE,INTROSTATE,PACKINPUTS,HULLWARM,WINDRASTER,SCENERYLIGHTS,FOG,PHONELAND,BOOT,CERTPACE,BACKGUARD,HISTPENDING
+   line 19 exit 0 02:00:47
+GATE INTROSCENE: PASS
+GATE INTROSTATE: PASS
+GATE PACKINPUTS: PASS
+GATE HULLWARM: PASS
+GATE WINDRASTER: PASS
+GATE SCENERYLIGHTS: PASS
+GATE FOG
+GATE FOG: PASS
+GATE PHONELAND: PASS
+GATE BOOT: PASS
+GATE CERTPACE: PASS
+GATE BACKGUARD
+GATE BACKGUARD: PASS
+GATE HISTPENDING: PASS
+INTROSCENE PASS     0.1 s
+INTROSTATE PASS     0.0 s
+PACKINPUTS PASS     0.0 s
+HULLWARM  PASS     0.0 s
+WINDRASTER PASS     0.0 s
+SCENERYLIGHTS PASS     0.1 s
+FOG       PASS     0.1 s
+PHONELAND PASS     0.0 s
+BOOT      PASS     0.1 s
+CERTPACE  PASS     0.0 s
+BACKGUARD PASS     0.0 s
+HISTPENDING PASS     0.0 s
+== line 20 start 02:00:47: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=REFLOCK,WORKBENCH,VIEW,FLOATLETTERS,SNAPSHOTS
+   line 20 exit 0 02:00:48
+GATE REFLOCK: PASS
+GATE WORKBENCH: PASS
+GATE VIEW: PASS
+GATE FLOATLETTERS: PASS
+GATE SNAPSHOTS: PASS
+REFLOCK   PASS     0.1 s
+WORKBENCH PASS     0.0 s
+VIEW      PASS     0.0 s
+FLOATLETTERS PASS     0.0 s
+SNAPSHOTS PASS     0.0 s
+== line 21 start 02:00:48: for n in 11 18 104 57 21; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 21 exit 0 02:29:02
+## DERIVED list:11
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:18
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:104
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:57
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:21
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-1, 02:29:02)
+COMMITHYGIENE PASS       1 PASS;
+BUILT PASS       1 PASS;
+NOSELEG PASS       1 PASS;
+DMGUPLOAD PASS       3 PASS;
+ENGUNITS PASS       1 PASS;
+DMGWIND PASS       1 PASS;
+UNIFY FAIL       1 FAIL;
+PILOTMATRIX PASS       1 PASS;
+ROUTE PASS       1 PASS;
+DMGHEAL PASS       1 PASS;
+WATERDAMP PASS       1 PASS;
+DMGMEMBERS PASS       1 PASS;
+POSEHIDDEN PASS       1 PASS;
+RODROW PASS       1 PASS;
+WETFX-PAGE PASS       1 PASS;
+PREMRASTER PASS       1 PASS;
+ENGCONFIG PASS       1 PASS;
+WILGAGEAR PASS       1 PASS;
+HANDLE PASS       1 PASS;
+TAILSKIN PASS       1 PASS;
+COCKPITCTL PASS       1 PASS;
+FLOATKIT PASS       1 PASS;
+LIVERYSET PASS       1 PASS;
+BRAKEDRAW PASS       1 PASS;
+SUNHZ PASS       1 PASS;
+DASH PASS       1 PASS;
+MUDDEPOSIT PASS       1 PASS;
+MUDLADDER PASS       1 PASS;
+NEWPLANE PASS       1 PASS;
+ENGMESH PASS       1 PASS;
+MIXLEAD PASS       1 PASS;
+CITYHOST PASS       1 PASS;
+CERTGATES PASS       1 PASS;
+CITYCOOK PASS       1 PASS;
+HEADING PASS       1 PASS;
+SIMWORKER-START PASS       1 PASS;
+LAKEBED PASS       1 PASS;
+PARTS PASS       1 PASS;
+TUTORLOCK PASS       1 PASS;
+WIPLINE PASS       1 PASS;
+SHOULDER PASS       1 PASS;
+PROGRAMS PASS       1 PASS;
+PROCURE PASS       1 PASS;
+STRUT PASS       1 PASS;
+ATMOS PASS       1 PASS;
+SEATS PASS       1 PASS;
+QUADWIN PASS       1 PASS;
+RAYINDEX PASS       1 PASS;
+MISSIONLIVE PASS       1 PASS;
+PERFBENCH PASS       1 PASS;
+STOREDRAW PASS       1 PASS;
+SCENEDETAIL PASS       1 PASS;
+LOADS PASS       1 PASS;
+EXPERIENCE PASS       1 PASS;
+BC7 PASS       1 PASS;
+STEADY20 PASS       1 PASS;
+TREEPACKJS PASS       1 PASS;
+BENCHREPORT PASS       1 PASS;
+COVERIDLE PASS       1 PASS;
+EDITFAST PASS       1 PASS;
+INTROSCENE PASS       1 PASS;
+INTROSTATE PASS       1 PASS;
+PACKINPUTS PASS       1 PASS;
+HULLWARM PASS       1 PASS;
+WINDRASTER PASS       1 PASS;
+SCENERYLIGHTS PASS       1 PASS;
+FOG PASS       1 PASS;
+PHONELAND PASS       1 PASS;
+BOOT PASS       1 PASS;
+CERTPACE PASS       1 PASS;
+BACKGUARD PASS       1 PASS;
+HISTPENDING PASS       1 PASS;
+REFLOCK PASS       1 PASS;
+WORKBENCH PASS       1 PASS;
+VIEW PASS       1 PASS;
+FLOATLETTERS PASS       1 PASS;
+SNAPSHOTS PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:11 PASS
+list:18 PASS
+list:104 PASS
+list:57 PASS
+list:21 PASS
+REDS T29B 1 DONE 02:29:03: PASS 76 / FAIL 1 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

@@ -1,0 +1,85 @@
+=== CRASHCAM ===
+GATE CRASHCAM
+  ok   0 the kinds of camera input, declared  (pointer,drag,touch,pinch,pan,wheel,view,stick)
+  ok   1 pointer: a press on the view (mouse or touch) stops the drift
+  ok   1 drag: the one-pointer orbit drag stops it
+  ok   1 touch: ...and the one-finger drag, named as a touch
+  ok   1 pinch: the two-finger pinch stops it
+  ok   1 pan: the middle / right drag stops it
+  ok   1 wheel: the wheel stops it
+  ok   1 view: the view key / eye button (flCamNext) and the view pills stop it
+  ok   1 stick: a stick's look (hat / axes) stops it, each frame the drift runs
+  ok   2 camHand and camHandStick found
+  ok   2 every kind stops the drift and the crash camera's own turn, and names itself  (8 kinds)
+  ok   2 ...a second input changes nothing (it stays stopped, the first hand named)
+  ok   2 a centred stick does not stop it; the hat or a look axis does  (false true true)
+  ok   4 camHand touches WK alone - the eye eases to where it was going (no jump)
+  ok   3 the drift turns only while WK.drift (and ends when the view leaves the orbit, as before)
+  ok   3 the crushed-cabin cut still arms it (the next crash starts it again)
+  ok   5 crashPose, chaseHdg, CHASE_TURN and the crash camera's dials found
+  ok   5 a dive held at 88-92 deg: the chase holds its heading (the old one jumped half turns)  (old 73.18 rad/s, 47 jumps; now 0)
+  ok   5 a loop: the reversal at its top is a swing under 2.5 rad/s (the limit itself <= 3), never a jump  (old 170.28, 2 jumps; now 2.5)
+  ok   5 a level turn: the chase follows it as before (0.3 rad/s)  (now 0.3)
+  ok   5 a cartwheel (body yaw 3 rad/s) and break-up: the crash eye turns <= 0.5 rad/s, rises <= 0.5  (az 0.500, el 0.367 (the old chase: 3 rad/s with the airframe))
+  ok   5 ...1.5x back (or 3x the piece) and clear of the ground  (dist 12.00 of 12.00, the eye >= 4.77 m up)
+  ok   5 the wreck still: the slow drift round it  (0.140 rad/s)
+  ok   5 the hand took it: no turn and no rise of its own (the drift stopped)
+  ok   5 a 6 m bank 4 m behind the wreck: the eye slides up over it, the speed limit kept  (eye 8.54 m, el 0.68)
+  ok   5 a tree between the eye and the wreck: the eye rises to elTree at most (not over the canopy) and asks the cut (B22b: a wreck under the crowns is not seen from above them)  (el 0.75 (elTree 0.75), cut true, frames behind the crown 39)
+  ok   5 a tree off to the side: no rise, no cut  (el 0.32, cut false)
+  ok   5 a bank behind the wreck still lifts the eye over it (to elTop if need be)  (el 0.92)
+  ok   5b crashNear found
+  ok   5b the cut set and followed, CAM_NEAR given back; a near the wheel set (0.06) left alone, none under CAM_NEAR  (7.2 / 7.6 / 0.5 / 0.06 / 0.06)
+  ok   6 the crash camera runs before the chase writes its heading
+  ok   6 the trigger: the solver's crash verdict (a break, a break-up, past 9 g), or on its back / side by the ground
+  ok   6 it looks at the largest piece still in one (the wreck's piece record)
+  ok   6 a level horizon; the direction from the travel BEFORE the hit
+  ok   6 ?crashcam=0: the camera as before
+  ok   6 any camera input (camHand) hands the crash camera over too
+  ok   6 it flies on: the chase back over 1.5 s
+  ok   6 the chase: never more than half a turn from the eye, its turn under CHASE_TURN
+  ok   6 the trees: world.treeHits' drawn trunks as crown cylinders, asked ~5 Hz
+  ok   6 B22b: the cut while S.cut and the eye its own, short of the wreck by its half size and cutPad
+  ok   6 B22b: CAM_NEAR given back on a view of its own, on flying on, with no crash camera
+  ok   6 B22c (FRAMECOST): before its early exit the crash camera asks the ground only on the aeroplane's back or side (an upright aeroplane at the stand: no terrainH)
+  ok   6 B22d: a pause holds the crash camera - its pose (the ease, the drift, the trees, the fly-on count) moves only while the flight runs (G441)
+  -- selftest
+  red   the press without its call
+  red   the drag without its call
+  red   the pinch without its call
+  red   the pan without its call
+  red   the wheel without its call
+  red   the view key without its call
+  red   the view pills without their call
+  red   the stick never asked
+  red   a camHand that leaves the drift on
+  red   a camHand that moves the eye
+  red   a stick that stops on noise
+  red   the cut that no longer arms the drift
+  red   a chase that follows the tail through the vertical
+  red   a chase turn without its limit
+  red   a crash eye without its speed limit
+  red   a crash eye that ignores the ground
+  red   a crash eye that turns under the hand
+  red   the crash camera after the chase
+  red   a crash eye that rolls
+  red   the hand that leaves the crash camera on
+  red   a crash eye that ignores the trees
+  red   a tree floor forgotten between the tree frames
+  red   a tree that never asks the cut
+  red   a tree that lifts the eye over the canopy again
+  red   the near kept on a view of its own
+  red   the cut under the hand
+  red   a cut that eats the wreck
+  red   a crashNear that gives back a near it never set
+  red   the ground asked every frame again
+  red   a pause turns the crash camera again
+  red   the ground asked first, the cheap test second
+  selftest: every rule discriminates
+GATE CRASHCAM: PASS
+
+──────── summary ────────
+CRASHCAM  PASS     0.8 s
+total              0.8 s
+
+BATTERY: PASS

@@ -1,0 +1,121 @@
+WORKER-6: WORKER-6: SHA 3da136bf97c80824049a78cbc869491af3f01831 (want 3da136bf97c80824049a78cbc869491af3f01831; claude/ci/t29b-count), a fresh detached worktree; nproc 4, node v22.24.0, start 2026-12-29T04:15:33Z
+WORKER-6: cmd, from the repo root: bash ci/t29b/run.sh 11 "$PWD/out-t29b-11"  (line 1 builds the sources in the worktree: never committed, never pushed; only summary.txt and line*.log are pushed)
+WORKER-6: NOT RUN here (21 gates; their lines taken out of this worktree's ci/t29b/t29b-11.txt, a local edit, never committed):
+WORKER-6:   SKIPPED-BROWSER ASSETS
+WORKER-6:   SKIPPED-BROWSER BETA
+WORKER-6:   SKIPPED-BROWSER CARDS
+WORKER-6:   SKIPPED-BROWSER CLOUDSOFT
+WORKER-6:   SKIPPED-BROWSER DMGCERTCOST
+WORKER-6:   SKIPPED-BROWSER DMGDETERMINISM
+WORKER-6:   SKIPPED-BROWSER DMGGLASS
+WORKER-6:   SKIPPED-BROWSER FLOATDUP
+WORKER-6:   SKIPPED-BROWSER GARAGEBUGS
+WORKER-6:   SKIPPED-BROWSER GARAGEBUGS-PAGE
+WORKER-6:   SKIPPED-BROWSER IMPSHARE
+WORKER-6:   SKIPPED-BROWSER LAZY
+WORKER-6:   SKIPPED-BROWSER SHEETWORKER
+WORKER-6:   SKIPPED-TIMING CLIMATE
+WORKER-6:   SKIPPED-TIMING DMGSCUFF
+WORKER-6:   SKIPPED-TIMING DRIVE-TRIP
+WORKER-6:   SKIPPED-TIMING DUST
+WORKER-6:   SKIPPED-TIMING SINKVIS
+WORKER-6:   SKIPPED-TIMING SNOWMUDFX
+WORKER-6:   SKIPPED-TIMING TESTFIELD
+WORKER-6:   SKIPPED-TIMING TOW
+WORKER-6:   BROWSER = the check (or a tool it runs: page_rig.js, plane_shot.js, rollout_perf.js, master_bench.js) opens Chrome; TIMING = a verdict row on a measured time (ms / us / hrtime); each was skipped on this worker before for the same reason; this worker is node-only and refuses timing gates
+t29b-11 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-29T04:15:37Z
+== line 1 start 04:15:37: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 1 exit 0 04:15:41
+== line 2 start 04:15:41: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 04:15:41
+== line 3 start 04:15:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CANDIDATES
+   line 3 exit 0 04:19:01
+GATE CANDIDATES - the pool: 23 planes offered, 23 read as builds; review/: 0 planes (not offered)
+GATE CANDIDATES: PASS
+CANDIDATES PASS   200.7 s
+== line 4 start 04:19:01: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CRASHCAM
+   line 4 exit 0 04:19:02
+GATE CRASHCAM
+GATE CRASHCAM: PASS
+CRASHCAM  PASS     0.8 s
+== line 5 start 04:19:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGPAGEW
+   line 5 exit 0 04:23:26
+GATE DMGPAGEW - under the physics worker a crash's breaks reach the page (dev.html?simw=1&damage=1, the user's Cub, a trunk at 30 m/s)
+GATE DMGPAGEW: PASS
+DMGPAGEW  PASS   264.2 s
+== line 6 start 04:23:26: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=FLYTANK
+   line 6 exit 0 04:32:42
+GATE FLYTANK: PASS
+FLYTANK   PASS   555.3 s
+== line 7 start 04:32:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GARAGERES
+   line 7 exit 0 04:34:46
+GATE GARAGERES: PASS
+GARAGERES PASS   124.4 s
+== line 8 start 04:34:46: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HANDBOOK
+   line 8 exit 0 04:35:21
+GATE HANDBOOK: PASS
+HANDBOOK  PASS    34.4 s
+== line 9 start 04:35:21: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=HONESTY
+   line 9 exit 0 04:37:27
+GATE HONESTY: PASS
+HONESTY   PASS   126.1 s
+== line 10 start 04:37:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=INSTANT
+   line 10 exit 0 04:55:30
+GATE INSTANT: PASS
+INSTANT   PASS  1083.1 s
+== line 11 start 04:55:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=MATONCE
+   line 11 exit 0 04:55:30
+GATE MATONCE: PASS
+MATONCE   PASS     0.1 s
+== line 12 start 04:55:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=NACLAG
+   line 12 exit 0 04:56:41
+GATE NACLAG (G2880): a wing-mounted unit stands on THIS build's wing
+GATE NACLAG: PASS
+NACLAG    PASS    70.9 s
+== line 13 start 04:56:41: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PAVEXACT
+   line 13 exit 0 05:04:15
+GATE PAVEXACT - build 3c3bb1341b37; old: polygon bound false, height reuse false | new: true, true
+GATE PAVEXACT: PASS
+PAVEXACT  PASS   453.3 s
+== line 14 start 05:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PLANETHUMB
+   line 14 exit 0 05:04:15
+GATE PLANETHUMB: PASS
+PLANETHUMB PASS     0.0 s
+== line 15 start 05:04:15: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RETRACT
+   line 15 exit 0 05:13:30
+GATE RETRACT: PASS
+RETRACT   PASS   555.6 s
+== line 16 start 05:13:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TANKTAIL
+   line 16 exit 0 05:13:50
+GATE TANKTAIL: PASS
+TANKTAIL  PASS    19.7 s
+== line 17 start 05:13:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=UPDATE
+   line 17 exit 0 05:13:50
+GATE UPDATE: PASS
+UPDATE    PASS     0.2 s
+== line 18 start 05:13:50: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WEARTAB
+   line 18 exit 0 05:13:54
+GATE WEARTAB: PASS
+WEARTAB   PASS     3.6 s
+== per gate (t29b-11, 05:13:54)
+CANDIDATES PASS       1 PASS;
+CRASHCAM PASS       1 PASS;
+DMGPAGEW PASS       1 PASS;
+FLYTANK PASS       1 PASS;
+GARAGERES PASS       1 PASS;
+HANDBOOK PASS       1 PASS;
+HONESTY PASS       1 PASS;
+INSTANT PASS       1 PASS;
+MATONCE PASS       1 PASS;
+NACLAG PASS       1 PASS;
+PAVEXACT PASS       1 PASS;
+PLANETHUMB PASS       1 PASS;
+RETRACT PASS       1 PASS;
+TANKTAIL PASS       1 PASS;
+UPDATE PASS       1 PASS;
+WEARTAB PASS       1 PASS;
+REDS T29B 11 DONE 05:13:54: PASS 16 / FAIL 0 / NO VERDICT 0 (run_gates gates; DERIVED rows above)
+
+== WORKER-6 reruns (each once, alone; both runs kept)
+(none needed: every gate has its GATE line; no DERIVED aeroplane killed)
+WORKER-6 end 2026-12-29T05:14:19Z, run.sh exit 0

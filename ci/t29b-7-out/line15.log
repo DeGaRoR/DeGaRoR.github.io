@@ -1,0 +1,422 @@
+=== FMIST ===
+1. off is identical
+  ok   the mist GLSL off carries no pocket code
+  ok   the mist GLSL off declares the 7 lanes it always did
+  ok   the lanes array off is 28 floats (28)
+  ok   atmo.js: every pocket switch is a ternary whose off arm is what was there (4 sites)
+  ok   clouds.js: every pocket switch is a ternary whose off arm is what was there (13 sites)
+2. on
+  ok   ?fmist=ac turns both techniques on
+  ok   the density and the veil live inside MIST_GLSL, 13 lanes
+  ok   the lanes array on is 52 floats
+  ok   an unknown ?fmist value is off
+3. the map (Jolene)
+  ok   two bakes are bit-identical
+  ok   the map in steps is the one-task map bit for bit, map and contours (4593 yields: every row of every pass)
+  ok   every texel finite, the weights in [0, 1]
+  ok   the open sea holds no pool (mean 0.000 - the sea fog is the F2 layer's)
+  ok   the hollows hold the pool, the ridges do not (floor 0.390, ridge 0.000)
+  info the 512^2 bake took 726 ms in node (pool mean 0.054, wisp mean 0.047)
+4. the law
+  ok   dry air (rh 0.5): no pocket of any kind
+  ok   the pool burns off with the lagged sun (1.00 > 0.70 > 0.40 > 0.00)
+  ok   a wind that takes the F2 layer takes the pool
+  ok   the wisps fade with the hours since rain (1.000 > 0.687 > 0.368 > 0.050 > 0.000)
+  ok   the first sun on a wet forest still steams (the burn takes the wisps by half)
+  ok   the cloud on the slopes needs a low base and a covered sky
+  ok   an overcast night keeps the ground warm: little radiation fog under it
+  ok   a dry, breezy day long after rain: no pool, no wisps
+5. the GRAPHICS row
+  ok   the row exists: a free reload row, ON by default (the user 10 Nov; the veil is compiled in at the start)
+  ok   no preset names it: the desktop presets stay frozen (GATE GFX), the player turns it on (0 preset keys)
+  ok   it sits in the sky group
+  ok   the stored choice on a cloud preset compiles the cloud-pass march alone (the user 21 Nov; the cards stay behind ?fmist=)
+  ok   nothing stored, no flag: ON - the cloud-pass march (the user 10 Nov: on by default; 21 Nov: the cloud pass)
+  ok   a cloudless preset (laptop): ON - the veil alone (no cloud pass to ride)
+  ok   the clouds stored off: the veil alone
+  ok   the six presets and their clouds rows read (laptop off, potato half, retro half, current half, gamer half, ultra full)
+  ok   a first visit on laptop (clouds off) takes method c (?gfx= c, the welcome c)
+  ok   a first visit on potato (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on retro (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on current (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on gamer (clouds half) takes method a (?gfx= a, the welcome a)
+  ok   a first visit on ultra (clouds full) takes method a (?gfx= a, the welcome a)
+  ok   the row stored off: off
+37 of 37 checks
+GATE FMIST: PASS
+=== FLAPS ===
+GEN : clean CLmax=1.53 Vs=17.6 | flapped CLmax=2.09 Vs=15.0 | ratio=0.856 | drag x3.45
+AP servo: flap after 1 s = 0.200 (rate 0.2/s) | full at t=5 s
+GATE FLAPS: PASS
+=== STRIPSURF ===
+(11.4 s)
+GATE STRIPSURF: PASS
+[run_gates] 9/12 jobs done · running CONTRACTS 2 s, PRICE 1 s
+=== PLANELISTS ===
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+  NAMED 52 Cessna 172 on floats (draft): builds/cessna172r_floats_2026-11-08.json rides claude/cessna-final
+  selftest a sheet number deleted: red (ok)
+  selftest class: a shown row loses its cls: red (ok)
+  selftest class: Real turned Fantasy against the user: red (ok)
+  selftest class: a WIP class back: red (ok)
+  selftest class: reference to add dropped: red (ok)
+  selftest class: a test plane with a class: red (ok)
+  selftest a file not there: red (ok)
+  selftest a reproduction names another file: red (ok)
+  selftest a test plane back on a player class: red (ok)
+  selftest a reproduction off to legacy: red (ok)
+  selftest one plane on two rows: red (ok)
+  selftest a hidden next version back on the rack: red (ok)
+  selftest the Client Cub row off the story (bare again): red (ok)
+  selftest a player plane reading review/: red (ok)
+  selftest a Market file gone: red (ok)
+  selftest the filter shows internal to a player: red (ok)
+  selftest the garage fetches a rides row again (WS-498): red (ok)
+  selftest the Fleet offers a rides row as loadable (WS-498): red (ok)
+  selftest the stock shelf back: red (ok)
+  selftest the Fleet without its All planes tab: red (ok)
+  selftest R1 undone: red (ok)
+  selftest R2 undone: red (ok)
+  selftest canon (a): a reproduction REAL-FIGURES does not test: red (ok)
+  selftest canon (a): a pending Ruckus is named, not red: ok
+  selftest canon (a): a plane REAL-FIGURES tests on no row: red (ok)
+  selftest canon (b): two player planes, one registration: red (ok)
+  selftest canon (b): a player plane without its registration: red (ok)
+  selftest canon (c): "Metal" back on a player plane: red (ok)
+  selftest canon (c): a test plane not called a test copy: red (ok)
+  selftest chooser: a shape opening two rows: red (ok)
+  selftest chooser: a real plane without its shape: red (ok)
+  selftest chooser: an alike on the wrong plane: red (ok)
+  selftest a shape row back: red (ok)
+  selftest chooser: a shape row with a file too: red (ok)
+  selftest chooser: a shape tile back on the start page: red (ok)
+  selftest garage: a shape door built again: red (ok)
+  selftest files: a plane file on no row: red (ok)
+  selftest files: two files, one aeroplane: red (ok)
+  selftest files: a test plane outside test_copies: red (ok)
+  selftest files: a test copy nobody reads: red (ok)
+  selftest the floats draft shown to a player before its file lands: red (ok)
+GATE PLANELISTS: PASS
+=== RWYLIGHTS ===
+jolene: 884 lights on 27 strips - 574 elevated, 310 flush, 82 left out (w2 32/0, xw_rough 18/2, HOME 17/0, w3 11/4, mn_strip 6/2, nv_strip 6/2, tw_ski 0/4, w5 10/9, w6 5/3, w7 10/7, w4 10/6, w8 0/8, w1 1/0, mt_strip 7/1, w11 13/2, w14 68/0, w15 0/2, w17 0/1, w18 14/6, w20 54/4, w21 25/6, w23 2/6, w24 1/7)
+  the procedural world: 274 lights on 8 strips - 274 elevated, 0 flush, 0 left out
+  165 checks
+GATE RWYLIGHTS: PASS
+=== ENGHEADS ===
+PASS the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS lycoming IO-360: 2 the plate stands its shape's depth
+  PASS lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-320: 2 the plate is its shape's box across x along
+  PASS lycoming O-320: 2 the plate stands its shape's depth
+  PASS lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS lycoming O-540: 2 the plate is its shape's box across x along
+  PASS lycoming O-540: 2 the plate stands its shape's depth
+  PASS lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  PASS continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS continental IO-550: 2 the plate is its shape's box across x along
+  PASS continental IO-550: 2 the plate stands its shape's depth
+  PASS continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS lycoming IO-720: 2 the plate stands its shape's depth
+  PASS lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS rotax 915 iS: 2 the plate stands its shape's depth
+  PASS rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS rotax 916 iS: 2 the plate stands its shape's depth
+  PASS rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS rotax 912 iS: 2 the plate stands its shape's depth
+  PASS rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS lycoming IO-360: 2 the editor's plate width row moves the plate
+  PASS lycoming O-320: the preset is there
+  PASS lycoming O-320: 1 the dressed width is the maker's
+  PASS lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-360: the preset is there
+  PASS lycoming IO-360: 1 the dressed width is the maker's
+  PASS lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming O-540: the preset is there
+  PASS lycoming O-540: 1 the dressed width is the maker's
+  PASS lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS continental IO-550: the preset is there
+  PASS continental IO-550: 1 the dressed width is the maker's
+  PASS continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS lycoming IO-720: the preset is there
+  PASS lycoming IO-720: 1 the dressed width is the maker's
+  PASS lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS 5 absent: the heads and their fins wear their own colours, as before
+  PASS 5 absent: the head fins' own colour is the fins' (as they were drawn)
+  PASS 6 the cylinders set, the heads absent: the heads follow the cylinders
+  PASS 7 the heads set: the heads and their fins wear it
+  PASS 7 the heads set: the barrels and the covers keep the cylinders'
+  PASS selftest: the heads' row under the crankcase is caught by 6
+  (selftest: the mesh checks on the generic cover, FAILs expected)
+  PASS selftest generic cover: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest generic cover: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-320: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming O-540: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  PASS selftest generic cover: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest generic cover: lycoming O-320: the preset is there
+  PASS selftest generic cover: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-360: the preset is there
+  PASS selftest generic cover: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming O-540: the preset is there
+  PASS selftest generic cover: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: continental IO-550: the preset is there
+  PASS selftest generic cover: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest generic cover: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest generic cover: lycoming IO-720: the preset is there
+  PASS selftest generic cover: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest generic cover: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest generic cover: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: the generic cover is caught by 2
+  (selftest: the parallel-valve plate off its axis, FAILs expected)
+  PASS selftest off axis: the sourced plate table (COVER_REAL) is exported by _eng_mesh.js
+  PASS selftest off axis: the makers' plates are on their presets (Lycoming, Continental, Rotax)
+  PASS selftest off axis: lycoming IO-360: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming IO-360: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-360: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: rotax 912 (flat): 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 (flat): 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 (flat): 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 (flat): A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-320: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-320: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  PASS selftest off axis: lycoming O-540: 2 a sourced plate is drawn (style 1)
+  PASS selftest off axis: lycoming O-540: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming O-540: 2 the plate stands its shape's depth
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  PASS selftest off axis: continental IO-550: 2 a sourced plate is drawn (style 3)
+  PASS selftest off axis: continental IO-550: 2 the plate is its shape's box across x along
+  PASS selftest off axis: continental IO-550: 2 the plate stands its shape's depth
+  PASS selftest off axis: continental IO-550: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming IO-720: 2 a sourced plate is drawn (style 2)
+  PASS selftest off axis: lycoming IO-720: 2 the plate is its shape's box across x along
+  PASS selftest off axis: lycoming IO-720: 2 the plate stands its shape's depth
+  PASS selftest off axis: lycoming IO-720: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 915 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 915 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 915 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 915 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 916 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 916 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 916 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 916 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: rotax 912 iS: 2 a sourced plate is drawn (style 4)
+  PASS selftest off axis: rotax 912 iS: 2 the plate is its shape's box across x along
+  PASS selftest off axis: rotax 912 iS: 2 the plate stands its shape's depth
+  PASS selftest off axis: rotax 912 iS: A every plate is on its cylinder's axis (1 mm)
+  PASS selftest off axis: lycoming O-320: the preset is there
+  PASS selftest off axis: lycoming O-320: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-320: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-320: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-360: the preset is there
+  PASS selftest off axis: lycoming IO-360: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-360: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-360: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming O-540: the preset is there
+  PASS selftest off axis: lycoming O-540: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming O-540: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming O-540: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: continental IO-550: the preset is there
+  PASS selftest off axis: continental IO-550: 1 the dressed width is the maker's
+  PASS selftest off axis: continental IO-550: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: continental IO-550: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest off axis: lycoming IO-720: the preset is there
+  PASS selftest off axis: lycoming IO-720: 1 the dressed width is the maker's
+  PASS selftest off axis: lycoming IO-720: 3 the head, its fins, the cover, its screws and the plugs are drawn
+  PASS selftest off axis: lycoming IO-720: 4 the plates (box + plate + screws) under 1500 tris a cylinder
+  PASS selftest: a plate off its cylinder's axis is caught by A
+GATE ENGHEADS: PASS
+=== SPITFIX ===
+FORE
+  ok     the FIREWALL-REACH floor is -2.5 m (xLE, the big box, placeDx)
+  ok     a leading edge 2.4 m ahead of the firewall flies there (-2.4)
+  ok     one 2.6 m ahead is held at the floor (-2.5)
+  ok     the Spitfire's 1.6 m ahead (the old floor's 1.2 held it) flies there
+  ok     the editor's fore / aft row reaches 3.0 m forward
+SHAFT
+  ok     the stock build is a nose engine (the fixture)
+  ok     absent and 0 resolve to no key
+  ok     shaftDy 0 builds the absent build to the bit
+  ok     the flange pair (thrust nodes, blades) rides the shaft 0.15 m up (0.360,0.360 -> 0.510,0.510)
+  ok     the thrust is applied on those nodes (refs.engine)
+  ok     the engine's own mass stays on the crank (CGE 0.360, 90.4 kg)
+  ok     the CG does not move fore / aft (only the bearers' length: 0.16 kg, -0.3 mm)
+  ok     the disc's ground clearance rises with the hub (0.300 -> 0.450 m)
+  ok     the thrust aid's line stands on the shaft (0.360 -> 0.510)
+  ok     a pusher entry drops it (the single nose mount's row)
+  ok     held to 0.4 m
+  ok     the editor's row (-0.4..0.4 m) and its default 0
+  ok     the row has its home in the parts table
+  ok     the join writes engines[0].shaftDy
+  ok     the cone, the blades, the reduction case and the flange are drawn on it
+WHEELS
+  ok     mains drawn 1.017 m ahead of the firewall fly there (was held at -0.50)
+  ok     past the FIREWALL-REACH they are held at it (-2.5)
+  ok     the frame's axles stand where the wheels are drawn (-1.000,-1.000 / -1.430,-1.430)
+  ok     the wheels 0.43 m forward move the CG -20.3 mm (the axles' 14.8 kg x 0.43 m / 463 kg = -13.8 mm; the legs and braces lengthen with them) - centimetres, not a metre
+BALLAST
+  ok     the water is billed as payload, capacity x fill (180.0 kg)
+  ok     the flown mass carries it (460 -> 675 kg: the water and its tanks)
+  ok     the aids' corners and the shakedown's envelope both answer
+  ok     every corner within 3.0 % of the chord of the envelope's (solo · full fuel 0.953/0.953, solo · reserves 0.998/0.998, full cabin · full fuel 1.000/0.953, full cabin · reserves 1.043/0.998)
+  ok     the drawn loading's corner (solo · full fuel) weighs what flies (675 / 675 kg)
+  ok     the range brackets the flown CG 0.953 (0.953 .. 0.998)
+  30 of 30 checks
+GATE SPITFIX: PASS
+=== SITE ===
+262 checks
+GATE SITE: PASS
+=== STORAGE ===
+100 checks
+GATE STORAGE: PASS
+=== CONTRACTS ===
+2677 checks
+GATE CONTRACTS: PASS
+=== PRICE ===
+Continental A-65                         11000  real 9500-13000     x1.01  shop overhaul (Aviation Consumer)
+  Rotax 503                                 4700  real 4500-5000      x1.01  zero-time rebuild
+  Rotax 582 + gearbox                       8800  real 8200-9500      x1.00  new (afors.uk, Controller)
+  Rotax 912 UL/ULS                         22000  real 20600-23700    x1.00  new (Motive, Six Chuter)
+  Rotax 915 iS                             51600  real 48500-55000    x1.00  new (Motive)
+  Rotax 916 iS                             55300  real 51000-60000    x1.00  new (flying411)
+  Continental O-200                        43000  real 40000-47500    x1.01  rebuilt / new (Air Power)
+  Lycoming O-320                           52000  real 48000-56000    x1.00  overhaul exchange 2024
+  Lycoming IO-360                          52000  real 48000-56000    x1.00  overhaul / rebuilt exchange
+  Lycoming O-540                           64000  real 61000-67000    x1.00  overhaul exchange 2024
+  DH Gipsy Major                           55000  real 43000-70000    x1.00  GBP 34-55k asking (afors.uk)
+  P&W R-985                                52000  real 45000-60000    x1.00  ESTIMATE
+  P&W R-1830                               78000  real 60000-100000   x0.99  ESTIMATE
+  P&W PT6A-114A                           390000  real 350000-433000  x1.00  P&WC flat-rate overhaul 2025
+  P&W PT6A-34                             420000  real 387000-455000  x1.00  P&WC flat rate 2026
+  P&W PT6A-27                             410000  real 372000-450000  x1.00  P&WC flat rate 2026 (PT6A-27)
+  P&W PT6A-42                             455000  real 420000-489000  x1.00  P&WC flat rate 2026
+  prop: fixed wood, Cub 1.88 m              3900  real 3500-4400      x1.01  Sensenich W72 (Univair)
+  prop: fixed metal, C172 1.91 m            9290  real 8200-10800     x1.01  Sensenich 74DM6 / McCauley 1C160
+  prop: composite 3-blade 1.73 m            3302  real 1300-4400      x0.72  Warp Drive / E-Props / IVO
+  prop: constant speed 2-blade 1.93 m      11085  real 10500-11800    x1.00  Hartzell via Van's + governor
+  prop: PT6A 3-blade 2.69 m (CS)           29239  real 18500-45000    x0.99  Hartzell (ESTIMATE today)
+  airspeed                                   350  real 254-374        x0.88  Swift (experimental)
+  altimeter                                  600  real 429-1200       x1.20  Winter
+  attitude, vacuum                          1900  real 1487-2495      x1.01  Falcon / Sigma-Tek
+  attitude, electric                        2800  real 893-4195       x0.69  non-TSO / TSO
+  turn coordinator                          1260  real 1195-1325      x1.00  RC Allen 82A
+  compass                                    630  real 455-883        x1.01  Airpath C2400
+  vacuum pump                                600  real 553-809        x1.11  Rapco
+  battery, lead                              180  real 183-281        x1.26  Odyssey PC680
+  battery, lithium                           520  real 379-450        x0.79  EarthX
+  alternator 60 A                           1150  real 1057-1287      x1.01  Plane-Power
+  starter                                   1100  real 1086-1120      x1.00  Sky-Tec
+  harness                                   1200  real 500-3000       x1.02  ESTIMATE
+  VHF COM                                   1600  real 1364-2110      x1.06  GTR 200 / Trig TY91
+  Mode-S transponder                        3400  real 3053-3893      x1.01  TT21 / GTX 335
+  VOR nav (used)                            2200  real 1995-3000      x1.11  KX 155 listings
+  portable GPS                               900  real 849-1549       x1.27  aera 660 / 760
+  panel GPS                                 6300  real 4995-7995      x1.00  GPS 175 / GNX 375
+  glass EFIS 7 in                           6500  real 3360-6500      x0.72  G3X Touch / SkyView HDX
+  main wheel + tyre + brake                  790  real 680-900        x0.99  Matco + a tyre
+  tailwheel assembly                        1200  real 1000-1410      x0.99  ABI / Scott 3200
+  bungee set                                 250  real 200-260        x0.91  Univair (ESTIMATE for the set)
+  spring-steel legs                         2200  real 2000-2500      x1.02  Grove class
+  lights (nav/strobe + landing)             1500  real 1190-1900      x1.00  AeroLEDs
+  fuel tank, Cub 44 L (alu)                  806  real 400-2274       x1.18  used J-3 tank / new PA-18 wing tank
+  plans: cub                               35517  real 35000-60000    x1.29  materials + engine + panel (ESTIMATE)
+  plans: jodel                             36716  real 25000-45000    x0.91  materials + engine + panel (ESTIMATE)
+  used market: 288 listings, mean condition 0.393
+GATE PRICE: PASS
+=== STRIPGROUND ===
+ok  seed 0  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 0  A0    main  hdg  113 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morford Airfield
+ok  seed 0  A1    main  hdg   23 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelham Field
+ok  seed 0  A2    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunford Field
+ok  seed 0  A3    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Berton Field
+ok  seed 0  A4    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 0  A5    strip hdg   68 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Ulv Strip
+ok  seed 0  A6    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 1  A0    main  hdg   45 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Weswesford Field
+ok  seed 1  A1    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Pelholstad Field
+ok  seed 1  A2    main  hdg    0 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morwick Field
+ok  seed 1  A3    main  hdg  113 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Morholford Field
+ok  seed 1  A4    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 1  A5    strip hdg  135 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 1  A6    strip hdg  158 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 1  A7    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 2  A0    main  hdg  113 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Holvik Field
+ok  seed 2  A1    main  hdg   45 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Wesdorf Field
+ok  seed 2  A2    main  hdg    0 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Lunby Field
+ok  seed 2  A3    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 2  A4    strip hdg   45 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Brekk Strip
+ok  seed 2  A5    strip hdg  113 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Stein Strip
+ok  seed 3  HOME  main  hdg  180 len  1100  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Home Strip
+ok  seed 3  A0    main  hdg    0 len   900  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Mordalfield Airfield
+ok  seed 3  A1    main  hdg  158 len   650  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Dalvik Field
+ok  seed 3  A2    main  hdg  158 len   480  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Rosstad Field
+ok  seed 3  A3    strip hdg    0 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Kar Strip
+ok  seed 3  A4    strip hdg   90 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Tyl Strip
+ok  seed 3  A5    strip hdg   23 len   340  |elev-terrainH| max 0.00 m at t 0 v 0, wet samples 0  Vass Strip
+31 strips on seeds 0, 1, 2, 3
+GATE STRIPGROUND: PASS
+
+──────── summary ────────
+FMIST     PASS     2.7 s
+FLAPS     PASS     2.2 s
+STRIPSURF PASS    11.6 s
+PLANELISTS PASS     7.0 s
+RWYLIGHTS PASS     7.1 s
+ENGHEADS  PASS     9.8 s
+SPITFIX   PASS     8.7 s
+SITE      PASS     8.4 s
+STORAGE   PASS     1.4 s
+CONTRACTS PASS     3.4 s
+PRICE     PASS    15.1 s
+STRIPGROUND PASS     4.4 s
+total             81.8 s
+wall              43.8 s  (jobs 2)
+
+BATTERY: PASS

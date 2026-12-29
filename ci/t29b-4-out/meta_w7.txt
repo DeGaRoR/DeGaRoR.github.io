@@ -1,0 +1,2 @@
+job t29b-count (* A0 REDS); ref 3da136bf97c80824049a78cbc869491af3f01831 (claude/ci/t29b-count); fresh detached worktree, HEAD checked; tracked files changed before: 0; from the repo root in a fresh login shell: bash ci/t29b/run.sh 4 "$PWD/out-t29b-4" (read first, node only); one lane; WORKER-7 start 2026-12-28T22:27:47Z
+run.sh rc 0 end 2026-12-29T01:44:00Z; HEAD after 3da136bf97c80824049a78cbc869491af3f01831; tracked files changed after: 8; OOM kills during 0

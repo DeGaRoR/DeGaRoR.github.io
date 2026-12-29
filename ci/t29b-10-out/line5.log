@@ -1,0 +1,29 @@
+=== HBENDS ===
+THE LESSON SLIDERS' END WORDS (handbook.js SLIDER), every chapter, three sizes
+  [+1s] today: loaded {"pages":30,"render":true}
+  [+3s] today 1920x806: 64 sliders, 0 bad
+  [+4s] today 1366x768: 64 sliders, 0 bad
+  [+5s] today 375x812: 64 sliders, 0 bad
+  ok     1 1920 x 806 (the HP): every slider's end words 2 px apart or more, inside the hand column
+           64 sliders
+  ok     2 1366 x 768: the same
+           64 sliders
+  ok     3 375 x 812 (a phone): the same
+           64 sliders
+  ok     4 the slider hands were found (20 or more; 06B "empty"/"loaded" among them)
+           64 found
+SELFTEST: handbook.js served with the old SLIDER (x 4 / x 60) -> 1 red
+  [+8s] old SLIDER: loaded {"pages":30,"render":true}
+  [+9s] old SLIDER 1920x806: 64 sliders, 14 bad
+  [+11s] old SLIDER 1366x768: 64 sliders, 14 bad
+  [+12s] old SLIDER 375x812: 64 sliders, 14 bad
+  ok     selftest: the old SLIDER is red (row 1)
+           02D step 2 "stubby/thin": gap 0.9 px, words 1762..1812 in the column 1702..1872 | 02D step 4 "stubby/thin": gap 0.9 px, words 1762..1812 in the column 1702..1872 | 05B step 2 "light/sturdy": gap 0.2 px, words 1762..1813 in the column 1702..1872
+5 checks, 0 failed (14 s)
+GATE HBENDS: PASS
+
+──────── summary ────────
+HBENDS    PASS    13.7 s
+total             13.7 s
+
+BATTERY: PASS

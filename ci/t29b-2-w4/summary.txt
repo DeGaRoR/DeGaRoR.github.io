@@ -1,0 +1,66 @@
+run.sh exit 0; its per-gate rows word for word (whole summary: ci/t29b-2-out/summary.txt):
+== per gate (t29b-2, 02:00:11)
+TOUR PASS       1 PASS;
+GARAGEIDS PASS       1 PASS;
+DMGSCAR FAIL       1 FAIL (2 of 111);
+ULTRALIGHT PASS       1 PASS;
+GAUGECULL PASS       1 PASS;
+TREEWALK PASS       1 PASS;
+DMGWRECK PASS       1 PASS;
+DMGSKIN PASS       1 PASS;
+DMGSETTLE PASS       1 PASS;
+DMGFABRIC PASS       1 PASS;
+DMGLOOK PASS       1 PASS;
+SOAR PASS       1 PASS;
+PATCHWORKER PASS       1 PASS;
+LINEUP FAIL       1 FAIL (1);
+GPSFACE PASS       1 PASS;
+TAKEOFF PASS       1 PASS;
+WS087 PASS       1 PASS;
+SKISFLY PASS       1 PASS;
+COOL PASS       1 PASS;
+SOFTGROUND PASS       1 PASS;
+BUGBATCH PASS       1 PASS;
+FLYPOSE PASS       1 PASS;
+LIGHTKEY PASS       1 PASS;
+CARDFUZZ PASS       1 PASS;
+ENGDRAWN PASS       1 PASS;
+HEATNET PASS       1 PASS;
+FETCHQUIET PASS       1 PASS;
+BENCH PASS       1 PASS;
+TOWNKIT PASS       1 PASS;
+WHEELSIZE PASS       1 PASS;
+FLOATS PASS       1 PASS;
+WORLD PASS       1 PASS;
+RWYKIT PASS       1 PASS;
+ANIMOTION PASS       1 PASS;
+TREES PASS       1 PASS;
+FARSLOTS PASS       1 PASS;
+FIT PASS       1 PASS;
+LIGHT PASS       1 PASS;
+BLDLIGHT PASS       1 PASS;
+HYDRO PASS       1 PASS;
+SETTLE PASS       1 PASS;
+ANIMALS PASS       1 PASS;
+PHONEBENCH PASS       1 PASS;
+TECH PASS       1 PASS;
+DRIVETRAFFIC PASS       1 PASS;
+FLEET PASS       1 PASS;
+GFX PASS       1 PASS;
+BOOMBOX PASS       1 PASS;
+PROJECTS PASS       1 PASS;
+WINGSMITH PASS       1 PASS;
+ENGINEDIALS PASS       1 PASS;
+PICFRESH PASS       1 PASS;      1 sw.js, 5279 media files, player classes reproduction/story/original/wip/boatlab;
+LIFE PASS       1 PASS;
+NAV PASS       1 PASS;
+STAND PASS       1 PASS;
+BEACON PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:103 PASS
+list:56 PASS
+list:126 PASS
+list:2 PASS
+list:27 FAIL (exit 1)
+list:50 PASS
+REDS T29B 2 DONE 02:00:11: PASS 54 / FAIL 2 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

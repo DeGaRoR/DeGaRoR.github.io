@@ -1,0 +1,255 @@
+DONE t29b-4 (3da136bf97, A0's release count; WORKER-7, one lane; the THIRD start 22:27:49Z - 01:44:00Z 29 Dec, inside the 06:30Z bound; run.sh rc 0; 0 OOM kills; 19 lines, every line run): REDS T29B 4 DONE - PASS 57 / FAIL 3 / NO VERDICT 0; DERIVED list:25, list:23, list:7 all PASS.
+  FAIL: TAILWHEEL (1) 'I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)'; DMGTYRE (3); DESIGNCHECK (1) '200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)' (the boom red of WS-786 - flexbis-2/-3: red back to 30 Nov). The same three as c28-4 (WORKER-7, 28 Dec: TAILWHEEL 1, DMGTYRE 3, DESIGNCHECK 1).
+  Two earlier starts did not count (RESTART_NOTE.txt): the first (22:00Z) was stopped at line 3 to run grassfoot-3-built first; the second (22:01Z) was broken at line 4 by WORKER-7's own mistake. Every log here is from the third start.
+  The build's 8 changed tracked files were never committed. This folder is pushed on the shared branch from its tip, staging only ci/t29b-4-out/.
+
+== run.sh's own summary (word for word):
+t29b-4 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:27:49Z
+== line 1 start 22:27:49: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 1 exit 0 22:27:52
+== line 2 start 22:27:52: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 22:27:52
+== line 3 start 22:27:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSETOL
+   line 3 exit 0 22:37:12
+GATE POSETOL: PASS
+POSETOL   PASS   559.6 s
+== line 4 start 22:37:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=EDITFASTEQ
+   line 4 exit 0 23:33:09
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+GATE EDITFASTEQ: PASS
+EDITFASTEQ PASS  1210.0 s  [4 shards]
+== line 5 start 23:33:09: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CLOUD
+   line 5 exit 0 23:50:42
+GATE CLOUD: PASS
+CLOUD     PASS  1052.1 s
+== line 6 start 23:50:42: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=CABINFAR
+   line 6 exit 0 00:03:57
+GATE CABINFAR: PASS
+CABINFAR  PASS   795.3 s
+== line 7 start 00:03:57: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=COVERBLOCKS
+   line 7 exit 0 00:14:22
+GATE COVERBLOCKS
+GATE COVERBLOCKS: PASS
+COVERBLOCKS PASS   625.5 s
+== line 8 start 00:14:22: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKIP-AMPHIB
+   line 8 exit 0 00:26:13
+GATE SKIP-AMPHIB: PASS
+SKIP-AMPHIB PASS   710.5 s
+== line 9 start 00:26:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DRAGPAUSE
+   line 9 exit 0 00:31:45
+GATE DRAGPAUSE: no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo
+GATE DRAGPAUSE: PASS
+DRAGPAUSE PASS   332.4 s
+== line 10 start 00:31:45: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGWALL
+   line 10 exit 0 00:39:20
+GATE DMGWALL: PASS
+DMGWALL   PASS   454.5 s
+== line 11 start 00:39:20: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TAILWHEEL
+   line 11 exit 1 00:54:36
+  FAIL I down & out: takes off, flies HOME's circuit and lands (- m/s), the roll-out 0 deg (< 20)
+GATE TAILWHEEL: FAIL (1)
+TAILWHEEL FAIL   915.9 s
+== line 12 start 00:54:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGTYRE
+   line 12 exit 1 00:56:55
+GATE DMGTYRE: FAIL (3)
+DMGTYRE   FAIL   139.4 s
+== line 13 start 00:56:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=QSPARITY
+   line 13 exit 0 00:57:14
+GATE QSPARITY - the drafting table and quickshot measure the same PC-6
+GATE QSPARITY: PASS
+QSPARITY  PASS    18.5 s
+== line 14 start 00:57:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=FLIGHTSCRIPT,SIMWORKER-FLOAT,LOAD,JOIN,LINKFLEX,ACCEPT,ENGUNITS-SELFTEST,WINCH,DESIGNCHECK,BEAMSIMD,DMGINST,SEAPLANE
+   line 14 exit 1 01:25:37
+GATE BEAMSIMD: PASS
+GATE FLIGHTSCRIPT: PASS
+GATE WINCH: PASS
+GATE DMGINST: PASS
+GATE JOIN: PASS
+  FAIL   200 N sideways at the post: 4.2 mm against the drawn carbon shell's 1.8 mm (within 2x)
+GATE DESIGNCHECK: FAIL
+GATE SIMWORKER-FLOAT: PASS
+GATE ENGUNITS-SELFTEST: PASS
+GATE SEAPLANE: PASS
+GATE ACCEPT: PASS
+GATE LOAD: PASS
+GATE LINKFLEX - the wing's control rods ride the wing's flex (the T-RUEX, the page in node, a 2 g wing on the stand)
+GATE LINKFLEX: PASS
+BEAMSIMD  PASS   197.6 s
+FLIGHTSCRIPT PASS   402.9 s
+WINCH     PASS   214.2 s
+DMGINST   PASS   127.4 s
+JOIN      PASS     9.2 s
+DESIGNCHECK FAIL   127.5 s
+SIMWORKER-FLOAT PASS   533.5 s
+ENGUNITS-SELFTEST PASS     2.3 s
+SEAPLANE  PASS   125.9 s
+ACCEPT    PASS   310.6 s
+LOAD      PASS   445.0 s
+LINKFLEX  PASS   367.8 s
+== line 15 start 01:25:37: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SNAPSAME,NACELLE,PANELRULES,CREWSEATS,INPUT,GEARFALL,GEOPARITY,HULL,WEIGHT,STRUTOPT,PILOTCANFLY,LIVERYFRAME
+   line 15 exit 0 01:30:26
+GATE INPUT: PASS
+GATE PILOTCANFLY: PASS
+GATE NACELLE: PASS
+GATE WEIGHT: PASS
+GATE GEARFALL: PASS
+GATE LIVERYFRAME: PASS
+GATE GEOPARITY: PASS
+GATE CREWSEATS - the job's passengers seated by the crew layer, the chairs out of the flown mesh, the spec the build's
+GATE CREWSEATS: PASS
+GATE SNAPSAME: PASS
+GATE STRUTOPT: PASS
+GATE HULL: PASS
+GATE PANELRULES: PASS
+INPUT     PASS    51.7 s
+PILOTCANFLY PASS    21.6 s
+NACELLE   PASS    73.7 s
+WEIGHT    PASS    33.2 s
+GEARFALL  PASS    57.7 s
+LIVERYFRAME PASS    19.8 s
+GEOPARITY PASS    38.4 s
+CREWSEATS PASS    55.0 s
+SNAPSAME  PASS   103.8 s
+STRUTOPT  PASS     7.2 s
+HULL      PASS    48.7 s
+PANELRULES PASS    61.6 s
+== line 16 start 01:30:26: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HONEST,DRYHULL,DRAFTING,STRESS,PICADDR,LEAVES,GARAGEVIEW,DERELICT,MUDCOAT,ROCKDARK,LIVERYSTROKE,GROUNDLIB
+   line 16 exit 0 01:31:10
+GATE STRESS: PASS
+GATE LEAVES: PASS
+GATE HONEST: PASS
+GATE PICADDR: the lists' pictures, indexes and plane lists at an address no older cache has seen
+GATE PICADDR: PASS
+GATE GROUNDLIB - the one ground library (src/viewer/ground_tex.js) and the same texels
+GATE GROUNDLIB: PASS
+GATE LIVERYSTROKE: PASS
+GATE GARAGEVIEW: 2 packs (jolene_cabin, jolene_home)
+GATE GARAGEVIEW: PASS
+GATE DRAFTING
+GATE DRAFTING: PASS
+GATE DRYHULL: PASS
+GATE MUDCOAT: PASS
+GATE ROCKDARK: PASS
+GATE DERELICT: PASS
+STRESS    PASS    10.5 s
+LEAVES    PASS     9.6 s
+HONEST    PASS    17.0 s
+PICADDR   PASS     1.8 s
+GROUNDLIB PASS     2.9 s
+LIVERYSTROKE PASS     2.9 s
+GARAGEVIEW PASS     6.5 s
+DRAFTING  PASS    11.7 s
+DRYHULL   PASS    10.1 s
+MUDCOAT   PASS     5.3 s
+ROCKDARK  PASS     3.5 s
+DERELICT  PASS     5.1 s
+== line 17 start 01:31:10: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=ELEC,ASSETBUDGET,HULLOVER,SURF,DEFAULT,ROUTES,ENERGYBASE,GROUNDBOX,CARDDRAG,SCENES,GLLOSS,LIVERYREACH
+   line 17 exit 0 01:31:14
+GATE DEFAULT: PASS
+GATE GLLOSS
+GATE GLLOSS: PASS
+GATE ASSETBUDGET: PASS
+GATE CARDDRAG: PASS
+GATE LIVERYREACH: PASS
+GATE SURF: PASS
+GATE GROUNDBOX: PASS
+GATE HULLOVER: PASS
+GATE ROUTES: PASS
+GATE ENERGYBASE: PASS
+GATE ELEC: PASS
+GATE SCENES: PASS
+DEFAULT   PASS     0.8 s
+GLLOSS    PASS     0.1 s
+ASSETBUDGET PASS     1.4 s
+CARDDRAG  PASS     0.2 s
+LIVERYREACH PASS     0.0 s
+SURF      PASS     0.8 s
+GROUNDBOX PASS     0.3 s
+HULLOVER  PASS     1.0 s
+ROUTES    PASS     0.6 s
+ENERGYBASE PASS     0.4 s
+ELEC      PASS     1.5 s
+SCENES    PASS     0.3 s
+== line 18 start 01:31:14: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=BLUEPRINT
+   line 18 exit 0 01:31:14
+GATE BLUEPRINT: PASS
+BLUEPRINT PASS     0.1 s
+== line 19 start 01:31:14: for n in 25 23 7; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 19 exit 0 01:44:00
+## DERIVED list:25
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:23
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:7
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-4, 01:44:00)
+POSETOL PASS       1 PASS;
+EDITFASTEQ PASS       4 PASS;
+CLOUD PASS       1 PASS;
+CABINFAR PASS       1 PASS;
+COVERBLOCKS PASS       1 PASS;
+SKIP-AMPHIB PASS       1 PASS;
+DRAGPAUSE PASS       1 PASS;      1 no whole build under a held hand; the exact aeroplane on release, on settle(), after an undo;
+DMGWALL PASS       1 PASS;
+TAILWHEEL FAIL       1 FAIL (1);
+DMGTYRE FAIL       1 FAIL (3);
+QSPARITY PASS       1 PASS;
+FLIGHTSCRIPT PASS       1 PASS;
+SIMWORKER-FLOAT PASS       1 PASS;
+LOAD PASS       1 PASS;
+JOIN PASS       1 PASS;
+LINKFLEX PASS       1 PASS;
+ACCEPT PASS       1 PASS;
+ENGUNITS-SELFTEST PASS       1 PASS;
+WINCH PASS       1 PASS;
+DESIGNCHECK FAIL       1 FAIL;
+BEAMSIMD PASS       1 PASS;
+DMGINST PASS       1 PASS;
+SEAPLANE PASS       1 PASS;
+SNAPSAME PASS       1 PASS;
+NACELLE PASS       1 PASS;
+PANELRULES PASS       1 PASS;
+CREWSEATS PASS       1 PASS;
+INPUT PASS       1 PASS;
+GEARFALL PASS       1 PASS;
+GEOPARITY PASS       1 PASS;
+HULL PASS       1 PASS;
+WEIGHT PASS       1 PASS;
+STRUTOPT PASS       1 PASS;
+PILOTCANFLY PASS       1 PASS;
+LIVERYFRAME PASS       1 PASS;
+HONEST PASS       1 PASS;
+DRYHULL PASS       1 PASS;
+DRAFTING PASS       1 PASS;
+STRESS PASS       1 PASS;
+PICADDR PASS       1 PASS;      1 the lists' pictures, indexes and plane lists at an address no older cache has seen;
+LEAVES PASS       1 PASS;
+GARAGEVIEW PASS       1 2 packs (jolene_cabin, jolene_home);      1 PASS;
+DERELICT PASS       1 PASS;
+MUDCOAT PASS       1 PASS;
+ROCKDARK PASS       1 PASS;
+LIVERYSTROKE PASS       1 PASS;
+GROUNDLIB PASS       1 PASS;
+ELEC PASS       1 PASS;
+ASSETBUDGET PASS       1 PASS;
+HULLOVER PASS       1 PASS;
+SURF PASS       1 PASS;
+DEFAULT PASS       1 PASS;
+ROUTES PASS       1 PASS;
+ENERGYBASE PASS       1 PASS;
+GROUNDBOX PASS       1 PASS;
+CARDDRAG PASS       1 PASS;
+SCENES PASS       1 PASS;
+GLLOSS PASS       1 PASS;
+LIVERYREACH PASS       1 PASS;
+BLUEPRINT PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:25 PASS
+list:23 PASS
+list:7 PASS
+REDS T29B 4 DONE 01:44:00: PASS 57 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

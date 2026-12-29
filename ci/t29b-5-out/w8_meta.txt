@@ -1,0 +1,13 @@
+job t29b-5 (from * A0 REDS, the release count t29b; WORKER-8, node only, one lane, own container, no helper)
+W8 start 2026-12-28T23:03:00Z; ref claude/ci/t29b-count 3da136bf97c80824049a78cbc869491af3f01831 (the t29b update tree, SOURCES: its line 1 builds them; nothing built is pushed); HEAD 3da136bf97c80824049a78cbc869491af3f01831; nproc 4; node v22.24.0
+cmd (repo root, a fresh shell): bash ci/t29b/run.sh 5 "$PWD/out-t29b-5"; out (summary.txt + line*.log, and any rerun log) copied to ci/t29b-5-out/ after every line; the list builds the sources itself (line 1), nothing built is pushed, nothing under flyDiy/ committed; must end by 06:30Z (A0)
+W8 note: git fetch --deepen=200 origin master was run as asked (a no-op: this clone is not shallow)
+W8 SKIPPED-BROWSER: TREESHEETS (its page part: tools/page_rig.js; Chrome at /usr/bin/google-chrome here) and SPLAT (spawns headless Chrome) taken out of the list copy:
+  6d5
+  < node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREESHEETS
+  17c16
+  < node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,MISSIONS,MASS,SPLAT,SKINMAT,SKIN,STARTCHOOSER,BUILD,OBSTFRAME,PROPFIT,ENGINE,PROPS
+  ---
+  > node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,MISSIONS,MASS,SKINMAT,SKIN,STARTCHOOSER,BUILD,OBSTFRAME,PROPFIT,ENGINE,PROPS
+W8 run.sh exit 0 at 2026-12-29T02:49:29Z
+W8 end 2026-12-29T02:49:32Z

@@ -1,0 +1,278 @@
+t29b-7 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T22:56:27Z
+== line 1 start 22:56:27: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 1 exit 0 22:56:30
+== line 2 start 22:56:30: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 22:56:30
+== line 3 start 22:56:30: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STANDYIELD
+   line 3 exit 0 23:40:03
+GATE STANDYIELD: PASS
+STANDYIELD PASS  2613.2 s
+== line 4 start 23:40:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=STEERNEW
+   line 4 exit 0 23:56:55
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+GATE STEERNEW: PASS
+STEERNEW  PASS   409.9 s  [4 shards]
+== line 5 start 23:56:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCRASHUI
+   line 5 exit 0 00:14:59
+GATE DMGCRASHUI - a crash shows the wreck, not the crew, and awards nothing (dev.html, the user's Cub; worker and inline)
+GATE DMGCRASHUI: PASS
+DMGCRASHUI PASS  1083.9 s
+== line 6 start 00:14:59: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=APSMOOTH
+   line 6 exit 0 00:25:36
+GATE APSMOOTH: PASS
+APSMOOTH  PASS   637.4 s
+== line 7 start 00:25:36: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TERRAINMATCH
+   line 7 exit 1 00:33:27
+  FAIL gamer w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL gamer w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL gamer w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL potato w16 strip: |drawn - terrainH| p95 6.3 mm (<= 5), worst 9.2 (<= 30) off 5 creased / stepped points  (worst at -607.5,-17215.7 on strip:grass)
+  FAIL potato w17 strip: |drawn - terrainH| p95 9.7 mm (<= 5), worst -19.4 (<= 30) off 252 creased / stepped points  (worst at 10787.2,-5755.2 on apron:grass)
+  FAIL potato w18 strip: |drawn - terrainH| p95 9.4 mm (<= 5), worst -10.0 (<= 30) off 130 creased / stepped points  (worst at 8070.7,193.5 on apron:sand)
+  FAIL the record marks the plane parks (27_premises park: a plane_park zone's draw) and the game cuts only those  (0 parks: )
+  FAIL potato (patchTolPx 6) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3362452 -> 3584838 (patch 473936, pavement 3102710, tier 8192))
+  FAIL potato (patchTolPx 6) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (3590962 -> 3811346 (patch 456000, pavement 3347154, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME stand: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4111812 -> 4362998 (patch 1252096, pavement 3102710, tier 8192))
+  FAIL gamer (patchTolPx 1) HOME taxi: the patch + the pavement within 3 km + the tier no more than master's (d1a754b94)  (4409394 -> 4643938 (patch 1288592, pavement 3347154, tier 8192))
+GATE TERRAINMATCH: FAIL
+TERRAINMATCH FAIL   470.6 s
+== line 8 start 00:33:27: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=SKISARDENT
+   line 8 exit 1 00:41:12
+GATE SKISARDENT - the PC-6 on its wheel-skis at the Ardent altiport (mt_strip), the game's flight, persona expert
+  FAIL PACKED, LANDING: down on its skis, no damage on the strip (past its end, the overrun into the bank: 8825 member yields, no break) - REPORTED: run null m, null m left (no brakes on skis, mu 0.04 on rolled snow; the B2-H4's reversing propeller is not in the game)
+GATE SKISARDENT: FAIL (1)
+SKISARDENT FAIL   465.4 s
+== line 9 start 00:41:12: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=WS109
+   line 9 exit 0 01:05:25
+GATE WS109: PASS
+WS109     PASS  1452.8 s
+== line 10 start 01:05:25: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PROFILE
+   line 10 exit 0 01:10:55
+GATE PROFILE - the climb on speed, the planned vertical profile, the rough perception of obstacles
+GATE PROFILE: PASS
+PROFILE   PASS   330.0 s
+== line 11 start 01:10:55: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GEN
+   line 11 exit 0 01:23:13
+GATE GEN: PASS
+GEN       PASS   737.6 s
+== line 12 start 01:23:13: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGCOMPOSITE
+   line 12 exit 0 01:24:36
+GATE DMGCOMPOSITE: PASS
+DMGCOMPOSITE PASS    83.4 s
+== line 13 start 01:24:36: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=PREMCOOK,COMPSTEPS,STRIPINC,WINGFLEX,TREEHIT,APHONEST,BOATLAB,TRAILER,SKIS,SPECFIX,PILLAR,ROLLSND
+   line 13 exit 1 01:51:29
+GATE TRAILER: PASS
+GATE TREEHIT: PASS
+GATE SKIS: PASS
+GATE STRIPINC - build 3c3bb1341b37; 27 premises strips, 27 pavement meshes, 100 objects the strips stand, 0 merged at load
+GATE STRIPINC: PASS
+GATE COMPSTEPS - build 3c3bb1341b37; inline {"on":false,"used":false}, steps {"on":true,"used":true}
+GATE COMPSTEPS: PASS
+GATE ROLLSND: PASS
+GATE BOATLAB: PASS
+GATE PILLAR: PASS
+GATE SPECFIX: PASS
+GATE APHONEST: PASS
+GATE PREMCOOK
+GATE PREMCOOK: PASS
+GATE WINGFLEX - the wing tip, parked -> 1 g -> 2 g, against reality's band for its construction (static)
+  FAIL arch chinook: 1 g - park 1.12 % of the semispan within the braced band (<= 1 %)  [NEW]
+GATE WINGFLEX --selftest: the T-RUEX without its strut feet's carry-through
+GATE WINGFLEX --selftest: the T-RUEX nose-ballasted ahead of its front spar
+GATE WINGFLEX: FAIL (1)
+TRAILER   PASS   192.1 s
+TREEHIT   PASS   271.9 s
+SKIS      PASS   104.6 s
+STRIPINC  PASS   351.5 s
+COMPSTEPS PASS   429.5 s
+ROLLSND   PASS    82.6 s
+BOATLAB   PASS   168.1 s
+PILLAR    PASS   121.3 s
+SPECFIX   PASS   110.0 s
+APHONEST  PASS   210.7 s
+PREMCOOK  PASS   479.7 s  [1 row PARKED]
+WINGFLEX  FAIL   315.0 s
+== line 14 start 01:51:29: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=MOUNTMATCH,ROUGHWHEEL,ENGTORQUE,NAMES,CARDCORPUS,WATERRAMP,ROLLANIM,WEARPRICE,FLOATSCLASSIC,WETFX,ECON,PAGERIG
+   line 14 exit 0 01:55:17
+GATE ROLLANIM: 32 archetypes, the club shed; the eye planned in the works and field sheds too
+GATE ROLLANIM: PASS
+GATE CARDCORPUS - 134 frozen plane files, format v10
+GATE CARDCORPUS: PASS
+GATE MOUNTMATCH: PASS
+GATE WATERRAMP: PASS
+GATE ROUGHWHEEL: PASS
+GATE WETFX: PASS
+GATE FLOATSCLASSIC: PASS
+GATE NAMES - 19 real names held out of 322 files (the source, the record, the built page), 11 text tables + the cards + the map, 33 fields read off an old save, 33 runways named, 84 texts read for ids, 351 radio takes
+GATE NAMES: PASS
+GATE ECON: PASS
+GATE WEARPRICE: PASS
+GATE ENGTORQUE: PASS
+GATE PAGERIG: PASS
+ROLLANIM  PASS    36.9 s
+CARDCORPUS PASS    54.6 s
+MOUNTMATCH PASS    79.3 s
+WATERRAMP PASS    43.5 s
+ROUGHWHEEL PASS    57.5 s
+WETFX     PASS    21.7 s
+FLOATSCLASSIC PASS    19.9 s
+NAMES     PASS    41.8 s
+ECON      PASS    24.7 s
+WEARPRICE PASS    18.5 s
+ENGTORQUE PASS    44.7 s
+PAGERIG   PASS     5.1 s
+== line 15 start 01:55:17: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SITE,PRICE,STRIPSURF,SPITFIX,ENGHEADS,PLANELISTS,RWYLIGHTS,CONTRACTS,STRIPGROUND,FLAPS,FMIST,STORAGE
+   line 15 exit 0 01:56:01
+GATE FMIST: PASS
+GATE FLAPS: PASS
+GATE STRIPSURF: PASS
+GATE PLANELISTS - 124 rows: reproduction 15, story 3, original 21, wip 6, next 3, legacy 58, boatlab 8, archive 10
+GATE PLANELISTS: PASS
+GATE RWYLIGHTS: PASS
+  FAIL selftest generic cover: lycoming IO-360: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 (flat): 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-320: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming O-540: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: continental IO-550: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: lycoming IO-720: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 915 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 916 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest generic cover: rotax 912 iS: 2 a sourced plate is drawn (style 0)
+  FAIL selftest off axis: lycoming IO-360: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+  FAIL selftest off axis: lycoming O-320: A every plate is on its cylinder's axis (1 mm)  (worst 24.08 mm, cyl 0)
+  FAIL selftest off axis: lycoming O-540: A every plate is on its cylinder's axis (1 mm)  (worst 24.40 mm, cyl 1)
+GATE ENGHEADS: PASS
+GATE SPITFIX: PASS
+GATE SITE: PASS
+GATE STORAGE: PASS
+GATE CONTRACTS: PASS
+GATE PRICE: PASS
+GATE STRIPGROUND: PASS
+FMIST     PASS     2.7 s
+FLAPS     PASS     2.2 s
+STRIPSURF PASS    11.6 s
+PLANELISTS PASS     7.0 s
+RWYLIGHTS PASS     7.1 s
+ENGHEADS  PASS     9.8 s
+SPITFIX   PASS     8.7 s
+SITE      PASS     8.4 s
+STORAGE   PASS     1.4 s
+CONTRACTS PASS     3.4 s
+PRICE     PASS    15.1 s
+STRIPGROUND PASS     4.4 s
+== line 16 start 01:56:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CGBAND,REALREFS,GEO,WIRES,CARDESC,NAVAID,NODUMMY,PACE,SWAY,REFBLOCK,EVENWAIT,WORKSHOP
+   line 16 exit 0 01:56:05
+GATE EVENWAIT: PASS
+GATE PACE: PASS
+GATE SWAY: PASS
+GATE NAVAID: PASS
+GATE WORKSHOP: PASS
+GATE REALREFS: PASS
+GATE GEO: PASS
+GATE CARDESC - a card’s text is text
+GATE CARDESC: PASS
+GATE CGBAND: PASS
+GATE WIRES: PASS
+GATE REFBLOCK: PASS
+GATE NODUMMY: PASS
+EVENWAIT  PASS     0.1 s
+PACE      PASS     0.2 s
+SWAY      PASS     0.1 s
+NAVAID    PASS     0.3 s
+WORKSHOP  PASS     0.1 s
+REALREFS  PASS     2.4 s
+GEO       PASS     1.1 s
+CARDESC   PASS     0.6 s
+CGBAND    PASS     1.5 s
+WIRES     PASS     0.7 s
+REFBLOCK  PASS     0.1 s
+NODUMMY   PASS     0.4 s
+== line 17 start 01:56:05: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=CAGEFIT,WS156
+   line 17 exit 0 01:56:06
+GATE CAGEFIT: PASS
+GATE WS156: PASS
+CAGEFIT   PASS     0.1 s
+WS156     PASS     0.1 s
+== line 18 start 01:56:06: for n in 131 53 6 13; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED red
+   line 18 exit 0 02:12:21
+## DERIVED list:131
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:53
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:6
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:13
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-7, 02:12:21)
+STANDYIELD PASS       1 PASS;
+STEERNEW PASS       4 PASS;
+DMGCRASHUI PASS       1 PASS;
+APSMOOTH PASS       1 PASS;
+TERRAINMATCH FAIL       1 FAIL;
+SKISARDENT FAIL       1 FAIL (1);
+WS109 PASS       1 PASS;
+PROFILE PASS       1 PASS;
+GEN PASS       1 PASS;
+DMGCOMPOSITE PASS       1 PASS;
+PREMCOOK PASS       1 PASS;
+COMPSTEPS PASS       1 PASS;
+STRIPINC PASS       1 PASS;
+WINGFLEX FAIL       1 FAIL (1);
+TREEHIT PASS       1 PASS;
+APHONEST PASS       1 PASS;
+BOATLAB PASS       1 PASS;
+TRAILER PASS       1 PASS;
+SKIS PASS       1 PASS;
+SPECFIX PASS       1 PASS;
+PILLAR PASS       1 PASS;
+ROLLSND PASS       1 PASS;
+MOUNTMATCH PASS       1 PASS;
+ROUGHWHEEL PASS       1 PASS;
+ENGTORQUE PASS       1 PASS;
+NAMES PASS       1 PASS;
+CARDCORPUS PASS       1 PASS;
+WATERRAMP PASS       1 PASS;
+ROLLANIM PASS       1 32 archetypes, the club shed; the eye planned in the works and field sheds too;      1 PASS;
+WEARPRICE PASS       1 PASS;
+FLOATSCLASSIC PASS       1 PASS;
+WETFX PASS       1 PASS;
+ECON PASS       1 PASS;
+PAGERIG PASS       1 PASS;
+SITE PASS       1 PASS;
+PRICE PASS       1 PASS;
+STRIPSURF PASS       1 PASS;
+SPITFIX PASS       1 PASS;
+ENGHEADS PASS       1 PASS;
+PLANELISTS PASS       1 PASS;
+RWYLIGHTS PASS       1 PASS;
+CONTRACTS PASS       1 PASS;
+STRIPGROUND PASS       1 PASS;
+FLAPS PASS       1 PASS;
+FMIST PASS       1 PASS;
+STORAGE PASS       1 PASS;
+CGBAND PASS       1 PASS;
+REALREFS PASS       1 PASS;
+GEO PASS       1 PASS;
+WIRES PASS       1 PASS;
+CARDESC PASS       1 PASS;
+NAVAID PASS       1 PASS;
+NODUMMY PASS       1 PASS;
+PACE PASS       1 PASS;
+SWAY PASS       1 PASS;
+REFBLOCK PASS       1 PASS;
+EVENWAIT PASS       1 PASS;
+WORKSHOP PASS       1 PASS;
+CAGEFIT PASS       1 PASS;
+WS156 PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:131 PASS
+list:53 PASS
+list:6 PASS
+list:13 PASS
+REDS T29B 7 DONE 02:12:21: PASS 57 / FAIL 3 / NO VERDICT 0 (run_gates gates; DERIVED rows above)

@@ -1,0 +1,250 @@
+t29b-5 HEAD 3da136bf97c80824049a78cbc869491af3f01831 start 2026-12-28T23:03:03Z
+== line 1 start 23:03:03: rm -rf tools/.joincache && node tools/build.js > /dev/null 2>&1; e=$?; echo "BUILD exit $e"; git -C .. status --porcelain | grep -v " ci/" | wc -l | sed "s/^/built files changed: /"; exit $e   # a fresh build on this wor
+   line 1 exit 0 23:03:08
+== line 2 start 23:03:08: node -e "const f=require('fs');const a=f.readFileSync('tools/run_gates.js','utf8');const b=a.replace('job.gate.timeout || 1800_000','10800_000');if(a===b)process.exit(9);f.writeFileSync('tools/run_gates_long.js',b)"   # 
+   line 2 exit 0 23:03:08
+== line 3 start 23:03:08: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RWYTREES
+   line 3 exit 0 23:41:31
+GATE RWYTREES - the trees by the runways (core + full)
+GATE RWYTREES: PASS
+RWYTREES  PASS  2302.7 s
+== line 4 start 23:41:31: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=RADIALDIV
+   line 4 exit 0 23:56:02
+GATE RADIALDIV: PASS
+RADIALDIV PASS   870.9 s
+== line 5 start 23:56:02: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=ALTIPORT
+   line 5 exit 1 00:16:06
+  FAIL 3 the doctored arrival (tw_ski's record 250 m low, the go-arounds spent), the Cub: the arrival came in under the strip and the arming law was met there - the guard caught it (calibration)  (FINAL at 755.1 m MSL (the strip 687..709 m); no flare-guard said | )
+  FAIL 4 the metal Cessna HOME > tw_ski: undamaged - no yield, no break, no dent, no prop strike, no ground loop, no off-strip  ({"yields":0,"breaks":0,"dented":false,"over":false}; off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 4 the metal Cessna HOME > tw_skia: stopped on Skyline Altiport with no fault  (td {"run":250,"sink":0.27,"V":32.7,"offCentre":12.4,"pastAim":17,"k":1,"three":false,"onStrip":true,"tdIn":27,"stopLeft":56}, faults off-strip: the landing roll left tw_ski's box; prop-strike: the propeller struck (ground, t 383))
+  FAIL 6 the user's Cub HOME > w11a: no fault - no propeller strike, no member yielded or broken, no dent, no crash, no ground loop, on the strip  (obstacle: a node inside an obstacle on 8 steps (max 1 nodes))
+GATE ALTIPORT: FAIL (4)
+ALTIPORT  FAIL  1204.6 s
+== line 6 start 00:16:06: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=TREECRASH
+   line 6 exit 1 00:39:56
+GATE TREECRASH: PASS
+  FAIL  cub/trunk25 against the reference: broken MOVED p 0.000, pieces MOVED p 0.000, work MOVED p 0.000, mountOff p 1.000, cowlOff p 1.000 - broken median 48 -> 54 (pooled p10-p90 spread 5.0); pieces median 2 -> 3 (pooled p10-p90 spread 1.0); work median 14567.8 -> 13668.2 (pooled p10-p90 spread 849.7)
+  FAIL  metal/trunk0 against the reference: broken MOVED p 0.001, pieces p 0.012, work MOVED p 0.000, mountOff p 0.164, cowlOff p 0.164 - broken median 111.5 -> 142 (pooled p10-p90 spread 77.0); work median 36580.55 -> 70929.5 (pooled p10-p90 spread 48809.0)
+GATE TREECRASH: FAIL
+  FAIL  the load test (the certificate): nothing yields to its 3.8 g limit (the worst member 0.72 (wing, compression)); at 5.7 g BROKE UP, 4 members set (its first set is past the limit, by design), 4 BROKEN; the worst member at 5.7 g 1.06 (wing, compression)
+GATE TREECRASH: FAIL
+TREECRASH FAIL   645.4 s  [3 shards]
+== line 7 start 00:39:56: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGNOSE
+   line 7 exit 0 00:46:52
+GATE DMGNOSE: PASS
+DMGNOSE   PASS   416.7 s
+== line 8 start 00:46:52: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=GLIDE
+   line 8 exit 0 00:58:38
+GATE GLIDE: PASS
+GLIDE     PASS   705.7 s
+== line 9 start 00:58:38: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGFALL
+   line 9 exit 0 01:01:33
+GATE DMGFALL - every separated piece down before the flight ends (WATCH_PIECES 12 s, WATCH_FALL 40 s, WATCH_HOLD 3 s; in the air: lowest point > 0.3 m)
+GATE DMGFALL: PASS
+DMGFALL   PASS   174.8 s
+== line 10 start 01:01:33: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=PILOTACT
+   line 10 exit 0 01:03:03
+GATE PILOTACT: PASS
+PILOTACT  PASS    90.1 s
+== line 11 start 01:03:03: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=DMGINTEGRITY
+   line 11 exit 0 01:04:29
+GATE DMGINTEGRITY: PASS
+DMGINTEGRITY PASS    86.2 s
+== line 12 start 01:04:29: node tools/run_gates_long.js --no-build --jobs=1 --verbose --only=POSEBACK
+   line 12 exit 0 01:05:32
+GATE POSEBACK: the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline
+GATE POSEBACK: PASS
+POSEBACK  PASS    63.1 s
+== line 13 start 01:05:32: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=HITBOX,MUDFLY,AFB0220,MONOWHEEL,STICKERFIT,COOKRETRY,PHONEFX,DMGDAMP,ONEWAYLAND,HYDROTRIM,SMALLSKIN,COVER
+   line 13 exit 1 01:24:44
+GATE SMALLSKIN: PASS
+GATE ONEWAYLAND: PASS
+GATE MONOWHEEL: PASS
+GATE PHONEFX: PASS
+GATE DMGDAMP: FAIL (4)
+GATE COVER
+GATE COVER: PASS
+GATE STICKERFIT: PASS
+GATE COOKRETRY
+GATE COOKRETRY: PASS
+GATE HITBOX: PASS
+GATE MUDFLY: PASS
+GATE AFB0220: PASS
+GATE HYDROTRIM: PASS
+SMALLSKIN PASS     0.1 s
+ONEWAYLAND PASS    94.2 s
+MONOWHEEL PASS   252.0 s
+PHONEFX   PASS   110.4 s
+DMGDAMP   FAIL    76.3 s
+COVER     PASS    62.5 s
+STICKERFIT PASS   222.1 s
+COOKRETRY PASS   173.6 s
+HITBOX    PASS   445.0 s
+MUDFLY    PASS   258.4 s
+AFB0220   PASS   256.5 s
+HYDROTRIM PASS    87.3 s
+== line 14 start 01:24:44: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=LAWN,TANKBAYS,MAPBAKE,SAILPLANE,LIVERY,KITHOST,ROCKS,FITMANUAL,DESIGN,SPAWNSEAT,MIRROWN,ZONES
+   line 14 exit 0 01:27:40
+GATE SPAWNSEAT: PASS
+GATE SAILPLANE: PASS
+GATE MAPBAKE: PASS
+GATE LAWN
+GATE LAWN: PASS
+GATE LIVERY: PASS
+GATE FITMANUAL: PASS
+GATE DESIGN: PASS
+GATE ZONES: PASS
+GATE ROCKS: PASS
+GATE KITHOST: PASS
+GATE MIRROWN: PASS
+GATE TANKBAYS: PASS
+SPAWNSEAT PASS    14.4 s
+SAILPLANE PASS    32.2 s
+MAPBAKE   PASS    44.1 s
+LAWN      PASS    42.8 s
+LIVERY    PASS    29.0 s
+FITMANUAL PASS    22.6 s
+DESIGN    PASS    18.0 s
+ZONES     PASS    10.8 s
+ROCKS     PASS    16.3 s
+KITHOST   PASS    32.2 s
+MIRROWN   PASS    12.4 s
+TANKBAYS  PASS    45.5 s
+== line 15 start 01:27:40: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=WEATHERPLAN,MISSIONS,MASS,SKINMAT,SKIN,STARTCHOOSER,BUILD,OBSTFRAME,PROPFIT,ENGINE,PROPS
+   line 15 exit 0 01:28:01
+GATE WEATHERPLAN: PASS
+GATE MASS: PASS
+GATE SKIN: PASS
+GATE PROPS: PASS
+GATE BUILD: PASS
+GATE SKINMAT: PASS
+GATE ENGINE: PASS
+GATE STARTCHOOSER: PASS
+GATE PROPFIT: PASS
+GATE MISSIONS: PASS
+GATE OBSTFRAME: PASS
+WEATHERPLAN PASS     8.8 s
+MASS      PASS     7.1 s
+SKIN      PASS     3.6 s
+PROPS     PASS     0.7 s
+BUILD     PASS     2.0 s
+SKINMAT   PASS     4.6 s
+ENGINE    PASS     1.0 s
+STARTCHOOSER PASS     2.0 s
+PROPFIT   PASS     1.8 s
+MISSIONS  PASS     9.7 s
+OBSTFRAME PASS     1.6 s
+== line 16 start 01:28:01: node tools/run_gates_long.js --no-build --jobs=2 --verbose --only=SOILWET,MISSIONPROPS,PLAYER,SHADOWSKY,NIGHTVISIBILITY,NIGHTEXPOSURE,HWCOV,HISTORY,PATCHFAR
+   line 16 exit 0 01:28:02
+GATE NIGHTVISIBILITY: PASS
+GATE NIGHTEXPOSURE: PASS
+GATE SOILWET: PASS
+GATE HWCOV: PASS
+GATE SHADOWSKY
+GATE SHADOWSKY: PASS
+GATE HISTORY: PASS
+GATE PATCHFAR: PASS
+GATE PLAYER: PASS
+GATE MISSIONPROPS: PASS
+NIGHTVISIBILITY PASS     0.1 s
+NIGHTEXPOSURE PASS     0.1 s
+SOILWET   PASS     0.5 s
+HWCOV     PASS     0.1 s
+SHADOWSKY PASS     0.2 s
+HISTORY   PASS     0.2 s
+PATCHFAR  PASS     0.1 s
+PLAYER    PASS     0.5 s
+MISSIONPROPS PASS     0.7 s
+== line 17 start 01:28:02: for n in 41 12 123 128 10 58 113 105; do echo "## DERIVED list:$n"; node --max-old-space-size=6144 tools/_derived_check.js --planes list:$n; echo "## exit $?"; done   # part of GATE DERIVED: an aeroplane red = DERIVED re
+   line 17 exit 0 02:49:23
+## DERIVED list:41
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:12
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:123
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:128
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:10
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:58
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:113
+GATE DERIVED: PASS
+## exit 0
+## DERIVED list:105
+GATE DERIVED: PASS
+## exit 0
+== per gate (t29b-5, 02:49:23)
+RWYTREES PASS       1 PASS;
+RADIALDIV PASS       1 PASS;
+ALTIPORT FAIL       1 FAIL (4);
+TREECRASH FAIL       2 FAIL;      1 PASS;
+DMGNOSE PASS       1 PASS;
+GLIDE PASS       1 PASS;
+DMGFALL PASS       1 PASS;
+PILOTACT PASS       1 PASS;
+DMGINTEGRITY PASS       1 PASS;
+POSEBACK PASS       1 PASS;      1 the drawn pose through a take-off at 2 / 5 / 10 / 30 fps (steady, late, ragged, slowworker), worker + inline;
+HITBOX PASS       1 PASS;
+MUDFLY PASS       1 PASS;
+AFB0220 PASS       1 PASS;
+MONOWHEEL PASS       1 PASS;
+STICKERFIT PASS       1 PASS;
+COOKRETRY PASS       1 PASS;
+PHONEFX PASS       1 PASS;
+DMGDAMP FAIL       1 FAIL (4);
+ONEWAYLAND PASS       1 PASS;
+HYDROTRIM PASS       1 PASS;
+SMALLSKIN PASS       1 PASS;
+COVER PASS       1 PASS;
+LAWN PASS       1 PASS;
+TANKBAYS PASS       1 PASS;
+MAPBAKE PASS       1 PASS;
+SAILPLANE PASS       1 PASS;
+LIVERY PASS       1 PASS;
+KITHOST PASS       1 PASS;
+ROCKS PASS       1 PASS;
+FITMANUAL PASS       1 PASS;
+DESIGN PASS       1 PASS;
+SPAWNSEAT PASS       1 PASS;
+MIRROWN PASS       1 PASS;
+ZONES PASS       1 PASS;
+WEATHERPLAN PASS       1 PASS;
+MISSIONS PASS       1 PASS;
+MASS PASS       1 PASS;
+SKINMAT PASS       1 PASS;
+SKIN PASS       1 PASS;
+STARTCHOOSER PASS       1 PASS;
+BUILD PASS       1 PASS;
+OBSTFRAME PASS       1 PASS;
+PROPFIT PASS       1 PASS;
+ENGINE PASS       1 PASS;
+PROPS PASS       1 PASS;
+SOILWET PASS       1 PASS;
+MISSIONPROPS PASS       1 PASS;
+PLAYER PASS       1 PASS;
+SHADOWSKY PASS       1 PASS;
+NIGHTVISIBILITY PASS       1 PASS;
+NIGHTEXPOSURE PASS       1 PASS;
+HWCOV PASS       1 PASS;
+HISTORY PASS       1 PASS;
+PATCHFAR PASS       1 PASS;
+== DERIVED, a row per aeroplane
+list:41 PASS
+list:12 PASS
+list:123 PASS
+list:128 PASS
+list:10 PASS
+list:58 PASS
+list:113 PASS
+list:105 PASS
+TREESHEETS SKIPPED-BROWSER (W8 node only: its page part runs tools/page_rig.js, Chrome is on this box)
+SPLAT SKIPPED-BROWSER (W8 node only: it spawns headless Chrome)
+REDS T29B 5 DONE 02:49:32: PASS 51 / FAIL 3 / NO VERDICT 0 / SKIPPED-BROWSER 2 (run_gates gates, a gate's ALONE rerun standing for it where there is one, both runs above; DERIVED rows above; run.sh's own count line replaced by this one)
