@@ -97,6 +97,14 @@ var STUDIO = (function () {
       }
     }
     const tex = poolTexture(THREE);
+    // WS-832: THE 2D WITNESS (the S20 session): does a phone's browser, putting the page away, clear the 2D canvases the pool and the
+    // skins are drawn in? The pool's canvas counts its 2D context's losses and returns, and c2d() reads its centre (alpha ~76 drawn,
+    // 0 cleared) - called on the way back only (flight_recorder.js's away rows, app.js's mark before welcome.js's reload)
+    const pc = tex && tex.image;
+    if (pc && pc.addEventListener) { pc.addEventListener('contextlost', () => { STUDIO.c2dLost++; }); pc.addEventListener('contextrestored', () => { STUDIO.c2dBack++; }); }
+    STUDIO.c2d = () => { try { const g = pc && pc.getContext('2d'); if (!g) return null; const a = g.getImageData(64, 64, 1, 1).data[3];
+      return { lost: typeof g.isContextLost === 'function' ? g.isContextLost() : null, alpha: a, blank: a === 0, losses: STUDIO.c2dLost, back: STUDIO.c2dBack }; }
+      catch (e) { return { err: String(e && e.message || e).slice(0, 80) }; } };
     const poolMat = (typeof MATLIB !== 'undefined' ? MATLIB : require('./matlib.js')).make(THREE, 'basic', { color: 0xffffff, map: tex, transparent: true, depthWrite: false }, 'garage / studio / floor pool');
     const pool = new THREE.Mesh(new THREE.PlaneGeometry(16, 16), poolMat);
     pool.rotation.x = -Math.PI / 2; pool.position.y = 0.002; pool.name = 'studio:pool'; pool.renderOrder = -1;
@@ -135,6 +143,6 @@ var STUDIO = (function () {
       },
     };
   }
-  return { build, BG, EXPOSURE, LOOKS, GLASS_DOME, restores: 0, bakes: 0, last: null, glassDome: 0 };
+  return { build, BG, EXPOSURE, LOOKS, GLASS_DOME, restores: 0, bakes: 0, last: null, glassDome: 0, c2dLost: 0, c2dBack: 0, c2d: () => null };
 })();
 if (typeof window !== 'undefined') window.STUDIO = STUDIO;

@@ -14,7 +14,8 @@
 //     4  lost in view: the player's card (GATE GLLOSS's); a second loss away within 15 min: the card, not a loop
 //     5  welcome.js takes the mark once: FLYDIY_AWAY set, the store emptied; the mode is the mark's (no menu); none or a day old: the menu
 //     6  profile.js: the flight's page hidden -> the intent stored again (away); seen or unloaded -> taken back; the reload's KEEP keeps it
-//     7  app.js's mark: hidden -> mode, garage, eye; seen -> gone; unloaded -> gone, unless KEEP or persisted (the back-forward cache)
+//     7  app.js's mark: hidden -> mode, garage, eye; seen -> gone; unloaded -> gone, unless KEEP or persisted (the back-forward cache);
+//        no 2D canvas read at a hide; welcome.js's own mark (auto) carries the studio's 2D witness
 //     8  the flight log's header: each time away (ms, the graphics kept or lost) and a page new after a tab away (back)
 //   IN CHROMIUM (tools/page_rig.js, software GL - no GPU slot; the hide is the page's own visibilitychange, faked)
 //     9  (b) the phone's garage: eye moved, hidden, the page "thrown away" (the mark carried over a reload), opens on the same eye,
@@ -60,7 +61,7 @@ function msgPage(code, o) {
   Object.assign(w, { BOOT: { state: 'gone' }, FLIGHT_PROBE: {}, WORLD: o.noWorld ? null : {}, GFX: { get: () => ({ preset: 'retro', build: 'gamer' }) },
     PROFILE: { is: (k, v) => k === 'room' && v === 'studio' && !!o.phone, flight: o.flight ? { card: null } : null, awayFly: h => log.push('awayFly ' + h) },
     FLYDIY_HOLDS: () => ({ inGarage: !!o.garage }), FLYDIY_UI_HOLD: on => log.push('draw ' + (on ? 'held' : 'on')), UPDATE_NOW: { saveAll: () => log.push('saved') },
-    FLYDIY_AWAY_MARK: () => log.push('marked'), BACK_GUARD: { release: () => log.push('released') } });
+    FLYDIY_AWAY_MARK: a => { log.push('marked'); if (a === true) log.push('mark:auto'); }, BACK_GUARD: { release: () => log.push('released') } });
   const all = () => { const out = [], walk = x => { out.push(x); (x.children || []).forEach(walk); }; walk(body); return out; };
   return { w, D, log, ss, fire: k => (L[k] || []).forEach(f => f({ target: cv })), show: () => { D.visibilityState = 'visible'; (DL.visibilitychange || []).forEach(f => f({})); },
     hide: () => { D.visibilityState = 'hidden'; (DL.visibilitychange || []).forEach(f => f({})); }, beat: n => { for (let i = 0; i < n; i++) iv.forEach(f => f && f()); },
@@ -83,7 +84,7 @@ function vmWelcome(code) {
   return r;
 }
 const judgeW = r => ({
-  1: !!(r[1] && /coming back/.test(r[1].t || '') && r[1].nb === 0 && ['saved', 'marked', 'released', 'reload'].every(x => r[1].log.includes(x)) && r[1].keep),
+  1: !!(r[1] && /coming back/.test(r[1].t || '') && r[1].nb === 0 && ['saved', 'marked', 'mark:auto', 'released', 'reload'].every(x => r[1].log.includes(x)) && r[1].keep),
   2: !!(r[2] && r[2].had && ['saved', 'marked', 'released', 'reload'].every(x => r[2].log.includes(x))),
   3: !!(r[3] && !r[3].hid && !r[3].at7 && r[3].at8),
   4: !!(r[4] && r[4].inView && r[4].again),
@@ -114,7 +115,8 @@ function vmApp(code) {
   if (i < 0 || j < 0) return { err: 'the mark block is not in app.js' };
   const blk = code.slice(i, j + 4), ss = {}, DL = {}, L = {};
   const D = { visibilityState: 'visible', addEventListener: (k, f) => { (DL[k] = DL[k] || []).push(f); } };
-  const win = { FLYDIY_MODE: 'garage', sessionStorage: { getItem: k => (k in ss ? ss[k] : null), setItem: (k, v) => { ss[k] = String(v); }, removeItem: k => { delete ss[k]; } }, addEventListener: (k, f) => { (L[k] = L[k] || []).push(f); } };
+  let reads = 0;
+  const win = { STUDIO: { c2d: () => { reads++; return { alpha: 0, blank: true }; } }, FLYDIY_MODE: 'garage', sessionStorage: { getItem: k => (k in ss ? ss[k] : null), setItem: (k, v) => { ss[k] = String(v); }, removeItem: k => { delete ss[k]; } }, addEventListener: (k, f) => { (L[k] = L[k] || []).push(f); } };
   try { new Function('window', 'document', 'inGarage', 'edEyeOn', 'azT', 'elT', 'distT', 'edPan', blk)(win, D, true, () => false, 1.25, 0.3, 11, { x: 0.5, y: 0, z: -1 }); } catch (e) { return { err: String(e).slice(0, 200) }; }
   const vis = s => { D.visibilityState = s; (DL.visibilitychange || []).forEach(f => f({})); }, ph = p => (L.pagehide || []).forEach(f => f({ persisted: p })), m = () => (ss['flydiy.away'] ? JSON.parse(ss['flydiy.away']) : null);
   const r = {}; vis('hidden'); const a = m(); r.hidden = !!(a && a.mode === 'garage' && a.garage && a.cam && a.cam.az === 1.25 && a.cam.dist === 11 && a.cam.pan[2] === -1);
@@ -122,14 +124,17 @@ function vmApp(code) {
   vis('hidden'); ph(false); r.unload = !m();
   vis('hidden'); ph(true); r.persisted = !!m();
   win.FLYDIY_AWAY_KEEP = true; ph(false); r.keep = !!m();
+  // the S20 session's witness: the hides read no 2D canvas; welcome.js's own mark (auto) carries it
+  r.hideReads = reads; try { win.FLYDIY_AWAY_MARK(true); } catch (e) {} const b = m(); r.auto = !!(b && b.auto && b.c2d && b.c2d.blank === true && reads === r.hideReads + 1);
   return r;
 }
-const judgeA = r => !!(r && r.hidden && r.seen && r.unload && r.persisted && r.keep);
+const judgeA = r => !!(r && r.hidden && r.seen && r.unload && r.persisted && r.keep && r.hideReads === 0 && r.auto);
 // the blue screen (A0 29 Dec): the held garage wakes when seen again / given back; the page under a lost canvas is dark
 const judgeB = (app, wel) => { const i = app.indexOf("window.addEventListener('resize', idleWake);"), blk = i < 0 ? '' : app.slice(i, i + 900);
   return /document\.addEventListener\('visibilitychange', idleWake\)/.test(blk) && /window\.addEventListener\('webglcontextrestored', idleWake, true\)/.test(blk) && /window\.addEventListener\('pageshow', idleWake\)/.test(blk)
     && /W\.addEventListener\('webglcontextlost', e => \{ if \(isGameCanvas\(e\.target\)\) under\(true\); \}, true\)/.test(wel) && /n\.style\.background = on \? '#1a1815' : ''/.test(wel); };
-const judgeR = rec => /VIS\.away\.push\(\{ ms, gl:/.test(rec) && /away: VIS\.away\.slice\(\)/.test(rec) && /back: \(\(\) => \{ try \{ const a = W\.FLYDIY_AWAY/.test(rec) && /thrownAway: !!a/.test(rec);
+const judgeR = rec => /VIS\.away\.push\(\{ ms, gl:/.test(rec) && /away: VIS\.away\.slice\(\)/.test(rec) && /back: \(\(\) => \{ try \{ const a = W\.FLYDIY_AWAY/.test(rec) && /thrownAway: !!a/.test(rec)
+  && /, c2d \}\); VIS\.at = 0;/.test(rec) && /auto: a \? !!a\.auto : null, c2d: \(a && a\.c2d\) \|\| null,/.test(rec) && /reloadS: \(\(\) => \{/.test(rec);
 
 // ---- Chromium -----------------------------------------------------------------------------------------------------------------
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -177,14 +182,15 @@ async function chromeRows() {
     const grab = async () => { await rig.ev('(() => { try { window.FLYDIY_IDLE && window.FLYDIY_IDLE.wake(); } catch (e) {} return true; })()'); return decode(await rig.grab({ settle: 4, craft: false, retryBlank: false })); };
     const T0 = 'Math.round(performance.timeOrigin)', MSG = '(() => { const o = document.getElementById("welcome"); return o ? o.textContent.slice(0, 80) : null; })()';
     const LOSE = '(() => { window.__lc = window.FLYDIY_RENDERER.getContext().getExtension("WEBGL_lose_context"); window.__lc.loseContext(); return true; })()';
-    const A = await grab(), t0 = await rig.J(T0);
+    const A = await grab(), t0 = await rig.J(T0), W2D = '(() => { try { return window.STUDIO.c2d(); } catch (e) { return { err: String(e) }; } })()', c2dA = await rig.J(W2D);
     // 10c: the 2D canvases cleared, lost in view, given back: the studio mends in place (no reload), three re-uploads them blank
-    const cleared = await rig.J(CLEAR2D);
+    const cleared = await rig.J(CLEAR2D), c2dC = await rig.J(W2D);
     await sleep(3500);   // (in view: longer than AWAY_MS since row 9's last "seen", or welcome.js reads it as a loss away)
     await rig.ev(LOSE); await sleep(1500); const msgC = await rig.J(MSG);
     await rig.ev('(() => { window.__lc.restoreContext(); return true; })()'); await sleep(4000);
     let tc = null; try { tc = await rig.J(T0); } catch (e) {}
     const C = await grab();
+    out.w = { c2dA, c2dC };
     out.c = { cleared, msgC, reloaded: tc !== t0, diff: pdiff(A, C), pool: poolBand(C) };
     // 10 (a): cleared again, hidden, lost, seen, given back: the reload by itself, the mark carrying the eye
     await rig.J(CLEAR2D);
@@ -196,6 +202,7 @@ async function chromeRows() {
     await sleep(4000);
     let t1 = null; try { t1 = await rig.J(T0); } catch (e) {}
     const B = await grab(), look = await rig.J(LOOK);
+    out.w.back = look.back;
     out.a = { msgLost, msgAfter: await rig.J(MSG), reloaded: t1 !== t0, camUsed: !!(look.away && look.away.camUsed), diff: pdiff(A, B), pool: { A: poolBand(A), B: poolBand(B) } };
   } finally { await rig.close().catch(() => {}); }
   return out;
@@ -221,6 +228,10 @@ const judge9 = o => !!(o && o.mark1 && o.mark1.cam && o.mark2 && o.mark2.cam && 
 const PIC = d => d.mean <= 4 && d.changed <= 3;
 const poolLit = (P, ref) => P.floor >= P.corner + 8 && (!ref || P.floor >= 0.6 * ref.floor);
 const judge10 = o => !!(o && o.a && /coming back/.test(o.a.msgLost || '') && o.a.reloaded && o.a.camUsed && o.a.msgAfter === null && PIC(o.a.diff) && poolLit(o.a.pool.A) && poolLit(o.a.pool.B, o.a.pool.A));
+// the S20 session's witness: the pool's 2D canvas read drawn, then blank once cleared; the reloaded page's header carries it (auto, c2d
+// blank) and the seconds of welcome.js's own reload to the boot screen gone
+const judge10w = o => !!(o && o.w && o.w.c2dA && o.w.c2dA.alpha > 0 && !o.w.c2dA.blank && o.w.c2dC && o.w.c2dC.blank === true
+  && o.w.back && o.w.back.auto === true && o.w.back.c2d && o.w.back.c2d.blank === true && o.w.back.reloadS > 0 && o.w.back.reloadS < 600);
 const judge10c = o => !!(o && o.c && o.a && o.c.cleared > 0 && /stopped drawing/.test(o.c.msgC || '') && !o.c.reloaded && !PIC(o.c.diff) && !poolLit(o.c.pool, o.a.pool.A));
 
 (async () => {
@@ -237,6 +248,7 @@ const judge10c = o => !!(o && o.c && o.a && o.c.cleared > 0 && /stopped drawing/
     let c = null; try { c = await chromeRows(); } catch (e) { c = { err: String(e && e.message || e).slice(0, 300) }; }
     ok(judge9(c), '9 (b) the phone\'s garage thrown away while hidden: the same eye, aeroplane and tab, no menu; the log says thrownAway', JSON.stringify({ m1: c.mark1 && c.mark1.cam, m2: c.mark2 && c.mark2.cam, before: c.before, after: c.after, err: c.err }).slice(0, 700));
     ok(judge10(c), '10 (a) the phone\'s garage lost while hidden, its 2D canvases cleared: reloaded by itself on the same eye, the message gone, the picture as before with the floor pool', JSON.stringify(c.a || c.err).slice(0, 500));
+    ok(judge10w(c), '10w the S20 witness: the pool\'s 2D canvas drawn, then blank once cleared; the reloaded page\'s log says auto, the 2D blank, and the reload\'s seconds', JSON.stringify(c.w || c.err).slice(0, 500));
     ok(judge10c(c), '10c the control: the same canvases cleared, mended in place (no reload) - row 10\'s check reads the pool gone and the frame changed', JSON.stringify(c.c || c.err).slice(0, 400));
   }
   if (SELFTEST) {
@@ -245,6 +257,7 @@ const judge10c = o => !!(o && o.c && o.a && o.c.cleared > 0 && /stopped drawing/
       ['a', 'the away rule gone (a loss away is the card)', s => s.replace("    if (!again2 && lostAway()) return autoMsg(back);   // WS-832", ''), 1],
       ['b', 'the restore\'s reload gone', s => s.replace("        autoReload(); return;\n      }", "        return;\n      }"), 1],
       ['b2', 'the studio mended in place again (before ctxloss-3)', s => s.replace("        autoReload(); return;\n      }", "        if (!glComesBack()) { autoReload(); return; }\n        AUTO.on = false; const o = W.document.getElementById('welcome'); if (o && /coming back/.test(o.textContent)) o.remove(); return;\n      }"), 2],
+      ['j', 'the reload\'s mark not the auto one (no witness for the S20)', s => s.replace("W.FLYDIY_AWAY_MARK(true); W.FLYDIY_AWAY_KEEP = true;", "W.FLYDIY_AWAY_MARK(); W.FLYDIY_AWAY_KEEP = true;"), 1],
       ['c', 'the never timer counts hidden time too', s => s.replace("try { if (W.document.visibilityState !== 'hidden') AUTO.seenMs += 500; } catch (e) {}", 'AUTO.seenMs += 500;'), 3],
       ['d', 'the mark not read', s => s.replace("if (a && a.at && Date.now() - a.at < 864e5) W.FLYDIY_AWAY = a;", 'if (a && a.at) W.FLYDIY_AWAY = null;'), 5],
     ];
@@ -253,6 +266,7 @@ const judge10c = o => !!(o && o.c && o.a && o.c.cleared > 0 && /stopped drawing/
     { const m = SRC.app.replace("if (document.visibilityState === 'hidden') mark(); else unmark();", "if (document.visibilityState === 'hidden') mark();"); ok(m !== SRC.app && !judgeA(vmApp(m)), 'selftest f: the mark kept when seen is red (row 7)'); }
     { const m = SRC.app.replace("    document.addEventListener('visibilitychange', idleWake);\n", ''); ok(m !== SRC.app && !judgeB(m, SRC.welcome), 'selftest h: the held garage not woken when seen is red (row 8b)'); }
     { const m = SRC.welcome.replace("if (isGameCanvas(e.target)) under(true);", 'if (isGameCanvas(e.target)) under(false);'); ok(m !== SRC.welcome && !judgeB(SRC.app, m), 'selftest i: the light blue under a lost canvas is red (row 8b)'); }
+    { const m = SRC.app.replace("if (auto === true) { o.auto = true; try {", "{ o.auto = auto === true; try {"); ok(m !== SRC.app && !judgeA(vmApp(m)), 'selftest k: the 2D witness read at every hide is red (row 7)'); }
     { const m = SRC.rec.replace('thrownAway: !!a', 'thrown: !!a'); ok(m !== SRC.rec && !judgeR(m), 'selftest g: the header\'s back gone is red (row 8)'); }
   }
   console.log(checks + ' checks, ' + fails + ' failed (' + Math.round((Date.now() - t00) / 1000) + ' s)');

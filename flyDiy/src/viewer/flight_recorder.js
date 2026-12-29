@@ -1089,7 +1089,10 @@
         // mark written at hide and still there at this load; wasDiscarded is Chrome's own word, navType the load's kind)
         back: (() => { try { const a = W.FLYDIY_AWAY, n = W.performance && W.performance.getEntriesByType && W.performance.getEntriesByType('navigation')[0];
           return { thrownAway: !!a, awayS: a ? Math.round((Date.now() - a.at) / 1000) : null, wasIn: a ? (a.flight ? 'flight' : a.garage ? 'garage' : a.mode) : null,
-            wasDiscarded: W.document && 'wasDiscarded' in W.document ? !!W.document.wasDiscarded : null, navType: n ? n.type : null }; } catch (e) { return null; } })(),
+            wasDiscarded: W.document && 'wasDiscarded' in W.document ? !!W.document.wasDiscarded : null, navType: n ? n.type : null,
+            // welcome.js's own reload: the 2D witness as it came back, and the seconds from that reload to the boot screen gone
+            auto: a ? !!a.auto : null, c2d: (a && a.c2d) || null,
+            reloadS: (() => { const B = W.BOOT, g = a && a.auto && B && B.log && B.log.find(e => e.k === 'gone'); return g && W.performance && W.performance.timeOrigin ? +((W.performance.timeOrigin + (B.t0 || 0) + g.t - a.at) / 1000).toFixed(1) : null; })() }; } catch (e) { return null; } })(),
         workers: typeof WK !== 'undefined' && WK.on ? wkRows(false) : null,   // PERF-TRACE: every Worker made, by name, with its traffic's totals (the buckets are the log's `workers`)
         // SND-LOG (the user 22 Dec: 'the logs should account for the sound as well'): the sound's whole state at its start (the
         // gesture's unlock) and now - the context, the worklet (and why not), every volume and switch, the music, the station
@@ -1216,7 +1219,8 @@
       if (h) { VIS.hidden++; VIS.at = Date.now(); VIS.gl0 = GLL.lost.length + '/' + GLL.restored.length; }
       // WS-832: each time away, how long and what came back (the graphics lost / given back while away, or after)
       else if (VIS.at) { const ms = Date.now() - VIS.at, gl = GLL.lost.length + '/' + GLL.restored.length;
-        if (VIS.away.length < 40) VIS.away.push({ ms, gl: gl === VIS.gl0 ? 'kept' : 'lost/restored ' + VIS.gl0 + ' -> ' + gl }); VIS.at = 0; }
+        let c2d; try { c2d = W.STUDIO && W.STUDIO.c2d ? W.STUDIO.c2d() || undefined : undefined; } catch (e) {}   // (the studio's 2D witness: cleared or not)
+        if (VIS.away.length < 40) VIS.away.push({ ms, gl: gl === VIS.gl0 ? 'kept' : 'lost/restored ' + VIS.gl0 + ' -> ' + gl, c2d }); VIS.at = 0; }
       REC.event('vis', null, null, h ? 'hidden' : 'visible');
       if (h && STORE) STORE.flush(true);
     });

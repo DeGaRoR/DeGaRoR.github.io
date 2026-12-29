@@ -17279,11 +17279,14 @@
   // (phone.js flydiy.phTab, editor.js flydiy.edView). window.FLYDIY_AWAY_MARK() writes it now (welcome.js, before its own reload)
   {
     const AK = 'flydiy.away';
-    const mark = () => {
+    const mark = auto => {
       try {
         const o = { at: Date.now(), mode: window.FLYDIY_MODE || null, career: window.FLYDIY_CAREER_ID || null, garage: !!inGarage,
           flight: !!(window.PROFILE && window.PROFILE.flight) };
         if (inGarage && !edEyeOn()) o.cam = { az: azT, el: elT, dist: distT, pan: [edPan.x, edPan.y, edPan.z] };
+        // welcome.js's own reload (auto): the studio's 2D witness as it came back (studio.js c2d - read only then, never at a hide:
+        // a readback may move the canvas off the GPU and change what the phone does), for the next load's log (back.c2d)
+        if (auto === true) { o.auto = true; try { const S = window.STUDIO; if (S && S.c2d) o.c2d = S.c2d(); } catch (e) {} }
         if (o.mode) window.sessionStorage.setItem(AK, JSON.stringify(o));
       } catch (e) {}
     };

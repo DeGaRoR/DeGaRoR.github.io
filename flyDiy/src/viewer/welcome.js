@@ -834,7 +834,7 @@
   const autoReload = () => {
     if (AUTO.reloads++) return;
     try { if (W.UPDATE_NOW && W.UPDATE_NOW.saveAll) W.UPDATE_NOW.saveAll(); } catch (e) {}
-    try { if (W.FLYDIY_AWAY_MARK) W.FLYDIY_AWAY_MARK(); W.FLYDIY_AWAY_KEEP = true; } catch (e) {}
+    try { if (W.FLYDIY_AWAY_MARK) W.FLYDIY_AWAY_MARK(true); W.FLYDIY_AWAY_KEEP = true; } catch (e) {}
     try { if (W.PROFILE && W.PROFILE.flight && W.PROFILE.awayFly) W.PROFILE.awayFly(true); } catch (e) {}
     try { if (W.BACK_GUARD && W.BACK_GUARD.release) W.BACK_GUARD.release(); } catch (e) {}
     try { W.location.reload(); } catch (e) {}
